@@ -50,6 +50,7 @@ const FOOTER_COLUMNS = [
   {
     title: 'Resources',
     links: [
+      { label: 'Integrations', href: '/integrations' },
       { label: 'SDK', href: '/integrations/sdk' },
       { label: 'CLI', href: '/integrations/cli' },
       { label: 'MCP', href: '/integrations/mcp' },
