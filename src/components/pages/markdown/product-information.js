@@ -38,7 +38,7 @@ export const getFaqQuestions = () => {
           <div>
             HTML pages are padded with navigation bars, script tags, class
             attributes, and styling that carry zero semantic value for AI.
-            Markdown's explicit structure lets AI models focus on meaning, not
+            Markdown’s explicit structure lets AI models focus on meaning, not
             markup, which improves comprehension and reduces LLM API costs at
             scale.
           </div>
@@ -129,8 +129,8 @@ export const getFaqQuestions = () => {
             <Link href='/docs/guides/content-conversion/url-to-markdown#scope-noisy-pages'>
               selector parameter
             </Link>{' '}
-            to target specific DOM elements — narrow to main, article, or any
-            CSS selector. You can also use fallback arrays that try selectors in
+            to target specific DOM elements: narrow to main, article, or any CSS
+            selector. You can also use fallback arrays that try selectors in
             order.
           </div>
           <div>
@@ -147,7 +147,7 @@ export const getFaqQuestions = () => {
         <>
           <div>
             Yes. Set <i>meta: true</i> to prepend a YAML frontmatter block with
-            normalized metadata — title, description, author, publisher, date,
+            normalized metadata: title, description, author, publisher, date,
             word count, and reading time.
           </div>
           <div>
@@ -175,7 +175,7 @@ export const getFaqQuestions = () => {
           </div>
           <div>
             Or use the shortcut endpoint markdown.microlink.io/{'{url}'} for the
-            simplest possible integration — just an HTTP GET.
+            simplest possible integration: just an HTTP GET.
           </div>
         </>
       )

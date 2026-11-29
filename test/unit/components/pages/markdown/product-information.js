@@ -1,6 +1,9 @@
 import { describe, expect, test, vi } from 'vitest'
 
-import { ProductInformation } from '../../../../../src/components/pages/markdown/product-information'
+import {
+  ProductInformation,
+  getFaqQuestions
+} from '../../../../../src/components/pages/markdown/product-information'
 import toPlainText from '../../../../../src/components/patterns/Faq/to-plain-text'
 import { Head } from '../../../../../src/pages/markdown'
 
@@ -46,6 +49,10 @@ const structuredFaq = Head()
   }))
 
 describe('markdown page FAQ', () => {
+  test('builds the questions once', () => {
+    expect(getFaqQuestions()).toBe(getFaqQuestions())
+  })
+
   test('structured data matches the visible answers', () => {
     expect(structuredFaq).toEqual(visibleFaq)
   })
