@@ -95,20 +95,20 @@ export const getFaqQuestions = () => {
       answer: (
         <>
           <div>
-            Choose Microlink when you already have the URLs. Each request
-            converts one URL, and the same API returns screenshots, PDFs, and
-            metadata.
+            Choose Microlink Markdown when you already have the URLs. Each
+            request converts one URL, and the same API returns screenshots,
+            PDFs, and metadata. To find pages for a query and get their
+            Markdown, use <Link href='/search'>Microlink Search</Link>.
           </div>
           <div>
             Choose a crawler such as Firecrawl when you need to find and convert
-            the pages on a whole site. With Microlink, your code supplies each
-            URL.
+            the pages on a whole site. With Microlink Markdown, your code
+            supplies each URL.
           </div>
           <div>
-            Microlink bills a flat per-request price with the residential proxy
-            included and a free API key that renews daily, where credit-based
-            providers meter stealth proxies, screenshots, and extraction
-            separately.
+            Microlink charges the same price for each request, whichever output
+            you choose, with the proxy included. Credit-based providers can
+            charge more credits for some outputs.
           </div>
           <div>
             See the detailed comparisons against{' '}
@@ -174,7 +174,7 @@ export const getFaqQuestions = () => {
             more.
           </div>
           <div>
-            Or use the shortcut endpoint markdown.microlink.io/{'<url>'} for the
+            Or use the shortcut endpoint markdown.microlink.io/{'{url}'} for the
             simplest possible integration — just an HTTP GET.
           </div>
         </>

@@ -56,6 +56,7 @@ describe('markdown page FAQ', () => {
     )
     expect(text).toContain('Each request converts one URL')
     expect(text).toContain('Choose a crawler such as Firecrawl')
+    expect(text).toContain('use Microlink Search')
     expect(text).toContain('Jina Reader')
   })
 })
