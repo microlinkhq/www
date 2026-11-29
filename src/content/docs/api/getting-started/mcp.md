@@ -10,7 +10,7 @@ Microlink MCP exposes [Microlink API](/docs/api/getting-started/overview/) as MC
 
 ## Install
 
-No global install is required. Run with `npx` (or `pnpm dlx` if you use pnpm):
+Microlink MCP requires Node.js 24 or newer. No global install is required. Run with `npx` (or `pnpm dlx` if you use pnpm):
 
 <Terminal>npx -y @microlink/mcp</Terminal>
 
@@ -38,7 +38,7 @@ Sign up for a free API key at [dashboard.microlink.io](https://dashboard.microli
 
 ## Usage
 
-Once you've added the MCP to your favorite LLM client, try asking it to take a screenshot of a specific webpage, generate a PDF, or fetch metadata. Just use plain language to describe what you want — the agent will know which **tool** to call and with what parameters.
+Once you've added the MCP to your favorite LLM client, try asking it to take a screenshot of a specific webpage, generate a PDF, or fetch metadata. Just use plain language to describe what you want. The agent will know which **tool** to call and with what parameters.
 
 ## Tools
 
@@ -80,7 +80,7 @@ When a call succeeds, the tool returns its result in `structuredContent.data`. F
 - `microlink_markdown` returns a Markdown string.
 - `microlink_screenshot` returns an object with the image `url`, `type`, `width`, `height`, and `size`.
 
-When a call fails, the tool sets `isError` and returns the cause in `error.message`. Some errors also include a `hint` with the next step.
+When a call fails, the tool sets `isError` and returns the error in `content[0].text`. Invalid arguments return plain text. Other errors return JSON with the cause in `message`. Some also include a `hint` with the next step.
 
 ## Prompt examples
 
