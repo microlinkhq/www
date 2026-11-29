@@ -5,7 +5,7 @@ import { PANEL_HEIGHT } from 'components/pages/home/output'
 import { REDUCED_MOTION_MEDIA } from 'helpers/reduced-motion'
 import { timings, theme, colors, gradient } from 'theme'
 import React from 'react'
-import styled, { css, keyframes } from 'styled-components'
+import styled, { keyframes } from 'styled-components'
 
 export const VIOLET = colors.grape7
 export const GRADIENT = gradient
@@ -55,36 +55,16 @@ export const Code = styled.pre`
   })};
 `
 
-const IconBadge = styled(Box)`
+export const GlyphBadge = styled(Box)`
   ${theme({
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: '7px',
-    flexShrink: 0
+    flexShrink: 0,
+    color: 'grape7'
   })};
 `
 
-export const GLYPH_STROKE_GRADIENT_ID = 'microlinkGlyphStroke'
-export const GLYPH_FILL_GRADIENT_ID = 'microlinkGlyphFill'
-
-const glyphGradientFill = css`
-  svg[fill='none'] {
-    stroke: url(#${GLYPH_STROKE_GRADIENT_ID});
-  }
-
-  svg:not([fill='none']),
-  svg:not([fill='none']) * {
-    fill: url(#${GLYPH_FILL_GRADIENT_ID});
-  }
-`
-
-export const GlyphBadge = styled(IconBadge)`
-  ${theme({ bg: 'transparent' })};
-  ${glyphGradientFill}
-`
-
-export const MenuBadge = styled(IconBadge)`
-  ${theme({ width: '26px', height: '26px', bg: 'transparent' })};
-  ${glyphGradientFill}
+export const MenuBadge = styled(GlyphBadge)`
+  ${theme({ width: '26px', height: '26px' })};
 `

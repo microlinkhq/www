@@ -31,7 +31,6 @@ import {
 } from './composer'
 import { CopyPromptAction } from './copy-prompt'
 import { ExampleChips } from './example-chips'
-import { HeroGradientDefs } from './gradient-defs'
 import { HeroHeadline } from './headline'
 import { fadeIn, reduceMotion } from './primitives'
 import { promptSegments } from './prompt-segments'
@@ -319,7 +318,6 @@ const Hero = () => {
 
   return (
     <Section id='hero' ref={sectionRef}>
-      <HeroGradientDefs />
       <Overlay start='60%' />
       <Content>
         <HeroBadge />
