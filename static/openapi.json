@@ -55,7 +55,7 @@
             "name": "adblock",
             "in": "query",
             "required": false,
-            "description": "Improve performance and reduce response times by blocking non-essential advertisements, trackers, and cookie banners.",
+            "description": "Block ads and trackers, and dismiss recognized cookie banners, in screenshots, PDFs, and other browser-rendered requests. Enabled by default.",
             "schema": {
               "type": "boolean"
             },

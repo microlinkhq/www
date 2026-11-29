@@ -147,7 +147,7 @@ export const CONTENT = {
     {
       question: 'Will the Open Graph screenshot include cookie banners or ads?',
       answer:
-        'Not by default. adblock is enabled and blocks ads, trackers and third-party consent popups. For a first-party banner, add a click or a styles rule to the same URL, as in the [cookie banner recipe](/use-cases/website-screenshot/block-cookie-banners-and-ads).'
+        'Not by default. adblock is enabled and blocks ads, trackers and third-party consent services, and it dismisses the cookie dialogs it recognizes. If a banner remains, add a click or a styles rule to the same URL, as in the [cookie banner recipe](/use-cases/website-screenshot/block-cookie-banners-and-ads).'
     }
   ],
   cta: {

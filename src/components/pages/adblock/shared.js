@@ -86,7 +86,7 @@ export const PARAMS = {
       name: 'click',
       type: 'string | string[]',
       description:
-        'Click elements by CSS selector — accept or dismiss a first-party dialog.',
+        'Click elements by CSS selector: accept or dismiss a remaining dialog.',
       href: '/docs/api/parameters/click'
     },
     {
@@ -122,7 +122,7 @@ export const EXAMPLES = {
     {
       id: 'consent-click',
       icon: 'mouse',
-      title: 'Dismiss a first-party dialog',
+      title: 'Dismiss a custom dialog',
       description:
         'For a custom consent dialog adblock does not recognize, click the button that accepts it.',
       snippet: sdkExample(`const { url } = await microlink.screenshot(
@@ -201,7 +201,7 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'Does adblock apply to every product?',
-    text: 'Yes. adblock acts at the browser level before the page renders, so screenshots, PDFs, markdown, metadata and structured data extraction all start from the same clean page.'
+    text: 'Yes, whenever a browser renders the page. Screenshots and PDFs always use one. Markdown, metadata and structured data extraction use one when the page needs it, and adblock has no effect when they don’t.'
   },
   {
     question: 'A cookie banner still appears in my screenshot. Why?',

@@ -19,7 +19,7 @@ export const CONTENT = {
     paragraphs: [
       'Web pages are built to be scrolled, not paginated. Print one as it is and the ad slots leave holes in the text, the cookie banner covers the first paragraph, the fixed navigation repeats at the top of every sheet, and a wide layout gets squeezed into an unreadable column.',
       'The usual fixes are manual or brittle. Reader mode and print dialogs work for one page at a time, not for a pipeline. HTML-to-PDF converters that skip the browser skip the site’s CSS too, so the result looks nothing like the article. A self-hosted headless Chrome prints faithfully, including every popup it was served.',
-      'Microlink renders the page in a real browser with [adblock](/docs/api/parameters/adblock) enabled by default, so ad, tracker and cookie consent requests are blocked before they run. PDFs use the print media type, so the site’s print stylesheet applies, and [styles](/docs/api/parameters/styles) removes whatever is left. Switch [mediaType](/docs/api/parameters/mediaType) to screen when the print stylesheet strips too much.'
+      'Microlink renders the page in a real browser with [adblock](/docs/api/parameters/adblock) enabled by default, so third-party ad, tracker and cookie consent requests are blocked before they run, and the cookie dialogs it recognizes are dismissed. PDFs use the print media type, so the site’s print stylesheet applies, and [styles](/docs/api/parameters/styles) removes whatever is left. Switch [mediaType](/docs/api/parameters/mediaType) to screen when the print stylesheet strips too much.'
     ],
     live: {
       label: 'Open the generated PDF',
@@ -67,7 +67,7 @@ export const CONTENT = {
       {
         name: 'adblock',
         href: '/docs/api/parameters/adblock',
-        note: 'Blocks third-party ad, tracker and cookie consent requests. On by default on every plan.'
+        note: 'Blocks third-party ad, tracker and cookie consent requests and dismisses the cookie dialogs it recognizes. On by default on every plan.'
       },
       {
         name: 'styles',
@@ -82,7 +82,7 @@ export const CONTENT = {
       {
         name: 'click',
         href: '/docs/api/parameters/click',
-        note: 'Clicks one selector or several in order, to dismiss a first-party banner or expand a section before printing.'
+        note: 'Clicks one selector or several in order, to dismiss a remaining banner or expand a section before printing.'
       },
       {
         name: 'javascript',
@@ -100,14 +100,14 @@ export const CONTENT = {
     cards: [
       {
         kicker: 'Blocked at the network',
-        title: 'Ads and consent scripts never execute.',
-        body: 'The adblock engine stops third-party ad, tracker and consent requests before the page renders. There is nothing to hide afterwards, the page loads faster, and the layout is the one the content was designed for.',
+        title: 'Blocked ads and consent scripts never execute.',
+        body: 'The adblock engine stops third-party ad, tracker and consent requests before the page renders. Blocked scripts leave nothing to hide afterwards, the page loads faster, and the layout is the one the content was designed for.',
         note: 'Turn it off with adblock: false only when the PDF must show the page exactly as a first-time visitor sees it.'
       },
       {
         kicker: 'Print styles, then your styles',
         title: 'Two layers of CSS shape the document.',
-        body: 'The site’s print stylesheet applies first because PDFs render with the print media type. Your injected styles apply on top, which is where sticky headers, sidebars, newsletter boxes and first-party popups disappear.',
+        body: 'The site’s print stylesheet applies first because PDFs render with the print media type. Your injected styles apply on top, which is where sticky headers, sidebars, newsletter boxes and remaining popups disappear.',
         note: 'A narrower max-width on the main column is the single most effective rule for long articles: fewer awkward page breaks, easier reading. It is the base of the [article archiving recipe](/use-cases/website-to-pdf/archive-articles).'
       },
       {
@@ -122,7 +122,7 @@ export const CONTENT = {
     {
       question: 'Why does my PDF still show a cookie banner?',
       answer:
-        'The banner is probably first-party, built into the site’s own code rather than injected by a consent service, so it is not a third-party request adblock can stop. Hide it with styles, for example .cookie-banner { display: none !important }, or dismiss it with click before printing.'
+        'It is probably a custom banner that adblock does not recognize. Hide it with styles, for example .cookie-banner { display: none !important }, or dismiss it with click before printing.'
     },
     {
       question:
@@ -165,7 +165,7 @@ export const CONTENT = {
       {
         title: 'Hide what is left with CSS',
         description:
-          'Pass a styles rule that sets display: none on sticky headers, first-party cookie banners and newsletter boxes, and narrow the main column with a max-width for better page breaks.'
+          'Pass a styles rule that sets display: none on sticky headers, remaining cookie banners and newsletter boxes, and narrow the main column with a max-width for better page breaks.'
       },
       {
         title: 'Choose print or screen styles',
