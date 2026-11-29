@@ -459,7 +459,11 @@ const FAQ_ITEMS = [
           <Link href='/blog/microlink-mcp-the-web-llm-ready'>
             Microlink MCP launch post
           </Link>{' '}
-          introduces the server.
+          introduces the server. See how to{' '}
+          <Link href='/use-cases/industries/ai-agents'>
+            give AI agents web access
+          </Link>
+          .
         </div>
       </>
     )

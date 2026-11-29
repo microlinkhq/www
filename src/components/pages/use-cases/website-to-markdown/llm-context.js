@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Turn any URL into context for an LLM or agent',
     intro:
-      'Turning a URL into LLM context takes more than the page text: an agent also needs to know what the page is, where it links, how to contact the company and what it runs on. Research agents, sales enrichment, support bots and browsing tools all rebuild that picture by hand. The [Microlink SDK](/integrations/sdk) exposes each part as a method, so one URL becomes one structured context object.',
+      'Turning a URL into LLM context takes more than the page text: an agent also needs to know what the page is, where it links, how to contact the company and what it runs on. [Research agents](/use-cases/industries/ai-agents), sales enrichment, support bots and browsing tools all rebuild that picture by hand. The [Microlink SDK](/integrations/sdk) exposes each part as a method, so one URL becomes one structured context object.',
     cta: { label: 'Start with the Markdown API', href: '/markdown' }
   },
   problem: {

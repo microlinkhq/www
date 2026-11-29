@@ -10,7 +10,7 @@ export const CONTENT = {
   hero: {
     title: 'Ground chatbot answers in live results with a search API for RAG',
     intro:
-      'A search API for RAG gives a model what its training data cannot: what the web says today. Retrieval becomes a query, the top results become sources, and the answer cites them. Support bots, research assistants and agents that answer about releases, prices or news all need that step. The [Search API](/search) returns results as JSON and reads any of them as Markdown on demand.',
+      'A search API for RAG gives a model what its training data cannot: what the web says today. Retrieval becomes a query, the top results become sources, and the answer cites them. Support bots, research assistants and [AI agents](/use-cases/industries/ai-agents) that answer about releases, prices or news all need that step. The [Search API](/search) returns results as JSON and reads any of them as Markdown on demand.',
     cta: {
       label: 'Start with the Search API',
       href: '/search'

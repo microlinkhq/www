@@ -347,6 +347,13 @@ describe('industry hubs', () => {
     expect(page).toContain('<IndustryHub')
   })
 
+  test('the AI agents page is linked from use cases', () => {
+    const link = '](/use-cases/industries/ai-agents)'
+    expect(
+      walk(CONTENT_DIR).filter(file => read(file).includes(link))
+    ).not.toEqual([])
+  })
+
   test.each(INDUSTRIES)('$slug head copy fits the SEO budgets', industry => {
     expect(industry.head.title).toSatisfy(between(TITLE_LENGTH))
     expect(industry.head.description).toSatisfy(between(DESCRIPTION_LENGTH))
