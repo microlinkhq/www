@@ -101,7 +101,7 @@ await microlink.metadata('https://b.example')
     },
     {
       id: 'compose',
-      title: 'Same gate under Pro options',
+      title: 'Same isolation with request options',
       description: 'proxy, headers, and ttl still run inside the sandbox.',
       snippet: sdkExample(`const md = await microlink.markdown(url, {
   proxy: { location: 'fr' },

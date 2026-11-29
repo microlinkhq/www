@@ -17,7 +17,7 @@ Microlink is an API that turns any URL into structured data, screenshots, PDFs, 
 
 No infrastructure to manage. No browser to install. No [Puppeteer cluster to scale](/blog/how-we-cut-our-kubernetes-image-pull-from-111s-to-25s). You get a production-ready API that handles rendering, caching, and asset delivery out of the box. 
 
-Plus automatic proxy resolution with any API key, the free one included, to bypass IP blocking, CAPTCHAs, cookie banners, and other scraping shields, so you can reliably reach sites that actively resist automation.
+Plus automatic proxy resolution with any API key, the free one included, which can retry detected antibot blocks when Microlink fetches a page's HTML.
 
 ## The core idea
 
@@ -121,9 +121,9 @@ Microlink is the right tool when you need browser rendering without owning brows
 
 ### Automatic proxy resolution <ProBadge />
 
-Many websites actively block automated requests through IP rate limiting, CAPTCHAs, [anti-bot shields](/features/antibot), or geo-restrictions. With any API key, the free one included, Microlink includes **automatic proxy resolution**: the API routes requests through rotating, high-quality proxies so you don't have to deal with blocking yourself.
+Many websites actively block automated requests through IP rate limiting, CAPTCHAs, [anti-bot shields](/features/antibot), or geo-restrictions. With any API key, the free one included, Microlink includes **automatic proxy resolution**: when Microlink fetches a page's HTML, it can retry detected antibot blocks through proxy tiers, up to residential IPs. Screenshots and PDFs only use a proxy when you set one.
 
-This means you can reliably extract data, take screenshots, or generate PDFs from sites that resist scraping, without configuring or paying for a separate proxy service. The proxy infrastructure is [well-tested against the top 500 most popular websites worldwide](/blog/microlink-proxy-how-it-works).
+This helps you extract data from sites that resist scraping without paying for a separate proxy service. Some sites may still block the request. The proxy infrastructure is [well-tested against the top 500 most popular websites worldwide](/blog/microlink-proxy-how-it-works).
 
 You can also bring your own proxy if you need a specific geographic location or a provider you already pay for. See the <Link href='/docs/api/parameters/proxy' children='proxy reference' /> for details.
 
@@ -192,7 +192,7 @@ LLMs and autonomous agents need to interact with the web, but they face two prob
 
 ### Browse behind anti-bot shields
 
-Agents that call URLs directly get blocked by CAPTCHAs, IP rate limits, and bot-detection scripts. Because Microlink renders pages through a real browser with automatic proxy resolution on any API key, the agent can reach virtually any site without managing proxies or solving challenges itself.
+Agents that call URLs directly get blocked by CAPTCHAs, IP rate limits, and bot-detection scripts. Because Microlink renders pages through a real browser with automatic proxy resolution on any API key, Microlink can retry detected blocks on page HTML, so the agent doesn't have to manage proxies itself. Some sites may still block it.
 
 ### Save tokens with Markdown
 

@@ -8,7 +8,7 @@ import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorI
 import { Link } from 'components/elements/Link'
 import ProBadge from 'components/patterns/ProBadge/ProBadge'
 
-Most embeds are for public pages. The hard cases are private dashboards, region-locked products, and sites that block headless browsers. Both require <ProBadge /> features — `headers`, `x-api-header-*`, and `proxy` — plus extra discipline because embed URLs are public by nature.
+Most embeds are for public pages. The hard cases are private dashboards, region-locked products, and sites that block headless browsers. Both require an API key, the free one included, to use `headers`, `x-api-header-*`, and `proxy`. They also need extra care because embed URLs are public by nature.
 
 The shared patterns live in <Link href='/docs/guides/common/private-pages' children='private pages patterns' /> and <Link href='/docs/guides/common/proxy' children='proxy patterns' />. This page covers the embed-specific setup.
 
@@ -72,24 +72,27 @@ For the architecture in detail, see <Link href='/docs/guides/common/private-page
 
 If the target page returns a CAPTCHA, an antibot challenge, or `EPROXYNEEDED`, you need a proxy.
 
-Every API key, the free one included, comes with **automatic proxy resolution**: the API detects the antibot provider and routes through the right pool without you setting `proxy` at all:
+Every API key, the free one included, comes with **automatic proxy resolution** when Microlink fetches a page's HTML. Screenshots and PDFs only use a proxy when you set one, so choose a country for the capture:
 
 <MultiCodeEditorInteractive height={220} mqlCode={{
   url: 'https://difficult-target.example',
   screenshot: true,
   meta: false,
   embed: 'screenshot.url',
+  proxy: { location: 'us' },
   apiKey: 'YOUR_API_TOKEN'
 }} />
 
-<Figcaption>With an API key, the API quietly resolves the antibot when it detects one. The <code>x-fetch-mode</code> response header will be prefixed with <code>proxy-</code>.</Figcaption>
+<Figcaption>The capture goes through a US proxy. Some sites may still block it. <code>x-fetch-mode</code> is <code>skipped</code> here because no HTML is fetched separately.</Figcaption>
 
 You can also pass your own proxy URL when you have a residential or country-specific service:
 
 ```js
 import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({
+  apiKey: process.env.MICROLINK_API_KEY
+})
 
 const { url } = await microlink.screenshot('https://example.com/pricing', {
   proxy: process.env.PROXY_URL
@@ -121,7 +124,7 @@ Render the resulting URL into your `<meta property="og:image">` for that locale.
 If `x-api-header-*` and `proxy` are both set and the embed still returns wrong content:
 
 - Confirm the cookie / token has not expired. Authenticated previews are only as fresh as the credential.
-- Check `x-fetch-mode` — anything other than `proxy-*` means the proxy did not engage.
+- When HTML is fetched, check that `x-fetch-mode` ends in `-proxy`. The header doesn't show how a screenshot was routed, and it is `skipped` when no HTML is fetched.
 - Look for `EPROXYNEEDED` or `EAUTH` in the response body. See <Link href='/docs/api/basics/error-codes' children='error codes' />.
 
 For the rest, continue to <Link href='/docs/guides/embed/troubleshooting' children='troubleshooting' />.

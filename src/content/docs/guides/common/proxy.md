@@ -23,11 +23,11 @@ Not every site needs one. Use a proxy when you encounter:
 
 ## Automatic proxy <ProBadge />
 
-Every API key, the free one included, comes with **[automatic proxy resolution](/features/proxy)**. You do not need to supply a proxy URL. When Microlink detects that a site requires a proxy to fetch correctly, it routes the request through a rotating proxy pool automatically.
+Every API key, the free one included, comes with **[automatic proxy resolution](/features/proxy)**. You do not need to supply a proxy URL. When Microlink detects an antibot block on a page's HTML, it can retry the request through proxy tiers automatically. This covers metadata, Markdown, text, HTML and data extraction. Screenshots and PDFs only use a proxy when you set [proxy.location](/docs/api/parameters/proxy/location) or [proxy.url](/docs/api/parameters/proxy/url).
 
-Microlink identifies the specific antibot provider blocking your request and [routes it through a dedicated resolution path](/blog/antibot-detection-at-scale). For most sites, this is automatic with any API key. We ensure performance across the [Top 500](/blog/microlink-proxy-how-it-works) most popular websites worldwide.
+Microlink identifies the specific antibot provider blocking your request and [routes it through a dedicated resolution path](/blog/antibot-detection-at-scale). Some sites may still block it. We test against the [Top 500](/blog/microlink-proxy-how-it-works) most popular websites worldwide.
 
-You can confirm automatic proxy was used by checking the `x-fetch-mode` response header. Any value prefixed with `proxy-` means a proxy was active:
+Check the `x-fetch-mode` response header to see how the HTML was fetched. A value ending in `-proxy` means it came through a proxy. The header doesn't show how a screenshot or PDF was routed:
 
 ```bash
 x-fetch-mode: prerender-proxy
@@ -43,7 +43,7 @@ If you have a dedicated proxy service — for example a residential proxy with a
   apiKey: 'YOUR_API_TOKEN'
 }} />
 
-<Figcaption>The <code>x-fetch-mode</code> response header will be prefixed with <code>proxy-*</code> when the request routes through your proxy.</Figcaption>
+<Figcaption>The <code>x-fetch-mode</code> response header ends in <code>-proxy</code> when the HTML comes through a proxy.</Figcaption>
 
 The proxy URL must be a valid [WHATWG URL](https://nodejs.org/api/url.html#url_the_whatwg_url_api). A bare `proxy` string is still accepted and treated as `proxy.url`. The supported format is:
 
@@ -59,7 +59,7 @@ Check these response headers to confirm a proxy was used:
 
 | Header | Expected value |
 |--------|---------------|
-| `x-fetch-mode` | Any value starting with `proxy-` (e.g. `prerender-proxy`, `fetch-proxy`) |
+| `x-fetch-mode` | Any value ending in `-proxy` (e.g. `prerender-proxy`, `fetch-proxy`) when the HTML came through a proxy |
 | `x-pricing-plan` | `pro`, which any request with an API key returns, the free one included |
 | `x-cache-status` | `BYPASS` on a fresh uncached request |
 
@@ -153,7 +153,9 @@ Proxy URLs contain credentials. Treat them the same as API keys:
 ```js
 import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({
+  apiKey: process.env.MICROLINK_API_KEY
+})
 
 const { title, description } = await microlink.metadata('https://example.com', {
   proxy: { url: process.env.PROXY_URL }
@@ -166,7 +168,7 @@ const { title, description } = await microlink.metadata('https://example.com', {
 
 | Error | Cause | Fix |
 |-------|-------|-----|
-| `EPROXYNEEDED` | The target blocked a request sent without an API key | Send an API key, the free one included, for the automatic proxy |
+| `EPROXYNEEDED` | An antibot block on a page's HTML, on a request without an API key | Send an API key, the free one included, so Microlink can retry through the proxy |
 | `EPROXY` | `proxy` parameter used without an API key | Send an API key, the free one included |
 | `EAUTH` | API key missing or invalid | Check your `x-api-key` header |
 | `EPRO` | Sent `x-api-key` to `api.microlink.io` | Use `pro.microlink.io` instead |

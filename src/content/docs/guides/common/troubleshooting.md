@@ -71,7 +71,7 @@ Open the response headers view in the interactive editor and look for:
 |--------|-------------------|
 | `x-cache-status` | `MISS` (fresh), `HIT` (cached), or `BYPASS` (forced) |
 | `x-cache-ttl` | Effective cache lifetime in milliseconds |
-| `x-fetch-mode` | `fetch`, `prerender`, `proxy-*`, or `skipped` |
+| `x-fetch-mode` | `fetch`, `prerender`, either one ending in `-proxy`, or `skipped` when no HTML was fetched |
 | `x-fetch-time` | Time spent fetching and rendering |
 | `x-pricing-plan` | Whether the request ran on `free` or `pro` |
 | `x-response-time` | Total request duration |

@@ -6,8 +6,8 @@ export const ProxyPrimerVisual = () => (
   <Diagram
     id='proxy-path'
     viewBox='0 0 960 280'
-    title='How Microlink routes a blocked request'
-    description='With an API key, a blocked request is retried through proxy tiers up to residential IPs. A request that is not blocked goes straight to the target.'
+    title='How Microlink routes a blocked page HTML request'
+    description='With an API key, a blocked page HTML request can be retried through proxy tiers up to residential IPs. A request that is not blocked goes straight to the target.'
   >
     <Connector x1={208} y1={140} x2={280} y2={140} />
     <Connector

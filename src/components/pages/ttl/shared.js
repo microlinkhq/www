@@ -110,10 +110,8 @@ export const EXAMPLES = {
     {
       id: 'with-proxy',
       title: 'Cache after proxy',
-      description:
-        'Keep hard-target results warm so you skip the proxy next time.',
+      description: 'A cache hit does not go through the proxy again.',
       snippet: sdkExample(`const md = await microlink.markdown(url, {
-  proxy: { location: 'fr' },
   ttl: '1d'
 })`)
     }

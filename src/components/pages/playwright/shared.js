@@ -189,7 +189,7 @@ export const COMPARISON = {
       href: '/features/proxy',
       microlink: 'Managed with a key',
       playwright: 'Bring your own',
-      note: 'Microlink resolves a proxy automatically with any API key, the free one included, and proxy.location pins the exit country. Playwright accepts a proxy server at launch.'
+      note: 'With any API key, the free one included, Microlink can retry blocked page HTML through a proxy, and proxy.location pins the exit country. Playwright accepts a proxy server at launch.'
     },
     {
       feature: 'Antibot reporting',

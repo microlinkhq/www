@@ -168,6 +168,6 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'Does automation compose with other products?',
-    text: 'Yes. The same options apply to screenshot, pdf, markdown and extract, and they stack with proxy, headers and ttl with any API key, so one call can emulate a device, unblock the target, and cache the result.'
+    text: 'Yes. The same options apply to screenshot, pdf, markdown and extract, and they stack with proxy, headers and ttl with any API key, so one call can emulate a device, use a chosen proxy, and cache the result.'
   }
 ])

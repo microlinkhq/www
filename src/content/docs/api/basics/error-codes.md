@@ -372,7 +372,7 @@ The URL provided uses antibot protection. Upgrade to a <ProBadge/> plan.
 
 **Solution**
 
-Send the request with an [API key](/docs/api/basics/authentication), the free one included. The [proxy](/docs/api/parameters/proxy) is then automatic.
+Send the request with an [API key](/docs/api/basics/authentication), the free one included. Microlink can then retry the page's HTML through the [proxy](/docs/api/parameters/proxy). Some sites may still block it.
 
 ## ERATE
 

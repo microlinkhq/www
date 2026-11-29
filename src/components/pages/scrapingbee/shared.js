@@ -139,7 +139,7 @@ export const COMPARISON = {
       href: '/features/proxy',
       microlink: true,
       scrapingbee: true,
-      note: 'Automatic proxy tiers up to residential IPs with any Microlink API key; ScrapingBee prices premium and stealth proxies per credit tier.'
+      note: 'With any Microlink API key, blocked page HTML can be retried through proxy tiers up to residential IPs; ScrapingBee prices premium and stealth proxies per credit tier.'
     },
     {
       feature: 'MCP server',
@@ -341,15 +341,16 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I bring my own proxy?',
-    text: 'Yes. Managed proxy routing is automatic with any API key, the free one included. Pass your own proxy server as proxy.url to route through a pool you already pay for. The x-fetch-mode response header confirms which path a request took.',
+    text: 'Yes. Pass your own proxy server as proxy.url with any API key, the free one included. If page HTML is still blocked, Microlink may retry it through its managed proxy. The x-fetch-mode response header shows how the HTML was fetched, not how a screenshot or PDF was routed.',
     answer: (
       <div>
-        Yes. Managed proxy routing is automatic with any API key, the free one
-        included. Pass your own proxy server as{' '}
-        <Link href='/docs/api/parameters/proxy/url'>proxy.url</Link> to route
-        through a pool you already pay for. The <code>x-fetch-mode</code>{' '}
-        response header confirms which path a request took. See{' '}
-        <Link href='/features/proxy'>proxy resolution</Link>.
+        Yes. Pass your own proxy server as{' '}
+        <Link href='/docs/api/parameters/proxy/url'>proxy.url</Link> with any
+        API key, the free one included. If page HTML is still blocked, Microlink
+        may retry it through its managed proxy. The <code>x-fetch-mode</code>{' '}
+        response header shows how the HTML was fetched, not how a screenshot or
+        PDF was routed. See <Link href='/features/proxy'>proxy resolution</Link>
+        .
       </div>
     )
   },

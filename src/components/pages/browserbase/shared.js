@@ -90,13 +90,13 @@ export const CAPABILITIES = {
     },
     {
       icon: ShieldIcon,
-      title: 'Blocked targets are named',
+      title: 'Blocked pages can be retried',
       description: (
         <>
-          <Link href='/features/antibot'>Antibot detection</Link> tells you
-          which of 30+ providers refused the request on every plan, and{' '}
-          <Link href='/features/proxy'>residential proxy resolution</Link>{' '}
-          reroutes it on Pro.
+          With any API key, the free one included, Microlink{' '}
+          <Link href='/features/antibot'>detects antibot blocks</Link> on page
+          HTML and can retry through{' '}
+          <Link href='/features/proxy'>proxy tiers</Link> up to residential IPs.
         </>
       )
     },
@@ -308,7 +308,7 @@ export const COMPARISON = {
       href: '/features/proxy',
       microlink: true,
       browserbase: true,
-      note: 'Automatic proxy tiers up to residential IPs with any Microlink API key, included in the request price. Browserbase bills proxy traffic per GB.'
+      note: 'With any Microlink API key, blocked page HTML can be retried through proxy tiers up to residential IPs, included in the request price. Screenshots and PDFs need proxy.location or proxy.url. Browserbase bills proxy traffic per GB.'
     },
     {
       feature: 'MCP server',
@@ -525,15 +525,16 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What happens on pages behind Cloudflare, DataDome, or Akamai?',
-    text: 'With any API key, the free one included, Microlink detects the block and retries through proxy tiers up to residential IPs, with no option to set. Without a key, the request fails with EPROXYNEEDED instead of failing silently. Browserbase also offers proxies, enabled per request and billed per GB.',
+    text: 'With any API key, the free one included, Microlink can detect a block on page HTML and retry through proxy tiers up to residential IPs. Without a key, a detected block returns EPROXYNEEDED. Screenshots and PDFs need proxy.location or proxy.url. Browserbase also offers proxies, enabled per request and billed per GB.',
     answer: (
       <>
         <div>
-          With any API key, the free one included, Microlink{' '}
-          <Link href='/features/antibot'>detects the block</Link> and retries
-          through <Link href='/features/proxy'>proxy tiers</Link> up to
-          residential IPs, with no option to set. Without a key, the request
-          fails with <b>EPROXYNEEDED</b> instead of failing silently.
+          With any API key, the free one included, Microlink can{' '}
+          <Link href='/features/antibot'>detect a block</Link> on page HTML and
+          retry through <Link href='/features/proxy'>proxy tiers</Link> up to
+          residential IPs. Without a key, a detected block returns{' '}
+          <b>EPROXYNEEDED</b>. Screenshots and PDFs need proxy.location or
+          proxy.url.
         </div>
         <div>
           Browserbase also offers proxies, enabled per request and billed per
