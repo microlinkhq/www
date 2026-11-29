@@ -7,16 +7,26 @@ const UNAVATAR_TOKEN_HOSTNAME = 'microlink.io'
 const TYPING_SETTLE_MS = 500
 const SAMPLE_SIZE = 32
 const PUBLIC_HOSTNAME = /^(?:[a-z0-9_-]+\.)+(?!\d+$)[a-z0-9][a-z0-9-]*[a-z0-9]$/
-const UNICODE_PUNCTUATION_IN_HOST =
-  /^https?:\/\/[^/?#]*[^\p{ASCII}\p{L}\p{M}\p{N}]/iu
+const AUTHORITY = /^https?:\/\/([^/?#]*)/iu
+const HOST_PUNCTUATION = /[^\p{ASCII}\p{L}\p{M}\p{N}]/u
 const PRIVATE_SUFFIX =
   /\.(arpa|corp|example|home|internal|intra|intranet|invalid|lan|local|localdomain|localhost|onion|private|svc|test)$/
 const NO_BRAND = { hostname: '', brand: null }
 
 const brandLoads = new Map()
 
+const decodedAuthority = url => {
+  const match = AUTHORITY.exec(url)
+  if (!match) return ''
+  try {
+    return decodeURIComponent(match[1])
+  } catch {
+    return match[1]
+  }
+}
+
 export const getBrandHostname = url => {
-  if (UNICODE_PUNCTUATION_IN_HOST.test(url)) return ''
+  if (HOST_PUNCTUATION.test(decodedAuthority(url))) return ''
   const hostname = getHostname(url).replace(/\.$/, '')
   return PUBLIC_HOSTNAME.test(hostname) && !PRIVATE_SUFFIX.test(hostname)
     ? hostname
