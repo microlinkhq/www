@@ -502,8 +502,8 @@ const FAQ_ITEMS = [
           custom JavaScript in a browser sandbox.
         </div>
         <div>
-          All twenty tools are available through natural language — no code, no
-          API calls, no configuration beyond the initial setup.
+          All twenty product tools are available through natural language: no
+          code, no API calls, no configuration beyond the initial setup.
         </div>
       </>
     )
@@ -650,7 +650,7 @@ const ProductInformation = () => (
 export const Head = () => (
   <Meta
     title='Microlink MCP — Web scraping & browser tools for AI agents'
-    description='Give Claude, Cursor, and any MCP client screenshots, PDFs, web scraping, markdown, metadata, media extraction, Lighthouse audits, and Google search. One config block, twenty tools, zero boilerplate.'
+    description='Give Claude, Cursor, and any MCP client screenshots, PDFs, web scraping, markdown, metadata, media extraction, Lighthouse audits, and Google search. One config block, twenty product tools, zero boilerplate.'
     noSuffix
     structured={[
       {
@@ -659,7 +659,7 @@ export const Head = () => (
         '@id': 'https://microlink.io/integrations/mcp',
         name: 'Microlink MCP',
         description:
-          'An MCP server that gives Claude, Cursor, and any AI client access to screenshots, PDFs, web scraping, markdown conversion, metadata, media extraction, Lighthouse audits, and structured Google search. One config block, twenty tools.',
+          'An MCP server that gives Claude, Cursor, and any AI client access to screenshots, PDFs, web scraping, markdown conversion, metadata, media extraction, Lighthouse audits, and structured Google search. One config block, twenty product tools.',
         url: 'https://microlink.io/integrations/mcp',
         applicationCategory: ['DeveloperApplication', 'API'],
         keywords: [
@@ -1541,7 +1541,7 @@ const McpPage = () => (
       css={theme({ px: 4, py: [5, 5, 6, 6] })}
       title={
         <Subhead css={theme({ width: '100%', textAlign: 'left' })}>
-          Twenty tools.{' '}
+          Twenty product tools.{' '}
           <span
             css={theme({
               display: 'block',

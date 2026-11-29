@@ -313,7 +313,7 @@ export const COMPARISON = {
     {
       feature: 'MCP server',
       href: '/integrations/mcp',
-      microlink: '20 tools',
+      microlink: '20 product tools',
       browserbase: '6 tools',
       note: 'Microlink tools each return a finished artifact. Browserbase tools drive a session: start, end, navigate, act, observe, extract.'
     },

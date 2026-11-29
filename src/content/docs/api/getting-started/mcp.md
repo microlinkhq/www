@@ -71,7 +71,7 @@ Once you've added the MCP to your favorite LLM client, try asking it to take a s
 - **microlink_create_checkout_session**: Start checkout for a paid plan.
 - **microlink_get_checkout_session**: Check the status of a checkout.
 
-Call `microlink_docs` before you use a tool with parameters that you don't know.
+Call `microlink_docs` before you use a product tool with parameters that you don't know. Product tools are the ones in the first three groups.
 
 ## Response format
 
@@ -80,7 +80,7 @@ When a call succeeds, the tool returns its result in `structuredContent.data`. F
 - `microlink_markdown` returns a Markdown string.
 - `microlink_screenshot` returns an object with the image `url`, `type`, `width`, `height`, and `size`.
 
-When a call fails, the server sets `isError` and returns the error in `content[0].text`. The text is either plain text or JSON with the cause in `message`. Some JSON errors also include a `hint` with the next step.
+When a call fails, the server sets `isError` to `true` and returns the error in `content[0].text`. The text is either plain text or JSON with the cause in `message`. Some JSON errors also include a `hint` with the next step.
 
 ## Prompt examples
 
