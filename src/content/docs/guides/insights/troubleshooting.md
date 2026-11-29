@@ -104,7 +104,7 @@ Some common errors point directly to setup issues:
 - `EAUTH` — the API key is missing or invalid.
 - `EPRO` — you sent `x-api-key` to `api.microlink.io` instead of `pro.microlink.io`.
 - `EHEADERS` — `headers` requires a <ProBadge /> plan.
-- `EPROXY` — `proxy` requires a <ProBadge /> plan.
+- `EPROXY`: `proxy` requires an API key, and the free one works.
 - `ETTL` or `ESTTL` — configurable cache parameters require a <ProBadge /> plan.
 - `ERATE` — you reached the free-tier or plan quota limit.
 

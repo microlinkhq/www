@@ -7,35 +7,35 @@ import { FEATURE_TOC } from 'components/patterns/FeatureStory/features'
 export const META = {
   title: 'Proxy API: Automatic Unblocker for Hard Targets',
   description:
-    'Add proxy: true to any Microlink request and traffic routes through residential IPs to bypass Cloudflare, DataDome and Akamai. EPROXYNEEDED tells you exactly when a target requires it.'
+    'With any API key, Microlink retries blocked requests through proxy tiers up to residential IPs. Automatic for Cloudflare, DataDome and Akamai.'
 }
 
 export const HERO = {
   title: 'Proxy Resolution',
   tag: 'PRO',
   description:
-    'One param. Hard targets. Add proxy: true and Microlink routes the request through residential IPs — the unblocker is automatic, no proxy list to manage.'
+    'No option to set. No proxy list to manage. With any API key, the free one included, Microlink retries blocked requests through proxy tiers up to residential IPs.'
 }
 
 export const OVERVIEW = {
-  title: 'The unblocker is a single option.',
+  title: 'The unblocker is automatic.',
   body: (
     <>
-      When a target blocks datacenter traffic, the API rejects with{' '}
-      <code>EPROXYNEEDED</code>. Pass{' '}
-      <Link href='/docs/api/parameters/proxy'>proxy: true</Link> on the same
-      request and Microlink routes through residential IPs automatically — or
-      pass your own proxy URL to bring your pool. Works on every product:
-      screenshot, markdown, extract, run.
+      When a target blocks a request sent with an API key, Microlink retries it
+      through proxy tiers up to residential IPs. Without a key, the request
+      fails with <code>EPROXYNEEDED</code>. Set{' '}
+      <Link href='/docs/api/parameters/proxy'>proxy</Link> only to pin a country
+      or bring your own pool. Works on every product: screenshot, markdown,
+      extract, run.
     </>
   ),
   bullets: [
-    'proxy: true routes through managed residential IPs — nothing to rotate',
-    'proxy.location pins the exit to a two-letter country code — default us',
+    'Blocked requests escalate through managed proxy tiers, with nothing to rotate',
+    'proxy.location pins the exit to a two-letter country code',
     'Bypasses Cloudflare, DataDome, Akamai and similar defenses',
-    'EPROXYNEEDED names the moment a target requires a proxy',
-    'Works on every product — screenshot, markdown, extract, run',
-    'BYO proxy: pass a proxy URL string instead of a boolean'
+    'EPROXYNEEDED tells you when a request without a key needs one',
+    'Works on every product: screenshot, markdown, extract, run',
+    'BYO proxy: pass your own server as proxy.url'
   ]
 }
 
@@ -44,16 +44,15 @@ export const PARAMS = {
   rows: [
     {
       name: 'proxy',
-      type: 'boolean | string | object',
+      type: 'string | object',
       description:
-        'true for the managed unblocker, { location }, or your own proxy URL.',
+        '{ location } to pin a country, or { url } for your own proxy. Leave it out for the automatic one.',
       href: '/docs/api/parameters/proxy'
     },
     {
       name: 'proxy.location',
       type: 'string',
-      description:
-        'Pin the residential exit to a two-letter country code. Default us.',
+      description: 'Pin the proxy exit to a two-letter country code.',
       href: '/docs/api/parameters/proxy/location'
     },
     {
@@ -65,7 +64,7 @@ export const PARAMS = {
     {
       name: 'EPROXYNEEDED',
       type: 'error code',
-      description: 'Signals the target refused a direct, non-proxied request.',
+      description: 'The target blocked a request sent without an API key.',
       href: '/docs/api/parameters/proxy'
     },
     {
@@ -83,29 +82,28 @@ export const EXAMPLES = {
     {
       id: 'auto-unblock',
       title: 'Auto-unblock',
-      description: 'proxy: true routes through residential IPs automatically.',
+      description: 'With an API key, blocked requests go through the proxy.',
       snippet: sdkExample(`const markdown = await microlink.markdown(
-  'https://hard-target.com/article',
-  { proxy: true }
+  'https://hard-target.com/article'
 )`)
     },
     {
       id: 'eproxyneded',
       title: 'Handle EPROXYNEEDED',
-      description: 'Catch the code, then retry the same call with a proxy.',
-      snippet: sdkExample(`try {
-  await microlink.metadata(url)
+      description: 'Start without a key, then retry blocked pages with one.',
+      snippet: sdkExample(`const keyless = createClient()
+
+try {
+  await keyless.metadata(url)
 } catch (error) {
-  if (error.code === 'EPROXYNEEDED') {
-    return microlink.metadata(url, { proxy: true })
-  }
+  if (error.code !== 'EPROXYNEEDED') throw error
+  await microlink.metadata(url)
 }`)
     },
     {
       id: 'pin-location',
       title: 'Pin the exit country',
-      description:
-        'proxy.location routes through a residential IP in that country.',
+      description: 'proxy.location routes the request through that country.',
       snippet: sdkExample(`const { title } = await microlink.metadata(url, {
   proxy: { location: 'fr' }
 })`)
@@ -113,19 +111,18 @@ export const EXAMPLES = {
     {
       id: 'byo-proxy',
       title: 'Bring your own proxy',
-      description: 'Pass a proxy URL string to route through your own pool.',
+      description: 'Pass proxy.url to route through your own pool.',
       snippet: sdkExample(`const { url } = await microlink.screenshot(
   'https://hard-target.com',
-  { proxy: process.env.PROXY_URL }
+  { proxy: { url: process.env.PROXY_URL } }
 )`)
     },
     {
       id: 'screenshot',
       title: 'Screenshot behind a wall',
-      description: 'Same unblocker on visual capture — one option.',
+      description: 'The same automatic unblocker on visual capture.',
       snippet: sdkExample(`const { url } = await microlink.screenshot(
-  'https://hard-target.com/pricing',
-  { proxy: true }
+  'https://hard-target.com/pricing'
 )`)
     },
     {
@@ -133,7 +130,6 @@ export const EXAMPLES = {
       title: 'Cache the unblocked result',
       description: 'ttl keeps repeat calls off the proxy path.',
       snippet: sdkExample(`const md = await microlink.markdown(url, {
-  proxy: true,
   ttl: '1d'
 })`)
     }
@@ -165,16 +161,16 @@ export const RELATED_USE_CASES = {
 
 export const FAQ_ITEMS = faqFromItems([
   {
-    question: 'What does proxy: true actually do?',
-    text: 'It routes your request through Microlink’s managed residential IP pool instead of a datacenter IP. There is no proxy list to maintain or rotate — Microlink picks and manages the exit for you.'
+    question: 'How does the automatic proxy work?',
+    text: 'When a target blocks a request sent with an API key, Microlink retries it through managed proxy tiers, up to residential IPs. There is no option to set and no proxy list to rotate.'
   },
   {
     question: 'When do I need a proxy?',
-    text: 'When a target refuses direct access, the API rejects with EPROXYNEEDED. That error is your signal to retry the same call with proxy: true. It typically appears on sites protected by Cloudflare, DataDome or Akamai.'
+    text: 'When a target blocks direct access, as sites behind Cloudflare, DataDome or Akamai often do. With an API key, the proxy starts automatically. Without one, the API returns EPROXYNEEDED, which is your signal to add a key.'
   },
   {
     question: 'Is proxy available on the free plan?',
-    text: 'The EPROXYNEEDED signal surfaces on every plan so you always know when a target needs a proxy. Actually routing through the residential unblocker with proxy: true is a Pro capability.'
+    text: 'Yes. Every API key, the free one included, comes with the automatic proxy, up to residential IPs. Requests without a key return EPROXYNEEDED when a target needs it.'
   },
   {
     question: 'Can I choose which country the proxy exits from?',
@@ -183,15 +179,14 @@ export const FAQ_ITEMS = faqFromItems([
         Yes. Pass{' '}
         <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
         with a two-letter country code such as fr or jp. The request routes
-        through a residential IP in that country. The default is us. location
-        and a custom proxy URL are exclusive.
+        through that country. location and a custom proxy URL are exclusive.
       </div>
     ),
-    text: 'Yes. Pass proxy.location with a two-letter country code such as fr or jp. The request routes through a residential IP in that country. The default is us. location and a custom proxy URL are exclusive.'
+    text: 'Yes. Pass proxy.location with a two-letter country code such as fr or jp. The request routes through that country. location and a custom proxy URL are exclusive.'
   },
   {
     question: 'Can I bring my own proxy?',
-    text: 'Yes. Instead of true, pass a proxy URL string and Microlink routes through your own pool while still handling the browser, retries and errors.'
+    text: 'Yes. Pass your proxy server as proxy.url and Microlink routes through your own pool while still handling the browser, retries and errors.'
   },
   {
     question: 'Does proxy compose with other options?',

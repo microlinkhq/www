@@ -43,7 +43,7 @@ export const EXAMPLES = {
       id: 'auto-resolve',
       title: 'Resolved automatically',
       description:
-        'On Pro, a named block is retried through a residential IP — no extra option.',
+        'With any API key, a named block is retried through proxy tiers up to residential IPs. No extra option.',
       snippet: sdkExample('const { title } = await microlink.metadata(url)')
     },
     {
@@ -95,15 +95,15 @@ export const FAQ_ITEMS = faqFromItems([
     question: 'How do I resolve a detected block?',
     answer: (
       <div>
-        On Pro, you do not retry it yourself. Microlink names the provider and
-        routes the same request through a residential{' '}
-        <Link href='/docs/api/parameters/proxy'>proxy</Link> automatically. Pin
-        the exit country with{' '}
+        With any API key, the free one included, you do not retry it yourself.
+        Microlink names the provider and retries the same request through{' '}
+        <Link href='/docs/api/parameters/proxy'>proxy</Link> tiers up to
+        residential IPs automatically. Pin the exit country with{' '}
         <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
         only when the target is geofenced or serves regional content.
       </div>
     ),
-    text: 'On Pro, you do not retry it yourself. Microlink names the provider and routes the same request through a residential proxy automatically. Pin the exit country with proxy.location only when the target is geofenced or serves regional content.'
+    text: 'With any API key, the free one included, you do not retry it yourself. Microlink names the provider and retries the same request through proxy tiers up to residential IPs automatically. Pin the exit country with proxy.location only when the target is geofenced or serves regional content.'
   },
   {
     question: 'Can I choose which country the proxy exits from?',

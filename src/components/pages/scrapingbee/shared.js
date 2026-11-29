@@ -139,7 +139,7 @@ export const COMPARISON = {
       href: '/features/proxy',
       microlink: true,
       scrapingbee: true,
-      note: 'Residential routing included on Microlink Pro; ScrapingBee prices premium and stealth proxies per credit tier.'
+      note: 'Automatic proxy tiers up to residential IPs with any Microlink API key; ScrapingBee prices premium and stealth proxies per credit tier.'
     },
     {
       feature: 'MCP server',
@@ -234,7 +234,7 @@ export const BILLING = {
       that fails, which narrows this spread when it works. Microlink has no
       multiplier to narrow: a rendered page and a proxied page are each one
       request against the plan you pick on <Link href='/pricing'>pricing</Link>,
-      proxy resolution is included on Pro, and a{' '}
+      proxy resolution is included with any API key, and a{' '}
       <Link href='/features/ttl'>cache hit</Link> costs nothing at all.
     </>
   )
@@ -341,14 +341,15 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I bring my own proxy?',
-    text: 'Yes. Pass proxy: true for managed residential routing, included on any Pro plan, or pass your own proxy server as a URL string to route through a pool you already pay for. The x-fetch-mode response header confirms which path a request took.',
+    text: 'Yes. Managed proxy routing is automatic with any API key, the free one included. Pass your own proxy server as proxy.url to route through a pool you already pay for. The x-fetch-mode response header confirms which path a request took.',
     answer: (
       <div>
-        Yes. Pass <code>proxy: true</code> for managed residential routing,
-        included on any <Link href='/pricing'>Pro</Link> plan, or pass your own
-        proxy server as a URL string to route through a pool you already pay
-        for. The <code>x-fetch-mode</code> response header confirms which path a
-        request took. See <Link href='/features/proxy'>proxy resolution</Link>.
+        Yes. Managed proxy routing is automatic with any API key, the free one
+        included. Pass your own proxy server as{' '}
+        <Link href='/docs/api/parameters/proxy/url'>proxy.url</Link> to route
+        through a pool you already pay for. The <code>x-fetch-mode</code>{' '}
+        response header confirms which path a request took. See{' '}
+        <Link href='/features/proxy'>proxy resolution</Link>.
       </div>
     )
   },

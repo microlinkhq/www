@@ -72,7 +72,7 @@ For the architecture in detail, see <Link href='/docs/guides/common/private-page
 
 If the target page returns a CAPTCHA, an antibot challenge, or `EPROXYNEEDED`, you need a proxy.
 
-Pro plans include **automatic proxy resolution** — the API detects the antibot provider and routes through the right pool without you setting `proxy` at all:
+Every API key, the free one included, comes with **automatic proxy resolution**: the API detects the antibot provider and routes through the right pool without you setting `proxy` at all:
 
 <MultiCodeEditorInteractive height={220} mqlCode={{
   url: 'https://difficult-target.example',
@@ -82,7 +82,7 @@ Pro plans include **automatic proxy resolution** — the API detects the antibot
   apiKey: 'YOUR_API_TOKEN'
 }} />
 
-<Figcaption>On a Pro plan, the API quietly resolves the antibot when it detects one. The <code>x-fetch-mode</code> response header will be prefixed with <code>proxy-</code>.</Figcaption>
+<Figcaption>With an API key, the API quietly resolves the antibot when it detects one. The <code>x-fetch-mode</code> response header will be prefixed with <code>proxy-</code>.</Figcaption>
 
 You can also pass your own proxy URL when you have a residential or country-specific service:
 

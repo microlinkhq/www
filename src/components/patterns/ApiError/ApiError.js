@@ -27,8 +27,8 @@ const FRAGMENTS = {
     <>
       Microlink detected anti-bot protection on this URL.
       <br />
-      Bypassing this restriction requires Microlink's{' '}
-      <LinkComponent>PRO plan</LinkComponent>.
+      Requests sent with <LinkComponent>an API key</LinkComponent>, the free one
+      included, go through the proxy automatically.
     </>
   ),
   EMPTY_MARKDOWN: LinkComponent => (

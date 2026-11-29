@@ -725,7 +725,7 @@ const CAPABILITIES = [
     ),
     title: 'Captures URLs behind Cloudflare and CAPTCHAs',
     description:
-      'Every URL is rendered through a real headless browser routed via a rotating residential proxy network. Cloudflare, DataDome, PerimeterX, hCaptcha, reCAPTCHA — pages behind antibot walls still come back with full metadata, so your previews stay perfect even when the source would block a scraper. Proxy rotation ships with every Pro plan.',
+      'Every URL is rendered through a real headless browser routed via a rotating residential proxy network. Cloudflare, DataDome, PerimeterX, hCaptcha, reCAPTCHA — pages behind antibot walls still come back with full metadata, so your previews stay perfect even when the source would block a scraper. Proxy rotation comes with any API key, the free one included.',
     links: [
       { label: 'Read about the proxy', href: '/docs/api/parameters/proxy' }
     ]

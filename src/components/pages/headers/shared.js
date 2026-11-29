@@ -118,11 +118,11 @@ export const EXAMPLES = {
     {
       id: 'with-proxy',
       title: 'Authenticate behind a proxy',
-      description: 'Combine forwarded headers with proxy resolution.',
+      description: 'Combine forwarded headers with a proxy exit country.',
       snippet: sdkExample(`const { url } = await microlink.screenshot(
   'https://protected.example.com/account',
   {
-    proxy: true,
+    proxy: { location: 'fr' },
     headers: { 'x-api-header-cookie': 'session=…' }
   }
 )`)

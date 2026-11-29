@@ -362,7 +362,7 @@ You need a <ProBadge/> plan for using [proxy](/docs/api/parameters/proxy) query 
 
 **Solution**
 
-See [pricing](/pricing) for upgrading your plan.
+Send the request with an [API key](/docs/api/basics/authentication). The free one works.
 
 ## EPROXYNEEDED
 
@@ -372,7 +372,7 @@ The URL provided uses antibot protection. Upgrade to a <ProBadge/> plan.
 
 **Solution**
 
-See [pricing](/pricing) for upgrading your plan.
+Send the request with an [API key](/docs/api/basics/authentication), the free one included. The [proxy](/docs/api/parameters/proxy) is then automatic.
 
 ## ERATE
 

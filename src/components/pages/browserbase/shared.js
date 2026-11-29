@@ -308,7 +308,7 @@ export const COMPARISON = {
       href: '/features/proxy',
       microlink: true,
       browserbase: true,
-      note: 'Residential routing on Microlink Pro, included in the request price. Browserbase bills proxy traffic per GB.'
+      note: 'Automatic proxy tiers up to residential IPs with any Microlink API key, included in the request price. Browserbase bills proxy traffic per GB.'
     },
     {
       feature: 'MCP server',
@@ -525,20 +525,19 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What happens on pages behind Cloudflare, DataDome, or Akamai?',
-    text: 'Antibot detection runs on every plan and tells you which of 30+ providers refused the request, and the EPROXYNEEDED signal says when a target needs a residential exit rather than failing silently. Routing through the managed residential pool with proxy: true is a Pro capability. Browserbase also offers proxies, enabled per request and billed per GB.',
+    text: 'With any API key, the free one included, Microlink detects the block and retries through proxy tiers up to residential IPs, with no option to set. Without a key, the request fails with EPROXYNEEDED instead of failing silently. Browserbase also offers proxies, enabled per request and billed per GB.',
     answer: (
       <>
         <div>
-          <Link href='/features/antibot'>Antibot detection</Link> runs on every
-          plan and tells you which of 30+ providers refused the request, and the{' '}
-          <b>EPROXYNEEDED</b> signal says when a target needs a residential exit
-          rather than failing silently.
+          With any API key, the free one included, Microlink{' '}
+          <Link href='/features/antibot'>detects the block</Link> and retries
+          through <Link href='/features/proxy'>proxy tiers</Link> up to
+          residential IPs, with no option to set. Without a key, the request
+          fails with <b>EPROXYNEEDED</b> instead of failing silently.
         </div>
         <div>
-          Routing through the managed residential pool with{' '}
-          <code>proxy: true</code> is a{' '}
-          <Link href='/features/proxy'>Pro capability</Link>. Browserbase also
-          offers proxies, enabled per request and billed per GB.
+          Browserbase also offers proxies, enabled per request and billed per
+          GB.
         </div>
       </>
     )

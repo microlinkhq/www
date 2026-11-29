@@ -113,7 +113,7 @@ export const EXAMPLES = {
       description:
         'Keep hard-target results warm so you skip the proxy next time.',
       snippet: sdkExample(`const md = await microlink.markdown(url, {
-  proxy: true,
+  proxy: { location: 'fr' },
   ttl: '1d'
 })`)
     }

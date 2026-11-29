@@ -24,11 +24,11 @@ describe('Jina Reader comparison claims', () => {
     expect(cache.note).not.toMatch(/5 minutes/)
   })
 
-  test('keeps managed proxy routing on Pro', () => {
+  test('includes managed proxy routing with any API key', () => {
     const proxy = row('Proxy for blocked targets')
-    expect(proxy.microlink).toBe('Managed on Pro')
-    expect(proxy.note).toMatch(/Pro capability/)
-    expect(proxy.note).not.toMatch(/free one included/)
+    expect(proxy.microlink).toBe('Managed with a key')
+    expect(proxy.note).toMatch(/any API key, the free one included/)
+    expect(proxy.note).not.toMatch(/Pro capability/)
   })
 
   test('credits Reader with a documented viewport', () => {

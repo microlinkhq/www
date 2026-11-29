@@ -1833,7 +1833,7 @@ const TOP_FAQ_ITEMS = [
   {
     question:
       'Can Microlink preview URLs behind Cloudflare, antibot walls, or CAPTCHAs?',
-    text: 'Yes. Microlink routes requests through a rotating residential proxy network and renders pages in a real headless browser, so it can fetch URLs protected by Cloudflare, DataDome, PerimeterX, hCaptcha, reCAPTCHA, and similar anti-bot systems. The response shape stays identical — title, description, image, logo, iframe — so URLs that would normally return 403 or block a scraper still come back with a usable preview. Proxy rotation is available on Pro plans.',
+    text: 'Yes. Microlink routes requests through a rotating residential proxy network and renders pages in a real headless browser, so it can fetch URLs protected by Cloudflare, DataDome, PerimeterX, hCaptcha, reCAPTCHA, and similar anti-bot systems. The response shape stays identical — title, description, image, logo, iframe — so URLs that would normally return 403 or block a scraper still come back with a usable preview. Proxy rotation comes with any API key, the free one included.',
     answer: (
       <>
         <div>
@@ -1846,8 +1846,8 @@ const TOP_FAQ_ITEMS = [
         <div>
           The response shape stays identical — title, description, image, logo,
           iframe — so URLs that would normally return <code>403</code> or block
-          a scraper still come back with a usable preview. Proxy rotation is
-          part of <Link href='/pricing'>Pro plans</Link>; see the{' '}
+          a scraper still come back with a usable preview. Proxy rotation comes
+          with any API key, the free one included; see the{' '}
           <Link href='/docs/api/parameters/proxy'>proxy parameter</Link> for
           configuration.
         </div>

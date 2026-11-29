@@ -17,7 +17,7 @@ Microlink is an API that turns any URL into structured data, screenshots, PDFs, 
 
 No infrastructure to manage. No browser to install. No [Puppeteer cluster to scale](/blog/how-we-cut-our-kubernetes-image-pull-from-111s-to-25s). You get a production-ready API that handles rendering, caching, and asset delivery out of the box. 
 
-Plus automatic proxy resolution on any <ProBadge /> plan to bypass IP blocking, CAPTCHAs, cookie banners, and other scraping shields, so you can reliably reach sites that actively resist automation.
+Plus automatic proxy resolution with any API key, the free one included, to bypass IP blocking, CAPTCHAs, cookie banners, and other scraping shields, so you can reliably reach sites that actively resist automation.
 
 ## The core idea
 
@@ -121,7 +121,7 @@ Microlink is the right tool when you need browser rendering without owning brows
 
 ### Automatic proxy resolution <ProBadge />
 
-Many websites actively block automated requests through IP rate limiting, CAPTCHAs, [anti-bot shields](/features/antibot), or geo-restrictions. With a <ProBadge /> plan, Microlink includes **automatic proxy resolution** — the API routes requests through rotating, high-quality proxies so you don't have to deal with blocking yourself.
+Many websites actively block automated requests through IP rate limiting, CAPTCHAs, [anti-bot shields](/features/antibot), or geo-restrictions. With any API key, the free one included, Microlink includes **automatic proxy resolution**: the API routes requests through rotating, high-quality proxies so you don't have to deal with blocking yourself.
 
 This means you can reliably extract data, take screenshots, or generate PDFs from sites that resist scraping, without configuring or paying for a separate proxy service. The proxy infrastructure is [well-tested against the top 500 most popular websites worldwide](/blog/microlink-proxy-how-it-works).
 
@@ -192,7 +192,7 @@ LLMs and autonomous agents need to interact with the web, but they face two prob
 
 ### Browse behind anti-bot shields
 
-Agents that call URLs directly get blocked by CAPTCHAs, IP rate limits, and bot-detection scripts. Because Microlink renders pages through a real browser with automatic proxy resolution on <ProBadge /> plans, the agent can reach virtually any site without managing proxies or solving challenges itself.
+Agents that call URLs directly get blocked by CAPTCHAs, IP rate limits, and bot-detection scripts. Because Microlink renders pages through a real browser with automatic proxy resolution on any API key, the agent can reach virtually any site without managing proxies or solving challenges itself.
 
 ### Save tokens with Markdown
 

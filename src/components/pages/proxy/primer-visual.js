@@ -7,7 +7,7 @@ export const ProxyPrimerVisual = () => (
     id='proxy-path'
     viewBox='0 0 960 280'
     title='How Microlink routes a blocked request'
-    description='A direct request that is blocked returns EPROXYNEEDED. proxy true retries through a residential IP and reaches the target.'
+    description='With an API key, a blocked request is retried through proxy tiers up to residential IPs. A request that is not blocked goes straight to the target.'
   >
     <Connector x1={208} y1={140} x2={280} y2={140} />
     <Connector
@@ -47,8 +47,8 @@ export const ProxyPrimerVisual = () => (
       width={200}
       height={64}
       tone='focal'
-      name='Residential'
-      note='proxy: true'
+      name='Proxy tiers'
+      note='any API key'
     />
   </Diagram>
 )

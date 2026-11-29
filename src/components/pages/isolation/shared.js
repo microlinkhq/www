@@ -104,7 +104,7 @@ await microlink.metadata('https://b.example')
       title: 'Same gate under Pro options',
       description: 'proxy, headers, and ttl still run inside the sandbox.',
       snippet: sdkExample(`const md = await microlink.markdown(url, {
-  proxy: true,
+  proxy: { location: 'fr' },
   headers: { 'x-api-header-cookie': 'session=…' },
   ttl: '1h'
 })
@@ -137,12 +137,12 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'Do these guarantees apply on the free plan?',
-    text: 'Yes. Per-request isolation and SSRF protection apply to every request on every plan, with no configuration required. They hold the same when you add proxy, headers, or ttl on Pro.',
+    text: 'Yes. Per-request isolation and SSRF protection apply to every request on every plan, with no configuration required. They hold the same when you add proxy, headers, or ttl with any API key.',
     answer: (
       <div>
         Yes. Per-request isolation and SSRF protection apply to every request on
         every plan, with no configuration required. They hold the same when you
-        add <ProxyHeadersTtlLinks ttlLabel='ttl' /> on Pro.
+        add <ProxyHeadersTtlLinks ttlLabel='ttl' /> with any API key.
       </div>
     )
   }

@@ -209,9 +209,9 @@ export const COMPARISON = {
     {
       feature: 'Proxy for blocked targets',
       href: '/features/proxy',
-      microlink: 'Managed on Pro',
+      microlink: 'Managed with a key',
       jina: 'Managed with a key, or your own',
-      note: 'Routing through the residential proxy is a Pro capability, and proxy.location pins the exit country. A blocked request returns EPROXYNEEDED on every plan. Reader takes x-proxy: auto or a country code with a key, or forwards through the proxy URL you pass in X-Proxy-Url.'
+      note: 'With any API key, the free one included, Microlink retries blocked requests through proxy tiers up to residential IPs, and proxy.location pins the exit country. Without a key, a blocked request returns EPROXYNEEDED. Reader takes x-proxy: auto or a country code with a key, or forwards through the proxy URL you pass in X-Proxy-Url.'
     },
     {
       feature: 'Antibot reporting',
@@ -395,15 +395,15 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is the free API key enough to evaluate it?',
-    text: `It covers ${FREE_PLAN_REQUESTS_PER_DAY} requests a day with markdown, screenshot, PDF, metadata, search, insights, the SDK, the edge cache and adblock. Residential proxy routing is a Pro capability. No credit card, and the allowance renews daily, so an evaluation picks up again the next morning.`,
+    text: `It covers ${FREE_PLAN_REQUESTS_PER_DAY} requests a day with markdown, screenshot, PDF, metadata, search, insights, the SDK, the edge cache, adblock and automatic proxy tiers up to residential IPs. No credit card, and the allowance renews daily, so an evaluation picks up again the next morning.`,
     answer: (
       <div>
         It covers {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day with
         markdown, screenshot, PDF, metadata, search,{' '}
-        <Link href='/insights'>insights</Link>, the SDK, the edge cache and
-        adblock. Residential <Link href='/features/proxy'>proxy</Link> routing
-        is a Pro capability. No credit card, and the allowance renews daily, so
-        an evaluation picks up again the next morning.
+        <Link href='/insights'>insights</Link>, the SDK, the edge cache, adblock
+        and automatic <Link href='/features/proxy'>proxy</Link> tiers up to
+        residential IPs. No credit card, and the allowance renews daily, so an
+        evaluation picks up again the next morning.
       </div>
     )
   }
