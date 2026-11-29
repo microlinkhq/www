@@ -32,7 +32,7 @@ export const WEBSITE_SCREENSHOT = [
     name: 'Screenshots without cookie banners or ads',
     cta: 'Block cookie banners and ads',
     blurb:
-      'Ads, trackers and consent popups are blocked before the page renders, and one option dismisses first-party banners.',
+      'Ads, trackers and consent popups are blocked before the page renders, and one option dismisses any banner that remains.',
     keywords: [
       'screenshot without cookie banner',
       'remove cookie consent popup screenshot',

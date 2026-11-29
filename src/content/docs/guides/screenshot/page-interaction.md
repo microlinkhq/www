@@ -23,7 +23,7 @@ If you need to capture the page exactly as a first-time visitor would see it, di
 
 <Figcaption>Set <code>adblock: false</code> when you explicitly want banners, ads, or consent flows to remain visible.</Figcaption>
 
-For first-party cookie banners that still slip through, use `click` or `styles` later in this guide.
+For cookie banners that still slip through, use `click` or `styles` later in this guide.
 
 ## Waiting for content
 

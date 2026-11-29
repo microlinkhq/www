@@ -1,6 +1,6 @@
 ---
 title: 'adblock'
-description: 'Block ads and trackers, and remove cookie banners, in screenshots, PDFs, and other Microlink API requests. Enabled by default.'
+description: 'Block ads and trackers, and dismiss recognized cookie banners, in screenshots, PDFs, and other browser-rendered requests. Enabled by default.'
 ---
 
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
@@ -9,15 +9,15 @@ import { Type } from 'components/markdown/Type'
 Type: <Type children='<boolean>'/><br/>
 Default: <Type children='true'/>
 
-It blocks third-party requests for ads, trackers, and cookie consent services on the target [url](/docs/api/parameters/url). It also dismisses the cookie banners that it recognizes.
+When a browser renders the target [url](/docs/api/parameters/url), `adblock` blocks third-party requests for ads, trackers, and cookie consent services. It also dismisses the cookie banners that it recognizes. It has no effect on requests that don't use a browser. See [prerender](/docs/api/parameters/prerender).
 
 <MultiCodeEditorInteractive 
   mqlCode={{ url: 'https://www.youtube.com', adblock: true }} 
 />
 
-These requests slow down the response and can cover the page with cookie banners.
+The blocked requests can slow down the response and cover the page with ads and cookie banners.
 
-The adblock engine is powered by [Ghostery](https://github.com/ghostery/adblocker).
+[Ghostery](https://github.com/ghostery/adblocker) powers the request blocking, and DuckDuckGo’s [autoconsent](https://github.com/duckduckgo/autoconsent) dismisses the banners.
 
 ## Take a screenshot without ads or cookie banners
 
@@ -38,7 +38,7 @@ For complete examples, see [how to take a screenshot without cookie banners or a
 
 ## Turn off adblock
 
-Set `adblock` to `false` to let the page load its ads, trackers, and cookie consent services:
+Set `adblock` to `false` to let the page load its ads, trackers, and cookie consent services, and to leave its cookie banners open:
 
 <MultiCodeEditorInteractive 
   mqlCode={{ url: 'https://www.gov.uk', screenshot: true, adblock: false }} 

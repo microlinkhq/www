@@ -3,12 +3,12 @@ export const CONTENT = {
   head: {
     title: 'Screenshot a website without cookie banners or ads',
     description:
-      'Get clean captures of any URL: consent scripts, trackers and ad networks are blocked before the page renders, and click or CSS removes first-party popups.'
+      'Get clean captures of any URL: consent scripts, trackers and ad networks are blocked before the page renders, and click or CSS removes remaining popups.'
   },
   hero: {
     title: 'Take a website screenshot without cookie banners, popups or ads',
     intro:
-      'A screenshot without a cookie banner is what every thumbnail, archive and monitoring job wants, and what a headless browser rarely delivers. Consent dialogs, newsletter popups and ad slots cover the content a human would reach in one click. The Screenshot API blocks the third-party noise by default with its built-in [adblock](/features/adblock) and gives you two options for anything the site ships itself.',
+      'A screenshot without a cookie banner is what every thumbnail, archive and monitoring job wants, and what a headless browser rarely delivers. Consent dialogs, newsletter popups and ad slots cover the content a human would reach in one click. The Screenshot API blocks the third-party noise by default with its built-in [adblock](/features/adblock) and gives you two options for anything that remains.',
     cta: { label: 'Start with the Screenshot API', href: '/screenshot' }
   },
   problem: {
@@ -33,13 +33,13 @@ export const CONTENT = {
       width: 1200,
       height: 750,
       caption:
-        'Generated live by the API call below with adblock at its default, so the consent service never loads.'
+        'Generated live by the API call below with adblock at its default, which dismisses the consent dialog before the capture.'
     }
   },
   how: {
     title: 'How to remove cookie consent popups and ads from a screenshot',
     intro:
-      'Work in layers: keep adblock on, click the consent button when the banner is first-party, and hide the wrapper with injected CSS when clicking is unreliable. The [page interaction guide](/docs/guides/screenshot/page-interaction) walks through each layer with live examples.',
+      'Work in layers: keep adblock on, click the consent button when a banner remains, and hide the wrapper with injected CSS when clicking is unreliable. The [page interaction guide](/docs/guides/screenshot/page-interaction) walks through each layer with live examples.',
     steps: [
       {
         label: '1 · Capture with adblock (the default)',
@@ -47,7 +47,7 @@ export const CONTENT = {
         note: 'adblock is true by default, so you can leave it out. Ads, trackers and third-party consent services are blocked before rendering, and the response carries the hosted image URL.'
       },
       {
-        label: '2 · Dismiss a first-party banner',
+        label: '2 · Dismiss a remaining banner',
         sdk: "const { url } = await microlink.screenshot('https://example.com', {\n  click: ['#cookie-accept', '.newsletter-close'],\n  waitForSelector: 'main'\n})",
         note: 'Selectors are clicked in array order, so you can close one layer before the next. [waitForSelector](/docs/api/parameters/waitForSelector) then holds the capture until the content you care about is visible.'
       },
@@ -68,7 +68,7 @@ export const CONTENT = {
       {
         name: 'adblock',
         href: '/docs/api/parameters/adblock',
-        note: 'Blocks third-party ad, tracker and cookie consent requests. On by default; set it to false to capture the page as a first-time visitor sees it.'
+        note: 'Blocks third-party ad, tracker and cookie consent requests and dismisses the cookie dialogs it recognizes. On by default; set it to false to capture the page as a first-time visitor sees it.'
       },
       {
         name: 'click',
@@ -98,7 +98,7 @@ export const CONTENT = {
         kicker: 'Network level',
         title: 'Blocked requests never render, so nothing shifts.',
         body: 'The adblock engine stops ad, tracker and consent service requests before the browser executes them. Those requests are not essential to the page, so skipping them also cuts response time. The layout you capture is the one the content was designed for.',
-        note: 'The engine is the open-source Cliqz adblocker running inside the capture browser, so the filtering happens before a single ad or consent script executes.'
+        note: 'The engine is the open-source Ghostery adblocker running inside the capture browser, so the requests it blocks never execute. DuckDuckGo’s autoconsent dismisses the cookie dialogs it recognizes.'
       },
       {
         kicker: 'Repeatable captures',
@@ -107,9 +107,9 @@ export const CONTENT = {
         note: 'The same default keeps documents readable in the [clean PDF recipe](/use-cases/website-to-pdf/clean-layout), since adblock applies to every request that renders a page.'
       },
       {
-        kicker: 'First-party escape hatch',
-        title: 'click and styles handle banners the site ships itself.',
-        body: 'Some publishers build the consent dialog into their own bundle. Click its accept button, or hide the wrapper with one CSS rule, then wait for the main content before capturing. No custom browser script is required.',
+        kicker: 'Custom dialog escape hatch',
+        title: 'click and styles handle banners adblock does not recognize.',
+        body: 'Some consent dialogs use markup and wording that match no known pattern. Click the accept button, or hide the wrapper with one CSS rule, then wait for the main content before capturing. No custom browser script is required.',
         note: 'When not to: if you need the consent flow itself in the picture, for compliance evidence or a UX review, set adblock to false and capture the page as a first-time visitor sees it.'
       }
     ]
@@ -129,7 +129,7 @@ export const CONTENT = {
       question:
         'Which cookie consent popups does the screenshot adblock remove?',
       answer:
-        'Popups injected by third-party consent management services are blocked at the network level, along with ad networks and trackers. Adblock also dismisses the dialogs it recognizes, including some built into the site’s own code. If one remains, dismiss it with click or hide it with styles.'
+        'Many popups injected by third-party consent management services are blocked at the network level, along with ad networks and trackers. Adblock also dismisses the dialogs it recognizes, including some built into the site’s own code. If one remains, dismiss it with click or hide it with styles.'
     },
     {
       question:
@@ -148,7 +148,7 @@ export const CONTENT = {
   cta: {
     headlinePrefix: 'Ready for',
     headlineAccent: 'clean screenshots',
-    body: 'Ads and consent popups are gone by default, and first-party banners take one option. Start on the free API key and capture your first clean page today.',
+    body: 'Ads and consent popups are gone by default, and any banner that remains takes one option. Start on the free API key and capture your first clean page today.',
     href: '/screenshot',
     label: 'Capture a clean screenshot'
   },
@@ -161,7 +161,7 @@ export const CONTENT = {
           'Request the screenshot with the default adblock setting so third-party ads, trackers and consent services are blocked before the page renders.'
       },
       {
-        title: 'Dismiss a first-party banner',
+        title: 'Dismiss a remaining banner',
         description:
           'Pass click with the selector of the accept button, and waitForSelector for the main content, so the banner is closed before the capture.'
       },
