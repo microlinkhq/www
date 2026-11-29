@@ -470,7 +470,7 @@ const Footer = ({ ...props }) => {
             onSubmit={onSubmit}
             css={theme({
               flexDirection: 'column',
-              alignItems: ['flex-start', 'flex-start', 'flex-end', 'flex-end'],
+              alignItems: 'flex-start',
               gap: 2
             })}
           >
