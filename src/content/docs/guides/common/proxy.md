@@ -25,9 +25,9 @@ Not every site needs one. Use a proxy when you encounter:
 
 Every API key, the free one included, comes with **[automatic proxy resolution](/features/proxy)**. You do not need to supply a proxy URL. When Microlink detects an antibot block on a page's HTML, it can retry the request through proxy tiers automatically. This covers metadata, Markdown, text, HTML and data extraction. Screenshots and PDFs only use a proxy when you set [proxy.location](/docs/api/parameters/proxy/location) or [proxy.url](/docs/api/parameters/proxy/url).
 
-Microlink identifies the specific antibot provider blocking your request and [routes it through a dedicated resolution path](/blog/antibot-detection-at-scale). Some sites may still block it. We test against the [Top 500](/blog/microlink-proxy-how-it-works) most popular websites worldwide.
+Microlink chooses proxy tiers based on the domain or the type of block. Read more about [antibot detection](/blog/antibot-detection-at-scale). Some sites may still block it. We test against the [Top 500](/blog/microlink-proxy-how-it-works) most popular websites worldwide.
 
-Check the `x-fetch-mode` response header to see how the HTML was fetched. A value ending in `-proxy` means it came through a proxy. The header doesn't show how a screenshot or PDF was routed:
+Check the `x-fetch-mode` response header to see how the HTML was fetched. A value ending in `-proxy` means the HTML fetch used a proxy. The header doesn't show how a screenshot or PDF was routed:
 
 ```bash
 x-fetch-mode: prerender-proxy
@@ -43,7 +43,7 @@ If you have a dedicated proxy service — for example a residential proxy with a
   apiKey: 'YOUR_API_TOKEN'
 }} />
 
-<Figcaption>The <code>x-fetch-mode</code> response header ends in <code>-proxy</code> when the HTML comes through a proxy.</Figcaption>
+<Figcaption>An <code>x-fetch-mode</code> value ending in <code>-proxy</code> means the HTML fetch used a proxy.</Figcaption>
 
 The proxy URL must be a valid [WHATWG URL](https://nodejs.org/api/url.html#url_the_whatwg_url_api). A bare `proxy` string is still accepted and treated as `proxy.url`. The supported format is:
 
@@ -59,7 +59,7 @@ Check these response headers to confirm a proxy was used:
 
 | Header | Expected value |
 |--------|---------------|
-| `x-fetch-mode` | Any value ending in `-proxy` (e.g. `prerender-proxy`, `fetch-proxy`) when the HTML came through a proxy |
+| `x-fetch-mode` | A value ending in `-proxy` (e.g. `prerender-proxy`, `fetch-proxy`) means the HTML fetch used a proxy |
 | `x-pricing-plan` | `pro`, which any request with an API key returns, the free one included |
 | `x-cache-status` | `BYPASS` on a fresh uncached request |
 

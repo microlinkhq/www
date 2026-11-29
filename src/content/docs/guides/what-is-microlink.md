@@ -192,7 +192,7 @@ LLMs and autonomous agents need to interact with the web, but they face two prob
 
 ### Browse behind anti-bot shields
 
-Agents that call URLs directly get blocked by CAPTCHAs, IP rate limits, and bot-detection scripts. Because Microlink renders pages through a real browser with automatic proxy resolution on any API key, Microlink can retry detected blocks on page HTML, so the agent doesn't have to manage proxies itself. Some sites may still block it.
+Agents that call URLs directly get blocked by CAPTCHAs, IP rate limits, and bot-detection scripts. With any API key, the free one included, Microlink can retry detected blocks on page HTML through a managed proxy. Some sites may still block it.
 
 ### Save tokens with Markdown
 

@@ -25,7 +25,7 @@ Pin the request to a country with [location](/docs/api/parameters/proxy/location
 
 The [url](/docs/api/parameters/proxy/url) must be a [WHATWG URL](https://nodejs.org/api/url.html#url_the_whatwg_url_api). A bare `proxy` string is still accepted and treated as `proxy.url`.
 
-You can ensure proxy is properly used checking `x-fetch-mode` header on response, whose value ends in <Type children="'-proxy'"/> when the HTML came through a proxy. It doesn't show how a screenshot or PDF was routed.
+Check the `x-fetch-mode` response header. A value ending in <Type children="'-proxy'"/> means the HTML fetch used a proxy. It doesn't show how a screenshot or PDF was routed.
 
 ```bash{5}
 HTTP/2 200

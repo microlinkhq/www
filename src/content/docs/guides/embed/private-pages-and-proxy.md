@@ -8,7 +8,7 @@ import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorI
 import { Link } from 'components/elements/Link'
 import ProBadge from 'components/patterns/ProBadge/ProBadge'
 
-Most embeds are for public pages. The hard cases are private dashboards, region-locked products, and sites that block headless browsers. Both require an API key, the free one included, to use `headers`, `x-api-header-*`, and `proxy`. They also need extra care because embed URLs are public by nature.
+Most embeds are for public pages. The hard cases are private dashboards, region-locked products, and sites that block headless browsers. The `headers` and `proxy` parameters need an API key, the free one included. Use `x-api-header-*` only from your server to forward credentials. Take extra care because embed URLs are public by nature.
 
 The shared patterns live in <Link href='/docs/guides/common/private-pages' children='private pages patterns' /> and <Link href='/docs/guides/common/proxy' children='proxy patterns' />. This page covers the embed-specific setup.
 
@@ -124,7 +124,7 @@ Render the resulting URL into your `<meta property="og:image">` for that locale.
 If `x-api-header-*` and `proxy` are both set and the embed still returns wrong content:
 
 - Confirm the cookie / token has not expired. Authenticated previews are only as fresh as the credential.
-- When HTML is fetched, check that `x-fetch-mode` ends in `-proxy`. The header doesn't show how a screenshot was routed, and it is `skipped` when no HTML is fetched.
+- Check `x-fetch-mode`. A value ending in `-proxy` means the HTML fetch used a proxy. The header doesn't show how a screenshot was routed, and it is `skipped` when no HTML is fetched.
 - Look for `EPROXYNEEDED` or `EAUTH` in the response body. See <Link href='/docs/api/basics/error-codes' children='error codes' />.
 
 For the rest, continue to <Link href='/docs/guides/embed/troubleshooting' children='troubleshooting' />.

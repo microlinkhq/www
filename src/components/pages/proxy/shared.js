@@ -33,7 +33,7 @@ export const OVERVIEW = {
     'Blocked page HTML requests can escalate through managed proxy tiers',
     'proxy.location pins the exit to a two-letter country code',
     'Detects Cloudflare, DataDome, Akamai and similar defenses',
-    'EPROXYNEEDED tells you when a request without a key needs one',
+    'EPROXYNEEDED: a block on page HTML, without an API key',
     'Automatic for metadata, markdown, text, HTML and extraction',
     'Screenshots and PDFs: set proxy.location or proxy.url'
   ]
@@ -64,7 +64,8 @@ export const PARAMS = {
     {
       name: 'EPROXYNEEDED',
       type: 'error code',
-      description: 'The target blocked a request sent without an API key.',
+      description:
+        'An antibot block on page HTML, on a request without an API key.',
       href: '/docs/api/parameters/proxy'
     },
     {

@@ -28,7 +28,7 @@ const PAID_ONLY = [
 ].map(source => new RegExp(source, 'i'))
 
 const REJECTED_OPTION =
-  /(?:^|[{,(\s])['"]?proxy['"]?\s*:\s*true\b|\bproxy=\{?true\b/
+  /(?<![\w$.-])['"]?proxy['"]?\s*:\s*true\b|\bproxy=\{?true\b/
 
 const toProse = source =>
   source
@@ -106,7 +106,10 @@ describe('the rejected option check', () => {
     "{ 'proxy': true }",
     '{"proxy": true}',
     'proxy={true}',
-    '?url=x&proxy=true'
+    '?url=x&proxy=true',
+    '<code>proxy: true</code>',
+    '`proxy: true`',
+    "note='proxy: true'"
   ])('catches: %s', code => {
     expect(rejectedOption(code)).toBeTruthy()
   })
