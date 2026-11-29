@@ -201,7 +201,7 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'Does adblock apply to every product?',
-    text: 'Yes. adblock acts at the browser level before the page renders, so screenshots, PDFs, markdown, metadata and structured data extraction all start from the same clean page.'
+    text: 'Yes, whenever a browser renders the page. Screenshots and PDFs always use one. Markdown, metadata and structured data extraction use one when the page needs it, and adblock has no effect when they don’t.'
   },
   {
     question: 'A cookie banner still appears in my screenshot. Why?',
