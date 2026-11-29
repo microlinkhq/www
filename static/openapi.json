@@ -55,7 +55,7 @@
             "name": "adblock",
             "in": "query",
             "required": false,
-            "description": "Improve performance and reduce response times by blocking non-essential advertisements, trackers, and cookie banners.",
+            "description": "Block ads, trackers, and third-party cookie banners in screenshots, PDFs, and other Microlink API requests. Enabled by default.",
             "schema": {
               "type": "boolean"
             },
