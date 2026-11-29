@@ -62,6 +62,11 @@ describe('loadBrand', () => {
     })
   })
 
+  test('encodes the hostname in the icon url', async () => {
+    await loadBrand('a b.test')
+    expect(requested[0].src).toContain('/domain/a%20b.test?')
+  })
+
   test('asks for a missing icon to fail and for pixels it can read', async () => {
     await loadBrand('cors.test')
     expect(new URL(requested[0].src).searchParams.get('fallback')).toBe('false')

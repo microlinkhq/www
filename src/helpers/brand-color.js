@@ -73,10 +73,7 @@ export const dominantColor = pixels => {
 const readableOn = (background, color) => {
   let readable = color
   let strength = 1
-  while (
-    strength > 0 &&
-    getContrast(readable, background) < MIN_TEXT_CONTRAST
-  ) {
+  while (getContrast(readable, background) < MIN_TEXT_CONTRAST) {
     strength -= DARKEN_STEP
     readable = mix(Math.max(strength, 0), color, 'black')
   }

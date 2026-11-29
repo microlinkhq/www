@@ -34,6 +34,15 @@ describe('dominantColor', () => {
       [30, 230, 20, 0, 255]
     ]
     expect(dominantColor(pixels(...reds, [50, 0, 0, 230, 255]))).toBe('#e60a0a')
+    expect(
+      dominantColor(
+        pixels(
+          [30, 200, 0, 50, 255],
+          [30, 200, 50, 0, 255],
+          [50, 0, 0, 220, 255]
+        )
+      )
+    ).toBe('#c81919')
   })
 
   test('keeps shades of one color together across a gradient', () => {
@@ -46,6 +55,24 @@ describe('dominantColor', () => {
         )
       )
     ).toBe('#ff4100')
+  })
+
+  test('keeps greens together when neither shade outweighs another color', () => {
+    const other = [40, 220, 20, 20, 255]
+    expect(
+      dominantColor(pixels([25, 0, 90, 0, 255], [25, 90, 240, 0, 255], other))
+    ).toBe('#41c700')
+    expect(dominantColor(pixels([25, 0, 90, 0, 255], other))).toBe('#dc1414')
+    expect(dominantColor(pixels([25, 90, 240, 0, 255], other))).toBe('#dc1414')
+  })
+
+  test('keeps blues together when neither shade outweighs another color', () => {
+    const other = [40, 220, 20, 20, 255]
+    expect(
+      dominantColor(pixels([25, 10, 0, 80, 255], [25, 100, 0, 250, 255], other))
+    ).toBe('#4e00d1')
+    expect(dominantColor(pixels([25, 10, 0, 80, 255], other))).toBe('#dc1414')
+    expect(dominantColor(pixels([25, 100, 0, 250, 255], other))).toBe('#dc1414')
   })
 
   test('merges the shades on both sides of the middle one', () => {
