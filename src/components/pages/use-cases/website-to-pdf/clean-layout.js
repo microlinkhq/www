@@ -122,7 +122,7 @@ export const CONTENT = {
     {
       question: 'Why does my PDF still show a cookie banner?',
       answer:
-        'The banner is probably first-party, built into the site’s own code rather than injected by a consent service, so it is not a third-party request adblock can stop. Hide it with styles, for example .cookie-banner { display: none !important }, or dismiss it with click before printing.'
+        'It is probably a custom banner that adblock does not recognize. Hide it with styles, for example .cookie-banner { display: none !important }, or dismiss it with click before printing.'
     },
     {
       question:

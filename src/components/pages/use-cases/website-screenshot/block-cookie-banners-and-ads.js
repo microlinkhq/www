@@ -17,7 +17,7 @@ export const CONTENT = {
     paragraphs: [
       'An automated browser is always a first-time visitor: no stored consent, no dismissed popup, no ad preferences. Every capture gets the full consent wall, and the article, the product or the dashboard you wanted sits dimmed behind it.',
       'The usual fixes are fragile. A fixed delay does not remove anything. A script that hunts for an “Accept” button breaks when the label, the language or the vendor changes. And because ads and consent scripts load late and shift the layout, two captures of the same URL taken an hour apart rarely match.',
-      'The [adblock](/docs/api/parameters/adblock) parameter, enabled by default, stops third-party requests for advertisements, trackers and cookie consent services at the network level, before the page renders. A banner built into the site’s own code is not a third-party request, so it needs a [click](/docs/api/parameters/click) on its button or a rule injected with [styles](/docs/api/parameters/styles). Both are one parameter away.'
+      'The [adblock](/docs/api/parameters/adblock) parameter, enabled by default, stops third-party requests for advertisements, trackers and cookie consent services at the network level, before the page renders. It also dismisses the cookie dialogs it recognizes. If a custom dialog remains, use [click](/docs/api/parameters/click) on its button or hide it with [styles](/docs/api/parameters/styles).'
     ],
     figure: {
       request: {
@@ -118,7 +118,7 @@ export const CONTENT = {
     {
       question: 'How do I take a screenshot without the cookie banner?',
       answer:
-        'Most of the time you do nothing: adblock is on by default and blocks third-party consent services before the page renders. If a banner still shows, it is first-party, so add click with the selector of its accept button or hide it with a styles rule.'
+        'Most of the time you do nothing: adblock is on by default, blocks third-party consent services before the page renders and dismisses the cookie dialogs it recognizes. If a banner still shows, add click with the selector of its accept button or hide it with a styles rule.'
     },
     {
       question: 'Do I need to enable adblock to get ad-free screenshots?',
@@ -129,7 +129,7 @@ export const CONTENT = {
       question:
         'Which cookie consent popups does the screenshot adblock remove?',
       answer:
-        'Popups injected by third-party consent management services are blocked at the network level, along with ad networks and trackers. A dialog built into the site’s own code is not a third-party request, so dismiss it with click or hide it with styles.'
+        'Popups injected by third-party consent management services are blocked at the network level, along with ad networks and trackers. Adblock also dismisses the dialogs it recognizes, including some built into the site’s own code. If one remains, dismiss it with click or hide it with styles.'
     },
     {
       question:

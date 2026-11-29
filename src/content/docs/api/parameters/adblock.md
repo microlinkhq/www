@@ -1,6 +1,6 @@
 ---
 title: 'adblock'
-description: 'Block ads, trackers, and third-party cookie banners in screenshots, PDFs, and other Microlink API requests. Enabled by default.'
+description: 'Block ads and trackers, and remove cookie banners, in screenshots, PDFs, and other Microlink API requests. Enabled by default.'
 ---
 
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
@@ -9,7 +9,7 @@ import { Type } from 'components/markdown/Type'
 Type: <Type children='<boolean>'/><br/>
 Default: <Type children='true'/>
 
-It blocks third-party requests for ads, trackers, and cookie consent services on the target [url](/docs/api/parameters/url).
+It blocks third-party requests for ads, trackers, and cookie consent services on the target [url](/docs/api/parameters/url). It also dismisses the cookie banners that it recognizes.
 
 <MultiCodeEditorInteractive 
   mqlCode={{ url: 'https://www.youtube.com', adblock: true }} 
@@ -17,19 +17,19 @@ It blocks third-party requests for ads, trackers, and cookie consent services on
 
 These requests slow down the response and can cover the page with cookie banners.
 
-The adblock engine is powered by [Cliqz](https://github.com/cliqz-oss/adblocker).
+The adblock engine is powered by [Ghostery](https://github.com/ghostery/adblocker).
 
 ## Take a screenshot without ads or cookie banners
 
 Add [screenshot](/docs/api/parameters/screenshot) to your request. `adblock` is on by default, so you don't need to set it:
 
 <MultiCodeEditorInteractive 
-  mqlCode={{ url: 'https://www.ft.com', screenshot: true }} 
+  mqlCode={{ url: 'https://www.gov.uk', screenshot: true }} 
 />
 
 ## Remove remaining banners
 
-`adblock` doesn't block a banner built into the site's own code. Use one of these parameters instead:
+`adblock` can't recognize every cookie banner. If one remains, use one of these parameters:
 
 - [click](/docs/api/parameters/click) clicks the banner's accept or close button.
 - [styles](/docs/api/parameters/styles) hides the banner with CSS.
@@ -41,5 +41,5 @@ For complete examples, see [how to take a screenshot without cookie banners or a
 Set `adblock` to `false` to let the page load its ads, trackers, and cookie consent services:
 
 <MultiCodeEditorInteractive 
-  mqlCode={{ url: 'https://www.ft.com', screenshot: true, adblock: false }} 
+  mqlCode={{ url: 'https://www.gov.uk', screenshot: true, adblock: false }} 
 />
