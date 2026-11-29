@@ -15,7 +15,7 @@ const unit = {
   oxc: { lang: 'jsx' as const, include: /\.js$/, exclude: /node_modules/ },
   resolve: {
     alias: [
-      { find: /^(theme|components|helpers)(\/|$)/, replacement: `${SRC}/$1$2` },
+      { find: /^(theme|components|data|helpers)(\/|$)/, replacement: `${SRC}/$1$2` },
       {
         find: /^.*\/data\/analytics\.json$/,
         replacement: `${FIXTURES}/analytics.json`

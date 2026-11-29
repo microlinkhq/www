@@ -31,9 +31,9 @@ import {
 } from './composer'
 import { CopyPromptAction } from './copy-prompt'
 import { ExampleChips } from './example-chips'
-import { HeroGradientDefs } from './gradient-defs'
 import { HeroHeadline } from './headline'
 import { fadeIn, reduceMotion } from './primitives'
+import { promptSegments } from './prompt-segments'
 import { riseIn } from 'helpers/rise-in'
 import {
   INITIAL_REQ,
@@ -45,6 +45,7 @@ import {
 import { ResultPanel } from './result-panel'
 import { StatusLine } from './status-line'
 import { useAttractCycle } from './use-attract-cycle'
+import { getBrandHostname, useDomainBrand } from './use-domain-brand'
 import { useMenuBehavior } from './use-menu-behavior'
 import { useRunRequest } from './use-run-request'
 
@@ -201,16 +202,17 @@ const Hero = () => {
   const liveStatus = requestStatus(req)
   const canRun = dText.trim().length > 0 && req.status !== 'loading'
 
-  const dSegments = useMemo(() => {
-    const { raw } = parseLocal(dText)
-    const index = raw ? dText.indexOf(raw) : -1
-    if (index === -1) return { before: dText, url: '', after: '' }
-    return {
-      before: dText.slice(0, index),
-      url: raw,
-      after: dText.slice(index + raw.length)
-    }
-  }, [dText])
+  const dSegments = useMemo(
+    () => promptSegments(dText, D.vertical),
+    [dText, D.vertical]
+  )
+
+  const brandHostname = useMemo(
+    () =>
+      D.vertical === 'search' ? '' : getBrandHostname(parseLocal(dText).url),
+    [dText, D.vertical]
+  )
+  const brand = useDomainBrand(brandHostname)
 
   const handleRun = () => {
     if (!canRun) return
@@ -316,7 +318,6 @@ const Hero = () => {
 
   return (
     <Section id='hero' ref={sectionRef}>
-      <HeroGradientDefs />
       <Overlay start='60%' />
       <Content>
         <HeroBadge />
@@ -340,6 +341,7 @@ const Hero = () => {
           chipRef={chipRef}
           menuRef={menuRef}
           dSegments={dSegments}
+          brand={brand}
           isFocused={isFocused}
           dText={dText}
           D={D}

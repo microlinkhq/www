@@ -288,6 +288,7 @@ export {
   INSTALL_COMMENT,
   CODE_TAB,
   PROMPTS,
+  PARSE_RULES,
   parseLocal,
   DEFAULT_URLS,
   CYCLE,

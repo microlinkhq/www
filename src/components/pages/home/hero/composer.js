@@ -2,17 +2,24 @@ import Box from 'components/elements/Box'
 import { Button } from 'components/elements/Button/Button'
 import Flex from 'components/elements/Flex'
 import { blink } from 'components/keyframes'
-import { escText } from 'helpers/link-card'
 import { transition, theme, colors } from 'theme'
 import { rgba } from 'polished'
 import React from 'react'
 import styled, { css } from 'styled-components'
 
+import { brandVars, composerHtml } from './composer-html'
 import { GlyphBadge, VertGlyph, reduceMotion } from './primitives'
 import { VerticalMenu } from './vertical-menu'
 
 const RUN_BUTTON_PADDING = '12px'
 const CONTROL_RADIUS = '10px'
+const EDITOR_LINE_HEIGHT = '30px'
+const CHIP_HEIGHT = '28px'
+const CHIP_ICON_SIZE = '18px'
+
+const GLOBE_ICON = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${colors.gray6}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`
+)}")`
 
 const composerFocus = css`
   ${theme({
@@ -58,10 +65,11 @@ const ComposerEditor = styled.div`
   ${theme({
     width: '100%',
     fontFamily: 'sans',
-    fontSize: '18px',
+    fontSize: ['16px', '16px', '18px', '18px'],
+    lineHeight: EDITOR_LINE_HEIGHT,
     color: 'black',
     pt: '18px',
-    px: '18px',
+    px: [2, 2, '18px', '18px'],
     pb: '10px',
     whiteSpace: 'pre',
     overflowX: 'auto',
@@ -77,16 +85,51 @@ const ComposerEditor = styled.div`
     ${theme({ color: 'gray4' })};
   }
 
+  [data-action-tag],
   [data-url-tag] {
-    text-shadow: rgba(0, 0, 0, 0.05) 0px 1px;
+    ${theme({ border: 1, borderRadius: '8px' })};
+  }
+
+  [data-action-tag] {
+    ${theme({
+      display: 'inline',
+      pt: ['3px', '3px', '2px', '2px'],
+      pb: '3px',
+      px: '6px',
+      borderColor: 'indigo2',
+      backgroundColor: 'indigo0',
+      color: 'indigo8'
+    })};
+  }
+
+  [data-url-tag] {
+    transition: color ${transition.short}, background-color ${transition.short},
+      border-color ${transition.short};
     ${theme({
       display: 'inline-flex',
       alignItems: 'center',
-      gap: '4px',
-      color: 'secondary',
-      fontFamily: 'mono',
-      fontWeight: 'normal',
-      px: '4px'
+      gap: '6px',
+      boxSizing: 'border-box',
+      height: CHIP_HEIGHT,
+      verticalAlign: 'top',
+      mt: '1px',
+      pl: '5px',
+      pr: '8px',
+      borderColor: `var(--brand-border, ${colors.gray3})`,
+      backgroundColor: `var(--brand-background, ${colors.gray1})`,
+      color: `var(--brand-color, ${colors.gray8})`
+    })};
+  }
+
+  [data-url-tag]::before {
+    content: '';
+    background: white var(--brand-icon, ${GLOBE_ICON}) center / contain
+      no-repeat;
+    ${theme({
+      flex: 'none',
+      width: CHIP_ICON_SIZE,
+      height: CHIP_ICON_SIZE,
+      borderRadius: '4px'
     })};
   }
 
@@ -121,32 +164,16 @@ const ComposerEditor = styled.div`
   }
 
   ${reduceMotion} {
+    [data-url-tag] {
+      transition: none;
+    }
+
     [data-caret] {
       animation: none;
       opacity: 1;
     }
   }
 `
-
-const CLOSE_ICON_SVG =
-  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>'
-
-const composerHtml = (segments, { caret }) => {
-  let html = ''
-  if (segments.before) html += escText(segments.before)
-  if (segments.url) {
-    html +=
-      '<span data-url-tag contenteditable="false">' +
-      escText(segments.url) +
-      '<span data-url-action role="button" tabindex="-1" aria-label="Remove URL">' +
-      CLOSE_ICON_SVG +
-      '</span>' +
-      '</span>'
-  }
-  if (segments.after) html += escText(segments.after)
-  if (caret) html += '<span data-caret aria-hidden="true"></span>'
-  return html
-}
 
 export const readComposerText = el =>
   (el.textContent || '').replace(/\u00a0/g, ' ').replace(/[\r\n]+/g, ' ')
@@ -241,6 +268,7 @@ export const HeroComposer = ({
   chipRef,
   menuRef,
   dSegments,
+  brand,
   isFocused,
   dText,
   D,
@@ -268,6 +296,7 @@ export const HeroComposer = ({
       aria-label='Tell Microlink what to do'
       data-placeholder='Tell Microlink what to do…'
       spellCheck={false}
+      style={brandVars(brand)}
       onInput={onEditorInput}
       onPaste={onEditorPaste}
       onMouseDown={e => {
