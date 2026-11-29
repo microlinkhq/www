@@ -308,7 +308,7 @@ export const INDUSTRIES = [
       title: 'What you still build',
       paragraphs: [
         'Microlink is the web layer, not the agent. Choosing when to search, ranking sources, chunking Markdown for a vector store and writing the final answer stay in your framework of choice.',
-        'Every request runs in a fresh, isolated browser, so there is no session to leak between users. The [MCP server](/integrations/mcp) exposes search, Markdown, text, metadata, screenshots, PDFs and browser functions to Claude, Cursor and other MCP clients without writing tool code.'
+        'When a request needs a browser, it gets a fresh, isolated one, so there is no session to leak between users. The [MCP server](/integrations/mcp) exposes search, Markdown, text, metadata, screenshots, PDFs and browser functions to Claude, Cursor and other MCP clients without writing tool code.'
       ]
     },
     faq: [

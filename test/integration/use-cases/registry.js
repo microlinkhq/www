@@ -26,6 +26,7 @@ const HUB_TITLE_LENGTH = [20, 58]
 const DESCRIPTION_LENGTH = [70, 155]
 const FAQ_LENGTH = [3, 5]
 const RELATED_LENGTHS = [3, 6]
+const AI_AGENTS_PATH = '/use-cases/industries/ai-agents'
 const INLINE_LINK = /\[[^\]]+\]\((\/[^)\s]*)\)/g
 const BANNED_TEXT = [
   ['—', 'an em dash'],
@@ -347,11 +348,16 @@ describe('industry hubs', () => {
     expect(page).toContain('<IndustryHub')
   })
 
-  test('the AI agents page is linked from use cases', () => {
-    const link = '](/use-cases/industries/ai-agents)'
-    expect(
-      walk(CONTENT_DIR).filter(file => read(file).includes(link))
-    ).not.toEqual([])
+  test.each(['search-api/rag-grounding', 'website-to-markdown/llm-context'])(
+    '%s links to the AI agents page',
+    slug => {
+      expect(inlineLinksOf(contents.get(slug))).toContain(AI_AGENTS_PATH)
+    }
+  )
+
+  test('the MCP page links to the AI agents page', () => {
+    const page = read(path.join(SITE_PAGES_DIR, 'integrations', 'mcp.js'))
+    expect(page).toContain(`href='${AI_AGENTS_PATH}'`)
   })
 
   test.each(INDUSTRIES)('$slug head copy fits the SEO budgets', industry => {
