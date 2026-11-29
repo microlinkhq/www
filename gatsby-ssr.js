@@ -9,6 +9,7 @@ const VA_SCRIPT = isDevelopment
   : '/_vercel/insights/script.js'
 
 const GA_TRACKING_ID = 'G-4MN95ELTLZ'
+const GOOGLE_ADS_ID = 'AW-995309533'
 const CONSENT_STORAGE_KEY = 'microlink-cookie-consent'
 
 exports.onRenderBody = ({ setHeadComponents, setPostBodyComponents }) => {
@@ -27,7 +28,8 @@ var consent='granted';try{if(localStorage.getItem('${CONSENT_STORAGE_KEY}')==='d
 gtag('consent','default',{ad_storage:consent,ad_user_data:consent,ad_personalization:consent,analytics_storage:consent});
 gtag('set','ads_data_redaction',consent==='denied');
 gtag('js',new Date());
-gtag('config','${GA_TRACKING_ID}');`
+gtag('config','${GA_TRACKING_ID}');
+gtag('config','${GOOGLE_ADS_ID}');`
         }}
       />
     ])
