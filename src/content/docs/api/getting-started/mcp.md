@@ -80,7 +80,7 @@ When a call succeeds, the tool returns its result in `structuredContent.data`. F
 - `microlink_markdown` returns a Markdown string.
 - `microlink_screenshot` returns an object with the image `url`, `type`, `width`, `height`, and `size`.
 
-When a call fails, the tool sets `isError` and returns the error in `content[0].text`. Invalid arguments return plain text. Other errors return JSON with the cause in `message`. Some also include a `hint` with the next step.
+When a call fails, the server sets `isError` and returns the error in `content[0].text`. The text is either plain text or JSON with the cause in `message`. Some JSON errors also include a `hint` with the next step.
 
 ## Prompt examples
 
