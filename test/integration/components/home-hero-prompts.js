@@ -10,6 +10,10 @@ const { source: composer, slice: composerSlice } = sourceHarness(
   'src/components/pages/home/hero/composer.js'
 )
 
+const { source: composerMarkup } = sourceHarness(
+  'src/components/pages/home/hero/composer-html.js'
+)
+
 const { source: hero, slice: heroSlice } = sourceHarness(
   'src/components/pages/home/hero/index.js'
 )
@@ -107,15 +111,21 @@ describe('home hero prompts', () => {
   test('composer renders the URL as an atomic chip in a contenteditable', () => {
     expect(composer).toContain('contentEditable')
     expect(composer).toContain('composerHtml(dSegments')
-    expect(composer).toContain('contenteditable="false"')
+    expect(composerMarkup).toContain('contenteditable="false"')
     expect(composer).toContain('dangerouslySetInnerHTML')
-    const editor = composerSlice('const ComposerEditor', 'const CLOSE_ICON_SVG')
+    const editor = composerSlice(
+      'const ComposerEditor',
+      'export const readComposerText'
+    )
     expect(editor).toContain('[data-url-tag]')
     expect(editor).not.toContain('grape')
   })
 
   test('editor focus shows on the composer ring, never as the global focus outline', () => {
-    const editor = composerSlice('const ComposerEditor', 'const CLOSE_ICON_SVG')
+    const editor = composerSlice(
+      'const ComposerEditor',
+      'export const readComposerText'
+    )
     const focusRule = editor.slice(0, editor.indexOf('}') + 1)
     expect(focusRule).toMatch(/&:focus-visible\s*\{\s*outline: none;/)
     expect(composer).toContain("&:has([contenteditable='true']:focus)")
@@ -124,21 +134,56 @@ describe('home hero prompts', () => {
     )
   })
 
-  test('url chip uses the docs inline-code style', () => {
-    const editor = composerSlice('const ComposerEditor', 'const CLOSE_ICON_SVG')
-    const tag = editor.slice(editor.indexOf('[data-url-tag]'))
-    expect(tag).toContain("color: 'secondary'")
-    expect(tag).toContain("fontFamily: 'mono'")
-    expect(tag).toContain("fontWeight: 'normal'")
-    expect(tag).toContain('text-shadow: rgba(0, 0, 0, 0.05) 0px 1px')
-    expect(tag).not.toContain('content:')
-    expect(composer).not.toContain('LINK_ICON_SVG')
+  test('url chip draws its icon and tint from the brand', () => {
+    const editor = composerSlice(
+      'const ComposerEditor',
+      'export const readComposerText'
+    )
+    expect(editor).toMatch(
+      /\[data-url-tag\]::before \{\s+content: '';\s+background: white var\(--brand-icon, /
+    )
+    expect(editor).toContain('width: CHIP_ICON_SIZE')
+    expect(editor).toContain('var(--brand-color, ')
+    expect(editor).toContain('var(--brand-background, ')
+    expect(editor).toContain('var(--brand-border, ')
+  })
+
+  test('the action pill is tinted, and inline so Home and End cross it', () => {
+    const editor = composerSlice(
+      'const ComposerEditor',
+      'export const readComposerText'
+    )
+    expect(editor).toMatch(
+      /\[data-action-tag\],\s+\[data-url-tag\] \{\s+\$\{theme\(\{ border: 1, borderRadius: '8px' \}\)\}/
+    )
+    const start = editor.indexOf('  [data-action-tag] {')
+    const pill = editor.slice(start, editor.indexOf('})};', start))
+    expect(pill).toContain("display: 'inline',")
+    expect(pill).toContain("borderColor: 'indigo2'")
+    expect(pill).toContain("backgroundColor: 'indigo0'")
+    expect(pill).toContain("color: 'indigo8'")
+    expect(hero).toContain('promptSegments(dText, D.vertical)')
+  })
+
+  test('a brand that loads late styles the editor without rewriting it', () => {
+    expect(composer).toContain('style={brandVars(brand)}')
+    expect(hero).toContain('brand={brand}')
+  })
+
+  test('only public domains are looked up, and never while searching', () => {
+    const lookup = heroSlice('const brandHostname', 'const handleRun')
+    expect(lookup).toContain("D.vertical === 'search' ? ''")
+    expect(lookup).toContain('getBrandHostname(parseLocal(dText).url)')
+    expect(lookup).toContain('useDomainBrand(brandHostname)')
   })
 
   test('url chip reveals a remove button on hover', () => {
-    expect(composer).toContain('aria-label="Remove URL"')
+    expect(composerMarkup).toContain('aria-label="Remove URL"')
     expect(composer).toContain('removeUrl()')
-    const editor = composerSlice('const ComposerEditor', 'const CLOSE_ICON_SVG')
+    const editor = composerSlice(
+      'const ComposerEditor',
+      'export const readComposerText'
+    )
     expect(editor).toContain('[data-url-tag]:hover [data-url-action]')
     const remove = heroSlice('const removeUrl', 'const pickExample')
     expect(remove).toContain('.replace(raw, ')
