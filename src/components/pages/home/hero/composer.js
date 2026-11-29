@@ -65,11 +65,11 @@ const ComposerEditor = styled.div`
   ${theme({
     width: '100%',
     fontFamily: 'sans',
-    fontSize: '18px',
+    fontSize: ['16px', '16px', '18px', '18px'],
     lineHeight: EDITOR_LINE_HEIGHT,
     color: 'black',
     pt: '18px',
-    px: '18px',
+    px: [2, 2, '18px', '18px'],
     pb: '10px',
     whiteSpace: 'pre',
     overflowX: 'auto',
@@ -93,7 +93,7 @@ const ComposerEditor = styled.div`
   [data-action-tag] {
     ${theme({
       display: 'inline',
-      pt: '2px',
+      pt: ['3px', '3px', '2px', '2px'],
       pb: '3px',
       px: '6px',
       borderColor: 'indigo2',
