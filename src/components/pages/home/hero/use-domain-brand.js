@@ -6,7 +6,8 @@ import { useEffect, useState } from 'react'
 const UNAVATAR_TOKEN_HOSTNAME = 'microlink.io'
 const TYPING_SETTLE_MS = 500
 const SAMPLE_SIZE = 32
-const PUBLIC_HOSTNAME = /^(?:[a-z0-9_-]+\.)+(?!\d+$)[a-z0-9][a-z0-9-]*[a-z0-9]$/
+const PUBLIC_HOSTNAME =
+  /^(?:[a-z0-9_]+(?:-+[a-z0-9_]+)*\.)+(?!\d+$)[a-z0-9][a-z0-9-]*[a-z0-9]$/
 const AUTHORITY = /^https?:\/\/([^/?#]*)/iu
 const HOST_PUNCTUATION = /[^\p{ASCII}\p{L}\p{M}\p{N}]/u
 const PRIVATE_SUFFIX =

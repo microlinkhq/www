@@ -164,6 +164,9 @@ describe('getBrandHostname', () => {
     'http://db.corp;',
     'http://wiki.intra!',
     'https://apple.com,',
+    'https://-payroll-.com',
+    'https://-foo.com',
+    'https://foo-.com',
     'https://*.foo.com',
     'https://{a}.com',
     'https://%zz.com'
