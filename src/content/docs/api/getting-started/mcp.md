@@ -1,6 +1,6 @@
 ---
 title: 'MCP'
-description: 'Connect Microlink MCP to your AI client to extract metadata, screenshots, PDFs, insights, media, markdown, and text from any URL.'
+description: 'Connect Microlink MCP to your AI client to search Google, read pages as Markdown, take screenshots, create PDFs, and extract data.'
 ---
 
 import { Terminal } from 'components/markdown/Terminal'
@@ -42,29 +42,45 @@ Once you've added the MCP to your favorite LLM client, try asking it to take a s
 
 ## Tools
 
-- **microlink_extract**: General extractor. Metadata + custom `data` scraping + optional screenshot/pdf/video/audio/insights/palette in one call.
-- **microlink_screenshot**: Capture screenshots (`fullPage`, `element`, `overlay`, `type`, etc.).
-- **microlink_pdf**: Generate PDFs (`format`, `margin`, `scale`, `pageRanges`, etc.).
-- **microlink_video**: Extract playable video source (`data.video`).
-- **microlink_audio**: Extract playable audio source (`data.audio`).
-- **microlink_insights**: Lighthouse + technology detection.
-- **microlink_meta**: Normalized metadata only (`title`, `description`, `image`, `logo`, etc.).
-- **microlink_palette**: Extract color palette from detected images.
-- **microlink_markdown**: Convert URL content to Markdown (`microlink.data.markdown`).
-- **microlink_text**: Convert URL content to plain text (`microlink.data.text`).
+### Read pages and find data
 
-Notes:
-- **screenshot**, **pdf**, and **insights** accept `true` or `{ ...options }`.
-- Empty objects like `{}` are treated as `true`.
-- Boolean strings (`"true"`, `"false"`) and JSON-stringified objects are normalized for compatibility with some MCP clients.
+- **microlink_search**: Search Google and get structured results. It requires an API key.
+- **microlink_markdown**, **microlink_html**, **microlink_text**: Convert a page to Markdown, HTML, or plain text.
+- **microlink_metadata**: Get a page's normalized metadata, such as its title, description, image, and author.
+- **microlink_logo**: Get the brand logo for a URL.
+- **microlink_links**, **microlink_images**, **microlink_videos**, **microlink_audios**, **microlink_emails**: Get every matching item on a page.
+- **microlink_extract**: Extract custom data with rules. One call can also return other data, such as metadata or a screenshot.
+
+### Capture and embed pages
+
+- **microlink_screenshot**: Take a screenshot of a page.
+- **microlink_pdf**: Create a PDF of a page.
+- **microlink_video**, **microlink_audio**: Get a page's main playable video or audio.
+- **microlink_embed**: Get the embed HTML and scripts for a URL.
+
+### Analyze pages and run code
+
+- **microlink_lighthouse**: Run a Lighthouse audit.
+- **microlink_technologies**: Detect the technologies that a site uses.
+- **microlink_function**: Run a JavaScript function in a remote browser.
+
+### Get help and buy a plan
+
+- **microlink_docs**: Get the parameter docs for a product.
+- **microlink_list_plans**: List the paid plans available to new customers.
+- **microlink_create_checkout_session**: Start checkout for a paid plan.
+- **microlink_get_checkout_session**: Check the status of a checkout.
+
+Call `microlink_docs` before you use a tool with parameters that you don't know.
 
 ## Response format
 
-- All tools return `structuredContent` with:
-  - `endpoint`, `requestUrl`, `finalUrl`, `statusCode`, `responseHeaders`, `microlink`
-- For markdown/text specifically:
-  - Markdown content is in `microlink.data.markdown`
-  - Plain text content is in `microlink.data.text`
+When a call succeeds, the tool returns its result in `structuredContent.data`. For example:
+
+- `microlink_markdown` returns a Markdown string.
+- `microlink_screenshot` returns an object with the image `url`, `type`, `width`, `height`, and `size`.
+
+When a call fails, the tool sets `isError` and returns the cause in `error.message`. Some errors also include a `hint` with the next step.
 
 ## Prompt examples
 
@@ -119,19 +135,15 @@ Notes:
 }
 ```
 
-### Get page insights
+### Run a Lighthouse audit
 
 *"Check the performance of microlink.io"*
 
 ```json
 {
-  "tool": "microlink_insights",
+  "tool": "microlink_lighthouse",
   "arguments": {
-    "url": "https://microlink.io",
-    "insights": {
-      "lighthouse": { "preset": "perf" },
-      "technologies": true
-    }
+    "url": "https://microlink.io"
   }
 }
 ```
@@ -145,6 +157,20 @@ Notes:
   "tool": "microlink_markdown",
   "arguments": {
     "url": "https://microlink.io/blog/antibot-detection-at-scale"
+  }
+}
+```
+
+### Search Google
+
+*"Search Google for web scraping APIs and return the top five results"*
+
+```json
+{
+  "tool": "microlink_search",
+  "arguments": {
+    "query": "web scraping API",
+    "limit": 5
   }
 }
 ```

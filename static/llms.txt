@@ -17,7 +17,7 @@
 - [Rate limit](https://microlink.io/docs/api/basics/rate-limit.md): Understand Microlink API rate limits for free and pro endpoints. Monitor usage via x-rate-limit headers, handle HTTP 429, and scale your quota for high-concurrency.
 - [CLI](https://microlink.io/docs/api/getting-started/cli.md): Install and use the CLI to interact with the API from your terminal. Every product is a subcommand; flags map to API options.
 - [Data fields](https://microlink.io/docs/api/getting-started/data-fields.md): Explore the default data fields extracted by Microlink API, including metadata, media properties, and HTTP status details like headers and redirects.
-- [MCP](https://microlink.io/docs/api/getting-started/mcp.md): Connect Microlink MCP to your AI client to extract metadata, screenshots, PDFs, insights, media, markdown, and text from any URL.
+- [MCP](https://microlink.io/docs/api/getting-started/mcp.md): Connect Microlink MCP to your AI client to search Google, read pages as Markdown, take screenshots, create PDFs, and extract data.
 - [Overview](https://microlink.io/docs/api/getting-started/overview.md): Get started with Microlink API. Learn how to automate browser actions, extract metadata, take screenshots, generate PDFs with a simple HTTP GET request.
 - [adblock](https://microlink.io/docs/api/parameters/adblock.md): Improve performance and reduce response times by blocking non-essential advertisements, trackers, and cookie banners.
 - [animations](https://microlink.io/docs/api/parameters/animations.md): Control CSS animations and transitions during website rendering. Ensures consistent snapshots by handling motion effects in the headless browser.
