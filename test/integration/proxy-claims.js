@@ -8,7 +8,7 @@ const DATED_RECORDS = [
   'src/content/fragments/changelog.md'
 ]
 
-const PRO = String.raw`(?:Microlink |any |every |all |a )?(?:Pro\b(?: plans?)?|paid (?:plans?|ones))(?! and free)`
+const PRO = String.raw`(?:Microlink |any |every |all |a )?(?!(?:Pro|paid)(?: plans?| ones)? and free\b)(?:Pro\b(?: plans?)?|paid (?:plans?|ones))`
 
 const PAID_ONLY = [
   String.raw`\bprox(?:y|ies)\b[^.,]{0,90}\b(?:is|are) (?:a )?Pro (?:capability|parameters?)`,
@@ -91,6 +91,8 @@ describe('the paid-only check', () => {
   test.each([
     'Every API key, the free one included, comes with the proxy.',
     'Proxy is available on Pro and free plans.',
+    'Proxy is available on Pro plans and free keys.',
+    'Proxy is available on paid plans and free keys.',
     'Pro plans include more requests, and the proxy comes with every API key.',
     'The proxy works with any API key. Pro plans add volume.',
     '25 requests a day with every Pro feature, proxy included.'
