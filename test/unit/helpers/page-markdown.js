@@ -8,7 +8,6 @@ import {
   isMarkdownPage,
   retryStaleNotFound,
   toMarkdownPath,
-  prependTitle,
   notFoundLinks,
   notFoundMarkdown
 } from '../../../src/helpers/page-markdown.js'
@@ -62,75 +61,6 @@ describe('toMarkdownPath', () => {
 
   test('names the home page index', () => {
     expect(toMarkdownPath('/')).toBe('index.md')
-  })
-})
-
-describe('prependTitle', () => {
-  test('prepends the title as an h1', () => {
-    expect(prependTitle('filename', 'Type: <string>')).toBe(
-      '# filename\n\nType: <string>'
-    )
-  })
-
-  test.each([
-    ['a heading', '# Payment details\n\nBody', '## Payment details\n\nBody'],
-    ['an empty heading', '#\n\n###', '##\n\n###'],
-    [
-      'a heading after a code block',
-      '```bash\n# comment\n```\n\n# Title',
-      '```bash\n# comment\n```\n\n## Title'
-    ],
-    [
-      'a heading between code blocks',
-      '```\none\n```\n\n# Title\n\n```\ntwo\n```',
-      '```\none\n```\n\n## Title\n\n```\ntwo\n```'
-    ],
-    [
-      'a heading after inline code',
-      '```code``` text\n\n# Title\n\n```\ncode\n```',
-      '```code``` text\n\n## Title\n\n```\ncode\n```'
-    ],
-    [
-      'a heading after backticks that end a line',
-      'text ```\n# Title\n```',
-      'text ```\n## Title\n```'
-    ],
-    [
-      'a heading between double backticks',
-      '``\n# Title\n``',
-      '``\n## Title\n``'
-    ]
-  ])('keeps the title as the only h1 over %s', (_, markdown, expected) => {
-    expect(prependTitle('Payment', markdown)).toBe(`# Payment\n\n${expected}`)
-  })
-
-  test.each([
-    ['a subheading', '## Usage'],
-    ['a hashtag', '#microlink'],
-    ['a comment in a code block', '```bash\n# comment\n```'],
-    ['a comment after a fence with a language', '```\n```bash\n# comment\n```'],
-    [
-      'a comment after backticks that end a line',
-      '```\necho ```\n# comment\n```'
-    ],
-    [
-      'a comment in an indented code block',
-      '- Run:\n\n  ```\n# comment\n  ```'
-    ],
-    [
-      'a comment after a nested fence',
-      '````markdown\n```bash\nnpm install\n```\n# comment\n````'
-    ],
-    [
-      'a comment closed by a longer fence',
-      '```\n# one\n````\n\n```\n# two\n```'
-    ]
-  ])('leaves %s as it is', (_, markdown) => {
-    expect(prependTitle('Usage', markdown)).toBe(`# Usage\n\n${markdown}`)
-  })
-
-  test('leaves a titleless page untouched', () => {
-    expect(prependTitle(undefined, 'Type: <string>')).toBe('Type: <string>')
   })
 })
 

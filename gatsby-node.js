@@ -21,9 +21,9 @@ const {
   isMarkdownPage,
   retryStaleNotFound,
   toMarkdownPath,
-  prependTitle,
   notFoundMarkdown
 } = require('./src/helpers/page-markdown')
+const { prependTitle } = require('./src/helpers/markdown-title')
 const { buildLlmsTxt, pageLabel } = require('./src/helpers/llms-txt')
 const { publishAgentSkills } = require('./src/helpers/agent-skills')
 const {

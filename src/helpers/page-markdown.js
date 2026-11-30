@@ -20,14 +20,6 @@ const selectorsFor = pathname =>
 export const toMarkdownPath = pathname =>
   `${pathname.replace(/^\/+/, '').replace(/\/+$/, '') || 'index'}.md`
 
-const CODE_BLOCK_OR_H1 = /^ *(`{3,})[^`\n]*\n[\s\S]*?^ *\1`*$|^#(?!\S)/gm
-
-const demoteH1 = markdown =>
-  markdown.replace(CODE_BLOCK_OR_H1, (match, fence) => (fence ? match : '##'))
-
-export const prependTitle = (title, markdown) =>
-  title ? `# ${title}\n\n${demoteH1(markdown)}` : markdown
-
 export const SITE_URL = 'https://microlink.io'
 
 export const notFoundLinks = [
