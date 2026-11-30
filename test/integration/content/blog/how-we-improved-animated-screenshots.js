@@ -68,16 +68,18 @@ describe('how we improved animated screenshots', () => {
     expect(captions).toHaveLength(2)
     captions.forEach(caption => {
       expect(caption).toContain(
-        'Left: the previous recorder, in real time, including page load. Right: the new one, frame by frame after the page loads.'
+        'Before: recorded in real time, including page load. After: captured frame by frame, once the page loads.'
       )
       expect(caption).toContain('is not a rendering speed')
       expect(caption).toContain('not in sync')
     })
-    expect(captions[0]).toContain('FPS meter')
-    expect(getSection("The page's clock moves one frame at a time")).toContain(
-      'The server did not get faster'
+    expect(captions[0]).toContain(
+      'The FPS meter in the new clip follows our clock'
     )
-    expect(post).toContain('Distinct frames are not a frame rate.')
+    expect(getSection('Now the page waits for us')).toContain(
+      'the server did not get faster'
+    )
+    expect(post).toContain('The count is not a frame rate.')
   })
 
   test('shows the measured frames and request times', () => {
@@ -87,16 +89,30 @@ describe('how we improved animated screenshots', () => {
     expect(post).toContain(
       '| Sauron | 102 of 150 | **150 of 150** | 6.6s | 12.2s |'
     )
-    expect(intro).toContain('from 16 distinct frames to **150 of 150**')
+    expect(intro).toContain('a median of **150 of 150** frames were distinct')
+    expect(intro).toContain('the medians were 16 of 156 and 102 of 150')
     expect(intro).toContain("subtitle: 'Smoother motion without a GPU'")
     expect(post).toContain('We tested four pages')
-    expect(post).toContain('not production traffic')
+  })
+
+  test('explains how the results were measured', () => {
+    const results = getSection('Both WebGL scenes reached 150 distinct frames')
+    expect(results).toContain('median of the three runs')
+    expect(results).toContain('one request at a time')
+    expect(results).toContain('not production traffic')
+    expect(results).toContain('ignores very small changes')
+  })
+
+  test('says where the virtual clock stops helping', () => {
+    const clock = getSection('Now the page waits for us')
+    expect(clock).toContain('as long as each frame finishes within 5s')
+    expect(clock).toContain('workers and network activity')
   })
 
   test('states the cost in the summary and in the body', () => {
     const threejs = getRequestRatio('three.js')
     const sauron = getRequestRatio('Sauron')
-    const cost = getSection('Smoother clips take longer')
+    const cost = getSection('Smoother clips take longer, and requests can fail')
     expect(intro).toContain(`**${sauron} to ${threejs}** as long`)
     expect(cost).toContain(
       `the three.js request took ${threejs} as long and the Sauron request ${sauron}`
@@ -104,9 +120,11 @@ describe('how we improved animated screenshots', () => {
   })
 
   test('states how heavy pages fail in the summary and in the body', () => {
-    const limits = getSection('Requests can fail, and clips can freeze')
+    const limits = getSection(
+      'Smoother clips take longer, and requests can fail'
+    )
     ;[intro, limits].forEach(text => {
-      expect(text).toContain('Very heavy pages can fail.')
+      expect(text).toContain('Very heavy pages can fail')
       expect(text).toContain('failed in all three runs')
       expect(text).toMatch(/other (homepage )?failed once/)
       expect(text).toContain('5.5× to 5.8×')
@@ -126,16 +144,24 @@ describe('how we improved animated screenshots', () => {
   })
 
   test('says a slow page can freeze a clip that still succeeds', () => {
-    expect(getSection('Requests can fail, and clips can freeze')).toContain(
+    expect(
+      getSection('Smoother clips take longer, and requests can fail')
+    ).toContain(
       'the last good image fills the rest of the clip, and the request can still succeed'
+    )
+  })
+
+  test('says a video needs range requests to move', () => {
+    expect(
+      getSection('Smoother clips take longer, and requests can fail')
+    ).toContain(
+      'supports range requests. Without them, the video can stay still.'
     )
   })
 
   test('credits the second browser and the page load, not only the clock', () => {
     expect(
-      getSection(
-        'A real-time recorder misses what the page cannot draw in time'
-      )
+      getSection('Real-time recording cannot wait for a slow page')
     ).toContain('both browsers competed for it')
     expect(post).toContain('We did not measure each change alone.')
     expect(post).not.toContain('with this change alone')
