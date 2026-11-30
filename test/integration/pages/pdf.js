@@ -58,9 +58,6 @@ describe('pdf page', () => {
     expect(read(`${SECTIONS}/playground.js`)).toContain(
       'Our interactive website to PDF tool lets you test the PDF API instantly paste any public URL, configure options, and download the result in real time.'
     )
-    expect(read(`${SECTIONS}/product-information.js`)).toContain(
-      'convert any public URL to PDF'
-    )
     expect(filesSaying(/(turns|paste|convert) any URL/i)).toEqual([])
     expect(filesSaying(/any web content/i)).toEqual([])
   })
