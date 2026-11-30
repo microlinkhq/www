@@ -11,7 +11,7 @@ describe('pdf page', () => {
   test('the descriptions say the API converts a URL, not raw HTML', () => {
     expect(page).toContain('description={`Convert any webpage URL to PDF ')
     expect(page).toContain(
-      'API to convert any webpage URL to a professional PDF document.'
+      'API to convert any webpage URL to a professional PDF document. Custom paper sizes, margins, orientation, and browser control across'
     )
     expect(page).not.toMatch(/HTML or|or HTML/)
   })

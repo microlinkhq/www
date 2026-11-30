@@ -79,7 +79,7 @@ export const Head = () => (
       '@id': 'https://microlink.io/pdf',
       name: 'Microlink PDF API',
       description:
-        'A developer-first API to convert any webpage URL to a professional PDF document. Custom paper sizes, margins, orientation, and full browser control across a global edge network.',
+        'A developer-first API to convert any webpage URL to a professional PDF document. Custom paper sizes, margins, orientation, and browser control across a global edge network.',
       url: 'https://microlink.io/pdf',
       applicationCategory: ['DeveloperApplication', 'WebAPI'],
       operatingSystem: 'Web, Platform-Agnostic',
