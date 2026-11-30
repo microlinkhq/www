@@ -36,7 +36,7 @@ export const CONTENT = {
   how: {
     title: 'How to record an animated screenshot',
     intro:
-      'Set animated to true for the defaults, or pass an object to set the length, the frame rate and the container. Recording starts at navigation, so the opening moments show the page loading before the content settles.',
+      'Set animated to true for the defaults, or pass an object to set the length, the frame rate and the container. The recording starts after the page loads and is no longer completely white, or when that wait reaches its limit.',
     steps: [
       {
         label: '1 · Record with the defaults',
@@ -94,7 +94,7 @@ export const CONTENT = {
       }
     ],
     outro:
-      'The recording captures the viewport, not the full scrollable page, so frame what you want with a [viewport](/docs/api/parameters/viewport) or a device preset. For motion that starts late, give it a longer duration rather than a wait: the clock starts at navigation.'
+      'The recording captures the viewport, not the full scrollable page, so frame what you want with a [viewport](/docs/api/parameters/viewport) or a device preset. For motion that starts late, give it a longer duration: the recording starts after the page loads.'
   },
   why: {
     title: 'Why record on the API instead of in your own browser fleet',
@@ -130,7 +130,7 @@ export const CONTENT = {
     {
       question: 'How long can an animated screenshot recording be?',
       answer:
-        'Up to 10 seconds. The default is 5000 milliseconds and duration also accepts the 8s form. Recording starts at navigation, so a longer duration is how you reach motion that begins later.'
+        'Up to 10 seconds. The default is 5000 milliseconds and duration also accepts the 8s form. The recording starts after the page loads, so use a longer duration to reach motion that begins later.'
     },
     {
       question: 'Can I get an animated GIF instead of a video?',

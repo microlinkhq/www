@@ -48,6 +48,8 @@ const PageTemplate = ({
                 css={theme({
                   ...textGradient,
                   textAlign: 'center',
+                  textWrap: 'balance',
+                  maxWidth: layout.normal,
                   mt: 0,
                   mb: subtitle ? 3 : undefined
                 })}
@@ -58,6 +60,7 @@ const PageTemplate = ({
                 <H2
                   css={theme({
                     textAlign: 'center',
+                    textWrap: 'balance',
                     mt: 0
                   })}
                 >
