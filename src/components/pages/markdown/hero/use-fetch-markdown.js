@@ -10,7 +10,6 @@ import { trackEvent } from 'helpers/gtag'
 export const useFetchMarkdown = ({
   onRequestTiming,
   abortRef,
-  streamRef,
   hasContentRef,
   fetchResolverRef,
   setIsLoading,
@@ -26,10 +25,6 @@ export const useFetchMarkdown = ({
       if (abortRef.current) abortRef.current.abort()
       const controller = new window.AbortController()
       abortRef.current = controller
-      if (streamRef.current) {
-        clearTimeout(streamRef.current)
-        streamRef.current = null
-      }
 
       setIsLoading(true)
       setError(null)
@@ -86,7 +81,6 @@ export const useFetchMarkdown = ({
     [
       onRequestTiming,
       abortRef,
-      streamRef,
       hasContentRef,
       fetchResolverRef,
       setIsLoading,
