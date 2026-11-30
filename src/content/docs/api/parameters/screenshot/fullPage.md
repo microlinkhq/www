@@ -44,6 +44,6 @@ Some screenshot options don't combine well with `fullPage`:
 
 ## Image size and fixed elements
 
-A full-page capture has at most about 40 million pixels, in both PNG and JPEG. Microlink scales down larger pages to fit. With the default device, this happens when a 1,280-pixel-wide page is taller than about 7,800 pixels.
+A full-page capture has at most about 40 million pixels, in both PNG and JPEG. Microlink scales down larger pages to fit. The default device has a device scale factor of 2, so this happens when a page 1,280 CSS pixels wide is taller than about 7,800 CSS pixels.
 
 `fullPage` doesn't hide fixed or sticky elements. A bar fixed to the bottom of the window can cover content partway down the image. Use [styles](/docs/api/parameters/styles) to hide it.
