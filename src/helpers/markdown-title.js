@@ -1,7 +1,7 @@
 import { fromMarkdown } from 'mdast-util-from-markdown'
 import { visit } from 'unist-util-visit'
 
-const H1 = { type: 'heading', depth: 1 }
+const H1 = { depth: 1 }
 
 const SETEXT_UNDERLINE = /=+(?=[ \t]*$)/
 
