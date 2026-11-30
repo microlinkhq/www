@@ -19,14 +19,36 @@ describe('pdf page FAQ', () => {
   const text = toPlainText(answer)
 
   test('the answer starts with when to choose Microlink', () => {
-    expect(text).toMatch(/^Choose Microlink when your page has a URL/)
+    expect(text).toMatch(
+      /^Choose Microlink when your page has a URL on the public internet and you don’t want to run a browser yourself\./
+    )
+  })
+
+  test('the answer says what Microlink does before printing', () => {
+    expect(text).toContain(
+      'Microlink loads the page, runs its JavaScript, and can wait for an element before printing.'
+    )
+    expect(text).toContain(
+      'You can set the page size, margins, and orientation.'
+    )
+    expect(text).toContain(
+      'If the page needs a login, use an API key and forward your session cookie or token from your server.'
+    )
   })
 
   test('the answer says when another kind of tool fits better', () => {
-    expect(text).toContain('Choose a tool that accepts HTML')
-    expect(text).toContain('Choose self-hosted software')
-    expect(text).toContain('Choose a browser automation tool')
-    expect(text).toContain('Choose software that exports PDF/A')
+    expect(text).toContain(
+      'Choose a tool that accepts HTML when your document has no URL. Microlink needs a URL and doesn’t accept raw HTML.'
+    )
+    expect(text).toContain(
+      'Choose self-hosted software for pages on a private network. Microlink rejects private IP addresses.'
+    )
+    expect(text).toContain(
+      'Choose a browser automation tool to complete steps across several pages before printing.'
+    )
+    expect(text).toContain(
+      'Choose software that exports PDF/A when you need that format. Microlink doesn’t create PDF/A files.'
+    )
   })
 
   test('the answer links to the docs behind its claims', () => {
@@ -38,7 +60,12 @@ describe('pdf page FAQ', () => {
   })
 
   test('JavaScript that changes the PDF runs through scripts, not functions', () => {
-    const html = renderToStaticMarkup(answerTo('Can I interact with the DOM'))
+    const domAnswer = answerTo('Can I interact with the DOM')
+    const html = renderToStaticMarkup(domAnswer)
+    expect(toPlainText(domAnswer)).toContain(
+      'Yes. Run your own JavaScript in the page with the scripts parameter, or use native parameters for page preparation to scroll, click, wait for selectors, and inject custom CSS before PDF generation.'
+    )
+    expect(html).toContain('href="/docs/guides/pdf/page-preparation"')
     expect(html).toContain('href="/docs/api/parameters/scripts"')
     expect(html).not.toContain('href="/docs/guides/function"')
   })
