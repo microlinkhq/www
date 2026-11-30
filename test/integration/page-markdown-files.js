@@ -16,7 +16,7 @@ const PAGES = {
   '/link-preview/': 'Link Preview API: URL Unfurling &amp; Open Graph Metadata',
   '/about/': undefined,
   '/docs/api/parameters/meta/': 'Microlink API: meta — Microlink Docs',
-  '/docs/guides/metadata/': 'Metadata — Microlink Guides',
+  '/docs/guides/metadata/': 'Microlink Guides: Metadata — Microlink Docs',
   '/docs/sdk/': 'SDK — Microlink Docs'
 }
 
@@ -132,7 +132,7 @@ describe('page markdown files', () => {
     )
   })
 
-  test('titles a docs page converted from the main landmark', () => {
+  test('keeps the frontmatter title of a docs page converted from the main landmark', () => {
     expect(readPublic('docs/guides/metadata.md')).toBe(
       `# Metadata\n\n${CONTENT}`
     )
