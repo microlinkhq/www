@@ -5,12 +5,12 @@ export const CONTENT = {
   head: {
     title: 'Record any website as an animated screenshot video',
     description:
-      'An animated screenshot records any URL as a short MP4 or WebM instead of a still image. Up to 10 seconds at 60 fps, embeddable in a video tag.'
+      'An animated screenshot records any URL as a short H.264 MP4 instead of a still image. Up to 10 seconds at 60 fps, embeddable in a video tag.'
   },
   hero: {
     title: 'Take an animated screenshot of any website',
     intro:
-      'An animated screenshot records a page as a short video instead of a single frame. Some pages only make sense while they move: a WebGL scene, a scroll-driven landing page, a loading sequence, a chart that animates in. A still frame reports one arbitrary moment of it. Set one option and the Screenshot API opens the page in a real browser, records it, and returns a hosted MP4 or WebM alongside the still image.',
+      'An animated screenshot records a page as a short video instead of a single frame. Some pages only make sense while they move: a WebGL scene, a scroll-driven landing page, a loading sequence, a chart that animates in. A still frame reports one arbitrary moment of it. Set one option and the Screenshot API opens the page in a real browser, records it, and returns a hosted MP4 alongside the still image.',
     cta: { label: 'Open the Screenshot API', href: '/screenshot' }
   },
   problem: {
@@ -36,7 +36,7 @@ export const CONTENT = {
   how: {
     title: 'How to record an animated screenshot',
     intro:
-      'Set animated to true for the defaults, or pass an object to set the length, the frame rate and the container. The recording starts after the page loads and is no longer completely white, or when that wait reaches its limit.',
+      'Set animated to true for the defaults, or pass an object to set the length and the frame rate. The recording starts after the page loads and is no longer completely white, or when that wait reaches its limit.',
     steps: [
       {
         label: '1 · Record with the defaults',
@@ -44,9 +44,9 @@ export const CONTENT = {
         note: 'Five seconds at 30 fps, encoded as H.264 MP4. The response still carries the regular image, so one request gives you both a poster frame and the video.'
       },
       {
-        label: '2 · Set length, frame rate and container',
-        sdk: "const { animated } = await microlink.screenshot('https://example.com', {\n  animated: { duration: '8s', fps: 60, type: 'webm' }\n})",
-        note: 'duration accepts milliseconds or the 8s form and tops out at 10 seconds. fps tops out at 60. type is mp4 for H.264 or webm for VP9.'
+        label: '2 · Set length and frame rate',
+        sdk: "const { animated } = await microlink.screenshot('https://example.com', {\n  animated: { duration: '8s', fps: 60 }\n})",
+        note: 'duration accepts milliseconds or the 8s form and tops out at 10 seconds. fps tops out at 60. The video is always an H.264 MP4.'
       },
       {
         label: '3 · Let the CSS motion play',
@@ -70,7 +70,7 @@ export const CONTENT = {
       {
         name: 'screenshot.animated',
         href: '/docs/api/parameters/screenshot/animated',
-        note: 'Records the page instead of capturing it. Takes true, or an object with duration (default 5000, max 10000), fps (default 30, max 60) and type.'
+        note: 'Records the page instead of capturing it. Takes true, or an object with duration (default 5000, max 10000) and fps (default 30, max 60).'
       },
       {
         name: 'animations',
@@ -116,7 +116,7 @@ export const CONTENT = {
       {
         kicker: 'Bounded',
         title: 'Short clips, predictable weight.',
-        body: 'Ten seconds is the ceiling, and frame rate and container are yours to choose. H.264 plays everywhere; VP9 in WebM trades compatibility for size. Both are far lighter than the GIF people reach for first.',
+        body: 'Ten seconds is the ceiling, and the frame rate is yours to choose. The video is H.264 in an MP4, which plays everywhere and is far lighter than the GIF people reach for first.',
         note: 'When not to: for a long page or a flow with many steps, a recording is the wrong tool. Capture the whole page as a still with [fullPage](/docs/api/parameters/screenshot/fullPage) or script the steps with a [browser function](/function).'
       }
     ]
@@ -135,7 +135,7 @@ export const CONTENT = {
     {
       question: 'Can I get an animated GIF instead of a video?',
       answer:
-        'No. The output is H.264 in an MP4 container by default, or VP9 in WebM when you set type to webm. Both are much smaller than an equivalent GIF. Keep the MP4 default when playback has to work everywhere.'
+        'No. The output is H.264 in an MP4 container, much smaller than an equivalent GIF, and it plays everywhere.'
     },
     {
       question: 'Why does my recording miss the animation on the page?',
@@ -165,7 +165,7 @@ export const CONTENT = {
       {
         title: 'Tune the recording',
         description:
-          'Pass an object with duration up to 10 seconds, fps up to 60, and type set to mp4 or webm.'
+          'Pass an object with duration up to 10 seconds and fps up to 60.'
       },
       {
         title: 'Enable CSS motion',

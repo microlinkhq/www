@@ -31,13 +31,12 @@ When it's enabled, the `screenshot` data field includes an `animated` object poi
       "animated": {
         "duration": 5000,
         "duration_pretty": "5s",
-        "fps": 60,
-        "size_pretty": "135 kB",
-        "size": 134930,
+        "fps": 30,
+        "size_pretty": "627 kB",
+        "size": 626756,
         "type": "mp4",
-        "codec": "avc1.640028",
-        "backend": "screencast",
-        "url": "https://iad.microlink.io/bM7LYSDXoIZumb0MddoxP1NZCfmbSNNA9dJcjIdkpMoDPR1psJFGPi_q1TiYh5qIqtC-T2_0T5Tn4pkAjfZo8A.mp4",
+        "codec": "avc1.640020",
+        "url": "https://iad.microlink.io/YYKpmjARCBDWy1aXEUMIUUl-1ROFyVslcydMnTb4vbD7-5xrBOJYFYhgA5yecZ8k4KrBifh5oya4SrAiw3n1PQ.mp4",
         "width": 1280,
         "height": 800
       }
@@ -55,11 +54,12 @@ Pass an object to tune the recording:
 | ---------- | ---------- | ------- | -------------------------------------------------------------------- |
 | `duration` | `<number>` | `5000`  | Recording length in milliseconds (also accepts `'5s'`). Max `10000`. |
 | `fps`      | `<number>` | `30`    | Frames per second. Max `60`.                                         |
-| `type`     | `<string>` | `'mp4'` | Video container: `'mp4'` (H.264) or `'webm'` (VP9).                  |
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://threejs.org/examples/webgl_animation_skinning_blending', screenshot: { animated: { duration: '8s', fps: 30 } } }} />
 
 The recording starts after the page loads and is no longer completely white, or when that wait reaches its limit. The screenshot image is the video's first frame.
+
+The video is always an H.264 MP4, so it plays in every browser and device; `codec` names the exact H.264 profile and level it was encoded with.
 
 Like a regular screenshot, it can be combined with [embed](/docs/api/parameters/embed) to serve the video directly from the API (the response body is the `video/mp4` itself), so you can drop the request URL straight into a `<video>` tag:
 
