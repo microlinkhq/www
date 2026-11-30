@@ -1,6 +1,6 @@
 ---
 title: 'How we improved animated screenshots'
-subtitle: 'From 16 to 150 distinct frames in a three.js clip'
+subtitle: 'Smoother motion without a GPU'
 description: 'A 5s animated screenshot of a three.js scene went from 16 distinct frames to 150 of 150, on servers with no GPU. The page now waits for each frame, so smoother clips take longer.'
 authors:
   - kiko

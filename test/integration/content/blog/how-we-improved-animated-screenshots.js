@@ -88,9 +88,7 @@ describe('how we improved animated screenshots', () => {
       '| Sauron | 102 of 150 | **150 of 150** | 6.6s | 12.2s |'
     )
     expect(intro).toContain('from 16 distinct frames to **150 of 150**')
-    expect(intro).toContain(
-      "subtitle: 'From 16 to 150 distinct frames in a three.js clip'"
-    )
+    expect(intro).toContain("subtitle: 'Smoother motion without a GPU'")
     expect(post).toContain('We tested four pages')
     expect(post).toContain('not production traffic')
   })
