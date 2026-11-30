@@ -22,12 +22,12 @@ When it's enabled, the `screenshot` data field includes an `animated` object poi
 {
   "data": {
     "screenshot": {
-      "size_pretty": "619 kB",
-      "size": 618992,
+      "size_pretty": "303 kB",
+      "size": 303416,
       "type": "png",
-      "url": "https://iad.microlink.io/2ov-NQjphkr40lNPhXkT0jrVDuFvuEt1DNa9csiaWFJcVb4NrTmMYXmA3FKIcXoR7xjHTr_etfTdKzHl3Bp-RA.png",
-      "width": 2560,
-      "height": 1600,
+      "url": "https://iad.microlink.io/YYKpmjARCBDWy1aXEUMIUUl-1ROFyVslcydMnTb4vbD7-5xrBOJYFYhgA5yecZ8k4KrBifh5oya4SrAiw3n1PQ-poster.png",
+      "width": 1280,
+      "height": 800,
       "animated": {
         "duration": 5000,
         "duration_pretty": "5s",
@@ -59,7 +59,7 @@ Pass an object to tune the recording:
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://threejs.org/examples/webgl_animation_skinning_blending', screenshot: { animated: { duration: '8s', fps: 30 } } }} />
 
-The recording starts at navigation, so the first moments capture the page loading before the content settles.
+The recording starts after the page loads and is no longer completely white, or when that wait reaches its limit. The screenshot image is the video's first frame.
 
 Like a regular screenshot, it can be combined with [embed](/docs/api/parameters/embed) to serve the video directly from the API (the response body is the `video/mp4` itself), so you can drop the request URL straight into a `<video>` tag:
 
