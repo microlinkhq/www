@@ -16,12 +16,16 @@ const PAGES = {
   '/link-preview/': 'Link Preview API: URL Unfurling &amp; Open Graph Metadata',
   '/about/': undefined,
   '/docs/api/parameters/meta/': 'Microlink API: meta — Microlink Docs',
-  '/docs/guides/metadata/': 'Metadata — Microlink Guides'
+  '/docs/guides/metadata/': 'Metadata — Microlink Guides',
+  '/docs/sdk/': 'SDK — Microlink Docs'
 }
+
+const PAGE_WITHOUT_HTML = '/404.html'
 
 const DOCS_TITLES = {
   '/docs/api/parameters/meta/': 'meta',
-  '/docs/guides/metadata/': 'Metadata'
+  '/docs/guides/metadata/': 'Metadata',
+  '/docs/sdk/': ''
 }
 
 const EMPTY_ON_THE_DOCS_SELECTOR = '/docs/guides/metadata'
@@ -45,7 +49,9 @@ const graphql = async query =>
     : {
         data: {
           allSitePage: {
-            nodes: Object.keys(PAGES).map(pathname => ({ path: pathname }))
+            nodes: [...Object.keys(PAGES), PAGE_WITHOUT_HTML].map(pathname => ({
+              path: pathname
+            }))
           },
           allMdx: {
             edges: Object.entries(DOCS_TITLES).map(([slug, title]) => ({
@@ -107,6 +113,17 @@ describe('page markdown files', () => {
 
   test('names a page that has no title after its path', () => {
     expect(readPublic('about.md')).toBe(`# About\n\n${CONTENT}`)
+  })
+
+  test('names a page that has no built HTML after its path', () => {
+    expect(readPublic('404.html.md')).toBe(`# 404.html\n\n${CONTENT}`)
+    expect(readPublic('llms.txt')).toContain(
+      '[404.html](https://microlink.io/404.html.md)'
+    )
+  })
+
+  test('names a docs page with an empty frontmatter title after its metadata', () => {
+    expect(readPublic('docs/sdk.md')).toBe(`# SDK\n\n${CONTENT}`)
   })
 
   test('keeps the frontmatter title of a docs page', () => {

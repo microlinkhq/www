@@ -72,6 +72,38 @@ describe('prependTitle', () => {
     )
   })
 
+  test.each([
+    ['a heading', '# Payment details\n\nBody', '## Payment details\n\nBody'],
+    ['an empty heading', '#\n\n###', '##\n\n###'],
+    [
+      'a heading after a code block',
+      '```bash\n# comment\n```\n\n# Title',
+      '```bash\n# comment\n```\n\n## Title'
+    ]
+  ])('keeps the title as the only h1 over %s', (_, markdown, expected) => {
+    expect(prependTitle('Payment', markdown)).toBe(`# Payment\n\n${expected}`)
+  })
+
+  test.each([
+    ['a subheading', '## Usage'],
+    ['a hashtag', '#microlink'],
+    ['a comment in a code block', '```bash\n# comment\n```'],
+    [
+      'a comment in an indented code block',
+      '- Run:\n\n  ```\n# comment\n  ```'
+    ],
+    [
+      'a comment after a nested fence',
+      '````markdown\n```bash\nnpm install\n```\n# comment\n````'
+    ],
+    [
+      'a comment closed by a longer fence',
+      '```\n# one\n````\n\n```\n# two\n```'
+    ]
+  ])('leaves %s as it is', (_, markdown) => {
+    expect(prependTitle('Usage', markdown)).toBe(`# Usage\n\n${markdown}`)
+  })
+
   test('leaves a titleless page untouched', () => {
     expect(prependTitle(undefined, 'Type: <string>')).toBe('Type: <string>')
   })

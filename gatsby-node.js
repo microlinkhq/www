@@ -693,7 +693,7 @@ const createPageMarkdownFiles = async ({ graphql, reporter }) => {
         toMarkdownPath(pathname)
       )
       const title =
-        docsTitles.get(pathname) ??
+        docsTitles.get(pathname) ||
         pageLabel({ pathname, ...builtPageMetadata(pathname) })
       mkdirSync(path.dirname(outputPath), { recursive: true })
       writeFileSync(outputPath, prependTitle(title, markdown))
