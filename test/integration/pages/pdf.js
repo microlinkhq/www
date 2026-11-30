@@ -1,0 +1,23 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { describe, expect, test } from 'vitest'
+
+const page = fs.readFileSync(
+  path.join(process.cwd(), 'src/pages/pdf.js'),
+  'utf8'
+)
+
+describe('pdf page', () => {
+  test('the descriptions say the API converts a URL, not raw HTML', () => {
+    expect(page).toContain('description={`Convert any webpage URL to PDF ')
+    expect(page).toContain(
+      'API to convert any webpage URL to a professional PDF document.'
+    )
+    expect(page).not.toMatch(/HTML or|or HTML/)
+  })
+
+  test('the features do not promise complete Puppeteer or Playwright control', () => {
+    expect(page).toContain("'Configure custom viewports, JavaScript execution")
+    expect(page).not.toMatch(/Puppeteer|Playwright/)
+  })
+})
