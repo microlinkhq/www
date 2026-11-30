@@ -61,11 +61,12 @@ describe('pdf page FAQ', () => {
 
   test('JavaScript that changes the PDF runs through scripts, not functions', () => {
     const domAnswer = answerTo('Can I interact with the DOM')
+    const domText = toPlainText(domAnswer)
     const html = renderToStaticMarkup(domAnswer)
-    expect(toPlainText(domAnswer)).toContain(
+    expect(domText).toContain(
       'Yes. Run your own JavaScript in the page with the scripts parameter, or use native parameters for page preparation to scroll, click, wait for selectors, and inject custom CSS before PDF generation.'
     )
-    expect(toPlainText(domAnswer)).toContain(
+    expect(domText).toContain(
       'Microlink is built to handle complex, dynamic SPA rendering and produce pixel-perfect PDF documents from any public URL.'
     )
     expect(html).toContain('href="/docs/guides/pdf/page-preparation"')

@@ -1,19 +1,17 @@
 import fs from 'node:fs'
-import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
 const PAGE = 'src/pages/pdf.js'
 const SECTIONS = 'src/components/pages/pdf'
 
-const read = file =>
-  fs.readFileSync(path.join(process.cwd(), file), 'utf8').replace(/\s+/g, ' ')
+const read = file => fs.readFileSync(file, 'utf8').replace(/\s+/g, ' ')
 
 const page = read(PAGE)
 
 const files = [
   PAGE,
   ...fs
-    .readdirSync(path.join(process.cwd(), SECTIONS), { recursive: true })
+    .readdirSync(SECTIONS, { recursive: true })
     .filter(file => file.endsWith('.js') && !file.startsWith('lang'))
     .map(file => `${SECTIONS}/${file}`)
 ]
@@ -48,7 +46,7 @@ describe('pdf page', () => {
     expect(filesSaying(/any interaction/i)).toEqual([])
   })
 
-  test('every section says the URL must be public', () => {
+  test('no section promises to convert any URL', () => {
     expect(read(`${SECTIONS}/hero/intro.js`)).toContain(
       'turns any public URL into a professional PDF document'
     )
@@ -65,7 +63,7 @@ describe('pdf page', () => {
       page.matchAll(/from 'components\/pages\/pdf\/([\w-]+)'/g),
       ([, name]) =>
         [`${SECTIONS}/${name}.js`, `${SECTIONS}/${name}/index.js`].find(file =>
-          fs.existsSync(path.join(process.cwd(), file))
+          fs.existsSync(file)
         )
     )
     expect(imported).toContain(`${SECTIONS}/hero/index.js`)
