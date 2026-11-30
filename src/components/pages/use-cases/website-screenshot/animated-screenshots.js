@@ -36,7 +36,7 @@ export const CONTENT = {
   how: {
     title: 'How to record an animated screenshot',
     intro:
-      'Set animated to true for the defaults, or pass an object to set the length, the frame rate and the container. The recording starts after the page loads and is no longer completely white, or when that wait reaches its limit.',
+      'Set animated to true for the defaults, or pass an object to set the length and the frame rate. The recording starts after the page loads and is no longer completely white, or when that wait reaches its limit.',
     steps: [
       {
         label: '1 · Record with the defaults',
@@ -44,7 +44,7 @@ export const CONTENT = {
         note: 'Five seconds at 30 fps, encoded as H.264 MP4. The response still carries the regular image, so one request gives you both a poster frame and the video.'
       },
       {
-        label: '2 · Set length, frame rate and container',
+        label: '2 · Set length and frame rate',
         sdk: "const { animated } = await microlink.screenshot('https://example.com', {\n  animated: { duration: '8s', fps: 60 }\n})",
         note: 'duration accepts milliseconds or the 8s form and tops out at 10 seconds. fps tops out at 60. The video is always an H.264 MP4.'
       },
@@ -70,7 +70,7 @@ export const CONTENT = {
       {
         name: 'screenshot.animated',
         href: '/docs/api/parameters/screenshot/animated',
-        note: 'Records the page instead of capturing it. Takes true, or an object with duration (default 5000, max 10000), fps (default 30, max 60) and type.'
+        note: 'Records the page instead of capturing it. Takes true, or an object with duration (default 5000, max 10000) and fps (default 30, max 60).'
       },
       {
         name: 'animations',

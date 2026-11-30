@@ -39,6 +39,15 @@ describe('animated screenshot format', () => {
     expect(claims).toEqual([])
   })
 
+  test('the use case does not offer a choice of container', () => {
+    const useCase = read(
+      'components/pages/use-cases/website-screenshot/animated-screenshots.js'
+    )
+    expect(useCase).not.toMatch(/frame rate and (the )?container/i)
+    expect(useCase).not.toMatch(/fps \([^)]*\) and type/)
+    expect(useCase).not.toMatch(/animated: \{[^}]*\btype:/)
+  })
+
   test('the documented response pairs a clip with its own poster', () => {
     const docs = read('content/docs/api/parameters/screenshot/animated.md')
     const [, json] = docs.match(/```json\n([\s\S]*?)```/)
