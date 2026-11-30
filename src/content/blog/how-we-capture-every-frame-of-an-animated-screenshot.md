@@ -64,7 +64,7 @@ The code is open source, in the [capture package of browserless](https://github.
 
 Together, the virtual clock, a single browser, and waiting for the page to load took the three.js clip from 16 distinct frames to 150. We did not measure each change alone.
 
-## The clip starts after the page loads
+## Clips start after the page loads
 
 The first frame of a video is often its thumbnail.
 
