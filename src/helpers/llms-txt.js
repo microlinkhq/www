@@ -64,8 +64,11 @@ export const sectionFor = pathname => {
 export const toMarkdownUrl = pathname =>
   `${SITE_URL}/${toMarkdownPath(pathname)}`
 
+export const pageLabel = ({ pathname, title }) =>
+  title ? cleanTitle(title) : titleFromPathname(pathname)
+
 const toEntry = ({ pathname, title, description }) => {
-  const label = title ? cleanTitle(title) : titleFromPathname(pathname)
+  const label = pageLabel({ pathname, title })
   const url = toMarkdownUrl(pathname)
   return `- [${label}](${url})${description ? `: ${description}` : ''}`
 }

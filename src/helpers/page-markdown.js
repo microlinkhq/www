@@ -20,9 +20,6 @@ const selectorsFor = pathname =>
 export const toMarkdownPath = pathname =>
   `${pathname.replace(/^\/+/, '').replace(/\/+$/, '') || 'index'}.md`
 
-export const prependTitle = (title, markdown) =>
-  title ? `# ${title}\n\n${markdown}` : markdown
-
 export const SITE_URL = 'https://microlink.io'
 
 export const notFoundLinks = [

@@ -8,7 +8,6 @@ import {
   isMarkdownPage,
   retryStaleNotFound,
   toMarkdownPath,
-  prependTitle,
   notFoundLinks,
   notFoundMarkdown
 } from '../../../src/helpers/page-markdown.js'
@@ -62,18 +61,6 @@ describe('toMarkdownPath', () => {
 
   test('names the home page index', () => {
     expect(toMarkdownPath('/')).toBe('index.md')
-  })
-})
-
-describe('prependTitle', () => {
-  test('prepends the title as an h1', () => {
-    expect(prependTitle('filename', 'Type: <string>')).toBe(
-      '# filename\n\nType: <string>'
-    )
-  })
-
-  test('leaves a titleless page untouched', () => {
-    expect(prependTitle(undefined, 'Type: <string>')).toBe('Type: <string>')
   })
 })
 

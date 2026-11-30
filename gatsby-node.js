@@ -16,16 +16,15 @@ const path = require('node:path')
 
 const { getLastModifiedDate, branchName } = require('./src/helpers/git')
 const {
-  DOCS_CONTENT_SELECTOR,
   extractMarkdown,
   isNotDeployedYet,
   isMarkdownPage,
   retryStaleNotFound,
   toMarkdownPath,
-  prependTitle,
   notFoundMarkdown
 } = require('./src/helpers/page-markdown')
-const { buildLlmsTxt } = require('./src/helpers/llms-txt')
+const { prependTitle } = require('./src/helpers/markdown-title')
+const { buildLlmsTxt, pageLabel } = require('./src/helpers/llms-txt')
 const { publishAgentSkills } = require('./src/helpers/agent-skills')
 const {
   parseLatestChangelogEntry
@@ -209,6 +208,8 @@ const readPageHtml = pathname => {
     return undefined
   }
 }
+
+const builtPageMetadata = pathname => pageMetadata(readPageHtml(pathname) || '')
 
 const OG_CARD_HOST = 'microlink.io'
 
@@ -692,9 +693,8 @@ const createPageMarkdownFiles = async ({ graphql, reporter }) => {
         toMarkdownPath(pathname)
       )
       const title =
-        selector === DOCS_CONTENT_SELECTOR
-          ? docsTitles.get(pathname)
-          : undefined
+        docsTitles.get(pathname) ||
+        pageLabel({ pathname, ...builtPageMetadata(pathname) })
       mkdirSync(path.dirname(outputPath), { recursive: true })
       writeFileSync(outputPath, prependTitle(title, markdown))
     },
@@ -711,7 +711,7 @@ const createPageMarkdownFiles = async ({ graphql, reporter }) => {
 
   const pages = writtenPathnames.map(pathname => ({
     pathname,
-    ...pageMetadata(readPageHtml(pathname) || '')
+    ...builtPageMetadata(pathname)
   }))
   writeFileSync(
     path.join(process.cwd(), 'public', 'llms.txt'),
