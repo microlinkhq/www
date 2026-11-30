@@ -154,14 +154,6 @@ export const SourcePrompt = styled('span')`
     fontFamily: 'sans',
     letterSpacing: 0
   })};
-  background-image: linear-gradient(
-    135deg,
-    ${colors.orange7},
-    ${colors.orange9}
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   font-weight: 600;
   white-space: nowrap;
   pointer-events: none;
@@ -169,6 +161,18 @@ export const SourcePrompt = styled('span')`
   transition: opacity 0.2s ease, transform 0.2s ease;
   opacity: ${p => (p.$visible ? 1 : 0)};
   transform: translateX(${p => (p.$visible ? 0 : space[1])});
+
+  .source-prompt__arrow,
+  .source-prompt__label {
+    background-image: linear-gradient(
+      135deg,
+      ${colors.orange7},
+      ${colors.orange9}
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 
   .source-prompt__arrow {
     ${theme({
@@ -179,14 +183,6 @@ export const SourcePrompt = styled('span')`
       lineHeight: 0,
       mt: 1
     })};
-    background-image: linear-gradient(
-      135deg,
-      ${colors.orange7},
-      ${colors.orange9}
-    );
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
     animation: ${addressPromptArrowNudge} 1.2s ease-in-out infinite;
   }
 
