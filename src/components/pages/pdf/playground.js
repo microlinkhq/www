@@ -70,8 +70,8 @@ export const Playground = () => (
         })}
       >
         Skip the setup. Our interactive website to PDF tool lets you test the
-        PDF API instantly paste any URL, configure options, and download the
-        result in real time.
+        PDF API instantly paste any public URL, configure options, and download
+        the result in real time.
       </Caption>
 
       <Flex
