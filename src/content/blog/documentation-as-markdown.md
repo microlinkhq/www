@@ -45,7 +45,7 @@ For us, the main benefit was architectural: one canonical docs source, served as
 
 MQL data rules already serialize any page as text, Markdown, or HTML. The [attr](/docs/sdk/methods/extract/attr) field sets the output format, and an optional [selector](/docs/sdk/methods/extract/selector) narrows the extraction to part of the page.
 
-![](/images/S0QqYLR.jpeg)
+![The text, markdown, and html microlink.io subdomains, each followed by a URL placeholder, with markdown highlighted](/images/S0QqYLR.jpeg)
 
 The same serializers are available as aliases on `html.microlink.io`, `text.microlink.io`, and `markdown.microlink.io`. Put any URL after the host to get it back in that format:
 
@@ -101,7 +101,7 @@ When a request to `/docs/(.*)` carries an `accept` header that matches `.*text/m
 
 Serving a `.md` file is easy. The hard part is a reliable HTML to Markdown conversion: one whose output holds only the content of the page, without the site header, footer, or navigation.
 
-![](/images/fbPV4iG.png)
+![The Microlink API docs overview served as Markdown in a browser](/images/fbPV4iG.png)
 
 When the [Microlink API](/docs/api/getting-started/overview) is asked for Markdown, it runs a content-cleaning pipeline before serializing anything. That pipeline:
 

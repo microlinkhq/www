@@ -1,7 +1,8 @@
 ---
 title: 'How one Chrome flag made GPU-less WebGL screenshots 4× faster'
+metaTitle: 'WebGL without a GPU: SwiftShader vs llvmpipe in Chrome'
 subtitle: 'Cutting 3D render time from ~24s to ~6s'
-description: 'A deep dive into how Microlink renders WebGL screenshots on a GPU-less fleet: the ANGLE delegation chain, why SwiftShader is slow, how Mesa llvmpipe JIT-compiles the pipeline with LLVM, the Xvfb surface requirement, and the silent 2D fallback we guard against in CI.'
+description: "How we render WebGL in Chrome without a GPU: --use-angle=gl swaps SwiftShader for Mesa llvmpipe, cutting a 3D chart from ~24s to ~6s in isolation."
 authors:
   - kiko
 date: '2026-06-29'

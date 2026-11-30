@@ -1,7 +1,7 @@
 ---
 title: 'Call Chrome Built-in AI from Node.js without a GPU'
 subtitle: 'Running Gemini Nano on CPU with 16 GB RAM'
-description: 'Chrome Built-in AI only exists inside a page, and Chrome for Testing will not download Gemini Nano. How we pack the model once, unpack it on the server, and call Prompt, Summarizer, and Language Detector from Node.js, on CPU, with no GPU and no extra API key.'
+description: "Chrome for Testing won't download Gemini Nano. Pack the model once, then call Prompt, Summarizer, and Language Detector from Node.js on a CPU."
 authors:
   - kiko
 date: '2026-08-21'

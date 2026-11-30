@@ -1,7 +1,8 @@
 ---
 title: 'Why we still run Chrome'
+metaTitle: 'Lightpanda vs Obscura vs Chrome: why we still run Chrome'
 subtitle: 'Light browsers are getting good. Correct browsers are still hard.'
-description: 'Lightpanda, Obscura, and Cloudflare Kitesurf remove parts of the browser that agents do not need. We compare the trade-offs, what Chrome already offers, and why Chrome remains Microlink’s source of truth.'
+description: "Lightpanda vs Obscura vs Cloudflare Kitesurf: what each leaves out, how they compare with Chrome, and why Microlink still runs Chrome."
 authors:
   - kiko
 date: '2026-09-17'
@@ -99,7 +100,7 @@ Chrome gives us:
 
 - **One behavior across visual and non-visual work:** the DOM we extract and the pixels we capture come from the same engine.
 - **Web compatibility:** Blink and V8 carry years of fixes for real sites, standards, frameworks, and malformed pages.
-- **A complete automation surface:** CDP, Puppeteer, tracing, network control, isolated worlds, emulation, accessibility, and new Web APIs arrive on the same platform.
+- **A complete automation surface:** CDP, Puppeteer, tracing, network control, [isolated worlds](/blog/automation-leaks-are-not-just-the-webdriver-flag), emulation, accessibility, and new Web APIs arrive on the same platform.
 - **A reference we can test:** when an optimization changes output, Chrome remains the source of truth rather than another approximation to compare.
 
 Our API sits above the engine: every call gets its [own ephemeral browser](/features/isolation), and which engine runs inside it is our choice. We can benchmark another backend, route a suitable workload to it, and fall back to Chrome without changing the public contract. We will not make a younger engine the default before it produces equivalent results on the workloads our customers send us.

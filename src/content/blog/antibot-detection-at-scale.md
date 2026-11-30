@@ -1,6 +1,6 @@
 ---
 title: 'Know which antibot system blocked your request'
-description: "is-antibot is an open-source, dependency-free library that tells you when a response was blocked by an antibot system and which provider blocked it. Microlink uses it to handle those failures at scale."
+description: "is-antibot is an open-source, dependency-free library that tells you when a response was blocked by an antibot system, and which provider blocked it."
 authors:
   - kiko
 date: '2026-01-04'
@@ -8,7 +8,7 @@ date: '2026-01-04'
 import { CodeEditor } from 'components/markdown/CodeEditor'
 import { Link } from 'components/elements/Link'
 
-![](/images/hiRLMQQ.jpeg)
+![Charts of 2.92k antibot detections by provider: Cloudflare leads with 1,206, followed by Imperva with 432 and Vercel with 324](/images/hiRLMQQ.jpeg)
 
 Today we're releasing <Link href="https://github.com/microlinkhq/is-antibot" logoIcon externalIcon>is-antibot</Link>, an open-source, dependency-free library that detects when a response was blocked by an antibot system and names the provider that blocked it. It is built for crawlers, scrapers, link previews, and metadata pipelines that make requests at scale.
 

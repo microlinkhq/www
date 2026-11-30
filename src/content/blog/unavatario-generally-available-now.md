@@ -1,6 +1,6 @@
 ---
 title: "unavatar.io is now generally available with a PRO plan"
-description: 'unavatar.io, the unified API for resolving user avatars from any social network, is generally available. The new PRO plan removes the daily cap and resolves avatars behind bot protection using residential proxies.'
+description: "unavatar.io finds user avatars across social networks. Its new PRO plan removes the daily cap and uses residential proxies for protected sites."
 authors:
   - kiko
 date: '2026-01-05'

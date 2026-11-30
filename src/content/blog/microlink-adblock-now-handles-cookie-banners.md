@@ -1,6 +1,6 @@
 ---
 title: 'Microlink adblock now dismisses cookie banners automatically'
-description: 'Microlink adblock now combines network-level blocking with automatic cookie consent handling, so you get cleaner screenshots and metadata without custom scripts.'
+description: "Microlink adblock now handles common cookie banners on top of blocking ads, so you get cleaner screenshots and metadata with fewer custom scripts."
 authors:
   - kiko
 date: '2026-02-16'
@@ -13,7 +13,7 @@ import { Figcaption } from 'components/markdown/Figcaption'
 
 When [adblock](/docs/api/parameters/adblock) is enabled, the Microlink API now handles cookie consent banners automatically, on top of blocking ads and trackers. Adblock is on by default, so every request gets it without a code change.
 
-![](/images/cookies.jpeg)
+![Chocolate chip cookies falling over a pile of cookie consent banners](/images/cookies.jpeg)
 
 **TL;DR**
 
@@ -27,7 +27,7 @@ A consent popup is the usual reason a [screenshot](/docs/api/parameters/screensh
 
 ## One parameter blocks trackers and consent popups
 
-<SliderCompare before={{src: '/images/M4jeZNS.png'}} after={{ src: '/images/FrmIQOj.png'}} />
+<SliderCompare before={{ src: '/images/M4jeZNS.png', alt: 'Financial Times homepage covered by a cookie consent popup' }} after={{ src: '/images/FrmIQOj.png', alt: 'Financial Times homepage without the cookie consent popup' }} />
 
 <Figcaption>The same request with adblock disabled and enabled</Figcaption>
 
@@ -38,13 +38,13 @@ With this release, `adblock` covers two jobs:
 
 For common cases, that replaces a custom Puppeteer script.
 
-![](/images/cookies2.jpeg)
+![Overlapping cookie consent banners from several websites](/images/cookies2.jpeg)
 
 Until now, hiding a cookie banner meant site-specific work: hardcoded selectors per site, generic "click accept" scripts, filter lists, CMP-specific logic, or browser extensions. Each one breaks as soon as the target URL's markup changes.
 
 The API now detects the common cookie banner cases itself. You stop writing domain-specific one-offs, and the rest of your request flow (the `url`, `screenshot`, and other parameters) stays the same.
 
-<SliderCompare before={{src: '/images/dsGYcxo.png'}} after={{ src: '/images/2afO5FJ.png'}} />
+<SliderCompare before={{ src: '/images/dsGYcxo.png', alt: 'DigitalOcean homepage covered by a cookie consent popup' }} after={{ src: '/images/2afO5FJ.png', alt: 'DigitalOcean homepage without the cookie consent popup' }} />
 
 <Figcaption>The same request with adblock disabled and enabled</Figcaption>
 

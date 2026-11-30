@@ -1,7 +1,7 @@
 ---
 title: 'Audit the Open Graph tags of every page in your sitemap'
 subtitle: 'Checking a 5,000-page sitemap with three dependencies'
-description: 'Build a Node.js script that reads your sitemap, fetches each URL with Microlink, and reports every page with a missing Open Graph image, title, description, author, date, or logo.'
+description: "Build a Node.js script that reads your sitemap and reports every page missing an Open Graph image, title, description, author, date, or logo."
 authors:
   - joseba
 date: '2026-01-23'

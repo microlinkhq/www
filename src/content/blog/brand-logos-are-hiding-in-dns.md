@@ -1,7 +1,7 @@
 ---
 title: 'Microlink now reads brand logos from DNS'
 subtitle: 'Square vector logos for 97 of the top 500 sites'
-description: 'BIMI puts brand logos in DNS as square SVGs. How Microlink uses that record for the logo property, what the top 500 sites say about coverage, and how to publish one for your company.'
+description: "BIMI puts brand logos in DNS as square SVGs. See how Microlink reads them, how many of the top 500 sites have one, and how to publish your own."
 authors:
   - kiko
 date: '2026-08-04'
@@ -10,7 +10,7 @@ date: '2026-08-04'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Figcaption } from 'components/markdown/Figcaption'
 
-![](/images/types-logos-featured.jpg)
+![Logos of Pepsi, KFC, Burger King, Harvard, NASA, Apple, and Google](/images/types-logos-featured.jpg)
 
 Microlink now resolves the `logo` property from a DNS TXT record, [BIMI](https://datatracker.ietf.org/doc/draft-blank-ietf-bimi/), before it looks at the page. That record is where brands publish the logo your mailbox shows next to an email, as a square SVG instead of a 32×32 favicon.
 
@@ -58,7 +58,7 @@ Coverage is good, brand quality is poor. Favicons are designed for browser tabs,
 
 The web never standardized logo discovery, but email did, through Gmail, Apple Mail, and the DNS record they read.
 
-![](/images/gmail-bimi-brand-logo.png)
+![A CNN newsletter in Gmail with the CNN logo next to the sender, enlarged](/images/gmail-bimi-brand-logo.png)
 
 [BIMI](https://datatracker.ietf.org/doc/html/draft-blank-ietf-bimi#section-4.2.2) (Brand Indicators for Message Identification) lets a domain publish its official brand logo in DNS. Mail providers like Gmail and Apple Mail show it next to authenticated emails. One `dig` query returns it:
 
