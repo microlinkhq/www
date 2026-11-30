@@ -21,16 +21,19 @@ const filesSaying = pattern => files.filter(file => pattern.test(read(file)))
 describe('pdf page', () => {
   test('the descriptions say the API converts a public URL, not raw HTML', () => {
     expect(page).toContain(
-      'description={`Convert any public webpage URL to PDF '
+      'description={`Convert any public webpage URL to PDF with a single REST API call. Features custom margins, headless control, and edge caching. Free API key, '
     )
     expect(page).toContain(
-      'API to convert any public webpage URL to a professional PDF document. Custom paper sizes, margins, orientation, and browser control across'
+      "description: 'A developer-first API to convert any public webpage URL to a professional PDF document. Custom paper sizes, margins, orientation, and browser control across a global edge network.'"
     )
+    expect(page).toContain(' requests/day.`} structured={{')
     expect(page).not.toMatch(/HTML or|or HTML/)
   })
 
   test('the features do not promise complete Puppeteer or Playwright control', () => {
-    expect(page).toContain("'Configure custom viewports, JavaScript execution")
+    expect(page).toContain(
+      "'Configure custom viewports, JavaScript execution, CSS injection, and page interaction natively before PDF generation.'"
+    )
     expect(page).not.toMatch(/Puppeteer|Playwright/)
   })
 
@@ -40,7 +43,7 @@ describe('pdf page', () => {
       "title: 'Browser control', description: 'Inject CSS, execute JavaScript, click elements, scroll, and wait for selectors before PDF generation.'"
     )
     expect(read(`${SECTIONS}/hero/intro.js`)).toContain(
-      'Convert web pages to PDF with browser control, custom formatting'
+      'Convert web pages to PDF with browser control, custom formatting, and enterprise-grade reliability.'
     )
     expect(filesSaying(/full (headless )?browser control/i)).toEqual([])
     expect(filesSaying(/any interaction/i)).toEqual([])
@@ -48,9 +51,11 @@ describe('pdf page', () => {
 
   test('no section promises to convert any URL', () => {
     expect(read(`${SECTIONS}/hero/intro.js`)).toContain(
-      'turns any public URL into a professional PDF document'
+      'The HTML to PDF service that turns any public URL into a professional PDF document.'
     )
-    expect(read(`${SECTIONS}/playground.js`)).toContain('paste any public URL')
+    expect(read(`${SECTIONS}/playground.js`)).toContain(
+      'Our interactive website to PDF tool lets you test the PDF API instantly paste any public URL, configure options, and download the result in real time.'
+    )
     expect(read(`${SECTIONS}/product-information.js`)).toContain(
       'convert any public URL to PDF'
     )

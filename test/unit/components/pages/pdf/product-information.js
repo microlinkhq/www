@@ -9,13 +9,15 @@ vi.mock('components/elements/Link', () => ({
   Link: ({ href, children }) => createElement('a', { href }, children)
 }))
 
-const answerTo = prefix =>
-  ProductInformation().props.questions.find(({ question }) =>
-    question.startsWith(prefix)
+const answerTo = title =>
+  ProductInformation().props.questions.find(
+    ({ question }) => question === title
   )?.answer
 
 describe('pdf page FAQ', () => {
-  const answer = answerTo('When should I choose Microlink')
+  const answer = answerTo(
+    'When should I choose Microlink to turn a URL into a PDF?'
+  )
   const text = toPlainText(answer)
 
   test('the answer starts with when to choose Microlink', () => {
@@ -51,6 +53,16 @@ describe('pdf page FAQ', () => {
     )
   })
 
+  test('the managed browser answer says the URL must be public', () => {
+    expect(
+      toPlainText(
+        answerTo('Do I need to manage my own Headless Chrome instances?')
+      )
+    ).toContain(
+      'the easiest way to convert any public URL to PDF without maintaining Puppeteer or Playwright on your own servers.'
+    )
+  })
+
   test('the answer links to the docs behind its claims', () => {
     const html = renderToStaticMarkup(answer)
     expect(html).toContain('href="/docs/api/parameters/waitForSelector"')
@@ -60,7 +72,9 @@ describe('pdf page FAQ', () => {
   })
 
   test('JavaScript that changes the PDF runs through scripts, not functions', () => {
-    const domAnswer = answerTo('Can I interact with the DOM')
+    const domAnswer = answerTo(
+      'Can I interact with the DOM or run scripts before generating the PDF?'
+    )
     const domText = toPlainText(domAnswer)
     const html = renderToStaticMarkup(domAnswer)
     expect(domText).toContain(
