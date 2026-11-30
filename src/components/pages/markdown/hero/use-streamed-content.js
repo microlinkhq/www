@@ -53,5 +53,5 @@ export const useStreamedContent = markdownContent => {
     }
   }, [markdownContent])
 
-  return { displayedContent, streamRef }
+  return { displayedContent }
 }

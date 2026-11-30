@@ -34,6 +34,28 @@ describe('tool error panel', () => {
     })
   })
 
+  test('bulk tools announce a ZIP that is building, failing, or ready', () => {
+    BULK_TOOLS.forEach(file => {
+      const source = read(file)
+      expect(source, file).toContain('{isZipping')
+      expect(source, file).toContain("? 'Creating your ZIP file…'")
+      expect(source, file).toContain(': zipError ||')
+      expect(source, file).toContain(
+        "'Your ZIP file is downloading. Check your downloads folder.'"
+      )
+      expect(source, file).toContain("role={zipError ? 'alert' : 'status'}")
+      expect(source, file).toContain("color: zipError ? 'red9' : 'black50'")
+      expect(source, file).toContain(
+        "{zipError && (\n        <Text role='alert'"
+      )
+      expect(source, file).toContain(
+        "{zipError && (\n                  <Text role='alert'"
+      )
+      expect(source, file).not.toContain('{!isZipping')
+      expect(source, file).not.toContain('{!zipError')
+    })
+  })
+
   test('sitemap and sharing debugger keep the forced error on top', () => {
     const sitemap = read(
       'src/components/pages/sitemap/hero/use-sitemap-state.js'

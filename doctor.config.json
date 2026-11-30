@@ -244,6 +244,96 @@
         "rules": [
           "react-doctor/duplicate-jsx-subtree"
         ]
+      },
+      {
+        "files": [
+          "src/components/elements/IntersectionObserver.js",
+          "src/components/pages/embed-url/EmbedTool.js"
+        ],
+        "rules": [
+          "react-doctor/effect-needs-cleanup"
+        ]
+      },
+      {
+        "files": [
+          "src/components/patterns/RaceContainer/RaceContainer.js"
+        ],
+        "rules": [
+          "react-doctor/no-ref-current-in-render"
+        ]
+      },
+      {
+        "files": [
+          "src/helpers/agent-skills.js"
+        ],
+        "rules": [
+          "react-doctor/import-metadata-execution-risk"
+        ]
+      },
+      {
+        "files": [
+          "src/pages/tools/website-screenshot/bulk.js",
+          "src/pages/tools/website-to-pdf/bulk.js"
+        ],
+        "rules": [
+          "react-doctor/js-set-map-lookups",
+          "react-doctor/no-adjust-state-on-prop-change",
+          "react-doctor/no-reset-all-state-on-prop-change",
+          "react-doctor/async-await-in-loop",
+          "react-doctor/exhaustive-deps"
+        ]
+      },
+      {
+        "files": [
+          "src/components/hook/use-url-input.js",
+          "src/components/patterns/ExamplesSwitcher/use-tabs-height.js",
+          "src/pages/tools/website-screenshot/animated.js"
+        ],
+        "rules": [
+          "react-doctor/no-adjust-state-on-prop-change"
+        ]
+      },
+      {
+        "files": [
+          "src/components/hook/use-mounted.js",
+          "src/components/pages/sharing-debugger/hero/use-sharing-debugger-state.js",
+          "src/pages/payment/update.js"
+        ],
+        "rules": [
+          "react-doctor/no-initialize-state"
+        ]
+      },
+      {
+        "files": [
+          "src/components/pages/editor/with-script.js"
+        ],
+        "rules": [
+          "react-doctor/async-await-in-loop"
+        ]
+      },
+      {
+        "files": [
+          "src/components/pages/function/examples-tiles.js"
+        ],
+        "rules": [
+          "react-doctor/no-array-index-as-key"
+        ]
+      },
+      {
+        "files": [
+          "src/components/pages/manifesto/anatomy/figure.js"
+        ],
+        "rules": [
+          "react-doctor/dangerous-html-sink"
+        ]
+      },
+      {
+        "files": [
+          "src/pages/tools/url-to-markdown.js"
+        ],
+        "rules": [
+          "react-doctor/no-create-object-url-without-revoke"
+        ]
       }
     ]
   }

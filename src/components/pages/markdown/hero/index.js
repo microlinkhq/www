@@ -61,12 +61,11 @@ export const Hero = function Hero ({
   const skipBlurRef = useRef(false)
   const fetchResolverRef = useRef(null)
 
-  const { displayedContent, streamRef } = useStreamedContent(markdownContent)
+  const { displayedContent } = useStreamedContent(markdownContent)
 
   const fetchMarkdown = useFetchMarkdown({
     onRequestTiming,
     abortRef,
-    streamRef,
     hasContentRef,
     fetchResolverRef,
     setIsLoading,

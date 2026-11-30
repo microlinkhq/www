@@ -51,6 +51,7 @@ import {
 
 import { FadeIn, MOBILE_BP } from 'components/pages/screenshot'
 import { ToolSheet } from 'components/patterns/Tools/ToolSurface'
+import { useEditHint } from './use-edit-hint'
 
 /* ─── Constants ────────────────────────────────────────── */
 
@@ -1934,37 +1935,14 @@ const ResultArea = ({
   const [hoverTarget, setHoverTarget] = useState(null)
   const [useCard, setUseCard] = useState(false)
   const [editOverrides, setEditOverrides] = useState({})
-  const [editHint, setEditHint] = useState('idle')
+  const { editHint, showEditHint } = useEditHint(data)
   const [prevData, setPrevData] = useState(data)
-  const hintShownForRef = useRef()
-  const hintTimerRef = useRef(null)
 
   if (data !== prevData) {
     setPrevData(data)
     setUseCard(false)
     setEditOverrides({})
-    setEditHint('idle')
   }
-
-  useEffect(
-    () => () => {
-      if (hintTimerRef.current) clearTimeout(hintTimerRef.current)
-    },
-    []
-  )
-
-  const handlePreviewMouseEnter = useCallback(() => {
-    if (hintShownForRef.current === data) return
-    hintShownForRef.current = data
-    setEditHint('visible')
-    hintTimerRef.current = setTimeout(() => {
-      setEditHint('leaving')
-      hintTimerRef.current = setTimeout(() => {
-        setEditHint('idle')
-        hintTimerRef.current = null
-      }, 240)
-    }, 3500)
-  }, [data])
 
   const onEditField = useCallback((field, value) => {
     setEditOverrides(prev => {
@@ -2139,9 +2117,7 @@ const ResultArea = ({
                 )
               : null}
           </Flex>
-          <PreviewWithHint
-            onMouseEnter={showCard ? handlePreviewMouseEnter : undefined}
-          >
+          <PreviewWithHint onMouseEnter={showCard ? showEditHint : undefined}>
             <PreviewPane
               html={previewHtml}
               hasIframe={!showCard}

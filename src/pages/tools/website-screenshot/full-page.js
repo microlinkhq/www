@@ -250,7 +250,7 @@ const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
     setUrlError('')
     setViewportError('')
     onSubmit(url)
-  }, [options.url, options.customWidth, onSubmit, normalizeUrl, setOptions])
+  }, [options.url, onSubmit, normalizeUrl, setOptions])
 
   const handleDeviceChange = useCallback(
     val => {

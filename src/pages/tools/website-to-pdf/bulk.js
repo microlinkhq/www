@@ -1,5 +1,3 @@
-/* global fetch */
-
 import {
   borders,
   colors,
@@ -34,7 +32,8 @@ import isUrl from 'is-url-http/lightweight'
 import prependHttp from 'prepend-http'
 import styled, { keyframes } from 'styled-components'
 import microlink from 'helpers/microlink'
-import JSZip from 'jszip'
+import { uniqueNames } from 'helpers/zip-files'
+import { useZipDownload } from 'components/hook/use-zip-download'
 
 import Box from 'components/elements/Box'
 import { Button } from 'components/elements/Button/Button'
@@ -1510,7 +1509,8 @@ const PdfHistory = ({
   onDeselectAll,
   onDownloadZip,
   onDeleteSelected,
-  isZipping
+  isZipping,
+  zipError
 }) => {
   const scrollRef = useRef(null)
   const prevFirstIdRef = useRef(null)
@@ -1652,6 +1652,11 @@ const PdfHistory = ({
           </Flex>
         )}
       </Flex>
+      {zipError && (
+        <Text role='alert' css={theme({ color: 'red9', fontSize: 0, pb: 2 })}>
+          {zipError}
+        </Text>
+      )}
       <Box
         css={theme({
           border: 1,
@@ -1798,6 +1803,7 @@ const BulkPreview = ({
   bulkTotalBytes,
   onDownloadZip,
   isZipping,
+  zipError,
   onReset,
   previewPdf,
   onClosePreview
@@ -2097,13 +2103,17 @@ const BulkPreview = ({
                     : `All ${bulkResults.length} PDFs ready!`}
                 </Text>
                 <Text
+                  role={zipError ? 'alert' : 'status'}
                   css={theme({
                     fontSize: 1,
-                    color: 'black50',
+                    color: zipError ? 'red9' : 'black50',
                     fontFamily: 'sans'
                   })}
                 >
-                  Your ZIP file is downloading. Check your downloads folder.
+                  {isZipping
+                    ? 'Creating your ZIP file…'
+                    : zipError ||
+                  'Your ZIP file is downloading. Check your downloads folder.'}
                 </Text>
                 {(bulkTotalMs != null || bulkTotalBytes > 0) && (
                   <Text
@@ -2173,6 +2183,11 @@ const BulkPreview = ({
                         </>
                         )}
                   </DownloadZipButton>
+                )}
+                {zipError && (
+                  <Text role='alert' css={theme({ color: 'red9', fontSize: 0 })}>
+                    {zipError}
+                  </Text>
                 )}
                 {!allRateLimited && (
                   <Box
@@ -2320,7 +2335,8 @@ const PdfBatchTool = () => {
   const [activeHistoryId, setActiveHistoryId] = useState(null)
   const [historyReady, setHistoryReady] = useState(false)
   const [selectedIds, setSelectedIds] = useState([])
-  const [isZipping, setIsZipping] = useState(false)
+  const { isZipping, zipError, downloadZip, clearZipStatus } =
+    useZipDownload('microlink-pdfs.zip')
   const [previewPdf, setPreviewPdf] = useState(null)
 
   useEffect(() => {
@@ -2335,46 +2351,26 @@ const PdfBatchTool = () => {
     setHistoryReady(true)
   }, [setHistory])
 
-  const downloadZipFromEntries = useCallback(async selected => {
-    if (selected.length === 0) return
-    setIsZipping(true)
-    try {
-      const zip = new JSZip()
-      const nameCount = {}
-      await Promise.all(
-        selected.map(async entry => {
-          try {
-            const resp = await fetch(entry.pdf.url)
-            const blob = await resp.blob()
-            const slug = buildPdfFilename(entry.settings.url)
-            nameCount[slug] = (nameCount[slug] || 0) + 1
-            const suffix = nameCount[slug] > 1 ? `-${nameCount[slug]}` : ''
-            zip.file(`${slug}${suffix}.pdf`, blob)
-          } catch {
-            /* skip failed fetches */
-          }
-        })
+  const downloadZipFromEntries = useCallback(
+    selected => {
+      const names = uniqueNames(
+        selected.map(entry => buildPdfFilename(entry.settings.url))
       )
-      const content = await zip.generateAsync({ type: 'blob' })
-      const blobUrl = URL.createObjectURL(content)
-      const a = document.createElement('a')
-      a.href = blobUrl
-      a.download = 'microlink-pdfs.zip'
-      document.body.appendChild(a)
-      a.click()
-      document.body.removeChild(a)
-      URL.revokeObjectURL(blobUrl)
-    } catch {
-      /* zip generation failed */
-    } finally {
-      setIsZipping(false)
-    }
-  }, [])
+      return downloadZip(
+        selected.map((entry, index) => ({
+          url: entry.pdf?.url,
+          filename: `${names[index]}.pdf`
+        }))
+      )
+    },
+    [downloadZip]
+  )
 
   const handleBulkSubmit = useCallback(
     async urls => {
       setPreviewPdf(null)
       setBulkState('processing')
+      clearZipStatus()
       setBulkProgress({ current: 0, total: urls.length, currentUrl: '' })
       setBulkResults([])
       setBulkTotalMs(null)
@@ -2540,7 +2536,7 @@ const PdfBatchTool = () => {
         await downloadZipFromEntries(successEntries)
       }
     },
-    [options, setHistory, downloadZipFromEntries]
+    [options, setHistory, downloadZipFromEntries, clearZipStatus]
   )
 
   const handleHistorySelect = useCallback(entry => {
@@ -2617,11 +2613,12 @@ const PdfBatchTool = () => {
   const handleReset = useCallback(() => {
     setPreviewPdf(null)
     setBulkState('idle')
+    clearZipStatus()
     setBulkResults([])
     setBulkTotalMs(null)
     setBulkTotalBytes(null)
     setBulkProgress({ current: 0, total: 0, currentUrl: '' })
-  }, [])
+  }, [clearZipStatus])
 
   const isProcessing = bulkState === 'processing'
 
@@ -2657,6 +2654,7 @@ const PdfBatchTool = () => {
             bulkTotalBytes={bulkTotalBytes}
             onDownloadZip={handleDownloadZip}
             isZipping={isZipping}
+            zipError={zipError}
             onReset={handleReset}
             previewPdf={previewPdf}
             onClosePreview={() => setPreviewPdf(null)}
@@ -2678,6 +2676,7 @@ const PdfBatchTool = () => {
           onDownloadZip={handleDownloadZip}
           onDeleteSelected={handleDeleteSelected}
           isZipping={isZipping}
+          zipError={zipError}
         />
       )}
     </Container>
