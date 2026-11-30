@@ -110,19 +110,59 @@ export const ProductInformation = () => (
         )
       },
       {
+        question: 'When should I choose Microlink to turn a URL into a PDF?',
+        answer: (
+          <>
+            <div>
+              Choose Microlink when your page has a URL on the public internet
+              and you don’t want to run a browser yourself. Microlink loads the
+              page, runs its JavaScript, and can{' '}
+              <Link href='/docs/api/parameters/waitForSelector'>
+                wait for an element
+              </Link>{' '}
+              before printing. You can set the{' '}
+              <Link href='/docs/guides/pdf/page-size-and-layout'>
+                page size, margins, and orientation
+              </Link>
+              .
+            </div>
+            <div>
+              If the page needs a login, use an API key and{' '}
+              <Link href='/docs/guides/pdf/private-pages'>
+                forward your session cookie or token
+              </Link>{' '}
+              from your server.
+            </div>
+            <div>
+              Choose a tool that accepts HTML when your document has no URL.
+              Microlink needs a URL and doesn’t accept raw HTML.
+            </div>
+            <div>
+              Choose self-hosted software for pages on a private network.
+              Microlink{' '}
+              <Link href='/docs/api/basics/error-codes#eforbiddenurl'>
+                rejects private IP addresses
+              </Link>
+              . Choose a browser automation tool to complete steps across
+              several pages before printing. Choose software that exports PDF/A
+              when you need that format. Microlink doesn’t create PDF/A files.
+            </div>
+          </>
+        )
+      },
+      {
         question:
           'Can I interact with the DOM or run scripts before generating the PDF?',
         answer: (
           <>
             <div>
-              Absolutely. Our web to PDF API provides complete browser control.
-              You can execute arbitrary JavaScript via our{' '}
-              <Link href='/docs/guides/function'>functions integration</Link>,
-              or use native parameters for{' '}
+              Yes. Run your own JavaScript in the page with the{' '}
+              <Link href='/docs/api/parameters/scripts'>scripts parameter</Link>
+              , or use native parameters for{' '}
               <Link href='/docs/guides/pdf/page-preparation'>
                 page preparation
               </Link>{' '}
-              scroll, click, wait for selectors, and inject custom CSS before
+              to scroll, click, wait for selectors, and inject custom CSS before
               PDF generation.
             </div>
             <div>
