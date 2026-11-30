@@ -55,6 +55,18 @@ describe('prependTitle', () => {
       'a = b\nTitle\n---  '
     ],
     ['an underlined hashtag', '#tag\n===', '#tag\n---'],
+    [
+      'an underlined hashtag followed by a non-breaking space',
+      '#\u00A0tag\n===',
+      '#\u00A0tag\n---'
+    ],
+    ['a heading with a tab after its marker', '#\tTitle', '##\tTitle'],
+    ['an underline with a trailing tab', 'Title\n===\t', 'Title\n---\t'],
+    [
+      'headings with carriage return line endings',
+      '# One\r\rTwo\r===\r',
+      '## One\r\rTwo\r---\r'
+    ],
     ['a heading in a quote', '> # Title', '> ## Title'],
     [
       'several headings',
