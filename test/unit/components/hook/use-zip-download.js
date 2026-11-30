@@ -58,6 +58,13 @@ describe('useZipDownload', () => {
     vi.unstubAllGlobals()
   })
 
+  test('does nothing when there are no files', async () => {
+    await act(async () => view.downloadZip([]))
+    expect(pending).toEqual([])
+    expect(saved).toEqual([])
+    expect(view).toMatchObject({ isZipping: false, zipError: '' })
+  })
+
   test('saves the ZIP without an error when every file downloads', async () => {
     await start()
     expect(view.isZipping).toBe(true)

@@ -2103,9 +2103,10 @@ const BulkPreview = ({
                     : `All ${bulkResults.length} PDFs ready!`}
                 </Text>
                 <Text
+                  role={zipError ? 'alert' : 'status'}
                   css={theme({
                     fontSize: 1,
-                    color: 'black50',
+                    color: zipError ? 'red9' : 'black50',
                     fontFamily: 'sans'
                   })}
                 >
@@ -2184,7 +2185,7 @@ const BulkPreview = ({
                   </DownloadZipButton>
                 )}
                 {zipError && (
-                  <Text css={theme({ color: 'red9', fontSize: 0 })}>
+                  <Text role='alert' css={theme({ color: 'red9', fontSize: 0 })}>
                     {zipError}
                   </Text>
                 )}
