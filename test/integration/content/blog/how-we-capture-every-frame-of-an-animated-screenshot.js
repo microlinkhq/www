@@ -65,10 +65,10 @@ describe('how we capture every frame of an animated screenshot', () => {
       expect(caption).toContain('not in sync')
     })
     expect(captions[0]).toContain('FPS meter')
-    expect(getSection('The page waits for every frame')).toContain(
+    expect(getSection("The page's clock moves one frame at a time")).toContain(
       'The server did not get faster'
     )
-    expect(post).toContain('so it is not a frame rate')
+    expect(post).toContain('Distinct frames are not a frame rate.')
   })
 
   test('shows the measured frames and request times', () => {
@@ -79,6 +79,8 @@ describe('how we capture every frame of an animated screenshot', () => {
       '| Sauron | 102 of 150 | **150 of 150** | 6.6s | 12.2s |'
     )
     expect(intro).toContain('from 16 distinct frames to **150 of 150**')
+    expect(post).toContain('We tested four pages')
+    expect(post).toContain('not production traffic')
   })
 
   test('states the cost in the summary and in the body', () => {
@@ -89,15 +91,33 @@ describe('how we capture every frame of an animated screenshot', () => {
     expect(cost).toContain(
       `the three.js request took ${threejs} as long and the Sauron request ${sauron}`
     )
-    ;[intro, cost].forEach(text => {
+  })
+
+  test('states how heavy pages fail in the summary and in the body', () => {
+    const limits = getSection('Requests can fail, and clips can freeze')
+    ;[intro, limits].forEach(text => {
+      expect(text).toContain('Very heavy pages can fail.')
       expect(text).toContain('failed in all three runs')
+      expect(text).toMatch(/other (homepage )?failed once/)
       expect(text).toContain('5.5× to 5.8×')
     })
+    expect(limits).toContain('We have not confirmed what caused')
+  })
+
+  test('says when a clip starts and that it can still start unready', () => {
+    const start = getSection('Clips start after the page loads')
+    ;[intro, start].forEach(text => {
+      expect(text).toContain('no longer completely white')
+      expect(text).toContain('reaches its limit')
+    })
+    expect(start).toContain(
+      'A clip can still start on a white page, a black page, or a loading screen.'
+    )
   })
 
   test('says a slow page can freeze a clip that still succeeds', () => {
-    expect(getSection('Smoother clips take longer')).toContain(
-      'its last good image fills the rest of the clip, and the request can still succeed'
+    expect(getSection('Requests can fail, and clips can freeze')).toContain(
+      'the last good image fills the rest of the clip, and the request can still succeed'
     )
   })
 
