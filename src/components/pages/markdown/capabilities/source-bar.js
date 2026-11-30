@@ -125,7 +125,7 @@ export const CapSourceBar = ({
         `}
       >
         <span className='source-prompt__arrow'>←</span>
-        Type any URL
+        <span className='source-prompt__label'>Type any URL</span>
       </SourcePrompt>
     </SourceBar>
   </DocumentHeader>
