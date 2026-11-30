@@ -3,7 +3,7 @@ import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
 const FILE = path.join(process.cwd(), 'static/.well-known/mcp-registry-auth')
-const PROOF_RECORD = /^v=MCPv1; k=ed25519; p=([A-Za-z0-9+/]+=*)$/
+const PROOF_RECORD = /^v=MCPv1; k=ed25519; p=(.+)$/
 const ED25519_PUBLIC_KEY_BYTES = 32
 
 describe('mcp-registry-auth', () => {
@@ -13,9 +13,9 @@ describe('mcp-registry-auth', () => {
     for (const record of records) {
       expect(record).toMatch(PROOF_RECORD)
       const [, publicKey] = record.match(PROOF_RECORD)
-      expect(Buffer.from(publicKey, 'base64')).toHaveLength(
-        ED25519_PUBLIC_KEY_BYTES
-      )
+      const decodedKey = Buffer.from(publicKey, 'base64')
+      expect(decodedKey).toHaveLength(ED25519_PUBLIC_KEY_BYTES)
+      expect(decodedKey.toString('base64')).toBe(publicKey)
     }
   })
 })
