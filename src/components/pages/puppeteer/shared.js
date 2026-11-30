@@ -136,7 +136,7 @@ export const OWNERSHIP = {
       job: 'Proxies and antibot',
       self: 'You buy a proxy pool, rotate it, and detect blocks yourself.',
       microlink:
-        'Proxy resolution included on Pro, and blocks named by provider.'
+        'With any API key, blocked page HTML can be retried through a managed proxy.'
     },
     {
       job: 'Caching and retries',
@@ -266,9 +266,9 @@ export const COMPARISON = {
     {
       feature: 'Proxy for blocked targets',
       href: '/features/proxy',
-      microlink: 'Included on Pro',
+      microlink: 'Included with a key',
       puppeteer: 'Bring your own',
-      note: 'proxy.location pins the exit country; proxy.url routes through a server you supply.'
+      note: 'Any API key works, the free one included. Retries are automatic for page HTML. proxy.location pins the exit country; proxy.url routes through a server you supply.'
     },
     {
       feature: 'Antibot detection',

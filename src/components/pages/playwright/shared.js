@@ -187,9 +187,9 @@ export const COMPARISON = {
     {
       feature: 'Proxy for blocked targets',
       href: '/features/proxy',
-      microlink: 'Managed on Pro',
+      microlink: 'Managed with a key',
       playwright: 'Bring your own',
-      note: 'Microlink resolves a proxy automatically on Pro and proxy.location pins the exit country. Playwright accepts a proxy server at launch.'
+      note: 'With any API key, the free one included, Microlink can retry blocked page HTML through a proxy, and proxy.location pins the exit country. Playwright accepts a proxy server at launch.'
     },
     {
       feature: 'Antibot reporting',

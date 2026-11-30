@@ -723,9 +723,9 @@ const CAPABILITIES = [
         <path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' />
       </svg>
     ),
-    title: 'Captures URLs behind Cloudflare and CAPTCHAs',
+    title: 'Retries pages blocked by antibot walls',
     description:
-      'Every URL is rendered through a real headless browser routed via a rotating residential proxy network. Cloudflare, DataDome, PerimeterX, hCaptcha, reCAPTCHA — pages behind antibot walls still come back with full metadata, so your previews stay perfect even when the source would block a scraper. Proxy rotation ships with every Pro plan.',
+      'Microlink starts with a direct request. With any API key, the free one included, it can retry detected antibot blocks on page HTML through proxy tiers, up to residential IPs. Some sites may still block it.',
     links: [
       { label: 'Read about the proxy', href: '/docs/api/parameters/proxy' }
     ]

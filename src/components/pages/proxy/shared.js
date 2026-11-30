@@ -7,35 +7,35 @@ import { FEATURE_TOC } from 'components/patterns/FeatureStory/features'
 export const META = {
   title: 'Proxy API: Automatic Unblocker for Hard Targets',
   description:
-    'Add proxy: true to any Microlink request and traffic routes through residential IPs to bypass Cloudflare, DataDome and Akamai. EPROXYNEEDED tells you exactly when a target requires it.'
+    'With any API key, Microlink can retry page HTML requests blocked by Cloudflare, DataDome or Akamai through proxy tiers up to residential IPs.'
 }
 
 export const HERO = {
   title: 'Proxy Resolution',
   tag: 'PRO',
   description:
-    'One param. Hard targets. Add proxy: true and Microlink routes the request through residential IPs — the unblocker is automatic, no proxy list to manage.'
+    'No proxy list to manage. With any API key, the free one included, Microlink can retry blocked page HTML requests through proxy tiers up to residential IPs.'
 }
 
 export const OVERVIEW = {
-  title: 'The unblocker is a single option.',
+  title: 'Automatic for page HTML.',
   body: (
     <>
-      When a target blocks datacenter traffic, the API rejects with{' '}
-      <code>EPROXYNEEDED</code>. Pass{' '}
-      <Link href='/docs/api/parameters/proxy'>proxy: true</Link> on the same
-      request and Microlink routes through residential IPs automatically — or
-      pass your own proxy URL to bring your pool. Works on every product:
-      screenshot, markdown, extract, run.
+      When Microlink detects an antibot block on a page’s HTML, a request with
+      an API key can retry through proxy tiers up to residential IPs. Without a
+      key, it fails with <code>EPROXYNEEDED</code>. This covers metadata,
+      markdown, text, HTML and extraction. For screenshots and PDFs, set{' '}
+      <Link href='/docs/api/parameters/proxy'>proxy</Link> to a country or your
+      own server.
     </>
   ),
   bullets: [
-    'proxy: true routes through managed residential IPs — nothing to rotate',
-    'proxy.location pins the exit to a two-letter country code — default us',
-    'Bypasses Cloudflare, DataDome, Akamai and similar defenses',
-    'EPROXYNEEDED names the moment a target requires a proxy',
-    'Works on every product — screenshot, markdown, extract, run',
-    'BYO proxy: pass a proxy URL string instead of a boolean'
+    'Blocked page HTML requests can escalate through managed proxy tiers',
+    'proxy.location pins the exit to a two-letter country code',
+    'Detects Cloudflare, DataDome, Akamai and similar defenses',
+    'EPROXYNEEDED: a block on page HTML, without an API key',
+    'Automatic for metadata, markdown, text, HTML and extraction',
+    'Screenshots and PDFs: set proxy.location or proxy.url'
   ]
 }
 
@@ -44,16 +44,15 @@ export const PARAMS = {
   rows: [
     {
       name: 'proxy',
-      type: 'boolean | string | object',
+      type: 'string | object',
       description:
-        'true for the managed unblocker, { location }, or your own proxy URL.',
+        '{ location } to pin a country, or { url } for your own proxy. Leave it out for automatic retries on page HTML.',
       href: '/docs/api/parameters/proxy'
     },
     {
       name: 'proxy.location',
       type: 'string',
-      description:
-        'Pin the residential exit to a two-letter country code. Default us.',
+      description: 'Pin the proxy exit to a two-letter country code.',
       href: '/docs/api/parameters/proxy/location'
     },
     {
@@ -65,7 +64,8 @@ export const PARAMS = {
     {
       name: 'EPROXYNEEDED',
       type: 'error code',
-      description: 'Signals the target refused a direct, non-proxied request.',
+      description:
+        'An antibot block on page HTML, on a request without an API key.',
       href: '/docs/api/parameters/proxy'
     },
     {
@@ -83,29 +83,28 @@ export const EXAMPLES = {
     {
       id: 'auto-unblock',
       title: 'Auto-unblock',
-      description: 'proxy: true routes through residential IPs automatically.',
+      description: 'With an API key, blocked page HTML can be retried.',
       snippet: sdkExample(`const markdown = await microlink.markdown(
-  'https://hard-target.com/article',
-  { proxy: true }
+  'https://hard-target.com/article'
 )`)
     },
     {
       id: 'eproxyneded',
       title: 'Handle EPROXYNEEDED',
-      description: 'Catch the code, then retry the same call with a proxy.',
-      snippet: sdkExample(`try {
-  await microlink.metadata(url)
+      description: 'Start without a key, then retry blocked pages with one.',
+      snippet: sdkExample(`const keyless = createClient()
+
+try {
+  await keyless.metadata(url)
 } catch (error) {
-  if (error.code === 'EPROXYNEEDED') {
-    return microlink.metadata(url, { proxy: true })
-  }
+  if (error.code !== 'EPROXYNEEDED') throw error
+  await microlink.metadata(url)
 }`)
     },
     {
       id: 'pin-location',
       title: 'Pin the exit country',
-      description:
-        'proxy.location routes through a residential IP in that country.',
+      description: 'proxy.location routes the request through that country.',
       snippet: sdkExample(`const { title } = await microlink.metadata(url, {
   proxy: { location: 'fr' }
 })`)
@@ -113,27 +112,26 @@ export const EXAMPLES = {
     {
       id: 'byo-proxy',
       title: 'Bring your own proxy',
-      description: 'Pass a proxy URL string to route through your own pool.',
+      description: 'Pass proxy.url to route through your own pool.',
       snippet: sdkExample(`const { url } = await microlink.screenshot(
   'https://hard-target.com',
-  { proxy: process.env.PROXY_URL }
+  { proxy: { url: process.env.PROXY_URL } }
 )`)
     },
     {
       id: 'screenshot',
-      title: 'Screenshot behind a wall',
-      description: 'Same unblocker on visual capture — one option.',
+      title: 'Screenshot through a proxy',
+      description: 'Set an exit country for the capture.',
       snippet: sdkExample(`const { url } = await microlink.screenshot(
   'https://hard-target.com/pricing',
-  { proxy: true }
+  { proxy: { location: 'us' } }
 )`)
     },
     {
       id: 'with-ttl',
-      title: 'Cache the unblocked result',
-      description: 'ttl keeps repeat calls off the proxy path.',
+      title: 'Cache the result',
+      description: 'A cache hit does not go through the proxy again.',
       snippet: sdkExample(`const md = await microlink.markdown(url, {
-  proxy: true,
   ttl: '1d'
 })`)
     }
@@ -165,16 +163,16 @@ export const RELATED_USE_CASES = {
 
 export const FAQ_ITEMS = faqFromItems([
   {
-    question: 'What does proxy: true actually do?',
-    text: 'It routes your request through Microlink’s managed residential IP pool instead of a datacenter IP. There is no proxy list to maintain or rotate — Microlink picks and manages the exit for you.'
+    question: 'How does the automatic proxy work?',
+    text: 'When Microlink detects an antibot block on a page’s HTML, a request with an API key can retry through managed proxy tiers, up to residential IPs. This covers metadata, markdown, text, HTML and extraction. Some sites may still block it.'
   },
   {
     question: 'When do I need a proxy?',
-    text: 'When a target refuses direct access, the API rejects with EPROXYNEEDED. That error is your signal to retry the same call with proxy: true. It typically appears on sites protected by Cloudflare, DataDome or Akamai.'
+    text: 'When a target blocks direct access, as sites behind Cloudflare, DataDome or Akamai often do. For page HTML, a request with an API key can retry through the proxy automatically. Without one, it returns EPROXYNEEDED, which is your signal to add a key. For screenshots and PDFs, set proxy.location or proxy.url.'
   },
   {
     question: 'Is proxy available on the free plan?',
-    text: 'The EPROXYNEEDED signal surfaces on every plan so you always know when a target needs a proxy. Actually routing through the residential unblocker with proxy: true is a Pro capability.'
+    text: 'Yes. Every API key, the free one included, comes with automatic proxy retries for page HTML, up to residential IPs, and can set proxy.location or proxy.url. Without a key, a detected antibot block on page HTML returns EPROXYNEEDED.'
   },
   {
     question: 'Can I choose which country the proxy exits from?',
@@ -183,18 +181,17 @@ export const FAQ_ITEMS = faqFromItems([
         Yes. Pass{' '}
         <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
         with a two-letter country code such as fr or jp. The request routes
-        through a residential IP in that country. The default is us. location
-        and a custom proxy URL are exclusive.
+        through that country. location and a custom proxy URL are exclusive.
       </div>
     ),
-    text: 'Yes. Pass proxy.location with a two-letter country code such as fr or jp. The request routes through a residential IP in that country. The default is us. location and a custom proxy URL are exclusive.'
+    text: 'Yes. Pass proxy.location with a two-letter country code such as fr or jp. The request routes through that country. location and a custom proxy URL are exclusive.'
   },
   {
     question: 'Can I bring my own proxy?',
-    text: 'Yes. Instead of true, pass a proxy URL string and Microlink routes through your own pool while still handling the browser, retries and errors.'
+    text: 'Yes. Pass your proxy server as proxy.url and Microlink routes through your own server. If a page’s HTML is still blocked, Microlink may retry it through its managed proxy.'
   },
   {
     question: 'Does proxy compose with other options?',
-    text: 'Yes. proxy stacks with headers, ttl and automation options on the same request, so one call can unblock a target, forward a session cookie, and cache the result.'
+    text: 'Yes. proxy stacks with headers, ttl and automation options on the same request, so one call can use a chosen proxy, forward a session cookie, and cache the result.'
   }
 ])

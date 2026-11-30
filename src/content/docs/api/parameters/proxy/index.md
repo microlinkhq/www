@@ -13,7 +13,7 @@ It sets the proxy HTTP server for resolving any internal sub-requests over the t
 
 ![](/images/proxy.png)
 
-We provide an **automatic proxy resolution** included for any [pro plan](/docs/api/basics/endpoint) to handle IP blocking, CAPTCHAs, banners, or any other scraping shield protection. 
+We provide an **automatic proxy resolution** included with any [API key](/docs/api/basics/authentication), the free one too. It can retry detected antibot blocks when Microlink fetches a page's HTML, as for metadata, Markdown, text, HTML and data extraction. Screenshots and PDFs only use a proxy when you set one.
 
 Our automatic proxy resolution is well-tested against [Top 500](/blog/microlink-proxy-how-it-works) most popular worldwide websites.
 
@@ -25,7 +25,7 @@ Pin the request to a country with [location](/docs/api/parameters/proxy/location
 
 The [url](/docs/api/parameters/proxy/url) must be a [WHATWG URL](https://nodejs.org/api/url.html#url_the_whatwg_url_api). A bare `proxy` string is still accepted and treated as `proxy.url`.
 
-You can ensure proxy is properly used checking `x-fetch-mode` header on response, whose value should be prefixed by <Type children="'proxy-*'"/>.
+Check the `x-fetch-mode` response header. A value ending in <Type children="'-proxy'"/> means the HTML fetch used a proxy. It doesn't show how a screenshot or PDF was routed.
 
 ```bash{5}
 HTTP/2 200

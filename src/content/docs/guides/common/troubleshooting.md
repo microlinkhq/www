@@ -52,7 +52,7 @@ These errors point directly to setup issues and apply to all workflows:
 | `EAUTH` | API key missing or invalid | Check your `x-api-key` header |
 | `EPRO` | Sent `x-api-key` to `api.microlink.io` | Use `pro.microlink.io` instead |
 | `EHEADERS` | `headers` used without Pro plan | Upgrade to a <ProBadge /> plan |
-| `EPROXY` | `proxy` used without Pro plan | Upgrade to a <ProBadge /> plan |
+| `EPROXY` | `proxy` used without an API key | Send an API key, the free one included |
 | `EFILENAME` | `filename` used without Pro plan | Upgrade to a <ProBadge /> plan |
 | `ETTL` | `ttl` used without Pro plan | Upgrade to a <ProBadge /> plan |
 | `ESTTL` | `staleTtl` used without Pro plan | Upgrade to a <ProBadge /> plan |
@@ -71,7 +71,7 @@ Open the response headers view in the interactive editor and look for:
 |--------|-------------------|
 | `x-cache-status` | `MISS` (fresh), `HIT` (cached), or `BYPASS` (forced) |
 | `x-cache-ttl` | Effective cache lifetime in milliseconds |
-| `x-fetch-mode` | `fetch`, `prerender`, `proxy-*`, or `skipped` |
+| `x-fetch-mode` | `fetch`, `prerender`, either one ending in `-proxy`, or `skipped` when no HTML was fetched |
 | `x-fetch-time` | Time spent fetching and rendering |
 | `x-pricing-plan` | Whether the request ran on `free` or `pro` |
 | `x-response-time` | Total request duration |

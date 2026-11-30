@@ -43,14 +43,13 @@ export const EXAMPLES = {
       id: 'auto-resolve',
       title: 'Resolved automatically',
       description:
-        'On Pro, a named block is retried through a residential IP — no extra option.',
+        'With any API key, a block on page HTML can be retried through proxy tiers up to residential IPs.',
       snippet: sdkExample('const { title } = await microlink.metadata(url)')
     },
     {
       id: 'pin-location',
       title: 'Pin the exit country',
-      description:
-        'proxy.location routes through a residential IP in that country.',
+      description: 'proxy.location routes the request through that country.',
       snippet: sdkExample(`const { title } = await microlink.metadata(url, {
   proxy: { location: 'fr' }
 })`)
@@ -95,15 +94,16 @@ export const FAQ_ITEMS = faqFromItems([
     question: 'How do I resolve a detected block?',
     answer: (
       <div>
-        On Pro, you do not retry it yourself. Microlink names the provider and
-        routes the same request through a residential{' '}
-        <Link href='/docs/api/parameters/proxy'>proxy</Link> automatically. Pin
-        the exit country with{' '}
+        With any API key, the free one included, Microlink can retry a block on
+        page HTML through <Link href='/docs/api/parameters/proxy'>proxy</Link>{' '}
+        tiers up to residential IPs automatically. To use a proxy for
+        screenshots and PDFs, set{' '}
         <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
-        only when the target is geofenced or serves regional content.
+        or proxy.url. For page HTML, set proxy.location when you need a specific
+        country.
       </div>
     ),
-    text: 'On Pro, you do not retry it yourself. Microlink names the provider and routes the same request through a residential proxy automatically. Pin the exit country with proxy.location only when the target is geofenced or serves regional content.'
+    text: 'With any API key, the free one included, Microlink can retry a block on page HTML through proxy tiers up to residential IPs automatically. To use a proxy for screenshots and PDFs, set proxy.location or proxy.url. For page HTML, set proxy.location when you need a specific country.'
   },
   {
     question: 'Can I choose which country the proxy exits from?',
@@ -112,12 +112,12 @@ export const FAQ_ITEMS = faqFromItems([
         Yes. Pass{' '}
         <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
         with a two-letter country code such as fr or jp when the target is
-        geofenced or serves regional content. The default is us. See the{' '}
+        geofenced or serves regional content. See the{' '}
         <Link href='/docs/api/parameters/proxy/location'>location</Link>{' '}
         reference for every supported code.
       </div>
     ),
-    text: 'Yes. Pass proxy.location with a two-letter country code such as fr or jp when the target is geofenced or serves regional content. The default is us. See the location reference for every supported code.'
+    text: 'Yes. Pass proxy.location with a two-letter country code such as fr or jp when the target is geofenced or serves regional content. See the location reference for every supported code.'
   },
   {
     question: 'Is the detection logic open source?',

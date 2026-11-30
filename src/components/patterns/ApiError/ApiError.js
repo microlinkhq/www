@@ -27,15 +27,16 @@ const FRAGMENTS = {
     <>
       Microlink detected anti-bot protection on this URL.
       <br />
-      Bypassing this restriction requires Microlink's{' '}
-      <LinkComponent>PRO plan</LinkComponent>.
+      With <LinkComponent>an API key</LinkComponent>, the free one included,
+      Microlink can retry blocked page HTML through the proxy.
     </>
   ),
   EMPTY_MARKDOWN: LinkComponent => (
     <>
       The page may not exist, return empty content, or be behind anti-bot /
-      anti-scraping protection. <LinkComponent>Pro plans</LinkComponent> can
-      bypass most protections.
+      anti-scraping protection. With <LinkComponent>an API key</LinkComponent>,
+      the free one included, Microlink can retry detected blocks through the
+      proxy.
     </>
   )
 }

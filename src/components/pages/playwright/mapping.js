@@ -184,8 +184,8 @@ const MAPPING = {
       <code>page.waitForSelector</code> and <code>page.waitForTimeout</code> as
       discouraged in tests. Defaults differ: Playwright prints PDFs on Letter,
       Microlink on A4, and Microlink disables animations unless asked.{' '}
-      <code>headers</code> and <code>proxy</code> are Pro parameters.{' '}
-      <code>waitUntil</code> takes <code>networkidle0</code> or{' '}
+      <code>headers</code> and <code>proxy</code> need an API key, and the free
+      one works. <code>waitUntil</code> takes <code>networkidle0</code> or{' '}
       <code>networkidle2</code> where Playwright takes <code>networkidle</code>.
       The <code>function</code> parameter receives a Puppeteer page, not a
       Playwright one.
