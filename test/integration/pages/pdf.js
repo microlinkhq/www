@@ -8,10 +8,12 @@ const page = fs.readFileSync(
 )
 
 describe('pdf page', () => {
-  test('the descriptions say the API converts a URL, not raw HTML', () => {
-    expect(page).toContain('description={`Convert any webpage URL to PDF ')
+  test('the descriptions say the API converts a public URL, not raw HTML', () => {
     expect(page).toContain(
-      'API to convert any webpage URL to a professional PDF document. Custom paper sizes, margins, orientation, and browser control across'
+      'description={`Convert any public webpage URL to PDF '
+    )
+    expect(page).toContain(
+      'API to convert any public webpage URL to a professional PDF document. Custom paper sizes, margins, orientation, and browser control across'
     )
     expect(page).not.toMatch(/HTML or|or HTML/)
   })

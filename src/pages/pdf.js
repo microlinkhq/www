@@ -72,14 +72,14 @@ const REPOS = ['browserless', 'metascraper', 'html-get']
 export const Head = () => (
   <Meta
     title='HTML to PDF API: Convert URL to PDF Document'
-    description={`Convert any webpage URL to PDF with a single REST API call. Features custom margins, headless control, and edge caching. Free API key, ${FREE_PLAN_REQUESTS_PER_DAY} requests/day.`}
+    description={`Convert any public webpage URL to PDF with a single REST API call. Features custom margins, headless control, and edge caching. Free API key, ${FREE_PLAN_REQUESTS_PER_DAY} requests/day.`}
     structured={{
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
       '@id': 'https://microlink.io/pdf',
       name: 'Microlink PDF API',
       description:
-        'A developer-first API to convert any webpage URL to a professional PDF document. Custom paper sizes, margins, orientation, and browser control across a global edge network.',
+        'A developer-first API to convert any public webpage URL to a professional PDF document. Custom paper sizes, margins, orientation, and browser control across a global edge network.',
       url: 'https://microlink.io/pdf',
       applicationCategory: ['DeveloperApplication', 'WebAPI'],
       operatingSystem: 'Web, Platform-Agnostic',
