@@ -21,12 +21,14 @@ const filesSaying = pattern => files.filter(file => pattern.test(read(file)))
 describe('pdf page', () => {
   test('the descriptions say the API converts a public URL, not raw HTML', () => {
     expect(page).toContain(
-      'description={`Convert any public webpage URL to PDF with a single REST API call. Features custom margins, headless control, and edge caching. Free API key, '
+      'description={`Convert any public webpage URL to PDF with a single REST API call. Features custom margins, headless control, and edge caching. Free API key, $'
     )
     expect(page).toContain(
       "description: 'A developer-first API to convert any public webpage URL to a professional PDF document. Custom paper sizes, margins, orientation, and browser control across a global edge network.'"
     )
-    expect(page).toContain(' requests/day.`} structured={{')
+    expect(page).toContain(
+      '{FREE_PLAN_REQUESTS_PER_DAY} requests/day.`} structured={{'
+    )
     expect(page).not.toMatch(/HTML or|or HTML/)
   })
 
