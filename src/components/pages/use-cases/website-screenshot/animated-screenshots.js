@@ -10,7 +10,7 @@ export const CONTENT = {
   hero: {
     title: 'Take an animated screenshot of any website',
     intro:
-      'An animated screenshot records a page as a short video instead of a single frame. Some pages only make sense while they move: a WebGL scene, a scroll-driven landing page, a loading sequence, a chart that animates in. A still frame reports one arbitrary moment of it. Set one option and the Screenshot API opens the page in a real browser, records it, and returns a hosted MP4 or WebM alongside the still image.',
+      'An animated screenshot records a page as a short video instead of a single frame. Some pages only make sense while they move: a WebGL scene, a scroll-driven landing page, a loading sequence, a chart that animates in. A still frame reports one arbitrary moment of it. Set one option and the Screenshot API opens the page in a real browser, records it, and returns a hosted MP4 alongside the still image.',
     cta: { label: 'Open the Screenshot API', href: '/screenshot' }
   },
   problem: {

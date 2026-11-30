@@ -31,12 +31,12 @@ When it's enabled, the `screenshot` data field includes an `animated` object poi
       "animated": {
         "duration": 5000,
         "duration_pretty": "5s",
-        "fps": 60,
-        "size_pretty": "135 kB",
-        "size": 134930,
+        "fps": 30,
+        "size_pretty": "627 kB",
+        "size": 626756,
         "type": "mp4",
         "codec": "avc1.640020",
-        "url": "https://iad.microlink.io/bM7LYSDXoIZumb0MddoxP1NZCfmbSNNA9dJcjIdkpMoDPR1psJFGPi_q1TiYh5qIqtC-T2_0T5Tn4pkAjfZo8A.mp4",
+        "url": "https://iad.microlink.io/YYKpmjARCBDWy1aXEUMIUUl-1ROFyVslcydMnTb4vbD7-5xrBOJYFYhgA5yecZ8k4KrBifh5oya4SrAiw3n1PQ.mp4",
         "width": 1280,
         "height": 800
       }
