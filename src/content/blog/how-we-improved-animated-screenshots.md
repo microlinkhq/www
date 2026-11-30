@@ -1,6 +1,6 @@
 ---
-title: 'How we capture every frame of an animated screenshot'
-subtitle: 'The page waits for the camera'
+title: 'How we improved animated screenshots'
+subtitle: 'From 16 to 150 distinct frames in a three.js clip'
 description: 'A 5s animated screenshot of a three.js scene went from 16 distinct frames to 150 of 150, on servers with no GPU. The page now waits for each frame, so smoother clips take longer.'
 authors:
   - kiko
@@ -79,7 +79,7 @@ The poster image is the first frame of the same video, so the two always match.
 
 In the videos on this page, the eye in [The Eye of Sauron](https://sauron-webgl.vercel.app/) appears in the first frame instead of after 0.57s, and the three.js scene instead of after 1.57s.
 
-## Both WebGL scenes reached 150 distinct frames
+## Two WebGL scenes, three runs per recorder
 
 We tested four pages with both recorders, on the same server.
 

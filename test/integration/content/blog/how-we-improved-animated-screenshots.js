@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { slug } from 'github-slugger'
 import { describe, expect, test } from 'vitest'
 
 const MAX_VIDEO_BYTES = 2_000_000
@@ -18,9 +19,9 @@ const REVIEWED_VIDEOS = [
 const read = path =>
   readFileSync(new URL(`../../../../${path}`, import.meta.url))
 
-const post = read(
-  'src/content/blog/how-we-capture-every-frame-of-an-animated-screenshot.md'
-).toString()
+const SLUG = 'how-we-improved-animated-screenshots'
+
+const post = read(`src/content/blog/${SLUG}.md`).toString()
 
 const [intro, ...sections] = post.split(/^## /m)
 
@@ -36,7 +37,15 @@ const getRequestRatio = scene => {
   return `${(after / before).toFixed(1)}×`
 }
 
-describe('how we capture every frame of an animated screenshot', () => {
+describe('how we improved animated screenshots', () => {
+  test('is linked from the changelog with its title', () => {
+    const title = post.match(/^title: '(.+)'$/m)[1]
+    expect(slug(title)).toBe(SLUG)
+    expect(read('src/content/fragments/changelog.md').toString()).toContain(
+      `[${title}](/blog/${SLUG})`
+    )
+  })
+
   test('shows the reviewed videos in order, light enough to autoplay', () => {
     const sources = videos.map(video => video.match(/src='([^']+)'/)[1])
     expect(sources).toEqual(REVIEWED_VIDEOS.map(({ source }) => source))
@@ -79,6 +88,9 @@ describe('how we capture every frame of an animated screenshot', () => {
       '| Sauron | 102 of 150 | **150 of 150** | 6.6s | 12.2s |'
     )
     expect(intro).toContain('from 16 distinct frames to **150 of 150**')
+    expect(intro).toContain(
+      "subtitle: 'From 16 to 150 distinct frames in a three.js clip'"
+    )
     expect(post).toContain('We tested four pages')
     expect(post).toContain('not production traffic')
   })

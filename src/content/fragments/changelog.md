@@ -1,6 +1,6 @@
 ### November 2026
 
-- [Microlink Blog](/blog): Published [How we capture every frame of an animated screenshot](/blog/how-we-capture-every-frame-of-an-animated-screenshot).
+- [Microlink Blog](/blog): Published [How we improved animated screenshots](/blog/how-we-improved-animated-screenshots).
 - [Microlink Blog](/blog): Published [Google Goto URLs, explained](/blog/google-goto-urls-explained).
 - [Microlink API](/docs/api/basics/error-codes#egooglelink): A Google result link Google is holding answers `503` with `Retry-After` and the [EGOOGLELINK](/docs/api/basics/error-codes#egooglelink) code instead of `EFATAL`.
 - [Microlink Blog](/blog): Published [Introducing Nodebox](/blog/introducing-nodebox).
