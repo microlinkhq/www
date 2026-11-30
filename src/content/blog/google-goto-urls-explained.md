@@ -1,7 +1,8 @@
 ---
 title: 'Google Goto URLs, explained'
+metaTitle: 'Google Goto URLs, explained: resolve google.com/goto links'
 subtitle: 'The real URLs hidden behind Google redirects'
-description: 'A Google goto URL hides the real URL of a search result behind a Google redirect. Sometimes Google makes you wait N seconds before it reveals the destination: Microlink waits short holds out, answers longer ones with a 503 and Retry-After, and finishes the wait on your retry. Microlink Search never returns one.'
+description: "A google.com/goto URL is a Google redirect that hides a search result's real URL. You can't decode it, but you can resolve it, even when Google holds it."
 authors:
   - kiko
 date: '2026-11-26'
@@ -9,7 +10,7 @@ date: '2026-11-26'
 
 import { GotoDiagram, RetryDiagram } from 'components/pages/blog/google-goto-urls-explained'
 
-Some customers pass a Google result link as the [url](/docs/api/parameters/url) query parameter to the Microlink API:
+Some customers pass a Google goto URL, the redirect link behind a search result, as the [url](/docs/api/parameters/url) query parameter to the Microlink API:
 
 ```bash
 curl -G https://api.microlink.io --data-urlencode 'url=https://www.google.com/goto?url=CAES…'
@@ -19,7 +20,8 @@ Most of those requests come back with the page behind the link on the first requ
 
 **TL;DR**
 
-- A Google result link is resolved to its destination before any other work.
+- A Google goto URL (`https://www.google.com/goto?url=…`) is a redirect to the real URL of a search result. You can't decode it: only Google can turn it back into the destination.
+- Microlink resolves a goto URL to its destination before any other work.
 - When Google holds a link longer than the request can wait, the API answers HTTP `503` with a `Retry-After` header and the error code [EGOOGLELINK](/docs/api/basics/error-codes#egooglelink).
 - Microlink remembers Google's wait, so a retry after `Retry-After` continues it instead of starting a new one.
 - Our [official SDK](https://www.npmjs.com/package/microlink.io) already retries after `Retry-After`. Calling the API directly, retry after `Retry-After` on every `503`.
@@ -29,9 +31,11 @@ Most of those requests come back with the page behind the link on the first requ
 
 A Google goto URL is an intermediate Google URL that holds the real URL of a search result.
 
-![](/images/google-search-results.png)
+![Google search results page listing three pages from microlink.io](/images/google-search-results.png)
 
 Google result pages hand out these `google.com/goto` links instead of the page they found.
+
+Google [confirmed the rollout](https://www.seroundtable.com/google-search-goto-tracking-41957.html) in August 2026. Its statement doesn't explain the links, but says it has "a long history of deploying technical measures against evolving forms of abuse".
 
 ## How a Google goto URL is resolved
 
@@ -58,6 +62,21 @@ Opening the link asks Google for the destination, and Google answers in one of t
 The IP address plays no part in it. The second link answers the same from any IP address, and in our tests opening links from a different IP address got the same waits.
 
 Google can also redirect to a page of its own, such as a consent or `/sorry` page, instead of the destination.
+
+## How to decode a Google goto URL
+
+You can't decode a goto URL yourself. The token is Base64URL, but decoding it gives you binary data, not the destination, so a URL decoder doesn't help.
+
+To get the real URL, ask Google with a `GET` request and read where it redirects:
+
+```bash
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' 'https://www.google.com/goto?url=CAES…'
+```
+
+- **`302`:** the URL next to it is the destination, unless it's a Google consent or `/sorry` page.
+- **`200` with no URL:** Google is holding the link. Run the command without `-o /dev/null` to see the wait and the second link, then open that link after the wait.
+
+Keep the `www`: without it, Google first answers `301` to the `www` link. Don't send a `HEAD` request: in our tests it always answered `200` without the destination.
 
 ## How Microlink resolves a goto URL
 
@@ -90,7 +109,7 @@ console.log(data.url) // the destination ✨
 
 ## Microlink Search
 
-When using [Microlink Search](/docs/guides/search), results are always the real page, never a goto URL.
+When using [Microlink Search](/search), results are always the real page, never a goto URL.
 
 ```js
 const page = await microlink.search('node.js streams tutorial', { type: 'videos' })

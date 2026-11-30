@@ -6,6 +6,46 @@ const read = path =>
 
 const post = read('src/content/blog/google-goto-urls-explained.md')
 
+const MAX_TITLE_LENGTH = 60
+const MAX_DESCRIPTION_LENGTH = 160
+
+const frontmatter = key =>
+  post
+    .match(new RegExp(`^${key}: (['"])(.*)\\1$`, 'm'))[2]
+    .replaceAll("''", "'")
+
+describe('matching what people search for', () => {
+  test('names the google.com/goto link in a title Google shows whole', () => {
+    const title = frontmatter('metaTitle')
+    expect(title).toContain(frontmatter('title'))
+    expect(title).toContain('google.com/goto')
+    expect(title.length).toBeLessThanOrEqual(MAX_TITLE_LENGTH)
+  })
+
+  test('answers what the link is and whether it decodes in a description Google shows whole', () => {
+    const description = frontmatter('description')
+    expect(description).toMatch(/google\.com\/goto/)
+    expect(description).toMatch(/redirect/)
+    expect(description).toMatch(/decode/)
+    expect(description.length).toBeLessThanOrEqual(MAX_DESCRIPTION_LENGTH)
+  })
+
+  test('answers the decode question with a GET, since HEAD hides the destination', () => {
+    const answer = post
+      .split('## How to decode a Google goto URL\n')[1]
+      .split('\n## ')[0]
+    expect(answer).toContain("You can't decode a goto URL yourself")
+    expect(answer).toContain('%{redirect_url}')
+    expect(answer).not.toMatch(/curl.* (-I|--head)\b/)
+  })
+
+  test('describes every image', () => {
+    const images = [...post.matchAll(/!\[(.*?)\]\(/g)]
+    expect(images.length).toBeGreaterThan(0)
+    images.forEach(([, alt]) => expect(alt).not.toBe(''))
+  })
+})
+
 describe('resolving google result links', () => {
   test('retries after Retry-After without starting the wait over', () => {
     expect(post).toContain('`503` with `Retry-After: N`')
