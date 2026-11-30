@@ -10,13 +10,15 @@ const read = file =>
 
 const page = read(PAGE)
 
-const sections = fs
-  .readdirSync(path.join(process.cwd(), SECTIONS), { recursive: true })
-  .filter(file => file.endsWith('.js') && !file.startsWith('lang'))
-  .map(file => `${SECTIONS}/${file}`)
+const files = [
+  PAGE,
+  ...fs
+    .readdirSync(path.join(process.cwd(), SECTIONS), { recursive: true })
+    .filter(file => file.endsWith('.js') && !file.startsWith('lang'))
+    .map(file => `${SECTIONS}/${file}`)
+]
 
-const filesSaying = pattern =>
-  [PAGE, ...sections].filter(file => pattern.test(read(file)))
+const filesSaying = pattern => files.filter(file => pattern.test(read(file)))
 
 describe('pdf page', () => {
   test('the descriptions say the API converts a public URL, not raw HTML', () => {
@@ -56,5 +58,19 @@ describe('pdf page', () => {
     )
     expect(filesSaying(/(turns|paste|convert) any URL/i)).toEqual([])
     expect(filesSaying(/any web content/i)).toEqual([])
+  })
+
+  test('the checks cover the page and every section it imports', () => {
+    const imported = Array.from(
+      page.matchAll(/from 'components\/pages\/pdf\/([\w-]+)'/g),
+      ([, name]) =>
+        [`${SECTIONS}/${name}.js`, `${SECTIONS}/${name}/index.js`].find(file =>
+          fs.existsSync(path.join(process.cwd(), file))
+        )
+    )
+    expect(imported).toContain(`${SECTIONS}/hero/index.js`)
+    expect(files).toEqual(
+      expect.arrayContaining([PAGE, `${SECTIONS}/hero/intro.js`, ...imported])
+    )
   })
 })
