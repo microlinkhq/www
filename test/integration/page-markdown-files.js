@@ -20,7 +20,9 @@ const PAGES = {
   '/docs/sdk/': 'SDK — Microlink Docs'
 }
 
-const PAGE_WITHOUT_HTML = '/404.html'
+const PAGE_WITHOUT_HTML = '/brand-assets/'
+
+const ERROR_PAGES = ['/404/', '/404.html']
 
 const DOCS_TITLES = {
   '/docs/api/parameters/meta/': 'meta',
@@ -49,9 +51,9 @@ const graphql = async query =>
     : {
         data: {
           allSitePage: {
-            nodes: [...Object.keys(PAGES), PAGE_WITHOUT_HTML].map(pathname => ({
-              path: pathname
-            }))
+            nodes: [...Object.keys(PAGES), PAGE_WITHOUT_HTML, ...ERROR_PAGES].map(
+              pathname => ({ path: pathname })
+            )
           },
           allMdx: {
             edges: Object.entries(DOCS_TITLES).map(([slug, title]) => ({
@@ -116,10 +118,16 @@ describe('page markdown files', () => {
   })
 
   test('names a page that has no built HTML after its path', () => {
-    expect(readPublic('404.html.md')).toBe(`# 404.html\n\n${CONTENT}`)
+    expect(readPublic('brand-assets.md')).toBe(`# Brand assets\n\n${CONTENT}`)
     expect(readPublic('llms.txt')).toContain(
-      '[404.html](https://microlink.io/404.html.md)'
+      '[Brand assets](https://microlink.io/brand-assets.md)'
     )
+  })
+
+  test('leaves the error page out and keeps its recovery page', () => {
+    expect(fs.existsSync(path.join(root, 'public', '404.html.md'))).toBe(false)
+    expect(readPublic('404.md')).toContain('# Page not found')
+    expect(readPublic('llms.txt')).not.toContain('404')
   })
 
   test('names a docs page with an empty frontmatter title after its metadata', () => {
