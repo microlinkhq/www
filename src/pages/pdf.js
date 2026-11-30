@@ -41,7 +41,7 @@ const FEATURES = [
       'A single REST endpoint for our web to PDF API. Integrate in minutes using official SDKs for Node.js, Python, Ruby, and Go, or standard HTTP requests.'
   },
   {
-    title: 'Full Headless Browser Control',
+    title: 'Headless Browser Control',
     description:
       'Configure custom viewports, JavaScript execution, CSS injection, and page interaction natively before PDF generation.'
   },

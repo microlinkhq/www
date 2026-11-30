@@ -2,10 +2,21 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
-const page = fs.readFileSync(
-  path.join(process.cwd(), 'src/pages/pdf.js'),
-  'utf8'
-)
+const PAGE = 'src/pages/pdf.js'
+const SECTIONS = 'src/components/pages/pdf'
+
+const read = file =>
+  fs.readFileSync(path.join(process.cwd(), file), 'utf8').replace(/\s+/g, ' ')
+
+const page = read(PAGE)
+
+const sections = fs
+  .readdirSync(path.join(process.cwd(), SECTIONS), { recursive: true })
+  .filter(file => file.endsWith('.js') && !file.startsWith('lang'))
+  .map(file => `${SECTIONS}/${file}`)
+
+const filesSaying = pattern =>
+  [PAGE, ...sections].filter(file => pattern.test(read(file)))
 
 describe('pdf page', () => {
   test('the descriptions say the API converts a public URL, not raw HTML', () => {
@@ -21,5 +32,29 @@ describe('pdf page', () => {
   test('the features do not promise complete Puppeteer or Playwright control', () => {
     expect(page).toContain("'Configure custom viewports, JavaScript execution")
     expect(page).not.toMatch(/Puppeteer|Playwright/)
+  })
+
+  test('no section promises full browser control or any interaction', () => {
+    expect(page).toContain("title: 'Headless Browser Control'")
+    expect(read(`${SECTIONS}/capabilities.js`)).toContain(
+      "title: 'Browser control', description: 'Inject CSS, execute JavaScript, click elements, scroll, and wait for selectors before PDF generation.'"
+    )
+    expect(read(`${SECTIONS}/hero/intro.js`)).toContain(
+      'Convert web pages to PDF with browser control, custom formatting'
+    )
+    expect(filesSaying(/full (headless )?browser control/i)).toEqual([])
+    expect(filesSaying(/any interaction/i)).toEqual([])
+  })
+
+  test('every section says the URL must be public', () => {
+    expect(read(`${SECTIONS}/hero/intro.js`)).toContain(
+      'turns any public URL into a professional PDF document'
+    )
+    expect(read(`${SECTIONS}/playground.js`)).toContain('paste any public URL')
+    expect(read(`${SECTIONS}/product-information.js`)).toContain(
+      'convert any public URL to PDF'
+    )
+    expect(filesSaying(/(turns|paste|convert) any URL/i)).toEqual([])
+    expect(filesSaying(/any web content/i)).toEqual([])
   })
 })

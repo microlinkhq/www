@@ -32,8 +32,8 @@ export const HeroIntro = () => (
         textAlign: ['center', 'center', 'center', 'left']
       })}
     >
-      The HTML to PDF service that turns any URL into a professional PDF
-      document. Convert web pages to PDF with full browser control, custom
+      The HTML to PDF service that turns any public URL into a professional PDF
+      document. Convert web pages to PDF with browser control, custom
       formatting, and enterprise-grade reliability.
     </Caption>
     <Flex

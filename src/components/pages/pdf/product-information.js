@@ -41,8 +41,8 @@ export const ProductInformation = () => (
               <Link href='/docs/guides/pdf/embedding'>
                 PDF document directly
               </Link>{' '}
-              the easiest way to convert any URL to PDF without maintaining{' '}
-              <Link href='https://pptr.dev/'>Puppeteer</Link> or{' '}
+              the easiest way to convert any public URL to PDF without
+              maintaining <Link href='https://pptr.dev/'>Puppeteer</Link> or{' '}
               <Link href='https://playwright.dev/'>Playwright</Link> on your own
               servers.
             </div>
@@ -166,8 +166,8 @@ export const ProductInformation = () => (
               PDF generation.
             </div>
             <div>
-              It is built to handle complex, dynamic SPA rendering and produce
-              pixel-perfect PDF documents from any web content.
+              Microlink is built to handle complex, dynamic SPA rendering and
+              produce pixel-perfect PDF documents from any public URL.
             </div>
           </>
         )
