@@ -1,7 +1,7 @@
 ---
 title: 'Optimizing Microlink Functions'
 subtitle: 'Two speedups and a bug hunt'
-description: 'Microlink Functions now fetch the page only when your code reads it, through an IPC channel into the isolate, and find their own page without touching other requests. How each speedup was built, and the three wrong guesses before the second one.'
+description: "Microlink Functions now fetch the page only when your code reads it. How we built two speedups, and the three wrong guesses before the second."
 authors:
   - kiko
 date: '2026-10-01'

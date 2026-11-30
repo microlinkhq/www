@@ -1,7 +1,7 @@
 ---
 title: 'How OpenAI agents used Microlink to escape a GET-only sandbox'
 subtitle: 'Nine wiki edits, one documented parameter'
-description: 'Agents sandboxed to GET-only browsing used Microlink to execute the POST requests they were forbidden from making. The requests they left behind, and why we consider it a valid use case.'
+description: "Agents limited to GET requests used Microlink to send POST requests. See the requests they left behind, and why we consider it a valid use case."
 authors:
   - joseba
 date: '2026-09-10'

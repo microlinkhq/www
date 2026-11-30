@@ -1,7 +1,7 @@
 ---
 title: 'Introducing Nodebox'
 subtitle: 'Ephemeral Node.js for your AI agents'
-description: 'Nodebox runs the code your AI agent writes in a fresh Node.js sandbox and throws the sandbox away. Any npm package, installed on the fly. One stateless API call on disposable infrastructure, with no server and no deploy.'
+description: "Nodebox runs the code your AI agent writes in a fresh Node.js sandbox, then discards the sandbox. Use pure JavaScript npm packages, no server needed."
 authors:
   - kiko
 date: '2026-11-23'

@@ -1,7 +1,7 @@
 ---
 title: 'How we made WebGL screenshots up to 3× faster'
 subtitle: 'Cutting 3D render time from ~23.6s to 7–14s'
-description: 'WebGL-heavy pages (3D maps, charts, and games) used to be slow and timeout-prone to screenshot. By switching our headless browser from SwiftShader to Mesa llvmpipe, they now render up to 3× faster, with no timeouts.'
+description: "Screenshots of WebGL pages like 3D maps, charts, and games are up to 3× faster, with no timeouts, after we moved from SwiftShader to Mesa llvmpipe."
 authors:
   - kiko
 date: '2026-06-15'

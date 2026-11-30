@@ -20,8 +20,7 @@ Most of those requests come back with the page behind the link on the first requ
 
 **TL;DR**
 
-- A Google goto URL (`https://www.google.com/goto?url=…`) is a redirect to the real URL of a search result. You can't decode it: only Google can turn it back into the destination.
-- Microlink resolves a goto URL to its destination before any other work.
+- A Google goto URL (`https://www.google.com/goto?url=…`) is a redirect to the real URL of a search result. You can't decode it: only Google can turn it back into the destination. Microlink follows it to its destination before any other work.
 - When Google holds a link longer than the request can wait, the API answers HTTP `503` with a `Retry-After` header and the error code [EGOOGLELINK](/docs/api/basics/error-codes#egooglelink).
 - Microlink remembers Google's wait, so a retry after `Retry-After` continues it instead of starting a new one.
 - Our [official SDK](https://www.npmjs.com/package/microlink.io) already retries after `Retry-After`. Calling the API directly, retry after `Retry-After` on every `503`.

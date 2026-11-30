@@ -1,7 +1,7 @@
 ---
 title: 'How we improved animated screenshots'
 subtitle: 'Smoother motion without a GPU'
-description: 'Heavy WebGL pages could stutter in animated screenshots, because our servers have no GPU. Now the page waits for each frame. See how it works, what it costs and where it can fail.'
+description: 'Heavy WebGL pages could stutter in animated screenshots. Now the page waits for each frame. See how it works, what it costs and where it can fail.'
 authors:
   - kiko
 date: '2026-11-30'

@@ -1,7 +1,8 @@
 ---
 title: 'Headless browsers are easy locally and hard in production'
+metaTitle: 'What is a headless browser? Uses and production problems'
 subtitle: 'From 16GB zombie processes to one API call'
-description: 'Learn how headless web browser enables scraping SPAs, creating assets and E2E testing, and why self-hosting infrastructure is often a trap.'
+description: "A headless browser is a browser without the window, driven by code. See what it's used for, why it's hard to run in production, and how to call one with an API."
 authors:
   - kiko
 date: '2026-01-15'
@@ -17,7 +18,9 @@ A headless browser is [Chrome](https://www.google.com/chrome/) without the windo
 - On serverless functions like AWS Lambda, a **2-second** browser boot lands directly on the user's request.
 - Microlink runs the browser for you: one `mql` call returns a screenshot, metadata, or a PDF.
 
-It renders HTML and runs JavaScript like any browser, but it is driven from code or a **Command Line Interface (CLI)** instead of a visual display. That makes it useless for browsing and the standard tool for E2E testing, generating [PDFs and screenshots](/screenshot), and scraping modern SPAs.
+## What is a headless browser
+
+A headless browser renders HTML and runs JavaScript like any browser, but it is driven from code or a **Command Line Interface (CLI)** instead of a visual display. That makes it useless for browsing and the standard tool for E2E testing, generating [PDFs and screenshots](/screenshot), and scraping modern SPAs.
 
 Running one on a laptop takes a 10-line script. Running one in production brings memory leaks, missing fonts, and cold starts, and that gap is the reason Microlink exists.
 
