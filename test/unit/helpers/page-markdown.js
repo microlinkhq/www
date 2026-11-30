@@ -79,6 +79,26 @@ describe('prependTitle', () => {
       'a heading after a code block',
       '```bash\n# comment\n```\n\n# Title',
       '```bash\n# comment\n```\n\n## Title'
+    ],
+    [
+      'a heading between code blocks',
+      '```\none\n```\n\n# Title\n\n```\ntwo\n```',
+      '```\none\n```\n\n## Title\n\n```\ntwo\n```'
+    ],
+    [
+      'a heading after inline code',
+      '```code``` text\n\n# Title\n\n```\ncode\n```',
+      '```code``` text\n\n## Title\n\n```\ncode\n```'
+    ],
+    [
+      'a heading after backticks that end a line',
+      'text ```\n# Title\n```',
+      'text ```\n## Title\n```'
+    ],
+    [
+      'a heading between double backticks',
+      '``\n# Title\n``',
+      '``\n## Title\n``'
     ]
   ])('keeps the title as the only h1 over %s', (_, markdown, expected) => {
     expect(prependTitle('Payment', markdown)).toBe(`# Payment\n\n${expected}`)
@@ -88,6 +108,11 @@ describe('prependTitle', () => {
     ['a subheading', '## Usage'],
     ['a hashtag', '#microlink'],
     ['a comment in a code block', '```bash\n# comment\n```'],
+    ['a comment after a fence with a language', '```\n```bash\n# comment\n```'],
+    [
+      'a comment after backticks that end a line',
+      '```\necho ```\n# comment\n```'
+    ],
     [
       'a comment in an indented code block',
       '- Run:\n\n  ```\n# comment\n  ```'
