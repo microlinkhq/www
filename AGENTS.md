@@ -22,7 +22,7 @@ Concise rules for building accessible, fast, delightful UIs. Use MUST/SHOULD/NEV
 | --- | --- | --- | --- |
 | unit | `test/unit/` | only the imported module (mocked `fs`/network is still unit) | `npm run test:unit` |
 | integration | `test/integration/` | real repo files: source, config, `static/`, `data/`, temp dirs | `npm run test:integration` |
-| e2e | `test/e2e/` | the real network: the live site (`AGENT_ROUTES_URL=<url>` targets another deploy; add `AGENT_ROUTES_PREVIEW=1` for a preview without generated `.md` files) or third-party services, directly or through the module under test | `npm run test:e2e` |
+| e2e | `test/e2e/` | the real network: the live site (`AGENT_ROUTES_URL=<url>` targets another deploy) or third-party services, directly or through the module under test | `npm run test:e2e` |
 
 - MUST: Mirror the source path under the layer folder (`src/helpers/x.js` → `test/unit/helpers/x.js`). Shared helpers stay in `test/utils/`.
 

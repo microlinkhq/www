@@ -11,10 +11,12 @@ export const isMarkdownPage = pathname =>
 
 const isDocsPage = pathname => pathname.startsWith('/docs/')
 
-const selectorsFor = pathname =>
+const PAGE_SELECTORS = [MAIN_CONTENT_SELECTOR, 'body']
+
+export const contentSelectors = pathname =>
   isDocsPage(pathname)
-    ? [DOCS_CONTENT_SELECTOR, MAIN_CONTENT_SELECTOR]
-    : [MAIN_CONTENT_SELECTOR]
+    ? [DOCS_CONTENT_SELECTOR, ...PAGE_SELECTORS]
+    : PAGE_SELECTORS
 
 export const toMarkdownPath = pathname =>
   `${pathname.replace(/^\/+/, '').replace(/\/+$/, '') || 'index'}.md`
@@ -53,30 +55,3 @@ ${notFoundLinks
   })
   .join('\n')}
 `
-
-const NOT_FOUND_STATUS_CODE = 404
-
-export const isNotDeployedYet = statusCode =>
-  statusCode === NOT_FOUND_STATUS_CODE
-
-export const retryStaleNotFound = async fetchOnce => {
-  const first = await fetchOnce(false)
-  if (!isNotDeployedYet(first.statusCode)) return first
-  return fetchOnce(true)
-}
-
-export const extractMarkdown = async (fetchMarkdown, pathname) => {
-  for (const selector of selectorsFor(pathname)) {
-    const result = await fetchMarkdown(selector)
-    if (isNotDeployedYet(result.statusCode)) {
-      return {
-        markdown: null,
-        statusCode: NOT_FOUND_STATUS_CODE,
-        selector: null
-      }
-    }
-    if (result.markdown) return { ...result, selector }
-  }
-  const wholePage = await fetchMarkdown()
-  return { ...wholePage, selector: null }
-}

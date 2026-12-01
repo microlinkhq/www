@@ -1286,12 +1286,10 @@ const CopyPastePreview = ({ data }) => (
           }
         ]}
       >
-        {data && (
-          <MultiCodeEditorInteractive
-            height={220}
-            mqlCode={{ url: data.url }}
-          />
-        )}
+        <MultiCodeEditorInteractive
+          height={220}
+          mqlCode={{ url: data?.url || INITIAL_PLACEHOLDER_URL }}
+        />
       </Flex>
     </Flex>
   </Container>

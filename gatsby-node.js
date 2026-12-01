@@ -8,19 +8,17 @@ const {
 } = require('node:fs')
 const { createFilePath } = require('gatsby-source-filesystem')
 const { uniqBy } = require('lodash')
-const { default: pMap } = require('p-map')
-const createMicrolinkClient = require('microlink.io')
 const path = require('node:path')
 
 const { getLastModifiedDate, branchName } = require('./src/helpers/git')
 const {
-  extractMarkdown,
-  isNotDeployedYet,
+  SITE_URL,
+  contentSelectors,
   isMarkdownPage,
-  retryStaleNotFound,
   toMarkdownPath,
   notFoundMarkdown
 } = require('./src/helpers/page-markdown')
+const { htmlToMarkdown } = require('./src/helpers/html-to-markdown')
 const { prependTitle } = require('./src/helpers/markdown-title')
 const { buildLlmsTxt, pageLabel } = require('./src/helpers/llms-txt')
 const { publishAgentSkills } = require('./src/helpers/agent-skills')
@@ -64,30 +62,6 @@ const githubUrl = (() => {
     return base + relative
   }
 })()
-
-const microlink = createMicrolinkClient({
-  apiKey: process.env.MICROLINK_API_KEY
-})
-
-const requestMarkdown = (url, selector, force) =>
-  microlink
-    .request(url, {
-      data: {
-        markdown: selector
-          ? { selector, attr: 'markdown' }
-          : { attr: 'markdown' }
-      },
-      meta: false,
-      force
-    })
-    .then(({ data: { markdown }, statusCode, response }) => ({
-      markdown,
-      statusCode,
-      duration: response.headers.get('x-response-time')
-    }))
-
-const markdownFetcher = url => async selector =>
-  retryStaleNotFound(force => requestMarkdown(url, selector, force))
 
 exports.createSchemaCustomization = ({ actions }) => {
   const { createTypes } = actions
@@ -520,21 +494,21 @@ const createMarkdownPages = async ({ graphql, createPage }) => {
   return Promise.all(pages)
 }
 
-const isProductionBuild = () => process.env.VERCEL_ENV === 'production'
-
 const markdownPathnames = nodes =>
   nodes.flatMap(node => {
     const pathname = node.path.replace(/\/+$/, '') || '/'
     return isMarkdownPage(pathname) ? pathname : []
   })
 
+const builtPageMarkdown = pathname =>
+  htmlToMarkdown({
+    html: readPageHtml(pathname) || '',
+    selectors: contentSelectors(pathname),
+    url: new URL(pathname, SITE_URL).href
+  })
+
 const createPageMarkdownFiles = async ({ graphql, reporter }) => {
   writeFileSync(path.join(process.cwd(), 'public', '404.md'), notFoundMarkdown)
-
-  if (!isProductionBuild()) {
-    reporter.info('Skipping markdown generation outside a production build')
-    return
-  }
 
   const query = `
   {
@@ -575,58 +549,30 @@ const createPageMarkdownFiles = async ({ graphql, reporter }) => {
     ])
   )
 
-  const baseUrl =
-    process.env.MICROLINK_MARKDOWN_BASE_URL || 'https://microlink.io'
-
-  const pathnames = markdownPathnames(result.data.allSitePage.nodes)
-
-  const undeployedPathnames = new Set()
   const startTime = Date.now()
-  await pMap(
-    pathnames,
-    async pathname => {
-      const url = new URL(pathname, baseUrl).toString()
-      const { markdown, duration, selector, statusCode } =
-        await extractMarkdown(markdownFetcher(url), pathname)
+  const writtenPathnames = markdownPathnames(
+    result.data.allSitePage.nodes
+  ).filter(pathname => {
+    const markdown = builtPageMarkdown(pathname)
 
-      if (isNotDeployedYet(statusCode)) {
-        undeployedPathnames.add(pathname)
-        return reporter.warn(
-          `${url} is not deployed yet, so its markdown was skipped. ` +
-            'It resolves on the next deploy.'
-        )
-      }
+    if (!markdown) {
+      reporter.panicOnBuild(`No content to convert to markdown for ${pathname}`)
+      return false
+    }
 
-      if (!markdown) {
-        return reporter.panicOnBuild(`No content extracted from ${url}`)
-      }
-
-      if (selector === null) {
-        reporter.warn(
-          `No content marker on the deployed HTML for ${url} yet, so the ` +
-            'whole page was converted. It resolves on the next deploy.'
-        )
-      }
-
-      reporter.info(`Generating markdown for ${url} in ${duration}`)
-      const outputPath = path.join(
-        process.cwd(),
-        'public',
-        toMarkdownPath(pathname)
-      )
-      const title =
-        docsTitles.get(pathname) ||
-        pageLabel({ pathname, ...builtPageMetadata(pathname) })
-      mkdirSync(path.dirname(outputPath), { recursive: true })
-      writeFileSync(outputPath, prependTitle(title, markdown))
-    },
-    { concurrency: 8 }
-  )
+    const outputPath = path.join(
+      process.cwd(),
+      'public',
+      toMarkdownPath(pathname)
+    )
+    const title =
+      docsTitles.get(pathname) ||
+      pageLabel({ pathname, ...builtPageMetadata(pathname) })
+    mkdirSync(path.dirname(outputPath), { recursive: true })
+    writeFileSync(outputPath, prependTitle(title, markdown))
+    return true
+  })
   const duration = Date.now() - startTime
-
-  const writtenPathnames = pathnames.filter(
-    pathname => !undeployedPathnames.has(pathname)
-  )
   reporter.info(
     `Generated ${writtenPathnames.length} page markdown files in ${duration}ms`
   )
