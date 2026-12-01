@@ -17,8 +17,10 @@ export const mqlCode = (url, options = {}) => {
 
   const { binding, ...publicOptions } = options
 
+  const cliCommand = generateCliCommand(url, publicOptions)
+
   const codeSnippets = {
-    CLI: generateCliCommand(url, publicOptions),
+    ...(cliCommand && { CLI: cliCommand }),
     cURL: generateCurlCommand(url, publicOptions),
     JavaScript: generateJavaScriptCode(url, options),
     Python: generatePythonCode(url, publicOptions),
@@ -387,28 +389,10 @@ const generatePythonCode = (url, options = {}) => {
     ...flattenedOptions
   }
 
-  // Format the querystring dictionary
-  const formatPythonValue = value => {
-    const stringValue = String(value)
-
-    // Use triple quotes for strings containing quotes or complex content
-    if (
-      stringValue.includes('"') ||
-      stringValue.includes("'") ||
-      stringValue.includes('\\') ||
-      stringValue.includes('\n')
-    ) {
-      return `'''${stringValue}'''`
-    }
-
-    // Use regular double quotes for simple strings
-    return `"${stringValue}"`
-  }
-
   const querystringEntries = Object.entries(queryParams)
     .map(([key, value]) => {
-      const formattedValue = formatPythonValue(value)
-      return `    "${key}": ${formattedValue}`
+      const formattedValue = toPythonString(value)
+      return `    ${toPythonString(key)}: ${formattedValue}`
     })
     .join(',\n')
 
@@ -438,7 +422,7 @@ response = requests.get(url, params=querystring)`
 
   pythonCode += `
 
-print(response.json())`
+print(response.${pythonResponseBody(restOptions.embed)})`
 
   return pythonCode
 }
@@ -462,24 +446,10 @@ const generateRubyCode = (url, options = {}) => {
     ...flattenedOptions
   }
 
-  // Format the params hash
-  const formatRubyValue = value => {
-    const stringValue = String(value)
-
-    // Use single quotes for strings containing double quotes, double quotes otherwise
-    if (stringValue.includes('"') && !stringValue.includes("'")) {
-      return `'${stringValue}'`
-    } else if (stringValue.includes('"')) {
-      return `"${stringValue.replace(/"/g, '\\"')}"`
-    } else {
-      return `"${stringValue}"`
-    }
-  }
-
   const paramsEntries = Object.entries(allParams)
     .map(([key, value]) => {
-      const formattedValue = formatRubyValue(value)
-      return `  ${key}: ${formattedValue}`
+      const name = IDENTIFIER.test(key) ? key : toRubyString(key)
+      return `  ${name}: ${toRubyString(value)}`
     })
     .join(',\n')
 
@@ -534,24 +504,9 @@ const generatePhpCode = (url, options = {}) => {
     ...flattenedOptions
   }
 
-  // Format the params array
-  const formatPhpValue = value => {
-    const stringValue = String(value)
-
-    // Use single quotes for strings containing double quotes, double quotes otherwise
-    if (stringValue.includes('"') && !stringValue.includes("'")) {
-      return `'${stringValue}'`
-    } else if (stringValue.includes('"')) {
-      return `"${stringValue.replace(/"/g, '\\"')}"`
-    } else {
-      return `"${stringValue}"`
-    }
-  }
-
   const paramsEntries = Object.entries(allParams)
     .map(([key, value]) => {
-      const formattedValue = formatPhpValue(value)
-      return `    "${key}" => ${formattedValue}`
+      return `    ${toQuotedString(key)} => ${toQuotedString(value)}`
     })
     .join(',\n')
 
@@ -622,30 +577,19 @@ const generateGolangCode = (url, options = {}) => {
     ...flattenedOptions
   }
 
-  // Separate variables for complex strings (containing quotes or special chars)
   const variables = []
-  const paramLines = []
-
-  Object.entries(allParams).forEach(([key, value], index) => {
-    const stringValue = String(value)
-
-    // Use backticks for strings containing quotes or complex content
-    if (
-      stringValue.includes('"') ||
-      stringValue.includes("'") ||
-      stringValue.includes('\\') ||
-      stringValue.includes('\n')
-    ) {
-      const varName = key === 'function' ? 'fn' : `${key}Param`
-      variables.push(`    ${varName} := \`${stringValue}\``)
-      paramLines.push(`    q.Set("${key}", ${varName})`)
-    } else {
-      paramLines.push(`    q.Set("${key}", "${stringValue}")`)
+  const paramLines = Object.entries(allParams).map(([key, value]) => {
+    const goString = toGoString(value)
+    if (!goString.startsWith('`') || !IDENTIFIER.test(key)) {
+      return `    q.Set(${toGoString(key)}, ${goString})`
     }
+    const name = key === 'function' ? 'fn' : `${key}Param`
+    variables.push(`    ${name} := ${goString}`)
+    return `    q.Set("${key}", ${name})`
   })
 
   const variableSection =
-    variables.length > 0 ? '\n' + variables.join('\n') + '\n' : ''
+    variables.length > 0 ? `\n${variables.join('\n')}\n` : ''
   const apiKeyHeader = apiKey
     ? `\n\n    req.Header.Set("x-api-key", "${apiKey}")`
     : ''
@@ -691,75 +635,226 @@ ${paramLines.join('\n')}
 }`
 }
 
-/**
- * Flatten nested object using dot notation
- * @param {Object} obj - Object to flatten
- * @param {string} prefix - Prefix for keys
- * @returns {Object} Flattened object
- */
-const flattenObject = (obj, prefix = '') => {
-  const flattened = {}
+const flattenObject = (obj, prefix = '') =>
+  Object.entries(obj).reduce((flattened, [key, value]) => {
+    if (value === null || value === undefined) return flattened
+    const name = prefix ? `${prefix}.${key}` : key
+    return Object.assign(
+      flattened,
+      typeof value === 'object' ? flattenObject(value, name) : { [name]: value }
+    )
+  }, {})
 
-  for (const [key, value] of Object.entries(obj)) {
-    const newKey = prefix ? `${prefix}.${key}` : key
+const IDENTIFIER = /^[a-z_]\w*$/i
 
-    if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
-      // Recursively flatten nested objects
-      Object.assign(flattened, flattenObject(value, newKey))
-    } else {
-      flattened[newKey] = value
+const toPythonString = value => {
+  const string = String(value)
+  const isReadableInTripleQuotes =
+    /["'\n]/.test(string) && !/[\\\r\0]|'''|'$/.test(string)
+  return isReadableInTripleQuotes ? `'''${string}'''` : JSON.stringify(string)
+}
+
+const pythonResponseBody = embed => {
+  if (!embed) return 'json()'
+  return String(embed).endsWith('.url') ? 'content' : 'text'
+}
+
+const toQuotedString = value => {
+  const string = String(value)
+  return /["\\#$]/.test(string)
+    ? `'${string.replace(/[\\']/g, '\\$&')}'`
+    : `"${string}"`
+}
+
+const toRubyString = value => {
+  const string = String(value)
+  return string.includes('\r')
+    ? JSON.stringify(string).replaceAll('#', '\\#')
+    : toQuotedString(string)
+}
+
+const toGoString = value => {
+  const string = String(value)
+  return /["\\\n]/.test(string) && !/[`\r\0\uFEFF]/.test(string)
+    ? `\`${string}\``
+    : JSON.stringify(string).replaceAll('\uFEFF', '\\uFEFF')
+}
+
+const toShellEscape = character =>
+  `'$'\\x${character.charCodeAt().toString(16).padStart(2, '0')}''`
+
+const toShellArgument = value =>
+  /^[\w%:@./-]+$/.test(value)
+    ? value
+    : `'${value
+      .replaceAll("'", "'\"'\"'")
+      .replace(/(?![\n\x80-\x9f])\p{Cc}/gu, toShellEscape)}'`
+
+const encodeQueryPart = string =>
+  encodeURIComponent(string).replaceAll('!', '%21')
+
+const toCurlValue = value => {
+  const string = String(value)
+  return /[^\w\-.~:/,@()?=]/.test(string) ? encodeQueryPart(string) : string
+}
+
+const CLI_CONTENT_FLAGS = ['selector', 'selectorAll', 'type']
+
+const toCliContent = method => ({
+  prefix: `data.${method}`,
+  defaults: { [`data.${method}.attr`]: method },
+  flags: new Set(CLI_CONTENT_FLAGS)
+})
+
+const toCliCollection = method => ({
+  prefix: `data.${method}`,
+  defaults: flattenObject(COLLECTION_METHODS[method], `data.${method}`),
+  flags: new Set([...CLI_CONTENT_FLAGS, 'attr'])
+})
+
+const CLI_PRODUCTS = {
+  screenshot: {
+    prefix: 'screenshot',
+    flags: new Set([
+      'fullPage',
+      'type',
+      'overlay',
+      'element',
+      'omitBackground',
+      'optimizeForSpeed',
+      'codeScheme',
+      'animated',
+      'palette',
+      'quality'
+    ])
+  },
+  pdf: {
+    prefix: 'pdf',
+    flags: new Set([
+      'format',
+      'margin',
+      'scale',
+      'landscape',
+      'pageRanges',
+      'width',
+      'height',
+      'printBackground'
+    ])
+  },
+  embed: { prefix: 'iframe', flags: new Set(['maxWidth', 'maxHeight']) },
+  video: { prefix: 'video', flags: new Set() },
+  audio: { prefix: 'audio', flags: new Set() },
+  technologies: {
+    prefix: 'insights.technologies',
+    defaults: { 'insights.lighthouse': false },
+    flags: new Set()
+  },
+  lighthouse: {
+    prefix: 'insights.lighthouse',
+    defaults: { 'insights.technologies': false },
+    flags: new Set(['onlyCategories', 'onlyAudits', 'skipAudits', 'output'])
+  },
+  markdown: toCliContent('markdown'),
+  html: toCliContent('html'),
+  text: toCliContent('text'),
+  emails: toCliCollection('emails'),
+  links: toCliCollection('links'),
+  images: toCliCollection('images')
+}
+
+const toCliProductFlags = ({ prefix, defaults = {}, flags }, params) => {
+  const isOwn = name => name === prefix || name.startsWith(`${prefix}.`)
+  if (!Object.keys(params).some(isOwn)) return
+  if (!Object.keys(defaults).every(name => name in params)) return
+
+  const productFlags = {}
+  for (const [name, value] of Object.entries(params)) {
+    const flag = name.slice(prefix.length + 1)
+    if (defaults[name] === value || (name === prefix && value === true)) {
+      continue
     }
+    if (isOwn(name) && flags.has(flag)) productFlags[flag] = value
+    else if (isOwn(name) || flags.has(name)) return
+    else productFlags[name] = value
   }
-
-  return flattened
+  return productFlags
 }
 
-/**
- * Escape value for CLI usage
- * @param {string} value - Value to escape
- * @returns {string} Properly escaped value for CLI
- */
-const escapeCliValue = value => {
-  const stringValue = String(value)
+const CLI_OUTPUT_OPTIONS = [
+  'screenshot',
+  'pdf',
+  'video',
+  'audio',
+  'iframe',
+  'insights',
+  'data',
+  'function',
+  'palette',
+  'filter'
+]
 
-  // If value contains spaces, quotes, or special characters, wrap in single quotes
-  if (/[\s"'<>&|;()$`\\]/.test(stringValue)) {
-    // If contains single quotes, escape them by ending the single-quoted string,
-    // adding an escaped single quote, and starting a new single-quoted string
-    return `'${stringValue.replace(/'/g, "'\"'\"'")}'`
+const toCliCommand = options => {
+  const apiFlags = { flags: flattenObject(options) }
+  const { meta = false, ...rest } = options
+  if (meta !== false) return apiFlags
+  if (CLI_OUTPUT_OPTIONS.filter(name => rest[name]).length > 1) return apiFlags
+
+  const calls = translateToSdkCalls(rest)
+  if (calls.length !== 1) return apiFlags
+
+  const [{ method }] = calls
+  if (method === 'extract') {
+    const { data, ...shared } = rest
+    return { method, data, flags: flattenObject(shared) }
   }
 
-  // Simple value, no quotes needed
-  return stringValue
+  const params = flattenObject(rest)
+  if (CONTENT_METHODS.includes(method) && params.embed === method) {
+    delete params.embed
+  }
+  const flags =
+    CLI_PRODUCTS[method] && toCliProductFlags(CLI_PRODUCTS[method], params)
+  return flags ? { method, flags } : apiFlags
 }
 
-/**
- * Generate Microlink CLI command
- * @param {string} url - Target URL
- * @param {Object} options - Additional options
- * @returns {string} CLI command string
- */
-const generateCliCommand = (url, options = {}) => {
-  // Extract apiKey for special handling
-  const { apiKey, ...restOptions } = options
+const CLI_RESERVED_FLAG =
+  /^(?:|-.*|no-.*|http\.header\..*|.*=.*|_|H|api-key|data|embed|endpoint|file|header|help|html|markdown|stream|trace|trace-full)$/s
 
-  // Flatten nested objects
-  const flattenedOptions = flattenObject(restOptions)
+const CLI_STRING_OPTION = /^(?:api-key|data|email|endpoint|file|header|plan)$/
 
-  const optionsString = Object.entries(flattenedOptions)
-    .flatMap(([key, value]) => {
-      if (typeof value === 'boolean') {
-        return value ? `&${key}` : []
-      }
-      const escapedValue = escapeCliValue(value)
-      return `&${key}=${escapedValue}`
-    })
-    .join('')
+const isSentByCli = ([name, value]) => {
+  if (CLI_RESERVED_FLAG.test(name)) return false
+  if (CLI_STRING_OPTION.test(name)) return true
+  const string = String(value)
+  const number = Number(string)
+  return !Number.isFinite(number) || String(number) === string
+}
 
-  // Add apiKey as a flag if present
-  const apiKeyFlag = apiKey ? ` --api-key ${apiKey}` : ''
+const toCliFlag = ([name, value]) => {
+  if (value === true) {
+    return CLI_STRING_OPTION.test(name) ? [`--${name}`, 'true'] : [`--${name}`]
+  }
+  const string = String(value)
+  return string.startsWith('-')
+    ? [`--${name}=${string}`]
+    : [`--${name}`, string]
+}
 
-  return `microlink ${url}${optionsString}${apiKeyFlag}`
+const generateCliCommand = (url, { apiKey, ...options }) => {
+  const { method, data, flags } = toCliCommand(options)
+  const entries = Object.entries(flags)
+  if (!entries.every(isSentByCli)) return
+
+  const args = [
+    method,
+    url,
+    ...(data ? toCliFlag(['data', JSON.stringify(data)]) : []),
+    ...entries.flatMap(toCliFlag),
+    ...(apiKey ? toCliFlag(['api-key', apiKey]) : [])
+  ].filter(Boolean)
+  if (args.some(arg => arg.includes('\0'))) return
+
+  return ['microlink', ...args.map(toShellArgument)].join(' ')
 }
 
 /**
@@ -791,11 +886,7 @@ const generateCurlCommand = (url, options = {}) => {
 
   // Add each parameter as separate -d option
   Object.entries(allParams).forEach(([key, value]) => {
-    const stringValue = String(value)
-    const encodedValue = stringValue.includes(' ')
-      ? encodeURIComponent(stringValue)
-      : stringValue
-    parts.push(`  -d "${key}=${encodedValue}"`)
+    parts.push(`  -d "${encodeQueryPart(key)}=${toCurlValue(value)}"`)
   })
 
   // Join with line continuation if we have multiple parts
