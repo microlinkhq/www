@@ -81,12 +81,14 @@ class FakeNode {
     if (this.ownerDocument.activeElement === this) return
     this.ownerDocument.activeElement?.blur()
     this.ownerDocument.activeElement = this
+    this.focusRuns = (this.focusRuns ?? 0) + 1
     reactProps(this).onFocus?.({ target: this })
   }
 
   blur () {
     if (this.ownerDocument.activeElement !== this) return
     this.ownerDocument.activeElement = null
+    this.blurRuns = (this.blurRuns ?? 0) + 1
     reactProps(this).onBlur?.({ target: this })
   }
 }
@@ -168,6 +170,7 @@ export const mountInFakeDom = async (element, { window = {} } = {}) => {
       run(() => reactProps(node).onKeyDown({ key, target: node })),
     click: async (node, whileHeld) => {
       if (reactProps(node).disabled) return
+      node.clickRuns = (node.clickRuns ?? 0) + 1
       await pressMouse(node)
       await whileHeld?.()
       await run(() => reactProps(node).onClick({ target: node }))

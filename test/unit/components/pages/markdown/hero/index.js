@@ -171,6 +171,21 @@ describe('actions that must not call the API', () => {
     expect(requests).toEqual([])
   })
 
+  test('a second focus, a blur of an unfocused field, and a disabled control do not run', async () => {
+    const field = input()
+    await page.focus(field)
+    await page.focus(field)
+    expect(field.focusRuns).toBe(1)
+    await page.blur(field)
+    await page.blur(field)
+    expect(field.blurRuns).toBe(1)
+
+    const back = page.byLabel('Go back')
+    await page.click(back)
+    expect(back.clickRuns).toBeUndefined()
+    expect(requests).toEqual([])
+  })
+
   test('back and forward with nowhere to go', async () => {
     const back = page.byLabel('Go back')
     const forward = page.byLabel('Go forward')
