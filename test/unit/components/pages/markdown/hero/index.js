@@ -1,0 +1,334 @@
+import React, { StrictMode, act } from 'react'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+
+import { Hero } from '../../../../../../src/components/pages/markdown/hero'
+import { SAVED_EXAMPLE } from '../../../../../../src/components/pages/markdown/saved-example'
+import {
+  countWords,
+  estimateTokens,
+  formatCompactNumber
+} from '../../../../../../src/components/pages/markdown/shared'
+import { stubApiRequests } from '../../../../../utils/api-requests'
+import { mountInFakeDom } from '../../../../../utils/fake-dom'
+import { renderMarkup } from '../../../../../utils/render-markup'
+
+vi.mock('helpers/api-fetch', () => ({
+  fetchApi: (...args) => globalThis.__fetchApi(...args)
+}))
+vi.mock('helpers/gtag', () => ({ trackEvent: () => {} }))
+vi.mock('components/pages/markdown/hero/intro', () => ({
+  HeroIntro: () => null
+}))
+vi.mock('components/patterns/NerdStats/NerdStats', async importOriginal => ({
+  ...(await importOriginal()),
+  default: () => 'Response details'
+}))
+
+const LABEL = 'Saved excerpt'
+const OTHER_URL = 'https://example.com/a?b=1'
+const LONGEST_OLD_DELAY_MS = 120000
+const BLUR_MS = 200
+const STREAM_MS = 10000
+const SAVED_TEXT = SAVED_EXAMPLE.markdown
+const SAVED_HEADING =
+  '## llvmpipe compiles the graphics pipeline to machine code'
+
+let requests
+let onRequestTiming
+let page
+
+const mount = async (element = <Hero onRequestTiming={onRequestTiming} />) => {
+  page = await mountInFakeDom(element, {
+    window: { matchMedia: () => ({ matches: false }) }
+  })
+}
+
+const input = () => page.byLabel('Source URL')
+const pane = () => page.all(node => node.nodeName === 'PRE')[0].textContent
+const urls = () => requests.map(({ url }) => url)
+const settle = async callback => {
+  await act(async () => callback())
+  await page.wait(STREAM_MS)
+}
+const enter = async url => {
+  await page.focus(input())
+  await page.type(input(), url)
+  await page.press(input(), 'Enter')
+  await page.wait(BLUR_MS)
+}
+
+beforeEach(async () => {
+  vi.useFakeTimers()
+  requests = stubApiRequests()
+  onRequestTiming = vi.fn()
+  await mount()
+})
+
+afterEach(async () => {
+  await page.unmount()
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+})
+
+describe('before the visitor does anything', () => {
+  test('shows the whole saved excerpt, its label and its URL', async () => {
+    expect(pane().trimEnd()).toBe(SAVED_TEXT)
+    expect(page.text()).toContain(LABEL)
+    expect(`https://${input().value}`).toBe(SAVED_EXAMPLE.url)
+  })
+
+  test('never calls the API, however long the page stays open', async () => {
+    await page.wait(LONGEST_OLD_DELAY_MS)
+    expect(requests).toEqual([])
+    expect(onRequestTiming).not.toHaveBeenCalled()
+    expect(pane().trimEnd()).toBe(SAVED_TEXT)
+    expect(page.byLabel('Recent URLs')).toBeUndefined()
+  })
+
+  test('never calls the API when React mounts it twice', async () => {
+    await page.unmount()
+    await mount(
+      <StrictMode>
+        <Hero onRequestTiming={onRequestTiming} />
+      </StrictMode>
+    )
+    await page.wait(LONGEST_OLD_DELAY_MS)
+    expect(requests).toEqual([])
+    expect(pane().trimEnd()).toBe(SAVED_TEXT)
+  })
+
+  test('serves the excerpt, its counts and its label in the first HTML', () => {
+    const html = renderMarkup(<Hero onRequestTiming={onRequestTiming} />)
+    expect(html).toContain(SAVED_HEADING)
+    expect(html).toContain(SAVED_TEXT.split('\n').at(-1))
+    expect(html).toContain(LABEL)
+    expect(html.replace(/<!-- -->/g, '')).toContain(
+      `${formatCompactNumber(countWords(SAVED_TEXT))} words · ` +
+        `${formatCompactNumber(estimateTokens(SAVED_TEXT))} tokens`
+    )
+    expect(html).not.toContain('role="alert"')
+    expect(html).not.toContain('role="status"')
+    expect(html).not.toContain('request limit')
+  })
+})
+
+describe('actions that must not call the API', () => {
+  test('focusing and leaving the field, at any moment', async () => {
+    for (const ms of [0, 1000, 4000, 9000]) {
+      await page.wait(ms)
+      await page.focus(input())
+      await page.blur(input())
+      await page.wait(BLUR_MS)
+    }
+    expect(requests).toEqual([])
+    expect(`https://${input().value}`).toBe(SAVED_EXAMPLE.url)
+  })
+
+  test('Escape drops the draft and keeps the URL of the output', async () => {
+    await page.focus(input())
+    await page.type(input(), 'example.com/draft')
+    await page.press(input(), 'Escape')
+    await page.wait(BLUR_MS)
+    expect(requests).toEqual([])
+    expect(`https://${input().value}`).toBe(SAVED_EXAMPLE.url)
+  })
+
+  test.each(['blur', 'Enter'])('an empty field on %s', async how => {
+    await page.focus(input())
+    await page.type(input(), '')
+    if (how === 'blur') await page.blur(input())
+    else await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    expect(requests).toEqual([])
+    expect(`https://${input().value}`).toBe(SAVED_EXAMPLE.url)
+  })
+
+  test('back and forward with nowhere to go', async () => {
+    await page.click(page.byLabel('Go back'))
+    await page.click(page.byLabel('Go forward'))
+    expect(requests).toEqual([])
+  })
+})
+
+describe('actions that call the API once', () => {
+  test('Enter on the saved URL replaces the excerpt with a live result', async () => {
+    await page.focus(input())
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    expect(urls()).toEqual([SAVED_EXAMPLE.url])
+    expect(page.text()).toContain(LABEL)
+    expect(pane().trimEnd()).toBe(SAVED_TEXT)
+
+    await settle(() => requests[0].succeed({ markdown: 'live text' }))
+    expect(pane().trimEnd()).toBe('live text')
+    expect(page.text()).not.toContain(LABEL)
+    expect(onRequestTiming).toHaveBeenCalledTimes(1)
+  })
+
+  test('a live answer equal to the excerpt still drops the label', async () => {
+    await enter(SAVED_EXAMPLE.url)
+    await settle(() => requests[0].succeed({ markdown: SAVED_TEXT }))
+    expect(pane().trimEnd()).toBe(SAVED_TEXT)
+    expect(page.text()).not.toContain(LABEL)
+  })
+
+  test('an empty live answer does not leave the excerpt behind', async () => {
+    await enter(SAVED_EXAMPLE.url)
+    await settle(() => requests[0].succeed({}))
+    expect(pane()).toBe('')
+    expect(page.text()).not.toContain(LABEL)
+  })
+
+  test('Enter on a new URL hides the excerpt while it loads', async () => {
+    await enter(OTHER_URL)
+    expect(urls()).toEqual([OTHER_URL])
+    expect(pane()).toBe('')
+    expect(page.text()).not.toContain(LABEL)
+    expect(page.byLabel('Loading markdown')).toBeDefined()
+    expect(input().value).toBe('example.com/a')
+
+    await act(async () => requests[0].succeed({ markdown: 'word '.repeat(99) }))
+    await page.wait(100)
+    expect(pane().length).toBeGreaterThan(0)
+    expect(pane().length).toBeLessThan(400)
+    await page.wait(STREAM_MS)
+    expect(pane().trimEnd()).toBe('word '.repeat(99).trimEnd())
+    expect(page.byLabel('Loading markdown')).toBeUndefined()
+  })
+
+  test('leaving the field with a new URL', async () => {
+    await page.focus(input())
+    await page.type(input(), OTHER_URL)
+    await page.blur(input())
+    await page.wait(BLUR_MS)
+    expect(urls()).toEqual([OTHER_URL])
+  })
+
+  test('choosing a URL from the history, the saved one included', async () => {
+    await page.focus(input())
+    const options = () => page.all(node => node.attributes.role === 'option')
+    expect(`https://${options()[0].textContent}`).toBe(SAVED_EXAMPLE.url)
+    await page.click(options()[0])
+    await page.wait(BLUR_MS)
+    expect(urls()).toEqual([SAVED_EXAMPLE.url])
+  })
+
+  test('back and forward request the URL they show', async () => {
+    await enter(OTHER_URL)
+    await settle(() => requests[0].succeed({ markdown: 'other page' }))
+
+    await page.click(page.byLabel('Go back'))
+    expect(urls()).toEqual([OTHER_URL, SAVED_EXAMPLE.url])
+    expect(`https://${input().value}`).toBe(SAVED_EXAMPLE.url)
+    expect(pane()).toBe('')
+    await settle(() => requests[1].succeed({ markdown: 'live saved page' }))
+    expect(pane().trimEnd()).toBe('live saved page')
+    expect(page.text()).not.toContain(LABEL)
+
+    await page.click(page.byLabel('Go forward'))
+    expect(urls()).toEqual([OTHER_URL, SAVED_EXAMPLE.url, OTHER_URL])
+  })
+
+  test('the first nerd stats click', async () => {
+    const nerd = () => page.byLabel('Show nerd stats')
+    await page.click(nerd())
+    expect(urls()).toEqual([SAVED_EXAMPLE.url])
+
+    await page.click(page.byLabel('Hide nerd stats'))
+    await page.click(nerd())
+    expect(requests).toHaveLength(1)
+
+    await settle(() => requests[0].succeed({ markdown: 'live text' }))
+    expect(pane().trimEnd()).toBe('live text')
+    expect(page.text()).not.toContain(LABEL)
+    expect(page.text()).toContain('Response details')
+  })
+
+  test('nerd stats clicked while a new URL is still a draft', async () => {
+    await page.focus(input())
+    await page.type(input(), OTHER_URL)
+    await page.blur(input())
+    await page.click(page.byLabel('Show nerd stats'))
+    await page.wait(BLUR_MS)
+    expect(urls()).toEqual([OTHER_URL])
+    expect(page.byLabel('Hide nerd stats')).toBeDefined()
+  })
+
+  test('a visitor who starts while the field is glowing', async () => {
+    await page.wait(4000)
+    await enter(OTHER_URL)
+    await page.wait(LONGEST_OLD_DELAY_MS)
+    expect(urls()).toEqual([OTHER_URL])
+    expect(input().value).toBe('example.com/a')
+  })
+})
+
+describe('when a request the visitor made fails', () => {
+  const failures = [
+    ['an API error', request => request.fail(), 'daily request limit'],
+    [
+      'a network error',
+      request => request.reject(new TypeError('offline')),
+      'offline'
+    ]
+  ]
+
+  test.each(failures)('%s on a new URL', async (_, failWith, message) => {
+    await enter(OTHER_URL)
+    await settle(() => failWith(requests[0]))
+    expect(page.byLabel('Error').textContent).toContain(message)
+    expect(pane()).toBe('')
+    expect(page.byLabel('Loading markdown')).toBeUndefined()
+
+    await page.click(page.byLabel('Dismiss error'))
+    expect(page.byLabel('Error')).toBeUndefined()
+    expect(pane()).toBe('')
+    expect(page.text()).not.toContain(LABEL)
+    expect(input().value).toBe('example.com/a')
+    expect(requests).toHaveLength(1)
+  })
+
+  test('the rate limit error stays until it is dismissed', async () => {
+    await enter(OTHER_URL)
+    await settle(() => requests[0].fail('ERATE', 429))
+    await page.wait(LONGEST_OLD_DELAY_MS)
+    expect(page.byLabel('Error').textContent).toContain(
+      'reached your daily request limit'
+    )
+  })
+
+  test('the saved URL keeps its excerpt and its label', async () => {
+    await enter(SAVED_EXAMPLE.url)
+    await settle(() => requests[0].fail())
+    expect(page.byLabel('Error')).toBeDefined()
+    await page.click(page.byLabel('Dismiss error'))
+    expect(pane().trimEnd()).toBe(SAVED_TEXT)
+    expect(page.text()).toContain(LABEL)
+  })
+
+  test('old response details are not kept for the new URL', async () => {
+    await page.click(page.byLabel('Show nerd stats'))
+    await settle(() => requests[0].succeed({ markdown: 'live text' }))
+    await enter(OTHER_URL)
+    await settle(() => requests[1].fail())
+    await page.click(page.byLabel('Dismiss error'))
+    expect(page.text()).not.toContain('Response details')
+    await page.click(page.byLabel('Show nerd stats'))
+    expect(page.text()).not.toContain('Response details')
+    expect(urls()).toEqual([SAVED_EXAMPLE.url, OTHER_URL, OTHER_URL])
+  })
+})
+
+test('a replaced request changes nothing, even if it still answers', async () => {
+  await enter('https://example.com/first')
+  await enter(OTHER_URL)
+  expect(requests[0].signal.aborted).toBe(true)
+
+  await settle(() => requests[0].succeed({ markdown: 'first page' }))
+  expect(pane()).toBe('')
+  expect(page.byLabel('Loading markdown')).toBeDefined()
+  expect(onRequestTiming).not.toHaveBeenCalled()
+
+  await settle(() => requests[1].succeed({ markdown: 'second page' }))
+  expect(pane().trimEnd()).toBe('second page')
+})

@@ -20,21 +20,16 @@ describe('streaming Markdown while the same URL is submitted again', () => {
   let view
 
   const Probe = () => {
-    const [markdown, setMarkdownContent] = useState('')
-    const streamed = useStreamedContent(markdown)
+    const [output, setOutput] = useState({ markdown: '' })
+    const streamed = useStreamedContent(output.markdown)
     view = {
       shown: streamed.displayedContent,
       submit: useFetchMarkdown({
         ...streamed,
         abortRef: useRef(null),
-        hasContentRef: useRef(false),
-        fetchResolverRef: useRef(null),
         setIsLoading: noop,
         setError: noop,
-        setNerdStats: noop,
-        setNerdQuery: noop,
-        setNerdResponse: noop,
-        setMarkdownContent
+        setOutput
       })
     }
     return null

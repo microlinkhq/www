@@ -5,13 +5,11 @@ import { fetchApi } from 'helpers/api-fetch'
 export const useFetchCapMarkdown = ({
   capAbortRef,
   capHtmlAbortRef,
-  capHasContentRef,
   capLastFetchedRef,
   setCapLoading,
   setCapHtmlLoading,
   setCapError,
-  setCapMarkdown,
-  setCapHtml
+  setCapOutput
 }) =>
   useCallback(
     async url => {
@@ -25,6 +23,9 @@ export const useFetchCapMarkdown = ({
       setCapLoading(true)
       setCapHtmlLoading(true)
       setCapError(null)
+      setCapOutput(current =>
+        current.url === url ? current : { url, markdown: '', html: '' }
+      )
 
       const htmlPromise = fetchApi(
         `data.html.attr=html&meta=false&url=${encodeURIComponent(url)}`,
@@ -72,19 +73,15 @@ export const useFetchCapMarkdown = ({
         ])
 
         aborted = Boolean(htmlResult.aborted || mdResult.aborted)
-        if (aborted) return
+        if (aborted || isStale()) return
 
         const capErr = htmlResult.error || mdResult.error
         if (capErr) {
-          if (!isStale()) setCapError(capErr)
+          setCapError(capErr)
           return
         }
 
-        if (mdResult.md) {
-          capHasContentRef.current = true
-          setCapMarkdown(mdResult.md)
-        }
-        if (htmlResult.html) setCapHtml(htmlResult.html)
+        setCapOutput({ url, markdown: mdResult.md, html: htmlResult.html })
       } finally {
         if (!aborted && !isStale()) {
           setCapLoading(false)
@@ -95,12 +92,10 @@ export const useFetchCapMarkdown = ({
     [
       capAbortRef,
       capHtmlAbortRef,
-      capHasContentRef,
       capLastFetchedRef,
       setCapLoading,
       setCapHtmlLoading,
       setCapError,
-      setCapMarkdown,
-      setCapHtml
+      setCapOutput
     ]
   )

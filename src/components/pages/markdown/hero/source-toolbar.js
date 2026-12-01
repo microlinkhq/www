@@ -83,7 +83,7 @@ export const SourceToolbar = ({
   navStack,
   handleBack,
   handleForward,
-  ui: { isGlowing, isAttractMode, isPulsing, isFocused, hasInteracted },
+  ui: { isGlowing, isPulsing, isFocused, hasInteracted },
   inputRef,
   displayValue,
   handleChange,
@@ -141,11 +141,7 @@ export const SourceToolbar = ({
         />
       </svg>
     </NavArrow>
-    <SourceBar
-      $glowing={isGlowing}
-      $active={isAttractMode}
-      $isPulsing={isPulsing}
-    >
+    <SourceBar $glowing={isGlowing} $isPulsing={isPulsing}>
       <svg
         width='14'
         height='14'
@@ -171,7 +167,7 @@ export const SourceToolbar = ({
       </svg>
       <SourceInput
         ref={inputRef}
-        $active={isFocused || isAttractMode}
+        $active={isFocused}
         type='url'
         size='1'
         value={displayValue}

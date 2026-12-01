@@ -9,7 +9,6 @@ import {
   ensureProtocol,
   stripProtocol
 } from '../shared'
-import { CAP_DEFAULT_URL } from './use-attract-typing'
 
 export const CapSourceBar = ({
   capInputRef,
@@ -19,11 +18,9 @@ export const CapSourceBar = ({
   setCapUrl,
   setCapFocused,
   setCapHasInteracted,
-  capTypeTimerRef,
-  capHasContentRef,
   capSkipBlurRef,
   capLastFetchedRef,
-  fetchCapMarkdown,
+  discardCapDraft,
   submitCapUrl
 }) => (
   <DocumentHeader>
@@ -66,14 +63,6 @@ export const CapSourceBar = ({
           capSkipBlurRef.current = false
           setCapFocused(true)
           setCapHasInteracted(true)
-          if (capTypeTimerRef.current) {
-            clearTimeout(capTypeTimerRef.current)
-            capTypeTimerRef.current = null
-            setCapUrl(CAP_DEFAULT_URL)
-            if (!capHasContentRef.current) {
-              fetchCapMarkdown(CAP_DEFAULT_URL)
-            }
-          }
         }}
         onBlur={e => {
           const value = e.target.value
@@ -86,8 +75,7 @@ export const CapSourceBar = ({
             if (normalized && normalized !== capLastFetchedRef.current) {
               submitCapUrl(normalized)
             } else {
-              setCapUrl(normalized)
-              setCapFocused(false)
+              discardCapDraft()
             }
           }, 150)
         }}
@@ -100,7 +88,7 @@ export const CapSourceBar = ({
           if (e.key === 'Escape') {
             capSkipBlurRef.current = true
             e.target.blur()
-            setCapFocused(false)
+            discardCapDraft()
           }
         }}
         aria-label='Source URL'

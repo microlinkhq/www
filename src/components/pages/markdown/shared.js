@@ -80,14 +80,6 @@ export const SourceBar = styled(Flex)`
       animation: ${caretPulse} 2s ease-in-out 2;
     `}
 
-  ${({ $active, $isPulsing }) =>
-    $active &&
-    !$isPulsing &&
-    css`
-      border-color: ${colors.black10};
-      background: ${colors.gray0};
-    `}
-
   &:focus-within {
     border-color: ${colors.black20};
     background: ${colors.gray0};
@@ -259,7 +251,7 @@ export const MarkdownOverlay = styled('div')`
     alignItems: 'center',
     justifyContent: 'center'
   })};
-  background: ${({ $dim }) => ($dim ? colors.black60 : 'transparent')};
+  background: ${colors.black60};
   pointer-events: none;
 `
 

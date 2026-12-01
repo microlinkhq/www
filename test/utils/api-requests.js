@@ -1,0 +1,41 @@
+import { vi } from 'vitest'
+
+const okResponse = data => ({
+  res: {
+    ok: true,
+    status: 200,
+    headers: new Headers({ 'x-cache-status': 'MISS' })
+  },
+  json: { status: 'success', data }
+})
+
+const failedResponse = (code, status) => ({
+  res: { ok: false, status, headers: new Headers() },
+  json: { status: 'fail', code, message: code }
+})
+
+export const stubApiRequests = () => {
+  const requests = []
+  vi.stubGlobal(
+    '__fetchApi',
+    vi.fn(
+      (query, { signal } = {}) =>
+        new Promise((resolve, reject) => {
+          const params = new URLSearchParams(query)
+          requests.push({
+            url: params.get('url'),
+            kind: params.has('data.html.attr') ? 'html' : 'markdown',
+            signal,
+            succeed: data => resolve(okResponse(data)),
+            fail: (code = 'ERATE', status = 429) =>
+              resolve(failedResponse(code, status)),
+            reject
+          })
+        })
+    )
+  )
+  vi.stubGlobal('fetch', () => {
+    throw new Error('unexpected network request')
+  })
+  return requests
+}

@@ -15,6 +15,7 @@ import {
   ErrorDismissButton,
   highlightMarkdown
 } from '../shared'
+import { SavedLabel } from '../saved-label'
 
 const SplitPaneLabel = styled(Flex)`
   ${theme({
@@ -49,9 +50,9 @@ const HtmlContentArea = styled('pre')`
 export const CapSplitPane = ({
   capDisplayed,
   capHtmlDisplayed,
+  isSaved,
   capLoading,
   capHtmlLoading,
-  capHasContentRef,
   capError,
   setCapError,
   capFmt,
@@ -111,6 +112,7 @@ export const CapSplitPane = ({
           </WordCountBadge>
         )}
       </SplitPaneLabel>
+      {isSaved && <SavedLabel />}
       <MarkdownContentArea
         css={theme({
           position: 'absolute',
@@ -119,17 +121,14 @@ export const CapSplitPane = ({
           right: 0,
           bottom: 0,
           width: '100%',
-          pt: 5
+          pt: 5,
+          pb: 4
         })}
       >
         {highlightMarkdown(capDisplayed)}
       </MarkdownContentArea>
       {capLoading && (
-        <MarkdownOverlay
-          $dim={capHasContentRef.current}
-          aria-label='Loading markdown'
-          role='status'
-        >
+        <MarkdownOverlay aria-label='Loading markdown' role='status'>
           <Spinner
             width='36'
             height='36'
@@ -190,6 +189,7 @@ export const CapSplitPane = ({
           </WordCountBadge>
         )}
       </SplitPaneLabel>
+      {isSaved && <SavedLabel />}
       <HtmlContentArea
         css={theme({
           position: 'absolute',
@@ -198,17 +198,14 @@ export const CapSplitPane = ({
           right: 0,
           bottom: 0,
           width: '100%',
-          pt: 5
+          pt: 5,
+          pb: 4
         })}
       >
         <code>{capHtmlDisplayed}</code>
       </HtmlContentArea>
       {capHtmlLoading && (
-        <MarkdownOverlay
-          $dim={!!capHtmlDisplayed}
-          aria-label='Loading HTML'
-          role='status'
-        >
+        <MarkdownOverlay aria-label='Loading HTML' role='status'>
           <Spinner
             width='36'
             height='36'

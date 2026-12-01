@@ -4,14 +4,16 @@ const STREAM_CHARS_PER_FRAME = 12
 const STREAM_CHARS_PER_FRAME_FAST = 120
 const STREAM_FRAME_MS = 33
 const STREAM_FAST_AFTER_WORDS = 200
+const NOTHING_STREAMED = { text: '', length: 0 }
 
 export const useStreamedContent = markdownContent => {
-  const [displayedContent, setDisplayedContent] = useState('')
+  const [initialContent] = useState(markdownContent)
+  const [streamed, setStreamed] = useState(NOTHING_STREAMED)
   const streamRef = useRef(null)
 
   useEffect(() => {
-    if (!markdownContent) {
-      setDisplayedContent('')
+    if (!markdownContent || markdownContent === initialContent) {
+      setStreamed(NOTHING_STREAMED)
       return
     }
 
@@ -38,7 +40,7 @@ export const useStreamedContent = markdownContent => {
           ? STREAM_CHARS_PER_FRAME_FAST
           : STREAM_CHARS_PER_FRAME
       pos = Math.min(pos + chunkSize, text.length)
-      setDisplayedContent(text.slice(0, pos))
+      setStreamed({ text, length: pos })
       if (pos < text.length) {
         streamRef.current = setTimeout(step, STREAM_FRAME_MS)
       } else {
@@ -51,7 +53,16 @@ export const useStreamedContent = markdownContent => {
     return () => {
       if (streamRef.current) clearTimeout(streamRef.current)
     }
-  }, [markdownContent])
+  }, [markdownContent, initialContent])
 
-  return { displayedContent }
+  if (markdownContent === initialContent) {
+    return { displayedContent: markdownContent }
+  }
+
+  return {
+    displayedContent:
+      streamed.text === markdownContent
+        ? markdownContent.slice(0, streamed.length)
+        : ''
+  }
 }

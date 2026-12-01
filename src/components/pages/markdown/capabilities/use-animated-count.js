@@ -4,8 +4,8 @@ const COUNTER_DURATION_MS = 900
 const COUNTER_STEPS = 20
 
 export const useAnimatedCount = target => {
-  const [display, setDisplay] = useState(0)
-  const prevRef = useRef(0)
+  const [display, setDisplay] = useState(target)
+  const prevRef = useRef(target)
   useEffect(() => {
     if (target === 0) {
       setDisplay(0)
