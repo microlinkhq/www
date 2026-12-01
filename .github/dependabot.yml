@@ -1,17 +1,21 @@
 version: 2
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: monthly
 updates:
   - package-ecosystem: npm
     directory: "/"
-    schedule:
-      interval: monthly
-  - package-ecosystem: "github-actions"
+    patterns:
+      - "*"
+    multi-ecosystem-group: dependencies
+  - package-ecosystem: github-actions
     directory: "/"
-    schedule:
-      # Check for updates to GitHub Actions every weekday
-      interval: "daily"
+    patterns:
+      - "*"
+    multi-ecosystem-group: dependencies
     ignore:
       - dependency-name: "*"
         update-types:
           - version-update:semver-minor
           - version-update:semver-patch
-
