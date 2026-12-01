@@ -4,6 +4,8 @@ import { describe, expect, test, vi } from 'vitest'
 import Output from '../../../../../src/components/pages/home/output'
 import { renderMarkup } from '../../../../utils/render-markup'
 
+vi.mock('helpers/template', () => ({ template: value => value }))
+
 vi.mock('helpers/demo-links', () => ({
   findDemoLinkByVariations: () => undefined
 }))
