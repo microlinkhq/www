@@ -25,7 +25,7 @@ vi.mock('components/patterns/NerdStats/NerdStats', async importOriginal => ({
 }))
 
 const LABEL = 'Saved excerpt'
-const OTHER_URL = 'https://example.com/a?b=1'
+const OTHER_URL = 'https://example.com/a?b=1&c=2'
 const LONGEST_OLD_DELAY_MS = 120000
 const BLUR_MS = 200
 const REFOCUS_MS = 50
@@ -128,12 +128,14 @@ describe('actions that must not call the API', () => {
     }
     expect(requests).toEqual([])
     expect(`https://${input().value}`).toBe(SAVED_EXAMPLE.url)
+    expect(page.byLabel('Recent URLs')).toBeUndefined()
   })
 
   test('Escape drops the draft and keeps the URL of the output', async () => {
     await page.focus(input())
     await page.type(input(), 'example.com/draft')
     await page.press(input(), 'Escape')
+    expect(page.document.activeElement).toBeNull()
     await page.wait(BLUR_MS)
     expect(requests).toEqual([])
     expect(`https://${input().value}`).toBe(SAVED_EXAMPLE.url)
@@ -232,11 +234,22 @@ describe('actions that call the API once', () => {
     expect(urls()).toEqual([OTHER_URL])
   })
 
+  test('leaving the field with a new URL typed right after Escape', async () => {
+    await page.focus(input())
+    await page.press(input(), 'Escape')
+    await page.focus(input())
+    await page.type(input(), OTHER_URL)
+    await page.blur(input())
+    await page.wait(BLUR_MS)
+    expect(urls()).toEqual([OTHER_URL])
+  })
+
   test('choosing a URL from the history, the saved one included', async () => {
     await page.focus(input())
     const options = () => page.all(node => node.attributes.role === 'option')
     expect(`https://${options()[0].textContent}`).toBe(SAVED_EXAMPLE.url)
     await page.click(options()[0])
+    expect(page.document.activeElement).toBeNull()
     await page.wait(BLUR_MS)
     expect(urls()).toEqual([SAVED_EXAMPLE.url])
   })
@@ -270,6 +283,10 @@ describe('actions that call the API once', () => {
     expect(pane().trimEnd()).toBe('live text')
     expect(page.text()).not.toContain(LABEL)
     expect(page.text()).toContain('Response details')
+
+    await page.click(page.byLabel('Hide nerd stats'))
+    await page.click(nerd())
+    expect(requests).toHaveLength(1)
   })
 
   test('hiding the nerd stats of a request that failed', async () => {
@@ -410,6 +427,27 @@ describe('when a request the visitor made fails', () => {
     await page.click(page.byLabel('Dismiss error'))
     expect(pane().trimEnd()).toBe(SAVED_TEXT)
     expect(page.text()).toContain(LABEL)
+  })
+
+  test('a live result stays if the same URL then fails', async () => {
+    await enter(OTHER_URL)
+    await settle(() => requests[0].succeed({ markdown: 'live text' }))
+    await enter(OTHER_URL)
+    expect(pane().trimEnd()).toBe('live text')
+    await settle(() => requests[1].fail())
+    expect(page.byLabel('Error')).toBeDefined()
+    await page.click(page.byLabel('Dismiss error'))
+    expect(pane().trimEnd()).toBe('live text')
+    expect(page.text()).toContain('2 words · 3 tokens')
+    expect(page.text()).not.toContain(LABEL)
+  })
+
+  test('the next request clears the error', async () => {
+    await enter(OTHER_URL)
+    await settle(() => requests[0].fail())
+    await enter('https://example.com/next')
+    expect(page.byLabel('Error')).toBeUndefined()
+    expect(page.byLabel('Loading markdown')).toBeDefined()
   })
 
   test('old response details are not kept for the new URL', async () => {

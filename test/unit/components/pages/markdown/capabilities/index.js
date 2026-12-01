@@ -20,11 +20,12 @@ vi.mock('components/pages/markdown/capabilities/capability-list', () => ({
 }))
 
 const LABEL = 'Saved excerpt'
-const OTHER_URL = 'https://example.com/a?b=1'
+const OTHER_URL = 'https://example.com/a?b=1&c=2'
 const LONGEST_OLD_DELAY_MS = 120000
 const BLUR_MS = 200
 const REFOCUS_MS = 50
 const COUNT_MS = 2000
+const MID_COUNT_MS = 100
 
 const counts = text =>
   `${formatCompactNumber(countWords(text))} words · ` +
@@ -110,7 +111,8 @@ afterEach(async () => {
 })
 
 describe('before the visitor does anything', () => {
-  test('shows both halves of the excerpt with their real counts', () => {
+  test('shows both halves of the excerpt with their real counts', async () => {
+    await page.wait(MID_COUNT_MS)
     expectExcerpt()
     expect(`https://${input().value}`).toBe(SAVED_EXAMPLE.url)
     expect(page.text()).toContain(counts(SAVED_EXAMPLE.markdown))
@@ -172,6 +174,7 @@ describe('actions that must not call the API', () => {
     await page.focus(input())
     await page.type(input(), 'example.com/draft')
     await page.press(input(), 'Escape')
+    expect(page.document.activeElement).toBeNull()
     await page.wait(BLUR_MS)
     expect(requests).toEqual([])
     expect(`https://${input().value}`).toBe(SAVED_EXAMPLE.url)
@@ -252,9 +255,25 @@ describe('actions that send one pair of requests', () => {
     expect(page.byLabel('Loading markdown')).toBeDefined()
     expect(page.byLabel('Loading HTML')).toBeDefined()
     expect(input().value).toBe('example.com/a')
+
+    await act(async () => {
+      requestOf('markdown').succeed({ markdown: 'live text' })
+      requestOf('html').succeed({ html: '<p>live text</p>' })
+    })
+    expect(page.text().split('0 words · 0 tokens')).toHaveLength(3)
   })
 
   test('leaving the field with a new URL', async () => {
+    await page.focus(input())
+    await page.type(input(), OTHER_URL)
+    await page.blur(input())
+    await page.wait(BLUR_MS)
+    expect(pairs()).toEqual(pairFor(OTHER_URL))
+  })
+
+  test('leaving the field with a new URL typed right after Escape', async () => {
+    await page.focus(input())
+    await page.press(input(), 'Escape')
     await page.focus(input())
     await page.type(input(), OTHER_URL)
     await page.blur(input())
@@ -272,18 +291,25 @@ describe('actions that send one pair of requests', () => {
     expect(`https://${input().value}`).toBe(OTHER_URL)
     await page.blur(input())
     await page.wait(BLUR_MS)
+    expect(input().value).toBe('example.com/a')
     expect(pairs()).toEqual(pairFor(OTHER_URL))
   })
 
-  test('an empty HTML answer does not leave the excerpt behind', async () => {
-    await enter(SAVED_EXAMPLE.url)
-    await settle(() => {
-      requestOf('markdown').succeed({ markdown: 'live text' })
-      requestOf('html').succeed({})
-    })
-    expect(panes().map(text => text.trimEnd())).toEqual(['live text', ''])
-    expect(labels()).toBe(0)
-  })
+  test.each([
+    ['Markdown', '', '<p>live</p>'],
+    ['HTML', 'live text', '']
+  ])(
+    'an empty %s answer does not leave the excerpt behind',
+    async (_, markdown, html) => {
+      await enter(SAVED_EXAMPLE.url)
+      await settle(() => {
+        requestOf('markdown').succeed({ markdown })
+        requestOf('html').succeed({ html })
+      })
+      expect(panes().map(text => text.trimEnd())).toEqual([markdown, html])
+      expect(labels()).toBe(0)
+    }
+  )
 })
 
 describe('when a request the visitor made fails', () => {
@@ -352,6 +378,35 @@ describe('when a request the visitor made fails', () => {
       expect(page.byLabel('Loading HTML')).toBeUndefined()
     }
   )
+
+  test('a live result stays if the same URL then fails', async () => {
+    await enter(OTHER_URL)
+    await settle(() => {
+      requestOf('markdown').succeed({ markdown: 'live text' })
+      requestOf('html').succeed({ html: '<p>live text</p>' })
+    })
+    await enter(OTHER_URL)
+    await settle(() => {
+      requestOf('markdown', 2).fail()
+      requestOf('html', 2).fail()
+    })
+    expect(page.byLabel('Error')).toBeDefined()
+    await page.click(page.byLabel('Dismiss error'))
+    expect(panes().map(text => text.trimEnd())).toEqual([
+      'live text',
+      '<p>live text</p>'
+    ])
+    expect(page.text()).toContain(counts('live text'))
+    expect(labels()).toBe(0)
+  })
+
+  test('the next request clears the error', async () => {
+    await enter(OTHER_URL)
+    await settle(failures['the network'])
+    await enter('https://example.com/next')
+    expect(page.byLabel('Error')).toBeUndefined()
+    expect(page.byLabel('Loading markdown')).toBeDefined()
+  })
 
   test('the saved URL keeps its excerpt and its labels', async () => {
     await enter(SAVED_EXAMPLE.url)

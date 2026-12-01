@@ -90,3 +90,59 @@ describe('streaming Markdown while the same URL is submitted again', () => {
     expect(vi.getTimerCount()).toBe(0)
   })
 })
+
+describe('replacing text that was there from the start', () => {
+  const FIRST_TEXT = 'example '.repeat(150)
+  const NEW_TEXT = 'another '.repeat(150)
+  let root
+  let renders
+  let setText
+
+  const Probe = () => {
+    const [text, set] = useState(FIRST_TEXT)
+    setText = set
+    renders.push({ text, shown: useStreamedContent(text).displayedContent })
+    return null
+  }
+
+  const replace = text => act(async () => setText(text))
+  const firstShown = text => renders.find(item => item.text === text).shown
+
+  beforeEach(async () => {
+    vi.useFakeTimers()
+    renders = []
+    root = createHeadlessRoot()
+    await act(async () => root.render(createElement(Probe)))
+  })
+
+  afterEach(async () => {
+    await act(async () => root.unmount())
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
+
+  test('shows the first text at once and never streams it', () => {
+    expect(renders.map(({ shown }) => shown)).toEqual([FIRST_TEXT])
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
+  test('never shows part of a text before it streams', async () => {
+    await replace(MARKDOWN)
+    expect(firstShown(MARKDOWN)).toBe('')
+    await act(async () => vi.advanceTimersByTimeAsync(PARTIAL_STREAM_MS))
+    await replace(NEW_TEXT)
+    expect(firstShown(NEW_TEXT)).toBe('')
+  })
+
+  test.each([
+    ['cleared', ''],
+    ['replaced by the first text', FIRST_TEXT]
+  ])('streams a text again after it was %s', async (_, between) => {
+    await replace(MARKDOWN)
+    await act(async () => vi.advanceTimersByTimeAsync(FULL_STREAM_MS))
+    await replace(between)
+    renders = []
+    await replace(MARKDOWN)
+    expect(firstShown(MARKDOWN)).toBe('')
+  })
+})
