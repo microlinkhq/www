@@ -1,6 +1,6 @@
 ---
 title: 'proxy › url'
-description: 'Route a page load, including redirects and assets, through your own HTTP proxy server. Pass its host, port, username and password in one URL.'
+description: 'Set your own HTTP proxy server for Microlink to use when it loads a page. Pass its host, port, username and password in one URL.'
 isPro: true
 ---
 

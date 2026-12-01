@@ -7,7 +7,7 @@ const CODE_DETAILS =
 export const RECIPE_DESCRIPTIONS = {
   amazon:
     'Code to extract the price and currency symbol from an Amazon product page.',
-  assc: 'Code to extract the price text from an Antisocial Social Club (ASSC) product page, using the .money selector.',
+  assc: 'Code to extract the price from an Antisocial Social Club (ASSC) product page, using the .money selector.',
   balenciaga:
     'Code to render a Balenciaga product page and extract its price and currency from itemprop attributes.',
   betalist:
@@ -19,7 +19,7 @@ export const RECIPE_DESCRIPTIONS = {
   debugCss:
     'Take a screenshot with a randomly colored outline around every element, to help you debug the CSS layout of a page.',
   emails:
-    'Look for an email address in the body of a web page with JavaScript and the Microlink email data type.',
+    'Find the email addresses in the body of a web page, using a Microlink data rule with the email type.',
   embed:
     'Request the embed HTML and scripts for a YouTube, SoundCloud, Twitter or other oEmbed link, with a maximum width of 350 pixels.',
   excerpt:
@@ -28,7 +28,7 @@ export const RECIPE_DESCRIPTIONS = {
     'Find a favicon in the link tags of a page, by favicon.ico URL or image/x-icon type, and get its URL, file type, size and dimensions.',
   fca: 'Code to extract the name, address, contact details, reference number and company number of a firm from the FCA register.',
   fullScreenshot:
-    'Take a screenshot of a full web page, beyond the visible area, and get the image URL, file type, size and dimensions.',
+    'Request a screenshot of a full web page with the fullPage option, and get the image URL, file type, size and dimensions.',
   github:
     'Code to extract the number of followers, accounts followed and starred repositories from a GitHub profile.',
   google:
@@ -50,7 +50,7 @@ export const RECIPE_DESCRIPTIONS = {
   lighthouse:
     'Run a Lighthouse audit on a web page with the lr-mobile preset, and get the report in your JavaScript code.',
   meetup:
-    'Code to extract the member count of a Meetup group and its past events, with the title, link and attendees of each event.',
+    'Code to extract the member count of a Meetup group and its past events, with the title, link and attendee count of each event.',
   parcel:
     'Code to take a screenshot of the raw version of a Parcel page, using the iPhone X device setting, and return the image URL.',
   pdf: 'Generate a PDF of a web page with JavaScript, and get the URL, type and size of the file.',
@@ -59,7 +59,7 @@ export const RECIPE_DESCRIPTIONS = {
   reddit:
     'Code to extract the karma, cake day and avatar of a Reddit user from their profile page.',
   ripndip:
-    'Code to extract the price text from a RIPNDIP clothing product page, using the #ProductPrice selector.',
+    'Code to extract the price from a RIPNDIP clothing product page, using the #ProductPrice selector.',
   screenshot:
     'Take a screenshot of a web page with the default settings, and get the image URL, file type, size and dimensions.',
   soundcloud:
@@ -87,7 +87,8 @@ export const RECIPE_DESCRIPTIONS = {
 const fitsSearchResult = text =>
   text?.length >= MIN_LENGTH && text.length <= MAX_LENGTH
 
-const withCodeDetails = text => `${text.replace(/\.$/, '')}. ${CODE_DETAILS}`
+const withCodeDetails = text =>
+  `${text}${/[.!?…]$/.test(text) ? '' : '.'} ${CODE_DETAILS}`
 
 export const recipeMetaDescription = ({
   key,

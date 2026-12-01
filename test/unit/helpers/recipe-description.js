@@ -32,13 +32,21 @@ describe('recipeMetaDescription', () => {
     )
   })
 
-  test('extends the short description of a new feature recipe', () => {
-    expect(
-      recipeMetaDescription({ ...feature, description: 'List all the links.' })
-    ).toBe(
-      'List all the links. JavaScript code for the Microlink SDK, with an example URL.'
-    )
-  })
+  test.each([
+    ['List all the links', 'List all the links.'],
+    ['List all the links.', 'List all the links.'],
+    ['List all the links!', 'List all the links!'],
+    ['Need all the links?', 'Need all the links?'],
+    ['List all the links…', 'List all the links…'],
+    ['a'.repeat(69), `${'a'.repeat(69)}.`]
+  ])(
+    'extends the short description %j of a new feature recipe',
+    (description, sentence) => {
+      expect(recipeMetaDescription({ ...feature, description })).toBe(
+        `${sentence} JavaScript code for the Microlink SDK, with an example URL.`
+      )
+    }
+  )
 
   test.each([70, 160])(
     'keeps a package description of %i characters',
