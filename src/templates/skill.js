@@ -244,7 +244,6 @@ const SkillTemplate = ({ pageContext }) => {
                 as='p'
                 css={theme({
                   pt: 3,
-                  maxWidth: layout.small,
                   color: 'black60'
                 })}
               >
