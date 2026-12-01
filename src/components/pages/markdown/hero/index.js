@@ -243,6 +243,7 @@ export const Hero = function Hero ({
         <Flex
           css={theme({
             width: ['100%', '100%', '100%', heroLayout.mainWidth],
+            minWidth: '0',
             pt: [4, 4, 5, 0],
             flexDirection: 'column',
             justifyContent: 'center',
