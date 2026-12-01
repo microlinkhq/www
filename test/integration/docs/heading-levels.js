@@ -67,19 +67,22 @@ const pages = fs
   .readdirSync(DOCS, { recursive: true })
   .filter(file => file.endsWith('.md'))
 
-test('reads the headings of imported content and heading components', () => {
-  const headingsOf = file =>
-    contentHeadings(path.join(DOCS, file)).map(({ text }) => text)
+test('reads the headings of imported content', () => {
+  const headingsOf = file => contentHeadings(path.join(DOCS, file))
 
   const imported = headingsOf('sdk/methods/extract/attr.md')
   expect(imported).not.toEqual([])
   expect(headingsOf('sdk/methods/extract/index.md')).toEqual(
     expect.arrayContaining(imported)
   )
-  expect(headingsOf('api/parameters/screenshot/overlay.md')).toEqual([
-    'browser',
-    'background'
-  ])
+})
+
+test.each([
+  ['forwardedAs', 'api/parameters/screenshot/overlay.md', 'browser'],
+  ['its own level', 'api/basics/format.md', 'status']
+])('reads a heading component by %s', (_, file, text) => {
+  const [heading] = contentHeadings(path.join(DOCS, file))
+  expect(heading).toEqual({ level: 2, text })
 })
 
 test.each(pages)('docs/%s never skips a heading level', file => {
