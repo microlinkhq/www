@@ -17,11 +17,7 @@ import Flex from 'components/elements/Flex'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import Caption from 'components/patterns/Caption/Caption'
-import {
-  Cross,
-  FeatureTable,
-  TableScroll
-} from 'components/elements/Table/Table'
+import { FeatureTable, TableScroll } from 'components/elements/Table/Table'
 import {
   breakableName,
   displayedTotal,
@@ -175,6 +171,7 @@ const urlTimes = (benchmark, services, url) =>
   )
 
 const NOT_MEASURED = '-'
+const NOT_COMPARED = '-'
 
 const timeLabel = (ms, format) => (isMeasured(ms) ? format(ms) : NOT_MEASURED)
 
@@ -344,12 +341,8 @@ const AverageTable = ({ benchmark, services }) => {
               </td>
               <td css={theme({ textAlign: 'right' })}>
                 {isMicrolink
-                  ? (
-                    <Cross />
-                    )
-                  : (
-                      averageComparison(avg, microAvg) || NOT_MEASURED
-                    )}
+                  ? NOT_COMPARED
+                  : averageComparison(avg, microAvg) || NOT_MEASURED}
               </td>
             </tr>
           )

@@ -32,7 +32,6 @@ const SESSION_AWARE_CLIENTS = [
 ]
 
 const BUILD_SDK_CLIENTS = [
-  'gatsby-node.js',
   'scripts/fetch-data/providers/fetch-formats.js',
   'scripts/fetch-data/providers/fetch-hero-demo.js'
 ]

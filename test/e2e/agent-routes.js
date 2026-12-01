@@ -6,8 +6,6 @@ const BASE_URL = (
   process.env.AGENT_ROUTES_URL || 'https://microlink.io'
 ).replace(/\/+$/, '')
 
-const IS_PREVIEW = Boolean(process.env.AGENT_ROUTES_PREVIEW)
-
 const REQUEST_TIMEOUT = 15_000
 const REQUEST_ABORT_TIMEOUT = REQUEST_TIMEOUT - 1_000
 
@@ -29,8 +27,6 @@ const SECURITY_HEADERS = headerRules
   )
   .headers.map(({ key, value }) => [key.toLowerCase(), value])
   .filter(([name]) => !CDN_MERGED_HEADERS.includes(name))
-
-const testWithMarkdownFiles = IS_PREVIEW ? test.skip : test
 
 const MISSING_PATHNAME = '/notexist-agent-routes-probe'
 
@@ -56,7 +52,7 @@ const varyTokens = ({ vary }) =>
 const isHtmlDocument = ({ body }) => /^\s*<!doctype html/i.test(body)
 
 describe(`agent routes on ${BASE_URL}`, () => {
-  testWithMarkdownFiles(
+  test(
     'home negotiates to markdown for curl -L -H "Accept: text/markdown"',
     async () => {
       const response = await request('/', ACCEPT_MARKDOWN, { follow: true })
@@ -100,7 +96,7 @@ describe(`agent routes on ${BASE_URL}`, () => {
     REQUEST_TIMEOUT
   )
 
-  testWithMarkdownFiles(
+  test(
     'page .md is markdown, varying by Accept',
     async () => {
       const response = await request('/pricing.md', ACCEPT_ANY)
