@@ -41,7 +41,7 @@ const Name = ({ isProvider, name }) =>
 export const Head = ({ pageContext }) => (
   <Meta
     title={`Microlink Recipe: ${pageContext.name}`}
-    description={pageContext.metaDescription}
+    description={pageContext.description}
   />
 )
 
