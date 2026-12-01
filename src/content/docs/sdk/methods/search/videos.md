@@ -1,5 +1,5 @@
 ---
-title: 'videos'
+title: 'video search'
 isPro: true
 description: 'Get Google Videos results as structured data with the Microlink SDK: title, channel, duration, publish date, and thumbnail.'
 ---

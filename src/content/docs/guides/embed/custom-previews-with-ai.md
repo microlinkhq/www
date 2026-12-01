@@ -164,7 +164,7 @@ Rendered with `stripe.com` as the source:
 
 Once your assistant has generated the markup, you only need a minimal data-fetching helper. Drop one of these into the project and the preview is ready to render.
 
-#### Server / RSC / build-time
+<H4 forwardedAs='h3'>Server / RSC / build-time</H4>
 
 ```js
 import createClient from 'microlink.io'
@@ -186,7 +186,7 @@ export async function LinkPreview ({ url }) {
 }
 ```
 
-#### Client-side
+<H4 forwardedAs='h3'>Client-side</H4>
 
 ```jsx
 import { useEffect, useState } from 'react'
@@ -209,7 +209,7 @@ export function useLinkPreview (url) {
 
 The SDK runs in the browser against the free endpoint; keep the `apiKey` for the server-side helper.
 
-#### Direct from HTML
+<H4 forwardedAs='h3'>Direct from HTML</H4>
 
 For static sites, README files, or markdown — skip the JSON entirely and use direct embed:
 

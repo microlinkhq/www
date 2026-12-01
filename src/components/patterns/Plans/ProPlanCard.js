@@ -20,7 +20,7 @@ import {
   planDisplay
 } from './shared'
 
-const ProPlanCard = ({ activePlan }) => {
+const ProPlanCard = ({ activePlan, nameAs }) => {
   const [plan, setPlan] = useState(DEFAULT_PLAN)
   const [currency] = useCurrencyContext()
   const { monthlyPrice, reqsPerMonthTotal } = plan
@@ -35,7 +35,7 @@ const ProPlanCard = ({ activePlan }) => {
       id='panel-pro'
       css={theme({ display: planDisplay(activePlan, 'pro') })}
     >
-      <PlanName>Pro</PlanName>
+      <PlanName as={nameAs}>Pro</PlanName>
       <PlanTagline>For production workloads.</PlanTagline>
       <Box css={theme({ pt: [3, 3, 4, 4] })}>
         <PriceTag prices={monthlyPrice} highlight />

@@ -46,7 +46,7 @@ const SeoCodeSnippets = React.memo(({ codeSnippets, url, mqlOpts }) => {
             itemScope
             itemType='https://schema.org/SoftwareSourceCode'
           >
-            <h3>{lang} Microlink API example</h3>
+            <p>{lang} Microlink API example</p>
             <meta itemProp='programmingLanguage' content={lang} />
             <pre>
               <code itemProp='text' className={`language-${langClass}`}>

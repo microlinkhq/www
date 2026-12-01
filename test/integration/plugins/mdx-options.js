@@ -1,10 +1,7 @@
-import { createRequire } from 'module'
-import { pathToFileURL } from 'url'
 import { expect, it } from 'vitest'
 
 import mdxOptions from '../../../src/plugins/mdx-options'
-
-const require = createRequire(import.meta.url)
+import { loadGatsbyMdxCompiler } from '../../utils/gatsby-mdx'
 
 const GFM_MARKDOWN = `| a | b |
 | - | - |
@@ -14,11 +11,6 @@ const GFM_MARKDOWN = `| a | b |
 
 - [x] done
 `
-
-const loadGatsbyMdxCompiler = () => {
-  const requireFromPlugin = createRequire(require.resolve('gatsby-plugin-mdx'))
-  return import(pathToFileURL(requireFromPlugin.resolve('@mdx-js/mdx')).href)
-}
 
 it('compiles GFM with the MDX version gatsby-plugin-mdx ships', async () => {
   const { compile } = await loadGatsbyMdxCompiler()

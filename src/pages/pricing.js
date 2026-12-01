@@ -1646,7 +1646,7 @@ const PricingPage = () => {
         <DashedGridOverlay aria-hidden='true' />
         <Box css={theme({ position: 'relative', zIndex: 1 })}>
           <Hero />
-          <Plans footer='stats' />
+          <Plans footer='stats' nameAs='h2' />
           <BookCall />
           <Comparison />
           <Testimonials />

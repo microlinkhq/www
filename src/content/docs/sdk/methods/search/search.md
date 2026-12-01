@@ -1,5 +1,5 @@
 ---
-title: 'search'
+title: 'web search'
 isPro: true
 description: 'Get Google web results as structured data with the Microlink SDK: title, URL, and snippet, plus knowledge graph, related questions, and related searches.'
 ---

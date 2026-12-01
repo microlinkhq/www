@@ -1,5 +1,5 @@
 ---
-title: 'images'
+title: 'image search'
 isPro: true
 description: 'Get Google Images results as structured data with the Microlink SDK: full-resolution URLs, dimensions, thumbnails, and creator attribution.'
 ---

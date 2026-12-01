@@ -173,6 +173,7 @@ const FormatsPage = () => (
           Supported formats
         </Heading>
         <Caption
+          forwardedAs='p'
           css={theme({
             pt: [3, 3, 4, 4],
             px: 4,
