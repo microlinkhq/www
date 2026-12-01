@@ -1,7 +1,7 @@
 ---
 title: 'The Portable Browser: ./chrome html <url>'
 subtitle: 'Chrome already ships one-shot commands for DOM, screenshots, and PDFs'
-description: 'Use Chrome Headless from the command line to render a page and emit its DOM, a screenshot, or a PDF, then learn when a production browser API is the better boundary.'
+description: 'Use Chrome Headless from the CLI to render a page and emit its DOM, a screenshot, or a PDF, then learn when a production browser API is the better boundary.'
 authors:
   - kiko
 date: '2026-09-17'
