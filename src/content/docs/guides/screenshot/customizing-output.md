@@ -13,7 +13,7 @@ Once you have a working screenshot, the next step is deciding what to capture an
 
 Set `screenshot.fullPage` to capture the entire scrollable content of a page instead of just the visible viewport:
 
-<MultiCodeEditorInteractive height={220} mqlCode={{ url: 'https://microlink.io/recipes', screenshot: { fullPage: true }, meta: false }} />
+<MultiCodeEditorInteractive height={220} mqlCode={{ url: 'https://microlink.io/use-cases', screenshot: { fullPage: true }, meta: false }} />
 
 <Figcaption>Full-page screenshots stitch together the entire scrollable area. Response time is longer for tall pages.</Figcaption>
 

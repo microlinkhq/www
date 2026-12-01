@@ -5,8 +5,8 @@ import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 
 const ROWS = [
-  '/recipes/amazon',
-  '/recipes/github',
+  '/use-cases/scraping',
+  '/features/proxy',
   '/docs/api/parameters',
   '/blog/compress',
   '/tools/sharing-debugger'

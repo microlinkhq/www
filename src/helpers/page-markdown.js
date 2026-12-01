@@ -3,8 +3,7 @@ export const MAIN_CONTENT_SELECTOR = '#main-content'
 
 const EXCLUDED = [
   /^\/(404(\.html)?|dev-404-page|offline-plugin-app-shell-fallback)(\/|$)/,
-  /^\/tools\/embed-url\/.+/,
-  /^\/recipes(\/|$)/
+  /^\/tools\/embed-url\/.+/
 ]
 
 export const isMarkdownPage = pathname =>

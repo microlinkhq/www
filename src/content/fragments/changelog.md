@@ -341,7 +341,7 @@
 
 ### August 2022
 
-- [Microlink Recipes](/recipes): Added [youtube-dl](/recipes/youtube-dl) recipe.
+- [Microlink](/): Added youtube-dl recipe.
 - [Microlink API](/docs/api/getting-started/overview): Added integrity verification for assets.
 - [Microlink](/): Released [Microlink Edge Proxy](https://github.com/microlinkhq/edge-proxy).
 - [Microlink API](/docs/api/getting-started/overview): Added [proxy location](/docs/api/parameters/proxy/location) support.
@@ -404,9 +404,9 @@
 - [unavatar.io](https://unavatar.io) Crossed 30 millions requests per month
 - [Microlink API](/docs/api/getting-started/overview): Added [iframe](/docs/api/parameters/iframe) Twitter player detection.
 - [Microlink Functions](https://functions.microlink.io): Added HTML markup of the target website as function parameter.
-- [Microlink Recipes](/recipes): Added [healthcheck](/recipes/healthcheck) recipe.
+- [Microlink](/): Added healthcheck recipe.
 - [Microlink API](/docs/api/getting-started/overview): Added [filename](/docs/api/parameters/filename) query parameter.
-- [Microlink](/): Revamped [recipes](/recipes).
+- [Microlink](/): Revamped recipes.
 - [Microlink API](/docs/api/getting-started/overview): Added BMP, WebP & AVIF support for [palette](/docs/api/parameters/palette).
 - [Microlink Security](/.well-known/security.txt): Special thanks to [Haaris B](mailto:haaris.blacktech@gmail.com) for improving service security.
 - [Browserless v9.3.0](https://browserless.js.org): Upgraded to Lighthouse v9.
@@ -414,7 +414,7 @@
 ### October 2021
 
 - [Metascraper v5.25.0](https://metascraper.js.org): Improved highest resolution logo detection and PWA manifest integration.
-- [Microlink Recipes](/recipes): Added [emails](/recipes/emails) recipe.
+- [Microlink](/): Added emails recipe.
 - [Microlink MQL](/docs/sdk/methods/extract): Added [email](/docs/sdk/methods/extract/type) as type.
 - [Microlink Security](/.well-known/security.txt): Special thanks to Daniel Wang for improving service security.
 - [Microlink API](/docs/api/getting-started/overview): Added [efatalclient](/docs/api/basics/error-codes#efatalclient) and [eforbiddenurl](/docs/api/basics/error-codes#eforbiddenurl) error codes.
@@ -423,7 +423,7 @@
 
 - [Microlink API](/docs/api/getting-started/overview): Added preset support for [lighthouse](/docs/api/parameters/insights/lighthouse).
 - [Microlink Cards](https://cards.microlink.io): Added [dracula](https://cards.microlink.io/editor?preset=dracula) preset.
-- [Microlink Recipes](/recipes): Added [excerption](/recipes/excerpt) recipe.
+- [Microlink](/): Added excerption recipe.
 - [Microlink API](/docs/api/getting-started/overview): Improved [evaluate](/docs/sdk/methods/extract/evaluate) performance.
 - [Keyv](https://github.com/microlinkhq/keyvhq): Released [@keyvhq/multi](https://github.com/microlinkhq/keyv/tree/master/packages/multi)
 - [Keyv](https://github.com/microlinkhq/keyvhq): Released [@keyvhq/offline](https://github.com/microlinkhq/keyv/tree/master/packages/offline)
@@ -439,9 +439,9 @@
 ### July 2021
 
 - [Microlink OSS](/open-source): Sponsored [unavatar.io](https://unavatar.io).
-- [Microlink Recipes](/recipes): Added [Instagram](/recipes/instagram) recipe.
-- [Microlink Recipes](/recipes): Added [Telegram](/recipes/telegram) recipe.
-- [Microlink Recipes](/recipes): Added [Reddit](/recipes/reddit) recipe.
+- [Microlink](/): Added Instagram recipe.
+- [Microlink](/): Added Telegram recipe.
+- [Microlink](/): Added Reddit recipe.
 - [Microlink OSS](/open-source) Released [keyv](https://github.com/microlinkhq/keyvhq).
 - [Metascraper v5.22.0](https://metascraper.js.org): Added more heuristic cases for logo detection.
 - [Microlink Proxy](/blog/microlink-proxy-how-it-works): Added Wallmart URLs support.
@@ -469,7 +469,7 @@
 ### March 2021
 
 - [Microlink API](/docs/api/getting-started/overview): The query parameter [ping](/docs/api/parameters/ping) now accepts an object interface.
-- [Microlink Recipes](/recipes): Added [CodePen](/recipes/codepen) recipe.
+- [Microlink](/): Added CodePen recipe.
 - [Microlink Cards](https://cards.microlink.io): Added [richhaines](https://cards.microlink.io/editor?preset=richhaines) and [m1guelpf](https://cards.microlink.io/editor?preset=m1guelpf) presets.
 
 ### February 2021
@@ -516,7 +516,7 @@
 ### July 2020
 
 - [Microlink](/): Launched [Microlink Changelog](/changelog).
-- [Microlink](/): Launched [Microlink Recipes](/recipes).
+- [Microlink](/): Launched Microlink Recipes.
 - [Browserless v8](https://browserless.js.org): Official release.
 
 ### June 2020

@@ -230,9 +230,7 @@ module.exports = {
         serialize: ({ path: url, lastmod }) => {
           if (!lastmod) {
             log('not lastmod found', { url, lastmod })
-            if (!url.startsWith('/recipes')) {
-              throw new Error(`not lastmod found for '${url}'`)
-            }
+            throw new Error(`not lastmod found for '${url}'`)
           }
           return { url, lastmod }
         }

@@ -50,8 +50,6 @@ const PAGE_MARKDOWN_PATHNAMES = [
 const EXCLUDED_PATHNAMES = [
   '/tools/embed-url/miro.md',
   '/tools/embed-url/icosa-gallery.md',
-  '/recipes.md',
-  '/recipes/take-a-screenshot.md',
   '/dev-404-page.md',
   '/offline-plugin-app-shell-fallback.md'
 ]

@@ -7,10 +7,8 @@ const {
   writeFileSync
 } = require('node:fs')
 const { createFilePath } = require('gatsby-source-filesystem')
-const recipes = require('@microlink/recipes')
-const { kebabCase, map, uniqBy } = require('lodash')
+const { uniqBy } = require('lodash')
 const { default: pMap } = require('p-map')
-const { getDomain } = require('tldts')
 const createMicrolinkClient = require('microlink.io')
 const path = require('node:path')
 
@@ -41,10 +39,6 @@ const {
 const { cardKey, reuseRenderedCards } = require('./src/helpers/og-card-cache')
 const { OG_IMAGE_VERSION } = require('./src/helpers/og-image-version')
 const { contentLastModified } = require('./src/helpers/content-last-modified')
-
-const RECIPES_BY_FEATURES_KEYS = Object.keys(
-  require('@microlink/recipes/by-feature')
-)
 
 const GIT_TIMESTAMPS = JSON.parse(
   readFileSync(
@@ -423,79 +417,7 @@ exports.onCreatePage = ({ page, actions }) => {
 
 exports.createPages = ({ graphql, actions }) => {
   const { createPage } = actions
-  return Promise.all([
-    createMarkdownPages({ graphql, createPage }),
-    createRecipesPages({ createPage, recipes })
-  ])
-}
-
-const toSdkSource = source =>
-  source
-    .replace(
-      /const \{ data \} = await mql\(/g,
-      'const data = await microlink.metadata('
-    )
-    .replace(
-      /const result = await mql\(/g,
-      'const result = await microlink.metadata('
-    )
-    .replace(/\bmql\(/g, 'microlink.metadata(')
-
-const SDK_PREAMBLE = `import createClient from 'microlink.io'
-
-const microlink = createClient()`
-
-const getDataCode = (recipe, { name }) => `${SDK_PREAMBLE}
-
-const ${name} = ${toSdkSource(recipe.toString())}
-
-const result = await ${name}('${recipe.meta.examples[0]}')
-
-console.log(result)`
-
-const getFunctionCode = (recipe, { name }) => `${SDK_PREAMBLE}
-
-const code = ${recipe.code}
-
-const ${name} = (url, props) => microlink.function(url, code, props)
-
-const { value } = await ${name}('${recipe.meta.examples[0]}')
-
-console.log(value)`
-
-const getCode = (recipe, { name }) =>
-  (recipe.code ? getFunctionCode : getDataCode)(recipe, { name })
-
-const createRecipesPages = async ({ createPage, recipes }) => {
-  const pages = map(recipes, async (recipe, recipeName) => {
-    const slug = kebabCase(recipeName)
-    const route = `/recipes/${slug}`
-
-    const isProvider = !RECIPES_BY_FEATURES_KEYS.includes(recipeName)
-    const url = isProvider && recipe.meta.examples[0]
-    const domain = url ? getDomain(url) : 'microlink.io'
-    const description = isProvider
-      ? `Interact with ${domain}`
-      : recipe.meta.description
-
-    const code = getCode(recipe, { name: recipeName })
-
-    return createPage({
-      path: route,
-      component: path.resolve('./src/templates/recipe.js'),
-      context: {
-        ...recipe.meta,
-        slug,
-        code,
-        domain,
-        isProvider,
-        url,
-        key: recipeName,
-        description
-      }
-    })
-  })
-  return Promise.all(pages)
+  return createMarkdownPages({ graphql, createPage })
 }
 
 const createMarkdownPages = async ({ graphql, createPage }) => {

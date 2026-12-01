@@ -9,6 +9,15 @@ const { redirects } = JSON.parse(
 
 const redirectFrom = source => redirects.find(entry => entry.source === source)
 
+const RECIPE_REDIRECTS = [
+  '/recipes',
+  '/recipes/',
+  '/recipes.md',
+  '/recipes.md/',
+  '/recipes/:path*',
+  '/recipes/:path*/'
+]
+
 describe('vercel redirects', () => {
   test('/business redirects to /enterprise with an explicit 301 or 302 and a lead ref', () => {
     const redirect = redirectFrom('/business')
@@ -53,6 +62,45 @@ describe('vercel redirects', () => {
 
   test('the payment pages are gone', () => {
     expect(fs.existsSync('src/pages/payment')).toBe(false)
+  })
+
+  test.each(RECIPE_REDIRECTS)(
+    '%s sends old recipe links to the use cases for now',
+    source => {
+      expect(redirectFrom(source)).toEqual({
+        source,
+        destination: '/use-cases',
+        statusCode: 302
+      })
+    }
+  )
+
+  test('old recipe links redirect before markdown negotiation', () => {
+    const negotiation = redirects.findIndex(
+      ({ destination }) => destination === '/$1.md'
+    )
+    expect(negotiation).toBeGreaterThan(-1)
+    for (const source of RECIPE_REDIRECTS) {
+      const index = redirects.indexOf(redirectFrom(source))
+      expect(index, source).toBeGreaterThan(-1)
+      expect(index, source).toBeLessThan(negotiation)
+    }
+  })
+
+  test('the recipe pages are gone', () => {
+    for (const file of [
+      'src/pages/recipes.js',
+      'src/templates/recipe.js',
+      'src/components/pages/recipes',
+      'scripts/fetch-data/providers/fetch-recipes.js'
+    ]) {
+      expect(fs.existsSync(file), file).toBe(false)
+    }
+    for (const file of ['gatsby-node.js', 'package.json']) {
+      expect(fs.readFileSync(file, 'utf8'), file).not.toContain(
+        '@microlink/recipes'
+      )
+    }
   })
 
   test('/tos and its markdown twin move permanently to /terms', () => {
