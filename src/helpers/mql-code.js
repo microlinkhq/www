@@ -820,17 +820,20 @@ const toCliCommand = options => {
 const CLI_RESERVED_FLAG =
   /^(?:|-.*|no-.*|http\.header\..*|.*=.*|_|H|api-key|data|embed|endpoint|file|header|help|html|markdown|stream|trace|trace-full)$/s
 
+const CLI_STRING_OPTION = /^(?:api-key|data|email|endpoint|file|header|plan)$/
+
 const isSentByCli = ([name, value]) => {
+  if (CLI_RESERVED_FLAG.test(name)) return false
+  if (CLI_STRING_OPTION.test(name)) return true
   const string = String(value)
   const number = Number(string)
-  return (
-    !CLI_RESERVED_FLAG.test(name) &&
-    (!Number.isFinite(number) || String(number) === string)
-  )
+  return !Number.isFinite(number) || String(number) === string
 }
 
 const toCliFlag = ([name, value]) => {
-  if (value === true) return [`--${name}`]
+  if (value === true) {
+    return CLI_STRING_OPTION.test(name) ? [`--${name}`, 'true'] : [`--${name}`]
+  }
   const string = String(value)
   return string.startsWith('-')
     ? [`--${name}=${string}`]

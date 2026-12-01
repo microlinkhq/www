@@ -736,6 +736,18 @@ const data = await microlink.screenshot('https://github.com')`)
       )
     })
 
+    test('passes a boolean api key as the word true', () => {
+      expect(mqlCode(testUrl, { apiKey: true }).CLI).toBe(
+        'microlink https://github.com --api-key true'
+      )
+    })
+
+    test('keeps a numeric api key', () => {
+      expect(mqlCode(testUrl, { apiKey: '007' }).CLI).toBe(
+        'microlink https://github.com --api-key 007'
+      )
+    })
+
     test('should handle apiKey in cURL as header', () => {
       const result = mqlCode(testUrl, { apiKey: testApiKey, screenshot: true })
 

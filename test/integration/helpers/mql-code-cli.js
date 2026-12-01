@@ -1,4 +1,7 @@
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { dirname } from 'node:path'
 import createClient from 'microlink.io'
 import { helpText, run } from 'microlink.io/cli'
 import { afterEach, describe, expect, test, vi } from 'vitest'
@@ -248,5 +251,45 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
       'Golang'
     ])
     expect(mqlCode('https://a.com', options)).not.toHaveProperty('CLI')
+  })
+
+  test('names every string option the CLI parses', () => {
+    const require = createRequire(import.meta.url)
+    const argvSource = readFileSync(
+      require.resolve('./argv.js', {
+        paths: [dirname(require.resolve('microlink.io/cli'))]
+      }),
+      'utf8'
+    )
+    const helperSource = readFileSync(
+      new URL('../../../src/helpers/mql-code.js', import.meta.url),
+      'utf8'
+    )
+    const declared = [
+      ...argvSource.match(/string:\s*\[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)
+    ].map(match => match[1])
+    const handled = helperSource
+      .match(/const CLI_STRING_OPTION =\n {2}\/\^\(\?:([^)]+)\)\$\//)[1]
+      .split('|')
+
+    expect(handled.sort()).toEqual(declared.sort())
+  })
+
+  test.each([
+    ['email', '007'],
+    ['email', true],
+    ['email', ''],
+    ['email', '1.0'],
+    ['email', '-5'],
+    ['email', ' '],
+    ['plan', 'pro'],
+    ['plan', true],
+    ['plan', '1e3']
+  ])('sends --%s %j', async (name, value) => {
+    const options = { [name]: value }
+    const { CLI } = mqlCode('https://a.com', options)
+    expect(await sentBy(toShellArguments(CLI))).toEqual(
+      expectedParams('https://a.com', options)
+    )
   })
 })
