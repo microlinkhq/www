@@ -2,23 +2,20 @@ import { layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
 import React from 'react'
 import { Globe, Code, Clipboard } from 'lucide-react'
 
-import Caps from 'components/elements/Caps'
-import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Subhead from 'components/elements/Subhead'
-import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
-import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 
-import { StepCard, SectionIcon } from 'components/pages/screenshot'
+import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
 import {
   EmbedTool,
+  FaqSection,
   WhyChoose,
   embedBreadcrumb,
   embedRobots
@@ -94,6 +91,28 @@ const REASON_TO_USE = [
   }
 ]
 
+const FAQ_QUESTIONS = [
+  {
+    question: 'How do I embed a TikTok video on my website?',
+    answer:
+      "Paste any TikTok video URL into the tool above and click Generate. You'll get a ready-to-paste HTML snippet with the native TikTok player. Copy it and add it to your HTML, blog, CMS, or MDX file."
+  },
+  {
+    question: 'Can I embed TikTok videos in WordPress?',
+    answer:
+      'Yes. Copy the generated embed code and paste it into a Custom HTML block in WordPress. The TikTok player will render directly in your post or page.'
+  },
+  {
+    question: 'Does the embed play automatically?',
+    answer:
+      'Autoplay behavior depends on the browser and platform. Most browsers require a user interaction before allowing autoplay with sound. The embed will show the video thumbnail until the visitor clicks play.'
+  },
+  {
+    question: 'Is the TikTok embed generator free?',
+    answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. TikTok embeds are resolved instantly from cache after the first request.`
+  }
+]
+
 const Hero = () => (
   <Flex
     as='section'
@@ -124,113 +143,6 @@ const Hero = () => (
       Paste any TikTok URL — get a ready-to-paste embed or custom preview card.
     </Caption>
   </Flex>
-)
-
-const HowItWorks = () => (
-  <Container
-    as='section'
-    id='how-it-works'
-    css={theme({
-      alignItems: 'center',
-      width: '100%',
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      How to embed a TikTok video
-    </Subhead>
-    <Flex
-      css={theme({
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        gap: [2, 2, 3, 4],
-        pt: [2, 2, 3, 3]
-      })}
-    >
-      {HOW_IT_WORKS.map(({ icon: Icon, title, description }) => (
-        <StepCard key={title} css={theme({ px: 1, py: [3, 3, 4, 4] })}>
-          <SectionIcon icon={Icon} />
-          <Caps
-            as='h3'
-            css={theme({ fontWeight: 'regular', pb: 2, fontSize: 1 })}
-          >
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </StepCard>
-      ))}
-    </Flex>
-  </Container>
-)
-
-const ProductInformation = () => (
-  <Faq
-    title='FAQ'
-    css={theme({
-      fontSize: [1, 1, 1, 1],
-      py: SECTION_VERTICAL_SPACING
-    })}
-    questions={[
-      {
-        question: 'How do I embed a TikTok video on my website?',
-        answer: (
-          <>
-            <div>
-              Paste any TikTok video URL into the tool above and click Generate.
-              You'll get a ready-to-paste HTML snippet with the native TikTok
-              player. Copy it and add it to your HTML, blog, CMS, or MDX file.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Can I embed TikTok videos in WordPress?',
-        answer: (
-          <>
-            <div>
-              Yes. Copy the generated embed code and paste it into a Custom HTML
-              block in WordPress. The TikTok player will render directly in your
-              post or page.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Does the embed play automatically?',
-        answer: (
-          <>
-            <div>
-              Autoplay behavior depends on the browser and platform. Most
-              browsers require a user interaction before allowing autoplay with
-              sound. The embed will show the video thumbnail until the visitor
-              clicks play.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Is the TikTok embed generator free?',
-        answer: (
-          <>
-            <div>
-              Yes — {KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no
-              credit card. TikTok embeds are resolved instantly from cache after
-              the first request.
-            </div>
-          </>
-        )
-      }
-    ]}
-  />
 )
 
 export const Head = () => (
@@ -314,7 +226,11 @@ const TikTokEmbedPage = () => (
   <Layout>
     <Hero />
     <EmbedTool initialUrl={EXAMPLE_URL} provider='tiktok' />
-    <HowItWorks />
+    <HowItWorks
+      title='How to embed a TikTok video'
+      steps={HOW_IT_WORKS}
+      variant='compact'
+    />
     <WhyChoose
       heading='Why use our TikTok embed code generator'
       reasons={REASON_TO_USE}
@@ -345,7 +261,7 @@ const TikTokEmbedPage = () => (
       }
       features={FEATURES_LIST}
     />
-    <ProductInformation />
+    <FaqSection questions={FAQ_QUESTIONS} />
   </Layout>
 )
 

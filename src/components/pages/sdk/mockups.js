@@ -254,6 +254,17 @@ const ChipRow = ({ children, ...props }) => (
   </Flex>
 )
 
+const AssetFooter = ({ details }) => (
+  <FooterRow>
+    <ChipRow>
+      {details.map(detail => (
+        <MiniChip key={detail}>{detail}</MiniChip>
+      ))}
+    </ChipRow>
+    <Hint>cdn.microlink.io/…</Hint>
+  </FooterRow>
+)
+
 const ContentScreenshot = ({ accent }) => (
   <>
     <PanelHeader
@@ -265,14 +276,7 @@ const ContentScreenshot = ({ accent }) => (
       await microlink.screenshot(url, {'{ fullPage: true }'})
     </CodeStrip>
     <BrowserFrame />
-    <FooterRow>
-      <ChipRow>
-        <MiniChip>png</MiniChip>
-        <MiniChip>1280×800</MiniChip>
-        <MiniChip>54.2 kB</MiniChip>
-      </ChipRow>
-      <Hint>cdn.microlink.io/…</Hint>
-    </FooterRow>
+    <AssetFooter details={['png', '1280×800', '54.2 kB']} />
   </>
 )
 
@@ -311,14 +315,7 @@ const ContentPdf = ({ accent }) => (
         <SkeletonBar css={{ width: '60%' }} />
       </Box>
     </Box>
-    <FooterRow>
-      <ChipRow>
-        <MiniChip>pdf</MiniChip>
-        <MiniChip>A4</MiniChip>
-        <MiniChip>312 kB</MiniChip>
-      </ChipRow>
-      <Hint>cdn.microlink.io/…</Hint>
-    </FooterRow>
+    <AssetFooter details={['pdf', 'A4', '312 kB']} />
   </>
 )
 

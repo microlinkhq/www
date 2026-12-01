@@ -98,13 +98,21 @@ describe('scraperapi comparison numbers', () => {
 })
 
 describe('scraperapi credit table', () => {
-  const source = read('src/components/pages/scraperapi/credits.js')
+  const page = read('src/components/pages/scraperapi/credits.js')
+  const source = read(
+    'src/components/patterns/ProductStory/alternative-credit-costs.js'
+  )
+
+  test('renders its data through the shared credit table', () => {
+    expect(page).toMatch(/<AlternativeCreditCosts\s[^>]*\{\.\.\.CREDITS\}/)
+  })
 
   test('keeps the first column left and every row label regular weight', () => {
     expect(source).toContain(
       "index === 0 ? null : theme({ textAlign: 'right' })"
     )
     expect(source).not.toMatch(/fontWeight: highlight/)
+    expect(page).not.toMatch(/fontWeight: highlight/)
     expect(source).toContain("<th scope='row'>{config}</th>")
   })
 })

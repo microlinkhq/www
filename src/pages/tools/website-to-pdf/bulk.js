@@ -3,53 +3,26 @@ import {
   colors,
   layout,
   theme,
-  transition,
   space,
   SECTION_VERTICAL_SPACING
 } from 'theme'
 import React, { useState, useCallback, useEffect, useRef } from 'react'
-import {
-  TriangleExclamationPoint,
-  FileText,
-  CircleCheckBig,
-  ChevronDown,
-  Clipboard,
-  Check,
-  Download,
-  ExternalLink,
-  Globe,
-  ArrowRight,
-  CircleQuestionMark,
-  Settings,
-  Trash,
-  X
-} from 'lucide-react'
-import {
-  ReactCompareSlider,
-  ReactCompareSliderImage
-} from 'react-compare-slider'
-import isUrl from 'is-url-http/lightweight'
-import prependHttp from 'prepend-http'
-import styled, { keyframes } from 'styled-components'
+import { FileText, Download, Globe, Settings } from 'lucide-react'
+import styled from 'styled-components'
 import microlink from 'helpers/microlink'
 import { uniqueNames } from 'helpers/zip-files'
 import { useZipDownload } from 'components/hook/use-zip-download'
 
 import Box from 'components/elements/Box'
-import { Button } from 'components/elements/Button/Button'
 import Caps from 'components/elements/Caps'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
-import Input from 'components/elements/Input/Input'
 import { useFocusOnMount } from 'components/hook/use-focus-on-mount'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
-import Select from 'components/elements/Select/Select'
-import Spinner from 'components/elements/Spinner'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
-import PdfViewer from 'components/elements/PdfViewer/PdfViewer'
 
 import Block from 'components/patterns/Block/Block'
 import Caption from 'components/patterns/Caption/Caption'
@@ -60,13 +33,52 @@ import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 import Tooltip from 'components/patterns/Tooltip/Tooltip'
-import ArrowLink from 'components/patterns/ArrowLink'
 
 import { useClipboard } from 'components/hook/use-clipboard'
 import { useForcedError } from 'components/hook/use-forced-error'
+import { BatchTotals } from 'components/pages/screenshot/tool/bulk-tool/BatchSummary'
+import { BulkToolSection } from 'components/pages/screenshot/tool/bulk-tool/BulkToolSection'
+import { DonePreview } from 'components/pages/screenshot/tool/bulk-tool/DonePreview'
+import {
+  FailedRequest,
+  FailedRequests
+} from 'components/pages/screenshot/tool/bulk-tool/FailedRequests'
+import {
+  BatchUpgradePrompt,
+  FailureHeading,
+  PartialDownload
+} from 'components/pages/screenshot/tool/bulk-tool/FailureSummary'
+import { GenerateBar } from 'components/pages/screenshot/tool/bulk-tool/GenerateBar'
+import { HistoryEntry } from 'components/pages/screenshot/tool/bulk-tool/HistoryEntry'
+import { HistoryPanel } from 'components/pages/screenshot/tool/bulk-tool/HistoryPanel'
+import { HistoryToolbar } from 'components/pages/screenshot/tool/bulk-tool/HistoryToolbar'
+import { IdlePreview } from 'components/pages/screenshot/tool/bulk-tool/IdlePreview'
+import { ProcessingPreview } from 'components/pages/screenshot/tool/bulk-tool/ProcessingPreview'
+import {
+  RESULT_ANIM_MS,
+  ResultsList,
+  VISIBLE_RESULTS
+} from 'components/pages/screenshot/tool/bulk-tool/ResultsList'
+import { SuccessSummary } from 'components/pages/screenshot/tool/bulk-tool/SuccessSummary'
+import { UrlListField } from 'components/pages/screenshot/tool/bulk-tool/UrlListField'
+import {
+  createSkippedResult,
+  getResponseDetails
+} from 'components/pages/screenshot/tool/bulk-tool/batch-results'
+import { formatFileSize } from 'components/pages/screenshot/tool/bulk-tool/format'
+import {
+  addHistoryEntry,
+  dropExpiredEntries
+} from 'components/pages/screenshot/tool/bulk-tool/history-entries'
+import {
+  MAX_URLS,
+  validateUrls
+} from 'components/pages/screenshot/tool/bulk-tool/url-list'
+import { useHistorySelection } from 'components/pages/screenshot/tool/bulk-tool/use-history-selection'
 import { useLocalStorage } from 'components/hook/use-local-storage'
-import { UpgradePrompt } from 'components/patterns/ApiError/UpgradePrompt'
-import { ToolError } from 'components/patterns/ApiError/ToolError'
+import { useConfirmationTimeout } from 'components/pages/screenshot/tool/bulk-tool/use-confirmation-timeout'
+import { useScrollToNewest } from 'components/pages/screenshot/tool/bulk-tool/use-scroll-to-newest'
+import { useUrlList } from 'components/pages/screenshot/tool/bulk-tool/use-url-list'
 import {
   isRateLimited,
   normalizeApiError,
@@ -74,135 +86,32 @@ import {
 } from 'helpers/api-error'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { trackEvent } from 'helpers/gtag'
-import {
-  extractNerdStats,
-  buildSdkQuery
-} from 'components/patterns/NerdStats/NerdStats'
+import { buildSdkQuery } from 'components/patterns/NerdStats/NerdStats'
 
 import {
-  PanelSection,
-  SectionLabel,
-  OptionLabel,
-  GenerateButton,
-  CheckboxLabel,
+  ApiDocsCard,
   PreviewCanvas,
-  FadeIn,
-  SectionIcon,
   UseCaseCard,
-  ToolLayout,
-  OptionsPanelOuter,
-  PreviewOuter,
   PanelRibbonLayout,
-  StickyGenerateWrapper,
-  SegmentedControl,
-  PreviewEmptyState,
-  ActionButton,
   createThumbnail,
-  downloadFile,
-  LAYOUT_PIVOT,
-  MOBILE_BP
+  downloadFile
 } from 'components/pages/screenshot'
+import { SettingsSection } from 'components/pages/screenshot/tool/settings'
+import { AdvancedOptions } from 'components/pages/pdf/tool/bulk/advanced-options'
+import { createHistoryEntry } from 'components/pages/pdf/tool/bulk/history-entry'
+import { OptionsGroup } from 'components/pages/pdf/tool/bulk/options-group'
+import { PdfPreview } from 'components/pages/pdf/tool/bulk/pdf-preview'
+import { getRequestOptions } from 'components/pages/pdf/tool/bulk/request-options'
+import { usePdfBatch } from 'components/pages/pdf/tool/bulk/use-pdf-batch'
+import { ExtensionPricing } from 'components/pages/pdf/tool/extension-pricing'
+import { PdfHowItWorks } from 'components/pages/pdf/tool/how-it-works'
+import { PageSetup } from 'components/pages/pdf/tool/page-setup'
+import { PDF_SETTINGS } from 'components/pages/pdf/tool/settings'
+import { SettingsCompareSlider } from 'components/pages/pdf/tool/settings-compare-slider'
+import { UseCases } from 'components/pages/screenshot/tool/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
-const CompareSliderBlock = styled('span')`
-  display: block;
-  ${theme({
-    mt: 3,
-    mb: 3,
-    mx: 'auto',
-    width: ['100%', '100%', '80%', '80%'],
-    borderRadius: 3,
-    overflow: 'hidden',
-    border: 1,
-    borderColor: 'black10',
-    lineHeight: 0
-  })}
-`
-
-const CompareSliderFooter = styled('span')`
-  display: flex;
-  ${theme({
-    justifyContent: 'space-between',
-    px: 3,
-    py: 2,
-    bg: 'white',
-    borderTop: 1,
-    borderTopColor: 'black10',
-    fontSize: 1,
-    color: 'black80',
-    lineHeight: 2
-  })}
-`
-
-const SettingsCompareSlider = () => {
-  const [activeLabel, setActiveLabel] = useState(null)
-
-  const handlePositionChange = useCallback(position => {
-    if (position < 49) setActiveLabel('print')
-    else if (position > 51) setActiveLabel('screen')
-    else setActiveLabel(null)
-  }, [])
-
-  return (
-    <CompareSliderBlock>
-      <ReactCompareSlider
-        onPositionChange={handlePositionChange}
-        itemOne={
-          <ReactCompareSliderImage
-            src='/images/pdf-example-screen.jpg'
-            alt='PDF generated with Screen View — web layout preserved'
-          />
-        }
-        itemTwo={
-          <ReactCompareSliderImage
-            src='/images/pdf-example-print.jpg'
-            alt='PDF generated with Print Version — print-optimized layout'
-          />
-        }
-      />
-      <CompareSliderFooter>
-        <span
-          style={{ color: activeLabel === 'print' ? colors.link : undefined }}
-        >
-          ← <b>Print Version</b>
-        </span>
-        <span
-          style={{ color: activeLabel === 'screen' ? colors.link : undefined }}
-        >
-          <b>Screen View</b> →
-        </span>
-      </CompareSliderFooter>
-    </CompareSliderBlock>
-  )
-}
-
 const PDF_HISTORY_KEY = 'pdf-history/bulk'
-const MAX_HISTORY_ITEMS = 50
-const MAX_URLS = 25
-const HISTORY_MAX_AGE_MS = 24 * 60 * 60 * 1000
-
-const FORMAT_OPTIONS = [
-  { value: 'A4', label: 'A4 (210 × 297 mm)' },
-  { value: 'Letter', label: 'Letter (8.5 × 11 in)' },
-  { value: 'Legal', label: 'Legal (8.5 × 14 in)' },
-  { value: 'Tabloid', label: 'Tabloid (11 × 17 in)' },
-  { value: 'A0', label: 'A0 (841 × 1189 mm)' },
-  { value: 'A1', label: 'A1 (594 × 841 mm)' },
-  { value: 'A2', label: 'A2 (420 × 594 mm)' },
-  { value: 'A3', label: 'A3 (297 × 420 mm)' },
-  { value: 'A5', label: 'A5 (148 × 210 mm)' },
-  { value: 'A6', label: 'A6 (105 × 148 mm)' }
-]
-
-const ORIENTATION_OPTIONS = [
-  { value: 'portrait', label: 'Portrait' },
-  { value: 'landscape', label: 'Landscape' }
-]
-
-const MEDIA_TYPE_OPTIONS = [
-  { value: 'screen', label: 'Screen View' },
-  { value: 'print', label: 'Print Version' }
-]
 
 const FEATURES_LIST = [
   {
@@ -375,21 +284,6 @@ const buildPdfFilename = sourceUrl => {
   }
 }
 
-const formatHistoryUrl = url => {
-  try {
-    const u = new URL(url)
-    return u.hostname + (u.pathname !== '/' ? u.pathname : '')
-  } catch {
-    return url
-  }
-}
-
-const formatFileSize = bytes => {
-  if (!bytes) return null
-  const kb = bytes / 1000
-  return kb >= 1000 ? `${(kb / 1000).toFixed(2)} MB` : `${kb.toFixed(0)} KB`
-}
-
 const formatDuration = (ms, { forceSeconds = false } = {}) => {
   if (ms == null) return null
   const totalSeconds = ms / 1000
@@ -401,43 +295,6 @@ const formatDuration = (ms, { forceSeconds = false } = {}) => {
   if (totalSeconds < 1) return `${Math.round(ms)} milliseconds`
   return `${totalSeconds.toFixed(3)} seconds`
 }
-
-/* ─── Preview Animations (bulk-specific) ────────────────── */
-
-const resultEnter = keyframes`
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-`
-
-const resultExit = keyframes`
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-8px); }
-`
-
-const VISIBLE_RESULTS = 8
-const RESULT_ANIM_MS = 280
-
-const ResultItemBase = styled(Flex)`
-  ${theme({ gap: 2, py: '4px', alignItems: 'center' })}
-  overflow: hidden;
-`
-
-const ResultItemEnter = styled(ResultItemBase)`
-  animation: ${resultEnter} ${RESULT_ANIM_MS}ms cubic-bezier(0.4, 0, 0.2, 1)
-    both;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-`
-
-const ResultItemExit = styled(ResultItemBase)`
-  animation: ${resultExit} ${RESULT_ANIM_MS}ms cubic-bezier(0.4, 0, 0.2, 1) both;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-`
 
 const AnimatedResultsList = ({ results }) => {
   const [displayItems, setDisplayItems] = useState([])
@@ -485,455 +342,15 @@ const AnimatedResultsList = ({ results }) => {
     return () => clearTimeout(timer)
   }, [results.length])
 
-  if (displayItems.length === 0) return null
-
   return (
-    <Box
-      css={theme({
-        width: '100%',
-        maxWidth: '400px',
-        textAlign: 'left'
-      })}
-    >
-      {displayItems.map(item => {
-        const Wrapper = item.exiting
-          ? ResultItemExit
-          : item.entering
-            ? ResultItemEnter
-            : ResultItemBase
-
-        return (
-          <Wrapper key={item.id}>
-            {item.data.success
-              ? (
-                <CircleCheckBig
-                  size={14}
-                  color={colors.green6}
-                  style={{ flexShrink: 0 }}
-                />
-                )
-              : (
-                <TriangleExclamationPoint
-                  size={14}
-                  color={colors.red7}
-                  style={{ flexShrink: 0 }}
-                />
-                )}
-            <Text
-              css={theme({
-                fontSize: 0,
-                color: item.data.success ? 'black60' : 'fullscreen',
-                fontFamily: 'sans',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
-                flex: 1
-              })}
-            >
-              {formatHistoryUrl(item.data.url)}
-            </Text>
-            {item.data.sizePretty && (
-              <Text
-                css={theme({
-                  fontSize: '11px',
-                  color: 'black50',
-                  fontFamily: 'mono',
-                  flexShrink: 0,
-                  pl: 2
-                })}
-              >
-                {item.data.sizePretty}
-              </Text>
-            )}
-            {item.data.duration != null && (
-              <Text
-                css={theme({
-                  fontSize: '11px',
-                  color: 'black50',
-                  fontFamily: 'mono',
-                  flexShrink: 0,
-                  pl: 1
-                })}
-              >
-                · {formatDuration(item.data.duration)}
-              </Text>
-            )}
-          </Wrapper>
-        )
-      })}
-    </Box>
+    <ResultsList
+      displayItems={displayItems}
+      successColor={colors.green6}
+      failureColor={colors.red7}
+      formatDuration={formatDuration}
+    />
   )
 }
-
-/* ─── History Styled Components (bulk-specific) ─────────── */
-
-const HISTORY_ROW_H = 61
-const HISTORY_VISIBLE_ROWS = 4
-const HISTORY_MAX_H = HISTORY_ROW_H * HISTORY_VISIBLE_ROWS + 8
-
-const HistoryListContainer = styled(Box)`
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  max-height: ${HISTORY_MAX_H}px;
-  display: grid;
-  grid-template-columns: 1fr;
-  ${theme({ pt: 1, pb: 1 })}
-  scrollbar-width: thin;
-  scrollbar-color: ${colors.black10} transparent;
-
-  @media (min-width: ${MOBILE_BP}px) {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  @media (min-width: ${LAYOUT_PIVOT}px) {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-
-  &::-webkit-scrollbar {
-    width: 4px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: ${colors.black10};
-    border-radius: 2px;
-  }
-`
-
-const HistoryRow = styled(Flex).withConfig({
-  shouldForwardProp: prop => !['$active'].includes(prop)
-})`
-  position: relative;
-  align-items: center;
-  min-width: 0;
-  overflow: hidden;
-  ${theme({ gap: '12px', px: '12px', py: '8px', borderRadius: 2 })}
-  cursor: pointer;
-  background: ${({ $active }) =>
-    $active ? 'rgba(59, 130, 246, 0.06)' : 'transparent'};
-  border-left: 3px solid
-    ${({ $active }) => ($active ? colors.link : 'transparent')};
-  transition: background ${transition.medium}, border-color ${transition.medium};
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  border-bottom: 1px solid ${colors.black05};
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-
-  &:hover {
-    background: ${({ $active }) =>
-      $active ? 'rgba(59, 130, 246, 0.08)' : 'rgba(0, 0, 0, 0.03)'};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${colors.link};
-    outline-offset: -2px;
-  }
-
-  &:last-child {
-    border-bottom: none;
-  }
-
-  @media (min-width: ${MOBILE_BP}px) {
-    border-bottom: none;
-    border-right: 1px solid ${colors.black05};
-
-    &:nth-child(2n) {
-      border-right: none;
-    }
-
-    &:nth-child(n + 3) {
-      border-top: 1px solid ${colors.black05};
-    }
-  }
-
-  @media (min-width: ${LAYOUT_PIVOT}px) {
-    border-right: 1px solid ${colors.black05};
-
-    &:nth-child(2n) {
-      border-right: 1px solid ${colors.black05};
-    }
-
-    &:nth-child(3n) {
-      border-right: none;
-    }
-
-    &:nth-child(n + 3) {
-      border-top: none;
-    }
-
-    &:nth-child(n + 4) {
-      border-top: 1px solid ${colors.black05};
-    }
-  }
-`
-
-const HistoryRowThumb = styled(Box)`
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 6px;
-  overflow: hidden;
-  border: 1px solid ${colors.black10};
-  background: ${colors.black0125};
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-`
-
-const RowDeleteButton = styled(Box).attrs({
-  as: 'button',
-  type: 'button'
-})`
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  min-height: 24px;
-  border-radius: 50%;
-  background: transparent;
-  color: ${colors.black30};
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity ${transition.short}, color ${transition.short},
-    background ${transition.short};
-  padding: 0;
-  margin-left: auto;
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-
-  ${HistoryRow}:hover &,
-  ${HistoryRow}:focus-within & {
-    opacity: 1;
-  }
-
-  &:hover {
-    color: white;
-    background: rgba(220, 38, 38, 0.85);
-  }
-
-  &:focus-visible {
-    opacity: 1;
-    outline: 2px solid ${colors.link};
-    outline-offset: 1px;
-  }
-
-  @media (max-width: ${MOBILE_BP - 1}px) {
-    opacity: 1;
-  }
-`
-
-const HistoryRowCheckbox = styled.input.attrs({ type: 'checkbox' })`
-  width: 16px;
-  height: 16px;
-  min-width: 16px;
-  cursor: pointer;
-  accent-color: ${colors.link};
-  margin: 0;
-  flex-shrink: 0;
-
-  @media (max-width: ${MOBILE_BP - 1}px) {
-    width: 20px;
-    height: 20px;
-    min-width: 20px;
-  }
-`
-
-const DownloadZipButton = styled(Flex).attrs({
-  as: 'button',
-  type: 'button'
-})`
-  ${theme({
-    alignItems: 'center',
-    gap: '6px',
-    py: '6px',
-    px: '12px',
-    borderRadius: 2,
-    fontSize: 0,
-    fontWeight: 'bold',
-    fontFamily: 'sans',
-    cursor: 'pointer',
-    border: 0
-  })}
-  white-space: nowrap;
-  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
-  color: white;
-  transition: opacity ${transition.medium}, transform ${transition.short};
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-
-  &:hover:not(:disabled) {
-    opacity: 0.9;
-    transform: translateY(-1px);
-  }
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: wait;
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${colors.link};
-    outline-offset: 2px;
-  }
-`
-
-const DeleteSelectedButton = styled(Flex).attrs({
-  as: 'button',
-  type: 'button'
-})`
-  ${theme({
-    alignItems: 'center',
-    gap: '6px',
-    py: '6px',
-    px: '12px',
-    borderRadius: 2,
-    fontSize: 0,
-    fontWeight: 'bold',
-    fontFamily: 'sans',
-    cursor: 'pointer',
-    border: 1,
-    borderColor: 'black10'
-  })}
-  white-space: nowrap;
-  background: white;
-  color: ${colors.black60};
-  transition: color ${transition.short}, border-color ${transition.short},
-    background ${transition.short};
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-
-  &:hover:not(:disabled) {
-    color: #dc2626;
-    border-color: #dc2626;
-    background: #fef2f2;
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${colors.link};
-    outline-offset: 2px;
-  }
-`
-
-const BulkTextarea = styled.textarea`
-  width: 100%;
-  min-height: 120px;
-  max-height: 300px;
-  resize: vertical;
-  font-size: 16px;
-  line-height: 1.6;
-  ${theme({
-    fontFamily: 'sans',
-    p: '12px',
-    borderRadius: 2,
-    border: 1,
-    borderColor: 'black10',
-    color: 'black80'
-  })}
-  background: white;
-  outline: none;
-  transition: border-color ${transition.medium};
-
-  &::placeholder {
-    color: ${colors.black20};
-  }
-
-  &:focus {
-    border-color: ${colors.link};
-  }
-
-  &[aria-invalid='true'] {
-    border-color: #ef4444;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-
-  @media (max-width: ${MOBILE_BP - 1}px) {
-    font-size: 16px;
-  }
-`
-
-const ProgressBarTrack = styled(Box)`
-  width: 100%;
-  max-width: 400px;
-  height: 6px;
-  background: #e2e8f0;
-  border-radius: 3px;
-  overflow: hidden;
-`
-
-const ProgressBarFill = styled(Box)`
-  height: 100%;
-  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
-  border-radius: 3px;
-  transition: width 300ms ease-out;
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-`
-
-const AdvancedToggle = styled(Flex).attrs({ as: 'button', type: 'button' })`
-  ${theme({
-    alignItems: 'center',
-    gap: '6px',
-    py: 2,
-    px: 0,
-    fontSize: 0,
-    fontWeight: 'bold',
-    fontFamily: 'sans',
-    color: 'black60',
-    cursor: 'pointer'
-  })}
-  background: none;
-  border: none;
-  width: 100%;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-
-  &:hover {
-    color: ${colors.black80};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${colors.link};
-    outline-offset: 2px;
-  }
-
-  svg {
-    transition: transform 200ms ease;
-  }
-`
 
 const OptionsPanel = ({
   options,
@@ -943,82 +360,22 @@ const OptionsPanel = ({
   bulkProgress
 }) => {
   const focusOnMount = useFocusOnMount()
-  const [urlError, setUrlError] = useState('')
+  const { detectedUrls, urlError, setUrlError, handleUrlsChange, handlePaste } =
+    useUrlList(options.urlsText, setOptions)
   const [showFormatOptions, setShowFormatOptions] = useState(false)
   const [showAdvanced, setShowAdvanced] = useState(false)
 
-  const handleUrlsChange = useCallback(
-    e => {
-      const val = e.target.value
-      setOptions(prev => ({ ...prev, urlsText: val }))
-      if (urlError) setUrlError('')
-    },
-    [setOptions, urlError]
-  )
-
-  const handlePaste = useCallback(
-    e => {
-      e.preventDefault()
-      const pasted = e.clipboardData.getData('text/plain')
-      const el = e.target
-      const { selectionStart, selectionEnd, value } = el
-      const next =
-        value.substring(0, selectionStart) +
-        pasted +
-        value.substring(selectionEnd)
-      setOptions(prev => ({ ...prev, urlsText: next }))
-      if (urlError) setUrlError('')
-      const cursor = selectionStart + pasted.length
-      window.requestAnimationFrame(() => {
-        el.selectionStart = el.selectionEnd = cursor
-      })
-    },
-    [setOptions, urlError]
-  )
-
-  const parseUrls = useCallback(text => {
-    if (!text || !text.trim()) return []
-    return [
-      ...new Set(
-        text
-          .split(/[\n,]+/)
-          .map(s => s.trim())
-          .filter(Boolean)
-      )
-    ]
-  }, [])
-
-  const detectedUrls = parseUrls(options.urlsText)
-
   const handleSubmit = useCallback(() => {
-    if (detectedUrls.length === 0) {
-      setUrlError('Please enter at least one URL')
-      return
-    }
-
-    if (detectedUrls.length > MAX_URLS) {
-      setUrlError(
-        `Maximum ${MAX_URLS} URLs allowed. You entered ${detectedUrls.length}.`
-      )
-      return
-    }
-
-    const normalized = detectedUrls.map(u => prependHttp(u.trim()))
-    const invalid = normalized.filter(u => !isUrl(u))
-
-    if (invalid.length > 0) {
-      setUrlError(
-        invalid.length === 1
-          ? `"${invalid[0]}" is not a valid URL`
-          : `${invalid.length} invalid URLs found. Please check your list.`
-      )
+    const { normalized, error } = validateUrls(detectedUrls)
+    if (error) {
+      setUrlError(error)
       return
     }
 
     setUrlError('')
     trackEvent('pdf bulk generate', { count: normalized.length })
     onSubmit(normalized)
-  }, [detectedUrls, onSubmit])
+  }, [detectedUrls, onSubmit, setUrlError])
 
   return (
     <Box
@@ -1029,473 +386,79 @@ const OptionsPanel = ({
         borderRadius: 3
       })}
     >
-      {/* ── Primary Input ───────────────────── */}
-      <PanelSection>
-        <Flex
-          css={theme({
-            justifyContent: 'space-between',
-            alignItems: 'baseline'
-          })}
-        >
-          <OptionLabel as='span'>Website URLs</OptionLabel>
-          {detectedUrls.length > 0 && (
-            <Text
-              css={theme({
-                fontSize: '11px',
-                color:
-                  detectedUrls.length > MAX_URLS ? 'fullscreen' : 'black30',
-                fontFamily: 'sans',
-                fontVariantNumeric: 'tabular-nums'
-              })}
-            >
-              {detectedUrls.length}/{MAX_URLS}
-            </Text>
-          )}
-        </Flex>
-        <BulkTextarea
-          id='pdf-urls'
-          ref={focusOnMount}
-          placeholder={
-            'https://unavatar.io\nhttps://metascraper.js.org\nhttps://browserless.js.org\n…'
-          }
-          value={options.urlsText}
-          onChange={handleUrlsChange}
-          onPaste={handlePaste}
-          onKeyDown={e => {
-            if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
-              if (isLoading) {
-                e.preventDefault()
-                return
-              }
-              e.preventDefault()
-              handleSubmit()
-            }
-          }}
-          rows={5}
-          spellCheck={false}
-          aria-describedby={urlError ? 'pdf-url-error' : undefined}
-          aria-invalid={!!urlError}
-        />
-        <Text
-          css={theme({
-            fontSize: '11px',
-            color: 'black30',
-            fontFamily: 'sans',
-            pt: '4px'
-          })}
-        >
-          One URL per line or comma-separated ·&nbsp;⌘+Enter to generate
-        </Text>
-        {urlError && (
-          <Text
-            id='pdf-url-error'
-            role='alert'
-            css={theme({ color: 'fullscreen', fontSize: 0, pt: 1 })}
-          >
-            {urlError}
-          </Text>
-        )}
-      </PanelSection>
+      <UrlListField
+        id='pdf-urls'
+        errorId='pdf-url-error'
+        focusOnMount={focusOnMount}
+        urlsText={options.urlsText}
+        detectedUrls={detectedUrls}
+        urlError={urlError}
+        isLoading={isLoading}
+        handleUrlsChange={handleUrlsChange}
+        handlePaste={handlePaste}
+        handleSubmit={handleSubmit}
+      />
 
       {/* ── Settings Groups (Ribbon on tablet) ── */}
       <PanelRibbonLayout>
         {/* ── Format Options (collapsible) ──── */}
-        <PanelSection>
-          <AdvancedToggle
-            onClick={() => setShowFormatOptions(prev => !prev)}
-            aria-expanded={showFormatOptions}
-            aria-controls='pdf-format-options'
-          >
-            <ChevronDown
-              size={16}
-              style={{
-                transform: showFormatOptions ? 'rotate(180deg)' : 'rotate(0deg)'
-              }}
-            />
-            Format Options
-          </AdvancedToggle>
-
-          {showFormatOptions && (
-            <Box id='pdf-format-options' css={theme({ pt: 1 })}>
-              <Box css={theme({ pb: '12px' })}>
-                <OptionLabel as='span'>Paper Format</OptionLabel>
-                <Select
-                  id='pdf-format'
-                  aria-label='Paper format'
-                  value={options.format}
-                  onChange={e =>
-                    setOptions(prev => ({ ...prev, format: e.target.value }))}
-                  css={theme({ width: '100%', fontSize: 1, bg: 'white' })}
-                >
-                  {FORMAT_OPTIONS.map(({ value, label }) => (
-                    <option key={value} value={value}>
-                      {label}
-                    </option>
-                  ))}
-                </Select>
-              </Box>
-
-              <Box>
-                <OptionLabel as='span'>Orientation</OptionLabel>
-                <SegmentedControl
-                  name='Orientation'
-                  options={ORIENTATION_OPTIONS}
-                  value={options.landscape ? 'landscape' : 'portrait'}
-                  onChange={val =>
-                    setOptions(prev => ({
-                      ...prev,
-                      landscape: val === 'landscape'
-                    }))}
-                />
-              </Box>
-
-              <Box css={theme({ mt: 3 })}>
-                <Box css={{ display: 'flex', alignItems: 'center' }}>
-                  <OptionLabel as='span' css={{ marginBottom: 0 }}>
-                    PDF Appearance
-                  </OptionLabel>
-                  <Tooltip
-                    content={
-                      <Tooltip.Content>
-                        <b>Screen View</b> is a perfect visual match of your
-                        current digital display. <b>Print Version</b> is
-                        optimized for paper, hiding non-essential web elements.
-                      </Tooltip.Content>
-                    }
-                  >
-                    <CircleQuestionMark
-                      size={16}
-                      color={colors.black60}
-                      style={{ marginLeft: '6px' }}
-                    />
-                  </Tooltip>
-                </Box>
-                <SegmentedControl
-                  name='PDF Appearance'
-                  options={MEDIA_TYPE_OPTIONS}
-                  value={options.mediaType}
-                  onChange={val =>
-                    setOptions(prev => ({ ...prev, mediaType: val }))}
-                />
-              </Box>
-
-              <Box css={theme({ mt: 3 })}>
-                <Box css={{ display: 'flex', alignItems: 'center' }}>
-                  <OptionLabel as='span' css={{ marginBottom: 0 }}>
-                    Zoom scale
-                  </OptionLabel>
-                  <Tooltip
-                    content={
-                      <Tooltip.Content>
-                        If the text in the PDF appears too small or too large,
-                        adjust this value to scale the page content up or down.
-                      </Tooltip.Content>
-                    }
-                  >
-                    <CircleQuestionMark
-                      size={16}
-                      color={colors.black60}
-                      style={{ marginLeft: '6px' }}
-                    />
-                  </Tooltip>
-                </Box>
-                <Flex css={theme({ alignItems: 'center', gap: 2, pt: 2 })}>
-                  <input
-                    id='pdf-scale-range'
-                    type='range'
-                    min='0.1'
-                    max='2'
-                    step='0.1'
-                    value={options.scale || '0.6'}
-                    onChange={e =>
-                      setOptions(prev => ({ ...prev, scale: e.target.value }))}
-                    aria-label='PDF zoom scale'
-                    style={{ flex: 1, accentColor: colors.link }}
-                  />
-                  <Input
-                    label='Scale'
-                    id='pdf-scale'
-                    type='number'
-                    inputMode='decimal'
-                    step='0.1'
-                    min='0.1'
-                    max='2'
-                    value={options.scale}
-                    onChange={e =>
-                      setOptions(prev => ({ ...prev, scale: e.target.value }))}
-                    labelCss={{ width: '96px', flexShrink: 0 }}
-                    css={theme({ width: '100%', fontSize: 1 })}
-                  />
-                </Flex>
-              </Box>
-            </Box>
-          )}
-        </PanelSection>
+        <OptionsGroup
+          title='Format Options'
+          contentId='pdf-format-options'
+          isExpanded={showFormatOptions}
+          onToggle={() => setShowFormatOptions(prev => !prev)}
+        >
+          <Box id='pdf-format-options' css={theme({ pt: 1 })}>
+            <PageSetup options={options} setOptions={setOptions} />
+          </Box>
+        </OptionsGroup>
 
         {/* ── Preferences ────────────────────── */}
-        <Box css={theme({ pb: 3 })}>
-          <SectionLabel>Preferences</SectionLabel>
-
-          <CheckboxLabel>
-            <input
-              type='checkbox'
-              checked={options.adblock}
-              onChange={e =>
-                setOptions(prev => ({ ...prev, adblock: e.target.checked }))}
-            />
-            <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-              Block ads and banners
-            </Text>
-            <Tooltip
-              content={
-                <Tooltip.Content>
-                  Removes all the ads and cookie banners before generating the
-                  PDF
-                </Tooltip.Content>
-              }
-            >
-              <CircleQuestionMark
-                size={16}
-                color={colors.black60}
-                style={{ marginLeft: '6px', marginTop: '5px' }}
-              />
-            </Tooltip>
-          </CheckboxLabel>
-
-          <CheckboxLabel>
-            <input
-              type='checkbox'
-              checked={options.cache}
-              onChange={e =>
-                setOptions(prev => ({ ...prev, cache: e.target.checked }))}
-            />
-            <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-              Use cache
-            </Text>
-            <Tooltip
-              content={
-                <Tooltip.Content>
-                  Uses the cached PDF if available, otherwise generates a new
-                  one
-                </Tooltip.Content>
-              }
-            >
-              <CircleQuestionMark
-                size={16}
-                color={colors.black60}
-                style={{ marginLeft: '6px', marginTop: '5px' }}
-              />
-            </Tooltip>
-          </CheckboxLabel>
-
-          <CheckboxLabel>
-            <input
-              type='checkbox'
-              checked={options.waitForLoad}
-              onChange={e =>
-                setOptions(prev => ({
-                  ...prev,
-                  waitForLoad: e.target.checked
-                }))}
-            />
-            <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-              Wait for full load
-            </Text>
-            <Tooltip
-              content={
-                <Tooltip.Content>
-                  Adds extra time for lazy images, animations, and dynamic
-                  content to finish loading. Produces more complete PDFs but
-                  takes longer.
-                </Tooltip.Content>
-              }
-            >
-              <CircleQuestionMark
-                size={16}
-                color={colors.black60}
-                style={{ marginLeft: '6px', marginTop: '5px' }}
-              />
-            </Tooltip>
-          </CheckboxLabel>
-        </Box>
+        <SettingsSection
+          title='Preferences'
+          settings={PDF_SETTINGS}
+          options={options}
+          setOptions={setOptions}
+        />
 
         {/* ── Advanced (collapsible) ─────────── */}
-        <PanelSection>
-          <AdvancedToggle
-            onClick={() => setShowAdvanced(prev => !prev)}
-            aria-expanded={showAdvanced}
-            aria-controls='pdf-batch-advanced-options'
-          >
-            <ChevronDown
-              size={16}
-              style={{
-                transform: showAdvanced ? 'rotate(180deg)' : 'rotate(0deg)'
-              }}
-            />
-            Advanced
-          </AdvancedToggle>
-
-          {showAdvanced && (
-            <Box
-              id='pdf-batch-advanced-options'
-              css={theme({
-                pt: 1,
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
-                rowGap: 3,
-                columnGap: '12px'
-              })}
-            >
-              <Box css={{ gridColumn: '1 / -1' }}>
-                <Box css={{ display: 'flex', alignItems: 'center' }}>
-                  <OptionLabel as='span' css={{ marginBottom: 0 }}>
-                    Page Range
-                  </OptionLabel>
-                  <Tooltip
-                    content={
-                      <Tooltip.Content>
-                        Export only a subset of pages. Leave empty to include
-                        all pages.
-                      </Tooltip.Content>
-                    }
-                  >
-                    <CircleQuestionMark
-                      size={14}
-                      color={colors.black40}
-                      style={{ marginLeft: space[1] }}
-                    />
-                  </Tooltip>
-                </Box>
-                <Box
-                  css={{
-                    display: 'grid',
-                    gridTemplateColumns: '1fr 1fr',
-                    gap: '12px',
-                    alignItems: 'center',
-                    paddingTop: space[2]
-                  }}
-                >
-                  <Input
-                    label='Start page'
-                    id='pdf-page-from'
-                    type='number'
-                    inputMode='numeric'
-                    min='1'
-                    step='1'
-                    placeholder='e.g., 1'
-                    value={options.pageFrom}
-                    onChange={e =>
-                      setOptions(prev => ({
-                        ...prev,
-                        pageFrom: e.target.value
-                      }))}
-                    css={theme({ width: '100%', fontSize: 1 })}
-                  />
-                  <Input
-                    label='End page'
-                    id='pdf-page-to'
-                    type='number'
-                    inputMode='numeric'
-                    min='1'
-                    step='1'
-                    placeholder='e.g., 3'
-                    value={options.pageTo}
-                    onChange={e =>
-                      setOptions(prev => ({
-                        ...prev,
-                        pageTo: e.target.value
-                      }))}
-                    css={theme({ width: '100%', fontSize: 1 })}
-                  />
-                </Box>
-              </Box>
-
-              <Box>
-                <Input
-                  label='Margin'
-                  hint='px, in, cm or mm'
-                  id='pdf-margin'
-                  type='text'
-                  placeholder='e.g., 10px'
-                  value={options.margin}
-                  onChange={e =>
-                    setOptions(prev => ({ ...prev, margin: e.target.value }))}
-                  spellCheck={false}
-                  autoComplete='off'
-                  css={theme({ width: '100%', fontSize: 1 })}
-                />
-              </Box>
-
-              <Box>
-                <Input
-                  label='Paper width'
-                  hint='px, in, cm or mm'
-                  id='pdf-width'
-                  type='text'
-                  placeholder='e.g., 640px'
-                  value={options.width}
-                  onChange={e =>
-                    setOptions(prev => ({ ...prev, width: e.target.value }))}
-                  spellCheck={false}
-                  autoComplete='off'
-                  css={theme({ width: '100%', fontSize: 1 })}
-                />
-              </Box>
-
-              <Box>
-                <Input
-                  label='Paper height'
-                  hint='px, in, cm or mm'
-                  id='pdf-height'
-                  type='text'
-                  placeholder='e.g., 480px'
-                  value={options.height}
-                  onChange={e =>
-                    setOptions(prev => ({ ...prev, height: e.target.value }))}
-                  spellCheck={false}
-                  autoComplete='off'
-                  css={theme({ width: '100%', fontSize: 1 })}
-                />
-              </Box>
-            </Box>
-          )}
-        </PanelSection>
+        <OptionsGroup
+          title='Advanced'
+          contentId='pdf-batch-advanced-options'
+          isExpanded={showAdvanced}
+          onToggle={() => setShowAdvanced(prev => !prev)}
+        >
+          <AdvancedOptions options={options} setOptions={setOptions} />
+        </OptionsGroup>
       </PanelRibbonLayout>
 
-      {/* ── Generate ────────────────────────── */}
-      <StickyGenerateWrapper css={{ textAlign: 'center', marginTop: '10px' }}>
-        <GenerateButton
-          type='button'
-          onClick={handleSubmit}
-          disabled={isLoading}
-        >
-          <Flex
-            css={{
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: space[2]
-            }}
-          >
-            {isLoading
-              ? (
-                <>
-                  <Spinner width='16px' height='14px' />
-                  Generating {bulkProgress.current} of {bulkProgress.total}…
-                </>
-                )
-              : detectedUrls.length > 1
-                ? (
-              `Generate ${Math.min(detectedUrls.length, MAX_URLS)} PDFs`
-                  )
-                : (
-                    'Generate PDF'
-                  )}
-          </Flex>
-        </GenerateButton>
-      </StickyGenerateWrapper>
+      <GenerateBar
+        handleSubmit={handleSubmit}
+        isLoading={isLoading}
+        loadingLabel={
+          <>
+            Generating {bulkProgress.current} of {bulkProgress.total}…
+          </>
+        }
+      >
+        {detectedUrls.length > 1
+          ? `Generate ${Math.min(detectedUrls.length, MAX_URLS)} PDFs`
+          : 'Generate PDF'}
+      </GenerateBar>
     </Box>
   )
 }
+
+const CONFIRMING_STYLE = {
+  color: colors.red8,
+  borderColor: colors.red8,
+  background: colors.red0
+}
+
+const PdfHistoryEntry = styled(HistoryEntry)`
+  ${({ disabled }) =>
+    disabled && theme({ opacity: 0.5, cursor: 'not-allowed' })}
+`
 
 const PdfHistory = ({
   entries,
@@ -1512,24 +475,9 @@ const PdfHistory = ({
   isZipping,
   zipError
 }) => {
-  const scrollRef = useRef(null)
-  const prevFirstIdRef = useRef(null)
+  const scrollRef = useScrollToNewest(entries)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
-  const confirmTimerRef = useRef(null)
-
-  useEffect(() => {
-    const firstId = entries?.[0]?.id
-    if (firstId && firstId !== prevFirstIdRef.current && scrollRef.current) {
-      scrollRef.current.scrollTo({ top: 0, behavior: 'smooth' })
-    }
-    prevFirstIdRef.current = firstId
-  }, [entries])
-
-  useEffect(() => {
-    if (!confirmingDelete) return
-    confirmTimerRef.current = setTimeout(() => setConfirmingDelete(false), 3000)
-    return () => clearTimeout(confirmTimerRef.current)
-  }, [confirmingDelete])
+  useConfirmationTimeout({ confirmingDelete, setConfirmingDelete })
 
   useEffect(() => {
     setConfirmingDelete(false)
@@ -1537,263 +485,119 @@ const PdfHistory = ({
 
   if (!entries || entries.length === 0) return null
 
-  const allSelected = selectedIds.length === entries.length
-  const someSelected = selectedIds.length > 0
-
   return (
-    <Box css={theme({ pt: [3, 3, 4, 4] })}>
-      <Flex
-        css={theme({
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          pb: 2
-        })}
-      >
-        <Text
-          css={theme({
-            fontSize: 0,
-            fontWeight: 'bold',
-            color: 'black50',
-            fontFamily: 'sans'
-          })}
+    <HistoryPanel
+      title='Recent PDFs'
+      listLabel='PDF history'
+      entriesCount={entries.length}
+      zipError={zipError}
+      scrollRef={scrollRef}
+      toolbar={
+        <HistoryToolbar
+          itemsName='PDFs'
+          entriesCount={entries.length}
+          selectedCount={selectedIds.length}
+          confirmingDelete={confirmingDelete}
+          setConfirmingDelete={setConfirmingDelete}
+          confirmingStyle={CONFIRMING_STYLE}
+          disabled={disabled}
+          onSelectAll={onSelectAll}
+          onDeselectAll={onDeselectAll}
+          onDownloadZip={onDownloadZip}
+          onDeleteSelected={onDeleteSelected}
+          isZipping={isZipping}
+        />
+      }
+    >
+      {entries.map(entry => (
+        <PdfHistoryEntry
+          key={entry.id}
+          entry={entry}
+          itemName='PDF'
+          previewName='Preview'
+          thumbnail={entry.thumbnail || entry.screenshot?.url}
+          isActive={entry.id === activeId}
+          isSelected={selectedIds.includes(entry.id)}
+          disabled={disabled}
+          onSelect={onSelect}
+          onDelete={onDelete}
+          onToggleSelect={onToggleSelect}
         >
-          Recent PDFs
-        </Text>
-        <Text
-          css={theme({
-            fontSize: '11px',
-            color: 'black30',
-            fontFamily: 'sans',
-            fontVariantNumeric: 'tabular-nums'
-          })}
-        >
-          {entries.length}/{MAX_HISTORY_ITEMS}
-        </Text>
-      </Flex>
-      <Flex
-        css={theme({
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          pb: 2,
-          gap: 2
-        })}
-      >
-        <CheckboxLabel>
-          <input
-            type='checkbox'
-            checked={allSelected}
-            ref={el => {
-              if (el) el.indeterminate = someSelected && !allSelected
-            }}
-            onChange={() => (allSelected ? onDeselectAll() : onSelectAll())}
-          />
-          <Text css={theme({ pl: 2, fontSize: 0, color: 'black60' })}>
-            Select all
-          </Text>
-        </CheckboxLabel>
-        {someSelected && (
-          <Flex css={theme({ alignItems: 'center', gap: 2 })}>
-            <Text
-              css={theme({
-                fontSize: '11px',
-                color: 'black40',
-                fontFamily: 'sans',
-                fontVariantNumeric: 'tabular-nums'
-              })}
-            >
-              {selectedIds.length} selected
-            </Text>
-            <DeleteSelectedButton
-              onClick={() => {
-                if (confirmingDelete) {
-                  setConfirmingDelete(false)
-                  onDeleteSelected()
-                } else {
-                  setConfirmingDelete(true)
-                }
-              }}
-              disabled={disabled}
-              aria-label={
-                confirmingDelete
-                  ? `Confirm deletion of ${selectedIds.length} PDFs`
-                  : `Delete ${selectedIds.length} selected PDFs`
-              }
-              style={
-                confirmingDelete
-                  ? {
-                      color: colors.red8,
-                      borderColor: colors.red8,
-                      background: colors.red0
-                    }
-                  : undefined
-              }
-            >
-              <Trash size={14} />
-              {confirmingDelete ? 'Are you sure?' : 'Delete'}
-            </DeleteSelectedButton>
-            <DownloadZipButton
-              onClick={onDownloadZip}
-              disabled={isZipping || disabled}
-            >
-              {isZipping
-                ? (
-                  <>
-                    <Spinner width='14px' height='14px' />
-                    Creating ZIP…
-                  </>
-                  )
-                : (
-                  <>
-                    <Download size={14} />
-                    Download ZIP
-                  </>
-                  )}
-            </DownloadZipButton>
-          </Flex>
-        )}
-      </Flex>
-      {zipError && (
-        <Text role='alert' css={theme({ color: 'red9', fontSize: 0, pb: 2 })}>
-          {zipError}
-        </Text>
-      )}
-      <Box
-        css={theme({
-          border: 1,
-          borderColor: 'black10',
-          borderRadius: 3,
-          overflow: 'hidden',
-          bg: 'white'
-        })}
-      >
-        <HistoryListContainer
-          ref={scrollRef}
-          role='list'
-          aria-label='PDF history'
-        >
-          {entries.map(entry => {
-            const isSelected = selectedIds.includes(entry.id)
-            return (
-              <HistoryRow
-                key={entry.id}
-                role='listitem'
-                $active={entry.id === activeId}
-                tabIndex={disabled ? -1 : 0}
-                aria-label={`Load PDF of ${entry.settings.url}`}
-                onClick={() => !disabled && onSelect(entry)}
-                onKeyDown={e => {
-                  if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
-                    e.preventDefault()
-                    onSelect(entry)
-                  }
-                }}
-                css={
-                  disabled
-                    ? theme({ opacity: 0.5, cursor: 'not-allowed' })
-                    : undefined
-                }
-              >
-                <HistoryRowCheckbox
-                  checked={isSelected}
-                  onClick={e => e.stopPropagation()}
-                  onChange={() => onToggleSelect(entry.id)}
-                  aria-label={`Select PDF of ${entry.settings.url}`}
-                />
-                <HistoryRowThumb>
-                  <img
-                    src={entry.thumbnail || entry.screenshot?.url}
-                    alt={`Preview of ${entry.settings.url}`}
-                    loading='lazy'
-                    draggable='false'
-                  />
-                </HistoryRowThumb>
-                <Box css={{ flex: 1, minWidth: 0 }}>
-                  <Text
-                    css={theme({
-                      fontSize: '13px',
-                      fontFamily: 'sans',
-                      color: entry.id === activeId ? 'link' : 'black80',
-                      fontWeight: entry.id === activeId ? 'bold' : 'regular',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap'
-                    })}
-                    title={entry.settings.url}
-                  >
-                    {formatHistoryUrl(entry.settings.url)}
-                  </Text>
-                  <Text
-                    css={theme({
-                      fontSize: '11px',
-                      color: 'black30',
-                      fontFamily: 'sans',
-                      pt: '2px'
-                    })}
-                  >
-                    {entry.settings.format}
-                    {entry.settings.landscape ? ' · Landscape' : ''}
-                  </Text>
-                </Box>
-                <RowDeleteButton
-                  aria-label={`Delete PDF of ${entry.settings.url}`}
-                  disabled={disabled || undefined}
-                  onClick={e => {
-                    e.stopPropagation()
-                    if (!disabled) onDelete(entry.id)
-                  }}
-                >
-                  <X size={14} />
-                </RowDeleteButton>
-              </HistoryRow>
-            )
-          })}
-        </HistoryListContainer>
-      </Box>
-    </Box>
+          {entry.settings.format}
+          {entry.settings.landscape ? ' · Landscape' : ''}
+        </PdfHistoryEntry>
+      ))}
+    </HistoryPanel>
   )
 }
 
-const ErrorRow = ({ r, isLast }) => (
-  <Flex
-    css={theme({
-      gap: 2,
-      py: '6px',
-      alignItems: 'flex-start',
-      borderBottom: isLast ? 0 : 1,
-      borderColor: 'black05'
-    })}
-  >
-    <X
-      size={14}
-      color={colors.red7}
-      style={{ flexShrink: 0, marginTop: space[1] }}
-    />
-    <Box css={{ minWidth: 0, flex: 1 }}>
-      <Text
-        css={theme({
-          fontSize: 0,
-          color: 'black80',
-          fontFamily: 'sans',
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          whiteSpace: 'nowrap'
-        })}
-      >
-        {r.url}
-      </Text>
-      <Text
-        css={theme({
-          fontSize: '11px',
-          color: 'black40',
-          fontFamily: 'sans',
-          pt: '2px'
-        })}
-      >
-        {r.error?.message}
-      </Text>
-    </Box>
-  </Flex>
-)
+const SUCCESS_BACKGROUND = `linear-gradient(225deg, ${colors.green6}22 0%, ${colors.green8}22 100%)`
+const FAILURE_BACKGROUND = `linear-gradient(225deg, ${colors.yellow7}22 0%, ${colors.yellow9}22 100%)`
+
+const formatTotalTime = ms => ms != null && `Total time: ${formatDuration(ms)}`
+
+const FailureSummary = ({
+  bulkResults,
+  bulkTotalMs,
+  bulkTotalBytes,
+  successCount,
+  failedResults,
+  hasRateLimit,
+  onDownloadZip,
+  isZipping,
+  zipError
+}) => {
+  const allRateLimited =
+    hasRateLimit &&
+    failedResults.every(r => isRateLimited(r.error?.code)) &&
+    successCount === 0
+
+  return (
+    <>
+      {!allRateLimited && (
+        <FailureHeading
+          iconColor={colors.yellow7}
+          iconBackground={FAILURE_BACKGROUND}
+        >
+          {successCount} of {bulkResults.length} PDFs ready
+        </FailureHeading>
+      )}
+      <PartialDownload
+        successCount={successCount}
+        fileLabel={successCount === 1 ? 'PDF' : 'PDFs'}
+        onDownloadZip={onDownloadZip}
+        isZipping={isZipping}
+        zipError={zipError}
+      />
+      {!allRateLimited && (
+        <FailedRequests>
+          {failedResults.map((r, i) => (
+            <FailedRequest
+              key={`${r.url}-${i}`}
+              r={r}
+              isLast={i === failedResults.length - 1}
+              iconColor={colors.red7}
+              iconMarginTop={space[1]}
+            />
+          ))}
+        </FailedRequests>
+      )}
+      <BatchUpgradePrompt
+        upgradeError={upgradeErrorFor(failedResults)}
+        source='website-to-pdf-bulk'
+      />
+      {!allRateLimited && (
+        <BatchTotals
+          textColor='black50'
+          totals={[
+            formatFileSize(bulkTotalBytes),
+            formatTotalTime(bulkTotalMs)
+          ]}
+        />
+      )}
+    </>
+  )
+}
 
 const BulkPreview = ({
   bulkState,
@@ -1805,8 +609,7 @@ const BulkPreview = ({
   isZipping,
   zipError,
   onReset,
-  previewPdf,
-  onClosePreview
+  previewPdf
 }) => {
   const forcedError = useForcedError(null)
   const [ClipboardComponent, toClipboard] = useClipboard()
@@ -1816,122 +619,37 @@ const BulkPreview = ({
   const successCount = bulkResults.filter(r => r.success).length
   const failedResults = bulkResults.filter(r => !r.success)
   const hasRateLimit = failedResults.some(r => isRateLimited(r.error?.code))
-  const upgradeError = upgradeErrorFor(failedResults)
-  const allRateLimited =
-    hasRateLimit &&
-    failedResults.every(r => isRateLimited(r.error?.code)) &&
-    successCount === 0
+
+  const handleDownload = e => {
+    e.preventDefault()
+    downloadFile(
+      previewPdf.url,
+      `${buildPdfFilename(previewPdf.sourceUrl)}.pdf`
+    )
+    setDownloaded(true)
+    setTimeout(() => setDownloaded(false), 1500)
+  }
+
+  const handleCopy = () => {
+    toClipboard({
+      copy: previewPdf.url,
+      text: Tooltip.TEXT.COPIED('URL')
+    })
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
+  }
 
   if (previewPdf) {
     return (
       <PreviewCanvas>
-        <FadeIn
-          key='preview'
-          css={theme({
-            display: 'flex',
-            flexDirection: 'column',
-            height: '100%'
-          })}
-        >
-          <Box
-            css={theme({
-              flex: 1,
-              position: 'relative',
-              minHeight: ['400px', '500px', '650px'],
-              maxHeight: ['60vh', '750px', '750px']
-            })}
-          >
-            <PdfViewer
-              src={previewPdf.url}
-              showToolbar
-              style={{
-                width: '100%',
-                height: '100%',
-                display: 'block',
-                minHeight: 'inherit'
-              }}
-            />
-          </Box>
-
-          <Flex
-            css={theme({
-              p: 3,
-              gap: 2,
-              borderTop: 1,
-              borderColor: 'black05',
-              bg: 'white',
-              flexWrap: 'wrap'
-            })}
-          >
-            <ActionButton
-              role='button'
-              tabIndex={0}
-              onClick={e => {
-                e.preventDefault()
-                downloadFile(
-                  previewPdf.url,
-                  `${buildPdfFilename(previewPdf.sourceUrl)}.pdf`
-                )
-                setDownloaded(true)
-                setTimeout(() => setDownloaded(false), 1500)
-              }}
-              css={theme({
-                bg: 'black',
-                color: 'white',
-                _hover: { bg: 'black80' }
-              })}
-            >
-              {downloaded ? <Check size={15} /> : <Download size={15} />}
-              <Caps css={theme({ fontSize: 0 })}>
-                {downloaded ? 'Saving' : 'Download'}
-              </Caps>
-            </ActionButton>
-
-            <ActionButton
-              as='button'
-              type='button'
-              onClick={() => {
-                toClipboard({
-                  copy: previewPdf.url,
-                  text: Tooltip.TEXT.COPIED('URL')
-                })
-                setCopied(true)
-                setTimeout(() => setCopied(false), 1500)
-              }}
-              css={theme({
-                bg: 'white',
-                color: 'black80',
-                border: 1,
-                borderColor: 'black10',
-                width: '100%',
-                _hover: { bg: 'gray1', borderColor: 'black20' }
-              })}
-            >
-              {copied ? <Check size={15} /> : <Clipboard size={15} />}
-              <Caps css={theme({ fontSize: 0 })}>
-                {copied ? 'Copied' : 'Copy URL'}
-              </Caps>
-            </ActionButton>
-
-            <ActionButton
-              href={previewPdf.url}
-              target='_blank'
-              rel='noopener noreferrer'
-              aria-label='Open PDF in new tab'
-              css={theme({
-                bg: 'white',
-                color: 'black80',
-                border: 1,
-                borderColor: 'black10',
-                _hover: { bg: 'gray1', borderColor: 'black20' }
-              })}
-            >
-              <ExternalLink size={15} />
-              <Caps css={theme({ fontSize: 0 })}>Open</Caps>
-            </ActionButton>
-          </Flex>
-        </FadeIn>
-        <ClipboardComponent />
+        <PdfPreview
+          previewPdf={previewPdf}
+          copied={copied}
+          downloaded={downloaded}
+          handleCopy={handleCopy}
+          handleDownload={handleDownload}
+          ClipboardComponent={ClipboardComponent}
+        />
       </PreviewCanvas>
     )
   }
@@ -1939,415 +657,129 @@ const BulkPreview = ({
   if (bulkState === 'idle') {
     return (
       <PreviewCanvas>
-        <FadeIn
-          key={forcedError ? 'forced-error' : 'empty'}
-          css={theme({
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            minHeight: ['380px', '380px', '520px'],
-            px: 4,
-            textAlign: 'center'
-          })}
-        >
-          {forcedError
-            ? (
-              <ToolError error={forcedError} source='website-to-pdf-bulk' />
-              )
-            : (
-              <PreviewEmptyState
-                icon={FileText}
-                text='Paste your URLs and click Generate'
-                subtext={`Up to ${MAX_URLS} PDFs at once`}
-              />
-              )}
-        </FadeIn>
+        <IdlePreview
+          forcedError={forcedError}
+          source='website-to-pdf-bulk'
+          icon={FileText}
+          subtext={`Up to ${MAX_URLS} PDFs at once`}
+        />
       </PreviewCanvas>
     )
   }
 
   if (bulkState === 'processing') {
-    const completedCount = bulkResults.length
-    const pct =
-      bulkProgress.total > 0 ? (completedCount / bulkProgress.total) * 100 : 0
-
     return (
       <PreviewCanvas>
-        <FadeIn
-          key='processing'
-          css={{
-            position: 'relative',
-            display: 'flex',
-            flexDirection: 'column',
-            minHeight: '380px',
-            '@media screen and (min-width: 40em)': { minHeight: '520px' }
-          }}
+        <ProcessingPreview
+          title={
+            <>
+              Generating PDF {bulkProgress.current} of {bulkProgress.total}…
+            </>
+          }
+          bulkProgress={bulkProgress}
+          completedCount={bulkResults.length}
         >
-          <Flex
-            css={theme({
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              px: 4,
-              pt: 4,
-              pb: 3,
-              textAlign: 'center',
-              gap: 3
-            })}
-          >
-            <Spinner width='32px' height='24px' />
-            <Box>
-              <Text
-                aria-live='polite'
-                css={theme({
-                  fontSize: 3,
-                  fontWeight: 'bold',
-                  color: 'black80',
-                  fontFamily: 'sans'
-                })}
-              >
-                Generating PDF {bulkProgress.current} of {bulkProgress.total}…
-              </Text>
-              <Box css={{ minHeight: '24px' }}>
-                {bulkProgress.currentUrl && (
-                  <Text
-                    css={theme({
-                      fontSize: '18px',
-                      color: 'black50',
-                      fontFamily: 'sans',
-                      pt: 1,
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap',
-                      maxWidth: '400px',
-                      mx: 'auto'
-                    })}
-                  >
-                    {formatHistoryUrl(bulkProgress.currentUrl)}
-                  </Text>
-                )}
-              </Box>
-            </Box>
-            <ProgressBarTrack>
-              <ProgressBarFill style={{ width: `${pct}%` }} />
-            </ProgressBarTrack>
-          </Flex>
-          <Flex
-            css={theme({
-              flexDirection: 'column',
-              alignItems: 'center',
-              px: 4,
-              pt: 3,
-              pb: 4
-            })}
-          >
-            <AnimatedResultsList results={bulkResults} />
-          </Flex>
-        </FadeIn>
+          <AnimatedResultsList results={bulkResults} />
+        </ProcessingPreview>
       </PreviewCanvas>
     )
   }
 
-  /* bulkState === 'done' */
   return (
     <PreviewCanvas>
-      <FadeIn
-        key='done'
-        css={theme({
-          display: 'flex',
-          flexDirection: 'column',
-          minHeight: ['380px', '380px', '520px'],
-          overflowY: 'auto'
-        })}
+      <DonePreview
+        overflowY='auto'
+        hasRateLimit={hasRateLimit}
+        onReset={onReset}
+        resetLabel='Start a new batch of PDFs'
+        resetText='Generate more PDFs'
       >
-        <Flex
-          css={theme({
-            flex: 1,
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            px: 4,
-            textAlign: 'center',
-            gap: 3
-          })}
-        >
-          {failedResults.length === 0
-            ? (
-              <>
-                <Box
-                  css={theme({
-                    width: '56px',
-                    height: '56px',
-                    borderRadius: '50%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
-                  })}
-                  style={{
-                    background: `linear-gradient(225deg, ${colors.green6}22 0%, ${colors.green8}22 100%)`
-                  }}
-                >
-                  <CircleCheckBig size={28} color={colors.green6} />
-                </Box>
-                <Text
-                  css={theme({
-                    fontSize: 3,
-                    fontWeight: 'bold',
-                    color: 'black80',
-                    fontFamily: 'sans'
-                  })}
-                >
-                  {bulkResults.length === 1
-                    ? 'PDF ready!'
-                    : `All ${bulkResults.length} PDFs ready!`}
-                </Text>
-                <Text
-                  role={zipError ? 'alert' : 'status'}
-                  css={theme({
-                    fontSize: 1,
-                    color: zipError ? 'red9' : 'black50',
-                    fontFamily: 'sans'
-                  })}
-                >
-                  {isZipping
-                    ? 'Creating your ZIP file…'
-                    : zipError ||
-                  'Your ZIP file is downloading. Check your downloads folder.'}
-                </Text>
-                {(bulkTotalMs != null || bulkTotalBytes > 0) && (
-                  <Text
-                    css={theme({
-                      fontSize: 0,
-                      color: 'black50',
-                      fontFamily: 'mono'
-                    })}
-                  >
-                    {[
-                      bulkTotalMs != null &&
-                      `Total time: ${formatDuration(bulkTotalMs)}`,
-                      bulkTotalBytes > 0 && formatFileSize(bulkTotalBytes)
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </Text>
-                )}
-              </>
-              )
-            : (
-              <>
-                {!allRateLimited && (
-                  <Box
-                    css={theme({
-                      width: '56px',
-                      height: '56px',
-                      borderRadius: '50%',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      mt: 4
-                    })}
-                    style={{
-                      background: `linear-gradient(225deg, ${colors.yellow7}22 0%, ${colors.yellow9}22 100%)`
-                    }}
-                  >
-                    <TriangleExclamationPoint size={28} color={colors.yellow7} />
-                  </Box>
-                )}
-                {!allRateLimited && (
-                  <Text
-                    css={theme({
-                      fontSize: 3,
-                      fontWeight: 'bold',
-                      color: 'black80',
-                      fontFamily: 'sans'
-                    })}
-                  >
-                    {successCount} of {bulkResults.length} PDFs ready
-                  </Text>
-                )}
-                {!allRateLimited && successCount > 0 && (
-                  <DownloadZipButton onClick={onDownloadZip} disabled={isZipping}>
-                    {isZipping
-                      ? (
-                        <>
-                          <Spinner width='14px' height='14px' />
-                          Creating ZIP…
-                        </>
-                        )
-                      : (
-                        <>
-                          <Download size={14} />
-                          Download ZIP ({successCount}{' '}
-                          {successCount === 1 ? 'PDF' : 'PDFs'})
-                        </>
-                        )}
-                  </DownloadZipButton>
-                )}
-                {zipError && (
-                  <Text role='alert' css={theme({ color: 'red9', fontSize: 0 })}>
-                    {zipError}
-                  </Text>
-                )}
-                {!allRateLimited && (
-                  <Box
-                    css={theme({
-                      width: '100%',
-                      maxWidth: '500px',
-                      textAlign: 'left',
-                      border: 1,
-                      borderColor: 'black10',
-                      borderRadius: 2,
-                      p: 3,
-                      bg: 'white'
-                    })}
-                  >
-                    <Text
-                      css={theme({
-                        fontSize: 0,
-                        fontWeight: 'bold',
-                        color: 'black60',
-                        fontFamily: 'sans',
-                        pb: 2
-                      })}
-                    >
-                      Failed requests
-                    </Text>
-                    <Box
-                      css={theme({
-                        maxHeight: `${5 * 46}px`,
-                        overflowY: 'auto',
-                        overscrollBehavior: 'contain'
-                      })}
-                    >
-                      {failedResults.map((r, i) => (
-                        <ErrorRow
-                          key={`${r.url}-${i}`}
-                          r={r}
-                          isLast={i === failedResults.length - 1}
-                        />
-                      ))}
-                    </Box>
-                  </Box>
-                )}
-                {upgradeError && (
-                  <Box css={theme({ mb: 4 })}>
-                    <UpgradePrompt
-                      code={upgradeError.code}
-                      source='website-to-pdf-bulk'
-                    />
-                  </Box>
-                )}
-                {!allRateLimited && (bulkTotalMs != null || bulkTotalBytes > 0) && (
-                  <Text
-                    css={theme({
-                      fontSize: 0,
-                      color: 'black50',
-                      fontFamily: 'mono'
-                    })}
-                  >
-                    {[
-                      bulkTotalBytes > 0 && formatFileSize(bulkTotalBytes),
-                      bulkTotalMs != null &&
-                      `Total time: ${formatDuration(bulkTotalMs)}`
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </Text>
-                )}
-              </>
-              )}
-          {!hasRateLimit && (
-            <Button
-              onClick={onReset}
-              css={theme({ mt: 2 })}
-              aria-label='Start a new batch of PDFs'
-            >
-              Generate more PDFs
-            </Button>
-          )}
-        </Flex>
-      </FadeIn>
+        {failedResults.length === 0
+          ? (
+            <SuccessSummary
+              iconColor={colors.green6}
+              iconBackground={SUCCESS_BACKGROUND}
+              title={
+              bulkResults.length === 1
+                ? 'PDF ready!'
+                : `All ${bulkResults.length} PDFs ready!`
+            }
+              isZipping={isZipping}
+              zipError={zipError}
+              totals={[
+                formatTotalTime(bulkTotalMs),
+                formatFileSize(bulkTotalBytes)
+              ]}
+            />
+            )
+          : (
+            <FailureSummary
+              bulkResults={bulkResults}
+              bulkTotalMs={bulkTotalMs}
+              bulkTotalBytes={bulkTotalBytes}
+              successCount={successCount}
+              failedResults={failedResults}
+              hasRateLimit={hasRateLimit}
+              onDownloadZip={onDownloadZip}
+              isZipping={isZipping}
+              zipError={zipError}
+            />
+            )}
+      </DonePreview>
     </PreviewCanvas>
   )
 }
 
+const INITIAL_OPTIONS = {
+  urlsText: '',
+  format: 'A4',
+  landscape: false,
+  mediaType: 'screen',
+  scale: '0.6',
+  margin: '10px',
+  width: '',
+  height: '',
+  pageFrom: '',
+  pageTo: '',
+  adblock: true,
+  cache: true,
+  waitForLoad: false
+}
+
 const PdfBatchTool = () => {
-  const [options, setOptions] = useState({
-    urlsText: '',
-    format: 'A4',
-    landscape: false,
-    mediaType: 'screen',
-    scale: '0.6',
-    margin: '10px',
-    width: '',
-    height: '',
-    pageFrom: '',
-    pageTo: '',
-    adblock: true,
-    cache: true,
-    waitForLoad: false
-  })
+  const [options, setOptions] = useState(INITIAL_OPTIONS)
 
-  const [bulkState, setBulkState] = useState('idle')
-  const [bulkProgress, setBulkProgress] = useState({
-    current: 0,
-    total: 0,
-    currentUrl: ''
-  })
-  const [bulkResults, setBulkResults] = useState([])
-  const [bulkTotalMs, setBulkTotalMs] = useState(null)
-  const [bulkTotalBytes, setBulkTotalBytes] = useState(null)
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    if (params.get('error') !== 'rate-limit') return
-    const fakeResults = [
-      {
-        url: 'https://example.com',
-        success: false,
-        duration: 150,
-        error: {
-          code: 'ERATE',
-          message: 'Daily limit reached'
-        }
-      },
-      {
-        url: 'https://github.com',
-        success: false,
-        duration: 120,
-        error: { code: 'ERATE', message: 'Skipped: daily limit reached' }
-      },
-      {
-        url: 'https://google.com',
-        success: false,
-        duration: 110,
-        error: { code: 'ERATE', message: 'Skipped: daily limit reached' }
-      }
-    ]
-    setBulkState('done')
-    setBulkProgress({ current: 3, total: 3, currentUrl: '' })
-    setBulkResults(fakeResults)
-    setBulkTotalMs(380)
-  }, [])
+  const {
+    bulkState,
+    bulkProgress,
+    setBulkProgress,
+    bulkResults,
+    setBulkResults,
+    bulkTotalMs,
+    bulkTotalBytes,
+    startBatch,
+    resetBatch,
+    finishBatch
+  } = usePdfBatch()
 
   const [history, setHistory] = useLocalStorage(PDF_HISTORY_KEY, [])
-  const [activeHistoryId, setActiveHistoryId] = useState(null)
   const [historyReady, setHistoryReady] = useState(false)
-  const [selectedIds, setSelectedIds] = useState([])
+  const {
+    activeHistoryId,
+    setActiveHistoryId,
+    selectedIds,
+    setSelectedIds,
+    handleHistoryDelete,
+    handleToggleSelect,
+    handleSelectAll,
+    handleDeselectAll
+  } = useHistorySelection(history, setHistory)
   const { isZipping, zipError, downloadZip, clearZipStatus } =
     useZipDownload('microlink-pdfs.zip')
   const [previewPdf, setPreviewPdf] = useState(null)
 
   useEffect(() => {
-    setHistory(prev => {
-      if (!Array.isArray(prev)) return []
-      const now = Date.now()
-      const cleaned = prev.filter(
-        entry => now - entry.createdAt < HISTORY_MAX_AGE_MS
-      )
-      return cleaned.length !== prev.length ? cleaned : prev
-    })
+    setHistory(dropExpiredEntries)
     setHistoryReady(true)
   }, [setHistory])
 
@@ -2369,12 +801,8 @@ const PdfBatchTool = () => {
   const handleBulkSubmit = useCallback(
     async urls => {
       setPreviewPdf(null)
-      setBulkState('processing')
+      startBatch(urls.length)
       clearZipStatus()
-      setBulkProgress({ current: 0, total: urls.length, currentUrl: '' })
-      setBulkResults([])
-      setBulkTotalMs(null)
-      setBulkTotalBytes(null)
 
       const results = []
       const newEntryIds = []
@@ -2389,59 +817,18 @@ const PdfBatchTool = () => {
         })
 
         if (hitRateLimit) {
-          const result = {
-            url,
-            success: false,
-            duration: null,
-            error: {
-              code: 'ERATE',
-              message: 'Skipped: daily limit reached'
-            }
-          }
-          results.push(result)
+          results.push(createSkippedResult(url))
           setBulkResults([...results])
           continue
         }
 
         const reqStart = Date.now()
         try {
-          const pdfOpts = {
-            format: options.format,
-            landscape: options.landscape,
-            scale: Number(options.scale) || 0.6
-          }
-          if (options.margin.trim()) pdfOpts.margin = options.margin.trim()
-          if (options.width.trim()) pdfOpts.width = options.width.trim()
-          if (options.height.trim()) pdfOpts.height = options.height.trim()
-
-          const rawFrom = parseInt(options.pageFrom, 10)
-          const rawTo = parseInt(options.pageTo, 10)
-          const to = rawTo >= 1 ? rawTo : NaN
-          const from = to >= 1 && !(rawFrom >= 1) ? 1 : rawFrom
-          if (from >= 1 && to >= 1) {
-            pdfOpts.pageRanges = `${Math.min(from, to)}-${Math.max(from, to)}`
-          } else if (from >= 1) {
-            pdfOpts.pageRanges = `${from}-`
-          }
-
-          const mqlOpts = {
-            meta: false,
-            pdf: pdfOpts,
-            screenshot: true,
-            adblock: options.adblock,
-            force: !options.cache,
-            mediaType: options.mediaType,
-            ...(options.waitForLoad && { waitForTimeout: 4000 })
-          }
-          const queryStr = buildSdkQuery(url, mqlOpts)
+          const mqlOpts = getRequestOptions(options)
+          const mqlQuery = buildSdkQuery(url, mqlOpts)
           const response = await microlink.request(url, mqlOpts)
           const duration = Date.now() - reqStart
-          const headerStats = extractNerdStats(response?.response?.headers)
-          const responseData = JSON.stringify(
-            { status: response.status, data: response.data },
-            null,
-            2
-          )
+          const details = { ...getResponseDetails(response), mqlQuery }
 
           if (response?.data?.pdf) {
             const { size_pretty: sizePretty, size: sizeBytes } =
@@ -2453,9 +840,7 @@ const PdfBatchTool = () => {
               sizePretty,
               sizeBytes,
               data: response.data,
-              nerdStats: headerStats,
-              responseData,
-              mqlQuery: queryStr
+              ...details
             })
             setBulkResults([...results])
 
@@ -2463,35 +848,19 @@ const PdfBatchTool = () => {
             const thumbnail = response.data.screenshot
               ? await createThumbnail(response.data.screenshot.url, 80, 0.8)
               : null
-            setHistory(prev => {
-              const items = Array.isArray(prev) ? prev : []
-              return [
-                {
+            setHistory(prev =>
+              addHistoryEntry(
+                prev,
+                createHistoryEntry({
                   id: entryId,
-                  createdAt: Date.now(),
-                  pdf: response.data.pdf,
-                  screenshot: response.data.screenshot,
+                  url,
+                  data: response.data,
                   thumbnail,
-                  nerdStats: headerStats,
-                  responseData,
-                  mqlQuery: queryStr,
-                  settings: {
-                    url,
-                    format: options.format,
-                    landscape: options.landscape,
-                    mediaType: options.mediaType,
-                    scale: options.scale,
-                    margin: options.margin,
-                    width: options.width,
-                    height: options.height,
-                    adblock: options.adblock,
-                    cache: options.cache,
-                    waitForLoad: options.waitForLoad
-                  }
-                },
-                ...items
-              ].slice(0, MAX_HISTORY_ITEMS)
-            })
+                  details,
+                  options
+                })
+              )
+            )
             newEntryIds.push(entryId)
           } else {
             results.push({
@@ -2519,9 +888,7 @@ const PdfBatchTool = () => {
         }
       }
 
-      setBulkTotalMs(results.reduce((sum, r) => sum + (r.duration ?? 0), 0))
-      setBulkTotalBytes(results.reduce((sum, r) => sum + (r.sizeBytes ?? 0), 0))
-      setBulkState('done')
+      finishBatch(results)
       setSelectedIds(newEntryIds)
 
       const allSucceeded = results.every(r => r.success)
@@ -2536,63 +903,52 @@ const PdfBatchTool = () => {
         await downloadZipFromEntries(successEntries)
       }
     },
-    [options, setHistory, downloadZipFromEntries, clearZipStatus]
+    [
+      options,
+      setBulkProgress,
+      setBulkResults,
+      startBatch,
+      finishBatch,
+      setHistory,
+      setSelectedIds,
+      downloadZipFromEntries,
+      clearZipStatus
+    ]
   )
 
-  const handleHistorySelect = useCallback(entry => {
-    setActiveHistoryId(entry.id)
-    if (entry.settings) {
-      setOptions(prev => ({
-        ...prev,
-        format: entry.settings.format || 'A4',
-        landscape: entry.settings.landscape || false,
-        mediaType: entry.settings.mediaType || 'screen',
-        scale: entry.settings.scale || '0.6',
-        margin: entry.settings.margin || '10px',
-        width: entry.settings.width || '',
-        height: entry.settings.height || '',
-        pageFrom: entry.settings.pageFrom || '',
-        pageTo: entry.settings.pageTo || '',
-        adblock:
-          entry.settings.adblock !== undefined ? entry.settings.adblock : true,
-        cache: entry.settings.cache !== undefined ? entry.settings.cache : true,
-        waitForLoad: entry.settings.waitForLoad || false
-      }))
-    }
-    if (entry.pdf?.url) {
-      setPreviewPdf({
-        url: entry.pdf.url,
-        sourceUrl: entry.settings?.url || ''
-      })
-    }
-  }, [])
-
-  const handleHistoryDelete = useCallback(
-    id => {
-      setHistory(prev => {
-        const items = Array.isArray(prev) ? prev : []
-        return items.filter(entry => entry.id !== id)
-      })
-      setActiveHistoryId(prev => (prev === id ? null : prev))
-      setSelectedIds(prev => prev.filter(x => x !== id))
+  const handleHistorySelect = useCallback(
+    entry => {
+      setActiveHistoryId(entry.id)
+      if (entry.settings) {
+        setOptions(prev => ({
+          ...prev,
+          format: entry.settings.format || 'A4',
+          landscape: entry.settings.landscape || false,
+          mediaType: entry.settings.mediaType || 'screen',
+          scale: entry.settings.scale || '0.6',
+          margin: entry.settings.margin || '10px',
+          width: entry.settings.width || '',
+          height: entry.settings.height || '',
+          pageFrom: entry.settings.pageFrom || '',
+          pageTo: entry.settings.pageTo || '',
+          adblock:
+            entry.settings.adblock !== undefined
+              ? entry.settings.adblock
+              : true,
+          cache:
+            entry.settings.cache !== undefined ? entry.settings.cache : true,
+          waitForLoad: entry.settings.waitForLoad || false
+        }))
+      }
+      if (entry.pdf?.url) {
+        setPreviewPdf({
+          url: entry.pdf.url,
+          sourceUrl: entry.settings?.url || ''
+        })
+      }
     },
-    [setHistory]
+    [setActiveHistoryId]
   )
-
-  const handleToggleSelect = useCallback(id => {
-    setSelectedIds(prev =>
-      prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]
-    )
-  }, [])
-
-  const handleSelectAll = useCallback(() => {
-    const entries = Array.isArray(history) ? history : []
-    setSelectedIds(entries.map(e => e.id))
-  }, [history])
-
-  const handleDeselectAll = useCallback(() => {
-    setSelectedIds([])
-  }, [])
 
   const handleDeleteSelected = useCallback(() => {
     if (selectedIds.length === 0) return
@@ -2602,7 +958,7 @@ const PdfBatchTool = () => {
     })
     setActiveHistoryId(prev => (selectedIds.includes(prev) ? null : prev))
     setSelectedIds([])
-  }, [selectedIds, setHistory])
+  }, [selectedIds, setHistory, setActiveHistoryId, setSelectedIds])
 
   const handleDownloadZip = useCallback(async () => {
     const entries = Array.isArray(history) ? history : []
@@ -2612,56 +968,38 @@ const PdfBatchTool = () => {
 
   const handleReset = useCallback(() => {
     setPreviewPdf(null)
-    setBulkState('idle')
+    resetBatch()
     clearZipStatus()
-    setBulkResults([])
-    setBulkTotalMs(null)
-    setBulkTotalBytes(null)
-    setBulkProgress({ current: 0, total: 0, currentUrl: '' })
-  }, [clearZipStatus])
+  }, [resetBatch, clearZipStatus])
 
   const isProcessing = bulkState === 'processing'
 
   return (
-    <Container
-      as='section'
-      id='tool'
-      css={theme({
-        px: ['16px', '25px'],
-        maxWidth: ['100%', layout.normal, '1460px', '1460px'],
-        py: SECTION_VERTICAL_SPACING
-      })}
+    <BulkToolSection
+      optionsPanel={
+        <OptionsPanel
+          options={options}
+          setOptions={setOptions}
+          onSubmit={handleBulkSubmit}
+          isLoading={isProcessing}
+          bulkProgress={bulkProgress}
+        />
+      }
+      preview={
+        <BulkPreview
+          bulkState={bulkState}
+          bulkProgress={bulkProgress}
+          bulkResults={bulkResults}
+          bulkTotalMs={bulkTotalMs}
+          bulkTotalBytes={bulkTotalBytes}
+          onDownloadZip={handleDownloadZip}
+          isZipping={isZipping}
+          zipError={zipError}
+          onReset={handleReset}
+          previewPdf={previewPdf}
+        />
+      }
     >
-      <ToolLayout>
-        <OptionsPanelOuter
-          css={theme({ minHeight: ['auto', 'auto', 550, 550] })}
-        >
-          <OptionsPanel
-            options={options}
-            setOptions={setOptions}
-            onSubmit={handleBulkSubmit}
-            isLoading={isProcessing}
-            bulkProgress={bulkProgress}
-          />
-        </OptionsPanelOuter>
-
-        <PreviewOuter css={theme({ minHeight: ['auto', 'auto', 550, 550] })}>
-          <BulkPreview
-            bulkState={bulkState}
-            bulkProgress={bulkProgress}
-            bulkResults={bulkResults}
-            bulkTotalMs={bulkTotalMs}
-            bulkTotalBytes={bulkTotalBytes}
-            onDownloadZip={handleDownloadZip}
-            isZipping={isZipping}
-            zipError={zipError}
-            onReset={handleReset}
-            previewPdf={previewPdf}
-            onClosePreview={() => setPreviewPdf(null)}
-          />
-        </PreviewOuter>
-      </ToolLayout>
-
       {historyReady && (
         <PdfHistory
           entries={Array.isArray(history) ? history : []}
@@ -2679,7 +1017,7 @@ const PdfBatchTool = () => {
           zipError={zipError}
         />
       )}
-    </Container>
+    </BulkToolSection>
   )
 }
 
@@ -2718,111 +1056,10 @@ const Hero = () => (
 )
 
 const HowItWorks = () => (
-  <Container
-    as='section'
-    id='how-it-works'
-    css={theme({
-      alignItems: 'center',
-      width: '100%',
-      py: SECTION_VERTICAL_SPACING
-    })}
+  <PdfHowItWorks
+    title='How to bulk download PDFs from a URL list'
+    steps={HOW_IT_WORKS}
   >
-    <Subhead
-      css={theme({
-        pt: [3, 3, 4, 4],
-        pb: [2, 2, 3, 3],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      How to bulk download PDFs from a URL list
-    </Subhead>
-    <Box
-      css={theme({
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 0,
-        pt: [3, 3, 4, 4],
-        maxWidth: layout.normal,
-        px: [3, 3, 0, 0],
-        width: '100%'
-      })}
-    >
-      {HOW_IT_WORKS.map((step, index) => (
-        <Flex
-          key={step.title}
-          css={theme({
-            gap: 3,
-            alignItems: 'stretch',
-            pb: index < HOW_IT_WORKS.length - 1 ? 0 : 0
-          })}
-        >
-          <Flex
-            css={{
-              flexShrink: 0,
-              flexDirection: 'column',
-              alignItems: 'center',
-              width: '24px'
-            }}
-          >
-            <Text
-              css={theme({
-                fontWeight: 'bold',
-                fontSize: '16px',
-                color: 'black30',
-                fontFamily: 'mono',
-                lineHeight: 0,
-                mt: '1px'
-              })}
-            >
-              {`0${index + 1}`}
-            </Text>
-            {index < HOW_IT_WORKS.length - 1 && (
-              <Box
-                css={theme({
-                  flex: 1,
-                  width: '1px',
-                  bg: 'black10',
-                  mt: 2,
-                  mb: 2
-                })}
-              />
-            )}
-          </Flex>
-          <Box
-            css={theme({
-              flex: 1,
-              minWidth: 0,
-              pb: 4
-            })}
-          >
-            <Text
-              as='h3'
-              css={theme({
-                fontWeight: 'bold',
-                fontSize: '18px',
-                color: 'black',
-                lineHeight: 0,
-                m: 0
-              })}
-            >
-              {step.title}
-            </Text>
-            <Text
-              css={theme({
-                fontSize: 1,
-                color: 'black80',
-                lineHeight: 2,
-                pt: 2
-              })}
-            >
-              {step.description}
-            </Text>
-          </Box>
-        </Flex>
-      ))}
-    </Box>
-
     <ChromeExtensionBanner
       title='Need bigger batches? The Chrome extension handles 100 URLs'
       description={
@@ -2841,7 +1078,7 @@ const HowItWorks = () => (
         'No account needed'
       ]}
     />
-  </Container>
+  </PdfHowItWorks>
 )
 
 const Explanation = () => (
@@ -3009,92 +1246,6 @@ const USE_CASES = [
   }
 ]
 
-const UseCases = () => (
-  <Container
-    as='section'
-    id='use-cases'
-    css={theme({
-      alignItems: 'center',
-      maxWidth: [layout.normal, layout.normal, layout.large, layout.large],
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead variant='gradient'>Who needs to bulk convert URLs to PDF?</Subhead>
-    <Caption css={theme({ pt: [3, 3, 4, 4], maxWidth: layout.large })}>
-      From web archiving to automated document generation, bulk PDF download
-      from a URL list saves hours across every team.
-    </Caption>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [4, 4, 5, 5],
-        width: '100%'
-      })}
-    >
-      {USE_CASES.map(({ title, items, link }) => (
-        <Box
-          key={title}
-          css={theme({
-            p: 4,
-            border: 1,
-            borderColor: 'black10',
-            borderRadius: 3,
-            bg: 'white'
-          })}
-        >
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 3, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Box
-            as='ul'
-            css={{
-              padding: 0,
-              margin: 0,
-              listStyle: 'none',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: space[2]
-            }}
-          >
-            {items.map(item => (
-              <Flex
-                key={item}
-                as='li'
-                css={{
-                  alignItems: 'baseline',
-                  gap: space[2]
-                }}
-              >
-                <ArrowRight
-                  size={12}
-                  color={colors.link}
-                  css={{ flexShrink: 0, position: 'relative', top: 1 }}
-                />
-                <Text
-                  css={theme({
-                    fontSize: 1,
-                    color: 'black60',
-                    lineHeight: 2
-                  })}
-                >
-                  {item}
-                </Text>
-              </Flex>
-            ))}
-            <Flex css={theme({ pt: 3, justifyContent: 'flex-start' })}>
-              <Link alt={link.alt} href={link.href}>
-                {link.text}
-              </Link>
-            </Flex>
-          </Box>
-        </Box>
-      ))}
-    </Box>
-  </Container>
-)
-
 /* ─── Product Information (FAQ) ────────────────────────── */
 
 const ProductInformation = () => (
@@ -3141,11 +1292,7 @@ const ProductInformation = () => (
               side panel and raises the batch size to <b>100 URLs</b>, with the
               same PDF options and automatic ZIP download.
             </div>
-            <div>
-              It&apos;s free to install and includes {KEYLESS_REQUESTS_PER_DAY}{' '}
-              conversions per day. A <Link href='/pdf'>Microlink PDF API</Link>{' '}
-              subscription unlocks up to <b>46,000 conversions per month</b>.
-            </div>
+            <ExtensionPricing />
           </>
         )
       },
@@ -3276,47 +1423,6 @@ const ProductInformation = () => (
   />
 )
 
-const PdfApiDocsCard = () => (
-  <Container
-    as='section'
-    id='api-docs'
-    css={theme({
-      alignItems: 'center',
-      maxWidth: [layout.normal, layout.normal, layout.large, layout.large],
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Box
-      css={theme({
-        width: '100%',
-        p: [3, 4],
-        borderRadius: 3,
-        textAlign: 'center'
-      })}
-    >
-      <Flex css={theme({ justifyContent: 'center', pb: 4 })}>
-        <SectionIcon icon={FileText} />
-      </Flex>
-      <Subhead>Bulk URL to PDF API documentation</Subhead>
-      <Caption css={theme({ pt: 3, maxWidth: layout.normal, mx: 'auto' })}>
-        Automate batch URL to PDF conversion with a single REST call. Explore
-        the full API reference with interactive examples, SDKs for every
-        language, and ready-to-use code snippets for bulk processing.
-      </Caption>
-      <Flex
-        css={theme({
-          pt: [3, 3, 4, 4],
-          justifyContent: 'center',
-          gap: 3,
-          flexWrap: 'wrap'
-        })}
-      >
-        <ArrowLink href='/docs/guides/pdf'>Getting started</ArrowLink>
-      </Flex>
-    </Box>
-  </Container>
-)
-
 export const Head = () => (
   <Meta
     title='Bulk Download PDF from URL List — Batch Webpage Converter'
@@ -3436,7 +1542,13 @@ const WebsiteToPdfBatchPage = () => (
     <PdfBatchTool />
     <HowItWorks />
     <Explanation />
-    <UseCases />
+    <UseCases
+      title='Who needs to bulk convert URLs to PDF?'
+      caption='From web archiving to automated document generation, bulk PDF download from a URL list saves hours across every team.'
+      captionMaxWidth={layout.large}
+      linkPlacement='in-list'
+      useCases={USE_CASES}
+    />
     <Banner />
     <Features
       css={theme({ px: 4, py: SECTION_VERTICAL_SPACING })}
@@ -3465,7 +1577,12 @@ const WebsiteToPdfBatchPage = () => (
       }
       features={FEATURES_LIST}
     />
-    <PdfApiDocsCard />
+    <ApiDocsCard
+      icon={FileText}
+      title='Bulk URL to PDF API documentation'
+      description='Automate batch URL to PDF conversion with a single REST call. Explore the full API reference with interactive examples, SDKs for every language, and ready-to-use code snippets for bulk processing.'
+      guideHref='/docs/guides/pdf'
+    />
     <ProductInformation />
   </Layout>
 )

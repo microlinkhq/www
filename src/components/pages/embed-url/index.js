@@ -1,5 +1,6 @@
 export { EmbedTool, EXAMPLE_URLS } from './EmbedTool'
 export {
+  FaqSection,
   ProviderSubtool,
   providerHead,
   embedBreadcrumb

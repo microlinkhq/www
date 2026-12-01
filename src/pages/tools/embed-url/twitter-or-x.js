@@ -2,23 +2,20 @@ import { layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
 import React from 'react'
 import { Globe, Code, Clipboard } from 'lucide-react'
 
-import Caps from 'components/elements/Caps'
-import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Subhead from 'components/elements/Subhead'
-import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
-import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 
-import { StepCard, SectionIcon } from 'components/pages/screenshot'
+import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
 import {
   EmbedTool,
+  FaqSection,
   WhyChoose,
   embedBreadcrumb,
   embedRobots
@@ -94,6 +91,33 @@ const REASON_TO_USE = [
   }
 ]
 
+const FAQ_QUESTIONS = [
+  {
+    question: 'How do I embed a tweet on my website?',
+    answer:
+      "Paste any tweet URL into the tool above and click Generate. You'll get a ready-to-paste HTML snippet with the interactive tweet embed. Copy it and add it to your HTML, blog, CMS, or MDX file."
+  },
+  {
+    question: 'Does this work with X.com URLs?',
+    answer:
+      "Yes. The tool accepts both x.com and twitter.com URLs. You don't need to convert between the old and new domain — paste either format and get the embed code."
+  },
+  {
+    question: 'Can I embed a Twitter thread?',
+    answer:
+      'Yes. Paste the URL of any tweet in a thread and the tool will generate the embed code. The embedded tweet links back to the full thread on Twitter/X.'
+  },
+  {
+    question: 'Is the Twitter embed generator free?',
+    answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Tweet embeds are resolved instantly from cache after the first request.`
+  },
+  {
+    question: 'What if the tweet is deleted?',
+    answer:
+      'If the tweet has been deleted or the account is suspended, the tool falls back to a preview card with whatever metadata is still available. The embed will show a notice that the tweet is no longer available.'
+  }
+]
+
 const Hero = () => (
   <Flex
     as='section'
@@ -125,125 +149,6 @@ const Hero = () => (
       preview card.
     </Caption>
   </Flex>
-)
-
-const HowItWorks = () => (
-  <Container
-    as='section'
-    id='how-it-works'
-    css={theme({
-      alignItems: 'center',
-      width: '100%',
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      How to embed a tweet
-    </Subhead>
-    <Flex
-      css={theme({
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        gap: [2, 2, 3, 4],
-        pt: [2, 2, 3, 3]
-      })}
-    >
-      {HOW_IT_WORKS.map(({ icon: Icon, title, description }) => (
-        <StepCard key={title} css={theme({ px: 1, py: [3, 3, 4, 4] })}>
-          <SectionIcon icon={Icon} />
-          <Caps
-            as='h3'
-            css={theme({ fontWeight: 'regular', pb: 2, fontSize: 1 })}
-          >
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </StepCard>
-      ))}
-    </Flex>
-  </Container>
-)
-
-const ProductInformation = () => (
-  <Faq
-    title='FAQ'
-    css={theme({
-      fontSize: [1, 1, 1, 1],
-      py: SECTION_VERTICAL_SPACING
-    })}
-    questions={[
-      {
-        question: 'How do I embed a tweet on my website?',
-        answer: (
-          <>
-            <div>
-              Paste any tweet URL into the tool above and click Generate. You'll
-              get a ready-to-paste HTML snippet with the interactive tweet
-              embed. Copy it and add it to your HTML, blog, CMS, or MDX file.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Does this work with X.com URLs?',
-        answer: (
-          <>
-            <div>
-              Yes. The tool accepts both x.com and twitter.com URLs. You don't
-              need to convert between the old and new domain — paste either
-              format and get the embed code.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Can I embed a Twitter thread?',
-        answer: (
-          <>
-            <div>
-              Yes. Paste the URL of any tweet in a thread and the tool will
-              generate the embed code. The embedded tweet links back to the full
-              thread on Twitter/X.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Is the Twitter embed generator free?',
-        answer: (
-          <>
-            <div>
-              Yes — {KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no
-              credit card. Tweet embeds are resolved instantly from cache after
-              the first request.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'What if the tweet is deleted?',
-        answer: (
-          <>
-            <div>
-              If the tweet has been deleted or the account is suspended, the
-              tool falls back to a preview card with whatever metadata is still
-              available. The embed will show a notice that the tweet is no
-              longer available.
-            </div>
-          </>
-        )
-      }
-    ]}
-  />
 )
 
 export const Head = () => (
@@ -335,7 +240,11 @@ const TwitterEmbedPage = () => (
   <Layout>
     <Hero />
     <EmbedTool initialUrl={EXAMPLE_URL} provider='twitter-or-x' />
-    <HowItWorks />
+    <HowItWorks
+      title='How to embed a tweet'
+      steps={HOW_IT_WORKS}
+      variant='compact'
+    />
     <WhyChoose
       heading='Why use our Twitter embed code generator'
       reasons={REASON_TO_USE}
@@ -366,7 +275,7 @@ const TwitterEmbedPage = () => (
       }
       features={FEATURES_LIST}
     />
-    <ProductInformation />
+    <FaqSection questions={FAQ_QUESTIONS} />
   </Layout>
 )
 

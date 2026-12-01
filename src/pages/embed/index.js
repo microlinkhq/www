@@ -6,11 +6,10 @@ import {
   theme,
   transition,
   radii,
-  space,
   shadows
 } from 'theme'
 import React, { useState, useRef, useEffect } from 'react'
-import styled, { keyframes } from 'styled-components'
+import styled from 'styled-components'
 
 import { trackEvent } from 'helpers/gtag'
 import { CDN_EDGES } from 'helpers/cdn-edges'
@@ -20,7 +19,6 @@ import {
   BackgroundSlider,
   BackgroundSliderContainer
 } from 'components/elements/BackgroundSlider/BackgroundSlider'
-import Caps from 'components/elements/Caps'
 import CodeEditor from 'components/elements/CodeEditor/CodeEditor'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
@@ -36,15 +34,19 @@ import ArrowLink from 'components/patterns/ArrowLink'
 import { CallToAction as FreeKeyCallToAction } from 'components/patterns/CallToAction'
 import { SignupLink } from 'components/patterns/SignupLink'
 import Caption from 'components/patterns/Caption/Caption'
+import { CapabilityList } from 'components/patterns/CapabilityList'
+import { Clients } from 'components/patterns/Clients'
 import { CUSTOMERS, customerPath } from 'components/patterns/CustomerStory'
+import { CONTACT_QUESTION } from 'components/patterns/Faq/contact-question'
 import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import FetchProvider from 'components/patterns/FetchProvider'
 import Layout from 'components/patterns/Layout'
 import Block from 'components/patterns/Block/Block'
+import { ToolPlayground } from 'components/patterns/ToolPlayground'
+import { ProductFaq } from 'components/patterns/ProductStory/faq'
 import OpenSource, { getRepoStars } from 'components/patterns/OpenSource'
 import MicrolinkCard from 'components/patterns/Microlink/Microlink'
-import { FeaturedToolCard } from 'components/patterns/Tools/ToolCards'
 import { TOOLS as TOOL_CATALOG } from 'components/patterns/Tools/toolCatalog'
 import {
   IframePreviewsShowcase,
@@ -88,7 +90,6 @@ import {
 
 import { useMounted } from 'components/hook/use-mounted'
 
-import analyticsData from '../../../data/analytics.json'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const ACCENT = '#3e55ff'
@@ -865,22 +866,6 @@ const CAPABILITIES = [
   }
 ]
 
-const CapabilityItem = styled(Flex)`
-  ${theme({ gap: 2, alignItems: 'flex-start' })};
-`
-
-const CapabilityIcon = styled(Flex)`
-  ${theme({
-    width: space[4],
-    height: space[4],
-    borderRadius: 4,
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexShrink: 0
-  })};
-  color: ${ACCENT};
-`
-
 const Capabilities = () => (
   <Container
     id='capabilities'
@@ -947,47 +932,7 @@ const Capabilities = () => (
           iframe attribute the response already returns — pick whichever fits
           your stack.
         </Text>
-        <Flex
-          css={[
-            theme({ gap: [3, 3, 3, 4], width: '100%' }),
-            { flexDirection: 'column' }
-          ]}
-        >
-          {CAPABILITIES.map(({ icon, title, description, links }) => (
-            <CapabilityItem key={title}>
-              <CapabilityIcon>{icon}</CapabilityIcon>
-              <Flex css={theme({ flexDirection: 'column', gap: 1 })}>
-                <Text
-                  css={theme({
-                    fontWeight: 'bold',
-                    fontSize: [1, 1, 2, 2]
-                  })}
-                >
-                  {title}
-                </Text>
-                <Text css={theme({ fontSize: [0, 0, 1, 1] })}>
-                  {description}
-                </Text>
-                {links && (
-                  <Flex
-                    css={theme({
-                      pt: 1,
-                      gap: 3,
-                      flexWrap: 'wrap',
-                      fontSize: [1, 1, 2, 2]
-                    })}
-                  >
-                    {links.map(({ label, href }) => (
-                      <Link key={href} href={href}>
-                        {label}
-                      </Link>
-                    ))}
-                  </Flex>
-                )}
-              </Flex>
-            </CapabilityItem>
-          ))}
-        </Flex>
+        <CapabilityList items={CAPABILITIES} accent={ACCENT} />
         <Text
           css={theme({
             fontSize: [0, 0, 1, 1],
@@ -1094,259 +1039,6 @@ const CopyPasteEmbed = () => (
       >
         <IframePreviewsShowcase />
       </Flex>
-    </Flex>
-  </Container>
-)
-
-const [
-  {
-    reqs_pretty: reqsPretty,
-    cached_reqs_percentage: cachedReqsPercentage,
-    bytes_pretty: bytesPretty
-  }
-] = analyticsData
-
-const analyticsBytes = (() => {
-  const [value, unit] = bytesPretty.split(' ')
-  return `${Number(value).toFixed(0)}${unit}`
-})()
-
-const STATS = [
-  { value: reqsPretty, label: 'reqs per month' },
-  { value: cachedReqsPercentage, label: 'cache hit rate' },
-  { value: analyticsBytes, label: 'data served' }
-]
-
-const CLIENTS_STATS_VALUE_FONT_SIZE = [3, 3, '42px']
-const CLIENTS_STATS_LABEL_FONT_SIZE = [0, 1, 1, 1]
-
-const CLIENTS = [
-  {
-    name: 'Community',
-    description: 'Fan engagement platform',
-    url: 'https://community.com',
-    logo: (
-      <img
-        src='/images/clients/community.com.png'
-        alt='Community'
-        width='28'
-        height='28'
-        aria-hidden='true'
-      />
-    )
-  },
-  {
-    name: 'Impact',
-    description: 'Partnership management',
-    url: 'https://impact.com',
-    logo: (
-      <img
-        src='/images/clients/impact.com.png'
-        alt='Impact'
-        width='28'
-        height='28'
-        aria-hidden='true'
-      />
-    )
-  },
-  {
-    name: 'Mirror',
-    description: 'Web3 publishing platform',
-    url: 'https://mirror.xyz',
-    logo: (
-      <img
-        src='/images/clients/mirror.xyz.png'
-        alt='Mirror'
-        width='28'
-        height='28'
-        aria-hidden='true'
-      />
-    )
-  },
-  {
-    name: 'Padlet',
-    description: 'Visual collaboration tool',
-    url: 'https://padlet.com',
-    logo: (
-      <img
-        src='/images/clients/padlet.com.png'
-        alt='Padlet'
-        width='28'
-        height='28'
-        aria-hidden='true'
-      />
-    )
-  },
-  {
-    name: 'SkedSocial',
-    description: 'Marketing platform',
-    url: 'https://skedsocial.com',
-    logo: (
-      <img
-        src='/images/clients/skedsocial.com.png'
-        alt='Sked Social'
-        width='28'
-        height='28'
-        aria-hidden='true'
-      />
-    )
-  }
-]
-
-const ClientLogo = styled(Flex)`
-  ${theme({ textDecoration: 'none' })};
-  color: inherit;
-  @media (prefers-reduced-motion: no-preference) {
-    @media (hover: hover) and (pointer: fine) {
-      transition: transform ${transition.short};
-
-      &:hover {
-        transform: translateY(-1px);
-      }
-    }
-  }
-
-  &:focus-visible {
-    outline: ${borders[2]} ${colors.link};
-    outline-offset: ${radii[1]};
-    border-radius: ${radii[3]};
-  }
-`
-
-const StatSeparator = styled(Box)`
-  ${theme({ width: '1px', alignSelf: 'stretch', bg: 'black10' })};
-`
-
-const Clients = () => (
-  <Container
-    id='clients'
-    as='section'
-    css={theme({
-      alignItems: 'center',
-      maxWidth: layout.large,
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Caps
-      css={theme({
-        fontSize: [1, 1, 2, 2],
-        fontWeight: 'bold',
-        color: 'black60',
-        letterSpacing: 3
-      })}
-    >
-      Last month usage
-    </Caps>
-    <Flex
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: [3, 4, 0, 0],
-        justifyContent: 'center',
-        alignItems: 'center',
-        gap: [3, 4, 5, 5],
-        maxWidth: layout.large,
-        width: '100%',
-        fontVariantNumeric: 'tabular-nums',
-        flexWrap: ['wrap', 'nowrap', 'nowrap', 'nowrap']
-      })}
-    >
-      {STATS.map(({ value, label }, index) => (
-        <React.Fragment key={label}>
-          <Flex
-            css={theme({
-              flexDirection: 'column',
-              alignItems: 'center',
-              px: [3, 2, 3, 3],
-              mt: index === STATS.length - 1 ? [2, 0, 0, 0] : undefined
-            })}
-          >
-            <Subhead
-              forwardedAs='div'
-              css={theme({
-                fontSize: CLIENTS_STATS_VALUE_FONT_SIZE,
-                fontWeight: 'bold',
-                color: 'black'
-              })}
-            >
-              {value}
-            </Subhead>
-            <Caps
-              css={theme({
-                pt: 1,
-                fontSize: CLIENTS_STATS_LABEL_FONT_SIZE,
-                fontWeight: 'bold',
-                color: 'black80',
-                whiteSpace: 'nowrap',
-                lineHeight: 0
-              })}
-            >
-              {label}
-            </Caps>
-          </Flex>
-          {index < STATS.length - 1 && (
-            <StatSeparator
-              css={theme({
-                display: ['none', 'none', 'block', 'block']
-              })}
-            />
-          )}
-        </React.Fragment>
-      ))}
-    </Flex>
-    <Caps
-      css={theme({
-        pt: [4, 4, 5, 5],
-        fontSize: [1, 1, 2, 2],
-        fontWeight: 'bold',
-        color: 'black60',
-        letterSpacing: 3,
-        pb: [3, 3, 0, 0]
-      })}
-    >
-      some clients
-    </Caps>
-    <Flex
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: [3, 4, 4, 0],
-        flexWrap: ['wrap', 'wrap', 'nowrap', 'nowrap'],
-        justifyContent: 'center',
-        alignItems: 'center',
-        gap: [4, 4, 5, 5],
-        maxWidth: layout.large
-      })}
-    >
-      {CLIENTS.map(({ name, description, logo, url }) => (
-        <ClientLogo
-          as='a'
-          key={name}
-          href={url}
-          target='_blank'
-          rel='noopener noreferrer'
-          aria-label={`Visit ${name}`}
-          css={theme({
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: 1
-          })}
-        >
-          <Box css={theme({ color: 'black' })}>{logo}</Box>
-          <Text
-            css={theme({
-              fontWeight: 'bold',
-              fontSize: 1,
-              color: 'black'
-            })}
-          >
-            {name}
-          </Text>
-          <Text
-            css={theme({ fontSize: 0, color: 'black80', textAlign: 'center' })}
-          >
-            {description}
-          </Text>
-        </ClientLogo>
-      ))}
     </Flex>
   </Container>
 )
@@ -1995,128 +1687,24 @@ const PLAYGROUND_TOOLS = PLAYGROUND_TOOL_PATHS.flatMap(path => {
   return tool ? [tool] : []
 })
 
-const livePulse = keyframes`
-  0%, 62% { color: inherit; }
-  70%, 90% { color: ${ACCENT}; }
-  100% { color: inherit; }
-`
-
-const LiveText = styled('span')`
-  animation: ${livePulse} 1.5s ease-in-out infinite;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-    color: ${ACCENT};
-  }
-`
-
-const Playground = () => {
-  return (
-    <Container
-      as='section'
-      id='playground'
-      css={theme({
-        alignItems: 'center',
-        width: '100%',
-        bg: 'pinky',
-        borderTop: `${borders[1]} ${colors.pinkest}`,
-        borderBottom: `${borders[1]} ${colors.pinkest}`,
-        pt: SECTION_VERTICAL_SPACING,
-        pb: SECTION_VERTICAL_SPACING,
-        px: [1, 1, 5, 5]
-      })}
-    >
-      <Flex
-        css={theme({
-          width: '100%',
-          mx: 'auto',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: 3
-        })}
-      >
-        <Subhead
-          css={theme({
-            textAlign: 'center'
-          })}
-        >
-          Try it <LiveText>live</LiveText>, right now
-        </Subhead>
-        <Caption
-          css={theme({
-            px: [4, 4, 4, 0],
-            maxWidth: layout.large,
-            textAlign: 'center'
-          })}
-        >
-          Skip the setup. Our interactive embed url tool lets you test the embed
-          API instantly — paste any URL, configure options, and copy the ready
-          to paste embed code.
-        </Caption>
-
-        <Flex
-          css={theme({
-            width: '100%',
-            justifyContent: 'center',
-            maxWidth: layout.large,
-            pt: 4,
-            gap: [4, 4, 4, 4],
-            flexDirection: ['column', 'column', 'row', 'row'],
-            alignItems: ['center', 'center', 'stretch', 'stretch']
-          })}
-        >
-          {PLAYGROUND_TOOLS.map(tool => (
-            <Box
-              key={tool.href}
-              css={theme({
-                width: '100%',
-                maxWidth: ['550px', '550px', '720px', '720px'],
-                flex: [null, null, 1, 1]
-              })}
-            >
-              <FeaturedToolCard
-                {...tool}
-                cardCss={{ height: '100%' }}
-                titleCss={{ fontSize: [2, 2, 2, 2] }}
-                descriptionCss={{ color: 'black60' }}
-              />
-            </Box>
-          ))}
-        </Flex>
-      </Flex>
-    </Container>
-  )
-}
+const Playground = () => (
+  <ToolPlayground tools={PLAYGROUND_TOOLS} highlighted>
+    Skip the setup. Our interactive embed url tool lets you test the embed API
+    instantly — paste any URL, configure options, and copy the ready to paste
+    embed code.
+  </ToolPlayground>
+)
 
 const ProductInformation = () => (
-  <Faq
-    title='Product Information'
+  <ProductFaq
+    bg='white'
     caption={
       <>
         Everything you need to know about <LineBreak /> the Microlink Embed API
         and SDK.
       </>
     }
-    css={theme({
-      py: SECTION_VERTICAL_SPACING,
-      bg: 'white',
-      borderTop: `${borders[1]} ${colors.pinkest}`,
-      borderBottom: `${borders[1]} ${colors.pinkest}`
-    })}
-    questions={[
-      ...TOP_FAQ_ITEMS,
-      {
-        question: 'Other questions?',
-        answer: (
-          <>
-            <div>
-              We are always available at{' '}
-              <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>.
-            </div>
-          </>
-        )
-      }
-    ]}
+    questions={[...TOP_FAQ_ITEMS, CONTACT_QUESTION]}
   />
 )
 

@@ -6,7 +6,6 @@ import {
   Crosshair,
   Download,
   Globe,
-  CircleQuestionMark,
   Maximize,
   Settings,
   SquareX,
@@ -28,13 +27,13 @@ import Meta from 'components/elements/Meta/Meta'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
-import Block from 'components/patterns/Block/Block'
 import Caption from 'components/patterns/Caption/Caption'
-import { ScreenshotExtensionBanner } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
+import {
+  ScreenshotExtensionBanner,
+  ScreenshotExtensionPitch
+} from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import Faq from 'components/patterns/Faq/Faq'
-import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
-import Tooltip from 'components/patterns/Tooltip/Tooltip'
 
 import { useLocalStorage } from 'components/hook/use-local-storage'
 import { normalizeApiError } from 'helpers/api-error'
@@ -46,13 +45,9 @@ import {
 
 import {
   PanelSection,
-  SectionLabel,
   OptionLabel,
   GenerateButton,
-  CheckboxLabel,
-  StepCard,
   IconCircle,
-  SectionIcon,
   UseCaseCard,
   ToolLayout,
   OptionsPanelOuter,
@@ -71,6 +66,18 @@ import {
   createThumbnail,
   ApiDocsCard
 } from 'components/pages/screenshot'
+import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
+import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
+import { ApiBanner } from 'components/pages/screenshot/tool/api-banner'
+import { ApiFeatures } from 'components/pages/screenshot/tool/api-features'
+import {
+  SCREENSHOT_SETTINGS,
+  SettingsSection
+} from 'components/pages/screenshot/tool/settings'
+import {
+  SCREENSHOT_API_ANSWER,
+  SCREENSHOT_CACHING_ANSWER
+} from 'components/pages/screenshot/tool/faq-answers'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { useForcedError } from 'components/hook/use-forced-error'
 
@@ -374,60 +381,12 @@ const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
         </PanelSection>
 
         {/* ── Advanced ────────────────────────── */}
-        <Box css={theme({ pb: 3 })}>
-          <SectionLabel>Advanced</SectionLabel>
-
-          <CheckboxLabel>
-            <input
-              type='checkbox'
-              checked={options.adblock}
-              onChange={e =>
-                setOptions(prev => ({ ...prev, adblock: e.target.checked }))}
-            />
-            <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-              Block ads and banners
-            </Text>
-            <Tooltip
-              content={
-                <Tooltip.Content>
-                  Removes all the ads and cookie banners before the rendering
-                </Tooltip.Content>
-              }
-            >
-              <CircleQuestionMark
-                size={16}
-                color={colors.black60}
-                style={{ marginLeft: '6px', marginTop: '5px' }}
-              />
-            </Tooltip>
-          </CheckboxLabel>
-
-          <CheckboxLabel>
-            <input
-              type='checkbox'
-              checked={options.cache}
-              onChange={e =>
-                setOptions(prev => ({ ...prev, cache: e.target.checked }))}
-            />
-            <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-              Use cache
-            </Text>
-            <Tooltip
-              content={
-                <Tooltip.Content>
-                  Uses the cached screenshot if available, otherwise generates a
-                  new one
-                </Tooltip.Content>
-              }
-            >
-              <CircleQuestionMark
-                size={16}
-                color={colors.black60}
-                style={{ marginLeft: '6px', marginTop: '5px' }}
-              />
-            </Tooltip>
-          </CheckboxLabel>
-        </Box>
+        <SettingsSection
+          title='Advanced'
+          settings={SCREENSHOT_SETTINGS}
+          options={options}
+          setOptions={setOptions}
+        />
       </PanelRibbonLayout>
 
       {/* ── Generate ────────────────────────── */}
@@ -727,79 +686,18 @@ const Hero = () => (
 
 /* ─── How It Works ─────────────────────────────────────── */
 
-const HowItWorks = () => (
-  <Container
-    as='section'
-    id='how-it-works'
-    css={theme({
-      alignItems: 'center',
-      width: '100%',
-      py: SECTION_VERTICAL_SPACING
-    })}
+const HowItWorksSection = () => (
+  <HowItWorks
+    title='How to take a full page screenshot of any website'
+    steps={HOW_IT_WORKS}
   >
-    <Subhead
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      How to take a full page screenshot of any website
-    </Subhead>
-    <Flex
-      css={theme({
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        gap: [3, 3, 4, 4],
-        pt: [2, 2, 3, 3]
-      })}
-    >
-      {HOW_IT_WORKS.map(({ icon: Icon, title, description }) => (
-        <StepCard key={title}>
-          <SectionIcon icon={Icon} />
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 2, fontSize: 0 })}>
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </StepCard>
-      ))}
-    </Flex>
-    <Caption
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: [1, 1, 3, 3],
-        pb: [3, 3, 4, 4],
-        maxWidth: layout.large
-      })}
-    >
-      <Text css={theme({ fontSize: 3, color: 'black' })}>
-        Wondering how we deliver this quality for free?
-      </Text>
-      <Text
-        css={theme({ fontSize: 2, color: 'black80', lineHeight: 2, mt: 2 })}
-      >
-        This tool runs on <b>Microlink's</b>{' '}
-        <Link href='/screenshot'>screenshot API</Link>—the same infrastructure
-        processing millions of screenshots per week for paying customers. You
-        get enterprise performance at no cost.
-      </Text>
-    </Caption>
-
+    <FreeToolNote />
     <ScreenshotExtensionBanner
       description={
-        <>
-          Skip the tab switching — the <b>Microlink Web Page Screenshots</b>{' '}
-          extension captures full-page screenshots straight from Chrome&apos;s
-          side panel, powered by the same{' '}
-          <Link href='/screenshot'>Screenshot API</Link> as this tool. Capture,
-          annotate, and download — single or up to 50 in bulk.
-        </>
+        <ScreenshotExtensionPitch captures="full-page screenshots straight from Chrome's side panel" />
       }
     />
-  </Container>
+  </HowItWorks>
 )
 
 /* ─── Explanation ────────────────────────────────────── */
@@ -873,76 +771,6 @@ const Explanation = () => (
       ))}
     </Box>
   </Container>
-)
-
-/* ─── Banner ─────────────────────────────────────────── */
-
-const Banner = () => (
-  <Block
-    forwardedAs='section'
-    id='pricing'
-    flexDirection='column'
-    css={theme({
-      px: 4,
-      maxHeight: '800px',
-      py: SECTION_VERTICAL_SPACING,
-      width: '100%',
-      overflow: 'hidden',
-      backgroundImage: `radial-gradient(
-        circle at center right,
-        #850ba7 0%,
-        #850ba7 48%,
-        #a31b91 48%,
-        #a31b91 52%,
-        #c12a78 52%,
-        #c12a78 65%,
-        #df3a61 65%,
-        #df3a61 79%,
-        #fd494a 79%,
-        #fd494a 100%
-      )`,
-      borderTop: `${borders[1]} ${colors.white20}`,
-      borderBottom: `${borders[1]} ${colors.white20}`
-    })}
-    blockOne={
-      <Flex
-        css={{
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center'
-        }}
-      >
-        <Subhead css={theme({ color: 'white' })}>
-          Need it at scale?{' '}
-          <span css={theme({ display: 'block', color: 'white60' })}>
-            Use the Screenshot API
-          </span>
-        </Subhead>
-      </Flex>
-    }
-    blockTwo={
-      <Flex
-        css={theme({
-          pt: [4, 4, 5, 5],
-          justifyContent: 'center',
-          alignItems: 'flex-start',
-          maxHeight: ['200px', '300px', '400px', '650px'],
-          overflow: 'hidden'
-        })}
-        style={{ fontVariantNumeric: 'tabular-nums' }}
-      >
-        <Link href='/screenshot' aria-label='Microlink Screenshot API'>
-          <img
-            css={theme({
-              width: ['300px', '500px', '700px', '900px']
-            })}
-            src='/images/screenshot-tool-landing.png'
-            alt='Microlink Screenshot API landing'
-          />
-        </Link>
-      </Flex>
-    }
-  />
 )
 
 /* ─── Use Cases ───────────────────────────────────────── */
@@ -1119,44 +947,11 @@ const ProductInformation = () => (
       },
       {
         question: 'Do you offer a screenshot API?',
-        answer: (
-          <>
-            <div>
-              Absolutely. The tool is built on the{' '}
-              <Link href='/screenshot'>Microlink Screenshot API</Link>, which
-              provides a simple REST endpoint. Integrate with any language —
-              Node.js, Python, Ruby, or plain cURL.
-            </div>
-            <div>
-              Use the <Link href='/integrations/sdk'>Microlink SDK</Link> for
-              Node.js, or hit the API directly from any HTTP client. Check the{' '}
-              <Link href='/docs/guides/screenshot/embedding'>
-                embedding guide
-              </Link>{' '}
-              for delivery and integration patterns.
-            </div>
-          </>
-        )
+        answer: SCREENSHOT_API_ANSWER
       },
       {
         question: 'How does caching work?',
-        answer: (
-          <>
-            <div>
-              Screenshots are cached on our global CDN by default. Cached
-              responses are served instantly and{' '}
-              <b>don't count against your limit</b>. It lasts for 24 hours.
-            </div>
-            <div>
-              We only recommend turning off the cache if you need to take a
-              screenshot of a page that changes frequently. Read the{' '}
-              <Link href='/docs/guides/screenshot/caching-and-performance'>
-                caching and performance guide
-              </Link>{' '}
-              for advanced strategies.
-            </div>
-          </>
-        )
+        answer: SCREENSHOT_CACHING_ANSWER
       },
       {
         question: 'Any question or issue?',
@@ -1260,35 +1055,17 @@ const WebsiteScreenshotPage = () => (
   <Layout>
     <Hero />
     <ScreenshotTool />
-    <HowItWorks />
+    <HowItWorksSection />
     <Explanation />
     <UseCases />
-    <Banner />
-    <Features
-      css={theme({ px: 4, py: SECTION_VERTICAL_SPACING })}
-      title={
-        <Subhead css={{ width: '100%', textAlign: 'left' }}>
-          Automate full-page captures at scale{' '}
-          <span
-            css={{
-              display: 'block',
-              color: '#fd494a',
-              width: '100%',
-              textAlign: 'left'
-            }}
-          >
-            with no infrastructure to run.
-          </span>
-        </Subhead>
-      }
-      caption={
-        <>
-          No servers to maintain, no load balancers, no paying for capacity you
-          don't use. Microlink lets you spend more time building and less time
-          configuring — easy integration via{' '}
-          <Link href='/screenshot'>Screenshot API</Link>.
-        </>
-      }
+    <ApiBanner
+      title='Need it at scale?'
+      highlight='Use the Screenshot API'
+      imageAlt='Microlink Screenshot API landing'
+    />
+    <ApiFeatures
+      title='Automate full-page captures at scale'
+      highlight='with no infrastructure to run.'
       features={FEATURES_LIST}
     />
     <ApiDocsCard

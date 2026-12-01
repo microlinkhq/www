@@ -5,12 +5,8 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import { useDemoUi } from 'components/hook/use-demo-ui'
 import { HERO_LAYOUT } from '../shared'
-import {
-  ensureProtocol,
-  handleProtocolPaste,
-  stripForDisplay,
-  stripProtocol
-} from './url'
+import { stripProtocol } from 'helpers/strip-protocol'
+import { ensureProtocol, handleProtocolPaste, stripForDisplay } from './url'
 import { addToHistory, MAX_HISTORY } from './history'
 import { BrowserToolbar } from './browser-toolbar'
 import { Footer } from './footer'

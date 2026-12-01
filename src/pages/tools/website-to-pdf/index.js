@@ -10,7 +10,6 @@ import React, { useState, useCallback, useEffect, useRef } from 'react'
 import {
   FileText,
   Globe,
-  ArrowRight,
   CircleQuestionMark,
   Settings,
   Download,
@@ -18,14 +17,9 @@ import {
   Check,
   ChevronDown,
   ExternalLink,
-  Code,
   Loader,
   Zap
 } from 'lucide-react'
-import {
-  ReactCompareSlider,
-  ReactCompareSliderImage
-} from 'react-compare-slider'
 import isUrl from 'is-url-http/lightweight'
 import prependHttp from 'prepend-http'
 import styled, { keyframes } from 'styled-components'
@@ -42,7 +36,6 @@ import Heading from 'components/elements/Heading'
 import Input from 'components/elements/Input/Input'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
-import Select from 'components/elements/Select/Select'
 import Spinner from 'components/elements/Spinner'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
@@ -72,19 +65,16 @@ import { CDN_EDGES } from 'helpers/cdn-edges'
 import { trackEvent } from 'helpers/gtag'
 
 import {
+  ApiDocsCard,
   PanelSection,
-  SectionLabel,
   OptionLabel,
   GenerateButton,
-  CheckboxLabel,
-  SectionIcon,
   UseCaseCard,
   ToolLayout,
   OptionsPanelOuter,
   PreviewOuter,
   PanelRibbonLayout,
   StickyGenerateWrapper,
-  SegmentedControl,
   ActionButton,
   PreviewCanvas,
   SkeletonPulse,
@@ -97,109 +87,19 @@ import {
   MAX_HISTORY_ITEMS,
   HISTORY_MAX_AGE_MS
 } from 'components/pages/screenshot'
+import { SettingsSection } from 'components/pages/screenshot/tool/settings'
+import { ExtensionPricing } from 'components/pages/pdf/tool/extension-pricing'
+import { PdfHowItWorks } from 'components/pages/pdf/tool/how-it-works'
+import { PageSetup } from 'components/pages/pdf/tool/page-setup'
+import { PDF_SETTINGS } from 'components/pages/pdf/tool/settings'
+import { SettingsCompareSlider } from 'components/pages/pdf/tool/settings-compare-slider'
+import { UseCases } from 'components/pages/screenshot/tool/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { useForcedError } from 'components/hook/use-forced-error'
-
-/* ─── Compare Slider ──────────────────────────────────── */
-
-const CompareSliderBlock = styled('span')`
-  display: block;
-  ${theme({
-    mt: 3,
-    mb: 3,
-    mx: 'auto',
-    width: ['100%', '100%', '80%', '80%'],
-    borderRadius: 3,
-    overflow: 'hidden',
-    border: 1,
-    borderColor: 'black10',
-    lineHeight: 0
-  })}
-`
-
-const CompareSliderFooter = styled('span')`
-  display: flex;
-  ${theme({
-    justifyContent: 'space-between',
-    px: 3,
-    py: 2,
-    bg: 'white',
-    borderTop: 1,
-    borderTopColor: 'black10',
-    fontSize: 1,
-    color: 'black80',
-    lineHeight: 2
-  })}
-`
-
-const SettingsCompareSlider = () => {
-  const [activeLabel, setActiveLabel] = useState(null)
-
-  const handlePositionChange = useCallback(position => {
-    if (position < 49) setActiveLabel('print')
-    else if (position > 51) setActiveLabel('screen')
-    else setActiveLabel(null)
-  }, [])
-
-  return (
-    <CompareSliderBlock>
-      <ReactCompareSlider
-        onPositionChange={handlePositionChange}
-        itemOne={
-          <ReactCompareSliderImage
-            src='/images/pdf-example-screen.jpg'
-            alt='PDF generated with Screen View — web layout preserved'
-          />
-        }
-        itemTwo={
-          <ReactCompareSliderImage
-            src='/images/pdf-example-print.jpg'
-            alt='PDF generated with Print Version — print-optimized layout'
-          />
-        }
-      />
-      <CompareSliderFooter>
-        <span
-          style={{ color: activeLabel === 'print' ? colors.link : undefined }}
-        >
-          ← <b>Print Version</b>
-        </span>
-        <span
-          style={{ color: activeLabel === 'screen' ? colors.link : undefined }}
-        >
-          <b>Screen View</b> →
-        </span>
-      </CompareSliderFooter>
-    </CompareSliderBlock>
-  )
-}
 
 /* ─── Constants ────────────────────────────────────────── */
 
 const PDF_HISTORY_KEY = 'pdf-history'
-
-const FORMAT_OPTIONS = [
-  { value: 'A4', label: 'A4 (210 × 297 mm)' },
-  { value: 'Letter', label: 'Letter (8.5 × 11 in)' },
-  { value: 'Legal', label: 'Legal (8.5 × 14 in)' },
-  { value: 'Tabloid', label: 'Tabloid (11 × 17 in)' },
-  { value: 'A0', label: 'A0 (841 × 1189 mm)' },
-  { value: 'A1', label: 'A1 (594 × 841 mm)' },
-  { value: 'A2', label: 'A2 (420 × 594 mm)' },
-  { value: 'A3', label: 'A3 (297 × 420 mm)' },
-  { value: 'A5', label: 'A5 (148 × 210 mm)' },
-  { value: 'A6', label: 'A6 (105 × 148 mm)' }
-]
-
-const ORIENTATION_OPTIONS = [
-  { value: 'portrait', label: 'Portrait' },
-  { value: 'landscape', label: 'Landscape' }
-]
-
-const MEDIA_TYPE_OPTIONS = [
-  { value: 'screen', label: 'Screen View' },
-  { value: 'print', label: 'Print Version' }
-]
 
 const FEATURES_LIST = [
   {
@@ -532,205 +432,16 @@ const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
       <PanelRibbonLayout>
         {/* ── Page Setup ─────────────────────── */}
         <PanelSection>
-          <Box css={theme({ pb: '12px' })}>
-            <OptionLabel as='span'>Paper Format</OptionLabel>
-            <Select
-              id='pdf-format'
-              aria-label='Paper format'
-              value={options.format}
-              onChange={e =>
-                setOptions(prev => ({ ...prev, format: e.target.value }))}
-              css={theme({ width: '100%', fontSize: 1, bg: 'white' })}
-            >
-              {FORMAT_OPTIONS.map(({ value, label }) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </Select>
-          </Box>
-
-          <Box>
-            <OptionLabel as='span'>Orientation</OptionLabel>
-            <SegmentedControl
-              name='Orientation'
-              options={ORIENTATION_OPTIONS}
-              value={options.landscape ? 'landscape' : 'portrait'}
-              onChange={val =>
-                setOptions(prev => ({
-                  ...prev,
-                  landscape: val === 'landscape'
-                }))}
-            />
-          </Box>
-
-          <Box css={theme({ mt: 3 })}>
-            <Box css={{ display: 'flex', alignItems: 'center' }}>
-              <OptionLabel as='span' css={{ marginBottom: 0 }}>
-                PDF Appearance
-              </OptionLabel>
-              <Tooltip
-                content={
-                  <Tooltip.Content>
-                    <b>Screen View</b> is a perfect visual match of your current
-                    digital display. <b>Print Version</b> is optimized for
-                    paper, hiding non-essential web elements.
-                  </Tooltip.Content>
-                }
-              >
-                <CircleQuestionMark
-                  size={16}
-                  color={colors.black60}
-                  style={{ marginLeft: '6px' }}
-                />
-              </Tooltip>
-            </Box>
-            <SegmentedControl
-              name='PDF Appearance'
-              options={MEDIA_TYPE_OPTIONS}
-              value={options.mediaType}
-              onChange={val =>
-                setOptions(prev => ({ ...prev, mediaType: val }))}
-            />
-          </Box>
-
-          <Box css={theme({ mt: 3 })}>
-            <Box css={{ display: 'flex', alignItems: 'center' }}>
-              <OptionLabel as='span' css={{ marginBottom: 0 }}>
-                Zoom scale
-              </OptionLabel>
-              <Tooltip
-                content={
-                  <Tooltip.Content>
-                    If the text in the PDF appears too small or too large,
-                    adjust this value to scale the page content up or down.
-                  </Tooltip.Content>
-                }
-              >
-                <CircleQuestionMark
-                  size={16}
-                  color={colors.black60}
-                  style={{ marginLeft: '6px' }}
-                />
-              </Tooltip>
-            </Box>
-            <Flex css={theme({ alignItems: 'center', gap: 2, pt: 2 })}>
-              <input
-                id='pdf-scale-range'
-                type='range'
-                min='0.1'
-                max='2'
-                step='0.1'
-                value={options.scale || '0.6'}
-                onChange={e =>
-                  setOptions(prev => ({ ...prev, scale: e.target.value }))}
-                aria-label='PDF zoom scale'
-                style={{ flex: 1, accentColor: colors.link }}
-              />
-              <Input
-                label='Scale'
-                id='pdf-scale'
-                type='number'
-                inputMode='decimal'
-                step='0.1'
-                min='0.1'
-                max='2'
-                value={options.scale}
-                onChange={e =>
-                  setOptions(prev => ({ ...prev, scale: e.target.value }))}
-                labelCss={{ width: '96px', flexShrink: 0 }}
-                css={theme({ width: '100%', fontSize: 1 })}
-              />
-            </Flex>
-          </Box>
+          <PageSetup options={options} setOptions={setOptions} />
         </PanelSection>
 
         {/* ── Preferences ────────────────────── */}
-        <Box css={theme({ pb: 3 })}>
-          <SectionLabel>Preferences</SectionLabel>
-
-          <CheckboxLabel>
-            <input
-              type='checkbox'
-              checked={options.adblock}
-              onChange={e =>
-                setOptions(prev => ({ ...prev, adblock: e.target.checked }))}
-            />
-            <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-              Block ads and banners
-            </Text>
-            <Tooltip
-              content={
-                <Tooltip.Content>
-                  Removes all the ads and cookie banners before generating the
-                  PDF
-                </Tooltip.Content>
-              }
-            >
-              <CircleQuestionMark
-                size={16}
-                color={colors.black60}
-                style={{ marginLeft: '6px', marginTop: '5px' }}
-              />
-            </Tooltip>
-          </CheckboxLabel>
-
-          <CheckboxLabel>
-            <input
-              type='checkbox'
-              checked={options.cache}
-              onChange={e =>
-                setOptions(prev => ({ ...prev, cache: e.target.checked }))}
-            />
-            <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-              Use cache
-            </Text>
-            <Tooltip
-              content={
-                <Tooltip.Content>
-                  Uses the cached PDF if available, otherwise generates a new
-                  one
-                </Tooltip.Content>
-              }
-            >
-              <CircleQuestionMark
-                size={16}
-                color={colors.black60}
-                style={{ marginLeft: '6px', marginTop: '5px' }}
-              />
-            </Tooltip>
-          </CheckboxLabel>
-
-          <CheckboxLabel>
-            <input
-              type='checkbox'
-              checked={options.waitForLoad}
-              onChange={e =>
-                setOptions(prev => ({
-                  ...prev,
-                  waitForLoad: e.target.checked
-                }))}
-            />
-            <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-              Wait for full load
-            </Text>
-            <Tooltip
-              content={
-                <Tooltip.Content>
-                  Adds extra time for lazy images, animations, and dynamic
-                  content to finish loading. Produces more complete PDFs but
-                  takes longer.
-                </Tooltip.Content>
-              }
-            >
-              <CircleQuestionMark
-                size={16}
-                color={colors.black60}
-                style={{ marginLeft: '6px', marginTop: '5px' }}
-              />
-            </Tooltip>
-          </CheckboxLabel>
-        </Box>
+        <SettingsSection
+          title='Preferences'
+          settings={PDF_SETTINGS}
+          options={options}
+          setOptions={setOptions}
+        />
 
         {/* ── Advanced (collapsible) ─────────── */}
         <PanelSection>
@@ -1439,111 +1150,10 @@ const Hero = () => (
 /* ─── How It Works ─────────────────────────────────────── */
 
 const HowItWorks = () => (
-  <Container
-    as='section'
-    id='how-it-works'
-    css={theme({
-      alignItems: 'center',
-      width: '100%',
-      py: SECTION_VERTICAL_SPACING
-    })}
+  <PdfHowItWorks
+    title='How to save a webpage as PDF online'
+    steps={HOW_IT_WORKS}
   >
-    <Subhead
-      css={theme({
-        pt: [3, 3, 4, 4],
-        pb: [2, 2, 3, 3],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      How to save a webpage as PDF online
-    </Subhead>
-    <Box
-      css={theme({
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 0,
-        pt: [3, 3, 4, 4],
-        maxWidth: layout.normal,
-        px: [3, 3, 0, 0],
-        width: '100%'
-      })}
-    >
-      {HOW_IT_WORKS.map((step, index) => (
-        <Flex
-          key={step.title}
-          css={theme({
-            gap: 3,
-            alignItems: 'stretch',
-            pb: index < HOW_IT_WORKS.length - 1 ? 0 : 0
-          })}
-        >
-          <Flex
-            css={{
-              flexShrink: 0,
-              flexDirection: 'column',
-              alignItems: 'center',
-              width: '24px'
-            }}
-          >
-            <Text
-              css={theme({
-                fontWeight: 'bold',
-                fontSize: '16px',
-                color: 'black30',
-                fontFamily: 'mono',
-                lineHeight: 0,
-                mt: '1px'
-              })}
-            >
-              {`0${index + 1}`}
-            </Text>
-            {index < HOW_IT_WORKS.length - 1 && (
-              <Box
-                css={theme({
-                  flex: 1,
-                  width: '1px',
-                  bg: 'black10',
-                  mt: 2,
-                  mb: 2
-                })}
-              />
-            )}
-          </Flex>
-          <Box
-            css={theme({
-              flex: 1,
-              minWidth: 0,
-              pb: 4
-            })}
-          >
-            <Text
-              as='h3'
-              css={theme({
-                fontWeight: 'bold',
-                fontSize: '18px',
-                color: 'black',
-                lineHeight: 0,
-                m: 0
-              })}
-            >
-              {step.title}
-            </Text>
-            <Text
-              css={theme({
-                fontSize: 1,
-                color: 'black80',
-                lineHeight: 2,
-                pt: 2
-              })}
-            >
-              {step.description}
-            </Text>
-          </Box>
-        </Flex>
-      ))}
-    </Box>
-
     <ChromeExtensionBanner
       description={
         <>
@@ -1640,7 +1250,7 @@ const HowItWorks = () => (
         </Text>
       </Box>
     </Flex>
-  </Container>
+  </PdfHowItWorks>
 )
 
 /* ─── Explanation ────────────────────────────────────── */
@@ -1766,95 +1376,6 @@ const Banner = () => (
   />
 )
 
-/* ─── Use Cases ───────────────────────────────────────── */
-
-const UseCases = () => (
-  <Container
-    as='section'
-    id='use-cases'
-    css={theme({
-      alignItems: 'center',
-      maxWidth: [layout.normal, layout.normal, layout.large, layout.large],
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead variant='gradient'>Who saves web pages as PDF?</Subhead>
-    <Caption css={theme({ pt: [3, 3, 4, 4], maxWidth: layout.large })}>
-      From archiving internet pages to converting HTML to PDF at scale,
-      webpage-to-PDF conversion powers workflows across every industry.
-    </Caption>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [4, 4, 5, 5],
-        width: '100%'
-      })}
-    >
-      {USE_CASES.map(({ title, items, link }) => (
-        <Box
-          key={title}
-          css={theme({
-            p: 4,
-            border: 1,
-            borderColor: 'black10',
-            borderRadius: 3,
-            bg: 'white'
-          })}
-        >
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 3, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Box
-            as='ul'
-            css={{
-              padding: 0,
-              margin: 0,
-              listStyle: 'none',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: space[2]
-            }}
-          >
-            {items.map(item => (
-              <Flex
-                key={item}
-                as='li'
-                css={{
-                  alignItems: 'baseline',
-                  gap: space[2]
-                }}
-              >
-                <ArrowRight
-                  size={12}
-                  css={{ flexShrink: 0, position: 'relative', top: 1 }}
-                />
-                <Text
-                  css={theme({
-                    fontSize: 1,
-                    color: 'black60',
-                    lineHeight: 2
-                  })}
-                >
-                  {item}
-                </Text>
-              </Flex>
-            ))}
-          </Box>
-          {link && (
-            <Box css={theme({ pt: 3 })}>
-              <Link href={link.href} aria-label={link.alt}>
-                {link.text}
-              </Link>
-            </Box>
-          )}
-        </Box>
-      ))}
-    </Box>
-  </Container>
-)
-
 /* ─── Product Information (FAQ) ────────────────────────── */
 
 const ProductInformation = () => (
@@ -1957,11 +1478,7 @@ const ProductInformation = () => (
               side panel. Paste up to <b>100 links</b>, pick your PDF options,
               and download every document bundled in a single ZIP archive.
             </div>
-            <div>
-              It&apos;s free to install and includes {KEYLESS_REQUESTS_PER_DAY}{' '}
-              conversions per day. A <Link href='/pdf'>Microlink PDF API</Link>{' '}
-              subscription unlocks up to <b>46,000 conversions per month</b>.
-            </div>
+            <ExtensionPricing />
           </>
         )
       },
@@ -2043,48 +1560,6 @@ const ProductInformation = () => (
       }
     ]}
   />
-)
-
-/* ─── API Docs Card ────────────────────────────────────── */
-
-const PdfApiDocsCard = () => (
-  <Container
-    as='section'
-    id='api-docs'
-    css={theme({
-      alignItems: 'center',
-      maxWidth: [layout.normal, layout.normal, layout.large, layout.large],
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Box
-      css={theme({
-        width: '100%',
-        p: [3, 4],
-        borderRadius: 3,
-        textAlign: 'center'
-      })}
-    >
-      <Flex css={theme({ justifyContent: 'center', pb: 4 })}>
-        <SectionIcon icon={Code} />
-      </Flex>
-      <Subhead>HTML to PDF API documentation</Subhead>
-      <Caption css={theme({ pt: 3, maxWidth: layout.normal, mx: 'auto' })}>
-        Convert any URL to a PDF document programmatically. Explore the full API
-        reference, SDKs for every language, and ready-to-use code snippets.
-      </Caption>
-      <Flex
-        css={theme({
-          pt: [3, 3, 4, 4],
-          justifyContent: 'center',
-          gap: 3,
-          flexWrap: 'wrap'
-        })}
-      >
-        <ArrowLink href='/docs/guides/pdf'>Getting started</ArrowLink>
-      </Flex>
-    </Box>
-  </Container>
 )
 
 /* ─── Page Head (SEO) ──────────────────────────────────── */
@@ -2228,7 +1703,12 @@ const WebsiteToPdfPage = () => (
     <PdfTool />
     <HowItWorks />
     <Explanation />
-    <UseCases />
+    <UseCases
+      title='Who saves web pages as PDF?'
+      caption='From archiving internet pages to converting HTML to PDF at scale, webpage-to-PDF conversion powers workflows across every industry.'
+      captionMaxWidth={layout.large}
+      useCases={USE_CASES}
+    />
     <Banner />
     <Features
       css={theme({ px: 4, py: SECTION_VERTICAL_SPACING })}
@@ -2256,7 +1736,11 @@ const WebsiteToPdfPage = () => (
       }
       features={FEATURES_LIST}
     />
-    <PdfApiDocsCard />
+    <ApiDocsCard
+      title='HTML to PDF API documentation'
+      description='Convert any URL to a PDF document programmatically. Explore the full API reference, SDKs for every language, and ready-to-use code snippets.'
+      guideHref='/docs/guides/pdf'
+    />
     <ProductInformation />
   </Layout>
 )

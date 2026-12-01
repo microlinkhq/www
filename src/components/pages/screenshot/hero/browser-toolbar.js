@@ -5,7 +5,6 @@ import {
   colors,
   fontSizes,
   radii,
-  shadows,
   space,
   theme,
   transition
@@ -13,8 +12,8 @@ import {
 import { Terminal as TerminalIcon } from 'lucide-react'
 import Button from 'components/elements/Button/Button'
 import Flex from 'components/elements/Flex'
-import { stripProtocol } from './url'
-import { AddressBar, AddressInput, AddressPrompt } from './address-bar'
+import { AddressBar } from 'components/patterns/BrowserToolbar/AddressBar'
+import { NavButtons } from 'components/patterns/BrowserToolbar/NavButtons'
 
 const NerdButton = styled(Button)`
   &&& {
@@ -67,105 +66,12 @@ const BrowserHeader = styled(Flex)`
   border-bottom: ${borders[1]} ${colors.black05};
 `
 
-const NavButtons = styled(Flex)`
-  ${theme({ alignItems: 'center', gap: 1, flexShrink: 0 })};
-`
-
-const NavArrow = styled('button')`
-  ${theme({
-    bg: 'transparent',
-    p: 1,
-    color: 'gray5',
-    display: 'flex',
-    alignItems: 'center',
-    borderRadius: 1,
-    lineHeight: 0
-  })};
-  border: none;
-  cursor: default;
-  transition: color ${transition.short}, background ${transition.short},
-    border-color ${transition.short};
-
-  &:not(:disabled) {
-    cursor: pointer;
-    color: ${colors.gray7};
-
-    &:hover {
-      color: ${colors.gray8};
-      background: ${colors.gray1};
-    }
-
-    &:active {
-      color: ${colors.black60};
-    }
-  }
-
-  &:focus-visible {
-    outline: ${borders[2]} ${colors.black40};
-    outline-offset: ${radii[1]};
-  }
-`
-
-const HistoryDropdown = styled('div')`
-  ${theme({ position: 'absolute', borderRadius: 4, bg: 'white' })};
-  top: calc(100% + ${space[1]});
-  left: 0;
-  right: 0;
-  border: ${borders[1]} ${colors.black20};
-  overflow: hidden;
-  box-shadow: ${shadows[4]};
-  z-index: 10;
-`
-
-const HistoryItem = styled('button')`
-  ${theme({
-    width: '100%',
-    minWidth: '0',
-    bg: 'transparent',
-    p: 2,
-    display: 'flex',
-    alignItems: 'center',
-    gap: 2,
-    color: 'black70',
-    fontSize: 0,
-    fontFamily: 'sans'
-  })};
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  font-weight: 500;
-  transition: background ${transition.short}, color ${transition.short};
-
-  span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    min-width: 0;
-    flex: 1;
-  }
-
-  svg {
-    flex-shrink: 0;
-  }
-
-  &:hover,
-  &:focus-visible {
-    background: ${colors.blue0};
-    color: ${colors.black};
-    outline: none;
-  }
-
-  & + & {
-    border-top: ${borders[1]} ${colors.black10};
-  }
-`
-
 export const BrowserToolbar = ({
   navIndex,
   navStack,
   handleBack,
   handleForward,
-  ui: { isGlowing, isAttractMode, isPulsing, isFocused, hasInteracted },
+  ui,
   inputRef,
   displayValue,
   handleChange,
@@ -174,145 +80,32 @@ export const BrowserToolbar = ({
   handleBlur,
   handleKeyDown,
   history,
+  activeIndex,
   handleHistoryClick,
   showNerdStats,
   handleNerdClick
 }) => (
   <BrowserHeader>
-    <NavButtons>
-      <NavArrow
-        type='button'
-        aria-label='Go back'
-        disabled={navIndex === 0}
-        onClick={handleBack}
-      >
-        <svg
-          width='7'
-          height='12'
-          viewBox='0 0 7 12'
-          fill='none'
-          aria-hidden='true'
-        >
-          <path
-            d='M6 1L1 6l5 5'
-            stroke='currentColor'
-            strokeWidth='1.5'
-            strokeLinecap='round'
-            strokeLinejoin='round'
-          />
-        </svg>
-      </NavArrow>
-      <NavArrow
-        type='button'
-        aria-label='Go forward'
-        disabled={navIndex >= navStack.length - 1}
-        onClick={handleForward}
-      >
-        <svg
-          width='7'
-          height='12'
-          viewBox='0 0 7 12'
-          fill='none'
-          aria-hidden='true'
-        >
-          <path
-            d='M1 1l5 5-5 5'
-            stroke='currentColor'
-            strokeWidth='1.5'
-            strokeLinecap='round'
-            strokeLinejoin='round'
-          />
-        </svg>
-      </NavArrow>
-    </NavButtons>
+    <NavButtons
+      navIndex={navIndex}
+      navStack={navStack}
+      handleBack={handleBack}
+      handleForward={handleForward}
+      outlineOffset={radii[1]}
+    />
     <AddressBar
-      className='address-bar'
-      $glowing={isGlowing}
-      $active={isAttractMode}
-      $isPulsing={isPulsing}
-    >
-      <svg
-        width='11'
-        height='13'
-        viewBox='0 0 11 13'
-        fill='none'
-        aria-hidden='true'
-        css={theme({ flexShrink: 0 })}
-      >
-        <rect
-          x='1'
-          y='5.5'
-          width='9'
-          height='7'
-          rx='1.5'
-          fill={colors.black40}
-        />
-        <path
-          d='M3 5.5V3.5a2.5 2.5 0 015 0v2'
-          stroke={colors.black40}
-          strokeWidth='1.4'
-          strokeLinecap='round'
-        />
-      </svg>
-      <AddressInput
-        ref={inputRef}
-        $active={isFocused || isAttractMode}
-        type='url'
-        size='1'
-        value={displayValue}
-        onChange={handleChange}
-        onPaste={handlePaste}
-        onFocus={handleFocus}
-        onBlur={handleBlur}
-        onKeyDown={handleKeyDown}
-        aria-label='Browser address bar'
-        spellCheck={false}
-        autoComplete='off'
-        autoCorrect='off'
-        autoCapitalize='off'
-      />
-      <AddressPrompt $visible={!isFocused && !hasInteracted} aria-hidden='true'>
-        <span className='address-prompt__arrow'>←</span>
-        <span className='address-prompt__label'>Type any URL</span>
-      </AddressPrompt>
-
-      {isFocused && history.length > 0 && (
-        <HistoryDropdown role='listbox' aria-label='Recent URLs'>
-          {history.map(url => (
-            <HistoryItem
-              key={url}
-              role='option'
-              type='button'
-              onMouseDown={e => e.preventDefault()}
-              onClick={() => handleHistoryClick(url)}
-            >
-              <svg
-                width='12'
-                height='12'
-                viewBox='0 0 12 12'
-                fill='none'
-                aria-hidden='true'
-              >
-                <circle
-                  cx='5'
-                  cy='5'
-                  r='3.5'
-                  stroke={colors.black40}
-                  strokeWidth='1.3'
-                />
-                <path
-                  d='M8 8l2 2'
-                  stroke={colors.black40}
-                  strokeWidth='1.3'
-                  strokeLinecap='round'
-                />
-              </svg>
-              <span>{stripProtocol(url)}</span>
-            </HistoryItem>
-          ))}
-        </HistoryDropdown>
-      )}
-    </AddressBar>
+      ui={ui}
+      inputRef={inputRef}
+      displayValue={displayValue}
+      handleChange={handleChange}
+      handlePaste={handlePaste}
+      handleFocus={handleFocus}
+      handleBlur={handleBlur}
+      handleKeyDown={handleKeyDown}
+      history={history}
+      activeIndex={activeIndex}
+      handleHistoryClick={handleHistoryClick}
+    />
     <NerdButton
       $active={showNerdStats}
       type='button'

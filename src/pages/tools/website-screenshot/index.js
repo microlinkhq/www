@@ -8,22 +8,13 @@ import {
   SECTION_VERTICAL_SPACING
 } from 'theme'
 import React, { useState, useCallback, useEffect } from 'react'
-import {
-  Camera,
-  Globe,
-  ArrowRight,
-  CircleQuestionMark,
-  Link2,
-  Settings,
-  Download
-} from 'lucide-react'
+import { Camera, Globe, Settings, Download } from 'lucide-react'
 import isUrl from 'is-url-http/lightweight'
 import prependHttp from 'prepend-http'
 import styled from 'styled-components'
 import microlink from 'helpers/microlink'
 
 import Box from 'components/elements/Box'
-import Caps from 'components/elements/Caps'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
@@ -31,17 +22,12 @@ import Input from 'components/elements/Input/Input'
 import LineBreak from 'components/elements/LineBreak'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
-import Select from 'components/elements/Select/Select'
-import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
-import Block from 'components/patterns/Block/Block'
 import Caption from 'components/patterns/Caption/Caption'
 import { ScreenshotExtensionBanner } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import Faq from 'components/patterns/Faq/Faq'
-import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
-import Tooltip from 'components/patterns/Tooltip/Tooltip'
 
 import {
   extractNerdStats,
@@ -54,13 +40,8 @@ import { trackEvent } from 'helpers/gtag'
 
 import {
   PanelSection,
-  SectionLabel,
   OptionLabel,
   GenerateButton,
-  CheckboxLabel,
-  StepCard,
-  SectionIcon,
-  UseCaseCard,
   ToolLayout,
   OptionsPanelOuter,
   PreviewOuter,
@@ -76,6 +57,28 @@ import {
   FORMAT_OPTIONS,
   MOBILE_BP
 } from 'components/pages/screenshot'
+import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
+import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
+import { ApiBanner } from 'components/pages/screenshot/tool/api-banner'
+import { ApiFeatures } from 'components/pages/screenshot/tool/api-features'
+import { ReasonsToUse } from 'components/pages/screenshot/tool/reasons-to-use'
+import {
+  CheckboxField,
+  SCREENSHOT_SETTINGS,
+  SettingsSection
+} from 'components/pages/screenshot/tool/settings'
+import {
+  SCREENSHOT_API_ANSWER,
+  SCREENSHOT_CACHING_ANSWER
+} from 'components/pages/screenshot/tool/faq-answers'
+import { UseCases } from 'components/pages/screenshot/tool/use-cases'
+import {
+  getClosestAspectRatioOption,
+  getHeightFromWidth,
+  getWidthFromHeight,
+  parseAspectRatio
+} from 'components/pages/screenshot/tool/viewport/aspect-ratio'
+import { ViewportField } from 'components/pages/screenshot/tool/viewport/viewport-field'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { useForcedError } from 'components/hook/use-forced-error'
 
@@ -127,51 +130,6 @@ const DEVICE_OPTIONS = [
   { value: 'tablet', label: 'Tablet' },
   { value: 'mobile', label: 'Mobile' }
 ]
-
-const ASPECT_RATIO_OPTIONS = [
-  { value: '16:9', label: '16:9' },
-  { value: '4:3', label: '4:3' },
-  { value: '1:1', label: '1:1' },
-  { value: '3:4', label: '3:4' },
-  { value: '9:16', label: '9:16' },
-  { value: '9:19.5', label: '9:19.5' }
-]
-
-const parseAspectRatio = value => {
-  const [widthRaw, heightRaw] = String(value || '')
-    .split(':')
-    .map(Number)
-
-  if (
-    !Number.isFinite(widthRaw) ||
-    !Number.isFinite(heightRaw) ||
-    heightRaw <= 0
-  ) {
-    return 16 / 9
-  }
-
-  return widthRaw / heightRaw
-}
-
-const getClosestAspectRatioOption = (width, height) => {
-  const target = width / height
-  return ASPECT_RATIO_OPTIONS.reduce(
-    (closest, option) => {
-      const diff = Math.abs(parseAspectRatio(option.value) - target)
-      return diff < closest.diff ? { value: option.value, diff } : closest
-    },
-    {
-      value: ASPECT_RATIO_OPTIONS[0].value,
-      diff: Number.POSITIVE_INFINITY
-    }
-  ).value
-}
-
-const getHeightFromWidth = (width, aspectRatio) =>
-  String(Math.max(1, Math.round(width / aspectRatio)))
-
-const getWidthFromHeight = (height, aspectRatio) =>
-  String(Math.max(1, Math.round(height * aspectRatio)))
 
 const FEATURES_LIST = [
   {
@@ -612,107 +570,15 @@ const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
             />
           </Box>
 
-          <Box css={theme({ pb: '12px' })}>
-            <OptionLabel as='span'>Viewport</OptionLabel>
-            <Flex css={theme({ alignItems: 'stretch', pt: 2 })}>
-              <Box css={{ flex: 1 }}>
-                <Input
-                  label='Width'
-                  id='ws-width'
-                  type='number'
-                  inputMode='numeric'
-                  example='1920'
-                  value={options.customWidth}
-                  onChange={e => {
-                    const nextWidth = Number(e.target.value)
-                    setOptions(prev => ({
-                      ...prev,
-                      customWidth: e.target.value,
-                      customHeight:
-                        nextWidth > 0
-                          ? getHeightFromWidth(
-                            nextWidth,
-                            parseAspectRatio(prev.aspectRatio)
-                          )
-                          : prev.customHeight,
-                      device: 'custom'
-                    }))
-                    if (viewportError) setViewportError('')
-                  }}
-                  labelCss={{ pr: 1 }}
-                  css={theme({ width: '100%', fontSize: 1 })}
-                />
-              </Box>
-              <Flex
-                css={theme({
-                  px: '6px',
-                  color: 'black20',
-                  alignItems: 'center'
-                })}
-              >
-                <Link2 size={14} />
-              </Flex>
-              <Box css={{ flex: 1 }}>
-                <Input
-                  label='Height'
-                  id='ws-height'
-                  type='number'
-                  inputMode='numeric'
-                  example='1080'
-                  disabled={options.fullPage}
-                  value={options.customHeight}
-                  onChange={e => {
-                    const nextHeight = Number(e.target.value)
-                    setOptions(prev => ({
-                      ...prev,
-                      customHeight: e.target.value,
-                      customWidth:
-                        nextHeight > 0
-                          ? getWidthFromHeight(
-                            nextHeight,
-                            parseAspectRatio(prev.aspectRatio)
-                          )
-                          : prev.customWidth,
-                      device: 'custom'
-                    }))
-                    if (viewportError) setViewportError('')
-                  }}
-                  labelCss={{ pr: 1 }}
-                  css={theme({ width: '100%', fontSize: 1 })}
-                />
-              </Box>
-              <Box css={theme({ pl: 2, width: ['92px', '98px'] })}>
-                <Select
-                  id='ws-aspect-ratio'
-                  aria-label='Viewport aspect ratio'
-                  value={options.aspectRatio}
-                  onChange={e => handleAspectRatioChange(e.target.value)}
-                  css={theme({
-                    width: '100%',
-                    height: '100%',
-                    fontSize: 1,
-                    bg: 'white'
-                  })}
-                >
-                  {ASPECT_RATIO_OPTIONS.map(({ value, label }) => (
-                    <option key={value} value={value}>
-                      {label}
-                    </option>
-                  ))}
-                </Select>
-              </Box>
-            </Flex>
-            {viewportError && (
-              <Text
-                role='alert'
-                css={theme({ color: 'fullscreen', fontSize: 0, pt: 1 })}
-              >
-                {viewportError}
-              </Text>
-            )}
-          </Box>
+          <ViewportField
+            options={options}
+            setOptions={setOptions}
+            viewportError={viewportError}
+            setViewportError={setViewportError}
+            handleAspectRatioChange={handleAspectRatioChange}
+          />
 
-          <CheckboxLabel>
+          <CheckboxField label='Capture entire page'>
             <input
               type='checkbox'
               checked={options.fullPage}
@@ -726,10 +592,7 @@ const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
                 }))
               }}
             />
-            <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-              Capture entire page
-            </Text>
-          </CheckboxLabel>
+          </CheckboxField>
         </PanelSection>
 
         {/* ── Output Settings ─────────────────── */}
@@ -746,63 +609,14 @@ const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
         </PanelSection>
 
         {/* ── Advanced ────────────────────────── */}
-        <Box css={theme({ pb: 3 })}>
-          <SectionLabel>Advanced</SectionLabel>
-
-          <CheckboxLabel>
-            <input
-              type='checkbox'
-              checked={options.adblock}
-              onChange={e => {
-                setOptions(prev => ({ ...prev, adblock: e.target.checked }))
-              }}
-            />
-            <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-              Block ads and banners
-            </Text>
-            <Tooltip
-              content={
-                <Tooltip.Content>
-                  Removes all the ads and cookie banners before the rendering
-                </Tooltip.Content>
-              }
-            >
-              <CircleQuestionMark
-                size={16}
-                color={colors.black60}
-                style={{ marginLeft: '6px', marginTop: '5px' }}
-              />
-            </Tooltip>
-          </CheckboxLabel>
-
-          <CheckboxLabel>
-            <input
-              type='checkbox'
-              checked={options.cache}
-              onChange={e => {
-                setOptions(prev => ({ ...prev, cache: e.target.checked }))
-              }}
-            />
-            <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-              Use cache
-            </Text>
-            <Tooltip
-              content={
-                <Tooltip.Content>
-                  Uses the cached screenshot if available, otherwise generates a
-                  new one
-                </Tooltip.Content>
-              }
-            >
-              <CircleQuestionMark
-                size={16}
-                color={colors.black60}
-                style={{ marginLeft: '6px', marginTop: '5px' }}
-              />
-            </Tooltip>
-          </CheckboxLabel>
+        <SettingsSection
+          title='Advanced'
+          settings={SCREENSHOT_SETTINGS}
+          options={options}
+          setOptions={setOptions}
+        >
           <Box>
-            <CheckboxLabel>
+            <CheckboxField label='Add background color'>
               <input
                 type='checkbox'
                 checked={options.overlayEnabled}
@@ -816,10 +630,7 @@ const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
                   }))
                 }}
               />
-              <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-                Add background color
-              </Text>
-            </CheckboxLabel>
+            </CheckboxField>
 
             {options.overlayEnabled && (
               <Box css={theme({ pt: 1, pl: 0 })}>
@@ -836,7 +647,7 @@ const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
               </Box>
             )}
           </Box>
-        </Box>
+        </SettingsSection>
       </PanelRibbonLayout>
 
       {/* ── Generate ────────────────────────── */}
@@ -1151,178 +962,15 @@ const Hero = () => (
 
 /* ─── How It Works ─────────────────────────────────────── */
 
-const HowItWorks = () => (
-  <Container
-    as='section'
-    id='how-it-works'
-    css={theme({
-      alignItems: 'center',
-      width: '100%',
-      py: SECTION_VERTICAL_SPACING
-    })}
+const HowItWorksSection = () => (
+  <HowItWorks
+    title='How to take a high quality screenshot of a website'
+    steps={HOW_IT_WORKS}
+    stepTitleWeight='regular'
   >
-    <Subhead
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      How to take a high quality screenshot of a website
-    </Subhead>
-    <Flex
-      css={theme({
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        gap: [3, 3, 4, 4],
-        pt: [2, 2, 3, 3]
-      })}
-    >
-      {HOW_IT_WORKS.map(({ icon: Icon, title, description }) => (
-        <StepCard key={title}>
-          <SectionIcon icon={Icon} />
-          <Caps
-            as='h3'
-            css={theme({ fontWeight: 'regular', pb: 2, fontSize: 0 })}
-          >
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </StepCard>
-      ))}
-    </Flex>
-    <Caption
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: [1, 1, 3, 3],
-        pb: [3, 3, 4, 4],
-        maxWidth: layout.large
-      })}
-    >
-      <Text css={theme({ fontSize: 3, color: 'black' })}>
-        Wondering how we deliver this quality for free?
-      </Text>
-      <Text
-        css={theme({ fontSize: 2, color: 'black80', lineHeight: 2, mt: 2 })}
-      >
-        This tool runs on <b>Microlink's</b>{' '}
-        <Link href='/screenshot'>screenshot API</Link>—the same infrastructure
-        processing millions of screenshots per week for paying customers. You
-        get enterprise performance at no cost.
-      </Text>
-    </Caption>
-
+    <FreeToolNote />
     <ScreenshotExtensionBanner />
-  </Container>
-)
-
-/* ─── Explanation ────────────────────────────────────── */
-
-const Explanation = () => (
-  <Container
-    as='section'
-    id='why-choose'
-    css={theme({
-      alignItems: 'center',
-      py: SECTION_VERTICAL_SPACING,
-      bg: 'pinky'
-    })}
-  >
-    <Subhead variant='gradient'>Why choose our free screenshot tool?</Subhead>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [4, 4, 5, 5],
-        maxWidth: [layout.normal, layout.normal, layout.large, layout.large]
-      })}
-    >
-      {REASON_TO_USE.map(({ title, description }) => (
-        <UseCaseCard key={title}>
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 2, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </UseCaseCard>
-      ))}
-    </Box>
-  </Container>
-)
-
-/* ─── Banner ─────────────────────────────────────────── */
-
-const Banner = () => (
-  <Block
-    forwardedAs='section'
-    id='pricing'
-    flexDirection='column'
-    css={theme({
-      px: 4,
-      maxHeight: '800px',
-      py: SECTION_VERTICAL_SPACING,
-      width: '100%',
-      overflow: 'hidden',
-      backgroundImage: `radial-gradient(
-        circle at center right,
-        #850ba7 0%,
-        #850ba7 48%,
-        #a31b91 48%,
-        #a31b91 52%,
-        #c12a78 52%,
-        #c12a78 65%,
-        #df3a61 65%,
-        #df3a61 79%,
-        #fd494a 79%,
-        #fd494a 100%
-      )`,
-      borderTop: `${borders[1]} ${colors.white20}`,
-      borderBottom: `${borders[1]} ${colors.white20}`
-    })}
-    blockOne={
-      <Flex
-        css={{
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center'
-        }}
-      >
-        <Subhead css={theme({ color: 'white' })}>
-          Need it at scale?{' '}
-          <span css={theme({ display: 'block', color: 'white60' })}>
-            Use the Screenshot API
-          </span>
-        </Subhead>
-      </Flex>
-    }
-    blockTwo={
-      <Flex
-        css={theme({
-          pt: [4, 4, 5, 5],
-          justifyContent: 'center',
-          alignItems: 'flex-start',
-          maxHeight: ['200px', '300px', '400px', '650px'],
-          overflow: 'hidden'
-        })}
-        style={{ fontVariantNumeric: 'tabular-nums' }}
-      >
-        <Link href='/screenshot' aria-label='Microlink Screenshot API'>
-          <img
-            css={theme({
-              width: ['300px', '500px', '700px', '900px']
-            })}
-            src='/images/screenshot-tool-landing.png' // TODO: add the definitive landing image
-            alt='Microlink Screenshot API landing'
-          />
-        </Link>
-      </Flex>
-    }
-  />
+  </HowItWorks>
 )
 
 /* ─── Use Cases ───────────────────────────────────────── */
@@ -1371,93 +1019,6 @@ const USE_CASES = [
     }
   }
 ]
-
-const UseCases = () => (
-  <Container
-    as='section'
-    id='use-cases'
-    css={theme({
-      alignItems: 'center',
-      maxWidth: [layout.normal, layout.normal, layout.large, layout.large],
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead variant='gradient'>Use cases for website screen capture</Subhead>
-    <Caption css={theme({ pt: [3, 3, 4, 4], maxWidth: layout.small })}>
-      From design reviews to automated testing, website screenshots power
-      workflows across every team.
-    </Caption>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [4, 4, 5, 5],
-        width: '100%'
-      })}
-    >
-      {USE_CASES.map(({ title, items, link }) => (
-        <Box
-          key={title}
-          css={theme({
-            p: 4,
-            border: 1,
-            borderColor: 'black10',
-            borderRadius: 3,
-            bg: 'white'
-          })}
-        >
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 3, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Box
-            as='ul'
-            css={{
-              padding: 0,
-              margin: 0,
-              listStyle: 'none',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: space[2]
-            }}
-          >
-            {items.map(item => (
-              <Flex
-                key={item}
-                as='li'
-                css={{
-                  alignItems: 'baseline',
-                  gap: space[2]
-                }}
-              >
-                <ArrowRight
-                  size={12}
-                  css={{ flexShrink: 0, position: 'relative', top: 1 }}
-                />
-                <Text
-                  css={theme({
-                    fontSize: 1,
-                    color: 'black60',
-                    lineHeight: 2
-                  })}
-                >
-                  {item}
-                </Text>
-              </Flex>
-            ))}
-          </Box>
-          {link && (
-            <Box css={theme({ pt: 3 })}>
-              <Link href={link.href} aria-label={link.alt}>
-                {link.text}
-              </Link>
-            </Box>
-          )}
-        </Box>
-      ))}
-    </Box>
-  </Container>
-)
 
 /* ─── Product Information (FAQ) ────────────────────────── */
 
@@ -1528,44 +1089,11 @@ const ProductInformation = () => (
       },
       {
         question: 'Can I integrate this into my application?',
-        answer: (
-          <>
-            <div>
-              Absolutely. The tool is built on the{' '}
-              <Link href='/screenshot'>Microlink Screenshot API</Link>, which
-              provides a simple REST endpoint. Integrate with any language —
-              Node.js, Python, Ruby, or plain cURL.
-            </div>
-            <div>
-              Use the <Link href='/integrations/sdk'>Microlink SDK</Link> for
-              Node.js, or hit the API directly from any HTTP client. Check the{' '}
-              <Link href='/docs/guides/screenshot/embedding'>
-                embedding guide
-              </Link>{' '}
-              for delivery and integration patterns.
-            </div>
-          </>
-        )
+        answer: SCREENSHOT_API_ANSWER
       },
       {
         question: 'How does caching work?',
-        answer: (
-          <>
-            <div>
-              Screenshots are cached on our global CDN by default. Cached
-              responses are served instantly and{' '}
-              <b>don't count against your limit</b>. It lasts for 24 hours.
-            </div>
-            <div>
-              We only recommend turning off the cache if you need to take a
-              screenshot of a page that changes frequently. Read the{' '}
-              <Link href='/docs/guides/screenshot/caching-and-performance'>
-                caching and performance guide
-              </Link>{' '}
-              for advanced strategies.
-            </div>
-          </>
-        )
+        answer: SCREENSHOT_CACHING_ANSWER
       },
       {
         question: 'Any question or issue?',
@@ -1668,35 +1196,24 @@ const WebsiteScreenshotPage = () => (
   <Layout>
     <Hero />
     <ScreenshotTool />
-    <HowItWorks />
-    <Explanation />
-    <UseCases />
-    <Banner />
-    <Features
-      css={theme({ px: 4, py: SECTION_VERTICAL_SPACING })}
-      title={
-        <Subhead css={{ width: '100%', textAlign: 'left' }}>
-          Automate captures at scale{' '}
-          <span
-            css={{
-              display: 'block',
-              color: '#fd494a',
-              width: '100%',
-              textAlign: 'left'
-            }}
-          >
-            with no infrastructure to run.
-          </span>
-        </Subhead>
-      }
-      caption={
-        <>
-          No servers to maintain, no load balancers, no paying for capacity you
-          don't use. Microlink lets you spend more time building and less time
-          configuring — easy integration via{' '}
-          <Link href='/screenshot'>Screenshot API</Link>.
-        </>
-      }
+    <HowItWorksSection />
+    <ReasonsToUse
+      title='Why choose our free screenshot tool?'
+      reasons={REASON_TO_USE}
+    />
+    <UseCases
+      title='Use cases for website screen capture'
+      caption='From design reviews to automated testing, website screenshots power workflows across every team.'
+      useCases={USE_CASES}
+    />
+    <ApiBanner
+      title='Need it at scale?'
+      highlight='Use the Screenshot API'
+      imageAlt='Microlink Screenshot API landing'
+    />
+    <ApiFeatures
+      title='Automate captures at scale'
+      highlight='with no infrastructure to run.'
       features={FEATURES_LIST}
     />
     <ApiDocsCard

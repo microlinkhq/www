@@ -376,12 +376,14 @@ export const ChromeExtensionBannerCompact = ({
 
 const SCREENSHOT_DEFAULT_TITLE = 'Capture screenshots right from Chrome'
 
-const SCREENSHOT_DEFAULT_DESCRIPTION = (
+export const ScreenshotExtensionPitch = ({
+  captures = "any page from Chrome's side panel",
+  details = 'Capture, annotate, and download — single or up to 50 in bulk.'
+}) => (
   <>
     Skip the tab switching — the <b>Microlink Web Page Screenshots</b> extension
-    captures any page from Chrome&apos;s side panel, powered by the same{' '}
-    <Link href='/screenshot'>Screenshot API</Link> as this tool. Capture,
-    annotate, and download — single or up to 50 in bulk.
+    captures {captures}, powered by the same{' '}
+    <Link href='/screenshot'>Screenshot API</Link> as this tool. {details}
   </>
 )
 
@@ -405,7 +407,7 @@ const SCREENSHOT_PRICING_NOTE = (
 
 export const ScreenshotExtensionBanner = ({
   title = SCREENSHOT_DEFAULT_TITLE,
-  description = SCREENSHOT_DEFAULT_DESCRIPTION,
+  description = <ScreenshotExtensionPitch />,
   highlights = SCREENSHOT_DEFAULT_HIGHLIGHTS,
   ...props
 }) => (

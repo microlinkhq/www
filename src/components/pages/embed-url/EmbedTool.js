@@ -44,13 +44,12 @@ import {
   FONT_WEIGHT_OPTIONS,
   SHADOW_OPTIONS,
   THEME_OPTIONS,
-  buildCardHtml,
-  escAttr,
   isSameConfig
 } from 'helpers/link-card'
 
 import { FadeIn, MOBILE_BP } from 'components/pages/screenshot'
 import { ToolSheet } from 'components/patterns/Tools/ToolSurface'
+import { serializeIframeScripts, getResultPreview } from './result-preview'
 import { useEditHint } from './use-edit-hint'
 
 /* ─── Constants ────────────────────────────────────────── */
@@ -1244,27 +1243,6 @@ const PreviewPane = ({
   )
 }
 
-const compactHtml = html =>
-  String(html || '')
-    .replace(/\n+/g, '')
-    .replace(/>\s+</g, '><')
-    .replace(/ {2,}/g, ' ')
-    .trim()
-
-const serializeIframeScripts = scripts => {
-  if (!Array.isArray(scripts) || scripts.length === 0) return ''
-  return scripts
-    .flatMap(script => {
-      if (!script || !script.src) return []
-      const { src, async, charset } = script
-      const attrs = [`src="${escAttr(src)}"`]
-      if (async) attrs.push('async')
-      if (charset) attrs.push(`charset="${escAttr(charset)}"`)
-      return `<script ${attrs.join(' ')}></script>`
-    })
-    .join('')
-}
-
 const IFRAME_SANDBOX_PERMISSIONS =
   'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation'
 
@@ -1921,6 +1899,157 @@ const PreviewColumn = styled(Flex)`
   flex: 1 1 0;
 `
 
+const ResultLoading = () => (
+  <ToolSheet
+    css={{
+      height: PREVIEW_HEIGHT_MOBILE,
+      border: 'none',
+      boxShadow: 'none',
+      [`@media (min-width: ${MOBILE_BP}px)`]: { height: PREVIEW_HEIGHT }
+    }}
+  >
+    <FadeIn
+      key='loading'
+      css={theme({
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flex: 1,
+        px: 3,
+        gap: 4
+      })}
+    >
+      <LoadingState />
+    </FadeIn>
+  </ToolSheet>
+)
+
+const ResultError = ({ error, onRetry }) => (
+  <ToolSheet
+    css={{
+      height: PREVIEW_HEIGHT_MOBILE,
+      [`@media (min-width: ${MOBILE_BP}px)`]: { height: PREVIEW_HEIGHT }
+    }}
+  >
+    <FadeIn
+      key='error'
+      css={theme({
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flex: 1,
+        px: 4,
+        textAlign: 'center'
+      })}
+    >
+      <ToolError error={error} onRetry={onRetry} source='embed-url' />
+    </FadeIn>
+  </ToolSheet>
+)
+
+const PreviewFormatToggle = ({ useCard, setUseCard }) => (
+  <Flex
+    css={{
+      flexDirection: 'column',
+      alignItems: 'center',
+      width: '100%',
+      gap: 6
+    }}
+  >
+    <ViewToggle role='radiogroup' aria-label='Preview format'>
+      <ViewToggleButton
+        role='radio'
+        aria-checked={!useCard}
+        $active={!useCard}
+        onClick={() => setUseCard(false)}
+      >
+        Iframe
+      </ViewToggleButton>
+      <ViewToggleButton
+        role='radio'
+        aria-checked={useCard}
+        $active={useCard}
+        onClick={() => setUseCard(true)}
+      >
+        Card
+      </ViewToggleButton>
+    </ViewToggle>
+    <Text
+      css={theme({
+        fontSize: 0,
+        color: 'black50',
+        fontFamily: 'sans',
+        textAlign: 'center',
+        maxWidth: '320px',
+        lineHeight: 1.5
+      })}
+    >
+      {useCard
+        ? 'A preview card you can theme and edit inline.'
+        : "The provider's native player — drop it in as-is."}
+    </Text>
+  </Flex>
+)
+
+const PreviewResultColumn = ({
+  showCard,
+  canReset,
+  handleReset,
+  editHint,
+  showEditHint,
+  previewHtml,
+  iframeScripts,
+  hoverTarget,
+  onEditField
+}) => (
+  <PreviewColumn>
+    <Flex
+      css={{
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 8,
+        minHeight: 28,
+        flexWrap: 'wrap'
+      }}
+    >
+      <PreviewSectionLabel as='span'>Live preview</PreviewSectionLabel>
+      {showCard && canReset
+        ? (
+          <SmallActionButton
+            onClick={handleReset}
+            aria-label='Reset all preview settings and edits to defaults'
+          >
+            <RotateCcw size={14} />
+            Reset to defaults
+          </SmallActionButton>
+          )
+        : null}
+    </Flex>
+    <PreviewWithHint onMouseEnter={showCard ? showEditHint : undefined}>
+      <PreviewPane
+        html={previewHtml}
+        hasIframe={!showCard}
+        hoverTarget={hoverTarget}
+        scripts={!showCard ? iframeScripts : undefined}
+        onEditField={onEditField}
+      />
+      {showCard && editHint !== 'idle'
+        ? (
+          <EditDiscoveryPopover
+            role='status'
+            aria-live='polite'
+            $leaving={editHint === 'leaving'}
+          >
+            Click any text to edit it
+          </EditDiscoveryPopover>
+          )
+        : null}
+    </PreviewWithHint>
+  </PreviewColumn>
+)
+
 const ResultArea = ({
   isLoading,
   error,
@@ -1958,77 +2087,14 @@ const ResultArea = ({
 
   const hasEdits = Object.keys(editOverrides).length > 0
 
-  if (isLoading) {
-    return (
-      <ToolSheet
-        css={{
-          height: PREVIEW_HEIGHT_MOBILE,
-          border: 'none',
-          boxShadow: 'none',
-          [`@media (min-width: ${MOBILE_BP}px)`]: { height: PREVIEW_HEIGHT }
-        }}
-      >
-        <FadeIn
-          key='loading'
-          css={theme({
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flex: 1,
-            px: 3,
-            gap: 4
-          })}
-        >
-          <LoadingState />
-        </FadeIn>
-      </ToolSheet>
-    )
-  }
+  if (isLoading) return <ResultLoading />
 
-  if (error) {
-    return (
-      <ToolSheet
-        css={{
-          height: PREVIEW_HEIGHT_MOBILE,
-          [`@media (min-width: ${MOBILE_BP}px)`]: { height: PREVIEW_HEIGHT }
-        }}
-      >
-        <FadeIn
-          key='error'
-          css={theme({
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flex: 1,
-            px: 4,
-            textAlign: 'center'
-          })}
-        >
-          <ToolError error={error} onRetry={onRetry} source='embed-url' />
-        </FadeIn>
-      </ToolSheet>
-    )
-  }
+  if (error) return <ResultError error={error} onRetry={onRetry} />
 
   if (!data) return null
 
-  const apiHasIframe = Boolean(data.iframe?.html)
-  const showCard = useCard || !apiHasIframe
-  const iframeScripts = data.iframe?.scripts
-  const effectiveData =
-    Object.keys(editOverrides).length > 0 ? { ...data, ...editOverrides } : data
-  const previewHtml = compactHtml(
-    showCard
-      ? buildCardHtml(effectiveData, config, { instrument: true })
-      : data.iframe.html
-  )
-  const copyHtml = compactHtml(
-    showCard
-      ? buildCardHtml(effectiveData, config)
-      : `${data.iframe.html}${serializeIframeScripts(iframeScripts)}`
-  )
+  const { apiHasIframe, showCard, iframeScripts, previewHtml, copyHtml } =
+    getResultPreview({ data, config, useCard, editOverrides })
 
   return (
     <Flex
@@ -2041,47 +2107,7 @@ const ResultArea = ({
     >
       {apiHasIframe
         ? (
-          <Flex
-            css={{
-              flexDirection: 'column',
-              alignItems: 'center',
-              width: '100%',
-              gap: 6
-            }}
-          >
-            <ViewToggle role='radiogroup' aria-label='Preview format'>
-              <ViewToggleButton
-                role='radio'
-                aria-checked={!useCard}
-                $active={!useCard}
-                onClick={() => setUseCard(false)}
-              >
-                Iframe
-              </ViewToggleButton>
-              <ViewToggleButton
-                role='radio'
-                aria-checked={useCard}
-                $active={useCard}
-                onClick={() => setUseCard(true)}
-              >
-                Card
-              </ViewToggleButton>
-            </ViewToggle>
-            <Text
-              css={theme({
-                fontSize: 0,
-                color: 'black50',
-                fontFamily: 'sans',
-                textAlign: 'center',
-                maxWidth: '320px',
-                lineHeight: 1.5
-              })}
-            >
-              {useCard
-                ? 'A preview card you can theme and edit inline.'
-                : "The provider's native player — drop it in as-is."}
-            </Text>
-          </Flex>
+          <PreviewFormatToggle useCard={useCard} setUseCard={setUseCard} />
           )
         : null}
       <ResultGrid>
@@ -2094,50 +2120,17 @@ const ResultArea = ({
             />
             )
           : null}
-        <PreviewColumn>
-          <Flex
-            css={{
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 8,
-              minHeight: 28,
-              flexWrap: 'wrap'
-            }}
-          >
-            <PreviewSectionLabel as='span'>Live preview</PreviewSectionLabel>
-            {showCard && (hasSavedPreset || hasEdits)
-              ? (
-                <SmallActionButton
-                  onClick={handleReset}
-                  aria-label='Reset all preview settings and edits to defaults'
-                >
-                  <RotateCcw size={14} />
-                  Reset to defaults
-                </SmallActionButton>
-                )
-              : null}
-          </Flex>
-          <PreviewWithHint onMouseEnter={showCard ? showEditHint : undefined}>
-            <PreviewPane
-              html={previewHtml}
-              hasIframe={!showCard}
-              hoverTarget={hoverTarget}
-              scripts={!showCard ? iframeScripts : undefined}
-              onEditField={onEditField}
-            />
-            {showCard && editHint !== 'idle'
-              ? (
-                <EditDiscoveryPopover
-                  role='status'
-                  aria-live='polite'
-                  $leaving={editHint === 'leaving'}
-                >
-                  Click any text to edit it
-                </EditDiscoveryPopover>
-                )
-              : null}
-          </PreviewWithHint>
-        </PreviewColumn>
+        <PreviewResultColumn
+          showCard={showCard}
+          canReset={hasSavedPreset || hasEdits}
+          handleReset={handleReset}
+          editHint={editHint}
+          showEditHint={showEditHint}
+          previewHtml={previewHtml}
+          iframeScripts={iframeScripts}
+          hoverTarget={hoverTarget}
+          onEditField={onEditField}
+        />
       </ResultGrid>
       <HtmlPane html={copyHtml} provider={provider} />
     </Flex>

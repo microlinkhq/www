@@ -10,6 +10,7 @@ import {
   formatPrice,
   missing
 } from 'components/patterns/ProductStory/price-comparison'
+import { openSourceFaqItem } from 'components/patterns/ProductStory/alternative-open-source'
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
@@ -233,31 +234,10 @@ export const FAQ_ITEMS = [
       'When is Screenshot\u00a0Machine enough, and when should you upgrade?',
     text: 'Screenshot\u00a0Machine is a good fit when you want a simpler API focused on screenshots and website-to-PDF conversion. Microlink is the upgrade path when those captures need to feed richer browser workflows: metadata/Open Graph extraction, link previews, remote JavaScript execution, and Lighthouse audits from one API key and one\u00a0integration.'
   },
-  {
-    question: 'Is Microlink open source?',
-    text: 'The core engine components are MIT-licensed on GitHub: Metascraper (metadata extraction), MQL (Microlink Query Language), and Browserless (headless browser). Read the code, fork it, or run it yourself. Screenshot\u00a0Machine is closed-source. There is no way to inspect or audit the engine processing your\u00a0requests.',
-    answer: (
-      <>
-        <div>
-          The core engine components are MIT-licensed on GitHub:{' '}
-          <Link href='https://github.com/microlinkhq/metascraper'>
-            Metascraper
-          </Link>{' '}
-          (metadata extraction),{' '}
-          <Link href='https://github.com/microlinkhq/mql'>MQL</Link> (Microlink
-          Query Language), and{' '}
-          <Link href='https://github.com/microlinkhq/browserless'>
-            Browserless
-          </Link>{' '}
-          (headless browser). Read the code, fork it, or run it&nbsp;yourself.
-        </div>
-        <div>
-          Screenshot&nbsp;Machine is closed-source. There is no way to inspect
-          or audit the engine processing your&nbsp;requests.
-        </div>
-      </>
-    )
-  },
+  openSourceFaqItem({
+    closedSource:
+      'Screenshot\u00a0Machine is closed-source. There is no way to inspect or audit the engine processing your\u00a0requests.'
+  }),
   {
     question:
       'How much does Screenshot\u00a0Machine cost compared to Microlink?',

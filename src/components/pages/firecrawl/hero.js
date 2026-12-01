@@ -1,12 +1,11 @@
 import React from 'react'
-import { theme, colors, gradient, layout } from 'theme'
+import { theme, layout } from 'theme'
 import Caption from 'components/patterns/Caption/Caption'
 import { AlternativeHeroActions } from 'components/patterns/ProductStory/alternative-hero-actions'
+import { AlternativeHeroPlans } from 'components/patterns/ProductStory/alternative-hero-plans'
 import BluePrintBackground from 'components/patterns/BluePrintBackground/BluePrintBackground'
 import { trackEvent } from 'helpers/gtag'
 import styled from 'styled-components'
-import { Check as CheckIcon } from 'lucide-react'
-import LucideIcon from 'components/icons/Lucide'
 import { GradientText } from 'components/patterns/ProductStory'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -23,50 +22,6 @@ import {
   MICROLINK_CARD_FOOTNOTE
 } from './shared'
 
-const PriceCard = styled(Flex)`
-  ${theme({
-    flexDirection: 'column',
-    p: [3, 4, 4, 4],
-    borderRadius: 3,
-    border: 1,
-    borderColor: 'black10',
-    flex: 1,
-    minWidth: '260px'
-  })}
-`
-
-const PriceAmount = styled(Text)`
-  ${theme({
-    fontSize: [4, 5, 5, 5],
-    fontWeight: 'bold',
-    lineHeight: 0
-  })}
-  font-variant-numeric: tabular-nums;
-`
-
-const HeroPlanCard = styled(PriceCard)`
-  &[data-featured='true'] {
-    ${theme({ boxShadow: 2 })}
-    border: 2px solid transparent;
-    background: linear-gradient(${colors.white}, ${colors.white}) padding-box,
-      ${gradient} border-box;
-  }
-`
-
-const PlanBadge = styled(Text).attrs({ as: 'span' })`
-  ${theme({
-    alignSelf: 'flex-start',
-    mb: 3,
-    px: 2,
-    borderRadius: 5,
-    fontSize: 0,
-    fontWeight: 'bold',
-    lineHeight: 2,
-    bg: 'black05',
-    color: 'black'
-  })}
-`
-
 const HeroCodeLink = styled('a')`
   ${theme({
     color: 'link',
@@ -81,60 +36,6 @@ const HeroCodeLink = styled('a')`
     text-decoration: underline;
   }
 `
-
-const HeroFactList = styled(Box).attrs({ as: 'ul' })`
-  ${theme({ m: 0, pt: 3, pl: 0, listStyle: 'none' })}
-`
-
-const HeroFact = ({ featured, children }) => (
-  <Flex as='li' css={theme({ alignItems: 'flex-start', gap: 2, pb: 2 })}>
-    <LucideIcon
-      aria-hidden='true'
-      icon={CheckIcon}
-      size='16px'
-      css={theme({
-        flexShrink: 0,
-        mt: '6px',
-        color: 'black'
-      })}
-    />
-    <Text
-      as='span'
-      css={theme({
-        fontSize: 1,
-        lineHeight: 2,
-        color: 'black',
-        textWrap: 'pretty'
-      })}
-    >
-      {children}
-    </Text>
-  </Flex>
-)
-
-const HeroFacts = ({ featured, items }) => (
-  <HeroFactList>
-    {items.map(item => (
-      <HeroFact key={item} featured={featured}>
-        {item}
-      </HeroFact>
-    ))}
-  </HeroFactList>
-)
-
-const HeroCardFootnote = ({ children }) => (
-  <Text
-    css={theme({
-      mt: 'auto',
-      pt: 2,
-      fontSize: 1,
-      color: 'black',
-      lineHeight: 2
-    })}
-  >
-    {children}
-  </Text>
-)
 
 export const Hero = () => (
   <BluePrintBackground as='section' id='hero'>
@@ -184,54 +85,18 @@ export const Hero = () => (
           trackEvent('alternative cta', { competitor: 'firecrawl' })}
       />
 
-      <Flex
-        css={theme({
-          width: '100%',
-          maxWidth: '960px',
-          pt: [4, 4, 5, 5],
-          gap: [3, 3, 4, 4],
-          flexDirection: ['column', 'column', 'row', 'row'],
-          alignItems: 'stretch'
-        })}
-      >
-        <HeroPlanCard data-featured='true' css={theme({ minWidth: 0 })}>
-          <PlanBadge>Microlink</PlanBadge>
-          <PriceAmount>
-            1
-            <Text
-              as='span'
-              css={theme({
-                fontSize: 2,
-                color: 'black',
-                fontWeight: 'normal'
-              })}
-            >
-              &nbsp;request
-            </Text>
-          </PriceAmount>
-          <HeroFacts featured items={MICROLINK_CARD_FACTS} />
-          <HeroCardFootnote>{MICROLINK_CARD_FOOTNOTE}</HeroCardFootnote>
-        </HeroPlanCard>
-
-        <HeroPlanCard css={theme({ bg: 'white', minWidth: 0 })}>
-          <PlanBadge>Firecrawl</PlanBadge>
-          <PriceAmount>
-            1+
-            <Text
-              as='span'
-              css={theme({
-                fontSize: 2,
-                color: 'black',
-                fontWeight: 'normal'
-              })}
-            >
-              &nbsp;credits
-            </Text>
-          </PriceAmount>
-          <HeroFacts items={FIRECRAWL_CARD_FACTS} />
-          <HeroCardFootnote>{FIRECRAWL_CARD_FOOTNOTE}</HeroCardFootnote>
-        </HeroPlanCard>
-      </Flex>
+      <AlternativeHeroPlans
+        microlink={{
+          facts: MICROLINK_CARD_FACTS,
+          footnote: MICROLINK_CARD_FOOTNOTE
+        }}
+        competitor={{
+          name: 'Firecrawl',
+          amount: '1+',
+          facts: FIRECRAWL_CARD_FACTS,
+          footnote: FIRECRAWL_CARD_FOOTNOTE
+        }}
+      />
 
       <Text
         css={theme({

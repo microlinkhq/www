@@ -2,23 +2,20 @@ import { layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
 import React from 'react'
 import { Globe, Code, Clipboard } from 'lucide-react'
 
-import Caps from 'components/elements/Caps'
-import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Subhead from 'components/elements/Subhead'
-import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
-import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 
-import { StepCard, SectionIcon } from 'components/pages/screenshot'
+import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
 import {
   EmbedTool,
+  FaqSection,
   WhyChoose,
   embedBreadcrumb,
   embedRobots
@@ -94,6 +91,28 @@ const REASON_TO_USE = [
   }
 ]
 
+const FAQ_QUESTIONS = [
+  {
+    question: 'How do I embed a Facebook post on my website?',
+    answer:
+      "Paste any Facebook post URL into the tool above and click Generate. You'll get a ready-to-paste embed HTML snippet. Copy it and add it to your HTML, blog, CMS, or MDX file."
+  },
+  {
+    question: 'Can I embed Facebook videos?',
+    answer:
+      'Yes. Paste any Facebook video URL and the tool will generate the correct embed code. The video player will include playback controls and fullscreen support.'
+  },
+  {
+    question: 'Does the post need to be public?',
+    answer:
+      'Yes. Only public Facebook posts can be embedded. If a post is set to Friends Only or has restricted visibility, the embed will not load. The tool will fall back to a preview card when possible.'
+  },
+  {
+    question: 'Is this free?',
+    answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Facebook embeds are resolved instantly from cache after the first request.`
+  }
+]
+
 const Hero = () => (
   <Flex
     as='section'
@@ -125,112 +144,6 @@ const Hero = () => (
       for posts and videos.
     </Caption>
   </Flex>
-)
-
-const HowItWorks = () => (
-  <Container
-    as='section'
-    id='how-it-works'
-    css={theme({
-      alignItems: 'center',
-      width: '100%',
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      How to embed a Facebook post
-    </Subhead>
-    <Flex
-      css={theme({
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        gap: [2, 2, 3, 4],
-        pt: [2, 2, 3, 3]
-      })}
-    >
-      {HOW_IT_WORKS.map(({ icon: Icon, title, description }) => (
-        <StepCard key={title} css={theme({ px: 1, py: [3, 3, 4, 4] })}>
-          <SectionIcon icon={Icon} />
-          <Caps
-            as='h3'
-            css={theme({ fontWeight: 'regular', pb: 2, fontSize: 1 })}
-          >
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </StepCard>
-      ))}
-    </Flex>
-  </Container>
-)
-
-const ProductInformation = () => (
-  <Faq
-    title='FAQ'
-    css={theme({
-      fontSize: [1, 1, 1, 1],
-      py: SECTION_VERTICAL_SPACING
-    })}
-    questions={[
-      {
-        question: 'How do I embed a Facebook post on my website?',
-        answer: (
-          <>
-            <div>
-              Paste any Facebook post URL into the tool above and click
-              Generate. You'll get a ready-to-paste embed HTML snippet. Copy it
-              and add it to your HTML, blog, CMS, or MDX file.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Can I embed Facebook videos?',
-        answer: (
-          <>
-            <div>
-              Yes. Paste any Facebook video URL and the tool will generate the
-              correct embed code. The video player will include playback
-              controls and fullscreen support.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Does the post need to be public?',
-        answer: (
-          <>
-            <div>
-              Yes. Only public Facebook posts can be embedded. If a post is set
-              to Friends Only or has restricted visibility, the embed will not
-              load. The tool will fall back to a preview card when possible.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Is this free?',
-        answer: (
-          <>
-            <div>
-              Yes — {KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no
-              credit card. Facebook embeds are resolved instantly from cache
-              after the first request.
-            </div>
-          </>
-        )
-      }
-    ]}
-  />
 )
 
 export const Head = () => (
@@ -314,7 +227,11 @@ const FacebookEmbedPage = () => (
   <Layout>
     <Hero />
     <EmbedTool initialUrl={EXAMPLE_URL} provider='facebook' />
-    <HowItWorks />
+    <HowItWorks
+      title='How to embed a Facebook post'
+      steps={HOW_IT_WORKS}
+      variant='compact'
+    />
     <WhyChoose
       heading='Why use our Facebook embed code generator'
       reasons={REASON_TO_USE}
@@ -345,7 +262,7 @@ const FacebookEmbedPage = () => (
       }
       features={FEATURES_LIST}
     />
-    <ProductInformation />
+    <FaqSection questions={FAQ_QUESTIONS} />
   </Layout>
 )
 

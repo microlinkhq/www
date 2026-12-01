@@ -13,15 +13,18 @@ import ViewNavigation from './interactive/view-navigation'
 import ContentArea from './interactive/content-area'
 import FadeOverlay from './interactive/fade-overlay'
 import Toolbar from './interactive/toolbar'
+import {
+  getApiQuery,
+  getDefaultLanguage,
+  getEditorHeight
+} from './interactive/editor-state'
 import { useExecuteRequest } from './interactive/use-execute-request'
+import { useSnippetCode } from './interactive/use-snippet-code'
 import {
   showResponseFade,
   useAutoExecute,
   useCurrentViewText
 } from './interactive/hooks'
-
-const SDK_PREAMBLE_HEIGHT = 118
-const DEFAULT_LANGUAGE = 'JavaScript'
 
 function MultiCodeEditorInteractive ({
   mqlCode: mqlCodeProps,
@@ -53,13 +56,13 @@ function MultiCodeEditorInteractive ({
 
   const [language, setLanguage] = useCodeLanguage(
     availableLanguages,
-    availableLanguages.includes(DEFAULT_LANGUAGE)
-      ? DEFAULT_LANGUAGE
-      : availableLanguages[0] || ''
+    getDefaultLanguage(availableLanguages)
   )
 
-  const [code, setCode] = useState(codeSnippets[language] || '')
-  const [responseData, setResponseData] = useState(defaultResponseData ?? null)
+  const snippet = codeSnippets[language] || ''
+  const [code, setCode] = useSnippetCode({ url, snippet })
+  const initialResponseData = defaultResponseData ?? null
+  const [responseData, setResponseData] = useState(initialResponseData)
   const [isLoading, setIsLoading] = useState(false)
   const normalizedDefaultView = bodyPreviewOnly ? 'body' : 'code'
   const [activeView, setActiveView] = useState(normalizedDefaultView)
@@ -76,16 +79,9 @@ function MultiCodeEditorInteractive ({
   ) {
     setPreviousDefaults({ normalizedDefaultView, requestKey })
     setActiveView(normalizedDefaultView)
-    setResponseData(defaultResponseData ?? null)
+    setResponseData(initialResponseData)
     setIsLoading(false)
     setIsExpanded(false)
-  }
-
-  const snippet = codeSnippets[language] || ''
-  const [previousSnippet, setPreviousSnippet] = useState(snippet)
-  if (url && snippet !== previousSnippet) {
-    setPreviousSnippet(snippet)
-    setCode(snippet)
   }
 
   const [previousLanguage, setPreviousLanguage] = useState(language)
@@ -135,17 +131,7 @@ function MultiCodeEditorInteractive ({
   )
 
   const handleOpenInBrowser = useCallback(() => {
-    const queryParams = new URLSearchParams()
-    queryParams.set('url', url)
-    Object.entries(mqlOpts).forEach(([key, value]) => {
-      if (key === 'apiKey') return
-      if (typeof value === 'object' && value !== null) {
-        queryParams.set(key, JSON.stringify(value))
-      } else {
-        queryParams.set(key, String(value))
-      }
-    })
-    const apiUrl = `https://api.microlink.io?${queryParams.toString()}`
+    const apiUrl = `https://api.microlink.io?${getApiQuery({ url, mqlOpts })}`
     window.open(apiUrl, '_blank')
   }, [url, mqlOpts])
 
@@ -172,10 +158,6 @@ function MultiCodeEditorInteractive ({
           ),
     [bodyPreviewOnly, handleOpenInBrowser, getCurrentViewText]
   )
-
-  const componentHeight = isExpanded
-    ? `${(height + SDK_PREAMBLE_HEIGHT) * 2}px`
-    : `${height + SDK_PREAMBLE_HEIGHT}px`
 
   if (!url && !responseData) {
     return null
@@ -206,7 +188,7 @@ function MultiCodeEditorInteractive ({
           aria-label='Interactive code editor and API testing tool'
         >
           <div
-            style={{ height: componentHeight }}
+            style={{ height: getEditorHeight({ height, isExpanded }) }}
             aria-live='polite'
             aria-busy={isLoading}
           >

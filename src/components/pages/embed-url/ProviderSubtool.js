@@ -106,7 +106,7 @@ const HowItWorksSection = ({ heading, steps }) => (
   </Container>
 )
 
-const FaqSection = ({ questions }) => (
+export const FaqSection = ({ questions }) => (
   <Faq
     title='FAQ'
     css={theme({

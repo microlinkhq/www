@@ -222,6 +222,7 @@ export const SectionIcon = ({ icon: Icon }) => (
 )
 
 export const ApiDocsCard = ({
+  icon = Code,
   title,
   description,
   guideHref = '/docs/guides/screenshot'
@@ -249,7 +250,7 @@ export const ApiDocsCard = ({
           pb: 4
         })}
       >
-        <SectionIcon icon={Code} />
+        <SectionIcon icon={icon} />
       </Flex>
       <Subhead>{title}</Subhead>
       <Caption css={theme({ pt: 3, maxWidth: layout.normal, mx: 'auto' })}>

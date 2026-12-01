@@ -14,6 +14,7 @@ import Flex from 'components/elements/Flex'
 import Subhead from 'components/elements/Subhead'
 import Caption from 'components/patterns/Caption/Caption'
 import { dash, rotate } from 'components/keyframes'
+import { stripProtocol } from 'helpers/strip-protocol'
 
 export const DocumentViewer = styled('div')`
   ${theme({
@@ -346,7 +347,8 @@ export const ensureProtocol = value => {
   return `https://${trimmed}`
 }
 
-export const stripProtocol = url => url.replace(/^https?:\/\//i, '')
+export { stripProtocol }
+
 export const stripForDisplay = url => stripProtocol(url).replace(/\?.*$/, '')
 
 export const HERO_LAYOUT = {

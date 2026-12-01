@@ -1,6 +1,5 @@
 import React, { useState, useCallback, useRef } from 'react'
-import styled from 'styled-components'
-import { SECTION_VERTICAL_SPACING, theme, space, shadows } from 'theme'
+import { SECTION_VERTICAL_SPACING, theme, shadows } from 'theme'
 import Box from 'components/elements/Box'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
@@ -10,6 +9,7 @@ import {
   ReactCompareSlider,
   ReactCompareSliderImage
 } from 'react-compare-slider'
+import { CapabilityList } from 'components/patterns/CapabilityList'
 import { ACCENT, Subhead, HERO_LAYOUT, PdfApiBar, CopyButton } from './shared'
 
 const CAPABILITIES = [
@@ -143,22 +143,6 @@ const CAPABILITIES = [
       'A single REST endpoint that works from any language or framework. No SDKs required just an HTTP call with your URL to convert HTML to PDF.'
   }
 ]
-
-const CapabilityItem = styled(Flex)`
-  ${theme({ gap: 2, alignItems: 'flex-start' })};
-`
-
-const CapabilityIcon = styled(Flex)`
-  ${theme({
-    width: space[4],
-    height: space[4],
-    borderRadius: 4,
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexShrink: 0
-  })};
-  color: ${ACCENT};
-`
 
 const CAP_API_URLS = {
   screen:
@@ -343,38 +327,7 @@ export const Capabilities = () => {
             <LineBreak />
             <span css={{ color: ACCENT }}>one API call away</span>
           </Subhead>
-          <Flex
-            css={[
-              theme({ gap: [3, 3, 3, 4], width: '100%' }),
-              {
-                flexDirection: 'column',
-                '@media (min-width: 768px) and (max-width: 1199px)': {
-                  flexDirection: 'row',
-                  flexWrap: 'wrap',
-                  '& > *': { width: 'calc(50% - 12px)' }
-                }
-              }
-            ]}
-          >
-            {CAPABILITIES.map(({ icon, title, description }) => (
-              <CapabilityItem key={title}>
-                <CapabilityIcon>{icon}</CapabilityIcon>
-                <Flex css={theme({ flexDirection: 'column', gap: 1 })}>
-                  <Text
-                    css={theme({
-                      fontWeight: 'bold',
-                      fontSize: [1, 1, 2, 2]
-                    })}
-                  >
-                    {title}
-                  </Text>
-                  <Text css={theme({ fontSize: [0, 0, 1, 1] })}>
-                    {description}
-                  </Text>
-                </Flex>
-              </CapabilityItem>
-            ))}
-          </Flex>
+          <CapabilityList items={CAPABILITIES} accent={ACCENT} wrapOnTablet />
         </Flex>
       </Flex>
     </Container>

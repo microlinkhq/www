@@ -1,23 +1,10 @@
 import React from 'react'
 import styled from 'styled-components'
-import {
-  borders,
-  colors,
-  radii,
-  shadows,
-  space,
-  theme,
-  transition
-} from 'theme'
+import { borders, colors, radii, space, theme, transition } from 'theme'
 import { Terminal as TerminalIcon } from 'lucide-react'
 import Button from 'components/elements/Button/Button'
-import {
-  DocumentHeader,
-  SourceBar,
-  SourceInput,
-  SourcePrompt,
-  stripProtocol
-} from '../shared'
+import { HistoryDropdown } from 'components/patterns/BrowserToolbar/HistoryDropdown'
+import { DocumentHeader, SourceBar, SourceInput, SourcePrompt } from '../shared'
 
 const NerdButton = styled(Button)`
   &&& {
@@ -88,60 +75,6 @@ const NavArrow = styled('button')`
   &:focus-visible {
     outline: ${borders[2]} ${colors.black40};
     outline-offset: ${radii[1]};
-  }
-`
-
-const HistoryDropdown = styled('div')`
-  ${theme({ position: 'absolute', borderRadius: 4, bg: 'white' })};
-  top: calc(100% + ${space[1]});
-  left: 0;
-  right: 0;
-  border: ${borders[1]} ${colors.black20};
-  overflow: hidden;
-  box-shadow: ${shadows[4]};
-  z-index: 10;
-`
-
-const HistoryItem = styled('button')`
-  ${theme({
-    width: '100%',
-    minWidth: '0',
-    bg: 'transparent',
-    p: 2,
-    display: 'flex',
-    alignItems: 'center',
-    gap: 2,
-    color: 'black70',
-    fontSize: 0,
-    fontFamily: 'sans'
-  })};
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  font-weight: 500;
-  transition: background ${transition.short}, color ${transition.short};
-
-  span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    min-width: 0;
-    flex: 1;
-  }
-
-  svg {
-    flex-shrink: 0;
-  }
-
-  &:hover,
-  &:focus-visible {
-    background: ${colors.orange0};
-    color: ${colors.black};
-    outline: none;
-  }
-
-  & + & {
-    border-top: ${borders[1]} ${colors.black10};
   }
 `
 
@@ -259,40 +192,11 @@ export const SourceToolbar = ({
       </SourcePrompt>
 
       {isFocused && history.length > 0 && (
-        <HistoryDropdown role='listbox' aria-label='Recent URLs'>
-          {history.map(url => (
-            <HistoryItem
-              key={url}
-              role='option'
-              type='button'
-              onMouseDown={e => e.preventDefault()}
-              onClick={() => handleHistoryClick(url)}
-            >
-              <svg
-                width='12'
-                height='12'
-                viewBox='0 0 12 12'
-                fill='none'
-                aria-hidden='true'
-              >
-                <circle
-                  cx='5'
-                  cy='5'
-                  r='3.5'
-                  stroke={colors.black40}
-                  strokeWidth='1.3'
-                />
-                <path
-                  d='M8 8l2 2'
-                  stroke={colors.black40}
-                  strokeWidth='1.3'
-                  strokeLinecap='round'
-                />
-              </svg>
-              <span>{stripProtocol(url)}</span>
-            </HistoryItem>
-          ))}
-        </HistoryDropdown>
+        <HistoryDropdown
+          history={history}
+          handleHistoryClick={handleHistoryClick}
+          highlight='orange0'
+        />
       )}
     </SourceBar>
     <NerdButton

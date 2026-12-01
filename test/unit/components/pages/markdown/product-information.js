@@ -19,7 +19,7 @@ vi.mock('components/patterns/Features/Features', () => ({
 vi.mock('components/pages/markdown/capabilities', () => ({
   Capabilities: () => null
 }))
-vi.mock('components/pages/markdown/clients', () => ({ Clients: () => null }))
+vi.mock('components/patterns/Clients', () => ({ Clients: () => null }))
 vi.mock('components/pages/markdown/code-example', () => ({
   CodeExample: () => null
 }))

@@ -4,10 +4,11 @@ import { borders, colors, theme, shadows } from 'theme'
 import Box from 'components/elements/Box'
 import { useDemoUi } from 'components/hook/use-demo-ui'
 import { FIRST_URL } from '../shared'
-import { ensureProtocol, stripForDisplay, stripProtocol } from '../hero/url'
+import { stripProtocol } from 'helpers/strip-protocol'
+import { ensureProtocol, stripForDisplay } from '../hero/url'
 import { addToHistory, DEFAULT_HISTORY, MAX_HISTORY } from '../hero/history'
 import { Footer } from '../hero/footer'
-import { SourceToolbar } from '../hero/source-toolbar'
+import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { Viewport } from '../hero/viewport'
 import { useAttractLoop } from '../hero/use-attract-loop'
 import { useFetchPdf } from '../hero/use-fetch-pdf'
@@ -231,7 +232,7 @@ const PdfDemo = () => {
           }
         }}
       >
-        <SourceToolbar
+        <BrowserToolbar
           navIndex={navIndex}
           navStack={navStack}
           handleBack={handleBack}

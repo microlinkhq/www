@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { ensureProtocol, stripProtocol } from './url'
+import { stripProtocol } from 'helpers/strip-protocol'
+import { ensureProtocol } from './url'
 import { addToHistory, MAX_HISTORY } from './history'
 
 const DEMO_URLS = ['https://nav.al/david-deutsch', 'https://plausible.io']

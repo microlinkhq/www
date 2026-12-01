@@ -10,16 +10,7 @@ import {
   SECTION_VERTICAL_SPACING
 } from 'theme'
 import React, { useState, useCallback, useEffect, useRef } from 'react'
-import {
-  Clipboard,
-  Download,
-  ExternalLink,
-  Globe,
-  ArrowRight,
-  CircleQuestionMark,
-  Settings,
-  Film
-} from 'lucide-react'
+import { Download, Globe, Settings, Film } from 'lucide-react'
 import isUrl from 'is-url-http/lightweight'
 import prependHttp from 'prepend-http'
 import styled from 'styled-components'
@@ -27,50 +18,33 @@ import get from 'dlv'
 import microlink from 'helpers/microlink'
 
 import Box from 'components/elements/Box'
-import Caps from 'components/elements/Caps'
 import Choose from 'components/elements/Choose'
 import Container from 'components/elements/Container'
-import DotSpinner from 'components/elements/DotSpinner'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import Input from 'components/elements/Input/Input'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
-import Spinner from 'components/elements/Spinner'
-import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
-import Block from 'components/patterns/Block/Block'
 import Caption from 'components/patterns/Caption/Caption'
 import Faq from 'components/patterns/Faq/Faq'
-import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
-import Tooltip from 'components/patterns/Tooltip/Tooltip'
 
 import { useClipboard } from 'components/hook/use-clipboard'
 import { useLocalStorage } from 'components/hook/use-local-storage'
-import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { normalizeApiError } from 'helpers/api-error'
-import NerdStatsOverlay, {
-  NerdStatsToggle,
+import {
   extractNerdStats,
   buildSdkQuery
 } from 'components/patterns/NerdStats/NerdStats'
 
 import {
   PanelSection,
-  SectionLabel,
   OptionLabel,
   GenerateButton,
-  CheckboxLabel,
   PreviewCanvas,
-  ViewportCard,
-  SkeletonPulse,
   FadeIn,
-  StepCard,
-  SectionIcon,
-  UseCaseCard,
-  ActionButton,
   ToolLayout,
   OptionsPanelOuter,
   PreviewOuter,
@@ -80,12 +54,20 @@ import {
   ApiDocsCard,
   PreviewEmptyState,
   ScreenshotHistory,
-  downloadFile,
   createThumbnail,
   LAYOUT_PIVOT,
   MAX_HISTORY_ITEMS,
   HISTORY_MAX_AGE_MS
 } from 'components/pages/screenshot'
+import { PreviewErrorState } from 'components/pages/screenshot/preview-display-states'
+import { LoadingPreview } from 'components/pages/screenshot/tool/animated/loading-preview'
+import { ResultPreview } from 'components/pages/screenshot/tool/animated/result-preview'
+import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
+import { ApiBanner } from 'components/pages/screenshot/tool/api-banner'
+import { ApiFeatures } from 'components/pages/screenshot/tool/api-features'
+import { ReasonsToUse } from 'components/pages/screenshot/tool/reasons-to-use'
+import { SettingsSection } from 'components/pages/screenshot/tool/settings'
+import { UseCases } from 'components/pages/screenshot/tool/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { useForcedError } from 'components/hook/use-forced-error'
 
@@ -122,6 +104,19 @@ const DEVICE_OPTIONS = [
   { value: 'desktop', label: 'Desktop' },
   { value: 'tablet', label: 'Tablet' },
   { value: 'mobile', label: 'Mobile' }
+]
+
+const ANIMATED_SETTINGS = [
+  {
+    name: 'adblock',
+    label: 'Block ads and banners',
+    hint: 'Removes all the ads and cookie banners before the recording'
+  },
+  {
+    name: 'cache',
+    label: 'Use cache',
+    hint: 'Uses the cached recording if available, otherwise generates a new one'
+  }
 ]
 
 const FEATURES_LIST = [
@@ -388,60 +383,12 @@ const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
         </PanelSection>
 
         {/* ── Advanced ────────────────────────── */}
-        <Box css={theme({ pb: 3 })}>
-          <SectionLabel>Advanced</SectionLabel>
-
-          <CheckboxLabel>
-            <input
-              type='checkbox'
-              checked={options.adblock}
-              onChange={e =>
-                setOptions(prev => ({ ...prev, adblock: e.target.checked }))}
-            />
-            <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-              Block ads and banners
-            </Text>
-            <Tooltip
-              content={
-                <Tooltip.Content>
-                  Removes all the ads and cookie banners before the recording
-                </Tooltip.Content>
-              }
-            >
-              <CircleQuestionMark
-                size={16}
-                color={colors.black60}
-                style={{ marginLeft: '6px', marginTop: '5px' }}
-              />
-            </Tooltip>
-          </CheckboxLabel>
-
-          <CheckboxLabel>
-            <input
-              type='checkbox'
-              checked={options.cache}
-              onChange={e =>
-                setOptions(prev => ({ ...prev, cache: e.target.checked }))}
-            />
-            <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-              Use cache
-            </Text>
-            <Tooltip
-              content={
-                <Tooltip.Content>
-                  Uses the cached recording if available, otherwise generates a
-                  new one
-                </Tooltip.Content>
-              }
-            >
-              <CircleQuestionMark
-                size={16}
-                color={colors.black60}
-                style={{ marginLeft: '6px', marginTop: '5px' }}
-              />
-            </Tooltip>
-          </CheckboxLabel>
-        </Box>
+        <SettingsSection
+          title='Advanced'
+          settings={ANIMATED_SETTINGS}
+          options={options}
+          setOptions={setOptions}
+        />
       </PanelRibbonLayout>
 
       {/* ── Generate ────────────────────────── */}
@@ -540,250 +487,42 @@ const PreviewDisplay = ({
       <Choose>
         {/* ── Loading / waiting for video ─── */}
         <Choose.When condition={showSkeleton}>
-          <FadeIn
+          <LoadingPreview
             key='loading'
-            css={theme({
-              display: 'flex',
-              flexDirection: 'column',
-              height: '100%'
-            })}
-          >
-            <Box
-              css={theme({
-                p: [3],
-                flex: 1,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                position: 'relative'
-              })}
-            >
-              {videoUrl && !isLoading && (
-                <video
-                  src={videoUrl}
-                  poster={previewImageUrl}
-                  onLoadedData={() => setVideoPainted(true)}
-                  style={{
-                    position: 'absolute',
-                    opacity: 0,
-                    pointerEvents: 'none',
-                    width: 0,
-                    height: 0
-                  }}
-                />
-              )}
-              <ViewportCard
-                style={{
-                  maxWidth: `${maxWidth}px`,
-                  maxHeight: `${maxHeight}px`
-                }}
-              >
-                <SkeletonPulse
-                  role='progressbar'
-                  aria-label={
-                    isLoading
-                      ? 'Recording animated screenshot'
-                      : 'Loading video'
-                  }
-                  style={{
-                    width: '100%',
-                    height: `${maxHeight}px`
-                  }}
-                />
-              </ViewportCard>
-            </Box>
-            <Flex
-              css={theme({
-                p: 3,
-                gap: 2,
-                borderTop: 1,
-                borderColor: 'black05',
-                bg: 'white',
-                justifyContent: 'center',
-                alignItems: 'center'
-              })}
-              aria-live='polite'
-              aria-label={
-                isLoading ? 'Recording animated screenshot' : 'Loading video'
-              }
-            >
-              <Spinner width='20px' height='14px' />
-              <Text
-                css={theme({
-                  color: 'black50',
-                  fontSize: 1,
-                  fontFamily: 'sans'
-                })}
-              >
-                {isLoading
-                  ? (
-                    <>
-                      Recording animated screenshot
-                      <DotSpinner />
-                    </>
-                    )
-                  : (
-                    <>
-                      Loading video
-                      <DotSpinner />
-                    </>
-                    )}
-              </Text>
-            </Flex>
-          </FadeIn>
+            videoUrl={videoUrl}
+            previewImageUrl={previewImageUrl}
+            isLoading={isLoading}
+            maxWidth={maxWidth}
+            maxHeight={maxHeight}
+            setVideoPainted={setVideoPainted}
+          />
         </Choose.When>
 
         {/* ── Error state ────────────────────── */}
         <Choose.When condition={!!error}>
-          <FadeIn
-            key='error'
-            css={theme({
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              minHeight: ['380px', '380px', '520px'],
-              px: 4,
-              textAlign: 'center'
-            })}
-          >
-            <ToolError
-              error={error}
-              onRetry={onRetry}
-              source='website-screenshot-animated'
-            />
-          </FadeIn>
+          <PreviewErrorState
+            error={error}
+            onRetry={onRetry}
+            signupSource='website-screenshot-animated'
+          />
         </Choose.When>
 
         {/* ── Video result ──────────────── */}
         <Choose.When condition={!!videoUrl && videoPainted}>
-          <FadeIn
+          <ResultPreview
             key='result'
-            css={theme({
-              display: 'flex',
-              flexDirection: 'column',
-              height: '100%'
-            })}
-          >
-            <Box
-              ref={scrollAreaRef}
-              css={theme({
-                p: [3],
-                flex: 1,
-                overflowY: 'auto',
-                overflowX: 'hidden',
-                minHeight: `${containerHeight}px`,
-                maxHeight: ['60vh', '750px', '750px'],
-                WebkitOverflowScrolling: 'touch',
-                position: 'relative'
-              })}
-            >
-              {showNerdStats && nerdStats && (
-                <NerdStatsOverlay
-                  stats={nerdStats}
-                  mqlQuery={mqlQuery}
-                  responseData={responseData}
-                />
-              )}
-              <ViewportCard style={{ maxWidth: `${maxWidth}px` }}>
-                <video
-                  src={videoUrl}
-                  poster={previewImageUrl}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  style={{
-                    width: '100%',
-                    maxWidth: '100%',
-                    display: 'block',
-                    objectFit: 'contain'
-                  }}
-                >
-                  <track kind='descriptions' label='Animated screenshot' />
-                </video>
-              </ViewportCard>
-            </Box>
-
-            {/* Action buttons bar */}
-            <Flex
-              css={theme({
-                p: 3,
-                gap: 2,
-                borderTop: 1,
-                borderColor: 'black05',
-                bg: 'white',
-                flexWrap: 'wrap'
-              })}
-            >
-              <ActionButton
-                role='button'
-                tabIndex={0}
-                onClick={e => {
-                  e.preventDefault()
-                  trackEvent('screenshot download', { variant: 'animated' })
-                  downloadFile(
-                    videoUrl,
-                    `animated-screenshot-${Date.now()}.mp4`
-                  )
-                }}
-                css={theme({
-                  bg: 'black',
-                  color: 'white',
-                  _hover: { bg: 'black80' }
-                })}
-              >
-                <Download size={15} />
-                <Caps css={theme({ fontSize: 0 })}>Download</Caps>
-              </ActionButton>
-
-              <ActionButton
-                as='button'
-                type='button'
-                onClick={() => {
-                  trackEvent('screenshot copy url', { variant: 'animated' })
-                  toClipboard({
-                    copy: videoUrl,
-                    text: Tooltip.TEXT.COPIED('URL')
-                  })
-                }}
-                css={theme({
-                  bg: 'white',
-                  color: 'black80',
-                  border: 1,
-                  borderColor: 'black10',
-                  width: '100%',
-                  _hover: { bg: 'gray1', borderColor: 'black20' }
-                })}
-              >
-                <Clipboard size={15} />
-                <Caps css={theme({ fontSize: 0 })}>Copy URL</Caps>
-              </ActionButton>
-
-              <ActionButton
-                href={videoUrl}
-                target='_blank'
-                rel='noopener noreferrer'
-                aria-label='Open animated screenshot in new tab'
-                css={theme({
-                  bg: 'white',
-                  color: 'black80',
-                  border: 1,
-                  borderColor: 'black10',
-                  _hover: { bg: 'gray1', borderColor: 'black20' }
-                })}
-              >
-                <ExternalLink size={15} />
-                <Caps css={theme({ fontSize: 0 })}>Open</Caps>
-              </ActionButton>
-              {nerdStats && (
-                <NerdStatsToggle
-                  active={showNerdStats}
-                  onClick={onToggleNerdStats}
-                />
-              )}
-            </Flex>
-          </FadeIn>
+            scrollAreaRef={scrollAreaRef}
+            containerHeight={containerHeight}
+            maxWidth={maxWidth}
+            videoUrl={videoUrl}
+            previewImageUrl={previewImageUrl}
+            toClipboard={toClipboard}
+            nerdStats={nerdStats}
+            mqlQuery={mqlQuery}
+            responseData={responseData}
+            showNerdStats={showNerdStats}
+            onToggleNerdStats={onToggleNerdStats}
+          />
           <ClipboardComponent />
         </Choose.When>
 
@@ -1085,86 +824,13 @@ const Hero = () => (
   </Flex>
 )
 
-/* ─── How It Works ─────────────────────────────────────── */
-
-const HowItWorks = () => (
-  <Container
-    as='section'
-    id='how-it-works'
-    css={theme({
-      alignItems: 'center',
-      width: '100%',
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      How to take an animated screenshot of a webpage
-    </Subhead>
-    <Flex
-      css={theme({
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        gap: [3, 3, 4, 4],
-        pt: [2, 2, 3, 3]
-      })}
-    >
-      {HOW_IT_WORKS.map(({ icon: Icon, title, description }) => (
-        <StepCard key={title}>
-          <SectionIcon icon={Icon} />
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 2, fontSize: 0 })}>
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </StepCard>
-      ))}
-    </Flex>
-  </Container>
-)
-
 /* ─── Explanation ────────────────────────────────────── */
 
 const Explanation = () => (
-  <Container
-    as='section'
-    id='why-choose'
-    css={theme({
-      alignItems: 'center',
-      py: SECTION_VERTICAL_SPACING,
-      bg: 'pinky'
-    })}
+  <ReasonsToUse
+    title='Why use our online animated screenshot tool?'
+    reasons={REASON_TO_USE}
   >
-    <Subhead variant='gradient'>
-      Why use our online animated screenshot tool?
-    </Subhead>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [4, 4, 5, 5],
-        maxWidth: [layout.normal, layout.normal, layout.large, layout.large]
-      })}
-    >
-      {REASON_TO_USE.map(({ title, description }) => (
-        <UseCaseCard key={title}>
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 2, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </UseCaseCard>
-      ))}
-    </Box>
     <Caption
       css={theme({
         pt: [4, 4, 5, 5],
@@ -1184,77 +850,7 @@ const Explanation = () => (
         screenshots every week. You get enterprise performance at zero cost.
       </Text>
     </Caption>
-  </Container>
-)
-
-/* ─── Banner ─────────────────────────────────────────── */
-
-const Banner = () => (
-  <Block
-    forwardedAs='section'
-    id='pricing'
-    flexDirection='column'
-    css={theme({
-      px: 4,
-      maxHeight: '800px',
-      py: SECTION_VERTICAL_SPACING,
-      width: '100%',
-      overflow: 'hidden',
-      backgroundImage: `radial-gradient(
-        circle at center right,
-        #850ba7 0%,
-        #850ba7 48%,
-        #a31b91 48%,
-        #a31b91 52%,
-        #c12a78 52%,
-        #c12a78 65%,
-        #df3a61 65%,
-        #df3a61 79%,
-        #fd494a 79%,
-        #fd494a 100%
-      )`,
-      borderTop: `${borders[1]} ${colors.white20}`,
-      borderBottom: `${borders[1]} ${colors.white20}`
-    })}
-    blockOne={
-      <Flex
-        css={{
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center'
-        }}
-      >
-        <Subhead css={theme({ color: 'white' })}>
-          Animated Screenshot API{' '}
-          <span css={theme({ display: 'block', color: 'white60' })}>
-            for developers
-          </span>
-        </Subhead>
-      </Flex>
-    }
-    blockTwo={
-      <Flex
-        css={theme({
-          pt: [4, 4, 5, 5],
-          justifyContent: 'center',
-          alignItems: 'flex-start',
-          maxHeight: ['200px', '300px', '400px', '650px'],
-          overflow: 'hidden'
-        })}
-        style={{ fontVariantNumeric: 'tabular-nums' }}
-      >
-        <Link href='/screenshot' aria-label='Microlink Screenshot API'>
-          <img
-            css={theme({
-              width: ['300px', '500px', '700px', '900px']
-            })}
-            src='/images/screenshot-tool-landing.png'
-            alt='Microlink animated screenshot API'
-          />
-        </Link>
-      </Flex>
-    }
-  />
+  </ReasonsToUse>
 )
 
 /* ─── Use Cases ───────────────────────────────────────── */
@@ -1303,94 +899,6 @@ const USE_CASES = [
     }
   }
 ]
-
-const UseCases = () => (
-  <Container
-    as='section'
-    id='use-cases'
-    css={theme({
-      alignItems: 'center',
-      maxWidth: [layout.normal, layout.normal, layout.large, layout.large],
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead variant='gradient'>
-      Who uses our animated screen capture tool?
-    </Subhead>
-    <Caption css={theme({ pt: [3, 3, 4, 4], maxWidth: layout.normal })}>
-      From print-screen animated web pages to automated API capture, teams
-      across every discipline rely on animated screenshots.
-    </Caption>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [4, 4, 5, 5],
-        width: '100%'
-      })}
-    >
-      {USE_CASES.map(({ title, items, link }) => (
-        <Box
-          key={title}
-          css={theme({
-            p: 4,
-            border: 1,
-            borderColor: 'black10',
-            borderRadius: 3,
-            bg: 'white'
-          })}
-        >
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 3, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Box
-            as='ul'
-            css={{
-              padding: 0,
-              margin: 0,
-              listStyle: 'none',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: space[2]
-            }}
-          >
-            {items.map(item => (
-              <Flex
-                key={item}
-                as='li'
-                css={{
-                  alignItems: 'baseline',
-                  gap: space[2]
-                }}
-              >
-                <ArrowRight
-                  size={12}
-                  color={colors.link}
-                  css={{ flexShrink: 0, position: 'relative', top: 1 }}
-                />
-                <Text
-                  css={theme({
-                    fontSize: 1,
-                    color: 'black60',
-                    lineHeight: 2
-                  })}
-                >
-                  {item}
-                </Text>
-              </Flex>
-            ))}
-            <Flex css={theme({ pt: 3, justifyContent: 'flex-start' })}>
-              <Link alt={link.alt} href={link.href}>
-                {link.text}
-              </Link>
-            </Flex>
-          </Box>
-        </Box>
-      ))}
-    </Box>
-  </Container>
-)
 
 /* ─── Product Information (FAQ) ────────────────────────── */
 
@@ -1646,35 +1154,27 @@ const AnimatedWebsiteScreenshotPage = () => (
   <Layout>
     <Hero />
     <AnimatedScreenshotTool />
-    <HowItWorks />
+    <HowItWorks
+      title='How to take an animated screenshot of a webpage'
+      steps={HOW_IT_WORKS}
+    />
     <Explanation />
-    <UseCases />
-    <Banner />
-    <Features
-      css={theme({ px: 4, py: SECTION_VERTICAL_SPACING })}
-      title={
-        <Subhead css={{ width: '100%', textAlign: 'left' }}>
-          Screenshot API{' '}
-          <span
-            css={{
-              display: 'block',
-              color: '#fd494a',
-              width: '100%',
-              textAlign: 'left'
-            }}
-          >
-            for Automated Screen Capture.
-          </span>
-        </Subhead>
-      }
-      caption={
-        <>
-          No servers to maintain, no headless browsers to manage, no paying for
-          capacity you don't use. Add animated screen capture to any app in
-          minutes — easy integration via{' '}
-          <Link href='/screenshot'>Screenshot API</Link>.
-        </>
-      }
+    <UseCases
+      title='Who uses our animated screen capture tool?'
+      caption='From print-screen animated web pages to automated API capture, teams across every discipline rely on animated screenshots.'
+      captionMaxWidth={layout.normal}
+      linkPlacement='in-list'
+      useCases={USE_CASES}
+    />
+    <ApiBanner
+      title='Animated Screenshot API'
+      highlight='for developers'
+      imageAlt='Microlink animated screenshot API'
+    />
+    <ApiFeatures
+      title='Screenshot API'
+      highlight='for Automated Screen Capture.'
+      pitch="No servers to maintain, no headless browsers to manage, no paying for capacity you don't use. Add animated screen capture to any app in minutes"
       features={FEATURES_LIST}
     />
     <ApiDocsCard
