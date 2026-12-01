@@ -137,6 +137,7 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
     [{ screenshot: { overlay: { browser: 'dark' }, type: 'png' } }],
     [{ pdf: { margin: { top: '1cm' } } }],
     [{ insights: true }],
+    [{ insights: { technologies: true, lighthouse: true } }],
     [{ insights: { technologies: true } }],
     [{ insights: { lighthouse: true } }],
     [{ video: 'a' }],
