@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
+import { parseSync } from 'vite'
 import { describe, expect, test } from 'vitest'
 import { SRC, relative, walk } from '../utils/jsx-source'
 
@@ -29,21 +30,32 @@ const SESSION_AWARE_CLIENTS = [
   'src/helpers/microlink.js'
 ]
 
-const STATIC_SDK_IMPORT =
-  /^(?:import|export)\s[^'"`]*from ['"]microlink\.io['"]/m
-const DYNAMIC_SDK_IMPORT = /\bimport\(\s*['"]microlink\.io['"]\s*\)/
+const SDK_SPECIFIER = 'microlink.io'
 
-const beforeFirstTemplateLiteral = source => source.split('`', 1)[0]
+const importedSpecifiers = (file, source) => {
+  const { errors, module } = parseSync(file, source, { lang: 'jsx' })
+  expect(errors).toEqual([])
+  return [
+    ...module.staticImports.map(({ moduleRequest }) => moduleRequest.value),
+    ...module.staticExports.flatMap(({ entries }) =>
+      entries.map(({ moduleRequest }) => moduleRequest?.value)
+    ),
+    ...module.dynamicImports.map(({ moduleRequest }) =>
+      source.slice(moduleRequest.start + 1, moduleRequest.end - 1)
+    )
+  ]
+}
 
-const importsSdk = source =>
-  STATIC_SDK_IMPORT.test(beforeFirstTemplateLiteral(source)) ||
-  DYNAMIC_SDK_IMPORT.test(source)
+const importsSdk = file => {
+  const source = readFileSync(file, 'utf8')
+  return (
+    source.includes(SDK_SPECIFIER) &&
+    importedSpecifiers(file, source).includes(SDK_SPECIFIER)
+  )
+}
 
 const filesImportingSdk = () =>
-  walk(SRC)
-    .filter(file => importsSdk(readFileSync(file, 'utf8')))
-    .map(relative)
-    .sort()
+  walk(SRC).filter(importsSdk).map(relative).sort()
 
 describe('microlink.io is the only API client', () => {
   test('package.json does not depend on @microlink/mql directly', () => {
