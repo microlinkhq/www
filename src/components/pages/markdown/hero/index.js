@@ -10,18 +10,19 @@ import {
   stripProtocol,
   HERO_LAYOUT
 } from '../shared'
+import { SAVED_EXAMPLE } from '../saved-example'
+import { useTimerRef } from '../use-timer-ref'
 import { addToHistory, MAX_HISTORY } from './history'
 import { Footer } from './footer'
 import { HeroIntro } from './intro'
 import { SourceToolbar } from './source-toolbar'
 import { Viewport } from './viewport'
-import { useAttractLoop } from './use-attract-loop'
+import { useAttractPulse } from './use-attract-pulse'
 import { useFetchMarkdown } from './use-fetch-markdown'
 import { useStreamedContent } from './use-streamed-content'
 
-const FIRST_URL = 'https://stripe.com'
-
 const DEFAULT_HISTORY = [
+  SAVED_EXAMPLE.url,
   'https://microlink.io',
   'https://unavatar.io',
   'https://stripe.com'
@@ -31,67 +32,42 @@ export const Hero = function Hero ({
   onRequestTiming,
   heroLayout = HERO_LAYOUT
 }) {
-  const [inputUrl, setInputUrl] = useState(FIRST_URL)
+  const [inputUrl, setInputUrl] = useState(SAVED_EXAMPLE.url)
   const [history, setHistory] = useState(DEFAULT_HISTORY)
   const inputRef = useRef(null)
-  const [markdownContent, setMarkdownContent] = useState('')
+  const [output, setOutput] = useState(SAVED_EXAMPLE)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)
-  const [nerdStats, setNerdStats] = useState(null)
-  const [nerdQuery, setNerdQuery] = useState(null)
-  const [nerdResponse, setNerdResponse] = useState(null)
-  const [navStack, setNavStack] = useState(['https://stripe.com'])
+  const [navStack, setNavStack] = useState([SAVED_EXAMPLE.url])
   const [navIndex, setNavIndex] = useState(0)
   const {
     isGlowing,
-    isAttractMode,
     isPulsing,
     isFocused,
     hasInteracted,
     showNerdStats,
     setIsGlowing,
-    setIsAttractMode,
     setIsPulsing,
     setIsFocused,
     setHasInteracted,
     setShowNerdStats
   } = useDemoUi()
   const abortRef = useRef(null)
-  const hasContentRef = useRef(false)
   const skipBlurRef = useRef(false)
-  const fetchResolverRef = useRef(null)
+  const blurTimerRef = useTimerRef()
+  const isSaved = output === SAVED_EXAMPLE
 
-  const { displayedContent } = useStreamedContent(markdownContent)
+  const { displayedContent } = useStreamedContent(output.markdown)
 
   const fetchMarkdown = useFetchMarkdown({
     onRequestTiming,
     abortRef,
-    hasContentRef,
-    fetchResolverRef,
     setIsLoading,
     setError,
-    setNerdStats,
-    setNerdQuery,
-    setNerdResponse,
-    setMarkdownContent
+    setOutput
   })
 
-  useAttractLoop({
-    hasInteracted,
-    actions: {
-      setInputUrl,
-      setIsGlowing,
-      setIsFocused,
-      setIsAttractMode,
-      setIsPulsing,
-      setHistory,
-      setNavStack,
-      setNavIndex,
-      setShowNerdStats,
-      fetchMarkdown,
-      fetchResolverRef
-    }
-  })
+  useAttractPulse({ hasInteracted, setIsGlowing, setIsPulsing })
 
   const apiUrl = `https://markdown.microlink.io/${stripProtocol(inputUrl)}`
 
@@ -129,21 +105,32 @@ export const Hero = function Hero ({
 
   const stopAttract = () => {
     setIsGlowing(false)
-    setIsAttractMode(false)
     setIsPulsing(false)
     setHasInteracted(true)
   }
 
+  const leaveField = () => {
+    skipBlurRef.current = true
+    inputRef.current?.blur()
+    setIsFocused(false)
+  }
+
   const handleFocus = () => {
+    clearTimeout(blurTimerRef.current)
     skipBlurRef.current = false
     setIsFocused(true)
     stopAttract()
   }
 
+  const discardDraft = () => {
+    setInputUrl(navStack[navIndex])
+    setIsFocused(false)
+  }
+
   const submitUrl = url => {
     const normalized = ensureProtocol(url)
+    if (!normalized) return discardDraft()
     setIsFocused(false)
-    if (!normalized) return
     const newStack = [...navStack.slice(0, navIndex + 1), normalized].slice(
       -MAX_HISTORY
     )
@@ -158,7 +145,7 @@ export const Hero = function Hero ({
 
   const handleBack = () => {
     if (navIndex === 0) return
-    skipBlurRef.current = true
+    leaveField()
     stopAttract()
     const newIndex = navIndex - 1
     const url = navStack[newIndex]
@@ -170,7 +157,7 @@ export const Hero = function Hero ({
 
   const handleForward = () => {
     if (navIndex >= navStack.length - 1) return
-    skipBlurRef.current = true
+    leaveField()
     stopAttract()
     const newIndex = navIndex + 1
     const url = navStack[newIndex]
@@ -182,7 +169,7 @@ export const Hero = function Hero ({
 
   const handleBlur = e => {
     const value = e.target.value
-    setTimeout(() => {
+    blurTimerRef.current = setTimeout(() => {
       if (skipBlurRef.current) {
         skipBlurRef.current = false
         return
@@ -191,42 +178,43 @@ export const Hero = function Hero ({
       if (normalized && normalized !== navStack[navIndex]) {
         submitUrl(normalized)
       } else {
-        setInputUrl(normalized)
-        setIsFocused(false)
+        discardDraft()
       }
     }, 150)
   }
 
   const handleKeyDown = e => {
     if (e.key === 'Enter') {
-      skipBlurRef.current = true
-      e.target.blur()
+      leaveField()
       submitUrl(e.target.value)
     }
     if (e.key === 'Escape') {
-      skipBlurRef.current = true
-      e.target.blur()
-      setIsFocused(false)
+      leaveField()
+      discardDraft()
     }
   }
 
   const handleHistoryClick = url => {
-    skipBlurRef.current = true
+    leaveField()
     stopAttract()
-    inputRef.current?.blur()
     submitUrl(url)
   }
 
   const handleNerdClick = () => {
+    leaveField()
     stopAttract()
 
-    if (!nerdStats) {
-      setShowNerdStats(true)
-      fetchMarkdown(inputUrl)
-      return
+    const draft = ensureProtocol(inputUrl)
+    if (draft && draft !== navStack[navIndex]) {
+      submitUrl(draft)
+    } else {
+      discardDraft()
+      if (!showNerdStats && !output.nerdStats && !isLoading) {
+        fetchMarkdown(navStack[navIndex])
+      }
     }
 
-    setShowNerdStats(s => !s)
+    setShowNerdStats(!showNerdStats)
   }
 
   return (
@@ -255,6 +243,7 @@ export const Hero = function Hero ({
         <Flex
           css={theme({
             width: ['100%', '100%', '100%', heroLayout.mainWidth],
+            minWidth: '0',
             pt: [4, 4, 5, 0],
             flexDirection: 'column',
             justifyContent: 'center',
@@ -288,7 +277,6 @@ export const Hero = function Hero ({
                 handleForward={handleForward}
                 ui={{
                   isGlowing,
-                  isAttractMode,
                   isPulsing,
                   isFocused,
                   hasInteracted
@@ -307,16 +295,20 @@ export const Hero = function Hero ({
               />
               <Viewport
                 displayedContent={displayedContent}
+                isSaved={isSaved}
                 isLoading={isLoading}
-                hasContentRef={hasContentRef}
                 showNerdStats={showNerdStats}
-                nerdStats={nerdStats}
-                nerdQuery={nerdQuery}
-                nerdResponse={nerdResponse}
+                nerdStats={output.nerdStats}
+                nerdQuery={output.nerdQuery}
+                nerdResponse={output.nerdResponse}
                 error={error}
                 setError={setError}
               />
-              <Footer apiUrl={apiUrl} displayedContent={displayedContent} />
+              <Footer
+                apiUrl={apiUrl}
+                displayedContent={displayedContent}
+                isSaved={isSaved}
+              />
             </DocumentViewer>
           </Box>
         </Flex>

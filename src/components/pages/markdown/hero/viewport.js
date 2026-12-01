@@ -13,11 +13,12 @@ import {
   ErrorDismissButton,
   highlightMarkdown
 } from '../shared'
+import { SavedLabel } from '../saved-label'
 
 export const Viewport = ({
   displayedContent,
+  isSaved,
   isLoading,
-  hasContentRef,
   showNerdStats,
   nerdStats,
   nerdQuery,
@@ -32,22 +33,20 @@ export const Viewport = ({
       overflow: 'hidden'
     })}
   >
+    {isSaved && <SavedLabel />}
     <MarkdownContentArea
       css={theme({
         position: 'absolute',
         inset: 0,
         width: '100%',
-        height: '100%'
+        height: '100%',
+        pb: 4
       })}
     >
       {highlightMarkdown(displayedContent)}
     </MarkdownContentArea>
     {isLoading && (
-      <MarkdownOverlay
-        $dim={hasContentRef.current}
-        aria-label='Loading markdown'
-        role='status'
-      >
+      <MarkdownOverlay aria-label='Loading markdown' role='status'>
         <Spinner width='36' height='36' viewBox='0 0 50 50' aria-hidden='true'>
           <SpinnerCircle cx='25' cy='25' r='20' fill='none' strokeWidth='4' />
         </Spinner>

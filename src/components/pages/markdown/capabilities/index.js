@@ -15,39 +15,35 @@ import {
   stripProtocol,
   HERO_LAYOUT
 } from '../shared'
+import { SAVED_EXAMPLE } from '../saved-example'
+import { useTimerRef } from '../use-timer-ref'
 import { formatCompactNumberRound } from './format'
 import { useIsSmallMobile } from './use-is-small-mobile'
 import { useAnimatedCount } from './use-animated-count'
 import { useFetchCapMarkdown } from './use-fetch-cap-markdown'
-import { useAttractTyping } from './use-attract-typing'
 import { CapSourceBar } from './source-bar'
 import { CapSplitPane } from './split-pane'
 import { CapabilityList } from './capability-list'
 
 export const Capabilities = () => {
-  const [capUrl, setCapUrl] = useState('')
+  const [capUrl, setCapUrl] = useState(SAVED_EXAMPLE.url)
   const [capFocused, setCapFocused] = useState(false)
-  const [capMarkdown, setCapMarkdown] = useState('')
-  const [capHtml, setCapHtml] = useState('')
+  const [capOutput, setCapOutput] = useState(SAVED_EXAMPLE)
   const [capLoading, setCapLoading] = useState(false)
   const [capHtmlLoading, setCapHtmlLoading] = useState(false)
   const [capError, setCapError] = useState(null)
   const capAbortRef = useRef(null)
   const capHtmlAbortRef = useRef(null)
   const capInputRef = useRef(null)
-  const capHasContentRef = useRef(false)
   const capSkipBlurRef = useRef(false)
-  const capLastFetchedRef = useRef('')
+  const capBlurTimerRef = useTimerRef()
+  const capLastFetchedRef = useRef(SAVED_EXAMPLE.url)
   const [capHasInteracted, setCapHasInteracted] = useState(false)
-  const capSectionRef = useRef(null)
-  const capTriggeredRef = useRef(false)
-  const capTypeTimerRef = useRef(null)
 
   const isSmallMobile = useIsSmallMobile()
   const capFmt = isSmallMobile ? formatCompactNumberRound : formatCompactNumber
 
-  const capDisplayed = capMarkdown || ''
-  const capHtmlDisplayed = capHtml || ''
+  const { markdown: capDisplayed, html: capHtmlDisplayed } = capOutput
 
   const capMdWords = countWords(capDisplayed)
   const capMdTokens = estimateTokens(capDisplayed)
@@ -62,31 +58,26 @@ export const Capabilities = () => {
   const fetchCapMarkdown = useFetchCapMarkdown({
     capAbortRef,
     capHtmlAbortRef,
-    capHasContentRef,
     capLastFetchedRef,
     setCapLoading,
     setCapHtmlLoading,
     setCapError,
-    setCapMarkdown,
-    setCapHtml
-  })
-
-  useAttractTyping({
-    capSectionRef,
-    capTriggeredRef,
-    capTypeTimerRef,
-    setCapUrl,
-    fetchCapMarkdown
+    setCapOutput
   })
 
   const capDisplayValue = capFocused
     ? stripProtocol(capUrl)
     : stripForDisplay(capUrl)
 
+  const discardCapDraft = () => {
+    setCapUrl(capLastFetchedRef.current)
+    setCapFocused(false)
+  }
+
   const submitCapUrl = url => {
     const normalized = ensureProtocol(url)
+    if (!normalized) return discardCapDraft()
     setCapFocused(false)
-    if (!normalized) return
     setCapUrl(normalized)
     fetchCapMarkdown(normalized)
   }
@@ -134,7 +125,6 @@ export const Capabilities = () => {
           })}
         >
           <DocumentViewer
-            ref={capSectionRef}
             onClick={e => {
               if (
                 !e.target.closest('input') &&
@@ -152,19 +142,18 @@ export const Capabilities = () => {
               setCapUrl={setCapUrl}
               setCapFocused={setCapFocused}
               setCapHasInteracted={setCapHasInteracted}
-              capTypeTimerRef={capTypeTimerRef}
-              capHasContentRef={capHasContentRef}
               capSkipBlurRef={capSkipBlurRef}
+              capBlurTimerRef={capBlurTimerRef}
               capLastFetchedRef={capLastFetchedRef}
-              fetchCapMarkdown={fetchCapMarkdown}
+              discardCapDraft={discardCapDraft}
               submitCapUrl={submitCapUrl}
             />
             <CapSplitPane
               capDisplayed={capDisplayed}
               capHtmlDisplayed={capHtmlDisplayed}
+              isSaved={capOutput === SAVED_EXAMPLE}
               capLoading={capLoading}
               capHtmlLoading={capHtmlLoading}
-              capHasContentRef={capHasContentRef}
               capError={capError}
               setCapError={setCapError}
               capFmt={capFmt}
@@ -176,10 +165,9 @@ export const Capabilities = () => {
           </DocumentViewer>
           <noscript>
             <figcaption style={{ display: 'none' }}>
-              Interactive demonstration comparing raw website HTML against
-              Microlink's structured Markdown API output. Converting raw HTML
-              DOM to Markdown reduces LLM context window token usage by 80%
-              while preserving semantic metadata, text, and structure.
+              A demo that compares a page's HTML with its Markdown. It starts
+              with a saved excerpt: one section of the page, with word and token
+              counts for that section only. It is not a live API result.
             </figcaption>
           </noscript>
         </Box>

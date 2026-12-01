@@ -78,12 +78,14 @@ const NavArrow = styled('button')`
   }
 `
 
+const keepInputFocused = e => e.preventDefault()
+
 export const SourceToolbar = ({
   navIndex,
   navStack,
   handleBack,
   handleForward,
-  ui: { isGlowing, isAttractMode, isPulsing, isFocused, hasInteracted },
+  ui: { isGlowing, isPulsing, isFocused, hasInteracted },
   inputRef,
   displayValue,
   handleChange,
@@ -101,6 +103,7 @@ export const SourceToolbar = ({
       type='button'
       aria-label='Go back'
       disabled={navIndex === 0}
+      onMouseDown={keepInputFocused}
       onClick={handleBack}
     >
       <svg
@@ -123,6 +126,7 @@ export const SourceToolbar = ({
       type='button'
       aria-label='Go forward'
       disabled={navIndex >= navStack.length - 1}
+      onMouseDown={keepInputFocused}
       onClick={handleForward}
     >
       <svg
@@ -141,11 +145,7 @@ export const SourceToolbar = ({
         />
       </svg>
     </NavArrow>
-    <SourceBar
-      $glowing={isGlowing}
-      $active={isAttractMode}
-      $isPulsing={isPulsing}
-    >
+    <SourceBar $glowing={isGlowing} $isPulsing={isPulsing}>
       <svg
         width='14'
         height='14'
@@ -171,7 +171,7 @@ export const SourceToolbar = ({
       </svg>
       <SourceInput
         ref={inputRef}
-        $active={isFocused || isAttractMode}
+        $active={isFocused}
         type='url'
         size='1'
         value={displayValue}
@@ -204,6 +204,7 @@ export const SourceToolbar = ({
       type='button'
       aria-label={showNerdStats ? 'Hide nerd stats' : 'Show nerd stats'}
       aria-pressed={showNerdStats}
+      onMouseDown={keepInputFocused}
       onClick={handleNerdClick}
     >
       <TerminalIcon size={16} aria-hidden='true' />

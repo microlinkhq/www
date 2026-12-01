@@ -10,14 +10,9 @@ import { trackEvent } from 'helpers/gtag'
 export const useFetchMarkdown = ({
   onRequestTiming,
   abortRef,
-  hasContentRef,
-  fetchResolverRef,
   setIsLoading,
   setError,
-  setNerdStats,
-  setNerdQuery,
-  setNerdResponse,
-  setMarkdownContent
+  setOutput
 }) =>
   useCallback(
     async (url, { track } = {}) => {
@@ -28,6 +23,9 @@ export const useFetchMarkdown = ({
 
       setIsLoading(true)
       setError(null)
+      setOutput(current =>
+        current.url === url ? current : { url, markdown: '' }
+      )
 
       const t0 = Date.now()
 
@@ -38,56 +36,34 @@ export const useFetchMarkdown = ({
           )}&data.markdown.attr=markdown&meta=false`,
           { signal: controller.signal }
         )
+        if (controller.signal.aborted) return
         const elapsedMs = Date.now() - t0
 
         if (!res.ok) {
-          if (!controller.signal.aborted) setError(normalizeApiError(json, res))
+          setError(normalizeApiError(json, res))
           return
         }
 
         onRequestTiming?.(elapsedMs, url)
 
-        const stats = extractNerdStats(res.headers)
-        setNerdStats(stats)
-        setNerdQuery(
-          buildSdkQuery(url, {
+        const md = json?.data?.markdown || ''
+        setOutput({
+          url,
+          markdown: typeof md === 'string' ? md : JSON.stringify(md),
+          nerdStats: extractNerdStats(res.headers),
+          nerdQuery: buildSdkQuery(url, {
             data: { markdown: { attr: 'markdown' } },
             meta: false
-          })
-        )
-        setNerdResponse(JSON.stringify(json.data, null, 2))
-
-        const md = json?.data?.markdown
-        if (md) {
-          hasContentRef.current = true
-          setMarkdownContent(typeof md === 'string' ? md : JSON.stringify(md))
-        }
-        if (fetchResolverRef.current) {
-          fetchResolverRef.current()
-          fetchResolverRef.current = null
-        }
+          }),
+          nerdResponse: JSON.stringify(json.data, null, 2)
+        })
       } catch (err) {
-        if (err.name !== 'AbortError' && !controller.signal.aborted) {
+        if (!controller.signal.aborted) {
           setError(normalizeApiError.fromNetwork(err))
-        }
-        if (fetchResolverRef.current) {
-          fetchResolverRef.current()
-          fetchResolverRef.current = null
         }
       } finally {
         if (!controller.signal.aborted) setIsLoading(false)
       }
     },
-    [
-      onRequestTiming,
-      abortRef,
-      hasContentRef,
-      fetchResolverRef,
-      setIsLoading,
-      setError,
-      setNerdStats,
-      setNerdQuery,
-      setNerdResponse,
-      setMarkdownContent
-    ]
+    [onRequestTiming, abortRef, setIsLoading, setError, setOutput]
   )

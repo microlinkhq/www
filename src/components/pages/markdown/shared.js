@@ -80,14 +80,6 @@ export const SourceBar = styled(Flex)`
       animation: ${caretPulse} 2s ease-in-out 2;
     `}
 
-  ${({ $active, $isPulsing }) =>
-    $active &&
-    !$isPulsing &&
-    css`
-      border-color: ${colors.black10};
-      background: ${colors.gray0};
-    `}
-
   &:focus-within {
     border-color: ${colors.black20};
     background: ${colors.gray0};
@@ -198,7 +190,7 @@ export const WordCountBadge = styled('span')`
   ${theme({
     fontSize: '11px',
     fontFamily: 'sans',
-    color: 'black40',
+    color: 'black60',
     letterSpacing: 0,
     fontWeight: 'bold',
     flexShrink: 0
@@ -259,7 +251,7 @@ export const MarkdownOverlay = styled('div')`
     alignItems: 'center',
     justifyContent: 'center'
   })};
-  background: ${({ $dim }) => ($dim ? colors.black60 : 'transparent')};
+  background: ${colors.black60};
   pointer-events: none;
 `
 
@@ -362,12 +354,9 @@ export const highlightMarkdown = text => {
   if (!text) return null
   const lines = text.split('\n')
   let inFrontmatter = false
-  let fenceCount = 0
   return lines.map((line, i) => {
-    if (/^---\s*$/.test(line) && fenceCount < 2) {
-      fenceCount++
-      inFrontmatter = fenceCount === 1
-      if (fenceCount === 2) inFrontmatter = false
+    if (/^---\s*$/.test(line) && (i === 0 || inFrontmatter)) {
+      inFrontmatter = !inFrontmatter
       return (
         <span key={`${line}-${i}`}>
           <span className='md-meta-fence'>{line}</span>

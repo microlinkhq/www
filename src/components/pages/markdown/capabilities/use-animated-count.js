@@ -4,17 +4,16 @@ const COUNTER_DURATION_MS = 900
 const COUNTER_STEPS = 20
 
 export const useAnimatedCount = target => {
-  const [display, setDisplay] = useState(0)
-  const prevRef = useRef(0)
+  const [display, setDisplay] = useState(target)
+  const prevRef = useRef(target)
   useEffect(() => {
-    if (target === 0) {
-      setDisplay(0)
-      prevRef.current = 0
+    const from = prevRef.current
+    if (target === 0 || target === from) {
+      setDisplay(target)
+      prevRef.current = target
       return
     }
-    const from = prevRef.current
     const diff = target - from
-    if (diff === 0) return
     let step = 0
     const interval = setInterval(() => {
       step++

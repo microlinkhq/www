@@ -5,13 +5,11 @@ import { fetchApi } from 'helpers/api-fetch'
 export const useFetchCapMarkdown = ({
   capAbortRef,
   capHtmlAbortRef,
-  capHasContentRef,
   capLastFetchedRef,
   setCapLoading,
   setCapHtmlLoading,
   setCapError,
-  setCapMarkdown,
-  setCapHtml
+  setCapOutput
 }) =>
   useCallback(
     async url => {
@@ -25,6 +23,9 @@ export const useFetchCapMarkdown = ({
       setCapLoading(true)
       setCapHtmlLoading(true)
       setCapError(null)
+      setCapOutput(current =>
+        current.url === url ? current : { url, markdown: '', html: '' }
+      )
 
       const htmlPromise = fetchApi(
         `data.html.attr=html&meta=false&url=${encodeURIComponent(url)}`,
@@ -41,10 +42,7 @@ export const useFetchCapMarkdown = ({
               : ''
           }
         })
-        .catch(err => {
-          if (err.name === 'AbortError') return { aborted: true }
-          return { error: normalizeApiError.fromNetwork(err) }
-        })
+        .catch(err => ({ error: normalizeApiError.fromNetwork(err) }))
 
       const mdPromise = fetchApi(
         `url=${encodeURIComponent(url)}&data.markdown.attr=markdown&meta=true`,
@@ -57,36 +55,26 @@ export const useFetchCapMarkdown = ({
             md: md ? (typeof md === 'string' ? md : JSON.stringify(md)) : ''
           }
         })
-        .catch(err => {
-          if (err.name === 'AbortError') return { aborted: true }
-          return { error: normalizeApiError.fromNetwork(err) }
-        })
+        .catch(err => ({ error: normalizeApiError.fromNetwork(err) }))
 
-      let aborted = false
-      const isStale = () =>
-        controller.signal.aborted || htmlController.signal.aborted
+      const isStale = () => controller.signal.aborted
       try {
         const [htmlResult, mdResult] = await Promise.all([
           htmlPromise,
           mdPromise
         ])
 
-        aborted = Boolean(htmlResult.aborted || mdResult.aborted)
-        if (aborted) return
+        if (isStale()) return
 
         const capErr = htmlResult.error || mdResult.error
         if (capErr) {
-          if (!isStale()) setCapError(capErr)
+          setCapError(capErr)
           return
         }
 
-        if (mdResult.md) {
-          capHasContentRef.current = true
-          setCapMarkdown(mdResult.md)
-        }
-        if (htmlResult.html) setCapHtml(htmlResult.html)
+        setCapOutput({ url, markdown: mdResult.md, html: htmlResult.html })
       } finally {
-        if (!aborted && !isStale()) {
+        if (!isStale()) {
           setCapLoading(false)
           setCapHtmlLoading(false)
         }
@@ -95,12 +83,10 @@ export const useFetchCapMarkdown = ({
     [
       capAbortRef,
       capHtmlAbortRef,
-      capHasContentRef,
       capLastFetchedRef,
       setCapLoading,
       setCapHtmlLoading,
       setCapError,
-      setCapMarkdown,
-      setCapHtml
+      setCapOutput
     ]
   )
