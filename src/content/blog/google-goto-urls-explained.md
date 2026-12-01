@@ -34,7 +34,18 @@ A Google goto URL is an intermediate Google URL that holds the real URL of a sea
 
 Google result pages hand out these `google.com/goto` links instead of the page they found.
 
-Google [confirmed the rollout](https://www.seroundtable.com/google-search-goto-tracking-41957.html) in August 2026. Its statement doesn't explain the links, but says it has "a long history of deploying technical measures against evolving forms of abuse".
+## Why Google uses goto URLs
+
+Google hasn't said exactly why. It [confirmed the rollout](https://www.seroundtable.com/google-search-goto-tracking-41957.html) in August 2026 with a general statement about abuse:
+
+> We have a long history of deploying technical measures against evolving forms of abuse, and we regularly take steps to protect our services and users.
+
+Our read is that goto URLs make Google results slower and more expensive to scrape:
+
+- **One request per link:** a results page used to contain the real URLs. To follow goto URLs, a script has to ask Google for each one.
+- **Longer waits:** Google holds some links, and the waits can grow.
+
+Someone who opens one result is usually redirected right away, while a script that opens every result can run into those waits. Google may have other reasons it hasn't shared.
 
 ## How a Google goto URL is resolved
 
