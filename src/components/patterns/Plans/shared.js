@@ -117,9 +117,9 @@ export const PriceTag = ({ prices, highlight = false }) => {
   )
 }
 
-export const PlanName = ({ children }) => (
+export const PlanName = ({ as, children }) => (
   <Text
-    as='h3'
+    as={as}
     css={theme({
       fontSize: ['20px', '20px', '24px', '24px'],
       fontWeight: 'bold',

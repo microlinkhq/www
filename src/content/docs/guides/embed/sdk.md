@@ -14,7 +14,7 @@ Pick the Embed SDK when you want something rendered today with zero markup decis
 
 ## Quick start
 
-#### React
+<H4 forwardedAs='h3'>React</H4>
 
 ```bash
 npm install @microlink/react styled-components
@@ -28,7 +28,7 @@ import Microlink from '@microlink/react'
 
 <Microlink url='https://stripe.com' />
 
-#### Vue
+<H4 forwardedAs='h3'>Vue</H4>
 
 ```bash
 npm install @microlink/vue
@@ -45,7 +45,7 @@ export default { components: { Microlink } }
 </script>
 ```
 
-#### Vanilla / CDN
+<H4 forwardedAs='h3'>Vanilla / CDN</H4>
 
 ```html
 <script src="https://cdn.jsdelivr.net/combine/npm/react@16/umd/react.production.min.js,npm/react-dom@16/umd/react-dom.production.min.js,npm/react-is@16/umd/react-is.production.min.js,npm/styled-components@5/dist/styled-components.min.js,npm/@microlink/mql@latest/dist/mql.min.js,npm/@microlink/vanilla@5/dist/microlink.min.js"></script>

@@ -24,6 +24,7 @@ export const HeroIntro = ({ heroLayout }) => (
       URL to markdown API for AI agents
     </Heading>
     <Caption
+      forwardedAs='p'
       css={theme({
         pt: [3, 3, 4, 4],
         px: [1, 2, 4, 0],

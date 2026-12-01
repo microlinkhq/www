@@ -124,7 +124,7 @@ const PlaygroundExamplesPanel = ({
         )}
         <Box css={theme({ minWidth: 0 })}>
           <Text
-            as='h3'
+            as='h2'
             css={theme({
               m: 0,
               color: 'black',

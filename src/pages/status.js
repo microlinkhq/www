@@ -3,6 +3,7 @@ import Layout from 'components/patterns/Layout'
 import { useQueryState } from 'components/hook/use-query-state'
 import React from 'react'
 import { theme as themeProp } from 'theme'
+import { visuallyHiddenCss } from 'helpers/visually-hidden'
 
 import Box from 'components/elements/Box'
 import Choose from 'components/elements/Choose'
@@ -26,7 +27,10 @@ const Monospace = props => (
 )
 
 export const Head = () => (
-  <Meta description='Real-time data of the Microlink systems performance.' />
+  <Meta
+    title='System status'
+    description='Live status of the Microlink cluster: a summary and a detailed table that refresh every 3 seconds while you view the page.'
+  />
 )
 
 const StatusPage = () => {
@@ -43,6 +47,9 @@ const StatusPage = () => {
             css={{ justifyContent: 'center', alignItems: 'center' }}
           >
             <Box id='status' css={themeProp({ px: [3, null, 0] })}>
+              <Text as='h1' css={visuallyHiddenCss}>
+                System status
+              </Text>
               <Choose>
                 <Choose.When condition={isLoading}>
                   <Flex

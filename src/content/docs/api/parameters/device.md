@@ -23,7 +23,8 @@ When the divide is defined, it will affect the whole request lifecycle. It doesn
 
 The following devices names are supported:
 
-### Mobile
+<H3 forwardedAs='h2'>Mobile</H3>
+
 - <Type children="'iPhone 15 Pro Max'" />
 - <Type children="'iPhone 15 Pro'" />
 - <Type children="'iPhone 14 Pro Max'" />
@@ -40,7 +41,8 @@ The following devices names are supported:
 - <Type children="'Pixel 4'" />
 - <Type children="'Nexus 6P'" />
 
-### Tablet
+<H3 forwardedAs='h2'>Tablet</H3>
+
 - <Type children="'iPad'" />
 - <Type children="'iPad Pro'" />
 - <Type children="'iPad Pro 11'" />
@@ -57,7 +59,8 @@ The following devices names are supported:
 - <Type children="'iPad Mini landscape'" />
 - <Type children="'Nexus 7 landscape'" />
 
-### Desktop
+<H3 forwardedAs='h2'>Desktop</H3>
+
 - <Type children="'Macbook Pro 13'" />
 - <Type children="'Macbook Pro 16'" />
 - <Type children="'iMac 24 4.5K'" />

@@ -18,7 +18,7 @@ const PLAN_TABS = [
 
 const DEFAULT_PLAN_TAB = 'pro'
 
-const Plans = ({ footer = 'none' }) => {
+const Plans = ({ footer = 'none', nameAs = 'h3' }) => {
   const [activePlan, setActivePlan] = useState(DEFAULT_PLAN_TAB)
 
   return (
@@ -58,9 +58,9 @@ const Plans = ({ footer = 'none' }) => {
           width: '100%'
         })}
       >
-        <FreePlanCard activePlan={activePlan} />
-        <ProPlanCard activePlan={activePlan} />
-        <EnterprisePlanCard activePlan={activePlan} />
+        <FreePlanCard activePlan={activePlan} nameAs={nameAs} />
+        <ProPlanCard activePlan={activePlan} nameAs={nameAs} />
+        <EnterprisePlanCard activePlan={activePlan} nameAs={nameAs} />
       </Flex>
 
       {footer !== 'none' && <PlansFooter footer={footer} />}
