@@ -130,4 +130,10 @@ describe('microlink.io is the only API client', () => {
       [...SESSION_AWARE_CLIENTS, ...BUILD_SDK_CLIENTS].sort()
     )
   })
+
+  test('a template-literal require() of the SDK counts as an import', () => {
+    expect(importedSpecifiers('probe.js', 'require(`microlink.io`)')).toContain(
+      SDK_SPECIFIER
+    )
+  })
 })
