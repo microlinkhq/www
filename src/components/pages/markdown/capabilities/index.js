@@ -16,6 +16,7 @@ import {
   HERO_LAYOUT
 } from '../shared'
 import { SAVED_EXAMPLE } from '../saved-example'
+import { useTimerRef } from '../use-timer-ref'
 import { formatCompactNumberRound } from './format'
 import { useIsSmallMobile } from './use-is-small-mobile'
 import { useAnimatedCount } from './use-animated-count'
@@ -35,6 +36,7 @@ export const Capabilities = () => {
   const capHtmlAbortRef = useRef(null)
   const capInputRef = useRef(null)
   const capSkipBlurRef = useRef(false)
+  const capBlurTimerRef = useTimerRef()
   const capLastFetchedRef = useRef(SAVED_EXAMPLE.url)
   const [capHasInteracted, setCapHasInteracted] = useState(false)
 
@@ -141,6 +143,7 @@ export const Capabilities = () => {
               setCapFocused={setCapFocused}
               setCapHasInteracted={setCapHasInteracted}
               capSkipBlurRef={capSkipBlurRef}
+              capBlurTimerRef={capBlurTimerRef}
               capLastFetchedRef={capLastFetchedRef}
               discardCapDraft={discardCapDraft}
               submitCapUrl={submitCapUrl}
@@ -162,10 +165,9 @@ export const Capabilities = () => {
           </DocumentViewer>
           <noscript>
             <figcaption style={{ display: 'none' }}>
-              Interactive demonstration comparing raw website HTML against
-              Microlink's structured Markdown API output. Converting raw HTML
-              DOM to Markdown reduces LLM context window token usage by 80%
-              while preserving semantic metadata, text, and structure.
+              A demo that compares a page's HTML with its Markdown. It starts
+              with a saved excerpt: one section of the page, with word and token
+              counts for that section only. It is not a live API result.
             </figcaption>
           </noscript>
         </Box>

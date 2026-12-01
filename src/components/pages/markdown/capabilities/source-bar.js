@@ -19,6 +19,7 @@ export const CapSourceBar = ({
   setCapFocused,
   setCapHasInteracted,
   capSkipBlurRef,
+  capBlurTimerRef,
   capLastFetchedRef,
   discardCapDraft,
   submitCapUrl
@@ -60,13 +61,14 @@ export const CapSourceBar = ({
         value={capDisplayValue}
         onChange={e => setCapUrl(ensureProtocol(stripProtocol(e.target.value)))}
         onFocus={() => {
+          clearTimeout(capBlurTimerRef.current)
           capSkipBlurRef.current = false
           setCapFocused(true)
           setCapHasInteracted(true)
         }}
         onBlur={e => {
           const value = e.target.value
-          setTimeout(() => {
+          capBlurTimerRef.current = setTimeout(() => {
             if (capSkipBlurRef.current) {
               capSkipBlurRef.current = false
               return

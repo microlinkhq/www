@@ -23,6 +23,7 @@ const LABEL = 'Saved excerpt'
 const OTHER_URL = 'https://example.com/a?b=1'
 const LONGEST_OLD_DELAY_MS = 120000
 const BLUR_MS = 200
+const REFOCUS_MS = 50
 const COUNT_MS = 2000
 
 const counts = text =>
@@ -147,6 +148,8 @@ describe('before the visitor does anything', () => {
     expect(html).not.toContain('role="alert"')
     expect(html).not.toContain('role="status"')
     expect(html).not.toContain('request limit')
+    expect(html).toContain('It is not a live API result.')
+    expect(html).not.toContain('80%')
   })
 })
 
@@ -172,6 +175,26 @@ describe('actions that must not call the API', () => {
     await page.wait(BLUR_MS)
     expect(requests).toEqual([])
     expect(`https://${input().value}`).toBe(SAVED_EXAMPLE.url)
+  })
+
+  test('Escape, then focusing again at once, drops the draft', async () => {
+    await page.focus(input())
+    await page.type(input(), 'example.com/draft')
+    await page.press(input(), 'Escape')
+    await page.focus(input())
+    await page.wait(BLUR_MS)
+    await page.blur(input())
+    await page.wait(BLUR_MS)
+    expect(requests).toEqual([])
+  })
+
+  test('leaving the page with a draft', async () => {
+    await page.focus(input())
+    await page.type(input(), OTHER_URL)
+    await page.blur(input())
+    await page.unmount()
+    await page.wait(BLUR_MS)
+    expect(requests).toEqual([])
   })
 
   test.each(['blur', 'Enter'])('an empty field on %s', async how => {
@@ -206,6 +229,22 @@ describe('actions that send one pair of requests', () => {
     expect(page.text()).toContain(counts('<p>live text</p>'))
   })
 
+  test('the counts match the output after two quick results', async () => {
+    await enter(SAVED_EXAMPLE.url)
+    await act(async () => {
+      requestOf('markdown').succeed({ markdown: 'live text' })
+      requestOf('html').succeed({ html: '<p>live text</p>' })
+    })
+    await enter(SAVED_EXAMPLE.url)
+    await settle(() => {
+      requestOf('markdown', 2).succeed({ markdown: SAVED_EXAMPLE.markdown })
+      requestOf('html', 2).succeed({ html: SAVED_EXAMPLE.html })
+    })
+    expect(labels()).toBe(0)
+    expect(page.text()).toContain(counts(SAVED_EXAMPLE.markdown))
+    expect(page.text()).toContain(counts(SAVED_EXAMPLE.html))
+  })
+
   test('Enter on a new URL hides the excerpt while it loads', async () => {
     await enter(OTHER_URL)
     expect(pairs()).toEqual(pairFor(OTHER_URL))
@@ -218,6 +257,19 @@ describe('actions that send one pair of requests', () => {
   test('leaving the field with a new URL', async () => {
     await page.focus(input())
     await page.type(input(), OTHER_URL)
+    await page.blur(input())
+    await page.wait(BLUR_MS)
+    expect(pairs()).toEqual(pairFor(OTHER_URL))
+  })
+
+  test('leaving an unchanged URL with a query, then coming back at once', async () => {
+    await enter(OTHER_URL)
+    await page.focus(input())
+    await page.blur(input())
+    await page.wait(REFOCUS_MS)
+    await page.focus(input())
+    await page.wait(BLUR_MS)
+    expect(`https://${input().value}`).toBe(OTHER_URL)
     await page.blur(input())
     await page.wait(BLUR_MS)
     expect(pairs()).toEqual(pairFor(OTHER_URL))
@@ -244,6 +296,10 @@ describe('when a request the visitor made fails', () => {
       requestOf('markdown').succeed({ markdown: 'new' })
       requestOf('html').fail()
     },
+    'a request the browser stops': () => {
+      requestOf('markdown').reject(new DOMException('offline', 'AbortError'))
+      requestOf('html').succeed({ html: '<p>new</p>' })
+    },
     'the network': () => {
       requestOf('markdown').reject(new TypeError('offline'))
       requestOf('html').reject(new TypeError('offline'))
@@ -268,6 +324,35 @@ describe('when a request the visitor made fails', () => {
     expect(requests).toHaveLength(2)
   })
 
+  test.each([
+    ['markdown', 'markdown'],
+    ['markdown', 'html'],
+    ['html', 'markdown'],
+    ['html', 'html']
+  ])(
+    'the %s request, when the %s one finishes first',
+    async (failing, first) => {
+      const finish = kind =>
+        settle(() => {
+          if (kind === failing) requestOf(kind).fail()
+          else requestOf(kind).succeed({ [kind]: 'new' })
+        })
+      await enter(OTHER_URL)
+
+      await finish(first)
+      expectEmpty()
+      expect(page.byLabel('Error')).toBeUndefined()
+      expect(page.byLabel('Loading markdown')).toBeDefined()
+      expect(page.byLabel('Loading HTML')).toBeDefined()
+
+      await finish(first === 'html' ? 'markdown' : 'html')
+      expectEmpty()
+      expect(page.byLabel('Error')).toBeDefined()
+      expect(page.byLabel('Loading markdown')).toBeUndefined()
+      expect(page.byLabel('Loading HTML')).toBeUndefined()
+    }
+  )
+
   test('the saved URL keeps its excerpt and its labels', async () => {
     await enter(SAVED_EXAMPLE.url)
     await settle(failures['the HTML request, while the Markdown one works'])
@@ -279,7 +364,11 @@ describe('when a request the visitor made fails', () => {
   })
 })
 
-test('a replaced pair changes nothing, even if it still answers', async () => {
+test.each([
+  ['answers', (request, data) => request.succeed(data)],
+  ['answers with an error', request => request.fail()],
+  ['fails', request => request.reject(new TypeError('offline'))]
+])('a replaced pair changes nothing if it %s', async (_, finish) => {
   await enter('https://example.com/first')
   await enter(OTHER_URL)
   expect(requests.map(({ signal }) => signal.aborted)).toEqual([
@@ -290,10 +379,11 @@ test('a replaced pair changes nothing, even if it still answers', async () => {
   ])
 
   await settle(() => {
-    requestOf('markdown').succeed({ markdown: 'first page' })
-    requestOf('html').succeed({ html: '<p>first page</p>' })
+    finish(requestOf('markdown'), { markdown: 'first page' })
+    finish(requestOf('html'), { html: '<p>first page</p>' })
   })
   expectEmpty()
+  expect(page.byLabel('Error')).toBeUndefined()
   expect(page.byLabel('Loading markdown')).toBeDefined()
 
   await settle(() => {

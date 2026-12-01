@@ -81,7 +81,7 @@ const fallbackCopy = text => {
   }
 }
 
-export const Footer = ({ apiUrl, displayedContent }) => {
+export const Footer = ({ apiUrl, displayedContent, isSaved }) => {
   const [isCopied, setIsCopied] = useState(false)
   const copyTimerRef = useRef(null)
 
@@ -125,6 +125,7 @@ export const Footer = ({ apiUrl, displayedContent }) => {
       </Text>
       {displayedContent && (
         <WordCountBadge>
+          {isSaved && 'Excerpt: '}
           {formatCompactNumber(countWords(displayedContent))} words
           {' · '}
           {formatCompactNumber(estimateTokens(displayedContent))} tokens

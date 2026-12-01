@@ -42,10 +42,7 @@ export const useFetchCapMarkdown = ({
               : ''
           }
         })
-        .catch(err => {
-          if (err.name === 'AbortError') return { aborted: true }
-          return { error: normalizeApiError.fromNetwork(err) }
-        })
+        .catch(err => ({ error: normalizeApiError.fromNetwork(err) }))
 
       const mdPromise = fetchApi(
         `url=${encodeURIComponent(url)}&data.markdown.attr=markdown&meta=true`,
@@ -58,12 +55,8 @@ export const useFetchCapMarkdown = ({
             md: md ? (typeof md === 'string' ? md : JSON.stringify(md)) : ''
           }
         })
-        .catch(err => {
-          if (err.name === 'AbortError') return { aborted: true }
-          return { error: normalizeApiError.fromNetwork(err) }
-        })
+        .catch(err => ({ error: normalizeApiError.fromNetwork(err) }))
 
-      let aborted = false
       const isStale = () =>
         controller.signal.aborted || htmlController.signal.aborted
       try {
@@ -72,8 +65,7 @@ export const useFetchCapMarkdown = ({
           mdPromise
         ])
 
-        aborted = Boolean(htmlResult.aborted || mdResult.aborted)
-        if (aborted || isStale()) return
+        if (isStale()) return
 
         const capErr = htmlResult.error || mdResult.error
         if (capErr) {
@@ -83,7 +75,7 @@ export const useFetchCapMarkdown = ({
 
         setCapOutput({ url, markdown: mdResult.md, html: htmlResult.html })
       } finally {
-        if (!aborted && !isStale()) {
+        if (!isStale()) {
           setCapLoading(false)
           setCapHtmlLoading(false)
         }

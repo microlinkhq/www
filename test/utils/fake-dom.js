@@ -78,13 +78,15 @@ class FakeNode {
   setSelectionRange () {}
 
   focus () {
-    this.isFocused = true
+    if (this.ownerDocument.activeElement === this) return
+    this.ownerDocument.activeElement?.blur()
+    this.ownerDocument.activeElement = this
     reactProps(this).onFocus?.({ target: this })
   }
 
   blur () {
-    if (!this.isFocused) return
-    this.isFocused = false
+    if (this.ownerDocument.activeElement !== this) return
+    this.ownerDocument.activeElement = null
     reactProps(this).onBlur?.({ target: this })
   }
 }
@@ -136,8 +138,20 @@ export const mountInFakeDom = async (element, { window = {} } = {}) => {
   const byLabel = label =>
     all(node => node.attributes['aria-label'] === label)[0]
   const run = callback => act(async () => callback())
+  const pressMouse = node =>
+    run(() => {
+      let keepsFocus = false
+      reactProps(node).onMouseDown?.({
+        target: node,
+        preventDefault: () => {
+          keepsFocus = true
+        }
+      })
+      if (!keepsFocus) document.activeElement?.blur()
+    })
 
   return {
+    document,
     all,
     byLabel,
     text: () => container.textContent,
@@ -151,12 +165,12 @@ export const mountInFakeDom = async (element, { window = {} } = {}) => {
       }),
     press: (node, key) =>
       run(() => reactProps(node).onKeyDown({ key, target: node })),
-    click: node =>
-      run(() => {
-        if (!reactProps(node).disabled) {
-          reactProps(node).onClick({ target: node })
-        }
-      }),
+    click: async (node, whileHeld) => {
+      if (reactProps(node).disabled) return
+      await pressMouse(node)
+      await whileHeld?.()
+      await run(() => reactProps(node).onClick({ target: node }))
+    },
     unmount: () => run(() => root.unmount())
   }
 }

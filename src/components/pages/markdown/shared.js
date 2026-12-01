@@ -354,12 +354,9 @@ export const highlightMarkdown = text => {
   if (!text) return null
   const lines = text.split('\n')
   let inFrontmatter = false
-  let fenceCount = 0
   return lines.map((line, i) => {
-    if (/^---\s*$/.test(line) && fenceCount < 2) {
-      fenceCount++
-      inFrontmatter = fenceCount === 1
-      if (fenceCount === 2) inFrontmatter = false
+    if (/^---\s*$/.test(line) && (i === 0 || inFrontmatter)) {
+      inFrontmatter = !inFrontmatter
       return (
         <span key={`${line}-${i}`}>
           <span className='md-meta-fence'>{line}</span>

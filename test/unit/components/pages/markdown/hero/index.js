@@ -28,6 +28,8 @@ const LABEL = 'Saved excerpt'
 const OTHER_URL = 'https://example.com/a?b=1'
 const LONGEST_OLD_DELAY_MS = 120000
 const BLUR_MS = 200
+const REFOCUS_MS = 50
+const SLOW_CLICK_MS = 400
 const STREAM_MS = 10000
 const SAVED_TEXT = SAVED_EXAMPLE.markdown
 const SAVED_HEADING =
@@ -49,6 +51,10 @@ const urls = () => requests.map(({ url }) => url)
 const settle = async callback => {
   await act(async () => callback())
   await page.wait(STREAM_MS)
+}
+const holdUntilRequestsFail = async () => {
+  await page.wait(SLOW_CLICK_MS)
+  await settle(() => requests.forEach(request => request.fail()))
 }
 const enter = async url => {
   await page.focus(input())
@@ -103,7 +109,7 @@ describe('before the visitor does anything', () => {
     expect(html).toContain(SAVED_TEXT.split('\n').at(-1))
     expect(html).toContain(LABEL)
     expect(html.replace(/<!-- -->/g, '')).toContain(
-      `${formatCompactNumber(countWords(SAVED_TEXT))} words · ` +
+      `Excerpt: ${formatCompactNumber(countWords(SAVED_TEXT))} words · ` +
         `${formatCompactNumber(estimateTokens(SAVED_TEXT))} tokens`
     )
     expect(html).not.toContain('role="alert"')
@@ -143,6 +149,26 @@ describe('actions that must not call the API', () => {
     expect(`https://${input().value}`).toBe(SAVED_EXAMPLE.url)
   })
 
+  test('Escape, then focusing again at once, drops the draft', async () => {
+    await page.focus(input())
+    await page.type(input(), 'example.com/draft')
+    await page.press(input(), 'Escape')
+    await page.focus(input())
+    await page.wait(BLUR_MS)
+    await page.blur(input())
+    await page.wait(BLUR_MS)
+    expect(requests).toEqual([])
+  })
+
+  test('leaving the page with a draft', async () => {
+    await page.focus(input())
+    await page.type(input(), OTHER_URL)
+    await page.blur(input())
+    await page.unmount()
+    await page.wait(BLUR_MS)
+    expect(requests).toEqual([])
+  })
+
   test('back and forward with nowhere to go', async () => {
     await page.click(page.byLabel('Go back'))
     await page.click(page.byLabel('Go forward'))
@@ -162,6 +188,8 @@ describe('actions that call the API once', () => {
     await settle(() => requests[0].succeed({ markdown: 'live text' }))
     expect(pane().trimEnd()).toBe('live text')
     expect(page.text()).not.toContain(LABEL)
+    expect(page.text()).toContain('2 words · 3 tokens')
+    expect(page.text()).not.toContain('Excerpt:')
     expect(onRequestTiming).toHaveBeenCalledTimes(1)
   })
 
@@ -244,14 +272,87 @@ describe('actions that call the API once', () => {
     expect(page.text()).toContain('Response details')
   })
 
-  test('nerd stats clicked while a new URL is still a draft', async () => {
+  test('hiding the nerd stats of a request that failed', async () => {
+    await page.click(page.byLabel('Show nerd stats'))
+    await settle(() => requests[0].fail())
+    await page.click(page.byLabel('Hide nerd stats'))
+    expect(requests).toHaveLength(1)
+    expect(page.byLabel('Show nerd stats')).toBeDefined()
+  })
+
+  test.each([
+    ['clicked', undefined],
+    ['clicked slowly', holdUntilRequestsFail]
+  ])('nerd stats %s while a new URL is still a draft', async (_, whileHeld) => {
     await page.focus(input())
     await page.type(input(), OTHER_URL)
-    await page.blur(input())
-    await page.click(page.byLabel('Show nerd stats'))
+    await page.click(page.byLabel('Show nerd stats'), whileHeld)
     await page.wait(BLUR_MS)
     expect(urls()).toEqual([OTHER_URL])
     expect(page.byLabel('Hide nerd stats')).toBeDefined()
+    expect(page.byLabel('Recent URLs')).toBeUndefined()
+  })
+
+  test('nerd stats clicked while the field is empty', async () => {
+    await page.focus(input())
+    await page.type(input(), '')
+    await page.click(page.byLabel('Show nerd stats'))
+    await page.wait(BLUR_MS)
+    expect(urls()).toEqual([SAVED_EXAMPLE.url])
+    expect(`https://${input().value}`).toBe(SAVED_EXAMPLE.url)
+  })
+
+  test('nerd stats hidden while a new URL is still a draft', async () => {
+    await page.click(page.byLabel('Show nerd stats'))
+    await settle(() => requests[0].succeed({ markdown: 'live text' }))
+    await page.focus(input())
+    await page.type(input(), OTHER_URL)
+    await page.click(page.byLabel('Hide nerd stats'))
+    await page.wait(BLUR_MS)
+    expect(urls()).toEqual([SAVED_EXAMPLE.url, OTHER_URL])
+    expect(page.byLabel('Show nerd stats')).toBeDefined()
+  })
+
+  test.each(['Go back', 'Go forward'])(
+    'a slow click on %s does not also send the draft',
+    async label => {
+      await enter('https://example.com/first')
+      await enter(OTHER_URL)
+      await page.click(page.byLabel('Go back'))
+      requests.length = 0
+      await page.focus(input())
+      await page.type(input(), 'example.com/draft')
+      await page.click(page.byLabel(label), holdUntilRequestsFail)
+      await page.wait(BLUR_MS)
+      const url = label === 'Go back' ? SAVED_EXAMPLE.url : OTHER_URL
+      expect(urls()).toEqual([url])
+      expect(page.document.activeElement).toBeNull()
+      expect(page.byLabel('Recent URLs')).toBeUndefined()
+    }
+  )
+
+  test('Enter, then focusing again at once', async () => {
+    await page.focus(input())
+    await page.type(input(), OTHER_URL)
+    await page.press(input(), 'Enter')
+    await page.focus(input())
+    await page.wait(BLUR_MS)
+    await page.blur(input())
+    await page.wait(BLUR_MS)
+    expect(urls()).toEqual([OTHER_URL])
+  })
+
+  test('leaving an unchanged URL with a query, then coming back at once', async () => {
+    await enter(OTHER_URL)
+    await page.focus(input())
+    await page.blur(input())
+    await page.wait(REFOCUS_MS)
+    await page.focus(input())
+    await page.wait(BLUR_MS)
+    expect(`https://${input().value}`).toBe(OTHER_URL)
+    await page.blur(input())
+    await page.wait(BLUR_MS)
+    expect(urls()).toEqual([OTHER_URL])
   })
 
   test('a visitor who starts while the field is glowing', async () => {
@@ -270,6 +371,11 @@ describe('when a request the visitor made fails', () => {
       'a network error',
       request => request.reject(new TypeError('offline')),
       'offline'
+    ],
+    [
+      'a request the browser stops',
+      request => request.reject(new DOMException('stopped', 'AbortError')),
+      'stopped'
     ]
   ]
 
@@ -319,13 +425,18 @@ describe('when a request the visitor made fails', () => {
   })
 })
 
-test('a replaced request changes nothing, even if it still answers', async () => {
+test.each([
+  ['answers', request => request.succeed({ markdown: 'first page' })],
+  ['answers with an error', request => request.fail()],
+  ['fails', request => request.reject(new TypeError('offline'))]
+])('a replaced request changes nothing if it %s', async (_, finish) => {
   await enter('https://example.com/first')
   await enter(OTHER_URL)
   expect(requests[0].signal.aborted).toBe(true)
 
-  await settle(() => requests[0].succeed({ markdown: 'first page' }))
+  await settle(() => finish(requests[0]))
   expect(pane()).toBe('')
+  expect(page.byLabel('Error')).toBeUndefined()
   expect(page.byLabel('Loading markdown')).toBeDefined()
   expect(onRequestTiming).not.toHaveBeenCalled()
 

@@ -11,6 +11,7 @@ import {
   HERO_LAYOUT
 } from '../shared'
 import { SAVED_EXAMPLE } from '../saved-example'
+import { useTimerRef } from '../use-timer-ref'
 import { addToHistory, MAX_HISTORY } from './history'
 import { Footer } from './footer'
 import { HeroIntro } from './intro'
@@ -53,6 +54,8 @@ export const Hero = function Hero ({
   } = useDemoUi()
   const abortRef = useRef(null)
   const skipBlurRef = useRef(false)
+  const blurTimerRef = useTimerRef()
+  const isSaved = output === SAVED_EXAMPLE
 
   const { displayedContent } = useStreamedContent(output.markdown)
 
@@ -106,7 +109,14 @@ export const Hero = function Hero ({
     setHasInteracted(true)
   }
 
+  const leaveField = () => {
+    skipBlurRef.current = true
+    inputRef.current?.blur()
+    setIsFocused(false)
+  }
+
   const handleFocus = () => {
+    clearTimeout(blurTimerRef.current)
     skipBlurRef.current = false
     setIsFocused(true)
     stopAttract()
@@ -135,7 +145,7 @@ export const Hero = function Hero ({
 
   const handleBack = () => {
     if (navIndex === 0) return
-    skipBlurRef.current = true
+    leaveField()
     stopAttract()
     const newIndex = navIndex - 1
     const url = navStack[newIndex]
@@ -147,7 +157,7 @@ export const Hero = function Hero ({
 
   const handleForward = () => {
     if (navIndex >= navStack.length - 1) return
-    skipBlurRef.current = true
+    leaveField()
     stopAttract()
     const newIndex = navIndex + 1
     const url = navStack[newIndex]
@@ -159,7 +169,7 @@ export const Hero = function Hero ({
 
   const handleBlur = e => {
     const value = e.target.value
-    setTimeout(() => {
+    blurTimerRef.current = setTimeout(() => {
       if (skipBlurRef.current) {
         skipBlurRef.current = false
         return
@@ -175,42 +185,36 @@ export const Hero = function Hero ({
 
   const handleKeyDown = e => {
     if (e.key === 'Enter') {
-      skipBlurRef.current = true
-      e.target.blur()
+      leaveField()
       submitUrl(e.target.value)
     }
     if (e.key === 'Escape') {
-      skipBlurRef.current = true
-      e.target.blur()
+      leaveField()
       discardDraft()
     }
   }
 
   const handleHistoryClick = url => {
-    skipBlurRef.current = true
+    leaveField()
     stopAttract()
-    inputRef.current?.blur()
     submitUrl(url)
   }
 
   const handleNerdClick = () => {
+    leaveField()
     stopAttract()
 
     const draft = ensureProtocol(inputUrl)
     if (draft && draft !== navStack[navIndex]) {
-      skipBlurRef.current = true
       submitUrl(draft)
-      setShowNerdStats(true)
-      return
+    } else {
+      discardDraft()
+      if (!showNerdStats && !output.nerdStats && !isLoading) {
+        fetchMarkdown(navStack[navIndex])
+      }
     }
 
-    if (!output.nerdStats && !isLoading) {
-      setShowNerdStats(true)
-      fetchMarkdown(navStack[navIndex])
-      return
-    }
-
-    setShowNerdStats(s => !s)
+    setShowNerdStats(!showNerdStats)
   }
 
   return (
@@ -290,7 +294,7 @@ export const Hero = function Hero ({
               />
               <Viewport
                 displayedContent={displayedContent}
-                isSaved={output === SAVED_EXAMPLE}
+                isSaved={isSaved}
                 isLoading={isLoading}
                 showNerdStats={showNerdStats}
                 nerdStats={output.nerdStats}
@@ -299,7 +303,11 @@ export const Hero = function Hero ({
                 error={error}
                 setError={setError}
               />
-              <Footer apiUrl={apiUrl} displayedContent={displayedContent} />
+              <Footer
+                apiUrl={apiUrl}
+                displayedContent={displayedContent}
+                isSaved={isSaved}
+              />
             </DocumentViewer>
           </Box>
         </Flex>

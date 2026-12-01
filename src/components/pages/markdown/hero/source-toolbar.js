@@ -78,6 +78,8 @@ const NavArrow = styled('button')`
   }
 `
 
+const keepInputFocused = e => e.preventDefault()
+
 export const SourceToolbar = ({
   navIndex,
   navStack,
@@ -101,6 +103,7 @@ export const SourceToolbar = ({
       type='button'
       aria-label='Go back'
       disabled={navIndex === 0}
+      onMouseDown={keepInputFocused}
       onClick={handleBack}
     >
       <svg
@@ -123,6 +126,7 @@ export const SourceToolbar = ({
       type='button'
       aria-label='Go forward'
       disabled={navIndex >= navStack.length - 1}
+      onMouseDown={keepInputFocused}
       onClick={handleForward}
     >
       <svg
@@ -200,6 +204,7 @@ export const SourceToolbar = ({
       type='button'
       aria-label={showNerdStats ? 'Hide nerd stats' : 'Show nerd stats'}
       aria-pressed={showNerdStats}
+      onMouseDown={keepInputFocused}
       onClick={handleNerdClick}
     >
       <TerminalIcon size={16} aria-hidden='true' />

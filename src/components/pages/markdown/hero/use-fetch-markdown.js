@@ -58,7 +58,7 @@ export const useFetchMarkdown = ({
           nerdResponse: JSON.stringify(json.data, null, 2)
         })
       } catch (err) {
-        if (err.name !== 'AbortError' && !controller.signal.aborted) {
+        if (!controller.signal.aborted) {
           setError(normalizeApiError.fromNetwork(err))
         }
       } finally {
