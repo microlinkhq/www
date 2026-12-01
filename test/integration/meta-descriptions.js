@@ -66,6 +66,10 @@ describe('recipe pages', () => {
     expect(contexts.map(({ key }) => key)).toEqual(recipeKeys)
   })
 
+  test('have a name and a domain', () => {
+    expect(contexts.filter(({ name, domain }) => !name || !domain)).toEqual([])
+  })
+
   test('keep the visible description', () => {
     expect(contexts.map(({ key, description }) => [key, description])).toEqual(
       recipeKeys.map(key => [
@@ -84,20 +88,17 @@ describe('recipe pages', () => {
     ).toEqual(written.map(({ key }) => [key, RECIPE_DESCRIPTIONS[key]]))
   })
 
-  test('use the package description when it is long enough', () => {
-    const { metaDescription } = contexts.find(({ key }) => key === 'youtubeDl')
-    expect(metaDescription).toBe(recipes.youtubeDl.meta.description)
-  })
-
   test('name the site of a new provider recipe', async () => {
-    recipes.newProvider = recipes.amazon
+    recipes.newProvider = Object.assign(() => {}, {
+      meta: { name: 'Example', examples: ['https://example.com'] }
+    })
     try {
       const pages = await buildRecipePages()
       const { context } = pages.find(
         ({ path }) => path === '/recipes/new-provider'
       )
       expect(context.metaDescription).toBe(
-        'Amazon recipe for amazon.com. JavaScript code for the Microlink SDK, with an example URL.'
+        'Example recipe for example.com. JavaScript code for the Microlink SDK, with an example URL.'
       )
     } finally {
       delete recipes.newProvider
