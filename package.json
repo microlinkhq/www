@@ -129,7 +129,7 @@
     "@microlink/react-json-view": "~1.31.43",
     "@microlink/recipes": "~1.8.1",
     "@monaco-editor/react": "~4.7.0",
-    "@stripe/react-stripe-js": "~7.0.1",
+    "@stripe/react-stripe-js": "~7.1.0",
     "@stripe/stripe-js": "~10.2.0",
     "@techstack/styled-system": "~1.0.501",
     "@tippyjs/react": "~4.2.6",
