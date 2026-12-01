@@ -44,7 +44,7 @@ The `iframe` object has two subfields:
 
 The simplest pattern: fetch the data server-side, pass `iframe.html` to the client, and inject it.
 
-#### Vanilla JavaScript
+<H4 forwardedAs='h3'>Vanilla JavaScript</H4>
 
 ```js
 import createClient from 'microlink.io'
@@ -69,7 +69,7 @@ if (embed) {
 
 The script step is what makes Twitter, Instagram, and similar widgets actually render — without it you get unstyled blockquotes.
 
-#### React
+<H4 forwardedAs='h3'>React</H4>
 
 ```jsx
 import { useEffect, useState } from 'react'
@@ -104,7 +104,7 @@ function ProviderEmbed ({ url }) {
 
 For React, the Embed SDK already handles this — see <Link href='/docs/guides/embed/sdk' children='Embed SDK' /> and pass `media="iframe"`.
 
-#### Server-side rendering
+<H4 forwardedAs='h3'>Server-side rendering</H4>
 
 If you SSR the page, write the HTML and the script tags directly into the response — no client fetch needed:
 
