@@ -1052,7 +1052,7 @@ const data = await microlink.screenshot('https://github.com')`)
       ['Golang', 'a\nb', '`a\nb`'],
       ['Golang', '"`', '"\\"`"'],
       ['Golang', '"\r', '"\\"\\r"'],
-      ['Golang', '"﻿', '"\\"\\uFEFF"']
+      ['Golang', '"\uFEFF', '"\\"\\uFEFF"']
     ])('writes a %s string for %j', (language, value, literal) => {
       const snippet = mqlCode(testUrl, { device: value })[language]
       const assignment = {
