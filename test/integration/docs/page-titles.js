@@ -1,52 +1,45 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { describe, expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { parse } from 'yaml'
 
+import { getActiveRouteName } from '../../../src/components/patterns/Aside/constants.js'
 import { getArticleMeta } from '../../../src/helpers/article-meta.js'
 import { fullTitle } from '../../../src/helpers/full-title.js'
 import { metaTitleProps } from '../../../src/helpers/meta-title.js'
 
+vi.mock('components/icons/Sparkles', () => ({ Sparkles: null }))
+
 const DOCS = path.join(process.cwd(), 'src/content/docs')
 
-const pageTitle = ({ title, metaTitle }, activeRouteName) =>
-  fullTitle({
+const pageTitle = file => {
+  const content = fs.readFileSync(path.join(DOCS, file), 'utf8')
+  const [, frontmatter] = content.split(/^---$/m)
+  const { metaTitle, ...pageFrontmatter } = parse(frontmatter)
+  return fullTitle({
     ...getArticleMeta({
-      pageFrontmatter: { title },
+      pageFrontmatter,
       isDocPage: true,
       siteName: 'Microlink',
-      activeRouteName
+      activeRouteName: getActiveRouteName({ pathname: `/docs/${file}` })
     }),
     ...metaTitleProps(metaTitle)
   })
+}
 
-const pagesOf = (dir, activeRouteName) =>
-  fs
-    .readdirSync(path.join(DOCS, dir), { recursive: true })
-    .filter(file => file.endsWith('.md'))
-    .map(file => {
-      const content = fs.readFileSync(path.join(DOCS, dir, file), 'utf8')
-      const [, frontmatter] = content.split(/^---$/m)
-      return { file, title: pageTitle(parse(frontmatter), activeRouteName) }
-    })
+const pages = fs
+  .readdirSync(DOCS, { recursive: true })
+  .filter(file => file.endsWith('.md'))
+  .map(file => ({ file, title: pageTitle(file) }))
 
-describe.each([
-  ['sdk', 'SDK'],
-  ['api', 'API'],
-  ['cards', 'Cards'],
-  ['guides', 'Guides']
-])('docs/%s', (dir, activeRouteName) => {
-  const pages = pagesOf(dir, activeRouteName)
+test('finds the pages to check', () => {
+  expect(pages.length).toBeGreaterThan(0)
+})
 
-  test('finds the pages to check', () => {
-    expect(pages.length).toBeGreaterThan(0)
-  })
-
-  test('gives every page its own title', () => {
-    const filesByTitle = Object.groupBy(pages, ({ title }) => title)
-    const shared = Object.entries(filesByTitle)
-      .filter(([, sameTitle]) => sameTitle.length > 1)
-      .map(([title, sameTitle]) => [title, sameTitle.map(({ file }) => file)])
-    expect(shared).toEqual([])
-  })
+test('gives every docs page its own title', () => {
+  const filesByTitle = Object.groupBy(pages, ({ title }) => title)
+  const shared = Object.entries(filesByTitle)
+    .filter(([, sameTitle]) => sameTitle.length > 1)
+    .map(([title, sameTitle]) => [title, sameTitle.map(({ file }) => file)])
+  expect(shared).toEqual([])
 })
