@@ -38,10 +38,10 @@ const {
   pageMetadata,
   withoutTrailingSlash
 } = require('./src/helpers/og-card-metadata')
+const { recipeCode } = require('./src/helpers/recipe-code')
 const { cardKey, reuseRenderedCards } = require('./src/helpers/og-card-cache')
 const { OG_IMAGE_VERSION } = require('./src/helpers/og-image-version')
 const { contentLastModified } = require('./src/helpers/content-last-modified')
-const { recipeCode } = require('./src/helpers/recipe-code')
 
 const RECIPES_BY_FEATURES_KEYS = Object.keys(
   require('@microlink/recipes/by-feature')
