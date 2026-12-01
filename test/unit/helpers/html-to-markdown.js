@@ -96,6 +96,7 @@ describe('htmlToMarkdown', () => {
       'div',
       'dl',
       'dt',
+      'fieldset',
       'figcaption',
       'figure',
       'footer',
@@ -112,9 +113,11 @@ describe('htmlToMarkdown', () => {
       'legend',
       'li',
       'main',
+      'multicol',
       'nav',
       'ol',
       'p',
+      'picture',
       'pre',
       'section',
       'summary',
@@ -133,6 +136,9 @@ describe('htmlToMarkdown', () => {
           }></dl>`
         }
         if (tag === 'table') return `<table><tr><td>${tag}</td></tr></table>`
+        if (tag === 'picture') {
+          return '<picture><img alt="picture" src="/a.png"></picture>'
+        }
         return `<${tag}>${tag}</${tag}>`
       })
       .join('')
@@ -144,6 +150,7 @@ describe('htmlToMarkdown', () => {
       if (tag === 'hr') continue
       expect(row, tag).toMatch(new RegExp(`\\b${tag}\\b`))
     }
+    expect(row).toMatch(/\s!\[picture\]/)
     expect(row).not.toMatch(/[#>`*-]|\d+\)/)
   })
 
