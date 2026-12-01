@@ -92,6 +92,7 @@ describe('htmlToMarkdown', () => {
       'blockquote',
       'center',
       'dd',
+      'details',
       'dir',
       'div',
       'dl',
@@ -113,8 +114,10 @@ describe('htmlToMarkdown', () => {
       'legend',
       'li',
       'main',
+      'marquee',
       'multicol',
       'nav',
+      'object',
       'ol',
       'p',
       'picture',
@@ -122,6 +125,12 @@ describe('htmlToMarkdown', () => {
       'section',
       'summary',
       'table',
+      'tbody',
+      'td',
+      'tfoot',
+      'th',
+      'thead',
+      'tr',
       'ul'
     ]
     const html = blocks
@@ -135,7 +144,17 @@ describe('htmlToMarkdown', () => {
             tag === 'dl' ? 'dd' : tag
           }></dl>`
         }
-        if (tag === 'table') return `<table><tr><td>${tag}</td></tr></table>`
+        if (
+          tag === 'table' ||
+          tag === 'tbody' ||
+          tag === 'thead' ||
+          tag === 'tfoot' ||
+          tag === 'tr' ||
+          tag === 'td' ||
+          tag === 'th'
+        ) {
+          return `<table><tr><td>${tag}</td></tr></table>`
+        }
         if (tag === 'picture') {
           return '<picture><img alt="picture" src="/a.png"></picture>'
         }
@@ -151,6 +170,7 @@ describe('htmlToMarkdown', () => {
       expect(row, tag).toMatch(new RegExp(`\\b${tag}\\b`))
     }
     expect(row).toMatch(/\s!\[picture\]/)
+    expect(row).toMatch(/^\| [^|]+ \|$/)
     expect(row).not.toMatch(/[#>`*-]|\d+\)/)
   })
 

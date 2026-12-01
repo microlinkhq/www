@@ -34,6 +34,7 @@ const CELL_BLOCKS = new Set([
   'blockquote',
   'center',
   'dd',
+  'details',
   'dir',
   'div',
   'dl',
@@ -55,8 +56,10 @@ const CELL_BLOCKS = new Set([
   'legend',
   'li',
   'main',
+  'marquee',
   'multicol',
   'nav',
+  'object',
   'ol',
   'p',
   'picture',
@@ -64,6 +67,12 @@ const CELL_BLOCKS = new Set([
   'section',
   'summary',
   'table',
+  'tbody',
+  'td',
+  'tfoot',
+  'th',
+  'thead',
+  'tr',
   'ul'
 ])
 
