@@ -680,8 +680,15 @@ const toGoString = value => {
     : JSON.stringify(string).replaceAll('\uFEFF', '\\uFEFF')
 }
 
+const toShellEscape = character =>
+  `'$'\\x${character.charCodeAt().toString(16).padStart(2, '0')}''`
+
 const toShellArgument = value =>
-  /^[\w%:@./-]+$/.test(value) ? value : `'${value.replaceAll("'", "'\"'\"'")}'`
+  /^[\w%:@./-]+$/.test(value)
+    ? value
+    : `'${value
+      .replaceAll("'", "'\"'\"'")
+      .replace(/(?![\n\x80-\x9f])\p{Cc}/gu, toShellEscape)}'`
 
 const encodeQueryPart = string =>
   encodeURIComponent(string).replaceAll('!', '%21')
@@ -738,13 +745,13 @@ const CLI_PRODUCTS = {
   video: { prefix: 'video', flags: [] },
   audio: { prefix: 'audio', flags: [] },
   technologies: {
-    prefix: 'insights',
-    defaults: { 'insights.technologies': true, 'insights.lighthouse': false },
+    prefix: 'insights.technologies',
+    defaults: { 'insights.lighthouse': false },
     flags: []
   },
   lighthouse: {
-    prefix: 'insights',
-    defaults: { 'insights.technologies': false, 'insights.lighthouse': true },
+    prefix: 'insights.lighthouse',
+    defaults: { 'insights.technologies': false },
     flags: ['onlyCategories', 'onlyAudits', 'skipAudits', 'output']
   },
   markdown: toCliContent('markdown'),
