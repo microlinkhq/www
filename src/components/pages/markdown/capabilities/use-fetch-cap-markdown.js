@@ -57,8 +57,7 @@ export const useFetchCapMarkdown = ({
         })
         .catch(err => ({ error: normalizeApiError.fromNetwork(err) }))
 
-      const isStale = () =>
-        controller.signal.aborted || htmlController.signal.aborted
+      const isStale = () => controller.signal.aborted
       try {
         const [htmlResult, mdResult] = await Promise.all([
           htmlPromise,

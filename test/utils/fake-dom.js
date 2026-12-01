@@ -154,6 +154,7 @@ export const mountInFakeDom = async (element, { window = {} } = {}) => {
     document,
     all,
     byLabel,
+    props: reactProps,
     text: () => container.textContent,
     wait: ms => run(() => vi.advanceTimersByTimeAsync(ms)),
     focus: node => run(() => node.focus()),

@@ -172,8 +172,16 @@ describe('actions that must not call the API', () => {
   })
 
   test('back and forward with nowhere to go', async () => {
-    await page.click(page.byLabel('Go back'))
-    await page.click(page.byLabel('Go forward'))
+    const back = page.byLabel('Go back')
+    const forward = page.byLabel('Go forward')
+    expect(page.props(back).disabled).toBe(true)
+    expect(page.props(forward).disabled).toBe(true)
+    await page.click(back)
+    await page.click(forward)
+    await act(async () => {
+      page.props(back).onClick({ target: back })
+      page.props(forward).onClick({ target: forward })
+    })
     expect(requests).toEqual([])
   })
 })
@@ -206,6 +214,20 @@ describe('actions that call the API once', () => {
     await enter(SAVED_EXAMPLE.url)
     await settle(() => requests[0].succeed({}))
     expect(pane()).toBe('')
+    expect(page.text()).not.toContain(LABEL)
+  })
+
+  test('a null live answer does not leave the excerpt behind', async () => {
+    await enter(SAVED_EXAMPLE.url)
+    await settle(() => requests[0].succeed({ markdown: null }))
+    expect(pane()).toBe('')
+    expect(page.text()).not.toContain(LABEL)
+  })
+
+  test('a markdown value that is not text is shown as JSON', async () => {
+    await enter(OTHER_URL)
+    await settle(() => requests[0].succeed({ markdown: { title: 'live' } }))
+    expect(pane().trimEnd()).toBe('{"title":"live"}')
     expect(page.text()).not.toContain(LABEL)
   })
 
