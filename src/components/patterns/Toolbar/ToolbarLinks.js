@@ -37,7 +37,6 @@ import { Lighthouse as LighthouseIcon } from 'components/icons/Lighthouse'
 import { PDF as PDFIcon } from 'components/icons/PDF'
 import { ShieldUser as ShieldUserIcon } from 'components/icons/ShieldUser'
 import { Terminal as TerminalIcon } from 'components/icons/Terminal'
-import { WandSparkles as WandSparklesIcon } from 'components/icons/WandSparkles'
 import { Sparkles as SparklesIcon } from 'components/icons/Sparkles'
 import { Globe as GlobeIcon } from 'components/icons/Globe'
 import { GitCompare as GitCompareIcon } from 'components/icons/GitCompare'
@@ -456,12 +455,6 @@ export const NAVIGATION_SECTIONS = [
             href: '/use-cases',
             description: 'How teams use Microlink',
             icon: Layers
-          }),
-          createNavigationItem({
-            label: 'Recipes',
-            href: '/recipes',
-            description: 'Ready-made workflow recipes',
-            icon: WandSparklesIcon
           }),
           createNavigationItem({
             label: 'Skills',

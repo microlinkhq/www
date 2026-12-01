@@ -48,7 +48,6 @@ describe('clean', () => {
       'data/demo-links.json',
       'data/formats.json',
       'data/oss.json',
-      'data/recipes.json',
       'data/skills-content',
       'data/skills-repo',
       'data/skills.json',

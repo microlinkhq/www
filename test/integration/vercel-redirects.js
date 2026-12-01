@@ -55,6 +55,45 @@ describe('vercel redirects', () => {
     expect(fs.existsSync('src/pages/payment')).toBe(false)
   })
 
+  test.each(['/recipes', '/recipes.md', '/recipes/:path*'])(
+    '%s sends old recipe links to the use cases for now',
+    source => {
+      expect(redirectFrom(source)).toEqual({
+        source,
+        destination: '/use-cases',
+        statusCode: 302
+      })
+    }
+  )
+
+  test('old recipe links redirect before markdown negotiation', () => {
+    const negotiation = redirects.findIndex(
+      ({ destination }) => destination === '/$1.md'
+    )
+    expect(negotiation).toBeGreaterThan(-1)
+    for (const source of ['/recipes', '/recipes.md', '/recipes/:path*']) {
+      const index = redirects.indexOf(redirectFrom(source))
+      expect(index, source).toBeGreaterThan(-1)
+      expect(index, source).toBeLessThan(negotiation)
+    }
+  })
+
+  test('the recipe pages are gone', () => {
+    for (const file of [
+      'src/pages/recipes.js',
+      'src/templates/recipe.js',
+      'src/components/pages/recipes',
+      'scripts/fetch-data/providers/fetch-recipes.js'
+    ]) {
+      expect(fs.existsSync(file), file).toBe(false)
+    }
+    for (const file of ['gatsby-node.js', 'package.json']) {
+      expect(fs.readFileSync(file, 'utf8'), file).not.toContain(
+        '@microlink/recipes'
+      )
+    }
+  })
+
   test('/tos and its markdown twin move permanently to /terms', () => {
     expect(redirectFrom('/tos')).toEqual({
       source: '/tos',

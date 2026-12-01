@@ -11,7 +11,7 @@ Default: <Type children='false'/>
 
 Set `fullPage` to `true` to take a [screenshot](/docs/api/parameters/screenshot) of the whole page at the target [url](/docs/api/parameters/url), not only the part that fits in the browser window. Microlink runs the browser, so you don't need to run your own.
 
-<MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io/recipes', screenshot: { fullPage: true } }} />
+<MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io/use-cases', screenshot: { fullPage: true } }} />
 
 The request usually takes longer than a default screenshot because the browser scrolls before the capture. To try it without code, use the [full-page screenshot tool](/tools/website-screenshot/full-page). For more options, read the [screenshot guide](/docs/guides/screenshot).
 
@@ -34,7 +34,7 @@ Some lazy content can still be missing:
 
 Use [device](/docs/api/parameters/device) or [viewport](/docs/api/parameters/viewport) to set the page width, and [type](/docs/api/parameters/screenshot/type) to choose PNG or JPEG. This example takes a mobile screenshot as a JPEG:
 
-<MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io/recipes', device: 'iPhone 15', screenshot: { fullPage: true, type: 'jpeg' } }} />
+<MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io/use-cases', device: 'iPhone 15', screenshot: { fullPage: true, type: 'jpeg' } }} />
 
 Some screenshot options don't combine well with `fullPage`:
 

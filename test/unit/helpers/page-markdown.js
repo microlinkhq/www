@@ -35,12 +35,10 @@ describe('isMarkdownPage', () => {
     }
   })
 
-  test('drops the embed-url provider pages and the recipes', () => {
+  test('drops the embed-url provider pages', () => {
     for (const pathname of [
       '/tools/embed-url/miro',
-      '/tools/embed-url/icosa-gallery',
-      '/recipes',
-      '/recipes/take-a-screenshot'
+      '/tools/embed-url/icosa-gallery'
     ]) {
       expect(isMarkdownPage(pathname), pathname).toBe(false)
     }

@@ -1,7 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'fs'
 import path from 'path'
-import { kebabCase } from 'lodash'
-import recipes from '@microlink/recipes'
 import { expect, test } from 'vitest'
 
 import { dists } from '../../scripts/fetch-data/clean'
@@ -119,7 +117,6 @@ const knownRoutes = new Set([
   ),
   ...Object.keys(SKILL_CATEGORY).map(slug => `/skills/${slug}`),
   ...generatedStaticFiles,
-  ...Object.keys(recipes).map(name => `/recipes/${kebabCase(name)}`),
   GATSBY_SITEMAP_INDEX
 ])
 
