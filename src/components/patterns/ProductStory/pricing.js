@@ -5,12 +5,15 @@ import Box from 'components/elements/Box'
 import Container from 'components/elements/Container'
 import { CurrencyProvider } from 'components/hook/use-currency'
 import Plans from 'components/patterns/Plans/Plans'
+import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 import { Subhead, Caption, NARROW_MAX_WIDTH } from './shared'
 
+const FREE_KEY_CAPTION = `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY} requests per day with every Pro feature, no credit card. Paid plans add volume and production controls.`
+
 export const ProductPricing = ({
   title = 'Start free, scale when ready',
-  caption,
+  caption = FREE_KEY_CAPTION,
   bg = 'pinky'
 }) => {
   return (

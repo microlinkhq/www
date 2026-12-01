@@ -7,12 +7,12 @@ import Layout from 'components/patterns/Layout'
 import OpenSource, { getRepoStars } from 'components/patterns/OpenSource'
 import { Benchmark } from 'components/pages/screenshot/benchmark'
 import { Capabilities } from 'components/pages/screenshot/capabilities'
-import { Clients } from 'components/pages/screenshot/clients'
+import { Clients } from 'components/patterns/Clients'
 import { CodeExample } from 'components/pages/screenshot/code-example'
 import { CallToAction } from 'components/pages/screenshot/cta'
 import { Hero } from 'components/pages/screenshot/hero'
 import { Playground } from 'components/pages/screenshot/playground'
-import { Pricing } from 'components/pages/screenshot/pricing'
+import { ProductPricing } from 'components/patterns/ProductStory/pricing'
 import { ProductInformation } from 'components/pages/screenshot/product-information'
 import { UseCases } from 'components/pages/screenshot/use-cases'
 import { HERO_LAYOUT, Subhead } from 'components/pages/screenshot/shared'
@@ -171,7 +171,7 @@ const ScreenshotPage = () => {
       <Capabilities />
       <CodeExample />
       <Clients />
-      <Pricing />
+      <ProductPricing />
       <OpenSource
         repos={REPOS}
         accent={colors.red6}

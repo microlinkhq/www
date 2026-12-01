@@ -253,6 +253,64 @@ const TerminalTextWrapper = styled('div')`
   ${props => props.$blinkCursor && blinkCursorStyle}
 `
 
+const getHeaderLayout = ({
+  title,
+  headerContent,
+  showHeader,
+  showWindowButtons,
+  showTitle,
+  showAction
+}) => {
+  const hasTitle = showTitle && title
+  const hasHeaderContent = Boolean(headerContent)
+  const useCompactAction =
+    showHeader &&
+    !showWindowButtons &&
+    !hasTitle &&
+    !hasHeaderContent &&
+    showAction
+  const renderHeader =
+    showHeader &&
+    (hasHeaderContent ||
+      (!useCompactAction && (showWindowButtons || hasTitle || showAction)))
+
+  return { hasTitle, hasHeaderContent, useCompactAction, renderHeader }
+}
+
+const TerminalHeaderTitle = ({ title, hasTitle, showWindowButtons }) => (
+  <>
+    {hasTitle && (
+      <TerminalTitle showWindowButtons={showWindowButtons}>
+        {title}
+      </TerminalTitle>
+    )}
+    {!hasTitle && showWindowButtons && (
+      <TerminalHeaderSpacer aria-hidden='true' />
+    )}
+  </>
+)
+
+const TerminalHeaderAction = ({ ActionComponent, text, hasHeaderContent }) =>
+  hasHeaderContent
+    ? (
+      <Box
+        css={theme({
+          display: ['none', 'flex', 'flex', 'flex'],
+          alignItems: 'center',
+          px: 3,
+          flexShrink: 0,
+          position: 'relative',
+          zIndex: 2,
+          overflow: 'visible'
+        })}
+      >
+        <ActionComponent text={text} />
+      </Box>
+      )
+    : (
+      <ActionComponent text={text} />
+      )
+
 const TerminalProvider = ({
   ActionComponent = CodeCopy,
   text,
@@ -273,18 +331,15 @@ const TerminalProvider = ({
   ...props
 }) => {
   const containerRef = useRef(null)
-  const hasTitle = showTitle && title
-  const hasHeaderContent = Boolean(headerContent)
-  const useCompactAction =
-    showHeader &&
-    !showWindowButtons &&
-    !hasTitle &&
-    !hasHeaderContent &&
-    showAction
-  const renderHeader =
-    showHeader &&
-    (hasHeaderContent ||
-      (!useCompactAction && (showWindowButtons || hasTitle || showAction)))
+  const { hasTitle, hasHeaderContent, useCompactAction, renderHeader } =
+    getHeaderLayout({
+      title,
+      headerContent,
+      showHeader,
+      showWindowButtons,
+      showTitle,
+      showAction
+    })
 
   return (
     <FadeBackgroundProvider containerRef={containerRef}>
@@ -311,38 +366,19 @@ const TerminalProvider = ({
                 <Box css={theme({ flex: 1, minWidth: 0 })}>{headerContent}</Box>
                 )
               : (
-                <>
-                  {hasTitle && (
-                    <TerminalTitle showWindowButtons={showWindowButtons}>
-                      {title}
-                    </TerminalTitle>
-                  )}
-                  {!hasTitle && showWindowButtons && (
-                    <TerminalHeaderSpacer aria-hidden='true' />
-                  )}
-                </>
+                <TerminalHeaderTitle
+                  title={title}
+                  hasTitle={hasTitle}
+                  showWindowButtons={showWindowButtons}
+                />
                 )}
-            {showAction &&
-              ActionComponent &&
-              (hasHeaderContent
-                ? (
-                  <Box
-                    css={theme({
-                      display: ['none', 'flex', 'flex', 'flex'],
-                      alignItems: 'center',
-                      px: 3,
-                      flexShrink: 0,
-                      position: 'relative',
-                      zIndex: 2,
-                      overflow: 'visible'
-                    })}
-                  >
-                    <ActionComponent text={text} />
-                  </Box>
-                  )
-                : (
-                  <ActionComponent text={text} />
-                  ))}
+            {showAction && ActionComponent && (
+              <TerminalHeaderAction
+                ActionComponent={ActionComponent}
+                text={text}
+                hasHeaderContent={hasHeaderContent}
+              />
+            )}
           </TerminalHeader>
         )}
 

@@ -1,6 +1,7 @@
 import React from 'react'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { Link } from 'components/elements/Link'
+import { authenticationAnswer } from 'components/pages/pdf/lang/authentication-answer'
 import { ACCENT } from 'components/pages/pdf/shared'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
@@ -546,30 +547,11 @@ run app`
       },
       {
         question: 'How do I authenticate from Ruby?',
-        answer: (
-          <>
-            <div>
-              Two things change together: send your key as the{' '}
-              <code>x-api-key</code> header, and point the request at{' '}
-              <code>pro.microlink.io</code> instead of{' '}
-              <code>api.microlink.io</code>. Sending the header to the free
-              endpoint returns an <code>EPRO</code> error.
-            </div>
-            <div>
-              The module already builds a request, so add one line before{' '}
-              <code>http.request(request)</code>:{' '}
-              <code>
-                request[&apos;x-api-key&apos;] =
-                ENV[&apos;MICROLINK_API_KEY&apos;]
-              </code>
-              . See the{' '}
-              <Link href='/docs/api/basics/authentication'>
-                authentication docs
-              </Link>{' '}
-              and <Link href='/pricing'>pricing</Link>.
-            </div>
-          </>
-        )
+        answer: authenticationAnswer({
+          wrapper: 'module',
+          sendCall: 'http.request(request)',
+          headerLine: "request['x-api-key'] = ENV['MICROLINK_API_KEY']"
+        })
       },
       {
         question: 'How do I set a timeout?',

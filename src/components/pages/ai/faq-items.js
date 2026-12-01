@@ -1,8 +1,8 @@
 import React from 'react'
 
 import { Link } from 'components/elements/Link'
+import { API_KEY_FAQ_ITEM } from 'components/patterns/ProductStory/api-key-faq-item'
 import { AgentNames, FAQ_AGENTS } from './agent-names'
-import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 export const FAQ_ITEMS = [
   {
@@ -54,26 +54,7 @@ export const FAQ_ITEMS = [
       </>
     )
   },
-  {
-    question: 'Do I need an API key?',
-    text: `Yes, and it is free: sign up and you get ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, Search included, no credit card. Paid plans add volume.`,
-    answer: (
-      <>
-        <div>
-          Yes, and it is free: sign up and you get {FREE_PLAN_REQUESTS_PER_DAY}
-          &nbsp;requests per day with every Pro feature, Search included, no
-          credit card.
-        </div>
-        <div>
-          The key includes <Link href='/search'>Search</Link>,{' '}
-          <Link href='/features/proxy'>proxy</Link>,{' '}
-          <Link href='/features/headers'>custom headers</Link>, and{' '}
-          <Link href='/features/ttl'>configurable TTL</Link>. A{' '}
-          <Link href='/pricing'>paid plan</Link> adds volume.
-        </div>
-      </>
-    )
-  },
+  API_KEY_FAQ_ITEM,
   {
     question: 'What can my agent do after it installs the skill?',
     text: 'Screenshot any URL, generate a PDF, convert a page to markdown or HTML, pull normalized metadata and logos, scrape custom fields, extract video and audio, collect links and emails, run a Lighthouse audit, detect a site’s tech stack, search Google as structured data, and run custom JavaScript in a browser sandbox.',

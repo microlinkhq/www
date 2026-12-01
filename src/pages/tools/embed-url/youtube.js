@@ -2,23 +2,20 @@ import { layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
 import React from 'react'
 import { Globe, Code, Clipboard } from 'lucide-react'
 
-import Caps from 'components/elements/Caps'
-import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Subhead from 'components/elements/Subhead'
-import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
-import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 
-import { StepCard, SectionIcon } from 'components/pages/screenshot'
+import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
 import {
   EmbedTool,
+  FaqSection,
   WhyChoose,
   embedBreadcrumb,
   embedRobots
@@ -94,6 +91,33 @@ const REASON_TO_USE = [
   }
 ]
 
+const FAQ_QUESTIONS = [
+  {
+    question: 'How do I embed a YouTube video on my website?',
+    answer:
+      "Paste any YouTube URL into the tool above and click Generate. You'll get a ready-to-paste iframe HTML snippet. Copy it and add it to your HTML, blog, CMS, or MDX file."
+  },
+  {
+    question: 'Does this work with YouTube Shorts?',
+    answer:
+      'Yes. Paste any YouTube Shorts URL and the tool will extract the video ID and generate the correct embed code. Shorts are embedded as standard YouTube players.'
+  },
+  {
+    question: 'Can I embed a YouTube playlist?',
+    answer:
+      'Yes. Paste a playlist URL and the tool generates an embed player that loads the full playlist. Viewers can navigate between videos directly in the player.'
+  },
+  {
+    question: 'Is the YouTube embed generator free?',
+    answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. YouTube embeds are resolved instantly from cache after the first request.`
+  },
+  {
+    question: 'What if the video blocks embedding?',
+    answer:
+      "If the video owner has disabled embedding, the tool falls back to a rich preview card showing the thumbnail, title, and channel. You can customize the card's style before copying."
+  }
+]
+
 const Hero = () => (
   <Flex
     as='section'
@@ -125,124 +149,6 @@ const Hero = () => (
       preview card.
     </Caption>
   </Flex>
-)
-
-const HowItWorks = () => (
-  <Container
-    as='section'
-    id='how-it-works'
-    css={theme({
-      alignItems: 'center',
-      width: '100%',
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      How to embed a YouTube video
-    </Subhead>
-    <Flex
-      css={theme({
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        gap: [2, 2, 3, 4],
-        pt: [2, 2, 3, 3]
-      })}
-    >
-      {HOW_IT_WORKS.map(({ icon: Icon, title, description }) => (
-        <StepCard key={title} css={theme({ px: 1, py: [3, 3, 4, 4] })}>
-          <SectionIcon icon={Icon} />
-          <Caps
-            as='h3'
-            css={theme({ fontWeight: 'regular', pb: 2, fontSize: 1 })}
-          >
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </StepCard>
-      ))}
-    </Flex>
-  </Container>
-)
-
-const ProductInformation = () => (
-  <Faq
-    title='FAQ'
-    css={theme({
-      fontSize: [1, 1, 1, 1],
-      py: SECTION_VERTICAL_SPACING
-    })}
-    questions={[
-      {
-        question: 'How do I embed a YouTube video on my website?',
-        answer: (
-          <>
-            <div>
-              Paste any YouTube URL into the tool above and click Generate.
-              You'll get a ready-to-paste iframe HTML snippet. Copy it and add
-              it to your HTML, blog, CMS, or MDX file.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Does this work with YouTube Shorts?',
-        answer: (
-          <>
-            <div>
-              Yes. Paste any YouTube Shorts URL and the tool will extract the
-              video ID and generate the correct embed code. Shorts are embedded
-              as standard YouTube players.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Can I embed a YouTube playlist?',
-        answer: (
-          <>
-            <div>
-              Yes. Paste a playlist URL and the tool generates an embed player
-              that loads the full playlist. Viewers can navigate between videos
-              directly in the player.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Is the YouTube embed generator free?',
-        answer: (
-          <>
-            <div>
-              Yes — {KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no
-              credit card. YouTube embeds are resolved instantly from cache
-              after the first request.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'What if the video blocks embedding?',
-        answer: (
-          <>
-            <div>
-              If the video owner has disabled embedding, the tool falls back to
-              a rich preview card showing the thumbnail, title, and channel. You
-              can customize the card's style before copying.
-            </div>
-          </>
-        )
-      }
-    ]}
-  />
 )
 
 export const Head = () => (
@@ -334,7 +240,11 @@ const YouTubeEmbedPage = () => (
   <Layout>
     <Hero />
     <EmbedTool initialUrl={EXAMPLE_URL} provider='youtube' />
-    <HowItWorks />
+    <HowItWorks
+      title='How to embed a YouTube video'
+      steps={HOW_IT_WORKS}
+      variant='compact'
+    />
     <WhyChoose
       heading='Why use our YouTube embed code generator'
       reasons={REASON_TO_USE}
@@ -365,7 +275,7 @@ const YouTubeEmbedPage = () => (
       }
       features={FEATURES_LIST}
     />
-    <ProductInformation />
+    <FaqSection questions={FAQ_QUESTIONS} />
   </Layout>
 )
 

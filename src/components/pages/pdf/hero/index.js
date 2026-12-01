@@ -5,11 +5,12 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import { useDemoUi } from 'components/hook/use-demo-ui'
 import { FIRST_URL, HERO_LAYOUT } from '../shared'
-import { ensureProtocol, stripForDisplay, stripProtocol } from './url'
+import { stripProtocol } from 'helpers/strip-protocol'
+import { ensureProtocol, stripForDisplay } from './url'
 import { addToHistory, DEFAULT_HISTORY, MAX_HISTORY } from './history'
 import { Footer } from './footer'
 import { HeroIntro } from './intro'
-import { SourceToolbar } from './source-toolbar'
+import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { Viewport } from './viewport'
 import { useAttractLoop } from './use-attract-loop'
 import { useFetchPdf } from './use-fetch-pdf'
@@ -265,7 +266,7 @@ export const Hero = function Hero ({ onRequestTiming }) {
                 }
               }}
             >
-              <SourceToolbar
+              <BrowserToolbar
                 navIndex={navIndex}
                 navStack={navStack}
                 handleBack={handleBack}

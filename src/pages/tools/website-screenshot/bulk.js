@@ -1,96 +1,102 @@
 import { trackEvent } from 'helpers/gtag'
 import { uniqueNames } from 'helpers/zip-files'
 import { useZipDownload } from 'components/hook/use-zip-download'
-import {
-  borders,
-  colors,
-  layout,
-  theme,
-  transition,
-  space,
-  SECTION_VERTICAL_SPACING
-} from 'theme'
+import { borders, colors, layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
 import React, { useState, useCallback, useEffect, useRef } from 'react'
-import {
-  TriangleExclamationPoint,
-  Camera,
-  CircleCheckBig,
-  Download,
-  Globe,
-  ArrowRight,
-  CircleQuestionMark,
-  Link2,
-  Settings,
-  Trash,
-  X
-} from 'lucide-react'
-import isUrl from 'is-url-http/lightweight'
-import prependHttp from 'prepend-http'
-import styled, { keyframes } from 'styled-components'
+import { Camera, Download, Globe, Settings } from 'lucide-react'
 import microlink from 'helpers/microlink'
 
 import Box from 'components/elements/Box'
-import { Button } from 'components/elements/Button/Button'
-import Caps from 'components/elements/Caps'
-import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
-import Input from 'components/elements/Input/Input'
 import { useFocusOnMount } from 'components/hook/use-focus-on-mount'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
-import Spinner from 'components/elements/Spinner'
-import Subhead from 'components/elements/Subhead'
-import Text from 'components/elements/Text'
 
-import Block from 'components/patterns/Block/Block'
 import Caption from 'components/patterns/Caption/Caption'
 import { ScreenshotExtensionBanner } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import Faq from 'components/patterns/Faq/Faq'
-import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
-import Tooltip from 'components/patterns/Tooltip/Tooltip'
 
 import { useForcedError } from 'components/hook/use-forced-error'
+import { BatchTotals } from 'components/pages/screenshot/tool/bulk-tool/BatchSummary'
+import { BulkToolSection } from 'components/pages/screenshot/tool/bulk-tool/BulkToolSection'
+import { DonePreview } from 'components/pages/screenshot/tool/bulk-tool/DonePreview'
+import {
+  FailedRequest,
+  FailedRequests
+} from 'components/pages/screenshot/tool/bulk-tool/FailedRequests'
+import {
+  BatchUpgradePrompt,
+  FailureHeading,
+  PartialDownload
+} from 'components/pages/screenshot/tool/bulk-tool/FailureSummary'
+import { GenerateBar } from 'components/pages/screenshot/tool/bulk-tool/GenerateBar'
+import { HistoryEntry } from 'components/pages/screenshot/tool/bulk-tool/HistoryEntry'
+import { HistoryPanel } from 'components/pages/screenshot/tool/bulk-tool/HistoryPanel'
+import { HistoryToolbar } from 'components/pages/screenshot/tool/bulk-tool/HistoryToolbar'
+import { IdlePreview } from 'components/pages/screenshot/tool/bulk-tool/IdlePreview'
+import { ProcessingPreview } from 'components/pages/screenshot/tool/bulk-tool/ProcessingPreview'
+import {
+  RESULT_ANIM_MS,
+  ResultsList,
+  VISIBLE_RESULTS
+} from 'components/pages/screenshot/tool/bulk-tool/ResultsList'
+import { SuccessSummary } from 'components/pages/screenshot/tool/bulk-tool/SuccessSummary'
+import { UrlListField } from 'components/pages/screenshot/tool/bulk-tool/UrlListField'
+import {
+  createSkippedResult,
+  getResponseDetails
+} from 'components/pages/screenshot/tool/bulk-tool/batch-results'
+import { formatFileSize } from 'components/pages/screenshot/tool/bulk-tool/format'
+import {
+  addHistoryEntry,
+  dropExpiredEntries
+} from 'components/pages/screenshot/tool/bulk-tool/history-entries'
+import {
+  MAX_URLS,
+  validateUrls
+} from 'components/pages/screenshot/tool/bulk-tool/url-list'
+import { useBatch } from 'components/pages/screenshot/tool/bulk-tool/use-batch'
+import { useHistoryPreview } from 'components/pages/screenshot/tool/bulk/use-history-preview'
+import { useHistorySelection } from 'components/pages/screenshot/tool/bulk-tool/use-history-selection'
 import { useLocalStorage } from 'components/hook/use-local-storage'
-import { UpgradePrompt } from 'components/patterns/ApiError/UpgradePrompt'
-import { ToolError } from 'components/patterns/ApiError/ToolError'
+import { useConfirmationTimeout } from 'components/pages/screenshot/tool/bulk-tool/use-confirmation-timeout'
+import { useScrollToNewest } from 'components/pages/screenshot/tool/bulk-tool/use-scroll-to-newest'
+import { useUrlList } from 'components/pages/screenshot/tool/bulk-tool/use-url-list'
 import {
   isRateLimited,
   normalizeApiError,
   upgradeErrorFor
 } from 'helpers/api-error'
 import { CDN_EDGES } from 'helpers/cdn-edges'
-import {
-  extractNerdStats,
-  buildSdkQuery
-} from 'components/patterns/NerdStats/NerdStats'
+import { buildSdkQuery } from 'components/patterns/NerdStats/NerdStats'
 
 import {
   PanelSection,
-  SectionLabel,
   OptionLabel,
-  GenerateButton,
-  CheckboxLabel,
   PreviewCanvas,
-  FadeIn,
-  StepCard,
-  SectionIcon,
-  UseCaseCard,
-  ToolLayout,
-  OptionsPanelOuter,
-  PreviewOuter,
   PanelRibbonLayout,
-  StickyGenerateWrapper,
   SegmentedControl,
   ApiDocsCard,
-  PreviewEmptyState,
   createThumbnail,
   PreviewDisplay,
-  FORMAT_OPTIONS,
-  LAYOUT_PIVOT,
-  MOBILE_BP
+  FORMAT_OPTIONS
 } from 'components/pages/screenshot'
+import { createHistoryEntry } from 'components/pages/screenshot/tool/bulk/history-entry'
+import { getRequestOptions } from 'components/pages/screenshot/tool/bulk/request-options'
+import { ViewportField } from 'components/pages/screenshot/tool/bulk/viewport-field'
+import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
+import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
+import { ApiBanner } from 'components/pages/screenshot/tool/api-banner'
+import { ApiFeatures } from 'components/pages/screenshot/tool/api-features'
+import { ReasonsToUse } from 'components/pages/screenshot/tool/reasons-to-use'
+import {
+  SCREENSHOT_SETTINGS,
+  SettingCheckbox,
+  SettingsSection
+} from 'components/pages/screenshot/tool/settings'
+import { UseCases } from 'components/pages/screenshot/tool/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 /* ─── Constants ────────────────────────────────────────── */
@@ -102,9 +108,7 @@ const DEVICES = {
 }
 
 const SCREENSHOT_HISTORY_KEY = 'screenshot-history/bulk'
-const MAX_HISTORY_ITEMS = 50
-const MAX_URLS = 25
-const HISTORY_MAX_AGE_MS = 24 * 60 * 60 * 1000
+
 const DEVICE_OPTIONS = [
   { value: 'desktop', label: 'Desktop' },
   { value: 'tablet', label: 'Tablet' },
@@ -227,43 +231,6 @@ const REASON_TO_USE = [
   }
 ]
 
-/* ─── Preview Animations (bulk-specific) ────────────────── */
-
-const resultEnter = keyframes`
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-`
-
-const resultExit = keyframes`
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-8px); }
-`
-
-const VISIBLE_RESULTS = 8
-const RESULT_ANIM_MS = 280
-
-const ResultItemBase = styled(Flex)`
-  ${theme({ gap: 2, py: '4px', alignItems: 'center' })}
-  overflow: hidden;
-`
-
-const ResultItemEnter = styled(ResultItemBase)`
-  animation: ${resultEnter} ${RESULT_ANIM_MS}ms cubic-bezier(0.4, 0, 0.2, 1)
-    both;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-`
-
-const ResultItemExit = styled(ResultItemBase)`
-  animation: ${resultExit} ${RESULT_ANIM_MS}ms cubic-bezier(0.4, 0, 0.2, 1) both;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-`
-
 const AnimatedResultsList = ({ results }) => {
   const [displayItems, setDisplayItems] = useState([])
   const processedRef = useRef(0)
@@ -310,425 +277,15 @@ const AnimatedResultsList = ({ results }) => {
     return () => clearTimeout(timer)
   }, [results.length])
 
-  if (displayItems.length === 0) return null
-
   return (
-    <Box
-      css={theme({
-        width: '100%',
-        maxWidth: '400px',
-        textAlign: 'left'
-      })}
-    >
-      {displayItems.map(item => {
-        const Wrapper = item.exiting
-          ? ResultItemExit
-          : item.entering
-            ? ResultItemEnter
-            : ResultItemBase
-
-        return (
-          <Wrapper key={item.id}>
-            {item.data.success
-              ? (
-                <CircleCheckBig
-                  size={14}
-                  color='#22c55e'
-                  style={{ flexShrink: 0 }}
-                />
-                )
-              : (
-                <TriangleExclamationPoint
-                  size={14}
-                  color='#ef4444'
-                  style={{ flexShrink: 0 }}
-                />
-                )}
-            <Text
-              css={theme({
-                fontSize: 0,
-                color: item.data.success ? 'black60' : 'fullscreen',
-                fontFamily: 'sans',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
-                flex: 1
-              })}
-            >
-              {formatHistoryUrl(item.data.url)}
-            </Text>
-            {item.data.sizePretty && (
-              <Text
-                css={theme({
-                  fontSize: '11px',
-                  color: 'black50',
-                  fontFamily: 'mono',
-                  flexShrink: 0,
-                  pl: 2
-                })}
-              >
-                {item.data.sizePretty}
-              </Text>
-            )}
-            {item.data.duration != null && (
-              <Text
-                css={theme({
-                  fontSize: '11px',
-                  color: 'black50',
-                  fontFamily: 'mono',
-                  flexShrink: 0,
-                  pl: 1
-                })}
-              >
-                · {formatDuration(item.data.duration)}
-              </Text>
-            )}
-          </Wrapper>
-        )
-      })}
-    </Box>
+    <ResultsList
+      displayItems={displayItems}
+      successColor='#22c55e'
+      failureColor='#ef4444'
+      formatDuration={formatDuration}
+    />
   )
 }
-
-/* ─── Screenshot History Styled Components (bulk-specific) ─ */
-
-const HISTORY_ROW_H = 61
-const HISTORY_VISIBLE_ROWS = 4
-const HISTORY_MAX_H = HISTORY_ROW_H * HISTORY_VISIBLE_ROWS + 8
-
-const HistoryListContainer = styled(Box)`
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  max-height: ${HISTORY_MAX_H}px;
-  display: grid;
-  grid-template-columns: 1fr;
-  ${theme({ pt: 1, pb: 1 })}
-  scrollbar-width: thin;
-  scrollbar-color: ${colors.black10} transparent;
-
-  @media (min-width: ${MOBILE_BP}px) {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  @media (min-width: ${LAYOUT_PIVOT}px) {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-
-  &::-webkit-scrollbar {
-    width: 4px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: ${colors.black10};
-    border-radius: 2px;
-  }
-`
-
-const HistoryRow = styled(Flex).withConfig({
-  shouldForwardProp: prop => !['$active'].includes(prop)
-})`
-  position: relative;
-  align-items: center;
-  min-width: 0;
-  overflow: hidden;
-  ${theme({ gap: '12px', px: '12px', py: '8px', borderRadius: 2 })}
-  cursor: pointer;
-  background: ${({ $active }) =>
-    $active ? 'rgba(59, 130, 246, 0.06)' : 'transparent'};
-  border-left: 3px solid
-    ${({ $active }) => ($active ? colors.link : 'transparent')};
-  transition: background ${transition.medium}, border-color ${transition.medium};
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  border-bottom: 1px solid ${colors.black05};
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-
-  &:hover {
-    background: ${({ $active }) =>
-      $active ? 'rgba(59, 130, 246, 0.08)' : 'rgba(0, 0, 0, 0.03)'};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${colors.link};
-    outline-offset: -2px;
-  }
-
-  &:last-child {
-    border-bottom: none;
-  }
-
-  @media (min-width: ${MOBILE_BP}px) {
-    border-bottom: none;
-    border-right: 1px solid ${colors.black05};
-
-    &:nth-child(2n) {
-      border-right: none;
-    }
-
-    &:nth-child(n + 3) {
-      border-top: 1px solid ${colors.black05};
-    }
-  }
-
-  @media (min-width: ${LAYOUT_PIVOT}px) {
-    border-right: 1px solid ${colors.black05};
-
-    &:nth-child(2n) {
-      border-right: 1px solid ${colors.black05};
-    }
-
-    &:nth-child(3n) {
-      border-right: none;
-    }
-
-    &:nth-child(n + 3) {
-      border-top: none;
-    }
-
-    &:nth-child(n + 4) {
-      border-top: 1px solid ${colors.black05};
-    }
-  }
-`
-
-const HistoryRowThumb = styled(Box)`
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 6px;
-  overflow: hidden;
-  border: 1px solid ${colors.black10};
-  background: ${colors.black0125};
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-`
-
-const RowDeleteButton = styled(Box).attrs({
-  as: 'button',
-  type: 'button'
-})`
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  min-height: 24px;
-  border-radius: 50%;
-  background: transparent;
-  color: ${colors.black30};
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity ${transition.short}, color ${transition.short},
-    background ${transition.short};
-  padding: 0;
-  margin-left: auto;
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-
-  ${HistoryRow}:hover &,
-  ${HistoryRow}:focus-within & {
-    opacity: 1;
-  }
-
-  &:hover {
-    color: white;
-    background: rgba(220, 38, 38, 0.85);
-  }
-
-  &:focus-visible {
-    opacity: 1;
-    outline: 2px solid ${colors.link};
-    outline-offset: 1px;
-  }
-
-  @media (max-width: ${MOBILE_BP - 1}px) {
-    opacity: 1;
-  }
-`
-
-const HistoryRowCheckbox = styled.input.attrs({ type: 'checkbox' })`
-  width: 16px;
-  height: 16px;
-  min-width: 16px;
-  cursor: pointer;
-  accent-color: ${colors.link};
-  margin: 0;
-  flex-shrink: 0;
-
-  @media (max-width: ${MOBILE_BP - 1}px) {
-    width: 20px;
-    height: 20px;
-    min-width: 20px;
-  }
-`
-
-const DownloadZipButton = styled(Flex).attrs({
-  as: 'button',
-  type: 'button'
-})`
-  ${theme({
-    alignItems: 'center',
-    gap: '6px',
-    py: '6px',
-    px: '12px',
-    borderRadius: 2,
-    fontSize: 0,
-    fontWeight: 'bold',
-    fontFamily: 'sans',
-    cursor: 'pointer',
-    border: 0
-  })}
-  white-space: nowrap;
-  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
-  color: white;
-  transition: opacity ${transition.medium}, transform ${transition.short};
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-
-  &:hover:not(:disabled) {
-    opacity: 0.9;
-    transform: translateY(-1px);
-  }
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: wait;
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${colors.link};
-    outline-offset: 2px;
-  }
-`
-
-const DeleteSelectedButton = styled(Flex).attrs({
-  as: 'button',
-  type: 'button'
-})`
-  ${theme({
-    alignItems: 'center',
-    gap: '6px',
-    py: '6px',
-    px: '12px',
-    borderRadius: 2,
-    fontSize: 0,
-    fontWeight: 'bold',
-    fontFamily: 'sans',
-    cursor: 'pointer',
-    border: 1,
-    borderColor: 'black10'
-  })}
-  white-space: nowrap;
-  background: white;
-  color: ${colors.black60};
-  transition: color ${transition.short}, border-color ${transition.short},
-    background ${transition.short};
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-
-  &:hover:not(:disabled) {
-    color: #dc2626;
-    border-color: #dc2626;
-    background: #fef2f2;
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${colors.link};
-    outline-offset: 2px;
-  }
-`
-
-/* ─── Bulk Input & Progress ──────────────────────────── */
-
-const BulkTextarea = styled.textarea`
-  width: 100%;
-  min-height: 120px;
-  max-height: 300px;
-  resize: vertical;
-  font-size: 16px;
-  line-height: 1.6;
-  ${theme({
-    fontFamily: 'sans',
-    p: '12px',
-    borderRadius: 2,
-    border: 1,
-    borderColor: 'black10',
-    color: 'black80'
-  })}
-  background: white;
-  outline: none;
-  transition: border-color ${transition.medium};
-
-  &::placeholder {
-    color: ${colors.black20};
-  }
-
-  &:focus {
-    border-color: ${colors.link};
-  }
-
-  &[aria-invalid='true'] {
-    border-color: #ef4444;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-
-  @media (max-width: ${MOBILE_BP - 1}px) {
-    font-size: 16px;
-  }
-`
-
-const ProgressBarTrack = styled(Box)`
-  width: 100%;
-  max-width: 400px;
-  height: 6px;
-  background: #e2e8f0;
-  border-radius: 3px;
-  overflow: hidden;
-`
-
-const ProgressBarFill = styled(Box)`
-  height: 100%;
-  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
-  border-radius: 3px;
-  transition: width 300ms ease-out;
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-`
 
 /* ─── Options Panel ────────────────────────────────────── */
 
@@ -740,74 +297,14 @@ const OptionsPanel = ({
   bulkProgress
 }) => {
   const focusOnMount = useFocusOnMount()
-  const [urlError, setUrlError] = useState('')
+  const { detectedUrls, urlError, setUrlError, handleUrlsChange, handlePaste } =
+    useUrlList(options.urlsText, setOptions)
   const [viewportError, setViewportError] = useState('')
 
-  const handleUrlsChange = useCallback(
-    e => {
-      const val = e.target.value
-      setOptions(prev => ({ ...prev, urlsText: val }))
-      if (urlError) setUrlError('')
-    },
-    [setOptions, urlError]
-  )
-
-  const handlePaste = useCallback(
-    e => {
-      e.preventDefault()
-      const pasted = e.clipboardData.getData('text/plain')
-      const el = e.target
-      const { selectionStart, selectionEnd, value } = el
-      const next =
-        value.substring(0, selectionStart) +
-        pasted +
-        value.substring(selectionEnd)
-      setOptions(prev => ({ ...prev, urlsText: next }))
-      if (urlError) setUrlError('')
-      const cursor = selectionStart + pasted.length
-      window.requestAnimationFrame(() => {
-        el.selectionStart = el.selectionEnd = cursor
-      })
-    },
-    [setOptions, urlError]
-  )
-
-  const parseUrls = useCallback(text => {
-    if (!text || !text.trim()) return []
-    return [
-      ...new Set(
-        text
-          .split(/[\n,]+/)
-          .map(s => s.trim())
-          .filter(Boolean)
-      )
-    ]
-  }, [])
-
-  const detectedUrls = parseUrls(options.urlsText)
-
   const handleSubmit = useCallback(() => {
-    if (detectedUrls.length === 0) {
-      setUrlError('Please enter at least one URL')
-      return
-    }
-
-    if (detectedUrls.length > MAX_URLS) {
-      setUrlError(
-        `Maximum ${MAX_URLS} URLs allowed. You entered ${detectedUrls.length}.`
-      )
-      return
-    }
-
-    const normalized = detectedUrls.map(u => prependHttp(u.trim()))
-    const invalid = normalized.filter(u => !isUrl(u))
-
-    if (invalid.length > 0) {
-      setUrlError(
-        invalid.length === 1
-          ? `"${invalid[0]}" is not a valid URL`
-          : `${invalid.length} invalid URLs found. Please check your list.`
-      )
+    const { normalized, error } = validateUrls(detectedUrls)
+    if (error) {
+      setUrlError(error)
       return
     }
 
@@ -825,7 +322,13 @@ const OptionsPanel = ({
     setUrlError('')
     setViewportError('')
     onSubmit(normalized)
-  }, [detectedUrls, options.customWidth, options.customHeight, onSubmit])
+  }, [
+    detectedUrls,
+    options.customWidth,
+    options.customHeight,
+    onSubmit,
+    setUrlError
+  ])
 
   const handleDeviceChange = useCallback(
     val => {
@@ -851,73 +354,18 @@ const OptionsPanel = ({
         borderRadius: 3
       })}
     >
-      {/* ── Primary Input ───────────────────── */}
-      <PanelSection>
-        <Flex
-          css={theme({
-            justifyContent: 'space-between',
-            alignItems: 'baseline'
-          })}
-        >
-          <OptionLabel as='span'>Website URLs</OptionLabel>
-          {detectedUrls.length > 0 && (
-            <Text
-              css={theme({
-                fontSize: '11px',
-                color:
-                  detectedUrls.length > MAX_URLS ? 'fullscreen' : 'black30',
-                fontFamily: 'sans',
-                fontVariantNumeric: 'tabular-nums'
-              })}
-            >
-              {detectedUrls.length}/{MAX_URLS}
-            </Text>
-          )}
-        </Flex>
-        <BulkTextarea
-          id='ws-urls'
-          ref={focusOnMount}
-          placeholder={
-            'https://unavatar.io\nhttps://metascraper.js.org\nhttps://browserless.js.org\n…'
-          }
-          value={options.urlsText}
-          onChange={handleUrlsChange}
-          onPaste={handlePaste}
-          onKeyDown={e => {
-            if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
-              if (isLoading) {
-                e.preventDefault()
-                return
-              }
-              e.preventDefault()
-              handleSubmit()
-            }
-          }}
-          rows={5}
-          spellCheck={false}
-          aria-describedby={urlError ? 'ws-url-error' : undefined}
-          aria-invalid={!!urlError}
-        />
-        <Text
-          css={theme({
-            fontSize: '11px',
-            color: 'black30',
-            fontFamily: 'sans',
-            pt: '4px'
-          })}
-        >
-          One URL per line or comma-separated ·&nbsp;⌘+Enter to generate
-        </Text>
-        {urlError && (
-          <Text
-            id='ws-url-error'
-            role='alert'
-            css={theme({ color: 'fullscreen', fontSize: 0, pt: 1 })}
-          >
-            {urlError}
-          </Text>
-        )}
-      </PanelSection>
+      <UrlListField
+        id='ws-urls'
+        errorId='ws-url-error'
+        focusOnMount={focusOnMount}
+        urlsText={options.urlsText}
+        detectedUrls={detectedUrls}
+        urlError={urlError}
+        isLoading={isLoading}
+        handleUrlsChange={handleUrlsChange}
+        handlePaste={handlePaste}
+        handleSubmit={handleSubmit}
+      />
 
       {/* ── Settings Groups (Ribbon on tablet) ── */}
       <PanelRibbonLayout>
@@ -933,79 +381,19 @@ const OptionsPanel = ({
             />
           </Box>
 
-          <Box css={theme({ pb: '12px' })}>
-            <OptionLabel as='span'>Viewport</OptionLabel>
-            <Flex css={theme({ alignItems: 'center', pt: 2 })}>
-              <Box css={{ flex: 1 }}>
-                <Input
-                  label='Width'
-                  id='ws-width'
-                  type='number'
-                  inputMode='numeric'
-                  example='1920'
-                  value={options.customWidth}
-                  onChange={e => {
-                    setOptions(prev => ({
-                      ...prev,
-                      customWidth: e.target.value,
-                      device: 'custom'
-                    }))
-                    if (viewportError) setViewportError('')
-                  }}
-                  css={theme({ width: '100%', fontSize: 1 })}
-                />
-              </Box>
-              <Flex
-                css={theme({
-                  px: '6px',
-                  color: 'black20',
-                  alignItems: 'center'
-                })}
-              >
-                <Link2 size={14} />
-              </Flex>
-              <Box css={{ flex: 1 }}>
-                <Input
-                  label='Height'
-                  id='ws-height'
-                  type='number'
-                  inputMode='numeric'
-                  example='1080'
-                  disabled={options.fullPage}
-                  value={options.customHeight}
-                  onChange={e => {
-                    setOptions(prev => ({
-                      ...prev,
-                      customHeight: e.target.value,
-                      device: 'custom'
-                    }))
-                    if (viewportError) setViewportError('')
-                  }}
-                  css={theme({ width: '100%', fontSize: 1 })}
-                />
-              </Box>
-            </Flex>
-            {viewportError && (
-              <Text
-                role='alert'
-                css={theme({ color: 'fullscreen', fontSize: 0, pt: 1 })}
-              >
-                {viewportError}
-              </Text>
-            )}
-          </Box>
+          <ViewportField
+            options={options}
+            setOptions={setOptions}
+            viewportError={viewportError}
+            setViewportError={setViewportError}
+          />
 
-          <CheckboxLabel>
-            <input
-              type='checkbox'
-              checked={options.fullPage}
-              onChange={e =>
-                setOptions(prev => ({ ...prev, fullPage: e.target.checked }))}
-            />
-            <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-              Full page screenshot
-            </Text>
-          </CheckboxLabel>
+          <SettingCheckbox
+            name='fullPage'
+            label='Full page screenshot'
+            options={options}
+            setOptions={setOptions}
+          />
         </PanelSection>
 
         {/* ── Output Settings ─────────────────── */}
@@ -1022,113 +410,32 @@ const OptionsPanel = ({
         </PanelSection>
 
         {/* ── Advanced ────────────────────────── */}
-        <Box css={theme({ pb: 3 })}>
-          <SectionLabel>Advanced</SectionLabel>
-
-          <CheckboxLabel>
-            <input
-              type='checkbox'
-              checked={options.adblock}
-              onChange={e =>
-                setOptions(prev => ({ ...prev, adblock: e.target.checked }))}
-            />
-            <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-              Block ads and banners
-            </Text>
-            <Tooltip
-              content={
-                <Tooltip.Content>
-                  Removes all the ads and cookie banners before the rendering
-                </Tooltip.Content>
-              }
-            >
-              <CircleQuestionMark
-                size={16}
-                color={colors.black60}
-                style={{ marginLeft: '6px', marginTop: '5px' }}
-              />
-            </Tooltip>
-          </CheckboxLabel>
-
-          <CheckboxLabel>
-            <input
-              type='checkbox'
-              checked={options.cache}
-              onChange={e =>
-                setOptions(prev => ({ ...prev, cache: e.target.checked }))}
-            />
-            <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-              Use cache
-            </Text>
-            <Tooltip
-              content={
-                <Tooltip.Content>
-                  Uses the cached screenshot if available, otherwise generates a
-                  new one
-                </Tooltip.Content>
-              }
-            >
-              <CircleQuestionMark
-                size={16}
-                color={colors.black60}
-                style={{ marginLeft: '6px', marginTop: '5px' }}
-              />
-            </Tooltip>
-          </CheckboxLabel>
-        </Box>
+        <SettingsSection
+          title='Advanced'
+          settings={SCREENSHOT_SETTINGS}
+          options={options}
+          setOptions={setOptions}
+        />
       </PanelRibbonLayout>
 
-      {/* ── Generate ────────────────────────── */}
-      <StickyGenerateWrapper css={{ textAlign: 'center', marginTop: '10px' }}>
-        <GenerateButton
-          type='button'
-          onClick={handleSubmit}
-          disabled={isLoading}
-        >
-          <Flex
-            css={{
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: space[2]
-            }}
-          >
-            {isLoading
-              ? (
-                <>
-                  <Spinner width='16px' height='14px' />
-                  Capturing {bulkProgress.current} of {bulkProgress.total}…
-                </>
-                )
-              : detectedUrls.length > 1
-                ? (
-              `Generate ${Math.min(detectedUrls.length, MAX_URLS)} screenshots`
-                  )
-                : (
-                    'Generate screenshot'
-                  )}
-          </Flex>
-        </GenerateButton>
-      </StickyGenerateWrapper>
+      <GenerateBar
+        handleSubmit={handleSubmit}
+        isLoading={isLoading}
+        loadingLabel={
+          <>
+            Capturing {bulkProgress.current} of {bulkProgress.total}…
+          </>
+        }
+      >
+        {detectedUrls.length > 1
+          ? `Generate ${Math.min(detectedUrls.length, MAX_URLS)} screenshots`
+          : 'Generate screenshot'}
+      </GenerateBar>
     </Box>
   )
 }
 
 /* ─── Screenshot History ──────────────────────────────── */
-
-const formatHistoryUrl = url => {
-  try {
-    const u = new URL(url)
-    return u.hostname + (u.pathname !== '/' ? u.pathname : '')
-  } catch {
-    return url
-  }
-}
-
-const formatFileSize = bytes => {
-  if (!bytes) return null
-  const kb = bytes / 1000
-  return kb >= 1000 ? `${(kb / 1000).toFixed(2)} MB` : `${kb.toFixed(0)} KB`
-}
 
 const formatDuration = (ms, { forceSeconds = false } = {}) => {
   if (ms == null) return null
@@ -1149,6 +456,12 @@ const getScreenshotName = sourceUrl => {
   }
 }
 
+const CONFIRMING_STYLE = {
+  color: '#dc2626',
+  borderColor: '#dc2626',
+  background: '#fef2f2'
+}
+
 const ScreenshotHistory = ({
   entries,
   activeId,
@@ -1164,265 +477,115 @@ const ScreenshotHistory = ({
   isZipping,
   zipError
 }) => {
-  const scrollRef = useRef(null)
-  const prevFirstIdRef = useRef(null)
+  const scrollRef = useScrollToNewest(entries)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
-  const confirmTimerRef = useRef(null)
+  useConfirmationTimeout({ confirmingDelete, setConfirmingDelete })
 
-  /* Scroll to the top when a new screenshot is prepended */
-  useEffect(() => {
-    const firstId = entries?.[0]?.id
-    if (firstId && firstId !== prevFirstIdRef.current && scrollRef.current) {
-      scrollRef.current.scrollTo({ top: 0, behavior: 'smooth' })
-    }
-    prevFirstIdRef.current = firstId
-  }, [entries])
-
-  useEffect(() => {
-    if (!confirmingDelete) return
-    confirmTimerRef.current = setTimeout(() => setConfirmingDelete(false), 3000)
-    return () => clearTimeout(confirmTimerRef.current)
-  }, [confirmingDelete])
-
-  /* Reset confirmation when selection changes */
   useEffect(() => {
     setConfirmingDelete(false)
   }, [selectedIds])
 
   if (!entries || entries.length === 0) return null
 
-  const allSelected = selectedIds.length === entries.length
-  const someSelected = selectedIds.length > 0
-
   return (
-    <Box css={theme({ pt: [3, 3, 4, 4] })}>
-      <Flex
-        css={theme({
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          pb: 2
-        })}
-      >
-        <Text
-          css={theme({
-            fontSize: 0,
-            fontWeight: 'bold',
-            color: 'black50',
-            fontFamily: 'sans'
-          })}
+    <HistoryPanel
+      title='Recent screenshots'
+      listLabel='Screenshot history'
+      entriesCount={entries.length}
+      zipError={zipError}
+      scrollRef={scrollRef}
+      toolbar={
+        <HistoryToolbar
+          itemsName='screenshots'
+          entriesCount={entries.length}
+          selectedCount={selectedIds.length}
+          confirmingDelete={confirmingDelete}
+          setConfirmingDelete={setConfirmingDelete}
+          confirmingStyle={CONFIRMING_STYLE}
+          disabled={disabled}
+          onSelectAll={onSelectAll}
+          onDeselectAll={onDeselectAll}
+          onDownloadZip={onDownloadZip}
+          onDeleteSelected={onDeleteSelected}
+          isZipping={isZipping}
+        />
+      }
+    >
+      {entries.map(entry => (
+        <HistoryEntry
+          key={entry.id}
+          entry={entry}
+          itemName='screenshot'
+          previewName='Screenshot'
+          thumbnail={entry.thumbnail || entry.screenshot.url}
+          isActive={entry.id === activeId}
+          isSelected={selectedIds.includes(entry.id)}
+          disabled={disabled}
+          onSelect={onSelect}
+          onDelete={onDelete}
+          onToggleSelect={onToggleSelect}
+          style={disabled ? { opacity: 0.5, cursor: 'not-allowed' } : undefined}
         >
-          Recent screenshots
-        </Text>
-        <Text
-          css={theme({
-            fontSize: '11px',
-            color: 'black30',
-            fontFamily: 'sans',
-            fontVariantNumeric: 'tabular-nums'
-          })}
-        >
-          {entries.length}/{MAX_HISTORY_ITEMS}
-        </Text>
-      </Flex>
-      <Flex
-        css={theme({
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          pb: 2,
-          gap: 2
-        })}
-      >
-        <CheckboxLabel>
-          <input
-            type='checkbox'
-            checked={allSelected}
-            ref={el => {
-              if (el) el.indeterminate = someSelected && !allSelected
-            }}
-            onChange={() => (allSelected ? onDeselectAll() : onSelectAll())}
-          />
-          <Text css={theme({ pl: 2, fontSize: 0, color: 'black60' })}>
-            Select all
-          </Text>
-        </CheckboxLabel>
-        {someSelected && (
-          <Flex css={theme({ alignItems: 'center', gap: 2 })}>
-            <Text
-              css={theme({
-                fontSize: '11px',
-                color: 'black40',
-                fontFamily: 'sans',
-                fontVariantNumeric: 'tabular-nums'
-              })}
-            >
-              {selectedIds.length} selected
-            </Text>
-            <DeleteSelectedButton
-              onClick={() => {
-                if (confirmingDelete) {
-                  setConfirmingDelete(false)
-                  onDeleteSelected()
-                } else {
-                  setConfirmingDelete(true)
-                }
-              }}
-              disabled={disabled}
-              aria-label={
-                confirmingDelete
-                  ? `Confirm deletion of ${selectedIds.length} screenshots`
-                  : `Delete ${selectedIds.length} selected screenshots`
-              }
-              style={
-                confirmingDelete
-                  ? {
-                      color: '#dc2626',
-                      borderColor: '#dc2626',
-                      background: '#fef2f2'
-                    }
-                  : undefined
-              }
-            >
-              <Trash size={14} />
-              {confirmingDelete ? 'Are you sure?' : 'Delete'}
-            </DeleteSelectedButton>
-            <DownloadZipButton
-              onClick={onDownloadZip}
-              disabled={isZipping || disabled}
-            >
-              {isZipping
-                ? (
-                  <>
-                    <Spinner width='14px' height='14px' />
-                    Creating ZIP…
-                  </>
-                  )
-                : (
-                  <>
-                    <Download size={14} />
-                    Download ZIP
-                  </>
-                  )}
-            </DownloadZipButton>
-          </Flex>
-        )}
-      </Flex>
-      {zipError && (
-        <Text role='alert' css={theme({ color: 'red9', fontSize: 0, pb: 2 })}>
-          {zipError}
-        </Text>
-      )}
-      <Box
-        css={theme({
-          border: 1,
-          borderColor: 'black10',
-          borderRadius: 3,
-          overflow: 'hidden',
-          bg: 'white'
-        })}
-      >
-        <HistoryListContainer
-          ref={scrollRef}
-          role='list'
-          aria-label='Screenshot history'
-        >
-          {entries.map(entry => {
-            const isSelected = selectedIds.includes(entry.id)
-            return (
-              <HistoryRow
-                key={entry.id}
-                role='listitem'
-                $active={entry.id === activeId}
-                tabIndex={disabled ? -1 : 0}
-                aria-label={`Load screenshot of ${entry.settings.url}`}
-                onClick={() => !disabled && onSelect(entry)}
-                onKeyDown={e => {
-                  if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
-                    e.preventDefault()
-                    onSelect(entry)
-                  }
-                }}
-                style={
-                  disabled ? { opacity: 0.5, cursor: 'not-allowed' } : undefined
-                }
-              >
-                <HistoryRowCheckbox
-                  checked={isSelected}
-                  onClick={e => e.stopPropagation()}
-                  onChange={() => onToggleSelect(entry.id)}
-                  aria-label={`Select screenshot of ${entry.settings.url}`}
-                />
-                <HistoryRowThumb>
-                  <img
-                    src={entry.thumbnail || entry.screenshot.url}
-                    alt={`Screenshot of ${entry.settings.url}`}
-                    loading='lazy'
-                    draggable='false'
-                  />
-                </HistoryRowThumb>
-                <Box css={{ flex: 1, minWidth: 0 }}>
-                  <Text
-                    css={theme({
-                      fontSize: '13px',
-                      fontFamily: 'sans',
-                      color: entry.id === activeId ? 'link' : 'black80',
-                      fontWeight: entry.id === activeId ? 'bold' : 'regular',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap'
-                    })}
-                    title={entry.settings.url}
-                  >
-                    {formatHistoryUrl(entry.settings.url)}
-                  </Text>
-                  <Text
-                    css={theme({
-                      fontSize: '11px',
-                      color: 'black30',
-                      fontFamily: 'sans',
-                      pt: '2px'
-                    })}
-                  >
-                    {entry.settings.customWidth}&times;
-                    {entry.settings.customHeight}
-                    {entry.settings.fullPage ? ' · Full page' : ''}
-                  </Text>
-                </Box>
-                <RowDeleteButton
-                  aria-label={`Delete screenshot of ${entry.settings.url}`}
-                  disabled={disabled || undefined}
-                  onClick={e => {
-                    e.stopPropagation()
-                    if (!disabled) onDelete(entry.id)
-                  }}
-                >
-                  <X size={14} />
-                </RowDeleteButton>
-              </HistoryRow>
-            )
-          })}
-        </HistoryListContainer>
-      </Box>
-    </Box>
+          {entry.settings.customWidth}&times;
+          {entry.settings.customHeight}
+          {entry.settings.fullPage ? ' · Full page' : ''}
+        </HistoryEntry>
+      ))}
+    </HistoryPanel>
   )
 }
 
 /* ─── Bulk Preview Panel ──────────────────────────────── */
 
-const failedUrlCss = theme({
-  fontSize: 0,
-  color: 'black80',
-  fontFamily: 'sans',
-  overflow: 'hidden',
-  textOverflow: 'ellipsis',
-  whiteSpace: 'nowrap'
-})
+const SUCCESS_BACKGROUND =
+  'linear-gradient(225deg, #22c55e22 0%, #16a34a22 100%)'
+const FAILURE_BACKGROUND =
+  'linear-gradient(225deg, #f59e0b22 0%, #d9770622 100%)'
 
-const failedErrorCss = theme({
-  fontSize: '11px',
-  color: 'black40',
-  fontFamily: 'sans',
-  pt: '2px'
-})
+const formatTotalTime = ms => ms != null && `Total time: ${formatDuration(ms)}`
+
+const FailureSummary = ({
+  bulkResults,
+  bulkTotalMs,
+  bulkTotalBytes,
+  successCount,
+  failedResults,
+  onDownloadZip,
+  isZipping,
+  zipError
+}) => (
+  <>
+    <FailureHeading iconColor='#f59e0b' iconBackground={FAILURE_BACKGROUND}>
+      {successCount} of {bulkResults.length} screenshots ready
+    </FailureHeading>
+    <PartialDownload
+      successCount={successCount}
+      fileLabel={successCount === 1 ? 'image' : 'images'}
+      onDownloadZip={onDownloadZip}
+      isZipping={isZipping}
+      zipError={zipError}
+    />
+    <FailedRequests>
+      {failedResults.map((r, i) => (
+        <FailedRequest
+          key={`${r.url}-${i}`}
+          r={r}
+          isLast={i === failedResults.length - 1}
+          iconColor='#ef4444'
+          iconMarginTop='5px'
+        />
+      ))}
+    </FailedRequests>
+    <BatchUpgradePrompt
+      upgradeError={upgradeErrorFor(failedResults)}
+      source='website-screenshot-bulk'
+    />
+    <BatchTotals
+      textColor='black30'
+      totals={[formatFileSize(bulkTotalBytes), formatTotalTime(bulkTotalMs)]}
+    />
+  </>
+)
 
 const BulkPreview = ({
   bulkState,
@@ -1430,7 +593,6 @@ const BulkPreview = ({
   bulkResults,
   bulkTotalMs,
   bulkTotalBytes,
-  urls,
   onDownloadZip,
   isZipping,
   zipError,
@@ -1440,408 +602,143 @@ const BulkPreview = ({
   const successCount = bulkResults.filter(r => r.success).length
   const failedResults = bulkResults.filter(r => !r.success)
   const hasRateLimit = failedResults.some(r => isRateLimited(r.error?.code))
-  const upgradeError = upgradeErrorFor(failedResults)
 
   if (bulkState === 'idle') {
     return (
       <PreviewCanvas>
-        <FadeIn
-          key={forcedError ? 'forced-error' : 'empty'}
-          css={theme({
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            minHeight: ['380px', '380px', '520px'],
-            px: 4,
-            textAlign: 'center'
-          })}
-        >
-          {forcedError
-            ? (
-              <ToolError error={forcedError} source='website-screenshot-bulk' />
-              )
-            : (
-              <PreviewEmptyState
-                icon={Camera}
-                text='Paste your URLs and click Generate'
-                subtext={`Up to ${MAX_URLS} screenshots at once`}
-              />
-              )}
-        </FadeIn>
+        <IdlePreview
+          forcedError={forcedError}
+          source='website-screenshot-bulk'
+          icon={Camera}
+          subtext={`Up to ${MAX_URLS} screenshots at once`}
+        />
       </PreviewCanvas>
     )
   }
 
   if (bulkState === 'processing') {
-    const completedCount = bulkResults.length
-    const pct =
-      bulkProgress.total > 0 ? (completedCount / bulkProgress.total) * 100 : 0
-
     return (
       <PreviewCanvas>
-        <FadeIn
-          key='processing'
-          css={{
-            position: 'relative',
-            display: 'flex',
-            flexDirection: 'column',
-            minHeight: '380px',
-            '@media screen and (min-width: 40em)': { minHeight: '520px' }
-          }}
+        <ProcessingPreview
+          title={
+            <>
+              Capturing screenshot {bulkProgress.current} of{' '}
+              {bulkProgress.total}…
+            </>
+          }
+          bulkProgress={bulkProgress}
+          completedCount={bulkResults.length}
         >
-          <Flex
-            css={theme({
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              px: 4,
-              pt: 4,
-              pb: 3,
-              textAlign: 'center',
-              gap: 3
-            })}
-          >
-            <Spinner width='32px' height='24px' />
-            <Box>
-              <Text
-                aria-live='polite'
-                css={theme({
-                  fontSize: 3,
-                  fontWeight: 'bold',
-                  color: 'black80',
-                  fontFamily: 'sans'
-                })}
-              >
-                Capturing screenshot {bulkProgress.current} of{' '}
-                {bulkProgress.total}…
-              </Text>
-              <Box css={{ minHeight: '24px' }}>
-                {bulkProgress.currentUrl && (
-                  <Text
-                    css={theme({
-                      fontSize: '18px',
-                      color: 'black50',
-                      fontFamily: 'sans',
-                      pt: 1,
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap',
-                      maxWidth: '400px',
-                      mx: 'auto'
-                    })}
-                  >
-                    {formatHistoryUrl(bulkProgress.currentUrl)}
-                  </Text>
-                )}
-              </Box>
-            </Box>
-            <ProgressBarTrack>
-              <ProgressBarFill style={{ width: `${pct}%` }} />
-            </ProgressBarTrack>
-          </Flex>
-          <Flex
-            css={theme({
-              flexDirection: 'column',
-              alignItems: 'center',
-              px: 4,
-              pt: 3,
-              pb: 4
-            })}
-          >
-            <AnimatedResultsList results={bulkResults} />
-          </Flex>
-        </FadeIn>
+          <AnimatedResultsList results={bulkResults} />
+        </ProcessingPreview>
       </PreviewCanvas>
     )
   }
 
-  /* bulkState === 'done' */
   return (
     <PreviewCanvas>
-      <FadeIn
-        key='done'
-        css={theme({
-          display: 'flex',
-          flexDirection: 'column',
-          minHeight: ['380px', '380px', '520px']
-        })}
+      <DonePreview
+        hasRateLimit={hasRateLimit}
+        onReset={onReset}
+        resetLabel='Start a new batch of screenshots'
+        resetText='Take more screenshots'
       >
-        <Flex
-          css={theme({
-            flex: 1,
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            px: 4,
-            textAlign: 'center',
-            gap: 3
-          })}
-        >
-          {failedResults.length === 0
-            ? (
-              <>
-                <Box
-                  css={theme({
-                    width: '56px',
-                    height: '56px',
-                    borderRadius: '50%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
-                  })}
-                  style={{
-                    background:
-                    'linear-gradient(225deg, #22c55e22 0%, #16a34a22 100%)'
-                  }}
-                >
-                  <CircleCheckBig size={28} color='#22c55e' />
-                </Box>
-                <Text
-                  css={theme({
-                    fontSize: 3,
-                    fontWeight: 'bold',
-                    color: 'black80',
-                    fontFamily: 'sans'
-                  })}
-                >
-                  {bulkResults.length === 1
-                    ? 'Screenshot ready!'
-                    : `All ${bulkResults.length} screenshots ready!`}
-                </Text>
-                <Text
-                  role={zipError ? 'alert' : 'status'}
-                  css={theme({
-                    fontSize: 1,
-                    color: zipError ? 'red9' : 'black50',
-                    fontFamily: 'sans'
-                  })}
-                >
-                  {isZipping
-                    ? 'Creating your ZIP file…'
-                    : zipError ||
-                  'Your ZIP file is downloading. Check your downloads folder.'}
-                </Text>
-                {(bulkTotalMs != null || bulkTotalBytes > 0) && (
-                  <Text
-                    css={theme({
-                      fontSize: 0,
-                      color: 'black50',
-                      fontFamily: 'mono'
-                    })}
-                  >
-                    {[
-                      bulkTotalMs != null &&
-                      `Total time: ${formatDuration(bulkTotalMs)}`,
-                      bulkTotalBytes > 0 && formatFileSize(bulkTotalBytes)
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </Text>
-                )}
-              </>
-              )
-            : (
-              <>
-                <Box
-                  css={theme({
-                    width: '56px',
-                    height: '56px',
-                    borderRadius: '50%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    mt: 4
-                  })}
-                  style={{
-                    background:
-                    'linear-gradient(225deg, #f59e0b22 0%, #d9770622 100%)'
-                  }}
-                >
-                  <TriangleExclamationPoint size={28} color='#f59e0b' />
-                </Box>
-                <Text
-                  css={theme({
-                    fontSize: 3,
-                    fontWeight: 'bold',
-                    color: 'black80',
-                    fontFamily: 'sans'
-                  })}
-                >
-                  {successCount} of {bulkResults.length} screenshots ready
-                </Text>
-                {successCount > 0 && (
-                  <DownloadZipButton onClick={onDownloadZip} disabled={isZipping}>
-                    {isZipping
-                      ? (
-                        <>
-                          <Spinner width='14px' height='14px' />
-                          Creating ZIP…
-                        </>
-                        )
-                      : (
-                        <>
-                          <Download size={14} />
-                          Download ZIP ({successCount}{' '}
-                          {successCount === 1 ? 'image' : 'images'})
-                        </>
-                        )}
-                  </DownloadZipButton>
-                )}
-                {zipError && (
-                  <Text role='alert' css={theme({ color: 'red9', fontSize: 0 })}>
-                    {zipError}
-                  </Text>
-                )}
-                <Box
-                  css={theme({
-                    width: '100%',
-                    maxWidth: '500px',
-                    textAlign: 'left',
-                    border: 1,
-                    borderColor: 'black10',
-                    borderRadius: 2,
-                    p: 3,
-                    bg: 'white'
-                  })}
-                >
-                  <Text
-                    css={theme({
-                      fontSize: 0,
-                      fontWeight: 'bold',
-                      color: 'black60',
-                      fontFamily: 'sans',
-                      pb: 2
-                    })}
-                  >
-                    Failed requests
-                  </Text>
-                  <Box
-                    css={theme({
-                      maxHeight: `${5 * 46}px`,
-                      overflowY: 'auto',
-                      overscrollBehavior: 'contain'
-                    })}
-                  >
-                    {failedResults.map((r, i) => (
-                      <Flex
-                        key={`${r.url}-${i}`}
-                        css={theme({
-                          gap: 2,
-                          py: '6px',
-                          alignItems: 'flex-start',
-                          borderBottom: i < failedResults.length - 1 ? 1 : 0,
-                          borderColor: 'black05'
-                        })}
-                      >
-                        <X
-                          size={14}
-                          color='#ef4444'
-                          style={{ flexShrink: 0, marginTop: '5px' }}
-                        />
-                        <Box css={{ minWidth: 0, flex: 1 }}>
-                          <Text css={failedUrlCss}>{r.url}</Text>
-                          <Text css={failedErrorCss}>{r.error?.message}</Text>
-                        </Box>
-                      </Flex>
-                    ))}
-                  </Box>
-                </Box>
-                {upgradeError && (
-                  <Box css={theme({ mb: 4 })}>
-                    <UpgradePrompt
-                      code={upgradeError.code}
-                      source='website-screenshot-bulk'
-                    />
-                  </Box>
-                )}
-                {(bulkTotalMs != null || bulkTotalBytes > 0) && (
-                  <Text
-                    css={theme({
-                      fontSize: 0,
-                      color: 'black30',
-                      fontFamily: 'mono'
-                    })}
-                  >
-                    {[
-                      bulkTotalBytes > 0 && formatFileSize(bulkTotalBytes),
-                      bulkTotalMs != null &&
-                      `Total time: ${formatDuration(bulkTotalMs)}`
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </Text>
-                )}
-              </>
-              )}
-          {!hasRateLimit && (
-            <Button
-              onClick={onReset}
-              css={theme({ mt: 2 })}
-              aria-label='Start a new batch of screenshots'
-            >
-              Take more screenshots
-            </Button>
-          )}
-        </Flex>
-      </FadeIn>
+        {failedResults.length === 0
+          ? (
+            <SuccessSummary
+              iconColor='#22c55e'
+              iconBackground={SUCCESS_BACKGROUND}
+              title={
+              bulkResults.length === 1
+                ? 'Screenshot ready!'
+                : `All ${bulkResults.length} screenshots ready!`
+            }
+              isZipping={isZipping}
+              zipError={zipError}
+              totals={[
+                formatTotalTime(bulkTotalMs),
+                formatFileSize(bulkTotalBytes)
+              ]}
+            />
+            )
+          : (
+            <FailureSummary
+              bulkResults={bulkResults}
+              bulkTotalMs={bulkTotalMs}
+              bulkTotalBytes={bulkTotalBytes}
+              successCount={successCount}
+              failedResults={failedResults}
+              onDownloadZip={onDownloadZip}
+              isZipping={isZipping}
+              zipError={zipError}
+            />
+            )}
+      </DonePreview>
     </PreviewCanvas>
   )
 }
 
 /* ─── Main Tool Section ────────────────────────────────── */
 
-const ScreenshotTool = () => {
-  const [options, setOptions] = useState({
-    urlsText: '',
-    type: 'png',
-    fullPage: false,
-    adblock: true,
-    cache: true,
-    device: 'desktop',
-    customWidth: '1920',
-    customHeight: '1080'
-  })
+const INITIAL_OPTIONS = {
+  urlsText: '',
+  type: 'png',
+  fullPage: false,
+  adblock: true,
+  cache: true,
+  device: 'desktop',
+  customWidth: '1920',
+  customHeight: '1080'
+}
 
-  const [bulkState, setBulkState] = useState('idle')
-  const [bulkProgress, setBulkProgress] = useState({
-    current: 0,
-    total: 0,
-    currentUrl: ''
-  })
-  const [bulkResults, setBulkResults] = useState([])
-  const [bulkTotalMs, setBulkTotalMs] = useState(null)
-  const [bulkTotalBytes, setBulkTotalBytes] = useState(null)
-  const bulkUrlsRef = useRef([])
+const ScreenshotTool = () => {
+  const [options, setOptions] = useState(INITIAL_OPTIONS)
+
+  const {
+    bulkState,
+    setBulkState,
+    bulkProgress,
+    setBulkProgress,
+    bulkResults,
+    setBulkResults,
+    bulkTotalMs,
+    bulkTotalBytes,
+    startBatch,
+    resetBatch,
+    finishBatch
+  } = useBatch()
 
   const [history, setHistory] = useLocalStorage(SCREENSHOT_HISTORY_KEY, [])
-  const [activeHistoryId, setActiveHistoryId] = useState(null)
   const [historyReady, setHistoryReady] = useState(false)
-  const [selectedIds, setSelectedIds] = useState([])
+  const {
+    activeHistoryId,
+    setActiveHistoryId,
+    selectedIds,
+    setSelectedIds,
+    handleHistoryDelete,
+    handleToggleSelect,
+    handleSelectAll,
+    handleDeselectAll
+  } = useHistorySelection(history, setHistory)
   const { isZipping, zipError, downloadZip, clearZipStatus } = useZipDownload(
     'microlink-screenshots.zip'
   )
 
-  const [previewData, setPreviewData] = useState(null)
-  const [previewUrl, setPreviewUrl] = useState('')
-  const [previewViewport, setPreviewViewport] = useState({
-    width: 1920,
-    height: 1080
-  })
-  const [previewNerdStats, setPreviewNerdStats] = useState(null)
-  const [previewMqlQuery, setPreviewMqlQuery] = useState(null)
-  const [previewResponseData, setPreviewResponseData] = useState(null)
-  const [showNerdStats, setShowNerdStats] = useState(false)
+  const {
+    previewData,
+    previewUrl,
+    previewViewport,
+    previewNerdStats,
+    previewMqlQuery,
+    previewResponseData,
+    showNerdStats,
+    setShowNerdStats,
+    openPreview,
+    clearPreview
+  } = useHistoryPreview()
 
   useEffect(() => {
-    setHistory(prev => {
-      if (!Array.isArray(prev)) return []
-      const now = Date.now()
-      const cleaned = prev.filter(
-        entry => now - entry.createdAt < HISTORY_MAX_AGE_MS
-      )
-      return cleaned.length !== prev.length ? cleaned : prev
-    })
+    setHistory(dropExpiredEntries)
     setHistoryReady(true)
   }, [setHistory])
 
@@ -1863,27 +760,14 @@ const ScreenshotTool = () => {
   const handleBulkSubmit = useCallback(
     async urls => {
       trackEvent('screenshot generate', { variant: 'bulk' })
-      setBulkState('processing')
+      startBatch(urls.length)
       clearZipStatus()
-      setBulkProgress({ current: 0, total: urls.length, currentUrl: '' })
-      setBulkResults([])
-      setBulkTotalMs(null)
-      setBulkTotalBytes(null)
-      setPreviewData(null)
+      clearPreview()
       setShowNerdStats(false)
-      setPreviewNerdStats(null)
-      setPreviewMqlQuery(null)
-      setPreviewResponseData(null)
-      bulkUrlsRef.current = urls
 
       const results = []
       const newEntryIds = []
       let hitRateLimit = false
-
-      const viewport = {
-        width: Number(options.customWidth) || 1920,
-        height: Number(options.customHeight) || 1080
-      }
 
       for (let i = 0; i < urls.length; i++) {
         const url = urls[i]
@@ -1894,38 +778,18 @@ const ScreenshotTool = () => {
         })
 
         if (hitRateLimit) {
-          const result = {
-            url,
-            success: false,
-            duration: null,
-            error: {
-              code: 'ERATE',
-              message: 'Skipped: daily limit reached'
-            }
-          }
-          results.push(result)
+          results.push(createSkippedResult(url))
           setBulkResults([...results])
           continue
         }
 
         const reqStart = Date.now()
         try {
-          const mqlOpts = {
-            meta: false,
-            screenshot: { type: options.type, fullPage: options.fullPage },
-            viewport,
-            adblock: options.adblock,
-            force: !options.cache
-          }
-          const queryStr = buildSdkQuery(url, mqlOpts)
+          const mqlOpts = getRequestOptions(options)
+          const mqlQuery = buildSdkQuery(url, mqlOpts)
           const response = await microlink.request(url, mqlOpts)
           const duration = Date.now() - reqStart
-          const headerStats = extractNerdStats(response?.response?.headers)
-          const responseData = JSON.stringify(
-            { status: response.status, data: response.data },
-            null,
-            2
-          )
+          const details = { ...getResponseDetails(response), mqlQuery }
 
           if (response?.data?.screenshot) {
             const { size_pretty: sizePretty, size: sizeBytes } =
@@ -1937,9 +801,7 @@ const ScreenshotTool = () => {
               sizePretty,
               sizeBytes,
               data: response.data,
-              nerdStats: headerStats,
-              responseData,
-              mqlQuery: queryStr
+              ...details
             })
             setBulkResults([...results])
 
@@ -1949,31 +811,19 @@ const ScreenshotTool = () => {
               80,
               0.8
             )
-            setHistory(prev => {
-              const items = Array.isArray(prev) ? prev : []
-              return [
-                {
+            setHistory(prev =>
+              addHistoryEntry(
+                prev,
+                createHistoryEntry({
                   id: entryId,
-                  createdAt: Date.now(),
-                  screenshot: response.data.screenshot,
+                  url,
+                  data: response.data,
                   thumbnail,
-                  nerdStats: headerStats,
-                  responseData,
-                  mqlQuery: queryStr,
-                  settings: {
-                    url,
-                    type: options.type,
-                    fullPage: options.fullPage,
-                    device: options.device,
-                    customWidth: options.customWidth,
-                    customHeight: options.customHeight,
-                    adblock: options.adblock,
-                    cache: options.cache
-                  }
-                },
-                ...items
-              ].slice(0, MAX_HISTORY_ITEMS)
-            })
+                  details,
+                  options
+                })
+              )
+            )
             newEntryIds.push(entryId)
           } else {
             results.push({
@@ -2001,9 +851,7 @@ const ScreenshotTool = () => {
         }
       }
 
-      setBulkTotalMs(results.reduce((sum, r) => sum + (r.duration ?? 0), 0))
-      setBulkTotalBytes(results.reduce((sum, r) => sum + (r.sizeBytes ?? 0), 0))
-      setBulkState('done')
+      finishBatch(results)
       setSelectedIds(newEntryIds)
 
       const allSucceeded = results.every(r => r.success)
@@ -2021,50 +869,29 @@ const ScreenshotTool = () => {
         await downloadZipFromEntries(successEntries)
       }
     },
-    [options, setHistory, downloadZipFromEntries, clearZipStatus]
+    [
+      options,
+      setBulkProgress,
+      setBulkResults,
+      startBatch,
+      finishBatch,
+      setHistory,
+      setSelectedIds,
+      downloadZipFromEntries,
+      clearZipStatus,
+      clearPreview,
+      setShowNerdStats
+    ]
   )
 
-  const handleHistorySelect = useCallback(entry => {
-    const { settings, screenshot } = entry
-    setPreviewData({ screenshot })
-    setPreviewUrl(settings.url)
-    setPreviewViewport({
-      width: Number(settings.customWidth) || 1920,
-      height: Number(settings.customHeight) || 1080
-    })
-    setPreviewNerdStats(entry.nerdStats || null)
-    setPreviewMqlQuery(entry.mqlQuery || null)
-    setPreviewResponseData(entry.responseData || null)
-    setActiveHistoryId(entry.id)
-    setBulkState('history-preview')
-  }, [])
-
-  const handleHistoryDelete = useCallback(
-    id => {
-      setHistory(prev => {
-        const items = Array.isArray(prev) ? prev : []
-        return items.filter(entry => entry.id !== id)
-      })
-      setActiveHistoryId(prev => (prev === id ? null : prev))
-      setSelectedIds(prev => prev.filter(x => x !== id))
+  const handleHistorySelect = useCallback(
+    entry => {
+      openPreview(entry)
+      setActiveHistoryId(entry.id)
+      setBulkState('history-preview')
     },
-    [setHistory]
+    [openPreview, setActiveHistoryId, setBulkState]
   )
-
-  const handleToggleSelect = useCallback(id => {
-    setSelectedIds(prev =>
-      prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]
-    )
-  }, [])
-
-  const handleSelectAll = useCallback(() => {
-    const entries = Array.isArray(history) ? history : []
-    setSelectedIds(entries.map(e => e.id))
-  }, [history])
-
-  const handleDeselectAll = useCallback(() => {
-    setSelectedIds([])
-  }, [])
 
   const handleDeleteSelected = useCallback(() => {
     if (selectedIds.length === 0) return
@@ -2074,7 +901,7 @@ const ScreenshotTool = () => {
     })
     setActiveHistoryId(prev => (selectedIds.includes(prev) ? null : prev))
     setSelectedIds([])
-  }, [selectedIds, setHistory])
+  }, [selectedIds, setHistory, setActiveHistoryId, setSelectedIds])
 
   const handleDownloadZip = useCallback(async () => {
     const entries = Array.isArray(history) ? history : []
@@ -2083,84 +910,57 @@ const ScreenshotTool = () => {
   }, [history, selectedIds, downloadZipFromEntries])
 
   const handleReset = useCallback(() => {
-    setBulkState('idle')
+    resetBatch()
     clearZipStatus()
-    setBulkResults([])
-    setBulkTotalMs(null)
-    setBulkTotalBytes(null)
-    setBulkProgress({ current: 0, total: 0, currentUrl: '' })
-    setPreviewData(null)
-    setPreviewNerdStats(null)
-    setPreviewMqlQuery(null)
-    setPreviewResponseData(null)
-  }, [clearZipStatus])
+    clearPreview()
+  }, [resetBatch, clearZipStatus, clearPreview])
 
   const isProcessing = bulkState === 'processing'
 
   return (
-    <Container
-      as='section'
-      id='tool'
-      css={theme({
-        px: ['16px', '25px'],
-        maxWidth: ['100%', layout.normal, '1460px', '1460px'],
-        py: SECTION_VERTICAL_SPACING
-      })}
+    <BulkToolSection
+      optionsPanel={
+        <OptionsPanel
+          options={options}
+          setOptions={setOptions}
+          onSubmit={handleBulkSubmit}
+          isLoading={isProcessing}
+          bulkProgress={bulkProgress}
+        />
+      }
+      preview={
+        bulkState === 'history-preview' && previewData
+          ? (
+            <PreviewDisplay
+              data={previewData}
+              isLoading={false}
+              error={null}
+              onRetry={() => {}}
+              url={previewUrl}
+              viewportWidth={previewViewport.width}
+              viewportHeight={previewViewport.height}
+              nerdStats={previewNerdStats}
+              mqlQuery={previewMqlQuery}
+              responseData={previewResponseData}
+              showNerdStats={showNerdStats}
+              onToggleNerdStats={() => setShowNerdStats(prev => !prev)}
+            />
+            )
+          : (
+            <BulkPreview
+              bulkState={bulkState}
+              bulkProgress={bulkProgress}
+              bulkResults={bulkResults}
+              bulkTotalMs={bulkTotalMs}
+              bulkTotalBytes={bulkTotalBytes}
+              onDownloadZip={handleDownloadZip}
+              isZipping={isZipping}
+              zipError={zipError}
+              onReset={handleReset}
+            />
+            )
+      }
     >
-      <ToolLayout>
-        <OptionsPanelOuter
-          css={theme({
-            minHeight: ['auto', 'auto', 550, 550]
-          })}
-        >
-          <OptionsPanel
-            options={options}
-            setOptions={setOptions}
-            onSubmit={handleBulkSubmit}
-            isLoading={isProcessing}
-            bulkProgress={bulkProgress}
-          />
-        </OptionsPanelOuter>
-
-        <PreviewOuter
-          css={theme({
-            minHeight: ['auto', 'auto', 550, 550]
-          })}
-        >
-          {bulkState === 'history-preview' && previewData
-            ? (
-              <PreviewDisplay
-                data={previewData}
-                isLoading={false}
-                error={null}
-                onRetry={() => {}}
-                url={previewUrl}
-                viewportWidth={previewViewport.width}
-                viewportHeight={previewViewport.height}
-                nerdStats={previewNerdStats}
-                mqlQuery={previewMqlQuery}
-                responseData={previewResponseData}
-                showNerdStats={showNerdStats}
-                onToggleNerdStats={() => setShowNerdStats(prev => !prev)}
-              />
-              )
-            : (
-              <BulkPreview
-                bulkState={bulkState}
-                bulkProgress={bulkProgress}
-                bulkResults={bulkResults}
-                bulkTotalMs={bulkTotalMs}
-                bulkTotalBytes={bulkTotalBytes}
-                urls={bulkUrlsRef.current}
-                onDownloadZip={handleDownloadZip}
-                isZipping={isZipping}
-                zipError={zipError}
-                onReset={handleReset}
-              />
-              )}
-        </PreviewOuter>
-      </ToolLayout>
-
       {historyReady && (
         <ScreenshotHistory
           entries={Array.isArray(history) ? history : []}
@@ -2178,7 +978,7 @@ const ScreenshotTool = () => {
           zipError={zipError}
         />
       )}
-    </Container>
+    </BulkToolSection>
   )
 }
 
@@ -2219,67 +1019,14 @@ const Hero = () => (
 
 /* ─── How It Works ─────────────────────────────────────── */
 
-const HowItWorks = () => (
-  <Container
-    as='section'
-    id='how-it-works'
-    css={theme({
-      alignItems: 'center',
-      width: '100%',
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      How to take bulk website screenshots
-    </Subhead>
-    <Flex
-      css={theme({
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        gap: [3, 3, 4, 4],
-        pt: [2, 2, 3, 3]
-      })}
-    >
-      {HOW_IT_WORKS.map(({ icon: Icon, title, description }) => (
-        <StepCard key={title}>
-          <SectionIcon icon={Icon} />
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 2, fontSize: 0 })}>
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </StepCard>
-      ))}
-    </Flex>
-    <Caption
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: [1, 1, 3, 3],
-        pb: [3, 3, 4, 4],
-        maxWidth: layout.large
-      })}
-    >
-      <Text css={theme({ fontSize: 3, color: 'black' })}>
-        How can a bulk screenshot tool be free?
-      </Text>
-      <Text
-        css={theme({ fontSize: 2, color: 'black80', lineHeight: 2, mt: 2 })}
-      >
-        This tool is built on <b>Microlink's</b>{' '}
-        <Link href='/screenshot'>screenshot API</Link>—the same infrastructure
-        that processes millions of screenshots per week for paying customers.
-        You get the same speed, quality, and reliability at no cost.
-      </Text>
-    </Caption>
-
+const HowItWorksSection = () => (
+  <HowItWorks title='How to take bulk website screenshots' steps={HOW_IT_WORKS}>
+    <FreeToolNote question='How can a bulk screenshot tool be free?'>
+      This tool is built on <b>Microlink's</b>{' '}
+      <Link href='/screenshot'>screenshot API</Link>—the same infrastructure
+      that processes millions of screenshots per week for paying customers. You
+      get the same speed, quality, and reliability at no cost.
+    </FreeToolNote>
     <ScreenshotExtensionBanner
       title='Need bigger batches? The Chrome extension captures 50 URLs'
       description={
@@ -2292,115 +1039,7 @@ const HowItWorks = () => (
         </>
       }
     />
-  </Container>
-)
-
-/* ─── Explanation ────────────────────────────────────── */
-
-const Explanation = () => (
-  <Container
-    as='section'
-    id='why-choose'
-    css={theme({
-      alignItems: 'center',
-      py: SECTION_VERTICAL_SPACING,
-      bg: 'pinky'
-    })}
-  >
-    <Subhead variant='gradient'>
-      Why use a bulk website screenshot tool?
-    </Subhead>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [4, 4, 5, 5],
-        maxWidth: [layout.normal, layout.normal, layout.large, layout.large]
-      })}
-    >
-      {REASON_TO_USE.map(({ title, description }) => (
-        <UseCaseCard key={title}>
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 2, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </UseCaseCard>
-      ))}
-    </Box>
-  </Container>
-)
-
-/* ─── Banner ─────────────────────────────────────────── */
-
-const Banner = () => (
-  <Block
-    forwardedAs='section'
-    id='pricing'
-    flexDirection='column'
-    css={theme({
-      px: 4,
-      maxHeight: '800px',
-      py: SECTION_VERTICAL_SPACING,
-      width: '100%',
-      overflow: 'hidden',
-      backgroundImage: `radial-gradient(
-        circle at center right,
-        #850ba7 0%,
-        #850ba7 48%,
-        #a31b91 48%,
-        #a31b91 52%,
-        #c12a78 52%,
-        #c12a78 65%,
-        #df3a61 65%,
-        #df3a61 79%,
-        #fd494a 79%,
-        #fd494a 100%
-      )`,
-      borderTop: `${borders[1]} ${colors.white20}`,
-      borderBottom: `${borders[1]} ${colors.white20}`
-    })}
-    blockOne={
-      <Flex
-        css={{
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center'
-        }}
-      >
-        <Subhead css={theme({ color: 'white' })}>
-          Screenshot API{' '}
-          <span css={theme({ display: 'block', color: 'white60' })}>
-            for developers
-          </span>
-        </Subhead>
-      </Flex>
-    }
-    blockTwo={
-      <Flex
-        css={theme({
-          pt: [4, 4, 5, 5],
-          justifyContent: 'center',
-          alignItems: 'flex-start',
-          maxHeight: ['200px', '300px', '400px', '650px'],
-          overflow: 'hidden'
-        })}
-        style={{ fontVariantNumeric: 'tabular-nums' }}
-      >
-        <Link href='/screenshot' aria-label='Microlink Screenshot API'>
-          <img
-            css={theme({
-              width: ['300px', '500px', '700px', '900px']
-            })}
-            src='/images/screenshot-tool-landing.png'
-            alt='Microlink bulk website screenshot API'
-          />
-        </Link>
-      </Flex>
-    }
-  />
+  </HowItWorks>
 )
 
 /* ─── Use Cases ───────────────────────────────────────── */
@@ -2449,92 +1088,6 @@ const USE_CASES = [
     }
   }
 ]
-
-const UseCases = () => (
-  <Container
-    as='section'
-    id='use-cases'
-    css={theme({
-      alignItems: 'center',
-      maxWidth: [layout.normal, layout.normal, layout.large, layout.large],
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead variant='gradient'>Who needs bulk website screenshots?</Subhead>
-    <Caption css={theme({ pt: [3, 3, 4, 4], maxWidth: layout.small })}>
-      From site audits to competitive analysis, bulk screenshot capture saves
-      time across every team.
-    </Caption>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [4, 4, 5, 5],
-        width: '100%'
-      })}
-    >
-      {USE_CASES.map(({ title, items, link }) => (
-        <Box
-          key={title}
-          css={theme({
-            p: 4,
-            border: 1,
-            borderColor: 'black10',
-            borderRadius: 3,
-            bg: 'white'
-          })}
-        >
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 3, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Box
-            as='ul'
-            css={{
-              padding: 0,
-              margin: 0,
-              listStyle: 'none',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: space[2]
-            }}
-          >
-            {items.map(item => (
-              <Flex
-                key={item}
-                as='li'
-                css={{
-                  alignItems: 'baseline',
-                  gap: space[2]
-                }}
-              >
-                <ArrowRight
-                  size={12}
-                  color={colors.link}
-                  css={{ flexShrink: 0, position: 'relative', top: 1 }}
-                />
-                <Text
-                  css={theme({
-                    fontSize: 1,
-                    color: 'black60',
-                    lineHeight: 2
-                  })}
-                >
-                  {item}
-                </Text>
-              </Flex>
-            ))}
-            <Flex css={theme({ pt: 3, justifyContent: 'flex-start' })}>
-              <Link alt={link.alt} href={link.href}>
-                {link.text}
-              </Link>
-            </Flex>
-          </Box>
-        </Box>
-      ))}
-    </Box>
-  </Container>
-)
 
 /* ─── Product Information (FAQ) ────────────────────────── */
 
@@ -2800,35 +1353,26 @@ const WebsiteScreenshotPage = () => (
   <Layout>
     <Hero />
     <ScreenshotTool />
-    <HowItWorks />
-    <Explanation />
-    <UseCases />
-    <Banner />
-    <Features
-      css={theme({ px: 4, py: SECTION_VERTICAL_SPACING })}
-      title={
-        <Subhead css={{ width: '100%', textAlign: 'left' }}>
-          Website Screenshot API{' '}
-          <span
-            css={{
-              display: 'block',
-              color: '#fd494a',
-              width: '100%',
-              textAlign: 'left'
-            }}
-          >
-            for Automated Captures.
-          </span>
-        </Subhead>
-      }
-      caption={
-        <>
-          Need to automate bulk website screenshots? No servers to maintain, no
-          headless browsers to manage. Microlink's screenshot API handles the
-          infrastructure so you can focus on building — easy integration via{' '}
-          <Link href='/screenshot'>Screenshot API</Link>.
-        </>
-      }
+    <HowItWorksSection />
+    <ReasonsToUse
+      title='Why use a bulk website screenshot tool?'
+      reasons={REASON_TO_USE}
+    />
+    <UseCases
+      title='Who needs bulk website screenshots?'
+      caption='From site audits to competitive analysis, bulk screenshot capture saves time across every team.'
+      linkPlacement='in-list'
+      useCases={USE_CASES}
+    />
+    <ApiBanner
+      title='Screenshot API'
+      highlight='for developers'
+      imageAlt='Microlink bulk website screenshot API'
+    />
+    <ApiFeatures
+      title='Website Screenshot API'
+      highlight='for Automated Captures.'
+      pitch="Need to automate bulk website screenshots? No servers to maintain, no headless browsers to manage. Microlink's screenshot API handles the infrastructure so you can focus on building"
       features={FEATURES_LIST}
     />
     <ApiDocsCard

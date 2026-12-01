@@ -2,23 +2,20 @@ import { layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
 import React from 'react'
 import { Globe, Code, Clipboard } from 'lucide-react'
 
-import Caps from 'components/elements/Caps'
-import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Subhead from 'components/elements/Subhead'
-import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
-import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 
-import { StepCard, SectionIcon } from 'components/pages/screenshot'
+import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
 import {
   EmbedTool,
+  FaqSection,
   WhyChoose,
   embedBreadcrumb,
   embedRobots
@@ -93,6 +90,28 @@ const REASON_TO_USE = [
   }
 ]
 
+const FAQ_QUESTIONS = [
+  {
+    question: 'How do I embed an Instagram post on my website?',
+    answer:
+      "Paste any Instagram post URL into the tool above and click Generate. You'll get a ready-to-paste HTML snippet with the real Instagram embed. Copy it and add it to your site."
+  },
+  {
+    question: 'Can I embed Instagram Reels?',
+    answer:
+      'Yes. Paste any Instagram Reel URL and the tool generates the correct embed code. The reel plays inline with full Instagram controls.'
+  },
+  {
+    question: 'Why does the embed show a preview card instead of the post?',
+    answer:
+      'If the Instagram account is private or the post restricts embedding, the tool falls back to a rich preview card with the available metadata. You can customize the card before copying.'
+  },
+  {
+    question: 'Is the Instagram embed generator free?',
+    answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Cached responses don't count against your limit.`
+  }
+]
+
 const Hero = () => (
   <Flex
     as='section'
@@ -124,111 +143,6 @@ const Hero = () => (
       card for posts, reels, and stories.
     </Caption>
   </Flex>
-)
-
-const HowItWorks = () => (
-  <Container
-    as='section'
-    id='how-it-works'
-    css={theme({
-      alignItems: 'center',
-      width: '100%',
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      How to embed an Instagram post
-    </Subhead>
-    <Flex
-      css={theme({
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        gap: [2, 2, 3, 4],
-        pt: [2, 2, 3, 3]
-      })}
-    >
-      {HOW_IT_WORKS.map(({ icon: Icon, title, description }) => (
-        <StepCard key={title} css={theme({ px: 1, py: [3, 3, 4, 4] })}>
-          <SectionIcon icon={Icon} />
-          <Caps
-            as='h3'
-            css={theme({ fontWeight: 'regular', pb: 2, fontSize: 1 })}
-          >
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </StepCard>
-      ))}
-    </Flex>
-  </Container>
-)
-
-const ProductInformation = () => (
-  <Faq
-    title='FAQ'
-    css={theme({
-      fontSize: [1, 1, 1, 1],
-      py: SECTION_VERTICAL_SPACING
-    })}
-    questions={[
-      {
-        question: 'How do I embed an Instagram post on my website?',
-        answer: (
-          <>
-            <div>
-              Paste any Instagram post URL into the tool above and click
-              Generate. You'll get a ready-to-paste HTML snippet with the real
-              Instagram embed. Copy it and add it to your site.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Can I embed Instagram Reels?',
-        answer: (
-          <>
-            <div>
-              Yes. Paste any Instagram Reel URL and the tool generates the
-              correct embed code. The reel plays inline with full Instagram
-              controls.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Why does the embed show a preview card instead of the post?',
-        answer: (
-          <>
-            <div>
-              If the Instagram account is private or the post restricts
-              embedding, the tool falls back to a rich preview card with the
-              available metadata. You can customize the card before copying.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Is the Instagram embed generator free?',
-        answer: (
-          <>
-            <div>
-              Yes — {KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no
-              credit card. Cached responses don't count against your limit.
-            </div>
-          </>
-        )
-      }
-    ]}
-  />
 )
 
 export const Head = () => (
@@ -312,7 +226,11 @@ const InstagramEmbedPage = () => (
   <Layout>
     <Hero />
     <EmbedTool initialUrl={EXAMPLE_URL} provider='instagram' />
-    <HowItWorks />
+    <HowItWorks
+      title='How to embed an Instagram post'
+      steps={HOW_IT_WORKS}
+      variant='compact'
+    />
     <WhyChoose
       heading='Why use our Instagram embed code generator'
       reasons={REASON_TO_USE}
@@ -343,7 +261,7 @@ const InstagramEmbedPage = () => (
       }
       features={FEATURES_LIST}
     />
-    <ProductInformation />
+    <FaqSection questions={FAQ_QUESTIONS} />
   </Layout>
 )
 

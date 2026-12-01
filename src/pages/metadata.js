@@ -8,12 +8,12 @@ import Layout from 'components/patterns/Layout'
 import OpenSource, { getRepoStars } from 'components/patterns/OpenSource'
 import { Benchmark } from 'components/pages/metadata/benchmark'
 import { Capabilities } from 'components/pages/metadata/capabilities'
-import { Clients } from 'components/pages/metadata/clients'
+import { Clients } from 'components/patterns/Clients'
 import { CodeExample } from 'components/pages/metadata/code-example'
 import { CallToAction } from 'components/pages/metadata/cta'
 import { Hero } from 'components/pages/metadata/hero'
 import { Playground } from 'components/pages/metadata/playground'
-import { Pricing } from 'components/pages/metadata/pricing'
+import { ProductPricing } from 'components/patterns/ProductStory/pricing'
 import {
   ProductInformation,
   TOP_FAQ_ITEMS
@@ -239,7 +239,7 @@ const MetaPage = () => {
       <Capabilities currentUrl={currentUrl} currentData={currentData} />
       <CodeExample currentUrl={currentUrl} />
       <Clients />
-      <Pricing />
+      <ProductPricing />
       <OpenSource
         repos={REPOS}
         accent={ACCENT}

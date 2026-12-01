@@ -8,6 +8,7 @@ import {
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { missing } from 'components/patterns/ProductStory/price-comparison'
+import { openSourceFaqItem } from 'components/patterns/ProductStory/alternative-open-source'
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
@@ -235,31 +236,10 @@ export const FAQ_ITEMS = [
     question: 'When is Microlink the better value than Urlbox?',
     text: 'Urlbox is feature-rich and a strong fit when you need screenshot-first extras like SVG output, scrolling video, LLM analysis, or CaptureDeck. Microlink becomes the better value when you want lower cost per render plus screenshots, PDF generation, metadata/Open Graph extraction, link previews, remote JavaScript execution, and Lighthouse audits from one API key and one\u00a0integration.'
   },
-  {
-    question: 'Is Microlink open source?',
-    text: 'The core engine components are MIT-licensed on GitHub: Metascraper (metadata extraction), MQL (Microlink Query Language), and Browserless (headless browser). Read the code, fork it, or run it yourself. Urlbox is closed-source. There is no way to inspect or audit the engine processing your\u00a0requests.',
-    answer: (
-      <>
-        <div>
-          The core engine components are MIT-licensed on GitHub:{' '}
-          <Link href='https://github.com/microlinkhq/metascraper'>
-            Metascraper
-          </Link>{' '}
-          (metadata extraction),{' '}
-          <Link href='https://github.com/microlinkhq/mql'>MQL</Link> (Microlink
-          Query Language), and{' '}
-          <Link href='https://github.com/microlinkhq/browserless'>
-            Browserless
-          </Link>{' '}
-          (headless browser). Read the code, fork it, or run it&nbsp;yourself.
-        </div>
-        <div>
-          Urlbox is closed-source. There is no way to inspect or audit the
-          engine processing your&nbsp;requests.
-        </div>
-      </>
-    )
-  },
+  openSourceFaqItem({
+    closedSource:
+      'Urlbox is closed-source. There is no way to inspect or audit the engine processing your\u00a0requests.'
+  }),
   {
     question: 'How much does Urlbox cost compared to Microlink?',
     text: `Urlbox Hi-Fi is $${COMPETITOR_PRICE}/month for ${COMPETITOR_RENDERS} renders ($${COMPETITOR_PRICE_PER_1000} per 1,000). Urlbox Ultra is $${ULTRA_PRICE}/month for ${formatNumber(

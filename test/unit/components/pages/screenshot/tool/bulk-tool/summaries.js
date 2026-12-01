@@ -1,0 +1,67 @@
+import React from 'react'
+import { describe, expect, test } from 'vitest'
+
+import { PartialDownload } from '../../../../../../../src/components/pages/screenshot/tool/bulk-tool/FailureSummary'
+import { SuccessSummary } from '../../../../../../../src/components/pages/screenshot/tool/bulk-tool/SuccessSummary'
+import { renderMarkup } from '../../../../../../utils/render-markup'
+
+describe('SuccessSummary', () => {
+  const render = props =>
+    renderMarkup(<SuccessSummary title='Ready' totals={[]} {...props} />)
+
+  test('announces the ZIP while it builds, fails, and downloads', () => {
+    const building = render({ isZipping: true, zipError: '' })
+    expect(building).toContain('role="status"')
+    expect(building).toContain('Creating your ZIP file…')
+
+    const failed = render({ isZipping: false, zipError: 'ZIP failed' })
+    expect(failed).toContain('role="alert"')
+    expect(failed).toContain('ZIP failed')
+    expect(failed).not.toContain('downloading')
+
+    const ready = render({ isZipping: false, zipError: '' })
+    expect(ready).toContain('role="status"')
+    expect(ready).toContain('Your ZIP file is downloading.')
+  })
+
+  test('joins the totals it has', () => {
+    expect(render({ totals: ['Total time: 1s', null] })).toContain(
+      'Total time: 1s<'
+    )
+    expect(render({ totals: ['Total time: 1s', '2 MB'] })).toContain(
+      'Total time: 1s · 2 MB'
+    )
+  })
+})
+
+describe('PartialDownload', () => {
+  const render = props =>
+    renderMarkup(
+      <PartialDownload
+        successCount={2}
+        fileLabel='PDFs'
+        zipError=''
+        {...props}
+      />
+    )
+
+  test('offers the files that worked and locks while the ZIP builds', () => {
+    const ready = render({ isZipping: false })
+    expect(ready).toContain('Download ZIP (2 PDFs)')
+    expect(ready).not.toContain('disabled=""')
+
+    const building = render({ isZipping: true })
+    expect(building).toContain('Creating ZIP…')
+    expect(building).toContain('disabled=""')
+  })
+
+  test('hides the download when every file failed', () => {
+    expect(render({ successCount: 0 })).toBe('')
+  })
+
+  test('announces a failed ZIP', () => {
+    const markup = render({ zipError: 'ZIP failed' })
+    expect(markup).toContain('role="alert"')
+    expect(markup).toContain('ZIP failed')
+  })
+})

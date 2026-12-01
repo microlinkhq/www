@@ -8,12 +8,12 @@ import OpenSource, { getRepoStars } from 'components/patterns/OpenSource'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { Benchmark } from 'components/pages/pdf/benchmark'
 import { Capabilities } from 'components/pages/pdf/capabilities'
-import { Clients } from 'components/pages/pdf/clients'
+import { Clients } from 'components/patterns/Clients'
 import { CodeExample } from 'components/pages/pdf/code-example'
 import { CallToAction } from 'components/pages/pdf/cta'
 import { Hero } from 'components/pages/pdf/hero'
 import { Playground } from 'components/pages/pdf/playground'
-import { Pricing } from 'components/pages/pdf/pricing'
+import { ProductPricing } from 'components/patterns/ProductStory/pricing'
 import { ProductInformation } from 'components/pages/pdf/product-information'
 import { UseCases } from 'components/pages/pdf/use-cases'
 import { Timings } from 'components/pages/pdf/timings'
@@ -184,7 +184,7 @@ const PdfPage = () => {
       <Capabilities />
       <CodeExample />
       <Clients />
-      <Pricing />
+      <ProductPricing />
       <OpenSource
         repos={REPOS}
         accent={ACCENT}

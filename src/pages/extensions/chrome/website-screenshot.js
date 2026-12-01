@@ -31,8 +31,6 @@ import {
   DashedGridOverlay,
   EXTENSIONS,
   Eyebrow,
-  FeatureCard,
-  FeatureGrid,
   ScreenshotExtensionMockup,
   ScreenshotStepConfigMini,
   ScreenshotStepResultMini,
@@ -41,6 +39,7 @@ import {
   SectionInner,
   StepCard
 } from 'components/patterns/ExtensionStory'
+import { ExtensionFeatures } from 'components/patterns/ExtensionStory/ExtensionFeatures'
 import Layout from 'components/patterns/Layout'
 
 import { trackEvent } from 'helpers/gtag'
@@ -218,21 +217,11 @@ const FEATURES = [
 ]
 
 const Features = () => (
-  <Section css={theme({ pt: 0 })}>
-    <SectionInner>
-      <Eyebrow accent={ACCENT} css={theme({ pb: 2, display: 'block' })}>
-        Features
-      </Eyebrow>
-      <Subhead css={theme({ pb: [3, 3, 4, 4], textAlign: 'left' })}>
-        A full screenshot workflow in the side panel
-      </Subhead>
-      <FeatureGrid>
-        {FEATURES.map(feature => (
-          <FeatureCard key={feature.title} accent={ACCENT} {...feature} />
-        ))}
-      </FeatureGrid>
-    </SectionInner>
-  </Section>
+  <ExtensionFeatures
+    accent={ACCENT}
+    title='A full screenshot workflow in the side panel'
+    features={FEATURES}
+  />
 )
 
 /* ─── How it works ───────────────────────────────────────────────────────── */

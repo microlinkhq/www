@@ -20,6 +20,7 @@ import {
   formatPerThousand,
   missing
 } from 'components/patterns/ProductStory/price-comparison'
+import { openSourceFaqItem } from 'components/patterns/ProductStory/alternative-open-source'
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
 import { colors } from 'theme'
 
@@ -285,31 +286,12 @@ export const FAQ_ITEMS = [
     question: 'Can I use the screenshot API without a server?',
     text: 'Yes. Microlink’s embed mode returns a direct image URL you can put in an img tag, CSS background-image, or Markdown with no backend or storage layer\u00a0needed.'
   },
-  {
-    question: 'Is Microlink open source?',
-    text: 'The core engine components are MIT-licensed on GitHub: Metascraper (metadata extraction), MQL (query language), and Browserless (headless browser). Read the code, fork it, or run it yourself. ScreenshotAPI is closed-source. There is no way to inspect the code that handles your\u00a0URLs.',
-    answer: (
-      <>
-        <div>
-          The core engine components are MIT&#8209;licensed on GitHub:{' '}
-          <Link href='https://github.com/microlinkhq/metascraper'>
-            Metascraper
-          </Link>{' '}
-          (metadata extraction),{' '}
-          <Link href='https://github.com/microlinkhq/mql'>MQL</Link> (query
-          language), and{' '}
-          <Link href='https://github.com/microlinkhq/browserless'>
-            Browserless
-          </Link>{' '}
-          (headless browser). Read the code, fork it, or run it&nbsp;yourself.
-        </div>
-        <div>
-          ScreenshotAPI is closed-source. There is no way to inspect the code
-          that handles your&nbsp;URLs.
-        </div>
-      </>
-    )
-  },
+  openSourceFaqItem({
+    license: 'MIT\u2011licensed on GitHub',
+    mqlDescription: 'query language',
+    closedSource:
+      'ScreenshotAPI is closed-source. There is no way to inspect the code that handles your\u00a0URLs.'
+  }),
   {
     question: 'How does ScreenshotAPI pricing compare to Microlink?',
     text: `ScreenshotAPI sells credits: Essential is $${ESSENTIAL_PRICE}/month for ${formatNumber(

@@ -9,7 +9,7 @@ import {
   Section,
   SectionHeader
 } from 'components/patterns/ProductStory/section'
-import { FeatureTable, TableScroll } from 'components/elements/Table/Table'
+import { AlternativeNeedsTable } from 'components/patterns/ProductStory/alternative-needs-table'
 
 import { MIGRATION } from './shared'
 
@@ -37,38 +37,15 @@ const SnippetStack = () => (
   </Box>
 )
 
-const MigrationTable = () => (
-  <TableScroll>
-    <FeatureTable>
-      <thead>
-        <tr>
-          {MIGRATION.columns.map(column => (
-            <Text key={column} as='th' scope='col'>
-              {column}
-            </Text>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {MIGRATION.rows.map(({ id, need, clearbit, microlink }) => (
-          <tr key={id}>
-            <Text as='th' scope='row'>
-              {need}
-            </Text>
-            <td>{clearbit}</td>
-            <td>{microlink}</td>
-          </tr>
-        ))}
-      </tbody>
-    </FeatureTable>
-  </TableScroll>
-)
-
 export const Migration = () => (
   <Section id='migration' bg='pinky'>
     <SectionHeader title={MIGRATION.title} caption={MIGRATION.caption} />
     <SnippetStack />
-    <MigrationTable />
+    <AlternativeNeedsTable
+      columns={MIGRATION.columns}
+      rows={MIGRATION.rows}
+      competitorKey='clearbit'
+    />
     <Box css={theme({ pt: [3, 3, 4, 4], mx: 'auto', maxWidth: layout.normal })}>
       <Text css={theme({ fontSize: 0, color: 'black60', lineHeight: 2 })}>
         {MIGRATION.footnote}

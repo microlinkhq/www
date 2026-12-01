@@ -7,6 +7,7 @@ export const ProductFaq = ({
   title = 'Product Information',
   caption,
   questions,
+  bg = 'pinky',
   pt = SECTION_VERTICAL_SPACING
 }) => (
   <Faq
@@ -16,7 +17,7 @@ export const ProductFaq = ({
     css={theme({
       pt,
       pb: SECTION_VERTICAL_SPACING,
-      bg: 'pinky',
+      bg,
       borderTop: `${borders[1]} ${colors.pinkest}`,
       borderBottom: `${borders[1]} ${colors.pinkest}`
     })}

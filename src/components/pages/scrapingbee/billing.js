@@ -1,63 +1,9 @@
-import { layout, theme } from 'theme'
 import React from 'react'
 
-import Box from 'components/elements/Box'
-import Text from 'components/elements/Text'
+import { AlternativeCreditCosts } from 'components/patterns/ProductStory/alternative-credit-costs'
 
-import {
-  FeatureTable,
-  Section,
-  SectionHeader,
-  TableScroll
-} from 'components/patterns/ProductStory'
 import { BILLING } from './shared'
 
 export const Billing = () => (
-  <Section id='billing' bg='pinky'>
-    <SectionHeader title={BILLING.title} caption={BILLING.caption} />
-
-    <TableScroll>
-      <FeatureTable>
-        <thead>
-          <tr>
-            {BILLING.columns.map((column, index) => (
-              <Text
-                key={column}
-                as='th'
-                scope='col'
-                css={index === 0 ? null : theme({ textAlign: 'right' })}
-              >
-                {column}
-              </Text>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {BILLING.rows.map(({ config, credits, pages }) => (
-            <tr key={config}>
-              <th scope='row'>{config}</th>
-              <Text
-                as='td'
-                css={[theme({ textAlign: 'right' }), { whiteSpace: 'nowrap' }]}
-              >
-                {credits}
-              </Text>
-              <Text
-                as='td'
-                css={[theme({ textAlign: 'right' }), { whiteSpace: 'nowrap' }]}
-              >
-                {pages}
-              </Text>
-            </tr>
-          ))}
-        </tbody>
-      </FeatureTable>
-    </TableScroll>
-
-    <Box css={theme({ pt: [3, 3, 4, 4], mx: 'auto', maxWidth: layout.normal })}>
-      <Text css={theme({ fontSize: 0, color: 'black60', lineHeight: 2 })}>
-        {BILLING.footnote}
-      </Text>
-    </Box>
-  </Section>
+  <AlternativeCreditCosts id='billing' {...BILLING} />
 )

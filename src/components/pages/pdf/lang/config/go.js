@@ -1,6 +1,7 @@
 import React from 'react'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { Link } from 'components/elements/Link'
+import { authenticationAnswer } from 'components/pages/pdf/lang/authentication-answer'
 import { ACCENT } from 'components/pages/pdf/shared'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
@@ -624,26 +625,11 @@ func main() {
       },
       {
         question: 'How do I authenticate from Go?',
-        answer: (
-          <>
-            <div>
-              Two things change together: send your key as the{' '}
-              <code>x-api-key</code> header, and point the request at{' '}
-              <code>pro.microlink.io</code> instead of{' '}
-              <code>api.microlink.io</code>. Sending the header to the free
-              endpoint returns an <code>EPRO</code> error.
-            </div>
-            <div>
-              The helper already builds a request, so add one line before{' '}
-              <code>client.Do(req)</code>:{' '}
-              <code>req.Header.Set(&quot;x-api-key&quot;, key)</code>. See the{' '}
-              <Link href='/docs/api/basics/authentication'>
-                authentication docs
-              </Link>{' '}
-              and <Link href='/pricing'>pricing</Link>.
-            </div>
-          </>
-        )
+        answer: authenticationAnswer({
+          wrapper: 'helper',
+          sendCall: 'client.Do(req)',
+          headerLine: 'req.Header.Set("x-api-key", key)'
+        })
       },
       {
         question: 'How do I set a timeout?',

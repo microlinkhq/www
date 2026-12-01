@@ -34,8 +34,7 @@ const COMPARISON_ROWS = [
 const PROSE_ROWS = [
   {
     job: 'The browser binary',
-    self:
-      'Chrome downloads on install: about 170 MB on macOS, 282 MB on Linux.',
+    self: 'Chrome downloads on install: about 170 MB on macOS, 282 MB on Linux.',
     microlink: 'Nothing to download. Your code makes an HTTP call.'
   },
   {
@@ -68,6 +67,18 @@ const DATA_ROWS = [
   }
 ]
 
+const PROSE_COLUMNS = [
+  { key: 'job', label: 'The job' },
+  { key: 'self', label: 'Running it yourself' },
+  { key: 'microlink', label: 'Microlink' }
+]
+
+const DATA_COLUMNS = [
+  { key: 'request', label: 'Request' },
+  { key: 'credits', label: 'Credits' },
+  { key: 'pages', label: 'Pages for $49' }
+]
+
 const VALUES = [
   ['true', true],
   ['false', false],
@@ -86,6 +97,36 @@ const Label = ({ children }) => (
 const Frame = ({ children }) => (
   <Box css={theme({ width: '100%', maxWidth: '960px' })}>{children}</Box>
 )
+
+const StoryTable = ({ columns, rows, interactive }) => {
+  const [rowHeader, ...valueColumns] = columns
+
+  return (
+    <TableScroll>
+      <FeatureTable interactive={interactive}>
+        <thead>
+          <tr>
+            {columns.map(({ key, label }) => (
+              <th key={key} scope='col'>
+                {label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(row => (
+            <tr key={row[rowHeader.key]}>
+              <th scope='row'>{row[rowHeader.key]}</th>
+              {valueColumns.map(({ key }) => (
+                <td key={key}>{row[key]}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </FeatureTable>
+    </TableScroll>
+  )
+}
 
 const comparisonCode = `
 import { ComparisonTable } from 'components/patterns/ProductStory'
@@ -170,26 +211,7 @@ export const Comparison = () => (
 export const Prose = () => (
   <Story name='Prose' code={proseCode}>
     <Frame>
-      <TableScroll>
-        <FeatureTable>
-          <thead>
-            <tr>
-              <th scope='col'>The job</th>
-              <th scope='col'>Running it yourself</th>
-              <th scope='col'>Microlink</th>
-            </tr>
-          </thead>
-          <tbody>
-            {PROSE_ROWS.map(({ job, self, microlink }) => (
-              <tr key={job}>
-                <th scope='row'>{job}</th>
-                <td>{self}</td>
-                <td>{microlink}</td>
-              </tr>
-            ))}
-          </tbody>
-        </FeatureTable>
-      </TableScroll>
+      <StoryTable columns={PROSE_COLUMNS} rows={PROSE_ROWS} />
     </Frame>
   </Story>
 )
@@ -197,26 +219,7 @@ export const Prose = () => (
 export const Data = () => (
   <Story name='Data' code={dataCode}>
     <Frame>
-      <TableScroll>
-        <FeatureTable>
-          <thead>
-            <tr>
-              <th scope='col'>Request</th>
-              <th scope='col'>Credits</th>
-              <th scope='col'>Pages for $49</th>
-            </tr>
-          </thead>
-          <tbody>
-            {DATA_ROWS.map(({ request, credits, pages }) => (
-              <tr key={request}>
-                <th scope='row'>{request}</th>
-                <td>{credits}</td>
-                <td>{pages}</td>
-              </tr>
-            ))}
-          </tbody>
-        </FeatureTable>
-      </TableScroll>
+      <StoryTable columns={DATA_COLUMNS} rows={DATA_ROWS} />
     </Frame>
   </Story>
 )
@@ -247,26 +250,7 @@ export default () => (
 export const Interactive = () => (
   <Story name='Interactive' code={interactiveCode}>
     <Frame>
-      <TableScroll>
-        <FeatureTable interactive>
-          <thead>
-            <tr>
-              <th scope='col'>Request</th>
-              <th scope='col'>Credits</th>
-              <th scope='col'>Pages for $49</th>
-            </tr>
-          </thead>
-          <tbody>
-            {DATA_ROWS.map(({ request, credits, pages }) => (
-              <tr key={request}>
-                <th scope='row'>{request}</th>
-                <td>{credits}</td>
-                <td>{pages}</td>
-              </tr>
-            ))}
-          </tbody>
-        </FeatureTable>
-      </TableScroll>
+      <StoryTable interactive columns={DATA_COLUMNS} rows={DATA_ROWS} />
     </Frame>
   </Story>
 )

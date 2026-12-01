@@ -1138,131 +1138,127 @@ const Empty = ({ children }) => (
   </PanelContent>
 )
 
+const OUTPUT_RENDERERS = {
+  screenshot: data =>
+    data.screenshot?.url
+      ? (
+        <ImageOutput
+          url={data.screenshot.url}
+          alt='screenshot'
+          width={data.screenshot.width}
+          height={data.screenshot.height}
+        />
+        )
+      : (
+        <Empty>No screenshot in this response.</Empty>
+        ),
+
+  animated: data =>
+    data.screenshot?.animated?.url
+      ? (
+        <AnimatedOutput
+          url={data.screenshot.animated.url}
+          width={data.screenshot.animated.width}
+          height={data.screenshot.animated.height}
+        />
+        )
+      : (
+        <Empty>No animated screenshot in this response.</Empty>
+        ),
+
+  pdf: data =>
+    data.pdf?.url
+      ? (
+        <PdfOutput url={data.pdf.url} />
+        )
+      : (
+        <Empty>No PDF in this response.</Empty>
+        ),
+
+  logo: data =>
+    data.logo?.url
+      ? (
+        <LogoOutput
+          logo={data.logo.url}
+          palette={data.logo.palette || data.palette || data.image?.palette}
+        />
+        )
+      : (
+        <Empty>No logo in this response.</Empty>
+        ),
+
+  markdown: data =>
+    data.markdown
+      ? (
+        <MonoTextOutput text={data.markdown} />
+        )
+      : (
+        <Empty>No markdown in this response.</Empty>
+        ),
+
+  html: data =>
+    data.html
+      ? (
+        <MonoTextOutput text={data.html} />
+        )
+      : (
+        <Empty>No HTML in this response.</Empty>
+        ),
+
+  text: data =>
+    data.text
+      ? (
+        <TextOutput text={data.text} />
+        )
+      : (
+        <Empty>No text in this response.</Empty>
+        ),
+
+  lighthouse: (data, fullUrl) => <LighthouseOutput url={fullUrl} />,
+
+  technologies: data => (
+    <TechnologiesOutput technologies={data.insights?.technologies} />
+  ),
+
+  function: data =>
+    data.function
+      ? (
+        <FunctionOutput result={data.function} />
+        )
+      : (
+        <Empty>The function returned no value.</Empty>
+        ),
+
+  video: data =>
+    mediaUrl(data.video)
+      ? (
+        <VideoOutput data={data} />
+        )
+      : (
+        <Empty>No video found on this page.</Empty>
+        ),
+
+  audio: data =>
+    mediaUrl(data.audio)
+      ? (
+        <AudioOutput data={data} />
+        )
+      : (
+        <Empty>No audio found on this page.</Empty>
+        ),
+
+  embed: (data, fullUrl) => <EmbedOutput url={fullUrl} data={data} />,
+
+  metadata: data => <MetadataOutput data={data} />,
+
+  search: data => <SearchOutput data={data} />
+}
+
+const renderCard = (data, fullUrl) => <Card data={data} fallbackUrl={fullUrl} />
+
 const Output = ({ req }) => {
-  const data = req.body?.data || {}
-  const vertical = req.D.vertical
-
-  switch (vertical) {
-    case 'screenshot':
-      return data.screenshot?.url
-        ? (
-          <ImageOutput
-            url={data.screenshot.url}
-            alt='screenshot'
-            width={data.screenshot.width}
-            height={data.screenshot.height}
-          />
-          )
-        : (
-          <Empty>No screenshot in this response.</Empty>
-          )
-
-    case 'animated':
-      return data.screenshot?.animated?.url
-        ? (
-          <AnimatedOutput
-            url={data.screenshot.animated.url}
-            width={data.screenshot.animated.width}
-            height={data.screenshot.animated.height}
-          />
-          )
-        : (
-          <Empty>No animated screenshot in this response.</Empty>
-          )
-
-    case 'pdf':
-      return data.pdf?.url
-        ? (
-          <PdfOutput url={data.pdf.url} />
-          )
-        : (
-          <Empty>No PDF in this response.</Empty>
-          )
-
-    case 'logo':
-      return data.logo?.url
-        ? (
-          <LogoOutput
-            logo={data.logo.url}
-            palette={data.logo.palette || data.palette || data.image?.palette}
-          />
-          )
-        : (
-          <Empty>No logo in this response.</Empty>
-          )
-
-    case 'markdown':
-      return data.markdown
-        ? (
-          <MonoTextOutput text={data.markdown} />
-          )
-        : (
-          <Empty>No markdown in this response.</Empty>
-          )
-
-    case 'html':
-      return data.html
-        ? (
-          <MonoTextOutput text={data.html} />
-          )
-        : (
-          <Empty>No HTML in this response.</Empty>
-          )
-
-    case 'text':
-      return data.text
-        ? (
-          <TextOutput text={data.text} />
-          )
-        : (
-          <Empty>No text in this response.</Empty>
-          )
-
-    case 'lighthouse':
-      return <LighthouseOutput url={req.D.fullUrl} />
-
-    case 'technologies':
-      return <TechnologiesOutput technologies={data.insights?.technologies} />
-
-    case 'function':
-      return data.function
-        ? (
-          <FunctionOutput result={data.function} />
-          )
-        : (
-          <Empty>The function returned no value.</Empty>
-          )
-
-    case 'video':
-      return mediaUrl(data.video)
-        ? (
-          <VideoOutput data={data} />
-          )
-        : (
-          <Empty>No video found on this page.</Empty>
-          )
-
-    case 'audio':
-      return mediaUrl(data.audio)
-        ? (
-          <AudioOutput data={data} />
-          )
-        : (
-          <Empty>No audio found on this page.</Empty>
-          )
-
-    case 'embed':
-      return <EmbedOutput url={req.D.fullUrl} data={data} />
-
-    case 'metadata':
-      return <MetadataOutput data={data} />
-
-    case 'search':
-      return <SearchOutput data={data} />
-
-    default:
-      return <Card data={data} fallbackUrl={req.D.fullUrl} />
-  }
+  const renderOutput = OUTPUT_RENDERERS[req.D.vertical] ?? renderCard
+  return renderOutput(req.body?.data || {}, req.D.fullUrl)
 }
 
 export default Output

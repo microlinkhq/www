@@ -31,8 +31,6 @@ import {
   CtaSection,
   DashedGridOverlay,
   Eyebrow,
-  FeatureCard,
-  FeatureGrid,
   PdfExtensionMockup,
   PdfStepDownloadMini,
   PdfStepOptionsMini,
@@ -41,6 +39,7 @@ import {
   SectionInner,
   StepCard
 } from 'components/patterns/ExtensionStory'
+import { ExtensionFeatures } from 'components/patterns/ExtensionStory/ExtensionFeatures'
 import Layout from 'components/patterns/Layout'
 
 import { trackEvent } from 'helpers/gtag'
@@ -209,21 +208,11 @@ const FEATURES = [
 ]
 
 const Features = () => (
-  <Section css={theme({ pt: 0 })}>
-    <SectionInner>
-      <Eyebrow accent={ACCENT} css={theme({ pb: 2, display: 'block' })}>
-        Features
-      </Eyebrow>
-      <Subhead css={theme({ pb: [3, 3, 4, 4], textAlign: 'left' })}>
-        Everything the online tool does, without the tab
-      </Subhead>
-      <FeatureGrid>
-        {FEATURES.map(feature => (
-          <FeatureCard key={feature.title} accent={ACCENT} {...feature} />
-        ))}
-      </FeatureGrid>
-    </SectionInner>
-  </Section>
+  <ExtensionFeatures
+    accent={ACCENT}
+    title='Everything the online tool does, without the tab'
+    features={FEATURES}
+  />
 )
 
 /* ─── How it works ───────────────────────────────────────────────────────── */

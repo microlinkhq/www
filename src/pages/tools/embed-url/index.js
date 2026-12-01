@@ -1,13 +1,6 @@
-import {
-  borders,
-  colors,
-  layout,
-  theme,
-  space,
-  SECTION_VERTICAL_SPACING
-} from 'theme'
+import { borders, colors, layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
 import React from 'react'
-import { Globe, ArrowRight, Code, Clipboard } from 'lucide-react'
+import { Globe, Code, Clipboard } from 'lucide-react'
 
 import { CDN_EDGES } from 'helpers/cdn-edges'
 
@@ -28,7 +21,9 @@ import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 
-import { StepCard, SectionIcon, UseCaseCard } from 'components/pages/screenshot'
+import { SectionIcon, UseCaseCard } from 'components/pages/screenshot'
+import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
+import { UseCases } from 'components/pages/screenshot/tool/use-cases'
 
 import { EmbedTool } from 'components/pages/embed-url'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
@@ -203,54 +198,6 @@ const Hero = () => (
   </Flex>
 )
 
-/* ─── How It Works ─────────────────────────────────────── */
-
-const HowItWorks = () => (
-  <Container
-    as='section'
-    id='how-it-works'
-    css={theme({
-      alignItems: 'center',
-      width: '100%',
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      How to generate embed code for any URL
-    </Subhead>
-    <Flex
-      css={theme({
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        gap: [2, 2, 3, 4],
-        pt: [2, 2, 3, 3]
-      })}
-    >
-      {HOW_IT_WORKS.map(({ icon: Icon, title, description }) => (
-        <StepCard key={title} css={theme({ px: 1, py: [3, 3, 4, 4] })}>
-          <SectionIcon icon={Icon} />
-          <Caps
-            as='h3'
-            css={theme({ fontWeight: 'regular', pb: 2, fontSize: 1 })}
-          >
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </StepCard>
-      ))}
-    </Flex>
-  </Container>
-)
-
 /* ─── Explanation ────────────────────────────────────── */
 
 const Explanation = () => (
@@ -302,99 +249,6 @@ const Explanation = () => (
         scale. Free for everyday use, no credit card.
       </Text>
     </Caption>
-  </Container>
-)
-
-/* ─── Use Cases ───────────────────────────────────────── */
-
-const UseCasesSection = () => (
-  <Container
-    as='section'
-    id='use-cases'
-    css={theme({
-      alignItems: 'center',
-      maxWidth: [layout.normal, layout.normal, layout.large, layout.large],
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead variant='gradient'>
-      What you can do with the embed link generator
-    </Subhead>
-    <Caption css={theme({ pt: [3, 3, 4, 4], maxWidth: layout.small })}>
-      From documentation sites to newsletters to product dashboards — embedding
-      URLs powers content workflows across every team.
-    </Caption>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [4, 4, 5, 5],
-        width: '100%'
-      })}
-    >
-      {USE_CASES.map(({ title, items, link }) => (
-        <Box
-          key={title}
-          css={theme({
-            p: 4,
-            border: 1,
-            borderColor: 'black10',
-            borderRadius: 3,
-            bg: 'white'
-          })}
-        >
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 3, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Box
-            as='ul'
-            css={{
-              padding: 0,
-              margin: 0,
-              listStyle: 'none',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: space[2]
-            }}
-          >
-            {items.map(item => (
-              <Flex
-                key={item}
-                as='li'
-                css={{
-                  alignItems: 'baseline',
-                  gap: space[2]
-                }}
-              >
-                <ArrowRight
-                  size={12}
-                  css={{ flexShrink: 0, position: 'relative', top: 1 }}
-                />
-                <Text
-                  css={theme({
-                    fontSize: 1,
-                    color: 'black60',
-                    lineHeight: 2
-                  })}
-                >
-                  {item}
-                </Text>
-              </Flex>
-            ))}
-          </Box>
-          {link
-            ? (
-              <Box css={theme({ pt: 3 })}>
-                <Link href={link.href} aria-label={link.alt}>
-                  {link.text}
-                </Link>
-              </Box>
-              )
-            : null}
-        </Box>
-      ))}
-    </Box>
   </Container>
 )
 
@@ -882,9 +736,17 @@ const EmbedUrlPage = () => (
   <Layout>
     <Hero />
     <EmbedTool />
-    <HowItWorks />
+    <HowItWorks
+      title='How to generate embed code for any URL'
+      steps={HOW_IT_WORKS}
+      variant='compact'
+    />
     <Explanation />
-    <UseCasesSection />
+    <UseCases
+      title='What you can do with the embed link generator'
+      caption='From documentation sites to newsletters to product dashboards — embedding URLs powers content workflows across every team.'
+      useCases={USE_CASES}
+    />
     <Banner />
     <Features
       css={theme({ px: 4, py: SECTION_VERTICAL_SPACING })}

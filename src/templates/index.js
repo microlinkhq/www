@@ -1,6 +1,7 @@
 import { getActiveRouteName } from 'components/patterns/Aside/constants'
 import { useSiteMetadata } from 'components/hook/use-site-meta'
 import Meta from 'components/elements/Meta/Meta'
+import { getArticleMeta } from 'helpers/article-meta'
 import { metaTitleProps } from 'helpers/meta-title'
 import { graphql, useStaticQuery } from 'gatsby'
 import React from 'react'
@@ -32,48 +33,16 @@ export const Head = ({ pageContext, location }) => {
   const titleOverride = metaTitleProps(metaTitle)
 
   if (isDocPage || isBlogPage) {
-    const activeRouteName = getActiveRouteName(location)
-    const validPublishedDate =
-      frontmatter.date && !isNaN(new Date(frontmatter.date).getTime())
-        ? frontmatter.date
-        : undefined
-    const validModifiedDate =
-      lastEdited && !isNaN(new Date(lastEdited).getTime())
-        ? lastEdited
-        : validPublishedDate
-
-    const metaProps = {
-      ...pageFrontmatter,
+    const metaProps = getArticleMeta({
+      pageFrontmatter,
       description,
-      name: isDocPage
-        ? activeRouteName === 'Guides'
-          ? 'Microlink Guides'
-          : 'Microlink Docs'
-        : 'Microlink Blog',
-      title: isDocPage
-        ? activeRouteName === 'Guides'
-          ? frontmatter.title || ''
-          : `${siteName} ${activeRouteName}: ${frontmatter.title || ''}`
-        : frontmatter.title,
-      publishedDate: validPublishedDate,
-      modifiedDate: validModifiedDate,
-      schemaType: isBlogPage ? 'Article' : 'TechArticle',
-      authors: isBlogPage
-        ? (() => {
-            const authorsByKey = new Map(
-              (authorsData?.allAuthorsYaml?.nodes || []).map(author => [
-                author.key,
-                author.name
-              ])
-            )
-            const authorKeys = frontmatter.authors || []
-            return authorKeys.flatMap(key => {
-              const name = authorsByKey.get(key)
-              return name ? [name] : []
-            })
-          })()
-        : undefined
-    }
+      isDocPage,
+      isBlogPage,
+      lastEdited,
+      siteName,
+      activeRouteName: getActiveRouteName(location),
+      authorNodes: authorsData?.allAuthorsYaml?.nodes
+    })
 
     return <Meta {...metaProps} {...titleOverride} />
   }

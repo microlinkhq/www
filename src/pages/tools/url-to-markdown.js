@@ -12,16 +12,11 @@ import {
 import React, { useState, useCallback, useEffect, useRef } from 'react'
 import {
   Globe,
-  ArrowRight,
-  CircleQuestionMark,
   FileText,
   Settings,
   Download,
   Clipboard,
   Check,
-  Loader,
-  Pen,
-  Save,
   Code,
   ChevronDown,
   X
@@ -52,9 +47,7 @@ import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 import Tooltip from 'components/patterns/Tooltip/Tooltip'
-import { Pencil } from 'components/icons/PencilLine'
-import NerdStatsOverlay, {
-  NerdStatsToggle,
+import {
   extractNerdStats,
   buildSdkQuery
 } from 'components/patterns/NerdStats/NerdStats'
@@ -64,15 +57,30 @@ import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { normalizeApiError } from 'helpers/api-error'
 
 import {
-  CheckboxLabel,
-  StepCard,
   SectionIcon,
   UseCaseCard,
   FadeIn,
-  ActionButton,
   HistoryScrollContainer,
   MOBILE_BP
 } from 'components/pages/screenshot'
+import { SettingCheckbox } from 'components/pages/screenshot/tool/settings'
+import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
+import { UseCases } from 'components/pages/screenshot/tool/use-cases'
+import {
+  editHistoryEntry,
+  getConversionRequest,
+  getHistoryFilename,
+  getHistoryOptions,
+  prependHistoryEntry,
+  removeHistoryEntry,
+  stringifyTruncatedResponse,
+  stripNoisyMeta
+} from 'components/pages/markdown/tool/conversion'
+import { ConversionLoading } from 'components/pages/markdown/tool/preview/conversion-loading'
+import { MarkdownActions } from 'components/pages/markdown/tool/preview/markdown-actions'
+import { MarkdownContent } from 'components/pages/markdown/tool/preview/markdown-content'
+import { SpinningLoader } from 'components/pages/markdown/tool/spinning-loader'
+import { useMarkdownEditor } from 'components/pages/markdown/tool/use-markdown-editor'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { useForcedError } from 'components/hook/use-forced-error'
 import { ToolSheet } from 'components/patterns/Tools/ToolSurface'
@@ -85,40 +93,8 @@ const normalizeUrl = rawUrl => {
   return prependHttp(trimmed)
 }
 
-const MAX_MARKDOWN_HISTORY = 20
 const PREVIEW_HEIGHT = '450px'
 const PREVIEW_HEIGHT_MOBILE = '400px'
-
-const RE_WWW_PREFIX = /^www\./
-
-const META_NOISE_KEYS = new Set([
-  'image_url',
-  'image_type',
-  'image_size',
-  'image_height',
-  'image_width',
-  'image_size_pretty',
-  'logo_url',
-  'logo_type',
-  'logo_size',
-  'logo_height',
-  'logo_width',
-  'logo_size_pretty'
-])
-
-const stripNoisyMeta = md => {
-  if (!md || typeof md !== 'string') return md
-  const match = md.match(/^---\n([\s\S]*?)\n---\n/)
-  if (!match) return md
-  const filtered = match[1]
-    .split('\n')
-    .filter(line => {
-      const key = line.split(':')[0]?.trim()
-      return !META_NOISE_KEYS.has(key)
-    })
-    .join('\n')
-  return `---\n${filtered}\n---\n${md.slice(match[0].length)}`
-}
 
 const FEATURES_LIST = [
   {
@@ -265,101 +241,6 @@ const USE_CASES = [
 
 /* ─── Page-specific Styled Components ──────────────────── */
 
-const markdownTextStyles = `
-  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-  font-size: 14px;
-  line-height: 1.6;
-  color: rgba(0, 0, 0, 0.8);
-  white-space: pre-wrap;
-  word-break: break-word;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: ${colors.black10} transparent;
-
-  &::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: ${colors.black10};
-    border-radius: 3px;
-  }
-`
-
-const MarkdownPre = styled.pre`
-  ${theme({ m: 0, p: 4 })}
-  ${markdownTextStyles}
-  overflow-y: auto;
-  flex: 1;
-  min-height: 0;
-`
-
-const MarkdownTextarea = styled.textarea`
-  ${theme({ m: 0, p: 4 })}
-  ${markdownTextStyles}
-  overflow-y: auto;
-  flex: 1;
-  min-height: 0;
-  background: #fffff8;
-  border: none;
-  outline: none;
-  resize: none;
-  width: 100%;
-  box-sizing: border-box;
-
-  &:focus {
-    outline: none;
-    box-shadow: none;
-  }
-
-  &:focus-visible {
-    outline: none;
-  }
-`
-
-const SaveBadge = styled(Box).attrs({ as: 'button', type: 'button' })`
-  ${theme({
-    fontFamily: 'sans',
-    fontSize: 0,
-    fontWeight: 'bold'
-  })}
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 6px;
-  border: 1px solid ${colors.black10};
-  background: white;
-  color: ${colors.black60};
-  cursor: pointer;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  transition: background ${transition.short}, color ${transition.short};
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-
-  &:hover {
-    background: ${colors.black};
-    color: white;
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${colors.link};
-    outline-offset: 2px;
-  }
-`
-
 const ModalBackdrop = styled.div`
   position: fixed;
   inset: 0;
@@ -477,57 +358,6 @@ const UnsavedChangesModal = ({ onSave, onDiscard, onClose }) => (
     </ModalBox>
   </ModalBackdrop>
 )
-
-const spinAnimation = keyframes`
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-`
-
-const SpinningLoader = styled(Loader)`
-  animation: ${spinAnimation} 1s linear infinite;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-`
-
-const pencilSpin = keyframes`
-  0% { transform: rotate(0deg); }
-  75% { transform: rotate(360deg); }
-  100% { transform: rotate(360deg); }
-`
-
-const PencilAnimated = styled.div`
-  animation: ${pencilSpin} 1.2s ease-in-out infinite;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-`
-
-const LoadingDot = styled.span`
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: ${colors.black30};
-  animation: ${keyframes`
-    0%, 80%, 100% { opacity: 0.2; }
-    40% { opacity: 1; }
-  `} 1.4s ease-in-out infinite;
-
-  &:nth-child(2) {
-    animation-delay: 0.2s;
-  }
-  &:nth-child(3) {
-    animation-delay: 0.4s;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-    opacity: 0.5;
-  }
-`
 
 const AdvancedToggle = styled(Flex).attrs({ as: 'button', type: 'button' })`
   ${theme({
@@ -665,6 +495,24 @@ const ActiveDot = styled.span`
   pointer-events: none;
 `
 
+const MARKDOWN_SETTINGS = [
+  {
+    name: 'meta',
+    label: 'Include metadata',
+    hint: 'Returns page metadata (URL, title, description, logo, etc.) alongside the markdown — useful for giving extra context to an LLM'
+  },
+  {
+    name: 'adblock',
+    label: 'Block ads and banners',
+    hint: 'Removes ads and cookie banners before extraction'
+  },
+  {
+    name: 'cache',
+    label: 'Use cache',
+    hint: 'Uses cached markdown if available, otherwise generates fresh'
+  }
+]
+
 const SettingsPopover = ({
   options,
   setOptions,
@@ -672,90 +520,14 @@ const SettingsPopover = ({
   setShowAdvanced
 }) => (
   <PopoverPanel onClick={e => e.stopPropagation()}>
-    <CheckboxLabel>
-      <input
-        type='checkbox'
-        checked={options.meta}
-        onChange={e =>
-          setOptions(prev => ({
-            ...prev,
-            meta: e.target.checked
-          }))}
+    {MARKDOWN_SETTINGS.map(setting => (
+      <SettingCheckbox
+        key={setting.name}
+        {...setting}
+        options={options}
+        setOptions={setOptions}
       />
-      <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-        Include metadata
-      </Text>
-      <Tooltip
-        content={
-          <Tooltip.Content>
-            Returns page metadata (URL, title, description, logo, etc.)
-            alongside the markdown — useful for giving extra context to an LLM
-          </Tooltip.Content>
-        }
-      >
-        <CircleQuestionMark
-          size={16}
-          color={colors.black60}
-          style={{ marginLeft: '6px', marginTop: '5px' }}
-        />
-      </Tooltip>
-    </CheckboxLabel>
-
-    <CheckboxLabel>
-      <input
-        type='checkbox'
-        checked={options.adblock}
-        onChange={e =>
-          setOptions(prev => ({
-            ...prev,
-            adblock: e.target.checked
-          }))}
-      />
-      <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-        Block ads and banners
-      </Text>
-      <Tooltip
-        content={
-          <Tooltip.Content>
-            Removes ads and cookie banners before extraction
-          </Tooltip.Content>
-        }
-      >
-        <CircleQuestionMark
-          size={16}
-          color={colors.black60}
-          style={{ marginLeft: '6px', marginTop: '5px' }}
-        />
-      </Tooltip>
-    </CheckboxLabel>
-
-    <CheckboxLabel>
-      <input
-        type='checkbox'
-        checked={options.cache}
-        onChange={e =>
-          setOptions(prev => ({
-            ...prev,
-            cache: e.target.checked
-          }))}
-      />
-      <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-        Use cache
-      </Text>
-      <Tooltip
-        content={
-          <Tooltip.Content>
-            Uses cached markdown if available, otherwise generates fresh
-          </Tooltip.Content>
-        }
-      >
-        <CircleQuestionMark
-          size={16}
-          color={colors.black60}
-          style={{ marginLeft: '6px', marginTop: '5px' }}
-        />
-      </Tooltip>
-    </CheckboxLabel>
+    ))}
 
     <Box css={theme({ pt: 2, borderTop: 1, borderColor: 'black05', mt: 2 })}>
       <AdvancedToggle
@@ -775,35 +547,13 @@ const SettingsPopover = ({
       {showAdvanced
         ? (
           <Box id='md-advanced-options' css={theme({ pt: 1 })}>
-            <CheckboxLabel>
-              <input
-                type='checkbox'
-                checked={options.waitForLoad}
-                onChange={e =>
-                  setOptions(prev => ({
-                    ...prev,
-                    waitForLoad: e.target.checked
-                  }))}
-              />
-              <Text css={theme({ pl: 2, fontSize: 1, color: 'black80' })}>
-                Wait for all the elements to load
-              </Text>
-              <Tooltip
-                content={
-                  <Tooltip.Content>
-                    Renders the page in a real browser and waits for every
-                    resource to load — slower but sees all content including
-                    lazy-loaded elements, SPAs, and client-side rendered pages
-                  </Tooltip.Content>
-              }
-              >
-                <CircleQuestionMark
-                  size={16}
-                  color={colors.black60}
-                  style={{ marginLeft: '6px', marginTop: '5px' }}
-                />
-              </Tooltip>
-            </CheckboxLabel>
+            <SettingCheckbox
+              name='waitForLoad'
+              label='Wait for all the elements to load'
+              hint='Renders the page in a real browser and waits for every resource to load — slower but sees all content including lazy-loaded elements, SPAs, and client-side rendered pages'
+              options={options}
+              setOptions={setOptions}
+            />
 
             <Box css={theme({ pt: 3 })}>
               <Input
@@ -1241,38 +991,7 @@ const MarkdownPreviewDisplay = ({
     >
       <Choose>
         <Choose.When condition={isLoading}>
-          <FadeIn
-            key='loading'
-            css={theme({
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              flex: 1
-            })}
-          >
-            <Box css={{ flex: '1 1 45%' }} />
-            <Box css={{ color: colors.black80, marginBottom: space[3] }}>
-              <PencilAnimated>
-                <Pencil width='34' height='34' />
-              </PencilAnimated>
-            </Box>
-            <Text
-              css={theme({
-                color: 'black80',
-                fontSize: 2,
-                fontFamily: 'sans'
-              })}
-              aria-live='polite'
-            >
-              Converting to markdown
-            </Text>
-            <Flex css={{ gap: '5px', marginTop: space[2] }}>
-              <LoadingDot />
-              <LoadingDot />
-              <LoadingDot />
-            </Flex>
-            <Box css={{ flex: '1 1 55%' }} />
-          </FadeIn>
+          <ConversionLoading key='loading' />
         </Choose.When>
 
         <Choose.When condition={!!error}>
@@ -1306,134 +1025,30 @@ const MarkdownPreviewDisplay = ({
               minHeight: 0
             })}
           >
-            <Box
-              css={theme({
-                flex: 1,
-                minHeight: 0,
-                position: 'relative',
-                display: 'flex',
-                flexDirection: 'column'
-              })}
-            >
-              {isEditing
-                ? (
-                  <SaveBadge onClick={onSave} aria-label='Save changes'>
-                    {saveState === 'saved'
-                      ? (
-                        <Check size={15} />
-                        )
-                      : (
-                        <Save size={15} />
-                        )}
-                    {saveState === 'saved' ? 'Saved' : 'Save'}
-                  </SaveBadge>
-                  )
-                : null}
-              {showNerdStats && nerdStats
-                ? (
-                  <NerdStatsOverlay
-                    stats={nerdStats}
-                    mqlQuery={mqlQuery}
-                    responseData={responseData}
-                  />
-                  )
-                : isEditing
-                  ? (
-                    <MarkdownTextarea
-                      value={editedMarkdown}
-                      onChange={e => onEditChange(e.target.value)}
-                      spellCheck={false}
-                      aria-label='Edit markdown content'
-                    />
-                    )
-                  : (
-                    <MarkdownPre>
-                      <code>{displayContent}</code>
-                    </MarkdownPre>
-                    )}
-            </Box>
+            <MarkdownContent
+              displayContent={displayContent}
+              nerdStats={nerdStats}
+              mqlQuery={mqlQuery}
+              responseData={responseData}
+              showNerdStats={showNerdStats}
+              isEditing={isEditing}
+              editedMarkdown={editedMarkdown}
+              onEditChange={onEditChange}
+              onSave={onSave}
+              saveState={saveState}
+            />
 
-            <Flex
-              css={theme({
-                p: 3,
-                gap: 2,
-                flexShrink: 0,
-                flexWrap: 'wrap'
-              })}
-              style={{
-                borderTop: `1px solid ${colors.black05}`,
-                background: '#fafafa'
-              }}
-            >
-              <ActionButton
-                as='button'
-                type='button'
-                onClick={handleCopy}
-                css={theme({
-                  bg: 'black',
-                  color: 'white',
-                  _hover: { bg: 'black80' }
-                })}
-              >
-                {copied ? <Check size={15} /> : <Clipboard size={15} />}
-                <Caps css={theme({ fontSize: 0 })}>
-                  {copied ? 'Copied' : 'Copy'}
-                </Caps>
-              </ActionButton>
-
-              <ActionButton
-                as='button'
-                type='button'
-                onClick={handleDownload}
-                css={theme({
-                  bg: 'white',
-                  color: 'black80',
-                  border: 1,
-                  borderColor: 'black10',
-                  _hover: { bg: 'gray1', borderColor: 'black20' }
-                })}
-              >
-                {downloaded
-                  ? (
-                    <SpinningLoader size={15} />
-                    )
-                  : (
-                    <Download size={15} />
-                    )}
-                <Caps css={theme({ fontSize: 0 })}>
-                  {downloaded ? 'Saving' : 'Download'}
-                </Caps>
-              </ActionButton>
-
-              <ActionButton
-                as='button'
-                type='button'
-                onClick={onToggleEdit}
-                css={theme({
-                  bg: isEditing ? 'black' : 'white',
-                  color: isEditing ? 'white' : 'black80',
-                  border: 1,
-                  borderColor: isEditing ? 'black' : 'black10',
-                  _hover: isEditing
-                    ? { bg: 'black80' }
-                    : { bg: 'gray1', borderColor: 'black20' }
-                })}
-              >
-                {isEditing ? <X size={15} /> : <Pen size={15} />}
-                <Caps css={theme({ fontSize: 0 })}>
-                  {isEditing ? 'Stop' : 'Edit'}
-                </Caps>
-              </ActionButton>
-
-              {nerdStats
-                ? (
-                  <NerdStatsToggle
-                    active={showNerdStats}
-                    onClick={onToggleNerdStats}
-                  />
-                  )
-                : null}
-            </Flex>
+            <MarkdownActions
+              handleCopy={handleCopy}
+              copied={copied}
+              handleDownload={handleDownload}
+              downloaded={downloaded}
+              onToggleEdit={onToggleEdit}
+              isEditing={isEditing}
+              nerdStats={nerdStats}
+              showNerdStats={showNerdStats}
+              onToggleNerdStats={onToggleNerdStats}
+            />
           </FadeIn>
           <ClipboardComponent />
         </Choose.When>
@@ -1588,83 +1203,36 @@ const MarkdownTool = () => {
   const [mqlQuery, setMqlQuery] = useState(null)
   const [responseData, setResponseData] = useState(null)
   const [showNerdStats, setShowNerdStats] = useState(false)
-  const [isEditing, setIsEditing] = useState(false)
-  const [editedMarkdown, setEditedMarkdown] = useState('')
-  const [saveState, setSaveState] = useState(null)
-  const [showUnsavedModal, setShowUnsavedModal] = useState(false)
-  const pendingActionRef = useRef(null)
 
   const [history, setHistory] = useLocalStorage(MARKDOWN_HISTORY_KEY, [])
   const [activeHistoryId, setActiveHistoryId] = useState(null)
 
   const safeHistory = Array.isArray(history) ? history : []
 
-  const hasUnsavedEdits = isEditing && editedMarkdown !== markdown
-
   const persistEdits = useCallback(
     md => {
       setMarkdown(md)
       if (activeHistoryId) {
-        setHistory(prev => {
-          const items = Array.isArray(prev) ? prev : []
-          return items.map(entry =>
-            entry.id === activeHistoryId
-              ? { ...entry, markdown: md, edited: true }
-              : entry
-          )
-        })
+        setHistory(prev => editHistoryEntry(prev, activeHistoryId, md))
       }
     },
     [activeHistoryId, setHistory]
   )
 
-  const exitEditMode = useCallback(() => {
-    setIsEditing(false)
-    setSaveState(null)
-  }, [])
-
-  const handleModalSave = useCallback(() => {
-    persistEdits(editedMarkdown)
-    exitEditMode()
-    setShowUnsavedModal(false)
-    const action = pendingActionRef.current
-    pendingActionRef.current = null
-    if (action) action()
-  }, [persistEdits, editedMarkdown, exitEditMode])
-
-  const handleModalDiscard = useCallback(() => {
-    exitEditMode()
-    setShowUnsavedModal(false)
-    const action = pendingActionRef.current
-    pendingActionRef.current = null
-    if (action) action()
-  }, [exitEditMode])
-
-  const handleModalClose = useCallback(() => {
-    setShowUnsavedModal(false)
-    pendingActionRef.current = null
-  }, [])
-
-  const markdownRef = useRef(markdown)
-
-  useEffect(() => {
-    markdownRef.current = markdown
-  }, [markdown])
-
-  const handleToggleEdit = useCallback(() => {
-    if (isEditing) {
-      if (hasUnsavedEdits) {
-        pendingActionRef.current = null
-        setShowUnsavedModal(true)
-        return
-      }
-      exitEditMode()
-      return
-    }
-    setEditedMarkdown(markdownRef.current || '')
-    setSaveState(null)
-    setIsEditing(true)
-  }, [isEditing, hasUnsavedEdits, exitEditMode])
+  const {
+    isEditing,
+    editedMarkdown,
+    saveState,
+    showUnsavedModal,
+    exitEditMode,
+    runOrConfirm,
+    handleModalSave,
+    handleModalDiscard,
+    handleModalClose,
+    handleToggleEdit,
+    handleEditChange,
+    handleSave
+  } = useMarkdownEditor({ markdown, persistEdits })
 
   const executeSubmit = useCallback(
     async url => {
@@ -1673,28 +1241,11 @@ const MarkdownTool = () => {
       setError(null)
       setMarkdown(null)
       setShowNerdStats(false)
-      setIsEditing(false)
-      setSaveState(null)
+      exitEditMode()
       setLastUrl(url)
 
       try {
-        const selectorAll = options.customSelector.trim()
-        const dataRule = selectorAll
-          ? { selectorAll, attr: 'markdown' }
-          : { attr: 'markdown' }
-
-        const mqlOpts = {
-          meta: options.meta,
-          data: { markdown: dataRule },
-          adblock: options.adblock,
-          force: !options.cache
-        }
-
-        if (options.waitForLoad) {
-          mqlOpts.prerender = true
-          mqlOpts.waitUntil = 'load'
-        }
-
+        const mqlOpts = getConversionRequest(options)
         const queryStr = buildSdkQuery(url, mqlOpts)
         setMqlQuery(queryStr)
 
@@ -1714,20 +1265,7 @@ const MarkdownTool = () => {
           headerStats = extractNerdStats(response.response?.headers)
           setNerdStats(headerStats)
 
-          const truncatedData = { ...response.data }
-          const mdForTruncation = Array.isArray(truncatedData.markdown)
-            ? truncatedData.markdown.join('\n\n')
-            : truncatedData.markdown || ''
-          if (mdForTruncation.length > 300) {
-            truncatedData.markdown = mdForTruncation.slice(0, 300) + '\u2026'
-          } else {
-            truncatedData.markdown = mdForTruncation
-          }
-          truncatedResponseStr = JSON.stringify(
-            { status: response.status, data: truncatedData },
-            null,
-            2
-          )
+          truncatedResponseStr = stringifyTruncatedResponse(response)
           setResponseData(truncatedResponseStr)
         } catch (err) {
           setError(
@@ -1737,28 +1275,17 @@ const MarkdownTool = () => {
 
         if (md) {
           const entryId = String(Date.now())
-          setHistory(prev => {
-            const items = Array.isArray(prev) ? prev : []
-            return [
-              {
-                id: entryId,
-                createdAt: Date.now(),
-                markdown: md,
-                nerdStats: headerStats,
-                mqlQuery: queryStr,
-                responseData: truncatedResponseStr,
-                settings: {
-                  url,
-                  customSelector: options.customSelector,
-                  adblock: options.adblock,
-                  cache: options.cache,
-                  meta: options.meta,
-                  waitForLoad: options.waitForLoad
-                }
-              },
-              ...items
-            ].slice(0, MAX_MARKDOWN_HISTORY)
-          })
+          setHistory(prev =>
+            prependHistoryEntry(prev, {
+              id: entryId,
+              markdown: md,
+              nerdStats: headerStats,
+              mqlQuery: queryStr,
+              responseData: truncatedResponseStr,
+              url,
+              options
+            })
+          )
           setActiveHistoryId(entryId)
         }
       } catch (err) {
@@ -1769,60 +1296,38 @@ const MarkdownTool = () => {
         setIsLoading(false)
       }
     },
-    [options, setHistory]
+    [options, exitEditMode, setHistory]
   )
 
   const handleSubmit = useCallback(
-    url => {
-      if (hasUnsavedEdits) {
-        pendingActionRef.current = () => executeSubmit(url)
-        setShowUnsavedModal(true)
-        return
-      }
-      executeSubmit(url)
-    },
-    [hasUnsavedEdits, executeSubmit]
+    url => runOrConfirm(() => executeSubmit(url)),
+    [runOrConfirm, executeSubmit]
   )
 
-  const applyHistoryEntry = useCallback(entry => {
-    const { settings } = entry
-    setOptions({
-      url: settings.url,
-      customSelector: settings.customSelector || '',
-      adblock: settings.adblock !== undefined ? settings.adblock : true,
-      cache: settings.cache !== undefined ? settings.cache : true,
-      meta: settings.meta !== undefined ? settings.meta : true,
-      waitForLoad: settings.waitForLoad || false
-    })
-    setMarkdown(entry.markdown || '')
-    setLastUrl(settings.url)
-    setNerdStats(entry.nerdStats || null)
-    setMqlQuery(entry.mqlQuery || null)
-    setResponseData(entry.responseData || null)
-    setError(null)
-    setIsEditing(false)
-    setSaveState(null)
-    setActiveHistoryId(entry.id)
-  }, [])
+  const applyHistoryEntry = useCallback(
+    entry => {
+      const { settings } = entry
+      setOptions(getHistoryOptions(settings))
+      setMarkdown(entry.markdown || '')
+      setLastUrl(settings.url)
+      setNerdStats(entry.nerdStats || null)
+      setMqlQuery(entry.mqlQuery || null)
+      setResponseData(entry.responseData || null)
+      setError(null)
+      exitEditMode()
+      setActiveHistoryId(entry.id)
+    },
+    [exitEditMode]
+  )
 
   const handleHistorySelect = useCallback(
-    entry => {
-      if (hasUnsavedEdits) {
-        pendingActionRef.current = () => applyHistoryEntry(entry)
-        setShowUnsavedModal(true)
-        return
-      }
-      applyHistoryEntry(entry)
-    },
-    [hasUnsavedEdits, applyHistoryEntry]
+    entry => runOrConfirm(() => applyHistoryEntry(entry)),
+    [runOrConfirm, applyHistoryEntry]
   )
 
   const handleHistoryDelete = useCallback(
     id => {
-      setHistory(prev => {
-        const items = Array.isArray(prev) ? prev : []
-        return items.filter(entry => entry.id !== id)
-      })
+      setHistory(prev => removeHistoryEntry(prev, id))
       setActiveHistoryId(prev => (prev === id ? null : prev))
     },
     [setHistory]
@@ -1846,29 +1351,10 @@ const MarkdownTool = () => {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    try {
-      const hostname = new URL(entry.settings.url).hostname.replace(
-        RE_WWW_PREFIX,
-        ''
-      )
-      a.download = `${hostname}.md`
-    } catch {
-      a.download = 'markdown.md'
-    }
+    a.download = getHistoryFilename(entry)
     a.click()
     URL.revokeObjectURL(url)
   }, [])
-
-  const handleEditChange = useCallback(val => {
-    setEditedMarkdown(val)
-    setSaveState(null)
-  }, [])
-
-  const handleSave = useCallback(() => {
-    persistEdits(editedMarkdown)
-    setSaveState('saved')
-    setTimeout(() => setSaveState(null), 1500)
-  }, [persistEdits, editedMarkdown])
 
   const handleRetry = useCallback(() => {
     if (lastUrl) handleSubmit(lastUrl)
@@ -1989,54 +1475,6 @@ const Hero = () => (
   </Flex>
 )
 
-/* ─── How It Works ─────────────────────────────────────── */
-
-const HowItWorks = () => (
-  <Container
-    as='section'
-    id='how-it-works'
-    css={theme({
-      alignItems: 'center',
-      width: '100%',
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      How to convert a web page to markdown
-    </Subhead>
-    <Flex
-      css={theme({
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        gap: [2, 2, 3, 4],
-        pt: [2, 2, 3, 3]
-      })}
-    >
-      {HOW_IT_WORKS.map(({ icon: Icon, title, description }) => (
-        <StepCard key={title} css={theme({ px: 1, py: [3, 3, 4, 4] })}>
-          <SectionIcon icon={Icon} />
-          <Caps
-            as='h3'
-            css={theme({ fontWeight: 'regular', pb: 2, fontSize: 1 })}
-          >
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </StepCard>
-      ))}
-    </Flex>
-  </Container>
-)
-
 /* ─── Explanation ────────────────────────────────────── */
 
 const Explanation = () => (
@@ -2089,99 +1527,6 @@ const Explanation = () => (
         get enterprise-grade URL to markdown conversion at no cost.
       </Text>
     </Caption>
-  </Container>
-)
-
-/* ─── Use Cases ───────────────────────────────────────── */
-
-const UseCasesSection = () => (
-  <Container
-    as='section'
-    id='use-cases'
-    css={theme({
-      alignItems: 'center',
-      maxWidth: [layout.normal, layout.normal, layout.large, layout.large],
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead variant='gradient'>
-      Use cases for website to markdown conversion
-    </Subhead>
-    <Caption css={theme({ pt: [3, 3, 4, 4], maxWidth: layout.small })}>
-      From AI agent workflows to content migration, converting web pages to
-      markdown powers workflows across every team.
-    </Caption>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [4, 4, 5, 5],
-        width: '100%'
-      })}
-    >
-      {USE_CASES.map(({ title, items, link }) => (
-        <Box
-          key={title}
-          css={theme({
-            p: 4,
-            border: 1,
-            borderColor: 'black10',
-            borderRadius: 3,
-            bg: 'white'
-          })}
-        >
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 3, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Box
-            as='ul'
-            css={{
-              padding: 0,
-              margin: 0,
-              listStyle: 'none',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: space[2]
-            }}
-          >
-            {items.map(item => (
-              <Flex
-                key={item}
-                as='li'
-                css={{
-                  alignItems: 'baseline',
-                  gap: space[2]
-                }}
-              >
-                <ArrowRight
-                  size={12}
-                  css={{ flexShrink: 0, position: 'relative', top: 1 }}
-                />
-                <Text
-                  css={theme({
-                    fontSize: 1,
-                    color: 'black60',
-                    lineHeight: 2
-                  })}
-                >
-                  {item}
-                </Text>
-              </Flex>
-            ))}
-          </Box>
-          {link
-            ? (
-              <Box css={theme({ pt: 3 })}>
-                <Link href={link.href} aria-label={link.alt}>
-                  {link.text}
-                </Link>
-              </Box>
-              )
-            : null}
-        </Box>
-      ))}
-    </Box>
   </Container>
 )
 
@@ -2611,9 +1956,17 @@ const UrlToMarkdownPage = () => (
   <Layout>
     <Hero />
     <MarkdownTool />
-    <HowItWorks />
+    <HowItWorks
+      title='How to convert a web page to markdown'
+      steps={HOW_IT_WORKS}
+      variant='compact'
+    />
     <Explanation />
-    <UseCasesSection />
+    <UseCases
+      title='Use cases for website to markdown conversion'
+      caption='From AI agent workflows to content migration, converting web pages to markdown powers workflows across every team.'
+      useCases={USE_CASES}
+    />
     <Banner />
     <Features
       css={theme({ px: 4, py: SECTION_VERTICAL_SPACING })}
