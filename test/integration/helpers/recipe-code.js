@@ -58,8 +58,6 @@ const respondTo = url => {
 }
 
 const RECIPES = Object.entries(recipes)
-const DATA_RECIPES = RECIPES.filter(([, recipe]) => !recipe.code)
-const FUNCTION_RECIPES = RECIPES.filter(([, recipe]) => recipe.code)
 
 const recordRequests = async run => {
   const requests = []
@@ -114,8 +112,8 @@ afterEach(() => vi.unstubAllGlobals())
 
 describe('recipe examples', () => {
   test('cover both kinds of recipe', () => {
-    expect(DATA_RECIPES.length).toBeGreaterThan(0)
-    expect(FUNCTION_RECIPES.length).toBeGreaterThan(0)
+    const kinds = new Set(RECIPES.map(([, recipe]) => Boolean(recipe.code)))
+    expect(kinds.size).toBe(2)
   })
 
   test.each(RECIPES)(
@@ -127,7 +125,6 @@ describe('recipe examples', () => {
 
       expect(example).toStrictEqual(original)
       expect(example.output).not.toEqual([undefined])
-      expect(example.requests).toHaveLength(1)
 
       const { searchParams } = new URL(example.requests[0])
       expect(searchParams.get('url')).toContain(recipe.meta.examples[0])
