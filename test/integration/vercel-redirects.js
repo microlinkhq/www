@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
+import middleware, { config } from '../../middleware.js'
 
 const { redirects } = JSON.parse(
   fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8')
@@ -13,6 +14,32 @@ describe('vercel redirects', () => {
     const redirect = redirectFrom('/business')
     expect(redirect).toMatchObject({ destination: '/enterprise?ref=business' })
     expect([301, 302]).toContain(redirect.statusCode)
+  })
+
+  test('/payment/update sends old links to billing without the card secret', () => {
+    const billingUrl = 'https://dashboard.microlink.io/billing'
+    const sources = ['/payment/update', '/payment/update.md']
+    expect(config.matcher).toEqual(sources)
+    const query = [
+      'id=cus_123',
+      'token=seti_secret',
+      'status=redirected',
+      'setup_intent=seti_123',
+      'setup_intent_client_secret=seti_123_secret',
+      'redirect_status=succeeded'
+    ].join('&')
+    for (const source of sources) {
+      expect(redirectFrom(source)).toBeUndefined()
+      const response = middleware(
+        new Request(`https://microlink.io${source}?${query}`)
+      )
+      expect(response.status).toBe(302)
+      expect(response.headers.get('location')).toBe(billingUrl)
+    }
+    expect(
+      middleware(new Request('https://microlink.io/pricing'))
+    ).toBeUndefined()
+    expect(fs.existsSync('src/pages/payment/update.js')).toBe(false)
   })
 
   test('/tos and its markdown twin move permanently to /terms', () => {

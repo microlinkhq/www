@@ -296,8 +296,7 @@
       {
         "files": [
           "src/components/hook/use-mounted.js",
-          "src/components/pages/sharing-debugger/hero/use-sharing-debugger-state.js",
-          "src/pages/payment/update.js"
+          "src/components/pages/sharing-debugger/hero/use-sharing-debugger-state.js"
         ],
         "rules": [
           "react-doctor/no-initialize-state"

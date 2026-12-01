@@ -15,10 +15,7 @@ export const useSiteMetadata = () => {
             name
             ogImageBase
             ogImageVersion
-            paymentApiKey
-            paymentEndpoint
             siteUrl
-            stripeKey
             twitter
           }
         }

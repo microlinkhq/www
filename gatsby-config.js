@@ -27,15 +27,7 @@ const log = (...args) => {
   }
 }
 
-const {
-  STRIPE_KEY,
-  PAYMENT_API_KEY,
-  PAYMENT_ENDPOINT,
-  SITE_URL,
-  CANONICAL_URL,
-  CDN_URL,
-  OG_IMAGE_BASE
-} = require('./env')
+const { SITE_URL, CANONICAL_URL, CDN_URL, OG_IMAGE_BASE } = require('./env')
 
 const { OG_IMAGE_VERSION } = require('./src/helpers/og-image-version')
 
@@ -68,9 +60,6 @@ module.exports = {
     dataValue2: 'microlink.io/docs',
 
     // additional
-    paymentApiKey: PAYMENT_API_KEY,
-    paymentEndpoint: PAYMENT_ENDPOINT,
-    stripeKey: STRIPE_KEY,
     cdnUrl: CDN_URL
   },
   plugins: [
@@ -139,7 +128,6 @@ module.exports = {
           '/dev-404-page',
           '/offline-plugin-app-shell-fallback',
           '/payment',
-          '/payment/update',
           '/styleguide'
         ],
         query: `
