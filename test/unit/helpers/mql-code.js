@@ -1087,13 +1087,21 @@ const data = await microlink.screenshot('https://github.com')`)
 
     test('escapes option names for each language', () => {
       const name = 'a="$#{b}!'
-      const snippets = mqlCode(testUrl, { [name]: '"', _A1: '"', '1st': true })
+      const snippets = mqlCode(testUrl, {
+        [name]: '"',
+        _a: '"',
+        B1: '"',
+        '1st': true
+      })
       expect(snippets.Python).toContain(`'''${name}''': '''"'''`)
-      expect(snippets.Ruby).toContain(`  '${name}': '"',\n  _A1: '"'`)
+      expect(snippets.Ruby).toContain(
+        `  '${name}': '"',\n  _a: '"',\n  B1: '"'`
+      )
       expect(snippets.Ruby).toContain('  "1st": "true"')
       expect(snippets.PHP).toContain(`    '${name}' => '"'`)
       expect(snippets.Golang).toContain(`q.Set(\`${name}\`, \`"\`)`)
-      expect(snippets.Golang).toContain('q.Set("_A1", _A1Param)')
+      expect(snippets.Golang).toContain('q.Set("_a", _aParam)')
+      expect(snippets.Golang).toContain('q.Set("B1", B1Param)')
       expect(snippets.cURL).toContain('-d "a%3D%22%24%23%7Bb%7D%21=%22"')
     })
 
