@@ -128,6 +128,8 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
     [{ pdf: { margin: { top: '1cm' } } }],
     [{ insights: true }],
     [{ insights: { technologies: true } }],
+    [{ insights: { lighthouse: true } }],
+    [{ video: 'a' }],
     [{ insights: { technologies: false, lighthouse: false } }],
     [{ insights: { lighthouse: { preset: 'desktop' }, technologies: false } }],
     [{ data: { links: { attr: 'href', type: 'url' } } }],
@@ -149,6 +151,7 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
       viewport: { width: 1280, isMobile: true },
       filter: 'screenshot',
       screenshotLabel: 'a',
+      prerenderedtype: 'a',
       headers: { 'Accept-Language': 'es' }
     }
     const argv = toShellArguments(mqlCode('https://a.com', options).CLI)
@@ -213,6 +216,8 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
       'trace',
       'trace-full'
     ].map(name => ({ screenshot: true, [name]: 'a' })),
+    { 'a\n=b': 'a' },
+    { screenshot: true, embed: 'screenshot' },
     { screenshot: true, embed: 'screenshot.url' },
     { data: { title: { selector: 'h1' } }, embed: 'title' },
     { data: { text: { attr: 'text' } }, embed: 'url' },

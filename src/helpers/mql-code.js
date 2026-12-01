@@ -805,7 +805,7 @@ const toCliCommand = options => {
 }
 
 const CLI_RESERVED_FLAG =
-  /^(?:|-.*|no-.*|http\.header\..*|.*=.*|_|H|api-key|apiKey|data|embed|endpoint|file|header|help|html|markdown|stream|trace|trace-full)$/s
+  /^(?:|-.*|no-.*|http\.header\..*|.*=.*|_|H|api-key|data|embed|endpoint|file|header|help|html|markdown|stream|trace|trace-full)$/s
 
 const isSentByCli = ([name, value]) => {
   const string = String(value)
