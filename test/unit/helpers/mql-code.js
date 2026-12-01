@@ -55,7 +55,7 @@ const data = await microlink.screenshot('https://github.com', {
   test('should handle additional options in CLI', () => {
     const result = mqlCode(testUrl, { screenshot: true, fullPage: true })
     expect(result.CLI).toBe(
-      "microlink 'https://github.com&screenshot&fullPage'"
+      'microlink https://github.com --screenshot --fullPage'
     )
   })
 
@@ -65,7 +65,7 @@ const data = await microlink.screenshot('https://github.com', {
       fullPage: true
     })
     expect(result.CLI).toBe(
-      "microlink 'https://github.com&screenshot.type=jpeg&screenshot.quality=100&fullPage'"
+      'microlink https://github.com --screenshot.type jpeg --screenshot.quality 100 --fullPage'
     )
   })
 
@@ -91,7 +91,7 @@ const data = await microlink.screenshot('https://github.com', {
 
   test('should handle string options in CLI', () => {
     const result = mqlCode(testUrl, { viewport: '1920x1080' })
-    expect(result.CLI).toBe("microlink 'https://github.com&viewport=1920x1080'")
+    expect(result.CLI).toBe('microlink https://github.com --viewport 1920x1080')
   })
 
   test('should handle quotes in CLI parameter values', () => {
@@ -100,7 +100,7 @@ const data = await microlink.screenshot('https://github.com', {
       scripts: ['https://code.jquery.com/jquery-3.5.0.min.js']
     })
     expect(result.CLI).toBe(
-      'microlink \'https://microlink.io&function=({ page }) => page.evaluate("jQuery.fn.jquery")&scripts.0=https://code.jquery.com/jquery-3.5.0.min.js\''
+      'microlink https://microlink.io --function \'({ page }) => page.evaluate("jQuery.fn.jquery")\' --scripts.0 https://code.jquery.com/jquery-3.5.0.min.js'
     )
   })
 
@@ -110,7 +110,7 @@ const data = await microlink.screenshot('https://github.com', {
       device: 'iPhone 12 Pro'
     })
     expect(result.CLI).toBe(
-      "microlink 'https://github.com&function=({ page }) => page.title()&device=iPhone 12 Pro'"
+      "microlink https://github.com --function '({ page }) => page.title()' --device 'iPhone 12 Pro'"
     )
   })
 
@@ -640,7 +640,7 @@ const data = await microlink.screenshot('https://github.com', {
   }
 })`)
       expect(result.CLI).toBe(
-        "microlink 'https://github.com&screenshot&headers.Accept-Language=es-ES&headers.userAgent=googlebot'"
+        'microlink screenshot https://github.com --headers.Accept-Language es-ES --headers.userAgent googlebot'
       )
     })
 
@@ -732,7 +732,7 @@ const data = await microlink.screenshot('https://github.com')`)
       const result = mqlCode(testUrl, { apiKey: testApiKey, screenshot: true })
 
       expect(result.CLI).toBe(
-        `microlink 'https://github.com&screenshot' --api-key ${testApiKey}`
+        `microlink screenshot https://github.com --api-key ${testApiKey}`
       )
     })
 
@@ -967,15 +967,15 @@ const data = await microlink.screenshot('https://github.com')`)
       expect(Python).not.toContain('response.json()')
     })
 
-    test('quotes the whole CLI input', () => {
+    test('uses the CLI command that prints the embedded field', () => {
       expect(mqlCode(testUrl, markdown).CLI).toBe(
-        "microlink 'https://github.com&data.markdown.attr=markdown&embed=markdown'"
+        'microlink markdown https://github.com'
       )
     })
 
     test('keeps a false option in the CLI', () => {
-      expect(mqlCode(testUrl, { screenshot: true, meta: false }).CLI).toBe(
-        "microlink 'https://github.com&screenshot&meta=false'"
+      expect(mqlCode(testUrl, { screenshot: true, adblock: false }).CLI).toBe(
+        'microlink screenshot https://github.com --adblock false'
       )
     })
 
@@ -983,7 +983,7 @@ const data = await microlink.screenshot('https://github.com')`)
       const { CLI, cURL } = mqlCode('https://example.com/?a=1&b=2', {
         screenshot: true
       })
-      expect(CLI).toBe("microlink 'https://example.com/?a=1%26b=2&screenshot'")
+      expect(CLI).toBe("microlink screenshot 'https://example.com/?a=1&b=2'")
       expect(cURL).toContain(
         '-d "url=https%3A%2F%2Fexample.com%2F%3Fa%3D1%26b%3D2"'
       )
@@ -1023,12 +1023,86 @@ const data = await microlink.screenshot('https://github.com')`)
       expect(PHP).toContain(`    "function" => ${quoted}`)
       expect(Python).toContain(`    "function": ${escaped}`)
       expect(Golang).toContain(`    q.Set("function", ${escaped})`)
-      expect(CLI).toContain(
-        "function=`#{a}` \"$b\" '\"'\"'c'\"'\"' \\d %26 e%25!%0A'"
+      expect(CLI).toBe(
+        "microlink https://github.com --function '`#{a}` \"$b\" '\"'\"'c'\"'\"' \\d & e%!\n'"
       )
       expect(cURL).toContain(
         "function=%60%23%7Ba%7D%60%20%22%24b%22%20'c'%20%5Cd%20%26%20e%25%21%0A"
       )
+    })
+
+    test.each([
+      ['Python', 'a "b"', "'''a \"b\"'''"],
+      ['Python', "a 'b' c", "'''a 'b' c'''"],
+      ['Python', 'a\nb', "'''a\nb'''"],
+      ['Python', '"\\', '"\\"\\\\"'],
+      ['Python', '"\r', '"\\"\\r"'],
+      ['Python', "'''a", "\"'''a\""],
+      ['Python', "a'", '"a\'"'],
+      ['Ruby', "it's\n", '"it\'s\n"'],
+      ['Ruby', 'a "b"', '\'a "b"\''],
+      ['Ruby', 'a\\', "'a\\\\'"],
+      ['Ruby', '#avatar', "'#avatar'"],
+      ['Ruby', '$a', "'$a'"],
+      ['Ruby', "$a's", "'$a\\'s'"],
+      ['Ruby', '"#{a}\r\n', '"\\"\\#{a}\\r\\n"'],
+      ['PHP', '"#{a}\r\n', "'\"#{a}\r\n'"],
+      ['Golang', 'a "b"', '`a "b"`'],
+      ['Golang', 'a\\b', '`a\\b`'],
+      ['Golang', 'a\nb', '`a\nb`'],
+      ['Golang', '"`', '"\\"`"'],
+      ['Golang', '"\r', '"\\"\\r"'],
+      ['Golang', '"﻿', '"\\"\\uFEFF"']
+    ])('writes a %s string for %j', (language, value, literal) => {
+      const snippet = mqlCode(testUrl, { device: value })[language]
+      const assignment = {
+        Python: `"device": ${literal}\n`,
+        Ruby: `device: ${literal}\n`,
+        PHP: `"device" => ${literal}\n`,
+        Golang: literal.startsWith('`')
+          ? `deviceParam := ${literal}\n`
+          : `q.Set("device", ${literal})\n`
+      }[language]
+      expect(snippet).toContain(assignment)
+    })
+
+    test.each([
+      ['https://medium.com/@a_b/c-d.html%20e:1', '%s'],
+      ['https://example.com/a?b=c', "'%s'"],
+      ['https://example.com/~a', "'%s'"]
+    ])('quotes %s only when the shell needs it', (url, quoted) => {
+      expect(mqlCode(url).CLI).toBe(`microlink ${quoted.replace('%s', url)}`)
+    })
+
+    test('joins a CLI value that starts with a dash', () => {
+      expect(mqlCode(testUrl, { click: '-a b' }).CLI).toBe(
+        "microlink https://github.com '--click=-a b'"
+      )
+    })
+
+    test('keeps a target URL that cURL can send as it is', () => {
+      const url = 'https://example.com/~a_b-c,d@e(f).html?v=1'
+      expect(mqlCode(url).cURL).toContain(`-d "url=${url}"`)
+    })
+
+    test('escapes option names for each language', () => {
+      const name = 'a="$#{b}!'
+      const snippets = mqlCode(testUrl, { [name]: '"', A_1: '"', '1st': true })
+      expect(snippets.Python).toContain(`'''${name}''': '''"'''`)
+      expect(snippets.Ruby).toContain(`  '${name}': '"',\n  A_1: '"'`)
+      expect(snippets.Ruby).toContain('  "1st": "true"')
+      expect(snippets.PHP).toContain(`    '${name}' => '"'`)
+      expect(snippets.Golang).toContain(`q.Set(\`${name}\`, \`"\`)`)
+      expect(snippets.Golang).toContain('q.Set("A_1", A_1Param)')
+      expect(snippets.cURL).toContain('-d "a%3D%22%24%23%7Bb%7D%21=%22"')
+    })
+
+    test.each([
+      [undefined, 'response.json()'],
+      ['title', 'response.text'],
+      ['screenshot.url', 'response.content']
+    ])('reads a Python response for embed %s', (embed, body) => {
+      expect(mqlCode(testUrl, { embed }).Python).toContain(`print(${body})`)
     })
   })
 })
