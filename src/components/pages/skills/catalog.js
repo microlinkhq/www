@@ -1,15 +1,20 @@
 import {
   Activity,
+  CalendarDays,
   Code,
+  Diff,
   Globe,
   Grid3x3,
   Layers,
   Link,
   Monitor,
   Package,
+  PencilRuler,
   Play,
+  RefreshCw,
   Search,
   Terminal,
+  Waypoints,
   CloudUpload,
   Zap
 } from 'lucide-react'
@@ -50,9 +55,11 @@ const CATEGORY_ICONS = {
 const SKILL_ICONS = {
   browserless: Monitor,
   'create-local-skill': Terminal,
+  difftool: Diff,
   'html-get': Code,
   'k8s-hpa-cost-tuning': Kubernetes,
   keyvhq: Zap,
+  'loop-review': RefreshCw,
   metascraper: Search,
   microlink: Sparkles,
   'microlink-api': Link,
@@ -60,17 +67,27 @@ const SKILL_ICONS = {
   'nodejs-performance': Activity,
   optimo: Sparkles,
   'run-skill': Play,
+  'seo-link-building': Waypoints,
+  teardown: PencilRuler,
   'unavatar-api': CloudUpload,
-  'use-pnpm': Package
+  'use-pnpm': Package,
+  'weekly-summary': CalendarDays
 }
 
 export const getSkillIcon = (slug, fallback) => SKILL_ICONS[slug] || fallback
 
-const withSkills = (category, skills) => ({
+const withIcon = category => ({
   ...category,
-  icon: CATEGORY_ICONS[category.id],
-  skills
+  icon: CATEGORY_ICONS[category.id]
 })
+
+export const getSkillCategory = slug =>
+  withIcon(
+    SKILL_CATEGORIES.find(({ id }) => id === SKILL_CATEGORY[slug]) ||
+      UNCATEGORIZED_CATEGORY
+  )
+
+const withSkills = (category, skills) => ({ ...withIcon(category), skills })
 
 const skillsIn = id =>
   enrichedSkills.filter(skill => SKILL_CATEGORY[skill.slug] === id)

@@ -53,5 +53,6 @@ export const SKILL_CATEGORY = {
   'run-skill': 'agent',
   'loop-review': 'agent',
   'seo-link-building': 'agent',
+  teardown: 'agent',
   'weekly-summary': 'agent'
 }

@@ -1,14 +1,12 @@
 import { Clipboard as ClipboardIcon } from 'components/icons/Clipboard'
 import { useClipboard } from 'components/hook/use-clipboard'
-import Heading from 'components/elements/Heading'
+import SkillHero from 'components/pages/skills/SkillHero'
 import Meta from 'components/elements/Meta/Meta'
 import Layout from 'components/patterns/Layout'
-import { DashedGridOverlay } from 'components/patterns/DashedGridOverlay'
 import Flex from 'components/elements/Flex'
 import Box from 'components/elements/Box'
 import Text from 'components/elements/Text'
 import { layout, theme, touchTargets } from 'theme'
-import { GitHub as GitHubIcon } from 'components/icons/GitHub'
 import { Link } from 'components/elements/Link'
 import React from 'react'
 import {
@@ -18,6 +16,7 @@ import {
   getTriggerPhrases,
   stripFrontmatter
 } from 'helpers/skills'
+import { splitSummary } from 'helpers/split-summary'
 import { INSTALL_COMMAND } from 'helpers/install-command'
 
 const SITE_URL = 'https://microlink.io'
@@ -158,9 +157,16 @@ export const Head = ({ pageContext }) => {
   )
 }
 
-const Separator = () => <Box css={theme({ color: 'black60', px: 2 })}>|</Box>
+const SectionTitle = ({ children }) => (
+  <Text
+    as='h2'
+    css={theme({ fontWeight: 'bold', fontSize: [2, 2, 3, 3], lineHeight: 1 })}
+  >
+    {children}
+  </Text>
+)
 
-const CopyButton = ({ label, onClick, ml }) => (
+const CopyButton = ({ label, onClick }) => (
   <Text
     as='button'
     type='button'
@@ -172,7 +178,6 @@ const CopyButton = ({ label, onClick, ml }) => (
       border: 0,
       color: 'black40',
       p: 0,
-      ml,
       minWidth: touchTargets.minHeight,
       minHeight: touchTargets.minHeight,
       flexShrink: 0,
@@ -193,23 +198,22 @@ const SkillTemplate = ({ pageContext }) => {
 
   const title = frontmatter.title || skillSlug || 'Skill'
   const websiteUrl = frontmatter.website
-  const websiteLabel = getDomainLabel(websiteUrl)
-  const githubUrl = frontmatter.githubUrl
-  const skillSourceUrl = frontmatter.skillUrl
   const description = frontmatter.description
-  const summary = getBaseDescription(description)
+  const { lead, details } = splitSummary(getBaseDescription(description))
   const triggerPhrases = getTriggerPhrases(description)
   const markdown = stripFrontmatter(rawContent).trim()
   const relatedSkills = getRelatedSkills({ skillSlug, description })
   const installCommand = getInstallCommand(skillSlug || title)
+  const sourceLinks = [
+    { href: websiteUrl, label: getDomainLabel(websiteUrl) },
+    { href: frontmatter.githubUrl, label: 'Project on GitHub' },
+    { href: frontmatter.skillUrl, label: 'Edit this skill' }
+  ].filter(({ href }) => href)
 
   return (
-    <Layout css={theme({ position: 'relative' })}>
-      <DashedGridOverlay aria-hidden='true' />
+    <Layout>
       <Flex
         css={theme({
-          position: 'relative',
-          zIndex: 1,
           px: 3,
           pt: [2, null, 3],
           pb: [4, 5],
@@ -219,106 +223,46 @@ const SkillTemplate = ({ pageContext }) => {
         })}
       >
         <Box css={theme({ width: '100%', maxWidth: layout.large })}>
-          <Flex
-            css={theme({
-              alignItems: 'center',
-              flexDirection: 'column',
-              pb: 4
-            })}
-          >
-            <Heading variant={null}>
-              Skill for <Heading as='span'>{title}</Heading>
-            </Heading>
-            <Flex
-              css={theme({
-                alignItems: 'center',
-                gap: 2,
-                pt: 3,
-                flexWrap: 'wrap',
-                justifyContent: 'center'
-              })}
-            >
-              <Link href='/skills' css={theme({ fontSize: 1 })}>
-                Browse all skills
-              </Link>
+          <SkillHero
+            slug={skillSlug}
+            title={title}
+            lead={lead}
+            command={installCommand}
+            links={sourceLinks}
+            onCopyCommand={() => {
+              toClipboard({
+                copy: installCommand,
+                text: 'Install command copied'
+              })
+            }}
+          />
 
-              {websiteUrl && (
-                <>
-                  <Separator />
-                  <Link
-                    href={websiteUrl}
-                    css={theme({ fontSize: 1 })}
-                    title='Open project website'
-                    prefetch={false}
-                    isInternal={false}
-                  >
-                    {websiteLabel}
-                  </Link>
-                </>
-              )}
-              {githubUrl && (
-                <>
-                  <Separator />
-                  <GitHubIcon css={theme({ color: 'gray8' })} />
-                  <Link
-                    href={githubUrl}
-                    css={theme({ fontSize: 1 })}
-                    title='Open project source code'
-                    prefetch={false}
-                    isInternal={false}
-                  >
-                    Project on GitHub
-                  </Link>
-                </>
-              )}
-
-              {skillSourceUrl && (
-                <>
-                  <Separator />
-                  <Link
-                    href={skillSourceUrl}
-                    css={theme({ fontSize: 1 })}
-                    title='Open skill definition source'
-                    prefetch={false}
-                    isInternal={false}
-                  >
-                    Edit this skill
-                  </Link>
-                </>
-              )}
-            </Flex>
-          </Flex>
-          <Text
-            as='p'
-            css={theme({
-              color: 'black60',
-              fontSize: [2, 3],
-              px: [0, 5],
-              textAlign: 'center'
-            })}
-          >
-            {summary}
-          </Text>
+          {details && (
+            <Box css={theme({ pt: 4 })}>
+              <SectionTitle>How it works</SectionTitle>
+              <Text
+                as='p'
+                css={theme({
+                  pt: 3,
+                  maxWidth: layout.small,
+                  color: 'black60'
+                })}
+              >
+                {details}
+              </Text>
+            </Box>
+          )}
 
           {triggerPhrases.length > 0 && (
             <Box css={theme({ pt: 4 })}>
-              <Text
-                as='h2'
-                css={theme({
-                  m: 0,
-                  fontWeight: 'bold',
-                  fontSize: [1, 2]
-                })}
-              >
-                User intent
-              </Text>
+              <SectionTitle>User intent</SectionTitle>
               <Flex
                 as='ul'
                 css={theme({
                   listStyle: 'none',
                   m: 0,
                   p: 0,
-                  pt: 2,
+                  pt: 3,
                   gap: 2,
                   flexWrap: 'wrap'
                 })}
@@ -343,64 +287,11 @@ const SkillTemplate = ({ pageContext }) => {
             </Box>
           )}
 
-          <Text
-            as='h2'
-            css={theme({
-              pt: 5,
-              pb: 3,
-              fontWeight: 'bold',
-              fontSize: [1, 2]
-            })}
-          >
-            Installation
-          </Text>
-          <Box
-            css={theme({
-              bg: 'white',
-              border: 1,
-              borderColor: 'black10',
-              borderRadius: 3,
-              p: [3, 4]
-            })}
-          >
-            <Flex
-              css={theme({
-                alignItems: 'center',
-                justifyContent: 'space-between'
-              })}
-            >
-              <Text
-                as='pre'
-                css={theme({
-                  m: 0,
-                  color: 'black80',
-                  fontFamily: 'mono',
-                  fontSize: 0
-                })}
-                style={{
-                  whiteSpace: 'pre-wrap',
-                  wordBreak: 'break-word',
-                  flex: 1
-                }}
-              >
-                {installCommand}
-              </Text>
-              <CopyButton
-                label='Copy install command'
-                ml={2}
-                onClick={() => {
-                  toClipboard({
-                    copy: installCommand,
-                    text: 'Install command copied'
-                  })
-                }}
-              />
-            </Flex>
-          </Box>
-
           <Box css={theme({ pt: 4 })}>
+            <SectionTitle>Skill file</SectionTitle>
             <Box
               css={theme({
+                mt: 3,
                 bg: 'white',
                 border: 1,
                 borderColor: 'black10',
@@ -408,14 +299,14 @@ const SkillTemplate = ({ pageContext }) => {
                 p: [3, 4]
               })}
             >
-              <Flex css={theme({ justifyContent: 'flex-end', pb: 2 })}>
+              <Box css={theme({ float: 'right', ml: 2 })}>
                 <CopyButton
                   label='Copy markdown'
                   onClick={() => {
                     toClipboard({ copy: markdown, text: 'Markdown copied' })
                   }}
                 />
-              </Flex>
+              </Box>
 
               <Text
                 as='pre'
@@ -434,23 +325,14 @@ const SkillTemplate = ({ pageContext }) => {
 
           {relatedSkills.length > 0 && (
             <Box css={theme({ pt: 5 })}>
-              <Text
-                as='h2'
-                css={theme({
-                  m: 0,
-                  fontWeight: 'bold',
-                  fontSize: [1, 2]
-                })}
-              >
-                Related skills
-              </Text>
+              <SectionTitle>Related skills</SectionTitle>
               <Flex
                 as='ul'
                 css={theme({
                   listStyle: 'none',
                   m: 0,
                   p: 0,
-                  pt: 2,
+                  pt: 3,
                   gap: 3,
                   flexWrap: 'wrap'
                 })}
