@@ -1,4 +1,4 @@
-import createClient from 'microlink.io'
+import microlink from './microlink'
 import { mqlCode, sdkCall } from './mql-code'
 
 export const FREE_FUNCTION_CODE_LIMIT = 1024
@@ -15,13 +15,12 @@ export const getSitemapUrls = `async ({ url }) => {
   return require('xml-urls')(sitemaps, { fetcher: fetch })
 }`
 
-const microlink = createClient()
-
 export const fetchSitemapUrls = async siteUrl => {
-  const { isFulfilled, value } = await microlink.function(
-    siteUrl,
-    getSitemapUrls
-  )
+  const { data } = await microlink.request(siteUrl, {
+    function: getSitemapUrls,
+    meta: false
+  })
+  const { isFulfilled, value } = data.function
 
   if (!isFulfilled) {
     const error = new Error(value?.message || 'Function failed.')
