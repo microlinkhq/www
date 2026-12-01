@@ -2,6 +2,7 @@ import React from 'react'
 import { expect, test, vi } from 'vitest'
 
 import { CopyPastePreview } from '../../../../../src/components/pages/link-preview/copy-paste-preview'
+import { mqlCode } from '../../../../../src/helpers/mql-code'
 import { renderMarkup } from '../../../../utils/render-markup'
 
 vi.mock('helpers/template', () => ({ template: code => code }))
@@ -10,15 +11,7 @@ vi.mock('components/patterns/Caption/Caption', async importOriginal => {
   return compileCssProp(await importOriginal())
 })
 
-const LANGUAGES = [
-  'CLI',
-  'cURL',
-  'JavaScript',
-  'Python',
-  'Ruby',
-  'PHP',
-  'Golang'
-]
+const LANGUAGES = Object.keys(mqlCode('https://github.com'))
 
 const render = data =>
   renderMarkup(<CopyPastePreview data={data} />).replace(/<!--.*?-->/g, '')

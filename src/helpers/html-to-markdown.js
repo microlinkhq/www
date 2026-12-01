@@ -27,7 +27,42 @@ const HEADING = /^h[1-6]$/
 
 const TABLE_CELL = /^t[dh]$/
 
-const CELL_BLOCK = /^(div|li|p)$/
+const CELL_BLOCKS = new Set([
+  'address',
+  'article',
+  'aside',
+  'blockquote',
+  'center',
+  'dd',
+  'dir',
+  'div',
+  'dl',
+  'dt',
+  'figcaption',
+  'figure',
+  'footer',
+  'form',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'header',
+  'hgroup',
+  'hr',
+  'legend',
+  'li',
+  'main',
+  'nav',
+  'ol',
+  'p',
+  'pre',
+  'section',
+  'summary',
+  'table',
+  'ul'
+])
 
 const MARKDOWN_OPTIONS = {
   bullet: '-',
@@ -55,7 +90,9 @@ const space = () => text(' ')
 const hasText = node => Boolean(toString(node).trim())
 
 const isLabelledImage = node =>
-  Boolean(node.properties.role?.includes('img')) && !select('pre', node)
+  node.tagName !== 'img' &&
+  Boolean(node.properties.role?.includes('img')) &&
+  !select('pre', node)
 
 const imageLabel = node =>
   node.properties.ariaLabel ||
@@ -81,7 +118,8 @@ const nameLink = node => {
 const isLink = node => node?.type === 'link'
 
 const separateLinks = tree => {
-  visit(tree, 'paragraph', node => {
+  visit(tree, node => {
+    if (!node.children) return
     node.children = node.children.flatMap((child, index) =>
       isLink(child) && isLink(node.children[index + 1])
         ? [child, space()]
@@ -99,7 +137,7 @@ const joinLines = heading =>
 
 const separateBlocks = cell =>
   visit(cell, 'element', (node, index, parent) => {
-    if (!parent || !CELL_BLOCK.test(node.tagName)) return
+    if (!parent || !CELL_BLOCKS.has(node.tagName)) return
     node.tagName = 'span'
     parent.children.splice(index, 0, space())
     return index + 2

@@ -41,14 +41,13 @@ describe('htmlToMarkdown', () => {
     )
   })
 
-  test('keeps a heading with a line break on one line', () => {
-    expect(convert('<h1>The web,<br/>ready for AI</h1>')).toBe(
-      '# The web, ready for AI'
-    )
-    expect(convert('<h2><span>One<br/>two<br/>three</span></h2>')).toBe(
-      '## One two three'
-    )
-  })
+  test.each(['h1', 'h2', 'h3', 'h4', 'h5', 'h6'])(
+    'keeps a %s with a line break on one line',
+    tag => {
+      const marks = '#'.repeat(Number(tag[1]))
+      expect(convert(`<${tag}>One<br/>two</${tag}>`)).toBe(`${marks} One two`)
+    }
+  )
 
   test('keeps a code example exactly as it is, with its language', () => {
     const code = 'if (a &lt; b) {\n\n  run("<!-- x -->")\n}'
@@ -76,11 +75,76 @@ describe('htmlToMarkdown', () => {
   })
 
   test('separates the blocks inside a table cell', () => {
-    expect(
-      convert(
-        '<table><tr><th>Feature</th></tr><tr><td>WebP<div>Sent by the CDN.</div><p>Automatic.</p></td></tr></table>'
-      )
-    ).toContain('| WebP Sent by the CDN. Automatic. |')
+    const markdown = convert(
+      '<table><tr><th>Feature<div>Note</div></th></tr><tr><td>WebP<div>Sent by the CDN.</div><p>Automatic.</p><li>Listed.</li></td></tr></table>'
+    )
+    expect(markdown).toMatch(/\| Feature Note\s+\|/)
+    expect(markdown).toMatch(
+      /\| WebP Sent by the CDN\. Automatic\. Listed\.\s+\|/
+    )
+  })
+
+  test('keeps every block inside a table cell as text', () => {
+    const blocks = [
+      'address',
+      'article',
+      'aside',
+      'blockquote',
+      'center',
+      'dd',
+      'dir',
+      'div',
+      'dl',
+      'dt',
+      'figcaption',
+      'figure',
+      'footer',
+      'form',
+      'h1',
+      'h2',
+      'h3',
+      'h4',
+      'h5',
+      'h6',
+      'header',
+      'hgroup',
+      'hr',
+      'legend',
+      'li',
+      'main',
+      'nav',
+      'ol',
+      'p',
+      'pre',
+      'section',
+      'summary',
+      'table',
+      'ul'
+    ]
+    const html = blocks
+      .map(tag => {
+        if (tag === 'hr') return '<hr>'
+        if (tag === 'ul' || tag === 'ol' || tag === 'dir') {
+          return `<${tag}><li>${tag}</li></${tag}>`
+        }
+        if (tag === 'dl' || tag === 'dd' || tag === 'dt') {
+          return `<dl><${tag === 'dl' ? 'dd' : tag}>${tag}</${
+            tag === 'dl' ? 'dd' : tag
+          }></dl>`
+        }
+        if (tag === 'table') return `<table><tr><td>${tag}</td></tr></table>`
+        return `<${tag}>${tag}</${tag}>`
+      })
+      .join('')
+    const row = convert(`<table><tr><td>Go${html}</td></tr></table>`)
+      .split('\n')
+      .find(line => line.startsWith('| Go'))
+    expect(row).toBeTruthy()
+    for (const tag of blocks) {
+      if (tag === 'hr') continue
+      expect(row, tag).toMatch(new RegExp(`\\b${tag}\\b`))
+    }
+    expect(row).not.toMatch(/[#>`*-]|\d+\)/)
   })
 
   test('keeps the code inside a labelled panel', () => {
@@ -117,7 +181,14 @@ describe('htmlToMarkdown', () => {
           '<svg role="img" aria-label="Hidden drawing" aria-hidden="true"></svg>',
           '<script>run()</script>',
           '<style>p{}</style>',
-          '<img alt="Placeholder" src="data:image/gif;base64,R0lGOD"/>'
+          '<img alt="Placeholder" src="data:image/gif;base64,R0lGOD"/>',
+          '<input type="checkbox" checked>',
+          '<textarea>secret</textarea>',
+          '<select><option>secret</option></select>',
+          '<canvas>secret</canvas>',
+          '<noscript>secret</noscript>',
+          '<dialog open>secret</dialog>',
+          '<template>secret</template>'
         ].join('')
       )
     ).toBe('Body')
@@ -152,6 +223,23 @@ describe('htmlToMarkdown', () => {
     expect(
       convert('<span><a href="/a">A</a></span><span><a href="/b">B</a></span>')
     ).toBe(links)
+    expect(
+      convert(
+        '<table><tr><td><a href="/a">A</a><a href="/b">B</a></td></tr></table>'
+      )
+    ).toContain(`| ${links} |`)
+    expect(convert('<h2><a href="/a">A</a><a href="/b">B</a></h2>')).toBe(
+      `## ${links}`
+    )
+  })
+
+  test('keeps an image and makes its address absolute', () => {
+    expect(
+      convert('<img role="img" aria-label="Logo" alt="Logo" src="/a.png"/>')
+    ).toBe('![Logo](https://microlink.io/a.png)')
+    expect(
+      convert('<img alt="Logo" src="https://cdn.example.com/a.png"/>')
+    ).toBe('![Logo](https://cdn.example.com/a.png)')
   })
 
   test('makes every URL absolute and leaves other elements without one', () => {
