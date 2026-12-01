@@ -96,22 +96,18 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
   )('keeps --%s.%s in the request', async (product, flag) => {
     const options = PRODUCTS[product]
     const [[option, value]] = Object.entries(options)
-    const nested =
-      option === 'data'
-        ? { data: { [product]: { ...value[product], [flag]: 'a b' } } }
-        : { [option]: { [flag]: 'a b' } }
+    const nested = {
+      [option]: ['data', 'insights'].includes(option)
+        ? { ...value, [product]: { ...value[product], [flag]: 'a b' } }
+        : { [flag]: 'a b' }
+    }
     const argv = toShellArguments(mqlCode('https://a.com', nested).CLI)
-    if (option === 'insights') {
-      expect(argv[0]).toBe('https://a.com')
-    } else if (option !== 'data' || flag === 'selector') {
+    if (option !== 'data' || flag === 'selector') {
       expect(argv.slice(0, 2)).toEqual([product, 'https://a.com'])
       expect(argv).toContain(`--${flag}`)
     }
     expect(await sentBy(argv)).toEqual(
-      expectedParams(
-        'https://a.com',
-        option === 'insights' ? nested : { ...nested, meta: false }
-      )
+      expectedParams('https://a.com', { ...nested, meta: false })
     )
 
     const clashing = { ...options, [flag]: 'a b' }
@@ -159,6 +155,17 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
     expect(argv[0]).toBe('screenshot')
     expect(await sentBy(argv)).toEqual(
       expectedParams('https://a.com', { ...options, meta: false })
+    )
+  })
+
+  test('escapes the control characters that a shell does not paste', async () => {
+    const options = { styles: '\t\r\x7f\x85\n!' }
+    const { CLI } = mqlCode('https://a.com', options)
+    expect(CLI).toContain("$'\\x09''")
+    expect(CLI).toContain("$'\\x0d''")
+    expect(CLI).toContain("$'\\x7f''\x85\n!'")
+    expect(await sentBy(toShellArguments(CLI))).toEqual(
+      expectedParams('https://a.com', options)
     )
   })
 
