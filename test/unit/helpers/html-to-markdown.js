@@ -63,12 +63,13 @@ describe('htmlToMarkdown', () => {
   })
 
   test('writes a table as a Markdown table, with the labels of its icons', () => {
-    const icon = label =>
-      `<span role="img" aria-label="${label}"><svg aria-hidden="true"></svg></span>`
+    const icon = (label, content) =>
+      `<span role="img" aria-label="${label}">${content}</span>`
     const markdown = convert(
       `<table><thead><tr><th>Feature</th><th>A</th><th>B</th></tr></thead><tbody><tr><td>PDF</td><td>${icon(
-        'Yes'
-      )}</td><td>${icon('No')}</td></tr></tbody></table>`
+        'Yes',
+        '<svg aria-hidden="true"></svg>'
+      )}</td><td>${icon('No', '-')}</td></tr></tbody></table>`
     )
     expect(markdown).toMatch(/^\| Feature +\| A +\| B +\|\n/)
     expect(markdown).toMatch(/\| PDF +\| Yes +\| No +\|$/)

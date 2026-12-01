@@ -51,8 +51,7 @@ const space = () => text(' ')
 const hasText = node => Boolean(toString(node).trim())
 
 const isLabelledImage = node =>
-  Boolean(node.properties.role?.includes('img')) &&
-  (node.tagName === 'svg' || !hasText(node))
+  Boolean(node.properties.role?.includes('img')) && !select('pre', node)
 
 const imageLabel = node =>
   node.properties.ariaLabel ||
