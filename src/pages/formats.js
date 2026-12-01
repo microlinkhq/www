@@ -155,7 +155,7 @@ const FAQs = props => (
 export const Head = () => (
   <Meta
     title='Formats'
-    description='Supported formats by Microlink up to date.'
+    description='See the file formats tested with the Microlink API. A table lists the type of each file and its results for size, height and width.'
   />
 )
 
