@@ -269,7 +269,7 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
       ...argvSource.match(/string:\s*\[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)
     ].map(match => match[1])
     const handled = helperSource
-      .match(/const CLI_STRING_OPTION =\n {2}\/\^\(\?:([^)]+)\)\$\//)[1]
+      .match(/const CLI_STRING_OPTION =\s*\/\^\(\?:([^)]+)\)\$\//)[1]
       .split('|')
 
     expect(handled.sort()).toEqual(declared.sort())
