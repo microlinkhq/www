@@ -39,7 +39,20 @@ describe('vercel redirects', () => {
     expect(
       middleware(new Request('https://microlink.io/pricing'))
     ).toBeUndefined()
-    expect(fs.existsSync('src/pages/payment/update.js')).toBe(false)
+  })
+
+  test('/payment sends old checkout links to the dashboard', () => {
+    ;['/payment', '/payment.md'].forEach(source => {
+      expect(redirectFrom(source)).toEqual({
+        source,
+        destination: 'https://dashboard.microlink.io/',
+        statusCode: 302
+      })
+    })
+  })
+
+  test('the payment pages are gone', () => {
+    expect(fs.existsSync('src/pages/payment')).toBe(false)
   })
 
   test('/tos and its markdown twin move permanently to /terms', () => {
