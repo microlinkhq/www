@@ -52,6 +52,7 @@
 - [pdf › width](https://microlink.io/docs/api/parameters/pdf/width.md): Set a custom paper width for your PDF generation using pixels, inches, or other CSS units. Fine-tune the horizontal dimensions of your website-to-PDF conversions.
 - [ping](https://microlink.io/docs/api/parameters/ping.md): Validate the accessibility of all URLs extracted in the response payload. The ping parameter verifies that links to images, videos, or audio are publicly reachable.
 - [prerender](https://microlink.io/docs/api/parameters/prerender.md): Optimize how content is fetched from the target URL by choosing between a headless browser or a simple HTTP request.
+- [prompt](https://microlink.io/docs/api/parameters/prompt.md): Describe the data you want in plain language and get back working Microlink function code, already run against the page, with its result.
 - [proxy](https://microlink.io/docs/api/parameters/proxy.md): Bypass IP rate limits, CAPTCHAs, and regional restrictions using high-quality proxy rotation.
 - [proxy › location](https://microlink.io/docs/api/parameters/proxy/location.md): Route the request through a proxy IP in a specific country to fetch region-specific content.
 - [proxy › url](https://microlink.io/docs/api/parameters/proxy/url.md): Set your own HTTP proxy server for Microlink to use when it loads a page. Pass its host, port, username and password in one URL.

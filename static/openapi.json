@@ -533,6 +533,18 @@
             }
           },
           {
+            "name": "prompt",
+            "in": "query",
+            "required": false,
+            "description": "Describe the data you want in plain language and get back working Microlink function code, already run against the page, with its result. Requires an API key (free plan included).",
+            "schema": {
+              "type": "string"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/prompt"
+            }
+          },
+          {
             "name": "proxy",
             "in": "query",
             "required": false,
@@ -1251,6 +1263,7 @@
               "EPAGERANGE",
               "EPDFTOOLARGE",
               "EPRO",
+              "EPROMPT",
               "EPROXY",
               "EPROXYNEEDED",
               "ERATE",
