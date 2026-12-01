@@ -98,7 +98,7 @@ describe('recipe pages', () => {
         ({ path }) => path === '/recipes/new-provider'
       )
       expect(context.metaDescription).toBe(
-        'Example recipe for example.com. JavaScript code for the Microlink SDK, with an example URL.'
+        'Example recipe for example.com. JavaScript code for the Microlink SDK, with an example request.'
       )
     } finally {
       delete recipes.newProvider

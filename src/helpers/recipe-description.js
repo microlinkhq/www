@@ -2,7 +2,7 @@ const MIN_LENGTH = 70
 const MAX_LENGTH = 160
 
 const CODE_DETAILS =
-  'JavaScript code for the Microlink SDK, with an example URL.'
+  'JavaScript code for the Microlink SDK, with an example request.'
 
 export const RECIPE_DESCRIPTIONS = {
   amazon:

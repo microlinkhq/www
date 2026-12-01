@@ -28,7 +28,7 @@ describe('recipeMetaDescription', () => {
 
   test('names the site of a new provider recipe', () => {
     expect(recipeMetaDescription(provider)).toBe(
-      'Example recipe for example.com. JavaScript code for the Microlink SDK, with an example URL.'
+      'Example recipe for example.com. JavaScript code for the Microlink SDK, with an example request.'
     )
   })
 
@@ -43,7 +43,7 @@ describe('recipeMetaDescription', () => {
     'extends the short description %j of a new feature recipe',
     (description, sentence) => {
       expect(recipeMetaDescription({ ...feature, description })).toBe(
-        `${sentence} JavaScript code for the Microlink SDK, with an example URL.`
+        `${sentence} JavaScript code for the Microlink SDK, with an example request.`
       )
     }
   )
@@ -62,13 +62,13 @@ describe('recipeMetaDescription', () => {
     'names a new feature recipe when its description is %j',
     description => {
       expect(recipeMetaDescription({ ...feature, description })).toBe(
-        'Links recipe. JavaScript code for the Microlink SDK, with an example URL.'
+        'Links recipe. JavaScript code for the Microlink SDK, with an example request.'
       )
     }
   )
 
   test('keeps the shortest fallback long enough', () => {
-    const text = recipeMetaDescription({ ...feature, name: 'PDF' })
+    const text = recipeMetaDescription({ ...feature, name: 'X' })
     expect(text.length).toBeGreaterThanOrEqual(70)
   })
 })
