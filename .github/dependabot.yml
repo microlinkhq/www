@@ -13,6 +13,18 @@ updates:
       - dependency-name: "*"
         update-types:
           - version-update:semver-patch
+      - dependency-name: react
+        versions:
+          - ">=19"
+      - dependency-name: react-dom
+        versions:
+          - ">=19"
+      - dependency-name: remark-gfm
+        versions:
+          - ">=4"
+      - dependency-name: cssnano-preset-advanced
+        versions:
+          - ">=10"
   - package-ecosystem: github-actions
     directory: "/"
     patterns:
