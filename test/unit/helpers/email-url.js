@@ -1,31 +1,15 @@
-import { expect, describe, it, vi, beforeAll, afterAll } from 'vitest'
+import { expect, test } from 'vitest'
 
-import { emailUrl } from '../../../src/helpers/email-url.js'
+import { emailUrl } from '../../../src/helpers/email-url'
 
-describe('emailUrl', () => {
-  beforeAll(() => vi.stubGlobal('navigator', { userAgent: 'Node.js/lts' }))
-  afterAll(() => vi.unstubAllGlobals())
-
-  describe('.paymentError', () => {
-    it('with error', () => {
-      const error = new Error('oh no')
-      error.stack =
-        'Error: oh no\n    at Context.<anonymous> (/path/to/test/helpers/email-url.js:10:19)\n    at processImmediate (internal/timers.js:456:21)'
-
-      const url = emailUrl.paymentError({
-        subject: 'Error during checkout',
-        error
-      })
-
-      expect(url).toMatchSnapshot()
-    })
-
-    it('without error', () => {
-      const url = emailUrl.paymentError({
-        subject: 'Error during checkout'
-      })
-
-      expect(url).toMatchSnapshot()
-    })
-  })
+test('paymentError asks for help with checkout', () => {
+  const url = new URL(
+    emailUrl.paymentError({ subject: 'Error during checkout' })
+  )
+  expect(url.protocol).toBe('mailto:')
+  expect(decodeURIComponent(url.pathname)).toBe('hello@microlink.io')
+  expect(url.searchParams.get('subject')).toBe('Error during checkout')
+  expect(url.searchParams.get('body')).toBe(
+    "Hello,\n\nSomething didn't work during checkout.\n\nCan you assist me?"
+  )
 })

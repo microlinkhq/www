@@ -12,9 +12,7 @@ import { renderMarkup } from '../../../../utils/render-markup'
 
 vi.mock('components/hook/use-site-meta', () => ({
   useSiteMetadata: () => ({
-    canonicalUrl: 'https://microlink.io',
-    paymentApiKey: 'key',
-    paymentEndpoint: 'https://api.microlink.io'
+    canonicalUrl: 'https://microlink.io'
   })
 }))
 

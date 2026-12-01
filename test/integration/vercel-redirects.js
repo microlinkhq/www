@@ -15,6 +15,17 @@ describe('vercel redirects', () => {
     expect([301, 302]).toContain(redirect.statusCode)
   })
 
+  test('/payment/update sends old links to billing in the dashboard', () => {
+    ;['/payment/update', '/payment/update.md'].forEach(source => {
+      expect(redirectFrom(source)).toEqual({
+        source,
+        destination: 'https://dashboard.microlink.io/billing',
+        statusCode: 302
+      })
+    })
+    expect(fs.existsSync('src/pages/payment/update.js')).toBe(false)
+  })
+
   test('/tos and its markdown twin move permanently to /terms', () => {
     expect(redirectFrom('/tos')).toEqual({
       source: '/tos',

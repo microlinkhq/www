@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
-import { describe, expect, test, vi } from 'vitest'
+import { describe, expect, test } from 'vitest'
 
 const require = createRequire(import.meta.url)
 
@@ -13,11 +13,15 @@ const installedOgVersion = JSON.parse(
 
 describe('og image version', () => {
   test('siteMetadata exposes the installed @microlink/og version', () => {
-    for (const key of ['STRIPE_KEY', 'PAYMENT_API_KEY', 'PAYMENT_ENDPOINT']) {
-      vi.stubEnv(key, process.env[key] || 'stub')
-    }
     const { siteMetadata } = require(path.join(process.cwd(), 'gatsby-config'))
     expect(siteMetadata.ogImageVersion).toBe(installedOgVersion)
+  })
+
+  test('siteMetadata never exposes a payment or Stripe setting', () => {
+    const { siteMetadata } = require(path.join(process.cwd(), 'gatsby-config'))
+    expect(
+      Object.keys(siteMetadata).filter(key => /payment|stripe/i.test(key))
+    ).toEqual([])
   })
 
   test('the site metadata query selects ogImageVersion', () => {

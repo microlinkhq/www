@@ -3,23 +3,12 @@ const encode = ({ to, subject, body }) =>
     subject
   )}&body=${encodeURIComponent(body)}`
 
-const paymentError = ({ subject, error }) => {
-  let body =
-    "Hello,\n\nSomething didn't work while updating my payment details."
-
-  if (error) {
-    body += `\n\nThe error is:\n\n\`${error.stack}\``
-    body += `\n\nMy browser is:\n\n\`${navigator.userAgent}\``
-  }
-
-  body += '\n\nCan you assist me?'
-
-  return encode({
+const paymentError = ({ subject }) =>
+  encode({
     to: 'hello@microlink.io',
     subject,
-    body
+    body: "Hello,\n\nSomething didn't work during checkout.\n\nCan you assist me?"
   })
-}
 
 export const emailUrl = {
   encode,

@@ -259,6 +259,16 @@
       "statusCode": 302
     },
     {
+      "source": "/payment/update",
+      "destination": "https://dashboard.microlink.io/billing",
+      "statusCode": 302
+    },
+    {
+      "source": "/payment/update.md",
+      "destination": "https://dashboard.microlink.io/billing",
+      "statusCode": 302
+    },
+    {
       "source": "/tos",
       "destination": "/terms"
     },
