@@ -25,6 +25,10 @@ const URL_PROPERTIES = ['href', 'src']
 
 const HEADING = /^h[1-6]$/
 
+const TABLE_CELL = /^t[dh]$/
+
+const CELL_BLOCK = /^(div|li|p)$/
+
 const MARKDOWN_OPTIONS = {
   bullet: '-',
   extensions: [gfmTableToMarkdown(), gfmStrikethroughToMarkdown()]
@@ -93,6 +97,14 @@ const joinLines = heading =>
     return SKIP
   })
 
+const separateBlocks = cell =>
+  visit(cell, 'element', (node, index, parent) => {
+    if (!parent || !CELL_BLOCK.test(node.tagName)) return
+    node.tagName = 'span'
+    parent.children.splice(index, 0, space())
+    return index + 2
+  })
+
 const resolveUrls = ({ properties }, pageUrl) => {
   for (const name of URL_PROPERTIES) {
     if (name in properties && URL.canParse(properties[name], pageUrl)) {
@@ -109,6 +121,7 @@ const clean = (node, pageUrl) => {
   node.children.filter(isElement).forEach(child => clean(child, pageUrl))
   nameLink(node)
   if (HEADING.test(node.tagName)) joinLines(node)
+  if (TABLE_CELL.test(node.tagName)) separateBlocks(node)
   resolveUrls(node, pageUrl)
 }
 

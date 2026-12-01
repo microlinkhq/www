@@ -75,6 +75,14 @@ describe('htmlToMarkdown', () => {
     expect(markdown).toMatch(/\| PDF +\| Yes +\| No +\|$/)
   })
 
+  test('separates the blocks inside a table cell', () => {
+    expect(
+      convert(
+        '<table><tr><th>Feature</th></tr><tr><td>WebP<div>Sent by the CDN.</div><p>Automatic.</p></td></tr></table>'
+      )
+    ).toContain('| WebP Sent by the CDN. Automatic. |')
+  })
+
   test('keeps the code inside a labelled panel', () => {
     expect(
       convert(
