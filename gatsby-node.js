@@ -41,6 +41,7 @@ const {
 const { cardKey, reuseRenderedCards } = require('./src/helpers/og-card-cache')
 const { OG_IMAGE_VERSION } = require('./src/helpers/og-image-version')
 const { contentLastModified } = require('./src/helpers/content-last-modified')
+const { recipeCode } = require('./src/helpers/recipe-code')
 
 const RECIPES_BY_FEATURES_KEYS = Object.keys(
   require('@microlink/recipes/by-feature')
@@ -429,43 +430,6 @@ exports.createPages = ({ graphql, actions }) => {
   ])
 }
 
-const toSdkSource = source =>
-  source
-    .replace(
-      /const \{ data \} = await mql\(/g,
-      'const data = await microlink.metadata('
-    )
-    .replace(
-      /const result = await mql\(/g,
-      'const result = await microlink.metadata('
-    )
-    .replace(/\bmql\(/g, 'microlink.metadata(')
-
-const SDK_PREAMBLE = `import createClient from 'microlink.io'
-
-const microlink = createClient()`
-
-const getDataCode = (recipe, { name }) => `${SDK_PREAMBLE}
-
-const ${name} = ${toSdkSource(recipe.toString())}
-
-const result = await ${name}('${recipe.meta.examples[0]}')
-
-console.log(result)`
-
-const getFunctionCode = (recipe, { name }) => `${SDK_PREAMBLE}
-
-const code = ${recipe.code}
-
-const ${name} = (url, props) => microlink.function(url, code, props)
-
-const { value } = await ${name}('${recipe.meta.examples[0]}')
-
-console.log(value)`
-
-const getCode = (recipe, { name }) =>
-  (recipe.code ? getFunctionCode : getDataCode)(recipe, { name })
-
 const createRecipesPages = async ({ createPage, recipes }) => {
   const pages = map(recipes, async (recipe, recipeName) => {
     const slug = kebabCase(recipeName)
@@ -478,7 +442,7 @@ const createRecipesPages = async ({ createPage, recipes }) => {
       ? `Interact with ${domain}`
       : recipe.meta.description
 
-    const code = getCode(recipe, { name: recipeName })
+    const code = recipeCode(recipe, { name: recipeName })
 
     return createPage({
       path: route,
