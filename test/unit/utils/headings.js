@@ -7,11 +7,15 @@ const toHeadings = levels => levels.map(level => ({ level }))
 test('headingsOf reads the level and text of every heading in order', () => {
   const markup =
     '<header><p>intro</p></header><h1 class="a">Page <b>title</b></h1>' +
-    '<section><h3><style>.b{}</style> Step\n</h3></section><h2>End</h2>'
+    '<section><h3><style>.b{}</style> Step\n</h3></section><h2>End</h2>' +
+    '<h4>Four</h4><h5>Five</h5><h6>Six</h6>'
   expect(headingsOf(markup)).toEqual([
     { level: 1, text: 'Page title' },
     { level: 3, text: 'Step' },
-    { level: 2, text: 'End' }
+    { level: 2, text: 'End' },
+    { level: 4, text: 'Four' },
+    { level: 5, text: 'Five' },
+    { level: 6, text: 'Six' }
   ])
 })
 

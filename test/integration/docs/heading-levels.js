@@ -77,12 +77,45 @@ test('reads the headings of imported content', () => {
   )
 })
 
+test.each([1, 2, 3, 4, 5, 6])(
+  'reads forwardedAs h%s over a different component name',
+  level => {
+    const other = level === 1 ? 2 : 1
+    expect(
+      componentLevel({
+        name: `H${other}`,
+        attributes: [{ name: 'forwardedAs', value: `h${level}` }]
+      })
+    ).toBe(level)
+  }
+)
+
+test.each([1, 2, 3, 4, 5, 6])('reads an H%s component by its name', level => {
+  expect(componentLevel({ name: `H${level}`, attributes: [] })).toBe(level)
+})
+
 test.each([
   ['forwardedAs', 'api/parameters/screenshot/overlay.md', 'browser'],
   ['its own level', 'api/basics/format.md', 'status']
 ])('reads a heading component by %s', (_, file, text) => {
   const [heading] = contentHeadings(path.join(DOCS, file))
   expect(heading).toEqual({ level: 2, text })
+})
+
+test.each([
+  ['its own H3', 'api/parameters/function.md', 'page', 3],
+  ['forwardedAs h3', 'guides/embed/sdk.md', 'React', 3]
+])('reads %s from the page', (_, file, text, level) => {
+  expect(contentHeadings(path.join(DOCS, file))).toEqual(
+    expect.arrayContaining([{ level, text }])
+  )
+})
+
+test('ignores an h1 written inside a code sample', () => {
+  const texts = contentHeadings(path.join(DOCS, 'guides/embed/iframe.md')).map(
+    ({ text }) => text
+  )
+  expect(texts.some(text => text.includes('escapeHtml(title)'))).toBe(false)
 })
 
 test.each(pages)('docs/%s never skips a heading level', file => {
