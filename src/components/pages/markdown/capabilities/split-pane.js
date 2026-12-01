@@ -94,7 +94,6 @@ export const CapSplitPane = ({
           <WordCountBadge
             css={theme({
               fontSize: 0,
-              color: 'black60',
               flexBasis: ['100%', '100%', 'auto', 'auto'],
               textAlign: 'center'
             })}
@@ -171,7 +170,6 @@ export const CapSplitPane = ({
           <WordCountBadge
             css={theme({
               fontSize: 0,
-              color: 'black60',
               flexBasis: ['100%', '100%', 'auto', 'auto'],
               textAlign: 'center'
             })}

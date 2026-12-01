@@ -190,7 +190,7 @@ export const WordCountBadge = styled('span')`
   ${theme({
     fontSize: '11px',
     fontFamily: 'sans',
-    color: 'black40',
+    color: 'black60',
     letterSpacing: 0,
     fontWeight: 'bold',
     flexShrink: 0
