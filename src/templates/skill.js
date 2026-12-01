@@ -237,18 +237,35 @@ const SkillTemplate = ({ pageContext }) => {
             }}
           />
 
-          {details && (
+          {details.length > 0 && (
             <Box css={theme({ pt: 4 })}>
               <SectionTitle>How it works</SectionTitle>
-              <Text
-                as='p'
+              <Flex
+                as='ul'
                 css={theme({
+                  flexDirection: 'column',
+                  gap: 2,
+                  listStyle: 'disc',
+                  m: 0,
+                  p: 0,
                   pt: 3,
-                  color: 'black60'
+                  pl: 3
                 })}
               >
-                {details}
-              </Text>
+                {details.map(sentence => (
+                  <Text
+                    as='li'
+                    key={sentence}
+                    css={theme({
+                      color: 'black60',
+                      textWrap: 'pretty',
+                      '&::marker': { color: 'black40' }
+                    })}
+                  >
+                    {sentence}
+                  </Text>
+                ))}
+              </Flex>
             </Box>
           )}
 
