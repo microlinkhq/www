@@ -77,6 +77,10 @@ const expectedParams = (url, { headers, ...options }) => ({
 
 afterEach(() => vi.unstubAllGlobals())
 
+test('leaves out the CLI example when the shell cannot send its URL', () => {
+  expect(mqlCode('https://a.com/\0')).not.toHaveProperty('CLI')
+})
+
 describe('the microlink.io CLI sends what the CLI example shows', () => {
   test.each(Object.entries(PRODUCTS))(
     'uses the %s command',
@@ -123,6 +127,12 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
     [{ meta: true, screenshot: true }],
     [{ meta: { title: true }, data: { title: { selector: 'h1' } } }],
     [{ screenshot: true, pdf: { format: 'A4' } }],
+    [{ screenshot: true, filter: 'title' }],
+    [{ screenshot: true, video: true }],
+    [{ pdf: true, audio: true }],
+    [{ pdf: true, palette: true }],
+    [{ iframe: true, function: '() => 1' }],
+    [{ insights: TECHNOLOGIES, data: { title: { selector: 'h1' } } }],
     [{ screenshot: {}, ttl: '1d' }],
     [{ screenshot: { overlay: { browser: 'dark' }, type: 'png' } }],
     [{ pdf: { margin: { top: '1cm' } } }],
@@ -149,7 +159,8 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
     const options = {
       screenshot: { fullPage: true, omitBackground: false },
       viewport: { width: 1280, isMobile: true },
-      filter: 'screenshot',
+      pdf: false,
+      ttl: '1d',
       screenshotLabel: 'a',
       prerenderedtype: 'a',
       headers: { 'Accept-Language': 'es' }
@@ -175,7 +186,7 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
   test('sends extract rules and options', async () => {
     const options = {
       data: { "it's": [{ selector: '007', attr: ['"a"', ''] }] },
-      filter: 'title'
+      ttl: '1d'
     }
     const argv = toShellArguments(mqlCode('https://a.com', options).CLI)
     expect(argv.slice(0, 3)).toEqual(['extract', 'https://a.com', '--data'])
@@ -216,6 +227,8 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
       'trace',
       'trace-full'
     ].map(name => ({ screenshot: true, [name]: 'a' })),
+    { device: 'a\0' },
+    { 'a\0': 'a' },
     { 'a\n=b': 'a' },
     { screenshot: true, embed: 'screenshot' },
     { screenshot: true, embed: 'screenshot.url' },

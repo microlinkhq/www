@@ -650,7 +650,7 @@ const IDENTIFIER = /^[a-z_]\w*$/i
 const toPythonString = value => {
   const string = String(value)
   const isReadableInTripleQuotes =
-    /["'\n]/.test(string) && !/[\\\r]|'''|'$/.test(string)
+    /["'\n]/.test(string) && !/[\\\r\0]|'''|'$/.test(string)
   return isReadableInTripleQuotes ? `'''${string}'''` : JSON.stringify(string)
 }
 
@@ -675,7 +675,7 @@ const toRubyString = value => {
 
 const toGoString = value => {
   const string = String(value)
-  return /["\\\n]/.test(string) && !/[`\r\uFEFF]/.test(string)
+  return /["\\\n]/.test(string) && !/[`\r\0\uFEFF]/.test(string)
     ? `\`${string}\``
     : JSON.stringify(string).replaceAll('\uFEFF', '\\uFEFF')
 }
@@ -703,19 +703,19 @@ const CLI_CONTENT_FLAGS = ['selector', 'selectorAll', 'type']
 const toCliContent = method => ({
   prefix: `data.${method}`,
   defaults: { [`data.${method}.attr`]: method },
-  flags: CLI_CONTENT_FLAGS
+  flags: new Set(CLI_CONTENT_FLAGS)
 })
 
 const toCliCollection = method => ({
   prefix: `data.${method}`,
   defaults: flattenObject(COLLECTION_METHODS[method], `data.${method}`),
-  flags: [...CLI_CONTENT_FLAGS, 'attr']
+  flags: new Set([...CLI_CONTENT_FLAGS, 'attr'])
 })
 
 const CLI_PRODUCTS = {
   screenshot: {
     prefix: 'screenshot',
-    flags: [
+    flags: new Set([
       'fullPage',
       'type',
       'overlay',
@@ -726,11 +726,11 @@ const CLI_PRODUCTS = {
       'animated',
       'palette',
       'quality'
-    ]
+    ])
   },
   pdf: {
     prefix: 'pdf',
-    flags: [
+    flags: new Set([
       'format',
       'margin',
       'scale',
@@ -739,20 +739,20 @@ const CLI_PRODUCTS = {
       'width',
       'height',
       'printBackground'
-    ]
+    ])
   },
-  embed: { prefix: 'iframe', flags: ['maxWidth', 'maxHeight'] },
-  video: { prefix: 'video', flags: [] },
-  audio: { prefix: 'audio', flags: [] },
+  embed: { prefix: 'iframe', flags: new Set(['maxWidth', 'maxHeight']) },
+  video: { prefix: 'video', flags: new Set() },
+  audio: { prefix: 'audio', flags: new Set() },
   technologies: {
     prefix: 'insights.technologies',
     defaults: { 'insights.lighthouse': false },
-    flags: []
+    flags: new Set()
   },
   lighthouse: {
     prefix: 'insights.lighthouse',
     defaults: { 'insights.technologies': false },
-    flags: ['onlyCategories', 'onlyAudits', 'skipAudits', 'output']
+    flags: new Set(['onlyCategories', 'onlyAudits', 'skipAudits', 'output'])
   },
   markdown: toCliContent('markdown'),
   html: toCliContent('html'),
@@ -763,10 +763,9 @@ const CLI_PRODUCTS = {
 }
 
 const toCliProductFlags = ({ prefix, defaults = {}, flags }, params) => {
-  const names = Object.keys(params)
   const isOwn = name => name === prefix || name.startsWith(`${prefix}.`)
-  if (!names.some(isOwn)) return
-  if (!Object.keys(defaults).every(name => names.includes(name))) return
+  if (!Object.keys(params).some(isOwn)) return
+  if (!Object.keys(defaults).every(name => name in params)) return
 
   const productFlags = {}
   for (const [name, value] of Object.entries(params)) {
@@ -774,17 +773,31 @@ const toCliProductFlags = ({ prefix, defaults = {}, flags }, params) => {
     if (defaults[name] === value || (name === prefix && value === true)) {
       continue
     }
-    if (isOwn(name) && flags.includes(flag)) productFlags[flag] = value
-    else if (isOwn(name) || flags.includes(name)) return
+    if (isOwn(name) && flags.has(flag)) productFlags[flag] = value
+    else if (isOwn(name) || flags.has(name)) return
     else productFlags[name] = value
   }
   return productFlags
 }
 
+const CLI_OUTPUT_OPTIONS = [
+  'screenshot',
+  'pdf',
+  'video',
+  'audio',
+  'iframe',
+  'insights',
+  'data',
+  'function',
+  'palette',
+  'filter'
+]
+
 const toCliCommand = options => {
   const apiFlags = { flags: flattenObject(options) }
   const { meta = false, ...rest } = options
   if (meta !== false) return apiFlags
+  if (CLI_OUTPUT_OPTIONS.filter(name => rest[name]).length > 1) return apiFlags
 
   const calls = translateToSdkCalls(rest)
   if (calls.length !== 1) return apiFlags
@@ -817,11 +830,11 @@ const isSentByCli = ([name, value]) => {
 }
 
 const toCliFlag = ([name, value]) => {
-  if (value === true) return toShellArgument(`--${name}`)
+  if (value === true) return [`--${name}`]
   const string = String(value)
   return string.startsWith('-')
-    ? toShellArgument(`--${name}=${string}`)
-    : `${toShellArgument(`--${name}`)} ${toShellArgument(string)}`
+    ? [`--${name}=${string}`]
+    : [`--${name}`, string]
 }
 
 const generateCliCommand = (url, { apiKey, ...options }) => {
@@ -829,16 +842,16 @@ const generateCliCommand = (url, { apiKey, ...options }) => {
   const entries = Object.entries(flags)
   if (!entries.every(isSentByCli)) return
 
-  return [
-    'microlink',
+  const args = [
     method,
-    toShellArgument(url),
-    data && toCliFlag(['data', JSON.stringify(data)]),
-    ...entries.map(toCliFlag),
-    apiKey && toCliFlag(['api-key', apiKey])
-  ]
-    .filter(Boolean)
-    .join(' ')
+    url,
+    ...(data ? toCliFlag(['data', JSON.stringify(data)]) : []),
+    ...entries.flatMap(toCliFlag),
+    ...(apiKey ? toCliFlag(['api-key', apiKey]) : [])
+  ].filter(Boolean)
+  if (args.some(arg => arg.includes('\0'))) return
+
+  return ['microlink', ...args.map(toShellArgument)].join(' ')
 }
 
 /**
