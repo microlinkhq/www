@@ -54,7 +54,9 @@ const data = await microlink.screenshot('https://github.com', {
 
   test('should handle additional options in CLI', () => {
     const result = mqlCode(testUrl, { screenshot: true, fullPage: true })
-    expect(result.CLI).toBe('microlink https://github.com&screenshot&fullPage')
+    expect(result.CLI).toBe(
+      "microlink 'https://github.com&screenshot&fullPage'"
+    )
   })
 
   test('nested objects support in CLI', () => {
@@ -63,7 +65,7 @@ const data = await microlink.screenshot('https://github.com', {
       fullPage: true
     })
     expect(result.CLI).toBe(
-      'microlink https://github.com&screenshot.type=jpeg&screenshot.quality=100&fullPage'
+      "microlink 'https://github.com&screenshot.type=jpeg&screenshot.quality=100&fullPage'"
     )
   })
 
@@ -89,7 +91,7 @@ const data = await microlink.screenshot('https://github.com', {
 
   test('should handle string options in CLI', () => {
     const result = mqlCode(testUrl, { viewport: '1920x1080' })
-    expect(result.CLI).toBe('microlink https://github.com&viewport=1920x1080')
+    expect(result.CLI).toBe("microlink 'https://github.com&viewport=1920x1080'")
   })
 
   test('should handle quotes in CLI parameter values', () => {
@@ -98,7 +100,7 @@ const data = await microlink.screenshot('https://github.com', {
       scripts: ['https://code.jquery.com/jquery-3.5.0.min.js']
     })
     expect(result.CLI).toBe(
-      'microlink https://microlink.io&function=\'({ page }) => page.evaluate("jQuery.fn.jquery")\'&scripts=https://code.jquery.com/jquery-3.5.0.min.js'
+      'microlink \'https://microlink.io&function=({ page }) => page.evaluate("jQuery.fn.jquery")&scripts.0=https://code.jquery.com/jquery-3.5.0.min.js\''
     )
   })
 
@@ -108,7 +110,7 @@ const data = await microlink.screenshot('https://github.com', {
       device: 'iPhone 12 Pro'
     })
     expect(result.CLI).toBe(
-      "microlink https://github.com&function='({ page }) => page.title()'&device='iPhone 12 Pro'"
+      "microlink 'https://github.com&function=({ page }) => page.title()&device=iPhone 12 Pro'"
     )
   })
 
@@ -638,7 +640,7 @@ const data = await microlink.screenshot('https://github.com', {
   }
 })`)
       expect(result.CLI).toBe(
-        'microlink https://github.com&screenshot&headers.Accept-Language=es-ES&headers.userAgent=googlebot'
+        "microlink 'https://github.com&screenshot&headers.Accept-Language=es-ES&headers.userAgent=googlebot'"
       )
     })
 
@@ -672,7 +674,7 @@ const { value } = await microlink.function(
       expect(result.cURL).toBe(`curl -G "https://api.microlink.io" \\
   -d "url=https://github.com" \\
   -d "function=(%7B%20page%20%7D)%20%3D%3E%20page.evaluate(%22jQuery.fn.jquery%22)" \\
-  -d "scripts=https://code.jquery.com/jquery-3.5.0.min.js"`)
+  -d "scripts.0=https://code.jquery.com/jquery-3.5.0.min.js"`)
     })
 
     test('should not URL encode values without spaces in curl commands', () => {
@@ -730,7 +732,7 @@ const data = await microlink.screenshot('https://github.com')`)
       const result = mqlCode(testUrl, { apiKey: testApiKey, screenshot: true })
 
       expect(result.CLI).toBe(
-        `microlink https://github.com&screenshot --api-key ${testApiKey}`
+        `microlink 'https://github.com&screenshot' --api-key ${testApiKey}`
       )
     })
 
@@ -942,6 +944,91 @@ const data = await microlink.screenshot('https://github.com')`)
       expect(result.PHP).toContain('curl_setopt_array($curl, [')
       expect(result.PHP).toContain('$response = curl_exec($curl);')
       expect(result.PHP).toContain('echo $response;')
+    })
+  })
+
+  describe('snippets that run as they are copied', () => {
+    const markdown = {
+      data: { markdown: { attr: 'markdown' } },
+      embed: 'markdown'
+    }
+    const selector = { data: { title: { selector: 'a[href="/x"]' } } }
+    const tricky = { function: '`#{a}` "$b" \'c\' \\d & e%!\n' }
+
+    test('quotes dotted Ruby keys', () => {
+      expect(mqlCode(testUrl, markdown).Ruby).toContain(
+        '  "data.markdown.attr": "markdown"'
+      )
+    })
+
+    test('prints an embedded Python response as text', () => {
+      const { Python } = mqlCode(testUrl, markdown)
+      expect(Python).toContain('print(response.text)')
+      expect(Python).not.toContain('response.json()')
+    })
+
+    test('quotes the whole CLI input', () => {
+      expect(mqlCode(testUrl, markdown).CLI).toBe(
+        "microlink 'https://github.com&data.markdown.attr=markdown&embed=markdown'"
+      )
+    })
+
+    test('keeps a false option in the CLI', () => {
+      expect(mqlCode(testUrl, { screenshot: true, meta: false }).CLI).toBe(
+        "microlink 'https://github.com&screenshot&meta=false'"
+      )
+    })
+
+    test('keeps the query of the target URL', () => {
+      const { CLI, cURL } = mqlCode('https://example.com/?a=1&b=2', {
+        screenshot: true
+      })
+      expect(CLI).toBe("microlink 'https://example.com/?a=1%26b=2&screenshot'")
+      expect(cURL).toContain(
+        '-d "url=https%3A%2F%2Fexample.com%2F%3Fa%3D1%26b%3D2"'
+      )
+    })
+
+    test('sets a dotted Go parameter without a variable', () => {
+      expect(mqlCode(testUrl, selector).Golang).toContain(
+        '    q.Set("data.title.selector", `a[href="/x"]`)'
+      )
+    })
+
+    test('numbers the items of a list, as the API client does', () => {
+      const options = {
+        styles: ['a, b { color: red }', 'p {}'],
+        data: { title: [{ selector: 'h1' }, { selector: 'h2' }] }
+      }
+      const { Python } = mqlCode(testUrl, options)
+      expect(Python).toContain('"styles.0": "a, b { color: red }"')
+      expect(Python).toContain('"styles.1": "p {}"')
+      expect(Python).toContain('"data.title.0.selector": "h1"')
+      expect(Python).toContain('"data.title.1.selector": "h2"')
+    })
+
+    test('leaves out options without a value', () => {
+      const snippets = mqlCode(testUrl, { device: undefined, proxy: null })
+      const { JavaScript, ...queries } = snippets
+      for (const snippet of Object.values(queries)) {
+        expect(snippet).not.toMatch(/device|proxy/)
+      }
+    })
+
+    test('escapes a value for each language', () => {
+      const { CLI, cURL, Python, Ruby, PHP, Golang } = mqlCode(testUrl, tricky)
+      const quoted = "'`#{a}` \"$b\" \\'c\\' \\\\d & e%!\n'"
+      const escaped = '"`#{a}` \\"$b\\" \'c\' \\\\d & e%!\\n"'
+      expect(Ruby).toContain(`  function: ${quoted}`)
+      expect(PHP).toContain(`    "function" => ${quoted}`)
+      expect(Python).toContain(`    "function": ${escaped}`)
+      expect(Golang).toContain(`    q.Set("function", ${escaped})`)
+      expect(CLI).toContain(
+        "function=`#{a}` \"$b\" '\"'\"'c'\"'\"' \\d %26 e%25!%0A'"
+      )
+      expect(cURL).toContain(
+        "function=%60%23%7Ba%7D%60%20%22%24b%22%20'c'%20%5Cd%20%26%20e%25%21%0A"
+      )
     })
   })
 })

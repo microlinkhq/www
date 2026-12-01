@@ -387,27 +387,9 @@ const generatePythonCode = (url, options = {}) => {
     ...flattenedOptions
   }
 
-  // Format the querystring dictionary
-  const formatPythonValue = value => {
-    const stringValue = String(value)
-
-    // Use triple quotes for strings containing quotes or complex content
-    if (
-      stringValue.includes('"') ||
-      stringValue.includes("'") ||
-      stringValue.includes('\\') ||
-      stringValue.includes('\n')
-    ) {
-      return `'''${stringValue}'''`
-    }
-
-    // Use regular double quotes for simple strings
-    return `"${stringValue}"`
-  }
-
   const querystringEntries = Object.entries(queryParams)
     .map(([key, value]) => {
-      const formattedValue = formatPythonValue(value)
+      const formattedValue = toPythonString(value)
       return `    "${key}": ${formattedValue}`
     })
     .join(',\n')
@@ -438,7 +420,7 @@ response = requests.get(url, params=querystring)`
 
   pythonCode += `
 
-print(response.json())`
+print(${restOptions.embed ? 'response.text' : 'response.json()'})`
 
   return pythonCode
 }
@@ -462,24 +444,10 @@ const generateRubyCode = (url, options = {}) => {
     ...flattenedOptions
   }
 
-  // Format the params hash
-  const formatRubyValue = value => {
-    const stringValue = String(value)
-
-    // Use single quotes for strings containing double quotes, double quotes otherwise
-    if (stringValue.includes('"') && !stringValue.includes("'")) {
-      return `'${stringValue}'`
-    } else if (stringValue.includes('"')) {
-      return `"${stringValue.replace(/"/g, '\\"')}"`
-    } else {
-      return `"${stringValue}"`
-    }
-  }
-
   const paramsEntries = Object.entries(allParams)
     .map(([key, value]) => {
-      const formattedValue = formatRubyValue(value)
-      return `  ${key}: ${formattedValue}`
+      const name = IDENTIFIER.test(key) ? key : JSON.stringify(key)
+      return `  ${name}: ${toQuotedString(value)}`
     })
     .join(',\n')
 
@@ -534,24 +502,9 @@ const generatePhpCode = (url, options = {}) => {
     ...flattenedOptions
   }
 
-  // Format the params array
-  const formatPhpValue = value => {
-    const stringValue = String(value)
-
-    // Use single quotes for strings containing double quotes, double quotes otherwise
-    if (stringValue.includes('"') && !stringValue.includes("'")) {
-      return `'${stringValue}'`
-    } else if (stringValue.includes('"')) {
-      return `"${stringValue.replace(/"/g, '\\"')}"`
-    } else {
-      return `"${stringValue}"`
-    }
-  }
-
   const paramsEntries = Object.entries(allParams)
     .map(([key, value]) => {
-      const formattedValue = formatPhpValue(value)
-      return `    "${key}" => ${formattedValue}`
+      return `    "${key}" => ${toQuotedString(value)}`
     })
     .join(',\n')
 
@@ -622,30 +575,19 @@ const generateGolangCode = (url, options = {}) => {
     ...flattenedOptions
   }
 
-  // Separate variables for complex strings (containing quotes or special chars)
   const variables = []
-  const paramLines = []
-
-  Object.entries(allParams).forEach(([key, value], index) => {
-    const stringValue = String(value)
-
-    // Use backticks for strings containing quotes or complex content
-    if (
-      stringValue.includes('"') ||
-      stringValue.includes("'") ||
-      stringValue.includes('\\') ||
-      stringValue.includes('\n')
-    ) {
-      const varName = key === 'function' ? 'fn' : `${key}Param`
-      variables.push(`    ${varName} := \`${stringValue}\``)
-      paramLines.push(`    q.Set("${key}", ${varName})`)
-    } else {
-      paramLines.push(`    q.Set("${key}", "${stringValue}")`)
+  const paramLines = Object.entries(allParams).map(([key, value]) => {
+    const goString = toGoString(value)
+    if (!goString.startsWith('`') || !IDENTIFIER.test(key)) {
+      return `    q.Set("${key}", ${goString})`
     }
+    const name = key === 'function' ? 'fn' : `${key}Param`
+    variables.push(`    ${name} := ${goString}`)
+    return `    q.Set("${key}", ${name})`
   })
 
   const variableSection =
-    variables.length > 0 ? '\n' + variables.join('\n') + '\n' : ''
+    variables.length > 0 ? `\n${variables.join('\n')}\n` : ''
   const apiKeyHeader = apiKey
     ? `\n\n    req.Header.Set("x-api-key", "${apiKey}")`
     : ''
@@ -691,46 +633,52 @@ ${paramLines.join('\n')}
 }`
 }
 
-/**
- * Flatten nested object using dot notation
- * @param {Object} obj - Object to flatten
- * @param {string} prefix - Prefix for keys
- * @returns {Object} Flattened object
- */
-const flattenObject = (obj, prefix = '') => {
-  const flattened = {}
+const flattenObject = (obj, prefix = '') =>
+  Object.entries(obj).reduce((flattened, [key, value]) => {
+    if (value === null || value === undefined) return flattened
+    const name = prefix ? `${prefix}.${key}` : key
+    return Object.assign(
+      flattened,
+      typeof value === 'object' ? flattenObject(value, name) : { [name]: value }
+    )
+  }, {})
 
-  for (const [key, value] of Object.entries(obj)) {
-    const newKey = prefix ? `${prefix}.${key}` : key
+const IDENTIFIER = /^[a-z_]\w*$/i
 
-    if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
-      // Recursively flatten nested objects
-      Object.assign(flattened, flattenObject(value, newKey))
-    } else {
-      flattened[newKey] = value
-    }
-  }
-
-  return flattened
+const toPythonString = value => {
+  const string = String(value)
+  const isReadableInTripleQuotes =
+    /["'\n]/.test(string) && !/[\\\r]|'''|'$/.test(string)
+  return isReadableInTripleQuotes ? `'''${string}'''` : JSON.stringify(string)
 }
 
-/**
- * Escape value for CLI usage
- * @param {string} value - Value to escape
- * @returns {string} Properly escaped value for CLI
- */
-const escapeCliValue = value => {
-  const stringValue = String(value)
+const toQuotedString = value => {
+  const string = String(value)
+  return /["\\#$]/.test(string)
+    ? `'${string.replace(/[\\']/g, '\\$&')}'`
+    : `"${string}"`
+}
 
-  // If value contains spaces, quotes, or special characters, wrap in single quotes
-  if (/[\s"'<>&|;()$`\\]/.test(stringValue)) {
-    // If contains single quotes, escape them by ending the single-quoted string,
-    // adding an escaped single quote, and starting a new single-quoted string
-    return `'${stringValue.replace(/'/g, "'\"'\"'")}'`
-  }
+const toGoString = value => {
+  const string = String(value)
+  return /["\\\n]/.test(string) && !/[`\r]/.test(string)
+    ? `\`${string}\``
+    : JSON.stringify(string)
+}
 
-  // Simple value, no quotes needed
-  return stringValue
+const toShellArgument = value =>
+  /^[\w@%+=:,./-]+$/.test(value)
+    ? value
+    : `'${value.replaceAll("'", "'\"'\"'")}'`
+
+const toCliValue = value =>
+  String(value).replace(/[%&+\r\n]/g, encodeURIComponent)
+
+const toCurlValue = value => {
+  const string = String(value)
+  return /[^\w\-.~:/,@()]/.test(string)
+    ? encodeURIComponent(string).replaceAll('!', '%21')
+    : string
 }
 
 /**
@@ -746,20 +694,17 @@ const generateCliCommand = (url, options = {}) => {
   // Flatten nested objects
   const flattenedOptions = flattenObject(restOptions)
 
-  const optionsString = Object.entries(flattenedOptions)
-    .flatMap(([key, value]) => {
-      if (typeof value === 'boolean') {
-        return value ? `&${key}` : []
-      }
-      const escapedValue = escapeCliValue(value)
-      return `&${key}=${escapedValue}`
-    })
-    .join('')
+  const input = [
+    toCliValue(url),
+    ...Object.entries(flattenedOptions).map(([key, value]) =>
+      value === true ? key : `${key}=${toCliValue(value)}`
+    )
+  ].join('&')
 
   // Add apiKey as a flag if present
   const apiKeyFlag = apiKey ? ` --api-key ${apiKey}` : ''
 
-  return `microlink ${url}${optionsString}${apiKeyFlag}`
+  return `microlink ${toShellArgument(input)}${apiKeyFlag}`
 }
 
 /**
@@ -791,11 +736,7 @@ const generateCurlCommand = (url, options = {}) => {
 
   // Add each parameter as separate -d option
   Object.entries(allParams).forEach(([key, value]) => {
-    const stringValue = String(value)
-    const encodedValue = stringValue.includes(' ')
-      ? encodeURIComponent(stringValue)
-      : stringValue
-    parts.push(`  -d "${key}=${encodedValue}"`)
+    parts.push(`  -d "${key}=${toCurlValue(value)}"`)
   })
 
   // Join with line continuation if we have multiple parts

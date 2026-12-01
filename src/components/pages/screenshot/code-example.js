@@ -6,6 +6,8 @@ import Flex from 'components/elements/Flex'
 import LineBreak from 'components/elements/LineBreak'
 import ArrowLink from 'components/patterns/ArrowLink'
 import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
+import { humanList } from 'helpers/human-list'
+import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { Caption, HERO_LAYOUT, Subhead } from './shared'
 
 const CODE_EXAMPLE_LANGUAGES = ['JavaScript', 'Python', 'Ruby', 'PHP', 'Golang']
@@ -108,9 +110,12 @@ export const CodeExample = () => {
             })}
           >
             Screenshot API <LineBreak /> in{' '}
-            <TypedLanguage>
+            <span css={visuallyHiddenCss}>
+              {humanList(CODE_EXAMPLE_LANGUAGES)}
+            </span>
+            <TypedLanguage aria-hidden='true'>
               {typedLanguage}
-              <TypedCursor aria-hidden='true'>|</TypedCursor>
+              <TypedCursor>|</TypedCursor>
             </TypedLanguage>
           </Subhead>
           <Caption
