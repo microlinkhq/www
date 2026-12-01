@@ -1,14 +1,13 @@
-/* global fetch */
-
 import { useSiteMetadata } from 'components/hook/use-site-meta'
 import { useQueryState } from 'components/hook/use-query-state'
+import { redirectUrl } from 'components/pages/payment/redirect-url'
+import { useConfirmCardUpdate } from 'components/pages/payment/use-confirm-card-update'
 import { PAYMENT_STATE } from 'components/pages/payment/constants'
 import Caption from 'components/patterns/Caption/Caption'
 import Layout from 'components/patterns/Layout'
 import { loadStripe } from '@stripe/stripe-js/pure'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { emailUrl } from 'helpers/email-url'
-import { once } from 'helpers/once'
 
 import {
   colors,
@@ -35,17 +34,6 @@ import {
   useStripe,
   useElements
 } from '@stripe/react-stripe-js'
-
-const fetchOnce = once(fetch)
-
-const redirectUrl = (paymentState, id) => {
-  const url = window.location.origin + window.location.pathname
-  const query =
-    paymentState === 'callback'
-      ? { id, status: PAYMENT_STATE.redirected }
-      : { status: paymentState }
-  return `${url}?${new URLSearchParams(query).toString()}`
-}
 
 const getTitle = paymentState => {
   switch (paymentState) {
@@ -151,26 +139,23 @@ const PaymentUpdatePage = () => {
     paymentApiKey: apiKey,
     paymentEndpoint: apiEndpoint
   } = useSiteMetadata()
-  const stripePromise = loadStripe(stripeKey, { locale: 'en' })
+  const stripePromise = useMemo(
+    () => loadStripe(stripeKey, { locale: 'en' }),
+    [stripeKey]
+  )
 
   const [paymentState, setPaymentState] = useState(
     query.status ?? PAYMENT_STATE.initial
   )
 
-  useEffect(() => {
-    if (paymentState === PAYMENT_STATE.redirected) {
-      fetchOnce(`${apiEndpoint}/payment/update`, {
-        headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey },
-        method: 'POST',
-        body: JSON.stringify({
-          customerId: query.id,
-          setupIntentId: query.setup_intent
-        })
-      })
-        .then(() => (window.location = redirectUrl(PAYMENT_STATE.success)))
-        .catch(() => (window.location = redirectUrl(PAYMENT_STATE.failed)))
-    }
-  }, [apiEndpoint, apiKey, paymentState, query.id, query.setup_intent])
+  useConfirmCardUpdate({
+    paymentState,
+    stripePromise,
+    clientSecret: query.setup_intent_client_secret,
+    apiEndpoint,
+    apiKey,
+    customerId: query.id
+  })
 
   useEffect(() => setIsLoading(false), [])
 
