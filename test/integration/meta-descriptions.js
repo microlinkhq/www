@@ -77,6 +77,33 @@ describe('recipe pages', () => {
     )
   })
 
+  test('use the search description written for each recipe', () => {
+    const written = contexts.filter(({ key }) => RECIPE_DESCRIPTIONS[key])
+    expect(
+      written.map(({ key, metaDescription }) => [key, metaDescription])
+    ).toEqual(written.map(({ key }) => [key, RECIPE_DESCRIPTIONS[key]]))
+  })
+
+  test('use the package description when it is long enough', () => {
+    const { metaDescription } = contexts.find(({ key }) => key === 'youtubeDl')
+    expect(metaDescription).toBe(recipes.youtubeDl.meta.description)
+  })
+
+  test('name the site of a new provider recipe', async () => {
+    recipes.newProvider = recipes.amazon
+    try {
+      const pages = await buildRecipePages()
+      const { context } = pages.find(
+        ({ path }) => path === '/recipes/new-provider'
+      )
+      expect(context.metaDescription).toBe(
+        'Amazon recipe for amazon.com. JavaScript code for the Microlink SDK, with an example URL.'
+      )
+    } finally {
+      delete recipes.newProvider
+    }
+  })
+
   test('give every recipe a valid search description without its own entry', () => {
     const fallbacks = contexts.map(context => [
       context.key,
