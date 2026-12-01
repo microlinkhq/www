@@ -39,6 +39,23 @@ describe('matching what people search for', () => {
     expect(answer).not.toMatch(/curl.* (-I|--head)\b/)
   })
 
+  test('keeps what Google said apart from our own explanation', () => {
+    const [google, ours] = post
+      .split('## Why Google uses goto URLs\n')[1]
+      .split('\n## ')[0]
+      .split('Our read is')
+    expect(google).toContain("Google hasn't said exactly why")
+    expect(google).toContain(
+      '> We have a long history of deploying technical measures against evolving forms of abuse, and we regularly take steps to protect our services and users.'
+    )
+    expect(google).toContain(
+      '(https://www.seroundtable.com/google-search-goto-tracking-41957.html)'
+    )
+    expect(google).not.toMatch(/scrap/i)
+    expect(ours).toMatch(/scrap/i)
+    expect(ours).toContain('Google may have other reasons')
+  })
+
   test('describes every image', () => {
     const images = [...post.matchAll(/!\[(.*?)\]\(/g)]
     expect(images.length).toBeGreaterThan(0)
