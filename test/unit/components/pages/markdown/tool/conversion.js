@@ -23,9 +23,26 @@ const OPTIONS = {
 
 describe('stripNoisyMeta', () => {
   test('drops image and logo details and keeps the rest', () => {
-    expect(
-      stripNoisyMeta('---\ntitle: Hi\nlogo_url: x\nimage_type: png\n---\n# Hi')
-    ).toBe('---\ntitle: Hi\n---\n# Hi')
+    const noise = [
+      'image_url',
+      'image_type',
+      'image_size',
+      'image_height',
+      'image_width',
+      'image_size_pretty',
+      'logo_url',
+      'logo_type',
+      'logo_size',
+      'logo_height',
+      'logo_width',
+      'logo_size_pretty'
+    ]
+    const frontmatter = ['title: Hi', ...noise.map(key => `${key}: x`)].join(
+      '\n'
+    )
+    expect(stripNoisyMeta(`---\n${frontmatter}\n---\n# Hi`)).toBe(
+      '---\ntitle: Hi\n---\n# Hi'
+    )
   })
 
   test.each(['# No metadata', '', undefined, null])('keeps %j as is', value => {

@@ -56,6 +56,58 @@ describe('home output', () => {
     expect(render(vertical, data)).toContain(expected)
   })
 
+  test('lighthouse embeds the report for that page', () => {
+    expect(render('lighthouse', {})).toContain('Lighthouse report')
+  })
+
+  test('technologies names what the page uses', () => {
+    expect(render('technologies', {})).toContain(
+      'No technologies detected on this page.'
+    )
+    expect(
+      render('technologies', {
+        insights: { technologies: [{ name: 'React' }] }
+      })
+    ).toContain('React')
+  })
+
+  test('metadata labels every field it was given', () => {
+    const html = render('metadata', {
+      title: 'Page title',
+      description: 'Page description',
+      author: 'Ada',
+      publisher: 'Example Press',
+      date: '2024-01-01',
+      lang: 'en',
+      url: 'https://example.com/meta',
+      image: { url: '/img.png' },
+      logo: { url: '/logo.png' }
+    })
+    for (const label of [
+      'title',
+      'description',
+      'author',
+      'publisher',
+      'date',
+      'lang',
+      'url',
+      'image',
+      'logo'
+    ]) {
+      expect(html).toContain(`>${label}<`)
+    }
+  })
+
+  test('search shows the live-query note', () => {
+    expect(render('search', { results: [] })).toContain('Example results')
+  })
+
+  test('embed renders the card shell rather than the metadata fields', () => {
+    const html = render('embed', { title: 'Embed title' })
+    expect(html).toContain('microlink_card')
+    expect(html).not.toContain('Embed title')
+  })
+
   test('an unknown vertical falls back to the preview card', () => {
     const data = { title: 'Card title', url: 'https://example.com' }
     expect(render('unknown', data)).toBe(render(undefined, data))
