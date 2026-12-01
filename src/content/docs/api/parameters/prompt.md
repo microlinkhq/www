@@ -46,7 +46,7 @@ The `code` is yours: run it again as a [function](/docs/api/parameters/function)
 
 The response is cached like any other, keyed by the [url](/docs/api/parameters/url) and the prompt. Asking the same prompt again returns the cached code and result at no model cost. Use [force](/docs/api/parameters/force) to write the code again.
 
-A response that did not end in working code the check accepted is cached for one minute only, so a passing failure is retried soon.
+A response that did not end in working code the check accepted is cached for one minute only, so you can retry soon after a temporary failure.
 
 ## Privacy
 
