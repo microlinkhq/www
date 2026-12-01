@@ -9,7 +9,7 @@ import React from 'react'
 import { BlogPostList } from 'components/pages/blog/blog-posts'
 
 export const Head = () => (
-  <Meta description='Engineering details through Microlink.' />
+  <Meta description='Read how Microlink runs headless Chrome, detects antibot systems and speeds up screenshots, plus news about API features and products.' />
 )
 
 const PageBlog = () => {

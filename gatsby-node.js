@@ -41,6 +41,7 @@ const {
 const { cardKey, reuseRenderedCards } = require('./src/helpers/og-card-cache')
 const { OG_IMAGE_VERSION } = require('./src/helpers/og-image-version')
 const { contentLastModified } = require('./src/helpers/content-last-modified')
+const { recipeMetaDescription } = require('./src/helpers/recipe-description')
 
 const RECIPES_BY_FEATURES_KEYS = Object.keys(
   require('@microlink/recipes/by-feature')
@@ -491,7 +492,13 @@ const createRecipesPages = async ({ createPage, recipes }) => {
         isProvider,
         url,
         key: recipeName,
-        description
+        description,
+        metaDescription: recipeMetaDescription({
+          ...recipe.meta,
+          key: recipeName,
+          domain,
+          isProvider
+        })
       }
     })
   })

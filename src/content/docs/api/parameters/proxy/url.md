@@ -1,6 +1,6 @@
 ---
 title: 'proxy › url'
-description: 'Route every sub-request through your own HTTP proxy server.'
+description: 'Route a page load, including redirects and assets, through your own HTTP proxy server. Pass its host, port, username and password in one URL.'
 isPro: true
 ---
 

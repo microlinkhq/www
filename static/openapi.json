@@ -568,7 +568,7 @@
             "name": "proxy.url",
             "in": "query",
             "required": false,
-            "description": "Route every sub-request through your own HTTP proxy server. Requires an API key (free plan included).",
+            "description": "Route a page load, including redirects and assets, through your own HTTP proxy server. Pass its host, port, username and password in one URL. Requires an API key (free plan included).",
             "schema": {
               "type": "string"
             },
