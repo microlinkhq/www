@@ -264,12 +264,27 @@
       "statusCode": 302
     },
     {
+      "source": "/recipes/",
+      "destination": "/use-cases",
+      "statusCode": 302
+    },
+    {
       "source": "/recipes.md",
       "destination": "/use-cases",
       "statusCode": 302
     },
     {
+      "source": "/recipes.md/",
+      "destination": "/use-cases",
+      "statusCode": 302
+    },
+    {
       "source": "/recipes/:path*",
+      "destination": "/use-cases",
+      "statusCode": 302
+    },
+    {
+      "source": "/recipes/:path*/",
       "destination": "/use-cases",
       "statusCode": 302
     },
