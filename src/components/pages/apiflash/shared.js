@@ -18,103 +18,20 @@ import {
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
 import { colors } from 'theme'
 import { CDN_EDGES } from 'helpers/cdn-edges'
+import { benchmarkAgainst } from 'components/patterns/SpeedSection/screenshot-api-benchmark'
 
 const NBSP = '\u00a0'
 
 const COMPETITOR_PRICE = 35
 const COMPETITOR_VOLUME = 10000
-const COMPETITOR_FREE_SCREENSHOTS = 100
+export const COMPETITOR_FREE_SCREENSHOTS = 100
 const COMPETITOR_LITE_PRICE = 7
 const COMPETITOR_RATE_LIMIT = 20
 const COMPETITOR_BURST = 400
 const COMPETITOR_LITE_VOLUME = 1000
 const CHECKED_AT = '2026-11-18'
 
-export const BENCHMARK_DATA = {
-  timestamp: '2026-03',
-  testUrls: [
-    {
-      url: 'https://vercel.com',
-      width: 1920,
-      fullPage: true,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://example.com',
-      width: 1280,
-      height: 800,
-      fullPage: false,
-      format: 'png'
-    },
-    {
-      url: 'https://stripe.com',
-      width: 393,
-      height: 852,
-      fullPage: false,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://screenshotone.com',
-      width: 1920,
-      fullPage: true,
-      format: 'png'
-    },
-    {
-      url: 'https://news.ycombinator.com',
-      width: 1440,
-      fullPage: true,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://github.com/trending',
-      width: 768,
-      height: 1024,
-      fullPage: false,
-      format: 'png'
-    },
-    {
-      url: 'https://www.framer.com',
-      width: 1920,
-      height: 1800,
-      fullPage: false,
-      format: 'jpeg'
-    }
-  ],
-  results: {
-    microlink: {
-      name: 'Microlink',
-      summary: {
-        avgColdDuration: 4111.84,
-        totalColdDuration: 28782.87
-      },
-      perUrl: [
-        { url: 'https://vercel.com', coldDuration: 6361.22 },
-        { url: 'https://example.com', coldDuration: 967.96 },
-        { url: 'https://stripe.com', coldDuration: 3217.22 },
-        { url: 'https://screenshotone.com', coldDuration: 5474.39 },
-        { url: 'https://news.ycombinator.com', coldDuration: 3435.08 },
-        { url: 'https://github.com/trending', coldDuration: 3059.69 },
-        { url: 'https://www.framer.com', coldDuration: 6267.31 }
-      ]
-    },
-    apiflash: {
-      name: 'ApiFlash',
-      summary: {
-        avgColdDuration: 9463.2,
-        totalColdDuration: 66242.4
-      },
-      perUrl: [
-        { url: 'https://vercel.com', coldDuration: 14232.91 },
-        { url: 'https://example.com', coldDuration: 1819.86 },
-        { url: 'https://stripe.com', coldDuration: 5900.18 },
-        { url: 'https://screenshotone.com', coldDuration: 9802.49 },
-        { url: 'https://news.ycombinator.com', coldDuration: 1967.53 },
-        { url: 'https://github.com/trending', coldDuration: 5365.86 },
-        { url: 'https://www.framer.com', coldDuration: 27153.57 }
-      ]
-    }
-  }
-}
+export const BENCHMARK_DATA = benchmarkAgainst('apiflash')
 
 export const SPEED = benchmarkClaims(BENCHMARK_DATA, 'apiflash')
 
@@ -199,6 +116,8 @@ export const CTA = {
 
 export const FAQ_CAPTION = `Cost per screenshot, rate limits, storage, and migration, from ApiFlash’s public${NBSP}site.`
 
+const SPEED_ANSWER = `In the ${SPEED.run} benchmark, Microlink averaged ${SPEED.microlinkAverage} per cold start and ApiFlash averaged ${SPEED.competitorAverage} on the same ${SPEED.urls}\u2011URL suite: ${SPEED.averageRatio}× faster on average. Microlink was up to ${SPEED.widestGap.ratio}× faster on ${SPEED.widestGap.host}: ${SPEED.widestGap.microlink} against\u00a0${SPEED.widestGap.competitor}.`
+
 export const FAQ_ITEMS = [
   {
     question: 'Why switch from ApiFlash to Microlink for production workloads?',
@@ -206,7 +125,14 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How fast is Microlink against ApiFlash in the benchmark?',
-    text: `In the ${SPEED.run} benchmark, Microlink averaged ${SPEED.microlinkAverage} per cold start and ApiFlash averaged ${SPEED.competitorAverage} on the same ${SPEED.urls}\u2011URL suite: ${SPEED.averageRatio}× faster on average. Microlink was up to ${SPEED.widestGap.ratio}× faster on ${SPEED.widestGap.host}: ${SPEED.widestGap.microlink} against\u00a0${SPEED.widestGap.competitor}.`
+    text: `${SPEED_ANSWER} The best screenshot APIs post ranks all six on speed and price per 1,000.`,
+    answer: (
+      <div>
+        {SPEED_ANSWER} The{' '}
+        <Link href='/blog/best-screenshot-apis'>best screenshot APIs</Link> post
+        ranks all six on speed and price per 1,000.
+      </div>
+    )
   },
   {
     question:

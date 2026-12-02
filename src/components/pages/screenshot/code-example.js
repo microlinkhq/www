@@ -131,8 +131,12 @@ export const CodeExample = () => {
               ]
             })}
           >
-            Capture any URL with a single REST endpoint — official SDKs and
-            copy-paste examples for every major language.
+            One GET request returns JSON. Add{' '}
+            <span css={theme({ fontFamily: 'mono' })}>
+              embed=screenshot.url
+            </span>{' '}
+            and the same URL returns the image, ready for an &lt;img&gt; tag or
+            og:image.
           </Caption>
           <Flex
             css={theme({

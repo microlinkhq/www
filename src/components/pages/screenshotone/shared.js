@@ -22,6 +22,7 @@ import {
   formatDuration
 } from 'components/patterns/SpeedSection/claims'
 import { colors } from 'theme'
+import { benchmarkAgainst } from 'components/patterns/SpeedSection/screenshot-api-benchmark'
 
 const COMPETITOR_PRICE = 79
 const COMPETITOR_VOLUME = 10000
@@ -94,91 +95,7 @@ export const PRICE_COMPARISON = {
   note: `ScreenshotOne Growth costs ${EXTRA_MONTHLY_COST_LABEL} more per month and includes ${FEWER_SCREENSHOTS_LABEL} fewer\u00a0screenshots.`
 }
 
-export const BENCHMARK_DATA = {
-  timestamp: '2026-03',
-  testUrls: [
-    {
-      url: 'https://vercel.com',
-      width: 1920,
-      fullPage: true,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://example.com',
-      width: 1280,
-      height: 800,
-      fullPage: false,
-      format: 'png'
-    },
-    {
-      url: 'https://stripe.com',
-      width: 393,
-      height: 852,
-      fullPage: false,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://screenshotone.com',
-      width: 1920,
-      fullPage: true,
-      format: 'png'
-    },
-    {
-      url: 'https://news.ycombinator.com',
-      width: 1440,
-      fullPage: true,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://github.com/trending',
-      width: 768,
-      height: 1024,
-      fullPage: false,
-      format: 'png'
-    },
-    {
-      url: 'https://www.framer.com',
-      width: 1920,
-      height: 1800,
-      fullPage: false,
-      format: 'jpeg'
-    }
-  ],
-  results: {
-    microlink: {
-      name: 'Microlink',
-      summary: {
-        avgColdDuration: 4111.84,
-        totalColdDuration: 28782.87
-      },
-      perUrl: [
-        { url: 'https://vercel.com', coldDuration: 6361.22 },
-        { url: 'https://example.com', coldDuration: 967.96 },
-        { url: 'https://stripe.com', coldDuration: 3217.22 },
-        { url: 'https://screenshotone.com', coldDuration: 5474.39 },
-        { url: 'https://news.ycombinator.com', coldDuration: 3435.08 },
-        { url: 'https://github.com/trending', coldDuration: 3059.69 },
-        { url: 'https://www.framer.com', coldDuration: 6267.31 }
-      ]
-    },
-    screenshotone: {
-      name: 'ScreenshotOne',
-      summary: {
-        avgColdDuration: 7711.14,
-        totalColdDuration: 53977.99
-      },
-      perUrl: [
-        { url: 'https://vercel.com', coldDuration: 12695.34 },
-        { url: 'https://example.com', coldDuration: 3134.84 },
-        { url: 'https://stripe.com', coldDuration: 5677.9 },
-        { url: 'https://screenshotone.com', coldDuration: 12138.63 },
-        { url: 'https://news.ycombinator.com', coldDuration: 6857.3 },
-        { url: 'https://github.com/trending', coldDuration: 6058.52 },
-        { url: 'https://www.framer.com', coldDuration: 7415.46 }
-      ]
-    }
-  }
-}
+export const BENCHMARK_DATA = benchmarkAgainst('screenshotone')
 
 export const SPEED = benchmarkClaims(BENCHMARK_DATA, 'screenshotone')
 
@@ -193,6 +110,8 @@ export const CTA = {
 
 export const FAQ_CAPTION =
   'Free tiers, rate limits, pricing and what a move from ScreenshotOne takes.'
+
+const SPEED_ANSWER = `Both services produce high-quality screenshots using Chromium. In our ${SPEED.run} cold-start benchmark, Microlink was ${SPEED.averageRatio}× faster on average. ScreenshotOne delivers good quality too, with optional GPU rendering on its Scale plan for WebGL-heavy\u00a0sites.`
 
 export const FAQ_ITEMS = [
   {
@@ -216,7 +135,14 @@ export const FAQ_ITEMS = [
   {
     question:
       'How does Microlink compare to ScreenshotOne for screenshot speed and quality?',
-    text: `Both services produce high-quality screenshots using Chromium. In our ${SPEED.run} cold-start benchmark, Microlink was ${SPEED.averageRatio}× faster on average. ScreenshotOne delivers good quality too, with optional GPU rendering on its Scale plan for WebGL-heavy\u00a0sites.`
+    text: `${SPEED_ANSWER} Our screenshot API comparison puts both next to four other providers.`,
+    answer: (
+      <div>
+        {SPEED_ANSWER} Our{' '}
+        <Link href='/blog/best-screenshot-apis'>screenshot API comparison</Link>{' '}
+        puts both next to four other providers.
+      </div>
+    )
   },
   {
     question: 'Can I migrate from ScreenshotOne to Microlink easily?',

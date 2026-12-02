@@ -18,6 +18,7 @@ import { formatNumber } from 'helpers/format-number'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
 import { benchmarkClaims } from 'components/patterns/SpeedSection/claims'
 import { colors } from 'theme'
+import { benchmarkAgainst } from 'components/patterns/SpeedSection/screenshot-api-benchmark'
 
 export const COMPETITOR_PRICE_EUR = 59
 const COMPETITOR_VOLUME = 20000
@@ -82,91 +83,7 @@ export const PRICE_COMPARISON = {
   note: `Screenshot\u00a0Machine Pro costs ${EXTRA_MONTHLY_COST_LABEL} more per month and includes ${FEWER_SCREENSHOTS_LABEL} fewer\u00a0screenshots.`
 }
 
-export const BENCHMARK_DATA = {
-  timestamp: '2026-03',
-  testUrls: [
-    {
-      url: 'https://vercel.com',
-      width: 1920,
-      fullPage: true,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://example.com',
-      width: 1280,
-      height: 800,
-      fullPage: false,
-      format: 'png'
-    },
-    {
-      url: 'https://stripe.com',
-      width: 393,
-      height: 852,
-      fullPage: false,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://screenshotone.com',
-      width: 1920,
-      fullPage: true,
-      format: 'png'
-    },
-    {
-      url: 'https://news.ycombinator.com',
-      width: 1440,
-      fullPage: true,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://github.com/trending',
-      width: 768,
-      height: 1024,
-      fullPage: false,
-      format: 'png'
-    },
-    {
-      url: 'https://www.framer.com',
-      width: 1920,
-      height: 1800,
-      fullPage: false,
-      format: 'jpeg'
-    }
-  ],
-  results: {
-    microlink: {
-      name: 'Microlink',
-      summary: {
-        avgColdDuration: 4111.84,
-        totalColdDuration: 28782.87
-      },
-      perUrl: [
-        { url: 'https://vercel.com', coldDuration: 6361.22 },
-        { url: 'https://example.com', coldDuration: 967.96 },
-        { url: 'https://stripe.com', coldDuration: 3217.22 },
-        { url: 'https://screenshotone.com', coldDuration: 5474.39 },
-        { url: 'https://news.ycombinator.com', coldDuration: 3435.08 },
-        { url: 'https://github.com/trending', coldDuration: 3059.69 },
-        { url: 'https://www.framer.com', coldDuration: 6267.31 }
-      ]
-    },
-    screenshotmachine: {
-      name: 'Screenshot\u00a0Machine',
-      summary: {
-        avgColdDuration: 6099.77,
-        totalColdDuration: 42698.4
-      },
-      perUrl: [
-        { url: 'https://vercel.com', coldDuration: 9790.6 },
-        { url: 'https://example.com', coldDuration: 1321.19 },
-        { url: 'https://stripe.com', coldDuration: 3167.16 },
-        { url: 'https://screenshotone.com', coldDuration: 12403.69 },
-        { url: 'https://news.ycombinator.com', coldDuration: 4328.76 },
-        { url: 'https://github.com/trending', coldDuration: 3898.21 },
-        { url: 'https://www.framer.com', coldDuration: 7788.79 }
-      ]
-    }
-  }
-}
+export const BENCHMARK_DATA = benchmarkAgainst('screenshotmachine')
 
 export const SPEED = benchmarkClaims(BENCHMARK_DATA, 'screenshotmachine')
 
@@ -181,6 +98,8 @@ export const CTA = {
 
 export const FAQ_CAPTION =
   'Free tiers, pricing, rate limits and what a move from Screenshot\u00a0Machine takes.'
+
+const SPEED_ANSWER = `Both services produce high-quality screenshots. Microlink was ${SPEED.averageRatio}× faster on average in our ${SPEED.run} benchmark. Screenshot\u00a0Machine also delivers good quality and supports JPG, PNG, and GIF output\u00a0formats.`
 
 export const FAQ_ITEMS = [
   {
@@ -204,7 +123,16 @@ export const FAQ_ITEMS = [
   {
     question:
       'How does Microlink compare to Screenshot\u00a0Machine for screenshot quality?',
-    text: `Both services produce high-quality screenshots. Microlink was ${SPEED.averageRatio}× faster on average in our ${SPEED.run} benchmark. Screenshot\u00a0Machine also delivers good quality and supports JPG, PNG, and GIF output\u00a0formats.`
+    text: `${SPEED_ANSWER} Our comparison of six screenshot APIs covers price per 1,000 as well.`,
+    answer: (
+      <div>
+        {SPEED_ANSWER} Our{' '}
+        <Link href='/blog/best-screenshot-apis'>
+          comparison of six screenshot APIs
+        </Link>{' '}
+        covers price per 1,000 as well.
+      </div>
+    )
   },
   {
     question: 'Can I migrate from Screenshot\u00a0Machine to Microlink easily?',

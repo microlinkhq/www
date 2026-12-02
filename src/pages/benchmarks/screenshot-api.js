@@ -29,291 +29,23 @@ import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/Mult
 import { extractDomain } from 'helpers/extract-domain'
 import { useBreakpoint } from 'components/hook/use-breakpoint'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { SCREENSHOT_API_BENCHMARK as BENCHMARK_DATA } from 'components/patterns/SpeedSection/screenshot-api-benchmark'
+import {
+  averageWithoutUrl,
+  fieldClaims,
+  ordinal,
+  percentFaster
+} from 'components/patterns/SpeedSection/claims'
 
-const PROVIDER_NAMES = {
-  microlink: 'Microlink',
-  apiflash: 'ApiFlash',
-  screenshotapi: 'ScreenshotAPI',
-  screenshotmachine: 'ScreenshotMachine',
-  screenshotone: 'ScreenshotOne',
-  urlbox: 'Urlbox'
-}
+const FIELD = fieldClaims(BENCHMARK_DATA)
 
-const BENCHMARK_DATA = {
-  timestamp: '2026-03',
-  testUrls: [
-    {
-      url: 'https://vercel.com',
-      width: 1920,
-      fullPage: true,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://example.com',
-      width: 1280,
-      height: 800,
-      fullPage: false,
-      format: 'png'
-    },
-    {
-      url: 'https://stripe.com',
-      width: 393,
-      height: 852,
-      fullPage: false,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://screenshotone.com',
-      width: 1920,
-      fullPage: true,
-      format: 'png'
-    },
-    {
-      url: 'https://news.ycombinator.com',
-      width: 1440,
-      fullPage: true,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://github.com/trending',
-      width: 768,
-      height: 1024,
-      fullPage: false,
-      format: 'png'
-    },
-    {
-      url: 'https://www.framer.com',
-      width: 1920,
-      height: 1800,
-      fullPage: false,
-      format: 'jpeg'
-    }
-  ],
-  results: {
-    apiflash: {
-      name: PROVIDER_NAMES.apiflash,
-      summary: {
-        avgColdDuration: 9463.2,
-        totalColdDuration: 66242.4
-      },
-      perUrl: [
-        {
-          url: 'https://vercel.com',
-          coldDuration: 14232.91
-        },
-        {
-          url: 'https://example.com',
-          coldDuration: 1819.86
-        },
-        {
-          url: 'https://stripe.com',
-          coldDuration: 5900.18
-        },
-        {
-          url: 'https://screenshotone.com',
-          coldDuration: 9802.49
-        },
-        {
-          url: 'https://news.ycombinator.com',
-          coldDuration: 1967.53
-        },
-        {
-          url: 'https://github.com/trending',
-          coldDuration: 5365.86
-        },
-        {
-          url: 'https://www.framer.com',
-          coldDuration: 27153.57
-        }
-      ]
-    },
-    microlink: {
-      name: PROVIDER_NAMES.microlink,
-      summary: {
-        avgColdDuration: 4111.84,
-        totalColdDuration: 28782.87
-      },
-      perUrl: [
-        {
-          url: 'https://vercel.com',
-          coldDuration: 6361.22
-        },
-        {
-          url: 'https://example.com',
-          coldDuration: 967.96
-        },
-        {
-          url: 'https://stripe.com',
-          coldDuration: 3217.22
-        },
-        {
-          url: 'https://screenshotone.com',
-          coldDuration: 5474.39
-        },
-        {
-          url: 'https://news.ycombinator.com',
-          coldDuration: 3435.08
-        },
-        {
-          url: 'https://github.com/trending',
-          coldDuration: 3059.69
-        },
-        {
-          url: 'https://www.framer.com',
-          coldDuration: 6267.31
-        }
-      ]
-    },
-    screenshotapi: {
-      name: PROVIDER_NAMES.screenshotapi,
-      summary: {
-        avgColdDuration: 5915.71,
-        totalColdDuration: 41409.99
-      },
-      perUrl: [
-        {
-          url: 'https://vercel.com',
-          coldDuration: 6143.4
-        },
-        {
-          url: 'https://example.com',
-          coldDuration: 4987.8
-        },
-        {
-          url: 'https://stripe.com',
-          coldDuration: 5613.77
-        },
-        {
-          url: 'https://screenshotone.com',
-          coldDuration: 6805.46
-        },
-        {
-          url: 'https://news.ycombinator.com',
-          coldDuration: 5384.65
-        },
-        {
-          url: 'https://github.com/trending',
-          coldDuration: 6174.08
-        },
-        {
-          url: 'https://www.framer.com',
-          coldDuration: 6300.83
-        }
-      ]
-    },
-    screenshotmachine: {
-      name: PROVIDER_NAMES.screenshotmachine,
-      summary: {
-        avgColdDuration: 6099.77,
-        totalColdDuration: 42698.4
-      },
-      perUrl: [
-        {
-          url: 'https://vercel.com',
-          coldDuration: 9790.6
-        },
-        {
-          url: 'https://example.com',
-          coldDuration: 1321.19
-        },
-        {
-          url: 'https://stripe.com',
-          coldDuration: 3167.16
-        },
-        {
-          url: 'https://screenshotone.com',
-          coldDuration: 12403.69
-        },
-        {
-          url: 'https://news.ycombinator.com',
-          coldDuration: 4328.76
-        },
-        {
-          url: 'https://github.com/trending',
-          coldDuration: 3898.21
-        },
-        {
-          url: 'https://www.framer.com',
-          coldDuration: 7788.79
-        }
-      ]
-    },
-    screenshotone: {
-      name: PROVIDER_NAMES.screenshotone,
-      summary: {
-        avgColdDuration: 7711.14,
-        totalColdDuration: 53977.99
-      },
-      perUrl: [
-        {
-          url: 'https://vercel.com',
-          coldDuration: 12695.34
-        },
-        {
-          url: 'https://example.com',
-          coldDuration: 3134.84
-        },
-        {
-          url: 'https://stripe.com',
-          coldDuration: 5677.9
-        },
-        {
-          url: 'https://screenshotone.com',
-          coldDuration: 12138.63
-        },
-        {
-          url: 'https://news.ycombinator.com',
-          coldDuration: 6857.3
-        },
-        {
-          url: 'https://github.com/trending',
-          coldDuration: 6058.52
-        },
-        {
-          url: 'https://www.framer.com',
-          coldDuration: 7415.46
-        }
-      ]
-    },
-    urlbox: {
-      name: PROVIDER_NAMES.urlbox,
-      summary: {
-        avgColdDuration: 7334.22,
-        totalColdDuration: 51339.56
-      },
-      perUrl: [
-        {
-          url: 'https://vercel.com',
-          coldDuration: 14952.83
-        },
-        {
-          url: 'https://example.com',
-          coldDuration: 2331.45
-        },
-        {
-          url: 'https://stripe.com',
-          coldDuration: 3678.79
-        },
-        {
-          url: 'https://screenshotone.com',
-          coldDuration: 14975.56
-        },
-        {
-          url: 'https://news.ycombinator.com',
-          coldDuration: 4748.08
-        },
-        {
-          url: 'https://github.com/trending',
-          coldDuration: 4266.84
-        },
-        {
-          url: 'https://www.framer.com',
-          coldDuration: 6386.01
-        }
-      ]
-    }
-  }
-}
+const APIFLASH_OUTLIER = averageWithoutUrl(
+  BENCHMARK_DATA,
+  'apiflash',
+  'https://www.framer.com'
+)
+
+const NAME_LIST = new Intl.ListFormat('en-US', { type: 'conjunction' })
 
 const SERVICES = Object.keys(BENCHMARK_DATA.results)
 const SORTED_SERVICES = [...SERVICES].sort(
@@ -705,11 +437,11 @@ const Methodology = () => (
           lineHeight: 3
         })}
       >
-        To ensure a strictly objective baseline, we built a reproducible testing
+        To keep the comparison reproducible, we built an open-source testing
         suite targeting 6 screenshot API providers (
         <Link href='/screenshot'>Microlink</Link>, ApiFlash, ScreenshotAPI,
-        ScreenshotMachine, ScreenshotOne, and Urlbox) against 7&nbsp;real-world
-        URLs.
+        Screenshot&nbsp;Machine, ScreenshotOne, and Urlbox) against
+        7&nbsp;real-world URLs.
       </Text>
       <Text
         css={theme({
@@ -729,10 +461,10 @@ const Methodology = () => (
               lineHeight: 3
             })}
           >
-            <strong>True Cold Starts:</strong> Every request bypassed edge
-            caching and warm browser pools. We measured the total round-trip
-            latency: HTTP request to Headless Chrome boot to DOM render to
-            pixel&nbsp;capture.
+            <strong>True Cold Starts:</strong> Every timed request bypassed the
+            provider's response cache. The time runs from sending the request to
+            the response headers, so render and capture are included and the
+            image download is&nbsp;not.
           </Text>
         </MethodologyItem>
         <MethodologyItem>
@@ -743,10 +475,14 @@ const Methodology = () => (
               lineHeight: 3
             })}
           >
-            <strong>Concurrent Execution:</strong> All 6 APIs were triggered
-            simultaneously for each target URL. If a target website (e.g.,
-            Vercel or Stripe) experienced a latency spike or routing bottleneck,
-            every screenshot provider faced the exact same&nbsp;conditions.
+            <strong>Concurrent Execution:</strong> All 6 APIs ran in parallel,
+            each working through the URLs in the same order at its own pace.
+            Each API was asked for the same capture, mapped to its closest
+            parameters in the{' '}
+            <Link href='https://github.com/microlinkhq/screenshot-benchmark/tree/f49fd31be13bca306b6550aceed6e4d15e0182bc/adapters'>
+              harness adapters
+            </Link>
+            .
           </Text>
         </MethodologyItem>
         <MethodologyItem>
@@ -757,10 +493,8 @@ const Methodology = () => (
               lineHeight: 3
             })}
           >
-            <strong>10&times; Global Polling:</strong> To account for AWS/GCP
-            load balancing and natural internet traffic fluctuations, the
-            benchmark was executed 10 separate times at different hours of
-            the&nbsp;day.
+            <strong>10 Runs:</strong> The benchmark was executed 10 separate
+            times over about two and a half hours on 10&nbsp;March&nbsp;2026.
           </Text>
         </MethodologyItem>
         <MethodologyItem>
@@ -780,8 +514,8 @@ const Methodology = () => (
             <Link href='/tools/website-screenshot/full-page'>
               full-page scrolling
             </Link>
-            , and active ad-blocking across a mix of static HTML and heavy
-            React&nbsp;SPAs.
+            , and ad blocking where the API supports it, across a mix of static
+            HTML and heavy React&nbsp;SPAs.
           </Text>
         </MethodologyItem>
         <MethodologyItem>
@@ -792,12 +526,11 @@ const Methodology = () => (
               lineHeight: 3
             })}
           >
-            <strong>Outlier &amp; Error Mitigation:</strong> Real-world networks
-            occasionally drop packets. To prevent a single anomalous DNS timeout
-            (e.g., a 25,000&thinsp;ms spike) from corrupting the dataset, we
-            systematically dropped the single slowest execution out of the
-            10&nbsp;runs. Any request returning a non-200 HTTP error was also
-            isolated and&nbsp;removed.
+            <strong>Outlier &amp; Error Mitigation:</strong> To keep one
+            anomalous capture from skewing a result, we excluded captures that
+            did not return a readable image (three ScreenshotAPI captures), then
+            dropped the slowest remaining capture for each API and URL and
+            averaged the&nbsp;rest.
           </Text>
         </MethodologyItem>
         <MethodologyItem>
@@ -822,14 +555,10 @@ const Methodology = () => (
               lineHeight: 3
             })}
           >
-            <strong>Image Parity:</strong> All screenshots were captured at the
-            same resolution and quality settings per URL. The compression
-            algorithms used by each provider produce nearly identical output
-            quality, with no visible difference between them. Because the
-            variance was negligible, we chose not to include image-quality
-            metrics in this benchmark. On the caching side, warm-cache
-            performance is also comparable across providers, with a few
-            exceptions we plan to document in a future&nbsp;update.
+            <strong>Image Parity:</strong> Each API got the closest equivalent
+            parameters, so quality, scale and ad blocking are not identical
+            across providers. This benchmark compares speed only, not image
+            quality or warm-cache&nbsp;performance.
           </Text>
         </MethodologyItem>
         <MethodologyItem>
@@ -854,31 +583,30 @@ const Methodology = () => (
           Transparency note
         </SquareBadge>
         <Text>
-          <strong>Regarding ApiFlash:</strong> During our testing, ApiFlash
-          consistently struggled with the framer.com payload, returning response
-          times approaching 30&nbsp;seconds. Because this metric was a
-          significant outlier, we paused the benchmark publication and re-ran
-          this specific configuration multiple times across different days and
-          server locations. The response times remained consistently slow.
+          <strong>Regarding ApiFlash:</strong> ApiFlash struggled with the
+          framer.com payload. All 10 of its framer.com captures in the published
+          run took between 24 and 31&nbsp;seconds.
         </Text>
         <br />
         <Text>
-          In the interest of absolute transparency and fairness to the other
-          providers who successfully handled the complex DOM, we have chosen to
-          publish the raw, unedited data exactly as it was&nbsp;recorded.
+          In fairness to the providers that handled the complex DOM, we kept
+          framer.com in the dataset and treated ApiFlash the same as every
+          other&nbsp;API.
         </Text>
         <br />
         <Text>
-          For context: if framer.com were excluded from the dataset, ApiFlash's
-          average cold duration would drop from{' '}
-          <span css={theme({ fontFamily: 'mono' })}>9,702.57&thinsp;ms</span> to{' '}
-          <span css={theme({ fontFamily: 'mono' })}>6,731.14&thinsp;ms</span>,
-          moving it from last place to <strong>4th in average latency</strong>{' '}
-          (behind Microlink, ScreenshotAPI, and ScreenshotMachine). Its total
-          cold duration would fall to{' '}
-          <span css={theme({ fontFamily: 'mono' })}>40,386.86&thinsp;ms</span>,
-          ranking <strong>4th overall</strong> — right
-          behind&nbsp;ScreenshotMachine.
+          For context: without {APIFLASH_OUTLIER.host}, ApiFlash's average cold
+          duration would drop from{' '}
+          <span css={theme({ fontFamily: 'mono' })}>
+            {APIFLASH_OUTLIER.average}
+          </span>{' '}
+          to{' '}
+          <span css={theme({ fontFamily: 'mono' })}>
+            {APIFLASH_OUTLIER.averageWithout}
+          </span>
+          , moving it from last place to{' '}
+          <strong>{ordinal(APIFLASH_OUTLIER.rank)} in average latency</strong>{' '}
+          (behind {NAME_LIST.format(APIFLASH_OUTLIER.fasterNames)}).
         </Text>
       </CalloutBox>
       <Text
@@ -888,7 +616,7 @@ const Methodology = () => (
         })}
       >
         The complete testing data is{' '}
-        <Link href='https://github.com/microlinkhq/screenshot-benchmark/tree/main/runs/2026-03'>
+        <Link href='https://github.com/microlinkhq/screenshot-benchmark/tree/f49fd31be13bca306b6550aceed6e4d15e0182bc/runs/2026-03'>
           open source on GitHub
         </Link>
         . Last run: March,&nbsp;2026.
@@ -1410,7 +1138,7 @@ const CompetitorComparison = () => {
                 mb: [2, 2, 3, 3]
               })}
             >
-              vs ScreenshotAPI &amp; ScreenshotMachine
+              vs ScreenshotAPI &amp; Screenshot&nbsp;Machine
             </Subhead>
             <Text
               css={theme({
@@ -1426,7 +1154,7 @@ const CompetitorComparison = () => {
                 )}
                 &thinsp;ms avg
               </span>
-              ) and ScreenshotMachine (
+              ) and Screenshot&nbsp;Machine (
               <span css={theme({ fontFamily: 'mono' })}>
                 {formatMsDecimal(
                   BENCHMARK_DATA.results.screenshotmachine.summary
@@ -1440,9 +1168,18 @@ const CompetitorComparison = () => {
               <Link href='/blog/browser-automation'>
                 browser infrastructure
               </Link>
-              . Microlink outperformed both services by roughly 30–32% on
-              average, demonstrating consistently lower latency across all
-              7&nbsp;test URLs.
+              . Microlink outperformed both services by roughly{' '}
+              {percentFaster(
+                BENCHMARK_DATA.results.screenshotapi.summary.avgColdDuration,
+                microAvg
+              )}
+              –
+              {percentFaster(
+                BENCHMARK_DATA.results.screenshotmachine.summary
+                  .avgColdDuration,
+                microAvg
+              )}
+              % on average, though each of them was faster on one&nbsp;URL.
             </Text>
             <Text
               css={theme({
@@ -1664,30 +1401,34 @@ const FAQ_ITEMS = [
     answer: (
       <>
         <div>
-          Based on our independent benchmark testing 7 real-world URLs with zero
-          caching, <Link href='/screenshot'>Microlink</Link> is the fastest
-          screenshot API with an average cold-start latency of
-          4,111.84&thinsp;ms. The next closest provider averaged
-          5,915.71&thinsp;ms, making Microlink roughly 30–44% faster than every
-          competitor tested.
+          Based on our own open-source benchmark of {FIELD.urls} real-world URLs
+          with zero caching, <Link href='/screenshot'>Microlink</Link> had the
+          lowest average cold-start latency: {FIELD.microlinkAverage}. The next
+          closest provider averaged {FIELD.runnerUp.average}, so Microlink took{' '}
+          {FIELD.runnerUp.percentFaster}–{FIELD.slowest.percentFaster}% less
+          time on average than every other API tested. For price and features,
+          see{' '}
+          <Link href='/blog/best-screenshot-apis'>
+            the best screenshot APIs in 2026
+          </Link>
+          .
         </div>
       </>
     ),
-    text: 'Based on our independent benchmark testing 7 real-world URLs with zero caching, Microlink is the fastest screenshot API with an average cold-start latency of 4,111.84\u2009ms. The next closest provider averaged 5,915.71\u2009ms, making Microlink roughly 30\u201344% faster than every competitor tested.'
+    text: `Based on our own open-source benchmark of ${FIELD.urls} real-world URLs with zero caching, Microlink had the lowest average cold-start latency: ${FIELD.microlinkAverage}. The next closest provider averaged ${FIELD.runnerUp.average}, so Microlink took ${FIELD.runnerUp.percentFaster}\u2013${FIELD.slowest.percentFaster}% less time on average than every other API tested. For price and features, see the best screenshot APIs in 2026.`
   },
   {
     question: 'What is cold-start latency?',
     answer: (
       <>
         <div>
-          Cold-start latency is the total time from sending an HTTP request to
-          receiving the final screenshot, with no warm{' '}
+          Cold-start latency is the time from sending an HTTP request to the
+          response headers, with no warm{' '}
           <Link href='/docs/guides/screenshot/caching-and-performance'>
             caches
           </Link>{' '}
-          or pre-booted browsers. It measures the real-world worst case:
-          Headless Chrome boot, DNS resolution, DOM render, and
-          pixel&nbsp;capture.
+          in front of it. It includes the provider's render and capture, but not
+          the image&nbsp;download.
         </div>
         <div>
           This metric matters because it determines whether your system can
@@ -1696,7 +1437,7 @@ const FAQ_ITEMS = [
         </div>
       </>
     ),
-    text: 'Cold-start latency is the total time from sending an HTTP request to receiving the final screenshot, with no warm caches or pre-booted browsers. It measures the real-world worst case: Headless Chrome boot, DNS resolution, DOM render, and pixel capture. This metric matters because it determines whether your system can handle screenshots synchronously or needs complex async workarounds like webhook callbacks and job queues.'
+    text: 'Cold-start latency is the time from sending an HTTP request to the response headers, with no warm caches in front of it. It includes the provider’s render and capture, but not the image download. This metric matters because it determines whether your system can handle screenshots synchronously or needs complex async workarounds like webhook callbacks and job queues.'
   },
   {
     question: 'Is there a free screenshot API?',
@@ -1816,13 +1557,14 @@ const FAQ_ITEMS = [
       <>
         <div>
           We tested 6 screenshot API providers against 7 real-world URLs using
-          true cold starts (no caching). All providers were triggered
-          simultaneously for each URL to ensure identical network conditions.
+          true cold starts (no caching). All six APIs ran in parallel, each
+          working through the URLs in the same order.
         </div>
         <div>
-          The benchmark ran 10 times at different hours, the single slowest run
-          was dropped to remove outliers, and non-200 responses were excluded.
-          The full testing architecture is{' '}
+          The benchmark ran 10 times over about two and a half hours. Captures
+          that did not return a readable image (three ScreenshotAPI captures)
+          were excluded, then the slowest remaining capture for each API and URL
+          was dropped and the rest averaged. The full testing architecture is{' '}
           <Link href='https://github.com/microlinkhq/screenshot-benchmark'>
             open source on GitHub
           </Link>
@@ -1830,7 +1572,7 @@ const FAQ_ITEMS = [
         </div>
       </>
     ),
-    text: 'We tested 6 screenshot API providers against 7 real-world URLs using true cold starts (no caching). All providers were triggered simultaneously for each URL to ensure identical network conditions. The benchmark ran 10 times at different hours, the single slowest run was dropped to remove outliers, and non-200 responses were excluded. The full testing architecture is open source on GitHub.'
+    text: 'We tested 6 screenshot API providers against 7 real-world URLs using true cold starts (no caching). All six APIs ran in parallel, each working through the URLs in the same order. The benchmark ran 10 times over about two and a half hours. Captures that did not return a readable image (three ScreenshotAPI captures) were excluded, then the slowest remaining capture for each API and URL was dropped and the rest averaged. The full testing architecture is open source on GitHub.'
   }
 ]
 

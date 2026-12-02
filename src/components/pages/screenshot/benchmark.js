@@ -4,7 +4,11 @@ import { SECTION_VERTICAL_SPACING, borders, colors, theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import ArrowLink from 'components/patterns/ArrowLink'
+import { fieldClaims } from 'components/patterns/SpeedSection/claims'
+import { SCREENSHOT_API_BENCHMARK } from 'components/patterns/SpeedSection/screenshot-api-benchmark'
 import { Caption, Subhead } from './shared'
+
+const SPEED = fieldClaims(SCREENSHOT_API_BENCHMARK)
 
 const speedLineAnim = keyframes`
   from { transform: translateX(-200px); opacity: 1; }
@@ -192,7 +196,7 @@ export const Benchmark = () => (
       >
         The fastest screenshot API{' '}
         <span css={theme({ display: 'block', color: 'white60' })}>
-          50% faster than competitors
+          {SPEED.runnerUp.ratio}× faster than the next&nbsp;fastest
         </span>
       </Subhead>
       <Caption
@@ -204,10 +208,11 @@ export const Benchmark = () => (
           px: [4, 4, 4, 0]
         })}
       >
-        Benchmarked against every major screenshot API provider.
+        Average cold capture across {SPEED.urls} real-world URLs, no cache:{' '}
+        {SPEED.microlinkAverage} for Microlink, {SPEED.runnerUp.average} for{' '}
+        {SPEED.runnerUp.name}, {SPEED.slowest.average} for {SPEED.slowest.name}.
         <br />
-        From cold start to pixel delivery, Microlink consistently finishes
-        first.
+        Tested against {SPEED.competitors} screenshot APIs in {SPEED.run}.
       </Caption>
       <ArrowLink
         href='/benchmarks/screenshot-api'

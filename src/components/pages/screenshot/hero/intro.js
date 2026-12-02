@@ -32,8 +32,8 @@ export const HeroIntro = ({ heroLayout }) => (
         textAlign: ['center', 'center', 'center', 'left']
       })}
     >
-      Turn any URL into a pixel-perfect image with one screenshot API call —
-      full browser control, device emulation, and professional output.
+      Turn any URL into a pixel-perfect image with one screenshot API call. Ads,
+      trackers and known cookie banners are removed by default.
     </Caption>
     <Flex
       css={theme({

@@ -208,6 +208,13 @@ export const ProductInformation = () => {
                 blocked pages, and CDN-hosted URLs — instead of raw browser
                 output you still need to clean, store, and serve.
               </div>
+              <div>
+                For price per 1,000 and features side by side, see our{' '}
+                <Link href='/blog/best-screenshot-apis'>
+                  comparison of the best screenshot APIs
+                </Link>
+                .
+              </div>
             </>
           )
         },

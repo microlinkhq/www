@@ -19,6 +19,7 @@ import {
   formatDuration
 } from 'components/patterns/SpeedSection/claims'
 import { colors } from 'theme'
+import { benchmarkAgainst } from 'components/patterns/SpeedSection/screenshot-api-benchmark'
 
 export const COMPETITOR_PRICE = 49
 const COMPETITOR_VOLUME = 5000
@@ -86,91 +87,7 @@ export const PRICE_COMPARISON = {
   note: `Urlbox Hi\u2011Fi costs the same $${COMPETITOR_PRICE} per month and includes ${FEWER_RENDERS_LABEL} fewer\u00a0renders.`
 }
 
-export const BENCHMARK_DATA = {
-  timestamp: '2026-03',
-  testUrls: [
-    {
-      url: 'https://vercel.com',
-      width: 1920,
-      fullPage: true,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://example.com',
-      width: 1280,
-      height: 800,
-      fullPage: false,
-      format: 'png'
-    },
-    {
-      url: 'https://stripe.com',
-      width: 393,
-      height: 852,
-      fullPage: false,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://screenshotone.com',
-      width: 1920,
-      fullPage: true,
-      format: 'png'
-    },
-    {
-      url: 'https://news.ycombinator.com',
-      width: 1440,
-      fullPage: true,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://github.com/trending',
-      width: 768,
-      height: 1024,
-      fullPage: false,
-      format: 'png'
-    },
-    {
-      url: 'https://www.framer.com',
-      width: 1920,
-      height: 1800,
-      fullPage: false,
-      format: 'jpeg'
-    }
-  ],
-  results: {
-    microlink: {
-      name: 'Microlink',
-      summary: {
-        avgColdDuration: 4111.84,
-        totalColdDuration: 28782.87
-      },
-      perUrl: [
-        { url: 'https://vercel.com', coldDuration: 6361.22 },
-        { url: 'https://example.com', coldDuration: 967.96 },
-        { url: 'https://stripe.com', coldDuration: 3217.22 },
-        { url: 'https://screenshotone.com', coldDuration: 5474.39 },
-        { url: 'https://news.ycombinator.com', coldDuration: 3435.08 },
-        { url: 'https://github.com/trending', coldDuration: 3059.69 },
-        { url: 'https://www.framer.com', coldDuration: 6267.31 }
-      ]
-    },
-    urlbox: {
-      name: 'Urlbox',
-      summary: {
-        avgColdDuration: 7334.22,
-        totalColdDuration: 51339.56
-      },
-      perUrl: [
-        { url: 'https://vercel.com', coldDuration: 14952.83 },
-        { url: 'https://example.com', coldDuration: 2331.45 },
-        { url: 'https://stripe.com', coldDuration: 3678.79 },
-        { url: 'https://screenshotone.com', coldDuration: 14975.56 },
-        { url: 'https://news.ycombinator.com', coldDuration: 4748.08 },
-        { url: 'https://github.com/trending', coldDuration: 4266.84 },
-        { url: 'https://www.framer.com', coldDuration: 6386.01 }
-      ]
-    }
-  }
-}
+export const BENCHMARK_DATA = benchmarkAgainst('urlbox')
 
 export const SPEED = benchmarkClaims(BENCHMARK_DATA, 'urlbox')
 
@@ -185,6 +102,8 @@ export const CTA = {
 
 export const FAQ_CAPTION =
   'Pricing, rate limits, free access and what a move from Urlbox takes.'
+
+const SPEED_ANSWER = `Both services produce high-quality screenshots using Chromium. Urlbox emphasizes pixel-perfect rendering with macOS-quality emoji and webfont support, plus optional GPU rendering for WebGL-heavy sites. Microlink was ${SPEED.averageRatio}× faster on average in our ${SPEED.run}\u00a0benchmark.`
 
 export const FAQ_ITEMS = [
   {
@@ -208,7 +127,16 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does Microlink compare to Urlbox for screenshot quality?',
-    text: `Both services produce high-quality screenshots using Chromium. Urlbox emphasizes pixel-perfect rendering with macOS-quality emoji and webfont support, plus optional GPU rendering for WebGL-heavy sites. Microlink was ${SPEED.averageRatio}× faster on average in our ${SPEED.run}\u00a0benchmark.`
+    text: `${SPEED_ANSWER} See how six screenshot APIs compare on speed and price.`,
+    answer: (
+      <div>
+        {SPEED_ANSWER} See{' '}
+        <Link href='/blog/best-screenshot-apis'>
+          how six screenshot APIs compare
+        </Link>{' '}
+        on speed and price.
+      </div>
+    )
   },
   {
     question: 'Can I migrate from Urlbox to Microlink easily?',
