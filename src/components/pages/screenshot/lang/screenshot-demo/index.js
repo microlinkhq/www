@@ -1,8 +1,9 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import styled from 'styled-components'
 import { borders, colors, shadows, theme } from 'theme'
 import Box from 'components/elements/Box'
 import { useAttractPulse } from 'components/hook/use-attract-pulse'
+import { useSavedResult } from 'components/hook/use-saved-result'
 import { useDemoUi } from 'components/hook/use-demo-ui'
 import { stripProtocol } from 'helpers/strip-protocol'
 import { ensureProtocol, stripForDisplay } from './url'
@@ -49,7 +50,6 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
   const [history, setHistory] = useState(DEFAULT_HISTORY)
   const inputRef = useRef(null)
   const [screenshotSrc, setScreenshotSrc] = useState(FIRST_IMAGE_URL)
-  const [isSaved, setIsSaved] = useState(true)
   const [imgKey, setImgKey] = useState(0)
   const [imgVisible, setImgVisible] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
@@ -79,10 +79,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
   const skipBlurRef = useRef(false)
   const errorModalRef = useRef(null)
 
-  const setScreenshotSrcFromResult = useCallback(src => {
-    setIsSaved(false)
-    setScreenshotSrc(src)
-  }, [])
+  const { isSaved, setFromResult } = useSavedResult(setScreenshotSrc)
 
   const fetchScreenshot = useFetchScreenshot({
     onRequestTiming,
@@ -92,7 +89,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
     setNerdStats,
     setNerdQuery,
     setNerdResponse,
-    setScreenshotSrc: setScreenshotSrcFromResult,
+    setScreenshotSrc: setFromResult,
     setImgKey,
     setImgVisible
   })

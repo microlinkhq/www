@@ -1,9 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import styled from 'styled-components'
 import { borders, colors, shadows, theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import { useAttractPulse } from 'components/hook/use-attract-pulse'
+import { useSavedResult } from 'components/hook/use-saved-result'
 import { useDemoUi } from 'components/hook/use-demo-ui'
 import { HERO_LAYOUT } from '../shared'
 import { stripProtocol } from 'helpers/strip-protocol'
@@ -54,7 +55,6 @@ export const Hero = function Hero ({
   const [history, setHistory] = useState(DEFAULT_HISTORY)
   const inputRef = useRef(null)
   const [screenshotSrc, setScreenshotSrc] = useState(FIRST_IMAGE_URL)
-  const [isSaved, setIsSaved] = useState(true)
   const [imgKey, setImgKey] = useState(0)
   const [imgVisible, setImgVisible] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
@@ -82,10 +82,7 @@ export const Hero = function Hero ({
   const hasImageRef = useRef(false)
   const skipBlurRef = useRef(false)
 
-  const setScreenshotSrcFromResult = useCallback(src => {
-    setIsSaved(false)
-    setScreenshotSrc(src)
-  }, [])
+  const { isSaved, setFromResult } = useSavedResult(setScreenshotSrc)
 
   const fetchScreenshot = useFetchScreenshot({
     onRequestTiming,
@@ -95,7 +92,7 @@ export const Hero = function Hero ({
     setNerdStats,
     setNerdQuery,
     setNerdResponse,
-    setScreenshotSrc: setScreenshotSrcFromResult,
+    setScreenshotSrc: setFromResult,
     setImgKey,
     setImgVisible
   })

@@ -1,9 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import styled from 'styled-components'
 import { borders, colors, theme, shadows } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import { useAttractPulse } from 'components/hook/use-attract-pulse'
+import { useSavedResult } from 'components/hook/use-saved-result'
 import { useDemoUi } from 'components/hook/use-demo-ui'
 import { HERO_LAYOUT } from '../shared'
 import { SAVED_EXAMPLE } from '../saved-example'
@@ -44,7 +45,6 @@ export const Hero = function Hero ({ onRequestTiming }) {
   const [history, setHistory] = useState(DEFAULT_HISTORY)
   const inputRef = useRef(null)
   const [pdfSrc, setPdfSrc] = useState(SAVED_EXAMPLE.pdfUrl)
-  const [isSaved, setIsSaved] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)
   const [navStack, setNavStack] = useState([SAVED_EXAMPLE.url])
@@ -66,10 +66,7 @@ export const Hero = function Hero ({ onRequestTiming }) {
   const skipBlurRef = useRef(false)
   const imgKeyRef = useRef(0)
 
-  const setPdfSrcFromResult = useCallback(src => {
-    setIsSaved(false)
-    setPdfSrc(src)
-  }, [])
+  const { isSaved, setFromResult } = useSavedResult(setPdfSrc)
 
   const fetchPdf = useFetchPdf({
     onRequestTiming,
@@ -78,7 +75,7 @@ export const Hero = function Hero ({ onRequestTiming }) {
     imgKeyRef,
     setIsLoading,
     setError,
-    setPdfSrc: setPdfSrcFromResult
+    setPdfSrc: setFromResult
   })
 
   useEffect(() => () => abortRef.current?.abort(), [])
