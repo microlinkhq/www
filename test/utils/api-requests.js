@@ -24,6 +24,7 @@ export const stubApiRequests = () => {
           const params = new URLSearchParams(query)
           requests.push({
             url: params.get('url'),
+            scale: params.get('scale'),
             kind: params.has('data.html.attr') ? 'html' : 'markdown',
             signal,
             succeed: data => resolve(okResponse(data)),

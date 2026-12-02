@@ -17,7 +17,9 @@ vi.mock('helpers/microlink', async importOriginal => ({
     request: (...args) => globalThis.__microlinkRequest(...args)
   }
 }))
-vi.mock('helpers/gtag', () => ({ trackEvent: () => {} }))
+vi.mock('helpers/gtag', () => ({
+  trackEvent: (...args) => globalThis.__trackEvent(...args)
+}))
 vi.mock('@microlink/react', () => ({
   default: ({ url, setData }) => (
     <div data-card-url={url} data-card-title={setData?.title} />

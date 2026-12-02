@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useCallback, useRef, useState } from 'react'
 import styled from 'styled-components'
 import { borders, colors, shadows, theme } from 'theme'
 import Box from 'components/elements/Box'
@@ -49,6 +49,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
   const [history, setHistory] = useState(DEFAULT_HISTORY)
   const inputRef = useRef(null)
   const [screenshotSrc, setScreenshotSrc] = useState(FIRST_IMAGE_URL)
+  const [isSaved, setIsSaved] = useState(true)
   const [imgKey, setImgKey] = useState(0)
   const [imgVisible, setImgVisible] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
@@ -78,6 +79,11 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
   const skipBlurRef = useRef(false)
   const errorModalRef = useRef(null)
 
+  const setScreenshotSrcFromResult = useCallback(src => {
+    setIsSaved(false)
+    setScreenshotSrc(src)
+  }, [])
+
   const fetchScreenshot = useFetchScreenshot({
     onRequestTiming,
     abortRef,
@@ -86,7 +92,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
     setNerdStats,
     setNerdQuery,
     setNerdResponse,
-    setScreenshotSrc,
+    setScreenshotSrc: setScreenshotSrcFromResult,
     setImgKey,
     setImgVisible
   })
@@ -308,7 +314,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
           isLoading={isLoading}
           setIsLoading={setIsLoading}
           hasImageRef={hasImageRef}
-          isSaved={screenshotSrc === FIRST_IMAGE_URL}
+          isSaved={isSaved}
           showNerdStats={showNerdStats}
           nerdStats={nerdStats}
           nerdQuery={nerdQuery}

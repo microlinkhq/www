@@ -15,7 +15,9 @@ export const describeAddressBarDemo = ({
   render,
   savedUrl,
   savedAsset,
-  result
+  result,
+  scaledUrls,
+  abortsOnUnmount
 }) =>
   describe(name, () => {
     let requests
@@ -85,6 +87,45 @@ export const describeAddressBarDemo = ({
       expect(page.text()).not.toContain(LABEL)
       expect(showsSavedAsset()).toBe(false)
     })
+
+    test('a result that reuses the saved asset drops the label', async () => {
+      await page.focus(input())
+      await page.type(input(), OTHER_URL.replace('https://', ''))
+      await page.press(input(), 'Enter')
+      await page.wait(BLUR_MS)
+      const assetKey = Object.keys(result)[0]
+      await act(async () =>
+        requests[0].succeed({ [assetKey]: { url: savedAsset } })
+      )
+      await page.wait(BLUR_MS)
+      expect(page.text()).not.toContain(LABEL)
+    })
+
+    if (scaledUrls) {
+      test('adds scale only for the pinned pages', async () => {
+        for (const url of [...scaledUrls, savedUrl, OTHER_URL]) {
+          await page.focus(input())
+          await page.type(input(), url.replace('https://', ''))
+          await page.press(input(), 'Enter')
+          await page.wait(BLUR_MS)
+          const last = requests.at(-1)
+          expect(last.url).toBe(url)
+          expect(last.scale).toBe(scaledUrls.includes(url) ? '1.2' : null)
+        }
+      })
+    }
+
+    if (abortsOnUnmount) {
+      test('unmounting during a request aborts it', async () => {
+        await page.focus(input())
+        await page.type(input(), OTHER_URL.replace('https://', ''))
+        await page.press(input(), 'Enter')
+        await page.wait(BLUR_MS)
+        expect(requests).toHaveLength(1)
+        await page.unmount()
+        expect(requests[0].signal.aborted).toBe(true)
+      })
+    }
 
     test('focusing and leaving the field sends nothing', async () => {
       await page.focus(input())

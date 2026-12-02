@@ -821,9 +821,9 @@ const CapabilityTool = ({
   }
 
   const apiUrl = `https://api.microlink.io?url=${encodeURIComponent(data.url)}`
-  const nerdStats = isSaved ? null : extractNerdStats(response?.headers)
+  const nerdStats = extractNerdStats(response?.headers)
   const nerdQuery = buildSdkQuery(data.url, { meta: true })
-  const nerdResponse = isSaved ? '' : JSON.stringify(data, null, 2)
+  const nerdResponse = JSON.stringify(data, null, 2)
 
   const handleCopy = () => {
     const markCopied = () => {

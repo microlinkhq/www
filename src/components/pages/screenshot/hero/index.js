@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useCallback, useRef, useState } from 'react'
 import styled from 'styled-components'
 import { borders, colors, shadows, theme } from 'theme'
 import Box from 'components/elements/Box'
@@ -54,6 +54,7 @@ export const Hero = function Hero ({
   const [history, setHistory] = useState(DEFAULT_HISTORY)
   const inputRef = useRef(null)
   const [screenshotSrc, setScreenshotSrc] = useState(FIRST_IMAGE_URL)
+  const [isSaved, setIsSaved] = useState(true)
   const [imgKey, setImgKey] = useState(0)
   const [imgVisible, setImgVisible] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
@@ -81,6 +82,11 @@ export const Hero = function Hero ({
   const hasImageRef = useRef(false)
   const skipBlurRef = useRef(false)
 
+  const setScreenshotSrcFromResult = useCallback(src => {
+    setIsSaved(false)
+    setScreenshotSrc(src)
+  }, [])
+
   const fetchScreenshot = useFetchScreenshot({
     onRequestTiming,
     abortRef,
@@ -89,7 +95,7 @@ export const Hero = function Hero ({
     setNerdStats,
     setNerdQuery,
     setNerdResponse,
-    setScreenshotSrc,
+    setScreenshotSrc: setScreenshotSrcFromResult,
     setImgKey,
     setImgVisible
   })
@@ -301,7 +307,7 @@ export const Hero = function Hero ({
                 isLoading={isLoading}
                 setIsLoading={setIsLoading}
                 hasImageRef={hasImageRef}
-                isSaved={screenshotSrc === FIRST_IMAGE_URL}
+                isSaved={isSaved}
                 showNerdStats={showNerdStats}
                 nerdStats={nerdStats}
                 nerdQuery={nerdQuery}

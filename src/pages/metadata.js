@@ -19,7 +19,7 @@ import {
   TOP_FAQ_ITEMS
 } from 'components/pages/metadata/product-information'
 import { UseCases } from 'components/pages/metadata/use-cases'
-import { ACCENT, FIRST_URL, Subhead } from 'components/pages/metadata/shared'
+import { ACCENT, Subhead } from 'components/pages/metadata/shared'
 import { Stack } from 'components/pages/metadata/stack'
 import { Timings } from 'components/pages/metadata/timings'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
@@ -191,9 +191,9 @@ const randomTimingMs = () => Math.floor(Math.random() * (25 - 14 + 1)) + 14
 
 const MetaPage = () => {
   const [timingMs, setTimingMs] = useState(INITIAL_TIMING_MS)
-  const [timingUrl, setTimingUrl] = useState(FIRST_URL)
+  const [timingUrl, setTimingUrl] = useState(SAVED_METADATA.url)
   const [timingHistory, setTimingHistory] = useState([
-    { ms: INITIAL_TIMING_MS, url: FIRST_URL }
+    { ms: INITIAL_TIMING_MS, url: SAVED_METADATA.url }
   ])
   const [currentUrl, setCurrentUrl] = useState(SAVED_METADATA.url)
   const [currentData, setCurrentData] = useState(SAVED_METADATA)

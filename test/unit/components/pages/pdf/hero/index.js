@@ -2,6 +2,7 @@ import React from 'react'
 import { vi } from 'vitest'
 
 import { Hero } from '../../../../../../src/components/pages/pdf/hero'
+import { SCALED_URLS } from '../../../../../../src/components/pages/pdf/hero/history'
 import { describeAddressBarDemo } from '../../../../../utils/address-bar-demo'
 
 vi.mock('helpers/api-fetch', () => ({
@@ -18,5 +19,7 @@ describeAddressBarDemo({
   render: () => <Hero onRequestTiming={() => {}} />,
   savedUrl: 'https://rauchg.com/2014/7-principles-of-rich-web-applications',
   savedAsset: 'https://cdn.microlink.io/pdf/rauchg.pdf',
-  result: { pdf: { url: 'https://example.com/result.pdf' } }
+  result: { pdf: { url: 'https://example.com/result.pdf' } },
+  scaledUrls: SCALED_URLS,
+  abortsOnUnmount: true
 })

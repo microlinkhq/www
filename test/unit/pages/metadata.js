@@ -1,4 +1,4 @@
-import React, { StrictMode } from 'react'
+import React, { StrictMode, act } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import MetaPage from '../../../src/pages/metadata'
@@ -58,7 +58,9 @@ vi.mock('components/pages/metadata/stack', () => ({ Stack: () => null }))
 vi.mock('components/pages/metadata/code-example', () => ({
   CodeExample: () => null
 }))
-vi.mock('components/pages/metadata/timings', () => ({ Timings: () => null }))
+vi.mock('components/hook/use-healthcheck', () => ({
+  useHealthcheck: () => ({ meta: { p95_pretty: '1s', avg_pretty: '1s' } })
+}))
 vi.mock('components/pages/metadata/product-information', () => ({
   ProductInformation: () => null,
   TOP_FAQ_ITEMS: []
@@ -108,6 +110,8 @@ describe('/metadata before the visitor does anything', () => {
     expect(`https://${input().value}`).toBe(SAVED.url)
     expect(page.text()).toContain(SAVED.title)
     expect(page.text()).toContain(LABEL)
+    expect(page.text()).toContain('microlink.io · cached')
+    expect(page.text()).not.toContain('stripe.com · cached')
   })
 
   test('never calls the API when React mounts it twice', async () => {
@@ -137,6 +141,20 @@ describe('/metadata after the visitor acts', () => {
     await page.wait(BLUR_MS)
     expect(apiRequests.map(({ url }) => url)).toEqual([OTHER_URL])
     expect(cardRequests).toEqual([])
+  })
+
+  test('a successful request replaces the saved result', async () => {
+    await page.focus(input())
+    await page.type(input(), OTHER_URL.replace('https://', ''))
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    await act(async () =>
+      apiRequests[0].succeed({ url: OTHER_URL, title: 'Other page' })
+    )
+    await page.wait(BLUR_MS)
+    expect(page.text()).not.toContain(LABEL)
+    expect(page.text()).toContain('Other page')
+    expect(page.text()).not.toContain(SAVED.title)
   })
 
   test('focusing and leaving the field sends nothing', async () => {

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import styled from 'styled-components'
 import { borders, colors, theme, shadows } from 'theme'
 import Box from 'components/elements/Box'
@@ -44,6 +44,7 @@ export const Hero = function Hero ({ onRequestTiming }) {
   const [history, setHistory] = useState(DEFAULT_HISTORY)
   const inputRef = useRef(null)
   const [pdfSrc, setPdfSrc] = useState(SAVED_EXAMPLE.pdfUrl)
+  const [isSaved, setIsSaved] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)
   const [navStack, setNavStack] = useState([SAVED_EXAMPLE.url])
@@ -65,6 +66,11 @@ export const Hero = function Hero ({ onRequestTiming }) {
   const skipBlurRef = useRef(false)
   const imgKeyRef = useRef(0)
 
+  const setPdfSrcFromResult = useCallback(src => {
+    setIsSaved(false)
+    setPdfSrc(src)
+  }, [])
+
   const fetchPdf = useFetchPdf({
     onRequestTiming,
     abortRef,
@@ -72,8 +78,10 @@ export const Hero = function Hero ({ onRequestTiming }) {
     imgKeyRef,
     setIsLoading,
     setError,
-    setPdfSrc
+    setPdfSrc: setPdfSrcFromResult
   })
+
+  useEffect(() => () => abortRef.current?.abort(), [])
 
   useAttractPulse({ hasInteracted, setIsGlowing, setIsPulsing })
 
@@ -274,7 +282,7 @@ export const Hero = function Hero ({ onRequestTiming }) {
               />
               <Viewport
                 pdfSrc={pdfSrc}
-                isSaved={pdfSrc === SAVED_EXAMPLE.pdfUrl}
+                isSaved={isSaved}
                 imgKeyRef={imgKeyRef}
                 setIsLoading={setIsLoading}
                 isLoading={isLoading}

@@ -14,6 +14,7 @@ export const describeUrlFormDemo = ({ name, render, pathname, saved }) =>
   describe(name, () => {
     let apiRequests
     let cardRequests
+    let events
     let page
 
     const mount = async (element = render()) => {
@@ -51,6 +52,10 @@ export const describeUrlFormDemo = ({ name, render, pathname, saved }) =>
       vi.useFakeTimers()
       apiRequests = stubApiRequests()
       cardRequests = stubMicrolinkRequests()
+      events = []
+      vi.stubGlobal('__trackEvent', (...args) => {
+        events.push(args)
+      })
       await mount()
     })
 
@@ -88,6 +93,7 @@ export const describeUrlFormDemo = ({ name, render, pathname, saved }) =>
       )
       await page.wait(0)
       expect(requestedUrls()).toEqual([OTHER_URL])
+      expect(events).toHaveLength(1)
     })
 
     test('submitting the saved URL keeps the labelled saved result', async () => {
@@ -97,6 +103,7 @@ export const describeUrlFormDemo = ({ name, render, pathname, saved }) =>
       )
       await page.wait(1000)
       expect(requestedUrls()).toEqual([])
+      expect(events).toEqual([])
       expect(page.text()).toContain(LABEL)
     })
 
