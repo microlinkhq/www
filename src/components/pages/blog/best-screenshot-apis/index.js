@@ -104,13 +104,13 @@ export const MICROLINK_WINS = WINNERS.filter(
 const LIST_FORMAT = new Intl.ListFormat('en-US', { type: 'conjunction' })
 
 export const otherWinnersText = (winners, microlinkName) => {
-  const hostsByWinner = winners
-    .filter(({ name }) => name !== microlinkName)
-    .reduce(
-      (byName, { host, name }) =>
-        byName.set(name, [...(byName.get(name) || []), host]),
-      new Map()
-    )
+  const hostsByWinner = new Map()
+  for (const { host, name } of winners) {
+    if (name === microlinkName) continue
+    const hosts = hostsByWinner.get(name)
+    if (hosts) hosts.push(host)
+    else hostsByWinner.set(name, [host])
+  }
   return LIST_FORMAT.format(
     [...hostsByWinner].map(
       ([name, hosts]) => `${name} on ${LIST_FORMAT.format(hosts)}`
