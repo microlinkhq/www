@@ -1,6 +1,10 @@
 import { ACCOUNT_ERROR_CODE } from './session-request'
 
 const ERROR_META = {
+  EANIMATEDSCREENSHOT: {
+    title: 'Animated screenshot needs more time',
+    showRetry: false
+  },
   ERATE: { title: 'Rate limit reached', showRetry: false },
   [ACCOUNT_ERROR_CODE]: {
     title: 'Couldn\u2019t reach your account',

@@ -23,6 +23,7 @@ const render = code =>
 
 describe('UpgradePrompt', () => {
   test('covers the errors a Pro plan fixes, nothing else', () => {
+    expect(hasUpgradePrompt('EANIMATEDSCREENSHOT')).toBe(true)
     expect(hasUpgradePrompt('EPROXYNEEDED')).toBe(true)
     expect(hasUpgradePrompt('ERATE')).toBe(true)
     expect(hasUpgradePrompt('ETIMEOUT')).toBe(false)
@@ -54,6 +55,21 @@ describe('UpgradePrompt', () => {
     expect(ENTRY_PLAN.id).toBe('pro-1_625k-v4')
   })
 
+  test('animated screenshot prompt states both time limits', () => {
+    const markup = render('EANIMATEDSCREENSHOT')
+    expect(markup).toContain('This animated screenshot needs more time')
+    expect(markup).toContain('within 30 seconds')
+    expect(markup).toContain('On Pro')
+    expect(markup).toContain('up to 90 seconds')
+    expect(markup).toContain('cta=embed-url:animated-screenshot')
+    expect(upgradeCodeFor({ code: 'EANIMATEDSCREENSHOT' })).toBe(
+      'EANIMATEDSCREENSHOT'
+    )
+    expect(upgradeCodeFor({ code: 'EANIMATEDSCREENSHOT', keyed: true })).toBe(
+      'EANIMATEDSCREENSHOT'
+    )
+  })
+
   test('antibot prompt sends the visitor to the dashboard buy dialog', () => {
     const markup = render('EPROXYNEEDED')
     expect(markup).toContain('This site blocks bots')
@@ -81,6 +97,8 @@ describe('UpgradePrompt', () => {
   })
 
   test('copy has no em dashes', () => {
-    expect(render('EPROXYNEEDED') + render('ERATE')).not.toContain('—')
+    expect(
+      render('EPROXYNEEDED') + render('ERATE') + render('EANIMATEDSCREENSHOT')
+    ).not.toContain('—')
   })
 })

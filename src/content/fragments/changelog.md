@@ -1,3 +1,7 @@
+### December 2026
+
+- [Microlink API](/docs/api/basics/error-codes#eanimatedscreenshot): Added [EANIMATEDSCREENSHOT](/docs/api/basics/error-codes#eanimatedscreenshot) when an animated screenshot needs more time than the free plan allows.
+
 ### November 2026
 
 - [Microlink Blog](/blog): Published [How we improved animated screenshots](/blog/how-we-improved-animated-screenshots).
