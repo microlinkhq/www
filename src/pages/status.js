@@ -12,6 +12,8 @@ import Flex from 'components/elements/Flex'
 import Meta from 'components/elements/Meta/Meta'
 import Text from 'components/elements/Text'
 
+const UNAVAILABLE_MESSAGE = 'Couldn’t reach the cluster. Retrying…'
+
 const Monospace = props => (
   <Text
     css={themeProp({
@@ -40,7 +42,7 @@ const StatusPage = () => {
 
   return (
     <ClusterMonitor endpoint={endpoint}>
-      {({ isLoading, resume, info }) => {
+      {({ isLoading, isUnavailable, resume, info }) => {
         return (
           <Layout
             component={Flex}
@@ -72,6 +74,19 @@ const StatusPage = () => {
                       <DotSpinner />
                     </Text>
                   </Flex>
+                </Choose.When>
+                <Choose.When condition={isUnavailable}>
+                  <Text
+                    role='status'
+                    css={themeProp({
+                      fontFamily: 'mono',
+                      lineHeight: 0,
+                      fontSize: 2,
+                      pt: [2, null, 3]
+                    })}
+                  >
+                    {UNAVAILABLE_MESSAGE}
+                  </Text>
                 </Choose.When>
                 <Choose.Otherwise>
                   <Monospace>watch curl -sL {endpoint}</Monospace>
