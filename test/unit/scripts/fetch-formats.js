@@ -32,8 +32,8 @@ const fileNameOf = composeUrl =>
   new URL(composeUrl).searchParams.get('body').replace(`${CDN}/`, '')
 
 const createFakeClient = requests => ({
-  request: async composeUrl => {
-    requests.push(composeUrl)
+  request: async (composeUrl, options) => {
+    requests.push({ composeUrl, type: options.data.file.type })
     return {
       data: { file: API_FILES[fileNameOf(composeUrl)] },
       response: { url: composeUrl }
@@ -65,7 +65,9 @@ describe('collectFormats', () => {
     delete require.cache[PROVIDER]
     provider = require(PROVIDER)
     vi.spyOn(globalThis, 'fetch').mockImplementation(async url => {
-      if (String(url) !== `${CDN}/index.json`) { throw new Error(`unexpected ${url}`) }
+      if (String(url) !== `${CDN}/index.json`) {
+        throw new Error(`unexpected ${url}`)
+      }
       return { json: async () => Object.keys(API_FILES) }
     })
     ;[{ score }, formats] = await provider.collectFormats()
@@ -84,6 +86,15 @@ describe('collectFormats', () => {
     expect(requests).toHaveLength(Object.keys(API_FILES).length)
   })
 
+  it('asks for the media type that measures each file', () => {
+    const typeOf = name =>
+      requests.find(({ composeUrl }) => fileNameOf(composeUrl) === name).type
+    expect(typeOf('sample.png')).toBe('image')
+    expect(typeOf('sample.mp4')).toBe('video')
+    expect(typeOf('sample.aac')).toBe('audio')
+    expect(typeOf('sample.pdf')).toBe('url')
+  })
+
   it('links each format to the CDN file it tested', () => {
     expect(formats.map(({ url }) => url)).toEqual([
       `${CDN}/sample.aac`,
@@ -94,8 +105,23 @@ describe('collectFormats', () => {
   })
 
   it('does not count an absent or null field as detected', () => {
-    expect(formatOf('pdf').size).toBe(false)
     expect(formatOf('png').height).toBe(false)
+    expect(
+      provider.toFormat(`${CDN}/sample.mp3`, { duration: 3 })
+    ).toMatchObject({ size: false, duration: true })
+  })
+
+  it('marks size as not applicable for files it cannot measure', () => {
+    expect(formatOf('pdf')).not.toHaveProperty('size')
+    expect(provider.toFormat(`${CDN}/sample.pdf`, { size: 900 })).toMatchObject(
+      { size: true }
+    )
+  })
+
+  it('marks duration as not detected for a video that reports none', () => {
+    expect(provider.toFormat(`${CDN}/sample.webm`, { size: 1 })).toMatchObject({
+      duration: false
+    })
   })
 
   it('marks height and width as not applicable for audio and documents', () => {
@@ -118,7 +144,7 @@ describe('collectFormats', () => {
   })
 
   it('scores the collected formats over applicable fields only', () => {
-    expect(score).toBe('81.82%')
+    expect(score).toBe('90%')
   })
 
   it('counts dimensions a non-visual file does report', () => {

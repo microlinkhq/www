@@ -19,6 +19,8 @@ const fileUrls = async () =>
 
 const DETECTION_FIELDS = ['size', 'height', 'width', 'palette', 'duration']
 const VISUAL_TYPES = ['image', 'video']
+const TIMED_TYPES = ['audio', 'video']
+const MEASURED_TYPES = ['image', 'video', 'audio']
 
 const getConfidence = formats => {
   const results = formats.flatMap(format =>
@@ -39,13 +41,18 @@ const getFileType = fileUrl => {
 
 const isDetected = value => value != null
 
+const extractTypeOf = type => (MEASURED_TYPES.includes(type) ? type : 'url')
+
 const toFormat = (fileUrl, file) => {
   const type = getFileType(fileUrl)
   const format = {
     url: fileUrl,
     extension: path.extname(fileUrl).substring(1),
-    type,
-    size: isDetected(file.size)
+    type
+  }
+
+  if (MEASURED_TYPES.includes(type) || isDetected(file.size)) {
+    format.size = isDetected(file.size)
   }
 
   const isVisual = VISUAL_TYPES.includes(type)
@@ -56,7 +63,9 @@ const toFormat = (fileUrl, file) => {
     format.width = isDetected(file.width)
   }
   if (type === 'image') format.palette = isDetected(file.palette)
-  if (file.duration !== undefined) format.duration = isDetected(file.duration)
+  if (TIMED_TYPES.includes(type) || isDetected(file.duration)) {
+    format.duration = isDetected(file.duration)
+  }
 
   return format
 }
@@ -74,7 +83,7 @@ const collectFormats = async () => {
             data: {
               file: {
                 selector: 'body',
-                type: getFileType(fileUrl) === 'image' ? 'image' : 'url'
+                type: extractTypeOf(getFileType(fileUrl))
               }
             },
             ttl: 'max',
