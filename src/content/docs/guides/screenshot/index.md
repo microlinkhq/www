@@ -19,6 +19,14 @@ Use `screenshot: true` for the default capture, or pass an object when you need 
 
 That's the basic flow: Microlink opens a headless browser, renders the page, captures the current viewport, stores the image on the CDN, and returns the resulting asset metadata.
 
+If you want the image itself instead of JSON, add `embed=screenshot.url`. The same request then answers with the image bytes, so one URL works as an `<img>` source, a CSS background, or an `og:image`:
+
+```html
+<img alt="Screenshot of github.com/microlinkhq" src="https://api.microlink.io?url=https://github.com/microlinkhq&screenshot&meta=false&embed=screenshot.url" />
+```
+
+See [delivery and embedding](/docs/guides/screenshot/embedding) for every way to consume the result.
+
 ## SDK installation
 
 To run the JavaScript examples with the SDK, install `microlink.io`:

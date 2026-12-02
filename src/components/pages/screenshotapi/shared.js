@@ -23,6 +23,7 @@ import {
 import { openSourceFaqItem } from 'components/patterns/ProductStory/alternative-open-source'
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
 import { colors } from 'theme'
+import { benchmarkAgainst } from 'components/patterns/SpeedSection/screenshot-api-benchmark'
 
 export const FREE_CREDITS = 100
 const FREE_RATE_LIMIT = 10
@@ -63,91 +64,7 @@ export const VOLUME_ADVANTAGE_PCT = Math.floor(
 export const PRICE_SAVINGS = GROWTH_PRICE - MICROLINK_PLAN.price
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 
-export const BENCHMARK_DATA = {
-  timestamp: '2026-03',
-  testUrls: [
-    {
-      url: 'https://vercel.com',
-      width: 1920,
-      fullPage: true,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://example.com',
-      width: 1280,
-      height: 800,
-      fullPage: false,
-      format: 'png'
-    },
-    {
-      url: 'https://stripe.com',
-      width: 393,
-      height: 852,
-      fullPage: false,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://screenshotone.com',
-      width: 1920,
-      fullPage: true,
-      format: 'png'
-    },
-    {
-      url: 'https://news.ycombinator.com',
-      width: 1440,
-      fullPage: true,
-      format: 'jpeg'
-    },
-    {
-      url: 'https://github.com/trending',
-      width: 768,
-      height: 1024,
-      fullPage: false,
-      format: 'png'
-    },
-    {
-      url: 'https://www.framer.com',
-      width: 1920,
-      height: 1800,
-      fullPage: false,
-      format: 'jpeg'
-    }
-  ],
-  results: {
-    microlink: {
-      name: 'Microlink',
-      summary: {
-        avgColdDuration: 4111.84,
-        totalColdDuration: 28782.87
-      },
-      perUrl: [
-        { url: 'https://vercel.com', coldDuration: 6361.22 },
-        { url: 'https://example.com', coldDuration: 967.96 },
-        { url: 'https://stripe.com', coldDuration: 3217.22 },
-        { url: 'https://screenshotone.com', coldDuration: 5474.39 },
-        { url: 'https://news.ycombinator.com', coldDuration: 3435.08 },
-        { url: 'https://github.com/trending', coldDuration: 3059.69 },
-        { url: 'https://www.framer.com', coldDuration: 6267.31 }
-      ]
-    },
-    screenshotapi: {
-      name: 'ScreenshotAPI',
-      summary: {
-        avgColdDuration: 5915.71,
-        totalColdDuration: 41409.99
-      },
-      perUrl: [
-        { url: 'https://vercel.com', coldDuration: 6143.4 },
-        { url: 'https://example.com', coldDuration: 4987.8 },
-        { url: 'https://stripe.com', coldDuration: 5613.77 },
-        { url: 'https://screenshotone.com', coldDuration: 6805.46 },
-        { url: 'https://news.ycombinator.com', coldDuration: 5384.65 },
-        { url: 'https://github.com/trending', coldDuration: 6174.08 },
-        { url: 'https://www.framer.com', coldDuration: 6300.83 }
-      ]
-    }
-  }
-}
+export const BENCHMARK_DATA = benchmarkAgainst('screenshotapi')
 
 export const SPEED = benchmarkClaims(BENCHMARK_DATA, 'screenshotapi')
 

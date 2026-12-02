@@ -1,7 +1,7 @@
 const PERCENT = 100
 const NBSP = '\u00a0'
 
-const hostnameOf = url => new URL(url).hostname.replace(/^www\./, '')
+export const hostnameOf = url => new URL(url).hostname.replace(/^www\./, '')
 
 export const breakableName = name => name.replaceAll(NBSP, ' ')
 
@@ -66,6 +66,57 @@ const widestGap = (microlinkRuns, competitorRuns) => {
     return { host: '', microlink: '', competitor: '', value: 0, ratio: '0.0' }
   }
   return gaps.reduce((widest, run) => (run.value > widest.value ? run : widest))
+}
+
+export const percentFaster = (competitorMs, microlinkMs) =>
+  Math.round(((competitorMs - microlinkMs) / competitorMs) * PERCENT)
+
+const competitorClaim = ({ name, summary }, microlinkMs) => ({
+  name,
+  average: formatDuration(summary.avgColdDuration),
+  ratio: speedRatio(summary.avgColdDuration, microlinkMs),
+  percentFaster: percentFaster(summary.avgColdDuration, microlinkMs)
+})
+
+export const fieldClaims = benchmark => {
+  const { microlink, ...rest } = benchmark.results
+  const microlinkMs = microlink.summary.avgColdDuration
+  const byAverage = Object.values(rest).sort(
+    (a, b) => a.summary.avgColdDuration - b.summary.avgColdDuration
+  )
+  return {
+    run: benchmarkMonth(benchmark.timestamp),
+    urls: microlink.perUrl.length,
+    competitors: byAverage.length,
+    microlinkAverage: formatDuration(microlinkMs),
+    runnerUp: competitorClaim(byAverage[0], microlinkMs),
+    slowest: competitorClaim(byAverage[byAverage.length - 1], microlinkMs)
+  }
+}
+
+const meanColdDuration = runs =>
+  runs.reduce((total, { coldDuration }) => total + coldDuration, 0) /
+  runs.length
+
+export const averageWithoutUrl = (benchmark, providerKey, url) => {
+  const provider = benchmark.results[providerKey]
+  const averageMs = meanColdDuration(
+    provider.perUrl.filter(run => run.url !== url)
+  )
+  const fasterNames = Object.entries(benchmark.results)
+    .filter(([key]) => key !== providerKey)
+    .filter(([, { summary }]) => summary.avgColdDuration < averageMs)
+    .sort(
+      ([, a], [, b]) => a.summary.avgColdDuration - b.summary.avgColdDuration
+    )
+    .map(([, { name }]) => name)
+  return {
+    host: hostnameOf(url),
+    average: formatDuration(provider.summary.avgColdDuration),
+    averageWithout: formatDuration(averageMs),
+    rank: fasterNames.length + 1,
+    fasterNames
+  }
 }
 
 export const benchmarkClaims = (benchmark, competitorKey) => {

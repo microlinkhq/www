@@ -64,6 +64,21 @@ export const FAQ_ITEMS = [
     )
   },
   {
+    question: 'Which screenshot API is the best?',
+    text: 'It depends on what you need around the screenshot. Our comparison of the best screenshot APIs in 2026 puts six of them side by side on measured speed and price per 1,000, and says which one fits bulk jobs, uploads to your own bucket, SOC 2 or metadata.',
+    answer: (
+      <div>
+        It depends on what you need around the screenshot.{' '}
+        <Link href='/blog/best-screenshot-apis'>
+          Best screenshot APIs in 2026
+        </Link>{' '}
+        puts six of them side by side on measured speed and price per 1,000, and
+        says which one fits bulk jobs, uploads to your own bucket, SOC&nbsp;2 or
+        metadata.
+      </div>
+    )
+  },
+  {
     question: 'Can I test it against my own URLs before paying?',
     text: `Yes. A free API key gives ${FREE_PLAN_REQUESTS_PER_DAY} requests a day with every Pro feature and no credit card, and ${KEYLESS_REQUESTS_PER_DAY} requests a day work with no key at all.`
   },

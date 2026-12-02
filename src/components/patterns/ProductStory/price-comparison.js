@@ -15,6 +15,7 @@ import { CDN_EDGES } from 'helpers/cdn-edges'
 import { formatNumber } from 'helpers/format-number'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import { hostnameOf } from 'components/patterns/SpeedSection/claims'
 
 import { Section, SectionHeader, SectionNote } from './section'
 
@@ -97,8 +98,6 @@ const microlinkItems = (currency, pageItems = []) => {
   const { pricePerThousand, ...facts } = microlinkFacts(currency)
   return [pricePerThousand, ...pageItems, ...Object.values(facts)]
 }
-
-const hostnameOf = href => new URL(href).hostname.replace(/^www\./, '')
 
 const PlanGrid = styled(Box)`
   ${theme({
