@@ -1,8 +1,8 @@
 import { act, createElement, useState } from 'react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
-import { useAttractPulse } from '../../../../../../src/components/pages/markdown/hero/use-attract-pulse'
-import { createHeadlessRoot } from '../../../../../utils/headless-root'
+import { useAttractPulse } from '../../../../src/components/hook/use-attract-pulse'
+import { createHeadlessRoot } from '../../../utils/headless-root'
 
 const BEFORE_PULSE_MS = 3199
 const PULSE_MS = 5000

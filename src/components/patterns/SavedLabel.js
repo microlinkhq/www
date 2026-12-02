@@ -2,7 +2,7 @@ import React from 'react'
 import { theme } from 'theme'
 import Text from 'components/elements/Text'
 
-export const SavedLabel = () => (
+export const SavedLabel = ({ children = 'Saved example' }) => (
   <Text
     css={theme({
       position: 'absolute',
@@ -18,6 +18,6 @@ export const SavedLabel = () => (
       borderRadius: 2
     })}
   >
-    Saved excerpt
+    {children}
   </Text>
 )

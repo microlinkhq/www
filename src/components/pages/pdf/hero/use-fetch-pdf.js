@@ -2,13 +2,14 @@ import { useCallback } from 'react'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
-import { DEFAULT_HISTORY } from './history'
+import { SCALED_URLS } from './history'
 
 export const useFetchPdf = ({
   onRequestTiming,
   abortRef,
   hasPdfRef,
   imgKeyRef,
+  awaitingSrcRef,
   setIsLoading,
   setError,
   setPdfSrc
@@ -20,6 +21,7 @@ export const useFetchPdf = ({
       const controller = new window.AbortController()
       abortRef.current = controller
 
+      awaitingSrcRef.current = null
       setIsLoading(true)
       setError(null)
 
@@ -27,7 +29,7 @@ export const useFetchPdf = ({
 
       let waitForPdfRender = false
       try {
-        const scale = url === DEFAULT_HISTORY[0] || url === DEFAULT_HISTORY[1]
+        const scale = SCALED_URLS.includes(url)
         const { res, json } = await fetchApi(
           `url=${encodeURIComponent(url)}&pdf` + (scale ? '&scale=1.2' : ''),
           { signal: controller.signal }
@@ -43,6 +45,7 @@ export const useFetchPdf = ({
 
         const src = json?.data?.pdf?.url
         if (src) {
+          awaitingSrcRef.current = src
           hasPdfRef.current = true
           imgKeyRef.current += 1
           setPdfSrc(src)
@@ -63,6 +66,7 @@ export const useFetchPdf = ({
       abortRef,
       hasPdfRef,
       imgKeyRef,
+      awaitingSrcRef,
       setIsLoading,
       setError,
       setPdfSrc

@@ -24,6 +24,7 @@ export const stubApiRequests = () => {
           const params = new URLSearchParams(query)
           requests.push({
             url: params.get('url'),
+            scale: params.get('scale'),
             kind: params.has('data.html.attr') ? 'html' : 'markdown',
             signal,
             succeed: data => resolve(okResponse(data)),
@@ -37,5 +38,25 @@ export const stubApiRequests = () => {
   vi.stubGlobal('fetch', () => {
     throw new Error('unexpected network request')
   })
+  return requests
+}
+
+export const stubMicrolinkRequests = () => {
+  const requests = []
+  vi.stubGlobal(
+    '__microlinkRequest',
+    vi.fn(
+      (url, options) =>
+        new Promise((resolve, reject) => {
+          requests.push({
+            url,
+            options,
+            succeed: data =>
+              resolve({ data, response: { headers: new Headers() } }),
+            reject
+          })
+        })
+    )
+  )
   return requests
 }

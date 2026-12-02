@@ -33,6 +33,10 @@ class FakeNode {
     return this.childNodes.at(-1) ?? null
   }
 
+  get options () {
+    return descendants(this).filter(node => node.nodeName === 'OPTION')
+  }
+
   get textContent () {
     return this.nodeType === 3
       ? this.nodeValue

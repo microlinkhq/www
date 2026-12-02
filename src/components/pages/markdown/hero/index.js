@@ -17,7 +17,7 @@ import { Footer } from './footer'
 import { HeroIntro } from './intro'
 import { SourceToolbar } from './source-toolbar'
 import { Viewport } from './viewport'
-import { useAttractPulse } from './use-attract-pulse'
+import { useAttractPulse } from 'components/hook/use-attract-pulse'
 import { useFetchMarkdown } from './use-fetch-markdown'
 import { useStreamedContent } from './use-streamed-content'
 

@@ -1,0 +1,175 @@
+import React, { StrictMode, act } from 'react'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+
+import { stubApiRequests } from './api-requests'
+import { mountInFakeDom } from './fake-dom'
+import { renderMarkup } from './render-markup'
+
+const LABEL = 'Saved example'
+const LONGEST_OLD_DELAY_MS = 120000
+const BLUR_MS = 200
+const OTHER_URL = 'https://example.com/a?b=1&c=2'
+
+export const describeAddressBarDemo = ({
+  name,
+  render,
+  savedUrl,
+  savedAsset,
+  result,
+  scaledUrls,
+  abortsOnUnmount,
+  assetErrors
+}) =>
+  describe(name, () => {
+    let requests
+    let page
+
+    const mount = async (element = render()) => {
+      page = await mountInFakeDom(element, {
+        window: { matchMedia: () => ({ matches: false }) }
+      })
+    }
+
+    const input = () => page.byLabel('Browser address bar')
+    const showsSavedAsset = () =>
+      page.all(node => Object.values(node.attributes).includes(savedAsset))
+        .length > 0
+
+    beforeEach(async () => {
+      vi.useFakeTimers()
+      requests = stubApiRequests()
+      await mount()
+    })
+
+    afterEach(async () => {
+      await page.unmount()
+      vi.useRealTimers()
+      vi.unstubAllGlobals()
+    })
+
+    test('never calls the API, however long the page stays open', async () => {
+      await page.wait(LONGEST_OLD_DELAY_MS)
+      expect(requests).toEqual([])
+      expect(showsSavedAsset()).toBe(true)
+      expect(page.text()).toContain(LABEL)
+      expect(`https://${input().value}`).toBe(savedUrl)
+    })
+
+    test('never calls the API when React mounts it twice', async () => {
+      await page.unmount()
+      await mount(<StrictMode>{render()}</StrictMode>)
+      await page.wait(LONGEST_OLD_DELAY_MS)
+      expect(requests).toEqual([])
+    })
+
+    test('serves the saved result and its label in the first HTML', () => {
+      const html = renderMarkup(render())
+      expect(html).toContain(LABEL)
+      expect(html).toContain(savedAsset)
+      expect(html).not.toContain('role="status"')
+    })
+
+    test('Enter on a new URL sends exactly one request for it', async () => {
+      await page.focus(input())
+      await page.type(input(), OTHER_URL.replace('https://', ''))
+      await page.press(input(), 'Enter')
+      await page.wait(BLUR_MS)
+      expect(requests.map(({ url }) => url)).toEqual([OTHER_URL])
+      expect(page.text()).toContain(LABEL)
+    })
+
+    test('a successful request replaces the saved result', async () => {
+      await page.focus(input())
+      await page.type(input(), OTHER_URL.replace('https://', ''))
+      await page.press(input(), 'Enter')
+      await page.wait(BLUR_MS)
+      await act(async () => requests[0].succeed(result))
+      await page.wait(BLUR_MS)
+      expect(page.text()).not.toContain(LABEL)
+      expect(showsSavedAsset()).toBe(false)
+    })
+
+    const asset = src =>
+      page.all(
+        node =>
+          node.attributes.src === src || node.attributes['data-pdf-src'] === src
+      )[0]
+    const overlay = () => page.all(node => node.attributes.role === 'status')
+    const requestOtherUrl = async () => {
+      await page.focus(input())
+      await page.type(input(), OTHER_URL.replace('https://', ''))
+      await page.press(input(), 'Enter')
+      await page.wait(BLUR_MS)
+    }
+
+    test('a saved asset that finishes during a request keeps the overlay', async () => {
+      const resultSrc = Object.values(result)[0].url
+      await requestOtherUrl()
+      expect(overlay().length).toBeGreaterThan(0)
+      await act(async () => page.props(asset(savedAsset)).onLoad())
+      expect(overlay().length).toBeGreaterThan(0)
+      await act(async () => requests[0].succeed(result))
+      await act(async () => page.props(asset(resultSrc)).onLoad())
+      expect(overlay()).toEqual([])
+    })
+
+    if (assetErrors) {
+      test('a saved asset that fails during a request keeps the overlay', async () => {
+        const resultSrc = Object.values(result)[0].url
+        await requestOtherUrl()
+        expect(overlay().length).toBeGreaterThan(0)
+        await act(async () => page.props(asset(savedAsset)).onError())
+        expect(overlay().length).toBeGreaterThan(0)
+        await act(async () => requests[0].succeed(result))
+        await act(async () => page.props(asset(resultSrc)).onError())
+        expect(overlay()).toEqual([])
+      })
+    }
+
+    test('a result that reuses the saved asset drops the label', async () => {
+      await page.focus(input())
+      await page.type(input(), OTHER_URL.replace('https://', ''))
+      await page.press(input(), 'Enter')
+      await page.wait(BLUR_MS)
+      const assetKey = Object.keys(result)[0]
+      await act(async () =>
+        requests[0].succeed({ [assetKey]: { url: savedAsset } })
+      )
+      await page.wait(BLUR_MS)
+      expect(page.text()).not.toContain(LABEL)
+    })
+
+    if (scaledUrls) {
+      test('adds scale only for the pinned pages', async () => {
+        for (const url of [...scaledUrls, savedUrl, OTHER_URL]) {
+          await page.focus(input())
+          await page.type(input(), url.replace('https://', ''))
+          await page.press(input(), 'Enter')
+          await page.wait(BLUR_MS)
+          const last = requests.at(-1)
+          expect(last.url).toBe(url)
+          expect(last.scale).toBe(scaledUrls.includes(url) ? '1.2' : null)
+        }
+      })
+    }
+
+    if (abortsOnUnmount) {
+      test('unmounting during a request aborts it', async () => {
+        await page.focus(input())
+        await page.type(input(), OTHER_URL.replace('https://', ''))
+        await page.press(input(), 'Enter')
+        await page.wait(BLUR_MS)
+        expect(requests).toHaveLength(1)
+        await page.unmount()
+        expect(requests[0].signal.aborted).toBe(true)
+      })
+    }
+
+    test('focusing and leaving the field sends nothing', async () => {
+      await page.focus(input())
+      await page.blur(input())
+      await page.wait(BLUR_MS)
+      expect(requests).toEqual([])
+      expect(page.text()).toContain(LABEL)
+    })
+  })

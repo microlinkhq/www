@@ -6,6 +6,7 @@ import Caps from 'components/elements/Caps'
 import Flex from 'components/elements/Flex'
 import Hide from 'components/elements/Hide'
 import { rotate, dash } from 'components/keyframes'
+import { SavedLabel } from 'components/patterns/SavedLabel'
 import { JsonPreview } from './json-viewer'
 
 const shimmer = keyframes`
@@ -181,7 +182,7 @@ const DetectedColumn = styled(Box)`
   }
 `
 
-export const MetadataPreview = ({ data, isLoading }) => (
+export const MetadataPreview = ({ data, isSaved, isLoading }) => (
   <HeroPreviewWrapper>
     <Flex
       css={theme({
@@ -217,6 +218,7 @@ export const MetadataPreview = ({ data, isLoading }) => (
             <JsonPreview data={data} />
           </JsonScroll>
         </Box>
+        {isSaved && <SavedLabel />}
         {isLoading && (
           <MetaOverlay
             $dim={Boolean(data)}

@@ -1,8 +1,10 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import styled from 'styled-components'
 import { borders, colors, shadows, theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
+import { useAttractPulse } from 'components/hook/use-attract-pulse'
+import { useSavedResult } from 'components/hook/use-saved-result'
 import { useDemoUi } from 'components/hook/use-demo-ui'
 import { HERO_LAYOUT } from '../shared'
 import { stripProtocol } from 'helpers/strip-protocol'
@@ -12,7 +14,6 @@ import { BrowserToolbar } from './browser-toolbar'
 import { Footer } from './footer'
 import { HeroIntro } from './intro'
 import { Viewport } from './viewport'
-import { useAttractLoop } from './use-attract-loop'
 import { useFetchScreenshot } from './use-fetch-screenshot'
 
 const FIRST_URL = 'https://apple.com'
@@ -79,8 +80,10 @@ export const Hero = function Hero ({
   } = useDemoUi()
   const abortRef = useRef(null)
   const hasImageRef = useRef(false)
+  const awaitingSrcRef = useRef(null)
   const skipBlurRef = useRef(false)
-  const imageLoadResolverRef = useRef(null)
+
+  const { isSaved, setFromResult } = useSavedResult(setScreenshotSrc)
 
   const fetchScreenshot = useFetchScreenshot({
     onRequestTiming,
@@ -90,27 +93,15 @@ export const Hero = function Hero ({
     setNerdStats,
     setNerdQuery,
     setNerdResponse,
-    setScreenshotSrc,
+    setScreenshotSrc: setFromResult,
+    awaitingSrcRef,
     setImgKey,
     setImgVisible
   })
 
-  useAttractLoop({
-    hasInteracted,
-    actions: {
-      setInputUrl,
-      setIsGlowing,
-      setIsFocused,
-      setIsAttractMode,
-      setIsPulsing,
-      setHistory,
-      setNavStack,
-      setNavIndex,
-      setShowNerdStats,
-      fetchScreenshot,
-      imageLoadResolverRef
-    }
-  })
+  useEffect(() => () => abortRef.current?.abort(), [])
+
+  useAttractPulse({ hasInteracted, setIsGlowing, setIsPulsing })
 
   const displayValue = isFocused
     ? stripProtocol(inputUrl)
@@ -317,7 +308,8 @@ export const Hero = function Hero ({
                 isLoading={isLoading}
                 setIsLoading={setIsLoading}
                 hasImageRef={hasImageRef}
-                imageLoadResolverRef={imageLoadResolverRef}
+                awaitingSrcRef={awaitingSrcRef}
+                isSaved={isSaved}
                 showNerdStats={showNerdStats}
                 nerdStats={nerdStats}
                 nerdQuery={nerdQuery}

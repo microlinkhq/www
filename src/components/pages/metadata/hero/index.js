@@ -3,8 +3,10 @@ import styled from 'styled-components'
 import { borders, colors, shadows, theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
+import { useAttractPulse } from 'components/hook/use-attract-pulse'
 import { useDemoUi } from 'components/hook/use-demo-ui'
 import { FIRST_URL, HERO_LAYOUT } from '../shared'
+import { SAVED_METADATA } from 'helpers/saved-metadata'
 import { stripProtocol } from 'helpers/strip-protocol'
 import { ensureProtocol, stripForDisplay } from './url'
 import { addToHistory, MAX_HISTORY } from './history'
@@ -12,7 +14,6 @@ import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolba
 import { Footer } from './footer'
 import { HeroIntro } from './intro'
 import { Viewport } from './viewport'
-import { useAttractLoop } from './use-attract-loop'
 import { useFetchMetadata } from './use-fetch-metadata'
 
 const BrowserWindow = styled('div')`
@@ -39,6 +40,7 @@ const BrowserWindow = styled('div')`
 `
 
 const DEFAULT_HISTORY = [
+  SAVED_METADATA.url,
   FIRST_URL,
   'https://unavatar.io',
   'https://plausible.io'
@@ -49,13 +51,13 @@ export const Hero = function Hero ({
   onUrlChange,
   onDataChange
 }) {
-  const [inputUrl, setInputUrl] = useState(FIRST_URL)
+  const [inputUrl, setInputUrl] = useState(SAVED_METADATA.url)
   const [history, setHistory] = useState(DEFAULT_HISTORY)
   const inputRef = useRef(null)
-  const [metaData, setMetaData] = useState(null)
-  const [isLoading, setIsLoading] = useState(true)
+  const [metaData, setMetaData] = useState(SAVED_METADATA)
+  const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)
-  const [navStack, setNavStack] = useState([FIRST_URL])
+  const [navStack, setNavStack] = useState([SAVED_METADATA.url])
   const [navIndex, setNavIndex] = useState(0)
   const {
     isGlowing,
@@ -82,24 +84,9 @@ export const Hero = function Hero ({
     setMetaData
   })
 
-  useEffect(() => {
-    fetchMetadata(FIRST_URL)
-  }, [fetchMetadata])
+  useEffect(() => () => abortRef.current?.abort(), [])
 
-  useAttractLoop({
-    hasInteracted,
-    actions: {
-      setInputUrl,
-      setIsGlowing,
-      setIsFocused,
-      setIsAttractMode,
-      setIsPulsing,
-      setHistory,
-      setNavStack,
-      setNavIndex,
-      fetchMetadata
-    }
-  })
+  useAttractPulse({ hasInteracted, setIsGlowing, setIsPulsing })
 
   const apiUrl = `https://api.microlink.io?url=${encodeURIComponent(inputUrl)}`
 
@@ -296,6 +283,7 @@ export const Hero = function Hero ({
               />
               <Viewport
                 metaData={metaData}
+                isSaved={metaData === SAVED_METADATA}
                 isLoading={isLoading}
                 error={error}
                 setError={setError}

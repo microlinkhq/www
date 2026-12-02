@@ -21,6 +21,10 @@ const unit = {
         replacement: `${FIXTURES}/analytics.json`
       },
       {
+        find: /^.*\/data\/demo-links$/,
+        replacement: `${FIXTURES}/demo-links.js`
+      },
+      {
         find: /^.*\/static\/user-agents\.json$/,
         replacement: `${FIXTURES}/user-agents.js`
       }

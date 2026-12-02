@@ -9,10 +9,11 @@ import {
   radii,
   shadows
 } from 'theme'
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef } from 'react'
 import styled, { keyframes } from 'styled-components'
 
 import { trackEvent } from 'helpers/gtag'
+import { SAVED_METADATA } from 'helpers/saved-metadata'
 import { trimMs } from 'helpers/trim-ms'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 
@@ -34,6 +35,7 @@ import { Terminal as TerminalIcon, X as CloseIcon } from 'lucide-react'
 
 import { CallToAction as FreeKeyCallToAction } from 'components/patterns/CallToAction'
 import { SignupLink } from 'components/patterns/SignupLink'
+import { SavedLabel } from 'components/patterns/SavedLabel'
 import Caption from 'components/patterns/Caption/Caption'
 import { CapabilityList } from 'components/patterns/CapabilityList'
 import { Clients } from 'components/patterns/Clients'
@@ -53,10 +55,7 @@ import NerdStatsOverlay, {
 import { TOOLS as TOOL_CATALOG } from 'components/patterns/Tools/toolCatalog'
 import { PREVIEW_VARIANTS } from 'components/pages/embed'
 import { CopyPastePreview } from 'components/pages/link-preview/copy-paste-preview'
-import {
-  HERO_LAYOUT,
-  INITIAL_PLACEHOLDER_URL
-} from 'components/pages/link-preview/shared'
+import { HERO_LAYOUT } from 'components/pages/link-preview/shared'
 import { CurrencyProvider } from 'components/hook/use-currency'
 import Plans from 'components/patterns/Plans/Plans'
 
@@ -65,11 +64,6 @@ import { useHealthcheck } from 'components/hook/use-healthcheck'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const ACCENT = '#3e55ff'
-
-const PLACEHOLDER_CYCLE = ['https://x.com']
-const TYPING_SPEED_MS = 80
-const INITIAL_DELAY_MS = 5000
-const HOLD_AFTER_TYPING_MS = 300
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 
@@ -365,6 +359,7 @@ const fallbackCopy = text => {
 
 const Hero = function Hero ({
   data,
+  isSaved,
   isLoading,
   onSubmit,
   chipId,
@@ -455,6 +450,7 @@ const Hero = function Hero ({
         >
           <CapabilityTool
             data={data}
+            isSaved={isSaved}
             isLoading={isLoading}
             onSubmit={onSubmit}
             chipId={chipId}
@@ -800,6 +796,7 @@ const normalizeInputUrl = raw => {
 
 const CapabilityTool = ({
   data,
+  isSaved,
   isLoading,
   onSubmit,
   chipId,
@@ -809,92 +806,24 @@ const CapabilityTool = ({
   const [isCopied, setIsCopied] = useState(false)
   const [showNerdStats, setShowNerdStats] = useState(false)
   const [inputValue, setInputValue] = useState('')
-  const [placeholderText, setPlaceholderText] = useState(
-    INITIAL_PLACEHOLDER_URL
-  )
   const copyTimerRef = useRef(null)
-  const userInteractedRef = useRef(false)
-  const onSubmitRef = useRef(onSubmit)
 
-  useEffect(() => {
-    onSubmitRef.current = onSubmit
-  }, [onSubmit])
-
-  const handleInputChange = e => {
-    if (!userInteractedRef.current) {
-      userInteractedRef.current = true
-      setPlaceholderText(data?.url || INITIAL_PLACEHOLDER_URL)
-    }
-    setInputValue(e.target.value)
-  }
-
-  useEffect(() => {
-    const timers = []
-    if (userInteractedRef.current) return () => timers.forEach(clearTimeout)
-    onSubmitRef.current(INITIAL_PLACEHOLDER_URL, {
-      queryUrl: INITIAL_PLACEHOLDER_URL,
-      syncQuery: false
-    })
-    let previousUrl = INITIAL_PLACEHOLDER_URL
-    let timeOffset = INITIAL_DELAY_MS
-
-    PLACEHOLDER_CYCLE.forEach(nextUrl => {
-      const fromUrl = previousUrl
-      const toUrl = nextUrl
-
-      const eraseStart = timeOffset
-      for (let i = 1; i <= fromUrl.length; i++) {
-        timers.push(
-          setTimeout(() => {
-            if (userInteractedRef.current) return
-            setPlaceholderText(fromUrl.slice(0, fromUrl.length - i))
-          }, eraseStart + i * TYPING_SPEED_MS)
-        )
-      }
-      timeOffset = eraseStart + fromUrl.length * TYPING_SPEED_MS
-
-      const typeStart = timeOffset
-      for (let i = 1; i <= toUrl.length; i++) {
-        timers.push(
-          setTimeout(() => {
-            if (userInteractedRef.current) return
-            setPlaceholderText(toUrl.slice(0, i))
-          }, typeStart + i * TYPING_SPEED_MS)
-        )
-      }
-      timeOffset = typeStart + toUrl.length * TYPING_SPEED_MS
-
-      timers.push(
-        setTimeout(() => {
-          if (userInteractedRef.current) return
-          onSubmitRef.current(toUrl, { queryUrl: toUrl, syncQuery: false })
-        }, timeOffset + HOLD_AFTER_TYPING_MS)
-      )
-
-      timeOffset += HOLD_AFTER_TYPING_MS
-      previousUrl = toUrl
-    })
-
-    return () => timers.forEach(clearTimeout)
-  }, [])
+  const handleInputChange = e => setInputValue(e.target.value)
 
   const handleInputSubmit = e => {
     e.preventDefault()
     if (isLoading) return
     const normalized = normalizeInputUrl(inputValue)
-    if (!normalized || normalized === data?.url) return
+    if (!normalized || normalized === data.url) return
     trackEvent('demo submit', { product: 'link-preview' })
     setShowNerdStats(false)
     onSubmit(normalized, { queryUrl: normalized, syncQuery: false })
   }
 
-  const currentUrl = data?.url || INITIAL_PLACEHOLDER_URL
-  const apiUrl = `https://api.microlink.io?url=${encodeURIComponent(
-    currentUrl
-  )}`
-  const nerdStats = data ? extractNerdStats(response?.headers) : null
-  const nerdQuery = buildSdkQuery(currentUrl, { meta: true })
-  const nerdResponse = data ? JSON.stringify(data, null, 2) : ''
+  const apiUrl = `https://api.microlink.io?url=${encodeURIComponent(data.url)}`
+  const nerdStats = extractNerdStats(response?.headers)
+  const nerdQuery = buildSdkQuery(data.url, { meta: true })
+  const nerdResponse = JSON.stringify(data, null, 2)
 
   const handleCopy = () => {
     const markCopied = () => {
@@ -925,7 +854,7 @@ const CapabilityTool = ({
             type='text'
             value={inputValue}
             onChange={handleInputChange}
-            placeholder={placeholderText}
+            placeholder={data.url}
             spellCheck={false}
             autoComplete='off'
             autoCorrect='off'
@@ -966,11 +895,10 @@ const CapabilityTool = ({
         </HeroVariantBar>
 
         <HeroPreviewBody>
-          {data && (
-            <HeroPreviewFade key={data.url}>
-              <CapabilityVariantPreview chipId={chipId} data={data} />
-            </HeroPreviewFade>
-          )}
+          <HeroPreviewFade key={data.url}>
+            <CapabilityVariantPreview chipId={chipId} data={data} />
+          </HeroPreviewFade>
+          {isSaved && <SavedLabel />}
           <HeroNerdButton
             type='button'
             $active={showNerdStats}
@@ -999,7 +927,7 @@ const CapabilityTool = ({
         <HeroApiBar>
           <HeroApiUrl>
             https://api.microlink.io?
-            <strong>url={currentUrl}</strong>
+            <strong>url={encodeURIComponent(data.url)}</strong>
           </HeroApiUrl>
           <HeroCopyButton
             type='button'
@@ -1882,12 +1810,13 @@ const LinkPreviewBody = ({ status, doFetch, data, response }) => {
   const [chipId, setChipId] = useState('hero')
 
   const isLoading = status === 'fetching'
-  const unifiedData = data
+  const unifiedData = data || SAVED_METADATA
 
   return (
     <>
       <Hero
         data={unifiedData}
+        isSaved={unifiedData === SAVED_METADATA}
         isLoading={isLoading}
         onSubmit={doFetch}
         chipId={chipId}

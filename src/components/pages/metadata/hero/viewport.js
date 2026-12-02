@@ -5,7 +5,7 @@ import { ErrorModal } from 'components/patterns/ApiError/ErrorModal'
 import { useErrorModalFocus } from 'components/hook/use-error-modal-focus'
 import { MetadataPreview } from './preview'
 
-export const Viewport = ({ metaData, isLoading, error, setError }) => {
+export const Viewport = ({ metaData, isSaved, isLoading, error, setError }) => {
   const errorModalRef = useRef(null)
   useErrorModalFocus({ error, setError, errorModalRef })
 
@@ -17,7 +17,11 @@ export const Viewport = ({ metaData, isLoading, error, setError }) => {
         bg: 'gray0'
       })}
     >
-      <MetadataPreview data={metaData} isLoading={isLoading} />
+      <MetadataPreview
+        data={metaData}
+        isSaved={isSaved}
+        isLoading={isLoading}
+      />
       {error && (
         <ErrorModal
           error={error}

@@ -5,6 +5,8 @@ import Box from 'components/elements/Box'
 import { ErrorModal } from 'components/patterns/ApiError/ErrorModal'
 import NerdStatsOverlay from 'components/patterns/NerdStats/NerdStats'
 import { rotate, dash } from 'components/keyframes'
+import { clearLoadingForAwaitedAsset } from 'components/hook/clear-loading-for-awaited-asset'
+import { SavedLabel } from 'components/patterns/SavedLabel'
 
 const ScreenshotOverlay = styled('div')`
   ${theme({
@@ -37,7 +39,8 @@ export const Viewport = ({
   isLoading,
   setIsLoading,
   hasImageRef,
-  imageLoadResolverRef,
+  awaitingSrcRef,
+  isSaved,
   showNerdStats,
   nerdStats,
   nerdQuery,
@@ -63,19 +66,10 @@ export const Viewport = ({
       onLoad={() => {
         hasImageRef.current = true
         setImgVisible(true)
-        setIsLoading(false)
-        if (imageLoadResolverRef.current) {
-          imageLoadResolverRef.current()
-          imageLoadResolverRef.current = null
-        }
+        clearLoadingForAwaitedAsset(awaitingSrcRef, screenshotSrc, setIsLoading)
       }}
-      onError={() => {
-        setIsLoading(false)
-        if (imageLoadResolverRef.current) {
-          imageLoadResolverRef.current()
-          imageLoadResolverRef.current = null
-        }
-      }}
+      onError={() =>
+        clearLoadingForAwaitedAsset(awaitingSrcRef, screenshotSrc, setIsLoading)}
       css={[
         theme({
           position: 'absolute',
@@ -91,6 +85,7 @@ export const Viewport = ({
         }
       ]}
     />
+    {isSaved && <SavedLabel />}
     {isLoading && (
       <ScreenshotOverlay
         $dim={hasImageRef.current}
