@@ -76,6 +76,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
   } = useDemoUi()
   const abortRef = useRef(null)
   const hasImageRef = useRef(false)
+  const awaitingSrcRef = useRef(null)
   const skipBlurRef = useRef(false)
   const errorModalRef = useRef(null)
 
@@ -90,6 +91,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
     setNerdQuery,
     setNerdResponse,
     setScreenshotSrc: setFromResult,
+    awaitingSrcRef,
     setImgKey,
     setImgVisible
   })
@@ -313,6 +315,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
           isLoading={isLoading}
           setIsLoading={setIsLoading}
           hasImageRef={hasImageRef}
+          awaitingSrcRef={awaitingSrcRef}
           isSaved={isSaved}
           showNerdStats={showNerdStats}
           nerdStats={nerdStats}

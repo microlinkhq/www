@@ -5,6 +5,7 @@ import Box from 'components/elements/Box'
 import { ErrorModal } from 'components/patterns/ApiError/ErrorModal'
 import NerdStatsOverlay from 'components/patterns/NerdStats/NerdStats'
 import { rotate, dash } from 'components/keyframes'
+import { clearLoadingForAwaitedAsset } from 'components/hook/clear-loading-for-awaited-asset'
 import { SavedLabel } from 'components/patterns/SavedLabel'
 
 const ScreenshotOverlay = styled('div')`
@@ -38,6 +39,7 @@ export const Viewport = ({
   isLoading,
   setIsLoading,
   hasImageRef,
+  awaitingSrcRef,
   isSaved,
   showNerdStats,
   nerdStats,
@@ -64,9 +66,10 @@ export const Viewport = ({
       onLoad={() => {
         hasImageRef.current = true
         setImgVisible(true)
-        setIsLoading(false)
+        clearLoadingForAwaitedAsset(awaitingSrcRef, screenshotSrc, setIsLoading)
       }}
-      onError={() => setIsLoading(false)}
+      onError={() =>
+        clearLoadingForAwaitedAsset(awaitingSrcRef, screenshotSrc, setIsLoading)}
       css={[
         theme({
           position: 'absolute',

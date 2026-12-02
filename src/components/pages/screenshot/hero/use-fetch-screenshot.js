@@ -16,6 +16,7 @@ export const useFetchScreenshot = ({
   setNerdQuery,
   setNerdResponse,
   setScreenshotSrc,
+  awaitingSrcRef,
   setImgKey,
   setImgVisible
 }) =>
@@ -26,6 +27,7 @@ export const useFetchScreenshot = ({
       const controller = new window.AbortController()
       abortRef.current = controller
 
+      awaitingSrcRef.current = null
       setIsLoading(true)
       setError(null)
 
@@ -53,6 +55,7 @@ export const useFetchScreenshot = ({
 
         const src = json?.data?.screenshot?.url
         if (src) {
+          awaitingSrcRef.current = src
           setScreenshotSrc(src)
           setImgKey(k => k + 1)
           setImgVisible(false)
@@ -77,6 +80,7 @@ export const useFetchScreenshot = ({
       setNerdQuery,
       setNerdResponse,
       setScreenshotSrc,
+      awaitingSrcRef,
       setImgKey,
       setImgVisible
     ]

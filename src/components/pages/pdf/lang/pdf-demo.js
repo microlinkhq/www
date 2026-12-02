@@ -62,6 +62,7 @@ const PdfDemo = () => {
   const hasPdfRef = useRef(false)
   const skipBlurRef = useRef(false)
   const imgKeyRef = useRef(0)
+  const awaitingSrcRef = useRef(null)
 
   const { isSaved, setFromResult } = useSavedResult(setPdfSrc)
 
@@ -69,6 +70,7 @@ const PdfDemo = () => {
     abortRef,
     hasPdfRef,
     imgKeyRef,
+    awaitingSrcRef,
     setIsLoading,
     setError,
     setPdfSrc: setFromResult
@@ -245,6 +247,7 @@ const PdfDemo = () => {
           pdfSrc={pdfSrc}
           isSaved={isSaved}
           imgKeyRef={imgKeyRef}
+          awaitingSrcRef={awaitingSrcRef}
           setIsLoading={setIsLoading}
           isLoading={isLoading}
           error={error}

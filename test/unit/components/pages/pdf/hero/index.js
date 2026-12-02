@@ -11,7 +11,7 @@ vi.mock('helpers/api-fetch', () => ({
 vi.mock('helpers/gtag', () => ({ trackEvent: () => {} }))
 vi.mock('components/pages/pdf/hero/intro', () => ({ HeroIntro: () => null }))
 vi.mock('components/elements/PdfViewer/PdfViewer', () => ({
-  default: ({ src }) => <div data-pdf-src={src} />
+  default: ({ src, onLoad }) => <div data-pdf-src={src} onLoad={onLoad} />
 }))
 
 describeAddressBarDemo({

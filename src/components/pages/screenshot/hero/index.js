@@ -80,6 +80,7 @@ export const Hero = function Hero ({
   } = useDemoUi()
   const abortRef = useRef(null)
   const hasImageRef = useRef(false)
+  const awaitingSrcRef = useRef(null)
   const skipBlurRef = useRef(false)
 
   const { isSaved, setFromResult } = useSavedResult(setScreenshotSrc)
@@ -93,6 +94,7 @@ export const Hero = function Hero ({
     setNerdQuery,
     setNerdResponse,
     setScreenshotSrc: setFromResult,
+    awaitingSrcRef,
     setImgKey,
     setImgVisible
   })
@@ -306,6 +308,7 @@ export const Hero = function Hero ({
                 isLoading={isLoading}
                 setIsLoading={setIsLoading}
                 hasImageRef={hasImageRef}
+                awaitingSrcRef={awaitingSrcRef}
                 isSaved={isSaved}
                 showNerdStats={showNerdStats}
                 nerdStats={nerdStats}

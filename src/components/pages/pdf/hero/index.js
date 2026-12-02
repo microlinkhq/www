@@ -65,6 +65,7 @@ export const Hero = function Hero ({ onRequestTiming }) {
   const hasPdfRef = useRef(false)
   const skipBlurRef = useRef(false)
   const imgKeyRef = useRef(0)
+  const awaitingSrcRef = useRef(null)
 
   const { isSaved, setFromResult } = useSavedResult(setPdfSrc)
 
@@ -73,6 +74,7 @@ export const Hero = function Hero ({ onRequestTiming }) {
     abortRef,
     hasPdfRef,
     imgKeyRef,
+    awaitingSrcRef,
     setIsLoading,
     setError,
     setPdfSrc: setFromResult
@@ -281,6 +283,7 @@ export const Hero = function Hero ({ onRequestTiming }) {
                 pdfSrc={pdfSrc}
                 isSaved={isSaved}
                 imgKeyRef={imgKeyRef}
+                awaitingSrcRef={awaitingSrcRef}
                 setIsLoading={setIsLoading}
                 isLoading={isLoading}
                 error={error}

@@ -88,6 +88,46 @@ export const describeAddressBarDemo = ({
       expect(showsSavedAsset()).toBe(false)
     })
 
+    test('a saved asset that finishes during a request keeps the overlay', async () => {
+      const resultSrc = Object.values(result)[0].url
+      const asset = src =>
+        page.all(
+          node =>
+            node.attributes.src === src ||
+            node.attributes['data-pdf-src'] === src
+        )[0]
+      const overlay = () => page.all(node => node.attributes.role === 'status')
+      await page.focus(input())
+      await page.type(input(), OTHER_URL.replace('https://', ''))
+      await page.press(input(), 'Enter')
+      await page.wait(BLUR_MS)
+      expect(overlay().length).toBeGreaterThan(0)
+      await act(async () => page.props(asset(savedAsset)).onLoad())
+      expect(overlay().length).toBeGreaterThan(0)
+      const saved = asset(savedAsset)
+      if (page.props(saved).onError) {
+        await act(async () => page.props(saved).onError())
+        expect(overlay().length).toBeGreaterThan(0)
+      }
+      await act(async () => requests[0].succeed(result))
+      await act(async () => page.props(asset(resultSrc)).onLoad())
+      expect(overlay()).toEqual([])
+      if (page.props(asset(resultSrc)).onError) {
+        await page.focus(input())
+        await page.type(input(), savedUrl.replace('https://', ''))
+        await page.press(input(), 'Enter')
+        await page.wait(BLUR_MS)
+        await act(async () =>
+          requests.at(-1).succeed({
+            [Object.keys(result)[0]]: { url: savedAsset }
+          })
+        )
+        expect(overlay().length).toBeGreaterThan(0)
+        await act(async () => page.props(asset(savedAsset)).onError())
+        expect(overlay()).toEqual([])
+      }
+    })
+
     test('a result that reuses the saved asset drops the label', async () => {
       await page.focus(input())
       await page.type(input(), OTHER_URL.replace('https://', ''))

@@ -331,7 +331,7 @@ const Hero = function Hero ({
     onSubmit(normalized, { queryUrl: normalized, syncQuery: false })
   }
 
-  const apiUrl = `https://api.microlink.io?url=${data.url}`
+  const apiUrl = `https://api.microlink.io?url=${encodeURIComponent(data.url)}`
 
   const handleCopy = () => {
     const markCopied = () => {
@@ -478,7 +478,7 @@ const Hero = function Hero ({
               <HeroApiBar>
                 <HeroApiUrl>
                   https://api.microlink.io?
-                  <strong>url={data.url}</strong>
+                  <strong>url={encodeURIComponent(data.url)}</strong>
                 </HeroApiUrl>
                 <HeroCopyButton
                   type='button'

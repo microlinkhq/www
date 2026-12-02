@@ -927,7 +927,7 @@ const CapabilityTool = ({
         <HeroApiBar>
           <HeroApiUrl>
             https://api.microlink.io?
-            <strong>url={data.url}</strong>
+            <strong>url={encodeURIComponent(data.url)}</strong>
           </HeroApiUrl>
           <HeroCopyButton
             type='button'

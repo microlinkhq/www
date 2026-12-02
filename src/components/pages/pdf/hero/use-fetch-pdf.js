@@ -9,6 +9,7 @@ export const useFetchPdf = ({
   abortRef,
   hasPdfRef,
   imgKeyRef,
+  awaitingSrcRef,
   setIsLoading,
   setError,
   setPdfSrc
@@ -20,6 +21,7 @@ export const useFetchPdf = ({
       const controller = new window.AbortController()
       abortRef.current = controller
 
+      awaitingSrcRef.current = null
       setIsLoading(true)
       setError(null)
 
@@ -43,6 +45,7 @@ export const useFetchPdf = ({
 
         const src = json?.data?.pdf?.url
         if (src) {
+          awaitingSrcRef.current = src
           hasPdfRef.current = true
           imgKeyRef.current += 1
           setPdfSrc(src)
@@ -63,6 +66,7 @@ export const useFetchPdf = ({
       abortRef,
       hasPdfRef,
       imgKeyRef,
+      awaitingSrcRef,
       setIsLoading,
       setError,
       setPdfSrc

@@ -107,6 +107,31 @@ export const describeUrlFormDemo = ({ name, render, pathname, saved }) =>
       expect(page.text()).toContain(LABEL)
     })
 
+    test('the API query encodes a URL that contains a query string', async () => {
+      const copied = []
+      vi.stubGlobal('navigator', {
+        clipboard: {
+          writeText: text => {
+            copied.push(text)
+            return Promise.resolve()
+          }
+        }
+      })
+      await page.type(input(), OTHER_URL)
+      await act(async () =>
+        page.props(form()).onSubmit({ preventDefault () {} })
+      )
+      await act(async () =>
+        cardRequests[0].succeed({ url: OTHER_URL, title: 'Other page' })
+      )
+      await page.wait(1000)
+      const encoded = `url=${encodeURIComponent(OTHER_URL)}`
+      expect(page.text()).toContain(encoded)
+      expect(page.text()).not.toContain(`url=${OTHER_URL}`)
+      await page.click(page.byLabel('Copy API URL'))
+      expect(copied).toEqual([`https://api.microlink.io?${encoded}`])
+    })
+
     test('a successful request replaces the saved result', async () => {
       await page.type(input(), OTHER_URL)
       await act(async () =>
