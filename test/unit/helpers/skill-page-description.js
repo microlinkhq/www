@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
 import { getSkillPageDescription } from '../../../src/helpers/skill-page-description'
-import { MAX_LENGTH } from '../../utils/meta-description'
+import { MAX_LENGTH, MIN_LENGTH } from '../../utils/meta-description'
 
 const LOOP_REVIEW =
   'Drives each pull request it is given to an empty code review and an empty simplification: loops the code-review-and-quality skill, testing every sibling of every condition the diff adds. The sibling list is the names that statement contains, including a name it leaves allowed, plus every member of a set the statement must cover (programs a gate checks, files an image copies). It is not every type or spelling that could be written in its place. Mutate each condition, then the code-simplification skill, and push every fix to the pull request branch. Then runs the autopilot skill on it: review comments, conflicts and CI until the pull request is merge-ready. Reviews in the tree the feature was written in when it is clean, and keeps one tree per pull request between runs.'
@@ -30,6 +30,7 @@ describe('getSkillPageDescription', () => {
     ['difftool', DIFFTOOL]
   ])('fits the %s skill within 160 characters', (title, baseDescription) => {
     const description = getSkillPageDescription({ baseDescription, title })
+    expect(description.length).toBeGreaterThanOrEqual(MIN_LENGTH)
     expect(description.length).toBeLessThanOrEqual(MAX_LENGTH)
     expect(baseDescription.startsWith(description.slice(0, -1))).toBe(true)
   })
@@ -67,12 +68,16 @@ describe('getSkillPageDescription', () => {
   })
 
   test('cuts a first clause that is too long at a word', () => {
-    const baseDescription = `Drives ${'every pull request '.repeat(
+    const baseDescription = `${'word '.repeat(30)}${'unbroken'.repeat(
       12
-    )}to review.`
+    )} tail.`
     const description = getSkillPageDescription({ baseDescription, title: 'x' })
+    const kept = description.slice(0, -1)
+    expect(description.endsWith('…')).toBe(true)
+    expect(description.length).toBeGreaterThanOrEqual(MIN_LENGTH)
     expect(description.length).toBeLessThanOrEqual(MAX_LENGTH)
-    expect(description).toMatch(/request…$/)
+    expect(baseDescription.startsWith(kept)).toBe(true)
+    expect(baseDescription[kept.length]).toBe(' ')
   })
 
   test('adds the guide suffix to a short description', () => {
@@ -90,12 +95,89 @@ describe('getSkillPageDescription', () => {
     )
   })
 
-  test('leaves out the suffix when it does not fit', () => {
+  test('continues past a first sentence that is under 70 characters', () => {
+    const firstSentence =
+      "Improve a site's internal linking from Google Search Console data."
+    const description = getSkillPageDescription({
+      baseDescription: SEO_LINK_BUILDING,
+      title: 'seo-link-building'
+    })
+    const kept = description.slice(0, -1)
+    expect(description.startsWith(firstSentence)).toBe(true)
+    expect(kept.length).toBeGreaterThan(firstSentence.length)
+    expect(description.endsWith('…')).toBe(true)
+    expect(description).not.toContain(FALLBACK_SUFFIX)
+    expect(SEO_LINK_BUILDING.startsWith(kept)).toBe(true)
+    expect(SEO_LINK_BUILDING[kept.length]).toBe(' ')
+    expect(description.length).toBeGreaterThanOrEqual(MIN_LENGTH)
+    expect(description.length).toBeLessThanOrEqual(MAX_LENGTH)
+  })
+
+  test('keeps a long description when its first sentence is short', () => {
+    const baseDescription = `Fast. Keep ${'the real description '.repeat(
+      10
+    )}in view.`
+    const description = getSkillPageDescription({
+      baseDescription,
+      title: 'fast'
+    })
+    expect(description.startsWith('Fast.')).toBe(true)
+    expect(description).not.toContain(FALLBACK_SUFFIX)
+    expect(description.length).toBeGreaterThanOrEqual(MIN_LENGTH)
+    expect(description.length).toBeLessThanOrEqual(MAX_LENGTH)
+  })
+
+  test('stops before a second sentence after an exclamation', () => {
+    const first =
+      'Ship the change before review starts, and include the tests in that same pull request!'
+    const description = getSkillPageDescription({
+      baseDescription: `${first} Keep ${'the rest of the guide '.repeat(
+        10
+      )}in view.`,
+      title: 'ship'
+    })
+    expect(description).toBe(first)
+  })
+
+  test('stops before a second sentence after a question', () => {
+    const first =
+      'Need a link preview that matches the design system you already ship to customers?'
+    const description = getSkillPageDescription({
+      baseDescription: `${first} Keep ${'the rest of the guide '.repeat(
+        10
+      )}in view.`,
+      title: 'preview'
+    })
+    expect(description).toBe(first)
+  })
+
+  test('ends a long sentence at the first semicolon', () => {
+    const clause =
+      'Install this skill from the repository before wiring it into a running agent'
+    const description = getSkillPageDescription({
+      baseDescription: `${clause}; keep ${'the rest of the guide '.repeat(
+        10
+      )}in view.`,
+      title: 'install'
+    })
+    expect(description).toBe(`${clause}.`)
+  })
+
+  test('strips a trailing exclamation before the guide suffix', () => {
     expect(
       getSkillPageDescription({
-        baseDescription: SEO_LINK_BUILDING,
-        title: 'seo-link-building'
+        baseDescription: 'Resolve avatars from email!',
+        title: 'unavatar'
       })
-    ).toBe("Improve a site's internal linking from Google Search Console data.")
+    ).toBe(`Resolve avatars from email. ${FALLBACK_SUFFIX}`)
+  })
+
+  test('strips a trailing question mark before the guide suffix', () => {
+    expect(
+      getSkillPageDescription({
+        baseDescription: 'Resolve avatars from email?',
+        title: 'unavatar'
+      })
+    ).toBe(`Resolve avatars from email. ${FALLBACK_SUFFIX}`)
   })
 })

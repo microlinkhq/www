@@ -1,4 +1,5 @@
-const MIN_LENGTH = 90
+const PUBLISHED_MIN_LENGTH = 70
+const SUFFIX_BELOW_LENGTH = 90
 const MAX_LENGTH = 160
 const ELLIPSIS = '…'
 
@@ -34,7 +35,10 @@ const firstClause = sentence => {
 const shorten = value => {
   if (value.length <= MAX_LENGTH) return value
   const sentences = value.split(SENTENCE_BOUNDARY_REGEX)
-  return fitWholeSentences(sentences) || firstClause(sentences[0])
+  const wholeSentences = fitWholeSentences(sentences)
+  if (wholeSentences.length >= PUBLISHED_MIN_LENGTH) return wholeSentences
+  const clause = firstClause(sentences[0])
+  return clause.length >= PUBLISHED_MIN_LENGTH ? clause : cutAtWord(value)
 }
 
 const withFallbackSuffix = value => {
@@ -47,7 +51,7 @@ const withFallbackSuffix = value => {
 
 export const getSkillPageDescription = ({ baseDescription, title }) => {
   const description = shorten(baseDescription || title)
-  return description.length >= MIN_LENGTH
+  return description.length >= SUFFIX_BELOW_LENGTH
     ? description
     : withFallbackSuffix(description)
 }
