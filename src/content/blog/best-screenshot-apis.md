@@ -4,7 +4,7 @@ metaTitle: 'Best Screenshot APIs in 2026: 6 Benchmarked and Compared'
 subtitle: 'Six APIs compared on cold capture speed and price per 1,000'
 description: 'We benchmarked six screenshot APIs on cold captures and compared price per 1,000: Microlink, ScreenshotAPI, Screenshot Machine, Urlbox, ScreenshotOne, ApiFlash.'
 authors:
-  - kiko
+  - joseba
 date: '2026-12-02'
 ---
 
