@@ -59,6 +59,7 @@ describe('UpgradePrompt', () => {
     const markup = render('EANIMATEDSCREENSHOT')
     expect(markup).toContain('This animated screenshot needs more time')
     expect(markup).toContain('within 30 seconds')
+    expect(markup).toContain('On Pro')
     expect(markup).toContain('up to 90 seconds')
     expect(markup).toContain('cta=embed-url:animated-screenshot')
     expect(upgradeCodeFor({ code: 'EANIMATEDSCREENSHOT' })).toBe(

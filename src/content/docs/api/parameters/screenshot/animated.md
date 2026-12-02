@@ -60,7 +60,7 @@ Pass an object to tune the recording:
 
 The recording starts after the page loads and is no longer completely white, or when that wait reaches its limit. The screenshot image is the video's first frame.
 
-On the free endpoint, a video that does not finish within {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds returns [EANIMATEDSCREENSHOT](/docs/api/basics/error-codes#eanimatedscreenshot). A shorter `duration` or a lower `fps` takes less time.
+On the free plan, a video that does not finish within {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds returns [EANIMATEDSCREENSHOT](/docs/api/basics/error-codes#eanimatedscreenshot). A shorter `duration` or a lower `fps` takes less time.
 
 The video is always an H.264 MP4, so it plays in every browser and device; `codec` names the exact H.264 profile and level it was encoded with.
 

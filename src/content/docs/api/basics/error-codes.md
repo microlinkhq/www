@@ -33,7 +33,7 @@ The animated screenshot did not finish within the {FREE_PLAN_REQUEST_TIMEOUT_SEC
 
 The [animated screenshot](/docs/api/parameters/screenshot/animated) draws every frame, so a page that is slow to draw can take longer than {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds.
 
-Requests with an [API key](/docs/api/basics/authentication) can take up to {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds. A very slow page can need even longer. You can also set a shorter `duration` or a lower `fps`, so there are fewer frames to draw.
+A Pro plan can take up to {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds. A very slow page can need even longer. You can also set a shorter `duration` or a lower `fps`, so there are fewer frames to draw.
 
 ## EAUTH
 
