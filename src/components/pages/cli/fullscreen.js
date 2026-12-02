@@ -1,4 +1,5 @@
 import React, { useRef } from 'react'
+import styled from 'styled-components'
 
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -17,6 +18,15 @@ import {
 import { useCliTerminal } from './use-cli-terminal'
 
 import '@xterm/xterm/css/xterm.css'
+
+const CliLink = styled(Link)`
+  ${theme({
+    color: 'white80',
+    fontSize: 'inherit',
+    textDecoration: 'underline',
+    _hover: { color: 'white' }
+  })}
+`
 
 const Fullscreen = () => {
   const surfaceRef = useRef(null)
@@ -99,13 +109,7 @@ const Fullscreen = () => {
         in your browser.
         <LineBreak breakpoints={[0, 1]} /> Type{' '}
         <span css={theme({ color: 'white' })}>help</span> for commands.{' '}
-        <Link
-          href='/integrations/cli'
-          css={theme({ color: 'white', fontSize: 'inherit' })}
-        >
-          Install the CLI
-        </Link>
-        .
+        <CliLink href='/integrations/cli'>Install the CLI</CliLink>.
       </Text>
       <Box
         id='cli-terminal'
