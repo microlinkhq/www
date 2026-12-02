@@ -72,7 +72,7 @@ const parseMeta = source => {
 const getMetaDescription = metadata => {
   const summary = metadata?.summary
   if (typeof summary !== 'string') return undefined
-  return summary.replace(/\s+/g, ' ').trim() || undefined
+  return summary.replace(/\s+/g, ' ').trim()
 }
 
 const getSkillUrl = slug => `${SKILL_REPO_BLOB_URL}/${slug}/SKILL.md`

@@ -303,7 +303,7 @@ describe('getSkillPageDescription', () => {
   })
 
   test('keeps a comma that sits inside a quotation', () => {
-    const baseDescription = `Install this skill from the repository before wiring it and say "hello, world"; keep ${'the rest of the guide '.repeat(
+    const baseDescription = `Install this skill from the repository before wiring it into a running agent and say "hello, world"; keep ${'the rest of the guide '.repeat(
       10
     )}in view.`
     const description = getSkillPageDescription({
@@ -313,6 +313,30 @@ describe('getSkillPageDescription', () => {
     expect(description).toContain('hello, world')
     expect(description.length).toBeGreaterThanOrEqual(MIN_LENGTH)
     expect(description.length).toBeLessThanOrEqual(MAX_LENGTH)
+  })
+
+  test('does not add a period when the cut already ends on one', () => {
+    const sentence =
+      'Read the complete implementation notes for this workflow before you continue with the whole team.'
+    const description = getSkillPageDescription({
+      baseDescription: `${sentence} (Chapter 1. ${'The following pages explain more than the limit allows here. '.repeat(
+        4
+      )})`,
+      title: 'notes'
+    })
+    expect(description).toBe(sentence)
+  })
+
+  test('does not add a period when the cut already ends on an ellipsis', () => {
+    const sentence =
+      'Read the complete implementation notes for this workflow before you continue with the rest…'
+    const description = getSkillPageDescription({
+      baseDescription: `${sentence} (Chapter 1. ${'The following pages explain more than the limit allows here. '.repeat(
+        4
+      )})`,
+      title: 'notes'
+    })
+    expect(description).toBe(sentence)
   })
 
   test('does not leave a parenthesis open when a sentence splits inside it', () => {

@@ -59,11 +59,7 @@ const balancedSentence = value => {
   if (!value) return ''
   const closed = withoutUnclosed(value)
   if (!closed) return ''
-  if (
-    closed.length === value.length ||
-    TRAILING_PUNCTUATION_REGEX.test(closed) ||
-    closed.endsWith(ELLIPSIS)
-  ) {
+  if (TRAILING_PUNCTUATION_REGEX.test(closed) || closed.endsWith(ELLIPSIS)) {
     return closed
   }
   return `${closed}.`
