@@ -1,6 +1,7 @@
 import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
+import FeaturedPage from '../../../src/pages/featured'
 import FormatsPage from '../../../src/pages/formats'
 import NewsletterPage from '../../../src/pages/newsletter'
 import PricingPage from '../../../src/pages/pricing'
@@ -28,6 +29,7 @@ vi.mock('components/patterns/Layout', () => ({
 }))
 
 describe.each([
+  ['/featured', FeaturedPage],
   ['/formats', FormatsPage],
   ['/newsletter', NewsletterPage],
   ['/pricing', PricingPage],

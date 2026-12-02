@@ -1,5 +1,5 @@
 {
-  "src/content/about.md": "2026-12-01T00:00:00.000Z",
+  "src/content/about.md": "2026-12-02T00:00:00.000Z",
   "src/content/blog/antibot-at-scale.md": "2026-01-19T00:00:00.000Z",
   "src/content/blog/antibot-detection-at-scale.md": "2026-11-30T00:00:00.000Z",
   "src/content/blog/automate-open-graph-audit.md": "2026-11-30T00:00:00.000Z",
@@ -647,6 +647,7 @@
   "src/pages/feature/headers.js": "2026-06-27T00:00:00.000Z",
   "src/pages/feature/proxy.js": "2026-06-27T00:00:00.000Z",
   "src/pages/feature/ttl.js": "2026-06-27T00:00:00.000Z",
+  "src/pages/featured.js": "2026-12-02T00:00:00.000Z",
   "src/pages/features/adblock.js": "2026-09-17T00:00:00.000Z",
   "src/pages/features/antibot.js": "2026-09-17T00:00:00.000Z",
   "src/pages/features/automation.js": "2026-09-17T00:00:00.000Z",
