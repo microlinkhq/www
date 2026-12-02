@@ -97,7 +97,11 @@ const collectFormats = async () => {
         debug(response.url, '→', format)
         return format
       } catch (err) {
-        debug.error(fileUrl, err)
+        debug.error(fileUrl, {
+          code: err.code,
+          status: err.statusCode,
+          message: err.message
+        })
         return null
       }
     },
