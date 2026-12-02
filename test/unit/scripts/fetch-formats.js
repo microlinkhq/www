@@ -28,15 +28,18 @@ const API_FILES = {
   'sample.pdf': { type: 'pdf' }
 }
 
-const fileNameOf = composeUrl =>
-  new URL(composeUrl).searchParams.get('body').replace(`${CDN}/`, '')
+const MEDIA_KEYS = { aac: 'audio', mp4: 'video', png: 'image' }
+
+const fileNameOf = fileUrl => fileUrl.replace(`${CDN}/`, '')
 
 const createFakeClient = requests => ({
-  request: async (composeUrl, options) => {
-    requests.push({ composeUrl, type: options.data.file.type })
+  request: async (fileUrl, options) => {
+    requests.push({ fileUrl, options })
+    const name = fileNameOf(fileUrl)
+    const key = MEDIA_KEYS[name.split('.').pop()]
     return {
-      data: { file: API_FILES[fileNameOf(composeUrl)] },
-      response: { url: composeUrl }
+      data: key ? { [key]: API_FILES[name] } : { url: fileUrl },
+      response: { url: fileUrl }
     }
   }
 })
@@ -86,13 +89,24 @@ describe('collectFormats', () => {
     expect(requests).toHaveLength(Object.keys(API_FILES).length)
   })
 
-  it('asks for the media type that measures each file', () => {
-    const typeOf = name =>
-      requests.find(({ composeUrl }) => fileNameOf(composeUrl) === name).type
-    expect(typeOf('sample.png')).toBe('image')
-    expect(typeOf('sample.mp4')).toBe('video')
-    expect(typeOf('sample.aac')).toBe('audio')
-    expect(typeOf('sample.pdf')).toBe('url')
+  it('requests each file directly, asking for its media details', () => {
+    expect(requests.map(({ fileUrl }) => fileUrl).sort()).toEqual(
+      Object.keys(API_FILES)
+        .map(name => `${CDN}/${name}`)
+        .sort()
+    )
+    requests.forEach(({ options }) => {
+      expect(options).toMatchObject({ video: true, audio: true, palette: true })
+    })
+  })
+
+  it('keeps a media file the API could not read, as not detected', () => {
+    expect(provider.toFormat(`${CDN}/sample.mp4`, null)).toMatchObject({
+      size: false,
+      width: false,
+      height: false,
+      duration: false
+    })
   })
 
   it('links each format to the CDN file it tested', () => {

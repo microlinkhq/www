@@ -41,9 +41,13 @@ const getFileType = fileUrl => {
 
 const isDetected = value => value != null
 
-const extractTypeOf = type => (MEASURED_TYPES.includes(type) ? type : 'url')
+const NOT_MEASURED = {}
 
-const toFormat = (fileUrl, file) => {
+const mediaOf = (type, data) =>
+  (MEASURED_TYPES.includes(type) ? data[type] : null) ?? NOT_MEASURED
+
+const toFormat = (fileUrl, media) => {
+  const file = media ?? NOT_MEASURED
   const type = getFileType(fileUrl)
   const format = {
     url: fileUrl,
@@ -77,23 +81,14 @@ const collectFormats = async () => {
     urls,
     async fileUrl => {
       try {
-        const { data, response } = await microlink.request(
-          `https://compose-html.vercel.app/?body=${fileUrl}`,
-          {
-            data: {
-              file: {
-                selector: 'body',
-                type: extractTypeOf(getFileType(fileUrl))
-              }
-            },
-            ttl: 'max',
-            filter: 'file',
-            prerender: false,
-            palette: true
-          }
-        )
+        const { data, response } = await microlink.request(fileUrl, {
+          video: true,
+          audio: true,
+          palette: true,
+          ttl: 'max'
+        })
 
-        const format = toFormat(fileUrl, data.file)
+        const format = toFormat(fileUrl, mediaOf(getFileType(fileUrl), data))
         debug(response.url, '→', format)
         return format
       } catch (err) {
