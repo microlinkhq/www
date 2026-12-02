@@ -92,12 +92,12 @@ If the full page includes navigation, footers, or cookie banners, scope the rule
 
 ## Trim the Markdown
 
-A `markdown` rule takes four options next to `attr`. They only apply when `attr` is `markdown`; on any other rule they answer `EINVALDATA`.
+A `markdown` rule takes four options next to `attr`. They only apply when `attr` is `markdown`; on any other rule, on an `evaluate` rule, or inside a nested rule they answer `EINVALDATA`.
 
 - `exclude`: a CSS selector, or a list of up to 50, for elements to remove before conversion, such as cookie banners or feedback widgets that [selector](/docs/sdk/methods/extract/selector) alone cannot leave out. When the rule has a `selector`, `exclude` only sees the selected element, so write it relative to that element.
 - `toc`: `false` skips the table of contents that opens a page with headings. It repeats every heading, so turn it off when the Markdown goes to an LLM or an embedding index.
 - `images`: `false` removes images.
-- `links`: `false` keeps the text of each link and drops its URL. The table of contents still links to its headings, so add `toc: false` for Markdown with no links at all.
+- `links`: `false` keeps the text of each link and drops its URL. The table of contents lists its headings as plain text too.
 
 <MultiCodeEditorInteractive
   height={340}
