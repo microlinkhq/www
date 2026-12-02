@@ -63,9 +63,9 @@ Check what one unit buys before comparing rows:
 
 ### Microlink
 
-Ads, trackers and the cookie banners it recognizes are removed by default, with no extra option. The same API key also returns metadata, link previews, PDF, markdown and the result of remote JavaScript. The free plan gives {FREE_PLAN_REQUESTS_PER_DAY} requests per day with no credit card.
+Ads, trackers and the [cookie banners it recognizes](/blog/microlink-adblock-now-handles-cookie-banners) are removed by default, with no extra option. The same API key also returns metadata, link previews, PDF, markdown and the result of remote JavaScript. The free plan gives {FREE_PLAN_REQUESTS_PER_DAY} requests per day with no credit card.
 
-You can get the image in one request. Add `embed=screenshot.url` and the API URL answers with the image itself, so it works directly in an `<img>` tag or an `og:image`:
+You can get the image in one request. Add `embed=screenshot.url` and the API URL answers with the image itself, so it works directly in an `<img>` tag or an `og:image` (see [delivery and embedding](/docs/guides/screenshot/embedding)):
 
 ```html
 <img alt="Screenshot of github.com/microlinkhq" src="https://api.microlink.io?url=https://github.com/microlinkhq&screenshot&meta=false&embed=screenshot.url" />

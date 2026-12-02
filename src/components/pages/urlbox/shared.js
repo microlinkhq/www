@@ -103,6 +103,8 @@ export const CTA = {
 export const FAQ_CAPTION =
   'Pricing, rate limits, free access and what a move from Urlbox takes.'
 
+const SPEED_ANSWER = `Both services produce high-quality screenshots using Chromium. Urlbox emphasizes pixel-perfect rendering with macOS-quality emoji and webfont support, plus optional GPU rendering for WebGL-heavy sites. Microlink was ${SPEED.averageRatio}× faster on average in our ${SPEED.run}\u00a0benchmark.`
+
 export const FAQ_ITEMS = [
   {
     question: 'Is there a free Urlbox alternative?',
@@ -125,7 +127,16 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does Microlink compare to Urlbox for screenshot quality?',
-    text: `Both services produce high-quality screenshots using Chromium. Urlbox emphasizes pixel-perfect rendering with macOS-quality emoji and webfont support, plus optional GPU rendering for WebGL-heavy sites. Microlink was ${SPEED.averageRatio}× faster on average in our ${SPEED.run}\u00a0benchmark.`
+    text: `${SPEED_ANSWER} See how six screenshot APIs compare on speed and price.`,
+    answer: (
+      <div>
+        {SPEED_ANSWER} See{' '}
+        <Link href='/blog/best-screenshot-apis'>
+          how six screenshot APIs compare
+        </Link>{' '}
+        on speed and price.
+      </div>
+    )
   },
   {
     question: 'Can I migrate from Urlbox to Microlink easily?',

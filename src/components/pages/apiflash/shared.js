@@ -116,6 +116,8 @@ export const CTA = {
 
 export const FAQ_CAPTION = `Cost per screenshot, rate limits, storage, and migration, from ApiFlash’s public${NBSP}site.`
 
+const SPEED_ANSWER = `In the ${SPEED.run} benchmark, Microlink averaged ${SPEED.microlinkAverage} per cold start and ApiFlash averaged ${SPEED.competitorAverage} on the same ${SPEED.urls}\u2011URL suite: ${SPEED.averageRatio}× faster on average. Microlink was up to ${SPEED.widestGap.ratio}× faster on ${SPEED.widestGap.host}: ${SPEED.widestGap.microlink} against\u00a0${SPEED.widestGap.competitor}.`
+
 export const FAQ_ITEMS = [
   {
     question: 'Why switch from ApiFlash to Microlink for production workloads?',
@@ -123,7 +125,14 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How fast is Microlink against ApiFlash in the benchmark?',
-    text: `In the ${SPEED.run} benchmark, Microlink averaged ${SPEED.microlinkAverage} per cold start and ApiFlash averaged ${SPEED.competitorAverage} on the same ${SPEED.urls}\u2011URL suite: ${SPEED.averageRatio}× faster on average. Microlink was up to ${SPEED.widestGap.ratio}× faster on ${SPEED.widestGap.host}: ${SPEED.widestGap.microlink} against\u00a0${SPEED.widestGap.competitor}.`
+    text: `${SPEED_ANSWER} The best screenshot APIs post ranks all six on speed and price per 1,000.`,
+    answer: (
+      <div>
+        {SPEED_ANSWER} The{' '}
+        <Link href='/blog/best-screenshot-apis'>best screenshot APIs</Link> post
+        ranks all six on speed and price per 1,000.
+      </div>
+    )
   },
   {
     question:

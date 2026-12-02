@@ -99,6 +99,8 @@ export const CTA = {
 export const FAQ_CAPTION =
   'Free tiers, pricing, rate limits and what a move from Screenshot\u00a0Machine takes.'
 
+const SPEED_ANSWER = `Both services produce high-quality screenshots. Microlink was ${SPEED.averageRatio}× faster on average in our ${SPEED.run} benchmark. Screenshot\u00a0Machine also delivers good quality and supports JPG, PNG, and GIF output\u00a0formats.`
+
 export const FAQ_ITEMS = [
   {
     question: 'Is there a free Screenshot\u00a0Machine alternative?',
@@ -121,7 +123,16 @@ export const FAQ_ITEMS = [
   {
     question:
       'How does Microlink compare to Screenshot\u00a0Machine for screenshot quality?',
-    text: `Both services produce high-quality screenshots. Microlink was ${SPEED.averageRatio}× faster on average in our ${SPEED.run} benchmark. Screenshot\u00a0Machine also delivers good quality and supports JPG, PNG, and GIF output\u00a0formats.`
+    text: `${SPEED_ANSWER} Our comparison of six screenshot APIs covers price per 1,000 as well.`,
+    answer: (
+      <div>
+        {SPEED_ANSWER} Our{' '}
+        <Link href='/blog/best-screenshot-apis'>
+          comparison of six screenshot APIs
+        </Link>{' '}
+        covers price per 1,000 as well.
+      </div>
+    )
   },
   {
     question: 'Can I migrate from Screenshot\u00a0Machine to Microlink easily?',

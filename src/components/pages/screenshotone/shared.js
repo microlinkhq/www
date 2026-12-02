@@ -111,6 +111,8 @@ export const CTA = {
 export const FAQ_CAPTION =
   'Free tiers, rate limits, pricing and what a move from ScreenshotOne takes.'
 
+const SPEED_ANSWER = `Both services produce high-quality screenshots using Chromium. In our ${SPEED.run} cold-start benchmark, Microlink was ${SPEED.averageRatio}× faster on average. ScreenshotOne delivers good quality too, with optional GPU rendering on its Scale plan for WebGL-heavy\u00a0sites.`
+
 export const FAQ_ITEMS = [
   {
     question: 'Is there a free ScreenshotOne alternative?',
@@ -133,7 +135,14 @@ export const FAQ_ITEMS = [
   {
     question:
       'How does Microlink compare to ScreenshotOne for screenshot speed and quality?',
-    text: `Both services produce high-quality screenshots using Chromium. In our ${SPEED.run} cold-start benchmark, Microlink was ${SPEED.averageRatio}× faster on average. ScreenshotOne delivers good quality too, with optional GPU rendering on its Scale plan for WebGL-heavy\u00a0sites.`
+    text: `${SPEED_ANSWER} Our screenshot API comparison puts both next to four other providers.`,
+    answer: (
+      <div>
+        {SPEED_ANSWER} Our{' '}
+        <Link href='/blog/best-screenshot-apis'>screenshot API comparison</Link>{' '}
+        puts both next to four other providers.
+      </div>
+    )
   },
   {
     question: 'Can I migrate from ScreenshotOne to Microlink easily?',
