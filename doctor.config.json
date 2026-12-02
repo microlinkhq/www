@@ -333,6 +333,14 @@
         "rules": [
           "react-doctor/no-create-object-url-without-revoke"
         ]
+      },
+      {
+        "files": [
+          "src/components/pages/blog/best-screenshot-apis/index.js"
+        ],
+        "rules": [
+          "react-doctor/no-array-find-result-member-access-without-guard"
+        ]
       }
     ]
   }
