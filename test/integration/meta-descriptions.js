@@ -13,6 +13,7 @@ const capture = (file, pattern) =>
 const DESCRIPTIONS = [
   ['/blog', capture('src/pages/blog/index.js', META_DESCRIPTION)],
   ['/formats', capture('src/pages/formats.js', META_DESCRIPTION)],
+  ['/featured', capture('src/pages/featured.js', META_DESCRIPTION)],
   ['/enterprise', capture('src/pages/enterprise.js', META_DESCRIPTION)],
   ['/link-preview', capture('src/pages/link-preview.js', META_DESCRIPTION)],
   [
