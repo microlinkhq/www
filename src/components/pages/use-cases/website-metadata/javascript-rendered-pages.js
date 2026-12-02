@@ -137,7 +137,7 @@ export const CONTENT = {
     {
       question:
         'Can the metadata request wait for the og:image tag specifically?',
-      answer: `Yes. waitForSelector accepts any CSS selector, including meta[property="og:image"], so the extraction waits until the app injects the tag. A fixed waitForTimeout also works, but it cannot exceed the request timeout of ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free endpoint and ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds with an API key.`
+      answer: `Yes. waitForSelector accepts any CSS selector, including meta[property="og:image"], so the extraction waits until the app injects the tag. A fixed waitForTimeout also works, but it cannot exceed the request timeout of ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on a paid plan.`
     },
     {
       question: 'How do I confirm a browser was used to extract the metadata?',
