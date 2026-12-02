@@ -2,10 +2,8 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { theme, layout, SECTION_VERTICAL_SPACING } from 'theme'
-import {
-  HOME_CONTENT_WIDTH,
-  CAPACITY_REQUESTS_PER_MONTH
-} from 'components/pages/home/catalog'
+import { HOME_CONTENT_WIDTH } from 'components/pages/home/catalog'
+import { CAPACITY_REQUESTS_PER_MONTH } from 'helpers/capacity'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import Subhead from 'components/elements/Subhead'
 import Caption from 'components/patterns/Caption/Caption'
@@ -37,7 +35,7 @@ const FEATURES = [
     icon: 'programmable',
     title: 'Fully programmable',
     description:
-      'Simple options cover the common cases. Custom browser code covers everything else.'
+      'Simple options cover the common cases: wait for an element, render in dark mode, route through a proxy, record the page as video. Ads and known cookie banners are removed by default. Custom browser code covers everything else.'
   },
   {
     icon: 'cache',

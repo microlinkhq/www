@@ -135,8 +135,6 @@ export const SEARCH_EXAMPLE = GOOGLE_EXAMPLES.search[0]
 
 export const HOME_CONTENT_WIDTH = '1180px'
 
-export const CAPACITY_REQUESTS_PER_MONTH = '188 million'
-
 export const PRODUCT_TILES = {
   metadata: { bg: colors.violet0, color: colors.violet7 },
   screenshot: { bg: colors.pink0, color: colors.pink6 },

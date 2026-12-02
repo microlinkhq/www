@@ -52,7 +52,7 @@ const CAPABILITIES = [
     ),
     title: 'Any viewport, any device',
     description:
-      'Capture the full page or just the viewport — mobile, tablet, desktop, or custom widths, with full device emulation at any resolution.'
+      'Capture the full page or just the viewport on mobile, tablet, desktop, or a custom width, in light or dark mode.'
   },
   {
     icon: (
@@ -113,7 +113,7 @@ const CAPABILITIES = [
     ),
     title: 'Full browser control',
     description:
-      'Inject CSS, execute JavaScript, click elements, scroll, wait for selectors — full control to automate any interaction before capture.'
+      'Inject CSS, run JavaScript, click elements, scroll, and wait for selectors before the capture. Add a proxy to get past IP blocks and regional restrictions.'
   },
   {
     icon: (
@@ -128,13 +128,13 @@ const CAPABILITIES = [
         strokeLinejoin='round'
         aria-hidden='true'
       >
-        <polyline points='16 18 22 12 16 6' />
-        <polyline points='8 6 2 12 8 18' />
+        <rect x='2' y='2' width='20' height='20' rx='2.18' ry='2.18' />
+        <path d='M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5' />
       </svg>
     ),
-    title: 'Simple integration',
+    title: 'Animated screenshots',
     description:
-      'A single REST endpoint that works from any language or framework. No SDKs required — just an HTTP call with your URL.'
+      'Add one parameter to record the page as an MP4 video, with its animations and transitions.'
   }
 ]
 

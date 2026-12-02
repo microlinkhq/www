@@ -17,14 +17,14 @@ import { ProductInformation } from 'components/pages/screenshot/product-informat
 import { UseCases } from 'components/pages/screenshot/use-cases'
 import { HERO_LAYOUT, Subhead } from 'components/pages/screenshot/shared'
 import { Timings } from 'components/pages/screenshot/timings'
+import { CAPACITY_REQUESTS_PER_MONTH } from 'helpers/capacity'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const FEATURES = [
   {
     title: 'Enterprise-Grade Infrastructure',
-    description:
-      'Production-ready and built for scale. Handle millions of browser sessions with a 99.9% uptime SLA and guaranteed latency limits for business-critical workflows.'
+    description: `Production-ready and built for scale, with a 99.9% uptime SLA on paid plans. Our record for a single customer is ${CAPACITY_REQUESTS_PER_MONTH} requests in one month.`
   },
   {
     title: 'Generous Free Tier',

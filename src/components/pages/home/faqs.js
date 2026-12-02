@@ -5,7 +5,7 @@ import { DashboardLink, SignupLink } from 'components/patterns/SignupLink'
 import Faq from 'components/patterns/Faq/Faq'
 import React from 'react'
 import { theme, SECTION_VERTICAL_SPACING } from 'theme'
-import { CAPACITY_REQUESTS_PER_MONTH } from 'components/pages/home/catalog'
+import { CAPACITY_REQUESTS_PER_MONTH } from 'helpers/capacity'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 let questions
