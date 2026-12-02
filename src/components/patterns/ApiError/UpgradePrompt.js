@@ -12,12 +12,21 @@ import {
 } from 'components/hook/use-currency'
 import { isRateLimited } from 'helpers/api-error'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import {
+  FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
+  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+} from 'helpers/plan-timeouts'
 
 export const ENTRY_PLAN = PLANS.reduce((cheapest, plan) =>
   plan.monthlyPrice.USD < cheapest.monthlyPrice.USD ? plan : cheapest
 )
 
 const PROMPTS = {
+  EANIMATEDSCREENSHOT: {
+    slug: 'animated-screenshot',
+    title: 'This animated screenshot needs more time',
+    body: `It didn’t finish within ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds. On Pro, a request can take up to ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds.`
+  },
   EPROXYNEEDED: {
     slug: 'antibot',
     title: 'This site blocks bots',

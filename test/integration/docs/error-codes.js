@@ -32,7 +32,33 @@ test('every error code resolves from its short URL', () => {
   })
 })
 
+test('an animated screenshot that needs more time is documented', () => {
+  expect(documentedCodes).toContain('EANIMATEDSCREENSHOT')
+})
+
+test('an animated screenshot past the free plan limit is raised on Pro', () => {
+  const section = read('src/content/docs/api/basics/error-codes.md')
+    .split('## EANIMATEDSCREENSHOT')[1]
+    .split('\n## ')[0]
+  expect(section).toContain('free plan')
+  expect(section).toContain('<ProBadge/>')
+  expect(section).toContain('Pro plan')
+  expect(section).not.toContain('API key')
+
+  const animated = read(
+    'src/content/docs/api/parameters/screenshot/animated.md'
+  )
+  expect(animated).toContain(
+    'On the free plan, a video that does not finish within {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds returns [EANIMATEDSCREENSHOT]'
+  )
+  expect(animated).not.toContain('free endpoint')
+})
+
 test('a code with no retry path does not offer one', () => {
+  expect(getErrorMeta('EANIMATEDSCREENSHOT')).toEqual({
+    title: 'Animated screenshot needs more time',
+    showRetry: false
+  })
   expect(getErrorMeta('EPAGERANGE')).toEqual({
     title: 'Page range not found',
     showRetry: false

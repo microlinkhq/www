@@ -627,6 +627,10 @@
       "destination": "/docs/api/basics/error-codes#einvalproxy"
     },
     {
+      "source": "/eanimatedscreenshot",
+      "destination": "/docs/api/basics/error-codes#eanimatedscreenshot"
+    },
+    {
       "source": "/eproxyneeded",
       "destination": "/docs/api/basics/error-codes#eproxyneeded"
     },
