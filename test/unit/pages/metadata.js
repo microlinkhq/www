@@ -163,4 +163,20 @@ describe('/metadata after the visitor acts', () => {
     await page.wait(BLUR_MS)
     expect(requestedUrls()).toEqual([])
   })
+
+  test('idle timing rotation stays on the saved URL', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.5)
+    const secondUrl = 'https://example.org/other'
+    for (const url of [OTHER_URL, secondUrl]) {
+      await page.focus(input())
+      await page.type(input(), url.replace('https://', ''))
+      await page.press(input(), 'Enter')
+      await page.wait(BLUR_MS)
+      await act(async () => apiRequests.at(-1).succeed({ url, title: url }))
+      await page.wait(BLUR_MS)
+    }
+    await page.wait(5000)
+    expect(page.text()).toContain('microlink.io · cached')
+    expect(page.text()).not.toContain('stripe.com · cached')
+  })
 })
