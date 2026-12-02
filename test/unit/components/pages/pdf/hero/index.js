@@ -1,0 +1,22 @@
+import React from 'react'
+import { vi } from 'vitest'
+
+import { Hero } from '../../../../../../src/components/pages/pdf/hero'
+import { describeAddressBarDemo } from '../../../../../utils/address-bar-demo'
+
+vi.mock('helpers/api-fetch', () => ({
+  fetchApi: (...args) => globalThis.__fetchApi(...args)
+}))
+vi.mock('helpers/gtag', () => ({ trackEvent: () => {} }))
+vi.mock('components/pages/pdf/hero/intro', () => ({ HeroIntro: () => null }))
+vi.mock('components/elements/PdfViewer/PdfViewer', () => ({
+  default: ({ src }) => <div data-pdf-src={src} />
+}))
+
+describeAddressBarDemo({
+  name: 'PDF hero',
+  render: () => <Hero onRequestTiming={() => {}} />,
+  savedUrl: 'https://rauchg.com/2014/7-principles-of-rich-web-applications',
+  savedAsset: 'https://cdn.microlink.io/pdf/rauchg.pdf',
+  result: { pdf: { url: 'https://example.com/result.pdf' } }
+})

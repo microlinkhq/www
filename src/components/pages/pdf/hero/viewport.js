@@ -4,6 +4,7 @@ import { colors, theme } from 'theme'
 import Box from 'components/elements/Box'
 import PdfViewer from 'components/elements/PdfViewer/PdfViewer'
 import { rotate, dash } from 'components/keyframes'
+import { SavedLabel } from 'components/patterns/SavedLabel'
 import { ErrorModal } from './error-modal'
 
 const shimmer = keyframes`
@@ -74,6 +75,7 @@ const SpinnerCircle = styled('circle')`
 
 export const Viewport = ({
   pdfSrc,
+  isSaved,
   imgKeyRef,
   setIsLoading,
   isLoading,
@@ -118,6 +120,7 @@ export const Viewport = ({
         }}
       />
     )}
+    {isSaved && <SavedLabel />}
     {isLoading && (
       <PdfOverlay aria-label='Generating PDF…' role='status'>
         <SkeletonLines aria-hidden='true'>

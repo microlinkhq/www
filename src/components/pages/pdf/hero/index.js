@@ -1,10 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import styled from 'styled-components'
 import { borders, colors, theme, shadows } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
+import { useAttractPulse } from 'components/hook/use-attract-pulse'
 import { useDemoUi } from 'components/hook/use-demo-ui'
-import { FIRST_URL, HERO_LAYOUT } from '../shared'
+import { HERO_LAYOUT } from '../shared'
+import { SAVED_EXAMPLE } from '../saved-example'
 import { stripProtocol } from 'helpers/strip-protocol'
 import { ensureProtocol, stripForDisplay } from './url'
 import { addToHistory, DEFAULT_HISTORY, MAX_HISTORY } from './history'
@@ -12,7 +14,6 @@ import { Footer } from './footer'
 import { HeroIntro } from './intro'
 import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { Viewport } from './viewport'
-import { useAttractLoop } from './use-attract-loop'
 import { useFetchPdf } from './use-fetch-pdf'
 
 const BrowserWindow = styled('div')`
@@ -39,13 +40,13 @@ const BrowserWindow = styled('div')`
 `
 
 export const Hero = function Hero ({ onRequestTiming }) {
-  const [inputUrl, setInputUrl] = useState(FIRST_URL)
+  const [inputUrl, setInputUrl] = useState(SAVED_EXAMPLE.url)
   const [history, setHistory] = useState(DEFAULT_HISTORY)
   const inputRef = useRef(null)
-  const [pdfSrc, setPdfSrc] = useState('')
-  const [isLoading, setIsLoading] = useState(true)
+  const [pdfSrc, setPdfSrc] = useState(SAVED_EXAMPLE.pdfUrl)
+  const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)
-  const [navStack, setNavStack] = useState([FIRST_URL])
+  const [navStack, setNavStack] = useState([SAVED_EXAMPLE.url])
   const [navIndex, setNavIndex] = useState(0)
   const {
     isGlowing,
@@ -74,24 +75,7 @@ export const Hero = function Hero ({ onRequestTiming }) {
     setPdfSrc
   })
 
-  useEffect(() => {
-    fetchPdf(FIRST_URL)
-  }, [fetchPdf])
-
-  useAttractLoop({
-    hasInteracted,
-    actions: {
-      setInputUrl,
-      setIsGlowing,
-      setIsFocused,
-      setIsAttractMode,
-      setIsPulsing,
-      setHistory,
-      setNavStack,
-      setNavIndex,
-      fetchPdf
-    }
-  })
+  useAttractPulse({ hasInteracted, setIsGlowing, setIsPulsing })
 
   const apiUrl = `https://api.microlink.io?pdf&url=${encodeURIComponent(
     inputUrl
@@ -290,6 +274,7 @@ export const Hero = function Hero ({ onRequestTiming }) {
               />
               <Viewport
                 pdfSrc={pdfSrc}
+                isSaved={pdfSrc === SAVED_EXAMPLE.pdfUrl}
                 imgKeyRef={imgKeyRef}
                 setIsLoading={setIsLoading}
                 isLoading={isLoading}

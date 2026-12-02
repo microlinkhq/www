@@ -39,3 +39,23 @@ export const stubApiRequests = () => {
   })
   return requests
 }
+
+export const stubMicrolinkRequests = () => {
+  const requests = []
+  vi.stubGlobal(
+    '__microlinkRequest',
+    vi.fn(
+      (url, options) =>
+        new Promise((resolve, reject) => {
+          requests.push({
+            url,
+            options,
+            succeed: data =>
+              resolve({ data, response: { headers: new Headers() } }),
+            reject
+          })
+        })
+    )
+  )
+  return requests
+}

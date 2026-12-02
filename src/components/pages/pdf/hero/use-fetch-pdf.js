@@ -2,7 +2,7 @@ import { useCallback } from 'react'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
-import { DEFAULT_HISTORY } from './history'
+import { SCALED_URLS } from './history'
 
 export const useFetchPdf = ({
   onRequestTiming,
@@ -27,7 +27,7 @@ export const useFetchPdf = ({
 
       let waitForPdfRender = false
       try {
-        const scale = url === DEFAULT_HISTORY[0] || url === DEFAULT_HISTORY[1]
+        const scale = SCALED_URLS.includes(url)
         const { res, json } = await fetchApi(
           `url=${encodeURIComponent(url)}&pdf` + (scale ? '&scale=1.2' : ''),
           { signal: controller.signal }

@@ -15,7 +15,7 @@ import {
   ErrorDismissButton,
   highlightMarkdown
 } from '../shared'
-import { SavedLabel } from '../saved-label'
+import { SavedLabel } from 'components/patterns/SavedLabel'
 
 const SplitPaneLabel = styled(Flex)`
   ${theme({
@@ -111,7 +111,7 @@ export const CapSplitPane = ({
           </WordCountBadge>
         )}
       </SplitPaneLabel>
-      {isSaved && <SavedLabel />}
+      {isSaved && <SavedLabel>Saved excerpt</SavedLabel>}
       <MarkdownContentArea
         css={theme({
           position: 'absolute',
@@ -187,7 +187,7 @@ export const CapSplitPane = ({
           </WordCountBadge>
         )}
       </SplitPaneLabel>
-      {isSaved && <SavedLabel />}
+      {isSaved && <SavedLabel>Saved excerpt</SavedLabel>}
       <HtmlContentArea
         css={theme({
           position: 'absolute',

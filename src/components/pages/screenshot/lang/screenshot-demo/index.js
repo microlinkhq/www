@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react'
 import styled from 'styled-components'
 import { borders, colors, shadows, theme } from 'theme'
 import Box from 'components/elements/Box'
+import { useAttractPulse } from 'components/hook/use-attract-pulse'
 import { useDemoUi } from 'components/hook/use-demo-ui'
 import { stripProtocol } from 'helpers/strip-protocol'
 import { ensureProtocol, stripForDisplay } from './url'
@@ -9,7 +10,6 @@ import { addToHistory, MAX_HISTORY } from './history'
 import { BrowserToolbar } from '../../hero/browser-toolbar'
 import { Footer } from '../../hero/footer'
 import { Viewport } from './viewport'
-import { useAttractLoop } from './use-attract-loop'
 import { useErrorModalFocus } from 'components/hook/use-error-modal-focus'
 import { useFetchScreenshot } from './use-fetch-screenshot'
 
@@ -76,7 +76,6 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
   const abortRef = useRef(null)
   const hasImageRef = useRef(false)
   const skipBlurRef = useRef(false)
-  const imageLoadResolverRef = useRef(null)
   const errorModalRef = useRef(null)
 
   const fetchScreenshot = useFetchScreenshot({
@@ -92,22 +91,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
     setImgVisible
   })
 
-  useAttractLoop({
-    hasInteracted,
-    actions: {
-      setInputUrl,
-      setIsGlowing,
-      setIsFocused,
-      setIsAttractMode,
-      setIsPulsing,
-      setHistory,
-      setNavStack,
-      setNavIndex,
-      setShowNerdStats,
-      fetchScreenshot,
-      imageLoadResolverRef
-    }
-  })
+  useAttractPulse({ hasInteracted, setIsGlowing, setIsPulsing })
 
   useErrorModalFocus({ error, setError, errorModalRef })
 
@@ -324,7 +308,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
           isLoading={isLoading}
           setIsLoading={setIsLoading}
           hasImageRef={hasImageRef}
-          imageLoadResolverRef={imageLoadResolverRef}
+          isSaved={screenshotSrc === FIRST_IMAGE_URL}
           showNerdStats={showNerdStats}
           nerdStats={nerdStats}
           nerdQuery={nerdQuery}

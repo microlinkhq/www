@@ -8,10 +8,11 @@ import {
   radii,
   shadows
 } from 'theme'
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef } from 'react'
 import styled from 'styled-components'
 
 import { trackEvent } from 'helpers/gtag'
+import { SAVED_METADATA } from 'helpers/saved-metadata'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 
 import Box from 'components/elements/Box'
@@ -33,6 +34,7 @@ import Text from 'components/elements/Text'
 import ArrowLink from 'components/patterns/ArrowLink'
 import { CallToAction as FreeKeyCallToAction } from 'components/patterns/CallToAction'
 import { SignupLink } from 'components/patterns/SignupLink'
+import { SavedLabel } from 'components/patterns/SavedLabel'
 import Caption from 'components/patterns/Caption/Caption'
 import { CapabilityList } from 'components/patterns/CapabilityList'
 import { Clients } from 'components/patterns/Clients'
@@ -50,8 +52,7 @@ import MicrolinkCard from 'components/patterns/Microlink/Microlink'
 import { TOOLS as TOOL_CATALOG } from 'components/patterns/Tools/toolCatalog'
 import {
   IframePreviewsShowcase,
-  InteractiveExample,
-  STRIPE_DEMO_DATA
+  InteractiveExample
 } from 'components/pages/embed'
 import { CurrencyProvider } from 'components/hook/use-currency'
 import Plans from 'components/patterns/Plans/Plans'
@@ -94,21 +95,12 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const ACCENT = '#3e55ff'
 
-const DEMO_LINK = { data: STRIPE_DEMO_DATA }
-
 const HERO_LAYOUT = {
   maxWidth: ['100%', '100%', '100%', `calc(${layout.large} * 1.7)`],
   mainWidth: '55%',
   secondaryWidth: '45%',
   gap: [3, 3, 4, 5]
 }
-
-const INITIAL_PLACEHOLDER_URL = 'https://stripe.com'
-const PLACEHOLDER_CYCLE = ['https://vercel.com', 'https://unavatar.io']
-const TYPING_SPEED_MS = 80
-const INITIAL_DELAY_MS = 4000
-const HOLD_AFTER_TYPING_MS = 300
-const VIEW_PREVIEW_MS = 4000
 
 const HeroPreviewShell = styled(Box)`
   ${theme({
@@ -172,6 +164,7 @@ const HeroPreviewButton = styled('button')`
 
 const HeroPreviewBody = styled(Box)`
   ${theme({
+    position: 'relative',
     width: '100%',
     bg: 'white',
     p: [3, 3, 4, 4]
@@ -317,6 +310,7 @@ const normalizeInputUrl = raw => {
 
 const Hero = function Hero ({
   data,
+  isSaved,
   isLoading,
   onSubmit,
   heroLayout = HERO_LAYOUT
@@ -324,79 +318,9 @@ const Hero = function Hero ({
   const isMounted = useMounted()
   const [isCopied, setIsCopied] = useState(false)
   const [inputValue, setInputValue] = useState('')
-  const [placeholderText, setPlaceholderText] = useState(
-    INITIAL_PLACEHOLDER_URL
-  )
   const copyTimerRef = useRef(null)
-  const userInteractedRef = useRef(false)
-  const onSubmitRef = useRef(onSubmit)
 
-  useEffect(() => {
-    onSubmitRef.current = onSubmit
-  }, [onSubmit])
-
-  const handleInputChange = e => {
-    if (!userInteractedRef.current) {
-      userInteractedRef.current = true
-      setPlaceholderText(data.url)
-    }
-    setInputValue(e.target.value)
-  }
-
-  useEffect(() => {
-    const timers = []
-    if (userInteractedRef.current) return () => timers.forEach(clearTimeout)
-    onSubmitRef.current(INITIAL_PLACEHOLDER_URL, {
-      queryUrl: INITIAL_PLACEHOLDER_URL,
-      syncQuery: false,
-      silent: true
-    })
-    let previousUrl = INITIAL_PLACEHOLDER_URL
-    let timeOffset = INITIAL_DELAY_MS
-
-    PLACEHOLDER_CYCLE.forEach(nextUrl => {
-      const fromUrl = previousUrl
-      const toUrl = nextUrl
-
-      const eraseStart = timeOffset
-      for (let i = 1; i <= fromUrl.length; i++) {
-        timers.push(
-          setTimeout(() => {
-            if (userInteractedRef.current) return
-            setPlaceholderText(fromUrl.slice(0, fromUrl.length - i))
-          }, eraseStart + i * TYPING_SPEED_MS)
-        )
-      }
-      timeOffset = eraseStart + fromUrl.length * TYPING_SPEED_MS
-
-      const typeStart = timeOffset
-      for (let i = 1; i <= toUrl.length; i++) {
-        timers.push(
-          setTimeout(() => {
-            if (userInteractedRef.current) return
-            setPlaceholderText(toUrl.slice(0, i))
-          }, typeStart + i * TYPING_SPEED_MS)
-        )
-      }
-      timeOffset = typeStart + toUrl.length * TYPING_SPEED_MS
-
-      timers.push(
-        setTimeout(() => {
-          if (userInteractedRef.current) return
-          onSubmitRef.current(toUrl, {
-            queryUrl: toUrl,
-            syncQuery: false,
-            silent: true
-          })
-        }, timeOffset + HOLD_AFTER_TYPING_MS)
-      )
-
-      timeOffset += HOLD_AFTER_TYPING_MS + VIEW_PREVIEW_MS
-      previousUrl = toUrl
-    })
-
-    return () => timers.forEach(clearTimeout)
-  }, [])
+  const handleInputChange = e => setInputValue(e.target.value)
 
   const handleInputSubmit = e => {
     e.preventDefault()
@@ -522,7 +446,7 @@ const Hero = function Hero ({
                   type='text'
                   value={inputValue}
                   onChange={handleInputChange}
-                  placeholder={placeholderText}
+                  placeholder={data.url}
                   spellCheck={false}
                   autoComplete='off'
                   autoCorrect='off'
@@ -548,6 +472,7 @@ const Hero = function Hero ({
                 <Box css={theme({ width: '100%' })}>
                   <HeroPreview url={data.url} data={data} />
                 </Box>
+                {isSaved && <SavedLabel />}
               </HeroPreviewBody>
 
               <HeroApiBar>
@@ -1820,12 +1745,13 @@ const EmbedPage = () => {
       <FetchProvider>
         {({ status, doFetch, data }) => {
           const isLoading = status === 'fetching'
-          const unifiedData = data || DEMO_LINK.data
+          const unifiedData = data || SAVED_METADATA
 
           return (
             <>
               <Hero
                 data={unifiedData}
+                isSaved={unifiedData === SAVED_METADATA}
                 isLoading={isLoading}
                 onSubmit={doFetch}
               />

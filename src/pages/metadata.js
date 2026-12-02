@@ -23,6 +23,7 @@ import { ACCENT, FIRST_URL, Subhead } from 'components/pages/metadata/shared'
 import { Stack } from 'components/pages/metadata/stack'
 import { Timings } from 'components/pages/metadata/timings'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { SAVED_METADATA } from 'helpers/saved-metadata'
 
 const FEATURES = [
   {
@@ -194,8 +195,8 @@ const MetaPage = () => {
   const [timingHistory, setTimingHistory] = useState([
     { ms: INITIAL_TIMING_MS, url: FIRST_URL }
   ])
-  const [currentUrl, setCurrentUrl] = useState(FIRST_URL)
-  const [currentData, setCurrentData] = useState(null)
+  const [currentUrl, setCurrentUrl] = useState(SAVED_METADATA.url)
+  const [currentData, setCurrentData] = useState(SAVED_METADATA)
 
   useEffect(() => {
     const ms = randomTimingMs()
