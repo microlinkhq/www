@@ -2,7 +2,6 @@ import { theme, layout } from 'theme'
 import Subhead from 'components/elements/Subhead'
 import Flex from 'components/elements/Flex'
 import Box from 'components/elements/Box'
-import Text from 'components/elements/Text'
 import React from 'react'
 
 import ListingCard from './ListingCard'
@@ -34,11 +33,6 @@ const ListingGroup = ({ group }) => (
       >
         {group.title}
       </Subhead>
-      <Text
-        css={theme({ color: 'black60', fontSize: 0, lineHeight: 1, pt: 2 })}
-      >
-        {group.description}
-      </Text>
     </Box>
     <Box
       as='ul'

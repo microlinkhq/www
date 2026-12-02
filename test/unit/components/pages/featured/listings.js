@@ -7,11 +7,10 @@ import {
 } from '../../../../../src/components/pages/featured/listings'
 
 describe('featured listings', () => {
-  test('every group has a title, a description and at least one listing', () => {
+  test('every group has a title and at least one listing', () => {
     for (const group of LISTING_GROUPS) {
       expect(group.id).toMatch(/^[a-z-]+$/)
       expect(group.title).toBeTruthy()
-      expect(group.description).toBeTruthy()
       expect(group.listings.length).toBeGreaterThan(0)
     }
   })

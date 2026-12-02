@@ -2,7 +2,6 @@ export const LISTING_GROUPS = [
   {
     id: 'directories',
     title: 'Directories',
-    description: 'Catalogs where developers look for the right tool.',
     listings: [
       {
         name: 'AlternativeTo',
@@ -23,10 +22,28 @@ export const LISTING_GROUPS = [
         description: 'Independent marketplace comparing software alternatives.'
       },
       {
+        name: 'SourceForge',
+        url: 'https://sourceforge.net/software/product/Microlink/',
+        logo: '/images/featured/sourceforge.png',
+        description: 'Business software reviews and comparisons.'
+      },
+      {
+        name: 'SpotSaaS',
+        url: 'https://www.spotsaas.com/product/microlink',
+        logo: '/images/featured/spotsaas.png',
+        description: 'SaaS reviews, pricing and alternatives.'
+      },
+      {
         name: 'ToolsGrid',
         url: 'https://toolsgrid.ai/tool/microlink',
         logo: '/images/featured/toolsgrid.png',
         description: 'Directory of AI and software tools, with reviews.'
+      },
+      {
+        name: 'Grepedia',
+        url: 'https://grepedia.udohjeremiah.com/tools/@microlink',
+        logo: '/images/featured/grepedia.png',
+        description: 'Directory of developer tools for AI agents.'
       },
       {
         name: 'Glama',
@@ -37,9 +54,32 @@ export const LISTING_GROUPS = [
     ]
   },
   {
+    id: 'api-catalogs',
+    title: 'API catalogs',
+    listings: [
+      {
+        name: 'Public APIs on GitHub',
+        url: 'https://github.com/public-apis/public-apis#open-data',
+        logo: '/images/featured/github.png',
+        description: 'The community list of free APIs, with over 500,000 stars.'
+      },
+      {
+        name: 'Public APIs',
+        url: 'https://publicapis.dev/resource/microlink-io/cafoxapc',
+        logo: '/images/featured/publicapis.png',
+        description: 'Searchable catalog of public APIs.'
+      },
+      {
+        name: 'Jentic',
+        url: 'https://jentic.com/apis/microlink.io/microlink',
+        logo: '/images/featured/jentic.png',
+        description: 'API catalog for AI agents.'
+      }
+    ]
+  },
+  {
     id: 'comparisons',
     title: 'Comparisons',
-    description: 'Side by side on price, plans and benchmarks.',
     listings: [
       {
         name: 'Datacircle',
@@ -52,7 +92,6 @@ export const LISTING_GROUPS = [
   {
     id: 'roundups',
     title: 'Roundups',
-    description: 'Guides that pick the best APIs for the job.',
     listings: [
       {
         name: 'Geekflare',
@@ -65,6 +104,12 @@ export const LISTING_GROUPS = [
         url: 'https://apidog.com/blog/free-screenshot-apis/',
         logo: '/images/featured/apidog.png',
         description: 'Free screenshot APIs, compared.'
+      },
+      {
+        name: 'ScreenshotEngine',
+        url: 'https://www.screenshotengine.com/blog/best-screenshot-api',
+        logo: '/images/featured/screenshotengine.png',
+        description: 'The best screenshot API services for developers.'
       },
       {
         name: 'Lilach Bullock',

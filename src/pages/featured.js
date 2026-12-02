@@ -33,7 +33,7 @@ const structuredData = {
 export const Head = () => (
   <Meta
     title='Featured on'
-    description='Directories, comparisons and roundups that list Microlink, the API to turn any URL into screenshots, PDFs, Markdown and metadata.'
+    description='Directories, API catalogs and roundups that list Microlink, the API to turn any URL into screenshots, PDFs, Markdown and metadata.'
     schemaType='CollectionPage'
     structured={structuredData}
   />
@@ -54,7 +54,8 @@ const Hero = () => (
       forwardedAs='p'
       css={theme({ pt: [3, 3, 4, 4], px: 4, maxWidth: layout.small })}
     >
-      The directories, comparisons and roundups where developers find Microlink.
+      The directories, API catalogs and roundups where developers find
+      Microlink.
     </Caption>
   </Flex>
 )

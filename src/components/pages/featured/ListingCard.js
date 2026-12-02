@@ -89,7 +89,9 @@ const ListingCard = ({ listing }) => {
               fontFamily: 'mono',
               fontSize: 0,
               pt: 1,
-              overflowWrap: 'anywhere'
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis'
             })}
           >
             {hostname}
