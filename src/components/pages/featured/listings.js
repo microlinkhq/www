@@ -84,16 +84,76 @@ export const LISTINGS = [
     description: 'Free screenshot APIs, compared.'
   },
   {
-    name: 'ScreenshotEngine',
-    url: 'https://www.screenshotengine.com/blog/best-screenshot-api',
-    logo: '/images/featured/screenshotengine.png',
-    description: 'The best screenshot API services for developers.'
+    name: 'G2',
+    url: 'https://www.g2.com/products/microlink-microlink/reviews',
+    logo: '/images/featured/g2.png',
+    description: 'Software reviews and comparisons, written by users.'
   },
   {
-    name: 'Lilach Bullock',
-    url: 'https://www.lilachbullock.com/best-website-screenshot-tools/',
-    logo: '/images/featured/lilachbullock.png',
-    description: 'The best website screenshot tools for URLs and APIs.'
+    name: 'Slashdot',
+    url: 'https://slashdot.org/software/p/Microlink/',
+    logo: '/images/featured/slashdot.png',
+    description: 'Software directory with reviews and comparisons.'
+  },
+  {
+    name: 'Console.dev',
+    url: 'https://console.dev/tools/microlink',
+    logo: '/images/featured/console-dev.svg',
+    description: 'Editorial reviews of developer tools.'
+  },
+  {
+    name: 'Official MCP Registry',
+    url: 'https://registry.modelcontextprotocol.io/v0.1/servers/io.microlink%2Fmcp/versions/latest',
+    logo: '/images/featured/mcp-registry.png',
+    description: 'The official registry of MCP servers.'
+  },
+  {
+    name: 'AI.tn',
+    url: 'https://ai.tn/mcp/io-microlink--mcp',
+    logo: '/images/featured/ai-tn.png',
+    description: 'Readable pages for servers in the official MCP registry.'
+  },
+  {
+    name: 'LobeHub',
+    url: 'https://market.lobehub.com/s/plugins/microlinkhq-mcp',
+    logo: '/images/featured/lobehub.png',
+    description: 'Marketplace of MCP servers and plugins.'
+  },
+  {
+    name: 'Indie Hackers',
+    url: 'https://www.indiehackers.com/product/microlink',
+    logo: '/images/featured/indiehackers.png',
+    description: 'Community of founders and the products they build.'
+  },
+  {
+    name: 'Apideck API Registry',
+    url: 'https://github.com/apideck-io/api-registry/blob/master/connectors/microlink.yaml',
+    logo: '/images/featured/apideck.png',
+    description: 'Open registry of API connector definitions.'
+  },
+  {
+    name: 'Anchor Terminal',
+    url: 'https://www.anchorterminal.com/tools/microlink',
+    logo: '/images/featured/anchorterminal.png',
+    description: 'Graded directory of AI tools.'
+  },
+  {
+    name: 'Should I Use It',
+    url: 'https://shouldiuse.io/r/microlink',
+    logo: '/images/featured/shouldiuse.png',
+    description: 'Directory of product reviews and scores.'
+  },
+  {
+    name: 'FAUN.dev',
+    url: 'https://faun.dev/toolbox/apiflash-vs-microlink/',
+    logo: '/images/featured/faun.png',
+    description: 'Developer toolbox with scored tool comparisons.'
+  },
+  {
+    name: 'FactCheckTool',
+    url: 'https://factchecktool.com/en/tools/data-analysis/microlink',
+    logo: '/images/featured/factchecktool.png',
+    description: 'Directory of tools with user reviews.'
   }
 ]
 

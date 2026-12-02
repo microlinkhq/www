@@ -5,7 +5,27 @@ import {
   hostnameOf
 } from '../../../../../src/components/pages/featured/listings'
 
+const COMPETITOR_HOSTS = [
+  'blog.gcrawlai.com',
+  'cardscope.dev',
+  'lilachbullock.com',
+  'mdisbetter.com',
+  'renderkit.tech',
+  'renderscreenshot.com',
+  'screenshotapi.to',
+  'screenshotapis.com',
+  'screenshotengine.com',
+  'screenshotone.com',
+  'snap-render.com',
+  'urlpipe.dev'
+]
+
 describe('featured listings', () => {
+  test('no listing is a competitor pitch or a passing mention', () => {
+    const hosts = LISTINGS.map(({ url }) => hostnameOf(url))
+    expect(hosts.filter(host => COMPETITOR_HOSTS.includes(host))).toEqual([])
+  })
+
   test.each(LISTINGS.map(listing => [listing.name, listing]))(
     '%s links to an external https page',
     (name, { url, description }) => {
