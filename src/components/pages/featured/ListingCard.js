@@ -70,7 +70,7 @@ const ListingCard = ({ listing }) => {
           css={theme({ flexDirection: 'column', gap: 1, flex: 1, minWidth: 0 })}
         >
           <Text
-            as='h3'
+            as='h2'
             css={theme({
               color: 'black',
               fontWeight: 'bold',

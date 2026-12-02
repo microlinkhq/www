@@ -7,8 +7,8 @@ import Text from 'components/elements/Text'
 import Caption from 'components/patterns/Caption/Caption'
 import ArrowLink from 'components/patterns/ArrowLink'
 import Layout from 'components/patterns/Layout'
-import ListingGroup from 'components/pages/featured/ListingGroup'
-import { LISTING_GROUPS, LISTINGS } from 'components/pages/featured/listings'
+import ListingGrid from 'components/pages/featured/ListingGrid'
+import { LISTINGS } from 'components/pages/featured/listings'
 import React from 'react'
 
 const PAGE_URL = 'https://microlink.io/featured'
@@ -92,18 +92,7 @@ const FeaturedPage = () => (
       })}
     >
       <Hero />
-      <Flex
-        css={theme({
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: [4, 4, 5, 5],
-          width: '100%'
-        })}
-      >
-        {LISTING_GROUPS.map(group => (
-          <ListingGroup key={group.id} group={group} />
-        ))}
-      </Flex>
+      <ListingGrid />
       <SuggestListing />
     </Flex>
   </Layout>

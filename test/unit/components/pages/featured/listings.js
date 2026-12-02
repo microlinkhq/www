@@ -1,25 +1,11 @@
 import { describe, expect, test } from 'vitest'
 
 import {
-  LISTING_GROUPS,
   LISTINGS,
   hostnameOf
 } from '../../../../../src/components/pages/featured/listings'
 
 describe('featured listings', () => {
-  test('every group has a title and at least one listing', () => {
-    for (const group of LISTING_GROUPS) {
-      expect(group.id).toMatch(/^[a-z-]+$/)
-      expect(group.title).toBeTruthy()
-      expect(group.listings.length).toBeGreaterThan(0)
-    }
-  })
-
-  test('group ids are unique', () => {
-    const ids = LISTING_GROUPS.map(({ id }) => id)
-    expect(new Set(ids).size).toBe(ids.length)
-  })
-
   test.each(LISTINGS.map(listing => [listing.name, listing]))(
     '%s links to an external https page',
     (name, { url, description }) => {
