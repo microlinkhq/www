@@ -9,6 +9,12 @@ vi.mock('helpers/template', () => ({
 }))
 
 describe('footer', () => {
+  test('links Featured on to the featured page', () => {
+    const html = renderMarkup(<Footer />)
+
+    expect(html).toMatch(/href="\/featured"[^>]*>Featured on</)
+  })
+
   test('links Nodebox next to the other hosted tools', () => {
     const html = renderMarkup(<Footer />)
 
