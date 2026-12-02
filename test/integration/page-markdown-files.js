@@ -49,7 +49,13 @@ const STATIC_MARKDOWN = {
   'guides/static-note.md': '# Static note\n\nCopied from static.\n'
 }
 
-const AGENT_SKILL_MARKDOWN = '.well-known/agent-skills/demo/SKILL.md'
+const HIDDEN_MARKDOWN = [
+  '.well-known/agent-skills/demo/SKILL.md',
+  '.draft.md',
+  'docs/.notes.md'
+]
+
+const MARKDOWN_NAMED_DIRECTORY = 'release.md/index.html'
 
 const apiClients = []
 
@@ -115,10 +121,13 @@ describe.each(['production', 'preview'])(
         writeFixture(root, path.join('static', file), content)
         writeFixture(root, path.join('public', file), content)
       }
+      for (const file of HIDDEN_MARKDOWN) {
+        writeFixture(root, path.join('public', file), '# Hidden\n')
+      }
       writeFixture(
         root,
-        path.join('public', AGENT_SKILL_MARKDOWN),
-        '# Demo skill\n'
+        path.join('public', MARKDOWN_NAMED_DIRECTORY),
+        '<html></html>'
       )
       for (const [pathname, title] of Object.entries(PAGES)) {
         const meta = title
@@ -219,8 +228,12 @@ describe.each(['production', 'preview'])(
       }
     )
 
-    test('keeps the agent skill files', () => {
-      expect(readPublic(AGENT_SKILL_MARKDOWN)).toBe('# Demo skill\n')
+    test.each(HIDDEN_MARKDOWN)('keeps %s under a hidden path', file => {
+      expect(readPublic(file)).toBe('# Hidden\n')
+    })
+
+    test('keeps a directory whose name ends in .md', () => {
+      expect(readPublic(MARKDOWN_NAMED_DIRECTORY)).toBe('<html></html>')
     })
 
     test('writes the markdown of every built page', () => {
