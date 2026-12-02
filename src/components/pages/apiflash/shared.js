@@ -462,7 +462,7 @@ const META_FACTS = `Microlink is ${SPEED.averageRatio}× faster on average than 
 
 export const META = {
   title: META_TITLE,
-  description: `${META_FACTS}, plus PDF, metadata, previews, and built-in antibot tooling.`
+  description: `Microlink vs ApiFlash: ${PRICING_FACTS.microlinkVolume} requests for $${PRICING_FACTS.microlinkPrice} against ${PRICING_FACTS.competitorVolume} screenshots for $${PRICING_FACTS.competitorPrice}, and ${SPEED.averageRatio}× faster on average in our benchmark.`
 }
 
 export const STRUCTURED = [

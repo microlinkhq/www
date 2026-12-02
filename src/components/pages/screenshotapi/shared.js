@@ -587,7 +587,7 @@ export const FAQ_QUESTIONS = toFaqQuestions(FAQ_ITEMS).map(item => ({
 
 export const META = {
   title: 'ScreenshotAPI Alternative for Metadata, Previews, and More',
-  description: `ScreenshotAPI already covers screenshots, PDFs, bulk capture, and scraping. Microlink adds metadata, link previews, and remote JS in the same API, and was ${SPEED.averageRatio}× faster on average in our benchmark.`
+  description: `Microlink vs ScreenshotAPI: Microlink adds metadata, link previews, and remote JS to screenshots and PDFs, and was ${SPEED.averageRatio}× faster on average in our benchmark.`
 }
 
 export const STRUCTURED = [

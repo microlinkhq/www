@@ -484,7 +484,7 @@ const HONESTY_ITEMS = [
 export const META = {
   title: 'Cloudflare Screenshot Alternative with Batteries Included',
   description:
-    'Cloudflare’s screenshot endpoint rents you a raw browser. Microlink returns finished captures: cookie banners removed by default, a built-in proxy for blocked pages, and CDN-hosted URLs you can embed anywhere.'
+    'Microlink vs Cloudflare for screenshots: cookie banners removed by default, a built-in proxy for blocked pages, and a CDN-hosted image URL from one GET request.'
 }
 
 export const STRUCTURED = [

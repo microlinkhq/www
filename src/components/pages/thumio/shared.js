@@ -623,7 +623,7 @@ const HONESTY_ITEMS = [
 
 export const META = {
   title: 'Thum.io Alternative for Fully Loaded Screenshots',
-  description: `Thum.io is clever for ultra-cheap streamed thumbnails. Microlink is built for fully loaded screenshots, selectors, PDFs, metadata, and blocked-page workloads, ${SPEED.averageRatio}× faster on average in our ${SPEED.run} benchmark.`
+  description: `Microlink vs Thum.io for fully loaded screenshots: ${SPEED.averageRatio}× faster on average in our ${SPEED.run} benchmark, with selector capture, PDFs, and metadata in one API.`
 }
 
 export const STRUCTURED = [

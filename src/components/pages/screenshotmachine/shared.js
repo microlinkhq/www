@@ -481,7 +481,7 @@ const HONESTY_ITEMS = [
 
 export const META = {
   title: 'Screenshot Machine Alternative for Broader Browser Workflows',
-  description: `Screenshot Machine is great for simple screenshots and PDFs. Microlink is ${SPEED.averageRatio}× faster on average in our benchmark and adds metadata, link previews, remote JS, and ${MICROLINK_VOLUME_LABEL} requests on its €${MICROLINK_PRICE_EUR} tier.`
+  description: `Microlink vs Screenshot Machine: ${MICROLINK_VOLUME_LABEL} requests for €${MICROLINK_PRICE_EUR}, metadata and link previews beyond screenshots, and ${SPEED.averageRatio}× faster on average in our benchmark.`
 }
 
 export const STRUCTURED = [
