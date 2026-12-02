@@ -23,6 +23,7 @@ const render = code =>
 
 describe('UpgradePrompt', () => {
   test('covers the errors a Pro plan fixes, nothing else', () => {
+    expect(hasUpgradePrompt('EANIMATEDSCREENSHOT')).toBe(true)
     expect(hasUpgradePrompt('EPROXYNEEDED')).toBe(true)
     expect(hasUpgradePrompt('ERATE')).toBe(true)
     expect(hasUpgradePrompt('ETIMEOUT')).toBe(false)
@@ -52,6 +53,13 @@ describe('UpgradePrompt', () => {
     const prices = PLANS.map(plan => plan.monthlyPrice.USD)
     expect(ENTRY_PLAN.monthlyPrice.USD).toBe(Math.min(...prices))
     expect(ENTRY_PLAN.id).toBe('pro-1_625k-v4')
+  })
+
+  test('animated screenshot prompt states both time limits', () => {
+    const markup = render('EANIMATEDSCREENSHOT')
+    expect(markup).toContain('This animated screenshot needs more time')
+    expect(markup).toContain('within 30 seconds')
+    expect(markup).toContain('up to 90 seconds')
   })
 
   test('antibot prompt sends the visitor to the dashboard buy dialog', () => {

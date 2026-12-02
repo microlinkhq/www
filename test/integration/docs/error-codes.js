@@ -32,7 +32,15 @@ test('every error code resolves from its short URL', () => {
   })
 })
 
+test('an animated screenshot that needs more time is documented', () => {
+  expect(documentedCodes).toContain('EANIMATEDSCREENSHOT')
+})
+
 test('a code with no retry path does not offer one', () => {
+  expect(getErrorMeta('EANIMATEDSCREENSHOT')).toEqual({
+    title: 'Animated screenshot needs more time',
+    showRetry: false
+  })
   expect(getErrorMeta('EPAGERANGE')).toEqual({
     title: 'Page range not found',
     showRetry: false
