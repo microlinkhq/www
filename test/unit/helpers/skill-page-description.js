@@ -180,4 +180,187 @@ describe('getSkillPageDescription', () => {
       })
     ).toBe(`Resolve avatars from email. ${FALLBACK_SUFFIX}`)
   })
+
+  test('uses the skill summary exactly when there is one', () => {
+    const summary =
+      'Find pages stuck on page two in Search Console and link to them from pages that already rank.'
+    expect(
+      getSkillPageDescription({
+        summary,
+        baseDescription: SEO_LINK_BUILDING,
+        title: 'seo-link-building'
+      })
+    ).toBe(summary)
+    expect(
+      getSkillPageDescription({
+        summary: 'Short summary.',
+        baseDescription: SEO_LINK_BUILDING,
+        title: 'seo-link-building'
+      })
+    ).toBe('Short summary.')
+  })
+
+  test.each([undefined, ''])(
+    'applies the rule when the summary is %j',
+    summary => {
+      expect(
+        getSkillPageDescription({
+          summary,
+          baseDescription: MICROLINK_MCP,
+          title: 'mcp'
+        })
+      ).toBe(
+        'Not an entry point. Product tools, arguments, checkout, and the error envelope are in the microlink skill.'
+      )
+    }
+  )
+
+  test('cuts the seo-link-building description before its open parenthesis', () => {
+    expect(
+      getSkillPageDescription({
+        baseDescription: SEO_LINK_BUILDING,
+        title: 'seo-link-building'
+      })
+    ).toBe(
+      "Improve a site's internal linking from Google Search Console data. Guards every internal link with a test…"
+    )
+  })
+
+  test.each([
+    ['(', ')'],
+    ['[', ']'],
+    ['{', '}'],
+    ['“', '”'],
+    ['«', '»'],
+    ['"', '"']
+  ])('never leaves a %s open in a cut description', (open, close) => {
+    const baseDescription = `Short first sentence here. Keeps ${'every word '.repeat(
+      5
+    )}in view ${open}${'and the long aside '.repeat(8)}ends${close} here.`
+    const description = getSkillPageDescription({
+      baseDescription,
+      title: 'brackets'
+    })
+    expect(description).toBe(
+      `Short first sentence here. Keeps ${'every word '.repeat(5)}in view…`
+    )
+    expect(description).not.toContain(open)
+  })
+
+  test('keeps a closed parenthesis inside a cut description', () => {
+    const baseDescription = `Short first sentence here. Keeps (every word) ${'in view '.repeat(
+      30
+    )}here.`
+    const description = getSkillPageDescription({
+      baseDescription,
+      title: 'closed'
+    })
+    expect(description).toContain('(every word)')
+    expect(description.endsWith('…')).toBe(true)
+    expect(description.length).toBeLessThanOrEqual(MAX_LENGTH)
+  })
+
+  test('prefers a whole sentence under 70 characters to a fragment', () => {
+    const baseDescription = `Resolve avatars from email. Supports (${'many providers '.repeat(
+      12
+    )}and more).`
+    expect(
+      getSkillPageDescription({ baseDescription, title: 'unavatar' })
+    ).toBe(`Resolve avatars from email. ${FALLBACK_SUFFIX}`)
+  })
+
+  test('ends without an ellipsis when the cut lands after a sentence', () => {
+    const first = `Short first sentence here. Keeps ${'every word '.repeat(
+      5
+    )}in view.`
+    const description = getSkillPageDescription({
+      baseDescription: `${first} (${'and the long aside '.repeat(
+        8
+      )}ends) here.`,
+      title: 'aside'
+    })
+    expect(description).toBe(first)
+  })
+
+  test.each([
+    ['(', ')'],
+    ['[', ']'],
+    ['{', '}'],
+    ['“', '”'],
+    ['«', '»'],
+    ['"', '"']
+  ])('does not open a %s by cutting at a colon inside it', (open, close) => {
+    const baseDescription = `Install this skill from the repository before wiring it into a running agent ${open}preview: keep ${'the rest of the guide '.repeat(
+      8
+    )}in view${close}.`
+    const description = getSkillPageDescription({
+      baseDescription,
+      title: 'install'
+    })
+    expect(description).not.toContain(open)
+    expect(description.length).toBeGreaterThanOrEqual(MIN_LENGTH)
+    expect(description.length).toBeLessThanOrEqual(MAX_LENGTH)
+  })
+
+  test('keeps a comma that sits inside a quotation', () => {
+    const baseDescription = `Install this skill from the repository before wiring it into a running agent and say "hello, world"; keep ${'the rest of the guide '.repeat(
+      10
+    )}in view.`
+    const description = getSkillPageDescription({
+      baseDescription,
+      title: 'quote'
+    })
+    expect(description).toContain('hello, world')
+    expect(description.length).toBeGreaterThanOrEqual(MIN_LENGTH)
+    expect(description.length).toBeLessThanOrEqual(MAX_LENGTH)
+  })
+
+  test('does not add a period when the cut already ends on one', () => {
+    const sentence =
+      'Read the complete implementation notes for this workflow before you continue with the whole team.'
+    const description = getSkillPageDescription({
+      baseDescription: `${sentence} (Chapter 1. ${'The following pages explain more than the limit allows here. '.repeat(
+        4
+      )})`,
+      title: 'notes'
+    })
+    expect(description).toBe(sentence)
+  })
+
+  test('does not add a period when the cut already ends on an ellipsis', () => {
+    const sentence =
+      'Read the complete implementation notes for this workflow before you continue with the rest…'
+    const description = getSkillPageDescription({
+      baseDescription: `${sentence} (Chapter 1. ${'The following pages explain more than the limit allows here. '.repeat(
+        4
+      )})`,
+      title: 'notes'
+    })
+    expect(description).toBe(sentence)
+  })
+
+  test('keeps a short cut when the rest of the sentence does not fit', () => {
+    const baseDescription = `Guards every internal link with a careful automated test (${'dead links '.repeat(
+      20
+    )}and more).`
+    const description = getSkillPageDescription({
+      baseDescription,
+      title: 'guards'
+    })
+    expect(description).toBe(
+      `Guards every internal link with a careful automated test. ${FALLBACK_SUFFIX}`
+    )
+  })
+
+  test('does not leave a parenthesis open when a sentence splits inside it', () => {
+    const baseDescription =
+      'Read the complete implementation notes for this workflow (Chapter 1. The following pages explain the rest of the workflow in much greater detail than a meta description can hold) and then stop.'
+    const description = getSkillPageDescription({
+      baseDescription,
+      title: 'chapter'
+    })
+    expect(description).not.toContain('(')
+    expect(description.length).toBeGreaterThanOrEqual(MIN_LENGTH)
+    expect(description.length).toBeLessThanOrEqual(MAX_LENGTH)
+  })
 })

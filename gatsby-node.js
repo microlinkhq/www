@@ -69,6 +69,7 @@ exports.createSchemaCustomization = ({ actions }) => {
     type MdxFrontmatter {
       description: String
       metaTitle: String
+      metaDescription: String
       authors: [String]
       website: String
       githubUrl: String
@@ -419,6 +420,7 @@ const createMarkdownPages = async ({ graphql, createPage }) => {
             metaTitle
             subtitle
             description
+            metaDescription
             date
             lastEdited
             modified

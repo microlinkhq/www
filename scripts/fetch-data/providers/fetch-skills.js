@@ -69,6 +69,12 @@ const parseMeta = source => {
   }
 }
 
+const getMetaDescription = metadata => {
+  const summary = metadata?.summary
+  if (typeof summary !== 'string') return undefined
+  return summary.replace(/\s+/g, ' ').trim()
+}
+
 const getSkillUrl = slug => `${SKILL_REPO_BLOB_URL}/${slug}/SKILL.md`
 
 const parseFrontmatter = input => {
@@ -90,6 +96,7 @@ const parseFrontmatter = input => {
 const createFrontmatter = ({
   title,
   description,
+  metaDescription,
   website,
   githubUrl,
   skillUrl,
@@ -99,6 +106,7 @@ const createFrontmatter = ({
   const values = [
     ['title', title],
     ['description', description],
+    ['metaDescription', metaDescription],
     ['website', website],
     ['githubUrl', githubUrl],
     ['skillUrl', skillUrl],
@@ -178,12 +186,14 @@ const parseSkill = async (slug, repoDir = SKILLS_REPO_DIR) => {
     metadata.description ||
     `Usage guide and implementation patterns for ${name}.`
   const githubUrl = metadata.githubUrl || metadata.github
+  const metaDescription = getMetaDescription(meta?.metadata)
 
   return {
     ...(await getSkillDates(slug, repoDir)),
     slug,
     name,
     description,
+    ...(metaDescription && { metaDescription }),
     website: metadata.website,
     githubUrl,
     skillUrl: getSkillUrl(slug),
@@ -226,6 +236,7 @@ const writeSkillPages = async skills => {
         createFrontmatter({
           title: skill.name,
           description: skill.description,
+          metaDescription: skill.metaDescription,
           website: skill.website,
           githubUrl: skill.githubUrl,
           skillUrl: skill.skillUrl,

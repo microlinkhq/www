@@ -517,7 +517,7 @@ const PRICE_POINT =
 
 export const META = {
   title: 'Urlbox Alternative for Better Cost Per Render',
-  description: `Compare Microlink vs Urlbox on cost per render and broader browser workflows: for ${PRICE_POINT}, ${MICROLINK_REQUESTS} requests against ${COMPETITOR_RENDERS} on Urlbox Hi-Fi, plus metadata, previews, and ${SPEED.averageRatio}× faster on average in our benchmark.`
+  description: `Microlink vs Urlbox on cost per render: for ${PRICE_POINT}, ${MICROLINK_REQUESTS} requests against ${COMPETITOR_RENDERS} renders on Urlbox Hi-Fi, and ${SPEED.averageRatio}× faster on average in our benchmark.`
 }
 
 export const STRUCTURED = [
