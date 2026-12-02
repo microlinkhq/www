@@ -297,4 +297,40 @@ describe('averageWithoutUrl', () => {
       fasterNames: []
     })
   })
+
+  test('never ranks the provider against its own full average', () => {
+    const benchmark = {
+      results: {
+        a: {
+          name: 'A',
+          summary: { avgColdDuration: 300 },
+          perUrl: [
+            { url: 'https://x.test', coldDuration: 100 },
+            { url: 'https://y.test', coldDuration: 500 }
+          ]
+        }
+      }
+    }
+    expect(averageWithoutUrl(benchmark, 'a', 'https://x.test')).toMatchObject({
+      averageWithout: '500 ms',
+      rank: 1,
+      fasterNames: []
+    })
+  })
+})
+
+describe('benchmark page prose', () => {
+  const urlsFasterThanMicrolink = key => {
+    const { microlink } = SCREENSHOT_API_BENCHMARK.results
+    return SCREENSHOT_API_BENCHMARK.results[key].perUrl.filter(
+      ({ url, coldDuration }) =>
+        coldDuration <
+        microlink.perUrl.find(run => run.url === url).coldDuration
+    ).length
+  }
+
+  test('ScreenshotAPI and Screenshot Machine were each faster than Microlink on one URL', () => {
+    expect(urlsFasterThanMicrolink('screenshotapi')).toBe(1)
+    expect(urlsFasterThanMicrolink('screenshotmachine')).toBe(1)
+  })
 })

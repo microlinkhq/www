@@ -10,6 +10,12 @@ const TEST_TIMEOUT = 60_000
 const PRECISION_MS = 0.01
 const EXPECTED_RUNS = 10
 const EXPECTED_UNUSABLE_CAPTURES = 3
+const UNUSABLE_CAPTURES_PROVIDER = 'screenshotapi'
+const RUN_DAY = '2026-03-10'
+const HOUR_MS = 60 * 60 * 1000
+const RUN_WINDOW_MS = { min: 2 * HOUR_MS, max: 3 * HOUR_MS }
+const APIFLASH_FRAMER_MS = { min: 24_000, max: 31_000 }
+const PROVIDERS_WITH_CACHED_TIME = 4
 
 const getJson = async url => {
   const response = await fetch(url, {
@@ -79,12 +85,17 @@ test(
     const runs = await fetchRuns(timestamp)
     expect(runs).toHaveLength(EXPECTED_RUNS)
 
-    const unusable = Object.entries(results).flatMap(([provider, { perUrl }]) =>
-      perUrl.flatMap(({ url }) =>
-        samplesOf(runs, provider, url).filter(sample => !isUsable(sample))
-      )
+    const unusableProviders = Object.entries(results).flatMap(
+      ([provider, { perUrl }]) =>
+        perUrl.flatMap(({ url }) =>
+          samplesOf(runs, provider, url)
+            .filter(sample => !isUsable(sample))
+            .map(() => provider)
+        )
     )
-    expect(unusable).toHaveLength(EXPECTED_UNUSABLE_CAPTURES)
+    expect(unusableProviders).toEqual(
+      Array(EXPECTED_UNUSABLE_CAPTURES).fill(UNUSABLE_CAPTURES_PROVIDER)
+    )
 
     for (const [provider, { perUrl, summary }] of Object.entries(results)) {
       for (const { url, coldDuration } of perUrl) {
@@ -100,6 +111,44 @@ test(
         `${provider} average`
       ).toBeLessThanOrEqual(PRECISION_MS)
     }
+  },
+  TEST_TIMEOUT
+)
+
+test(
+  'the raw run backs the methodology we print about it',
+  async () => {
+    const runs = await fetchRuns(SCREENSHOT_API_BENCHMARK.timestamp)
+
+    const startedAt = runs.map(run => Date.parse(run.timestamp))
+    expect(runs.every(run => run.timestamp.startsWith(RUN_DAY))).toBe(true)
+    const windowMs = Math.max(...startedAt) - Math.min(...startedAt)
+    expect(windowMs).toBeGreaterThanOrEqual(RUN_WINDOW_MS.min)
+    expect(windowMs).toBeLessThanOrEqual(RUN_WINDOW_MS.max)
+
+    const apiflashFramer = samplesOf(
+      runs,
+      'apiflash',
+      'https://www.framer.com'
+    ).map(sample => sample.coldDuration)
+    expect(apiflashFramer).toHaveLength(EXPECTED_RUNS)
+    expect(Math.min(...apiflashFramer)).toBeGreaterThanOrEqual(
+      APIFLASH_FRAMER_MS.min
+    )
+    expect(Math.max(...apiflashFramer)).toBeLessThanOrEqual(
+      APIFLASH_FRAMER_MS.max
+    )
+
+    const providersWithCachedTime = new Set(
+      runs.flatMap(run =>
+        Object.entries(run.results)
+          .filter(([, { perUrl }]) =>
+            perUrl.some(sample => sample.cachedDuration !== null)
+          )
+          .map(([provider]) => provider)
+      )
+    )
+    expect(providersWithCachedTime.size).toBe(PROVIDERS_WITH_CACHED_TIME)
   },
   TEST_TIMEOUT
 )
