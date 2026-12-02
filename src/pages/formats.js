@@ -30,24 +30,25 @@ const SPACE = {
 const SkipIcon = props => <Text {...props}>-</Text>
 
 const StatusIcon = ({ value }) => {
-  const isOptional = value === undefined
-  const condition = isOptional ? undefined : false
-  const isPresent = value !== condition
-
-  if (isOptional) {
+  if (value === undefined) {
     return (
-      <Box css={theme({ pl: 2 })}>
-        <SkipIcon size={20} color={cx('gray')} />
+      <Box role='img' aria-label='Not applicable' css={theme({ pl: 2 })}>
+        <SkipIcon aria-hidden='true' size={20} color={cx('gray')} />
       </Box>
     )
   }
 
-  const iconName = isPresent ? CircleCheckBig : CircleX
-  const color = isPresent ? cx('close') : cx('gray')
-
   return (
-    <Box css={theme({ pl: 2 })}>
-      <LucideIcon icon={iconName} color={color} size={[1, 1, 2, 2]} />
+    <Box
+      role='img'
+      aria-label={value ? 'Detected' : 'Not detected'}
+      css={theme({ pl: 2 })}
+    >
+      <LucideIcon
+        icon={value ? CircleCheckBig : CircleX}
+        color={value ? cx('close') : cx('gray')}
+        size={[1, 1, 2, 2]}
+      />
     </Box>
   )
 }

@@ -17,28 +17,17 @@ const fileUrls = async () =>
     file => `${MICROLINK_CDN_URL}/${file}`
   )
 
+const DETECTION_FIELDS = ['size', 'height', 'width', 'palette', 'duration']
+const VISUAL_TYPES = ['image', 'video']
+
 const getConfidence = formats => {
-  const total =
-    formats.length * 3 +
-    formats.reduce(
-      (acc, { palette }) => (palette === undefined ? acc : acc + 1),
-      0
-    ) +
-    formats.reduce(
-      (acc, { duration }) => (duration === undefined ? acc : acc + 1),
-      0
+  const results = formats.flatMap(format =>
+    DETECTION_FIELDS.map(field => format[field]).filter(
+      result => result !== undefined
     )
-
-  const score = formats.reduce((acc, format) => {
-    if (format.size === false) --acc
-    if (format.width === false) --acc
-    if (format.height === false) --acc
-    if (format.palette === false) --acc
-    if (format.duration === false) --acc
-    return acc
-  }, total)
-
-  const result = (score / total) * 100
+  )
+  const detected = results.filter(Boolean).length
+  const result = (detected / results.length) * 100
   return { score: `${Math.round(result * 100) / 100}%` }
 }
 
@@ -48,54 +37,56 @@ const getFileType = fileUrl => {
   return type
 }
 
-const fn = async () => {
+const isDetected = value => value != null
+
+const toFormat = (fileUrl, file) => {
+  const type = getFileType(fileUrl)
+  const format = {
+    url: fileUrl,
+    extension: path.extname(fileUrl).substring(1),
+    type,
+    size: isDetected(file.size)
+  }
+
+  const isVisual = VISUAL_TYPES.includes(type)
+  if (isVisual || isDetected(file.height)) {
+    format.height = isDetected(file.height)
+  }
+  if (isVisual || isDetected(file.width)) {
+    format.width = isDetected(file.width)
+  }
+  if (type === 'image') format.palette = isDetected(file.palette)
+  if (file.duration !== undefined) format.duration = isDetected(file.duration)
+
+  return format
+}
+
+const collectFormats = async () => {
   const urls = await fileUrls()
 
   const result = await pMap(
     urls,
     async fileUrl => {
       try {
-        const type = getFileType(fileUrl)
-        const isImage = type === 'image'
-
         const { data, response } = await microlink.request(
           `https://compose-html.vercel.app/?body=${fileUrl}`,
           {
             data: {
               file: {
                 selector: 'body',
-                type: isImage ? 'image' : 'url'
+                type: getFileType(fileUrl) === 'image' ? 'image' : 'url'
               }
             },
             ttl: 'max',
             filter: 'file',
             prerender: false,
-            // force: true,
             palette: true
           }
         )
 
-        const { file } = data
-
-        const item = {
-          url: file.url,
-          extension: path.extname(fileUrl).substring(1),
-          type,
-          height: file.height !== null,
-          width: file.width !== null,
-          size: file.size !== null
-        }
-
-        if (isImage) {
-          item.palette = file.palette !== null
-        }
-
-        if (file.duration !== undefined) {
-          item.duration = file.duration !== null
-        }
-
-        debug(response.url, '→', item)
-        return item
+        const format = toFormat(fileUrl, data.file)
+        debug(response.url, '→', format)
+        return format
       } catch (err) {
         debug.error(fileUrl, err)
         return null
@@ -109,7 +100,10 @@ const fn = async () => {
 }
 
 module.exports = () =>
-  require('../create-provider').fromCode(fn, { dist: DIST })
+  require('../create-provider').fromCode(collectFormats, { dist: DIST })
 
 module.exports.dist = DIST
 module.exports.getFileType = getFileType
+module.exports.toFormat = toFormat
+module.exports.getConfidence = getConfidence
+module.exports.collectFormats = collectFormats
