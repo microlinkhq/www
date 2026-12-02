@@ -12,7 +12,7 @@ This brief covered three releases: Microlink SDK 4.0 with fewer, more unified ca
 
 If you used the SDK, v4 was a major version that renamed or removed four card parameters. The [release notes on GitHub](https://github.com/microlinkhq/sdk/releases/tag/v4.0.0) list every change.
 
-<Microlink url='https://microlink.io/docs/sdk-legacy/getting-started/overview/' media='logo' />
+<Microlink url='https://microlink.io/link-preview' media='logo' />
 
 ## SDK 4.0 expressed the same cards with fewer parameters
 

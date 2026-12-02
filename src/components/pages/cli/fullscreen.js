@@ -3,6 +3,7 @@ import React, { useRef } from 'react'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import LineBreak from 'components/elements/LineBreak'
+import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 
 import { space, theme } from 'theme'
@@ -97,7 +98,14 @@ const Fullscreen = () => {
         </Text>{' '}
         in your browser.
         <LineBreak breakpoints={[0, 1]} /> Type{' '}
-        <span css={theme({ color: 'white' })}>help</span> for commands.
+        <span css={theme({ color: 'white' })}>help</span> for commands.{' '}
+        <Link
+          href='/integrations/cli'
+          css={theme({ color: 'white', fontSize: 'inherit' })}
+        >
+          Install the CLI
+        </Link>
+        .
       </Text>
       <Box
         id='cli-terminal'
