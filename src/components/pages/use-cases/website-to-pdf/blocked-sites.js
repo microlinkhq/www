@@ -79,7 +79,7 @@ const record = {
       {
         name: 'timeout',
         href: '/docs/api/parameters/timeout',
-        note: `${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds with an API key by default. Leave it there: the residential route is the slowest.`
+        note: `${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on a paid plan by default. Leave it there: the residential route is the slowest.`
       },
       {
         name: 'proxy.location',

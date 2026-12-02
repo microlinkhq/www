@@ -27,7 +27,7 @@ If you hit `ETIMEOUT` or `EBRWSRTIMEOUT`, reduce the amount of work before raisi
 
 <MultiCodeEditorInteractive height={210} mqlCode={{ url: 'https://example.com', meta: false, retry: 3, timeout: '20s' }} />
 
-<Figcaption>Increase timeout only after removing unnecessary work. The maximum allowed timeout is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free endpoint and {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds with an API key.</Figcaption>
+<Figcaption>Increase timeout only after removing unnecessary work. The maximum allowed timeout is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on a paid plan.</Figcaption>
 
 ## The URL does not respond
 

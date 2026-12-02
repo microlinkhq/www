@@ -65,7 +65,7 @@ The URL provided reached the maximum browser navigation time allowed.
 
 When the target [url](/docs/api/parameters/url) reached the [timeout](/docs/api/parameters/timeout) associated with the request lifecycle, this error is thrown.
 
-In order to avoid this error, the request should be resolved before timeout. The maximum is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free endpoint and {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds with an API key.
+In order to avoid this error, the request should be resolved before timeout. The maximum is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on a paid plan.
 
 ## ECONCURRENCY
 
@@ -406,7 +406,7 @@ The request reached maximum timeout.
 
 When the target [url](/docs/api/parameters/url) reached the [timeout](/docs/api/parameters/timeout) associated with the request lifecycle, this error is thrown.
 
-In order to avoid this error, the request should be resolved before timeout. The maximum is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free endpoint and {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds with an API key.
+In order to avoid this error, the request should be resolved before timeout. The maximum is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on a paid plan.
 
 ## EUNREACHABLE
 
