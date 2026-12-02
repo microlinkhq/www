@@ -39,7 +39,16 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'Where do the competitor numbers come from?',
-    text: 'From each vendor’s own pricing page and documentation, linked from the page that uses them. Every page also names what the other tool does that Microlink does not, so the comparison holds up when you check it.'
+    text: 'From each vendor’s own pricing page and documentation, linked from the page that uses them. Every page also names what the other tool does that Microlink does not, so the comparison holds up when you check it. For comparisons written by others, see where Microlink is featured.',
+    answer: (
+      <div>
+        From each vendor’s own pricing page and documentation, linked from the
+        page that uses them. Every page also names what the other tool does that
+        Microlink does not, so the comparison holds up when you check it. For
+        comparisons written by others, see{' '}
+        <Link href='/featured'>where Microlink is featured</Link>.
+      </div>
+    )
   },
   {
     question: 'How does Microlink price a request?',
