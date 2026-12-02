@@ -30,44 +30,77 @@ const fitWholeSentences = sentences => {
   return fitted
 }
 
-const firstUnclosedOpening = value => {
+const atClauseBoundary = (value, index) =>
+  CLAUSE_BOUNDARY_REGEX.test(value.slice(index, index + 2))
+
+const walkDelimiters = (value, onTopLevel) => {
   const open = []
   for (let index = 0; index < value.length; index++) {
     const char = value[index]
     const innermost = open.at(-1)
     if (innermost && char === CLOSING_OF[innermost.char]) open.pop()
     else if (char in CLOSING_OF) open.push({ char, index })
+    else if (open.length === 0 && onTopLevel?.(index)) return { open, index }
   }
+  return { open, index: value.length }
+}
+
+const firstUnclosedOpening = value => {
+  const { open } = walkDelimiters(value)
   return open.length > 0 ? open[0].index : value.length
+}
+
+const withoutUnclosed = value =>
+  value
+    .slice(0, firstUnclosedOpening(value))
+    .replace(TRAILING_SEPARATOR_REGEX, '')
+
+const balancedSentence = value => {
+  if (!value) return ''
+  const closed = withoutUnclosed(value)
+  if (!closed) return ''
+  if (
+    closed.length === value.length ||
+    TRAILING_PUNCTUATION_REGEX.test(closed) ||
+    closed.endsWith(ELLIPSIS)
+  ) {
+    return closed
+  }
+  return `${closed}.`
 }
 
 const cutAtWord = value => {
   const cut = value.slice(0, MAX_LENGTH - ELLIPSIS.length)
   const atWord = cut.slice(0, cut.lastIndexOf(' '))
-  const balanced = atWord
-    .slice(0, firstUnclosedOpening(atWord))
-    .replace(TRAILING_SEPARATOR_REGEX, '')
+  const balanced = withoutUnclosed(atWord)
   return TRAILING_PUNCTUATION_REGEX.test(balanced)
     ? balanced
     : `${balanced}${ELLIPSIS}`
 }
 
 const firstClause = sentence => {
-  const clause = `${sentence
-    .split(CLAUSE_BOUNDARY_REGEX)[0]
-    .replace(TRAILING_PUNCTUATION_REGEX, '')}.`
+  const end = walkDelimiters(sentence, index =>
+    atClauseBoundary(sentence, index)
+  ).index
+  const raw = sentence.slice(0, end).replace(TRAILING_PUNCTUATION_REGEX, '')
+  if (!raw) return ''
+  const clause = `${raw}.`
   return clause.length <= MAX_LENGTH ? clause : cutAtWord(clause)
 }
 
 const shorten = value => {
   if (value.length <= MAX_LENGTH) return value
   const sentences = value.split(SENTENCE_BOUNDARY_REGEX)
-  const wholeSentences = fitWholeSentences(sentences)
-  if (wholeSentences.length >= PUBLISHED_MIN_LENGTH) return wholeSentences
-  const clause = firstClause(sentences[0])
-  if (clause.length >= PUBLISHED_MIN_LENGTH) return clause
-  const cut = cutAtWord(value)
-  return cut.length >= PUBLISHED_MIN_LENGTH ? cut : wholeSentences || clause
+  const candidates = [
+    fitWholeSentences(sentences),
+    firstClause(sentences[0]),
+    cutAtWord(value)
+  ].map(balancedSentence)
+  return (
+    candidates.find(candidate => candidate.length >= PUBLISHED_MIN_LENGTH) ||
+    candidates.find(Boolean) ||
+    ''
+  )
 }
 
 const withFallbackSuffix = value => {

@@ -281,4 +281,49 @@ describe('getSkillPageDescription', () => {
     })
     expect(description).toBe(first)
   })
+
+  test.each([
+    ['(', ')'],
+    ['[', ']'],
+    ['{', '}'],
+    ['“', '”'],
+    ['«', '»'],
+    ['"', '"']
+  ])('does not open a %s by cutting at a colon inside it', (open, close) => {
+    const baseDescription = `Install this skill from the repository before wiring it into a running agent ${open}preview: keep ${'the rest of the guide '.repeat(
+      8
+    )}in view${close}.`
+    const description = getSkillPageDescription({
+      baseDescription,
+      title: 'install'
+    })
+    expect(description).not.toContain(open)
+    expect(description.length).toBeGreaterThanOrEqual(MIN_LENGTH)
+    expect(description.length).toBeLessThanOrEqual(MAX_LENGTH)
+  })
+
+  test('keeps a comma that sits inside a quotation', () => {
+    const baseDescription = `Install this skill from the repository before wiring it and say "hello, world"; keep ${'the rest of the guide '.repeat(
+      10
+    )}in view.`
+    const description = getSkillPageDescription({
+      baseDescription,
+      title: 'quote'
+    })
+    expect(description).toContain('hello, world')
+    expect(description.length).toBeGreaterThanOrEqual(MIN_LENGTH)
+    expect(description.length).toBeLessThanOrEqual(MAX_LENGTH)
+  })
+
+  test('does not leave a parenthesis open when a sentence splits inside it', () => {
+    const baseDescription =
+      'Read the complete implementation notes for this workflow (Chapter 1. The following pages explain the rest of the workflow in much greater detail than a meta description can hold) and then stop.'
+    const description = getSkillPageDescription({
+      baseDescription,
+      title: 'chapter'
+    })
+    expect(description).not.toContain('(')
+    expect(description.length).toBeGreaterThanOrEqual(MIN_LENGTH)
+    expect(description.length).toBeLessThanOrEqual(MAX_LENGTH)
+  })
 })
