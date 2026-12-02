@@ -5,19 +5,11 @@ import styled from 'styled-components'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { Link } from 'components/elements/Link'
-import { UNAVATAR_FALLBACK, UNAVATAR_TOKEN } from 'helpers/unavatar'
 import React from 'react'
 
 import { hostnameOf } from './listings'
 
 const LOGO_SIZE = 32
-
-const logoUrl = hostname =>
-  `https://unavatar.io/domain/${hostname}?token=${UNAVATAR_TOKEN}&fallback=${UNAVATAR_FALLBACK}`
-
-const hideBrokenLogo = event => {
-  event.currentTarget.style.visibility = 'hidden'
-}
 
 const CardLink = styled(Link)`
   transition: border-color ${transition.medium}, box-shadow ${transition.medium},
@@ -42,6 +34,7 @@ const CardLink = styled(Link)`
 
 const Logo = styled('img')`
   ${theme({ borderRadius: 2, flexShrink: 0 })};
+  object-fit: contain;
 `
 
 const ListingCard = ({ listing }) => {
@@ -66,13 +59,12 @@ const ListingCard = ({ listing }) => {
         })}
       >
         <Logo
-          src={logoUrl(hostname)}
+          src={listing.logo}
           alt=''
           width={LOGO_SIZE}
           height={LOGO_SIZE}
           loading='lazy'
           decoding='async'
-          onError={hideBrokenLogo}
         />
         <Flex
           css={theme({ flexDirection: 'column', gap: 1, flex: 1, minWidth: 0 })}
