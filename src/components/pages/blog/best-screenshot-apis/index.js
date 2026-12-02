@@ -21,6 +21,7 @@ import { DEFAULT_PLAN } from 'helpers/pro-plans'
 
 const THOUSAND = 1000
 const CENTS = 100
+const DEFAULT_CURRENCY = 'USD'
 
 const COMPETITOR_PLANS = {
   apiflash: { ...APIFLASH.competitor, href: '/alternative/apiflash' },
@@ -144,8 +145,6 @@ export const SpeedTable = () => (
     </Tbody>
   </Table>
 )
-
-const DEFAULT_CURRENCY = 'USD'
 
 const currencyOf = plan => plan.currency || DEFAULT_CURRENCY
 
