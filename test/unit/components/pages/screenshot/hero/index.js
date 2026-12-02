@@ -17,5 +17,6 @@ describeAddressBarDemo({
   render: () => <Hero onRequestTiming={() => {}} />,
   savedUrl: 'https://apple.com',
   savedAsset: 'https://cdn.microlink.io/www/apple.png',
-  result: { screenshot: { url: 'https://example.com/result.png' } }
+  result: { screenshot: { url: 'https://example.com/result.png' } },
+  abortsOnUnmount: true
 })

@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import styled from 'styled-components'
 import { borders, colors, shadows, theme } from 'theme'
 import Box from 'components/elements/Box'
@@ -96,6 +96,8 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
     setImgKey,
     setImgVisible
   })
+
+  useEffect(() => () => abortRef.current?.abort(), [])
 
   useAttractPulse({ hasInteracted, setIsGlowing, setIsPulsing })
 

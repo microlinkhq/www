@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import styled from 'styled-components'
 import { borders, colors, shadows, theme } from 'theme'
 import Box from 'components/elements/Box'
@@ -83,6 +83,8 @@ export const Hero = function Hero ({
     setError,
     setMetaData
   })
+
+  useEffect(() => () => abortRef.current?.abort(), [])
 
   useAttractPulse({ hasInteracted, setIsGlowing, setIsPulsing })
 

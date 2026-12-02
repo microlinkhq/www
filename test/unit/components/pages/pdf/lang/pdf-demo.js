@@ -2,7 +2,7 @@ import React from 'react'
 import { vi } from 'vitest'
 
 import PdfDemo from '../../../../../../src/components/pages/pdf/lang/pdf-demo'
-import { SCALED_URLS } from '../../../../../../src/components/pages/pdf/hero/history'
+import { FIRST_URL } from '../../../../../../src/components/pages/pdf/shared'
 import { describeAddressBarDemo } from '../../../../../utils/address-bar-demo'
 
 vi.mock('helpers/api-fetch', () => ({
@@ -20,6 +20,6 @@ describeAddressBarDemo({
   savedUrl: 'https://rauchg.com/2014/7-principles-of-rich-web-applications',
   savedAsset: 'https://cdn.microlink.io/pdf/rauchg.pdf',
   result: { pdf: { url: 'https://example.com/result.pdf' } },
-  scaledUrls: SCALED_URLS,
+  scaledUrls: [FIRST_URL, 'https://nav.al/david-deutsch'],
   abortsOnUnmount: true
 })

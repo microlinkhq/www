@@ -157,6 +157,16 @@ describe('/metadata after the visitor acts', () => {
     expect(page.text()).not.toContain(SAVED.title)
   })
 
+  test('unmounting during a request aborts it', async () => {
+    await page.focus(input())
+    await page.type(input(), OTHER_URL.replace('https://', ''))
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    expect(apiRequests).toHaveLength(1)
+    await page.unmount()
+    expect(apiRequests[0].signal.aborted).toBe(true)
+  })
+
   test('focusing and leaving the field sends nothing', async () => {
     await page.focus(input())
     await page.blur(input())
