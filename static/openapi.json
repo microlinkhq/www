@@ -1225,6 +1225,7 @@
           "code": {
             "type": "string",
             "enum": [
+              "EANIMATEDSCREENSHOT",
               "EAUTH",
               "ECACHEKEY",
               "EBRWSRTIMEOUT",
