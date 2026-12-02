@@ -38,6 +38,19 @@ const DOCS_PAGE_WITHOUT_ARTICLE = '/docs/guides/metadata/'
 
 const PAGE_WITHOUT_LANDMARK = '/about/'
 
+const STALE_MARKDOWN = [
+  '404.html.md',
+  'removed-page.md',
+  'docs/removed-guide.md'
+]
+
+const STATIC_MARKDOWN = {
+  'auth.md': '# Auth\n\nCopied from static.\n',
+  'guides/static-note.md': '# Static note\n\nCopied from static.\n'
+}
+
+const AGENT_SKILL_MARKDOWN = '.well-known/agent-skills/demo/SKILL.md'
+
 const apiClients = []
 
 const createApiClient = options => {
@@ -95,6 +108,18 @@ describe.each(['production', 'preview'])(
     beforeAll(async () => {
       root = fs.mkdtempSync(path.join(os.tmpdir(), 'page-markdown-'))
       writeFixture(root, 'data/git-timestamps-modified.json', '{}')
+      for (const file of STALE_MARKDOWN) {
+        writeFixture(root, path.join('public', file), '# Old build\n')
+      }
+      for (const [file, content] of Object.entries(STATIC_MARKDOWN)) {
+        writeFixture(root, path.join('static', file), content)
+        writeFixture(root, path.join('public', file), content)
+      }
+      writeFixture(
+        root,
+        path.join('public', AGENT_SKILL_MARKDOWN),
+        '# Demo skill\n'
+      )
       for (const [pathname, title] of Object.entries(PAGES)) {
         const meta = title
           ? `<meta property="og:title" content="${title}"/>`
@@ -181,6 +206,36 @@ describe.each(['production', 'preview'])(
       )
       expect(readPublic('404.md')).toContain('# Page not found')
       expect(readPublic('llms.txt')).not.toContain('404')
+    })
+
+    test.each(STALE_MARKDOWN)('removes %s left by an earlier build', file => {
+      expect(fs.existsSync(path.join(root, 'public', file))).toBe(false)
+    })
+
+    test.each(Object.entries(STATIC_MARKDOWN))(
+      'keeps %s copied from static',
+      (file, content) => {
+        expect(readPublic(file)).toBe(content)
+      }
+    )
+
+    test('keeps the agent skill files', () => {
+      expect(readPublic(AGENT_SKILL_MARKDOWN)).toBe('# Demo skill\n')
+    })
+
+    test('writes the markdown of every built page', () => {
+      for (const file of [
+        'pricing.md',
+        'blog/google-goto.md',
+        'link-preview.md',
+        'about.md',
+        'docs/api/parameters/meta.md',
+        'docs/guides/metadata.md',
+        'docs/sdk.md',
+        '404.md'
+      ]) {
+        expect(fs.existsSync(path.join(root, 'public', file)), file).toBe(true)
+      }
     })
 
     test('names a docs page with an empty frontmatter title after its metadata', () => {

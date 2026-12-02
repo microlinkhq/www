@@ -4,6 +4,8 @@ const {
   existsSync,
   readFileSync,
   mkdirSync,
+  readdirSync,
+  rmSync,
   writeFileSync
 } = require('node:fs')
 const { createFilePath } = require('gatsby-source-filesystem')
@@ -509,7 +511,32 @@ const builtPageMarkdown = pathname =>
     url: new URL(pathname, SITE_URL).href
   })
 
+const isHiddenPath = relativePath =>
+  relativePath.split(path.sep).some(segment => segment.startsWith('.'))
+
+const removeStaleMarkdownFiles = () => {
+  const publicDir = path.join(process.cwd(), 'public')
+  const staticDir = path.join(process.cwd(), 'static')
+  const staleFiles = readdirSync(publicDir, {
+    recursive: true,
+    withFileTypes: true
+  })
+    .filter(entry => entry.isFile() && entry.name.endsWith('.md'))
+    .map(entry =>
+      path.relative(publicDir, path.join(entry.parentPath, entry.name))
+    )
+    .filter(
+      relativePath =>
+        !isHiddenPath(relativePath) &&
+        !existsSync(path.join(staticDir, relativePath))
+    )
+  staleFiles.forEach(relativePath => rmSync(path.join(publicDir, relativePath)))
+  return staleFiles.length
+}
+
 const createPageMarkdownFiles = async ({ graphql, reporter }) => {
+  const removedCount = removeStaleMarkdownFiles()
+  reporter.info(`Removed ${removedCount} markdown files before writing pages`)
   writeFileSync(path.join(process.cwd(), 'public', '404.md'), notFoundMarkdown)
 
   const query = `
