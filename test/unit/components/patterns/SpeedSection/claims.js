@@ -7,6 +7,7 @@ import {
   fieldClaims,
   formatDuration,
   microlinkDelta,
+  ordinal,
   percentDifference,
   percentFaster,
   percentSlower,
@@ -240,6 +241,22 @@ describe('fieldClaims', () => {
       expect(subset.results.microlink).toBe(
         SCREENSHOT_API_BENCHMARK.results.microlink
       )
+    }
+  })
+})
+
+describe('ordinal', () => {
+  test('suffix covers every en-US ordinal category', () => {
+    const rules = new Intl.PluralRules('en-US', { type: 'ordinal' })
+    const expected = { one: 'st', two: 'nd', few: 'rd', other: 'th' }
+    const seen = new Map()
+    for (let n = 0; n <= 100; n++) {
+      const category = rules.select(n)
+      if (!seen.has(category)) seen.set(category, n)
+    }
+    expect([...seen.keys()].sort()).toEqual(Object.keys(expected).sort())
+    for (const [category, n] of seen) {
+      expect(ordinal(n)).toBe(`${n}${expected[category]}`)
     }
   })
 })

@@ -8,6 +8,11 @@ export const breakableName = name => name.replaceAll(NBSP, ' ')
 export const formatDuration = ms =>
   `${Math.round(ms).toLocaleString('en-US')}${NBSP}ms`
 
+const ORDINAL = new Intl.PluralRules('en-US', { type: 'ordinal' })
+const ORDINAL_SUFFIX = { one: 'st', two: 'nd', few: 'rd', other: 'th' }
+
+export const ordinal = n => `${n}${ORDINAL_SUFFIX[ORDINAL.select(n)]}`
+
 export const displayedTotal = runs =>
   runs.reduce((total, { coldDuration }) => total + Math.round(coldDuration), 0)
 

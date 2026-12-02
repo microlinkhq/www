@@ -33,6 +33,7 @@ import { SCREENSHOT_API_BENCHMARK as BENCHMARK_DATA } from 'components/patterns/
 import {
   averageWithoutUrl,
   fieldClaims,
+  ordinal,
   percentFaster
 } from 'components/patterns/SpeedSection/claims'
 
@@ -44,9 +45,6 @@ const APIFLASH_OUTLIER = averageWithoutUrl(
   'https://www.framer.com'
 )
 
-const ORDINAL = new Intl.PluralRules('en-US', { type: 'ordinal' })
-const ORDINAL_SUFFIX = { one: 'st', two: 'nd', few: 'rd', other: 'th' }
-const ordinal = n => `${n}${ORDINAL_SUFFIX[ORDINAL.select(n)]}`
 const NAME_LIST = new Intl.ListFormat('en-US', { type: 'conjunction' })
 
 const SERVICES = Object.keys(BENCHMARK_DATA.results)

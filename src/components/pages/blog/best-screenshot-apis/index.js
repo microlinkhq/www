@@ -53,7 +53,7 @@ const PLANS = {
 
 const { results, testUrls } = SCREENSHOT_API_BENCHMARK
 
-const median = values => {
+export const median = values => {
   const sorted = [...values].sort((a, b) => a - b)
   const middle = Math.floor(sorted.length / 2)
   return sorted.length % 2
@@ -103,19 +103,22 @@ export const MICROLINK_WINS = WINNERS.filter(
 
 const LIST_FORMAT = new Intl.ListFormat('en-US', { type: 'conjunction' })
 
-const hostsByWinner = WINNERS.filter(
-  ({ name }) => name !== results.microlink.name
-).reduce(
-  (byName, { host, name }) =>
-    byName.set(name, [...(byName.get(name) || []), host]),
-  new Map()
-)
-
-export const OTHER_WINNERS = LIST_FORMAT.format(
-  [...hostsByWinner].map(
-    ([name, hosts]) => `${name} on ${LIST_FORMAT.format(hosts)}`
+export const otherWinnersText = (winners, microlinkName) => {
+  const hostsByWinner = winners
+    .filter(({ name }) => name !== microlinkName)
+    .reduce(
+      (byName, { host, name }) =>
+        byName.set(name, [...(byName.get(name) || []), host]),
+      new Map()
+    )
+  return LIST_FORMAT.format(
+    [...hostsByWinner].map(
+      ([name, hosts]) => `${name} on ${LIST_FORMAT.format(hosts)}`
+    )
   )
-)
+}
+
+export const OTHER_WINNERS = otherWinnersText(WINNERS, results.microlink.name)
 
 export const PRICES_CHECKED = formatCheckedAt(oldestCheck)
 

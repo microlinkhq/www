@@ -7,10 +7,17 @@ import {
   OTHER_WINNERS,
   PRICES_CHECKED,
   PRICE_ROWS,
-  SPEED_ROWS
+  SPEED_ROWS,
+  median,
+  otherWinnersText
 } from '../../../../../src/components/pages/blog/best-screenshot-apis'
 
 describe('best screenshot APIs post', () => {
+  test('median picks the middle value, or the mean of the two middle values', () => {
+    expect(median([10, 30, 20])).toBe(20)
+    expect(median([10, 40, 20, 30])).toBe(25)
+  })
+
   test('orders the speed table by average and keeps the median per URL', () => {
     expect(SPEED_ROWS.map(({ key }) => key)).toEqual([
       'microlink',
@@ -36,6 +43,19 @@ describe('best screenshot APIs post', () => {
 
   test('names the median runner-up, which differs from the average one', () => {
     expect(MEDIAN_RUNNER_UP).toBe('Screenshot\u00a0Machine')
+  })
+
+  test('names every url one other api won', () => {
+    expect(
+      otherWinnersText(
+        [
+          { host: 'vercel.com', name: 'ScreenshotAPI' },
+          { host: 'stripe.com', name: 'ScreenshotAPI' },
+          { host: 'example.com', name: 'Microlink' }
+        ],
+        'Microlink'
+      )
+    ).toBe('ScreenshotAPI on vercel.com and stripe.com')
   })
 
   test('counts per-URL wins and names every other winner', () => {

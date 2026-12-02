@@ -48,6 +48,30 @@ const publishedCell = (runs, provider, url) =>
     )
   )
 
+test('a capture is used only when it succeeded and recorded no error', () => {
+  const url = 'https://example.com'
+  const run = (success, error, coldDuration) => ({
+    results: {
+      provider: {
+        perUrl: [{ url, success, error, coldDuration }]
+      }
+    }
+  })
+  expect(
+    publishedCell(
+      [
+        run(true, null, 10),
+        run(true, 'timeout', 500),
+        run(false, null, 500),
+        run(false, 'timeout', 500),
+        run(true, null, 30)
+      ],
+      'provider',
+      url
+    )
+  ).toBe(10)
+})
+
 test(
   'every published cell is the mean of the usable raw captures without the slowest one',
   async () => {
