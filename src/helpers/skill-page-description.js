@@ -8,7 +8,7 @@ const FALLBACK_SUFFIX =
 
 const SENTENCE_BOUNDARY_REGEX = /(?<=[.!?])\s+(?=[A-Z])/
 const CLAUSE_BOUNDARY_REGEX = /[:;,]\s/
-const TRAILING_PUNCTUATION_REGEX = /[.!?]+$/
+const TRAILING_PUNCTUATION_REGEX = /[.!?…]+$/
 const TRAILING_SEPARATOR_REGEX = /[\s,;:]+$/
 
 const CLOSING_OF = {
@@ -56,12 +56,9 @@ const withoutUnclosed = value =>
     .replace(TRAILING_SEPARATOR_REGEX, '')
 
 const balancedSentence = value => {
-  if (!value) return ''
   const closed = withoutUnclosed(value)
   if (!closed) return ''
-  if (TRAILING_PUNCTUATION_REGEX.test(closed) || closed.endsWith(ELLIPSIS)) {
-    return closed
-  }
+  if (TRAILING_PUNCTUATION_REGEX.test(closed)) return closed
   return `${closed}.`
 }
 
@@ -79,7 +76,6 @@ const firstClause = sentence => {
     atClauseBoundary(sentence, index)
   ).index
   const raw = sentence.slice(0, end).replace(TRAILING_PUNCTUATION_REGEX, '')
-  if (!raw) return ''
   const clause = `${raw}.`
   return clause.length <= MAX_LENGTH ? clause : cutAtWord(clause)
 }

@@ -339,6 +339,19 @@ describe('getSkillPageDescription', () => {
     expect(description).toBe(sentence)
   })
 
+  test('keeps a short cut when the rest of the sentence does not fit', () => {
+    const baseDescription = `Guards every internal link with a careful automated test (${'dead links '.repeat(
+      20
+    )}and more).`
+    const description = getSkillPageDescription({
+      baseDescription,
+      title: 'guards'
+    })
+    expect(description).toBe(
+      `Guards every internal link with a careful automated test. ${FALLBACK_SUFFIX}`
+    )
+  })
+
   test('does not leave a parenthesis open when a sentence splits inside it', () => {
     const baseDescription =
       'Read the complete implementation notes for this workflow (Chapter 1. The following pages explain the rest of the workflow in much greater detail than a meta description can hold) and then stop.'
