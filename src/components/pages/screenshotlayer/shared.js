@@ -605,7 +605,7 @@ const PRICING_SUMMARY = `${MICROLINK_VOLUME_LABEL} requests for ${MICROLINK_PRIC
 
 export const META = {
   title: 'Screenshotlayer Alternative for More Throughput',
-  description: `Compare Microlink vs Screenshotlayer when plan caps, overages, and cold starts start to matter. Microlink gives you ${PRICING_SUMMARY}, no rate limit on paid plans, and ${SPEED.averageRatio}× faster on average on the ${SPEED.urls} shared benchmark URLs.`
+  description: `Microlink vs Screenshotlayer: ${MICROLINK_VOLUME_LABEL} requests for ${MICROLINK_PRICE_LABEL} against ${COMPETITOR_VOLUME_LABEL} snapshots for ${COMPETITOR_PRICE_LABEL}, and ${SPEED.averageRatio}× faster on average in our benchmark.`
 }
 
 export const STRUCTURED = [

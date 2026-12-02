@@ -16,7 +16,7 @@ import Markdown from 'components/markdown'
 import Content from '../content/fragments/enterprise.md'
 
 export const Head = () => (
-  <Meta description='Microlink Business and Enterprise: the Microlink API bought the way your company buys. Card or invoice with your PO number, net 30 terms, NDA, DPA and service agreement on Business. Dedicated endpoint, browser pool, storage and CDN on Enterprise.' />
+  <Meta description='Microlink Business: invoices with net 30 terms, an NDA and a countersigned DPA. Microlink Enterprise: your own API endpoint, browser pool, storage and CDN.' />
 )
 
 const EnterprisePage = () => (

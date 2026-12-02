@@ -1,9 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
-
-const MIN_LENGTH = 70
-const MAX_LENGTH = 160
+import { MAX_LENGTH, MIN_LENGTH } from '../utils/meta-description'
 
 const META_DESCRIPTION = /<Meta\b[^>]*?\sdescription='([^']+)'/
 const FRONTMATTER_DESCRIPTION = /^description: '(.+)'$/m
@@ -15,6 +13,15 @@ const capture = (file, pattern) =>
 const DESCRIPTIONS = [
   ['/blog', capture('src/pages/blog/index.js', META_DESCRIPTION)],
   ['/formats', capture('src/pages/formats.js', META_DESCRIPTION)],
+  ['/enterprise', capture('src/pages/enterprise.js', META_DESCRIPTION)],
+  ['/link-preview', capture('src/pages/link-preview.js', META_DESCRIPTION)],
+  [
+    '/docs/guides/embed/custom-previews-with-ai',
+    capture(
+      'src/content/docs/guides/embed/custom-previews-with-ai.md',
+      FRONTMATTER_DESCRIPTION
+    )
+  ],
   [
     '/docs/api/parameters/proxy/url',
     capture(

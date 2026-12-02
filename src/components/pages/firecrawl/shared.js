@@ -479,8 +479,7 @@ const HONESTY_ITEMS = [
 
 export const META = {
   title: 'Firecrawl Alternative: LLM-Ready Markdown, No Credit Math',
-  description:
-    'Firecrawl credits multiply: 5 per page for LLM formats, +1 per PDF page, spent even on error pages. Microlink converts URLs, PDFs, and docs into markdown, metadata, and screenshots at a flat per-request price, proxy included.'
+  description: `Firecrawl credits multiply: ${LLM_FORMAT_CREDITS} per page for LLM formats, +1 per PDF page. Microlink returns markdown, metadata, and screenshots at one flat price per request.`
 }
 
 export const STRUCTURED = [

@@ -17,6 +17,7 @@ import {
   stripFrontmatter
 } from 'helpers/skills'
 import { splitSummary } from 'helpers/split-summary'
+import { getSkillPageDescription } from 'helpers/skill-page-description'
 import { INSTALL_COMMAND } from 'helpers/install-command'
 
 const SITE_URL = 'https://microlink.io'
@@ -49,12 +50,7 @@ export const Head = ({ pageContext }) => {
   const githubUrl = frontmatter.githubUrl
   const baseDescription = getBaseDescription(frontmatter.description)
   const triggerPhrases = getTriggerPhrases(frontmatter.description)
-  const description =
-    baseDescription && baseDescription.length >= 90
-      ? baseDescription
-      : `${
-        baseDescription || title
-      }. Reusable AI automation skill guide with install command, usage patterns, and workflow examples.`
+  const description = getSkillPageDescription({ baseDescription, title })
   const publishedDate = toIsoDate(frontmatter.date || lastEdited)
   const modifiedDate = toIsoDate(lastEdited) || publishedDate
   const installTarget = skillSlug || title

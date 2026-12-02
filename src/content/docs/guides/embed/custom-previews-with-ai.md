@@ -1,6 +1,6 @@
 ---
 title: 'Embed: Generate custom previews with AI'
-description: 'Skip the Embed SDK and ship link previews styled to your project. Use the Microlink metadata API for the data and let Cursor, Claude Code, or any AI coding assistant generate the markup that matches your existing design system.'
+description: 'Build link previews in your own design system. Fetch the data from the Microlink metadata API and let an AI coding assistant write the markup.'
 ---
 
 import { Figcaption } from 'components/markdown/Figcaption'
