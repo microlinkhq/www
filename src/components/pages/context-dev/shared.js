@@ -562,8 +562,7 @@ const HONESTY_ITEMS = [
 
 export const META = {
   title: 'Context.dev Alternative: Brand & Web Data in One Request',
-  description:
-    'Context.dev bills a credit menu: 1 per scrape, 10 for brand data, 5 for JSON extraction. Microlink returns metadata, logo, palette, markdown, and screenshots in one flat-priced request, with a free tier that renews daily.'
+  description: `Context.dev bills ${SCRAPE_CREDITS} credit per scrape and ${BRAND_CREDITS} for brand data. Microlink returns metadata, logo, palette, markdown, and screenshots in one flat-priced request.`
 }
 
 export const STRUCTURED = [

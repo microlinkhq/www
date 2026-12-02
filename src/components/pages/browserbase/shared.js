@@ -590,7 +590,7 @@ export const FAQ_ITEMS = [
 export const META = {
   title: 'Browserbase Alternative That Renders in One Call',
   description:
-    'Browserbase alternative for teams tired of choosing between a fetcher that skips JavaScript and a browser billed by the hour. Microlink renders every request and returns Markdown, JSON, a screenshot or a PDF from one call.',
+    'A Browserbase alternative with no browser-hours to meter. Microlink renders every request and returns Markdown, JSON, a screenshot or a PDF from one call.',
   structuredName: 'Microlink vs Browserbase',
   structuredDescription:
     'A comparison of Microlink and Browserbase for rendering web pages into screenshots, PDFs, Markdown, HTML and structured data, and for giving AI agents web access: a single rendered API call versus a cloud browser platform metered by browser-hour, Fetch call and proxy GB.',

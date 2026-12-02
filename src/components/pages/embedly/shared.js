@@ -430,7 +430,7 @@ const HONESTY_ITEMS = [
 
 export const META = {
   title: 'Embedly Alternative with Lower Per-URL Pricing',
-  description: `Microlink gives you ${MICROLINK_VOLUME} requests for $${MICROLINK_PLAN.price} against Embedly’s ${EMBEDLY_VOLUME} Embed URLs for $${COMPETITOR_PRICE} (with bundled Extract and Display quotas): roughly ${PER_URL_MULTIPLIER}× cheaper per Embed URL, no ${RATE_LIMIT_PER_SECOND} URLs/second cap, plus a built-in built-in proxy on the same plan.`
+  description: `Microlink gives you ${MICROLINK_VOLUME} requests for $${MICROLINK_PLAN.price} against Embedly’s ${EMBEDLY_VOLUME} Embed URLs for $${COMPETITOR_PRICE}: roughly ${PER_URL_MULTIPLIER}× cheaper per Embed URL, with a built-in proxy.`
 }
 
 export const STRUCTURED = [

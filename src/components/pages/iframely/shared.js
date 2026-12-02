@@ -422,7 +422,7 @@ const HONESTY_ITEMS = [
 
 export const META = {
   title: 'Iframely Alternative for a Developer-First Embed API',
-  description: `Compare Microlink vs Iframely on pricing transparency and integration scope. For $${MICROLINK_PLAN.price}/month, Microlink gives you ${MICROLINK_VOLUME} requests against Iframely’s ${IFRAMELY_VOLUME} hits for $${COMPETITOR_PRICE}, no rate limit on paid plans, plus screenshots, PDF, and metadata from one API.`
+  description: `Microlink vs Iframely: ${MICROLINK_VOLUME} requests for $${MICROLINK_PLAN.price}/month against ${IFRAMELY_VOLUME} hits for $${COMPETITOR_PRICE}, plus screenshots, PDF, and metadata from one API.`
 }
 
 export const STRUCTURED = [
