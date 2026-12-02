@@ -60,6 +60,13 @@ describe('UpgradePrompt', () => {
     expect(markup).toContain('This animated screenshot needs more time')
     expect(markup).toContain('within 30 seconds')
     expect(markup).toContain('up to 90 seconds')
+    expect(markup).toContain('cta=embed-url:animated-screenshot')
+    expect(upgradeCodeFor({ code: 'EANIMATEDSCREENSHOT' })).toBe(
+      'EANIMATEDSCREENSHOT'
+    )
+    expect(upgradeCodeFor({ code: 'EANIMATEDSCREENSHOT', keyed: true })).toBe(
+      'EANIMATEDSCREENSHOT'
+    )
   })
 
   test('antibot prompt sends the visitor to the dashboard buy dialog', () => {
@@ -89,6 +96,8 @@ describe('UpgradePrompt', () => {
   })
 
   test('copy has no em dashes', () => {
-    expect(render('EPROXYNEEDED') + render('ERATE')).not.toContain('—')
+    expect(
+      render('EPROXYNEEDED') + render('ERATE') + render('EANIMATEDSCREENSHOT')
+    ).not.toContain('—')
   })
 })
