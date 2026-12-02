@@ -50,7 +50,11 @@ export const Head = ({ pageContext }) => {
   const githubUrl = frontmatter.githubUrl
   const baseDescription = getBaseDescription(frontmatter.description)
   const triggerPhrases = getTriggerPhrases(frontmatter.description)
-  const description = getSkillPageDescription({ baseDescription, title })
+  const description = getSkillPageDescription({
+    summary: frontmatter.metaDescription,
+    baseDescription,
+    title
+  })
   const publishedDate = toIsoDate(frontmatter.date || lastEdited)
   const modifiedDate = toIsoDate(lastEdited) || publishedDate
   const installTarget = skillSlug || title

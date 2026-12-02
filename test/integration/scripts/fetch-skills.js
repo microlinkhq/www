@@ -232,6 +232,66 @@ describe('getSkills frontmatter', () => {
   })
 })
 
+describe('getSkills summary', () => {
+  test('keeps metadata.summary as the meta description', async () => {
+    const skill = await parseOne(
+      [
+        'name: sample',
+        'description: Long description.',
+        'metadata:',
+        '  summary: Find pages stuck on page two and link to them from pages that rank.'
+      ].join('\n')
+    )
+    expect(skill.metaDescription).toBe(
+      'Find pages stuck on page two and link to them from pages that rank.'
+    )
+    expect(skill.description).toBe('Long description.')
+  })
+
+  test('joins a multi-line summary into one trimmed line', async () => {
+    const skill = await parseOne(
+      [
+        'name: sample',
+        'metadata:',
+        '  summary: |',
+        '    Find pages stuck on page two',
+        '    and link to them.'
+      ].join('\n')
+    )
+    expect(skill.metaDescription).toBe(
+      'Find pages stuck on page two and link to them.'
+    )
+  })
+
+  test.each([
+    ['no metadata', 'name: sample'],
+    ['metadata without a summary', 'name: sample\nmetadata:\n  author: x'],
+    ['an empty summary', "name: sample\nmetadata:\n  summary: ''"],
+    ['a blank summary', "name: sample\nmetadata:\n  summary: '   '"],
+    ['a null summary', 'name: sample\nmetadata:\n  summary:'],
+    ['a number summary', 'name: sample\nmetadata:\n  summary: 42'],
+    ['a list summary', 'name: sample\nmetadata:\n  summary: [a, b]'],
+    ['a scalar metadata', 'name: sample\nmetadata: summary']
+  ])('ignores %s', async (_, frontmatter) => {
+    const skill = await parseOne(frontmatter)
+    expect(skill).not.toHaveProperty('metaDescription')
+  })
+
+  test('writes the summary into the skill page frontmatter', () => {
+    const metaDescription = 'Find pages: stuck on page two.'
+    expect(
+      createFrontmatter({
+        title: 'Sample',
+        description: 'Usage',
+        metaDescription
+      })
+    ).toContain(`metaDescription: ${JSON.stringify(metaDescription)}`)
+    expect(
+      createFrontmatter({ title: 'Sample', description: 'Usage' })
+    ).not.toContain('metaDescription')
+  })
+})
+
 describe('getSkills', () => {
   test('skips a directory with no SKILL.md', async () => {
     const repoDir = createOrigin()
