@@ -3,13 +3,14 @@ import { theme } from 'theme'
 import Text from 'components/elements/Text'
 import { Link } from 'components/elements/Link'
 
-export const EXAMPLES = [
-  { label: 'microlink.io', url: 'https://microlink.io' },
-  { label: 'vercel.com', url: 'https://vercel.com' },
-  { label: 'stripe.com', url: 'https://stripe.com' }
-]
+const isModifiedClick = event =>
+  event.metaKey ||
+  event.ctrlKey ||
+  event.shiftKey ||
+  event.altKey ||
+  event.button !== 0
 
-export const ExampleLinks = ({ onPick }) => (
+export const ToolExamples = ({ examples, path, onPick }) => (
   <Text
     as='p'
     css={theme({
@@ -24,7 +25,7 @@ export const ExampleLinks = ({ onPick }) => (
     })}
   >
     Try an example:{' '}
-    {EXAMPLES.map((example, index) => (
+    {examples.map((example, index) => (
       <React.Fragment key={example.url}>
         {index > 0 && (
           <Text as='span' css={theme({ color: 'black20', px: 2 })}>
@@ -32,18 +33,10 @@ export const ExampleLinks = ({ onPick }) => (
           </Text>
         )}
         <Link
-          href={`/tools/sitemap?url=${encodeURIComponent(example.url)}`}
+          href={`${path}?url=${encodeURIComponent(example.url)}`}
           onMouseDown={event => event.preventDefault()}
           onClick={event => {
-            if (
-              event.metaKey ||
-              event.ctrlKey ||
-              event.shiftKey ||
-              event.altKey ||
-              event.button !== 0
-            ) {
-              return
-            }
+            if (isModifiedClick(event)) return
             event.preventDefault()
             onPick(example.url)
           }}

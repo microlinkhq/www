@@ -105,6 +105,7 @@
       {
         "files": [
           "src/components/pages/embed-url/EmbedTool.js",
+          "src/components/pages/video-downloader/result/use-video-download.js",
           "src/pages/markdown.js",
           "src/pages/pdf.js",
           "src/pages/screenshot.js"

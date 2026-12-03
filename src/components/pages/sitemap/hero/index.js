@@ -1,5 +1,6 @@
 import React from 'react'
 import { theme } from 'theme'
+import { FileText, Shield, Zap } from 'lucide-react'
 import prependHttp from 'prepend-http'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -12,9 +13,21 @@ import Caption from 'components/patterns/Caption/Caption'
 import { trackEvent } from 'helpers/gtag'
 import { Results } from 'components/pages/sitemap/results'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
-import { Highlights } from './highlights'
-import { ExampleLinks } from './examples'
+import { ToolHighlights } from 'components/patterns/Tools/ToolHighlights'
+import { ToolExamples } from 'components/patterns/Tools/ToolExamples'
 import { useSitemapState } from './use-sitemap-state'
+
+const HIGHLIGHTS = [
+  { Icon: Zap, label: 'Respects robots.txt' },
+  { Icon: FileText, label: 'Finds all sitemap files' },
+  { Icon: Shield, label: 'Fast and free' }
+]
+
+const EXAMPLES = [
+  { label: 'microlink.io', url: 'https://microlink.io' },
+  { label: 'vercel.com', url: 'https://vercel.com' },
+  { label: 'stripe.com', url: 'https://stripe.com' }
+]
 
 export const Hero = () => {
   const {
@@ -84,7 +97,7 @@ export const Hero = () => {
           duplicates.
         </Caption>
 
-        <Highlights />
+        <ToolHighlights items={HIGHLIGHTS} />
 
         <Flex
           css={theme({
@@ -176,7 +189,11 @@ export const Hero = () => {
           </Text>
         )}
 
-        <ExampleLinks onPick={handleExample} />
+        <ToolExamples
+          examples={EXAMPLES}
+          path='/tools/sitemap'
+          onPick={handleExample}
+        />
       </Box>
 
       {error && (

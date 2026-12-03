@@ -6,7 +6,8 @@ import {
   Film,
   Code as CodeIcon,
   FileText as FileTextIcon,
-  Map as MapIcon
+  Map as MapIcon,
+  Download as DownloadIcon
 } from 'lucide-react'
 
 import { Camera as CameraIcon } from 'components/icons/Camera'
@@ -14,6 +15,7 @@ import { BookImage as BookImageIcon } from 'components/icons/BookImage'
 import { Bug as BugIcon } from 'components/icons/Bug'
 import EmbedToolPreview from 'components/patterns/Tools/EmbedToolPreview'
 import SitemapPreview from 'components/patterns/Tools/SitemapPreview'
+import VideoDownloaderPreview from 'components/patterns/Tools/VideoDownloaderPreview'
 
 export const TOOLS = [
   {
@@ -218,6 +220,22 @@ export const TOOLS = [
         href: '/tools/embed-url',
         icon: CodeIcon,
         preview: EmbedToolPreview,
+        featured: true
+      }
+    ]
+  },
+  {
+    category: 'Video',
+    description:
+      'Pull the video file out of a link. Paste a post or a page and get the file the platform serves, ready to preview and save.',
+    tools: [
+      {
+        title: 'Video Downloader',
+        description:
+          'Paste a link from X, Facebook, Streamable or any page with a video and download the original file, usually MP4. No app, no watermark, no login required.',
+        href: '/tools/video-downloader',
+        icon: DownloadIcon,
+        preview: VideoDownloaderPreview,
         featured: true
       }
     ]

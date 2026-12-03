@@ -114,6 +114,7 @@ const FOOTER_COLUMNS = [
       { label: 'Website Screenshot', href: '/tools/website-screenshot' },
       { label: 'Embed URL', href: '/tools/embed-url' },
       { label: 'URL to Markdown', href: '/tools/url-to-markdown' },
+      { label: 'Video Downloader', href: '/tools/video-downloader' },
       { label: 'Website to PDF', href: '/tools/website-to-pdf' },
       { label: 'Bulk Screenshots', href: '/tools/website-screenshot/bulk' },
       { label: 'Bulk URLs to PDFs', href: '/tools/website-to-pdf/bulk' },

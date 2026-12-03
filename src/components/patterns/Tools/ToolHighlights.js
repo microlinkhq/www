@@ -1,16 +1,11 @@
 import React from 'react'
-import { FileText, Shield, Zap } from 'lucide-react'
 import { space, theme } from 'theme'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 
-const ITEMS = [
-  { Icon: Zap, label: 'Respects robots.txt' },
-  { Icon: FileText, label: 'Finds all sitemap files' },
-  { Icon: Shield, label: 'Fast and free' }
-]
+const ICON_SIZE = 14
 
-export const Highlights = () => (
+export const ToolHighlights = ({ items }) => (
   <Flex
     as='ul'
     css={theme({
@@ -29,7 +24,7 @@ export const Highlights = () => (
       mx: 'auto'
     })}
   >
-    {ITEMS.map(({ Icon, label }) => (
+    {items.map(({ Icon, label }) => (
       <Flex as='li' key={label} css={theme({ alignItems: 'center', gap: 2 })}>
         <Flex
           aria-hidden
@@ -44,7 +39,7 @@ export const Highlights = () => (
             flexShrink: 0
           })}
         >
-          <Icon size={14} />
+          <Icon size={ICON_SIZE} />
         </Flex>
         <Text css={theme({ fontSize: 1, color: 'black60' })}>{label}</Text>
       </Flex>

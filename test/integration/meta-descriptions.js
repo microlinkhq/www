@@ -17,6 +17,10 @@ const DESCRIPTIONS = [
   ['/enterprise', capture('src/pages/enterprise.js', META_DESCRIPTION)],
   ['/link-preview', capture('src/pages/link-preview.js', META_DESCRIPTION)],
   [
+    '/tools/video-downloader',
+    capture('src/pages/tools/video-downloader.js', META_DESCRIPTION)
+  ],
+  [
     '/docs/guides/embed/custom-previews-with-ai',
     capture(
       'src/content/docs/guides/embed/custom-previews-with-ai.md',
