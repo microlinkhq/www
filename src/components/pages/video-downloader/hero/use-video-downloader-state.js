@@ -2,15 +2,20 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import prependHttp from 'prepend-http'
 import { useQueryState } from 'components/hook/use-query-state'
 import { useForcedError } from 'components/hook/use-forced-error'
+import { trackEvent } from 'helpers/gtag'
 import { hasDomainLikeHostname } from 'helpers/url-input'
 import { fetchVideo } from 'helpers/video-downloader'
 import { normalizeApiError } from 'helpers/api-error'
 
-const FETCH_FAILED = "We couldn't read this page."
+export const FETCH_FAILED = "We couldn't read this page."
+export const EMPTY_INPUT = 'Paste a link to a page with a video.'
+export const INVALID_INPUT = 'Enter a valid URL, like x.com/user/status/123.'
+export const FETCH_EVENT = 'video downloader fetch'
+
+const queryOf = url => (url ? { url } : {})
 
 export const useVideoDownloaderState = () => {
   const [query, setQuery] = useQueryState()
-  const [isMounted, setIsMounted] = useState(false)
   const [inputUrl, setInputUrl] = useState('')
   const [inputError, setInputError] = useState('')
   const [currentUrl, setCurrentUrl] = useState('')
@@ -24,25 +29,20 @@ export const useVideoDownloaderState = () => {
   const didInitial = useRef(false)
 
   useEffect(() => {
-    setIsMounted(true)
-  }, [])
-
-  useEffect(() => {
-    if (!isMounted) return
     setInputUrl(query.url || '')
-  }, [isMounted, query.url])
+  }, [query.url])
 
   const findVideo = useCallback(
     async (rawUrl, { syncQuery = true } = {}) => {
       const trimmedValue = rawUrl.trim()
       if (!trimmedValue) {
-        setInputError('Paste a link to a page with a video.')
+        setInputError(EMPTY_INPUT)
         return
       }
 
       const normalizedUrl = prependHttp(trimmedValue)
       if (!hasDomainLikeHostname(normalizedUrl)) {
-        setInputError('Enter a valid URL, like x.com/user/status/123.')
+        setInputError(INVALID_INPUT)
         return
       }
 
@@ -90,18 +90,56 @@ export const useVideoDownloaderState = () => {
   )
 
   useEffect(() => {
-    if (!isMounted || didInitial.current) return
+    if (didInitial.current) return
     didInitial.current = true
     loadFromQuery(query.url)
-  }, [isMounted, query.url, loadFromQuery])
+  }, [query.url, loadFromQuery])
 
   useEffect(() => {
     const onPopState = () => {
-      loadFromQuery(new URLSearchParams(window.location.search).get('url'))
+      const url = new URLSearchParams(window.location.search).get('url')
+      setQuery(queryOf(url), { replace: true, navigate: false })
+      loadFromQuery(url)
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
-  }, [loadFromQuery])
+  }, [setQuery, loadFromQuery])
+
+  const submitUrl = value => {
+    trackEvent(FETCH_EVENT)
+    const isShown =
+      prependHttp(value.trim()) === lastSubmittedRef.current &&
+      result &&
+      !shownError
+    if (isShown) return
+    findVideo(value)
+  }
+
+  const handleSubmit = event => {
+    event.preventDefault()
+    skipBlurRef.current = true
+    submitUrl(inputUrl)
+  }
+
+  const handleChange = event => {
+    setInputError('')
+    setInputUrl(event.target.value)
+  }
+
+  const handleKeyDown = event => {
+    if (event.key !== 'Escape') return
+    skipBlurRef.current = true
+    setInputUrl(currentUrl)
+    event.target.blur()
+  }
+
+  const handleExample = url => {
+    trackEvent(FETCH_EVENT)
+    skipBlurRef.current = true
+    findVideo(url)
+  }
+
+  const retry = () => submitUrl(currentUrl)
 
   const handleBlur = useCallback(event => {
     if (skipBlurRef.current) {
@@ -115,16 +153,16 @@ export const useVideoDownloaderState = () => {
 
   return {
     inputUrl,
-    setInputUrl,
     inputError,
-    setInputError,
     currentUrl,
     result,
     error: shownError,
     isLoading,
-    skipBlurRef,
-    lastSubmittedRef,
-    findVideo,
-    handleBlur
+    handleSubmit,
+    handleChange,
+    handleKeyDown,
+    handleBlur,
+    handleExample,
+    retry
   }
 }

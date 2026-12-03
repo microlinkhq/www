@@ -400,7 +400,7 @@ export const NAVIGATION_SECTIONS = [
             label: 'Video Downloader',
             href: '/tools/video-downloader',
             actively: 'exact',
-            description: 'Save any video link as MP4',
+            description: 'Download the video from a link',
             icon: DownloadIcon
           })
         ]

@@ -9,9 +9,9 @@ import { ToolSurface } from 'components/patterns/Tools/ToolSurface'
 import { videoFilename } from 'helpers/video-downloader'
 import { DownloadActions } from './download-actions'
 
-const FALLBACK_ASPECT_RATIO = '16 / 9'
+export const FALLBACK_ASPECT_RATIO = '16 / 9'
 
-const aspectRatioOf = ({ width, height }) =>
+export const aspectRatioOf = ({ width, height }) =>
   width > 0 && height > 0 ? `${width} / ${height}` : FALLBACK_ASPECT_RATIO
 
 const Player = ({ video, poster, title }) => (
@@ -21,7 +21,7 @@ const Player = ({ video, poster, title }) => (
     playsInline
     preload='metadata'
     src={video.url}
-    poster={poster || undefined}
+    poster={poster}
     aria-label={title || 'Video preview'}
     css={theme({
       display: 'block',
@@ -95,10 +95,12 @@ const NoVideo = ({ result, pageUrl }) => (
   </ToolSurface>
 )
 
-export const resultStatus = result =>
-  result.video
+export const resultStatus = (result, announced = {}) => {
+  if (announced.result === result) return announced.text
+  return result.video
     ? `Video found: ${result.title || 'untitled video'}.`
     : 'No downloadable video on this page.'
+}
 
 export const VideoResult = ({ result, pageUrl, onStatus }) => (
   <Frame>

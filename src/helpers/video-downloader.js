@@ -6,6 +6,8 @@ export const PERCENT = 100
 export const MAX_FILENAME_LENGTH = 80
 export const DEFAULT_FILENAME = 'video'
 export const DEFAULT_EXTENSION = 'mp4'
+export const DEFAULT_CONTENT_TYPE = 'video/mp4'
+export const REVOKE_DELAY_MS = 40 * 1000
 
 export const VIDEO_REQUEST = { referrerPolicy: 'no-referrer' }
 
@@ -43,8 +45,7 @@ export const videoFilename = ({ title, type } = {}) => {
   return `${name}.${extension}`
 }
 
-const contentLength = response =>
-  Number(response.headers.get('content-length')) || 0
+const contentLength = response => Number(response.headers.get('content-length'))
 
 const isTooBig = bytes => bytes > MAX_BUFFERED_BYTES
 
@@ -85,7 +86,7 @@ export class VideoTooBigError extends Error {
 }
 
 const readBody = async (response, { total, onProgress }) => {
-  const expected = contentLength(response) || total || 0
+  const expected = contentLength(response) || total
   const reader = response.body.getReader()
   const chunks = []
   let received = 0
@@ -106,7 +107,7 @@ const readBody = async (response, { total, onProgress }) => {
     reported = percent
   }
   return new Blob(chunks, {
-    type: response.headers.get('content-type') || 'video/mp4'
+    type: response.headers.get('content-type') || DEFAULT_CONTENT_TYPE
   })
 }
 
@@ -121,8 +122,6 @@ export const bufferVideo = async (
   if (isTooBig(contentLength(response))) throw new VideoTooBigError()
   return readBody(response, { total: size, onProgress })
 }
-
-const REVOKE_DELAY_MS = 40 * 1000
 
 export const saveBlob = (blob, filename) => {
   const href = URL.createObjectURL(blob)

@@ -232,7 +232,7 @@ export const TOOLS = [
       {
         title: 'Video Downloader',
         description:
-          'Paste a link from X, Facebook, Streamable or any page with a video and download the original file, usually MP4. No app, no watermark, no login required.',
+          'Paste a link from X, Facebook, Streamable or any page that plays its own video file and download the original, usually MP4. No app, no watermark, no login required.',
         href: '/tools/video-downloader',
         icon: DownloadIcon,
         preview: VideoDownloaderPreview,

@@ -13,7 +13,6 @@ import Caption from 'components/patterns/Caption/Caption'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { ToolHighlights } from 'components/patterns/Tools/ToolHighlights'
 import { ToolExamples } from 'components/patterns/Tools/ToolExamples'
-import { trackEvent } from 'helpers/gtag'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { useReferrerPolicy } from 'components/hook/use-referrer-policy'
 import { VideoResult, resultStatus } from '../result'
@@ -34,72 +33,28 @@ const StatusRegion = ({ children }) => (
 
 export const Hero = () => {
   useReferrerPolicy('no-referrer')
-  const [downloadStatus, setDownloadStatus] = useState({
-    result: null,
-    text: ''
-  })
+  const [announced, setAnnounced] = useState({})
   const {
     inputUrl,
-    setInputUrl,
     inputError,
-    setInputError,
     currentUrl,
     result,
     error,
     isLoading,
-    skipBlurRef,
-    lastSubmittedRef,
-    findVideo,
-    handleBlur
+    handleSubmit,
+    handleChange,
+    handleKeyDown,
+    handleBlur,
+    handleExample,
+    retry
   } = useVideoDownloaderState()
 
-  const submitUrl = value => {
-    trackEvent('video downloader fetch')
-    const normalizedUrl = value.trim() ? prependHttp(value.trim()) : ''
-    if (
-      normalizedUrl &&
-      lastSubmittedRef.current === normalizedUrl &&
-      result &&
-      !error
-    ) {
-      return
-    }
-    findVideo(value)
-  }
-
-  const handleSubmit = event => {
-    if (event) event.preventDefault()
-    skipBlurRef.current = true
-    submitUrl(inputUrl)
-  }
-
-  const handleKeyDown = event => {
-    if (event.key === 'Escape') {
-      skipBlurRef.current = true
-      setInputUrl(currentUrl)
-      event.target.blur()
-    }
-  }
-
-  const handleExample = url => {
-    trackEvent('video downloader fetch')
-    skipBlurRef.current = true
-    findVideo(url)
-  }
-
-  const trimmedInput = inputUrl.trim()
-  const showResult = Boolean(result) && !isLoading
-
   const announceDownload = useCallback(
-    text => setDownloadStatus({ result, text }),
+    text => setAnnounced({ result, text }),
     [result]
   )
 
-  const status = !showResult
-    ? ''
-    : downloadStatus.result === result
-      ? downloadStatus.text
-      : resultStatus(result)
+  const trimmedInput = inputUrl.trim()
 
   return (
     <Box as='section' id='hero' css={theme({ width: '100%', minWidth: 0 })}>
@@ -165,10 +120,7 @@ export const Hero = () => {
               value={inputUrl}
               onBlur={handleBlur}
               onKeyDown={handleKeyDown}
-              onChange={event => {
-                if (inputError) setInputError('')
-                setInputUrl(event.target.value)
-              }}
+              onChange={handleChange}
             />
           </Box>
           <Button
@@ -211,18 +163,17 @@ export const Hero = () => {
         <ToolError
           framed
           error={error}
-          onRetry={() => submitUrl(currentUrl)}
-          fallback={error.message || "We couldn't read this page."}
+          onRetry={retry}
           source='video-downloader'
         />
       )}
 
-      <StatusRegion>{status}</StatusRegion>
+      <StatusRegion>{result && resultStatus(result, announced)}</StatusRegion>
 
-      {showResult && (
+      {result && (
         <VideoResult
           result={result}
-          pageUrl={prependHttp(currentUrl.trim())}
+          pageUrl={prependHttp(currentUrl)}
           onStatus={announceDownload}
         />
       )}

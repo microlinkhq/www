@@ -11,7 +11,7 @@ import { STRUCTURED_DATA } from 'components/pages/video-downloader/structured-da
 export const Head = () => (
   <Meta
     title='Video Downloader: Download a Video From a Link (MP4)'
-    description='Free online video downloader. Paste a link from X, Facebook or any page with a video and save the original file, usually MP4. No app, no watermark.'
+    description='Free online video downloader. Paste a link from X, Facebook or any page that plays its own video file and save the original, usually MP4. No app needed.'
     noSuffix
     structured={STRUCTURED_DATA}
   />

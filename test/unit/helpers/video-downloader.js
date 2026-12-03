@@ -2,12 +2,15 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { forgetAccount } from '../../../src/helpers/dashboard-account'
 import {
+  DEFAULT_CONTENT_TYPE,
   MAX_BUFFERED_BYTES,
   MAX_FILENAME_LENGTH,
+  REVOKE_DELAY_MS,
   VideoTooBigError,
   bufferVideo,
   canBuffer,
   fetchVideo,
+  saveBlob,
   toVideoResult,
   videoFilename
 } from '../../../src/helpers/video-downloader'
@@ -153,6 +156,19 @@ describe('canBuffer', () => {
     expect(fetcher).not.toHaveBeenCalled()
   })
 
+  test('probes a file exactly at the cap', async () => {
+    const fetcher = vi.fn(
+      async () =>
+        new Response('x', {
+          headers: { 'content-length': String(MAX_BUFFERED_BYTES) }
+        })
+    )
+    expect(
+      await canBuffer(VIDEO.url, { size: MAX_BUFFERED_BYTES, fetcher })
+    ).toBe(true)
+    expect(fetcher).toHaveBeenCalledOnce()
+  })
+
   test('is true when the host lets the page read the file, then stops', async () => {
     let signal
     const fetcher = vi.fn(async (url, init) => {
@@ -257,6 +273,39 @@ describe('bufferVideo', () => {
     expect(onProgress).not.toHaveBeenCalled()
   })
 
+  test('types the file as MP4 when the host sends no content type', async () => {
+    const fetcher = vi.fn(
+      async () => new Response(new Blob([new Uint8Array(2)]))
+    )
+
+    const blob = await bufferVideo(VIDEO.url, { fetcher })
+
+    expect(blob.type).toBe(DEFAULT_CONTENT_TYPE)
+  })
+
+  test('never reports past 100% when the file outgrows its stated size', async () => {
+    const fetcher = vi.fn(
+      async () => new Response(streamOf([new Uint8Array(2), new Uint8Array(4)]))
+    )
+    const onProgress = vi.fn()
+
+    await bufferVideo(VIDEO.url, { size: 4, fetcher, onProgress })
+
+    expect(onProgress.mock.calls.map(([value]) => value)).toEqual([50, 100])
+  })
+
+  test('buffers a file exactly at the cap', async () => {
+    const fetcher = vi.fn(
+      async () =>
+        new Response(streamOf([]), {
+          headers: { 'content-length': String(MAX_BUFFERED_BYTES) }
+        })
+    )
+    await expect(bufferVideo(VIDEO.url, { fetcher })).resolves.toBeInstanceOf(
+      Blob
+    )
+  })
+
   test('refuses a file the host says is over the cap', async () => {
     const fetcher = vi.fn(
       async () =>
@@ -310,5 +359,35 @@ describe('bufferVideo', () => {
       referrerPolicy: 'no-referrer',
       signal: controller.signal
     })
+  })
+})
+
+describe('saveBlob', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
+  })
+
+  test('clicks a download link named after the file, then frees the blob', () => {
+    vi.useFakeTimers()
+    const clicked = []
+    vi.stubGlobal('document', {
+      createElement: () => ({
+        click () {
+          clicked.push({ href: this.href, download: this.download })
+        }
+      })
+    })
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:video')
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockReturnValue()
+
+    saveBlob(new Blob(['x']), 'clip.mp4')
+
+    expect(clicked).toEqual([{ href: 'blob:video', download: 'clip.mp4' }])
+    vi.advanceTimersByTime(REVOKE_DELAY_MS - 1)
+    expect(revoke).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(1)
+    expect(revoke).toHaveBeenCalledWith('blob:video')
   })
 })
