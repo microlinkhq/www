@@ -122,7 +122,7 @@ export const CONTENT = {
       question:
         'How do I keep high-volume screenshots fresh without re-rendering on every hit?',
       answer:
-        'Set ttl to how often the page changes and staleTtl to a shorter window, such as 1h for a 1d ttl, both available with any API key. Requests are served from the cache instantly, and one in that window starts a background refresh that keeps the copy current, and force: true bypasses the cache when you need a one-off refresh.'
+        'Set ttl to how often the page changes and staleTtl to a shorter window, such as 1h for a 1d ttl, both available with any API key. Requests are served from the cache instantly, and one in that window starts a background refresh that keeps the copy current. force: true bypasses the cache when you need a one-off refresh.'
     },
     {
       question: 'Can I get dedicated capacity for screenshot workloads?',
