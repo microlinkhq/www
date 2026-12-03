@@ -1,9 +1,6 @@
 import React from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
-import { ServerLocation } from '@gatsbyjs/reach-router'
-import { ThemeProvider } from 'styled-components'
+import { renderMarkup } from '../../../../../utils/render-markup'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
-import themeSpec from '../../../../../../src/theme'
 import { Hero } from '../../../../../../src/components/pages/video-downloader/hero'
 
 vi.mock(
@@ -29,13 +26,7 @@ const render = state => {
     retry: noop,
     ...state
   }
-  return renderToStaticMarkup(
-    <ServerLocation url='/tools/video-downloader'>
-      <ThemeProvider theme={themeSpec}>
-        <Hero />
-      </ThemeProvider>
-    </ServerLocation>
-  )
+  return renderMarkup(<Hero />)
 }
 
 const statusOf = html =>

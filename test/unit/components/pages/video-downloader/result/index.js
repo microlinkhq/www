@@ -1,9 +1,6 @@
 import React from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
-import { ServerLocation } from '@gatsbyjs/reach-router'
-import { ThemeProvider } from 'styled-components'
+import { renderMarkup } from '../../../../../utils/render-markup'
 import { describe, expect, test } from 'vitest'
-import themeSpec from '../../../../../../src/theme'
 import {
   FALLBACK_ASPECT_RATIO,
   VideoResult,
@@ -19,16 +16,8 @@ const VIDEO = {
 }
 
 const render = props =>
-  renderToStaticMarkup(
-    <ServerLocation url='/tools/video-downloader'>
-      <ThemeProvider theme={themeSpec}>
-        <VideoResult
-          pageUrl='https://x.com/a?b=c'
-          onStatus={() => {}}
-          {...props}
-        />
-      </ThemeProvider>
-    </ServerLocation>
+  renderMarkup(
+    <VideoResult pageUrl='https://x.com/a?b=c' onStatus={() => {}} {...props} />
   )
 
 describe('VideoResult', () => {

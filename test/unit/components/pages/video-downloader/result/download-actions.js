@@ -1,9 +1,6 @@
 import React from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
-import { ServerLocation } from '@gatsbyjs/reach-router'
-import { ThemeProvider } from 'styled-components'
+import { renderMarkup } from '../../../../../utils/render-markup'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
-import themeSpec from '../../../../../../src/theme'
 import { DownloadActions } from '../../../../../../src/components/pages/video-downloader/result/download-actions'
 
 vi.mock(
@@ -29,16 +26,8 @@ const render = state => {
     trackDirect () {},
     ...state
   }
-  return renderToStaticMarkup(
-    <ServerLocation url='/tools/video-downloader'>
-      <ThemeProvider theme={themeSpec}>
-        <DownloadActions
-          video={VIDEO}
-          filename='clip.webm'
-          onStatus={() => {}}
-        />
-      </ThemeProvider>
-    </ServerLocation>
+  return renderMarkup(
+    <DownloadActions video={VIDEO} filename='clip.webm' onStatus={() => {}} />
   )
 }
 
