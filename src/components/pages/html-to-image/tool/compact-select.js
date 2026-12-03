@@ -12,7 +12,7 @@ export const COMPACT_FIELD_HEIGHT = [
 
 export const MOBILE_SAFE_FONT_SIZE = [1, 0, 0, 0]
 
-export const quietControl = {
+const quietControl = {
   minHeight: COMPACT_FIELD_HEIGHT,
   fontFamily: 'sans',
   fontSize: MOBILE_SAFE_FONT_SIZE,
@@ -25,11 +25,12 @@ export const quietControl = {
   '&:focus-visible': { outline: '2px solid', outlineColor: 'link' }
 }
 
-export const CompactSelect = styled(Select)(
-  theme({
+export const CompactSelect = styled(Select)`
+  field-sizing: content;
+  ${theme({
     ...quietControl,
     width: 'auto',
     py: 0,
     boxShadow: 'none'
-  })
-)
+  })}
+`

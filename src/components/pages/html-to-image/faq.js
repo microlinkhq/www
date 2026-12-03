@@ -5,23 +5,23 @@ import {
   FREE_PLAN_REQUESTS_PER_DAY,
   KEYLESS_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
-import { SIZE_LIMITS } from 'helpers/html-to-image'
+import { SIZE_PRESETS } from './shared'
 
-const formatPixels = value => value.toLocaleString('en-US')
+const SIZE_NAMES = SIZE_PRESETS.map(({ label }) => label)
 
-const SIZE_RANGE = `${formatPixels(SIZE_LIMITS.min)} to ${formatPixels(
-  SIZE_LIMITS.max
+const SIZE_LIST = `${SIZE_NAMES.slice(0, -1).join(', ')} and ${SIZE_NAMES.at(
+  -1
 )}`
 
 export const FAQ_ITEMS = [
   {
     question: 'How do I convert HTML to an image?',
-    text: 'Paste your HTML and CSS into the converter, set the width and height, pick PNG, JPG or WebP, and press Generate image. When the image appears, press Download to save it.',
+    text: 'Paste your HTML and CSS into the editor, pick a size and PNG, JPG or WebP, and press Generate. When the image appears, press Download to save it.',
     answer: (
       <div>
-        Paste your HTML and CSS into the box at the top, set the width and
-        height, pick PNG, JPG or WebP, and press <b>Generate image</b>. When the
-        image appears, press <b>Download</b> to save it.
+        Paste your HTML and CSS into the editor, pick a size and PNG, JPG or
+        WebP, and press <b>Generate</b>. When the image appears, press{' '}
+        <b>Download</b> to save it.
       </div>
     )
   },
@@ -45,13 +45,13 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which formats and sizes can I export?',
-    text: `PNG, JPG and WebP. Width and height go from ${SIZE_RANGE} pixels, at 1x or 2x pixel density, so a 1200 by 630 card exports at 2400 by 1260 for sharp results on high density screens. Turn on Fit the height to the content to capture the whole page.`,
+    text: `PNG, JPG and WebP, at the sizes social networks use: ${SIZE_LIST}. At 2x pixel density a 1200 by 630 card exports at 2400 by 1260 for sharp results on high density screens. Turn on Fit height to capture the whole page at the chosen width.`,
     answer: (
       <div>
-        <b>PNG</b>, <b>JPG</b> and <b>WebP</b>. Width and height go from{' '}
-        {SIZE_RANGE}&nbsp;pixels, at 1x or 2x pixel density, so a 1200 by 630
-        card exports at 2400 by 1260 for sharp results on high density screens.
-        Turn on <b>Fit the height to the content</b> to capture the whole page.
+        <b>PNG</b>, <b>JPG</b> and <b>WebP</b>, at the sizes social networks
+        use: {SIZE_LIST}. At 2x pixel density a 1200 by 630 card exports at 2400
+        by 1260 for sharp results on high density screens. Turn on{' '}
+        <b>Fit height</b> to capture the whole page at the chosen width.
       </div>
     )
   },

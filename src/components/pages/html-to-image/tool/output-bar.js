@@ -3,43 +3,17 @@ import { theme } from 'theme'
 
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
-import Text from 'components/elements/Text'
 import { PaneBar } from 'components/pages/editor/pane'
 
-import { SIZE_LIMITS } from 'helpers/html-to-image'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
-import { FORMAT_OPTIONS, SCALE_OPTIONS } from '../shared'
 import {
-  COMPACT_FIELD_HEIGHT,
-  CompactSelect,
-  quietControl
-} from './compact-select'
-
-const SIZE_FIELD_WIDTH = '72px'
-
-const SizeField = ({ name, label, value, disabled, onChange }) => (
-  <Box
-    as='input'
-    type='number'
-    inputMode='numeric'
-    name={name}
-    aria-label={label}
-    min={SIZE_LIMITS.min}
-    max={SIZE_LIMITS.max}
-    value={value}
-    disabled={disabled}
-    onChange={event => onChange(name, event.target.value)}
-    css={theme({
-      ...quietControl,
-      width: SIZE_FIELD_WIDTH,
-      px: 2,
-      color: 'black',
-      bg: 'gray1',
-      fontVariantNumeric: 'tabular-nums',
-      '&:disabled': { color: 'black40', bg: 'gray0' }
-    })}
-  />
-)
+  CUSTOM_SIZE,
+  FORMAT_OPTIONS,
+  presetFor,
+  SCALE_OPTIONS,
+  SIZE_PRESETS
+} from '../shared'
+import { COMPACT_FIELD_HEIGHT, CompactSelect } from './compact-select'
 
 const BarSelect = ({ label, value, options, onChange }) => (
   <CompactSelect
@@ -55,7 +29,34 @@ const BarSelect = ({ label, value, options, onChange }) => (
   </CompactSelect>
 )
 
-export const OutputBar = ({ options, changeOption }) => (
+const sizeLabel = ({ width, height }) => `${width} × ${height}`
+
+const SizeSelect = ({ options, changeSize }) => {
+  const preset = presetFor(options)
+  return (
+    <CompactSelect
+      aria-label='Image size'
+      value={preset ? preset.value : CUSTOM_SIZE}
+      onChange={event =>
+        changeSize(
+          SIZE_PRESETS.find(({ value }) => value === event.target.value)
+        )}
+    >
+      {!preset && (
+        <option value={CUSTOM_SIZE} disabled>
+          Custom · {sizeLabel(options)}
+        </option>
+      )}
+      {SIZE_PRESETS.map(item => (
+        <option key={item.value} value={item.value}>
+          {item.label} · {sizeLabel(item)}
+        </option>
+      ))}
+    </CompactSelect>
+  )
+}
+
+export const OutputBar = ({ options, changeOption, changeSize }) => (
   <PaneBar>
     <Flex
       as='fieldset'
@@ -74,28 +75,7 @@ export const OutputBar = ({ options, changeOption }) => (
       <Box as='legend' css={visuallyHiddenCss}>
         Image settings
       </Box>
-      <Flex css={theme({ alignItems: 'center', gap: 1 })}>
-        <SizeField
-          name='width'
-          label='Width in pixels'
-          value={options.width}
-          onChange={changeOption}
-        />
-        <Text
-          as='span'
-          aria-hidden
-          css={theme({ color: 'black40', fontSize: 0 })}
-        >
-          ×
-        </Text>
-        <SizeField
-          name='height'
-          label='Height in pixels'
-          value={options.height}
-          disabled={options.fullPage}
-          onChange={changeOption}
-        />
-      </Flex>
+      <SizeSelect options={options} changeSize={changeSize} />
       <Flex
         as='label'
         css={theme({

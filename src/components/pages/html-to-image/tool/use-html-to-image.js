@@ -52,6 +52,14 @@ export const useHtmlToImage = () => {
     [invalidate]
   )
 
+  const changeSize = useCallback(
+    ({ width, height }) => {
+      setOptions(previous => ({ ...previous, width, height }))
+      invalidate()
+    },
+    [invalidate]
+  )
+
   const pickTemplate = useCallback(
     value => {
       const picked = TEMPLATES.find(item => item.value === value)
@@ -104,6 +112,7 @@ export const useHtmlToImage = () => {
     isLoading,
     changeHtml,
     changeOption,
+    changeSize,
     pickTemplate,
     generate
   }

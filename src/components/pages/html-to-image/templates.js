@@ -182,7 +182,7 @@ export const TEMPLATES = [
     value: 'receipt',
     label: 'Receipt',
     html: RECEIPT,
-    options: { width: 600, height: 400, fullPage: true }
+    options: { width: 1080, height: 1350, fullPage: true }
   }
 ]
 

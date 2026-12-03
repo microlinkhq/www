@@ -5,6 +5,11 @@ import HtmlToImagePage, {
   Head
 } from '../../../../src/pages/tools/html-to-image'
 import { STEPS } from '../../../../src/components/pages/html-to-image/how-it-works'
+import {
+  presetFor,
+  SIZE_PRESETS
+} from '../../../../src/components/pages/html-to-image/shared'
+import { TEMPLATES } from '../../../../src/components/pages/html-to-image/templates'
 import { decodeEntities } from '../../../../src/helpers/og-card-metadata'
 import { fullTitle } from '../../../../src/helpers/full-title'
 import { renderMarkup } from '../../../utils/render-markup'
@@ -116,6 +121,26 @@ describe('html to image page', () => {
     expect(markup).toMatch(
       /<label[^>]*><input type="checkbox"[^>]*\/>Fit height<\/label>/
     )
+  })
+
+  test('the size menu offers the social presets and starts on Open Graph', () => {
+    const markup = pageMarkup()
+    const menu = markup.match(
+      /<select[^>]*aria-label="Image size"[^>]*>(.*?)<\/select>/s
+    )
+    expect(menu).not.toBeNull()
+    for (const { label, width, height } of SIZE_PRESETS) {
+      expect(textOf(menu[1])).toContain(`${label} · ${width} × ${height}`)
+    }
+    expect(menu[1]).not.toContain('Custom')
+    expect(markup).not.toMatch(/aria-label="Width in pixels"/)
+  })
+
+  test('every template size is a preset, so the menu never shows Custom on load', () => {
+    for (const { options } of TEMPLATES) {
+      expect(presetFor(options)).toBeDefined()
+    }
+    expect(presetFor({ width: 600, height: 400 })).toBeUndefined()
   })
 
   test('the API example never sends script tags, which the API firewall blocks', () => {

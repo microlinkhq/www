@@ -14,7 +14,7 @@ export const STEPS = [
     icon: Settings,
     title: 'Set the size',
     description:
-      'Pick the width and height in pixels, 1x or 2x pixel density, and PNG, JPG or WebP.'
+      'Pick a social size like Open Graph, X or Instagram, 1x or 2x pixel density, and PNG, JPG or WebP.'
   },
   {
     icon: Sparkles,

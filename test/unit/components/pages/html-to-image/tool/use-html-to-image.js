@@ -178,6 +178,15 @@ describe('useHtmlToImage', () => {
     expect(view.options.scale).toBe(1)
   })
 
+  test('a size preset sets width and height together and drops the image', async () => {
+    await mount()
+    await run(() => view.generate())
+    await settle(0, 'resolve', IMAGE)
+    await run(() => view.changeSize({ width: 1080, height: 1920 }))
+    expect(view.options).toMatchObject({ width: 1080, height: 1920 })
+    expect(view.image).toBe(null)
+  })
+
   test('picking a template loads its HTML and size', async () => {
     const receipt = TEMPLATES.find(({ value }) => value === 'receipt')
     await mount()

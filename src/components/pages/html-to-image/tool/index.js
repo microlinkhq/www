@@ -55,6 +55,7 @@ export const HtmlToImageTool = () => {
             error={state.error}
             isLoading={state.isLoading}
             changeOption={state.changeOption}
+            changeSize={state.changeSize}
             onRetry={handleRetry}
           />
         </PaneSlot>
