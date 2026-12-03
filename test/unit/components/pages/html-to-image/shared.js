@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 
 import {
   aspectRatioLabel,
+  presetFor,
   readTemplateParam,
   SIZE_PRESETS,
   templateHref,
@@ -16,9 +17,19 @@ describe('aspectRatioLabel', () => {
     [1080, 1920, '9:16'],
     [1000, 1500, '2:3'],
     [1200, 630, '1.9:1'],
-    [1200, 627, '1.9:1']
+    [1200, 627, '1.9:1'],
+    [1700, 100, '17.0:1']
   ])('%i × %i is %s', (width, height, label) => {
     expect(aspectRatioLabel({ width, height })).toBe(label)
+  })
+})
+
+describe('presetFor', () => {
+  test('matches a preset only when both sides match', () => {
+    expect(presetFor({ width: 1200, height: 627 }).value).toBe('linkedin')
+    expect(presetFor({ width: '1200', height: '630' }).value).toBe('open-graph')
+    expect(presetFor({ width: 1200, height: 100 })).toBeUndefined()
+    expect(presetFor({ width: 100, height: 630 })).toBeUndefined()
   })
 })
 

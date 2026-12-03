@@ -17,20 +17,32 @@ import { useElementSize } from './use-element-size'
 const THUMBNAIL_RATIO = '1200 / 630'
 const TOOL_ID = 'tool'
 
-const isPlainClick = event =>
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+
+export const scrollBehavior = () =>
+  globalThis.matchMedia?.(REDUCED_MOTION_QUERY).matches === true
+    ? 'auto'
+    : 'smooth'
+
+const scrollToTool = () => {
+  globalThis.document
+    ?.getElementById(TOOL_ID)
+    ?.scrollIntoView({ behavior: scrollBehavior() })
+}
+
+export const isPlainClick = event =>
   event.button === 0 &&
   !event.metaKey &&
   !event.ctrlKey &&
   !event.shiftKey &&
   !event.altKey
 
-const scrollToTool = () => {
-  const reduceMotion = globalThis.matchMedia?.(
-    '(prefers-reduced-motion: reduce)'
-  ).matches
-  globalThis.document
-    ?.getElementById(TOOL_ID)
-    ?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
+export const followTemplateLink = (event, template, onPick) => {
+  if (!isPlainClick(event)) return
+  event.preventDefault()
+  if (!canReplaceHtml(template)) return
+  onPick()
+  scrollToTool()
 }
 
 const TemplateThumbnail = ({ html, width, height }) => {
@@ -80,13 +92,8 @@ const TemplateCard = ({ item, template, onPick }) => (
   <Box
     as='a'
     href={templateHref(item.value)}
-    onClick={event => {
-      if (!isPlainClick(event)) return
-      event.preventDefault()
-      if (!canReplaceHtml(template)) return
-      onPick(item.value)
-      scrollToTool()
-    }}
+    onClick={event =>
+      followTemplateLink(event, template, () => onPick(item.value))}
     css={theme({
       display: 'flex',
       flexDirection: 'column',

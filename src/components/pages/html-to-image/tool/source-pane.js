@@ -54,10 +54,12 @@ const PlainEditor = styled.textarea`
   })}
 `
 
-const hasFinePointer = () =>
-  Boolean(globalThis.matchMedia?.(FINE_POINTER_QUERY).matches)
+export const hasFinePointer = () =>
+  globalThis.matchMedia?.(FINE_POINTER_QUERY).matches === true
 
-const generateOnShortcut = onSubmit => event => {
+export const wantsMonacoEditor = mounted => mounted && hasFinePointer()
+
+export const generateOnShortcut = onSubmit => event => {
   if (!(event.metaKey || event.ctrlKey) || event.key !== 'Enter') return
   event.preventDefault()
   onSubmit()
@@ -66,13 +68,25 @@ const generateOnShortcut = onSubmit => event => {
 export const canReplaceHtml = template =>
   template !== null || globalThis.confirm(REPLACE_EDITS_PROMPT)
 
+export const selectTemplate = (template, value, onPick) => {
+  if (canReplaceHtml(template)) onPick(value)
+}
+
+export const adoptPlainCaret = (editor, plain, activeElement) => {
+  if (!plain || plain !== activeElement) return
+  editor.setPosition(editor.getModel().getPositionAt(plain.selectionStart))
+  editor.focus()
+}
+
+export const focusOnInputError = (inputError, focus) => {
+  if (inputError) focus()
+}
+
 const TemplatePicker = ({ template, onPick }) => (
   <CompactSelect
     aria-label='Start from a template'
     value={template ?? CUSTOM_TEMPLATE}
-    onChange={event => {
-      if (canReplaceHtml(template)) onPick(event.target.value)
-    }}
+    onChange={event => selectTemplate(template, event.target.value, onPick)}
   >
     <option value={CUSTOM_TEMPLATE} disabled>
       Your HTML
@@ -91,11 +105,11 @@ const useEditorHandle = () => {
   const [monacoReady, setMonacoReady] = useState(false)
 
   const handleMonacoReady = useCallback(editor => {
-    const plain = plainRef.current
-    if (plain && plain === globalThis.document?.activeElement) {
-      editor.setPosition(editor.getModel().getPositionAt(plain.selectionStart))
-      editor.focus()
-    }
+    adoptPlainCaret(
+      editor,
+      plainRef.current,
+      globalThis.document?.activeElement
+    )
     monacoRef.current = editor
     setMonacoReady(true)
   }, [])
@@ -110,8 +124,7 @@ const useEditorHandle = () => {
 
 const Editor = ({ html, inputError, changeHtml, generate, handle }) => {
   const { handleMonacoReady } = handle
-  const mounted = useMounted()
-  const wantsMonaco = mounted && hasFinePointer()
+  const wantsMonaco = wantsMonacoEditor(useMounted())
 
   return (
     <>
@@ -192,7 +205,7 @@ export const SourcePane = ({
   const { focus } = handle
 
   useEffect(() => {
-    if (inputError) focus()
+    focusOnInputError(inputError, focus)
   }, [inputError, focus])
 
   return (

@@ -38,6 +38,12 @@ describe('fitScale', () => {
       fitScale({ width: 1200, height: 630 }, { width: 0, height: 0 })
     ).toBe(0)
   })
+
+  test('a pane with width and no height still fits the width', () => {
+    expect(
+      fitScale({ width: 1200, height: 630 }, { width: 600, height: 0 })
+    ).toBe(0.5)
+  })
 })
 
 describe('describeImage', () => {
@@ -63,6 +69,30 @@ describe('statusMessage', () => {
 
   test('is empty while editing', () => {
     expect(statusMessage({})).toBe('')
+  })
+
+  test('an error wins over a stale image', () => {
+    expect(
+      statusMessage({
+        error: { code: 'EHTMLTOOLARGE' },
+        image: { width: 2400, height: 1260, format: 'png' }
+      })
+    ).toBe('HTML too large')
+  })
+
+  test('loading wins over an error', () => {
+    expect(
+      statusMessage({
+        isLoading: true,
+        error: { code: 'EHTMLRENDER' }
+      })
+    ).toBe('Rendering in a real browser…')
+  })
+
+  test('names a finished image', () => {
+    expect(
+      statusMessage({ image: { width: 2400, height: 1260, format: 'png' } })
+    ).toBe('Image ready: 2,400 × 1,260 px · PNG')
   })
 })
 
@@ -100,5 +130,32 @@ describe('OutputPane', () => {
 
   test('without an error there is no dialog', () => {
     expect(render({})).not.toContain('role="dialog"')
+  })
+
+  test('the idle preview is hidden until the pane is measured', () => {
+    const markup = render({})
+    expect(markup).toContain('Live preview. Generate to render it in Chrome.')
+    expect(markup).toContain('visibility:hidden')
+    expect(markup).not.toContain('visibility:visible')
+  })
+
+  test('loading is announced in the status and the footer', () => {
+    const markup = render({ isLoading: true })
+    expect(markup.split('Rendering in a real browser…')).toHaveLength(3)
+  })
+
+  test('a rendered image replaces the preview and can be downloaded', () => {
+    const markup = render({
+      image: {
+        src: 'data:image/png;base64,AAA',
+        format: 'png',
+        width: 2400,
+        height: 1260
+      }
+    })
+    expect(markup).toContain('Image ready: 2,400 × 1,260 px · PNG')
+    expect(markup).toContain('download="html-to-image.png"')
+    expect(markup).not.toContain('Live preview of your HTML')
+    expect(markup).not.toContain('Live preview. Generate')
   })
 })

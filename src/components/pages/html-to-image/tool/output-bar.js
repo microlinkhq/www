@@ -31,16 +31,23 @@ const BarSelect = ({ label, value, options, onChange }) => (
 
 const sizeLabel = ({ width, height }) => `${width} × ${height}`
 
+export const applyScale = (value, changeOption) => {
+  changeOption('scale', Number(value))
+}
+
+export const applySize = (value, changeSize) => {
+  const preset = SIZE_PRESETS.find(item => item.value === value)
+  if (!preset) return
+  changeSize(preset)
+}
+
 const SizeSelect = ({ options, changeSize }) => {
   const preset = presetFor(options)
   return (
     <CompactSelect
       aria-label='Image size'
       value={preset ? preset.value : CUSTOM_SIZE}
-      onChange={event =>
-        changeSize(
-          SIZE_PRESETS.find(({ value }) => value === event.target.value)
-        )}
+      onChange={event => applySize(event.target.value, changeSize)}
     >
       {!preset && (
         <option value={CUSTOM_SIZE} disabled>
@@ -103,7 +110,7 @@ export const OutputBar = ({ options, changeOption, changeSize }) => (
         label='Pixel density'
         value={options.scale}
         options={SCALE_OPTIONS}
-        onChange={value => changeOption('scale', Number(value))}
+        onChange={value => applyScale(value, changeOption)}
       />
       <BarSelect
         label='Format'

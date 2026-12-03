@@ -172,6 +172,24 @@ describe('renderHtml', () => {
     vi.spyOn(microlink, 'request').mockResolvedValue({ data: {} })
     const error = await renderHtml(HTML).catch(err => err)
     expect(error.code).toBe(RENDER_FAILED_CODE)
+    expect(error.message).toBe('The HTML could not be rendered.')
+  })
+
+  test('a rejected function with a string value is not an image', async () => {
+    vi.spyOn(microlink, 'request').mockResolvedValue({
+      data: { function: { isFulfilled: false, value: 'not-an-image' } }
+    })
+    const error = await renderHtml(HTML).catch(err => err)
+    expect(error.code).toBe(RENDER_FAILED_CODE)
+    expect(error.message).toBe('The HTML could not be rendered.')
+  })
+
+  test('an empty function error message uses the fallback', async () => {
+    vi.spyOn(microlink, 'request').mockResolvedValue({
+      data: { function: { isFulfilled: false, value: { message: '' } } }
+    })
+    const error = await renderHtml(HTML).catch(err => err)
+    expect(error.message).toBe('The HTML could not be rendered.')
   })
 })
 

@@ -123,6 +123,14 @@ describe('html to image page', () => {
     )
   })
 
+  test('previews stay hidden until their frame is measured', () => {
+    const iframes = pageMarkup().match(/<iframe\b[^>]*>/g) ?? []
+    expect(iframes).toHaveLength(1 + TEMPLATES.length)
+    for (const iframe of iframes) {
+      expect(iframe).toContain('visibility:hidden')
+    }
+  })
+
   test('the gallery links every template into the tool', () => {
     const markup = pageMarkup()
     const start = markup.indexOf('id="templates"')
