@@ -1,7 +1,12 @@
 import { DashedGridOverlay } from 'components/patterns/DashedGridOverlay'
 import React from 'react'
 import styled, { keyframes } from 'styled-components'
-import { Check as CheckIcon, X as XIcon } from 'lucide-react'
+import {
+  Check as CheckIcon,
+  Film as FilmIcon,
+  MousePointerClick as MousePointerClickIcon,
+  X as XIcon
+} from 'lucide-react'
 
 import Box from 'components/elements/Box'
 import { Button } from 'components/elements/Button/Button'
@@ -668,6 +673,20 @@ const CAPABILITIES = [
     description:
       'Strip ads, trackers, and consent banners automatically so screenshots and previews stay clean and consistent.',
     href: '/features/adblock'
+  },
+  {
+    icon: <MousePointerClickIcon size={20} aria-hidden='true' />,
+    title: 'Browser automation',
+    description:
+      'Click elements, scroll, wait for selectors, or run your own JavaScript before the page is captured.',
+    href: '/features/automation'
+  },
+  {
+    icon: <FilmIcon size={20} aria-hidden='true' />,
+    title: 'Animated screenshots',
+    description:
+      'Record any page as an MP4 video to capture animations, transitions, and live content.',
+    href: '/docs/api/parameters/screenshot/animated'
   }
 ]
 
