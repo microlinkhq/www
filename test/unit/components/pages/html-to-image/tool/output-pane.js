@@ -1,8 +1,14 @@
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { ThemeProvider } from 'styled-components'
 import { describe, expect, test } from 'vitest'
+
+import themeSpec from '../../../../../../src/theme'
 
 import {
   describeImage,
   fitScale,
+  OutputPane,
   statusMessage
 } from '../../../../../../src/components/pages/html-to-image/tool/output-pane'
 
@@ -57,5 +63,41 @@ describe('statusMessage', () => {
 
   test('is empty while editing', () => {
     expect(statusMessage({})).toBe('')
+  })
+})
+
+describe('OutputPane', () => {
+  const render = props =>
+    renderToStaticMarkup(
+      createElement(
+        ThemeProvider,
+        { theme: themeSpec },
+        createElement(OutputPane, {
+          html: '<h1>Hi</h1>',
+          options: { width: 1200, height: 630, scale: 2, format: 'png' },
+          image: null,
+          error: null,
+          isLoading: false,
+          changeOption: () => {},
+          changeSize: () => {},
+          onRetry: () => {},
+          ...props
+        })
+      )
+    )
+
+  test('an error overlays the preview instead of replacing it', () => {
+    const markup = render({
+      error: { code: 'EFATAL', message: 'The browser crashed.' }
+    })
+    expect(markup).toContain('Live preview of your HTML')
+    expect(markup).toContain('Try again')
+    expect(markup.indexOf('Live preview of your HTML')).toBeLessThan(
+      markup.indexOf('Try again')
+    )
+  })
+
+  test('without an error there is no overlay', () => {
+    expect(render({})).not.toContain('Try again')
   })
 })

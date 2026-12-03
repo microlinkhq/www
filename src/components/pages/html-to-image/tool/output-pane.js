@@ -110,6 +110,37 @@ const RenderedImage = ({ image, bounds }) => {
   )
 }
 
+const ErrorOverlay = ({ error, onRetry }) => (
+  <Flex
+    css={theme({
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
+      overflowY: 'auto',
+      overscrollBehavior: 'contain',
+      p: [3, 3, 4, 4],
+      bg: 'white60',
+      backdropFilter: 'blur(4px)'
+    })}
+  >
+    <Flex
+      css={theme({
+        justifyContent: 'center',
+        maxWidth: '100%',
+        m: 'auto',
+        p: [3, 3, 4, 4],
+        bg: 'white',
+        borderRadius: 3,
+        boxShadow: 3
+      })}
+    >
+      <ToolError error={error} onRetry={onRetry} source='html-to-image' />
+    </Flex>
+  </Flex>
+)
+
 const DownloadLink = ({ image }) => (
   <Button as='a' href={image.src} download={imageFilename(image.format)}>
     Download {FORMAT_LABELS[image.format]}
@@ -166,15 +197,6 @@ export const OutputPane = ({
             <Box role='status' aria-live='polite' css={visuallyHiddenCss}>
               {statusMessage({ image, error, isLoading })}
             </Box>
-            {error && (
-              <Box css={theme({ pb: 4 })}>
-                <ToolError
-                  error={error}
-                  onRetry={onRetry}
-                  source='html-to-image'
-                />
-              </Box>
-            )}
             {image
               ? (
                 <RenderedImage image={image} bounds={bounds} />
@@ -189,6 +211,7 @@ export const OutputPane = ({
                 )}
           </Flex>
         </Box>
+        {error && <ErrorOverlay error={error} onRetry={onRetry} />}
       </PaneBody>
       <PaneFooter>
         <Text
