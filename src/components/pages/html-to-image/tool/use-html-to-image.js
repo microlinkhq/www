@@ -1,0 +1,102 @@
+import { useCallback, useRef, useState } from 'react'
+import { useForcedError } from 'components/hook/use-forced-error'
+import { trackEvent } from 'helpers/gtag'
+import { normalizeApiError } from 'helpers/api-error'
+import { renderHtml, toRenderOptions } from 'helpers/html-to-image'
+import { DEFAULT_TEMPLATE, TEMPLATES } from '../templates'
+import { GENERATE_EVENT } from '../shared'
+
+export const EMPTY_HTML = 'Paste some HTML to turn into an image.'
+export const RENDER_FAILED = 'The HTML could not be rendered.'
+
+const initialOptions = () => ({
+  ...toRenderOptions(),
+  ...DEFAULT_TEMPLATE.options
+})
+
+export const useHtmlToImage = () => {
+  const [html, setHtml] = useState(DEFAULT_TEMPLATE.html)
+  const [template, setTemplate] = useState(DEFAULT_TEMPLATE.value)
+  const [options, setOptions] = useState(initialOptions)
+  const [image, setImage] = useState(null)
+  const [error, setError] = useState(null)
+  const [inputError, setInputError] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
+  const shownError = useForcedError(error)
+  const requestIdRef = useRef(0)
+
+  const invalidate = useCallback(() => {
+    requestIdRef.current += 1
+    setImage(null)
+    setError(null)
+    setIsLoading(false)
+  }, [])
+
+  const changeHtml = useCallback(
+    value => {
+      setHtml(value)
+      setTemplate(null)
+      setInputError('')
+      invalidate()
+    },
+    [invalidate]
+  )
+
+  const changeOption = useCallback(
+    (name, value) => {
+      setOptions(previous => ({ ...previous, [name]: value }))
+      invalidate()
+    },
+    [invalidate]
+  )
+
+  const pickTemplate = useCallback(
+    value => {
+      const picked = TEMPLATES.find(item => item.value === value)
+      if (!picked) return
+      setTemplate(picked.value)
+      setHtml(picked.html)
+      setOptions(previous => ({ ...previous, ...picked.options }))
+      setInputError('')
+      invalidate()
+    },
+    [invalidate]
+  )
+
+  const generate = useCallback(async () => {
+    if (!html.trim()) {
+      setInputError(EMPTY_HTML)
+      return
+    }
+    trackEvent(GENERATE_EVENT)
+    const requestId = ++requestIdRef.current
+    setInputError('')
+    setError(null)
+    setImage(null)
+    setIsLoading(true)
+    try {
+      const rendered = await renderHtml(html, options)
+      if (requestId === requestIdRef.current) setImage(rendered)
+    } catch (err) {
+      if (requestId === requestIdRef.current) {
+        setError(normalizeApiError.fromMql(err, RENDER_FAILED))
+      }
+    } finally {
+      if (requestId === requestIdRef.current) setIsLoading(false)
+    }
+  }, [html, options])
+
+  return {
+    html,
+    template,
+    options,
+    image,
+    error: shownError,
+    inputError,
+    isLoading,
+    changeHtml,
+    changeOption,
+    pickTemplate,
+    generate
+  }
+}

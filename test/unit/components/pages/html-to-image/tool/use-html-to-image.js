@@ -1,0 +1,171 @@
+import { act, createElement } from 'react'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+
+import { trackEvent } from 'helpers/gtag'
+import {
+  EMPTY_HTML,
+  RENDER_FAILED,
+  useHtmlToImage
+} from '../../../../../../src/components/pages/html-to-image/tool/use-html-to-image'
+import {
+  DEFAULT_TEMPLATE,
+  TEMPLATES
+} from '../../../../../../src/components/pages/html-to-image/templates'
+import { GENERATE_EVENT } from '../../../../../../src/components/pages/html-to-image/shared'
+import { createHeadlessRoot } from '../../../../../utils/headless-root'
+
+vi.mock('helpers/html-to-image', async importOriginal => ({
+  ...(await importOriginal()),
+  renderHtml: (html, options) => globalThis.__renderHtml(html, options)
+}))
+
+vi.mock('helpers/gtag', () => ({ trackEvent: vi.fn() }))
+
+const IMAGE = { src: 'data:image/png;base64,AAA', format: 'png' }
+const OTHER_IMAGE = { src: 'data:image/png;base64,BBB', format: 'png' }
+
+describe('useHtmlToImage', () => {
+  let root
+  let view
+  let requests
+
+  const Probe = () => {
+    view = useHtmlToImage()
+    return null
+  }
+
+  const mount = () => act(async () => root.render(createElement(Probe)))
+  const run = fn =>
+    act(async () => {
+      fn()
+    })
+  const settle = (index, how, value) =>
+    act(async () => requests[index][how](value))
+
+  beforeEach(() => {
+    requests = []
+    vi.stubGlobal(
+      '__renderHtml',
+      (html, options) =>
+        new Promise((resolve, reject) =>
+          requests.push({ html, options, resolve, reject })
+        )
+    )
+    root = createHeadlessRoot({ window: { location: { search: '' } } })
+  })
+
+  afterEach(async () => {
+    await act(async () => root.unmount())
+    vi.unstubAllGlobals()
+    vi.clearAllMocks()
+  })
+
+  test('starts from the social card template at its size', async () => {
+    await mount()
+    expect(view.html).toBe(DEFAULT_TEMPLATE.html)
+    expect(view.template).toBe(DEFAULT_TEMPLATE.value)
+    expect(view.options).toEqual({
+      width: 1200,
+      height: 630,
+      scale: 2,
+      format: 'png',
+      fullPage: false
+    })
+    expect(view.isLoading).toBe(false)
+  })
+
+  test('asks for HTML when the field is empty', async () => {
+    await mount()
+    await run(() => view.changeHtml('   '))
+    await run(() => view.generate())
+    expect(view.inputError).toBe(EMPTY_HTML)
+    expect(requests).toHaveLength(0)
+    expect(trackEvent).not.toHaveBeenCalled()
+  })
+
+  test('renders the HTML with the chosen options', async () => {
+    await mount()
+    await run(() => view.changeOption('format', 'webp'))
+    await run(() => view.generate())
+    expect(view.isLoading).toBe(true)
+    expect(trackEvent).toHaveBeenCalledWith(GENERATE_EVENT)
+    expect(requests[0].html).toBe(DEFAULT_TEMPLATE.html)
+    expect(requests[0].options).toMatchObject({ format: 'webp', scale: 2 })
+
+    await settle(0, 'resolve', IMAGE)
+    expect(view.image).toBe(IMAGE)
+    expect(view.isLoading).toBe(false)
+  })
+
+  test('shows the render error and stops loading', async () => {
+    await mount()
+    await run(() => view.generate())
+    await settle(0, 'reject', { code: 'EHTMLRENDER', message: 'boom' })
+    expect(view.error).toMatchObject({ code: 'EHTMLRENDER', message: 'boom' })
+    expect(view.isLoading).toBe(false)
+  })
+
+  test('falls back to a plain message when the error has none', async () => {
+    await mount()
+    await run(() => view.generate())
+    await settle(0, 'reject', {})
+    expect(view.error.message).toBe(RENDER_FAILED)
+  })
+
+  test('a newer render wins over a slower older one', async () => {
+    await mount()
+    await run(() => view.generate())
+    await run(() => view.generate())
+    await settle(1, 'resolve', OTHER_IMAGE)
+    await settle(0, 'resolve', IMAGE)
+    expect(view.image).toBe(OTHER_IMAGE)
+    expect(view.isLoading).toBe(false)
+  })
+
+  test('the stale render never clears the newer spinner', async () => {
+    await mount()
+    await run(() => view.generate())
+    await run(() => view.generate())
+    await settle(0, 'reject', { message: 'late' })
+    expect(view.isLoading).toBe(true)
+    expect(view.error).toBe(null)
+  })
+
+  test('editing the HTML drops the image and an in-flight render', async () => {
+    await mount()
+    await run(() => view.generate())
+    await run(() => view.changeHtml('<h1>New</h1>'))
+    expect(view.isLoading).toBe(false)
+    expect(view.template).toBe(null)
+    await settle(0, 'resolve', IMAGE)
+    expect(view.image).toBe(null)
+  })
+
+  test('changing an option drops the rendered image', async () => {
+    await mount()
+    await run(() => view.generate())
+    await settle(0, 'resolve', IMAGE)
+    await run(() => view.changeOption('scale', 1))
+    expect(view.image).toBe(null)
+    expect(view.options.scale).toBe(1)
+  })
+
+  test('picking a template loads its HTML and size', async () => {
+    const receipt = TEMPLATES.find(({ value }) => value === 'receipt')
+    await mount()
+    await run(() => view.changeOption('format', 'jpeg'))
+    await run(() => view.pickTemplate('receipt'))
+    expect(view.html).toBe(receipt.html)
+    expect(view.template).toBe('receipt')
+    expect(view.options).toMatchObject({
+      ...receipt.options,
+      format: 'jpeg'
+    })
+  })
+
+  test('ignores an unknown template', async () => {
+    await mount()
+    await run(() => view.pickTemplate('nope'))
+    expect(view.template).toBe(DEFAULT_TEMPLATE.value)
+  })
+})

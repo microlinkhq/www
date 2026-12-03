@@ -1,0 +1,116 @@
+import React from 'react'
+import { afterEach, describe, expect, test, vi } from 'vitest'
+
+import HtmlToImagePage, {
+  Head
+} from '../../../../src/pages/tools/html-to-image'
+import { STEPS } from '../../../../src/components/pages/html-to-image/how-it-works'
+import { decodeEntities } from '../../../../src/helpers/og-card-metadata'
+import { fullTitle } from '../../../../src/helpers/full-title'
+import { renderMarkup } from '../../../utils/render-markup'
+
+vi.mock('components/patterns/Layout', () => ({
+  default: ({ children }) => children
+}))
+vi.mock('helpers/gtag', () => ({ trackEvent: () => {} }))
+vi.mock('components/elements/Meta/Meta', () => ({
+  default: props => {
+    globalThis.__metaProps = props
+    return null
+  }
+}))
+vi.mock(
+  'components/patterns/MultiCodeEditor/MultiCodeEditorInteractive',
+  () => ({
+    default: ({ mqlCode }) => <pre data-mql>{JSON.stringify(mqlCode)}</pre>
+  })
+)
+
+const PAGE_URL = '/tools/html-to-image'
+const CONTACT_QUESTION = 'Other questions?'
+const EM_DASH = '—'
+const TITLE_MAX_LENGTH = 60
+const SITE_NAME = 'Microlink'
+
+const textOf = html =>
+  decodeEntities(html.replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim()
+
+const metaProps = () => {
+  renderMarkup(<Head />, { url: PAGE_URL })
+  return globalThis.__metaProps
+}
+
+const schemaOf = type =>
+  metaProps().structured.find(node => node['@type'] === type)
+
+const pageMarkup = () => renderMarkup(<HtmlToImagePage />, { url: PAGE_URL })
+
+const faqSection = markup => {
+  const start = markup.indexOf('id="faq"')
+  expect(start).toBeGreaterThan(-1)
+  return markup.slice(start)
+}
+
+const visibleQuestions = markup =>
+  [...faqSection(markup).matchAll(/<h3[^>]*>(.*?)<\/h3>/gs)].map(([, inner]) =>
+    textOf(inner)
+  )
+
+afterEach(() => {
+  delete globalThis.__metaProps
+})
+
+describe('html to image page', () => {
+  test('the title names the query and fits the search result', () => {
+    const { title, noSuffix } = metaProps()
+    const rendered = fullTitle({ title, name: SITE_NAME, noSuffix })
+    expect(rendered).toBe(
+      'HTML to Image Converter: PNG, JPG and WebP - Microlink'
+    )
+    expect(rendered.length).toBeLessThanOrEqual(TITLE_MAX_LENGTH)
+  })
+
+  test('the hero heading is the query', () => {
+    expect(pageMarkup()).toMatch(/<h1[^>]*>HTML to image converter<\/h1>/)
+  })
+
+  test('FAQ schema lists every visible question except the contact one', () => {
+    const schemaNames = schemaOf('FAQPage').mainEntity.map(({ name }) => name)
+    const rendered = visibleQuestions(pageMarkup())
+    expect(rendered).toContain(CONTACT_QUESTION)
+    expect(schemaNames).toEqual(rendered.filter(q => q !== CONTACT_QUESTION))
+  })
+
+  test('HowTo schema follows the steps shown on the page', () => {
+    const steps = schemaOf('HowTo').step.map(({ name }) => name)
+    expect(steps).toEqual(STEPS.map(({ title }) => title))
+    const markup = textOf(pageMarkup()).toLowerCase()
+    for (const name of steps) expect(markup).toContain(name.toLowerCase())
+  })
+
+  test('the tool starts with the template, the live preview and one generate action', () => {
+    const markup = pageMarkup()
+    expect(markup).toContain('title="Live preview of your HTML"')
+    expect(markup).toContain('sandbox="allow-scripts"')
+    expect(markup).toMatch(/<textarea[^>]*id="html-to-image-source"/)
+    const submits = markup.match(/<button[^>]*type="submit"[^>]*>/g)
+    expect(submits).toHaveLength(1)
+  })
+
+  test('the API example never sends script tags, which the API firewall blocks', () => {
+    const example = JSON.parse(
+      decodeEntities(pageMarkup().match(/<pre data-mql[^>]*>(.*?)<\/pre>/s)[1])
+    )
+    expect(example.markup).not.toMatch(/<script/i)
+    expect(example.function).toContain('page.setContent(markup)')
+  })
+
+  test('no em dash in the page copy, title, description or schema', () => {
+    const { title, description, structured } = metaProps()
+    expect(textOf(pageMarkup())).not.toContain(EM_DASH)
+    expect(`${title} ${description}`).not.toContain(EM_DASH)
+    expect(JSON.stringify(structured)).not.toContain(EM_DASH)
+  })
+})

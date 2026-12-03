@@ -8,6 +8,20 @@ import {
 } from '../../../src/helpers/api-error.js'
 
 describe('getErrorMeta', () => {
+  it('names HTML that is too large and offers no retry', () => {
+    expect(getErrorMeta('EHTMLTOOLARGE')).toEqual({
+      title: 'HTML too large',
+      showRetry: false
+    })
+  })
+
+  it('names HTML the browser could not render and offers a retry', () => {
+    expect(getErrorMeta('EHTMLRENDER')).toEqual({
+      title: 'HTML could not be rendered',
+      showRetry: true
+    })
+  })
+
   it('names an unreachable account and offers a retry', () => {
     expect(getErrorMeta('EACCOUNT')).toEqual({
       title: 'Couldn\u2019t reach your account',
