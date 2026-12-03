@@ -19,7 +19,7 @@ export const ToolHero = ({ title, caption }) => (
     <Heading css={theme({ px: 3, maxWidth: layout.large })}>{title}</Heading>
     <Caption
       forwardedAs='h2'
-      css={theme({ pt: [2, 2, 3, 3], px: 3, maxWidth: layout.normal })}
+      css={theme({ pt: [2, 2, 3, 3], px: 3, maxWidth: layout.large })}
     >
       {caption}
     </Caption>
