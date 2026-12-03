@@ -30,7 +30,8 @@ import {
   FileText,
   PanelsTopLeft as LayoutIcon,
   Link as LinkIcon,
-  Link2
+  Link2,
+  Download as DownloadIcon
 } from 'lucide-react'
 import { Chrome as ChromeIcon } from 'components/icons/Chrome'
 import { Lighthouse as LighthouseIcon } from 'components/icons/Lighthouse'
@@ -394,6 +395,13 @@ export const NAVIGATION_SECTIONS = [
             actively: 'exact',
             description: 'Turn any URL into a rich card',
             icon: Link2
+          }),
+          createNavigationItem({
+            label: 'Video Downloader',
+            href: '/tools/video-downloader',
+            actively: 'exact',
+            description: 'Download the video from a link',
+            icon: DownloadIcon
           })
         ]
       },

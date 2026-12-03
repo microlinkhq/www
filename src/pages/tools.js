@@ -90,6 +90,12 @@ export const Head = () => (
               position: 10,
               url: 'https://microlink.io/tools/embed-url',
               name: 'Embed URL'
+            },
+            {
+              '@type': 'ListItem',
+              position: 11,
+              url: 'https://microlink.io/tools/video-downloader',
+              name: 'Video Downloader'
             }
           ]
         },
