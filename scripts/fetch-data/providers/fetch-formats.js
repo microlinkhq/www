@@ -47,7 +47,7 @@ const RATE_LIMITED = 429
 const SERVER_ERROR = 500
 const ACCOUNT_ERRORS = ['EAUTH', 'EPRO', 'ETTL']
 
-const isPassingFailure = ({ code, statusCode }) =>
+const isUnrelatedToFile = ({ code, statusCode }) =>
   statusCode === undefined ||
   statusCode === TARGET_UNREACHABLE ||
   statusCode === RATE_LIMITED ||
@@ -96,7 +96,7 @@ const requestFile = (fileUrl, type) =>
       status: err.statusCode,
       message: err.message
     })
-    return isPassingFailure(err) ? null : UNREAD
+    return isUnrelatedToFile(err) ? null : UNREAD
   })
 
 const collectFormats = async () => {
