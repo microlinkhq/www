@@ -42,8 +42,9 @@ When a function exceeds its plan limits, the API returns a descriptive error ins
 | `CpuTimeError`         | Function CPU time exceeded the plan limit                            |
 | `MemoryError`          | Function memory usage exceeded the plan limit                        |
 | `CodeSizeError`        | Function code exceeds the {FREE_PLAN_FUNCTION_CODE_SIZE} bytes free plan limit                 |
-| `ConcurrencyError`     | The same function is already running against the same URL without a key |
 | `OutgoingRequestError` | Function made a cross-origin network request on the free plan        |
+
+Running the same function against the same URL more than twice at once, without a key or with the free key, is not one of them: the whole request fails with [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) (HTTP 429).
 
 Each error message is plan-aware:
 

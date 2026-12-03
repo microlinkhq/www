@@ -56,7 +56,7 @@ These [Lighthouse configuration](https://github.com/GoogleChrome/lighthouse/blob
 - `output`: Report format: `json`, `html`, or `csv`.
 - `ignoreStatusCode`: Warn on an error status code instead of failing the run.
 - `disableFullPageScreenshot`: Skip the full-page screenshot. It is large, and capturing it can change the page.
-- `use passiveGathering`: Collect data without extra navigations or viewport changes.
+- `usePassiveGathering`: Collect data without extra navigations or viewport changes.
 - `maxWaitForFcp`: Milliseconds to wait for the first contentful paint. The run fails if nothing renders in time.
 - `maxWaitForLoad`: Milliseconds to wait for the page to load.
 - `pauseAfterFcpMs`: Milliseconds to wait after the first contentful paint before treating the page as loaded.
@@ -73,9 +73,9 @@ Any other setting is ignored.
   }
   }} />
 
-The Lighthouse settings that send request headers, `extraHeaders` and `emulatedUserAgent`, need a <ProBadge /> plan, the same as [headers](/docs/api/parameters/headers). Without one they are rejected with [EHEADERS](/docs/api/basics/error-codes#eheaders).
+The Lighthouse settings that send request headers, `extraHeaders` and `emulatedUserAgent`, need a <ProBadge /> plan, the same as [headers](/docs/api/parameters/headers). Without one they are rejected with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
 
-Pass `headers`, `proxy` and `authenticate` at the top level, not inside `insights.lighthouse`: nested, they are rejected with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
+Pass `headers` and `proxy` at the top level, not inside `insights.lighthouse`: nested, they are ignored.
 
 You can use `'preset'` to load a set of specific Lighthouse settings at once:
 

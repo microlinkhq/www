@@ -186,7 +186,7 @@ The function parameter is available on both free and pro plans with different re
 | Concurrency       | {FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests | Unlimited    |
 | Outgoing requests | Same-origin only                               | Unrestricted |
 
-When a limit is exceeded, the function returns `isFulfilled: false` with a descriptive error instead of failing the entire request:
+When a resource limit is exceeded, the function returns `isFulfilled: false` with a descriptive error instead of failing the entire request:
 
 ```json
 {
@@ -212,10 +212,11 @@ The resource error types are:
 | `CpuTimeError`         | Function CPU time exceeded the plan limit                            |
 | `MemoryError`          | Function memory usage exceeded the plan limit                        |
 | `CodeSizeError`        | Function code exceeds the {FREE_PLAN_FUNCTION_CODE_SIZE} bytes free plan limit                 |
-| `ConcurrencyError`     | The same function is already running against the same URL without a key |
 | `OutgoingRequestError` | Function made a cross-origin network request on the free plan        |
 
 Each error message is plan-aware and tells you the exact limit that was hit.
+
+Concurrency is the exception: on the free plan (with or without the free key), a third copy of the same function running at once against the same URL fails the whole request with [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) (HTTP 429).
 
 ## Compression
 

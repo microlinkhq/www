@@ -1,9 +1,9 @@
 ---
 title: 'html'
-description: 'Get the fully rendered HTML of any URL with the Microlink SDK, captured after JavaScript runs and optionally scoped to a CSS selector.'
+description: 'Get the rendered HTML of any URL with the Microlink SDK, optionally scoped to a CSS selector.'
 ---
 
-Fully rendered HTML, captured after JavaScript runs. It resolves to a string:
+The page HTML, rendered in a browser after JavaScript runs by default ([prerender](/docs/api/parameters/prerender) `'auto'` skips the browser for a known list of sites whose HTML is complete without it; pass `prerender: true` to force it). It resolves to a string:
 
 ```js
 const html = await microlink.html('https://example.com')

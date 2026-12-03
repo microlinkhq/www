@@ -14,7 +14,7 @@ Microlink API is exposed from two endpoints:
 All you need to do for accessing any of these endpoints it to hit them using HTTP GET method, nothing else.
 
 <MultiCodeEditorInteractive 
-  mqlCode={{ url: 'https://github.com/microlinkhq', headers: { userAgent: 'googlebot' } }} 
+  mqlCode={{ url: 'https://github.com/microlinkhq', waitUntil: 'domcontentloaded' }} 
 />
 
 <Figcaption children='Any additional API Parameter needs to be provided as query parameter.' />
@@ -22,7 +22,7 @@ All you need to do for accessing any of these endpoints it to hit them using HTT
 The endpoint accepts multiple query parameters. It doesn't matter if they are camel or snake case, both styles are supported.
 
 <MultiCodeEditorInteractive 
-  mqlCode={{ url: 'https://github.com/microlinkhq', headers: { user_agent: 'googlebot' } }} 
+  mqlCode={{ url: 'https://github.com/microlinkhq', wait_until: 'domcontentloaded' }} 
 />
 
 <Figcaption children='Provide the same API parameter but using snake_case has the same effect.' />
@@ -30,5 +30,5 @@ The endpoint accepts multiple query parameters. It doesn't matter if they are ca
 If you are using the [SDK](/docs/sdk/getting-started/overview), the endpoint is automatically determined in case you provide an API Key.
 
 <MultiCodeEditorInteractive 
-  mqlCode={{ url: 'https://github.com/microlinkhq', apiKey: 'YOUR_API_TOKEN', headers: { userAgent: 'googlebot' } }} 
+  mqlCode={{ url: 'https://github.com/microlinkhq', apiKey: 'YOUR_API_TOKEN', waitUntil: 'domcontentloaded' }} 
 />
