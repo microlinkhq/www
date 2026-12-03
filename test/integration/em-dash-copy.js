@@ -3,7 +3,7 @@ import path from 'node:path'
 import { expect, test } from 'vitest'
 
 const SOURCE_DIR = 'src'
-const SOURCE_FILE = /\.(js|md|mdx)$/
+const SOURCE_FILE = /\.(js|jsx|json|md|mdx)$/
 const PUBLISHED_COPY = ['static/llms.txt']
 const EM_DASH = '—'
 const MIN_SCANNED_FILES = 1000
@@ -41,12 +41,31 @@ export const emDashLines = source =>
     .split('\n')
     .flatMap((line, index) => (line.includes(EM_DASH) ? [index + 1] : []))
 
+const filesUnder = dir =>
+  fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    const file = path.join(dir, entry.name)
+    if (entry.isDirectory()) return filesUnder(file)
+    return [file]
+  })
+
+const COPY_ROOTS = ['src/pages', 'src/components', 'src/content']
+
 test('the scan reaches pages, components and docs', () => {
   const files = sourceFiles(SOURCE_DIR)
   expect(files.length).toBeGreaterThan(MIN_SCANNED_FILES)
   for (const area of ['src/pages/', 'src/components/', 'src/content/docs/']) {
     expect(files.some(file => file.startsWith(area))).toBe(true)
   }
+})
+
+test('the scan covers every extension those trees contain', () => {
+  const extensions = COPY_ROOTS.flatMap(filesUnder).map(file =>
+    path.extname(file)
+  )
+  for (const extension of new Set(extensions)) {
+    expect(SOURCE_FILE.test(`page${extension}`)).toBe(true)
+  }
+  expect(SOURCE_FILE.test('guide.mdx')).toBe(true)
 })
 
 test('copy is told apart from comments and missing value marks', () => {
