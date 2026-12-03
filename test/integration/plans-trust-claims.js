@@ -23,7 +23,7 @@ const WRONG_CLAIMS = {
     String.raw`\bfree tier covers the whole${SPACE}API\b`
   ],
   'a hard-coded request volume': [
-    String.raw`\b641M\+?`,
+    String.raw`\b641M`,
     String.raw`\+700M requests`
   ],
   'the uptime SLA applies to every plan': [
@@ -92,14 +92,14 @@ const isScanned = file =>
   /\.(jsx?|md)$/.test(file) &&
   !UNREVIEWED_RECORDS.some(record => file.startsWith(record))
 
+const read = file => fs.readFileSync(file, 'utf8')
+
 const SOURCES = execFileSync('git', ['ls-files', '-z', '--', 'src'], {
   encoding: 'utf8'
 })
   .split('\0')
   .filter(isScanned)
-  .map(file => ({ file, source: fs.readFileSync(file, 'utf8') }))
-
-const read = file => fs.readFileSync(file, 'utf8')
+  .map(file => ({ file, source: read(file) }))
 
 test('no page repeats a plan or trust claim the product does not back', () => {
   const found = SOURCES.flatMap(({ file, source }) => {
