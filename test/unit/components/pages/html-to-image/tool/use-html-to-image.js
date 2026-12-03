@@ -112,6 +112,16 @@ describe('useHtmlToImage', () => {
     expect(view.isLoading).toBe(false)
   })
 
+  test('dismissing the error closes it and keeps the HTML', async () => {
+    await mount()
+    const html = view.html
+    await run(() => view.generate())
+    await settle(0, 'reject', { code: 'EHTMLRENDER', message: 'boom' })
+    await run(() => view.dismissError())
+    expect(view.error).toBe(null)
+    expect(view.html).toBe(html)
+  })
+
   test('falls back to a plain message when the error has none', async () => {
     await mount()
     await run(() => view.generate())

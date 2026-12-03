@@ -80,24 +80,25 @@ describe('OutputPane', () => {
           isLoading: false,
           changeOption: () => {},
           changeSize: () => {},
-          onRetry: () => {},
+          dismissError: () => {},
           ...props
         })
       )
     )
 
-  test('an error overlays the preview instead of replacing it', () => {
+  test('an error opens the shared error dialog over the preview', () => {
     const markup = render({
       error: { code: 'EFATAL', message: 'The browser crashed.' }
     })
     expect(markup).toContain('Live preview of your HTML')
-    expect(markup).toContain('Try again')
+    expect(markup).toContain('role="dialog"')
+    expect(markup).toContain('aria-label="Dismiss error"')
     expect(markup.indexOf('Live preview of your HTML')).toBeLessThan(
-      markup.indexOf('Try again')
+      markup.indexOf('role="dialog"')
     )
   })
 
-  test('without an error there is no overlay', () => {
-    expect(render({})).not.toContain('Try again')
+  test('without an error there is no dialog', () => {
+    expect(render({})).not.toContain('role="dialog"')
   })
 })

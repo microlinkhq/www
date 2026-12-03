@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { theme } from 'theme'
 
 import Box from 'components/elements/Box'
@@ -6,7 +6,8 @@ import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { Button } from 'components/elements/Button/Button'
 import { Pane, PaneBody, PaneFooter } from 'components/pages/editor/pane'
-import { ToolError } from 'components/patterns/ApiError/ToolError'
+import { useErrorModalFocus } from 'components/hook/use-error-modal-focus'
+import { ErrorModal } from 'components/patterns/ApiError/ErrorModal'
 import { getErrorMeta } from 'helpers/api-error'
 import { imageFilename, toRenderOptions } from 'helpers/html-to-image'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
@@ -110,37 +111,6 @@ const RenderedImage = ({ image, bounds }) => {
   )
 }
 
-const ErrorOverlay = ({ error, onRetry }) => (
-  <Flex
-    css={theme({
-      position: 'absolute',
-      top: 0,
-      right: 0,
-      bottom: 0,
-      left: 0,
-      overflowY: 'auto',
-      overscrollBehavior: 'contain',
-      p: [3, 3, 4, 4],
-      bg: 'white60',
-      backdropFilter: 'blur(4px)'
-    })}
-  >
-    <Flex
-      css={theme({
-        justifyContent: 'center',
-        maxWidth: '100%',
-        m: 'auto',
-        p: [3, 3, 4, 4],
-        bg: 'white',
-        borderRadius: 3,
-        boxShadow: 3
-      })}
-    >
-      <ToolError error={error} onRetry={onRetry} source='html-to-image' />
-    </Flex>
-  </Flex>
-)
-
 const DownloadLink = ({ image }) => (
   <Button as='a' href={image.src} download={imageFilename(image.format)}>
     Download {FORMAT_LABELS[image.format]}
@@ -161,9 +131,11 @@ export const OutputPane = ({
   isLoading,
   changeOption,
   changeSize,
-  onRetry
+  dismissError
 }) => {
   const [stageRef, bounds] = useElementSize()
+  const errorModalRef = useRef(null)
+  useErrorModalFocus({ error, setError: dismissError, errorModalRef })
 
   return (
     <Pane>
@@ -211,7 +183,13 @@ export const OutputPane = ({
                 )}
           </Flex>
         </Box>
-        {error && <ErrorOverlay error={error} onRetry={onRetry} />}
+        {error && (
+          <ErrorModal
+            error={error}
+            setError={dismissError}
+            errorModalRef={errorModalRef}
+          />
+        )}
       </PaneBody>
       <PaneFooter>
         <Text

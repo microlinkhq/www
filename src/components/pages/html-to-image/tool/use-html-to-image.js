@@ -102,6 +102,8 @@ export const useHtmlToImage = () => {
     }
   }, [html, options, isLoading])
 
+  const dismissError = useCallback(() => setError(null), [])
+
   return {
     html,
     template,
@@ -113,6 +115,7 @@ export const useHtmlToImage = () => {
     changeHtml,
     changeOption,
     changeSize,
+    dismissError,
     pickTemplate,
     generate
   }

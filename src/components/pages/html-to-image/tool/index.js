@@ -25,7 +25,6 @@ const PaneSlot = ({ children }) => (
 
 export const HtmlToImageTool = () => {
   const state = useHtmlToImage()
-  const handleRetry = state.generate
 
   return (
     <Container
@@ -56,7 +55,7 @@ export const HtmlToImageTool = () => {
             isLoading={state.isLoading}
             changeOption={state.changeOption}
             changeSize={state.changeSize}
-            onRetry={handleRetry}
+            dismissError={state.dismissError}
           />
         </PaneSlot>
       </Flex>
