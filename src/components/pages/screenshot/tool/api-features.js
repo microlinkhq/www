@@ -34,7 +34,7 @@ export const ApiFeatures = ({
     }
     caption={
       <>
-        {pitch} — easy integration via{' '}
+        {pitch}, with easy integration via{' '}
         <Link href='/screenshot'>Screenshot API</Link>.
       </>
     }

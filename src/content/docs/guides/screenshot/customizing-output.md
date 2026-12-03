@@ -17,7 +17,7 @@ Set `screenshot.fullPage` to capture the entire scrollable content of a page ins
 
 <Figcaption>Full-page screenshots stitch together the entire scrollable area. Response time is longer for tall pages.</Figcaption>
 
-This is ideal for landing pages, long articles, and changelog pages. If you only need one section of a page, `screenshot.element` is usually faster and produces a smaller image. See the <Link href='/docs/api/parameters/screenshot/fullPage' children='fullPage reference' /> for details.
+This is ideal for landing pages, long articles, and changelog pages. To try it on any URL without code, use the [full page screenshot tool](/tools/website-screenshot/full-page). If you only need one section of a page, `screenshot.element` is usually faster and produces a smaller image. See the <Link href='/docs/api/parameters/screenshot/fullPage' children='fullPage reference' /> for details.
 
 ## Targeting a specific element
 
