@@ -155,7 +155,7 @@ export const RELATED_USE_CASES = {
     'proxy/fix-403-and-429-errors',
     'proxy/geo-blocked-websites',
     'proxy/rotating-proxy-alternative',
-    'website-screenshot/built-in-proxy',
+    'website-screenshot/proxy-geolocation',
     'website-to-markdown/blocked-sites'
   ],
   title: 'Reach the page, then capture it.'

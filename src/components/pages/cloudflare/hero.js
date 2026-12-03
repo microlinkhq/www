@@ -78,7 +78,7 @@ export const Hero = () => (
         })}
       >
         Cloudflare rents you a raw headless browser. Microlink returns the
-        finished capture, cookie banners removed, proxy&nbsp;included.
+        finished capture, cookie banners removed, country proxies&nbsp;included.
       </Caption>
 
       <AlternativeHeroActions

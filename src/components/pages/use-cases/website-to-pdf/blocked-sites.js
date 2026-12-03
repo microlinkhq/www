@@ -99,7 +99,7 @@ const record = {
         kicker: 'No extra option',
         title: 'The same PDF request, now unblocked.',
         body: 'With any API key, automatic proxy resolution is on by default. Your existing format, margin, styles and page range options stay exactly as they are; the proxy only changes how the page is reached.',
-        note: 'The same mechanism unblocks [screenshots of bot-protected websites](/use-cases/website-screenshot/built-in-proxy) and [Markdown from blocked pages](/use-cases/website-to-markdown/blocked-sites).'
+        note: 'The same mechanism unblocks [Markdown from blocked pages](/use-cases/website-to-markdown/blocked-sites).'
       },
       {
         kicker: 'Residential when needed',

@@ -177,7 +177,7 @@ export const WEBSITE_TO_PDF = [
     related: [
       'website-to-pdf/archive-articles',
       'website-to-pdf/batch-generation',
-      'website-screenshot/built-in-proxy',
+      'website-to-pdf/paper-size-and-margins',
       'website-to-markdown/blocked-sites',
       'website-metadata/blocked-sites',
       'proxy/scrape-cloudflare-protected-sites'

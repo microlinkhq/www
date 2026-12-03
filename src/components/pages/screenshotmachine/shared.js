@@ -16,6 +16,11 @@ import { CDN_EDGES } from 'helpers/cdn-edges'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import {
+  PROXY_LOCATION_COUNTRIES,
+  SCREENSHOT_PROXY_FEATURE,
+  SCREENSHOT_PROXY_NOTE
+} from 'helpers/screenshot-proxy'
 import { benchmarkClaims } from 'components/patterns/SpeedSection/claims'
 import { colors } from 'theme'
 import { benchmarkAgainst } from 'components/patterns/SpeedSection/screenshot-api-benchmark'
@@ -203,8 +208,6 @@ export const SERVICE_COLORS = {
   screenshotmachine: colors.gray5
 }
 
-const PROXY_COUNTRIES = 181
-
 const COMPARISON_DATA = [
   {
     feature: 'Free\u00a0plan',
@@ -261,14 +264,15 @@ const COMPARISON_DATA = [
     screenshotmachine: false
   },
   {
-    feature: 'Built\u2011in rotating\u00a0proxy',
+    feature: SCREENSHOT_PROXY_FEATURE,
+    note: SCREENSHOT_PROXY_NOTE,
     microlink: true,
     screenshotmachine: false
   },
   {
     feature: 'Proxy\u00a0geolocation',
     note: 'Microlink proxy.location takes any of 181 ISO country codes on every API key, free\u00a0included.',
-    microlink: `${PROXY_COUNTRIES}\u00a0countries`,
+    microlink: `${PROXY_LOCATION_COUNTRIES}\u00a0countries`,
     screenshotmachine: false
   },
   {
@@ -365,14 +369,16 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '05',
-    title: 'Proxy and antibot\u00a0built\u2011in',
+    title: 'A managed proxy on every API\u00a0key',
     description: (
       <>
-        Microlink <b>rotates proxies automatically</b> and detects{' '}
-        <b>30+&nbsp;antibot and CAPTCHA providers</b> (Cloudflare, DataDome,
-        Akamai
-        {'\u2026'}) when a target blocks the request. Screenshot&nbsp;Machine
-        does not offer proxy support or antibot&nbsp;detection.
+        Set{' '}
+        <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
+        and Microlink routes the capture through a proxy in one of{' '}
+        {PROXY_LOCATION_COUNTRIES} countries, or set{' '}
+        <Link href='/docs/api/parameters/proxy/url'>proxy.url</Link> for your
+        own server, on every API key, free included, at the standard request
+        price. Screenshot&nbsp;Machine documents no proxy&nbsp;option.
       </>
     )
   },

@@ -86,7 +86,7 @@ export const CONTENT = {
         kicker: 'Provider-aware',
         title: 'The route depends on who is blocking.',
         body: 'Microlink identifies which antibot provider is behind a 403 and escalates through proxy tiers until one gets through. The tier that worked is cached per domain, so the next link to the same site unfurls without the climb.',
-        note: 'The same API key unblocks [screenshots of blocked websites](/use-cases/website-screenshot/built-in-proxy) and [Markdown from bot-protected pages](/use-cases/website-to-markdown/blocked-sites).'
+        note: 'The same API key unblocks [Markdown from bot-protected pages](/use-cases/website-to-markdown/blocked-sites). A screenshot goes through a proxy only when you set [proxy.location](/use-cases/website-screenshot/proxy-geolocation) or proxy.url.'
       },
       {
         kicker: 'Explicit signal',

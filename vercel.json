@@ -819,6 +819,10 @@
       "destination": "/use-cases/customers/techtailors"
     },
     {
+      "source": "/use-cases/website-screenshot/built-in-proxy",
+      "destination": "/use-cases/website-screenshot/proxy-geolocation"
+    },
+    {
       "source": "/feature/:path*",
       "destination": "/features/:path*"
     },

@@ -114,7 +114,7 @@ export const WEBSITE_TO_MARKDOWN = [
       'website-to-markdown/with-metadata',
       'website-to-markdown/documents',
       'website-to-markdown/bulk-conversion',
-      'website-screenshot/built-in-proxy'
+      'proxy/scrape-cloudflare-protected-sites'
     ]
   },
   {
@@ -159,7 +159,7 @@ export const WEBSITE_TO_MARKDOWN = [
       'website-to-markdown/bulk-conversion',
       'website-to-markdown/youtube-transcripts',
       'website-to-markdown/llm-context',
-      'website-screenshot/built-in-proxy',
+      'proxy/scrape-cloudflare-protected-sites',
       'website-metadata/blocked-sites'
     ]
   },

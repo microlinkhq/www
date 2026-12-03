@@ -12,6 +12,11 @@ import { AlternativePricingTitle } from 'components/patterns/ProductStory/altern
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import {
+  PROXY_LOCATION_COUNTRIES,
+  SCREENSHOT_PROXY_FEATURE,
+  SCREENSHOT_PROXY_NOTE
+} from 'helpers/screenshot-proxy'
 
 const SECONDS_PER_HOUR = 3600
 export const WORKERS_PAID_PRICE = 5
@@ -58,7 +63,7 @@ export const PRICE_COMPARISON = {
     secondaryLabel: 'Explore the Screenshot API',
     items: [
       'Screenshot, PDF, metadata, and markdown in one request',
-      'Adblock, cookie banners, proxy, and CDN hosting included'
+      `Adblock, cookie banners, CDN hosting, and proxies in ${PROXY_LOCATION_COUNTRIES} countries included`
     ]
   },
   competitor: {
@@ -81,12 +86,11 @@ export const PRICE_COMPARISON = {
     source: 'https://developers.cloudflare.com/browser-run/pricing/',
     checkedAt: CHECKED_AT
   },
-  note: `Cloudflare’s compute bill is smaller. Microlink’s $${MICROLINK_PLAN.price} adds the storage, caching, delivery, banner handling, and proxy you would otherwise build.`
+  note: `Cloudflare’s compute bill is smaller. Microlink’s $${MICROLINK_PLAN.price} adds the storage, caching, delivery, banner handling, and country proxies you would otherwise build.`
 }
 
 export const CTA = {
-  caption:
-    'One GET request in, one finished capture back. CDN\u2011hosted, banners removed, proxy on by\u00a0default.',
+  caption: `One GET request in, one finished capture back. CDN\u2011hosted, banners removed, a proxy in ${PROXY_LOCATION_COUNTRIES} countries on\u00a0request.`,
   cta: 'alternative-cloudflare:footer-cta',
   links: [
     { href: '/screenshot', label: 'Explore the Screenshot API' },
@@ -145,7 +149,7 @@ export const FAQ_ITEMS = [
   {
     question:
       'Why doesn’t Cloudflare’s screenshot endpoint include a proxy for blocked pages?',
-    text: 'Cloudflare is the world’s largest bot-protection vendor. The walls that block screenshot requests are often Cloudflare’s own product. Its Browser Run docs are explicit that the configurable user agent does not bypass bot protection. Microlink ships a built-in proxy layer, on by default with any API key, that rotates proxies automatically when a target refuses the request, backed by detection for 30+ antibot and CAPTCHA\u00a0providers.',
+    text: `Cloudflare is the world’s largest bot-protection vendor. The walls that block screenshot requests are often Cloudflare’s own product. Its Browser Run docs are explicit that the configurable user agent does not bypass bot protection. A Microlink screenshot does not go through a proxy on its own either. Set proxy.location and the capture goes through a proxy in one of ${PROXY_LOCATION_COUNTRIES} countries, or set proxy.url for your own server. Both work on every API key, free\u00a0included.`,
     answer: (
       <>
         <div>
@@ -155,12 +159,13 @@ export const FAQ_ITEMS = [
           agent “does not bypass bot&nbsp;protection.”
         </div>
         <div>
-          Microlink ships a{' '}
-          <Link href='/features/proxy'>built&#8209;in proxy layer</Link>, on by
-          default with any API key, that rotates proxies automatically when a
-          target refuses the request, backed by{' '}
-          <Link href='/features/antibot'>antibot&nbsp;detection</Link> for 30+
-          antibot and CAPTCHA&nbsp;providers.
+          A Microlink screenshot does not go through a proxy on its own either.
+          Set{' '}
+          <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
+          and the capture goes through a proxy in one of{' '}
+          {PROXY_LOCATION_COUNTRIES} countries, or set{' '}
+          <Link href='/docs/api/parameters/proxy/url'>proxy.url</Link> for your
+          own server. Both work on every API key, free&nbsp;included.
         </div>
       </>
     )
@@ -251,8 +256,6 @@ export const LIVE_SCREENSHOT_QUERY = '?url=cloudflare.com'
 
 export const LIVE_SCREENSHOT_FLAG = '&screenshot'
 
-const PROXY_COUNTRIES = 181
-
 const COMPARISON_DATA = [
   {
     feature: 'Free tier with proxy and every paid\u00a0feature',
@@ -285,14 +288,15 @@ const COMPARISON_DATA = [
     note: 'Cloudflare exposes manual rejectRequestPattern / rejectResourceTypes filters. The blocklist is yours to\u00a0maintain.'
   },
   {
-    feature: 'Built\u2011in rotating\u00a0proxy',
+    feature: SCREENSHOT_PROXY_FEATURE,
+    note: SCREENSHOT_PROXY_NOTE,
     microlink: true,
     cloudflare: false
   },
   {
     feature: 'Proxy\u00a0geolocation',
     note: 'Microlink proxy.location takes any of 181 ISO country codes on every API key, free\u00a0included.',
-    microlink: `${PROXY_COUNTRIES}\u00a0countries`,
+    microlink: `${PROXY_LOCATION_COUNTRIES}\u00a0countries`,
     cloudflare: false
   },
   {
@@ -390,16 +394,18 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '03',
-    title: 'A proxy layer with no\u00a0setup',
+    title: 'A proxy per country, no\u00a0setup',
     description: (
       <>
-        When a target blocks the request, Microlink’s{' '}
-        <Link href='/features/proxy'>built&#8209;in proxy layer</Link> rotates
-        proxies automatically, on by default, plus{' '}
-        <Link href='/features/antibot'>antibot&nbsp;detection</Link> for 30+
-        antibot and CAPTCHA providers, Cloudflare included. Cloudflare sells the
-        bot protection those walls are made of; its own docs state the
-        configurable user agent <b>“does not bypass bot&nbsp;protection.”</b>
+        Set{' '}
+        <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
+        and Microlink routes the capture through a proxy in one of{' '}
+        {PROXY_LOCATION_COUNTRIES} countries, with no proxy account to run, or
+        set <Link href='/docs/api/parameters/proxy/url'>proxy.url</Link> for
+        your own server. Both work on every API key, free included, and you opt
+        in per request. Cloudflare sells the bot protection those walls are made
+        of; its own docs state the configurable user agent{' '}
+        <b>“does not bypass bot&nbsp;protection.”</b>
       </>
     )
   },
@@ -483,8 +489,7 @@ const HONESTY_ITEMS = [
 
 export const META = {
   title: 'Cloudflare Screenshot Alternative with Batteries Included',
-  description:
-    'Microlink vs Cloudflare for screenshots: cookie banners removed by default, a built-in proxy for blocked pages, and a CDN-hosted image URL from one GET request.'
+  description: `Microlink vs Cloudflare for screenshots: cookie banners removed, proxies in ${PROXY_LOCATION_COUNTRIES} countries on request, and a CDN-hosted image URL from one GET request.`
 }
 
 export const STRUCTURED = [
@@ -492,8 +497,7 @@ export const STRUCTURED = [
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: 'Cloudflare Screenshot Alternative with Batteries\u00a0Included',
-    description:
-      'Compare Microlink and Cloudflare Browser Run (formerly Browser Rendering) for screenshots. Microlink removes cookie banners and ads by default, ships a built-in rotating proxy with antibot detection, and returns CDN-hosted capture URLs you can embed without a backend.',
+    description: `Compare Microlink and Cloudflare Browser Run (formerly Browser Rendering) for screenshots. Microlink removes cookie banners and ads by default, routes captures through a proxy in ${PROXY_LOCATION_COUNTRIES} countries on request, and returns CDN-hosted capture URLs you can embed without a backend.`,
     url: 'https://microlink.io/alternative/cloudflare',
     mainEntity: {
       '@type': 'SoftwareApplication',
