@@ -10,7 +10,9 @@ const SIDEBAR = fs.readFileSync(
 )
 
 const sidebarHrefs = new Set(
-  [...SIDEBAR.matchAll(/href: '([^']+)'/g)].map(([, href]) => href)
+  [...SIDEBAR.matchAll(/href: '([^']+)'/g)].map(([, href]) =>
+    href.replace(/\/$/, '')
+  )
 )
 
 const routesUnder = section =>
@@ -25,7 +27,7 @@ const routesUnder = section =>
     .sort()
 
 describe('docs sidebar', () => {
-  test.each(['api/parameters', 'guides'])(
+  test.each(['api', 'guides', 'sdk', 'cards'])(
     'links every page under %s',
     section => {
       const missing = routesUnder(section).filter(
