@@ -6,7 +6,6 @@ import * as sharingDebugger from '../../../../src/pages/extensions/chrome/sharin
 import * as websitePdf from '../../../../src/pages/extensions/chrome/website-pdf'
 import * as websiteScreenshot from '../../../../src/pages/extensions/chrome/website-screenshot'
 import { EXTENSIONS } from '../../../../src/components/patterns/ExtensionStory/extensions'
-import { decodeEntities } from '../../../../src/helpers/og-card-metadata'
 import { renderMarkup } from '../../../utils/render-markup'
 
 vi.mock('components/patterns/Layout', () => ({
@@ -29,9 +28,6 @@ const PAGES = [
   ['/extensions/chrome/website-screenshot', websiteScreenshot]
 ]
 
-const visibleText = markup =>
-  decodeEntities(markup.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ')
-
 const metaOf = (url, Head) => {
   renderMarkup(<Head />, { url })
   return globalThis.__metaProps
@@ -42,8 +38,8 @@ afterEach(() => {
 })
 
 describe.each(PAGES)('%s copy', (url, { default: Page, Head }) => {
-  test('page text has no em dash', () => {
-    expect(visibleText(renderMarkup(<Page />, { url }))).not.toContain(EM_DASH)
+  test('page text and attributes have no em dash', () => {
+    expect(renderMarkup(<Page />, { url })).not.toContain(EM_DASH)
   })
 
   test('title, description and schema have no em dash', () => {
@@ -55,4 +51,25 @@ describe.each(PAGES)('%s copy', (url, { default: Page, Head }) => {
 
 test('extension registry copy has no em dash', () => {
   expect(JSON.stringify(EXTENSIONS)).not.toContain(EM_DASH)
+})
+
+test('pending review line has no em dash', async () => {
+  vi.resetModules()
+  vi.doMock('components/patterns/ExtensionStory', async importOriginal => {
+    const original = await importOriginal()
+    return {
+      ...original,
+      EXTENSIONS: original.EXTENSIONS.map(({ storeUrl, ...pending }) => pending)
+    }
+  })
+  try {
+    const { default: Page } = await import(
+      '../../../../src/pages/extensions/index'
+    )
+    const markup = renderMarkup(<Page />, { url: '/extensions' })
+    expect(markup).toContain('is pending review')
+    expect(markup).not.toContain(EM_DASH)
+  } finally {
+    vi.doUnmock('components/patterns/ExtensionStory')
+  }
 })
