@@ -227,6 +227,7 @@ describe('the unbacked claim check', () => {
     'Use waitUntil, waitForSelector to wait for an element, or waitForTimeout for a fixed delay.',
     'Official SDKs for Python, Node.js, Go, Java, Ruby, Rust, .NET, PHP, and Elixir make Firecrawl a familiar default.',
     'Images return dimensions, plus a dominant color palette with palette=true.',
+    'Images return dimensions and a dominant color palette with palette=true.',
     'Markdown drops markup, scripts and styles, so the same page costs far fewer tokens than raw HTML.',
     'puppeteer: createBrowserContext() per job',
     'Check real-time availability on the status page.',
