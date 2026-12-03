@@ -95,10 +95,13 @@ done
 
 case "$status" in
   202) echo "$status"; exit 1 ;;
-  503) grep -q '"EDETACHQUEUE"' response.json && { echo "$status"; exit 1; } ;;
+  503)
+    grep -q '"EDETACHQUEUE"' response.json && { echo "$status"; exit 1; }
+    echo "$status"
+    ;;
+  [1-5][0-9][0-9]) echo "$status" ;;
+  *) echo "$status"; exit 1 ;;
 esac
-
-echo "$status"
 ```
 
 Keep every repeat identical to the first request: the same parameters, `detach` included, the same [timeout](/docs/api/parameters/timeout), and the same API key. On the free endpoint the request belongs to your IP address, so send every repeat from the same one. A request without `detach` that is not cached yet runs while you wait.

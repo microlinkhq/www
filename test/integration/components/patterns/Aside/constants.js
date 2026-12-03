@@ -62,6 +62,8 @@ describe('docs sidebar', () => {
       expect(routesUnder('guides', docsDir)).toEqual(
         docExtensions.map(() => '/docs/guides/note').sort()
       )
+      fs.writeFileSync(path.join(docsDir, 'guides', 'extra.mdx'), '# Extra\n')
+      expect(routesUnder('guides', docsDir)).toContain('/docs/guides/extra')
     } finally {
       fs.rmSync(docsDir, { recursive: true })
     }
