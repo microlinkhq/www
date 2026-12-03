@@ -81,8 +81,8 @@ const WRONG_CLAIMS = [
   ],
   [
     'src/content/docs/guides/what-is-microlink.md',
-    /10,000\+ tokens|80%\+/,
-    'no measurement backs these token numbers'
+    /10,000\+ tokens/,
+    'a small page such as Hacker News is about 8,000 tokens of HTML'
   ],
   [
     'src/content/docs/guides/what-is-microlink.md',
@@ -92,6 +92,11 @@ const WRONG_CLAIMS = [
   [
     'src/content/docs/guides/what-is-microlink.md',
     /renders the page in a real browser first/,
+    'plain fetch mode skips the browser for media, PDFs and fetch-mode sites'
+  ],
+  [
+    'src/content/blog/microlink-mcp-the-web-llm-ready.md',
+    /Every (?:Microlink MCP )?request (?:routes|runs) through/,
     'plain fetch mode skips the browser for media, PDFs and fetch-mode sites'
   ],
   [
