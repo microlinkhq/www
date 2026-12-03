@@ -16,7 +16,7 @@ A request you wait for has to finish while the connection is open: {PRO_PLAN_REQ
 ## When to use it
 
 - **Slow pages.** A page that takes long to load or render, a long [pdf](/docs/api/parameters/pdf), or an [animated screenshot](/docs/api/parameters/screenshot/animated) of a heavy site.
-- **Many URLs at once.** Thousands of requests sent together are queued and run as capacity frees up, instead of all competing for it and timing out.
+- **Many URLs at once.** Thousands of requests sent together are queued and run as capacity frees up, instead of all competing for it and timing out. A request the API could not queue answers [EDETACHQUEUE](/docs/api/basics/error-codes#edetachqueue), and is sent again like a pending one.
 - **Jobs, not page views.** A worker that fills a database or warms a cache can wait for a result. A visitor looking at the page usually cannot, so keep those requests synchronous.
 
 It does not give [function](/docs/api/parameters/function) code more time: the code keeps its own limit. See [time budget](/docs/api/parameters/detach#time-budget) for every limit that stays the same.
@@ -48,15 +48,16 @@ const detached = async (url, opts) => {
   const deadline = Date.now() + DEADLINE_MS
   let wait = 0
   while (Date.now() < deadline) {
+    let headers
     try {
       const result = await mql(url, { ...opts, detach: true })
       if (result.status !== 'pending') return result
-      const headers = Object.fromEntries(result.response.headers)
-      wait = Math.min(Math.max(retryAfterMs(headers), wait * 1.5), MAX_WAIT_MS)
+      headers = Object.fromEntries(result.response.headers)
     } catch (error) {
       if (error.code !== 'EDETACHQUEUE') throw error
-      wait = retryAfterMs(error.headers)
+      headers = error.headers
     }
+    wait = Math.min(Math.max(retryAfterMs(headers), wait * 1.5), MAX_WAIT_MS)
     await setTimeout(wait)
   }
   throw new Error(`${url} was still pending after ${DEADLINE_MS / 60_000} minutes`)
@@ -79,7 +80,11 @@ wait=0
 
 while [ "$(date +%s)" -lt "$deadline" ]; do
   status=$(curl -s -o response.json -D headers.txt -w '%{http_code}' -H "x-api-key: $MICROLINK_API_KEY" "$url")
-  case "$status" in 202|503) ;; *) break ;; esac
+  case "$status" in
+    202) ;;
+    503) grep -q '"EDETACHQUEUE"' response.json || break ;;
+    *) break ;;
+  esac
   retry_after=$(awk 'tolower($1) == "retry-after:" { print $2 + 0 }' headers.txt)
   wait=$(( wait * 3 / 2 ))
   [ "$wait" -lt "${retry_after:-5}" ] && wait=${retry_after:-5}
@@ -90,7 +95,7 @@ done
 echo "$status"
 ```
 
-Keep every repeat identical to the first request: the same parameters, `detach` included, the same [timeout](/docs/api/parameters/timeout), and the same API key. A request without `detach` that is not cached yet runs while you wait.
+Keep every repeat identical to the first request: the same parameters, `detach` included, the same [timeout](/docs/api/parameters/timeout), and the same API key. On the free endpoint the request belongs to your IP address, so send every repeat from the same one. A request without `detach` that is not cached yet runs while you wait.
 
 ## Handle the result
 

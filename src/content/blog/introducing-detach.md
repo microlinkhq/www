@@ -72,7 +72,7 @@ When a run ends in a timeout, an unreachable page or a server error, the API tri
 
 Detached requests wait in a queue and start when a browser is free. Each server runs only part of its capacity on them, so requests you wait for keep the rest.
 
-For a batch, that changes the failure mode. Thousands of URLs sent together are no longer a race against the clock: they wait in the queue instead of timing out while they wait.
+For a batch, that changes the failure mode. Thousands of URLs sent together are no longer a race against the clock: once queued, they wait there instead of timing out while they wait.
 
 ## What it costs
 
