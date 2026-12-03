@@ -611,7 +611,7 @@ const Timings = () => {
           </Caption>
         </Subhead>
         <Caption forwardedAs='div' css={theme({ color: 'white60', pt: 2 })}>
-          {['SLA', 'Guaranteed'].map(children => (
+          {['SLA on', 'paid plans'].map(children => (
             <Caps
               key={children}
               css={theme({ fontWeight: 'bold', fontSize: [0, 2, 2, 2] })}
@@ -1294,9 +1294,9 @@ const Pricing = () => {
               maxWidth: layout.normal
             })}
           >
-            Free API key, no credit card. Preview any URL with every Pro
-            feature, proxy rotation included, and upgrade when production
-            traffic kicks in.
+            Free API key, no credit card. Preview any URL with proxy rotation,
+            headers and ttl included, and upgrade when production traffic kicks
+            in.
           </Caption>
         </Container>
         <Plans footer='compare' />
@@ -1371,7 +1371,7 @@ const LINK_PREVIEW_FEATURES = [
   },
   {
     title: 'Free to Start',
-    description: `Preview any URL immediately. Free API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day and every Pro feature, no credit card, and pay-as-you-grow pricing once production traffic kicks in.`
+    description: `Preview any URL immediately. Free API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day and proxy, headers and ttl, no credit card, and pay-as-you-grow pricing once production traffic kicks in.`
   }
 ]
 
@@ -1438,14 +1438,15 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Is there a free link preview API?',
-    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY} requests per day with every Pro feature, no credit card. Cached responses served from ${CDN_EDGES} Cloudflare edge locations do not count against your monthly limit. For production workloads, Pro plans start at €39 per month with higher rate limits and priority response.`,
+    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY} requests per day with proxy, headers and ttl, no credit card. Cached responses served from ${CDN_EDGES} Cloudflare edge locations do not count against your monthly limit. For production workloads, Pro plans start at €39 per month with higher rate limits and priority response.`,
     answer: (
       <>
         <div>
           Yes. Sign up for a free API key:{' '}
-          <b>{FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day</b> with every
-          Pro feature, no credit card. Cached responses served from {CDN_EDGES}{' '}
-          Cloudflare edge locations do not count against your monthly limit.
+          <b>{FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day</b> with proxy,
+          headers and ttl, no credit card. Cached responses served from{' '}
+          {CDN_EDGES} Cloudflare edge locations do not count against your
+          monthly limit.
         </div>
         <div>
           For production workloads, <Link href='/pricing'>Pro plans</Link> start
@@ -1630,7 +1631,7 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How fast is the link preview API?',
-    text: `Cold responses settle in the low-second range; cached responses return in milliseconds. Live cluster health is on the status page. Cached responses are served globally from ${CDN_EDGES} Cloudflare edge locations, and every plan ships with a 99.9% uptime SLA.`,
+    text: `Cold responses settle in the low-second range; cached responses return in milliseconds. Live cluster health is on the status page. Cached responses are served globally from ${CDN_EDGES} Cloudflare edge locations, and every paid plan ships with a 99.9% uptime SLA.`,
     answer: (
       <>
         <div>
@@ -1640,20 +1641,21 @@ const TOP_FAQ_ITEMS = [
         </div>
         <div>
           Cached responses are served globally from{' '}
-          <b>{CDN_EDGES} Cloudflare edge locations</b>, and every plan ships
-          with a <b>99.9% uptime SLA</b>.
+          <b>{CDN_EDGES} Cloudflare edge locations</b>, and every paid plan
+          ships with a <b>99.9% uptime SLA</b>.
         </div>
       </>
     )
   },
   {
     question: 'What happens to my data?',
-    text: 'Microlink does not store the body of the pages it fetches — only the normalized metadata payload, cached for the configured TTL window. Every account, free or paid, can rotate its API key at any time. Source URLs and response payloads are not used to train any model.',
+    text: 'Microlink caches the fetched page HTML for up to an hour to serve repeat requests, and the response payload for the configured TTL window. Every account, free or paid, can rotate its API key at any time. Source URLs and response payloads are not used to train any model.',
     answer: (
       <>
         <div>
-          Microlink does not store the body of the pages it fetches — only the
-          normalized metadata payload, cached for the configured TTL window.
+          Microlink caches the fetched page HTML for up to an hour to serve
+          repeat requests, and the response payload for the configured TTL
+          window.
         </div>
         <div>
           Every account, free or paid, can rotate its API key at any time.

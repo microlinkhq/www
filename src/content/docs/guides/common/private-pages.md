@@ -17,7 +17,7 @@ These authentication patterns apply to every Microlink workflow: screenshots, PD
 | Language, user-agent, or other non-sensitive values | `headers` parameter | Fine when the value is safe to expose in the URL |
 | Cookies, bearer tokens, or secrets | `x-api-header-*` request headers | Keeps credentials out of the public query string |
 
-Both approaches require a <ProBadge /> plan.
+The `headers` parameter needs an API key, the free one included. `x-api-header-*` request headers are forwarded on every plan.
 
 ## Non-sensitive headers <ProBadge />
 

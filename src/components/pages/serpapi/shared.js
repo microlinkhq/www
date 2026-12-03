@@ -489,12 +489,12 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is there a free tier for Search?',
-    text: `Yes. Sign up for a free API key and you get ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests a day with every Pro feature, Search included, no credit card. The same allowance covers screenshot, PDF, metadata, markdown and insights, and paid plans add volume.`,
+    text: `Yes. Sign up for a free API key and you get ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests a day with proxy, headers, ttl and Search included, no credit card. The same allowance covers screenshot, PDF, metadata, markdown and insights, and paid plans add volume.`,
     answer: (
       <div>
         Yes. Sign up for a free API key and you get {FREE_PLAN_REQUESTS_PER_DAY}
-        &nbsp;requests a day with every Pro feature, Search included, no credit
-        card. The same allowance covers
+        &nbsp;requests a day with proxy, headers, ttl and Search included, no
+        credit card. The same allowance covers
         <Link href='/screenshot'>screenshot</Link>, <Link href='/pdf'>PDF</Link>
         , <Link href='/metadata'>metadata</Link>,{' '}
         <Link href='/markdown'>markdown</Link> and{' '}

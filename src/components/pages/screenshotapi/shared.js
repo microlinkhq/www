@@ -142,7 +142,7 @@ const BEST_ALTERNATIVE_ANSWER =
 export const FAQ_ITEMS = [
   {
     question: 'Is there a free ScreenshotAPI.net alternative?',
-    text: `Yes. Microlink’s free tier gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with every Pro feature, served from the same ${CDN_EDGES} edge network as paid plans. ScreenshotAPI also has a free plan: ${FREE_CREDITS} credits per month at ${FREE_RATE_LIMIT} requests/minute. Microlink’s free plan adds up to ${formatNumber(
+    text: `Yes. Microlink’s free tier gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with proxy, headers and ttl, served from the same ${CDN_EDGES} edge network as paid plans. ScreenshotAPI also has a free plan: ${FREE_CREDITS} credits per month at ${FREE_RATE_LIMIT} requests/minute. Microlink’s free plan adds up to ${formatNumber(
       MICROLINK_FREE_MONTHLY
     )} requests in a ${DAYS_PER_MONTH}-day\u00a0month.`,
     answer: (
@@ -150,8 +150,8 @@ export const FAQ_ITEMS = [
         <div>
           Yes. Microlink’s <Link href='/pricing'>free tier</Link> gives you{' '}
           {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests/day, renews daily, no
-          credit card, with every Pro feature, served from the same {CDN_EDGES}{' '}
-          edge network as paid&nbsp;plans.
+          credit card, with proxy, headers and ttl, served from the same{' '}
+          {CDN_EDGES} edge network as paid&nbsp;plans.
         </div>
         <div>
           ScreenshotAPI also has a free plan: {FREE_CREDITS}&nbsp;credits per
@@ -259,7 +259,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What SLA does Microlink offer?',
-    text: `Microlink guarantees 99.9% uptime with a formal SLA. Requests are served from ${CDN_EDGES} Cloudflare edge nodes, so latency stays low regardless of where your users are located. ScreenshotAPI runs on Google Cloud Platform and does not publish a formal SLA or CDN edge\u00a0distribution.`
+    text: `Microlink commits to 99.9% uptime on paid plans. Requests are served from ${CDN_EDGES} Cloudflare edge nodes, so latency stays low regardless of where your users are located. ScreenshotAPI runs on Google Cloud Platform and does not publish a formal SLA or CDN edge\u00a0distribution.`
   }
 ]
 

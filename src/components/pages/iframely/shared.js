@@ -184,7 +184,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is Microlink open source?',
-    text: 'The core is. Metascraper (metadata extraction), MQL (the query language), and Browserless (the headless browser layer) are all published on GitHub under the MIT license. The hosted API at microlink.io bundles those components with managed proxies, antibot tooling, edge caching, and a 99.9% SLA. Iframely also publishes its URL engine under the MIT license, with some parsers kept private to its cloud service; its open-source code stops at metadata and embeds, while Microlink’s includes the headless browser\u00a0layer.',
+    text: 'The core is. Metascraper (metadata extraction), MQL (the query language), and Browserless (the headless browser layer) are all published on GitHub under the MIT license. The hosted API at microlink.io bundles those components with managed proxies, antibot tooling, edge caching, and a 99.9% SLA on paid plans. Iframely also publishes its URL engine under the MIT license, with some parsers kept private to its cloud service; its open-source code stops at metadata and embeds, while Microlink’s includes the headless browser\u00a0layer.',
     answer: (
       <>
         <div>
@@ -196,9 +196,9 @@ export const FAQ_ITEMS = [
         <div>
           The hosted API at <Link href='/'>microlink.io</Link> bundles those
           components with managed proxies, antibot tooling, edge caching, and a
-          99.9% SLA. Iframely also publishes its URL engine under the MIT
-          license, with some parsers kept private to its cloud service; its
-          open-source code stops at metadata and embeds, while Microlink’s
+          99.9% SLA on paid plans. Iframely also publishes its URL engine under
+          the MIT license, with some parsers kept private to its cloud service;
+          its open-source code stops at metadata and embeds, while Microlink’s
           includes the headless browser&nbsp;layer.
         </div>
       </>
@@ -376,8 +376,9 @@ const WHY_SWITCH_ITEMS = [
           {FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit
           card
         </b>
-        , with every Pro feature on the same edge network as paid plans, usable
-        in production from day one for low&#8209;volume&nbsp;integrations.
+        , with proxy, headers and ttl on the same edge network as paid plans,
+        usable in production from day one for
+        low&#8209;volume&nbsp;integrations.
       </>
     )
   },

@@ -36,7 +36,7 @@ const FreePlanCard = ({ activePlan, nameAs }) => (
     css={theme({ display: planDisplay(activePlan, 'free') })}
   >
     <PlanName as={nameAs}>Free</PlanName>
-    <PlanTagline>Every Pro feature. No card.</PlanTagline>
+    <PlanTagline>Proxy, headers and ttl. No card.</PlanTagline>
     <Box css={theme({ pt: [3, 3, 4, 4] })}>
       <PriceTag prices={0} />
       <Text

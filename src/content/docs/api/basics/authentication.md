@@ -4,8 +4,12 @@ description: 'Securely authenticate your Microlink API requests using x-api-key 
 ---
 
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
+import {
+  FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
+  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+} from 'helpers/plan-timeouts'
 
-The authentication is done passing the API key of your [Microlink account](https://dashboard.microlink.io/signup) as `x-api-key` request header. Every account gets a free API key with every feature included; a [paid plan](/pricing) adds quota to it.
+The authentication is done passing the API key of your [Microlink account](https://dashboard.microlink.io/signup) as `x-api-key` request header. Every account gets a free API key that unlocks the pro parameters ([ttl](/docs/api/parameters/ttl), [headers](/docs/api/parameters/headers), [proxy](/docs/api/parameters/proxy)…) except `prompt`, with the free plan's {FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s timeout and [function](/docs/api/parameters/function) limits. A [paid plan](/pricing) adds quota and `prompt`, raises the timeout to {PRO_PLAN_REQUEST_TIMEOUT_SECONDS}s and lifts the function limits.
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://github.com/microlinkhq', apiKey: 'YOUR_API_TOKEN' }} />
 

@@ -13,7 +13,7 @@ Every guide includes practical examples you can adapt quickly. Most API guides a
 
 ## Before you start
 
-Sign up for a free API key at [dashboard.microlink.io](https://dashboard.microlink.io/signup): you get **{FREE_PLAN_REQUESTS_PER_DAY} free requests per day** with every Pro feature, no credit card. The examples in these guides run with that key.
+Sign up for a free API key at [dashboard.microlink.io](https://dashboard.microlink.io/signup): you get **{FREE_PLAN_REQUESTS_PER_DAY} free requests per day** with proxy, headers and ttl, no credit card. The examples in these guides run with that key.
 
 Features marked with <ProBadge /> are included on every plan, the free key too; paid plans add volume. See <Link href='/docs/api/basics/rate-limit' children='rate limit' /> and <Link href='/docs/api/basics/authentication' children='authentication' /> for details.
 

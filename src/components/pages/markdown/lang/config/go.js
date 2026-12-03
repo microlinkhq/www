@@ -531,7 +531,7 @@ func main() {
           'Real browser rendering built in with prerender=true',
           'CSS selector scoping keeps tokens focused on the content',
           'Cached responses from a global edge network',
-          'Autoscaled fleet with a 99.9% uptime SLA'
+          'Autoscaled fleet with a 99.9% uptime SLA on paid plans'
         ]
       }
     ]
@@ -596,7 +596,7 @@ func main() {
       },
       {
         title: 'Generous Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card.`
+        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
@@ -685,8 +685,9 @@ func main() {
           <>
             <div>
               Yes, and it is free: sign up for an API key and you get{' '}
-              {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day with every Pro
-              feature, no credit card. Add it as x-api-key and start converting.
+              {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day with proxy,
+              headers and ttl, no credit card. Add it as x-api-key and start
+              converting.
             </div>
             <div>
               When you need more volume, pick a paid plan: same key, bigger
@@ -716,7 +717,7 @@ func main() {
         Start <Accent>converting</Accent> in Go
       </>
     ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card. Send your first request and ship markdown in minutes.`,
+    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Send your first request and ship markdown in minutes.`,
     primary: {
       label: 'Get your free API key',
       cta: 'markdown-go:footer-cta'

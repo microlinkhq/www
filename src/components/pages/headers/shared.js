@@ -166,7 +166,7 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'Do forwarded headers work on the free plan?',
-    text: 'Standard request headers work on any plan. Forwarding x-api-header-* secrets to the target fetch is a Pro capability, since it typically pairs with authenticated or proxied requests.'
+    text: 'Yes. x-api-header-* headers are forwarded to the target on every plan, without a key too. The headers query parameter needs an API key, the free one included.'
   },
   {
     question: 'Can I forward headers and use a proxy together?',

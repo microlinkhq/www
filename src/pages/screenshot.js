@@ -99,7 +99,7 @@ export const Head = () => (
         '@type': 'Offer',
         price: '0',
         priceCurrency: 'USD',
-        description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day and every Pro feature. Pro plans scale for high concurrency.`
+        description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day and proxy, headers and ttl. Pro plans scale for high concurrency.`
       },
       keywords:
         'screenshot API, website screenshot, URL to image, headless chrome, website capture, web screenshot, puppeteer API',

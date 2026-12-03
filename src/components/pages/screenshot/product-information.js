@@ -57,8 +57,8 @@ export const ProductInformation = () => {
             <>
               <div>
                 Yes. A free API key gives you {FREE_PLAN_REQUESTS_PER_DAY}
-                &nbsp;requests per day with unrestricted access to all browser
-                automation features, including{' '}
+                &nbsp;requests per day with the browser automation parameters,
+                including{' '}
                 <Link href='/docs/api/parameters/device'>device emulation</Link>
                 ,{' '}
                 <Link href='/docs/api/parameters/headers'>
@@ -133,9 +133,9 @@ export const ProductInformation = () => {
             <>
               <div>
                 We guarantee <Link href='/enterprise'>enterprise-grade</Link>{' '}
-                reliability with a 99.9% uptime SLA. Every request runs in an
-                isolated browser context to guarantee security and avoid
-                shared-state leaks. Check real-time availability on the{' '}
+                reliability with a 99.9% uptime SLA on paid plans. Every request
+                runs in an isolated browser context to guarantee security and
+                avoid shared-state leaks. Check real-time availability on the{' '}
                 <Link href='/status'>status page</Link>.
               </div>
               <div>

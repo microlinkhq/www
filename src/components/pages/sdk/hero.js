@@ -50,7 +50,7 @@ const HERO_FEATURES = [
   },
   {
     title: 'Free to start',
-    description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests a day and every Pro feature.`,
+    description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests a day and proxy, headers and ttl.`,
     icon: <LockOpen {...featureIconProps} aria-hidden='true' />
   }
 ]

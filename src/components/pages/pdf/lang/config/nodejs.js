@@ -367,7 +367,7 @@ http
         points: [
           'npm install microlink.io — pure JavaScript, zero binaries',
           'Runs anywhere: serverless, edge, containers, your laptop',
-          'Autoscaled managed browser fleet with a 99.9% uptime SLA',
+          'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
           `Sub-second cached responses from ${CDN_EDGES} edge locations`,
           'A0-A6, Letter, Legal & Tabloid — typed options with autocomplete',
           'Print or screen CSS, custom styles & DOM interaction included'
@@ -432,7 +432,7 @@ http
       },
       {
         title: 'Generous Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card.`
+        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
@@ -580,7 +580,7 @@ http
         Start <Accent>converting</Accent> in Node.js
       </>
     ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card. Install the SDK and ship your first PDF in minutes.`,
+    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Install the SDK and ship your first PDF in minutes.`,
     primary: {
       label: 'Get your free API key',
       cta: 'pdf-nodejs:footer-cta'

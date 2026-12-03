@@ -83,7 +83,7 @@ export const TIMINGS = {
   stats: [
     { healthcheckKey: 'screenshot', label: 'P95 screenshot' },
     { healthcheckKey: 'pdf', label: 'P95 PDF' },
-    { value: '99.9', unit: '%', label: 'SLA Guaranteed' }
+    { value: '99.9', unit: '%', label: 'SLA on paid plans' }
   ]
 }
 

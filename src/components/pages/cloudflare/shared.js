@@ -196,7 +196,7 @@ export const FAQ_ITEMS = [
   {
     question:
       'What are Cloudflare’s screenshot rate limits compared to Microlink?',
-    text: `On the Workers Free plan, Cloudflare allows ${FREE_BROWSER_MINUTES_PER_DAY} minutes of browser time per day and 1 Quick Actions request every ${FREE_QUICK_ACTIONS_INTERVAL_SECONDS} seconds, with a ${BROWSER_TIMEOUT_SECONDS}\u2011second browser timeout. The paid plan raises that to ${QUICK_ACTIONS_RATE_LIMIT} Quick Actions requests per second and ${PAID_CONCURRENT_BROWSER_LIMIT} concurrent browsers per account for Puppeteer and Playwright sessions. Microlink’s free API key gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with every Pro feature, and there is no rate limit on paid plans: you spend your monthly quota at whatever rate your workload\u00a0needs.`
+    text: `On the Workers Free plan, Cloudflare allows ${FREE_BROWSER_MINUTES_PER_DAY} minutes of browser time per day and 1 Quick Actions request every ${FREE_QUICK_ACTIONS_INTERVAL_SECONDS} seconds, with a ${BROWSER_TIMEOUT_SECONDS}\u2011second browser timeout. The paid plan raises that to ${QUICK_ACTIONS_RATE_LIMIT} Quick Actions requests per second and ${PAID_CONCURRENT_BROWSER_LIMIT} concurrent browsers per account for Puppeteer and Playwright sessions. Microlink’s free API key gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with proxy, headers and ttl, and there is no rate limit on paid plans: you spend your monthly quota at whatever rate your workload\u00a0needs.`
   },
   {
     question: 'When is Cloudflare Browser Run the better choice?',
@@ -439,8 +439,8 @@ const WHY_SWITCH_ITEMS = [
           {FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit
           card
         </b>
-        , with every Pro feature. Cloudflare’s free tier needs an account ID
-        plus a scoped API token, and caps you at{' '}
+        , with proxy, headers and ttl. Cloudflare’s free tier needs an account
+        ID plus a scoped API token, and caps you at{' '}
         <b>10 minutes of browser time per day</b> and 1 request every
         10&nbsp;seconds.
       </>

@@ -180,13 +180,13 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What is included on the free plan?',
-    text: `${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day on every product, Search included, with every Pro feature and no credit card. Adblock and cookie-banner dismissal are on by default. Paid plans add quota.`,
+    text: `${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day on every product, Search, proxy, headers and ttl included, no credit card. Adblock and cookie-banner dismissal are on by default. Paid plans add quota.`,
     answer: (
       <>
         <div>
           {' '}
           {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day on every product,
-          Search included, with every Pro feature and no credit card.
+          Search, proxy, headers and ttl included, no credit card.
         </div>
         <div>
           <Link href='/features/adblock'>Adblock</Link> and cookie-banner

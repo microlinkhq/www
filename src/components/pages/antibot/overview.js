@@ -13,6 +13,9 @@ import {
 
 import { ProviderGraph } from './provider-graph'
 import { StatusFlicker } from './status-flicker'
+import analyticsData from '../../../../data/analytics.json'
+
+const [{ reqs_pretty: reqsPretty }] = analyticsData
 
 const SIGNALS = [
   {
@@ -91,7 +94,7 @@ export const Overview = () => (
       When a request fails, know who stopped it.
     </Subhead>
     <Text css={theme(BODY_STYLE)}>
-      Microlink handles +700M requests every month. When you build
+      Microlink handled {reqsPretty}+ requests last month. When you build
       infrastructure that takes a URL as input, you are constantly interacting
       with defenses designed to stop you.
     </Text>

@@ -7,6 +7,10 @@ import React from 'react'
 import { theme, SECTION_VERTICAL_SPACING } from 'theme'
 import { CAPACITY_REQUESTS_PER_MONTH } from 'helpers/capacity'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import {
+  FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
+  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+} from 'helpers/plan-timeouts'
 
 let questions
 
@@ -36,7 +40,7 @@ export const getFaqQuestions = () => {
           <div>
             Yes. Sign up for a free API key and you get{' '}
             {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day on every product,
-            Search included, with every Pro feature and no credit card. See the{' '}
+            Search, proxy, headers and ttl included, no credit card. See the{' '}
             <Link href='/docs/api/basics/endpoint'>endpoint docs</Link>.
           </div>
           <div>
@@ -68,12 +72,15 @@ export const getFaqQuestions = () => {
       answer: (
         <>
           <div>
-            Volume. The free API key already includes every feature, such as{' '}
+            Volume and limits. The free API key already unlocks{' '}
             <Link href='/docs/api/parameters/headers'>headers</Link>,{' '}
             <Link href='/docs/api/parameters/ttl'>ttl</Link>,{' '}
             <Link href='/docs/api/parameters/proxy'>proxy</Link>, and Search.
-            Pro is built for production: a higher monthly quota and more
-            concurrency on the same key.
+            Pro is built for production on the same key: a higher monthly quota,
+            more concurrency, the prompt parameter, a{' '}
+            {PRO_PLAN_REQUEST_TIMEOUT_SECONDS}s timeout (free:{' '}
+            {FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s) and the full{' '}
+            <Link href='/docs/api/parameters/function'>function</Link> limits.
           </div>
           <div>
             Not sure how much you need? Start with the smallest Pro tier and

@@ -59,7 +59,7 @@ export const TIMINGS = {
   subtitle: 'Get the logo back',
   stats: [
     { healthcheckKey: 'meta', label: 'P95 cold response' },
-    { value: '99.9', unit: '%', label: 'SLA Guaranteed' }
+    { value: '99.9', unit: '%', label: 'SLA on paid plans' }
   ]
 }
 

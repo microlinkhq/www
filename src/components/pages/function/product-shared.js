@@ -386,7 +386,7 @@ export const FEATURES = [
   {
     icon: 'Lock',
     title: 'API token',
-    description: `Free is ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests/day with every Pro feature. Paid plans raise the cap.`
+    description: `Free is ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests/day on the free function limits. Paid plans raise the cap and the limits.`
   },
   {
     icon: 'Zap',
@@ -418,7 +418,7 @@ export const HOW_TO = {
   ]
 }
 
-export const PRICING_CAPTION = `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card. Paid plans add volume and production controls.`
+export const PRICING_CAPTION = `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Paid plans add volume and production controls.`
 
 export const CTA = {
   outcome: 'running your functions next to a real browser',

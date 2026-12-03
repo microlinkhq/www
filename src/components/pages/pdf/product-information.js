@@ -222,9 +222,9 @@ export const ProductInformation = () => (
           <>
             <div>
               We guarantee <Link href='/enterprise'>enterprise-grade</Link>{' '}
-              reliability with a 99.9% uptime SLA. Every request runs in its own
-              browser context, so pages never share cookies or storage. Check
-              real-time availability on the{' '}
+              reliability with a 99.9% uptime SLA on paid plans. Every request
+              runs in its own browser context, so pages never share cookies or
+              storage. Check real-time availability on the{' '}
               <Link href='/status'>status page</Link>. Need to generate PDFs
               from{' '}
               <Link href='/docs/guides/pdf/private-pages'>

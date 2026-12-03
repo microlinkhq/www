@@ -28,7 +28,7 @@ const stats = [
   { value: CDN_EDGES, name: 'CDN Edges' },
   { value: `${reqsPretty}+`, name: 'Requests per month' },
   { value: bytes, name: 'Data served' },
-  { value: '99.9%', name: 'Uptime' }
+  { value: '99.9%', name: 'Uptime SLA, paid plans' }
 ]
 
 const Stat = ({ value, name }) => (
