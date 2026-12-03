@@ -885,7 +885,7 @@ const CERTIFICATE = `<style>
   <div class="kicker">Certificate of completion</div>
   <h1>Advanced CSS Layout</h1>
   <div class="presented">This certifies that</div>
-  <div class="name">Jordan Rivera</div>
+  <div class="name">German Rodriguez</div>
   <div class="reason">completed the twelve-week course with distinction</div>
 
   <footer>
