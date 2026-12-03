@@ -39,7 +39,7 @@ const HERO_FEATURES = [
   },
   {
     title: 'Runs everywhere',
-    description: 'Node.js, browsers, and Deno — same code, same responses.',
+    description: 'Node.js, browsers, and Deno: same code, same responses.',
     icon: <Globe {...featureIconProps} aria-hidden='true' />
   },
   {

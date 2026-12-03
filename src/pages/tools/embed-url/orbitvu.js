@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://orbitvu.co',
   metaTitle: 'Orbitvu Embed Code Generator: Embed 360° Product Views',
   metaDescription:
-    'Free Orbitvu embed code generator. Paste any Orbitvu URL — get a ready-to-paste embed for 360° interactive product views and spins. No signup.',
+    'Free Orbitvu embed code generator. Paste any Orbitvu URL. Get a ready-to-paste embed for 360° interactive product views and spins. No signup.',
   keywords: [
     'embed orbitvu',
     'orbitvu embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Orbitvu embed code generator',
   heroSubtitle:
-    'Paste any Orbitvu URL — get a ready-to-paste embed for 360° interactive product views and spins.',
+    'Paste any Orbitvu URL. Get a ready-to-paste embed for 360° interactive product views and spins.',
   howItWorksHeading: 'How to embed Orbitvu content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

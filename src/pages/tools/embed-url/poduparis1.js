@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Pod Université Paris 1 Embed Code Generator: Embed Lecture Videos & Podcasts',
   metaDescription:
-    'Free Pod Université Paris 1 embed code generator. Paste any Panthéon-Sorbonne mediatheque URL — get a ready-to-paste player for lecture videos and podcasts. No signup.',
+    'Free Pod Université Paris 1 embed code generator. Paste any Panthéon-Sorbonne mediatheque URL. Get a ready-to-paste player for lecture videos and podcasts. No signup.',
   keywords: [
     'embed pod univ paris 1',
     'pod université paris 1 embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Pod Université Paris 1 embed code generator',
   heroSubtitle:
-    'Paste any Panthéon-Sorbonne mediatheque URL — get a ready-to-paste player for lecture recordings and academic podcasts.',
+    'Paste any Panthéon-Sorbonne mediatheque URL. Get a ready-to-paste player for lecture recordings and academic podcasts.',
   howItWorksHeading: 'How to embed Pod Université Paris 1 content',
   howItWorksSteps: [
     {
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

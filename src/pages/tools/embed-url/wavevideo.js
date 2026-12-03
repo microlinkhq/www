@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://wave.video',
   metaTitle: 'Wave.video Embed Code Generator: Embed Videos & Live Streams',
   metaDescription:
-    'Free Wave.video embed code generator. Paste any Wave.video URL — get a ready-to-paste player for hosted videos and live streams. No signup.',
+    'Free Wave.video embed code generator. Paste any Wave.video URL. Get a ready-to-paste player for hosted videos and live streams. No signup.',
   keywords: [
     'embed wave video',
     'wave video embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Wave.video embed code generator',
   heroSubtitle:
-    'Paste any Wave.video URL — get a ready-to-paste player for hosted videos and live streams.',
+    'Paste any Wave.video URL. Get a ready-to-paste player for hosted videos and live streams.',
   howItWorksHeading: 'How to embed Wave.video content',
   howItWorksSteps: [
     {
@@ -98,7 +98,7 @@ const data = {
     {
       question: 'Where can I paste the Wave.video embed?',
       answer:
-        'Anywhere that accepts HTML — blog posts, landing pages, documentation, or your CMS.'
+        'Anywhere that accepts HTML: blog posts, landing pages, documentation, or your CMS.'
     },
     {
       question: 'What if the Wave.video content is private?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

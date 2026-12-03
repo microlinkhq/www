@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://app.wizer.me',
   metaTitle: 'Wizer Embed Code Generator: Embed Interactive Worksheets',
   metaDescription:
-    'Free Wizer embed code generator. Paste any Wizer URL — get a ready-to-paste embed for interactive, digital worksheets with questions, images, audio, and video. No signup.',
+    'Free Wizer embed code generator. Paste any Wizer URL. Get a ready-to-paste embed for interactive, digital worksheets with questions, images, audio, and video. No signup.',
   keywords: [
     'embed wizer',
     'wizer embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Wizer embed code generator',
   heroSubtitle:
-    'Paste any Wizer URL — get a ready-to-paste embed for interactive, digital worksheets with questions, images, audio, and video.',
+    'Paste any Wizer URL. Get a ready-to-paste embed for interactive, digital worksheets with questions, images, audio, and video.',
   howItWorksHeading: 'How to embed Wizer worksheets',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

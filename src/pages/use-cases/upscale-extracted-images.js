@@ -138,7 +138,7 @@ const Hero = () => (
       <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
         Microlink returns the main image of any URL, along with its dimensions.
         When that image is too small for where it's going, Magnific upscales it
-        with AI — both steps run on hosted URLs, so nothing gets downloaded or
+        with AI. Both steps run on hosted URLs, so nothing gets downloaded or
         re-uploaded in between.
       </Text>
       <Box css={theme({ pt: [3, 3, 4, 4] })}>
@@ -233,7 +233,7 @@ const HowItWorks = () => (
         >
           image generator
         </InlineLink>{' '}
-        and create one from the page's title and description — handy for a
+        and create one from the page's title and description, handy for a
         placeholder or social card, as long as a synthetic image is acceptable
         there.
       </Text>
@@ -253,7 +253,7 @@ const WhyItWorks = () => (
           Why it works
         </Eyebrow>
         <Subhead css={theme({ textAlign: 'left' })}>
-          Why it fits together — and when it's worth it
+          Why it fits together, and when it's worth it
         </Subhead>
         <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
           Both services speak URLs, and Microlink's metadata tells you whether
@@ -276,7 +276,7 @@ const WhyItWorks = () => (
           body='Microlink returns the image as a hosted URL plus its width and height, and that URL is exactly what Magnific takes as input. The result comes back as another URL, so nothing has to be downloaded, stored, or re-uploaded between the two.'
         />
         <UseCaseItem>
-          This shines for <b>product catalogs and aggregators</b> — you're
+          This shines for <b>product catalogs and aggregators</b>: you're
           pulling images from supplier or marketplace pages you don't host, so
           the image never has to touch your servers.
         </UseCaseItem>
@@ -300,13 +300,13 @@ const WhyItWorks = () => (
           number={3}
           kicker='Faithful by default'
           title='Precision mode upscales without inventing detail.'
-          body="This uses Magnific's Precision mode (flavor: 'photo'), which keeps the upscaled image true to the original instead of hallucinating new detail — which matters when it's a real product or photo, not generative art."
+          body="This uses Magnific's Precision mode (flavor: 'photo'), which keeps the upscaled image true to the original instead of hallucinating new detail, which matters when it's a real product or photo, not generative art."
         />
         <UseCaseItem>
           Fidelity matters most for real product shots and photos. If the source
           already serves a high-resolution image, skip the upscale and use it
-          directly — and for small UI bits like favicons or logos, it usually
-          isn't worth it.
+          directly. For small UI bits like favicons or logos, it usually isn't
+          worth it.
         </UseCaseItem>
       </Flex>
     </SectionInner>
@@ -365,7 +365,7 @@ const UseCaseUpscaleImagesPage = () => (
         accent={ACCENT}
         headlinePrefix='Ready to extract and upscale'
         headlineAccent='any image'
-        body='Pull the main image from any URL with a single Microlink call, then upscale it on demand — drop the whole pipeline into your product.'
+        body='Pull the main image from any URL with a single Microlink call, then upscale it on demand. Drop the whole pipeline into your product.'
         href='/metadata'
         label='Start extracting images'
       />
@@ -377,7 +377,7 @@ const UseCaseUpscaleImagesPage = () => (
 export const Head = () => (
   <Meta
     title='Extract images from any URL and upscale them with AI'
-    description='Microlink extracts the main image of any web page; Magnific upscales it with AI to a print-ready resolution — URL in, URL out, no re-uploading.'
+    description='Microlink extracts the main image of any web page; Magnific upscales it with AI to a print-ready resolution. URL in, URL out, no re-uploading.'
     schemaType='WebPage'
   />
 )

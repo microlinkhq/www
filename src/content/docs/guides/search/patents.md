@@ -52,5 +52,5 @@ page.results[0]
 
 ## See also
 
-- <Link href='/docs/guides/search/scholar' children='Scholar' /> — for academic papers and citations instead of patent filings.
-- <Link href='/docs/guides/search/content-expansion' children='Content expansion' /> — fetch the full patent page as HTML or Markdown.
+- <Link href='/docs/guides/search/scholar' children='Scholar' />: for academic papers and citations instead of patent filings.
+- <Link href='/docs/guides/search/content-expansion' children='Content expansion' />: fetch the full patent page as HTML or Markdown.

@@ -10,7 +10,7 @@ const data = {
     'https://store.abraia.me/05bf471cbb3f9fa9ed785718e6f60e28/Tests/PexelsVideos2795392/index.html',
   metaTitle: 'Abraia Embed Code Generator: Embed Optimized Images & Videos',
   metaDescription:
-    'Free Abraia embed code generator. Paste an abraia.me link to your optimized image, HLS video, or hosted media — get a ready-to-paste preview card. No signup.',
+    'Free Abraia embed code generator. Paste an abraia.me link to your optimized image, HLS video, or hosted media. Get a ready-to-paste preview card. No signup.',
   keywords: [
     'embed abraia',
     'abraia embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Abraia embed code generator',
   heroSubtitle:
-    'Paste an abraia.me link to an optimized image, HLS video, or hosted media file — get ready-to-paste embed HTML.',
+    'Paste an abraia.me link to an optimized image, HLS video, or hosted media file. Get ready-to-paste embed HTML.',
   howItWorksHeading: 'How to embed Abraia media',
   howItWorksSteps: [
     {
       title: 'Paste an Abraia link',
       description:
-        'Copy any abraia.me or store.abraia.me URL — optimized images, HLS videos, or hosted media files.'
+        'Copy any abraia.me or store.abraia.me URL: optimized images, HLS videos, or hosted media files.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'Optimized images & videos',
       description:
-        'Abraia delivers compressed, web-ready images and adaptive-bitrate (HLS) video — the preview reflects whatever the link points to.'
+        'Abraia delivers compressed, web-ready images and adaptive-bitrate (HLS) video. The preview reflects whatever the link points to.'
     },
     {
       title: 'Customizable preview card',
@@ -67,7 +67,7 @@ const data = {
     {
       title: 'Preview card for hosted media',
       description:
-        'Abraia has no standard public embed API, so the tool builds a styled preview card from the page title and thumbnail — clean and ready to paste.'
+        'Abraia has no standard public embed API, so the tool builds a styled preview card from the page title and thumbnail, clean and ready to paste.'
     },
     {
       title: 'Images, video & multimedia',
@@ -99,7 +99,7 @@ const data = {
     {
       question: 'What kinds of Abraia content can I embed?',
       answer:
-        'Optimized images, adaptive-bitrate (HLS) videos, and other media hosted on the abraia.me cloud — anything reachable by a public URL.'
+        'Optimized images, adaptive-bitrate (HLS) videos, and other media hosted on the abraia.me cloud, as long as it has a public URL.'
     },
     {
       question: 'What if the Abraia link is private or restricted?',
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

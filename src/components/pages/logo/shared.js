@@ -30,7 +30,7 @@ export const TIMINGS_ACCENT = `radial-gradient(
 export const HERO = {
   title: 'Brand logo API for developers',
   description:
-    'Get the logo behind any URL. Microlink walks the page markup, checks the BIMI record in DNS and falls back to the favicon — returning the best asset with its format, dimensions and brand palette.',
+    'Get the logo behind any URL. Microlink walks the page markup, checks the BIMI record in DNS and falls back to the favicon, returning the best asset with its format, dimensions and brand palette.',
   cta: 'logo:hero',
   ctaLabel: 'Get your free API key',
   editorHeight: 100,
@@ -59,7 +59,7 @@ export const CAPABILITIES = {
       icon: CodeIcon,
       title: 'Markup conventions, walked in order',
       description:
-        'og:logo, itemprop="logo" and the JSON-LD marks for brands, organizations and publishers are probed one by one — the first match wins.'
+        'og:logo, itemprop="logo" and the JSON-LD marks for brands, organizations and publishers are probed one by one. The first match wins.'
     },
     {
       icon: MailIcon,
@@ -67,7 +67,7 @@ export const CAPABILITIES = {
       description: (
         <>
           Domains publish an official square SVG as a{' '}
-          <Link href='/blog/brand-logos-are-hiding-in-dns'>BIMI record</Link> —
+          <Link href='/blog/brand-logos-are-hiding-in-dns'>BIMI record</Link>:
           the same logo your mailbox shows next to authenticated email, resolved
           without downloading the page.
         </>
@@ -86,7 +86,7 @@ export const CAPABILITIES = {
         <>
           <Link href='/docs/api/parameters/palette'>palette</Link> adds the
           dominant colors plus background and foreground pairs picked for WCAG
-          contrast — ready to theme UI with.
+          contrast, ready to theme UI with.
         </>
       )
     }
@@ -106,11 +106,11 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'Where does the logo come from?',
-    text: 'The page markup is walked first — og:logo, itemprop="logo" and the structured data for brands, organizations and publishers. When markup is empty the BIMI record published in DNS is checked, and the favicon is the last resort, so a result comes back for nearly every site.',
+    text: 'The page markup is walked first: og:logo, itemprop="logo" and the structured data for brands, organizations and publishers. When markup is empty the BIMI record published in DNS is checked, and the favicon is the last resort, so a result comes back for nearly every site.',
     answer: (
       <>
         <div>
-          The page markup is walked first — og:logo, itemprop=&quot;logo&quot;
+          The page markup is walked first: og:logo, itemprop=&quot;logo&quot;
           and the structured data for brands, organizations and publishers. The
           first match wins.
         </div>
@@ -119,20 +119,20 @@ export const FAQ_ITEMS = [
           <Link href='/blog/brand-logos-are-hiding-in-dns'>
             BIMI record published in DNS
           </Link>{' '}
-          is checked, and the favicon is the last resort — so a result comes
-          back for nearly every site.
+          is checked, and the favicon is the last resort, so a result comes back
+          for nearly every site.
         </div>
       </>
     )
   },
   {
     question: 'What is a BIMI logo?',
-    text: 'BIMI (Brand Indicators for Message Identification) lets a domain publish its official logo in DNS as a square SVG — the same logo Gmail and Apple Mail show next to authenticated email. When a domain publishes one it is the best source available: intentional, script-free and square by design.',
+    text: 'BIMI (Brand Indicators for Message Identification) lets a domain publish its official logo in DNS as a square SVG: the same logo Gmail and Apple Mail show next to authenticated email. When a domain publishes one it is the best source available: intentional, script-free and square by design.',
     answer: (
       <>
         <div>
           BIMI (Brand Indicators for Message Identification) lets a domain
-          publish its official logo in DNS as a square SVG — the same logo Gmail
+          publish its official logo in DNS as a square SVG: the same logo Gmail
           and Apple Mail show next to authenticated email.
         </div>
         <div>
@@ -148,7 +148,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do I get the brand colors?',
-    text: 'Enable the palette parameter and every detected image gains a palette array ordered from most dominant color to least, plus background_color, color and alternative_color — pairs picked for good WCAG contrast, so you can build accessible UI directly on the response.',
+    text: 'Enable the palette parameter and every detected image gains a palette array ordered from most dominant color to least, plus background_color, color and alternative_color: pairs picked for good WCAG contrast, so you can build accessible UI directly on the response.',
     answer: (
       <>
         <div>
@@ -157,7 +157,7 @@ export const FAQ_ITEMS = [
           most dominant color to least.
         </div>
         <div>
-          You also get background_color, color and alternative_color — pairs
+          You also get background_color, color and alternative_color: pairs
           picked for good WCAG contrast, so you can build accessible UI directly
           on the response.
         </div>
@@ -182,7 +182,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What happens when a site has no logo?',
-    text: 'Nearly every site serves a favicon, so the fallback keeps coverage close to universal. When not even a favicon exists the logo field is null — easy to detect so you can render your own placeholder, such as an initials avatar.'
+    text: 'Nearly every site serves a favicon, so the fallback keeps coverage close to universal. When not even a favicon exists the logo field is null. That is easy to detect, so you can render your own placeholder, such as an initials avatar.'
   },
   {
     question: 'How fresh are the responses?',
@@ -192,7 +192,7 @@ export const FAQ_ITEMS = [
 
 export const META = {
   title: 'Website Logo API: Logos, Favicons & Brand Colors',
-  description: `Get the logo behind any URL — page markup, DNS BIMI records and favicons, plus brand palettes with WCAG-aware color pairs. Free API key, ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests/day.`,
+  description: `Get the logo behind any URL: page markup, DNS BIMI records and favicons, plus brand palettes with WCAG-aware color pairs. Free API key, ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests/day.`,
   structuredName: 'Microlink Logo API',
   structuredDescription:
     'A developer-first API that resolves website logos from HTML markup, DNS BIMI records and favicons, with color palette extraction, image metadata, direct embedding and global edge caching.',

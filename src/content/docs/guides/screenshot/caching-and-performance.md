@@ -19,16 +19,16 @@ The single biggest speedup for screenshot-only requests is disabling metadata ex
 
 Beyond that, the most effective screenshot-specific optimizations are:
 
-1. **Keep `animations: false`** (default) — avoids waiting for CSS animations to settle.
-2. **Keep `adblock: true`** (default) — blocks slow third-party requests before the page renders.
-3. **Lower `deviceScaleFactor`** — a 1x screenshot is faster and lighter than 2x.
-4. **Prefer `waitForSelector`** over `waitForTimeout` — finishes as soon as the element appears.
+1. **Keep `animations: false`** (default): avoids waiting for CSS animations to settle.
+2. **Keep `adblock: true`** (default): blocks slow third-party requests before the page renders.
+3. **Lower `deviceScaleFactor`**: a 1x screenshot is faster and lighter than 2x.
+4. **Prefer `waitForSelector`** over `waitForTimeout`: finishes as soon as the element appears.
 5. **Avoid `fullPage`** when a viewport or element capture is enough.
 6. **Disable `javascript`** when the page does not need client-side execution.
 
 ## Cache strategy
 
-For the cache controls that apply to all workflows — `ttl`, `staleTtl`, `force`, and how to verify caching through response headers — see <Link href='/docs/guides/common/caching' children='caching patterns' />.
+For the cache controls that apply to all workflows (`ttl`, `staleTtl`, `force`, and how to verify caching through response headers), see <Link href='/docs/guides/common/caching' children='caching patterns' />.
 
 A recommended production setup for screenshots:
 
@@ -42,5 +42,5 @@ Learn how to capture logged-in and header-dependent pages safely in [private pag
 
 ## See also
 
-- <Link href='/use-cases/website-screenshot/traffic-spikes' children='Screenshots under traffic spikes' /> — caching and parallel requests when traffic is not linear.
-- <Link href='/use-cases/website-screenshot/open-graph-images' children='Dynamic Open Graph images' /> — cache-friendly og:image screenshots.
+- <Link href='/use-cases/website-screenshot/traffic-spikes' children='Screenshots under traffic spikes' />: caching and parallel requests when traffic is not linear.
+- <Link href='/use-cases/website-screenshot/open-graph-images' children='Dynamic Open Graph images' />: cache-friendly og:image screenshots.

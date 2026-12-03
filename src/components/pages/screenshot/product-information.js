@@ -41,8 +41,8 @@ export const ProductInformation = () => {
                 payload or a{' '}
                 <Link href='/docs/guides/screenshot/embedding#direct-image-with-embed'>
                   binary image directly
-                </Link>{' '}
-                — the easiest way to automatically take screenshots of website
+                </Link>
+                , the easiest way to automatically take screenshots of website
                 pages without maintaining{' '}
                 <Link href='https://pptr.dev/'>Puppeteer</Link> or{' '}
                 <Link href='https://playwright.dev/'>Playwright</Link> on your
@@ -202,10 +202,10 @@ export const ProductInformation = () => {
                 covering DIY browser infrastructure.
               </div>
               <div>
-                The short version: Microlink returns finished captures — cookie
+                The short version: Microlink returns finished captures (cookie
                 banners removed by default, a built-in{' '}
                 <Link href='/features/proxy'>residential proxy</Link> for
-                blocked pages, and CDN-hosted URLs — instead of raw browser
+                blocked pages, and CDN-hosted URLs) instead of raw browser
                 output you still need to clean, store, and serve.
               </div>
               <div>

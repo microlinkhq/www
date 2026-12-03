@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://rumble.com/embed/vn7nxp/',
   metaTitle: 'Rumble Embed Code Generator: Embed Videos & Channels',
   metaDescription:
-    'Free Rumble embed code generator. Paste any Rumble URL — get a ready-to-paste video player for videos and channels. No signup.',
+    'Free Rumble embed code generator. Paste any Rumble URL. Get a ready-to-paste video player for videos and channels. No signup.',
   keywords: [
     'embed rumble',
     'rumble embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Rumble embed code generator',
   heroSubtitle:
-    'Paste any Rumble URL — get a ready-to-paste video player for videos and channels.',
+    'Paste any Rumble URL. Get a ready-to-paste video player for videos and channels.',
   howItWorksHeading: 'How to embed a Rumble video',
   howItWorksSteps: [
     {
       title: 'Paste a Rumble link',
       description:
-        'Copy any rumble.com URL — individual videos or channel pages.'
+        'Copy any rumble.com URL: individual videos or channel pages.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Videos and channels',
       description:
-        'Works with individual videos and channel pages — the tool handles Rumble URL formats.'
+        'Works with individual videos and channel pages. The tool handles Rumble URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -102,7 +102,7 @@ const data = {
     {
       question: 'Can I embed a Rumble channel?',
       answer:
-        'Yes. Both individual videos and channel pages are supported — the tool detects the content and generates the right embed.'
+        'Yes. Both individual videos and channel pages are supported. The tool detects the content and generates the right embed.'
     },
     {
       question: 'Is the Rumble player responsive?',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

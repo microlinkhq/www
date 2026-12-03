@@ -59,4 +59,4 @@ There are some of the most common workflow you can do with Microlink API:
 
 The following documentation is going to teach you all these things and more.
 
-Prefer not to compose query strings by hand? The [Microlink SDK](/docs/sdk/getting-started/overview) — the [microlink.io](https://www.npmjs.com/package/microlink.io) package — exposes every workflow above as a method, such as `microlink.screenshot(url)`, for Node.js, browsers, and Deno.
+Prefer not to compose query strings by hand? The [Microlink SDK](/docs/sdk/getting-started/overview) (the [microlink.io](https://www.npmjs.com/package/microlink.io) package) exposes every workflow above as a method, such as `microlink.screenshot(url)`, for Node.js, browsers, and Deno.

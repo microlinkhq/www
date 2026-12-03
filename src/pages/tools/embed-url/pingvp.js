@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://pingvp.com',
   metaTitle: 'PingVP Embed Code Generator: Embed Videos',
   metaDescription:
-    'Free PingVP embed code generator. Paste any PingVP video URL — get a ready-to-paste video player you can drop into any page. No signup.',
+    'Free PingVP embed code generator. Paste any PingVP video URL. Get a ready-to-paste video player you can drop into any page. No signup.',
   keywords: [
     'embed pingvp',
     'pingvp embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'PingVP embed code generator',
   heroSubtitle:
-    'Paste any PingVP video URL — get a ready-to-paste player you can drop into a blog post, CMS, or landing page.',
+    'Paste any PingVP video URL. Get a ready-to-paste player you can drop into a blog post, CMS, or landing page.',
   howItWorksHeading: 'How to embed PingVP videos',
   howItWorksSteps: [
     {
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

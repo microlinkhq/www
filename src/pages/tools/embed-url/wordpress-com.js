@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://wordpress.com/blog/2026/05/26/wordpress-7-0-armstrong/',
   metaTitle: 'WordPress.com Embed Code Generator: Embed Posts & Pages',
   metaDescription:
-    'Free WordPress.com embed code generator. Paste any WordPress.com post or page URL — get a ready-to-paste rich preview card or oEmbed. No signup.',
+    'Free WordPress.com embed code generator. Paste any WordPress.com post or page URL. Get a ready-to-paste rich preview card or oEmbed. No signup.',
   keywords: [
     'embed wordpress.com',
     'wordpress.com embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'WordPress.com embed code generator',
   heroSubtitle:
-    'Paste any WordPress.com post or page URL — get a ready-to-paste rich preview card or native oEmbed.',
+    'Paste any WordPress.com post or page URL. Get a ready-to-paste rich preview card or native oEmbed.',
   howItWorksHeading: 'How to embed WordPress.com content',
   howItWorksSteps: [
     {
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

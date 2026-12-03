@@ -89,7 +89,7 @@ const go = {
   meta: {
     title: 'Golang HTML to PDF API without chromedp',
     description:
-      'Convert any URL to a pixel-perfect PDF in Go with one HTTP request — no chromedp, no Chrome binary to install. Works with net/http, Gin, Echo and Chi.',
+      'Convert any URL to a pixel-perfect PDF in Go with one HTTP request. No chromedp, no Chrome binary to install. Works with net/http, Gin, Echo and Chi.',
     image: OG_IMAGE,
     structured: [
       {
@@ -99,7 +99,7 @@ const go = {
         headline: 'HTML to PDF API for Go',
         name: 'HTML to PDF API for Go',
         description:
-          'A developer guide to converting web pages to PDF programmatically in Go over the Microlink REST API — request, convert, framework integration, and serverless deployment without shipping a Chrome binary.',
+          'A developer guide to converting web pages to PDF programmatically in Go over the Microlink REST API: request, convert, framework integration, and serverless deployment without shipping a Chrome binary.',
         url: PAGE_URL,
         image: OG_IMAGE,
         inLanguage: 'en',
@@ -205,7 +205,7 @@ const go = {
       </>
     ),
     subtitle:
-      'Convert any URL into a pixel-perfect PDF with one HTTP request in Go — no chromedp, no Chrome binary in your image, no servers to maintain.',
+      'Convert any URL into a pixel-perfect PDF with one HTTP request in Go. No chromedp, no Chrome binary in your image, no servers to maintain.',
     primaryCta: { label: 'Get your free API key', cta: 'pdf-go:primary' },
     secondaryCta: {
       label: 'Read the docs',
@@ -220,7 +220,7 @@ const go = {
       </>
     ),
     caption:
-      'No SDK and no browser binaries — the Microlink REST API turns any URL into a hosted PDF with a single HTTP GET. Everything below is standard library, built on net/http, net/url and encoding/json.',
+      'No SDK and no browser binaries. The Microlink REST API turns any URL into a hosted PDF with a single HTTP GET. Everything below is standard library, built on net/http, net/url and encoding/json.',
     steps: [
       {
         title: 'Start a module',
@@ -241,7 +241,7 @@ const go = {
       {
         title: 'Customize the document',
         description:
-          'Paper format, margins, orientation, and print CSS are all query params — swap them in for the query block inside pdfURL. Nested options use dot notation, so pdf.format maps to the format field.',
+          'Paper format, margins, orientation, and print CSS are all query params. Swap them in for the query block inside pdfURL. Nested options use dot notation, so pdf.format maps to the format field.',
         code: {
           language: 'go',
           title: 'options.go',
@@ -305,7 +305,7 @@ const go = {
       </>
     ),
     caption:
-      'A handler, a route, or a standalone binary — the same request becomes ' +
+      'A handler, a route, or a standalone binary: the same request becomes ' +
       'your own PDF endpoint, perfect for invoice downloads, nightly reports, ' +
       'and export views in net/http, Gin, Echo or Chi.',
     examples: [
@@ -466,11 +466,11 @@ func main() {
         tone: 'positive',
         heading: 'Microlink for Go',
         points: [
-          'One HTTP request — net/http and encoding/json, nothing to go get',
+          'One HTTP request: net/http and encoding/json, nothing to go get',
           'Runs anywhere: serverless, containers, a cron job, your laptop',
           'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
           `Sub-second cached responses from ${CDN_EDGES} edge locations`,
-          'A0-A6, Letter, Legal & Tabloid — set as plain query params',
+          'A0-A6, Letter, Legal & Tabloid (set as plain query params)',
           'Print stylesheets, custom CSS & DOM interaction, no extra deps'
         ]
       }
@@ -485,7 +485,7 @@ func main() {
     ),
     caption: (
       <>
-        A REST API that feels native in Go — one HTTP call, JSON back, and at
+        A REST API that feels native in Go: one HTTP call, JSON back, and at
         home in any runtime from a Chi service to an AWS Lambda. Read the{' '}
         <Link href='/docs/guides/pdf'>PDF guide</Link> to go deeper.
       </>
@@ -514,7 +514,7 @@ func main() {
       {
         title: 'Real Browser Rendering',
         description:
-          'Pages render in Headless Chrome, so JavaScript-driven dashboards and charts come out right — the blind spot of PDF builders that never run scripts.'
+          'Pages render in Headless Chrome, so JavaScript-driven dashboards and charts come out right, the blind spot of PDF builders that never run scripts.'
       },
       {
         title: 'Zero Infrastructure',
@@ -566,7 +566,7 @@ func main() {
         answer: (
           <>
             <div>
-              No. It is a plain HTTP request to the Microlink API — there is no
+              No. It is a plain HTTP request to the Microlink API. There is no
               Chrome to install next to your binary and no driver to pin. The
               Headless Chrome fleet runs on Microlink&apos;s side.
             </div>
@@ -584,7 +584,7 @@ func main() {
             <div>
               No. <code>net/http</code> sends the request, <code>net/url</code>{' '}
               builds the query string, and <code>encoding/json</code> decodes
-              the response — all standard library.
+              the response. It is all standard library.
             </div>
             <div>
               Clients like <code>resty</code> work the same way if you already
@@ -603,8 +603,8 @@ func main() {
               goroutines, so one shared client serves your whole worker pool.
             </div>
             <div>
-              Concurrency is bounded by your plan rather than your hardware —
-              check the{' '}
+              Concurrency is bounded by your plan rather than your hardware.
+              Check the{' '}
               <Link href='/docs/api/basics/rate-limit'>rate limit</Link> docs
               before fanning out widely.
             </div>
@@ -617,7 +617,7 @@ func main() {
           <>
             <div>
               Yes. Because it is just an HTTP call, it drops into any handler in
-              a few lines — see the tabs above for net/http, Gin, Echo, and Chi,
+              a few lines. See the tabs above for net/http, Gin, Echo, and Chi,
               or the <Link href='/docs/guides/pdf'>PDF guide</Link>.
             </div>
           </>

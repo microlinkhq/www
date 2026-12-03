@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://infoveave.net',
   metaTitle: 'Infoveave Embed Code Generator: Embed Dashboards & Reports',
   metaDescription:
-    'Free Infoveave embed code generator. Paste any Infoveave URL — get a ready-to-paste embed for interactive dashboards, reports, and infographics. No signup.',
+    'Free Infoveave embed code generator. Paste any Infoveave URL. Get a ready-to-paste embed for interactive dashboards, reports, and infographics. No signup.',
   keywords: [
     'embed infoveave',
     'infoveave embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Infoveave embed code generator',
   heroSubtitle:
-    'Paste any Infoveave URL — get a ready-to-paste embed for interactive dashboards, reports, and infographics.',
+    'Paste any Infoveave URL. Get a ready-to-paste embed for interactive dashboards, reports, and infographics.',
   howItWorksHeading: 'How to embed Infoveave content',
   howItWorksSteps: [
     {
       title: 'Paste an Infoveave link',
       description:
-        'Copy any infoveave.net URL — a dashboard, report, or infographic.'
+        'Copy any infoveave.net URL: a dashboard, report, or infographic.'
     },
     {
       title: 'Get the embed code',
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any Infoveave link and get working embed HTML — no exporting charts by hand.'
+        'Paste any Infoveave link and get working embed HTML, no exporting charts by hand.'
     },
     {
       title: 'Dashboards & reports',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

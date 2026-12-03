@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://knowledgepad.co',
   metaTitle: 'Knowledgepad Embed Code Generator: Embed Notes & Articles',
   metaDescription:
-    'Free Knowledgepad embed code generator. Paste any Knowledgepad URL — get a ready-to-paste embed for notes, articles, and knowledge pages. No signup.',
+    'Free Knowledgepad embed code generator. Paste any Knowledgepad URL. Get a ready-to-paste embed for notes, articles, and knowledge pages. No signup.',
   keywords: [
     'embed knowledgepad',
     'knowledgepad embed code',
@@ -21,12 +21,12 @@ const data = {
   ],
   heroTitle: 'Knowledgepad embed code generator',
   heroSubtitle:
-    'Paste any Knowledgepad URL — get a ready-to-paste embed for notes, articles, and knowledge pages.',
+    'Paste any Knowledgepad URL. Get a ready-to-paste embed for notes, articles, and knowledge pages.',
   howItWorksHeading: 'How to embed Knowledgepad content',
   howItWorksSteps: [
     {
       title: 'Paste a Knowledgepad link',
-      description: 'Copy any knowledgepad.co URL — a note, article, or page.'
+      description: 'Copy any knowledgepad.co URL: a note, article, or page.'
     },
     {
       title: 'Get the embed code',
@@ -49,7 +49,7 @@ const data = {
     {
       title: 'Notes & articles',
       description:
-        'Works with Knowledgepad notes, articles, and knowledge pages — the tool handles every URL.'
+        'Works with Knowledgepad notes, articles, and knowledge pages. The tool handles every URL.'
     },
     {
       title: 'Customizable preview card',
@@ -114,7 +114,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

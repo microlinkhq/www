@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://yumpu.com',
   metaTitle: 'Yumpu Embed Code Generator: Embed Digital Magazines & Flipbooks',
   metaDescription:
-    'Free Yumpu embed code generator. Paste any Yumpu URL — get a ready-to-paste embed for digital flipbook magazines converted from PDFs. No signup.',
+    'Free Yumpu embed code generator. Paste any Yumpu URL. Get a ready-to-paste embed for digital flipbook magazines converted from PDFs. No signup.',
   keywords: [
     'embed yumpu',
     'yumpu embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Yumpu embed code generator',
   heroSubtitle:
-    'Paste any Yumpu URL — get a ready-to-paste embed for digital flipbook magazines converted from PDFs.',
+    'Paste any Yumpu URL. Get a ready-to-paste embed for digital flipbook magazines converted from PDFs.',
   howItWorksHeading: 'How to embed Yumpu flipbooks',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

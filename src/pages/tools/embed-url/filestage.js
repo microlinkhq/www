@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Filestage Embed Code Generator: Embed Video, Document & Image Review Links',
   metaDescription:
-    'Free Filestage embed code generator. Paste a Filestage review link — get a ready-to-paste embed or a styled preview card for video, document, image, and audio proofs. No signup.',
+    'Free Filestage embed code generator. Paste a Filestage review link. Get a ready-to-paste embed or a styled preview card for video, document, image, and audio proofs. No signup.',
   keywords: [
     'embed filestage',
     'filestage embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Filestage embed code generator',
   heroSubtitle:
-    'Paste a Filestage review link — get a ready-to-paste embed or a styled preview card for your video, document, image, and audio proofs.',
+    'Paste a Filestage review link. Get a ready-to-paste embed or a styled preview card for your video, document, image, and audio proofs.',
   howItWorksHeading: 'How to embed a Filestage review link',
   howItWorksSteps: [
     {
       title: 'Paste a Filestage link',
       description:
-        'Copy any filestage.io URL — review links for videos, documents, images, audio, and live websites.'
+        'Copy any filestage.io URL: review links for videos, documents, images, audio, and live websites.'
     },
     {
       title: 'Get the embed code',
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

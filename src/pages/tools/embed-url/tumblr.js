@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.tumblr.com/staff/70425851417',
   metaTitle: 'Tumblr Embed Code Generator: Embed Posts, Photos & Videos',
   metaDescription:
-    'Free Tumblr embed code generator. Paste any Tumblr post URL — get a ready-to-paste embed for text, photo, and video posts. No signup.',
+    'Free Tumblr embed code generator. Paste any Tumblr post URL. Get a ready-to-paste embed for text, photo, and video posts. No signup.',
   keywords: [
     'embed tumblr',
     'tumblr embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Tumblr embed code generator',
   heroSubtitle:
-    'Paste any Tumblr post URL — get a ready-to-paste embed for text, photo, and video posts.',
+    'Paste any Tumblr post URL. Get a ready-to-paste embed for text, photo, and video posts.',
   howItWorksHeading: 'How to embed a Tumblr post',
   howItWorksSteps: [
     {
       title: 'Paste a Tumblr link',
       description:
-        'Copy any tumblr.com post permalink — text, photo, and video posts.'
+        'Copy any tumblr.com post permalink: text, photo, and video posts.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'All post types',
       description:
-        'Works with text, photo, and video posts — the tool handles all Tumblr post URL formats.'
+        'Works with text, photo, and video posts. The tool handles all Tumblr post URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -93,7 +93,7 @@ const data = {
     {
       question: 'What types of Tumblr posts can I embed?',
       answer:
-        'Text, photo, and video posts are all supported — paste the post permalink and the tool detects the type.'
+        'Text, photo, and video posts are all supported. Paste the post permalink and the tool detects the type.'
     },
     {
       question: 'Can readers interact with the embedded post?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

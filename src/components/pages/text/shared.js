@@ -31,7 +31,7 @@ export const TIMINGS_ACCENT = `radial-gradient(
 export const HERO = {
   title: 'Readable text API for developers',
   description:
-    'Turn any URL into clean, LLM-ready plain text. Navigation, ads, cookie banners and boilerplate stripped out — just the words that matter.',
+    'Turn any URL into clean, LLM-ready plain text. Navigation, ads, cookie banners and boilerplate stripped out. Just the words that matter.',
   cta: 'text:hero',
   ctaLabel: 'Get your free API key',
   editorHeight: 100,
@@ -82,7 +82,7 @@ export const CAPABILITIES = {
       description: (
         <>
           PDFs, Word files and slide decks resolve to text through the same
-          endpoint — see <Link href='/file-conversion'>file conversion</Link>.
+          endpoint. See <Link href='/file-conversion'>file conversion</Link>.
         </>
       )
     },
@@ -113,11 +113,11 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'What exactly gets removed from the page?',
-    text: 'Navigation bars, sidebars, cookie and consent banners, advertising slots, share widgets, related-content modules and footers. What remains is the main content of the page — the article body, documentation section or product description.'
+    text: 'Navigation bars, sidebars, cookie and consent banners, advertising slots, share widgets, related-content modules and footers. What remains is the main content of the page: the article body, documentation section or product description.'
   },
   {
     question: 'Should I use text or markdown?',
-    text: 'Use text when you want the smallest possible payload for embeddings, classification or summarisation. Use markdown when the structure matters — headings, lists, links and code blocks are preserved so a model can follow the document hierarchy.',
+    text: 'Use text when you want the smallest possible payload for embeddings, classification or summarisation. Use markdown when the structure matters: headings, lists, links and code blocks are preserved so a model can follow the document hierarchy.',
     answer: (
       <>
         <div>
@@ -125,7 +125,7 @@ export const FAQ_ITEMS = [
           classification or summarisation.
         </div>
         <div>
-          Use <Link href='/markdown'>markdown</Link> when structure matters —
+          Use <Link href='/markdown'>markdown</Link> when structure matters:
           headings, lists, links and code blocks are preserved so a model can
           follow the document hierarchy. You can request both in one call.
         </div>

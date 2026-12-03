@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Programmingly Embed Code Generator: Embed Code Snippets & Tutorials',
   metaDescription:
-    'Free Programmingly embed code generator. Paste any Programmingly URL — get a ready-to-paste embed for code snippets and coding tutorials. No signup.',
+    'Free Programmingly embed code generator. Paste any Programmingly URL. Get a ready-to-paste embed for code snippets and coding tutorials. No signup.',
   keywords: [
     'embed programmingly',
     'programmingly embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Programmingly embed code generator',
   heroSubtitle:
-    'Paste any Programmingly URL — get a ready-to-paste embed for code snippets and coding tutorials.',
+    'Paste any Programmingly URL. Get a ready-to-paste embed for code snippets and coding tutorials.',
   howItWorksHeading: 'How to embed Programmingly content',
   howItWorksSteps: [
     {
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

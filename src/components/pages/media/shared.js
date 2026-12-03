@@ -68,7 +68,7 @@ export const CAPABILITIES = {
       icon: Link2Icon,
       title: 'Direct file URL',
       description:
-        'The response carries a playable URL — video or audio — not an iframe or a player widget, so it goes straight to a media element, a pipeline or a storage bucket.'
+        'The response carries a playable URL (video or audio), not an iframe or a player widget, so it goes straight to a media element, a pipeline or a storage bucket.'
     },
     {
       icon: FilmIcon,
@@ -115,7 +115,7 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'What does the API return for a video or an audio file?',
-    text: 'A direct, playable file URL together with the media type and, when the source exposes them, the duration and — for video — the width and height. That is enough to render a player, queue a transcription job or archive the file without touching the original page.'
+    text: 'A direct, playable file URL together with the media type and, when the source exposes them, the duration and, for video, the width and height. That is enough to render a player, queue a transcription job or archive the file without touching the original page.'
   },
   {
     question: 'Do I get an embed code or an actual file?',
@@ -124,7 +124,7 @@ export const FAQ_ITEMS = [
       <>
         <div>
           An actual file URL. That is the difference between this and an oEmbed
-          style integration — you get media you can process, not markup you have
+          style integration: you get media you can process, not markup you have
           to trust.
         </div>
         <div>

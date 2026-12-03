@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://dalexni.com/i/sample',
   metaTitle: 'Dalexni Embed Code Generator: Embed Images & Videos',
   metaDescription:
-    'Free Dalexni embed code generator. Paste a Dalexni URL — get a ready-to-paste embed for hosted images and videos, or a preview card. No signup.',
+    'Free Dalexni embed code generator. Paste a Dalexni URL. Get a ready-to-paste embed for hosted images and videos, or a preview card. No signup.',
   keywords: [
     'embed dalexni',
     'dalexni embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Dalexni embed code generator',
   heroSubtitle:
-    'Paste a Dalexni URL — get a ready-to-paste embed for hosted images and videos.',
+    'Paste a Dalexni URL. Get a ready-to-paste embed for hosted images and videos.',
   howItWorksHeading: 'How to embed Dalexni content',
   howItWorksSteps: [
     {
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Images and videos',
       description:
-        'Works with the images and videos hosted on Dalexni — paste the link and the tool handles the rest.'
+        'Works with the images and videos hosted on Dalexni. Paste the link and the tool handles the rest.'
     },
     {
       title: 'Customizable preview card',
@@ -102,7 +102,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

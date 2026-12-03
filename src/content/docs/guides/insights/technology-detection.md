@@ -31,11 +31,11 @@ Disable Lighthouse and keep only technologies enabled:
 
 Each technology entry includes:
 
-- `name` — the normalized technology name
-- `confidence` — how confident the detector is, from `0` to `100`
-- `logo` — the technology logo URL
-- `url` — the main website for that technology
-- `categories` — one or more categories such as `Analytics`, `CDN`, or `JavaScript frameworks`
+- `name`: the normalized technology name
+- `confidence`: how confident the detector is, from `0` to `100`
+- `logo`: the technology logo URL
+- `url`: the main website for that technology
+- `categories`: one or more categories such as `Analytics`, `CDN`, or `JavaScript frameworks`
 
 See the <Link href='/docs/api/parameters/insights/technologies' children='technologies reference' /> for the detailed shape.
 

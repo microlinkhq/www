@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://ndla.no',
   metaTitle: 'NDLA Embed Code Generator: Embed Learning Resources & Videos',
   metaDescription:
-    'Free NDLA embed code generator. Paste any ndla.no URL — get a ready-to-paste embed for learning resources, articles, and videos. No signup.',
+    'Free NDLA embed code generator. Paste any ndla.no URL. Get a ready-to-paste embed for learning resources, articles, and videos. No signup.',
   keywords: [
     'embed ndla',
     'ndla embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'NDLA embed code generator',
   heroSubtitle:
-    'Paste any NDLA URL — get a ready-to-paste embed for learning resources, articles, and videos from the Norwegian Digital Learning Arena.',
+    'Paste any NDLA URL. Get a ready-to-paste embed for learning resources, articles, and videos from the Norwegian Digital Learning Arena.',
   howItWorksHeading: 'How to embed NDLA content',
   howItWorksSteps: [
     {
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Skip digging through page source for embed snippets — paste an NDLA link and get working HTML instantly.'
+        'Skip digging through page source for embed snippets. Paste an NDLA link and get working HTML instantly.'
     },
     {
       title: 'Built for open educational resources',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

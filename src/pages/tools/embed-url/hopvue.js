@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Hopvue embed code generator',
   heroSubtitle:
-    'Paste a Hopvue URL — get ready-to-paste embed HTML, or a styled preview card as a fallback.',
+    'Paste a Hopvue URL. Get ready-to-paste embed HTML, or a styled preview card as a fallback.',
   howItWorksHeading: 'How to embed Hopvue content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

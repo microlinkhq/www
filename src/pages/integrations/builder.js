@@ -39,7 +39,7 @@ const STEPS = [
   {
     title: 'Copy it',
     description:
-      'Grab a zero-dependency component for React, TypeScript, Vue, Angular, Svelte, Astro, or Vanilla JS — no SDK, no build step.'
+      'Grab a zero-dependency component for React, TypeScript, Vue, Angular, Svelte, Astro, or Vanilla JS. No SDK, no build step.'
   },
   {
     title: 'Ship it',
@@ -53,7 +53,7 @@ const STEPS = [
 // only then generate a Microlink link-preview component tailored to the stack.
 // Authored without backticks or ${} so it lives safely inside this template
 // literal.
-const AI_PROMPT = `You are an expert frontend engineer. Add a link preview component to THIS project — a component that takes a url and renders a rich preview card (image, title, description, favicon, site name) from the Microlink API.
+const AI_PROMPT = `You are an expert frontend engineer. Add a link preview component to THIS project: a component that takes a url and renders a rich preview card (image, title, description, favicon, site name) from the Microlink API.
 
 Microlink API basics:
 - Free: GET https://api.microlink.io/?url=THE_URL&palette=true
@@ -62,7 +62,7 @@ Microlink API basics:
 
 Do NOT write any code yet. First interview me and inspect this repository so the component matches my stack and design system exactly.
 
-1. Detect my stack. Inspect package.json, config files, file extensions and existing components to infer the framework (React, Vue, Svelte, Angular, Astro, Solid or vanilla JS), the language (JavaScript or TypeScript) and the styling approach (Tailwind, CSS Modules, styled-components, Emotion, vanilla CSS, CSS variables, …). Tell me what you found and ask me to confirm. If you cannot tell, ask me — never assume.
+1. Detect my stack. Inspect package.json, config files, file extensions and existing components to infer the framework (React, Vue, Svelte, Angular, Astro, Solid or vanilla JS), the language (JavaScript or TypeScript) and the styling approach (Tailwind, CSS Modules, styled-components, Emotion, vanilla CSS, CSS variables, …). Tell me what you found and ask me to confirm. If you cannot tell, ask me. Never assume.
 
 2. Learn my design system. Read my theme/tokens, global styles, Tailwind or theme config and a few existing components to extract my color palette, font families and sizes, border radius, spacing scale, shadows and how I handle light/dark mode. Reuse my tokens and utility classes instead of hardcoding values. If the design language is ambiguous, show me 2-3 concrete options and ask which I prefer.
 
@@ -72,13 +72,13 @@ Do NOT write any code yet. First interview me and inspect this repository so the
    - Layout: large image on top, horizontal (image beside the text) or compact?
    - Which fields to show: image, title, description, favicon, site name, author, date?
    - Light theme, dark theme or both?
-   - Free Microlink API or Pro with an API key? If Pro, where should the key live — an env var, a prop or a server-side proxy?
+   - Free Microlink API or Pro with an API key? If Pro, where should the key live: an env var, a prop or a server-side proxy?
    - Any loading and error states you want?
 
 4. Implement it only after I have confirmed framework, language and styling. Generate a single, self-contained, dependency-free component that:
    - Accepts a required "url" prop and an optional "apiKey" prop.
    - Fetches metadata from Microlink, prepending "https://" to bare domains and warning once if it had to.
-   - Renders the card using MY project's styling conventions and tokens — not generic styles.
+   - Renders the card using MY project's styling conventions and tokens, not generic styles.
    - Handles loading and failed requests gracefully (render a fallback or nothing; never crash).
    - Is accessible: the whole card is one link, images have alt text and the semantics are correct.
    - Comes with a short usage example.
@@ -110,7 +110,7 @@ const QUESTIONS = [
           React, TypeScript, Vue, Angular, Svelte, Astro, and Vanilla JS. Pick a
           tab under the preview to see that framework&rsquo;s component, then
           copy it or download the file. The card markup and your design are
-          identical across every target — only the framework wrapper changes.
+          identical across every target. Only the framework wrapper changes.
         </div>
       </>
     )
@@ -120,8 +120,8 @@ const QUESTIONS = [
     answer: (
       <>
         <div>
-          Yes — it&rsquo;s plain source that you own. Your design is baked into
-          a <code>STYLE</code> object at the top of the file, so you can tweak a
+          Yes. It&rsquo;s plain source that you own. Your design is baked into a{' '}
+          <code>STYLE</code> object at the top of the file, so you can tweak a
           single color or size by hand, or rework the markup entirely. Come back
           to the builder whenever you want to regenerate from scratch.
         </div>
@@ -134,8 +134,8 @@ const QUESTIONS = [
       <>
         <div>
           The Astro component fetches on the server at render time, so the card
-          ships as static HTML — crawlable, with zero client-side JavaScript.
-          The React, Vue, Svelte, and Angular components run on the client and
+          ships as static HTML: crawlable, with zero client-side JavaScript. The
+          React, Vue, Svelte, and Angular components run on the client and
           render the card as soon as the metadata resolves.
         </div>
       </>
@@ -147,7 +147,7 @@ const QUESTIONS = [
       <>
         <div>
           Under <strong>Colors</strong> you can switch between Light and Dark
-          and tune every color independently — headline, description, metadata,
+          and tune every color independently: headline, description, metadata,
           background, and border. The generated component bakes the palette you
           designed, so it renders with exactly those colors wherever you drop it
           in.
@@ -175,7 +175,7 @@ const QUESTIONS = [
       <>
         <div>
           Your settings are stored locally in your browser, so the builder
-          reopens exactly where you left off — no account needed. Hit{' '}
+          reopens exactly where you left off. No account needed. Hit{' '}
           <strong>Reset</strong> anytime to restore every control to its
           defaults.
         </div>
@@ -203,7 +203,7 @@ const QUESTIONS = [
       <>
         <div>
           It exposes a global <code>microlink(selector, options)</code> function
-          that replaces every matched element with the card you designed — e.g.{' '}
+          that replaces every matched element with the card you designed, e.g.{' '}
           <code>microlink('a')</code> turns every link into a preview, and{' '}
           <code>
             microlink('.link-previews', {'{'} size: 'large' {'}'})
@@ -219,9 +219,9 @@ const QUESTIONS = [
       <>
         <div>
           The <Link href='/link-preview'>legacy Microlink SDK</Link> is a
-          prebuilt, batteries-included component you install from npm — it keeps
+          prebuilt, batteries-included component you install from npm. It keeps
           working, but it&rsquo;s no longer maintained. This builder generates
-          source you own and can edit — handy when you want a specific look with
+          source you own and can edit, handy when you want a specific look with
           zero dependencies. Either way, the component renders data from the{' '}
           <Link href='/link-preview'>link preview API</Link>.
         </div>
@@ -249,8 +249,8 @@ const Hero = () => (
       css={theme({ pt: [3, 3, 4, 4], px: 4, maxWidth: layout.large })}
     >
       Design a link preview card, then copy a zero-dependency component for{' '}
-      {FRAMEWORKS.join(', ')}. It fetches metadata from the Microlink API itself
-      — pass an apiKey to go Pro.
+      {FRAMEWORKS.join(', ')}. It fetches metadata from the Microlink API
+      itself. Pass an apiKey to go Pro.
     </Caption>
   </Flex>
 )
@@ -359,8 +359,8 @@ const HowItWorks = () => (
     >
       Design a card, copy the component for your framework, and drop it into
       your app. Each one calls the{' '}
-      <Link href='/link-preview'>link preview API</Link> directly — no SDK and
-      no build step in between.
+      <Link href='/link-preview'>link preview API</Link> directly, no SDK and no
+      build step in between.
     </Text>
     <StepsRow>
       {STEPS.map(({ title, description }, index) => (

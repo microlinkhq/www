@@ -59,4 +59,4 @@ See the <Link href='/docs/guides' children='guides overview' /> for more Microli
 
 ## See also
 
-- <Link href='/use-cases/website-metadata/missing-or-wrong-metadata' children='Fix missing or wrong og:image' /> — override fields and chain fallbacks.
+- <Link href='/use-cases/website-metadata/missing-or-wrong-metadata' children='Fix missing or wrong og:image' />: override fields and chain fallbacks.

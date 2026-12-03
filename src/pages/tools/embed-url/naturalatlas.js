@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Natural Atlas Embed Code Generator: Embed Topo Maps & Place Pages',
   metaDescription:
-    'Free Natural Atlas embed code generator. Paste any Natural Atlas URL — get a ready-to-paste embed for topographic maps and outdoor place pages. No signup.',
+    'Free Natural Atlas embed code generator. Paste any Natural Atlas URL. Get a ready-to-paste embed for topographic maps and outdoor place pages. No signup.',
   keywords: [
     'embed natural atlas',
     'natural atlas embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Natural Atlas embed code generator',
   heroSubtitle:
-    'Paste any Natural Atlas URL — get a ready-to-paste embed for topographic maps, trails, peaks, and outdoor place pages.',
+    'Paste any Natural Atlas URL. Get a ready-to-paste embed for topographic maps, trails, peaks, and outdoor place pages.',
   howItWorksHeading: 'How to embed Natural Atlas content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

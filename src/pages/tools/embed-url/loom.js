@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.loom.com/share/e41353f2fe1c43eba6c6829693e0f2c5',
   metaTitle: 'Loom Embed Code Generator: Embed Screen Recordings & Videos',
   metaDescription:
-    'Free Loom embed code generator. Paste any Loom share link — get a ready-to-paste iframe player for screen recordings and video messages. No signup.',
+    'Free Loom embed code generator. Paste any Loom share link. Get a ready-to-paste iframe player for screen recordings and video messages. No signup.',
   keywords: [
     'embed loom video',
     'loom embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Loom embed code generator',
   heroSubtitle:
-    'Paste any Loom share link — get a ready-to-paste iframe player for screen recordings and video messages.',
+    'Paste any Loom share link. Get a ready-to-paste iframe player for screen recordings and video messages.',
   howItWorksHeading: 'How to embed a Loom video',
   howItWorksSteps: [
     {
       title: 'Paste a Loom link',
       description:
-        'Copy any loom.com share URL — screen recordings, video messages, or shared workspace videos.'
+        'Copy any loom.com share URL: screen recordings, video messages, or shared workspace videos.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Screen recordings & video messages',
       description:
-        'Works with screen recordings, camera video messages, and shared videos — any Loom share link is supported.'
+        'Works with screen recordings, camera video messages, and shared videos. Any Loom share link is supported.'
     },
     {
       title: 'Customizable preview card',
@@ -66,7 +66,7 @@ const data = {
     {
       title: 'Native Loom player',
       description:
-        'The real Loom player with playback controls, speed settings, and chapters — not a screenshot or thumbnail.'
+        'The real Loom player with playback controls, speed settings, and chapters, not a screenshot or thumbnail.'
     },
     {
       title: 'Responsive iframe',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

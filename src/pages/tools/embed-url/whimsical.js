@@ -11,7 +11,7 @@ const data = {
   metaTitle:
     'Whimsical Embed Code Generator: Embed Flowcharts, Wireframes & Mind Maps',
   metaDescription:
-    'Free Whimsical embed code generator. Paste any Whimsical URL — get a ready-to-paste embed for flowcharts, wireframes, mind maps, and docs. No signup.',
+    'Free Whimsical embed code generator. Paste any Whimsical URL. Get a ready-to-paste embed for flowcharts, wireframes, mind maps, and docs. No signup.',
   keywords: [
     'embed whimsical',
     'whimsical embed code',
@@ -24,13 +24,13 @@ const data = {
   ],
   heroTitle: 'Whimsical embed code generator',
   heroSubtitle:
-    'Paste any Whimsical URL — get a ready-to-paste embed for flowcharts, wireframes, mind maps, and docs.',
+    'Paste any Whimsical URL. Get a ready-to-paste embed for flowcharts, wireframes, mind maps, and docs.',
   howItWorksHeading: 'How to embed Whimsical content',
   howItWorksSteps: [
     {
       title: 'Paste a Whimsical link',
       description:
-        'Copy any whimsical.com URL — flowcharts, wireframes, mind maps, and docs.'
+        'Copy any whimsical.com URL: flowcharts, wireframes, mind maps, and docs.'
     },
     {
       title: 'Get the embed code',
@@ -53,7 +53,7 @@ const data = {
     {
       title: 'All Whimsical content',
       description:
-        'Works with flowcharts, wireframes, mind maps, and docs — the tool handles all Whimsical URL formats.'
+        'Works with flowcharts, wireframes, mind maps, and docs. The tool handles all Whimsical URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -74,7 +74,7 @@ const data = {
     {
       title: 'Flowcharts, wireframes & mind maps',
       description:
-        'Flowcharts, wireframes, mind maps, sticky notes, and docs — all Whimsical content types work.'
+        'Flowcharts, wireframes, mind maps, sticky notes, and docs. All Whimsical content types work.'
     },
     {
       title: 'Preview card fallback',
@@ -110,7 +110,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

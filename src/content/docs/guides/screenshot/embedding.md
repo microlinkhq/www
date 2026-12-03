@@ -58,7 +58,7 @@ Use the API URL directly as an `<img>` src:
 />
 ```
 
-The image loads directly — no JavaScript needed, no parsing, no extra requests. This works in any HTML context, including emails and static sites.
+The image loads directly: no JavaScript needed, no parsing, no extra requests. This works in any HTML context, including emails and static sites.
 
 ## CSS
 
@@ -84,7 +84,7 @@ This is useful for documentation, README files, and any Markdown-based CMS.
 
 ## Open Graph and social cards
 
-One of the most powerful use cases — generate dynamic social preview images for any page:
+One of the most powerful use cases: generate dynamic social preview images for any page:
 
 ```html
 <meta property="og:image" content="https://api.microlink.io?url=https://your-site.com/blog/post&screenshot&meta=false&embed=screenshot.url">

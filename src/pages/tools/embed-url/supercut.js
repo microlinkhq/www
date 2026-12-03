@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://supercut.video',
   metaTitle: 'Supercut Embed Code Generator: Embed Video Clips',
   metaDescription:
-    'Free Supercut embed code generator. Paste any Supercut URL — get a ready-to-paste player for video clips and supercuts. No signup.',
+    'Free Supercut embed code generator. Paste any Supercut URL. Get a ready-to-paste player for video clips and supercuts. No signup.',
   keywords: [
     'embed supercut',
     'supercut embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Supercut embed code generator',
   heroSubtitle:
-    'Paste any Supercut URL — get a ready-to-paste player for video clips and supercuts.',
+    'Paste any Supercut URL. Get a ready-to-paste player for video clips and supercuts.',
   howItWorksHeading: 'How to embed Supercut clips',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

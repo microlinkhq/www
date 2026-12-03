@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.docswell.com/s/ku-suke/LK7J5V-hello-docswell',
   metaTitle: 'Docswell Embed Code Generator: Embed Slides & PDFs',
   metaDescription:
-    'Free Docswell embed code generator. Paste any Docswell URL — get a ready-to-paste iframe for slide decks, PDFs, and presentations. No signup.',
+    'Free Docswell embed code generator. Paste any Docswell URL. Get a ready-to-paste iframe for slide decks, PDFs, and presentations. No signup.',
   keywords: [
     'embed docswell',
     'docswell embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Docswell embed code generator',
   heroSubtitle:
-    'Paste any Docswell URL — get a ready-to-paste iframe for slide decks, PDFs, and presentations.',
+    'Paste any Docswell URL. Get a ready-to-paste iframe for slide decks, PDFs, and presentations.',
   howItWorksHeading: 'How to embed Docswell content',
   howItWorksSteps: [
     {
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

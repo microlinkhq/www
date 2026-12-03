@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://coub.com/view/31p758',
   metaTitle: 'Coub Embed Code Generator: Embed Looping Videos',
   metaDescription:
-    'Free Coub embed code generator. Paste any Coub URL — get a ready-to-paste iframe player for looping short videos with sound. No signup.',
+    'Free Coub embed code generator. Paste any Coub URL. Get a ready-to-paste iframe player for looping short videos with sound. No signup.',
   keywords: [
     'embed coub',
     'coub embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Coub embed code generator',
   heroSubtitle:
-    'Paste any Coub URL — get a ready-to-paste iframe player for looping short videos with sound.',
+    'Paste any Coub URL. Get a ready-to-paste iframe player for looping short videos with sound.',
   howItWorksHeading: 'How to embed a Coub video',
   howItWorksSteps: [
     {
       title: 'Paste a Coub link',
       description:
-        'Copy any coub.com link — a /view URL for an individual looping video.'
+        'Copy any coub.com link: a /view URL for an individual looping video.'
     },
     {
       title: 'Get the embed code',
@@ -111,7 +111,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

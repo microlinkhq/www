@@ -10,7 +10,7 @@ const data = {
     'https://player.backtracks.fm/backtracks/backtracks/m/player-example',
   metaTitle: 'Backtracks Embed Code Generator: Embed Podcast Players',
   metaDescription:
-    'Free Backtracks embed code generator. Paste a Backtracks player URL — get a ready-to-paste podcast player for episodes and shows. No signup.',
+    'Free Backtracks embed code generator. Paste a Backtracks player URL. Get a ready-to-paste podcast player for episodes and shows. No signup.',
   keywords: [
     'embed backtracks',
     'backtracks embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Backtracks embed code generator',
   heroSubtitle:
-    'Paste a Backtracks player URL — get a ready-to-paste podcast player for episodes and shows.',
+    'Paste a Backtracks player URL. Get a ready-to-paste podcast player for episodes and shows.',
   howItWorksHeading: 'How to embed a Backtracks podcast player',
   howItWorksSteps: [
     {
       title: 'Paste a Backtracks link',
       description:
-        'Copy any player.backtracks.fm URL — episode pages and show players both work.'
+        'Copy any player.backtracks.fm URL: episode pages and show players both work.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'Episodes and shows',
       description:
-        'Works with single episode players and full show players — the tool handles Backtracks player URLs.'
+        'Works with single episode players and full show players. The tool handles Backtracks player URLs.'
     },
     {
       title: 'Customizable preview card',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

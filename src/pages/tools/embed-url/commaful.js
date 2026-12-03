@@ -29,7 +29,7 @@ const data = {
     {
       title: 'Paste a Commaful link',
       description:
-        'Copy any commaful.com URL — a visual story, poem, or fanfiction from a /play/ page.'
+        'Copy any commaful.com URL: a visual story, poem, or fanfiction from a /play/ page.'
     },
     {
       title: 'Get the embed code',
@@ -105,11 +105,11 @@ const data = {
     {
       question: 'Can I change how the Commaful embed looks?',
       answer:
-        'Yes — switch to Card mode to customize the colors, fonts, and layout before you copy the code.'
+        'Yes. Switch to Card mode to customize the colors, fonts, and layout before you copy the code.'
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

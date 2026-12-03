@@ -22,13 +22,13 @@ The most effective PDF-specific optimizations are:
 1. **Set `meta: false`** for PDF-only requests.
 2. **Stay on `mediaType: 'print'`** (default for PDFs) unless the page genuinely needs screen CSS.
 3. **Prefer `waitForSelector`** over `waitForTimeout`.
-4. **Keep `adblock: true`** — reduces page noise and third-party overhead.
+4. **Keep `adblock: true`**: reduces page noise and third-party overhead.
 5. **Disable `javascript`** when the page does not rely on client-side rendering.
 6. **Use `filter: 'pdf'`** when you want a smaller JSON payload.
 
 ## Cache strategy
 
-For the cache controls that apply to all workflows — `ttl`, `staleTtl`, `force`, and how to verify caching through response headers — see <Link href='/docs/guides/common/caching' children='caching patterns' />.
+For the cache controls that apply to all workflows (`ttl`, `staleTtl`, `force`, and how to verify caching through response headers), see <Link href='/docs/guides/common/caching' children='caching patterns' />.
 
 A recommended production setup for generated PDFs:
 
@@ -42,4 +42,4 @@ Learn how to generate PDFs from authenticated and session-based pages safely in 
 
 ## See also
 
-- <Link href='/use-cases/website-to-pdf/batch-generation' children='PDFs in bulk' /> — parallel requests, retries and caching for batch jobs.
+- <Link href='/use-cases/website-to-pdf/batch-generation' children='PDFs in bulk' />: parallel requests, retries and caching for batch jobs.

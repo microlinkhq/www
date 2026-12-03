@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://outplayed.tv',
   metaTitle: 'Outplayed Embed Code Generator: Embed Gaming Clips',
   metaDescription:
-    'Free Outplayed embed code generator. Paste any Outplayed URL — get a ready-to-paste player for gaming clips and highlights. No signup.',
+    'Free Outplayed embed code generator. Paste any Outplayed URL. Get a ready-to-paste player for gaming clips and highlights. No signup.',
   keywords: [
     'embed outplayed',
     'outplayed embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Outplayed embed code generator',
   heroSubtitle:
-    'Paste any Outplayed URL — get a ready-to-paste player for gaming clips and highlights.',
+    'Paste any Outplayed URL. Get a ready-to-paste player for gaming clips and highlights.',
   howItWorksHeading: 'How to embed Outplayed content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

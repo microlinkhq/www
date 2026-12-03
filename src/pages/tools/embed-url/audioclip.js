@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://audioclip.naver.com/channels/8',
   metaTitle: 'Audioclip Embed Code Generator: Embed NAVER Audioclip Channels',
   metaDescription:
-    'Free Audioclip embed code generator. Paste a NAVER Audioclip URL — get a clean, ready-to-paste preview card for audiobooks, podcasts, and ASMR channels. No signup.',
+    'Free Audioclip embed code generator. Paste a NAVER Audioclip URL. Get a clean, ready-to-paste preview card for audiobooks, podcasts, and ASMR channels. No signup.',
   keywords: [
     'embed audioclip',
     'audioclip embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Audioclip embed code generator',
   heroSubtitle:
-    'Paste a NAVER Audioclip URL — get a ready-to-paste preview card for audiobooks, podcasts, audio dramas, and ASMR channels.',
+    'Paste a NAVER Audioclip URL. Get a ready-to-paste preview card for audiobooks, podcasts, audio dramas, and ASMR channels.',
   howItWorksHeading: 'How to embed an Audioclip link',
   howItWorksSteps: [
     {
       title: 'Paste an Audioclip link',
       description:
-        'Copy any audioclip.naver.com URL — channels, audiobooks, podcasts, or ASMR clips.'
+        'Copy any audioclip.naver.com URL: channels, audiobooks, podcasts, or ASMR clips.'
     },
     {
       title: 'Get the embed code',
@@ -98,7 +98,7 @@ const data = {
     {
       question: 'What kind of Audioclip content can I embed?',
       answer:
-        'Channels, audiobooks, podcasts, audio dramas, and ASMR clips — any Audioclip page with public metadata works.'
+        'Channels, audiobooks, podcasts, audio dramas, and ASMR clips: any Audioclip page with public metadata works.'
     },
     {
       question: 'What if the Audioclip page is private or unavailable?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://streamio.com',
   metaTitle: 'Streamio Embed Code Generator: Embed Hosted Video',
   metaDescription:
-    'Free Streamio embed code generator. Paste any Streamio URL — get a ready-to-paste video player for hosted video. No signup.',
+    'Free Streamio embed code generator. Paste any Streamio URL. Get a ready-to-paste video player for hosted video. No signup.',
   keywords: [
     'embed streamio',
     'streamio embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Streamio embed code generator',
   heroSubtitle:
-    'Paste any Streamio URL — get a ready-to-paste player for hosted video.',
+    'Paste any Streamio URL. Get a ready-to-paste player for hosted video.',
   howItWorksHeading: 'How to embed Streamio video',
   howItWorksSteps: [
     {
@@ -44,7 +44,7 @@ const data = {
     {
       title: 'Drop-in video player',
       description:
-        'Embed Streamio-hosted video with a working player — no need to dig through platform settings for markup.'
+        'Embed Streamio-hosted video with a working player. No need to dig through platform settings for markup.'
     },
     {
       title: 'Reliable delivery',
@@ -92,7 +92,7 @@ const data = {
     {
       question: 'Does the embed include playback controls?',
       answer:
-        'Yes — native embeds render the Streamio player with standard playback controls.'
+        'Yes. Native embeds render the Streamio player with standard playback controls.'
     },
     {
       question: 'What if the Streamio video is private?',
@@ -102,11 +102,11 @@ const data = {
     {
       question: 'Where can I paste the Streamio embed code?',
       answer:
-        'Anywhere that accepts HTML — blog posts, landing pages, docs, and CMS pages.'
+        'Anywhere that accepts HTML: blog posts, landing pages, docs, and CMS pages.'
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -53,7 +53,7 @@ Microlink strips the `x-api-header-` prefix and forwards the original header to 
 
 ## Use the SDK from the server
 
-Keep credentials in the `headers` option — the SDK sends them as real HTTP request headers, never in the URL:
+Keep credentials in the `headers` option. The SDK sends them as real HTTP request headers, never in the URL:
 
 ```js
 import createClient from 'microlink.io'
@@ -74,8 +74,8 @@ See the <Link href='/docs/sdk/getting-started/options' children='SDK options' />
 
 ## Use the correct endpoint
 
-- `https://api.microlink.io` — unauthenticated, free-tier requests.
-- `https://pro.microlink.io` — authenticated requests with `x-api-key`.
+- `https://api.microlink.io`: unauthenticated, free-tier requests.
+- `https://pro.microlink.io`: authenticated requests with `x-api-key`.
 
 If you send `x-api-key` to the free endpoint, the request fails with `EPRO`. See the <Link href='/docs/api/basics/endpoint' children='endpoint docs' /> and <Link href='/docs/api/basics/authentication' children='authentication docs' />.
 

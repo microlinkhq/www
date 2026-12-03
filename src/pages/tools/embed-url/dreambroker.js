@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://references.dreambroker.com/channel/git8d4fc/bh1t9nkm',
   metaTitle: 'Dream Broker Embed Code Generator: Embed Studio Videos',
   metaDescription:
-    'Free Dream Broker embed code generator. Paste any Dream Broker Studio video URL — get a ready-to-paste iframe player or preview card. No signup.',
+    'Free Dream Broker embed code generator. Paste any Dream Broker Studio video URL. Get a ready-to-paste iframe player or preview card. No signup.',
   keywords: [
     'embed dream broker',
     'dream broker embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Dream Broker embed code generator',
   heroSubtitle:
-    'Paste any Dream Broker Studio video URL — get a ready-to-paste iframe player or preview card.',
+    'Paste any Dream Broker Studio video URL. Get a ready-to-paste iframe player or preview card.',
   howItWorksHeading: 'How to embed a Dream Broker video',
   howItWorksSteps: [
     {
       title: 'Paste a Dream Broker link',
       description:
-        'Copy any dreambroker.com channel video URL — the /channel/ links Dream Broker Studio generates for sharing.'
+        'Copy any dreambroker.com channel video URL: the /channel/ links Dream Broker Studio generates for sharing.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

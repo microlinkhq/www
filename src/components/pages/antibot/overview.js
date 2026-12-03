@@ -24,7 +24,7 @@ const SIGNALS = [
   },
   {
     title: 'HTTP consistency',
-    body: 'Headers must match a real browser profile — not just User-Agent, but the full set.'
+    body: 'Headers must match a real browser profile, not just User-Agent, but the full set.'
   },
   {
     title: 'TLS fingerprints (JA3)',
@@ -36,14 +36,14 @@ const SIGNALS = [
   },
   {
     title: 'JavaScript fingerprinting',
-    body: 'Canvas, WebGL, fonts, screen size — small inconsistencies are enough.'
+    body: 'Canvas, WebGL, fonts, screen size: small inconsistencies are enough.'
   }
 ]
 
 const OUTCOMES = [
   {
     title: 'Allowed',
-    body: 'Heuristics indicate a legitimate visitor — the request passes through to the target.'
+    body: 'Heuristics indicate a legitimate visitor. The request passes through to the target.'
   },
   {
     title: 'Blocked',

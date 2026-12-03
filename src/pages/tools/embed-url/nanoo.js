@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://nanoo.tv',
   metaTitle: 'nanoo.tv Embed Code Generator: Embed Educational Video & Audio',
   metaDescription:
-    'Free nanoo.tv embed code generator. Paste any nanoo.tv URL — get a ready-to-paste player for educational video and audio. No signup.',
+    'Free nanoo.tv embed code generator. Paste any nanoo.tv URL. Get a ready-to-paste player for educational video and audio. No signup.',
   keywords: [
     'embed nanoo.tv',
     'nanoo.tv embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'nanoo.tv embed code generator',
   heroSubtitle:
-    'Paste any nanoo.tv URL — get a ready-to-paste player for educational video and audio.',
+    'Paste any nanoo.tv URL. Get a ready-to-paste player for educational video and audio.',
   howItWorksHeading: 'How to embed nanoo.tv content',
   howItWorksSteps: [
     {
@@ -97,7 +97,7 @@ const data = {
     {
       question: 'Can I embed nanoo.tv media in a learning platform?',
       answer:
-        'Yes — paste the generated HTML into your LMS, course page, or any HTML editor.'
+        'Yes. Paste the generated HTML into your LMS, course page, or any HTML editor.'
     },
     {
       question: 'What if the nanoo.tv recording is private?',
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

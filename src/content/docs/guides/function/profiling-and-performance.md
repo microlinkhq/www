@@ -49,7 +49,7 @@ console.log(profiling)
 | `memory.external`| Off-heap `Buffer`/`ArrayBuffer` memory, in bytes                 |
 | `size`           | Bundled code size in bytes                                      |
 
-Use profiling to understand where time is spent. If install is high, your dependencies are being installed for the first time — subsequent runs use the cache. If run is high, the function itself is doing heavy work.
+Use profiling to understand where time is spent. If install is high, your dependencies are being installed for the first time. Subsequent runs use the cache. If run is high, the function itself is doing heavy work.
 
 ## Plan limits
 
@@ -120,14 +120,14 @@ console.log(value)
 
 ## Optimization checklist
 
-1. Leave metadata off — a function-only request already skips it. Ask for `meta: true` only when you genuinely want it, since it is usually the largest cost in the request.
-2. Use `page.title()` and `page.$eval()` instead of `page.evaluate()` when possible — they are faster and easier to debug.
-3. Replace fixed waits like `page.waitForTimeout(3000)` with `page.waitForSelector()` — they resolve as soon as the element appears.
-4. Check `profiling.phases` to find the bottleneck — a high install on first run is normal, but a high run means the function itself needs work.
-5. Minimize dependencies — each `require()` adds install and build time. Use only what you need.
+1. Leave metadata off: a function-only request already skips it. Ask for `meta: true` only when you genuinely want it, since it is usually the largest cost in the request.
+2. Use `page.title()` and `page.$eval()` instead of `page.evaluate()` when possible. They are faster and easier to debug.
+3. Replace fixed waits like `page.waitForTimeout(3000)` with `page.waitForSelector()`. They resolve as soon as the element appears.
+4. Check `profiling.phases` to find the bottleneck: a high install on first run is normal, but a high run means the function itself needs work.
+5. Minimize dependencies: each `require()` adds install and build time. Use only what you need.
 
 ## See also
 
-- <Link href='/docs/guides/function/troubleshooting' children='Troubleshooting' /> — error handling, resource errors, and debugging.
-- <Link href='/docs/guides/common/caching' children='Common caching patterns' /> — reduce cost and improve response speed.
-- <Link href='/docs/api/parameters/function' children='Function reference' /> — response shape, plan limits, and compression.
+- <Link href='/docs/guides/function/troubleshooting' children='Troubleshooting' />: error handling, resource errors, and debugging.
+- <Link href='/docs/guides/common/caching' children='Common caching patterns' />: reduce cost and improve response speed.
+- <Link href='/docs/api/parameters/function' children='Function reference' />: response shape, plan limits, and compression.

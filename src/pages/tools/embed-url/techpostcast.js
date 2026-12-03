@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://techpostcast.com',
   metaTitle: 'TechPostCast Embed Code Generator: Embed Podcast Episodes',
   metaDescription:
-    'Free TechPostCast embed code generator. Paste any TechPostCast URL — get a ready-to-paste player for technology podcast episodes. No signup.',
+    'Free TechPostCast embed code generator. Paste any TechPostCast URL. Get a ready-to-paste player for technology podcast episodes. No signup.',
   keywords: [
     'embed techpostcast',
     'techpostcast embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'TechPostCast embed code generator',
   heroSubtitle:
-    'Paste any TechPostCast URL — get a ready-to-paste player for technology podcast episodes.',
+    'Paste any TechPostCast URL. Get a ready-to-paste player for technology podcast episodes.',
   howItWorksHeading: 'How to embed TechPostCast episodes',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

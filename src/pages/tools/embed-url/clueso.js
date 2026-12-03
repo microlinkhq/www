@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://help.clueso.io/getting-started/quickstart',
   metaTitle: 'Clueso Embed Code Generator: Embed Product Videos & Guides',
   metaDescription:
-    'Free Clueso embed code generator. Paste any Clueso URL — get a ready-to-paste embed for AI product videos and step-by-step how-to guides. No signup.',
+    'Free Clueso embed code generator. Paste any Clueso URL. Get a ready-to-paste embed for AI product videos and step-by-step how-to guides. No signup.',
   keywords: [
     'embed clueso',
     'clueso embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Clueso embed code generator',
   heroSubtitle:
-    'Paste any Clueso URL — get a ready-to-paste embed for AI product videos and step-by-step how-to guides.',
+    'Paste any Clueso URL. Get a ready-to-paste embed for AI product videos and step-by-step how-to guides.',
   howItWorksHeading: 'How to embed a Clueso video',
   howItWorksSteps: [
     {
       title: 'Paste a Clueso link',
       description:
-        'Copy any clueso.io URL — product videos, how-to guides, and shared view-only links.'
+        'Copy any clueso.io URL: product videos, how-to guides, and shared view-only links.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

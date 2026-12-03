@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://showtheway.io',
   metaTitle: 'Show the Way Embed Code Generator: Embed Maps & Directions',
   metaDescription:
-    'Free Show the Way embed code generator. Paste any Show the Way URL — get a ready-to-paste embed for maps and directions. No signup.',
+    'Free Show the Way embed code generator. Paste any Show the Way URL. Get a ready-to-paste embed for maps and directions. No signup.',
   keywords: [
     'embed show the way',
     'show the way embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Show the Way embed code generator',
   heroSubtitle:
-    'Paste any Show the Way URL — get a ready-to-paste embed for maps, directions, and wayfinding.',
+    'Paste any Show the Way URL. Get a ready-to-paste embed for maps, directions, and wayfinding.',
   howItWorksHeading: 'How to embed Show the Way maps',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

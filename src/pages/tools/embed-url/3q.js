@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://3q.video/en',
   metaTitle: '3Q Embed Code Generator: Embed Videos & Live Streams',
   metaDescription:
-    'Free 3Q embed code generator. Paste a 3q.video or 3qsdn.com URL — get a ready-to-paste iframe player for videos, live streams, and webcasts. No signup.',
+    'Free 3Q embed code generator. Paste a 3q.video or 3qsdn.com URL. Get a ready-to-paste iframe player for videos, live streams, and webcasts. No signup.',
   keywords: [
     'embed 3q',
     '3q embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: '3Q embed code generator',
   heroSubtitle:
-    'Paste a 3Q URL — get a ready-to-paste iframe player for videos, live streams, and webcasts.',
+    'Paste a 3Q URL. Get a ready-to-paste iframe player for videos, live streams, and webcasts.',
   howItWorksHeading: 'How to embed a 3Q video',
   howItWorksSteps: [
     {
       title: 'Paste a 3Q link',
       description:
-        'Copy any 3q.video or 3qsdn.com URL — on-demand videos, live streams, and webcasts.'
+        'Copy any 3q.video or 3qsdn.com URL: on-demand videos, live streams, and webcasts.'
     },
     {
       title: 'Get the embed code',
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'On-demand and live',
       description:
-        'Embed hosted video-on-demand, live streams, and webcasts — the GDPR-compliant 3Q content types.'
+        'Embed hosted video-on-demand, live streams, and webcasts: the GDPR-compliant 3Q content types.'
     },
     {
       title: 'Preview card fallback',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

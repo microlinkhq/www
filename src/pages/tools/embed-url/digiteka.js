@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.ultimedia.com/default/index/videogeneric/id/z5k5rk',
   metaTitle: 'Digiteka Embed Code Generator: Embed Premium Videos',
   metaDescription:
-    'Free Digiteka embed code generator. Paste an Ultimedia by Digiteka video URL — get a ready-to-paste player for premium news, sports, and entertainment videos. No signup.',
+    'Free Digiteka embed code generator. Paste an Ultimedia by Digiteka video URL. Get a ready-to-paste player for premium news, sports, and entertainment videos. No signup.',
   keywords: [
     'embed digiteka',
     'digiteka embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Digiteka embed code generator',
   heroSubtitle:
-    'Paste an Ultimedia by Digiteka video URL — get a ready-to-paste player for premium news, sports, and entertainment videos.',
+    'Paste an Ultimedia by Digiteka video URL. Get a ready-to-paste player for premium news, sports, and entertainment videos.',
   howItWorksHeading: 'How to embed a Digiteka video',
   howItWorksSteps: [
     {
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Premium video catalog',
       description:
-        'Works with Digiteka premium video distribution — news, sports, entertainment, music, and lifestyle clips.'
+        'Works with Digiteka premium video distribution: news, sports, entertainment, music, and lifestyle clips.'
     },
     {
       title: 'Customizable preview card',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

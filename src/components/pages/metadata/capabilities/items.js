@@ -55,7 +55,7 @@ const CAPABILITIES = [
     description: (
       <>
         Get high-resolution images, logos, favicons, and the{' '}
-        <b>dominant color palette</b> for every URL — perfect for{' '}
+        <b>dominant color palette</b> for every URL, perfect for{' '}
         <b>rich link cards and theming</b> without manual art direction.
       </>
     )
@@ -108,7 +108,7 @@ const CAPABILITIES = [
     description: (
       <>
         Global CDN caching, automatic retries, and a <b>99.9% uptime SLA</b> on
-        paid plans handle the scraping complexity for you — with a{' '}
+        paid plans handle the scraping complexity for you, with a{' '}
         <b>
           free API key with {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day
         </b>{' '}

@@ -15,7 +15,7 @@ const php = {
   meta: {
     title: 'PHP Metadata API: Extract Metadata from Any URL',
     description:
-      'Extract title, description, image and logo from any URL in PHP with a single HTTP request — no HTML parsing, no headless browser. Open Graph, Twitter Cards and JSON-LD merged. Free to start.',
+      'Extract title, description, image and logo from any URL in PHP with a single HTTP request. No HTML parsing, no headless browser. Open Graph, Twitter Cards and JSON-LD merged. Free to start.',
     structured: [
       {
         '@context': 'https://schema.org',
@@ -24,7 +24,7 @@ const php = {
         headline: 'Website Metadata API for PHP',
         name: 'Website Metadata API for PHP',
         description:
-          'A developer guide to extracting website metadata programmatically in PHP over the Microlink REST API — request, extract, framework integration, and link previews without parsing HTML or running a headless browser.',
+          'A developer guide to extracting website metadata programmatically in PHP over the Microlink REST API: request, extract, framework integration, and link previews without parsing HTML or running a headless browser.',
         url: PAGE_URL,
         inLanguage: 'en',
         proficiencyLevel: 'Beginner',
@@ -129,7 +129,7 @@ const php = {
       </>
     ),
     subtitle:
-      'Extract title, description, image and logo from any URL with one HTTP request in PHP — no HTML parsing, no tag soup, no browser to maintain.',
+      'Extract title, description, image and logo from any URL with one HTTP request in PHP. No HTML parsing, no tag soup, no browser to maintain.',
     demoAlt: 'PHP website metadata API example',
     primaryCta: { label: 'Get your free API key', cta: 'metadata-php:primary' },
     secondaryCta: {
@@ -145,12 +145,12 @@ const php = {
       </>
     ),
     caption:
-      'No package and no parser — the Microlink REST API turns any URL into normalized metadata with a single HTTP GET. Here it is with file_get_contents and the cURL extension that ship with PHP.',
+      'No package and no parser. The Microlink REST API turns any URL into normalized metadata with a single HTTP GET. Here it is with file_get_contents and the cURL extension that ship with PHP.',
     steps: [
       {
         title: 'Extract any URL',
         description:
-          'A one-liner with file_get_contents — no Composer package to add. Point it at a page and read the metadata from the JSON response.',
+          'A one-liner with file_get_contents, no Composer package to add. Point it at a page and read the metadata from the JSON response.',
         code: {
           language: 'php',
           title: 'extract.php',
@@ -169,7 +169,7 @@ echo $data['logo']['url'];  // absolute URL`
       {
         title: 'Pick the fields you need',
         description:
-          'Title, description, publisher, author, date, lang, image and logo all come back in one call — build exactly the object your product needs.',
+          'Title, description, publisher, author, date, lang, image and logo all come back in one call. Build exactly the object your product needs.',
         code: {
           language: 'php',
           title: 'fields.php',
@@ -194,7 +194,7 @@ $preview = [
       {
         title: 'Render JavaScript pages',
         description:
-          'Tags injected by client-side JavaScript only exist after the page renders — prerender with a real browser and wait for them, still one request.',
+          'Tags injected by client-side JavaScript only exist after the page renders. Prerender with a real browser and wait for them, still one request.',
         code: {
           language: 'php',
           title: 'spa.php',
@@ -242,7 +242,7 @@ echo "<a href='{$data['url']}' class='card'>
       </>
     ),
     caption:
-      'A Laravel route, a Symfony controller, or a WordPress shortcode — the same request becomes your own metadata endpoint for link previews and embeds.',
+      'A Laravel route, a Symfony controller, or a WordPress shortcode: the same request becomes your own metadata endpoint for link previews and embeds.',
     examples: [
       {
         id: 'laravel',
@@ -363,9 +363,9 @@ echo json_encode($res['data'], JSON_PRETTY_PRINT);`
         heading: 'DIY tag parsing',
         points: [
           'Fetch the HTML and parse og, twitter and meta tags yourself',
-          'Merge JSON-LD, oEmbed and microdata by hand — every site differs',
+          'Merge JSON-LD, oEmbed and microdata by hand: every site differs',
           'Resolve relative image and logo URLs against redirects yourself',
-          'JavaScript-injected tags need a headless browser — a 300 MB binary',
+          'JavaScript-injected tags need a headless browser: a 300 MB binary',
           'Each browser eats hundreds of MB of RAM per worker',
           'You build the caching, retries and autoscaling'
         ]
@@ -374,7 +374,7 @@ echo json_encode($res['data'], JSON_PRETTY_PRINT);`
         tone: 'positive',
         heading: 'Microlink for PHP',
         points: [
-          'One HTTP request — cURL or file_get_contents, no extension to add',
+          'One HTTP request: cURL or file_get_contents, no extension to add',
           'Open Graph, Twitter Cards, JSON-LD and oEmbed merged for you',
           'Image and logo as absolute URLs, relative paths resolved',
           'JavaScript-injected tags captured with prerender=true',
@@ -393,8 +393,8 @@ echo json_encode($res['data'], JSON_PRETTY_PRINT);`
     ),
     caption: (
       <>
-        A REST API that feels native in PHP — one call, JSON back, and at home
-        in anything from a script to a Laravel app. Read the{' '}
+        A REST API that feels native in PHP: one call, JSON back, and at home in
+        anything from a script to a Laravel app. Read the{' '}
         <Link href='/docs/api/getting-started/overview'>API overview</Link> to
         go deeper.
       </>
@@ -408,7 +408,7 @@ echo json_encode($res['data'], JSON_PRETTY_PRINT);`
       {
         title: 'cURL or file_get_contents',
         description:
-          'Use the bundled cURL extension or a one-line file_get_contents — it is a plain HTTP GET, with no Composer package required.'
+          'Use the bundled cURL extension or a one-line file_get_contents. It is a plain HTTP GET, with no Composer package required.'
       },
       {
         title: 'Every Source Merged',
@@ -428,7 +428,7 @@ echo json_encode($res['data'], JSON_PRETTY_PRINT);`
       {
         title: 'Link Preview Ready',
         description:
-          'Title, description, image, logo and publisher are exactly the fields a link preview card needs — one call, one card.'
+          'Title, description, image, logo and publisher are exactly the fields a link preview card needs. One call, one card.'
       },
       {
         title: 'Framework Friendly',
@@ -476,7 +476,7 @@ echo json_encode($res['data'], JSON_PRETTY_PRINT);`
           <>
             <div>
               Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa and
-              plain HTML tags — all merged and normalized into a single JSON
+              plain HTML tags, all merged and normalized into a single JSON
               response, so you never parse tag soup yourself.
             </div>
           </>
@@ -543,7 +543,7 @@ echo json_encode($res['data'], JSON_PRETTY_PRINT);`
           <>
             <div>
               Responses are cached at the edge with a sane default TTL, and you
-              control freshness per request — see the{' '}
+              control freshness per request. See the{' '}
               <Link href='/docs/api/getting-started/overview'>
                 API overview
               </Link>{' '}

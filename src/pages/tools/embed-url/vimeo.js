@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://vimeo.com/148751763',
   metaTitle: 'Vimeo Embed Code Generator: Embed Any Vimeo Video',
   metaDescription:
-    'Free Vimeo embed code generator. Paste any Vimeo URL — get a ready-to-paste iframe or preview card. Works with videos, showcases, and channels. No signup.',
+    'Free Vimeo embed code generator. Paste any Vimeo URL. Get a ready-to-paste iframe or preview card. Works with videos, showcases, and channels. No signup.',
   keywords: [
     'embed vimeo video',
     'vimeo embed code',
@@ -21,12 +21,12 @@ const data = {
   ],
   heroTitle: 'Vimeo embed code generator',
   heroSubtitle:
-    'Paste any Vimeo URL — get a ready-to-paste iframe or preview card. Works with videos, showcases, and channels.',
+    'Paste any Vimeo URL. Get a ready-to-paste iframe or preview card. Works with videos, showcases, and channels.',
   howItWorksHeading: 'How to embed Vimeo content',
   howItWorksSteps: [
     {
       title: 'Paste a Vimeo link',
-      description: 'Copy any Vimeo URL — videos, showcases, and channels.'
+      description: 'Copy any Vimeo URL: videos, showcases, and channels.'
     },
     {
       title: 'Get the embed code',
@@ -49,7 +49,7 @@ const data = {
     {
       title: 'All Vimeo content',
       description:
-        'Works with videos, showcases, and channels — the tool handles all Vimeo URL formats.'
+        'Works with videos, showcases, and channels. The tool handles all Vimeo URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -65,7 +65,7 @@ const data = {
     {
       title: 'Native Vimeo player',
       description:
-        "Get Vimeo's real interactive player — not a screenshot. Play, pause, fullscreen, and quality settings all work."
+        "Get Vimeo's real interactive player, not a screenshot. Play, pause, fullscreen, and quality settings all work."
     },
     {
       title: 'Responsive iframe',
@@ -75,7 +75,7 @@ const data = {
     {
       title: 'Showcases & channels',
       description:
-        'Videos, showcases, and channel URLs all work — the tool detects the content type automatically.'
+        'Videos, showcases, and channel URLs all work. The tool detects the content type automatically.'
     }
   ],
   relatedLinks: [
@@ -110,7 +110,7 @@ const data = {
     },
     {
       question: 'Is the Vimeo embed generator free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -28,7 +28,7 @@ const FEATURES_LIST = [
   {
     title: 'Native Facebook embed',
     description:
-      'The real Facebook post with reactions, comments, and sharing — not a screenshot or static image.'
+      'The real Facebook post with reactions, comments, and sharing, not a screenshot or static image.'
   },
   {
     title: 'Posts, videos & pages',
@@ -47,7 +47,7 @@ const HOW_IT_WORKS = [
     icon: Globe,
     title: 'Paste a Facebook link',
     description:
-      'Copy any facebook.com URL — posts, photos, videos, reels, or page links.'
+      'Copy any facebook.com URL: posts, photos, videos, reels, or page links.'
   },
   {
     icon: Code,
@@ -72,14 +72,14 @@ const REASON_TO_USE = [
   {
     title: 'Posts, videos & pages',
     description:
-      'Works with all Facebook content — posts, photos, videos, reels, and public page embeds.'
+      'Works with all Facebook content: posts, photos, videos, reels, and public page embeds.'
   },
   {
     title: 'Customizable preview card',
     description: (
       <>
         Switch to Card mode to get a styled preview with image and description.
-        Customize colors, fonts, and layout — or use the{' '}
+        Customize colors, fonts, and layout, or use the{' '}
         <Link href='/tools/embed-url'>full embed tool</Link> for advanced
         options.
       </>
@@ -109,7 +109,7 @@ const FAQ_QUESTIONS = [
   },
   {
     question: 'Is this free?',
-    answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Facebook embeds are resolved instantly from cache after the first request.`
+    answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Facebook embeds are resolved instantly from cache after the first request.`
   }
 ]
 
@@ -140,7 +140,7 @@ const Hero = () => (
         maxWidth: layout.large
       })}
     >
-      Paste any Facebook URL — get a ready-to-paste embed or custom preview card
+      Paste any Facebook URL. Get a ready-to-paste embed or custom preview card
       for posts and videos.
     </Caption>
   </Flex>
@@ -150,7 +150,7 @@ export const Head = () => (
   <Meta
     title='Facebook Embed Code Generator: Embed Posts & Videos'
     noSuffix
-    description='Free Facebook embed code generator. Paste any Facebook URL — get a ready-to-paste embed for posts, videos, and pages. No signup, no API key.'
+    description='Free Facebook embed code generator. Paste any Facebook URL. Get a ready-to-paste embed for posts, videos, and pages. No signup, no API key.'
     robots={embedRobots('facebook')}
     structured={[
       {
@@ -213,7 +213,7 @@ export const Head = () => (
             name: 'Is this free?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Facebook embeds are resolved instantly from cache after the first request.`
+              text: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Facebook embeds are resolved instantly from cache after the first request.`
             }
           }
         ]
@@ -256,7 +256,7 @@ const FacebookEmbedPage = () => (
       }
       caption={
         <>
-          Powered by the <Link href='/embed'>Microlink Embed API</Link> — the
+          Powered by the <Link href='/embed'>Microlink Embed API</Link>, the
           same infrastructure handling embeds at scale.
         </>
       }

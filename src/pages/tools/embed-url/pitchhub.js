@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://pitchhub.com',
   metaTitle: 'PitchHub Embed Code Generator: Embed Pitch Decks',
   metaDescription:
-    'Free PitchHub embed code generator. Paste any PitchHub URL — get a ready-to-paste embed for pitch decks and presentations. No signup.',
+    'Free PitchHub embed code generator. Paste any PitchHub URL. Get a ready-to-paste embed for pitch decks and presentations. No signup.',
   keywords: [
     'embed pitchhub',
     'pitchhub embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'PitchHub embed code generator',
   heroSubtitle:
-    'Paste any PitchHub URL — get a ready-to-paste embed for pitch decks and presentations.',
+    'Paste any PitchHub URL. Get a ready-to-paste embed for pitch decks and presentations.',
   howItWorksHeading: 'How to embed PitchHub decks',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

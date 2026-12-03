@@ -22,7 +22,7 @@ export const HERO = {
   title: 'Browser Function',
   titleAccent: 'as a Service',
   description:
-    'Write a JavaScript function. Send a URL. Microlink runs the function remotely and returns whatever it returned — no Lambda, no browser fleet, no server to operate.',
+    'Write a JavaScript function. Send a URL. Microlink runs the function remotely and returns whatever it returned. No Lambda, no browser fleet, no server to operate.',
   glanceCaption:
     'A function is just JavaScript. These examples run remotely and return a value.',
   cta: 'function:hero',
@@ -145,7 +145,7 @@ export const PRIMER = {
       icon: Code,
       title: 'Write a function',
       description:
-        'Any JavaScript. Return a number, a string, an array, or an object. No Lambda bundle and no special format — the same function you would run locally.'
+        'Any JavaScript. Return a number, a string, an array, or an object. No Lambda bundle and no special format: the same function you would run locally.'
     },
     {
       icon: Globe,
@@ -170,7 +170,7 @@ export const SHOWCASE = {
     {
       title: 'Your first function',
       description:
-        'Pass a JavaScript function and a target URL. The function runs remotely. The return value is at value — the same way a local function returns.',
+        'Pass a JavaScript function and a target URL. The function runs remotely. The return value is at value, the same way a local function returns.',
       href: '/docs/guides/function',
       cta: 'Your first function',
       mql: {
@@ -220,7 +220,7 @@ export const SHOWCASE = {
     {
       title: 'page is a remote Chrome',
       description:
-        'Name page and Microlink navigates first, then hands you the Puppeteer page object. title, $eval, $$eval, click, wait — the same API you use locally.',
+        'Name page and Microlink navigates first, then hands you the Puppeteer page object. title, $eval, $$eval, click, wait: the same API you use locally.',
       href: '/docs/guides/function/browser-interaction',
       cta: 'Browser interaction',
       mql: {
@@ -403,7 +403,7 @@ export const HOW_TO = {
     {
       title: 'Write a function',
       description:
-        'Any JavaScript. Return a number, a string, an array, or an object. No Lambda bundle and no special format — the same function you would run locally.'
+        'Any JavaScript. Return a number, a string, an array, or an object. No Lambda bundle and no special format: the same function you would run locally.'
     },
     {
       title: 'Send it with a URL',
@@ -432,7 +432,7 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'What is Microlink Function?',
-    text: 'A way to run your JavaScript remotely. You send a function and a URL. Microlink executes the function in a sandbox — and starts a headless browser only if the function uses page — then returns the value. No Lambda bundle, no browser fleet, no server.'
+    text: 'A way to run your JavaScript remotely. You send a function and a URL. Microlink executes the function in a sandbox (and starts a headless browser only if the function uses page), then returns the value. No Lambda bundle, no browser fleet, no server.'
   },
   {
     question: 'When does the function start a browser?',
@@ -453,12 +453,12 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'When should I use Function instead of extract()?',
-    text: 'Start with extract() — declarative CSS-selector rules are shorter and easier to maintain. Escalate to Function when you need to click, wait, compute, or orchestrate custom logic that rules cannot express.',
+    text: 'Start with extract(). Declarative CSS-selector rules are shorter and easier to maintain. Escalate to Function when you need to click, wait, compute, or orchestrate custom logic that rules cannot express.',
     answer: (
       <>
         <div>
-          Start with <Link href='/docs/guides/data-extraction'>extract()</Link>{' '}
-          — declarative CSS-selector rules are shorter and easier to maintain.
+          Start with <Link href='/docs/guides/data-extraction'>extract()</Link>.
+          Declarative CSS-selector rules are shorter and easier to maintain.
         </div>
         <div>
           Escalate to <Link href='/docs/guides/function'>Function</Link> when
@@ -500,7 +500,7 @@ export const FAQ_ITEMS = [
 
 export const META = {
   title: 'Browser Functions API: Run JavaScript on Any Page',
-  description: `Write a JavaScript function, send a URL, and get the return value. Microlink runs it in a remote sandbox — a headless browser only if you need one. Free API key, ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests/day.`,
+  description: `Write a JavaScript function, send a URL, and get the return value. Microlink runs it in a remote sandbox and starts a headless browser only if you need one. Free API key, ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests/day.`,
   structuredName: 'Microlink Function API',
   structuredDescription:
     'Write a JavaScript function, send it with a URL, and read the return value. A browser starts only if the function uses page. Optional Puppeteer, on-the-fly npm packages, no fleet to operate.',

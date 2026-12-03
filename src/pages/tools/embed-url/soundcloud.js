@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://soundcloud.com/postmalone/white-iverson',
   metaTitle: 'SoundCloud Embed Code Generator: Embed Tracks & Playlists',
   metaDescription:
-    'Free SoundCloud embed code generator. Paste any SoundCloud URL — get a ready-to-paste widget player for tracks, sets, playlists, and profiles. No signup.',
+    'Free SoundCloud embed code generator. Paste any SoundCloud URL. Get a ready-to-paste widget player for tracks, sets, playlists, and profiles. No signup.',
   keywords: [
     'embed soundcloud',
     'soundcloud embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'SoundCloud embed code generator',
   heroSubtitle:
-    'Paste any SoundCloud URL — get a ready-to-paste widget player for tracks, sets, playlists, and user profiles.',
+    'Paste any SoundCloud URL. Get a ready-to-paste widget player for tracks, sets, playlists, and user profiles.',
   howItWorksHeading: 'How to embed SoundCloud content',
   howItWorksSteps: [
     {
       title: 'Paste a SoundCloud link',
       description:
-        'Copy any SoundCloud URL — individual tracks, sets, playlists, or a user profile.'
+        'Copy any SoundCloud URL: individual tracks, sets, playlists, or a user profile.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'All SoundCloud content',
       description:
-        'Works with tracks, sets, playlists, and user profiles — the tool handles every SoundCloud URL format.'
+        'Works with tracks, sets, playlists, and user profiles. The tool handles every SoundCloud URL format.'
     },
     {
       title: 'Customizable preview card',
@@ -71,7 +71,7 @@ const data = {
     {
       title: 'Tracks, sets & profiles',
       description:
-        'Single tracks, full sets and playlists, and entire user profiles — all SoundCloud content types work.'
+        'Single tracks, full sets and playlists, and entire user profiles. All SoundCloud content types work.'
     },
     {
       title: 'Preview card fallback',
@@ -102,7 +102,7 @@ const data = {
     {
       question: 'Can I embed SoundCloud playlists and sets?',
       answer:
-        'Yes. Tracks, sets, playlists, and user profiles are all supported — just paste the link.'
+        'Yes. Tracks, sets, playlists, and user profiles are all supported. Just paste the link.'
     },
     {
       question: 'What if a track cannot be embedded?',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

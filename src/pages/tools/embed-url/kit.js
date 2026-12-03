@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://kit.co',
   metaTitle: 'Kit Embed Code Generator: Embed Gear & Product Lists',
   metaDescription:
-    'Free Kit embed code generator. Paste any Kit (kit.co) URL — get a ready-to-paste embed for curated gear and product lists. No signup.',
+    'Free Kit embed code generator. Paste any Kit (kit.co) URL. Get a ready-to-paste embed for curated gear and product lists. No signup.',
   keywords: [
     'embed kit',
     'kit co embed code',
@@ -21,12 +21,12 @@ const data = {
   ],
   heroTitle: 'Kit embed code generator',
   heroSubtitle:
-    'Paste any Kit URL — get a ready-to-paste embed for curated gear and product lists.',
+    'Paste any Kit URL. Get a ready-to-paste embed for curated gear and product lists.',
   howItWorksHeading: 'How to embed Kit content',
   howItWorksSteps: [
     {
       title: 'Paste a Kit link',
-      description: 'Copy any kit.co URL — a curated gear or product kit.'
+      description: 'Copy any kit.co URL: a curated gear or product kit.'
     },
     {
       title: 'Get the embed code',
@@ -114,7 +114,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

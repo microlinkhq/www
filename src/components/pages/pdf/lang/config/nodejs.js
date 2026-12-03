@@ -18,7 +18,7 @@ const nodejs = {
   meta: {
     title: 'Node.js HTML to PDF API with microlink.io',
     description:
-      'Convert any URL to a pixel-perfect PDF in Node.js with microlink.io — three lines, no Puppeteer, no Chromium. Works on serverless and edge.',
+      'Convert any URL to a pixel-perfect PDF in Node.js with microlink.io: three lines, no Puppeteer, no Chromium. Works on serverless and edge.',
     image: OG_IMAGE,
     structured: [
       {
@@ -28,7 +28,7 @@ const nodejs = {
         headline: 'HTML to PDF API for Node.js',
         name: 'HTML to PDF API for Node.js',
         description:
-          'A developer guide to converting web pages to PDF programmatically in Node.js using the microlink.io SDK — install, convert, framework integration, and serverless deployment without managing Headless Chrome.',
+          'A developer guide to converting web pages to PDF programmatically in Node.js using the microlink.io SDK: install, convert, framework integration, and serverless deployment without managing Headless Chrome.',
         url: PAGE_URL,
         image: OG_IMAGE,
         inLanguage: 'en',
@@ -134,7 +134,7 @@ const nodejs = {
       </>
     ),
     subtitle:
-      'Convert any URL into a pixel-perfect PDF document in three lines of Node.js — no Puppeteer, no Chromium, no servers to maintain.',
+      'Convert any URL into a pixel-perfect PDF document in three lines of Node.js. No Puppeteer, no Chromium, no servers to maintain.',
     primaryCta: { label: 'Get your free API key', cta: 'pdf-nodejs:primary' },
     secondaryCta: {
       label: 'Read the docs',
@@ -149,7 +149,7 @@ const nodejs = {
       </>
     ),
     caption:
-      'microlink.io is the official SDK: a tiny Promise-based client where every product is a method. Point it at a URL and you get back a hosted PDF URL — ready to embed, download, or store.',
+      'microlink.io is the official SDK: a tiny Promise-based client where every product is a method. Point it at a URL and you get back a hosted PDF URL, ready to embed, download, or store.',
     steps: [
       {
         title: 'Install the SDK',
@@ -160,7 +160,7 @@ const nodejs = {
       {
         title: 'Convert any URL',
         description:
-          'Create the client once and call the pdf method. It resolves to the document itself — url, type and size — with no envelope to unwrap. Both CommonJS (require) and ESM (import) are supported.',
+          'Create the client once and call the pdf method. It resolves to the document itself (url, type and size) with no envelope to unwrap. Both CommonJS (require) and ESM (import) are supported.',
         code: {
           language: 'js',
           title: 'convert.js',
@@ -177,7 +177,7 @@ console.log(pdf.url)`
       {
         title: 'Customize the document',
         description:
-          'Paper format, margins, orientation, scale, and print CSS — every document option is just a field.',
+          'Paper format, margins, orientation, scale, and print CSS. Every document option is just a field.',
         code: {
           language: 'js',
           title: 'options.js',
@@ -220,7 +220,7 @@ await writeFile('document.pdf', buffer)`
       </>
     ),
     caption:
-      'A route handler, a controller, or a plain HTTP server — the same ' +
+      'A route handler, a controller, or a plain HTTP server: the same ' +
       'three-line call becomes your own PDF endpoint, perfect for invoices, ' +
       'reports, and receipts on any runtime.',
     examples: [
@@ -354,7 +354,7 @@ http
         heading: 'Self-hosted Puppeteer',
         points: [
           'Bundle & maintain Chromium (~300 MB) plus system libraries and fonts',
-          'Exceeds the AWS Lambda 50 MB limit — needs chrome-aws-lambda hacks',
+          'Exceeds the AWS Lambda 50 MB limit and needs chrome-aws-lambda hacks',
           'Each browser eats hundreds of MB of RAM; OOM crashes under load',
           'Launching Chromium adds seconds of cold-start latency per document',
           'You build the browser pool, queueing, retries and autoscaling',
@@ -365,11 +365,11 @@ http
         tone: 'positive',
         heading: 'Microlink for Node.js',
         points: [
-          'npm install microlink.io — pure JavaScript, zero binaries',
+          'npm install microlink.io: pure JavaScript, zero binaries',
           'Runs anywhere: serverless, edge, containers, your laptop',
           'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
           `Sub-second cached responses from ${CDN_EDGES} edge locations`,
-          'A0-A6, Letter, Legal & Tabloid — typed options with autocomplete',
+          'A0-A6, Letter, Legal & Tabloid (typed options with autocomplete)',
           'Print or screen CSS, custom styles & DOM interaction included'
         ]
       }
@@ -384,7 +384,7 @@ http
     ),
     caption: (
       <>
-        A REST API designed to feel native in JavaScript — typed, Promise-based,
+        A REST API designed to feel native in JavaScript: typed, Promise-based,
         and at home in any runtime, from a long-running server to a Cloudflare
         Worker. Read the <Link href='/docs/guides/pdf'>PDF guide</Link> to go
         deeper.
@@ -399,12 +399,12 @@ http
       {
         title: 'ESM & CommonJS',
         description:
-          'Use `import createClient from "microlink.io"` or `require("microlink.io")` — it works in any Node project without config.'
+          'Use `import createClient from "microlink.io"` or `require("microlink.io")`. It works in any Node project without config.'
       },
       {
         title: 'Serverless & Edge Friendly',
         description:
-          'No Chromium binary to bundle. Deploy to Vercel, AWS Lambda, or any container — the same client also runs in browsers and Deno.'
+          'No Chromium binary to bundle. Deploy to Vercel, AWS Lambda, or any container. The same client also runs in browsers and Deno.'
       },
       {
         title: 'Promise-Based API',
@@ -419,7 +419,7 @@ http
       {
         title: 'Custom Paper & Layout',
         description:
-          'Pass a `pdf` object with format, margin, landscape, scale, and pageRanges — every field autocompletes from the bundled type definitions.'
+          'Pass a `pdf` object with format, margin, landscape, scale, and pageRanges. Every field autocompletes from the bundled type definitions.'
       },
       {
         title: 'Screen & Print Media',
@@ -466,7 +466,7 @@ http
           <>
             <div>
               No. <code>microlink.io</code> is a thin HTTP client with zero
-              native dependencies — there is no Chromium binary to download and
+              native dependencies. There is no Chromium binary to download and
               nothing to compile. The Headless Chrome fleet runs on Microlink's
               side.
             </div>
@@ -486,7 +486,7 @@ http
               The call resolves to the document itself, so <code>pdf.url</code>{' '}
               is a hosted file on the CDN. Fetch it and write the buffer to
               disk, pipe it into an upload, or redirect the browser straight to
-              it — the bytes never have to pass through your server.
+              it. The bytes never have to pass through your server.
             </div>
             <div>
               If you would rather get the file back inline instead of a URL, the{' '}
@@ -505,7 +505,7 @@ http
             <div>
               Yes. The package ships its own type definitions, so the{' '}
               <code>createClient()</code> client and every PDF option are typed
-              and autocomplete in your editor — no <code>@types</code> package
+              and autocomplete in your editor. No <code>@types</code> package
               required.
             </div>
           </>
@@ -557,7 +557,7 @@ http
         answer: (
           <>
             <div>
-              Yes — each call is an independent HTTP request, so{' '}
+              Yes. Each call is an independent HTTP request, so{' '}
               <code>Promise.all</code> over a list of URLs works as you would
               expect. There is no browser instance in your process to contend
               over.

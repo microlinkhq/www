@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.23hq.com/Guide/photo/68898389',
   metaTitle: '23hq Embed Code Generator: Embed Photos & Albums',
   metaDescription:
-    'Free 23hq embed code generator. Paste any 23hq.com URL — get a ready-to-paste embed or preview card for photos and albums. No signup.',
+    'Free 23hq embed code generator. Paste any 23hq.com URL. Get a ready-to-paste embed or preview card for photos and albums. No signup.',
   keywords: [
     'embed 23hq',
     '23hq embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: '23hq embed code generator',
   heroSubtitle:
-    'Paste a 23hq photo or album URL — get a ready-to-paste embed or preview card in seconds.',
+    'Paste a 23hq photo or album URL. Get a ready-to-paste embed or preview card in seconds.',
   howItWorksHeading: 'How to embed 23hq photos',
   howItWorksSteps: [
     {
       title: 'Paste a 23hq link',
       description:
-        'Copy any 23hq.com URL — individual photos, albums, or a member photoblog.'
+        'Copy any 23hq.com URL: individual photos, albums, or a member photoblog.'
     },
     {
       title: 'Get the embed code',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

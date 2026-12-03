@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://streamable.com/hn8hq',
   metaTitle: 'Streamable Embed Code Generator: Embed Videos & Clips',
   metaDescription:
-    'Free Streamable embed code generator. Paste any Streamable URL — get a ready-to-paste iframe player for uploaded videos and clips. No signup.',
+    'Free Streamable embed code generator. Paste any Streamable URL. Get a ready-to-paste iframe player for uploaded videos and clips. No signup.',
   keywords: [
     'embed streamable',
     'streamable embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Streamable embed code generator',
   heroSubtitle:
-    'Paste any Streamable URL — get a ready-to-paste iframe player for your uploaded videos and clips.',
+    'Paste any Streamable URL. Get a ready-to-paste iframe player for your uploaded videos and clips.',
   howItWorksHeading: 'How to embed a Streamable video',
   howItWorksSteps: [
     {
       title: 'Paste a Streamable link',
       description:
-        'Copy any streamable.com video link — short share URLs like streamable.com/abc123 all work.'
+        'Copy any streamable.com video link. Short share URLs like streamable.com/abc123 all work.'
     },
     {
       title: 'Get the embed code',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

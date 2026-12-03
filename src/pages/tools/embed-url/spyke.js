@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://spyke.social',
   metaTitle: 'Spyke Embed Code Generator: Embed Spyke Pages & Content',
   metaDescription:
-    'Free Spyke embed code generator. Paste any Spyke URL — get a ready-to-paste embed or preview card for pages and shared content. No signup.',
+    'Free Spyke embed code generator. Paste any Spyke URL. Get a ready-to-paste embed or preview card for pages and shared content. No signup.',
   keywords: [
     'embed spyke',
     'spyke embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Spyke embed code generator',
   heroSubtitle:
-    'Paste any Spyke URL — get a ready-to-paste embed or preview card for pages and shared content.',
+    'Paste any Spyke URL. Get a ready-to-paste embed or preview card for pages and shared content.',
   howItWorksHeading: 'How to embed Spyke content',
   howItWorksSteps: [
     {
@@ -44,7 +44,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any Spyke link and get working embed HTML — no markup to write by hand.'
+        'Paste any Spyke link and get working embed HTML. No markup to write by hand.'
     },
     {
       title: 'Works with any Spyke link',
@@ -92,7 +92,7 @@ const data = {
     {
       question: 'What kind of Spyke links can I embed?',
       answer:
-        'You can embed Spyke pages and shared content links — the tool detects each one and builds the right embed.'
+        'You can embed Spyke pages and shared content links. The tool detects each one and builds the right embed.'
     },
     {
       question: 'What if the Spyke content is private?',
@@ -102,11 +102,11 @@ const data = {
     {
       question: 'Where can I paste the Spyke embed code?',
       answer:
-        'Anywhere that accepts HTML — blog posts, docs, CMS pages, and knowledge bases.'
+        'Anywhere that accepts HTML: blog posts, docs, CMS pages, and knowledge bases.'
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

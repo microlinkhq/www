@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://app.getshow.io/share/Mcm3a3YBgj8xrtrWURYz',
   metaTitle: 'Show by Animaker Embed Code Generator: Embed Videos',
   metaDescription:
-    'Free Show by Animaker embed code generator. Paste a getshow.io video URL — get a ready-to-paste iframe player or a styled preview card. No signup.',
+    'Free Show by Animaker embed code generator. Paste a getshow.io video URL. Get a ready-to-paste iframe player or a styled preview card. No signup.',
   keywords: [
     'embed show by animaker',
     'getshow embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Show by Animaker embed code generator',
   heroSubtitle:
-    'Paste a Show by Animaker video URL — get a ready-to-paste iframe player or a styled preview card.',
+    'Paste a Show by Animaker video URL. Get a ready-to-paste iframe player or a styled preview card.',
   howItWorksHeading: 'How to embed a Show by Animaker video',
   howItWorksSteps: [
     {
       title: 'Paste a Show by Animaker link',
       description:
-        'Copy a getshow.io video link — both share links and iframe player links are supported.'
+        'Copy a getshow.io video link. Both share links and iframe player links are supported.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Share and iframe links',
       description:
-        'Works with Show by Animaker share URLs and iframe player URLs — the tool handles both formats.'
+        'Works with Show by Animaker share URLs and iframe player URLs. The tool handles both formats.'
     },
     {
       title: 'Customizable preview card',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

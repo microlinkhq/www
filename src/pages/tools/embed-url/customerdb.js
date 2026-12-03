@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://customerdb.com',
   metaTitle: 'CustomerDB Embed Code Generator: Embed CustomerDB Links',
   metaDescription:
-    'Free CustomerDB embed code generator. Paste a customerdb.com URL — get a ready-to-paste embed or a styled preview card with title and image. No signup.',
+    'Free CustomerDB embed code generator. Paste a customerdb.com URL. Get a ready-to-paste embed or a styled preview card with title and image. No signup.',
   keywords: [
     'embed customerdb',
     'customerdb embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'CustomerDB embed code generator',
   heroSubtitle:
-    'Paste a CustomerDB URL — get a ready-to-paste embed, or a styled preview card when native embedding is not available.',
+    'Paste a CustomerDB URL. Get a ready-to-paste embed, or a styled preview card when native embedding is not available.',
   howItWorksHeading: 'How to embed a CustomerDB link',
   howItWorksSteps: [
     {
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste a CustomerDB link and get ready-to-paste HTML — no markup to write by hand.'
+        'Paste a CustomerDB link. Get ready-to-paste HTML, no markup to write by hand.'
     },
     {
       title: 'Always renders something',
@@ -66,7 +66,7 @@ const data = {
     {
       title: 'Paste-and-go embed HTML',
       description:
-        'Drop in a CustomerDB URL and copy the generated HTML — no manual iframe editing required.'
+        'Drop in a CustomerDB URL and copy the generated HTML, no manual iframe editing required.'
     },
     {
       title: 'Responsive output',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

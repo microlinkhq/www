@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://my.matterport.com/show/?m=JGPnGQ6hosj',
   metaTitle: 'Matterport Embed Code Generator: Embed 3D Spaces & Virtual Tours',
   metaDescription:
-    'Free Matterport embed code generator. Paste any Matterport URL — get a ready-to-paste iframe for 3D spaces and virtual tours. No signup.',
+    'Free Matterport embed code generator. Paste any Matterport URL. Get a ready-to-paste iframe for 3D spaces and virtual tours. No signup.',
   keywords: [
     'embed matterport',
     'matterport embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Matterport embed code generator',
   heroSubtitle:
-    'Paste any Matterport URL — get a ready-to-paste iframe for 3D spaces and virtual tours.',
+    'Paste any Matterport URL. Get a ready-to-paste iframe for 3D spaces and virtual tours.',
   howItWorksHeading: 'How to embed a Matterport tour',
   howItWorksSteps: [
     {
       title: 'Paste a Matterport link',
       description:
-        'Copy any my.matterport.com showcase URL — 3D spaces, dollhouse views, and virtual tours.'
+        'Copy any my.matterport.com showcase URL: 3D spaces, dollhouse views, and virtual tours.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

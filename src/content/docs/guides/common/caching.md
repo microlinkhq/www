@@ -14,8 +14,8 @@ These caching patterns apply to every Microlink workflow: screenshots, PDFs, dat
 
 Every Microlink response is cached for **24 hours** by default. The cache is two-layered:
 
-1. **Unified cache** — the first request creates a shared copy (`x-cache-status: MISS`). Subsequent requests serve that copy (`HIT`).
-2. **Edge node cache** — after the unified cache is warm, responses are also served from the nearest CloudFlare edge node.
+1. **Unified cache**: the first request creates a shared copy (`x-cache-status: MISS`). Subsequent requests serve that copy (`HIT`).
+2. **Edge node cache**: after the unified cache is warm, responses are also served from the nearest CloudFlare edge node.
 
 See the <Link href='/docs/api/basics/cache' children='cache docs' /> for the full architecture.
 
@@ -62,7 +62,7 @@ This is the recommended production pattern. A URL requested inside that window i
 |---------|----------|
 | `staleTtl: '1h'` | Serve cache in the last hour of the ttl while it refreshes in the background |
 | `staleTtl: '12h'` | With `ttl: '1d'`, serve cache in the last 12 hours of the day while it refreshes in the background |
-| `staleTtl: false` | Disabled (default) — no stale serving |
+| `staleTtl: false` | Disabled (default): no stale serving |
 
 See the <Link href='/docs/api/parameters/staleTtl' children='staleTtl reference' /> for all supported formats.
 
@@ -80,7 +80,7 @@ https://pro.microlink.io?url=https://example.com&screenshot=true&cacheKey=varian
 https://pro.microlink.io?url=https://example.com&screenshot=true&cacheKey=variant-b
 ```
 
-This is useful when you need distinct cached copies of the same request — for example, A/B testing screenshots, serving different audiences from the same URL, or namespacing cache entries per tenant.
+This is useful when you need distinct cached copies of the same request, for example A/B testing screenshots, serving different audiences from the same URL, or namespacing cache entries per tenant.
 
 See the <Link href='/docs/api/parameters/cacheKey' children='cacheKey reference' /> for the full definition.
 
@@ -90,7 +90,7 @@ Use `force: true` to skip the cache entirely and get a fresh response:
 
 <MultiCodeEditorInteractive height={210} mqlCode={{ url: 'https://microlink.io', force: true }} />
 
-<Figcaption>The response header <code>x-cache-status</code> will be <code>BYPASS</code>. Use sparingly — this always triggers a fresh request.</Figcaption>
+<Figcaption>The response header <code>x-cache-status</code> will be <code>BYPASS</code>. Use sparingly: this always triggers a fresh request.</Figcaption>
 
 ## Verify caching behavior
 
@@ -101,8 +101,8 @@ Check these response headers to confirm the request behaved as expected:
 | `x-cache-status` | `HIT` (served from cache), `STALE` (served from cache, refreshing in the background), `MISS` (fresh), or `BYPASS` (forced) |
 | `x-cache-ttl` | The effective cache lifetime in milliseconds |
 | `cf-cache-status` | CloudFlare edge cache status |
-| `x-response-time` | Total request duration — fast times usually indicate a cache hit |
+| `x-response-time` | Total request duration; fast times usually indicate a cache hit |
 
 ## See also
 
-- <Link href='/use-cases/website-to-markdown/bulk-conversion' children='Bulk Markdown conversion with caching' /> — ttl and staleTtl for crawl-scale re-indexing.
+- <Link href='/use-cases/website-to-markdown/bulk-conversion' children='Bulk Markdown conversion with caching' />: ttl and staleTtl for crawl-scale re-indexing.

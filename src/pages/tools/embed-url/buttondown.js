@@ -29,7 +29,7 @@ const data = {
     {
       title: 'Paste a Buttondown link',
       description:
-        'Copy a public buttondown.com archive URL — a single newsletter issue (/archive/your-issue/) or a full archive index.'
+        'Copy a public buttondown.com archive URL: a single newsletter issue (/archive/your-issue/) or a full archive index.'
     },
     {
       title: 'Get the embed code',
@@ -52,7 +52,7 @@ const data = {
     {
       title: 'Works with issues and archives',
       description:
-        'Paste a single newsletter issue or your full archive index — both buttondown.com/username and custom-domain archives work.'
+        'Paste a single newsletter issue or your full archive index. Both buttondown.com/username and custom-domain archives work.'
     },
     {
       title: 'Customizable preview card',
@@ -109,7 +109,7 @@ const data = {
     },
     {
       question: 'Is the Buttondown embed generator free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

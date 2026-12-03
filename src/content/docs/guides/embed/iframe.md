@@ -8,7 +8,7 @@ import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorI
 import { Iframe } from 'components/markdown/Iframe'
 import { Link } from 'components/elements/Link'
 
-The `iframe` parameter asks Microlink to discover the provider's official interactive embed for the target URL — a real YouTube player, a Spotify track, a Tweet widget, a Vimeo video. When discovery succeeds, the response includes a new `iframe` field with HTML and any required scripts.
+The `iframe` parameter asks Microlink to discover the provider's official interactive embed for the target URL: a real YouTube player, a Spotify track, a Tweet widget, a Vimeo video. When discovery succeeds, the response includes a new `iframe` field with HTML and any required scripts.
 
 This is the right path when the goal is *the experience the source provides*: playable media, interactive widgets, or anything that is not just a thumbnail and title. If you want a wrapper component that handles the injection for you, see <Link href='/docs/guides/embed/sdk' children='Embed SDK' /> with `media='iframe'`. If you want a styled card built from JSON, see <Link href='/docs/guides/embed/metadata-api' children='metadata API + custom HTML' />.
 
@@ -37,8 +37,8 @@ The `iframe` object has two subfields:
 }
 ```
 
-- `html` — the markup to inject into the page.
-- `scripts` — an array of `{ src, async, charset }` entries that some providers need. Empty for most video and audio providers; populated for Twitter, Instagram, and other widget-based embeds.
+- `html`: the markup to inject into the page.
+- `scripts`: an array of `{ src, async, charset }` entries that some providers need. Empty for most video and audio providers; populated for Twitter, Instagram, and other widget-based embeds.
 
 ## Inject the iframe HTML
 
@@ -67,7 +67,7 @@ if (embed) {
 }
 ```
 
-The script step is what makes Twitter, Instagram, and similar widgets actually render — without it you get unstyled blockquotes.
+The script step is what makes Twitter, Instagram, and similar widgets actually render. Without it you get unstyled blockquotes.
 
 <H4 forwardedAs='h3'>React</H4>
 
@@ -102,11 +102,11 @@ function ProviderEmbed ({ url }) {
 }
 ```
 
-For React, the Embed SDK already handles this — see <Link href='/docs/guides/embed/sdk' children='Embed SDK' /> and pass `media="iframe"`.
+For React, the Embed SDK already handles this. See <Link href='/docs/guides/embed/sdk' children='Embed SDK' /> and pass `media="iframe"`.
 
 <H4 forwardedAs='h3'>Server-side rendering</H4>
 
-If you SSR the page, write the HTML and the script tags directly into the response — no client fetch needed:
+If you SSR the page, write the HTML and the script tags directly into the response, no client fetch needed:
 
 ```js
 const escapeHtml = value =>
@@ -132,7 +132,7 @@ res.send(`
 | A drop-in component with fetching, lazy-loading, and theming | <Link href='/docs/guides/embed/sdk' children='Embed SDK' /> with `media="iframe"` |
 | A static rich card, fully styled by you | <Link href='/docs/guides/embed/metadata-api' children='metadata API + custom HTML' /> |
 
-The Embed SDK and the iframe parameter are not alternatives — the Embed SDK consumes the same `iframe` field internally when you set `media="iframe"`. Pick the Embed SDK if you want the wrapping component to also handle the loading state, lazy-loading, and CSS theming. Pick the raw `iframe` parameter if you want the markup and nothing else.
+The Embed SDK and the iframe parameter are not alternatives: the Embed SDK consumes the same `iframe` field internally when you set `media="iframe"`. Pick the Embed SDK if you want the wrapping component to also handle the loading state, lazy-loading, and CSS theming. Pick the raw `iframe` parameter if you want the markup and nothing else.
 
 ## Customize the iframe with oEmbed options
 
@@ -151,7 +151,7 @@ See the <Link href='https://oembed.com/' children='oEmbed specification' /> for 
 
 ## When iframe discovery fails
 
-Not every URL has an oEmbed endpoint. If discovery fails, the `iframe` field is absent from the response — the rest of the metadata is still returned.
+Not every URL has an oEmbed endpoint. If discovery fails, the `iframe` field is absent from the response. The rest of the metadata is still returned.
 
 Plan your code for both shapes:
 
@@ -166,11 +166,11 @@ if (embed) {
 }
 ```
 
-The full provider list lives in the <Link href='/docs/api/parameters/iframe#providers-supported' children='iframe parameter reference' /> — 280+ providers including YouTube, Spotify, Twitter/X, Vimeo, Instagram, TikTok, Figma, CodeSandbox, CodePen, Reddit, Pinterest, Behance, Dribbble, TED, SoundCloud, and Mixcloud. Each one has its own page in the <Link href='/embed/providers' children='embed providers directory' />.
+The full provider list lives in the <Link href='/docs/api/parameters/iframe#providers-supported' children='iframe parameter reference' />: 280+ providers including YouTube, Spotify, Twitter/X, Vimeo, Instagram, TikTok, Figma, CodeSandbox, CodePen, Reddit, Pinterest, Behance, Dribbble, TED, SoundCloud, and Mixcloud. Each one has its own page in the <Link href='/embed/providers' children='embed providers directory' />.
 
 ## Pair iframe with metadata in one call
 
-You usually want both — the iframe for playback, the metadata for the surrounding card frame:
+You usually want both: the iframe for playback, the metadata for the surrounding card frame:
 
 <MultiCodeEditorInteractive height={300} mqlCode={{
   url: 'https://open.spotify.com/track/3BovdzfaX4jb5KFQwoPfAw',
@@ -178,13 +178,13 @@ You usually want both — the iframe for playback, the metadata for the surround
   palette: true
 }} />
 
-<Figcaption>One request returns the player, the title and description, the publisher logo, and brand colors — enough to render a full provider-styled card.</Figcaption>
+<Figcaption>One request returns the player, the title and description, the publisher logo, and brand colors, enough to render a full provider-styled card.</Figcaption>
 
 This is also why the Embed SDK works the way it does: it requests `iframe`, `audio`, `video`, `image`, `logo` together and picks the best media available per URL.
 
 ## Security and sandboxing
 
-Injecting third-party HTML and scripts is intentional here — that is how the player renders. To reduce blast radius:
+Injecting third-party HTML and scripts is intentional here: that is how the player renders. To reduce blast radius:
 
 - Apply a strict <Link href='https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP' children='Content Security Policy' /> that allowlists only the providers you embed.
 - Add `sandbox` to the iframe element if you want to restrict navigation or popups.

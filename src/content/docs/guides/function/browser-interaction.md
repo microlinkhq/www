@@ -1,6 +1,6 @@
 ---
 title: 'Function: Browser interaction'
-description: 'Use Puppeteer to interact with a headless browser — click, wait, navigate, extract data, and combine with other Microlink parameters.'
+description: 'Use Puppeteer to interact with a headless browser: click, wait, navigate, extract data, and combine with other Microlink parameters.'
 ---
 
 import { Figcaption } from 'components/markdown/Figcaption'
@@ -64,7 +64,7 @@ const scrapeAfterClick = ({ page }) =>
 const result = await microlink.function('https://example.com', scrapeAfterClick)
 ```
 
-Replace fixed waits like `page.waitForTimeout(3000)` with [page.waitForSelector](https://pptr.dev/api/puppeteer.page.waitforselector) or [page.waitForNavigation](https://pptr.dev/api/puppeteer.page.waitfornavigation) whenever possible — they are faster and more reliable.
+Replace fixed waits like `page.waitForTimeout(3000)` with [page.waitForSelector](https://pptr.dev/api/puppeteer.page.waitforselector) or [page.waitForNavigation](https://pptr.dev/api/puppeteer.page.waitfornavigation) whenever possible. They are faster and more reliable.
 
 ## Combine with other parameters
 
@@ -88,6 +88,6 @@ const { value } = await microlink.function(
 
 ## See also
 
-- <Link href='/docs/guides/function/writing-functions' children='Writing functions' /> — return values, custom parameters, and npm packages.
-- <Link href='/docs/guides/function/profiling-and-performance' children='Profiling and performance' /> — understand where time is spent and how to optimize.
-- <Link href='/docs/api/parameters/function' children='Function reference' /> — response shape, plan limits, and compression.
+- <Link href='/docs/guides/function/writing-functions' children='Writing functions' />: return values, custom parameters, and npm packages.
+- <Link href='/docs/guides/function/profiling-and-performance' children='Profiling and performance' />: understand where time is spent and how to optimize.
+- <Link href='/docs/api/parameters/function' children='Function reference' />: response shape, plan limits, and compression.

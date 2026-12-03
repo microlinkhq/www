@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://typlog.com',
   metaTitle: 'Typlog Embed Code Generator: Embed Blog Posts & Podcasts',
   metaDescription:
-    'Free Typlog embed code generator. Paste any Typlog URL — get a ready-to-paste embed for blog posts and podcast episodes. No signup.',
+    'Free Typlog embed code generator. Paste any Typlog URL. Get a ready-to-paste embed for blog posts and podcast episodes. No signup.',
   keywords: [
     'embed typlog',
     'typlog embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Typlog embed code generator',
   heroSubtitle:
-    'Paste any Typlog URL — get a ready-to-paste embed for blog posts and podcast episodes.',
+    'Paste any Typlog URL. Get a ready-to-paste embed for blog posts and podcast episodes.',
   howItWorksHeading: 'How to embed Typlog content',
   howItWorksSteps: [
     {
@@ -44,12 +44,12 @@ const data = {
     {
       title: 'Posts and podcasts in one tool',
       description:
-        'Embed Typlog blog articles or podcast episodes from a single URL — the tool picks the right format.'
+        'Embed Typlog blog articles or podcast episodes from a single URL. The tool picks the right format.'
     },
     {
       title: 'No manual setup',
       description:
-        'Paste a Typlog link and get working embed HTML in seconds — no markup to write by hand.'
+        'Paste a Typlog link and get working embed HTML in seconds. No markup to write by hand.'
     },
     {
       title: 'Customizable preview card',
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

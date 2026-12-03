@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://origits.com',
   metaTitle: 'Origits Embed Code Generator: Embed Interactive Videos',
   metaDescription:
-    'Free Origits embed code generator. Paste any Origits URL — get a ready-to-paste embed for interactive, clickable videos. No signup.',
+    'Free Origits embed code generator. Paste any Origits URL. Get a ready-to-paste embed for interactive, clickable videos. No signup.',
   keywords: [
     'embed origits',
     'origits embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Origits embed code generator',
   heroSubtitle:
-    'Paste any Origits URL — get a ready-to-paste embed for interactive, clickable videos.',
+    'Paste any Origits URL. Get a ready-to-paste embed for interactive, clickable videos.',
   howItWorksHeading: 'How to embed Origits content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

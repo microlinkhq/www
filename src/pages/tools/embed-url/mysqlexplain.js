@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'MySQLExplain Embed Code Generator: Embed MySQL EXPLAIN Visualizations',
   metaDescription:
-    'Free MySQLExplain embed code generator. Paste any MySQLExplain URL — get a ready-to-paste embed of your MySQL EXPLAIN query plan visualization. No signup.',
+    'Free MySQLExplain embed code generator. Paste any MySQLExplain URL. Get a ready-to-paste embed of your MySQL EXPLAIN query plan visualization. No signup.',
   keywords: [
     'embed mysqlexplain',
     'mysqlexplain embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'MySQLExplain embed code generator',
   heroSubtitle:
-    'Paste any MySQLExplain URL — get a ready-to-paste embed of your MySQL EXPLAIN query plan visualization.',
+    'Paste any MySQLExplain URL. Get a ready-to-paste embed of your MySQL EXPLAIN query plan visualization.',
   howItWorksHeading: 'How to embed MySQLExplain content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

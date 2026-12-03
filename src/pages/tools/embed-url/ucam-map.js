@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'University of Cambridge Map Embed Code Generator: Embed Maps & Locations',
   metaDescription:
-    'Free University of Cambridge Map embed code generator. Paste any Cambridge map URL — get a ready-to-paste embed for interactive maps and locations. No signup.',
+    'Free University of Cambridge Map embed code generator. Paste any Cambridge map URL. Get a ready-to-paste embed for interactive maps and locations. No signup.',
   keywords: [
     'embed cambridge map',
     'university of cambridge map embed',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'University of Cambridge Map embed code generator',
   heroSubtitle:
-    'Paste any Cambridge map URL — get a ready-to-paste embed for interactive maps and locations.',
+    'Paste any Cambridge map URL. Get a ready-to-paste embed for interactive maps and locations.',
   howItWorksHeading: 'How to embed a Cambridge map',
   howItWorksSteps: [
     {
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste a Cambridge map link and get working embed HTML in seconds — no markup to write by hand.'
+        'Paste a Cambridge map link and get working embed HTML in seconds. No markup to write by hand.'
     },
     {
       title: 'Customizable preview card',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

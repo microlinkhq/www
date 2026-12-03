@@ -47,7 +47,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Skip digging through Animatron Studio export settings — paste a link and get working embed HTML.'
+        'Skip digging through Animatron Studio export settings. Paste a link and get working embed HTML.'
     },
     {
       title: 'Animations and videos',
@@ -109,7 +109,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

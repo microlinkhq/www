@@ -1494,7 +1494,7 @@ const FAQ_ITEMS = [
         <div>
           Yes. The{' '}
           <Link href='/tools/website-screenshot'>screenshot playground</Link>{' '}
-          lets you capture any URL directly from the browser — no API key, no
+          lets you capture any URL directly from the browser. No API key, no
           account, no setup. Configure viewport, format, full-page mode, and
           device emulation, then preview the result&nbsp;instantly.
         </div>
@@ -1505,7 +1505,7 @@ const FAQ_ITEMS = [
         </div>
       </>
     ),
-    text: 'Yes. The screenshot playground lets you capture any URL directly from the browser — no API key, no account, no setup. Configure viewport, format, full-page mode, and device emulation, then preview the result instantly. If you need specific workflows like mobile device emulation, scrolling animations, or bulk URL processing, you can test them all for free on our developer tools page.'
+    text: 'Yes. The screenshot playground lets you capture any URL directly from the browser. No API key, no account, no setup. Configure viewport, format, full-page mode, and device emulation, then preview the result instantly. If you need specific workflows like mobile device emulation, scrolling animations, or bulk URL processing, you can test them all for free on our developer tools page.'
   },
   {
     question: 'Can I use a screenshot API for AI agents?',

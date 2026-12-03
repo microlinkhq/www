@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://codehs.com/sandbox/jkeesh/turn-around',
   metaTitle: 'CodeHS Embed Code Generator: Embed Sandbox Programs',
   metaDescription:
-    'Free CodeHS embed code generator. Paste any CodeHS Sandbox URL — get a ready-to-paste iframe of your running program, or a preview card. No signup.',
+    'Free CodeHS embed code generator. Paste any CodeHS Sandbox URL. Get a ready-to-paste iframe of your running program, or a preview card. No signup.',
   keywords: [
     'embed codehs',
     'codehs embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'CodeHS embed code generator',
   heroSubtitle:
-    'Paste any CodeHS Sandbox URL — get a ready-to-paste iframe of your running program, or a styled preview card.',
+    'Paste any CodeHS Sandbox URL. Get a ready-to-paste iframe of your running program, or a styled preview card.',
   howItWorksHeading: 'How to embed a CodeHS program',
   howItWorksSteps: [
     {
       title: 'Paste a CodeHS link',
       description:
-        'Copy any codehs.com Sandbox program URL — like a JavaScript, Karel, or HTML project.'
+        'Copy any codehs.com Sandbox program URL, like a JavaScript, Karel, or HTML project.'
     },
     {
       title: 'Get the embed code',
@@ -71,7 +71,7 @@ const data = {
     {
       title: 'Karel, JavaScript & HTML',
       description:
-        'Works with Sandbox programs across languages — Karel, JavaScript, Python, and HTML projects.'
+        'Works with Sandbox programs across languages: Karel, JavaScript, Python, and HTML projects.'
     },
     {
       title: 'Preview card fallback',
@@ -102,7 +102,7 @@ const data = {
     {
       question: 'Which CodeHS programs can I embed?',
       answer:
-        'Sandbox programs work best — Karel, JavaScript, Python, and HTML projects all generate an interactive embed.'
+        'Sandbox programs work best: Karel, JavaScript, Python, and HTML projects all generate an interactive embed.'
     },
     {
       question: 'Does the embedded program stay interactive?',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

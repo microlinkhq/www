@@ -58,13 +58,13 @@ export const AdblockCompare = () => {
         itemOne={
           <ReactCompareSliderImage
             src='/images/M4jeZNS.png'
-            alt='Website screenshot without adblock — cookie banner visible'
+            alt='Website screenshot without adblock: cookie banner visible'
           />
         }
         itemTwo={
           <ReactCompareSliderImage
             src='/images/FrmIQOj.png'
-            alt='Website screenshot with adblock — clean capture'
+            alt='Website screenshot with adblock: clean capture'
           />
         }
       />

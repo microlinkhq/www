@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.screencast.com',
   metaTitle: 'Screencast.com Embed Code Generator: Embed Recordings & Images',
   metaDescription:
-    'Free Screencast.com embed code generator. Paste any Screencast.com URL — get a ready-to-paste embed for screen recordings, videos, and images. No signup.',
+    'Free Screencast.com embed code generator. Paste any Screencast.com URL. Get a ready-to-paste embed for screen recordings, videos, and images. No signup.',
   keywords: [
     'embed screencast.com',
     'screencast.com embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Screencast.com embed code generator',
   heroSubtitle:
-    'Paste any Screencast.com URL — get a ready-to-paste embed for screen recordings, videos, and images.',
+    'Paste any Screencast.com URL. Get a ready-to-paste embed for screen recordings, videos, and images.',
   howItWorksHeading: 'How to embed Screencast.com content',
   howItWorksSteps: [
     {
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'No need to hunt for share or embed options inside Screencast.com — paste a link and get working HTML instantly.'
+        'No need to hunt for share or embed options inside Screencast.com. Paste a link and get working HTML instantly.'
     },
     {
       title: 'Made for Snagit and Camtasia',
@@ -93,12 +93,12 @@ const data = {
     {
       question: 'Can I embed both videos and images from Screencast.com?',
       answer:
-        'Yes — the tool supports screen recordings, videos, and images hosted on Screencast.com.'
+        'Yes. The tool supports screen recordings, videos, and images hosted on Screencast.com.'
     },
     {
       question: 'Does this work with Snagit and Camtasia uploads?',
       answer:
-        'Yes — Screencast.com is the TechSmith service for sharing Snagit and Camtasia content, and the tool handles those links.'
+        'Yes. Screencast.com is the TechSmith service for sharing Snagit and Camtasia content, and the tool handles those links.'
     },
     {
       question: 'What if the Screencast.com item is private?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

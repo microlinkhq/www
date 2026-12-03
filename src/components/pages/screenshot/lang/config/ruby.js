@@ -18,7 +18,7 @@ const ruby = {
   meta: {
     title: 'Ruby Screenshot API: Capture Any Website in Code',
     description:
-      'Take pixel-perfect website screenshots in Ruby with a single HTTP request — no Selenium, no headless Chrome to install. Works with Net::HTTP, Rails, Sinatra & Sidekiq. Free to start.',
+      'Take pixel-perfect website screenshots in Ruby with a single HTTP request. No Selenium, no headless Chrome to install. Works with Net::HTTP, Rails, Sinatra & Sidekiq. Free to start.',
     image: OG_IMAGE,
     structured: [
       {
@@ -28,7 +28,7 @@ const ruby = {
         headline: 'Website Screenshot API for Ruby',
         name: 'Website Screenshot API for Ruby',
         description:
-          'A developer guide to capturing website screenshots programmatically in Ruby over the Microlink REST API — request, capture, framework integration, and background jobs without running Selenium or Headless Chrome.',
+          'A developer guide to capturing website screenshots programmatically in Ruby over the Microlink REST API: request, capture, framework integration, and background jobs without running Selenium or Headless Chrome.',
         url: PAGE_URL,
         image: OG_IMAGE,
         inLanguage: 'en',
@@ -137,7 +137,7 @@ const ruby = {
       </>
     ),
     subtitle:
-      'Capture pixel-perfect screenshots of any URL with one HTTP request in Ruby — no Selenium, no ChromeDriver, no servers to maintain.',
+      'Capture pixel-perfect screenshots of any URL with one HTTP request in Ruby. No Selenium, no ChromeDriver, no servers to maintain.',
     demoAlt: 'Ruby website screenshot API example',
     primaryCta: {
       label: 'Get your free API key',
@@ -156,12 +156,12 @@ const ruby = {
       </>
     ),
     caption:
-      'No gem and no headless browser — the Microlink REST API turns any URL into a hosted screenshot with a single HTTP GET. Here it is with Net::HTTP and JSON from the Ruby standard library.',
+      'No gem and no headless browser. The Microlink REST API turns any URL into a hosted screenshot with a single HTTP GET. Here it is with Net::HTTP and JSON from the Ruby standard library.',
     steps: [
       {
         title: 'Capture any URL',
         description:
-          'A few lines with the standard library — no gem to add. Point it at a page and read the hosted image URL from the JSON response.',
+          'A few lines with the standard library. No gem to add. Point it at a page and read the hosted image URL from the JSON response.',
         code: {
           language: 'ruby',
           title: 'capture.rb',
@@ -233,7 +233,7 @@ end`
       {
         title: 'Customize the capture',
         description:
-          'Output format, full-page captures, device emulation, and ad blocking — every Headless Chrome option is just a query field (dot notation for nested ones).',
+          'Output format, full-page captures, device emulation, and ad blocking. Every Headless Chrome option is just a query field (dot notation for nested ones).',
         code: {
           language: 'ruby',
           title: 'options.rb',
@@ -286,7 +286,7 @@ File.binwrite('screenshot.png', Net::HTTP.get(URI(image)))`
       </>
     ),
     caption:
-      'A controller action, a Sinatra route, or a Sidekiq job — the same request becomes your own screenshot endpoint, perfect for dynamic Open Graph images on any host.',
+      'A controller action, a Sinatra route, or a Sidekiq job: the same request becomes your own screenshot endpoint, perfect for dynamic Open Graph images on any host.',
     examples: [
       {
         id: 'rails',
@@ -384,7 +384,7 @@ puts Microlink.screenshot_url(ARGV.fetch(0))`
         tone: 'positive',
         heading: 'Microlink for Ruby',
         points: [
-          'One HTTP request — Net::HTTP from the standard library, no gem to add',
+          'One HTTP request: Net::HTTP from the standard library, no gem to add',
           'Runs anywhere: Heroku, Rails, serverless, containers, your laptop',
           'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
           `Sub-second cached responses from ${CDN_EDGES} edge locations`,
@@ -403,7 +403,7 @@ puts Microlink.screenshot_url(ARGV.fetch(0))`
     ),
     caption: (
       <>
-        A REST API that feels native in Ruby — one HTTP call, JSON back, and at
+        A REST API that feels native in Ruby: one HTTP call, JSON back, and at
         home in anything from a Rake task to a Rails app. Read the{' '}
         <Link href='/docs/guides/screenshot'>screenshot guide</Link> to go
         deeper.
@@ -418,7 +418,7 @@ puts Microlink.screenshot_url(ARGV.fetch(0))`
       {
         title: 'Standard Library Only',
         description:
-          'Net::HTTP and JSON ship with Ruby — it is a plain HTTP GET, with no gem required and nothing to compile.'
+          'Net::HTTP and JSON ship with Ruby. It is a plain HTTP GET, with no gem required and nothing to compile.'
       },
       {
         title: 'Framework Friendly',
@@ -428,7 +428,7 @@ puts Microlink.screenshot_url(ARGV.fetch(0))`
       {
         title: 'Runs on Any Host',
         description:
-          'Works on Heroku, serverless, and containers alike — there are no binaries or system libraries to ship.'
+          'Works on Heroku, serverless, and containers alike. There are no binaries or system libraries to ship.'
       },
       {
         title: 'Simple JSON Response',
@@ -443,7 +443,7 @@ puts Microlink.screenshot_url(ARGV.fetch(0))`
       {
         title: 'Built-in Adblock',
         description:
-          'Captures arrive clean — GDPR cookie banners, newsletter popups, and injected ads are removed before the shot.'
+          'Captures arrive clean: GDPR cookie banners, newsletter popups, and injected ads are removed before the shot.'
       },
       {
         title: 'Full Browser Control',
@@ -488,7 +488,7 @@ puts Microlink.screenshot_url(ARGV.fetch(0))`
               No. Driving a browser from Ruby normally means Selenium,{' '}
               <Link href='https://github.com/rubycdp/ferrum'>Ferrum</Link> or
               Cuprite wired to a Chrome binary. With the API it is just an HTTP
-              request — the Headless Chrome fleet runs on Microlink's side.
+              request. The Headless Chrome fleet runs on Microlink's side.
             </div>
           </>
         )
@@ -512,8 +512,8 @@ puts Microlink.screenshot_url(ARGV.fetch(0))`
           <>
             <div>
               Yes. Because it is just an HTTP call, it drops into a Rails
-              controller, a Sinatra route, or a Sidekiq worker in a few lines —
-              see the tabs above, or the{' '}
+              controller, a Sinatra route, or a Sidekiq worker in a few lines.
+              See the tabs above, or the{' '}
               <Link href='/docs/guides/screenshot'>screenshot guide</Link>.
             </div>
           </>
@@ -525,8 +525,8 @@ puts Microlink.screenshot_url(ARGV.fetch(0))`
           <>
             <div>
               Yes. Because there are no binaries or system libraries to install,
-              it works on Heroku, serverless functions, and containers alike —
-              no Chrome buildpack to fight.
+              it works on Heroku, serverless functions, and containers alike. No
+              Chrome buildpack to fight.
             </div>
             <div>
               See the{' '}

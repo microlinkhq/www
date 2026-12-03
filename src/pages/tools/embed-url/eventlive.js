@@ -28,7 +28,7 @@ const data = {
     {
       title: 'Paste an EventLive link',
       description:
-        'Copy your event link from evt.live or eventlive.pro — the unique link to a wedding, funeral, memorial, or other live event.'
+        'Copy your event link from evt.live or eventlive.pro: the unique link to a wedding, funeral, memorial, or other live event.'
     },
     {
       title: 'Get the embed code',
@@ -46,7 +46,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste an EventLive event link and get working embed HTML — no need to copy iframe tags by hand.'
+        'Paste an EventLive event link and get working embed HTML, no need to copy iframe tags by hand.'
     },
     {
       title: 'Built for live events',
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

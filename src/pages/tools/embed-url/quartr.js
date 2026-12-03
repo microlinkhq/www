@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Quartr Embed Code Generator: Embed Earnings Calls & Presentations',
   metaDescription:
-    'Free Quartr embed code generator. Paste any Quartr URL — get a ready-to-paste embed for earnings calls, investor presentations, and transcripts. No signup.',
+    'Free Quartr embed code generator. Paste any Quartr URL. Get a ready-to-paste embed for earnings calls, investor presentations, and transcripts. No signup.',
   keywords: [
     'embed quartr',
     'quartr embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Quartr embed code generator',
   heroSubtitle:
-    'Paste any Quartr URL — get a ready-to-paste embed for earnings calls, investor presentations, and transcripts.',
+    'Paste any Quartr URL. Get a ready-to-paste embed for earnings calls, investor presentations, and transcripts.',
   howItWorksHeading: 'How to embed Quartr content',
   howItWorksSteps: [
     {
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

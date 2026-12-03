@@ -8,7 +8,7 @@ import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorI
 import { Link } from 'components/elements/Link'
 import ProBadge from 'components/patterns/ProBadge/ProBadge'
 
-Insights requests — especially Lighthouse — are among the most expensive Microlink API calls. The fastest workflows are the ones that skip unnecessary analysis, cache aggressively, and avoid redundant metadata extraction.
+Insights requests, especially Lighthouse, are among the most expensive Microlink API calls. The fastest workflows are the ones that skip unnecessary analysis, cache aggressively, and avoid redundant metadata extraction.
 
 ## Skip what you do not need
 
@@ -32,7 +32,7 @@ Three flags that reduce work immediately:
 
 | Flag | Effect |
 |------|--------|
-| `insights: { lighthouse: false }` | Skip Lighthouse entirely — technology detection is lightweight |
+| `insights: { lighthouse: false }` | Skip Lighthouse entirely; technology detection is lightweight |
 | `meta: false` | Skip normalized metadata extraction |
 | `filter: 'insights'` | Return only the Insights payload, stripping unrelated fields |
 

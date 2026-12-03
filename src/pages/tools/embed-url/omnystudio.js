@@ -11,7 +11,7 @@ const data = {
   metaTitle:
     'Omny Studio Embed Code Generator: Embed Podcast Clips & Playlists',
   metaDescription:
-    'Free Omny Studio embed code generator. Paste any omny.fm URL — get a ready-to-paste audio player for podcast clips, episodes, and playlists. No signup.',
+    'Free Omny Studio embed code generator. Paste any omny.fm URL. Get a ready-to-paste audio player for podcast clips, episodes, and playlists. No signup.',
   keywords: [
     'embed omny studio',
     'omny studio embed code',
@@ -23,13 +23,13 @@ const data = {
   ],
   heroTitle: 'Omny Studio embed code generator',
   heroSubtitle:
-    'Paste any omny.fm URL — get a ready-to-paste audio player for podcast clips, episodes, and playlists.',
+    'Paste any omny.fm URL. Get a ready-to-paste audio player for podcast clips, episodes, and playlists.',
   howItWorksHeading: 'How to embed Omny Studio content',
   howItWorksSteps: [
     {
       title: 'Paste an Omny Studio link',
       description:
-        'Copy any omny.fm URL — a podcast clip, episode, or playlist from a show page.'
+        'Copy any omny.fm URL: a podcast clip, episode, or playlist from a show page.'
     },
     {
       title: 'Get the embed code',
@@ -52,7 +52,7 @@ const data = {
     {
       title: 'Clips, episodes & playlists',
       description:
-        'Works with individual clips, full episodes, and curated playlists — the tool handles all omny.fm URL formats.'
+        'Works with individual clips, full episodes, and curated playlists. The tool handles all omny.fm URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -118,7 +118,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

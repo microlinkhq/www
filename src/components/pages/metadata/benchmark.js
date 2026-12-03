@@ -207,7 +207,7 @@ export const Benchmark = () => (
         Six metadata sources merged into one JSON response.
         <br />
         From Open Graph to JSON-LD, Microlink extracts the full picture in a
-        single round-trip — no brittle scrapers, no partial results.
+        single round-trip. No brittle scrapers, no partial results.
       </Caption>
       <ArrowLink
         href='/docs/guides/metadata'

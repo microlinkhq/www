@@ -219,7 +219,7 @@ const CookieConsent = () => {
           >
             <Text css={theme({ fontSize: 0, lineHeight: 2, color: 'black80' })}>
               <span aria-hidden='true'>🍪 </span>
-              We use cookies to measure how the site is used — details in our{' '}
+              We use cookies to measure how the site is used. Details in our{' '}
               <Link href='/privacy'>privacy policy</Link>.
             </Text>
             <Flex

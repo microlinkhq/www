@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://tonicaudio.com',
   metaTitle: 'Tonic Audio Embed Code Generator: Embed Audio Tracks',
   metaDescription:
-    'Free Tonic Audio embed code generator. Paste any Tonic Audio URL — get a ready-to-paste audio player or preview card. No signup.',
+    'Free Tonic Audio embed code generator. Paste any Tonic Audio URL. Get a ready-to-paste audio player or preview card. No signup.',
   keywords: [
     'embed tonic audio',
     'tonic audio embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Tonic Audio embed code generator',
   heroSubtitle:
-    'Paste any Tonic Audio URL — get a ready-to-paste audio player for tracks, or a styled preview card.',
+    'Paste any Tonic Audio URL. Get a ready-to-paste audio player for tracks, or a styled preview card.',
   howItWorksHeading: 'How to embed Tonic Audio content',
   howItWorksSteps: [
     {
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

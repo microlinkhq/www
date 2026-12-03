@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://twinmotion.unrealengine.com',
   metaTitle: 'Twinmotion Embed Code Generator: Embed 3D Visualizations',
   metaDescription:
-    'Free Twinmotion embed code generator. Paste any Twinmotion URL — get a ready-to-paste embed for interactive 3D visualizations and presentations. No signup.',
+    'Free Twinmotion embed code generator. Paste any Twinmotion URL. Get a ready-to-paste embed for interactive 3D visualizations and presentations. No signup.',
   keywords: [
     'embed twinmotion',
     'twinmotion embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Twinmotion embed code generator',
   heroSubtitle:
-    'Paste any Twinmotion URL — get a ready-to-paste embed for interactive 3D visualizations and presentations.',
+    'Paste any Twinmotion URL. Get a ready-to-paste embed for interactive 3D visualizations and presentations.',
   howItWorksHeading: 'How to embed Twinmotion visualizations',
   howItWorksSteps: [
     {
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste a Twinmotion share link and get working embed HTML in seconds — no markup to write by hand.'
+        'Paste a Twinmotion share link and get working embed HTML in seconds. No markup to write by hand.'
     },
     {
       title: 'Customizable preview card',
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

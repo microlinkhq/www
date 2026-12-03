@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://pixdor.com',
   metaTitle: 'Pixdor Embed Code Generator: Embed Interactive Maps',
   metaDescription:
-    'Free Pixdor embed code generator. Paste any Pixdor URL — get a ready-to-paste embed for interactive maps and markers. No signup.',
+    'Free Pixdor embed code generator. Paste any Pixdor URL. Get a ready-to-paste embed for interactive maps and markers. No signup.',
   keywords: [
     'embed pixdor',
     'pixdor embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Pixdor embed code generator',
   heroSubtitle:
-    'Paste any Pixdor URL — get a ready-to-paste embed for interactive maps and markers.',
+    'Paste any Pixdor URL. Get a ready-to-paste embed for interactive maps and markers.',
   howItWorksHeading: 'How to embed Pixdor maps',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

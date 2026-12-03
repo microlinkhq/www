@@ -13,7 +13,7 @@ export const HERO = {
   title: 'Adblock & Cookie Banners',
   tag: null,
   description:
-    'On by default, on every plan — cleaner captures, fewer third-party requests, repeatable results.'
+    'On by default, on every plan: cleaner captures, fewer third-party requests, repeatable results.'
 }
 
 export const OVERVIEW = {
@@ -24,17 +24,17 @@ export const OVERVIEW = {
       cover the target <Link href='/docs/api/parameters/url'>url</Link> with
       banners. <Link href='/docs/api/parameters/adblock'>adblock</Link> refuses
       those third-party requests before they load and dismisses common cookie
-      dialogs automatically — on by default, so a plain request already returns
-      a clean result.
+      dialogs automatically. It is on by default, so a plain request already
+      returns a clean result.
     </>
   ),
   bullets: [
-    'On by default — no parameter to set, on every plan',
+    'On by default: no parameter to set, on every plan',
     'Third-party ad, tracker and cookie-consent requests never load',
     'Cookie banners from supported consent providers are dismissed automatically',
     'Applies whenever a browser renders: always for screenshot and PDF, when needed for markdown, metadata and extract',
     'Opt out per request with adblock: false when you need the page untouched',
-    'Open source under the hood — Ghostery adblocker plus DuckDuckGo autoconsent'
+    'Open source under the hood: Ghostery adblocker plus DuckDuckGo autoconsent'
   ]
 }
 
@@ -61,7 +61,7 @@ export const HOW = {
     'Consent layer: known cookie dialogs are opted out automatically',
     'Cosmetic layer: leftover overlays are hidden before the capture',
     'Custom dialogs: dismiss with click, hide with styles, or drive them with scripts',
-    'Motion is already frozen — animations defaults to false'
+    'Motion is already frozen: animations defaults to false'
   ]
 }
 
@@ -114,7 +114,7 @@ export const EXAMPLES = {
       icon: 'zap',
       title: 'Nothing to configure',
       description:
-        'Adblock is already on — this screenshot arrives without ad slots or consent widgets.',
+        'Adblock is already on. This screenshot arrives without ad slots or consent widgets.',
       snippet: sdkExample(`const { url } = await microlink.screenshot(
   'https://example.com'
 )`)

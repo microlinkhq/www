@@ -35,7 +35,7 @@ const FEATURES = [
   {
     title: 'pdf',
     description:
-      'Turn any URL into a downloadable PDF on demand. Your AI controls paper size, margins, orientation, scale, and page range — no headless browser setup required.'
+      'Turn any URL into a downloadable PDF on demand. Your AI controls paper size, margins, orientation, scale, and page range. No headless browser setup required.'
   },
   {
     title: 'markdown',
@@ -50,7 +50,7 @@ const FEATURES = [
   {
     title: 'metadata',
     description:
-      'Fast, normalized metadata from any URL — title, description, author, date, and image. Plus a dedicated logo tool for pulling brand assets.'
+      'Fast, normalized metadata from any URL: title, description, author, date, and image. Plus a dedicated logo tool for pulling brand assets.'
   },
   {
     title: 'video & audio',
@@ -60,7 +60,7 @@ const FEATURES = [
   {
     title: 'search',
     description:
-      'Google as structured data. Ranked results, knowledge graph, people-also-ask, and related searches — across news, images, videos, places, and shopping.'
+      'Google as structured data. Ranked results, knowledge graph, people-also-ask, and related searches, across news, images, videos, places, and shopping.'
   },
   {
     title: 'function',
@@ -70,22 +70,22 @@ const FEATURES = [
   {
     title: 'technologies',
     description:
-      'Detect the full stack behind any site via Wappalyzer — frameworks, CDNs, analytics, and e-commerce platforms your competitors are running.'
+      'Detect the full stack behind any site via Wappalyzer: frameworks, CDNs, analytics, and e-commerce platforms your competitors are running.'
   },
   {
     title: 'lighthouse',
     description:
-      'Audit any URL for performance, accessibility, best practices, and SEO with Google Lighthouse — every failing rule listed, before launch not after.'
+      'Audit any URL for performance, accessibility, best practices, and SEO with Google Lighthouse. Every failing rule listed, before launch not after.'
   },
   {
     title: 'collect',
     description:
-      'Pull every link, image, video, audio source, or email address off a page in one call. Absolute, deduped arrays — ready to crawl or archive.'
+      'Pull every link, image, video, audio source, or email address off a page in one call. Absolute, deduped arrays, ready to crawl or archive.'
   },
   {
     title: 'embed',
     description:
-      'Get the oEmbed-ready iframe for YouTube, Tweets, CodePen, and hundreds more — the markup plus the scripts it needs, no manual wiring.'
+      'Get the oEmbed-ready iframe for YouTube, Tweets, CodePen, and hundreds more: the markup plus the scripts it needs, no manual wiring.'
   }
 ]
 
@@ -420,7 +420,7 @@ const MediaPlaceholder = () => (
           })}
         >
           Tell your AI what you need. It screenshots, scrapes, converts, and
-          extracts — straight from the live web. Type a request. Get a result.
+          extracts, straight from the live web. Type a request. Get a result.
         </Text>
       </Flex>
       <Video
@@ -450,7 +450,7 @@ const FAQ_ITEMS = [
           assistants direct access to the Microlink API. Claude, Cursor,
           Windsurf, and any other MCP-compatible client can take screenshots,
           generate PDFs, scrape structured data, convert pages to markdown, and
-          extract metadata — through natural language.
+          extract metadata through natural language.
         </div>
         <div>
           MCP is an open standard for connecting AI applications to external
@@ -487,14 +487,14 @@ const FAQ_ITEMS = [
         </div>
         <div>
           As new MCP-compatible tools ship, Microlink MCP works with them
-          automatically — no updates needed on your end.
+          automatically. No updates needed on your end.
         </div>
       </>
     )
   },
   {
     question: 'What can my AI agent do with it?',
-    text: "Screenshot any URL, generate a PDF, convert a webpage to clean Markdown or HTML, pull normalized metadata and brand logos, scrape custom fields with CSS selectors, extract video and audio sources, collect every link, image, and email, run a Lighthouse audit, detect a site's tech stack, search Google as structured data, and run custom JavaScript in a browser sandbox — all through natural language.",
+    text: "Screenshot any URL, generate a PDF, convert a webpage to clean Markdown or HTML, pull normalized metadata and brand logos, scrape custom fields with CSS selectors, extract video and audio sources, collect every link, image, and email, run a Lighthouse audit, detect a site's tech stack, search Google as structured data, and run custom JavaScript in a browser sandbox, all through natural language.",
     answer: (
       <>
         <div>
@@ -556,7 +556,7 @@ const FAQ_ITEMS = [
         <div>
           Calling the API directly means writing HTTP requests, handling auth,
           parsing responses, and wiring everything up in code. Microlink MCP
-          removes all of that — your AI agent calls the same API through natural
+          removes all of that: your AI agent calls the same API through natural
           language, and structured results come back automatically.
         </div>
         <div>
@@ -759,7 +759,7 @@ const EXAMPLES = [
     prompt:
       'Screenshot the Stripe pricing page with a dark browser overlay and share it with the team',
     result:
-      'A framed, browser-chrome PNG hosted on CDN — ready to paste into Notion or Slack.',
+      'A framed, browser-chrome PNG hosted on CDN, ready to paste into Notion or Slack.',
     span: 2
   },
   {
@@ -767,7 +767,7 @@ const EXAMPLES = [
     prompt:
       'Take a full-page screenshot of our landing page and export it as a JPEG',
     result:
-      'A pixel-perfect full-page capture — every section, above and below the fold — as a JPEG URL.',
+      'A pixel-perfect full-page capture (every section, above and below the fold) as a JPEG URL.',
     hidden: true
   },
   {
@@ -775,7 +775,7 @@ const EXAMPLES = [
     prompt:
       'Screenshot only the hero section of linear.app using its CSS selector',
     result:
-      'An element-level crop of exactly the DOM node you named — nothing more, nothing less.',
+      'An element-level crop of exactly the DOM node you named. Nothing more, nothing less.',
     hidden: true
   },
   {
@@ -783,7 +783,7 @@ const EXAMPLES = [
     prompt:
       'Capture a mobile view of twitter.com at iPhone size for the design review',
     result:
-      'A screenshot taken at 390 x 844 mobile viewport — identical to what a real iPhone sees.',
+      'A screenshot taken at 390 x 844 mobile viewport, identical to what a real iPhone sees.',
     hidden: true
   },
   {
@@ -798,28 +798,28 @@ const EXAMPLES = [
     prompt:
       'Generate a landscape PDF of this analytics dashboard for the board meeting',
     result:
-      'A landscape-format PDF at the exact dimensions you specified — charts, colors, and all.',
+      'A landscape-format PDF at the exact dimensions you specified: charts, colors, and all.',
     hidden: true
   },
   {
     tool: 'pdf',
     prompt: 'Export this invoice page as a PDF so I can send it to accounting',
     result:
-      'A pixel-accurate A4 PDF — fonts, tables, and layout fully rendered, ready to download.',
+      'A pixel-accurate A4 PDF: fonts, tables, and layout fully rendered, ready to download.',
     hidden: true
   },
   {
     tool: 'embed',
     prompt: 'Give me the embeddable iframe for this YouTube video',
     result:
-      'oEmbed-ready { html, scripts } — drop it straight into your page, no manual markup.'
+      'oEmbed-ready { html, scripts }. Drop it straight into your page, no manual markup.'
   },
   {
     tool: 'embed',
     prompt:
       'Get the embed code for this Tweet so I can put it in our blog post',
     result:
-      'The oEmbed HTML plus the script URLs it needs — rendered exactly like the source.',
+      'The oEmbed HTML plus the script URLs it needs, rendered exactly like the source.',
     hidden: true
   },
   {
@@ -827,14 +827,14 @@ const EXAMPLES = [
     prompt:
       'Read this research paper and summarise the key findings in bullet points',
     result:
-      'Clean Markdown — 80 % fewer tokens than raw HTML — fed straight into the LLM context.'
+      'Clean Markdown (80 % fewer tokens than raw HTML) fed straight into the LLM context.'
   },
   {
     tool: 'markdown',
     prompt:
       'Convert this Wikipedia article to Markdown so I can paste it into Notion',
     result:
-      'Structured Markdown — headings, lists, links all preserved — ready to paste anywhere.',
+      'Structured Markdown (headings, lists, links all preserved), ready to paste anywhere.',
     hidden: true
   },
   {
@@ -842,7 +842,7 @@ const EXAMPLES = [
     prompt:
       'Turn the React docs page into Markdown and find every code example',
     result:
-      'Full-page Markdown with all code blocks intact — grep, filter, or pipe into your workflow.',
+      'Full-page Markdown with all code blocks intact. Grep, filter, or pipe into your workflow.',
     hidden: true
   },
   {
@@ -850,13 +850,13 @@ const EXAMPLES = [
     prompt:
       'Get the raw HTML of this product page, scoped to the main article node',
     result:
-      'The page HTML scoped to your selector — server-rendered by a real browser, ready to parse.'
+      'The page HTML scoped to your selector, server-rendered by a real browser, ready to parse.'
   },
   {
     tool: 'html',
     prompt: 'Fetch the full HTML of this page after its JavaScript has run',
     result:
-      'Fully-rendered HTML from a real browser — dynamic content included, not just the shell.',
+      'Fully-rendered HTML from a real browser, dynamic content included, not just the shell.',
     hidden: true
   },
   {
@@ -864,14 +864,14 @@ const EXAMPLES = [
     prompt:
       'Extract the plain text content of this article so I can count the words',
     result:
-      'Raw readable text — no tags, no scripts, no noise — ready for analysis or summarisation.'
+      'Raw readable text (no tags, no scripts, no noise), ready for analysis or summarisation.'
   },
   {
     tool: 'text',
     prompt:
       'Extract the article body from this page without the nav or footer noise',
     result:
-      'Main content only — navigation, headers, footers, and ads stripped out automatically.',
+      'Main content only: navigation, headers, footers, and ads stripped out automatically.',
     hidden: true
   },
   {
@@ -879,14 +879,14 @@ const EXAMPLES = [
     prompt:
       'Fetch the title, OG image, and description for each of these 10 blog posts',
     result:
-      'Normalized metadata for every URL — title, description, image, author, date, and logo.'
+      'Normalized metadata for every URL: title, description, image, author, date, and logo.'
   },
   {
     tool: 'metadata',
     prompt:
       'Check if this article has an author and publication date in its metadata',
     result:
-      'Parsed author name and ISO date from the page meta — null if absent, never guessed.',
+      'Parsed author name and ISO date from the page meta. Null if absent, never guessed.',
     hidden: true
   },
   {
@@ -894,21 +894,21 @@ const EXAMPLES = [
     prompt:
       'Get the OG image and title for this URL so I can build a link preview',
     result:
-      'Open Graph image, title, and description — normalized for your link-preview component.',
+      'Open Graph image, title, and description, normalized for your link-preview component.',
     hidden: true
   },
   {
     tool: 'logo',
     prompt: 'Get the brand logo for stripe.com in a square shape',
     result:
-      'The logo asset — url, type, and dimensions — with a square icon variant when you ask for one.'
+      'The logo asset (url, type, and dimensions) with a square icon variant when you ask for one.'
   },
   {
     tool: 'logo',
     prompt:
       'Pull the logo of every company in this list for our comparison table',
     result:
-      'A direct, CDN-hosted logo URL per site — normalized and ready to render.',
+      'A direct, CDN-hosted logo URL per site, normalized and ready to render.',
     hidden: true
   },
   {
@@ -916,7 +916,7 @@ const EXAMPLES = [
     prompt:
       'Extract the playable video URL from this YouTube page so I can embed it',
     result:
-      'A direct playable source URL — works with YouTube, Vimeo, TikTok, and hundreds more.',
+      'A direct playable source URL. Works with YouTube, Vimeo, TikTok, and hundreds more.',
     span: 2
   },
   {
@@ -924,7 +924,7 @@ const EXAMPLES = [
     prompt:
       'Get the direct MP4 from this Vimeo embed so I can cache it locally',
     result:
-      'A direct, playable MP4 source URL — no embed, no JavaScript, no rate limits.',
+      'A direct, playable MP4 source URL. No embed, no JavaScript, no rate limits.',
     hidden: true
   },
   {
@@ -932,7 +932,7 @@ const EXAMPLES = [
     prompt:
       'Pull the video source from this TikTok so I can use it in our montage',
     result:
-      'A watermark-free direct video URL — ready to download or pipe into ffmpeg.',
+      'A watermark-free direct video URL, ready to download or pipe into ffmpeg.',
     hidden: true
   },
   {
@@ -940,21 +940,21 @@ const EXAMPLES = [
     prompt:
       'Extract the audio stream from this SoundCloud track so I can embed it',
     result:
-      'A direct playable audio URL from SoundCloud — no scraping setup, no rate limits.'
+      'A direct playable audio URL from SoundCloud. No scraping setup, no rate limits.'
   },
   {
     tool: 'audio',
     prompt:
       'Get the audio source from this Spotify episode so I can transcribe it',
     result:
-      'A direct audio stream URL — ready to pipe into Whisper or any transcription tool.',
+      'A direct audio stream URL, ready to pipe into Whisper or any transcription tool.',
     hidden: true
   },
   {
     tool: 'links',
     prompt: 'Collect every link on this blog index page',
     result:
-      'An array of absolute, deduped URLs — scope it to a CSS selector when you need a subset.'
+      'An array of absolute, deduped URLs. Scope it to a CSS selector when you need a subset.'
   },
   {
     tool: 'links',
@@ -967,7 +967,7 @@ const EXAMPLES = [
     tool: 'images',
     prompt: 'Grab every image URL from this product gallery',
     result:
-      'An array of absolute, deduped image URLs — scoped to a selector if you want just the gallery.'
+      'An array of absolute, deduped image URLs, scoped to a selector if you want just the gallery.'
   },
   {
     tool: 'images',
@@ -980,7 +980,7 @@ const EXAMPLES = [
     tool: 'videos',
     prompt: 'List every video source embedded on this page',
     result:
-      'An array of absolute, deduped <video>/<source> URLs — the whole page, not just the primary one.'
+      'An array of absolute, deduped <video>/<source> URLs: the whole page, not just the primary one.'
   },
   {
     tool: 'audios',
@@ -992,7 +992,7 @@ const EXAMPLES = [
     tool: 'emails',
     prompt: "Find every email address on this company's contact page",
     result:
-      'A deduped array of addresses — pulled from mailto: links and plain text alike.'
+      'A deduped array of addresses, pulled from mailto: links and plain text alike.'
   },
   {
     tool: 'emails',
@@ -1005,13 +1005,13 @@ const EXAMPLES = [
     tool: 'technologies',
     prompt: "Detect what stack our competitor's site is running",
     result:
-      'A Wappalyzer report — frameworks, CDNs, analytics, e-commerce platforms, and more.'
+      'A Wappalyzer report: frameworks, CDNs, analytics, e-commerce platforms, and more.'
   },
   {
     tool: 'technologies',
     prompt: 'Tell me what CMS and analytics tools this site uses',
     result:
-      'Detected technologies grouped by category — CMS, CDN, analytics, A/B testing.',
+      'Detected technologies grouped by category: CMS, CDN, analytics, A/B testing.',
     hidden: true
   },
   {
@@ -1019,14 +1019,14 @@ const EXAMPLES = [
     prompt:
       'Audit our checkout page for performance and flag the biggest bottlenecks',
     result:
-      'Lighthouse scores for performance, accessibility, best-practices, and SEO — with the failing rules.'
+      'Lighthouse scores for performance, accessibility, best-practices, and SEO, with the failing rules.'
   },
   {
     tool: 'lighthouse',
     prompt:
       'Check our new landing page for accessibility issues before we ship',
     result:
-      'The Lighthouse accessibility score with every failing rule listed — fix before launch, not after.',
+      'The Lighthouse accessibility score with every failing rule listed. Fix before launch, not after.',
     hidden: true
   },
   {
@@ -1034,27 +1034,27 @@ const EXAMPLES = [
     prompt:
       'Search Google for the top MCP servers and give me structured results',
     result:
-      'Ranked results — title, url, description — plus knowledge graph and related searches. Needs an API key.',
+      'Ranked results (title, url, description) plus knowledge graph and related searches. Needs an API key.',
     span: 2
   },
   {
     tool: 'search',
     prompt: 'Get the latest news about Anthropic as structured data',
     result:
-      'News-vertical results with source and date — Google operators like site: work as-is. Needs an API key.',
+      'News-vertical results with source and date. Google operators like site: work as-is. Needs an API key.',
     hidden: true
   },
   {
     tool: 'function',
     prompt: 'Run a script on this page to grab the price after the JS loads',
     result:
-      "Your JavaScript executed in Microlink's server-side browser — the return value comes straight back."
+      "Your JavaScript executed in Microlink's server-side browser. The return value comes straight back."
   },
   {
     tool: 'function',
     prompt: 'Scroll this infinite feed and return every post title',
     result:
-      'Custom browser automation in a sandbox — you write the function, we run it and return the value.',
+      'Custom browser automation in a sandbox: you write the function, we run it and return the value.',
     hidden: true
   },
   {
@@ -1070,14 +1070,14 @@ const EXAMPLES = [
     prompt:
       'Get the metadata and a full-page screenshot of vercel.com in one request',
     result:
-      'Title, description, OG image — plus a screenshot URL — all composed in a single call.',
+      'Title, description, OG image, plus a screenshot URL, all composed in a single call.',
     hidden: true
   },
   {
     tool: 'extract',
     prompt: 'Pull the product name, SKU, and price for each item on this page',
     result:
-      'A clean JSON array — one object per product — with every field you named.',
+      'A clean JSON array (one object per product) with every field you named.',
     hidden: true
   }
 ].map(example => ({ ...example, accent: ACCENTS[example.tool] }))
@@ -1279,7 +1279,7 @@ const mcpConfigLines = withKey => [
 const buildLaunchPrompt = (task, tool) => {
   const needsKey = NEEDS_API_KEY.has(tool)
   return [
-    `Use the Microlink MCP server — specifically the \`microlink_${tool}\` tool — to do this:`,
+    `Use the Microlink MCP server (specifically the \`microlink_${tool}\` tool) to do this:`,
     '',
     task,
     '',
@@ -1288,7 +1288,7 @@ const buildLaunchPrompt = (task, tool) => {
     ...mcpConfigLines(needsKey),
     '',
     needsKey
-      ? `Search needs a Microlink API key — sign up for a free one (${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests/day) at https://dashboard.microlink.io/signup?cta=mcp:setup. Setup guide: https://microlink.io/integrations/mcp`
+      ? `Search needs a Microlink API key. Sign up for a free one (${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests/day) at https://dashboard.microlink.io/signup?cta=mcp:setup. Setup guide: https://microlink.io/integrations/mcp`
       : `Sign up for a free API key (${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests/day) at https://dashboard.microlink.io/signup?cta=mcp:setup. Setup guide: https://microlink.io/integrations/mcp`
   ].join('\n')
 }

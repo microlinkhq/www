@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://socialexplorer.com',
   metaTitle: 'Social Explorer Embed Code Generator: Embed Maps & Reports',
   metaDescription:
-    'Free Social Explorer embed code generator. Paste any Social Explorer URL — get a ready-to-paste embed for interactive data maps and demographic reports. No signup.',
+    'Free Social Explorer embed code generator. Paste any Social Explorer URL. Get a ready-to-paste embed for interactive data maps and demographic reports. No signup.',
   keywords: [
     'embed social explorer',
     'social explorer embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Social Explorer embed code generator',
   heroSubtitle:
-    'Paste any Social Explorer URL — get a ready-to-paste embed for interactive data maps and demographic reports.',
+    'Paste any Social Explorer URL. Get a ready-to-paste embed for interactive data maps and demographic reports.',
   howItWorksHeading: 'How to embed Social Explorer content',
   howItWorksSteps: [
     {
       title: 'Paste a Social Explorer link',
       description:
-        'Copy any socialexplorer.com URL — an interactive map or a demographic report.'
+        'Copy any socialexplorer.com URL: an interactive map or a demographic report.'
     },
     {
       title: 'Get the embed code',
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any Social Explorer link and get working embed HTML — no share dialogs to hunt through.'
+        'Paste any Social Explorer link and get working embed HTML. No share dialogs to hunt through.'
     },
     {
       title: 'Interactive data, intact',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

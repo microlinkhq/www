@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://ludus.one',
   metaTitle: 'Ludus Embed Code Generator: Embed Presentations & Slide Decks',
   metaDescription:
-    'Free Ludus embed code generator. Paste any Ludus URL — get a ready-to-paste embed for presentations and slide decks. No signup.',
+    'Free Ludus embed code generator. Paste any Ludus URL. Get a ready-to-paste embed for presentations and slide decks. No signup.',
   keywords: [
     'embed ludus',
     'ludus embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Ludus embed code generator',
   heroSubtitle:
-    'Paste any Ludus URL — get a ready-to-paste embed for presentations and slide decks.',
+    'Paste any Ludus URL. Get a ready-to-paste embed for presentations and slide decks.',
   howItWorksHeading: 'How to embed Ludus presentations',
   howItWorksSteps: [
     {
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

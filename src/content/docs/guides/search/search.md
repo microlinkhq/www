@@ -73,6 +73,6 @@ page.relatedSearches.map(s => s.query)
 
 ## See also
 
-- <Link href='/docs/guides/search/news' children='News' /> — if your workflow depends on freshness and publication timestamps.
-- <Link href='/docs/guides/search/autocomplete' children='Autocomplete' /> — expand queries before running heavier searches.
-- <Link href='/docs/guides/search/content-expansion' children='Content expansion' /> — fetch HTML or Markdown for the results worth reading more deeply.
+- <Link href='/docs/guides/search/news' children='News' />: if your workflow depends on freshness and publication timestamps.
+- <Link href='/docs/guides/search/autocomplete' children='Autocomplete' />: expand queries before running heavier searches.
+- <Link href='/docs/guides/search/content-expansion' children='Content expansion' />: fetch HTML or Markdown for the results worth reading more deeply.

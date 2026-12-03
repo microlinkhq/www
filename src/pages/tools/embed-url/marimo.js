@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://marimo.io',
   metaTitle: 'marimo Embed Code Generator: Embed Interactive Python Notebooks',
   metaDescription:
-    'Free marimo embed code generator. Paste any marimo URL — get a ready-to-paste embed for interactive, runnable Python notebooks. No signup.',
+    'Free marimo embed code generator. Paste any marimo URL. Get a ready-to-paste embed for interactive, runnable Python notebooks. No signup.',
   keywords: [
     'embed marimo',
     'marimo embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Marimo embed code generator',
   heroSubtitle:
-    'Paste any marimo URL — get a ready-to-paste embed for interactive, runnable Python notebooks.',
+    'Paste any marimo URL. Get a ready-to-paste embed for interactive, runnable Python notebooks.',
   howItWorksHeading: 'How to embed marimo notebooks',
   howItWorksSteps: [
     {
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

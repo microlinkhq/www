@@ -28,7 +28,7 @@ const nodejs = {
         headline: 'Website Screenshot API for Node.js',
         name: 'Website Screenshot API for Node.js',
         description:
-          'A developer guide to capturing website screenshots programmatically in Node.js using the microlink.io SDK — install, capture, framework integration, and serverless deployment without managing Headless Chrome.',
+          'A developer guide to capturing website screenshots programmatically in Node.js using the microlink.io SDK: install, capture, framework integration, and serverless deployment without managing Headless Chrome.',
         url: PAGE_URL,
         image: OG_IMAGE,
         inLanguage: 'en',
@@ -137,7 +137,7 @@ const nodejs = {
       </>
     ),
     subtitle:
-      'Capture pixel-perfect screenshots of any URL in three lines of Node.js — no Puppeteer, no Chromium, no servers to maintain.',
+      'Capture pixel-perfect screenshots of any URL in three lines of Node.js. No Puppeteer, no Chromium, no servers to maintain.',
     demoAlt: 'Node.js website screenshot API example',
     primaryCta: {
       label: 'Get your free API key',
@@ -156,7 +156,7 @@ const nodejs = {
       </>
     ),
     caption:
-      'microlink.io is the official SDK: a tiny Promise-based client where every product is a method. Point it at a URL and you get back a hosted screenshot URL — ready to embed or store.',
+      'microlink.io is the official SDK: a tiny Promise-based client where every product is a method. Point it at a URL and you get back a hosted screenshot URL, ready to embed or store.',
     steps: [
       {
         title: 'Install the SDK',
@@ -167,7 +167,7 @@ const nodejs = {
       {
         title: 'Capture any URL',
         description:
-          'Create the client once and call the screenshot method. It resolves to the asset itself — url, type, width, height and size — with no envelope to unwrap. Both CommonJS (require) and ESM (import) are supported.',
+          'Create the client once and call the screenshot method. It resolves to the asset itself (url, type, width, height and size) with no envelope to unwrap. Both CommonJS (require) and ESM (import) are supported.',
         code: {
           language: 'js',
           title: 'capture.js',
@@ -184,7 +184,7 @@ console.log(screenshot.url)`
       {
         title: 'Customize the capture',
         description:
-          'Output format, full-page captures, device emulation, and waiting for content — every Headless Chrome option is just a field. Screenshot options nest under the product for you; anything else travels as an API parameter.',
+          'Output format, full-page captures, device emulation, and waiting for content. Every Headless Chrome option is just a field. Screenshot options nest under the product for you; anything else travels as an API parameter.',
         code: {
           language: 'js',
           title: 'options.js',
@@ -227,7 +227,7 @@ await writeFile('screenshot.png', buffer)`
       </>
     ),
     caption:
-      'A route handler, a controller, or a plain HTTP server — the same ' +
+      'A route handler, a controller, or a plain HTTP server: the same ' +
       'three-line call becomes your own screenshot endpoint, perfect for ' +
       'dynamic Open Graph images on any runtime.',
     examples: [
@@ -361,7 +361,7 @@ http
         heading: 'Self-hosted Puppeteer',
         points: [
           'Bundle & maintain Chromium (~300 MB) plus system libraries',
-          'Exceeds the AWS Lambda 50 MB limit — needs chrome-aws-lambda hacks',
+          'Exceeds the AWS Lambda 50 MB limit and needs chrome-aws-lambda hacks',
           'Each browser eats hundreds of MB of RAM; OOM crashes under load',
           'Launching Chromium adds seconds of cold-start latency',
           'You build the browser pool, queueing, retries and autoscaling',
@@ -372,7 +372,7 @@ http
         tone: 'positive',
         heading: 'Microlink for Node.js',
         points: [
-          'npm install microlink.io — pure JavaScript, zero binaries',
+          'npm install microlink.io: pure JavaScript, zero binaries',
           'Runs anywhere: serverless, edge, containers, your laptop',
           'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
           `Sub-second cached responses from ${CDN_EDGES} edge locations`,
@@ -391,7 +391,7 @@ http
     ),
     caption: (
       <>
-        A REST API designed to feel native in JavaScript — typed, Promise-based,
+        A REST API designed to feel native in JavaScript: typed, Promise-based,
         and at home in any runtime, from a long-running server to a Cloudflare
         Worker. Read the{' '}
         <Link href='/docs/guides/screenshot'>screenshot guide</Link> to go
@@ -407,12 +407,12 @@ http
       {
         title: 'ESM & CommonJS',
         description:
-          'Use `import createClient from "microlink.io"` or `require("microlink.io")` — it works in any Node project without config.'
+          'Use `import createClient from "microlink.io"` or `require("microlink.io")`. It works in any Node project without config.'
       },
       {
         title: 'Serverless & Edge Friendly',
         description:
-          'No Chromium binary to bundle. Deploy to Vercel, AWS Lambda, or any container — the same client also runs in browsers and Deno.'
+          'No Chromium binary to bundle. Deploy to Vercel, AWS Lambda, or any container. The same client also runs in browsers and Deno.'
       },
       {
         title: 'Promise-Based API',
@@ -427,7 +427,7 @@ http
       {
         title: 'Built-in Adblock',
         description:
-          'Captures arrive clean — GDPR cookie banners, newsletter popups, and injected ads are removed before the shot.'
+          'Captures arrive clean: GDPR cookie banners, newsletter popups, and injected ads are removed before the shot.'
       },
       {
         title: 'Full Browser Control',
@@ -474,7 +474,7 @@ http
           <>
             <div>
               No. <code>microlink.io</code> is a thin HTTP client with zero
-              native dependencies — there is no Chromium binary to download and
+              native dependencies. There is no Chromium binary to download and
               nothing to compile. The Headless Chrome fleet runs on Microlink's
               side.
             </div>
@@ -493,7 +493,7 @@ http
             <div>
               Yes. The package ships its own type definitions, so the{' '}
               <code>createClient()</code> client and every screenshot option are
-              typed and autocomplete in your editor — no <code>@types</code>{' '}
+              typed and autocomplete in your editor. No <code>@types</code>{' '}
               package required.
             </div>
           </>

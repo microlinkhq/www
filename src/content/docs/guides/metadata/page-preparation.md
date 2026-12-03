@@ -111,4 +111,4 @@ Learn how to keep metadata requests fast and fresh in [caching and performance](
 
 ## See also
 
-- <Link href='/use-cases/website-metadata/javascript-rendered-pages' children='Metadata from single-page apps' /> — prerender and waits before reading the tags.
+- <Link href='/use-cases/website-metadata/javascript-rendered-pages' children='Metadata from single-page apps' />: prerender and waits before reading the tags.

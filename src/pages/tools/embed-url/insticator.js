@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://insticator.com',
   metaTitle: 'Insticator Embed Code Generator: Embed Engagement Units',
   metaDescription:
-    'Free Insticator embed code generator. Paste any Insticator URL — get a ready-to-paste embed for polls, quizzes, and community engagement units. No signup.',
+    'Free Insticator embed code generator. Paste any Insticator URL. Get a ready-to-paste embed for polls, quizzes, and community engagement units. No signup.',
   keywords: [
     'embed insticator',
     'insticator embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Insticator embed code generator',
   heroSubtitle:
-    'Paste any Insticator URL — get a ready-to-paste embed for polls, quizzes, and community engagement units.',
+    'Paste any Insticator URL. Get a ready-to-paste embed for polls, quizzes, and community engagement units.',
   howItWorksHeading: 'How to embed Insticator content',
   howItWorksSteps: [
     {
       title: 'Paste an Insticator link',
       description:
-        'Copy any insticator.com URL — a poll, quiz, or engagement unit.'
+        'Copy any insticator.com URL: a poll, quiz, or engagement unit.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

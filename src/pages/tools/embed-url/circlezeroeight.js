@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Circle Zero Eight Embed Code Generator: Embed Sport & Culture Articles',
   metaDescription:
-    'Free Circle Zero Eight embed code generator. Paste a circlezeroeight.com article URL — get a ready-to-paste embed or styled preview card. No signup.',
+    'Free Circle Zero Eight embed code generator. Paste a circlezeroeight.com article URL. Get a ready-to-paste embed or styled preview card. No signup.',
   keywords: [
     'embed circle zero eight',
     'circle zero eight embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Circle Zero Eight embed code generator',
   heroSubtitle:
-    'Paste a Circle Zero Eight article URL — get a ready-to-paste embed or styled preview card.',
+    'Paste a Circle Zero Eight article URL. Get a ready-to-paste embed or styled preview card.',
   howItWorksHeading: 'How to embed a Circle Zero Eight article',
   howItWorksSteps: [
     {
       title: 'Paste a Circle Zero Eight link',
       description:
-        'Copy any circlezeroeight.com URL — sport, style, and culture features or interviews.'
+        'Copy any circlezeroeight.com URL: sport, style, and culture features or interviews.'
     },
     {
       title: 'Get the embed code',
@@ -46,7 +46,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any Circle Zero Eight link and get working embed HTML — no copy-pasting metadata by hand.'
+        'Paste any Circle Zero Eight link and get working embed HTML, no copy-pasting metadata by hand.'
     },
     {
       title: 'Built for editorial content',
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'Sport, style & culture',
       description:
-        'Works across the magazine sections — athlete interviews, fashion editorials, and culture stories.'
+        'Works across the magazine sections: athlete interviews, fashion editorials, and culture stories.'
     },
     {
       title: 'Preview card fallback',
@@ -99,7 +99,7 @@ const data = {
     {
       question: 'What does the preview card show?',
       answer:
-        'The card uses the article metadata — headline, lead image, and link — so readers can click through to the full story.'
+        'The card uses the article metadata (headline, lead image, and link) so readers can click through to the full story.'
     },
     {
       question: 'Does the embed work for any Circle Zero Eight page?',
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

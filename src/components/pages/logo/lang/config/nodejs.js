@@ -15,7 +15,7 @@ const nodejs = {
   meta: {
     title: 'Node.js Logo API: Get the Logo of Any URL',
     description:
-      'Get the logo of any website in Node.js with a single HTTP request — markup, BIMI and favicon detection, format and dimensions, brand palette, hotlink-ready. Free to start.',
+      'Get the logo of any website in Node.js with a single HTTP request: markup, BIMI and favicon detection, format and dimensions, brand palette, hotlink-ready. Free to start.',
     structured: [
       {
         '@context': 'https://schema.org',
@@ -24,7 +24,7 @@ const nodejs = {
         headline: 'Logo API for Node.js',
         name: 'Logo API for Node.js',
         description:
-          'A developer guide to getting the logo of any URL programmatically in Node.js over the Microlink REST API — detection, image metadata, brand palette and hotlink embedding without scraping markup or probing images.',
+          'A developer guide to getting the logo of any URL programmatically in Node.js over the Microlink REST API: detection, image metadata, brand palette and hotlink embedding without scraping markup or probing images.',
         url: PAGE_URL,
         inLanguage: 'en',
         proficiencyLevel: 'Beginner',
@@ -129,7 +129,7 @@ const nodejs = {
       </>
     ),
     subtitle:
-      'Get the logo behind any URL with one HTTP request in Node.js — markup, BIMI and favicon detection merged, with format, dimensions and brand palette.',
+      'Get the logo behind any URL with one HTTP request in Node.js: markup, BIMI and favicon detection merged, with format, dimensions and brand palette.',
     demoAlt: 'Node.js logo API example',
     primaryCta: { label: 'Get your free API key', cta: 'logo-nodejs:primary' },
     secondaryCta: {
@@ -145,12 +145,12 @@ const nodejs = {
       </>
     ),
     caption:
-      'No package and no scraping — the Microlink REST API detects the best logo for any URL and returns it with a single HTTP GET. Here it is with the global fetch that ships with Node.js 18+.',
+      'No package and no scraping. The Microlink REST API detects the best logo for any URL and returns it with a single HTTP GET. Here it is with the global fetch that ships with Node.js 18+.',
     steps: [
       {
         title: 'Extract any URL',
         description:
-          'A few lines with global fetch — no npm package to add. Point it at a domain and read the logo from the JSON response.',
+          'A few lines with global fetch, no npm package to add. Point it at a domain and read the logo from the JSON response.',
         code: {
           language: 'js',
           title: 'logo.js',
@@ -168,7 +168,7 @@ console.log(data.logo.size_pretty) // '3.14 kB'`
       {
         title: 'Read the logo fields',
         description:
-          'URL, format, dimensions and byte size come back in one call — everything an img tag or an avatar component needs.',
+          'URL, format, dimensions and byte size come back in one call: everything an img tag or an avatar component needs.',
         code: {
           language: 'js',
           title: 'palette.js',
@@ -187,7 +187,7 @@ console.log(data.logo.palette) // ['#543CFC', '#DEDAFC', ...]`
       {
         title: 'Render JavaScript pages',
         description:
-          'Icons injected by client-side JavaScript only exist after the page renders — prerender in a real browser and they are detected too, still one request.',
+          'Icons injected by client-side JavaScript only exist after the page renders. Prerender in a real browser and they are detected too, still one request.',
         code: {
           language: 'js',
           title: 'spa.js',
@@ -207,7 +207,7 @@ console.log(data.logo.url)`
       {
         title: 'Hotlink the image directly',
         description:
-          'Add embed=logo.url and the API URL becomes the image itself — drop it into an img tag or a CSS background with no JSON parsing.',
+          'Add embed=logo.url and the API URL becomes the image itself. Drop it into an img tag or a CSS background with no JSON parsing.',
         code: {
           language: 'js',
           title: 'embed.js',
@@ -218,7 +218,7 @@ console.log(data.logo.url)`
 
 const logoUrl = \`https://api.microlink.io?\${params}\`
 
-// Drop it straight into an <img> tag — no JSON parsing
+// Drop it straight into an <img> tag, no JSON parsing
 console.log(\`<img src="\${logoUrl}" alt="stripe logo" />\`)`
         }
       }
@@ -232,7 +232,7 @@ console.log(\`<img src="\${logoUrl}" alt="stripe logo" />\`)`
       </>
     ),
     caption:
-      'An image proxy route, a redirect endpoint, or an avatar payload — the same request becomes your own logo endpoint.',
+      'An image proxy route, a redirect endpoint, or an avatar payload: the same request becomes your own logo endpoint.',
     examples: [
       {
         id: 'nextjs',
@@ -264,7 +264,7 @@ export async function GET (request) {
 
 const app = express()
 
-// GET /logo?url=https://stripe.com — redirect to the hotlink-ready image
+// GET /logo?url=https://stripe.com redirects to the hotlink-ready image
 app.get('/logo', (req, res) => {
   const params = new URLSearchParams({
     url: req.query.url,
@@ -337,7 +337,7 @@ console.log(data.logo)`
         tone: 'positive',
         heading: 'Microlink for Node.js',
         points: [
-          'One HTTP request — global fetch, no npm package to add',
+          'One HTTP request: global fetch, no npm package to add',
           'Markup, BIMI and favicon detection merged for you',
           'Format, dimensions and byte size included',
           'Brand palette with WCAG-friendly color pairs',
@@ -356,7 +356,7 @@ console.log(data.logo)`
     ),
     caption: (
       <>
-        A REST API that feels native in Node.js — one call, JSON back, and at
+        A REST API that feels native in Node.js: one call, JSON back, and at
         home in anything from a script to a serverless function. Read the{' '}
         <Link href='/docs/api/getting-started/overview'>API overview</Link> to
         go deeper.
@@ -366,22 +366,22 @@ console.log(data.logo)`
       {
         title: 'Three Detection Sources',
         description:
-          'Page markup, the BIMI DNS record and the favicon as fallback — the best available asset wins, every time.'
+          'Page markup, the BIMI DNS record and the favicon as fallback: the best available asset wins, every time.'
       },
       {
         title: 'Zero Dependencies',
         description:
-          'Node.js 18+ ships global fetch — the examples work with no npm install and nothing to vendor.'
+          'Node.js 18+ ships global fetch, so the examples work with no npm install and nothing to vendor.'
       },
       {
         title: 'Complete Image Metadata',
         description:
-          'Format, byte size and exact dimensions come with every logo — no HEAD requests or image probing on your side.'
+          'Format, byte size and exact dimensions come with every logo. No HEAD requests or image probing on your side.'
       },
       {
         title: 'Hotlink-Ready',
         description:
-          'The logo comes back as an absolute URL — hotlink it directly, or use embed=logo.url and the API URL is the image.'
+          'The logo comes back as an absolute URL. Hotlink it directly, or use embed=logo.url and the API URL is the image.'
       },
       {
         title: 'Real Browser Detection',
@@ -391,7 +391,7 @@ console.log(data.logo)`
       {
         title: 'Brand Palette',
         description:
-          'Enable palette=true and every detected image gains a dominant-color palette with WCAG-friendly pairs — theme your UI straight from the response.'
+          'Enable palette=true and every detected image gains a dominant-color palette with WCAG-friendly pairs. Theme your UI straight from the response.'
       },
       {
         title: 'Framework Friendly',
@@ -438,8 +438,8 @@ console.log(data.logo)`
         answer: (
           <>
             <div>
-              Microlink walks the page markup — apple-touch-icon, Open Graph and
-              JSON-LD — checks the BIMI record in DNS, and falls back to the
+              Microlink walks the page markup (apple-touch-icon, Open Graph and
+              JSON-LD), checks the BIMI record in DNS, and falls back to the
               favicon. The best available asset wins, with its format and
               dimensions included.
             </div>
@@ -477,7 +477,7 @@ console.log(data.logo)`
           <>
             <div>
               Yes. Add <code>embed=logo.url</code> and the API URL becomes the
-              image itself — use it in an <code>img</code> tag or a CSS
+              image itself. Use it in an <code>img</code> tag or a CSS
               background with no JSON parsing and nothing to store on your side.
             </div>
           </>
@@ -506,7 +506,7 @@ console.log(data.logo)`
           <>
             <div>
               Responses are cached at the edge with a sane default TTL, and you
-              control freshness per request — see the{' '}
+              control freshness per request. See the{' '}
               <Link href='/docs/api/getting-started/overview'>
                 API overview
               </Link>{' '}

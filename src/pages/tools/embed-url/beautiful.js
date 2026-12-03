@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.beautiful.ai/presentations/startup-pitch-deck',
   metaTitle: 'Beautiful.ai Embed Code Generator: Embed Slides & Decks',
   metaDescription:
-    'Free Beautiful.ai embed code generator. Paste a Beautiful.ai presentation URL — get a ready-to-paste preview card for your slides and decks. No signup.',
+    'Free Beautiful.ai embed code generator. Paste a Beautiful.ai presentation URL. Get a ready-to-paste preview card for your slides and decks. No signup.',
   keywords: [
     'embed beautiful.ai',
     'beautiful.ai embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Beautiful.ai embed code generator',
   heroSubtitle:
-    'Paste a Beautiful.ai presentation URL — get a ready-to-paste preview card for your slides and decks.',
+    'Paste a Beautiful.ai presentation URL. Get a ready-to-paste preview card for your slides and decks.',
   howItWorksHeading: 'How to embed a Beautiful.ai presentation',
   howItWorksSteps: [
     {
       title: 'Paste a Beautiful.ai link',
       description:
-        'Copy any beautiful.ai URL — presentation pages, player links, and template decks.'
+        'Copy any beautiful.ai URL: presentation pages, player links, and template decks.'
     },
     {
       title: 'Get the embed code',
@@ -103,11 +103,11 @@ const data = {
     {
       question: 'Can I embed Beautiful.ai templates?',
       answer:
-        'Yes. Template and presentation pages on beautiful.ai work — the tool builds a card from the page title and cover image.'
+        'Yes. Template and presentation pages on beautiful.ai work. The tool builds a card from the page title and cover image.'
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://tvcf.co.kr',
   metaTitle: 'TVCF Embed Code Generator: Embed TVCF Videos',
   metaDescription:
-    'Free TVCF embed code generator. Paste any TVCF URL — get a ready-to-paste video embed or preview card. No signup.',
+    'Free TVCF embed code generator. Paste any TVCF URL. Get a ready-to-paste video embed or preview card. No signup.',
   keywords: [
     'embed tvcf',
     'tvcf embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'TVCF embed code generator',
   heroSubtitle:
-    'Paste any TVCF URL — get a ready-to-paste video embed or preview card.',
+    'Paste any TVCF URL. Get a ready-to-paste video embed or preview card.',
   howItWorksHeading: 'How to embed TVCF videos',
   howItWorksSteps: [
     {
@@ -44,7 +44,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any TVCF link and get a working video embed in seconds — no markup to write by hand.'
+        'Paste any TVCF link and get a working video embed in seconds. No markup to write by hand.'
     },
     {
       title: 'Built for video links',
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

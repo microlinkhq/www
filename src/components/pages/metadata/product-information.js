@@ -39,7 +39,7 @@ export const TOP_FAQ_ITEMS = [
           , <Link href='https://rdfa.info'>RDFa</Link>, and HTML head tags.
         </div>
         <div>
-          The API prioritizes the most accurate source per field automatically —
+          The API prioritizes the most accurate source per field automatically:
           you get the best title, description, image, logo, author, date,
           language, and palette without writing custom parsing logic or
           maintaining brittle scrapers.
@@ -56,14 +56,14 @@ export const TOP_FAQ_ITEMS = [
           Use the metadata API as a <b>URL preview</b> and <b>link preview</b>{' '}
           endpoint. Send an HTTPS <code>GET</code> request to{' '}
           <code>https://api.microlink.io?url=&lt;your-url&gt;</code> and you
-          will receive JSON with the normalized metadata — including{' '}
+          will receive JSON with the normalized metadata, including{' '}
           <i>og:title</i>, <i>og:description</i>, <i>og:image</i>,{' '}
           <i>og:type</i>, and <i>og:site_name</i>.
         </div>
         <div>
           Your free API key goes in the x-api-key header. The response merges
           Open Graph with Twitter Cards, JSON-LD, and HTML fallbacks so you
-          always get a complete preview — see the{' '}
+          always get a complete preview. See the{' '}
           <Link href='/docs/guides/metadata'>metadata guide</Link> for all
           fields.
         </div>
@@ -92,7 +92,7 @@ export const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Can I extract favicons, logos, and brand color palettes?',
-    text: 'Yes. Microlink returns the logo and favicon URLs for every page, with dimensions and MIME type. Add palette=true to the query and you also get the dominant color palette extracted from the og:image or the logo — perfect for theming link preview cards, chat unfurls, and brand-aware UI without manual design work.',
+    text: 'Yes. Microlink returns the logo and favicon URLs for every page, with dimensions and MIME type. Add palette=true to the query and you also get the dominant color palette extracted from the og:image or the logo, perfect for theming link preview cards, chat unfurls, and brand-aware UI without manual design work.',
     answer: (
       <>
         <div>
@@ -110,7 +110,7 @@ export const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Why use a metadata API instead of scraping the HTML myself?',
-    text: 'Metadata extraction looks simple until it is not. Social networks use inconsistent tag naming, some sites inject tags at runtime, JSON-LD can be deeply nested, oEmbed requires provider-specific endpoints, and encoding bugs are everywhere. Microlink handles headless browser rendering, rule-based normalization with metascraper, proxy rotation, caching, and concurrency at scale — so you ship features instead of fighting the long tail of the web.',
+    text: 'Metadata extraction looks simple until it is not. Social networks use inconsistent tag naming, some sites inject tags at runtime, JSON-LD can be deeply nested, oEmbed requires provider-specific endpoints, and encoding bugs are everywhere. Microlink handles headless browser rendering, rule-based normalization with metascraper, proxy rotation, caching, and concurrency at scale, so you ship features instead of fighting the long tail of the web.',
     answer: (
       <>
         <div>
@@ -125,7 +125,7 @@ export const TOP_FAQ_ITEMS = [
           <Link href='/blog/what-is-a-headless-browser'>headless browser</Link>{' '}
           rendering, rule-based normalization with{' '}
           <Link href='https://metascraper.js.org'>metascraper</Link>, proxy
-          rotation, caching, and concurrency at scale — so you ship features
+          rotation, caching, and concurrency at scale, so you ship features
           instead of fighting the long tail of the web.
         </div>
       </>
@@ -205,7 +205,7 @@ export const ProductInformation = () => (
             </div>
             <div>
               This approach means when the API detects a field, you can be
-              confident it is what it claims to be — no false positives from
+              confident it is what it claims to be: no false positives from
               truncated strings, empty images, or malformed dates. The library
               is{' '}
               <Link href='https://github.com/microlinkhq/metascraper'>

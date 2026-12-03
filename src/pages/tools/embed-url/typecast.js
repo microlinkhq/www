@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://typecast.ai/text-to-speech',
   metaTitle: 'Typecast Embed Code Generator: Embed AI voice and video pages',
   metaDescription:
-    'Free Typecast embed code generator. Paste any Typecast URL — get a ready-to-paste preview card for AI voice, text-to-speech, and AI video pages. No signup.',
+    'Free Typecast embed code generator. Paste any Typecast URL. Get a ready-to-paste preview card for AI voice, text-to-speech, and AI video pages. No signup.',
   keywords: [
     'embed typecast',
     'typecast embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Typecast embed code generator',
   heroSubtitle:
-    'Paste any Typecast URL — get a ready-to-paste preview card linking to AI voice, text-to-speech, and AI video pages.',
+    'Paste any Typecast URL. Get a ready-to-paste preview card linking to AI voice, text-to-speech, and AI video pages.',
   howItWorksHeading: 'How to embed a Typecast page',
   howItWorksSteps: [
     {
       title: 'Paste a Typecast link',
       description:
-        'Copy any typecast.ai URL — AI voice, text-to-speech, or AI avatar video pages.'
+        'Copy any typecast.ai URL: AI voice, text-to-speech, or AI avatar video pages.'
     },
     {
       title: 'Get the embed code',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

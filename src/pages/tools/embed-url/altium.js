@@ -30,7 +30,7 @@ const data = {
     {
       title: 'Paste an Altium link',
       description:
-        'Copy a shared Altium 365 Viewer link from 365.altium.com — schematics, PCB layouts, 3D views, or BOMs.'
+        'Copy a shared Altium 365 Viewer link from 365.altium.com: schematics, PCB layouts, 3D views, or BOMs.'
     },
     {
       title: 'Get the embed code',
@@ -48,7 +48,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste an Altium 365 Viewer link and get working iframe embed HTML — no need to dig through the share menu.'
+        'Paste an Altium 365 Viewer link and get working iframe embed HTML, no need to dig through the share menu.'
     },
     {
       title: 'Interactive design viewer',
@@ -101,7 +101,7 @@ const data = {
     {
       question: 'Is the embedded Altium viewer interactive?',
       answer:
-        'Yes — the native embed loads the Altium 365 Viewer, so readers can pan, zoom, cross-probe, and inspect components and nets right in the page.'
+        'Yes. The native embed loads the Altium 365 Viewer, so readers can pan, zoom, cross-probe, and inspect components and nets right in the page.'
     },
     {
       question: 'What if embedding is disabled or the design is private?',
@@ -110,7 +110,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

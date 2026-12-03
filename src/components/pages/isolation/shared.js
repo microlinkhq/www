@@ -125,11 +125,11 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'How does Microlink prevent SSRF?',
-    text: 'Before any navigation, the target URL is validated. Requests to private, loopback, or link-local addresses — like 127.0.0.1, 10.0.0.0/8, or 169.254.169.254 — are rejected with EFORBIDDENURL, so a target can never reach your internal network.'
+    text: 'Before any navigation, the target URL is validated. Requests to private, loopback, or link-local addresses (like 127.0.0.1, 10.0.0.0/8, or 169.254.169.254) are rejected with EFORBIDDENURL, so a target can never reach your internal network.'
   },
   {
     question: 'What is EFORBIDDENURL?',
-    text: 'The error code returned when a URL is not allowed to navigate — typically because it resolves to a private or link-local address. Rejection happens before the browser starts, so the unsafe request never runs.'
+    text: 'The error code returned when a URL is not allowed to navigate, typically because it resolves to a private or link-local address. Rejection happens before the browser starts, so the unsafe request never runs.'
   },
   {
     question: 'How do I handle EFORBIDDENURL in code?',

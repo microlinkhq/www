@@ -10,7 +10,7 @@ const data = {
     'https://audioboom.com/posts/4285299-living-in-the-mountains-for-three-months',
   metaTitle: 'Audioboom Embed Code Generator: Embed Podcast Episodes',
   metaDescription:
-    'Free Audioboom embed code generator. Paste an Audioboom URL — get a ready-to-paste player for podcast episodes and channels. No signup.',
+    'Free Audioboom embed code generator. Paste an Audioboom URL. Get a ready-to-paste player for podcast episodes and channels. No signup.',
   keywords: [
     'embed audioboom',
     'audioboom embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Audioboom embed code generator',
   heroSubtitle:
-    'Paste an Audioboom URL — get a ready-to-paste player for podcast episodes and channels.',
+    'Paste an Audioboom URL. Get a ready-to-paste player for podcast episodes and channels.',
   howItWorksHeading: 'How to embed Audioboom content',
   howItWorksSteps: [
     {
       title: 'Paste an Audioboom link',
       description:
-        'Copy any audioboom.com URL — episode (post) links or channel pages.'
+        'Copy any audioboom.com URL: episode (post) links or channel pages.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'Episodes and channels',
       description:
-        'Works with individual episodes and full podcast channels — the tool handles both Audioboom URL formats.'
+        'Works with individual episodes and full podcast channels. The tool handles both Audioboom URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

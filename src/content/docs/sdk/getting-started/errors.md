@@ -21,15 +21,15 @@ try {
 
 The error carries:
 
-- **`code`** — the API [error code](/docs/api/basics/error-codes), such as `EAUTH` or `EBRWSRTIMEOUT`.
-- **`status`** — the API [status](/docs/api/basics/format#status) of the failed response, `'fail'` or `'error'`.
-- **`statusCode`** — the HTTP status of the failed response.
-- **`description`** — a human-readable explanation of what went wrong.
-- **`message`** — the code and the description joined, e.g. `'EAUTH, Invalid API key'`.
-- **`url`** — the API URL that was requested, useful to reproduce the call from a browser or `curl`.
-- **`headers`** — the response headers, including `x-request-id` to reference the request when reaching support.
-- **`more`** — a link to the documentation of the error code.
-- **`data`** — the partial payload returned by the API, when any. Field-level validation errors describe the offending field here.
+- **`code`**: the API [error code](/docs/api/basics/error-codes), such as `EAUTH` or `EBRWSRTIMEOUT`.
+- **`status`**: the API [status](/docs/api/basics/format#status) of the failed response, `'fail'` or `'error'`.
+- **`statusCode`**: the HTTP status of the failed response.
+- **`description`**: a human-readable explanation of what went wrong.
+- **`message`**: the code and the description joined, e.g. `'EAUTH, Invalid API key'`.
+- **`url`**: the API URL that was requested, useful to reproduce the call from a browser or `curl`.
+- **`headers`**: the response headers, including `x-request-id` to reference the request when reaching support.
+- **`more`**: a link to the documentation of the error code.
+- **`data`**: the partial payload returned by the API, when any. Field-level validation errors describe the offending field here.
 
 `MicrolinkError` is also exported by `require('microlink.io')`, so CommonJS code can check `error instanceof MicrolinkError` the same way.
 
@@ -53,6 +53,6 @@ console.log(microlink.last.response.headers.get('x-cache-status'))
 // => 'HIT'
 ```
 
-It exposes `requestUrl`, the API URL that was called; `requestOptions`, the HTTP options sent with it, headers included; and `response`, the raw HTTP response with `url`, `statusCode`, `headers`, and `body` — the complete API envelope, with its [status](/docs/api/basics/format#status) and the full `data` payload a method unwraps from. The [CLI](/docs/sdk/getting-started/cli) prints the same information with `--trace`.
+It exposes `requestUrl`, the API URL that was called; `requestOptions`, the HTTP options sent with it, headers included; and `response`, the raw HTTP response with `url`, `statusCode`, `headers`, and `body`: the complete API envelope, with its [status](/docs/api/basics/format#status) and the full `data` payload a method unwraps from. The [CLI](/docs/sdk/getting-started/cli) prints the same information with `--trace`.
 
 [function](/docs/sdk/methods/function) issues its requests through its own transport, so `last` reflects the most recent call of any other method.

@@ -9,7 +9,7 @@ import { Link } from 'components/elements/Link'
 import ProBadge from 'components/patterns/ProBadge/ProBadge'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
-Microlink is an API that turns any URL into structured data, screenshots, PDFs, and more. You send a URL, Microlink fetches it (rendering it in a [headless browser](/blog/what-is-a-headless-browser) by default), and returns exactly what you asked for — metadata, images, documents, or custom-extracted fields — through a single HTTP GET request.
+Microlink is an API that turns any URL into structured data, screenshots, PDFs, and more. You send a URL, Microlink fetches it (rendering it in a [headless browser](/blog/what-is-a-headless-browser) by default), and returns exactly what you asked for (metadata, images, documents, or custom-extracted fields) through a single HTTP GET request.
 
 <MultiCodeEditorInteractive height={120} mqlCode={{ url: 'https://github.com/microlinkhq' }} />
 
@@ -21,7 +21,7 @@ Plus automatic proxy resolution with any API key, the free one included, which c
 
 ## The core idea
 
-Most web automation tasks — taking screenshots, extracting data, generating PDFs, detecting technologies — require the same underlying work: open a browser, load a page, wait for it to render, then do something with the result.
+Most web automation tasks (taking screenshots, extracting data, generating PDFs, detecting technologies) require the same underlying work: open a browser, load a page, wait for it to render, then do something with the result.
 
 Microlink abstracts that entire pipeline into query parameters. Instead of writing and maintaining browser automation code, you describe *what you want* and the API handles *how to get it*.
 
@@ -29,7 +29,7 @@ Microlink abstracts that entire pipeline into query parameters. Instead of writi
 https://api.microlink.io?url=https://example.com&screenshot=true&pdf=true
 ```
 
-That single URL opens a headless browser, renders the page, captures a screenshot, stores it on a CDN, and returns the asset metadata as JSON — all in one request.
+That single URL opens a headless browser, renders the page, captures a screenshot, stores it on a CDN, and returns the asset metadata as JSON, all in one request.
 
 ## What you can do
 
@@ -51,7 +51,7 @@ Every workflow shares the same endpoint, the same caching layer, the same authen
 
 ### Extract metadata from any link
 
-The default response gives you everything needed for a link preview — title, description, image, logo, author, date, language, and publisher:
+The default response gives you everything needed for a link preview: title, description, image, logo, author, date, language, and publisher:
 
 <MultiCodeEditorInteractive height={100} mqlCode={{ url: 'https://vercel.com' }} />
 
@@ -108,16 +108,16 @@ When built-in parameters are not enough, run your own JavaScript inside the head
 
 Microlink is the right tool when you need browser rendering without owning browser infrastructure:
 
-- **Link previews** — show a rich card (title, image, description) for any URL your users share.
-- **Social cards and OG images** — generate dynamic `og:image` screenshots for blog posts, profiles, or dashboards.
-- **Web scraping** — extract structured data from pages that require JavaScript rendering.
-- **PDF generation** — convert invoices, reports, or articles into downloadable documents.
-- **Content pipelines** — convert web pages to Markdown for CMS imports or LLM training data.
-- **Competitive intelligence** — detect the tech stack behind any website.
-- **Performance monitoring** — run Lighthouse audits programmatically without a local Chrome installation.
-- **Automated testing** — capture visual snapshots for regression testing across devices and viewports.
-- **Hard-to-reach sites** — scrape or screenshot pages protected by CAPTCHAs, IP blocking, cookie banners, or bot detection.
-- **AI agents and LLMs** — give your agent eyes and hands on the web: browse behind proxy shields, convert pages to Markdown to save tokens, and take screenshots so the model can see what's on screen.
+- **Link previews**: show a rich card (title, image, description) for any URL your users share.
+- **Social cards and OG images**: generate dynamic `og:image` screenshots for blog posts, profiles, or dashboards.
+- **Web scraping**: extract structured data from pages that require JavaScript rendering.
+- **PDF generation**: convert invoices, reports, or articles into downloadable documents.
+- **Content pipelines**: convert web pages to Markdown for CMS imports or LLM training data.
+- **Competitive intelligence**: detect the tech stack behind any website.
+- **Performance monitoring**: run Lighthouse audits programmatically without a local Chrome installation.
+- **Automated testing**: capture visual snapshots for regression testing across devices and viewports.
+- **Hard-to-reach sites**: scrape or screenshot pages protected by CAPTCHAs, IP blocking, cookie banners, or bot detection.
+- **AI agents and LLMs**: give your agent eyes and hands on the web: browse behind proxy shields, convert pages to Markdown to save tokens, and take screenshots so the model can see what's on screen.
 
 ### Automatic proxy resolution <ProBadge />
 
@@ -135,7 +135,7 @@ Microlink is not the best fit for every scenario:
 |----------|--------------------|
 | You need to crawl thousands of pages following links | A dedicated crawler (Scrapy, Crawlee) |
 | You need real-time, bidirectional browser interaction (debugging, live preview) | A local Puppeteer or Playwright instance |
-| You only need static HTML — no JavaScript rendering required | A simple HTTP client (`fetch`, `curl`) |
+| You only need static HTML, no JavaScript rendering required | A simple HTTP client (`fetch`, `curl`) |
 | You need to store large volumes of scraped data | A scraping platform with built-in storage |
 
 ## How requests work
@@ -144,7 +144,7 @@ Every Microlink request follows the same lifecycle:
 
 1. **You send a URL** plus optional parameters via HTTP GET.
 2. **Microlink fetches the page**, rendering it in a headless browser (Chromium) by default, or with a plain HTTP fetch for media and PDF URLs, sites known to serve full HTML, or `prerender: false`.
-3. **The API executes your request** — metadata extraction, screenshot capture, data rules, functions, or any combination.
+3. **The API executes your request**: metadata extraction, screenshot capture, data rules, functions, or any combination.
 4. **Assets are stored on a CDN** and cached according to the TTL you configure.
 5. **You get a JSON response** with the results, or a direct asset response if you use `embed`.
 
@@ -184,7 +184,7 @@ Instead of parsing JSON, you can make the API URL behave like a direct image, PD
 <img src="https://api.microlink.io/?url=https://github.com/microlinkhq&screenshot&meta=false&embed=screenshot.url" />
 ```
 
-This turns the API URL into a live screenshot you can use in `<img>` tags, CSS `background-image`, Markdown, or Open Graph meta tags — no JavaScript required.
+This turns the API URL into a live screenshot you can use in `<img>` tags, CSS `background-image`, Markdown, or Open Graph meta tags. No JavaScript required.
 
 ## Microlink as a tool for AI agents
 
@@ -196,7 +196,7 @@ Agents that call URLs directly get blocked by CAPTCHAs, IP rate limits, and bot-
 
 ### Save tokens with Markdown
 
-Feeding raw HTML to an LLM is expensive and noisy — most of a typical page is markup, scripts, and styling that carries no useful information. Convert the page to clean Markdown instead and send only the content the model needs:
+Feeding raw HTML to an LLM is expensive and noisy: most of a typical page is markup, scripts, and styling that carries no useful information. Convert the page to clean Markdown instead and send only the content the model needs:
 
 <MultiCodeEditorInteractive height={300} mqlCode={{
   url: 'https://example.com',
@@ -208,7 +208,7 @@ Feeding raw HTML to an LLM is expensive and noisy — most of a typical page is 
 
 ### Give the model eyes
 
-Some tasks require the agent to *see* a page — verifying a layout, reading a chart, or understanding a visual element that isn't represented in the DOM. A screenshot gives the model a visual snapshot it can reason about:
+Some tasks require the agent to *see* a page: verifying a layout, reading a chart, or understanding a visual element that isn't represented in the DOM. A screenshot gives the model a visual snapshot it can reason about:
 
 <MultiCodeEditorInteractive height={200} mqlCode={{
   url: 'https://github.com/microlinkhq',
@@ -220,7 +220,7 @@ Some tasks require the agent to *see* a page — verifying a layout, reading a c
 
 ### Extract structured data for tool use
 
-Instead of asking the LLM to parse HTML, extract exactly the fields the agent needs as structured JSON — ready for tool calls, database writes, or downstream logic:
+Instead of asking the LLM to parse HTML, extract exactly the fields the agent needs as structured JSON, ready for tool calls, database writes, or downstream logic:
 
 <MultiCodeEditorInteractive height={400} mqlCode={{
   url: 'https://news.ycombinator.com',
@@ -236,7 +236,7 @@ Instead of asking the LLM to parse HTML, extract exactly the fields the agent ne
   meta: false
 }} />
 
-<Figcaption>The agent gets clean JSON it can use directly — no parsing, no hallucinated selectors, no wasted tokens.</Figcaption>
+<Figcaption>The agent gets clean JSON it can use directly: no parsing, no hallucinated selectors, no wasted tokens.</Figcaption>
 
 ### Why this matters
 
@@ -274,19 +274,19 @@ You can call the API from any language that supports HTTP GET, but Microlink pro
 
 | Library | Use case |
 |---------|----------|
-| <Link href='/docs/sdk/getting-started/overview' children='SDK' /> | Every product as a semantic method — one npm package for Node.js, browsers, and Deno |
+| <Link href='/docs/sdk/getting-started/overview' children='SDK' /> | Every product as a semantic method: one npm package for Node.js, browsers, and Deno |
 | <Link href='/docs/api/getting-started/cli' children='CLI' /> | Explore the API from your terminal during local development |
 
 ## What's next
 
 Now that you understand what Microlink does, pick the workflow that matches your goal:
 
-- **<Link href='/docs/guides/screenshot' children='Screenshot' />** — capture high-quality images of any website.
-- **<Link href='/docs/guides/data-extraction' children='Data extraction' />** — scrape structured data with CSS selectors.
-- **<Link href='/docs/guides/metadata' children='Metadata' />** — get normalized link preview data.
-- **<Link href='/docs/guides/pdf' children='PDF' />** — generate printable documents from any page.
-- **<Link href='/docs/guides/content-conversion/url-to-markdown' children='Web page to Markdown' />** — convert pages to clean Markdown.
-- **<Link href='/docs/guides/function' children='Function' />** — run JavaScript with full Puppeteer access.
-- **<Link href='/docs/guides/insights' children='Insights' />** — detect technologies or run Lighthouse audits.
+- **<Link href='/docs/guides/screenshot' children='Screenshot' />**: capture high-quality images of any website.
+- **<Link href='/docs/guides/data-extraction' children='Data extraction' />**: scrape structured data with CSS selectors.
+- **<Link href='/docs/guides/metadata' children='Metadata' />**: get normalized link preview data.
+- **<Link href='/docs/guides/pdf' children='PDF' />**: generate printable documents from any page.
+- **<Link href='/docs/guides/content-conversion/url-to-markdown' children='Web page to Markdown' />**: convert pages to clean Markdown.
+- **<Link href='/docs/guides/function' children='Function' />**: run JavaScript with full Puppeteer access.
+- **<Link href='/docs/guides/insights' children='Insights' />**: detect technologies or run Lighthouse audits.
 
 Or jump to <Link href='/docs/guides/common/production-patterns' children='production patterns' /> if you are ready to integrate, or compare products and plans on the <Link href='/api' children='Microlink API overview' />.

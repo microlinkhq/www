@@ -60,7 +60,7 @@ const ruby = {
   meta: {
     title: 'Ruby HTML to PDF API without wkhtmltopdf',
     description:
-      'Convert any URL to a pixel-perfect PDF in Ruby with one HTTP request — no wkhtmltopdf, no wicked_pdf. Works with Rails, Sinatra and Sidekiq.',
+      'Convert any URL to a pixel-perfect PDF in Ruby with one HTTP request. No wkhtmltopdf, no wicked_pdf. Works with Rails, Sinatra and Sidekiq.',
     image: OG_IMAGE,
     structured: [
       {
@@ -70,7 +70,7 @@ const ruby = {
         headline: 'HTML to PDF API for Ruby',
         name: 'HTML to PDF API for Ruby',
         description:
-          'A developer guide to converting web pages to PDF programmatically in Ruby over the Microlink REST API — request, convert, framework integration, and background jobs without running wkhtmltopdf or a headless browser.',
+          'A developer guide to converting web pages to PDF programmatically in Ruby over the Microlink REST API: request, convert, framework integration, and background jobs without running wkhtmltopdf or a headless browser.',
         url: PAGE_URL,
         image: OG_IMAGE,
         inLanguage: 'en',
@@ -176,7 +176,7 @@ const ruby = {
       </>
     ),
     subtitle:
-      'Convert any URL into a pixel-perfect PDF with one HTTP request in Ruby — no wkhtmltopdf binary, no Chrome in your slug, no servers to maintain.',
+      'Convert any URL into a pixel-perfect PDF with one HTTP request in Ruby. No wkhtmltopdf binary, no Chrome in your slug, no servers to maintain.',
     primaryCta: { label: 'Get your free API key', cta: 'pdf-ruby:primary' },
     secondaryCta: {
       label: 'Read the docs',
@@ -191,12 +191,12 @@ const ruby = {
       </>
     ),
     caption:
-      'No gem and no browser binaries — the Microlink REST API turns any URL into a hosted PDF with a single HTTP GET. Everything below is standard library, built on net/http, uri and json.',
+      'No gem and no browser binaries. The Microlink REST API turns any URL into a hosted PDF with a single HTTP GET. Everything below is standard library, built on net/http, uri and json.',
     steps: [
       {
         title: 'Skip the Gemfile',
         description:
-          'Nothing to bundle install — the standard library already speaks HTTP. Run this from your terminal and a hosted PDF URL comes back before you write a single file.',
+          'Nothing to bundle install: the standard library already speaks HTTP. Run this from your terminal and a hosted PDF URL comes back before you write a single file.',
         code: {
           language: 'bash',
           source: `ruby -rnet/http -rjson -e '
@@ -217,7 +217,7 @@ const ruby = {
       {
         title: 'Customize the document',
         description:
-          'Paper format, margins, orientation, and print CSS are all query params — swap this hash into URI.encode_www_form. Nested options use dot notation, so pdf.format maps to the format field.',
+          'Paper format, margins, orientation, and print CSS are all query params. Swap this hash into URI.encode_www_form. Nested options use dot notation, so pdf.format maps to the format field.',
         code: {
           language: 'ruby',
           title: 'options.rb',
@@ -270,7 +270,7 @@ end`
       </>
     ),
     caption:
-      'A controller, a route, or a background job — the same request becomes ' +
+      'A controller, a route, or a background job: the same request becomes ' +
       'your own PDF endpoint, perfect for invoice downloads, nightly reports, ' +
       'and export views in Rails, Sinatra, Sidekiq or plain Rack.',
     examples: [
@@ -378,11 +378,11 @@ run app`
         tone: 'positive',
         heading: 'Microlink for Ruby',
         points: [
-          'One HTTP request — net/http and json, nothing to add to the Gemfile',
+          'One HTTP request: net/http and json, nothing to add to the Gemfile',
           'Runs anywhere: a Rails app, a Sidekiq worker, a rake task, your laptop',
           'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
           `Sub-second cached responses from ${CDN_EDGES} edge locations`,
-          'A0-A6, Letter, Legal & Tabloid — set as plain query params',
+          'A0-A6, Letter, Legal & Tabloid (set as plain query params)',
           'Print stylesheets, custom CSS & DOM interaction, no extra deps'
         ]
       }
@@ -397,7 +397,7 @@ run app`
     ),
     caption: (
       <>
-        A REST API that feels native in Ruby — one HTTP call, JSON back, and at
+        A REST API that feels native in Ruby: one HTTP call, JSON back, and at
         home in any runtime from a Rails controller to a Sidekiq worker. Read
         the <Link href='/docs/guides/pdf'>PDF guide</Link> to go deeper.
       </>
@@ -426,7 +426,7 @@ run app`
       {
         title: 'Real Browser Rendering',
         description:
-          'Pages render in Headless Chrome, so JavaScript-driven dashboards and charts come out right — the blind spot of PDF builders that never run scripts.'
+          'Pages render in Headless Chrome, so JavaScript-driven dashboards and charts come out right, the blind spot of PDF builders that never run scripts.'
       },
       {
         title: 'Zero Infrastructure',
@@ -478,7 +478,7 @@ run app`
         answer: (
           <>
             <div>
-              No. It is a plain HTTP request to the Microlink API — there is no
+              No. It is a plain HTTP request to the Microlink API. There is no
               binary to install next to your app and no buildpack to add. The
               Headless Chrome fleet runs on Microlink&apos;s side.
             </div>
@@ -496,8 +496,9 @@ run app`
           <>
             <div>
               No. <code>net/http</code> sends the request, <code>uri</code>{' '}
-              builds the query string, and <code>json</code> parses the response
-              — all standard library, so the Gemfile does not change.
+              builds the query string, and <code>json</code> parses the
+              response. It is all standard library, so the Gemfile does not
+              change.
             </div>
             <div>
               Clients like <code>faraday</code> or <code>httparty</code> work
@@ -514,13 +515,13 @@ run app`
             <div>
               For anything user-facing, yes. Rendering happens on
               Microlink&apos;s side, but your request still waits on the
-              network, so a Sidekiq or Active Job worker keeps Puma threads free
-              — see the Sidekiq tab above.
+              network, so a Sidekiq or Active Job worker keeps Puma threads
+              free. See the Sidekiq tab above.
             </div>
             <div>
               Each conversion is an independent stateless request, so workers
               can run in parallel. Concurrency is bounded by your plan rather
-              than your dynos — check the{' '}
+              than your dynos. Check the{' '}
               <Link href='/docs/api/basics/rate-limit'>rate limit</Link> docs
               before fanning out widely.
             </div>
@@ -533,7 +534,7 @@ run app`
           <>
             <div>
               Yes. Because it is just an HTTP call, it drops into any controller
-              or route in a few lines — see the tabs above for Rails, Sinatra,
+              or route in a few lines. See the tabs above for Rails, Sinatra,
               Sidekiq, and Rack, or the{' '}
               <Link href='/docs/guides/pdf'>PDF guide</Link>.
             </div>
@@ -565,7 +566,7 @@ run app`
             </div>
             <div>
               Rendering happens on Microlink&apos;s side, so your app only ever
-              waits on the network — never on a browser it has to start itself.
+              waits on the network, never on a browser it has to start itself.
             </div>
           </>
         )

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://juntos.live',
   metaTitle: 'Juntos Embed Code Generator: Embed Live Streams & Events',
   metaDescription:
-    'Free Juntos embed code generator. Paste any Juntos URL — get a ready-to-paste player for live streams and virtual events. No signup.',
+    'Free Juntos embed code generator. Paste any Juntos URL. Get a ready-to-paste player for live streams and virtual events. No signup.',
   keywords: [
     'embed juntos',
     'juntos embed code',
@@ -21,12 +21,12 @@ const data = {
   ],
   heroTitle: 'Juntos embed code generator',
   heroSubtitle:
-    'Paste any Juntos URL — get a ready-to-paste player for live streams and virtual events.',
+    'Paste any Juntos URL. Get a ready-to-paste player for live streams and virtual events.',
   howItWorksHeading: 'How to embed Juntos content',
   howItWorksSteps: [
     {
       title: 'Paste a Juntos link',
-      description: 'Copy any juntos.live URL — a live stream or event.'
+      description: 'Copy any juntos.live URL: a live stream or event.'
     },
     {
       title: 'Get the embed code',
@@ -105,7 +105,7 @@ const data = {
     {
       question: 'Can I embed both live and recorded events?',
       answer:
-        'Yes. Live broadcasts and recorded events are both supported — just paste the link.'
+        'Yes. Live broadcasts and recorded events are both supported. Just paste the link.'
     },
     {
       question: 'What if a stream cannot be embedded?',
@@ -114,7 +114,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

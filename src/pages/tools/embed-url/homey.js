@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://flow.homey.app/share/3a0c5e2f',
   metaTitle: 'Homey Embed Code Generator: Embed Smart Home Flows',
   metaDescription:
-    'Free Homey embed code generator. Paste a shared Homey Flow link — get a ready-to-paste embed or preview card for your home automation. No signup.',
+    'Free Homey embed code generator. Paste a shared Homey Flow link. Get a ready-to-paste embed or preview card for your home automation. No signup.',
   keywords: [
     'embed homey',
     'homey embed code',
@@ -27,7 +27,7 @@ const data = {
     {
       title: 'Paste a Homey link',
       description:
-        'Copy a shared Flow link from flow.homey.app — open a Flow, choose Share, and copy the URL.'
+        'Copy a shared Flow link from flow.homey.app: open a Flow, choose Share, and copy the URL.'
     },
     {
       title: 'Get the embed code',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://meetings.hubspot.com/marpipe/book-a-demo',
   metaTitle: 'HubSpot Embed Code Generator: Embed Meeting Scheduler & Pages',
   metaDescription:
-    'Free HubSpot embed code generator. Paste a HubSpot meetings, blog, or landing page URL — get a ready-to-paste embed or styled preview card. No signup.',
+    'Free HubSpot embed code generator. Paste a HubSpot meetings, blog, or landing page URL. Get a ready-to-paste embed or styled preview card. No signup.',
   keywords: [
     'embed hubspot',
     'hubspot embed code',
@@ -28,7 +28,7 @@ const data = {
     {
       title: 'Paste a HubSpot link',
       description:
-        'Copy any HubSpot URL — a meetings.hubspot.com scheduling page, a blog post, or a landing page.'
+        'Copy any HubSpot URL: a meetings.hubspot.com scheduling page, a blog post, or a landing page.'
     },
     {
       title: 'Get the embed code',
@@ -113,11 +113,11 @@ const data = {
     {
       question: 'Does the embed work on any website?',
       answer:
-        'Yes. The generated HTML is standard markup you can paste into a blog, CMS, docs, or any HTML editor — no HubSpot account required to display it.'
+        'Yes. The generated HTML is standard markup you can paste into a blog, CMS, docs, or any HTML editor, no HubSpot account required to display it.'
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

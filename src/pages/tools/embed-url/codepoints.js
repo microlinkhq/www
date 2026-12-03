@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://codepoints.net/U+1F600',
   metaTitle: 'Codepoints Embed Code Generator: Embed Unicode Characters',
   metaDescription:
-    'Free Codepoints embed code generator. Paste any codepoints.net URL — get a ready-to-paste preview card for a Unicode character or block. No signup.',
+    'Free Codepoints embed code generator. Paste any codepoints.net URL. Get a ready-to-paste preview card for a Unicode character or block. No signup.',
   keywords: [
     'embed codepoints',
     'codepoints embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Codepoints embed code generator',
   heroSubtitle:
-    'Paste any codepoints.net URL — get a ready-to-paste preview card for a Unicode character, block, or plane.',
+    'Paste any codepoints.net URL. Get a ready-to-paste preview card for a Unicode character, block, or plane.',
   howItWorksHeading: 'How to embed Codepoints content',
   howItWorksSteps: [
     {
       title: 'Paste a Codepoints link',
       description:
-        'Copy any codepoints.net URL — a single code point like U+1F600, a Unicode block, or a search result.'
+        'Copy any codepoints.net URL: a single code point like U+1F600, a Unicode block, or a search result.'
     },
     {
       title: 'Get the embed code',
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any codepoints.net link and get clean preview-card HTML — no screenshots, no markup by hand.'
+        'Paste any codepoints.net link and get clean preview-card HTML, no screenshots, no markup by hand.'
     },
     {
       title: 'Unicode reference at a glance',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

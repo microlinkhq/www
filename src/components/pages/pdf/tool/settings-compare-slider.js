@@ -52,13 +52,13 @@ export const SettingsCompareSlider = () => {
         itemOne={
           <ReactCompareSliderImage
             src='/images/pdf-example-screen.jpg'
-            alt='PDF generated with Screen View — web layout preserved'
+            alt='PDF generated with Screen View: web layout preserved'
           />
         }
         itemTwo={
           <ReactCompareSliderImage
             src='/images/pdf-example-print.jpg'
-            alt='PDF generated with Print Version — print-optimized layout'
+            alt='PDF generated with Print Version: print-optimized layout'
           />
         }
       />

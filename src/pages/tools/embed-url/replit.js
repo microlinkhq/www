@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://replit.com/@replit/Python',
   metaTitle: 'Replit Embed Code Generator: Embed Repls & Code',
   metaDescription:
-    'Free Replit embed code generator. Paste any Replit URL — get a ready-to-paste iframe with a live, runnable code editor for your repls. No signup.',
+    'Free Replit embed code generator. Paste any Replit URL. Get a ready-to-paste iframe with a live, runnable code editor for your repls. No signup.',
   keywords: [
     'embed replit',
     'replit embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Replit embed code generator',
   heroSubtitle:
-    'Paste any Replit URL — get a ready-to-paste iframe with a live, runnable code editor for your repls.',
+    'Paste any Replit URL. Get a ready-to-paste iframe with a live, runnable code editor for your repls.',
   howItWorksHeading: 'How to embed a Replit repl',
   howItWorksSteps: [
     {
       title: 'Paste a Replit link',
       description:
-        'Copy any replit.com URL — a repl in any language, from Python and Node.js to HTML and Rust.'
+        'Copy any replit.com URL: a repl in any language, from Python and Node.js to HTML and Rust.'
     },
     {
       title: 'Get the embed code',
@@ -98,7 +98,7 @@ const data = {
     {
       question: 'Which programming languages are supported?',
       answer:
-        'Any language Replit supports — Python, JavaScript, Node.js, HTML/CSS, Java, C++, Go, Rust, and many more.'
+        'Any language Replit supports: Python, JavaScript, Node.js, HTML/CSS, Java, C++, Go, Rust, and many more.'
     },
     {
       question: 'What if the repl is private?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

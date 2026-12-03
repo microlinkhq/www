@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://fooday.app/en/reviews/93XJgo4Z9LYPD5iUz2oaCP',
   metaTitle: 'Fooday Embed Code Generator: Embed Restaurant Reviews',
   metaDescription:
-    'Free Fooday embed code generator. Paste a Fooday review URL — get a ready-to-paste preview card for restaurant reviews and dining spots. No signup.',
+    'Free Fooday embed code generator. Paste a Fooday review URL. Get a ready-to-paste preview card for restaurant reviews and dining spots. No signup.',
   keywords: [
     'embed fooday',
     'fooday embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Fooday embed code generator',
   heroSubtitle:
-    'Paste a Fooday review URL — get a ready-to-paste preview card for restaurant reviews and dining spots.',
+    'Paste a Fooday review URL. Get a ready-to-paste preview card for restaurant reviews and dining spots.',
   howItWorksHeading: 'How to embed a Fooday review',
   howItWorksSteps: [
     {
@@ -66,7 +66,7 @@ const data = {
     {
       title: 'Review preview card',
       description:
-        'A styled card built from the Fooday page — title, image, and link back to the full review.'
+        'A styled card built from the Fooday page: title, image, and link back to the full review.'
     },
     {
       title: 'Works with any Fooday URL',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

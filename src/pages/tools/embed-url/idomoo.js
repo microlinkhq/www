@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://idomoo.com',
   metaTitle: 'Idomoo Embed Code Generator: Embed Personalized Videos',
   metaDescription:
-    'Free Idomoo embed code generator. Paste any Idomoo URL — get a ready-to-paste player for personalized and data-driven videos. No signup.',
+    'Free Idomoo embed code generator. Paste any Idomoo URL. Get a ready-to-paste player for personalized and data-driven videos. No signup.',
   keywords: [
     'embed idomoo',
     'idomoo embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Idomoo embed code generator',
   heroSubtitle:
-    'Paste any Idomoo URL — get a ready-to-paste player for personalized and data-driven videos.',
+    'Paste any Idomoo URL. Get a ready-to-paste player for personalized and data-driven videos.',
   howItWorksHeading: 'How to embed Idomoo content',
   howItWorksSteps: [
     {
       title: 'Paste an Idomoo link',
       description:
-        'Copy any Idomoo video URL — a personalized or data-driven video.'
+        'Copy any Idomoo video URL: a personalized or data-driven video.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -124,7 +124,7 @@ const TED_DEMO_DATA = {
 const SOUNDCLOUD_DEMO_DATA = {
   title: 'Wake Me Up',
   description:
-    "Avicii's 2013 anthem — over a billion plays on SoundCloud and counting. Uploaded by the official Avicii channel.",
+    "Avicii's 2013 anthem, over a billion plays on SoundCloud and counting. Uploaded by the official Avicii channel.",
   url: 'https://soundcloud.com/aviciiofficial/wake-me-up',
   publisher: 'SoundCloud',
   author: 'Avicii',

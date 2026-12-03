@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://gloria.tv/post/uufLZ3Xvo9hz33UBrRSSzjATS',
   metaTitle: 'Gloria.tv Embed Code Generator: Embed Catholic Videos',
   metaDescription:
-    'Free Gloria.tv embed code generator. Paste any Gloria.tv URL — get ready-to-paste embed HTML for Catholic videos, homilies, and news posts. No signup.',
+    'Free Gloria.tv embed code generator. Paste any Gloria.tv URL. Get ready-to-paste embed HTML for Catholic videos, homilies, and news posts. No signup.',
   keywords: [
     'embed gloria.tv',
     'gloria.tv embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Gloria.tv embed code generator',
   heroSubtitle:
-    'Paste any Gloria.tv URL — get ready-to-paste embed HTML for Catholic videos, homilies, and news posts.',
+    'Paste any Gloria.tv URL. Get ready-to-paste embed HTML for Catholic videos, homilies, and news posts.',
   howItWorksHeading: 'How to embed a Gloria.tv video',
   howItWorksSteps: [
     {
       title: 'Paste a Gloria.tv link',
       description:
-        'Copy any gloria.tv URL — video and post links from the Catholic video-sharing platform.'
+        'Copy any gloria.tv URL: video and post links from the Catholic video-sharing platform.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Built for Catholic content',
       description:
-        'Works with Gloria.tv videos, homilies, and news posts — the tool handles the URL formats.'
+        'Works with Gloria.tv videos, homilies, and news posts. The tool handles the URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

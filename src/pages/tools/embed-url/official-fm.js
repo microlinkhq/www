@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://official.fm',
   metaTitle: 'Official.fm Embed Code Generator: Embed Tracks & Playlists',
   metaDescription:
-    'Free Official.fm embed code generator. Paste any Official.fm URL — get a ready-to-paste player for tracks, playlists, and artist pages. No signup.',
+    'Free Official.fm embed code generator. Paste any Official.fm URL. Get a ready-to-paste player for tracks, playlists, and artist pages. No signup.',
   keywords: [
     'embed official.fm',
     'official.fm embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Official.fm embed code generator',
   heroSubtitle:
-    'Paste any Official.fm URL — get a ready-to-paste player for tracks, playlists, and artist pages.',
+    'Paste any Official.fm URL. Get a ready-to-paste player for tracks, playlists, and artist pages.',
   howItWorksHeading: 'How to embed Official.fm content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

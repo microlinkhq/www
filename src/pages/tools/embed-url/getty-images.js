@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Getty Images Embed Code Generator: Embed Stock & Editorial Photos',
   metaDescription:
-    'Free Getty Images embed code generator. Paste any Getty Images URL — get a ready-to-paste, watermark-free embed for editorial photos, illustrations, and stock imagery. No signup.',
+    'Free Getty Images embed code generator. Paste any Getty Images URL. Get a ready-to-paste, watermark-free embed for editorial photos, illustrations, and stock imagery. No signup.',
   keywords: [
     'embed getty images',
     'getty images embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Getty Images embed code generator',
   heroSubtitle:
-    'Paste any Getty Images URL — get a ready-to-paste embed for editorial photos, illustrations, and stock imagery.',
+    'Paste any Getty Images URL. Get a ready-to-paste embed for editorial photos, illustrations, and stock imagery.',
   howItWorksHeading: 'How to embed Getty Images content',
   howItWorksSteps: [
     {
       title: 'Paste a Getty Images link',
       description:
-        'Copy any gettyimages.com URL — editorial photos, illustrations, or creative stock.'
+        'Copy any gettyimages.com URL: editorial photos, illustrations, or creative stock.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'Editorial & stock imagery',
       description:
-        'Works with editorial photos, illustrations, and creative stock — the tool handles every Getty Images URL.'
+        'Works with editorial photos, illustrations, and creative stock. The tool handles every Getty Images URL.'
     },
     {
       title: 'Customizable preview card',
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'Photos, editorial & illustrations',
       description:
-        'Editorial news photos, creative stock, and illustrations — every embeddable Getty asset works.'
+        'Editorial news photos, creative stock, and illustrations. Every embeddable Getty asset works.'
     },
     {
       title: 'Preview card fallback',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

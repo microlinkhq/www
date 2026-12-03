@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://toornament.com',
   metaTitle: 'Toornament Embed Code Generator: Embed Brackets & Schedules',
   metaDescription:
-    'Free Toornament embed code generator. Paste any Toornament URL — get a ready-to-paste widget for tournament brackets, schedules, standings, and results. No signup.',
+    'Free Toornament embed code generator. Paste any Toornament URL. Get a ready-to-paste widget for tournament brackets, schedules, standings, and results. No signup.',
   keywords: [
     'embed toornament',
     'toornament embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Toornament embed code generator',
   heroSubtitle:
-    'Paste any Toornament URL — get a ready-to-paste widget for tournament brackets, schedules, standings, and results.',
+    'Paste any Toornament URL. Get a ready-to-paste widget for tournament brackets, schedules, standings, and results.',
   howItWorksHeading: 'How to embed Toornament content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

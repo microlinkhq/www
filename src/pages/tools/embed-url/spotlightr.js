@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://spotlightr.com',
   metaTitle: 'Spotlightr Embed Code Generator: Embed Hosted Videos',
   metaDescription:
-    'Free Spotlightr embed code generator. Paste any Spotlightr (formerly vooPlayer) URL — get a ready-to-paste embed for hosted videos. No signup.',
+    'Free Spotlightr embed code generator. Paste any Spotlightr (formerly vooPlayer) URL. Get a ready-to-paste embed for hosted videos. No signup.',
   keywords: [
     'embed spotlightr',
     'spotlightr embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Spotlightr embed code generator',
   heroSubtitle:
-    'Paste any Spotlightr URL — get a ready-to-paste embed for videos hosted on the interactive, marketing-focused player.',
+    'Paste any Spotlightr URL. Get a ready-to-paste embed for videos hosted on the interactive, marketing-focused player.',
   howItWorksHeading: 'How to embed Spotlightr content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

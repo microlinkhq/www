@@ -10,7 +10,7 @@ const data = {
     'https://audio.com/ilya-korzh/audio/empower-starter-class-audio-track-03-17',
   metaTitle: 'Audio.com Embed Code Generator: Embed Tracks & Collections',
   metaDescription:
-    'Free Audio.com embed code generator. Paste any Audio.com URL — get a ready-to-paste player for tracks and collections from Muse Group. No signup.',
+    'Free Audio.com embed code generator. Paste any Audio.com URL. Get a ready-to-paste player for tracks and collections from Muse Group. No signup.',
   keywords: [
     'embed audio.com',
     'audio.com embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Audio.com embed code generator',
   heroSubtitle:
-    'Paste any Audio.com URL — get a ready-to-paste player for tracks and collections hosted on Muse Group’s Audio.com.',
+    'Paste any Audio.com URL. Get a ready-to-paste player for tracks and collections hosted on Muse Group’s Audio.com.',
   howItWorksHeading: 'How to embed Audio.com content',
   howItWorksSteps: [
     {
       title: 'Paste an Audio.com link',
       description:
-        'Copy any audio.com URL — individual tracks or shared collections.'
+        'Copy any audio.com URL: individual tracks or shared collections.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'Tracks and collections',
       description:
-        'Works with individual audio.com tracks and shared collections — the tool handles the URL format for you.'
+        'Works with individual audio.com tracks and shared collections. The tool handles the URL format for you.'
     },
     {
       title: 'Customizable preview card',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

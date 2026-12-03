@@ -18,7 +18,7 @@ const php = {
   meta: {
     title: 'PHP Screenshot API: Capture Any Website in Code',
     description:
-      'Take pixel-perfect website screenshots in PHP with a single HTTP request — no headless Chrome to install. Works with cURL, file_get_contents, Laravel, Symfony & WordPress. Free to start.',
+      'Take pixel-perfect website screenshots in PHP with a single HTTP request. No headless Chrome to install. Works with cURL, file_get_contents, Laravel, Symfony & WordPress. Free to start.',
     image: OG_IMAGE,
     structured: [
       {
@@ -28,7 +28,7 @@ const php = {
         headline: 'Website Screenshot API for PHP',
         name: 'Website Screenshot API for PHP',
         description:
-          'A developer guide to capturing website screenshots programmatically in PHP over the Microlink REST API — request, capture, framework integration, and deployment without running a headless browser.',
+          'A developer guide to capturing website screenshots programmatically in PHP over the Microlink REST API: request, capture, framework integration, and deployment without running a headless browser.',
         url: PAGE_URL,
         image: OG_IMAGE,
         inLanguage: 'en',
@@ -137,7 +137,7 @@ const php = {
       </>
     ),
     subtitle:
-      'Capture pixel-perfect screenshots of any URL with one HTTP request in PHP — no headless Chrome, no extensions to compile, no servers to maintain.',
+      'Capture pixel-perfect screenshots of any URL with one HTTP request in PHP. No headless Chrome, no extensions to compile, no servers to maintain.',
     demoAlt: 'PHP website screenshot API example',
     primaryCta: {
       label: 'Get your free API key',
@@ -156,12 +156,12 @@ const php = {
       </>
     ),
     caption:
-      'No SDK and no headless browser — the Microlink REST API turns any URL into a hosted screenshot with a single HTTP GET. Here it is with file_get_contents and the cURL extension that ship with PHP.',
+      'No SDK and no headless browser. The Microlink REST API turns any URL into a hosted screenshot with a single HTTP GET. Here it is with file_get_contents and the cURL extension that ship with PHP.',
     steps: [
       {
         title: 'Capture any URL',
         description:
-          'A one-liner with file_get_contents — no Composer package to add. Point it at a page and read the hosted image URL from the JSON response.',
+          'A one-liner with file_get_contents. No Composer package to add. Point it at a page and read the hosted image URL from the JSON response.',
         code: {
           language: 'php',
           title: 'capture.php',
@@ -203,7 +203,7 @@ echo $res['data']['screenshot']['url'];`
       {
         title: 'Customize the capture',
         description:
-          'Output format, full-page captures, device emulation, and ad blocking — every Headless Chrome option is just a query field (dot notation for nested ones).',
+          'Output format, full-page captures, device emulation, and ad blocking. Every Headless Chrome option is just a query field (dot notation for nested ones).',
         code: {
           language: 'php',
           title: 'options.php',
@@ -251,7 +251,7 @@ file_put_contents('screenshot.png', file_get_contents($image));`
       </>
     ),
     caption:
-      'A route, a controller, or a shortcode — the same request becomes your ' +
+      'A route, a controller, or a shortcode: the same request becomes your ' +
       'own screenshot endpoint, perfect for dynamic Open Graph images on any ' +
       'host.',
     examples: [
@@ -362,13 +362,13 @@ header('Location: ' . $res['data']['screenshot']['url']);`
       </>
     ),
     caption:
-      'PHP cannot drive a browser on its own — capturing pages yourself means running Panther or a Node sidecar, shipping a 300 MB browser, and fighting cold starts. The API gives you the same control without any of the infrastructure.',
+      'PHP cannot drive a browser on its own. Capturing pages yourself means running Panther or a Node sidecar, shipping a 300 MB browser, and fighting cold starts. The API gives you the same control without any of the infrastructure.',
     columns: [
       {
         tone: 'negative',
         heading: 'Self-hosted headless Chrome',
         points: [
-          "PHP can't drive a browser — you run Panther, ChromeDriver or a Node sidecar",
+          "PHP can't drive a browser: you run Panther, ChromeDriver or a Node sidecar",
           'Install & maintain Chromium (~300 MB) plus system libraries',
           'Each browser eats hundreds of MB of RAM; PHP-FPM workers stall',
           'Launching Chromium adds seconds of latency per request',
@@ -380,7 +380,7 @@ header('Location: ' . $res['data']['screenshot']['url']);`
         tone: 'positive',
         heading: 'Microlink for PHP',
         points: [
-          'One HTTP request — cURL or file_get_contents, no extension to add',
+          'One HTTP request: cURL or file_get_contents, no extension to add',
           'Runs anywhere: shared hosting, serverless, containers, your laptop',
           'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
           `Sub-second cached responses from ${CDN_EDGES} edge locations`,
@@ -399,7 +399,7 @@ header('Location: ' . $res['data']['screenshot']['url']);`
     ),
     caption: (
       <>
-        A REST API that feels native in PHP — one HTTP call, JSON back, and at
+        A REST API that feels native in PHP: one HTTP call, JSON back, and at
         home on any host from shared hosting to a Laravel app. Read the{' '}
         <Link href='/docs/guides/screenshot'>screenshot guide</Link> to go
         deeper.
@@ -414,7 +414,7 @@ header('Location: ' . $res['data']['screenshot']['url']);`
       {
         title: 'cURL or file_get_contents',
         description:
-          'Use the bundled cURL extension or a one-line file_get_contents — it is a plain HTTP GET, with no Composer package required.'
+          'Use the bundled cURL extension or a one-line file_get_contents. It is a plain HTTP GET, with no Composer package required.'
       },
       {
         title: 'Framework Friendly',
@@ -424,7 +424,7 @@ header('Location: ' . $res['data']['screenshot']['url']);`
       {
         title: 'Runs on Any Host',
         description:
-          'Works on shared hosting, serverless, and containers alike — there are no binaries or system libraries to ship.'
+          'Works on shared hosting, serverless, and containers alike. There are no binaries or system libraries to ship.'
       },
       {
         title: 'Simple JSON Response',
@@ -439,7 +439,7 @@ header('Location: ' . $res['data']['screenshot']['url']);`
       {
         title: 'Built-in Adblock',
         description:
-          'Captures arrive clean — GDPR cookie banners, newsletter popups, and injected ads are removed before the shot.'
+          'Captures arrive clean: GDPR cookie banners, newsletter popups, and injected ads are removed before the shot.'
       },
       {
         title: 'Full Browser Control',
@@ -485,7 +485,7 @@ header('Location: ' . $res['data']['screenshot']['url']);`
               <Link href='https://symfony.com/doc/current/testing/end_to_end.html'>
                 Panther
               </Link>{' '}
-              or a Node sidecar. With the API it is just an HTTP request — the
+              or a Node sidecar. With the API it is just an HTTP request. The
               Headless Chrome fleet runs on Microlink's side.
             </div>
           </>
@@ -511,7 +511,7 @@ header('Location: ' . $res['data']['screenshot']['url']);`
             <div>
               Yes. Because it is just an HTTP call, it drops into a Laravel
               route, a Symfony controller, or a WordPress shortcode in a few
-              lines — see the tabs above, or the{' '}
+              lines. See the tabs above, or the{' '}
               <Link href='/docs/guides/screenshot'>screenshot guide</Link>.
             </div>
           </>

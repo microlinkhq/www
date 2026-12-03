@@ -48,5 +48,5 @@ Choose `places` for simple local listings. Choose <Link href='/docs/guides/searc
 
 ## See also
 
-- <Link href='/docs/guides/search/maps' children='Maps' /> — richer place metadata with ratings, hours, and pricing.
-- <Link href='/docs/guides/search/patterns' children='Integration patterns' /> — entity and local lookup workflows.
+- <Link href='/docs/guides/search/maps' children='Maps' />: richer place metadata with ratings, hours, and pricing.
+- <Link href='/docs/guides/search/patterns' children='Integration patterns' />: entity and local lookup workflows.

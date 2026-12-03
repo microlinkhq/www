@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://experience.briovr.com/discover',
   metaTitle: 'BrioVR Embed Code Generator: Embed 3D, VR & AR Scenes',
   metaDescription:
-    'Free BrioVR embed code generator. Paste any BrioVR scene URL — get a ready-to-paste embed for interactive 3D, VR, and AR scenes, or a preview card. No signup.',
+    'Free BrioVR embed code generator. Paste any BrioVR scene URL. Get a ready-to-paste embed for interactive 3D, VR, and AR scenes, or a preview card. No signup.',
   keywords: [
     'embed briovr',
     'briovr embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'BrioVR embed code generator',
   heroSubtitle:
-    'Paste any BrioVR scene URL — get a ready-to-paste embed for interactive 3D, VR, and AR scenes.',
+    'Paste any BrioVR scene URL. Get a ready-to-paste embed for interactive 3D, VR, and AR scenes.',
   howItWorksHeading: 'How to embed a BrioVR scene',
   howItWorksSteps: [
     {
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'Interactive 3D in the browser',
       description:
-        'The embed keeps the scene fully explorable — no downloads or installs for your visitors.'
+        'The embed keeps the scene fully explorable, no downloads or installs for your visitors.'
     },
     {
       title: 'Customizable preview card',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

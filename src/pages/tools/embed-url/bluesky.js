@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://bsky.app/profile/bsky.app/post/3kq7aeuwbg42k',
   metaTitle: 'Bluesky Embed Code Generator: Embed Posts & Skeets',
   metaDescription:
-    'Free Bluesky embed code generator. Paste any Bluesky post URL — get ready-to-paste embed HTML for skeets, replies, and quote posts on the AT Protocol. No signup.',
+    'Free Bluesky embed code generator. Paste any Bluesky post URL. Get ready-to-paste embed HTML for skeets, replies, and quote posts on the AT Protocol. No signup.',
   keywords: [
     'embed bluesky',
     'bluesky embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Bluesky embed code generator',
   heroSubtitle:
-    'Paste any Bluesky post URL — get ready-to-paste embed HTML for skeets, replies, and quote posts.',
+    'Paste any Bluesky post URL. Get ready-to-paste embed HTML for skeets, replies, and quote posts.',
   howItWorksHeading: 'How to embed a Bluesky post',
   howItWorksSteps: [
     {
       title: 'Paste a Bluesky link',
       description:
-        'Copy any bsky.app post URL — skeets, replies, and quote posts all work.'
+        'Copy any bsky.app post URL: skeets, replies, and quote posts all work.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'Posts, replies & quotes',
       description:
-        'Works with standalone skeets, replies in a thread, and quote posts — the tool handles each bsky.app URL.'
+        'Works with standalone skeets, replies in a thread, and quote posts. The tool handles each bsky.app URL.'
     },
     {
       title: 'Customizable preview card',
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'AT Protocol posts',
       description:
-        'Built for posts on the AT Protocol — skeets, threaded replies, and quote posts all render correctly.'
+        'Built for posts on the AT Protocol: skeets, threaded replies, and quote posts all render correctly.'
     },
     {
       title: 'Preview card fallback',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -112,5 +112,5 @@ Learn how to keep or reshape the final response in [delivery and response shapin
 
 ## See also
 
-- <Link href='/use-cases/website-metadata/custom-fields' children='Custom fields alongside metadata' /> — typed rules next to the normalized fields.
-- <Link href='/use-cases/website-metadata/brand-colors' children='Brand colors from images' /> — palette and accessible pairs for themed cards.
+- <Link href='/use-cases/website-metadata/custom-fields' children='Custom fields alongside metadata' />: typed rules next to the normalized fields.
+- <Link href='/use-cases/website-metadata/brand-colors' children='Brand colors from images' />: palette and accessible pairs for themed cards.

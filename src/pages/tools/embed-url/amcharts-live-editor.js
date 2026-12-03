@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'amCharts Live Editor Embed Code Generator: Embed Interactive Charts',
   metaDescription:
-    'Free amCharts Live Editor embed code generator. Paste a live.amcharts.com URL — get a ready-to-paste iframe for interactive charts and data visualizations. No signup.',
+    'Free amCharts Live Editor embed code generator. Paste a live.amcharts.com URL. Get a ready-to-paste iframe for interactive charts and data visualizations. No signup.',
   keywords: [
     'embed amcharts live editor',
     'amcharts live editor embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'amCharts Live Editor embed code generator',
   heroSubtitle:
-    'Paste an amCharts Live Editor URL — get a ready-to-paste iframe for interactive charts and data visualizations.',
+    'Paste an amCharts Live Editor URL. Get a ready-to-paste iframe for interactive charts and data visualizations.',
   howItWorksHeading: 'How to embed an amCharts Live Editor chart',
   howItWorksSteps: [
     {
       title: 'Paste an amCharts Live Editor link',
       description:
-        'Copy any live.amcharts.com chart URL — line, bar, pie, and other interactive chart types.'
+        'Copy any live.amcharts.com chart URL: line, bar, pie, and other interactive chart types.'
     },
     {
       title: 'Get the embed code',
@@ -103,7 +103,7 @@ const data = {
     {
       question: 'Which amCharts chart types can I embed?',
       answer:
-        'Any public chart published from the Live Editor — line, column, bar, pie, and other interactive visualizations.'
+        'Any public chart published from the Live Editor: line, column, bar, pie, and other interactive visualizations.'
     },
     {
       question: 'Does the embedded chart stay interactive?',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

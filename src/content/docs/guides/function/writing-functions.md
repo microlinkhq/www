@@ -1,13 +1,13 @@
 ---
 title: 'Function: Writing functions'
-description: 'Write simple JavaScript functions that run remotely in a Node.js sandbox. Return any value, pass custom parameters, and use npm packages — no browser needed.'
+description: 'Write simple JavaScript functions that run remotely in a Node.js sandbox. Return any value, pass custom parameters, and use npm packages. No browser needed.'
 ---
 
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
 
-Your function runs remotely in a Node.js sandbox. The simplest function is just plain JavaScript — no browser, no page, no Puppeteer:
+Your function runs remotely in a Node.js sandbox. The simplest function is just plain JavaScript: no browser, no page, no Puppeteer:
 
 ```js
 import createClient from 'microlink.io'
@@ -66,7 +66,7 @@ console.log(result.value) // 'Hello, Kiko!'
 
 ## The target URL
 
-The function always receives `url`, the target of the request. You do not need `page` — or a browser — just to resolve paths against that origin:
+The function always receives `url`, the target of the request. You do not need `page`, or a browser, just to resolve paths against that origin:
 
 ```js
 const result = await microlink.function(
@@ -99,7 +99,7 @@ When your function contains a `require()` call, the runtime:
 3. Bundles everything during the build phase.
 4. Caches the result so subsequent runs with the same dependencies skip installation.
 
-You can see how long each step takes in `result.profiling.phases`. A high install value on the first run is normal — it drops to zero once cached.
+You can see how long each step takes in `result.profiling.phases`. A high install value on the first run is normal. It drops to zero once cached.
 
 ### Pin a version
 
@@ -147,6 +147,6 @@ See <Link href='/docs/guides/function/browser-interaction' children='Browser int
 
 ## See also
 
-- <Link href='/docs/guides/function/browser-interaction' children='Browser interaction' /> — Puppeteer helpers and browser automation.
-- <Link href='/docs/guides/function/profiling-and-performance' children='Profiling and performance' /> — understand execution phases and optimization.
-- <Link href='/docs/api/parameters/function' children='Function reference' /> — response shape, plan limits, and compression.
+- <Link href='/docs/guides/function/browser-interaction' children='Browser interaction' />: Puppeteer helpers and browser automation.
+- <Link href='/docs/guides/function/profiling-and-performance' children='Profiling and performance' />: understand execution phases and optimization.
+- <Link href='/docs/api/parameters/function' children='Function reference' />: response shape, plan limits, and compression.

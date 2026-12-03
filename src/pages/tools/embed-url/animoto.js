@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://animoto.com/play/cWFQVN9hCqGv7Tbb9Nn0DA',
   metaTitle: 'Animoto Embed Code Generator: Embed Slideshow Videos',
   metaDescription:
-    'Free Animoto embed code generator. Paste an Animoto video URL — get a ready-to-paste iframe player for your slideshows and marketing videos. No signup.',
+    'Free Animoto embed code generator. Paste an Animoto video URL. Get a ready-to-paste iframe player for your slideshows and marketing videos. No signup.',
   keywords: [
     'embed animoto',
     'animoto embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Animoto embed code generator',
   heroSubtitle:
-    'Paste an Animoto video URL — get a ready-to-paste iframe player for your slideshows and marketing videos.',
+    'Paste an Animoto video URL. Get a ready-to-paste iframe player for your slideshows and marketing videos.',
   howItWorksHeading: 'How to embed an Animoto video',
   howItWorksSteps: [
     {
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -65,8 +65,8 @@ If you consume Microlink from a frontend (website, SPA, mobile app):
 
 1. **Never embed your API key** in client-side code, HTML attributes, or public embed URLs.
 2. **Use a proxy** to keep the key on your server:
-   - <Link href='https://github.com/microlinkhq/proxy' children='@microlink/proxy' /> — self-hosted Node.js proxy.
-   - <Link href='https://github.com/microlinkhq/edge-proxy' children='@microlink/edge-proxy' /> — edge-deployed (Cloudflare Workers, Vercel Edge).
+   - <Link href='https://github.com/microlinkhq/proxy' children='@microlink/proxy' />: self-hosted Node.js proxy.
+   - <Link href='https://github.com/microlinkhq/edge-proxy' children='@microlink/edge-proxy' />: edge-deployed (Cloudflare Workers, Vercel Edge).
 3. **Restrict allowed domains** in your proxy configuration so only your own sites can consume your quota.
 
 See the <Link href='/docs/api/basics/authentication' children='authentication docs' /> and <Link href='/docs/guides/common/private-pages' children='private pages patterns' />.
@@ -95,8 +95,8 @@ Build observability into your integration by logging these headers:
 
 | Header | Why it matters |
 |--------|----------------|
-| `x-cache-status` | Tracks cache hit rate — low hit rates mean wasted work |
-| `x-response-time` | Tracks p50/p95 latency — spikes signal a target-site or rendering issue |
+| `x-cache-status` | Tracks cache hit rate; low hit rates mean wasted work |
+| `x-response-time` | Tracks p50/p95 latency; spikes signal a target-site or rendering issue |
 | `x-pricing-plan` | Confirms requests hit the right endpoint |
 | `x-fetch-mode` | Shows whether requests used fetch, prerender, or proxy |
 | `x-rate-limit-remaining` | Enables proactive throttling before you hit the limit |
@@ -113,5 +113,5 @@ The SDK enables compression by default. See the <Link href='/docs/api/basics/com
 
 ## See also
 
-- <Link href='/use-cases/website-screenshot/traffic-spikes' children='Screenshots under traffic spikes' /> — a production recipe for bursty screenshot workloads.
-- <Link href='/use-cases/website-to-pdf/batch-generation' children='PDFs in bulk' /> — a production recipe for batch document generation.
+- <Link href='/use-cases/website-screenshot/traffic-spikes' children='Screenshots under traffic spikes' />: a production recipe for bursty screenshot workloads.
+- <Link href='/use-cases/website-to-pdf/batch-generation' children='PDFs in bulk' />: a production recipe for batch document generation.

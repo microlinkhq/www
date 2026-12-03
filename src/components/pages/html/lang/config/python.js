@@ -15,7 +15,7 @@ const python = {
   meta: {
     title: 'Python HTML API: Get Rendered HTML from Any URL',
     description:
-      'Get the fully rendered HTML of any URL in Python with a single HTTP request — real browser rendering, selector scoping, no headless browser to run. Free to start.',
+      'Get the fully rendered HTML of any URL in Python with a single HTTP request: real browser rendering, selector scoping, no headless browser to run. Free to start.',
     structured: [
       {
         '@context': 'https://schema.org',
@@ -24,7 +24,7 @@ const python = {
         headline: 'HTML Extraction API for Python',
         name: 'HTML Extraction API for Python',
         description:
-          'A developer guide to getting the rendered HTML of any URL programmatically in Python over the Microlink REST API — request, selector scoping, JavaScript rendering, and framework integration without running a headless browser.',
+          'A developer guide to getting the rendered HTML of any URL programmatically in Python over the Microlink REST API: request, selector scoping, JavaScript rendering, and framework integration without running a headless browser.',
         url: PAGE_URL,
         inLanguage: 'en',
         proficiencyLevel: 'Beginner',
@@ -129,7 +129,7 @@ const python = {
       </>
     ),
     subtitle:
-      'Get the fully rendered HTML of any URL with one HTTP request in Python — real Chromium under the hood, none to maintain.',
+      'Get the fully rendered HTML of any URL with one HTTP request in Python. Real Chromium under the hood, none to maintain.',
     demoAlt: 'Python HTML API example',
     primaryCta: { label: 'Get your free API key', cta: 'html-python:primary' },
     secondaryCta: {
@@ -145,12 +145,12 @@ const python = {
       </>
     ),
     caption:
-      'No package and no browser — the Microlink REST API renders any URL and returns the HTML with a single HTTP GET. Here it is with urllib and json from the Python standard library.',
+      'No package and no browser. The Microlink REST API renders any URL and returns the HTML with a single HTTP GET. Here it is with urllib and json from the Python standard library.',
     steps: [
       {
         title: 'Extract any URL',
         description:
-          'A few lines with the standard library — no pip install, no Chromium download. Point it at a page and read the rendered HTML from the JSON response.',
+          'A few lines with the standard library: no pip install, no Chromium download. Point it at a page and read the rendered HTML from the JSON response.',
         code: {
           language: 'python',
           title: 'fetch.py',
@@ -173,7 +173,7 @@ print(data['html'][:15])   # '<!DOCTYPE html>'`
       {
         title: 'Scope to a selector',
         description:
-          'Return the whole document or only the subtree you need — smaller responses, less parsing and lower token cost downstream.',
+          'Return the whole document or only the subtree you need: smaller responses, less parsing and lower token cost downstream.',
         code: {
           language: 'python',
           title: 'selector.py',
@@ -190,14 +190,14 @@ params = urllib.parse.urlencode({
 with urllib.request.urlopen(f'https://api.microlink.io?{params}') as res:
     data = json.load(res)['data']
 
-# No nav, no footer — just the content you asked for
+# No nav, no footer, just the content you asked for
 print(data['html'])`
         }
       },
       {
         title: 'Render JavaScript pages',
         description:
-          'Client-rendered apps only produce their markup after JavaScript runs — prerender in a real browser and wait for it, still one request.',
+          'Client-rendered apps only produce their markup after JavaScript runs. Prerender in a real browser and wait for it, still one request.',
         code: {
           language: 'python',
           title: 'spa.py',
@@ -221,7 +221,7 @@ print(data['html'])`
       {
         title: 'Serve the raw HTML',
         description:
-          'Ask for embed=html and the API answers with text/html directly — proxy it straight to a browser or write it to a file.',
+          'Ask for embed=html and the API answers with text/html directly. Proxy it straight to a browser or write it to a file.',
         code: {
           language: 'python',
           title: 'raw.py',
@@ -248,7 +248,7 @@ with urllib.request.urlopen(f'https://api.microlink.io?{params}') as res:
       </>
     ),
     caption:
-      'A FastAPI route, a Flask endpoint, or a page archiver — the same request becomes your own rendering endpoint.',
+      'A FastAPI route, a Flask endpoint, or a page archiver: the same request becomes your own rendering endpoint.',
     examples: [
       {
         id: 'fastapi',
@@ -368,7 +368,7 @@ print(data['html'])`
         tone: 'positive',
         heading: 'Microlink for Python',
         points: [
-          'One HTTP request — no rendering infrastructure to run',
+          'One HTTP request, no rendering infrastructure to run',
           'Fully rendered HTML from managed Chromium, JS included',
           'Selector scoping to return only the subtree you need',
           'Antibot and CAPTCHA resolution handled for you',
@@ -387,8 +387,8 @@ print(data['html'])`
     ),
     caption: (
       <>
-        A REST API that feels native in Python — one call, JSON back, and at
-        home in anything from a script to a web framework. Read the{' '}
+        A REST API that feels native in Python: one call, JSON back, and at home
+        in anything from a script to a web framework. Read the{' '}
         <Link href='/docs/api/getting-started/overview'>API overview</Link> to
         go deeper.
       </>
@@ -402,17 +402,17 @@ print(data['html'])`
       {
         title: 'Standard Library Only',
         description:
-          'urllib and json ship with Python — the examples run with no pip install and no Chromium binary to manage.'
+          'urllib and json ship with Python, so the examples run with no pip install and no Chromium binary to manage.'
       },
       {
         title: 'Selector Scoping',
         description:
-          'Return the full document or a single subtree with a selector — smaller payloads and less parsing downstream.'
+          'Return the full document or a single subtree with a selector: smaller payloads and less parsing downstream.'
       },
       {
         title: 'JSON or Raw HTML',
         description:
-          'Read data.html from the JSON response, or ask for embed=html and get the document back as text/html — no JSON involved.'
+          'Read data.html from the JSON response, or ask for embed=html and get the document back as text/html, no JSON involved.'
       },
       {
         title: 'Readiness You Control',
@@ -483,7 +483,7 @@ print(data['html'])`
           <>
             <div>
               No. The examples use urllib and json from the Python standard
-              library, and rendering runs on Microlink — no Playwright, no
+              library, and rendering runs on Microlink: no Playwright, no
               Selenium, no Chromium to manage.
             </div>
           </>
@@ -496,8 +496,8 @@ print(data['html'])`
             <div>
               Use <code>waitUntil</code> to block on network idle or a fixed
               delay, and <code>waitForSelector</code> to hold the capture until
-              a specific element exists — the HTML comes back exactly when your
-              page is ready, still in one request.
+              a specific element exists, so the HTML comes back exactly when
+              your page is ready, still in one request.
             </div>
           </>
         )
@@ -508,7 +508,7 @@ print(data['html'])`
           <>
             <div>
               Yes. Add a <code>selector</code> to the extraction rule and only
-              that subtree comes back — ideal for articles, product cards or
+              that subtree comes back, ideal for articles, product cards or
               pricing tables, with smaller payloads and less parsing downstream.
             </div>
           </>
@@ -537,7 +537,7 @@ print(data['html'])`
           <>
             <div>
               Responses are cached at the edge with a sane default TTL, and you
-              control freshness per request — see the{' '}
+              control freshness per request. See the{' '}
               <Link href='/docs/api/getting-started/overview'>
                 API overview
               </Link>{' '}

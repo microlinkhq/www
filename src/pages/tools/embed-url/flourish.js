@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://public.flourish.studio/visualisation/1077576/',
   metaTitle: 'Flourish Embed Code Generator: Embed Charts & Data Stories',
   metaDescription:
-    'Free Flourish embed code generator. Paste any Flourish URL — get a ready-to-paste iframe for interactive charts, maps, and animated data stories. No signup.',
+    'Free Flourish embed code generator. Paste any Flourish URL. Get a ready-to-paste iframe for interactive charts, maps, and animated data stories. No signup.',
   keywords: [
     'embed flourish',
     'flourish embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Flourish embed code generator',
   heroSubtitle:
-    'Paste any Flourish URL — get a ready-to-paste iframe for interactive charts, maps, and animated data stories.',
+    'Paste any Flourish URL. Get a ready-to-paste iframe for interactive charts, maps, and animated data stories.',
   howItWorksHeading: 'How to embed Flourish content',
   howItWorksSteps: [
     {
       title: 'Paste a Flourish link',
       description:
-        'Copy any public.flourish.studio URL — a visualisation or a multi-step data story.'
+        'Copy any public.flourish.studio URL: a visualisation or a multi-step data story.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'All Flourish content',
       description:
-        'Works with visualisations and data stories — the tool handles all Flourish URL formats.'
+        'Works with visualisations and data stories. The tool handles all Flourish URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -66,7 +66,7 @@ const data = {
     {
       title: 'Interactive visualizations',
       description:
-        'Get the live Flourish embed — tooltips, animations, and bar chart races all play in place.'
+        'Get the live Flourish embed: tooltips, animations, and bar chart races all play in place.'
     },
     {
       title: 'Charts, maps & stories',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

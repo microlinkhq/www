@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://framatube.org/w/c6k7T4uP7b59nvEojjwKw4',
   metaTitle: 'Framatube Embed Code Generator: Embed PeerTube Videos',
   metaDescription:
-    'Free Framatube embed code generator. Paste any framatube.org video URL — get a ready-to-paste iframe player for this decentralized PeerTube instance. No signup.',
+    'Free Framatube embed code generator. Paste any framatube.org video URL. Get a ready-to-paste iframe player for this decentralized PeerTube instance. No signup.',
   keywords: [
     'embed framatube',
     'framatube embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Framatube embed code generator',
   heroSubtitle:
-    'Paste any Framatube video URL — get a ready-to-paste iframe player for this open-source, decentralized PeerTube instance.',
+    'Paste any Framatube video URL. Get a ready-to-paste iframe player for this open-source, decentralized PeerTube instance.',
   howItWorksHeading: 'How to embed a Framatube video',
   howItWorksSteps: [
     {
       title: 'Paste a Framatube link',
       description:
-        'Copy any framatube.org video link — including watch URLs like framatube.org/w/ shared from the PeerTube player.'
+        'Copy any framatube.org video link, including watch URLs like framatube.org/w/ shared from the PeerTube player.'
     },
     {
       title: 'Get the embed code',
@@ -103,7 +103,7 @@ const data = {
     {
       question: 'What is Framatube?',
       answer:
-        "Framatube is Framasoft's PeerTube instance — a free, open-source, decentralized video platform that hosts videos without ads or tracking."
+        "Framatube is Framasoft's PeerTube instance: a free, open-source, decentralized video platform that hosts videos without ads or tracking."
     },
     {
       question: 'Can I embed unlisted or private Framatube videos?',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

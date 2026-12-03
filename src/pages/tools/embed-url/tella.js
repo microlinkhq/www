@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.tella.tv',
   metaTitle: 'Tella Embed Code Generator: Embed Demo & Screen Recordings',
   metaDescription:
-    'Free Tella embed code generator. Paste any Tella URL — get a ready-to-paste player for screen recordings, demos, and explainer videos. No signup.',
+    'Free Tella embed code generator. Paste any Tella URL. Get a ready-to-paste player for screen recordings, demos, and explainer videos. No signup.',
   keywords: [
     'embed tella',
     'tella embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Tella embed code generator',
   heroSubtitle:
-    'Paste any Tella URL — get a ready-to-paste player for screen recordings, demos, and explainer videos.',
+    'Paste any Tella URL. Get a ready-to-paste player for screen recordings, demos, and explainer videos.',
   howItWorksHeading: 'How to embed Tella videos',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

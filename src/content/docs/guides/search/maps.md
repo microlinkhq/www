@@ -5,7 +5,7 @@ description: 'Detailed place data with ratings, hours, and pricing. Use it when 
 
 import { Link } from 'components/elements/Link'
 
-Detailed place data with ratings, hours, and pricing. Use it when you need richer metadata than <Link href='/docs/guides/search/places' children='Places' /> provides — opening hours, price levels, place types, and thumbnails.
+Detailed place data with ratings, hours, and pricing. Use it when you need richer metadata than <Link href='/docs/guides/search/places' children='Places' /> provides: opening hours, price levels, place types, and thumbnails.
 
 ```js
 const page = await microlink.search('restaurants madrid', { type: 'maps' })
@@ -65,5 +65,5 @@ page.results[0]
 
 ## See also
 
-- <Link href='/docs/guides/search/places' children='Places' /> — simpler local listings when you only need addresses and coordinates.
-- <Link href='/docs/guides/search/patterns' children='Integration patterns' /> — entity and local lookup workflows.
+- <Link href='/docs/guides/search/places' children='Places' />: simpler local listings when you only need addresses and coordinates.
+- <Link href='/docs/guides/search/patterns' children='Integration patterns' />: entity and local lookup workflows.

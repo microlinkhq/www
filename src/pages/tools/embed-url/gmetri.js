@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://gmetri_demo.gmetri.com/gmetri_event_vr_public',
   metaTitle: 'GMetri Embed Code Generator: Embed VR & 3D XR Experiences',
   metaDescription:
-    'Free GMetri embed code generator. Paste a GMetri experience URL — get a ready-to-paste iframe for VR, 3D, and interactive XR experiences. No signup.',
+    'Free GMetri embed code generator. Paste a GMetri experience URL. Get a ready-to-paste iframe for VR, 3D, and interactive XR experiences. No signup.',
   keywords: [
     'embed gmetri',
     'gmetri embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'GMetri embed code generator',
   heroSubtitle:
-    'Paste a GMetri experience URL — get a ready-to-paste iframe for VR, 3D, and interactive XR experiences.',
+    'Paste a GMetri experience URL. Get a ready-to-paste iframe for VR, 3D, and interactive XR experiences.',
   howItWorksHeading: 'How to embed a GMetri experience',
   howItWorksSteps: [
     {
@@ -97,7 +97,7 @@ const data = {
         'Interactive VR, 3D, 360, and other XR experiences created and published on the GMetri platform.'
     },
     {
-      question: 'My experience is private — will it embed?',
+      question: 'My experience is private. Will it embed?',
       answer:
         'The deployment must have its Public option turned on to embed. Otherwise the tool falls back to a styled preview card with the available metadata.'
     },
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

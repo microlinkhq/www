@@ -1,6 +1,6 @@
 ---
 title: 'URL to HTML'
-description: 'Use Microlink API to fetch, render, and return HTML from any URL — a web page, a PDF, or a docx, xlsx, or pptx document — either as JSON or as a direct HTML response.'
+description: 'Fetch, render, and return HTML from any URL (a web page, a PDF, or a docx, xlsx, or pptx document) with Microlink API, as JSON or as a direct HTML response.'
 ---
 
 import { Figcaption } from 'components/markdown/Figcaption'

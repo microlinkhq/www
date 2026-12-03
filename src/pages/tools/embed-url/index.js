@@ -32,16 +32,16 @@ const FEATURES_LIST = [
   {
     title: 'Real provider players',
     description:
-      "YouTube, Spotify, Vimeo, X, Figma and 300+ more — get the site's actual interactive embed, ready to paste."
+      "YouTube, Spotify, Vimeo, X, Figma and 300+ more: get the site's actual interactive embed, ready to paste."
   },
   {
     title: 'Customize without code',
     description:
-      'Click any text in the preview to edit it. Switch card styles, fonts, and colors with toggles — no CSS to write.'
+      'Click any text in the preview to edit it. Switch card styles, fonts, and colors with toggles. No CSS to write.'
   },
   {
     title: 'Free, no signup, no key',
-    description: `Generate up to ${KEYLESS_REQUESTS_PER_DAY} embeds per day for free. No account, no API key, no watermark — paste the HTML and go.`
+    description: `Generate up to ${KEYLESS_REQUESTS_PER_DAY} embeds per day for free. No account, no API key, no watermark. Paste the HTML and go.`
   }
 ]
 
@@ -50,7 +50,7 @@ const HOW_IT_WORKS = [
     icon: Globe,
     title: 'Paste a link',
     description:
-      'YouTube, Tiktok, Figma, a blog post, a tweet — drop in any URL and the preview loads instantly.'
+      'YouTube, Tiktok, Figma, a blog post, a tweet: drop in any URL and the preview loads instantly.'
   },
   {
     icon: Code,
@@ -76,8 +76,8 @@ const REASON_TO_USE = [
     title: '300+ supported sites',
     description: (
       <>
-        YouTube, Spotify, Vimeo, X, Figma, TikTok, CodePen, and hundreds more —
-        browse <Link href='/embed/providers'>popular providers</Link> or see the
+        YouTube, Spotify, Vimeo, X, Figma, TikTok, CodePen, and hundreds more.
+        Browse <Link href='/embed/providers'>popular providers</Link> or see the
         full{' '}
         <Link href='/docs/api/parameters/iframe/#providers-supported'>
           provider list
@@ -95,7 +95,7 @@ const REASON_TO_USE = [
     title: 'Style it to match your site',
     description: (
       <>
-        Pick a card layout, theme the colors, set fonts and borders — no CSS.
+        Pick a card layout, theme the colors, set fonts and borders. No CSS.
         Power users can drop in the{' '}
         <Link href='/docs/guides/embed/sdk'>Microlink Embed SDK</Link> for full
         control.
@@ -110,7 +110,7 @@ const REASON_TO_USE = [
     title: 'API for your app',
     description: (
       <>
-        Built on the <Link href='/embed'>Microlink Embed API</Link> — call the
+        Built on the <Link href='/embed'>Microlink Embed API</Link>. Call the
         same endpoint from any backend or edge runtime, or through the{' '}
         <Link href='/integrations/sdk'>Microlink SDK</Link>.
       </>
@@ -125,7 +125,7 @@ const USE_CASES = [
       'Embed YouTube tutorials, CodeSandbox demos, Figma boards inline',
       'Drop iframe HTML directly into MDX or Markdown',
       'Keep previews consistent across your docs site',
-      'No per-provider integration — one snippet pattern'
+      'No per-provider integration, one snippet pattern'
     ],
     link: {
       href: '/embed',
@@ -192,7 +192,7 @@ const Hero = () => (
         maxWidth: layout.large
       })}
     >
-      Turn any URL into an iframe embed or a custom preview card — copy the HTML
+      Turn any URL into an iframe embed or a custom preview card. Copy the HTML
       and paste it anywhere.
     </Caption>
   </Flex>
@@ -244,7 +244,7 @@ const Explanation = () => (
       <Text
         css={theme({ fontSize: 2, color: 'black80', lineHeight: 2, mt: 2 })}
       >
-        This tool runs on the <Link href='/embed'>Microlink Embed API</Link> —
+        This tool runs on the <Link href='/embed'>Microlink Embed API</Link>,
         the same infrastructure powering rich previews and iframe embeds at
         scale. Free for everyday use, no credit card.
       </Text>
@@ -390,8 +390,8 @@ const ProductInformation = () => (
           <>
             <div>
               An embed code generator turns a URL into ready-to-paste HTML so a
-              link appears as a rich preview — an interactive iframe player, a
-              card with the page's title, image, and description, or both —
+              link appears as a rich preview (an interactive iframe player, a
+              card with the page's title, image, and description, or both)
               instead of a plain text link.
             </div>
             <div>
@@ -415,7 +415,7 @@ const ProductInformation = () => (
             </div>
             <div>
               For sites without an iframe, the generator falls back to a
-              customizable preview card — same one-click copy.
+              customizable preview card, same one-click copy.
             </div>
           </>
         )
@@ -431,8 +431,8 @@ const ProductInformation = () => (
             </div>
             <div>
               This embed code generator detects the provider's real embed
-              endpoint via oEmbed for 300+ supported sites — YouTube, Spotify,
-              Vimeo, X, TikTok, Figma, CodePen and more — so the iframe actually
+              endpoint via oEmbed for 300+ supported sites (YouTube, Spotify,
+              Vimeo, X, TikTok, Figma, CodePen and more), so the iframe actually
               works. When no embed is available, it returns a styled preview
               card instead of a broken frame.
             </div>
@@ -445,8 +445,8 @@ const ProductInformation = () => (
           <>
             <div>
               Paste any link and the tool generates a ready-to-paste HTML
-              snippet. For sites with an interactive embed — YouTube, Spotify,
-              Figma, X, and 300+ more — you get the provider's real player. For
+              snippet. For sites with an interactive embed (YouTube, Spotify,
+              Figma, X, and 300+ more), you get the provider's real player. For
               everything else, you get a clean preview card.
             </div>
             <div>
@@ -463,13 +463,13 @@ const ProductInformation = () => (
         answer: (
           <>
             <div>
-              Yes — switch to <strong>Card</strong> mode and the customization
+              Yes. Switch to <strong>Card</strong> mode and the customization
               panel appears. Pick a layout (Standard, Wide, Compact), choose
               light or dark theme, tweak colors, fonts, sizes, and borders.
             </div>
             <div>
-              You can also <strong>click any text</strong> in the preview — the
-              title, description, site name, or author — and edit it inline. The
+              You can also <strong>click any text</strong> in the preview (the
+              title, description, site name, or author) and edit it inline. The
               HTML snippet updates as you go.
             </div>
           </>
@@ -485,12 +485,12 @@ const ProductInformation = () => (
               <Link href='/docs/guides/embed/iframe'>
                 <code>iframe.html</code> field
               </Link>{' '}
-              with the provider's real player markup — YouTube, Spotify, Vimeo,
+              with the provider's real player markup: YouTube, Spotify, Vimeo,
               X, TikTok, Figma, and the rest.
             </div>
             <div>
-              No per-provider URL gymnastics — Microlink normalizes oEmbed
-              across 300+ supported sites.
+              No per-provider URL gymnastics. Microlink normalizes oEmbed across
+              300+ supported sites.
             </div>
           </>
         )
@@ -511,8 +511,8 @@ const ProductInformation = () => (
               See the{' '}
               <Link href='/docs/api/parameters/iframe/#providers-supported'>
                 full provider list
-              </Link>{' '}
-              — it grows automatically, no SDK upgrade needed.
+              </Link>
+              . It grows automatically, no SDK upgrade needed.
             </div>
           </>
         )
@@ -525,7 +525,7 @@ const ProductInformation = () => (
               The tool falls back to a Microlink Embed SDK card and gives you a
               vanilla HTML snippet that includes the{' '}
               <code>microlink.min.js</code> script from jsDelivr. Paste it
-              anywhere — the SDK upgrades the link into a card on page load.
+              anywhere. The SDK upgrades the link into a card on page load.
             </div>
             <div>
               For React, drop in the{' '}
@@ -547,8 +547,8 @@ const ProductInformation = () => (
             </div>
             <div>
               For more control, fetch the metadata directly and build your own
-              card — see the{' '}
-              <Link href='/docs/guides/embed/sdk'>SDK guide</Link>.
+              card. See the <Link href='/docs/guides/embed/sdk'>SDK guide</Link>
+              .
             </div>
           </>
         )
@@ -558,7 +558,7 @@ const ProductInformation = () => (
         answer: (
           <>
             <div>
-              Microlink can capture a screenshot on demand — pass{' '}
+              Microlink can capture a screenshot on demand: pass{' '}
               <code>screenshot=true</code> and the response includes a{' '}
               <code>screenshot.url</code> you can use as the fallback image.
               Every URL ends up with a usable visual.
@@ -575,7 +575,7 @@ const ProductInformation = () => (
         answer: (
           <>
             <div>
-              Yes — {KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no
+              Yes. {KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no
               credit card. Cached responses are served instantly from{' '}
               {CDN_EDGES} Cloudflare edge nodes and don't count against your
               limit.
@@ -594,7 +594,7 @@ const ProductInformation = () => (
           <>
             <div>
               Yes. This tool is built on the{' '}
-              <Link href='/embed'>Microlink Embed API</Link> — a plain HTTPS GET
+              <Link href='/embed'>Microlink Embed API</Link>, a plain HTTPS GET
               endpoint. Call it from any backend, edge runtime, browser, or
               static site.
             </div>
@@ -617,7 +617,7 @@ export const Head = () => (
   <Meta
     title='Embed Code Generator: Embed any URL as an Iframe or Card'
     noSuffix
-    description='Free embed code generator. Paste any URL — get a ready-to-paste iframe or custom preview card. Works for YouTube, Spotify, X, Figma, and 300+ providers. No signup.'
+    description='Free embed code generator. Paste any URL. Get a ready-to-paste iframe or custom preview card. Works for YouTube, Spotify, X, Figma, and 300+ providers. No signup.'
     structured={[
       {
         '@context': 'https://schema.org',
@@ -625,7 +625,7 @@ export const Head = () => (
         '@id': 'https://microlink.io/tools/embed-url',
         name: 'Embed Code Generator',
         description:
-          'Free embed code generator. Paste any URL — get a ready-to-paste iframe or custom preview card. Works for YouTube, Spotify, X, Figma, and 300+ providers. No signup.',
+          'Free embed code generator. Paste any URL. Get a ready-to-paste iframe or custom preview card. Works for YouTube, Spotify, X, Figma, and 300+ providers. No signup.',
         url: 'https://microlink.io/tools/embed-url',
         applicationCategory: ['DeveloperApplication', 'UtilitiesApplication'],
         keywords: [
@@ -673,7 +673,7 @@ export const Head = () => (
             name: 'What is an embed code generator?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: "An embed code generator turns a URL into ready-to-paste HTML so a link appears as a rich preview — an interactive iframe player, a card with the page's title, image, and description, or both — instead of a plain text link. This tool is a free embed code generator that works for any URL."
+              text: "An embed code generator turns a URL into ready-to-paste HTML so a link appears as a rich preview (an interactive iframe player, a card with the page's title, image, and description, or both) instead of a plain text link. This tool is a free embed code generator that works for any URL."
             }
           },
           {
@@ -705,7 +705,7 @@ export const Head = () => (
             name: 'How does the iframe parameter work?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: "Pass &iframe on the Microlink API request. The response includes an iframe.html field with the provider's real player markup — YouTube, Spotify, Vimeo, X, TikTok, Figma, and the rest. Microlink normalizes oEmbed across 300+ supported sites."
+              text: "Pass &iframe on the Microlink API request. The response includes an iframe.html field with the provider's real player markup: YouTube, Spotify, Vimeo, X, TikTok, Figma, and the rest. Microlink normalizes oEmbed across 300+ supported sites."
             }
           },
           {
@@ -713,7 +713,7 @@ export const Head = () => (
             name: 'What happens if a URL has no iframe?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'The tool falls back to a Microlink Embed SDK card and gives you a vanilla HTML snippet that includes microlink.min.js from jsDelivr. Paste it anywhere — the SDK upgrades the link into a card on page load.'
+              text: 'The tool falls back to a Microlink Embed SDK card and gives you a vanilla HTML snippet that includes microlink.min.js from jsDelivr. Paste it anywhere. The SDK upgrades the link into a card on page load.'
             }
           },
           {
@@ -721,7 +721,7 @@ export const Head = () => (
             name: 'Is the embed code generator free?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Cached responses are served instantly from ${CDN_EDGES} Cloudflare edge nodes and don't count against your limit. Building an app or an AI agent? Use the Embed API with a developer API key to generate embeds from your code.`
+              text: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Cached responses are served instantly from ${CDN_EDGES} Cloudflare edge nodes and don't count against your limit. Building an app or an AI agent? Use the Embed API with a developer API key to generate embeds from your code.`
             }
           }
         ]
@@ -744,7 +744,7 @@ const EmbedUrlPage = () => (
     <Explanation />
     <UseCases
       title='What you can do with the embed link generator'
-      caption='From documentation sites to newsletters to product dashboards — embedding URLs powers content workflows across every team.'
+      caption='From documentation sites to newsletters to product dashboards, embedding URLs powers content workflows across every team.'
       useCases={USE_CASES}
     />
     <Banner />
@@ -767,7 +767,7 @@ const EmbedUrlPage = () => (
       }
       caption={
         <>
-          One API to embed any URL — iframe HTML when supported, Microlink Embed
+          One API to embed any URL: iframe HTML when supported, Microlink Embed
           SDK card otherwise. See the <Link href='/embed'>embed landing</Link>{' '}
           for the full picture.
         </>

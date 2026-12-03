@@ -13,7 +13,7 @@ export const META = {
 export const HERO = {
   title: 'Antibot Detection',
   tag: 'PRO',
-  description: `Know exactly who blocked your request and why. Microlink detects antibot and CAPTCHA challenges from ${PROVIDERS_COVERED} providers using response signals — then you can decide what to do next.`
+  description: `Know exactly who blocked your request and why. Microlink detects antibot and CAPTCHA challenges from ${PROVIDERS_COVERED} providers using response signals. Then you can decide what to do next.`
 }
 
 export const HOW = {
@@ -23,16 +23,16 @@ export const HOW = {
   body: (
     <>
       At a high level, Microlink classifies challenge responses using the HTTP
-      response itself — no headless browser required for detection. Each
-      provider leaves a distinct combination of signals. Providers are checked
-      in priority order; the first match wins.
+      response itself, no headless browser required for detection. Each provider
+      leaves a distinct combination of signals. Providers are checked in
+      priority order; the first match wins.
     </>
   ),
   bullets: [
-    'HTTP status patterns — LinkedIn can return 999; Reddit can return 403 on challenge flows',
-    'Known challenge signatures — CAPTCHA widgets, interstitial templates, verification scripts',
-    'Response headers and body markers — mitigation headers, challenge tokens, provider script references',
-    'Provider-specific fingerprints — for example Cloudflare commonly surfaces cf-mitigated: challenge'
+    'HTTP status patterns: LinkedIn can return 999; Reddit can return 403 on challenge flows',
+    'Known challenge signatures: CAPTCHA widgets, interstitial templates, verification scripts',
+    'Response headers and body markers: mitigation headers, challenge tokens, provider script references',
+    'Provider-specific fingerprints: for example Cloudflare commonly surfaces cf-mitigated: challenge'
   ]
 }
 
@@ -84,7 +84,7 @@ export const TOC = [
 export const FAQ_ITEMS = faqFromItems([
   {
     question: 'What does antibot detection tell me?',
-    text: `Whether a response is an antibot or CAPTCHA challenge, which of ${PROVIDERS_COVERED} providers triggered it, and which signal matched — so you can choose the right next step instead of treating every failure the same.`
+    text: `Whether a response is an antibot or CAPTCHA challenge, which of ${PROVIDERS_COVERED} providers triggered it, and which signal matched, so you can choose the right next step instead of treating every failure the same.`
   },
   {
     question: 'Why does naming the provider matter?',

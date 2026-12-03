@@ -52,7 +52,7 @@ Remove the default white background with `screenshot.omitBackground`:
 
 <MultiCodeEditorInteractive height={220} mqlCode={{ url: 'https://example.com', screenshot: { omitBackground: true }, meta: false }} />
 
-<Figcaption>Combine with <code>type: 'png'</code> (the default) — JPEG does not support transparency.</Figcaption>
+<Figcaption>Combine with <code>type: 'png'</code> (the default). JPEG does not support transparency.</Figcaption>
 
 This is useful when the target page has transparent or semi-transparent areas and you want to preserve them, for example when capturing a logo or UI component to composite over a custom background.
 
@@ -75,8 +75,8 @@ The `screenshot.overlay` parameter wraps your screenshot in a realistic browser 
 
 The `overlay` object accepts two properties:
 
-- **`browser`** — the window chrome theme: `'light'` or `'dark'`.
-- **`background`** — supports hex/rgb/rgba colors, CSS gradients, or image URLs.
+- **`browser`**: the window chrome theme: `'light'` or `'dark'`.
+- **`background`**: supports hex/rgb/rgba colors, CSS gradients, or image URLs.
 
 Use it when the screenshot itself is not enough and you want a presentation-ready asset for docs, social cards, announcements, or landing pages.
 
@@ -105,4 +105,4 @@ You can further customize the appearance by combining it with [styles](/docs/api
 
 ## Next step
 
-Learn how to control the browser environment — viewport, device emulation, and color scheme — in [browser settings](/docs/guides/screenshot/browser-settings).
+Learn how to control the browser environment (viewport, device emulation, and color scheme) in [browser settings](/docs/guides/screenshot/browser-settings).

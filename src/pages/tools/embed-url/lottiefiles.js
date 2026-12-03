@@ -10,7 +10,7 @@ const data = {
     'https://lottiefiles.com/free-animation/animated-play-button-Dd3YRSY70M',
   metaTitle: 'LottieFiles Embed Code Generator: Embed Lottie Animations',
   metaDescription:
-    'Free LottieFiles embed code generator. Paste any LottieFiles animation URL — get ready-to-paste HTML to embed lightweight, scalable Lottie motion graphics. No signup.',
+    'Free LottieFiles embed code generator. Paste any LottieFiles animation URL. Get ready-to-paste HTML to embed lightweight, scalable Lottie motion graphics. No signup.',
   keywords: [
     'embed lottiefiles',
     'lottiefiles embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'LottieFiles embed code generator',
   heroSubtitle:
-    'Paste any LottieFiles animation URL — get ready-to-paste HTML to embed lightweight, scalable Lottie motion graphics on your site.',
+    'Paste any LottieFiles animation URL. Get ready-to-paste HTML to embed lightweight, scalable Lottie motion graphics on your site.',
   howItWorksHeading: 'How to embed a LottieFiles animation',
   howItWorksSteps: [
     {
       title: 'Paste a LottieFiles link',
       description:
-        'Copy a public animation URL from lottiefiles.com — free-animation pages and shared animation links both work.'
+        'Copy a public animation URL from lottiefiles.com: free-animation pages and shared animation links both work.'
     },
     {
       title: 'Get the embed code',
@@ -103,7 +103,7 @@ const data = {
     {
       question: 'What kind of content can I embed from LottieFiles?',
       answer:
-        'Lottie animations — the lightweight, vector-based motion graphics used for icons, loaders, illustrations, and UI effects on web and apps.'
+        'Lottie animations: the lightweight, vector-based motion graphics used for icons, loaders, illustrations, and UI effects on web and apps.'
     },
     {
       question: 'Can I embed a private animation?',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

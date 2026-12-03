@@ -11,17 +11,17 @@ const technologies = await microlink.technologies('https://microlink.io')
 
 It resolves to an array with one object per detected technology:
 
-- **`name`** — the normalized name, e.g. `'Cloudflare'`.
-- **`confidence`** — how sure the detection is, from `0` to `100`.
-- **`logo`** — the technology logo as a URL.
-- **`url`** — the technology's website.
-- **`categories`** — keywords grouping similar technologies, e.g. `['CDN']`.
+- **`name`**: the normalized name, e.g. `'Cloudflare'`.
+- **`confidence`**: how sure the detection is, from `0` to `100`.
+- **`logo`**: the technology logo as a URL.
+- **`url`**: the technology's website.
+- **`categories`**: keywords grouping similar technologies, e.g. `['CDN']`.
 
 ```js
 const technologies = await microlink.technologies('https://vercel.com')
 
 for (const { name, confidence, categories } of technologies) {
-  console.log(`${name} (${confidence}%) — ${categories.join(', ')}`)
+  console.log(`${name} (${confidence}%): ${categories.join(', ')}`)
 }
 ```
 

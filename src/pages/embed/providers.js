@@ -2009,7 +2009,7 @@ const ProviderGrid = () => {
         <Flex css={theme({ justifyContent: 'center', pt: 4 })}>
           <Text css={theme({ fontSize: 1, color: 'black50' })}>
             No providers match "{search}". Try the{' '}
-            <Link href='/tools/embed-url'>universal embed tool</Link> — it works
+            <Link href='/tools/embed-url'>universal embed tool</Link>. It works
             for any URL.
           </Text>
         </Flex>
@@ -2036,7 +2036,7 @@ const CatchAll = () => (
       })}
     >
       The <Link href='/tools/embed-url'>universal embed tool</Link> works for
-      any URL — 300+ oEmbed providers and a fallback card for everything else.
+      any URL: 300+ oEmbed providers and a fallback card for everything else.
     </Caption>
     <Box
       css={theme({
@@ -2072,7 +2072,7 @@ const ProductInformation = () => (
             <div>
               Over 300 verified oEmbed providers are supported, including
               YouTube, Instagram, Twitter / X, TikTok, Figma, Spotify, and many
-              more. The list grows automatically — no SDK upgrade needed.
+              more. The list grows automatically, no SDK upgrade needed.
             </div>
           </>
         )
@@ -2086,7 +2086,7 @@ const ProductInformation = () => (
               <Link href='/tools/embed-url'>
                 universal embed code generator
               </Link>
-              . It works for any URL — if the site supports oEmbed, you get the
+              . It works for any URL. If the site supports oEmbed, you get the
               native player. Otherwise, you get a styled preview card.
             </div>
           </>
@@ -2125,7 +2125,7 @@ export const Head = () => (
   <Meta
     title='Embed Code Providers: 300+ Supported Sites'
     noSuffix
-    description='Browse 300+ supported embed providers. Generate embed code for YouTube, Instagram, Twitter, TikTok, Figma, and more — free, no signup.'
+    description='Browse 300+ supported embed providers. Generate embed code for YouTube, Instagram, Twitter, TikTok, Figma, and more. Free, no signup.'
     structured={[
       {
         '@context': 'https://schema.org',
@@ -2168,7 +2168,7 @@ export const Head = () => (
             name: 'What if my provider is not listed?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Use the universal embed code generator. It works for any URL — if the site supports oEmbed, you get the native player. Otherwise, you get a styled preview card.'
+              text: 'Use the universal embed code generator. It works for any URL. If the site supports oEmbed, you get the native player. Otherwise, you get a styled preview card.'
             }
           },
           {

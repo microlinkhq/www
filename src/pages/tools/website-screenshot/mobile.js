@@ -157,7 +157,7 @@ const FEATURES_LIST = [
   {
     title: 'Real Device Viewports',
     description:
-      'Emulate exact CSS viewport dimensions of popular smartphones. iPhone, Samsung Galaxy, and Pixel — accurate mobile rendering without owning the hardware.'
+      'Emulate exact CSS viewport dimensions of popular smartphones (iPhone, Samsung Galaxy, and Pixel). Accurate mobile rendering without owning the hardware.'
   },
   {
     title: 'Instant Mobile Captures',
@@ -166,7 +166,7 @@ const FEATURES_LIST = [
   {
     title: 'Mobile Screenshot API',
     description:
-      'Automate mobile screenshots at scale with a simple REST API. Pass any viewport, device flag, and orientation — no headless browser setup required.'
+      'Automate mobile screenshots at scale with a simple REST API. Pass any viewport, device flag, and orientation. No headless browser setup required.'
   }
 ]
 
@@ -829,7 +829,7 @@ const USE_CASES = [
     content: (
       <>
         Document landing page performance, track competitor changes, and build
-        visual audit reports — all from a mobile screenshot online tool that
+        visual audit reports, all from a mobile screenshot online tool that
         requires no installs or configuration.
         <br />
         <br />
@@ -921,7 +921,7 @@ const ProductInformation = () => (
               Yes! You can take up to{' '}
               <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;mobile screenshots per day</b>{' '}
               for free, with no credit card required. Free screenshots include
-              all features — phone emulation, full-page capture, portrait and
+              all features: phone emulation, full-page capture, portrait and
               landscape modes, and multiple formats.
             </div>
             <div>
@@ -1020,7 +1020,7 @@ const ProductInformation = () => (
               A viewport screenshot captures only the visible area of the screen
               (what you'd see without scrolling). A full page screen capture
               mobile screenshot stitches together the entire page from top to
-              bottom — ideal for documenting long pages. Try the{' '}
+              bottom, ideal for documenting long pages. Try the{' '}
               <Link href='/tools/website-screenshot/full-page'>
                 full page screenshot tool
               </Link>{' '}
@@ -1089,7 +1089,7 @@ export const Head = () => (
             name: 'Is this mobile screenshot tool really free?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Yes! You can take up to ${KEYLESS_REQUESTS_PER_DAY} mobile screenshots per day for free, with no credit card required. Free screenshots include all features — phone emulation, full-page capture, portrait and landscape modes, and multiple formats. Building an app or an AI agent? Use the Screenshot API with a developer API key to take screenshots from your code.`
+              text: `Yes! You can take up to ${KEYLESS_REQUESTS_PER_DAY} mobile screenshots per day for free, with no credit card required. Free screenshots include all features: phone emulation, full-page capture, portrait and landscape modes, and multiple formats. Building an app or an AI agent? Use the Screenshot API with a developer API key to take screenshots from your code.`
             }
           },
           {

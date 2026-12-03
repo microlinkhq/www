@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://d.tube/watch/XSZsGcPNdoAEraL8FNq3uF',
   metaTitle: 'DTube Embed Code Generator: Embed Videos & Channels',
   metaDescription:
-    'Free DTube embed code generator. Paste any d.tube URL — get a ready-to-paste embed for decentralized videos and channels, or a preview card. No signup.',
+    'Free DTube embed code generator. Paste any d.tube URL. Get a ready-to-paste embed for decentralized videos and channels, or a preview card. No signup.',
   keywords: [
     'embed dtube',
     'dtube embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'DTube embed code generator',
   heroSubtitle:
-    'Paste any DTube URL — get a ready-to-paste embed for decentralized videos and channels.',
+    'Paste any DTube URL. Get a ready-to-paste embed for decentralized videos and channels.',
   howItWorksHeading: 'How to embed a DTube video',
   howItWorksSteps: [
     {
       title: 'Paste a DTube link',
       description:
-        'Copy any d.tube URL — individual videos and channel pages both work.'
+        'Copy any d.tube URL: individual videos and channel pages both work.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'Videos and channels',
       description:
-        'Works with individual DTube videos and channel pages — the tool handles the d.tube URL formats.'
+        'Works with individual DTube videos and channel pages. The tool handles the d.tube URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'Decentralized video',
       description:
-        'DTube videos are hosted on a peer-to-peer network — the generated embed loads the same player viewers see on d.tube.'
+        'DTube videos are hosted on a peer-to-peer network. The generated embed loads the same player viewers see on d.tube.'
     },
     {
       title: 'Preview card fallback',
@@ -94,7 +94,7 @@ const data = {
     {
       question: 'Can I embed a DTube channel?',
       answer:
-        'Yes. Both individual videos and channel pages are supported — paste the d.tube URL and the tool detects the content type.'
+        'Yes. Both individual videos and channel pages are supported. Paste the d.tube URL and the tool detects the content type.'
     },
     {
       question: 'What is DTube?',
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

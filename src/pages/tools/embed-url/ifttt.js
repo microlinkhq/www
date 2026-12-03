@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://ifttt.com/applets/GZfEAKpW-help-me-build-an-applet',
   metaTitle: 'IFTTT Embed Code Generator: Embed Applets & Services',
   metaDescription:
-    'Free IFTTT embed code generator. Paste a public Applet or service URL — get a styled preview card with the Applet title, description, and image. No signup.',
+    'Free IFTTT embed code generator. Paste a public Applet or service URL and get a styled preview card with the Applet title, description, and image. No signup.',
   keywords: [
     'embed ifttt',
     'ifttt embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'IFTTT embed code generator',
   heroSubtitle:
-    'Paste a public IFTTT Applet or service URL — get a clean preview card you can paste anywhere.',
+    'Paste a public IFTTT Applet or service URL and get a clean preview card you can paste anywhere.',
   howItWorksHeading: 'How to embed an IFTTT Applet',
   howItWorksSteps: [
     {
       title: 'Paste an IFTTT link',
       description:
-        'Copy a public ifttt.com URL — an Applet page (ifttt.com/applets/…) or a service page like ifttt.com/google_sheets.'
+        'Copy a public ifttt.com URL: an Applet page (ifttt.com/applets/…) or a service page like ifttt.com/google_sheets.'
     },
     {
       title: 'Get the embed code',
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any public IFTTT Applet or service link and get a ready-to-paste preview card — no metadata wrangling.'
+        'Paste any public IFTTT Applet or service link. Get a ready-to-paste preview card, no metadata wrangling.'
     },
     {
       title: 'Applets and services',
@@ -98,7 +98,7 @@ const data = {
     {
       question: 'Can I embed an IFTTT service page?',
       answer:
-        'Yes. Service pages such as ifttt.com/google_sheets work too — the card uses the service name, description, and icon.'
+        'Yes. Service pages such as ifttt.com/google_sheets work too. The card uses the service name, description, and icon.'
     },
     {
       question: 'What if the Applet is private?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

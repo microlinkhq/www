@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://namchey.com',
   metaTitle: 'Namchey Embed Code Generator: Embed Namchey Pages',
   metaDescription:
-    'Free Namchey embed code generator. Paste any Namchey URL — get a ready-to-paste embed or preview card for pages and shared content. No signup.',
+    'Free Namchey embed code generator. Paste any Namchey URL. Get a ready-to-paste embed or preview card for pages and shared content. No signup.',
   keywords: [
     'embed namchey',
     'namchey embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Namchey embed code generator',
   heroSubtitle:
-    'Paste any Namchey URL — get a ready-to-paste embed or preview card for pages and shared content.',
+    'Paste any Namchey URL. Get a ready-to-paste embed or preview card for pages and shared content.',
   howItWorksHeading: 'How to embed Namchey content',
   howItWorksSteps: [
     {
@@ -97,7 +97,7 @@ const data = {
     {
       question: 'Do I need a Namchey account to embed a link?',
       answer:
-        'No account is required — just paste a public Namchey URL and generate the code.'
+        'No account is required. Just paste a public Namchey URL and generate the code.'
     },
     {
       question: 'What if the Namchey page is private?',
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

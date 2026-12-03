@@ -66,7 +66,7 @@ A good pattern is to start with a `device` preset, then override only the viewpo
   meta: false
 }} />
 
-<Figcaption>Same default viewport but at half the pixel density — useful for faster, lighter screenshots.</Figcaption>
+<Figcaption>Same default viewport but at half the pixel density, useful for faster, lighter screenshots.</Figcaption>
 
 ## Color scheme (dark mode)
 
@@ -80,7 +80,7 @@ Supported values:
 
 | Value | Effect |
 |-------|--------|
-| `'no-preference'` | Default — uses the site's default scheme |
+| `'no-preference'` | Default: uses the site's default scheme |
 | `'light'` | Forces light mode |
 | `'dark'` | Forces dark mode |
 
@@ -92,7 +92,7 @@ The `mediaType` parameter controls which CSS media rules are applied:
 
 <MultiCodeEditorInteractive height={210} mqlCode={{ url: 'https://en.wikipedia.org/wiki/Bob_Dylan', screenshot: true, mediaType: 'print', meta: false }} />
 
-<Figcaption>The <code>'print'</code> media type activates print stylesheets — useful for capturing a cleaner, ad-free layout.</Figcaption>
+<Figcaption>The <code>'print'</code> media type activates print stylesheets, useful for capturing a cleaner, ad-free layout.</Figcaption>
 
 | Value | Effect |
 |-------|--------|
@@ -121,9 +121,9 @@ Disabling JavaScript means SPAs (React, Vue, Angular) will often render their in
 
 ## Next step
 
-Learn how to interact with the page before capturing — clicking elements, scrolling, waiting, and injecting code — in [page interaction](/docs/guides/screenshot/page-interaction).
+Learn how to interact with the page before capturing (clicking elements, scrolling, waiting, and injecting code) in [page interaction](/docs/guides/screenshot/page-interaction).
 
 ## See also
 
-- <Link href='/use-cases/website-screenshot/mobile' children='Mobile screenshots at any viewport' /> — device presets and custom viewports in a copy-pasteable recipe.
-- <Link href='/use-cases/website-screenshot/dark-mode' children='Screenshots in dark mode' /> — force prefers-color-scheme before capture.
+- <Link href='/use-cases/website-screenshot/mobile' children='Mobile screenshots at any viewport' />: device presets and custom viewports in a copy-pasteable recipe.
+- <Link href='/use-cases/website-screenshot/dark-mode' children='Screenshots in dark mode' />: force prefers-color-scheme before capture.

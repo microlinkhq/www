@@ -10,7 +10,7 @@ const data = {
     'https://assets.getbynder.com/m/695ee06d2eccd8ca/original/Bynder-brand-asset.jpg',
   metaTitle: 'HubSpot Bynder Embed Code Generator: Embed Bynder DAM Assets',
   metaDescription:
-    'Free HubSpot Bynder embed code generator. Paste a Bynder asset URL — get a clean, ready-to-paste preview card for images and videos. No signup.',
+    'Free HubSpot Bynder embed code generator. Paste a Bynder asset URL and get a clean, ready-to-paste preview card for images and videos. No signup.',
   keywords: [
     'embed bynder',
     'bynder embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'HubSpot Bynder embed code generator',
   heroSubtitle:
-    'Paste a Bynder asset URL — get a clean, ready-to-paste preview card for your digital asset management images and videos.',
+    'Paste a Bynder asset URL and get a clean, ready-to-paste preview card for your digital asset management images and videos.',
   howItWorksHeading: 'How to embed a Bynder asset',
   howItWorksSteps: [
     {
       title: 'Paste a Bynder link',
       description:
-        'Copy a public asset URL from your Bynder portal — typically a getbynder.com link to an image or video.'
+        'Copy a public asset URL from your Bynder portal, typically a getbynder.com link to an image or video.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'Built for DAM assets',
       description:
-        'Designed for Bynder digital asset management links — images and videos shared from your brand portal.'
+        'Designed for Bynder digital asset management links: images and videos shared from your brand portal.'
     },
     {
       title: 'Customizable preview card',
@@ -67,7 +67,7 @@ const data = {
     {
       title: 'Clean preview card',
       description:
-        'Turn a Bynder asset link into a tidy card with the asset title and image — no portal login required to view.'
+        'Turn a Bynder asset link into a tidy card with the asset title and image, no portal login required to view.'
     },
     {
       title: 'Images and videos',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

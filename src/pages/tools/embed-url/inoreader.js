@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.inoreader.com',
   metaTitle: 'Inoreader Embed Code Generator: Embed RSS Feeds & Articles',
   metaDescription:
-    'Free Inoreader embed code generator. Paste any Inoreader URL — get a ready-to-paste embed for shared feeds, folders, and articles. No signup.',
+    'Free Inoreader embed code generator. Paste any Inoreader URL. Get a ready-to-paste embed for shared feeds, folders, and articles. No signup.',
   keywords: [
     'embed inoreader',
     'inoreader embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Inoreader embed code generator',
   heroSubtitle:
-    'Paste any Inoreader URL — get a ready-to-paste embed for shared RSS feeds, folders, and articles.',
+    'Paste any Inoreader URL. Get a ready-to-paste embed for shared RSS feeds, folders, and articles.',
   howItWorksHeading: 'How to embed Inoreader content',
   howItWorksSteps: [
     {
       title: 'Paste an Inoreader link',
       description:
-        'Copy any inoreader.com URL — a shared feed, folder, or article.'
+        'Copy any inoreader.com URL: a shared feed, folder, or article.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://codepen.io/Mamboleoo/pen/XWJPxpZ',
   metaTitle: 'CodePen Embed Code Generator: Embed Pens, Projects & Collections',
   metaDescription:
-    'Free CodePen embed code generator. Paste any CodePen URL — get a ready-to-paste iframe for Pens, Projects, and Collections with a live preview. No signup.',
+    'Free CodePen embed code generator. Paste any CodePen URL. Get a ready-to-paste iframe for Pens, Projects, and Collections with a live preview. No signup.',
   keywords: [
     'embed codepen',
     'embed codepen pen',
@@ -21,13 +21,12 @@ const data = {
   ],
   heroTitle: 'CodePen embed code generator',
   heroSubtitle:
-    'Paste any CodePen URL — get a ready-to-paste iframe for Pens, Projects, and Collections with a live, interactive preview.',
+    'Paste any CodePen URL. Get a ready-to-paste iframe for Pens, Projects, and Collections with a live, interactive preview.',
   howItWorksHeading: 'How to embed CodePen content',
   howItWorksSteps: [
     {
       title: 'Paste a CodePen link',
-      description:
-        'Copy any codepen.io URL — a Pen, a Project, or a Collection.'
+      description: 'Copy any codepen.io URL: a Pen, a Project, or a Collection.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +49,7 @@ const data = {
     {
       title: 'Live, interactive preview',
       description:
-        'The embed runs the actual Pen — readers can see the HTML, CSS, and JS result and tweak the code inline.'
+        'The embed runs the actual Pen. Readers can see the HTML, CSS, and JS result and tweak the code inline.'
     },
     {
       title: 'Customizable preview card',
@@ -71,7 +70,7 @@ const data = {
     {
       title: 'Pens, Projects & Collections',
       description:
-        'Individual Pens, full Projects, and Collections of Pens — the tool handles all CodePen URL formats.'
+        'Individual Pens, full Projects, and Collections of Pens. The tool handles all CodePen URL formats.'
     },
     {
       title: 'Preview card fallback',
@@ -102,7 +101,7 @@ const data = {
     {
       question: 'Can I embed CodePen Projects and Collections?',
       answer:
-        'Yes. Pens, Projects, and Collections are all supported — the tool detects the type from the URL.'
+        'Yes. Pens, Projects, and Collections are all supported. The tool detects the type from the URL.'
     },
     {
       question: 'Is the embedded Pen editable?',
@@ -116,7 +115,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

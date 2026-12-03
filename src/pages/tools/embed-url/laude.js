@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://laude.io',
   metaTitle: 'Laude Embed Code Generator: Embed Laude Pages',
   metaDescription:
-    'Free Laude embed code generator. Paste any Laude URL — get a ready-to-paste embed or preview card for pages and shared content. No signup.',
+    'Free Laude embed code generator. Paste any Laude URL. Get a ready-to-paste embed or preview card for pages and shared content. No signup.',
   keywords: [
     'embed laude',
     'laude embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Laude embed code generator',
   heroSubtitle:
-    'Paste any Laude URL — get a ready-to-paste embed or preview card for pages and shared content.',
+    'Paste any Laude URL. Get a ready-to-paste embed or preview card for pages and shared content.',
   howItWorksHeading: 'How to embed Laude content',
   howItWorksSteps: [
     {
@@ -44,7 +44,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any Laude link and get working embed HTML — no copying snippets by hand.'
+        'Paste any Laude link and get working embed HTML, no copying snippets by hand.'
     },
     {
       title: 'Works with shared pages',
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

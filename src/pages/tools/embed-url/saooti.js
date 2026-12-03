@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://saooti.com',
   metaTitle: 'Saooti Embed Code Generator: Embed Podcasts & Audio',
   metaDescription:
-    'Free Saooti embed code generator. Paste any Saooti URL — get a ready-to-paste audio player for podcasts and episodes. No signup.',
+    'Free Saooti embed code generator. Paste any Saooti URL. Get a ready-to-paste audio player for podcasts and episodes. No signup.',
   keywords: [
     'embed saooti',
     'saooti embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Saooti embed code generator',
   heroSubtitle:
-    'Paste any Saooti URL — get a ready-to-paste audio player for podcasts and episodes.',
+    'Paste any Saooti URL. Get a ready-to-paste audio player for podcasts and episodes.',
   howItWorksHeading: 'How to embed Saooti content',
   howItWorksSteps: [
     {
@@ -44,7 +44,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any Saooti link and get working embed HTML in one click — no markup to write by hand.'
+        'Paste any Saooti link and get working embed HTML in one click. No markup to write by hand.'
     },
     {
       title: 'Podcast and audio ready',
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

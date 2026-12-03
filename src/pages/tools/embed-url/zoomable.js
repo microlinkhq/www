@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://zoomable.ca',
   metaTitle: 'Zoomable Embed Code Generator: Embed Deep-Zoom Images',
   metaDescription:
-    'Free Zoomable embed code generator. Paste any Zoomable URL — get a ready-to-paste embed for very high-resolution, pannable and zoomable images. No signup.',
+    'Free Zoomable embed code generator. Paste any Zoomable URL. Get a ready-to-paste embed for very high-resolution, pannable and zoomable images. No signup.',
   keywords: [
     'embed zoomable',
     'zoomable embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Zoomable embed code generator',
   heroSubtitle:
-    'Paste any Zoomable URL — get a ready-to-paste embed for very high-resolution, pannable and zoomable images.',
+    'Paste any Zoomable URL. Get a ready-to-paste embed for very high-resolution, pannable and zoomable images.',
   howItWorksHeading: 'How to embed Zoomable images',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

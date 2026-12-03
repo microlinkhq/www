@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://wearebumper.com/blog/introducing-the-bumper-dashboard',
   metaTitle: 'Bumper Embed Code Generator: Embed Bumper Pages & Articles',
   metaDescription:
-    'Free Bumper embed code generator. Paste any wearebumper.com URL — get a ready-to-paste preview card for blog posts, dashboard pages, and service pages. No signup.',
+    'Free Bumper embed code generator. Paste any wearebumper.com URL. Get a ready-to-paste preview card for blog posts, dashboard pages, and service pages. No signup.',
   keywords: [
     'embed bumper',
     'bumper embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Bumper embed code generator',
   heroSubtitle:
-    'Paste any Bumper URL — get a ready-to-paste preview card for blog posts, dashboard pages, and service pages.',
+    'Paste any Bumper URL. Get a ready-to-paste preview card for blog posts, dashboard pages, and service pages.',
   howItWorksHeading: 'How to embed Bumper content',
   howItWorksSteps: [
     {
       title: 'Paste a Bumper link',
       description:
-        'Copy any wearebumper.com URL — blog posts, the Bumper Dashboard, or service pages.'
+        'Copy any wearebumper.com URL: blog posts, the Bumper Dashboard, or service pages.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

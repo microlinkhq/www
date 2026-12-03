@@ -60,11 +60,11 @@ Or read it inside the function, which costs one page load rather than two:
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://example.com', function: 'async ({ page }) => (await page.metadata()).title' }} />
 
-Asking for anything else at the same time — [screenshot](/docs/api/parameters/screenshot),
+Asking for anything else at the same time ([screenshot](/docs/api/parameters/screenshot),
 [pdf](/docs/api/parameters/pdf), [insights](/docs/api/parameters/insights),
 [iframe](/docs/api/parameters/iframe), [video](/docs/api/parameters/video),
 [audio](/docs/api/parameters/audio), [palette](/docs/api/parameters/palette), or a
-[data](/docs/api/parameters/data) rule — keeps metadata on.
+[data](/docs/api/parameters/data) rule) keeps metadata on.
 
 ## Configurable detection
 

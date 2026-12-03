@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://sutori.com',
   metaTitle: 'Sutori Embed Code Generator: Embed Interactive Timelines',
   metaDescription:
-    'Free Sutori embed code generator. Paste any Sutori URL — get a ready-to-paste embed for interactive timelines and classroom stories. No signup.',
+    'Free Sutori embed code generator. Paste any Sutori URL. Get a ready-to-paste embed for interactive timelines and classroom stories. No signup.',
   keywords: [
     'embed sutori',
     'sutori embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Sutori embed code generator',
   heroSubtitle:
-    'Paste any Sutori URL — get a ready-to-paste embed for interactive timelines and classroom stories.',
+    'Paste any Sutori URL. Get a ready-to-paste embed for interactive timelines and classroom stories.',
   howItWorksHeading: 'How to embed Sutori timelines',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

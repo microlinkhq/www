@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Rooster Teeth Embed Code Generator: Embed Videos, Series & Podcasts',
   metaDescription:
-    'Free Rooster Teeth embed code generator. Paste any Rooster Teeth URL — get a ready-to-paste embed for videos, series, and podcasts. No signup.',
+    'Free Rooster Teeth embed code generator. Paste any Rooster Teeth URL. Get a ready-to-paste embed for videos, series, and podcasts. No signup.',
   keywords: [
     'embed rooster teeth',
     'rooster teeth embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Rooster Teeth embed code generator',
   heroSubtitle:
-    'Paste any Rooster Teeth URL — get a ready-to-paste embed for videos, series, and podcasts.',
+    'Paste any Rooster Teeth URL. Get a ready-to-paste embed for videos, series, and podcasts.',
   howItWorksHeading: 'How to embed Rooster Teeth content',
   howItWorksSteps: [
     {
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any Rooster Teeth link and get working embed HTML in one click — no markup to write by hand.'
+        'Paste any Rooster Teeth link and get working embed HTML in one click. No markup to write by hand.'
     },
     {
       title: 'Videos, series, and podcasts',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

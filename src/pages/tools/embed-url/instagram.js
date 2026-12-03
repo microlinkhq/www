@@ -28,7 +28,7 @@ const FEATURES_LIST = [
   {
     title: 'Native Instagram embed',
     description:
-      'Get the real Instagram embed with photo, caption, and interaction buttons — not a static screenshot.'
+      'Get the real Instagram embed with photo, caption, and interaction buttons, not a static screenshot.'
   },
   {
     title: 'Posts, Reels & Stories',
@@ -47,7 +47,7 @@ const HOW_IT_WORKS = [
     icon: Globe,
     title: 'Paste an Instagram link',
     description:
-      'Copy any instagram.com URL — posts, reels, stories, or profiles.'
+      'Copy any instagram.com URL: posts, reels, stories, or profiles.'
   },
   {
     icon: Code,
@@ -67,12 +67,12 @@ const REASON_TO_USE = [
   {
     title: 'No Instagram API setup',
     description:
-      'Skip the Facebook Developer portal and oEmbed token dance. Paste a URL, get embed HTML — done.'
+      'Skip the Facebook Developer portal and oEmbed token dance. Paste a URL, get embed HTML. Done.'
   },
   {
     title: 'Works with any public post',
     description:
-      'Regular posts, carousels, reels, and IGTV — the tool handles all Instagram content types.'
+      'Regular posts, carousels, reels, and IGTV. The tool handles all Instagram content types.'
   },
   {
     title: 'Customizable preview card',
@@ -108,7 +108,7 @@ const FAQ_QUESTIONS = [
   },
   {
     question: 'Is the Instagram embed generator free?',
-    answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Cached responses don't count against your limit.`
+    answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Cached responses don't count against your limit.`
   }
 ]
 
@@ -139,8 +139,8 @@ const Hero = () => (
         maxWidth: layout.large
       })}
     >
-      Paste any Instagram URL — get a ready-to-paste embed or custom preview
-      card for posts, reels, and stories.
+      Paste any Instagram URL. Get a ready-to-paste embed or custom preview card
+      for posts, reels, and stories.
     </Caption>
   </Flex>
 )
@@ -149,7 +149,7 @@ export const Head = () => (
   <Meta
     title='Instagram Embed Code Generator: Embed Posts & Reels'
     noSuffix
-    description='Free Instagram embed code generator. Paste any Instagram URL — get a ready-to-paste embed for posts, reels, and stories. No API setup, no signup.'
+    description='Free Instagram embed code generator. Paste any Instagram URL. Get a ready-to-paste embed for posts, reels, and stories. No API setup, no signup.'
     robots={embedRobots('instagram')}
     structured={[
       {
@@ -212,7 +212,7 @@ export const Head = () => (
             name: 'Is the Instagram embed generator free?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Cached responses don't count against your limit.`
+              text: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Cached responses don't count against your limit.`
             }
           }
         ]
@@ -255,7 +255,7 @@ const InstagramEmbedPage = () => (
       }
       caption={
         <>
-          Powered by the <Link href='/embed'>Microlink Embed API</Link> — the
+          Powered by the <Link href='/embed'>Microlink Embed API</Link>, the
           same infrastructure handling embeds at scale.
         </>
       }

@@ -28,12 +28,12 @@ const FEATURES_LIST = [
   {
     title: 'Native tweet embed',
     description:
-      'Get the real interactive tweet with likes, retweets, and replies — not a screenshot. Users can engage directly from the embed.'
+      'Get the real interactive tweet with likes, retweets, and replies, not a screenshot. Users can engage directly from the embed.'
   },
   {
     title: 'Works with X and Twitter URLs',
     description:
-      'Accepts both x.com and twitter.com links. No need to convert or rewrite URLs — paste either format and get working HTML.'
+      'Accepts both x.com and twitter.com links. No need to convert or rewrite URLs. Paste either format and get working HTML.'
   },
   {
     title: 'Threads and quoted tweets',
@@ -47,7 +47,7 @@ const HOW_IT_WORKS = [
     icon: Globe,
     title: 'Paste a tweet link',
     description:
-      'Copy any tweet URL from twitter.com or x.com — regular tweets, threads, or quoted posts.'
+      'Copy any tweet URL from twitter.com or x.com: regular tweets, threads, or quoted posts.'
   },
   {
     icon: Code,
@@ -72,14 +72,14 @@ const REASON_TO_USE = [
   {
     title: 'Threads & quote tweets',
     description:
-      'Handles all tweet types — single tweets, threads, quote tweets, and replies. The embed preserves the full context.'
+      'Handles all tweet types: single tweets, threads, quote tweets, and replies. The embed preserves the full context.'
   },
   {
     title: 'Customizable preview card',
     description: (
       <>
         Switch to Card mode to get a styled preview with image, text, and
-        author. Customize colors, fonts, and layout — or use the{' '}
+        author. Customize colors, fonts, and layout, or use the{' '}
         <Link href='/tools/embed-url'>full embed tool</Link> for advanced
         options.
       </>
@@ -100,7 +100,7 @@ const FAQ_QUESTIONS = [
   {
     question: 'Does this work with X.com URLs?',
     answer:
-      "Yes. The tool accepts both x.com and twitter.com URLs. You don't need to convert between the old and new domain — paste either format and get the embed code."
+      "Yes. The tool accepts both x.com and twitter.com URLs. You don't need to convert between the old and new domain. Paste either format and get the embed code."
   },
   {
     question: 'Can I embed a Twitter thread?',
@@ -109,7 +109,7 @@ const FAQ_QUESTIONS = [
   },
   {
     question: 'Is the Twitter embed generator free?',
-    answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Tweet embeds are resolved instantly from cache after the first request.`
+    answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Tweet embeds are resolved instantly from cache after the first request.`
   },
   {
     question: 'What if the tweet is deleted?',
@@ -145,7 +145,7 @@ const Hero = () => (
         maxWidth: layout.large
       })}
     >
-      Paste any tweet or X post URL — get a ready-to-paste embed or custom
+      Paste any tweet or X post URL. Get a ready-to-paste embed or custom
       preview card.
     </Caption>
   </Flex>
@@ -155,7 +155,7 @@ export const Head = () => (
   <Meta
     title='Twitter Embed Code Generator: Embed Tweets & X Posts'
     noSuffix
-    description='Free Twitter embed code generator. Paste any tweet or X post URL — get a ready-to-paste embed. Works with tweets, threads, and quoted posts. No signup.'
+    description='Free Twitter embed code generator. Paste any tweet or X post URL. Get a ready-to-paste embed. Works with tweets, threads, and quoted posts. No signup.'
     robots={embedRobots('twitter-or-x')}
     structured={[
       {
@@ -202,7 +202,7 @@ export const Head = () => (
             name: 'Does this work with X.com URLs?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: "Yes. The tool accepts both x.com and twitter.com URLs. You don't need to convert between the old and new domain — paste either format and get the embed code."
+              text: "Yes. The tool accepts both x.com and twitter.com URLs. You don't need to convert between the old and new domain. Paste either format and get the embed code."
             }
           },
           {
@@ -218,7 +218,7 @@ export const Head = () => (
             name: 'Is the Twitter embed generator free?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Tweet embeds are resolved instantly from cache after the first request.`
+              text: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Tweet embeds are resolved instantly from cache after the first request.`
             }
           },
           {
@@ -269,7 +269,7 @@ const TwitterEmbedPage = () => (
       }
       caption={
         <>
-          Powered by the <Link href='/embed'>Microlink Embed API</Link> — the
+          Powered by the <Link href='/embed'>Microlink Embed API</Link>, the
           same infrastructure handling embeds at scale.
         </>
       }

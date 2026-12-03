@@ -162,8 +162,8 @@ const REASON_TO_USE = [
     description: (
       <>
         Paste up to 25 URLs and generate all screenshots in one batch. No need
-        to capture them one by one — save hours of repetitive manual work. Need
-        a single URL instead? Use the{' '}
+        to capture them one by one. Save hours of repetitive manual work. Need a
+        single URL instead? Use the{' '}
         <Link href='/tools/website-screenshot'>website screenshot tool</Link>.
       </>
     )
@@ -176,8 +176,8 @@ const REASON_TO_USE = [
         downloads automatically. Choose between{' '}
         <Link href='/docs/guides/screenshot/customizing-output#output-format'>
           PNG or JPG output
-        </Link>{' '}
-        — ready to share with your team, archive, or use in your workflow.
+        </Link>
+        , ready to share with your team, archive, or use in your workflow.
       </>
     )
   },
@@ -995,7 +995,7 @@ const HowItWorksSection = () => (
   <HowItWorks title='How to take bulk website screenshots' steps={HOW_IT_WORKS}>
     <FreeToolNote question='How can a bulk screenshot tool be free?'>
       This tool is built on <b>Microlink's</b>{' '}
-      <Link href='/screenshot'>screenshot API</Link>—the same infrastructure
+      <Link href='/screenshot'>screenshot API</Link>, the same infrastructure
       that processes millions of screenshots per week for paying customers. You
       get the same speed, quality, and reliability at no cost.
     </FreeToolNote>
@@ -1004,9 +1004,9 @@ const HowItWorksSection = () => (
       description={
         <>
           The <b>Microlink Web Page Screenshots</b> extension brings this bulk
-          capture into Chrome&apos;s side panel — same viewports, full-page, and
+          capture into Chrome&apos;s side panel: same viewports, full-page, and
           social-share frames, powered by the same{' '}
-          <Link href='/screenshot'>Screenshot API</Link> — with every image
+          <Link href='/screenshot'>Screenshot API</Link>, with every image
           bundled in a single ZIP.
         </>
       }
@@ -1081,7 +1081,7 @@ const ProductInformation = () => (
               Yes! You can take up to{' '}
               <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;bulk screenshots per day</b>{' '}
               for free, with no credit card or account required. Free
-              screenshots include every feature —{' '}
+              screenshots include every feature:{' '}
               <Link href='/tools/website-screenshot/full-page'>
                 full-page capture
               </Link>
@@ -1122,7 +1122,7 @@ const ProductInformation = () => (
           <>
             <div>
               Yes. To screenshot all pages in a website, paste every URL you
-              want to capture into the text area — one per line. The tool will
+              want to capture into the text area, one per line. The tool will
               process them all in order and deliver a ZIP with every screenshot.
               For pages behind a login, see the{' '}
               <Link href='/docs/guides/screenshot/private-pages'>
@@ -1193,7 +1193,7 @@ const ProductInformation = () => (
                 Microlink screenshot API
               </Link>
               , which provides a simple REST endpoint. Send a URL, get back a
-              screenshot — integrate with any language (Node.js, Python, Ruby,
+              screenshot. Integrate with any language (Node.js, Python, Ruby,
               Go) or plain cURL.
             </div>
             <div>
@@ -1220,7 +1220,7 @@ const ProductInformation = () => (
               for fine-grained control.
             </div>
             <div>
-              This is especially useful for bulk captures — if you re-run the
+              This is especially useful for bulk captures: if you re-run the
               same batch, cached URLs will resolve immediately. Turn off caching
               only if you need a fresh screenshot of a page that changes
               frequently.
@@ -1285,7 +1285,7 @@ export const Head = () => (
             name: 'Is this bulk website screenshot tool really free?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Yes! You can take up to ${KEYLESS_REQUESTS_PER_DAY} bulk screenshots per day for free, with no credit card or account required. Free screenshots include every feature — full-page capture, device emulation, ad blocking, and PNG/JPG formats. Automating screenshots in an app or an AI agent? Use the Screenshot API with a developer API key to capture them from your code.`
+              text: `Yes! You can take up to ${KEYLESS_REQUESTS_PER_DAY} bulk screenshots per day for free, with no credit card or account required. Free screenshots include every feature: full-page capture, device emulation, ad blocking, and PNG/JPG formats. Automating screenshots in an app or an AI agent? Use the Screenshot API with a developer API key to capture them from your code.`
             }
           },
           {
@@ -1301,7 +1301,7 @@ export const Head = () => (
             name: 'Can I take a screenshot of all pages in a website?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. To screenshot all pages in a website, paste every URL you want to capture into the text area — one per line. The tool will process them all in order and deliver a ZIP with every screenshot. If you need to automate this (e.g., feed URLs from a sitemap), use the Microlink screenshot API directly. You can parse your sitemap.xml, extract the URLs, and call the API for each one programmatically.'
+              text: 'Yes. To screenshot all pages in a website, paste every URL you want to capture into the text area, one per line. The tool will process them all in order and deliver a ZIP with every screenshot. If you need to automate this (e.g., feed URLs from a sitemap), use the Microlink screenshot API directly. You can parse your sitemap.xml, extract the URLs, and call the API for each one programmatically.'
             }
           },
           {

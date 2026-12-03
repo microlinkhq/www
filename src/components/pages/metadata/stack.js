@@ -25,7 +25,7 @@ const STACK_UTILITIES = [
     eyebrow: 'Metadata × Markdown',
     title: 'Clean content for LLMs and RAG pipelines',
     description:
-      'Strip pages down to clean Markdown for embeddings, summarization, or content ingestion — and ship the structured metadata alongside as front-matter. Your AI pipeline gets both the readable body and the trustworthy source signals in one request.',
+      'Strip pages down to clean Markdown for embeddings, summarization, or content ingestion, and ship the structured metadata alongside as front-matter. Your AI pipeline gets both the readable body and the trustworthy source signals in one request.',
     href: '/markdown',
     cta: 'Explore Markdown API',
     accentColor: colors.orange7,
@@ -54,7 +54,7 @@ const STACK_UTILITIES = [
     eyebrow: 'Metadata × Screenshot',
     title: 'Visual link previews, every time',
     description:
-      'Pair structured metadata with a real browser screenshot when og:image is missing, low-resolution, or mismatched. Render rich link previews and social cards that always look intentional — even for pages without proper Open Graph tags.',
+      'Pair structured metadata with a real browser screenshot when og:image is missing, low-resolution, or mismatched. Render rich link previews and social cards that always look intentional, even for pages without proper Open Graph tags.',
     href: '/screenshot',
     cta: 'Explore Screenshot API',
     accentColor: colors.red6,
@@ -67,7 +67,7 @@ const STACK_UTILITIES = [
     eyebrow: 'Metadata × Embed',
     title: 'Rich previews and oEmbed players in one call',
     description:
-      'Pair the unified metadata with a ready-to-paste iframe from 300+ oEmbed providers — YouTube, Spotify, X, Vimeo, Figma, CodeSandbox. Render previews your way with the metadata fields, or drop in the optional SDK for zero-code embeds.',
+      'Pair the unified metadata with a ready-to-paste iframe from 300+ oEmbed providers: YouTube, Spotify, X, Vimeo, Figma, CodeSandbox. Render previews your way with the metadata fields, or drop in the optional SDK for zero-code embeds.',
     href: '/embed',
     cta: 'Explore Embed API',
     accentColor: ACCENT,
@@ -95,7 +95,7 @@ const STACK_UTILITIES = [
     eyebrow: 'Metadata × Palette & Logo',
     title: 'Brand-aware UI without manual art direction',
     description:
-      'Add palette=true to extract dominant colors from the og:image or logo, and get the logo / favicon URLs in the same response. Theme link cards, chat unfurls, and notification UI to match the source — pixel by pixel, brand by brand.',
+      'Add palette=true to extract dominant colors from the og:image or logo, and get the logo / favicon URLs in the same response. Theme link cards, chat unfurls, and notification UI to match the source, pixel by pixel, brand by brand.',
     href: '/logo',
     cta: 'Read palette docs',
     accentColor: colors.cyan7,
@@ -365,7 +365,7 @@ export const Stack = ({ currentUrl }) => {
             Use the metadata API on its own to power link previews, knowledge
             graphs, content moderation, or SEO tooling. Combine it with the
             other Microlink utilities in a single request to enrich the response
-            with screenshots, PDFs, clean Markdown, and brand colors — no extra
+            with screenshots, PDFs, clean Markdown, and brand colors. No extra
             roundtrips, same predictable JSON, same browser session.
           </Caption>
         </Flex>
@@ -387,7 +387,7 @@ export const Stack = ({ currentUrl }) => {
               key={item.key}
               href={item.href}
               $accent={item.accentColor}
-              aria-label={`${item.title} — ${item.cta}`}
+              aria-label={`${item.title}: ${item.cta}`}
             >
               <Flex
                 css={theme({

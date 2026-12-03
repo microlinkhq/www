@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://pandavideo.com',
   metaTitle: 'Panda Video Embed Code Generator: Embed Hosted Videos & Courses',
   metaDescription:
-    'Free Panda Video embed code generator. Paste any Panda Video URL — get a ready-to-paste secure player for hosted videos and course lessons. No signup.',
+    'Free Panda Video embed code generator. Paste any Panda Video URL. Get a ready-to-paste secure player for hosted videos and course lessons. No signup.',
   keywords: [
     'embed panda video',
     'panda video embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Panda Video embed code generator',
   heroSubtitle:
-    'Paste any Panda Video URL — get a ready-to-paste secure player for hosted videos and course lessons.',
+    'Paste any Panda Video URL. Get a ready-to-paste secure player for hosted videos and course lessons.',
   howItWorksHeading: 'How to embed Panda Video content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

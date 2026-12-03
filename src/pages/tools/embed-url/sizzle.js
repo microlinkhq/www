@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://sizzle.gg',
   metaTitle: 'Sizzle Embed Code Generator: Embed Sizzle Pages',
   metaDescription:
-    'Free Sizzle embed code generator. Paste any Sizzle URL — get a ready-to-paste embed for pages and shared content. No signup.',
+    'Free Sizzle embed code generator. Paste any Sizzle URL. Get a ready-to-paste embed for pages and shared content. No signup.',
   keywords: [
     'embed sizzle',
     'sizzle embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Sizzle embed code generator',
   heroSubtitle:
-    'Paste any Sizzle URL — get a ready-to-paste embed for pages and shared content.',
+    'Paste any Sizzle URL. Get a ready-to-paste embed for pages and shared content.',
   howItWorksHeading: 'How to embed Sizzle content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

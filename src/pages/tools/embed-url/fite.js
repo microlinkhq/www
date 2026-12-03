@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.fite.tv/watch/gcw-tournament-of-survival-11/2pjpn/',
   metaTitle: 'FITE Embed Code Generator: Embed Combat Sports & PPV Events',
   metaDescription:
-    'Free FITE embed code generator. Paste a FITE TV (TrillerTV) event URL — get a ready-to-paste preview card for boxing, MMA, wrestling, and PPV streams. No signup.',
+    'Free FITE embed code generator. Paste a FITE TV (TrillerTV) event URL. Get a ready-to-paste preview card for boxing, MMA, wrestling, and PPV streams. No signup.',
   keywords: [
     'embed fite',
     'fite embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'FITE embed code generator',
   heroSubtitle:
-    'Paste a FITE TV event URL — get a ready-to-paste preview card for boxing, MMA, wrestling, and PPV streams.',
+    'Paste a FITE TV event URL. Get a ready-to-paste preview card for boxing, MMA, wrestling, and PPV streams.',
   howItWorksHeading: 'How to embed a FITE event',
   howItWorksSteps: [
     {
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'Boxing, MMA & wrestling',
       description:
-        'Point it at any FITE event or category page — combat sports, motorsports, and live music PPVs are all supported.'
+        'Point it at any FITE event or category page: combat sports, motorsports, and live music PPVs are all supported.'
     },
     {
       title: 'Preview card fallback',
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

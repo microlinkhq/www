@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://grain.com/share/highlight/example',
   metaTitle: 'Grain Embed Code Generator: Embed Meeting Clips & Highlights',
   metaDescription:
-    'Free Grain embed code generator. Paste a Grain clip, highlight, or recording link — get ready-to-paste embed HTML for your blog, docs, or CMS. No signup.',
+    'Free Grain embed code generator. Paste a Grain clip, highlight, or recording link. Get ready-to-paste embed HTML for your blog, docs, or CMS. No signup.',
   keywords: [
     'embed grain',
     'grain embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Grain embed code generator',
   heroSubtitle:
-    'Paste a Grain clip, highlight, or recording link — get ready-to-paste embed HTML for any page.',
+    'Paste a Grain clip, highlight, or recording link. Get ready-to-paste embed HTML for any page.',
   howItWorksHeading: 'How to embed a Grain clip',
   howItWorksSteps: [
     {
       title: 'Paste a Grain link',
       description:
-        'Copy any grain.com share link — meeting clips, highlights, stories, or full recordings.'
+        'Copy any grain.com share link: meeting clips, highlights, stories, or full recordings.'
     },
     {
       title: 'Get the embed code',
@@ -71,7 +71,7 @@ const data = {
     {
       title: 'Meeting moments & highlights',
       description:
-        'Embed the exact timestamped clip or highlight you marked from a call — not just the full recording.'
+        'Embed the exact timestamped clip or highlight you marked from a call, not just the full recording.'
     },
     {
       title: 'Preview card fallback',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

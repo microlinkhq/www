@@ -50,5 +50,5 @@ await microlink.search('regulatory update', { type: 'news', location: 'de', peri
 
 ## See also
 
-- <Link href='/docs/guides/search/search' children='Web Search' /> — when you need broad web retrieval instead of time-sensitive articles.
-- <Link href='/docs/guides/search/patterns' children='Integration patterns' /> — news monitoring with multi-region queries.
+- <Link href='/docs/guides/search/search' children='Web Search' />: when you need broad web retrieval instead of time-sensitive articles.
+- <Link href='/docs/guides/search/patterns' children='Integration patterns' />: news monitoring with multi-region queries.

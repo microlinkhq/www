@@ -1,6 +1,6 @@
 ---
 title: 'Content conversion'
-description: 'Convert any URL — a web page, a PDF, a docx, xlsx, or pptx document, or a JSON endpoint — into text, Markdown, HTML, or structured JSON with Microlink API.'
+description: 'Convert any URL (a web page, a PDF, a docx, xlsx, or pptx document, or a JSON endpoint) into text, Markdown, HTML, or structured JSON with Microlink API.'
 ---
 
 import { Link } from 'components/elements/Link'

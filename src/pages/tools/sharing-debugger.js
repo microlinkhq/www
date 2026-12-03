@@ -195,8 +195,8 @@ const FAQ_QUESTIONS = [
           Microlink solves this with its{' '}
           <Link href='/screenshot' logoIcon>
             screenshot API
-          </Link>{' '}
-          — pass a URL, get a production-ready image back.
+          </Link>
+          : pass a URL, get a production-ready image back.
           <MultiCodeEditorInteractive
             mqlCode={{
               url: 'https://www.netflix.com/title/80057281',

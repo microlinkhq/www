@@ -47,7 +47,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste a published Fader story link and get working iframe HTML — no need to dig through Fader settings.'
+        'Paste a published Fader story link and get working iframe HTML, no need to dig through Fader settings.'
     },
     {
       title: 'Interactive 360° stories',
@@ -100,7 +100,7 @@ const data = {
     {
       question: 'Will the embedded story stay interactive?',
       answer:
-        'Yes — the native embed keeps the immersive 360° playback so viewers can look around and tap hotspots, including on VR headsets.'
+        'Yes. The native embed keeps the immersive 360° playback so viewers can look around and tap hotspots, including on VR headsets.'
     },
     {
       question: 'What if the Fader story is private or unpublished?',
@@ -109,7 +109,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

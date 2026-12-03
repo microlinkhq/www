@@ -51,4 +51,4 @@ Learn how to debug timing issues, blocked sites, and common screenshot errors in
 
 ## See also
 
-- <Link href='/use-cases/website-screenshot/behind-login' children='Screenshots behind a login' /> — forward session cookies safely.
+- <Link href='/use-cases/website-screenshot/behind-login' children='Screenshots behind a login' />: forward session cookies safely.

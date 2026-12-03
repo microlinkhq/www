@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.sketch.com/s/GybzO',
   metaTitle: 'Sketch Embed Code Generator: Embed Designs & Prototypes',
   metaDescription:
-    'Free Sketch embed code generator. Paste a Sketch share link — get a ready-to-paste embed for designs, frames, and prototypes. No signup.',
+    'Free Sketch embed code generator. Paste a Sketch share link. Get a ready-to-paste embed for designs, frames, and prototypes. No signup.',
   keywords: [
     'embed sketch',
     'sketch embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Sketch embed code generator',
   heroSubtitle:
-    'Paste a Sketch share link — get a ready-to-paste embed for designs, frames, and prototypes.',
+    'Paste a Sketch share link. Get a ready-to-paste embed for designs, frames, and prototypes.',
   howItWorksHeading: 'How to embed a Sketch document',
   howItWorksSteps: [
     {
@@ -66,7 +66,7 @@ const data = {
     {
       title: 'Interactive Sketch embed',
       description:
-        'Get the real interactive preview — viewers can browse frames, zoom, and toggle dark mode.'
+        'Get the real interactive preview. Viewers can browse frames, zoom, and toggle dark mode.'
     },
     {
       title: 'Documents, frames & prototypes',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

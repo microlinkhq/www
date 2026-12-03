@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://demofly.com',
   metaTitle: 'Demofly Embed Code Generator: Embed Interactive Demos',
   metaDescription:
-    'Free Demofly embed code generator. Paste a Demofly demo URL — get ready-to-paste embed HTML or a styled preview card. No signup.',
+    'Free Demofly embed code generator. Paste a Demofly demo URL. Get ready-to-paste embed HTML or a styled preview card. No signup.',
   keywords: [
     'embed demofly',
     'demofly embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Demofly embed code generator',
   heroSubtitle:
-    'Paste a Demofly demo URL — get ready-to-paste embed HTML or a styled preview card.',
+    'Paste a Demofly demo URL. Get ready-to-paste embed HTML or a styled preview card.',
   howItWorksHeading: 'How to embed a Demofly demo',
   howItWorksSteps: [
     {
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any Demofly link and get working embed HTML — no code to write.'
+        'Paste any Demofly link and get working embed HTML, no code to write.'
     },
     {
       title: 'Interactive demos',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

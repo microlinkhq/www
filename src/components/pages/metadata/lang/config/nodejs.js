@@ -15,7 +15,7 @@ const nodejs = {
   meta: {
     title: 'Node.js Metadata API: Extract Metadata from Any URL',
     description:
-      'Extract title, description, image and logo from any URL in Node.js with a single HTTP request — no HTML parsing, no headless browser. Open Graph, Twitter Cards and JSON-LD merged. Free to start.',
+      'Extract title, description, image and logo from any URL in Node.js with a single HTTP request. No HTML parsing, no headless browser. Open Graph, Twitter Cards and JSON-LD merged. Free to start.',
     structured: [
       {
         '@context': 'https://schema.org',
@@ -24,7 +24,7 @@ const nodejs = {
         headline: 'Website Metadata API for Node.js',
         name: 'Website Metadata API for Node.js',
         description:
-          'A developer guide to extracting website metadata programmatically in Node.js over the Microlink REST API — request, extract, framework integration, and link previews without parsing HTML or running a headless browser.',
+          'A developer guide to extracting website metadata programmatically in Node.js over the Microlink REST API: request, extract, framework integration, and link previews without parsing HTML or running a headless browser.',
         url: PAGE_URL,
         inLanguage: 'en',
         proficiencyLevel: 'Beginner',
@@ -132,7 +132,7 @@ const nodejs = {
       </>
     ),
     subtitle:
-      'Extract title, description, image and logo from any URL with one HTTP request in Node.js — no HTML parsing, no tag soup, no browser to maintain.',
+      'Extract title, description, image and logo from any URL with one HTTP request in Node.js. No HTML parsing, no tag soup, no browser to maintain.',
     demoAlt: 'Node.js website metadata API example',
     primaryCta: {
       label: 'Get your free API key',
@@ -151,12 +151,12 @@ const nodejs = {
       </>
     ),
     caption:
-      'No package and no parser — the Microlink REST API turns any URL into normalized metadata with a single HTTP GET. Here it is with the global fetch that ships with Node.js 18+.',
+      'No package and no parser. The Microlink REST API turns any URL into normalized metadata with a single HTTP GET. Here it is with the global fetch that ships with Node.js 18+.',
     steps: [
       {
         title: 'Extract any URL',
         description:
-          'A few lines with global fetch — no npm package to add. Point it at a page and read the metadata from the JSON response.',
+          'A few lines with global fetch, no npm package to add. Point it at a page and read the metadata from the JSON response.',
         code: {
           language: 'js',
           title: 'extract.js',
@@ -174,7 +174,7 @@ console.log(data.logo.url)    // absolute URL`
       {
         title: 'Pick the fields you need',
         description:
-          'Title, description, publisher, author, date, lang, image and logo all come back in one call — build exactly the object your product needs.',
+          'Title, description, publisher, author, date, lang, image and logo all come back in one call. Build exactly the object your product needs.',
         code: {
           language: 'js',
           title: 'fields.js',
@@ -198,7 +198,7 @@ const preview = {
       {
         title: 'Render JavaScript pages',
         description:
-          'Tags injected by client-side JavaScript only exist after the page renders — prerender with a real browser and wait for them, still one request.',
+          'Tags injected by client-side JavaScript only exist after the page renders. Prerender with a real browser and wait for them, still one request.',
         code: {
           language: 'js',
           title: 'spa.js',
@@ -244,7 +244,7 @@ const html = \`
       </>
     ),
     caption:
-      'A route handler, an Express endpoint, or a chat bot unfurl — the same request becomes your own metadata endpoint for link previews and enrichment.',
+      'A route handler, an Express endpoint, or a chat bot unfurl: the same request becomes your own metadata endpoint for link previews and enrichment.',
     examples: [
       {
         id: 'nextjs',
@@ -347,9 +347,9 @@ console.log(JSON.stringify(data, null, 2))`
         heading: 'DIY tag parsing',
         points: [
           'Fetch the HTML and parse og, twitter and meta tags yourself',
-          'Merge JSON-LD, oEmbed and microdata by hand — every site differs',
+          'Merge JSON-LD, oEmbed and microdata by hand: every site differs',
           'Resolve relative image and logo URLs against redirects yourself',
-          'JavaScript-injected tags need a headless browser — a 300 MB binary',
+          'JavaScript-injected tags need a headless browser: a 300 MB binary',
           'Each browser eats hundreds of MB of RAM per worker',
           'You build the caching, retries and autoscaling'
         ]
@@ -358,7 +358,7 @@ console.log(JSON.stringify(data, null, 2))`
         tone: 'positive',
         heading: 'Microlink for Node.js',
         points: [
-          'One HTTP request — global fetch, no npm package to add',
+          'One HTTP request: global fetch, no npm package to add',
           'Open Graph, Twitter Cards, JSON-LD and oEmbed merged for you',
           'Image and logo as absolute URLs, relative paths resolved',
           'JavaScript-injected tags captured with prerender=true',
@@ -377,7 +377,7 @@ console.log(JSON.stringify(data, null, 2))`
     ),
     caption: (
       <>
-        A REST API that feels native in Node.js — one call, JSON back, and at
+        A REST API that feels native in Node.js: one call, JSON back, and at
         home in anything from a script to a serverless function. Read the{' '}
         <Link href='/docs/api/getting-started/overview'>API overview</Link> to
         go deeper.
@@ -392,7 +392,7 @@ console.log(JSON.stringify(data, null, 2))`
       {
         title: 'Zero Dependencies',
         description:
-          'Node.js 18+ ships global fetch — the examples work with no npm install and nothing to vendor.'
+          'Node.js 18+ ships global fetch, so the examples work with no npm install and nothing to vendor.'
       },
       {
         title: 'Every Source Merged',
@@ -412,7 +412,7 @@ console.log(JSON.stringify(data, null, 2))`
       {
         title: 'Link Preview Ready',
         description:
-          'Title, description, image, logo and publisher are exactly the fields a link preview card needs — one call, one card.'
+          'Title, description, image, logo and publisher are exactly the fields a link preview card needs. One call, one card.'
       },
       {
         title: 'Framework Friendly',
@@ -460,7 +460,7 @@ console.log(JSON.stringify(data, null, 2))`
           <>
             <div>
               Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa and
-              plain HTML tags — all merged and normalized into a single JSON
+              plain HTML tags, all merged and normalized into a single JSON
               response, so you never parse tag soup yourself.
             </div>
           </>
@@ -527,7 +527,7 @@ console.log(JSON.stringify(data, null, 2))`
           <>
             <div>
               Responses are cached at the edge with a sane default TTL, and you
-              control freshness per request — see the{' '}
+              control freshness per request. See the{' '}
               <Link href='/docs/api/getting-started/overview'>
                 API overview
               </Link>{' '}

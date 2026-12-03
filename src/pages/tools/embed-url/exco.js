@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://content.ex.co/glossary',
   metaTitle: 'EX.CO Embed Code Generator: Embed Video Units, Polls & Quizzes',
   metaDescription:
-    'Free EX.CO embed code generator. Paste an EX.CO URL — get a ready-to-paste embed for video units, polls, and quizzes, or a preview card. No signup.',
+    'Free EX.CO embed code generator. Paste an EX.CO URL. Get a ready-to-paste embed for video units, polls, and quizzes, or a preview card. No signup.',
   keywords: [
     'embed exco',
     'exco embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'EX.CO embed code generator',
   heroSubtitle:
-    'Paste an EX.CO URL to get ready-to-paste embed HTML for its video units, polls, and quizzes — or a preview card.',
+    'Paste an EX.CO URL to get ready-to-paste embed HTML for its video units, polls, and quizzes, or a preview card.',
   howItWorksHeading: 'How to embed EX.CO content',
   howItWorksSteps: [
     {
@@ -46,7 +46,7 @@ const data = {
     {
       title: 'No dashboard required',
       description:
-        'Paste an EX.CO link and get working embed HTML — no need to copy tags from the EX.CO editor.'
+        'Paste an EX.CO link and get working embed HTML, no need to copy tags from the EX.CO editor.'
     },
     {
       title: 'Interactive content ready',
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.gong.io',
   metaTitle: 'Gong Embed Code Generator: Embed Gong Call Links',
   metaDescription:
-    'Free Gong embed code generator. Paste a gong.io call or page URL — get a styled preview card you can paste anywhere. No signup.',
+    'Free Gong embed code generator. Paste a gong.io call or page URL and get a styled preview card you can paste anywhere. No signup.',
   keywords: [
     'embed gong',
     'gong embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Gong embed code generator',
   heroSubtitle:
-    'Paste a Gong call or page URL — get a styled preview card you can paste into any blog, doc, or CMS.',
+    'Paste a Gong call or page URL and get a styled preview card you can paste into any blog, doc, or CMS.',
   howItWorksHeading: 'How to embed a Gong link',
   howItWorksSteps: [
     {
       title: 'Paste a Gong link',
       description:
-        'Copy any gong.io URL — a shared call link, a snippet, or a page from gong.io.'
+        'Copy any gong.io URL: a shared call link, a snippet, or a page from gong.io.'
     },
     {
       title: 'Get the embed code',
@@ -93,7 +93,7 @@ const data = {
     {
       question: 'Can I embed a Gong call recording with a live player?',
       answer:
-        'No. Gong call recordings are private — viewers must be Gong users signed in with permission to access the call, so there is no public player to embed. The tool generates a preview card that links to the call instead.'
+        'No. Gong call recordings are private. Viewers must be Gong users signed in with permission to access the call, so there is no public player to embed. The tool generates a preview card that links to the call instead.'
     },
     {
       question: 'What does the preview card show?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

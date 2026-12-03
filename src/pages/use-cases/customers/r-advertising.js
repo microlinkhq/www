@@ -63,7 +63,7 @@ const Hero = () => (
       </Heading>
       <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
         How a performance-marketing agency built an internal tool that turns
-        every prospect into a swipeable card — with Microlink generating the
+        every prospect into a swipeable card, with Microlink generating the
         website screenshot behind every "right" or "left" decision.
       </Text>
       <Box css={theme({ pt: [3, 3, 4, 4] })}>
@@ -149,20 +149,20 @@ const AboutCustomer = () => (
       </Eyebrow>
       <Subhead css={theme({ pb: [3, 3, 4, 4], textAlign: 'left' })}>
         Performance marketing across email, programmatic, data, outdoor, and
-        influence — since 2006.
+        influence. Since 2006.
       </Subhead>
       <Text as='p' css={theme({ pb: [3, 3, 4, 4] })}>
         R-Advertising is a performance-driven digital marketing agency that has
         been activating multi-channel campaigns for brands since 2006. Their
         teams design and run acquisition, traffic, visibility, and
         lead-generation programs across email and SMS, programmatic advertising,
-        data, outdoor media, and influence — orchestrated together rather than
+        data, outdoor media, and influence, orchestrated together rather than
         treated as silos.
       </Text>
       <Text as='p'>
         The agency supported 60 clients in 2024 across e-commerce, retail,
-        travel, and enterprise — including Air France, Crédit Agricole,
-        Printemps, Showroom Privé, and French Bee — and operates a proprietary
+        travel, and enterprise (including Air France, Crédit Agricole,
+        Printemps, Showroom Privé, and French Bee) and operates a proprietary
         database of more than 20 million qualified profiles that feeds the
         targeting layer of every campaign.
       </Text>
@@ -209,7 +209,7 @@ const HowTheyUseIt = () => (
         prospects every week. To make that work feel less like a spreadsheet and
         more like the apps the team actually uses, the agency built an internal
         tool that turns each prospect into a card the salesperson can swipe
-        right or left — exactly like Tinder. The card shows what the prospect's
+        right or left, exactly like Tinder. The card shows what the prospect's
         website actually looks like.
       </Text>
       <FlowDiagram
@@ -264,7 +264,7 @@ const WhyMicrolink = () => (
           number={1}
           kicker='Speed to ship'
           title='From idea to swipe deck without a rendering pipeline.'
-          body="The prospecting tool exists because the screenshot work didn't have to be built from scratch. A single API call returns a website's screenshot in a format the swipe deck can drop straight onto a card — no headless browsers to operate, no queue, no infrastructure for the team to maintain."
+          body="The prospecting tool exists because the screenshot work didn't have to be built from scratch. A single API call returns a website's screenshot in a format the swipe deck can drop straight onto a card. No headless browsers to operate, no queue, no infrastructure for the team to maintain."
         />
         <WhyCard
           accent={ACCENT}
@@ -278,7 +278,7 @@ const WhyMicrolink = () => (
           number={3}
           kicker='Internal-tool fit'
           title='Right-sized for an internal use case.'
-          body="This isn't a customer-facing product — it's a tool the sales team uses every day. Microlink's hosted API and simple integration mean the agency can run it as a small line in their internal stack without operating any rendering infrastructure of their own."
+          body="This isn't a customer-facing product. It's a tool the sales team uses every day. Microlink's hosted API and simple integration mean the agency can run it as a small line in their internal stack without operating any rendering infrastructure of their own."
         />
       </Flex>
     </SectionInner>
@@ -343,7 +343,7 @@ const CustomerStoryPage = () => (
         accent={ACCENT}
         headlinePrefix='Ready to ship'
         headlineAccent='screenshots'
-        body='Capture pixel-accurate screenshots of any URL with a single API call — drop them straight into an internal tool, the way R-Advertising does.'
+        body='Capture pixel-accurate screenshots of any URL with a single API call. Drop them straight into an internal tool, the way R-Advertising does.'
         href='/screenshot'
         label='Start capturing screenshots'
       />

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.bitchute.com/video/NaAv9dGN1JtI/',
   metaTitle: 'BitChute Embed Code Generator: Embed Videos & Channels',
   metaDescription:
-    'Free BitChute embed code generator. Paste any BitChute URL — get a ready-to-paste iframe player for videos and channels. No signup.',
+    'Free BitChute embed code generator. Paste any BitChute URL. Get a ready-to-paste iframe player for videos and channels. No signup.',
   keywords: [
     'embed bitchute',
     'bitchute embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'BitChute embed code generator',
   heroSubtitle:
-    'Paste any BitChute URL — get a ready-to-paste iframe player for videos and channels.',
+    'Paste any BitChute URL. Get a ready-to-paste iframe player for videos and channels.',
   howItWorksHeading: 'How to embed a BitChute video',
   howItWorksSteps: [
     {
       title: 'Paste a BitChute link',
       description:
-        'Copy any bitchute.com URL — video pages and channel links both work.'
+        'Copy any bitchute.com URL: video pages and channel links both work.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Videos and channels',
       description:
-        'Works with individual video pages and channel links — the tool handles BitChute URL formats.'
+        'Works with individual video pages and channel links. The tool handles BitChute URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

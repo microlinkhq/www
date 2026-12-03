@@ -57,10 +57,10 @@ export const CopyPastePreview = ({ data }) => (
             textAlign: ['center', 'center', 'left', 'left']
           })}
         >
-          One API call returns every piece of metadata you need — title,
+          One API call returns every piece of metadata you need: title,
           description, image, logo, palette. Map those fields to your own
-          components — Slack hero cards, Telegram bubbles, iOS notifications,
-          WhatsApp chat previews — all from the same payload.
+          components: Slack hero cards, Telegram bubbles, iOS notifications,
+          WhatsApp chat previews, all from the same payload.
         </Caption>
         <Flex
           css={theme({

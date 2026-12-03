@@ -9,11 +9,11 @@ The brand logo behind any URL. The result is an asset object with `url`, `type`,
 const { url } = await microlink.logo('https://github.com', { square: true })
 ```
 
-The logo is detected from the page markup — favicons, Apple touch icons, manifest icons, structured data — and falls back to a logo service when the page doesn't declare one. It resolves to `null` when nothing usable is found.
+The logo is detected from the page markup (favicons, Apple touch icons, manifest icons, structured data) and falls back to a logo service when the page doesn't declare one. It resolves to `null` when nothing usable is found.
 
 ## Options
 
-- `square` `<boolean>` — prefers a square variant of the logo when available, the right pick for avatars and app icons.
+- `square` `<boolean>`: prefers a square variant of the logo when available, the right pick for avatars and app icons.
 
 Any [shared option](/docs/sdk/getting-started/options) applies too; [palette](/docs/api/parameters/palette) is the one to know about here.
 

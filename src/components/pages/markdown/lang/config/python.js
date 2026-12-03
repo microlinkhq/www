@@ -15,7 +15,7 @@ const python = {
   meta: {
     title: 'Python URL to Markdown API: Convert Any Website in Code',
     description:
-      'Convert any URL to clean markdown in Python with a single HTTP request — no Playwright, no readability pipeline to maintain. Built for LLM ingestion, RAG and agents. Free to start.',
+      'Convert any URL to clean markdown in Python with a single HTTP request. No Playwright, no readability pipeline to maintain. Built for LLM ingestion, RAG and agents. Free to start.',
     structured: [
       {
         '@context': 'https://schema.org',
@@ -24,7 +24,7 @@ const python = {
         headline: 'URL to Markdown API for Python',
         name: 'URL to Markdown API for Python',
         description:
-          'A developer guide to converting web pages to clean markdown programmatically in Python over the Microlink REST API — request, convert, framework integration, and LLM pipelines without running Playwright or a readability pipeline.',
+          'A developer guide to converting web pages to clean markdown programmatically in Python over the Microlink REST API: request, convert, framework integration, and LLM pipelines without running Playwright or a readability pipeline.',
         url: PAGE_URL,
         inLanguage: 'en',
         proficiencyLevel: 'Beginner',
@@ -132,7 +132,7 @@ const python = {
       </>
     ),
     subtitle:
-      'Convert any URL to clean, LLM-ready markdown with one HTTP request in Python — no Playwright, no readability pipeline, no browser to maintain.',
+      'Convert any URL to clean, LLM-ready markdown with one HTTP request in Python. No Playwright, no readability pipeline, no browser to maintain.',
     demoAlt: 'Python URL to markdown API example',
     primaryCta: {
       label: 'Get your free API key',
@@ -151,12 +151,12 @@ const python = {
       </>
     ),
     caption:
-      'No package and no browser — the Microlink REST API turns any URL into clean markdown with a single HTTP GET. Here it is with urllib and json from the Python standard library.',
+      'No package and no browser. The Microlink REST API turns any URL into clean markdown with a single HTTP GET. Here it is with urllib and json from the Python standard library.',
     steps: [
       {
         title: 'Convert any URL',
         description:
-          'A few lines with the standard library — no pip install to run. Point it at a page and read the markdown string from the JSON response.',
+          'A few lines with the standard library: no pip install to run. Point it at a page and read the markdown string from the JSON response.',
         code: {
           language: 'python',
           title: 'convert.py',
@@ -179,7 +179,7 @@ print(data['markdown'])`
       {
         title: 'Scope the extraction',
         description:
-          'Pass a CSS selector to keep just the article body and drop headers, footers, and sidebars — fewer tokens, better embeddings.',
+          'Pass a CSS selector to keep just the article body and drop headers, footers, and sidebars: fewer tokens, better embeddings.',
         code: {
           language: 'python',
           title: 'scoped.py',
@@ -203,7 +203,7 @@ print(data['markdown'])`
       {
         title: 'Render JavaScript pages',
         description:
-          'Client-side rendered content only exists after JavaScript runs — prerender with a real browser and wait for the content, still one request.',
+          'Client-side rendered content only exists after JavaScript runs. Prerender with a real browser and wait for the content, still one request.',
         code: {
           language: 'python',
           title: 'spa.py',
@@ -260,7 +260,7 @@ with open('page.md', 'w') as f:
       </>
     ),
     caption:
-      'A FastAPI route, a Flask endpoint, or a LlamaIndex reader — the same request becomes your own URL-to-markdown primitive for agents and RAG pipelines.',
+      'A FastAPI route, a Flask endpoint, or a LlamaIndex reader: the same request becomes your own URL-to-markdown primitive for agents and RAG pipelines.',
     examples: [
       {
         id: 'fastapi',
@@ -388,7 +388,7 @@ print(data['markdown'])`
         points: [
           'Fetch HTML, then chain readability-lxml + markdownify yourself',
           'Every site breaks your selectors in its own special way',
-          'JavaScript-rendered pages need Playwright — a 300 MB browser',
+          'JavaScript-rendered pages need Playwright, a 300 MB browser',
           'Each browser eats hundreds of MB of RAM per worker',
           'You build the queueing, retries, caching and autoscaling',
           'Output quality drifts as sites change; you own the fixes'
@@ -398,7 +398,7 @@ print(data['markdown'])`
         tone: 'positive',
         heading: 'Microlink for Python',
         points: [
-          'One HTTP request — urllib from the standard library, no pip install',
+          'One HTTP request: urllib from the standard library, no pip install',
           'Runs anywhere: AWS Lambda, Modal, containers, your laptop',
           'Real browser rendering built in with prerender=true',
           'CSS selector scoping keeps tokens focused on the content',
@@ -417,8 +417,8 @@ print(data['markdown'])`
     ),
     caption: (
       <>
-        A REST API that feels native in Python — one call, JSON back, and at
-        home in anything from a notebook to a worker fleet. Read the{' '}
+        A REST API that feels native in Python: one call, JSON back, and at home
+        in anything from a notebook to a worker fleet. Read the{' '}
         <Link href='/docs/guides/content-conversion/url-to-markdown'>
           URL to Markdown guide
         </Link>{' '}
@@ -434,7 +434,7 @@ print(data['markdown'])`
       {
         title: 'Standard Library Only',
         description:
-          'urllib and json ship with Python — the examples run with zero pip installs and nothing to vendor.'
+          'urllib and json ship with Python, so the examples run with zero pip installs and nothing to vendor.'
       },
       {
         title: 'LLM-Ready Output',
@@ -444,7 +444,7 @@ print(data['markdown'])`
       {
         title: 'CSS Selector Scoping',
         description:
-          'Extract the whole page or narrow to article, main, or any selector — precise content targeting for better embeddings.'
+          'Extract the whole page or narrow to article, main, or any selector: precise content targeting for better embeddings.'
       },
       {
         title: 'JavaScript Rendering',
@@ -454,7 +454,7 @@ print(data['markdown'])`
       {
         title: 'Documents Too',
         description:
-          'Point it at a PDF or an office file — docx, xlsx, pptx — and the content is converted to markdown the same way.'
+          'Point it at a PDF or an office file (docx, xlsx, pptx) and the content is converted to markdown the same way.'
       },
       {
         title: 'Framework Friendly',
@@ -464,7 +464,7 @@ print(data['markdown'])`
       {
         title: 'text/markdown Responses',
         description:
-          'embed=markdown returns the page as text/markdown — write it straight into a file, a queue, or a prompt.'
+          'embed=markdown returns the page as text/markdown. Write it straight into a file, a queue, or a prompt.'
       },
       {
         title: 'Generous Free Tier',
@@ -501,9 +501,9 @@ print(data['markdown'])`
         answer: (
           <>
             <div>
-              No. JavaScript rendering runs on Microlink’s managed browser fleet
-              — pass <code>prerender=true</code> and the page is rendered before
-              conversion. Your Python process stays browser-free.
+              No. JavaScript rendering runs on Microlink’s managed browser
+              fleet. Pass <code>prerender=true</code> and the page is rendered
+              before conversion. Your Python process stays browser-free.
             </div>
           </>
         )
@@ -516,7 +516,7 @@ print(data['markdown'])`
               No. The examples use <code>urllib</code> and <code>json</code>{' '}
               from the Python standard library. If you already use{' '}
               <code>requests</code> or <code>httpx</code>, the same call is one
-              line shorter — see the FastAPI tab above.
+              line shorter. See the FastAPI tab above.
             </div>
           </>
         )
@@ -528,8 +528,8 @@ print(data['markdown'])`
             <div>
               Pass a CSS selector with{' '}
               <code>data.markdown.selector=article</code> and the extraction is
-              scoped to that element — headers, footers, and sidebars are
-              dropped before conversion, which keeps token counts down.
+              scoped to that element: headers, footers, and sidebars are dropped
+              before conversion, which keeps token counts down.
             </div>
             <div>
               See the{' '}
@@ -548,7 +548,7 @@ print(data['markdown'])`
             <div>
               Yes. The output is a plain markdown string, so it drops into a
               LangChain <code>Document</code> or a LlamaIndex reader in a few
-              lines — see the framework tabs above.
+              lines. See the framework tabs above.
             </div>
           </>
         )
@@ -576,7 +576,7 @@ print(data['markdown'])`
           <>
             <div>
               Yes. Add <code>embed=markdown</code> and the API responds with{' '}
-              <code>text/markdown</code> directly — handy for writing files or
+              <code>text/markdown</code> directly, handy for writing files or
               streaming into prompts without parsing an envelope.
             </div>
           </>

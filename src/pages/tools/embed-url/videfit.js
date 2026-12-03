@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://videfit.com',
   metaTitle: 'Videfit Embed Code Generator: Embed Videfit Videos',
   metaDescription:
-    'Free Videfit embed code generator. Paste any Videfit URL — get a ready-to-paste video player you can drop into any page. No signup.',
+    'Free Videfit embed code generator. Paste any Videfit URL. Get a ready-to-paste video player you can drop into any page. No signup.',
   keywords: [
     'embed videfit',
     'videfit embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Videfit embed code generator',
   heroSubtitle:
-    'Paste any Videfit URL — get a ready-to-paste video player you can drop into a blog, docs, or any CMS.',
+    'Paste any Videfit URL. Get a ready-to-paste video player you can drop into a blog, docs, or any CMS.',
   howItWorksHeading: 'How to embed Videfit videos',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

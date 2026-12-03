@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://learningapps.org',
   metaTitle: 'LearningApps Embed Code Generator: Embed Interactive Exercises',
   metaDescription:
-    'Free LearningApps embed code generator. Paste any LearningApps URL — get a ready-to-paste embed or preview card for quizzes, matching games, and interactive exercises. No signup.',
+    'Free LearningApps embed code generator. Paste any LearningApps URL. Get a ready-to-paste embed or preview card for quizzes, matching games, and interactive exercises. No signup.',
   keywords: [
     'embed learningapps',
     'learningapps embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'LearningApps embed code generator',
   heroSubtitle:
-    'Paste any LearningApps URL — get a ready-to-paste embed or preview card for quizzes, matching games, and interactive exercises.',
+    'Paste any LearningApps URL. Get a ready-to-paste embed or preview card for quizzes, matching games, and interactive exercises.',
   howItWorksHeading: 'How to embed LearningApps content',
   howItWorksSteps: [
     {
       title: 'Paste a LearningApps link',
       description:
-        'Copy any learningapps.org URL — a quiz, matching game, or word grid — and paste it into the tool.'
+        'Copy any learningapps.org URL (a quiz, matching game, or word grid) and paste it into the tool.'
     },
     {
       title: 'Get the embed code',
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any LearningApps link and get working embed HTML — no hunting for the iframe snippet.'
+        'Paste any LearningApps link and get working embed HTML, no hunting for the iframe snippet.'
     },
     {
       title: 'Built for interactive exercises',
@@ -93,7 +93,7 @@ const data = {
     {
       question: 'Will the embedded exercise stay interactive?',
       answer:
-        'Yes — the generated iframe keeps quizzes, matching games, and word grids fully playable for students.'
+        'Yes. The generated iframe keeps quizzes, matching games, and word grids fully playable for students.'
     },
     {
       question: 'Can I embed any type of LearningApps exercise?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

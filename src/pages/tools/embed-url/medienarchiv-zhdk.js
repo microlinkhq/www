@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Medienarchiv ZHdK Embed Code Generator: Embed Archive Images, Video & Audio',
   metaDescription:
-    'Free Medienarchiv ZHdK embed code generator. Paste any medienarchiv.zhdk.ch URL — get a ready-to-paste embed for archived images, video, and audio. No signup.',
+    'Free Medienarchiv ZHdK embed code generator. Paste any medienarchiv.zhdk.ch URL. Get a ready-to-paste embed for archived images, video, and audio. No signup.',
   keywords: [
     'embed medienarchiv zhdk',
     'medienarchiv zhdk embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Medienarchiv ZHdK embed code generator',
   heroSubtitle:
-    'Paste any Medienarchiv ZHdK URL — get a ready-to-paste embed for archived images, video, and audio from the Zurich University of the Arts.',
+    'Paste any Medienarchiv ZHdK URL. Get a ready-to-paste embed for archived images, video, and audio from the Zurich University of the Arts.',
   howItWorksHeading: 'How to embed Medienarchiv ZHdK content',
   howItWorksSteps: [
     {
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Embedery embed code generator',
   heroSubtitle:
-    'Paste an Embedery popup or widget URL — get ready-to-paste embed HTML for popups, top bars, and surveys.',
+    'Paste an Embedery popup or widget URL. Get ready-to-paste embed HTML for popups, top bars, and surveys.',
   howItWorksHeading: 'How to embed Embedery content',
   howItWorksSteps: [
     {
       title: 'Paste an Embedery link',
       description:
-        'Copy any embedery.com URL — popups, widgets, top bars, micro surveys, and gallery templates.'
+        'Copy any embedery.com URL: popups, widgets, top bars, micro surveys, and gallery templates.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'All Embedery formats',
       description:
-        'Works with popups, popovers, top bars, sidebars, and micro surveys — the tool handles the Embedery URL.'
+        'Works with popups, popovers, top bars, sidebars, and micro surveys. The tool handles the Embedery URL.'
     },
     {
       title: 'Customizable preview card',
@@ -66,7 +66,7 @@ const data = {
     {
       title: 'Embedery in-web messages',
       description:
-        'Embed the interactive Embedery experience — popups, top bars, and surveys built to convert visitors.'
+        'Embed the interactive Embedery experience: popups, top bars, and surveys built to convert visitors.'
     },
     {
       title: 'Popups, surveys & widgets',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://quiz.biz',
   metaTitle: 'Quiz-Biz Embed Code Generator: Embed Quizzes & Tests',
   metaDescription:
-    'Free Quiz-Biz embed code generator. Paste any quiz.biz URL — get a ready-to-paste embed for quizzes and tests. No signup.',
+    'Free Quiz-Biz embed code generator. Paste any quiz.biz URL. Get a ready-to-paste embed for quizzes and tests. No signup.',
   keywords: [
     'embed quiz.biz',
     'quiz.biz embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Quiz-Biz embed code generator',
   heroSubtitle:
-    'Paste any quiz.biz URL — get a ready-to-paste embed for quizzes and tests.',
+    'Paste any quiz.biz URL. Get a ready-to-paste embed for quizzes and tests.',
   howItWorksHeading: 'How to embed Quiz-Biz content',
   howItWorksSteps: [
     {
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

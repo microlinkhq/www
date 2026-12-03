@@ -10,7 +10,7 @@ const data = {
     'https://flat.io/score/56ae21579a127715a02901a6-house-of-the-rising-sun',
   metaTitle: 'Flat Embed Code Generator: Embed Sheet Music & Tabs',
   metaDescription:
-    'Free Flat.io embed code generator. Paste any Flat score URL — get a ready-to-paste interactive embed for sheet music, scores, and guitar tabs. No signup.',
+    'Free Flat.io embed code generator. Paste any Flat score URL. Get a ready-to-paste interactive embed for sheet music, scores, and guitar tabs. No signup.',
   keywords: [
     'embed flat',
     'flat embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Flat embed code generator',
   heroSubtitle:
-    'Paste any Flat.io score URL — get a ready-to-paste interactive embed for sheet music, scores, and guitar tabs.',
+    'Paste any Flat.io score URL. Get a ready-to-paste interactive embed for sheet music, scores, and guitar tabs.',
   howItWorksHeading: 'How to embed a Flat score',
   howItWorksSteps: [
     {
       title: 'Paste a Flat link',
       description:
-        'Copy any flat.io URL — public sheet music scores, arrangements, and guitar tablature.'
+        'Copy any flat.io URL: public sheet music scores, arrangements, and guitar tablature.'
     },
     {
       title: 'Get the embed code',
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'Scores & tablature',
       description:
-        'Works with sheet music, arrangements, and guitar tabs — all public Flat scores are supported.'
+        'Works with sheet music, arrangements, and guitar tabs. All public Flat scores are supported.'
     },
     {
       title: 'Preview card fallback',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -137,7 +137,7 @@ const HOW_IT_WORKS = [
     title: 'Paste your URL list',
     description: (
       <>
-        Add up to <b>25 URLs</b> at once — one per line or comma-separated. Any
+        Add up to <b>25 URLs</b> at once, one per line or comma-separated. Any
         publicly accessible <b>web page</b>, <b>article</b>, or <b>dashboard</b>{' '}
         works.
       </>
@@ -151,7 +151,7 @@ const HOW_IT_WORKS = [
         <span>
           Pick a <b>paper format</b> (A4, Letter, Legal, and more) and{' '}
           <b>orientation</b>. If some images or content appear blank in the
-          PDFs, the pages may need more time to finish loading — enable{' '}
+          PDFs, the pages may need more time to finish loading. Enable{' '}
           <b>Wait for full load</b> to give them extra time. Explore{' '}
           <b>Advanced</b> to fine-tune <b>margins</b>, custom <b>width</b> and{' '}
           <b>height</b>, and set a <b>page range</b> to export only the pages
@@ -159,14 +159,14 @@ const HOW_IT_WORKS = [
         </span>
         <SettingsCompareSlider />
         <span style={{ display: 'block', paddingTop: '12px' }}>
-          Use <b>PDF&nbsp;Appearance</b> to switch between <b>Screen View</b> —
-          a pixel-perfect match of the webpage with all colors, backgrounds, and
-          layout preserved — or <b>Print Version</b>, which applies the page's
+          Use <b>PDF&nbsp;Appearance</b> to switch between <b>Screen View</b> (a
+          pixel-perfect match of the webpage with all colors, backgrounds, and
+          layout preserved) or <b>Print Version</b>, which applies the page's
           print stylesheet, removing navigation and non-essential elements for a
           cleaner, ink-friendly document.
         </span>
         <span style={{ display: 'block', paddingTop: space[2] }}>
-          Adjust <b>Zoom scale</b> to control content size — values below 1
+          Adjust <b>Zoom scale</b> to control content size: values below 1
           shrink the page to fit more per sheet, while values above 1 enlarge
           text and images for easier reading.
         </span>
@@ -203,7 +203,7 @@ const REASON_TO_USE = [
     description: (
       <>
         Paste up to 25 URLs and <b>bulk convert them to PDF</b> in one go. No
-        need to process them one by one — save hours of repetitive manual work.
+        need to process them one by one. Save hours of repetitive manual work.
         Need a single URL instead? Use the{' '}
         <Link href='/tools/website-to-pdf'>webpage to PDF tool</Link>.
       </>
@@ -217,16 +217,16 @@ const REASON_TO_USE = [
         <b>bulk downloaded</b> automatically. Configure{' '}
         <Link href='/docs/guides/pdf/page-size-and-layout'>
           paper format and layout
-        </Link>{' '}
-        — ready to share, archive, or use in any workflow.
+        </Link>
+        , ready to share, archive, or use in any workflow.
       </>
     )
   },
   {
-    title: 'Free online — no login required',
+    title: 'Free online, no login required',
     description: (
       <>
-        <b>Batch convert URLs to PDF</b> for free — up to{' '}
+        <b>Batch convert URLs to PDF</b> for free, up to{' '}
         {KEYLESS_REQUESTS_PER_DAY} per day. No account needed, no credit card,
         no watermarks on your documents.
       </>
@@ -1065,9 +1065,9 @@ const HowItWorks = () => (
       description={
         <>
           The <b>Microlink Website to PDF</b> extension brings this bulk
-          converter into Chrome&apos;s side panel — same paper formats,
+          converter into Chrome&apos;s side panel: same paper formats,
           orientation, and margins, powered by the same{' '}
-          <Link href='/pdf'>PDF API</Link> — with a 4× bigger batch size and
+          <Link href='/pdf'>PDF API</Link>, with a 4× bigger batch size and
           every PDF bundled in a single ZIP.
         </>
       }
@@ -1126,7 +1126,7 @@ const Explanation = () => (
         css={theme({ fontSize: 2, color: 'black80', lineHeight: 2, mt: 2 })}
       >
         This <b>batch PDF converter</b> is built on{' '}
-        <Link href='/pdf'>Microlink's PDF API</Link> — the same infrastructure
+        <Link href='/pdf'>Microlink's PDF API</Link>, the same infrastructure
         that processes millions of requests per week for paying customers. You
         get the same speed, quality, and reliability at no cost for bulk
         downloads.
@@ -1268,7 +1268,7 @@ const ProductInformation = () => (
                 bulk convert up to {KEYLESS_REQUESTS_PER_DAY}&nbsp;URLs to PDF
               </b>{' '}
               per day for free, with no credit card or account required. Free
-              PDFs include every feature — paper format, margins, scaling, page
+              PDFs include every feature: paper format, margins, scaling, page
               ranges, and landscape mode.
             </div>
             <div>
@@ -1284,7 +1284,7 @@ const ProductInformation = () => (
         answer: (
           <>
             <div>
-              Yes — the{' '}
+              Yes. The{' '}
               <Link rel='nofollow' href={PDF_EXTENSION_URL}>
                 Microlink Website to PDF
               </Link>{' '}
@@ -1359,7 +1359,7 @@ const ProductInformation = () => (
             <div>
               Absolutely. This tool is built on the{' '}
               <Link href='/pdf'>Microlink PDF API</Link>, which provides a
-              simple REST endpoint. Send a URL, get back a PDF — integrate with
+              simple REST endpoint. Send a URL, get back a PDF. Integrate with
               any language (Node.js, Python, Ruby, Go) or plain cURL.
             </div>
             <div>
@@ -1401,8 +1401,8 @@ const ProductInformation = () => (
               sequentially, and packages everything into a ZIP download.
             </div>
             <div>
-              Both tools share the same settings — paper format, orientation,
-              margins, scale, page ranges, and PDF&nbsp;appearance — and are
+              Both tools share the same settings (paper format, orientation,
+              margins, scale, page ranges, and PDF&nbsp;appearance) and are
               powered by the same <Link href='/pdf'>Microlink PDF API</Link>.
             </div>
           </>
@@ -1462,7 +1462,7 @@ export const Head = () => (
             name: 'Is this bulk URL to PDF tool really free?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Yes! You can bulk convert up to ${KEYLESS_REQUESTS_PER_DAY} URLs to PDF per day for free, with no credit card or account required. Free PDFs include every feature — paper format, margins, scaling, page ranges, and landscape mode.`
+              text: `Yes! You can bulk convert up to ${KEYLESS_REQUESTS_PER_DAY} URLs to PDF per day for free, with no credit card or account required. Free PDFs include every feature: paper format, margins, scaling, page ranges, and landscape mode.`
             }
           },
           {
@@ -1486,7 +1486,7 @@ export const Head = () => (
             name: 'Can I automate batch URL to PDF conversion with an API?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Absolutely. This tool is built on the Microlink PDF API, which provides a simple REST endpoint. Send a URL, get back a PDF — integrate with any language (Node.js, Python, Ruby, Go) or plain cURL.'
+              text: 'Absolutely. This tool is built on the Microlink PDF API, which provides a simple REST endpoint. Send a URL, get back a PDF. Integrate with any language (Node.js, Python, Ruby, Go) or plain cURL.'
             }
           },
           {
@@ -1515,7 +1515,7 @@ export const Head = () => (
           {
             '@type': 'HowToStep',
             name: 'Paste your URL list',
-            text: 'Add up to 25 URLs at once — one per line or comma-separated. Any publicly accessible web page works.',
+            text: 'Add up to 25 URLs at once, one per line or comma-separated. Any publicly accessible web page works.',
             url: 'https://microlink.io/tools/website-to-pdf/bulk'
           },
           {

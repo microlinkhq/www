@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://pearl.framer.website/',
   metaTitle: 'Framer Embed Code Generator: Embed Published Sites & Prototypes',
   metaDescription:
-    'Free Framer embed code generator. Paste a Framer URL — get a ready-to-paste iframe for published sites, landing pages, and prototypes. No signup.',
+    'Free Framer embed code generator. Paste a Framer URL. Get a ready-to-paste iframe for published sites, landing pages, and prototypes. No signup.',
   keywords: [
     'embed framer',
     'framer embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Framer embed code generator',
   heroSubtitle:
-    'Paste a Framer URL — get a ready-to-paste iframe for published sites, landing pages, and prototypes.',
+    'Paste a Framer URL. Get a ready-to-paste iframe for published sites, landing pages, and prototypes.',
   howItWorksHeading: 'How to embed Framer content',
   howItWorksSteps: [
     {
       title: 'Paste a Framer link',
       description:
-        'Copy a published Framer URL — framer.website sites, custom domains, and live prototypes all work.'
+        'Copy a published Framer URL: framer.website sites, custom domains, and live prototypes all work.'
     },
     {
       title: 'Get the embed code',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

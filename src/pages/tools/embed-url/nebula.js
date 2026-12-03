@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://nebula.tv',
   metaTitle: 'Nebula Embed Code Generator: Embed Videos & Series',
   metaDescription:
-    'Free Nebula embed code generator. Paste any nebula.tv URL — get a ready-to-paste player for videos and series from independent creators. No signup.',
+    'Free Nebula embed code generator. Paste any nebula.tv URL. Get a ready-to-paste player for videos and series from independent creators. No signup.',
   keywords: [
     'embed nebula',
     'nebula embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Nebula embed code generator',
   heroSubtitle:
-    'Paste any Nebula URL — get a ready-to-paste player for videos and series from independent educational creators.',
+    'Paste any Nebula URL. Get a ready-to-paste player for videos and series from independent educational creators.',
   howItWorksHeading: 'How to embed Nebula content',
   howItWorksSteps: [
     {
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste a Nebula link and get working player HTML — no hunting for share or embed buttons.'
+        'Paste a Nebula link and get working player HTML. No hunting for share or embed buttons.'
     },
     {
       title: 'Built for creator video',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

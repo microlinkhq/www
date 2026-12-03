@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://chroco.ooo/u/blue_islands/t/mwukgmoqugiaw',
   metaTitle: 'Chroco Embed Code Generator: Embed Timelines',
   metaDescription:
-    'Free Chroco embed code generator. Paste a chroco.ooo timeline URL — get a ready-to-paste embed or styled preview card. No signup.',
+    'Free Chroco embed code generator. Paste a chroco.ooo timeline URL. Get a ready-to-paste embed or styled preview card. No signup.',
   keywords: [
     'embed chroco',
     'chroco embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Chroco embed code generator',
   heroSubtitle:
-    'Paste a Chroco timeline URL — get a ready-to-paste embed or a styled preview card.',
+    'Paste a Chroco timeline URL. Get a ready-to-paste embed or a styled preview card.',
   howItWorksHeading: 'How to embed a Chroco timeline',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

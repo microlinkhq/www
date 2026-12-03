@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Infogram Embed Code Generator: Embed Infographics, Charts & Reports',
   metaDescription:
-    'Free Infogram embed code generator. Paste any Infogram URL — get a ready-to-paste embed for interactive infographics, charts, maps, and reports. No signup.',
+    'Free Infogram embed code generator. Paste any Infogram URL. Get a ready-to-paste embed for interactive infographics, charts, maps, and reports. No signup.',
   keywords: [
     'embed infogram',
     'infogram embed code',
@@ -23,13 +23,13 @@ const data = {
   ],
   heroTitle: 'Infogram embed code generator',
   heroSubtitle:
-    'Paste any Infogram URL — get a ready-to-paste embed for interactive infographics, charts, maps, and reports.',
+    'Paste any Infogram URL. Get a ready-to-paste embed for interactive infographics, charts, maps, and reports.',
   howItWorksHeading: 'How to embed Infogram content',
   howItWorksSteps: [
     {
       title: 'Paste an Infogram link',
       description:
-        'Copy any infogram.com URL — interactive infographics, charts, maps, and reports.'
+        'Copy any infogram.com URL: interactive infographics, charts, maps, and reports.'
     },
     {
       title: 'Get the embed code',
@@ -52,7 +52,7 @@ const data = {
     {
       title: 'All Infogram content',
       description:
-        'Works with infographics, charts, maps, and reports — the tool handles all Infogram URL formats.'
+        'Works with infographics, charts, maps, and reports. The tool handles all Infogram URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -73,7 +73,7 @@ const data = {
     {
       title: 'Infographics, charts & maps',
       description:
-        'Interactive infographics, charts, maps, dashboards, and reports — all Infogram content types work.'
+        'Interactive infographics, charts, maps, dashboards, and reports. All Infogram content types work.'
     },
     {
       title: 'Preview card fallback',
@@ -109,7 +109,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

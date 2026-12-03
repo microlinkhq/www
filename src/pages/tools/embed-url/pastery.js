@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.pastery.net',
   metaTitle: 'Pastery Embed Code Generator: Embed Code & Text Pastes',
   metaDescription:
-    'Free Pastery embed code generator. Paste any Pastery URL — get a ready-to-paste embed for code and text snippets with syntax highlighting. No signup.',
+    'Free Pastery embed code generator. Paste any Pastery URL. Get a ready-to-paste embed for code and text snippets with syntax highlighting. No signup.',
   keywords: [
     'embed pastery',
     'pastery embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Pastery embed code generator',
   heroSubtitle:
-    'Paste any Pastery URL — get a ready-to-paste embed for code and text snippets with syntax highlighting.',
+    'Paste any Pastery URL. Get a ready-to-paste embed for code and text snippets with syntax highlighting.',
   howItWorksHeading: 'How to embed Pastery pastes',
   howItWorksSteps: [
     {
@@ -66,7 +66,7 @@ const data = {
     {
       title: 'Code and text pastes',
       description:
-        'Embed any Pastery paste — source code or plain text — directly into your page.'
+        'Embed any Pastery paste (source code or plain text) directly into your page.'
     },
     {
       title: 'Preserved formatting',
@@ -98,7 +98,7 @@ const data = {
     {
       question: 'Can I embed plain text pastes too?',
       answer:
-        'Yes. Both source code and plain text pastes work — the tool handles either kind of Pastery link.'
+        'Yes. Both source code and plain text pastes work. The tool handles either kind of Pastery link.'
     },
     {
       question: 'What if the paste has expired or is private?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

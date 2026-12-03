@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://biq.network/',
   metaTitle: 'biQ Network Embed Code Generator: Embed a biQ Network Page',
   metaDescription:
-    'Free biQ Network embed code generator. Paste a biQ Network URL — get a clean, ready-to-paste preview card with title, description, and image. No signup.',
+    'Free biQ Network embed code generator. Paste a biQ Network URL and get a clean, ready-to-paste preview card with title, description, and image. No signup.',
   keywords: [
     'embed biq network',
     'biq network embed code',
@@ -21,12 +21,12 @@ const data = {
   ],
   heroTitle: 'biQ Network embed code generator',
   heroSubtitle:
-    'Paste a biQ Network URL — get a clean, ready-to-paste preview card with the page title, description, and image.',
+    'Paste a biQ Network URL and get a clean, ready-to-paste preview card with the page title, description, and image.',
   howItWorksHeading: 'How to embed a biQ Network page',
   howItWorksSteps: [
     {
       title: 'Paste a biQ Network link',
-      description: 'Copy any biq.network URL — a page, post, or resource link.'
+      description: 'Copy any biq.network URL: a page, post, or resource link.'
     },
     {
       title: 'Get the embed code',
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

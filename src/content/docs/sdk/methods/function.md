@@ -40,10 +40,10 @@ The function can also be passed as a string of JavaScript source.
 
 It resolves to the [function response](/docs/api/parameters/function#response) object:
 
-- **`isFulfilled`** — `true` when the function completed without throwing.
-- **`value`** — the return value on success, or `{ name, message }` describing the error on failure.
-- **`profiling`** — execution metrics: phase durations, CPU time, memory breakdown, and code size.
-- **`logging`** — the console output captured from the function runtime.
+- **`isFulfilled`**: `true` when the function completed without throwing.
+- **`value`**: the return value on success, or `{ name, message }` describing the error on failure.
+- **`profiling`**: execution metrics: phase durations, CPU time, memory breakdown, and code size.
+- **`logging`**: the console output captured from the function runtime.
 
 A throwing function does not reject the promise; check `isFulfilled` instead:
 

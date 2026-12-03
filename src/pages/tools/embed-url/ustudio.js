@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://ustudio.com',
   metaTitle: 'uStudio Embed Code Generator: Embed Business Video & Podcasts',
   metaDescription:
-    'Free uStudio embed code generator. Paste any uStudio URL — get a ready-to-paste embed for business video and podcast content. No signup.',
+    'Free uStudio embed code generator. Paste any uStudio URL. Get a ready-to-paste embed for business video and podcast content. No signup.',
   keywords: [
     'embed ustudio',
     'ustudio embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'uStudio embed code generator',
   heroSubtitle:
-    'Paste any uStudio URL — get a ready-to-paste embed for business video and podcast content.',
+    'Paste any uStudio URL. Get a ready-to-paste embed for business video and podcast content.',
   howItWorksHeading: 'How to embed uStudio content',
   howItWorksSteps: [
     {
@@ -44,12 +44,12 @@ const data = {
     {
       title: 'Video and podcasts in one tool',
       description:
-        'Embed uStudio business video or podcast content from a single URL — the tool picks the right player.'
+        'Embed uStudio business video or podcast content from a single URL. The tool picks the right player.'
     },
     {
       title: 'No manual setup',
       description:
-        'Paste a uStudio link and get working embed HTML in seconds — no markup to write by hand.'
+        'Paste a uStudio link and get working embed HTML in seconds. No markup to write by hand.'
     },
     {
       title: 'Customizable preview card',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

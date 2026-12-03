@@ -89,7 +89,7 @@ const DEFAULT_URL = 'unavatar.io'
 const SAMPLE_DATA = {
   url: 'https://unavatar.io',
   title:
-    'unavatar.io: The universal avatars API for username, email, and domain — plus logos, icons & artwork',
+    'unavatar.io: The universal avatars API for username, email, and domain, plus logos, icons & artwork',
   description:
     'Universal avatars API: resolve user avatars by username, email, or domain from GitHub, Gravatar, X, Google, Instagram, and 99+ providers.',
   publisher: 'unavatar.io',
@@ -951,8 +951,8 @@ const Builder = () => {
         <Box css={theme({ pt: [4, 4, 5, 5] })}>
           <SectionLabel>Component code</SectionLabel>
           <Text css={theme({ fontSize: 1, color: 'black60', pb: 3 })}>
-            A single self-contained file — no SDK, no build step, no npm
-            install. Pick your framework, copy it in, and render it with a{' '}
+            A single self-contained file. No SDK, no build step, no npm install.
+            Pick your framework, copy it in, and render it with a{' '}
             <InlineCode>url</InlineCode>.
           </Text>
           {/* `maxHeight` keeps the snippet in a scrollable, fade-edged box

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.geograph.org.uk/photo/3390013',
   metaTitle: 'Geograph Embed Code Generator: Embed British Isles Photos',
   metaDescription:
-    'Free Geograph embed code generator. Paste any geograph.org.uk photo URL — get a ready-to-paste embed for geographically tagged British Isles photographs. No signup.',
+    'Free Geograph embed code generator. Paste any geograph.org.uk photo URL. Get a ready-to-paste embed for geographically tagged British Isles photographs. No signup.',
   keywords: [
     'embed geograph',
     'geograph embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Geograph embed code generator',
   heroSubtitle:
-    'Paste any Geograph URL — get a ready-to-paste embed for geographically tagged photographs of the British Isles.',
+    'Paste any Geograph URL. Get a ready-to-paste embed for geographically tagged photographs of the British Isles.',
   howItWorksHeading: 'How to embed a Geograph photo',
   howItWorksSteps: [
     {
       title: 'Paste a Geograph link',
       description:
-        'Copy any geograph.org.uk URL — individual photo pages and grid square references both work.'
+        'Copy any geograph.org.uk URL: individual photo pages and grid square references both work.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Keeps the photo credit',
       description:
-        'Geograph photos are Creative Commons with attribution — the embed surfaces the title and photographer so credit stays intact.'
+        'Geograph photos are Creative Commons with attribution. The embed surfaces the title and photographer so credit stays intact.'
     },
     {
       title: 'Customizable preview card',
@@ -102,7 +102,7 @@ const data = {
     {
       question: 'What can I embed from Geograph?',
       answer:
-        'Individual photo pages and grid square references work — the geographically tagged photographs of the British Isles that Geograph hosts.'
+        'Individual photo pages and grid square references work, covering the geographically tagged photographs of the British Isles that Geograph hosts.'
     },
     {
       question: 'Does the embed keep the photographer attribution?',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

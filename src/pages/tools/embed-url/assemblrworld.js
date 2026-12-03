@@ -46,7 +46,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste a published Assemblr World project link and get working embed HTML — no need to dig through the Share panel.'
+        'Paste a published Assemblr World project link and get working embed HTML. No need to dig through the Share panel.'
     },
     {
       title: 'Interactive 3D & AR',
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

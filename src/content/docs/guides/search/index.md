@@ -1,7 +1,7 @@
 ---
 title: 'Search'
 isPro: true
-description: 'Structured search results as JSON — no HTML parsing, no browser. Built for agents, prompts, and RAG pipelines.'
+description: 'Structured search results as JSON: no HTML parsing, no browser. Built for agents, prompts, and RAG pipelines.'
 ---
 
 import { Link } from 'components/elements/Link'
@@ -54,19 +54,19 @@ Use `type` to route the query to the surface that best matches your workflow:
 | Patent filings and prior art | `patents` |
 | Query expansion and suggestions | `autocomplete` |
 
-Start with the lightest surface that answers the question. Each surface has its own result shape — see the individual pages below for field references and examples.
+Start with the lightest surface that answers the question. Each surface has its own result shape. See the individual pages below for field references and examples.
 
 ## What's next
 
-- **<Link href='/docs/guides/search/search' children='Web Search' />** — knowledge graph, related questions, and related searches.
-- **<Link href='/docs/guides/search/news' children='News' />** — articles with publisher, date, and thumbnail.
-- **<Link href='/docs/guides/search/images' children='Images' />** — full-resolution URLs with dimensions.
-- **<Link href='/docs/guides/search/videos' children='Videos' />** — metadata with duration and channel.
-- **<Link href='/docs/guides/search/places' children='Places' />** — local listings with coordinates and contact info.
-- **<Link href='/docs/guides/search/maps' children='Maps' />** — rich place data with hours, ratings, and pricing.
-- **<Link href='/docs/guides/search/shopping' children='Shopping' />** — parsed prices and structured ratings.
-- **<Link href='/docs/guides/search/scholar' children='Scholar' />** — papers, citations, and PDF links.
-- **<Link href='/docs/guides/search/patents' children='Patents' />** — filings with dates, figures, and PDF links.
-- **<Link href='/docs/guides/search/autocomplete' children='Autocomplete' />** — search suggestions for query expansion.
-- **<Link href='/docs/guides/search/content-expansion' children='Content expansion' />** — fetch HTML or Markdown for the results worth reading more deeply.
-- **<Link href='/docs/guides/search/patterns' children='Integration patterns' />** — agent tool calling, RAG pipelines, news monitoring, and more.
+- **<Link href='/docs/guides/search/search' children='Web Search' />**: knowledge graph, related questions, and related searches.
+- **<Link href='/docs/guides/search/news' children='News' />**: articles with publisher, date, and thumbnail.
+- **<Link href='/docs/guides/search/images' children='Images' />**: full-resolution URLs with dimensions.
+- **<Link href='/docs/guides/search/videos' children='Videos' />**: metadata with duration and channel.
+- **<Link href='/docs/guides/search/places' children='Places' />**: local listings with coordinates and contact info.
+- **<Link href='/docs/guides/search/maps' children='Maps' />**: rich place data with hours, ratings, and pricing.
+- **<Link href='/docs/guides/search/shopping' children='Shopping' />**: parsed prices and structured ratings.
+- **<Link href='/docs/guides/search/scholar' children='Scholar' />**: papers, citations, and PDF links.
+- **<Link href='/docs/guides/search/patents' children='Patents' />**: filings with dates, figures, and PDF links.
+- **<Link href='/docs/guides/search/autocomplete' children='Autocomplete' />**: search suggestions for query expansion.
+- **<Link href='/docs/guides/search/content-expansion' children='Content expansion' />**: fetch HTML or Markdown for the results worth reading more deeply.
+- **<Link href='/docs/guides/search/patterns' children='Integration patterns' />**: agent tool calling, RAG pipelines, news monitoring, and more.

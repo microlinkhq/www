@@ -109,7 +109,7 @@ const FEATURES_LIST = [
   {
     title: 'Smart Caching',
     description:
-      "Converted pages are cached automatically. Cached PDFs are served instantly and don't count against your daily limit — ideal for pages you convert often."
+      "Converted pages are cached automatically. Cached PDFs are served instantly and don't count against your daily limit, ideal for pages you convert often."
   },
   {
     title: 'Simple REST API',
@@ -138,25 +138,24 @@ const HOW_IT_WORKS = [
         <span>
           Pick a <b>paper format</b> (A4, Letter, Legal, and more) and{' '}
           <b>orientation</b> (portrait or landscape). If some images or content
-          appear blank in the PDF, the page may need more time to finish loading
-          — enable <b>Wait for full load</b> to give it extra time. Explore{' '}
-          <b>Advanced</b> to fine-tune <b>margins</b>, custom <b>width</b> and{' '}
-          <b>height</b>, and select a <b>page range</b> to export only the pages
-          you need.
+          appear blank in the PDF, the page may need more time to finish
+          loading. Enable <b>Wait for full load</b> to give it extra time.
+          Explore <b>Advanced</b> to fine-tune <b>margins</b>, custom{' '}
+          <b>width</b> and <b>height</b>, and select a <b>page range</b> to
+          export only the pages you need.
         </span>
         <SettingsCompareSlider />
         <span style={{ display: 'block', paddingTop: '12px' }}>
-          Use <b>PDF&nbsp;Appearance</b> to choose between <b>Screen View</b> —
-          a faithful visual match of the webpage, preserving colors,
-          backgrounds, and layout exactly as you see them on screen — or{' '}
-          <b>Print Version</b>, which applies the page's print stylesheet,
-          stripping navigation, ads, and non-essential elements for a cleaner,
-          ink-friendly document.
+          Use <b>PDF&nbsp;Appearance</b> to choose between <b>Screen View</b> (a
+          faithful visual match of the webpage, preserving colors, backgrounds,
+          and layout exactly as you see them on screen) or <b>Print Version</b>,
+          which applies the page's print stylesheet, stripping navigation, ads,
+          and non-essential elements for a cleaner, ink-friendly document.
         </span>
         <span style={{ display: 'block', paddingTop: '8px' }}>
-          Adjust <b>Zoom scale</b> to make the content larger or smaller —
-          values below 1 shrink the page to fit more content per sheet, while
-          values above 1 enlarge text and images for easier reading.
+          Adjust <b>Zoom scale</b> to make the content larger or smaller: values
+          below 1 shrink the page to fit more content per sheet, while values
+          above 1 enlarge text and images for easier reading.
         </span>
       </>
     )
@@ -212,13 +211,13 @@ const REASON_TO_USE = [
     )
   },
   {
-    title: 'Online Tool — No Install Needed',
+    title: 'Online Tool, No Install Needed',
     description:
       'Save any internet page as PDF directly in your browser. No downloads, no plugins, no desktop software. Just paste the URL and convert the webpage to PDF.'
   },
   {
     title: 'Free + No Login Required',
-    description: `Convert up to ${KEYLESS_REQUESTS_PER_DAY} web pages to PDF per day for free. Every PDF is clean and professional — no watermarks, no branding, no overlays on your documents.`
+    description: `Convert up to ${KEYLESS_REQUESTS_PER_DAY} web pages to PDF per day for free. Every PDF is clean and professional. No watermarks, no branding, no overlays on your documents.`
   },
   {
     title: 'History & Local Storage',
@@ -1244,8 +1243,8 @@ const HowItWorks = () => (
           our{' '}
           <Link href='/tools/website-screenshot/full-page'>
             full-page screenshot tool
-          </Link>{' '}
-          — it renders the entire webpage as a high-resolution image, preserving
+          </Link>
+          . It renders the entire webpage as a high-resolution image, preserving
           every visual detail.
         </Text>
       </Box>
@@ -1300,7 +1299,7 @@ const Explanation = () => (
         css={theme({ fontSize: 2, color: 'black80', lineHeight: 2, mt: 2 })}
       >
         This online tool runs on <b>Microlink's</b>{' '}
-        <Link href='/pdf'>PDF API</Link> — the same infrastructure that converts
+        <Link href='/pdf'>PDF API</Link>, the same infrastructure that converts
         millions of web pages to PDF every week for paying customers. You get
         enterprise-grade webpage to PDF conversion at no cost.
       </Text>
@@ -1395,7 +1394,7 @@ const ProductInformation = () => (
             <div>
               Paste the URL of the page you want to save, choose your paper
               format and options, then click <b>Generate PDF</b>. The webpage is
-              converted to a downloadable PDF document in seconds — no login, no
+              converted to a downloadable PDF document in seconds. No login, no
               install.
             </div>
             <div>
@@ -1454,7 +1453,7 @@ const ProductInformation = () => (
               Yes! You can convert up to{' '}
               <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;web pages to PDF per day</b>{' '}
               for free, with no credit card required. Every conversion includes
-              all features — paper format, margins, scaling, and landscape mode.
+              all features: paper format, margins, scaling, and landscape mode.
             </div>
             <div>
               Building an app or an AI agent? Use the{' '}
@@ -1470,7 +1469,7 @@ const ProductInformation = () => (
         answer: (
           <>
             <div>
-              Yes — the{' '}
+              Yes. The{' '}
               <Link rel='nofollow' href={PDF_EXTENSION_URL}>
                 Microlink Website to PDF
               </Link>{' '}
@@ -1525,9 +1524,9 @@ const ProductInformation = () => (
           <>
             <div>
               Absolutely. This tool is built on the{' '}
-              <Link href='/pdf'>Microlink PDF API</Link> — a simple REST
-              endpoint that converts any URL to a PDF document. Integrate with
-              Node.js, Python, Ruby, or plain cURL.
+              <Link href='/pdf'>Microlink PDF API</Link>, a simple REST endpoint
+              that converts any URL to a PDF document. Integrate with Node.js,
+              Python, Ruby, or plain cURL.
             </div>
             <div>
               Use the <Link href='/integrations/sdk'>Microlink SDK</Link> or hit
@@ -1575,7 +1574,7 @@ export const Head = () => (
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
         '@id': 'https://microlink.io/tools/website-to-pdf',
-        name: 'Website to PDF Converter — Save Web Pages as PDF Online',
+        name: 'Website to PDF Converter: Save Web Pages as PDF Online',
         description:
           'Free online tool to save a webpage as PDF, convert HTML to PDF, or turn any URL into a downloadable PDF document. No login required.',
         url: 'https://microlink.io/tools/website-to-pdf',
@@ -1591,7 +1590,7 @@ export const Head = () => (
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'EUR',
-          description: `Free tier — save up to ${KEYLESS_REQUESTS_PER_DAY} web pages as PDF per day, no credit card required`
+          description: `Free tier: save up to ${KEYLESS_REQUESTS_PER_DAY} web pages as PDF per day, no credit card required`
         }
       },
       {
@@ -1603,7 +1602,7 @@ export const Head = () => (
             name: 'How do I save a web page as a PDF?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Paste the URL of the web page you want to save, choose your paper format and options, then click Generate PDF. Your PDF is ready to download in seconds — no login or install needed.'
+              text: 'Paste the URL of the web page you want to save, choose your paper format and options, then click Generate PDF. Your PDF is ready to download in seconds. No login or install needed.'
             }
           },
           {
@@ -1611,7 +1610,7 @@ export const Head = () => (
             name: 'How do I export only specific pages from a PDF?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Open the Advanced section and use the Page Range inputs. Set First page and Last page to control which pages are included — for example, 1 to 1 for a single page, or 2 to 4 for pages two through four. Leave Last page empty to export from your starting page to the end.'
+              text: 'Open the Advanced section and use the Page Range inputs. Set First page and Last page to control which pages are included: for example, 1 to 1 for a single page, or 2 to 4 for pages two through four. Leave Last page empty to export from your starting page to the end.'
             }
           },
           {
@@ -1619,7 +1618,7 @@ export const Head = () => (
             name: 'Is this online HTML to PDF converter free?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Yes! You can convert up to ${KEYLESS_REQUESTS_PER_DAY} web pages to PDF per day for free, with no credit card required. Every conversion includes all features — paper format, margins, scaling, and landscape mode. Building an app or an AI agent? Use the PDF API with a developer API key to generate PDFs from your code.`
+              text: `Yes! You can convert up to ${KEYLESS_REQUESTS_PER_DAY} web pages to PDF per day for free, with no credit card required. Every conversion includes all features: paper format, margins, scaling, and landscape mode. Building an app or an AI agent? Use the PDF API with a developer API key to generate PDFs from your code.`
             }
           },
           {
@@ -1627,7 +1626,7 @@ export const Head = () => (
             name: 'Is there a Chrome extension for this website to PDF converter?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Yes. The Microlink Website to PDF Chrome extension converts web pages to PDF from Chrome’s side panel — paste up to 100 links and download every PDF bundled in a single ZIP. It is free to install with ${KEYLESS_REQUESTS_PER_DAY} conversions per day, and a Microlink PDF API subscription unlocks up to 46,000 conversions per month.`
+              text: `Yes. The Microlink Website to PDF Chrome extension converts web pages to PDF from Chrome’s side panel. Paste up to 100 links and download every PDF bundled in a single ZIP. It is free to install with ${KEYLESS_REQUESTS_PER_DAY} conversions per day, and a Microlink PDF API subscription unlocks up to 46,000 conversions per month.`
             }
           },
           {
@@ -1635,7 +1634,7 @@ export const Head = () => (
             name: 'Can I convert a URL to PDF or a link to a PDF document?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Absolutely. Just paste any URL — a full website, a single internet page, or a direct link — and the tool will convert it into a downloadable PDF document.'
+              text: 'Absolutely. Just paste any URL (a full website, a single internet page, or a direct link) and the tool will convert it into a downloadable PDF document.'
             }
           },
           {
@@ -1730,7 +1729,7 @@ const WebsiteToPdfPage = () => (
       caption={
         <>
           No servers to maintain, no headless browsers to configure. Convert any
-          URL to a PDF document with a single API call — easy integration via{' '}
+          URL to a PDF document with a single API call. Easy integration via{' '}
           <Link href='/pdf'>API</Link>.
         </>
       }

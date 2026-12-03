@@ -73,7 +73,7 @@ const REASON_TO_USE = [
     description: (
       <>
         Switch to Card mode to get a styled preview with thumbnail and title.
-        Customize colors, fonts, and layout — or use the{' '}
+        Customize colors, fonts, and layout, or use the{' '}
         <Link href='/tools/embed-url'>full embed tool</Link> for advanced
         options.
       </>
@@ -103,7 +103,7 @@ const FAQ_QUESTIONS = [
   },
   {
     question: 'Is this free?',
-    answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Figma embeds are resolved instantly from cache after the first request.`
+    answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Figma embeds are resolved instantly from cache after the first request.`
   }
 ]
 
@@ -134,8 +134,8 @@ const Hero = () => (
         maxWidth: layout.large
       })}
     >
-      Paste any Figma URL — get a ready-to-paste iframe embed or preview card
-      for designs and prototypes.
+      Paste any Figma URL. Get a ready-to-paste iframe embed or preview card for
+      designs and prototypes.
     </Caption>
   </Flex>
 )
@@ -144,7 +144,7 @@ export const Head = () => (
   <Meta
     title='Figma Embed Code Generator: Embed Designs & Prototypes'
     noSuffix
-    description='Free Figma embed code generator. Paste any Figma URL — get a ready-to-paste iframe for designs, prototypes, and FigJam boards. No signup.'
+    description='Free Figma embed code generator. Paste any Figma URL. Get a ready-to-paste iframe for designs, prototypes, and FigJam boards. No signup.'
     robots={embedRobots('figma')}
     structured={[
       {
@@ -207,7 +207,7 @@ export const Head = () => (
             name: 'Is this free?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Figma embeds are resolved instantly from cache after the first request.`
+              text: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Figma embeds are resolved instantly from cache after the first request.`
             }
           }
         ]
@@ -250,7 +250,7 @@ const FigmaEmbedPage = () => (
       }
       caption={
         <>
-          Powered by the <Link href='/embed'>Microlink Embed API</Link> — the
+          Powered by the <Link href='/embed'>Microlink Embed API</Link>, the
           same infrastructure handling embeds at scale.
         </>
       }

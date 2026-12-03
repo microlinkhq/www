@@ -7,14 +7,14 @@ import { FEATURE_TOC } from 'components/patterns/FeatureStory/features'
 export const META = {
   title: 'Custom HTTP Headers API: Secrets Stay Out of URLs',
   description:
-    'Pass cookies, tokens and any header through the headers option. They ride the HTTP layer — x-api-header-* is forwarded to the target fetch and never appears in the URL.'
+    'Pass cookies, tokens and any header through the headers option. They ride the HTTP layer: x-api-header-* is forwarded to the target fetch and never appears in the URL.'
 }
 
 export const HERO = {
   title: 'Custom HTTP Headers',
   tag: 'PRO',
   description:
-    'Secrets stay out of URLs. Pass headers on the HTTP layer, and any x-api-header-* is forwarded to the target fetch — cookies and tokens never touch the query string.'
+    'Secrets stay out of URLs. Pass headers on the HTTP layer, and any x-api-header-* is forwarded to the target fetch. Cookies and tokens never touch the query string.'
 }
 
 export const OVERVIEW = {
@@ -22,7 +22,7 @@ export const OVERVIEW = {
   body: (
     <>
       The <Link href='/docs/api/parameters/headers'>headers</Link> option
-      travels as real request headers — never in the URL. The API forwards any{' '}
+      travels as real request headers, never in the URL. The API forwards any{' '}
       <code>x-api-header-&lt;name&gt;</code> to the target fetch as{' '}
       <code>&lt;name&gt;</code>, so a session cookie becomes the target’s{' '}
       <code>cookie</code> header. Your <code>apiKey</code> rides the same way,
@@ -30,7 +30,7 @@ export const OVERVIEW = {
     </>
   ),
   bullets: [
-    'headers travel as HTTP request headers — never query params',
+    'headers travel as HTTP request headers, never query params',
     'x-api-header-cookie → forwarded to the target as cookie',
     'apiKey is sent as x-api-key, never in the URL',
     'Compose with proxy to authenticate behind an unblocker',
@@ -44,7 +44,7 @@ export const PARAMS = {
     {
       name: 'headers',
       type: 'object',
-      description: 'Sent as real HTTP request headers — never in the URL.',
+      description: 'Sent as real HTTP request headers, never in the URL.',
       href: '/docs/api/parameters/headers'
     },
     {
@@ -56,7 +56,7 @@ export const PARAMS = {
     {
       name: 'apiKey',
       type: 'string',
-      description: 'Sent as the x-api-key header by the client — not the URL.',
+      description: 'Sent as the x-api-key header by the client, not the URL.',
       href: '/docs/api/getting-started/overview'
     },
     {
@@ -83,7 +83,7 @@ export const EXAMPLES = {
     {
       id: 'bearer',
       title: 'Pass a bearer token',
-      description: 'Any header is forwarded — here an Authorization token.',
+      description: 'Any header is forwarded: here an Authorization token.',
       snippet: sdkExample(`const data = await microlink.extract(
   'https://api.example.com/me',
   { name: { selector: '.name' } },

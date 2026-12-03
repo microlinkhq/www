@@ -22,7 +22,7 @@ const html = await result.html()
 const markdown = await result.markdown()
 ```
 
-Both methods call the Microlink API under the hood, so each expansion counts as a separate API request. This is intentional — you should only expand the results that are actually worth reading.
+Both methods call the Microlink API under the hood, so each expansion counts as a separate API request. This is intentional: you should only expand the results that are actually worth reading.
 
 ### When to use `.html()`
 
@@ -42,7 +42,7 @@ Use `.markdown()` when the consumer is a language model or a text-based pipeline
 
 ## Page-level content
 
-The page object itself also exposes `.html()` and `.markdown()` — these fetch the content of the Google SERP page for the query, not an individual result:
+The page object itself also exposes `.html()` and `.markdown()`. These fetch the content of the Google SERP page for the query, not an individual result:
 
 ```js
 const page = await microlink.search('technical seo checklist')
@@ -110,15 +110,15 @@ This pattern is especially useful for research agents that need broad coverage a
 
 When `search` is exposed as a tool, let the model control expansion depth:
 
-1. **First tool call**: `microlink.search(query)` — the model sees structured results
-2. **Second tool call**: `result.markdown()` — the model picks which results to read in full
-3. **Third tool call**: `page.next()` — the model paginates only if confidence is low
+1. **First tool call**: `microlink.search(query)`: the model sees structured results
+2. **Second tool call**: `result.markdown()`: the model picks which results to read in full
+3. **Third tool call**: `page.next()`: the model paginates only if confidence is low
 
 This two-step pattern maps naturally to tool-calling agent loops. The model makes the cost/depth tradeoff on each turn instead of fetching everything upfront.
 
 ## See also
 
-- <Link href='/docs/guides/search' children='Search' /> — install the SDK and make your first query.
-- <Link href='/docs/guides/search/search' children='Web Search' />, <Link href='/docs/guides/search/news' children='News' />, <Link href='/docs/guides/search/scholar' children='Scholar' />, and more — field reference for each surface.
-- <Link href='/docs/guides/search/patterns' children='Integration patterns' /> — agent tool calling, RAG pipelines, and multi-step research workflows.
-- <Link href='/docs/guides/content-conversion/url-to-markdown' children='Web page to Markdown' /> — if you already have a URL and want to convert it to Markdown directly through the Microlink API.
+- <Link href='/docs/guides/search' children='Search' />: install the SDK and make your first query.
+- <Link href='/docs/guides/search/search' children='Web Search' />, <Link href='/docs/guides/search/news' children='News' />, <Link href='/docs/guides/search/scholar' children='Scholar' />, and more: field reference for each surface.
+- <Link href='/docs/guides/search/patterns' children='Integration patterns' />: agent tool calling, RAG pipelines, and multi-step research workflows.
+- <Link href='/docs/guides/content-conversion/url-to-markdown' children='Web page to Markdown' />: if you already have a URL and want to convert it to Markdown directly through the Microlink API.

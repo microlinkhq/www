@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://linkstackz.com',
   metaTitle: 'LinkStackz Embed Code Generator: Embed Link-in-Bio Pages',
   metaDescription:
-    'Free LinkStackz embed code generator. Paste any LinkStackz URL — get a ready-to-paste embed or preview card for your link-in-bio page. No signup.',
+    'Free LinkStackz embed code generator. Paste any LinkStackz URL. Get a ready-to-paste embed or preview card for your link-in-bio page. No signup.',
   keywords: [
     'embed linkstackz',
     'linkstackz embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'LinkStackz embed code generator',
   heroSubtitle:
-    'Paste any LinkStackz URL — get a ready-to-paste embed or preview card for your link-in-bio page.',
+    'Paste any LinkStackz URL. Get a ready-to-paste embed or preview card for your link-in-bio page.',
   howItWorksHeading: 'How to embed LinkStackz content',
   howItWorksSteps: [
     {
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste your LinkStackz link and get working embed HTML — no copying snippets by hand.'
+        'Paste your LinkStackz link and get working embed HTML, no copying snippets by hand.'
     },
     {
       title: 'Built for link-in-bio pages',
@@ -98,7 +98,7 @@ const data = {
     {
       question: 'Can I embed any public LinkStackz page?',
       answer:
-        'Yes — paste any public LinkStackz link-in-bio URL and the tool generates the matching embed.'
+        'Yes. Paste any public LinkStackz link-in-bio URL and the tool generates the matching embed.'
     },
     {
       question: 'What if a LinkStackz page cannot be embedded directly?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

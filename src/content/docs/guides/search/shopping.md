@@ -49,5 +49,5 @@ const avgPrice = priced.reduce((sum, r) => sum + r.price.amount, 0) / priced.len
 
 ## See also
 
-- <Link href='/docs/guides/search/search' children='Web Search' /> — when you need general web results instead of product listings.
-- <Link href='/docs/guides/search/patterns' children='Integration patterns' /> — product intelligence and price monitoring workflows.
+- <Link href='/docs/guides/search/search' children='Web Search' />: when you need general web results instead of product listings.
+- <Link href='/docs/guides/search/patterns' children='Integration patterns' />: product intelligence and price monitoring workflows.

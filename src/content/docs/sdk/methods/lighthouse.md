@@ -11,14 +11,14 @@ const report = await microlink.lighthouse('https://example.com')
 console.log(report.categories.performance.score)
 ```
 
-It resolves to the Lighthouse result object — `categories`, `audits`, `timing`, and the rest — serialized as JSON by default, which [lighthouse.microlink.io](https://lighthouse.microlink.io) can render as a shareable page.
+It resolves to the Lighthouse result object (`categories`, `audits`, `timing`, and the rest) serialized as JSON by default, which [lighthouse.microlink.io](https://lighthouse.microlink.io) can render as a shareable page.
 
 ## Options
 
-- `onlyCategories` `<string[]>` — runs only the given categories, e.g. `['performance', 'accessibility']`.
-- `onlyAudits` `<string[]>` — runs only the given audits.
-- `skipAudits` `<string[]>` — skips the given audits.
-- `output` `<string> | <string[]>` — the report format: `'json'`, `'html'`, or `'csv'` (default: `'json'`).
+- `onlyCategories` `<string[]>`: runs only the given categories, e.g. `['performance', 'accessibility']`.
+- `onlyAudits` `<string[]>`: runs only the given audits.
+- `skipAudits` `<string[]>`: skips the given audits.
+- `output` `<string> | <string[]>`: the report format: `'json'`, `'html'`, or `'csv'` (default: `'json'`).
 
 Any [shared option](/docs/sdk/getting-started/options) applies too. A report reflects the emulated [device](/docs/api/parameters/device), and it's expensive enough to be worth a long [ttl](/docs/api/parameters/ttl).
 

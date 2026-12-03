@@ -10,7 +10,7 @@ const data = {
     'https://www.hulu.com/series/only-murders-in-the-building-ef31c7e1-cd0f-4e07-848d-1cbfedb50ddf',
   metaTitle: 'Hulu Embed Code Generator: Embed Show & Movie Link Cards',
   metaDescription:
-    'Free Hulu embed code generator. Paste a Hulu series or movie URL — get a styled preview card with title, image, and description. No signup.',
+    'Free Hulu embed code generator. Paste a Hulu series or movie URL and get a styled preview card with title, image, and description. No signup.',
   keywords: [
     'embed hulu',
     'hulu embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Hulu embed code generator',
   heroSubtitle:
-    'Paste a Hulu series or movie URL — get a styled preview card with the title, artwork, and description ready to paste.',
+    'Paste a Hulu series or movie URL and get a styled preview card with the title, artwork, and description ready to paste.',
   howItWorksHeading: 'How to embed a Hulu link',
   howItWorksSteps: [
     {
       title: 'Paste a Hulu link',
       description:
-        'Copy any hulu.com URL — series, movie, or episode pages all work.'
+        'Copy any hulu.com URL: series, movie, or episode pages all work.'
     },
     {
       title: 'Get the embed code',
@@ -103,7 +103,7 @@ const data = {
     {
       question: 'What does the Hulu embed actually produce?',
       answer:
-        'A preview card built from the page metadata — the title, poster image, and description — with a link to the Hulu page where viewers can watch.'
+        'A preview card built from the page metadata (the title, poster image, and description) with a link to the Hulu page where viewers can watch.'
     },
     {
       question: 'Which Hulu URLs are supported?',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

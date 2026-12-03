@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://tickcounter.com',
   metaTitle: 'TickCounter Embed Code Generator: Embed Countdown Timers',
   metaDescription:
-    'Free TickCounter embed code generator. Paste any TickCounter URL — get a ready-to-paste widget for countdown timers, count-up timers, and clocks. No signup.',
+    'Free TickCounter embed code generator. Paste any TickCounter URL. Get a ready-to-paste widget for countdown timers, count-up timers, and clocks. No signup.',
   keywords: [
     'embed tickcounter',
     'tickcounter embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'TickCounter embed code generator',
   heroSubtitle:
-    'Paste any TickCounter URL — get a ready-to-paste widget for countdown timers, count-up timers, and clocks.',
+    'Paste any TickCounter URL. Get a ready-to-paste widget for countdown timers, count-up timers, and clocks.',
   howItWorksHeading: 'How to embed TickCounter content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -50,7 +50,7 @@ The page you’re looking for doesn’t exist or has been moved.
 
 ${notFoundLinks
   .map(({ href, label, detail }) => {
-    const note = detail ? ` — ${detail}` : ''
+    const note = detail ? `: ${detail}` : ''
     return `- [${label}](${toAbsolute(href)})${note}`
   })
   .join('\n')}

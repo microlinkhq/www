@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.datawrapper.de/_/13o5F/',
   metaTitle: 'Datawrapper Embed Code Generator: Embed Charts, Maps & Tables',
   metaDescription:
-    'Free Datawrapper embed code generator. Paste any Datawrapper URL — get a responsive iframe for charts, maps, and tables. No signup.',
+    'Free Datawrapper embed code generator. Paste any Datawrapper URL and get a responsive iframe for charts, maps, and tables. No signup.',
   keywords: [
     'embed datawrapper chart',
     'datawrapper embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Datawrapper embed code generator',
   heroSubtitle:
-    'Paste any Datawrapper URL — get a ready-to-paste responsive iframe for charts, maps, and tables.',
+    'Paste any Datawrapper URL. Get a ready-to-paste responsive iframe for charts, maps, and tables.',
   howItWorksHeading: 'How to embed a Datawrapper chart',
   howItWorksSteps: [
     {
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Charts, maps & tables',
       description:
-        'Works with bar and line charts, choropleth and locator maps, and tables — every Datawrapper visualization type.'
+        'Works with bar and line charts, choropleth and locator maps, and tables. Every Datawrapper visualization type.'
     },
     {
       title: 'Customizable preview card',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://app.everviz.com/embed/DBYC7mj-4/',
   metaTitle: 'everviz Embed Code Generator: Embed Charts, Maps & Tables',
   metaDescription:
-    'Free everviz embed code generator. Paste any everviz URL — get a ready-to-paste iframe for interactive charts, maps, and tables. No signup.',
+    'Free everviz embed code generator. Paste any everviz URL. Get a ready-to-paste iframe for interactive charts, maps, and tables. No signup.',
   keywords: [
     'embed everviz',
     'everviz embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Everviz embed code generator',
   heroSubtitle:
-    'Paste any everviz URL — get a ready-to-paste iframe for interactive charts, maps, and tables.',
+    'Paste any everviz URL. Get a ready-to-paste iframe for interactive charts, maps, and tables.',
   howItWorksHeading: 'How to embed an everviz chart',
   howItWorksSteps: [
     {
       title: 'Paste an everviz link',
       description:
-        'Copy any published app.everviz.com URL — interactive charts, maps, or tables.'
+        'Copy any published app.everviz.com URL: interactive charts, maps, or tables.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

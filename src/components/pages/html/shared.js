@@ -113,11 +113,11 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'How is this different from fetching the URL myself?',
-    text: 'A plain HTTP fetch returns whatever the server sent — on a single-page app that is usually an empty div. Microlink loads the URL in a real Chromium instance, runs the JavaScript, waits for the page to settle, and returns the resulting DOM, so you get the markup a user would actually see.',
+    text: 'A plain HTTP fetch returns whatever the server sent. On a single-page app that is usually an empty div. Microlink loads the URL in a real Chromium instance, runs the JavaScript, waits for the page to settle, and returns the resulting DOM, so you get the markup a user would actually see.',
     answer: (
       <>
         <div>
-          A plain HTTP fetch returns whatever the server sent — on a single-page
+          A plain HTTP fetch returns whatever the server sent. On a single-page
           app that is usually an empty div. Microlink loads the URL in a real{' '}
           <Link href='/blog/what-is-a-headless-browser'>browser</Link>, runs the
           JavaScript, waits for the page to settle, and returns the resulting

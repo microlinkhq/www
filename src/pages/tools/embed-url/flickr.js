@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.flickr.com/photos/example/1234567890',
   metaTitle: 'Flickr Embed Code Generator: Embed Photos & Albums',
   metaDescription:
-    'Free Flickr embed code generator. Paste any Flickr URL — get a ready-to-paste embed for photos and albums. No signup.',
+    'Free Flickr embed code generator. Paste any Flickr URL. Get a ready-to-paste embed for photos and albums. No signup.',
   keywords: [
     'embed flickr',
     'flickr embed code',
@@ -20,12 +20,12 @@ const data = {
   ],
   heroTitle: 'Flickr embed code generator',
   heroSubtitle:
-    'Paste any Flickr URL — get a ready-to-paste embed for photos and albums.',
+    'Paste any Flickr URL. Get a ready-to-paste embed for photos and albums.',
   howItWorksHeading: 'How to embed Flickr content',
   howItWorksSteps: [
     {
       title: 'Paste a Flickr link',
-      description: 'Copy any Flickr URL — photos, albums, and galleries.'
+      description: 'Copy any Flickr URL: photos, albums, and galleries.'
     },
     {
       title: 'Get the embed code',
@@ -48,7 +48,7 @@ const data = {
     {
       title: 'All Flickr content',
       description:
-        'Works with photos, albums, and galleries — the tool handles all Flickr URL formats.'
+        'Works with photos, albums, and galleries. The tool handles all Flickr URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -69,7 +69,7 @@ const data = {
     {
       title: 'Photos & albums',
       description:
-        'Individual photos, albums, and gallery links — all Flickr content types work.'
+        'Individual photos, albums, and gallery links. All Flickr content types work.'
     },
     {
       title: 'High-resolution images',
@@ -102,7 +102,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

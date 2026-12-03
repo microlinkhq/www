@@ -10,7 +10,7 @@ const data = {
     'https://www.documentcloud.org/documents/1507315-epstein-flight-manifests/',
   metaTitle: 'DocumentCloud Embed Code Generator: Embed Documents & Pages',
   metaDescription:
-    'Free DocumentCloud embed code generator. Paste a document URL — get a ready-to-paste embed for primary source documents, pages, and notes. No signup.',
+    'Free DocumentCloud embed code generator. Paste a document URL. Get a ready-to-paste embed for primary source documents, pages, and notes. No signup.',
   keywords: [
     'embed documentcloud',
     'documentcloud embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'DocumentCloud embed code generator',
   heroSubtitle:
-    'Paste a DocumentCloud URL — get a ready-to-paste embed for primary source documents, individual pages, and notes.',
+    'Paste a DocumentCloud URL. Get a ready-to-paste embed for primary source documents, individual pages, and notes.',
   howItWorksHeading: 'How to embed DocumentCloud content',
   howItWorksSteps: [
     {
       title: 'Paste a DocumentCloud link',
       description:
-        'Copy any documentcloud.org URL — full documents, single pages, or annotated notes.'
+        'Copy any documentcloud.org URL: full documents, single pages, or annotated notes.'
     },
     {
       title: 'Get the embed code',
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'Documents, pages & notes',
       description:
-        'Embed a complete document, a single page, or an individual annotated note — all DocumentCloud URLs work.'
+        'Embed a complete document, a single page, or an individual annotated note. All DocumentCloud URLs work.'
     },
     {
       title: 'Preview card fallback',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

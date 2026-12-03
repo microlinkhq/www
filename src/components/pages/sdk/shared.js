@@ -45,7 +45,7 @@ export const METHOD_GROUPS = [
     id: 'content',
     label: 'Content',
     caption:
-      'Turn a URL into rendered output — structured data, documents, and hosted assets.',
+      'Turn a URL into rendered output: structured data, documents, and hosted assets.',
     accent: {
       dot: colors.blue6,
       icon: colors.blue7,
@@ -58,7 +58,7 @@ export const METHOD_GROUPS = [
         title: 'screenshot',
         icon: Camera,
         description:
-          'Any URL as a hosted image — full page, device emulation, custom CSS.'
+          'Any URL as a hosted image: full page, device emulation, custom CSS.'
       },
       {
         title: 'metadata',
@@ -105,7 +105,7 @@ export const METHOD_GROUPS = [
     id: 'specialized',
     label: 'Specialized',
     caption:
-      'Deeper capabilities — remote code execution, search, custom extraction, and tech detection.',
+      'Deeper capabilities: remote code execution, search, custom extraction, and tech detection.',
     accent: {
       dot: colors.violet6,
       icon: colors.violet7,
@@ -202,7 +202,7 @@ export const QUESTIONS = [
         <div>
           The official SDK for the{' '}
           <Link href='/docs/api/getting-started/overview'>Microlink API</Link>.
-          It organizes the API into semantic products — one method per product —
+          It organizes the API into semantic products (one method per product),
           so you call <code>microlink.screenshot(url)</code> instead of
           composing query strings by hand.
         </div>
@@ -286,8 +286,8 @@ export const QUESTIONS = [
     answer: (
       <>
         <div>
-          Yes — installing the package also ships a <code>microlink</code>{' '}
-          binary where every product is a subcommand, such as{' '}
+          Yes. Installing the package also ships a <code>microlink</code> binary
+          where every product is a subcommand, such as{' '}
           <code>microlink markdown https://example.com</code>. See the{' '}
           <Link href='/integrations/cli'>CLI</Link> page.
         </div>

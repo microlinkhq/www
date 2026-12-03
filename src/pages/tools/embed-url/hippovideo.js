@@ -10,7 +10,7 @@ const data = {
     'https://www.hippovideo.io/video/play/KQf5MPDupD2qFi4U_LYoo436nEf7gilJIW0I_Pn1Ia8',
   metaTitle: 'Hippo Video Embed Code Generator: Embed Sales & Marketing Videos',
   metaDescription:
-    'Free Hippo Video embed code generator. Paste a Hippo Video URL — get a ready-to-paste player for screen and camera recordings, sales videos, and video hubs. No signup.',
+    'Free Hippo Video embed code generator. Paste a Hippo Video URL. Get a ready-to-paste player for screen and camera recordings, sales videos, and video hubs. No signup.',
   keywords: [
     'embed hippo video',
     'hippo video embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Hippo Video embed code generator',
   heroSubtitle:
-    'Paste a Hippo Video URL — get a ready-to-paste player for screen and camera recordings, sales videos, and video hubs.',
+    'Paste a Hippo Video URL. Get a ready-to-paste player for screen and camera recordings, sales videos, and video hubs.',
   howItWorksHeading: 'How to embed a Hippo Video video',
   howItWorksSteps: [
     {
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

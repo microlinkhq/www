@@ -10,7 +10,7 @@ const data = {
     'https://www.nytimes.com/interactive/2019/08/14/magazine/1619-america-slavery.html',
   metaTitle: 'New York Times Embed Code Generator: Embed NYT Article Cards',
   metaDescription:
-    'Free New York Times embed code generator. Paste any NYT article URL — get a styled preview card with the headline, image, and summary. No signup.',
+    'Free New York Times embed code generator. Paste any NYT article URL and get a styled preview card with the headline, image, and summary. No signup.',
   keywords: [
     'embed new york times',
     'nyt embed code',
@@ -23,13 +23,13 @@ const data = {
   ],
   heroTitle: 'New York Times embed code generator',
   heroSubtitle:
-    'Paste any New York Times article URL — get a styled preview card with the headline, image, and summary, ready to paste anywhere.',
+    'Paste any New York Times article URL and get a styled preview card with the headline, image, and summary, ready to paste anywhere.',
   howItWorksHeading: 'How to embed a New York Times article',
   howItWorksSteps: [
     {
       title: 'Paste a New York Times link',
       description:
-        'Copy any nytimes.com article URL — news, opinion, or interactive features.'
+        'Copy any nytimes.com article URL: news, opinion, or interactive features.'
     },
     {
       title: 'Get the embed code',
@@ -73,7 +73,7 @@ const data = {
     {
       title: 'News, opinion & interactives',
       description:
-        'Works with nytimes.com news articles, op-eds, and interactive features — anywhere a public URL exists.'
+        'Works with nytimes.com news articles, op-eds, and interactive features: anything with a public URL.'
     },
     {
       title: 'Preview card fallback',
@@ -118,7 +118,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -15,7 +15,7 @@ const php = {
   meta: {
     title: 'PHP Logo API: Get the Logo of Any URL',
     description:
-      'Get the logo of any website in PHP with a single HTTP request — markup, BIMI and favicon detection, format and dimensions, brand palette, hotlink-ready. Free to start.',
+      'Get the logo of any website in PHP with a single HTTP request: markup, BIMI and favicon detection, format and dimensions, brand palette, hotlink-ready. Free to start.',
     structured: [
       {
         '@context': 'https://schema.org',
@@ -24,7 +24,7 @@ const php = {
         headline: 'Logo API for PHP',
         name: 'Logo API for PHP',
         description:
-          'A developer guide to getting the logo of any URL programmatically in PHP over the Microlink REST API — detection, image metadata, brand palette and hotlink embedding without scraping markup or probing images.',
+          'A developer guide to getting the logo of any URL programmatically in PHP over the Microlink REST API: detection, image metadata, brand palette and hotlink embedding without scraping markup or probing images.',
         url: PAGE_URL,
         inLanguage: 'en',
         proficiencyLevel: 'Beginner',
@@ -129,7 +129,7 @@ const php = {
       </>
     ),
     subtitle:
-      'Get the logo behind any URL with one HTTP request in PHP — markup, BIMI and favicon detection merged, with format, dimensions and brand palette.',
+      'Get the logo behind any URL with one HTTP request in PHP: markup, BIMI and favicon detection merged, with format, dimensions and brand palette.',
     demoAlt: 'PHP logo API example',
     primaryCta: { label: 'Get your free API key', cta: 'logo-php:primary' },
     secondaryCta: {
@@ -145,12 +145,12 @@ const php = {
       </>
     ),
     caption:
-      'No package and no scraping — the Microlink REST API detects the best logo for any URL and returns it with a single HTTP GET. Here it is with the file_get_contents and cURL that ship with PHP.',
+      'No package and no scraping. The Microlink REST API detects the best logo for any URL and returns it with a single HTTP GET. Here it is with the file_get_contents and cURL that ship with PHP.',
     steps: [
       {
         title: 'Extract any URL',
         description:
-          'A few lines of plain PHP — no Composer package to add. Point it at a domain and read the logo from the JSON response.',
+          'A few lines of plain PHP, no Composer package to add. Point it at a domain and read the logo from the JSON response.',
         code: {
           language: 'php',
           title: 'logo.php',
@@ -169,7 +169,7 @@ echo $logo['size_pretty']; // '3.14 kB'`
       {
         title: 'Read the logo fields',
         description:
-          'URL, format, dimensions and byte size come back in one call — everything an img tag or an avatar component needs.',
+          'URL, format, dimensions and byte size come back in one call: everything an img tag or an avatar component needs.',
         code: {
           language: 'php',
           title: 'palette.php',
@@ -188,7 +188,7 @@ print_r($res['data']['logo']['palette']); // ['#543CFC', '#DEDAFC', ...]`
       {
         title: 'Render JavaScript pages',
         description:
-          'Icons injected by client-side JavaScript only exist after the page renders — prerender in a real browser and they are detected too, still one request.',
+          'Icons injected by client-side JavaScript only exist after the page renders. Prerender in a real browser and they are detected too, still one request.',
         code: {
           language: 'php',
           title: 'spa.php',
@@ -208,7 +208,7 @@ echo $res['data']['logo']['url'];`
       {
         title: 'Hotlink the image directly',
         description:
-          'Add embed=logo.url and the API URL becomes the image itself — drop it into an img tag or a CSS background with no JSON parsing.',
+          'Add embed=logo.url and the API URL becomes the image itself. Drop it into an img tag or a CSS background with no JSON parsing.',
         code: {
           language: 'php',
           title: 'embed.php',
@@ -220,7 +220,7 @@ $query = http_build_query([
 
 $logoUrl = "https://api.microlink.io?$query";
 
-// Drop it straight into an <img> tag — no JSON parsing
+// Drop it straight into an <img> tag, no JSON parsing
 echo '<img src="' . $logoUrl . '" alt="stripe logo" />';`
         }
       }
@@ -234,7 +234,7 @@ echo '<img src="' . $logoUrl . '" alt="stripe logo" />';`
       </>
     ),
     caption:
-      'A Laravel redirect, a Symfony proxy, or a WordPress shortcode — the same request becomes your own logo endpoint.',
+      'A Laravel redirect, a Symfony proxy, or a WordPress shortcode: the same request becomes your own logo endpoint.',
     examples: [
       {
         id: 'laravel',
@@ -245,7 +245,7 @@ echo '<img src="' . $logoUrl . '" alt="stripe logo" />';`
           source: `<?php
 use Illuminate\\Support\\Facades\\Route;
 
-// GET /logo?url=https://stripe.com — redirect to the hotlink-ready image
+// GET /logo?url=https://stripe.com redirects to the hotlink-ready image
 Route::get('/logo', function () {
     $query = http_build_query([
         'url' => request('url'),
@@ -347,7 +347,7 @@ print_r($res['data']['logo']);`
         tone: 'positive',
         heading: 'Microlink for PHP',
         points: [
-          'One HTTP request — file_get_contents, no package to add',
+          'One HTTP request: file_get_contents, no package to add',
           'Markup, BIMI and favicon detection merged for you',
           'Format, dimensions and byte size included',
           'Brand palette with WCAG-friendly color pairs',
@@ -366,8 +366,8 @@ print_r($res['data']['logo']);`
     ),
     caption: (
       <>
-        A REST API that feels native in PHP — one call, JSON back, and at home
-        in anything from a script to a WordPress theme. Read the{' '}
+        A REST API that feels native in PHP: one call, JSON back, and at home in
+        anything from a script to a WordPress theme. Read the{' '}
         <Link href='/docs/api/getting-started/overview'>API overview</Link> to
         go deeper.
       </>
@@ -376,22 +376,22 @@ print_r($res['data']['logo']);`
       {
         title: 'Three Detection Sources',
         description:
-          'Page markup, the BIMI DNS record and the favicon as fallback — the best available asset wins, every time.'
+          'Page markup, the BIMI DNS record and the favicon as fallback: the best available asset wins, every time.'
       },
       {
         title: 'No Composer Package',
         description:
-          'file_get_contents and cURL ship with PHP — the examples work with nothing to install.'
+          'file_get_contents and cURL ship with PHP, so the examples work with nothing to install.'
       },
       {
         title: 'Complete Image Metadata',
         description:
-          'Format, byte size and exact dimensions come with every logo — no HEAD requests or image probing on your side.'
+          'Format, byte size and exact dimensions come with every logo. No HEAD requests or image probing on your side.'
       },
       {
         title: 'Hotlink-Ready',
         description:
-          'The logo comes back as an absolute URL — hotlink it directly, or use embed=logo.url and the API URL is the image.'
+          'The logo comes back as an absolute URL. Hotlink it directly, or use embed=logo.url and the API URL is the image.'
       },
       {
         title: 'Real Browser Detection',
@@ -401,7 +401,7 @@ print_r($res['data']['logo']);`
       {
         title: 'Brand Palette',
         description:
-          'Enable palette=true and every detected image gains a dominant-color palette with WCAG-friendly pairs — theme your UI straight from the response.'
+          'Enable palette=true and every detected image gains a dominant-color palette with WCAG-friendly pairs. Theme your UI straight from the response.'
       },
       {
         title: 'Framework Friendly',
@@ -447,8 +447,8 @@ print_r($res['data']['logo']);`
         answer: (
           <>
             <div>
-              Microlink walks the page markup — apple-touch-icon, Open Graph and
-              JSON-LD — checks the BIMI record in DNS, and falls back to the
+              Microlink walks the page markup (apple-touch-icon, Open Graph and
+              JSON-LD), checks the BIMI record in DNS, and falls back to the
               favicon. The best available asset wins, with its format and
               dimensions included.
             </div>
@@ -486,7 +486,7 @@ print_r($res['data']['logo']);`
           <>
             <div>
               Yes. Add <code>embed=logo.url</code> and the API URL becomes the
-              image itself — use it in an <code>img</code> tag or a CSS
+              image itself. Use it in an <code>img</code> tag or a CSS
               background with no JSON parsing and nothing to store on your side.
             </div>
           </>
@@ -515,7 +515,7 @@ print_r($res['data']['logo']);`
           <>
             <div>
               Responses are cached at the edge with a sane default TTL, and you
-              control freshness per request — see the{' '}
+              control freshness per request. See the{' '}
               <Link href='/docs/api/getting-started/overview'>
                 API overview
               </Link>{' '}

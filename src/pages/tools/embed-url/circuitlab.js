@@ -30,7 +30,7 @@ const data = {
     {
       title: 'Paste a CircuitLab link',
       description:
-        'Copy any circuitlab.com circuit link — a public schematic, simulation, or shared circuit page.'
+        'Copy any circuitlab.com circuit link: a public schematic, simulation, or shared circuit page.'
     },
     {
       title: 'Get the embed code',
@@ -110,7 +110,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

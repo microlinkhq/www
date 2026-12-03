@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.gifnote.com',
   metaTitle: 'Gifnote Embed Code Generator: Embed Music GIFs & Songbytes',
   metaDescription:
-    'Free Gifnote embed code generator. Paste a Gifnote URL — get a ready-to-paste embed or preview card for music GIFs and Songbytes. No signup.',
+    'Free Gifnote embed code generator. Paste a Gifnote URL. Get a ready-to-paste embed or preview card for music GIFs and Songbytes. No signup.',
   keywords: [
     'embed gifnote',
     'gifnote embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Gifnote embed code generator',
   heroSubtitle:
-    'Paste a Gifnote URL — get a ready-to-paste embed or preview card for music GIFs and Songbytes.',
+    'Paste a Gifnote URL. Get a ready-to-paste embed or preview card for music GIFs and Songbytes.',
   howItWorksHeading: 'How to embed Gifnote content',
   howItWorksSteps: [
     {
       title: 'Paste a Gifnote link',
       description:
-        'Copy a gifnote.com URL for a music GIF or Songbyte — a short licensed music clip paired with a GIF, photo, or video.'
+        'Copy a gifnote.com URL for a music GIF or Songbyte: a short licensed music clip paired with a GIF, photo, or video.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Music GIFs and Songbytes',
       description:
-        'Built for Gifnote content — GIFs paired with short, licensed music clips known as Songbytes.'
+        'Built for Gifnote content: GIFs paired with short, licensed music clips known as Songbytes.'
     },
     {
       title: 'Customizable preview card',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

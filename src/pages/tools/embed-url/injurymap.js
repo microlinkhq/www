@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.injurymap.com',
   metaTitle: 'Injurymap Embed Code Generator: Embed Exercise Videos',
   metaDescription:
-    'Free Injurymap embed code generator. Paste any Injurymap URL — get a ready-to-paste embed for guided exercise videos and recovery programs. No signup.',
+    'Free Injurymap embed code generator. Paste any Injurymap URL. Get a ready-to-paste embed for guided exercise videos and recovery programs. No signup.',
   keywords: [
     'embed injurymap',
     'injurymap embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Injurymap embed code generator',
   heroSubtitle:
-    'Paste any Injurymap URL — get a ready-to-paste embed for guided exercise videos and recovery programs.',
+    'Paste any Injurymap URL. Get a ready-to-paste embed for guided exercise videos and recovery programs.',
   howItWorksHeading: 'How to embed Injurymap content',
   howItWorksSteps: [
     {
       title: 'Paste an Injurymap link',
       description:
-        'Copy any injurymap.com URL — a guided exercise or recovery program.'
+        'Copy any injurymap.com URL: a guided exercise or recovery program.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://balsamiq.cloud/s1xupvp/p9ozsjm',
   metaTitle: 'Balsamiq Embed Code Generator: Embed Wireframes & Mockups',
   metaDescription:
-    'Free Balsamiq embed code generator. Paste a Balsamiq Cloud public review link — get a ready-to-paste embed for your wireframes and mockups. No signup.',
+    'Free Balsamiq embed code generator. Paste a Balsamiq Cloud public review link. Get a ready-to-paste embed for your wireframes and mockups. No signup.',
   keywords: [
     'embed balsamiq',
     'balsamiq embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Balsamiq embed code generator',
   heroSubtitle:
-    'Paste a Balsamiq Cloud public review link — get a ready-to-paste embed for your wireframes and mockups.',
+    'Paste a Balsamiq Cloud public review link. Get a ready-to-paste embed for your wireframes and mockups.',
   howItWorksHeading: 'How to embed a Balsamiq wireframe',
   howItWorksSteps: [
     {
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'Wireframes & mockups',
       description:
-        'Works with public review projects, presentations, and individual boards — your low-fidelity designs stay interactive.'
+        'Works with public review projects, presentations, and individual boards. Your low-fidelity designs stay interactive.'
     },
     {
       title: 'Preview card fallback',
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

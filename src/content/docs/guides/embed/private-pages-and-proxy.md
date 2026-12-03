@@ -18,11 +18,11 @@ Whatever you put in an embed URL ends up in HTML, browser devtools, server logs,
 
 | Approach | Safe in public embed URLs? |
 |----------|---------------------------|
-| `headers={ 'accept-language': 'es-ES' }` (locale-only) | Yes — value is non-sensitive |
-| `headers={ 'cookie': '...' }` (sensitive) | **No** — exposes credentials |
-| `x-api-header-cookie: ...` request header | Yes — sent server-to-server, never in the embed URL |
-| `proxy=https://user:pass@...` query param | **No** — leaks proxy credentials |
-| `proxy` set inside an SDK call from the server | Yes — never reaches the browser |
+| `headers={ 'accept-language': 'es-ES' }` (locale-only) | Yes: value is non-sensitive |
+| `headers={ 'cookie': '...' }` (sensitive) | **No**: exposes credentials |
+| `x-api-header-cookie: ...` request header | Yes: sent server-to-server, never in the embed URL |
+| `proxy=https://user:pass@...` query param | **No**: leaks proxy credentials |
+| `proxy` set inside an SDK call from the server | Yes: never reaches the browser |
 
 The rule: only **non-sensitive** values belong in the embed URL. Everything else stays server-side, behind a backend that proxies the call to Microlink.
 
@@ -40,7 +40,7 @@ curl -G https://pro.microlink.io \
   -H 'x-api-header-cookie: session=abc123'
 ```
 
-The response is the screenshot bytes — usable as an `<img src>` in an internal portal or a logged-in user's email. The cookie never reaches the browser because the request lives on your backend.
+The response is the screenshot bytes, usable as an `<img src>` in an internal portal or a logged-in user's email. The cookie never reaches the browser because the request lives on your backend.
 
 For non-sensitive values like locale or accept-language, the URL-based `headers` parameter is fine:
 
@@ -101,7 +101,7 @@ const { url } = await microlink.screenshot('https://example.com/pricing', {
 return url // hand this to your embed renderer
 ```
 
-Keep that call server-side — never expose the `proxy=` param in a public embed URL.
+Keep that call server-side. Never expose the `proxy=` param in a public embed URL.
 
 For the full proxy reference (when, how, and how to verify), see <Link href='/docs/guides/common/proxy' children='proxy patterns' />.
 

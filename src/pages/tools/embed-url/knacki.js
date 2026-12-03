@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://knacki.info',
   metaTitle: 'Knacki Embed Code Generator: Embed Knacki Content',
   metaDescription:
-    'Free Knacki embed code generator. Paste any Knacki URL — get a ready-to-paste embed for pages, posts, and shared content. No signup.',
+    'Free Knacki embed code generator. Paste any Knacki URL. Get a ready-to-paste embed for pages, posts, and shared content. No signup.',
   keywords: [
     'embed knacki',
     'knacki embed code',
@@ -21,12 +21,12 @@ const data = {
   ],
   heroTitle: 'Knacki embed code generator',
   heroSubtitle:
-    'Paste any Knacki URL — get a ready-to-paste embed for pages, posts, and shared content.',
+    'Paste any Knacki URL. Get a ready-to-paste embed for pages, posts, and shared content.',
   howItWorksHeading: 'How to embed Knacki content',
   howItWorksSteps: [
     {
       title: 'Paste a Knacki link',
-      description: 'Copy any knacki.info URL — a page, post, or shared item.'
+      description: 'Copy any knacki.info URL: a page, post, or shared item.'
     },
     {
       title: 'Get the embed code',
@@ -48,7 +48,7 @@ const data = {
     {
       title: 'Pages & posts',
       description:
-        'Works with Knacki pages, posts, and shared content — the tool handles every Knacki URL.'
+        'Works with Knacki pages, posts, and shared content. The tool handles every Knacki URL.'
     },
     {
       title: 'Customizable preview card',
@@ -113,7 +113,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

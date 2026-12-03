@@ -67,7 +67,7 @@ export const Playground = () => {
           })}
         >
           Skip the setup. Our interactive markdown tool lets you test the API
-          instantly — paste any URL, configure options, and see the result in
+          instantly: paste any URL, configure options, and see the result in
           real time.
         </Caption>
 

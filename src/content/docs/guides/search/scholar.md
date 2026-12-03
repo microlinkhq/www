@@ -44,5 +44,5 @@ Sort or filter by `citations` to surface the most impactful papers. Use `pdf.url
 
 ## See also
 
-- <Link href='/docs/guides/search/patents' children='Patents' /> — for prior-art research and filing lookup instead of academic papers.
-- <Link href='/docs/guides/search/patterns' children='Integration patterns' /> — academic research and citation analysis workflows.
+- <Link href='/docs/guides/search/patents' children='Patents' />: for prior-art research and filing lookup instead of academic papers.
+- <Link href='/docs/guides/search/patterns' children='Integration patterns' />: academic research and citation analysis workflows.

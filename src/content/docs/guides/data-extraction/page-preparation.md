@@ -62,10 +62,10 @@ Responsive layouts, print styles, and locale-specific UIs can all change the val
 
 The main rendering controls are:
 
-- `device` — loads a known device preset, including viewport and user agent.
-- `viewport` — overrides width, height, scale factor, and mobile flags when the preset is not enough.
-- `mediaType` — switches between `'screen'` and `'print'`, which matters when the site ships print-specific CSS.
-- `headers` <ProBadge /> — can shape locale or other request-dependent variants. See [private pages](/docs/guides/data-extraction/private-pages).
+- `device`: loads a known device preset, including viewport and user agent.
+- `viewport`: overrides width, height, scale factor, and mobile flags when the preset is not enough.
+- `mediaType`: switches between `'screen'` and `'print'`, which matters when the site ships print-specific CSS.
+- `headers` <ProBadge />: can shape locale or other request-dependent variants. See [private pages](/docs/guides/data-extraction/private-pages).
 
 Choose these settings before you tweak selectors. Often the best selector is the same, but the wrong page variant is being rendered.
 
@@ -129,10 +129,10 @@ When that is not enough, mutate the page before your rules run:
 
 Reach for these tools from simplest to most powerful:
 
-- `adblock` — keep the default `true` unless you explicitly need ads or consent flows visible.
-- `click` — dismiss banners, open accordions, or switch tabs.
-- `scroll` — trigger content that only loads when a section enters the viewport.
-- `styles` — hide chrome or adjust layout with CSS before extraction.
+- `adblock`: keep the default `true` unless you explicitly need ads or consent flows visible.
+- `click`: dismiss banners, open accordions, or switch tabs.
+- `scroll`: trigger content that only loads when a section enters the viewport.
+- `styles`: hide chrome or adjust layout with CSS before extraction.
 
 ## Use scripts, modules, and function only when needed
 
@@ -169,4 +169,4 @@ Learn how to shape the final response as JSON or a direct field response in [del
 
 ## See also
 
-- <Link href='/use-cases/website-to-markdown/javascript-rendered-pages' children='Markdown from JavaScript-rendered pages' /> — prerender and waits before converting.
+- <Link href='/use-cases/website-to-markdown/javascript-rendered-pages' children='Markdown from JavaScript-rendered pages' />: prerender and waits before converting.
