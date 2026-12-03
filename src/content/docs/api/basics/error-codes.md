@@ -318,7 +318,7 @@ You need a <ProBadge/> plan for using integrations.
 
 **Solution**
 
-The [url](/docs/api/parameters/url) provided targets a service the API resolves through a dedicated integration rather than a normal fetch, and those need an API key.
+The [url](/docs/api/parameters/url) provided targets a service the API resolves through a dedicated integration rather than a normal fetch.
 
 Send the request with an [API key](/docs/api/basics/authentication). The free one works.
 
