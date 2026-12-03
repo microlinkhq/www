@@ -12,13 +12,11 @@ export const ToolHero = ({ title, caption }) => (
     css={theme({
       flexDirection: 'column',
       alignItems: 'center',
-      pt: [1],
+      pt: 1,
       pb: SECTION_VERTICAL_SPACING
     })}
   >
-    <Heading css={theme({ px: [3, 3], maxWidth: layout.large })}>
-      {title}
-    </Heading>
+    <Heading css={theme({ px: 3, maxWidth: layout.large })}>{title}</Heading>
     <Caption
       forwardedAs='h2'
       css={theme({ pt: [2, 2, 3, 3], px: 3, maxWidth: layout.normal })}
