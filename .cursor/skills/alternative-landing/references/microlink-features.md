@@ -24,7 +24,7 @@ These are the confirmed Microlink capabilities. Use these capabilities when buil
 - Custom JS/CSS injection
 - Custom HTTP headers
 - Custom cookies
-- Hide/remove elements (CSS selectors)
+- Hide elements with injected CSS (`styles`, e.g. `.banner { display: none }`); there is no hide or remove parameter
 - Click/scroll interactions
 - Wait for selector
 - Cookie banner blocking
