@@ -47,12 +47,11 @@ curl -i -H "x-api-key: $MICROLINK_API_KEY" \
 
 If the result is cached, you get it right away. Otherwise the request is queued:
 
-```headers{1,5}
-HTTP/2 202
-content-type: application/json; charset=utf-8
-x-pricing-plan: pro
-cache-control: private, no-cache, no-store, max-age=0
-retry-after: 5
+```headers{4}
+content-type   : application/json; charset=utf-8
+x-pricing-plan : pro
+cache-control  : private, no-cache, no-store, max-age=0
+retry-after    : 5
 ```
 
 ```json

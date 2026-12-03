@@ -30,12 +30,11 @@ Use it when a request needs more time than a connection allows, or when you send
 1. Send the request with `detach`. If the result is already cached, you get the normal `200` response right away.
 2. Otherwise the request is queued, and the API answers `202` with a `Retry-After` header:
 
-   ```headers{1,5}
-   HTTP/2 202
-   content-type: application/json; charset=utf-8
-   x-pricing-plan: pro
-   cache-control: private, no-cache, no-store, max-age=0
-   retry-after: 5
+   ```headers{4}
+   content-type   : application/json; charset=utf-8
+   x-pricing-plan : pro
+   cache-control  : private, no-cache, no-store, max-age=0
+   retry-after    : 5
    ```
 
    ```json
