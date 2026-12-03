@@ -136,7 +136,12 @@ describe('withContentHeightProbe', () => {
     expect(withContentHeightProbe('<body><p>Hi</p></body>')).toContain(
       '</script></body>'
     )
-    expect(withContentHeightProbe('<p>Hi</p>')).toContain(PREVIEW_HEIGHT_SOURCE)
+    const fragment = withContentHeightProbe('<p>Hi</p>')
+    expect(fragment).toContain(PREVIEW_HEIGHT_SOURCE)
+    expect(fragment).toContain('querySelectorAll')
+    expect(fragment).toContain('marginBottom')
+    expect(fragment).toContain('requestAnimationFrame')
+    expect(fragment).toContain("tagName !== 'SCRIPT'")
   })
 })
 

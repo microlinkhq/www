@@ -199,7 +199,10 @@ describe('RENDER_FUNCTION', () => {
       measurement && 'height' in measurement ? measurement.height : 180
     const render = runInNewContext(`(${RENDER_FUNCTION})`, {
       require: createRequire(import.meta.url),
-      Buffer
+      Buffer,
+      document: globalThis.document,
+      window: globalThis.window,
+      getComputedStyle: globalThis.getComputedStyle
     })
     const calls = { viewports: [] }
     let evaluations = 0
@@ -209,9 +212,14 @@ describe('RENDER_FUNCTION', () => {
         calls.viewports.push(viewport)
       },
       setContent: html => (calls.html = html),
-      evaluate: () => {
+      evaluate: fn => {
         evaluations += 1
-        return evaluations === 1 ? undefined : measured
+        if (evaluations === 1) return undefined
+        if (measurement && measurement.live) return fn()
+        if (evaluations === 2) return measured
+        return measurement && 'grown' in measurement
+          ? measurement.grown
+          : measured
       },
       screenshot: options => (calls.screenshot = options)
     }
@@ -252,6 +260,38 @@ describe('RENDER_FUNCTION', () => {
     expect(
       (await run({ fullPage: true }, { height: -20 })).viewports[1].height
     ).toBe(1)
+  })
+
+  test('a height that grows after the resize is measured again', async () => {
+    const { viewports } = await run(
+      { fullPage: true },
+      { height: 180, grown: 420 }
+    )
+    expect(viewports.at(-1).height).toBe(420)
+  })
+
+  test('the fit includes the body, nested elements, and bottom margin', async () => {
+    const body = {
+      tagName: 'BODY',
+      getBoundingClientRect: () => ({ bottom: 36 })
+    }
+    const nested = {
+      tagName: 'SPAN',
+      getBoundingClientRect: () => ({ bottom: 120 })
+    }
+    const script = {
+      tagName: 'SCRIPT',
+      getBoundingClientRect: () => ({ bottom: 500 })
+    }
+    body.querySelectorAll = () => [nested, script]
+    vi.stubGlobal('document', { body })
+    vi.stubGlobal('window', { scrollY: 0 })
+    vi.stubGlobal('getComputedStyle', node => ({
+      marginBottom: node === nested ? '10' : '0'
+    }))
+    const { viewports } = await run({ fullPage: true }, { live: true })
+    expect(viewports.at(-1).height).toBe(130)
+    expect(viewports.at(-1).height).not.toBe(500)
   })
 
   test('reads numeric options sent as strings', async () => {

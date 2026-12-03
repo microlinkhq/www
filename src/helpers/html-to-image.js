@@ -35,14 +35,24 @@ export const RENDER_FUNCTION = `async ({ page, source, width, height, scale, for
   await page.setContent(html, { waitUntil: 'load' })
   await page.evaluate(() => document.fonts.ready)
   if (String(fullPage) === 'true') {
-    const contentHeight = await page.evaluate(() => {
-      const children = [...document.body.children]
-      const bottom = children.reduce((tallest, child) => {
-        return Math.max(tallest, child.getBoundingClientRect().bottom + window.scrollY)
+    const measure = () => page.evaluate(() => {
+      const body = document.body
+      const nodes = [body, ...body.querySelectorAll('*')].filter(node => node.tagName !== 'SCRIPT')
+      const bottom = nodes.reduce((tallest, node) => {
+        const rect = node.getBoundingClientRect()
+        const margin = parseFloat(getComputedStyle(node).marginBottom) || 0
+        return Math.max(tallest, rect.bottom + window.scrollY + margin)
       }, 0)
       return Math.ceil(bottom)
     })
-    await page.setViewport({ ...viewport, height: Math.max(1, Number(contentHeight) || 1) })
+    const fitted = value => Math.max(1, Number(value) || 1)
+    let contentHeight = fitted(await measure())
+    await page.setViewport({ ...viewport, height: contentHeight })
+    const grown = fitted(await measure())
+    if (grown !== contentHeight) {
+      contentHeight = grown
+      await page.setViewport({ ...viewport, height: contentHeight })
+    }
   }
   return page.screenshot({ type: format, encoding: 'base64', fullPage: false })
 }`

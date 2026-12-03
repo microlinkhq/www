@@ -22,7 +22,7 @@ const MAX_PREVIEW_HEIGHT = 20000
 export const PREVIEW_HEIGHT_SOURCE = 'html-to-image-preview-height'
 
 export const withContentHeightProbe = html => {
-  const probe = `<script>;(() => { const height = () => { const children = [...document.body.children].filter(node => node.tagName !== 'SCRIPT'); const bottom = children.reduce((tallest, node) => Math.max(tallest, node.getBoundingClientRect().bottom + window.scrollY), 0); parent.postMessage({ source: '${PREVIEW_HEIGHT_SOURCE}', height: Math.ceil(bottom) }, '*') }; height(); window.addEventListener('load', height) })()</script>`
+  const probe = `<script>;(() => { const height = () => { const body = document.body; const nodes = [body, ...body.querySelectorAll('*')].filter(node => node.tagName !== 'SCRIPT'); const bottom = nodes.reduce((tallest, node) => { const rect = node.getBoundingClientRect(); const margin = parseFloat(getComputedStyle(node).marginBottom) || 0; return Math.max(tallest, rect.bottom + window.scrollY + margin) }, 0); parent.postMessage({ source: '${PREVIEW_HEIGHT_SOURCE}', height: Math.ceil(bottom) }, '*') }; height(); requestAnimationFrame(height); window.addEventListener('load', height) })()</script>`
   return /<\/body>/i.test(html)
     ? html.replace(/<\/body>/i, `${probe}</body>`)
     : `${html}${probe}`
