@@ -137,21 +137,33 @@ export const OutputPane = ({
           p: [3, 3, 4, 4]
         })}
       >
-        <Box role='status' aria-live='polite' css={visuallyHiddenCss}>
-          {statusMessage({ image, error, isLoading })}
-        </Box>
-        {error && (
-          <Box css={theme({ pb: 4 })}>
-            <ToolError error={error} onRetry={onRetry} source='html-to-image' />
+        <Flex
+          css={theme({
+            flexDirection: 'column',
+            justifyContent: 'center',
+            minHeight: '100%'
+          })}
+        >
+          <Box role='status' aria-live='polite' css={visuallyHiddenCss}>
+            {statusMessage({ image, error, isLoading })}
           </Box>
-        )}
-        {image
-          ? (
-            <RenderedImage image={image} />
-            )
-          : (
-            <LivePreview html={html} options={options} isLoading={isLoading} />
-            )}
+          {error && (
+            <Box css={theme({ pb: 4 })}>
+              <ToolError
+                error={error}
+                onRetry={onRetry}
+                source='html-to-image'
+              />
+            </Box>
+          )}
+          {image
+            ? (
+              <RenderedImage image={image} />
+              )
+            : (
+              <LivePreview html={html} options={options} isLoading={isLoading} />
+              )}
+        </Flex>
       </Box>
     </PaneBody>
     <PaneFooter>
