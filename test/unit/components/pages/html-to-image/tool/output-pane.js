@@ -12,6 +12,7 @@ import {
   fitScale,
   OutputPane,
   PREVIEW_HEIGHT_SOURCE,
+  heightForPreview,
   listenForPreviewHeight,
   previewFitSize,
   previewFrameHeight,
@@ -85,6 +86,20 @@ describe('listenForPreviewHeight', () => {
   test('listens only while fit height is on', () => {
     expect(listenForPreviewHeight(true)).toBe(true)
     expect(listenForPreviewHeight(false)).toBe(false)
+  })
+})
+
+describe('heightForPreview', () => {
+  const measurement = { source: '<p>Hi</p>', fullPage: true, height: 900 }
+
+  test('uses a measurement that belongs to this preview', () => {
+    expect(heightForPreview(measurement, '<p>Hi</p>', true)).toBe(900)
+  })
+
+  test('drops a measurement from other HTML or another fit mode', () => {
+    expect(heightForPreview(measurement, '<p>Bye</p>', true)).toBeNull()
+    expect(heightForPreview(measurement, '<p>Hi</p>', false)).toBeNull()
+    expect(heightForPreview(null, '<p>Hi</p>', true)).toBeNull()
   })
 })
 

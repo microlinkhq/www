@@ -38,6 +38,13 @@ export const previewFitSize = (fullPage, width, height) => ({
 
 export const listenForPreviewHeight = fullPage => Boolean(fullPage)
 
+export const heightForPreview = (measurement, source, fullPage) =>
+  measurement &&
+  measurement.source === source &&
+  measurement.fullPage === fullPage
+    ? measurement.height
+    : null
+
 export const readPreviewHeight = (event, frameWindow) => {
   if (!frameWindow || event.source !== frameWindow) return null
   const data = event.data
@@ -85,17 +92,14 @@ const LivePreview = ({ html, options, bounds, isLoading }) => {
   const source = useDebounced(html, PREVIEW_DEBOUNCE_MS)
   const frameRef = useRef(null)
   const { width, height, fullPage } = toRenderOptions(options)
-  const [measuredHeight, setMeasuredHeight] = useState(null)
-
-  useEffect(() => {
-    setMeasuredHeight(null)
-  }, [source, fullPage])
+  const [measurement, setMeasurement] = useState(null)
+  const measuredHeight = heightForPreview(measurement, source, fullPage)
 
   useEffect(() => {
     if (!listenForPreviewHeight(fullPage)) return undefined
     const onMessage = event => {
       const next = readPreviewHeight(event, frameRef.current?.contentWindow)
-      if (next) setMeasuredHeight(next)
+      if (next) setMeasurement({ source, fullPage, height: next })
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
