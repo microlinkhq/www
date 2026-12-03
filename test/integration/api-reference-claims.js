@@ -172,16 +172,15 @@ describe.each(CLAIMS)('$file', ({ file, wrong, right }) => {
 })
 
 test('every sample free-plan response carries the free endpoint rate limit', () => {
-  const samples = textFilesUnder('src/content').filter(file => {
-    const source = read(file)
-    return (
-      source.includes('x-pricing-plan: free') &&
-      source.includes('x-rate-limit-limit:')
+  const samples = textFilesUnder('src/content')
+    .map(file => ({ file, source: read(file) }))
+    .filter(
+      ({ source }) =>
+        source.includes('x-pricing-plan: free') &&
+        source.includes('x-rate-limit-limit:')
     )
-  })
   expect(samples.length).toBeGreaterThan(0)
-  for (const file of samples) {
-    const source = read(file)
+  for (const { file, source } of samples) {
     const limit = Number(source.match(/x-rate-limit-limit: (\d+)/)[1])
     const remaining = Number(source.match(/x-rate-limit-remaining: (\d+)/)[1])
     expect(limit, file).toBe(FREE_RATE_LIMIT)
