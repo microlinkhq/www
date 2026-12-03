@@ -190,7 +190,7 @@ export const Benchmark = () => (
           textAlign: 'center'
         })}
       >
-        The fastest URL to PDF API{' '}
+        A URL to PDF API{' '}
         <span css={theme({ display: 'block', color: 'white60' })}>
           built for production workloads
         </span>
@@ -206,8 +206,8 @@ export const Benchmark = () => (
       >
         Optimized Chromium infrastructure with global edge caching.
         <br />
-        From cold start to document delivery, Microlink converts HTML to PDF
-        faster than any alternative.
+        Cached documents return from the edge; see live response times on the
+        status page.
       </Caption>
       <ArrowLink
         href='/docs/guides/pdf'

@@ -277,13 +277,13 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink return LLM-ready markdown like Context.dev?',
-    text: 'Yes. Any URL (a web page, a PDF, or a docx, xlsx, or pptx document) converts to clean markdown with about 80% fewer tokens than raw HTML, via the API or the one-line shortcut endpoint markdown.microlink.io/{url}. Adblock ships enabled by default, so ads, trackers, and cookie banners are stripped before\u00a0conversion.',
+    text: 'Yes. Any URL (a web page, a PDF, or a docx, xlsx, or pptx document) converts to clean markdown with far fewer tokens than raw HTML, via the API or the one-line shortcut endpoint markdown.microlink.io/{url}. Adblock ships enabled by default, so ads, trackers, and cookie banners are stripped before\u00a0conversion.',
     answer: (
       <>
         <div>
           Yes. Any URL (a web page, a PDF, or a docx, xlsx, or pptx document)
-          converts to clean markdown with about 80% fewer tokens than raw HTML.
-          See the{' '}
+          converts to clean markdown with far fewer tokens than raw HTML. See
+          the{' '}
           <Link href='/docs/guides/content-conversion/url-to-markdown'>
             URL&nbsp;to&nbsp;markdown&nbsp;guide
           </Link>

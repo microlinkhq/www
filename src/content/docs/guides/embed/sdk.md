@@ -1,6 +1,6 @@
 ---
 title: 'Embed: SDK'
-description: 'The Microlink Embed SDK turns any URL into a preview card or interactive iframe with one drop-in component. Available for React, Vue, and vanilla JavaScript, under 10KB, framework-agnostic.'
+description: 'The Microlink Embed SDK turns any URL into a preview card or interactive iframe with one drop-in component. Available for React and vanilla JavaScript, framework-agnostic.'
 ---
 
 import { Microlink } from 'components/markdown/Microlink'
@@ -28,23 +28,6 @@ import Microlink from '@microlink/react'
 
 <Microlink url='https://stripe.com' />
 
-<H4 forwardedAs='h3'>Vue</H4>
-
-```bash
-npm install @microlink/vue
-```
-
-```vue
-<template>
-  <Microlink url="https://www.youtube.com/watch?v=9P6rdqiybaw" />
-</template>
-
-<script>
-import { Microlink } from '@microlink/vue'
-export default { components: { Microlink } }
-</script>
-```
-
 <H4 forwardedAs='h3'>Vanilla / CDN</H4>
 
 ```html
@@ -61,7 +44,7 @@ export default { components: { Microlink } }
 
 The vanilla integration is selector-driven — pass any CSS selector and the Embed SDK replaces matching elements with previews.
 
-The React, Vue, and vanilla integrations share the same props and CSS hooks; see the <Link href='/link-preview' children='link preview component' /> page for all three.
+The React and vanilla integrations share the same props and CSS hooks; see the <Link href='/link-preview' children='link preview component' /> page for both.
 
 ## Card or iframe — your call
 

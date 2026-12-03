@@ -57,9 +57,9 @@ export const getFaqQuestions = () => {
       answer: (
         <>
           <div>
-            On average, markdown reduces token usage by 80% compared to raw
-            HTML. A page costing 20,000 tokens as HTML costs around 4,000 tokens
-            as markdown. Giving you 5x more content per context window.
+            Markdown drops markup, scripts and styles, so the same page costs
+            far fewer tokens than raw HTML and more content fits in each context
+            window.
           </div>
           <div>
             This directly lowers your LLM API costs and increases how much
@@ -248,7 +248,7 @@ export const getFaqQuestions = () => {
           <div>
             Send the page URL to the Microlink API with the markdown data
             extraction rule. The API renders the page, removes clutter, and
-            returns clean markdown with up to 80% fewer tokens than raw HTML.
+            returns clean markdown with far fewer tokens than raw HTML.
           </div>
           <div>
             You can also use the shortcut endpoint{' '}

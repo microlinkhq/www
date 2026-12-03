@@ -29,7 +29,7 @@ const FEATURES = [
   {
     title: 'Token Efficient by Default',
     description:
-      'Return clean markdown instead of HTML noise so your agents spend context budget on meaning, not markup. 80% fewer tokens on average.'
+      'Return clean markdown instead of HTML noise so your agents spend context budget on meaning, not markup. Far fewer tokens than raw HTML.'
   },
   {
     title: 'Works on Any Website',
@@ -76,7 +76,7 @@ const FEATURES = [
 export const Head = () => (
   <Meta
     title='URL to Markdown API: Free API Key, No Credit Card'
-    description='Convert any web page to clean markdown. Built for AI agents, RAG pipelines, and LLM ingestion reducing token usage by 80%. Free API key, no credit card.'
+    description='Convert any web page to clean markdown. Built for AI agents, RAG pipelines, and LLM ingestion with far fewer tokens than raw HTML. Free API key, no credit card.'
     structured={{
       '@context': 'https://schema.org',
       '@graph': [
@@ -85,7 +85,7 @@ export const Head = () => (
           '@id': 'https://microlink.io/markdown',
           name: 'Microlink URL to Markdown API',
           description:
-            'Free URL to markdown API — convert any web page to clean markdown with 80% fewer tokens than raw HTML. Purpose-built for AI agents, RAG ingestion, and LLM content processing at scale.',
+            'Free URL to markdown API — convert any web page to clean markdown with far fewer tokens than raw HTML. Purpose-built for AI agents, RAG ingestion, and LLM content processing at scale.',
           url: 'https://microlink.io/markdown',
           applicationCategory: ['DeveloperApplication', 'WebAPI'],
           operatingSystem: 'Web, Platform-Agnostic',

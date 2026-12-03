@@ -67,7 +67,7 @@ export const CAPABILITIES = {
       icon: ClockIcon,
       title: 'Wait for what matters',
       description:
-        'Control readiness with waitUntil and waitFor. Block until the network settles, or until a specific selector exists on the page.'
+        'Control readiness with waitUntil and waitForSelector. Block until the network settles, or until a specific selector exists on the page.'
     },
     {
       icon: CrosshairIcon,
@@ -136,15 +136,15 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do I make sure the page is fully loaded before capture?',
-    text: 'Use waitUntil to choose the network condition to block on, and waitFor to block until a specific selector appears or for a fixed duration. Together they cover slow hydration, lazy-loaded sections and client-side routing.'
+    text: 'Use waitUntil to choose the network condition to block on, waitForSelector to wait for an element, or waitForTimeout for a fixed delay. Together they cover slow hydration, lazy-loaded sections and client-side routing.'
   },
   {
     question: 'What happens on sites that block automated requests?',
-    text: 'Microlink runs every request in an isolated browser with a real fingerprint. For hard targets you can enable proxy resolution to route through residential IPs, and antibot detection tells you exactly which provider blocked a request and why.'
+    text: 'Microlink renders pages in an isolated browser context with a real fingerprint. For hard targets you can enable proxy resolution to route through residential IPs, and antibot detection tells you exactly which provider blocked a request and why.'
   },
   {
     question: 'Does every call boot a browser?',
-    text: 'Only on a cache miss. Set a ttl and any repeat request for the same URL inside that window is served from the edge cache instantly, at no cost and without booting a browser.'
+    text: 'Only on a cache miss for a page that needs rendering. Set a ttl and any repeat request for the same URL inside that window is served from the edge cache instantly, at no cost and without booting a browser.'
   },
   {
     question: 'Can I get HTML and other formats in one request?',

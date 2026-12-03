@@ -23,9 +23,9 @@ const CAPABILITIES = [
         <polyline points='22 12 18 12 15 21 9 3 6 12 2 12' />
       </svg>
     ),
-    title: '80% fewer tokens',
+    title: 'Far fewer tokens',
     description:
-      'Markdown reduces token usage by 80% compared to raw HTML. A 20,000-token page becomes 4,000 tokens — fit 5x more content into every LLM context window.'
+      'Markdown drops markup, scripts and styles, so the same page costs far fewer tokens than raw HTML.'
   },
   {
     icon: (

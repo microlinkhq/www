@@ -110,8 +110,8 @@ export const CONTENT = {
       {
         kicker: 'Isolated',
         title: 'The session never outlives the request.',
-        body: 'Every call runs in its own browser that is destroyed when the response is sent, so no cookies or storage are shared between calls and one user’s session can never leak into another request.',
-        note: 'The [request isolation page](/features/isolation) describes the one-browser-per-call model, and the [custom headers feature](/features/headers) shows how values ride the HTTP layer.'
+        body: 'Every call runs in its own incognito browser context that is destroyed when the response is sent, so no cookies or storage are shared between calls and one user’s session can never leak into another request.',
+        note: 'The [request isolation page](/features/isolation) describes the one-browser-context-per-call model, and the [custom headers feature](/features/headers) shows how values ride the HTTP layer.'
       },
       {
         kicker: 'Separate caches',

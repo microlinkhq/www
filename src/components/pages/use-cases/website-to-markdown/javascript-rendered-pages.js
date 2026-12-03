@@ -104,7 +104,7 @@ export const CONTENT = {
       {
         kicker: 'The real DOM',
         title: 'Conversion runs on what the browser rendered.',
-        body: 'With prerender the page executes its JavaScript in a real browser, so hydrated components, fetched data and lazy sections are present in the DOM before the Markdown serializer reads it. Every request runs in its own isolated browser.',
+        body: 'With prerender the page executes its JavaScript in a real browser, so hydrated components, fetched data and lazy sections are present in the DOM before the Markdown serializer reads it. Every request runs in its own isolated browser context.',
         note: 'The [html method](/docs/sdk/methods/html) returns the same rendered DOM as markup when you need to parse it yourself.'
       },
       {

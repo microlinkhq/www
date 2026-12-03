@@ -63,7 +63,7 @@ You can also pass an array when a page needs to satisfy more than one lifecycle 
 
 ### Wait for a specific element
 
-Use `waitForSelector` to pause until a CSS selector matches a visible element:
+Use `waitForSelector` to pause until a CSS selector matches an element in the DOM:
 
 <MultiCodeEditorInteractive height={210} mqlCode={{ url: 'https://dev.to', screenshot: true, waitForSelector: 'main', meta: false }} />
 
@@ -139,18 +139,17 @@ Use `scripts` to inject `<script>` tags or `modules` for ES module syntax:
 
 Reach for `styles` first when CSS alone can solve the problem. Use `modules` or `scripts` when you need to mutate the page state with JavaScript. See the <Link href='/docs/api/parameters/scripts' children='scripts' /> and <Link href='/docs/api/parameters/modules' children='modules' /> references for details.
 
-## Use function for last-resort automation
+## Use function to read the page
 
-For advanced scenarios, the `function` parameter gives you full Puppeteer access to the page:
+The `function` parameter gives you full Puppeteer access to a page and returns whatever your code returns under `data.function`:
 
 <MultiCodeEditorInteractive height={220} mqlCode={{
   url: 'https://microlink.io',
-  screenshot: true,
-  function: "({ page }) => page.evaluate(() => { document.querySelector('header').remove() })",
+  function: "({ page }) => page.evaluate(() => document.querySelectorAll('header').length)",
   meta: false
 }} />
 
-<Figcaption>The function receives the Puppeteer <code>page</code> object. You can manipulate the DOM, wait for conditions, or perform any browser action before the screenshot.</Figcaption>
+<Figcaption>The function receives the Puppeteer <code>page</code> object. It runs in its own page and does not change the screenshot; use <code>styles</code>, <code>scripts</code>, or <code>modules</code> to prepare the capture.</Figcaption>
 
 The function has access to:
 
@@ -158,7 +157,7 @@ The function has access to:
 - `html` — the page's HTML markup
 - `response` — the [Puppeteer response](https://pptr.dev/api/puppeteer.httpresponse) object
 
-Reach for `function` when CSS, `modules`, and `scripts` are no longer enough. You can also `require()` a set of allowed NPM packages at runtime. See the <Link href='/docs/api/parameters/function' children='function reference' /> for the full list and the compression options for large functions.
+Reach for `function` when you need a value from the live page that no other parameter returns. You can also `require()` a set of allowed NPM packages at runtime. See the <Link href='/docs/api/parameters/function' children='function reference' /> for the full list and the compression options for large functions.
 
 ## Combining interactions
 

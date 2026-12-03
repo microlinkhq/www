@@ -51,9 +51,9 @@ const CAPABILITIES = [
         <polyline points='12 6 12 12 16 14' />
       </svg>
     ),
-    title: 'Fastest PDF generation API',
+    title: 'Cached PDF delivery',
     description:
-      'Sub-second cached responses with optimized cold starts. The fastest HTML to PDF rest API with a global edge network for low latency worldwide.'
+      'Cached documents return from a global edge network for low latency worldwide. Live response times are published on the status page.'
   },
   {
     icon: (

@@ -1179,7 +1179,7 @@ const AnimatedWebsiteScreenshotPage = () => (
     />
     <ApiDocsCard
       title='Animated Screenshot API documentation'
-      description='Integrate animated screen capture into any app. Explore the full API reference with interactive examples, SDKs for every language, and copy-paste code snippets.'
+      description='Integrate animated screen capture into any app. Explore the full API reference with interactive examples and copy-paste code snippets in several languages.'
     />
     <ProductInformation />
   </Layout>

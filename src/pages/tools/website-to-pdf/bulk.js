@@ -1580,7 +1580,7 @@ const WebsiteToPdfBatchPage = () => (
     <ApiDocsCard
       icon={FileText}
       title='Bulk URL to PDF API documentation'
-      description='Automate batch URL to PDF conversion with a single REST call. Explore the full API reference with interactive examples, SDKs for every language, and ready-to-use code snippets for bulk processing.'
+      description='Automate batch URL to PDF conversion with a single REST call. Explore the full API reference with interactive examples and ready-to-use code snippets for bulk processing in several languages.'
       guideHref='/docs/guides/pdf'
     />
     <ProductInformation />

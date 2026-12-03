@@ -1,0 +1,213 @@
+import { execFileSync } from 'node:child_process'
+import fs from 'node:fs'
+import { describe, expect, test } from 'vitest'
+
+const DATED_RECORDS = [
+  'src/content/blog/',
+  'src/content/changelog/',
+  'src/content/fragments/changelog.md'
+]
+
+const TOKEN_CLAIM_OWNED_ELSEWHERE =
+  'src/content/docs/guides/what-is-microlink.md'
+
+const EMBED_SDK_PAGES = [
+  'src/pages/embed/index.js',
+  'src/content/docs/guides/embed/sdk.md'
+]
+
+const METADATA_LANGUAGE_PAGES = 'src/components/pages/metadata/lang/config/'
+
+const LINK_PREVIEW_PAGE = 'src/pages/link-preview.js'
+
+const UNBACKED_CLAIMS = {
+  'a browser launched per request': [
+    /\bbrowser(?: instances?)?[\s-]+per[\s-]+(?:call|request)\b/i,
+    /\b(?:fresh|ephemeral|isolated|dedicated) browser(?: instances?)?(?: that is)? (?:destroyed|for every (?:call|request))/i,
+    /\b(?:runs?|gets?) (?:in )?its own (?:isolated |ephemeral )?browser(?: instance)?\b(?! context)/i,
+    /\bin (?:an|one) (?:isolated|ephemeral) browser(?: instance)?\b(?! context)/i,
+    /\bisolated browser instances? (?:per|to)\b/i,
+    /\bgives each call a fresh browser\b(?! context)/i,
+    /\blaunches a fresh browser\b/i,
+    /\bdoes not reuse browsers across calls\b/i,
+    /\bboots an isolated instance\b/i,
+    /\bfails closed before the browser starts\b/i,
+    /\bFresh browser\. Closed network\b/i,
+    /\btwo browsers\W+cookies never cross\b/i,
+    /\bseparate browsers, nothing shared\b/i
+  ],
+  'every request rendered in a real browser': [
+    /\bevery (?:Microlink )?(?:link preview )?(?:request|call)\b[^.]{0,40}\b(?:real|headless|managed) (?:browser|chrom)/i,
+    /\bloads the page with a full\b[^.]{0,60}\bheadless browser\b/i,
+    /\bMicrolink runs a full Chromium\b/i,
+    /\bOnly on a cache miss\. Set a ttl and any repeat request for the same URL inside\b/i,
+    /\bruns every request in\b/i,
+    /\brenders every (?:request|call)\b/i,
+    /\bFull headless browser execution means\b/i,
+    /\bJavaScript always runs\b/i,
+    /\bNothing degrades to a plain HTTP fetch\b/i
+  ],
+  'a waitFor parameter': [/\bwaitFor\b/],
+  'Playwright or geolocation support': [
+    /\bPuppeteer and Playwright capabilities\b/i,
+    /\bgeolocation natively\b/i
+  ],
+  'a type action': [/\bClick, scroll, wait, type\b/i],
+  'waitForSelector waiting for visibility': [/\bmatches a visible element\b/i],
+  'function changing the capture': [
+    /\bperform any browser action before the (?:screenshot|PDF)\b/i,
+    /\bPuppeteer access before the PDF is printed\b/i,
+    /\bUse function (?:as a|for) last[- ]resort\b/i,
+    /\bReach for (?:<code>)?`?function`?(?:<\/code>)? (?:only after trying|when CSS)/i,
+    /(?:screenshot|pdf): true,[\s\S]{0,60}?function: "[^"]*\.remove\(\)/
+  ],
+  'official SDKs in several languages': [
+    /\bofficial SDKs for Node\.js\b/i,
+    /\bSDKs for (?:JavaScript|every (?:major )?language)\b/i,
+    /\bcomprehensive SDKs\b/i
+  ],
+  'PDF page count': [/\bPDFs?\b[^.]{0,40}\bpage count\b/i],
+  'palette in the default response': [
+    /\bdimensions,? (?:and )?(?:a )?dominant colou?r palette\b(?! with)/i,
+    /\bfavicon, and dominant colou?r palette returned\b/i,
+    /\bfavicon, colou?r palette, language\b/i
+  ],
+  'media and iframe in every embed response': [
+    /\bbest image, video, audio, logo, and iframe\b/i
+  ],
+  'the fastest PDF API': [
+    /\bfastest (?:URL to PDF|HTML to PDF|PDF generation)\b/i,
+    /\bfaster than any alternative\b/i
+  ],
+  'a measured token saving': [
+    /\b80%\+? (?:fewer|less) tokens\b/i,
+    /\btoken usage by 80%/i,
+    /\b20,000[- ](?:HTML )?tokens?\b/i,
+    /\b5x more content\b/i
+  ],
+  'scheduled monitoring': [
+    /\bMonitor website performance automatically\b/i,
+    /\bBegin monitoring web performance immediately\b/i
+  ]
+}
+
+const toProse = source =>
+  source
+    .replace(/<\/?[A-Za-z][^>]*>/g, '')
+    .replace(/\{' '\}/g, ' ')
+    .replace(/\*\*/g, '')
+    .replace(/\s+/g, ' ')
+
+const toFlat = source => source.replace(/\{' '\}/g, ' ').replace(/\s+/g, ' ')
+
+const unbackedClaims = (source, file = '') => {
+  const texts = [toProse(source), toFlat(source)]
+  return Object.entries(UNBACKED_CLAIMS).flatMap(([claim, patterns]) => {
+    if (
+      claim === 'a measured token saving' &&
+      file === TOKEN_CLAIM_OWNED_ELSEWHERE
+    ) {
+      return []
+    }
+    const match = patterns
+      .flatMap(pattern => texts.map(text => text.match(pattern)))
+      .find(Boolean)
+    return match ? [`${claim}: ${match[0]}`] : []
+  })
+}
+
+const SOURCES = execFileSync('git', ['ls-files', '-z', '--', 'src'], {
+  encoding: 'utf8'
+})
+  .split('\0')
+  .filter(file => /\.(jsx?|md)$/.test(file))
+  .filter(file => !DATED_RECORDS.some(record => file.startsWith(record)))
+  .map(file => ({ file, source: fs.readFileSync(file, 'utf8') }))
+
+const read = file => fs.readFileSync(file, 'utf8')
+
+test('no page repeats a product claim the API does not back', () => {
+  const found = SOURCES.flatMap(({ file, source }) =>
+    unbackedClaims(source, file).map(claim => `${file}: ${claim}`)
+  )
+  expect(found).toEqual([])
+})
+
+test('metadata images and logos are not described as CDN-hosted', () => {
+  const found = SOURCES.filter(({ file }) =>
+    file.startsWith(METADATA_LANGUAGE_PAGES)
+  ).flatMap(({ file, source }) =>
+    /CDN-hosted|global CDN/i.test(source) ? [file] : []
+  )
+  expect(found).toEqual([])
+})
+
+test('the embed SDK is sold as React and vanilla only, without a size promise', () => {
+  for (const file of EMBED_SDK_PAGES) {
+    const source = read(file)
+    expect(source, file).not.toMatch(
+      /@microlink\/vue|\bVue\b(?=[^.]*\bvanilla)|<b>Vue<\/b>|\b(?:ships three packages|All three are covered)\b/i
+    )
+    expect(source, file).not.toMatch(/(?:under |<)10\s?KB/i)
+  }
+})
+
+test('the custom preview recipe asks for the palette it reads', () => {
+  const source = read(LINK_PREVIEW_PAGE)
+  expect(source.match(/YOUR_URL&palette=true/g)).toHaveLength(2)
+  expect(source).not.toMatch(
+    /YOUR_URL(?!&palette=true)[^.]{0,200}image\.palette/
+  )
+})
+
+describe('the unbacked claim check', () => {
+  test.each([
+    'Microlink does not reuse browsers across calls.',
+    'Each request boots an isolated instance, runs the job.',
+    'One ephemeral browser per call. SSRF blocked before navigation.',
+    'Each Microlink request runs in its own ephemeral browser that is destroyed when the response is sent.',
+    'Every request runs in its own browser instance.',
+    'Every request runs in an isolated browser instance to guarantee security.',
+    'Dedicated browser instances per request.',
+    'Microlink launches a fresh browser for every call.',
+    'Every request runs in a real Chromium instance, so client-rendered apps return complete markup.',
+    "Microlink{' '}<Link href='/markdown'>renders every request</Link> in a real browser",
+    'Use waitUntil and waitFor to block.',
+    'Click, scroll, wait, type, set device and more.',
+    'Integrate in minutes using official SDKs for Node.js, Python, Ruby, and Go.',
+    'PDFs return title, author, and page count.',
+    '<b>Images</b>: dimensions, dominant color palette.',
+    'The fastest URL to PDF API',
+    'Markdown reduces token usage by 80% compared to raw HTML.',
+    'A 20,000-token page becomes 4,000 tokens.',
+    'Monitor website performance automatically.',
+    "<Meta description='Explore the API reference, SDKs for every language, and snippets.' />",
+    "<Diagram description='Public URLs get a fresh browser that is destroyed after the call.'>",
+    'Every Microlink link preview request runs in a real headless browser.',
+    'Two requests, two browsers. Cookies never cross.',
+    'Every Microlink request boots a real browser, runs the page.',
+    '## Use function as a last resort',
+    "mqlCode={{ url: 'https://microlink.io', pdf: true, meta: false, function: \"({ page }) => page.evaluate(() => { document.querySelector('header')?.remove() })\" }}"
+  ])('catches: %s', copy => {
+    expect(unbackedClaims(copy)).not.toEqual([])
+  })
+
+  test.each([
+    'Each request runs in its own browser context, destroyed after the response.',
+    'Every request runs in an isolated browser context.',
+    'One ephemeral browser context per call. SSRF blocked before navigation.',
+    'Microlink gives each call a fresh browser context.',
+    'Pages that need JavaScript run in a real Chromium instance.',
+    'Use waitUntil, waitForSelector to wait for an element, or waitForTimeout for a fixed delay.',
+    'Official SDKs for Python, Node.js, Go, Java, Ruby, Rust, .NET, PHP, and Elixir make Firecrawl a familiar default.',
+    'Images return dimensions, plus a dominant color palette with palette=true.',
+    'Markdown drops markup, scripts and styles, so the same page costs far fewer tokens than raw HTML.',
+    'puppeteer: createBrowserContext() per job',
+    'A fresh browser has no cookies.',
+    'Two proxies means two browsers.',
+    'Only on a cache miss. Set a ttl and any repeat request for the same URL and function inside that window is served from the edge cache.',
+    "mqlCode={{ url: 'https://microlink.io', function: \"({ page }) => page.evaluate(() => document.querySelectorAll('header').length)\", meta: false }}"
+  ])('allows: %s', copy => {
+    expect(unbackedClaims(copy)).toEqual([])
+  })
+})

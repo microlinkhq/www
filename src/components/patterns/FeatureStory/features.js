@@ -33,7 +33,7 @@ export const FEATURES = [
     iconBg: 'green7',
     borderColor: 'green2',
     oneLiner:
-      'Click, scroll, wait, type, set device and more. Shape the page before you capture it.',
+      'Click, scroll, wait, set device, inject scripts and more. Shape the page before you capture it.',
     teachLine:
       'Use when the page must be in a specific UI state before capture.'
   },
@@ -109,7 +109,8 @@ export const FEATURES = [
     icon: 'lock',
     iconBg: 'blue9',
     borderColor: 'blue3',
-    oneLiner: 'One ephemeral browser per call. SSRF blocked before navigation.',
+    oneLiner:
+      'One ephemeral browser context per call. SSRF blocked before navigation.',
     teachLine: 'Always on. Isolation and the SSRF gate apply to every request.'
   },
   {

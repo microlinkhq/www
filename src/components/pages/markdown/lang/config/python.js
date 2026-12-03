@@ -439,7 +439,7 @@ print(data['markdown'])`
       {
         title: 'LLM-Ready Output',
         description:
-          'Clean markdown instead of HTML noise — around 80% fewer tokens on average, so agents spend context on meaning, not markup.'
+          'Clean markdown instead of HTML noise: far fewer tokens, so agents spend context on meaning, not markup.'
       },
       {
         title: 'CSS Selector Scoping',

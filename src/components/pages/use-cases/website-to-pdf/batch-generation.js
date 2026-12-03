@@ -21,7 +21,7 @@ export const CONTENT = {
     paragraphs: [
       'Ten thousand renders in an hour needs dozens of Chrome instances, memory to match, and a queue that survives crashes. One page with a runaway script stalls a worker, a leaked tab eats the instance, and the job that was meant to finish overnight is still running when customers log in.',
       'Most teams build that pool once, watch it fail at the next peak, and rebuild it with more capacity that idles the rest of the month. PDF libraries that skip the browser avoid the fleet, and also skip the CSS, the fonts and the charts that made the page worth printing.',
-      `Microlink applies [no throttling](/docs/api/basics/rate-limit), so the batch runs as fast as your quota allows, in parallel. Each render gets its own isolated browser and a ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS}-second budget on a paid plan, transient failures are retried server-side with [retry](/docs/api/parameters/retry), and documents you request again are served from the cache.`
+      `Microlink applies [no throttling](/docs/api/basics/rate-limit), so the batch runs as fast as your quota allows, in parallel. Each render gets its own isolated browser context and a ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS}-second budget on a paid plan, transient failures are retried server-side with [retry](/docs/api/parameters/retry), and documents you request again are served from the cache.`
     ]
   },
   how: {
@@ -123,7 +123,7 @@ const documents = await pool(urls, 20, url => microlink.pdf(url, { ttl: '7d' }))
       {
         kicker: 'Isolated and retried',
         title: 'One browser per document, retries included.',
-        body: 'Every render runs in its own isolated browser instance, so a single slow page cannot stall the batch or leak a session into the next document. retry re-runs transient failures server-side with exponential backoff.',
+        body: 'Every render runs in its own isolated browser context, so a single slow page cannot stall the batch or leak a session into the next document. retry re-runs transient failures server-side with exponential backoff.',
         note: 'The [isolation feature](/features/isolation) describes the sandbox each request gets. Log x-request-id from each response; it is the handle for support when a specific document misbehaves.'
       },
       {

@@ -43,7 +43,7 @@ const FEATURES = [
   {
     title: 'Language-Agnostic REST API',
     description:
-      'A single REST endpoint designed for developers. Integrate in minutes using official SDKs for Node.js, Python, Ruby, and Go, or any standard HTTP client.'
+      'A single REST endpoint designed for developers. Integrate in minutes with the official Node.js SDK, or a plain HTTP request from Python, Ruby, Go or any language.'
   },
   {
     title: 'Smart Color Palette Detection',
@@ -58,7 +58,7 @@ const FEATURES = [
   {
     title: 'JavaScript-Rendered Pages',
     description:
-      'Full headless browser execution means React, Vue, and Next.js sites that inject meta tags at runtime are captured correctly every time — no stale SSR required.'
+      'Pages that need JavaScript render in a real headless browser, so React, Vue, and Next.js sites that inject meta tags at runtime are captured correctly. No stale SSR required.'
   },
   {
     title: 'Smart TTL Caching',

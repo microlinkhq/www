@@ -93,7 +93,7 @@ const CAPABILITIES = [
     ),
     title: 'Isolated & secure',
     description:
-      'Every request runs in its own browser instance. No shared state, no data leaks — enterprise-grade isolation by default.'
+      'Each request runs in its own browser context, destroyed after the response. No cookies or storage shared between requests.'
   },
   {
     icon: (

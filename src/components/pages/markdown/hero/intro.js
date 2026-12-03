@@ -33,7 +33,7 @@ export const HeroIntro = ({ heroLayout }) => (
       })}
     >
       The URL to markdown API that converts any web page to clean markdown with
-      80% fewer tokens than raw HTML. Built for AI agent crawling, LLM
+      far fewer tokens than raw HTML. Built for AI agent crawling, LLM
       ingestion, and RAG pipelines.
     </Caption>
     <Flex

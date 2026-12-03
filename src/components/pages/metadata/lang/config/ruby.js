@@ -168,8 +168,8 @@ data = JSON.parse(Net::HTTP.get(uri))['data']
 
 puts data['title']        # 'Microlink | The web, ready for AI'
 puts data['description']  # 'A single API for turning any URL into data…'
-puts data.dig('image', 'url') # absolute, CDN-hosted
-puts data.dig('logo', 'url')  # absolute, CDN-hosted`
+puts data.dig('image', 'url') # absolute URL
+puts data.dig('logo', 'url')  # absolute URL`
         }
       },
       {
@@ -226,7 +226,7 @@ puts data['title']`
       {
         title: 'Build a link preview',
         description:
-          'Image and logo come back as absolute, CDN-hosted URLs — drop them straight into an img tag and you have a link preview.',
+          'Image and logo come back as absolute URLs to the original files. Drop them straight into an img tag and you have a link preview.',
         code: {
           language: 'ruby',
           title: 'link_preview.rb',
@@ -386,7 +386,7 @@ puts JSON.pretty_generate(data)`
         points: [
           'One HTTP request — Net::HTTP from the standard library, no gem to add',
           'Open Graph, Twitter Cards, JSON-LD and oEmbed merged for you',
-          'Image and logo as absolute, CDN-hosted URLs',
+          'Image and logo as absolute URLs, relative paths resolved',
           'JavaScript-injected tags captured with prerender=true',
           'Cached responses from a global edge network',
           'Autoscaled fleet with a 99.9% uptime SLA'
@@ -426,9 +426,9 @@ puts JSON.pretty_generate(data)`
           'Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata and plain HTML tags are merged into a single normalized response.'
       },
       {
-        title: 'CDN-Hosted Assets',
+        title: 'Absolute Asset URLs',
         description:
-          'Image and logo come back as absolute URLs on a global CDN — hot-link them directly, no downloading or proxying.'
+          'Image and logo come back as absolute URLs to the original files, with relative paths already resolved.'
       },
       {
         title: 'JavaScript Rendering',
@@ -522,9 +522,10 @@ puts JSON.pretty_generate(data)`
         answer: (
           <>
             <div>
-              Yes. They come back as absolute URLs hosted on a global CDN —
-              resolve-relative-URL bugs included — so you can hot-link them
-              directly in an <code>img</code> tag or store them as-is.
+              Yes. They come back as absolute URLs with relative paths already
+              resolved, so you can put them straight in an <code>img</code> tag
+              or store them as-is. They point to the original files, wherever
+              the page hosts them.
             </div>
           </>
         )

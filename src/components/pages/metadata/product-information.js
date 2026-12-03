@@ -9,17 +9,17 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 export const TOP_FAQ_ITEMS = [
   {
     question: 'What is a website metadata API and how does it work?',
-    text: 'A website metadata API takes any URL as input, loads the page with a full headless browser, and returns a unified JSON response containing the title, description, image, logo, favicon, color palette, language, author, date, and other structured fields. Think of it as a programmable link to metadata: one URL in, fully normalized metadata out. Microlink merges Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa, and HTML tags in one call — so you never have to pick a single source.',
+    text: 'A website metadata API takes any URL as input, loads the page (in a full headless browser when it needs JavaScript), and returns a unified JSON response containing the title, description, image, logo, favicon, language, author, date, and other structured fields. Think of it as a programmable link to metadata: one URL in, fully normalized metadata out. Microlink merges Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa, and HTML tags in one call — so you never have to pick a single source.',
     answer: (
       <>
         <div>
           A <b>website metadata API</b> takes any URL as input, loads the page
-          with a full{' '}
-          <Link href='/blog/what-is-a-headless-browser'>headless browser</Link>,
-          and returns a unified JSON response containing title, description,
-          image, logo, favicon, color palette, language, author, date, and more.
-          Think of it as a programmable link to metadata: one URL in, fully
-          normalized metadata out.
+          (in a full{' '}
+          <Link href='/blog/what-is-a-headless-browser'>headless browser</Link>{' '}
+          when it needs JavaScript), and returns a unified JSON response
+          containing title, description, image, logo, favicon, language, author,
+          date, and more. Think of it as a programmable link to metadata: one
+          URL in, fully normalized metadata out.
         </div>
       </>
     )
@@ -72,13 +72,14 @@ export const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink handle JavaScript-rendered metadata?',
-    text: 'Yes. Unlike regex-based scrapers, Microlink runs a full Chromium headless browser so React, Vue, Next.js, and other SPAs that inject meta tags at runtime are captured correctly. This means metadata added by frameworks like next/head, react-helmet, or useHead hooks is detected just as reliably as server-rendered tags.',
+    text: 'Yes. Unlike regex-based scrapers, Microlink renders pages that need JavaScript in a full Chromium headless browser, so React, Vue, Next.js, and other SPAs that inject meta tags at runtime are captured correctly. This means metadata added by frameworks like next/head, react-helmet, or useHead hooks is detected just as reliably as server-rendered tags.',
     answer: (
       <>
         <div>
-          Yes. Unlike regex-based scrapers, Microlink runs a full Chromium
-          headless browser. So React, Vue, Next.js, and other SPAs that inject
-          meta tags at runtime are captured correctly.
+          Yes. Unlike regex-based scrapers, Microlink renders pages that need
+          JavaScript in a full Chromium headless browser. So React, Vue,
+          Next.js, and other SPAs that inject meta tags at runtime are captured
+          correctly.
         </div>
         <div>
           Metadata added by frameworks like <code>next/head</code>,{' '}
@@ -223,7 +224,7 @@ export const ProductInformation = () => (
             <div>
               We guarantee <Link href='/enterprise'>enterprise-grade</Link>{' '}
               reliability with a 99.9% uptime SLA. Every request runs in an
-              isolated browser instance to guarantee security and avoid
+              isolated browser context to guarantee security and avoid
               shared-state leaks. Check real-time availability on the{' '}
               <Link href='/status'>status page</Link>.
             </div>

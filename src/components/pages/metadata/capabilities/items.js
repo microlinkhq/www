@@ -79,9 +79,10 @@ const CAPABILITIES = [
     title: 'Real browser, SPA-ready rendering',
     description: (
       <>
-        Every request runs in a <b>real headless Chrome session</b> that
-        executes JavaScript, hydrates SPAs, and waits for selectors — so you get
-        accurate metadata from dynamic pages that <b>plain scrapers miss</b>.
+        Pages that need JavaScript run in a <b>real headless Chrome session</b>{' '}
+        that executes JavaScript, hydrates SPAs, and waits for selectors — so
+        you get accurate metadata from dynamic pages that{' '}
+        <b>plain scrapers miss</b>.
       </>
     )
   },

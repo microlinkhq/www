@@ -26,7 +26,7 @@ export const HERO = {
   competitor: 'Browserbase',
   tagline: 'that renders in one call',
   description:
-    'The Browserbase Fetch API runs no JavaScript and returns no screenshot or PDF, so rendering means a session billed by the browser-hour. Microlink renders every call.',
+    'The Browserbase Fetch API runs no JavaScript and returns no screenshot or PDF, so rendering means a session billed by the browser-hour. Microlink renders JS pages in one call.',
   cta: 'alternative-browserbase:hero',
   ctaLabel: 'Get your free API key',
   secondaryHref: '/docs/api/getting-started/overview',
@@ -55,13 +55,13 @@ export const CAPABILITIES = {
     </>
   ),
   caption:
-    'Every Microlink request boots a real browser, runs the page, and returns the finished artifact. There is no cheaper tier that quietly skips JavaScript, and no session to open when the page turns out to need one.',
+    'Microlink renders a page in a real browser whenever it needs JavaScript, and returns the finished artifact. There is no cheaper tier to pick, and no session to open when the page turns out to need one.',
   items: [
     {
       icon: ZapIcon,
-      title: 'JavaScript always runs',
+      title: 'JavaScript runs when it matters',
       description:
-        'Client-rendered apps, lazy-loaded content, and hydration are handled the same way on every request. Nothing degrades to a plain HTTP fetch behind your back.'
+        'Client-rendered apps, lazy-loaded content, and hydration render in a real browser whenever the page needs it. Same call, same price.'
     },
     {
       icon: CodeIcon,
@@ -116,10 +116,13 @@ export const CAPABILITIES = {
       title: 'Isolated and cacheable',
       description: (
         <>
-          Every call runs in{' '}
-          <Link href='/features/isolation'>one ephemeral browser</Link> behind
-          an SSRF gate. Set a <Link href='/features/ttl'>ttl</Link> and repeat
-          requests come back from the edge without booting a browser at all.
+          Every rendered call runs in{' '}
+          <Link href='/features/isolation'>
+            its own ephemeral browser context
+          </Link>{' '}
+          behind an SSRF gate. Set a <Link href='/features/ttl'>ttl</Link> and
+          repeat requests come back from the edge without booting a browser at
+          all.
         </>
       )
     }
@@ -335,7 +338,7 @@ export const COMPARISON = {
       feature: 'Long-lived, stateful sessions',
       microlink: false,
       browserbase: true,
-      note: 'Interactive logins, live view and human takeover need a session that outlives one call. Microlink runs one ephemeral browser per request.'
+      note: 'Interactive logins, live view and human takeover need a session that outlives one call. Microlink runs one ephemeral browser context per request.'
     },
     {
       feature: 'Agent framework primitives',
@@ -375,7 +378,7 @@ export const HONESTY = {
     {
       title: 'Long-lived, stateful sessions',
       description:
-        'Interactive logins, human-in-the-loop takeover, and watching a running browser live all need a session that outlives a single call. Microlink runs one ephemeral browser per request and returns.'
+        'Interactive logins, human-in-the-loop takeover, and watching a running browser live all need a session that outlives a single call. Microlink runs one ephemeral browser context per request and returns.'
     },
     {
       title: 'Cheap bulk HTML of static pages',
@@ -446,7 +449,7 @@ export const FAQ_ITEMS = [
   {
     question:
       'Browserbase already has a Fetch API that returns Markdown. Why use Microlink?',
-    text: 'Because Fetch does not execute JavaScript. Browserbase documents that limit directly, along with a 5 MB content cap, a 60 second timeout, and no PDF conversion. On a server-rendered page Fetch is an excellent, cheap tool. On a client-rendered app it returns the shell, and the fix is to open a browser session and pay by the browser-hour. Microlink renders every request in a real browser, so the same call works for both and the price does not change.',
+    text: 'Because Fetch does not execute JavaScript. Browserbase documents that limit directly, along with a 5 MB content cap, a 60 second timeout, and no PDF conversion. On a server-rendered page Fetch is an excellent, cheap tool. On a client-rendered app it returns the shell, and the fix is to open a browser session and pay by the browser-hour. Microlink renders client-side apps in a real browser when the page needs it, so the same call works for both and the price does not change.',
     answer: (
       <>
         <div>
@@ -459,8 +462,9 @@ export const FAQ_ITEMS = [
           On a server-rendered page Fetch is an excellent, cheap tool. On a
           client-rendered app it returns the shell, and the fix is to open a
           browser session and pay by the browser-hour. Microlink{' '}
-          <Link href='/markdown'>renders every request</Link> in a real browser,
-          so the same call works for both and the price does not change.
+          <Link href='/markdown'>renders client-side apps</Link> in a real
+          browser when the page needs it, so the same call works for both and
+          the price does not change.
         </div>
       </>
     )
@@ -545,14 +549,14 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can Microlink keep a login session across requests?',
-    text: 'No. Each Microlink request runs in its own ephemeral browser that is destroyed when the response is sent, so nothing carries over between calls. You can send cookies or authorization headers on an individual request, but an interactive login you keep alive and reuse is exactly the job Browserbase sessions and contexts exist for.',
+    text: 'No. Each Microlink request runs in its own ephemeral browser context that is destroyed when the response is sent, so nothing carries over between calls. You can send cookies or authorization headers on an individual request, but an interactive login you keep alive and reuse is exactly the job Browserbase sessions and contexts exist for.',
     answer: (
       <>
         <div>
           No. Each Microlink request runs in its own{' '}
-          <Link href='/features/isolation'>ephemeral browser</Link> that is
-          destroyed when the response is sent, so nothing carries over between
-          calls.
+          <Link href='/features/isolation'>ephemeral browser context</Link> that
+          is destroyed when the response is sent, so nothing carries over
+          between calls.
         </div>
         <div>
           You can send cookies or authorization{' '}
@@ -565,7 +569,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which one is safer to point at untrusted URLs?',
-    text: 'They solve different halves of it. Browserbase documents a dedicated VM per session, destroyed afterwards, plus SOC 2 Type II and HIPAA with a BAA on request. Microlink runs one ephemeral browser per call on every plan and refuses private, loopback, and link-local addresses before navigation, which is the SSRF case you hit when the URL comes from a user. If you need the audited compliance paperwork, Browserbase publishes it and Microlink does not.',
+    text: 'They solve different halves of it. Browserbase documents a dedicated VM per session, destroyed afterwards, plus SOC 2 Type II and HIPAA with a BAA on request. Microlink runs one ephemeral browser context per call on every plan and refuses private, loopback, and link-local addresses before navigation, which is the SSRF case you hit when the URL comes from a user. If you need the audited compliance paperwork, Browserbase publishes it and Microlink does not.',
     answer: (
       <>
         <div>
@@ -576,7 +580,9 @@ export const FAQ_ITEMS = [
         </div>
         <div>
           Microlink runs{' '}
-          <Link href='/features/isolation'>one ephemeral browser per call</Link>{' '}
+          <Link href='/features/isolation'>
+            one ephemeral browser context per call
+          </Link>{' '}
           on every plan and refuses private, loopback, and link-local addresses
           before navigation, which is the SSRF case you hit when the URL comes
           from a user. If you need the audited compliance paperwork, Browserbase
@@ -590,7 +596,7 @@ export const FAQ_ITEMS = [
 export const META = {
   title: 'Browserbase Alternative That Renders in One Call',
   description:
-    'A Browserbase alternative with no browser-hours to meter. Microlink renders every request and returns Markdown, JSON, a screenshot or a PDF from one call.',
+    'A Browserbase alternative with no browser-hours to meter. Microlink renders JavaScript pages and returns Markdown, JSON, a screenshot or a PDF from one call.',
   structuredName: 'Microlink vs Browserbase',
   structuredDescription:
     'A comparison of Microlink and Browserbase for rendering web pages into screenshots, PDFs, Markdown, HTML and structured data, and for giving AI agents web access: a single rendered API call versus a cloud browser platform metered by browser-hour, Fetch call and proxy GB.',

@@ -45,7 +45,7 @@ const PROSE_ROWS = [
   {
     job: 'Zombie processes',
     self: 'Reap leftover Chrome processes with dumb-init or docker --init.',
-    microlink: 'A fresh browser per call, destroyed after the response.'
+    microlink: 'A fresh browser context per call, destroyed after the response.'
   }
 ]
 
