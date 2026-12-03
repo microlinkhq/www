@@ -21,6 +21,7 @@ const PUBLISHED_FILES = [
 
 const WRONG_EVERYWHERE = [
   /\bA4\b \(?(?:the default|is the default|by default)|\bdefaults? (?:to )?A4\b|default: `'A4'`|Default: <Type children="'A4'"/i,
+  /\b0\.6 (?:as the )?default\b|\b[Dd]efault\b[^.\n\d]{0,20}\b0\.6\b(?!\d)/,
   /\bConcurrencyError\b/,
   /microlink\.run\(/,
   /`run` is an alias/,
@@ -82,7 +83,7 @@ const CLAIMS = [
   },
   {
     file: 'src/content/docs/api/parameters/pdf/scale.md',
-    wrong: [/Default: <Type children='0\.6'\/>/],
+    wrong: [],
     right: ["Default: <Type children='0.65'/>"]
   },
   {
@@ -92,7 +93,7 @@ const CLAIMS = [
   },
   {
     file: 'src/content/docs/sdk/methods/pdf.md',
-    wrong: [/\(default: `0\.6`\)/],
+    wrong: [],
     right: ["(default: `'Letter'`)", '(default: `0.65`)']
   },
   {
