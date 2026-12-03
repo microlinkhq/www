@@ -70,7 +70,7 @@ export const Playground = () => {
             textAlign: 'center'
           })}
         >
-          Skip the setup. Test the screenshot API instantly — paste any URL,
+          Skip the setup. Test the screenshot API instantly: paste any URL,
           configure options, and see the result in real time.
         </Caption>
 

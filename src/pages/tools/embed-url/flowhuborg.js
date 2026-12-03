@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is the FlowHub embed generator free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

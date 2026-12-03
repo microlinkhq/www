@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Stanford Digital Repository Embed Code Generator: Embed Archived Documents & Media',
   metaDescription:
-    'Free Stanford Digital Repository embed code generator. Paste any purl.stanford.edu URL — get a ready-to-paste embed for digitized documents, images, maps, and media. No signup.',
+    'Free Stanford Digital Repository embed code generator. Paste any purl.stanford.edu URL. Get a ready-to-paste embed for digitized documents, images, maps, and media. No signup.',
   keywords: [
     'embed stanford digital repository',
     'stanford digital repository embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Stanford Digital Repository embed code generator',
   heroSubtitle:
-    'Paste any purl.stanford.edu URL — get a ready-to-paste embed for archived documents, images, maps, and media.',
+    'Paste any purl.stanford.edu URL. Get a ready-to-paste embed for archived documents, images, maps, and media.',
   howItWorksHeading: 'How to embed Stanford Digital Repository content',
   howItWorksSteps: [
     {
@@ -103,7 +103,7 @@ const data = {
     {
       question: 'Will the embed link stay stable over time?',
       answer:
-        'Yes — embeds use persistent purl.stanford.edu identifiers, which are designed for long-term citation and access.'
+        'Yes. Embeds use persistent purl.stanford.edu identifiers, which are designed for long-term citation and access.'
     },
     {
       question: 'What if an item is restricted?',
@@ -112,7 +112,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

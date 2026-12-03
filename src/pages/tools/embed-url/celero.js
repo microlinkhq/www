@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://embeds.celero.io/s/4602bc43',
   metaTitle: 'Celero Embed Code Generator: Embed Celero Microsites',
   metaDescription:
-    'Free Celero embed code generator. Paste a Celero microsite URL — get a ready-to-paste embed or styled preview card. No signup.',
+    'Free Celero embed code generator. Paste a Celero microsite URL. Get a ready-to-paste embed or styled preview card. No signup.',
   keywords: [
     'embed celero',
     'celero embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Celero embed code generator',
   heroSubtitle:
-    'Paste a Celero microsite URL — get a ready-to-paste embed or styled preview card.',
+    'Paste a Celero microsite URL. Get a ready-to-paste embed or styled preview card.',
   howItWorksHeading: 'How to embed a Celero microsite',
   howItWorksSteps: [
     {
       title: 'Paste a Celero link',
       description:
-        'Copy the share link to your published celero.io microsite — the URL from the Share menu or an embeds.celero.io link.'
+        'Copy the share link to your published celero.io microsite: the URL from the Share menu or an embeds.celero.io link.'
     },
     {
       title: 'Get the embed code',
@@ -101,7 +101,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

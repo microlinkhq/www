@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://overflow.io',
   metaTitle: 'Overflow Embed Code Generator: Embed User Flow Diagrams',
   metaDescription:
-    'Free Overflow embed code generator. Paste any overflow.io URL — get a ready-to-paste player for interactive, playable user-flow diagrams. No signup.',
+    'Free Overflow embed code generator. Paste any overflow.io URL. Get a ready-to-paste player for interactive, playable user-flow diagrams. No signup.',
   keywords: [
     'embed overflow',
     'overflow embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Overflow embed code generator',
   heroSubtitle:
-    'Paste any overflow.io URL — get a ready-to-paste player for interactive, playable user-flow diagrams.',
+    'Paste any overflow.io URL. Get a ready-to-paste player for interactive, playable user-flow diagrams.',
   howItWorksHeading: 'How to embed Overflow user flows',
   howItWorksSteps: [
     {
@@ -92,7 +92,7 @@ const data = {
     {
       question: 'Can people interact with the embedded flow?',
       answer:
-        'Yes — when the diagram supports native embedding, viewers can click through the user flow directly inside your page.'
+        'Yes. When the diagram supports native embedding, viewers can click through the user flow directly inside your page.'
     },
     {
       question: 'What if my Overflow flow is private?',
@@ -102,11 +102,11 @@ const data = {
     {
       question: 'Where can I paste the Overflow embed code?',
       answer:
-        'Anywhere that accepts HTML — blog posts, design docs, CMS pages, knowledge bases, and portfolio sites.'
+        'Anywhere that accepts HTML: blog posts, design docs, CMS pages, knowledge bases, and portfolio sites.'
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

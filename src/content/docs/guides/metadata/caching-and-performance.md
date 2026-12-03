@@ -28,14 +28,14 @@ If you only need a few metadata fields, request only those:
 The most effective metadata-specific optimizations are:
 
 1. **Use a `meta` object** to request only the fields you need.
-2. **Skip enrichments** — avoid `palette`, `iframe`, `insights`, or custom `data` fields unless they matter.
+2. **Skip enrichments**: avoid `palette`, `iframe`, `insights`, or custom `data` fields unless they matter.
 3. **Use `prerender: false`** when the initial HTML already contains the metadata.
 4. **Prefer `waitForSelector`** over `waitForTimeout`.
 5. **Disable `javascript`** when the page does not need it.
 
 ## Cache strategy
 
-For the cache controls that apply to all workflows — `ttl`, `staleTtl`, `force`, and how to verify caching through response headers — see <Link href='/docs/guides/common/caching' children='caching patterns' />.
+For the cache controls that apply to all workflows (`ttl`, `staleTtl`, `force`, and how to verify caching through response headers), see <Link href='/docs/guides/common/caching' children='caching patterns' />.
 
 A recommended production setup for metadata:
 
@@ -61,4 +61,4 @@ Learn how to extract metadata from authenticated and header-dependent pages in [
 
 ## See also
 
-- <Link href='/use-cases/website-metadata/high-volume-link-previews' children='Link previews at scale' /> — caching and background refresh for bursty unfurls.
+- <Link href='/use-cases/website-metadata/high-volume-link-previews' children='Link previews at scale' />: caching and background refresh for bursty unfurls.

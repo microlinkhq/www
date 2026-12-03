@@ -610,7 +610,7 @@ export const TweetCard = ({ data = STRIPE_DEMO_DATA }) => {
         </div>
       </div>
       <div style={{ fontSize: 14, color: colors.black, lineHeight: 1.4 }}>
-        Embed any URL with rich previews — try it with{' '}
+        Embed any URL with rich previews. Try it with{' '}
         <span style={{ color: accent }}>
           {getHostname(data.url) || 'stripe.com'}
         </span>

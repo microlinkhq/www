@@ -20,7 +20,7 @@ Included volume is sized to your usage. What you pay for is <Annotation variant=
 
 ### Your data, protected
 
-- Your content is <Annotation>never used to train or fine-tune AI models</Annotation> — not by us, not by anyone.
+- Your content is <Annotation>never used to train or fine-tune AI models</Annotation>, not by us, not by anyone.
 - You own your content. We process it only to serve you, and delete it within <Annotation variant='underline'>15 days</Annotation> after your service ends.
 - A GDPR-compliant [Data Processing Agreement](/dpa).
 - Backed by a standard Master Subscription Agreement and DPA, ready for your legal team to review.
@@ -33,7 +33,7 @@ Included volume is sized to your usage. What you pay for is <Annotation variant=
 - Your own API endpoint, isolated from other customers, backed by a dedicated pool of always-ready browsers.
 - Your own S3-like storage for assets, with no time-to-live (TTL) restrictions.
 - Your own worldwide CDN: {CDN_EDGES} nodes, powered by Cloudflare.
-- <Annotation>Never rate-limited</Annotation>. Traffic spikes are served, not blocked — bursts flow and settle up later, with no throttling or surprise cutoffs.
+- <Annotation>Never rate-limited</Annotation>. Traffic spikes are served, not blocked: bursts flow and settle up later, with no throttling or surprise cutoffs.
 - <Annotation variant='underline'>99.9% uptime SLA</Annotation>, backed by service credits and response-time credits.
 - Priority support via email and a dedicated Slack channel, with direct access to the Microlink team and a 12-hour maximum response time.
 - Enterprise onboarding and launch validation.
@@ -55,6 +55,6 @@ Your dedicated environment runs in one of <Annotation>8 locations</Annotation>:
 
 Pricing is two numbers: infrastructure and usage. Infrastructure is a flat subscription for your dedicated environment. Usage scales linearly with your traffic, the same model as **Microlink Pro**. Growth never touches your subscription.
 
-Pay by invoice or card. Invoices are net 30 — payment is due within 30 days of the invoice date. The subscription is billed monthly in advance, and usage in arrears.
+Pay by invoice or card. Invoices are net 30: payment is due within 30 days of the invoice date. The subscription is billed monthly in advance, and usage in arrears.
 
 Annual commitments get a <Annotation variant='underline'>10% discount</Annotation>, the only discount we offer. Final terms are negotiated to fit your needs.

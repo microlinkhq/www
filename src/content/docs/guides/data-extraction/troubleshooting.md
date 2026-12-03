@@ -75,8 +75,8 @@ If the field still comes back empty, force browser rendering with `prerender: tr
 
 ## Function errors
 
-- `EINVALFUNCTION` — the `function` parameter has invalid JavaScript syntax.
-- `EINVALEVAL` — the custom extraction logic failed during evaluation.
+- `EINVALFUNCTION`: the `function` parameter has invalid JavaScript syntax.
+- `EINVALEVAL`: the custom extraction logic failed during evaluation.
 
 ## Still stuck
 

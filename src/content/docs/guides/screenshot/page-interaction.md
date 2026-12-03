@@ -79,7 +79,7 @@ When you need to wait for animations, transitions, or timed content, use `waitFo
 
 <Figcaption>Waits 3 seconds. Accepts milliseconds (<code>3000</code>) or humanized strings (<code>'3s'</code>, <code>'3secs'</code>, <code>'3seconds'</code>).</Figcaption>
 
-Use this as a last resort — selector-based waits are more reliable and faster.
+Use this as a last resort. Selector-based waits are more reliable and faster.
 
 ## Clicking elements
 
@@ -153,9 +153,9 @@ The `function` parameter gives you full Puppeteer access to a page and returns w
 
 The function has access to:
 
-- `page` — the [Puppeteer page](https://pptr.dev/api/puppeteer.page) instance
-- `html` — the page's HTML markup
-- `response` — the [Puppeteer response](https://pptr.dev/api/puppeteer.httpresponse) object
+- `page`: the [Puppeteer page](https://pptr.dev/api/puppeteer.page) instance
+- `html`: the page's HTML markup
+- `response`: the [Puppeteer response](https://pptr.dev/api/puppeteer.httpresponse) object
 
 Reach for `function` when you need a value from the live page that no other parameter returns. You can also `require()` a set of allowed NPM packages at runtime. See the <Link href='/docs/api/parameters/function' children='function reference' /> for the full list and the compression options for large functions.
 
@@ -180,6 +180,6 @@ Learn how to deliver screenshots as JSON or direct image responses in [delivery 
 
 ## See also
 
-- <Link href='/use-cases/website-screenshot/block-cookie-banners-and-ads' children='Screenshots without cookie banners or ads' /> — adblock, click and styles working together.
-- <Link href='/use-cases/website-screenshot/capture-element' children='Screenshot a single element' /> — crop the capture to one CSS selector.
-- <Link href='/use-cases/website-screenshot/dynamic-content' children='Screenshots of JavaScript-rendered pages' /> — wait strategies for dynamic content.
+- <Link href='/use-cases/website-screenshot/block-cookie-banners-and-ads' children='Screenshots without cookie banners or ads' />: adblock, click and styles working together.
+- <Link href='/use-cases/website-screenshot/capture-element' children='Screenshot a single element' />: crop the capture to one CSS selector.
+- <Link href='/use-cases/website-screenshot/dynamic-content' children='Screenshots of JavaScript-rendered pages' />: wait strategies for dynamic content.

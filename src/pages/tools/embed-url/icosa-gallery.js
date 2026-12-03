@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://icosa.gallery',
   metaTitle: 'Icosa Gallery Embed Code Generator: Embed 3D Models',
   metaDescription:
-    'Free Icosa Gallery embed code generator. Paste any Icosa Gallery URL — get a ready-to-paste interactive 3D model viewer for Open Brush sketches, Blocks models, and glTF assets. No signup.',
+    'Free Icosa Gallery embed code generator. Paste any Icosa Gallery URL. Get a ready-to-paste interactive 3D model viewer for Open Brush sketches, Blocks models, and glTF assets. No signup.',
   keywords: [
     'embed icosa gallery',
     'icosa gallery embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Icosa Gallery embed code generator',
   heroSubtitle:
-    'Paste any Icosa Gallery URL — get a ready-to-paste interactive 3D viewer for Open Brush sketches, Blocks models, and glTF assets.',
+    'Paste any Icosa Gallery URL. Get a ready-to-paste interactive 3D viewer for Open Brush sketches, Blocks models, and glTF assets.',
   howItWorksHeading: 'How to embed Icosa Gallery content',
   howItWorksSteps: [
     {
       title: 'Paste an Icosa Gallery link',
       description:
-        'Copy any icosa.gallery URL — Open Brush sketches, Blocks models, or uploaded 3D assets.'
+        'Copy any icosa.gallery URL: Open Brush sketches, Blocks models, or uploaded 3D assets.'
     },
     {
       title: 'Get the embed code',
@@ -45,12 +45,12 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any Icosa Gallery link and get the interactive 3D viewer embed HTML — no exporting or hosting required.'
+        'Paste any Icosa Gallery link and get the interactive 3D viewer embed HTML, no exporting or hosting required.'
     },
     {
       title: 'Open-source 3D library',
       description:
-        'Works with the community-run successor to Google Poly — Open Brush sketches, Blocks models, and glTF/GLB uploads.'
+        'Works with the community-run successor to Google Poly: Open Brush sketches, Blocks models, and glTF/GLB uploads.'
     },
     {
       title: 'Customizable preview card',
@@ -71,7 +71,7 @@ const data = {
     {
       title: 'Sketches, models & glTF',
       description:
-        'Open Brush sketches, Blocks creations, and glTF/GLB uploads — every Icosa asset type works.'
+        'Open Brush sketches, Blocks creations, and glTF/GLB uploads. Every Icosa asset type works.'
     },
     {
       title: 'Preview card fallback',
@@ -102,7 +102,7 @@ const data = {
     {
       question: 'What is Icosa Gallery?',
       answer:
-        'Icosa Gallery is an open-source, community-run host for 3D models — the spiritual successor to Google Poly — supporting Open Brush sketches, Blocks models, and glTF assets.'
+        'Icosa Gallery is an open-source, community-run host for 3D models (the spiritual successor to Google Poly) supporting Open Brush sketches, Blocks models, and glTF assets.'
     },
     {
       question: 'Can visitors interact with the embedded model?',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

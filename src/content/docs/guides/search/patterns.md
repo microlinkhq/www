@@ -273,6 +273,6 @@ This is useful for:
 
 ## See also
 
-- <Link href='/docs/guides/search' children='Search' /> — install the SDK and make your first query.
-- <Link href='/docs/guides/search/search' children='Web Search' />, <Link href='/docs/guides/search/news' children='News' />, <Link href='/docs/guides/search/scholar' children='Scholar' />, and more — field reference for each surface.
-- <Link href='/docs/guides/search/content-expansion' children='Content expansion' /> — the two-step retrieval model and when to use `.html()` vs `.markdown()`.
+- <Link href='/docs/guides/search' children='Search' />: install the SDK and make your first query.
+- <Link href='/docs/guides/search/search' children='Web Search' />, <Link href='/docs/guides/search/news' children='News' />, <Link href='/docs/guides/search/scholar' children='Scholar' />, and more: field reference for each surface.
+- <Link href='/docs/guides/search/content-expansion' children='Content expansion' />: the two-step retrieval model and when to use `.html()` vs `.markdown()`.

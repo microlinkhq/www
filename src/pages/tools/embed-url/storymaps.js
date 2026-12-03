@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://storymaps.arcgis.com',
   metaTitle: 'StoryMaps Embed Code Generator: Embed Interactive Story Maps',
   metaDescription:
-    'Free StoryMaps embed code generator. Paste any Esri StoryMaps URL — get a ready-to-paste embed for interactive maps with narrative, images, and media. No signup.',
+    'Free StoryMaps embed code generator. Paste any Esri StoryMaps URL. Get a ready-to-paste embed for interactive maps with narrative, images, and media. No signup.',
   keywords: [
     'embed storymaps',
     'storymaps embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'StoryMaps embed code generator',
   heroSubtitle:
-    'Paste any Esri StoryMaps URL — get a ready-to-paste embed for interactive, place-based stories.',
+    'Paste any Esri StoryMaps URL. Get a ready-to-paste embed for interactive, place-based stories.',
   howItWorksHeading: 'How to embed StoryMaps content',
   howItWorksSteps: [
     {
@@ -92,7 +92,7 @@ const data = {
     {
       question: 'Will the embedded map stay interactive?',
       answer:
-        'Yes — when the story supports native embedding, readers can pan, zoom, and scroll through it inside your page.'
+        'Yes. When the story supports native embedding, readers can pan, zoom, and scroll through it inside your page.'
     },
     {
       question: 'What if the StoryMaps story is private?',
@@ -102,11 +102,11 @@ const data = {
     {
       question: 'Where can I paste the StoryMaps embed code?',
       answer:
-        'Anywhere that accepts HTML — blog posts, news articles, reports, and CMS pages.'
+        'Anywhere that accepts HTML: blog posts, news articles, reports, and CMS pages.'
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

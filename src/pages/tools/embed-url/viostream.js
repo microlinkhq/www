@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://viostream.com',
   metaTitle: 'Viostream Embed Code Generator: Embed Business Videos',
   metaDescription:
-    'Free Viostream embed code generator. Paste any Viostream URL — get a ready-to-paste player for your hosted business video. No signup.',
+    'Free Viostream embed code generator. Paste any Viostream URL. Get a ready-to-paste player for your hosted business video. No signup.',
   keywords: [
     'embed viostream',
     'viostream embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Viostream embed code generator',
   heroSubtitle:
-    'Paste any Viostream URL — get a ready-to-paste player for your hosted business video, ready for any page.',
+    'Paste any Viostream URL. Get a ready-to-paste player for your hosted business video, ready for any page.',
   howItWorksHeading: 'How to embed Viostream videos',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

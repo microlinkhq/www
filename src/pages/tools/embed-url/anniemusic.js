@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://anniemusic.app/t/820',
   metaTitle: 'Annie Music Embed Code Generator: Embed Song Smart Links',
   metaDescription:
-    'Free Annie Music embed code generator. Paste an anniemusic.app smart link — get a clean preview card linking to Spotify, Apple Music, Deezer, and more. No signup.',
+    'Free Annie Music embed code generator. Paste an anniemusic.app smart link. Get a clean preview card linking to Spotify, Apple Music, Deezer, and more. No signup.',
   keywords: [
     'embed annie music',
     'annie music embed code',
@@ -21,18 +21,18 @@ const data = {
   ],
   heroTitle: 'Annie Music embed code generator',
   heroSubtitle:
-    'Paste an Annie Music smart link — get a clean preview card you can drop into any page.',
+    'Paste an Annie Music smart link and get a clean preview card you can drop into any page.',
   howItWorksHeading: 'How to embed an Annie Music smart link',
   howItWorksSteps: [
     {
       title: 'Paste an Annie Music link',
       description:
-        'Copy any anniemusic.app smart link — the single URL that opens a song across Spotify, Apple Music, Deezer, and other services.'
+        'Copy any anniemusic.app smart link: the single URL that opens a song across Spotify, Apple Music, Deezer, and other services.'
     },
     {
       title: 'Get the embed code',
       description:
-        'The tool reads the link metadata — track title, artist, and cover art — and builds a preview card.'
+        'The tool reads the link metadata (track title, artist, and cover art) and builds a preview card.'
     },
     {
       title: 'Copy & paste',
@@ -98,7 +98,7 @@ const data = {
     {
       question: 'What does the preview card show?',
       answer:
-        'It pulls the available metadata — track title, artist, and cover art — and links back to the Annie Music page so visitors can open the song on their preferred service.'
+        'It pulls the available metadata (track title, artist, and cover art) and links back to the Annie Music page so visitors can open the song on their preferred service.'
     },
     {
       question: 'What if the Annie Music link has limited metadata?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

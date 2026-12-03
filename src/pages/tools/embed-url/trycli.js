@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://trycli.com',
   metaTitle: 'TryCLI Embed Code Generator: Embed TryCLI Pages',
   metaDescription:
-    'Free TryCLI embed code generator. Paste any TryCLI URL — get a ready-to-paste embed or preview card for pages and shared content. No signup.',
+    'Free TryCLI embed code generator. Paste any TryCLI URL. Get a ready-to-paste embed or preview card for pages and shared content. No signup.',
   keywords: [
     'embed trycli',
     'trycli embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'TryCLI embed code generator',
   heroSubtitle:
-    'Paste any TryCLI URL — get a ready-to-paste embed or preview card for pages and shared content.',
+    'Paste any TryCLI URL. Get a ready-to-paste embed or preview card for pages and shared content.',
   howItWorksHeading: 'How to embed TryCLI content',
   howItWorksSteps: [
     {
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

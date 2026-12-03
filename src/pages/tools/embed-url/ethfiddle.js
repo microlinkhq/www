@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://ethfiddle.com/2Rx8cQdEx3',
   metaTitle: 'EthFiddle Embed Code Generator: Embed Solidity Snippets',
   metaDescription:
-    'Free EthFiddle embed code generator. Paste an ethfiddle.com URL — get ready-to-paste HTML for your syntax-highlighted Solidity smart contract snippets. No signup.',
+    'Free EthFiddle embed code generator. Paste an ethfiddle.com URL. Get ready-to-paste HTML for your syntax-highlighted Solidity smart contract snippets. No signup.',
   keywords: [
     'embed ethfiddle',
     'ethfiddle embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'EthFiddle embed code generator',
   heroSubtitle:
-    'Paste an EthFiddle URL — get ready-to-paste HTML for your syntax-highlighted Solidity smart contract snippets.',
+    'Paste an EthFiddle URL. Get ready-to-paste HTML for your syntax-highlighted Solidity smart contract snippets.',
   howItWorksHeading: 'How to embed an EthFiddle snippet',
   howItWorksSteps: [
     {
       title: 'Paste an EthFiddle link',
       description:
-        'Copy any ethfiddle.com snippet URL — the permalink to a shared Solidity fiddle.'
+        'Copy any ethfiddle.com snippet URL: the permalink to a shared Solidity fiddle.'
     },
     {
       title: 'Get the embed code',
@@ -102,7 +102,7 @@ const data = {
     {
       question: 'What can I embed from EthFiddle?',
       answer:
-        'Shared Solidity code snippets — the syntax-highlighted smart contract fiddles you save and share on ethfiddle.com.'
+        'Shared Solidity code snippets: the syntax-highlighted smart contract fiddles you save and share on ethfiddle.com.'
     },
     {
       question: 'Does the embed keep syntax highlighting?',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

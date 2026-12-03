@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://gyazo.com/1586a12ff40e832692e4e60da86b1966',
   metaTitle: 'Gyazo Embed Code Generator: Embed Screenshots, GIFs & Video',
   metaDescription:
-    'Free Gyazo embed code generator. Paste any Gyazo URL — get a ready-to-paste embed for screenshots, animated GIFs, and screen-capture video. No signup.',
+    'Free Gyazo embed code generator. Paste any Gyazo URL. Get a ready-to-paste embed for screenshots, animated GIFs, and screen-capture video. No signup.',
   keywords: [
     'embed gyazo',
     'gyazo embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Gyazo embed code generator',
   heroSubtitle:
-    'Paste any Gyazo capture URL — get a ready-to-paste embed for screenshots, animated GIFs, and screen-capture video.',
+    'Paste any Gyazo capture URL. Get a ready-to-paste embed for screenshots, animated GIFs, and screen-capture video.',
   howItWorksHeading: 'How to embed a Gyazo capture',
   howItWorksSteps: [
     {
       title: 'Paste a Gyazo link',
       description:
-        'Copy a gyazo.com capture link — screenshots, animated GIFs, and screen-recording video all work.'
+        'Copy a gyazo.com capture link: screenshots, animated GIFs, and screen-recording video all work.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'All Gyazo captures',
       description:
-        'Works with screenshots, animated GIFs, and screen-capture video — the tool handles every Gyazo URL format.'
+        'Works with screenshots, animated GIFs, and screen-capture video. The tool handles every Gyazo URL format.'
     },
     {
       title: 'Customizable preview card',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

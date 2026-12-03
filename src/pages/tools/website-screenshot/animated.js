@@ -123,12 +123,12 @@ const FEATURES_LIST = [
   {
     title: 'Real Browser Recording',
     description:
-      'Every animated screenshot is captured in a full Chromium instance — CSS animations, scroll effects, and JavaScript transitions are recorded exactly as a visitor would see them.'
+      'Every animated screenshot is captured in a full Chromium instance: CSS animations, scroll effects, and JavaScript transitions are recorded exactly as a visitor would see them.'
   },
   {
     title: 'Configurable Duration',
     description:
-      'Set the recording length from 2 to 10 seconds. Capture quick hero animations or longer scroll sequences — the slider lets you dial in exactly what you need.'
+      'Set the recording length from 2 to 10 seconds. Capture quick hero animations or longer scroll sequences. The slider lets you dial in exactly what you need.'
   },
   {
     title: 'Lightweight MP4 Output',
@@ -182,8 +182,8 @@ const REASON_TO_USE = [
     title: 'Screenshot Any Animated Page',
     description: (
       <>
-        Works on any public webpage — marketing sites, dashboards, product
-        demos, portfolios. For{' '}
+        Works on any public webpage: marketing sites, dashboards, product demos,
+        portfolios. For{' '}
         <Link href='/docs/guides/screenshot/private-pages'>
           pages behind a login
         </Link>
@@ -198,7 +198,7 @@ const REASON_TO_USE = [
   },
   {
     title: `${KEYLESS_REQUESTS_PER_DAY} Free Captures per Day`,
-    description: `Every animated screenshot is clean and professional — no watermarks, no overlays, no branding. Free for up to ${KEYLESS_REQUESTS_PER_DAY} captures daily.`
+    description: `Every animated screenshot is clean and professional. No watermarks, no overlays, no branding. Free for up to ${KEYLESS_REQUESTS_PER_DAY} captures daily.`
   },
   {
     title: 'Desktop, Tablet & Mobile',
@@ -820,7 +820,7 @@ const Explanation = () => (
         css={theme({ fontSize: 2, color: 'black80', lineHeight: 2, mt: 2 })}
       >
         This animated screen capture tool runs on <b>Microlink's</b>{' '}
-        <Link href='/screenshot'>screenshot API</Link> — the same infrastructure
+        <Link href='/screenshot'>screenshot API</Link>, the same infrastructure
         used by thousands of paying customers to capture millions of animated
         screenshots every week. You get enterprise performance at zero cost.
       </Text>
@@ -896,7 +896,7 @@ const ProductInformation = () => (
               <b>
                 {KEYLESS_REQUESTS_PER_DAY}&nbsp;animated screenshots per day
               </b>{' '}
-              at no cost — no credit card, no account required. Every free
+              at no cost. No credit card, no account required. Every free
               capture includes all features: device emulation, ad blocking, and
               CDN caching. Need multiple.
             </div>
@@ -916,8 +916,8 @@ const ProductInformation = () => (
               Paste the URL into the tool above, choose a device (desktop,
               tablet, or mobile), set the recording duration, and click
               Generate. We open the page in a real browser, capture the animated
-              web page — including CSS transitions, scroll effects, and
-              interactive states — and return an MP4 video within seconds.
+              web page (including CSS transitions, scroll effects, and
+              interactive states) and return an MP4 video within seconds.
             </div>
           </>
         )
@@ -1045,7 +1045,7 @@ const ProductInformation = () => (
 export const Head = () => (
   <Meta
     title='Animated Screenshot'
-    description='Take a free animated screenshot of any website online. Capture animated web pages as MP4 video — no login, no install. Our online animated screen capture tool records any webpage in seconds.'
+    description='Take a free animated screenshot of any website online. Capture animated web pages as MP4 video. No login, no install. Our online animated screen capture tool records any webpage in seconds.'
     schemaType='SoftwareApplication'
     structured={[
       {
@@ -1081,7 +1081,7 @@ export const Head = () => (
             name: 'Is this animated screenshot tool really free?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Yes. You can take up to ${KEYLESS_REQUESTS_PER_DAY} animated screenshots per day at no cost — no credit card, no account required. Every free capture includes all features: device emulation, ad blocking, and CDN caching. Building an app or an AI agent? Use the Screenshot API with a developer API key to capture animations from your code.`
+              text: `Yes. You can take up to ${KEYLESS_REQUESTS_PER_DAY} animated screenshots per day at no cost. No credit card, no account required. Every free capture includes all features: device emulation, ad blocking, and CDN caching. Building an app or an AI agent? Use the Screenshot API with a developer API key to capture animations from your code.`
             }
           },
           {
@@ -1089,7 +1089,7 @@ export const Head = () => (
             name: 'How do I take an animated screenshot of a webpage?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Paste the URL into the tool, choose a device (desktop, tablet, or mobile), set the recording duration, and click Generate. We open the page in a real browser, capture the animated web page — including CSS transitions, scroll effects, and interactive states — and return an MP4 video within seconds.'
+              text: 'Paste the URL into the tool, choose a device (desktop, tablet, or mobile), set the recording duration, and click Generate. We open the page in a real browser, capture the animated web page (including CSS transitions, scroll effects, and interactive states) and return an MP4 video within seconds.'
             }
           },
           {

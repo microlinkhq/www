@@ -29,7 +29,7 @@ const data = {
     {
       title: 'Paste a Bookingmood link',
       description:
-        'Copy a bookingmood.com widget or share link — a calendar, timeline, inventory, or search widget.'
+        'Copy a bookingmood.com widget or share link: a calendar, timeline, inventory, or search widget.'
     },
     {
       title: 'Get the embed code',
@@ -47,7 +47,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste a Bookingmood widget link and get working embed HTML — no dashboard digging.'
+        'Paste a Bookingmood widget link and get working embed HTML, no dashboard digging.'
     },
     {
       title: 'Booking-ready calendars',
@@ -95,12 +95,12 @@ const data = {
     {
       question: 'Which Bookingmood widgets can I embed?',
       answer:
-        'Calendar, timeline, inventory, and search widgets — anything Bookingmood lets you share as a widget link.'
+        'Calendar, timeline, inventory, and search widgets: anything Bookingmood lets you share as a widget link.'
     },
     {
       question: 'Can visitors book directly through the embedded widget?',
       answer:
-        'Yes — the native Bookingmood widget keeps live availability and lets visitors place booking requests or instant bookings.'
+        'Yes. The native Bookingmood widget keeps live availability and lets visitors place booking requests or instant bookings.'
     },
     {
       question: 'What if the widget cannot be embedded natively?',
@@ -109,7 +109,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

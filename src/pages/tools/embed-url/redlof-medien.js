@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://redlof.de',
   metaTitle: 'Redlof Medien Embed Code Generator: Embed Pages & Shared Content',
   metaDescription:
-    'Free Redlof Medien embed code generator. Paste any Redlof Medien URL — get a ready-to-paste embed or preview card for pages and shared content. No signup.',
+    'Free Redlof Medien embed code generator. Paste any Redlof Medien URL. Get a ready-to-paste embed or preview card for pages and shared content. No signup.',
   keywords: [
     'embed redlof medien',
     'redlof medien embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Redlof Medien embed code generator',
   heroSubtitle:
-    'Paste any Redlof Medien URL — get a ready-to-paste embed or preview card for pages and shared content.',
+    'Paste any Redlof Medien URL. Get a ready-to-paste embed or preview card for pages and shared content.',
   howItWorksHeading: 'How to embed Redlof Medien content',
   howItWorksSteps: [
     {
@@ -44,7 +44,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any Redlof Medien link and get working embed HTML in one click — no markup to write by hand.'
+        'Paste any Redlof Medien link and get working embed HTML in one click. No markup to write by hand.'
     },
     {
       title: 'Works with any shared link',
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

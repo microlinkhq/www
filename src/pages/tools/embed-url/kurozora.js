@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://kurozora.app',
   metaTitle: 'Kurozora Embed Code Generator: Embed Anime & Manga Pages',
   metaDescription:
-    'Free Kurozora embed code generator. Paste any Kurozora URL — get a ready-to-paste embed or preview card for anime, manga, and series pages. No signup.',
+    'Free Kurozora embed code generator. Paste any Kurozora URL. Get a ready-to-paste embed or preview card for anime, manga, and series pages. No signup.',
   keywords: [
     'embed kurozora',
     'kurozora embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Kurozora embed code generator',
   heroSubtitle:
-    'Paste any Kurozora URL — get a ready-to-paste embed or preview card for anime, manga, and series pages.',
+    'Paste any Kurozora URL. Get a ready-to-paste embed or preview card for anime, manga, and series pages.',
   howItWorksHeading: 'How to embed Kurozora content',
   howItWorksSteps: [
     {
       title: 'Paste a Kurozora link',
       description:
-        'Copy any kurozora.app URL — an anime, manga, or series page — and paste it into the tool.'
+        'Copy any kurozora.app URL (an anime, manga, or series page) and paste it into the tool.'
     },
     {
       title: 'Get the embed code',
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any Kurozora link and get working embed HTML — no copying widget snippets by hand.'
+        'Paste any Kurozora link and get working embed HTML, no copying widget snippets by hand.'
     },
     {
       title: 'Built for anime & manga pages',
@@ -93,7 +93,7 @@ const data = {
     {
       question: 'Can I embed Kurozora manga and series pages too?',
       answer:
-        'Yes — the tool handles anime, manga, and series pages and generates the right embed for each.'
+        'Yes. The tool handles anime, manga, and series pages and generates the right embed for each.'
     },
     {
       question: 'Will the embed show the cover art and title?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

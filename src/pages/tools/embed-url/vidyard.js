@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://share.vidyard.com/watch/MWjYNu7koZ6SMhxcZqAM2s',
   metaTitle: 'Vidyard Embed Code Generator: Embed Sales & Marketing Videos',
   metaDescription:
-    'Free Vidyard embed code generator. Paste any Vidyard share link — get a ready-to-paste player for sales, marketing, and webinar videos. No signup.',
+    'Free Vidyard embed code generator. Paste any Vidyard share link. Get a ready-to-paste player for sales, marketing, and webinar videos. No signup.',
   keywords: [
     'embed vidyard',
     'vidyard embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Vidyard embed code generator',
   heroSubtitle:
-    'Paste any Vidyard share link — get a ready-to-paste player for your sales, marketing, and webinar videos.',
+    'Paste any Vidyard share link. Get a ready-to-paste player for your sales, marketing, and webinar videos.',
   howItWorksHeading: 'How to embed a Vidyard video',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

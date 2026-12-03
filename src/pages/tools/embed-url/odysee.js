@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://odysee.com/@Odysee:8/FutureofOdyseeVideo:0',
   metaTitle: 'Odysee Embed Code Generator: Embed Videos & Channels',
   metaDescription:
-    'Free Odysee embed code generator. Paste any odysee.com URL — get a ready-to-paste iframe player for videos and channels on the LBRY network. No signup.',
+    'Free Odysee embed code generator. Paste any odysee.com URL. Get a ready-to-paste iframe player for videos and channels on the LBRY network. No signup.',
   keywords: [
     'embed odysee',
     'odysee embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Odysee embed code generator',
   heroSubtitle:
-    'Paste any Odysee URL — get a ready-to-paste iframe player for videos and channels on the decentralized LBRY network.',
+    'Paste any Odysee URL. Get a ready-to-paste iframe player for videos and channels on the decentralized LBRY network.',
   howItWorksHeading: 'How to embed an Odysee video',
   howItWorksSteps: [
     {
       title: 'Paste an Odysee link',
       description:
-        'Copy any odysee.com URL — a video at odysee.com/@channel/video or a channel page.'
+        'Copy any odysee.com URL: a video at odysee.com/@channel/video or a channel page.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Videos and channels',
       description:
-        'Works with individual videos and channel URLs — the tool handles the odysee.com link format.'
+        'Works with individual videos and channel URLs. The tool handles the odysee.com link format.'
     },
     {
       title: 'Customizable preview card',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

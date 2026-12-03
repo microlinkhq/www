@@ -433,7 +433,7 @@ const SpecializedSearch = ({ accent }) => (
       await microlink.search(&apos;lotus elise s2&apos;, {"{ type: 'news' }"})
     </CodeStrip>
     <ListBox css={theme({ mt: 2 })}>
-      <ResultTitle>Lotus Elise — Wikipedia</ResultTitle>
+      <ResultTitle>Lotus Elise - Wikipedia</ResultTitle>
       <Hint>en.wikipedia.org</Hint>
       <ResultTitle css={theme({ mt: 2 })}>
         Lotus Elise S2 buying guide

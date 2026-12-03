@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://theysaidso.com',
   metaTitle: 'They Said So Embed Code Generator: Embed Quotes',
   metaDescription:
-    'Free They Said So embed code generator. Paste any They Said So URL — get a ready-to-paste embed for famous and inspirational quotes. No signup.',
+    'Free They Said So embed code generator. Paste any They Said So URL. Get a ready-to-paste embed for famous and inspirational quotes. No signup.',
   keywords: [
     'embed they said so',
     'they said so embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'They Said So embed code generator',
   heroSubtitle:
-    'Paste any They Said So URL — get a ready-to-paste embed for famous and inspirational quotes.',
+    'Paste any They Said So URL. Get a ready-to-paste embed for famous and inspirational quotes.',
   howItWorksHeading: 'How to embed They Said So quotes',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

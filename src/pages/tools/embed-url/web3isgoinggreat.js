@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Web3 is Going Just Great Embed Code Generator: Embed Timeline Entries',
   metaDescription:
-    'Free embed code generator for Web3 is Going Just Great. Paste any timeline entry URL — get a ready-to-paste card for crypto scams, hacks, and failures. No signup.',
+    'Free embed code generator for Web3 is Going Just Great. Paste any timeline entry URL. Get a ready-to-paste card for crypto scams, hacks, and failures. No signup.',
   keywords: [
     'embed web3 is going just great',
     'web3 is going just great embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Web3 is Going Just Great embed code generator',
   heroSubtitle:
-    'Paste any timeline entry URL — get a ready-to-paste card for crypto scams, hacks, and failures tracked by Molly White.',
+    'Paste any timeline entry URL. Get a ready-to-paste card for crypto scams, hacks, and failures tracked by Molly White.',
   howItWorksHeading: 'How to embed Web3 is Going Just Great entries',
   howItWorksSteps: [
     {
@@ -100,7 +100,7 @@ const data = {
     {
       question: 'Where can I paste the entry embed?',
       answer:
-        'Anywhere that accepts HTML — blog posts, reports, documentation, or your CMS.'
+        'Anywhere that accepts HTML: blog posts, reports, documentation, or your CMS.'
     },
     {
       question: 'Will the embed link back to the original entry?',
@@ -109,7 +109,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

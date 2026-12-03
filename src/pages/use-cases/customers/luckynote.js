@@ -63,7 +63,7 @@ const Hero = () => (
       </Heading>
       <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
         How a "message yourself" notes app turns every URL into a tappable
-        preview card — with Microlink generating the metadata behind every link
+        preview card, with Microlink generating the metadata behind every link
         saved.
       </Text>
       <Box css={theme({ pt: [3, 3, 4, 4] })}>
@@ -107,15 +107,15 @@ const AboutCustomer = () => (
         Luckynote is a note-taking app built around a simple idea: you write to
         yourself, like you'd message a friend, and your ideas, links, and tasks
         live in one chat-style interface. It's designed for the kind of saving
-        people already do in WhatsApp, Telegram, or the iOS Notes app — except
-        in Luckynote those saves stay organized, synced, and easy to find again.
+        people already do in WhatsApp, Telegram, or the iOS Notes app, except in
+        Luckynote those saves stay organized, synced, and easy to find again.
       </Text>
       <Text as='p'>
         The app runs on iOS, Android, and the web, with a Chrome extension that
         drops anything you find online straight into your inbox. The free tier
-        includes unlimited folders, sync across all devices, and Lucky Actions —
-        the app's smart message handling — and is loved by 6,000+ users at a 4.6
-        rating.
+        includes unlimited folders, sync across all devices, and Lucky Actions
+        (the app's smart message handling), and is loved by 6,000+ users at a
+        4.6 rating.
       </Text>
       <Box css={theme({ pt: 2, pb: [3, 3, 4, 4] })}>
         <Text
@@ -160,7 +160,7 @@ const HowTheyUseIt = () => (
         When a user writes a note that contains a URL, Luckynote calls
         Microlink's Metadata API and gets back the page's title, description,
         and preview image in a single request. That metadata feeds straight into
-        the card the user sees right next to the message — so the link arrives
+        the card the user sees right next to the message, so the link arrives
         with context, not just a domain name.
       </Text>
       <FlowDiagram
@@ -175,8 +175,8 @@ const HowTheyUseIt = () => (
       <Text as='p'>
         What used to be an opaque URL becomes a tappable preview the user can
         scan in a glance. The same Microlink endpoint serves Luckynote's iOS
-        app, Android app, web app, and Chrome extension — Microlink works just
-        as well from a native HTTP client on Swift or Kotlin as it does from the
+        app, Android app, web app, and Chrome extension. Microlink works just as
+        well from a native HTTP client on Swift or Kotlin as it does from the
         browser, so there's no preview logic to duplicate per platform.
       </Text>
       <Figure>
@@ -222,22 +222,22 @@ const WhyMicrolink = () => (
           accent={ACCENT}
           number={1}
           kicker='Speed to ship'
-          title='Link previews from day one — no metadata pipeline to build.'
-          body='The chat-style notes feel only works if a pasted URL renders as a real preview, not a string of characters. A single API call returns the title, description, and image Luckynote needs to draw the card — no headless browser, no scraping rules, no infrastructure to keep alive.'
+          title='Link previews from day one. No metadata pipeline to build.'
+          body='The chat-style notes feel only works if a pasted URL renders as a real preview, not a string of characters. A single API call returns the title, description, and image Luckynote needs to draw the card. No headless browser, no scraping rules, no infrastructure to keep alive.'
         />
         <WhyCard
           accent={ACCENT}
           number={2}
           kicker='Web + native'
           title='One endpoint behind iOS, Android, and the web.'
-          body="Microlink is a plain HTTP + JSON API, so Luckynote's iOS app, Android app, web app, and Chrome extension all hit the same endpoint — no platform-specific SDK to maintain, no rendering layer per surface. A link saved from an iPhone, a Pixel, or the browser comes back with the same preview, every time."
+          body="Microlink is a plain HTTP + JSON API, so Luckynote's iOS app, Android app, web app, and Chrome extension all hit the same endpoint. No platform-specific SDK to maintain, no rendering layer per surface. A link saved from an iPhone, a Pixel, or the browser comes back with the same preview, every time."
         />
         <WhyCard
           accent={ACCENT}
           number={3}
           kicker='Hands-off operations'
           title="An API the team doesn't have to babysit."
-          body="Luckynote's engineering time goes into the notes experience, not into operating a rendering pipeline. Microlink's hosted API absorbs the messy edge cases — paywalls, JS-heavy pages, malformed Open Graph tags — so the app gets a clean preview for every URL the user pastes."
+          body="Luckynote's engineering time goes into the notes experience, not into operating a rendering pipeline. Microlink's hosted API absorbs the messy edge cases (paywalls, JS-heavy pages, malformed Open Graph tags) so the app gets a clean preview for every URL the user pastes."
         />
       </Flex>
     </SectionInner>
@@ -297,7 +297,7 @@ const CustomerStoryPage = () => (
         accent={ACCENT}
         headlinePrefix='Ready to ship link'
         headlineAccent='previews'
-        body='Extract titles, descriptions, and images from any URL with a single API call — drop them straight into your product, the way Luckynote does.'
+        body='Extract titles, descriptions, and images from any URL with a single API call. Drop them straight into your product, the way Luckynote does.'
         href='/metadata'
         label='Start extracting metadata'
       />
@@ -310,7 +310,7 @@ const CustomerStoryPage = () => (
 export const Head = () => (
   <Meta
     title="Luckynote: rich link previews in a 'message yourself' note app"
-    description="Luckynote uses Microlink's Metadata API to turn every URL pasted into a note into a tappable preview card — on iOS, Android, Web, and the Chrome extension."
+    description="Luckynote uses Microlink's Metadata API to turn every URL pasted into a note into a tappable preview card on iOS, Android, Web, and the Chrome extension."
     schemaType='WebPage'
   />
 )

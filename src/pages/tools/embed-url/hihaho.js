@@ -10,7 +10,7 @@ const data = {
     'https://player.hihaho.com/embed/59e19b46-9b93-4d37-856b-ee2c085dd88b',
   metaTitle: 'Hihaho Embed Code Generator: Embed Interactive Videos',
   metaDescription:
-    'Free Hihaho embed code generator. Paste a Hihaho player URL — get a ready-to-paste iframe for interactive videos with questions, buttons, and links. No signup.',
+    'Free Hihaho embed code generator. Paste a Hihaho player URL. Get a ready-to-paste iframe for interactive videos with questions, buttons, and links. No signup.',
   keywords: [
     'embed hihaho',
     'hihaho embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Hihaho embed code generator',
   heroSubtitle:
-    'Paste a Hihaho player URL — get a ready-to-paste iframe for interactive videos with questions, buttons, and clickable links.',
+    'Paste a Hihaho player URL. Get a ready-to-paste iframe for interactive videos with questions, buttons, and clickable links.',
   howItWorksHeading: 'How to embed a Hihaho interactive video',
   howItWorksSteps: [
     {
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'Keeps interactions intact',
       description:
-        'The embed preserves Hihaho interactivity — questions, buttons, hotspots, menus, and clickable links.'
+        'The embed preserves Hihaho interactivity: questions, buttons, hotspots, menus, and clickable links.'
     },
     {
       title: 'Customizable preview card',
@@ -94,7 +94,7 @@ const data = {
     {
       question: 'Do the interactive elements still work after embedding?',
       answer:
-        'Yes. The embedded Hihaho player keeps its interactions — questions, buttons, hotspots, menus, and clickable links all stay functional.'
+        'Yes. The embedded Hihaho player keeps its interactions: questions, buttons, hotspots, menus, and clickable links all stay functional.'
     },
     {
       question: 'What if the Hihaho video is private or unlisted?',
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

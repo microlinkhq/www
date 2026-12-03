@@ -49,7 +49,7 @@ const FEATURES = [
   {
     title: 'Metadata Included',
     description:
-      'Pair markdown content with structured metadata — title, description, author, date — for better chunking, ranking, and traceability.'
+      'Pair markdown content with structured metadata (title, description, author, date) for better chunking, ranking, and traceability.'
   },
   {
     title: 'Fast Integration',
@@ -64,12 +64,12 @@ const FEATURES = [
   {
     title: 'YAML Frontmatter',
     description:
-      'Enable the meta parameter to prepend structured YAML frontmatter — title, author, date, description — for downstream chunking and traceability.'
+      'Enable the meta parameter to prepend structured YAML frontmatter (title, author, date, description) for downstream chunking and traceability.'
   },
   {
     title: 'Shortcut Endpoint',
     description:
-      'Skip the full API call. Use markdown.microlink.io/{url} for direct markdown output — ideal for quick scripts, curl one-liners, and pipeline prototyping.'
+      'Skip the full API call. Use markdown.microlink.io/{url} for direct markdown output, ideal for quick scripts, curl one-liners, and pipeline prototyping.'
   }
 ]
 
@@ -224,7 +224,7 @@ const MarkdownPage = () => {
         }
         caption={
           <>
-            No more custom scrapers or brittle parsing — our URL to markdown API
+            No more custom scrapers or brittle parsing. Our URL to markdown API
             lets you convert any web page to markdown with easy integration via
             the{' '}
             <Link href='/docs/guides/content-conversion/url-to-markdown'>

@@ -28,7 +28,7 @@ Build a podcast entry with the track and the episode metadata in one request:
 const { title, publisher, audio } = await microlink.metadata(episodeUrl, { audio: true })
 
 player.src = audio.url
-caption.textContent = `${title} — ${publisher} (${audio.duration_pretty})`
+caption.textContent = `${title} · ${publisher} (${audio.duration_pretty})`
 ```
 
 For every `audio` element on a page rather than the primary track, use [audios](/docs/sdk/methods/audios).

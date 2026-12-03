@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://releasewire.com',
   metaTitle: 'ReleaseWire Embed Code Generator: Embed Press Releases & News',
   metaDescription:
-    'Free ReleaseWire embed code generator. Paste any ReleaseWire URL — get a ready-to-paste embed or preview card for press releases and news. No signup.',
+    'Free ReleaseWire embed code generator. Paste any ReleaseWire URL. Get a ready-to-paste embed or preview card for press releases and news. No signup.',
   keywords: [
     'embed releasewire',
     'releasewire embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'ReleaseWire embed code generator',
   heroSubtitle:
-    'Paste any ReleaseWire URL — get a ready-to-paste embed or preview card for press releases and news.',
+    'Paste any ReleaseWire URL. Get a ready-to-paste embed or preview card for press releases and news.',
   howItWorksHeading: 'How to embed ReleaseWire content',
   howItWorksSteps: [
     {
@@ -44,7 +44,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any ReleaseWire link and get working embed HTML in one click — no markup to write by hand.'
+        'Paste any ReleaseWire link and get working embed HTML in one click. No markup to write by hand.'
     },
     {
       title: 'Share press coverage anywhere',
@@ -105,7 +105,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

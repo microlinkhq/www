@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.scribd.com/document/338475927',
   metaTitle: 'Scribd Embed Code Generator: Embed Documents & Presentations',
   metaDescription:
-    'Free Scribd embed code generator. Paste any Scribd URL — get a ready-to-paste iframe for documents, PDFs, presentations, and ebooks. No signup.',
+    'Free Scribd embed code generator. Paste any Scribd URL. Get a ready-to-paste iframe for documents, PDFs, presentations, and ebooks. No signup.',
   keywords: [
     'embed scribd',
     'scribd embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Scribd embed code generator',
   heroSubtitle:
-    'Paste any Scribd URL — get a ready-to-paste iframe for documents, PDFs, presentations, and ebooks.',
+    'Paste any Scribd URL. Get a ready-to-paste iframe for documents, PDFs, presentations, and ebooks.',
   howItWorksHeading: 'How to embed Scribd documents',
   howItWorksSteps: [
     {
       title: 'Paste a Scribd link',
       description:
-        'Copy any scribd.com URL — documents, PDFs, presentations, and ebooks.'
+        'Copy any scribd.com URL: documents, PDFs, presentations, and ebooks.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'All Scribd documents',
       description:
-        'Works with documents, PDFs, presentations, and ebooks — the tool handles all Scribd URL formats.'
+        'Works with documents, PDFs, presentations, and ebooks. The tool handles all Scribd URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -71,7 +71,7 @@ const data = {
     {
       title: 'Documents & presentations',
       description:
-        'PDFs, Word docs, slide decks, and ebooks — the responsive iframe fits your layout.'
+        'PDFs, Word docs, slide decks, and ebooks. The responsive iframe fits your layout.'
     },
     {
       title: 'Preview card fallback',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

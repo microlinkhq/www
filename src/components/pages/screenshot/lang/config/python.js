@@ -18,7 +18,7 @@ const python = {
   meta: {
     title: 'Python Screenshot API: Capture Any Website in Code',
     description:
-      'Take pixel-perfect website screenshots in Python with a single HTTP request — no Selenium, no headless Chrome to install. Works with requests, the standard library, Django, Flask & FastAPI. Free to start.',
+      'Take pixel-perfect website screenshots in Python with a single HTTP request. No Selenium, no headless Chrome to install. Works with requests, the standard library, Django, Flask & FastAPI. Free to start.',
     image: OG_IMAGE,
     structured: [
       {
@@ -28,7 +28,7 @@ const python = {
         headline: 'Website Screenshot API for Python',
         name: 'Website Screenshot API for Python',
         description:
-          'A developer guide to capturing website screenshots programmatically in Python over the Microlink REST API — request, capture, framework integration, and serverless deployment without running Selenium or Headless Chrome.',
+          'A developer guide to capturing website screenshots programmatically in Python over the Microlink REST API: request, capture, framework integration, and serverless deployment without running Selenium or Headless Chrome.',
         url: PAGE_URL,
         image: OG_IMAGE,
         inLanguage: 'en',
@@ -137,7 +137,7 @@ const python = {
       </>
     ),
     subtitle:
-      'Capture pixel-perfect screenshots of any URL with one HTTP request in Python — no Selenium, no headless Chrome, no servers to maintain.',
+      'Capture pixel-perfect screenshots of any URL with one HTTP request in Python. No Selenium, no headless Chrome, no servers to maintain.',
     demoAlt: 'Python website screenshot API example',
     primaryCta: {
       label: 'Get your free API key',
@@ -156,7 +156,7 @@ const python = {
       </>
     ),
     caption:
-      'No SDK and no Selenium — the Microlink REST API turns any URL into a hosted screenshot with a single HTTP GET. Here it is with the popular requests package; the standard library works too.',
+      'No SDK and no Selenium. The Microlink REST API turns any URL into a hosted screenshot with a single HTTP GET. Here it is with the popular requests package; the standard library works too.',
     steps: [
       {
         title: 'Install requests',
@@ -186,7 +186,7 @@ print(data['screenshot']['url'])`
       {
         title: 'Customize the capture',
         description:
-          'Output format, full-page captures, device emulation, and ad blocking — every Headless Chrome option is just a query field (dot notation for nested ones).',
+          'Output format, full-page captures, device emulation, and ad blocking. Every Headless Chrome option is just a query field (dot notation for nested ones).',
         code: {
           language: 'python',
           title: 'options.py',
@@ -232,7 +232,7 @@ with open('screenshot.png', 'wb') as file:
       </>
     ),
     caption:
-      'A view, a route, or a standalone script — the same request becomes your ' +
+      'A view, a route, or a standalone script: the same request becomes your ' +
       'own screenshot endpoint, perfect for dynamic Open Graph images on any ' +
       'runtime.',
     examples: [
@@ -310,7 +310,7 @@ def screenshot(url: str):
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
-# Standard library only — no dependencies to install
+# Standard library only, no dependencies to install
 query = urlencode({
     'url': 'https://example.com',
     'screenshot': 'true',
@@ -351,7 +351,7 @@ print(data['screenshot']['url'])`
         tone: 'positive',
         heading: 'Microlink for Python',
         points: [
-          'One HTTP request — works with requests or the standard library',
+          'One HTTP request: works with requests or the standard library',
           'Runs anywhere: serverless, containers, a cron job, your laptop',
           'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
           `Sub-second cached responses from ${CDN_EDGES} edge locations`,
@@ -370,8 +370,8 @@ print(data['screenshot']['url'])`
     ),
     caption: (
       <>
-        A REST API that feels native in Python — one HTTP call, JSON back, and
-        at home in any runtime from a Django app to an AWS Lambda. Read the{' '}
+        A REST API that feels native in Python: one HTTP call, JSON back, and at
+        home in any runtime from a Django app to an AWS Lambda. Read the{' '}
         <Link href='/docs/guides/screenshot'>screenshot guide</Link> to go
         deeper.
       </>
@@ -385,7 +385,7 @@ print(data['screenshot']['url'])`
       {
         title: 'requests or Standard Library',
         description:
-          'Use the popular requests package or the built-in urllib — it is a plain HTTP GET either way, with no extra dependencies required.'
+          'Use the popular requests package or the built-in urllib. It is a plain HTTP GET either way, with no extra dependencies required.'
       },
       {
         title: 'Framework Friendly',
@@ -410,7 +410,7 @@ print(data['screenshot']['url'])`
       {
         title: 'Built-in Adblock',
         description:
-          'Captures arrive clean — GDPR cookie banners, newsletter popups, and injected ads are removed before the shot.'
+          'Captures arrive clean: GDPR cookie banners, newsletter popups, and injected ads are removed before the shot.'
       },
       {
         title: 'Full Browser Control',
@@ -452,7 +452,7 @@ print(data['screenshot']['url'])`
         answer: (
           <>
             <div>
-              No. It is a plain HTTP request to the Microlink API — there is no
+              No. It is a plain HTTP request to the Microlink API. There is no
               ChromeDriver to pin and no Chromium binary to download. The
               Headless Chrome fleet runs on Microlink's side.
             </div>
@@ -471,7 +471,7 @@ print(data['screenshot']['url'])`
             <div>
               Either. <code>requests</code> is the most convenient, but{' '}
               <code>urllib</code> from the standard library works with zero
-              dependencies — both just issue an HTTP <code>GET</code> and read
+              dependencies. Both just issue an HTTP <code>GET</code> and read
               JSON back.
             </div>
           </>
@@ -483,7 +483,7 @@ print(data['screenshot']['url'])`
           <>
             <div>
               Yes. Because it is just an HTTP call, it drops into any view or
-              route handler in a few lines — see the tabs above for Flask,
+              route handler in a few lines. See the tabs above for Flask,
               Django, and FastAPI, or the{' '}
               <Link href='/docs/guides/screenshot'>screenshot guide</Link>.
             </div>
@@ -497,7 +497,7 @@ print(data['screenshot']['url'])`
             <div>
               Yes. Because there is no Chrome binary to bundle, it works inside
               AWS Lambda, Google Cloud Functions, and any container out of the
-              box — no 250 MB browser layer required.
+              box. No 250 MB browser layer required.
             </div>
             <div>
               See the{' '}

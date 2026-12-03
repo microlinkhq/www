@@ -1,13 +1,13 @@
 ---
 title: 'URL to Text'
-description: 'Use Microlink API to convert any URL — a web page, a PDF, or a docx, xlsx, or pptx document — into readable plain text, either inside JSON or as a direct text response.'
+description: 'Convert any URL (a web page, a PDF, or a docx, xlsx, or pptx document) into readable plain text with Microlink API, inside JSON or as a direct text response.'
 ---
 
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
 
-Use [attr](/docs/sdk/methods/extract/attr) with `text` when your consumer needs readable plain text instead of Markdown structure or HTML markup. Point [url](/docs/api/parameters/url) at any source — a web page, a PDF file, or an office document — and Microlink returns the content as a string.
+Use [attr](/docs/sdk/methods/extract/attr) with `text` when your consumer needs readable plain text instead of Markdown structure or HTML markup. Point [url](/docs/api/parameters/url) at any source (a web page, a PDF file, or an office document) and Microlink returns the content as a string.
 
 <MultiCodeEditorInteractive
   height={280}

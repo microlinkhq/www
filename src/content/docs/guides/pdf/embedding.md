@@ -133,5 +133,5 @@ Learn how to optimize PDF requests for freshness, cache behavior, and response t
 
 ## See also
 
-- <Link href='/use-cases/website-to-pdf/download-links-and-previews' children='PDF download links and previews' /> — anchors, iframes and named files from one URL.
-- <Link href='/use-cases/website-to-pdf/invoices-and-receipts' children='PDF invoices from authenticated pages' /> — print the invoice your app already renders.
+- <Link href='/use-cases/website-to-pdf/download-links-and-previews' children='PDF download links and previews' />: anchors, iframes and named files from one URL.
+- <Link href='/use-cases/website-to-pdf/invoices-and-receipts' children='PDF invoices from authenticated pages' />: print the invoice your app already renders.

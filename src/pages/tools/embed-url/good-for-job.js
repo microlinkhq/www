@@ -10,7 +10,7 @@ const data = {
     'https://www.good-for-job.jp/slides/89821a75-bb64-4da5-983d-2419643b1a32',
   metaTitle: 'Good for Job Embed Code Generator: Embed Recruitment Slides',
   metaDescription:
-    'Free Good for Job embed code generator. Paste a Good for Job slide URL — get a ready-to-paste iframe for recruitment pitch decks, or a preview card. No signup.',
+    'Free Good for Job embed code generator. Paste a Good for Job slide URL. Get a ready-to-paste iframe for recruitment pitch decks, or a preview card. No signup.',
   keywords: [
     'embed good for job',
     'good for job embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Good for Job embed code generator',
   heroSubtitle:
-    'Paste a Good for Job slide URL — get a ready-to-paste iframe for recruitment pitch decks.',
+    'Paste a Good for Job slide URL. Get a ready-to-paste iframe for recruitment pitch decks.',
   howItWorksHeading: 'How to embed a Good for Job slide',
   howItWorksSteps: [
     {
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'Recruitment pitch decks',
       description:
-        'Built for Good for Job slide decks — the presentation materials companies share to attract candidates.'
+        'Built for Good for Job slide decks: the presentation materials companies share to attract candidates.'
     },
     {
       title: 'Customizable preview card',
@@ -103,7 +103,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

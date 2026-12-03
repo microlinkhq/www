@@ -10,7 +10,7 @@ const data = {
     'https://padlet.com/gallerytemplates/board-examples-re4mdv6hltsgef9b',
   metaTitle: 'Padlet Embed Code Generator: Embed Boards & Walls',
   metaDescription:
-    'Free Padlet embed code generator. Paste any Padlet URL — get a ready-to-paste embed for collaborative boards, walls, maps, and timelines. No signup.',
+    'Free Padlet embed code generator. Paste any Padlet URL. Get a ready-to-paste embed for collaborative boards, walls, maps, and timelines. No signup.',
   keywords: [
     'embed padlet',
     'padlet embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Padlet embed code generator',
   heroSubtitle:
-    'Paste any Padlet URL — get a ready-to-paste embed for collaborative boards, walls, maps, and timelines.',
+    'Paste any Padlet URL. Get a ready-to-paste embed for collaborative boards, walls, maps, and timelines.',
   howItWorksHeading: 'How to embed a Padlet board',
   howItWorksSteps: [
     {
       title: 'Paste a Padlet link',
       description:
-        'Copy any padlet.com URL — collaborative boards, walls, maps, and timelines.'
+        'Copy any padlet.com URL: collaborative boards, walls, maps, and timelines.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'All Padlet layouts',
       description:
-        'Works with walls, grids, shelves, maps, and timelines — the tool handles all Padlet URL formats.'
+        'Works with walls, grids, shelves, maps, and timelines. The tool handles all Padlet URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'Walls, maps & timelines',
       description:
-        'Every Padlet layout works — walls, grids, shelves, maps, and timelines render responsively.'
+        'Every Padlet layout works: walls, grids, shelves, maps, and timelines render responsively.'
     },
     {
       title: 'Preview card fallback',
@@ -94,7 +94,7 @@ const data = {
     {
       question: 'Which Padlet layouts can I embed?',
       answer:
-        'All of them — walls, grids, shelves, maps, and timelines are supported.'
+        'All of them: walls, grids, shelves, maps, and timelines are supported.'
     },
     {
       question: 'Can readers interact with the embedded board?',
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

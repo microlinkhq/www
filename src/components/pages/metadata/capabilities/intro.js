@@ -32,7 +32,7 @@ export const CapabilitiesIntro = () => (
         textAlign: ['center', 'center', 'center', 'left']
       })}
     >
-      Microlink returns a unified JSON response — plus the brand color palette,
+      Microlink returns a unified JSON response, plus the brand color palette,
       logo, and favicon. Everything you need to render a pixel-perfect link
       preview or URL preview on the first try.
     </Caption>

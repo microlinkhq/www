@@ -168,15 +168,15 @@ See the <Link href='/docs/api/basics/authentication' children='authentication' /
 
 Pick the next step based on the result you want:
 
-- **[Defining rules](/docs/guides/data-extraction/defining-rules)** — model single fields, collections, nested objects, fallbacks, and computed values.
-- **[Page preparation](/docs/guides/data-extraction/page-preparation)** — render the right page state, wait for dynamic content, and mutate the DOM before extraction.
-- **[Delivery and response shaping](/docs/guides/data-extraction/delivery-and-response)** — choose between full JSON, filtered payloads, and direct field responses.
-- **[Caching and performance](/docs/guides/data-extraction/caching-and-performance)** — tune freshness, cache behavior, and extraction speed.
-- **[Private pages](/docs/guides/data-extraction/private-pages)** — extract data from logged-in or header-dependent pages safely.
-- **[Troubleshooting](/docs/guides/data-extraction/troubleshooting)** — fix empty fields, wrong selectors, timeouts, and blocked sites.
+- **[Defining rules](/docs/guides/data-extraction/defining-rules)**: model single fields, collections, nested objects, fallbacks, and computed values.
+- **[Page preparation](/docs/guides/data-extraction/page-preparation)**: render the right page state, wait for dynamic content, and mutate the DOM before extraction.
+- **[Delivery and response shaping](/docs/guides/data-extraction/delivery-and-response)**: choose between full JSON, filtered payloads, and direct field responses.
+- **[Caching and performance](/docs/guides/data-extraction/caching-and-performance)**: tune freshness, cache behavior, and extraction speed.
+- **[Private pages](/docs/guides/data-extraction/private-pages)**: extract data from logged-in or header-dependent pages safely.
+- **[Troubleshooting](/docs/guides/data-extraction/troubleshooting)**: fix empty fields, wrong selectors, timeouts, and blocked sites.
 
 ## See also
 
-- <Link href='/docs/guides/content-conversion/url-to-markdown' children='Web page to Markdown' /> — if you want the extracted content as Markdown rather than raw text or HTML.
-- <Link href='/docs/guides/metadata' children='Metadata' /> — if you only need standard link preview fields without custom rules.
-- <Link href='/docs/guides/function' children='Function' /> — if you need Puppeteer-level browser control beyond what `data` rules offer.
+- <Link href='/docs/guides/content-conversion/url-to-markdown' children='Web page to Markdown' />: if you want the extracted content as Markdown rather than raw text or HTML.
+- <Link href='/docs/guides/metadata' children='Metadata' />: if you only need standard link preview fields without custom rules.
+- <Link href='/docs/guides/function' children='Function' />: if you need Puppeteer-level browser control beyond what `data` rules offer.

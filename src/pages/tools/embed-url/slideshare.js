@@ -10,7 +10,7 @@ const data = {
     'https://www.slideshare.net/slideshow/unicef-branding-toolkit/5207527',
   metaTitle: 'SlideShare Embed Code Generator: Embed Slide Decks & Documents',
   metaDescription:
-    'Free SlideShare embed code generator. Paste any SlideShare URL — get a ready-to-paste embed for slide decks, presentations, documents, and infographics. No signup.',
+    'Free SlideShare embed code generator. Paste any SlideShare URL. Get a ready-to-paste embed for slide decks, presentations, documents, and infographics. No signup.',
   keywords: [
     'embed slideshare',
     'slideshare embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'SlideShare embed code generator',
   heroSubtitle:
-    'Paste any SlideShare URL — get a ready-to-paste embed for slide decks, presentations, documents, and infographics.',
+    'Paste any SlideShare URL. Get a ready-to-paste embed for slide decks, presentations, documents, and infographics.',
   howItWorksHeading: 'How to embed a SlideShare presentation',
   howItWorksSteps: [
     {
       title: 'Paste a SlideShare link',
       description:
-        'Copy any slideshare.net URL — slide decks, presentations, documents, and infographics.'
+        'Copy any slideshare.net URL: slide decks, presentations, documents, and infographics.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'All SlideShare content',
       description:
-        'Works with slide decks, presentations, documents, and infographics — the tool handles all SlideShare URL formats.'
+        'Works with slide decks, presentations, documents, and infographics. The tool handles all SlideShare URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'Responsive slide embed',
       description:
-        'The embed scales to fit your layout — full-width on desktop and readable on mobile.'
+        'The embed scales to fit your layout: full-width on desktop and readable on mobile.'
     },
     {
       title: 'Preview card fallback',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

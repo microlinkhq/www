@@ -10,7 +10,7 @@ const data = {
     'https://www.docdroid.net/GvPeRnM/1327556010-50thingsyourenotsupposedtoknow-pdf',
   metaTitle: 'DocDroid Embed Code Generator: Embed PDFs & Documents',
   metaDescription:
-    'Free DocDroid embed code generator. Paste any DocDroid URL — get a ready-to-paste iframe viewer for hosted PDF, DOC, and DOCX documents. No signup.',
+    'Free DocDroid embed code generator. Paste any DocDroid URL. Get a ready-to-paste iframe viewer for hosted PDF, DOC, and DOCX documents. No signup.',
   keywords: [
     'embed docdroid',
     'docdroid embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'DocDroid embed code generator',
   heroSubtitle:
-    'Paste any DocDroid URL — get a ready-to-paste iframe viewer for hosted PDF, DOC, and DOCX documents.',
+    'Paste any DocDroid URL. Get a ready-to-paste iframe viewer for hosted PDF, DOC, and DOCX documents.',
   howItWorksHeading: 'How to embed DocDroid documents',
   howItWorksSteps: [
     {
       title: 'Paste a DocDroid link',
       description:
-        'Copy any docdroid.net document link — hosted PDF, DOC, and DOCX files.'
+        'Copy any docdroid.net document link: hosted PDF, DOC, and DOCX files.'
     },
     {
       title: 'Get the embed code',
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'PDF, DOC & DOCX',
       description:
-        'Works with the document formats DocDroid hosts — PDFs, Word files, and other shared documents.'
+        'Works with the document formats DocDroid hosts: PDFs, Word files, and other shared documents.'
     },
     {
       title: 'Preview card fallback',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

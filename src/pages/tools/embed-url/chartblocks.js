@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://public.chartblocks.com/c/5adc3c471ea0f6ac2f827745',
   metaTitle: 'ChartBlocks Embed Code Generator: Embed Interactive Charts',
   metaDescription:
-    'Free ChartBlocks embed code generator. Paste any ChartBlocks chart URL — get a ready-to-paste iframe for interactive bar, line, and scatter charts. No signup.',
+    'Free ChartBlocks embed code generator. Paste any ChartBlocks chart URL. Get a ready-to-paste iframe for interactive bar, line, and scatter charts. No signup.',
   keywords: [
     'embed chartblocks',
     'chartblocks embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'ChartBlocks embed code generator',
   heroSubtitle:
-    'Paste any ChartBlocks chart URL — get a ready-to-paste iframe for interactive bar, line, and scatter charts.',
+    'Paste any ChartBlocks chart URL. Get a ready-to-paste iframe for interactive bar, line, and scatter charts.',
   howItWorksHeading: 'How to embed a ChartBlocks chart',
   howItWorksSteps: [
     {
       title: 'Paste a ChartBlocks link',
       description:
-        'Copy a public.chartblocks.com chart URL — the public share link for any bar, line, pie, or scatter chart.'
+        'Copy a public.chartblocks.com chart URL: the public share link for any bar, line, pie, or scatter chart.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Interactive charts stay interactive',
       description:
-        'The embed keeps the chart responsive and interactive — hover tooltips and resizing work just like on ChartBlocks.'
+        'The embed keeps the chart responsive and interactive. Hover tooltips and resizing work just like on ChartBlocks.'
     },
     {
       title: 'Customizable preview card',
@@ -93,7 +93,7 @@ const data = {
     {
       question: 'What chart types can I embed?',
       answer:
-        'Any chart published on ChartBlocks — bar, line, pie, scatter, and other chart types are all supported.'
+        'Any chart published on ChartBlocks: bar, line, pie, scatter, and other chart types are all supported.'
     },
     {
       question: 'Is the embedded chart still interactive?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://plusdocs.com',
   metaTitle: 'Plus Embed Code Generator: Embed Live Snapshots',
   metaDescription:
-    'Free Plus embed code generator. Paste any Plus URL — get a ready-to-paste embed for live Snapshots of web pages and dashboards. No signup.',
+    'Free Plus embed code generator. Paste any Plus URL. Get a ready-to-paste embed for live Snapshots of web pages and dashboards. No signup.',
   keywords: [
     'embed plus',
     'plus embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Plus embed code generator',
   heroSubtitle:
-    'Paste any Plus URL — get a ready-to-paste embed for live Snapshots of web pages and dashboards.',
+    'Paste any Plus URL. Get a ready-to-paste embed for live Snapshots of web pages and dashboards.',
   howItWorksHeading: 'How to embed Plus Snapshots',
   howItWorksSteps: [
     {
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

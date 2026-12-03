@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://vod.afreecatv.com/player/45221914',
   metaTitle: 'AfreecaTV Embed Code Generator: Embed Live Streams & VOD',
   metaDescription:
-    'Free AfreecaTV (SOOP) embed code generator. Paste any AfreecaTV URL — get a ready-to-paste player for live streams and VOD replays. No signup.',
+    'Free AfreecaTV (SOOP) embed code generator. Paste any AfreecaTV URL. Get a ready-to-paste player for live streams and VOD replays. No signup.',
   keywords: [
     'embed afreecatv',
     'afreecatv embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'AfreecaTV embed code generator',
   heroSubtitle:
-    'Paste any AfreecaTV (SOOP) URL — get a ready-to-paste player for live streams and VOD replays.',
+    'Paste any AfreecaTV (SOOP) URL. Get a ready-to-paste player for live streams and VOD replays.',
   howItWorksHeading: 'How to embed an AfreecaTV video',
   howItWorksSteps: [
     {
       title: 'Paste an AfreecaTV link',
       description:
-        'Copy any afreecatv.com or sooplive.co.kr URL — live channels or VOD replays.'
+        'Copy any afreecatv.com or sooplive.co.kr URL: live channels or VOD replays.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'Live streams and VOD',
       description:
-        'Works with live broadcasts and on-demand replays — the tool handles AfreecaTV and SOOP URL formats.'
+        'Works with live broadcasts and on-demand replays. The tool handles AfreecaTV and SOOP URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://form-data.com',
   metaTitle: 'Form-Data Embed Code Generator: Embed Forms',
   metaDescription:
-    'Free Form-Data embed code generator. Paste a Form-Data URL — get a ready-to-paste embed for forms, or a styled preview card. No signup.',
+    'Free Form-Data embed code generator. Paste a Form-Data URL. Get a ready-to-paste embed for forms, or a styled preview card. No signup.',
   keywords: [
     'embed form-data',
     'form-data embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Form-Data embed code generator',
   heroSubtitle:
-    'Paste a Form-Data URL — get a ready-to-paste embed for your form, or a styled preview card.',
+    'Paste a Form-Data URL. Get a ready-to-paste embed for your form, or a styled preview card.',
   howItWorksHeading: 'How to embed a Form-Data form',
   howItWorksSteps: [
     {
@@ -102,7 +102,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

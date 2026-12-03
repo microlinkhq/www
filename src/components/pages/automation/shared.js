@@ -7,20 +7,20 @@ import { FEATURE_TOC } from 'components/patterns/FeatureStory/features'
 export const META = {
   title: 'Browser Automation API: Shape the Page Before Capture',
   description:
-    'Set device, wait for the right state, click, and inject scripts as declarative options on any Microlink request — the page is shaped before the screenshot, PDF, or data is taken.'
+    'Set device, wait for the right state, click, and inject scripts as declarative options on any Microlink request. The page is shaped before the screenshot, PDF, or data is taken.'
 }
 
 export const HERO = {
   title: 'Browser Automation',
   description:
-    'Shape the page first. Set the device, wait for the right state, click, and run scripts — declarative options on the same request, applied before capture.'
+    'Shape the page first. Set the device, wait for the right state, click, and run scripts: declarative options on the same request, applied before capture.'
 }
 
 export const OVERVIEW = {
   title: 'Declarative steps, then the capture.',
   body: (
     <>
-      Pass automation options on any product call —{' '}
+      Pass automation options on any product call:{' '}
       <Link href='/docs/api/parameters/device'>device</Link>,{' '}
       <Link href='/docs/api/parameters/waitUntil'>waitUntil</Link>,{' '}
       <Link href='/docs/api/parameters/waitForSelector'>waitForSelector</Link>,{' '}
@@ -30,7 +30,7 @@ export const OVERVIEW = {
     </>
   ),
   bullets: [
-    'One product call — the page is prepared, then captured',
+    'One product call: the page is prepared, then captured',
     'device emulates viewport, DPR and user-agent presets',
     'waitUntil / waitForSelector settle dynamic, client-rendered pages',
     'click, scroll and scripts drive the UI before extraction',
@@ -50,7 +50,7 @@ export const PARAMS = {
     {
       name: 'waitUntil',
       type: 'string',
-      description: "Navigation settle event — 'networkidle0', 'load', ….",
+      description: "Navigation settle event: 'networkidle0', 'load', ….",
       href: '/docs/api/parameters/waitUntil'
     },
     {
@@ -62,7 +62,7 @@ export const PARAMS = {
     {
       name: 'click / scroll',
       type: 'string',
-      description: 'Interact with the page — target elements by selector.',
+      description: 'Interact with the page: target elements by selector.',
       href: '/docs/api/parameters/click'
     },
     {
@@ -164,7 +164,7 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'Can I run my own JavaScript before capture?',
-    text: 'Yes. Pass scripts to inject and execute JavaScript in the page context before the product reads it — useful for dismissing banners or expanding sections. For return values and npm packages, use the function parameter instead.'
+    text: 'Yes. Pass scripts to inject and execute JavaScript in the page context before the product reads it: useful for dismissing banners or expanding sections. For return values and npm packages, use the function parameter instead.'
   },
   {
     question: 'Does automation compose with other products?',

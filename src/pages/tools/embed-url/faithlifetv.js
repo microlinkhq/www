@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Faithlife TV Embed Code Generator: Embed Christian Videos & Courses',
   metaDescription:
-    'Free Faithlife TV embed code generator. Paste any Faithlife TV URL — get ready-to-paste embed HTML for Christian movies, documentaries, and Bible courses. No signup.',
+    'Free Faithlife TV embed code generator. Paste any Faithlife TV URL. Get ready-to-paste embed HTML for Christian movies, documentaries, and Bible courses. No signup.',
   keywords: [
     'embed faithlife tv',
     'faithlife tv embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Faithlife TV embed code generator',
   heroSubtitle:
-    'Paste any Faithlife TV URL — get ready-to-paste embed HTML for Christian movies, documentaries, kids shows, and Bible video courses.',
+    'Paste any Faithlife TV URL. Get ready-to-paste embed HTML for Christian movies, documentaries, kids shows, and Bible video courses.',
   howItWorksHeading: 'How to embed a Faithlife TV video',
   howItWorksSteps: [
     {
       title: 'Paste a Faithlife TV link',
       description:
-        'Copy any faithlifetv.com item URL — movies, documentaries, kids shows, or Bible video courses.'
+        'Copy any faithlifetv.com item URL: movies, documentaries, kids shows, or Bible video courses.'
     },
     {
       title: 'Get the embed code',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://omniscope.me',
   metaTitle: 'Omniscope Embed Code Generator: Embed Dashboards & Reports',
   metaDescription:
-    'Free Omniscope embed code generator. Paste any Omniscope URL — get a ready-to-paste embed for interactive dashboards and data reports. No signup.',
+    'Free Omniscope embed code generator. Paste any Omniscope URL. Get a ready-to-paste embed for interactive dashboards and data reports. No signup.',
   keywords: [
     'embed omniscope',
     'omniscope embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Omniscope embed code generator',
   heroSubtitle:
-    'Paste any Omniscope URL — get a ready-to-paste embed for interactive dashboards and data reports.',
+    'Paste any Omniscope URL. Get a ready-to-paste embed for interactive dashboards and data reports.',
   howItWorksHeading: 'How to embed Omniscope content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

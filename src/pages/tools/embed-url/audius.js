@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://audius.co/paulineherr/true-colors',
   metaTitle: 'Audius Embed Code Generator: Embed Tracks & Playlists',
   metaDescription:
-    'Free Audius embed code generator. Paste any Audius URL — get a ready-to-paste player for tracks, albums, playlists, and artist profiles. No signup.',
+    'Free Audius embed code generator. Paste any Audius URL. Get a ready-to-paste player for tracks, albums, playlists, and artist profiles. No signup.',
   keywords: [
     'embed audius',
     'audius embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Audius embed code generator',
   heroSubtitle:
-    'Paste any Audius URL — get a ready-to-paste player for tracks, albums, playlists, and artist profiles.',
+    'Paste any Audius URL. Get a ready-to-paste player for tracks, albums, playlists, and artist profiles.',
   howItWorksHeading: 'How to embed Audius content',
   howItWorksSteps: [
     {
       title: 'Paste an Audius link',
       description:
-        'Copy any audius.co URL — a track, album, playlist, or artist profile.'
+        'Copy any audius.co URL: a track, album, playlist, or artist profile.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'All Audius content',
       description:
-        'Works with tracks, albums, playlists, and artist profiles — the tool handles every audius.co URL format.'
+        'Works with tracks, albums, playlists, and artist profiles. The tool handles every audius.co URL format.'
     },
     {
       title: 'Customizable preview card',
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'Tracks, albums & playlists',
       description:
-        'Individual tracks, full albums, playlists, and artist profiles — every Audius content type works.'
+        'Individual tracks, full albums, playlists, and artist profiles. Every Audius content type works.'
     },
     {
       title: 'Preview card fallback',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

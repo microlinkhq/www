@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://ignite.com',
   metaTitle: 'Ignite Embed Code Generator: Embed Ignite Content',
   metaDescription:
-    'Free Ignite embed code generator. Paste any Ignite URL — get a ready-to-paste embed for talks, slides, and shared content. No signup.',
+    'Free Ignite embed code generator. Paste any Ignite URL. Get a ready-to-paste embed for talks, slides, and shared content. No signup.',
   keywords: [
     'embed ignite',
     'ignite embed code',
@@ -21,12 +21,12 @@ const data = {
   ],
   heroTitle: 'Ignite embed code generator',
   heroSubtitle:
-    'Paste any Ignite URL — get a ready-to-paste embed for talks, slides, and shared content.',
+    'Paste any Ignite URL. Get a ready-to-paste embed for talks, slides, and shared content.',
   howItWorksHeading: 'How to embed Ignite content',
   howItWorksSteps: [
     {
       title: 'Paste an Ignite link',
-      description: 'Copy any Ignite URL — a talk, slide deck, or shared page.'
+      description: 'Copy any Ignite URL: a talk, slide deck, or shared page.'
     },
     {
       title: 'Get the embed code',
@@ -113,7 +113,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

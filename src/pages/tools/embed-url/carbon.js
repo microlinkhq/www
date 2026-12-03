@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://carbon.now.sh/MCojkuzwoNJO8QUyPCQI',
   metaTitle: 'Carbon Embed Code Generator: Embed Source Code Snippets',
   metaDescription:
-    'Free Carbon embed code generator. Paste any carbon.now.sh URL — get a ready-to-paste iframe of your beautiful source code snippet or a preview card. No signup.',
+    'Free Carbon embed code generator. Paste any carbon.now.sh URL. Get a ready-to-paste iframe of your beautiful source code snippet or a preview card. No signup.',
   keywords: [
     'embed carbon',
     'carbon embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Carbon embed code generator',
   heroSubtitle:
-    'Paste any carbon.now.sh URL — get a ready-to-paste iframe of your beautiful source code snippet.',
+    'Paste any carbon.now.sh URL. Get a ready-to-paste iframe of your beautiful source code snippet.',
   howItWorksHeading: 'How to embed a Carbon snippet',
   howItWorksSteps: [
     {
       title: 'Paste a Carbon link',
       description:
-        'Copy any carbon.now.sh URL — a shared snippet or an /embed link.'
+        'Copy any carbon.now.sh URL: a shared snippet or an /embed link.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://kubit.ai',
   metaTitle: 'Kubit Embed Code Generator: Embed Analytics Dashboards',
   metaDescription:
-    'Free Kubit embed code generator. Paste any Kubit URL — get a ready-to-paste embed for analytics dashboards and reports. No signup.',
+    'Free Kubit embed code generator. Paste any Kubit URL. Get a ready-to-paste embed for analytics dashboards and reports. No signup.',
   keywords: [
     'embed kubit',
     'kubit embed code',
@@ -21,12 +21,12 @@ const data = {
   ],
   heroTitle: 'Kubit embed code generator',
   heroSubtitle:
-    'Paste any Kubit URL — get a ready-to-paste embed for analytics dashboards and reports.',
+    'Paste any Kubit URL. Get a ready-to-paste embed for analytics dashboards and reports.',
   howItWorksHeading: 'How to embed Kubit content',
   howItWorksSteps: [
     {
       title: 'Paste a Kubit link',
-      description: 'Copy any kubit.ai URL — a dashboard or report.'
+      description: 'Copy any kubit.ai URL: a dashboard or report.'
     },
     {
       title: 'Get the embed code',
@@ -114,7 +114,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

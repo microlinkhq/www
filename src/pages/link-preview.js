@@ -413,9 +413,9 @@ const Hero = function Hero ({
               textAlign: ['center', 'center', 'center', 'left']
             })}
           >
-            One HTTPS call returns normalized metadata for any URL — title,
+            One HTTPS call returns normalized metadata for any URL: title,
             description, image, logo, brand palette. Build Slack-style unfurls,
-            Discord previews, iMessage cards, or your own custom layout —
+            Discord previews, iMessage cards, or your own custom layout,
             entirely in your own markup.
           </Caption>
 
@@ -693,7 +693,7 @@ const CAPABILITIES = [
     ),
     title: 'Build a preview component visually',
     description:
-      'Design a link preview card in the builder — size, image, colors, fonts, border, shadow — then copy a zero-dependency component for React, TypeScript, Vue, Angular, Svelte, Astro, or Vanilla JS. It fetches metadata from the Microlink API itself; pass an apiKey to go Pro. No SDK, no build step.',
+      'Design a link preview card in the builder (size, image, colors, fonts, border, shadow), then copy a zero-dependency component for React, TypeScript, Vue, Angular, Svelte, Astro, or Vanilla JS. It fetches metadata from the Microlink API itself; pass an apiKey to go Pro. No SDK, no build step.',
     links: [
       {
         label: 'Open the component builder',
@@ -742,7 +742,7 @@ const CAPABILITIES = [
       </svg>
     ),
     title: 'JavaScript-rendered pages, captured',
-    description: `React, Vue, and Next.js sites that inject metadata at runtime are captured as a real visitor sees them — no stale SSR, no empty meta tags. Smart TTL caching keeps responses fresh against source changes while delivering sub-second previews from ${CDN_EDGES} Cloudflare edge locations.`,
+    description: `React, Vue, and Next.js sites that inject metadata at runtime are captured as a real visitor sees them. No stale SSR, no empty meta tags. Smart TTL caching keeps responses fresh against source changes while delivering sub-second previews from ${CDN_EDGES} Cloudflare edge locations.`,
     links: [
       {
         label: 'How prerendering works',
@@ -1098,7 +1098,7 @@ const Capabilities = ({ data }) => (
         >
           The Microlink link preview API normalizes every metadata source into a
           single JSON response. Render it as a Slack-style hero card, a Telegram
-          bubble, an iOS notification, a WhatsApp chat preview — same fields,
+          bubble, an iOS notification, a WhatsApp chat preview. Same fields,
           your markup.
         </Text>
         <Text
@@ -1322,7 +1322,7 @@ const PLAYGROUND_TOOLS = PLAYGROUND_TOOL_PATHS.flatMap(path => {
 const Playground = () => (
   <ToolPlayground tools={PLAYGROUND_TOOLS}>
     Skip the setup. Paste any URL and our interactive tool returns the link
-    preview payload — copy the JSON, copy individual fields, or prototype your
+    preview payload. Copy the JSON, copy individual fields, or prototype your
     own card.
   </ToolPlayground>
 )
@@ -1333,7 +1333,7 @@ const LINK_PREVIEW_FEATURES = [
   {
     title: 'Unified Link Preview Payload',
     description:
-      'Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa, and raw HTML merged into one predictable JSON response. The same fields for every URL — no per-site fallback logic.'
+      'Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa, and raw HTML merged into one predictable JSON response. The same fields for every URL. No per-site fallback logic.'
   },
   {
     title: 'Brand-Ready Visuals',
@@ -1357,7 +1357,7 @@ const LINK_PREVIEW_FEATURES = [
   {
     title: 'Plain HTTPS, No SDK Required',
     description:
-      'A single GET request returns the link preview payload. Call it from any backend, edge runtime, browser, or static site — no library install needed.'
+      'A single GET request returns the link preview payload. Call it from any backend, edge runtime, browser, or static site. No library install needed.'
   },
   {
     title: 'Smart TTL Caching',
@@ -1367,7 +1367,7 @@ const LINK_PREVIEW_FEATURES = [
   {
     title: 'AI-Friendly by Design',
     description:
-      'Paste the payload into Cursor, Claude Code, or any AI assistant and let it generate a preview component built from your own design tokens — no SDK, no wrapper.'
+      'Paste the payload into Cursor, Claude Code, or any AI assistant and let it generate a preview component built from your own design tokens. No SDK, no wrapper.'
   },
   {
     title: 'Free to Start',
@@ -1394,14 +1394,14 @@ const CallToAction = () => (
 const TOP_FAQ_ITEMS = [
   {
     question: 'What is a link preview API?',
-    text: 'A link preview API takes any URL as input and returns the structured metadata behind it — title, description, image, logo, publisher, brand palette, and more — in a single JSON response. You can then render that data as a rich preview card, an unfurled chat message, a Twitter / X summary, or any layout that fits your product. Microlink merges Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa, and raw HTML tags into one predictable shape, so every URL returns the same fields.',
+    text: 'A link preview API takes any URL as input and returns the structured metadata behind it (title, description, image, logo, publisher, brand palette, and more) in a single JSON response. You can then render that data as a rich preview card, an unfurled chat message, a Twitter / X summary, or any layout that fits your product. Microlink merges Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa, and raw HTML tags into one predictable shape, so every URL returns the same fields.',
     answer: (
       <>
         <div>
           A <b>link preview API</b> takes any URL as input and returns the
-          structured metadata behind it — <code>title</code>,{' '}
+          structured metadata behind it (<code>title</code>,{' '}
           <code>description</code>, <code>image</code>, <code>logo</code>,{' '}
-          <code>publisher</code>, brand palette, and more — in a single JSON
+          <code>publisher</code>, brand palette, and more) in a single JSON
           response.
         </div>
         <div>
@@ -1416,14 +1416,14 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'What is link unfurling, and how do I unfurl URLs?',
-    text: 'Link unfurling is the process of expanding a plain URL into a rich preview — the way Slack, Discord, WhatsApp, Telegram, and iMessage turn a pasted link into a card with title, description, image, and logo. To unfurl a URL programmatically, fetch its metadata with Microlink and render the response as a card. The same payload powers every preview style: Slack-style hero card, Telegram bubble, iOS notification, WhatsApp chat preview, or your own custom layout.',
+    text: 'Link unfurling is the process of expanding a plain URL into a rich preview, the way Slack, Discord, WhatsApp, Telegram, and iMessage turn a pasted link into a card with title, description, image, and logo. To unfurl a URL programmatically, fetch its metadata with Microlink and render the response as a card. The same payload powers every preview style: Slack-style hero card, Telegram bubble, iOS notification, WhatsApp chat preview, or your own custom layout.',
     answer: (
       <>
         <div>
           <b>Link unfurling</b> is the process of expanding a plain URL into a
-          rich preview — the way Slack, Discord, WhatsApp, Telegram, and
-          iMessage turn a pasted link into a card with title, description,
-          image, and logo.
+          rich preview, the way Slack, Discord, WhatsApp, Telegram, and iMessage
+          turn a pasted link into a card with title, description, image, and
+          logo.
         </div>
         <div>
           To unfurl a URL programmatically, call the Microlink link preview API
@@ -1457,13 +1457,13 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How is this different from oEmbed or an embed API?',
-    text: "oEmbed is the open spec providers like YouTube, Spotify, and Twitter implement to expose ready-to-paste embed HTML — usually an interactive iframe. An embed API like Microlink's /embed product wraps oEmbed and falls back to scraping where the provider does not support it. The link preview API focuses on the underlying data: it returns the normalized metadata payload, and leaves the rendering entirely up to you. Choose link previews when you want to control the markup; choose embeds when you want the provider's native player.",
+    text: "oEmbed is the open spec providers like YouTube, Spotify, and Twitter implement to expose ready-to-paste embed HTML, usually an interactive iframe. An embed API like Microlink's /embed product wraps oEmbed and falls back to scraping where the provider does not support it. The link preview API focuses on the underlying data: it returns the normalized metadata payload, and leaves the rendering entirely up to you. Choose link previews when you want to control the markup; choose embeds when you want the provider's native player.",
     answer: (
       <>
         <div>
           <Link href='https://oembed.com'>oEmbed</Link> is the open spec
           providers like YouTube, Spotify, and Twitter implement to expose
-          ready-to-paste embed HTML — usually an interactive iframe. The{' '}
+          ready-to-paste embed HTML, usually an interactive iframe. The{' '}
           <Link href='/embed'>Microlink embed API</Link> wraps oEmbed and falls
           back to scraping where the provider does not support it.
         </div>
@@ -1517,7 +1517,7 @@ const TOP_FAQ_ITEMS = [
   {
     question:
       'Can Microlink preview URLs behind Cloudflare, antibot walls, or CAPTCHAs?',
-    text: 'Yes. Microlink routes requests through a rotating residential proxy network and renders pages in a real headless browser, so it can fetch URLs protected by Cloudflare, DataDome, PerimeterX, hCaptcha, reCAPTCHA, and similar anti-bot systems. The response shape stays identical — title, description, image, logo, palette — so URLs that would normally return 403 or block a scraper still come back with a perfect preview. Proxy rotation is included with every API key, free one too.',
+    text: 'Yes. Microlink routes requests through a rotating residential proxy network and renders pages in a real headless browser, so it can fetch URLs protected by Cloudflare, DataDome, PerimeterX, hCaptcha, reCAPTCHA, and similar anti-bot systems. The response shape stays identical (title, description, image, logo, palette), so URLs that would normally return 403 or block a scraper still come back with a perfect preview. Proxy rotation is included with every API key, free one too.',
     answer: (
       <>
         <div>
@@ -1528,9 +1528,9 @@ const TOP_FAQ_ITEMS = [
           rendered the same way a real visitor sees them.
         </div>
         <div>
-          The response shape stays identical — <code>title</code>,{' '}
+          The response shape stays identical (<code>title</code>,{' '}
           <code>description</code>, <code>image</code>, <code>logo</code>,{' '}
-          <code>palette</code> — so URLs that would normally return{' '}
+          <code>palette</code>), so URLs that would normally return{' '}
           <code>403</code> still come back with a perfect preview. Proxy
           rotation is <b>included with every API key</b>, free one too; see the{' '}
           <Link href='/docs/api/parameters/proxy'>proxy parameter</Link> for
@@ -1610,11 +1610,11 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Can I use AI to generate the preview component?',
-    text: 'Yes — and we recommend it. Microlink ships a guide with the exact base prompt to paste into Cursor, Claude Code, or any AI assistant. The prompt teaches the assistant the response shape and asks it to build a preview component using your own design system. Six ready-made recipes are bundled (hero card, inline, tweet, telegram, notification, chat bubble). No SDK to install, no wrapper to override — just your markup, your tokens.',
+    text: 'Yes, and we recommend it. Microlink ships a guide with the exact base prompt to paste into Cursor, Claude Code, or any AI assistant. The prompt teaches the assistant the response shape and asks it to build a preview component using your own design system. Six ready-made recipes are bundled (hero card, inline, tweet, telegram, notification, chat bubble). No SDK to install, no wrapper to override. Just your markup, your tokens.',
     answer: (
       <>
         <div>
-          Yes — and we recommend it. Microlink ships a guide with the exact base
+          Yes, and we recommend it. Microlink ships a guide with the exact base
           prompt to paste into Cursor, Claude Code, or any AI assistant. Six
           ready-made recipes are bundled (hero card, inline, tweet, telegram,
           notification, chat bubble).
@@ -1701,7 +1701,7 @@ export const Head = () => (
             'URL Unfurl API'
           ],
           description:
-            'Link preview API for developers — turn any URL into a custom preview using normalized metadata (Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa) in a single JSON call. Render hero cards, chat unfurls, Twitter-style summaries, Telegram bubbles, iOS notifications, or your own design.',
+            'Link preview API for developers: turn any URL into a custom preview using normalized metadata (Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa) in a single JSON call. Render hero cards, chat unfurls, Twitter-style summaries, Telegram bubbles, iOS notifications, or your own design.',
           url: 'https://microlink.io/link-preview',
           applicationCategory: ['DeveloperApplication', 'WebAPI'],
           operatingSystem: 'Web, Platform-Agnostic',
@@ -1843,8 +1843,8 @@ const LinkPreviewBody = ({ status, doFetch, data, response }) => {
             and{' '}
             <Link href='https://github.com/microlinkhq/browserless'>
               browserless
-            </Link>{' '}
-            — battle-tested libraries used by thousands of developers worldwide.
+            </Link>
+            , battle-tested libraries used by thousands of developers worldwide.
           </>
         }
       />
@@ -1873,9 +1873,9 @@ const LinkPreviewBody = ({ status, doFetch, data, response }) => {
         }
         caption={
           <>
-            No brittle scrapers, no conflicting tag sources, no partial previews
-            — our link preview API turns any URL into a custom-styled preview in
-            one predictable JSON response. See the{' '}
+            No brittle scrapers, no conflicting tag sources, no partial
+            previews. Our link preview API turns any URL into a custom-styled
+            preview in one predictable JSON response. See the{' '}
             <Link href='/docs/guides/embed/metadata-api'>
               metadata API guide
             </Link>{' '}

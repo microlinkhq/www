@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://player.indacolive.com',
   metaTitle: 'Indaco Embed Code Generator: Embed Live & On-Demand Video',
   metaDescription:
-    'Free Indaco embed code generator. Paste any Indaco Live URL — get a ready-to-paste player for live streams and on-demand video. No signup.',
+    'Free Indaco embed code generator. Paste any Indaco Live URL. Get a ready-to-paste player for live streams and on-demand video. No signup.',
   keywords: [
     'embed indaco',
     'indaco embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Indaco embed code generator',
   heroSubtitle:
-    'Paste any Indaco Live URL — get a ready-to-paste player for live streams and on-demand video.',
+    'Paste any Indaco Live URL. Get a ready-to-paste player for live streams and on-demand video.',
   howItWorksHeading: 'How to embed Indaco content',
   howItWorksSteps: [
     {
       title: 'Paste an Indaco link',
       description:
-        'Copy any player.indacolive.com URL — a live stream or on-demand video.'
+        'Copy any player.indacolive.com URL: a live stream or on-demand video.'
     },
     {
       title: 'Get the embed code',
@@ -107,7 +107,7 @@ const data = {
     {
       question: 'Can I embed both live streams and recordings?',
       answer:
-        'Yes. Live broadcasts and on-demand recordings are both supported — just paste the link.'
+        'Yes. Live broadcasts and on-demand recordings are both supported. Just paste the link.'
     },
     {
       question: 'What if a video cannot be embedded?',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -10,7 +10,7 @@ const data = {
     'https://www.ted.com/talks/sir_ken_robinson_do_schools_kill_creativity',
   metaTitle: 'TED Embed Code Generator: Embed TED Talk Videos',
   metaDescription:
-    'Free TED embed code generator. Paste any TED Talk URL — get a ready-to-paste iframe player for talks from ted.com. No signup.',
+    'Free TED embed code generator. Paste any TED Talk URL. Get a ready-to-paste iframe player for talks from ted.com. No signup.',
   keywords: [
     'embed ted',
     'ted embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'TED embed code generator',
   heroSubtitle:
-    'Paste any TED Talk URL — get a ready-to-paste iframe player for talks from ted.com.',
+    'Paste any TED Talk URL. Get a ready-to-paste iframe player for talks from ted.com.',
   howItWorksHeading: 'How to embed a TED Talk',
   howItWorksSteps: [
     {
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

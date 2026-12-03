@@ -27,7 +27,7 @@ const PARTNER_RECIPES = [
     icon: '/images/use-cases/magnific.svg',
     category: 'Metadata + AI Upscaling',
     summary:
-      "Microlink pulls the main image — and its real dimensions — out of any web page. When it isn't sharp enough, Magnific upscales it with AI, straight from the hosted URL."
+      "Microlink pulls the main image (and its real dimensions) out of any web page. When it isn't sharp enough, Magnific upscales it with AI, straight from the hosted URL."
   }
 ]
 

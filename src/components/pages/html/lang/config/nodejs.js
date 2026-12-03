@@ -15,7 +15,7 @@ const nodejs = {
   meta: {
     title: 'Node.js HTML API: Get Rendered HTML from Any URL',
     description:
-      'Get the fully rendered HTML of any URL in Node.js with a single HTTP request — real browser rendering, selector scoping, no headless browser to run. Free to start.',
+      'Get the fully rendered HTML of any URL in Node.js with a single HTTP request: real browser rendering, selector scoping, no headless browser to run. Free to start.',
     structured: [
       {
         '@context': 'https://schema.org',
@@ -24,7 +24,7 @@ const nodejs = {
         headline: 'HTML Extraction API for Node.js',
         name: 'HTML Extraction API for Node.js',
         description:
-          'A developer guide to getting the rendered HTML of any URL programmatically in Node.js over the Microlink REST API — request, selector scoping, JavaScript rendering, and framework integration without running a headless browser.',
+          'A developer guide to getting the rendered HTML of any URL programmatically in Node.js over the Microlink REST API: request, selector scoping, JavaScript rendering, and framework integration without running a headless browser.',
         url: PAGE_URL,
         inLanguage: 'en',
         proficiencyLevel: 'Beginner',
@@ -129,7 +129,7 @@ const nodejs = {
       </>
     ),
     subtitle:
-      'Get the fully rendered HTML of any URL with one HTTP request in Node.js — real Chromium under the hood, none to maintain.',
+      'Get the fully rendered HTML of any URL with one HTTP request in Node.js. Real Chromium under the hood, none to maintain.',
     demoAlt: 'Node.js HTML API example',
     primaryCta: { label: 'Get your free API key', cta: 'html-nodejs:primary' },
     secondaryCta: {
@@ -145,12 +145,12 @@ const nodejs = {
       </>
     ),
     caption:
-      'No package and no browser — the Microlink REST API renders any URL and returns the HTML with a single HTTP GET. Here it is with the global fetch that ships with Node.js 18+.',
+      'No package and no browser. The Microlink REST API renders any URL and returns the HTML with a single HTTP GET. Here it is with the global fetch that ships with Node.js 18+.',
     steps: [
       {
         title: 'Extract any URL',
         description:
-          'A few lines with global fetch — no npm package, no Chromium download. Point it at a page and read the rendered HTML from the JSON response.',
+          'A few lines with global fetch: no npm package, no Chromium download. Point it at a page and read the rendered HTML from the JSON response.',
         code: {
           language: 'js',
           title: 'fetch.mjs',
@@ -169,7 +169,7 @@ console.log(data.html.slice(0, 15)) // '<!DOCTYPE html>'`
       {
         title: 'Scope to a selector',
         description:
-          'Return the whole document or only the subtree you need — smaller responses, less parsing and lower token cost downstream.',
+          'Return the whole document or only the subtree you need: smaller responses, less parsing and lower token cost downstream.',
         code: {
           language: 'js',
           title: 'selector.mjs',
@@ -182,14 +182,14 @@ console.log(data.html.slice(0, 15)) // '<!DOCTYPE html>'`
 const { data } = await fetch(\`https://api.microlink.io?\${params}\`)
   .then(res => res.json())
 
-// No nav, no footer — just the content you asked for
+// No nav, no footer, just the content you asked for
 console.log(data.html)`
         }
       },
       {
         title: 'Render JavaScript pages',
         description:
-          'Client-rendered apps only produce their markup after JavaScript runs — prerender in a real browser and wait for it, still one request.',
+          'Client-rendered apps only produce their markup after JavaScript runs. Prerender in a real browser and wait for it, still one request.',
         code: {
           language: 'js',
           title: 'spa.mjs',
@@ -209,7 +209,7 @@ console.log(data.html)`
       {
         title: 'Serve the raw HTML',
         description:
-          'Ask for embed=html and the API answers with text/html directly — proxy it straight to a browser or write it to a file.',
+          'Ask for embed=html and the API answers with text/html directly. Proxy it straight to a browser or write it to a file.',
         code: {
           language: 'js',
           title: 'raw.mjs',
@@ -233,7 +233,7 @@ const html = await res.text() // ready to serve or store`
       </>
     ),
     caption:
-      'A route handler, an Express endpoint, or a page archiver — the same request becomes your own rendering endpoint.',
+      'A route handler, an Express endpoint, or a page archiver: the same request becomes your own rendering endpoint.',
     examples: [
       {
         id: 'nextjs',
@@ -336,7 +336,7 @@ console.log(data.html)`
         tone: 'positive',
         heading: 'Microlink for Node.js',
         points: [
-          'One HTTP request — no rendering infrastructure to run',
+          'One HTTP request, no rendering infrastructure to run',
           'Fully rendered HTML from managed Chromium, JS included',
           'Selector scoping to return only the subtree you need',
           'Antibot and CAPTCHA resolution handled for you',
@@ -355,7 +355,7 @@ console.log(data.html)`
     ),
     caption: (
       <>
-        A REST API that feels native in Node.js — one call, JSON back, and at
+        A REST API that feels native in Node.js: one call, JSON back, and at
         home in anything from a script to a serverless function. Read the{' '}
         <Link href='/docs/api/getting-started/overview'>API overview</Link> to
         go deeper.
@@ -370,17 +370,17 @@ console.log(data.html)`
       {
         title: 'Zero Dependencies',
         description:
-          'Node.js 18+ ships global fetch — the examples work with no npm install and no Chromium binary in your deploy.'
+          'Node.js 18+ ships global fetch, so the examples work with no npm install and no Chromium binary in your deploy.'
       },
       {
         title: 'Selector Scoping',
         description:
-          'Return the full document or a single subtree with a selector — smaller payloads and less parsing downstream.'
+          'Return the full document or a single subtree with a selector: smaller payloads and less parsing downstream.'
       },
       {
         title: 'JSON or Raw HTML',
         description:
-          'Read data.html from the JSON response, or ask for embed=html and get the document back as text/html — no JSON involved.'
+          'Read data.html from the JSON response, or ask for embed=html and get the document back as text/html, no JSON involved.'
       },
       {
         title: 'Readiness You Control',
@@ -451,7 +451,7 @@ console.log(data.html)`
           <>
             <div>
               No. The examples use the global fetch that ships with Node.js 18+,
-              and rendering runs on Microlink — no Puppeteer, no Playwright, no
+              and rendering runs on Microlink: no Puppeteer, no Playwright, no
               Chromium in your deploy.
             </div>
           </>
@@ -464,8 +464,8 @@ console.log(data.html)`
             <div>
               Use <code>waitUntil</code> to block on network idle or a fixed
               delay, and <code>waitForSelector</code> to hold the capture until
-              a specific element exists — the HTML comes back exactly when your
-              page is ready, still in one request.
+              a specific element exists, so the HTML comes back exactly when
+              your page is ready, still in one request.
             </div>
           </>
         )
@@ -476,7 +476,7 @@ console.log(data.html)`
           <>
             <div>
               Yes. Add a <code>selector</code> to the extraction rule and only
-              that subtree comes back — ideal for articles, product cards or
+              that subtree comes back, ideal for articles, product cards or
               pricing tables, with smaller payloads and less parsing downstream.
             </div>
           </>
@@ -505,7 +505,7 @@ console.log(data.html)`
           <>
             <div>
               Responses are cached at the edge with a sane default TTL, and you
-              control freshness per request — see the{' '}
+              control freshness per request. See the{' '}
               <Link href='/docs/api/getting-started/overview'>
                 API overview
               </Link>{' '}

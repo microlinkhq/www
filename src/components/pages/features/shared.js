@@ -1,7 +1,7 @@
 export const META = {
   title: 'Features: Microlink request primitives',
   description:
-    'Understand the shared primitives behind Microlink Products — isolation, efficiency, performance, and reach on every API call.'
+    'Understand the shared primitives behind Microlink Products: isolation, efficiency, performance, and reach on every API call.'
 }
 
 export const HERO = {

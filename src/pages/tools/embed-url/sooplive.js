@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://sooplive.co.kr',
   metaTitle: 'SOOP Embed Code Generator: Embed Live Streams & VODs',
   metaDescription:
-    'Free SOOP embed code generator. Paste any SOOP (formerly AfreecaTV) URL — get a ready-to-paste embed for live streams and VODs. No signup.',
+    'Free SOOP embed code generator. Paste any SOOP (formerly AfreecaTV) URL. Get a ready-to-paste embed for live streams and VODs. No signup.',
   keywords: [
     'embed soop',
     'soop embed code',
@@ -21,12 +21,12 @@ const data = {
   ],
   heroTitle: 'SOOP embed code generator',
   heroSubtitle:
-    'Paste any SOOP URL — get a ready-to-paste embed for live streams and VODs from the platform formerly known as AfreecaTV.',
+    'Paste any SOOP URL. Get a ready-to-paste embed for live streams and VODs from the platform formerly known as AfreecaTV.',
   howItWorksHeading: 'How to embed SOOP content',
   howItWorksSteps: [
     {
       title: 'Paste a SOOP link',
-      description: 'Copy any SOOP URL — a live broadcast or a saved VOD.'
+      description: 'Copy any SOOP URL: a live broadcast or a saved VOD.'
     },
     {
       title: 'Get the embed code',
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

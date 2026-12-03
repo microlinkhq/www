@@ -36,7 +36,7 @@ It's equivalent to [Document.querySelector()](https://developer.mozilla.org/en-U
 - A CSS class or pseudo-class, id or data-attribute (e.g., <Type children="'#avatar'"/>).
 - A combination of both (e.g., <Type children="'img:first'"/>).
 
-When `selector` is omitted, [attr](/docs/sdk/methods/extract/attr) operates on the entire page — see [whole-page serialization](/docs/sdk/methods/extract/attr#whole-page-serialization). The same `selector` is what the [markdown](/docs/sdk/methods/markdown), [html](/docs/sdk/methods/html), [text](/docs/sdk/methods/text), and [links](/docs/sdk/methods/links) methods accept as an option to scope their extraction.
+When `selector` is omitted, [attr](/docs/sdk/methods/extract/attr) operates on the entire page; see [whole-page serialization](/docs/sdk/methods/extract/attr#whole-page-serialization). The same `selector` is what the [markdown](/docs/sdk/methods/markdown), [html](/docs/sdk/methods/html), [text](/docs/sdk/methods/text), and [links](/docs/sdk/methods/links) methods accept as an option to scope their extraction.
 
 ## Fallback selectors
 

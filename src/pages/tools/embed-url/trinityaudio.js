@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://trinityaudio.ai',
   metaTitle: 'Trinity Audio Embed Code Generator: Embed Article Audio',
   metaDescription:
-    'Free Trinity Audio embed code generator. Paste any Trinity Audio URL — get a ready-to-paste audio player for the spoken version of an article. No signup.',
+    'Free Trinity Audio embed code generator. Paste any Trinity Audio URL. Get a ready-to-paste audio player for the spoken version of an article. No signup.',
   keywords: [
     'embed trinity audio',
     'trinity audio embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Trinity Audio embed code generator',
   heroSubtitle:
-    'Paste any Trinity Audio URL — get a ready-to-paste audio player for the spoken version of an article.',
+    'Paste any Trinity Audio URL. Get a ready-to-paste audio player for the spoken version of an article.',
   howItWorksHeading: 'How to embed Trinity Audio content',
   howItWorksSteps: [
     {
@@ -98,7 +98,7 @@ const data = {
     {
       question: 'Where can I place the embedded player?',
       answer:
-        'Anywhere that accepts HTML — paste it into a blog post, article template, or CMS block.'
+        'Anywhere that accepts HTML: paste it into a blog post, article template, or CMS block.'
     },
     {
       question: 'What if the Trinity Audio content is private?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

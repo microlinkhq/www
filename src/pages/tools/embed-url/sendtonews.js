@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://sendtonews.com',
   metaTitle: 'SendtoNews Embed Code Generator: Embed Sports Highlights',
   metaDescription:
-    'Free SendtoNews embed code generator. Paste any SendtoNews URL — get a ready-to-paste player for sports highlights and video clips. No signup.',
+    'Free SendtoNews embed code generator. Paste any SendtoNews URL. Get a ready-to-paste player for sports highlights and video clips. No signup.',
   keywords: [
     'embed sendtonews',
     'sendtonews embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'SendtoNews embed code generator',
   heroSubtitle:
-    'Paste any SendtoNews URL — get a ready-to-paste player for sports highlights and video clips.',
+    'Paste any SendtoNews URL. Get a ready-to-paste player for sports highlights and video clips.',
   howItWorksHeading: 'How to embed SendtoNews clips',
   howItWorksSteps: [
     {
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'No need to wire up the distribution snippet by hand — paste a SendtoNews link and get working HTML instantly.'
+        'No need to wire up the distribution snippet by hand. Paste a SendtoNews link and get working HTML instantly.'
     },
     {
       title: 'Built for sports clips',
@@ -98,7 +98,7 @@ const data = {
     {
       question: 'Will the embedded player be responsive?',
       answer:
-        'Yes — the generated code adapts to the width of its container so the player looks right on any device.'
+        'Yes. The generated code adapts to the width of its container so the player looks right on any device.'
     },
     {
       question: 'What if the SendtoNews clip is restricted?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

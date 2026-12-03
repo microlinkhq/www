@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://gtchannel.com/videos/',
   metaTitle: 'GTChannel Embed Code Generator: Embed Automotive Videos',
   metaDescription:
-    'Free GTChannel embed code generator. Paste a GTChannel URL — get ready-to-paste HTML for automotive and car culture videos, or a styled preview card. No signup.',
+    'Free GTChannel embed code generator. Paste a GTChannel URL. Get ready-to-paste HTML for automotive and car culture videos, or a styled preview card. No signup.',
   keywords: [
     'embed gtchannel',
     'gtchannel embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'GTChannel embed code generator',
   heroSubtitle:
-    'Paste a GTChannel URL — get ready-to-paste embed HTML for automotive and car culture videos.',
+    'Paste a GTChannel URL. Get ready-to-paste embed HTML for automotive and car culture videos.',
   howItWorksHeading: 'How to embed a GTChannel video',
   howItWorksSteps: [
     {
       title: 'Paste a GTChannel link',
       description:
-        'Copy any gtchannel.com URL — automotive videos and car culture clips.'
+        'Copy any gtchannel.com URL: automotive videos and car culture clips.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

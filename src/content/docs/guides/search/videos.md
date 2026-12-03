@@ -44,5 +44,5 @@ page.results[0]
 
 ## See also
 
-- <Link href='/docs/guides/search/images' children='Images' /> — when you need static image metadata instead of video.
-- <Link href='/docs/guides/search/content-expansion' children='Content expansion' /> — fetch the source page content for any video result.
+- <Link href='/docs/guides/search/images' children='Images' />: when you need static image metadata instead of video.
+- <Link href='/docs/guides/search/content-expansion' children='Content expansion' />: fetch the source page content for any video result.

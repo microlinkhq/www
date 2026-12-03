@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.ifixit.com',
   metaTitle: 'iFixit Embed Code Generator: Embed Repair Guides & Teardowns',
   metaDescription:
-    'Free iFixit embed code generator. Paste any iFixit URL — get a ready-to-paste embed for step-by-step repair guides and teardowns. No signup.',
+    'Free iFixit embed code generator. Paste any iFixit URL. Get a ready-to-paste embed for step-by-step repair guides and teardowns. No signup.',
   keywords: [
     'embed ifixit',
     'ifixit embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'iFixit embed code generator',
   heroSubtitle:
-    'Paste any iFixit URL — get a ready-to-paste embed for step-by-step repair guides and teardowns.',
+    'Paste any iFixit URL. Get a ready-to-paste embed for step-by-step repair guides and teardowns.',
   howItWorksHeading: 'How to embed iFixit content',
   howItWorksSteps: [
     {
       title: 'Paste an iFixit link',
       description:
-        'Copy any ifixit.com URL — a repair guide, teardown, or device page.'
+        'Copy any ifixit.com URL: a repair guide, teardown, or device page.'
     },
     {
       title: 'Get the embed code',
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any iFixit link and get working embed HTML — no copying steps by hand.'
+        'Paste any iFixit link and get working embed HTML, no copying steps by hand.'
     },
     {
       title: 'Guides & teardowns',
@@ -71,7 +71,7 @@ const data = {
     {
       title: 'Repairs & teardowns',
       description:
-        'Repair guides, teardowns, and device overviews — every iFixit page type works.'
+        'Repair guides, teardowns, and device overviews. Every iFixit page type works.'
     },
     {
       title: 'Preview card fallback',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

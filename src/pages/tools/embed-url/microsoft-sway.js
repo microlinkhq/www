@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Microsoft Sway Embed Code Generator: Embed Presentations & Newsletters',
   metaDescription:
-    'Free Microsoft Sway embed code generator. Paste any Sway URL — get a ready-to-paste iframe for interactive presentations, newsletters, and stories. No signup.',
+    'Free Microsoft Sway embed code generator. Paste any Sway URL. Get a ready-to-paste iframe for interactive presentations, newsletters, and stories. No signup.',
   keywords: [
     'embed microsoft sway',
     'microsoft sway embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Microsoft Sway embed code generator',
   heroSubtitle:
-    'Paste any Microsoft Sway URL — get a ready-to-paste iframe for interactive presentations, newsletters, and stories.',
+    'Paste any Microsoft Sway URL. Get a ready-to-paste iframe for interactive presentations, newsletters, and stories.',
   howItWorksHeading: 'How to embed Microsoft Sway content',
   howItWorksSteps: [
     {
       title: 'Paste a Microsoft Sway link',
       description:
-        'Copy any sway.cloud.microsoft or sway.office.com URL — presentations, newsletters, reports, and stories.'
+        'Copy any sway.cloud.microsoft or sway.office.com URL: presentations, newsletters, reports, and stories.'
     },
     {
       title: 'Get the embed code',
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'Presentations, newsletters & stories',
       description:
-        'Interactive presentations, reports, newsletters, and personal stories — all Sway content works.'
+        'Interactive presentations, reports, newsletters, and personal stories. All Sway content works.'
     },
     {
       title: 'Preview card fallback',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

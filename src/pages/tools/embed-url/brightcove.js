@@ -10,7 +10,7 @@ const data = {
     'https://players.brightcove.net/1486906377/default_default/index.html?videoId=1700308830799244866',
   metaTitle: 'Brightcove Embed Code Generator: Embed Videos & Playlists',
   metaDescription:
-    'Free Brightcove embed code generator. Paste a Brightcove player URL — get a ready-to-paste iframe for videos and playlists, or a styled preview card. No signup.',
+    'Free Brightcove embed code generator. Paste a Brightcove player URL. Get a ready-to-paste iframe for videos and playlists, or a styled preview card. No signup.',
   keywords: [
     'embed brightcove',
     'brightcove embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Brightcove embed code generator',
   heroSubtitle:
-    'Paste a Brightcove player URL — get a ready-to-paste iframe for videos and playlists.',
+    'Paste a Brightcove player URL. Get a ready-to-paste iframe for videos and playlists.',
   howItWorksHeading: 'How to embed a Brightcove video',
   howItWorksSteps: [
     {
       title: 'Paste a Brightcove link',
       description:
-        'Copy a players.brightcove.net player URL — the iframe or in-page embed link for a video or playlist.'
+        'Copy a players.brightcove.net player URL: the iframe or in-page embed link for a video or playlist.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'Videos and playlists',
       description:
-        'Works with single-video players and playlist players — the tool handles the account, player, and video IDs.'
+        'Works with single-video players and playlist players. The tool handles the account, player, and video IDs.'
     },
     {
       title: 'Customizable preview card',
@@ -94,7 +94,7 @@ const data = {
     {
       question: 'Which Brightcove URLs work?',
       answer:
-        'Player URLs that include the account ID, player ID, and a videoId or playlistId — the iframe link Brightcove gives you in the publishing dialog.'
+        'Player URLs that include the account ID, player ID, and a videoId or playlistId: the iframe link Brightcove gives you in the publishing dialog.'
     },
     {
       question: 'Can I embed a Brightcove playlist?',
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

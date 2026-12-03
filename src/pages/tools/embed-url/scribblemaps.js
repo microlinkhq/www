@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.scribblemaps.com',
   metaTitle: 'Scribble Maps Embed Code Generator: Embed Custom Maps',
   metaDescription:
-    'Free Scribble Maps embed code generator. Paste any Scribble Maps URL — get a ready-to-paste embed for custom, annotated maps. No signup.',
+    'Free Scribble Maps embed code generator. Paste any Scribble Maps URL. Get a ready-to-paste embed for custom, annotated maps. No signup.',
   keywords: [
     'embed scribble maps',
     'scribble maps embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Scribble Maps embed code generator',
   heroSubtitle:
-    'Paste any Scribble Maps URL — get a ready-to-paste embed for custom, annotated maps.',
+    'Paste any Scribble Maps URL. Get a ready-to-paste embed for custom, annotated maps.',
   howItWorksHeading: 'How to embed Scribble Maps maps',
   howItWorksSteps: [
     {
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Skip the export and share menus — paste a Scribble Maps link and get working embed HTML instantly.'
+        'Skip the export and share menus. Paste a Scribble Maps link and get working embed HTML instantly.'
     },
     {
       title: 'Built for custom maps',
@@ -93,12 +93,12 @@ const data = {
     {
       question: 'Do my drawings and annotations stay on the embedded map?',
       answer:
-        'Yes — the embed keeps the custom drawings, markers, and annotations from your Scribble Maps map.'
+        'Yes. The embed keeps the custom drawings, markers, and annotations from your Scribble Maps map.'
     },
     {
       question: 'Will the embedded map be responsive?',
       answer:
-        'Yes — the generated code adapts to the width of its container so the map looks right on any device.'
+        'Yes. The generated code adapts to the width of its container so the map looks right on any device.'
     },
     {
       question: 'What if the Scribble Maps map is private?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

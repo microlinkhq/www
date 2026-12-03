@@ -32,7 +32,7 @@ console.log(`Next.js version is: ${version}`)
 
 <Figcaption children='You can combine evaluate with types for data correctness.' />
 
-It can evaluate anything browser compatible in the JavaScript context. A function is serialized to its source before being sent, so it can be as long as you need — but it runs in the page, not in your process, so it can only reach what the page can:
+It can evaluate anything browser compatible in the JavaScript context. A function is serialized to its source before being sent, so it can be as long as you need, but it runs in the page, not in your process, so it can only reach what the page can:
 
 ```js
 const getExcerpt = url =>
@@ -56,4 +56,4 @@ const { excerpt } = await getExcerpt('https://levelup.gitconnected.com/how-to-lo
 console.log(excerpt)
 ```
 
-When the logic outgrows a single expression — clicks, waits, npm packages — reach for [function](/docs/sdk/methods/function), which gives the function full Puppeteer access instead of a page-side evaluation.
+When the logic outgrows a single expression (clicks, waits, npm packages), reach for [function](/docs/sdk/methods/function), which gives the function full Puppeteer access instead of a page-side evaluation.

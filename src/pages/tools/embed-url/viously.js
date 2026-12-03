@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://viously.com',
   metaTitle: 'Viously Embed Code Generator: Embed Viously Videos',
   metaDescription:
-    'Free Viously embed code generator. Paste any Viously URL — get a ready-to-paste player for your hosted video. No signup.',
+    'Free Viously embed code generator. Paste any Viously URL. Get a ready-to-paste player for your hosted video. No signup.',
   keywords: [
     'embed viously',
     'viously embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Viously embed code generator',
   heroSubtitle:
-    'Paste any Viously URL — get a ready-to-paste player for your hosted video, ready for any page.',
+    'Paste any Viously URL. Get a ready-to-paste player for your hosted video, ready for any page.',
   howItWorksHeading: 'How to embed Viously videos',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.kickstarter.com/projects/elanlee/exploding-kittens',
   metaTitle: 'Kickstarter Embed Code Generator: Embed Projects & Videos',
   metaDescription:
-    'Free Kickstarter embed code generator. Paste any project URL — get a ready-to-paste embed for the pitch video or a project widget with funding stats. No signup.',
+    'Free Kickstarter embed code generator. Paste any project URL. Get a ready-to-paste embed for the pitch video or a project widget with funding stats. No signup.',
   keywords: [
     'embed kickstarter',
     'kickstarter embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Kickstarter embed code generator',
   heroSubtitle:
-    'Paste any Kickstarter project URL — get a ready-to-paste embed for the pitch video or a project widget with funding stats.',
+    'Paste any Kickstarter project URL. Get a ready-to-paste embed for the pitch video or a project widget with funding stats.',
   howItWorksHeading: 'How to embed a Kickstarter project',
   howItWorksSteps: [
     {
       title: 'Paste a Kickstarter link',
       description:
-        'Copy any kickstarter.com/projects URL — campaign pages, pitch videos, and project widgets.'
+        'Copy any kickstarter.com/projects URL: campaign pages, pitch videos, and project widgets.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

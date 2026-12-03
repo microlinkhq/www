@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://znipe.tv',
   metaTitle: 'Znipe.tv Embed Code Generator: Embed Esports Video Streams',
   metaDescription:
-    'Free Znipe.tv embed code generator. Paste any Znipe.tv URL — get a ready-to-paste embed for multi-angle and on-demand esports video streams. No signup.',
+    'Free Znipe.tv embed code generator. Paste any Znipe.tv URL. Get a ready-to-paste embed for multi-angle and on-demand esports video streams. No signup.',
   keywords: [
     'embed znipe',
     'znipe embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Znipe.tv embed code generator',
   heroSubtitle:
-    'Paste any Znipe.tv URL — get a ready-to-paste embed for multi-angle and on-demand esports video streams.',
+    'Paste any Znipe.tv URL. Get a ready-to-paste embed for multi-angle and on-demand esports video streams.',
   howItWorksHeading: 'How to embed Znipe.tv streams',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

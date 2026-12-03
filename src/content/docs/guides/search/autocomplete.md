@@ -39,5 +39,5 @@ page.results
 
 ## See also
 
-- <Link href='/docs/guides/search/search' children='Web Search' /> — run the expanded queries as full web searches.
-- <Link href='/docs/guides/search/patterns' children='Integration patterns' /> — query expansion and vertical routing workflows.
+- <Link href='/docs/guides/search/search' children='Web Search' />: run the expanded queries as full web searches.
+- <Link href='/docs/guides/search/patterns' children='Integration patterns' />: query expansion and vertical routing workflows.

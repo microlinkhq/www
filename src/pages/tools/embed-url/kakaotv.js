@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://tv.kakao.com/channel/3089974/cliplink/406384573',
   metaTitle: 'Kakao TV Embed Code Generator: Embed Videos, Live & Clips',
   metaDescription:
-    'Free Kakao TV embed code generator. Paste any tv.kakao.com URL — get a ready-to-paste player for videos, live streams, and clips, or a preview card. No signup.',
+    'Free Kakao TV embed code generator. Paste any tv.kakao.com URL. Get a ready-to-paste player for videos, live streams, and clips, or a preview card. No signup.',
   keywords: [
     'embed kakao tv',
     'kakao tv embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Kakao TV embed code generator',
   heroSubtitle:
-    'Paste any Kakao TV URL — get a ready-to-paste player for videos, live streams, and clips.',
+    'Paste any Kakao TV URL. Get a ready-to-paste player for videos, live streams, and clips.',
   howItWorksHeading: 'How to embed a Kakao TV video',
   howItWorksSteps: [
     {
       title: 'Paste a Kakao TV link',
       description:
-        'Copy any tv.kakao.com URL — channel videos, live streams, and clip links.'
+        'Copy any tv.kakao.com URL: channel videos, live streams, and clip links.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Videos, live & clips',
       description:
-        'Works with Kakao TV original shows, live broadcasts, and clip links — the tool handles the tv.kakao.com URL formats.'
+        'Works with Kakao TV original shows, live broadcasts, and clip links. The tool handles the tv.kakao.com URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

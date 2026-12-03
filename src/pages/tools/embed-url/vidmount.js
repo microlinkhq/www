@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://vidmount.com',
   metaTitle: 'VidMount Embed Code Generator: Embed VidMount Videos',
   metaDescription:
-    'Free VidMount embed code generator. Paste any VidMount URL — get a ready-to-paste video player you can drop into any page. No signup.',
+    'Free VidMount embed code generator. Paste any VidMount URL. Get a ready-to-paste video player you can drop into any page. No signup.',
   keywords: [
     'embed vidmount',
     'vidmount embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'VidMount embed code generator',
   heroSubtitle:
-    'Paste any VidMount URL — get a ready-to-paste video player you can drop into a blog, docs, or any CMS.',
+    'Paste any VidMount URL. Get a ready-to-paste video player you can drop into a blog, docs, or any CMS.',
   howItWorksHeading: 'How to embed VidMount videos',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

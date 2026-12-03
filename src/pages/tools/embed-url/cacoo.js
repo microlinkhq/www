@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://cacoo.com/diagrams/00e77f4dc9973517',
   metaTitle: 'Cacoo Embed Code Generator: Embed Diagrams & Flowcharts',
   metaDescription:
-    'Free Cacoo embed code generator. Paste any Cacoo diagram URL — get ready-to-paste embed HTML for flowcharts, wireframes, and diagrams. No signup.',
+    'Free Cacoo embed code generator. Paste any Cacoo diagram URL. Get ready-to-paste embed HTML for flowcharts, wireframes, and diagrams. No signup.',
   keywords: [
     'embed cacoo',
     'cacoo embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Cacoo embed code generator',
   heroSubtitle:
-    'Paste any Cacoo diagram URL — get ready-to-paste embed HTML for flowcharts, wireframes, and diagrams.',
+    'Paste any Cacoo diagram URL. Get ready-to-paste embed HTML for flowcharts, wireframes, and diagrams.',
   howItWorksHeading: 'How to embed Cacoo diagrams',
   howItWorksSteps: [
     {
       title: 'Paste a Cacoo link',
       description:
-        'Copy a public diagram link from cacoo.com — flowcharts, wireframes, mind maps, and other diagrams.'
+        'Copy a public diagram link from cacoo.com: flowcharts, wireframes, mind maps, and other diagrams.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'All Cacoo diagrams',
       description:
-        'Works with flowcharts, wireframes, mind maps, network diagrams, and more — any public Cacoo diagram URL.'
+        'Works with flowcharts, wireframes, mind maps, network diagrams, and more: any public Cacoo diagram URL.'
     },
     {
       title: 'Customizable preview card',
@@ -71,7 +71,7 @@ const data = {
     {
       title: 'Flowcharts, wireframes & diagrams',
       description:
-        'Flowcharts, wireframes, mind maps, and network diagrams — Cacoo diagram types embed the same way.'
+        'Flowcharts, wireframes, mind maps, and network diagrams: Cacoo diagram types embed the same way.'
     },
     {
       title: 'Preview card fallback',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://miro.com/app/board/o9J_kkQxX78=/',
   metaTitle: 'Miro Embed Code Generator: Embed Boards & Whiteboards',
   metaDescription:
-    'Free Miro embed code generator. Paste any Miro board URL — get a ready-to-paste iframe for interactive whiteboards, diagrams, and templates. No signup.',
+    'Free Miro embed code generator. Paste any Miro board URL. Get a ready-to-paste iframe for interactive whiteboards, diagrams, and templates. No signup.',
   keywords: [
     'embed miro',
     'miro embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Miro embed code generator',
   heroSubtitle:
-    'Paste any Miro board URL — get a ready-to-paste iframe for interactive whiteboards, diagrams, and templates.',
+    'Paste any Miro board URL. Get a ready-to-paste iframe for interactive whiteboards, diagrams, and templates.',
   howItWorksHeading: 'How to embed a Miro board',
   howItWorksSteps: [
     {
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'All Miro boards',
       description:
-        'Works with whiteboards, diagrams, and Miroverse templates — the tool handles Miro board URL formats.'
+        'Works with whiteboards, diagrams, and Miroverse templates. The tool handles Miro board URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

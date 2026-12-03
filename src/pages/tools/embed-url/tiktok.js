@@ -33,7 +33,7 @@ const FEATURES_LIST = [
   {
     title: 'Any TikTok link format',
     description:
-      'Regular videos, trending videos, and user profiles — paste any TikTok URL format and get working embed HTML.'
+      'Regular videos, trending videos, and user profiles. Paste any TikTok URL format and get working embed HTML.'
   },
   {
     title: 'Preview card fallback',
@@ -47,7 +47,7 @@ const HOW_IT_WORKS = [
     icon: Globe,
     title: 'Paste a TikTok link',
     description:
-      'Copy any TikTok video URL from the app or browser — regular videos, trending clips, or profile links.'
+      'Copy any TikTok video URL from the app or browser: regular videos, trending clips, or profile links.'
   },
   {
     icon: Code,
@@ -79,7 +79,7 @@ const REASON_TO_USE = [
     description: (
       <>
         Switch to Card mode to get a styled preview with thumbnail and creator
-        info. Customize colors, fonts, and layout — or use the{' '}
+        info. Customize colors, fonts, and layout, or use the{' '}
         <Link href='/tools/embed-url'>full embed tool</Link> for advanced
         options.
       </>
@@ -109,7 +109,7 @@ const FAQ_QUESTIONS = [
   },
   {
     question: 'Is the TikTok embed generator free?',
-    answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. TikTok embeds are resolved instantly from cache after the first request.`
+    answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. TikTok embeds are resolved instantly from cache after the first request.`
   }
 ]
 
@@ -140,7 +140,7 @@ const Hero = () => (
         maxWidth: layout.large
       })}
     >
-      Paste any TikTok URL — get a ready-to-paste embed or custom preview card.
+      Paste any TikTok URL. Get a ready-to-paste embed or custom preview card.
     </Caption>
   </Flex>
 )
@@ -149,7 +149,7 @@ export const Head = () => (
   <Meta
     title='TikTok Embed Code Generator: Embed TikTok Videos'
     noSuffix
-    description='Free TikTok embed code generator. Paste any TikTok URL — get a ready-to-paste embed for videos and profiles. No signup, no API key.'
+    description='Free TikTok embed code generator. Paste any TikTok URL. Get a ready-to-paste embed for videos and profiles. No signup, no API key.'
     robots={embedRobots('tiktok')}
     structured={[
       {
@@ -212,7 +212,7 @@ export const Head = () => (
             name: 'Is the TikTok embed generator free?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. TikTok embeds are resolved instantly from cache after the first request.`
+              text: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. TikTok embeds are resolved instantly from cache after the first request.`
             }
           }
         ]
@@ -255,7 +255,7 @@ const TikTokEmbedPage = () => (
       }
       caption={
         <>
-          Powered by the <Link href='/embed'>Microlink Embed API</Link> — the
+          Powered by the <Link href='/embed'>Microlink Embed API</Link>, the
           same infrastructure handling embeds at scale.
         </>
       }

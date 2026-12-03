@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://screen9.com',
   metaTitle: 'Screen9 Embed Code Generator: Embed Business Video',
   metaDescription:
-    'Free Screen9 embed code generator. Paste any Screen9 URL — get a ready-to-paste player for hosted business video. No signup, no API key.',
+    'Free Screen9 embed code generator. Paste any Screen9 URL. Get a ready-to-paste player for hosted business video. No signup, no API key.',
   keywords: [
     'embed screen9',
     'screen9 embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Screen9 embed code generator',
   heroSubtitle:
-    'Paste any Screen9 URL — get a ready-to-paste player for hosted business video.',
+    'Paste any Screen9 URL. Get a ready-to-paste player for hosted business video.',
   howItWorksHeading: 'How to embed Screen9 video',
   howItWorksSteps: [
     {
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Skip digging through the Screen9 dashboard for embed snippets — paste a link and get working HTML instantly.'
+        'Skip digging through the Screen9 dashboard for embed snippets. Paste a link and get working HTML instantly.'
     },
     {
       title: 'Built for business video',
@@ -98,7 +98,7 @@ const data = {
     {
       question: 'Will the embedded player be responsive?',
       answer:
-        'Yes — the generated code adapts to the width of its container so the player looks right on any device.'
+        'Yes. The generated code adapts to the width of its container so the player looks right on any device.'
     },
     {
       question: 'What if the Screen9 video is private or restricted?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

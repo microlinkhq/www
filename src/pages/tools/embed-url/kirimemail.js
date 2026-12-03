@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://kirim.email',
   metaTitle: 'Kirim.Email Embed Code Generator: Embed Newsletters & Forms',
   metaDescription:
-    'Free Kirim.Email embed code generator. Paste any Kirim.Email URL — get a ready-to-paste embed for newsletters and subscription forms. No signup.',
+    'Free Kirim.Email embed code generator. Paste any Kirim.Email URL. Get a ready-to-paste embed for newsletters and subscription forms. No signup.',
   keywords: [
     'embed kirim email',
     'kirim email embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Kirim.Email embed code generator',
   heroSubtitle:
-    'Paste any Kirim.Email URL — get a ready-to-paste embed for newsletters and subscription forms.',
+    'Paste any Kirim.Email URL. Get a ready-to-paste embed for newsletters and subscription forms.',
   howItWorksHeading: 'How to embed Kirim.Email content',
   howItWorksSteps: [
     {
       title: 'Paste a Kirim.Email link',
       description:
-        'Copy any Kirim.Email URL — a newsletter or subscription form.'
+        'Copy any Kirim.Email URL: a newsletter or subscription form.'
     },
     {
       title: 'Get the embed code',
@@ -115,7 +115,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

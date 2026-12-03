@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Nasjonalbiblioteket Embed Code Generator: Embed Digitized Books & Media',
   metaDescription:
-    'Free Nasjonalbiblioteket embed code generator. Paste any nb.no URL — get a ready-to-paste embed for digitized books, photos, and media. No signup.',
+    'Free Nasjonalbiblioteket embed code generator. Paste any nb.no URL. Get a ready-to-paste embed for digitized books, photos, and media. No signup.',
   keywords: [
     'embed nasjonalbiblioteket',
     'nasjonalbiblioteket embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Nasjonalbiblioteket embed code generator',
   heroSubtitle:
-    'Paste any nb.no URL — get a ready-to-paste embed for digitized books, photos, and media from the National Library of Norway.',
+    'Paste any nb.no URL. Get a ready-to-paste embed for digitized books, photos, and media from the National Library of Norway.',
   howItWorksHeading: 'How to embed Nasjonalbiblioteket content',
   howItWorksSteps: [
     {
@@ -98,7 +98,7 @@ const data = {
     {
       question: 'Can I use these embeds in research articles?',
       answer:
-        'Yes — paste the generated HTML into your blog, CMS, or academic page to showcase primary sources.'
+        'Yes. Paste the generated HTML into your blog, CMS, or academic page to showcase primary sources.'
     },
     {
       question: 'What if the Nasjonalbiblioteket item is restricted?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://observablehq.com/@d3/bar-chart-transitions',
   metaTitle: 'Observable Embed Code Generator: Embed Notebooks & D3 Charts',
   metaDescription:
-    'Free Observable embed code generator. Paste any Observable URL — get a ready-to-paste iframe for interactive notebooks, D3 charts, and data visualizations. No signup.',
+    'Free Observable embed code generator. Paste any Observable URL. Get a ready-to-paste iframe for interactive notebooks, D3 charts, and data visualizations. No signup.',
   keywords: [
     'embed observable',
     'observable embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Observable embed code generator',
   heroSubtitle:
-    'Paste any Observable URL — get a ready-to-paste iframe for interactive notebooks, D3 charts, and data visualizations.',
+    'Paste any Observable URL. Get a ready-to-paste iframe for interactive notebooks, D3 charts, and data visualizations.',
   howItWorksHeading: 'How to embed an Observable notebook',
   howItWorksSteps: [
     {
       title: 'Paste an Observable link',
       description:
-        'Copy any observablehq.com URL — interactive notebooks, D3 charts, and data visualizations.'
+        'Copy any observablehq.com URL: interactive notebooks, D3 charts, and data visualizations.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Keeps notebooks interactive',
       description:
-        'Embedded notebooks stay live and reactive — readers can interact with the visualization, not just view a screenshot.'
+        'Embedded notebooks stay live and reactive. Readers can interact with the visualization, not just view a screenshot.'
     },
     {
       title: 'Customizable preview card',
@@ -71,7 +71,7 @@ const data = {
     {
       title: 'Notebooks, charts & data viz',
       description:
-        'Works with full notebooks and individual cells — D3 charts, maps, and exploratory data visualizations all embed cleanly.'
+        'Works with full notebooks and individual cells. D3 charts, maps, and exploratory data visualizations all embed cleanly.'
     },
     {
       title: 'Preview card fallback',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

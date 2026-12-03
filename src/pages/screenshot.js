@@ -204,8 +204,8 @@ const ScreenshotPage = () => {
         caption={
           <>
             No more servers to maintain, load balancers, or paying for capacity
-            you don’t use — spend more time building, less time configuring,
-            with easy integration via{' '}
+            you don’t use. Spend more time building, less time configuring, with
+            easy integration via{' '}
             <Link href='/docs/guides/screenshot'>a single REST API</Link>.
           </>
         }

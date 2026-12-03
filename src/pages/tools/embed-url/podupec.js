@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://pod.u-pec.fr',
   metaTitle: 'Pod UPEC Embed Code Generator: Embed Lecture Videos & Podcasts',
   metaDescription:
-    'Free Pod UPEC embed code generator. Paste any pod.u-pec.fr URL — get a ready-to-paste player for lecture videos and podcasts from Université Paris-Est Créteil. No signup.',
+    'Free Pod UPEC embed code generator. Paste any pod.u-pec.fr URL. Get a ready-to-paste player for lecture videos and podcasts from Université Paris-Est Créteil. No signup.',
   keywords: [
     'embed pod upec',
     'pod upec embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Pod UPEC embed code generator',
   heroSubtitle:
-    'Paste any pod.u-pec.fr URL — get a ready-to-paste player for lecture recordings and academic podcasts from Université Paris-Est Créteil.',
+    'Paste any pod.u-pec.fr URL. Get a ready-to-paste player for lecture recordings and academic podcasts from Université Paris-Est Créteil.',
   howItWorksHeading: 'How to embed Pod UPEC content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

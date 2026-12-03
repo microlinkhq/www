@@ -44,7 +44,7 @@ const Examples = () => (
   <Section id='examples'>
     <SectionHeader
       title='See it run.'
-      caption='Real calls, real responses — switch products without changing shape.'
+      caption='Real calls, real responses. Switch products without changing shape.'
     />
     <Box
       css={theme({

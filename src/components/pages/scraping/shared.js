@@ -12,13 +12,13 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 export const META = {
   title: 'Web Scraping API: Structured Data Extraction',
   description:
-    'Extract structured JSON from any URL. Declare CSS-selector rules, render JavaScript pages when needed, and get typed fields back — links, emails, markdown, images, or a custom shape.'
+    'Extract structured JSON from any URL. Declare CSS-selector rules, render JavaScript pages when needed, and get typed fields back: links, emails, markdown, images, or a custom shape.'
 }
 
 export const HERO = {
   title: 'Web Scraping',
   description:
-    'Turn any URL into structured JSON. Point CSS selectors at the fields you need — Microlink fetches the page, runs a browser when the content is client-rendered, and returns typed data.'
+    'Turn any URL into structured JSON. Point CSS selectors at the fields you need. Microlink fetches the page, runs a browser when the content is client-rendered, and returns typed data.'
 }
 
 export const OVERVIEW = {
@@ -29,10 +29,9 @@ export const OVERVIEW = {
       <Link href='/docs/api/parameters/url'>url</Link> and a{' '}
       <Link href='/docs/api/parameters/data'>data</Link> schema. Each key in
       that schema becomes a field in the response; each rule tells Microlink how
-      to pull that field from the page — a CSS selector, an attribute, a type,
-      or a list. The API returns clean JSON: absolute URLs, typed images with
-      size and dimensions, validated emails, or Markdown of the content you
-      scoped.
+      to pull that field from the page: a CSS selector, an attribute, a type, or
+      a list. The API returns clean JSON: absolute URLs, typed images with size
+      and dimensions, validated emails, or Markdown of the content you scoped.
     </>
   ),
   bullets: [
@@ -164,7 +163,7 @@ export const EXAMPLES = {
     {
       id: 'text',
       title: 'Page to text',
-      description: 'Plain text from a selector — no markup noise.',
+      description: 'Plain text from a selector, no markup noise.',
       snippet: sdkExample(`const text = await microlink.text(url, {
   selector: 'article'
 })`)
@@ -198,7 +197,7 @@ export const RELATED_USE_CASES = {
 export const FAQ_ITEMS = faqFromItems([
   {
     question: 'How does Microlink scrape a page?',
-    text: 'You send a url and a data schema of CSS-selector rules. Microlink fetches the page — with headless Chrome when JavaScript must run — applies each rule, and returns typed JSON for the fields you declared.'
+    text: 'You send a url and a data schema of CSS-selector rules. Microlink fetches the page (with headless Chrome when JavaScript must run), applies each rule, and returns typed JSON for the fields you declared.'
   },
   {
     question: 'Can I scrape JavaScript-rendered pages?',
@@ -206,7 +205,7 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'What is the difference between a custom data rule and a preset?',
-    text: 'A custom data object lets you shape any JSON you need. Presets like links, emails, and markdown are fixed shapes over the same engine — use them when they match, and a custom schema when they do not.'
+    text: 'A custom data object lets you shape any JSON you need. Presets like links, emails, and markdown are fixed shapes over the same engine. Use them when they match, and a custom schema when they do not.'
   },
   {
     question: 'Does scraping work on the free plan?',

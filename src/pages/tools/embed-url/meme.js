@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://meme.com',
   metaTitle: 'Meme Embed Code Generator: Embed Memes & Images',
   metaDescription:
-    'Free Meme embed code generator. Paste any meme URL — get a ready-to-paste embed for memes and images. No signup.',
+    'Free Meme embed code generator. Paste any meme URL. Get a ready-to-paste embed for memes and images. No signup.',
   keywords: [
     'embed meme',
     'meme embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Meme embed code generator',
   heroSubtitle:
-    'Paste any meme URL — get a ready-to-paste embed for memes and images you can drop into any page.',
+    'Paste any meme URL. Get a ready-to-paste embed for memes and images you can drop into any page.',
   howItWorksHeading: 'How to embed memes and images',
   howItWorksSteps: [
     {
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

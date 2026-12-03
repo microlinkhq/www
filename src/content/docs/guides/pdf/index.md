@@ -126,14 +126,14 @@ See the <Link href='/docs/api/basics/authentication' children='authentication' /
 
 Pick the next step based on the result you want:
 
-- **[Page size and layout](/docs/guides/pdf/page-size-and-layout)** — control paper format, custom dimensions, margins, orientation, scale, and page ranges.
-- **[Page preparation](/docs/guides/pdf/page-preparation)** — choose print or screen CSS, wait for content, click UI elements, and inject CSS before printing.
-- **[Delivery and embedding](/docs/guides/pdf/embedding)** — choose between JSON + CDN URLs and direct PDF responses for downloads and previews.
-- **[Caching and performance](/docs/guides/pdf/caching-and-performance)** — tune freshness, cache behavior, and PDF generation speed.
-- **[Private pages](/docs/guides/pdf/private-pages)** — generate PDFs from logged-in or header-dependent pages safely.
-- **[Troubleshooting](/docs/guides/pdf/troubleshooting)** — fix missing content, wrong layout, timeouts, blocked sites, and plan-related errors.
+- **[Page size and layout](/docs/guides/pdf/page-size-and-layout)**: control paper format, custom dimensions, margins, orientation, scale, and page ranges.
+- **[Page preparation](/docs/guides/pdf/page-preparation)**: choose print or screen CSS, wait for content, click UI elements, and inject CSS before printing.
+- **[Delivery and embedding](/docs/guides/pdf/embedding)**: choose between JSON + CDN URLs and direct PDF responses for downloads and previews.
+- **[Caching and performance](/docs/guides/pdf/caching-and-performance)**: tune freshness, cache behavior, and PDF generation speed.
+- **[Private pages](/docs/guides/pdf/private-pages)**: generate PDFs from logged-in or header-dependent pages safely.
+- **[Troubleshooting](/docs/guides/pdf/troubleshooting)**: fix missing content, wrong layout, timeouts, blocked sites, and plan-related errors.
 
 ## See also
 
-- <Link href='/docs/guides/screenshot' children='Screenshot' /> — if you need an image of the page instead of a printable document.
-- <Link href='/docs/guides/metadata' children='Metadata' /> — if you need link preview data alongside or instead of a PDF.
+- <Link href='/docs/guides/screenshot' children='Screenshot' />: if you need an image of the page instead of a printable document.
+- <Link href='/docs/guides/metadata' children='Metadata' />: if you need link preview data alongside or instead of a PDF.

@@ -18,7 +18,7 @@ const php = {
   meta: {
     title: 'PHP HTML to PDF API without dompdf or mPDF',
     description:
-      'Convert any URL to a pixel-perfect PDF in PHP with one HTTP request — no dompdf, no wkhtmltopdf. Works with Laravel, Symfony and WordPress.',
+      'Convert any URL to a pixel-perfect PDF in PHP with one HTTP request. No dompdf, no wkhtmltopdf. Works with Laravel, Symfony and WordPress.',
     image: OG_IMAGE,
     structured: [
       {
@@ -28,7 +28,7 @@ const php = {
         headline: 'HTML to PDF API for PHP',
         name: 'HTML to PDF API for PHP',
         description:
-          'A developer guide to converting web pages to PDF programmatically in PHP over the Microlink REST API — request, convert, framework integration, and deployment without running dompdf, wkhtmltopdf, or a headless browser.',
+          'A developer guide to converting web pages to PDF programmatically in PHP over the Microlink REST API: request, convert, framework integration, and deployment without running dompdf, wkhtmltopdf, or a headless browser.',
         url: PAGE_URL,
         image: OG_IMAGE,
         inLanguage: 'en',
@@ -134,7 +134,7 @@ const php = {
       </>
     ),
     subtitle:
-      'Convert any URL into a pixel-perfect PDF with one HTTP request in PHP — no dompdf, no headless Chrome, no servers to maintain.',
+      'Convert any URL into a pixel-perfect PDF with one HTTP request in PHP. No dompdf, no headless Chrome, no servers to maintain.',
     primaryCta: { label: 'Get your free API key', cta: 'pdf-php:primary' },
     secondaryCta: {
       label: 'Read the docs',
@@ -149,12 +149,12 @@ const php = {
       </>
     ),
     caption:
-      'No Composer package and no rendering library — the Microlink REST API turns any URL into a hosted PDF with a single HTTP GET. Here it is with file_get_contents and the cURL extension that ship with PHP.',
+      'No Composer package and no rendering library. The Microlink REST API turns any URL into a hosted PDF with a single HTTP GET. Here it is with file_get_contents and the cURL extension that ship with PHP.',
     steps: [
       {
         title: 'Convert any URL',
         description:
-          'A one-liner with file_get_contents — no Composer package to add. Point it at a page and read the hosted document URL from the JSON response.',
+          'A one-liner with file_get_contents. No Composer package to add. Point it at a page and read the hosted document URL from the JSON response.',
         code: {
           language: 'php',
           title: 'convert.php',
@@ -260,7 +260,7 @@ file_put_contents('document.pdf', file_get_contents($pdf));`
       </>
     ),
     caption:
-      'A route, a controller, or a shortcode — the same request becomes your ' +
+      'A route, a controller, or a shortcode: the same request becomes your ' +
       'own PDF endpoint, perfect for invoice downloads, packing slips, and ' +
       'report links in Laravel, Symfony, or WordPress.',
     examples: [
@@ -378,7 +378,7 @@ header('Location: ' . $res['data']['pdf']['url']);`
         heading: 'Self-hosted PDF tooling',
         points: [
           'dompdf & mPDF never execute JavaScript, so dynamic pages render blank',
-          'Limited modern CSS — flexbox and grid layouts break or misalign',
+          'Limited modern CSS: flexbox and grid layouts break or misalign',
           'Snappy wraps wkhtmltopdf, which is archived upstream',
           'Running headless Chrome next to PHP-FPM stalls workers under load',
           'You build the process pool, queueing, retries and autoscaling',
@@ -389,11 +389,11 @@ header('Location: ' . $res['data']['pdf']['url']);`
         tone: 'positive',
         heading: 'Microlink for PHP',
         points: [
-          'One HTTP request — cURL or file_get_contents, no extension to add',
+          'One HTTP request: cURL or file_get_contents, no extension to add',
           'Runs anywhere: shared hosting, serverless, containers, your laptop',
           'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
           `Sub-second cached responses from ${CDN_EDGES} edge locations`,
-          'A0-A6, Letter, Legal & Tabloid — set with http_build_query',
+          'A0-A6, Letter, Legal & Tabloid (set with http_build_query)',
           'Print stylesheets, custom CSS & DOM interaction on any host'
         ]
       }
@@ -408,7 +408,7 @@ header('Location: ' . $res['data']['pdf']['url']);`
     ),
     caption: (
       <>
-        A REST API that feels native in PHP — one HTTP call, JSON back, and at
+        A REST API that feels native in PHP: one HTTP call, JSON back, and at
         home on any host from shared hosting to a Laravel app. Read the{' '}
         <Link href='/docs/guides/pdf'>PDF guide</Link> to go deeper.
       </>
@@ -422,7 +422,7 @@ header('Location: ' . $res['data']['pdf']['url']);`
       {
         title: 'cURL or file_get_contents',
         description:
-          'Use the bundled cURL extension or a one-line file_get_contents — it is a plain HTTP GET, with no Composer package required.'
+          'Use the bundled cURL extension or a one-line file_get_contents. It is a plain HTTP GET, with no Composer package required.'
       },
       {
         title: 'Framework Friendly',
@@ -432,12 +432,12 @@ header('Location: ' . $res['data']['pdf']['url']);`
       {
         title: 'Runs on Any Host',
         description:
-          'Works on shared hosting, serverless, and containers alike — there are no binaries or system libraries to ship.'
+          'Works on shared hosting, serverless, and containers alike. There are no binaries or system libraries to ship.'
       },
       {
         title: 'Real Browser Rendering',
         description:
-          'Pages render in Headless Chrome, so flexbox, grid, web fonts, and JavaScript all survive — the things dompdf and mPDF silently drop.'
+          'Pages render in Headless Chrome, so flexbox, grid, web fonts, and JavaScript all survive, the things dompdf and mPDF silently drop.'
       },
       {
         title: 'Zero Infrastructure',
@@ -489,12 +489,12 @@ header('Location: ' . $res['data']['pdf']['url']);`
         answer: (
           <>
             <div>
-              No. It is a plain HTTP request to the Microlink API — there is no
+              No. It is a plain HTTP request to the Microlink API. There is no
               rendering library to install and no Chromium to download. The
               Headless Chrome fleet runs on Microlink's side.
             </div>
             <div>
-              That also means JavaScript-heavy pages render correctly — unlike
+              That also means JavaScript-heavy pages render correctly, unlike
               dompdf or mPDF, which never execute scripts.
             </div>
           </>
@@ -505,7 +505,7 @@ header('Location: ' . $res['data']['pdf']['url']);`
         answer: (
           <>
             <div>
-              Yes. There is nothing to compile and no Composer package to add —
+              Yes. There is nothing to compile and no Composer package to add:
               the cURL extension ships with virtually every PHP install, and{' '}
               <code>file_get_contents</code> covers the rest wherever{' '}
               <code>allow_url_fopen</code> is enabled.
@@ -538,7 +538,7 @@ header('Location: ' . $res['data']['pdf']['url']);`
             <div>
               Yes. Because it is just an HTTP call, it drops into a Laravel
               route, a Symfony controller, or a WordPress shortcode in a few
-              lines — see the tabs above, or the{' '}
+              lines. See the tabs above, or the{' '}
               <Link href='/docs/guides/pdf'>PDF guide</Link>.
             </div>
           </>
@@ -579,8 +579,8 @@ header('Location: ' . $res['data']['pdf']['url']);`
               request rather than hundreds of megabytes of RAM per document.
             </div>
             <div>
-              The request is still synchronous, so for bulk jobs queue it —
-              Laravel jobs, a Symfony messenger handler, or WP-Cron — and cached
+              The request is still synchronous, so for bulk jobs queue it
+              (Laravel jobs, a Symfony messenger handler, or WP-Cron) and cached
               documents come back sub-second on repeat conversions.
             </div>
           </>

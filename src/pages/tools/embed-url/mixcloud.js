@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.mixcloud.com/spartacus/party-time/',
   metaTitle: 'Mixcloud Embed Code Generator: Embed DJ Mixes & Radio Shows',
   metaDescription:
-    'Free Mixcloud embed code generator. Paste any Mixcloud URL — get a ready-to-paste player for DJ mixes, radio shows, and podcasts. No signup.',
+    'Free Mixcloud embed code generator. Paste any Mixcloud URL. Get a ready-to-paste player for DJ mixes, radio shows, and podcasts. No signup.',
   keywords: [
     'embed mixcloud',
     'mixcloud embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Mixcloud embed code generator',
   heroSubtitle:
-    'Paste any Mixcloud URL — get a ready-to-paste player for DJ mixes, radio shows, and podcasts.',
+    'Paste any Mixcloud URL. Get a ready-to-paste player for DJ mixes, radio shows, and podcasts.',
   howItWorksHeading: 'How to embed a Mixcloud mix',
   howItWorksSteps: [
     {
       title: 'Paste a Mixcloud link',
       description:
-        'Copy any mixcloud.com URL — DJ mixes, radio shows, and podcasts.'
+        'Copy any mixcloud.com URL: DJ mixes, radio shows, and podcasts.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'All Mixcloud content',
       description:
-        'Works with DJ mixes, radio shows, and podcasts — the tool handles all Mixcloud URL formats.'
+        'Works with DJ mixes, radio shows, and podcasts. The tool handles all Mixcloud URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -71,7 +71,7 @@ const data = {
     {
       title: 'Mixes, shows & podcasts',
       description:
-        'Hour-long DJ sets, weekly radio shows, and podcast episodes — all Mixcloud content types work.'
+        'Hour-long DJ sets, weekly radio shows, and podcast episodes. All Mixcloud content types work.'
     },
     {
       title: 'Preview card fallback',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

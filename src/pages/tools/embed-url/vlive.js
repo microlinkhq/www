@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://vlive.tv',
   metaTitle: 'V LIVE Embed Code Generator: Embed V LIVE Broadcasts',
   metaDescription:
-    'Free V LIVE embed code generator. Paste any V LIVE URL — get a ready-to-paste player for broadcasts and videos. No signup.',
+    'Free V LIVE embed code generator. Paste any V LIVE URL. Get a ready-to-paste player for broadcasts and videos. No signup.',
   keywords: [
     'embed vlive',
     'vlive embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'V LIVE embed code generator',
   heroSubtitle:
-    'Paste any V LIVE URL — get a ready-to-paste player for celebrity broadcasts and videos.',
+    'Paste any V LIVE URL. Get a ready-to-paste player for celebrity broadcasts and videos.',
   howItWorksHeading: 'How to embed V LIVE videos',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

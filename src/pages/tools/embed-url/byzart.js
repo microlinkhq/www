@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://byzart.eu/archives/426',
   metaTitle: 'BYZART Embed Code Generator: Embed Byzantine Art Archive Items',
   metaDescription:
-    'Free BYZART embed code generator. Paste a byzart.eu archive link — get a ready-to-paste preview card for Byzantine art photos, exhibitions, and records. No signup.',
+    'Free BYZART embed code generator. Paste a byzart.eu archive link. Get a ready-to-paste preview card for Byzantine art photos, exhibitions, and records. No signup.',
   keywords: [
     'embed byzart',
     'byzart embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'BYZART embed code generator',
   heroSubtitle:
-    'Paste a BYZART archive URL — get a ready-to-paste preview card for Byzantine art photos, exhibitions, and archive records.',
+    'Paste a BYZART archive URL. Get a ready-to-paste preview card for Byzantine art photos, exhibitions, and archive records.',
   howItWorksHeading: 'How to embed a BYZART archive item',
   howItWorksSteps: [
     {
       title: 'Paste a BYZART link',
       description:
-        'Copy any byzart.eu URL — a digital exhibition, archive item, or collection page.'
+        'Copy any byzart.eu URL: a digital exhibition, archive item, or collection page.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://heyzine.com/flip-book/c220f02c6b.html',
   metaTitle: 'Heyzine Embed Code Generator: Embed Flipbooks',
   metaDescription:
-    'Free Heyzine embed code generator. Paste any Heyzine flipbook URL — get a ready-to-paste iframe for your page-flip PDF publications. No signup.',
+    'Free Heyzine embed code generator. Paste any Heyzine flipbook URL. Get a ready-to-paste iframe for your page-flip PDF publications. No signup.',
   keywords: [
     'embed heyzine',
     'heyzine embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Heyzine embed code generator',
   heroSubtitle:
-    'Paste any Heyzine flipbook URL — get a ready-to-paste iframe for your interactive page-flip PDF publications.',
+    'Paste any Heyzine flipbook URL. Get a ready-to-paste iframe for your interactive page-flip PDF publications.',
   howItWorksHeading: 'How to embed a Heyzine flipbook',
   howItWorksSteps: [
     {
       title: 'Paste a Heyzine link',
       description:
-        'Copy any heyzine.com flip-book URL — the public reader link to your published flipbook.'
+        'Copy any heyzine.com flip-book URL: the public reader link to your published flipbook.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

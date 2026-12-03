@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Mermaid.ink Embed Code Generator: Embed Mermaid Diagrams as Images',
   metaDescription:
-    'Free Mermaid.ink embed code generator. Paste any mermaid.ink URL — get a ready-to-paste embed for flowcharts, sequence diagrams, gantt charts, and more. No signup.',
+    'Free Mermaid.ink embed code generator. Paste any mermaid.ink URL. Get a ready-to-paste embed for flowcharts, sequence diagrams, gantt charts, and more. No signup.',
   keywords: [
     'embed mermaid ink',
     'mermaid ink embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Mermaid.ink embed code generator',
   heroSubtitle:
-    'Paste any Mermaid.ink URL — get a ready-to-paste embed for Mermaid diagrams rendered as shareable images: Flowcharts, sequence diagrams, gantt charts, and more.',
+    'Paste any Mermaid.ink URL. Get a ready-to-paste embed for Mermaid diagrams rendered as shareable images: Flowcharts, sequence diagrams, gantt charts, and more.',
   howItWorksHeading: 'How to embed Mermaid.ink diagrams',
   howItWorksSteps: [
     {
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.reverbnation.com/scottyandthereverbs',
   metaTitle: 'ReverbNation Embed Code Generator: Embed Songs & Artist Profiles',
   metaDescription:
-    'Free ReverbNation embed code generator. Paste any ReverbNation URL — get a ready-to-paste player widget for songs and independent artist profiles. No signup.',
+    'Free ReverbNation embed code generator. Paste any ReverbNation URL. Get a ready-to-paste player widget for songs and independent artist profiles. No signup.',
   keywords: [
     'embed reverbnation',
     'reverbnation embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'ReverbNation embed code generator',
   heroSubtitle:
-    'Paste any ReverbNation URL — get a ready-to-paste player widget for songs and independent artist profiles.',
+    'Paste any ReverbNation URL. Get a ready-to-paste player widget for songs and independent artist profiles.',
   howItWorksHeading: 'How to embed ReverbNation content',
   howItWorksSteps: [
     {
       title: 'Paste a ReverbNation link',
       description:
-        'Copy any reverbnation.com URL — independent artist profiles and song pages.'
+        'Copy any reverbnation.com URL: independent artist profiles and song pages.'
     },
     {
       title: 'Get the embed code',
@@ -71,7 +71,7 @@ const data = {
     {
       title: 'Songs and artist profiles',
       description:
-        'Individual songs and full independent artist profiles — the tool handles ReverbNation URL formats.'
+        'Individual songs and full independent artist profiles. The tool handles ReverbNation URL formats.'
     },
     {
       title: 'Preview card fallback',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

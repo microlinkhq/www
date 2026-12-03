@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://minerva.com',
   metaTitle: 'Minerva Embed Code Generator: Embed Interactive How-To Guides',
   metaDescription:
-    'Free Minerva embed code generator. Paste any Minerva URL — get a ready-to-paste embed for interactive, step-by-step how-to guides and walkthroughs. No signup.',
+    'Free Minerva embed code generator. Paste any Minerva URL. Get a ready-to-paste embed for interactive, step-by-step how-to guides and walkthroughs. No signup.',
   keywords: [
     'embed minerva',
     'minerva embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Minerva embed code generator',
   heroSubtitle:
-    'Paste any Minerva URL — get a ready-to-paste embed for interactive, step-by-step how-to guides and walkthroughs.',
+    'Paste any Minerva URL. Get a ready-to-paste embed for interactive, step-by-step how-to guides and walkthroughs.',
   howItWorksHeading: 'How to embed Minerva guides',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

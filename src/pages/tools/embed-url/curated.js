@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://newsletterfest.curated.co/issues/6',
   metaTitle: 'Curated Embed Code Generator: Embed Newsletter Issues',
   metaDescription:
-    'Free Curated embed code generator. Paste a Curated newsletter issue URL — get a ready-to-paste embed or preview card for the web archive. No signup.',
+    'Free Curated embed code generator. Paste a Curated newsletter issue URL. Get a ready-to-paste embed or preview card for the web archive. No signup.',
   keywords: [
     'embed curated',
     'curated embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Curated embed code generator',
   heroSubtitle:
-    'Paste a Curated newsletter issue URL — get a ready-to-paste embed or preview card for the web archive.',
+    'Paste a Curated newsletter issue URL. Get a ready-to-paste embed or preview card for the web archive.',
   howItWorksHeading: 'How to embed a Curated newsletter issue',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

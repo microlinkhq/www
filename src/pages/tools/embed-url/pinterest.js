@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.pinterest.com/pin/675751119058067486/',
   metaTitle: 'Pinterest Embed Code Generator: Embed Pins, Boards & Profiles',
   metaDescription:
-    'Free Pinterest embed code generator. Paste any Pinterest URL — get a ready-to-paste embed for pins, boards, and profiles. No signup.',
+    'Free Pinterest embed code generator. Paste any Pinterest URL. Get a ready-to-paste embed for pins, boards, and profiles. No signup.',
   keywords: [
     'embed pinterest pin',
     'pinterest embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Pinterest embed code generator',
   heroSubtitle:
-    'Paste any Pinterest URL — get a ready-to-paste embed for pins, boards, and profiles.',
+    'Paste any Pinterest URL. Get a ready-to-paste embed for pins, boards, and profiles.',
   howItWorksHeading: 'How to embed Pinterest content',
   howItWorksSteps: [
     {
       title: 'Paste a Pinterest link',
       description:
-        'Copy any pinterest.com URL — individual pins, boards, or profile pages.'
+        'Copy any pinterest.com URL: individual pins, boards, or profile pages.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'Pins, boards & profiles',
       description:
-        'Works with individual pins, full boards, and profile pages — the tool handles every Pinterest URL format.'
+        'Works with individual pins, full boards, and profile pages. The tool handles every Pinterest URL format.'
     },
     {
       title: 'Customizable preview card',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

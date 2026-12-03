@@ -10,7 +10,7 @@ const data = {
     'https://issuu.com/digital.magazine/docs/arts-collections-volume-1-2024',
   metaTitle: 'Issuu Embed Code Generator: Embed Flipbooks & Magazines',
   metaDescription:
-    'Free Issuu embed code generator. Paste any Issuu URL — get a ready-to-paste flipbook reader for magazines, catalogs, and digital publications. No signup.',
+    'Free Issuu embed code generator. Paste any Issuu URL. Get a ready-to-paste flipbook reader for magazines, catalogs, and digital publications. No signup.',
   keywords: [
     'embed issuu',
     'issuu embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Issuu embed code generator',
   heroSubtitle:
-    'Paste any Issuu URL — get a ready-to-paste flipbook reader for magazines, catalogs, and digital publications.',
+    'Paste any Issuu URL. Get a ready-to-paste flipbook reader for magazines, catalogs, and digital publications.',
   howItWorksHeading: 'How to embed an Issuu publication',
   howItWorksSteps: [
     {
       title: 'Paste an Issuu link',
       description:
-        'Copy any issuu.com publication URL — magazines, catalogs, brochures, and reports.'
+        'Copy any issuu.com publication URL: magazines, catalogs, brochures, and reports.'
     },
     {
       title: 'Get the embed code',
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'Magazines, catalogs & brochures',
       description:
-        'Works with any public Issuu publication — magazines, catalogs, brochures, and reports.'
+        'Works with any public Issuu publication: magazines, catalogs, brochures, and reports.'
     },
     {
       title: 'Preview card fallback',
@@ -103,7 +103,7 @@ const data = {
     {
       question: 'What content can I embed from Issuu?',
       answer:
-        'Any public Issuu publication — magazines, catalogs, brochures, reports, and other flipbooks.'
+        'Any public Issuu publication: magazines, catalogs, brochures, reports, and other flipbooks.'
     },
     {
       question: 'Is the embedded reader interactive?',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

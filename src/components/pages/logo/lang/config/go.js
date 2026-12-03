@@ -15,7 +15,7 @@ const go = {
   meta: {
     title: 'Go Logo API: Get the Logo of Any URL',
     description:
-      'Get the logo of any website in Go with a single HTTP request — markup, BIMI and favicon detection, format and dimensions, brand palette, hotlink-ready. Free to start.',
+      'Get the logo of any website in Go with a single HTTP request: markup, BIMI and favicon detection, format and dimensions, brand palette, hotlink-ready. Free to start.',
     structured: [
       {
         '@context': 'https://schema.org',
@@ -24,7 +24,7 @@ const go = {
         headline: 'Logo API for Go',
         name: 'Logo API for Go',
         description:
-          'A developer guide to getting the logo of any URL programmatically in Go over the Microlink REST API — detection, image metadata, brand palette and hotlink embedding without scraping markup or probing images.',
+          'A developer guide to getting the logo of any URL programmatically in Go over the Microlink REST API: detection, image metadata, brand palette and hotlink embedding without scraping markup or probing images.',
         url: PAGE_URL,
         inLanguage: 'en',
         proficiencyLevel: 'Beginner',
@@ -129,7 +129,7 @@ const go = {
       </>
     ),
     subtitle:
-      'Get the logo behind any URL with one HTTP request in Go — markup, BIMI and favicon detection merged, with format, dimensions and brand palette.',
+      'Get the logo behind any URL with one HTTP request in Go: markup, BIMI and favicon detection merged, with format, dimensions and brand palette.',
     demoAlt: 'Go logo API example',
     primaryCta: { label: 'Get your free API key', cta: 'logo-go:primary' },
     secondaryCta: {
@@ -145,12 +145,12 @@ const go = {
       </>
     ),
     caption:
-      'No module and no scraping — the Microlink REST API detects the best logo for any URL and returns it with a single HTTP GET. Here it is with net/http and encoding/json from the Go standard library.',
+      'No module and no scraping. The Microlink REST API detects the best logo for any URL and returns it with a single HTTP GET. Here it is with net/http and encoding/json from the Go standard library.',
     steps: [
       {
         title: 'Extract any URL',
         description:
-          'A few lines with the standard library — no module to add. Point it at a domain and read the logo from the JSON response.',
+          'A few lines with the standard library, no module to add. Point it at a domain and read the logo from the JSON response.',
         code: {
           language: 'go',
           title: 'main.go',
@@ -191,7 +191,7 @@ func main() {
       {
         title: 'Read the logo fields',
         description:
-          'URL, format, dimensions and byte size come back in one call — everything an img tag or an avatar component needs.',
+          'URL, format, dimensions and byte size come back in one call: everything an img tag or an avatar component needs.',
         code: {
           language: 'go',
           title: 'palette.go',
@@ -231,7 +231,7 @@ func main() {
       {
         title: 'Render JavaScript pages',
         description:
-          'Icons injected by client-side JavaScript only exist after the page renders — prerender in a real browser and they are detected too, still one request.',
+          'Icons injected by client-side JavaScript only exist after the page renders. Prerender in a real browser and they are detected too, still one request.',
         code: {
           language: 'go',
           title: 'spa.go',
@@ -271,7 +271,7 @@ func main() {
       {
         title: 'Hotlink the image directly',
         description:
-          'Add embed=logo.url and the API URL becomes the image itself — drop it into an img tag or a CSS background with no JSON parsing.',
+          'Add embed=logo.url and the API URL becomes the image itself. Drop it into an img tag or a CSS background with no JSON parsing.',
         code: {
           language: 'go',
           title: 'embed.go',
@@ -290,7 +290,7 @@ func main() {
 
   logoURL := "https://api.microlink.io?" + params.Encode()
 
-  // Drop it straight into an <img> tag — no JSON parsing
+  // Drop it straight into an <img> tag, no JSON parsing
   fmt.Printf(\`<img src="%s" alt="stripe logo" />\`, logoURL)
 }`
         }
@@ -305,7 +305,7 @@ func main() {
       </>
     ),
     caption:
-      'A Gin redirect, an Echo proxy, or an avatar worker — the same request becomes your own logo endpoint.',
+      'A Gin redirect, an Echo proxy, or an avatar worker: the same request becomes your own logo endpoint.',
     examples: [
       {
         id: 'gin',
@@ -325,7 +325,7 @@ import (
 func main() {
   r := gin.Default()
 
-  // GET /logo?url=https://stripe.com — redirect to the hotlink-ready image
+  // GET /logo?url=https://stripe.com redirects to the hotlink-ready image
   r.GET("/logo", func(c *gin.Context) {
     params := url.Values{
       "url":   {c.Query("url")},
@@ -358,7 +358,7 @@ import (
 func main() {
   e := echo.New()
 
-  // GET /logo?url=https://stripe.com — proxy the image bytes
+  // GET /logo?url=https://stripe.com proxies the image bytes
   e.GET("/logo", func(c echo.Context) error {
     params := url.Values{
       "url":   {c.QueryParam("url")},
@@ -492,7 +492,7 @@ func main() {
         tone: 'positive',
         heading: 'Microlink for Go',
         points: [
-          'One HTTP request — net/http, no module to add',
+          'One HTTP request: net/http, no module to add',
           'Markup, BIMI and favicon detection merged for you',
           'Format, dimensions and byte size included',
           'Brand palette with WCAG-friendly color pairs',
@@ -511,7 +511,7 @@ func main() {
     ),
     caption: (
       <>
-        A REST API that feels native in Go — one call, JSON back, and at home in
+        A REST API that feels native in Go: one call, JSON back, and at home in
         anything from a CLI to a logo proxy. Read the{' '}
         <Link href='/docs/api/getting-started/overview'>API overview</Link> to
         go deeper.
@@ -521,22 +521,22 @@ func main() {
       {
         title: 'Three Detection Sources',
         description:
-          'Page markup, the BIMI DNS record and the favicon as fallback — the best available asset wins, every time.'
+          'Page markup, the BIMI DNS record and the favicon as fallback: the best available asset wins, every time.'
       },
       {
         title: 'Standard Library Only',
         description:
-          'net/http and encoding/json ship with Go — the examples compile with zero external dependencies.'
+          'net/http and encoding/json ship with Go, so the examples compile with zero external dependencies.'
       },
       {
         title: 'Complete Image Metadata',
         description:
-          'Format, byte size and exact dimensions come with every logo — no HEAD requests or image probing on your side.'
+          'Format, byte size and exact dimensions come with every logo. No HEAD requests or image probing on your side.'
       },
       {
         title: 'Hotlink-Ready',
         description:
-          'The logo comes back as an absolute URL — hotlink it directly, or use embed=logo.url and the API URL is the image.'
+          'The logo comes back as an absolute URL. Hotlink it directly, or use embed=logo.url and the API URL is the image.'
       },
       {
         title: 'Real Browser Detection',
@@ -546,7 +546,7 @@ func main() {
       {
         title: 'Brand Palette',
         description:
-          'Enable palette=true and every detected image gains a dominant-color palette with WCAG-friendly pairs — theme your UI straight from the response.'
+          'Enable palette=true and every detected image gains a dominant-color palette with WCAG-friendly pairs. Theme your UI straight from the response.'
       },
       {
         title: 'Framework Friendly',
@@ -592,8 +592,8 @@ func main() {
         answer: (
           <>
             <div>
-              Microlink walks the page markup — apple-touch-icon, Open Graph and
-              JSON-LD — checks the BIMI record in DNS, and falls back to the
+              Microlink walks the page markup (apple-touch-icon, Open Graph and
+              JSON-LD), checks the BIMI record in DNS, and falls back to the
               favicon. The best available asset wins, with its format and
               dimensions included.
             </div>
@@ -606,7 +606,7 @@ func main() {
           <>
             <div>
               No. The examples use net/http and encoding/json from the Go
-              standard library — they compile with zero external dependencies.
+              standard library, so they compile with zero external dependencies.
             </div>
           </>
         )
@@ -630,7 +630,7 @@ func main() {
           <>
             <div>
               Yes. Add <code>embed=logo.url</code> and the API URL becomes the
-              image itself — use it in an <code>img</code> tag or a CSS
+              image itself. Use it in an <code>img</code> tag or a CSS
               background with no JSON parsing and nothing to store on your side.
             </div>
           </>
@@ -659,7 +659,7 @@ func main() {
           <>
             <div>
               Responses are cached at the edge with a sane default TTL, and you
-              control freshness per request — see the{' '}
+              control freshness per request. See the{' '}
               <Link href='/docs/api/getting-started/overview'>
                 API overview
               </Link>{' '}

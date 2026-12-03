@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://ideamapper.com',
   metaTitle: 'ideaMapper Embed Code Generator: Embed Mind Maps',
   metaDescription:
-    'Free ideaMapper embed code generator. Paste any ideaMapper URL — get a ready-to-paste embed for interactive mind maps and structured documents. No signup.',
+    'Free ideaMapper embed code generator. Paste any ideaMapper URL. Get a ready-to-paste embed for interactive mind maps and structured documents. No signup.',
   keywords: [
     'embed ideamapper',
     'ideamapper embed code',
@@ -21,13 +21,12 @@ const data = {
   ],
   heroTitle: 'ideaMapper embed code generator',
   heroSubtitle:
-    'Paste any ideaMapper URL — get a ready-to-paste embed for interactive mind maps and structured documents.',
+    'Paste any ideaMapper URL. Get a ready-to-paste embed for interactive mind maps and structured documents.',
   howItWorksHeading: 'How to embed ideaMapper content',
   howItWorksSteps: [
     {
       title: 'Paste an ideaMapper link',
-      description:
-        'Copy any ideamapper.com URL — a shared mind map or document.'
+      description: 'Copy any ideamapper.com URL: a shared mind map or document.'
     },
     {
       title: 'Get the embed code',
@@ -45,7 +44,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any ideaMapper link and get working embed HTML — no exporting to an image required.'
+        'Paste any ideaMapper link and get working embed HTML, no exporting to an image required.'
     },
     {
       title: 'Mind maps & documents',
@@ -71,7 +70,7 @@ const data = {
     {
       title: 'Maps & structured docs',
       description:
-        'ideaMapper turns a mind map into a document — both views embed cleanly.'
+        'ideaMapper turns a mind map into a document. Both views embed cleanly.'
     },
     {
       title: 'Preview card fallback',
@@ -116,7 +115,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

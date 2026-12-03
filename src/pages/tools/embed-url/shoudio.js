@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://shoudio.com',
   metaTitle: 'Shoudio Embed Code Generator: Embed Geo-Tagged Audio',
   metaDescription:
-    'Free Shoudio embed code generator. Paste any Shoudio URL — get a ready-to-paste player for location-based audio and soundscapes. No signup.',
+    'Free Shoudio embed code generator. Paste any Shoudio URL. Get a ready-to-paste player for location-based audio and soundscapes. No signup.',
   keywords: [
     'embed shoudio',
     'shoudio embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Shoudio embed code generator',
   heroSubtitle:
-    'Paste any Shoudio URL — get a ready-to-paste player for location-based audio and geo-tagged soundscapes.',
+    'Paste any Shoudio URL. Get a ready-to-paste player for location-based audio and geo-tagged soundscapes.',
   howItWorksHeading: 'How to embed Shoudio audio',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

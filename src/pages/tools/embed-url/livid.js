@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://livid.com',
   metaTitle: 'Livid Embed Code Generator: Embed Pages & Shared Content',
   metaDescription:
-    'Free Livid embed code generator. Paste any Livid URL — get a ready-to-paste embed or preview card for pages and shared content. No signup.',
+    'Free Livid embed code generator. Paste any Livid URL. Get a ready-to-paste embed or preview card for pages and shared content. No signup.',
   keywords: [
     'embed livid',
     'livid embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Livid embed code generator',
   heroSubtitle:
-    'Paste any Livid URL — get a ready-to-paste embed or preview card for pages and shared content.',
+    'Paste any Livid URL. Get a ready-to-paste embed or preview card for pages and shared content.',
   howItWorksHeading: 'How to embed Livid content',
   howItWorksSteps: [
     {
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

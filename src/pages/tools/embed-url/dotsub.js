@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://dotsub.com/view/4ac48fd2-e5e1-4257-908c-31449ec4c8bf',
   metaTitle: 'Dotsub Embed Code Generator: Embed Subtitled Videos',
   metaDescription:
-    'Free Dotsub embed code generator. Paste a Dotsub video URL — get a ready-to-paste player with multilingual subtitles and captions for your site. No signup.',
+    'Free Dotsub embed code generator. Paste a Dotsub video URL. Get a ready-to-paste player with multilingual subtitles and captions for your site. No signup.',
   keywords: [
     'embed dotsub',
     'dotsub embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Dotsub embed code generator',
   heroSubtitle:
-    'Paste a Dotsub video URL — get a ready-to-paste player with multilingual subtitles and captions.',
+    'Paste a Dotsub video URL. Get a ready-to-paste player with multilingual subtitles and captions.',
   howItWorksHeading: 'How to embed a Dotsub video',
   howItWorksSteps: [
     {
       title: 'Paste a Dotsub link',
       description:
-        'Copy a dotsub.com video URL — typically a dotsub.com/view link to a subtitled video.'
+        'Copy a dotsub.com video URL, typically a dotsub.com/view link to a subtitled video.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

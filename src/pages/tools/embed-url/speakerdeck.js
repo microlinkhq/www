@@ -10,7 +10,7 @@ const data = {
     'https://speakerdeck.com/badams/crawling-and-indexing-and-ranking-in-google-in-2024',
   metaTitle: 'Speaker Deck Embed Code Generator: Embed Slide Decks',
   metaDescription:
-    'Free Speaker Deck embed code generator. Paste any Speaker Deck URL — get a ready-to-paste iframe player for slide decks and presentations. No signup.',
+    'Free Speaker Deck embed code generator. Paste any Speaker Deck URL. Get a ready-to-paste iframe player for slide decks and presentations. No signup.',
   keywords: [
     'embed speakerdeck',
     'speakerdeck embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Speaker Deck embed code generator',
   heroSubtitle:
-    'Paste any Speaker Deck URL — get a ready-to-paste iframe player for slide decks and presentations.',
+    'Paste any Speaker Deck URL. Get a ready-to-paste iframe player for slide decks and presentations.',
   howItWorksHeading: 'How to embed a Speaker Deck presentation',
   howItWorksSteps: [
     {
       title: 'Paste a Speaker Deck link',
       description:
-        'Copy any speakerdeck.com presentation URL — the link to a published slide deck.'
+        'Copy any speakerdeck.com presentation URL: the link to a published slide deck.'
     },
     {
       title: 'Get the embed code',
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

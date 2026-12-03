@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://home.wistia.com/medias/e4a27b971d',
   metaTitle: 'Wistia Embed Code Generator: Embed Wistia Videos',
   metaDescription:
-    'Free Wistia embed code generator. Paste any Wistia video URL — get a ready-to-paste player for your business videos, webinars, and demos. No signup.',
+    'Free Wistia embed code generator. Paste any Wistia video URL. Get a ready-to-paste player for your business videos, webinars, and demos. No signup.',
   keywords: [
     'embed wistia',
     'wistia embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Wistia embed code generator',
   heroSubtitle:
-    'Paste any Wistia video URL — get a ready-to-paste player for your business videos, webinars, and product demos.',
+    'Paste any Wistia video URL. Get a ready-to-paste player for your business videos, webinars, and product demos.',
   howItWorksHeading: 'How to embed a Wistia video',
   howItWorksSteps: [
     {
       title: 'Paste a Wistia link',
       description:
-        'Copy a Wistia media page URL from wistia.com — including custom channel domains and share links.'
+        'Copy a Wistia media page URL from wistia.com, including custom channel domains and share links.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

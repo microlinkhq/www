@@ -278,7 +278,7 @@ export const ProviderSubtool = ({
       }
       caption={
         <>
-          Powered by the <Link href='/embed'>Microlink Embed API</Link> — the
+          Powered by the <Link href='/embed'>Microlink Embed API</Link>, the
           same infrastructure handling embeds at scale.
         </>
       }

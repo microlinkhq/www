@@ -10,7 +10,7 @@ const data = {
     'https://audiomack.com/djbabygolo-golo-nation/song/nigerian-afrobeats-summer-mixtape-2024',
   metaTitle: 'Audiomack Embed Code Generator: Embed Songs, Albums & Playlists',
   metaDescription:
-    'Free Audiomack embed code generator. Paste any Audiomack URL — get a ready-to-paste player for songs, albums, and playlists. No signup.',
+    'Free Audiomack embed code generator. Paste any Audiomack URL. Get a ready-to-paste player for songs, albums, and playlists. No signup.',
   keywords: [
     'embed audiomack',
     'audiomack embed code',
@@ -23,12 +23,12 @@ const data = {
   ],
   heroTitle: 'Audiomack embed code generator',
   heroSubtitle:
-    'Paste any Audiomack URL — get a ready-to-paste player for hip-hop and afrobeats songs, albums, and playlists.',
+    'Paste any Audiomack URL. Get a ready-to-paste player for hip-hop and afrobeats songs, albums, and playlists.',
   howItWorksHeading: 'How to embed Audiomack content',
   howItWorksSteps: [
     {
       title: 'Paste an Audiomack link',
-      description: 'Copy any audiomack.com URL — songs, albums, and playlists.'
+      description: 'Copy any audiomack.com URL: songs, albums, and playlists.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'All Audiomack content',
       description:
-        'Works with songs, albums, and playlists — the tool handles all Audiomack URL formats.'
+        'Works with songs, albums, and playlists. The tool handles all Audiomack URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'Songs, albums & playlists',
       description:
-        'Hip-hop, afrobeats, and more — individual songs, full albums, and playlists all work.'
+        'Hip-hop, afrobeats, and more: individual songs, full albums, and playlists all work.'
     },
     {
       title: 'Preview card fallback',
@@ -103,7 +103,7 @@ const data = {
     {
       question: 'Can I embed Audiomack albums and playlists?',
       answer:
-        'Yes. Songs, albums, and playlists are all supported — the tool detects the URL type automatically.'
+        'Yes. Songs, albums, and playlists are all supported. The tool detects the URL type automatically.'
     },
     {
       question: 'Does the embed play full songs?',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

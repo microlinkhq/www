@@ -127,8 +127,7 @@ export const CAPABILITIES = {
         <>
           The same source can come back as <Link href='/html'>HTML</Link>,{' '}
           <Link href='/markdown'>Markdown</Link> or{' '}
-          <Link href='/text'>plain text</Link> — whichever fits what consumes
-          it.
+          <Link href='/text'>plain text</Link>, whichever fits what consumes it.
         </>
       )
     },

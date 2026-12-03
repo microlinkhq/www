@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://cueup.io/user/dj-robert-michaels',
   metaTitle: 'Cueup Embed Code Generator: Embed DJ Profiles',
   metaDescription:
-    'Free Cueup embed code generator. Paste a Cueup DJ profile URL — get a ready-to-paste preview card with the DJ name, photo, and link. No signup.',
+    'Free Cueup embed code generator. Paste a Cueup DJ profile URL. Get a ready-to-paste preview card with the DJ name, photo, and link. No signup.',
   keywords: [
     'embed cueup',
     'cueup embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Cueup embed code generator',
   heroSubtitle:
-    'Paste a Cueup DJ profile URL — get a ready-to-paste preview card with the DJ name, photo, and a link to book.',
+    'Paste a Cueup DJ profile URL. Get a ready-to-paste preview card with the DJ name, photo, and a link to book.',
   howItWorksHeading: 'How to embed a Cueup DJ profile',
   howItWorksSteps: [
     {
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

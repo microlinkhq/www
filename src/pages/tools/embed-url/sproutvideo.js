@@ -10,7 +10,7 @@ const data = {
     'https://videos.sproutvideo.com/embed/709adcb31f19e5c6f8/cd8cf2e796aa69d3',
   metaTitle: 'SproutVideo Embed Code Generator: Embed Business Videos',
   metaDescription:
-    'Free SproutVideo embed code generator. Paste any SproutVideo URL — get a ready-to-paste iframe player for hosted business videos and live streams. No signup.',
+    'Free SproutVideo embed code generator. Paste any SproutVideo URL. Get a ready-to-paste iframe player for hosted business videos and live streams. No signup.',
   keywords: [
     'embed sproutvideo',
     'sproutvideo embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'SproutVideo embed code generator',
   heroSubtitle:
-    'Paste a SproutVideo URL — get a ready-to-paste iframe player for hosted business videos and live streams.',
+    'Paste a SproutVideo URL. Get a ready-to-paste iframe player for hosted business videos and live streams.',
   howItWorksHeading: 'How to embed a SproutVideo video',
   howItWorksSteps: [
     {
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://mediastream.com',
   metaTitle: 'Mediastream Embed Code Generator: Embed Live & On-Demand Video',
   metaDescription:
-    'Free Mediastream embed code generator. Paste any Mediastream URL — get a ready-to-paste player for live and on-demand video. No signup.',
+    'Free Mediastream embed code generator. Paste any Mediastream URL. Get a ready-to-paste player for live and on-demand video. No signup.',
   keywords: [
     'embed mediastream',
     'mediastream embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Mediastream embed code generator',
   heroSubtitle:
-    'Paste any Mediastream URL — get a ready-to-paste player for live and on-demand video.',
+    'Paste any Mediastream URL. Get a ready-to-paste player for live and on-demand video.',
   howItWorksHeading: 'How to embed Mediastream video',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

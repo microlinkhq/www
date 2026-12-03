@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://subscribi.io',
   metaTitle: 'Subscribi Embed Code Generator: Embed Subscription Forms',
   metaDescription:
-    'Free Subscribi embed code generator. Paste any Subscribi URL — get a ready-to-paste embed for subscription forms and newsletter signups. No signup.',
+    'Free Subscribi embed code generator. Paste any Subscribi URL. Get a ready-to-paste embed for subscription forms and newsletter signups. No signup.',
   keywords: [
     'embed subscribi',
     'subscribi embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Subscribi embed code generator',
   heroSubtitle:
-    'Paste any Subscribi URL — get a ready-to-paste embed for subscription forms and newsletter signups.',
+    'Paste any Subscribi URL. Get a ready-to-paste embed for subscription forms and newsletter signups.',
   howItWorksHeading: 'How to embed Subscribi forms',
   howItWorksSteps: [
     {
@@ -92,7 +92,7 @@ const data = {
     {
       question: 'Can I embed newsletter signups?',
       answer:
-        'Yes — paste a Subscribi subscription form or newsletter URL and the tool builds the right embed for it.'
+        'Yes. Paste a Subscribi subscription form or newsletter URL and the tool builds the right embed for it.'
     },
     {
       question: 'What if the Subscribi page is restricted?',
@@ -102,11 +102,11 @@ const data = {
     {
       question: 'Where can I paste the Subscribi embed code?',
       answer:
-        'Anywhere that accepts HTML — blog posts, landing pages, docs, and CMS pages.'
+        'Anywhere that accepts HTML: blog posts, landing pages, docs, and CMS pages.'
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -15,7 +15,7 @@ const go = {
   meta: {
     title: 'Go HTML API: Get Rendered HTML from Any URL',
     description:
-      'Get the fully rendered HTML of any URL in Go with a single HTTP request — real browser rendering, selector scoping, no headless browser to run. Free to start.',
+      'Get the fully rendered HTML of any URL in Go with a single HTTP request: real browser rendering, selector scoping, no headless browser to run. Free to start.',
     structured: [
       {
         '@context': 'https://schema.org',
@@ -24,7 +24,7 @@ const go = {
         headline: 'HTML Extraction API for Go',
         name: 'HTML Extraction API for Go',
         description:
-          'A developer guide to getting the rendered HTML of any URL programmatically in Go over the Microlink REST API — request, selector scoping, JavaScript rendering, and framework integration without running a headless browser.',
+          'A developer guide to getting the rendered HTML of any URL programmatically in Go over the Microlink REST API: request, selector scoping, JavaScript rendering, and framework integration without running a headless browser.',
         url: PAGE_URL,
         inLanguage: 'en',
         proficiencyLevel: 'Beginner',
@@ -129,7 +129,7 @@ const go = {
       </>
     ),
     subtitle:
-      'Get the fully rendered HTML of any URL with one HTTP request in Go — real Chromium under the hood, none to maintain.',
+      'Get the fully rendered HTML of any URL with one HTTP request in Go. Real Chromium under the hood, none to maintain.',
     demoAlt: 'Go HTML API example',
     primaryCta: { label: 'Get your free API key', cta: 'html-go:primary' },
     secondaryCta: {
@@ -145,12 +145,12 @@ const go = {
       </>
     ),
     caption:
-      'No module and no browser — the Microlink REST API renders any URL and returns the HTML with a single HTTP GET. Here it is with net/http and encoding/json from the Go standard library.',
+      'No module and no browser. The Microlink REST API renders any URL and returns the HTML with a single HTTP GET. Here it is with net/http and encoding/json from the Go standard library.',
     steps: [
       {
         title: 'Extract any URL',
         description:
-          'A few lines with the standard library — no module to add, no Chromium download. Point it at a page and read the rendered HTML from the JSON response.',
+          'A few lines with the standard library: no module to add, no Chromium download. Point it at a page and read the rendered HTML from the JSON response.',
         code: {
           language: 'go',
           title: 'main.go',
@@ -189,7 +189,7 @@ func main() {
       {
         title: 'Scope to a selector',
         description:
-          'Return the whole document or only the subtree you need — smaller responses, less parsing and lower token cost downstream.',
+          'Return the whole document or only the subtree you need: smaller responses, less parsing and lower token cost downstream.',
         code: {
           language: 'go',
           title: 'selector.go',
@@ -222,7 +222,7 @@ func main() {
   }
   json.NewDecoder(res.Body).Decode(&payload)
 
-  // No nav, no footer — just the content you asked for
+  // No nav, no footer, just the content you asked for
   fmt.Println(payload.Data.HTML)
 }`
         }
@@ -230,7 +230,7 @@ func main() {
       {
         title: 'Render JavaScript pages',
         description:
-          'Client-rendered apps only produce their markup after JavaScript runs — prerender in a real browser and wait for it, still one request.',
+          'Client-rendered apps only produce their markup after JavaScript runs. Prerender in a real browser and wait for it, still one request.',
         code: {
           language: 'go',
           title: 'spa.go',
@@ -271,7 +271,7 @@ func main() {
       {
         title: 'Serve the raw HTML',
         description:
-          'Ask for embed=html and the API answers with text/html directly — proxy it straight to a browser or write it to a file.',
+          'Ask for embed=html and the API answers with text/html directly. Proxy it straight to a browser or write it to a file.',
         code: {
           language: 'go',
           title: 'raw.go',
@@ -312,7 +312,7 @@ func main() {
       </>
     ),
     caption:
-      'A Gin handler, an Echo endpoint, or an archive worker — the same request becomes your own rendering endpoint.',
+      'A Gin handler, an Echo endpoint, or an archive worker: the same request becomes your own rendering endpoint.',
     examples: [
       {
         id: 'gin',
@@ -516,7 +516,7 @@ func main() {
         tone: 'positive',
         heading: 'Microlink for Go',
         points: [
-          'One HTTP request — no rendering infrastructure to run',
+          'One HTTP request, no rendering infrastructure to run',
           'Fully rendered HTML from managed Chromium, JS included',
           'Selector scoping to return only the subtree you need',
           'Antibot and CAPTCHA resolution handled for you',
@@ -535,7 +535,7 @@ func main() {
     ),
     caption: (
       <>
-        A REST API that feels native in Go — one call, JSON back, and at home in
+        A REST API that feels native in Go: one call, JSON back, and at home in
         anything from a CLI to a render proxy. Read the{' '}
         <Link href='/docs/api/getting-started/overview'>API overview</Link> to
         go deeper.
@@ -550,17 +550,17 @@ func main() {
       {
         title: 'Standard Library Only',
         description:
-          'net/http and encoding/json ship with Go — the examples compile with zero external dependencies and no browser to manage.'
+          'net/http and encoding/json ship with Go, so the examples compile with zero external dependencies and no browser to manage.'
       },
       {
         title: 'Selector Scoping',
         description:
-          'Return the full document or a single subtree with a selector — smaller payloads and less parsing downstream.'
+          'Return the full document or a single subtree with a selector: smaller payloads and less parsing downstream.'
       },
       {
         title: 'JSON or Raw HTML',
         description:
-          'Read data.html from the JSON response, or ask for embed=html and get the document back as text/html — no JSON involved.'
+          'Read data.html from the JSON response, or ask for embed=html and get the document back as text/html, no JSON involved.'
       },
       {
         title: 'Readiness You Control',
@@ -630,8 +630,8 @@ func main() {
           <>
             <div>
               No. The examples use net/http and encoding/json from the Go
-              standard library, and rendering runs on Microlink — no chromedp,
-              no Chromium binary in your image.
+              standard library, and rendering runs on Microlink: no chromedp, no
+              Chromium binary in your image.
             </div>
           </>
         )
@@ -643,8 +643,8 @@ func main() {
             <div>
               Use <code>waitUntil</code> to block on network idle or a fixed
               delay, and <code>waitForSelector</code> to hold the capture until
-              a specific element exists — the HTML comes back exactly when your
-              page is ready, still in one request.
+              a specific element exists, so the HTML comes back exactly when
+              your page is ready, still in one request.
             </div>
           </>
         )
@@ -655,7 +655,7 @@ func main() {
           <>
             <div>
               Yes. Add a <code>selector</code> to the extraction rule and only
-              that subtree comes back — ideal for articles, product cards or
+              that subtree comes back, ideal for articles, product cards or
               pricing tables, with smaller payloads and less parsing downstream.
             </div>
           </>
@@ -684,7 +684,7 @@ func main() {
           <>
             <div>
               Responses are cached at the edge with a sane default TTL, and you
-              control freshness per request — see the{' '}
+              control freshness per request. See the{' '}
               <Link href='/docs/api/getting-started/overview'>
                 API overview
               </Link>{' '}

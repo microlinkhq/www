@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://play.gumlet.io/embed/64be6a1705ab8a164db198a5',
   metaTitle: 'Gumlet Embed Code Generator: Embed Gumlet Videos',
   metaDescription:
-    'Free Gumlet embed code generator. Paste a Gumlet video URL — get a ready-to-paste iframe player for hosted and streamed videos. No signup.',
+    'Free Gumlet embed code generator. Paste a Gumlet video URL. Get a ready-to-paste iframe player for hosted and streamed videos. No signup.',
   keywords: [
     'embed gumlet',
     'gumlet embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Gumlet embed code generator',
   heroSubtitle:
-    'Paste a Gumlet video URL — get a ready-to-paste iframe player for your hosted and streamed videos.',
+    'Paste a Gumlet video URL. Get a ready-to-paste iframe player for your hosted and streamed videos.',
   howItWorksHeading: 'How to embed a Gumlet video',
   howItWorksSteps: [
     {
       title: 'Paste a Gumlet link',
       description:
-        'Copy a play.gumlet.io video link — the embed or share URL for any hosted video.'
+        'Copy a play.gumlet.io video link: the embed or share URL for any hosted video.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

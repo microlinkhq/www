@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://totango.com',
   metaTitle: 'Totango Embed Code Generator: Embed Totango Pages',
   metaDescription:
-    'Free Totango embed code generator. Paste any Totango URL — get a ready-to-paste embed or preview card for pages and shared content. No signup.',
+    'Free Totango embed code generator. Paste any Totango URL. Get a ready-to-paste embed or preview card for pages and shared content. No signup.',
   keywords: [
     'embed totango',
     'totango embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Totango embed code generator',
   heroSubtitle:
-    'Paste any Totango URL — get a ready-to-paste embed or preview card for pages and shared content.',
+    'Paste any Totango URL. Get a ready-to-paste embed or preview card for pages and shared content.',
   howItWorksHeading: 'How to embed Totango content',
   howItWorksSteps: [
     {
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

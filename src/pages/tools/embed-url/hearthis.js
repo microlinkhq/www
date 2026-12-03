@@ -10,7 +10,7 @@ const data = {
     'https://hearthis.at/edmliveset/set/transmission-bangkok-2024-bangkok-thailand-12-10-2024/',
   metaTitle: 'hearthis.at Embed Code Generator: Embed DJ Sets & Tracks',
   metaDescription:
-    'Free hearthis.at embed code generator. Paste any hearthis.at URL — get a ready-to-paste player for DJ sets, mixes, and tracks. No signup.',
+    'Free hearthis.at embed code generator. Paste any hearthis.at URL. Get a ready-to-paste player for DJ sets, mixes, and tracks. No signup.',
   keywords: [
     'embed hearthis.at',
     'hearthis.at embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'hearthis.at embed code generator',
   heroSubtitle:
-    'Paste any hearthis.at URL — get a ready-to-paste player for DJ sets, mixes, and tracks.',
+    'Paste any hearthis.at URL. Get a ready-to-paste player for DJ sets, mixes, and tracks.',
   howItWorksHeading: 'How to embed hearthis.at content',
   howItWorksSteps: [
     {
       title: 'Paste a hearthis.at link',
       description:
-        'Copy any hearthis.at URL from hearthis.at — tracks, DJ sets, and mixes.'
+        'Copy any hearthis.at URL from hearthis.at: tracks, DJ sets, and mixes.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'Tracks, sets & mixes',
       description:
-        'Works with single tracks, full DJ sets, and live mixes — the tool handles all hearthis.at URL formats.'
+        'Works with single tracks, full DJ sets, and live mixes. The tool handles all hearthis.at URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

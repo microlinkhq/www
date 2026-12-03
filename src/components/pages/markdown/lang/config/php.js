@@ -15,7 +15,7 @@ const php = {
   meta: {
     title: 'PHP URL to Markdown API: Convert Any Website in Code',
     description:
-      'Convert any URL to clean markdown in PHP with a single HTTP request — no headless browser, no readability pipeline to maintain. Built for LLM ingestion, RAG and agents. Free to start.',
+      'Convert any URL to clean markdown in PHP with a single HTTP request. No headless browser, no readability pipeline to maintain. Built for LLM ingestion, RAG and agents. Free to start.',
     structured: [
       {
         '@context': 'https://schema.org',
@@ -24,7 +24,7 @@ const php = {
         headline: 'URL to Markdown API for PHP',
         name: 'URL to Markdown API for PHP',
         description:
-          'A developer guide to converting web pages to clean markdown programmatically in PHP over the Microlink REST API — request, convert, framework integration, and LLM pipelines without running a headless browser or a readability pipeline.',
+          'A developer guide to converting web pages to clean markdown programmatically in PHP over the Microlink REST API: request, convert, framework integration, and LLM pipelines without running a headless browser or a readability pipeline.',
         url: PAGE_URL,
         inLanguage: 'en',
         proficiencyLevel: 'Beginner',
@@ -132,7 +132,7 @@ const php = {
       </>
     ),
     subtitle:
-      'Convert any URL to clean, LLM-ready markdown with one HTTP request in PHP — no headless browser, no readability pipeline, no servers to maintain.',
+      'Convert any URL to clean, LLM-ready markdown with one HTTP request in PHP. No headless browser, no readability pipeline, no servers to maintain.',
     demoAlt: 'PHP URL to markdown API example',
     primaryCta: { label: 'Get your free API key', cta: 'markdown-php:primary' },
     secondaryCta: {
@@ -148,12 +148,12 @@ const php = {
       </>
     ),
     caption:
-      'No package and no browser — the Microlink REST API turns any URL into clean markdown with a single HTTP GET. Here it is with file_get_contents and the cURL extension that ship with PHP.',
+      'No package and no browser. The Microlink REST API turns any URL into clean markdown with a single HTTP GET. Here it is with file_get_contents and the cURL extension that ship with PHP.',
     steps: [
       {
         title: 'Convert any URL',
         description:
-          'A one-liner with file_get_contents — no Composer package to add. Point it at a page and read the markdown string from the JSON response.',
+          'A one-liner with file_get_contents: no Composer package to add. Point it at a page and read the markdown string from the JSON response.',
         code: {
           language: 'php',
           title: 'convert.php',
@@ -172,7 +172,7 @@ echo $res['data']['markdown'];`
       {
         title: 'Scope the extraction',
         description:
-          'Pass a CSS selector to keep just the article body and drop headers, footers, and sidebars — fewer tokens, better embeddings.',
+          'Pass a CSS selector to keep just the article body and drop headers, footers, and sidebars: fewer tokens, better embeddings.',
         code: {
           language: 'php',
           title: 'scoped.php',
@@ -192,7 +192,7 @@ echo $res['data']['markdown'];`
       {
         title: 'Render JavaScript pages',
         description:
-          'Client-side rendered content only exists after JavaScript runs — prerender with a real browser and wait for the content, still one request.',
+          'Client-side rendered content only exists after JavaScript runs. Prerender with a real browser and wait for the content, still one request.',
         code: {
           language: 'php',
           title: 'spa.php',
@@ -241,7 +241,7 @@ file_put_contents('page.md', $markdown);`
       </>
     ),
     caption:
-      'A Laravel route, a Symfony controller, or a WordPress shortcode — the same request becomes your own URL-to-markdown primitive for agents and RAG pipelines.',
+      'A Laravel route, a Symfony controller, or a WordPress shortcode: the same request becomes your own URL-to-markdown primitive for agents and RAG pipelines.',
     examples: [
       {
         id: 'laravel',
@@ -372,7 +372,7 @@ echo $res['data']['markdown'];`
         tone: 'positive',
         heading: 'Microlink for PHP',
         points: [
-          'One HTTP request — cURL or file_get_contents, no extension to add',
+          'One HTTP request: cURL or file_get_contents, no extension to add',
           'Runs anywhere: shared hosting, serverless, containers, your laptop',
           'Real browser rendering built in with prerender=true',
           'CSS selector scoping keeps tokens focused on the content',
@@ -391,8 +391,8 @@ echo $res['data']['markdown'];`
     ),
     caption: (
       <>
-        A REST API that feels native in PHP — one call, JSON back, and at home
-        in anything from a script to a Laravel app. Read the{' '}
+        A REST API that feels native in PHP: one call, JSON back, and at home in
+        anything from a script to a Laravel app. Read the{' '}
         <Link href='/docs/guides/content-conversion/url-to-markdown'>
           URL to Markdown guide
         </Link>{' '}
@@ -408,7 +408,7 @@ echo $res['data']['markdown'];`
       {
         title: 'cURL or file_get_contents',
         description:
-          'Use the bundled cURL extension or a one-line file_get_contents — it is a plain HTTP GET, with no Composer package required.'
+          'Use the bundled cURL extension or a one-line file_get_contents: it is a plain HTTP GET, with no Composer package required.'
       },
       {
         title: 'LLM-Ready Output',
@@ -418,7 +418,7 @@ echo $res['data']['markdown'];`
       {
         title: 'CSS Selector Scoping',
         description:
-          'Extract the whole page or narrow to article, main, or any selector — precise content targeting for better embeddings.'
+          'Extract the whole page or narrow to article, main, or any selector: precise content targeting for better embeddings.'
       },
       {
         title: 'JavaScript Rendering',
@@ -428,7 +428,7 @@ echo $res['data']['markdown'];`
       {
         title: 'Documents Too',
         description:
-          'Point it at a PDF or an office file — docx, xlsx, pptx — and the content is converted to markdown the same way.'
+          'Point it at a PDF or an office file (docx, xlsx, pptx) and the content is converted to markdown the same way.'
       },
       {
         title: 'Framework Friendly',
@@ -438,7 +438,7 @@ echo $res['data']['markdown'];`
       {
         title: 'text/markdown Responses',
         description:
-          'embed=markdown returns the page as text/markdown — pipe it straight into a file, a queue, or a prompt.'
+          'embed=markdown returns the page as text/markdown. Pipe it straight into a file, a queue, or a prompt.'
       },
       {
         title: 'Generous Free Tier',
@@ -475,9 +475,9 @@ echo $res['data']['markdown'];`
         answer: (
           <>
             <div>
-              No. JavaScript rendering runs on Microlink’s managed browser fleet
-              — pass <code>prerender=true</code> and the page is rendered before
-              conversion. Your PHP process stays browser-free.
+              No. JavaScript rendering runs on Microlink’s managed browser
+              fleet. Pass <code>prerender=true</code> and the page is rendered
+              before conversion. Your PHP process stays browser-free.
             </div>
           </>
         )
@@ -501,8 +501,8 @@ echo $res['data']['markdown'];`
             <div>
               Pass a CSS selector with{' '}
               <code>data.markdown.selector=article</code> and the extraction is
-              scoped to that element — headers, footers, and sidebars are
-              dropped before conversion, which keeps token counts down.
+              scoped to that element: headers, footers, and sidebars are dropped
+              before conversion, which keeps token counts down.
             </div>
             <div>
               See the{' '}
@@ -520,7 +520,7 @@ echo $res['data']['markdown'];`
           <>
             <div>
               Yes. Because there is no browser binary to ship, it works on
-              shared hosting, serverless functions, and containers alike — a
+              shared hosting, serverless functions, and containers alike: a
               plain HTTPS call with nothing to compile.
             </div>
           </>
@@ -549,7 +549,7 @@ echo $res['data']['markdown'];`
           <>
             <div>
               Yes. Add <code>embed=markdown</code> and the API responds with{' '}
-              <code>text/markdown</code> directly — handy for piping into files,
+              <code>text/markdown</code> directly, handy for piping into files,
               queues, or prompts without parsing an envelope.
             </div>
           </>

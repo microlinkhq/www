@@ -114,8 +114,8 @@ const AboutCustomer = () => (
       <Text as='p'>
         The platform is used in schools and centres of learning across New
         Zealand and Australia, and was successfully assessed by Safer
-        Technologies 4 Schools (ST4S) in 2024 — a national standardised review
-        of digital products used by schools across both countries.
+        Technologies 4 Schools (ST4S) in 2024, a national standardised review of
+        digital products used by schools across both countries.
       </Text>
       <Box css={theme({ pt: 2, pb: 0 })}>
         <Text
@@ -160,7 +160,7 @@ const HowTheyUseIt = () => (
         When a teacher or mentor shares a link in the MyMahi Newsfeed, the
         platform calls Microlink's Metadata API to extract the page's title,
         description, and preview image. The result is hydrated into a card
-        students recognise instantly — the same kind of preview they'd expect
+        students recognise instantly, the same kind of preview they'd expect
         from any modern app.
       </Text>
       <FlowDiagram
@@ -224,7 +224,7 @@ const WhyMicrolink = () => (
           kicker='Reliability'
           title='One API for every link a teacher pastes.'
           body={
-            'Newsfeed links come from anywhere — news sites, Google Docs, YouTube, government pages, school portals. Microlink handles all of them through a single endpoint, so MyMahi doesn\'t have to maintain per-domain parsers or fall back to "title-only" cards.'
+            'Newsfeed links come from anywhere: news sites, Google Docs, YouTube, government pages, school portals. Microlink handles all of them through a single endpoint, so MyMahi doesn\'t have to maintain per-domain parsers or fall back to "title-only" cards.'
           }
         />
         <WhyCard
@@ -239,7 +239,7 @@ const WhyMicrolink = () => (
           number={3}
           kicker='Stack simplicity'
           title='No browser pool to operate.'
-          body="Scraping arbitrary web pages reliably means running a fleet of headless browsers, dealing with bot detection, and patching breakage forever. Outsourcing that to Microlink lets MyMahi's engineering time stay on the platform itself — Digital Backpack, mentoring, wellbeing."
+          body="Scraping arbitrary web pages reliably means running a fleet of headless browsers, dealing with bot detection, and patching breakage forever. Outsourcing that to Microlink lets MyMahi's engineering time stay on the platform itself: Digital Backpack, mentoring, wellbeing."
         />
       </Flex>
     </SectionInner>

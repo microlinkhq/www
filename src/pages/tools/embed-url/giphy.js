@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://giphy.com/gifs/reaction-l3q2K5jinAlChoCLS',
   metaTitle: 'GIPHY Embed Code Generator: Embed GIFs & Stickers',
   metaDescription:
-    'Free GIPHY embed code generator. Paste any GIPHY URL — get a ready-to-paste embed for GIFs, stickers, and Clips. No signup.',
+    'Free GIPHY embed code generator. Paste any GIPHY URL. Get a ready-to-paste embed for GIFs, stickers, and Clips. No signup.',
   keywords: [
     'embed giphy',
     'giphy embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'GIPHY embed code generator',
   heroSubtitle:
-    'Paste any GIPHY URL — get a ready-to-paste embed for GIFs, stickers, and Clips.',
+    'Paste any GIPHY URL. Get a ready-to-paste embed for GIFs, stickers, and Clips.',
   howItWorksHeading: 'How to embed a GIPHY GIF',
   howItWorksSteps: [
     {
       title: 'Paste a GIPHY link',
       description:
-        'Copy any giphy.com URL — GIF pages, stickers, and GIPHY Clips all work.'
+        'Copy any giphy.com URL: GIF pages, stickers, and GIPHY Clips all work.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'GIFs, stickers & Clips',
       description:
-        'Works with animated GIFs, transparent stickers, and GIPHY Clips — the tool handles all GIPHY URL formats.'
+        'Works with animated GIFs, transparent stickers, and GIPHY Clips. The tool handles all GIPHY URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

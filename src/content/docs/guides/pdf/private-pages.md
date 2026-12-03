@@ -51,4 +51,4 @@ Learn how to debug missing content, wrong layout, blocked sites, and common PDF 
 
 ## See also
 
-- <Link href='/use-cases/website-to-pdf/invoices-and-receipts' children='PDF invoices from authenticated pages' /> — forward the session and print.
+- <Link href='/use-cases/website-to-pdf/invoices-and-receipts' children='PDF invoices from authenticated pages' />: forward the session and print.

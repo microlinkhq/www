@@ -9,7 +9,7 @@ import Attr from './attr.md'
 import TypeDoc from './type.md'
 import Evaluate from './evaluate.md'
 
-Typed values pulled with your own rules. Declare the data you want from a page — a CSS selector, the attribute to read, the type to validate it as — and get it back normalized. It takes the rules as its second argument and resolves to an object with one key per rule:
+Typed values pulled with your own rules. Declare the data you want from a page (a CSS selector, the attribute to read, the type to validate it as) and get it back normalized. It takes the rules as its second argument and resolves to an object with one key per rule:
 
 ```js
 import createClient from 'microlink.io'
@@ -41,7 +41,7 @@ A rule is defined by a handful of primitives. Each one answers a single question
 | [type](#type) | How to validate and normalize the value | `'image'` |
 | [evaluate](#evaluate) | Run JavaScript in the page instead of querying the DOM | `'window.next.version'` |
 
-A rule needs at least a query — `selector`, `selectorAll`, or `evaluate` — or an `attr` alone to serialize the whole page. Omitted primitives fall back to `attr: 'html'` and `type: 'auto'`.
+A rule needs at least a query (`selector`, `selectorAll`, or `evaluate`) or an `attr` alone to serialize the whole page. Omitted primitives fall back to `attr: 'html'` and `type: 'auto'`.
 
 Rules compose in two ways: an object under `attr` builds [nested](#nested-rules) structures, and an array of rules defines [fallbacks](#fallback-rules) evaluated in order until one yields a value.
 
@@ -81,7 +81,7 @@ const { price } = await microlink.extract(
 
 It resolves to an object with one key per rule. Values are normalized by their [type](#type): a `'string'` is a string, a `'number'` is a number, and `'image'`, `'video'`, `'audio'`, and `'logo'` become asset objects carrying `url`, `type`, `width`, `height`, `size`, and `size_pretty`. A rule that matches nothing, or whose value fails its type, resolves to `null`, so destructuring is always safe.
 
-The complete API response — its [status](/docs/api/basics/format#status), the payload, and the HTTP response with its headers — stays available on `microlink.last` after every call; see [inspect the last request](/docs/sdk/getting-started/errors#inspect-the-last-request). Failures throw a [MicrolinkError](/docs/sdk/getting-started/errors) like every other method.
+The complete API response (its [status](/docs/api/basics/format#status), the payload, and the HTTP response with its headers) stays available on `microlink.last` after every call; see [inspect the last request](/docs/sdk/getting-started/errors#inspect-the-last-request). Failures throw a [MicrolinkError](/docs/sdk/getting-started/errors) like every other method.
 
 ## Rules alongside metadata
 
@@ -95,7 +95,7 @@ const { title, description, price } = await microlink.metadata('https://example.
 })
 ```
 
-A rule named after a normalized field — `title`, `image`, `author` — overrides that field, which is how you fix a page whose metadata is wrong or missing.
+A rule named after a normalized field (`title`, `image`, `author`) overrides that field, which is how you fix a page whose metadata is wrong or missing.
 
 ## Fallback rules
 
@@ -128,7 +128,7 @@ A rule fails when its query matches nothing or when the value doesn't pass its [
 
 ## Everywhere else
 
-The [markdown](/docs/sdk/methods/markdown), [html](/docs/sdk/methods/html), [text](/docs/sdk/methods/text), and [links](/docs/sdk/methods/links) methods are shortcuts over rules like these, and accept the same primitives as options to scope their extraction. The same grammar — historically known as MQL, the Microlink Query Language — is what the [data](/docs/api/parameters/data) query parameter takes when you call the API directly, and what the [CLI](/docs/sdk/getting-started/cli) accepts as JSON through `extract --data`.
+The [markdown](/docs/sdk/methods/markdown), [html](/docs/sdk/methods/html), [text](/docs/sdk/methods/text), and [links](/docs/sdk/methods/links) methods are shortcuts over rules like these, and accept the same primitives as options to scope their extraction. The same grammar (historically known as MQL, the Microlink Query Language) is what the [data](/docs/api/parameters/data) query parameter takes when you call the API directly, and what the [CLI](/docs/sdk/getting-started/cli) accepts as JSON through `extract --data`.
 
 Underneath, the SDK talks to the API through [@microlink/mql](https://github.com/microlinkhq/mql), the low-level client it ships as a dependency; you never need to install or import it yourself. Reading a response body as a stream or a buffer is the one thing that still lives there rather than in the SDK.
 

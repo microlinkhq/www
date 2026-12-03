@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.embases.com',
   metaTitle: 'Embases Embed Code Generator: Embed Charts & Data Visualizations',
   metaDescription:
-    'Free Embases embed code generator. Paste an Embases chart URL — get a ready-to-paste responsive iframe or styled preview card. No signup.',
+    'Free Embases embed code generator. Paste an Embases chart URL. Get a ready-to-paste responsive iframe or styled preview card. No signup.',
   keywords: [
     'embed embases',
     'embases embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Embases embed code generator',
   heroSubtitle:
-    'Paste an Embases chart URL — get a ready-to-paste responsive iframe for your charts and data visualizations.',
+    'Paste an Embases chart URL. Get a ready-to-paste responsive iframe for your charts and data visualizations.',
   howItWorksHeading: 'How to embed an Embases chart',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

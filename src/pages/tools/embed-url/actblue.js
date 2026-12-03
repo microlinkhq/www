@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://secure.actblue.com/donate/supportactblue',
   metaTitle: 'ActBlue Embed Code Generator: Embed Donation Pages',
   metaDescription:
-    'Free ActBlue embed code generator. Paste any ActBlue contribution page URL — get a ready-to-paste preview card linking to your donation form. No signup.',
+    'Free ActBlue embed code generator. Paste any ActBlue contribution page URL. Get a ready-to-paste preview card linking to your donation form. No signup.',
   keywords: [
     'embed actblue',
     'actblue embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'ActBlue embed code generator',
   heroSubtitle:
-    'Paste an ActBlue contribution page URL — get a ready-to-paste preview card that links to your donation form.',
+    'Paste an ActBlue contribution page URL. Get a ready-to-paste preview card that links to your donation form.',
   howItWorksHeading: 'How to embed an ActBlue donation page',
   howItWorksSteps: [
     {
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

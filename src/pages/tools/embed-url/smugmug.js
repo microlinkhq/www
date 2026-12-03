@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://smugmug.com',
   metaTitle: 'SmugMug Embed Code Generator: Embed Photos, Galleries & Videos',
   metaDescription:
-    'Free SmugMug embed code generator. Paste any SmugMug URL — get a ready-to-paste embed for photos, galleries, and videos. No signup.',
+    'Free SmugMug embed code generator. Paste any SmugMug URL. Get a ready-to-paste embed for photos, galleries, and videos. No signup.',
   keywords: [
     'embed smugmug',
     'smugmug embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'SmugMug embed code generator',
   heroSubtitle:
-    'Paste any SmugMug URL — get a ready-to-paste embed for photos, galleries, and videos.',
+    'Paste any SmugMug URL. Get a ready-to-paste embed for photos, galleries, and videos.',
   howItWorksHeading: 'How to embed SmugMug content',
   howItWorksSteps: [
     {
       title: 'Paste a SmugMug link',
       description:
-        'Copy any smugmug.com URL — a single photo, a full gallery, or a hosted video.'
+        'Copy any smugmug.com URL: a single photo, a full gallery, or a hosted video.'
     },
     {
       title: 'Get the embed code',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

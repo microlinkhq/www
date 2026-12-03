@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://raindrop.io',
   metaTitle: 'Raindrop.io Embed Code Generator: Embed Bookmarks & Collections',
   metaDescription:
-    'Free Raindrop.io embed code generator. Paste any Raindrop.io URL — get a ready-to-paste embed for bookmarks and collections. No signup.',
+    'Free Raindrop.io embed code generator. Paste any Raindrop.io URL. Get a ready-to-paste embed for bookmarks and collections. No signup.',
   keywords: [
     'embed raindrop',
     'raindrop embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Raindrop.io embed code generator',
   heroSubtitle:
-    'Paste any Raindrop.io URL — get a ready-to-paste embed for bookmarks and collections.',
+    'Paste any Raindrop.io URL. Get a ready-to-paste embed for bookmarks and collections.',
   howItWorksHeading: 'How to embed Raindrop.io content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

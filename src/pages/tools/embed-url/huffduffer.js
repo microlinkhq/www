@@ -27,7 +27,7 @@ const data = {
     {
       title: 'Paste a Huffduffer link',
       description:
-        'Copy any huffduffer.com URL — a user profile, a tag feed, or an individual huffduffed audio item.'
+        'Copy any huffduffer.com URL: a user profile, a tag feed, or an individual huffduffed audio item.'
     },
     {
       title: 'Get the embed code',
@@ -71,7 +71,7 @@ const data = {
     {
       title: 'Tag-based feeds',
       description:
-        'Huffduffer creates a podcast feed for every tag — embed any of them on your page.'
+        'Huffduffer creates a podcast feed for every tag. Embed any of them on your page.'
     },
     {
       title: 'Preview card fallback',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

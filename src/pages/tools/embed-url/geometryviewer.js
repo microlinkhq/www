@@ -10,7 +10,7 @@ const data = {
     'https://geometryviewer.com/?url=https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/DamagedHelmet/glTF-Binary/DamagedHelmet.glb',
   metaTitle: 'Geometry Viewer Embed Code Generator: Embed 3D Models',
   metaDescription:
-    'Free Geometry Viewer embed code generator. Paste a geometryviewer.com link — get a ready-to-paste embed for interactive STL, OBJ, GLTF, GLB, and 3MF 3D models. No signup.',
+    'Free Geometry Viewer embed code generator. Paste a geometryviewer.com link. Get a ready-to-paste embed for interactive STL, OBJ, GLTF, GLB, and 3MF 3D models. No signup.',
   keywords: [
     'embed geometry viewer',
     'geometry viewer embed code',
@@ -23,13 +23,13 @@ const data = {
   ],
   heroTitle: 'Geometry Viewer embed code generator',
   heroSubtitle:
-    'Paste a geometryviewer.com link — get a ready-to-paste embed for an interactive 3D model viewer.',
+    'Paste a geometryviewer.com link. Get a ready-to-paste embed for an interactive 3D model viewer.',
   howItWorksHeading: 'How to embed a Geometry Viewer model',
   howItWorksSteps: [
     {
       title: 'Paste a Geometry Viewer link',
       description:
-        'Copy a geometryviewer.com share link to a 3D model — STL, OBJ, GLTF, GLB, or 3MF.'
+        'Copy a geometryviewer.com share link to a 3D model: STL, OBJ, GLTF, GLB, or 3MF.'
     },
     {
       title: 'Get the embed code',
@@ -52,7 +52,7 @@ const data = {
     {
       title: 'Interactive 3D models',
       description:
-        'Embed models visitors can spin, pinch, and zoom right inside your page — no app or install.'
+        'Embed models visitors can spin, pinch, and zoom right inside your page, no app or install.'
     },
     {
       title: 'Customizable preview card',
@@ -118,7 +118,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

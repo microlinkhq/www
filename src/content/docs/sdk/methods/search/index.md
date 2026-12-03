@@ -25,7 +25,7 @@ const page = await microlink.search('Lotus Elise S2')
 console.log(page.results)
 ```
 
-The resolved page carries `results` — the shape of each item depends on `type` — plus page extras such as `knowledgeGraph` when the vertical returns them. Every example on this page assumes the `microlink` client above.
+The resolved page carries `results` (the shape of each item depends on `type`) plus page extras such as `knowledgeGraph` when the vertical returns them. Every example on this page assumes the `microlink` client above.
 
 ## A type
 
@@ -88,13 +88,13 @@ Omit `type` and you get [search](#search). Start with the lightest surface that 
 
 ## Options
 
-- [type](#a-type) `<string>` — the search vertical. One of the values above (default: `'search'`).
-- `limit` `<number>` — the maximum number of results per page.
-- `location` `<string>` — a two-letter country code geo-targeting the results, e.g. `'us'` or `'es'`.
-- `period` `<string>` — restricts results by recency: `'hour'`, `'day'`, `'week'`, `'month'`, or `'year'`.
-- `page` `<number>` — the results page to fetch (default: `1`).
-- `html` `<boolean>` — eagerly fetches the HTML of the results page and of every result (default: `false`).
-- `markdown` `<boolean>` — eagerly fetches the Markdown of the results page and of every result (default: `false`).
+- [type](#a-type) `<string>`: the search vertical. One of the values above (default: `'search'`).
+- `limit` `<number>`: the maximum number of results per page.
+- `location` `<string>`: a two-letter country code geo-targeting the results, e.g. `'us'` or `'es'`.
+- `period` `<string>`: restricts results by recency: `'hour'`, `'day'`, `'week'`, `'month'`, or `'year'`.
+- `page` `<number>`: the results page to fetch (default: `1`).
+- `html` `<boolean>`: eagerly fetches the HTML of the results page and of every result (default: `false`).
+- `markdown` `<boolean>`: eagerly fetches the Markdown of the results page and of every result (default: `false`).
 
 ```js
 const { results } = await microlink.search('open source llm', {

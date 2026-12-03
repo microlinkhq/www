@@ -14,7 +14,7 @@ export const HERO = {
   title: 'Configurable Caching',
   tag: 'PRO',
   description:
-    'Hits are free. Set ttl with a humanized duration on any request — cache hits return instantly and cost nothing, and staleTtl keeps responses fast while refreshing.'
+    'Hits are free. Set ttl with a humanized duration on any request. Cache hits return instantly and cost nothing, and staleTtl keeps responses fast while refreshing.'
 }
 
 export const OVERVIEW = {
@@ -22,7 +22,7 @@ export const OVERVIEW = {
   body: (
     <>
       Add <Link href='/docs/api/parameters/ttl'>ttl</Link> to any request to set
-      its freshness window with a humanized duration — <code>'1d'</code>,{' '}
+      its freshness window with a humanized duration: <code>'1d'</code>,{' '}
       <code>'12h'</code>, <code>'30m'</code>. Repeat calls inside the window are
       served from cache: free, instant, no browser. Add{' '}
       <Link href='/docs/api/parameters/staleTtl'>staleTtl</Link> to serve the
@@ -30,11 +30,11 @@ export const OVERVIEW = {
     </>
   ),
   bullets: [
-    'Cache hits are free and return instantly — no browser boots',
-    "Humanized durations: '1d', '12h', '30m' — no raw seconds",
+    'Cache hits are free and return instantly, no browser boots',
+    "Humanized durations like '1d', '12h' or '30m', not raw seconds",
     'staleTtl serves stale-while-revalidate for zero-latency refreshes',
     'x-cache-status header reports HIT, STALE, MISS or BYPASS on every response',
-    'Works on every product — screenshot, markdown, extract, run'
+    'Works on every product: screenshot, markdown, extract, run'
   ]
 }
 
@@ -75,7 +75,7 @@ export const EXAMPLES = {
     {
       id: 'ttl-day',
       title: 'Cache for a day',
-      description: "A humanized '1d' window — repeat calls are free and fast.",
+      description: "A humanized '1d' window: repeat calls are free and fast.",
       snippet: sdkExample(`const { url } = await microlink.screenshot(
   'https://example.com',
   { ttl: '1d' }
@@ -144,7 +144,7 @@ export const RELATED_USE_CASES = {
 export const FAQ_ITEMS = faqFromItems([
   {
     question: 'What does “cache hits are free” mean?',
-    text: 'When a request is served from cache inside its ttl window, no browser boots and no render happens — the stored response is returned instantly and does not count against your usage.'
+    text: 'When a request is served from cache inside its ttl window, no browser boots and no render happens. The stored response is returned instantly and does not count against your usage.'
   },
   {
     question: 'How do I set the cache duration?',

@@ -10,7 +10,7 @@ const data = {
     'https://podcasts.audiomeans.fr/reporters-637ad90aafb6/episode-5-avec-hugo-travers-hugodecrypte-71977b6d29f4',
   metaTitle: 'Audiomeans Embed Code Generator: Embed Podcasts & Episodes',
   metaDescription:
-    'Free Audiomeans embed code generator. Paste any Audiomeans podcast URL — get a ready-to-paste audio player for shows and episodes. No signup.',
+    'Free Audiomeans embed code generator. Paste any Audiomeans podcast URL. Get a ready-to-paste audio player for shows and episodes. No signup.',
   keywords: [
     'embed audiomeans',
     'audiomeans embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Audiomeans embed code generator',
   heroSubtitle:
-    'Paste any Audiomeans podcast URL — get a ready-to-paste audio player for shows and episodes.',
+    'Paste any Audiomeans podcast URL. Get a ready-to-paste audio player for shows and episodes.',
   howItWorksHeading: 'How to embed Audiomeans content',
   howItWorksSteps: [
     {
       title: 'Paste an Audiomeans link',
       description:
-        'Copy any podcasts.audiomeans.fr URL — a full show page or a single episode.'
+        'Copy any podcasts.audiomeans.fr URL: a full show page or a single episode.'
     },
     {
       title: 'Get the embed code',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

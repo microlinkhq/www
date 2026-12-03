@@ -92,7 +92,7 @@ export const Head = () => (
             'Link Preview API'
           ],
           description:
-            'Website metadata API that extracts unified structured data from any URL — link preview, URL preview, Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa and HTML tags merged into a single JSON response, with images, logos, favicons and color palettes included.',
+            'Website metadata API that extracts unified structured data from any URL: link preview, URL preview, Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa and HTML tags merged into a single JSON response, with images, logos, favicons and color palettes included.',
           url: 'https://microlink.io/metadata',
           applicationCategory: ['DeveloperApplication', 'WebAPI'],
           operatingSystem: 'Web, Platform-Agnostic',
@@ -281,7 +281,7 @@ const MetaPage = () => {
         caption={
           <>
             No more brittle scrapers, conflicting tag sources, or partial link
-            previews — our website metadata API turns any URL to metadata in one
+            previews. Our website metadata API turns any URL to metadata in one
             predictable JSON response, with easy integration via the{' '}
             <Link href='/docs/guides/metadata'>metadata API documentation</Link>
             .

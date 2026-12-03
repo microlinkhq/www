@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://shows.acast.com/offmenu/episodes/ep1-scroobiuspip',
   metaTitle: 'Acast Embed Code Generator: Embed Podcast Episodes & Shows',
   metaDescription:
-    'Free Acast embed code generator. Paste any Acast podcast URL — get a ready-to-paste player for episodes and shows. No signup.',
+    'Free Acast embed code generator. Paste any Acast podcast URL. Get a ready-to-paste player for episodes and shows. No signup.',
   keywords: [
     'embed acast',
     'acast embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Acast embed code generator',
   heroSubtitle:
-    'Paste any Acast podcast URL — get a ready-to-paste player for episodes and full shows.',
+    'Paste any Acast podcast URL. Get a ready-to-paste player for episodes and full shows.',
   howItWorksHeading: 'How to embed Acast content',
   howItWorksSteps: [
     {
       title: 'Paste an Acast link',
       description:
-        'Copy any shows.acast.com or embed.acast.com URL — individual episodes or whole shows.'
+        'Copy any shows.acast.com or embed.acast.com URL: individual episodes or whole shows.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Episodes and shows',
       description:
-        'Works with single episodes and full show pages — the tool handles Acast URL formats for you.'
+        'Works with single episodes and full show pages. The tool handles Acast URL formats for you.'
     },
     {
       title: 'Customizable preview card',
@@ -71,7 +71,7 @@ const data = {
     {
       title: 'Responsive player',
       description:
-        'The player adapts to your layout — compact for inline use or full-width for feature placement.'
+        'The player adapts to your layout: compact for inline use or full-width for feature placement.'
     },
     {
       title: 'Preview card fallback',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

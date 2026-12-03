@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.dailymotion.com/video/x7tgad0',
   metaTitle: 'Dailymotion Embed Code Generator: Embed Videos & Playlists',
   metaDescription:
-    'Free Dailymotion embed code generator. Paste any Dailymotion URL — get a ready-to-paste iframe player for videos, playlists, and channels. No signup.',
+    'Free Dailymotion embed code generator. Paste any Dailymotion URL. Get a ready-to-paste iframe player for videos, playlists, and channels. No signup.',
   keywords: [
     'embed dailymotion',
     'dailymotion embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Dailymotion embed code generator',
   heroSubtitle:
-    'Paste any Dailymotion URL — get a ready-to-paste iframe player for videos, playlists, and channels.',
+    'Paste any Dailymotion URL. Get a ready-to-paste iframe player for videos, playlists, and channels.',
   howItWorksHeading: 'How to embed a Dailymotion video',
   howItWorksSteps: [
     {
       title: 'Paste a Dailymotion link',
       description:
-        'Copy any dailymotion.com URL — videos, playlists, and channels all work.'
+        'Copy any dailymotion.com URL: videos, playlists, and channels all work.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'All Dailymotion content',
       description:
-        'Works with videos, playlists, and channels — the tool handles every Dailymotion URL format.'
+        'Works with videos, playlists, and channels. The tool handles every Dailymotion URL format.'
     },
     {
       title: 'Customizable preview card',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

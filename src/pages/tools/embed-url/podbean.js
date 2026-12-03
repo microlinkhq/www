@@ -10,7 +10,7 @@ const data = {
     'https://podcast.podbean.com/e/podbean-amplified-s2e1-live-at-podcast-movement/',
   metaTitle: 'Podbean Embed Code Generator: Embed Episodes & Podcasts',
   metaDescription:
-    'Free Podbean embed code generator. Paste any Podbean URL — get a ready-to-paste iframe player for episodes, podcasts, and playlists. No signup.',
+    'Free Podbean embed code generator. Paste any Podbean URL. Get a ready-to-paste iframe player for episodes, podcasts, and playlists. No signup.',
   keywords: [
     'embed podbean',
     'podbean embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Podbean embed code generator',
   heroSubtitle:
-    'Paste any Podbean URL — get a ready-to-paste iframe player for episodes, podcasts, and playlists.',
+    'Paste any Podbean URL. Get a ready-to-paste iframe player for episodes, podcasts, and playlists.',
   howItWorksHeading: 'How to embed Podbean content',
   howItWorksSteps: [
     {
       title: 'Paste a Podbean link',
       description:
-        'Copy any podbean.com URL — single episodes, full podcasts, or playlists.'
+        'Copy any podbean.com URL: single episodes, full podcasts, or playlists.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'All Podbean content',
       description:
-        'Works with single episodes, full podcasts, and playlists — the tool handles Podbean URL formats.'
+        'Works with single episodes, full podcasts, and playlists. The tool handles Podbean URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'Episodes, podcasts & playlists',
       description:
-        'Single episodes, an entire podcast feed, or a playlist — all Podbean content types work.'
+        'Single episodes, an entire podcast feed, or a playlist. All Podbean content types work.'
     },
     {
       title: 'Preview card fallback',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

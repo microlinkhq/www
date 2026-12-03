@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://share.synthesia.io',
   metaTitle: 'Synthesia Embed Code Generator: Embed AI Avatar Videos',
   metaDescription:
-    'Free Synthesia embed code generator. Paste a Synthesia share link — get a ready-to-paste embed for your AI avatar video, or a styled preview card. No signup.',
+    'Free Synthesia embed code generator. Paste a Synthesia share link. Get a ready-to-paste embed for your AI avatar video, or a styled preview card. No signup.',
   keywords: [
     'embed synthesia',
     'synthesia embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Synthesia embed code generator',
   heroSubtitle:
-    'Paste a Synthesia share link — get a ready-to-paste embed for your AI avatar video.',
+    'Paste a Synthesia share link. Get a ready-to-paste embed for your AI avatar video.',
   howItWorksHeading: 'How to embed a Synthesia video',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

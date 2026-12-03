@@ -10,7 +10,7 @@ const data = {
     'https://sketchfab.com/3d-models/sci-fi-mega-castle-by-jungle-jim-b1cd2b9ae975477b87ab180faf46e2b2',
   metaTitle: 'Sketchfab Embed Code Generator: Embed 3D Models & AR/VR Scenes',
   metaDescription:
-    'Free Sketchfab embed code generator. Paste any Sketchfab URL — get a ready-to-paste interactive 3D model viewer with AR/VR support. No signup.',
+    'Free Sketchfab embed code generator. Paste any Sketchfab URL. Get a ready-to-paste interactive 3D model viewer with AR/VR support. No signup.',
   keywords: [
     'embed sketchfab',
     'sketchfab embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Sketchfab embed code generator',
   heroSubtitle:
-    'Paste any Sketchfab URL — get a ready-to-paste interactive 3D model viewer with AR and VR support.',
+    'Paste any Sketchfab URL. Get a ready-to-paste interactive 3D model viewer with AR and VR support.',
   howItWorksHeading: 'How to embed a Sketchfab 3D model',
   howItWorksSteps: [
     {
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'Interactive 3D models',
       description:
-        'Visitors can orbit, zoom, and pan the model right inside your page — no plugins or downloads.'
+        'Visitors can orbit, zoom, and pan the model right inside your page. No plugins or downloads.'
     },
     {
       title: 'Customizable preview card',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

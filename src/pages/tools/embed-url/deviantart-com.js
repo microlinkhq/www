@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.deviantart.com/spinebender/art/Cyrus-403371169',
   metaTitle: 'DeviantArt Embed Code Generator: Embed Deviations & Artwork',
   metaDescription:
-    'Free DeviantArt embed code generator. Paste any deviation URL — get ready-to-paste HTML to embed artwork, illustrations, and photography on your site. No signup.',
+    'Free DeviantArt embed code generator. Paste any deviation URL. Get ready-to-paste HTML to embed artwork, illustrations, and photography on your site. No signup.',
   keywords: [
     'embed deviantart',
     'deviantart embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'DeviantArt embed code generator',
   heroSubtitle:
-    'Paste any DeviantArt deviation URL — get ready-to-paste HTML to embed artwork, illustrations, and photography.',
+    'Paste any DeviantArt deviation URL. Get ready-to-paste HTML to embed artwork, illustrations, and photography.',
   howItWorksHeading: 'How to embed DeviantArt artwork',
   howItWorksSteps: [
     {
       title: 'Paste a DeviantArt link',
       description:
-        'Copy any deviantart.com deviation URL — digital art, illustrations, photography, and traditional pieces.'
+        'Copy any deviantart.com deviation URL: digital art, illustrations, photography, and traditional pieces.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

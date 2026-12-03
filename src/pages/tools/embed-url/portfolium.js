@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Portfolium Embed Code Generator: Embed ePortfolios & Project Showcases',
   metaDescription:
-    'Free Portfolium embed code generator. Paste any Portfolium URL — get a ready-to-paste embed for student ePortfolios and project showcases. No signup.',
+    'Free Portfolium embed code generator. Paste any Portfolium URL. Get a ready-to-paste embed for student ePortfolios and project showcases. No signup.',
   keywords: [
     'embed portfolium',
     'portfolium embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Portfolium embed code generator',
   heroSubtitle:
-    'Paste any Portfolium URL — get a ready-to-paste embed for student ePortfolios and project showcases.',
+    'Paste any Portfolium URL. Get a ready-to-paste embed for student ePortfolios and project showcases.',
   howItWorksHeading: 'How to embed Portfolium content',
   howItWorksSteps: [
     {
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

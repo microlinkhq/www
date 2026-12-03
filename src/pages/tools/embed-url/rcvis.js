@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://rcvis.com',
   metaTitle: 'RCVis Embed Code Generator: Embed Ranked-Choice Visualizations',
   metaDescription:
-    'Free RCVis embed code generator. Paste any RCVis URL — get a ready-to-paste embed for round-by-round ranked-choice voting charts and tabulation visualizations. No signup.',
+    'Free RCVis embed code generator. Paste any RCVis URL. Get a ready-to-paste embed for round-by-round ranked-choice voting charts and tabulation visualizations. No signup.',
   keywords: [
     'embed rcvis',
     'rcvis embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'RCVis embed code generator',
   heroSubtitle:
-    'Paste any RCVis URL — get a ready-to-paste embed for round-by-round ranked-choice voting charts and tabulation visualizations.',
+    'Paste any RCVis URL. Get a ready-to-paste embed for round-by-round ranked-choice voting charts and tabulation visualizations.',
   howItWorksHeading: 'How to embed RCVis content',
   howItWorksSteps: [
     {
@@ -44,7 +44,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste an RCVis election link and get working embed HTML in one click — no API keys or markup to write by hand.'
+        'Paste an RCVis election link and get working embed HTML in one click. No API keys or markup to write by hand.'
     },
     {
       title: 'Interactive round-by-round results',
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

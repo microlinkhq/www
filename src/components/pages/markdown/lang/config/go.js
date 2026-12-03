@@ -15,7 +15,7 @@ const go = {
   meta: {
     title: 'Go URL to Markdown API: Convert Any Website in Code',
     description:
-      'Convert any URL to clean markdown in Go with a single HTTP request — no headless browser, no readability pipeline to maintain. Built for LLM ingestion, RAG and agents. Free to start.',
+      'Convert any URL to clean markdown in Go with a single HTTP request. No headless browser, no readability pipeline to maintain. Built for LLM ingestion, RAG and agents. Free to start.',
     structured: [
       {
         '@context': 'https://schema.org',
@@ -24,7 +24,7 @@ const go = {
         headline: 'URL to Markdown API for Go',
         name: 'URL to Markdown API for Go',
         description:
-          'A developer guide to converting web pages to clean markdown programmatically in Go over the Microlink REST API — request, convert, framework integration, and LLM pipelines without running a headless browser or a readability pipeline.',
+          'A developer guide to converting web pages to clean markdown programmatically in Go over the Microlink REST API: request, convert, framework integration, and LLM pipelines without running a headless browser or a readability pipeline.',
         url: PAGE_URL,
         inLanguage: 'en',
         proficiencyLevel: 'Beginner',
@@ -132,7 +132,7 @@ const go = {
       </>
     ),
     subtitle:
-      'Convert any URL to clean, LLM-ready markdown with one HTTP request in Go — no headless browser, no readability pipeline, no servers to maintain.',
+      'Convert any URL to clean, LLM-ready markdown with one HTTP request in Go. No headless browser, no readability pipeline, no servers to maintain.',
     demoAlt: 'Go URL to markdown API example',
     primaryCta: { label: 'Get your free API key', cta: 'markdown-go:primary' },
     secondaryCta: {
@@ -148,12 +148,12 @@ const go = {
       </>
     ),
     caption:
-      'No module and no browser — the Microlink REST API turns any URL into clean markdown with a single HTTP GET. Here it is with net/http from the Go standard library.',
+      'No module and no browser. The Microlink REST API turns any URL into clean markdown with a single HTTP GET. Here it is with net/http from the Go standard library.',
     steps: [
       {
         title: 'Convert any URL',
         description:
-          'A few lines with the standard library — no module to add. Point it at a page and read the markdown string from the JSON response.',
+          'A few lines with the standard library: no module to add. Point it at a page and read the markdown string from the JSON response.',
         code: {
           language: 'go',
           title: 'convert.go',
@@ -193,7 +193,7 @@ func main() {
       {
         title: 'Scope the extraction',
         description:
-          'Pass a CSS selector to keep just the article body and drop headers, footers, and sidebars — fewer tokens, better embeddings.',
+          'Pass a CSS selector to keep just the article body and drop headers, footers, and sidebars: fewer tokens, better embeddings.',
         code: {
           language: 'go',
           title: 'scoped.go',
@@ -234,7 +234,7 @@ func main() {
       {
         title: 'Render JavaScript pages',
         description:
-          'Client-side rendered content only exists after JavaScript runs — prerender with a real browser and wait for the content, still one request.',
+          'Client-side rendered content only exists after JavaScript runs. Prerender with a real browser and wait for the content, still one request.',
         code: {
           language: 'go',
           title: 'spa.go',
@@ -320,7 +320,7 @@ func main() {
       </>
     ),
     caption:
-      'A Gin handler, an Echo route, or a queue worker — the same request becomes your own URL-to-markdown primitive for agents and RAG pipelines.',
+      'A Gin handler, an Echo route, or a queue worker: the same request becomes your own URL-to-markdown primitive for agents and RAG pipelines.',
     examples: [
       {
         id: 'gin',
@@ -516,7 +516,7 @@ func main() {
         points: [
           'Fetch HTML, then chain go-readability + an HTML-to-md converter yourself',
           'Every site breaks your selectors in its own special way',
-          'JavaScript-rendered pages need chromedp — a 300 MB browser',
+          'JavaScript-rendered pages need chromedp, a 300 MB browser',
           'Each browser eats hundreds of MB of RAM per worker',
           'You build the queueing, retries, caching and autoscaling',
           'Output quality drifts as sites change; you own the fixes'
@@ -526,7 +526,7 @@ func main() {
         tone: 'positive',
         heading: 'Microlink for Go',
         points: [
-          'One HTTP request — net/http from the standard library, no module to add',
+          'One HTTP request: net/http from the standard library, no module to add',
           'Runs anywhere: a single static binary, serverless, containers, your laptop',
           'Real browser rendering built in with prerender=true',
           'CSS selector scoping keeps tokens focused on the content',
@@ -545,7 +545,7 @@ func main() {
     ),
     caption: (
       <>
-        A REST API that feels native in Go — one call, JSON back, and at home in
+        A REST API that feels native in Go: one call, JSON back, and at home in
         anything from a CLI tool to a worker fleet. Read the{' '}
         <Link href='/docs/guides/content-conversion/url-to-markdown'>
           URL to Markdown guide
@@ -562,7 +562,7 @@ func main() {
       {
         title: 'Standard Library Only',
         description:
-          'net/http and encoding/json ship with Go — the examples compile with zero external modules.'
+          'net/http and encoding/json ship with Go, so the examples compile with zero external modules.'
       },
       {
         title: 'LLM-Ready Output',
@@ -572,7 +572,7 @@ func main() {
       {
         title: 'CSS Selector Scoping',
         description:
-          'Extract the whole page or narrow to article, main, or any selector — precise content targeting for better embeddings.'
+          'Extract the whole page or narrow to article, main, or any selector: precise content targeting for better embeddings.'
       },
       {
         title: 'JavaScript Rendering',
@@ -582,7 +582,7 @@ func main() {
       {
         title: 'Documents Too',
         description:
-          'Point it at a PDF or an office file — docx, xlsx, pptx — and the content is converted to markdown the same way.'
+          'Point it at a PDF or an office file (docx, xlsx, pptx) and the content is converted to markdown the same way.'
       },
       {
         title: 'Framework Friendly',
@@ -592,7 +592,7 @@ func main() {
       {
         title: 'text/markdown Responses',
         description:
-          'embed=markdown returns the page as text/markdown — pipe it straight into a file, a queue, or a prompt.'
+          'embed=markdown returns the page as text/markdown. Pipe it straight into a file, a queue, or a prompt.'
       },
       {
         title: 'Generous Free Tier',
@@ -629,9 +629,9 @@ func main() {
         answer: (
           <>
             <div>
-              No. JavaScript rendering runs on Microlink’s managed browser fleet
-              — pass <code>prerender=true</code> and the page is rendered before
-              conversion. Your Go process stays browser-free.
+              No. JavaScript rendering runs on Microlink’s managed browser
+              fleet. Pass <code>prerender=true</code> and the page is rendered
+              before conversion. Your Go process stays browser-free.
             </div>
           </>
         )
@@ -642,7 +642,7 @@ func main() {
           <>
             <div>
               No. The examples use net/http and encoding/json from the Go
-              standard library — they compile with zero external dependencies.
+              standard library, so they compile with zero external dependencies.
             </div>
           </>
         )
@@ -654,8 +654,8 @@ func main() {
             <div>
               Pass a CSS selector with{' '}
               <code>data.markdown.selector=article</code> and the extraction is
-              scoped to that element — headers, footers, and sidebars are
-              dropped before conversion, which keeps token counts down.
+              scoped to that element: headers, footers, and sidebars are dropped
+              before conversion, which keeps token counts down.
             </div>
             <div>
               See the{' '}
@@ -673,8 +673,8 @@ func main() {
           <>
             <div>
               Yes. Because there is no browser binary or CGO dependency to ship,
-              your Go service stays a single static binary — the rendering fleet
-              runs on Microlink’s side.
+              your Go service stays a single static binary, and the rendering
+              fleet runs on Microlink’s side.
             </div>
           </>
         )
@@ -702,7 +702,7 @@ func main() {
           <>
             <div>
               Yes. Add <code>embed=markdown</code> and the API responds with{' '}
-              <code>text/markdown</code> directly — handy for piping into files,
+              <code>text/markdown</code> directly, handy for piping into files,
               queues, or prompts without parsing an envelope.
             </div>
           </>

@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'AppForce Studio Embed Code Generator: Embed AppForce Studio Links',
   metaDescription:
-    'Free AppForce Studio embed code generator. Paste any appforcestudio.com URL — get a clean preview card with title, image, and description. No signup.',
+    'Free AppForce Studio embed code generator. Paste any appforcestudio.com URL and get a clean preview card with title, image, and description. No signup.',
   keywords: [
     'embed appforcestudio',
     'appforcestudio embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'AppForce Studio embed code generator',
   heroSubtitle:
-    'Paste an AppForce Studio URL — get a clean preview card with the page title, image, and description.',
+    'Paste an AppForce Studio URL and get a clean preview card with the page title, image, and description.',
   howItWorksHeading: 'How to embed an AppForce Studio link',
   howItWorksSteps: [
     {
       title: 'Paste an AppForce Studio link',
       description:
-        'Copy any appforcestudio.com URL — a page, post, or shared link.'
+        'Copy any appforcestudio.com URL: a page, post, or shared link.'
     },
     {
       title: 'Get the embed code',
@@ -46,7 +46,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any AppForce Studio link and get a ready-to-paste preview card — no markup to write by hand.'
+        'Paste any AppForce Studio link. Get a ready-to-paste preview card, no markup to write by hand.'
     },
     {
       title: 'Clean link previews',
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'Responsive layout',
       description:
-        'The card adapts to your layout — inline in a paragraph or full-width as a feature block.'
+        'The card adapts to your layout: inline in a paragraph or full-width as a feature block.'
     },
     {
       title: 'Preview card fallback',
@@ -94,7 +94,7 @@ const data = {
     {
       question: 'What does the AppForce Studio embed look like?',
       answer:
-        'It is a styled preview card built from the page metadata — title, image, and description — that links back to the original page.'
+        'It is a styled preview card built from the page metadata (title, image, and description) that links back to the original page.'
     },
     {
       question: 'Can I customize the AppForce Studio preview card?',
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

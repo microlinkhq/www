@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://insighttimer.com',
   metaTitle: 'Insight Timer Embed Code Generator: Embed Guided Meditations',
   metaDescription:
-    'Free Insight Timer embed code generator. Paste any Insight Timer URL — get a ready-to-paste player for guided meditations, tracks, and talks. No signup.',
+    'Free Insight Timer embed code generator. Paste any Insight Timer URL. Get a ready-to-paste player for guided meditations, tracks, and talks. No signup.',
   keywords: [
     'embed insight timer',
     'insight timer embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Insight Timer embed code generator',
   heroSubtitle:
-    'Paste any Insight Timer URL — get a ready-to-paste player for guided meditations, tracks, and talks.',
+    'Paste any Insight Timer URL. Get a ready-to-paste player for guided meditations, tracks, and talks.',
   howItWorksHeading: 'How to embed Insight Timer content',
   howItWorksSteps: [
     {
       title: 'Paste an Insight Timer link',
       description:
-        'Copy any insighttimer.com URL — a guided meditation, track, or talk.'
+        'Copy any insighttimer.com URL: a guided meditation, track, or talk.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

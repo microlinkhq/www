@@ -1539,8 +1539,8 @@ const LayoutTab = ({ config, set, setHoverTarget }) => {
                     aria-label='Help: show site name above title'
                     content={
                       <Tooltip.Content>
-                        When enabled, the site name appears above the title —
-                        useful for branded previews.
+                        When enabled, the site name appears above the title.
+                        Useful for branded previews.
                       </Tooltip.Content>
                   }
                   >
@@ -1988,7 +1988,7 @@ const PreviewFormatToggle = ({ useCard, setUseCard }) => (
     >
       {useCard
         ? 'A preview card you can theme and edit inline.'
-        : "The provider's native player — drop it in as-is."}
+        : "The provider's native player. Drop it in as-is."}
     </Text>
   </Flex>
 )

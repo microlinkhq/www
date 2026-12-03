@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://developer.li',
   metaTitle: 'Developer Embed Code Generator: Embed Developer Pages',
   metaDescription:
-    'Free Developer embed code generator. Paste a developer.li URL — get a ready-to-paste embed or a styled preview card. No signup.',
+    'Free Developer embed code generator. Paste a developer.li URL. Get a ready-to-paste embed or a styled preview card. No signup.',
   keywords: [
     'embed developer',
     'developer embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Developer embed code generator',
   heroSubtitle:
-    'Paste a developer.li URL — get a ready-to-paste embed or a styled preview card.',
+    'Paste a developer.li URL. Get a ready-to-paste embed or a styled preview card.',
   howItWorksHeading: 'How to embed a Developer page',
   howItWorksSteps: [
     {
@@ -49,7 +49,7 @@ const data = {
     {
       title: 'Works with any page',
       description:
-        'Point it at any developer.li URL — the tool reads the page metadata and builds the embed for you.'
+        'Point it at any developer.li URL. The tool reads the page metadata and builds the embed for you.'
     },
     {
       title: 'Customizable preview card',
@@ -92,7 +92,7 @@ const data = {
     {
       question: 'What does the embed include?',
       answer:
-        'It uses the page metadata — title, description, and image — so the embed reflects the linked content.'
+        'It uses the page metadata (title, description, and image) so the embed reflects the linked content.'
     },
     {
       question: 'What if the page cannot be embedded natively?',
@@ -101,7 +101,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

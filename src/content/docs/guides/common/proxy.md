@@ -35,7 +35,7 @@ x-fetch-mode: prerender-proxy
 
 ## Bring your own proxy <ProBadge />
 
-If you have a dedicated proxy service — for example a residential proxy with a specific country IP — pass it as <Link href='/docs/api/parameters/proxy/url' children='proxy.url' />:
+If you have a dedicated proxy service (for example a residential proxy with a specific country IP), pass it as <Link href='/docs/api/parameters/proxy/url' children='proxy.url' />:
 
 <MultiCodeEditorInteractive height={210} mqlCode={{
   url: 'https://geolocation.microlink.io',
@@ -143,7 +143,7 @@ Confirm the exit country before sending production requests:
   apiKey: 'YOUR_API_TOKEN'
 }} />
 
-<Figcaption><code>geolocation.microlink.io</code> returns the origin IP and country seen by the server — useful to confirm the request is routing through the right region.</Figcaption>
+<Figcaption><code>geolocation.microlink.io</code> returns the origin IP and country seen by the server, useful to confirm the request is routing through the right region.</Figcaption>
 
 If you already pay for a country-specific proxy, you can still pass that URL as <Link href='/docs/api/parameters/proxy/url' children='proxy.url' /> instead.
 
@@ -181,11 +181,11 @@ See the full <Link href='/docs/api/basics/error-codes' children='error codes ref
 
 ## See also
 
-- <Link href='/docs/guides/common/private-pages' children='Private pages' /> — forward cookies, authorization headers, and other credentials to target pages.
-- <Link href='/docs/guides/common/troubleshooting' children='Troubleshooting' /> — fix timeouts, blocked sites, and auth errors across all workflows.
-- <Link href='/docs/guides/common/production-patterns' children='Production patterns' /> — endpoint selection, retries, rate limits, and credential safety.
-- <Link href='/use-cases/website-screenshot/built-in-proxy' children='Screenshot blocked websites' /> — the built-in proxy applied to captures.
-- <Link href='/use-cases/website-screenshot/proxy-geolocation' children='Screenshot a site from a specific country' /> — proxy.location in practice.
-- <Link href='/use-cases/website-to-markdown/blocked-sites' children='Markdown from bot-protected pages' /> — the proxy applied to conversions.
-- <Link href='/use-cases/website-metadata/blocked-sites' children='Link previews for bot-protected sites' /> — the proxy applied to metadata.
-- <Link href='/use-cases/website-metadata/localized-metadata' children='Region-specific metadata' /> — proxy.location plus Accept-Language.
+- <Link href='/docs/guides/common/private-pages' children='Private pages' />: forward cookies, authorization headers, and other credentials to target pages.
+- <Link href='/docs/guides/common/troubleshooting' children='Troubleshooting' />: fix timeouts, blocked sites, and auth errors across all workflows.
+- <Link href='/docs/guides/common/production-patterns' children='Production patterns' />: endpoint selection, retries, rate limits, and credential safety.
+- <Link href='/use-cases/website-screenshot/built-in-proxy' children='Screenshot blocked websites' />: the built-in proxy applied to captures.
+- <Link href='/use-cases/website-screenshot/proxy-geolocation' children='Screenshot a site from a specific country' />: proxy.location in practice.
+- <Link href='/use-cases/website-to-markdown/blocked-sites' children='Markdown from bot-protected pages' />: the proxy applied to conversions.
+- <Link href='/use-cases/website-metadata/blocked-sites' children='Link previews for bot-protected sites' />: the proxy applied to metadata.
+- <Link href='/use-cases/website-metadata/localized-metadata' children='Region-specific metadata' />: proxy.location plus Accept-Language.

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://peertube.tv',
   metaTitle: 'PeerTube Embed Code Generator: Embed Videos & Channels',
   metaDescription:
-    'Free PeerTube embed code generator. Paste any PeerTube URL — get a ready-to-paste player for videos and channels across the federated network. No signup.',
+    'Free PeerTube embed code generator. Paste any PeerTube URL. Get a ready-to-paste player for videos and channels across the federated network. No signup.',
   keywords: [
     'embed peertube',
     'peertube embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'PeerTube embed code generator',
   heroSubtitle:
-    'Paste any PeerTube URL — get a ready-to-paste player for videos and channels across the federated network.',
+    'Paste any PeerTube URL. Get a ready-to-paste player for videos and channels across the federated network.',
   howItWorksHeading: 'How to embed PeerTube content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

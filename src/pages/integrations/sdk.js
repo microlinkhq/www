@@ -70,7 +70,7 @@ const SdkPage = () => (
       <OpenSource
         repos={REPOS}
         accent={ACCENT}
-        caption='The SDK, Function, and MQL ship from the microlink monorepo. Explore the code, contribute, or run it yourself — MIT licensed.'
+        caption='The SDK, Function, and MQL ship from the microlink monorepo. Explore the code, contribute, or run it yourself. MIT licensed.'
       />
       <Faq
         css={theme({ py: SECTION_VERTICAL_SPACING })}

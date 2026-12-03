@@ -10,7 +10,7 @@ const data = {
     'https://player.mediadelivery.net/embed/256380/d9d9ab1f-fc9f-4488-9c26-4ffc653c0024',
   metaTitle: 'Bunny.net Embed Code Generator: Embed Bunny Stream Videos',
   metaDescription:
-    'Free Bunny.net embed code generator. Paste a Bunny Stream video URL — get a ready-to-paste responsive iframe player for your site. No signup.',
+    'Free Bunny.net embed code generator. Paste a Bunny Stream video URL. Get a ready-to-paste responsive iframe player for your site. No signup.',
   keywords: [
     'embed bunny.net',
     'bunny.net embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Bunny.net embed code generator',
   heroSubtitle:
-    'Paste a Bunny Stream video URL — get a ready-to-paste iframe player you can drop into any page.',
+    'Paste a Bunny Stream video URL. Get a ready-to-paste iframe player you can drop into any page.',
   howItWorksHeading: 'How to embed a Bunny.net video',
   howItWorksSteps: [
     {
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

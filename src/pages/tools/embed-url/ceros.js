@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://view.ceros.com/medidata/magazine-training-experience',
   metaTitle: 'Ceros Embed Code Generator: Embed Interactive Experiences',
   metaDescription:
-    'Free Ceros embed code generator. Paste any Ceros URL — get a ready-to-paste iframe for interactive experiences, infographics, and animated content. No signup.',
+    'Free Ceros embed code generator. Paste any Ceros URL. Get a ready-to-paste iframe for interactive experiences, infographics, and animated content. No signup.',
   keywords: [
     'embed ceros',
     'ceros embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Ceros embed code generator',
   heroSubtitle:
-    'Paste any Ceros URL — get a ready-to-paste iframe for interactive experiences, infographics, and animated content.',
+    'Paste any Ceros URL. Get a ready-to-paste iframe for interactive experiences, infographics, and animated content.',
   howItWorksHeading: 'How to embed a Ceros experience',
   howItWorksSteps: [
     {
       title: 'Paste a Ceros link',
       description:
-        'Copy any published Ceros experience URL from view.ceros.com — interactive reports, infographics, and brand experiences.'
+        'Copy any published Ceros experience URL from view.ceros.com: interactive reports, infographics, and brand experiences.'
     },
     {
       title: 'Get the embed code',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

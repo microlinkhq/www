@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.canva.com/design/DAF1234567/view',
   metaTitle: 'Canva Embed Code Generator: Embed Designs & Presentations',
   metaDescription:
-    'Free Canva embed code generator. Paste any Canva URL — get a ready-to-paste embed for designs, presentations, and documents. No signup.',
+    'Free Canva embed code generator. Paste any Canva URL. Get a ready-to-paste embed for designs, presentations, and documents. No signup.',
   keywords: [
     'embed canva',
     'canva embed code',
@@ -20,12 +20,12 @@ const data = {
   ],
   heroTitle: 'Canva embed code generator',
   heroSubtitle:
-    'Paste any Canva URL — get a ready-to-paste embed for designs, presentations, and documents.',
+    'Paste any Canva URL. Get a ready-to-paste embed for designs, presentations, and documents.',
   howItWorksHeading: 'How to embed Canva content',
   howItWorksSteps: [
     {
       title: 'Paste a Canva link',
-      description: 'Copy any Canva URL — designs, presentations, and documents.'
+      description: 'Copy any Canva URL: designs, presentations, and documents.'
     },
     {
       title: 'Get the embed code',
@@ -48,7 +48,7 @@ const data = {
     {
       title: 'All Canva content',
       description:
-        'Works with designs, presentations, and documents — the tool handles all Canva URL formats.'
+        'Works with designs, presentations, and documents. The tool handles all Canva URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -64,12 +64,12 @@ const data = {
     {
       title: 'Interactive designs',
       description:
-        'Embedded Canva designs are interactive — viewers can navigate pages and zoom in.'
+        'Embedded Canva designs are interactive. Viewers can navigate pages and zoom in.'
     },
     {
       title: 'Presentations & docs',
       description:
-        'Designs, presentations, whiteboards, and documents — all Canva content types work.'
+        'Designs, presentations, whiteboards, and documents. All Canva content types work.'
     },
     {
       title: 'Preview card fallback',
@@ -109,7 +109,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

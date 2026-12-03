@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.nfb.ca',
   metaTitle: 'NFB Embed Code Generator: Embed Films, Documentaries & Animation',
   metaDescription:
-    'Free NFB embed code generator. Paste any nfb.ca URL — get a ready-to-paste player for films, documentaries, and animation. No signup.',
+    'Free NFB embed code generator. Paste any nfb.ca URL. Get a ready-to-paste player for films, documentaries, and animation. No signup.',
   keywords: [
     'embed nfb',
     'nfb embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'NFB embed code generator',
   heroSubtitle:
-    'Paste any NFB URL — get a ready-to-paste player for films, documentaries, and animation from the National Film Board of Canada.',
+    'Paste any NFB URL. Get a ready-to-paste player for films, documentaries, and animation from the National Film Board of Canada.',
   howItWorksHeading: 'How to embed NFB content',
   howItWorksSteps: [
     {
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste an NFB link and get working player HTML — no need to dig through the page for embed options.'
+        'Paste an NFB link and get working player HTML. No need to dig through the page for embed options.'
     },
     {
       title: 'Built for the NFB film collection',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

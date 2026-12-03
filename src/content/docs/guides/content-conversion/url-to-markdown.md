@@ -1,6 +1,6 @@
 ---
 title: 'URL to Markdown'
-description: 'Use Microlink API to convert any URL — a web page, a PDF, or a docx, xlsx, or pptx document — into Markdown for search, LLM, and document workflows.'
+description: 'Use Microlink API to convert any URL (a web page, a PDF, or a docx, xlsx, or pptx document) into Markdown for search, LLM, and document workflows.'
 ---
 
 import { Figcaption } from 'components/markdown/Figcaption'
@@ -132,7 +132,7 @@ For LLM and indexing workflows, setting [meta](/docs/api/parameters/meta) to `tr
 
 ## YouTube videos
 
-With an API key (the free one works), point [url](/docs/api/parameters/url) at a YouTube video URL — `watch`, `youtu.be`, `shorts`, or `embed` — and Microlink returns the video's caption transcript as the Markdown body, with `title`, `author`, `image`, and `date` resolved from the video metadata.
+With an API key (the free one works), point [url](/docs/api/parameters/url) at a YouTube video URL (`watch`, `youtu.be`, `shorts`, or `embed`) and Microlink returns the video's caption transcript as the Markdown body, with `title`, `author`, `image`, and `date` resolved from the video metadata.
 
 <MultiCodeEditorInteractive
   height={300}
@@ -150,7 +150,7 @@ With an API key (the free one works), point [url](/docs/api/parameters/url) at a
 
 <Figcaption>Read the caption transcript from <code>data.transcript</code>.</Figcaption>
 
-The transcript is the video's own caption language — manual subtitles when the creator provided them, otherwise the auto-generated ones. Videos without captions, and live or private videos, return the standard metadata without a transcript body.
+The transcript is the video's own caption language: manual subtitles when the creator provided them, otherwise the auto-generated ones. Videos without captions, and live or private videos, return the standard metadata without a transcript body.
 
 ## Supported source formats
 
@@ -164,7 +164,7 @@ Use <Link href='/docs/guides/data-extraction/page-preparation' children='Data ex
 
 Every recipe is in the <Link href='/use-cases/website-to-markdown' children='website to Markdown use cases' />. The most common ones:
 
-- <Link href='/use-cases/website-to-markdown/with-metadata' children='Markdown with metadata frontmatter' /> — title, author, date and reading time on top of the body.
-- <Link href='/use-cases/website-to-markdown/clean-content' children='Clean Markdown, no boilerplate' /> — scope the conversion to the content.
-- <Link href='/use-cases/website-to-markdown/documents' children='PDF and office documents to Markdown' /> — the same request for files.
-- <Link href='/use-cases/website-to-markdown/youtube-transcripts' children='YouTube transcripts as Markdown' /> — captions as a document.
+- <Link href='/use-cases/website-to-markdown/with-metadata' children='Markdown with metadata frontmatter' />: title, author, date and reading time on top of the body.
+- <Link href='/use-cases/website-to-markdown/clean-content' children='Clean Markdown, no boilerplate' />: scope the conversion to the content.
+- <Link href='/use-cases/website-to-markdown/documents' children='PDF and office documents to Markdown' />: the same request for files.
+- <Link href='/use-cases/website-to-markdown/youtube-transcripts' children='YouTube transcripts as Markdown' />: captions as a document.

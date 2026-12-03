@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://skoletube.dk',
   metaTitle: 'SkoleTube Embed Code Generator: Embed Educational Videos',
   metaDescription:
-    'Free SkoleTube embed code generator. Paste any SkoleTube URL — get a ready-to-paste player for educational videos. No signup.',
+    'Free SkoleTube embed code generator. Paste any SkoleTube URL. Get a ready-to-paste player for educational videos. No signup.',
   keywords: [
     'embed skoletube',
     'skoletube embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'SkoleTube embed code generator',
   heroSubtitle:
-    'Paste any SkoleTube URL — get a ready-to-paste player for educational videos from the Danish school platform.',
+    'Paste any SkoleTube URL. Get a ready-to-paste player for educational videos from the Danish school platform.',
   howItWorksHeading: 'How to embed SkoleTube videos',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

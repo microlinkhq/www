@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'iHeartRadio Embed Code Generator: Embed Stations, Podcasts & Playlists',
   metaDescription:
-    'Free iHeartRadio embed code generator. Paste any iHeart URL — get a ready-to-paste widget for live stations, podcasts, and playlists. No signup.',
+    'Free iHeartRadio embed code generator. Paste any iHeart URL. Get a ready-to-paste widget for live stations, podcasts, and playlists. No signup.',
   keywords: [
     'embed iheartradio',
     'iheartradio embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'iHeartRadio embed code generator',
   heroSubtitle:
-    'Paste any iHeartRadio URL — get a ready-to-paste widget for live stations, podcasts, and playlists.',
+    'Paste any iHeartRadio URL. Get a ready-to-paste widget for live stations, podcasts, and playlists.',
   howItWorksHeading: 'How to embed iHeartRadio content',
   howItWorksSteps: [
     {
       title: 'Paste an iHeartRadio link',
       description:
-        'Copy any iheart.com URL — live stations, artist stations, podcasts, and playlists.'
+        'Copy any iheart.com URL: live stations, artist stations, podcasts, and playlists.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'All iHeartRadio content',
       description:
-        'Works with live stations, artist stations, podcasts, and playlists — the tool handles all iHeart URL formats.'
+        'Works with live stations, artist stations, podcasts, and playlists. The tool handles all iHeart URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://qtpi.gg',
   metaTitle: 'QtPi Embed Code Generator: Embed Pages & Shared Content',
   metaDescription:
-    'Free QtPi embed code generator. Paste any QtPi URL — get a ready-to-paste embed for pages and shared content. No signup.',
+    'Free QtPi embed code generator. Paste any QtPi URL. Get a ready-to-paste embed for pages and shared content. No signup.',
   keywords: [
     'embed qtpi',
     'qtpi embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'QtPi embed code generator',
   heroSubtitle:
-    'Paste any QtPi URL — get a ready-to-paste embed for pages and shared content.',
+    'Paste any QtPi URL. Get a ready-to-paste embed for pages and shared content.',
   howItWorksHeading: 'How to embed QtPi content',
   howItWorksSteps: [
     {
@@ -97,7 +97,7 @@ const data = {
     {
       question: 'Where can I paste the embed code?',
       answer:
-        'Anywhere that accepts HTML — your blog, docs, CMS, or a custom HTML editor.'
+        'Anywhere that accepts HTML: your blog, docs, CMS, or a custom HTML editor.'
     },
     {
       question: 'What if the QtPi content is private?',
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

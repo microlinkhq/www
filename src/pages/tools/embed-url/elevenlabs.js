@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://elevenlabs.io/text-to-speech',
   metaTitle: 'ElevenLabs Embed Code Generator: Embed AI Voice & Audio',
   metaDescription:
-    'Free ElevenLabs embed code generator. Paste any ElevenLabs URL — get a clean, customizable preview card for AI voice, text-to-speech, and audio pages. No signup.',
+    'Free ElevenLabs embed code generator. Paste any ElevenLabs URL. Get a clean, customizable preview card for AI voice, text-to-speech, and audio pages. No signup.',
   keywords: [
     'embed elevenlabs',
     'elevenlabs embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'ElevenLabs embed code generator',
   heroSubtitle:
-    'Paste any ElevenLabs URL — get a clean, customizable preview card for AI voice, text-to-speech, and audio pages.',
+    'Paste any ElevenLabs URL and get a clean, customizable preview card for AI voice, text-to-speech, and audio pages.',
   howItWorksHeading: 'How to embed an ElevenLabs page',
   howItWorksSteps: [
     {
       title: 'Paste an ElevenLabs link',
       description:
-        'Copy any elevenlabs.io URL — text-to-speech pages, voice library voices, or shared audio pages.'
+        'Copy any elevenlabs.io URL: text-to-speech pages, voice library voices, or shared audio pages.'
     },
     {
       title: 'Get the embed code',
@@ -66,7 +66,7 @@ const data = {
     {
       title: 'Preview card for any link',
       description:
-        'A styled card pulls the page title, description, and image from any elevenlabs.io URL — ideal when native embedding is not available.'
+        'A styled card pulls the page title, description, and image from any elevenlabs.io URL, ideal when native embedding is not available.'
     },
     {
       title: 'AI voice & audio context',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

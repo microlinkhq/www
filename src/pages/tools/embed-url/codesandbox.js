@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://codesandbox.io/s/new',
   metaTitle: 'CodeSandbox Embed Code Generator: Embed Live Sandboxes',
   metaDescription:
-    'Free CodeSandbox embed code generator. Paste any CodeSandbox URL — get a ready-to-paste iframe with a live, editable sandbox and preview. No signup.',
+    'Free CodeSandbox embed code generator. Paste any CodeSandbox URL. Get a ready-to-paste iframe with a live, editable sandbox and preview. No signup.',
   keywords: [
     'embed codesandbox',
     'embed codesandbox sandbox',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'CodeSandbox embed code generator',
   heroSubtitle:
-    'Paste any CodeSandbox URL — get a ready-to-paste iframe with a live, editable sandbox and preview.',
+    'Paste any CodeSandbox URL. Get a ready-to-paste iframe with a live, editable sandbox and preview.',
   howItWorksHeading: 'How to embed CodeSandbox content',
   howItWorksSteps: [
     {
       title: 'Paste a CodeSandbox link',
       description:
-        'Copy any codesandbox.io URL — a sandbox editor link or a shared sandbox.'
+        'Copy any codesandbox.io URL: a sandbox editor link or a shared sandbox.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Live, editable sandbox',
       description:
-        'The embed runs the actual sandbox — readers can browse the file tree, edit the code, and see the preview update.'
+        'The embed runs the actual sandbox. Readers can browse the file tree, edit the code, and see the preview update.'
     },
     {
       title: 'Customizable preview card',
@@ -71,7 +71,7 @@ const data = {
     {
       title: 'Editor and preview views',
       description:
-        'Show just the code, just the preview, or both side by side — the responsive embed adapts to your layout.'
+        'Show just the code, just the preview, or both side by side: the responsive embed adapts to your layout.'
     },
     {
       title: 'Preview card fallback',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -6,7 +6,7 @@ description: 'The Microlink Embed SDK turns any URL into a preview card or inter
 import { Microlink } from 'components/markdown/Microlink'
 import { Link } from 'components/elements/Link'
 
-> **The legacy Microlink Embed SDK is no longer maintained.** It keeps working and you can still use it, but it won't receive further updates. The [Microlink SDK](/integrations/sdk) — the [microlink.io](/docs/sdk/getting-started/overview/) package — is the way to consume the Microlink API going forward, and the [link preview](/link-preview) page covers the component.
+> **The legacy Microlink Embed SDK is no longer maintained.** It keeps working and you can still use it, but it won't receive further updates. The [Microlink SDK](/integrations/sdk) (the [microlink.io](/docs/sdk/getting-started/overview/) package) is the way to consume the Microlink API going forward, and the [link preview](/link-preview) page covers the component.
 
 The Embed SDK is the fastest way to embed any URL: drop one component into your markup, pass a `url`, and get a live preview. It handles the API call, lazy-loading, the iframe-vs-card choice, and CSS theming.
 
@@ -42,16 +42,16 @@ import Microlink from '@microlink/react'
 </script>
 ```
 
-The vanilla integration is selector-driven — pass any CSS selector and the Embed SDK replaces matching elements with previews.
+The vanilla integration is selector-driven: pass any CSS selector and the Embed SDK replaces matching elements with previews.
 
 The React and vanilla integrations share the same props and CSS hooks; see the <Link href='/link-preview' children='link preview component' /> page for both.
 
-## Card or iframe — your call
+## Card or iframe: your call
 
 The single embed-relevant decision the Embed SDK adds is the `media` prop. Toggle it to switch between a static rich card and the provider's interactive iframe:
 
 ```jsx
-// Static card — cheaper to render, better for long-scrolling pages
+// Static card: cheaper to render, better for long-scrolling pages
 <Microlink url='https://www.youtube.com/watch?v=9P6rdqiybaw' media='image' />
 
 // Real YouTube player
@@ -69,7 +69,7 @@ The single embed-relevant decision the Embed SDK adds is the `media` prop. Toggl
 />
 ```
 
-The Embed SDK picks the first field that exists in the response — so one component handles YouTube, Spotify, GitHub READMEs, and plain articles without branching.
+The Embed SDK picks the first field that exists in the response, so one component handles YouTube, Spotify, GitHub READMEs, and plain articles without branching.
 
 ## Everything else is a prop
 

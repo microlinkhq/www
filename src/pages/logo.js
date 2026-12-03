@@ -43,7 +43,7 @@ const FEATURES = [
   {
     title: 'Brand Palette Extraction',
     description:
-      'Dominant colors arrive ordered by presence, plus background and foreground pairs picked for WCAG contrast — ready to theme UI with.'
+      'Dominant colors arrive ordered by presence, plus background and foreground pairs picked for WCAG contrast, ready to theme UI with.'
   },
   {
     title: 'Complete Image Metadata',

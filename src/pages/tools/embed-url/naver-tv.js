@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://tv.naver.com/v/81652',
   metaTitle: 'Naver TV Embed Code Generator: Embed Videos & Channels',
   metaDescription:
-    'Free Naver TV embed code generator. Paste any tv.naver.com URL — get ready-to-paste embed HTML for videos, clips, and channels. No signup.',
+    'Free Naver TV embed code generator. Paste any tv.naver.com URL. Get ready-to-paste embed HTML for videos, clips, and channels. No signup.',
   keywords: [
     'embed naver tv',
     'naver tv embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Naver TV embed code generator',
   heroSubtitle:
-    'Paste any Naver TV URL — get ready-to-paste embed HTML for videos, clips, and channels from tv.naver.com.',
+    'Paste any Naver TV URL. Get ready-to-paste embed HTML for videos, clips, and channels from tv.naver.com.',
   howItWorksHeading: 'How to embed a Naver TV video',
   howItWorksSteps: [
     {
       title: 'Paste a Naver TV link',
       description:
-        'Copy any tv.naver.com URL — video and clip links like /v/, plus channel pages.'
+        'Copy any tv.naver.com URL: video and clip links like /v/, plus channel pages.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'Korean video, made easy',
       description:
-        'Naver TV is a Korean video platform — drop in a link and embed its videos and clips without a Korean account.'
+        'Naver TV is a Korean video platform. Drop in a link and embed its videos and clips without a Korean account.'
     },
     {
       title: 'Customizable preview card',
@@ -113,11 +113,11 @@ const data = {
     {
       question: 'Do I need a Naver account to embed videos?',
       answer:
-        'No. You just paste the public Naver TV URL — no Naver login or API key is required.'
+        'No. You just paste the public Naver TV URL. No Naver login or API key is required.'
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

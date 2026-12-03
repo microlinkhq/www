@@ -41,7 +41,7 @@ The most effective extraction-specific optimizations are:
 
 ## Cache strategy
 
-For the cache controls that apply to all workflows — `ttl`, `staleTtl`, `force`, and how to verify caching through response headers — see <Link href='/docs/guides/common/caching' children='caching patterns' />.
+For the cache controls that apply to all workflows (`ttl`, `staleTtl`, `force`, and how to verify caching through response headers), see <Link href='/docs/guides/common/caching' children='caching patterns' />.
 
 A recommended production setup for repeated extractions:
 

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://sudomemo.net',
   metaTitle: 'Sudomemo Embed Code Generator: Embed Flipnote Animations',
   metaDescription:
-    'Free Sudomemo embed code generator. Paste any Sudomemo URL — get a ready-to-paste player for Flipnote animations and creator pages. No signup.',
+    'Free Sudomemo embed code generator. Paste any Sudomemo URL. Get a ready-to-paste player for Flipnote animations and creator pages. No signup.',
   keywords: [
     'embed sudomemo',
     'sudomemo embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Sudomemo embed code generator',
   heroSubtitle:
-    'Paste any Sudomemo URL — get a ready-to-paste player for Flipnote animations and creator pages.',
+    'Paste any Sudomemo URL. Get a ready-to-paste player for Flipnote animations and creator pages.',
   howItWorksHeading: 'How to embed Sudomemo Flipnotes',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

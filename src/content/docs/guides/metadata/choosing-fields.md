@@ -106,4 +106,4 @@ Learn how to add custom fields, embed HTML, palettes, and other enriched outputs
 
 ## See also
 
-- <Link href='/use-cases/website-metadata/only-the-fields-you-need' children='Only the fields you need' /> — include, exclude and filter in one recipe.
+- <Link href='/use-cases/website-metadata/only-the-fields-you-need' children='Only the fields you need' />: include, exclude and filter in one recipe.

@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://screenr.com',
   metaTitle: 'Screenr Embed Code Generator: Embed Screencasts',
   metaDescription:
-    'Free Screenr embed code generator. Paste any Screenr URL — get a ready-to-paste embed for web-based screencasts. No signup, no API key.',
+    'Free Screenr embed code generator. Paste any Screenr URL. Get a ready-to-paste embed for web-based screencasts. No signup, no API key.',
   keywords: [
     'embed screenr',
     'screenr embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Screenr embed code generator',
   heroSubtitle:
-    'Paste any Screenr URL — get a ready-to-paste embed for web-based screencasts.',
+    'Paste any Screenr URL. Get a ready-to-paste embed for web-based screencasts.',
   howItWorksHeading: 'How to embed Screenr screencasts',
   howItWorksSteps: [
     {
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'No need to track down the original share options — paste a Screenr link and get working HTML instantly.'
+        'No need to track down the original share options. Paste a Screenr link and get working HTML instantly.'
     },
     {
       title: 'Built for screencasts',
@@ -98,7 +98,7 @@ const data = {
     {
       question: 'Will the embedded screencast be responsive?',
       answer:
-        'Yes — the generated code adapts to the width of its container so the player looks right on any device.'
+        'Yes. The generated code adapts to the width of its container so the player looks right on any device.'
     },
     {
       question: 'What if the Screenr screencast is unavailable?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

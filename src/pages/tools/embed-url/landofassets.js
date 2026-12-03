@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://landofassets.com',
   metaTitle: 'Land of Assets Embed Code Generator: Embed 3D Models & Assets',
   metaDescription:
-    'Free Land of Assets embed code generator. Paste any Land of Assets URL — get a ready-to-paste embed or preview card for 3D models and digital game assets. No signup.',
+    'Free Land of Assets embed code generator. Paste any Land of Assets URL. Get a ready-to-paste embed or preview card for 3D models and digital game assets. No signup.',
   keywords: [
     'embed land of assets',
     'land of assets embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Land of Assets embed code generator',
   heroSubtitle:
-    'Paste any Land of Assets URL — get a ready-to-paste embed or preview card for 3D models and digital game assets.',
+    'Paste any Land of Assets URL. Get a ready-to-paste embed or preview card for 3D models and digital game assets.',
   howItWorksHeading: 'How to embed Land of Assets content',
   howItWorksSteps: [
     {
       title: 'Paste a Land of Assets link',
       description:
-        'Copy any landofassets.com URL — a 3D model or digital asset listing — and paste it into the tool.'
+        'Copy any landofassets.com URL (a 3D model or digital asset listing) and paste it into the tool.'
     },
     {
       title: 'Get the embed code',
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any Land of Assets link and get working embed HTML — no wrestling with marketplace snippets.'
+        'Paste any Land of Assets link and get working embed HTML, no wrestling with marketplace snippets.'
     },
     {
       title: 'Built for 3D models & assets',
@@ -93,7 +93,7 @@ const data = {
     {
       question: 'Can I embed any digital asset from Land of Assets?',
       answer:
-        'Yes — the tool handles 3D models and other digital asset listings and generates the right embed for each.'
+        'Yes. The tool handles 3D models and other digital asset listings and generates the right embed for each.'
     },
     {
       question: 'Will the embed show the asset preview and price?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

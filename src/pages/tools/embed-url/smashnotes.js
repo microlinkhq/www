@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://smashnotes.com',
   metaTitle: 'Smashnotes Embed Code Generator: Embed Podcast Highlights',
   metaDescription:
-    'Free Smashnotes embed code generator. Paste any Smashnotes URL — get a ready-to-paste player for podcast highlights and clips. No signup.',
+    'Free Smashnotes embed code generator. Paste any Smashnotes URL. Get a ready-to-paste player for podcast highlights and clips. No signup.',
   keywords: [
     'embed smashnotes',
     'smashnotes embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Smashnotes embed code generator',
   heroSubtitle:
-    'Paste any Smashnotes URL — get a ready-to-paste player for podcast highlights, clips, and key moments.',
+    'Paste any Smashnotes URL. Get a ready-to-paste player for podcast highlights, clips, and key moments.',
   howItWorksHeading: 'How to embed Smashnotes clips',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

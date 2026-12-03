@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://musicboxmaniacs.com',
   metaTitle: 'Music Box Maniacs Embed Code Generator: Embed Music Box Melodies',
   metaDescription:
-    'Free Music Box Maniacs embed code generator. Paste any musicboxmaniacs.com URL — get a ready-to-paste interactive player for music box melodies. No signup.',
+    'Free Music Box Maniacs embed code generator. Paste any musicboxmaniacs.com URL. Get a ready-to-paste interactive player for music box melodies. No signup.',
   keywords: [
     'embed music box maniacs',
     'music box maniacs embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Music Box Maniacs embed code generator',
   heroSubtitle:
-    'Paste any Music Box Maniacs URL — get a ready-to-paste interactive player for music box melodies created and shared by the community.',
+    'Paste any Music Box Maniacs URL. Get a ready-to-paste interactive player for music box melodies created and shared by the community.',
   howItWorksHeading: 'How to embed Music Box Maniacs melodies',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

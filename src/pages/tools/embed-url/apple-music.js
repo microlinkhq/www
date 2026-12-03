@@ -11,7 +11,7 @@ const data = {
   metaTitle:
     'Apple Music Embed Code Generator: Embed Songs, Albums & Playlists',
   metaDescription:
-    'Free Apple Music embed code generator. Paste any music.apple.com URL — get a ready-to-paste player for songs, albums, playlists, and music videos. No signup.',
+    'Free Apple Music embed code generator. Paste any music.apple.com URL. Get a ready-to-paste player for songs, albums, playlists, and music videos. No signup.',
   keywords: [
     'embed apple music',
     'apple music embed code',
@@ -24,13 +24,13 @@ const data = {
   ],
   heroTitle: 'Apple Music embed code generator',
   heroSubtitle:
-    'Paste any Apple Music URL — get a ready-to-paste player for songs, albums, playlists, and music videos.',
+    'Paste any Apple Music URL. Get a ready-to-paste player for songs, albums, playlists, and music videos.',
   howItWorksHeading: 'How to embed Apple Music content',
   howItWorksSteps: [
     {
       title: 'Paste an Apple Music link',
       description:
-        'Copy any music.apple.com URL — songs, albums, playlists, or music videos.'
+        'Copy any music.apple.com URL: songs, albums, playlists, or music videos.'
     },
     {
       title: 'Get the embed code',
@@ -53,7 +53,7 @@ const data = {
     {
       title: 'All Apple Music content',
       description:
-        'Works with songs, albums, playlists, and music videos — the tool handles every music.apple.com URL format.'
+        'Works with songs, albums, playlists, and music videos. The tool handles every music.apple.com URL format.'
     },
     {
       title: 'Customizable preview card',
@@ -74,7 +74,7 @@ const data = {
     {
       title: 'Songs, albums & playlists',
       description:
-        'Individual songs, full albums, curated playlists, and music videos — all Apple Music content types work.'
+        'Individual songs, full albums, curated playlists, and music videos. All Apple Music content types work.'
     },
     {
       title: 'Preview card fallback',
@@ -105,7 +105,7 @@ const data = {
     {
       question: 'What Apple Music content can I embed?',
       answer:
-        'Songs, albums, playlists, and music videos are all supported — paste any Apple Music link and the tool handles the rest.'
+        'Songs, albums, playlists, and music videos are all supported. Paste any Apple Music link and the tool handles the rest.'
     },
     {
       question: 'Does the embed play full songs?',
@@ -119,7 +119,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

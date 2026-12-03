@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://core.hash.ai/@hash/wildfires-regrowth',
   metaTitle: 'HASH Embed Code Generator: Embed HASH Simulations',
   metaDescription:
-    'Free HASH embed code generator. Paste a core.hash.ai simulation URL — get a ready-to-paste embed or styled preview card. No signup.',
+    'Free HASH embed code generator. Paste a core.hash.ai simulation URL. Get a ready-to-paste embed or styled preview card. No signup.',
   keywords: [
     'embed hash',
     'hash embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'HASH embed code generator',
   heroSubtitle:
-    'Paste a HASH simulation URL — get a ready-to-paste embed or styled preview card.',
+    'Paste a HASH simulation URL. Get a ready-to-paste embed or styled preview card.',
   howItWorksHeading: 'How to embed a HASH simulation',
   howItWorksSteps: [
     {
@@ -102,7 +102,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

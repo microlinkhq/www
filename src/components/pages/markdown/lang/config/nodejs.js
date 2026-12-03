@@ -15,7 +15,7 @@ const nodejs = {
   meta: {
     title: 'Node.js URL to Markdown API: Convert Any Website in Code',
     description:
-      'Convert any URL to clean markdown in Node.js with a single HTTP request — no Puppeteer, no Turndown pipeline to maintain. Built for LLM ingestion, RAG and agents. Free to start.',
+      'Convert any URL to clean markdown in Node.js with a single HTTP request. No Puppeteer, no Turndown pipeline to maintain. Built for LLM ingestion, RAG and agents. Free to start.',
     structured: [
       {
         '@context': 'https://schema.org',
@@ -24,7 +24,7 @@ const nodejs = {
         headline: 'URL to Markdown API for Node.js',
         name: 'URL to Markdown API for Node.js',
         description:
-          'A developer guide to converting web pages to clean markdown programmatically in Node.js over the Microlink REST API — request, convert, framework integration, and LLM pipelines without running Puppeteer or a readability pipeline.',
+          'A developer guide to converting web pages to clean markdown programmatically in Node.js over the Microlink REST API: request, convert, framework integration, and LLM pipelines without running Puppeteer or a readability pipeline.',
         url: PAGE_URL,
         inLanguage: 'en',
         proficiencyLevel: 'Beginner',
@@ -132,7 +132,7 @@ const nodejs = {
       </>
     ),
     subtitle:
-      'Convert any URL to clean, LLM-ready markdown with one HTTP request in Node.js — no Puppeteer, no readability pipeline, no browser to maintain.',
+      'Convert any URL to clean, LLM-ready markdown with one HTTP request in Node.js. No Puppeteer, no readability pipeline, no browser to maintain.',
     demoAlt: 'Node.js URL to markdown API example',
     primaryCta: {
       label: 'Get your free API key',
@@ -151,12 +151,12 @@ const nodejs = {
       </>
     ),
     caption:
-      'No package and no browser — the Microlink REST API turns any URL into clean markdown with a single HTTP GET. Here it is with the global fetch that ships with Node.js 18+.',
+      'No package and no browser. The Microlink REST API turns any URL into clean markdown with a single HTTP GET. Here it is with the global fetch that ships with Node.js 18+.',
     steps: [
       {
         title: 'Convert any URL',
         description:
-          'A few lines with global fetch — no npm package to add. Point it at a page and read the markdown string from the JSON response.',
+          'A few lines with global fetch: no npm package to add. Point it at a page and read the markdown string from the JSON response.',
         code: {
           language: 'js',
           title: 'convert.mjs',
@@ -175,7 +175,7 @@ console.log(res.data.markdown)`
       {
         title: 'Scope the extraction',
         description:
-          'Pass a CSS selector to keep just the article body and drop headers, footers, and sidebars — fewer tokens, better embeddings.',
+          'Pass a CSS selector to keep just the article body and drop headers, footers, and sidebars: fewer tokens, better embeddings.',
         code: {
           language: 'js',
           title: 'scoped.mjs',
@@ -195,7 +195,7 @@ console.log(res.data.markdown)`
       {
         title: 'Render JavaScript pages',
         description:
-          'Client-side rendered content only exists after JavaScript runs — prerender with a real browser and wait for the content, still one request.',
+          'Client-side rendered content only exists after JavaScript runs. Prerender with a real browser and wait for the content, still one request.',
         code: {
           language: 'js',
           title: 'spa.mjs',
@@ -246,7 +246,7 @@ await writeFile('page.md', markdown)`
       </>
     ),
     caption:
-      'A route handler, an Express endpoint, or a LangChain loader — the same request becomes your own URL-to-markdown primitive for agents and RAG pipelines.',
+      'A route handler, an Express endpoint, or a LangChain loader: the same request becomes your own URL-to-markdown primitive for agents and RAG pipelines.',
     examples: [
       {
         id: 'nextjs',
@@ -364,7 +364,7 @@ process.stdout.write(data.markdown)`
         points: [
           'Fetch HTML, then chain readability + Turndown yourself',
           'Every site breaks your selectors in its own special way',
-          'JavaScript-rendered pages need Playwright — a 300 MB browser',
+          'JavaScript-rendered pages need Playwright, a 300 MB browser',
           'Each browser eats hundreds of MB of RAM per worker',
           'You build the queueing, retries, caching and autoscaling',
           'Output quality drifts as sites change; you own the fixes'
@@ -374,7 +374,7 @@ process.stdout.write(data.markdown)`
         tone: 'positive',
         heading: 'Microlink for Node.js',
         points: [
-          'One HTTP request — global fetch, no npm package to add',
+          'One HTTP request: global fetch, no npm package to add',
           'Runs anywhere: Vercel, AWS Lambda, containers, your laptop',
           'Real browser rendering built in with prerender=true',
           'CSS selector scoping keeps tokens focused on the content',
@@ -393,7 +393,7 @@ process.stdout.write(data.markdown)`
     ),
     caption: (
       <>
-        A REST API that feels native in Node.js — one fetch, JSON back, and at
+        A REST API that feels native in Node.js: one fetch, JSON back, and at
         home in anything from a script to a serverless function. Read the{' '}
         <Link href='/docs/guides/content-conversion/url-to-markdown'>
           URL to Markdown guide
@@ -410,7 +410,7 @@ process.stdout.write(data.markdown)`
       {
         title: 'Zero Dependencies',
         description:
-          'Node.js 18+ ships global fetch — the examples work with no npm install and nothing to vendor.'
+          'Node.js 18+ ships global fetch, so the examples work with no npm install and nothing to vendor.'
       },
       {
         title: 'LLM-Ready Output',
@@ -420,7 +420,7 @@ process.stdout.write(data.markdown)`
       {
         title: 'CSS Selector Scoping',
         description:
-          'Extract the whole page or narrow to article, main, or any selector — precise content targeting for better embeddings.'
+          'Extract the whole page or narrow to article, main, or any selector: precise content targeting for better embeddings.'
       },
       {
         title: 'JavaScript Rendering',
@@ -430,7 +430,7 @@ process.stdout.write(data.markdown)`
       {
         title: 'Documents Too',
         description:
-          'Point it at a PDF or an office file — docx, xlsx, pptx — and the content is converted to markdown the same way.'
+          'Point it at a PDF or an office file (docx, xlsx, pptx) and the content is converted to markdown the same way.'
       },
       {
         title: 'Framework Friendly',
@@ -440,7 +440,7 @@ process.stdout.write(data.markdown)`
       {
         title: 'text/markdown Responses',
         description:
-          'embed=markdown returns the page as text/markdown — pipe it straight into a file, a queue, or a prompt.'
+          'embed=markdown returns the page as text/markdown. Pipe it straight into a file, a queue, or a prompt.'
       },
       {
         title: 'Generous Free Tier',
@@ -477,9 +477,9 @@ process.stdout.write(data.markdown)`
         answer: (
           <>
             <div>
-              No. JavaScript rendering runs on Microlink’s managed browser fleet
-              — pass <code>prerender=true</code> and the page is rendered before
-              conversion. Your Node.js process stays browser-free.
+              No. JavaScript rendering runs on Microlink’s managed browser
+              fleet. Pass <code>prerender=true</code> and the page is rendered
+              before conversion. Your Node.js process stays browser-free.
             </div>
           </>
         )
@@ -507,8 +507,8 @@ process.stdout.write(data.markdown)`
             <div>
               Pass a CSS selector with{' '}
               <code>data.markdown.selector=article</code> and the extraction is
-              scoped to that element — headers, footers, and sidebars are
-              dropped before conversion, which keeps token counts down.
+              scoped to that element: headers, footers, and sidebars are dropped
+              before conversion, which keeps token counts down.
             </div>
             <div>
               See the{' '}
@@ -526,7 +526,7 @@ process.stdout.write(data.markdown)`
           <>
             <div>
               Yes. Because there is no browser binary to ship, it works on
-              Vercel, AWS Lambda, Cloudflare Workers, and containers alike — a
+              Vercel, AWS Lambda, Cloudflare Workers, and containers alike: a
               plain HTTPS call with no cold-start penalty.
             </div>
           </>
@@ -555,7 +555,7 @@ process.stdout.write(data.markdown)`
           <>
             <div>
               Yes. Add <code>embed=markdown</code> and the API responds with{' '}
-              <code>text/markdown</code> directly — handy for piping into files,
+              <code>text/markdown</code> directly, handy for piping into files,
               queues, or prompts without parsing an envelope.
             </div>
           </>

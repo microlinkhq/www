@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://webcrumbs.org',
   metaTitle: 'Webcrumbs Embed Code Generator: Embed Web Components & Code',
   metaDescription:
-    'Free Webcrumbs embed code generator. Paste any Webcrumbs URL — get a ready-to-paste embed for open-source web components and frontend code. No signup.',
+    'Free Webcrumbs embed code generator. Paste any Webcrumbs URL. Get a ready-to-paste embed for open-source web components and frontend code. No signup.',
   keywords: [
     'embed webcrumbs',
     'webcrumbs embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Webcrumbs embed code generator',
   heroSubtitle:
-    'Paste any Webcrumbs URL — get a ready-to-paste embed for open-source web components and frontend code.',
+    'Paste any Webcrumbs URL. Get a ready-to-paste embed for open-source web components and frontend code.',
   howItWorksHeading: 'How to embed Webcrumbs content',
   howItWorksSteps: [
     {
@@ -98,7 +98,7 @@ const data = {
     {
       question: 'Where can I paste the Webcrumbs embed?',
       answer:
-        'Anywhere that accepts HTML — blog posts, documentation, tutorials, or your CMS.'
+        'Anywhere that accepts HTML: blog posts, documentation, tutorials, or your CMS.'
     },
     {
       question: 'What if the Webcrumbs content is unavailable?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Clipland Embed Code Generator: Embed Music Videos, Short Films & Commercials',
   metaDescription:
-    'Free Clipland embed code generator. Paste any Clipland URL — get a ready-to-paste embed or preview card for music videos, short films, trailers, and TV commercials. No signup.',
+    'Free Clipland embed code generator. Paste any Clipland URL. Get a ready-to-paste embed or preview card for music videos, short films, trailers, and TV commercials. No signup.',
   keywords: [
     'embed clipland',
     'clipland embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Clipland embed code generator',
   heroSubtitle:
-    'Paste any Clipland URL — get a ready-to-paste embed or preview card for music videos, short films, trailers, and TV commercials.',
+    'Paste any Clipland URL. Get a ready-to-paste embed or preview card for music videos, short films, trailers, and TV commercials.',
   howItWorksHeading: 'How to embed Clipland content',
   howItWorksSteps: [
     {
       title: 'Paste a Clipland link',
       description:
-        'Copy any clipland.com title URL — music videos, short films, movie trailers, and TV commercials.'
+        'Copy any clipland.com title URL: music videos, short films, movie trailers, and TV commercials.'
     },
     {
       title: 'Get the embed code',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

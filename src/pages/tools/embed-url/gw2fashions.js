@@ -103,7 +103,7 @@ const data = {
     {
       question: 'What is GW2Fashions?',
       answer:
-        'GW2Fashions is a community tool for creating and sharing Guild Wars 2 fashion templates — outfit, armor, and dye combinations for your characters.'
+        'GW2Fashions is a community tool for creating and sharing Guild Wars 2 fashion templates: outfit, armor, and dye combinations for your characters.'
     },
     {
       question: 'What if the look cannot be embedded natively?',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

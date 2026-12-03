@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://demo.everwall.com/',
   metaTitle: 'Everwall Embed Code Generator: Embed Social Walls',
   metaDescription:
-    'Free Everwall embed code generator. Paste any Everwall social wall URL — get ready-to-paste HTML to display aggregated posts from Instagram, X, Facebook, and more. No signup.',
+    'Free Everwall embed code generator. Paste any Everwall social wall URL. Get ready-to-paste HTML to display aggregated posts from Instagram, X, Facebook, and more. No signup.',
   keywords: [
     'embed everwall',
     'everwall embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Everwall embed code generator',
   heroSubtitle:
-    'Paste an Everwall social wall URL — get ready-to-paste HTML to display your aggregated social media posts on any page.',
+    'Paste an Everwall social wall URL. Get ready-to-paste HTML to display your aggregated social media posts on any page.',
   howItWorksHeading: 'How to embed an Everwall social wall',
   howItWorksSteps: [
     {
       title: 'Paste an Everwall link',
       description:
-        'Copy your Everwall social wall URL — the public address on everwall.com that displays your aggregated posts.'
+        'Copy your Everwall social wall URL: the public address on everwall.com that displays your aggregated posts.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

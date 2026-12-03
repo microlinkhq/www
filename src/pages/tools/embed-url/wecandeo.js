@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://wecandeo.com',
   metaTitle: 'Wecandeo Embed Code Generator: Embed Hosted Video',
   metaDescription:
-    'Free Wecandeo embed code generator. Paste any Wecandeo URL — get a ready-to-paste player for hosted online video. No signup.',
+    'Free Wecandeo embed code generator. Paste any Wecandeo URL. Get a ready-to-paste player for hosted online video. No signup.',
   keywords: [
     'embed wecandeo',
     'wecandeo embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Wecandeo embed code generator',
   heroSubtitle:
-    'Paste any Wecandeo URL — get a ready-to-paste player for hosted online video.',
+    'Paste any Wecandeo URL. Get a ready-to-paste player for hosted online video.',
   howItWorksHeading: 'How to embed Wecandeo video',
   howItWorksSteps: [
     {
@@ -98,7 +98,7 @@ const data = {
     {
       question: 'Where can I paste the Wecandeo embed?',
       answer:
-        'Anywhere that accepts HTML — blog posts, landing pages, documentation, or your CMS.'
+        'Anywhere that accepts HTML: blog posts, landing pages, documentation, or your CMS.'
     },
     {
       question: 'What if the Wecandeo video is private?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

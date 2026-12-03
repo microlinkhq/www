@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://vouchfor.com',
   metaTitle: 'Vouch Embed Code Generator: Embed Video Testimonials',
   metaDescription:
-    'Free Vouch embed code generator. Paste any Vouch URL — get a ready-to-paste player for video testimonials and customer feedback reels. No signup.',
+    'Free Vouch embed code generator. Paste any Vouch URL. Get a ready-to-paste player for video testimonials and customer feedback reels. No signup.',
   keywords: [
     'embed vouch',
     'vouch embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Vouch embed code generator',
   heroSubtitle:
-    'Paste any Vouch URL — get a ready-to-paste player for video testimonials and customer feedback reels.',
+    'Paste any Vouch URL. Get a ready-to-paste player for video testimonials and customer feedback reels.',
   howItWorksHeading: 'How to embed Vouch testimonials',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

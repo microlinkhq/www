@@ -28,7 +28,7 @@ const data = {
     {
       title: 'Paste an Amtraker link',
       description:
-        'Copy any amtraker.com URL — a train page like /trains/4, a station, or a route on the live tracker.'
+        'Copy any amtraker.com URL: a train page like /trains/4, a station, or a route on the live tracker.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste an amtraker.com link and get working embed HTML — no iframe wrangling required.'
+        'Paste an amtraker.com link and get working embed HTML, no iframe wrangling required.'
     },
     {
       title: 'Customizable preview card',
@@ -99,7 +99,7 @@ const data = {
     {
       question: 'Does the embedded map stay live?',
       answer:
-        'Yes — the native embed loads the live Amtraker tracker, so positions and arrival estimates update the same way they do on amtraker.com.'
+        'Yes. The native embed loads the live Amtraker tracker, so positions and arrival estimates update the same way they do on amtraker.com.'
     },
     {
       question: 'What if the map cannot be embedded directly?',
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

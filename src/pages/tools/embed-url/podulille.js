@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Pod Université de Lille Embed Code Generator: Embed Lecture Videos & Podcasts',
   metaDescription:
-    'Free Pod Université de Lille embed code generator. Paste any pod.univ-lille.fr URL — get a ready-to-paste player for lecture videos and podcasts. No signup.',
+    'Free Pod Université de Lille embed code generator. Paste any pod.univ-lille.fr URL. Get a ready-to-paste player for lecture videos and podcasts. No signup.',
   keywords: [
     'embed pod univ lille',
     'pod univ-lille embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Pod Université de Lille embed code generator',
   heroSubtitle:
-    'Paste any pod.univ-lille.fr URL — get a ready-to-paste player for lecture recordings and academic podcasts.',
+    'Paste any pod.univ-lille.fr URL. Get a ready-to-paste player for lecture recordings and academic podcasts.',
   howItWorksHeading: 'How to embed Pod Université de Lille content',
   howItWorksSteps: [
     {
@@ -109,7 +109,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

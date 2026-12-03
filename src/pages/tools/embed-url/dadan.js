@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://app.dadan.io/share/sample-video',
   metaTitle: 'Dadan Embed Code Generator: Embed Screen & Webcam Videos',
   metaDescription:
-    'Free Dadan embed code generator. Paste a Dadan share link — get a ready-to-paste responsive player for screen recordings and webcam video messages. No signup.',
+    'Free Dadan embed code generator. Paste a Dadan share link. Get a ready-to-paste responsive player for screen recordings and webcam video messages. No signup.',
   keywords: [
     'embed dadan',
     'dadan embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Dadan embed code generator',
   heroSubtitle:
-    'Paste a Dadan share link — get a ready-to-paste responsive player for screen recordings and webcam video messages.',
+    'Paste a Dadan share link. Get a ready-to-paste responsive player for screen recordings and webcam video messages.',
   howItWorksHeading: 'How to embed a Dadan video',
   howItWorksSteps: [
     {
       title: 'Paste a Dadan link',
       description:
-        'Copy a Dadan share link from app.dadan.io — screen recordings, webcam captures, and video messages.'
+        'Copy a Dadan share link from app.dadan.io: screen recordings, webcam captures, and video messages.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

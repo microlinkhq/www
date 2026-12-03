@@ -10,7 +10,7 @@ const data = {
     'https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/',
   metaTitle: 'Reddit Embed Code Generator: Embed Posts, Comments & Threads',
   metaDescription:
-    'Free Reddit embed code generator. Paste any Reddit URL — get ready-to-paste embed HTML for posts, comments, and threads. No signup.',
+    'Free Reddit embed code generator. Paste any Reddit URL. Get ready-to-paste embed HTML for posts, comments, and threads. No signup.',
   keywords: [
     'embed reddit',
     'reddit embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Reddit embed code generator',
   heroSubtitle:
-    'Paste any Reddit URL — get ready-to-paste embed HTML for posts, comments, and threads.',
+    'Paste any Reddit URL. Get ready-to-paste embed HTML for posts, comments, and threads.',
   howItWorksHeading: 'How to embed Reddit content',
   howItWorksSteps: [
     {
       title: 'Paste a Reddit link',
       description:
-        'Copy any reddit.com URL — a post, a single comment, or an entire thread.'
+        'Copy any reddit.com URL: a post, a single comment, or an entire thread.'
     },
     {
       title: 'Get the embed code',
@@ -51,7 +51,7 @@ const data = {
     {
       title: 'All Reddit content',
       description:
-        'Works with posts, comments, and threads — the tool handles all Reddit URL formats.'
+        'Works with posts, comments, and threads. The tool handles all Reddit URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -72,7 +72,7 @@ const data = {
     {
       title: 'Posts & comments',
       description:
-        'Embed an entire post or a single comment — both Reddit content types are supported.'
+        'Embed an entire post or a single comment. Both Reddit content types are supported.'
     },
     {
       title: 'Preview card fallback',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

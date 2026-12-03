@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.spreaker.com/episode/12794242',
   metaTitle: 'Spreaker Embed Code Generator: Embed Podcast Episodes & Shows',
   metaDescription:
-    'Free Spreaker embed code generator. Paste any Spreaker URL — get a ready-to-paste player for podcast episodes and shows. No signup.',
+    'Free Spreaker embed code generator. Paste any Spreaker URL. Get a ready-to-paste player for podcast episodes and shows. No signup.',
   keywords: [
     'embed spreaker',
     'spreaker embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Spreaker embed code generator',
   heroSubtitle:
-    'Paste any Spreaker URL — get a ready-to-paste player for podcast episodes and shows.',
+    'Paste any Spreaker URL. Get a ready-to-paste player for podcast episodes and shows.',
   howItWorksHeading: 'How to embed Spreaker content',
   howItWorksSteps: [
     {
       title: 'Paste a Spreaker link',
       description:
-        'Copy any spreaker.com URL — single episode pages or full show pages.'
+        'Copy any spreaker.com URL: single episode pages or full show pages.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Episodes and shows',
       description:
-        'Works with single-episode players and full-show players — the tool handles both Spreaker URL formats.'
+        'Works with single-episode players and full-show players. The tool handles both Spreaker URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

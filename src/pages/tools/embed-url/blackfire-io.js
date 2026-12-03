@@ -10,7 +10,7 @@ const data = {
     'https://blackfire.io/profiles/01e44337-ae51-465b-95ce-fb5fff3f73b7/graph',
   metaTitle: 'Blackfire.io Embed Code Generator: Embed Profiles & Reports',
   metaDescription:
-    'Free Blackfire.io embed code generator. Paste a Blackfire profile or report URL — get a ready-to-paste preview card linking to the call graph. No signup.',
+    'Free Blackfire.io embed code generator. Paste a Blackfire profile or report URL. Get a ready-to-paste preview card linking to the call graph. No signup.',
   keywords: [
     'embed blackfire',
     'blackfire embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Blackfire.io embed code generator',
   heroSubtitle:
-    'Paste a Blackfire.io profile or report URL — get a ready-to-paste preview card that links straight to the performance call graph.',
+    'Paste a Blackfire.io profile or report URL. Get a ready-to-paste preview card that links straight to the performance call graph.',
   howItWorksHeading: 'How to embed a Blackfire.io profile',
   howItWorksSteps: [
     {
       title: 'Paste a Blackfire.io link',
       description:
-        'Copy a public blackfire.io URL — a shared performance profile, comparison, or report.'
+        'Copy a public blackfire.io URL: a shared performance profile, comparison, or report.'
     },
     {
       title: 'Get the embed code',
@@ -108,7 +108,7 @@ const data = {
     {
       question: 'What kinds of Blackfire.io links work?',
       answer:
-        'Public profiles, comparisons, and reports all work — anything with a shareable blackfire.io URL.'
+        'Public profiles, comparisons, and reports all work: anything with a shareable blackfire.io URL.'
     },
     {
       question: 'Can I embed a private profile?',
@@ -117,7 +117,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

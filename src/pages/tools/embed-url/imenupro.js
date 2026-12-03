@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.imenupro.com',
   metaTitle: 'iMenuPro Embed Code Generator: Embed Restaurant Menus',
   metaDescription:
-    'Free iMenuPro embed code generator. Paste any iMenuPro URL — get a ready-to-paste embed for your restaurant menu. No signup.',
+    'Free iMenuPro embed code generator. Paste any iMenuPro URL. Get a ready-to-paste embed for your restaurant menu. No signup.',
   keywords: [
     'embed imenupro',
     'imenupro embed code',
@@ -21,12 +21,12 @@ const data = {
   ],
   heroTitle: 'iMenuPro embed code generator',
   heroSubtitle:
-    'Paste any iMenuPro URL — get a ready-to-paste embed for your restaurant menu.',
+    'Paste any iMenuPro URL. Get a ready-to-paste embed for your restaurant menu.',
   howItWorksHeading: 'How to embed iMenuPro content',
   howItWorksSteps: [
     {
       title: 'Paste an iMenuPro link',
-      description: 'Copy any iMenuPro URL — your published online menu.'
+      description: 'Copy any iMenuPro URL: your published online menu.'
     },
     {
       title: 'Get the embed code',
@@ -115,7 +115,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

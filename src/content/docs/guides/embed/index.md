@@ -1,6 +1,6 @@
 ---
 title: 'Embed'
-description: 'Turn any URL into a rich preview, an interactive player, or a plain asset URL. Pick the Embed SDK, the oEmbed iframe, or metadata-driven HTML — every approach starts from the same API call.'
+description: 'Turn any URL into a rich preview, an interactive player, or an asset URL. Pick the Embed SDK, the oEmbed iframe or metadata HTML. Each starts from one API call.'
 ---
 
 import { Figcaption } from 'components/markdown/Figcaption'
@@ -9,11 +9,11 @@ import { Link } from 'components/elements/Link'
 import ProBadge from 'components/patterns/ProBadge/ProBadge'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
-Microlink turns any URL into a [rich preview](/embed), an interactive player, or a plain asset URL — pick how it gets rendered.
+Microlink turns any URL into a [rich preview](/embed), an interactive player, or a plain asset URL. Pick how it gets rendered.
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://www.youtube.com/watch?v=9P6rdqiybaw' }} />
 
-<Figcaption>The default response already returns the normalized fields — <code>title</code>, <code>description</code>, <code>image</code>, <code>logo</code>, <code>publisher</code> — needed to render any kind of preview.</Figcaption>
+<Figcaption>The default response already returns the normalized fields (<code>title</code>, <code>description</code>, <code>image</code>, <code>logo</code>, <code>publisher</code>) needed to render any kind of preview.</Figcaption>
 
 ## Shortcut: Drop in the Embed SDK
 
@@ -29,11 +29,11 @@ The Embed SDK handles the API call, the iframe-vs-card decision, lazy-loading, a
 
 ## Granular control: Four steps
 
-When you need the provider's native player, your own HTML, server-rendered output, or any custom delivery, walk through the workflow below. The Embed SDK is a higher-level wrapper around these same four steps — calling them yourself unlocks the full surface.
+When you need the provider's native player, your own HTML, server-rendered output, or any custom delivery, walk through the workflow below. The Embed SDK is a higher-level wrapper around these same four steps. Calling them yourself unlocks the full surface.
 
 1. **Call the API** with a `url`. Add `iframe: true`, `palette: true`, or `screenshot: true` when you also want the provider's player, brand colors, or a fresh capture.
 2. **Read the response.** Microlink returns normalized JSON with `data.title`, `data.image.url`, `data.logo.url`, plus the optional fields you asked for.
-3. **Pick how to render it** — the provider's native iframe, or your own HTML built from the JSON.
+3. **Pick how to render it**: the provider's native iframe, or your own HTML built from the JSON.
 4. **Render it.** Inject the iframe HTML, or paste the JSON into your template.
 
 The rest of this page walks through each step and links out to the subguide that fits the path you pick.
@@ -50,7 +50,7 @@ The word collides. To keep this guide unambiguous:
 
 Each section below states which one it means.
 
-## Step 1 — Call the API
+## Step 1: Call the API
 
 To run the JavaScript examples, install the SDK:
 
@@ -60,7 +60,7 @@ npm install microlink.io --save
 
 It works in Node.js, edge runtimes, and the browser. See the <Link href='/docs/sdk/getting-started/overview' children='SDK overview' /> for environment-specific setup.
 
-If you call the API directly with `fetch`, `curl`, or any HTTP client, you do not need to install anything — every example also works as a plain HTTPS GET to `https://api.microlink.io`.
+If you call the API directly with `fetch`, `curl`, or any HTTP client, you do not need to install anything. Every example also works as a plain HTTPS GET to `https://api.microlink.io`.
 
 Every example in this guide uses the same canonical shape:
 
@@ -74,7 +74,7 @@ const { title, description, image } = await microlink.metadata('https://example.
 
 Each capability is a method: `microlink.embed(url)` calls `?url=…&iframe=true&meta=false` and returns `data.iframe`.
 
-## Step 2 — Read the response
+## Step 2: Read the response
 
 The base response is the foundation for every embed:
 
@@ -103,11 +103,11 @@ Three optional flags extend this response:
 
 | Add | You get |
 |-----|---------|
-| `iframe: true` | `data.iframe.html` + `data.iframe.scripts` — the provider's interactive embed (YouTube, Spotify, Twitter, ...) |
+| `iframe: true` | `data.iframe.html` + `data.iframe.scripts`: the provider's interactive embed (YouTube, Spotify, Twitter, ...) |
 | `palette: true` | Brand colors and contrast-checked color pairs on every image and logo |
 | `screenshot: true` | A fresh capture of the page under `data.screenshot.url`, useful when `og:image` is missing or bad |
 
-## Step 3 — Pick how to render it
+## Step 3: Pick how to render it
 
 Two rendering approaches, same JSON underneath:
 
@@ -116,9 +116,9 @@ Two rendering approaches, same JSON underneath:
 | The provider's native interactive player (YouTube, Spotify, X, Vimeo) | <Link href='/docs/guides/embed/iframe' children='iframe parameter' /> | Ready-to-inject `html` + `scripts` from oEmbed |
 | Full control over markup and styling | <Link href='/docs/guides/embed/metadata-api' children='Metadata API + custom HTML' /> | Custom card built from `data.title`, `data.image.url`, `data.logo.url`… |
 
-They are not mutually exclusive — a single page can use custom HTML for hero blocks and `iframe` for media that needs the original player.
+They are not mutually exclusive: a single page can use custom HTML for hero blocks and `iframe` for media that needs the original player.
 
-If you want your AI coding assistant to write the custom HTML against your design system, see <Link href='/docs/guides/embed/custom-previews-with-ai' children='generate custom previews with AI' /> — it's a flavor of the custom-HTML approach with ready-to-paste prompts.
+If you want your AI coding assistant to write the custom HTML against your design system, see <Link href='/docs/guides/embed/custom-previews-with-ai' children='generate custom previews with AI' />. It's a flavor of the custom-HTML approach with ready-to-paste prompts.
 
 ### Choosing between the two
 
@@ -127,15 +127,15 @@ If you want your AI coding assistant to write the custom HTML against your desig
 
 (Still want the wrapper component instead? Jump back to the <Link href='/docs/guides/embed/sdk' children='Embed SDK guide' />.)
 
-## Step 4 — Render it
+## Step 4: Render it
 
-Each rendering approach has its own subguide with runnable examples — pick one and the rest of the guide is linear:
+Each rendering approach has its own subguide with runnable examples. Pick one and the rest of the guide is linear:
 
-- <Link href='/docs/guides/embed/iframe' children='iframe parameter' /> — inject `iframe.html` and load `iframe.scripts`.
-- <Link href='/docs/guides/embed/metadata-api' children='Metadata API with custom HTML/CSS' /> — render your own card from `data.*`.
-- <Link href='/docs/guides/embed/custom-previews-with-ai' children='Generate custom previews with AI' /> — prompt Cursor or Claude Code to write the markup.
+- <Link href='/docs/guides/embed/iframe' children='iframe parameter' />: inject `iframe.html` and load `iframe.scripts`.
+- <Link href='/docs/guides/embed/metadata-api' children='Metadata API with custom HTML/CSS' />: render your own card from `data.*`.
+- <Link href='/docs/guides/embed/custom-previews-with-ai' children='Generate custom previews with AI' />: prompt Cursor or Claude Code to write the markup.
 
-### Direct embed — skip the JSON
+### Direct embed: skip the JSON
 
 If you only need a single asset URL (an image, a screenshot, a logo) in static markup, the `embed` parameter turns the API URL itself into that asset:
 
@@ -146,7 +146,7 @@ If you only need a single asset URL (an image, a screenshot, a logo) in static m
 />
 ```
 
-It is the same pipeline as before — `embed` just tells the API to return the field's content instead of wrapping it in JSON. Useful for `<meta property="og:image">`, READMEs, and CMS markdown. See the <Link href='/docs/api/parameters/embed' children='embed reference' /> for the full field list.
+It is the same pipeline as before: `embed` just tells the API to return the field's content instead of wrapping it in JSON. Useful for `<meta property="og:image">`, READMEs, and CMS markdown. See the <Link href='/docs/api/parameters/embed' children='embed reference' /> for the full field list.
 
 ## Free tier and API key
 
@@ -169,13 +169,13 @@ See <Link href='/docs/api/basics/authentication' children='authentication' /> an
 
 These apply no matter which rendering approach you pick:
 
-- <Link href='/docs/guides/embed/caching-and-performance' children='Caching and performance' /> — keep embeds fast at scale with TTL, stale-while-revalidate, and hot-cache patterns.
-- <Link href='/docs/guides/embed/private-pages-and-proxy' children='Private pages and proxy' /> — embed authenticated dashboards, geofenced content, and pages protected by antibot systems.
-- <Link href='/docs/guides/embed/troubleshooting' children='Troubleshooting' /> — debug missing iframes, broken images, hot-linking issues, and provider-specific quirks.
+- <Link href='/docs/guides/embed/caching-and-performance' children='Caching and performance' />: keep embeds fast at scale with TTL, stale-while-revalidate, and hot-cache patterns.
+- <Link href='/docs/guides/embed/private-pages-and-proxy' children='Private pages and proxy' />: embed authenticated dashboards, geofenced content, and pages protected by antibot systems.
+- <Link href='/docs/guides/embed/troubleshooting' children='Troubleshooting' />: debug missing iframes, broken images, hot-linking issues, and provider-specific quirks.
 
 ## See also
 
-- <Link href='/docs/guides/metadata' children='Metadata' /> — when you only need the data (titles, descriptions, images) and have your own renderer.
-- <Link href='/docs/guides/screenshot' children='Screenshot' /> — when the page has no usable `og:image` and you want a real capture as the preview.
-- <Link href='/link-preview' children='Link preview component' /> — the drop-in React and vanilla component and its props.
-- <Link href='/docs/api/parameters/iframe' children='iframe parameter reference' /> — the authoritative parameter docs and provider list.
+- <Link href='/docs/guides/metadata' children='Metadata' />: when you only need the data (titles, descriptions, images) and have your own renderer.
+- <Link href='/docs/guides/screenshot' children='Screenshot' />: when the page has no usable `og:image` and you want a real capture as the preview.
+- <Link href='/link-preview' children='Link preview component' />: the drop-in React and vanilla component and its props.
+- <Link href='/docs/api/parameters/iframe' children='iframe parameter reference' />: the authoritative parameter docs and provider list.

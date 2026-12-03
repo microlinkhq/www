@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.bornetube.dk',
   metaTitle: 'Børnetube Embed Code Generator: Embed Børnetube Videos',
   metaDescription:
-    'Free Børnetube embed code generator. Paste a bornetube.dk link — get a ready-to-paste embed or a styled preview card for the video. No signup.',
+    'Free Børnetube embed code generator. Paste a bornetube.dk link. Get a ready-to-paste embed or a styled preview card for the video. No signup.',
   keywords: [
     'embed bornetube',
     'bornetube embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Børnetube embed code generator',
   heroSubtitle:
-    'Paste a Børnetube link — get a ready-to-paste embed or a styled preview card for the video.',
+    'Paste a Børnetube link. Get a ready-to-paste embed or a styled preview card for the video.',
   howItWorksHeading: 'How to embed a Børnetube video',
   howItWorksSteps: [
     {
       title: 'Paste a Børnetube link',
       description:
-        'Copy a bornetube.dk URL — a shared video, production, or channel link.'
+        'Copy a bornetube.dk URL: a shared video, production, or channel link.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Works with shared links',
       description:
-        'Børnetube is a Danish educational media platform — paste a shared video or production link and the tool handles the rest.'
+        'Børnetube is a Danish educational media platform. Paste a shared video or production link and the tool handles the rest.'
     },
     {
       title: 'Customizable preview card',
@@ -71,7 +71,7 @@ const data = {
     {
       title: 'Built for shared productions',
       description:
-        'Børnetube content — videos, stop-motion, and other productions — shared via secure links and channels.'
+        'Børnetube content (videos, stop-motion, and other productions) shared via secure links and channels.'
     },
     {
       title: 'Preview card fallback',
@@ -102,7 +102,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

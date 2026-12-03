@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://vlipsy.com',
   metaTitle: 'VLIPSY Embed Code Generator: Embed Short Video Clips',
   metaDescription:
-    'Free VLIPSY embed code generator. Paste any VLIPSY URL — get a ready-to-paste player for short, shareable video clips. No signup.',
+    'Free VLIPSY embed code generator. Paste any VLIPSY URL. Get a ready-to-paste player for short, shareable video clips. No signup.',
   keywords: [
     'embed vlipsy',
     'vlipsy embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'VLIPSY embed code generator',
   heroSubtitle:
-    'Paste any VLIPSY URL — get a ready-to-paste player for short, shareable clips, reactions, and quotes.',
+    'Paste any VLIPSY URL. Get a ready-to-paste player for short, shareable clips, reactions, and quotes.',
   howItWorksHeading: 'How to embed VLIPSY clips',
   howItWorksSteps: [
     {
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

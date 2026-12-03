@@ -398,9 +398,9 @@ const Hero = function Hero ({
               textAlign: ['center', 'center', 'center', 'left']
             })}
           >
-            One API call turns any URL into a ready-to-paste iframe — YouTube
+            One API call turns any URL into a ready-to-paste iframe: YouTube
             players, Spotify tracks, Tweet widgets, Figma boards, and 300+ more
-            oEmbed providers. No scraping, edge-cached globally — built for
+            oEmbed providers. No scraping, edge-cached globally. Built for
             developers.
           </Caption>
 
@@ -763,7 +763,7 @@ const CAPABILITIES = [
     ),
     title: 'Iframe attribute from the response',
     description:
-      "The API response includes a ready-to-paste HTML snippet — the provider's real player. Drop it straight into your markup. Works across 300+ supported webpages: YouTube, Spotify, Vimeo, X, TikTok, Canva, Figma...",
+      "The API response includes a ready-to-paste HTML snippet: the provider's real player. Drop it straight into your markup. Works across 300+ supported webpages: YouTube, Spotify, Vimeo, X, TikTok, Canva, Figma...",
     links: [{ label: 'Iframe guide', href: '/docs/guides/embed/iframe' }]
   },
   {
@@ -854,7 +854,7 @@ const Capabilities = () => (
           })}
         >
           Same API, two rendering paths. Drop in the SDK component, or paste the
-          iframe attribute the response already returns — pick whichever fits
+          iframe attribute the response already returns. Pick whichever fits
           your stack.
         </Text>
         <CapabilityList items={CAPABILITIES} accent={ACCENT} />
@@ -936,7 +936,7 @@ const CopyPasteEmbed = () => (
           })}
         >
           Pass any URL, get back the iframe HTML the provider ships via oEmbed.
-          No parsing, no fallback logic — drop it straight into your markup or
+          No parsing, no fallback logic. Drop it straight into your markup or
           render it from the JSON response.
         </Caption>
         <Flex
@@ -1121,12 +1121,12 @@ const EMBED_FEATURES = [
   {
     title: 'One Embed for Every URL',
     description:
-      'oEmbed parity across 300+ verified providers. YouTube, Spotify, Twitter, GitHub, Figma, CodeSandbox — one API call, every provider normalized into the same response shape.'
+      'oEmbed parity across 300+ verified providers. YouTube, Spotify, Twitter, GitHub, Figma, CodeSandbox. One API call, every provider normalized into the same response shape.'
   },
   {
     title: 'Plain HTTPS, No Library Required',
     description:
-      'A simple GET request returns the metadata and iframe payload. Call it from any backend, edge runtime, browser, or static site — no SDK install needed.'
+      'A simple GET request returns the metadata and iframe payload. Call it from any backend, edge runtime, browser, or static site. No SDK install needed.'
   },
   {
     title: 'Auto-Detection of Media',
@@ -1143,7 +1143,7 @@ const EMBED_FEATURES = [
       "Theme the SDK component through `--microlink-*` CSS variables and BEM class hooks, or pass iframe attributes (width, height, theme) to control the provider's native player."
   },
   {
-    title: 'Card or Iframe — Your Choice',
+    title: 'Card or Iframe: Your Choice',
     description:
       "Pass `iframe=true` to get the provider's real player (YouTube, Spotify, Tweet) or use the metadata fields to render a static card. Same data, two presentations."
   },
@@ -1159,7 +1159,7 @@ const EMBED_FEATURES = [
   {
     title: 'Workflow-First Docs',
     description:
-      'Step-by-step embed guide covering the API, the iframe parameter, custom HTML/CSS, and AI-generated previews — with runnable examples for every workflow.'
+      'Step-by-step embed guide covering the API, the iframe parameter, custom HTML/CSS, and AI-generated previews, with runnable examples for every workflow.'
   }
 ]
 
@@ -1253,8 +1253,8 @@ const CustomerStories = () => {
           textAlign: 'center'
         })}
       >
-        How MyMahi powers its newsfeed and Luckynote unfurls links inside notes
-        — two short reads on the embed API in production.
+        How MyMahi powers its newsfeed and Luckynote unfurls links inside notes:
+        two short reads on the embed API in production.
       </Caption>
       <CustomerStoryGrid css={theme({ pt: [3, 3, 4, 4], px: [3, 4, 0, 0] })}>
         {stories.map(({ slug, name, blurb, icon }) => (
@@ -1326,7 +1326,7 @@ const CallToAction = () => (
 const TOP_FAQ_ITEMS = [
   {
     question: 'What is an embed API and how is it different from oEmbed?',
-    text: "An embed API takes any URL as input and returns ready-to-paste embed HTML, typically an iframe with the provider's native player or widget. oEmbed is the open spec most providers (YouTube, Spotify, Twitter) implement to expose embed data; Microlink consumes oEmbed where available and falls back to Open Graph, JSON-LD, and headless rendering everywhere else — so every URL returns a usable embed, even when the source does not implement oEmbed.",
+    text: "An embed API takes any URL as input and returns ready-to-paste embed HTML, typically an iframe with the provider's native player or widget. oEmbed is the open spec most providers (YouTube, Spotify, Twitter) implement to expose embed data; Microlink consumes oEmbed where available and falls back to Open Graph, JSON-LD, and headless rendering everywhere else, so every URL returns a usable embed, even when the source does not implement oEmbed.",
     answer: (
       <>
         <div>
@@ -1338,7 +1338,7 @@ const TOP_FAQ_ITEMS = [
         </div>
         <div>
           Microlink consumes oEmbed where available and falls back to Open
-          Graph, JSON-LD, and headless rendering everywhere else — so every URL
+          Graph, JSON-LD, and headless rendering everywhere else, so every URL
           returns a usable embed, even when the source does not implement
           oEmbed.
         </div>
@@ -1367,22 +1367,21 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Which providers does Microlink support out of the box?',
-    text: 'Microlink supports 300+ verified providers via oEmbed including YouTube, Spotify, Twitter / X, Instagram, TikTok, GitHub, CodePen, CodeSandbox, Vimeo, SoundCloud, Figma, Reddit, Pinterest, Flickr, Behance, Medium, Sketchfab, Replit, Canva, TED, Twitch, Mixcloud, Giphy, and more. The full list is available in the iframe parameter docs and grows automatically — you do not need to update the SDK when a new provider is added.',
+    text: 'Microlink supports 300+ verified providers via oEmbed including YouTube, Spotify, Twitter / X, Instagram, TikTok, GitHub, CodePen, CodeSandbox, Vimeo, SoundCloud, Figma, Reddit, Pinterest, Flickr, Behance, Medium, Sketchfab, Replit, Canva, TED, Twitch, Mixcloud, Giphy, and more. The full list is available in the iframe parameter docs and grows automatically. You do not need to update the SDK when a new provider is added.',
     answer: (
       <>
         <div>
-          Microlink supports <b>300+ verified providers</b> via oEmbed —
-          YouTube, Spotify, Twitter / X, Instagram, TikTok, GitHub, CodePen,
-          CodeSandbox, Vimeo, SoundCloud, Figma, Reddit, Pinterest, Behance,
-          Medium, Sketchfab, Replit, Canva, TED, Twitch, Mixcloud, Giphy, and
-          more.
+          Microlink supports <b>300+ verified providers</b> via oEmbed: YouTube,
+          Spotify, Twitter / X, Instagram, TikTok, GitHub, CodePen, CodeSandbox,
+          Vimeo, SoundCloud, Figma, Reddit, Pinterest, Behance, Medium,
+          Sketchfab, Replit, Canva, TED, Twitch, Mixcloud, Giphy, and more.
         </div>
         <div>
           The{' '}
           <Link href='/docs/api/parameters/iframe/#providers-supported'>
             full provider list
           </Link>{' '}
-          grows automatically — you do not need to update the SDK when a new
+          grows automatically. You do not need to update the SDK when a new
           provider is added.
         </div>
       </>
@@ -1418,13 +1417,13 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How do I embed a TikTok or Instagram post on my site?',
-    text: 'Pass the TikTok or Instagram URL to the Microlink Embed API with iframe=true and the response includes the provider\'s native embed snippet — the same widget TikTok and Instagram ship via oEmbed. Drop the HTML into your page and the post renders inline, with native interactions preserved. The Microlink SDK does the same thing zero-code: <Microlink url="https://tiktok.com/..." media="iframe" />.',
+    text: 'Pass the TikTok or Instagram URL to the Microlink Embed API with iframe=true and the response includes the provider\'s native embed snippet: the same widget TikTok and Instagram ship via oEmbed. Drop the HTML into your page and the post renders inline, with native interactions preserved. The Microlink SDK does the same thing zero-code: <Microlink url="https://tiktok.com/..." media="iframe" />.',
     answer: (
       <>
         <div>
           Pass the TikTok or Instagram URL to the Microlink Embed API with{' '}
           <code>iframe=true</code> and the response includes the provider's
-          native embed snippet — the same widget TikTok and Instagram ship via
+          native embed snippet: the same widget TikTok and Instagram ship via
           oEmbed. Drop the HTML into your page and the post renders inline, with
           native interactions preserved. See the{' '}
           <Link href='/docs/guides/embed/iframe'>iframe guide</Link> for the
@@ -1435,8 +1434,8 @@ const TOP_FAQ_ITEMS = [
           same thing zero-code:{' '}
           <code>
             {'<Microlink url="https://tiktok.com/..." media="iframe" />'}
-          </code>{' '}
-          — the component detects the provider, fetches the embed payload, and
+          </code>
+          . The component detects the provider, fetches the embed payload, and
           renders the native player.
         </div>
       </>
@@ -1459,7 +1458,7 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Can I customize the look of the embed?',
-    text: 'Yes. The SDK exposes CSS variables (--microlink-background-color, --microlink-border-style, --microlink-max-width, etc.) and stable BEM class names (microlink_card, microlink_card__media_video) so you can theme cards without forking. With styled-components or any CSS-in-JS library you can wrap the component to apply additional styles per instance. For full control over the markup, build your own zero-dependency preview component with the link preview component builder — design the card and copy the source for React, Vue, Svelte, Astro, and more.',
+    text: 'Yes. The SDK exposes CSS variables (--microlink-background-color, --microlink-border-style, --microlink-max-width, etc.) and stable BEM class names (microlink_card, microlink_card__media_video) so you can theme cards without forking. With styled-components or any CSS-in-JS library you can wrap the component to apply additional styles per instance. For full control over the markup, build your own zero-dependency preview component with the link preview component builder. Design the card and copy the source for React, Vue, Svelte, Astro, and more.',
     answer: (
       <>
         <div>
@@ -1474,7 +1473,7 @@ const TOP_FAQ_ITEMS = [
           With{' '}
           <Link href='https://styled-components.com'>styled-components</Link> or
           any CSS-in-JS library, you can wrap the component to apply additional
-          styles per instance — see the{' '}
+          styles per instance. See the{' '}
           <Link href='/link-preview'>link preview component</Link>.
         </div>
         <div>
@@ -1482,8 +1481,8 @@ const TOP_FAQ_ITEMS = [
           preview component with the{' '}
           <Link href='/integrations/builder'>
             link preview component builder
-          </Link>{' '}
-          — design the card and copy the source for React, Vue, Svelte, Astro,
+          </Link>
+          . Design the card and copy the source for React, Vue, Svelte, Astro,
           and more.
         </div>
       </>
@@ -1491,20 +1490,19 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'What if a URL has no image to preview?',
-    text: 'Microlink can capture a screenshot on demand by passing screenshot=true on the embed request. The response includes a screenshot field with the rendered capture, so you can use it as a fallback whenever the source page has no Open Graph image, low-quality artwork, or missing oEmbed media — every URL ends up with a usable visual.',
+    text: 'Microlink can capture a screenshot on demand by passing screenshot=true on the embed request. The response includes a screenshot field with the rendered capture, so you can use it as a fallback whenever the source page has no Open Graph image, low-quality artwork, or missing oEmbed media. Every URL ends up with a usable visual.',
     answer: (
       <>
         <div>
           Pass <code>screenshot=true</code> on the embed request and Microlink
           renders the page in a real browser, returning the capture under{' '}
           <code>data.screenshot.url</code>. Use it as the fallback whenever{' '}
-          <code>data.image</code> is missing or low quality — every URL ends up
+          <code>data.image</code> is missing or low quality. Every URL ends up
           with a usable visual.
         </div>
         <div>
           See the <Link href='/screenshot'>screenshot API</Link> for full
-          options — full page, dark mode, device emulation, viewport, and
-          format.
+          options: full page, dark mode, device emulation, viewport, and format.
         </div>
       </>
     )
@@ -1548,7 +1546,7 @@ const TOP_FAQ_ITEMS = [
         </div>
         <div>
           Lazy loading can be disabled via the <code>lazy</code> prop if you
-          need eager rendering — see the{' '}
+          need eager rendering. See the{' '}
           <Link href='/link-preview'>link preview component</Link>.
         </div>
       </>
@@ -1556,7 +1554,7 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How do I switch between a card preview and a full iframe?',
-    text: 'Toggle the media prop. media="iframe" renders the interactive embed (a YouTube player, a Spotify track, a Tweet widget) when the provider supports it. Without media="iframe", the SDK renders a static card with the provider logo, title, description, and image — cheaper to render and friendlier on long-scrolling pages. You can also pass an array like media={["iframe", "video", "image"]} to define a fallback cascade.',
+    text: 'Toggle the media prop. media="iframe" renders the interactive embed (a YouTube player, a Spotify track, a Tweet widget) when the provider supports it. Without media="iframe", the SDK renders a static card with the provider logo, title, description, and image, cheaper to render and friendlier on long-scrolling pages. You can also pass an array like media={["iframe", "video", "image"]} to define a fallback cascade.',
     answer: (
       <>
         <div>
@@ -1566,10 +1564,10 @@ const TOP_FAQ_ITEMS = [
         </div>
         <div>
           Without <code>media="iframe"</code>, the SDK renders a static card
-          with the provider logo, title, description, and image — cheaper to
+          with the provider logo, title, description, and image, cheaper to
           render and friendlier on long-scrolling pages. You can also pass an
           array like <code>{'media={["iframe", "video", "image"]}'}</code> to
-          define a fallback cascade — see the{' '}
+          define a fallback cascade. See the{' '}
           <Link href='/link-preview'>link preview component</Link>.
         </div>
       </>
@@ -1606,7 +1604,7 @@ const PLAYGROUND_TOOLS = PLAYGROUND_TOOL_PATHS.flatMap(path => {
 const Playground = () => (
   <ToolPlayground tools={PLAYGROUND_TOOLS} highlighted>
     Skip the setup. Our interactive embed url tool lets you test the embed API
-    instantly — paste any URL, configure options, and copy the ready to paste
+    instantly. Paste any URL, configure options, and copy the ready to paste
     embed code.
   </ToolPlayground>
 )
@@ -1784,7 +1782,7 @@ const EmbedPage = () => {
                   <>
                     One API, every provider, edge-cached worldwide. Step through
                     the workflow in the{' '}
-                    <Link href='/docs/guides/embed'>embed guide</Link> — or skip
+                    <Link href='/docs/guides/embed'>embed guide</Link>, or skip
                     the markup with the{' '}
                     <Link href='/docs/guides/embed/sdk'>
                       Microlink Embed SDK

@@ -62,7 +62,7 @@ const Hero = () => (
         Real-Time Google Search for AI Agents
       </Heading>
       <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
-        How an AI-agent platform gives every agent live access to the web — with
+        How an AI-agent platform gives every agent live access to the web, with
         Microlink answering the Google searches, Maps lookups, and more behind
         each task.
       </Text>
@@ -106,15 +106,15 @@ const AboutCustomer = () => (
         Handinger lets teams build AI agents the way they'd brief a new hire:
         describe the job in plain English, connect the tools the team already
         uses, and let the agent run. Sales, marketing, and finance teams use it
-        to automate the work they repeat every day — prospect research, lead
+        to automate the work they repeat every day: prospect research, lead
         enrichment, competitor monitoring, document extraction.
       </Text>
       <Text as='p'>
         Every agent ships with a practical toolbox: web search, web fetch,
         browser automation, file handling, image processing, email, and a
         scheduler for recurring runs. All of it is wrapped in a playful
-        dog-themed personality — you brief a loyal pixel-art pup, and it goes
-        and fetches.
+        dog-themed personality: you brief a loyal pixel-art pup, and it goes and
+        fetches.
       </Text>
       <Box css={theme({ pt: 2, pb: [3, 3, 4, 4] })}>
         <Text
@@ -156,9 +156,9 @@ const HowTheyUseIt = () => (
         Live Google results behind every agent task
       </Subhead>
       <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
-        When a Handinger agent needs the web — searching for competitors,
+        When a Handinger agent needs the web (searching for competitors,
         checking a business on Google Maps, pulling fresh results for a research
-        task — it calls Microlink under the hood. Microlink Search turns those
+        task), it calls Microlink under the hood. Microlink Search turns those
         queries into structured, LLM-ready JSON, so the agent gets back data it
         can reason over instead of raw HTML it has to fight with.
       </Text>
@@ -174,7 +174,7 @@ const HowTheyUseIt = () => (
       <Text as='p'>
         The screenshot below shows a real run: asked to find competitors, the
         agent loads its web-tasks skill, reads a landing page, and fires
-        targeted searches through Microlink — then turns the results into a
+        targeted searches through Microlink, then turns the results into a
         comparison its user can act on. And search is one surface among many:
         the same API covers news, images, Maps, shopping, and more, so the
         agents' reach grows without Handinger adding a single scraper.
@@ -206,7 +206,7 @@ const WhyMicrolink = () => (
         </Subhead>
         <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
           Giving autonomous agents live access to Google is a hard
-          infrastructure problem — rendering, rate limits, parsing. Handinger
+          infrastructure problem: rendering, rate limits, parsing. Handinger
           reached for Microlink for three reasons.
         </Text>
       </Box>
@@ -223,13 +223,13 @@ const WhyMicrolink = () => (
           number={1}
           kicker='LLM-ready results'
           title='Structured JSON an agent can reason over.'
-          body="Agents don't want raw HTML — they want clean, structured data they can drop straight into context. Microlink returns normalized JSON for every query, so a Handinger agent goes from search to answer without a parsing layer in between."
+          body="Agents don't want raw HTML. They want clean, structured data they can drop straight into context. Microlink returns normalized JSON for every query, so a Handinger agent goes from search to answer without a parsing layer in between."
         />
         <WhyCard
           accent={ACCENT}
           number={2}
           kicker='One API, many surfaces'
-          title='Search, Maps, news, images — one client.'
+          title='Search, Maps, news, images: one client.'
           body="An agent's next task is unpredictable: today it's a competitor search, tomorrow it's checking businesses on Google Maps. Microlink covers ten Google surfaces through one client with the same request shape, so every new agent capability is a parameter change, not a new integration."
         />
         <WhyCard
@@ -237,7 +237,7 @@ const WhyMicrolink = () => (
           number={3}
           kicker='Hands-off operations'
           title='No scraping pipeline to babysit.'
-          body='Google changes constantly, and keeping scrapers alive is a full-time job. Microlink absorbs the moving parts — rendering, proxies, retries — so the Handinger team spends its time on agents, not on keeping search infrastructure running.'
+          body='Google changes constantly, and keeping scrapers alive is a full-time job. Microlink absorbs the moving parts (rendering, proxies, retries) so the Handinger team spends its time on agents, not on keeping search infrastructure running.'
         />
       </Flex>
     </SectionInner>
@@ -302,7 +302,7 @@ const CustomerStoryPage = () => (
         accent={ACCENT}
         headlinePrefix='Ready to give your agents'
         headlineAccent='Google search'
-        body="Scrape Google search, Maps, news, and more through one unified API — structured, LLM-ready results your product can act on, the way Handinger's agents do."
+        body="Scrape Google search, Maps, news, and more through one unified API: structured, LLM-ready results your product can act on, the way Handinger's agents do."
         href='/search'
         label='Start scraping Google'
       />
@@ -315,7 +315,7 @@ const CustomerStoryPage = () => (
 export const Head = () => (
   <Meta
     title='Handinger: real-time Google search for AI agents'
-    description="Handinger's AI agents search the web and use Google Maps through Microlink Search — live, structured results powering every agent task."
+    description="Handinger's AI agents search the web and use Google Maps through Microlink Search: live, structured results powering every agent task."
     schemaType='WebPage'
   />
 )

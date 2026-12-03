@@ -69,7 +69,7 @@ const FAQ_SCHEMA = {
       name: 'Is there really a free plan?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `Yes — the free plan is forever free, no credit card required. Sign up and you get an API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day and the same screenshot, PDF, metadata, markdown, search, insights and SDK capabilities used on Pro. It runs up to ${FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests, so it\u2019s ideal for prototypes, side-projects and evaluation. When you outgrow it, upgrade in a click.`
+        text: `Yes. The free plan is forever free, no credit card required. Sign up and you get an API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day and the same screenshot, PDF, metadata, markdown, search, insights and SDK capabilities used on Pro. It runs up to ${FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests, so it\u2019s ideal for prototypes, side-projects and evaluation. When you outgrow it, upgrade in a click.`
       }
     },
     {
@@ -85,7 +85,7 @@ const FAQ_SCHEMA = {
       name: 'What happens if I exceed my quota?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'You\u2019re never billed by surprise. We notify you at 80% usage so you can upgrade before hitting the ceiling. If you do reach 100%, requests are paused until the next billing cycle or until you upgrade — no overage fees.'
+        text: 'You\u2019re never billed by surprise. We notify you at 80% usage so you can upgrade before hitting the ceiling. If you do reach 100%, requests are paused until the next billing cycle or until you upgrade. No overage fees.'
       }
     },
     {
@@ -101,7 +101,7 @@ const FAQ_SCHEMA = {
       name: 'Can I cancel anytime?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'On Free and Pro, yes — no contracts, no commitments. Cancel by sending an email to hello@microlink.io and we\u2019ll process it within 24 hours. You keep access through the end of your paid period. Business and Enterprise follow the terms of the contract you signed, including any annual commitment.'
+        text: 'On Free and Pro, yes. No contracts, no commitments. Cancel by sending an email to hello@microlink.io and we\u2019ll process it within 24 hours. You keep access through the end of your paid period. Business and Enterprise follow the terms of the contract you signed, including any annual commitment.'
       }
     },
     {
@@ -117,7 +117,7 @@ const FAQ_SCHEMA = {
       name: 'How is payment processed?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Card payments are handled by Stripe — the same provider trusted by Twitter, Pinterest, and Lyft. We never see or store your card details. Invoices are emailed automatically each cycle. On Business and Enterprise you can also pay by bank transfer against an invoice.'
+        text: 'Card payments are handled by Stripe, the same provider trusted by Twitter, Pinterest, and Lyft. We never see or store your card details. Invoices are emailed automatically each cycle. On Business and Enterprise you can also pay by bank transfer against an invoice.'
       }
     },
     {
@@ -141,7 +141,7 @@ const FAQ_SCHEMA = {
       name: 'Do you offer refunds?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'If something goes wrong on our side, we\u2019ll make it right — including refunds. Reach out at hello@microlink.io and we\u2019ll review your case personally.'
+        text: 'If something goes wrong on our side, we\u2019ll make it right, including refunds. Reach out at hello@microlink.io and we\u2019ll review your case personally.'
       }
     },
     {
@@ -197,7 +197,7 @@ export const Head = () => {
   const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: 'Microlink — Pricing',
+    name: 'Microlink Pricing',
     description:
       'Simple, predictable pricing for the Microlink browser API. Start free, scale to millions of requests, with Business and Enterprise tiers when you need them.',
     brand: { '@type': 'Brand', name: 'Microlink' },
@@ -396,6 +396,8 @@ const ComparisonProHeaderPlanCell = styled(ComparisonHeaderPlanCell)`
   ${theme({ bg: 'black05', color: 'secondary' })}
 `
 
+const NOT_INCLUDED_MARK = '—'
+
 const renderComparisonValue = value => {
   if (value === true) {
     return (
@@ -414,7 +416,7 @@ const renderComparisonValue = value => {
         aria-label='Not included'
         css={theme({ color: 'black30', fontWeight: 'bold' })}
       >
-        —
+        {NOT_INCLUDED_MARK}
       </Text>
     )
   }
@@ -972,7 +974,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      'Pricing is the part nobody likes about infra APIs. With Microlink we know exactly what we pay before we ship — and the unit price is hard to beat.',
+      'Pricing is the part nobody likes about infra APIs. With Microlink we know exactly what we pay before we ship, and the unit price is hard to beat.',
     author: 'Priya Patel',
     role: 'Head of Platform',
     company: 'Spool'
@@ -1305,7 +1307,7 @@ const Faqs = () => (
         answer: (
           <>
             <div>
-              Yes — the free plan is forever free, no credit card required. Sign
+              Yes. The free plan is forever free, no credit card required. Sign
               up and you get an API key with {FREE_PLAN_REQUESTS_PER_DAY}
               &nbsp;requests per day on the{' '}
               <Link href='/docs/api/basics/endpoint'>endpoint</Link>, with the
@@ -1341,7 +1343,7 @@ const Faqs = () => (
               You&apos;re never billed by surprise. We notify you at 80% usage
               so you can upgrade before hitting the ceiling. If you do reach
               100%, requests are paused until the next billing cycle or until
-              you upgrade — no overage fees.
+              you upgrade. No overage fees.
             </div>
           </>
         )
@@ -1365,7 +1367,7 @@ const Faqs = () => (
         answer: (
           <>
             <div>
-              On Free and Pro, yes — no contracts, no commitments. Cancel by
+              On Free and Pro, yes. No contracts, no commitments. Cancel by
               sending an email to{' '}
               <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>{' '}
               and we&apos;ll process it within 24 hours. You keep access through
@@ -1400,7 +1402,7 @@ const Faqs = () => (
         answer: (
           <>
             <div>
-              Card payments are handled by Stripe — the same provider trusted by
+              Card payments are handled by Stripe, the same provider trusted by
               Twitter, Pinterest, and Lyft. We never see or store your card
               details. Invoices are emailed automatically each cycle. On{' '}
               <Link href='/enterprise'>Business</Link> and{' '}
@@ -1452,7 +1454,7 @@ const Faqs = () => (
         answer: (
           <>
             <div>
-              If something goes wrong on our side, we&apos;ll make it right —
+              If something goes wrong on our side, we&apos;ll make it right,
               including refunds. Reach out at{' '}
               <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>{' '}
               and we&apos;ll review your case personally.
@@ -1526,8 +1528,8 @@ const Faqs = () => (
           <>
             <div>
               We&apos;re a real team and we read every email. Reach us at{' '}
-              <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link> —
-              we usually reply within a few hours.
+              <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>.
+              We usually reply within a few hours.
             </div>
           </>
         )
@@ -1616,7 +1618,7 @@ const Cta = () => {
         </Subhead>
         <Caption forwardedAs='div' css={theme({ pt: [3, 3, 4, 4] })}>
           Free forever plan, no credit card. Pro plans start at {symbol}
-          {startingPrice}/month — cancel anytime.
+          {startingPrice}/month. Cancel anytime.
         </Caption>
         <Flex
           css={theme({

@@ -104,23 +104,23 @@ If the API returns `EPROXYNEEDED`, that is the clearest signal that the target s
 
 Some common errors point directly to setup issues:
 
-- `EAUTH` — the API key is missing or invalid.
-- `EPRO` — you sent `x-api-key` to `api.microlink.io` instead of `pro.microlink.io`.
-- `EHEADERS` — `headers` requires an API key, the free one works.
+- `EAUTH`: the API key is missing or invalid.
+- `EPRO`: you sent `x-api-key` to `api.microlink.io` instead of `pro.microlink.io`.
+- `EHEADERS`: `headers` requires an API key, the free one works.
 - `EPROXY`: `proxy` requires an API key, and the free one works.
-- `ETTL` or `ESTTL` — configurable cache parameters require an API key, the free one works.
-- `ERATE` — you reached the free-tier or plan quota limit.
+- `ETTL` or `ESTTL`: configurable cache parameters require an API key, the free one works.
+- `ERATE`: you reached the free-tier or plan quota limit.
 
 ## Useful headers while debugging
 
 Open the response headers view in the interactive editor and look for:
 
-- `x-cache-status` — whether the response was a `MISS`, `HIT`, `STALE`, or `BYPASS`
-- `x-cache-ttl` — the effective cache lifetime
-- `x-fetch-mode` — whether the request was fetched, prerendered, or proxy-backed
-- `x-fetch-time` — time spent fetching and rendering
-- `x-pricing-plan` — `pro` for any request with an API key (free key included), `free` without one
-- `x-response-time` — the total request duration
+- `x-cache-status`: whether the response was a `MISS`, `HIT`, `STALE`, or `BYPASS`
+- `x-cache-ttl`: the effective cache lifetime
+- `x-fetch-mode`: whether the request was fetched, prerendered, or proxy-backed
+- `x-fetch-time`: time spent fetching and rendering
+- `x-pricing-plan`: `pro` for any request with an API key (free key included), `free` without one
+- `x-response-time`: the total request duration
 
 These headers usually tell you whether the problem is caching, rendering, auth, or target-site protection.
 

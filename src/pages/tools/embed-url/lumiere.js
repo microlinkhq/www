@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://lumiere.com',
   metaTitle: 'Lumiere Embed Code Generator: Embed Videos',
   metaDescription:
-    'Free Lumiere embed code generator. Paste any Lumiere URL — get a ready-to-paste video player or preview card. No signup.',
+    'Free Lumiere embed code generator. Paste any Lumiere URL. Get a ready-to-paste video player or preview card. No signup.',
   keywords: [
     'embed lumiere',
     'lumiere embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Lumiere embed code generator',
   heroSubtitle:
-    'Paste any Lumiere URL — get a ready-to-paste video player or preview card.',
+    'Paste any Lumiere URL. Get a ready-to-paste video player or preview card.',
   howItWorksHeading: 'How to embed Lumiere videos',
   howItWorksSteps: [
     {
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

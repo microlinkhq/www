@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://video.ibm.com/recorded/132935304',
   metaTitle: 'Ustream Embed Code Generator: Embed Live Streams & Videos',
   metaDescription:
-    'Free Ustream (IBM Video Streaming) embed code generator. Paste any video.ibm.com URL — get a ready-to-paste iframe player for live streams and recorded videos. No signup.',
+    'Free Ustream (IBM Video Streaming) embed code generator. Paste any video.ibm.com URL. Get a ready-to-paste iframe player for live streams and recorded videos. No signup.',
   keywords: [
     'embed ustream',
     'ustream embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Ustream embed code generator',
   heroSubtitle:
-    'Paste any Ustream URL — now IBM Video Streaming — to get a ready-to-paste iframe player for live streams and recorded videos.',
+    'Paste any Ustream URL (now IBM Video Streaming) to get a ready-to-paste iframe player for live streams and recorded videos.',
   howItWorksHeading: 'How to embed a Ustream video',
   howItWorksSteps: [
     {
       title: 'Paste a Ustream link',
       description:
-        'Copy any Ustream or IBM Video Streaming URL from video.ibm.com — live channels or recorded videos.'
+        'Copy any Ustream or IBM Video Streaming URL from video.ibm.com: live channels or recorded videos.'
     },
     {
       title: 'Get the embed code',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

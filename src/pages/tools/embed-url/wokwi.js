@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://wokwi.com/projects/297779324291908105',
   metaTitle: 'Wokwi Embed Code Generator: Embed Arduino & ESP32 Simulations',
   metaDescription:
-    'Free Wokwi embed code generator. Paste any Wokwi project URL — get a ready-to-paste iframe for Arduino, ESP32, and Raspberry Pi Pico simulations. No signup.',
+    'Free Wokwi embed code generator. Paste any Wokwi project URL. Get a ready-to-paste iframe for Arduino, ESP32, and Raspberry Pi Pico simulations. No signup.',
   keywords: [
     'embed wokwi',
     'wokwi embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Wokwi embed code generator',
   heroSubtitle:
-    'Paste any Wokwi project URL — get a ready-to-paste iframe for Arduino, ESP32, and Raspberry Pi Pico simulations.',
+    'Paste any Wokwi project URL. Get a ready-to-paste iframe for Arduino, ESP32, and Raspberry Pi Pico simulations.',
   howItWorksHeading: 'How to embed a Wokwi project',
   howItWorksSteps: [
     {
       title: 'Paste a Wokwi link',
       description:
-        'Copy any wokwi.com/projects URL — Arduino, ESP32, STM32, and Raspberry Pi Pico simulations.'
+        'Copy any wokwi.com/projects URL: Arduino, ESP32, STM32, and Raspberry Pi Pico simulations.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'All Wokwi simulations',
       description:
-        'Works with Arduino, ESP32, STM32, and Raspberry Pi Pico projects — the tool handles all Wokwi URL formats.'
+        'Works with Arduino, ESP32, STM32, and Raspberry Pi Pico projects. The tool handles all Wokwi URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -93,7 +93,7 @@ const data = {
     {
       question: 'What kinds of Wokwi projects can I embed?',
       answer:
-        'Arduino, ESP32, STM32, and Raspberry Pi Pico simulations — including their wiring, sensors, and displays.'
+        'Arduino, ESP32, STM32, and Raspberry Pi Pico simulations, including their wiring, sensors, and displays.'
     },
     {
       question: 'Can readers run and edit the code in the embed?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

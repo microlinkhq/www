@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://clyp.it/n14skqcv',
   metaTitle: 'Clyp Embed Code Generator: Embed Audio Clips',
   metaDescription:
-    'Free Clyp embed code generator. Paste any clyp.it link — get a ready-to-paste audio player for recordings, songs, and voice clips. No signup.',
+    'Free Clyp embed code generator. Paste any clyp.it link. Get a ready-to-paste audio player for recordings, songs, and voice clips. No signup.',
   keywords: [
     'embed clyp',
     'clyp embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Clyp embed code generator',
   heroSubtitle:
-    'Paste any clyp.it link — get a ready-to-paste audio player for recordings, songs, and voice clips.',
+    'Paste any clyp.it link. Get a ready-to-paste audio player for recordings, songs, and voice clips.',
   howItWorksHeading: 'How to embed Clyp audio',
   howItWorksSteps: [
     {
       title: 'Paste a Clyp link',
       description:
-        'Copy any clyp.it audio link — recordings, songs, podcasts, and voice clips.'
+        'Copy any clyp.it audio link: recordings, songs, podcasts, and voice clips.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Any public Clyp',
       description:
-        'Works with any public clyp.it audio link — the tool handles the URL formatting for you.'
+        'Works with any public clyp.it audio link. The tool handles the URL formatting for you.'
     },
     {
       title: 'Customizable preview card',
@@ -102,7 +102,7 @@ const data = {
     {
       question: 'What kind of audio can I embed from Clyp?',
       answer:
-        'Any public Clyp works — voice recordings, songs, podcasts, and other audio clips.'
+        'Any public Clyp works: voice recordings, songs, podcasts, and other audio clips.'
     },
     {
       question: 'Can I embed a private Clyp?',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

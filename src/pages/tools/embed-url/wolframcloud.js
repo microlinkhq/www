@@ -10,7 +10,7 @@ const data = {
   metaTitle:
     'Wolfram Cloud Embed Code Generator: Embed Notebooks & Computations',
   metaDescription:
-    'Free Wolfram Cloud embed code generator. Paste any Wolfram Cloud URL — get a ready-to-paste embed for interactive Wolfram Notebooks and computations. No signup.',
+    'Free Wolfram Cloud embed code generator. Paste any Wolfram Cloud URL. Get a ready-to-paste embed for interactive Wolfram Notebooks and computations. No signup.',
   keywords: [
     'embed wolfram cloud',
     'wolfram cloud embed code',
@@ -22,7 +22,7 @@ const data = {
   ],
   heroTitle: 'Wolfram Cloud embed code generator',
   heroSubtitle:
-    'Paste any Wolfram Cloud URL — get a ready-to-paste embed for interactive Wolfram Notebooks and computations.',
+    'Paste any Wolfram Cloud URL. Get a ready-to-paste embed for interactive Wolfram Notebooks and computations.',
   howItWorksHeading: 'How to embed Wolfram Cloud notebooks',
   howItWorksSteps: [
     {
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

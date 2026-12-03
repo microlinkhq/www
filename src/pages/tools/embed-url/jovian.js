@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://jovian.com',
   metaTitle: 'Jovian Embed Code Generator: Embed Jupyter Notebooks',
   metaDescription:
-    'Free Jovian embed code generator. Paste any Jovian URL — get a ready-to-paste embed for shared Jupyter notebooks and data science projects. No signup.',
+    'Free Jovian embed code generator. Paste any Jovian URL. Get a ready-to-paste embed for shared Jupyter notebooks and data science projects. No signup.',
   keywords: [
     'embed jovian',
     'jovian embed code',
@@ -21,12 +21,12 @@ const data = {
   ],
   heroTitle: 'Jovian embed code generator',
   heroSubtitle:
-    'Paste any Jovian URL — get a ready-to-paste embed for shared Jupyter notebooks and data science projects.',
+    'Paste any Jovian URL. Get a ready-to-paste embed for shared Jupyter notebooks and data science projects.',
   howItWorksHeading: 'How to embed Jovian content',
   howItWorksSteps: [
     {
       title: 'Paste a Jovian link',
-      description: 'Copy any Jovian URL — a shared notebook or project.'
+      description: 'Copy any Jovian URL: a shared notebook or project.'
     },
     {
       title: 'Get the embed code',
@@ -44,7 +44,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any Jovian link and get working embed HTML — no exporting the notebook by hand.'
+        'Paste any Jovian link and get working embed HTML, no exporting the notebook by hand.'
     },
     {
       title: 'Notebooks & projects',
@@ -115,7 +115,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

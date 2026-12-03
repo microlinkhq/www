@@ -445,7 +445,7 @@ const UseCasesIndexPage = () => (
 export const Head = () => (
   <Meta
     title='Use cases: how teams build with Microlink'
-    description='Real customer stories plus practical, copy-pasteable use cases — see how teams ship link previews, screenshots, and metadata with Microlink.'
+    description='Real customer stories plus practical, copy-pasteable use cases. See how teams ship link previews, screenshots, and metadata with Microlink.'
     schemaType='WebPage'
   />
 )

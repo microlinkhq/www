@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://prezi.com/p/z6gvlbcs_pkb/public-presentations/',
   metaTitle: 'Prezi Embed Code Generator: Embed Zooming Presentations',
   metaDescription:
-    'Free Prezi embed code generator. Paste any Prezi URL — get a ready-to-paste embed for zooming presentations and Prezi Video. No signup.',
+    'Free Prezi embed code generator. Paste any Prezi URL. Get a ready-to-paste embed for zooming presentations and Prezi Video. No signup.',
   keywords: [
     'embed prezi',
     'prezi embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Prezi embed code generator',
   heroSubtitle:
-    'Paste any Prezi URL — get a ready-to-paste embed for zooming presentations and Prezi Video.',
+    'Paste any Prezi URL. Get a ready-to-paste embed for zooming presentations and Prezi Video.',
   howItWorksHeading: 'How to embed a Prezi presentation',
   howItWorksSteps: [
     {
       title: 'Paste a Prezi link',
       description:
-        'Copy any prezi.com link — zooming presentations and Prezi Video both work.'
+        'Copy any prezi.com link: zooming presentations and Prezi Video both work.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'All Prezi content',
       description:
-        'Works with zooming presentations and Prezi Video — the tool handles all Prezi URL formats.'
+        'Works with zooming presentations and Prezi Video. The tool handles all Prezi URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -102,7 +102,7 @@ const data = {
     {
       question: 'Can I embed Prezi Video too?',
       answer:
-        'Yes. Both zooming presentations and Prezi Video are supported — paste either kind of prezi.com link.'
+        'Yes. Both zooming presentations and Prezi Video are supported. Paste either kind of prezi.com link.'
     },
     {
       question: 'Is the embedded Prezi interactive?',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

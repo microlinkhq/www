@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://zingsoft.com',
   metaTitle: 'ZingSoft Embed Code Generator: Embed Interactive Charts',
   metaDescription:
-    'Free ZingSoft embed code generator. Paste any ZingSoft URL — get a ready-to-paste embed for interactive charts and data visualizations built with ZingChart and ZingGrid. No signup.',
+    'Free ZingSoft embed code generator. Paste any ZingSoft URL. Get a ready-to-paste embed for interactive charts and data visualizations built with ZingChart and ZingGrid. No signup.',
   keywords: [
     'embed zingsoft',
     'zingsoft embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'ZingSoft embed code generator',
   heroSubtitle:
-    'Paste any ZingSoft URL — get a ready-to-paste embed for interactive charts and data visualizations built with ZingChart and ZingGrid.',
+    'Paste any ZingSoft URL. Get a ready-to-paste embed for interactive charts and data visualizations built with ZingChart and ZingGrid.',
   howItWorksHeading: 'How to embed ZingSoft charts',
   howItWorksSteps: [
     {
@@ -110,7 +110,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

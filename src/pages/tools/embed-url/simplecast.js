@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://armchairexpert.simplecast.com/episodes/980a207c',
   metaTitle: 'Simplecast Embed Code Generator: Embed Podcast Episodes & Shows',
   metaDescription:
-    'Free Simplecast embed code generator. Paste any Simplecast URL — get a ready-to-paste web player for podcast episodes and shows. No signup.',
+    'Free Simplecast embed code generator. Paste any Simplecast URL. Get a ready-to-paste web player for podcast episodes and shows. No signup.',
   keywords: [
     'embed simplecast',
     'simplecast embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Simplecast embed code generator',
   heroSubtitle:
-    'Paste any Simplecast URL — get a ready-to-paste web player for your podcast episodes and shows.',
+    'Paste any Simplecast URL. Get a ready-to-paste web player for your podcast episodes and shows.',
   howItWorksHeading: 'How to embed a Simplecast episode',
   howItWorksSteps: [
     {
       title: 'Paste a Simplecast link',
       description:
-        'Copy any simplecast.com URL — a show page or an individual episode link.'
+        'Copy any simplecast.com URL: a show page or an individual episode link.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Episodes and shows',
       description:
-        'Works with single episode links and full show pages — the tool handles both Simplecast URL formats.'
+        'Works with single episode links and full show pages. The tool handles both Simplecast URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

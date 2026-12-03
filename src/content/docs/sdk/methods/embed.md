@@ -9,12 +9,12 @@ oEmbed-style iframe HTML for rich cards. It resolves to an object with `html`, t
 const { html, scripts } = await microlink.embed('https://www.youtube.com/watch?v=9P6rdqiybaw')
 ```
 
-Any URL implementing the [oEmbed](https://oembed.com/) specification is supported — hundreds of providers, from YouTube and X to Spotify and TikTok. See the [iframe parameter](/docs/api/parameters/iframe) for the list. It resolves to `null` when the provider doesn't expose an embed.
+Any URL implementing the [oEmbed](https://oembed.com/) specification is supported: hundreds of providers, from YouTube and X to Spotify and TikTok. See the [iframe parameter](/docs/api/parameters/iframe) for the list. It resolves to `null` when the provider doesn't expose an embed.
 
 ## Options
 
-- `maxWidth` `<number>` — the maximum width of the embedded resource, in pixels.
-- `maxHeight` `<number>` — the maximum height of the embedded resource, in pixels.
+- `maxWidth` `<number>`: the maximum width of the embedded resource, in pixels.
+- `maxHeight` `<number>`: the maximum height of the embedded resource, in pixels.
 
 Both are forwarded per the oEmbed spec, so support depends on each provider. Any [shared option](/docs/sdk/getting-started/options) applies too.
 

@@ -10,7 +10,7 @@ const data = {
     'https://www.deseret.com/lifestyle/2026/06/01/magnolia-bakery-makes-home-in-utah/',
   metaTitle: 'Deseret News Embed Code Generator: Embed Article Preview Cards',
   metaDescription:
-    'Free Deseret News embed code generator. Paste any deseret.com article URL — get a ready-to-paste preview card with the headline, image, and summary. No signup.',
+    'Free Deseret News embed code generator. Paste any deseret.com article URL. Get a ready-to-paste preview card with the headline, image, and summary. No signup.',
   keywords: [
     'embed deseret news',
     'deseret news embed code',
@@ -22,13 +22,13 @@ const data = {
   ],
   heroTitle: 'Deseret News embed code generator',
   heroSubtitle:
-    'Paste any Deseret News article URL — get a ready-to-paste preview card with the headline, image, and summary.',
+    'Paste any Deseret News article URL. Get a ready-to-paste preview card with the headline, image, and summary.',
   howItWorksHeading: 'How to embed a Deseret News article',
   howItWorksSteps: [
     {
       title: 'Paste a Deseret News link',
       description:
-        'Copy any deseret.com article URL — news, opinion, faith, sports, or lifestyle stories.'
+        'Copy any deseret.com article URL: news, opinion, faith, sports, or lifestyle stories.'
     },
     {
       title: 'Get the preview card',
@@ -108,7 +108,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

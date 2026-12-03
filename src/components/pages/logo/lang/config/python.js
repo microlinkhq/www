@@ -15,7 +15,7 @@ const python = {
   meta: {
     title: 'Python Logo API: Get the Logo of Any URL',
     description:
-      'Get the logo of any website in Python with a single HTTP request — markup, BIMI and favicon detection, format and dimensions, brand palette, hotlink-ready. Free to start.',
+      'Get the logo of any website in Python with a single HTTP request: markup, BIMI and favicon detection, format and dimensions, brand palette, hotlink-ready. Free to start.',
     structured: [
       {
         '@context': 'https://schema.org',
@@ -24,7 +24,7 @@ const python = {
         headline: 'Logo API for Python',
         name: 'Logo API for Python',
         description:
-          'A developer guide to getting the logo of any URL programmatically in Python over the Microlink REST API — detection, image metadata, brand palette and hotlink embedding without scraping markup or probing images.',
+          'A developer guide to getting the logo of any URL programmatically in Python over the Microlink REST API: detection, image metadata, brand palette and hotlink embedding without scraping markup or probing images.',
         url: PAGE_URL,
         inLanguage: 'en',
         proficiencyLevel: 'Beginner',
@@ -129,7 +129,7 @@ const python = {
       </>
     ),
     subtitle:
-      'Get the logo behind any URL with one HTTP request in Python — markup, BIMI and favicon detection merged, with format, dimensions and brand palette.',
+      'Get the logo behind any URL with one HTTP request in Python: markup, BIMI and favicon detection merged, with format, dimensions and brand palette.',
     demoAlt: 'Python logo API example',
     primaryCta: { label: 'Get your free API key', cta: 'logo-python:primary' },
     secondaryCta: {
@@ -145,12 +145,12 @@ const python = {
       </>
     ),
     caption:
-      'No package and no scraping — the Microlink REST API detects the best logo for any URL and returns it with a single HTTP GET. Here it is with urllib and json from the Python standard library.',
+      'No package and no scraping. The Microlink REST API detects the best logo for any URL and returns it with a single HTTP GET. Here it is with urllib and json from the Python standard library.',
     steps: [
       {
         title: 'Extract any URL',
         description:
-          'A few lines with the standard library — no pip install to run. Point it at a domain and read the logo from the JSON response.',
+          'A few lines with the standard library, no pip install to run. Point it at a domain and read the logo from the JSON response.',
         code: {
           language: 'python',
           title: 'logo.py',
@@ -172,7 +172,7 @@ print(data['logo']['size_pretty'])  # '3.14 kB'`
       {
         title: 'Read the logo fields',
         description:
-          'URL, format, dimensions and byte size come back in one call — everything an img tag or an avatar component needs.',
+          'URL, format, dimensions and byte size come back in one call: everything an img tag or an avatar component needs.',
         code: {
           language: 'python',
           title: 'palette.py',
@@ -195,7 +195,7 @@ print(data['logo']['palette'])  # ['#543CFC', '#DEDAFC', ...]`
       {
         title: 'Render JavaScript pages',
         description:
-          'Icons injected by client-side JavaScript only exist after the page renders — prerender in a real browser and they are detected too, still one request.',
+          'Icons injected by client-side JavaScript only exist after the page renders. Prerender in a real browser and they are detected too, still one request.',
         code: {
           language: 'python',
           title: 'spa.py',
@@ -219,7 +219,7 @@ print(data['logo']['url'])`
       {
         title: 'Hotlink the image directly',
         description:
-          'Add embed=logo.url and the API URL becomes the image itself — drop it into an img tag or a CSS background with no JSON parsing.',
+          'Add embed=logo.url and the API URL becomes the image itself. Drop it into an img tag or a CSS background with no JSON parsing.',
         code: {
           language: 'python',
           title: 'embed.py',
@@ -232,7 +232,7 @@ params = urllib.parse.urlencode({
 
 logo_url = f'https://api.microlink.io?{params}'
 
-# Drop it straight into an <img> tag — no JSON parsing
+# Drop it straight into an <img> tag, no JSON parsing
 print(f'<img src="{logo_url}" alt="stripe logo" />')`
         }
       }
@@ -246,7 +246,7 @@ print(f'<img src="{logo_url}" alt="stripe logo" />')`
       </>
     ),
     caption:
-      'A FastAPI redirect, a Flask proxy, or an avatar payload — the same request becomes your own logo endpoint.',
+      'A FastAPI redirect, a Flask proxy, or an avatar payload: the same request becomes your own logo endpoint.',
     examples: [
       {
         id: 'fastapi',
@@ -358,7 +358,7 @@ print(data['logo'])`
         tone: 'positive',
         heading: 'Microlink for Python',
         points: [
-          'One HTTP request — urllib and json, no package to add',
+          'One HTTP request: urllib and json, no package to add',
           'Markup, BIMI and favicon detection merged for you',
           'Format, dimensions and byte size included',
           'Brand palette with WCAG-friendly color pairs',
@@ -377,8 +377,8 @@ print(data['logo'])`
     ),
     caption: (
       <>
-        A REST API that feels native in Python — one call, JSON back, and at
-        home in anything from a script to a web framework. Read the{' '}
+        A REST API that feels native in Python: one call, JSON back, and at home
+        in anything from a script to a web framework. Read the{' '}
         <Link href='/docs/api/getting-started/overview'>API overview</Link> to
         go deeper.
       </>
@@ -387,22 +387,22 @@ print(data['logo'])`
       {
         title: 'Three Detection Sources',
         description:
-          'Page markup, the BIMI DNS record and the favicon as fallback — the best available asset wins, every time.'
+          'Page markup, the BIMI DNS record and the favicon as fallback: the best available asset wins, every time.'
       },
       {
         title: 'Standard Library Only',
         description:
-          'urllib and json ship with Python — the examples run with no pip install and nothing to vendor.'
+          'urllib and json ship with Python, so the examples run with no pip install and nothing to vendor.'
       },
       {
         title: 'Complete Image Metadata',
         description:
-          'Format, byte size and exact dimensions come with every logo — no HEAD requests or image probing on your side.'
+          'Format, byte size and exact dimensions come with every logo. No HEAD requests or image probing on your side.'
       },
       {
         title: 'Hotlink-Ready',
         description:
-          'The logo comes back as an absolute URL — hotlink it directly, or use embed=logo.url and the API URL is the image.'
+          'The logo comes back as an absolute URL. Hotlink it directly, or use embed=logo.url and the API URL is the image.'
       },
       {
         title: 'Real Browser Detection',
@@ -412,7 +412,7 @@ print(data['logo'])`
       {
         title: 'Brand Palette',
         description:
-          'Enable palette=true and every detected image gains a dominant-color palette with WCAG-friendly pairs — theme your UI straight from the response.'
+          'Enable palette=true and every detected image gains a dominant-color palette with WCAG-friendly pairs. Theme your UI straight from the response.'
       },
       {
         title: 'Framework Friendly',
@@ -459,8 +459,8 @@ print(data['logo'])`
         answer: (
           <>
             <div>
-              Microlink walks the page markup — apple-touch-icon, Open Graph and
-              JSON-LD — checks the BIMI record in DNS, and falls back to the
+              Microlink walks the page markup (apple-touch-icon, Open Graph and
+              JSON-LD), checks the BIMI record in DNS, and falls back to the
               favicon. The best available asset wins, with its format and
               dimensions included.
             </div>
@@ -498,7 +498,7 @@ print(data['logo'])`
           <>
             <div>
               Yes. Add <code>embed=logo.url</code> and the API URL becomes the
-              image itself — use it in an <code>img</code> tag or a CSS
+              image itself. Use it in an <code>img</code> tag or a CSS
               background with no JSON parsing and nothing to store on your side.
             </div>
           </>
@@ -527,7 +527,7 @@ print(data['logo'])`
           <>
             <div>
               Responses are cached at the edge with a sane default TTL, and you
-              control freshness per request — see the{' '}
+              control freshness per request. See the{' '}
               <Link href='/docs/api/getting-started/overview'>
                 API overview
               </Link>{' '}

@@ -103,7 +103,7 @@ const BookCall = () => (
           >
             Book 15 minutes with the engineers who run the API. We&apos;ll walk
             through your use case, size your traffic and tell you which plan
-            actually fits — or whether you need one at all.
+            actually fits, or whether you need one at all.
           </Text>
         </Flex>
       </Flex>

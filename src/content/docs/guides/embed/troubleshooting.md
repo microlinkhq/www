@@ -13,7 +13,7 @@ For timeouts, blocked sites, auth/plan errors, and debug headers that apply to a
 
 ## The `iframe` field is missing
 
-Not every URL has an oEmbed endpoint. When discovery fails, the response has no `iframe` field — the rest of the metadata is still returned.
+Not every URL has an oEmbed endpoint. When discovery fails, the response has no `iframe` field. The rest of the metadata is still returned.
 
 Plan for both shapes in your renderer:
 
@@ -74,13 +74,13 @@ Some sites block hot-linking based on `Referer`. The screenshot stays loadable f
 
 Two options:
 
-1. **Use `embed=image.url`** — this re-serves the asset through `api.microlink.io`, with permissive CORS and no referrer check.
+1. **Use `embed=image.url`**: this re-serves the asset through `api.microlink.io`, with permissive CORS and no referrer check.
 
    ```html
    <img src="https://api.microlink.io?url=https://stripe.com&embed=image.url" />
    ```
 
-2. **Use a screenshot capture instead** — Microlink renders the page itself, so the resulting image is hosted on Microlink's CDN and never re-requests the source.
+2. **Use a screenshot capture instead**: Microlink renders the page itself, so the resulting image is hosted on Microlink's CDN and never re-requests the source.
 
    ```html
    <img src="https://api.microlink.io?url=https://stripe.com&screenshot&meta=false&embed=screenshot.url" />
@@ -88,7 +88,7 @@ Two options:
 
 ## The Embed SDK preview never loads
 
-The Embed SDK is lazy by default — it only fetches when the card enters the viewport. If you embed it inside a hidden tab, accordion, or `display: none` container, it never triggers.
+The Embed SDK is lazy by default: it only fetches when the card enters the viewport. If you embed it inside a hidden tab, accordion, or `display: none` container, it never triggers.
 
 Two fixes:
 
@@ -116,7 +116,7 @@ Slack, Discord, X, LinkedIn, and email clients each cache embed URLs differently
 
 | Symptom | Likely cause |
 |---------|--------------|
-| The image updated but Slack still shows the old one | Slack's image cache is sticky — change the URL by appending `&v=N`. |
+| The image updated but Slack still shows the old one | Slack's image cache is sticky. Change the URL by appending `&v=N`. |
 | Twitter shows the title but no image | Twitter Cards requires `meta` tags on **your** page, not on the API URL. Reference the embed URL in `twitter:image`. |
 | Email client renders a placeholder | Many email clients block remote images by default. Use a screenshot capture and a stable URL. |
 
@@ -124,10 +124,10 @@ Slack, Discord, X, LinkedIn, and email clients each cache embed URLs differently
 
 A short list:
 
-- **YouTube** — switch to `youtube-nocookie.com` after fetching by replacing the host inside `iframe.html` if you need cookieless embeds.
-- **Spotify** — the Spotify embed expects fixed dimensions; pass `iframe={{ maxWidth: 600 }}` when discovery returns a too-narrow value.
-- **X / Twitter** — Twitter sometimes returns a blockquote-only embed when the tweet is geo-restricted. Test with multiple URLs from different accounts.
-- **Instagram** — the Instagram widget script is large; defer it until the first Instagram embed enters the viewport.
+- **YouTube**: switch to `youtube-nocookie.com` after fetching by replacing the host inside `iframe.html` if you need cookieless embeds.
+- **Spotify**: the Spotify embed expects fixed dimensions; pass `iframe={{ maxWidth: 600 }}` when discovery returns a too-narrow value.
+- **X / Twitter**: Twitter sometimes returns a blockquote-only embed when the tweet is geo-restricted. Test with multiple URLs from different accounts.
+- **Instagram**: the Instagram widget script is large; defer it until the first Instagram embed enters the viewport.
 
 ## Still stuck
 

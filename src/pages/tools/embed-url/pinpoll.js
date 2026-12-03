@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.pinpoll.com',
   metaTitle: 'Pinpoll Embed Code Generator: Embed Polls & Quizzes',
   metaDescription:
-    'Free Pinpoll embed code generator. Paste any Pinpoll URL — get a ready-to-paste widget for polls, quizzes, and surveys. No signup.',
+    'Free Pinpoll embed code generator. Paste any Pinpoll URL. Get a ready-to-paste widget for polls, quizzes, and surveys. No signup.',
   keywords: [
     'embed pinpoll',
     'pinpoll embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Pinpoll embed code generator',
   heroSubtitle:
-    'Paste any Pinpoll URL — get a ready-to-paste widget for polls, quizzes, and surveys.',
+    'Paste any Pinpoll URL. Get a ready-to-paste widget for polls, quizzes, and surveys.',
   howItWorksHeading: 'How to embed Pinpoll content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

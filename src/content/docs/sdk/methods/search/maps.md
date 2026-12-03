@@ -8,7 +8,7 @@ import { Type } from 'components/markdown/Type'
 
 Type: <Type children="'maps'"/>
 
-Richer place data than [places](/docs/sdk/methods/search/places) — opening hours, price levels, place types, and thumbnails. Pass `type: 'maps'` to [search](/docs/sdk/methods/search):
+Richer place data than [places](/docs/sdk/methods/search/places): opening hours, price levels, place types, and thumbnails. Pass `type: 'maps'` to [search](/docs/sdk/methods/search):
 
 ```js
 const { results } = await microlink.search('restaurants madrid', { type: 'maps' })

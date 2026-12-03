@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT',
   metaTitle: 'Spotify Embed Code Generator: Embed Tracks & Playlists',
   metaDescription:
-    'Free Spotify embed code generator. Paste any Spotify URL — get a ready-to-paste iframe player for tracks, albums, playlists, and podcasts. No signup.',
+    'Free Spotify embed code generator. Paste any Spotify URL. Get a ready-to-paste iframe player for tracks, albums, playlists, and podcasts. No signup.',
   keywords: [
     'embed spotify',
     'spotify embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Spotify embed code generator',
   heroSubtitle:
-    'Paste any Spotify URL — get a ready-to-paste iframe player for tracks, albums, playlists, and podcasts.',
+    'Paste any Spotify URL. Get a ready-to-paste iframe player for tracks, albums, playlists, and podcasts.',
   howItWorksHeading: 'How to embed Spotify content',
   howItWorksSteps: [
     {
       title: 'Paste a Spotify link',
       description:
-        'Copy any Spotify URL — tracks, albums, playlists, and podcasts.'
+        'Copy any Spotify URL: tracks, albums, playlists, and podcasts.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'All Spotify content',
       description:
-        'Works with tracks, albums, playlists, and podcasts — the tool handles all Spotify URL formats.'
+        'Works with tracks, albums, playlists, and podcasts. The tool handles all Spotify URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -71,12 +71,12 @@ const data = {
     {
       title: 'Tracks, albums & playlists',
       description:
-        'Individual tracks, full albums, playlists, and podcast episodes — all Spotify content types work.'
+        'Individual tracks, full albums, playlists, and podcast episodes. All Spotify content types work.'
     },
     {
       title: 'Compact and full sizes',
       description:
-        'The embed adapts to your layout — compact for inline use or full-size for feature placement.'
+        'The embed adapts to your layout: compact for inline use or full-size for feature placement.'
     }
   ],
   relatedLinks: [
@@ -111,7 +111,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -15,7 +15,7 @@ const go = {
   meta: {
     title: 'Go Metadata API: Extract Metadata from Any URL',
     description:
-      'Extract title, description, image and logo from any URL in Go with a single HTTP request — no HTML parsing, no headless browser. Open Graph, Twitter Cards and JSON-LD merged. Free to start.',
+      'Extract title, description, image and logo from any URL in Go with a single HTTP request. No HTML parsing, no headless browser. Open Graph, Twitter Cards and JSON-LD merged. Free to start.',
     structured: [
       {
         '@context': 'https://schema.org',
@@ -24,7 +24,7 @@ const go = {
         headline: 'Website Metadata API for Go',
         name: 'Website Metadata API for Go',
         description:
-          'A developer guide to extracting website metadata programmatically in Go over the Microlink REST API — request, extract, framework integration, and link previews without parsing HTML or running a headless browser.',
+          'A developer guide to extracting website metadata programmatically in Go over the Microlink REST API: request, extract, framework integration, and link previews without parsing HTML or running a headless browser.',
         url: PAGE_URL,
         inLanguage: 'en',
         proficiencyLevel: 'Beginner',
@@ -129,7 +129,7 @@ const go = {
       </>
     ),
     subtitle:
-      'Extract title, description, image and logo from any URL with one HTTP request in Go — no HTML parsing, no tag soup, no browser to maintain.',
+      'Extract title, description, image and logo from any URL with one HTTP request in Go. No HTML parsing, no tag soup, no browser to maintain.',
     demoAlt: 'Go website metadata API example',
     primaryCta: { label: 'Get your free API key', cta: 'metadata-go:primary' },
     secondaryCta: {
@@ -145,12 +145,12 @@ const go = {
       </>
     ),
     caption:
-      'No module and no parser — the Microlink REST API turns any URL into normalized metadata with a single HTTP GET. Here it is with net/http from the Go standard library.',
+      'No module and no parser. The Microlink REST API turns any URL into normalized metadata with a single HTTP GET. Here it is with net/http from the Go standard library.',
     steps: [
       {
         title: 'Extract any URL',
         description:
-          'A few lines with the standard library — no module to add. Point it at a page and read the metadata from the JSON response.',
+          'A few lines with the standard library, no module to add. Point it at a page and read the metadata from the JSON response.',
         code: {
           language: 'go',
           title: 'extract.go',
@@ -193,7 +193,7 @@ func main() {
       {
         title: 'Pick the fields you need',
         description:
-          'Title, description, publisher, author, date, lang, image and logo all come back in one call — build exactly the object your product needs.',
+          'Title, description, publisher, author, date, lang, image and logo all come back in one call. Build exactly the object your product needs.',
         code: {
           language: 'go',
           title: 'fields.go',
@@ -239,7 +239,7 @@ func main() {
       {
         title: 'Render JavaScript pages',
         description:
-          'Tags injected by client-side JavaScript only exist after the page renders — prerender with a real browser and wait for them, still one request.',
+          'Tags injected by client-side JavaScript only exist after the page renders. Prerender with a real browser and wait for them, still one request.',
         code: {
           language: 'go',
           title: 'spa.go',
@@ -338,7 +338,7 @@ func main() {
       </>
     ),
     caption:
-      'A Gin handler, an Echo route, or an enrichment worker — the same request becomes your own metadata endpoint for link previews and data pipelines.',
+      'A Gin handler, an Echo route, or an enrichment worker: the same request becomes your own metadata endpoint for link previews and data pipelines.',
     examples: [
       {
         id: 'gin',
@@ -522,9 +522,9 @@ func main() {
         heading: 'DIY tag parsing',
         points: [
           'Fetch the HTML and parse og, twitter and meta tags yourself',
-          'Merge JSON-LD, oEmbed and microdata by hand — every site differs',
+          'Merge JSON-LD, oEmbed and microdata by hand: every site differs',
           'Resolve relative image and logo URLs against redirects yourself',
-          'JavaScript-injected tags need a headless browser — a 300 MB binary',
+          'JavaScript-injected tags need a headless browser: a 300 MB binary',
           'Each browser eats hundreds of MB of RAM per worker',
           'You build the caching, retries and autoscaling'
         ]
@@ -533,7 +533,7 @@ func main() {
         tone: 'positive',
         heading: 'Microlink for Go',
         points: [
-          'One HTTP request — net/http from the standard library, no module to add',
+          'One HTTP request: net/http from the standard library, no module to add',
           'Open Graph, Twitter Cards, JSON-LD and oEmbed merged for you',
           'Image and logo as absolute URLs, relative paths resolved',
           'JavaScript-injected tags captured with prerender=true',
@@ -552,7 +552,7 @@ func main() {
     ),
     caption: (
       <>
-        A REST API that feels native in Go — one call, JSON back, and at home in
+        A REST API that feels native in Go: one call, JSON back, and at home in
         anything from a CLI tool to a worker fleet. Read the{' '}
         <Link href='/docs/api/getting-started/overview'>API overview</Link> to
         go deeper.
@@ -567,7 +567,7 @@ func main() {
       {
         title: 'Standard Library Only',
         description:
-          'net/http and encoding/json ship with Go — the examples compile with zero external modules.'
+          'net/http and encoding/json ship with Go, so the examples compile with zero external modules.'
       },
       {
         title: 'Every Source Merged',
@@ -587,7 +587,7 @@ func main() {
       {
         title: 'Link Preview Ready',
         description:
-          'Title, description, image, logo and publisher are exactly the fields a link preview card needs — one call, one card.'
+          'Title, description, image, logo and publisher are exactly the fields a link preview card needs. One call, one card.'
       },
       {
         title: 'Framework Friendly',
@@ -635,7 +635,7 @@ func main() {
           <>
             <div>
               Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa and
-              plain HTML tags — all merged and normalized into a single JSON
+              plain HTML tags, all merged and normalized into a single JSON
               response, so you never parse tag soup yourself.
             </div>
           </>
@@ -647,7 +647,7 @@ func main() {
           <>
             <div>
               No. The examples use net/http and encoding/json from the Go
-              standard library — they compile with zero external dependencies.
+              standard library, so they compile with zero external dependencies.
             </div>
           </>
         )
@@ -701,7 +701,7 @@ func main() {
           <>
             <div>
               Responses are cached at the edge with a sane default TTL, and you
-              control freshness per request — see the{' '}
+              control freshness per request. See the{' '}
               <Link href='/docs/api/getting-started/overview'>
                 API overview
               </Link>{' '}

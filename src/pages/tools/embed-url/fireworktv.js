@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://firework.fw.tv/',
   metaTitle: 'Firework Embed Code Generator: Embed Shoppable Videos',
   metaDescription:
-    'Free Firework embed code generator. Paste any Firework video or channel URL — get a ready-to-paste embed for short-form shoppable videos. No signup.',
+    'Free Firework embed code generator. Paste any Firework video or channel URL. Get a ready-to-paste embed for short-form shoppable videos. No signup.',
   keywords: [
     'embed firework',
     'firework embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Firework embed code generator',
   heroSubtitle:
-    'Paste any Firework video or channel URL — get a ready-to-paste embed for short-form shoppable videos.',
+    'Paste any Firework video or channel URL. Get a ready-to-paste embed for short-form shoppable videos.',
   howItWorksHeading: 'How to embed a Firework video',
   howItWorksSteps: [
     {
       title: 'Paste a Firework link',
       description:
-        'Copy any firework.com or fw.tv URL — individual short-form videos and channels.'
+        'Copy any firework.com or fw.tv URL: individual short-form videos and channels.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Short-form shoppable video',
       description:
-        'Built for Firework video commerce — vertical, short-form clips and channels with in-video shopping.'
+        'Built for Firework video commerce: vertical, short-form clips and channels with in-video shopping.'
     },
     {
       title: 'Customizable preview card',
@@ -71,7 +71,7 @@ const data = {
     {
       title: 'Videos and channels',
       description:
-        'Works with individual fw.tv videos and brand channels — vertical, mobile-first clips that adapt to your layout.'
+        'Works with individual fw.tv videos and brand channels: vertical, mobile-first clips that adapt to your layout.'
     },
     {
       title: 'Preview card fallback',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

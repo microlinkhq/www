@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://oz.com',
   metaTitle: 'Oz Embed Code Generator: Embed Oz Pages & Shared Content',
   metaDescription:
-    'Free Oz embed code generator. Paste any Oz URL — get a ready-to-paste embed for pages and shared content, or a styled preview card. No signup.',
+    'Free Oz embed code generator. Paste any Oz URL. Get a ready-to-paste embed for pages and shared content, or a styled preview card. No signup.',
   keywords: [
     'embed oz',
     'oz embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Oz embed code generator',
   heroSubtitle:
-    'Paste any Oz URL — get a ready-to-paste embed for pages and shared content, or a styled preview card.',
+    'Paste any Oz URL. Get a ready-to-paste embed for pages and shared content, or a styled preview card.',
   howItWorksHeading: 'How to embed Oz content',
   howItWorksSteps: [
     {
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any Oz link and get working embed HTML — no need to dig through page settings or sharing menus.'
+        'Paste any Oz link and get working embed HTML. No need to dig through page settings or sharing menus.'
     },
     {
       title: 'Pages and shared content',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

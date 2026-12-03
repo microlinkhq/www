@@ -185,7 +185,7 @@ const REASON_TO_USE = [
     title: 'High-Resolution Website Images',
     description: (
       <>
-        Get crystal-clear screenshots at any viewport size—mobile, tablet,
+        Get crystal-clear screenshots at any viewport size: mobile, tablet,
         desktop, or custom dimensions.{' '}
         <Link href='/docs/guides/screenshot/customizing-output'>
           Add custom backgrounds
@@ -1013,7 +1013,7 @@ const ProductInformation = () => (
               Yes! You can take up to{' '}
               <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;screenshots per day</b> for
               free, with no credit card required. Free screenshots include all
-              features — full-page capture, device emulation, overlays, and
+              features: full-page capture, device emulation, overlays, and
               multiple formats.
             </div>
             <div>
@@ -1129,7 +1129,7 @@ export const Head = () => (
             name: 'Is this website screenshot tool really free?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Yes! You can take up to ${KEYLESS_REQUESTS_PER_DAY} screenshots per day for free, with no credit card required. Free screenshots include all features — full-page capture, device emulation, overlays, and multiple formats. Building an app or an AI agent? Use the Screenshot API with a developer API key to take screenshots from your code.`
+              text: `Yes! You can take up to ${KEYLESS_REQUESTS_PER_DAY} screenshots per day for free, with no credit card required. Free screenshots include all features: full-page capture, device emulation, overlays, and multiple formats. Building an app or an AI agent? Use the Screenshot API with a developer API key to take screenshots from your code.`
             }
           },
           {
@@ -1153,7 +1153,7 @@ export const Head = () => (
             name: 'Can I integrate this into my application?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Absolutely. The tool is built on the Microlink Screenshot API, which provides a simple REST endpoint. Integrate with any language — Node.js, Python, Ruby, or plain cURL. Use the Microlink SDK for Node.js, or hit the API directly from any HTTP client.'
+              text: 'Absolutely. The tool is built on the Microlink Screenshot API, which provides a simple REST endpoint. Integrate with any language: Node.js, Python, Ruby, or plain cURL. Use the Microlink SDK for Node.js, or hit the API directly from any HTTP client.'
             }
           }
         ]

@@ -7,7 +7,7 @@ import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
 
-When the Embed SDK is too opinionated and the iframe parameter is too provider-specific, you can render previews entirely from your own markup. The metadata API gives you the raw fields — title, description, image, logo, palette — and you decide everything else.
+When the Embed SDK is too opinionated and the iframe parameter is too provider-specific, you can render previews entirely from your own markup. The metadata API gives you the raw fields (title, description, image, logo, palette) and you decide everything else.
 
 This is the right path when:
 
@@ -16,7 +16,7 @@ This is the right path when:
 - You're embedding inside an email, RSS feed, or static site generator.
 - You need to A/B test layouts without changing your data layer.
 
-Want ready-made layouts to paste into Cursor or Claude Code? See <Link href='/docs/guides/embed/custom-previews-with-ai' children='generate custom previews with AI' /> — six recipes (hero card, one-line, tweet-style, telegram-style, notification, chat bubble) built on the same payload this page documents.
+Want ready-made layouts to paste into Cursor or Claude Code? See <Link href='/docs/guides/embed/custom-previews-with-ai' children='generate custom previews with AI' />: six recipes (hero card, one-line, tweet-style, telegram-style, notification, chat bubble) built on the same payload this page documents.
 
 ## The minimum metadata call
 
@@ -89,7 +89,7 @@ export async function renderCard (url) {
 }
 ```
 
-Pair it with a stylesheet — no framework required:
+Pair it with a stylesheet. No framework required:
 
 ```css
 .link-card {
@@ -119,7 +119,7 @@ Pair it with a stylesheet — no framework required:
 
 The same data can power any layout. See <Link href='/docs/guides/embed/custom-previews-with-ai' children='generate custom previews with AI' /> for ready-made recipes (one-line, hero, tweet-style, notification, chat bubble).
 
-## Direct embed — no JSON parsing
+## Direct embed: no JSON parsing
 
 If you only need a single asset URL (the image, the logo, the screenshot), use `embed` to make the API URL behave like that asset:
 
@@ -150,7 +150,7 @@ See the <Link href='/docs/api/parameters/embed' children='embed reference' /> fo
 
 ## Open Graph and social cards
 
-A common production use case — generate dynamic OG images for any page:
+A common production use case: generate dynamic OG images for any page:
 
 ```html
 <meta
@@ -219,7 +219,7 @@ For the full security model, see <Link href='/docs/guides/embed/private-pages-an
 | A drop-in component with fetching, lazy-loading, and theming built in | <Link href='/docs/guides/embed/sdk' children='Embed SDK' /> |
 | The provider's interactive player (real YouTube embed, Spotify track) | <Link href='/docs/guides/embed/iframe' children='iframe parameter' /> |
 
-Mixing them is fine — the metadata API powers all four.
+Mixing them is fine: the metadata API powers all four.
 
 ## Next step
 

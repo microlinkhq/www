@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://neetorecord.com',
   metaTitle: 'neetoRecord Embed Code Generator: Embed Screen Recordings',
   metaDescription:
-    'Free neetoRecord embed code generator. Paste any neetoRecord URL — get a ready-to-paste player for screen recordings and video messages. No signup.',
+    'Free neetoRecord embed code generator. Paste any neetoRecord URL. Get a ready-to-paste player for screen recordings and video messages. No signup.',
   keywords: [
     'embed neetorecord',
     'neetorecord embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'neetoRecord embed code generator',
   heroSubtitle:
-    'Paste any neetoRecord URL — get a ready-to-paste player for screen recordings and async video messages.',
+    'Paste any neetoRecord URL. Get a ready-to-paste player for screen recordings and async video messages.',
   howItWorksHeading: 'How to embed neetoRecord content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

@@ -15,9 +15,9 @@ import {
   ChatBubbleCard
 } from 'components/pages/embed'
 
-This guide builds on the <Link href='/docs/guides/embed/metadata-api' children='metadata API approach' /> — fetch the JSON, then let your AI coding assistant write the markup that matches your design system. No new dependency, no `<Microlink>` wrapper to override, no CSS reset to fight — just a card built from your own components and tokens.
+This guide builds on the <Link href='/docs/guides/embed/metadata-api' children='metadata API approach' />: fetch the JSON, then let your AI coding assistant write the markup that matches your design system. No new dependency, no `<Microlink>` wrapper to override, no CSS reset to fight. Just a card built from your own components and tokens.
 
-This page covers the prompts to paste into Cursor, Claude Code, ChatGPT, or any agent embedded in your IDE — and the style recipes you can ask it to adapt.
+This page covers the prompts to paste into Cursor, Claude Code, ChatGPT, or any agent embedded in your IDE, and the style recipes you can ask it to adapt.
 
 ## The payload your assistant will work with
 
@@ -30,9 +30,9 @@ The same metadata response powers every recipe below. Show it to your assistant 
 ## Why prompt your assistant instead of using the Embed SDK
 
 - **No bundle cost.** No Embed SDK install, no peer dependencies (`react`, `react-dom`, `styled-components`).
-- **Matches your design system exactly.** Your assistant already knows your tokens, components, and conventions — let it use them.
+- **Matches your design system exactly.** Your assistant already knows your tokens, components, and conventions. Let it use them.
 - **Server-renderable.** The result is plain HTML/JSX, so it works in SSR, RSC, static sites, emails, and Markdown.
-- **Easy to evolve.** When the design system changes, regenerate the card with the same prompt — no Embed SDK upgrade dance.
+- **Easy to evolve.** When the design system changes, regenerate the card with the same prompt. No Embed SDK upgrade dance.
 
 ## The base prompt
 
@@ -59,12 +59,12 @@ component. Instead, fetch the metadata with the Microlink SDK
 Generate a preview component that:
 
   1. Reads those fields from `data`.
-  2. Uses *this project's* design system — same components, tokens,
+  2. Uses *this project's* design system: same components, tokens,
      spacing, typography, and theming primitives I already use here.
      Do not invent new design tokens. Do not use inline styles when
      the project already has CSS modules / Tailwind / styled-components.
   3. Handles the case where image, logo, description, or publisher
-     are missing — render a graceful fallback, never a broken `<img>`.
+     are missing. Render a graceful fallback, never a broken `<img>`.
   4. Stays accessible: anchor wraps the whole card with `rel="noopener
      noreferrer"`, decorative images use empty alt, the title is a
      real heading.
@@ -74,11 +74,11 @@ tweet-style, notification, telegram-style), apply that layout while
 keeping the rules above.
 ```
 
-The prompt is intentionally framework-agnostic. Your assistant adapts it to React + Tailwind, Vue + CSS modules, Astro, Svelte, plain HTML — whatever the open project is using.
+The prompt is intentionally framework-agnostic. Your assistant adapts it to React + Tailwind, Vue + CSS modules, Astro, Svelte, plain HTML, whatever the open project is using.
 
 ## Pick a style and ask for it
 
-Each section below describes the layout, when it fits, the prompt to send, and a reference output. The reference is a starting point — your assistant should rewrite it in your project's idioms.
+Each section below describes the layout, when it fits, the prompt to send, and a reference output. The reference is a starting point; your assistant should rewrite it in your project's idioms.
 
 ### Hero card
 
@@ -91,7 +91,7 @@ Rendered with `stripe.com` as the source:
 
 <HeroCard />
 
-<Figcaption>The shape your assistant should produce — image at the top, publisher + title + clamped description below.</Figcaption>
+<Figcaption>The shape your assistant should produce: image at the top, publisher + title + clamped description below.</Figcaption>
 
 ### One-line
 
@@ -108,7 +108,7 @@ Rendered with `stripe.com` as the source:
 
 ### Tweet-style
 
-Vertical card with image-on-top, big title, big description — fits social-feed clones, comment threads, and replies.
+Vertical card with image-on-top, big title, big description. Fits social-feed clones, comment threads, and replies.
 
 > **Prompt to send:**
 > *"Generate a tweet-style preview using the contract above. Round avatar from logo at the top with publisher and a fake @handle from the hostname, then the title as the post body, then a rounded media image. Use the radii and avatar utilities we already have."*
@@ -117,7 +117,7 @@ Rendered with `stripe.com` as the source:
 
 <TweetCard />
 
-<Figcaption>Avatar + @handle header, post body, embedded link card, action bar — the full embedded-tweet shape.</Figcaption>
+<Figcaption>Avatar + @handle header, post body, embedded link card, action bar: the full embedded-tweet shape.</Figcaption>
 
 ### Telegram-style
 
@@ -130,7 +130,7 @@ Rendered with `stripe.com` as the source:
 
 <TelegramCard />
 
-<Figcaption>Accent bar pulled from <code>data.image.palette[0]</code> — every link automatically tints itself to the source brand.</Figcaption>
+<Figcaption>Accent bar pulled from <code>data.image.palette[0]</code>, so every link automatically tints itself to the source brand.</Figcaption>
 
 This recipe needs `palette: true`. See <Link href='/docs/api/parameters/palette' children='palette reference' />.
 
@@ -145,11 +145,11 @@ Rendered with `stripe.com` as the source:
 
 <NotificationCard />
 
-<Figcaption>iOS-style notification — logo, publisher + timestamp, then the link title and a short description.</Figcaption>
+<Figcaption>iOS-style notification: logo, publisher + timestamp, then the link title and a short description.</Figcaption>
 
 ### Chat bubble
 
-Inline, conversational citation — the right pattern for AI chat products and comment threads.
+Inline, conversational citation, the right pattern for AI chat products and comment threads.
 
 > **Prompt to send:**
 > *"Generate a chat-bubble citation using the contract above. A short text line referencing the publisher, then a pill-shaped link with a tiny logo and the title (truncated). Match the chat bubble we already render for AI responses in this project."*
@@ -158,7 +158,7 @@ Rendered with `stripe.com` as the source:
 
 <ChatBubbleCard />
 
-<Figcaption>WhatsApp-style bubble with an embedded link card and a clickable URL line — drop it into a chat thread as-is.</Figcaption>
+<Figcaption>WhatsApp-style bubble with an embedded link card and a clickable URL line. Drop it into a chat thread as-is.</Figcaption>
 
 ## Wire it up
 
@@ -211,7 +211,7 @@ The SDK runs in the browser against the free endpoint; keep the `apiKey` for the
 
 <H4 forwardedAs='h3'>Direct from HTML</H4>
 
-For static sites, README files, or markdown — skip the JSON entirely and use direct embed:
+For static sites, README files, or markdown, skip the JSON entirely and use direct embed:
 
 ```html
 <img src="https://api.microlink.io?url=https://stripe.com&embed=image.url" alt="Stripe" />
@@ -249,11 +249,11 @@ Or use `embed=screenshot.url` directly inside an `<img src>`. See the <Link href
 The recipes above are starting points. Once the first card is in your codebase, ask your assistant for variations without repeating the contract:
 
 - *"Make the hero card horizontal, image on the left, content on the right."*
-- *"Tighten the one-line variant for our sidebar — drop the description and switch to our `--text-xs` token."*
+- *"Tighten the one-line variant for our sidebar: drop the description and switch to our `--text-xs` token."*
 - *"Add a hover state matching how our other clickable cards lift on hover."*
 - *"Animate the entry with the same enter transition we use on toasts."*
 
-Because the AI is editing files in your repo, it can reuse hooks, mixins, utility classes, and component composition you already have — so the previews stay coherent as the codebase evolves.
+Because the AI is editing files in your repo, it can reuse hooks, mixins, utility classes, and component composition you already have, so the previews stay coherent as the codebase evolves.
 
 ## Next step
 

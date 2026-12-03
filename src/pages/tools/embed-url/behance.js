@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.behance.net/gallery/250416249/Japan-Revisited',
   metaTitle: 'Behance Embed Code Generator: Embed Projects & Portfolios',
   metaDescription:
-    'Free Behance embed code generator. Paste any Behance URL — get a ready-to-paste embed for creative projects and portfolios. No signup.',
+    'Free Behance embed code generator. Paste any Behance URL. Get a ready-to-paste embed for creative projects and portfolios. No signup.',
   keywords: [
     'embed behance',
     'behance embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Behance embed code generator',
   heroSubtitle:
-    'Paste any Behance URL — get a ready-to-paste embed for creative projects and portfolios.',
+    'Paste any Behance URL. Get a ready-to-paste embed for creative projects and portfolios.',
   howItWorksHeading: 'How to embed a Behance project',
   howItWorksSteps: [
     {
       title: 'Paste a Behance link',
       description:
-        'Copy any behance.net URL — project galleries and creative portfolios.'
+        'Copy any behance.net URL: project galleries and creative portfolios.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Projects & portfolios',
       description:
-        'Works with project galleries and creative portfolios — the tool handles Behance URL formats.'
+        'Works with project galleries and creative portfolios. The tool handles Behance URL formats.'
     },
     {
       title: 'Customizable preview card',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

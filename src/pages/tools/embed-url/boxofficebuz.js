@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://boxofficebuz.com/movie/home',
   metaTitle: 'Box Office Buz Embed Code Generator: Embed Movies & Trailers',
   metaDescription:
-    'Free Box Office Buz embed code generator. Paste any boxofficebuz.com URL — get a ready-to-paste embed or preview card for movies, trailers, and celebrities. No signup.',
+    'Free Box Office Buz embed code generator. Paste any boxofficebuz.com URL. Get a ready-to-paste embed or preview card for movies, trailers, and celebrities. No signup.',
   keywords: [
     'embed box office buz',
     'box office buz embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Box Office Buz embed code generator',
   heroSubtitle:
-    'Paste any Box Office Buz URL — get a ready-to-paste embed or preview card for movies, trailers, and celebrity coverage.',
+    'Paste any Box Office Buz URL. Get a ready-to-paste embed or preview card for movies, trailers, and celebrity coverage.',
   howItWorksHeading: 'How to embed Box Office Buz content',
   howItWorksSteps: [
     {
       title: 'Paste a Box Office Buz link',
       description:
-        'Copy any boxofficebuz.com URL — movie pages, trailers, posters, and celebrity coverage.'
+        'Copy any boxofficebuz.com URL: movie pages, trailers, posters, and celebrity coverage.'
     },
     {
       title: 'Get the embed code',
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any Box Office Buz link and get working embed HTML — no markup to write by hand.'
+        'Paste any Box Office Buz link and get working embed HTML, no markup to write by hand.'
     },
     {
       title: 'Movie and entertainment content',
@@ -102,7 +102,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

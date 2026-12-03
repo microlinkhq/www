@@ -118,13 +118,13 @@ const HOW_IT_WORKS = [
     icon: Globe,
     title: 'Paste a URL',
     description:
-      'Enter any website URL — blogs, docs, SPAs, or JavaScript-rendered pages.'
+      'Enter any website URL: blogs, docs, SPAs, or JavaScript-rendered pages.'
   },
   {
     icon: Settings,
     title: 'Set Options',
     description:
-      'Metadata is included by default — title, description, logo, and more. Block ads, target HTML selectors, or toggle metadata off in one click.'
+      'Metadata is included by default: title, description, logo, and more. Block ads, target HTML selectors, or toggle metadata off in one click.'
   },
   {
     icon: FileText,
@@ -144,12 +144,12 @@ const REASON_TO_USE = [
   {
     title: 'Clean Markdown Output',
     description:
-      'Convert any webpage to well-structured markdown. Headings, lists, links, images, code blocks, and tables are all preserved — and you can edit the result directly in the browser to make it even cleaner before saving, copying, or downloading.'
+      'Convert any webpage to well-structured markdown. Headings, lists, links, images, code blocks, and tables are all preserved, and you can edit the result directly in the browser to make it even cleaner before saving, copying, or downloading.'
   },
   {
     title: 'LLM-Ready Metadata',
     description:
-      'Every conversion includes page metadata by default — URL, title, description, logo, and more. This gives LLMs richer context about the source. Need just the content? Turn metadata off in one click.'
+      'Every conversion includes page metadata by default: URL, title, description, logo, and more. This gives LLMs richer context about the source. Need just the content? Turn metadata off in one click.'
   },
   {
     title: 'Works on Any Website',
@@ -499,7 +499,7 @@ const MARKDOWN_SETTINGS = [
   {
     name: 'meta',
     label: 'Include metadata',
-    hint: 'Returns page metadata (URL, title, description, logo, etc.) alongside the markdown — useful for giving extra context to an LLM'
+    hint: 'Returns page metadata (URL, title, description, logo, etc.) alongside the markdown, useful for giving extra context to an LLM'
   },
   {
     name: 'adblock',
@@ -550,7 +550,7 @@ const SettingsPopover = ({
             <SettingCheckbox
               name='waitForLoad'
               label='Wait for all the elements to load'
-              hint='Renders the page in a real browser and waits for every resource to load — slower but sees all content including lazy-loaded elements, SPAs, and client-side rendered pages'
+              hint='Renders the page in a real browser and waits for every resource to load. It is slower but sees all content including lazy-loaded elements, SPAs, and client-side rendered pages'
               options={options}
               setOptions={setOptions}
             />
@@ -1522,7 +1522,7 @@ const Explanation = () => (
         css={theme({ fontSize: 2, color: 'black80', lineHeight: 2, mt: 2 })}
       >
         This tool runs on the{' '}
-        <Link href='/markdown'>Microlink Markdown API</Link> — the same
+        <Link href='/markdown'>Microlink Markdown API</Link>, the same
         infrastructure powering AI pipelines and content workflows at scale. You
         get enterprise-grade URL to markdown conversion at no cost.
       </Text>
@@ -1668,8 +1668,8 @@ const ProductInformation = () => (
             <div>
               Yes! You can convert up to{' '}
               <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;URLs per day</b> for free, with
-              no credit card required. Free conversions include all features —
-              ad blocking, HTML selectors, prerendering, inline editing, and
+              no credit card required. Free conversions include all features: ad
+              blocking, HTML selectors, prerendering, inline editing, and
               download.
             </div>
             <div>
@@ -1691,8 +1691,8 @@ const ProductInformation = () => (
               elements automatically.
             </div>
             <div>
-              By default, page metadata — title, description, URL, logo, and
-              more — is included alongside the markdown to give LLMs extra
+              By default, page metadata (title, description, URL, logo, and
+              more) is included alongside the markdown to give LLMs extra
               context about the source. If you only need the raw content,
               uncheck <b>Include metadata</b> in the settings.
             </div>
@@ -1713,7 +1713,7 @@ const ProductInformation = () => (
           <>
             <div>
               Absolutely. Open <b>Advanced options</b> and enter any HTML
-              selector in the <b>HTML Selector</b> field — for example{' '}
+              selector in the <b>HTML Selector</b> field, for example{' '}
               <code>article</code>, <code>.post-body</code>, or{' '}
               <code>#main-content</code>. All matching elements are joined
               automatically into one markdown output.
@@ -1748,8 +1748,8 @@ const ProductInformation = () => (
             <div>
               Yes. Click the <b>Edit</b> button to enter edit mode. You can
               modify, delete, or add content directly in the browser. Click{' '}
-              <b>Save</b> to persist your changes — edited conversions are
-              marked in your history.
+              <b>Save</b> to persist your changes. Edited conversions are marked
+              in your history.
             </div>
             <div>
               Copy and download actions always use the latest saved version. If
@@ -1765,8 +1765,8 @@ const ProductInformation = () => (
           <>
             <div>
               Yes. Your last <b>20&nbsp;conversions</b> are saved in your
-              browser's local storage — no account needed. Click any history
-              item to reload the markdown, or use the copy and download buttons
+              browser's local storage. No account needed. Click any history item
+              to reload the markdown, or use the copy and download buttons
               directly from the history card.
             </div>
             <div>
@@ -1783,7 +1783,7 @@ const ProductInformation = () => (
             <div>
               Yes. This tool is built on the{' '}
               <Link href='/markdown'>Microlink Markdown API</Link>, which
-              provides a simple REST endpoint. Integrate with any language —
+              provides a simple REST endpoint. Integrate with any language:
               Node.js, Python, Ruby, or plain cURL.
             </div>
             <div>
@@ -1824,14 +1824,14 @@ const ProductInformation = () => (
           <>
             <div>
               When enabled (the default), each conversion returns page metadata
-              — URL, title, description, logo, and other fields — alongside the
+              (URL, title, description, logo, and other fields) alongside the
               markdown content. This gives an LLM richer context about the page
               it is reading, which improves summarization, citation, and
               retrieval accuracy.
             </div>
             <div>
               If you only need the raw markdown without extra context, uncheck{' '}
-              <b>Include metadata</b> in the settings — it's a single click.
+              <b>Include metadata</b> in the settings. It's a single click.
             </div>
           </>
         )
@@ -1893,7 +1893,7 @@ export const Head = () => (
             name: 'Is this website to markdown converter free?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Yes! You can convert up to ${KEYLESS_REQUESTS_PER_DAY} URLs per day for free, with no credit card required. Free conversions include all features — ad blocking, HTML selectors, prerendering, inline editing, and download. Building an app or an AI agent? Use the Markdown API with a developer API key to convert pages from your code.`
+              text: `Yes! You can convert up to ${KEYLESS_REQUESTS_PER_DAY} URLs per day for free, with no credit card required. Free conversions include all features: ad blocking, HTML selectors, prerendering, inline editing, and download. Building an app or an AI agent? Use the Markdown API with a developer API key to convert pages from your code.`
             }
           },
           {
@@ -1901,7 +1901,7 @@ export const Head = () => (
             name: 'What content does the URL to markdown tool extract?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'The tool converts any web page to clean markdown, preserving headings, paragraphs, lists, links, images, code blocks, tables, and emphasis. By default, page metadata — title, description, URL, logo — is included alongside the markdown to give LLMs extra context. Uncheck "Include metadata" in the settings if you only need the raw content.'
+              text: 'The tool converts any web page to clean markdown, preserving headings, paragraphs, lists, links, images, code blocks, tables, and emphasis. By default, page metadata (title, description, URL, logo) is included alongside the markdown to give LLMs extra context. Uncheck "Include metadata" in the settings if you only need the raw content.'
             }
           },
           {
@@ -1909,7 +1909,7 @@ export const Head = () => (
             name: 'Can I target specific sections of a webpage?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. Open Advanced options and enter any HTML selector — for example article, .post-body, or #main-content. All matching elements are joined automatically into one markdown output.'
+              text: 'Yes. Open Advanced options and enter any HTML selector, for example article, .post-body, or #main-content. All matching elements are joined automatically into one markdown output.'
             }
           },
           {
@@ -1933,7 +1933,7 @@ export const Head = () => (
             name: 'Does it keep a history of my conversions?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. Your last 20 conversions are saved in your browser local storage — no account needed. Click any history item to reload the markdown, or use the copy and download buttons directly from the history card. History never expires.'
+              text: 'Yes. Your last 20 conversions are saved in your browser local storage. No account needed. Click any history item to reload the markdown, or use the copy and download buttons directly from the history card. History never expires.'
             }
           },
           {
@@ -1941,7 +1941,7 @@ export const Head = () => (
             name: 'Can I integrate URL to markdown conversion into my app?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. This tool is built on the Microlink Markdown API, which provides a simple REST endpoint. Integrate with any language — Node.js, Python, Ruby, or plain cURL. Use the Microlink SDK for Node.js, or hit the API directly from any HTTP client.'
+              text: 'Yes. This tool is built on the Microlink Markdown API, which provides a simple REST endpoint. Integrate with any language: Node.js, Python, Ruby, or plain cURL. Use the Microlink SDK for Node.js, or hit the API directly from any HTTP client.'
             }
           }
         ]
@@ -1988,7 +1988,7 @@ const UrlToMarkdownPage = () => (
       caption={
         <>
           No servers to maintain, no browsers to manage. Convert any URL to
-          markdown at scale — easy integration via{' '}
+          markdown at scale. Easy integration via{' '}
           <Link href='/markdown'>API</Link>.
         </>
       }

@@ -61,7 +61,7 @@ const go = {
   meta: {
     title: 'Golang Screenshot API: Capture Any Website',
     description:
-      'Golang screenshot API — capture any URL with one HTTP request. No chromedp, no Chrome binary. Works with net/http, Gin, Echo and Fiber. Free to start.',
+      'Golang screenshot API: capture any URL with one HTTP request. No chromedp, no Chrome binary. Works with net/http, Gin, Echo and Fiber. Free to start.',
     image: OG_IMAGE,
     structured: [
       {
@@ -71,7 +71,7 @@ const go = {
         headline: 'Website Screenshot API for Go',
         name: 'Website Screenshot API for Go',
         description:
-          'A developer guide to capturing website screenshots programmatically in Go over the Microlink REST API — request, capture, framework integration, and serverless deployment without running chromedp or Headless Chrome.',
+          'A developer guide to capturing website screenshots programmatically in Go over the Microlink REST API: request, capture, framework integration, and serverless deployment without running chromedp or Headless Chrome.',
         url: PAGE_URL,
         image: OG_IMAGE,
         inLanguage: 'en',
@@ -180,7 +180,7 @@ const go = {
       </>
     ),
     subtitle:
-      'Capture pixel-perfect screenshots of any URL with one HTTP request in Go — no chromedp, no Chrome binary next to your binary, no servers to maintain.',
+      'Capture pixel-perfect screenshots of any URL with one HTTP request in Go. No chromedp, no Chrome binary next to your binary, no servers to maintain.',
     demoAlt: 'Go website screenshot API example',
     primaryCta: {
       label: 'Get your free API key',
@@ -199,7 +199,7 @@ const go = {
       </>
     ),
     caption:
-      'No SDK and no chromedp — the Microlink REST API turns any URL into a hosted screenshot with a single HTTP GET. Everything below is standard library: net/http, net/url and encoding/json.',
+      'No SDK and no chromedp. The Microlink REST API turns any URL into a hosted screenshot with a single HTTP GET. Everything below is standard library: net/http, net/url and encoding/json.',
     steps: [
       {
         title: 'Start a module',
@@ -257,7 +257,7 @@ func main() {
       {
         title: 'Customize the capture',
         description:
-          'Output format, full-page captures, device emulation, and ad blocking — every Headless Chrome option is just a query field, with dot notation for the nested ones.',
+          'Output format, full-page captures, device emulation, and ad blocking. Every Headless Chrome option is just a query field, with dot notation for the nested ones.',
         code: {
           language: 'go',
           title: 'options.go',
@@ -345,7 +345,7 @@ func main() {
       </>
     ),
     caption:
-      'A handler, a route, or a standalone binary — the same request becomes your own screenshot endpoint, perfect for dynamic Open Graph images on any runtime.',
+      'A handler, a route, or a standalone binary: the same request becomes your own screenshot endpoint, perfect for dynamic Open Graph images on any runtime.',
     examples: [
       {
         id: 'go',
@@ -533,7 +533,7 @@ func main() {
         tone: 'positive',
         heading: 'Microlink for Go',
         points: [
-          'One HTTP request — net/http and encoding/json, nothing to go get',
+          'One HTTP request: net/http and encoding/json, nothing to go get',
           'Runs anywhere: scratch containers, Cloud Run, Lambda, your laptop',
           'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
           `Sub-second cached responses from ${CDN_EDGES} edge locations`,
@@ -552,7 +552,7 @@ func main() {
     ),
     caption: (
       <>
-        A REST API that feels native in Go — one HTTP call, JSON back, and at
+        A REST API that feels native in Go: one HTTP call, JSON back, and at
         home in anything from a Gin service to a Cloud Run container. Read the{' '}
         <Link href='/docs/guides/screenshot'>screenshot guide</Link> to go
         deeper.
@@ -597,7 +597,7 @@ func main() {
       {
         title: 'Built-in Adblock',
         description:
-          'Captures arrive clean — GDPR cookie banners, newsletter popups, and injected ads are removed before the shot.'
+          'Captures arrive clean: GDPR cookie banners, newsletter popups, and injected ads are removed before the shot.'
       },
       {
         title: 'Generous Free Tier',
@@ -634,7 +634,7 @@ func main() {
         answer: (
           <>
             <div>
-              No. It is a plain HTTP request to the Microlink API — there is no
+              No. It is a plain HTTP request to the Microlink API. There is no
               Chromium binary to install next to your service and no DevTools
               protocol to speak. The Headless Chrome fleet runs on Microlink's
               side.
@@ -654,7 +654,7 @@ func main() {
             <div>
               The standard library. <code>net/http</code> sends the{' '}
               <code>GET</code>, <code>net/url</code> encodes the query, and{' '}
-              <code>encoding/json</code> decodes the response — no third-party
+              <code>encoding/json</code> decodes the response. No third-party
               client required.
             </div>
             <div>
@@ -673,7 +673,7 @@ func main() {
           <>
             <div>
               Yes. Because it is just an HTTP call, it drops into any handler in
-              a few lines — see the tabs above for net/http, Gin, Echo, and
+              a few lines. See the tabs above for net/http, Gin, Echo, and
               Fiber, or the{' '}
               <Link href='/docs/guides/screenshot'>screenshot guide</Link>.
             </div>
@@ -686,7 +686,7 @@ func main() {
           <>
             <div>
               Yes. There is no browser pool to size, so a{' '}
-              <code>sync.WaitGroup</code> over a batch of URLs is fine — just
+              <code>sync.WaitGroup</code> over a batch of URLs is fine. Just
               keep the fan-out within your plan quota and its concurrency.
             </div>
             <div>
@@ -702,8 +702,8 @@ func main() {
           <>
             <div>
               Yes. Because there is no Chrome binary to bundle, a static Go
-              binary in a scratch or distroless image works as-is — on Cloud
-              Run, AWS Lambda, or any container.
+              binary in a scratch or distroless image works as-is on Cloud Run,
+              AWS Lambda, or any container.
             </div>
             <div>
               See the{' '}

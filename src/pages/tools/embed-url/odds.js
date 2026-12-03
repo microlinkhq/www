@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://odds.com.au',
   metaTitle: 'Odds Embed Code Generator: Embed Pages & Shared Content',
   metaDescription:
-    'Free Odds embed code generator. Paste any Odds URL — get a ready-to-paste embed or preview card for pages and shared content. No signup.',
+    'Free Odds embed code generator. Paste any Odds URL. Get a ready-to-paste embed or preview card for pages and shared content. No signup.',
   keywords: [
     'embed odds',
     'odds embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Odds embed code generator',
   heroSubtitle:
-    'Paste any Odds URL — get a ready-to-paste embed or preview card for pages and shared content.',
+    'Paste any Odds URL. Get a ready-to-paste embed or preview card for pages and shared content.',
   howItWorksHeading: 'How to embed Odds content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

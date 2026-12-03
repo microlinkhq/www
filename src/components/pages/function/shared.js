@@ -15,13 +15,13 @@ import {
 export const META = {
   title: 'Browser Functions API: microlink.function()',
   description:
-    'Write a function, get a value. microlink.function() ships JavaScript to a sandbox with full Puppeteer, npm on the fly, and profiling — a browser boots only when your code touches the page.'
+    'Write a function, get a value. microlink.function() ships JavaScript to a sandbox with full Puppeteer, npm on the fly, and profiling. A browser boots only when your code touches the page.'
 }
 
 export const HERO = {
   title: 'Browser Functions',
   description:
-    'Write a function. Get a value. microlink.function() runs your JavaScript in a sandbox — the browser is optional and boots only when your code touches the page.'
+    'Write a function. Get a value. microlink.function() runs your JavaScript in a sandbox. The browser is optional and boots only when your code touches the page.'
 }
 
 export const OVERVIEW = {
@@ -29,7 +29,7 @@ export const OVERVIEW = {
   body: (
     <>
       <code>microlink.function(url, code)</code> ships a plain function to a
-      remote sandbox — serialization, compression, and the API call are handled
+      remote sandbox. Serialization, compression, and the API call are handled
       for you. Reference <code>page</code> for the full{' '}
       <Link href='/docs/guides/function/browser-interaction'>
         Puppeteer page
@@ -39,8 +39,8 @@ export const OVERVIEW = {
     </>
   ),
   bullets: [
-    'No page reference → no browser — faster, cheaper compute',
-    'require() any npm package — installed on the fly and cached',
+    'No page reference → no browser: faster, cheaper compute',
+    'require() any npm package, installed on the fly and cached',
     'A throw still resolves: isFulfilled is false, value holds the error',
     'profiling.phases breaks down install / build / spawn / run'
   ]
@@ -59,7 +59,7 @@ export const PARAMS = {
       name: 'function',
       type: 'string | Function',
       description:
-        'The code to run remotely — function() serializes it for you.',
+        'The code to run remotely: function() serializes it for you.',
       href: '/docs/api/parameters/function'
     },
     {
@@ -91,7 +91,7 @@ export const EXAMPLES = {
     {
       id: 'no-browser',
       title: 'No page, no browser',
-      description: 'Plain compute — Chrome never boots, so it stays fast.',
+      description: 'Plain compute: Chrome never boots, so it stays fast.',
       snippet: sdkExample(`const { value } = await microlink.function(
   'https://example.com',
   () => 40 + 2
@@ -173,7 +173,7 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'When should I use function() instead of extract()?',
-    text: 'Start with extract() — declarative CSS-selector rules are shorter and easier to maintain. Escalate to function() when you need to click, wait, compute, or orchestrate custom logic that rules cannot express.'
+    text: 'Start with extract(). Declarative CSS-selector rules are shorter and easier to maintain. Escalate to function() when you need to click, wait, compute, or orchestrate custom logic that rules cannot express.'
   },
   {
     question: 'What happens if my function throws?',

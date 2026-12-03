@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://song.link',
   metaTitle: 'Songlink Embed Code Generator: Embed Smart Music Links',
   metaDescription:
-    'Free Songlink embed code generator. Paste any Songlink (Odesli) URL — get a ready-to-paste embed for smart music links to songs and albums. No signup.',
+    'Free Songlink embed code generator. Paste any Songlink (Odesli) URL. Get a ready-to-paste embed for smart music links to songs and albums. No signup.',
   keywords: [
     'embed songlink',
     'songlink embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Songlink embed code generator',
   heroSubtitle:
-    'Paste any Songlink URL — get a ready-to-paste embed for smart links that open a song or album in any streaming service.',
+    'Paste any Songlink URL. Get a ready-to-paste embed for smart links that open a song or album in any streaming service.',
   howItWorksHeading: 'How to embed Songlink content',
   howItWorksSteps: [
     {
@@ -45,7 +45,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any Songlink URL and get working embed HTML — no copy-pasting markup by hand.'
+        'Paste any Songlink URL and get working embed HTML. No copy-pasting markup by hand.'
     },
     {
       title: 'One link, every service',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

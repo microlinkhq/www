@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://hivo.co/product/digital-asset-management',
   metaTitle: 'HIVO Embed Code Generator: Embed Assets & Brand Pages',
   metaDescription:
-    'Free HIVO embed code generator. Paste a HIVO shared asset or brand page URL — get a ready-to-paste preview card for your site. No signup.',
+    'Free HIVO embed code generator. Paste a HIVO shared asset or brand page URL. Get a ready-to-paste preview card for your site. No signup.',
   keywords: [
     'embed hivo',
     'hivo embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'HIVO embed code generator',
   heroSubtitle:
-    'Paste a HIVO shared asset or brand page URL — get a ready-to-paste preview card for your site.',
+    'Paste a HIVO shared asset or brand page URL. Get a ready-to-paste preview card for your site.',
   howItWorksHeading: 'How to embed a HIVO asset',
   howItWorksSteps: [
     {
       title: 'Paste a HIVO link',
       description:
-        'Copy a public hivo.co URL — a shared asset link, public CDN link, or brand guidelines page.'
+        'Copy a public hivo.co URL: a shared asset link, public CDN link, or brand guidelines page.'
     },
     {
       title: 'Get the embed code',
@@ -102,7 +102,7 @@ const data = {
     {
       question: 'What HIVO links work?',
       answer:
-        'Public hivo.co links work best — shared asset links, public CDN links, and brand guidelines pages.'
+        'Public hivo.co links work best: shared asset links, public CDN links, and brand guidelines pages.'
     },
     {
       question: 'Does HIVO have a native embed?',
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

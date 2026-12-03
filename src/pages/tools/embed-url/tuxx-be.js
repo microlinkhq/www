@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://tuxx.be',
   metaTitle: 'Tuxx Embed Code Generator: Embed Pages & Shared Content',
   metaDescription:
-    'Free Tuxx embed code generator. Paste any Tuxx URL — get a ready-to-paste embed or preview card for pages and shared content. No signup.',
+    'Free Tuxx embed code generator. Paste any Tuxx URL. Get a ready-to-paste embed or preview card for pages and shared content. No signup.',
   keywords: [
     'embed tuxx',
     'tuxx embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Tuxx embed code generator',
   heroSubtitle:
-    'Paste any Tuxx URL — get a ready-to-paste embed or preview card for pages and shared content.',
+    'Paste any Tuxx URL. Get a ready-to-paste embed or preview card for pages and shared content.',
   howItWorksHeading: 'How to embed Tuxx content',
   howItWorksSteps: [
     {
@@ -44,7 +44,7 @@ const data = {
     {
       title: 'No manual setup',
       description:
-        'Paste any Tuxx link and get working embed HTML in seconds — no markup to write by hand.'
+        'Paste any Tuxx link and get working embed HTML in seconds. No markup to write by hand.'
     },
     {
       title: 'Handles every Tuxx URL',
@@ -106,7 +106,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

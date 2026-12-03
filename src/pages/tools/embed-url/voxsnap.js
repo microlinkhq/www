@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://voxsnap.com',
   metaTitle: 'VoxSnap Embed Code Generator: Embed Audio Articles',
   metaDescription:
-    'Free VoxSnap embed code generator. Paste any VoxSnap URL — get a ready-to-paste audio player for spoken versions of your articles. No signup.',
+    'Free VoxSnap embed code generator. Paste any VoxSnap URL. Get a ready-to-paste audio player for spoken versions of your articles. No signup.',
   keywords: [
     'embed voxsnap',
     'voxsnap embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'VoxSnap embed code generator',
   heroSubtitle:
-    'Paste any VoxSnap URL — get a ready-to-paste audio player for spoken versions of your articles.',
+    'Paste any VoxSnap URL. Get a ready-to-paste audio player for spoken versions of your articles.',
   howItWorksHeading: 'How to embed VoxSnap audio',
   howItWorksSteps: [
     {
@@ -98,7 +98,7 @@ const data = {
     {
       question: 'Where can I paste the VoxSnap embed?',
       answer:
-        'Anywhere that accepts HTML — blog posts, article templates, newsletters, or your CMS.'
+        'Anywhere that accepts HTML: blog posts, article templates, newsletters, or your CMS.'
     },
     {
       question: 'What if the VoxSnap audio is unavailable?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

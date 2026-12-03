@@ -18,7 +18,7 @@ const python = {
   meta: {
     title: 'Python HTML to PDF API without wkhtmltopdf',
     description:
-      'Convert any URL to a pixel-perfect PDF in Python with one HTTP request — no wkhtmltopdf, no headless Chrome. Works with Django, Flask and FastAPI.',
+      'Convert any URL to a pixel-perfect PDF in Python with one HTTP request. No wkhtmltopdf, no headless Chrome. Works with Django, Flask and FastAPI.',
     image: OG_IMAGE,
     structured: [
       {
@@ -28,7 +28,7 @@ const python = {
         headline: 'HTML to PDF API for Python',
         name: 'HTML to PDF API for Python',
         description:
-          'A developer guide to converting web pages to PDF programmatically in Python over the Microlink REST API — request, convert, framework integration, and serverless deployment without running wkhtmltopdf or Headless Chrome.',
+          'A developer guide to converting web pages to PDF programmatically in Python over the Microlink REST API: request, convert, framework integration, and serverless deployment without running wkhtmltopdf or Headless Chrome.',
         url: PAGE_URL,
         image: OG_IMAGE,
         inLanguage: 'en',
@@ -134,7 +134,7 @@ const python = {
       </>
     ),
     subtitle:
-      'Convert any URL into a pixel-perfect PDF with one HTTP request in Python — no wkhtmltopdf, no headless Chrome, no servers to maintain.',
+      'Convert any URL into a pixel-perfect PDF with one HTTP request in Python. No wkhtmltopdf, no headless Chrome, no servers to maintain.',
     primaryCta: { label: 'Get your free API key', cta: 'pdf-python:primary' },
     secondaryCta: {
       label: 'Read the docs',
@@ -149,7 +149,7 @@ const python = {
       </>
     ),
     caption:
-      'No SDK and no browser binaries — the Microlink REST API turns any URL into a hosted PDF with a single HTTP GET. Here it is with the popular requests package; the standard library works too.',
+      'No SDK and no browser binaries. The Microlink REST API turns any URL into a hosted PDF with a single HTTP GET. Here it is with the popular requests package; the standard library works too.',
     steps: [
       {
         title: 'Install requests',
@@ -225,7 +225,7 @@ with open('document.pdf', 'wb') as file:
       </>
     ),
     caption:
-      'A view, a route, or a standalone script — the same request becomes your ' +
+      'A view, a route, or a standalone script: the same request becomes your ' +
       'own PDF endpoint, perfect for invoice downloads, nightly reports, and ' +
       'export views in Django, Flask, or FastAPI.',
     examples: [
@@ -303,7 +303,7 @@ def pdf(url: str):
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
-# Standard library only — no dependencies to install
+# Standard library only, no dependencies to install
 query = urlencode({
     'url': 'https://example.com',
     'pdf': 'true',
@@ -332,7 +332,7 @@ print(data['pdf']['url'])`
         tone: 'negative',
         heading: 'Self-hosted PDF tooling',
         points: [
-          'wkhtmltopdf is archived upstream — an outdated engine frozen in time',
+          'wkhtmltopdf is archived upstream, an outdated engine frozen in time',
           'WeasyPrint & xhtml2pdf never execute JavaScript, so SPAs render blank',
           'Driving headless Chrome means pinning drivers and a ~300 MB binary',
           'Each browser eats hundreds of MB of RAM; workers crash under load',
@@ -344,11 +344,11 @@ print(data['pdf']['url'])`
         tone: 'positive',
         heading: 'Microlink for Python',
         points: [
-          'One HTTP request — works with requests or the standard library',
+          'One HTTP request: works with requests or the standard library',
           'Runs anywhere: serverless, containers, a cron job, your laptop',
           'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
           `Sub-second cached responses from ${CDN_EDGES} edge locations`,
-          'A0-A6, Letter, Legal & Tabloid — set as plain query params',
+          'A0-A6, Letter, Legal & Tabloid (set as plain query params)',
           'Print stylesheets, custom CSS & DOM interaction, no extra deps'
         ]
       }
@@ -363,8 +363,8 @@ print(data['pdf']['url'])`
     ),
     caption: (
       <>
-        A REST API that feels native in Python — one HTTP call, JSON back, and
-        at home in any runtime from a Django app to an AWS Lambda. Read the{' '}
+        A REST API that feels native in Python: one HTTP call, JSON back, and at
+        home in any runtime from a Django app to an AWS Lambda. Read the{' '}
         <Link href='/docs/guides/pdf'>PDF guide</Link> to go deeper.
       </>
     ),
@@ -377,7 +377,7 @@ print(data['pdf']['url'])`
       {
         title: 'requests or Standard Library',
         description:
-          'Use the popular requests package or the built-in urllib — it is a plain HTTP GET either way, with no extra dependencies required.'
+          'Use the popular requests package or the built-in urllib. It is a plain HTTP GET either way, with no extra dependencies required.'
       },
       {
         title: 'Framework Friendly',
@@ -392,7 +392,7 @@ print(data['pdf']['url'])`
       {
         title: 'Real Browser Rendering',
         description:
-          'Pages render in Headless Chrome, so JavaScript-driven dashboards and charts come out right — the blind spot of WeasyPrint and xhtml2pdf.'
+          'Pages render in Headless Chrome, so JavaScript-driven dashboards and charts come out right, the blind spot of WeasyPrint and xhtml2pdf.'
       },
       {
         title: 'Zero Infrastructure',
@@ -444,12 +444,12 @@ print(data['pdf']['url'])`
         answer: (
           <>
             <div>
-              No. It is a plain HTTP request to the Microlink API — there is no
+              No. It is a plain HTTP request to the Microlink API. There is no
               wkhtmltopdf binary to ship and no Chromium to download. The
               Headless Chrome fleet runs on Microlink's side.
             </div>
             <div>
-              That also means JavaScript-heavy pages render correctly — unlike
+              That also means JavaScript-heavy pages render correctly, unlike
               WeasyPrint or xhtml2pdf, which never execute scripts.
             </div>
           </>
@@ -460,7 +460,7 @@ print(data['pdf']['url'])`
         answer: (
           <>
             <div>
-              Yes. Nothing about the call is Python-specific — it is one HTTP{' '}
+              Yes. Nothing about the call is Python-specific. It is one HTTP{' '}
               <code>GET</code>, so <code>httpx</code> or <code>aiohttp</code>{' '}
               take the same parameters inside a coroutine. With{' '}
               <code>requests</code>, run it in a thread executor to avoid
@@ -480,7 +480,7 @@ print(data['pdf']['url'])`
             <div>
               Either. <code>requests</code> is the most convenient, but{' '}
               <code>urllib</code> from the standard library works with zero
-              dependencies — both just issue an HTTP <code>GET</code> and read
+              dependencies. Both just issue an HTTP <code>GET</code> and read
               JSON back.
             </div>
           </>
@@ -492,7 +492,7 @@ print(data['pdf']['url'])`
           <>
             <div>
               Yes. Because it is just an HTTP call, it drops into any view or
-              route handler in a few lines — see the tabs above for Flask,
+              route handler in a few lines. See the tabs above for Flask,
               Django, and FastAPI, or the{' '}
               <Link href='/docs/guides/pdf'>PDF guide</Link>.
             </div>
@@ -535,8 +535,8 @@ print(data['pdf']['url'])`
               parallelises it without any coordination on your side.
             </div>
             <div>
-              Concurrency is bounded by your plan rather than your hardware —
-              check the{' '}
+              Concurrency is bounded by your plan rather than your hardware.
+              Check the{' '}
               <Link href='/docs/api/basics/rate-limit'>rate limit</Link> docs
               before fanning out widely.
             </div>

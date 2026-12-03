@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://polldaddy.com',
   metaTitle: 'Polldaddy Embed Code Generator: Embed Polls, Surveys & Quizzes',
   metaDescription:
-    'Free Polldaddy embed code generator. Paste any Polldaddy URL — get a ready-to-paste embed for polls, surveys, and quizzes. No signup.',
+    'Free Polldaddy embed code generator. Paste any Polldaddy URL. Get a ready-to-paste embed for polls, surveys, and quizzes. No signup.',
   keywords: [
     'embed polldaddy',
     'polldaddy embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Polldaddy embed code generator',
   heroSubtitle:
-    'Paste any Polldaddy URL — get a ready-to-paste embed for polls, surveys, and quizzes.',
+    'Paste any Polldaddy URL. Get a ready-to-paste embed for polls, surveys, and quizzes.',
   howItWorksHeading: 'How to embed Polldaddy content',
   howItWorksSteps: [
     {
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

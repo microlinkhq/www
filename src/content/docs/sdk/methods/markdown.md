@@ -13,9 +13,9 @@ Headings, links, lists, tables, and code blocks are preserved; navigation chrome
 
 ## Options
 
-- [selector](/docs/sdk/methods/extract/selector) `<string>` — scopes the conversion to the first element matching the CSS selector.
-- [selectorAll](/docs/sdk/methods/extract/selectorAll) `<string> | <string[]>` — scopes the conversion to every matching element, resolving to an array with one Markdown string per match.
-- [type](/docs/sdk/methods/extract/type) `<string>` — overrides how the extracted value is normalized, per the [rules grammar](/docs/sdk/methods/extract).
+- [selector](/docs/sdk/methods/extract/selector) `<string>`: scopes the conversion to the first element matching the CSS selector.
+- [selectorAll](/docs/sdk/methods/extract/selectorAll) `<string> | <string[]>`: scopes the conversion to every matching element, resolving to an array with one Markdown string per match.
+- [type](/docs/sdk/methods/extract/type) `<string>`: overrides how the extracted value is normalized, per the [rules grammar](/docs/sdk/methods/extract).
 
 Any [shared option](/docs/sdk/getting-started/options) applies too. [prerender](/docs/api/parameters/prerender) and [waitForSelector](/docs/api/parameters/waitForSelector) matter most here: client-side rendered content only exists after JavaScript runs.
 

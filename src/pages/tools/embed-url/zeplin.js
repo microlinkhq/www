@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://scene.zeplin.io/project/55e80ad1b0a7da160ff25004',
   metaTitle: 'Zeplin Embed Code Generator: Embed Design Handoffs',
   metaDescription:
-    'Free Zeplin embed code generator. Paste a public Zeplin Scene project link — get a ready-to-paste embed of screens, specs, and styleguides. No signup.',
+    'Free Zeplin embed code generator. Paste a public Zeplin Scene project link. Get a ready-to-paste embed of screens, specs, and styleguides. No signup.',
   keywords: [
     'embed zeplin',
     'zeplin embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Zeplin embed code generator',
   heroSubtitle:
-    'Paste a public Zeplin Scene project link — get a ready-to-paste embed of your design handoff, screens, and specs.',
+    'Paste a public Zeplin Scene project link. Get a ready-to-paste embed of your design handoff, screens, and specs.',
   howItWorksHeading: 'How to embed Zeplin designs',
   howItWorksSteps: [
     {
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

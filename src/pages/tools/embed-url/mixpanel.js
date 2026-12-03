@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://mixpanel.com/project/3018488/view/3536632/app/boards',
   metaTitle: 'Mixpanel Embed Code Generator: Embed Boards & Reports',
   metaDescription:
-    'Free Mixpanel embed code generator. Paste a Mixpanel board or report URL — get a ready-to-paste embed or a styled preview card. No signup.',
+    'Free Mixpanel embed code generator. Paste a Mixpanel board or report URL. Get a ready-to-paste embed or a styled preview card. No signup.',
   keywords: [
     'embed mixpanel',
     'mixpanel embed code',
@@ -21,13 +21,13 @@ const data = {
   ],
   heroTitle: 'Mixpanel embed code generator',
   heroSubtitle:
-    'Paste a Mixpanel board or report URL — get a ready-to-paste embed or a styled preview card.',
+    'Paste a Mixpanel board or report URL. Get a ready-to-paste embed or a styled preview card.',
   howItWorksHeading: 'How to embed a Mixpanel board',
   howItWorksSteps: [
     {
       title: 'Paste a Mixpanel link',
       description:
-        'Copy any mixpanel.com URL — boards, reports, and insights all work.'
+        'Copy any mixpanel.com URL: boards, reports, and insights all work.'
     },
     {
       title: 'Get the embed code',
@@ -50,7 +50,7 @@ const data = {
     {
       title: 'Boards, reports & insights',
       description:
-        'Works with Mixpanel boards, individual reports, and insights — the tool handles the URL format for you.'
+        'Works with Mixpanel boards, individual reports, and insights. The tool handles the URL format for you.'
     },
     {
       title: 'Customizable preview card',
@@ -98,7 +98,7 @@ const data = {
     {
       question: 'Does the embed show live data?',
       answer:
-        'Yes — when the board is shared publicly, the native embed loads the current Mixpanel charts. The preview card fallback is a static snapshot of the title and image.'
+        'Yes. When the board is shared publicly, the native embed loads the current Mixpanel charts. The preview card fallback is a static snapshot of the title and image.'
     },
     {
       question: 'What if the Mixpanel content cannot be embedded?',
@@ -107,7 +107,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

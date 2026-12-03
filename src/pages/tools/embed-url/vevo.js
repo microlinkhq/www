@@ -9,7 +9,7 @@ const data = {
   exampleUrl: 'https://www.youtube.com/watch?v=kPa7bsKwL-c',
   metaTitle: 'Vevo Embed Code Generator: Embed Official Music Videos',
   metaDescription:
-    'Free Vevo embed code generator. Paste a Vevo music video link — get a ready-to-paste player for official music videos, or a styled preview card. No signup.',
+    'Free Vevo embed code generator. Paste a Vevo music video link. Get a ready-to-paste player for official music videos, or a styled preview card. No signup.',
   keywords: [
     'embed vevo',
     'vevo embed code',
@@ -21,7 +21,7 @@ const data = {
   ],
   heroTitle: 'Vevo embed code generator',
   heroSubtitle:
-    'Paste a Vevo music video link — get a ready-to-paste embed for official music videos, or a styled preview card.',
+    'Paste a Vevo music video link. Get a ready-to-paste embed for official music videos, or a styled preview card.',
   howItWorksHeading: 'How to embed a Vevo video',
   howItWorksSteps: [
     {
@@ -116,7 +116,7 @@ const data = {
     },
     {
       question: 'Is this free?',
-      answer: `Yes — ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card.`
     }
   ]
 }

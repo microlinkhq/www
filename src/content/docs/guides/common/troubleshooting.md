@@ -18,7 +18,7 @@ These troubleshooting patterns apply to every Microlink workflow. Each guide's o
 
 If you hit `ETIMEOUT` or `EBRWSRTIMEOUT`, reduce the amount of work:
 
-1. **Replace `waitForTimeout` with `waitForSelector`** — selector-based waits finish as soon as content appears.
+1. **Replace `waitForTimeout` with `waitForSelector`**: selector-based waits finish as soon as content appears.
 2. **Set `meta: false`** when you do not need normalized metadata.
 3. **Use `prerender: false`** when the page already ships the content in HTML.
 4. **Disable `javascript`** when the page does not need client-side execution.
