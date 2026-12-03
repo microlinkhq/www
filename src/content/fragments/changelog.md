@@ -17,23 +17,37 @@
 
 - [Microlink](/terms): Published the [terms of service](/terms), including when free and paid quotas reset.
 - [Microlink](/dpa): The [DPA](/dpa) page has an at-a-glance summary and a signed DPA request.
+- [Microlink SDK](/docs/sdk/getting-started/overview): TypeScript types describe the CommonJS export, and `puppeteer-core` is an optional peer.
 - [Microlink API](/docs/api/parameters/ttl): An invalid [ttl](/docs/api/parameters/ttl) returns a 400, and [function](/docs/api/parameters/function) values travel under `args`.
+- [Microlink](https://dashboard.microlink.io): The dashboard meets WCAG AA contrast.
+- [Microlink](/): Homepage features are drawn as exploded-view illustrations.
 - [Microlink SDK](/docs/sdk/getting-started/overview): The client exposes `client.request` and `client.apiUrl`.
 - [Microlink Skills](/ai): Added the [difftool](https://github.com/microlinkhq/skills) skill for visual regression diffs.
+- [Microlink Tools](/tools): Signed-in visitors run the [tools](/tools) on their own development key.
 - [Microlink API](/docs/api/getting-started/overview): Reads the full body of X Articles.
 - [Microlink](/security): The [security](/security) page credits researchers with avatars and contact links.
 - [Microlink API](/docs/api/parameters/function): Custom headers and user agent in [function](/docs/api/parameters/function) are pro only.
+- [Microlink](https://dashboard.microlink.io): First login asks what you plan to use Microlink for, with an optional note that goes straight to the founders.
+- [Microlink](/): Code examples remember the language you picked.
 - [Microlink](/pricing): [Pricing](/pricing) states the free plan's 2 concurrent requests.
 - [Microlink](/): Added [TechTailors](/use-cases/customers/techtailors) customer story.
 - [Microlink API](/docs/api/basics/rate-limit): The free API key gets 25 requests per day, and the free endpoint 5 requests per day.
+- [Microlink](https://dashboard.microlink.io): Paid customers can submit their product to be featured on [use cases](/use-cases).
 - [Microlink API](/docs/api/getting-started/overview): Unfurls Meta AI shared artifacts.
+- [Microlink](/): The toolbar shows Dashboard instead of Sign in once you are signed in.
+- [Microlink API](/docs/api/getting-started/overview): Reads the full text of long X posts.
+- [Microlink](https://dashboard.microlink.io): Quotas restart when your subscription renews, not up to an hour later.
+- [Microlink](https://dashboard.microlink.io): The usage chart keeps the days before a plan change.
+- [Microlink API](/docs/api/getting-started/overview): Browser slots rotate across accounts, so one busy account cannot hold them all.
 - [Microlink API](/docs/api/basics/error-codes): Added [EHTMLNESTED](/docs/api/basics/error-codes#ehtmlnested) when a document is too deeply nested to read as HTML.
 - [Microlink API](/docs/api/getting-started/overview): Unfurls Google Maps share links.
+- [Microlink API](/docs/api/parameters/filter): An object [filter](/docs/api/parameters/filter) value returns a 400 instead of failing.
 - [Microlink](/subprocessors): Listed [Clerk](https://clerk.com) and [Google Analytics](https://marketingplatform.google.com/about/analytics/) as subprocessors.
 - [Microlink MCP](/integrations/mcp): Signup and checkout open straight from the agent.
 - [Microlink Tools](/tools): [Sharing debugger](/tools/sharing-debugger) fix snippet suggests a single `twitter:card` type.
 - [unavatar.io](https://unavatar.io): Added [Bitbucket](https://unavatar.io/bitbucket), [Chess.com](https://unavatar.io/chesscom), [Codeforces](https://unavatar.io/codeforces), [Dailymotion](https://unavatar.io/dailymotion), [DEV](https://unavatar.io/devto), [Duolingo](https://unavatar.io/duolingo), [ENS](https://unavatar.io/ens), [Farcaster](https://unavatar.io/farcaster), [Goodreads](https://unavatar.io/goodreads), [Gumroad](https://unavatar.io/gumroad), [Kaggle](https://unavatar.io/kaggle), [Keybase](https://unavatar.io/keybase), [Lemmy](https://unavatar.io/lemmy), [Libravatar](https://unavatar.io/libravatar), [Matrix](https://unavatar.io/matrix), [Minecraft](https://unavatar.io/minecraft), [Mixcloud](https://unavatar.io/mixcloud), [note](https://unavatar.io/note), [Open Collective](https://unavatar.io/opencollective), [osu!](https://unavatar.io/osu), [Roblox](https://unavatar.io/roblox), [Sketchfab](https://unavatar.io/sketchfab), [Speedrun](https://unavatar.io/speedrun), and [Wattpad](https://unavatar.io/wattpad) support.
 - [unavatar.io](https://unavatar.io): Improved [Tieba](https://unavatar.io/tieba) and [Zhihu](https://unavatar.io/zhihu) avatar resolution.
+- [Browserless v14](https://browserless.js.org): Restarts Chrome when it stops responding.
 - [Microlink](https://dashboard.microlink.io): The Get started prompt sets up Microlink in your project, in your project's language.
 - [Microlink API](/docs/api/parameters/meta): Measures SVG [logo](/docs/api/parameters/meta) size from its width and height.
 - [Microlink API](/docs/api/parameters/function): Each [function](/docs/api/parameters/function) run is scoped to its own browser context.
