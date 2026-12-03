@@ -9,12 +9,6 @@ import SearchPage from '../../../src/pages/search'
 import { headingsOf, skippedHeadings } from '../../utils/headings'
 import { renderMarkup } from '../../utils/render-markup'
 
-vi.mock('../../data/formats', () => ({
-  default: [
-    { score: '100%' },
-    [{ extension: 'mp4', type: 'video', url: 'https://example.com/file.mp4' }]
-  ]
-}))
 vi.mock('helpers/template', () => ({ template: code => code }))
 vi.mock('components/hook/use-oss-total-stars', () => ({
   useOssTotalStars: () => 0
