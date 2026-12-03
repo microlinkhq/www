@@ -1,6 +1,6 @@
 ---
 title: Error codes
-description: 'Troubleshoot Microlink API error codes including EAUTH, ERATE, and EBRWSRTIMEOUT. Find solutions for authentication issues, rate limits, timeouts, and specific Pro plan parameter requirements.'
+description: 'Troubleshoot Microlink API error codes including EAUTH, ERATE, and EBRWSRTIMEOUT. Find solutions for authentication issues, rate limits, timeouts, and parameters that need an API key.'
 ---
 
 import {
@@ -53,7 +53,7 @@ You need a <ProBadge/> plan for using [cacheKey](/docs/api/parameters/cacheKey) 
 
 **Solution**
 
-See [pricing](/pricing) for upgrading your plan.
+Send the request with an [API key](/docs/api/basics/authentication). The free one works.
 
 ## EBRWSRTIMEOUT
 
@@ -97,7 +97,7 @@ You need a <ProBadge/> plan for using [filename](/docs/api/parameters/filename) 
 
 **Solution**
 
-See [pricing](/pricing) for upgrading your plan.
+Send the request with an [API key](/docs/api/basics/authentication). The free one works.
 
 ## EFATALCLIENT
 
@@ -158,7 +158,7 @@ You need a <ProBadge/> plan for using [headers](/docs/api/parameters/headers) qu
 
 **Solution**
 
-See [pricing](/pricing) for upgrading your plan.
+Send the request with an [API key](/docs/api/basics/authentication). The free one works.
 
 ## EHTMLNESTED
 
@@ -318,9 +318,9 @@ You need a <ProBadge/> plan for using integrations.
 
 **Solution**
 
-The [url](/docs/api/parameters/url) provided targets a service the API resolves through a dedicated integration rather than a normal fetch, and those are available on paid plans only.
+The [url](/docs/api/parameters/url) provided targets a service the API resolves through a dedicated integration rather than a normal fetch, and those need an API key.
 
-See [pricing](/pricing) for upgrading your plan.
+Send the request with an [API key](/docs/api/basics/authentication). The free one works.
 
 ## EMAXREDIRECTS
 
@@ -442,7 +442,7 @@ You need a <ProBadge/> plan for using [ttl](/docs/api/parameters/ttl) query para
 
 **Solution**
 
-See [pricing](/pricing) for upgrading your plan.
+Send the request with an [API key](/docs/api/basics/authentication). The free one works.
 
 ## ESTTL
 
@@ -452,4 +452,4 @@ You need a <ProBadge/> plan for using [staleTtl](/docs/api/parameters/staleTtl) 
 
 **Solution**
 
-See [pricing](/pricing) for upgrading your plan.
+Send the request with an [API key](/docs/api/basics/authentication). The free one works.

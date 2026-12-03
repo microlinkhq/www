@@ -160,7 +160,7 @@ To authenticate, pass your API key as the `x-api-key` header:
 
 <Figcaption>You can enter your API key in any interactive example by clicking the key icon in the terminal toolbar.</Figcaption>
 
-Throughout this guide, features that require a <ProBadge /> plan are marked inline.
+Throughout this guide, <ProBadge /> marks the features that need an API key, the free one included.
 
 See the <Link href='/docs/api/basics/authentication' children='authentication' /> and <Link href='/docs/api/basics/rate-limit' children='rate limit' /> docs for details.
 

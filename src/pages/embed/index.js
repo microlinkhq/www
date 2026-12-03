@@ -1577,14 +1577,13 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Is there a free tier?',
-    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Call the SDK with the key and embed any URL. Proxy rotation is included; for higher volume and priority support, see Pro plans starting at €39/month.`,
+    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day, no credit card. Call the SDK with the key and embed any URL. Proxy rotation is included; for higher volume and priority support, see Pro plans starting at €39/month.`,
     answer: (
       <>
         <div>
           Yes. Sign up for a free API key:{' '}
-          <b>{FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day</b> with proxy,
-          headers and ttl, no credit card. Call the SDK with the key and embed
-          any URL.
+          <b>{FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day</b>, no credit
+          card. Call the SDK with the key and embed any URL.
         </div>
         <div>
           <Link href='/docs/guides/common/proxy'>Proxy rotation</Link> is

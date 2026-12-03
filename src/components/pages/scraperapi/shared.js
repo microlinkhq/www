@@ -433,7 +433,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What does the free tier include?',
-    text: `A free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day and proxy, headers and ttl, no credit card. Screenshot, PDF, metadata, markdown, search, insights and the SDK are included, along with the edge cache, proxy and adblock. Unauthenticated calls get ${KEYLESS_REQUESTS_PER_DAY} a day with no signup at all. ScraperAPI starts with a 7-day trial of 5,000 credits, then a free plan of 1,000 credits a month.`
+    text: `A free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day, no credit card. Screenshot, PDF, metadata, markdown, search, insights and the SDK are included, along with the edge cache, proxy and adblock. Unauthenticated calls get ${KEYLESS_REQUESTS_PER_DAY} a day with no signup at all. ScraperAPI starts with a 7-day trial of 5,000 credits, then a free plan of 1,000 credits a month.`
   }
 ]
 
