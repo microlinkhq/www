@@ -38,6 +38,7 @@ export const DownloadActions = ({ video, filename, onStatus }) => {
       css={theme({
         gap: 3,
         alignItems: 'center',
+        justifyContent: 'center',
         flexWrap: 'wrap'
       })}
     >

@@ -28,6 +28,7 @@ const Player = ({ video, poster, title }) => (
       width: '100%',
       maxHeight: '480px',
       bg: 'black',
+      borderRadius: 4,
       aspectRatio: aspectRatioOf(video),
       objectFit: 'contain'
     })}
@@ -52,16 +53,16 @@ const VideoFound = ({ result, onStatus }) => {
   const { video, title, image } = result
 
   return (
-    <ToolSurface>
+    <>
       <Player video={video} poster={image} title={title} />
-      <Box css={theme({ p: [3, 4] })}>
+      <Box css={theme({ pt: [3, 4] })}>
         <DownloadActions
           video={video}
           filename={videoFilename({ title, type: video.type })}
           onStatus={onStatus}
         />
       </Box>
-    </ToolSurface>
+    </>
   )
 }
 
