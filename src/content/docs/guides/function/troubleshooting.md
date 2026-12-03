@@ -91,7 +91,7 @@ Binary data such as `Buffer` and typed arrays is allocated off the heap and is r
 1. Shrink the function: drop unused code and move large constants into function arguments. Compression does not help, because the limit applies to the decompressed code.
 2. Upgrade to pro for unlimited code size.
 
-**ConcurrencyError** — the same function is already running twice against the same URL. On the free plan, up to 2 copies of a function run per URL at a time, whatever IP address or free API key sends them:
+**ECONCURRENCY** — the same function is already running twice against the same URL. On the free plan, up to 2 copies of a function run per URL at a time, whatever IP address or free API key sends them, and a third one fails the whole request with HTTP 429 instead of returning `isFulfilled: false`:
 
 1. Wait for the current function execution to finish before sending it again.
 2. Upgrade to a paid plan, which doesn't have this limit.

@@ -1,16 +1,43 @@
 import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
 const read = file => fs.readFileSync(file, 'utf8')
+
+const TEXT_EXTENSIONS = new Set(['.js', '.md', '.mdx'])
+
+const textFilesUnder = dir =>
+  fs
+    .readdirSync(dir, { recursive: true })
+    .map(file => path.join(dir, file))
+    .filter(file => TEXT_EXTENSIONS.has(path.extname(file)))
+
+const PUBLISHED_FILES = [
+  ...textFilesUnder('src/content'),
+  ...textFilesUnder('src/components'),
+  ...textFilesUnder('src/pages'),
+  'static/llms.txt'
+]
+
+const WRONG_EVERYWHERE = [
+  /\bA4\b \(?(?:the default|is the default|by default)|\bdefaults? (?:to )?A4\b|default: `'A4'`|Default: <Type children="'A4'"/i,
+  /\bConcurrencyError\b/,
+  /microlink\.run\(/,
+  /`run` is an alias/,
+  /`use passiveGathering`/,
+  /captured after JavaScript runs/i,
+  /resolve immediately with (?:the )?(?:prefetched|content already fetched)/,
+  /markdown\(\) calls resolve immediately/,
+  /rejected with \[EHEADERS\]/,
+  /at least with a CSS selector/
+]
 
 const CLAIMS = [
   {
     file: 'src/content/docs/api/parameters/insights/lighthouse.md',
     wrong: [
-      /rejected with \[EHEADERS\]/,
       /\bauthenticate\b[^.]*nested, they are rejected/,
-      /nested, they are rejected with \[EINVALQUERY\]/,
-      /`use passiveGathering`/
+      /nested, they are rejected with \[EINVALQUERY\]/
     ],
     right: [
       'Without one they are rejected with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).',
@@ -31,28 +58,26 @@ const CLAIMS = [
   {
     file: 'src/content/docs/api/parameters/function.md',
     wrong: [
-      /\| `ConcurrencyError`/,
       /When a limit is exceeded, the function returns `isFulfilled: false`/
     ],
     right: ['fails the whole request with [ECONCURRENCY]']
   },
   {
     file: 'src/content/docs/guides/function/troubleshooting.md',
-    wrong: [/\| `ConcurrencyError`/],
-    right: ['the whole request fails with [ECONCURRENCY]']
+    wrong: [],
+    right: [
+      'the whole request fails with [ECONCURRENCY]',
+      'a third one fails the whole request with HTTP 429'
+    ]
   },
   {
     file: 'src/content/docs/sdk/methods/function.md',
-    wrong: [
-      /microlink\.run\(/,
-      /`run` is an alias/,
-      /^Exceeding a limit returns `isFulfilled: false`/m
-    ],
+    wrong: [/^Exceeding a limit returns `isFulfilled: false`/m],
     right: ['fails the whole call with [ECONCURRENCY]']
   },
   {
     file: 'src/content/docs/api/parameters/pdf/format.md',
-    wrong: [/Default: <Type children="'A4'"\/>/],
+    wrong: [],
     right: ['Default: <Type children="\'Letter\'"/>']
   },
   {
@@ -67,13 +92,8 @@ const CLAIMS = [
   },
   {
     file: 'src/content/docs/sdk/methods/pdf.md',
-    wrong: [/\(default: `'A4'`\)/, /\(default: `0\.6`\)/],
+    wrong: [/\(default: `0\.6`\)/],
     right: ["(default: `'Letter'`)", '(default: `0.65`)']
-  },
-  {
-    file: 'src/components/pages/playwright/shared.js',
-    wrong: [/defaults to A4/],
-    right: []
   },
   {
     file: 'src/content/docs/sdk/getting-started/cli.md',
@@ -85,19 +105,24 @@ const CLAIMS = [
   },
   {
     file: 'src/content/docs/sdk/methods/search/index.md',
-    wrong: [
-      /the functions then resolve immediately with the prefetched content/
-    ],
+    wrong: [],
     right: ['holds the content as a string, not a function']
   },
   {
+    file: 'src/components/pages/use-cases/search-api/serp-to-markdown.js',
+    wrong: [/await page\.markdown\(\)\\nconst sources/],
+    right: [
+      'const serp = page.markdown\\nconst sources = page.results.map(result => result.markdown)'
+    ]
+  },
+  {
     file: 'src/content/docs/api/basics/endpoint.md',
-    wrong: [/mqlCode=\{\{(?![^}]*apiKey)[^}]*headers:/],
+    wrong: [/headers:/],
     right: ["wait_until: 'domcontentloaded'"]
   },
   {
     file: 'src/content/docs/api/parameters/data.md',
-    wrong: [/needs to be defined at least with a CSS selector/],
+    wrong: [],
     right: ['without one it reads the whole page']
   },
   {
@@ -112,46 +137,51 @@ const CLAIMS = [
   },
   {
     file: 'src/content/docs/sdk/methods/html.md',
-    wrong: [
-      /Fully rendered HTML, captured after JavaScript runs/,
-      /fully rendered HTML[^']*captured after JavaScript runs/
-    ],
+    wrong: [],
     right: ['skips the browser for a known list of sites']
-  },
-  {
-    file: 'src/content/docs/sdk/getting-started/overview.md',
-    wrong: [/the fully rendered HTML, captured after JavaScript runs/],
-    right: []
   }
 ]
 
 const FREE_RATE_LIMIT = 5
 
+describe.each(WRONG_EVERYWHERE.map(pattern => [String(pattern), pattern]))(
+  'no published page claims %s',
+  (_, pattern) => {
+    test('across src/content, src/components, src/pages and llms.txt', () => {
+      const offenders = PUBLISHED_FILES.filter(file => pattern.test(read(file)))
+      expect(offenders).toEqual([])
+    })
+  }
+)
+
 describe.each(CLAIMS)('$file', ({ file, wrong, right }) => {
   const source = read(file)
 
-  test.each(wrong.map(pattern => [String(pattern), pattern]))(
-    'does not claim %s',
-    (_, pattern) => {
-      expect(source.match(pattern)?.[0]).toBeUndefined()
-    }
-  )
-
-  if (right.length > 0) {
-    test.each(right)('states %s', fact => {
-      expect(source).toContain(fact)
-    })
+  if (wrong.length > 0) {
+    test.each(wrong.map(pattern => [String(pattern), pattern]))(
+      'does not claim %s',
+      (_, pattern) => {
+        expect(source.match(pattern)?.[0]).toBeUndefined()
+      }
+    )
   }
+
+  test.each(right)('states %s', fact => {
+    expect(source).toContain(fact)
+  })
 })
 
-test('every sample free-plan rate-limit header matches the free endpoint limit', () => {
-  const files = [
-    'src/content/docs/api/basics/compression.md',
-    'src/content/docs/api/parameters/meta.md'
-  ]
-  for (const file of files) {
+test('every sample free-plan response carries the free endpoint rate limit', () => {
+  const samples = textFilesUnder('src/content').filter(file => {
     const source = read(file)
-    if (!source.includes('x-pricing-plan: free')) continue
+    return (
+      source.includes('x-pricing-plan: free') &&
+      source.includes('x-rate-limit-limit:')
+    )
+  })
+  expect(samples.length).toBeGreaterThan(0)
+  for (const file of samples) {
+    const source = read(file)
     const limit = Number(source.match(/x-rate-limit-limit: (\d+)/)[1])
     const remaining = Number(source.match(/x-rate-limit-remaining: (\d+)/)[1])
     expect(limit, file).toBe(FREE_RATE_LIMIT)

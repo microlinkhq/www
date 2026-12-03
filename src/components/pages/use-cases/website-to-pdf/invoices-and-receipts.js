@@ -48,7 +48,7 @@ export const CONTENT = {
     }
   }
 )`,
-        note: 'A4 is the default format; switch to Letter for US customers. The response also carries the file size, which is handy for email attachments. The [paper size and margins recipe](/use-cases/website-to-pdf/paper-size-and-margins) lists every layout option.'
+        note: 'Letter is the default format; pass A4 for customers outside North America. The response also carries the file size, which is handy for email attachments. The [paper size and margins recipe](/use-cases/website-to-pdf/paper-size-and-margins) lists every layout option.'
       },
       {
         label: '3 · The same request with curl',
@@ -81,7 +81,7 @@ export const CONTENT = {
       {
         name: 'pdf.format',
         href: '/docs/api/parameters/pdf/format',
-        note: 'A4 by default; Letter, Legal, Tabloid, Ledger and A0 to A6 are available.'
+        note: 'Letter by default; Legal, Tabloid, Ledger and A0 to A6 are available.'
       },
       {
         name: 'pdf.margin',

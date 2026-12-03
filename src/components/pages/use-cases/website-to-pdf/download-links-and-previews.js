@@ -77,7 +77,7 @@ export const CONTENT = {
       {
         name: 'pdf.format',
         href: '/docs/api/parameters/pdf/format',
-        note: 'Every PDF layout option still applies to the embedded response. Default A4.'
+        note: 'Every PDF layout option still applies to the embedded response. Default Letter.'
       }
     ],
     outro:

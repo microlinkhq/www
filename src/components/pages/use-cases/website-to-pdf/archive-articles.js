@@ -73,7 +73,7 @@ await writeFile('archive/long-read.pdf', Buffer.from(await response.arrayBuffer(
       {
         name: 'pdf.format',
         href: '/docs/api/parameters/pdf/format',
-        note: 'A4 (the default) or Letter for archives that may be printed.'
+        note: 'Letter (the default) or A4 for archives that may be printed.'
       },
       {
         name: 'pdf.margin',

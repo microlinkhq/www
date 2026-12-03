@@ -71,7 +71,7 @@ export const CONTENT = {
       {
         name: 'pdf.format',
         href: '/docs/api/parameters/pdf/format',
-        note: 'Letter, Legal, Tabloid, Ledger or A0 to A6. Default A4.'
+        note: 'Letter, Legal, Tabloid, Ledger or A0 to A6. Default Letter.'
       },
       {
         name: 'pdf.width',
@@ -136,7 +136,7 @@ export const CONTENT = {
     {
       question: 'Which PDF paper formats are supported?',
       answer:
-        'Letter, Legal, Tabloid, Ledger and A0 through A6. A4 is the default when you pass no format. For anything else, such as a receipt roll or a badge, pass pdf.width and pdf.height with a unit.'
+        'Letter, Legal, Tabloid, Ledger and A0 through A6. Letter is the default when you pass no format. For anything else, such as a receipt roll or a badge, pass pdf.width and pdf.height with a unit.'
     },
     {
       question: 'Can I set different PDF margins per side?',
