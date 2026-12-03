@@ -72,6 +72,21 @@ console.log(article)
 // => '# Article Title\n\nArticle content as markdown…'
 ```
 
+A `markdown` rule also takes `exclude`, `toc`, `images` and `links` to trim the output. See <Link href='/docs/guides/content-conversion/url-to-markdown#trim-the-markdown' children='URL to Markdown' /> for what each one does:
+
+```js
+const { article } = await microlink.extract('https://example.com', {
+  article: {
+    selector: 'article',
+    attr: 'markdown',
+    exclude: '.cookie-banner',
+    toc: false,
+    images: false,
+    links: false
+  }
+})
+```
+
 For JSON endpoints, use `attr: 'json'` to parse the response body as structured data:
 
 ```js

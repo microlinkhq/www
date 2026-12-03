@@ -90,6 +90,42 @@ If the full page includes navigation, footers, or cookie banners, scope the rule
 
 <Figcaption>Use <code>main</code>, <code>article</code>, or a page-specific [selector](/docs/sdk/methods/extract/selector) when the full page is too noisy.</Figcaption>
 
+## Trim the Markdown
+
+A `markdown` rule takes four options next to `attr`. They only apply when `attr` is `markdown`; on any other rule, on an `evaluate` rule, or inside a nested rule they answer `EINVALDATA`.
+
+- `exclude`: a CSS selector, or a list of up to 50, for elements to remove before conversion, such as cookie banners or feedback widgets that [selector](/docs/sdk/methods/extract/selector) alone cannot leave out. When the rule has a `selector`, `exclude` only sees the selected element, so write it relative to that element.
+- `toc`: `false` skips the table of contents that opens a page with headings. It repeats every heading, so turn it off when the Markdown goes to an LLM or an embedding index.
+- `images`: `false` removes images.
+- `links`: `false` keeps the text of each link and drops its URL. The table of contents lists its headings as plain text too.
+
+<MultiCodeEditorInteractive
+  height={340}
+  mqlCode={{
+    url: 'https://docs.stripe.com/api',
+    data: {
+      markdown: {
+        selector: 'main',
+        attr: 'markdown',
+        exclude: ['nav', 'footer'],
+        toc: false,
+        images: false,
+        links: false
+      }
+    },
+    meta: false,
+    embed: 'markdown'
+  }}
+/>
+
+<Figcaption>Every option is part of the cache key, so each combination is cached on its own.</Figcaption>
+
+The same request as a raw URL:
+
+```bash
+https://api.microlink.io?url=https://docs.stripe.com/api&data.markdown.selector=main&data.markdown.attr=markdown&data.markdown.exclude=nav,footer&data.markdown.toc=false&data.markdown.images=false&data.markdown.links=false&meta=false&embed=markdown
+```
+
 ## Keep metadata when useful
 
 For LLM and indexing workflows, setting [meta](/docs/api/parameters/meta) to `true` prepends YAML frontmatter with normalized fields such as title, description, author, publisher, date, word count, and reading time. Keep `meta: false` when you only want the Markdown body.
