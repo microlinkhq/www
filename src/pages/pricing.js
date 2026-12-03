@@ -678,7 +678,7 @@ const CAPABILITIES = [
     icon: <MousePointerClickIcon size={20} aria-hidden='true' />,
     title: 'Browser automation',
     description:
-      'Click elements, scroll, wait for selectors, switch to dark mode, or run your own JavaScript before the page is captured.',
+      'Click elements, scroll, wait for selectors, or run your own JavaScript before the page is captured.',
     href: '/features/automation'
   },
   {
