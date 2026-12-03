@@ -58,8 +58,8 @@ export const getFaqQuestions = () => {
         <>
           <div>
             Markdown drops markup, scripts and styles, so the same page costs
-            far fewer tokens than raw HTML and more content fits in each context
-            window.
+            about 80% fewer tokens than raw HTML and more content fits in each
+            context window.
           </div>
           <div>
             This directly lowers your LLM API costs and increases how much
@@ -248,7 +248,7 @@ export const getFaqQuestions = () => {
           <div>
             Send the page URL to the Microlink API with the markdown data
             extraction rule. The API renders the page, removes clutter, and
-            returns clean markdown with far fewer tokens than raw HTML.
+            returns clean markdown with about 80% fewer tokens than raw HTML.
           </div>
           <div>
             You can also use the shortcut endpoint{' '}

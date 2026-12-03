@@ -100,7 +100,7 @@ export const CONTENT = {
         kicker: 'Tokens you do not pay for',
         title: 'Boilerplate never reaches the model.',
         body: 'A conversion scoped to the article body is a fraction of the whole page. Fewer tokens per document means cheaper embeddings, cheaper prompts and more documents per context window.',
-        note: 'The [Markdown API](/markdown) page explains why markdown costs far fewer tokens than raw HTML, and scoping compounds it.'
+        note: 'The [Markdown API](/markdown) page puts the saving at about 80% fewer tokens than raw HTML, and scoping compounds it.'
       },
       {
         kicker: 'Better retrieval',

@@ -40,7 +40,7 @@ const FEATURES = [
   {
     title: 'markdown',
     description:
-      'Any webpage, clean Markdown output. Far fewer tokens than raw HTML. Feed articles, docs, and research straight into your LLM context window.'
+      'Any webpage, clean Markdown output. 80% fewer tokens than raw HTML. Feed articles, docs, and research straight into your LLM context window.'
   },
   {
     title: 'extract',

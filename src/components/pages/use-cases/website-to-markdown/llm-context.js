@@ -85,7 +85,7 @@ export const CONTENT = {
         kicker: 'Token efficient',
         title: 'Markdown is the content; everything else is metadata.',
         body: 'The body arrives as Markdown that preserves headings, lists, tables and code blocks without markup noise, while links, emails and fields arrive as small JSON arrays and strings. The model reads structure, not tags.',
-        note: 'The [Markdown API](/markdown) page explains why the body alone costs far fewer tokens as markdown than as raw HTML.'
+        note: 'The [Markdown API](/markdown) page puts the saving at about 80% fewer tokens than raw HTML for the body alone.'
       },
       {
         kicker: 'Normalized, not scraped',

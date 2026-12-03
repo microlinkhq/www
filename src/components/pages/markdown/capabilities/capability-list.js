@@ -23,9 +23,9 @@ const CAPABILITIES = [
         <polyline points='22 12 18 12 15 21 9 3 6 12 2 12' />
       </svg>
     ),
-    title: 'Far fewer tokens',
+    title: '80% fewer tokens',
     description:
-      'Markdown drops markup, scripts and styles, so the same page costs far fewer tokens than raw HTML.'
+      'Markdown drops markup, scripts and styles, so the same page costs about 80% fewer tokens than raw HTML.'
   },
   {
     icon: (

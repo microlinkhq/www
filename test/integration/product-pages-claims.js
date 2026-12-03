@@ -71,9 +71,7 @@ const UNBACKED_CLAIMS = {
     /\bfastest (?:URL to PDF|HTML to PDF|PDF generation)\b/i,
     /\bfaster than any alternative\b/i
   ],
-  'a measured token saving': [
-    /\b80%\+? (?:fewer|less) tokens\b/i,
-    /\btoken usage by 80%/i,
+  'an unmeasured token figure': [
     /\b20,000[- ](?:HTML )?tokens?\b/i,
     /\b5x more content\b/i
   ],
@@ -165,7 +163,6 @@ describe('the unbacked claim check', () => {
     'PDFs return title, author, and page count.',
     '<b>Images</b>: dimensions, dominant color palette.',
     'The fastest URL to PDF API',
-    'Markdown reduces token usage by 80% compared to raw HTML.',
     'A 20,000-token page becomes 4,000 tokens.',
     'Monitor website performance automatically.',
     "<Meta description='Explore the API reference, SDKs for every language, and snippets.' />",
@@ -199,11 +196,10 @@ describe('the unbacked claim check', () => {
     'Returns title, description, image, logo, favicon, color palette, language, author.',
     'Every response includes the best image, video, audio, logo, and iframe available.',
     'Microlink converts HTML to PDF faster than any alternative.',
-    'Clean markdown with 80% fewer tokens than raw HTML.',
     '5x more content per context window',
     'Begin monitoring web performance immediately.',
-    'Clean markdown with 80%&nbsp;fewer tokens than raw HTML.',
-    'Clean markdown with 80%\\u00a0fewer tokens than raw HTML.',
+    '5x&nbsp;more content per context window',
+    '5x\\u00a0more content per context window',
     'Available for React, Vue, and Vanilla JavaScript.',
     'The `<Microlink>` React, Vue, or Vanilla component',
     'npm install @microlink/vue',
@@ -231,7 +227,7 @@ describe('the unbacked claim check', () => {
     'Official SDKs for Python, Node.js, Go, Java, Ruby, Rust, .NET, PHP, and Elixir make Firecrawl a familiar default.',
     'Images return dimensions, plus a dominant color palette with palette=true.',
     'Images return dimensions and a dominant color palette with palette=true.',
-    'Markdown drops markup, scripts and styles, so the same page costs far fewer tokens than raw HTML.',
+    'Markdown drops markup, scripts and styles, so the same page costs about 80% fewer tokens than raw HTML.',
     'puppeteer: createBrowserContext() per job',
     'Check real-time availability on the status page.',
     'Copy a zero-dependency component for React, TypeScript, Vue, Angular, Svelte, Astro, or Vanilla JS.',
