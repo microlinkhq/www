@@ -1157,7 +1157,7 @@ const HowItWorks = () => (
     <ChromeExtensionBanner
       description={
         <>
-          Skip the tab switching — the <b>Microlink Website to PDF</b> extension
+          Skip the tab switching: the <b>Microlink Website to PDF</b> extension
           turns any page into a PDF from Chrome&apos;s side panel, powered by
           the same <Link href='/pdf'>PDF API</Link> as this tool. Paste up to
           100&nbsp;links and every PDF lands in a single ZIP.

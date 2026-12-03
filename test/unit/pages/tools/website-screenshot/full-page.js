@@ -1,6 +1,7 @@
 import React from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
+import { SCREENSHOT_EXTENSION_URL } from '../../../../../src/components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import FullPagePage, {
   Head
 } from '../../../../../src/pages/tools/website-screenshot/full-page'
@@ -90,6 +91,14 @@ describe('full page screenshot tool', () => {
       ({ name }) => name === CHROME_QUESTION
     )
     expect(chrome.acceptedAnswer.text).toContain('Capture full size screenshot')
+  })
+
+  test('FAQ links to the Chrome Web Store without passing ranking', () => {
+    const storeLinks = [
+      ...faqSection(pageMarkup()).matchAll(/<a [^>]*>/g)
+    ].filter(([tag]) => tag.includes(SCREENSHOT_EXTENSION_URL))
+    expect(storeLinks).toHaveLength(1)
+    expect(storeLinks[0][0]).toMatch(/rel="[^"]*\bnofollow\b/)
   })
 
   test('FAQ schema answers are plain text', () => {

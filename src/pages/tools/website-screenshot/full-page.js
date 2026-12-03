@@ -900,7 +900,7 @@ const FAQ_QUESTIONS = [
         </div>
         <div>
           Without DevTools, use the{' '}
-          <Link href={SCREENSHOT_EXTENSION_URL}>
+          <Link rel='nofollow' href={SCREENSHOT_EXTENSION_URL}>
             Microlink screenshot extension for Chrome
           </Link>
           , or paste the URL in the tool above, which works in any browser.

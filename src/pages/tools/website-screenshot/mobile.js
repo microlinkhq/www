@@ -758,7 +758,7 @@ const HowItWorksSection = () => (
       description={
         <ScreenshotExtensionPitch
           captures="mobile-viewport screenshots from Chrome's side panel"
-          details='Desktop, tablet, and mobile presets — single or up to 50 in bulk.'
+          details='Desktop, tablet, and mobile presets for one page or up to 50 in bulk.'
         />
       }
     />
