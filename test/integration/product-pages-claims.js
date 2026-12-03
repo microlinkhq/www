@@ -85,6 +85,9 @@ const UNBACKED_CLAIMS = {
     /\b(?:ships three packages|All three are covered)\b/i,
     /(?:under |<)10\s?KB\b/i
   ],
+  'response times on the status page': [
+    /\bresponse times?\b[^.]{0,40}\bstatus page\b/i
+  ],
   'scheduled monitoring': [
     /\bMonitor website performance automatically\b/i,
     /\bBegin monitoring web performance immediately\b/i
@@ -174,6 +177,8 @@ describe('the unbacked claim check', () => {
     'Available for React, Vue, and Vanilla JavaScript.',
     'The `<Microlink>` React, Vue, or Vanilla component',
     'npm install @microlink/vue',
+    'Cached documents return from the edge; see live response times on the status page.',
+    'Live response times are published on the status page.',
     'Free tier, optional React / Vue / Vanilla JS SDK.',
     '<li><b>Vue</b>: <code>{\'<Microlink url="https://spotify.com/..." />\'}</code></li>',
     'For React or Vue, drop in the Microlink Embed SDK component instead.',
@@ -197,6 +202,7 @@ describe('the unbacked claim check', () => {
     'Images return dimensions, plus a dominant color palette with palette=true.',
     'Markdown drops markup, scripts and styles, so the same page costs far fewer tokens than raw HTML.',
     'puppeteer: createBrowserContext() per job',
+    'Check real-time availability on the status page.',
     'Copy a zero-dependency component for React, TypeScript, Vue, Angular, Svelte, Astro, or Vanilla JS.',
     'React, Vue or Angular apps paint an empty shell first.',
     'Metadata from React or Vue apps renders before extraction.',

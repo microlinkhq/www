@@ -1630,12 +1630,12 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How fast is the link preview API?',
-    text: `Cold responses settle in the low-second range; cached responses return in milliseconds. We publish live P95 and average response times for the metadata endpoint on the status page. Cached responses are served globally from ${CDN_EDGES} Cloudflare edge locations, and every plan ships with a 99.9% uptime SLA.`,
+    text: `Cold responses settle in the low-second range; cached responses return in milliseconds. Live cluster health is on the status page. Cached responses are served globally from ${CDN_EDGES} Cloudflare edge locations, and every plan ships with a 99.9% uptime SLA.`,
     answer: (
       <>
         <div>
           Cold responses settle in the low-second range; cached responses return
-          in milliseconds. We publish live P95 and average response times on the{' '}
+          in milliseconds. Live cluster health is on the{' '}
           <Link href='/status'>status page</Link>.
         </div>
         <div>

@@ -53,7 +53,7 @@ const CAPABILITIES = [
     ),
     title: 'Cached PDF delivery',
     description:
-      'Cached documents return from a global edge network for low latency worldwide. Live response times are published on the status page.'
+      'Cached documents return from a global edge network for low latency worldwide, without rendering the page again.'
   },
   {
     icon: (

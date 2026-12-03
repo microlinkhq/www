@@ -206,8 +206,7 @@ export const Benchmark = () => (
       >
         Optimized Chromium infrastructure with global edge caching.
         <br />
-        Cached documents return from the edge; see live response times on the
-        status page.
+        Cached documents return from the edge without rendering the page again.
       </Caption>
       <ArrowLink
         href='/docs/guides/pdf'
