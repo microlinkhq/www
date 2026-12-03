@@ -62,7 +62,7 @@ export const Hero = () => {
     <Box as='section' id='hero' css={theme({ width: '100%', minWidth: 0 })}>
       <Heading>Video Downloader</Heading>
       <Caption forwardedAs='h2' css={theme({ pt: [3, 3, 4, 4], px: [4, 0] })}>
-        Paste a link from <Platform icon={siX}>X</Platform>,{' '}
+        Paste a link from <Platform icon={siX}>X/Twitter</Platform>,{' '}
         <Platform icon={siFacebook}>Facebook</Platform> or any page with a
         video. Download the original file.
       </Caption>
