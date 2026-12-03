@@ -18,12 +18,15 @@ const TEXT_FROM_OTHER_SITES = new Set([
   'src/data/google-examples.js'
 ])
 
-const sourceFiles = dir =>
+const filesUnder = dir =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
     const file = path.join(dir, entry.name)
-    if (entry.isDirectory()) return sourceFiles(file)
-    return SOURCE_FILE.test(entry.name) ? [file] : []
+    if (entry.isDirectory()) return filesUnder(file)
+    return [file]
   })
+
+const sourceFiles = dir =>
+  filesUnder(dir).filter(file => SOURCE_FILE.test(file))
 
 const blankOut = match => match.replace(/[^\n]/g, ' ')
 
@@ -40,13 +43,6 @@ export const emDashLines = source =>
   copyOf(source)
     .split('\n')
     .flatMap((line, index) => (line.includes(EM_DASH) ? [index + 1] : []))
-
-const filesUnder = dir =>
-  fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
-    const file = path.join(dir, entry.name)
-    if (entry.isDirectory()) return filesUnder(file)
-    return [file]
-  })
 
 const COPY_ROOTS = ['src/pages', 'src/components', 'src/content']
 
