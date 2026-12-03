@@ -8,7 +8,7 @@ const data = {
   color: '#00c6c6',
   exampleUrl: 'https://commaful.com/play/aknier/the-mountain/',
   metaTitle:
-    'Commaful Embed Code Generator — Embed Short Stories & Visual Poetry',
+    'Commaful Embed Code Generator: Embed Short Stories & Visual Poetry',
   metaDescription:
     'Free Commaful embed code generator. Paste a Commaful story or poetry URL to get a ready-to-paste embed or preview card. No signup.',
   keywords: [

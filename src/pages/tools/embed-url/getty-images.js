@@ -8,7 +8,7 @@ const data = {
   color: '#000000',
   exampleUrl: 'https://www.gettyimages.com',
   metaTitle:
-    'Getty Images Embed Code Generator — Embed Stock & Editorial Photos',
+    'Getty Images Embed Code Generator: Embed Stock & Editorial Photos',
   metaDescription:
     'Free Getty Images embed code generator. Paste any Getty Images URL — get a ready-to-paste, watermark-free embed for editorial photos, illustrations, and stock imagery. No signup.',
   keywords: [

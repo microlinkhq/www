@@ -8,7 +8,7 @@ const data = {
   color: '#C6002B',
   exampleUrl: 'https://www.iheart.com/podcast/51-the-breakfast-club-24992238/',
   metaTitle:
-    'iHeartRadio Embed Code Generator — Embed Stations, Podcasts & Playlists',
+    'iHeartRadio Embed Code Generator: Embed Stations, Podcasts & Playlists',
   metaDescription:
     'Free iHeartRadio embed code generator. Paste any iHeart URL — get a ready-to-paste widget for live stations, podcasts, and playlists. No signup.',
   keywords: [

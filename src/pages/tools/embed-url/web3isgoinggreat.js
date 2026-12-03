@@ -8,7 +8,7 @@ const data = {
   color: '#E8453C',
   exampleUrl: 'https://web3isgoinggreat.com',
   metaTitle:
-    'Web3 is Going Just Great Embed Code Generator — Embed Timeline Entries',
+    'Web3 is Going Just Great Embed Code Generator: Embed Timeline Entries',
   metaDescription:
     'Free embed code generator for Web3 is Going Just Great. Paste any timeline entry URL — get a ready-to-paste card for crypto scams, hacks, and failures. No signup.',
   keywords: [

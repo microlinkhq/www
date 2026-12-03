@@ -8,8 +8,7 @@ const data = {
   color: '#FF5900',
   exampleUrl:
     'https://www.hippovideo.io/video/play/KQf5MPDupD2qFi4U_LYoo436nEf7gilJIW0I_Pn1Ia8',
-  metaTitle:
-    'Hippo Video Embed Code Generator — Embed Sales & Marketing Videos',
+  metaTitle: 'Hippo Video Embed Code Generator: Embed Sales & Marketing Videos',
   metaDescription:
     'Free Hippo Video embed code generator. Paste a Hippo Video URL — get a ready-to-paste player for screen and camera recordings, sales videos, and video hubs. No signup.',
   keywords: [

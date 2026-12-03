@@ -7,8 +7,7 @@ const data = {
   slug: 'matterport',
   color: '#FF3158',
   exampleUrl: 'https://my.matterport.com/show/?m=JGPnGQ6hosj',
-  metaTitle:
-    'Matterport Embed Code Generator — Embed 3D Spaces & Virtual Tours',
+  metaTitle: 'Matterport Embed Code Generator: Embed 3D Spaces & Virtual Tours',
   metaDescription:
     'Free Matterport embed code generator. Paste any Matterport URL — get a ready-to-paste iframe for 3D spaces and virtual tours. No signup.',
   keywords: [

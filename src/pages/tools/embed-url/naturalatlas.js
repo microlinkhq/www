@@ -8,7 +8,7 @@ const data = {
   color: '#2E7D32',
   exampleUrl: 'https://naturalatlas.com',
   metaTitle:
-    'Natural Atlas Embed Code Generator — Embed Topo Maps & Place Pages',
+    'Natural Atlas Embed Code Generator: Embed Topo Maps & Place Pages',
   metaDescription:
     'Free Natural Atlas embed code generator. Paste any Natural Atlas URL — get a ready-to-paste embed for topographic maps and outdoor place pages. No signup.',
   keywords: [

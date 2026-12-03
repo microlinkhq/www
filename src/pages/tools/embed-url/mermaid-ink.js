@@ -8,7 +8,7 @@ const data = {
   color: '#FF3670',
   exampleUrl: 'https://mermaid.ink',
   metaTitle:
-    'Mermaid.ink Embed Code Generator — Embed Mermaid Diagrams as Images',
+    'Mermaid.ink Embed Code Generator: Embed Mermaid Diagrams as Images',
   metaDescription:
     'Free Mermaid.ink embed code generator. Paste any mermaid.ink URL — get a ready-to-paste embed for flowcharts, sequence diagrams, gantt charts, and more. No signup.',
   keywords: [

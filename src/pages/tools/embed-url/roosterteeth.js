@@ -8,7 +8,7 @@ const data = {
   color: '#F04C23',
   exampleUrl: 'https://roosterteeth.com',
   metaTitle:
-    'Rooster Teeth Embed Code Generator — Embed Videos, Series & Podcasts',
+    'Rooster Teeth Embed Code Generator: Embed Videos, Series & Podcasts',
   metaDescription:
     'Free Rooster Teeth embed code generator. Paste any Rooster Teeth URL — get a ready-to-paste embed for videos, series, and podcasts. No signup.',
   keywords: [

@@ -7,8 +7,7 @@ const data = {
   slug: 'embases',
   color: '#000000',
   exampleUrl: 'https://www.embases.com',
-  metaTitle:
-    'Embases Embed Code Generator — Embed Charts & Data Visualizations',
+  metaTitle: 'Embases Embed Code Generator: Embed Charts & Data Visualizations',
   metaDescription:
     'Free Embases embed code generator. Paste an Embases chart URL — get a ready-to-paste responsive iframe or styled preview card. No signup.',
   keywords: [

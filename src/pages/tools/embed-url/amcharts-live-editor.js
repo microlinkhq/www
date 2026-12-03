@@ -8,7 +8,7 @@ const data = {
   color: '#72ACD9',
   exampleUrl: 'https://live.amcharts.com/g4NWF/',
   metaTitle:
-    'amCharts Live Editor Embed Code Generator — Embed Interactive Charts',
+    'amCharts Live Editor Embed Code Generator: Embed Interactive Charts',
   metaDescription:
     'Free amCharts Live Editor embed code generator. Paste a live.amcharts.com URL — get a ready-to-paste iframe for interactive charts and data visualizations. No signup.',
   keywords: [

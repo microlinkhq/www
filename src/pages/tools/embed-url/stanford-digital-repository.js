@@ -8,7 +8,7 @@ const data = {
   color: '#8C1515',
   exampleUrl: 'https://purl.stanford.edu',
   metaTitle:
-    'Stanford Digital Repository Embed Code Generator — Embed Archived Documents & Media',
+    'Stanford Digital Repository Embed Code Generator: Embed Archived Documents & Media',
   metaDescription:
     'Free Stanford Digital Repository embed code generator. Paste any purl.stanford.edu URL — get a ready-to-paste embed for digitized documents, images, maps, and media. No signup.',
   keywords: [

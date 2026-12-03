@@ -8,7 +8,7 @@ const data = {
   color: '#AA0404',
   exampleUrl: 'https://gw2fashions.com/',
   metaTitle:
-    'GW2Fashions Embed Code Generator — Embed Guild Wars 2 Fashion Templates',
+    'GW2Fashions Embed Code Generator: Embed Guild Wars 2 Fashion Templates',
   metaDescription:
     'Free GW2Fashions embed code generator. Paste a gw2fashions.com URL to get a ready-to-paste embed or styled preview card for Guild Wars 2 fashion looks. No signup.',
   keywords: [

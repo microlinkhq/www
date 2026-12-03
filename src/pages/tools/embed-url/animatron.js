@@ -8,7 +8,7 @@ const data = {
   color: '#0091ff',
   exampleUrl: 'https://www.animatron.com/studio',
   metaTitle:
-    'Animatron Embed Code Generator — Embed Animatron animations and videos',
+    'Animatron Embed Code Generator: Embed Animatron animations and videos',
   metaDescription:
     'Free Animatron embed code generator. Paste an Animatron Studio link to get a ready-to-paste embed for your HTML5 animation or video. No signup.',
   keywords: [

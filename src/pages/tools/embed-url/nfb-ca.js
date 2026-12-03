@@ -7,8 +7,7 @@ const data = {
   slug: 'nfb-ca',
   color: '#E4002B',
   exampleUrl: 'https://www.nfb.ca',
-  metaTitle:
-    'NFB Embed Code Generator — Embed Films, Documentaries & Animation',
+  metaTitle: 'NFB Embed Code Generator: Embed Films, Documentaries & Animation',
   metaDescription:
     'Free NFB embed code generator. Paste any nfb.ca URL — get a ready-to-paste player for films, documentaries, and animation. No signup.',
   keywords: [

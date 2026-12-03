@@ -9,7 +9,7 @@ const data = {
   exampleUrl:
     'https://omny.fm/shows/fun-kids/kaye-umansky-author-of-witch-in-winter-chats-to-be',
   metaTitle:
-    'Omny Studio Embed Code Generator — Embed Podcast Clips & Playlists',
+    'Omny Studio Embed Code Generator: Embed Podcast Clips & Playlists',
   metaDescription:
     'Free Omny Studio embed code generator. Paste any omny.fm URL — get a ready-to-paste audio player for podcast clips, episodes, and playlists. No signup.',
   keywords: [

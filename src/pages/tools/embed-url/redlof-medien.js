@@ -7,8 +7,7 @@ const data = {
   slug: 'redlof-medien',
   color: '#666666',
   exampleUrl: 'https://redlof.de',
-  metaTitle:
-    'Redlof Medien Embed Code Generator — Embed Pages & Shared Content',
+  metaTitle: 'Redlof Medien Embed Code Generator: Embed Pages & Shared Content',
   metaDescription:
     'Free Redlof Medien embed code generator. Paste any Redlof Medien URL — get a ready-to-paste embed or preview card for pages and shared content. No signup.',
   keywords: [

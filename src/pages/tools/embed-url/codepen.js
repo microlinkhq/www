@@ -7,8 +7,7 @@ const data = {
   slug: 'codepen',
   color: '#131417',
   exampleUrl: 'https://codepen.io/Mamboleoo/pen/XWJPxpZ',
-  metaTitle:
-    'CodePen Embed Code Generator — Embed Pens, Projects & Collections',
+  metaTitle: 'CodePen Embed Code Generator: Embed Pens, Projects & Collections',
   metaDescription:
     'Free CodePen embed code generator. Paste any CodePen URL — get a ready-to-paste iframe for Pens, Projects, and Collections with a live preview. No signup.',
   keywords: [

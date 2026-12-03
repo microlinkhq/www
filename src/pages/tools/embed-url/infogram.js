@@ -8,7 +8,7 @@ const data = {
   color: '#00C9A2',
   exampleUrl: 'https://infogram.com/world-blood-donor-day-1h0r6rz87xmzl4e',
   metaTitle:
-    'Infogram Embed Code Generator — Embed Infographics, Charts & Reports',
+    'Infogram Embed Code Generator: Embed Infographics, Charts & Reports',
   metaDescription:
     'Free Infogram embed code generator. Paste any Infogram URL — get a ready-to-paste embed for interactive infographics, charts, maps, and reports. No signup.',
   keywords: [

@@ -9,7 +9,7 @@ const data = {
   exampleUrl:
     'https://personal-viewer.365.altium.com/client/index.html?feature=embed&source=43813802-47E4-4E9F-A52C-EAED1BDB57AB&activeView=SCH',
   metaTitle:
-    'Altium Embed Code Generator — Embed PCB layouts, schematics & 3D designs',
+    'Altium Embed Code Generator: Embed PCB layouts, schematics & 3D designs',
   metaDescription:
     'Free Altium 365 embed code generator. Paste an Altium 365 Viewer link to embed interactive PCB layouts, schematics, BOMs, and 3D views. No signup.',
   keywords: [

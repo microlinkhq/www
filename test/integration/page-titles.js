@@ -9,7 +9,7 @@ const SOURCE_FILE = /\.(js|md|mdx)$/
 const EM_DASH = '—'
 
 const TITLE_SOURCES = [
-  /metaTitle:? *=? *(['`"])(.*?)\1/g,
+  /metaTitle:?\s*=?\s*(['`"])(.*?)\1/g,
   /<Meta\s+title=(['`"])(.*?)\1/g,
   /meta: \{\s*title: *(['`])(.*?)\1/g
 ]
