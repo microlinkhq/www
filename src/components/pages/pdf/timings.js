@@ -122,7 +122,7 @@ export const Timings = ({ timingMs, timingUrl, timingHistory }) => {
           <Caps
             css={theme({ fontWeight: 'bold', fontSize: ['12px', 1, 1, 1] })}
           >
-            SLA Guaranteed
+            SLA on paid plans
           </Caps>
         </Caption>
       </Flex>

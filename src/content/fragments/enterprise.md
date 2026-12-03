@@ -57,4 +57,4 @@ Pricing is two numbers: infrastructure and usage. Infrastructure is a flat subsc
 
 Pay by invoice or card. Invoices are net 30 — payment is due within 30 days of the invoice date. The subscription is billed monthly in advance, and usage in arrears.
 
-Annual commitments get a <Annotation variant='underline'>10% discount</Annotation>, with custom volume discounts as your usage grows. Final terms are negotiated to fit your needs.
+Annual commitments get a <Annotation variant='underline'>10% discount</Annotation>, the only discount we offer. Final terms are negotiated to fit your needs.

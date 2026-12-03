@@ -106,10 +106,10 @@ const FAQ_SCHEMA = {
     },
     {
       '@type': 'Question',
-      name: 'Do you offer annual billing or volume discounts?',
+      name: 'Do you offer annual billing?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Annual contracts are available on Business and Enterprise with a 10% discount. Custom volume discounts are negotiated on Enterprise. Contact hello@microlink.io with your expected volume and we\u2019ll send a quote.'
+        text: 'Annual contracts are available on Business and Enterprise with a 10% discount. There are no volume discounts. Contact hello@microlink.io with your expected volume and we\u2019ll send a quote.'
       }
     },
     {
@@ -213,16 +213,7 @@ export const Head = () => {
         availability: 'https://schema.org/InStock',
         url: 'https://microlink.io/pricing'
       },
-      ...proOffers,
-      {
-        '@type': 'Offer',
-        sku: 'enterprise',
-        name: 'Enterprise · custom volume',
-        price: '500',
-        priceCurrency: 'EUR',
-        availability: 'https://schema.org/InStock',
-        url: 'https://microlink.io/enterprise'
-      }
+      ...proOffers
     ]
   }
 
@@ -503,8 +494,9 @@ const Comparison = () => (
         side by <span css={theme({ color: 'secondary' })}>side</span>.
       </Subhead>
       <Caption forwardedAs='div' css={theme({ pt: [3, 3, 4, 4] })}>
-        Every plan, free included, unlocks the same toolbox. Pick the volume
-        that matches your traffic, then upgrade or downgrade in a click.
+        Every plan, free included, unlocks proxy, headers and ttl. Paid plans
+        add volume, the prompt parameter and a longer timeout. Upgrade or
+        downgrade in a click.
       </Caption>
     </Box>
 
@@ -781,8 +773,8 @@ const Capabilities = () => (
           maxWidth: layout.normal
         })}
       >
-        Every plan, free included, unlocks the same set of capabilities. Pay for
-        the volume you need, not for features you don&apos;t.
+        Every plan, free included, unlocks proxy, headers and ttl. Pay for the
+        volume you need, and paid plans add prompt and lift the free limits.
       </Caption>
     </Box>
     <Flex
@@ -813,7 +805,7 @@ const BUY_BULLETS = [
   'One HTTP call. No SDK to install, no daemon to run.',
   'Start at €0. Pay only for the volume you actually use.',
   'Zero ops: cache, proxies, adblock, retries baked in.',
-  `${CDN_EDGES} edge nodes, 99.9% SLA, isolated browsers per request.`,
+  `${CDN_EDGES} edge nodes, 99.9% SLA on paid plans, isolated browsers per request.`,
   'Spend engineering time on your product, not on Chromium.'
 ]
 
@@ -970,7 +962,6 @@ const BuildVsBuy = () => (
   </Container>
 )
 
-// TODO: replace with real customer quotes once collected.
 const TESTIMONIALS = [
   {
     quote:
@@ -1388,14 +1379,14 @@ const Faqs = () => (
         )
       },
       {
-        question: 'Do you offer annual billing or volume discounts?',
+        question: 'Do you offer annual billing?',
         answer: (
           <>
             <div>
               Annual contracts are available on{' '}
               <Link href='/enterprise'>Business</Link> and{' '}
               <Link href='/enterprise'>Enterprise</Link> with a 10% discount.
-              Custom volume discounts are negotiated on Enterprise. Contact{' '}
+              There are no volume discounts. Contact{' '}
               <Link href='mailto:hello@microlink.io?subject=Annual%20billing'>
                 hello@microlink.io
               </Link>{' '}

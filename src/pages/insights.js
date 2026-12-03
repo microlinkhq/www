@@ -59,7 +59,7 @@ const FEATURES = [
   {
     title: 'Powerful & Scalable',
     description:
-      'Enterprise-grade performance monitoring at scale. Handle millions of Lighthouse audits with 99.9% uptime SLA.'
+      'Enterprise-grade performance monitoring at scale. Handle millions of Lighthouse audits with a 99.9% uptime SLA on paid plans.'
   },
   {
     title: 'Free to Start',
@@ -98,7 +98,7 @@ const FEATURES = [
   {
     title: 'Enterprise Security',
     description:
-      'Bank-grade security with request isolation. SOC 2 compliant infrastructure protecting your performance data.'
+      'Request isolation on every audit: each one runs in its own browser context, with an SSRF guard on every request.'
   }
 ]
 
@@ -486,7 +486,7 @@ const Timings = () => {
       <Subhead css={theme({ color: 'white' })}>
         Performance metrics{' '}
         <span css={theme({ color: 'white60', display: 'block' })}>
-          & SLA guarantees
+          & paid-plan SLA
         </span>
       </Subhead>
     </Flex>
@@ -605,7 +605,7 @@ const Timings = () => {
           </Caption>
         </Subhead>
         <Caption forwardedAs='div' css={theme({ color: 'white60', pt: 2 })}>
-          {['SLA', 'Guaranteed'].map(children => (
+          {['SLA on', 'paid plans'].map(children => (
             <Caps
               key={children}
               css={theme({ fontWeight: 'bold', fontSize: [0, 2, 2, 2] })}
@@ -898,9 +898,9 @@ const ProductInformation = () => {
               <div>
                 Our infrastructure delivers consistent{' '}
                 <Average size='tiny' value={healthcheck.insights.avg_pretty} />{' '}
-                response times across global regions, backed by 99.9% SLA. We've
-                solved the complex engineering challenges so you can focus on
-                using performance data, not generating it.
+                response times across global regions, backed by a 99.9% SLA on
+                paid plans. We've solved the complex engineering challenges so
+                you can focus on using performance data, not generating it.
               </div>
               <div>
                 Skip months of development time, infrastructure costs, and

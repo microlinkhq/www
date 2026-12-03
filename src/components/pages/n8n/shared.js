@@ -235,7 +235,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Do I need an API key?',
-    text: `No. Without credentials the node calls the free endpoint, https://api.microlink.io, limited to ${KEYLESS_REQUESTS_PER_DAY} requests per day. Sign up for a free API key (${FREE_PLAN_REQUESTS_PER_DAY} requests a day with every Pro feature, no credit card), add it as a Microlink API credential, and every request goes to https://pro.microlink.io with your key in the x-api-key header. n8n tests the credential when you save it.`,
+    text: `No. Without credentials the node calls the free endpoint, https://api.microlink.io, limited to ${KEYLESS_REQUESTS_PER_DAY} requests per day. Sign up for a free API key (${FREE_PLAN_REQUESTS_PER_DAY} requests a day with proxy, headers and ttl, no credit card), add it as a Microlink API credential, and every request goes to https://pro.microlink.io with your key in the x-api-key header. n8n tests the credential when you save it.`,
     answer: (
       <>
         <div>
@@ -248,8 +248,8 @@ export const FAQ_ITEMS = [
           <SignupLink component={Link} cta='n8n:faq'>
             Sign up for a free API key
           </SignupLink>{' '}
-          ({FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day with every Pro
-          feature, no credit card), add it as a Microlink API credential, and
+          ({FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day with proxy, headers
+          and ttl, no credit card), add it as a Microlink API credential, and
           every request goes to <code>https://pro.microlink.io</code> with your
           key in the <code>x-api-key</code> header. n8n tests the credential
           when you save it. See <Link href='/pricing'>pricing</Link>.

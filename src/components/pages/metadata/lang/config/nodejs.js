@@ -363,7 +363,7 @@ console.log(JSON.stringify(data, null, 2))`
           'Image and logo as absolute URLs, relative paths resolved',
           'JavaScript-injected tags captured with prerender=true',
           'Cached responses from a global edge network',
-          'Autoscaled fleet with a 99.9% uptime SLA'
+          'Autoscaled fleet with a 99.9% uptime SLA on paid plans'
         ]
       }
     ]
@@ -426,7 +426,7 @@ console.log(JSON.stringify(data, null, 2))`
       },
       {
         title: 'Generous Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card.`
+        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
@@ -510,8 +510,9 @@ console.log(JSON.stringify(data, null, 2))`
           <>
             <div>
               Yes, and it is free: sign up for an API key and you get{' '}
-              {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day with every Pro
-              feature, no credit card. Add it as x-api-key and start extracting.
+              {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day with proxy,
+              headers and ttl, no credit card. Add it as x-api-key and start
+              extracting.
             </div>
             <div>
               When you need more volume, pick a paid plan: same key, bigger
@@ -544,7 +545,7 @@ console.log(JSON.stringify(data, null, 2))`
         Start <Accent>extracting</Accent> in Node.js
       </>
     ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card. Send your first request and ship metadata in minutes.`,
+    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Send your first request and ship metadata in minutes.`,
     primary: {
       label: 'Get your free API key',
       cta: 'metadata-nodejs:footer-cta'

@@ -124,7 +124,7 @@ That returns JSON. To return just one field directly, such as `title` or `image.
 
 ## Free tier and API key
 
-Sign up for a free API key at [dashboard.microlink.io](https://dashboard.microlink.io/signup): **{FREE_PLAN_REQUESTS_PER_DAY} free requests per day** with every Pro feature, which is enough to test the full metadata workflow and most of the examples in this guide.
+Sign up for a free API key at [dashboard.microlink.io](https://dashboard.microlink.io/signup): **{FREE_PLAN_REQUESTS_PER_DAY} free requests per day** with proxy, headers and ttl, which is enough to test the full metadata workflow and most of the examples in this guide.
 
 For production volume, pick a <ProBadge /> plan: it raises the quota on the same key. Every plan, the free key included, has features such as [configurable TTL](/docs/api/parameters/ttl), [stale-while-revalidate caching](/docs/api/parameters/staleTtl), [custom headers](/docs/api/parameters/headers), and [proxy](/docs/api/parameters/proxy).
 
@@ -140,7 +140,7 @@ To authenticate, pass your API key as the `x-api-key` header:
 
 <Figcaption>You can enter your API key in any interactive example by clicking the key icon in the terminal toolbar.</Figcaption>
 
-Throughout this guide, features that require a <ProBadge /> plan are marked inline.
+Throughout this guide, <ProBadge /> marks the features that need an API key, the free one included.
 
 See the <Link href='/docs/api/basics/authentication' children='authentication' /> and <Link href='/docs/api/basics/rate-limit' children='rate limit' /> docs for details.
 

@@ -23,7 +23,7 @@ export const META = {
   description:
     'Paste one prompt into Claude, Cursor, or ChatGPT. The Microlink skill is the entry point for screenshots, PDFs, markdown, and scraping. Free API key, no credit card.',
   structuredName: 'Microlink AI',
-  structuredDescription: `A single agent skill that turns any URL into screenshots, PDFs, markdown, metadata, and structured data. Prompt your agent to install it. Free to start with an API key that includes ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests a day and every Pro feature.`,
+  structuredDescription: `A single agent skill that turns any URL into screenshots, PDFs, markdown, metadata, and structured data. Prompt your agent to install it. Free to start with an API key that includes ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests a day and proxy, headers and ttl.`,
   keywords:
     'Microlink AI, Microlink skill, AI agent skill, screenshot for agents, markdown for LLMs, web scraping for agents',
   about: [

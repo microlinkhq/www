@@ -36,7 +36,7 @@ export const TIMINGS = {
   stats: [
     { healthcheckKey: 'screenshot', label: 'P95 screenshot' },
     { healthcheckKey: 'meta', label: 'P95 metadata' },
-    { value: '99.9', unit: '%', label: 'SLA Guaranteed' }
+    { value: '99.9', unit: '%', label: 'SLA on paid plans' }
   ]
 }
 
@@ -356,7 +356,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What does the free tier include?',
-    text: `A free API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day and every Pro feature, no credit card. Screenshot, PDF, metadata, markdown, search, insights and the SDK are all included, along with the global edge cache, proxy and adblock. The allowance renews daily, so an evaluation picks up again the next morning.`
+    text: `A free API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day, no credit card. Screenshot, PDF, metadata, markdown, search, insights and the SDK are all included, along with the global edge cache, proxy and adblock. The allowance renews daily, so an evaluation picks up again the next morning.`
   },
   {
     question: 'Do cached responses still cost a request?',

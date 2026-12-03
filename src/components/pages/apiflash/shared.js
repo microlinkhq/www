@@ -181,7 +181,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink have a more generous free plan than ApiFlash?',
-    text: `ApiFlash gives you ${COMPETITOR_FREE_SCREENSHOTS} free screenshots per month. Microlink gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with every Pro feature, so you test the whole browser API, proxy included. If you are evaluating an ApiFlash replacement gradually, the same request also returns metadata, PDF or markdown, so one call tests the whole\u00a0migration.`
+    text: `ApiFlash gives you ${COMPETITOR_FREE_SCREENSHOTS} free screenshots per month. Microlink gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, so you test the browser API with proxy, headers and ttl. If you are evaluating an ApiFlash replacement gradually, the same request also returns metadata, PDF or markdown, so one call tests the whole\u00a0migration.`
   }
 ]
 
@@ -333,7 +333,7 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '05',
-    title: 'A free tier with every Pro\u00a0feature',
+    title: 'A free tier with proxy, headers and\u00a0ttl',
     description: (
       <>
         ApiFlash offers {PRICING_FACTS.competitorFree} free screenshots per
@@ -343,7 +343,7 @@ const WHY_SWITCH_ITEMS = [
           card
         </b>
         , with proxy, PDF, metadata and browser automation included, so the free
-        tier covers the whole&nbsp;API.
+        tier covers every&nbsp;product.
       </>
     )
   },

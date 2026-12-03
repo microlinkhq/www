@@ -468,7 +468,7 @@ func main() {
         points: [
           'One HTTP request — net/http and encoding/json, nothing to go get',
           'Runs anywhere: serverless, containers, a cron job, your laptop',
-          'Autoscaled managed browser fleet with a 99.9% uptime SLA',
+          'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
           `Sub-second cached responses from ${CDN_EDGES} edge locations`,
           'A0-A6, Letter, Legal & Tabloid — set as plain query params',
           'Print stylesheets, custom CSS & DOM interaction, no extra deps'
@@ -533,7 +533,7 @@ func main() {
       },
       {
         title: 'Generous Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card.`
+        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
@@ -657,7 +657,7 @@ func main() {
         Start <Accent>converting</Accent> in Go
       </>
     ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card. Paste the helper into a handler and ship a PDF today.`,
+    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Paste the helper into a handler and ship a PDF today.`,
     primary: {
       label: 'Get your free API key',
       cta: 'pdf-go:footer-cta'

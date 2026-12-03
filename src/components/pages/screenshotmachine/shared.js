@@ -104,14 +104,14 @@ const SPEED_ANSWER = `Both services produce high-quality screenshots. Microlink 
 export const FAQ_ITEMS = [
   {
     question: 'Is there a free Screenshot\u00a0Machine alternative?',
-    text: `Yes. Microlink’s free tier gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with every Pro feature, served from the same ${CDN_EDGES} edge network as paid plans, proxy included. Screenshot\u00a0Machine’s free tier is ${COMPETITOR_FREE_VOLUME} fresh screenshots per\u00a0month.`,
+    text: `Yes. Microlink’s free tier gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with proxy, headers and ttl, served from the same ${CDN_EDGES} edge network as paid plans. Screenshot\u00a0Machine’s free tier is ${COMPETITOR_FREE_VOLUME} fresh screenshots per\u00a0month.`,
     answer: (
       <>
         <div>
           Yes. Microlink’s <Link href='/pricing'>free&nbsp;tier</Link> gives you{' '}
           {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests/day, renews daily, no
-          credit card, with every Pro feature, served from the same {CDN_EDGES}{' '}
-          edge network as paid plans, proxy&nbsp;included.
+          credit card, with proxy, headers and ttl, served from the same{' '}
+          {CDN_EDGES} edge network as paid plans.
         </div>
         <div>
           Screenshot&nbsp;Machine’s free tier is {COMPETITOR_FREE_VOLUME}
@@ -192,7 +192,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What uptime and SLA does Microlink guarantee?',
-    text: `Microlink guarantees 99.9% uptime backed by a formal SLA. Requests are served from ${CDN_EDGES} Cloudflare edge nodes worldwide. Screenshot\u00a0Machine advertises 99.99% uptime on its SLA page, which is a strong availability\u00a0commitment.`
+    text: `Microlink commits to 99.9% uptime on paid plans. Requests are served from ${CDN_EDGES} Cloudflare edge nodes worldwide. Screenshot\u00a0Machine advertises 99.99% uptime on its SLA page, which is a strong availability\u00a0commitment.`
   }
 ]
 

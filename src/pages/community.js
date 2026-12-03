@@ -9,7 +9,7 @@ import { layout, theme } from 'theme'
 import React from 'react'
 
 export const Head = () => (
-  <Meta description='Direct support via chat with guaranteed response from exclusive top-tier engineers.' />
+  <Meta description='Direct support via chat with the engineers who build Microlink.' />
 )
 
 const CommunityPage = () => (
@@ -30,8 +30,7 @@ const CommunityPage = () => (
           maxWidth: layout.small
         })}
       >
-        Direct support via chat with guaranteed response from exclusive top-tier
-        engineers.
+        Direct support via chat with the engineers who build Microlink.
       </Caption>
 
       <Text css={theme({ maxWidth: layout.small, marginTop: 4 })}>

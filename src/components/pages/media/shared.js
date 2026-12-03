@@ -53,7 +53,7 @@ export const TIMINGS = {
   stats: [
     { healthcheckKey: 'video', label: 'P95 video response' },
     { healthcheckKey: 'audio', label: 'P95 audio response' },
-    { value: '99.9', unit: '%', label: 'SLA Guaranteed' }
+    { value: '99.9', unit: '%', label: 'SLA on paid plans' }
   ]
 }
 
@@ -102,7 +102,7 @@ export const CAPABILITIES = {
   ]
 }
 
-export const PRICING_CAPTION = `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card. Paid plans add volume and production controls.`
+export const PRICING_CAPTION = `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Paid plans add volume and production controls.`
 
 export const CTA = {
   outcome: 'getting playable files back in seconds',

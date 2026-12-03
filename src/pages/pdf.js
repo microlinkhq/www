@@ -24,7 +24,7 @@ const FEATURES = [
   {
     title: 'Enterprise-Grade Reliability',
     description:
-      'Production-ready HTML to PDF service at scale. Handle millions of documents with 99.9% uptime SLA and guaranteed performance for business-critical workflows.'
+      'Production-ready HTML to PDF service at scale. Handle millions of documents with a 99.9% uptime SLA on paid plans for business-critical workflows.'
   },
   {
     title: 'Generous Free Tier',

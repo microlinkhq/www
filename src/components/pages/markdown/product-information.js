@@ -210,8 +210,8 @@ export const getFaqQuestions = () => {
         <>
           <div>
             Yes. Sign up for a free API key: {FREE_PLAN_REQUESTS_PER_DAY}
-            &nbsp;requests per day with every Pro feature, no credit card. Call
-            the endpoint with the key and get clean markdown back.
+            &nbsp;requests per day with proxy, headers and ttl, no credit card.
+            Call the endpoint with the key and get clean markdown back.
           </div>
           <div>
             For production workloads that need higher volume and priority

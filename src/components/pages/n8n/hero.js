@@ -39,7 +39,7 @@ const HERO_FEATURES = [
   },
   {
     title: 'No key to start',
-    description: `Credentials are optional: without one, the node calls the free endpoint. A free API key gives ${FREE_PLAN_REQUESTS_PER_DAY} requests a day with every Pro feature.`,
+    description: `Credentials are optional: without one, the node calls the free endpoint. A free API key gives ${FREE_PLAN_REQUESTS_PER_DAY} requests a day with proxy, headers and ttl.`,
     icon: <LockOpen {...featureIconProps} aria-hidden='true' />
   },
   {

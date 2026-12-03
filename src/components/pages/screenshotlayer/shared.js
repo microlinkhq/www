@@ -249,14 +249,14 @@ export const FAQ_ITEMS = [
   {
     question:
       'Is there a free Screenshotlayer alternative with more room to test?',
-    text: `Yes. Microlink’s free plan is ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with every Pro feature included: proxy, PDF, metadata and browser automation. Screenshotlayer’s free plan is ${COMPETITOR_FREE_VOLUME} screenshots per\u00a0month.`,
+    text: `Yes. Microlink’s free plan is ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with proxy, headers and ttl included, plus PDF, metadata and browser automation. Screenshotlayer’s free plan is ${COMPETITOR_FREE_VOLUME} screenshots per\u00a0month.`,
     answer: (
       <>
         <div>
           Yes. Microlink’s free plan is{' '}
           <b>{FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests/day</b>, renews daily,
-          no credit card, with every Pro feature included: proxy, PDF, metadata
-          and browser&nbsp;automation.
+          no credit card, with proxy, headers and ttl included, plus PDF,
+          metadata and browser&nbsp;automation.
         </div>
         <div>
           Screenshotlayer’s free plan is{' '}
@@ -547,7 +547,8 @@ const WHY_SWITCH_ITEMS = [
           {FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit
           card
         </b>
-        , with every Pro feature: proxy, PDF, metadata, and browser automation.
+        , with proxy, headers and ttl, plus PDF, metadata, and browser
+        automation.
       </>
     )
   },

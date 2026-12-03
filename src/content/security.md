@@ -32,7 +32,7 @@ For more information about our data processing practices, please see our [Data P
 
 **API Security**
 
-- API key authentication required for all requests.
+- API key authentication on the pro endpoint; keyless requests are limited per IP.
 - Rate limiting and abuse prevention.
 - Request validation and comprehensive logging.
 

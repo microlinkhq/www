@@ -198,7 +198,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is Microlink open source?',
-    text: 'The core is. Metascraper (metadata extraction), MQL (the query language), and Browserless (the headless browser layer) are all published on GitHub under the MIT license. The hosted API at microlink.io bundles those components with managed proxies, antibot tooling, edge caching, and a 99.9% SLA. Embedly’s pipeline is fully proprietary\u00a0today.',
+    text: 'The core is. Metascraper (metadata extraction), MQL (the query language), and Browserless (the headless browser layer) are all published on GitHub under the MIT license. The hosted API at microlink.io bundles those components with managed proxies, antibot tooling, edge caching, and a 99.9% SLA on paid plans. Embedly’s pipeline is fully proprietary\u00a0today.',
     answer: (
       <>
         <div>
@@ -210,7 +210,8 @@ export const FAQ_ITEMS = [
         <div>
           The hosted API at <Link href='/'>microlink.io</Link> bundles those
           components with managed proxies, antibot tooling, edge caching, and a
-          99.9% SLA. Embedly’s pipeline is fully proprietary&nbsp;today.
+          99.9% SLA on paid plans. Embedly’s pipeline is fully
+          proprietary&nbsp;today.
         </div>
       </>
     )
@@ -388,8 +389,9 @@ const WHY_SWITCH_ITEMS = [
         Embedly’s pricing page lists <b>no free plan</b>: the API plan starts at
         ${COMPETITOR_PRICE}/month. Microlink’s free tier is{' '}
         <b>{FREE_PLAN_REQUESTS_PER_DAY} requests/day</b>, renews daily, no
-        credit card, with every Pro feature on the same edge network as paid
-        plans. Low&#8209;volume integrations can run on it in&nbsp;production.
+        credit card, with proxy, headers and ttl on the same edge network as
+        paid plans. Low&#8209;volume integrations can run on it
+        in&nbsp;production.
       </>
     )
   },
