@@ -111,10 +111,11 @@ Keep every repeat identical to the first request: the same parameters, `detach` 
 
 ## Handle the result
 
-The first answer that is not `202`, a `503` `EDETACHQUEUE` or a `429` `ECONCURRENCY` ends the loop:
+The first answer that is not `202`, a `503` `EDETACHQUEUE` or a throttled `429` `ECONCURRENCY` ends the loop:
 
 - `200` is the same response you would get without `detach`.
 - A `429` [ERATE](/docs/api/basics/error-codes#erate), `401` or `403` is about your key or quota, not the request. The request keeps running, and its answer waits for you.
+- A `429` [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) whose `data` names `function` is not a throttle: it is the error the request ended with, so the loop stops on it.
 - Any other status is the error the request ended with, in the usual [error format](/docs/api/basics/error-codes). `mql` throws, like any other failed request. Some errors carry their own `Retry-After`, such as [EUNREACHABLE](/docs/api/basics/error-codes#eunreachable); the loop still stops there, because repeating the same request returns the same error.
 
 A request that ends in a `408`, `424`, `429` or `5xx` status is tried up to 3 times in all before its error is kept. The answer, a result or an error, stays the answer to that request for {DETACHED_RESULT_HOURS} hours. To run it again sooner, change its [timeout](/docs/api/parameters/timeout) or, on pro, its [cacheKey](/docs/api/parameters/cacheKey).
