@@ -31,6 +31,11 @@ export const withContentHeightProbe = html => {
 export const previewFrameHeight = (fullPage, measuredHeight, presetHeight) =>
   fullPage && measuredHeight ? measuredHeight : presetHeight
 
+export const previewFitSize = (fullPage, width, height) => ({
+  width,
+  height: fullPage ? null : height
+})
+
 export const listenForPreviewHeight = fullPage => Boolean(fullPage)
 
 export const readPreviewHeight = (event, frameWindow) => {
@@ -97,7 +102,7 @@ const LivePreview = ({ html, options, bounds, isLoading }) => {
   }, [fullPage, source])
 
   const frameHeight = previewFrameHeight(fullPage, measuredHeight, height)
-  const scale = fitScale({ width, height: fullPage ? null : height }, bounds)
+  const scale = fitScale(previewFitSize(fullPage, width, height), bounds)
 
   return (
     <Box

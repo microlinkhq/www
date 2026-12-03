@@ -4,6 +4,7 @@ import { ServerLocation } from '@gatsbyjs/reach-router'
 import { ThemeProvider } from 'styled-components'
 import { describe, expect, test } from 'vitest'
 
+import { ErrorModal } from '../../../../../../src/components/patterns/ApiError/ErrorModal'
 import themeSpec from '../../../../../../src/theme'
 
 import {
@@ -12,6 +13,7 @@ import {
   OutputPane,
   PREVIEW_HEIGHT_SOURCE,
   listenForPreviewHeight,
+  previewFitSize,
   previewFrameHeight,
   readPreviewHeight,
   statusMessage,
@@ -63,6 +65,22 @@ describe('previewFrameHeight', () => {
   })
 })
 
+describe('previewFitSize', () => {
+  test('fit height drops the viewport height so the preview fits by width', () => {
+    expect(previewFitSize(true, 1200, 630)).toEqual({
+      width: 1200,
+      height: null
+    })
+  })
+
+  test('a fixed frame keeps its height', () => {
+    expect(previewFitSize(false, 1200, 630)).toEqual({
+      width: 1200,
+      height: 630
+    })
+  })
+})
+
 describe('listenForPreviewHeight', () => {
   test('listens only while fit height is on', () => {
     expect(listenForPreviewHeight(true)).toBe(true)
@@ -79,6 +97,10 @@ describe('readPreviewHeight', () => {
 
   test('reads a height posted by the preview frame', () => {
     expect(readPreviewHeight(message(240.2), frame)).toBe(241)
+  })
+
+  test('caps a height that would blow up the page', () => {
+    expect(readPreviewHeight(message(50000), frame)).toBe(20000)
   })
 
   test('ignores another window, another source, and a non positive height', () => {
@@ -191,6 +213,13 @@ describe('OutputPane', () => {
     )
   })
 
+  test('a retryable error without a handler has no retry button', () => {
+    const markup = render({
+      error: { code: 'EFATAL', message: 'The browser crashed.' }
+    })
+    expect(markup).not.toContain('Try again')
+  })
+
   test('an error that should not be retried has no retry button', () => {
     const markup = render({
       error: { code: 'EHTMLTOOLARGE', message: 'too big' },
@@ -205,6 +234,27 @@ describe('OutputPane', () => {
       onRetry: () => {}
     })
     expect(markup).toContain('Daily limit reached')
+    expect(markup).not.toContain('Try again')
+  })
+
+  test('a rate limit without a source stays an error, not an upgrade', () => {
+    const markup = renderToStaticMarkup(
+      createElement(
+        ServerLocation,
+        { url: '/tools/html-to-image' },
+        createElement(
+          ThemeProvider,
+          { theme: themeSpec },
+          createElement(ErrorModal, {
+            error: { code: 'ERATE', message: 'limited' },
+            setError: () => {},
+            errorModalRef: { current: null },
+            onRetry: () => {}
+          })
+        )
+      )
+    )
+    expect(markup).not.toContain('Daily limit reached')
     expect(markup).not.toContain('Try again')
   })
 

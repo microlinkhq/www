@@ -89,8 +89,7 @@ export const ErrorModal = ({
   source
 }) => {
   const upgradeCode = source ? upgradeCodeFor(error) : null
-  const showRetry =
-    !upgradeCode && Boolean(onRetry) && getErrorMeta(error?.code).showRetry
+  const showRetry = Boolean(onRetry) && getErrorMeta(error?.code).showRetry
 
   return (
     <ErrorModalOverlay

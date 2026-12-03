@@ -197,6 +197,10 @@ describe('html to image page', () => {
     expect(example.function).toContain('page.setContent(markup)')
   })
 
+  test('the tool section can take focus after a template is chosen', () => {
+    expect(pageMarkup()).toContain('id="tool" tabindex="-1"')
+  })
+
   test('no em dash in the page copy, title, description or schema', () => {
     const { title, description, structured } = metaProps()
     expect(textOf(pageMarkup())).not.toContain(EM_DASH)

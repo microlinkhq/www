@@ -194,7 +194,9 @@ describe('renderHtml', () => {
 })
 
 describe('RENDER_FUNCTION', () => {
-  const run = async params => {
+  const run = async (params, measurement) => {
+    const measured =
+      measurement && 'height' in measurement ? measurement.height : 180
     const render = runInNewContext(`(${RENDER_FUNCTION})`, {
       require: createRequire(import.meta.url),
       Buffer
@@ -209,7 +211,7 @@ describe('RENDER_FUNCTION', () => {
       setContent: html => (calls.html = html),
       evaluate: () => {
         evaluations += 1
-        return evaluations === 1 ? undefined : 180
+        return evaluations === 1 ? undefined : measured
       },
       screenshot: options => (calls.screenshot = options)
     }
@@ -239,6 +241,18 @@ describe('RENDER_FUNCTION', () => {
       expect(viewports).toHaveLength(1)
     }
   )
+
+  test('a missing or empty measurement still opens a viewport', async () => {
+    expect(
+      (await run({ fullPage: true }, { height: undefined })).viewports[1].height
+    ).toBe(1)
+    expect(
+      (await run({ fullPage: true }, { height: 0 })).viewports[1].height
+    ).toBe(1)
+    expect(
+      (await run({ fullPage: true }, { height: -20 })).viewports[1].height
+    ).toBe(1)
+  })
 
   test('reads numeric options sent as strings', async () => {
     const { viewport } = await run({ width: '640', height: '400', scale: '2' })
