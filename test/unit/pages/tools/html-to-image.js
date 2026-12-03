@@ -97,7 +97,6 @@ describe('html to image page', () => {
     expect(markup).toMatch(
       /<textarea[^>]*id="html-to-image-source"[^>]*aria-label="HTML and CSS"/
     )
-    expect(markup).toContain('index.html')
     const buttons = markup.match(/<button[^>]*>.*?<\/button>/gs) ?? []
     expect(
       buttons.filter(button => /Generate/.test(textOf(button)))

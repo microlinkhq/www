@@ -12,7 +12,7 @@ import { FORMAT_OPTIONS, SCALE_OPTIONS } from '../shared'
 import {
   COMPACT_FIELD_HEIGHT,
   CompactSelect,
-  MOBILE_SAFE_FONT_SIZE
+  quietControl
 } from './compact-select'
 
 const SIZE_FIELD_WIDTH = '72px'
@@ -30,18 +30,12 @@ const SizeField = ({ name, label, value, disabled, onChange }) => (
     disabled={disabled}
     onChange={event => onChange(name, event.target.value)}
     css={theme({
+      ...quietControl,
       width: SIZE_FIELD_WIDTH,
-      minHeight: COMPACT_FIELD_HEIGHT,
       px: 2,
-      fontFamily: 'sans',
-      fontSize: MOBILE_SAFE_FONT_SIZE,
-      color: 'black80',
-      bg: 'white',
-      border: 1,
-      borderColor: 'black10',
-      borderRadius: 2,
+      color: 'black',
+      bg: 'gray1',
       fontVariantNumeric: 'tabular-nums',
-      '&:focus-visible': { outline: '2px solid', outlineColor: 'link' },
       '&:disabled': { color: 'black40', bg: 'gray0' }
     })}
   />
@@ -108,10 +102,14 @@ export const OutputBar = ({ options, changeOption }) => (
           alignItems: 'center',
           gap: 1,
           minHeight: COMPACT_FIELD_HEIGHT,
+          px: 2,
+          borderRadius: 2,
           fontSize: 0,
           fontFamily: 'sans',
-          color: 'black80',
-          cursor: 'pointer'
+          fontWeight: 'bold',
+          color: 'black60',
+          cursor: 'pointer',
+          '&:hover': { color: 'black', bg: 'gray1' }
         })}
       >
         <input

@@ -10,10 +10,11 @@ import styled from 'styled-components'
 import { theme } from 'theme'
 
 import Box from 'components/elements/Box'
-import { Button } from 'components/elements/Button/Button'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { useMounted } from 'components/hook/use-mounted'
+import { IconButton } from 'components/pages/editor/chrome'
+import { IconPlay } from 'components/pages/editor/icons'
 import {
   Pane,
   PaneBar,
@@ -22,7 +23,6 @@ import {
 } from 'components/pages/editor/pane'
 
 import { TEMPLATES } from '../templates'
-import { HTML_EDITOR_PATH } from '../shared'
 import { CompactSelect, MOBILE_SAFE_FONT_SIZE } from './compact-select'
 
 const HtmlEditor = lazy(() => import('./html-editor'))
@@ -62,25 +62,6 @@ const generateOnShortcut = onSubmit => event => {
   event.preventDefault()
   onSubmit()
 }
-
-const FileName = () => (
-  <Text
-    as='span'
-    css={theme({
-      display: ['none', 'inline-block', 'inline-block', 'inline-block'],
-      fontFamily: 'mono',
-      fontSize: 0,
-      fontWeight: 'bold',
-      color: 'black',
-      bg: 'gray1',
-      borderRadius: 2,
-      px: 3,
-      py: 2
-    })}
-  >
-    {HTML_EDITOR_PATH}
-  </Text>
-)
 
 const TemplatePicker = ({ template, onPick }) => (
   <CompactSelect
@@ -219,12 +200,16 @@ export const SourcePane = ({
         <Flex
           css={theme({ alignItems: 'center', gap: 2, flex: 1, minWidth: 0 })}
         >
-          <FileName />
           <TemplatePicker template={template} onPick={pickTemplate} />
         </Flex>
-        <Button variant='featured' loading={isLoading} onClick={generate}>
-          Generate
-        </Button>
+        <IconButton
+          onClick={generate}
+          disabled={isLoading}
+          aria-busy={isLoading}
+        >
+          <IconPlay />
+          {isLoading ? 'Generating…' : 'Generate'}
+        </IconButton>
       </PaneBar>
       <PaneBody>
         <Editor

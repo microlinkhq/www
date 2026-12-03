@@ -12,14 +12,24 @@ export const COMPACT_FIELD_HEIGHT = [
 
 export const MOBILE_SAFE_FONT_SIZE = [1, 0, 0, 0]
 
+export const quietControl = {
+  minHeight: COMPACT_FIELD_HEIGHT,
+  fontFamily: 'sans',
+  fontSize: MOBILE_SAFE_FONT_SIZE,
+  fontWeight: 'bold',
+  bg: 'transparent',
+  color: 'black60',
+  border: 0,
+  borderRadius: 2,
+  '&:hover': { color: 'black', bg: 'gray1' },
+  '&:focus-visible': { outline: '2px solid', outlineColor: 'link' }
+}
+
 export const CompactSelect = styled(Select)(
   theme({
+    ...quietControl,
     width: 'auto',
-    minHeight: COMPACT_FIELD_HEIGHT,
     py: 0,
-    fontFamily: 'sans',
-    fontSize: MOBILE_SAFE_FONT_SIZE,
-    color: 'black80',
-    borderRadius: 2
+    boxShadow: 'none'
   })
 )
