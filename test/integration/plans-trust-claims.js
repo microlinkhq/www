@@ -60,8 +60,7 @@ const WRONG_CLAIMS = {
     String.raw`\bAPI key authentication required for all requests\b`
   ],
   'x-api-header-* forwarding is paid only': [
-    String.raw`\bx-api-header-\*[^.]{0,60}\bis a Pro capability\b`,
-    String.raw`\bBoth approaches require a PRO plan\b`
+    String.raw`\bx-api-header-\*[^.]{0,60}\bis a Pro capability\b`
   ],
   'priority rendering exists': [String.raw`\bpriority rendering\b`],
   'the testimonials are placeholders': [
@@ -149,17 +148,26 @@ describe('the claim check', () => {
     'Every account gets a free API key with every feature included.',
     'Volume. The free API key already includes every feature, such as',
     'Every plan, free included, unlocks the same toolbox.',
+    "'Every feature on the free API\\u00a0key.'",
+    'so the free\n        tier covers the whole&nbsp;API.',
     "<Stat value='641M+'>requests last month</Stat>",
     'Microlink handles +700M requests every month.',
     "{ value: '99.9', unit: '%', label: 'SLA Guaranteed' }",
+    "{['SLA', 'Guaranteed'].map(children => (",
+    '& SLA guarantees',
+    "{ value: '99.9%', name: 'Uptime' }",
+    "{ value: '99.9%', label: 'uptime' },",
     'and every plan ships with a <b>99.9% uptime SLA</b>.',
     'a 99.9% uptime SLA and guaranteed performance for business-critical',
     'Microlink guarantees 99.9% uptime backed by a formal SLA.',
-    'Custom volume discounts are negotiated on Enterprise.',
+    'Volume discounts are negotiated per contract.',
+    'with custom volume discounts as your usage grows.',
+    'Do you offer annual billing or volume discounts?',
     "sku: 'enterprise', name: 'Enterprise', price: '500',",
     'SOC 2 compliant infrastructure protecting your performance data.',
     'Microlink does not store the body of the pages it fetches',
-    'Direct support via chat with guaranteed response from exclusive top-tier engineers.',
+    'Direct support via chat with guaranteed response.',
+    'Support from exclusive top-tier engineers.',
     '- API key authentication required for all requests.',
     'Forwarding x-api-header-* secrets to the target fetch is a Pro capability',
     'Both approaches require a <ProBadge /> plan.',
