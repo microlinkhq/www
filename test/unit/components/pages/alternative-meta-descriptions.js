@@ -9,10 +9,15 @@ const ALTERNATIVE_PAGES = [
   'clearbit',
   'cloudflare',
   'context-dev',
+  'convertapi',
+  'docraptor',
   'embedly',
   'firecrawl',
+  'gotenberg',
   'iframely',
   'jina-reader',
+  'pdfcrowd',
+  'pdfshift',
   'playwright',
   'puppeteer',
   'scraperapi',
@@ -28,7 +33,7 @@ const ALTERNATIVE_PAGES = [
 ]
 
 const modules = import.meta.glob(
-  '../../../../src/components/pages/{apiflash,browserbase,clearbit,cloudflare,context-dev,embedly,firecrawl,iframely,jina-reader,playwright,puppeteer,scraperapi,scrapingbee,screenshotapi,screenshotlayer,screenshotmachine,screenshotone,serpapi,thumio,url2png,urlbox}/shared.js',
+  '../../../../src/components/pages/{apiflash,browserbase,clearbit,cloudflare,context-dev,convertapi,docraptor,embedly,firecrawl,gotenberg,iframely,jina-reader,pdfcrowd,pdfshift,playwright,puppeteer,scraperapi,scrapingbee,screenshotapi,screenshotlayer,screenshotmachine,screenshotone,serpapi,thumio,url2png,urlbox}/shared.js',
   { eager: true }
 )
 

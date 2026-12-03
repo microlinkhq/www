@@ -5,6 +5,9 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import ArrowLink from 'components/patterns/ArrowLink'
 import { Subhead, Caption } from './shared'
+import { MICROLINK_PDF_OFFER, MICROLINK_PDF_PER_THOUSAND } from './alternative'
+
+export const PDF_APIS_COMPARISON_HREF = '/blog/best-html-to-pdf-apis'
 
 const speedLineAnim = keyframes`
   from { transform: translateX(-200px); opacity: 1; }
@@ -27,9 +30,9 @@ const SpeedLine = styled('div')`
   }
 `
 
-export const Benchmark = () => (
+export const PricePerDocument = () => (
   <section
-    id='benchmark'
+    id='price-per-document'
     css={theme({
       position: 'relative',
       overflow: 'hidden',
@@ -190,9 +193,9 @@ export const Benchmark = () => (
           textAlign: 'center'
         })}
       >
-        A URL to PDF API{' '}
+        One request per PDF{' '}
         <span css={theme({ display: 'block', color: 'white60' })}>
-          built for production workloads
+          whatever it weighs
         </span>
       </Subhead>
       <Caption
@@ -204,19 +207,21 @@ export const Benchmark = () => (
           px: [4, 4, 4, 0]
         })}
       >
-        Optimized Chromium infrastructure with global edge caching.
+        A one-page receipt and a photo-heavy report cost the same.
         <br />
-        Cached documents return from the edge without rendering the page again.
+        {MICROLINK_PDF_OFFER} a month on Pro, about $
+        {MICROLINK_PDF_PER_THOUSAND} per 1,000, with no rate limit on paid
+        plans.
       </Caption>
       <ArrowLink
-        href='/docs/guides/pdf'
+        href={PDF_APIS_COMPARISON_HREF}
         css={theme({
           fontSize: ['22px', '24px', '26px', '26px'],
           color: 'white'
         })}
         style={{ color: 'white' }}
       >
-        Read the PDF guides
+        Compare HTML to PDF APIs
       </ArrowLink>
     </Flex>
   </section>

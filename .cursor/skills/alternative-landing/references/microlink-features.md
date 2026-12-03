@@ -12,6 +12,7 @@ These are the confirmed Microlink capabilities. Use these capabilities when buil
 - Full-page screenshots
 - Element-level capture (CSS selector)
 - PDF generation
+- Office documents to PDF and screenshot (a .docx, .xlsx or .pptx URL with `pdf` or `screenshot`; verified in production 2026-12-03)
 - HTML rendering
 - Animated GIF output / Animated screenshots
 - Video output (page content)
@@ -35,7 +36,7 @@ These are the confirmed Microlink capabilities. Use these capabilities when buil
 - Signed request URLs
 - Built-in response cache
 - Custom proxy support
-- Built-in proxy (auto-rotating residential, on by default)
+- Built-in proxy (auto-rotating residential, on by default for HTML fetches only; screenshots and PDFs use a proxy only when the caller sets one, per `src/extract/session-options.js` in the API and `docs/guides/what-is-microlink.md`)
 - Proxy geolocation: pick the exit country (181 countries; pages keep it as a `PROXY_COUNTRIES` constant)
 - Antibot detection (30+ providers: Cloudflare, DataDome, Akamai, etc.)
 
@@ -98,7 +99,7 @@ Wording that stays identical on every page:
 
 - "No rate limit on paid plans"
 - Free plan: "<FREE_PLAN_REQUESTS_PER_DAY> requests/day, renews daily, no credit card"
-- A built-in rotating proxy, on by default
+- A built-in rotating proxy, on by default for HTML fetches (not for screenshots or PDFs)
 - 99.9% SLA, open-source core (MIT: Metascraper, MQL, Browserless)
 
 Never claim volume discounts (only 10% off annual billing) and never publish an enterprise price.

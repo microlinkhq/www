@@ -9,9 +9,13 @@ const MIGRATED_PAGES = [
   'apiflash',
   'cloudflare',
   'context-dev',
+  'convertapi',
+  'docraptor',
   'embedly',
   'firecrawl',
   'iframely',
+  'pdfcrowd',
+  'pdfshift',
   'screenshotapi',
   'screenshotlayer',
   'screenshotmachine',
@@ -22,7 +26,7 @@ const MIGRATED_PAGES = [
 ]
 
 const modules = import.meta.glob(
-  '../../../../src/components/pages/{apiflash,cloudflare,context-dev,embedly,firecrawl,iframely,screenshotapi,screenshotlayer,screenshotmachine,screenshotone,thumio,url2png,urlbox}/shared.js',
+  '../../../../src/components/pages/{apiflash,cloudflare,context-dev,convertapi,docraptor,embedly,firecrawl,iframely,pdfcrowd,pdfshift,screenshotapi,screenshotlayer,screenshotmachine,screenshotone,thumio,url2png,urlbox}/shared.js',
   { eager: true }
 )
 

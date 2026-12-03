@@ -79,6 +79,21 @@ export const FAQ_ITEMS = [
     )
   },
   {
+    question: 'Which HTML to PDF API is the best?',
+    text: 'It depends on where your documents come from. Our comparison of the best HTML to PDF APIs in 2026 puts five hosted APIs and one self-hosted server side by side on price per 1,000 and billing unit, and says which one fits raw HTML, office files, PDF/A or print typography.',
+    answer: (
+      <div>
+        It depends on where your documents come from.{' '}
+        <Link href='/blog/best-html-to-pdf-apis'>
+          Best HTML to PDF APIs in 2026
+        </Link>{' '}
+        puts five hosted APIs and one self-hosted server side by side on price
+        per 1,000 and billing unit, and says which one fits raw HTML, office
+        files, PDF/A or print typography.
+      </div>
+    )
+  },
+  {
     question: 'Can I test it against my own URLs before paying?',
     text: `Yes. A free API key gives ${FREE_PLAN_REQUESTS_PER_DAY} requests a day with every Pro feature and no credit card, and ${KEYLESS_REQUESTS_PER_DAY} requests a day work with no key at all.`
   },

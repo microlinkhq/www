@@ -5,6 +5,12 @@ import LineBreak from 'components/elements/LineBreak'
 import Faq from 'components/patterns/Faq/Faq'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import {
+  MICROLINK_PDF_OFFER,
+  MICROLINK_PDF_PER_THOUSAND,
+  OFFICE_FIDELITY
+} from './alternative'
+import { PDF_APIS_COMPARISON_HREF } from './price-per-document'
 
 export const ProductInformation = () => (
   <Faq
@@ -41,8 +47,8 @@ export const ProductInformation = () => (
               <Link href='/docs/guides/pdf/embedding'>
                 PDF document directly
               </Link>{' '}
-              the easiest way to convert any public URL to PDF without
-              maintaining <Link href='https://pptr.dev/'>Puppeteer</Link> or{' '}
+              a simple way to convert any public URL to PDF without maintaining{' '}
+              <Link href='https://pptr.dev/'>Puppeteer</Link> or{' '}
               <Link href='https://playwright.dev/'>Playwright</Link> on your own
               servers.
             </div>
@@ -78,6 +84,44 @@ export const ProductInformation = () => (
               developing. Try it instantly in the{' '}
               <Link href='/tools/website-to-pdf'>PDF playground</Link> or point
               your code at the endpoint and begin converting.
+            </div>
+          </>
+        )
+      },
+      {
+        question: 'How much does each PDF cost?',
+        answer: (
+          <>
+            <div>
+              Every PDF is one request, whatever it weighs.{' '}
+              {MICROLINK_PDF_OFFER} a month on <Link href='/#pricing'>Pro</Link>{' '}
+              comes to about ${MICROLINK_PDF_PER_THOUSAND} per 1,000 PDFs, with
+              no rate limit on paid plans.
+            </div>
+            <div>
+              A very long document can fail to render within the request
+              timeout. Microlink then answers with an EPDFTOOLARGE error, and a
+              smaller pdf.scale or a shorter page can fix it.
+            </div>
+            <div>
+              See how that compares with other providers in our{' '}
+              <Link href={PDF_APIS_COMPARISON_HREF}>
+                HTML to PDF API comparison
+              </Link>
+              .
+            </div>
+          </>
+        )
+      },
+      {
+        question: 'Can I convert Word, Excel and PowerPoint files to PDF?',
+        answer: (
+          <>
+            <div>
+              Yes. Pass the URL of a .docx, .xlsx or .pptx file with the same{' '}
+              <Link href='/docs/api/parameters/pdf'>pdf parameter</Link> and
+              Microlink returns the document as a PDF, one request each.{' '}
+              {OFFICE_FIDELITY}
             </div>
           </>
         )
@@ -167,7 +211,7 @@ export const ProductInformation = () => (
             </div>
             <div>
               Microlink is built to handle complex, dynamic SPA rendering and
-              produce pixel-perfect PDF documents from any public URL.
+              produce accurate PDF documents from any public URL.
             </div>
           </>
         )
@@ -178,9 +222,9 @@ export const ProductInformation = () => (
           <>
             <div>
               We guarantee <Link href='/enterprise'>enterprise-grade</Link>{' '}
-              reliability with a 99.9% uptime SLA. Every request runs in an
-              isolated browser context to guarantee security and avoid
-              shared-state leaks. Check real-time availability on the{' '}
+              reliability with a 99.9% uptime SLA. Every request runs in its own
+              browser context, so pages never share cookies or storage. Check
+              real-time availability on the{' '}
               <Link href='/status'>status page</Link>. Need to generate PDFs
               from{' '}
               <Link href='/docs/guides/pdf/private-pages'>

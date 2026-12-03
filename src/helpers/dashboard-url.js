@@ -33,6 +33,14 @@ const SCREENSHOT_COMPETITORS = [
   'urlbox'
 ]
 
+const PDF_COMPETITORS = [
+  'convertapi',
+  'docraptor',
+  'gotenberg',
+  'pdfcrowd',
+  'pdfshift'
+]
+
 export const PATH_PRODUCTS = {
   screenshot: [
     '/screenshot',
@@ -50,7 +58,8 @@ export const PATH_PRODUCTS = {
     '/extensions/chrome/website-pdf',
     '/use-cases/website-to-pdf',
     '/docs/guides/pdf',
-    '/docs/api/parameters/pdf'
+    '/docs/api/parameters/pdf',
+    ...PDF_COMPETITORS.map(slug => `/alternative/${slug}`)
   ],
   metadata: [
     '/metadata',

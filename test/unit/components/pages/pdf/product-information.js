@@ -4,6 +4,11 @@ import { describe, expect, test, vi } from 'vitest'
 
 import { ProductInformation } from '../../../../../src/components/pages/pdf/product-information'
 import toPlainText from '../../../../../src/components/patterns/Faq/to-plain-text'
+import {
+  MICROLINK_PDF_OFFER,
+  MICROLINK_PDF_PER_THOUSAND,
+  OFFICE_FIDELITY
+} from '../../../../../src/components/pages/pdf/alternative'
 
 vi.mock('components/elements/Link', () => ({
   Link: ({ href, children }) => createElement('a', { href }, children)
@@ -59,7 +64,7 @@ describe('pdf page FAQ', () => {
         answerTo('Do I need to manage my own Headless Chrome instances?')
       )
     ).toContain(
-      'the easiest way to convert any public URL to PDF without maintaining Puppeteer or Playwright on your own servers.'
+      'a simple way to convert any public URL to PDF without maintaining Puppeteer or Playwright on your own servers.'
     )
   })
 
@@ -81,10 +86,33 @@ describe('pdf page FAQ', () => {
       'Yes. Run your own JavaScript in the page with the scripts parameter, or use native parameters for page preparation to scroll, click, wait for selectors, and inject custom CSS before PDF generation.'
     )
     expect(domText).toContain(
-      'Microlink is built to handle complex, dynamic SPA rendering and produce pixel-perfect PDF documents from any public URL.'
+      'Microlink is built to handle complex, dynamic SPA rendering and produce accurate PDF documents from any public URL.'
     )
     expect(html).toContain('href="/docs/guides/pdf/page-preparation"')
     expect(html).toContain('href="/docs/api/parameters/scripts"')
     expect(html).not.toContain('href="/docs/guides/function"')
+  })
+
+  test('the price answer bills one request per PDF from the default plan', () => {
+    const text = toPlainText(answerTo('How much does each PDF cost?'))
+    expect(text).toContain('Every PDF is one request, whatever it weighs.')
+    expect(text).toContain(
+      `${MICROLINK_PDF_OFFER} a month on Pro comes to about $${MICROLINK_PDF_PER_THOUSAND} per 1,000 PDFs`
+    )
+  })
+
+  test('the office answer names the three formats', () => {
+    const text = toPlainText(
+      answerTo('Can I convert Word, Excel and PowerPoint files to PDF?')
+    )
+    expect(text).toContain('.docx, .xlsx or .pptx')
+    expect(text).toContain(OFFICE_FIDELITY)
+  })
+
+  test('the price answer keeps a space between its two sentences', () => {
+    const markup = renderToStaticMarkup(
+      answerTo('How much does each PDF cost?')
+    )
+    expect(markup).toContain(`whatever it weighs. ${MICROLINK_PDF_OFFER}`)
   })
 })
