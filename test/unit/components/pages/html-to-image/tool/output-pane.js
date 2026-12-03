@@ -142,6 +142,8 @@ describe('withContentHeightProbe', () => {
     expect(fragment).toContain('marginBottom')
     expect(fragment).toContain('requestAnimationFrame')
     expect(fragment).toContain("tagName !== 'SCRIPT'")
+    expect(fragment).toContain('overflow')
+    expect(fragment).toContain('ResizeObserver')
   })
 })
 

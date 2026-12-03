@@ -206,6 +206,7 @@ describe('RENDER_FUNCTION', () => {
     })
     const calls = { viewports: [] }
     let evaluations = 0
+    let measures = 0
     const page = {
       setViewport: viewport => {
         calls.viewport = viewport
@@ -216,6 +217,12 @@ describe('RENDER_FUNCTION', () => {
         evaluations += 1
         if (evaluations === 1) return undefined
         if (measurement && measurement.live) return fn()
+        if (measurement && measurement.steps) {
+          const value =
+            measurement.steps[Math.min(measures, measurement.steps.length - 1)]
+          measures += 1
+          return value
+        }
         if (evaluations === 2) return measured
         return measurement && 'grown' in measurement
           ? measurement.grown
@@ -292,6 +299,47 @@ describe('RENDER_FUNCTION', () => {
     const { viewports } = await run({ fullPage: true }, { live: true })
     expect(viewports.at(-1).height).toBe(130)
     expect(viewports.at(-1).height).not.toBe(500)
+  })
+
+  test('fit height keeps measuring while the page grows, then stops', async () => {
+    const { viewports } = await run(
+      { fullPage: true },
+      { steps: [180, 300, 420] }
+    )
+    expect(viewports.at(-1).height).toBe(420)
+  })
+
+  test('fit height stops at 20000px instead of chasing a growing page', async () => {
+    const { viewports } = await run({ fullPage: true }, { height: 50000 })
+    expect(viewports.at(-1).height).toBe(20000)
+  })
+
+  test('content clipped by an ancestor does not extend the page', async () => {
+    const body = {
+      tagName: 'BODY',
+      parentElement: null,
+      getBoundingClientRect: () => ({ bottom: 36 })
+    }
+    const frame = {
+      tagName: 'DIV',
+      parentElement: body,
+      getBoundingClientRect: () => ({ bottom: 80 })
+    }
+    const clipped = {
+      tagName: 'SPAN',
+      parentElement: frame,
+      getBoundingClientRect: () => ({ bottom: 200 })
+    }
+    body.querySelectorAll = () => [frame, clipped]
+    vi.stubGlobal('document', { body })
+    vi.stubGlobal('window', { scrollY: 0 })
+    vi.stubGlobal('getComputedStyle', node => ({
+      marginBottom: '0',
+      overflow: node === frame ? 'hidden' : 'visible',
+      overflowY: 'visible'
+    }))
+    const { viewports } = await run({ fullPage: true }, { live: true })
+    expect(viewports.at(-1).height).toBe(80)
   })
 
   test('reads numeric options sent as strings', async () => {
