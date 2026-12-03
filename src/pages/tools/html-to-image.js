@@ -21,7 +21,7 @@ const HtmlToImagePage = () => (
   <Layout>
     <ToolHero
       title='HTML to image converter'
-      caption='Paste HTML and CSS, preview it live and download a PNG, JPG or WebP. Start from an Open Graph template or your own code.'
+      caption='Paste HTML and CSS, preview it live and download the image. Start from an Open Graph template or your own code.'
     />
     <HtmlToImageTool />
     <HowItWorks />
