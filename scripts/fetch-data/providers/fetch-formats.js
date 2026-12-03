@@ -28,6 +28,7 @@ const getConfidence = formats => {
       result => result !== undefined
     )
   )
+  if (results.length === 0) return { score: '0%' }
   const detected = results.filter(Boolean).length
   const result = (detected / results.length) * 100
   return { score: `${Math.round(result * 100) / 100}%` }
@@ -41,13 +42,12 @@ const getFileType = fileUrl => {
 
 const isDetected = value => value != null
 
-const NOT_MEASURED = {}
-
 const mediaOf = (type, data) =>
-  (MEASURED_TYPES.includes(type) ? data[type] : null) ?? NOT_MEASURED
+  MEASURED_TYPES.includes(type)
+    ? data[type] ?? MEASURED_TYPES.map(key => data[key]).find(Boolean)
+    : undefined
 
-const toFormat = (fileUrl, media) => {
-  const file = media ?? NOT_MEASURED
+const toFormat = (fileUrl, media = {}) => {
   const type = getFileType(fileUrl)
   const format = {
     url: fileUrl,
@@ -55,21 +55,13 @@ const toFormat = (fileUrl, media) => {
     type
   }
 
-  if (MEASURED_TYPES.includes(type) || isDetected(file.size)) {
-    format.size = isDetected(file.size)
+  if (MEASURED_TYPES.includes(type)) format.size = isDetected(media.size)
+  if (VISUAL_TYPES.includes(type)) {
+    format.height = isDetected(media.height)
+    format.width = isDetected(media.width)
   }
-
-  const isVisual = VISUAL_TYPES.includes(type)
-  if (isVisual || isDetected(file.height)) {
-    format.height = isDetected(file.height)
-  }
-  if (isVisual || isDetected(file.width)) {
-    format.width = isDetected(file.width)
-  }
-  if (type === 'image') format.palette = isDetected(file.palette)
-  if (TIMED_TYPES.includes(type) || isDetected(file.duration)) {
-    format.duration = isDetected(file.duration)
-  }
+  if (type === 'image') format.palette = isDetected(media.palette)
+  if (TIMED_TYPES.includes(type)) format.duration = isDetected(media.duration)
 
   return format
 }
@@ -97,14 +89,13 @@ const collectFormats = async () => {
           status: err.statusCode,
           message: err.message
         })
-        return null
+        return toFormat(fileUrl)
       }
     },
     { concurrency: 4 }
   )
 
-  const validResults = result.filter(Boolean)
-  return [getConfidence(validResults), sortBy(validResults, 'extension')]
+  return [getConfidence(result), sortBy(result, 'extension')]
 }
 
 module.exports = () =>

@@ -25,10 +25,12 @@ const API_FILES = {
     height: null,
     palette: ['#fff']
   },
-  'sample.pdf': { type: 'pdf' }
+  'sample.pdf': { type: 'pdf' },
+  'sample.webm': { type: 'webm', size: 500, duration: 4 },
+  'sample.mkv': null
 }
 
-const MEDIA_KEYS = { aac: 'audio', mp4: 'video', png: 'image' }
+const MEDIA_KEYS = { aac: 'audio', mp4: 'video', png: 'image', webm: 'audio' }
 
 const fileNameOf = fileUrl => fileUrl.replace(`${CDN}/`, '')
 
@@ -36,6 +38,7 @@ const createFakeClient = requests => ({
   request: async (fileUrl, options) => {
     requests.push({ fileUrl, options })
     const name = fileNameOf(fileUrl)
+    if (API_FILES[name] === null) throw new Error('EFATALCLIENT')
     const key = MEDIA_KEYS[name.split('.').pop()]
     return {
       data: key ? { [key]: API_FILES[name] } : { url: fileUrl },
@@ -101,7 +104,7 @@ describe('collectFormats', () => {
   })
 
   it('keeps a media file the API could not read, as not detected', () => {
-    expect(provider.toFormat(`${CDN}/sample.mp4`, null)).toMatchObject({
+    expect(provider.toFormat(`${CDN}/sample.mp4`)).toMatchObject({
       size: false,
       width: false,
       height: false,
@@ -112,9 +115,11 @@ describe('collectFormats', () => {
   it('links each format to the CDN file it tested', () => {
     expect(formats.map(({ url }) => url)).toEqual([
       `${CDN}/sample.aac`,
+      `${CDN}/sample.mkv`,
       `${CDN}/sample.mp4`,
       `${CDN}/sample.pdf`,
-      `${CDN}/sample.png`
+      `${CDN}/sample.png`,
+      `${CDN}/sample.webm`
     ])
   })
 
@@ -127,9 +132,22 @@ describe('collectFormats', () => {
 
   it('marks size as not applicable for files it cannot measure', () => {
     expect(formatOf('pdf')).not.toHaveProperty('size')
-    expect(provider.toFormat(`${CDN}/sample.pdf`, { size: 900 })).toMatchObject(
-      { size: true }
-    )
+  })
+
+  it('keeps a file whose request failed, as not detected', () => {
+    expect(formatOf('mkv')).toEqual({
+      url: `${CDN}/sample.mkv`,
+      extension: 'mkv',
+      type: 'video',
+      size: false,
+      height: false,
+      width: false,
+      duration: false
+    })
+  })
+
+  it('reads a media file the API filed under another media key', () => {
+    expect(formatOf('webm')).toMatchObject({ size: true, duration: true })
   })
 
   it('marks duration as not detected for a video that reports none', () => {
@@ -158,13 +176,11 @@ describe('collectFormats', () => {
   })
 
   it('scores the collected formats over applicable fields only', () => {
-    expect(score).toBe('90%')
+    expect(score).toBe('61.11%')
   })
 
-  it('counts dimensions a non-visual file does report', () => {
-    expect(
-      provider.toFormat(`${CDN}/sample.pdf`, { width: 612, height: 792 })
-    ).toMatchObject({ height: true, width: true })
+  it('scores 0% when no format has an applicable field', () => {
+    expect(provider.getConfidence([{}, {}])).toEqual({ score: '0%' })
   })
 
   it('ignores not applicable fields in the confidence score', () => {
