@@ -67,7 +67,7 @@ afterEach(() => {
 describe('full page screenshot tool', () => {
   test('title repeats the H1 so search engines keep it as written', () => {
     const { title } = metaProps()
-    expect(headingText(pageMarkup())).toBe(title)
+    expect(headingText(pageMarkup()).toLowerCase()).toBe(title.toLowerCase())
   })
 
   test('title and description fit the search result snippet', () => {

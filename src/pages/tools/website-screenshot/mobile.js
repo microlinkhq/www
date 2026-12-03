@@ -10,8 +10,6 @@ import microlink from 'helpers/microlink'
 import Box from 'components/elements/Box'
 import Caps from 'components/elements/Caps'
 import Container from 'components/elements/Container'
-import Flex from 'components/elements/Flex'
-import Heading from 'components/elements/Heading'
 import Input from 'components/elements/Input/Input'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
@@ -19,6 +17,7 @@ import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
+import { ToolHero } from 'components/pages/screenshot/tool/hero'
 import {
   ScreenshotExtensionBanner,
   ScreenshotExtensionPitch
@@ -715,35 +714,10 @@ const ScreenshotTool = () => {
 /* ─── Hero Section ─────────────────────────────────────── */
 
 const Hero = () => (
-  <Flex
-    as='section'
-    id='hero'
-    css={theme({
-      flexDirection: 'column',
-      alignItems: 'center',
-      pt: [1],
-      pb: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Heading
-      css={theme({
-        px: [3, 3],
-        maxWidth: layout.large
-      })}
-    >
-      Mobile website screenshot generator
-    </Heading>
-    <Caption
-      forwardedAs='h2'
-      css={theme({
-        pt: [2, 2, 3, 3],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      Take mobile screenshots of any website instantly.
-    </Caption>
-  </Flex>
+  <ToolHero
+    title='Mobile website screenshot'
+    caption='See any website on an iPhone, Pixel or Galaxy, in portrait or landscape.'
+  />
 )
 
 /* ─── How It Works ─────────────────────────────────────── */
@@ -1078,8 +1052,7 @@ const ProductInformation = () => (
 
 export const Head = () => (
   <Meta
-    title='Mobile Website Screenshot Generator — Free Online Tool'
-    noSuffix
+    title='Mobile Website Screenshot'
     description='Take full page screen capture mobile screenshots of any website. Test responsive designs across real device sizes. Free online tool + Screenshot API.'
     schemaType='SoftwareApplication'
     structured={[

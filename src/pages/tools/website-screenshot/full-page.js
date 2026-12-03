@@ -20,7 +20,6 @@ import Box from 'components/elements/Box'
 import Caps from 'components/elements/Caps'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
-import Heading from 'components/elements/Heading'
 import Input from 'components/elements/Input/Input'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
@@ -28,6 +27,7 @@ import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
+import { ToolHero } from 'components/pages/screenshot/tool/hero'
 import {
   SCREENSHOT_EXTENSION_URL,
   ScreenshotExtensionBanner,
@@ -642,37 +642,10 @@ const ScreenshotTool = () => {
 /* ─── Hero Section ─────────────────────────────────────── */
 
 const Hero = () => (
-  <Flex
-    as='section'
-    id='hero'
-    css={theme({
-      flexDirection: 'column',
-      alignItems: 'center',
-      pt: [1],
-      pb: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Heading
-      css={theme({
-        px: [3, 3],
-        maxWidth: layout.large
-      })}
-    >
-      Full Page Screenshot
-    </Heading>
-    <Caption
-      forwardedAs='h2'
-      css={theme({
-        pt: [2, 2, 3, 3],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      Paste any URL and get a pixel-perfect, full page screenshot of the entire
-      website. No extension to install, no software to download. Just results in
-      seconds.
-    </Caption>
-  </Flex>
+  <ToolHero
+    title='Full page screenshot'
+    caption='Paste a URL and get the whole page in one image, from header to footer.'
+  />
 )
 
 /* ─── How It Works ─────────────────────────────────────── */
