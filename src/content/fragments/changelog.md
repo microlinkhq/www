@@ -1,5 +1,7 @@
 ### December 2026
 
+- [Microlink Blog](/blog): Published [Introducing detach](/blog/introducing-detach).
+- [Microlink API](/docs/api/parameters/detach): Added [detach](/docs/api/parameters/detach), which queues a request, answers `202` while it runs with a 5 minute budget, and returns its result when you send the same request again. Added the [background requests](/docs/guides/common/background-requests) guide and the [EDETACHQUEUE](/docs/api/basics/error-codes#edetachqueue) and [EDETACHFAILED](/docs/api/basics/error-codes#edetachfailed) codes.
 - [Microlink API](/docs/api/basics/error-codes#eanimatedscreenshot): Added [EANIMATEDSCREENSHOT](/docs/api/basics/error-codes#eanimatedscreenshot) when an animated screenshot needs more time than the free plan allows.
 
 ### November 2026

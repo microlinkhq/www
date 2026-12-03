@@ -147,6 +147,18 @@
             }
           },
           {
+            "name": "detach",
+            "in": "query",
+            "required": false,
+            "description": "Queue a request and collect its result later. The detach parameter answers at once with 202 pending, runs the request in the background with a 5 minute budget, and returns the result when you send the same request again.",
+            "schema": {
+              "type": "boolean"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/detach"
+            }
+          },
+          {
             "name": "device",
             "in": "query",
             "required": false,
@@ -931,6 +943,25 @@
               }
             }
           },
+          "202": {
+            "description": "A `detach` request is queued or running. Send the same request again after the seconds in `Retry-After`.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before sending the same request again.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pending"
+                }
+              }
+            }
+          },
           "400": {
             "description": "The request failed. A parameter is missing, invalid, or not allowed on the current plan.",
             "content": {
@@ -1001,7 +1032,7 @@
             }
           },
           "500": {
-            "description": "An unexpected error occurred. Typical codes: EFATAL, EFATALCLIENT, EGOOGLELINK.",
+            "description": "An unexpected error occurred. Typical codes: EFATAL, EFATALCLIENT, EGOOGLELINK, EDETACHFAILED.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1011,7 +1042,7 @@
             }
           },
           "503": {
-            "description": "Google is holding the Google result link given as url before it redirects. Code: EGOOGLELINK. The `Retry-After` header says when to try again.",
+            "description": "Google is holding the Google result link given as url before it redirects (EGOOGLELINK), or a `detach` request could not be queued (EDETACHQUEUE). The `Retry-After` header says when to try again.",
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before requesting the url again.",
@@ -1206,6 +1237,18 @@
           }
         }
       },
+      "Pending": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "pending"
+          }
+        }
+      },
       "Error": {
         "type": "object",
         "required": [
@@ -1230,6 +1273,8 @@
               "ECACHEKEY",
               "EBRWSRTIMEOUT",
               "ECONCURRENCY",
+              "EDETACHFAILED",
+              "EDETACHQUEUE",
               "EFATAL",
               "EFILENAME",
               "EFATALCLIENT",

@@ -26,6 +26,7 @@
 - [click](https://microlink.io/docs/api/parameters/click.md): Automate browser interactions by clicking specific DOM elements via CSS selectors. Use this parameter to trigger navigation, toggle UI components, or change page state.
 - [colorScheme](https://microlink.io/docs/api/parameters/colorScheme.md): Force the browser to render websites in light or dark mode using the prefers-color-scheme CSS media feature.
 - [data](https://microlink.io/docs/api/parameters/data.md): Define custom data extraction rules using CSS selectors. Extract specific content like prices, reviews, or any structured data from any URL, through the API or the SDK.
+- [detach](https://microlink.io/docs/api/parameters/detach.md): Queue a request and collect its result later. The detach parameter answers at once with 202 pending, runs the request in the background with a 5 minute budget, and returns the result when you send the same request again.
 - [device](https://microlink.io/docs/api/parameters/device.md): Emulate a wide range of mobile, tablet, and desktop devices by automatically setting the correct viewport, user agent, and screen resolution.
 - [embed](https://microlink.io/docs/api/parameters/embed.md): Return a specific data field directly as the response body with appropriate content-type headers. Embed screenshots, PDFs, or extracted data directly in HTML, CSS, or Markdown.
 - [filename](https://microlink.io/docs/api/parameters/filename.md): Define a custom name for generated assets like screenshots or PDFs using the filename parameter.
@@ -91,6 +92,7 @@
 
 ## Guides
 
+- [Common patterns: Background requests](https://microlink.io/docs/guides/common/background-requests.md): Run slow or bulk Microlink API requests in the background with detach. Queue a request, poll it with backoff, handle errors, and process many URLs without timeouts.
 - [Common patterns: Caching patterns](https://microlink.io/docs/guides/common/caching.md): Control cache TTL, serve stale responses while revalidating, bypass cache on demand, and verify caching behavior through response headers.
 - [Common patterns: Private pages](https://microlink.io/docs/guides/common/private-pages.md): Access authenticated, session-based, or header-dependent pages safely. Choose between public headers and secret forwarding, use the right endpoint, and keep credentials secure.
 - [Common patterns: Production patterns](https://microlink.io/docs/guides/common/production-patterns.md): Best practices for using Microlink API in production. Handle rate limits, choose the right endpoint, protect credentials, and build resilient integrations.

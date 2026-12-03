@@ -5,7 +5,8 @@ description: 'Troubleshoot Microlink API error codes including EAUTH, ERATE, and
 
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+  PRO_PLAN_REQUEST_TIMEOUT_SECONDS,
+  DETACHED_RESULT_HOURS
 } from 'helpers/plan-timeouts'
 import { Type } from 'components/markdown/Type'
 
@@ -76,6 +77,26 @@ Too many concurrent requests (limit: 2). Wait for one to finish or upgrade to a 
 **Solution**
 
 Without an API key, each IP address runs up to 2 requests at the same time. Without a key or with the free key, up to 2 copies of the same function run at once per URL. The free API key answers with the same code when it goes over its limit. Wait a second and retry, or upgrade to a [paid plan](/pricing). See [rate limit](/docs/api/basics/rate-limit/).
+
+## EDETACHFAILED
+
+**Message**
+
+The request did not finish after several attempts.
+
+**Solution**
+
+A [detached](/docs/api/parameters/detach) request was started several times and never finished, so the API stopped trying. The same request answers with this error for {DETACHED_RESULT_HOURS} hours. Send it again with a different [timeout](/docs/api/parameters/timeout), or a new [cacheKey](/docs/api/parameters/cacheKey) on pro, to queue a new one, and [contact us](mailto:hello@microlink.io) with the URL if it keeps happening.
+
+## EDETACHQUEUE
+
+**Message**
+
+The request could not be queued. Send it again.
+
+**Solution**
+
+A [detached](/docs/api/parameters/detach) request could not be added to the queue, so nothing was started. This is not a final answer: send the same request again after the seconds in the `Retry-After` header.
 
 ## EFATAL
 
@@ -284,6 +305,8 @@ A query parameter was rejected. Drop it, or pass a value the API accepts.
 
 Unknown [proxy.location](/docs/api/parameters/proxy/location) country codes are also rejected.
 
+[detach](/docs/api/parameters/detach) is rejected when combined with [force](/docs/api/parameters/force), when the URL and request headers are too large to queue, or on an endpoint that does not support it.
+
 ## EINVALSTTL
 
 **Message**
@@ -352,7 +375,7 @@ The target document is too large to render as a PDF within the time budget.
 
 **Solution**
 
-The [pdf](/docs/api/parameters/pdf) rendering could not finish before the request [timeout](/docs/api/parameters/timeout), even after splitting the document into parallel page ranges.
+The [pdf](/docs/api/parameters/pdf) rendering could not finish before the request [timeout](/docs/api/parameters/timeout), even after splitting the document into parallel page ranges. A [detached](/docs/api/parameters/detach) request prints the document in one pass, so it answers this error as soon as the document loads too large for that.
 
 Reduce the amount of content to rasterize with a smaller [pdf.scale](/docs/api/parameters/pdf), or split the source into shorter pages, and try again.
 

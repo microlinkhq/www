@@ -149,6 +149,22 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
               }
             }
           },
+          202: {
+            description:
+              'A `detach` request is queued or running. Send the same request again after the seconds in `Retry-After`.',
+            headers: {
+              'Retry-After': {
+                description:
+                  'Seconds to wait before sending the same request again.',
+                schema: { type: 'integer', minimum: 0 }
+              }
+            },
+            content: {
+              'application/json': {
+                schema: { $ref: '#/components/schemas/Pending' }
+              }
+            }
+          },
           400: errorResponse(
             'The request failed. A parameter is missing, invalid, or not allowed on the current plan.'
           ),
@@ -174,10 +190,10 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
             'The daily or monthly rate limit has been reached. Code: ERATE.'
           ),
           500: errorResponse(
-            'An unexpected error occurred. Typical codes: EFATAL, EFATALCLIENT, EGOOGLELINK.'
+            'An unexpected error occurred. Typical codes: EFATAL, EFATALCLIENT, EGOOGLELINK, EDETACHFAILED.'
           ),
           503: errorResponse(
-            'Google is holding the Google result link given as url before it redirects. Code: EGOOGLELINK. The `Retry-After` header says when to try again.',
+            'Google is holding the Google result link given as url before it redirects (EGOOGLELINK), or a `detach` request could not be queued (EDETACHQUEUE). The `Retry-After` header says when to try again.',
             {
               'Retry-After': {
                 description: 'Seconds to wait before requesting the url again.',
@@ -261,6 +277,13 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
         properties: {
           status: { type: 'string', const: 'success' },
           data: { $ref: '#/components/schemas/Data' }
+        }
+      },
+      Pending: {
+        type: 'object',
+        required: ['status'],
+        properties: {
+          status: { type: 'string', const: 'pending' }
         }
       },
       Error: {

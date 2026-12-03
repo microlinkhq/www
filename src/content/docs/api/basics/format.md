@@ -15,7 +15,8 @@ Type: <Type children='<string>'/>
 
 The status associated with the response. The value can be:
 
-- <Type children="'success'"/>: The request was resolved successfully. Associated with Type: <Type children='2xx'/> HTTP status code.
+- <Type children="'success'"/>: The request was resolved successfully. Associated with a <Type children='2xx'/> HTTP status code other than <Type children='202'/>.
+- <Type children="'pending'"/>: A [detach](/docs/api/parameters/detach) request is queued or running. Associated with the <Type children='202'/> HTTP status code. Send the same request again later.
 - <Type children="'fail'"/>: The request failed. Probably a missing or wrong value for a parameter. Associated with <Type children='4xx'/>` HTTP status code.
 - <Type children="'error'"/>: Uh oh. Something unexpected happened. Associated with <Type children='5xx'/> HTTP status code.
 
