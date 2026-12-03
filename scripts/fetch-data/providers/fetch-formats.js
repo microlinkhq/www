@@ -51,8 +51,7 @@ const isPassingFailure = ({ statusCode }) =>
   statusCode >= SERVER_ERROR
 
 const requestOptions = type => ({
-  ...(type === 'video' && { video: true }),
-  ...(TIMED_TYPES.includes(type) && { audio: true }),
+  ...(TIMED_TYPES.includes(type) && { video: true, audio: true }),
   ...(type === 'image' && { palette: true }),
   ttl: 'max'
 })
@@ -64,7 +63,8 @@ const mediaOf = (type, data) =>
       ? data[type]
       : undefined
 
-const toFormat = (fileUrl, media = {}) => {
+const toFormat = (fileUrl, measured) => {
+  const media = measured ?? {}
   const type = getFileType(fileUrl)
   const format = {
     url: fileUrl,
@@ -83,6 +83,18 @@ const toFormat = (fileUrl, media = {}) => {
   return format
 }
 
+const UNREAD = { data: {} }
+
+const requestFile = (fileUrl, type) =>
+  microlink.request(fileUrl, requestOptions(type)).catch(err => {
+    debug.error(fileUrl, {
+      code: err.code,
+      status: err.statusCode,
+      message: err.message
+    })
+    return isPassingFailure(err) ? null : UNREAD
+  })
+
 const collectFormats = async () => {
   const urls = await fileUrls()
 
@@ -90,23 +102,11 @@ const collectFormats = async () => {
     urls,
     async fileUrl => {
       const type = getFileType(fileUrl)
-      try {
-        const { data, response } = await microlink.request(
-          fileUrl,
-          requestOptions(type)
-        )
-
-        const format = toFormat(fileUrl, mediaOf(type, data))
-        debug(response.url, '→', format)
-        return format
-      } catch (err) {
-        debug.error(fileUrl, {
-          code: err.code,
-          status: err.statusCode,
-          message: err.message
-        })
-        return isPassingFailure(err) ? null : toFormat(fileUrl)
-      }
+      const answer = await requestFile(fileUrl, type)
+      if (!answer) return null
+      const format = toFormat(fileUrl, mediaOf(type, answer.data))
+      debug(fileUrl, '→', format)
+      return format
     },
     { concurrency: 4 }
   )

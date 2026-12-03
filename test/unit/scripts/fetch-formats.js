@@ -31,7 +31,9 @@ const API_FILES = {
   'sample.ogv': 'ERATE',
   'sample.avi': 'EUNAVAILABLE',
   'sample.flv': 'ECONNRESET',
-  'sample.mov': { poster: { size: 10, width: 640, height: 360 } }
+  'sample.mov': { poster: { size: 10, width: 640, height: 360 } },
+  'sample.heic': { unread: 'image' },
+  'sample.spx': { filedAs: 'video', size: 70, duration: 2 }
 }
 
 const API_ERRORS = {
@@ -45,22 +47,33 @@ const MEDIA_KEYS = { aac: 'audio', mp4: 'video', png: 'image', webm: 'audio' }
 
 const fileNameOf = fileUrl => fileUrl.replace(`${CDN}/`, '')
 
+const OPT_IN_KEYS = ['video', 'audio']
+
+const answerOnlyWhatWasAsked = (options, data) =>
+  Object.fromEntries(
+    Object.entries(data).filter(
+      ([key]) => !OPT_IN_KEYS.includes(key) || options[key]
+    )
+  )
+
+const answer = fileUrl => {
+  const name = fileNameOf(fileUrl)
+  const file = API_FILES[name]
+  if (file === null || typeof file === 'string') {
+    throw Object.assign(new Error('failed'), API_ERRORS[file])
+  }
+  if (file.poster) return { video: null, image: file.poster }
+  if (file.unread) return { [file.unread]: null }
+  if (file.filedAs) return { [file.filedAs]: file }
+  const key = MEDIA_KEYS[name.split('.').pop()]
+  return key ? { [key]: file } : { url: fileUrl }
+}
+
 const createFakeClient = requests => ({
   request: async (fileUrl, options) => {
     requests.push({ fileUrl, options })
-    const name = fileNameOf(fileUrl)
-    const file = API_FILES[name]
-    if (file === null || typeof file === 'string') {
-      throw Object.assign(new Error('failed'), API_ERRORS[file])
-    }
-    if (file.poster) {
-      return { data: { video: null, image: file.poster }, response: {} }
-    }
-    const key = MEDIA_KEYS[name.split('.').pop()]
-    return {
-      data: key ? { [key]: file } : { url: fileUrl },
-      response: { url: fileUrl }
-    }
+    const data = answerOnlyWhatWasAsked(options, answer(fileUrl))
+    return { data, response: { url: fileUrl } }
   }
 })
 
@@ -126,7 +139,11 @@ describe('collectFormats', () => {
       audio: true,
       ttl: 'max'
     })
-    expect(optionsOf('sample.aac')).toEqual({ audio: true, ttl: 'max' })
+    expect(optionsOf('sample.aac')).toEqual({
+      video: true,
+      audio: true,
+      ttl: 'max'
+    })
     expect(optionsOf('sample.pdf')).toEqual({ ttl: 'max' })
   })
 
@@ -142,11 +159,13 @@ describe('collectFormats', () => {
   it('links each format to the CDN file it tested', () => {
     expect(formats.map(({ url }) => url)).toEqual([
       `${CDN}/sample.aac`,
+      `${CDN}/sample.heic`,
       `${CDN}/sample.mkv`,
       `${CDN}/sample.mov`,
       `${CDN}/sample.mp4`,
       `${CDN}/sample.pdf`,
       `${CDN}/sample.png`,
+      `${CDN}/sample.spx`,
       `${CDN}/sample.webm`
     ])
   })
@@ -188,6 +207,19 @@ describe('collectFormats', () => {
     })
   })
 
+  it('keeps an image the API answered with no image data, as not detected', () => {
+    expect(formatOf('heic')).toMatchObject({
+      size: false,
+      height: false,
+      width: false,
+      palette: false
+    })
+  })
+
+  it('reads an audio file the API filed as a video', () => {
+    expect(formatOf('spx')).toMatchObject({ size: true, duration: true })
+  })
+
   it('reads a media file the API filed under another media key', () => {
     expect(formatOf('webm')).toMatchObject({ size: true, duration: true })
   })
@@ -218,7 +250,7 @@ describe('collectFormats', () => {
   })
 
   it('scores the collected formats over applicable fields only', () => {
-    expect(score).toBe('50%')
+    expect(score).toBe('46.43%')
   })
 
   it('scores 0% when no format has an applicable field', () => {
