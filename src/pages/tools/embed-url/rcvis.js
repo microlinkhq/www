@@ -7,7 +7,7 @@ const data = {
   slug: 'rcvis',
   color: '#2E86DE',
   exampleUrl: 'https://rcvis.com',
-  metaTitle: 'RCVis Embed Code Generator — Embed Ranked-Choice Visualizations',
+  metaTitle: 'RCVis Embed Code Generator: Embed Ranked-Choice Visualizations',
   metaDescription:
     'Free RCVis embed code generator. Paste any RCVis URL — get a ready-to-paste embed for round-by-round ranked-choice voting charts and tabulation visualizations. No signup.',
   keywords: [

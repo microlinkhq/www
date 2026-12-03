@@ -7,7 +7,7 @@ const data = {
   slug: 'smugmug',
   color: '#6DB33F',
   exampleUrl: 'https://smugmug.com',
-  metaTitle: 'SmugMug Embed Code Generator — Embed Photos, Galleries & Videos',
+  metaTitle: 'SmugMug Embed Code Generator: Embed Photos, Galleries & Videos',
   metaDescription:
     'Free SmugMug embed code generator. Paste any SmugMug URL — get a ready-to-paste embed for photos, galleries, and videos. No signup.',
   keywords: [

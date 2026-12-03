@@ -7,7 +7,7 @@ const data = {
   slug: 'oz',
   color: '#666666',
   exampleUrl: 'https://oz.com',
-  metaTitle: 'Oz Embed Code Generator — Embed Oz Pages & Shared Content',
+  metaTitle: 'Oz Embed Code Generator: Embed Oz Pages & Shared Content',
   metaDescription:
     'Free Oz embed code generator. Paste any Oz URL — get a ready-to-paste embed for pages and shared content, or a styled preview card. No signup.',
   keywords: [

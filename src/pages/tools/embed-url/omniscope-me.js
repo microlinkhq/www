@@ -7,7 +7,7 @@ const data = {
   slug: 'omniscope-me',
   color: '#F57C00',
   exampleUrl: 'https://omniscope.me',
-  metaTitle: 'Omniscope Embed Code Generator — Embed Dashboards & Reports',
+  metaTitle: 'Omniscope Embed Code Generator: Embed Dashboards & Reports',
   metaDescription:
     'Free Omniscope embed code generator. Paste any Omniscope URL — get a ready-to-paste embed for interactive dashboards and data reports. No signup.',
   keywords: [

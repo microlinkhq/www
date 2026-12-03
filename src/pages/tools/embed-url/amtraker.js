@@ -7,7 +7,7 @@ const data = {
   slug: 'amtraker',
   color: '#111111',
   exampleUrl: 'https://amtraker.com/trains/4',
-  metaTitle: 'Amtraker Embed Code Generator — Embed Live Amtrak Train Maps',
+  metaTitle: 'Amtraker Embed Code Generator: Embed Live Amtrak Train Maps',
   metaDescription:
     'Free Amtraker embed code generator. Paste an amtraker.com train or station link to get a ready-to-paste live train map or preview card. No signup.',
   keywords: [

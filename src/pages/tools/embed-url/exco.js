@@ -7,7 +7,7 @@ const data = {
   slug: 'exco',
   color: '#6B8EF7',
   exampleUrl: 'https://content.ex.co/glossary',
-  metaTitle: 'EX.CO Embed Code Generator — Embed Video Units, Polls & Quizzes',
+  metaTitle: 'EX.CO Embed Code Generator: Embed Video Units, Polls & Quizzes',
   metaDescription:
     'Free EX.CO embed code generator. Paste an EX.CO URL — get a ready-to-paste embed for video units, polls, and quizzes, or a preview card. No signup.',
   keywords: [

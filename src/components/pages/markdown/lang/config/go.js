@@ -13,7 +13,7 @@ const go = {
   label: 'Go',
 
   meta: {
-    title: 'Go URL to Markdown API — Convert Any Website in Code',
+    title: 'Go URL to Markdown API: Convert Any Website in Code',
     description:
       'Convert any URL to clean markdown in Go with a single HTTP request — no headless browser, no readability pipeline to maintain. Built for LLM ingestion, RAG and agents. Free to start.',
     structured: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'inoreader',
   color: '#1875F3',
   exampleUrl: 'https://www.inoreader.com',
-  metaTitle: 'Inoreader Embed Code Generator — Embed RSS Feeds & Articles',
+  metaTitle: 'Inoreader Embed Code Generator: Embed RSS Feeds & Articles',
   metaDescription:
     'Free Inoreader embed code generator. Paste any Inoreader URL — get a ready-to-paste embed for shared feeds, folders, and articles. No signup.',
   keywords: [

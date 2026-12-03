@@ -7,7 +7,7 @@ const data = {
   slug: 'mixpanel',
   color: '#5028C0',
   exampleUrl: 'https://mixpanel.com/project/3018488/view/3536632/app/boards',
-  metaTitle: 'Mixpanel Embed Code Generator — Embed Boards & Reports',
+  metaTitle: 'Mixpanel Embed Code Generator: Embed Boards & Reports',
   metaDescription:
     'Free Mixpanel embed code generator. Paste a Mixpanel board or report URL — get a ready-to-paste embed or a styled preview card. No signup.',
   keywords: [

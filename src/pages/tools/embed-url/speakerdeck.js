@@ -8,7 +8,7 @@ const data = {
   color: '#009287',
   exampleUrl:
     'https://speakerdeck.com/badams/crawling-and-indexing-and-ranking-in-google-in-2024',
-  metaTitle: 'Speaker Deck Embed Code Generator — Embed Slide Decks',
+  metaTitle: 'Speaker Deck Embed Code Generator: Embed Slide Decks',
   metaDescription:
     'Free Speaker Deck embed code generator. Paste any Speaker Deck URL — get a ready-to-paste iframe player for slide decks and presentations. No signup.',
   keywords: [

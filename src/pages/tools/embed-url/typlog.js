@@ -7,7 +7,7 @@ const data = {
   slug: 'typlog',
   color: '#1A1A1A',
   exampleUrl: 'https://typlog.com',
-  metaTitle: 'Typlog Embed Code Generator — Embed Blog Posts & Podcasts',
+  metaTitle: 'Typlog Embed Code Generator: Embed Blog Posts & Podcasts',
   metaDescription:
     'Free Typlog embed code generator. Paste any Typlog URL — get a ready-to-paste embed for blog posts and podcast episodes. No signup.',
   keywords: [

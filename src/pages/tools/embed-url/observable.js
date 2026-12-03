@@ -7,7 +7,7 @@ const data = {
   slug: 'observable',
   color: '#4269D0',
   exampleUrl: 'https://observablehq.com/@d3/bar-chart-transitions',
-  metaTitle: 'Observable Embed Code Generator — Embed Notebooks & D3 Charts',
+  metaTitle: 'Observable Embed Code Generator: Embed Notebooks & D3 Charts',
   metaDescription:
     'Free Observable embed code generator. Paste any Observable URL — get a ready-to-paste iframe for interactive notebooks, D3 charts, and data visualizations. No signup.',
   keywords: [

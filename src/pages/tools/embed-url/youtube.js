@@ -153,7 +153,7 @@ const Hero = () => (
 
 export const Head = () => (
   <Meta
-    title='YouTube Embed Code Generator — Embed Any YouTube Video'
+    title='YouTube Embed Code Generator: Embed Any YouTube Video'
     noSuffix
     description='Free YouTube embed code generator. Paste any YouTube URL — get a ready-to-paste iframe or custom preview card. Works with videos, shorts, playlists, and live streams. No signup.'
     robots={embedRobots('youtube')}

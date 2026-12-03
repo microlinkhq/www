@@ -153,7 +153,7 @@ const Hero = () => (
 
 export const Head = () => (
   <Meta
-    title='Twitter Embed Code Generator — Embed Tweets & X Posts'
+    title='Twitter Embed Code Generator: Embed Tweets & X Posts'
     noSuffix
     description='Free Twitter embed code generator. Paste any tweet or X post URL — get a ready-to-paste embed. Works with tweets, threads, and quoted posts. No signup.'
     robots={embedRobots('twitter-or-x')}

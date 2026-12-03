@@ -7,7 +7,7 @@ const data = {
   slug: 'bornetube',
   color: '#0072C6',
   exampleUrl: 'https://www.bornetube.dk',
-  metaTitle: 'Børnetube Embed Code Generator — Embed Børnetube Videos',
+  metaTitle: 'Børnetube Embed Code Generator: Embed Børnetube Videos',
   metaDescription:
     'Free Børnetube embed code generator. Paste a bornetube.dk link — get a ready-to-paste embed or a styled preview card for the video. No signup.',
   keywords: [

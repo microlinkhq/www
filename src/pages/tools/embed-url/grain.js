@@ -7,7 +7,7 @@ const data = {
   slug: 'grain',
   color: '#00B96C',
   exampleUrl: 'https://grain.com/share/highlight/example',
-  metaTitle: 'Grain Embed Code Generator — Embed Meeting Clips & Highlights',
+  metaTitle: 'Grain Embed Code Generator: Embed Meeting Clips & Highlights',
   metaDescription:
     'Free Grain embed code generator. Paste a Grain clip, highlight, or recording link — get ready-to-paste embed HTML for your blog, docs, or CMS. No signup.',
   keywords: [

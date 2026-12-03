@@ -7,7 +7,7 @@ const data = {
   slug: 'actblue',
   color: '#049CDB',
   exampleUrl: 'https://secure.actblue.com/donate/supportactblue',
-  metaTitle: 'ActBlue Embed Code Generator — Embed Donation Pages',
+  metaTitle: 'ActBlue Embed Code Generator: Embed Donation Pages',
   metaDescription:
     'Free ActBlue embed code generator. Paste any ActBlue contribution page URL — get a ready-to-paste preview card linking to your donation form. No signup.',
   keywords: [

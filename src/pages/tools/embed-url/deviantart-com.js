@@ -7,7 +7,7 @@ const data = {
   slug: 'deviantart-com',
   color: '#05CC47',
   exampleUrl: 'https://www.deviantart.com/spinebender/art/Cyrus-403371169',
-  metaTitle: 'DeviantArt Embed Code Generator — Embed Deviations & Artwork',
+  metaTitle: 'DeviantArt Embed Code Generator: Embed Deviations & Artwork',
   metaDescription:
     'Free DeviantArt embed code generator. Paste any deviation URL — get ready-to-paste HTML to embed artwork, illustrations, and photography on your site. No signup.',
   keywords: [

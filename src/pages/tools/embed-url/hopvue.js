@@ -7,7 +7,7 @@ const data = {
   slug: 'hopvue',
   color: '#111111',
   exampleUrl: 'https://www.hopvue.com',
-  metaTitle: 'Hopvue Embed Code Generator — Embed Hopvue Content',
+  metaTitle: 'Hopvue Embed Code Generator: Embed Hopvue Content',
   metaDescription:
     'Free Hopvue embed code generator. Paste a Hopvue URL to get ready-to-paste embed HTML, or a styled preview card when native embedding is unavailable. No signup.',
   keywords: [

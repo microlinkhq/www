@@ -15,13 +15,13 @@ const SITE_NAVIGATION = 'Site navigation'
 const DOCS_SIDEBAR = 'Docs sidebar'
 
 const PAGES = {
-  '/pricing/': 'Pricing — Microlink',
-  '/blog/google-goto/': 'Google Goto URLs, explained — Microlink Blog',
+  '/pricing/': 'Pricing - Microlink',
+  '/blog/google-goto/': 'Google Goto URLs, explained - Microlink Blog',
   '/link-preview/': 'Link Preview API: URL Unfurling &amp; Open Graph Metadata',
   '/about/': undefined,
-  '/docs/api/parameters/meta/': 'Microlink API: meta — Microlink Docs',
-  '/docs/guides/metadata/': 'Microlink Guides: Metadata — Microlink Docs',
-  '/docs/sdk/': 'SDK — Microlink Docs'
+  '/docs/api/parameters/meta/': 'Microlink API: meta - Microlink Docs',
+  '/docs/guides/metadata/': 'Microlink Guides: Metadata - Microlink Docs',
+  '/docs/sdk/': 'SDK - Microlink Docs'
 }
 
 const PAGE_WITHOUT_HTML = '/brand-assets/'

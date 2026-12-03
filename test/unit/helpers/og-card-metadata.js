@@ -15,7 +15,7 @@ const meta = (property, content) =>
   `<meta property="${property}" content="${content}" data-gatsby-head="true"/>`
 
 const BLOG_HTML = [
-  meta('og:title', 'Optimizing Microlink Functions — Microlink Blog'),
+  meta('og:title', 'Optimizing Microlink Functions - Microlink Blog'),
   meta('og:description', 'Two speedups &amp; a bug hunt'),
   meta('article:published_time', '2026-10-01T00:00:00.000Z'),
   meta('article:modified_time', '2026-10-02T00:00:00.000Z')
@@ -65,7 +65,7 @@ describe('metaContent', () => {
 describe('pageMetadata', () => {
   it('returns only the title and description', () => {
     expect(pageMetadata(BLOG_HTML)).toEqual({
-      title: 'Optimizing Microlink Functions — Microlink Blog',
+      title: 'Optimizing Microlink Functions - Microlink Blog',
       description: 'Two speedups & a bug hunt'
     })
   })
@@ -75,7 +75,7 @@ describe('cardMetadata', () => {
   it('carries title, description, date and authors', () => {
     const authors = [{ name: 'Kiko Beats', avatar: 'data:image/png;base64,' }]
     expect(cardMetadata({ html: BLOG_HTML, authors })).toEqual({
-      title: 'Optimizing Microlink Functions — Microlink Blog',
+      title: 'Optimizing Microlink Functions - Microlink Blog',
       description: 'Two speedups & a bug hunt',
       date: '2026-10-02T00:00:00.000Z',
       authors

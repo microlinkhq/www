@@ -7,7 +7,7 @@ const data = {
   slug: 'scribd',
   color: '#1A7BBA',
   exampleUrl: 'https://www.scribd.com/document/338475927',
-  metaTitle: 'Scribd Embed Code Generator — Embed Documents & Presentations',
+  metaTitle: 'Scribd Embed Code Generator: Embed Documents & Presentations',
   metaDescription:
     'Free Scribd embed code generator. Paste any Scribd URL — get a ready-to-paste iframe for documents, PDFs, presentations, and ebooks. No signup.',
   keywords: [

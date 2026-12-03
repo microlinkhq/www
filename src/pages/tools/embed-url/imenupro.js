@@ -7,7 +7,7 @@ const data = {
   slug: 'imenupro',
   color: '#C0392B',
   exampleUrl: 'https://www.imenupro.com',
-  metaTitle: 'iMenuPro Embed Code Generator — Embed Restaurant Menus',
+  metaTitle: 'iMenuPro Embed Code Generator: Embed Restaurant Menus',
   metaDescription:
     'Free iMenuPro embed code generator. Paste any iMenuPro URL — get a ready-to-paste embed for your restaurant menu. No signup.',
   keywords: [

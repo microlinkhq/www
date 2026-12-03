@@ -7,7 +7,7 @@ const data = {
   slug: 'homey',
   color: '#2CCCE5',
   exampleUrl: 'https://flow.homey.app/share/3a0c5e2f',
-  metaTitle: 'Homey Embed Code Generator — Embed Smart Home Flows',
+  metaTitle: 'Homey Embed Code Generator: Embed Smart Home Flows',
   metaDescription:
     'Free Homey embed code generator. Paste a shared Homey Flow link — get a ready-to-paste embed or preview card for your home automation. No signup.',
   keywords: [

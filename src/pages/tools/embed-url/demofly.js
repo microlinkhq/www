@@ -7,7 +7,7 @@ const data = {
   slug: 'demofly',
   color: '#111111',
   exampleUrl: 'https://demofly.com',
-  metaTitle: 'Demofly Embed Code Generator — Embed Interactive Demos',
+  metaTitle: 'Demofly Embed Code Generator: Embed Interactive Demos',
   metaDescription:
     'Free Demofly embed code generator. Paste a Demofly demo URL — get ready-to-paste embed HTML or a styled preview card. No signup.',
   keywords: [

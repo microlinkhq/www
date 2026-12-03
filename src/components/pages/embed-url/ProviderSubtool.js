@@ -208,7 +208,7 @@ export const providerHead = ({
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
         '@id': `https://microlink.io/tools/embed-url/${slug}`,
-        name: metaTitle.split(' — ')[0],
+        name: metaTitle.split(': ')[0],
         description: metaDescription,
         url: `https://microlink.io/tools/embed-url/${slug}`,
         image: 'https://cdn.microlink.io/logo/banner.jpeg',
@@ -230,7 +230,7 @@ export const providerHead = ({
           acceptedAnswer: { '@type': 'Answer', text: answer }
         }))
       },
-      embedBreadcrumb({ name: name || metaTitle.split(' — ')[0], slug })
+      embedBreadcrumb({ name: name || metaTitle.split(': ')[0], slug })
     ]}
   />
 )

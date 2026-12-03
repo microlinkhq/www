@@ -561,7 +561,7 @@ const BuilderPage = () => (
 
 export const Head = () => (
   <Meta
-    title='Link Preview Component Builder — React, Vue, Svelte, Astro & TS'
+    title='Link Preview Component Builder: React, Vue, Svelte, Astro & TS'
     description='Visually design a link preview card, then copy or download a zero-dependency component for React, TypeScript, Vue, Angular, Svelte, Astro, and Vanilla JS. Fetches metadata from the Microlink API; pass an apiKey for Pro.'
     structured={[
       {

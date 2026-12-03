@@ -7,7 +7,7 @@ const data = {
   slug: 'insticator',
   color: '#1F2A60',
   exampleUrl: 'https://insticator.com',
-  metaTitle: 'Insticator Embed Code Generator — Embed Engagement Units',
+  metaTitle: 'Insticator Embed Code Generator: Embed Engagement Units',
   metaDescription:
     'Free Insticator embed code generator. Paste any Insticator URL — get a ready-to-paste embed for polls, quizzes, and community engagement units. No signup.',
   keywords: [

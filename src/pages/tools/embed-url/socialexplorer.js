@@ -7,7 +7,7 @@ const data = {
   slug: 'socialexplorer',
   color: '#1565C0',
   exampleUrl: 'https://socialexplorer.com',
-  metaTitle: 'Social Explorer Embed Code Generator — Embed Maps & Reports',
+  metaTitle: 'Social Explorer Embed Code Generator: Embed Maps & Reports',
   metaDescription:
     'Free Social Explorer embed code generator. Paste any Social Explorer URL — get a ready-to-paste embed for interactive data maps and demographic reports. No signup.',
   keywords: [

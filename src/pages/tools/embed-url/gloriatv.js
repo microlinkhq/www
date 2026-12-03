@@ -7,7 +7,7 @@ const data = {
   slug: 'gloriatv',
   color: '#1A73E8',
   exampleUrl: 'https://gloria.tv/post/uufLZ3Xvo9hz33UBrRSSzjATS',
-  metaTitle: 'Gloria.tv Embed Code Generator — Embed Catholic Videos',
+  metaTitle: 'Gloria.tv Embed Code Generator: Embed Catholic Videos',
   metaDescription:
     'Free Gloria.tv embed code generator. Paste any Gloria.tv URL — get ready-to-paste embed HTML for Catholic videos, homilies, and news posts. No signup.',
   keywords: [

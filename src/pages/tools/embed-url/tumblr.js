@@ -7,7 +7,7 @@ const data = {
   slug: 'tumblr',
   color: '#36465D',
   exampleUrl: 'https://www.tumblr.com/staff/70425851417',
-  metaTitle: 'Tumblr Embed Code Generator — Embed Posts, Photos & Videos',
+  metaTitle: 'Tumblr Embed Code Generator: Embed Posts, Photos & Videos',
   metaDescription:
     'Free Tumblr embed code generator. Paste any Tumblr post URL — get a ready-to-paste embed for text, photo, and video posts. No signup.',
   keywords: [

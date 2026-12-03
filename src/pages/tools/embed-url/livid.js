@@ -7,7 +7,7 @@ const data = {
   slug: 'livid',
   color: '#666666',
   exampleUrl: 'https://livid.com',
-  metaTitle: 'Livid Embed Code Generator — Embed Pages & Shared Content',
+  metaTitle: 'Livid Embed Code Generator: Embed Pages & Shared Content',
   metaDescription:
     'Free Livid embed code generator. Paste any Livid URL — get a ready-to-paste embed or preview card for pages and shared content. No signup.',
   keywords: [

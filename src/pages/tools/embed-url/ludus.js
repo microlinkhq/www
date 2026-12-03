@@ -7,7 +7,7 @@ const data = {
   slug: 'ludus',
   color: '#000000',
   exampleUrl: 'https://ludus.one',
-  metaTitle: 'Ludus Embed Code Generator — Embed Presentations & Slide Decks',
+  metaTitle: 'Ludus Embed Code Generator: Embed Presentations & Slide Decks',
   metaDescription:
     'Free Ludus embed code generator. Paste any Ludus URL — get a ready-to-paste embed for presentations and slide decks. No signup.',
   keywords: [

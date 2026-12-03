@@ -7,7 +7,7 @@ const data = {
   slug: 'acast',
   color: '#2F2FCB',
   exampleUrl: 'https://shows.acast.com/offmenu/episodes/ep1-scroobiuspip',
-  metaTitle: 'Acast Embed Code Generator — Embed Podcast Episodes & Shows',
+  metaTitle: 'Acast Embed Code Generator: Embed Podcast Episodes & Shows',
   metaDescription:
     'Free Acast embed code generator. Paste any Acast podcast URL — get a ready-to-paste player for episodes and shows. No signup.',
   keywords: [

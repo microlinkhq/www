@@ -653,7 +653,7 @@ const ProductInformation = () => (
 
 export const Head = () => (
   <Meta
-    title='Microlink MCP — Web scraping & browser tools for AI agents'
+    title='Microlink MCP: Web scraping & browser tools for AI agents'
     description='Give Claude, Cursor, and any MCP client screenshots, PDFs, web scraping, markdown, metadata, media extraction, Lighthouse audits, and Google search. One config block, twenty product tools, zero boilerplate.'
     noSuffix
     structured={[

@@ -7,7 +7,7 @@ const data = {
   slug: 'cueup',
   color: '#1A1A1A',
   exampleUrl: 'https://cueup.io/user/dj-robert-michaels',
-  metaTitle: 'Cueup Embed Code Generator — Embed DJ Profiles',
+  metaTitle: 'Cueup Embed Code Generator: Embed DJ Profiles',
   metaDescription:
     'Free Cueup embed code generator. Paste a Cueup DJ profile URL — get a ready-to-paste preview card with the DJ name, photo, and link. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'gifnote',
   color: '#000000',
   exampleUrl: 'https://www.gifnote.com',
-  metaTitle: 'Gifnote Embed Code Generator — Embed Music GIFs & Songbytes',
+  metaTitle: 'Gifnote Embed Code Generator: Embed Music GIFs & Songbytes',
   metaDescription:
     'Free Gifnote embed code generator. Paste a Gifnote URL — get a ready-to-paste embed or preview card for music GIFs and Songbytes. No signup.',
   keywords: [

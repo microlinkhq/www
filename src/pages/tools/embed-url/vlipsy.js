@@ -7,7 +7,7 @@ const data = {
   slug: 'vlipsy',
   color: '#6C5CE7',
   exampleUrl: 'https://vlipsy.com',
-  metaTitle: 'VLIPSY Embed Code Generator — Embed Short Video Clips',
+  metaTitle: 'VLIPSY Embed Code Generator: Embed Short Video Clips',
   metaDescription:
     'Free VLIPSY embed code generator. Paste any VLIPSY URL — get a ready-to-paste player for short, shareable video clips. No signup.',
   keywords: [

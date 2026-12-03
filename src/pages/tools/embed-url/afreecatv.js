@@ -7,7 +7,7 @@ const data = {
   slug: 'afreecatv',
   color: '#0045FF',
   exampleUrl: 'https://vod.afreecatv.com/player/45221914',
-  metaTitle: 'AfreecaTV Embed Code Generator — Embed Live Streams & VOD',
+  metaTitle: 'AfreecaTV Embed Code Generator: Embed Live Streams & VOD',
   metaDescription:
     'Free AfreecaTV (SOOP) embed code generator. Paste any AfreecaTV URL — get a ready-to-paste player for live streams and VOD replays. No signup.',
   keywords: [

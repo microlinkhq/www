@@ -142,7 +142,7 @@ const Hero = () => (
 
 export const Head = () => (
   <Meta
-    title='Figma Embed Code Generator — Embed Designs & Prototypes'
+    title='Figma Embed Code Generator: Embed Designs & Prototypes'
     noSuffix
     description='Free Figma embed code generator. Paste any Figma URL — get a ready-to-paste iframe for designs, prototypes, and FigJam boards. No signup.'
     robots={embedRobots('figma')}

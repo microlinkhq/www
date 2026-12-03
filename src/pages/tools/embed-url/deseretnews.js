@@ -8,7 +8,7 @@ const data = {
   color: '#1E1E1E',
   exampleUrl:
     'https://www.deseret.com/lifestyle/2026/06/01/magnolia-bakery-makes-home-in-utah/',
-  metaTitle: 'Deseret News Embed Code Generator — Embed Article Preview Cards',
+  metaTitle: 'Deseret News Embed Code Generator: Embed Article Preview Cards',
   metaDescription:
     'Free Deseret News embed code generator. Paste any deseret.com article URL — get a ready-to-paste preview card with the headline, image, and summary. No signup.',
   keywords: [

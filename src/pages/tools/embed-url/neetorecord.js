@@ -7,7 +7,7 @@ const data = {
   slug: 'neetorecord',
   color: '#4F46E5',
   exampleUrl: 'https://neetorecord.com',
-  metaTitle: 'neetoRecord Embed Code Generator — Embed Screen Recordings',
+  metaTitle: 'neetoRecord Embed Code Generator: Embed Screen Recordings',
   metaDescription:
     'Free neetoRecord embed code generator. Paste any neetoRecord URL — get a ready-to-paste player for screen recordings and video messages. No signup.',
   keywords: [

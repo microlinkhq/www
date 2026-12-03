@@ -7,7 +7,7 @@ const data = {
   slug: 'anniemusic',
   color: '#D4F23F',
   exampleUrl: 'https://anniemusic.app/t/820',
-  metaTitle: 'Annie Music Embed Code Generator — Embed Song Smart Links',
+  metaTitle: 'Annie Music Embed Code Generator: Embed Song Smart Links',
   metaDescription:
     'Free Annie Music embed code generator. Paste an anniemusic.app smart link — get a clean preview card linking to Spotify, Apple Music, Deezer, and more. No signup.',
   keywords: [

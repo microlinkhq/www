@@ -7,7 +7,7 @@ const data = {
   slug: 'zeplin',
   color: '#F69833',
   exampleUrl: 'https://scene.zeplin.io/project/55e80ad1b0a7da160ff25004',
-  metaTitle: 'Zeplin Embed Code Generator — Embed Design Handoffs',
+  metaTitle: 'Zeplin Embed Code Generator: Embed Design Handoffs',
   metaDescription:
     'Free Zeplin embed code generator. Paste a public Zeplin Scene project link — get a ready-to-paste embed of screens, specs, and styleguides. No signup.',
   keywords: [

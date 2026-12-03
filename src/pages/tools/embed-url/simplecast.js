@@ -7,7 +7,7 @@ const data = {
   slug: 'simplecast',
   color: '#E66E50',
   exampleUrl: 'https://armchairexpert.simplecast.com/episodes/980a207c',
-  metaTitle: 'Simplecast Embed Code Generator — Embed Podcast Episodes & Shows',
+  metaTitle: 'Simplecast Embed Code Generator: Embed Podcast Episodes & Shows',
   metaDescription:
     'Free Simplecast embed code generator. Paste any Simplecast URL — get a ready-to-paste web player for podcast episodes and shows. No signup.',
   keywords: [

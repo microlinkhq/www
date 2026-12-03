@@ -7,7 +7,7 @@ const data = {
   slug: 'smashnotes',
   color: '#FF5252',
   exampleUrl: 'https://smashnotes.com',
-  metaTitle: 'Smashnotes Embed Code Generator — Embed Podcast Highlights',
+  metaTitle: 'Smashnotes Embed Code Generator: Embed Podcast Highlights',
   metaDescription:
     'Free Smashnotes embed code generator. Paste any Smashnotes URL — get a ready-to-paste player for podcast highlights and clips. No signup.',
   keywords: [

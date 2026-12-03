@@ -13,7 +13,7 @@ const python = {
   label: 'Python',
 
   meta: {
-    title: 'Python Metadata API — Extract Metadata from Any URL',
+    title: 'Python Metadata API: Extract Metadata from Any URL',
     description:
       'Extract title, description, image and logo from any URL in Python with a single HTTP request — no HTML parsing, no headless browser. Open Graph, Twitter Cards and JSON-LD merged. Free to start.',
     structured: [

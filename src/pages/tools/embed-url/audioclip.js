@@ -7,7 +7,7 @@ const data = {
   slug: 'audioclip',
   color: '#03C75A',
   exampleUrl: 'https://audioclip.naver.com/channels/8',
-  metaTitle: 'Audioclip Embed Code Generator — Embed NAVER Audioclip Channels',
+  metaTitle: 'Audioclip Embed Code Generator: Embed NAVER Audioclip Channels',
   metaDescription:
     'Free Audioclip embed code generator. Paste a NAVER Audioclip URL — get a clean, ready-to-paste preview card for audiobooks, podcasts, and ASMR channels. No signup.',
   keywords: [

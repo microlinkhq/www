@@ -8,7 +8,7 @@ const data = {
   color: '#1A1A1A',
   exampleUrl:
     'https://audioboom.com/posts/4285299-living-in-the-mountains-for-three-months',
-  metaTitle: 'Audioboom Embed Code Generator — Embed Podcast Episodes',
+  metaTitle: 'Audioboom Embed Code Generator: Embed Podcast Episodes',
   metaDescription:
     'Free Audioboom embed code generator. Paste an Audioboom URL — get a ready-to-paste player for podcast episodes and channels. No signup.',
   keywords: [

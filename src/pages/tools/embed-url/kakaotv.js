@@ -7,7 +7,7 @@ const data = {
   slug: 'kakaotv',
   color: '#FEE500',
   exampleUrl: 'https://tv.kakao.com/channel/3089974/cliplink/406384573',
-  metaTitle: 'Kakao TV Embed Code Generator — Embed Videos, Live & Clips',
+  metaTitle: 'Kakao TV Embed Code Generator: Embed Videos, Live & Clips',
   metaDescription:
     'Free Kakao TV embed code generator. Paste any tv.kakao.com URL — get a ready-to-paste player for videos, live streams, and clips, or a preview card. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'flowhuborg',
   color: '#040506',
   exampleUrl: 'https://flowhub.org/f/5f0c36ed4bd03058',
-  metaTitle: 'FlowHub Embed Code Generator — Embed Node-RED Flows',
+  metaTitle: 'FlowHub Embed Code Generator: Embed Node-RED Flows',
   metaDescription:
     'Free FlowHub embed code generator. Paste a flowhub.org flow URL to get ready-to-paste embed HTML or a preview card for your Node-RED flows. No signup.',
   keywords: [

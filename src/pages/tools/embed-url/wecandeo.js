@@ -7,7 +7,7 @@ const data = {
   slug: 'wecandeo',
   color: '#1E88E5',
   exampleUrl: 'https://wecandeo.com',
-  metaTitle: 'Wecandeo Embed Code Generator — Embed Hosted Video',
+  metaTitle: 'Wecandeo Embed Code Generator: Embed Hosted Video',
   metaDescription:
     'Free Wecandeo embed code generator. Paste any Wecandeo URL — get a ready-to-paste player for hosted online video. No signup.',
   keywords: [

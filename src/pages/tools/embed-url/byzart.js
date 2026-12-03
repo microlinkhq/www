@@ -7,7 +7,7 @@ const data = {
   slug: 'byzart',
   color: '#66023C',
   exampleUrl: 'https://byzart.eu/archives/426',
-  metaTitle: 'BYZART Embed Code Generator — Embed Byzantine Art Archive Items',
+  metaTitle: 'BYZART Embed Code Generator: Embed Byzantine Art Archive Items',
   metaDescription:
     'Free BYZART embed code generator. Paste a byzart.eu archive link — get a ready-to-paste preview card for Byzantine art photos, exhibitions, and records. No signup.',
   keywords: [

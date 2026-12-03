@@ -7,7 +7,7 @@ const data = {
   slug: 'jovian',
   color: '#1A73E8',
   exampleUrl: 'https://jovian.com',
-  metaTitle: 'Jovian Embed Code Generator — Embed Jupyter Notebooks',
+  metaTitle: 'Jovian Embed Code Generator: Embed Jupyter Notebooks',
   metaDescription:
     'Free Jovian embed code generator. Paste any Jovian URL — get a ready-to-paste embed for shared Jupyter notebooks and data science projects. No signup.',
   keywords: [

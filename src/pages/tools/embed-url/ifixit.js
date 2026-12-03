@@ -7,7 +7,7 @@ const data = {
   slug: 'ifixit',
   color: '#0071CE',
   exampleUrl: 'https://www.ifixit.com',
-  metaTitle: 'iFixit Embed Code Generator — Embed Repair Guides & Teardowns',
+  metaTitle: 'iFixit Embed Code Generator: Embed Repair Guides & Teardowns',
   metaDescription:
     'Free iFixit embed code generator. Paste any iFixit URL — get a ready-to-paste embed for step-by-step repair guides and teardowns. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'odds',
   color: '#666666',
   exampleUrl: 'https://odds.com.au',
-  metaTitle: 'Odds Embed Code Generator — Embed Pages & Shared Content',
+  metaTitle: 'Odds Embed Code Generator: Embed Pages & Shared Content',
   metaDescription:
     'Free Odds embed code generator. Paste any Odds URL — get a ready-to-paste embed or preview card for pages and shared content. No signup.',
   keywords: [

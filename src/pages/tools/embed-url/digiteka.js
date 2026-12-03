@@ -7,7 +7,7 @@ const data = {
   slug: 'digiteka',
   color: '#C70D56',
   exampleUrl: 'https://www.ultimedia.com/default/index/videogeneric/id/z5k5rk',
-  metaTitle: 'Digiteka Embed Code Generator — Embed Premium Videos',
+  metaTitle: 'Digiteka Embed Code Generator: Embed Premium Videos',
   metaDescription:
     'Free Digiteka embed code generator. Paste an Ultimedia by Digiteka video URL — get a ready-to-paste player for premium news, sports, and entertainment videos. No signup.',
   keywords: [

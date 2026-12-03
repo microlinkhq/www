@@ -7,7 +7,7 @@ const data = {
   slug: 'vidyard',
   color: '#3BCB85',
   exampleUrl: 'https://share.vidyard.com/watch/MWjYNu7koZ6SMhxcZqAM2s',
-  metaTitle: 'Vidyard Embed Code Generator — Embed Sales & Marketing Videos',
+  metaTitle: 'Vidyard Embed Code Generator: Embed Sales & Marketing Videos',
   metaDescription:
     'Free Vidyard embed code generator. Paste any Vidyard share link — get a ready-to-paste player for sales, marketing, and webinar videos. No signup.',
   keywords: [

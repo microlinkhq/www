@@ -8,7 +8,7 @@ const data = {
   color: '#18181B',
   exampleUrl:
     'https://www.good-for-job.jp/slides/89821a75-bb64-4da5-983d-2419643b1a32',
-  metaTitle: 'Good for Job Embed Code Generator — Embed Recruitment Slides',
+  metaTitle: 'Good for Job Embed Code Generator: Embed Recruitment Slides',
   metaDescription:
     'Free Good for Job embed code generator. Paste a Good for Job slide URL — get a ready-to-paste iframe for recruitment pitch decks, or a preview card. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'codehs',
   color: '#04A7E8',
   exampleUrl: 'https://codehs.com/sandbox/jkeesh/turn-around',
-  metaTitle: 'CodeHS Embed Code Generator — Embed Sandbox Programs',
+  metaTitle: 'CodeHS Embed Code Generator: Embed Sandbox Programs',
   metaDescription:
     'Free CodeHS embed code generator. Paste any CodeHS Sandbox URL — get a ready-to-paste iframe of your running program, or a preview card. No signup.',
   keywords: [

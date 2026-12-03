@@ -7,7 +7,7 @@ const data = {
   slug: 'flourish',
   color: '#1364E2',
   exampleUrl: 'https://public.flourish.studio/visualisation/1077576/',
-  metaTitle: 'Flourish Embed Code Generator — Embed Charts & Data Stories',
+  metaTitle: 'Flourish Embed Code Generator: Embed Charts & Data Stories',
   metaDescription:
     'Free Flourish embed code generator. Paste any Flourish URL — get a ready-to-paste iframe for interactive charts, maps, and animated data stories. No signup.',
   keywords: [

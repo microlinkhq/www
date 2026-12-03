@@ -7,7 +7,7 @@ const data = {
   slug: 'loom',
   color: '#625DF5',
   exampleUrl: 'https://www.loom.com/share/e41353f2fe1c43eba6c6829693e0f2c5',
-  metaTitle: 'Loom Embed Code Generator — Embed Screen Recordings & Videos',
+  metaTitle: 'Loom Embed Code Generator: Embed Screen Recordings & Videos',
   metaDescription:
     'Free Loom embed code generator. Paste any Loom share link — get a ready-to-paste iframe player for screen recordings and video messages. No signup.',
   keywords: [

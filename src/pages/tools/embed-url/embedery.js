@@ -7,7 +7,7 @@ const data = {
   slug: 'embedery',
   color: '#111111',
   exampleUrl: 'https://embedery.com/gallery/goals/signup-modal',
-  metaTitle: 'Embedery Embed Code Generator — Embed Popups & Widgets',
+  metaTitle: 'Embedery Embed Code Generator: Embed Popups & Widgets',
   metaDescription:
     'Free Embedery embed code generator. Paste an Embedery popup, widget, or gallery URL and get ready-to-paste embed HTML for popups, top bars, and surveys. No signup.',
   keywords: [

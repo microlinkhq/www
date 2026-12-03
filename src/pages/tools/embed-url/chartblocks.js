@@ -7,7 +7,7 @@ const data = {
   slug: 'chartblocks',
   color: '#1C75BC',
   exampleUrl: 'https://public.chartblocks.com/c/5adc3c471ea0f6ac2f827745',
-  metaTitle: 'ChartBlocks Embed Code Generator — Embed Interactive Charts',
+  metaTitle: 'ChartBlocks Embed Code Generator: Embed Interactive Charts',
   metaDescription:
     'Free ChartBlocks embed code generator. Paste any ChartBlocks chart URL — get a ready-to-paste iframe for interactive bar, line, and scatter charts. No signup.',
   keywords: [

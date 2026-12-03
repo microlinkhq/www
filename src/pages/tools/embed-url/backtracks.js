@@ -8,7 +8,7 @@ const data = {
   color: '#2EDBAD',
   exampleUrl:
     'https://player.backtracks.fm/backtracks/backtracks/m/player-example',
-  metaTitle: 'Backtracks Embed Code Generator — Embed Podcast Players',
+  metaTitle: 'Backtracks Embed Code Generator: Embed Podcast Players',
   metaDescription:
     'Free Backtracks embed code generator. Paste a Backtracks player URL — get a ready-to-paste podcast player for episodes and shows. No signup.',
   keywords: [

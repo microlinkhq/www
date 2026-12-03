@@ -7,7 +7,7 @@ const data = {
   slug: 'twinmotion',
   color: '#2D2D2D',
   exampleUrl: 'https://twinmotion.unrealengine.com',
-  metaTitle: 'Twinmotion Embed Code Generator — Embed 3D Visualizations',
+  metaTitle: 'Twinmotion Embed Code Generator: Embed 3D Visualizations',
   metaDescription:
     'Free Twinmotion embed code generator. Paste any Twinmotion URL — get a ready-to-paste embed for interactive 3D visualizations and presentations. No signup.',
   keywords: [

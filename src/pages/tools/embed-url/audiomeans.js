@@ -8,7 +8,7 @@ const data = {
   color: '#0052CC',
   exampleUrl:
     'https://podcasts.audiomeans.fr/reporters-637ad90aafb6/episode-5-avec-hugo-travers-hugodecrypte-71977b6d29f4',
-  metaTitle: 'Audiomeans Embed Code Generator — Embed Podcasts & Episodes',
+  metaTitle: 'Audiomeans Embed Code Generator: Embed Podcasts & Episodes',
   metaDescription:
     'Free Audiomeans embed code generator. Paste any Audiomeans podcast URL — get a ready-to-paste audio player for shows and episodes. No signup.',
   keywords: [

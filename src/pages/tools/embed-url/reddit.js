@@ -8,7 +8,7 @@ const data = {
   color: '#FF4500',
   exampleUrl:
     'https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/',
-  metaTitle: 'Reddit Embed Code Generator — Embed Posts, Comments & Threads',
+  metaTitle: 'Reddit Embed Code Generator: Embed Posts, Comments & Threads',
   metaDescription:
     'Free Reddit embed code generator. Paste any Reddit URL — get ready-to-paste embed HTML for posts, comments, and threads. No signup.',
   keywords: [

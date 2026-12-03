@@ -7,7 +7,7 @@ const data = {
   slug: 'wistia',
   color: '#2949E5',
   exampleUrl: 'https://home.wistia.com/medias/e4a27b971d',
-  metaTitle: 'Wistia Embed Code Generator — Embed Wistia Videos',
+  metaTitle: 'Wistia Embed Code Generator: Embed Wistia Videos',
   metaDescription:
     'Free Wistia embed code generator. Paste any Wistia video URL — get a ready-to-paste player for your business videos, webinars, and demos. No signup.',
   keywords: [

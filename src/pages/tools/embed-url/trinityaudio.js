@@ -7,7 +7,7 @@ const data = {
   slug: 'trinityaudio',
   color: '#00C2A8',
   exampleUrl: 'https://trinityaudio.ai',
-  metaTitle: 'Trinity Audio Embed Code Generator — Embed Article Audio',
+  metaTitle: 'Trinity Audio Embed Code Generator: Embed Article Audio',
   metaDescription:
     'Free Trinity Audio embed code generator. Paste any Trinity Audio URL — get a ready-to-paste audio player for the spoken version of an article. No signup.',
   keywords: [

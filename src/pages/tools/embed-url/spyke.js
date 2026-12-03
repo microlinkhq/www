@@ -7,7 +7,7 @@ const data = {
   slug: 'spyke',
   color: '#666666',
   exampleUrl: 'https://spyke.social',
-  metaTitle: 'Spyke Embed Code Generator — Embed Spyke Pages & Content',
+  metaTitle: 'Spyke Embed Code Generator: Embed Spyke Pages & Content',
   metaDescription:
     'Free Spyke embed code generator. Paste any Spyke URL — get a ready-to-paste embed or preview card for pages and shared content. No signup.',
   keywords: [

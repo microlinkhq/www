@@ -7,7 +7,7 @@ const data = {
   slug: 'replit',
   color: '#F26207',
   exampleUrl: 'https://replit.com/@replit/Python',
-  metaTitle: 'Replit Embed Code Generator — Embed Repls & Code',
+  metaTitle: 'Replit Embed Code Generator: Embed Repls & Code',
   metaDescription:
     'Free Replit embed code generator. Paste any Replit URL — get a ready-to-paste iframe with a live, runnable code editor for your repls. No signup.',
   keywords: [

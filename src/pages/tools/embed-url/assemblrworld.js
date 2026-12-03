@@ -7,7 +7,7 @@ const data = {
   slug: 'assemblrworld',
   color: '#0066FF',
   exampleUrl: 'https://studio.assemblrworld.com/explore',
-  metaTitle: 'Assemblr World Embed Code Generator — Embed 3D & AR Projects',
+  metaTitle: 'Assemblr World Embed Code Generator: Embed 3D & AR Projects',
   metaDescription:
     'Free Assemblr World embed code generator. Paste an Assemblr World project link to get a ready-to-paste 3D/AR embed or preview card. No signup.',
   keywords: [

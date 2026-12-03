@@ -7,7 +7,7 @@ const data = {
   slug: 'voxsnap',
   color: '#FF6B35',
   exampleUrl: 'https://voxsnap.com',
-  metaTitle: 'VoxSnap Embed Code Generator — Embed Audio Articles',
+  metaTitle: 'VoxSnap Embed Code Generator: Embed Audio Articles',
   metaDescription:
     'Free VoxSnap embed code generator. Paste any VoxSnap URL — get a ready-to-paste audio player for spoken versions of your articles. No signup.',
   keywords: [

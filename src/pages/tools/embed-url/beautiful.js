@@ -7,7 +7,7 @@ const data = {
   slug: 'beautiful',
   color: '#001A24',
   exampleUrl: 'https://www.beautiful.ai/presentations/startup-pitch-deck',
-  metaTitle: 'Beautiful.ai Embed Code Generator — Embed Slides & Decks',
+  metaTitle: 'Beautiful.ai Embed Code Generator: Embed Slides & Decks',
   metaDescription:
     'Free Beautiful.ai embed code generator. Paste a Beautiful.ai presentation URL — get a ready-to-paste preview card for your slides and decks. No signup.',
   keywords: [

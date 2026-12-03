@@ -7,7 +7,7 @@ const data = {
   slug: 'outplayed-tv',
   color: '#FF4655',
   exampleUrl: 'https://outplayed.tv',
-  metaTitle: 'Outplayed Embed Code Generator — Embed Gaming Clips',
+  metaTitle: 'Outplayed Embed Code Generator: Embed Gaming Clips',
   metaDescription:
     'Free Outplayed embed code generator. Paste any Outplayed URL — get a ready-to-paste player for gaming clips and highlights. No signup.',
   keywords: [

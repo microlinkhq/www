@@ -13,7 +13,7 @@ const nodejs = {
   label: 'Node.js',
 
   meta: {
-    title: 'Node.js URL to Markdown API — Convert Any Website in Code',
+    title: 'Node.js URL to Markdown API: Convert Any Website in Code',
     description:
       'Convert any URL to clean markdown in Node.js with a single HTTP request — no Puppeteer, no Turndown pipeline to maintain. Built for LLM ingestion, RAG and agents. Free to start.',
     structured: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'pitchhub',
   color: '#5A31F4',
   exampleUrl: 'https://pitchhub.com',
-  metaTitle: 'PitchHub Embed Code Generator — Embed Pitch Decks',
+  metaTitle: 'PitchHub Embed Code Generator: Embed Pitch Decks',
   metaDescription:
     'Free PitchHub embed code generator. Paste any PitchHub URL — get a ready-to-paste embed for pitch decks and presentations. No signup.',
   keywords: [

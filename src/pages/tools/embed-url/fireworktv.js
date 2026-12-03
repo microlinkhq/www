@@ -7,7 +7,7 @@ const data = {
   slug: 'fireworktv',
   color: '#006AFF',
   exampleUrl: 'https://firework.fw.tv/',
-  metaTitle: 'Firework Embed Code Generator — Embed Shoppable Videos',
+  metaTitle: 'Firework Embed Code Generator: Embed Shoppable Videos',
   metaDescription:
     'Free Firework embed code generator. Paste any Firework video or channel URL — get a ready-to-paste embed for short-form shoppable videos. No signup.',
   keywords: [

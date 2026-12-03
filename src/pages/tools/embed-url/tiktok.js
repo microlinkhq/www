@@ -147,7 +147,7 @@ const Hero = () => (
 
 export const Head = () => (
   <Meta
-    title='TikTok Embed Code Generator — Embed TikTok Videos'
+    title='TikTok Embed Code Generator: Embed TikTok Videos'
     noSuffix
     description='Free TikTok embed code generator. Paste any TikTok URL — get a ready-to-paste embed for videos and profiles. No signup, no API key.'
     robots={embedRobots('tiktok')}

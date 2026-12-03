@@ -1,6 +1,6 @@
 ---
 title: 'Data processing agreement'
-metaTitle: 'Microlink Data Processing Agreement (DPA) — GDPR, SCCs, UK & Swiss transfers'
+metaTitle: 'Microlink Data Processing Agreement (DPA): GDPR, SCCs, UK & Swiss transfers'
 description: Review the Microlink Data Processing Agreement (DPA) outlining GDPR-compliant data handling practices, security measures, and contractual obligations for API customers.
 lastEdited: true
 ---

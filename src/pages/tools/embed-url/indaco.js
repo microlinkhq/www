@@ -7,7 +7,7 @@ const data = {
   slug: 'indaco',
   color: '#1B4F8A',
   exampleUrl: 'https://player.indacolive.com',
-  metaTitle: 'Indaco Embed Code Generator — Embed Live & On-Demand Video',
+  metaTitle: 'Indaco Embed Code Generator: Embed Live & On-Demand Video',
   metaDescription:
     'Free Indaco embed code generator. Paste any Indaco Live URL — get a ready-to-paste player for live streams and on-demand video. No signup.',
   keywords: [

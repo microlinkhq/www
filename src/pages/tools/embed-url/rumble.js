@@ -7,7 +7,7 @@ const data = {
   slug: 'rumble',
   color: '#85C742',
   exampleUrl: 'https://rumble.com/embed/vn7nxp/',
-  metaTitle: 'Rumble Embed Code Generator — Embed Videos & Channels',
+  metaTitle: 'Rumble Embed Code Generator: Embed Videos & Channels',
   metaDescription:
     'Free Rumble embed code generator. Paste any Rumble URL — get a ready-to-paste video player for videos and channels. No signup.',
   keywords: [

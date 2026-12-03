@@ -7,7 +7,7 @@ const data = {
   slug: 'ideamapper',
   color: '#F26B21',
   exampleUrl: 'https://ideamapper.com',
-  metaTitle: 'ideaMapper Embed Code Generator — Embed Mind Maps',
+  metaTitle: 'ideaMapper Embed Code Generator: Embed Mind Maps',
   metaDescription:
     'Free ideaMapper embed code generator. Paste any ideaMapper URL — get a ready-to-paste embed for interactive mind maps and structured documents. No signup.',
   keywords: [

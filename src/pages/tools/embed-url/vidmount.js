@@ -7,7 +7,7 @@ const data = {
   slug: 'vidmount',
   color: '#666666',
   exampleUrl: 'https://vidmount.com',
-  metaTitle: 'VidMount Embed Code Generator — Embed VidMount Videos',
+  metaTitle: 'VidMount Embed Code Generator: Embed VidMount Videos',
   metaDescription:
     'Free VidMount embed code generator. Paste any VidMount URL — get a ready-to-paste video player you can drop into any page. No signup.',
   keywords: [

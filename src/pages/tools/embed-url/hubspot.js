@@ -7,7 +7,7 @@ const data = {
   slug: 'hubspot',
   color: '#FF7A59',
   exampleUrl: 'https://meetings.hubspot.com/marpipe/book-a-demo',
-  metaTitle: 'HubSpot Embed Code Generator — Embed Meeting Scheduler & Pages',
+  metaTitle: 'HubSpot Embed Code Generator: Embed Meeting Scheduler & Pages',
   metaDescription:
     'Free HubSpot embed code generator. Paste a HubSpot meetings, blog, or landing page URL — get a ready-to-paste embed or styled preview card. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'kubit',
   color: '#5B4DF0',
   exampleUrl: 'https://kubit.ai',
-  metaTitle: 'Kubit Embed Code Generator — Embed Analytics Dashboards',
+  metaTitle: 'Kubit Embed Code Generator: Embed Analytics Dashboards',
   metaDescription:
     'Free Kubit embed code generator. Paste any Kubit URL — get a ready-to-paste embed for analytics dashboards and reports. No signup.',
   keywords: [

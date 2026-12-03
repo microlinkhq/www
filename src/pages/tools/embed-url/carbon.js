@@ -7,7 +7,7 @@ const data = {
   slug: 'carbon',
   color: '#121212',
   exampleUrl: 'https://carbon.now.sh/MCojkuzwoNJO8QUyPCQI',
-  metaTitle: 'Carbon Embed Code Generator — Embed Source Code Snippets',
+  metaTitle: 'Carbon Embed Code Generator: Embed Source Code Snippets',
   metaDescription:
     'Free Carbon embed code generator. Paste any carbon.now.sh URL — get a ready-to-paste iframe of your beautiful source code snippet or a preview card. No signup.',
   keywords: [

@@ -148,7 +148,7 @@ const Hero = () => (
 
 export const Head = () => (
   <Meta
-    title='Facebook Embed Code Generator — Embed Posts & Videos'
+    title='Facebook Embed Code Generator: Embed Posts & Videos'
     noSuffix
     description='Free Facebook embed code generator. Paste any Facebook URL — get a ready-to-paste embed for posts, videos, and pages. No signup, no API key.'
     robots={embedRobots('facebook')}

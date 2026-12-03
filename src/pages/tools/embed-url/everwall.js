@@ -7,7 +7,7 @@ const data = {
   slug: 'everwall',
   color: '#137EBC',
   exampleUrl: 'https://demo.everwall.com/',
-  metaTitle: 'Everwall Embed Code Generator — Embed Social Walls',
+  metaTitle: 'Everwall Embed Code Generator: Embed Social Walls',
   metaDescription:
     'Free Everwall embed code generator. Paste any Everwall social wall URL — get ready-to-paste HTML to display aggregated posts from Instagram, X, Facebook, and more. No signup.',
   keywords: [

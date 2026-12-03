@@ -7,7 +7,7 @@ const data = {
   slug: 'show-the-way',
   color: '#2E7D32',
   exampleUrl: 'https://showtheway.io',
-  metaTitle: 'Show the Way Embed Code Generator — Embed Maps & Directions',
+  metaTitle: 'Show the Way Embed Code Generator: Embed Maps & Directions',
   metaDescription:
     'Free Show the Way embed code generator. Paste any Show the Way URL — get a ready-to-paste embed for maps and directions. No signup.',
   keywords: [

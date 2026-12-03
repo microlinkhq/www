@@ -7,7 +7,7 @@ const data = {
   slug: 'dadan',
   color: '#7065FA',
   exampleUrl: 'https://app.dadan.io/share/sample-video',
-  metaTitle: 'Dadan Embed Code Generator — Embed Screen & Webcam Videos',
+  metaTitle: 'Dadan Embed Code Generator: Embed Screen & Webcam Videos',
   metaDescription:
     'Free Dadan embed code generator. Paste a Dadan share link — get a ready-to-paste responsive player for screen recordings and webcam video messages. No signup.',
   keywords: [

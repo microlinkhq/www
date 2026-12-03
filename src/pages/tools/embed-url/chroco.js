@@ -7,7 +7,7 @@ const data = {
   slug: 'chroco',
   color: '#619989',
   exampleUrl: 'https://chroco.ooo/u/blue_islands/t/mwukgmoqugiaw',
-  metaTitle: 'Chroco Embed Code Generator — Embed Timelines',
+  metaTitle: 'Chroco Embed Code Generator: Embed Timelines',
   metaDescription:
     'Free Chroco embed code generator. Paste a chroco.ooo timeline URL — get a ready-to-paste embed or styled preview card. No signup.',
   keywords: [

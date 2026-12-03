@@ -7,7 +7,7 @@ const data = {
   slug: 'cacoo',
   color: '#4C7EBF',
   exampleUrl: 'https://cacoo.com/diagrams/00e77f4dc9973517',
-  metaTitle: 'Cacoo Embed Code Generator — Embed Diagrams & Flowcharts',
+  metaTitle: 'Cacoo Embed Code Generator: Embed Diagrams & Flowcharts',
   metaDescription:
     'Free Cacoo embed code generator. Paste any Cacoo diagram URL — get ready-to-paste embed HTML for flowcharts, wireframes, and diagrams. No signup.',
   keywords: [

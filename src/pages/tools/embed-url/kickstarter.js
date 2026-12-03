@@ -7,7 +7,7 @@ const data = {
   slug: 'kickstarter',
   color: '#05CE78',
   exampleUrl: 'https://www.kickstarter.com/projects/elanlee/exploding-kittens',
-  metaTitle: 'Kickstarter Embed Code Generator — Embed Projects & Videos',
+  metaTitle: 'Kickstarter Embed Code Generator: Embed Projects & Videos',
   metaDescription:
     'Free Kickstarter embed code generator. Paste any project URL — get a ready-to-paste embed for the pitch video or a project widget with funding stats. No signup.',
   keywords: [

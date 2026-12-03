@@ -7,7 +7,7 @@ const data = {
   slug: 'ignite',
   color: '#E8420A',
   exampleUrl: 'https://ignite.com',
-  metaTitle: 'Ignite Embed Code Generator — Embed Ignite Content',
+  metaTitle: 'Ignite Embed Code Generator: Embed Ignite Content',
   metaDescription:
     'Free Ignite embed code generator. Paste any Ignite URL — get a ready-to-paste embed for talks, slides, and shared content. No signup.',
   keywords: [

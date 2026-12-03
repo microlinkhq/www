@@ -7,7 +7,7 @@ const data = {
   slug: 'juntos',
   color: '#7B2FF7',
   exampleUrl: 'https://juntos.live',
-  metaTitle: 'Juntos Embed Code Generator — Embed Live Streams & Events',
+  metaTitle: 'Juntos Embed Code Generator: Embed Live Streams & Events',
   metaDescription:
     'Free Juntos embed code generator. Paste any Juntos URL — get a ready-to-paste player for live streams and virtual events. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'form-data',
   color: '#14B8A6',
   exampleUrl: 'https://form-data.com',
-  metaTitle: 'Form-Data Embed Code Generator — Embed Forms',
+  metaTitle: 'Form-Data Embed Code Generator: Embed Forms',
   metaDescription:
     'Free Form-Data embed code generator. Paste a Form-Data URL — get a ready-to-paste embed for forms, or a styled preview card. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'gong',
   color: '#8039DF',
   exampleUrl: 'https://www.gong.io',
-  metaTitle: 'Gong Embed Code Generator — Embed Gong Call Links',
+  metaTitle: 'Gong Embed Code Generator: Embed Gong Call Links',
   metaDescription:
     'Free Gong embed code generator. Paste a gong.io call or page URL — get a styled preview card you can paste anywhere. No signup.',
   keywords: [

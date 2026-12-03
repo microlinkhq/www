@@ -13,7 +13,7 @@ const php = {
   label: 'PHP',
 
   meta: {
-    title: 'PHP Logo API — Get the Logo of Any URL',
+    title: 'PHP Logo API: Get the Logo of Any URL',
     description:
       'Get the logo of any website in PHP with a single HTTP request — markup, BIMI and favicon detection, format and dimensions, brand palette, hotlink-ready. Free to start.',
     structured: [

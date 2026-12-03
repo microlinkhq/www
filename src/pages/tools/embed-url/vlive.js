@@ -7,7 +7,7 @@ const data = {
   slug: 'vlive',
   color: '#18D6B0',
   exampleUrl: 'https://vlive.tv',
-  metaTitle: 'V LIVE Embed Code Generator — Embed V LIVE Broadcasts',
+  metaTitle: 'V LIVE Embed Code Generator: Embed V LIVE Broadcasts',
   metaDescription:
     'Free V LIVE embed code generator. Paste any V LIVE URL — get a ready-to-paste player for broadcasts and videos. No signup.',
   keywords: [

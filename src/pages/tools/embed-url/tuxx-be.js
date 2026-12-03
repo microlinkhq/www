@@ -7,7 +7,7 @@ const data = {
   slug: 'tuxx-be',
   color: '#666666',
   exampleUrl: 'https://tuxx.be',
-  metaTitle: 'Tuxx Embed Code Generator — Embed Pages & Shared Content',
+  metaTitle: 'Tuxx Embed Code Generator: Embed Pages & Shared Content',
   metaDescription:
     'Free Tuxx embed code generator. Paste any Tuxx URL — get a ready-to-paste embed or preview card for pages and shared content. No signup.',
   keywords: [

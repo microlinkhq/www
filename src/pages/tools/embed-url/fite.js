@@ -7,7 +7,7 @@ const data = {
   slug: 'fite',
   color: '#E61414',
   exampleUrl: 'https://www.fite.tv/watch/gcw-tournament-of-survival-11/2pjpn/',
-  metaTitle: 'FITE Embed Code Generator — Embed Combat Sports & PPV Events',
+  metaTitle: 'FITE Embed Code Generator: Embed Combat Sports & PPV Events',
   metaDescription:
     'Free FITE embed code generator. Paste a FITE TV (TrillerTV) event URL — get a ready-to-paste preview card for boxing, MMA, wrestling, and PPV streams. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'streamio',
   color: '#1E88E5',
   exampleUrl: 'https://streamio.com',
-  metaTitle: 'Streamio Embed Code Generator — Embed Hosted Video',
+  metaTitle: 'Streamio Embed Code Generator: Embed Hosted Video',
   metaDescription:
     'Free Streamio embed code generator. Paste any Streamio URL — get a ready-to-paste video player for hosted video. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'webcrumbs',
   color: '#111827',
   exampleUrl: 'https://webcrumbs.org',
-  metaTitle: 'Webcrumbs Embed Code Generator — Embed Web Components & Code',
+  metaTitle: 'Webcrumbs Embed Code Generator: Embed Web Components & Code',
   metaDescription:
     'Free Webcrumbs embed code generator. Paste any Webcrumbs URL — get a ready-to-paste embed for open-source web components and frontend code. No signup.',
   keywords: [

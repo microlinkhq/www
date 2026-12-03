@@ -8,7 +8,7 @@ const data = {
   color: '#000000',
   exampleUrl:
     'https://www.nytimes.com/interactive/2019/08/14/magazine/1619-america-slavery.html',
-  metaTitle: 'New York Times Embed Code Generator — Embed NYT Article Cards',
+  metaTitle: 'New York Times Embed Code Generator: Embed NYT Article Cards',
   metaDescription:
     'Free New York Times embed code generator. Paste any NYT article URL — get a styled preview card with the headline, image, and summary. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'pingvp',
   color: '#1E88E5',
   exampleUrl: 'https://pingvp.com',
-  metaTitle: 'PingVP Embed Code Generator — Embed Videos',
+  metaTitle: 'PingVP Embed Code Generator: Embed Videos',
   metaDescription:
     'Free PingVP embed code generator. Paste any PingVP video URL — get a ready-to-paste video player you can drop into any page. No signup.',
   keywords: [

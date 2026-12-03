@@ -7,7 +7,7 @@ const data = {
   slug: 'customerdb',
   color: '#1A1A1A',
   exampleUrl: 'https://customerdb.com',
-  metaTitle: 'CustomerDB Embed Code Generator — Embed CustomerDB Links',
+  metaTitle: 'CustomerDB Embed Code Generator: Embed CustomerDB Links',
   metaDescription:
     'Free CustomerDB embed code generator. Paste a customerdb.com URL — get a ready-to-paste embed or a styled preview card with title and image. No signup.',
   keywords: [

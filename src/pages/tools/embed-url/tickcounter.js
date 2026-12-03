@@ -7,7 +7,7 @@ const data = {
   slug: 'tickcounter',
   color: '#FF9800',
   exampleUrl: 'https://tickcounter.com',
-  metaTitle: 'TickCounter Embed Code Generator — Embed Countdown Timers',
+  metaTitle: 'TickCounter Embed Code Generator: Embed Countdown Timers',
   metaDescription:
     'Free TickCounter embed code generator. Paste any TickCounter URL — get a ready-to-paste widget for countdown timers, count-up timers, and clocks. No signup.',
   keywords: [

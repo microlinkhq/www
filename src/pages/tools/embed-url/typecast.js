@@ -7,7 +7,7 @@ const data = {
   slug: 'typecast',
   color: '#FE7E43',
   exampleUrl: 'https://typecast.ai/text-to-speech',
-  metaTitle: 'Typecast Embed Code Generator — Embed AI voice and video pages',
+  metaTitle: 'Typecast Embed Code Generator: Embed AI voice and video pages',
   metaDescription:
     'Free Typecast embed code generator. Paste any Typecast URL — get a ready-to-paste preview card for AI voice, text-to-speech, and AI video pages. No signup.',
   keywords: [

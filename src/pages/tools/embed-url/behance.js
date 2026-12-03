@@ -7,7 +7,7 @@ const data = {
   slug: 'behance',
   color: '#1769FF',
   exampleUrl: 'https://www.behance.net/gallery/250416249/Japan-Revisited',
-  metaTitle: 'Behance Embed Code Generator — Embed Projects & Portfolios',
+  metaTitle: 'Behance Embed Code Generator: Embed Projects & Portfolios',
   metaDescription:
     'Free Behance embed code generator. Paste any Behance URL — get a ready-to-paste embed for creative projects and portfolios. No signup.',
   keywords: [

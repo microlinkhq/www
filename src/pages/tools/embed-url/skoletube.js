@@ -7,7 +7,7 @@ const data = {
   slug: 'skoletube',
   color: '#00A0E3',
   exampleUrl: 'https://skoletube.dk',
-  metaTitle: 'SkoleTube Embed Code Generator — Embed Educational Videos',
+  metaTitle: 'SkoleTube Embed Code Generator: Embed Educational Videos',
   metaDescription:
     'Free SkoleTube embed code generator. Paste any SkoleTube URL — get a ready-to-paste player for educational videos. No signup.',
   keywords: [

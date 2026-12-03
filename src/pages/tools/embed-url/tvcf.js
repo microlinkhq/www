@@ -7,7 +7,7 @@ const data = {
   slug: 'tvcf',
   color: '#666666',
   exampleUrl: 'https://tvcf.co.kr',
-  metaTitle: 'TVCF Embed Code Generator — Embed TVCF Videos',
+  metaTitle: 'TVCF Embed Code Generator: Embed TVCF Videos',
   metaDescription:
     'Free TVCF embed code generator. Paste any TVCF URL — get a ready-to-paste video embed or preview card. No signup.',
   keywords: [

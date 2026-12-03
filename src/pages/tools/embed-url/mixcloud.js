@@ -7,7 +7,7 @@ const data = {
   slug: 'mixcloud',
   color: '#5000FF',
   exampleUrl: 'https://www.mixcloud.com/spartacus/party-time/',
-  metaTitle: 'Mixcloud Embed Code Generator — Embed DJ Mixes & Radio Shows',
+  metaTitle: 'Mixcloud Embed Code Generator: Embed DJ Mixes & Radio Shows',
   metaDescription:
     'Free Mixcloud embed code generator. Paste any Mixcloud URL — get a ready-to-paste player for DJ mixes, radio shows, and podcasts. No signup.',
   keywords: [

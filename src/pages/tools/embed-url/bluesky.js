@@ -7,7 +7,7 @@ const data = {
   slug: 'bluesky',
   color: '#1185FE',
   exampleUrl: 'https://bsky.app/profile/bsky.app/post/3kq7aeuwbg42k',
-  metaTitle: 'Bluesky Embed Code Generator — Embed Posts & Skeets',
+  metaTitle: 'Bluesky Embed Code Generator: Embed Posts & Skeets',
   metaDescription:
     'Free Bluesky embed code generator. Paste any Bluesky post URL — get ready-to-paste embed HTML for skeets, replies, and quote posts on the AT Protocol. No signup.',
   keywords: [

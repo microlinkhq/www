@@ -8,7 +8,7 @@ const data = {
   color: '#3981FF',
   exampleUrl:
     'https://flat.io/score/56ae21579a127715a02901a6-house-of-the-rising-sun',
-  metaTitle: 'Flat Embed Code Generator — Embed Sheet Music & Tabs',
+  metaTitle: 'Flat Embed Code Generator: Embed Sheet Music & Tabs',
   metaDescription:
     'Free Flat.io embed code generator. Paste any Flat score URL — get a ready-to-paste interactive embed for sheet music, scores, and guitar tabs. No signup.',
   keywords: [

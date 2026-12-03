@@ -7,7 +7,7 @@ const data = {
   slug: 'gyazo',
   color: '#4884E7',
   exampleUrl: 'https://gyazo.com/1586a12ff40e832692e4e60da86b1966',
-  metaTitle: 'Gyazo Embed Code Generator — Embed Screenshots, GIFs & Video',
+  metaTitle: 'Gyazo Embed Code Generator: Embed Screenshots, GIFs & Video',
   metaDescription:
     'Free Gyazo embed code generator. Paste any Gyazo URL — get a ready-to-paste embed for screenshots, animated GIFs, and screen-capture video. No signup.',
   keywords: [

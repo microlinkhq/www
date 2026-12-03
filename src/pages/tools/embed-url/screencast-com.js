@@ -7,7 +7,7 @@ const data = {
   slug: 'screencast-com',
   color: '#1D9BD7',
   exampleUrl: 'https://www.screencast.com',
-  metaTitle: 'Screencast.com Embed Code Generator — Embed Recordings & Images',
+  metaTitle: 'Screencast.com Embed Code Generator: Embed Recordings & Images',
   metaDescription:
     'Free Screencast.com embed code generator. Paste any Screencast.com URL — get a ready-to-paste embed for screen recordings, videos, and images. No signup.',
   keywords: [

@@ -1,2 +1,2 @@
 export const fullTitle = ({ title, name, noSuffix }) =>
-  noSuffix ? title : `${title} — ${name}`
+  noSuffix ? title : `${title} - ${name}`

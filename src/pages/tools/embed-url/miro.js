@@ -7,7 +7,7 @@ const data = {
   slug: 'miro',
   color: '#FFDD33',
   exampleUrl: 'https://miro.com/app/board/o9J_kkQxX78=/',
-  metaTitle: 'Miro Embed Code Generator — Embed Boards & Whiteboards',
+  metaTitle: 'Miro Embed Code Generator: Embed Boards & Whiteboards',
   metaDescription:
     'Free Miro embed code generator. Paste any Miro board URL — get a ready-to-paste iframe for interactive whiteboards, diagrams, and templates. No signup.',
   keywords: [

@@ -8,7 +8,7 @@ const data = {
   color: '#4294F0',
   exampleUrl:
     'https://www.documentcloud.org/documents/1507315-epstein-flight-manifests/',
-  metaTitle: 'DocumentCloud Embed Code Generator — Embed Documents & Pages',
+  metaTitle: 'DocumentCloud Embed Code Generator: Embed Documents & Pages',
   metaDescription:
     'Free DocumentCloud embed code generator. Paste a document URL — get a ready-to-paste embed for primary source documents, pages, and notes. No signup.',
   keywords: [

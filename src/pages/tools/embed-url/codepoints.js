@@ -7,7 +7,7 @@ const data = {
   slug: 'codepoints',
   color: '#222222',
   exampleUrl: 'https://codepoints.net/U+1F600',
-  metaTitle: 'Codepoints Embed Code Generator — Embed Unicode Characters',
+  metaTitle: 'Codepoints Embed Code Generator: Embed Unicode Characters',
   metaDescription:
     'Free Codepoints embed code generator. Paste any codepoints.net URL — get a ready-to-paste preview card for a Unicode character or block. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'eventlive',
   color: '#3f5b7a',
   exampleUrl: 'https://evt.live/tkshotz/chace-and-olivia-s-wedding',
-  metaTitle: 'EventLive Embed Code Generator — Embed Live Event Streams',
+  metaTitle: 'EventLive Embed Code Generator: Embed Live Event Streams',
   metaDescription:
     'Free EventLive embed code generator. Paste an EventLive link to embed a live wedding, funeral, or memorial stream, or get a preview card. No signup.',
   keywords: [

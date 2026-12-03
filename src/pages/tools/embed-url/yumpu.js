@@ -7,7 +7,7 @@ const data = {
   slug: 'yumpu',
   color: '#4CAF50',
   exampleUrl: 'https://yumpu.com',
-  metaTitle: 'Yumpu Embed Code Generator — Embed Digital Magazines & Flipbooks',
+  metaTitle: 'Yumpu Embed Code Generator: Embed Digital Magazines & Flipbooks',
   metaDescription:
     'Free Yumpu embed code generator. Paste any Yumpu URL — get a ready-to-paste embed for digital flipbook magazines converted from PDFs. No signup.',
   keywords: [

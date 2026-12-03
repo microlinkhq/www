@@ -7,7 +7,7 @@ const data = {
   slug: 'ethfiddle',
   color: '#1BC98E',
   exampleUrl: 'https://ethfiddle.com/2Rx8cQdEx3',
-  metaTitle: 'EthFiddle Embed Code Generator — Embed Solidity Snippets',
+  metaTitle: 'EthFiddle Embed Code Generator: Embed Solidity Snippets',
   metaDescription:
     'Free EthFiddle embed code generator. Paste an ethfiddle.com URL — get ready-to-paste HTML for your syntax-highlighted Solidity smart contract snippets. No signup.',
   keywords: [

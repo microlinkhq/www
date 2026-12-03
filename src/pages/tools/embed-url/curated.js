@@ -7,7 +7,7 @@ const data = {
   slug: 'curated',
   color: '#f57f3c',
   exampleUrl: 'https://newsletterfest.curated.co/issues/6',
-  metaTitle: 'Curated Embed Code Generator — Embed Newsletter Issues',
+  metaTitle: 'Curated Embed Code Generator: Embed Newsletter Issues',
   metaDescription:
     'Free Curated embed code generator. Paste a Curated newsletter issue URL — get a ready-to-paste embed or preview card for the web archive. No signup.',
   keywords: [

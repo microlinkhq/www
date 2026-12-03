@@ -7,7 +7,7 @@ const data = {
   slug: 'naver-tv',
   color: '#03C75A',
   exampleUrl: 'https://tv.naver.com/v/81652',
-  metaTitle: 'Naver TV Embed Code Generator — Embed Videos & Channels',
+  metaTitle: 'Naver TV Embed Code Generator: Embed Videos & Channels',
   metaDescription:
     'Free Naver TV embed code generator. Paste any tv.naver.com URL — get ready-to-paste embed HTML for videos, clips, and channels. No signup.',
   keywords: [

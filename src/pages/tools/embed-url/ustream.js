@@ -7,7 +7,7 @@ const data = {
   slug: 'ustream',
   color: '#3388FF',
   exampleUrl: 'https://video.ibm.com/recorded/132935304',
-  metaTitle: 'Ustream Embed Code Generator — Embed Live Streams & Videos',
+  metaTitle: 'Ustream Embed Code Generator: Embed Live Streams & Videos',
   metaDescription:
     'Free Ustream (IBM Video Streaming) embed code generator. Paste any video.ibm.com URL — get a ready-to-paste iframe player for live streams and recorded videos. No signup.',
   keywords: [

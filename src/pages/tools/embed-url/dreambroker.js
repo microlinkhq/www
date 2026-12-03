@@ -7,7 +7,7 @@ const data = {
   slug: 'dreambroker',
   color: '#175EEB',
   exampleUrl: 'https://references.dreambroker.com/channel/git8d4fc/bh1t9nkm',
-  metaTitle: 'Dream Broker Embed Code Generator — Embed Studio Videos',
+  metaTitle: 'Dream Broker Embed Code Generator: Embed Studio Videos',
   metaDescription:
     'Free Dream Broker embed code generator. Paste any Dream Broker Studio video URL — get a ready-to-paste iframe player or preview card. No signup.',
   keywords: [

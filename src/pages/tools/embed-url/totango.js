@@ -7,7 +7,7 @@ const data = {
   slug: 'totango',
   color: '#666666',
   exampleUrl: 'https://totango.com',
-  metaTitle: 'Totango Embed Code Generator — Embed Totango Pages',
+  metaTitle: 'Totango Embed Code Generator: Embed Totango Pages',
   metaDescription:
     'Free Totango embed code generator. Paste any Totango URL — get a ready-to-paste embed or preview card for pages and shared content. No signup.',
   keywords: [

@@ -8,7 +8,7 @@ const data = {
   color: '#0077B5',
   exampleUrl:
     'https://www.slideshare.net/slideshow/unicef-branding-toolkit/5207527',
-  metaTitle: 'SlideShare Embed Code Generator — Embed Slide Decks & Documents',
+  metaTitle: 'SlideShare Embed Code Generator: Embed Slide Decks & Documents',
   metaDescription:
     'Free SlideShare embed code generator. Paste any SlideShare URL — get a ready-to-paste embed for slide decks, presentations, documents, and infographics. No signup.',
   keywords: [

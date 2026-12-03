@@ -1844,7 +1844,7 @@ const ProductInformation = () => (
 
 export const Head = () => (
   <Meta
-    title='Free URL to Markdown Converter — Extract Clean Web Content'
+    title='Free URL to Markdown Converter: Extract Clean Web Content'
     noSuffix
     description='Free and no login required online tool to convert any URL into structured Markdown. Automatically strip ads and navbars. Copy, edit, or download instantly.'
     structured={[

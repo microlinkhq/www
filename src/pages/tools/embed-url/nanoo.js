@@ -7,7 +7,7 @@ const data = {
   slug: 'nanoo',
   color: '#E2001A',
   exampleUrl: 'https://nanoo.tv',
-  metaTitle: 'nanoo.tv Embed Code Generator — Embed Educational Video & Audio',
+  metaTitle: 'nanoo.tv Embed Code Generator: Embed Educational Video & Audio',
   metaDescription:
     'Free nanoo.tv embed code generator. Paste any nanoo.tv URL — get a ready-to-paste player for educational video and audio. No signup.',
   keywords: [

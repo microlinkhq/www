@@ -7,7 +7,7 @@ const data = {
   slug: 'supercut',
   color: '#1E1E1E',
   exampleUrl: 'https://supercut.video',
-  metaTitle: 'Supercut Embed Code Generator — Embed Video Clips',
+  metaTitle: 'Supercut Embed Code Generator: Embed Video Clips',
   metaDescription:
     'Free Supercut embed code generator. Paste any Supercut URL — get a ready-to-paste player for video clips and supercuts. No signup.',
   keywords: [

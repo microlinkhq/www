@@ -16,7 +16,7 @@ const nodejs = {
   label: 'Node.js',
 
   meta: {
-    title: 'Node.js Screenshot API — Capture Any Website in Code',
+    title: 'Node.js Screenshot API: Capture Any Website in Code',
     description:
       'Take pixel-perfect website screenshots in Node.js with microlink.io. Three lines of code, no Puppeteer or Chromium to install, works on serverless & edge. Free to start.',
     image: OG_IMAGE,

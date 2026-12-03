@@ -59,7 +59,7 @@ const go = {
   label: 'Go',
 
   meta: {
-    title: 'Golang Screenshot API — Capture Any Website',
+    title: 'Golang Screenshot API: Capture Any Website',
     description:
       'Golang screenshot API — capture any URL with one HTTP request. No chromedp, no Chrome binary. Works with net/http, Gin, Echo and Fiber. Free to start.',
     image: OG_IMAGE,

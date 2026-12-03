@@ -8,7 +8,7 @@ const data = {
   color: '#EB0028',
   exampleUrl:
     'https://www.ted.com/talks/sir_ken_robinson_do_schools_kill_creativity',
-  metaTitle: 'TED Embed Code Generator — Embed TED Talk Videos',
+  metaTitle: 'TED Embed Code Generator: Embed TED Talk Videos',
   metaDescription:
     'Free TED embed code generator. Paste any TED Talk URL — get a ready-to-paste iframe player for talks from ted.com. No signup.',
   keywords: [

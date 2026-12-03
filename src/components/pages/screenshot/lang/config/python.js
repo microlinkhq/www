@@ -16,7 +16,7 @@ const python = {
   label: 'Python',
 
   meta: {
-    title: 'Python Screenshot API — Capture Any Website in Code',
+    title: 'Python Screenshot API: Capture Any Website in Code',
     description:
       'Take pixel-perfect website screenshots in Python with a single HTTP request — no Selenium, no headless Chrome to install. Works with requests, the standard library, Django, Flask & FastAPI. Free to start.',
     image: OG_IMAGE,

@@ -7,7 +7,7 @@ const data = {
   slug: 'ceros',
   color: '#FF94D2',
   exampleUrl: 'https://view.ceros.com/medidata/magazine-training-experience',
-  metaTitle: 'Ceros Embed Code Generator — Embed Interactive Experiences',
+  metaTitle: 'Ceros Embed Code Generator: Embed Interactive Experiences',
   metaDescription:
     'Free Ceros embed code generator. Paste any Ceros URL — get a ready-to-paste iframe for interactive experiences, infographics, and animated content. No signup.',
   keywords: [

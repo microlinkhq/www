@@ -7,7 +7,7 @@ const data = {
   slug: 'clyp',
   color: '#3DBEB3',
   exampleUrl: 'https://clyp.it/n14skqcv',
-  metaTitle: 'Clyp Embed Code Generator — Embed Audio Clips',
+  metaTitle: 'Clyp Embed Code Generator: Embed Audio Clips',
   metaDescription:
     'Free Clyp embed code generator. Paste any clyp.it link — get a ready-to-paste audio player for recordings, songs, and voice clips. No signup.',
   keywords: [

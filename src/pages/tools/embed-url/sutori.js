@@ -7,7 +7,7 @@ const data = {
   slug: 'sutori',
   color: '#2EC4B6',
   exampleUrl: 'https://sutori.com',
-  metaTitle: 'Sutori Embed Code Generator — Embed Interactive Timelines',
+  metaTitle: 'Sutori Embed Code Generator: Embed Interactive Timelines',
   metaDescription:
     'Free Sutori embed code generator. Paste any Sutori URL — get a ready-to-paste embed for interactive timelines and classroom stories. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'celero',
   color: '#0E6EFF',
   exampleUrl: 'https://embeds.celero.io/s/4602bc43',
-  metaTitle: 'Celero Embed Code Generator — Embed Celero Microsites',
+  metaTitle: 'Celero Embed Code Generator: Embed Celero Microsites',
   metaDescription:
     'Free Celero embed code generator. Paste a Celero microsite URL — get a ready-to-paste embed or styled preview card. No signup.',
   keywords: [

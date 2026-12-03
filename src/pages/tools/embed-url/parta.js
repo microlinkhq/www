@@ -7,7 +7,7 @@ const data = {
   slug: 'parta',
   color: '#666666',
   exampleUrl: 'https://parta.io',
-  metaTitle: 'Parta Embed Code Generator — Embed Parta Pages & Shared Content',
+  metaTitle: 'Parta Embed Code Generator: Embed Parta Pages & Shared Content',
   metaDescription:
     'Free Parta embed code generator. Paste any Parta URL — get a ready-to-paste embed for pages and shared content, or a styled preview card. No signup.',
   keywords: [

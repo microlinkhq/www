@@ -7,7 +7,7 @@ const data = {
   slug: 'lumiere',
   color: '#666666',
   exampleUrl: 'https://lumiere.com',
-  metaTitle: 'Lumiere Embed Code Generator — Embed Videos',
+  metaTitle: 'Lumiere Embed Code Generator: Embed Videos',
   metaDescription:
     'Free Lumiere embed code generator. Paste any Lumiere URL — get a ready-to-paste video player or preview card. No signup.',
   keywords: [
