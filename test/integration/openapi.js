@@ -107,7 +107,10 @@ describe('OpenAPI document', () => {
     expect(pending.content['application/json'].schema.$ref).toBe(
       '#/components/schemas/Pending'
     )
-    expect(pending.headers['Retry-After'].schema.type).toBe('integer')
+    expect(pending.headers['Retry-After'].schema).toEqual({
+      type: 'integer',
+      minimum: 0
+    })
     expect(spec.components.schemas.Pending.properties.status.const).toBe(
       'pending'
     )

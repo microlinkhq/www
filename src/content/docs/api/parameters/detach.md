@@ -1,6 +1,6 @@
 ---
 title: 'detach'
-description: 'Queue a request and collect its result later. The detach parameter answers at once with 202 pending, runs the request in the background with a 5 minute budget, and returns the result when you send the same request again.'
+description: 'Queue a request and collect it later. detach answers 202 pending, runs it in the background for 5 minutes, and returns the result when you send it again.'
 ---
 
 import {

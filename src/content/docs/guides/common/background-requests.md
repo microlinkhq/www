@@ -1,6 +1,6 @@
 ---
 title: 'Common patterns: Background requests'
-description: 'Run slow or bulk Microlink API requests in the background with detach. Queue a request, poll it with backoff, handle errors, and process many URLs without timeouts.'
+description: 'Run slow or bulk Microlink API requests in the background with detach. Queue a request, poll it with backoff, and process many URLs without timeouts.'
 ---
 
 import {
@@ -33,7 +33,7 @@ Every repeat counts as a request, so a good loop does three things:
 - it repeats on a `503` with the [EDETACHQUEUE](/docs/api/basics/error-codes#edetachqueue) code too, because that request was not queued yet;
 - it gives up after a deadline of about an hour, because a request that keeps failing can take up to about 45 minutes to reach its final error. Giving up does not cancel it: the same request sent later picks up its answer.
 
-With the [JavaScript SDK](/docs/sdk/getting-started/overview), a pending request resolves with `status: 'pending'`, and an error throws:
+[@microlink/mql](https://github.com/microlinkhq/mql) resolves a pending request with `status: 'pending'`, and throws on an error. Product methods on the [SDK](/docs/sdk/getting-started/overview) unwrap `data`, and a pending response has none, so this loop calls `mql`:
 
 ```js
 import mql from '@microlink/mql'
@@ -86,11 +86,17 @@ while [ "$(date +%s)" -lt "$deadline" ]; do
     *) break ;;
   esac
   retry_after=$(awk 'tolower($1) == "retry-after:" { print $2 + 0 }' headers.txt)
+  [ "${retry_after:-0}" -gt 0 ] || retry_after=5
   wait=$(( wait * 3 / 2 ))
-  [ "$wait" -lt "${retry_after:-5}" ] && wait=${retry_after:-5}
+  [ "$wait" -lt "$retry_after" ] && wait=$retry_after
   [ "$wait" -gt 30 ] && wait=30
   sleep "$wait"
 done
+
+case "$status" in
+  202) echo "$status"; exit 1 ;;
+  503) grep -q '"EDETACHQUEUE"' response.json && { echo "$status"; exit 1; } ;;
+esac
 
 echo "$status"
 ```
@@ -103,11 +109,11 @@ The first answer that is neither `202` nor a `503` `EDETACHQUEUE` ends the loop:
 
 - `200` is the same response you would get without `detach`.
 - A `429` [ERATE](/docs/api/basics/error-codes#erate), `401` or `403` is about your key or quota, not the request. The request keeps running, and its answer waits for you.
-- Any other status is the error the request ended with, in the usual [error format](/docs/api/basics/error-codes). With the JavaScript SDK it throws, like any other failed request. Some errors carry their own `Retry-After`, such as [EUNREACHABLE](/docs/api/basics/error-codes#eunreachable); the loop still stops there, because repeating the same request returns the same error.
+- Any other status is the error the request ended with, in the usual [error format](/docs/api/basics/error-codes). `mql` throws, like any other failed request. Some errors carry their own `Retry-After`, such as [EUNREACHABLE](/docs/api/basics/error-codes#eunreachable); the loop still stops there, because repeating the same request returns the same error.
 
 A request that ends in a `408`, `424`, `429` or `5xx` status is tried up to 3 times in all before its error is kept. The answer, a result or an error, stays the answer to that request for {DETACHED_RESULT_HOURS} hours. To run it again sooner, change its [timeout](/docs/api/parameters/timeout) or, on pro, its [cacheKey](/docs/api/parameters/cacheKey).
 
-The SDK retries some answers twice on its own before it throws (`408`, `413`, `500`, `502`, `503`, `504`, `521`, `522` and `524`), and each retry counts as a request.
+`mql` retries some answers twice on its own before it throws (`408`, `413`, `500`, `502`, `503`, `504`, `521`, `522` and `524`), and each retry counts as a request.
 
 ## Process many URLs
 
