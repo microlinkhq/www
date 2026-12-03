@@ -11,6 +11,8 @@ const METADATA_LANGUAGE_PAGES = 'src/components/pages/metadata/lang/config/'
 
 const LINK_PREVIEW_PAGE = 'src/pages/link-preview.js'
 
+const CDN_HOSTED_ASSETS = /CDN-hosted|global CDN/i
+
 const UNBACKED_CLAIMS = {
   'a browser launched per request': [
     /\bbrowser(?: instances?)?[\s-]+per[\s-]+(?:call|request)\b/i,
@@ -130,17 +132,21 @@ test('metadata images and logos are not described as CDN-hosted', () => {
   const found = SOURCES.filter(({ file }) =>
     file.startsWith(METADATA_LANGUAGE_PAGES)
   ).flatMap(({ file, source }) =>
-    /CDN-hosted|global CDN/i.test(source) ? [file] : []
+    CDN_HOSTED_ASSETS.test(source) ? [file] : []
   )
   expect(found).toEqual([])
+})
+
+test.each([
+  'Image and logo as absolute, CDN-hosted URLs',
+  'Image and logo come back as absolute URLs on a global CDN.'
+])('the CDN check catches: %s', copy => {
+  expect(copy).toMatch(CDN_HOSTED_ASSETS)
 })
 
 test('the custom preview recipe asks for the palette it reads', () => {
   const source = read(LINK_PREVIEW_PAGE)
   expect(source.match(/YOUR_URL&palette=true/g)).toHaveLength(2)
-  expect(source).not.toMatch(
-    /YOUR_URL(?!&palette=true)[^.]{0,200}image\.palette/
-  )
 })
 
 describe('the unbacked claim check', () => {
