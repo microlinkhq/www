@@ -1,15 +1,15 @@
 import microlink from './microlink'
 
 export const MAX_BUFFERED_BYTES = 200 * 1024 * 1024
-export const PROBE_TIMEOUT_MS = 8000
-export const PERCENT = 100
+const PROBE_TIMEOUT_MS = 8000
+const PERCENT = 100
 export const MAX_FILENAME_LENGTH = 80
-export const DEFAULT_FILENAME = 'video'
-export const DEFAULT_EXTENSION = 'mp4'
+const DEFAULT_FILENAME = 'video'
+const DEFAULT_EXTENSION = 'mp4'
 export const DEFAULT_CONTENT_TYPE = 'video/mp4'
 export const REVOKE_DELAY_MS = 40 * 1000
 
-export const VIDEO_REQUEST = { referrerPolicy: 'no-referrer' }
+const VIDEO_REQUEST = { referrerPolicy: 'no-referrer' }
 
 const NOT_FILENAME_SAFE = /[^\p{L}\p{M}\p{N}]+/gu
 const EDGE_DASHES = /^-+|-+$/g

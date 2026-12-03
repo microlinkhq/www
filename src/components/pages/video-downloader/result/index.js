@@ -71,10 +71,7 @@ const NoVideo = ({ result, pageUrl }) => (
     <Text css={theme({ fontWeight: 'bold' })}>
       No downloadable video on this page
     </Text>
-    <Text
-      as='p'
-      css={theme({ pt: 2, fontSize: 1, color: 'black60', mx: 'auto' })}
-    >
+    <Text as='p' css={theme({ pt: 2, fontSize: 1, color: 'black60' })}>
       {result.title ? <b>{result.title}</b> : 'The page'} loaded, but it has no
       video file we can hand you. Check that the link points to a single post
       with a video, not a profile or feed, and that the post is public.
