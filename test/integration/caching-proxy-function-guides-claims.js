@@ -21,8 +21,6 @@ const findIn = (sources, pattern) =>
     return match ? [`${file}: ${match[0]}`] : []
   })
 
-const findInDocs = pattern => findIn(DOCS, pattern)
-
 const WRONG_CLAIMS = [
   [
     'src/components/pages/function/shared.js',
@@ -238,12 +236,12 @@ test('no doc shows BYPASS on a response that did not set force', () => {
 })
 
 test('no doc points assets at the retired S3 bucket', () => {
-  expect(findInDocs(/microlink-cdn\.s3\.amazonaws\.com/)).toEqual([])
+  expect(findIn(DOCS, /microlink-cdn\.s3\.amazonaws\.com/)).toEqual([])
 })
 
 test('no caching guide says ttl or staleTtl needs a paid plan', () => {
   expect(
-    findInDocs(/serve stale instantly[^<]*Requires a <ProBadge \/> plan/)
+    findIn(DOCS, /serve stale instantly[^<]*Requires a <ProBadge \/> plan/)
   ).toEqual([])
 })
 
@@ -255,7 +253,7 @@ test.each(SHOPPING_DOCS)('%s never reads price.amount unguarded', file => {
   const source = read(file)
   expect(source).not.toMatch(/\| `price` \| `\{ symbol, amount \}` \|/)
   expect(source).not.toMatch(
-    /(?:page\.)?results\.(?:filter|reduce|map)\([^\n]*\br\.price\.amount|\bresult\.price\.(?:amount|symbol)/
+    /results\.(?:filter|reduce|map)\([^\n]*\br\.price\.amount|\bresult\.price\.(?:amount|symbol)/
   )
 })
 
