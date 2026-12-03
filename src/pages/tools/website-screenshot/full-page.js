@@ -667,7 +667,7 @@ const Hero = () => (
           backgroundImage: 'none'
         })}
       >
-        Capture an Entire Website Online
+        Capture the Whole Page in One Image
       </Text>
     </Heading>
     <Caption
@@ -999,9 +999,9 @@ const ProductInformation = () => (
 
 export const Head = () => (
   <Meta
-    title='Full Page Screenshot: Capture an Entire Website Online'
+    title='Full Page Screenshot: Capture the Whole Page in One Image'
     noSuffix
-    description='Take a full page screenshot of any website online. Paste a URL and get one long image of the entire webpage, top to bottom. Free, no extension needed.'
+    description='Take a full page screenshot of any website. Paste a URL and get one long image of the entire webpage, top to bottom. Free, no extension needed.'
     schemaType='SoftwareApplication'
     structured={[
       {

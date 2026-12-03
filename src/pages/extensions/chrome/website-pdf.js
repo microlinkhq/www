@@ -12,6 +12,7 @@ import React from 'react'
 import styled from 'styled-components'
 
 import Box from 'components/elements/Box'
+import { Button } from 'components/elements/Button/Button'
 import Caps from 'components/elements/Caps'
 import Flex from 'components/elements/Flex'
 import { Link } from 'components/elements/Link'
@@ -23,7 +24,6 @@ import Text from 'components/elements/Text'
 import ArrowLink from 'components/patterns/ArrowLink'
 import {
   ChromeChip,
-  InstallButtonInline,
   PDF_EXTENSION_URL
 } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import {
@@ -111,15 +111,16 @@ const Hero = () => (
               gap: 3
             })}
           >
-            <InstallButtonInline
+            <Button
+              as='a'
+              variant='featured'
               href={PDF_EXTENSION_URL}
               target='_blank'
               rel='noopener noreferrer'
               onClick={() => trackEvent(EVENT_NAME)}
             >
-              <Chrome size={18} style={{ flexShrink: 0 }} />
-              Add to Chrome — it&apos;s free
-            </InstallButtonInline>
+              Add to Chrome
+            </Button>
             <ArrowLink
               href='/tools/website-to-pdf'
               css={theme({ color: 'link', fontWeight: 'bold', fontSize: 1 })}
