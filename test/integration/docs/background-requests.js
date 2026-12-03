@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import vm from 'node:vm'
 import { expect, test } from 'vitest'
 
 const guide = fs.readFileSync(
@@ -89,4 +90,129 @@ test('a 503 that is not EDETACHQUEUE is the final answer', () => {
   expect(final.status).toBe(1)
   expect(final.stdout).toBe('503')
   expect(final.sleeps).toEqual([])
+})
+
+test('a Retry-After above 30 seconds waits 30', () => {
+  const result = run({ statuses: '202\n200', header: 'retry-after: 100' })
+  expect(result.status).toBe(0)
+  expect(result.stdout).toBe('200')
+  expect(result.sleeps).toEqual(['30'])
+})
+
+const jsBody = guide.slice(
+  guide.indexOf('const MAX_WAIT_MS'),
+  guide.indexOf('const { data }')
+)
+
+const pending = retryAfter => ({
+  result: {
+    status: 'pending',
+    response: {
+      headers: new Headers({ 'retry-after': String(retryAfter) })
+    }
+  }
+})
+
+const ready = {
+  result: {
+    status: 'success',
+    data: { screenshot: { url: 'https://example.test/shot.png' } }
+  }
+}
+
+const failed = code => ({
+  error: Object.assign(new Error(code), {
+    code,
+    headers: { 'retry-after': '5' }
+  })
+})
+
+const runJs = async ({ steps, deadlineMs = 60 * 60_000 }) => {
+  let now = 1_000_000_000_000
+  const sleeps = []
+  const queue = [...steps]
+  const source = jsBody.replaceAll('60 * 60_000', String(deadlineMs))
+  if (deadlineMs !== 60 * 60_000 && source.includes('60 * 60_000')) {
+    throw new Error('the guide deadline was not shortened')
+  }
+  const mql = async (url, opts) => {
+    if (!url || !opts || opts.detach !== true) {
+      throw new Error('detach was not set')
+    }
+    const step = queue.shift()
+    if (step.error) throw step.error
+    return step.result
+  }
+  const detached = vm.runInNewContext(`${source}\ndetached`, {
+    mql,
+    setTimeout: async ms => {
+      sleeps.push(ms)
+      now += ms
+    },
+    Date: { now: () => now },
+    Object,
+    Math,
+    Error,
+    Number
+  })
+  try {
+    return {
+      result: await detached('https://microlink.io', { apiKey: 'key' }),
+      sleeps
+    }
+  } catch (error) {
+    return { error, sleeps }
+  }
+}
+
+test('mql waits 5 seconds when Retry-After is 0, then returns the result', async () => {
+  const { result, sleeps } = await runJs({ steps: [pending(0), ready] })
+  expect(result.data.screenshot.url).toBe('https://example.test/shot.png')
+  expect(sleeps).toEqual([5000])
+})
+
+test('mql retries EDETACHQUEUE and throws any other error', async () => {
+  const queued = await runJs({ steps: [failed('EDETACHQUEUE'), ready] })
+  expect(queued.result.data.screenshot.url).toBe(
+    'https://example.test/shot.png'
+  )
+  expect(queued.sleeps).toEqual([5000])
+
+  const other = await runJs({ steps: [failed('EOTHER'), ready] })
+  expect(other.error.code).toBe('EOTHER')
+  expect(other.sleeps).toEqual([])
+})
+
+test('mql stops when the request is still pending at the deadline', async () => {
+  const { error, sleeps } = await runJs({
+    steps: [pending(5), ready],
+    deadlineMs: 1
+  })
+  expect(error.message).toContain('still pending')
+  expect(sleeps).toEqual([5000])
+})
+
+test('mql caps a Retry-After above 30 seconds at 30', async () => {
+  const { sleeps } = await runJs({ steps: [pending(100), ready] })
+  expect(sleeps).toEqual([30000])
+})
+
+test('every detach page example sets detach', () => {
+  const contentDir = path.join(process.cwd(), 'src/content')
+  const examples = fs
+    .readdirSync(contentDir, { recursive: true })
+    .filter(file => String(file).endsWith('.md'))
+    .flatMap(file => {
+      const full = path.join(contentDir, file)
+      const text = fs.readFileSync(full, 'utf8')
+      const onDetachPage =
+        full.endsWith(`${path.sep}parameters${path.sep}detach.md`) ||
+        text.includes('/docs/api/parameters/detach')
+      if (!onDetachPage) return []
+      return [...text.matchAll(/mqlCode=\{\{([^}]+)\}\}/g)].map(
+        match => match[1]
+      )
+    })
+  expect(examples.length).toBeGreaterThan(0)
+  expect(examples.filter(props => !props.includes('detach: true'))).toEqual([])
 })
