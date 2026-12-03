@@ -659,16 +659,6 @@ const Hero = () => (
       })}
     >
       Full Page Screenshot
-      <Text
-        css={theme({
-          fontSize: [3, '30px', '35px', '40px'],
-          color: 'black80',
-          WebkitTextFillColor: 'initial',
-          backgroundImage: 'none'
-        })}
-      >
-        Any Website, Top to Bottom
-      </Text>
     </Heading>
     <Caption
       forwardedAs='h2'
@@ -999,8 +989,7 @@ const ProductInformation = () => (
 
 export const Head = () => (
   <Meta
-    title='Full Page Screenshot: Any Website, Top to Bottom'
-    noSuffix
+    title='Full Page Screenshot'
     description='Take a full page screenshot of any website. Paste a URL and get one long image of the entire webpage, top to bottom. Free, no extension needed.'
     schemaType='SoftwareApplication'
     structured={[

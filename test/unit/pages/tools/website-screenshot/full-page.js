@@ -67,10 +67,7 @@ afterEach(() => {
 describe('full page screenshot tool', () => {
   test('title repeats the H1 so search engines keep it as written', () => {
     const { title } = metaProps()
-    const [headline, subline] = title.split(': ')
-    const h1 = headingText(pageMarkup()).toLowerCase()
-    expect(h1).toContain(headline.toLowerCase())
-    expect(h1).toContain(subline.toLowerCase())
+    expect(headingText(pageMarkup())).toBe(title)
   })
 
   test('title and description fit the search result snippet', () => {
