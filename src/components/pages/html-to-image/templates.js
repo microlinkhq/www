@@ -93,39 +93,55 @@ const QUOTE_CARD = `<style>
 const RECEIPT = `<style>
   body {
     margin: 0;
-    padding: 32px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 80px;
     background: #f4f4f5;
-    font-family: system-ui, sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: #18181b;
   }
 
   .receipt {
-    max-width: 420px;
-    margin: 0 auto;
-    padding: 32px;
+    flex: 1;
+    padding: 72px;
+    border-radius: 32px;
     background: #fff;
-    border-radius: 12px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.08);
+  }
+
+  .paid {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 999px;
+    background: #dcfce7;
+    font-size: 26px;
+    font-weight: 700;
+    color: #15803d;
   }
 
   h2 {
-    margin: 0 0 4px;
-    font-size: 22px;
+    margin: 32px 0 8px;
+    font-size: 64px;
+    letter-spacing: -0.02em;
   }
 
   .muted {
     color: #71717a;
-    font-size: 14px;
+    font-size: 32px;
   }
 
   table {
     width: 100%;
-    margin-top: 24px;
+    margin-top: 56px;
     border-collapse: collapse;
-    font-size: 15px;
+    font-size: 36px;
   }
 
   td {
-    padding: 10px 0;
-    border-bottom: 1px solid #e4e4e7;
+    padding: 28px 0;
+    border-bottom: 2px solid #e4e4e7;
   }
 
   td:last-child {
@@ -135,14 +151,22 @@ const RECEIPT = `<style>
 
   .total td {
     border: 0;
-    font-size: 18px;
+    padding-top: 40px;
+    font-size: 48px;
     font-weight: 700;
+  }
+
+  footer {
+    margin-top: 40px;
+    color: #71717a;
+    font-size: 28px;
   }
 </style>
 
 <div class="receipt">
+  <span class="paid">Paid</span>
   <h2>Order #1042</h2>
-  <div class="muted">Paid on March 3, 2026</div>
+  <div class="muted">March 3, 2026 · Visa ending 4242</div>
 
   <table>
     <tr>
@@ -162,6 +186,8 @@ const RECEIPT = `<style>
       <td>$78.00</td>
     </tr>
   </table>
+
+  <footer>Thanks for your order. Questions? hello@acme.dev</footer>
 </div>
 `
 
@@ -766,6 +792,507 @@ const INTEGRATIONS = `<style>
 <div class="chip" style="top: 482px; left: 900px">Voice</div>
 `
 
+const CERTIFICATE = `<style>
+  body {
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    box-sizing: border-box;
+    padding: 40px;
+    background: #f5f1e8;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #1f2937;
+  }
+
+  .frame {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 3px solid #b08d57;
+    outline: 1px solid #b08d57;
+    outline-offset: -16px;
+    text-align: center;
+  }
+
+  .kicker {
+    font-family: system-ui, sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #b08d57;
+  }
+
+  h1 {
+    margin: 24px 0 0;
+    font-size: 72px;
+    font-weight: 400;
+  }
+
+  .presented {
+    margin-top: 48px;
+    font-size: 28px;
+    font-style: italic;
+    color: #6b7280;
+  }
+
+  .name {
+    margin-top: 16px;
+    padding: 0 48px 12px;
+    border-bottom: 2px solid #1f2937;
+    font-size: 88px;
+    font-style: italic;
+  }
+
+  .reason {
+    margin-top: 32px;
+    font-size: 30px;
+    color: #4b5563;
+  }
+
+  footer {
+    width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 72px;
+    font-family: system-ui, sans-serif;
+    font-size: 22px;
+    color: #6b7280;
+  }
+
+  footer span {
+    width: 320px;
+    padding-top: 12px;
+    border-top: 1px solid #9ca3af;
+  }
+
+  .seal {
+    width: 120px;
+    height: 120px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle, #d4af6a 55%, #b08d57 56%);
+    font-weight: 700;
+    color: #fff;
+  }
+</style>
+
+<div class="frame">
+  <div class="kicker">Certificate of completion</div>
+  <h1>Advanced CSS Layout</h1>
+  <div class="presented">This certifies that</div>
+  <div class="name">Jordan Rivera</div>
+  <div class="reason">completed the twelve-week course with distinction</div>
+
+  <footer>
+    <span>Course lead</span>
+    <div class="seal">2026</div>
+    <span>March 3, 2026</span>
+  </footer>
+</div>
+`
+
+const EVENT = `<style>
+  body {
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding: 96px 80px;
+    background:
+      radial-gradient(circle at 80% 15%, #22d3ee55, transparent 40%),
+      radial-gradient(circle at 10% 85%, #a855f766, transparent 45%),
+      #09090b;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: #fff;
+  }
+
+  .tag {
+    align-self: flex-start;
+    padding: 14px 28px;
+    border: 2px solid #22d3ee;
+    border-radius: 999px;
+    font-size: 32px;
+    font-weight: 700;
+    color: #22d3ee;
+  }
+
+  .avatar {
+    width: 420px;
+    height: 420px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #22d3ee, #a855f7);
+    font-size: 140px;
+    font-weight: 800;
+  }
+
+  h1 {
+    margin: 64px 0 0;
+    font-size: 136px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .talk {
+    margin-top: 40px;
+    font-size: 60px;
+    line-height: 1.25;
+    color: #d4d4d8;
+  }
+
+  footer {
+    padding-top: 48px;
+    border-top: 2px solid #3f3f46;
+    font-size: 40px;
+    line-height: 1.4;
+  }
+
+  footer b {
+    display: block;
+    font-size: 56px;
+  }
+</style>
+
+<div class="tag">Speaker</div>
+
+<div>
+  <div class="avatar">MK</div>
+  <h1>Maya Kim</h1>
+  <div class="talk">Rendering at the edge: lessons from a billion images</div>
+</div>
+
+<footer>
+  <b>WebConf 2026</b>
+  June 12, Lisbon
+</footer>
+`
+
+const TESTIMONIAL = `<style>
+  body {
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    padding: 80px;
+    background: linear-gradient(160deg, #e0e7ff, #fce7f3);
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: #111827;
+  }
+
+  .card {
+    padding: 72px;
+    border-radius: 40px;
+    background: #fff;
+    box-shadow: 0 30px 80px rgba(79, 70, 229, 0.18);
+  }
+
+  .stars {
+    display: flex;
+    gap: 10px;
+  }
+
+  .stars i {
+    width: 44px;
+    height: 44px;
+    background: #f59e0b;
+    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  p {
+    margin: 40px 0 0;
+    font-size: 52px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .author {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .initials {
+    width: 96px;
+    height: 96px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #4f46e5;
+    font-size: 36px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .author b {
+    display: block;
+    font-size: 36px;
+  }
+
+  .author span {
+    font-size: 30px;
+    color: #6b7280;
+  }
+</style>
+
+<div class="card">
+  <div class="stars">
+    <i></i>
+    <i></i>
+    <i></i>
+    <i></i>
+    <i></i>
+  </div>
+
+  <p>We replaced three internal tools with one API call. Our social cards now ship with every post.</p>
+
+  <div class="author">
+    <div class="initials">SL</div>
+    <div>
+      <b>Sam Lee</b>
+      <span>Head of Growth, Northwind</span>
+    </div>
+  </div>
+</div>
+`
+
+const RELEASE_NOTES = `<style>
+  body {
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    gap: 72px;
+    box-sizing: border-box;
+    padding: 0 80px;
+    background: #0f172a;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: #f8fafc;
+  }
+
+  .version {
+    flex-shrink: 0;
+    width: 340px;
+  }
+
+  .version span {
+    font-size: 26px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #38bdf8;
+  }
+
+  .version b {
+    display: block;
+    margin-top: 12px;
+    font-size: 132px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0 0 0 72px;
+    border-left: 2px solid #1e293b;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    padding: 18px 0;
+    font-size: 36px;
+    line-height: 1.3;
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: -48px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #38bdf8;
+  }
+
+  li small {
+    display: block;
+    margin-top: 6px;
+    font-size: 24px;
+    color: #94a3b8;
+  }
+</style>
+
+<div class="version">
+  <span>Release</span>
+  <b>v2.4</b>
+</div>
+
+<ul>
+  <li>
+    Dark mode
+    <small>Follows your system setting</small>
+  </li>
+  <li>
+    Faster exports
+    <small>Large files finish twice as fast</small>
+  </li>
+  <li>
+    Shared folders
+    <small>Invite your team with one link</small>
+  </li>
+</ul>
+`
+
+const VIDEO_THUMBNAIL = `<style>
+  body {
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding: 0 72px;
+    background: #facc15;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: #111;
+  }
+
+  h1 {
+    position: relative;
+    width: 680px;
+    margin: 0;
+    font-size: 116px;
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+
+  h1 span {
+    padding: 0 12px;
+    background: #111;
+    color: #facc15;
+  }
+
+  .badge {
+    position: absolute;
+    top: 50%;
+    right: 72px;
+    width: 380px;
+    height: 380px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    transform: translateY(-50%) rotate(-8deg);
+    background: #ef4444;
+    box-shadow: 0 20px 0 #111;
+    font-size: 150px;
+    font-weight: 900;
+    color: #fff;
+  }
+
+  .badge small {
+    display: block;
+    margin-top: -24px;
+    font-size: 40px;
+    text-align: center;
+  }
+</style>
+
+<h1>CSS tricks you <span>missed</span></h1>
+
+<div class="badge">
+  <div>
+    10
+    <small>in 8 min</small>
+  </div>
+</div>
+`
+
+const HIRING = `<style>
+  body {
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0 88px;
+    background:
+      linear-gradient(90deg, #ecfdf5 60%, #10b981 60%);
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: #064e3b;
+  }
+
+  .brand {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  h1 {
+    width: 560px;
+    margin: 24px 0 0;
+    font-size: 92px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    width: 600px;
+    margin-top: 40px;
+  }
+
+  .roles span {
+    padding: 12px 22px;
+    border: 2px solid #064e3b;
+    border-radius: 999px;
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  .remote {
+    position: absolute;
+    right: 88px;
+    width: 300px;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #fff;
+  }
+</style>
+
+<div class="brand">ACME</div>
+<h1>We're hiring</h1>
+
+<div class="roles">
+  <span>Frontend Engineer</span>
+  <span>Product Designer</span>
+  <span>Support Lead</span>
+</div>
+
+<div class="remote">Remote, anywhere in Europe</div>
+`
+
 export const TEMPLATES = [
   {
     value: 'open-graph',
@@ -808,6 +1335,42 @@ export const TEMPLATES = [
     label: 'Integrations',
     html: INTEGRATIONS,
     options: { width: 1200, height: 630, fullPage: false }
+  },
+  {
+    value: 'certificate',
+    label: 'Certificate',
+    html: CERTIFICATE,
+    options: { width: 1600, height: 900, fullPage: false }
+  },
+  {
+    value: 'event',
+    label: 'Event',
+    html: EVENT,
+    options: { width: 1080, height: 1920, fullPage: false }
+  },
+  {
+    value: 'testimonial',
+    label: 'Testimonial',
+    html: TESTIMONIAL,
+    options: { width: 1080, height: 1080, fullPage: false }
+  },
+  {
+    value: 'release-notes',
+    label: 'Release notes',
+    html: RELEASE_NOTES,
+    options: { width: 1200, height: 630, fullPage: false }
+  },
+  {
+    value: 'video-thumbnail',
+    label: 'Video thumbnail',
+    html: VIDEO_THUMBNAIL,
+    options: { width: 1280, height: 720, fullPage: false }
+  },
+  {
+    value: 'hiring',
+    label: 'Hiring',
+    html: HIRING,
+    options: { width: 1200, height: 627, fullPage: false }
   },
   {
     value: 'quote',
