@@ -7,7 +7,7 @@ export const ACTION_LABEL = 'Get your free API key'
 
 export const FREE_KEY_FACTS = [
   `${FREE_PLAN_REQUESTS_PER_DAY} requests/day`,
-  'Every Pro feature',
+  'Proxy, headers and ttl',
   'No credit card'
 ]
 

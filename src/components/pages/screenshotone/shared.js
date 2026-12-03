@@ -116,13 +116,13 @@ const SPEED_ANSWER = `Both services produce high-quality screenshots using Chrom
 export const FAQ_ITEMS = [
   {
     question: 'Is there a free ScreenshotOne alternative?',
-    text: `Yes. Microlink’s free tier includes ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with every Pro feature, served from the same ${CDN_EDGES} edge network as paid plans. ScreenshotOne’s free tier is ${COMPETITOR_FREE_VOLUME} screenshots per\u00a0month.`,
+    text: `Yes. Microlink’s free tier includes ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with proxy, headers and ttl, served from the same ${CDN_EDGES} edge network as paid plans. ScreenshotOne’s free tier is ${COMPETITOR_FREE_VOLUME} screenshots per\u00a0month.`,
     answer: (
       <>
         <div>
           Yes. Microlink’s <Link href='/pricing'>free&nbsp;tier</Link> includes{' '}
           {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests/day, renews daily, no
-          credit card, with every Pro feature, served from the same
+          credit card, with proxy, headers and ttl, served from the same
           {CDN_EDGES} edge network as paid&nbsp;plans.
         </div>
         <div>
@@ -203,7 +203,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What uptime and SLA does Microlink guarantee?',
-    text: `Microlink guarantees 99.9% uptime backed by a formal SLA. Requests are served from ${CDN_EDGES} Cloudflare edge nodes worldwide, so latency and availability stay consistent regardless of where the caller is\u00a0located.`
+    text: `Microlink commits to 99.9% uptime on paid plans. Requests are served from ${CDN_EDGES} Cloudflare edge nodes worldwide, so latency and availability stay consistent regardless of where the caller is\u00a0located.`
   }
 ]
 

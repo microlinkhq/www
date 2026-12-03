@@ -391,7 +391,7 @@ header('Location: ' . $res['data']['pdf']['url']);`
         points: [
           'One HTTP request — cURL or file_get_contents, no extension to add',
           'Runs anywhere: shared hosting, serverless, containers, your laptop',
-          'Autoscaled managed browser fleet with a 99.9% uptime SLA',
+          'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
           `Sub-second cached responses from ${CDN_EDGES} edge locations`,
           'A0-A6, Letter, Legal & Tabloid — set with http_build_query',
           'Print stylesheets, custom CSS & DOM interaction on any host'
@@ -456,7 +456,7 @@ header('Location: ' . $res['data']['pdf']['url']);`
       },
       {
         title: 'Generous Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card.`
+        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
@@ -595,7 +595,7 @@ header('Location: ' . $res['data']['pdf']['url']);`
         Start <Accent>converting</Accent> in PHP
       </>
     ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card. Drop the snippet into a route and ship a PDF today.`,
+    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Drop the snippet into a route and ship a PDF today.`,
     primary: {
       label: 'Get your free API key',
       cta: 'pdf-php:footer-cta'

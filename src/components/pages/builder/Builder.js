@@ -120,7 +120,7 @@ const COMPONENT_PROPS = [
     type: 'string',
     required: false,
     description:
-      'Your Microlink API key, free or paid. Switches requests to pro.microlink.io with your plan quota and every Pro feature. Omit it to use the free endpoint.'
+      'Your Microlink API key, free or paid. Switches requests to pro.microlink.io with your plan quota and limits. Omit it to use the free endpoint.'
   }
 ]
 

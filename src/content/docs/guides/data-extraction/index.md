@@ -137,7 +137,7 @@ That returns JSON. To make the API URL return a single extracted field directly 
 
 ## Free tier and API key
 
-Sign up for a free API key at [dashboard.microlink.io](https://dashboard.microlink.io/signup): **{FREE_PLAN_REQUESTS_PER_DAY} free requests per day** with every Pro feature, which is enough to test the full data extraction flow and most of the examples in this guide.
+Sign up for a free API key at [dashboard.microlink.io](https://dashboard.microlink.io/signup): **{FREE_PLAN_REQUESTS_PER_DAY} free requests per day** with proxy, headers and ttl, which is enough to test the full data extraction flow and most of the examples in this guide.
 
 For production volume, pick a <ProBadge /> plan: it raises the quota on the same key. Every plan, the free key included, has features such as [configurable TTL](/docs/api/parameters/ttl), [stale-while-revalidate caching](/docs/api/parameters/staleTtl), [custom headers](/docs/api/parameters/headers), and [proxy](/docs/api/parameters/proxy).
 

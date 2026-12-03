@@ -71,11 +71,11 @@ const FEATURES = [
   {
     title: 'Enterprise-Grade Reliability',
     description:
-      'Production-ready infrastructure with a 99.9% uptime SLA and guaranteed performance for business-critical document workflows.'
+      'Production-ready infrastructure with a 99.9% uptime SLA on paid plans for business-critical document workflows.'
   },
   {
     title: 'Generous Free Tier',
-    description: `Start with a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card, and pay-as-you-grow pricing that scales with your usage.`
+    description: `Start with a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card, and pay-as-you-grow pricing that scales with your usage.`
   }
 ]
 

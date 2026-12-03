@@ -43,7 +43,7 @@ export const TIMINGS = {
   stats: [
     { healthcheckKey: 'meta', label: 'P95 metadata' },
     { healthcheckKey: 'screenshot', label: 'P95 screenshot' },
-    { value: '99.9', unit: '%', label: 'SLA Guaranteed' }
+    { value: '99.9', unit: '%', label: 'SLA on paid plans' }
   ]
 }
 
@@ -238,7 +238,7 @@ export const COMPARISON = {
       href: '/pricing',
       microlink: `${FREE_PLAN_REQUESTS_PER_DAY}/day`,
       jina: '10M tokens, 20 RPM keyless',
-      note: `The free Microlink API key renews ${FREE_PLAN_REQUESTS_PER_DAY} requests every day with no card and every Pro feature, and ${KEYLESS_REQUESTS_PER_DAY} a day need no key at all. Every new Reader key comes with 10M free tokens once, and Reader answers without a key at 20 RPM.`
+      note: `The free Microlink API key renews ${FREE_PLAN_REQUESTS_PER_DAY} requests every day with no card, proxy, headers and ttl included, and ${KEYLESS_REQUESTS_PER_DAY} a day need no key at all. Every new Reader key comes with 10M free tokens once, and Reader answers without a key at 20 RPM.`
     },
     {
       feature: 'Token trimming and chunking',

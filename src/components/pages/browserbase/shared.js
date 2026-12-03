@@ -44,7 +44,7 @@ export const TIMINGS = {
   stats: [
     { healthcheckKey: 'screenshot', label: 'P95 screenshot' },
     { healthcheckKey: 'meta', label: 'P95 metadata' },
-    { value: '99.9', unit: '%', label: 'SLA Guaranteed' }
+    { value: '99.9', unit: '%', label: 'SLA on paid plans' }
   ]
 }
 
@@ -332,7 +332,7 @@ export const COMPARISON = {
       href: '/pricing',
       microlink: `${FREE_PLAN_REQUESTS_PER_DAY}/day`,
       browserbase: '1 hour',
-      note: `The free Microlink API key renews ${FREE_PLAN_REQUESTS_PER_DAY} requests every day with every Pro feature and no card. Browserbase gives 1 browser hour, 3 concurrent browsers and 15-minute sessions, plus 1,000 Fetch and 1,000 Search calls.`
+      note: `The free Microlink API key renews ${FREE_PLAN_REQUESTS_PER_DAY} requests every day with proxy, headers and ttl, no card. Browserbase gives 1 browser hour, 3 concurrent browsers and 15-minute sessions, plus 1,000 Fetch and 1,000 Search calls.`
     },
     {
       feature: 'Long-lived, stateful sessions',

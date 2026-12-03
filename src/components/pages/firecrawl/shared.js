@@ -251,7 +251,7 @@ export const FAQ_ITEMS = [
     question: 'How do the free tiers compare?',
     text: `Firecrawl’s free plan is ${formatNumber(
       COMPETITOR_FREE_CREDITS
-    )} credits every month with 2 concurrent requests and no card. That is more monthly volume than Microlink’s free tier of ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, about ${FREE_REQUESTS_PER_MONTH} over a ${DAYS_PER_MONTH}-day month. Microlink’s free plan renews daily, needs no credit card, and includes every Pro feature, so one heavy test session never locks you out until the next billing cycle. The free API key takes a minute to get and the built-in proxy is included, so blocked pages work from the first\u00a0request.`
+    )} credits every month with 2 concurrent requests and no card. That is more monthly volume than Microlink’s free tier of ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, about ${FREE_REQUESTS_PER_MONTH} over a ${DAYS_PER_MONTH}-day month. Microlink’s free plan renews daily and needs no credit card, so one heavy test session never locks you out until the next billing cycle. The free API key takes a minute to get and the built-in proxy is included, so blocked pages work from the first\u00a0request.`
   }
 ]
 
@@ -411,7 +411,7 @@ const WHY_SWITCH_ITEMS = [
         more monthly volume than Microlink’s, but once spent you wait for the
         next cycle. Microlink’s free plan is{' '}
         <b>{FREE_PLAN_REQUESTS_PER_DAY} requests/day</b>, renews daily, no
-        credit card, with every Pro&nbsp;feature.
+        credit card, with proxy, headers and&nbsp;ttl.
       </>
     )
   },

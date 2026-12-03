@@ -107,8 +107,8 @@ const CAPABILITIES = [
     title: 'Production-grade edge infrastructure',
     description: (
       <>
-        Global CDN caching, automatic retries, and <b>99.9% uptime</b> handle
-        the scraping complexity for you — with a{' '}
+        Global CDN caching, automatic retries, and a <b>99.9% uptime SLA</b> on
+        paid plans handle the scraping complexity for you — with a{' '}
         <b>
           free API key with {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day
         </b>{' '}

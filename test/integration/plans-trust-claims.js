@@ -1,0 +1,178 @@
+import { execFileSync } from 'node:child_process'
+import fs from 'node:fs'
+import { describe, expect, test } from 'vitest'
+
+const UNREVIEWED_RECORDS = [
+  'src/content/blog/',
+  'src/content/changelog/',
+  'src/content/fragments/changelog.md',
+  'src/content/terms.md',
+  'src/content/subprocessors.md'
+]
+
+const SPACE = String.raw`(?:\s|&nbsp;|\\u00a0)+`
+
+const WRONG_CLAIMS = {
+  'the free key includes every Pro feature': [
+    String.raw`\bevery${SPACE}Pro${SPACE}(?:features?|capabilit(?:y|ies))\b`,
+    String.raw`\bfree API key (?:already )?includes every feature\b`,
+    String.raw`\bfree API key with every feature included\b`,
+    String.raw`\bEvery feature on the free API\b`,
+    String.raw`\bfree included, unlocks the same (?:toolbox|set of capabilities)\b`,
+    String.raw`\bunrestricted access to all browser automation features\b`,
+    String.raw`\bfree tier covers the whole${SPACE}API\b`
+  ],
+  'a hard-coded request volume': [
+    String.raw`\b641M\+?`,
+    String.raw`\+700M requests`
+  ],
+  'the uptime SLA applies to every plan': [
+    String.raw`\bSLA Guaranteed\b`,
+    String.raw`\['SLA', 'Guaranteed'\]`,
+    String.raw`\bSLA guarantees\b`,
+    String.raw`\bevery plan ships with a 99\.9% uptime SLA`,
+    String.raw`\bguaranteed (?:performance|latency)\b`,
+    String.raw`\bguarantees 99\.9% uptime\b`,
+    String.raw`\bname: 'Uptime' \}`,
+    String.raw`\blabel: 'uptime' \}`
+  ],
+  'volume discounts exist': [
+    String.raw`\bvolume discounts? (?:are|is) negotiated\b`,
+    String.raw`\bcustom volume discounts?\b`,
+    String.raw`\bannual billing or volume discounts\b`
+  ],
+  'a concrete enterprise price': [String.raw`sku: 'enterprise',[^}]*\bprice:`],
+  'SOC 2 compliance': [String.raw`\bSOC ?2 compliant\b`],
+  'the page body is never stored': [
+    String.raw`\bdoes not store the body of the pages\b`
+  ],
+  'a guaranteed support response': [
+    String.raw`\bguaranteed response\b`,
+    String.raw`\bexclusive top-tier engineers\b`
+  ],
+  'every request needs an API key': [
+    String.raw`\bAPI key authentication required for all requests\b`
+  ],
+  'x-api-header-* forwarding is paid only': [
+    String.raw`\bx-api-header-\*[^.]{0,60}\bis a Pro capability\b`,
+    String.raw`\bBoth approaches require a PRO plan\b`
+  ],
+  'the testimonials are placeholders': [
+    String.raw`\breplace with real customer quotes\b`
+  ]
+}
+
+const PATTERNS = Object.entries(WRONG_CLAIMS).flatMap(([claim, sources]) =>
+  sources.map(source => ({ claim, pattern: new RegExp(source, 'i') }))
+)
+
+const toProse = source =>
+  source
+    .replace(/<ProBadge\s*\/>/g, 'PRO')
+    .replace(/<\/?(?:b|strong|Link|code)\b[^>]*>/g, '')
+    .replace(/\{' '\}/g, ' ')
+    .replace(/\*\*/g, '')
+    .replace(/[ \t]*\n[ \t]*/g, ' ')
+
+const wrongClaim = source => {
+  const prose = toProse(source)
+  for (const { claim, pattern } of PATTERNS) {
+    const match = prose.match(pattern)
+    if (match) return `${claim}: ${match[0]}`
+  }
+}
+
+const SOURCES = execFileSync('git', ['ls-files', '-z', '--', 'src'], {
+  encoding: 'utf8'
+})
+  .split('\0')
+  .filter(file => /\.(jsx?|md)$/.test(file))
+  .filter(file => !UNREVIEWED_RECORDS.some(record => file.startsWith(record)))
+  .map(file => ({ file, source: fs.readFileSync(file, 'utf8') }))
+
+const read = file => fs.readFileSync(file, 'utf8')
+
+test('no page repeats a plan or trust claim the product does not back', () => {
+  const found = SOURCES.flatMap(({ file, source }) => {
+    const claim = wrongClaim(source)
+    return claim ? [`${file}: ${claim}`] : []
+  })
+  expect(found).toEqual([])
+})
+
+describe('request volume comes from the analytics data', () => {
+  test.each([
+    'src/components/patterns/Plans/PlansFooter.js',
+    'src/components/pages/antibot/overview.js'
+  ])('%s reads reqs_pretty from data/analytics.json', file => {
+    const source = read(file)
+    expect(source).toMatch(/data\/analytics\.json'/)
+    expect(source).toMatch(/reqs_pretty: reqsPretty/)
+    expect(source).toMatch(/\{reqsPretty\}\+|`\$\{reqsPretty\}\+`/)
+  })
+})
+
+describe('the free key copy names its limits', () => {
+  test('the home FAQ says what paid plans add', () => {
+    const prose = toProse(read('src/components/pages/home/faqs.js'))
+    expect(prose).toMatch(/the prompt parameter/)
+    expect(prose).toMatch(/\{PRO_PLAN_REQUEST_TIMEOUT_SECONDS\}s timeout/)
+    expect(prose).toMatch(/\{FREE_PLAN_REQUEST_TIMEOUT_SECONDS\}s\)/)
+  })
+
+  test('the authentication docs exclude prompt from the free key', () => {
+    const source = read('src/content/docs/api/basics/authentication.md')
+    expect(source).toMatch(/except `prompt`/)
+    expect(source).toMatch(/from 'helpers\/plan-timeouts'/)
+  })
+})
+
+test('the only advertised discount is 10% on annual plans', () => {
+  const prose = toProse(read('src/pages/pricing.js'))
+  expect(prose).toMatch(/with a 10% discount\. There are no volume discounts\./)
+})
+
+describe('the claim check', () => {
+  test.each([
+    'Sign up: 25 requests per day with every Pro feature, no credit card.',
+    'requests per day with every Pro\n              feature, no credit card.',
+    'with every Pro&nbsp;feature.',
+    "title: 'A free tier with every Pro\\u00a0feature',",
+    'and every Pro capability, no credit card.',
+    'Every account gets a free API key with every feature included.',
+    'Volume. The free API key already includes every feature, such as',
+    'Every plan, free included, unlocks the same toolbox.',
+    "<Stat value='641M+'>requests last month</Stat>",
+    'Microlink handles +700M requests every month.',
+    "{ value: '99.9', unit: '%', label: 'SLA Guaranteed' }",
+    'and every plan ships with a <b>99.9% uptime SLA</b>.',
+    'a 99.9% uptime SLA and guaranteed performance for business-critical',
+    'Microlink guarantees 99.9% uptime backed by a formal SLA.',
+    'Custom volume discounts are negotiated on Enterprise.',
+    "sku: 'enterprise', name: 'Enterprise', price: '500',",
+    'SOC 2 compliant infrastructure protecting your performance data.',
+    'Microlink does not store the body of the pages it fetches',
+    'Direct support via chat with guaranteed response from exclusive top-tier engineers.',
+    '- API key authentication required for all requests.',
+    'Forwarding x-api-header-* secrets to the target fetch is a Pro capability',
+    'Both approaches require a <ProBadge /> plan.',
+    '// TODO: replace with real customer quotes once collected.'
+  ])('catches: %s', copy => {
+    expect(wrongClaim(copy)).toBeTruthy()
+  })
+
+  test.each([
+    'Sign up: 25 requests per day with proxy, headers and ttl, no credit card.',
+    'One skill covers every product: screenshots, PDFs and markdown.',
+    "{ value: '99.9', unit: '%', label: 'SLA on paid plans' }",
+    'and every paid plan ships with a <b>99.9% uptime SLA</b>.',
+    'Annual contracts get a 10% discount. There are no volume discounts.',
+    "sku: 'free', name: 'Free', price: '0',",
+    'Browserbase documents SOC 2 Type II and HIPAA.',
+    'Microlink caches the fetched page HTML for up to an hour.',
+    'Direct support via chat with the engineers who build Microlink.',
+    'x-api-header-* headers are forwarded on every plan.'
+  ])('allows: %s', copy => {
+    expect(wrongClaim(copy)).toBeUndefined()
+  })
+})

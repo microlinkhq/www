@@ -95,7 +95,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I test it against my own URLs before paying?',
-    text: `Yes. A free API key gives ${FREE_PLAN_REQUESTS_PER_DAY} requests a day with every Pro feature and no credit card, and ${KEYLESS_REQUESTS_PER_DAY} requests a day work with no key at all.`
+    text: `Yes. A free API key gives ${FREE_PLAN_REQUESTS_PER_DAY} requests a day with proxy, headers and ttl, no credit card, and ${KEYLESS_REQUESTS_PER_DAY} requests a day work with no key at all.`
   },
   {
     question: 'I run Puppeteer or Playwright myself. Where do I start?',

@@ -353,7 +353,7 @@ print(data['screenshot']['url'])`
         points: [
           'One HTTP request — works with requests or the standard library',
           'Runs anywhere: serverless, containers, a cron job, your laptop',
-          'Autoscaled managed browser fleet with a 99.9% uptime SLA',
+          'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
           `Sub-second cached responses from ${CDN_EDGES} edge locations`,
           'Built-in adblock removes ads & cookie banners automatically',
           'Full-page, device emulation, overlays & DOM interaction included'
@@ -419,7 +419,7 @@ print(data['screenshot']['url'])`
       },
       {
         title: 'Generous Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card.`
+        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
@@ -515,8 +515,9 @@ print(data['screenshot']['url'])`
           <>
             <div>
               Yes, and it is free: sign up for an API key and you get{' '}
-              {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day with every Pro
-              feature, no credit card. Add it as x-api-key and start capturing.
+              {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day with proxy,
+              headers and ttl, no credit card. Add it as x-api-key and start
+              capturing.
             </div>
             <div>
               When you need more volume, pick a paid plan: same key, bigger
@@ -531,8 +532,8 @@ print(data['screenshot']['url'])`
           <>
             <div>
               Cached captures return sub-second from a global edge network, and
-              the browser fleet autoscales behind a 99.9% uptime SLA — so a
-              traffic spike does not mean provisioning more workers.
+              the browser fleet autoscales behind a 99.9% uptime SLA on paid
+              plans, so a traffic spike does not mean provisioning more workers.
             </div>
             <div>
               Compare the numbers on the{' '}
@@ -553,7 +554,7 @@ print(data['screenshot']['url'])`
         Start <Accent>capturing</Accent> in Python
       </>
     ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card. Send your first request and ship a screenshot in minutes.`,
+    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Send your first request and ship a screenshot in minutes.`,
     primary: {
       label: 'Get your free API key',
       cta: 'screenshot-python:footer-cta'

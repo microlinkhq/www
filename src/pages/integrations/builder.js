@@ -190,8 +190,8 @@ const QUESTIONS = [
           Without an <code>apiKey</code> the component queries{' '}
           <code>api.microlink.io</code> (the free endpoint). Pass an{' '}
           <code>apiKey</code> prop, the free one included, and it switches to{' '}
-          <code>pro.microlink.io</code> with your plan quota and every Pro
-          feature. Both endpoints are the same{' '}
+          <code>pro.microlink.io</code> with your plan quota and limits. Both
+          endpoints are the same{' '}
           <Link href='/link-preview'>Microlink link preview API</Link>.
         </div>
       </>

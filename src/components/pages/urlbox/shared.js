@@ -108,14 +108,14 @@ const SPEED_ANSWER = `Both services produce high-quality screenshots using Chrom
 export const FAQ_ITEMS = [
   {
     question: 'Is there a free Urlbox alternative?',
-    text: `Yes. Microlink’s free tier includes ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with every Pro feature, served from the same ${CDN_EDGES} edge network as paid plans. Urlbox does not offer a free plan. Its entry point is a 7-day free trial on paid plans, after which you need a subscription starting at\u00a0$${ENTRY_PRICE}/month.`,
+    text: `Yes. Microlink’s free tier includes ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with proxy, headers and ttl, served from the same ${CDN_EDGES} edge network as paid plans. Urlbox does not offer a free plan. Its entry point is a 7-day free trial on paid plans, after which you need a subscription starting at\u00a0$${ENTRY_PRICE}/month.`,
     answer: (
       <>
         <div>
           Yes. Microlink’s <Link href='/pricing'>free&nbsp;tier</Link> includes{' '}
           {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests/day, renews daily, no
-          credit card, with every Pro feature, served from the same {CDN_EDGES}{' '}
-          edge network as paid&nbsp;plans.
+          credit card, with proxy, headers and ttl, served from the same{' '}
+          {CDN_EDGES} edge network as paid&nbsp;plans.
         </div>
         <div>
           Urlbox does not offer a free plan. Its entry point is a 7-day free
@@ -219,7 +219,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What uptime and SLA does Microlink guarantee?',
-    text: `Microlink guarantees 99.9% uptime backed by a formal SLA. Requests are served from ${CDN_EDGES} Cloudflare edge nodes worldwide, so latency and availability stay consistent regardless of where the caller is\u00a0located.`
+    text: `Microlink commits to 99.9% uptime on paid plans. Requests are served from ${CDN_EDGES} Cloudflare edge nodes worldwide, so latency and availability stay consistent regardless of where the caller is\u00a0located.`
   }
 ]
 
@@ -374,8 +374,8 @@ const WHY_SWITCH_ITEMS = [
     description: (
       <>
         Microlink gives you <b>{FREE_PLAN_REQUESTS_PER_DAY} requests/day</b>,
-        renews daily, no credit card, with every Pro feature. Urlbox only offers
-        a <b>7&#8209;day trial</b>. After that, you
+        renews daily, no credit card, with proxy, headers and ttl. Urlbox only
+        offers a <b>7&#8209;day trial</b>. After that, you
         {'\u2019'}re on a paid plan or locked out.
       </>
     )

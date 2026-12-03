@@ -7,6 +7,9 @@ import { useOssTotalStars } from 'components/hook/use-oss-total-stars'
 import ArrowLink from 'components/patterns/ArrowLink'
 import { formatCompactNumber } from 'helpers/format-number'
 import { colors, layout, theme } from 'theme'
+import analyticsData from '../../../../data/analytics.json'
+
+const [{ reqs_pretty: reqsPretty }] = analyticsData
 
 const Separator = () => (
   <Text
@@ -63,9 +66,9 @@ const PlansFooter = ({ footer }) => {
         >
           <Stat value={formatCompactNumber(totalStars)}>GitHub stars</Stat>
           <Separator />
-          <Stat value='641M+'>requests last month</Stat>
+          <Stat value={`${reqsPretty}+`}>requests last month</Stat>
           <Separator />
-          <Stat value='99.9%'>SLA</Stat>
+          <Stat value='99.9%'>SLA on paid plans</Stat>
         </Flex>
       )}
 

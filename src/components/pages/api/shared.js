@@ -39,7 +39,7 @@ export const META = {
   title: 'Microlink API: Turn Any URL into Screenshots, PDFs, and Data',
   description: `The Microlink API turns any URL into screenshots, PDFs, metadata, markdown, and HTML with one REST call. Free API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests a day.`,
   structuredName: 'Microlink API',
-  structuredDescription: `A single REST API that turns any URL into structured data, screenshots, PDFs, markdown, HTML, text, embeds, and browser functions. Free to start with an API key that includes ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests a day and every Pro feature.`,
+  structuredDescription: `A single REST API that turns any URL into structured data, screenshots, PDFs, markdown, HTML, text, embeds, and browser functions. Free to start with an API key that includes ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests a day and proxy, headers and ttl.`,
   keywords:
     'Microlink API, URL to JSON, screenshot API, PDF API, metadata API, markdown API, headless browser API, web scraping API',
   about: [
@@ -406,7 +406,7 @@ export const HOW_TO = {
   ]
 }
 
-export const PRICING_CAPTION = `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card. Paid plans add volume and production controls.`
+export const PRICING_CAPTION = `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Paid plans add volume and production controls.`
 
 export const CTA = {
   outcome: 'turning any link into what you need',

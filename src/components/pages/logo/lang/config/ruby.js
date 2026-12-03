@@ -360,7 +360,7 @@ puts logo`
           'Format, dimensions and byte size included',
           'Brand palette with WCAG-friendly color pairs',
           'Hotlink-ready with embed=logo.url',
-          'Autoscaled fleet with a 99.9% uptime SLA'
+          'Autoscaled fleet with a 99.9% uptime SLA on paid plans'
         ]
       }
     ]
@@ -423,7 +423,7 @@ puts logo`
       },
       {
         title: 'Generous Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card.`
+        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
@@ -507,8 +507,9 @@ puts logo`
           <>
             <div>
               Yes, and it is free: sign up for an API key and you get{' '}
-              {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day with every Pro
-              feature, no credit card. Add it as x-api-key and start extracting.
+              {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day with proxy,
+              headers and ttl, no credit card. Add it as x-api-key and start
+              extracting.
             </div>
             <div>
               When you need more volume, pick a paid plan: same key, bigger
@@ -541,7 +542,7 @@ puts logo`
         Start <Accent>extracting</Accent> in Ruby
       </>
     ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card. Send your first request and get logos back in minutes.`,
+    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Send your first request and get logos back in minutes.`,
     primary: {
       label: 'Get your free API key',
       cta: 'logo-ruby:footer-cta'

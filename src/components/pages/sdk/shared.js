@@ -245,8 +245,8 @@ export const QUESTIONS = [
       <>
         <div>
           Yes, and it is free: sign up for an API key with{' '}
-          {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day and every Pro
-          feature. Pass <code>{'createClient({ apiKey })'}</code> and the key
+          {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day and proxy, headers
+          and ttl. Pass <code>{'createClient({ apiKey })'}</code> and the key
           travels as the <code>x-api-key</code> header;{' '}
           <Link href='/pricing'>paid plans</Link> add volume.
         </div>

@@ -46,7 +46,7 @@ export const TIMINGS = {
   subtitle: 'Get the brand back',
   stats: [
     { healthcheckKey: 'meta', label: 'P95 cold response' },
-    { value: '99.9', unit: '%', label: 'SLA Guaranteed' }
+    { value: '99.9', unit: '%', label: 'SLA on paid plans' }
   ]
 }
 
@@ -93,7 +93,7 @@ export const CAPABILITIES = {
   ]
 }
 
-export const PRICING_CAPTION = `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card. Paid plans add volume and production controls.`
+export const PRICING_CAPTION = `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Paid plans add volume and production controls.`
 
 export const CTA = {
   outcome: 'pulling logos and brand palettes in one call',

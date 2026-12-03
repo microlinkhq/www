@@ -346,7 +346,7 @@ print(data['pdf']['url'])`
         points: [
           'One HTTP request — works with requests or the standard library',
           'Runs anywhere: serverless, containers, a cron job, your laptop',
-          'Autoscaled managed browser fleet with a 99.9% uptime SLA',
+          'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
           `Sub-second cached responses from ${CDN_EDGES} edge locations`,
           'A0-A6, Letter, Legal & Tabloid — set as plain query params',
           'Print stylesheets, custom CSS & DOM interaction, no extra deps'
@@ -411,7 +411,7 @@ print(data['pdf']['url'])`
       },
       {
         title: 'Generous Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card.`
+        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
@@ -552,7 +552,7 @@ print(data['pdf']['url'])`
         Start <Accent>converting</Accent> in Python
       </>
     ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card. Paste the snippet into a view and ship a PDF today.`,
+    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Paste the snippet into a view and ship a PDF today.`,
     primary: {
       label: 'Get your free API key',
       cta: 'pdf-python:footer-cta'

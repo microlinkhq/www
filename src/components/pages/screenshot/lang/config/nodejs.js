@@ -374,7 +374,7 @@ http
         points: [
           'npm install microlink.io — pure JavaScript, zero binaries',
           'Runs anywhere: serverless, edge, containers, your laptop',
-          'Autoscaled managed browser fleet with a 99.9% uptime SLA',
+          'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
           `Sub-second cached responses from ${CDN_EDGES} edge locations`,
           'Built-in adblock removes ads & cookie banners automatically',
           'Full-page, device emulation, overlays & DOM interaction included'
@@ -440,7 +440,7 @@ http
       },
       {
         title: 'Generous Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card.`
+        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
@@ -538,8 +538,9 @@ http
           <>
             <div>
               Yes, and it is free: sign up for an API key and you get{' '}
-              {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day with every Pro
-              feature, no credit card. Add it as x-api-key and start capturing.
+              {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day with proxy,
+              headers and ttl, no credit card. Add it as x-api-key and start
+              capturing.
             </div>
             <div>
               Pass <code>apiKey</code> to <code>createClient()</code> and the
@@ -556,8 +557,8 @@ http
           <>
             <div>
               Cached captures return sub-second from a global edge network, and
-              the browser fleet autoscales behind a 99.9% uptime SLA — so a
-              traffic spike does not mean provisioning more servers.
+              the browser fleet autoscales behind a 99.9% uptime SLA on paid
+              plans, so a traffic spike does not mean provisioning more servers.
             </div>
             <div>
               Compare the numbers on the{' '}
@@ -578,7 +579,7 @@ http
         Start <Accent>capturing</Accent> in Node.js
       </>
     ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card. Install the SDK and ship your first screenshot in minutes.`,
+    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Install the SDK and ship your first screenshot in minutes.`,
     primary: {
       label: 'Get your free API key',
       cta: 'screenshot-nodejs:footer-cta'

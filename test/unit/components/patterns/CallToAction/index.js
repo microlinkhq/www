@@ -53,7 +53,7 @@ describe('CallToAction', () => {
     const markup = render({ outcome: 'x' })
     for (const fact of [
       '25 requests/day',
-      'Every Pro feature',
+      'Proxy, headers and ttl',
       'No credit card'
     ]) {
       expect(count(markup, fact)).toBe(1)
@@ -64,7 +64,7 @@ describe('CallToAction', () => {
   test('custom facts replace the free plan facts', () => {
     const markup = render({ outcome: 'x', facts: ['One', 'Two'] })
     expect(markup).toContain('One')
-    expect(markup).not.toContain('Every Pro feature')
+    expect(markup).not.toContain('Proxy, headers and ttl')
     expect(count(markup, SEPARATOR)).toBe(1)
   })
 

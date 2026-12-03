@@ -9,7 +9,7 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 import { Subhead, Caption, NARROW_MAX_WIDTH } from './shared'
 
-const FREE_KEY_CAPTION = `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY} requests per day with every Pro feature, no credit card. Paid plans add volume and production controls.`
+const FREE_KEY_CAPTION = `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY} requests per day with proxy, headers and ttl, no credit card. Paid plans add volume and production controls.`
 
 export const ProductPricing = ({
   title = 'Start free, scale when ready',

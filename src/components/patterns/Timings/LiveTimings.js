@@ -103,7 +103,7 @@ export const LiveTimings = ({
         timingUrl={timingUrl}
         timingHistory={timingHistory}
       />
-      <Stat value='99.9' unit='%' label='SLA Guaranteed' />
+      <Stat value='99.9' unit='%' label='SLA on paid plans' />
     </Flex>
   )
 

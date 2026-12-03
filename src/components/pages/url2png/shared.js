@@ -186,14 +186,14 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I evaluate Microlink without paying first?',
-    text: `Yes. Microlink gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with every Pro feature. URL2PNG’s plans page says it does not offer free accounts, so Microlink is much easier to evaluate\u00a0gradually.`,
+    text: `Yes. Microlink gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with proxy, headers and ttl. URL2PNG’s plans page says it does not offer free accounts, so Microlink is much easier to evaluate\u00a0gradually.`,
     answer: (
       <>
         <div>
           Yes. Microlink gives you{' '}
           <b>{FREE_PLAN_REQUESTS_PER_DAY} requests/day</b>, renews daily, no
-          credit card, with every Pro feature. You can test the same screenshot
-          API surface before moving to a paid&nbsp;plan.
+          credit card, with proxy, headers and ttl. You can test the same
+          screenshot API surface before moving to a paid&nbsp;plan.
         </div>
         <div>
           URL2PNG’s{' '}
@@ -424,7 +424,7 @@ const WHY_SWITCH_ITEMS = [
           {FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit
           card
         </b>
-        , with every Pro feature, so you can test real traffic patterns
+        , with proxy, headers and ttl, so you can test real traffic patterns
         before&nbsp;paying.
       </>
     )

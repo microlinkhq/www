@@ -380,7 +380,7 @@ run app`
         points: [
           'One HTTP request — net/http and json, nothing to add to the Gemfile',
           'Runs anywhere: a Rails app, a Sidekiq worker, a rake task, your laptop',
-          'Autoscaled managed browser fleet with a 99.9% uptime SLA',
+          'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
           `Sub-second cached responses from ${CDN_EDGES} edge locations`,
           'A0-A6, Letter, Legal & Tabloid — set as plain query params',
           'Print stylesheets, custom CSS & DOM interaction, no extra deps'
@@ -445,7 +445,7 @@ run app`
       },
       {
         title: 'Generous Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card.`
+        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
@@ -579,7 +579,7 @@ run app`
         Start <Accent>converting</Accent> in Ruby
       </>
     ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with every Pro feature, no credit card. Paste the module into a controller and ship a PDF today.`,
+    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Paste the module into a controller and ship a PDF today.`,
     primary: {
       label: 'Get your free API key',
       cta: 'pdf-ruby:footer-cta'

@@ -125,7 +125,8 @@ export const MICROLINK_CARD_FACTS = [
   'Markdown and screenshot on the same\u00a0request'
 ]
 
-export const MICROLINK_CARD_FOOTNOTE = 'Every feature on the free API\u00a0key.'
+export const MICROLINK_CARD_FOOTNOTE =
+  'Proxy, headers and ttl on the free API\u00a0key.'
 
 export const CONTEXT_DEV_CARD_FACTS = [
   `Scrape: ${SCRAPE_CREDITS}\u00a0credit for markdown, metadata, and\u00a0screenshot`,
@@ -304,7 +305,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Do free credits expire on Context.dev and Microlink?',
-    text: `Neither free tier is one-time. Context.dev grants ${FREE_CREDITS_LABEL} credits every month, with ${FREE_CONCURRENT_REQUESTS} concurrent requests and a cap of ${FREE_REQUESTS_PER_MINUTE} requests per minute. Microlink’s free plan is ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with every Pro feature: about ${FREE_REQUESTS_PER_MONTH} per month, ${FREE_REQUESTS_PER_YEAR} per year, proxy included. Context.dev’s monthly grant is larger. Microlink’s daily reset means a busy afternoon never locks you out until next\u00a0month.`
+    text: `Neither free tier is one-time. Context.dev grants ${FREE_CREDITS_LABEL} credits every month, with ${FREE_CONCURRENT_REQUESTS} concurrent requests and a cap of ${FREE_REQUESTS_PER_MINUTE} requests per minute. Microlink’s free plan is ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card: about ${FREE_REQUESTS_PER_MONTH} per month, ${FREE_REQUESTS_PER_YEAR} per year, proxy included. Context.dev’s monthly grant is larger. Microlink’s daily reset means a busy afternoon never locks you out until next\u00a0month.`
   },
   {
     question: 'How do I migrate from Context.dev to Microlink?',
@@ -494,7 +495,7 @@ const WHY_SWITCH_ITEMS = [
         {FREE_REQUESTS_PER_MINUTE}&nbsp;requests/minute: spend them early and
         you wait for next month. Microlink’s free plan is{' '}
         <b>{FREE_PLAN_REQUESTS_PER_DAY} requests/day</b>, renews daily, no
-        credit card, with every Pro&nbsp;feature.
+        credit card, with proxy, headers and&nbsp;ttl.
       </>
     )
   },
