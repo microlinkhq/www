@@ -94,12 +94,7 @@ while [ "$(date +%s)" -lt "$deadline" ]; do
 done
 
 case "$status" in
-  202) echo "$status"; exit 1 ;;
-  503)
-    grep -q '"EDETACHQUEUE"' response.json && { echo "$status"; exit 1; }
-    echo "$status"
-    ;;
-  [1-5][0-9][0-9]) echo "$status" ;;
+  200) echo "$status" ;;
   *) echo "$status"; exit 1 ;;
 esac
 ```

@@ -26,6 +26,8 @@ const run = ({ statuses, header = '', body = '{}', deadlinePlus = 3600 }) => {
 HEADER=${quote(header)}
 BODY=${quote(body)}
 STATUSES=${quote(statuses)}
+now=1000000000
+date() { printf '%s\\n' "$now"; }
 curl() {
   n=$(cat count 2>/dev/null || echo 0)
   n=$((n + 1))
@@ -34,7 +36,7 @@ curl() {
   printf '%s' "$BODY" > response.json
   printf '%s\\n' "$STATUSES" | awk -v n="$n" '{ last = $0 } NR == n { print; found = 1; exit } END { if (!found) print last }'
 }
-sleep() { printf '%s\\n' "$1" >> sleeps; }
+sleep() { printf '%s\\n' "$1" >> sleeps; now=$((now + $1)); }
 ${poll}`
   const result = spawnSync('bash', ['-c', wrapper], { encoding: 'utf8' })
   const sleepsFile = path.join(dir, 'sleeps')
@@ -84,7 +86,7 @@ test('a 503 that is not EDETACHQUEUE is the final answer', () => {
     header: 'retry-after: 5',
     body: '{"code":"EOTHER"}'
   })
-  expect(final.status).toBe(0)
+  expect(final.status).toBe(1)
   expect(final.stdout).toBe('503')
   expect(final.sleeps).toEqual([])
 })
