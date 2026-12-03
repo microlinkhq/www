@@ -18,9 +18,7 @@ const EXTENSION = /^[a-z0-9]{2,5}$/
 export const toVideoResult = (data = {}) => ({
   video: data.video?.url ? data.video : null,
   title: data.title || null,
-  publisher: data.publisher || null,
-  image: data.image?.url || null,
-  url: data.url || null
+  image: data.image?.url || null
 })
 
 export const fetchVideo = async url => {

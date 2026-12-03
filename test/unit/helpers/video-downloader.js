@@ -39,16 +39,12 @@ describe('toVideoResult', () => {
       toVideoResult({
         video: VIDEO,
         title: 'Starship',
-        publisher: 'X',
-        image: { url: 'https://pbs.twimg.com/a.jpg' },
-        url: 'https://x.com/SpaceX/status/1'
+        image: { url: 'https://pbs.twimg.com/a.jpg' }
       })
     ).toEqual({
       video: VIDEO,
       title: 'Starship',
-      publisher: 'X',
-      image: 'https://pbs.twimg.com/a.jpg',
-      url: 'https://x.com/SpaceX/status/1'
+      image: 'https://pbs.twimg.com/a.jpg'
     })
   })
 
@@ -58,9 +54,7 @@ describe('toVideoResult', () => {
     expect(toVideoResult(undefined)).toEqual({
       video: null,
       title: null,
-      publisher: null,
-      image: null,
-      url: null
+      image: null
     })
   })
 })

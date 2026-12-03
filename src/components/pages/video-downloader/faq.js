@@ -1,7 +1,10 @@
 import React from 'react'
 import Faq from 'components/patterns/Faq/Faq'
 import { Link } from 'components/elements/Link'
-import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import {
+  FREE_PLAN_REQUESTS_PER_DAY,
+  KEYLESS_REQUESTS_PER_DAY
+} from 'helpers/free-tier'
 
 export const FAQ_ITEMS = [
   {
@@ -37,14 +40,14 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is the video downloader free?',
-    text: `Yes. It needs no account, no app and no browser extension. Each search is one Microlink API request, and the free plan includes ${KEYLESS_REQUESTS_PER_DAY} requests per day. The download itself is not counted.`,
+    text: `Yes. It needs no app and no browser extension. Each search is one Microlink API request: ${KEYLESS_REQUESTS_PER_DAY} per day without an account, ${FREE_PLAN_REQUESTS_PER_DAY} per day with a free one. The download itself is not counted.`,
     answer: (
       <>
         <div>
-          Yes. It needs no account, no app and no browser extension. Each search
-          is one Microlink API request, and the free plan includes{' '}
-          <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;requests per day</b>. The download
-          itself is not counted.
+          Yes. It needs no app and no browser extension. Each search is one
+          Microlink API request: <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;per day</b>{' '}
+          without an account, <b>{FREE_PLAN_REQUESTS_PER_DAY}&nbsp;per day</b>{' '}
+          with a free one. The download itself is not counted.
         </div>
         <div>
           Need more? Sign in or pick a <Link href='/pricing'>plan</Link> and the
