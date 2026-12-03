@@ -68,7 +68,7 @@ test('a pending request still running at the deadline exits non-zero', () => {
   })
   expect(result.status).toBe(1)
   expect(result.stdout).toBe('202')
-  expect(Number(result.sleeps[0])).toBeGreaterThan(0)
+  expect(result.sleeps).toEqual(['5'])
 })
 
 test('a 503 that is not EDETACHQUEUE is the final answer', () => {
