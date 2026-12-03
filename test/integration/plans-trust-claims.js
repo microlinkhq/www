@@ -136,9 +136,11 @@ describe('the free key copy names its limits', () => {
   })
 })
 
-test('the only advertised discount is 10% on annual plans', () => {
+test('both pricing FAQs say the only discount is 10% on annual plans', () => {
   const prose = toProse(read('src/pages/pricing.js'))
-  expect(prose).toMatch(/with a 10% discount\. There are no volume discounts\./)
+  expect(
+    prose.match(/with a 10% discount\. There are no volume discounts\./g)
+  ).toHaveLength(2)
 })
 
 describe('the scanned files', () => {
