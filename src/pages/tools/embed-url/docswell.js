@@ -7,7 +7,7 @@ const data = {
   slug: 'docswell',
   color: '#14A1DB',
   exampleUrl: 'https://www.docswell.com/s/ku-suke/LK7J5V-hello-docswell',
-  metaTitle: 'Docswell Embed Code Generator — Embed Slides & PDFs',
+  metaTitle: 'Docswell Embed Code Generator: Embed Slides & PDFs',
   metaDescription:
     'Free Docswell embed code generator. Paste any Docswell URL — get a ready-to-paste iframe for slide decks, PDFs, and presentations. No signup.',
   keywords: [

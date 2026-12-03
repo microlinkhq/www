@@ -7,7 +7,7 @@ const data = {
   slug: 'fooday',
   color: '#17213B',
   exampleUrl: 'https://fooday.app/en/reviews/93XJgo4Z9LYPD5iUz2oaCP',
-  metaTitle: 'Fooday Embed Code Generator — Embed Restaurant Reviews',
+  metaTitle: 'Fooday Embed Code Generator: Embed Restaurant Reviews',
   metaDescription:
     'Free Fooday embed code generator. Paste a Fooday review URL — get a ready-to-paste preview card for restaurant reviews and dining spots. No signup.',
   keywords: [

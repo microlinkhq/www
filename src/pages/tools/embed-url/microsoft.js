@@ -8,7 +8,7 @@ const data = {
   color: '#00A4EF',
   exampleUrl:
     'https://blogs.microsoft.com/blog/2023/02/07/reinventing-search-with-a-new-ai-powered-microsoft-bing-and-edge-your-copilot-for-the-web/',
-  metaTitle: 'Microsoft Embed Code Generator — Embed Microsoft Pages & News',
+  metaTitle: 'Microsoft Embed Code Generator: Embed Microsoft Pages & News',
   metaDescription:
     'Free Microsoft embed code generator. Paste any microsoft.com URL — get a rich preview card with title, image, and description for news, blogs, and product pages. No signup.',
   keywords: [

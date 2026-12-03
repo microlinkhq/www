@@ -7,7 +7,7 @@ const data = {
   slug: 'mediastream',
   color: '#00B5E2',
   exampleUrl: 'https://mediastream.com',
-  metaTitle: 'Mediastream Embed Code Generator — Embed Live & On-Demand Video',
+  metaTitle: 'Mediastream Embed Code Generator: Embed Live & On-Demand Video',
   metaDescription:
     'Free Mediastream embed code generator. Paste any Mediastream URL — get a ready-to-paste player for live and on-demand video. No signup.',
   keywords: [

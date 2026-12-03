@@ -7,7 +7,7 @@ const data = {
   slug: 'screen9',
   color: '#1E88E5',
   exampleUrl: 'https://screen9.com',
-  metaTitle: 'Screen9 Embed Code Generator — Embed Business Video',
+  metaTitle: 'Screen9 Embed Code Generator: Embed Business Video',
   metaDescription:
     'Free Screen9 embed code generator. Paste any Screen9 URL — get a ready-to-paste player for hosted business video. No signup, no API key.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'learningapps-org',
   color: '#E2001A',
   exampleUrl: 'https://learningapps.org',
-  metaTitle: 'LearningApps Embed Code Generator — Embed Interactive Exercises',
+  metaTitle: 'LearningApps Embed Code Generator: Embed Interactive Exercises',
   metaDescription:
     'Free LearningApps embed code generator. Paste any LearningApps URL — get a ready-to-paste embed or preview card for quizzes, matching games, and interactive exercises. No signup.',
   keywords: [

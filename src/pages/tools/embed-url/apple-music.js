@@ -9,7 +9,7 @@ const data = {
   exampleUrl:
     'https://music.apple.com/us/playlist/rap-life/pl.abe8ba42278f4ef490e3a9fc5ec8e8c5',
   metaTitle:
-    'Apple Music Embed Code Generator — Embed Songs, Albums & Playlists',
+    'Apple Music Embed Code Generator: Embed Songs, Albums & Playlists',
   metaDescription:
     'Free Apple Music embed code generator. Paste any music.apple.com URL — get a ready-to-paste player for songs, albums, playlists, and music videos. No signup.',
   keywords: [

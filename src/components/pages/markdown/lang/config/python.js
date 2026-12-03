@@ -13,7 +13,7 @@ const python = {
   label: 'Python',
 
   meta: {
-    title: 'Python URL to Markdown API — Convert Any Website in Code',
+    title: 'Python URL to Markdown API: Convert Any Website in Code',
     description:
       'Convert any URL to clean markdown in Python with a single HTTP request — no Playwright, no readability pipeline to maintain. Built for LLM ingestion, RAG and agents. Free to start.',
     structured: [

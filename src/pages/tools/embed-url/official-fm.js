@@ -7,7 +7,7 @@ const data = {
   slug: 'official-fm',
   color: '#E91E63',
   exampleUrl: 'https://official.fm',
-  metaTitle: 'Official.fm Embed Code Generator — Embed Tracks & Playlists',
+  metaTitle: 'Official.fm Embed Code Generator: Embed Tracks & Playlists',
   metaDescription:
     'Free Official.fm embed code generator. Paste any Official.fm URL — get a ready-to-paste player for tracks, playlists, and artist pages. No signup.',
   keywords: [

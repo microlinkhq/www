@@ -7,7 +7,7 @@ const data = {
   slug: 'insighttimer',
   color: '#00A0B0',
   exampleUrl: 'https://insighttimer.com',
-  metaTitle: 'Insight Timer Embed Code Generator — Embed Guided Meditations',
+  metaTitle: 'Insight Timer Embed Code Generator: Embed Guided Meditations',
   metaDescription:
     'Free Insight Timer embed code generator. Paste any Insight Timer URL — get a ready-to-paste player for guided meditations, tracks, and talks. No signup.',
   keywords: [

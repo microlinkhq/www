@@ -7,7 +7,7 @@ const data = {
   slug: 'balsamiq',
   color: '#AE1C59',
   exampleUrl: 'https://balsamiq.cloud/s1xupvp/p9ozsjm',
-  metaTitle: 'Balsamiq Embed Code Generator — Embed Wireframes & Mockups',
+  metaTitle: 'Balsamiq Embed Code Generator: Embed Wireframes & Mockups',
   metaDescription:
     'Free Balsamiq embed code generator. Paste a Balsamiq Cloud public review link — get a ready-to-paste embed for your wireframes and mockups. No signup.',
   keywords: [

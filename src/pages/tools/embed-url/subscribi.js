@@ -7,7 +7,7 @@ const data = {
   slug: 'subscribi',
   color: '#2D6CDF',
   exampleUrl: 'https://subscribi.io',
-  metaTitle: 'Subscribi Embed Code Generator — Embed Subscription Forms',
+  metaTitle: 'Subscribi Embed Code Generator: Embed Subscription Forms',
   metaDescription:
     'Free Subscribi embed code generator. Paste any Subscribi URL — get a ready-to-paste embed for subscription forms and newsletter signups. No signup.',
   keywords: [

@@ -8,7 +8,7 @@ const data = {
   color: '#0055A4',
   exampleUrl: 'https://mediatheque.univ-paris1.fr',
   metaTitle:
-    'Pod Université Paris 1 Embed Code Generator — Embed Lecture Videos & Podcasts',
+    'Pod Université Paris 1 Embed Code Generator: Embed Lecture Videos & Podcasts',
   metaDescription:
     'Free Pod Université Paris 1 embed code generator. Paste any Panthéon-Sorbonne mediatheque URL — get a ready-to-paste player for lecture videos and podcasts. No signup.',
   keywords: [

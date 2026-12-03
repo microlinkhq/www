@@ -8,7 +8,7 @@ const data = {
   color: '#1CE783',
   exampleUrl:
     'https://www.hulu.com/series/only-murders-in-the-building-ef31c7e1-cd0f-4e07-848d-1cbfedb50ddf',
-  metaTitle: 'Hulu Embed Code Generator — Embed Show & Movie Link Cards',
+  metaTitle: 'Hulu Embed Code Generator: Embed Show & Movie Link Cards',
   metaDescription:
     'Free Hulu embed code generator. Paste a Hulu series or movie URL — get a styled preview card with title, image, and description. No signup.',
   keywords: [

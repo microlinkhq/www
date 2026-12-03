@@ -7,7 +7,7 @@ const data = {
   slug: 'pastery',
   color: '#2D2D2D',
   exampleUrl: 'https://www.pastery.net',
-  metaTitle: 'Pastery Embed Code Generator — Embed Code & Text Pastes',
+  metaTitle: 'Pastery Embed Code Generator: Embed Code & Text Pastes',
   metaDescription:
     'Free Pastery embed code generator. Paste any Pastery URL — get a ready-to-paste embed for code and text snippets with syntax highlighting. No signup.',
   keywords: [

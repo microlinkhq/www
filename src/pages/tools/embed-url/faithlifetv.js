@@ -8,7 +8,7 @@ const data = {
   color: '#1E91D6',
   exampleUrl: 'https://faithlifetv.com/items/1277582',
   metaTitle:
-    'Faithlife TV Embed Code Generator — Embed Christian Videos & Courses',
+    'Faithlife TV Embed Code Generator: Embed Christian Videos & Courses',
   metaDescription:
     'Free Faithlife TV embed code generator. Paste any Faithlife TV URL — get ready-to-paste embed HTML for Christian movies, documentaries, and Bible courses. No signup.',
   keywords: [

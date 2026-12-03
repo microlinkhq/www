@@ -7,7 +7,7 @@ const data = {
   slug: 'spotify',
   color: '#1ED760',
   exampleUrl: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT',
-  metaTitle: 'Spotify Embed Code Generator — Embed Tracks & Playlists',
+  metaTitle: 'Spotify Embed Code Generator: Embed Tracks & Playlists',
   metaDescription:
     'Free Spotify embed code generator. Paste any Spotify URL — get a ready-to-paste iframe player for tracks, albums, playlists, and podcasts. No signup.',
   keywords: [

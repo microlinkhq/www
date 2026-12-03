@@ -7,7 +7,7 @@ const data = {
   slug: 'odysee',
   color: '#CA004B',
   exampleUrl: 'https://odysee.com/@Odysee:8/FutureofOdyseeVideo:0',
-  metaTitle: 'Odysee Embed Code Generator — Embed Videos & Channels',
+  metaTitle: 'Odysee Embed Code Generator: Embed Videos & Channels',
   metaDescription:
     'Free Odysee embed code generator. Paste any odysee.com URL — get a ready-to-paste iframe player for videos and channels on the LBRY network. No signup.',
   keywords: [

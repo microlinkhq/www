@@ -7,7 +7,7 @@ const data = {
   slug: 'scribblemaps',
   color: '#2E7D32',
   exampleUrl: 'https://www.scribblemaps.com',
-  metaTitle: 'Scribble Maps Embed Code Generator — Embed Custom Maps',
+  metaTitle: 'Scribble Maps Embed Code Generator: Embed Custom Maps',
   metaDescription:
     'Free Scribble Maps embed code generator. Paste any Scribble Maps URL — get a ready-to-paste embed for custom, annotated maps. No signup.',
   keywords: [

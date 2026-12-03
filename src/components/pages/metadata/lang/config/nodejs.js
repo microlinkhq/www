@@ -13,7 +13,7 @@ const nodejs = {
   label: 'Node.js',
 
   meta: {
-    title: 'Node.js Metadata API — Extract Metadata from Any URL',
+    title: 'Node.js Metadata API: Extract Metadata from Any URL',
     description:
       'Extract title, description, image and logo from any URL in Node.js with a single HTTP request — no HTML parsing, no headless browser. Open Graph, Twitter Cards and JSON-LD merged. Free to start.',
     structured: [

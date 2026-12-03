@@ -7,7 +7,7 @@ const data = {
   slug: 'videfit',
   color: '#666666',
   exampleUrl: 'https://videfit.com',
-  metaTitle: 'Videfit Embed Code Generator — Embed Videfit Videos',
+  metaTitle: 'Videfit Embed Code Generator: Embed Videfit Videos',
   metaDescription:
     'Free Videfit embed code generator. Paste any Videfit URL — get a ready-to-paste video player you can drop into any page. No signup.',
   keywords: [

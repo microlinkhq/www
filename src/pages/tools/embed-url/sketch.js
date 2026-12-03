@@ -7,7 +7,7 @@ const data = {
   slug: 'sketch',
   color: '#FDAD00',
   exampleUrl: 'https://www.sketch.com/s/GybzO',
-  metaTitle: 'Sketch Embed Code Generator — Embed Designs & Prototypes',
+  metaTitle: 'Sketch Embed Code Generator: Embed Designs & Prototypes',
   metaDescription:
     'Free Sketch embed code generator. Paste a Sketch share link — get a ready-to-paste embed for designs, frames, and prototypes. No signup.',
   keywords: [

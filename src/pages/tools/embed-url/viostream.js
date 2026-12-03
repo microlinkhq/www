@@ -7,7 +7,7 @@ const data = {
   slug: 'viostream',
   color: '#00AEEF',
   exampleUrl: 'https://viostream.com',
-  metaTitle: 'Viostream Embed Code Generator — Embed Business Videos',
+  metaTitle: 'Viostream Embed Code Generator: Embed Business Videos',
   metaDescription:
     'Free Viostream embed code generator. Paste any Viostream URL — get a ready-to-paste player for your hosted business video. No signup.',
   keywords: [

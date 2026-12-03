@@ -7,7 +7,7 @@ const data = {
   slug: 'prezi',
   color: '#318BFF',
   exampleUrl: 'https://prezi.com/p/z6gvlbcs_pkb/public-presentations/',
-  metaTitle: 'Prezi Embed Code Generator — Embed Zooming Presentations',
+  metaTitle: 'Prezi Embed Code Generator: Embed Zooming Presentations',
   metaDescription:
     'Free Prezi embed code generator. Paste any Prezi URL — get a ready-to-paste embed for zooming presentations and Prezi Video. No signup.',
   keywords: [

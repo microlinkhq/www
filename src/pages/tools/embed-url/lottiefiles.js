@@ -8,7 +8,7 @@ const data = {
   color: '#00DDB3',
   exampleUrl:
     'https://lottiefiles.com/free-animation/animated-play-button-Dd3YRSY70M',
-  metaTitle: 'LottieFiles Embed Code Generator — Embed Lottie Animations',
+  metaTitle: 'LottieFiles Embed Code Generator: Embed Lottie Animations',
   metaDescription:
     'Free LottieFiles embed code generator. Paste any LottieFiles animation URL — get ready-to-paste HTML to embed lightweight, scalable Lottie motion graphics. No signup.',
   keywords: [

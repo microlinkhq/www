@@ -7,7 +7,7 @@ const data = {
   slug: 'audius',
   color: '#7e1bcc',
   exampleUrl: 'https://audius.co/paulineherr/true-colors',
-  metaTitle: 'Audius Embed Code Generator — Embed Tracks & Playlists',
+  metaTitle: 'Audius Embed Code Generator: Embed Tracks & Playlists',
   metaDescription:
     'Free Audius embed code generator. Paste any Audius URL — get a ready-to-paste player for tracks, albums, playlists, and artist profiles. No signup.',
   keywords: [

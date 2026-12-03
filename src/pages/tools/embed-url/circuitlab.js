@@ -9,7 +9,7 @@ const data = {
   exampleUrl:
     'https://www.circuitlab.com/circuit/mp673a/two-leds-separate-vs-shared-resistor/',
   metaTitle:
-    'CircuitLab Embed Code Generator — Embed Schematics & Circuit Simulations',
+    'CircuitLab Embed Code Generator: Embed Schematics & Circuit Simulations',
   metaDescription:
     'Free CircuitLab embed code generator. Paste a CircuitLab URL to embed interactive schematics and circuit simulations on your site. No signup.',
   keywords: [

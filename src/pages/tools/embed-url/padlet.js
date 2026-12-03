@@ -8,7 +8,7 @@ const data = {
   color: '#FF4081',
   exampleUrl:
     'https://padlet.com/gallerytemplates/board-examples-re4mdv6hltsgef9b',
-  metaTitle: 'Padlet Embed Code Generator — Embed Boards & Walls',
+  metaTitle: 'Padlet Embed Code Generator: Embed Boards & Walls',
   metaDescription:
     'Free Padlet embed code generator. Paste any Padlet URL — get a ready-to-paste embed for collaborative boards, walls, maps, and timelines. No signup.',
   keywords: [

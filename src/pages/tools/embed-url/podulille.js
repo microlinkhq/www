@@ -8,7 +8,7 @@ const data = {
   color: '#E2001A',
   exampleUrl: 'https://pod.univ-lille.fr',
   metaTitle:
-    'Pod Université de Lille Embed Code Generator — Embed Lecture Videos & Podcasts',
+    'Pod Université de Lille Embed Code Generator: Embed Lecture Videos & Podcasts',
   metaDescription:
     'Free Pod Université de Lille embed code generator. Paste any pod.univ-lille.fr URL — get a ready-to-paste player for lecture videos and podcasts. No signup.',
   keywords: [

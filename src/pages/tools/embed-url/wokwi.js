@@ -7,7 +7,7 @@ const data = {
   slug: 'wokwi',
   color: '#2196F3',
   exampleUrl: 'https://wokwi.com/projects/297779324291908105',
-  metaTitle: 'Wokwi Embed Code Generator — Embed Arduino & ESP32 Simulations',
+  metaTitle: 'Wokwi Embed Code Generator: Embed Arduino & ESP32 Simulations',
   metaDescription:
     'Free Wokwi embed code generator. Paste any Wokwi project URL — get a ready-to-paste iframe for Arduino, ESP32, and Raspberry Pi Pico simulations. No signup.',
   keywords: [

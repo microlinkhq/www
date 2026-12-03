@@ -7,7 +7,7 @@ const data = {
   slug: 'flickr',
   color: '#0063DC',
   exampleUrl: 'https://www.flickr.com/photos/example/1234567890',
-  metaTitle: 'Flickr Embed Code Generator — Embed Photos & Albums',
+  metaTitle: 'Flickr Embed Code Generator: Embed Photos & Albums',
   metaDescription:
     'Free Flickr embed code generator. Paste any Flickr URL — get a ready-to-paste embed for photos and albums. No signup.',
   keywords: [

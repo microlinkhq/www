@@ -13,18 +13,18 @@ import {
 const PAGES = [
   {
     pathname: '/docs/api/basics/cache',
-    title: 'Microlink API: cache — Microlink Docs',
+    title: 'Microlink API: cache - Microlink Docs',
     description: 'Optimize API performance.'
   },
   {
     pathname: '/pricing',
-    title: 'Pricing — Microlink',
+    title: 'Pricing - Microlink',
     description: 'Simple, predictable pricing.'
   },
   { pathname: '/', title: 'Microlink | The web, ready for AI' },
   {
     pathname: '/blog/some-post',
-    title: 'Some post — Microlink',
+    title: 'Some post - Microlink',
     description: 'A post.'
   }
 ]
@@ -33,11 +33,11 @@ const content = buildLlmsTxt(PAGES)
 
 describe('cleanTitle', () => {
   test('drops the site name', () => {
-    expect(cleanTitle('Pricing — Microlink')).toBe('Pricing')
-    expect(cleanTitle('Microlink API: cache — Microlink Docs')).toBe(
+    expect(cleanTitle('Pricing - Microlink')).toBe('Pricing')
+    expect(cleanTitle('Microlink API: cache - Microlink Docs')).toBe(
       'Microlink API: cache'
     )
-    expect(cleanTitle('What is a headless browser? — Microlink Blog')).toBe(
+    expect(cleanTitle('What is a headless browser? - Microlink Blog')).toBe(
       'What is a headless browser?'
     )
   })

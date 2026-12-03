@@ -7,7 +7,7 @@ const data = {
   slug: 'origits',
   color: '#1E88E5',
   exampleUrl: 'https://origits.com',
-  metaTitle: 'Origits Embed Code Generator — Embed Interactive Videos',
+  metaTitle: 'Origits Embed Code Generator: Embed Interactive Videos',
   metaDescription:
     'Free Origits embed code generator. Paste any Origits URL — get a ready-to-paste embed for interactive, clickable videos. No signup.',
   keywords: [

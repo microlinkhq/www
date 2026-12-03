@@ -8,7 +8,7 @@ const data = {
   color: '#DD1100',
   exampleUrl: 'https://wolframcloud.com',
   metaTitle:
-    'Wolfram Cloud Embed Code Generator — Embed Notebooks & Computations',
+    'Wolfram Cloud Embed Code Generator: Embed Notebooks & Computations',
   metaDescription:
     'Free Wolfram Cloud embed code generator. Paste any Wolfram Cloud URL — get a ready-to-paste embed for interactive Wolfram Notebooks and computations. No signup.',
   keywords: [

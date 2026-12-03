@@ -7,7 +7,7 @@ const data = {
   slug: 'injurymap',
   color: '#00A99D',
   exampleUrl: 'https://www.injurymap.com',
-  metaTitle: 'Injurymap Embed Code Generator — Embed Exercise Videos',
+  metaTitle: 'Injurymap Embed Code Generator: Embed Exercise Videos',
   metaDescription:
     'Free Injurymap embed code generator. Paste any Injurymap URL — get a ready-to-paste embed for guided exercise videos and recovery programs. No signup.',
   keywords: [

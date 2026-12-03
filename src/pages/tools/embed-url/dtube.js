@@ -7,7 +7,7 @@ const data = {
   slug: 'dtube',
   color: '#F01A30',
   exampleUrl: 'https://d.tube/watch/XSZsGcPNdoAEraL8FNq3uF',
-  metaTitle: 'DTube Embed Code Generator — Embed Videos & Channels',
+  metaTitle: 'DTube Embed Code Generator: Embed Videos & Channels',
   metaDescription:
     'Free DTube embed code generator. Paste any d.tube URL — get a ready-to-paste embed for decentralized videos and channels, or a preview card. No signup.',
   keywords: [

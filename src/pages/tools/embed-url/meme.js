@@ -7,7 +7,7 @@ const data = {
   slug: 'meme',
   color: '#FFCC00',
   exampleUrl: 'https://meme.com',
-  metaTitle: 'Meme Embed Code Generator — Embed Memes & Images',
+  metaTitle: 'Meme Embed Code Generator: Embed Memes & Images',
   metaDescription:
     'Free Meme embed code generator. Paste any meme URL — get a ready-to-paste embed for memes and images. No signup.',
   keywords: [

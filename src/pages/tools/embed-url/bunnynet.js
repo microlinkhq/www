@@ -8,7 +8,7 @@ const data = {
   color: '#FF7A53',
   exampleUrl:
     'https://player.mediadelivery.net/embed/256380/d9d9ab1f-fc9f-4488-9c26-4ffc653c0024',
-  metaTitle: 'Bunny.net Embed Code Generator — Embed Bunny Stream Videos',
+  metaTitle: 'Bunny.net Embed Code Generator: Embed Bunny Stream Videos',
   metaDescription:
     'Free Bunny.net embed code generator. Paste a Bunny Stream video URL — get a ready-to-paste responsive iframe player for your site. No signup.',
   keywords: [

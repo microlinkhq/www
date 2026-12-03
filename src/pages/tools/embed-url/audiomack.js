@@ -8,7 +8,7 @@ const data = {
   color: '#FFA200',
   exampleUrl:
     'https://audiomack.com/djbabygolo-golo-nation/song/nigerian-afrobeats-summer-mixtape-2024',
-  metaTitle: 'Audiomack Embed Code Generator — Embed Songs, Albums & Playlists',
+  metaTitle: 'Audiomack Embed Code Generator: Embed Songs, Albums & Playlists',
   metaDescription:
     'Free Audiomack embed code generator. Paste any Audiomack URL — get a ready-to-paste player for songs, albums, and playlists. No signup.',
   keywords: [

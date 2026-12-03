@@ -7,7 +7,7 @@ const data = {
   slug: 'kurozora',
   color: '#FF9300',
   exampleUrl: 'https://kurozora.app',
-  metaTitle: 'Kurozora Embed Code Generator — Embed Anime & Manga Pages',
+  metaTitle: 'Kurozora Embed Code Generator: Embed Anime & Manga Pages',
   metaDescription:
     'Free Kurozora embed code generator. Paste any Kurozora URL — get a ready-to-paste embed or preview card for anime, manga, and series pages. No signup.',
   keywords: [

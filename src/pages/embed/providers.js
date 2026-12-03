@@ -2123,7 +2123,7 @@ const ProductInformation = () => (
 
 export const Head = () => (
   <Meta
-    title='Embed Code Providers — 300+ Supported Sites'
+    title='Embed Code Providers: 300+ Supported Sites'
     noSuffix
     description='Browse 300+ supported embed providers. Generate embed code for YouTube, Instagram, Twitter, TikTok, Figma, and more — free, no signup.'
     structured={[

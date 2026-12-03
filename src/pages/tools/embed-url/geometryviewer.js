@@ -8,7 +8,7 @@ const data = {
   color: '#0D1117',
   exampleUrl:
     'https://geometryviewer.com/?url=https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/DamagedHelmet/glTF-Binary/DamagedHelmet.glb',
-  metaTitle: 'Geometry Viewer Embed Code Generator — Embed 3D Models',
+  metaTitle: 'Geometry Viewer Embed Code Generator: Embed 3D Models',
   metaDescription:
     'Free Geometry Viewer embed code generator. Paste a geometryviewer.com link — get a ready-to-paste embed for interactive STL, OBJ, GLTF, GLB, and 3MF 3D models. No signup.',
   keywords: [

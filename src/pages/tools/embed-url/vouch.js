@@ -7,7 +7,7 @@ const data = {
   slug: 'vouch',
   color: '#5B2EFF',
   exampleUrl: 'https://vouchfor.com',
-  metaTitle: 'Vouch Embed Code Generator — Embed Video Testimonials',
+  metaTitle: 'Vouch Embed Code Generator: Embed Video Testimonials',
   metaDescription:
     'Free Vouch embed code generator. Paste any Vouch URL — get a ready-to-paste player for video testimonials and customer feedback reels. No signup.',
   keywords: [

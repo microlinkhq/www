@@ -7,7 +7,7 @@ const data = {
   slug: 'canva',
   color: '#00C4CC',
   exampleUrl: 'https://www.canva.com/design/DAF1234567/view',
-  metaTitle: 'Canva Embed Code Generator — Embed Designs & Presentations',
+  metaTitle: 'Canva Embed Code Generator: Embed Designs & Presentations',
   metaDescription:
     'Free Canva embed code generator. Paste any Canva URL — get a ready-to-paste embed for designs, presentations, and documents. No signup.',
   keywords: [

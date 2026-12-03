@@ -7,7 +7,7 @@ const data = {
   slug: 'they-said-so',
   color: '#34495E',
   exampleUrl: 'https://theysaidso.com',
-  metaTitle: 'They Said So Embed Code Generator — Embed Quotes',
+  metaTitle: 'They Said So Embed Code Generator: Embed Quotes',
   metaDescription:
     'Free They Said So embed code generator. Paste any They Said So URL — get a ready-to-paste embed for famous and inspirational quotes. No signup.',
   keywords: [

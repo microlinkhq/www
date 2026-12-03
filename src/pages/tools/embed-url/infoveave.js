@@ -7,7 +7,7 @@ const data = {
   slug: 'infoveave',
   color: '#3F51B5',
   exampleUrl: 'https://infoveave.net',
-  metaTitle: 'Infoveave Embed Code Generator — Embed Dashboards & Reports',
+  metaTitle: 'Infoveave Embed Code Generator: Embed Dashboards & Reports',
   metaDescription:
     'Free Infoveave embed code generator. Paste any Infoveave URL — get a ready-to-paste embed for interactive dashboards, reports, and infographics. No signup.',
   keywords: [

@@ -8,7 +8,7 @@ const data = {
   color: '#A3C1AD',
   exampleUrl: 'https://map.cam.ac.uk',
   metaTitle:
-    'University of Cambridge Map Embed Code Generator — Embed Maps & Locations',
+    'University of Cambridge Map Embed Code Generator: Embed Maps & Locations',
   metaDescription:
     'Free University of Cambridge Map embed code generator. Paste any Cambridge map URL — get a ready-to-paste embed for interactive maps and locations. No signup.',
   keywords: [

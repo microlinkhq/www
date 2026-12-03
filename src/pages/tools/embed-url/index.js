@@ -615,7 +615,7 @@ const ProductInformation = () => (
 
 export const Head = () => (
   <Meta
-    title='Embed Code Generator — Embed any URL as an Iframe or Card'
+    title='Embed Code Generator: Embed any URL as an Iframe or Card'
     noSuffix
     description='Free embed code generator. Paste any URL — get a ready-to-paste iframe or custom preview card. Works for YouTube, Spotify, X, Figma, and 300+ providers. No signup.'
     structured={[

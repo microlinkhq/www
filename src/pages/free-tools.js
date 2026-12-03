@@ -22,7 +22,7 @@ const ITEM_LIST = TOOLS.flatMap(section =>
 
 export const Head = () => (
   <Meta
-    title='Free Tools for Developers — No Sign Up Required'
+    title='Free Tools for Developers: No Sign Up Required'
     description='Free tools for developers: website screenshot generator, URL to PDF converter, URL to markdown, metadata debugger, sitemap extractor and more. No account, no credit card — paste a URL and go.'
     schemaType='SoftwareApplication'
     structured={[

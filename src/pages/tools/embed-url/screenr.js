@@ -7,7 +7,7 @@ const data = {
   slug: 'screenr',
   color: '#5BA329',
   exampleUrl: 'https://screenr.com',
-  metaTitle: 'Screenr Embed Code Generator — Embed Screencasts',
+  metaTitle: 'Screenr Embed Code Generator: Embed Screencasts',
   metaDescription:
     'Free Screenr embed code generator. Paste any Screenr URL — get a ready-to-paste embed for web-based screencasts. No signup, no API key.',
   keywords: [

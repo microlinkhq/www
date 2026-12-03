@@ -1425,7 +1425,7 @@ const ProductInformation = () => (
 
 export const Head = () => (
   <Meta
-    title='Bulk Download PDF from URL List — Batch Webpage Converter'
+    title='Bulk Download PDF from URL List: Batch Webpage Converter'
     noSuffix
     description='Free online tool to bulk convert multiple URLs to PDF. Paste your URL list, batch process up to 25 web pages, and download them all as a single ZIP file.'
     schemaType='SoftwareApplication'

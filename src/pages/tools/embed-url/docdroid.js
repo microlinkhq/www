@@ -8,7 +8,7 @@ const data = {
   color: '#005757',
   exampleUrl:
     'https://www.docdroid.net/GvPeRnM/1327556010-50thingsyourenotsupposedtoknow-pdf',
-  metaTitle: 'DocDroid Embed Code Generator — Embed PDFs & Documents',
+  metaTitle: 'DocDroid Embed Code Generator: Embed PDFs & Documents',
   metaDescription:
     'Free DocDroid embed code generator. Paste any DocDroid URL — get a ready-to-paste iframe viewer for hosted PDF, DOC, and DOCX documents. No signup.',
   keywords: [

@@ -18,7 +18,7 @@ const MACHINE_READABLE = `## Machine-readable
 - [auth.md](https://microlink.io/auth.md): How agents get and use a Microlink API key
 - [Agent feedback](https://microlink.io/.well-known/agent-feedback.json): How agents report Microlink API problems`
 
-const TITLE_SUFFIX = /\s+—\s+Microlink(\s+\w+)?$/
+const TITLE_SUFFIX = /\s+-\s+Microlink(\s+\w+)?$/
 
 const SECTIONS = [
   ['/api', 'API overview'],

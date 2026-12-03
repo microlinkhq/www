@@ -3,9 +3,9 @@ import { expect, describe, it } from 'vitest'
 import { fullTitle } from '../../../src/helpers/full-title.js'
 
 describe('fullTitle', () => {
-  it('appends the ` — name` brand suffix', () => {
+  it('appends the ` - name` brand suffix', () => {
     expect(fullTitle({ title: 'Pricing', name: 'Microlink' })).toBe(
-      'Pricing — Microlink'
+      'Pricing - Microlink'
     )
   })
 

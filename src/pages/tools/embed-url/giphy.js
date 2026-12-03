@@ -7,7 +7,7 @@ const data = {
   slug: 'giphy',
   color: '#00CCFF',
   exampleUrl: 'https://giphy.com/gifs/reaction-l3q2K5jinAlChoCLS',
-  metaTitle: 'GIPHY Embed Code Generator — Embed GIFs & Stickers',
+  metaTitle: 'GIPHY Embed Code Generator: Embed GIFs & Stickers',
   metaDescription:
     'Free GIPHY embed code generator. Paste any GIPHY URL — get a ready-to-paste embed for GIFs, stickers, and Clips. No signup.',
   keywords: [

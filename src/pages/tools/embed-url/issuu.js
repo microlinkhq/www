@@ -8,7 +8,7 @@ const data = {
   color: '#F36D5D',
   exampleUrl:
     'https://issuu.com/digital.magazine/docs/arts-collections-volume-1-2024',
-  metaTitle: 'Issuu Embed Code Generator — Embed Flipbooks & Magazines',
+  metaTitle: 'Issuu Embed Code Generator: Embed Flipbooks & Magazines',
   metaDescription:
     'Free Issuu embed code generator. Paste any Issuu URL — get a ready-to-paste flipbook reader for magazines, catalogs, and digital publications. No signup.',
   keywords: [

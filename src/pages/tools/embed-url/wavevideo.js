@@ -7,7 +7,7 @@ const data = {
   slug: 'wavevideo',
   color: '#2D9CDB',
   exampleUrl: 'https://wave.video',
-  metaTitle: 'Wave.video Embed Code Generator — Embed Videos & Live Streams',
+  metaTitle: 'Wave.video Embed Code Generator: Embed Videos & Live Streams',
   metaDescription:
     'Free Wave.video embed code generator. Paste any Wave.video URL — get a ready-to-paste player for hosted videos and live streams. No signup.',
   keywords: [

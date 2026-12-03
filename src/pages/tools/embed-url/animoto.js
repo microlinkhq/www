@@ -7,7 +7,7 @@ const data = {
   slug: 'animoto',
   color: '#2BA8CB',
   exampleUrl: 'https://animoto.com/play/cWFQVN9hCqGv7Tbb9Nn0DA',
-  metaTitle: 'Animoto Embed Code Generator — Embed Slideshow Videos',
+  metaTitle: 'Animoto Embed Code Generator: Embed Slideshow Videos',
   metaDescription:
     'Free Animoto embed code generator. Paste an Animoto video URL — get a ready-to-paste iframe player for your slideshows and marketing videos. No signup.',
   keywords: [

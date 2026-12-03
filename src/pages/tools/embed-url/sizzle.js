@@ -7,7 +7,7 @@ const data = {
   slug: 'sizzle',
   color: '#666666',
   exampleUrl: 'https://sizzle.gg',
-  metaTitle: 'Sizzle Embed Code Generator — Embed Sizzle Pages',
+  metaTitle: 'Sizzle Embed Code Generator: Embed Sizzle Pages',
   metaDescription:
     'Free Sizzle embed code generator. Paste any Sizzle URL — get a ready-to-paste embed for pages and shared content. No signup.',
   keywords: [

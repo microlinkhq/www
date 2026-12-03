@@ -7,7 +7,7 @@ const data = {
   slug: 'bumper',
   color: '#111111',
   exampleUrl: 'https://wearebumper.com/blog/introducing-the-bumper-dashboard',
-  metaTitle: 'Bumper Embed Code Generator — Embed Bumper Pages & Articles',
+  metaTitle: 'Bumper Embed Code Generator: Embed Bumper Pages & Articles',
   metaDescription:
     'Free Bumper embed code generator. Paste any wearebumper.com URL — get a ready-to-paste preview card for blog posts, dashboard pages, and service pages. No signup.',
   keywords: [

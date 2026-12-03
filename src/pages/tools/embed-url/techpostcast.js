@@ -7,7 +7,7 @@ const data = {
   slug: 'techpostcast',
   color: '#5A31F4',
   exampleUrl: 'https://techpostcast.com',
-  metaTitle: 'TechPostCast Embed Code Generator — Embed Podcast Episodes',
+  metaTitle: 'TechPostCast Embed Code Generator: Embed Podcast Episodes',
   metaDescription:
     'Free TechPostCast embed code generator. Paste any TechPostCast URL — get a ready-to-paste player for technology podcast episodes. No signup.',
   keywords: [

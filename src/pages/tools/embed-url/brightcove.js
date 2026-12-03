@@ -8,7 +8,7 @@ const data = {
   color: '#000000',
   exampleUrl:
     'https://players.brightcove.net/1486906377/default_default/index.html?videoId=1700308830799244866',
-  metaTitle: 'Brightcove Embed Code Generator — Embed Videos & Playlists',
+  metaTitle: 'Brightcove Embed Code Generator: Embed Videos & Playlists',
   metaDescription:
     'Free Brightcove embed code generator. Paste a Brightcove player URL — get a ready-to-paste iframe for videos and playlists, or a styled preview card. No signup.',
   keywords: [

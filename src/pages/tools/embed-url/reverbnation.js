@@ -7,8 +7,7 @@ const data = {
   slug: 'reverbnation',
   color: '#E43526',
   exampleUrl: 'https://www.reverbnation.com/scottyandthereverbs',
-  metaTitle:
-    'ReverbNation Embed Code Generator — Embed Songs & Artist Profiles',
+  metaTitle: 'ReverbNation Embed Code Generator: Embed Songs & Artist Profiles',
   metaDescription:
     'Free ReverbNation embed code generator. Paste any ReverbNation URL — get a ready-to-paste player widget for songs and independent artist profiles. No signup.',
   keywords: [

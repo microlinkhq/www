@@ -7,7 +7,7 @@ const data = {
   slug: 'sudomemo',
   color: '#E60012',
   exampleUrl: 'https://sudomemo.net',
-  metaTitle: 'Sudomemo Embed Code Generator — Embed Flipnote Animations',
+  metaTitle: 'Sudomemo Embed Code Generator: Embed Flipnote Animations',
   metaDescription:
     'Free Sudomemo embed code generator. Paste any Sudomemo URL — get a ready-to-paste player for Flipnote animations and creator pages. No signup.',
   keywords: [

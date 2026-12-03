@@ -7,7 +7,7 @@ const data = {
   slug: 'znipe',
   color: '#00E5C5',
   exampleUrl: 'https://znipe.tv',
-  metaTitle: 'Znipe.tv Embed Code Generator — Embed Esports Video Streams',
+  metaTitle: 'Znipe.tv Embed Code Generator: Embed Esports Video Streams',
   metaDescription:
     'Free Znipe.tv embed code generator. Paste any Znipe.tv URL — get a ready-to-paste embed for multi-angle and on-demand esports video streams. No signup.',
   keywords: [

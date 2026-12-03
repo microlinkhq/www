@@ -147,7 +147,7 @@ const Hero = () => (
 
 export const Head = () => (
   <Meta
-    title='Instagram Embed Code Generator — Embed Posts & Reels'
+    title='Instagram Embed Code Generator: Embed Posts & Reels'
     noSuffix
     description='Free Instagram embed code generator. Paste any Instagram URL — get a ready-to-paste embed for posts, reels, and stories. No API setup, no signup.'
     robots={embedRobots('instagram')}

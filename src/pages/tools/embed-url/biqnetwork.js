@@ -7,7 +7,7 @@ const data = {
   slug: 'biqnetwork',
   color: '#1E4F61',
   exampleUrl: 'https://biq.network/',
-  metaTitle: 'biQ Network Embed Code Generator — Embed a biQ Network Page',
+  metaTitle: 'biQ Network Embed Code Generator: Embed a biQ Network Page',
   metaDescription:
     'Free biQ Network embed code generator. Paste a biQ Network URL — get a clean, ready-to-paste preview card with title, description, and image. No signup.',
   keywords: [

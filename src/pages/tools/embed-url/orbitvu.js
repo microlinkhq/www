@@ -7,7 +7,7 @@ const data = {
   slug: 'orbitvu',
   color: '#FF6600',
   exampleUrl: 'https://orbitvu.co',
-  metaTitle: 'Orbitvu Embed Code Generator — Embed 360° Product Views',
+  metaTitle: 'Orbitvu Embed Code Generator: Embed 360° Product Views',
   metaDescription:
     'Free Orbitvu embed code generator. Paste any Orbitvu URL — get a ready-to-paste embed for 360° interactive product views and spins. No signup.',
   keywords: [

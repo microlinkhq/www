@@ -7,7 +7,7 @@ const data = {
   slug: 'bitchute',
   color: '#EF4138',
   exampleUrl: 'https://www.bitchute.com/video/NaAv9dGN1JtI/',
-  metaTitle: 'BitChute Embed Code Generator — Embed Videos & Channels',
+  metaTitle: 'BitChute Embed Code Generator: Embed Videos & Channels',
   metaDescription:
     'Free BitChute embed code generator. Paste any BitChute URL — get a ready-to-paste iframe player for videos and channels. No signup.',
   keywords: [

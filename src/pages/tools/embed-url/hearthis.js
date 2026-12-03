@@ -8,7 +8,7 @@ const data = {
   color: '#D81900',
   exampleUrl:
     'https://hearthis.at/edmliveset/set/transmission-bangkok-2024-bangkok-thailand-12-10-2024/',
-  metaTitle: 'hearthis.at Embed Code Generator — Embed DJ Sets & Tracks',
+  metaTitle: 'hearthis.at Embed Code Generator: Embed DJ Sets & Tracks',
   metaDescription:
     'Free hearthis.at embed code generator. Paste any hearthis.at URL — get a ready-to-paste player for DJ sets, mixes, and tracks. No signup.',
   keywords: [

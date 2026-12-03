@@ -7,7 +7,7 @@ const data = {
   slug: 'heyzine',
   color: '#19A975',
   exampleUrl: 'https://heyzine.com/flip-book/c220f02c6b.html',
-  metaTitle: 'Heyzine Embed Code Generator — Embed Flipbooks',
+  metaTitle: 'Heyzine Embed Code Generator: Embed Flipbooks',
   metaDescription:
     'Free Heyzine embed code generator. Paste any Heyzine flipbook URL — get a ready-to-paste iframe for your page-flip PDF publications. No signup.',
   keywords: [

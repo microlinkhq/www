@@ -7,7 +7,7 @@ const data = {
   slug: 'dalexni',
   color: '#1A1A1A',
   exampleUrl: 'https://dalexni.com/i/sample',
-  metaTitle: 'Dalexni Embed Code Generator — Embed Images & Videos',
+  metaTitle: 'Dalexni Embed Code Generator: Embed Images & Videos',
   metaDescription:
     'Free Dalexni embed code generator. Paste a Dalexni URL — get a ready-to-paste embed for hosted images and videos, or a preview card. No signup.',
   keywords: [

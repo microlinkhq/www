@@ -8,7 +8,7 @@ const data = {
   color: '#F59E0B',
   exampleUrl:
     'https://audio.com/ilya-korzh/audio/empower-starter-class-audio-track-03-17',
-  metaTitle: 'Audio.com Embed Code Generator — Embed Tracks & Collections',
+  metaTitle: 'Audio.com Embed Code Generator: Embed Tracks & Collections',
   metaDescription:
     'Free Audio.com embed code generator. Paste any Audio.com URL — get a ready-to-paste player for tracks and collections from Muse Group. No signup.',
   keywords: [

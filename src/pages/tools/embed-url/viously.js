@@ -7,7 +7,7 @@ const data = {
   slug: 'viously',
   color: '#FF5252',
   exampleUrl: 'https://viously.com',
-  metaTitle: 'Viously Embed Code Generator — Embed Viously Videos',
+  metaTitle: 'Viously Embed Code Generator: Embed Viously Videos',
   metaDescription:
     'Free Viously embed code generator. Paste any Viously URL — get a ready-to-paste player for your hosted video. No signup.',
   keywords: [

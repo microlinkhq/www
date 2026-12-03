@@ -7,7 +7,7 @@ const data = {
   slug: 'gumlet',
   color: '#5637F5',
   exampleUrl: 'https://play.gumlet.io/embed/64be6a1705ab8a164db198a5',
-  metaTitle: 'Gumlet Embed Code Generator — Embed Gumlet Videos',
+  metaTitle: 'Gumlet Embed Code Generator: Embed Gumlet Videos',
   metaDescription:
     'Free Gumlet embed code generator. Paste a Gumlet video URL — get a ready-to-paste iframe player for hosted and streamed videos. No signup.',
   keywords: [

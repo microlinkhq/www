@@ -7,7 +7,7 @@ const data = {
   slug: 'soundcloud',
   color: '#FF5500',
   exampleUrl: 'https://soundcloud.com/postmalone/white-iverson',
-  metaTitle: 'SoundCloud Embed Code Generator — Embed Tracks & Playlists',
+  metaTitle: 'SoundCloud Embed Code Generator: Embed Tracks & Playlists',
   metaDescription:
     'Free SoundCloud embed code generator. Paste any SoundCloud URL — get a ready-to-paste widget player for tracks, sets, playlists, and profiles. No signup.',
   keywords: [

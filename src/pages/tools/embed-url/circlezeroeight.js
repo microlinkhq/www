@@ -8,7 +8,7 @@ const data = {
   color: '#111111',
   exampleUrl: 'https://www.circlezeroeight.com/sport/tony-hawk',
   metaTitle:
-    'Circle Zero Eight Embed Code Generator — Embed Sport & Culture Articles',
+    'Circle Zero Eight Embed Code Generator: Embed Sport & Culture Articles',
   metaDescription:
     'Free Circle Zero Eight embed code generator. Paste a circlezeroeight.com article URL — get a ready-to-paste embed or styled preview card. No signup.',
   keywords: [

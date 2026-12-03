@@ -7,7 +7,7 @@ const data = {
   slug: 'pandavideo',
   color: '#2D3436',
   exampleUrl: 'https://pandavideo.com',
-  metaTitle: 'Panda Video Embed Code Generator — Embed Hosted Videos & Courses',
+  metaTitle: 'Panda Video Embed Code Generator: Embed Hosted Videos & Courses',
   metaDescription:
     'Free Panda Video embed code generator. Paste any Panda Video URL — get a ready-to-paste secure player for hosted videos and course lessons. No signup.',
   keywords: [

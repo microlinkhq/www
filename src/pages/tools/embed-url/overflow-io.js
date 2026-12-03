@@ -7,7 +7,7 @@ const data = {
   slug: 'overflow-io',
   color: '#7C4DFF',
   exampleUrl: 'https://overflow.io',
-  metaTitle: 'Overflow Embed Code Generator — Embed User Flow Diagrams',
+  metaTitle: 'Overflow Embed Code Generator: Embed User Flow Diagrams',
   metaDescription:
     'Free Overflow embed code generator. Paste any overflow.io URL — get a ready-to-paste player for interactive, playable user-flow diagrams. No signup.',
   keywords: [

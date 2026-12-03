@@ -7,7 +7,7 @@ const data = {
   slug: 'framer',
   color: '#0099FF',
   exampleUrl: 'https://pearl.framer.website/',
-  metaTitle: 'Framer Embed Code Generator — Embed Published Sites & Prototypes',
+  metaTitle: 'Framer Embed Code Generator: Embed Published Sites & Prototypes',
   metaDescription:
     'Free Framer embed code generator. Paste a Framer URL — get a ready-to-paste iframe for published sites, landing pages, and prototypes. No signup.',
   keywords: [

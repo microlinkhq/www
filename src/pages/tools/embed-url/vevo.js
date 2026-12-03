@@ -7,7 +7,7 @@ const data = {
   slug: 'vevo',
   color: '#000000',
   exampleUrl: 'https://www.youtube.com/watch?v=kPa7bsKwL-c',
-  metaTitle: 'Vevo Embed Code Generator — Embed Official Music Videos',
+  metaTitle: 'Vevo Embed Code Generator: Embed Official Music Videos',
   metaDescription:
     'Free Vevo embed code generator. Paste a Vevo music video link — get a ready-to-paste player for official music videos, or a styled preview card. No signup.',
   keywords: [

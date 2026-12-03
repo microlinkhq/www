@@ -7,7 +7,7 @@ const data = {
   slug: 'peertube-tv',
   color: '#F1680D',
   exampleUrl: 'https://peertube.tv',
-  metaTitle: 'PeerTube Embed Code Generator — Embed Videos & Channels',
+  metaTitle: 'PeerTube Embed Code Generator: Embed Videos & Channels',
   metaDescription:
     'Free PeerTube embed code generator. Paste any PeerTube URL — get a ready-to-paste player for videos and channels across the federated network. No signup.',
   keywords: [

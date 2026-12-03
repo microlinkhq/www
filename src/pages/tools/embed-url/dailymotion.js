@@ -7,7 +7,7 @@ const data = {
   slug: 'dailymotion',
   color: '#00AAFF',
   exampleUrl: 'https://www.dailymotion.com/video/x7tgad0',
-  metaTitle: 'Dailymotion Embed Code Generator — Embed Videos & Playlists',
+  metaTitle: 'Dailymotion Embed Code Generator: Embed Videos & Playlists',
   metaDescription:
     'Free Dailymotion embed code generator. Paste any Dailymotion URL — get a ready-to-paste iframe player for videos, playlists, and channels. No signup.',
   keywords: [

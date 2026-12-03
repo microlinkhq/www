@@ -8,7 +8,7 @@ const data = {
   color: '#00AAFF',
   exampleUrl:
     'https://assets.getbynder.com/m/695ee06d2eccd8ca/original/Bynder-brand-asset.jpg',
-  metaTitle: 'HubSpot Bynder Embed Code Generator — Embed Bynder DAM Assets',
+  metaTitle: 'HubSpot Bynder Embed Code Generator: Embed Bynder DAM Assets',
   metaDescription:
     'Free HubSpot Bynder embed code generator. Paste a Bynder asset URL — get a clean, ready-to-paste preview card for images and videos. No signup.',
   keywords: [

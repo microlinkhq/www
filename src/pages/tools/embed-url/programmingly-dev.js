@@ -8,7 +8,7 @@ const data = {
   color: '#1F6FEB',
   exampleUrl: 'https://programmingly.dev',
   metaTitle:
-    'Programmingly Embed Code Generator — Embed Code Snippets & Tutorials',
+    'Programmingly Embed Code Generator: Embed Code Snippets & Tutorials',
   metaDescription:
     'Free Programmingly embed code generator. Paste any Programmingly URL — get a ready-to-paste embed for code snippets and coding tutorials. No signup.',
   keywords: [

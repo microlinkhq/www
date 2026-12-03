@@ -7,7 +7,7 @@ const data = {
   slug: 'synthesia',
   color: '#3E57DA',
   exampleUrl: 'https://share.synthesia.io',
-  metaTitle: 'Synthesia Embed Code Generator — Embed AI Avatar Videos',
+  metaTitle: 'Synthesia Embed Code Generator: Embed AI Avatar Videos',
   metaDescription:
     'Free Synthesia embed code generator. Paste a Synthesia share link — get a ready-to-paste embed for your AI avatar video, or a styled preview card. No signup.',
   keywords: [

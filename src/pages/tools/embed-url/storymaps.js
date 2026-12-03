@@ -7,7 +7,7 @@ const data = {
   slug: 'storymaps',
   color: '#007AC2',
   exampleUrl: 'https://storymaps.arcgis.com',
-  metaTitle: 'StoryMaps Embed Code Generator — Embed Interactive Story Maps',
+  metaTitle: 'StoryMaps Embed Code Generator: Embed Interactive Story Maps',
   metaDescription:
     'Free StoryMaps embed code generator. Paste any Esri StoryMaps URL — get a ready-to-paste embed for interactive maps with narrative, images, and media. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'shoudio',
   color: '#E91E63',
   exampleUrl: 'https://shoudio.com',
-  metaTitle: 'Shoudio Embed Code Generator — Embed Geo-Tagged Audio',
+  metaTitle: 'Shoudio Embed Code Generator: Embed Geo-Tagged Audio',
   metaDescription:
     'Free Shoudio embed code generator. Paste any Shoudio URL — get a ready-to-paste player for location-based audio and soundscapes. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'landofassets',
   color: '#1E1E2E',
   exampleUrl: 'https://landofassets.com',
-  metaTitle: 'Land of Assets Embed Code Generator — Embed 3D Models & Assets',
+  metaTitle: 'Land of Assets Embed Code Generator: Embed 3D Models & Assets',
   metaDescription:
     'Free Land of Assets embed code generator. Paste any Land of Assets URL — get a ready-to-paste embed or preview card for 3D models and digital game assets. No signup.',
   keywords: [

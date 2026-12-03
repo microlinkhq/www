@@ -7,7 +7,7 @@ const data = {
   slug: 'poll-daddy',
   color: '#F0821E',
   exampleUrl: 'https://polldaddy.com',
-  metaTitle: 'Polldaddy Embed Code Generator — Embed Polls, Surveys & Quizzes',
+  metaTitle: 'Polldaddy Embed Code Generator: Embed Polls, Surveys & Quizzes',
   metaDescription:
     'Free Polldaddy embed code generator. Paste any Polldaddy URL — get a ready-to-paste embed for polls, surveys, and quizzes. No signup.',
   keywords: [

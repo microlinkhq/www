@@ -7,7 +7,7 @@ const data = {
   slug: 'briovr',
   color: '#16C2D5',
   exampleUrl: 'https://experience.briovr.com/discover',
-  metaTitle: 'BrioVR Embed Code Generator — Embed 3D, VR & AR Scenes',
+  metaTitle: 'BrioVR Embed Code Generator: Embed 3D, VR & AR Scenes',
   metaDescription:
     'Free BrioVR embed code generator. Paste any BrioVR scene URL — get a ready-to-paste embed for interactive 3D, VR, and AR scenes, or a preview card. No signup.',
   keywords: [

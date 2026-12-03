@@ -7,7 +7,7 @@ const data = {
   slug: 'icosa-gallery',
   color: '#00B8D4',
   exampleUrl: 'https://icosa.gallery',
-  metaTitle: 'Icosa Gallery Embed Code Generator — Embed 3D Models',
+  metaTitle: 'Icosa Gallery Embed Code Generator: Embed 3D Models',
   metaDescription:
     'Free Icosa Gallery embed code generator. Paste any Icosa Gallery URL — get a ready-to-paste interactive 3D model viewer for Open Brush sketches, Blocks models, and glTF assets. No signup.',
   keywords: [

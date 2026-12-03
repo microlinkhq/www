@@ -7,7 +7,7 @@ const data = {
   slug: 'clueso',
   color: '#171717',
   exampleUrl: 'https://help.clueso.io/getting-started/quickstart',
-  metaTitle: 'Clueso Embed Code Generator — Embed Product Videos & Guides',
+  metaTitle: 'Clueso Embed Code Generator: Embed Product Videos & Guides',
   metaDescription:
     'Free Clueso embed code generator. Paste any Clueso URL — get a ready-to-paste embed for AI product videos and step-by-step how-to guides. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'raindrop',
   color: '#0B7FED',
   exampleUrl: 'https://raindrop.io',
-  metaTitle: 'Raindrop.io Embed Code Generator — Embed Bookmarks & Collections',
+  metaTitle: 'Raindrop.io Embed Code Generator: Embed Bookmarks & Collections',
   metaDescription:
     'Free Raindrop.io embed code generator. Paste any Raindrop.io URL — get a ready-to-paste embed for bookmarks and collections. No signup.',
   keywords: [

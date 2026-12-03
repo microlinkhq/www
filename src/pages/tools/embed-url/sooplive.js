@@ -7,7 +7,7 @@ const data = {
   slug: 'sooplive',
   color: '#0F62FE',
   exampleUrl: 'https://sooplive.co.kr',
-  metaTitle: 'SOOP Embed Code Generator — Embed Live Streams & VODs',
+  metaTitle: 'SOOP Embed Code Generator: Embed Live Streams & VODs',
   metaDescription:
     'Free SOOP embed code generator. Paste any SOOP (formerly AfreecaTV) URL — get a ready-to-paste embed for live streams and VODs. No signup.',
   keywords: [

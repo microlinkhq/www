@@ -16,7 +16,7 @@ const ruby = {
   label: 'Ruby',
 
   meta: {
-    title: 'Ruby Screenshot API — Capture Any Website in Code',
+    title: 'Ruby Screenshot API: Capture Any Website in Code',
     description:
       'Take pixel-perfect website screenshots in Ruby with a single HTTP request — no Selenium, no headless Chrome to install. Works with Net::HTTP, Rails, Sinatra & Sidekiq. Free to start.',
     image: OG_IMAGE,

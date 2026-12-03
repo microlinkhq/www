@@ -7,8 +7,7 @@ const data = {
   slug: 'musicboxmaniacs-com',
   color: '#C0392B',
   exampleUrl: 'https://musicboxmaniacs.com',
-  metaTitle:
-    'Music Box Maniacs Embed Code Generator — Embed Music Box Melodies',
+  metaTitle: 'Music Box Maniacs Embed Code Generator: Embed Music Box Melodies',
   metaDescription:
     'Free Music Box Maniacs embed code generator. Paste any musicboxmaniacs.com URL — get a ready-to-paste interactive player for music box melodies. No signup.',
   keywords: [

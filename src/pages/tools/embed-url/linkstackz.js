@@ -7,7 +7,7 @@ const data = {
   slug: 'linkstackz',
   color: '#6C5CE7',
   exampleUrl: 'https://linkstackz.com',
-  metaTitle: 'LinkStackz Embed Code Generator — Embed Link-in-Bio Pages',
+  metaTitle: 'LinkStackz Embed Code Generator: Embed Link-in-Bio Pages',
   metaDescription:
     'Free LinkStackz embed code generator. Paste any LinkStackz URL — get a ready-to-paste embed or preview card for your link-in-bio page. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'namchey',
   color: '#666666',
   exampleUrl: 'https://namchey.com',
-  metaTitle: 'Namchey Embed Code Generator — Embed Namchey Pages',
+  metaTitle: 'Namchey Embed Code Generator: Embed Namchey Pages',
   metaDescription:
     'Free Namchey embed code generator. Paste any Namchey URL — get a ready-to-paste embed or preview card for pages and shared content. No signup.',
   keywords: [

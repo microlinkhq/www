@@ -7,7 +7,7 @@ const data = {
   slug: 'songlink',
   color: '#5C67F2',
   exampleUrl: 'https://song.link',
-  metaTitle: 'Songlink Embed Code Generator — Embed Smart Music Links',
+  metaTitle: 'Songlink Embed Code Generator: Embed Smart Music Links',
   metaDescription:
     'Free Songlink embed code generator. Paste any Songlink (Odesli) URL — get a ready-to-paste embed for smart music links to songs and albums. No signup.',
   keywords: [

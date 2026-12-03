@@ -8,7 +8,7 @@ const data = {
   color: '#10b981',
   exampleUrl: 'https://www.bookingmood.com/en-US/features/widgets',
   metaTitle:
-    'Bookingmood Embed Code Generator — Embed Availability Calendars & Booking Widgets',
+    'Bookingmood Embed Code Generator: Embed Availability Calendars & Booking Widgets',
   metaDescription:
     'Free Bookingmood embed code generator. Paste a Bookingmood widget URL to embed an availability calendar or booking widget for your rental. No signup.',
   keywords: [

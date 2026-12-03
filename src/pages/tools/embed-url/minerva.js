@@ -7,7 +7,7 @@ const data = {
   slug: 'minerva',
   color: '#5A31F4',
   exampleUrl: 'https://minerva.com',
-  metaTitle: 'Minerva Embed Code Generator — Embed Interactive How-To Guides',
+  metaTitle: 'Minerva Embed Code Generator: Embed Interactive How-To Guides',
   metaDescription:
     'Free Minerva embed code generator. Paste any Minerva URL — get a ready-to-paste embed for interactive, step-by-step how-to guides and walkthroughs. No signup.',
   keywords: [

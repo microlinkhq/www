@@ -7,7 +7,7 @@ const data = {
   slug: 'pinpoll',
   color: '#FF5A5F',
   exampleUrl: 'https://www.pinpoll.com',
-  metaTitle: 'Pinpoll Embed Code Generator — Embed Polls & Quizzes',
+  metaTitle: 'Pinpoll Embed Code Generator: Embed Polls & Quizzes',
   metaDescription:
     'Free Pinpoll embed code generator. Paste any Pinpoll URL — get a ready-to-paste widget for polls, quizzes, and surveys. No signup.',
   keywords: [

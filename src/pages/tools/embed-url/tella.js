@@ -7,7 +7,7 @@ const data = {
   slug: 'tella',
   color: '#6E29F7',
   exampleUrl: 'https://www.tella.tv',
-  metaTitle: 'Tella Embed Code Generator — Embed Demo & Screen Recordings',
+  metaTitle: 'Tella Embed Code Generator: Embed Demo & Screen Recordings',
   metaDescription:
     'Free Tella embed code generator. Paste any Tella URL — get a ready-to-paste player for screen recordings, demos, and explainer videos. No signup.',
   keywords: [

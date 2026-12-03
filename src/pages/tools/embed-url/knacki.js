@@ -7,7 +7,7 @@ const data = {
   slug: 'knacki',
   color: '#E63946',
   exampleUrl: 'https://knacki.info',
-  metaTitle: 'Knacki Embed Code Generator — Embed Knacki Content',
+  metaTitle: 'Knacki Embed Code Generator: Embed Knacki Content',
   metaDescription:
     'Free Knacki embed code generator. Paste any Knacki URL — get a ready-to-paste embed for pages, posts, and shared content. No signup.',
   keywords: [

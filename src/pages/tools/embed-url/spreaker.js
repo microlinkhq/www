@@ -7,7 +7,7 @@ const data = {
   slug: 'spreaker',
   color: '#C5202D',
   exampleUrl: 'https://www.spreaker.com/episode/12794242',
-  metaTitle: 'Spreaker Embed Code Generator — Embed Podcast Episodes & Shows',
+  metaTitle: 'Spreaker Embed Code Generator: Embed Podcast Episodes & Shows',
   metaDescription:
     'Free Spreaker embed code generator. Paste any Spreaker URL — get a ready-to-paste player for podcast episodes and shows. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'dotsub',
   color: '#425CCF',
   exampleUrl: 'https://dotsub.com/view/4ac48fd2-e5e1-4257-908c-31449ec4c8bf',
-  metaTitle: 'Dotsub Embed Code Generator — Embed Subtitled Videos',
+  metaTitle: 'Dotsub Embed Code Generator: Embed Subtitled Videos',
   metaDescription:
     'Free Dotsub embed code generator. Paste a Dotsub video URL — get a ready-to-paste player with multilingual subtitles and captions for your site. No signup.',
   keywords: [

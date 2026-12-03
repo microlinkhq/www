@@ -7,7 +7,7 @@ const data = {
   slug: 'kit',
   color: '#1B1B1B',
   exampleUrl: 'https://kit.co',
-  metaTitle: 'Kit Embed Code Generator — Embed Gear & Product Lists',
+  metaTitle: 'Kit Embed Code Generator: Embed Gear & Product Lists',
   metaDescription:
     'Free Kit embed code generator. Paste any Kit (kit.co) URL — get a ready-to-paste embed for curated gear and product lists. No signup.',
   keywords: [

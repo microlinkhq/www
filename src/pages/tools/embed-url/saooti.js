@@ -7,7 +7,7 @@ const data = {
   slug: 'saooti',
   color: '#FF6B35',
   exampleUrl: 'https://saooti.com',
-  metaTitle: 'Saooti Embed Code Generator — Embed Podcasts & Audio',
+  metaTitle: 'Saooti Embed Code Generator: Embed Podcasts & Audio',
   metaDescription:
     'Free Saooti embed code generator. Paste any Saooti URL — get a ready-to-paste audio player for podcasts and episodes. No signup.',
   keywords: [

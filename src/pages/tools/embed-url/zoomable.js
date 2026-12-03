@@ -7,7 +7,7 @@ const data = {
   slug: 'zoomable',
   color: '#2196F3',
   exampleUrl: 'https://zoomable.ca',
-  metaTitle: 'Zoomable Embed Code Generator — Embed Deep-Zoom Images',
+  metaTitle: 'Zoomable Embed Code Generator: Embed Deep-Zoom Images',
   metaDescription:
     'Free Zoomable embed code generator. Paste any Zoomable URL — get a ready-to-paste embed for very high-resolution, pannable and zoomable images. No signup.',
   keywords: [

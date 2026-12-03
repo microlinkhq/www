@@ -8,7 +8,7 @@ const data = {
   color: '#4BAC77',
   exampleUrl:
     'https://videos.sproutvideo.com/embed/709adcb31f19e5c6f8/cd8cf2e796aa69d3',
-  metaTitle: 'SproutVideo Embed Code Generator — Embed Business Videos',
+  metaTitle: 'SproutVideo Embed Code Generator: Embed Business Videos',
   metaDescription:
     'Free SproutVideo embed code generator. Paste any SproutVideo URL — get a ready-to-paste iframe player for hosted business videos and live streams. No signup.',
   keywords: [

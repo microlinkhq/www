@@ -7,7 +7,7 @@ const data = {
   slug: 'spotlightr',
   color: '#FF6F00',
   exampleUrl: 'https://spotlightr.com',
-  metaTitle: 'Spotlightr Embed Code Generator — Embed Hosted Videos',
+  metaTitle: 'Spotlightr Embed Code Generator: Embed Hosted Videos',
   metaDescription:
     'Free Spotlightr embed code generator. Paste any Spotlightr (formerly vooPlayer) URL — get a ready-to-paste embed for hosted videos. No signup.',
   keywords: [

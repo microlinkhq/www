@@ -7,7 +7,7 @@ const data = {
   slug: 'releasewire',
   color: '#C0392B',
   exampleUrl: 'https://releasewire.com',
-  metaTitle: 'ReleaseWire Embed Code Generator — Embed Press Releases & News',
+  metaTitle: 'ReleaseWire Embed Code Generator: Embed Press Releases & News',
   metaDescription:
     'Free ReleaseWire embed code generator. Paste any ReleaseWire URL — get a ready-to-paste embed or preview card for press releases and news. No signup.',
   keywords: [

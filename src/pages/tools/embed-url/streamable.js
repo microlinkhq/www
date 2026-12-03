@@ -7,7 +7,7 @@ const data = {
   slug: 'streamable',
   color: '#0F90FA',
   exampleUrl: 'https://streamable.com/hn8hq',
-  metaTitle: 'Streamable Embed Code Generator — Embed Videos & Clips',
+  metaTitle: 'Streamable Embed Code Generator: Embed Videos & Clips',
   metaDescription:
     'Free Streamable embed code generator. Paste any Streamable URL — get a ready-to-paste iframe player for uploaded videos and clips. No signup.',
   keywords: [

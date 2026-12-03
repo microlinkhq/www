@@ -8,7 +8,7 @@ const data = {
   color: '#00758F',
   exampleUrl: 'https://mysqlexplain.com',
   metaTitle:
-    'MySQLExplain Embed Code Generator — Embed MySQL EXPLAIN Visualizations',
+    'MySQLExplain Embed Code Generator: Embed MySQL EXPLAIN Visualizations',
   metaDescription:
     'Free MySQLExplain embed code generator. Paste any MySQLExplain URL — get a ready-to-paste embed of your MySQL EXPLAIN query plan visualization. No signup.',
   keywords: [

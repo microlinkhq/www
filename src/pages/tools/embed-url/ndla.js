@@ -7,7 +7,7 @@ const data = {
   slug: 'ndla',
   color: '#1B6CA8',
   exampleUrl: 'https://ndla.no',
-  metaTitle: 'NDLA Embed Code Generator — Embed Learning Resources & Videos',
+  metaTitle: 'NDLA Embed Code Generator: Embed Learning Resources & Videos',
   metaDescription:
     'Free NDLA embed code generator. Paste any ndla.no URL — get a ready-to-paste embed for learning resources, articles, and videos. No signup.',
   keywords: [

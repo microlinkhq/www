@@ -7,7 +7,7 @@ const data = {
   slug: 'codesandbox',
   color: '#161616',
   exampleUrl: 'https://codesandbox.io/s/new',
-  metaTitle: 'CodeSandbox Embed Code Generator — Embed Live Sandboxes',
+  metaTitle: 'CodeSandbox Embed Code Generator: Embed Live Sandboxes',
   metaDescription:
     'Free CodeSandbox embed code generator. Paste any CodeSandbox URL — get a ready-to-paste iframe with a live, editable sandbox and preview. No signup.',
   keywords: [

@@ -13,7 +13,7 @@ const python = {
   label: 'Python',
 
   meta: {
-    title: 'Python Logo API — Get the Logo of Any URL',
+    title: 'Python Logo API: Get the Logo of Any URL',
     description:
       'Get the logo of any website in Python with a single HTTP request — markup, BIMI and favicon detection, format and dimensions, brand palette, hotlink-ready. Free to start.',
     structured: [

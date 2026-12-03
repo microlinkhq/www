@@ -7,7 +7,7 @@ const data = {
   slug: 'toornament',
   color: '#1E2A38',
   exampleUrl: 'https://toornament.com',
-  metaTitle: 'Toornament Embed Code Generator — Embed Brackets & Schedules',
+  metaTitle: 'Toornament Embed Code Generator: Embed Brackets & Schedules',
   metaDescription:
     'Free Toornament embed code generator. Paste any Toornament URL — get a ready-to-paste widget for tournament brackets, schedules, standings, and results. No signup.',
   keywords: [

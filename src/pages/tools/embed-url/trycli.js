@@ -7,7 +7,7 @@ const data = {
   slug: 'trycli',
   color: '#666666',
   exampleUrl: 'https://trycli.com',
-  metaTitle: 'TryCLI Embed Code Generator — Embed TryCLI Pages',
+  metaTitle: 'TryCLI Embed Code Generator: Embed TryCLI Pages',
   metaDescription:
     'Free TryCLI embed code generator. Paste any TryCLI URL — get a ready-to-paste embed or preview card for pages and shared content. No signup.',
   keywords: [

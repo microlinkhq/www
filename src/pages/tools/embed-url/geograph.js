@@ -7,7 +7,7 @@ const data = {
   slug: 'geograph',
   color: '#000066',
   exampleUrl: 'https://www.geograph.org.uk/photo/3390013',
-  metaTitle: 'Geograph Embed Code Generator — Embed British Isles Photos',
+  metaTitle: 'Geograph Embed Code Generator: Embed British Isles Photos',
   metaDescription:
     'Free Geograph embed code generator. Paste any geograph.org.uk photo URL — get a ready-to-paste embed for geographically tagged British Isles photographs. No signup.',
   keywords: [

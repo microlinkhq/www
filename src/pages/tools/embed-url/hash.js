@@ -7,7 +7,7 @@ const data = {
   slug: 'hash',
   color: '#0A9EC0',
   exampleUrl: 'https://core.hash.ai/@hash/wildfires-regrowth',
-  metaTitle: 'HASH Embed Code Generator — Embed HASH Simulations',
+  metaTitle: 'HASH Embed Code Generator: Embed HASH Simulations',
   metaDescription:
     'Free HASH embed code generator. Paste a core.hash.ai simulation URL — get a ready-to-paste embed or styled preview card. No signup.',
   keywords: [

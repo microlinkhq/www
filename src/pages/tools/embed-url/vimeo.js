@@ -7,7 +7,7 @@ const data = {
   slug: 'vimeo',
   color: '#1AB7EA',
   exampleUrl: 'https://vimeo.com/148751763',
-  metaTitle: 'Vimeo Embed Code Generator — Embed Any Vimeo Video',
+  metaTitle: 'Vimeo Embed Code Generator: Embed Any Vimeo Video',
   metaDescription:
     'Free Vimeo embed code generator. Paste any Vimeo URL — get a ready-to-paste iframe or preview card. Works with videos, showcases, and channels. No signup.',
   keywords: [

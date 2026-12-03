@@ -7,7 +7,7 @@ const data = {
   slug: 'wizer-me',
   color: '#00B0D7',
   exampleUrl: 'https://app.wizer.me',
-  metaTitle: 'Wizer Embed Code Generator — Embed Interactive Worksheets',
+  metaTitle: 'Wizer Embed Code Generator: Embed Interactive Worksheets',
   metaDescription:
     'Free Wizer embed code generator. Paste any Wizer URL — get a ready-to-paste embed for interactive, digital worksheets with questions, images, audio, and video. No signup.',
   keywords: [

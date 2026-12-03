@@ -7,7 +7,7 @@ const data = {
   slug: 'coub',
   color: '#002EFF',
   exampleUrl: 'https://coub.com/view/31p758',
-  metaTitle: 'Coub Embed Code Generator — Embed Looping Videos',
+  metaTitle: 'Coub Embed Code Generator: Embed Looping Videos',
   metaDescription:
     'Free Coub embed code generator. Paste any Coub URL — get a ready-to-paste iframe player for looping short videos with sound. No signup.',
   keywords: [

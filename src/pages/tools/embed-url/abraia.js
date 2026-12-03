@@ -8,7 +8,7 @@ const data = {
   color: '#FFCC00',
   exampleUrl:
     'https://store.abraia.me/05bf471cbb3f9fa9ed785718e6f60e28/Tests/PexelsVideos2795392/index.html',
-  metaTitle: 'Abraia Embed Code Generator — Embed Optimized Images & Videos',
+  metaTitle: 'Abraia Embed Code Generator: Embed Optimized Images & Videos',
   metaDescription:
     'Free Abraia embed code generator. Paste an abraia.me link to your optimized image, HLS video, or hosted media — get a ready-to-paste preview card. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'ustudio',
   color: '#F26522',
   exampleUrl: 'https://ustudio.com',
-  metaTitle: 'uStudio Embed Code Generator — Embed Business Video & Podcasts',
+  metaTitle: 'uStudio Embed Code Generator: Embed Business Video & Podcasts',
   metaDescription:
     'Free uStudio embed code generator. Paste any uStudio URL — get a ready-to-paste embed for business video and podcast content. No signup.',
   keywords: [

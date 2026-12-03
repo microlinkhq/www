@@ -7,7 +7,7 @@ const data = {
   slug: 'ifttt',
   color: '#000000',
   exampleUrl: 'https://ifttt.com/applets/GZfEAKpW-help-me-build-an-applet',
-  metaTitle: 'IFTTT Embed Code Generator — Embed Applets & Services',
+  metaTitle: 'IFTTT Embed Code Generator: Embed Applets & Services',
   metaDescription:
     'Free IFTTT embed code generator. Paste a public Applet or service URL — get a styled preview card with the Applet title, description, and image. No signup.',
   keywords: [

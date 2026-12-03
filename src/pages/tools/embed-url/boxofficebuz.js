@@ -7,7 +7,7 @@ const data = {
   slug: 'boxofficebuz',
   color: '#1A1A1A',
   exampleUrl: 'https://boxofficebuz.com/movie/home',
-  metaTitle: 'Box Office Buz Embed Code Generator — Embed Movies & Trailers',
+  metaTitle: 'Box Office Buz Embed Code Generator: Embed Movies & Trailers',
   metaDescription:
     'Free Box Office Buz embed code generator. Paste any boxofficebuz.com URL — get a ready-to-paste embed or preview card for movies, trailers, and celebrities. No signup.',
   keywords: [

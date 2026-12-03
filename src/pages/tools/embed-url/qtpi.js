@@ -7,7 +7,7 @@ const data = {
   slug: 'qtpi',
   color: '#666666',
   exampleUrl: 'https://qtpi.gg',
-  metaTitle: 'QtPi Embed Code Generator — Embed Pages & Shared Content',
+  metaTitle: 'QtPi Embed Code Generator: Embed Pages & Shared Content',
   metaDescription:
     'Free QtPi embed code generator. Paste any QtPi URL — get a ready-to-paste embed for pages and shared content. No signup.',
   keywords: [

@@ -8,7 +8,7 @@ const data = {
   color: '#65319E',
   exampleUrl:
     'https://blackfire.io/profiles/01e44337-ae51-465b-95ce-fb5fff3f73b7/graph',
-  metaTitle: 'Blackfire.io Embed Code Generator — Embed Profiles & Reports',
+  metaTitle: 'Blackfire.io Embed Code Generator: Embed Profiles & Reports',
   metaDescription:
     'Free Blackfire.io embed code generator. Paste a Blackfire profile or report URL — get a ready-to-paste preview card linking to the call graph. No signup.',
   keywords: [

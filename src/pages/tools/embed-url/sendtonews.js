@@ -7,7 +7,7 @@ const data = {
   slug: 'sendtonews',
   color: '#D32F2F',
   exampleUrl: 'https://sendtonews.com',
-  metaTitle: 'SendtoNews Embed Code Generator — Embed Sports Highlights',
+  metaTitle: 'SendtoNews Embed Code Generator: Embed Sports Highlights',
   metaDescription:
     'Free SendtoNews embed code generator. Paste any SendtoNews URL — get a ready-to-paste player for sports highlights and video clips. No signup.',
   keywords: [

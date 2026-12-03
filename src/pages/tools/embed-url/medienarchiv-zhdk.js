@@ -8,7 +8,7 @@ const data = {
   color: '#000000',
   exampleUrl: 'https://medienarchiv.zhdk.ch',
   metaTitle:
-    'Medienarchiv ZHdK Embed Code Generator — Embed Archive Images, Video & Audio',
+    'Medienarchiv ZHdK Embed Code Generator: Embed Archive Images, Video & Audio',
   metaDescription:
     'Free Medienarchiv ZHdK embed code generator. Paste any medienarchiv.zhdk.ch URL — get a ready-to-paste embed for archived images, video, and audio. No signup.',
   keywords: [

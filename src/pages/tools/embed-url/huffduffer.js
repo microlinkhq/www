@@ -7,7 +7,7 @@ const data = {
   slug: 'huffduffer',
   color: '#456789',
   exampleUrl: 'https://huffduffer.com/adactio',
-  metaTitle: 'Huffduffer Embed Code Generator — Embed Audio Feeds & Profiles',
+  metaTitle: 'Huffduffer Embed Code Generator: Embed Audio Feeds & Profiles',
   metaDescription:
     'Free Huffduffer embed code generator. Paste a Huffduffer profile, tag, or audio URL and get ready-to-paste embed HTML for your personal podcast feed. No signup.',
   keywords: [

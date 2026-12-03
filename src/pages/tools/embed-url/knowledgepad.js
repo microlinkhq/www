@@ -7,7 +7,7 @@ const data = {
   slug: 'knowledgepad',
   color: '#2D6CDF',
   exampleUrl: 'https://knowledgepad.co',
-  metaTitle: 'Knowledgepad Embed Code Generator — Embed Notes & Articles',
+  metaTitle: 'Knowledgepad Embed Code Generator: Embed Notes & Articles',
   metaDescription:
     'Free Knowledgepad embed code generator. Paste any Knowledgepad URL — get a ready-to-paste embed for notes, articles, and knowledge pages. No signup.',
   keywords: [

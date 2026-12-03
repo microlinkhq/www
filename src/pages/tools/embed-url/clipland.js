@@ -8,7 +8,7 @@ const data = {
   color: '#1A2B3C',
   exampleUrl: 'https://www.clipland.com/Summary/800006693/',
   metaTitle:
-    'Clipland Embed Code Generator — Embed Music Videos, Short Films & Commercials',
+    'Clipland Embed Code Generator: Embed Music Videos, Short Films & Commercials',
   metaDescription:
     'Free Clipland embed code generator. Paste any Clipland URL — get a ready-to-paste embed or preview card for music videos, short films, trailers, and TV commercials. No signup.',
   keywords: [

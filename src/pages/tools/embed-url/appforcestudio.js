@@ -8,7 +8,7 @@ const data = {
   color: '#5BBE01',
   exampleUrl: 'https://appforcestudio.com',
   metaTitle:
-    'AppForce Studio Embed Code Generator — Embed AppForce Studio Links',
+    'AppForce Studio Embed Code Generator: Embed AppForce Studio Links',
   metaDescription:
     'Free AppForce Studio embed code generator. Paste any appforcestudio.com URL — get a clean preview card with title, image, and description. No signup.',
   keywords: [

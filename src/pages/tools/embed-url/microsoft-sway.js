@@ -8,7 +8,7 @@ const data = {
   color: '#008272',
   exampleUrl: 'https://sway.cloud.microsoft/WR42BzNQhsCisIAW',
   metaTitle:
-    'Microsoft Sway Embed Code Generator — Embed Presentations & Newsletters',
+    'Microsoft Sway Embed Code Generator: Embed Presentations & Newsletters',
   metaDescription:
     'Free Microsoft Sway embed code generator. Paste any Sway URL — get a ready-to-paste iframe for interactive presentations, newsletters, and stories. No signup.',
   keywords: [

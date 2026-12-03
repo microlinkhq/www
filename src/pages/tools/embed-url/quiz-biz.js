@@ -7,7 +7,7 @@ const data = {
   slug: 'quiz-biz',
   color: '#F39C12',
   exampleUrl: 'https://quiz.biz',
-  metaTitle: 'Quiz-Biz Embed Code Generator — Embed Quizzes & Tests',
+  metaTitle: 'Quiz-Biz Embed Code Generator: Embed Quizzes & Tests',
   metaDescription:
     'Free Quiz-Biz embed code generator. Paste any quiz.biz URL — get a ready-to-paste embed for quizzes and tests. No signup.',
   keywords: [

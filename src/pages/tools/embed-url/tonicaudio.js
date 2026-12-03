@@ -7,7 +7,7 @@ const data = {
   slug: 'tonicaudio',
   color: '#666666',
   exampleUrl: 'https://tonicaudio.com',
-  metaTitle: 'Tonic Audio Embed Code Generator — Embed Audio Tracks',
+  metaTitle: 'Tonic Audio Embed Code Generator: Embed Audio Tracks',
   metaDescription:
     'Free Tonic Audio embed code generator. Paste any Tonic Audio URL — get a ready-to-paste audio player or preview card. No signup.',
   keywords: [

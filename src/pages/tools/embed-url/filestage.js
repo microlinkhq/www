@@ -8,7 +8,7 @@ const data = {
   color: '#00C261',
   exampleUrl: 'https://filestage.io/file-proofing/',
   metaTitle:
-    'Filestage Embed Code Generator — Embed Video, Document & Image Review Links',
+    'Filestage Embed Code Generator: Embed Video, Document & Image Review Links',
   metaDescription:
     'Free Filestage embed code generator. Paste a Filestage review link — get a ready-to-paste embed or a styled preview card for video, document, image, and audio proofs. No signup.',
   keywords: [

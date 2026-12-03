@@ -8,7 +8,7 @@ const data = {
   color: '#1CAAD9',
   exampleUrl:
     'https://sketchfab.com/3d-models/sci-fi-mega-castle-by-jungle-jim-b1cd2b9ae975477b87ab180faf46e2b2',
-  metaTitle: 'Sketchfab Embed Code Generator — Embed 3D Models & AR/VR Scenes',
+  metaTitle: 'Sketchfab Embed Code Generator: Embed 3D Models & AR/VR Scenes',
   metaDescription:
     'Free Sketchfab embed code generator. Paste any Sketchfab URL — get a ready-to-paste interactive 3D model viewer with AR/VR support. No signup.',
   keywords: [

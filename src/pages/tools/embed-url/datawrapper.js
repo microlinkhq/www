@@ -7,7 +7,7 @@ const data = {
   slug: 'datawrapper',
   color: '#017DA1',
   exampleUrl: 'https://www.datawrapper.de/_/13o5F/',
-  metaTitle: 'Datawrapper Embed Code Generator — Embed Charts, Maps & Tables',
+  metaTitle: 'Datawrapper Embed Code Generator: Embed Charts, Maps & Tables',
   metaDescription:
     'Free Datawrapper embed code generator. Paste any Datawrapper URL — get a responsive iframe for charts, maps, and tables. No signup.',
   keywords: [

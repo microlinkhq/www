@@ -7,7 +7,7 @@ const data = {
   slug: '3q',
   color: '#0066CC',
   exampleUrl: 'https://3q.video/en',
-  metaTitle: '3Q Embed Code Generator — Embed Videos & Live Streams',
+  metaTitle: '3Q Embed Code Generator: Embed Videos & Live Streams',
   metaDescription:
     'Free 3Q embed code generator. Paste a 3q.video or 3qsdn.com URL — get a ready-to-paste iframe player for videos, live streams, and webcasts. No signup.',
   keywords: [

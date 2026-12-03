@@ -8,7 +8,7 @@ const data = {
   color: '#043348',
   exampleUrl:
     'https://player.hihaho.com/embed/59e19b46-9b93-4d37-856b-ee2c085dd88b',
-  metaTitle: 'Hihaho Embed Code Generator — Embed Interactive Videos',
+  metaTitle: 'Hihaho Embed Code Generator: Embed Interactive Videos',
   metaDescription:
     'Free Hihaho embed code generator. Paste a Hihaho player URL — get a ready-to-paste iframe for interactive videos with questions, buttons, and links. No signup.',
   keywords: [

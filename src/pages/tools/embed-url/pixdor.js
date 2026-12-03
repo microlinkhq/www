@@ -7,7 +7,7 @@ const data = {
   slug: 'pixdor',
   color: '#00A36C',
   exampleUrl: 'https://pixdor.com',
-  metaTitle: 'Pixdor Embed Code Generator — Embed Interactive Maps',
+  metaTitle: 'Pixdor Embed Code Generator: Embed Interactive Maps',
   metaDescription:
     'Free Pixdor embed code generator. Paste any Pixdor URL — get a ready-to-paste embed for interactive maps and markers. No signup.',
   keywords: [

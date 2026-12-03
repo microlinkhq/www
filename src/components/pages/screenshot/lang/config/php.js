@@ -16,7 +16,7 @@ const php = {
   label: 'PHP',
 
   meta: {
-    title: 'PHP Screenshot API — Capture Any Website in Code',
+    title: 'PHP Screenshot API: Capture Any Website in Code',
     description:
       'Take pixel-perfect website screenshots in PHP with a single HTTP request — no headless Chrome to install. Works with cURL, file_get_contents, Laravel, Symfony & WordPress. Free to start.',
     image: OG_IMAGE,

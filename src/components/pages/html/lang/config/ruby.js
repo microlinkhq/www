@@ -13,7 +13,7 @@ const ruby = {
   label: 'Ruby',
 
   meta: {
-    title: 'Ruby HTML API — Get Rendered HTML from Any URL',
+    title: 'Ruby HTML API: Get Rendered HTML from Any URL',
     description:
       'Get the fully rendered HTML of any URL in Ruby with a single HTTP request — real browser rendering, selector scoping, no headless browser to run. Free to start.',
     structured: [

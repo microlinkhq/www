@@ -7,7 +7,7 @@ const data = {
   slug: 'marimo',
   color: '#1F6FEB',
   exampleUrl: 'https://marimo.io',
-  metaTitle: 'marimo Embed Code Generator — Embed Interactive Python Notebooks',
+  metaTitle: 'marimo Embed Code Generator: Embed Interactive Python Notebooks',
   metaDescription:
     'Free marimo embed code generator. Paste any marimo URL — get a ready-to-paste embed for interactive, runnable Python notebooks. No signup.',
   keywords: [

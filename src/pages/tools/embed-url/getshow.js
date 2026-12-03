@@ -7,7 +7,7 @@ const data = {
   slug: 'getshow',
   color: '#AA71FF',
   exampleUrl: 'https://app.getshow.io/share/Mcm3a3YBgj8xrtrWURYz',
-  metaTitle: 'Show by Animaker Embed Code Generator — Embed Videos',
+  metaTitle: 'Show by Animaker Embed Code Generator: Embed Videos',
   metaDescription:
     'Free Show by Animaker embed code generator. Paste a getshow.io video URL — get a ready-to-paste iframe player or a styled preview card. No signup.',
   keywords: [

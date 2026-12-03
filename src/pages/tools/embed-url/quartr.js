@@ -8,7 +8,7 @@ const data = {
   color: '#6A5BFF',
   exampleUrl: 'https://quartr.com',
   metaTitle:
-    'Quartr Embed Code Generator — Embed Earnings Calls & Presentations',
+    'Quartr Embed Code Generator: Embed Earnings Calls & Presentations',
   metaDescription:
     'Free Quartr embed code generator. Paste any Quartr URL — get a ready-to-paste embed for earnings calls, investor presentations, and transcripts. No signup.',
   keywords: [

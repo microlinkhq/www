@@ -9,7 +9,7 @@ const data = {
   exampleUrl:
     'https://buttondown.com/where-to-post/archive/launching-on-product-hunt/',
   metaTitle:
-    'Buttondown Embed Code Generator — Embed Newsletter Issues & Archives',
+    'Buttondown Embed Code Generator: Embed Newsletter Issues & Archives',
   metaDescription:
     'Free Buttondown embed code generator. Paste a public newsletter issue or archive URL and get a ready-to-paste preview card with title and image. No signup.',
   keywords: [

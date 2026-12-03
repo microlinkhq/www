@@ -7,7 +7,7 @@ const data = {
   slug: 'framatube',
   color: '#dd6418',
   exampleUrl: 'https://framatube.org/w/c6k7T4uP7b59nvEojjwKw4',
-  metaTitle: 'Framatube Embed Code Generator — Embed PeerTube Videos',
+  metaTitle: 'Framatube Embed Code Generator: Embed PeerTube Videos',
   metaDescription:
     'Free Framatube embed code generator. Paste any framatube.org video URL — get a ready-to-paste iframe player for this decentralized PeerTube instance. No signup.',
   keywords: [

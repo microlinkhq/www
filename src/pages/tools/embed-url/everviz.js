@@ -7,7 +7,7 @@ const data = {
   slug: 'everviz',
   color: '#28277E',
   exampleUrl: 'https://app.everviz.com/embed/DBYC7mj-4/',
-  metaTitle: 'everviz Embed Code Generator — Embed Charts, Maps & Tables',
+  metaTitle: 'everviz Embed Code Generator: Embed Charts, Maps & Tables',
   metaDescription:
     'Free everviz embed code generator. Paste any everviz URL — get a ready-to-paste iframe for interactive charts, maps, and tables. No signup.',
   keywords: [

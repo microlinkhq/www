@@ -7,7 +7,7 @@ const data = {
   slug: '23hq',
   color: '#333333',
   exampleUrl: 'https://www.23hq.com/Guide/photo/68898389',
-  metaTitle: '23hq Embed Code Generator — Embed Photos & Albums',
+  metaTitle: '23hq Embed Code Generator: Embed Photos & Albums',
   metaDescription:
     'Free 23hq embed code generator. Paste any 23hq.com URL — get a ready-to-paste embed or preview card for photos and albums. No signup.',
   keywords: [

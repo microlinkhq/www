@@ -7,7 +7,7 @@ const data = {
   slug: 'idomoo',
   color: '#2D9CDB',
   exampleUrl: 'https://idomoo.com',
-  metaTitle: 'Idomoo Embed Code Generator — Embed Personalized Videos',
+  metaTitle: 'Idomoo Embed Code Generator: Embed Personalized Videos',
   metaDescription:
     'Free Idomoo embed code generator. Paste any Idomoo URL — get a ready-to-paste player for personalized and data-driven videos. No signup.',
   keywords: [

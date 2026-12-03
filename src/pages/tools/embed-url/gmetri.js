@@ -7,7 +7,7 @@ const data = {
   slug: 'gmetri',
   color: '#303fe1',
   exampleUrl: 'https://gmetri_demo.gmetri.com/gmetri_event_vr_public',
-  metaTitle: 'GMetri Embed Code Generator — Embed VR & 3D XR Experiences',
+  metaTitle: 'GMetri Embed Code Generator: Embed VR & 3D XR Experiences',
   metaDescription:
     'Free GMetri embed code generator. Paste a GMetri experience URL — get a ready-to-paste iframe for VR, 3D, and interactive XR experiences. No signup.',
   keywords: [

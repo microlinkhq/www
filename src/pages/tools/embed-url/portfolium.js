@@ -8,7 +8,7 @@ const data = {
   color: '#00A1E0',
   exampleUrl: 'https://portfolium.com',
   metaTitle:
-    'Portfolium Embed Code Generator — Embed ePortfolios & Project Showcases',
+    'Portfolium Embed Code Generator: Embed ePortfolios & Project Showcases',
   metaDescription:
     'Free Portfolium embed code generator. Paste any Portfolium URL — get a ready-to-paste embed for student ePortfolios and project showcases. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'pinterest',
   color: '#E60023',
   exampleUrl: 'https://www.pinterest.com/pin/675751119058067486/',
-  metaTitle: 'Pinterest Embed Code Generator — Embed Pins, Boards & Profiles',
+  metaTitle: 'Pinterest Embed Code Generator: Embed Pins, Boards & Profiles',
   metaDescription:
     'Free Pinterest embed code generator. Paste any Pinterest URL — get a ready-to-paste embed for pins, boards, and profiles. No signup.',
   keywords: [

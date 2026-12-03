@@ -13,7 +13,7 @@ const ruby = {
   label: 'Ruby',
 
   meta: {
-    title: 'Ruby URL to Markdown API — Convert Any Website in Code',
+    title: 'Ruby URL to Markdown API: Convert Any Website in Code',
     description:
       'Convert any URL to clean markdown in Ruby with a single HTTP request — no headless browser, no readability pipeline to maintain. Built for LLM ingestion, RAG and agents. Free to start.',
     structured: [

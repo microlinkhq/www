@@ -7,7 +7,7 @@ const data = {
   slug: 'developer',
   color: '#212121',
   exampleUrl: 'https://developer.li',
-  metaTitle: 'Developer Embed Code Generator — Embed Developer Pages',
+  metaTitle: 'Developer Embed Code Generator: Embed Developer Pages',
   metaDescription:
     'Free Developer embed code generator. Paste a developer.li URL — get a ready-to-paste embed or a styled preview card. No signup.',
   keywords: [

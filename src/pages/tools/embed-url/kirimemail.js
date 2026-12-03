@@ -7,7 +7,7 @@ const data = {
   slug: 'kirimemail',
   color: '#FF6B00',
   exampleUrl: 'https://kirim.email',
-  metaTitle: 'Kirim.Email Embed Code Generator — Embed Newsletters & Forms',
+  metaTitle: 'Kirim.Email Embed Code Generator: Embed Newsletters & Forms',
   metaDescription:
     'Free Kirim.Email embed code generator. Paste any Kirim.Email URL — get a ready-to-paste embed for newsletters and subscription forms. No signup.',
   keywords: [

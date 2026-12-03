@@ -7,7 +7,7 @@ const data = {
   slug: 'nebula',
   color: '#283655',
   exampleUrl: 'https://nebula.tv',
-  metaTitle: 'Nebula Embed Code Generator — Embed Videos & Series',
+  metaTitle: 'Nebula Embed Code Generator: Embed Videos & Series',
   metaDescription:
     'Free Nebula embed code generator. Paste any nebula.tv URL — get a ready-to-paste player for videos and series from independent creators. No signup.',
   keywords: [

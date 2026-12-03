@@ -18,7 +18,7 @@ const REPOS = ['microlink', 'browserless', 'mcp']
 
 export const Head = () => (
   <Meta
-    title='Microlink SDK — every product from one npm package'
+    title='Microlink SDK: every product from one npm package'
     description='microlink.io is the official Microlink SDK. One import for screenshots, PDFs, metadata, scraping, and search in Node.js, browsers, and Deno.'
     noSuffix
     structured={[

@@ -8,7 +8,7 @@ const data = {
   color: '#428200',
   exampleUrl:
     'https://podcast.podbean.com/e/podbean-amplified-s2e1-live-at-podcast-movement/',
-  metaTitle: 'Podbean Embed Code Generator — Embed Episodes & Podcasts',
+  metaTitle: 'Podbean Embed Code Generator: Embed Episodes & Podcasts',
   metaDescription:
     'Free Podbean embed code generator. Paste any Podbean URL — get a ready-to-paste iframe player for episodes, podcasts, and playlists. No signup.',
   keywords: [

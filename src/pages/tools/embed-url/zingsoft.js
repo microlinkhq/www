@@ -7,7 +7,7 @@ const data = {
   slug: 'zingsoft',
   color: '#FF6F61',
   exampleUrl: 'https://zingsoft.com',
-  metaTitle: 'ZingSoft Embed Code Generator — Embed Interactive Charts',
+  metaTitle: 'ZingSoft Embed Code Generator: Embed Interactive Charts',
   metaDescription:
     'Free ZingSoft embed code generator. Paste any ZingSoft URL — get a ready-to-paste embed for interactive charts and data visualizations built with ZingChart and ZingGrid. No signup.',
   keywords: [

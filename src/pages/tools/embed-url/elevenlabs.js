@@ -7,7 +7,7 @@ const data = {
   slug: 'elevenlabs',
   color: '#000000',
   exampleUrl: 'https://elevenlabs.io/text-to-speech',
-  metaTitle: 'ElevenLabs Embed Code Generator — Embed AI Voice & Audio',
+  metaTitle: 'ElevenLabs Embed Code Generator: Embed AI Voice & Audio',
   metaDescription:
     'Free ElevenLabs embed code generator. Paste any ElevenLabs URL — get a clean, customizable preview card for AI voice, text-to-speech, and audio pages. No signup.',
   keywords: [

@@ -7,7 +7,7 @@ const data = {
   slug: 'hivo',
   color: '#1F42FB',
   exampleUrl: 'https://hivo.co/product/digital-asset-management',
-  metaTitle: 'HIVO Embed Code Generator — Embed Assets & Brand Pages',
+  metaTitle: 'HIVO Embed Code Generator: Embed Assets & Brand Pages',
   metaDescription:
     'Free HIVO embed code generator. Paste a HIVO shared asset or brand page URL — get a ready-to-paste preview card for your site. No signup.',
   keywords: [

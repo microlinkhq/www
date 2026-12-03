@@ -8,7 +8,7 @@ const data = {
   color: '#1A1A1A',
   exampleUrl:
     'https://app.getfader.com/projects/088f277d-e9b4-4f80-a0bc-27d367d8a060/publish',
-  metaTitle: 'Fader Embed Code Generator — Embed 360° & VR Stories',
+  metaTitle: 'Fader Embed Code Generator: Embed 360° & VR Stories',
   metaDescription:
     'Free Fader embed code generator. Paste a getfader.com story URL to get a ready-to-paste 360°/VR embed or preview card. No signup.',
   keywords: [

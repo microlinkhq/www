@@ -7,7 +7,7 @@ const data = {
   slug: 'podupec',
   color: '#003B71',
   exampleUrl: 'https://pod.u-pec.fr',
-  metaTitle: 'Pod UPEC Embed Code Generator — Embed Lecture Videos & Podcasts',
+  metaTitle: 'Pod UPEC Embed Code Generator: Embed Lecture Videos & Podcasts',
   metaDescription:
     'Free Pod UPEC embed code generator. Paste any pod.u-pec.fr URL — get a ready-to-paste player for lecture videos and podcasts from Université Paris-Est Créteil. No signup.',
   keywords: [

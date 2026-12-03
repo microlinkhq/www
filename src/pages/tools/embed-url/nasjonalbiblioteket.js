@@ -8,7 +8,7 @@ const data = {
   color: '#00205B',
   exampleUrl: 'https://nb.no',
   metaTitle:
-    'Nasjonalbiblioteket Embed Code Generator — Embed Digitized Books & Media',
+    'Nasjonalbiblioteket Embed Code Generator: Embed Digitized Books & Media',
   metaDescription:
     'Free Nasjonalbiblioteket embed code generator. Paste any nb.no URL — get a ready-to-paste embed for digitized books, photos, and media. No signup.',
   keywords: [

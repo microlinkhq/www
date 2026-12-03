@@ -9,7 +9,7 @@ const data = {
   exampleUrl:
     'https://whimsical.com/simple-flowchart-example-DcDqomwqNHqo2xkPHyVw1n',
   metaTitle:
-    'Whimsical Embed Code Generator — Embed Flowcharts, Wireframes & Mind Maps',
+    'Whimsical Embed Code Generator: Embed Flowcharts, Wireframes & Mind Maps',
   metaDescription:
     'Free Whimsical embed code generator. Paste any Whimsical URL — get a ready-to-paste embed for flowcharts, wireframes, mind maps, and docs. No signup.',
   keywords: [
