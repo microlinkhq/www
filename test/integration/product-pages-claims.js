@@ -119,8 +119,6 @@ const SOURCES = execFileSync('git', ['ls-files', '-z', '--', 'src'], {
   .filter(file => !DATED_RECORDS.some(record => file.startsWith(record)))
   .map(file => ({ file, source: fs.readFileSync(file, 'utf8') }))
 
-const read = file => fs.readFileSync(file, 'utf8')
-
 test('no page repeats a product claim the API does not back', () => {
   const found = SOURCES.flatMap(({ file, source }) =>
     unbackedClaims(source).map(claim => `${file}: ${claim}`)
@@ -145,7 +143,7 @@ test.each([
 })
 
 test('the custom preview recipe asks for the palette it reads', () => {
-  const source = read(LINK_PREVIEW_PAGE)
+  const source = fs.readFileSync(LINK_PREVIEW_PAGE, 'utf8')
   expect(source.match(/YOUR_URL&palette=true/g)).toHaveLength(2)
 })
 
