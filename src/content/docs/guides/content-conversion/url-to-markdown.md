@@ -132,10 +132,10 @@ For LLM and indexing workflows, setting [meta](/docs/api/parameters/meta) to `tr
 
 ## YouTube videos
 
-Point [url](/docs/api/parameters/url) at a YouTube video URL — `watch`, `youtu.be`, `shorts`, or `embed` — and Microlink returns the video's caption transcript as the Markdown body, with `title`, `author`, `image`, and `date` resolved from the video metadata.
+With an API key (the free one works), point [url](/docs/api/parameters/url) at a YouTube video URL — `watch`, `youtu.be`, `shorts`, or `embed` — and Microlink returns the video's caption transcript as the Markdown body, with `title`, `author`, `image`, and `date` resolved from the video metadata.
 
 <MultiCodeEditorInteractive
-  height={280}
+  height={300}
   mqlCode={{
     url: 'https://www.youtube.com/watch?v=tY2M2g-tG1Q',
     data: {
@@ -143,7 +143,8 @@ Point [url](/docs/api/parameters/url) at a YouTube video URL — `watch`, `youtu
         attr: 'markdown'
       }
     },
-    meta: false
+    meta: false,
+    apiKey: 'YOUR_API_TOKEN'
   }}
 />
 

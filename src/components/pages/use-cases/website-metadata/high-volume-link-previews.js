@@ -29,12 +29,12 @@ export const CONTENT = {
     steps: [
       {
         label: '1 · A lean preview request',
-        sdk: "const { title, description, image } = await microlink.metadata(url, {\n  meta: { title: true, description: true, image: true },\n  ttl: '1d',\n  staleTtl: 0\n})",
-        note: 'Only the three preview fields are detected. The card is cached for a day, and with staleTtl: 0 every hit is served from the cache while a background refresh keeps it current.'
+        sdk: "const { title, description, image } = await microlink.metadata(url, {\n  meta: { title: true, description: true, image: true },\n  ttl: '1d',\n  staleTtl: '1h'\n})",
+        note: 'Only the three preview fields are detected. The card is cached for a day, and with staleTtl at 1h a request in its last hour is served from the cache while a background refresh keeps it current.'
       },
       {
         label: '2 · Unfurl a burst in parallel',
-        sdk: "const previews = await Promise.all(\n  links.map(link =>\n    microlink.metadata(link, { ttl: '1d', staleTtl: 0, retry: 3 })\n  )\n)",
+        sdk: "const previews = await Promise.all(\n  links.map(link =>\n    microlink.metadata(link, { ttl: '1d', staleTtl: '1h', retry: 3 })\n  )\n)",
         note: 'There is no per-second throttling, so the whole burst goes out at once. retry handles transient browser errors server-side, with exponential backoff.'
       },
       {
@@ -44,7 +44,7 @@ export const CONTENT = {
           params: {
             meta: { title: true, description: true, image: true },
             ttl: '1d',
-            staleTtl: 0
+            staleTtl: '1h'
           },
           pro: true
         },
@@ -99,7 +99,7 @@ export const CONTENT = {
       },
       {
         kicker: 'Instant and fresh',
-        title: 'staleTtl: 0 serves now and refreshes later.',
+        title: 'staleTtl serves now and refreshes later.',
         body: 'Users never wait on a fetch: the cached card returns immediately and a background refresh keeps it current. Set ttl by how fast the source changes, anywhere from 1 minute to 31 days.',
         note: 'Keep [force](/docs/api/parameters/force) for a user-initiated refresh; it always bypasses the cache and fetches the page again.'
       },
@@ -120,7 +120,7 @@ export const CONTENT = {
       question:
         'How do I keep link previews fresh without re-fetching every time?',
       answer:
-        'Set ttl to the freshness you need and staleTtl to 0. Every request is served from the cache instantly and refreshed in the background, so the next visitor gets the newer card. force refreshes a single preview on demand.'
+        'Set ttl to the freshness you need and staleTtl to a shorter window, such as 1h for a 1d ttl. A request in that window is served from the cache instantly and refreshed in the background, so the next visitor gets the newer card. force refreshes a single preview on demand.'
     },
     {
       question: 'Do cached link previews count against my quota?',
@@ -156,7 +156,7 @@ export const CONTENT = {
       {
         title: 'Cache and revalidate in the background',
         description:
-          'Set ttl to the freshness you need and staleTtl to 0, so every hit is served from the cache while a refresh runs behind it.'
+          'Set ttl to the freshness you need and staleTtl to a shorter window, so a popular card is served from the cache while a refresh runs behind it.'
       },
       {
         title: 'Fan out bursts in parallel',

@@ -6,7 +6,6 @@ description: 'Optimize metadata extraction for speed and freshness. Limit detect
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
-import ProBadge from 'components/patterns/ProBadge/ProBadge'
 
 The fastest metadata requests are the ones that detect only the fields you need, avoid unnecessary browser work, and reuse cache whenever possible.
 
@@ -49,12 +48,12 @@ A recommended production setup for metadata:
       description: true
     },
     ttl: '1d',
-    staleTtl: 0,
+    staleTtl: '1h',
     apiKey: 'YOUR_API_TOKEN'
   }}
 />
 
-<Figcaption>Cache for a day, serve stale instantly while refreshing in the background. Requires a <ProBadge /> plan.</Figcaption>
+<Figcaption>Cache for a day. In its last hour, serve the cached copy instantly while refreshing in the background. Requires an API key, the free one works.</Figcaption>
 
 ## Next step
 

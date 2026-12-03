@@ -52,16 +52,16 @@ The TTL is reflected in the `x-cache-ttl` response header. See the <Link href='/
 
 The `staleTtl` parameter serves the cached response immediately while refreshing it in the background:
 
-<MultiCodeEditorInteractive height={210} mqlCode={{ url: 'https://microlink.io', ttl: '1d', staleTtl: 0, apiKey: 'YOUR_API_TOKEN' }} />
+<MultiCodeEditorInteractive height={210} mqlCode={{ url: 'https://microlink.io', ttl: '1d', staleTtl: '1h', apiKey: 'YOUR_API_TOKEN' }} />
 
-<Figcaption>With <code>staleTtl: 0</code>, every request serves the cached copy instantly and triggers a background refresh.</Figcaption>
+<Figcaption>With <code>staleTtl: '1h'</code>, a request in the last hour of the ttl gets the cached copy instantly and starts a background refresh.</Figcaption>
 
-This is the recommended production pattern. Your users always get an instant response, and the content stays reasonably fresh. The `staleTtl` value cannot exceed the `ttl` value.
+This is the recommended production pattern. A URL requested inside that window is refreshed before it expires, so your users get an instant response and the content stays reasonably fresh. Once the ttl runs out the cached copy is gone and the next request renders a fresh one. The `staleTtl` value cannot exceed the `ttl` value.
 
 | Pattern | Behavior |
 |---------|----------|
-| `staleTtl: 0` | Always serve cache, always revalidate in background |
-| `staleTtl: '12h'` | Serve cache for 12 hours, then revalidate |
+| `staleTtl: '1h'` | Serve cache in the last hour of the ttl while it refreshes in the background |
+| `staleTtl: '12h'` | With `ttl: '1d'`, serve cache in the last 12 hours of the day while it refreshes in the background |
 | `staleTtl: false` | Disabled (default) — no stale serving |
 
 See the <Link href='/docs/api/parameters/staleTtl' children='staleTtl reference' /> for all supported formats.
@@ -98,7 +98,7 @@ Check these response headers to confirm the request behaved as expected:
 
 | Header | What it tells you |
 |--------|-------------------|
-| `x-cache-status` | `HIT` (served from cache), `MISS` (fresh), or `BYPASS` (forced) |
+| `x-cache-status` | `HIT` (served from cache), `STALE` (served from cache, refreshing in the background), `MISS` (fresh), or `BYPASS` (forced) |
 | `x-cache-ttl` | The effective cache lifetime in milliseconds |
 | `cf-cache-status` | CloudFlare edge cache status |
 | `x-response-time` | Total request duration — fast times usually indicate a cache hit |

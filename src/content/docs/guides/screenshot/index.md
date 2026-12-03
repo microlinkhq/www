@@ -65,11 +65,11 @@ The `screenshot` field in the response contains everything you need to reuse the
   "status": "success",
   "data": {
     "screenshot": {
-      "url": "https://microlink-cdn.s3.amazonaws.com/s/...",
+      "url": "https://iad.microlink.io/...",
       "type": "png",
       "size": 183864,
-      "width": 1920,
-      "height": 1080,
+      "width": 2560,
+      "height": 1600,
       "size_pretty": "184 kB"
     }
   }

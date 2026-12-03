@@ -6,7 +6,6 @@ description: 'Keep embeds fast at scale. Cache embed responses, avoid hot-linkin
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
-import ProBadge from 'components/patterns/ProBadge/ProBadge'
 
 Embeds are read-mostly. The same URL renders the same card thousands of times. Lean into that — cache aggressively and serve from the edge.
 
@@ -49,13 +48,13 @@ A recommended production setup for embeds:
 <MultiCodeEditorInteractive height={220} mqlCode={{
   url: 'https://stripe.com',
   ttl: '1d',
-  staleTtl: 0,
+  staleTtl: '1h',
   apiKey: 'YOUR_API_TOKEN'
 }} />
 
-<Figcaption>Cache for a day, serve stale instantly while refreshing in the background. Requires a <ProBadge /> plan.</Figcaption>
+<Figcaption>Cache for a day. In its last hour, serve the cached copy instantly while refreshing in the background. Requires an API key, the free one works.</Figcaption>
 
-For high-traffic embed surfaces — comment widgets, RSS readers, AI search results — pair `staleTtl: 0` with a long `ttl` so users always hit cache and only the background refresh touches the origin.
+For high-traffic embed surfaces — comment widgets, RSS readers, AI search results — pair a long `ttl` with a `staleTtl` window so popular URLs refresh in the background before they expire and only that refresh touches the origin.
 
 ## Hot-linking and the embed URL
 
@@ -102,7 +101,7 @@ Check the response headers when you suspect a slow embed:
 
 | Header | What it tells you |
 |--------|-------------------|
-| `x-cache-status` | `HIT` (cache), `MISS` (fresh), `BYPASS` (forced) |
+| `x-cache-status` | `HIT` (cache), `STALE` (cache, refreshing in the background), `MISS` (fresh), `BYPASS` (forced) |
 | `x-cache-ttl` | Effective cache lifetime in milliseconds |
 | `x-response-time` | A short value (under ~50ms) usually means a cache hit |
 

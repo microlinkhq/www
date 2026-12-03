@@ -21,10 +21,10 @@ When it's enabled, a new `screenshot` data field will be part of the response pa
 {
   "data": {
     "screenshot": {
-      "url": "https://microlink-cdn.s3.amazonaws.com/s/pjzG_NocJqnd2U/Ef2b6g9P944wI_",
-      "width": 1920,
-      "height": 1080,
-      "type": "jpg",
+      "url": "https://iad.microlink.io/...",
+      "width": 2560,
+      "height": 1600,
+      "type": "png",
       "size": 284037,
       "size_pretty": "284 kB"
     }

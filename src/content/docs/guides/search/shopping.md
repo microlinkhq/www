@@ -18,7 +18,7 @@ const page = await microlink.search('macbook pro', { type: 'shopping' })
 | `title` | `string` | Product name |
 | `url` | `string` | Merchant URL |
 | `publisher` | `string` | Merchant or retailer name |
-| `price` | `{ symbol, amount }` | Parsed price with currency symbol and numeric amount |
+| `price` | `{ symbol, amount }?` or `{ raw }` | Currency symbol and numeric amount when the price string parses, `{ raw }` when it does not, absent when there is no price |
 | `image` | `{ url }?` | Product image |
 | `rating` | `{ score, total, reviews? }?` | Rating with score, total (scale), and review count |
 | `id` | `string?` | Product identifier |
@@ -37,13 +37,14 @@ page.results[0]
 // }
 ```
 
-Prices are already parsed into numeric `amount` values — no need to strip currency strings in your pipeline:
+Parsed prices carry a numeric `amount`, so there is no need to strip currency strings in your pipeline. Keep only the results that have one:
 
 ```js
 const page = await microlink.search('macbook pro', { type: 'shopping' })
 
-const affordable = page.results.filter(r => r.price.amount < 500)
-const avgPrice = page.results.reduce((sum, r) => sum + r.price.amount, 0) / page.results.length
+const priced = page.results.filter(r => typeof r.price?.amount === 'number')
+const affordable = priced.filter(r => r.price.amount < 500)
+const avgPrice = priced.reduce((sum, r) => sum + r.price.amount, 0) / priced.length
 ```
 
 ## See also

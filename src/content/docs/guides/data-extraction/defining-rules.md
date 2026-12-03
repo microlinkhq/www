@@ -186,7 +186,7 @@ For delivery options (`embed`, `filter`, caching, and private endpoint handling)
   meta: false,
   prerender: false,
   ttl: '1d',
-  staleTtl: 0
+  staleTtl: '1h'
 }
 ```
 

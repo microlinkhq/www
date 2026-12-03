@@ -21,13 +21,13 @@ import Box from 'components/elements/Box'
 import Choose from 'components/elements/Choose'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
-import Heading from 'components/elements/Heading'
 import Input from 'components/elements/Input/Input'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
+import { ToolHero } from 'components/pages/screenshot/tool/hero'
 import Faq from 'components/patterns/Faq/Faq'
 import Layout from 'components/patterns/Layout'
 
@@ -398,7 +398,7 @@ const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
           onClick={handleSubmit}
           loading={isLoading}
         >
-          Generate animated screenshot
+          Generate video
         </GenerateButton>
       </StickyGenerateWrapper>
     </Box>
@@ -793,35 +793,10 @@ const AnimatedScreenshotTool = () => {
 /* ─── Hero Section ─────────────────────────────────────── */
 
 const Hero = () => (
-  <Flex
-    as='section'
-    id='hero'
-    css={theme({
-      flexDirection: 'column',
-      alignItems: 'center',
-      pt: [1],
-      pb: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Heading
-      css={theme({
-        px: [3, 3],
-        maxWidth: layout.large
-      })}
-    >
-      Animated screenshot tool
-    </Heading>
-    <Caption
-      forwardedAs='h2'
-      css={theme({
-        pt: [2, 2, 3, 3],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      Capture any animated web page as a video. Free, online, no sign-up.
-    </Caption>
-  </Flex>
+  <ToolHero
+    title='Animated screenshot'
+    caption={`Record any web page as an MP4 video of up to ${MAX_DURATION_S} seconds.`}
+  />
 )
 
 /* ─── Explanation ────────────────────────────────────── */
@@ -1069,8 +1044,7 @@ const ProductInformation = () => (
 
 export const Head = () => (
   <Meta
-    title='Animated Screenshot Tool — Free Online Animated Screen Capture'
-    noSuffix
+    title='Animated Screenshot'
     description='Take a free animated screenshot of any website online. Capture animated web pages as MP4 video — no login, no install. Our online animated screen capture tool records any webpage in seconds.'
     schemaType='SoftwareApplication'
     structured={[

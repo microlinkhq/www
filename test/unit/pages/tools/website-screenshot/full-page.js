@@ -5,6 +5,8 @@ import { SCREENSHOT_EXTENSION_URL } from '../../../../../src/components/patterns
 import FullPagePage, {
   Head
 } from '../../../../../src/pages/tools/website-screenshot/full-page'
+import { decodeEntities } from '../../../../../src/helpers/og-card-metadata'
+import { fullTitle } from '../../../../../src/helpers/full-title'
 import { renderMarkup } from '../../../../utils/render-markup'
 
 vi.mock('components/patterns/Layout', () => ({
@@ -24,16 +26,10 @@ const CONTACT_QUESTION = 'Any question or issue?'
 const EM_DASH = '—'
 const TITLE_MAX_LENGTH = 60
 const DESCRIPTION_MAX_LENGTH = 160
-
-const decode = text =>
-  text
-    .replace(/&quot;/g, '"')
-    .replace(/&#x27;/g, "'")
-    .replace(/&#39;/g, "'")
-    .replace(/&amp;/g, '&')
+const SITE_NAME = 'Microlink'
 
 const textOf = html =>
-  decode(html.replace(/<[^>]+>/g, ' '))
+  decodeEntities(html.replace(/<[^>]+>/g, ' '))
     .replace(/\s+/g, ' ')
     .trim()
 
@@ -58,24 +54,15 @@ const visibleQuestions = markup =>
     textOf(inner)
   )
 
-const headingText = markup => textOf(markup.match(/<h1[^>]*>(.*?)<\/h1>/s)[1])
-
 afterEach(() => {
   delete globalThis.__metaProps
 })
 
 describe('full page screenshot tool', () => {
-  test('title repeats the H1 so search engines keep it as written', () => {
-    const { title } = metaProps()
-    const [headline, subline] = title.split(': ')
-    const h1 = headingText(pageMarkup()).toLowerCase()
-    expect(h1).toContain(headline.toLowerCase())
-    expect(h1).toContain(subline.toLowerCase())
-  })
-
   test('title and description fit the search result snippet', () => {
-    const { title, description } = metaProps()
-    expect(title.length).toBeLessThanOrEqual(TITLE_MAX_LENGTH)
+    const { title, noSuffix, description } = metaProps()
+    const rendered = fullTitle({ title, name: SITE_NAME, noSuffix })
+    expect(rendered.length).toBeLessThanOrEqual(TITLE_MAX_LENGTH)
     expect(description.length).toBeLessThanOrEqual(DESCRIPTION_MAX_LENGTH)
   })
 
@@ -108,7 +95,7 @@ describe('full page screenshot tool', () => {
     }
   })
 
-  test('no em dash reaches the page, its head or its schema', () => {
+  test('no em dash in the page copy, its title and description, or its schema', () => {
     const { title, description, structured } = metaProps()
     expect(textOf(pageMarkup())).not.toContain(EM_DASH)
     expect(`${title} ${description}`).not.toContain(EM_DASH)

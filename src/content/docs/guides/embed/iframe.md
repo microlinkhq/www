@@ -113,7 +113,7 @@ const escapeHtml = value =>
   String(value).replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`)
 
 const { title } = await microlink.metadata(url)
-const { html, scripts } = await microlink.embed(url)
+const { html = '', scripts = [] } = (await microlink.embed(url)) ?? {}
 
 res.send(`
   <article>

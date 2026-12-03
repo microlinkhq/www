@@ -13,6 +13,7 @@ import React from 'react'
 import styled from 'styled-components'
 
 import Box from 'components/elements/Box'
+import { Button } from 'components/elements/Button/Button'
 import Caps from 'components/elements/Caps'
 import Flex from 'components/elements/Flex'
 import { Link } from 'components/elements/Link'
@@ -23,7 +24,6 @@ import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
 import ArrowLink from 'components/patterns/ArrowLink'
-import { InstallButtonInline } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import {
   ACCENT,
   DashedGridOverlay,
@@ -603,20 +603,18 @@ const ClosingCta = () => (
           gap: 3
         })}
       >
-        {STORE_READY_EXTENSIONS.map(
-          ({ slug, name, icon: Icon, storeUrl, eventName }) => (
-            <InstallButtonInline
-              key={slug}
-              href={storeUrl}
-              target='_blank'
-              rel='nofollow noopener noreferrer'
-              onClick={() => trackEvent(eventName)}
-            >
-              <Icon size={18} style={{ flexShrink: 0 }} />
-              Get {name}
-            </InstallButtonInline>
-          )
-        )}
+        {STORE_READY_EXTENSIONS.map(({ slug, name, storeUrl, eventName }) => (
+          <Button
+            as='a'
+            key={slug}
+            href={storeUrl}
+            target='_blank'
+            rel='nofollow noopener noreferrer'
+            onClick={() => trackEvent(eventName)}
+          >
+            Get {name}
+          </Button>
+        ))}
       </Flex>
       {PENDING_EXTENSIONS.map(({ slug, name, href }) => (
         <Text key={slug} css={theme({ pt: 3, fontSize: 1, color: 'black60' })}>

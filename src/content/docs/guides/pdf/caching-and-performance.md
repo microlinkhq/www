@@ -6,7 +6,6 @@ description: 'Optimize Microlink PDF generation for speed and cost. Skip unneces
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
-import ProBadge from 'components/patterns/ProBadge/ProBadge'
 
 PDF generation is heavier than a normal metadata request because Microlink has to render the page and print it as a document. The fastest workflows skip unnecessary extraction and reduce rendering work.
 
@@ -33,9 +32,9 @@ For the cache controls that apply to all workflows — `ttl`, `staleTtl`, `force
 
 A recommended production setup for generated PDFs:
 
-<MultiCodeEditorInteractive height={220} mqlCode={{ url: 'https://rauchg.com/2014/7-principles-of-rich-web-applications', pdf: true, meta: false, ttl: '1d', staleTtl: 0, apiKey: 'YOUR_API_TOKEN' }} />
+<MultiCodeEditorInteractive height={220} mqlCode={{ url: 'https://rauchg.com/2014/7-principles-of-rich-web-applications', pdf: true, meta: false, ttl: '1d', staleTtl: '1h', apiKey: 'YOUR_API_TOKEN' }} />
 
-<Figcaption>Cache for a day, serve stale instantly while refreshing in the background. Requires a <ProBadge /> plan.</Figcaption>
+<Figcaption>Cache for a day. In its last hour, serve the cached copy instantly while refreshing in the background. Requires an API key, the free one works.</Figcaption>
 
 ## Next step
 

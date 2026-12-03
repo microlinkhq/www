@@ -44,7 +44,7 @@ Add [embed](/docs/api/parameters/embed) with `json` when the API URL itself shou
   }}
 />
 
-<Figcaption>The response is JSON, so a worker or backend job can consume it without reading a nested <code>data.json</code> field.</Figcaption>
+<Figcaption>The body is the endpoint's parsed object with <code>status: "success"</code> added, so a worker or backend job can consume it without reading a nested <code>data.json</code> field. For an endpoint that returns an array, read <code>data.json</code> instead.</Figcaption>
 
 The same request as a raw URL:
 

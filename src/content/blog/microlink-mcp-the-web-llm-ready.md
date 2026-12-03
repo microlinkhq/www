@@ -11,7 +11,7 @@ Microlink is now available as an MCP server. One config block gives [Claude Desk
 **TL;DR**
 
 - Microlink is now available as an MCP server: **ten tools** behind one config block, for Claude Desktop, Cursor, Windsurf, and any other MCP-compatible client.
-- Every request routes through Microlink’s headless browser infrastructure, with anti-bot evasion, automatic cookie banner dismissal, and proxy routing.
+- Requests route through Microlink’s headless browser infrastructure by default, with anti-bot evasion, automatic cookie banner dismissal, and proxy routing.
 - `microlink_markdown` returns clean Markdown with **80% fewer tokens** than raw HTML.
 - `microlink_screenshot` captures any URL at any viewport and returns a CDN-hosted image in seconds.
 - `npx -y @microlink/mcp` runs the server on demand, so there is no global install.
@@ -36,11 +36,11 @@ Add Microlink to your client’s MCP config:
 
 `npx -y @microlink/mcp` runs the server on demand, so there is no global install and no signup to start.
 
-## Every request runs through a headless browser
+## Requests run through a headless browser
 
 Agents fetching the real web hit bot detection, cookie banners that halt execution, and raw HTML that buries the content under thousands of tokens of nav bars, footers, and ads.
 
-Every Microlink MCP request routes through Microlink’s [headless browser](/blog/what-is-a-headless-browser) infrastructure, with anti-bot evasion, automatic cookie banner dismissal, and proxy routing. The target site sees Microlink, not your agent and not your IP. Your agent gets structured, clean output instead of a raw dump.
+Microlink MCP requests route through Microlink’s [headless browser](/blog/what-is-a-headless-browser) infrastructure by default (media and PDF URLs are fetched directly), with anti-bot evasion, automatic cookie banner dismissal, and proxy routing. The target site sees Microlink, not your agent and not your IP. Your agent gets structured, clean output instead of a raw dump.
 
 ## Markdown uses 80% fewer tokens than raw HTML
 

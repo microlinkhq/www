@@ -72,7 +72,7 @@ const microlink = createClient()
 const { title, description, image } = await microlink.metadata('https://example.com')
 ```
 
-Each capability is a method: `microlink.embed(url)` is the same call as `?url=…&iframe=true`.
+Each capability is a method: `microlink.embed(url)` calls `?url=…&iframe=true&meta=false` and returns `data.iframe`.
 
 ## Step 2 — Read the response
 

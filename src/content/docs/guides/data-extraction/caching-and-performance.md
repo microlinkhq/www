@@ -6,7 +6,6 @@ description: 'Speed up repeated data extraction by reducing unnecessary work, ch
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
-import ProBadge from 'components/patterns/ProBadge/ProBadge'
 
 Data extraction performance comes from doing less work: skip metadata when you do not need it, avoid browser rendering when plain HTML is enough, and let the cache absorb repeated requests.
 
@@ -58,12 +57,12 @@ A recommended production setup for repeated extractions:
     },
     meta: false,
     ttl: '1d',
-    staleTtl: 0,
+    staleTtl: '1h',
     apiKey: 'YOUR_API_TOKEN'
   }}
 />
 
-<Figcaption>Cache for a day, serve stale instantly while refreshing in the background. Requires a <ProBadge /> plan.</Figcaption>
+<Figcaption>Cache for a day. In its last hour, serve the cached copy instantly while refreshing in the background. Requires an API key, the free one works.</Figcaption>
 
 ## Next step
 

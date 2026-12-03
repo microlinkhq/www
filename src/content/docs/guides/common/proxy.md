@@ -61,7 +61,7 @@ Check these response headers to confirm a proxy was used:
 |--------|---------------|
 | `x-fetch-mode` | A value ending in `-proxy` (e.g. `prerender-proxy`, `fetch-proxy`) means the HTML fetch used a proxy |
 | `x-pricing-plan` | `pro`, which any request with an API key returns, the free one included |
-| `x-cache-status` | `BYPASS` on a fresh uncached request |
+| `x-cache-status` | `MISS` on a fresh uncached request |
 
 A full response using a proxy looks like:
 
@@ -73,7 +73,7 @@ x-pricing-plan: pro
 x-fetch-mode: prerender-proxy
 x-cache-ttl: 86400000
 x-request-id: iad:2eb66538-0a16-4c56-b613-511d99507c9f
-x-cache-status: BYPASS
+x-cache-status: MISS
 cache-control: public, must-revalidate, max-age=0
 ```
 
@@ -83,24 +83,26 @@ Proxy works with every workflow parameter. Some useful combinations:
 
 ### Screenshot through a proxy
 
-<MultiCodeEditorInteractive height={230} mqlCode={{
+<MultiCodeEditorInteractive height={250} mqlCode={{
   url: 'https://microlink.io',
   screenshot: true,
   meta: false,
-  proxy: { url: 'https://myproxy:603f60f5@superproxy.cool:8001' }
+  proxy: { url: 'https://myproxy:603f60f5@superproxy.cool:8001' },
+  apiKey: 'YOUR_API_TOKEN'
 }} />
 
 <Figcaption>Adding <code>meta: false</code> skips metadata extraction and focuses the request on the screenshot alone.</Figcaption>
 
 ### Data extraction through a proxy
 
-<MultiCodeEditorInteractive height={250} mqlCode={{
+<MultiCodeEditorInteractive height={270} mqlCode={{
   url: 'https://microlink.io',
   data: {
     title: { selector: 'h1', attr: 'text' }
   },
   proxy: { url: 'https://myproxy:603f60f5@superproxy.cool:8001' },
-  meta: false
+  meta: false,
+  apiKey: 'YOUR_API_TOKEN'
 }} />
 
 <Figcaption>Pass custom extraction rules alongside a proxy when the target requires one to deliver content.</Figcaption>
@@ -109,11 +111,12 @@ Proxy works with every workflow parameter. Some useful combinations:
 
 Some proxy endpoints are temporarily unreachable or the target site intermittently challenges requests. Combine `proxy` with `retry` to handle transient failures automatically:
 
-<MultiCodeEditorInteractive height={230} mqlCode={{
+<MultiCodeEditorInteractive height={250} mqlCode={{
   url: 'https://microlink.io',
   proxy: { url: 'https://myproxy:603f60f5@superproxy.cool:8001' },
   retry: 3,
-  meta: false
+  meta: false,
+  apiKey: 'YOUR_API_TOKEN'
 }} />
 
 <Figcaption>Server-side retries with exponential backoff reduce failures from temporarily blocked or slow proxy connections.</Figcaption>
@@ -136,7 +139,8 @@ Confirm the exit country before sending production requests:
 <MultiCodeEditorInteractive height={210} mqlCode={{
   url: 'https://geolocation.microlink.io',
   proxy: { location: 'fr' },
-  meta: false
+  meta: false,
+  apiKey: 'YOUR_API_TOKEN'
 }} />
 
 <Figcaption><code>geolocation.microlink.io</code> returns the origin IP and country seen by the server — useful to confirm the request is routing through the right region.</Figcaption>

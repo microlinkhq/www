@@ -9,7 +9,7 @@ import { Link } from 'components/elements/Link'
 import ProBadge from 'components/patterns/ProBadge/ProBadge'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
-Microlink is an API that turns any URL into structured data, screenshots, PDFs, and more. You send a URL, Microlink opens it in a [headless browser](/blog/what-is-a-headless-browser), and returns exactly what you asked for — metadata, images, documents, or custom-extracted fields — through a single HTTP GET request.
+Microlink is an API that turns any URL into structured data, screenshots, PDFs, and more. You send a URL, Microlink fetches it (rendering it in a [headless browser](/blog/what-is-a-headless-browser) by default), and returns exactly what you asked for — metadata, images, documents, or custom-extracted fields — through a single HTTP GET request.
 
 <MultiCodeEditorInteractive height={120} mqlCode={{ url: 'https://github.com/microlinkhq' }} />
 
@@ -82,7 +82,7 @@ Use `data` rules to pull exactly the fields you need from any page:
   }
 }} />
 
-<Figcaption>Define what you want with CSS selectors. Microlink renders the page in a real browser first, so JavaScript-heavy sites work too.</Figcaption>
+<Figcaption>Define what you want with CSS selectors. Microlink renders the page in a real browser by default, so JavaScript-heavy sites work too.</Figcaption>
 
 ### Generate a PDF
 
@@ -143,7 +143,7 @@ Microlink is not the best fit for every scenario:
 Every Microlink request follows the same lifecycle:
 
 1. **You send a URL** plus optional parameters via HTTP GET.
-2. **Microlink opens the page** in a headless browser (Chromium), handling JavaScript, redirects, and rendering.
+2. **Microlink fetches the page**, rendering it in a headless browser (Chromium) by default, or with a plain HTTP fetch for media and PDF URLs, sites known to serve full HTML, or `prerender: false`.
 3. **The API executes your request** — metadata extraction, screenshot capture, data rules, functions, or any combination.
 4. **Assets are stored on a CDN** and cached according to the TTL you configure.
 5. **You get a JSON response** with the results, or a direct asset response if you use `embed`.
@@ -196,7 +196,7 @@ Agents that call URLs directly get blocked by CAPTCHAs, IP rate limits, and bot-
 
 ### Save tokens with Markdown
 
-Feeding raw HTML to an LLM is expensive and noisy — a typical page is 80%+ markup, scripts, and styling that carries no useful information. Convert the page to clean Markdown instead and send only the content the model needs:
+Feeding raw HTML to an LLM is expensive and noisy — most of a typical page is markup, scripts, and styling that carries no useful information. Convert the page to clean Markdown instead and send only the content the model needs:
 
 <MultiCodeEditorInteractive height={300} mqlCode={{
   url: 'https://example.com',
@@ -243,7 +243,7 @@ Instead of asking the LLM to parse HTML, extract exactly the fields the agent ne
 | Without Microlink | With Microlink |
 |-------------------|----------------|
 | Agent fetches HTML, gets blocked by CAPTCHA | Automatic proxy resolution bypasses anti-bot shields |
-| Raw HTML eats thousands of tokens per page | Markdown keeps the content and drops the markup |
+| Raw HTML eats thousands of tokens per page | Markdown keeps the content and cuts about 80% of the tokens |
 | Agent cannot see visual content | Screenshot gives the model a visual snapshot |
 | LLM parses messy HTML, hallucinates structure | Structured JSON extraction returns exact fields |
 | You manage headless browsers, proxies, and retries | One HTTP GET call, zero infrastructure |
@@ -255,10 +255,10 @@ Every response is cached on a global CDN. You control freshness with two paramet
 | Parameter | What it does | Default |
 |-----------|-------------|---------|
 | `ttl` <ProBadge /> | How long the cached response is considered fresh | 24 hours |
-| `staleTtl` <ProBadge /> | How long a stale response can be served while Microlink refreshes it in the background | 0 |
-| `force` <ProBadge /> | Bypass the cache entirely and generate a fresh response | `false` |
+| `staleTtl` <ProBadge /> | The window at the end of the ttl in which the cached response is served while Microlink refreshes it in the background | `false` |
+| `force` | Bypass the cache entirely and generate a fresh response | `false` |
 
-For most production use cases, the best setup is `ttl: '1d'` with `staleTtl: 0` — the user always gets an instant response, and Microlink refreshes the cache in the background.
+For most production use cases, the best setup is `ttl: '1d'` with `staleTtl: '1h'`: a request in the last hour of the day gets an instant response while Microlink refreshes the cache in the background.
 
 See <Link href='/docs/guides/common/caching' children='caching patterns' /> for the full strategy.
 

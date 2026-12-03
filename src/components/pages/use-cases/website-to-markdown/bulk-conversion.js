@@ -27,7 +27,7 @@ export const CONTENT = {
     steps: [
       {
         label: '1 · Convert a batch with a bounded pool',
-        sdk: "const pool = async (items, limit, worker) => {\n  const results = []\n  let cursor = 0\n  const run = async () => {\n    while (cursor < items.length) {\n      const index = cursor++\n      results[index] = await worker(items[index])\n    }\n  }\n  await Promise.all(Array.from({ length: limit }, run))\n  return results\n}\n\nconst documents = await pool(urls, 25, url =>\n  microlink.markdown(url, {\n    selector: 'main',\n    meta: false,\n    ttl: '7d',\n    staleTtl: 0,\n    retry: 3\n  })\n)",
+        sdk: "const pool = async (items, limit, worker) => {\n  const results = []\n  let cursor = 0\n  const run = async () => {\n    while (cursor < items.length) {\n      const index = cursor++\n      results[index] = await worker(items[index])\n    }\n  }\n  await Promise.all(Array.from({ length: limit }, run))\n  return results\n}\n\nconst documents = await pool(urls, 25, url =>\n  microlink.markdown(url, {\n    selector: 'main',\n    meta: false,\n    ttl: '7d',\n    staleTtl: '1d',\n    retry: 3\n  })\n)",
         note: 'Twenty-five workers pull from the list until it is empty, and each call resolves to the Markdown of the main element. The pool protects your memory and the target site; Microlink itself does not throttle.'
       },
       {
@@ -43,7 +43,7 @@ export const CONTENT = {
             data: { markdown: { selector: 'main', attr: 'markdown' } },
             meta: false,
             ttl: '7d',
-            staleTtl: 0
+            staleTtl: '1d'
           },
           pro: true
         },
@@ -99,7 +99,7 @@ export const CONTENT = {
       {
         kicker: 'Stale-while-revalidate',
         title: 'Re-indexing reads the cache and refreshes behind it.',
-        body: 'With staleTtl at 0, every request returns the cached Markdown immediately and triggers a background refresh. The index stays fresh without waiting on a render per URL, and the cached reads are not deducted from your quota.',
+        body: 'With staleTtl at 1d on a 7d ttl, a request in the last day returns the cached Markdown immediately and triggers a background refresh. The index stays fresh without waiting on a render per URL, and the cached reads are not deducted from your quota.',
         note: 'Pick ttl by how often the source changes: an hour or less for feeds, one to seven days for blogs and docs, the 31-day maximum for stable references.'
       },
       {
