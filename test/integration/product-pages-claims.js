@@ -4,7 +4,6 @@ import { describe, expect, test } from 'vitest'
 
 const DATED_RECORDS = [
   'src/content/blog/',
-  'src/content/changelog/',
   'src/content/fragments/changelog.md'
 ]
 
@@ -93,14 +92,12 @@ const UNBACKED_CLAIMS = {
   ]
 }
 
-const toProse = source =>
-  source
-    .replace(/<\/?[A-Za-z][^>]*>/g, '')
-    .replace(/\{' '\}/g, ' ')
-    .replace(/\*\*/g, '')
-    .replace(/\s+/g, ' ')
+const RENDERED_SPACE = /\{' '\}|&nbsp;|\\u00a0|\s+/g
 
-const toFlat = source => source.replace(/\{' '\}/g, ' ').replace(/\s+/g, ' ')
+const toFlat = source => source.replace(RENDERED_SPACE, ' ')
+
+const toProse = source =>
+  toFlat(source.replace(/<\/?[A-Za-z][^>]*>/g, '').replace(/\*\*/g, ''))
 
 const unbackedClaims = source => {
   const texts = [toProse(source), toFlat(source)]
@@ -116,7 +113,7 @@ const SOURCES = execFileSync('git', ['ls-files', '-z', '--', 'src'], {
   encoding: 'utf8'
 })
   .split('\0')
-  .filter(file => /\.(jsx?|md)$/.test(file))
+  .filter(Boolean)
   .filter(file => !DATED_RECORDS.some(record => file.startsWith(record)))
   .map(file => ({ file, source: fs.readFileSync(file, 'utf8') }))
 
@@ -201,6 +198,8 @@ describe('the unbacked claim check', () => {
     'Clean markdown with 80% fewer tokens than raw HTML.',
     '5x more content per context window',
     'Begin monitoring web performance immediately.',
+    'Clean markdown with 80%&nbsp;fewer tokens than raw HTML.',
+    'Clean markdown with 80%\\u00a0fewer tokens than raw HTML.',
     'Available for React, Vue, and Vanilla JavaScript.',
     'The `<Microlink>` React, Vue, or Vanilla component',
     'npm install @microlink/vue',
