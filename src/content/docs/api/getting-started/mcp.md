@@ -45,7 +45,7 @@ Once you've added the MCP to your favorite LLM client, try asking it to take a s
 ### Read pages and find data
 
 - **microlink_search**: Search Google and get structured results. It requires an API key.
-- **microlink_markdown**, **microlink_html**, **microlink_text**: Convert a page to Markdown, HTML, or plain text.
+- **microlink_markdown**, **microlink_html**, **microlink_text**: Convert a page to Markdown, HTML, or plain text. `microlink_markdown` also takes `exclude`, `toc`, `images` and `links` to trim the output, as the [markdown method](/docs/sdk/methods/markdown) does.
 - **microlink_metadata**: Get a page's normalized metadata, such as its title, description, image, and author.
 - **microlink_logo**: Get the brand logo for a URL.
 - **microlink_links**, **microlink_images**, **microlink_videos**, **microlink_audios**, **microlink_emails**: Get every matching item on a page.
