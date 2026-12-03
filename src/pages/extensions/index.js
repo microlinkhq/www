@@ -111,8 +111,8 @@ const Hero = () => (
           </Heading>
           <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
             Capture screenshots, convert web pages to PDF, and debug link
-            previews without leaving your browser — powered by the same
-            Microlink API that processes millions of requests per week.
+            previews without leaving your browser. Powered by the same Microlink
+            API that processes millions of requests per week.
           </Text>
           <Caps
             as='p'
@@ -342,8 +342,8 @@ const ExtensionCard = ({ extension }) => {
           Runs on the{' '}
           <Link href={apiHref} css={theme({ position: 'relative', zIndex: 2 })}>
             {category}
-          </Link>{' '}
-          — call the same endpoint from your own code.
+          </Link>
+          . Call the same endpoint from your own code.
         </Text>
         <Box css={theme({ mt: 'auto', pt: 2 })}>
           <ArrowLink
@@ -495,7 +495,7 @@ const ApiBand = () => (
               maxWidth: layout.small
             })}
           >
-            Every extension is a thin client over the Microlink API — the same
+            Every extension is a thin client over the Microlink API: the same
             endpoints you can call from your own code, served by the same
             infrastructure paying customers rely on.
           </Text>
@@ -591,7 +591,7 @@ const ClosingCta = () => (
           mx: 'auto'
         })}
       >
-        Every extension is free on the Chrome Web Store — install in seconds, no
+        Every extension is free on the Chrome Web Store. Install in seconds, no
         account needed, first result one click away.
       </Text>
       <Flex
@@ -618,8 +618,8 @@ const ClosingCta = () => (
       </Flex>
       {PENDING_EXTENSIONS.map(({ slug, name, href }) => (
         <Text key={slug} css={theme({ pt: 3, fontSize: 1, color: 'black60' })}>
-          {name} is pending review on the Chrome&nbsp;Web&nbsp;Store —{' '}
-          <Link href={href}>see what&apos;s coming</Link>.
+          {name} is pending review on the Chrome&nbsp;Web&nbsp;Store.{' '}
+          <Link href={href}>See what&apos;s coming</Link>.
         </Text>
       ))}
       <Text css={theme({ pt: [3, 3, 4, 4], fontSize: 1, color: 'black60' })}>
@@ -647,7 +647,7 @@ const ExtensionsIndexPage = () => (
 export const Head = () => (
   <Meta
     title='Extensions: Microlink in your browser'
-    description='Official Microlink browser extensions — capture website screenshots, convert web pages to PDF in bulk, and debug link previews, straight from Chrome’s side panel.'
+    description='Official Microlink browser extensions: capture website screenshots, convert web pages to PDF in bulk, and debug link previews, straight from Chrome’s side panel.'
     schemaType='WebPage'
   />
 )

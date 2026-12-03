@@ -33,7 +33,7 @@ export const PLATFORMS = [
     icon: Chrome,
     label: 'Chrome extensions',
     description:
-      'Native side-panel extensions that bring the Microlink API into your browser — no tabs, no context switching.'
+      'Native side-panel extensions that bring the Microlink API into your browser. No tabs, no context switching.'
   }
 ]
 
@@ -52,7 +52,7 @@ export const EXTENSIONS = [
       highlight: 'pink5'
     },
     blurb:
-      'Capture, annotate, and download website screenshots from Chrome’s side panel — single URLs or batches of 50, with social-ready frames.',
+      'Capture, annotate, and download website screenshots from Chrome’s side panel, single URLs or batches of 50, with social-ready frames.',
     highlights: [
       'Up to 50 URLs per batch',
       'Annotate before saving',
@@ -79,7 +79,7 @@ export const EXTENSIONS = [
       highlight: 'violet5'
     },
     blurb:
-      'Convert websites to PDF in bulk — paste up to 100 links, pick paper format and margins, and download every document as a single ZIP.',
+      'Convert websites to PDF in bulk: paste up to 100 links, pick paper format and margins, and download every document as a single ZIP.',
     highlights: [
       'Up to 100 URLs per batch',
       'Paper format & margins',
@@ -106,7 +106,7 @@ export const EXTENSIONS = [
       highlight: 'grape5'
     },
     blurb:
-      'Debug how any URL unfurls — score its sharing and SEO metadata, preview the link card across 8 platforms, and copy ready-to-paste fix tags.',
+      'Debug how any URL unfurls: score its sharing and SEO metadata, preview the link card across 8 platforms, and copy ready-to-paste fix tags.',
     highlights: [
       '17 sharing & SEO checks',
       '8 platform previews',

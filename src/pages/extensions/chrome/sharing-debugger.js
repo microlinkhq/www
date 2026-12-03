@@ -112,8 +112,8 @@ const Hero = () => (
             css={theme({ pt: [3, 3, 4, 4], maxWidth: layout.normal })}
           >
             <b>Microlink: Sharing Debugger</b> lives in Chrome&apos;s side
-            panel. Point it at any URL — or the tab you&apos;re reading — and
-            get sharing and SEO scores in seconds, link previews for
+            panel. Point it at any URL (or the tab you&apos;re reading) and get
+            sharing and SEO scores in seconds, link previews for
             8&nbsp;platforms, and copy-ready tags that fix every issue. Powered
             by the <Link href='/metadata'>Microlink Metadata API</Link>.
           </Text>
@@ -183,13 +183,13 @@ const WhatItDoes = () => (
         From blank cards to perfect previews
       </Subhead>
       <Text as='p' css={theme({ pb: 4 })}>
-        You ship a page, paste the link in Slack, and the card comes up blank —
+        You ship a page, paste the link in Slack, and the card comes up blank:
         wrong title, missing image, stale description. Every platform reads your
         metadata differently, and the first time you find out is usually in
         front of your audience. This extension checks the page the way crawlers
-        do: it resolves the live metadata through the Microlink API — the
+        do: it resolves the live metadata through the Microlink API (the
         normalized title, description, image, publisher, logo, language, author,
-        date, and canonical URL a crawler actually ends up with — then runs 17
+        date, and canonical URL a crawler actually ends up with), then runs 17
         checks across two lenses. Sharing covers title and description length,
         image presence, resolution and aspect ratio, HTTPS, publisher, and logo.
         SEO covers title and description length, language, canonical and
@@ -199,7 +199,7 @@ const WhatItDoes = () => (
       <Text as='p' css={theme({ pb: 4 })}>
         Each category gets a score, every check comes back as a pass, info,
         warning, or error, and the preview pane renders the card WhatsApp,
-        Facebook, Google, Telegram, LinkedIn, X, Discord, and Slack will show —
+        Facebook, Google, Telegram, LinkedIn, X, Discord, and Slack will show,
         so you can fix the tags before anyone sees them broken. A Raw Metadata
         panel keeps the full normalized API response one click away, so you can
         see exactly what a crawler resolves before you write a single tag.
@@ -208,7 +208,7 @@ const WhatItDoes = () => (
         The scores are arithmetic, not opinion. Each lens starts at 100 and
         loses 22 points per error, 10 per warning, and 4 per info finding; the
         overall score is the average of the two. In the panel, 85 and above
-        reads green, 65 and above amber, anything lower red — a number you can
+        reads green, 65 and above amber, anything lower red. A number you can
         act on, and the same number every time you re-run the check.
       </Text>
     </SectionInner>
@@ -224,17 +224,17 @@ const FEATURES = [
   {
     icon: Eye,
     title: '8 platform previews',
-    body: 'See the card WhatsApp, Facebook, Google, Telegram, LinkedIn, X, Discord, and Slack will render for your URL — before you share the link anywhere.'
+    body: 'See the card WhatsApp, Facebook, Google, Telegram, LinkedIn, X, Discord, and Slack will render for your URL, before you share the link anywhere.'
   },
   {
     icon: PanelLeft,
     title: 'Keeps up as you browse',
-    body: 'The side panel stays open while you move around. Switch tabs and Use Tab follows you, so auditing a whole site is paste, read, fix, next page — never reopening anything.'
+    body: 'The side panel stays open while you move around. Switch tabs and Use Tab follows you, so auditing a whole site is paste, read, fix, next page. Nothing to reopen.'
   },
   {
     icon: Code,
     title: 'Copy-ready fix tags',
-    body: 'Every error and warning ships the exact HTML tag that fixes it — Open Graph and Twitter Card variants together. Copy the snippet, paste it into your page, and re-run the check to confirm the card is right.'
+    body: 'Every error and warning ships the exact HTML tag that fixes it, with Open Graph and Twitter Card variants together. Copy the snippet, paste it into your page, and re-run the check to confirm the card is right.'
   },
   {
     icon: Cpu,
@@ -244,7 +244,7 @@ const FEATURES = [
   {
     icon: FileText,
     title: 'The raw metadata, one click away',
-    body: 'Expand Raw Metadata to read the full normalized JSON the API returned for your URL — the same payload you get from the Metadata API when you call it from your own code.'
+    body: 'Expand Raw Metadata to read the full normalized JSON the API returned for your URL: the same payload you get from the Metadata API when you call it from your own code.'
   }
 ]
 
@@ -291,7 +291,7 @@ const HowItWorks = () => (
           number={1}
           kicker='Point it at a URL'
           title='Open the side panel on any page.'
-          body='Click the extension icon and Chrome opens the side panel next to whatever you are reading. Paste a URL or hit Use Tab to analyze the current page — the extension pulls its live metadata through the Microlink API.'
+          body='Click the extension icon and Chrome opens the side panel next to whatever you are reading. Paste a URL or hit Use Tab to analyze the current page. The extension pulls its live metadata through the Microlink API.'
           visual={<SharingDebuggerStepUrlMini />}
         />
         <StepCard
@@ -299,7 +299,7 @@ const HowItWorks = () => (
           number={2}
           kicker='Read the verdict'
           title='Three scores, every check explained.'
-          body='Overall, Sharing, and SEO scores land in seconds, with every check listed as a pass, info, warning, or error — and the passed ones collapsed behind a count until you want them. Flip through the preview pane to see the exact card each platform will render.'
+          body='Overall, Sharing, and SEO scores land in seconds, with every check listed as a pass, info, warning, or error, and the passed ones collapsed behind a count until you want them. Flip through the preview pane to see the exact card each platform will render.'
           visual={<SharingDebuggerStepScoreMini />}
         />
         <StepCard
@@ -307,7 +307,7 @@ const HowItWorks = () => (
           number={3}
           kicker='Copy the fix'
           title='Exact tags, ready to paste.'
-          body='Every error and warning ships with the HTML tag that fixes it — copy a single tag, or copy the panel’s LLM fix prompt and let your coding agent apply every change, asking your permission at each step. Re-run the check to confirm the card is fixed.'
+          body='Every error and warning ships with the HTML tag that fixes it. Copy a single tag, or copy the panel’s LLM fix prompt and let your coding agent apply every change, asking your permission at each step. Re-run the check to confirm the card is fixed.'
           visual={<SharingDebuggerStepFixMini />}
         />
       </Flex>
@@ -326,7 +326,7 @@ const Pricing = () => (
       </Subhead>
       <Text as='p' css={theme({ pb: 3 })}>
         The extension is free and includes{' '}
-        <b>{KEYLESS_REQUESTS_PER_DAY} checks per day</b> — no account, no credit
+        <b>{KEYLESS_REQUESTS_PER_DAY} checks per day</b>. No account, no credit
         card. It runs on the same infrastructure that extracts structured
         metadata from millions of URLs every week for paying customers.
       </Text>
@@ -355,7 +355,7 @@ const SharingDebuggerExtensionPage = () => (
         accent={ACCENT}
         headlinePrefix='Ready to debug'
         headlineAccent='every link you ship'
-        body='The extension runs on the Microlink Metadata API — the same endpoint you can call from your own code to turn any URL into structured, normalized metadata.'
+        body='The extension runs on the Microlink Metadata API, the same endpoint you can call from your own code to turn any URL into structured, normalized metadata.'
         href='/metadata'
         label='Explore the Metadata API'
       />
@@ -365,7 +365,7 @@ const SharingDebuggerExtensionPage = () => (
 
 export const Head = () => (
   <Meta
-    title='Sharing Debugger Chrome Extension — Fix Link Previews & SEO'
+    title='Sharing Debugger Chrome Extension: Fix Link Previews & SEO'
     noSuffix
     description='Debug sharing and SEO metadata from Chrome’s side panel. Score any URL, preview its link card across 8 platforms, and copy ready-to-paste fix tags. Free.'
     schemaType='SoftwareApplication'
@@ -376,7 +376,7 @@ export const Head = () => (
         '@id': 'https://microlink.io/extensions/chrome/sharing-debugger',
         name: 'Microlink: Sharing Debugger',
         description:
-          'Chrome extension that debugs social sharing and SEO metadata — score any URL, preview its link card across 8 platforms, and copy ready-to-paste fix tags, powered by Microlink.',
+          'Chrome extension that debugs social sharing and SEO metadata: score any URL, preview its link card across 8 platforms, and copy ready-to-paste fix tags, powered by Microlink.',
         url: 'https://microlink.io/extensions/chrome/sharing-debugger',
         installUrl: SHARING_DEBUGGER_EXTENSION_URL,
         applicationCategory: 'BrowserApplication',
@@ -402,7 +402,7 @@ export const Head = () => (
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'EUR',
-          description: `Free to install — ${KEYLESS_REQUESTS_PER_DAY} checks per day included, no account required`
+          description: `Free to install. ${KEYLESS_REQUESTS_PER_DAY} checks per day included, no account required`
         }
       }
     ]}
