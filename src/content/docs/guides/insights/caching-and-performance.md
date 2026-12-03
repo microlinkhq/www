@@ -52,16 +52,16 @@ Lighthouse reports rarely change minute-to-minute. Use `ttl` to cache the result
     },
     meta: false,
     ttl: '1d',
-    staleTtl: 0,
+    staleTtl: '1h',
     apiKey: 'YOUR_API_TOKEN'
   }}
 />
 
-<Figcaption>Cache the Lighthouse report for a day. <code>staleTtl: 0</code> means the next request after expiration immediately returns the stale copy while refreshing in the background.</Figcaption>
+<Figcaption>Cache the Lighthouse report for a day. <code>staleTtl: '1h'</code> means a request in the last hour of that day immediately returns the cached copy while refreshing in the background.</Figcaption>
 
 | Pattern | TTL | staleTtl | Best for |
 |---------|-----|----------|----------|
-| Daily monitoring dashboard | `'1d'` | `0` | Scheduled checks that tolerate day-old data |
+| Daily monitoring dashboard | `'1d'` | `'1h'` | Scheduled checks that tolerate day-old data |
 | Weekly audit reports | `'7d'` | `'1d'` | Low-frequency reporting |
 | On-demand one-off checks | omit | omit | Fresh results every time |
 
@@ -92,7 +92,7 @@ Check these response headers to confirm the request behaved as expected:
 
 | Header | What it tells you |
 |--------|-------------------|
-| `x-cache-status` | `HIT` (served from cache), `MISS` (fresh), or `BYPASS` (force) |
+| `x-cache-status` | `HIT` (served from cache), `STALE` (cached, refreshing in the background), `MISS` (fresh), or `BYPASS` (force) |
 | `x-cache-ttl` | The effective cache lifetime in milliseconds |
 | `x-fetch-mode` | Whether the request was fetched, prerendered, or proxy-backed |
 | `x-response-time` | The total request duration |

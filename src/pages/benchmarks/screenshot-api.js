@@ -1327,13 +1327,14 @@ const WhyLatencyMatters = () => (
         })}
       >
         <Link href='/screenshot'>Microlink</Link> is built to keep this cycle as
-        tight as physically possible. It includes a built-in{' '}
-        <Link href='/docs/api/parameters/proxy'>proxy layer</Link> that handles
-        IP rotation and mitigates{' '}
+        tight as physically possible. With an API key, a built-in{' '}
+        <Link href='/docs/api/parameters/proxy'>proxy layer</Link> retries page
+        HTML hit by{' '}
         <Link href='/blog/antibot-detection-at-scale'>anti-bot blocking</Link>{' '}
-        (403s, CAPTCHAs) out-of-the-box. This ensures your agents get reliable
-        access to target URLs without you having to maintain complex, failing
-        proxy&nbsp;pools.
+        (403s, CAPTCHAs) automatically; for screenshots, set{' '}
+        <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>.
+        This gets your agents reliable access to target URLs without you having
+        to maintain complex, failing proxy&nbsp;pools.
       </Text>
       <Subhead
         forwardedAs='h3'

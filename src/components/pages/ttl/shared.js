@@ -33,7 +33,7 @@ export const OVERVIEW = {
     'Cache hits are free and return instantly — no browser boots',
     "Humanized durations: '1d', '12h', '30m' — no raw seconds",
     'staleTtl serves stale-while-revalidate for zero-latency refreshes',
-    'x-cache-status header tells you HIT or MISS on every response',
+    'x-cache-status header reports HIT, STALE, MISS or BYPASS on every response',
     'Works on every product — screenshot, markdown, extract, run'
   ]
 }
@@ -56,7 +56,8 @@ export const PARAMS = {
     {
       name: 'x-cache-status',
       type: 'response header',
-      description: 'HIT or MISS — tells you whether the cache served the call.',
+      description:
+        'HIT, STALE, MISS or BYPASS: whether and how the cache served the call.',
       href: '/docs/api/parameters/ttl'
     },
     {
@@ -151,11 +152,11 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'What is staleTtl?',
-    text: 'staleTtl enables stale-while-revalidate: once the ttl expires, the cached value is still served immediately while a fresh response is fetched in the background, so callers never wait on a render.'
+    text: 'staleTtl enables stale-while-revalidate: a request in the last stretch of the ttl (the staleTtl window) gets the cached value immediately while a fresh response is fetched in the background, so callers never wait on a render.'
   },
   {
     question: 'How do I know if a response was cached?',
-    text: 'Every response carries an x-cache-status header set to HIT or MISS, so you can confirm whether the cache served the call and measure your hit rate.'
+    text: 'Every response carries an x-cache-status header set to HIT, STALE (cached, refreshing in the background), MISS, or BYPASS when force is set, so you can confirm whether the cache served the call and measure your hit rate.'
   },
   {
     question: 'Can I bypass the cache when I need fresh data?',

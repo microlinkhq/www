@@ -117,7 +117,7 @@ async function regionalEmbed (region) {
 }
 ```
 
-Render the resulting URL into your `<meta property="og:image">` for that locale. Pair with `ttl: '1d'` and `staleTtl: 0` so each region's variant stays warm. See <Link href='/docs/guides/common/proxy#geolocation-target-region-specific-content' children='geolocation patterns' />.
+Render the resulting URL into your `<meta property="og:image">` for that locale. Pair with `ttl: '1d'` and `staleTtl: '1h'` so each region's variant refreshes in the background before it expires. See <Link href='/docs/guides/common/proxy#geolocation-target-region-specific-content' children='geolocation patterns' />.
 
 ## When private embeds still fail
 

@@ -62,7 +62,7 @@ export const CONTENT = {
       },
       {
         label: '3 · Add a frame and a longer cache',
-        sdk: "const { url } = await microlink.screenshot('https://your-site.com/blog/post', {\n  viewport: { width: 1200, height: 630 },\n  overlay: { browser: 'dark', background: '#0473e4' },\n  ttl: '7d',\n  staleTtl: 0\n})",
+        sdk: "const { url } = await microlink.screenshot('https://your-site.com/blog/post', {\n  viewport: { width: 1200, height: 630 },\n  overlay: { browser: 'dark', background: '#0473e4' },\n  ttl: '7d',\n  staleTtl: '1d'\n})",
         note: 'overlay composes a browser frame over a background, as in the [browser frame recipe](/use-cases/website-screenshot/browser-frame). ttl and staleTtl need an API key (the free one works), so run this from your backend or send the same options through your own proxy.'
       }
     ],

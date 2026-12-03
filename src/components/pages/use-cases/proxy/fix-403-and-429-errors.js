@@ -45,15 +45,15 @@ export const CONTENT = {
         label: '2 · Hit the target less often',
         sdk: `const page = await microlink.metadata('https://example.com/pricing', {
   ttl: '1d',
-  staleTtl: 0
+  staleTtl: '1h'
 })`,
-        note: 'ttl keeps the response for a day and staleTtl: 0 serves the cached copy while a fresh one is fetched in the background. Cache hits never reach the target site and never count toward your quota.'
+        note: 'ttl keeps the response for a day, and staleTtl at 1h serves the cached copy in its last hour while a fresh one is fetched in the background. Cache hits never reach the target site and never count toward your quota.'
       },
       {
         label: '3 · The same request as a URL',
         request: {
           url: 'https://example.com/pricing',
-          params: { ttl: '1d', staleTtl: 0, retry: 3 },
+          params: { ttl: '1d', staleTtl: '1h', retry: 3 },
           pro: true
         },
         note: 'Sent to pro.microlink.io with your x-api-key header, the request needs no proxy parameter. The payload includes statusCode, the HTTP status the target answered with.'

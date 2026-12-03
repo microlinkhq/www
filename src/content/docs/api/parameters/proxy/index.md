@@ -35,7 +35,7 @@ x-pricing-plan: pro
 x-fetch-mode: prerender-proxy
 x-cache-ttl: 86400000
 x-request-id: iad:2eb66538-0a16-4c56-b613-511d99507c9f
-x-cache-status: BYPASS
+x-cache-status: MISS
 cache-control: public, must-revalidate, max-age=0
 x-fetch-time: 0ms
 ```

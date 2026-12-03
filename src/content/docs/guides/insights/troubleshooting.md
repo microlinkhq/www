@@ -3,6 +3,10 @@ title: 'Insights: Troubleshooting'
 description: 'Debug missing or wrong Insights results. Fix empty analyses, timing issues, timeouts, wrong page variants, and blocked sites.'
 ---
 
+import {
+  FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
+  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+} from 'helpers/plan-timeouts'
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
@@ -41,10 +45,10 @@ If the output is still wrong, switch to a single analysis and add `waitUntil` pl
 
 ## The request is too slow or times out
 
-If you hit `ETIMEOUT` or `EBRWSRTIMEOUT`, reduce the amount of work before you simply raise `timeout`:
+If you hit `ETIMEOUT` or `EBRWSRTIMEOUT`, reduce the amount of work. The default `timeout` is already your plan's maximum ({FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s free, {PRO_PLAN_REQUEST_TIMEOUT_SECONDS}s paid); raising it is not possible, lowering it fails faster:
 
 <MultiCodeEditorInteractive
-  height={260}
+  height={240}
   mqlCode={{
     url: 'https://vercel.com',
     insights: {
@@ -52,12 +56,11 @@ If you hit `ETIMEOUT` or `EBRWSRTIMEOUT`, reduce the amount of work before you s
       lighthouse: true
     },
     meta: false,
-    retry: 3,
-    timeout: '20s'
+    retry: 3
   }}
 />
 
-<Figcaption>Increase timeout only after removing unnecessary analysis and rendering work.</Figcaption>
+<Figcaption>Retry only after removing unnecessary analysis and rendering work.</Figcaption>
 
 The most effective fixes are:
 
@@ -103,20 +106,20 @@ Some common errors point directly to setup issues:
 
 - `EAUTH` — the API key is missing or invalid.
 - `EPRO` — you sent `x-api-key` to `api.microlink.io` instead of `pro.microlink.io`.
-- `EHEADERS` — `headers` requires a <ProBadge /> plan.
+- `EHEADERS` — `headers` requires an API key, the free one works.
 - `EPROXY`: `proxy` requires an API key, and the free one works.
-- `ETTL` or `ESTTL` — configurable cache parameters require a <ProBadge /> plan.
+- `ETTL` or `ESTTL` — configurable cache parameters require an API key, the free one works.
 - `ERATE` — you reached the free-tier or plan quota limit.
 
 ## Useful headers while debugging
 
 Open the response headers view in the interactive editor and look for:
 
-- `x-cache-status` — whether the response was a `MISS`, `HIT`, or `BYPASS`
+- `x-cache-status` — whether the response was a `MISS`, `HIT`, `STALE`, or `BYPASS`
 - `x-cache-ttl` — the effective cache lifetime
 - `x-fetch-mode` — whether the request was fetched, prerendered, or proxy-backed
 - `x-fetch-time` — time spent fetching and rendering
-- `x-pricing-plan` — whether the request ran on the free or Pro plan
+- `x-pricing-plan` — `pro` for any request with an API key (free key included), `free` without one
 - `x-response-time` — the total request duration
 
 These headers usually tell you whether the problem is caching, rendering, auth, or target-site protection.

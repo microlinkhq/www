@@ -81,8 +81,9 @@ export const PARAMS = {
     },
     {
       name: 'proxy',
-      type: 'boolean | string',
-      description: 'Automatic or BYO proxy when the target blocks the request.',
+      type: 'string | object',
+      description:
+        '{ location } to pin a country, or { url } for your own proxy. Leave it out for automatic retries on page HTML.',
       href: '/docs/api/parameters/proxy'
     },
     {
