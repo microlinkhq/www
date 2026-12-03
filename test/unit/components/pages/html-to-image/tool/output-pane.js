@@ -1,5 +1,6 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { ServerLocation } from '@gatsbyjs/reach-router'
 import { ThemeProvider } from 'styled-components'
 import { describe, expect, test } from 'vitest'
 
@@ -9,7 +10,12 @@ import {
   describeImage,
   fitScale,
   OutputPane,
-  statusMessage
+  PREVIEW_HEIGHT_SOURCE,
+  listenForPreviewHeight,
+  previewFrameHeight,
+  readPreviewHeight,
+  statusMessage,
+  withContentHeightProbe
 } from '../../../../../../src/components/pages/html-to-image/tool/output-pane'
 
 const STAGE = { width: 600, height: 500 }
@@ -43,6 +49,57 @@ describe('fitScale', () => {
     expect(
       fitScale({ width: 1200, height: 630 }, { width: 600, height: 0 })
     ).toBe(0.5)
+  })
+})
+
+describe('previewFrameHeight', () => {
+  test('uses the measured document once fit height has a number', () => {
+    expect(previewFrameHeight(true, 900, 630)).toBe(900)
+  })
+
+  test('keeps the preset until a measurement arrives, and whenever fit height is off', () => {
+    expect(previewFrameHeight(true, null, 630)).toBe(630)
+    expect(previewFrameHeight(false, 900, 630)).toBe(630)
+  })
+})
+
+describe('listenForPreviewHeight', () => {
+  test('listens only while fit height is on', () => {
+    expect(listenForPreviewHeight(true)).toBe(true)
+    expect(listenForPreviewHeight(false)).toBe(false)
+  })
+})
+
+describe('readPreviewHeight', () => {
+  const frame = {}
+  const message = height => ({
+    source: frame,
+    data: { source: PREVIEW_HEIGHT_SOURCE, height }
+  })
+
+  test('reads a height posted by the preview frame', () => {
+    expect(readPreviewHeight(message(240.2), frame)).toBe(241)
+  })
+
+  test('ignores another window, another source, and a non positive height', () => {
+    expect(readPreviewHeight(message(240), {})).toBeNull()
+    expect(
+      readPreviewHeight(
+        { source: frame, data: { source: 'other', height: 240 } },
+        frame
+      )
+    ).toBeNull()
+    expect(readPreviewHeight(message(0), frame)).toBeNull()
+    expect(readPreviewHeight(message(Number.NaN), frame)).toBeNull()
+  })
+})
+
+describe('withContentHeightProbe', () => {
+  test('adds the height probe before a body close, or after a fragment', () => {
+    expect(withContentHeightProbe('<body><p>Hi</p></body>')).toContain(
+      '</script></body>'
+    )
+    expect(withContentHeightProbe('<p>Hi</p>')).toContain(PREVIEW_HEIGHT_SOURCE)
   })
 })
 
@@ -100,32 +157,68 @@ describe('OutputPane', () => {
   const render = props =>
     renderToStaticMarkup(
       createElement(
-        ThemeProvider,
-        { theme: themeSpec },
-        createElement(OutputPane, {
-          html: '<h1>Hi</h1>',
-          options: { width: 1200, height: 630, scale: 2, format: 'png' },
-          image: null,
-          error: null,
-          isLoading: false,
-          changeOption: () => {},
-          changeSize: () => {},
-          dismissError: () => {},
-          ...props
-        })
+        ServerLocation,
+        { url: '/tools/html-to-image' },
+        createElement(
+          ThemeProvider,
+          { theme: themeSpec },
+          createElement(OutputPane, {
+            html: '<h1>Hi</h1>',
+            options: { width: 1200, height: 630, scale: 2, format: 'png' },
+            image: null,
+            error: null,
+            isLoading: false,
+            changeOption: () => {},
+            changeSize: () => {},
+            dismissError: () => {},
+            ...props
+          })
+        )
       )
     )
 
   test('an error opens the shared error dialog over the preview', () => {
     const markup = render({
-      error: { code: 'EFATAL', message: 'The browser crashed.' }
+      error: { code: 'EFATAL', message: 'The browser crashed.' },
+      onRetry: () => {}
     })
     expect(markup).toContain('Live preview of your HTML')
     expect(markup).toContain('role="dialog"')
     expect(markup).toContain('aria-label="Dismiss error"')
+    expect(markup).toContain('Try again')
     expect(markup.indexOf('Live preview of your HTML')).toBeLessThan(
       markup.indexOf('role="dialog"')
     )
+  })
+
+  test('an error that should not be retried has no retry button', () => {
+    const markup = render({
+      error: { code: 'EHTMLTOOLARGE', message: 'too big' },
+      onRetry: () => {}
+    })
+    expect(markup).not.toContain('Try again')
+  })
+
+  test('a keyless rate limit offers the upgrade instead of retry', () => {
+    const markup = render({
+      error: { code: 'ERATE' },
+      onRetry: () => {}
+    })
+    expect(markup).toContain('Daily limit reached')
+    expect(markup).not.toContain('Try again')
+  })
+
+  test('fit height previews the document, not only the viewport', () => {
+    const markup = render({
+      options: {
+        width: 1200,
+        height: 630,
+        scale: 2,
+        format: 'png',
+        fullPage: true
+      }
+    })
+    expect(markup).toContain(PREVIEW_HEIGHT_SOURCE)
   })
 
   test('without an error there is no dialog', () => {

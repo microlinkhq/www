@@ -475,7 +475,7 @@ const ANNOUNCEMENT = `<style>
     position: absolute;
     top: 80px;
     left: 680px;
-    width: 600px;
+    width: 456px;
     height: 500px;
     display: flex;
     gap: 16px;

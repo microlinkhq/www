@@ -49,4 +49,12 @@ describe('html to image templates', () => {
   test.each(TEMPLATES)('$label loads nothing from the network', ({ html }) => {
     expect(html).not.toMatch(/https?:\/\/|url\(/i)
   })
+
+  test('the announcement board stays inside a 1200px frame', () => {
+    const html = TEMPLATES.find(item => item.value === 'announcement').html
+    const rule = html.match(/\.board \{[^}]+\}/)[0]
+    const left = Number(rule.match(/left:\s*(\d+)px/)[1])
+    const width = Number(rule.match(/width:\s*(\d+)px/)[1])
+    expect(left + width).toBeLessThanOrEqual(1200 - 64)
+  })
 })

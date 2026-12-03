@@ -6,6 +6,10 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 import themeSpec from '../../../../../../src/theme'
 import {
   adoptPlainCaret,
+  recordedCaret,
+  restoreCaretAfterMonaco,
+  applyMonacoHandoff,
+  showMonacoEditor,
   canReplaceHtml,
   focusOnInputError,
   generateOnShortcut,
@@ -130,6 +134,71 @@ describe('selectTemplate', () => {
     vi.stubGlobal('confirm', () => false)
     selectTemplate(null, 'receipt', onPick)
     expect(onPick).not.toHaveBeenCalled()
+  })
+})
+
+describe('recordedCaret', () => {
+  test('keeps a caret of zero when the plain editor is focused', () => {
+    const plain = { selectionStart: 0 }
+    expect(recordedCaret(plain, plain)).toBe(0)
+  })
+
+  test('returns nothing when the plain editor is missing or blurred', () => {
+    expect(recordedCaret(null, null)).toBeNull()
+    expect(recordedCaret({ selectionStart: 4 }, null)).toBeNull()
+  })
+})
+
+describe('restoreCaretAfterMonaco', () => {
+  const editorFor = () => ({
+    setPosition: vi.fn(),
+    focus: vi.fn(),
+    getModel: () => ({
+      getPositionAt: offset => ({ lineNumber: 1, column: offset + 1 })
+    })
+  })
+
+  test('restores a recorded caret, including the start of the file', () => {
+    const editor = editorFor()
+    restoreCaretAfterMonaco(editor, 0)
+    expect(editor.setPosition).toHaveBeenCalledWith({
+      lineNumber: 1,
+      column: 1
+    })
+    expect(editor.focus).toHaveBeenCalledOnce()
+  })
+
+  test('does nothing without an editor or a recorded caret', () => {
+    const editor = editorFor()
+    restoreCaretAfterMonaco(null, 4)
+    restoreCaretAfterMonaco(editor, null)
+    expect(editor.focus).not.toHaveBeenCalled()
+  })
+})
+
+describe('applyMonacoHandoff', () => {
+  const editorFor = () => ({
+    setPosition: vi.fn(),
+    focus: vi.fn(),
+    getModel: () => ({
+      getPositionAt: offset => ({ lineNumber: 1, column: offset + 1 })
+    })
+  })
+
+  test('waits until Monaco is visible, then restores and clears the handoff', () => {
+    const editor = editorFor()
+    expect(applyMonacoHandoff(false, editor, 4)).toBe(4)
+    expect(editor.focus).not.toHaveBeenCalled()
+    expect(applyMonacoHandoff(true, editor, 4)).toBeNull()
+    expect(editor.focus).toHaveBeenCalledOnce()
+  })
+})
+
+describe('showMonacoEditor', () => {
+  test('keeps Monaco after it is ready, and waits for it on a fine pointer', () => {
+    expect(showMonacoEditor(false, true)).toBe(true)
+    expect(showMonacoEditor(true, false)).toBe(true)
+    expect(showMonacoEditor(false, false)).toBe(false)
   })
 })
 

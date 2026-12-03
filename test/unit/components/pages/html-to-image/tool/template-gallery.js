@@ -63,13 +63,15 @@ describe('followTemplateLink', () => {
       throw new Error('should not ask')
     })
     vi.stubGlobal('matchMedia', () => ({ matches: true }))
+    const focus = vi.fn()
     vi.stubGlobal('document', {
-      getElementById: id => (id === 'tool' ? { scrollIntoView } : null)
+      getElementById: id => (id === 'tool' ? { scrollIntoView, focus } : null)
     })
     const event = click()
     followTemplateLink(event, 'quote', onPick)
     expect(event.preventDefault).toHaveBeenCalledOnce()
     expect(onPick).toHaveBeenCalledOnce()
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true })
     expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'auto' })
   })
 

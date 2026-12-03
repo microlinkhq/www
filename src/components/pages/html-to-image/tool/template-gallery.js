@@ -25,9 +25,9 @@ export const scrollBehavior = () =>
     : 'smooth'
 
 const scrollToTool = () => {
-  globalThis.document
-    ?.getElementById(TOOL_ID)
-    ?.scrollIntoView({ behavior: scrollBehavior() })
+  const tool = globalThis.document?.getElementById(TOOL_ID)
+  tool?.focus({ preventScroll: true })
+  tool?.scrollIntoView({ behavior: scrollBehavior() })
 }
 
 export const isPlainClick = event =>

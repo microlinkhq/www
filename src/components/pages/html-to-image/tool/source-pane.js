@@ -72,11 +72,30 @@ export const selectTemplate = (template, value, onPick) => {
   if (canReplaceHtml(template)) onPick(value)
 }
 
+export const recordedCaret = (plain, activeElement) =>
+  plain && plain === activeElement ? plain.selectionStart : null
+
 export const adoptPlainCaret = (editor, plain, activeElement) => {
-  if (!plain || plain !== activeElement) return
-  editor.setPosition(editor.getModel().getPositionAt(plain.selectionStart))
+  const offset = recordedCaret(plain, activeElement)
+  if (offset == null) return
+  editor.setPosition(editor.getModel().getPositionAt(offset))
   editor.focus()
 }
+
+export const restoreCaretAfterMonaco = (editor, offset) => {
+  if (!editor || offset == null) return
+  const plain = { selectionStart: offset }
+  adoptPlainCaret(editor, plain, plain)
+}
+
+export const applyMonacoHandoff = (monacoReady, editor, offset) => {
+  if (!monacoReady) return offset
+  restoreCaretAfterMonaco(editor, offset)
+  return null
+}
+
+export const showMonacoEditor = (wantsMonaco, monacoReady) =>
+  Boolean(wantsMonaco || monacoReady)
 
 export const focusOnInputError = (inputError, focus) => {
   if (inputError) focus()
@@ -102,17 +121,25 @@ const TemplatePicker = ({ template, onPick }) => (
 const useEditorHandle = () => {
   const plainRef = useRef(null)
   const monacoRef = useRef(null)
+  const handoffRef = useRef(null)
   const [monacoReady, setMonacoReady] = useState(false)
 
   const handleMonacoReady = useCallback(editor => {
-    adoptPlainCaret(
-      editor,
+    handoffRef.current = recordedCaret(
       plainRef.current,
       globalThis.document?.activeElement
     )
     monacoRef.current = editor
     setMonacoReady(true)
   }, [])
+
+  useEffect(() => {
+    handoffRef.current = applyMonacoHandoff(
+      monacoReady,
+      monacoRef.current,
+      handoffRef.current
+    )
+  }, [monacoReady])
 
   const focus = useCallback(() => {
     const target = monacoRef.current ?? plainRef.current
@@ -125,6 +152,7 @@ const useEditorHandle = () => {
 const Editor = ({ html, inputError, changeHtml, generate, handle }) => {
   const { handleMonacoReady } = handle
   const wantsMonaco = wantsMonacoEditor(useMounted())
+  const showMonaco = showMonacoEditor(wantsMonaco, handle.monacoReady)
 
   return (
     <>
@@ -143,7 +171,7 @@ const Editor = ({ html, inputError, changeHtml, generate, handle }) => {
           onKeyDown={generateOnShortcut(generate)}
         />
       )}
-      {wantsMonaco && (
+      {showMonaco && (
         <Box
           aria-hidden={!handle.monacoReady}
           css={theme({

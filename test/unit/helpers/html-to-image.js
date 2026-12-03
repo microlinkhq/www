@@ -199,11 +199,18 @@ describe('RENDER_FUNCTION', () => {
       require: createRequire(import.meta.url),
       Buffer
     })
-    const calls = {}
+    const calls = { viewports: [] }
+    let evaluations = 0
     const page = {
-      setViewport: viewport => (calls.viewport = viewport),
+      setViewport: viewport => {
+        calls.viewport = viewport
+        calls.viewports.push(viewport)
+      },
       setContent: html => (calls.html = html),
-      evaluate: () => {},
+      evaluate: () => {
+        evaluations += 1
+        return evaluations === 1 ? undefined : 180
+      },
       screenshot: options => (calls.screenshot = options)
     }
     await render({
@@ -217,8 +224,9 @@ describe('RENDER_FUNCTION', () => {
   test.each([true, 'true'])(
     'fits the height to the content when fullPage is %j',
     async fullPage => {
-      const { screenshot, html } = await run({ fullPage })
-      expect(screenshot.fullPage).toBe(true)
+      const { screenshot, html, viewports } = await run({ fullPage })
+      expect(screenshot.fullPage).toBe(false)
+      expect(viewports[1]).toMatchObject({ height: 180 })
       expect(html).toBe(HTML)
     }
   )
@@ -226,7 +234,9 @@ describe('RENDER_FUNCTION', () => {
   test.each([false, 'false', undefined])(
     'keeps the fixed height when fullPage is %j',
     async fullPage => {
-      expect((await run({ fullPage })).screenshot.fullPage).toBe(false)
+      const { screenshot, viewports } = await run({ fullPage })
+      expect(screenshot.fullPage).toBe(false)
+      expect(viewports).toHaveLength(1)
     }
   )
 

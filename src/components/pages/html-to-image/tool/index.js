@@ -27,12 +27,14 @@ const PaneSlot = ({ children }) => (
 export const HtmlToImageTool = () => {
   const state = useHtmlToImage()
   const handlePickTemplate = state.pickTemplate
+  const handleRetry = state.generate
 
   return (
     <>
       <Container
         as='section'
         id='tool'
+        tabIndex={-1}
         css={theme({
           px: ['16px', '25px'],
           maxWidth: ['100%', layout.normal, '1460px', '1460px'],
@@ -59,6 +61,7 @@ export const HtmlToImageTool = () => {
               changeOption={state.changeOption}
               changeSize={state.changeSize}
               dismissError={state.dismissError}
+              onRetry={handleRetry}
             />
           </PaneSlot>
         </Flex>

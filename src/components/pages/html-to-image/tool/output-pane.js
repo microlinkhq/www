@@ -18,6 +18,29 @@ import { useElementSize } from './use-element-size'
 const FORMAT_LABELS = { png: 'PNG', jpeg: 'JPG', webp: 'WebP' }
 const pixels = new Intl.NumberFormat('en-US')
 const PREVIEW_DEBOUNCE_MS = 200
+const MAX_PREVIEW_HEIGHT = 20000
+export const PREVIEW_HEIGHT_SOURCE = 'html-to-image-preview-height'
+
+export const withContentHeightProbe = html => {
+  const probe = `<script>;(() => { const height = () => { const children = [...document.body.children].filter(node => node.tagName !== 'SCRIPT'); const bottom = children.reduce((tallest, node) => Math.max(tallest, node.getBoundingClientRect().bottom + window.scrollY), 0); parent.postMessage({ source: '${PREVIEW_HEIGHT_SOURCE}', height: Math.ceil(bottom) }, '*') }; height(); window.addEventListener('load', height) })()</script>`
+  return /<\/body>/i.test(html)
+    ? html.replace(/<\/body>/i, `${probe}</body>`)
+    : `${html}${probe}`
+}
+
+export const previewFrameHeight = (fullPage, measuredHeight, presetHeight) =>
+  fullPage && measuredHeight ? measuredHeight : presetHeight
+
+export const listenForPreviewHeight = fullPage => Boolean(fullPage)
+
+export const readPreviewHeight = (event, frameWindow) => {
+  if (!frameWindow || event.source !== frameWindow) return null
+  const data = event.data
+  if (!data || data.source !== PREVIEW_HEIGHT_SOURCE) return null
+  const height = Number(data.height)
+  if (!Number.isFinite(height) || height <= 0) return null
+  return Math.min(Math.ceil(height), MAX_PREVIEW_HEIGHT)
+}
 
 export const describeImage = ({ width, height, format }) =>
   [
@@ -55,8 +78,26 @@ const useDebounced = (value, delay) => {
 
 const LivePreview = ({ html, options, bounds, isLoading }) => {
   const source = useDebounced(html, PREVIEW_DEBOUNCE_MS)
-  const { width, height } = toRenderOptions(options)
-  const scale = fitScale({ width, height }, bounds)
+  const frameRef = useRef(null)
+  const { width, height, fullPage } = toRenderOptions(options)
+  const [measuredHeight, setMeasuredHeight] = useState(null)
+
+  useEffect(() => {
+    setMeasuredHeight(null)
+  }, [source, fullPage])
+
+  useEffect(() => {
+    if (!listenForPreviewHeight(fullPage)) return undefined
+    const onMessage = event => {
+      const next = readPreviewHeight(event, frameRef.current?.contentWindow)
+      if (next) setMeasuredHeight(next)
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [fullPage, source])
+
+  const frameHeight = previewFrameHeight(fullPage, measuredHeight, height)
+  const scale = fitScale({ width, height: fullPage ? null : height }, bounds)
 
   return (
     <Box
@@ -71,14 +112,15 @@ const LivePreview = ({ html, options, bounds, isLoading }) => {
         boxShadow: 1,
         opacity: isLoading ? 0.5 : 1
       })}
-      style={{ width: width * scale, height: height * scale }}
+      style={{ width: width * scale, height: frameHeight * scale }}
     >
       <iframe
+        ref={frameRef}
         title='Live preview of your HTML'
-        srcDoc={source}
+        srcDoc={fullPage ? withContentHeightProbe(source) : source}
         sandbox='allow-scripts'
         width={width}
-        height={height}
+        height={frameHeight}
         tabIndex={-1}
         style={{
           border: 0,
@@ -131,7 +173,8 @@ export const OutputPane = ({
   isLoading,
   changeOption,
   changeSize,
-  dismissError
+  dismissError,
+  onRetry
 }) => {
   const [stageRef, bounds] = useElementSize()
   const errorModalRef = useRef(null)
@@ -188,6 +231,8 @@ export const OutputPane = ({
             error={error}
             setError={dismissError}
             errorModalRef={errorModalRef}
+            onRetry={onRetry}
+            source='html-to-image'
           />
         )}
       </PaneBody>

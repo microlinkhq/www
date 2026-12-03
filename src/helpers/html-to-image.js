@@ -30,10 +30,21 @@ export const DEFAULT_OPTIONS = {
 
 export const RENDER_FUNCTION = `async ({ page, source, width, height, scale, format, fullPage }) => {
   const html = require('zlib').gunzipSync(Buffer.from(source, 'base64url')).toString()
-  await page.setViewport({ width: Number(width), height: Number(height), deviceScaleFactor: Number(scale) })
+  const viewport = { width: Number(width), height: Number(height), deviceScaleFactor: Number(scale) }
+  await page.setViewport(viewport)
   await page.setContent(html, { waitUntil: 'load' })
   await page.evaluate(() => document.fonts.ready)
-  return page.screenshot({ type: format, encoding: 'base64', fullPage: String(fullPage) === 'true' })
+  if (String(fullPage) === 'true') {
+    const contentHeight = await page.evaluate(() => {
+      const children = [...document.body.children]
+      const bottom = children.reduce((tallest, child) => {
+        return Math.max(tallest, child.getBoundingClientRect().bottom + window.scrollY)
+      }, 0)
+      return Math.ceil(bottom)
+    })
+    await page.setViewport({ ...viewport, height: Math.max(1, Number(contentHeight) || 1) })
+  }
+  return page.screenshot({ type: format, encoding: 'base64', fullPage: false })
 }`
 
 const BASE64_CHUNK = 0x8000

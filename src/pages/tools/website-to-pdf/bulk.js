@@ -1035,7 +1035,7 @@ const Hero = () => (
     <Heading
       css={theme({
         px: [3, 3],
-        maxWidth: [layout.large, layout.large, 'none', 'none']
+        maxWidth: [layout.large, layout.large, '100%', '100%']
       })}
     >
       Bulk convert multiple URLs to PDF
