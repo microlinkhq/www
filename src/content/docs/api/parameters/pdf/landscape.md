@@ -8,7 +8,7 @@ import { Iframe } from 'components/markdown/Iframe'
 import { Type } from 'components/markdown/Type'
 
 Type: <Type children='<boolean>'/><br/>
-Default: <Type children='true'/>
+Default: <Type children='false'/>
 
 It sets landscape orientation for the [pdf](/docs/api/parameters/pdf) over the target [url](/docs/api/parameters/url).
 

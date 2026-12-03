@@ -8,7 +8,7 @@ import { Iframe } from 'components/markdown/Iframe'
 import { Type } from 'components/markdown/Type'
 
 Type: <Type children='<string>'/><br/>
-Default: <Type children="'A4'"/>
+Default: <Type children="'Letter'"/>
 
 It sets the paper format for the [pdf](/docs/api/parameters/pdf) over the target [url](/docs/api/parameters/url).
 

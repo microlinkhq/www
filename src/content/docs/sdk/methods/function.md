@@ -21,8 +21,6 @@ const { value } = await microlink.function('https://example.com', () => 40 + 2)
 console.log(value) // 42
 ```
 
-`run` is an alias of `function`, so `microlink.run(url, code)` is the same call.
-
 ## Browser access
 
 `page.content()`, `page.extract()`, and `page.metadata()` fetch the page when you call them, with no browser. Other methods, such as `page.title()`, `page.click()`, or `page.evaluate()`, load the page in a browser once and hand you the full [Puppeteer Page](https://pptr.dev/api/puppeteer.page) object:
@@ -98,6 +96,6 @@ const { value } = await microlink.function(
 | Concurrency       | {FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests | Unlimited    |
 | Outgoing requests | Same-origin only                               | Unrestricted |
 
-Exceeding a limit returns `isFulfilled: false` with a plan-aware error such as `TimeoutError`. See [plan limits](/docs/api/parameters/function#plan-limits) and [troubleshooting](/docs/guides/function/troubleshooting).
+Exceeding a resource limit returns `isFulfilled: false` with a plan-aware error such as `TimeoutError`. Exceeding the concurrency limit fails the whole call with [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) instead. See [plan limits](/docs/api/parameters/function#plan-limits) and [troubleshooting](/docs/guides/function/troubleshooting).
 
 See the [function guide](/docs/guides/function) for writing patterns, package dependencies, and profiling.

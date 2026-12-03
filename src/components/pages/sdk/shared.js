@@ -75,7 +75,7 @@ export const METHOD_GROUPS = [
       {
         title: 'html',
         icon: Code,
-        description: 'Fully rendered HTML, captured after JavaScript runs.'
+        description: 'The page HTML, rendered in a browser by default.'
       },
       {
         title: 'pdf',

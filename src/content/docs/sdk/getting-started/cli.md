@@ -62,13 +62,13 @@ microlink setup
 
 ## Headers
 
-Forward headers to the target page with `--header` (or `-H`), repeatable:
+Forward headers to the target page with `--header` (or `-H`) and the `x-api-header-` prefix, repeatable:
 
 ```bash
-microlink markdown https://example.com --header 'Cookie: auth_token=…'
+microlink markdown https://example.com --header 'x-api-header-cookie: auth_token=…'
 ```
 
-Headers meant for the API request itself, rather than the target page, take the `--http.header.<name>` form:
+Both `--header` and the `--http.header.<name>` form send headers on the API request itself. Without the `x-api-header-` prefix, a header stays on the API request and never reaches the target page:
 
 ```bash
 microlink pdf https://example.com --http.header.authorization 'Bearer …'

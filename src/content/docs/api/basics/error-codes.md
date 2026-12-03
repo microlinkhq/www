@@ -75,7 +75,7 @@ Too many concurrent requests (limit: 2). Wait for one to finish or upgrade to a 
 
 **Solution**
 
-Without an API key, each IP address runs up to 2 requests at the same time, and up to 2 copies of the same function per URL. The free API key answers with the same code when it goes over its limit. Wait a second and retry, or upgrade to a [paid plan](/pricing). See [rate limit](/docs/api/basics/rate-limit/).
+Without an API key, each IP address runs up to 2 requests at the same time. Without a key or with the free key, up to 2 copies of the same function run at once per URL. The free API key answers with the same code when it goes over its limit. Wait a second and retry, or upgrade to a [paid plan](/pricing). See [rate limit](/docs/api/basics/rate-limit/).
 
 ## EFATAL
 
@@ -154,7 +154,7 @@ To skip Google result links entirely, get the results from [Microlink search](/d
 
 **Message**
 
-You need a <ProBadge/> plan for using [headers](/docs/api/parameters/headers) query parameters, or the Lighthouse `extraHeaders` and `emulatedUserAgent` settings.
+You need a <ProBadge/> plan for using [headers](/docs/api/parameters/headers) query parameters.
 
 **Solution**
 

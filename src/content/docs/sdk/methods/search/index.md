@@ -135,6 +135,6 @@ for (const result of page.results) {
 }
 ```
 
-Pass `markdown: true` or `html: true` to fetch everything up front instead; the functions then resolve immediately with the prefetched content. Those options apply to URL-backed results only.
+Pass `markdown: true` or `html: true` to fetch everything up front instead; the matching field (`result.markdown` or `result.html`, and the page's own) then holds the content as a string, not a function. Those options apply to URL-backed results only.
 
 See the [search guide](/docs/guides/search) for workflow-first pages per surface and [integration patterns](/docs/guides/search/patterns) for agents, RAG, and monitoring.

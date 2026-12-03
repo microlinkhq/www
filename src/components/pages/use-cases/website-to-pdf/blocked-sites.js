@@ -64,7 +64,7 @@ const record = {
       {
         name: 'pdf.format',
         href: '/docs/api/parameters/pdf/format',
-        note: 'Paper size such as A4 (the default) or Letter.'
+        note: 'Paper size such as Letter (the default) or A4.'
       },
       {
         name: 'pdf.margin',

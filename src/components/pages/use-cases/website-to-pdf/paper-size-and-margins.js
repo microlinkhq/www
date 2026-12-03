@@ -53,7 +53,7 @@ export const CONTENT = {
   pageRanges: '1-2',
   printBackground: true
 })`,
-        note: 'Landscape stops a wide table from being squeezed, scale 0.8 enlarges the content over the 0.6 default, and pageRanges keeps a two-page preview. printBackground includes background colors and images in the output.'
+        note: 'Landscape stops a wide table from being squeezed, scale 0.8 enlarges the content over the 0.65 default, and pageRanges keeps a two-page preview. printBackground includes background colors and images in the output.'
       },
       {
         label: '3 · Custom paper as a URL',
@@ -71,7 +71,7 @@ export const CONTENT = {
       {
         name: 'pdf.format',
         href: '/docs/api/parameters/pdf/format',
-        note: 'Letter, Legal, Tabloid, Ledger or A0 to A6. Default A4.'
+        note: 'Letter, Legal, Tabloid, Ledger or A0 to A6. Default Letter.'
       },
       {
         name: 'pdf.width',
@@ -96,7 +96,7 @@ export const CONTENT = {
       {
         name: 'pdf.scale',
         href: '/docs/api/parameters/pdf/scale',
-        note: 'Rendering zoom between 0.1 and 2. Default 0.6.'
+        note: 'Rendering zoom between 0.1 and 2. Default 0.65.'
       },
       {
         name: 'pdf.pageRanges',
@@ -136,7 +136,7 @@ export const CONTENT = {
     {
       question: 'Which PDF paper formats are supported?',
       answer:
-        'Letter, Legal, Tabloid, Ledger and A0 through A6. A4 is the default when you pass no format. For anything else, such as a receipt roll or a badge, pass pdf.width and pdf.height with a unit.'
+        'Letter, Legal, Tabloid, Ledger and A0 through A6. Letter is the default when you pass no format. For anything else, such as a receipt roll or a badge, pass pdf.width and pdf.height with a unit.'
     },
     {
       question: 'Can I set different PDF margins per side?',
@@ -151,7 +151,7 @@ export const CONTENT = {
     {
       question: 'What does pdf.scale change in the generated PDF?',
       answer:
-        'It zooms the rendered page before printing, from 0.1 to 2 with 0.6 as the default. Smaller values fit more content per page; larger values make it bigger and increase the number of pages. Very long documents that cannot finish in time fail with EPDFTOOLARGE, and a smaller scale is the documented fix.'
+        'It zooms the rendered page before printing, from 0.1 to 2 with 0.65 as the default. Smaller values fit more content per page; larger values make it bigger and increase the number of pages. Very long documents that cannot finish in time fail with EPDFTOOLARGE, and a smaller scale is the documented fix.'
     },
     {
       question:

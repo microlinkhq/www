@@ -385,16 +385,16 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do PDFs compare with page.pdf?',
-    text: 'Both print through Chromium. Playwright implements page.pdf on Chromium only, so a Firefox or WebKit page cannot print. Microlink takes the same options as pdf parameters (format, margin, scale, pageRanges, landscape) and defaults to A4 where Playwright defaults to Letter. The PDF comes back as a CDN URL instead of a buffer.',
+    text: 'Both print through Chromium. Playwright implements page.pdf on Chromium only, so a Firefox or WebKit page cannot print. Microlink takes the same options as pdf parameters (format, margin, scale, pageRanges, landscape), keeps the Letter default and adds a 0.65 scale, a 0.35cm margin and printed backgrounds. The PDF comes back as a CDN URL instead of a buffer.',
     answer: (
       <div>
         Both print through Chromium. Playwright implements <code>page.pdf</code>{' '}
         on Chromium only, so a Firefox or WebKit page cannot print. Microlink
         takes the same options as{' '}
         <Link href='/docs/api/parameters/pdf'>pdf</Link> parameters (format,
-        margin, scale, pageRanges, landscape) and defaults to A4 where
-        Playwright defaults to Letter. The PDF comes back as a CDN URL instead
-        of a buffer.
+        margin, scale, pageRanges, landscape), keeps the Letter default and adds
+        a 0.65 scale, a 0.35cm margin and printed backgrounds. The PDF comes
+        back as a CDN URL instead of a buffer.
       </div>
     )
   },

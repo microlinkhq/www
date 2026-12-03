@@ -13,10 +13,10 @@ The browser renders the page with the `print` media type, so print stylesheets a
 
 ## Options
 
-- [format](/docs/api/parameters/pdf/format) `<string>` — the paper format: `'Letter'`, `'Legal'`, `'Tabloid'`, `'Ledger'`, or `'A0'` to `'A6'` (default: `'A4'`).
+- [format](/docs/api/parameters/pdf/format) `<string>` — the paper format: `'Letter'`, `'Legal'`, `'Tabloid'`, `'Ledger'`, or `'A0'` to `'A6'` (default: `'Letter'`).
 - [landscape](/docs/api/parameters/pdf/landscape) `<boolean>` — prints in landscape orientation.
 - [margin](/docs/api/parameters/pdf/margin) `<string> | <object>` — the paper margins, as a unit-labeled value (`'4mm'`) or an object with `top`/`right`/`bottom`/`left` sides (default: `'0.35cm'`).
-- [scale](/docs/api/parameters/pdf/scale) `<number>` — the rendering zoom, between `0.1` and `2` (default: `0.6`).
+- [scale](/docs/api/parameters/pdf/scale) `<number>` — the rendering zoom, between `0.1` and `2` (default: `0.65`).
 - [pageRanges](/docs/api/parameters/pdf/pageRanges) `<string>` — the pages to print, e.g. `'1-5, 8, 11-13'`.
 - [width](/docs/api/parameters/pdf/width) `<string> | <number>` — a custom paper width, accepting unit-labeled values (`'640px'`).
 - [height](/docs/api/parameters/pdf/height) `<string> | <number>` — a custom paper height, accepting unit-labeled values (`'480px'`).

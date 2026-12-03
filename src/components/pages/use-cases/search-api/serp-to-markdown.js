@@ -43,8 +43,8 @@ export const CONTENT = {
       },
       {
         label: '3 · Fetch everything up front',
-        sdk: "const page = await microlink.search('technical seo checklist', {\n  limit: 3,\n  markdown: true\n})\n\nconst serp = await page.markdown()\nconst sources = await Promise.all(page.results.map(result => result.markdown()))",
-        note: 'markdown: true prefetches the results page and every URL-backed result, so these calls resolve immediately with content already fetched. Keep limit small: every result is read whether you use it or not.'
+        sdk: "const page = await microlink.search('technical seo checklist', {\n  limit: 3,\n  markdown: true\n})\n\nconst serp = page.markdown\nconst sources = page.results.map(result => result.markdown)",
+        note: 'markdown: true prefetches the results page and every URL-backed result, so page.markdown and result.markdown already hold the Markdown as strings, not functions to call. Keep limit small: every result is read whether you use it or not.'
       }
     ],
     params: [
@@ -152,7 +152,7 @@ export const CONTENT = {
       {
         title: 'Fetch everything up front',
         description:
-          'Pass markdown: true with a small limit to prefetch the results page and every result, so the markdown() calls resolve immediately.'
+          'Pass markdown: true with a small limit to prefetch the results page and every result, so page.markdown and each result.markdown already hold the Markdown as a string.'
       }
     ]
   }

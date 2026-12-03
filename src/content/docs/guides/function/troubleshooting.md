@@ -42,8 +42,9 @@ When a function exceeds its plan limits, the API returns a descriptive error ins
 | `CpuTimeError`         | Function CPU time exceeded the plan limit                            |
 | `MemoryError`          | Function memory usage exceeded the plan limit                        |
 | `CodeSizeError`        | Function code exceeds the {FREE_PLAN_FUNCTION_CODE_SIZE} bytes free plan limit                 |
-| `ConcurrencyError`     | The same function is already running against the same URL without a key |
 | `OutgoingRequestError` | Function made a cross-origin network request on the free plan        |
+
+Running the same function against the same URL more than twice at once, without a key or with the free key, is not one of them: the whole request fails with [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) (HTTP 429).
 
 Each error message is plan-aware:
 
@@ -90,7 +91,7 @@ Binary data such as `Buffer` and typed arrays is allocated off the heap and is r
 1. Shrink the function: drop unused code and move large constants into function arguments. Compression does not help, because the limit applies to the decompressed code.
 2. Upgrade to pro for unlimited code size.
 
-**ConcurrencyError** — the same function is already running twice against the same URL. On the free plan, up to 2 copies of a function run per URL at a time, whatever IP address or free API key sends them:
+**ECONCURRENCY** — the same function is already running twice against the same URL. On the free plan, up to 2 copies of a function run per URL at a time, whatever IP address or free API key sends them, and a third one fails the whole request with HTTP 429 instead of returning `isFulfilled: false`:
 
 1. Wait for the current function execution to finish before sending it again.
 2. Upgrade to a paid plan, which doesn't have this limit.

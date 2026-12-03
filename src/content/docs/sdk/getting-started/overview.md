@@ -52,7 +52,7 @@ Every product is a method on the client. URL-based methods share the `method(url
 - [screenshot](/docs/sdk/methods/screenshot) — any URL as a hosted image, or a short video recording.
 - [pdf](/docs/sdk/methods/pdf) — any URL printed to a hosted PDF document.
 - [markdown](/docs/sdk/methods/markdown) — the page as clean Markdown, ready for LLM context windows.
-- [html](/docs/sdk/methods/html) — the fully rendered HTML, captured after JavaScript runs.
+- [html](/docs/sdk/methods/html) — the page HTML, rendered in a browser after JavaScript runs by default.
 - [text](/docs/sdk/methods/text) — readable plain text with the markup stripped out.
 - [logo](/docs/sdk/methods/logo) — the brand logo behind any URL.
 - [embed](/docs/sdk/methods/embed) — oEmbed-style iframe HTML for rich cards.

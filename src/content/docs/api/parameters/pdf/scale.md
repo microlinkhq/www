@@ -8,7 +8,7 @@ import { Iframe } from 'components/markdown/Iframe'
 import { Type } from 'components/markdown/Type'
 
 Type: <Type children='<number>'/><br/>
-Default: <Type children='0.6'/>
+Default: <Type children='0.65'/>
 
 It sets the scale for the [pdf](/docs/api/parameters/pdf) over the target [url](/docs/api/parameters/url).
 
