@@ -30,7 +30,8 @@ Send the request with `detach`. While it is waiting or running, the API answers 
 Every repeat counts as a request, so a good loop does three things:
 
 - it waits longer each time, up to 30 seconds, so a slow request does not cost a request every {DETACHED_RETRY_AFTER_SECONDS} seconds;
-- it repeats on a `503` with the [EDETACHQUEUE](/docs/api/basics/error-codes#edetachqueue) code too, because that request was not queued yet;
+- it repeats on a `503` with the [EDETACHQUEUE](/docs/api/basics/error-codes#edetachqueue) code too, because that request was not queued yet, and on a `429` with the [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) code, because too many requests reached the API in the same second;
+- it adds a random part, up to half, to each wait, so requests sent together do not all repeat in the same second;
 - it gives up after a deadline of about an hour, because a request that keeps failing can take up to about 45 minutes to reach its final error. Giving up does not cancel it: the same request sent later picks up its answer.
 
 [@microlink/mql](https://github.com/microlinkhq/mql) resolves a pending request with `status: 'pending'`, and throws on an error. Product methods on the [SDK](/docs/sdk/getting-started/overview) unwrap `data`, and a pending response has none, so this loop calls `mql`:
@@ -44,6 +45,10 @@ const DEADLINE_MS = 60 * 60_000
 
 const retryAfterMs = headers => (Number(headers['retry-after']) || 5) * 1000
 
+const sendAgain = error =>
+  error.code === 'EDETACHQUEUE' ||
+  (error.code === 'ECONCURRENCY' && !error.data?.function)
+
 const detached = async (url, opts) => {
   const deadline = Date.now() + DEADLINE_MS
   let wait = 0
@@ -54,10 +59,11 @@ const detached = async (url, opts) => {
       if (result.status !== 'pending') return result
       headers = Object.fromEntries(result.response.headers)
     } catch (error) {
-      if (error.code !== 'EDETACHQUEUE') throw error
-      headers = error.headers
+      if (!sendAgain(error)) throw error
+      headers = error.headers ?? {}
     }
-    wait = Math.min(Math.max(retryAfterMs(headers), wait * 1.5), MAX_WAIT_MS)
+    const grown = Math.max(retryAfterMs(headers), wait * 1.5)
+    wait = Math.min(grown * (1 + Math.random() / 2), MAX_WAIT_MS)
     await setTimeout(wait)
   }
   throw new Error(`${url} was still pending after ${DEADLINE_MS / 60_000} minutes`)
@@ -83,12 +89,14 @@ while [ "$(date +%s)" -lt "$deadline" ]; do
   case "$status" in
     202) ;;
     503) grep -q '"EDETACHQUEUE"' response.json || break ;;
+    429) grep -q '"ECONCURRENCY"' response.json && ! grep -q '"function"' response.json || break ;;
     *) break ;;
   esac
   retry_after=$(awk 'tolower($1) == "retry-after:" { print $2 + 0 }' headers.txt)
   [ "${retry_after:-0}" -gt 0 ] || retry_after=5
   wait=$(( wait * 3 / 2 ))
   [ "$wait" -lt "$retry_after" ] && wait=$retry_after
+  wait=$(( wait + RANDOM % (wait / 2 + 1) ))
   [ "$wait" -gt 30 ] && wait=30
   sleep "$wait"
 done
@@ -103,7 +111,7 @@ Keep every repeat identical to the first request: the same parameters, `detach` 
 
 ## Handle the result
 
-The first answer that is neither `202` nor a `503` `EDETACHQUEUE` ends the loop:
+The first answer that is not `202`, a `503` `EDETACHQUEUE` or a `429` `ECONCURRENCY` ends the loop:
 
 - `200` is the same response you would get without `detach`.
 - A `429` [ERATE](/docs/api/basics/error-codes#erate), `401` or `403` is about your key or quota, not the request. The request keeps running, and its answer waits for you.
@@ -133,7 +141,7 @@ const results = await pMap(
 )
 ```
 
-Each loop repeats only its own request, so a slow URL does not hold back the others. The limit is for your process and your quota: the API answers a pending request at once, whatever its queue looks like.
+Each loop repeats only its own request, so a slow URL does not hold back the others. The limit is for your process and your quota: the API answers a pending request at once, whatever its queue looks like. Requests sent together become pending together, so without the random part of the wait their repeats would all arrive in the same second, and some would answer `429` [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency). The loop sends those again.
 
 ## Keep the cost down
 

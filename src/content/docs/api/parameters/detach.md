@@ -48,7 +48,7 @@ The request runs and its answer is kept whether or not you come back for it, so 
 
 While you poll, read the answer this way:
 
-- `202`, or `503` with the [EDETACHQUEUE](/docs/api/basics/error-codes#edetachqueue) code: send it again. The second one means the request could not be queued yet.
+- `202`, `503` with the [EDETACHQUEUE](/docs/api/basics/error-codes#edetachqueue) code, or `429` with the [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) code: send it again. `EDETACHQUEUE` means the request could not be queued yet, and `ECONCURRENCY` that too many requests arrived in the same second. A `429` `ECONCURRENCY` about a [function](/docs/api/parameters/function) (its `data` names `function`) is the outcome of the request, not a reason to repeat.
 - `429` with [ERATE](/docs/api/basics/error-codes#erate), `401` or `403`: an answer about your key or quota, not about the request. Its outcome is still kept.
 - Anything else is the outcome of the request, even when it carries its own `Retry-After`.
 

@@ -17,13 +17,21 @@ const script = guide.match(/```bash\n([\s\S]*?)```/)[1]
 
 const quote = value => `'${String(value).replaceAll("'", "'\\''")}'`
 
-const run = ({ statuses, header = '', body = '{}', deadlinePlus = 3600 }) => {
+const run = ({
+  statuses,
+  header = '',
+  body = '{}',
+  deadlinePlus = 3600,
+  random = 0
+}) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'detach-poll-'))
   const poll = script.replace('+ 3600', `+ ${deadlinePlus}`)
   if (deadlinePlus !== 3600 && poll.includes('+ 3600')) {
     throw new Error('the guide deadline was not shortened')
   }
   const wrapper = `cd ${quote(dir)}
+unset RANDOM
+RANDOM=${quote(random)}
 HEADER=${quote(header)}
 BODY=${quote(body)}
 STATUSES=${quote(statuses)}
@@ -92,6 +100,39 @@ test('a 503 that is not EDETACHQUEUE is the final answer', () => {
   expect(final.sleeps).toEqual([])
 })
 
+test('a throttled 429 ECONCURRENCY is sent again, any other 429 ends the poll', () => {
+  const throttled = run({
+    statuses: '429\n200',
+    body: '{"status":"fail","code":"ECONCURRENCY"}'
+  })
+  expect(throttled.status).toBe(0)
+  expect(throttled.stdout).toBe('200')
+  expect(throttled.sleeps).toEqual(['5'])
+
+  const fn = run({
+    statuses: '429\n200',
+    body: '{"status":"fail","code":"ECONCURRENCY","data":{"function":"limit"}}'
+  })
+  expect(fn.status).toBe(1)
+  expect(fn.stdout).toBe('429')
+  expect(fn.sleeps).toEqual([])
+
+  const rate = run({ statuses: '429\n200', body: '{"code":"ERATE"}' })
+  expect(rate.status).toBe(1)
+  expect(rate.stdout).toBe('429')
+  expect(rate.sleeps).toEqual([])
+})
+
+test('the wait adds up to half of itself at random', () => {
+  const result = run({
+    statuses: '202\n200',
+    header: 'retry-after: 5',
+    random: 2
+  })
+  expect(result.status).toBe(0)
+  expect(result.sleeps).toEqual(['7'])
+})
+
 test('a Retry-After above 30 seconds waits 30', () => {
   const result = run({ statuses: '202\n200', header: 'retry-after: 100' })
   expect(result.status).toBe(0)
@@ -120,14 +161,11 @@ const ready = {
   }
 }
 
-const failed = code => ({
-  error: Object.assign(new Error(code), {
-    code,
-    headers: { 'retry-after': '5' }
-  })
+const failed = (code, props = { headers: { 'retry-after': '5' } }) => ({
+  error: Object.assign(new Error(code), { code, ...props })
 })
 
-const runJs = async ({ steps, deadlineMs = 60 * 60_000 }) => {
+const runJs = async ({ steps, deadlineMs = 60 * 60_000, random = 0 }) => {
   let now = 1_000_000_000_000
   const sleeps = []
   const queue = [...steps]
@@ -151,7 +189,7 @@ const runJs = async ({ steps, deadlineMs = 60 * 60_000 }) => {
     },
     Date: { now: () => now },
     Object,
-    Math,
+    Math: Object.assign(Object.create(Math), { random: () => random }),
     Error,
     Number
   })
@@ -181,6 +219,33 @@ test('mql retries EDETACHQUEUE and throws any other error', async () => {
   const other = await runJs({ steps: [failed('EOTHER'), ready] })
   expect(other.error.code).toBe('EOTHER')
   expect(other.sleeps).toEqual([])
+})
+
+test('mql sends a throttled request again, and throws a function ECONCURRENCY', async () => {
+  const throttled = await runJs({
+    steps: [failed('ECONCURRENCY', { headers: {} }), ready]
+  })
+  expect(throttled.result.data.screenshot.url).toBe(
+    'https://example.test/shot.png'
+  )
+  expect(throttled.sleeps).toEqual([5000])
+
+  const noHeaders = await runJs({ steps: [failed('ECONCURRENCY', {}), ready] })
+  expect(noHeaders.sleeps).toEqual([5000])
+
+  const fn = await runJs({
+    steps: [failed('ECONCURRENCY', { data: { function: 'limit' } }), ready]
+  })
+  expect(fn.error.code).toBe('ECONCURRENCY')
+  expect(fn.sleeps).toEqual([])
+})
+
+test('mql adds up to half of the wait at random', async () => {
+  const { sleeps } = await runJs({
+    steps: [pending(5), pending(5), ready],
+    random: 0.5
+  })
+  expect(sleeps).toEqual([6250, 11718.75])
 })
 
 test('mql stops when the request is still pending at the deadline', async () => {
