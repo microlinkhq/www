@@ -345,6 +345,39 @@ describe('bufferVideo', () => {
     await expect(bufferVideo(VIDEO.url, { fetcher })).rejects.toThrow('403')
   })
 
+  const cancellableBody = () => {
+    const body = { cancelled: false }
+    body.stream = new ReadableStream({
+      cancel () {
+        body.cancelled = true
+      }
+    })
+    return body
+  }
+
+  test('stops the transfer of an error answer', async () => {
+    const body = cancellableBody()
+    const fetcher = vi.fn(
+      async () => new Response(body.stream, { status: 403 })
+    )
+    await expect(bufferVideo(VIDEO.url, { fetcher })).rejects.toThrow('403')
+    expect(body.cancelled).toBe(true)
+  })
+
+  test('stops the transfer of a file the host says is over the cap', async () => {
+    const body = cancellableBody()
+    const fetcher = vi.fn(
+      async () =>
+        new Response(body.stream, {
+          headers: { 'content-length': String(MAX_BUFFERED_BYTES + 1) }
+        })
+    )
+    await expect(bufferVideo(VIDEO.url, { fetcher })).rejects.toBeInstanceOf(
+      VideoTooBigError
+    )
+    expect(body.cancelled).toBe(true)
+  })
+
   test('sends no referrer, since video hosts block hotlinking by Referer', async () => {
     const controller = new AbortController()
     const fetcher = vi.fn(async () => new Response(streamOf([])))
@@ -363,13 +396,22 @@ describe('saveBlob', () => {
     vi.unstubAllGlobals()
   })
 
-  test('clicks a download link named after the file, then frees the blob', () => {
+  test('clicks an attached download link named after the file, then frees the blob', () => {
     vi.useFakeTimers()
     const clicked = []
+    const attached = new Set()
     vi.stubGlobal('document', {
+      body: { appendChild: node => attached.add(node) },
       createElement: () => ({
         click () {
-          clicked.push({ href: this.href, download: this.download })
+          clicked.push({
+            href: this.href,
+            download: this.download,
+            attached: attached.has(this)
+          })
+        },
+        remove () {
+          attached.delete(this)
         }
       })
     })
@@ -378,7 +420,10 @@ describe('saveBlob', () => {
 
     saveBlob(new Blob(['x']), 'clip.mp4')
 
-    expect(clicked).toEqual([{ href: 'blob:video', download: 'clip.mp4' }])
+    expect(clicked).toEqual([
+      { href: 'blob:video', download: 'clip.mp4', attached: true }
+    ])
+    expect(attached.size).toBe(0)
     vi.advanceTimersByTime(REVOKE_DELAY_MS - 1)
     expect(revoke).not.toHaveBeenCalled()
     vi.advanceTimersByTime(1)

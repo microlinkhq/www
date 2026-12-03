@@ -73,18 +73,15 @@ export const useVideoDownloaderState = () => {
 
   const loadFromQuery = useCallback(
     url => {
-      if (url) {
-        findVideo(url, { syncQuery: false })
-        return
-      }
       requestIdRef.current += 1
-      setInputUrl('')
+      setInputUrl(url || '')
       setCurrentUrl('')
       setResult(null)
       setError(null)
       setInputError('')
       setIsLoading(false)
       lastSubmittedRef.current = ''
+      if (url) findVideo(url, { syncQuery: false })
     },
     [findVideo]
   )

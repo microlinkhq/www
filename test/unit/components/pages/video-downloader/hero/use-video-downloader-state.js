@@ -261,6 +261,34 @@ describe('useVideoDownloaderState', () => {
     expect(requests).toHaveLength(2)
   })
 
+  test('going back to an invalid url drops the shown video', async () => {
+    await mount()
+    await submit('x.com/a/status/1')
+    await settle(0, 'resolve', FOUND)
+    await submit('x.com/a/status/2')
+    location.search = '?url=nope'
+    await run(() => popstate())
+
+    expect(view.result).toBe(null)
+    expect(view.currentUrl).toBe('')
+    expect(view.isLoading).toBe(false)
+    expect(view.inputUrl).toBe('nope')
+    expect(view.inputError).toBe(INVALID_INPUT)
+
+    await settle(1, 'resolve', OTHER)
+    expect(view.result).toBe(null)
+  })
+
+  test('going back to a blank url drops the shown video', async () => {
+    await mount()
+    await submit('x.com/a/status/1')
+    await settle(0, 'resolve', FOUND)
+    location.search = '?url=%20'
+    await run(() => popstate())
+    expect(view.result).toBe(null)
+    expect(view.inputError).toBe(EMPTY_INPUT)
+  })
+
   test('typing clears the error', async () => {
     await mount()
     await submit('nope')

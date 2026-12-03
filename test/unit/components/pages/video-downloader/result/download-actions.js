@@ -41,12 +41,14 @@ describe('DownloadActions', () => {
   test('waits for the check before it can buffer', () => {
     const html = button(render({ mode: 'checking' }))
     expect(html).toContain('disabled')
+    expect(html).toContain('aria-busy="true"')
     expect(html).toContain('Download WEBM')
   })
 
   test('buffers through a button once the host allows it', () => {
     const html = render({ mode: 'buffered' })
     expect(button(html)).not.toContain('disabled')
+    expect(button(html)).not.toContain('aria-busy')
     expect(html).not.toContain('download="clip.webm"')
   })
 
@@ -59,6 +61,7 @@ describe('DownloadActions', () => {
     )
     expect(html).toContain('Downloading 40%…')
     expect(html).toContain('disabled')
+    expect(html).not.toContain('aria-busy')
   })
 
   test('links the file directly when the host blocks buffering', () => {

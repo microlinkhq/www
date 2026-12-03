@@ -56,7 +56,8 @@ export const DownloadActions = ({ video, filename, onStatus }) => {
           <Button
             type='button'
             variant='featured'
-            disabled={mode === DOWNLOAD_MODE.checking || isDownloading}
+            loading={mode === DOWNLOAD_MODE.checking}
+            disabled={isDownloading}
             onClick={download}
           >
             {isDownloading ? downloadingLabel(percent) : `Download ${extension}`}

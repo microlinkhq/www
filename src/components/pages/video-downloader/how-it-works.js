@@ -17,7 +17,7 @@ export const STEPS = [
   },
   {
     name: 'Preview and download',
-    text: 'Play the preview to check it is the right clip, then press Download to save the file with its original quality and sound.'
+    text: 'Play the preview to check it is the right clip, then press Download to save the file the platform serves, in its original quality.'
   }
 ]
 

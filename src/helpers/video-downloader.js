@@ -115,9 +115,13 @@ export const bufferVideo = async (
 ) => {
   const response = await fetcher(url, { ...VIDEO_REQUEST, signal })
   if (!response.ok) {
+    await response.body?.cancel()
     throw new Error(`The video host answered ${response.status}.`)
   }
-  if (isTooBig(contentLength(response))) throw new VideoTooBigError()
+  if (isTooBig(contentLength(response))) {
+    await response.body?.cancel()
+    throw new VideoTooBigError()
+  }
   return readBody(response, { total: size, onProgress })
 }
 
@@ -126,6 +130,8 @@ export const saveBlob = (blob, filename) => {
   const anchor = document.createElement('a')
   anchor.href = href
   anchor.download = filename
+  document.body.appendChild(anchor)
   anchor.click()
+  anchor.remove()
   setTimeout(() => URL.revokeObjectURL(href), REVOKE_DELAY_MS)
 }

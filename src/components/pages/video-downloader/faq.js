@@ -30,8 +30,8 @@ export const FAQ_ITEMS = [
         </div>
         <div>
           Some platforms keep the file behind a login or a private player. When
-          that happens you get a clear “no video” result, never a broken or
-          silent file. For those links you can still{' '}
+          that happens you get a clear “no video” result, never a broken file.
+          For those links you can still{' '}
           <Link href='/tools/embed-url'>embed the video</Link> with its native
           player.
         </div>
