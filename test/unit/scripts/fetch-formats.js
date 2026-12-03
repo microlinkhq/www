@@ -33,14 +33,30 @@ const API_FILES = {
   'sample.flv': 'ECONNRESET',
   'sample.mov': { poster: { size: 10, width: 640, height: 360 } },
   'sample.heic': { unread: 'image' },
-  'sample.spx': { filedAs: 'video', size: 70, duration: 2 }
+  'sample.spx': { filedAs: 'video', size: 70, duration: 2 },
+  'sample.mpg': {
+    type: 'mpg',
+    size: 900,
+    width: 320,
+    height: 240,
+    duration: 1,
+    alsoAudio: { size: 900, duration: 1 }
+  },
+  'sample.3gp': 'EUNREACHABLE',
+  'sample.mpeg': 'ETTL',
+  'sample.m4v': 'EAUTH',
+  'sample.wmv': 'EPRO'
 }
 
 const API_ERRORS = {
   null: { code: 'EINVALURL', statusCode: 400 },
   ERATE: { code: 'ERATE', statusCode: 429 },
   EUNAVAILABLE: { code: 'EUNAVAILABLE', statusCode: 503 },
-  ECONNRESET: { code: 'ECONNRESET' }
+  ECONNRESET: { code: 'ECONNRESET' },
+  EUNREACHABLE: { code: 'EUNREACHABLE', statusCode: 424 },
+  ETTL: { code: 'ETTL', statusCode: 400 },
+  EAUTH: { code: 'EAUTH', statusCode: 403 },
+  EPRO: { code: 'EPRO', statusCode: 403 }
 }
 
 const MEDIA_KEYS = { aac: 'audio', mp4: 'video', png: 'image', webm: 'audio' }
@@ -65,6 +81,7 @@ const answer = fileUrl => {
   if (file.poster) return { video: null, image: file.poster }
   if (file.unread) return { [file.unread]: null }
   if (file.filedAs) return { [file.filedAs]: file }
+  if (file.alsoAudio) return { audio: file.alsoAudio, video: file }
   const key = MEDIA_KEYS[name.split('.').pop()]
   return key ? { [key]: file } : { url: fileUrl }
 }
@@ -163,6 +180,7 @@ describe('collectFormats', () => {
       `${CDN}/sample.mkv`,
       `${CDN}/sample.mov`,
       `${CDN}/sample.mp4`,
+      `${CDN}/sample.mpg`,
       `${CDN}/sample.pdf`,
       `${CDN}/sample.png`,
       `${CDN}/sample.spx`,
@@ -197,6 +215,22 @@ describe('collectFormats', () => {
     expect(formatOf('ogv')).toBeUndefined()
     expect(formatOf('avi')).toBeUndefined()
     expect(formatOf('flv')).toBeUndefined()
+    expect(formatOf('3gp')).toBeUndefined()
+  })
+
+  it('leaves out a file whose request failed for an account reason', () => {
+    expect(formatOf('mpeg')).toBeUndefined()
+    expect(formatOf('m4v')).toBeUndefined()
+    expect(formatOf('wmv')).toBeUndefined()
+  })
+
+  it('reads a video answered under both media keys from its own key', () => {
+    expect(formatOf('mpg')).toMatchObject({
+      size: true,
+      height: true,
+      width: true,
+      duration: true
+    })
   })
 
   it('never credits a video with the measures of its poster image', () => {
@@ -250,7 +284,7 @@ describe('collectFormats', () => {
   })
 
   it('scores the collected formats over applicable fields only', () => {
-    expect(score).toBe('46.43%')
+    expect(score).toBe('53.13%')
   })
 
   it('scores 0% when no format has an applicable field', () => {

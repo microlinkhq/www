@@ -42,13 +42,17 @@ const getFileType = fileUrl => {
 
 const isDetected = value => value != null
 
+const TARGET_UNREACHABLE = 424
 const RATE_LIMITED = 429
 const SERVER_ERROR = 500
+const ACCOUNT_ERRORS = ['EAUTH', 'EPRO', 'ETTL']
 
-const isPassingFailure = ({ statusCode }) =>
+const isPassingFailure = ({ code, statusCode }) =>
   statusCode === undefined ||
+  statusCode === TARGET_UNREACHABLE ||
   statusCode === RATE_LIMITED ||
-  statusCode >= SERVER_ERROR
+  statusCode >= SERVER_ERROR ||
+  ACCOUNT_ERRORS.includes(code)
 
 const requestOptions = type => ({
   ...(TIMED_TYPES.includes(type) && { video: true, audio: true }),
@@ -58,7 +62,7 @@ const requestOptions = type => ({
 
 const mediaOf = (type, data) =>
   TIMED_TYPES.includes(type)
-    ? TIMED_TYPES.map(key => data[key]).find(Boolean)
+    ? [type, ...TIMED_TYPES].map(key => data[key]).find(Boolean)
     : MEASURED_TYPES.includes(type)
       ? data[type]
       : undefined
