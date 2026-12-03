@@ -1,11 +1,8 @@
 import React from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
-import * as animated from '../../../../../src/pages/tools/website-screenshot/animated'
-import * as bulk from '../../../../../src/pages/tools/website-screenshot/bulk'
-import * as fullPage from '../../../../../src/pages/tools/website-screenshot/full-page'
-import * as index from '../../../../../src/pages/tools/website-screenshot/index'
-import * as mobile from '../../../../../src/pages/tools/website-screenshot/mobile'
+import { decodeEntities } from '../../../../../src/helpers/og-card-metadata'
+import { headingsOf } from '../../../../utils/headings'
 import { renderMarkup } from '../../../../utils/render-markup'
 
 vi.mock('components/patterns/Layout', () => ({
@@ -22,34 +19,23 @@ vi.mock('components/elements/Meta/Meta', () => ({
 const CAPTION_MAX_LENGTH = 80
 const EM_DASH = '—'
 
-const PAGES = [
-  ['/tools/website-screenshot', index],
-  ['/tools/website-screenshot/bulk', bulk],
-  ['/tools/website-screenshot/full-page', fullPage],
-  ['/tools/website-screenshot/mobile', mobile],
-  ['/tools/website-screenshot/animated', animated]
-]
+const modules = import.meta.glob(
+  '../../../../../src/pages/tools/website-screenshot/*.js',
+  { eager: true }
+)
 
-const decode = text =>
-  text
-    .replace(/&quot;/g, '"')
-    .replace(/&#x27;/g, "'")
-    .replace(/&#39;/g, "'")
-    .replace(/&amp;/g, '&')
+const urlOf = path =>
+  path.replace(/^.*\/src\/pages/, '').replace(/(\/index)?\.js$/, '')
 
-const textOf = html =>
-  decode(html.replace(/<[^>]+>/g, ' '))
-    .replace(/\s+/g, ' ')
-    .trim()
+const PAGES = Object.entries(modules).map(([path, page]) => [urlOf(path), page])
 
 const heroOf = (url, { default: Page }) => {
   const markup = renderMarkup(<Page />, { url })
   const start = markup.indexOf('id="hero"')
+  expect(start).toBeGreaterThan(-1)
   const hero = markup.slice(start, markup.indexOf('</section>', start))
-  return {
-    h1: textOf(hero.match(/<h1[^>]*>(.*?)<\/h1>/s)[1]),
-    caption: textOf(hero.match(/<\/h1>\s*<(h\d)[^>]*>(.*?)<\/\1>/s)[2])
-  }
+  const [h1, caption] = headingsOf(hero).map(({ text }) => decodeEntities(text))
+  return { h1, caption }
 }
 
 const titleOf = (url, { Head }) => {
@@ -59,6 +45,16 @@ const titleOf = (url, { Head }) => {
 
 afterEach(() => {
   delete globalThis.__metaProps
+})
+
+test('covers every screenshot tool page', () => {
+  expect(PAGES.map(([url]) => url).sort()).toEqual([
+    '/tools/website-screenshot',
+    '/tools/website-screenshot/animated',
+    '/tools/website-screenshot/bulk',
+    '/tools/website-screenshot/full-page',
+    '/tools/website-screenshot/mobile'
+  ])
 })
 
 describe.each(PAGES)('%s hero', (url, page) => {
