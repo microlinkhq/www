@@ -23,15 +23,15 @@ const TIMED_TYPES = ['audio', 'video']
 const MEASURED_TYPES = ['image', 'video', 'audio']
 
 const getConfidence = formats => {
-  const results = formats.flatMap(format =>
+  const outcomes = formats.flatMap(format =>
     DETECTION_FIELDS.map(field => format[field]).filter(
-      result => result !== undefined
+      outcome => outcome !== undefined
     )
   )
-  if (results.length === 0) return { score: '0%' }
-  const detected = results.filter(Boolean).length
-  const result = (detected / results.length) * 100
-  return { score: `${Math.round(result * 100) / 100}%` }
+  if (outcomes.length === 0) return { score: '0%' }
+  const detected = outcomes.filter(Boolean).length
+  const percentage = (detected / outcomes.length) * 100
+  return { score: `${Math.round(percentage * 100) / 100}%` }
 }
 
 const getFileType = fileUrl => {
@@ -60,12 +60,10 @@ const requestOptions = type => ({
   ttl: 'max'
 })
 
-const mediaOf = (type, data) =>
-  TIMED_TYPES.includes(type)
-    ? [type, ...TIMED_TYPES].map(key => data[key]).find(Boolean)
-    : MEASURED_TYPES.includes(type)
-      ? data[type]
-      : undefined
+const mediaOf = (type, data) => {
+  const keys = TIMED_TYPES.includes(type) ? [type, ...TIMED_TYPES] : [type]
+  return keys.map(key => data[key]).find(Boolean)
+}
 
 const toFormat = (fileUrl, measured) => {
   const media = measured ?? {}
