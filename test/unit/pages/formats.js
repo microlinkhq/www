@@ -7,29 +7,6 @@ import { renderMarkup } from '../../utils/render-markup'
 
 const CDN = 'https://cdn.microlink.io/file-examples'
 
-vi.mock('../../data/formats', () => ({
-  default: [
-    { score: '83.33%' },
-    [
-      {
-        url: 'https://cdn.microlink.io/file-examples/sample.aac',
-        extension: 'aac',
-        type: 'audio',
-        size: true,
-        duration: true
-      },
-      {
-        url: 'https://cdn.microlink.io/file-examples/sample.png',
-        extension: 'png',
-        type: 'image',
-        size: true,
-        height: false,
-        width: true,
-        palette: true
-      }
-    ]
-  ]
-}))
 vi.mock('components/patterns/Caption/Caption', async importOriginal => {
   const { compileCssProp } = await import('../../utils/compile-css-prop')
   return compileCssProp(await importOriginal())
