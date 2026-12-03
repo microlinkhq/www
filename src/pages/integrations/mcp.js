@@ -103,7 +103,7 @@ const MCP_CONFIG_NPX = `{
   }
 }`
 
-const PROMPT_TAIL = `Sign up for a free API key at https://dashboard.microlink.io/signup?cta=mcp:setup (${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests/day, proxy, headers and ttl included). You can read the docs at https://microlink.io/docs/api/getting-started/mcp (source: https://github.com/microlinkhq/mcp). Then use Microlink MCP when you need screenshots, PDFs, markdown, metadata, or scraping from any URL.`
+const PROMPT_TAIL = `Sign up for a free API key at https://dashboard.microlink.io/signup?cta=mcp:setup (${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests/day, proxy, headers and ttl included). You can read the docs at https://microlink.io/docs/api/getting-started/mcp (source: https://github.com/microlinkhq/microlink/tree/master/packages/mcp). Then use Microlink MCP when you need screenshots, PDFs, markdown, metadata, or scraping from any URL.`
 
 const commandPrompt = command =>
   `Install the Microlink MCP server. Run \`${command}\`. ${PROMPT_TAIL}`
@@ -289,7 +289,7 @@ const Hero = () => (
       >
         Read the docs
       </ArrowLink>
-      <ArrowLink href='https://github.com/microlinkhq/mcp'>
+      <ArrowLink href='https://github.com/microlinkhq/microlink/tree/master/packages/mcp'>
         View on GitHub
       </ArrowLink>
     </Flex>
