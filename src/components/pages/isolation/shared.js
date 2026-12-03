@@ -8,35 +8,35 @@ import {
 } from 'components/patterns/FeatureStory'
 
 export const META = {
-  title: 'Request Isolation: One Browser Per Call, SSRF Blocked',
+  title: 'Request Isolation: One Browser Context Per Call, SSRF Blocked',
   description:
-    'Every Microlink call gets its own ephemeral browser — created, used, destroyed. Private and link-local URLs are refused with EFORBIDDENURL before navigation.'
+    'Every Microlink call that renders gets its own incognito browser context: created, used, destroyed. Private and link-local URLs are refused with EFORBIDDENURL before navigation.'
 }
 
 export const HERO = {
   title: 'Request Isolation',
   description:
-    'One browser per call. Then gone. No shared cookies, no leaked state — and private targets never leave the gate.'
+    'One browser context per call. Then gone. No shared cookies, no leaked state, and private targets never leave the gate.'
 }
 
 export const OVERVIEW = {
-  title: 'Fresh browser. Closed network.',
+  title: 'Fresh context. Closed network.',
   body: (
     <>
-      Microlink does not reuse browsers across calls. Each request boots an
-      isolated instance, runs the job, and tears it down — so one URL can never
-      see another’s cookies, storage, or session. Before any navigation, the
-      target is checked for SSRF: private, loopback, and link-local addresses
-      reject with <code>EFORBIDDENURL</code>. Same guarantees on every product
-      and every plan — see the{' '}
+      Each request that renders gets its own incognito browser context, created
+      for the call and destroyed after it, so one URL never sees another’s
+      cookies, storage, or session. Before any navigation, the target is checked
+      for SSRF: private, loopback, and link-local addresses reject with{' '}
+      <code>EFORBIDDENURL</code>. Same guarantees on every product and every
+      plan. See the{' '}
       <Link href='/docs/api/getting-started/overview'>API overview</Link>.
     </>
   ),
   bullets: [
-    'One ephemeral browser per request — created, used, destroyed',
+    'One incognito browser context per request: created, used, destroyed',
     'No cookies, storage, or session state shared between calls',
     'SSRF gate: private, loopback, and link-local URLs never navigate',
-    'EFORBIDDENURL fails closed before the browser starts',
+    'EFORBIDDENURL fails closed before any navigation',
     'Typed MicrolinkError with code, statusCode, and description'
   ]
 }
@@ -79,10 +79,10 @@ microlink.screenshot(url).catch(error => {
     {
       id: 'isolation',
       title: 'Nothing shared between calls',
-      description: 'Two requests, two browsers — cookies never cross.',
+      description: 'Two requests, two browser contexts. Cookies never cross.',
       snippet: sdkExample(`await microlink.metadata('https://a.example')
 await microlink.metadata('https://b.example')
-// → separate browsers, nothing shared`)
+// → separate browser contexts, nothing shared`)
     },
     {
       id: 'user-urls',
@@ -120,8 +120,8 @@ export const RELATED = {
 
 export const FAQ_ITEMS = faqFromItems([
   {
-    question: 'What does “isolated browser per request” mean?',
-    text: 'Every call gets its own fresh browser instance that is destroyed when the response is sent. No cookies, storage, or state are shared between calls, so one request can never observe or affect another.'
+    question: 'What does “isolated browser context per request” mean?',
+    text: 'Every call that renders gets its own incognito browser context, created for the call and destroyed when the response is sent. No cookies, storage, or state are shared between calls, so one request can never observe or affect another.'
   },
   {
     question: 'How does Microlink prevent SSRF?',

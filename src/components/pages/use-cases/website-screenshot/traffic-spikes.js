@@ -19,7 +19,7 @@ export const CONTENT = {
     paragraphs: [
       'Headless Chrome is memory hungry and slow to start. A pool sized for average load queues or times out when ten times the traffic arrives, so captures fail exactly when the most people are looking. A pool sized for the peak sits idle, and billed, for the rest of the month.',
       'The usual workarounds move the problem instead of removing it. A job queue protects the browsers but turns a burst into minutes of latency. Adding containers on demand helps only if new browsers boot faster than the spike grows, and a rate limiter in front of everything drops the requests you cared about.',
-      'Microlink applies no throttling limitation: you can run as many parallel requests as your quota allows. Every response is [cached for 24 hours](/docs/api/basics/cache) by default, a repeat of the same request is a cache hit that does not count against your quota, and each fresh capture runs in its own isolated browser. Every paid plan adds a 99.9% uptime SLA, so a burst hits the cache first and a managed browser fleet second.'
+      'Microlink applies no throttling limitation: you can run as many parallel requests as your quota allows. Every response is [cached for 24 hours](/docs/api/basics/cache) by default, a repeat of the same request is a cache hit that does not count against your quota, and each fresh capture runs in its own isolated browser context. Every paid plan adds a 99.9% uptime SLA, so a burst hits the cache first and a managed browser fleet second.'
     ]
   },
   how: {
@@ -97,8 +97,9 @@ export const CONTENT = {
       },
       {
         kicker: 'Availability you can quote',
-        title: '99.9% uptime SLA on every paid plan, one browser per request.',
-        body: 'Every request runs in its own isolated browser instance, so a slow or broken target never affects another capture. Every paid plan commits to 99.9% uptime, a figure you can plan a launch around.',
+        title:
+          '99.9% uptime SLA on every paid plan, one browser context per request.',
+        body: 'Every request runs in its own isolated browser context, so a slow or broken target never affects another capture. Every paid plan commits to 99.9% uptime, a figure you can plan a launch around.',
         note: `When not to: a steady trickle of a few captures a week fits the free API key of ${FREE_PLAN_REQUESTS_PER_DAY} requests per day, and a one-off batch of up to 25 URLs is quicker with the [bulk screenshot tool](/tools/website-screenshot/bulk). The API pays off when demand moves faster than you can provision.`
       }
     ]

@@ -786,7 +786,7 @@ const CAPABILITIES = [
     ),
     title: 'Microlink Embed SDK component',
     description:
-      'Drop in <Microlink /> for React, Vue, or vanilla JS — under 10KB, lazy-loaded by default. Pass any URL and let the SDK fetch, theme, and render it. Customizable through props, CSS variables, and stable BEM class hooks.',
+      'Drop in <Microlink /> for React or vanilla JS, lazy-loaded by default. Pass any URL and let the SDK fetch, theme, and render it. Customizable through props, CSS variables, and stable BEM class hooks.',
     links: [{ label: 'Explore the SDK', href: '/docs/guides/embed/sdk' }]
   }
 ]
@@ -1057,7 +1057,7 @@ const SdkSection = () => (
             width: '100%'
           })}
         >
-          For React, Vue, and Vanilla JS
+          For React and Vanilla JS
           <br />
           <span css={{ color: ACCENT }}>Embed SDK</span>
         </Subhead>
@@ -1075,8 +1075,8 @@ const SdkSection = () => (
           })}
         >
           The Microlink Embed SDK is the optional zero-code path on top of the
-          API. One component, 300+ providers, under 10KB — drop-in support for
-          React, Vue, and Vanilla JavaScript.
+          API. One component, 300+ providers, drop-in support for React and
+          Vanilla JavaScript.
         </Caption>
         <Flex
           css={theme({
@@ -1131,7 +1131,7 @@ const EMBED_FEATURES = [
   {
     title: 'Auto-Detection of Media',
     description:
-      'Every response includes the best image, video, audio, logo, and iframe available. No manual provider routing, no broken embeds.'
+      'Every response includes the best image and logo available; add video, audio or iframe to get those too. No manual provider routing.'
   },
   {
     title: 'Global Edge Delivery',
@@ -1154,7 +1154,7 @@ const EMBED_FEATURES = [
   {
     title: 'Optional Drop-in SDK',
     description:
-      'Want zero-code rendering? The optional Microlink SDK ships a single lazy-loaded component for React, Vue, and vanilla JS — under 10KB.'
+      'Want zero-code rendering? The optional Microlink SDK ships a single lazy-loaded component for React and vanilla JS.'
   },
   {
     title: 'Workflow-First Docs',
@@ -1404,19 +1404,13 @@ const TOP_FAQ_ITEMS = [
             </code>
           </li>
           <li>
-            <b>Vue</b>:{' '}
-            <code>
-              {'<Microlink url="https://spotify.com/..." media="iframe" />'}
-            </code>
-          </li>
-          <li>
             <b>Vanilla JS</b>: <code>microlink('a')</code> to convert every link
             on the page
           </li>
         </Faq.List>
         <div>
           See the <Link href='/link-preview'>link preview component</Link> for
-          the React, Vue, and vanilla integrations.
+          the React and vanilla integrations.
         </div>
       </>
     )
@@ -1515,30 +1509,27 @@ const TOP_FAQ_ITEMS = [
     )
   },
   {
-    question: 'Does the SDK work with React, Vue, and vanilla JS?',
-    text: 'Yes. The SDK ships three packages with a unified surface: @microlink/react, @microlink/vue, and @microlink/vanilla. They share the same props, the same CSS hooks, and the same <10KB bundle target. Pick the one that matches your stack — switching between them later is a near drop-in replacement.',
+    question: 'Does the SDK work with React and vanilla JS?',
+    text: 'Yes. The SDK ships two packages with a unified surface: @microlink/react and @microlink/vanilla. They share the same props and the same CSS hooks, at about 14-15KB gzipped plus React, ReactDOM and styled-components. Pick the one that matches your stack. Switching between them later is a near drop-in replacement.',
     answer: (
       <>
-        <div>Yes. The SDK ships three packages with a unified surface:</div>
+        <div>Yes. The SDK ships two packages with a unified surface:</div>
         <Faq.List as='ul'>
           <li>
             <code>@microlink/react</code>
-          </li>
-          <li>
-            <code>@microlink/vue</code>
           </li>
           <li>
             <code>@microlink/vanilla</code>
           </li>
         </Faq.List>
         <div>
-          All three are covered on the{' '}
+          Both are covered on the{' '}
           <Link href='/link-preview'>link preview component</Link> page.
         </div>
         <div>
-          They share the same props, the same CSS hooks, and the same {'<10KB'}{' '}
-          bundle target. Switching between them later is a near drop-in
-          replacement.
+          They share the same props and the same CSS hooks, at about 14-15KB
+          gzipped plus React, ReactDOM and styled-components. Switching between
+          them later is a near drop-in replacement.
         </div>
       </>
     )
@@ -1637,7 +1628,7 @@ export const Head = () => (
   <Meta
     title='Embed API: oEmbed for Any URL, 300+ Providers'
     noSuffix
-    description='Embed API for any URL — get a ready-to-paste iframe and oEmbed payload in one HTTPS call. 300+ providers including YouTube, Spotify, Twitter, TikTok, Figma. Free tier, optional React / Vue / Vanilla JS SDK.'
+    description='Embed API for any URL: get a ready-to-paste iframe and oEmbed payload in one HTTPS call. 300+ providers including YouTube, Spotify, Twitter, TikTok, Figma. Free tier, optional React / Vanilla JS SDK.'
     structured={{
       '@context': 'https://schema.org',
       '@graph': [
@@ -1646,7 +1637,7 @@ export const Head = () => (
           '@id': 'https://microlink.io/embed',
           name: 'Microlink Embed API',
           description:
-            'Embed API for any URL — get a ready-to-paste iframe and oEmbed payload in one HTTPS call. 300+ providers including YouTube, Spotify, Twitter, TikTok, Figma. Free tier, optional React / Vue / Vanilla JS SDK.',
+            'Embed API for any URL: get a ready-to-paste iframe and oEmbed payload in one HTTPS call. 300+ providers including YouTube, Spotify, Twitter, TikTok, Figma. Free tier, optional React / Vanilla JS SDK.',
           url: 'https://microlink.io/embed',
           applicationCategory: ['DeveloperApplication', 'WebAPI'],
           operatingSystem: 'Web, Platform-Agnostic',
@@ -1664,7 +1655,7 @@ export const Head = () => (
             'Embed any URL as iframe HTML or oEmbed payload',
             '300+ verified oEmbed providers',
             'Plain HTTPS API, no SDK install required',
-            'Optional drop-in SDK for React, Vue, and Vanilla JavaScript',
+            'Optional drop-in SDK for React and Vanilla JavaScript',
             `Edge-cached across ${CDN_EDGES} Cloudflare locations`,
             'Screenshot fallback for URLs without oEmbed',
             `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day`

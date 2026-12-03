@@ -25,7 +25,7 @@ const CAPABILITIES = [
     ),
     title: '80% fewer tokens',
     description:
-      'Markdown reduces token usage by 80% compared to raw HTML. A 20,000-token page becomes 4,000 tokens — fit 5x more content into every LLM context window.'
+      'Markdown drops markup, scripts and styles, so the same page costs about 80% fewer tokens than raw HTML.'
   },
   {
     icon: (

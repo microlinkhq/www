@@ -103,18 +103,18 @@ JavaScript is enabled by default. Turn it off when the page is already fully use
 
 <Figcaption>Disabling JavaScript can simplify the page and reduce rendering work, especially for static or server-rendered content.</Figcaption>
 
-## Use function as a last resort
+## Function does not change the PDF
 
-For advanced cleanup or automation, the `function` parameter gives you full Puppeteer access before the PDF is printed:
+The `function` parameter gives you full Puppeteer access to a page, but it runs in its own page, separately from the PDF render. Removing an element there does not remove it from the PDF. Hide it with `styles` instead:
 
 <MultiCodeEditorInteractive height={230} mqlCode={{
   url: 'https://microlink.io',
   pdf: true,
   meta: false,
-  function: "({ page }) => page.evaluate(() => { document.querySelector('header')?.remove() })"
+  styles: ['header { display: none !important; }']
 }} />
 
-<Figcaption>Reach for <code>function</code> only after trying media type, waits, clicks, and CSS injection. It is the most flexible, but also the most complex option.</Figcaption>
+<Figcaption>To clean up the page before it is printed, use media type, waits, clicks, and <code>styles</code>, <code>scripts</code>, or <code>modules</code>. Use <code>function</code> to return data from the page under <code>data.function</code>.</Figcaption>
 
 See the <Link href='/docs/api/parameters/function' children='function reference' /> for the available runtime context and advanced options.
 

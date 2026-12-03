@@ -7,7 +7,7 @@ export const IsolationPrimerVisual = () => (
     id='isolation-gate'
     viewBox='0 0 960 256'
     title='How Microlink isolates every request'
-    description='The target is checked for SSRF before navigation. Private addresses are refused. Public URLs get a fresh browser that is destroyed after the call.'
+    description='The target is checked for SSRF before navigation. Private addresses are refused. Public URLs get a fresh browser context that is destroyed after the call.'
   >
     <Connector x1={252} y1={72} x2={320} y2={72} />
     <Connector x1={480} y1={72} x2={520} y2={72} />

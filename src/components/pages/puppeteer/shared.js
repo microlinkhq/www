@@ -119,7 +119,7 @@ export const OWNERSHIP = {
       job: 'Zombie processes',
       self: 'Puppeteer’s own troubleshooting guide points to dumb-init or docker --init to reap Chrome processes left behind.',
       microlink:
-        'A fresh browser per call, destroyed when the response is sent.'
+        'A fresh browser context per call, destroyed when the response is sent.'
     },
     {
       job: 'Concurrency and queueing',
@@ -229,7 +229,7 @@ export const COMPARISON = {
       note: 'Lambda caps a zip deployment at 250 MB unzipped, layers included, and a container image at 10 GB.'
     },
     {
-      feature: 'Fresh browser per call',
+      feature: 'Fresh browser context per call',
       href: '/features/isolation',
       microlink: true,
       puppeteer: 'createBrowserContext() per job',
@@ -324,7 +324,7 @@ export const HONESTY = {
   items: [
     {
       title: 'Long sessions that keep state',
-      description: `A login, then fifty clicks, then a download, all in one browser that stays open for an hour. Microlink gives each call a fresh browser and a ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS}-second ceiling on paid plans, so state across calls is yours to carry.`
+      description: `A login, then fifty clicks, then a download, all in one browser that stays open for an hour. Microlink gives each call a fresh browser context and a ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS}-second ceiling on paid plans, so state across calls is yours to carry.`
     },
     {
       title: 'End-to-end tests',
@@ -344,7 +344,7 @@ export const HONESTY = {
     {
       title: 'Latency-critical paths with a warm pool',
       description:
-        'Microlink launches a fresh browser for every call, so a screenshot takes the P95 shown on this page. A Puppeteer browser you keep running answers browser.newPage() in-process with no launch at all, which is far faster when every millisecond sits in front of a user.'
+        'Each Microlink call is a network round trip plus a fresh, isolated browser context, so a screenshot takes the P95 shown on this page. A Puppeteer browser you keep running next to your code answers browser.newPage() in-process with no round trip, which is faster when every millisecond sits in front of a user.'
     },
     {
       title: 'Full control of the browser',

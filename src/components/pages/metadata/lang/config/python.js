@@ -171,8 +171,8 @@ with urllib.request.urlopen(f'https://api.microlink.io?{params}') as res:
 
 print(data['title'])        # 'Microlink | The web, ready for AI'
 print(data['description'])  # 'A single API for turning any URL into data…'
-print(data['image']['url']) # absolute, CDN-hosted
-print(data['logo']['url'])  # absolute, CDN-hosted`
+print(data['image']['url']) # absolute URL
+print(data['logo']['url'])  # absolute URL`
         }
       },
       {
@@ -229,7 +229,7 @@ print(data['title'])`
       {
         title: 'Build a link preview',
         description:
-          'Image and logo come back as absolute, CDN-hosted URLs — drop them straight into an img tag and you have a link preview.',
+          'Image and logo come back as absolute URLs to the original files. Drop them straight into an img tag and you have a link preview.',
         code: {
           language: 'python',
           title: 'link_preview.py',
@@ -403,7 +403,7 @@ print(json.dumps(data, indent=2))`
         points: [
           'One HTTP request — urllib from the standard library, no pip install',
           'Open Graph, Twitter Cards, JSON-LD and oEmbed merged for you',
-          'Image and logo as absolute, CDN-hosted URLs',
+          'Image and logo as absolute URLs, relative paths resolved',
           'JavaScript-injected tags captured with prerender=true',
           'Cached responses from a global edge network',
           'Autoscaled fleet with a 99.9% uptime SLA'
@@ -443,9 +443,9 @@ print(json.dumps(data, indent=2))`
           'Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata and plain HTML tags are merged into a single normalized response.'
       },
       {
-        title: 'CDN-Hosted Assets',
+        title: 'Absolute Asset URLs',
         description:
-          'Image and logo come back as absolute URLs on a global CDN — hot-link them directly, no downloading or proxying.'
+          'Image and logo come back as absolute URLs to the original files, with relative paths already resolved.'
       },
       {
         title: 'JavaScript Rendering',
@@ -539,9 +539,10 @@ print(json.dumps(data, indent=2))`
         answer: (
           <>
             <div>
-              Yes. They come back as absolute URLs hosted on a global CDN —
-              resolve-relative-URL bugs included — so you can hot-link them
-              directly in an <code>img</code> tag or store them as-is.
+              Yes. They come back as absolute URLs with relative paths already
+              resolved, so you can put them straight in an <code>img</code> tag
+              or store them as-is. They point to the original files, wherever
+              the page hosts them.
             </div>
           </>
         )

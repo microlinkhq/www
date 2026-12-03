@@ -98,15 +98,16 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How is this different from running Puppeteer myself?',
-    text: 'You do not run browsers, proxies, caches, or a fleet. Pages that need rendering run in an isolated browser, every API key brings a residential proxy for sites that block you, and responses are cached at the edge. Cache hits are free.',
+    text: 'You do not run browsers, proxies, caches, or a fleet. Pages that need rendering run in an isolated browser context, every API key brings a residential proxy for sites that block you, and responses are cached at the edge. Cache hits are free.',
     answer: (
       <>
         <div>You do not run browsers, proxies, caches, or a fleet.</div>
         <div>
           Pages that need rendering run in an{' '}
-          <Link href='/features/isolation'>isolated browser</Link>, every API
-          key brings a <Link href='/features/proxy'>residential proxy</Link> for
-          sites that block you, and responses are cached at the{' '}
+          <Link href='/features/isolation'>isolated browser context</Link>,
+          every API key brings a{' '}
+          <Link href='/features/proxy'>residential proxy</Link> for sites that
+          block you, and responses are cached at the{' '}
           <Link href='/features/ttl'>edge</Link>. Cache hits are free.
         </div>
       </>

@@ -48,7 +48,7 @@ export const TokenSavings = () => (
       >
         80% fewer tokens per page{' '}
         <span css={theme({ display: 'block', color: 'white60' })}>
-          5x more content per context window
+          more content per context window
         </span>
       </Subhead>
       <Caption
@@ -60,8 +60,8 @@ export const TokenSavings = () => (
           px: [4, 4, 4, 0]
         })}
       >
-        A markdown converter for LLMs: 20,000 HTML tokens becomes 4,000 markdown
-        tokens.
+        A markdown converter for LLMs: markup, scripts and styles are dropped,
+        so the same page costs about 80% fewer tokens than raw HTML.
         <br />
         Feed more content into every LLM call and cut inference costs at scale.
       </Caption>

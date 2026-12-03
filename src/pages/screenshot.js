@@ -38,12 +38,12 @@ const FEATURES = [
   {
     title: 'Language-Agnostic API',
     description:
-      'A single REST endpoint designed for developers. Pass any URL and integrate in minutes using our official SDKs for Node.js, Python, Ruby, and Go, or standard HTTP requests.'
+      'A single REST endpoint designed for developers. Pass any URL and integrate in minutes with the official Node.js SDK, or a plain HTTP request from Python, Ruby, Go or any language.'
   },
   {
     title: 'Full Headless Browser Control',
     description:
-      'Complete Puppeteer and Playwright capabilities. Configure custom viewports, full-page captures, device emulation, user agents, and geolocation natively.'
+      'Configure custom viewports, full-page captures, device emulation, user agents and the request country natively, or run your own Puppeteer code with function.'
   },
   {
     title: 'Custom Injections & Overlays',

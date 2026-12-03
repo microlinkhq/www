@@ -29,7 +29,7 @@ const FEATURES = [
     icon: 'developer',
     title: 'Developer and agent first',
     description:
-      'Clear docs, predictable responses, and SDKs for every major language. Agents get the same API as tools through the MCP server.'
+      'Clear docs, predictable responses, an official Node.js SDK, and a plain HTTP API for every other language. Agents get the same API as tools through the MCP server.'
   },
   {
     icon: 'programmable',
@@ -47,7 +47,7 @@ const FEATURES = [
     icon: 'security',
     title: 'Secure by design',
     description:
-      'Every request runs in its own isolated browser over an encrypted connection. Your traffic stays private.'
+      'Each request runs in its own browser context, destroyed after the response, over an encrypted connection. No cookies or storage shared between requests.'
   }
 ]
 

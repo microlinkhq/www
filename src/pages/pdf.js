@@ -38,7 +38,7 @@ const FEATURES = [
   {
     title: 'Language-Agnostic REST API',
     description:
-      'A single REST endpoint for our web to PDF API. Integrate in minutes using official SDKs for Node.js, Python, Ruby, and Go, or standard HTTP requests.'
+      'A single REST endpoint for our web to PDF API. Integrate in minutes with the official Node.js SDK, or a plain HTTP request from Python, Ruby, Go or any language.'
   },
   {
     title: 'Headless Browser Control',

@@ -134,7 +134,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does it work on JavaScript-rendered sites?',
-    text: 'Yes. Every request runs in a real browser, so content injected after load is present before the text is extracted. Client-rendered blogs, docs sites and single-page apps all return their actual content.'
+    text: 'Yes. Pages that need JavaScript run in a real browser, so content injected after load is present before the text is extracted. Client-rendered blogs, docs sites and single-page apps all return their actual content.'
   },
   {
     question: 'Can I extract text from a PDF or a Word document?',

@@ -1738,7 +1738,7 @@ const WebsiteToPdfPage = () => (
     />
     <ApiDocsCard
       title='HTML to PDF API documentation'
-      description='Convert any URL to a PDF document programmatically. Explore the full API reference, SDKs for every language, and ready-to-use code snippets.'
+      description='Convert any URL to a PDF document programmatically. Explore the full API reference and ready-to-use code snippets in several languages.'
       guideHref='/docs/guides/pdf'
     />
     <ProductInformation />

@@ -64,7 +64,7 @@ const FEATURES = [
   {
     title: 'Free to Start',
     description:
-      'Begin monitoring web performance immediately. No setup fees, pay-as-you-grow pricing that scales with your traffic.'
+      'Run your first performance audit immediately. No setup fees, pay-as-you-grow pricing that scales with your traffic.'
   },
   {
     title: 'Global CDN Network',
@@ -73,7 +73,7 @@ const FEATURES = [
   {
     title: 'Developer-First API',
     description:
-      'RESTful API designed for developers. Language-agnostic integration with comprehensive SDKs and documentation.'
+      'RESTful API designed for developers. Language-agnostic integration with an official JavaScript SDK and documentation.'
   },
   {
     title: 'Fully Programmable',
@@ -88,7 +88,7 @@ const FEATURES = [
   {
     title: 'Browser Isolation',
     description:
-      'Dedicated browser instances per request. No shared resources, maximum security, and consistent performance.'
+      'Each request runs in its own browser context, destroyed after the response. No cookies or storage shared between requests.'
   },
   {
     title: 'Smart Caching Layer',
@@ -312,9 +312,9 @@ const LiveDemo = React.memo(function LiveDemo ({
           maxWidth: [layout.small, layout.small, layout.small, layout.small]
         })}
       >
-        Monitor website performance automatically. Get Lighthouse-powered speed
-        insights & quality metrics. Track Core Web Vitals, SEO scores, and
-        performance trends.
+        Run Lighthouse audits on demand. Get speed insights & quality metrics
+        for Core Web Vitals, SEO scores, and more. Schedule the call from your
+        CI or cron to track trends.
       </Caption>
       <Flex css={theme({ pt: [3, 3, 4, 4], fontSize: [2, 2, 3, 3] })}>
         <SignupLink cta='insights:hero'>Get your free API key</SignupLink>
@@ -786,8 +786,8 @@ const Resume = () => (
             <Link href='https://github.com/GoogleChrome/lighthouse-ci/blob/master/docs/server.md'>
               Lighthouse CI
             </Link>
-            , or custom monitoring solutions. RESTful API with comprehensive
-            SDKs for JavaScript, Python, PHP, and more.
+            , or custom monitoring solutions. A REST API you can call from any
+            language, with an official SDK for JavaScript.
           </Text>
         </Flex>
       }
@@ -945,7 +945,7 @@ const ProductInformation = () => {
 export const Head = () => (
   <Meta
     title='Website Insights API: Automated Web Performance Audits'
-    description='Track web speed & website quality over time. Monitor website performance automatically. Get Lighthouse-powered speed insights & quality metrics in real-time. Track Core Web Vitals, SEO scores & more.'
+    description='Run Lighthouse audits and tech-stack detection on demand. Schedule the call from your CI or cron to track web speed over time. Get Lighthouse-powered speed insights & quality metrics in real-time. Track Core Web Vitals, SEO scores & more.'
     schemaType='SoftwareApplication'
     structured={{
       '@context': 'https://schema.org',
@@ -953,7 +953,7 @@ export const Head = () => (
       '@id': 'https://microlink.io/insights',
       name: 'Microlink Insights API',
       description:
-        'Monitor website performance automatically with Lighthouse-powered insights. Track Core Web Vitals, SEO scores, and quality metrics over time.',
+        'Run Lighthouse audits on demand. Schedule the call from your CI or cron to track Core Web Vitals, SEO scores, and quality metrics over time.',
       url: 'https://microlink.io/insights',
       applicationCategory: ['DeveloperApplication', 'API'],
       keywords: [

@@ -143,7 +143,7 @@ export const CONTENT = {
       question:
         'Is my invoice PDF rendered in a browser shared with other requests?',
       answer:
-        'No. Every request runs in its own isolated browser instance, so cookies, storage and forwarded headers from one render are never visible to another. Keep the API call on your backend so the session value never reaches client-side code.'
+        'No. Every request runs in its own isolated browser context, so cookies, storage and forwarded headers from one render are never visible to another. Keep the API call on your backend so the session value never reaches client-side code.'
     }
   ],
   cta: {

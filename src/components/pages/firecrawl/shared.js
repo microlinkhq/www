@@ -175,7 +175,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink return LLM-ready markdown like Firecrawl?',
-    text: 'Yes. One GET request returns any URL as clean markdown. Because adblock ships enabled by default, ads, trackers, and cookie banners are stripped before conversion, so the markdown arrives free of consent noise. The token math matters for LLM workloads: a typical page that costs 20,000 HTML tokens becomes about 4,000 markdown tokens, roughly 80% fewer tokens per\u00a0page.',
+    text: 'Yes. One GET request returns any URL as clean markdown. Because adblock ships enabled by default, ads, trackers, and cookie banners are stripped before conversion, so the markdown arrives free of consent noise. The token math matters for LLM workloads: markup, scripts and styles are dropped, so the same page costs about 80% fewer tokens than raw\u00a0HTML.',
     answer: (
       <>
         <div>
@@ -189,9 +189,9 @@ export const FAQ_ITEMS = [
           noise.
         </div>
         <div>
-          The token math matters for LLM workloads: a typical page that costs
-          20,000 HTML tokens becomes about 4,000 markdown tokens, roughly 80%
-          fewer tokens per&nbsp;page.
+          The token math matters for LLM workloads: markup, scripts and styles
+          are dropped, so the same page costs about 80% fewer tokens than
+          raw&nbsp;HTML.
         </div>
       </>
     )

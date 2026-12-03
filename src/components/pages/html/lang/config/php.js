@@ -382,7 +382,7 @@ echo $res['data']['html'];`
       {
         title: 'Real Browser Rendering',
         description:
-          'Every request runs in managed Chromium, so client-rendered apps return complete markup instead of an empty shell.'
+          'Pages that need JavaScript run in managed Chromium, so client-rendered apps return complete markup instead of an empty shell.'
       },
       {
         title: 'No Composer Package',
@@ -453,9 +453,10 @@ echo $res['data']['html'];`
         answer: (
           <>
             <div>
-              Every request runs in a real Chromium instance, so data.html is
-              the fully rendered DOM — JavaScript executed, lazy content loaded.
-              Control the capture point with waitUntil and waitForSelector.
+              Pages that need JavaScript run in a real Chromium instance, so
+              data.html is the rendered DOM, JavaScript executed and lazy
+              content loaded. Set prerender=true to force it. Control the
+              capture point with waitUntil and waitForSelector.
             </div>
           </>
         )

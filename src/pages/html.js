@@ -38,7 +38,7 @@ const FEATURES = [
   {
     title: 'Real Browser Rendering',
     description:
-      'Every request runs in a real Chromium instance, so client-rendered apps return complete markup instead of an empty shell.'
+      'Pages that need JavaScript run in a real Chromium instance, so client-rendered apps return complete markup instead of an empty shell.'
   },
   {
     title: 'Selector Scoping',
@@ -48,7 +48,7 @@ const FEATURES = [
   {
     title: 'Readiness You Control',
     description:
-      'waitUntil and waitFor let you block on network idle, a fixed delay, or the appearance of a specific element before the HTML is captured.'
+      'waitUntil, waitForSelector and waitForTimeout let you block on network idle, a fixed delay, or the appearance of a specific element before the HTML is captured.'
   },
   {
     title: 'Residential Proxy Resolution',

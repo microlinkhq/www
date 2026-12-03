@@ -1029,7 +1029,7 @@ const WebsiteScreenshotPage = () => (
     />
     <ApiDocsCard
       title='Screenshot API documentation'
-      description='Explore the full Screenshot API reference with interactive examples, SDKs for every language, and ready-to-use code snippets.'
+      description='Explore the full Screenshot API reference with interactive examples and ready-to-use code snippets in several languages.'
     />
     <ProductInformation />
   </Layout>

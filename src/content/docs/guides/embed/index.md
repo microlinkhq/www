@@ -25,7 +25,7 @@ import Microlink from '@microlink/react'
 <Microlink url='https://stripe.com' />
 ```
 
-The Embed SDK handles the API call, the iframe-vs-card decision, lazy-loading, and rendering. Available for React, Vue, and Vanilla JavaScript. See the <Link href='/docs/guides/embed/sdk' children='Embed SDK guide' />.
+The Embed SDK handles the API call, the iframe-vs-card decision, lazy-loading, and rendering. Available for React and Vanilla JavaScript. See the <Link href='/docs/guides/embed/sdk' children='Embed SDK guide' />.
 
 ## Granular control: Four steps
 
@@ -46,7 +46,7 @@ The word collides. To keep this guide unambiguous:
 |------------------|---------------|
 | *Embed* in prose | The product workflow: rendering a URL as a preview |
 | `embed` in monospace | The API parameter that returns an asset (image, screenshot, logo, ...) as the response body |
-| The Embed SDK component | The `<Microlink>` React, Vue, or Vanilla component that wraps the four-step workflow |
+| The Embed SDK component | The `<Microlink>` React or Vanilla component that wraps the four-step workflow |
 
 Each section below states which one it means.
 
@@ -177,5 +177,5 @@ These apply no matter which rendering approach you pick:
 
 - <Link href='/docs/guides/metadata' children='Metadata' /> — when you only need the data (titles, descriptions, images) and have your own renderer.
 - <Link href='/docs/guides/screenshot' children='Screenshot' /> — when the page has no usable `og:image` and you want a real capture as the preview.
-- <Link href='/link-preview' children='Link preview component' /> — the drop-in React, Vue, and vanilla component and its props.
+- <Link href='/link-preview' children='Link preview component' /> — the drop-in React and vanilla component and its props.
 - <Link href='/docs/api/parameters/iframe' children='iframe parameter reference' /> — the authoritative parameter docs and provider list.
