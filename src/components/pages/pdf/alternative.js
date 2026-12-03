@@ -19,7 +19,7 @@ export const perThousand = (price, volume) =>
 
 export const MICROLINK_PDF_PER_THOUSAND = pricePerThousand(DEFAULT_PLAN, 'USD')
 
-export const FREE_PLAN_SCOPE = `with every Pro feature, and a ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} second request timeout instead of ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS}`
+export const FREE_PLAN_SCOPE = `with proxy, headers and ttl, and a ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} second request timeout instead of ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS}`
 
 export const OFFICE_FIDELITY =
   'Microlink converts the document to HTML and prints that, so the PDF keeps its text but not its original page layout.'
