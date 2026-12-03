@@ -135,7 +135,6 @@ export const useVideoDownloaderState = () => {
 
   const handleExample = url => {
     trackEvent(FETCH_EVENT)
-    skipBlurRef.current = true
     findVideo(url)
   }
 

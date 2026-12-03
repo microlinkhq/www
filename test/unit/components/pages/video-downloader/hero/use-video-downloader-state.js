@@ -167,6 +167,13 @@ describe('useVideoDownloaderState', () => {
     expect(requests).toHaveLength(1)
   })
 
+  test('pressing find again while loading restarts the request', async () => {
+    await mount()
+    await submit('x.com/a/status/1')
+    await submit('x.com/a/status/1')
+    expect(requests).toHaveLength(2)
+  })
+
   test('fetches the same link again while an error is shown', async () => {
     globalThis.__query.value = { state: 'ERATE' }
     await mount()
@@ -274,6 +281,7 @@ describe('useVideoDownloaderState', () => {
     await mount()
     await submit('x.com/a/status/1')
     await submit('nope')
+    await blur('nope')
     await blur('nope')
     expect(view.inputError).toBe(INVALID_INPUT)
     await blur(' x.com/a/status/1 ')

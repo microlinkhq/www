@@ -57,6 +57,18 @@ describe('video downloader hero', () => {
     expect(html).not.toContain('<video')
   })
 
+  test('shows a generic icon until there is a link to brand', () => {
+    expect(render()).toContain('lucide-link')
+    expect(render()).not.toContain('Logo for')
+    expect(render({ inputUrl: '   ' })).not.toContain('Logo for')
+  })
+
+  test('brands the field with the logo of the typed link', () => {
+    const html = render({ inputUrl: ' x.com/a ' })
+    expect(html).toContain('alt="Logo for https://x.com/a"')
+    expect(html).not.toContain('lucide-link')
+  })
+
   test('ties an input error to the field', () => {
     const html = render({ inputError: 'Enter a valid URL.' })
     expect(html).toContain('aria-invalid="true"')
