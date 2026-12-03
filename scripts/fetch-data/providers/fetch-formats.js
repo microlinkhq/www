@@ -42,10 +42,27 @@ const getFileType = fileUrl => {
 
 const isDetected = value => value != null
 
+const RATE_LIMITED = 429
+const SERVER_ERROR = 500
+
+const isPassingFailure = ({ statusCode }) =>
+  statusCode === undefined ||
+  statusCode === RATE_LIMITED ||
+  statusCode >= SERVER_ERROR
+
+const requestOptions = type => ({
+  ...(type === 'video' && { video: true }),
+  ...(TIMED_TYPES.includes(type) && { audio: true }),
+  ...(type === 'image' && { palette: true }),
+  ttl: 'max'
+})
+
 const mediaOf = (type, data) =>
-  MEASURED_TYPES.includes(type)
-    ? data[type] ?? MEASURED_TYPES.map(key => data[key]).find(Boolean)
-    : undefined
+  TIMED_TYPES.includes(type)
+    ? TIMED_TYPES.map(key => data[key]).find(Boolean)
+    : MEASURED_TYPES.includes(type)
+      ? data[type]
+      : undefined
 
 const toFormat = (fileUrl, media = {}) => {
   const type = getFileType(fileUrl)
@@ -72,15 +89,14 @@ const collectFormats = async () => {
   const result = await pMap(
     urls,
     async fileUrl => {
+      const type = getFileType(fileUrl)
       try {
-        const { data, response } = await microlink.request(fileUrl, {
-          video: true,
-          audio: true,
-          palette: true,
-          ttl: 'max'
-        })
+        const { data, response } = await microlink.request(
+          fileUrl,
+          requestOptions(type)
+        )
 
-        const format = toFormat(fileUrl, mediaOf(getFileType(fileUrl), data))
+        const format = toFormat(fileUrl, mediaOf(type, data))
         debug(response.url, '→', format)
         return format
       } catch (err) {
@@ -89,13 +105,14 @@ const collectFormats = async () => {
           status: err.statusCode,
           message: err.message
         })
-        return toFormat(fileUrl)
+        return isPassingFailure(err) ? null : toFormat(fileUrl)
       }
     },
     { concurrency: 4 }
   )
 
-  return [getConfidence(result), sortBy(result, 'extension')]
+  const formats = result.filter(Boolean)
+  return [getConfidence(formats), sortBy(formats, 'extension')]
 }
 
 module.exports = () =>
