@@ -1446,9 +1446,9 @@ const FAQ_ITEMS = [
       <>
         <div>
           Yes. Sign up for a free API key: {FREE_PLAN_REQUESTS_PER_DAY}{' '}
-          screenshot requests per day with proxy, headers and ttl, no credit
-          card. It includes adblock, cookie banner removal, metadata extraction,
-          automatic proxy resolution, and{' '}
+          screenshot requests per day, no credit card. It includes adblock,
+          cookie banner removal, metadata extraction, automatic proxy
+          resolution, and{' '}
           <Link href='/docs/guides/screenshot/browser-settings'>
             full browser control
           </Link>
@@ -1462,7 +1462,7 @@ const FAQ_ITEMS = [
         </div>
       </>
     ),
-    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY} screenshot requests per day with proxy, headers and ttl, no credit card. It includes adblock, cookie banner removal, metadata extraction, automatic proxy resolution, and full browser control. For production workloads, the Pro plan starts at €39/month for 46,000 requests with automatic proxy resolution and antibot protection.`
+    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY} screenshot requests per day, no credit card. It includes adblock, cookie banner removal, metadata extraction, automatic proxy resolution, and full browser control. For production workloads, the Pro plan starts at €39/month for 46,000 requests with automatic proxy resolution and antibot protection.`
   },
   {
     question: 'What is a screenshot API?',

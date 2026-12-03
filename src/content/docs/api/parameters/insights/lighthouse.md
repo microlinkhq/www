@@ -73,7 +73,7 @@ Any other setting is ignored.
   }
   }} />
 
-The Lighthouse settings that send request headers, `extraHeaders` and `emulatedUserAgent`, need a <ProBadge /> plan, the same as [headers](/docs/api/parameters/headers). Without one they are rejected with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
+The Lighthouse settings that send request headers, `extraHeaders` and `emulatedUserAgent`, need an API key, the free one included, the same as [headers](/docs/api/parameters/headers). Without one they are rejected with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
 
 Pass `headers` and `proxy` at the top level, not inside `insights.lighthouse`: nested, they are ignored.
 

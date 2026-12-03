@@ -61,9 +61,9 @@ export const ProductInformation = () => (
           <>
             <div>
               Yes. A free API key gives you {FREE_PLAN_REQUESTS_PER_DAY}
-              &nbsp;requests per day with unrestricted access to all{' '}
+              &nbsp;requests per day with the{' '}
               <Link href='/docs/api/parameters/pdf'>
-                document generation features
+                document generation parameters
               </Link>
               , including{' '}
               <Link href='/docs/guides/pdf/page-size-and-layout'>

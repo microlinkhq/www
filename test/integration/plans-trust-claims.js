@@ -19,7 +19,7 @@ const WRONG_CLAIMS = {
     String.raw`\bfree API key with every feature included\b`,
     String.raw`\bEvery feature on the free API\b`,
     String.raw`\bfree included, unlocks the same (?:toolbox|set of capabilities)\b`,
-    String.raw`\bunrestricted access to all browser automation features\b`,
+    String.raw`\bunrestricted access to all\b`,
     String.raw`\bfree tier covers the whole${SPACE}API\b`
   ],
   'a hard-coded request volume': [
@@ -50,6 +50,12 @@ const WRONG_CLAIMS = {
     String.raw`\bguaranteed response\b`,
     String.raw`\bexclusive top-tier engineers\b`
   ],
+  'a free-key parameter needs a paid plan': [
+    String.raw`\b(?:requires?|needs?) a PRO plan\b(?! for using)`,
+    String.raw`\bused without Pro plan\b`,
+    String.raw`\bintegration[^.]{0,80}\bpaid plans only\b`,
+    String.raw`\bSee \[pricing\]\(/pricing\) for upgrading your plan\b`
+  ],
   'every request needs an API key': [
     String.raw`\bAPI key authentication required for all requests\b`
   ],
@@ -57,6 +63,7 @@ const WRONG_CLAIMS = {
     String.raw`\bx-api-header-\*[^.]{0,60}\bis a Pro capability\b`,
     String.raw`\bBoth approaches require a PRO plan\b`
   ],
+  'priority rendering exists': [String.raw`\bpriority rendering\b`],
   'the testimonials are placeholders': [
     String.raw`\breplace with real customer quotes\b`
   ]
@@ -72,7 +79,7 @@ const toProse = source =>
     .replace(/<\/?(?:b|strong|Link|code)\b[^>]*>/g, '')
     .replace(/\{' '\}/g, ' ')
     .replace(/\*\*/g, '')
-    .replace(/[ \t]*\n[ \t]*/g, ' ')
+    .replace(/\s+/g, ' ')
 
 const wrongClaim = source => {
   const prose = toProse(source)
@@ -156,7 +163,14 @@ describe('the claim check', () => {
     '- API key authentication required for all requests.',
     'Forwarding x-api-header-* secrets to the target fetch is a Pro capability',
     'Both approaches require a <ProBadge /> plan.',
-    '// TODO: replace with real customer quotes once collected.'
+    '- `EHEADERS` — `headers` requires a <ProBadge /> plan.',
+    'need a <ProBadge /> plan, the same as [headers](/docs/api/parameters/headers).',
+    '| `ttl` used without Pro plan | Upgrade to a <ProBadge /> plan |',
+    'a dedicated integration rather than a normal fetch, and those are available on paid plans only.',
+    'See [pricing](/pricing) for upgrading your plan.',
+    "with unrestricted access to all{' '}\n              <Link href='/docs/api/parameters/pdf'>",
+    '// TODO: replace with real customer quotes once collected.',
+    'custom headers, proxy support, and priority rendering are included from the free key up.'
   ])('catches: %s', copy => {
     expect(wrongClaim(copy)).toBeTruthy()
   })
@@ -171,7 +185,10 @@ describe('the claim check', () => {
     'Browserbase documents SOC 2 Type II and HIPAA.',
     'Microlink caches the fetched page HTML for up to an hour.',
     'Direct support via chat with the engineers who build Microlink.',
-    'x-api-header-* headers are forwarded on every plan.'
+    'x-api-header-* headers are forwarded on every plan.',
+    'You need a <ProBadge/> plan for using [ttl](/docs/api/parameters/ttl) query parameter.',
+    '- `ETTL` or `ESTTL`: configurable cache parameters require an API key, and the free one works.',
+    'Paid plans raise the limits to 60 seconds, 128 MB, unlimited code size and unrestricted outgoing requests.'
   ])('allows: %s', copy => {
     expect(wrongClaim(copy)).toBeUndefined()
   })
