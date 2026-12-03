@@ -12,7 +12,7 @@ Default: <Type children="false"/>
 
 It enables serve a stale response while a background refresh cache copy is being generated over the target [url](/docs/api/parameters/url).
 
-<MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io', ttl: '1d', staleTtl: 0 }} />
+<MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io', ttl: '1d', staleTtl: '1h' }} />
 
 The value provided can't be higher than [ttl](/docs/api/parameters/ttl), being supported the following formats:
 
@@ -38,4 +38,4 @@ https://microlink.io&staleTtl=90second  # 90000
 https://microlink.io&staleTtl=90seconds # 90000
 ```
 
-A good pattern is to set `staleTtl=0` to always revalidate in the background under expiration, maximizing the cache usage serving the last cache copy generated while the revalidation will refresh it.
+A good pattern is a window shorter than the ttl, such as `ttl=1d` with `staleTtl=1h`: a request in the last hour of the ttl gets the cached copy instantly while a background refresh generates a new one. `staleTtl=0` does not do this: a copy only counts as stale once its ttl has passed, and by then it is gone, so the request renders fresh.

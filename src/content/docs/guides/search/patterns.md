@@ -213,18 +213,19 @@ const page = await microlink.search('mechanical keyboard', { type: 'shopping' })
 
 const products = page.results.map(result => ({
   name: result.title,
-  price: result.price.amount,
-  currency: result.price.symbol,
+  price: result.price?.amount,
+  currency: result.price?.symbol,
   merchant: result.publisher,
   rating: result.rating?.score
 }))
 ```
 
-Prices are already parsed into numeric values, so you can sort, filter, and aggregate without string processing:
+Parsed prices are numeric, so you can sort, filter, and aggregate without string processing. Skip the products whose price did not parse:
 
 ```js
-const affordable = products.filter(p => p.price < 150)
-const avgPrice = products.reduce((sum, p) => sum + p.price, 0) / products.length
+const priced = products.filter(p => typeof p.price === 'number')
+const affordable = priced.filter(p => p.price < 150)
+const avgPrice = priced.reduce((sum, p) => sum + p.price, 0) / priced.length
 ```
 
 ## Vertical routing

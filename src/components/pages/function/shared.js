@@ -41,7 +41,7 @@ export const OVERVIEW = {
   bullets: [
     'No page reference → no browser — faster, cheaper compute',
     'require() any npm package — installed on the fly and cached',
-    'result.isFulfilled stays true even when your code throws',
+    'A throw still resolves: isFulfilled is false, value holds the error',
     'profiling.phases breaks down install / build / spawn / run'
   ]
 }
@@ -71,8 +71,9 @@ export const PARAMS = {
     },
     {
       name: 'proxy',
-      type: 'boolean | string',
-      description: 'Compose with automatic or BYO proxy for antibot targets.',
+      type: 'string | object',
+      description:
+        '{ location } to pin a country, or { url } for your own proxy. Leave it out for automatic retries on page HTML.',
       href: '/docs/api/parameters/proxy'
     },
     {

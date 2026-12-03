@@ -6,7 +6,6 @@ description: 'Optimize Microlink screenshot requests for speed and cost. Disable
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
-import ProBadge from 'components/patterns/ProBadge/ProBadge'
 
 Every new screenshot request requires browser work. The fastest captures are the ones that skip unnecessary extraction and avoid expensive rendering.
 
@@ -33,9 +32,9 @@ For the cache controls that apply to all workflows — `ttl`, `staleTtl`, `force
 
 A recommended production setup for screenshots:
 
-<MultiCodeEditorInteractive height={220} mqlCode={{ url: 'https://microlink.io', screenshot: true, meta: false, ttl: '1d', staleTtl: 0, apiKey: 'YOUR_API_TOKEN' }} />
+<MultiCodeEditorInteractive height={220} mqlCode={{ url: 'https://microlink.io', screenshot: true, meta: false, ttl: '1d', staleTtl: '1h', apiKey: 'YOUR_API_TOKEN' }} />
 
-<Figcaption>Cache for a day, serve stale instantly while refreshing in the background. Requires a <ProBadge /> plan.</Figcaption>
+<Figcaption>Cache for a day. In its last hour, serve the cached copy instantly while refreshing in the background. Requires an API key, the free one works.</Figcaption>
 
 ## Next step
 

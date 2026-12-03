@@ -58,7 +58,7 @@ The `pdf` field in the response contains the generated asset you will usually re
   "status": "success",
   "data": {
     "pdf": {
-      "url": "https://microlink-cdn.s3.amazonaws.com/pdf/...",
+      "url": "https://iad.microlink.io/...",
       "type": "pdf",
       "size": 1357350,
       "size_pretty": "1.36 MB"

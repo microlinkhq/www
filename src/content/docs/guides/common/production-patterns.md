@@ -53,9 +53,9 @@ The free endpoint and the free key reset daily. Paid plans reset monthly. See th
 
 For most production workflows, the best cache setup is:
 
-<MultiCodeEditorInteractive height={210} mqlCode={{ url: 'https://example.com', ttl: '1d', staleTtl: 0, apiKey: 'YOUR_API_TOKEN' }} />
+<MultiCodeEditorInteractive height={210} mqlCode={{ url: 'https://example.com', ttl: '1d', staleTtl: '1h', apiKey: 'YOUR_API_TOKEN' }} />
 
-<Figcaption>Serve the cached response instantly, refresh in the background. This maximizes cache hits and minimizes user-facing latency.</Figcaption>
+<Figcaption>In the last hour of the ttl, serve the cached response instantly and refresh in the background. This maximizes cache hits and minimizes user-facing latency.</Figcaption>
 
 Adjust `ttl` based on how often the target content changes. See <Link href='/docs/guides/common/caching' children='caching patterns' /> for the full strategy.
 

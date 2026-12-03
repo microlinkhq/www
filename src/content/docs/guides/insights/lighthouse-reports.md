@@ -97,7 +97,7 @@ Most Lighthouse configuration settings are supported (see the [lighthouse parame
 
 Lighthouse reports can be large. If you only need the Insights result, pair the report with `meta: false` and `filter: 'insights'`.
 
-That keeps the response JSON but strips unrelated top-level fields. If the page is dynamic, try `prerender: true` or add `waitForSelector`. If the request is slow, add cache controls such as `ttl` <ProBadge /> and `staleTtl` <ProBadge /> or continue with [troubleshooting](/docs/guides/insights/troubleshooting).
+That keeps the response JSON but strips unrelated top-level fields. If the page is dynamic, raise `insights.lighthouse.maxWaitForLoad` or `pauseAfterLoadMs`; `prerender` and `waitForSelector` do not change the Lighthouse run. If the request is slow, add cache controls such as `ttl` <ProBadge /> and `staleTtl` <ProBadge /> or continue with [troubleshooting](/docs/guides/insights/troubleshooting).
 
 ## Next step
 

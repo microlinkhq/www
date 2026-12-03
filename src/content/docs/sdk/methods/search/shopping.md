@@ -29,15 +29,15 @@ results[0]
 | `title` | `string` | Product name |
 | `url` | `string` | Merchant URL |
 | `publisher` | `string` | Merchant or retailer name |
-| `price` | `{ symbol, amount }` | Parsed price with currency symbol and numeric amount |
+| `price` | `{ symbol, amount }?` or `{ raw }` | Currency symbol and numeric amount when the price string parses, `{ raw }` when it does not, absent when there is no price |
 | `image` | `{ url }?` | Product image |
 | `rating` | `{ score, total, reviews? }?` | Rating with score, total (scale), and review count |
 | `id` | `string?` | Product identifier |
 
-`price.amount` is already a number, so you can filter and average without parsing currency strings:
+A parsed `price.amount` is a number, so you can filter and average without parsing currency strings. Read it with `?.`, since `price` can be `{ raw }` or absent:
 
 ```js
-const affordable = results.filter(r => r.price.amount < 500)
+const affordable = results.filter(r => r.price?.amount < 500)
 ```
 
 See the [shopping guide](/docs/guides/search/shopping) for price-monitoring workflows.

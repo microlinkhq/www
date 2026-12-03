@@ -32,7 +32,7 @@ export const OVERVIEW = {
     'On by default — no parameter to set, on every plan',
     'Third-party ad, tracker and cookie-consent requests never load',
     'Cookie banners from supported consent providers are dismissed automatically',
-    'Applies to every product — screenshot, PDF, markdown, metadata, extract',
+    'Applies whenever a browser renders: always for screenshot and PDF, when needed for markdown, metadata and extract',
     'Opt out per request with adblock: false when you need the page untouched',
     'Open source under the hood — Ghostery adblocker plus DuckDuckGo autoconsent'
   ]
@@ -197,7 +197,7 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'What exactly gets blocked?',
-    text: 'Third-party sub-requests that belong to advertisements, trackers or cookie-consent services. On top of that, cookie dialogs from supported consent providers are dismissed automatically. The page’s own resources — its HTML, CSS, images and scripts — are always loaded, so the capture still shows the real page.'
+    text: 'Requests that match ad, tracker or cookie-consent filters are refused, and matching ad elements on the page are hidden. On top of that, cookie dialogs from supported consent providers are dismissed automatically. Most of the page’s own resources load as usual, so the capture still shows the real page.'
   },
   {
     question: 'Does adblock apply to every product?',
