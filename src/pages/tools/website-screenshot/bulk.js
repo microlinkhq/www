@@ -1,19 +1,17 @@
 import { trackEvent } from 'helpers/gtag'
 import { uniqueNames } from 'helpers/zip-files'
 import { useZipDownload } from 'components/hook/use-zip-download'
-import { borders, colors, layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
+import { borders, colors, theme, SECTION_VERTICAL_SPACING } from 'theme'
 import React, { useState, useCallback, useEffect, useRef } from 'react'
 import { Camera, Download, Globe, Settings } from 'lucide-react'
 import microlink from 'helpers/microlink'
 
 import Box from 'components/elements/Box'
-import Flex from 'components/elements/Flex'
-import Heading from 'components/elements/Heading'
 import { useFocusOnMount } from 'components/hook/use-focus-on-mount'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 
-import Caption from 'components/patterns/Caption/Caption'
+import { ToolHero } from 'components/pages/screenshot/tool/hero'
 import { ScreenshotExtensionBanner } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import Faq from 'components/patterns/Faq/Faq'
 import Layout from 'components/patterns/Layout'
@@ -985,36 +983,10 @@ const ScreenshotTool = () => {
 /* ─── Hero Section ─────────────────────────────────────── */
 
 const Hero = () => (
-  <Flex
-    as='section'
-    id='hero'
-    css={theme({
-      flexDirection: 'column',
-      alignItems: 'center',
-      pt: [1],
-      pb: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Heading
-      css={theme({
-        px: [3, 3],
-        maxWidth: layout.large
-      })}
-    >
-      Bulk website screenshots tool
-    </Heading>
-    <Caption
-      forwardedAs='h2'
-      css={theme({
-        pt: [2, 2, 3, 3],
-        px: 3,
-        maxWidth: '100%'
-      })}
-    >
-      Paste up to 25 URLs, capture every page at once, and download all
-      screenshots as a ZIP
-    </Caption>
-  </Flex>
+  <ToolHero
+    title='Bulk website screenshots'
+    caption='Paste up to 25 URLs and download every screenshot in one ZIP.'
+  />
 )
 
 /* ─── How It Works ─────────────────────────────────────── */
@@ -1275,8 +1247,7 @@ const ProductInformation = () => (
 
 export const Head = () => (
   <Meta
-    title='Bulk website screenshot tool — capture up to 25 URLs at once'
-    noSuffix
+    title='Bulk Website Screenshots'
     description='Free bulk website screenshot tool. Paste up to 25 URLs, capture every page at once, and download all screenshots as a ZIP. No login required. Powered by Microlink screenshot API.'
     schemaType='SoftwareApplication'
     structured={[

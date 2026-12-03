@@ -17,14 +17,12 @@ import microlink from 'helpers/microlink'
 import Box from 'components/elements/Box'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
-import Heading from 'components/elements/Heading'
 import Input from 'components/elements/Input/Input'
-import LineBreak from 'components/elements/LineBreak'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Text from 'components/elements/Text'
 
-import Caption from 'components/patterns/Caption/Caption'
+import { ToolHero } from 'components/pages/screenshot/tool/hero'
 import { ScreenshotExtensionBanner } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import Faq from 'components/patterns/Faq/Faq'
 import Layout from 'components/patterns/Layout'
@@ -929,35 +927,10 @@ const ScreenshotTool = () => {
 /* ─── Hero Section ─────────────────────────────────────── */
 
 const Hero = () => (
-  <Flex
-    as='section'
-    id='hero'
-    css={theme({
-      flexDirection: 'column',
-      alignItems: 'center',
-      pt: [1],
-      pb: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Heading
-      css={theme({
-        px: [3, 3],
-        maxWidth: layout.large
-      })}
-    >
-      Generate Website <LineBreak breakpoints={[0, 1]} /> Screenshots Instantly
-    </Heading>
-    <Caption
-      forwardedAs='h2'
-      css={theme({
-        pt: [2, 2, 3, 3],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      Capture any website screenshot online in seconds
-    </Caption>
-  </Flex>
+  <ToolHero
+    title='Website screenshot generator'
+    caption='Paste a URL and get a PNG or JPEG of the page, on desktop, tablet or mobile.'
+  />
 )
 
 /* ─── How It Works ─────────────────────────────────────── */
@@ -1118,8 +1091,7 @@ const ProductInformation = () => (
 
 export const Head = () => (
   <Meta
-    title='Website Screenshot Generator - Free URL Screen Capture'
-    noSuffix
+    title='Website Screenshot Generator'
     description='Generate high-quality website screenshots from any URL. Free, no-login online screen capture tool powered by a fast, reliable, and high resolution API.'
     schemaType='SoftwareApplication'
     structured={[

@@ -5,6 +5,7 @@ import styled, { css } from 'styled-components'
 import React from 'react'
 
 import Box from 'components/elements/Box'
+import { Button } from 'components/elements/Button/Button'
 import Caps from 'components/elements/Caps'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
@@ -90,62 +91,6 @@ export const ChromeChip = styled(Flex)`
   })}
 `
 
-const installButtonBase = css`
-  ${theme({
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 2,
-    py: '12px',
-    px: 4,
-    borderRadius: 2,
-    fontSize: 1,
-    fontFamily: 'sans',
-    fontWeight: 'bold'
-  })}
-  box-sizing: border-box;
-  color: white;
-  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
-  box-shadow: 0 4px 14px 0 rgba(236, 72, 153, 0.39);
-  text-decoration: none;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: opacity ${transition.short}, box-shadow ${transition.short};
-
-  @media (prefers-reduced-motion: no-preference) {
-    transition: opacity ${transition.short}, transform ${transition.short},
-      box-shadow ${transition.short};
-
-    &:active {
-      transform: scale(0.97);
-      box-shadow: 0 2px 8px 0 rgba(236, 72, 153, 0.3);
-    }
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      opacity: 0.92;
-      box-shadow: 0 6px 20px 0 rgba(236, 72, 153, 0.45);
-      color: white;
-    }
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${colors.link};
-    outline-offset: 2px;
-  }
-`
-
-const InstallButton = styled('a')`
-  ${installButtonBase}
-  width: 100%;
-`
-
-export const InstallButtonInline = styled('a')`
-  ${installButtonBase}
-  flex-shrink: 0;
-`
-
 const DEFAULT_TITLE = 'Convert websites to PDF right from Chrome'
 
 const DEFAULT_HIGHLIGHTS = [
@@ -174,7 +119,7 @@ const ChromeExtensionBanner = ({
   landingHref = PDF_LANDING_PATH,
   mockup = <PdfExtensionMockup />,
   pricingNote = DEFAULT_PRICING_NOTE,
-  buttonLabel = "Add to Chrome, it's free",
+  buttonLabel = 'Add to Chrome',
   eventName = 'pdf extension install',
   target = '_blank',
   rel = 'nofollow noopener noreferrer',
@@ -269,15 +214,16 @@ const ChromeExtensionBanner = ({
           <Box css={theme({ display: ['none', 'none', 'block', 'block'] })}>
             {mockup}
           </Box>
-          <InstallButton
+          <Button
+            forwardedAs='a'
             href={href}
             target={target}
             rel={rel}
             onClick={() => trackEvent(eventName)}
+            css={theme({ width: '100%' })}
           >
-            <Chrome size={18} style={{ flexShrink: 0 }} />
             {buttonLabel}
-          </InstallButton>
+          </Button>
         </Flex>
       </Flex>
       <Box
@@ -324,7 +270,7 @@ export const ChromeExtensionBannerCompact = ({
   description = COMPACT_DEFAULT_DESCRIPTION,
   href = PDF_EXTENSION_URL,
   landingHref = PDF_LANDING_PATH,
-  buttonLabel = "Add to Chrome, it's free",
+  buttonLabel = 'Add to Chrome',
   eventName = 'pdf extension install',
   ...props
 }) => (
@@ -356,15 +302,16 @@ export const ChromeExtensionBannerCompact = ({
         )}
       </Text>
     </Box>
-    <InstallButtonInline
+    <Button
+      forwardedAs='a'
       href={href}
       target='_blank'
       rel='nofollow noopener noreferrer'
       onClick={() => trackEvent(eventName)}
+      css={theme({ flexShrink: 0 })}
     >
-      <Chrome size={18} style={{ flexShrink: 0 }} />
       {buttonLabel}
-    </InstallButtonInline>
+    </Button>
   </CompactCard>
 )
 
