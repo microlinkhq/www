@@ -4,18 +4,24 @@ import { describe, expect, test } from 'vitest'
 
 const read = file => fs.readFileSync(file, 'utf8')
 
-const DOCS = execFileSync('git', ['ls-files', '-z', '--', 'src/content/docs'], {
-  encoding: 'utf8'
-})
-  .split('\0')
-  .filter(file => file.endsWith('.md'))
-  .map(file => ({ file, source: read(file) }))
+const trackedFiles = (directory, extension) =>
+  execFileSync('git', ['ls-files', '-z', '--', directory], {
+    encoding: 'utf8'
+  })
+    .split('\0')
+    .filter(file => file.endsWith(extension))
+    .map(file => ({ file, source: read(file) }))
 
-const findInDocs = pattern =>
-  DOCS.flatMap(({ file, source }) => {
+const DOCS = trackedFiles('src/content/docs', '.md')
+const COMPONENTS = trackedFiles('src/components', '.js')
+
+const findIn = (sources, pattern) =>
+  sources.flatMap(({ file, source }) => {
     const match = source.match(pattern)
     return match ? [`${file}: ${match[0]}`] : []
   })
+
+const findInDocs = pattern => findIn(DOCS, pattern)
 
 const WRONG_CLAIMS = [
   [
@@ -164,6 +170,21 @@ const WRONG_CLAIMS = [
     'embed() also sends meta=false and returns data.iframe'
   ],
   [
+    'src/components/pages/api/faq-items.js',
+    /whether it was a MISS or a HIT/,
+    'x-cache-status also reports STALE and BYPASS'
+  ],
+  [
+    'src/components/pages/use-cases/scraping/json-endpoints.js',
+    /reads HIT when a response came from cache and MISS/,
+    'a cached copy served while it refreshes reads STALE'
+  ],
+  [
+    'src/components/pages/use-cases/search-api/price-comparison.js',
+    /amount: price\.amount|symbol: price\.symbol|Every listing carries price\.amount/,
+    'price is { raw } or absent when the listing price does not parse'
+  ],
+  [
     'src/content/docs/guides/embed/iframe.md',
     /const \{ html, scripts \} = await microlink\.embed\(url\)/,
     'embed() resolves null when no oEmbed is found'
@@ -190,8 +211,29 @@ describe('removed claims stay removed', () => {
   })
 })
 
-test('no doc recommends staleTtl: 0, which never serves a stale copy', () => {
-  expect(findInDocs(/staleTtl: '?0\b/)).toEqual([])
+const STALE_TTL_ZERO =
+  /staleTtl\W{0,4}(?:at |to |\[[^\]]*\]\([^)]*\) )?'?0\b(?!` does not)/
+
+test('the staleTtl reference still warns that staleTtl=0 never serves stale', () => {
+  expect(read('src/content/docs/api/parameters/staleTtl.md')).toMatch(
+    /`staleTtl=0` does not do this/
+  )
+})
+
+test('no doc or page recommends staleTtl: 0, which never serves a stale copy', () => {
+  expect(findIn([...DOCS, ...COMPONENTS], STALE_TTL_ZERO)).toEqual([])
+})
+
+test('no doc shows BYPASS on a response that did not set force', () => {
+  const bypassWithoutForce = DOCS.filter(
+    ({ source }) =>
+      /x-cache-status\s*:\s*BYPASS/.test(source) && !/\bforce\b/.test(source)
+  ).map(({ file }) => file)
+  expect(bypassWithoutForce).toEqual([])
+})
+
+test('no doc points assets at the retired S3 bucket', () => {
+  expect(findInDocs(/microlink-cdn\.s3\.amazonaws\.com/)).toEqual([])
 })
 
 test('no caching guide says ttl or staleTtl needs a paid plan', () => {

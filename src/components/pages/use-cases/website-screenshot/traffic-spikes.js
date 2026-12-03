@@ -29,8 +29,8 @@ export const CONTENT = {
     steps: [
       {
         label: '1 · Serve repeats from the cache',
-        sdk: "const { url } = await microlink.screenshot('https://example.com', {\n  ttl: '1d',\n  staleTtl: 0\n})",
-        note: 'ttl keeps the capture for a day, and [staleTtl](/docs/api/parameters/staleTtl) at 0 serves the cached copy instantly while a fresh one is generated in the background. The result is the usual asset object with url, width, height and size.'
+        sdk: "const { url } = await microlink.screenshot('https://example.com', {\n  ttl: '1d',\n  staleTtl: '1h'\n})",
+        note: 'ttl keeps the capture for a day, and [staleTtl](/docs/api/parameters/staleTtl) at 1h serves the cached copy instantly in its last hour while a fresh one is generated in the background. The result is the usual asset object with url, width, height and size.'
       },
       {
         label: '2 · Fire fresh captures in parallel',
@@ -41,10 +41,10 @@ export const CONTENT = {
         label: '3 · The same request as a URL',
         request: {
           url: 'https://example.com',
-          params: { screenshot: true, meta: false, ttl: '1d', staleTtl: 0 },
+          params: { screenshot: true, meta: false, ttl: '1d', staleTtl: '1h' },
           pro: true
         },
-        note: 'ttl and staleTtl need an API key (the free one works), so the URL targets pro.microlink.io and carries the x-api-key header. Read x-cache-status in the response: MISS on the first call, HIT on every repeat.'
+        note: 'ttl and staleTtl need an API key (the free one works), so the URL targets pro.microlink.io and carries the x-api-key header. Read x-cache-status in the response: MISS on the first call, then HIT, or STALE inside the staleTtl window while it refreshes.'
       }
     ],
     params: [
@@ -93,7 +93,7 @@ export const CONTENT = {
         kicker: 'Cache absorbs repeats',
         title: 'The same URL is captured once and served many times.',
         body: 'A launch drives thousands of views of the same handful of pages. With the 24-hour default cache, or up to 31 days with ttl on any API key, those views become cache hits served from the nearest CDN edge node. Cache hits do not count against your quota, so a spike costs you the unique captures and nothing else.',
-        note: 'staleTtl at 0 is the [caching default worth copying](/features/ttl): visitors always get an instant response while the copy refreshes behind them. The same pattern keeps [dynamic Open Graph images](/use-cases/website-screenshot/open-graph-images) fast when a link goes viral.'
+        note: 'A staleTtl window is the [caching default worth copying](/features/ttl): a popular capture refreshes behind your visitors before it expires, so they keep getting an instant response. The same pattern keeps [dynamic Open Graph images](/use-cases/website-screenshot/open-graph-images) fast when a link goes viral.'
       },
       {
         kicker: 'Availability you can quote',
@@ -122,7 +122,7 @@ export const CONTENT = {
       question:
         'How do I keep high-volume screenshots fresh without re-rendering on every hit?',
       answer:
-        'Set ttl to how often the page changes and staleTtl to 0, both available with any API key. Requests are served from the cache instantly while a background refresh keeps the copy current, and force: true bypasses the cache when you need a one-off refresh.'
+        'Set ttl to how often the page changes and staleTtl to a shorter window, such as 1h for a 1d ttl, both available with any API key. Requests are served from the cache instantly, and one in that window starts a background refresh that keeps the copy current, and force: true bypasses the cache when you need a one-off refresh.'
     },
     {
       question: 'Can I get dedicated capacity for screenshot workloads?',
@@ -143,7 +143,7 @@ export const CONTENT = {
       {
         title: 'Serve repeats from the cache',
         description:
-          'Set ttl to how long a capture stays valid and staleTtl to 0, so repeated requests are served from the cache instantly while a fresh copy is generated in the background.'
+          'Set ttl to how long a capture stays valid and staleTtl to a shorter window, so repeated requests are served from the cache instantly and a fresh copy is generated in the background before it expires.'
       },
       {
         title: 'Fire fresh captures in parallel',
@@ -153,7 +153,7 @@ export const CONTENT = {
       {
         title: 'Call the same request as a URL',
         description:
-          'Send the request to pro.microlink.io with your x-api-key header and check x-cache-status: MISS on the first call, HIT on every repeat.'
+          'Send the request to pro.microlink.io with your x-api-key header and check x-cache-status: MISS on the first call, then HIT, or STALE inside the staleTtl window.'
       },
       {
         title: 'Watch the response headers',

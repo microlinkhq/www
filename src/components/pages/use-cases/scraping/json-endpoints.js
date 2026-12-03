@@ -43,8 +43,8 @@ export const CONTENT = {
       },
       {
         label: '2 · Cache it for a day, refresh in the background',
-        sdk: "const { content } = await microlink.extract(\n  'https://pokeapi.co/api/v2/pokemon',\n  { content: { attr: 'json' } },\n  { prerender: false, ttl: '1d', staleTtl: 0 }\n)",
-        note: 'ttl keeps the response for a day and [staleTtl](/docs/api/parameters/staleTtl) 0 serves the cached copy instantly while a fresh one is generated in the background. Both work with any API key, the free one included.'
+        sdk: "const { content } = await microlink.extract(\n  'https://pokeapi.co/api/v2/pokemon',\n  { content: { attr: 'json' } },\n  { prerender: false, ttl: '1d', staleTtl: '1h' }\n)",
+        note: 'ttl keeps the response for a day, and [staleTtl](/docs/api/parameters/staleTtl) at 1h serves the cached copy instantly in its last hour while a fresh one is generated in the background. Both work with any API key, the free one included.'
       },
       {
         label: '3 · Keep only the part you need',
@@ -79,7 +79,7 @@ export const CONTENT = {
       {
         name: 'staleTtl',
         href: '/docs/api/parameters/staleTtl',
-        note: 'Serves the stale copy while revalidating in the background. Cannot exceed ttl. Any API key.'
+        note: 'A window at the end of ttl in which the cached copy is served while it revalidates in the background. Cannot exceed ttl. Any API key.'
       },
       {
         name: 'filter',
@@ -93,7 +93,7 @@ export const CONTENT = {
       }
     ],
     outro:
-      'The x-cache-status response header reads HIT when a response came from cache and MISS when it was fetched fresh, and x-cache-ttl shows the effective lifetime. The [caching patterns guide](/docs/guides/common/caching) lists every cache header and recommended TTLs by content type.'
+      'The x-cache-status response header reads HIT when a response came from cache, STALE when it came from cache while a background refresh runs, and MISS when it was fetched fresh, and x-cache-ttl shows the effective lifetime. The [caching patterns guide](/docs/guides/common/caching) lists every cache header and recommended TTLs by content type.'
   },
   why: {
     title: 'Why a cached JSON fetch beats running your own caching proxy',
@@ -165,7 +165,7 @@ export const CONTENT = {
       {
         title: 'Set the cache lifetime',
         description:
-          'Add ttl with the lifetime you want and staleTtl 0 to serve the cached copy while it refreshes in the background.'
+          'Add ttl with the lifetime you want and a shorter staleTtl window, such as 1h, to serve the cached copy while it refreshes in the background before it expires.'
       },
       {
         title: 'Trim the payload',

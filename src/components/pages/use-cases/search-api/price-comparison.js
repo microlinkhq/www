@@ -33,8 +33,8 @@ export const CONTENT = {
     steps: [
       {
         label: '1 · Query the product in one market',
-        sdk: "const { results } = await microlink.search('sony wh-1000xm5', {\n  type: 'shopping',\n  location: 'gb'\n})\n\nconst offers = results.map(({ title, publisher, price, rating, url }) => ({\n  title,\n  merchant: publisher,\n  amount: price.amount,\n  symbol: price.symbol,\n  rating: rating?.score,\n  url\n}))",
-        note: 'price.amount is a number and price.symbol the currency sign, so the offers are ready to sort. rating is optional, which is why score is read with ?.'
+        sdk: "const { results } = await microlink.search('sony wh-1000xm5', {\n  type: 'shopping',\n  location: 'gb'\n})\n\nconst offers = results.map(({ title, publisher, price, rating, url }) => ({\n  title,\n  merchant: publisher,\n  amount: price?.amount,\n  symbol: price?.symbol,\n  rating: rating?.score,\n  url\n}))",
+        note: 'A parsed price.amount is a number and price.symbol the currency sign, so the offers are ready to sort. price is { raw } when the listing price does not parse and absent when there is none, and rating is optional, which is why both are read with ?.'
       },
       {
         label: '2 · Find the floor and your gap to it',
@@ -81,7 +81,7 @@ export const CONTENT = {
       {
         kicker: 'Parsed, not scraped',
         title: 'amount is a number you can sort.',
-        body: 'Every listing carries price.amount as a number and price.symbol as the currency sign, so filtering under a threshold or computing an average is one line of JavaScript. No regular expressions for thousands separators.',
+        body: 'A listing whose price parses carries price.amount as a number and price.symbol as the currency sign, so filtering under a threshold or computing an average is one line of JavaScript. No regular expressions for thousands separators.',
         note: 'The [product intelligence pattern](/docs/guides/search/patterns) runs thresholds and averages on the same fields.'
       },
       {
