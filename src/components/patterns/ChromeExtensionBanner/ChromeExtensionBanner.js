@@ -157,7 +157,7 @@ const DEFAULT_HIGHLIGHTS = [
 
 const DEFAULT_PRICING_NOTE = (
   <>
-    {KEYLESS_REQUESTS_PER_DAY} conversions/day included — need serious volume?
+    {KEYLESS_REQUESTS_PER_DAY} conversions/day included. Need serious volume?
     <br />
     <Link href='/pdf#pricing'>
       Upgrade for up to 46,000 conversions per month
@@ -174,7 +174,7 @@ const ChromeExtensionBanner = ({
   landingHref = PDF_LANDING_PATH,
   mockup = <PdfExtensionMockup />,
   pricingNote = DEFAULT_PRICING_NOTE,
-  buttonLabel = "Add to Chrome — it's free",
+  buttonLabel = "Add to Chrome, it's free",
   eventName = 'pdf extension install',
   target = '_blank',
   rel = 'nofollow noopener noreferrer',
@@ -314,7 +314,7 @@ const COMPACT_DEFAULT_TITLE = 'Also available as a Chrome extension'
 
 const COMPACT_DEFAULT_DESCRIPTION = (
   <>
-    Bulk convert up to 100&nbsp;URLs into PDFs from Chrome&apos;s side panel —
+    Bulk convert up to 100&nbsp;URLs into PDFs from Chrome&apos;s side panel,
     every file bundled in one ZIP.
   </>
 )
@@ -324,7 +324,7 @@ export const ChromeExtensionBannerCompact = ({
   description = COMPACT_DEFAULT_DESCRIPTION,
   href = PDF_EXTENSION_URL,
   landingHref = PDF_LANDING_PATH,
-  buttonLabel = "Add to Chrome — it's free",
+  buttonLabel = "Add to Chrome, it's free",
   eventName = 'pdf extension install',
   ...props
 }) => (
@@ -378,10 +378,10 @@ const SCREENSHOT_DEFAULT_TITLE = 'Capture screenshots right from Chrome'
 
 export const ScreenshotExtensionPitch = ({
   captures = "any page from Chrome's side panel",
-  details = 'Capture, annotate, and download — single or up to 50 in bulk.'
+  details = 'Capture, annotate, and download one page or up to 50 in bulk.'
 }) => (
   <>
-    Skip the tab switching — the <b>Microlink Web Page Screenshots</b> extension
+    Skip the tab switching: the <b>Microlink Web Page Screenshots</b> extension
     captures {captures}, powered by the same{' '}
     <Link href='/screenshot'>Screenshot API</Link> as this tool. {details}
   </>
@@ -396,7 +396,7 @@ const SCREENSHOT_DEFAULT_HIGHLIGHTS = [
 
 const SCREENSHOT_PRICING_NOTE = (
   <>
-    {KEYLESS_REQUESTS_PER_DAY} screenshots/day included — need serious volume?
+    {KEYLESS_REQUESTS_PER_DAY} screenshots/day included. Need serious volume?
     <br />
     <Link href='/screenshot#pricing'>
       Upgrade for up to 46,000 screenshots per month
@@ -429,7 +429,7 @@ const SHARING_DEBUGGER_DEFAULT_TITLE =
 
 const SHARING_DEBUGGER_DEFAULT_DESCRIPTION = (
   <>
-    Skip the tab switching — the <b>Microlink Sharing Debugger</b> extension
+    Skip the tab switching: the <b>Microlink Sharing Debugger</b> extension
     scores sharing and SEO metadata from Chrome&apos;s side panel, powered by
     the same <Link href='/metadata'>Metadata API</Link> as this tool. Preview
     link cards across 8&nbsp;platforms and copy ready-to-paste fix tags.
@@ -445,7 +445,7 @@ const SHARING_DEBUGGER_DEFAULT_HIGHLIGHTS = [
 
 const SHARING_DEBUGGER_PRICING_NOTE = (
   <>
-    {KEYLESS_REQUESTS_PER_DAY} checks/day included — need serious volume?
+    {KEYLESS_REQUESTS_PER_DAY} checks/day included. Need serious volume?
     <br />
     <Link href='/metadata#pricing'>
       Upgrade for up to 46,000 checks per month

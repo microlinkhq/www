@@ -9,7 +9,7 @@ import Caption from 'components/patterns/Caption/Caption'
 const DEFAULT_ANSWER = (
   <>
     This tool runs on <b>Microlink's</b>{' '}
-    <Link href='/screenshot'>screenshot API</Link>—the same infrastructure
+    <Link href='/screenshot'>screenshot API</Link>, the same infrastructure
     processing millions of screenshots per week for paying customers. You get
     enterprise performance at no cost.
   </>

@@ -29,10 +29,12 @@ import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
 import {
+  SCREENSHOT_EXTENSION_URL,
   ScreenshotExtensionBanner,
   ScreenshotExtensionPitch
 } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import Faq from 'components/patterns/Faq/Faq'
+import toPlainText from 'components/patterns/Faq/to-plain-text'
 import Layout from 'components/patterns/Layout'
 
 import { useLocalStorage } from 'components/hook/use-local-storage'
@@ -141,7 +143,7 @@ const HOW_IT_WORKS = [
 const REASON_TO_USE = [
   {
     icon: Maximize,
-    title: 'Capture the Entire Webpage, Not Just the Visible Area',
+    title: 'One Long Screenshot of the Entire Webpage',
     description: (
       <>
         Most screenshot tools only capture what's visible on screen. Our tool
@@ -149,8 +151,8 @@ const REASON_TO_USE = [
         <br />
         <br />
         Every section, every pixel, into a single high-resolution image. Whether
-        it's a long landing page or an infinite-scroll blog, you get the whole
-        site screenshot. See the{' '}
+        it's a long landing page or an infinite-scroll blog, you get one long
+        screenshot of the whole site. See the{' '}
         <Link href='/docs/guides/screenshot/customizing-output#full-page-screenshots'>
           customizing output guide
         </Link>{' '}
@@ -160,16 +162,15 @@ const REASON_TO_USE = [
   },
   {
     icon: SquareX,
-    title: 'No Extension, No Install — 100% Online and Free',
+    title: 'No Extension, No Install: 100% Online and Free',
     description: (
       <>
         This is a full page screenshot tool that works entirely in your browser.
         No Chrome extensions, no desktop apps, no sign-ups required to start.
         <br />
         <br />
-        Capture any website for free — it's a full page screen capture online,
-        with no hidden limits or trials. Just a fast, online screenshot capture
-        experience.
+        Capture any website for free. It's a full page screen capture online,
+        with no hidden limits or trials.
       </>
     )
   },
@@ -657,7 +658,7 @@ const Hero = () => (
         maxWidth: layout.large
       })}
     >
-      Full Page Screenshot Tool
+      Full Page Screenshot
       <Text
         css={theme({
           fontSize: [3, '30px', '35px', '40px'],
@@ -666,7 +667,7 @@ const Hero = () => (
           backgroundImage: 'none'
         })}
       >
-        Capture Any Entire Website
+        Capture an Entire Website Online
       </Text>
     </Heading>
     <Caption
@@ -693,6 +694,7 @@ const HowItWorksSection = () => (
   >
     <FreeToolNote />
     <ScreenshotExtensionBanner
+      title='Take a full page screenshot in Chrome'
       description={
         <ScreenshotExtensionPitch captures="full-page screenshots straight from Chrome's side panel" />
       }
@@ -784,8 +786,8 @@ const USE_CASES = [
         audits, and portfolio showcases.
         <br />
         <br />
-        Save entire webpages as images with one click — no more stitching
-        screenshots together. Learn about{' '}
+        Save entire webpages as images in one step, with no stitching of
+        screenshots by hand. Learn about{' '}
         <Link href='/docs/guides/screenshot/embedding'>
           embedding and delivery options
         </Link>
@@ -884,6 +886,102 @@ const UseCases = () => (
 
 /* ─── Product Information (FAQ) ────────────────────────── */
 
+const FAQ_QUESTIONS = [
+  {
+    question: 'How do I take a full page screenshot in Chrome?',
+    answer: (
+      <>
+        <div>
+          Chrome has a built-in option. Open DevTools with Cmd+Option+I on Mac
+          or Ctrl+Shift+I on Windows and Linux, open the command menu with
+          Cmd+Shift+P or Ctrl+Shift+P, type <b>screenshot</b>, and pick{' '}
+          <b>Capture full size screenshot</b>. Chrome saves the whole page as a
+          PNG.
+        </div>
+        <div>
+          Without DevTools, use the{' '}
+          <Link href={SCREENSHOT_EXTENSION_URL}>
+            Microlink screenshot extension for Chrome
+          </Link>
+          , or paste the URL in the tool above, which works in any browser.
+        </div>
+      </>
+    )
+  },
+  {
+    question: "What's the maximum screenshot size?",
+    answer: (
+      <>
+        <div>
+          On the screenshot tool, the maximum width goes up to 8000px. The
+          height is not limited: it'll be as long as the page is. See the{' '}
+          <Link href='/docs/guides/screenshot/browser-settings'>
+            browser settings guide
+          </Link>{' '}
+          for viewport and device emulation options.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Is this entire website screenshot tool really free?',
+    answer: (
+      <>
+        <div>
+          Yes! You can take up to{' '}
+          <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;full page screenshots per day</b>{' '}
+          for free, with no credit card required.
+        </div>
+        <div>
+          Building an app or an AI agent? Use the{' '}
+          <Link href='/screenshot'>Screenshot API</Link> with a developer API
+          key to take screenshots from your code.
+        </div>
+      </>
+    )
+  },
+  {
+    question: "What's the quality of the screenshots?",
+    answer: (
+      <>
+        <div>
+          We always use the best quality settings for the full page screenshots.
+          Then we compress the images to the smallest file size possible without
+          losing quality. Learn about all the available options in the{' '}
+          <Link href='/docs/guides/screenshot/customizing-output'>
+            customizing output guide
+          </Link>
+          .
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Do you offer a screenshot API?',
+    answer: SCREENSHOT_API_ANSWER
+  },
+  {
+    question: 'How does caching work?',
+    answer: SCREENSHOT_CACHING_ANSWER
+  }
+]
+
+const CONTACT_QUESTION = {
+  question: 'Any question or issue?',
+  answer: (
+    <>
+      <span>
+        Check our{' '}
+        <Link href='/docs/guides/screenshot/troubleshooting'>
+          troubleshooting guide
+        </Link>{' '}
+        for common fixes, or reach us at:{' '}
+        <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>
+      </span>
+    </>
+  )
+}
+
 const ProductInformation = () => (
   <Faq
     css={theme({
@@ -893,82 +991,7 @@ const ProductInformation = () => (
       borderTop: `${borders[1]} ${colors.pinkest}`,
       borderBottom: `${borders[1]} ${colors.pinkest}`
     })}
-    questions={[
-      {
-        question: "What's the maximum screenshot size?",
-        answer: (
-          <>
-            <div>
-              On the screenshot tool, the maximum width goes up to 8000px. The
-              height is not limited — it'll be as long as the page is. See the{' '}
-              <Link href='/docs/guides/screenshot/browser-settings'>
-                browser settings guide
-              </Link>{' '}
-              for viewport and device emulation options.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Is this entire website screenshot tool really free?',
-        answer: (
-          <>
-            <div>
-              Yes! You can take up to{' '}
-              <b>
-                {KEYLESS_REQUESTS_PER_DAY}&nbsp;full page screenshots per day
-              </b>{' '}
-              for free, with no credit card required.
-            </div>
-            <div>
-              Building an app or an AI agent? Use the{' '}
-              <Link href='/screenshot'>Screenshot API</Link> with a developer
-              API key to take screenshots from your code.
-            </div>
-          </>
-        )
-      },
-      {
-        question: "What's the quality of the screenshots?",
-        answer: (
-          <>
-            <div>
-              We always use the best quality settings for the full page
-              screenshots. Then we compress the images to the smallest file size
-              possible without losing quality. Learn about all the available
-              options in the{' '}
-              <Link href='/docs/guides/screenshot/customizing-output'>
-                customizing output guide
-              </Link>
-              .
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Do you offer a screenshot API?',
-        answer: SCREENSHOT_API_ANSWER
-      },
-      {
-        question: 'How does caching work?',
-        answer: SCREENSHOT_CACHING_ANSWER
-      },
-      {
-        question: 'Any question or issue?',
-        answer: (
-          <>
-            <span>
-              Check our{' '}
-              <Link href='/docs/guides/screenshot/troubleshooting'>
-                troubleshooting guide
-              </Link>{' '}
-              for common fixes, or reach us at:{' '}
-              <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>
-            </span>
-          </>
-        )
-      }
-    ]}
+    questions={[...FAQ_QUESTIONS, CONTACT_QUESTION]}
   />
 )
 
@@ -976,9 +999,9 @@ const ProductInformation = () => (
 
 export const Head = () => (
   <Meta
-    title='Full Page Screenshot — Capture Any Website Instantly Free'
+    title='Full Page Screenshot: Capture an Entire Website Online'
     noSuffix
-    description='Take a full page screenshot of any website in seconds. Just paste a URL and capture the entire webpage. Free, fast, no extension needed. Try it now.'
+    description='Take a full page screenshot of any website online. Paste a URL and get one long image of the entire webpage, top to bottom. Free, no extension needed.'
     schemaType='SoftwareApplication'
     structured={[
       {
@@ -1010,40 +1033,14 @@ export const Head = () => (
       {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: "What's the maximum screenshot size?",
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: "On the screenshot tool, the maximum width goes up to 8000px. The height is not limited — it'll be as long as the page is."
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Is this entire website screenshot tool really free?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Yes! You can take up to ${KEYLESS_REQUESTS_PER_DAY} full page screenshots per day for free, with no credit card required. Building an app or an AI agent? Use the Screenshot API with a developer API key to take screenshots from your code.`
-            }
-          },
-          {
-            '@type': 'Question',
-            name: "What's the quality of the screenshots?",
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'We always use the best quality settings for the full page screenshots. Then we compress the images to the smallest file size possible without losing quality.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Do you offer a screenshot API?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Absolutely. The tool is built on the Microlink Screenshot API, which provides a simple REST endpoint. Integrate with any language — Node.js, Python, Ruby, or plain cURL. Use the Microlink SDK for Node.js, or hit the API directly from any HTTP client.'
-            }
+        mainEntity: FAQ_QUESTIONS.map(({ question, answer }) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: toPlainText(answer)
           }
-        ]
+        }))
       }
     ]}
   />

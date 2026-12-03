@@ -7,7 +7,7 @@ export const SCREENSHOT_API_ANSWER = (
     <div>
       Absolutely. The tool is built on the{' '}
       <Link href='/screenshot'>Microlink Screenshot API</Link>, which provides a
-      simple REST endpoint. Integrate with any language — Node.js, Python, Ruby,
+      simple REST endpoint. Integrate with any language: Node.js, Python, Ruby,
       or plain cURL.
     </div>
     <div>
