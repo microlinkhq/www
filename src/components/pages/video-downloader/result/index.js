@@ -6,7 +6,7 @@ import Text from 'components/elements/Text'
 import { Link } from 'components/elements/Link'
 import ArrowLink from 'components/patterns/ArrowLink'
 import { ToolSurface } from 'components/patterns/Tools/ToolSurface'
-import { videoFacts, videoFilename } from 'helpers/video-downloader'
+import { videoFilename } from 'helpers/video-downloader'
 import { DownloadActions } from './download-actions'
 
 const FALLBACK_ASPECT_RATIO = '16 / 9'
@@ -14,7 +14,7 @@ const FALLBACK_ASPECT_RATIO = '16 / 9'
 const aspectRatioOf = ({ width, height }) =>
   width > 0 && height > 0 ? `${width} / ${height}` : FALLBACK_ASPECT_RATIO
 
-const Player = ({ video, poster }) => (
+const Player = ({ video, poster, title }) => (
   <Box
     as='video'
     controls
@@ -22,7 +22,7 @@ const Player = ({ video, poster }) => (
     preload='metadata'
     src={video.url}
     poster={poster || undefined}
-    aria-label='Video preview'
+    aria-label={title || 'Video preview'}
     css={theme({
       display: 'block',
       width: '100%',
@@ -32,19 +32,6 @@ const Player = ({ video, poster }) => (
       objectFit: 'contain'
     })}
   />
-)
-
-const Facts = ({ publisher, video }) => (
-  <Text
-    css={theme({
-      pt: 1,
-      fontSize: 1,
-      color: 'black60',
-      fontVariantNumeric: 'tabular-nums'
-    })}
-  >
-    {[publisher, ...videoFacts(video)].filter(Boolean).join(' · ')}
-  </Text>
 )
 
 const Frame = ({ children }) => (
@@ -62,26 +49,12 @@ const Frame = ({ children }) => (
 )
 
 const VideoFound = ({ result, onStatus }) => {
-  const { video, title, publisher, image } = result
+  const { video, title, image } = result
 
   return (
     <ToolSurface>
-      <Player video={video} poster={image} />
+      <Player video={video} poster={image} title={title} />
       <Box css={theme({ p: [3, 4] })}>
-        <Text
-          as='p'
-          css={theme({
-            fontWeight: 'bold',
-            overflowWrap: 'anywhere',
-            display: '-webkit-box',
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: 'vertical',
-            overflow: 'hidden'
-          })}
-        >
-          {title || 'Untitled video'}
-        </Text>
-        <Facts publisher={publisher} video={video} />
         <DownloadActions
           video={video}
           filename={videoFilename({ title, type: video.type })}

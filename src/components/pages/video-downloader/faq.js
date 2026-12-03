@@ -55,13 +55,13 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What quality and format will I get?',
-    text: 'You get the file the platform serves, at the best quality it offers to a browser, usually MP4. The result shows the resolution, duration and file size before you download, and there is no watermark or re-encoding.',
+    text: 'You get the file the platform serves, at the best quality it offers to a browser, usually MP4. Play the preview to check it before you download. There is no watermark and no re-encoding.',
     answer: (
       <div>
         You get the file the platform serves, at the best quality it offers to a
-        browser, usually <b>MP4</b>. The result shows the resolution, duration
-        and file size before you download. We don’t add a watermark and we don’t
-        re-encode, so what you save is the original file.
+        browser, usually <b>MP4</b>. Play the preview to check it before you
+        download. We don’t add a watermark and we don’t re-encode, so what you
+        save is the original file.
       </div>
     )
   },

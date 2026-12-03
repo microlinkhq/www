@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { trackEvent } from 'helpers/gtag'
-import {
-  VideoTooBigError,
-  bufferVideo,
-  canBuffer,
-  saveBlob
-} from 'helpers/video-downloader'
+import { bufferVideo, canBuffer, saveBlob } from 'helpers/video-downloader'
 
 export const DOWNLOAD_MODE = {
   checking: 'checking',
@@ -13,16 +8,11 @@ export const DOWNLOAD_MODE = {
   direct: 'direct'
 }
 
-export const DOWNLOAD_FAILURE = {
-  stopped: 'stopped',
-  tooBig: 'tooBig'
-}
-
 export const useVideoDownload = ({ url, size, filename, onStatus }) => {
   const [mode, setMode] = useState(DOWNLOAD_MODE.checking)
   const [isDownloading, setIsDownloading] = useState(false)
   const [percent, setPercent] = useState(null)
-  const [failure, setFailure] = useState(null)
+  const [failed, setFailed] = useState(false)
   const controllerRef = useRef(null)
 
   useEffect(() => {
@@ -30,7 +20,7 @@ export const useVideoDownload = ({ url, size, filename, onStatus }) => {
     setMode(DOWNLOAD_MODE.checking)
     setIsDownloading(false)
     setPercent(null)
-    setFailure(null)
+    setFailed(false)
     canBuffer(url, { size, signal: probe.signal }).then(buffered => {
       if (probe.signal.aborted) return
       setMode(buffered ? DOWNLOAD_MODE.buffered : DOWNLOAD_MODE.direct)
@@ -56,13 +46,9 @@ export const useVideoDownload = ({ url, size, filename, onStatus }) => {
       if (controller.signal.aborted) return
       saveBlob(blob, filename)
       onStatus(`Saved ${filename}.`)
-    } catch (error) {
+    } catch {
       if (controller.signal.aborted) return
-      setFailure(
-        error instanceof VideoTooBigError
-          ? DOWNLOAD_FAILURE.tooBig
-          : DOWNLOAD_FAILURE.stopped
-      )
+      setFailed(true)
       setMode(DOWNLOAD_MODE.direct)
       onStatus('The download stopped. Press Download again to open the file.')
     } finally {
@@ -75,5 +61,5 @@ export const useVideoDownload = ({ url, size, filename, onStatus }) => {
     []
   )
 
-  return { mode, isDownloading, percent, failure, download, trackDirect }
+  return { mode, isDownloading, percent, failed, download, trackDirect }
 }

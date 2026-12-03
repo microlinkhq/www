@@ -67,23 +67,14 @@ const VideoDownloaderPreview = () => (
           px: 2,
           py: 2,
           alignItems: 'center',
-          justifyContent: 'space-between',
           gap: 2
         })}
       >
         <Text
           css={theme({
             fontSize: 0,
-            color: 'black60',
-            fontVariantNumeric: 'tabular-nums'
-          })}
-        >
-          1080p · 1:54 · 21.2 MB
-        </Text>
-        <Text
-          css={theme({
-            fontSize: 0,
             fontWeight: 'bold',
+            textTransform: 'uppercase',
             bg: 'secondary',
             color: 'white',
             borderRadius: 1,
@@ -91,8 +82,9 @@ const VideoDownloaderPreview = () => (
             py: 1
           })}
         >
-          MP4
+          Download MP4
         </Text>
+        <Text css={theme({ fontSize: 0, color: 'link' })}>Open the file ›</Text>
       </Flex>
     </Box>
   </Flex>

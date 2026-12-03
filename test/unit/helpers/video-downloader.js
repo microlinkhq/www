@@ -8,10 +8,7 @@ import {
   bufferVideo,
   canBuffer,
   fetchVideo,
-  formatDuration,
-  qualityLabel,
   toVideoResult,
-  videoFacts,
   videoFilename
 } from '../../../src/helpers/video-downloader'
 
@@ -144,32 +141,6 @@ describe('videoFilename', () => {
     })
     expect(name.length).toBeLessThanOrEqual(MAX_FILENAME_LENGTH + '.mp4'.length)
     expect(name).not.toMatch(/-\.mp4$/)
-  })
-})
-
-describe('video facts', () => {
-  test.each([
-    [0, '0:00'],
-    [9.6, '0:10'],
-    [114, '1:54'],
-    [3725, '1:02:05'],
-    [Number.NaN, null],
-    [-1, null],
-    [undefined, null]
-  ])('formatDuration(%s) is %s', (seconds, expected) => {
-    expect(formatDuration(seconds)).toBe(expected)
-  })
-
-  test('quality is the short side, so vertical video reads right', () => {
-    expect(qualityLabel({ width: 1920, height: 1080 })).toBe('1080p')
-    expect(qualityLabel({ width: 1080, height: 1920 })).toBe('1080p')
-    expect(qualityLabel({ width: 0, height: 720 })).toBe(null)
-    expect(qualityLabel()).toBe(null)
-  })
-
-  test('lists quality, duration, size and format, skipping unknowns', () => {
-    expect(videoFacts(VIDEO)).toEqual(['1080p', '1:54', '21.2 MB', 'MP4'])
-    expect(videoFacts({ type: 'mp4' })).toEqual(['MP4'])
   })
 })
 

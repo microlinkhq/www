@@ -26,33 +26,6 @@ export const fetchVideo = async url => {
   return toVideoResult(data)
 }
 
-const SECONDS_PER_MINUTE = 60
-const SECONDS_PER_HOUR = 3600
-
-const pad = value => String(value).padStart(2, '0')
-
-export const formatDuration = seconds => {
-  if (!Number.isFinite(seconds) || seconds < 0) return null
-  const total = Math.round(seconds)
-  const hours = Math.floor(total / SECONDS_PER_HOUR)
-  const minutes = Math.floor((total % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE)
-  const rest = total % SECONDS_PER_MINUTE
-  return hours
-    ? `${hours}:${pad(minutes)}:${pad(rest)}`
-    : `${minutes}:${pad(rest)}`
-}
-
-export const qualityLabel = ({ width, height } = {}) =>
-  width > 0 && height > 0 ? `${Math.min(width, height)}p` : null
-
-export const videoFacts = (video = {}) =>
-  [
-    qualityLabel(video),
-    formatDuration(video.duration),
-    video.size_pretty,
-    video.type?.toUpperCase()
-  ].filter(Boolean)
-
 const truncate = (value, length) => Array.from(value).slice(0, length).join('')
 
 const slugify = value =>
