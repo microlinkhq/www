@@ -3,23 +3,20 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
-import {
+import * as planTimeouts from '../../src/helpers/plan-timeouts'
+
+const {
   FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
   PRO_PLAN_FUNCTION_TIMEOUT_SECONDS,
   PRO_PLAN_REQUEST_TIMEOUT_SECONDS
-} from '../../src/helpers/plan-timeouts'
+} = planTimeouts
 
 const SRC = path.join(process.cwd(), 'src')
 const HELPER = path.join(SRC, 'helpers', 'plan-timeouts.js')
 const DATED_RECORDS = [path.join(SRC, 'content', 'fragments', 'changelog.md')]
 const COMPETITOR_PAGES = [path.join(SRC, 'pages', 'alternative')]
-const CONSTANTS = [
-  'FREE_PLAN_REQUEST_TIMEOUT_SECONDS',
-  'PRO_PLAN_REQUEST_TIMEOUT_SECONDS',
-  'FREE_PLAN_FUNCTION_TIMEOUT_SECONDS',
-  'PRO_PLAN_FUNCTION_TIMEOUT_SECONDS'
-]
+const CONSTANTS = Object.keys(planTimeouts).sort()
 const PUBLISHED_TIMEOUTS = [10, 15, 30, 60, 90]
 const GUARDED_TIMEOUTS = [
   ...new Set([

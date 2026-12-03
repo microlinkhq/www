@@ -289,6 +289,10 @@ const ROUTES_API = [
         href: '/docs/api/parameters/data'
       },
       {
+        name: 'detach',
+        href: '/docs/api/parameters/detach'
+      },
+      {
         name: 'device',
         href: '/docs/api/parameters/device'
       },
@@ -862,6 +866,10 @@ const ROUTES_GUIDES = [
           {
             name: 'Troubleshooting',
             href: '/docs/guides/common/troubleshooting'
+          },
+          {
+            name: 'Background requests',
+            href: '/docs/guides/common/background-requests'
           },
           {
             name: 'Production patterns',

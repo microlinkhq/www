@@ -35,4 +35,6 @@ The free endpoint and the free API key run up to {FREE_PLAN_CONCURRENT_REQUESTS}
 
 Paid plans don't throttle: you can run as many parallel requests as your quota allows.
 
+A [detached](/docs/api/parameters/detach) request counts once for each time you send it: the first request and every repeat until it answers with the result. Its background run does not count, and does not take one of your concurrent requests.
+
 If you are hitting the daily quota very often and you want to upgrade your plan, just [contact us](mailto:hello@microlink.io?subject=Increment%20API%20quota%20rate%20limit&body=Hello%2C%20I%20want%20to%20upgrade%20my%20plan.%20Can%20you%20suggest%20me%20the%20plan%20that%20fit%20better%20for%20my%20user%20case.Thanks%20for%20everything.).

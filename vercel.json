@@ -639,6 +639,14 @@
       "destination": "/docs/api/basics/error-codes#erate"
     },
     {
+      "source": "/edetachfailed",
+      "destination": "/docs/api/basics/error-codes#edetachfailed"
+    },
+    {
+      "source": "/edetachqueue",
+      "destination": "/docs/api/basics/error-codes#edetachqueue"
+    },
+    {
       "source": "/econcurrency",
       "destination": "/docs/api/basics/error-codes#econcurrency"
     },

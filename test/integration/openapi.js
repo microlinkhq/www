@@ -102,6 +102,20 @@ describe('OpenAPI document', () => {
     })
   })
 
+  test('answers a pending detach request with 202 and Retry-After', () => {
+    const pending = spec.paths['/'].get.responses['202']
+    expect(pending.content['application/json'].schema.$ref).toBe(
+      '#/components/schemas/Pending'
+    )
+    expect(pending.headers['Retry-After'].schema).toEqual({
+      type: 'integer',
+      minimum: 0
+    })
+    expect(spec.components.schemas.Pending.properties.status.const).toBe(
+      'pending'
+    )
+  })
+
   test('gives 4xx and 5xx a typed error schema', () => {
     const responses = spec.paths['/'].get.responses
     for (const status of ['400', '401', '403', '408', '429', '500']) {
