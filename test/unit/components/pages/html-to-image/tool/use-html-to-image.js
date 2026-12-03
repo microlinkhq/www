@@ -67,6 +67,49 @@ describe('useHtmlToImage', () => {
     vi.clearAllMocks()
   })
 
+  test('opens the template named in the URL', async () => {
+    vi.stubGlobal('location', {
+      search: '?template=launch',
+      href: 'https://microlink.io/tools/html-to-image?template=launch'
+    })
+    await mount()
+    const launch = TEMPLATES.find(({ value }) => value === 'launch')
+    expect(view.template).toBe('launch')
+    expect(view.html).toBe(launch.html)
+  })
+
+  test('ignores a template in the URL that does not exist', async () => {
+    vi.stubGlobal('location', { search: '?template=nope', href: '' })
+    await mount()
+    expect(view.template).toBe(DEFAULT_TEMPLATE.value)
+  })
+
+  test('picking a template writes it to the URL without adding history', async () => {
+    const replaceState = vi.fn()
+    vi.stubGlobal('location', {
+      search: '',
+      href: 'https://microlink.io/tools/html-to-image#tool'
+    })
+    vi.stubGlobal('history', { state: null, replaceState })
+    await mount()
+    await run(() => view.pickTemplate('quote'))
+    expect(replaceState).toHaveBeenCalledWith(
+      null,
+      '',
+      'https://microlink.io/tools/html-to-image?template=quote#tool'
+    )
+  })
+
+  test('an unknown template changes neither the state nor the URL', async () => {
+    const replaceState = vi.fn()
+    vi.stubGlobal('location', { search: '', href: 'https://microlink.io/' })
+    vi.stubGlobal('history', { state: null, replaceState })
+    await mount()
+    await run(() => view.pickTemplate('nope'))
+    expect(view.template).toBe(DEFAULT_TEMPLATE.value)
+    expect(replaceState).not.toHaveBeenCalled()
+  })
+
   test('starts from the social card template at its size', async () => {
     await mount()
     expect(view.html).toBe(DEFAULT_TEMPLATE.html)

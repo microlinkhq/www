@@ -16,12 +16,12 @@ const SIZE_LIST = `${SIZE_NAMES.slice(0, -1).join(', ')} and ${SIZE_NAMES.at(
 export const FAQ_ITEMS = [
   {
     question: 'How do I convert HTML to an image?',
-    text: 'Paste your HTML and CSS into the editor, pick a size and PNG, JPG or WebP, and press Generate. When the image appears, press Download to save it.',
+    text: 'Paste your HTML and CSS into the editor, or start from a template. Pick a size and PNG, JPG or WebP, and press Generate. When the image appears, press Download to save it.',
     answer: (
       <div>
-        Paste your HTML and CSS into the editor, pick a size and PNG, JPG or
-        WebP, and press <b>Generate</b>. When the image appears, press{' '}
-        <b>Download</b> to save it.
+        Paste your HTML and CSS into the editor, or start from a template. Pick
+        a size and PNG, JPG or WebP, and press <b>Generate</b>. When the image
+        appears, press <b>Download</b> to save it.
       </div>
     )
   },
@@ -52,6 +52,32 @@ export const FAQ_ITEMS = [
         use: {SIZE_LIST}. At 2x pixel density a 1200 by 630 card exports at 2400
         by 1260 for sharp results on high density screens. Turn on{' '}
         <b>Fit height</b> to capture the whole page at the chosen width.
+      </div>
+    )
+  },
+  {
+    question: 'What size should an Open Graph image be?',
+    text: '1200 by 630 pixels, a ratio of about 1.9:1. It is the size Facebook, LinkedIn, Slack and most chat apps use for link previews. Keep the title and logo away from the edges, since some apps crop the sides. Pick Open Graph in the size menu and generate at 2x for a 2400 by 1260 image that stays sharp on high density screens.',
+    answer: (
+      <div>
+        <b>1200&nbsp;×&nbsp;630 pixels</b>, a ratio of about 1.9:1. It is the
+        size Facebook, LinkedIn, Slack and most chat apps use for link previews.
+        Keep the title and logo away from the edges, since some apps crop the
+        sides. Pick <b>Open Graph</b> in the size menu and generate at 2x for a
+        2400&nbsp;×&nbsp;1260 image that stays sharp on high density screens.
+      </div>
+    )
+  },
+  {
+    question: 'Can I make Open Graph images with it?',
+    text: 'Yes. Start from one of the Open Graph templates, change the text and colors, and download the image. Set it as the og:image of your page. To make one image per page automatically, send the same HTML to the Microlink API from your build or your server.',
+    answer: (
+      <div>
+        Yes. Start from one of the Open Graph templates, change the text and
+        colors, and download the image. Set it as the og:image of your page. To
+        make one image per page automatically, send the same HTML to the{' '}
+        <Link href='/docs/api/parameters/function'>Microlink API</Link> from
+        your build or your server.
       </div>
     )
   },

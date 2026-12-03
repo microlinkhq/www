@@ -116,7 +116,7 @@ export const TOOLS = [
       {
         title: 'HTML to Image',
         description:
-          'Paste HTML and CSS and get a PNG, JPG or WebP image, rendered in a real Chrome browser at 1x or 2x. Live preview, no login required.',
+          'Paste HTML and CSS, or start from an Open Graph template, and get a PNG, JPG or WebP image rendered in a real Chrome browser. No login required.',
         href: '/tools/html-to-image',
         icon: CodeIcon,
         preview: HtmlToImagePreview

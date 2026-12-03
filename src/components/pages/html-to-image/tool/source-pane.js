@@ -63,14 +63,15 @@ const generateOnShortcut = onSubmit => event => {
   onSubmit()
 }
 
+export const canReplaceHtml = template =>
+  template !== null || globalThis.confirm(REPLACE_EDITS_PROMPT)
+
 const TemplatePicker = ({ template, onPick }) => (
   <CompactSelect
     aria-label='Start from a template'
     value={template ?? CUSTOM_TEMPLATE}
     onChange={event => {
-      const isEdited = template === null
-      if (isEdited && !globalThis.confirm(REPLACE_EDITS_PROMPT)) return
-      onPick(event.target.value)
+      if (canReplaceHtml(template)) onPick(event.target.value)
     }}
   >
     <option value={CUSTOM_TEMPLATE} disabled>

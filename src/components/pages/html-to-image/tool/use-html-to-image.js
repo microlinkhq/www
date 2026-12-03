@@ -1,10 +1,10 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useForcedError } from 'components/hook/use-forced-error'
 import { trackEvent } from 'helpers/gtag'
 import { normalizeApiError } from 'helpers/api-error'
 import { renderHtml, toRenderOptions } from 'helpers/html-to-image'
 import { DEFAULT_TEMPLATE, TEMPLATES } from '../templates'
-import { GENERATE_EVENT } from '../shared'
+import { GENERATE_EVENT, readTemplateParam, withTemplateParam } from '../shared'
 
 export const EMPTY_HTML = 'Paste some HTML to turn into an image.'
 export const RENDER_FAILED = 'The HTML could not be rendered.'
@@ -60,18 +60,37 @@ export const useHtmlToImage = () => {
     [invalidate]
   )
 
-  const pickTemplate = useCallback(
+  const loadTemplate = useCallback(
     value => {
       const picked = TEMPLATES.find(item => item.value === value)
-      if (!picked) return
+      if (!picked) return false
       setTemplate(picked.value)
       setHtml(picked.html)
       setOptions(previous => ({ ...previous, ...picked.options }))
       setInputError('')
       invalidate()
+      return true
     },
     [invalidate]
   )
+
+  const pickTemplate = useCallback(
+    value => {
+      if (!loadTemplate(value)) return
+      const { location, history } = globalThis
+      history?.replaceState(
+        history.state,
+        '',
+        withTemplateParam(location.href, value)
+      )
+    },
+    [loadTemplate]
+  )
+
+  useEffect(() => {
+    const value = readTemplateParam(globalThis.location?.search ?? '')
+    if (value) loadTemplate(value)
+  }, [loadTemplate])
 
   const generate = useCallback(async () => {
     if (isLoading) return

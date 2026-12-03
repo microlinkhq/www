@@ -72,7 +72,7 @@ describe('html to image page', () => {
     const { title, noSuffix } = metaProps()
     const rendered = fullTitle({ title, name: SITE_NAME, noSuffix })
     expect(rendered).toBe(
-      'HTML to Image Converter: PNG, JPG and WebP - Microlink'
+      'HTML to Image: Convert HTML to PNG, JPG or WebP - Microlink'
     )
     expect(rendered.length).toBeLessThanOrEqual(TITLE_MAX_LENGTH)
   })
@@ -121,6 +121,44 @@ describe('html to image page', () => {
     expect(markup).toMatch(
       /<label[^>]*><input type="checkbox"[^>]*\/>Fit height<\/label>/
     )
+  })
+
+  test('the gallery links every template into the tool', () => {
+    const markup = pageMarkup()
+    const start = markup.indexOf('id="templates"')
+    expect(start).toBeGreaterThan(-1)
+    const gallery = markup.slice(start, markup.indexOf('</section>', start))
+    expect(gallery).toMatch(/<h2[^>]*>Open Graph image templates<\/h2>/)
+    for (const { value, label } of TEMPLATES) {
+      expect(gallery).toContain(
+        `href="/tools/html-to-image?template=${value}#tool"`
+      )
+      expect(textOf(gallery)).toContain(label)
+    }
+  })
+
+  test('the sizes table lists every preset with its pixels, ratio and use', () => {
+    const markup = pageMarkup()
+    const start = markup.indexOf('id="sizes"')
+    expect(start).toBeGreaterThan(-1)
+    const table = markup.slice(start, markup.indexOf('</table>', start))
+    expect(table).toMatch(/<h2[^>]*>Social media image sizes<\/h2>/)
+    expect(table.match(/<th[^>]*scope="row"/g)).toHaveLength(
+      SIZE_PRESETS.length
+    )
+    expect(textOf(table)).toContain('1,200 × 630 1.9:1')
+    for (const { label, use } of SIZE_PRESETS) {
+      expect(textOf(table)).toContain(label)
+      expect(textOf(table)).toContain(use)
+    }
+  })
+
+  test('the title and description name the formats people search for', () => {
+    const { title, description } = metaProps()
+    expect(title).toMatch(/HTML to Image/)
+    expect(title).toMatch(/PNG/)
+    expect(title).toMatch(/JPG/)
+    expect(description).toMatch(/Open Graph/)
   })
 
   test('the size menu offers the social presets and starts on Open Graph', () => {
