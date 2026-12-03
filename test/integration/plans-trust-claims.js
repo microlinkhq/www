@@ -88,12 +88,15 @@ const wrongClaim = source => {
   }
 }
 
+const isScanned = file =>
+  /\.(jsx?|md)$/.test(file) &&
+  !UNREVIEWED_RECORDS.some(record => file.startsWith(record))
+
 const SOURCES = execFileSync('git', ['ls-files', '-z', '--', 'src'], {
   encoding: 'utf8'
 })
   .split('\0')
-  .filter(file => /\.(jsx?|md)$/.test(file))
-  .filter(file => !UNREVIEWED_RECORDS.some(record => file.startsWith(record)))
+  .filter(isScanned)
   .map(file => ({ file, source: fs.readFileSync(file, 'utf8') }))
 
 const read = file => fs.readFileSync(file, 'utf8')
@@ -138,8 +141,34 @@ test('the only advertised discount is 10% on annual plans', () => {
   expect(prose).toMatch(/with a 10% discount\. There are no volume discounts\./)
 })
 
+describe('the scanned files', () => {
+  test.each([
+    'src/pages/pricing.js',
+    'src/components/pages/home/faqs.jsx',
+    'src/content/docs/api/basics/authentication.md'
+  ])('scans %s', file => {
+    expect(isScanned(file)).toBe(true)
+  })
+
+  test.each([
+    'src/content/blog/introducing-nodebox.md',
+    'src/content/changelog/2026-10.md',
+    'src/content/fragments/changelog.md',
+    'src/content/terms.md',
+    'src/content/subprocessors.md',
+    'src/data/plans.json'
+  ])('skips %s', file => {
+    expect(isScanned(file)).toBe(false)
+  })
+})
+
 describe('the claim check', () => {
   test.each([
+    'with every <strong>Pro</strong> feature',
+    "with every <Link href='/pricing'>Pro</Link> feature",
+    'with every <code>Pro</code> feature',
+    "with every Pro{' '}\n          feature",
+    'with every **Pro** feature',
     'Sign up: 25 requests per day with every Pro feature, no credit card.',
     'requests per day with every Pro\n              feature, no credit card.',
     'with every Pro&nbsp;feature.',
