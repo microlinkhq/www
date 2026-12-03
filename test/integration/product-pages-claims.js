@@ -79,7 +79,8 @@ const UNBACKED_CLAIMS = {
   ],
   'a Vue embed SDK or a 10KB bundle': [
     /@microlink\/vue\b/i,
-    /\bReact, Vue,? (?:and|or) vanilla\b/i,
+    /\bReact\s*(?:,|\/|or)\s*Vue,?\s*(?:\/|and|or)\s*vanilla\b/i,
+    /<b>Vue<\/b>/,
     /\bFor React or Vue, drop in\b/i,
     /\b(?:ships three packages|All three are covered)\b/i,
     /(?:under |<)10\s?KB\b/i
@@ -173,6 +174,8 @@ describe('the unbacked claim check', () => {
     'Available for React, Vue, and Vanilla JavaScript.',
     'The `<Microlink>` React, Vue, or Vanilla component',
     'npm install @microlink/vue',
+    'Free tier, optional React / Vue / Vanilla JS SDK.',
+    '<li><b>Vue</b>: <code>{\'<Microlink url="https://spotify.com/..." />\'}</code></li>',
     'For React or Vue, drop in the Microlink Embed SDK component instead.',
     'The SDK ships three packages with a unified surface.',
     'All three are covered on the link preview component page.',
