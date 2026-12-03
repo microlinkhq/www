@@ -2,6 +2,7 @@ import React, { useCallback, useState } from 'react'
 import { theme } from 'theme'
 import { Film, ShieldCheck, Zap } from 'lucide-react'
 import prependHttp from 'prepend-http'
+import { siFacebook, siX } from 'simple-icons'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
@@ -18,6 +19,7 @@ import { useReferrerPolicy } from 'components/hook/use-referrer-policy'
 import { VideoResult, resultStatus } from '../result'
 import { EXAMPLES, TOOL_PATH } from '../shared'
 import { useVideoDownloaderState } from './use-video-downloader-state'
+import { Platform } from './platform'
 
 const HIGHLIGHTS = [
   { Icon: Film, label: 'Original file' },
@@ -60,8 +62,9 @@ export const Hero = () => {
     <Box as='section' id='hero' css={theme({ width: '100%', minWidth: 0 })}>
       <Heading>Video Downloader</Heading>
       <Caption forwardedAs='h2' css={theme({ pt: [3, 3, 4, 4], px: [4, 0] })}>
-        Paste a link to a post or page. Get the video file, usually MP4, ready
-        to save.
+        Paste a link from <Platform icon={siX}>X</Platform>,{' '}
+        <Platform icon={siFacebook}>Facebook</Platform> or any page with a
+        video. Download the original file.
       </Caption>
 
       <ToolHighlights items={HIGHLIGHTS} />
