@@ -105,7 +105,7 @@ const Hero = () => (
             css={theme({ pt: [3, 3, 4, 4], maxWidth: layout.normal })}
           >
             <b>Microlink: Web Page Screenshots</b> lives in Chrome&apos;s side
-            panel. Capture any URL — or 50 at once — in pixel-perfect quality,
+            panel. Capture any URL (or 50 at once) in pixel-perfect quality,
             annotate the result in the built-in editor, and wrap it in a
             social-ready browser frame. Powered by the{' '}
             <Link href='/screenshot'>Microlink Screenshot API</Link>.
@@ -164,12 +164,12 @@ const WhatItDoes = () => (
         Screenshots that skip the crop-and-cleanup step
       </Subhead>
       <Text as='p' css={theme({ pb: 4 })}>
-        System screenshots capture your screen — browser chrome, notifications,
+        System screenshots capture your screen: browser chrome, notifications,
         and all. This extension captures the <i>page</i>: it renders the URL in
         a clean headless browser in the cloud and returns a pixel-perfect image
         at the exact viewport you choose. Desktop (1920×1080), tablet
-        (768×1024), mobile (393×852), or any custom size — plus full-page
-        capture that scrolls the entire document for you.
+        (768×1024), mobile (393×852), or any custom size, plus full-page capture
+        that scrolls the entire document for you.
       </Text>
       <Text as='p'>
         It even suggests the tab you&apos;re looking at: open the side panel and
@@ -188,12 +188,12 @@ const FEATURES = [
   {
     icon: Layers,
     title: 'Bulk capture, 50 at once',
-    body: 'Paste up to 50 URLs and the extension captures them in sequence with live progress — then downloads everything together as a single ZIP archive.'
+    body: 'Paste up to 50 URLs and the extension captures them in sequence with live progress, then downloads everything together as a single ZIP archive.'
   },
   {
     icon: Share2,
     title: 'Social Sharing mode',
-    body: 'Wrap any capture in a browser frame over a gradient background — a shareable image ready for social posts, changelogs, and launch threads.'
+    body: 'Wrap any capture in a browser frame over a gradient background: a shareable image ready for social posts, changelogs, and launch threads.'
   },
   {
     icon: PenLine,
@@ -208,7 +208,7 @@ const FEATURES = [
   {
     icon: Crosshair,
     title: 'Element targeting',
-    body: 'Screenshot a single DOM element instead of the whole page — type a CSS selector or point and click with the visual picker (experimental).'
+    body: 'Screenshot a single DOM element instead of the whole page. Type a CSS selector or point and click with the visual picker (experimental).'
   },
   {
     icon: Clock,
@@ -286,7 +286,7 @@ const Pricing = () => (
       </Subhead>
       <Text as='p' css={theme({ pb: 3 })}>
         The extension is free and includes{' '}
-        <b>{KEYLESS_REQUESTS_PER_DAY} screenshots per day</b> — no account, no
+        <b>{KEYLESS_REQUESTS_PER_DAY} screenshots per day</b>. No account, no
         credit card. Every capture runs on the same infrastructure that
         processes millions of screenshots per week for paying customers.
       </Text>
@@ -317,7 +317,7 @@ const WebsiteScreenshotExtensionPage = () => (
         accent={ACCENT}
         headlinePrefix='Ready to capture'
         headlineAccent='pixel-perfect screenshots'
-        body='The extension runs on the Microlink Screenshot API — the same endpoint you can call from your own code to capture any URL at any viewport.'
+        body='The extension runs on the Microlink Screenshot API, the same endpoint you can call from your own code to capture any URL at any viewport.'
         href='/screenshot'
         label='Explore the Screenshot API'
       />
@@ -329,9 +329,9 @@ const WebsiteScreenshotExtensionPage = () => (
 
 export const Head = () => (
   <Meta
-    title='Website Screenshot Chrome Extension — Capture, Annotate, Share'
+    title='Website Screenshot Chrome Extension: Capture, Annotate, Share'
     noSuffix
-    description='Capture website screenshots from Chrome’s side panel — single URLs or 50 in bulk. Annotate, add social-ready frames, and download as ZIP. Free.'
+    description='Capture website screenshots from Chrome’s side panel, single URLs or 50 in bulk. Annotate, add social-ready frames, and download as ZIP. Free.'
     schemaType='SoftwareApplication'
     structured={[
       {
@@ -356,7 +356,7 @@ export const Head = () => (
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'EUR',
-          description: `Free to install — ${KEYLESS_REQUESTS_PER_DAY} screenshots per day included, no account required`
+          description: `Free to install. ${KEYLESS_REQUESTS_PER_DAY} screenshots per day included, no account required`
         }
       }
     ]}
