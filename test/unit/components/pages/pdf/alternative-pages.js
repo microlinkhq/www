@@ -2,7 +2,8 @@ import { describe, expect, test, vi } from 'vitest'
 
 import {
   FREE_PLAN_SCOPE,
-  OFFICE_FIDELITY
+  OFFICE_FIDELITY,
+  PDF_FEATURES
 } from '../../../../../src/components/pages/pdf/alternative'
 import { PRO_PLAN_REQUEST_TIMEOUT_SECONDS } from '../../../../../src/helpers/plan-timeouts'
 import { LONG_DOCUMENT_FAQ } from '../../../../../src/components/pages/pdf/long-document-faq'
@@ -24,13 +25,14 @@ const SOURCES = import.meta.glob(
   { eager: true, query: '?raw', import: 'default' }
 )
 
-const PDFSHIFT_UNLISTED_FEATURES = [
-  'Word, Excel and PowerPoint URLs to\u00a0PDF',
-  'Ad and cookie banner\u00a0blocking',
-  'MCP\u00a0server',
-  'PDF/A\u00a0output',
-  'Merge\u00a0PDFs'
-]
+const PDFSHIFT_UNLISTED_IDS = ['office', 'adblock', 'mcp', 'pdfa', 'merge']
+const PDFSHIFT_LISTED_IDS = ['url', 'html', 'headerFooter']
+
+const featureLabelOf = id => {
+  const row = PDF_FEATURES.find(feature => feature.id === id)
+  expect(row, id).toBeDefined()
+  return row.feature
+}
 
 const PAGE_FIGURES = [
   ['pdfshift', ['$2.98', '3 credits']],
@@ -110,8 +112,11 @@ describe('PDF alternative pages', () => {
     const { COMPARISON } =
       modules['../../../../../src/components/pages/pdfshift/shared.js']
     const features = COMPARISON.rows.map(({ feature }) => feature)
-    for (const feature of PDFSHIFT_UNLISTED_FEATURES) {
-      expect(features).not.toContain(feature)
+    for (const id of PDFSHIFT_LISTED_IDS) {
+      expect(features).toContain(featureLabelOf(id))
+    }
+    for (const id of PDFSHIFT_UNLISTED_IDS) {
+      expect(features).not.toContain(featureLabelOf(id))
     }
   })
 

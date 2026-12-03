@@ -94,7 +94,7 @@ export const ProductInformation = () => (
           <>
             <div>
               Every PDF is one request, whatever it weighs.{' '}
-              {MICROLINK_PDF_OFFER} a month on <Link href='/#pricing'>Pro</Link>{' '}
+              {MICROLINK_PDF_OFFER} a month on <Link href='/pricing'>Pro</Link>{' '}
               comes to about ${MICROLINK_PDF_PER_THOUSAND} per 1,000 PDFs, with
               no rate limit on paid plans.
             </div>

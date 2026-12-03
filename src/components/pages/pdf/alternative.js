@@ -54,7 +54,7 @@ export const PDF_HERO_EXAMPLES = [
   }
 ]
 
-const PDF_FEATURES = [
+export const PDF_FEATURES = [
   {
     id: 'free',
     feature: 'Free\u00a0plan',
