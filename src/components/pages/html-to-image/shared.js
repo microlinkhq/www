@@ -1,3 +1,5 @@
+export const HTML_EDITOR_PATH = 'index.html'
+
 export const TOOL_PATH = '/tools/html-to-image'
 export const TOOL_URL = `https://microlink.io${TOOL_PATH}`
 export const TOOL_NAME = 'Microlink HTML to Image Converter'

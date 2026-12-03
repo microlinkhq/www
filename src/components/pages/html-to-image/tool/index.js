@@ -2,15 +2,26 @@ import { layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
 import React from 'react'
 
 import Container from 'components/elements/Container'
-import {
-  OptionsPanelOuter,
-  PreviewOuter,
-  ToolLayout
-} from 'components/pages/screenshot'
+import Flex from 'components/elements/Flex'
 
-import { OptionsPanel } from './options-panel'
-import { Preview } from './preview'
+import { OutputPane } from './output-pane'
+import { SourcePane } from './source-pane'
 import { useHtmlToImage } from './use-html-to-image'
+
+const WORKSPACE_HEIGHT = '720px'
+const STACKED_PANE_HEIGHT = '480px'
+
+const PaneSlot = ({ children }) => (
+  <Flex
+    css={theme({
+      flex: ['none', 'none', 1, 1],
+      minWidth: 0,
+      height: [STACKED_PANE_HEIGHT, STACKED_PANE_HEIGHT, '100%', '100%']
+    })}
+  >
+    {children}
+  </Flex>
+)
 
 export const HtmlToImageTool = () => {
   const state = useHtmlToImage()
@@ -26,21 +37,28 @@ export const HtmlToImageTool = () => {
         py: SECTION_VERTICAL_SPACING
       })}
     >
-      <ToolLayout>
-        <OptionsPanelOuter>
-          <OptionsPanel {...state} />
-        </OptionsPanelOuter>
-        <PreviewOuter>
-          <Preview
+      <Flex
+        css={theme({
+          flexDirection: ['column', 'column', 'row', 'row'],
+          gap: 3,
+          height: ['auto', 'auto', WORKSPACE_HEIGHT, WORKSPACE_HEIGHT]
+        })}
+      >
+        <PaneSlot>
+          <SourcePane {...state} />
+        </PaneSlot>
+        <PaneSlot>
+          <OutputPane
             html={state.html}
             options={state.options}
             image={state.image}
             error={state.error}
             isLoading={state.isLoading}
+            changeOption={state.changeOption}
             onRetry={handleRetry}
           />
-        </PreviewOuter>
-      </ToolLayout>
+        </PaneSlot>
+      </Flex>
     </Container>
   )
 }

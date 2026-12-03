@@ -1,3 +1,5 @@
+import { createRequire } from 'node:module'
+import { runInNewContext } from 'node:vm'
 import { gunzipSync } from 'node:zlib'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
@@ -171,6 +173,58 @@ describe('renderHtml', () => {
     const error = await renderHtml(HTML).catch(err => err)
     expect(error.code).toBe(RENDER_FAILED_CODE)
   })
+})
+
+describe('RENDER_FUNCTION', () => {
+  const run = async params => {
+    const render = runInNewContext(`(${RENDER_FUNCTION})`, {
+      require: createRequire(import.meta.url),
+      Buffer
+    })
+    const calls = {}
+    const page = {
+      setViewport: viewport => (calls.viewport = viewport),
+      setContent: html => (calls.html = html),
+      evaluate: () => {},
+      screenshot: options => (calls.screenshot = options)
+    }
+    await render({
+      ...toQuery(await compressHtml(HTML), {}),
+      ...params,
+      page
+    })
+    return calls
+  }
+
+  test.each([true, 'true'])(
+    'fits the height to the content when fullPage is %j',
+    async fullPage => {
+      const { screenshot, html } = await run({ fullPage })
+      expect(screenshot.fullPage).toBe(true)
+      expect(html).toBe(HTML)
+    }
+  )
+
+  test.each([false, 'false', undefined])(
+    'keeps the fixed height when fullPage is %j',
+    async fullPage => {
+      expect((await run({ fullPage })).screenshot.fullPage).toBe(false)
+    }
+  )
+
+  test('reads numeric options sent as strings', async () => {
+    const { viewport } = await run({ width: '640', height: '400', scale: '2' })
+    expect(viewport).toEqual({ width: 640, height: 400, deviceScaleFactor: 2 })
+  })
+})
+
+test('a render cancelled while compressing never reaches the API', async () => {
+  const request = vi.spyOn(microlink, 'request')
+  const controller = new AbortController()
+  const pending = renderHtml(HTML, {}, { signal: controller.signal })
+  controller.abort()
+  await expect(pending).rejects.toMatchObject({ name: 'AbortError' })
+  expect(request).not.toHaveBeenCalled()
 })
 
 test('the download keeps the format as its extension', () => {

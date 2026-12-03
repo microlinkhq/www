@@ -24,9 +24,11 @@ export const useHtmlToImage = () => {
   const [isLoading, setIsLoading] = useState(false)
   const shownError = useForcedError(error)
   const requestIdRef = useRef(0)
+  const controllerRef = useRef(null)
 
   const invalidate = useCallback(() => {
     requestIdRef.current += 1
+    controllerRef.current?.abort()
     setImage(null)
     setError(null)
     setIsLoading(false)
@@ -64,18 +66,24 @@ export const useHtmlToImage = () => {
   )
 
   const generate = useCallback(async () => {
+    if (isLoading) return
     if (!html.trim()) {
       setInputError(EMPTY_HTML)
       return
     }
     trackEvent(GENERATE_EVENT)
     const requestId = ++requestIdRef.current
+    controllerRef.current?.abort()
+    const controller = new AbortController()
+    controllerRef.current = controller
     setInputError('')
     setError(null)
     setImage(null)
     setIsLoading(true)
     try {
-      const rendered = await renderHtml(html, options)
+      const rendered = await renderHtml(html, options, {
+        signal: controller.signal
+      })
       if (requestId === requestIdRef.current) setImage(rendered)
     } catch (err) {
       if (requestId === requestIdRef.current) {
@@ -84,7 +92,7 @@ export const useHtmlToImage = () => {
     } finally {
       if (requestId === requestIdRef.current) setIsLoading(false)
     }
-  }, [html, options])
+  }, [html, options, isLoading])
 
   return {
     html,

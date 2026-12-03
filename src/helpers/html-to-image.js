@@ -33,7 +33,7 @@ export const RENDER_FUNCTION = `async ({ page, source, width, height, scale, for
   await page.setViewport({ width: Number(width), height: Number(height), deviceScaleFactor: Number(scale) })
   await page.setContent(html, { waitUntil: 'load' })
   await page.evaluate(() => document.fonts.ready)
-  return page.screenshot({ type: format, encoding: 'base64', fullPage: fullPage === 'true' })
+  return page.screenshot({ type: format, encoding: 'base64', fullPage: String(fullPage) === 'true' })
 }`
 
 const BASE64_CHUNK = 0x8000
@@ -90,8 +90,9 @@ export const tooLargeError = () =>
     'This HTML is too large to send in one request. Move big inline images or fonts to URLs and try again.'
   )
 
-export const renderHtml = async (html, options) => {
+export const renderHtml = async (html, options, { signal } = {}) => {
   const query = toQuery(await compressHtml(html), options)
+  signal?.throwIfAborted()
   if (microlink.apiUrl(RENDER_URL, query).length > MAX_REQUEST_URL_LENGTH) {
     throw tooLargeError()
   }

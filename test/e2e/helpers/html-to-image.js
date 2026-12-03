@@ -44,6 +44,27 @@ const pngSize = bytes => ({
 
 describe.skipIf(!API_KEY)('html to image render function', () => {
   test(
+    'fits the height to the content when asked for the full page',
+    async () => {
+      const tall =
+        '<body style="margin:0"><div style="height:900px;background:linear-gradient(#000,#fff)"></div></body>'
+      const { response } = await render(tall, {
+        width: 320,
+        height: 200,
+        scale: 1,
+        format: 'png',
+        fullPage: true
+      })
+      expect(response.status).toBe(200)
+      expect(pngSize(await imageBytes(response))).toEqual({
+        width: 320,
+        height: 900
+      })
+    },
+    TEST_TIMEOUT
+  )
+
+  test(
     'renders compressed HTML to a PNG at the requested size and density',
     async () => {
       const { response } = await render(SCRIPTED_HTML, {

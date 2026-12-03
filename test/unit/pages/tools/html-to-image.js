@@ -90,13 +90,33 @@ describe('html to image page', () => {
     for (const name of steps) expect(markup).toContain(name.toLowerCase())
   })
 
-  test('the tool starts with the template, the live preview and one generate action', () => {
+  test('the tool renders an editor beside a live preview, with one generate action', () => {
     const markup = pageMarkup()
     expect(markup).toContain('title="Live preview of your HTML"')
     expect(markup).toContain('sandbox="allow-scripts"')
-    expect(markup).toMatch(/<textarea[^>]*id="html-to-image-source"/)
-    const submits = markup.match(/<button[^>]*type="submit"[^>]*>/g)
-    expect(submits).toHaveLength(1)
+    expect(markup).toMatch(
+      /<textarea[^>]*id="html-to-image-source"[^>]*aria-label="HTML and CSS"/
+    )
+    expect(markup).toContain('index.html')
+    const buttons = markup.match(/<button[^>]*>.*?<\/button>/gs) ?? []
+    expect(
+      buttons.filter(button => /Generate/.test(textOf(button)))
+    ).toHaveLength(1)
+  })
+
+  test('the template menu lists every template and each setting has a name', () => {
+    const markup = pageMarkup()
+    for (const label of ['Social card', 'Quote', 'Receipt']) {
+      expect(markup).toMatch(new RegExp(`<option[^>]*>${label}</option>`))
+    }
+    const controls = markup.match(/<(select|input)\b[^>]*>/g) ?? []
+    expect(controls.length).toBeGreaterThanOrEqual(5)
+    for (const control of controls) {
+      expect(control).toMatch(/aria-label="[^"]+"|type="checkbox"/)
+    }
+    expect(markup).toMatch(
+      /<label[^>]*><input type="checkbox"[^>]*\/>Fit height<\/label>/
+    )
   })
 
   test('the API example never sends script tags, which the API firewall blocks', () => {

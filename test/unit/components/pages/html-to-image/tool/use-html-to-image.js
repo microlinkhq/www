@@ -16,7 +16,8 @@ import { createHeadlessRoot } from '../../../../../utils/headless-root'
 
 vi.mock('helpers/html-to-image', async importOriginal => ({
   ...(await importOriginal()),
-  renderHtml: (html, options) => globalThis.__renderHtml(html, options)
+  renderHtml: (html, options, control) =>
+    globalThis.__renderHtml(html, options, control)
 }))
 
 vi.mock('helpers/gtag', () => ({ trackEvent: vi.fn() }))
@@ -46,9 +47,15 @@ describe('useHtmlToImage', () => {
     requests = []
     vi.stubGlobal(
       '__renderHtml',
-      (html, options) =>
+      (html, options, control) =>
         new Promise((resolve, reject) =>
-          requests.push({ html, options, resolve, reject })
+          requests.push({
+            html,
+            options,
+            signal: control?.signal,
+            resolve,
+            reject
+          })
         )
     )
     root = createHeadlessRoot({ window: { location: { search: '' } } })
@@ -112,9 +119,18 @@ describe('useHtmlToImage', () => {
     expect(view.error.message).toBe(RENDER_FAILED)
   })
 
-  test('a newer render wins over a slower older one', async () => {
+  test('generating again while a render is running sends nothing new', async () => {
     await mount()
     await run(() => view.generate())
+    await run(() => view.generate())
+    expect(requests).toHaveLength(1)
+    expect(trackEvent).toHaveBeenCalledTimes(1)
+  })
+
+  test('a render started after an edit wins over the slower older one', async () => {
+    await mount()
+    await run(() => view.generate())
+    await run(() => view.changeOption('format', 'jpeg'))
     await run(() => view.generate())
     await settle(1, 'resolve', OTHER_IMAGE)
     await settle(0, 'resolve', IMAGE)
@@ -125,6 +141,7 @@ describe('useHtmlToImage', () => {
   test('the stale render never clears the newer spinner', async () => {
     await mount()
     await run(() => view.generate())
+    await run(() => view.changeOption('format', 'jpeg'))
     await run(() => view.generate())
     await settle(0, 'reject', { message: 'late' })
     expect(view.isLoading).toBe(true)
@@ -139,6 +156,17 @@ describe('useHtmlToImage', () => {
     expect(view.template).toBe(null)
     await settle(0, 'resolve', IMAGE)
     expect(view.image).toBe(null)
+  })
+
+  test('an edit cancels the render in flight before it is sent', async () => {
+    await mount()
+    await run(() => view.generate())
+    expect(requests[0].signal.aborted).toBe(false)
+    await run(() => view.changeOption('format', 'jpeg'))
+    expect(requests[0].signal.aborted).toBe(true)
+    await run(() => view.generate())
+    await run(() => view.changeHtml('<p>edited</p>'))
+    expect(requests[1].signal.aborted).toBe(true)
   })
 
   test('changing an option drops the rendered image', async () => {

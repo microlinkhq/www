@@ -1,16 +1,11 @@
 import React, { useEffect, useRef } from 'react'
-import Monaco, { loader } from '@monaco-editor/react'
+import Monaco from '@monaco-editor/react'
 
 import { formatSource } from './format'
-import { editorOptions, setupMonaco } from './monaco-setup'
+import { setupMonaco } from './monaco-setup'
+import { editorOptions, MONACO_THEME } from './monaco-theme'
 import { editorLanguage } from './shared'
 import { collectSyntaxErrors, ensureModels } from './syntax-errors'
-
-loader.config({
-  paths: {
-    vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs'
-  }
-})
 
 const MonacoEditor = ({
   files,
@@ -42,7 +37,7 @@ const MonacoEditor = ({
       path={activeFile}
       language={editorLanguage(activeFile)}
       value={files[activeFile] || ''}
-      theme='microlink'
+      theme={MONACO_THEME}
       options={editorOptions}
       loading={null}
       beforeMount={setupMonaco}
