@@ -42,10 +42,8 @@ describe.each(PAGES)('%s copy', (url, { default: Page, Head }) => {
     expect(renderMarkup(<Page />, { url })).not.toContain(EM_DASH)
   })
 
-  test('title, description and schema have no em dash', () => {
-    const { title, description, structured } = metaOf(url, Head)
-    expect(`${title} ${description}`).not.toContain(EM_DASH)
-    expect(JSON.stringify(structured ?? null)).not.toContain(EM_DASH)
+  test('meta tags and schema have no em dash', () => {
+    expect(JSON.stringify(metaOf(url, Head))).not.toContain(EM_DASH)
   })
 })
 
