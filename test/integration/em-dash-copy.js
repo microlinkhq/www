@@ -4,11 +4,13 @@ import { expect, test } from 'vitest'
 
 const SOURCE_DIR = 'src'
 const SOURCE_FILE = /\.(js|md|mdx)$/
+const PUBLISHED_COPY = ['static/llms.txt']
 const EM_DASH = '—'
 const MIN_SCANNED_FILES = 1000
 
 const BLOCK_COMMENT = /\/\*[\s\S]*?\*\//g
 const LINE_COMMENT = /^\s*\/\/.*$/gm
+const EM_DASH_ESCAPE = /\\u2014|\\u\{2014\}/g
 const MISSING_VALUE_MARK = /(['"`])—\1/g
 
 const TEXT_FROM_OTHER_SITES = new Set([
@@ -25,10 +27,13 @@ const sourceFiles = dir =>
 
 const blankOut = match => match.replace(/[^\n]/g, ' ')
 
+const copyFiles = () => [...sourceFiles(SOURCE_DIR), ...PUBLISHED_COPY]
+
 export const copyOf = source =>
   source
     .replace(BLOCK_COMMENT, blankOut)
     .replace(LINE_COMMENT, blankOut)
+    .replace(EM_DASH_ESCAPE, EM_DASH)
     .replace(MISSING_VALUE_MARK, blankOut)
 
 export const emDashLines = source =>
@@ -51,13 +56,20 @@ test('copy is told apart from comments and missing value marks', () => {
     '/* block — ignored */',
     "const empty = value ?? '—'",
     '{/* jsx — ignored */}',
-    'Docs line — kept'
+    'Docs line — kept',
+    "const escaped = '\\u2014 enter'",
+    "const braced = '\\u{2014} enter'",
+    "const missingEscape = '\\u2014'"
   ].join('\n')
-  expect(emDashLines(source)).toEqual([1, 6])
+  expect(emDashLines(source)).toEqual([1, 6, 7, 8])
+})
+
+test('the scan includes the published docs index', () => {
+  expect(copyFiles()).toContain('static/llms.txt')
 })
 
 test('no em dash in the copy of any page, component or doc', () => {
-  const offenders = sourceFiles(SOURCE_DIR)
+  const offenders = copyFiles()
     .filter(file => !TEXT_FROM_OTHER_SITES.has(file))
     .flatMap(file =>
       emDashLines(fs.readFileSync(file, 'utf8')).map(line => `${file}:${line}`)

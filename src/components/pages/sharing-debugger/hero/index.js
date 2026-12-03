@@ -252,7 +252,7 @@ export const Hero = () => {
                 >
                   microlink.io
                 </Text>
-                {' \u2014 enter any URL above to debug your own.'}
+                . Enter any URL above to debug your own.
               </Text>
             )}
 
