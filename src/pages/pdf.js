@@ -6,7 +6,7 @@ import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 import OpenSource, { getRepoStars } from 'components/patterns/OpenSource'
 import { CDN_EDGES } from 'helpers/cdn-edges'
-import { Benchmark } from 'components/pages/pdf/benchmark'
+import { PricePerDocument } from 'components/pages/pdf/price-per-document'
 import { Capabilities } from 'components/pages/pdf/capabilities'
 import { Clients } from 'components/patterns/Clients'
 import { CodeExample } from 'components/pages/pdf/code-example'
@@ -191,7 +191,7 @@ const PdfPage = () => {
         caption='The Microlink PDF engine is powered by battle-tested open source libraries used by thousands of developers worldwide. Our HTML to PDF API is built on an open source foundation: explore the code, contribute, or run it yourself.'
       />
       <Playground />
-      <Benchmark />
+      <PricePerDocument />
       <Features
         css={theme({ px: 4, py: SECTION_VERTICAL_SPACING })}
         title={

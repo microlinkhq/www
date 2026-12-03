@@ -17,14 +17,14 @@ const rows = () =>
     })
 
 describe('alternative page inventory', () => {
-  test('lists the 21 pages, skips the index, and dates every price card', () => {
+  test('lists the 26 pages, skips the index, and dates every price card', () => {
     const list = rows()
     expect(list.map(row => row.slug)).not.toContain('index')
-    expect(list).toHaveLength(21)
+    expect(list).toHaveLength(26)
     const priceCards = list.filter(row => row.family === 'price-card')
     const references = list.filter(row => row.family === 'reference')
-    expect(priceCards).toHaveLength(13)
-    expect(references).toHaveLength(8)
+    expect(priceCards).toHaveLength(17)
+    expect(references).toHaveLength(9)
     for (const row of priceCards) {
       expect(row.checked).toMatch(/^checked=\d{4}-\d{2}-\d{2}$/)
     }

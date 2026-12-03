@@ -128,6 +128,42 @@ export const ALTERNATIVE_GROUPS = [
     ]
   },
   {
+    id: 'pdf',
+    accent: 'red8',
+    title: 'PDF APIs',
+    caption:
+      'Web pages and office documents to PDF, compared on billing unit, price per document and what else the API returns.',
+    alternatives: [
+      {
+        slug: 'pdfshift',
+        name: 'PDFShift',
+        summary: 'One request per PDF, whatever it weighs.'
+      },
+      {
+        slug: 'docraptor',
+        name: 'DocRaptor',
+        summary: 'Chromium with JavaScript on, against Prince’s print engine.'
+      },
+      {
+        slug: 'pdfcrowd',
+        name: 'PDFCrowd',
+        summary:
+          'One request per PDF, not a credit per half megabyte of output.'
+      },
+      {
+        slug: 'convertapi',
+        name: 'ConvertAPI',
+        summary:
+          'Web pages and office files to PDF from a URL, at a fraction of the per-conversion price.'
+      },
+      {
+        slug: 'gotenberg',
+        name: 'Gotenberg',
+        summary: 'Chromium PDFs from a URL, with no containers to run.'
+      }
+    ]
+  },
+  {
     id: 'previews',
     accent: 'orange8',
     title: 'Link previews, embeds and logos',

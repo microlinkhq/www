@@ -7,21 +7,18 @@ import { PRICE_COMPARISON as SCREENSHOTMACHINE } from 'components/pages/screensh
 import { PRICE_COMPARISON as SCREENSHOTONE } from 'components/pages/screenshotone/shared'
 import { PRICE_COMPARISON as URLBOX } from 'components/pages/urlbox/shared'
 import {
-  formatCheckedAt,
-  formatPrice
-} from 'components/patterns/ProductStory/price-comparison'
+  PriceTable as PriceTableOf,
+  competitorPriceRange,
+  oldestCheck,
+  priceRows
+} from 'components/pages/blog/price-table'
 import {
   fieldClaims,
   formatDuration,
   hostnameOf
 } from 'components/patterns/SpeedSection/claims'
 import { SCREENSHOT_API_BENCHMARK } from 'components/patterns/SpeedSection/screenshot-api-benchmark'
-import { formatNumber } from 'helpers/format-number'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
-
-const THOUSAND = 1000
-const CENTS = 100
-const DEFAULT_CURRENCY = 'USD'
 
 const COMPETITOR_PLANS = {
   apiflash: { ...APIFLASH.competitor, href: '/alternative/apiflash' },
@@ -90,10 +87,6 @@ const WINNERS = testUrls.map(({ url }) => ({
   name: fastestOn(url)
 }))
 
-const oldestCheck = Object.values(COMPETITOR_PLANS)
-  .map(plan => plan.checkedAt)
-  .sort()[0]
-
 export const FIELD = fieldClaims(SCREENSHOT_API_BENCHMARK)
 
 export const APIS_TESTED = FIELD.competitors + 1
@@ -121,7 +114,7 @@ export const otherWinnersText = (winners, microlinkName) => {
 
 export const OTHER_WINNERS = otherWinnersText(WINNERS, results.microlink.name)
 
-export const PRICES_CHECKED = formatCheckedAt(oldestCheck)
+export const PRICES_CHECKED = oldestCheck(COMPETITOR_PLANS)
 
 export const SpeedTable = () => (
   <Table>
@@ -146,65 +139,11 @@ export const SpeedTable = () => (
   </Table>
 )
 
-const currencyOf = plan => plan.currency || DEFAULT_CURRENCY
+export const PRICE_ROWS = priceRows(PLANS)
 
-const pricePerUnit = plan => plan.price / plan.quota
-
-const IN_DEFAULT_CURRENCY = Object.entries(PLANS).filter(
-  ([, plan]) => currencyOf(plan) === DEFAULT_CURRENCY
+export const COMPETITOR_PRICE_RANGE = competitorPriceRange(
+  COMPETITOR_PLANS,
+  PLANS.microlink
 )
 
-const BY_PRICE_PER_UNIT = [
-  ...IN_DEFAULT_CURRENCY.sort(
-    ([, a], [, b]) => pricePerUnit(a) - pricePerUnit(b)
-  ),
-  ...Object.entries(PLANS).filter(
-    ([, plan]) => currencyOf(plan) !== DEFAULT_CURRENCY
-  )
-]
-
-export const PRICE_ROWS = BY_PRICE_PER_UNIT.map(([key, plan]) => ({
-  key,
-  plan,
-  perThousand: formatPrice(
-    Math.round((plan.price * THOUSAND * CENTS) / plan.quota) / CENTS,
-    plan.currency,
-    { cents: true }
-  )
-}))
-
-const competitorPrices = Object.values(COMPETITOR_PLANS)
-  .filter(plan => currencyOf(plan) === DEFAULT_CURRENCY)
-  .map(plan => plan.price)
-
-export const COMPETITOR_PRICE_RANGE = {
-  min: formatPrice(Math.min(...competitorPrices)),
-  max: formatPrice(Math.max(...competitorPrices)),
-  microlink: formatPrice(PLANS.microlink.price)
-}
-
-export const PriceTable = () => (
-  <Table>
-    <Thead>
-      <Tr>
-        <Th>Plan</Th>
-        <Th>Price per month</Th>
-        <Th>Per 1,000</Th>
-      </Tr>
-    </Thead>
-    <Tbody>
-      {PRICE_ROWS.map(({ key, plan, perThousand }) => (
-        <Tr key={key}>
-          <Td>
-            <Link href={plan.href}>{plan.name}</Link>
-          </Td>
-          <Td>
-            {formatPrice(plan.price, plan.currency)} for{' '}
-            {formatNumber(plan.quota)} {plan.unit}
-          </Td>
-          <Td>{perThousand}</Td>
-        </Tr>
-      ))}
-    </Tbody>
-  </Table>
-)
+export const PriceTable = () => <PriceTableOf rows={PRICE_ROWS} />

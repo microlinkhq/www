@@ -47,13 +47,13 @@ const CAPABILITIES = [
         strokeLinejoin='round'
         aria-hidden='true'
       >
-        <circle cx='12' cy='12' r='10' />
-        <polyline points='12 6 12 12 16 14' />
+        <path d='M16 2H8a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2z' />
+        <path d='M6 6H5a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2v-1' />
       </svg>
     ),
-    title: 'Cached PDF delivery',
+    title: 'Word, Excel and PowerPoint too',
     description:
-      'Cached documents return from a global edge network for low latency worldwide, without rendering the page again.'
+      'Point the same pdf parameter at a .docx, .xlsx or .pptx URL and get the document back as a PDF, printed through HTML: the text, not the original page layout.'
   },
   {
     icon: (
@@ -73,7 +73,7 @@ const CAPABILITIES = [
         <line x1='12' y1='22.08' x2='12' y2='12' />
       </svg>
     ),
-    title: 'Pixel-perfect margins',
+    title: 'Exact margins',
     description:
       'Custom margin control in cm, mm, or px. Fine-tune document spacing for professional reports, invoices, and compliance documentation.'
   },
@@ -140,7 +140,7 @@ const CAPABILITIES = [
     ),
     title: 'Simple REST integration',
     description:
-      'A single REST endpoint that works from any language or framework. No SDKs required just an HTTP call with your URL to convert HTML to PDF.'
+      'A single REST endpoint that works from any language or framework. No SDK required: one HTTP call with the URL of the page to turn into a PDF.'
   }
 ]
 
@@ -227,13 +227,13 @@ export const Capabilities = () => {
               itemOne={
                 <ReactCompareSliderImage
                   src='/images/pdf-example-screen.jpg'
-                  alt='PDF generated with mediaType=screen — web layout preserved'
+                  alt='PDF generated with mediaType=screen, keeping the web layout'
                 />
               }
               itemTwo={
                 <ReactCompareSliderImage
                   src='/images/pdf-example-print.jpg'
-                  alt='PDF generated with mediaType=print — print-optimized layout'
+                  alt='PDF generated with mediaType=print, using the print layout'
                 />
               }
             />
