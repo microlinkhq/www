@@ -243,7 +243,7 @@ Instead of asking the LLM to parse HTML, extract exactly the fields the agent ne
 | Without Microlink | With Microlink |
 |-------------------|----------------|
 | Agent fetches HTML, gets blocked by CAPTCHA | Automatic proxy resolution bypasses anti-bot shields |
-| Raw HTML eats 10,000+ tokens per page | Markdown conversion cuts token usage by 80%+ |
+| Raw HTML eats thousands of tokens per page | Markdown keeps the content and drops the markup |
 | Agent cannot see visual content | Screenshot gives the model a visual snapshot |
 | LLM parses messy HTML, hallucinates structure | Structured JSON extraction returns exact fields |
 | You manage headless browsers, proxies, and retries | One HTTP GET call, zero infrastructure |

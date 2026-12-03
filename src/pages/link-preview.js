@@ -1477,7 +1477,7 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How do I build a custom URL preview from the API response?',
-    text: 'Fetch https://api.microlink.io?url=YOUR_URL&palette=true, then read data.title, data.description, data.image.url, data.logo.url, data.publisher, and data.image.palette. Map those fields into your own markup — whatever HTML and CSS fits your design system. The metadata-api guide ships a worked example, and the custom-previews-with-ai guide includes six recipes (hero card, inline, tweet, telegram, notification, chat bubble) you can paste into Cursor or Claude Code. Prefer not to write the markup yourself? Design the card visually with the link preview component builder and copy a zero-dependency component for React, Vue, Svelte, Astro, and more.',
+    text: 'Fetch https://api.microlink.io?url=YOUR_URL&palette=true, then read data.title, data.description, data.image.url, data.logo.url, data.publisher, and data.image.palette. Map those fields into your own markup, in whatever HTML and CSS fits your design system. The metadata-api guide ships a worked example, and the custom-previews-with-ai guide includes six recipes (hero card, inline, tweet, telegram, notification, chat bubble) you can paste into Cursor or Claude Code. Prefer not to write the markup yourself? Design the card visually with the link preview component builder and copy a zero-dependency component for React, Vue, Svelte, Astro, and more.',
     answer: (
       <>
         <div>
@@ -1486,7 +1486,7 @@ const TOP_FAQ_ITEMS = [
           read <code>data.title</code>, <code>data.description</code>,{' '}
           <code>data.image.url</code>, <code>data.logo.url</code>,{' '}
           <code>data.publisher</code>, and <code>data.image.palette</code>. Map
-          those fields into your own markup — whatever HTML and CSS fits your
+          those fields into your own markup, in whatever HTML and CSS fits your
           design system.
         </div>
         <div>
@@ -1540,12 +1540,12 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Does the link preview API support PDFs, images, and media?',
-    text: 'Yes. Pass any URL — webpage, PDF, image, video, audio, or social media post — and the link preview API returns the matching metadata. PDFs return title, author, description, publisher, and date. Images return dimensions, plus a dominant color palette with palette=true. Audio and video URLs return embeddable player metadata when available. The response shape stays the same; the relevant fields populate based on what the URL exposes.',
+    text: 'Yes. Pass any URL (webpage, PDF, image, video, audio, or social media post) and the link preview API returns the matching metadata. PDFs return title, author, description, publisher, and date. Images return dimensions, plus a dominant color palette with palette=true. Audio and video URLs return embeddable player metadata when available. The response shape stays the same; the relevant fields populate based on what the URL exposes.',
     answer: (
       <>
         <div>
-          Yes. Pass any URL — webpage, PDF, image, video, audio, or social media
-          post — and the link preview API returns the matching metadata.
+          Yes. Pass any URL (webpage, PDF, image, video, audio, or social media
+          post) and the link preview API returns the matching metadata.
         </div>
         <Faq.List as='ul'>
           <li>
@@ -1567,7 +1567,7 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How does Microlink handle JavaScript-rendered pages and SPAs?',
-    text: 'Pages that need JavaScript run in a real headless browser via the open source browserless driver. React, Vue, Next.js, Svelte, and other SPAs that inject metadata at runtime are captured correctly — the API waits for the DOM to settle before extracting tags. This is the same architecture used by Slack, Discord, and other unfurl previews, but exposed as a single HTTPS endpoint you can call from your backend.',
+    text: 'Pages that need JavaScript run in a real headless browser via the open source browserless driver. React, Vue, Next.js, Svelte, and other SPAs that inject metadata at runtime are captured correctly. The API waits for the DOM to settle before extracting tags. This is the same architecture used by Slack, Discord, and other unfurl previews, but exposed as a single HTTPS endpoint you can call from your backend.',
     answer: (
       <>
         <div>
@@ -1576,7 +1576,7 @@ const TOP_FAQ_ITEMS = [
             browserless
           </Link>{' '}
           driver. React, Vue, Next.js, Svelte, and other SPAs that inject
-          metadata at runtime are captured correctly — the API waits for the DOM
+          metadata at runtime are captured correctly. The API waits for the DOM
           to settle before extracting tags.
         </div>
         <div>

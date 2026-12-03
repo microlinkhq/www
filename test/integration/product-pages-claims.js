@@ -8,14 +8,6 @@ const DATED_RECORDS = [
   'src/content/fragments/changelog.md'
 ]
 
-const TOKEN_CLAIM_OWNED_ELSEWHERE =
-  'src/content/docs/guides/what-is-microlink.md'
-
-const EMBED_SDK_PAGES = [
-  'src/pages/embed/index.js',
-  'src/content/docs/guides/embed/sdk.md'
-]
-
 const METADATA_LANGUAGE_PAGES = 'src/components/pages/metadata/lang/config/'
 
 const LINK_PREVIEW_PAGE = 'src/pages/link-preview.js'
@@ -85,6 +77,13 @@ const UNBACKED_CLAIMS = {
     /\b20,000[- ](?:HTML )?tokens?\b/i,
     /\b5x more content\b/i
   ],
+  'a Vue embed SDK or a 10KB bundle': [
+    /@microlink\/vue\b/i,
+    /\bReact, Vue,? (?:and|or) vanilla\b/i,
+    /\bFor React or Vue, drop in\b/i,
+    /\b(?:ships three packages|All three are covered)\b/i,
+    /(?:under |<)10\s?KB\b/i
+  ],
   'scheduled monitoring': [
     /\bMonitor website performance automatically\b/i,
     /\bBegin monitoring web performance immediately\b/i
@@ -100,15 +99,9 @@ const toProse = source =>
 
 const toFlat = source => source.replace(/\{' '\}/g, ' ').replace(/\s+/g, ' ')
 
-const unbackedClaims = (source, file = '') => {
+const unbackedClaims = source => {
   const texts = [toProse(source), toFlat(source)]
   return Object.entries(UNBACKED_CLAIMS).flatMap(([claim, patterns]) => {
-    if (
-      claim === 'a measured token saving' &&
-      file === TOKEN_CLAIM_OWNED_ELSEWHERE
-    ) {
-      return []
-    }
     const match = patterns
       .flatMap(pattern => texts.map(text => text.match(pattern)))
       .find(Boolean)
@@ -128,7 +121,7 @@ const read = file => fs.readFileSync(file, 'utf8')
 
 test('no page repeats a product claim the API does not back', () => {
   const found = SOURCES.flatMap(({ file, source }) =>
-    unbackedClaims(source, file).map(claim => `${file}: ${claim}`)
+    unbackedClaims(source).map(claim => `${file}: ${claim}`)
   )
   expect(found).toEqual([])
 })
@@ -140,16 +133,6 @@ test('metadata images and logos are not described as CDN-hosted', () => {
     /CDN-hosted|global CDN/i.test(source) ? [file] : []
   )
   expect(found).toEqual([])
-})
-
-test('the embed SDK is sold as React and vanilla only, without a size promise', () => {
-  for (const file of EMBED_SDK_PAGES) {
-    const source = read(file)
-    expect(source, file).not.toMatch(
-      /@microlink\/vue|\bVue\b(?=[^.]*\bvanilla)|<b>Vue<\/b>|\b(?:ships three packages|All three are covered)\b/i
-    )
-    expect(source, file).not.toMatch(/(?:under |<)10\s?KB/i)
-  }
 })
 
 test('the custom preview recipe asks for the palette it reads', () => {
@@ -187,6 +170,14 @@ describe('the unbacked claim check', () => {
     'Two requests, two browsers. Cookies never cross.',
     'Every Microlink request boots a real browser, runs the page.',
     '## Use function as a last resort',
+    'Available for React, Vue, and Vanilla JavaScript.',
+    'The `<Microlink>` React, Vue, or Vanilla component',
+    'npm install @microlink/vue',
+    'For React or Vue, drop in the Microlink Embed SDK component instead.',
+    'The SDK ships three packages with a unified surface.',
+    'All three are covered on the link preview component page.',
+    "the same {'<10KB'} bundle target",
+    'Available for React and vanilla JavaScript, under 10KB, framework-agnostic.',
     "mqlCode={{ url: 'https://microlink.io', pdf: true, meta: false, function: \"({ page }) => page.evaluate(() => { document.querySelector('header')?.remove() })\" }}"
   ])('catches: %s', copy => {
     expect(unbackedClaims(copy)).not.toEqual([])
@@ -203,6 +194,10 @@ describe('the unbacked claim check', () => {
     'Images return dimensions, plus a dominant color palette with palette=true.',
     'Markdown drops markup, scripts and styles, so the same page costs far fewer tokens than raw HTML.',
     'puppeteer: createBrowserContext() per job',
+    'Copy a zero-dependency component for React, TypeScript, Vue, Angular, Svelte, Astro, or Vanilla JS.',
+    'React, Vue or Angular apps paint an empty shell first.',
+    'Metadata from React or Vue apps renders before extraction.',
+    'The SDK is about 14-15KB gzipped plus React, ReactDOM and styled-components.',
     'A fresh browser has no cookies.',
     'Two proxies means two browsers.',
     'Only on a cache miss. Set a ttl and any repeat request for the same URL and function inside that window is served from the edge cache.',

@@ -85,7 +85,7 @@ export const Head = () => (
           '@id': 'https://microlink.io/markdown',
           name: 'Microlink URL to Markdown API',
           description:
-            'Free URL to markdown API — convert any web page to clean markdown with far fewer tokens than raw HTML. Purpose-built for AI agents, RAG ingestion, and LLM content processing at scale.',
+            'Free URL to markdown API: convert any web page to clean markdown with far fewer tokens than raw HTML. Purpose-built for AI agents, RAG ingestion, and LLM content processing at scale.',
           url: 'https://microlink.io/markdown',
           applicationCategory: ['DeveloperApplication', 'WebAPI'],
           operatingSystem: 'Web, Platform-Agnostic',

@@ -80,9 +80,9 @@ const CAPABILITIES = [
     description: (
       <>
         Pages that need JavaScript run in a <b>real headless Chrome session</b>{' '}
-        that executes JavaScript, hydrates SPAs, and waits for selectors — so
-        you get accurate metadata from dynamic pages that{' '}
-        <b>plain scrapers miss</b>.
+        that executes JavaScript, hydrates SPAs, and waits for selectors, so you
+        get accurate metadata from dynamic pages that <b>plain scrapers miss</b>
+        .
       </>
     )
   },

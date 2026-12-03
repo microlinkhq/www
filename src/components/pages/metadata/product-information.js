@@ -9,7 +9,7 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 export const TOP_FAQ_ITEMS = [
   {
     question: 'What is a website metadata API and how does it work?',
-    text: 'A website metadata API takes any URL as input, loads the page (in a full headless browser when it needs JavaScript), and returns a unified JSON response containing the title, description, image, logo, favicon, language, author, date, and other structured fields. Think of it as a programmable link to metadata: one URL in, fully normalized metadata out. Microlink merges Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa, and HTML tags in one call — so you never have to pick a single source.',
+    text: 'A website metadata API takes any URL as input, loads the page (in a full headless browser when it needs JavaScript), and returns a unified JSON response containing the title, description, image, logo, favicon, language, author, date, and other structured fields. Think of it as a programmable link to metadata: one URL in, fully normalized metadata out. Microlink merges Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa, and HTML tags in one call, so you never have to pick a single source.',
     answer: (
       <>
         <div>

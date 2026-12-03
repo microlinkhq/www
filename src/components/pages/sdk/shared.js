@@ -230,7 +230,7 @@ export const QUESTIONS = [
       <>
         <div>
           The previous SDK was a UI component for rendering link previews in
-          React, Vue, or vanilla JavaScript. It keeps working as the{' '}
+          React or vanilla JavaScript. It keeps working as the{' '}
           <Link href='/link-preview'>link preview component</Link>, but
           it&rsquo;s no longer maintained. This package is the SDK going
           forward: it returns data and assets from every Microlink product, with

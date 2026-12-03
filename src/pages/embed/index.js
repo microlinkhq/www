@@ -1510,7 +1510,7 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Does the SDK work with React and vanilla JS?',
-    text: 'Yes. The SDK ships two packages with a unified surface: @microlink/react and @microlink/vanilla. They share the same props and the same CSS hooks, at about 14-15KB gzipped plus React, ReactDOM and styled-components. Pick the one that matches your stack — switching between them later is a near drop-in replacement.',
+    text: 'Yes. The SDK ships two packages with a unified surface: @microlink/react and @microlink/vanilla. They share the same props and the same CSS hooks, at about 14-15KB gzipped plus React, ReactDOM and styled-components. Pick the one that matches your stack. Switching between them later is a near drop-in replacement.',
     answer: (
       <>
         <div>Yes. The SDK ships two packages with a unified surface:</div>
@@ -1628,7 +1628,7 @@ export const Head = () => (
   <Meta
     title='Embed API: oEmbed for Any URL, 300+ Providers'
     noSuffix
-    description='Embed API for any URL — get a ready-to-paste iframe and oEmbed payload in one HTTPS call. 300+ providers including YouTube, Spotify, Twitter, TikTok, Figma. Free tier, optional React / Vanilla JS SDK.'
+    description='Embed API for any URL: get a ready-to-paste iframe and oEmbed payload in one HTTPS call. 300+ providers including YouTube, Spotify, Twitter, TikTok, Figma. Free tier, optional React / Vanilla JS SDK.'
     structured={{
       '@context': 'https://schema.org',
       '@graph': [
@@ -1637,7 +1637,7 @@ export const Head = () => (
           '@id': 'https://microlink.io/embed',
           name: 'Microlink Embed API',
           description:
-            'Embed API for any URL — get a ready-to-paste iframe and oEmbed payload in one HTTPS call. 300+ providers including YouTube, Spotify, Twitter, TikTok, Figma. Free tier, optional React / Vanilla JS SDK.',
+            'Embed API for any URL: get a ready-to-paste iframe and oEmbed payload in one HTTPS call. 300+ providers including YouTube, Spotify, Twitter, TikTok, Figma. Free tier, optional React / Vanilla JS SDK.',
           url: 'https://microlink.io/embed',
           applicationCategory: ['DeveloperApplication', 'WebAPI'],
           operatingSystem: 'Web, Platform-Agnostic',

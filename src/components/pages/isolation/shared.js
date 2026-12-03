@@ -28,7 +28,7 @@ export const OVERVIEW = {
       cookies, storage, or session. Before any navigation, the target is checked
       for SSRF: private, loopback, and link-local addresses reject with{' '}
       <code>EFORBIDDENURL</code>. Same guarantees on every product and every
-      plan — see the{' '}
+      plan. See the{' '}
       <Link href='/docs/api/getting-started/overview'>API overview</Link>.
     </>
   ),

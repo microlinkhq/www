@@ -113,7 +113,7 @@ Extract normalized metadata from any URL, narrow the field set to what you actua
 Turn any URL into a rich preview, an interactive iframe, or a custom-styled card. Pick the Embed SDK for a drop-in component, the iframe parameter for the provider's native player, or the metadata API for full HTML/CSS control — and learn how to instruct an LLM agent to use Microlink for previews.
 
 - <Link href='/docs/guides/embed' children='Quickstart' /> — pick the right embed approach for your stack in under a minute.
-- <Link href='/docs/guides/embed/sdk' children='Embed SDK' /> — drop in a React, Vue, or Vanilla component that handles fetching, lazy-loading, and rendering.
+- <Link href='/docs/guides/embed/sdk' children='Embed SDK' /> — drop in a React or Vanilla component that handles fetching, lazy-loading, and rendering.
 - <Link href='/docs/guides/embed/iframe' children='iframe parameter' /> — return ready-to-inject oEmbed HTML and scripts for 280+ providers.
 - <Link href='/docs/guides/embed/metadata-api' children='Metadata API with custom HTML/CSS' /> — render previews entirely in your own markup.
 - <Link href='/docs/guides/embed/custom-previews-with-ai' children='Generate custom previews with AI' /> — paste prompts into Cursor, Claude Code, or your IDE assistant to build previews styled to your project — no Embed SDK required.

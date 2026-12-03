@@ -151,7 +151,7 @@ const USE_CASES = [
     title: 'For Dashboards & Apps',
     items: [
       'Render link previews server-side or client-side with the same payload',
-      'Drop in <Microlink /> for React, Vue, or vanilla JS',
+      'Drop in <Microlink /> for React or vanilla JS',
       'Lazy-load embeds with IntersectionObserver out of the box',
       'Theme the card via CSS variables to match your design system'
     ],
@@ -352,9 +352,9 @@ const EmbedApiDocsCard = () => (
           mx: 'auto'
         })}
       >
-        Read the full embed guide — iframe parameter, custom HTML/CSS,
-        AI-generated previews, and the Microlink Embed SDK across React, Vue,
-        and vanilla JS.
+        Read the full embed guide: iframe parameter, custom HTML/CSS,
+        AI-generated previews, and the Microlink Embed SDK for React and vanilla
+        JS.
       </Caption>
       <Flex
         css={theme({
@@ -528,9 +528,9 @@ const ProductInformation = () => (
               anywhere — the SDK upgrades the link into a card on page load.
             </div>
             <div>
-              For React or Vue, drop in the{' '}
+              For React, drop in the{' '}
               <Link href='/link-preview'>Microlink Embed SDK</Link> component
-              instead — same data, framework-native rendering.
+              instead: same data, framework-native rendering.
             </div>
           </>
         )
@@ -601,8 +601,8 @@ const ProductInformation = () => (
             <div>
               Use the <Link href='/integrations/sdk'>Microlink SDK</Link> for
               Node.js, or drop in the{' '}
-              <Link href='/link-preview'>Microlink Embed SDK</Link> for React,
-              Vue, or vanilla JS.
+              <Link href='/link-preview'>Microlink Embed SDK</Link> for React or
+              vanilla JS.
             </div>
           </>
         )

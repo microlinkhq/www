@@ -104,4 +104,4 @@ export default {
 
 Keep your `apiKey` out of browser code: the [x-api-key](/docs/api/basics/authentication) header belongs on a server you control.
 
-Looking for the drop-in link preview component for React, Vue, and vanilla JavaScript? That's a different product: see [link preview](/link-preview).
+Looking for the drop-in link preview component for React and vanilla JavaScript? That's a different product: see [link preview](/link-preview).
