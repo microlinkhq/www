@@ -2,6 +2,7 @@ import React from 'react'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 
 import FormatsPage from '../../../src/pages/formats'
+import { cx } from 'theme'
 import { renderMarkup } from '../../utils/render-markup'
 
 const CDN = 'https://cdn.microlink.io/file-examples'
@@ -58,6 +59,12 @@ const mappedListsOf = node => {
 
 const countOf = (markup, needle) => markup.split(needle).length - 1
 
+const iconsLabelled = (markup, label) =>
+  markup
+    .split(`aria-label="${label}"`)
+    .slice(1)
+    .map(cell => cell.slice(0, cell.indexOf('</svg>')))
+
 describe('/formats', () => {
   let markup
 
@@ -86,6 +93,21 @@ describe('/formats', () => {
     expect(countOf(markup, 'aria-label="Detected"')).toBe(5)
     expect(countOf(markup, 'aria-label="Not detected"')).toBe(1)
     expect(countOf(markup, 'aria-label="Not applicable"')).toBe(4)
+  })
+
+  it('draws a check for detected and a cross for not detected', () => {
+    const detected = iconsLabelled(markup, 'Detected')
+    const notDetected = iconsLabelled(markup, 'Not detected')
+    expect(detected).toHaveLength(5)
+    expect(notDetected).toHaveLength(1)
+    detected.forEach(icon => {
+      expect(icon).toContain('lucide-circle-check-big')
+      expect(icon).toContain(`stroke="${cx('close')}"`)
+    })
+    notDetected.forEach(icon => {
+      expect(icon).toContain('lucide-circle-x')
+      expect(icon).toContain(`stroke="${cx('gray')}"`)
+    })
   })
 
   it('shows not applicable with a dash, not a cross', () => {
