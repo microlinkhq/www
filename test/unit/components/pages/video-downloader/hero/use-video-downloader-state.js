@@ -85,6 +85,7 @@ describe('useVideoDownloaderState', () => {
     await mount()
     expect(view.inputUrl).toBe('')
     expect(view.isLoading).toBe(false)
+    expect(view.inputError).toBe('')
     expect(requests).toHaveLength(0)
   })
 
@@ -253,6 +254,7 @@ describe('useVideoDownloaderState', () => {
     expect(view.inputUrl).toBe('')
     expect(view.currentUrl).toBe('')
     expect(view.isLoading).toBe(false)
+    expect(view.inputError).toBe('')
 
     await settle(0, 'resolve', FOUND)
     expect(view.result).toBe(null)
