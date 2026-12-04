@@ -103,7 +103,7 @@ export const PRICE_COMPARISON = {
     source: PRICING_URL,
     checkedAt: CHECKED_AT
   },
-  note: `For static pages OpenGraph.io costs less: $${STATIC_PER_1000} per 1,000 against $${MICROLINK_PRICE_PER_1000}. Once pages need JavaScript, $${DEVELOPER.price} buys ${JAVASCRIPT_UNFURLS} previews on OpenGraph.io and ${MICROLINK_VOLUME} on\u00a0Microlink.`
+  note: `For static pages OpenGraph.io costs less: $${STATIC_PER_1000} per 1,000 against $${MICROLINK_PRICE_PER_1000}. Once pages need JavaScript, $${DEVELOPER.price} buys ${JAVASCRIPT_UNFURLS} previews on OpenGraph.io, while $${MICROLINK_PLAN.price} buys ${MICROLINK_VOLUME} on\u00a0Microlink.`
 }
 
 const WHY_SWITCH_ITEMS = [

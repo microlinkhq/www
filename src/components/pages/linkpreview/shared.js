@@ -51,7 +51,7 @@ export const HERO = {
   slug: 'linkpreview',
   competitor: 'LinkPreview.net',
   headline: 'with no hourly\u00a0cap',
-  caption: `LinkPreview.net meters every plan by the hour and keeps its Free and Basic plans for personal use. Microlink gives you ${MICROLINK_VOLUME} requests a month for $${MICROLINK_PLAN.price}, with no rate limit on paid plans and the logo, embed and palette in the same\u00a0response.`
+  caption: `LinkPreview.net meters its ${FREE.name}, ${BASIC.name} and ${PRO.name} plans by the hour and ${ENTERPRISE.name} by the minute, and keeps its Free and Basic plans for personal use. Microlink gives you ${MICROLINK_VOLUME} requests a month for $${MICROLINK_PLAN.price}, with no rate limit on paid plans and the logo, embed and palette in the same\u00a0response.`
 }
 
 export const PRICE_COMPARISON = {

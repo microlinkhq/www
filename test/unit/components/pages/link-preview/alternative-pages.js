@@ -136,3 +136,16 @@ describe('link preview alternative pages', () => {
     }
   )
 })
+
+describe('pricing copy credits each volume to its own price', () => {
+  test('the OpenGraph.io note prices the Microlink volume at the Microlink plan', () => {
+    const { note } = opengraph.PRICE_COMPARISON
+    expect(note).toContain(`while $${DEFAULT_PLAN.monthlyPrice.USD} buys`)
+  })
+
+  test('the LinkPreview.net caption meters Enterprise by the minute', () => {
+    const { caption } = linkpreview.HERO
+    expect(caption).toContain(`${linkpreview.ENTERPRISE.name} by the minute`)
+    expect(caption).not.toContain('every plan by the hour')
+  })
+})
