@@ -5,9 +5,32 @@ description: 'Understand the Microlink API response format based on the JSend sp
 
 import { Type } from 'components/markdown/Type'
 
-All the responses are served as **JSON**.
+Responses are **JSON**, except when you ask for one value with [embed](/docs/api/parameters/embed): then the API answers with that value itself, such as an image or an HTML document.
 
-The response format is based on [JSend](https://labs.omniti.com/labs/jsend) specification. That means every API response have the following fields:
+The JSON follows the [JSend](https://github.com/omniti-labs/jsend) specification. Every response has a `status`, and the other fields depend on it:
+
+```json
+{
+  "status": "success",
+  "data": { "title": "Example Domain" },
+  "statusCode": 200,
+  "headers": { "content-type": "text/html" },
+  "redirects": []
+}
+```
+
+```json
+{
+  "status": "fail",
+  "code": "EINVALURL",
+  "message": "The request has been not processed. See the errors above to know why.",
+  "more": "https://microlink.io/einvalurl",
+  "report": "https://feedback.microlink.io/api/v1/feedback?…",
+  "data": { "url": "The URL `notaurl` is not valid. Ensure it has protocol, hostname and is reachable." }
+}
+```
+
+A `pending` response is only `{ "status": "pending" }`.
 
 <H2>status</H2>
 
@@ -25,20 +48,48 @@ A simple rule here is, if the request was resolved successfully, then the <Type 
 
 Type: <Type children='<object>'/>
 
-The API response payload.
+On <Type children="'success'"/>, the [data fields](/docs/api/getting-started/data-fields) of the page. On <Type children="'fail'"/>, when present, what went wrong, keyed by the parameter it is about.
+
+<H2>statusCode</H2>
+
+Type: <Type children='<number>'/>
+
+On <Type children="'success'"/>, the HTTP status code the target URL answered with, when known.
+
+<H2>headers</H2>
+
+Type: <Type children='<object>'/>
+
+On <Type children="'success'"/>, the HTTP response headers of the target URL.
+
+<H2>redirects</H2>
+
+Type: <Type children='<array>'/>
+
+On <Type children="'success'"/>, the redirects followed to reach the target URL, when known.
+
+<H2>code</H2>
+
+Type: <Type children='<string>'/>
+
+On <Type children="'fail'"/>, the [error code](/docs/api/basics/error-codes), such as `EINVALURL` or `EAUTH`.
 
 <H2>message</H2>
 
 *Optional*<br />
 Type: <Type children='<string>'/>
 
-An human readable extra information, such as an error message or explanation.
+On <Type children="'fail'"/>, a human readable sentence. When the response has `data`, the details of the error are there.
 
 <H2>more</H2>
+
+Type: <Type children='<string>'/>
+
+On <Type children="'fail'"/>, a link to the documentation of the error code.
+
+<H2>report</H2>
 
 *Optional*<br />
 Type: <Type children='<string>'/>
 
-An additional link pointing to external resource for reading more about `message`.
-
-
+On <Type children="'fail'"/>, a link to report the problem to us, with the request already filled in.

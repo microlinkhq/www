@@ -12,15 +12,17 @@ import { Type } from 'components/markdown/Type'
 
 import ProBadge from 'components/patterns/ProBadge/ProBadge'
 
-Microlink API considers an unexpected situation any request performed on which [status](/docs/api/basics/format#status) is different from <Type children="'success'"/>.
+A request fails when its [status](/docs/api/basics/format#status) is <Type children="'fail'"/>.
 
 When this happens, the response payload includes some useful information in order to determine the root cause of the problem:
 
-- `id`: The unique identifier associated with the request.
 - `code`: The error code that represents the final request state.
-- `message`: A brief explanantion about why the error happened.
+- `message`: A brief explanation about why the error happened.
+- `data`: When present, the details of the error, keyed by the parameter it is about.
 - `more`: A link pointing this documentation.
-- `report`: A link for reporting the problem directly to us.
+- `report`: When present, a link for reporting the problem directly to us.
+
+A response from the API carries its request id in the `x-request-id` header; send it to us to make the request possible to reproduce.
 
 If you are experience any of these errors are you not sure how to proceed, please feel free to [reach us](mailto:hello@microlink.io).
 
