@@ -65,7 +65,6 @@ const ENTRIES = [
   },
   {
     slug: 'social-media/scrape-tweets',
-    draft: true,
     vertical,
     category,
     name: 'Scrape tweets from a URL',
@@ -81,11 +80,8 @@ const ENTRIES = [
       'x scraper'
     ],
     related: [
-      'social-media/tweet-screenshots',
       'social-media/instagram-post-scraper',
-      'social-media/tiktok-scraper',
-      'social-media/youtube-video-metadata',
-      'social-media/social-media-mcp',
+      'social-media/instagram-post-screenshots',
       'scraping/website-to-json'
     ]
   },
