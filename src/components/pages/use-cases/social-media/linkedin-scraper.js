@@ -25,7 +25,7 @@ export const CONTENT = {
   how: {
     title: 'How to scrape LinkedIn from a public URL',
     intro:
-      'On LinkedIn the detail lives in the page body, not in its meta tags, so the main call is the one from the [URL to Markdown guide](/docs/guides/content-conversion/url-to-markdown). The example works as a LinkedIn company scraper. A profile or a post URL takes the same two calls.',
+      'On LinkedIn the detail lives in the page body, not in its meta tags, so the main call is the one from the [URL to Markdown guide](/docs/guides/content-conversion/url-to-markdown). The example works as a LinkedIn company scraper. A profile or a post URL takes the same two calls, and the [LinkedIn profile scraper](/use-cases/social-media/linkedin-profile-scraper) page adds rules for single fields.',
     steps: [
       {
         label: '1 · The page as Markdown',
