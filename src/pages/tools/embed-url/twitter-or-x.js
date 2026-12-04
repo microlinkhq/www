@@ -14,6 +14,7 @@ import Layout from 'components/patterns/Layout'
 
 import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
 import {
+  EmbedApi,
   EmbedTool,
   FaqSection,
   WhyChoose,
@@ -274,6 +275,18 @@ const TwitterEmbedPage = () => (
         </>
       }
       features={FEATURES_LIST}
+    />
+    <EmbedApi
+      title='Embed tweets from your code'
+      caption={
+        <>
+          This tool is one API call. Send a post URL with <b>iframe</b> enabled
+          and get the official embed HTML, plus the post text, author, date and
+          image as JSON.
+        </>
+      }
+      mqlCode={{ url: EXAMPLE_URL, iframe: true }}
+      docsHref='/docs/api/parameters/iframe'
     />
     <FaqSection questions={FAQ_QUESTIONS} />
   </Layout>
