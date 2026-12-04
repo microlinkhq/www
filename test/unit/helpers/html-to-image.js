@@ -89,6 +89,17 @@ describe('toRenderOptions', () => {
       scale: 1
     })
   })
+
+  test('a size that is not a number uses the minimum', () => {
+    expect(toRenderOptions({ width: 'wide', height: 'tall' })).toMatchObject({
+      width: SIZE_LIMITS.min,
+      height: SIZE_LIMITS.min
+    })
+  })
+
+  test('keeps webp as a render format', () => {
+    expect(toRenderOptions({ format: 'webp' }).format).toBe('webp')
+  })
 })
 
 describe('toQuery', () => {
@@ -124,6 +135,17 @@ describe('renderHtml', () => {
     const [url, query] = request.mock.calls[0]
     expect(url).toBe(RENDER_URL)
     expect(decompress(query.source)).toBe(HTML)
+  })
+
+  test.each([
+    ['png', 'image/png'],
+    ['webp', 'image/webp']
+  ])('returns a %s data URL', async (format, mime) => {
+    vi.spyOn(microlink, 'request').mockResolvedValue(fulfilled(PIXELS))
+    expect(await renderHtml(HTML, { format })).toMatchObject({
+      src: `data:${mime};base64,${PIXELS}`,
+      format
+    })
   })
 
   test('a full page image has no fixed height', async () => {
@@ -313,33 +335,36 @@ describe('RENDER_FUNCTION', () => {
     expect(screenshot.clip.height).toBe(130)
   })
 
-  test('content clipped by an ancestor does not extend the page', async () => {
-    const body = {
-      tagName: 'BODY',
-      parentElement: null,
-      getBoundingClientRect: () => ({ bottom: 36 })
+  test.each(['hidden', 'scroll', 'auto', 'clip'])(
+    'content clipped by an ancestor with overflow %s does not extend the page',
+    async overflowValue => {
+      const body = {
+        tagName: 'BODY',
+        parentElement: null,
+        getBoundingClientRect: () => ({ bottom: 36 })
+      }
+      const frame = {
+        tagName: 'DIV',
+        parentElement: body,
+        getBoundingClientRect: () => ({ bottom: 80 })
+      }
+      const clipped = {
+        tagName: 'SPAN',
+        parentElement: frame,
+        getBoundingClientRect: () => ({ bottom: 200 })
+      }
+      body.querySelectorAll = () => [frame, clipped]
+      vi.stubGlobal('document', { body })
+      vi.stubGlobal('window', { scrollY: 0 })
+      vi.stubGlobal('getComputedStyle', node => ({
+        marginBottom: '0',
+        overflow: node === frame ? overflowValue : 'visible',
+        overflowY: 'visible'
+      }))
+      const { screenshot } = await run({ fullPage: true }, { live: true })
+      expect(screenshot.clip.height).toBe(80)
     }
-    const frame = {
-      tagName: 'DIV',
-      parentElement: body,
-      getBoundingClientRect: () => ({ bottom: 80 })
-    }
-    const clipped = {
-      tagName: 'SPAN',
-      parentElement: frame,
-      getBoundingClientRect: () => ({ bottom: 200 })
-    }
-    body.querySelectorAll = () => [frame, clipped]
-    vi.stubGlobal('document', { body })
-    vi.stubGlobal('window', { scrollY: 0 })
-    vi.stubGlobal('getComputedStyle', node => ({
-      marginBottom: '0',
-      overflow: node === frame ? 'hidden' : 'visible',
-      overflowY: 'visible'
-    }))
-    const { screenshot } = await run({ fullPage: true }, { live: true })
-    expect(screenshot.clip.height).toBe(80)
-  })
+  )
 
   test('reads numeric options sent as strings', async () => {
     const { viewport } = await run({ width: '640', height: '400', scale: '2' })

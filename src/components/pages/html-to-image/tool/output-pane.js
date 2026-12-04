@@ -26,8 +26,18 @@ const PREVIEW_DEBOUNCE_MS = 200
 export const PREVIEW_HEIGHT_SOURCE = 'html-to-image-preview-height'
 
 const VIEWPORT_LENGTH = /(-?(?:\d+\.?\d*|\.\d+))[sld]?(vh|vmin|vmax)\b/gi
-const STYLE_CONTEXT =
-  /(<style\b[^>]*>)([\s\S]*?)(<\/style>)|(\sstyle\s*=\s*)("[^"]*"|'[^']*')/gi
+const STYLE_ATTRIBUTE = /(\sstyle\s*=\s*)("[^"]*"|'[^']*')/gi
+const PIN_REGION = new RegExp(
+  [
+    '<!--[\\s\\S]*?(?:-->|$)',
+    '(<script\\b[^>]*>)([\\s\\S]*?)(<\\/script>|$)',
+    '(<textarea\\b[^>]*>)([\\s\\S]*?)(<\\/textarea>|$)',
+    '(<title\\b[^>]*>)([\\s\\S]*?)(<\\/title>|$)',
+    '(<style\\b[^>]*>)([\\s\\S]*?)(<\\/style>|$)',
+    '(\\sstyle\\s*=\\s*)("[^"]*"|\'[^\']*\')'
+  ].join('|'),
+  'gi'
+)
 
 const viewportUnitInPixels = (unit, { width, height }) => {
   const name = unit.toLowerCase()
@@ -43,16 +53,69 @@ const pinLengths = (css, viewport) =>
       `${+(Number(amount) * viewportUnitInPixels(unit, viewport)).toFixed(3)}px`
   )
 
-export const pinViewportHeight = (html, viewport) =>
-  html.replace(STYLE_CONTEXT, (match, open, css, close, attribute, value) =>
-    open
-      ? `${open}${pinLengths(css, viewport)}${close}`
-      : `${attribute}${pinLengths(value, viewport)}`
+const pinAttributes = (tag, viewport) =>
+  tag.replace(
+    STYLE_ATTRIBUTE,
+    (_, attribute, value) => `${attribute}${pinLengths(value, viewport)}`
   )
 
+const keepText = (open, body, close, viewport) =>
+  `${pinAttributes(open, viewport)}${body}${close}`
+
+export const pinViewportHeight = (html, viewport) =>
+  html.replace(
+    PIN_REGION,
+    (
+      match,
+      scriptOpen,
+      scriptBody,
+      scriptClose,
+      textareaOpen,
+      textareaBody,
+      textareaClose,
+      titleOpen,
+      titleBody,
+      titleClose,
+      styleOpen,
+      styleCss,
+      styleClose,
+      attribute,
+      value
+    ) => {
+      if (scriptOpen) {
+        return keepText(scriptOpen, scriptBody, scriptClose, viewport)
+      }
+      if (textareaOpen) {
+        return keepText(textareaOpen, textareaBody, textareaClose, viewport)
+      }
+      if (titleOpen) return keepText(titleOpen, titleBody, titleClose, viewport)
+      if (styleOpen) {
+        return `${styleOpen}${pinLengths(styleCss, viewport)}${styleClose}`
+      }
+      if (attribute) return `${attribute}${pinLengths(value, viewport)}`
+      return match
+    }
+  )
+
+const previewProbeId = text => {
+  let hash = 5381
+  for (let index = 0; index < text.length; index++) {
+    hash = Math.imul(hash, 33) ^ text.charCodeAt(index)
+  }
+  return hash >>> 0
+}
+
+export const probeIdIn = document => {
+  const match = String(document ?? '').match(
+    new RegExp(`source: '${PREVIEW_HEIGHT_SOURCE}', id: (\\d+)`)
+  )
+  return match ? Number(match[1]) : null
+}
+
 export const withContentHeightProbe = (html, viewport) => {
-  const probe = `<style>html{max-height:${viewport.height}px!important}</style><script>;window.addEventListener('load', () => document.fonts.ready.then(() => parent.postMessage({ source: '${PREVIEW_HEIGHT_SOURCE}', height: (${MEASURE_CONTENT_HEIGHT})() }, '*')))</script>`
   const pinned = pinViewportHeight(html, viewport)
+  const id = previewProbeId(`${viewport.width}x${viewport.height}:${pinned}`)
+  const probe = `<style>html{max-height:${viewport.height}px!important}</style><script>;window.addEventListener('load', () => document.fonts.ready.then(() => parent.postMessage({ source: '${PREVIEW_HEIGHT_SOURCE}', id: ${id}, height: (${MEASURE_CONTENT_HEIGHT})() }, '*')))</script>`
   return /<\/body>/i.test(pinned)
     ? pinned.replace(/<\/body>/i, `${probe}</body>`)
     : `${pinned}${probe}`
@@ -69,10 +132,11 @@ export const previewFitSize = (fullPage, width, height) => ({
 export const heightForPreview = (measurement, document) =>
   measurement && measurement.document === document ? measurement.height : null
 
-export const readPreviewHeight = (event, frameWindow) => {
+export const readPreviewHeight = (event, frameWindow, document) => {
   if (!frameWindow || event.source !== frameWindow) return null
   const data = event.data
   if (!data || data.source !== PREVIEW_HEIGHT_SOURCE) return null
+  if (data.id !== probeIdIn(document)) return null
   const height = Number(data.height)
   if (!Number.isFinite(height) || height <= 0) return null
   return Math.min(Math.ceil(height), MAX_FIT_HEIGHT)
@@ -127,7 +191,11 @@ const LivePreview = ({ html, options, bounds, isLoading }) => {
   useEffect(() => {
     if (!fullPage) return undefined
     const onMessage = event => {
-      const next = readPreviewHeight(event, frameRef.current?.contentWindow)
+      const next = readPreviewHeight(
+        event,
+        frameRef.current?.contentWindow,
+        document
+      )
       if (next) setMeasurement({ document, height: next })
     }
     window.addEventListener('message', onMessage)

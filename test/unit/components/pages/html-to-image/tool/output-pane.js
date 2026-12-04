@@ -18,12 +18,14 @@ import {
   pinViewportHeight,
   previewFitSize,
   previewFrameHeight,
+  probeIdIn,
   readPreviewHeight,
   statusMessage,
   withContentHeightProbe
 } from '../../../../../../src/components/pages/html-to-image/tool/output-pane'
 
 const STAGE = { width: 600, height: 500 }
+const VIEWPORT = { width: 1200, height: 600 }
 
 describe('fitScale', () => {
   test('a landscape card is limited by the pane width', () => {
@@ -99,33 +101,46 @@ describe('heightForPreview', () => {
 
 describe('readPreviewHeight', () => {
   const frame = {}
-  const message = height => ({
+  const document = withContentHeightProbe('<p>Hi</p>', VIEWPORT)
+  const id = probeIdIn(document)
+  const message = (height, messageId = id) => ({
     source: frame,
-    data: { source: PREVIEW_HEIGHT_SOURCE, height }
+    data: { source: PREVIEW_HEIGHT_SOURCE, id: messageId, height }
   })
 
-  test('reads a height posted by the preview frame', () => {
-    expect(readPreviewHeight(message(240.2), frame)).toBe(241)
+  test('reads a height posted by this preview', () => {
+    expect(readPreviewHeight(message(240.2), frame, document)).toBe(241)
   })
 
   test('caps a height that would blow up the page', () => {
-    expect(readPreviewHeight(message(50000), frame)).toBe(20000)
+    expect(readPreviewHeight(message(50000), frame, document)).toBe(20000)
   })
 
-  test('ignores another window, another source, and a non positive height', () => {
-    expect(readPreviewHeight(message(240), {})).toBeNull()
+  test('ignores another window, another source, and a height that is not a positive finite number', () => {
+    expect(readPreviewHeight(message(240), {}, document)).toBeNull()
     expect(
       readPreviewHeight(
-        { source: frame, data: { source: 'other', height: 240 } },
-        frame
+        { source: frame, data: { source: 'other', id, height: 240 } },
+        frame,
+        document
       )
     ).toBeNull()
-    expect(readPreviewHeight(message(0), frame)).toBeNull()
-    expect(readPreviewHeight(message(Number.NaN), frame)).toBeNull()
+    expect(readPreviewHeight(message(0), frame, document)).toBeNull()
+    expect(readPreviewHeight(message(-1), frame, document)).toBeNull()
+    expect(readPreviewHeight(message(Number.NaN), frame, document)).toBeNull()
+    expect(
+      readPreviewHeight(message(Number.POSITIVE_INFINITY), frame, document)
+    ).toBeNull()
+  })
+
+  test('ignores a height measured for different HTML', () => {
+    const other = withContentHeightProbe('<p>Bye</p>', VIEWPORT)
+    expect(probeIdIn(other)).not.toBe(id)
+    expect(
+      readPreviewHeight(message(240, probeIdIn(other)), frame, document)
+    ).toBeNull()
   })
 })
-
-const VIEWPORT = { width: 1200, height: 600 }
 
 describe('pinViewportHeight', () => {
   test('turns viewport height units into pixels of the chosen size', () => {
@@ -160,6 +175,60 @@ describe('pinViewportHeight', () => {
   test('leaves text and width units alone', () => {
     const html = '<p>Set it to 100vh.</p><style>.a{width:50vw}</style>'
     expect(pinViewportHeight(html, VIEWPORT)).toBe(html)
+  })
+
+  test('lvh uses the viewport height', () => {
+    expect(pinViewportHeight('<style>.a{height:10lvh}</style>', VIEWPORT)).toBe(
+      '<style>.a{height:60px}</style>'
+    )
+  })
+
+  test('vmin follows the width when that side is shorter', () => {
+    expect(
+      pinViewportHeight('<style>.a{width:10vmin}</style>', {
+        width: 400,
+        height: 800
+      })
+    ).toBe('<style>.a{width:40px}</style>')
+  })
+
+  test('leaves units in scripts, comments, titles and textarea text', () => {
+    const html = [
+      '<script>var x = \' style="height:100vh"\'</script>',
+      '<!-- <div style="height:100vh"></div> -->',
+      '<title> style="height:100vh"</title>',
+      '<textarea> style="height:100vh"</textarea>',
+      '<SCRIPT>var x = \' style="height:100vh"\'</SCRIPT>'
+    ].join('')
+    expect(pinViewportHeight(html, VIEWPORT)).toBe(html)
+  })
+
+  test('pins a textarea attribute and leaves the text the visitor would edit', () => {
+    expect(
+      pinViewportHeight(
+        '<textarea STYLE="height:100vh"> style="height:50vh"</textarea>',
+        VIEWPORT
+      )
+    ).toBe('<textarea STYLE="height:600px"> style="height:50vh"</textarea>')
+  })
+
+  test('an unclosed comment or script keeps the units inside it', () => {
+    const comment = '<!-- <div style="height:100vh">'
+    const script = '<script>var x = \' style="height:100vh"\''
+    expect(pinViewportHeight(comment, VIEWPORT)).toBe(comment)
+    expect(pinViewportHeight(script, VIEWPORT)).toBe(script)
+  })
+
+  test('an unclosed style is still pinned', () => {
+    expect(pinViewportHeight('<style>.a{height:10vh}', VIEWPORT)).toBe(
+      '<style>.a{height:60px}'
+    )
+  })
+
+  test('uppercase style tags are pinned', () => {
+    expect(pinViewportHeight('<STYLE>.a{height:10vh}</STYLE>', VIEWPORT)).toBe(
+      '<STYLE>.a{height:60px}</STYLE>'
+    )
   })
 })
 
@@ -213,7 +282,11 @@ describe('withContentHeightProbe', () => {
     await Promise.resolve()
     expect(postMessage).toHaveBeenCalledTimes(1)
     expect(postMessage).toHaveBeenCalledWith(
-      { source: PREVIEW_HEIGHT_SOURCE, height: 700 },
+      {
+        source: PREVIEW_HEIGHT_SOURCE,
+        id: probeIdIn(withContentHeightProbe('<p>Hi</p>', VIEWPORT)),
+        height: 700
+      },
       '*'
     )
   })
@@ -239,6 +312,12 @@ describe('describeImage', () => {
   test('a capture without a height reports only its width', () => {
     expect(describeImage({ width: 2160, height: null, format: 'webp' })).toBe(
       '2,160 px wide · WebP'
+    )
+  })
+
+  test('names a jpeg as JPG', () => {
+    expect(describeImage({ width: 100, height: 80, format: 'jpeg' })).toBe(
+      '100 × 80 px · JPG'
     )
   })
 })
@@ -377,6 +456,13 @@ describe('OutputPane', () => {
 
   test('without an error there is no dialog', () => {
     expect(render({})).not.toContain('role="dialog"')
+  })
+
+  test('a size outside the presets is shown as custom', () => {
+    const markup = render({
+      options: { width: 600, height: 400, scale: 1, format: 'png' }
+    })
+    expect(markup).toContain('Custom · 600 × 400')
   })
 
   test('the idle preview is hidden until the pane is measured', () => {
