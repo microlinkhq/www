@@ -111,6 +111,10 @@ const FOOTER_COLUMNS = [
     links: [
       { label: 'Free Tools', href: '/free-tools' },
       { label: 'Sharing Debugger', href: '/tools/sharing-debugger' },
+      {
+        label: 'LinkedIn Post Inspector',
+        href: '/tools/linkedin-post-inspector'
+      },
       { label: 'Sitemap URLs', href: '/tools/sitemap' },
       { label: 'Website Screenshot', href: '/tools/website-screenshot' },
       { label: 'HTML to Image', href: '/tools/html-to-image' },

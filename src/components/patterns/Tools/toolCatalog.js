@@ -8,7 +8,8 @@ import {
   FileText as FileTextIcon,
   Map as MapIcon,
   Download as DownloadIcon,
-  MessageSquareQuote as PostIcon
+  MessageSquareQuote as PostIcon,
+  ScanSearch as InspectIcon
 } from 'lucide-react'
 
 import { Camera as CameraIcon } from 'components/icons/Camera'
@@ -19,6 +20,7 @@ import SitemapPreview from 'components/patterns/Tools/SitemapPreview'
 import VideoDownloaderPreview from 'components/patterns/Tools/VideoDownloaderPreview'
 import HtmlToImagePreview from 'components/patterns/Tools/HtmlToImagePreview'
 import TweetScreenshotPreview from 'components/patterns/Tools/TweetScreenshotPreview'
+import LinkedInPostInspectorPreview from 'components/patterns/Tools/LinkedInPostInspectorPreview'
 
 export const TOOLS = [
   {
@@ -156,6 +158,14 @@ export const TOOLS = [
           transition: 'transform 1200ms cubic-bezier(0.4, 0, 0.2, 1)',
           transformOrigin: 'top center'
         }
+      },
+      {
+        title: 'LinkedIn Post Inspector',
+        description:
+          'Paste a URL to see the card LinkedIn will show when it is shared, and which og:title, og:description, og:image and og:url tags are missing. No LinkedIn login.',
+        href: '/tools/linkedin-post-inspector',
+        icon: InspectIcon,
+        preview: LinkedInPostInspectorPreview
       },
       {
         title: 'Sitemap URLs',

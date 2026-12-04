@@ -430,6 +430,13 @@ export const NAVIGATION_SECTIONS = [
             icon: BugIcon
           }),
           createNavigationItem({
+            label: 'LinkedIn Post Inspector',
+            href: '/tools/linkedin-post-inspector',
+            actively: 'exact',
+            description: 'Check a link before sharing it on LinkedIn',
+            icon: SearchIcon
+          }),
+          createNavigationItem({
             label: 'Difftool',
             href: 'https://difftool.microlink.io',
             externalIcon: false,
