@@ -159,6 +159,24 @@ Research costs OpenSEO credits: batch the keywords of a whole wave into one run.
 data picks the target and the wording. It never justifies a claim the API has not been
 verified to deliver.
 
+Rules learned from the first run (social media vertical, 2026-12-04):
+
+- The primary keyword is the task term, not the "<x> api" variant. "tweet screenshot" has
+  880 searches a month, "tweet screenshot api" has none. Keep the api variant as a
+  secondary keyword.
+- Read the SERP of the primary keyword before choosing the page type. If microlink.io is
+  already in the top 10 with another page, improve that page instead of adding a landing.
+  If the ten results are free tools, the page belongs under `/tools`. Guides, docs, repos
+  and scraping APIs mean a use-case landing fits.
+- Close variants can share one volume bucket ("scrape tweets", "tweet scraper"). Never sum
+  them.
+- When the SERP expects more than the API returns (scraper SERPs expect timelines and
+  search), state the scope in the hero intro, not only in the "When not to" card.
+- The project goal in OpenSEO is paid customers, not traffic. A consumer keyword with high
+  volume and no path to the API is not a priority.
+- Append a research log entry in the OpenSEO project when a run ends, and check that log
+  before buying the same research again.
+
 ## Verification
 
 `npm test` runs `standard` and the two use-case suites (`test/integration/use-cases/*.js`).
