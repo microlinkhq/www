@@ -267,7 +267,6 @@ const ENTRIES = [
     slug: 'social-media/linkedin-post-scraper',
     vertical,
     category,
-    draft: true,
     name: 'LinkedIn posts and articles',
     cta: 'Scrape LinkedIn posts',
     blurb:
@@ -281,10 +280,7 @@ const ENTRIES = [
     related: [
       'social-media/linkedin-scraper',
       'social-media/linkedin-profile-scraper',
-      'social-media/linkedin-jobs-scraper',
-      'social-media/linkedin-mcp',
-      'social-media/scrape-tweets',
-      'website-to-markdown/llm-context'
+      'social-media/linkedin-jobs-scraper'
     ]
   },
   {
