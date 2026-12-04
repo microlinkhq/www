@@ -1,12 +1,12 @@
 # Plan: landings de casos de uso para redes sociales
 
-Prompt/plan para generar la vertical `/use-cases/social-media/*`. Pensado para pasárselo tal cual a un agente en este repo.
+Prompt/plan para cubrir las búsquedas de redes sociales (YouTube, X, TikTok, Instagram) con casos de uso y tools. Pensado para pasárselo tal cual a un agente en este repo. Reglas del repo que mandan: `.cursor/skills/use-case-landing/references/intent-landing.md` y `test/integration/use-cases/*.js`.
 
 ## 1. Objetivo
 
 Posicionar Microlink como la respuesta a "cómo saco X dato de Y red social desde código" en Google y en los agentes de IA (ChatGPT, Claude, Perplexity, agentes de código). Cada landing resuelve una sola intención de búsqueda de un desarrollador, con código que se puede pegar y con los límites dichos sin rodeos.
 
-Audiencia: desarrolladores y agentes. No consumidores. Las búsquedas de consumidor ("descargar vídeo de TikTok") ya las cubren `/tools/*` y no se tocan.
+Audiencia: desarrolladores y agentes. Donde la búsqueda es de herramienta (sección 3), la página es una tool en `/tools/*` que lleva al caso de uso y a la API.
 
 ## 2. Qué funciona de verdad (pruebas del 2026-12-04)
 
@@ -34,180 +34,157 @@ Conclusiones:
 - Un post borrado o inexistente no da error: devuelve campos vacíos o un título genérico. Cada landing debe enseñar a comprobar `author`/`date` antes de pintar.
 - Todas necesitan API key (el proxy se resuelve solo con cualquier key, la gratuita incluida). Los `request` de las landings llevan `pro: true`, como en `website-to-markdown/youtube-transcripts`.
 
-## 3. Lo que ya existe y no hay que duplicar
+## 3. Qué dice OpenSEO (investigación del 2026-12-04)
 
-| Página existente | Intención que ya posee | Cómo conviven las nuevas |
+Mercado: Estados Unidos, inglés. Métricas de unas 250 keywords y 20 SERPs en el proyecto Microlink de OpenSEO. Volumen = búsquedas al mes. KD = dificultad de 0 a 100.
+
+Cinco hallazgos que cambian el plan:
+
+1. **Las keywords con "api" casi no tienen búsquedas.** "youtube video metadata api", "tweet screenshot api", "instagram oembed api", "tiktok oembed api", "twitter oembed api": 10 al mes o sin dato. La demanda está en el término de tarea: "tweet screenshot" (880), "scrape tweets" (880), "instagram scraper" (1.000), "tiktok scraper" (880). La keyword principal de cada página es el término de tarea. La variante con "api" va como secundaria.
+2. **Microlink ya está en primera página para los embeds.** `/tools/embed-url/instagram` es nº 1 en "instagram embed" (1.300), `/tools/embed-url/twitter-or-x` es nº 2 en "embed tweet" (880) y `/tools/embed-url/youtube` es nº 9 en "youtube embed" (4.400). Crear landings de embed por red canibalizaría páginas que ya posicionan. Se descartan las cuatro.
+3. **Las SERPs con volumen son de herramientas gratuitas.** "tweet screenshot" (TweetPik, PostSpark, 10015.io), "get youtube thumbnail", "tiktok thumbnail", "youtube description extractor": diez resultados, diez tools. Ahí compite una página `/tools/*`, no un caso de uso.
+4. **El ángulo "Instagram oEmbed sin token" está caducado.** En la SERP de "instagram oembed" aparece un artículo (wpmayor.com) que dice que Meta ha vuelto a permitir oEmbed sin token. No usar ese argumento sin leer antes la documentación de Meta.
+5. **Hay demanda de MCP por red.** "youtube mcp" (390), "instagram mcp" (320), "tiktok mcp" (260), "youtube mcp server" (140), "x mcp server" (110), "instagram mcp server" (90), "youtube transcript mcp" (90), "twitter mcp server" (50), casi todas con KD bajo. La página para agentes sube a la primera ola.
+
+Límites de los datos: los volúmenes de variantes cercanas pueden ser el mismo cubo de Google ("scrape tweets", "tweet scraper" y "twitter scraper" dan los tres 880), así que no se suman. El KD 0 de "youtube transcript" (110.000) no es creíble sin mirar su SERP.
+
+## 4. Criterio para decidir el tipo de página
+
+Antes de crear cualquier página de esta vertical:
+
+1. Sacar métricas del término de tarea y de sus variantes con OpenSEO.
+2. Mirar la SERP del término principal.
+   - Microlink ya está en el top 10 con otra página: no crear página nueva. Mejorar la que posiciona.
+   - Diez resultados de herramientas: va como tool en `/tools/*`.
+   - Guías, documentación, repos y APIs de scraping: va como caso de uso en `/use-cases/social-media/*`.
+3. Comprobar en la sección 2 que la API entrega lo que la keyword promete. Si no, no hay página, tenga el volumen que tenga.
+4. Recordar el objetivo del proyecto en OpenSEO: clientes de pago, no tráfico. Una tool de consumidor con mucho volumen y sin relación con la API no es prioritaria.
+
+## 5. Trabajo, en tres bloques
+
+### Bloque A: mejorar lo que ya posiciona (primero, es lo más barato)
+
+| Página | Keyword y posición | Qué hacer |
 | --- | --- | --- |
-| `/tools/embed-url/{youtube,instagram,tiktok,twitter-or-x}` | "generador de embed", pegar un link y copiar el código | Las nuevas hablan de hacerlo desde código y a escala. Enlazar en ambos sentidos |
-| `/tools/video-downloader` | descargar un vídeo (consumidor) | La nueva de X es "obtener la URL del MP4 por API" |
-| `/use-cases/website-to-markdown/youtube-transcripts` | transcript de YouTube | No crear otra. Enlazarla desde el hub y desde las de YouTube |
-| `/embed`, `/embed/providers`, `/link-preview`, `/metadata`, `/media` | producto genérico | Son el destino del CTA de las nuevas |
+| `/tools/embed-url/instagram` | "instagram embed" 1.300, nº 1. También "instagram embed code" 880 | Cambiar el `EXAMPLE_URL`: apunta a un post borrado, así que la demo de la página nº 1 falla. Urgente |
+| `/tools/embed-url/twitter-or-x` | "embed tweet" 880, nº 2 | Añadir sección de API con código y enlace a los casos de uso de X |
+| `/tools/embed-url/youtube` | "youtube embed" 4.400, nº 9. "embed youtube video" 1.600, "youtube embed code" 1.000 | Añadir sección de Shorts y de embed responsive. Es la página con más recorrido |
+| `/tools/embed-url/tiktok` | "tiktok embed" 480, KD 6, fuera del top 10 (Iframely es nº 2) | Revisar título y contenido contra la página de Iframely |
+| `/tools/sharing-debugger` | "twitter card validator" 720, KD 1. "twitter card preview" 390, KD 3 | El validador oficial de X ya no existe y la SERP es débil. Añadir esos términos a título, H2 y FAQ |
+| `/tools/video-downloader` | "x video downloader" 60.500, KD 20. "twitter video to mp4" 40.500, KD 35 | Valorar una subpágina `/tools/video-downloader/twitter`. El MP4 de X es lo más fiable de toda la sección 2 |
 
-Arreglo aparte: el `EXAMPLE_URL` de `/tools/embed-url/instagram.js` (`/p/CsGRq_RMhXz/`) apunta a un post que ya no existe y hoy devuelve "Post isn't available". Cambiarlo por uno vivo.
+### Bloque B: tools nuevas (2)
 
-Reglas del repo que mandan: `.cursor/skills/use-case-landing/references/intent-landing.md` (contrato del módulo `CONTENT`, título 30-58, descripción 70-155, 3-5 FAQ, `related` de 3 o 6, sin raya larga, títulos sin "Free/Tool/Generator" ni prefijo "X API:") y `test/integration/use-cases/*.js`.
+1. **`/tools/tweet-screenshot`**
+   - Lidera: "tweet screenshot" (880, KD 7). Secundarias: "tweet to image" (210, KD 0), "twitter screenshot generator" (140), "twitter post screenshot" (90), "tweet screenshot generator" (50), "tweet to image converter" (50), "tweet to png" (40).
+   - Por qué: KD de un dígito y SERP de tools pequeñas. La captura con `screenshot.element=article` está verificada en claro y en oscuro.
+   - Qué lleva: pegar URL, elegir tema claro u oscuro, descargar PNG. Sección "hazlo desde código" que enlaza al caso de uso.
+   - Diferencia frente a la SERP: es el post real, no una recreación. Los competidores añaden fondos y degradados; decidir si se iguala.
 
-## 4. Arquitectura
+2. **`/tools/embed-url/youtube-shorts`**
+   - Lidera: "embed youtube shorts" (260, KD 3). Secundarias: "how to embed youtube shorts" (140, KD 0), "youtube shorts embed" (70, KD 0).
+   - Por qué: la SERP son foros y páginas de ayuda. Reutiliza `ProviderSubtool`. Las URLs de Shorts ya resuelven al player (verificado).
 
-- Vertical nueva `social-media` en `registry/verticals.js` + `registry/social-media.js`, hub en `/use-cases/social-media`.
-- Landings en `/use-cases/social-media/<slug>`, con la red en el slug (`youtube-video-metadata`). Es la primera vertical con marca en el slug: el contrato dice "the slug names the job, not a brand", así que hay que añadir esa excepción al contrato para esta vertical.
-- El hub agrupa las tarjetas por red (YouTube, X, TikTok, Instagram, Varias redes). Si `hub/` no soporta grupos, añadirlo como prop opcional.
-- `productHref` de la vertical: `/metadata`. Cada landing apunta su CTA al producto que usa (`/metadata`, `/embed`, `/screenshot`, `/media`).
-- Comprobar que `src/helpers/llms-txt.js` lista la vertical nueva con una sección propia.
+Tools con volumen que no entran ahora: miniaturas de YouTube ("youtube thumbnail downloader" 14.800, KD 29, SERP de dominios de marca exacta), miniaturas de TikTok e Instagram ("instagram thumbnail downloader" 1.600, "tiktok thumbnail downloader" 880, ambas KD 0) y foto de canal de YouTube ("youtube profile picture downloader" 1.600, KD 0). La API las entrega, pero son búsquedas de consumidor. Decisión de negocio, no técnica.
 
-## 5. Landings
+### Bloque C: casos de uso en `/use-cases/social-media/*` (8 + hub)
 
-Formato: slug, keywords objetivo, H1 propuesto, llamada, qué devuelve, límite que hay que decir.
+Arquitectura: vertical nueva `social-media` en `registry/verticals.js` + `registry/social-media.js`. El slug lleva la red, así que hay que añadir esa excepción al contrato ("the slug names the job, not a brand"). `productHref`: `/metadata`. Comprobar que `src/helpers/llms-txt.js` lista la vertical.
 
-Nota sobre keywords: **no hay volúmenes ni dificultad verificados** (Semrush no tenía unidades de API). Las keywords salen de la intención y de cómo lo pregunta un desarrollador. Validarlas con OpenSEO antes de fijar títulos: el plugin está declarado en `.claude/settings.json` y el flujo está en `.cursor/skills/use-case-landing/references/intent-landing.md` (sección "Keyword research with OpenSEO").
+1. **`scrape-tweets`**
+   - Lidera: "scrape tweets" (880, KD 20). Secundarias: "twitter scraping api" (50, KD 1), "twitter scraper api" (50, KD 1), "twitter media scraper" (50, KD 0), "twitter api alternative" (30, KD 0), "x scraper" (90).
+   - H1: "Scrape tweets from a URL: text, author, date and media".
+   - Llamadas: `metadata(url, { video: true })`, `markdown(url)` para el texto, `video(url)` para el MP4.
+   - SERP: GitHub, Apify, Scrapfly, Bright Data. Casi todos ofrecen búsquedas y timelines.
+   - Límite, arriba y claro: un post por llamada, a partir de su URL. Sin búsqueda, timeline, respuestas ni métricas. Quien necesite eso no es nuestro lector.
 
-### Ola 1: verificadas, se pueden escribir ya (14 + hub)
+2. **`tweet-screenshots`**
+   - Lidera: variante programática de "tweet screenshot" ("tweet screenshot api", sin volumen medible). Vive del enlace desde la tool y de las citas de agentes.
+   - H1: "Screenshot tweets automatically from your code".
+   - Llamada: `screenshot(url, { element: 'article' })`, `colorScheme: 'dark'`. Captura real como `figure`.
+   - No usar "generator" ni "tool" en el título: son de la tool.
 
-**YouTube**
+3. **`instagram-post-scraper`**
+   - Lidera: "instagram scraper" (1.000, KD 8). Secundarias: "instagram post scraper" (90, KD 5), "instagram scraper api" (90, KD 0), "instagram post api" (90, KD 2), "instagram reel api" (40, KD 1), "scrape instagram" (140, KD 9).
+   - H1: "Scrape Instagram posts and Reels from a URL".
+   - Llamada: `metadata(url)` + regla `data` con `evaluate` para separar likes y comentarios.
+   - SERP: Apify, GitHub, Bright Data. KD de un dígito.
+   - Límite: un post público por llamada, cifras redondeadas, sin vídeo del reel, solo la primera imagen del carrusel, sin comentarios ni hashtags.
 
-1. `youtube-video-metadata`
-   - Keywords: youtube video metadata api, get youtube video title from url, youtube data api alternative.
+4. **`instagram-profile-scraper`**
+   - Lidera: "instagram profile scraper" (140, KD 7). Secundarias: "instagram follower count api" (20), "instagram followers api" (30), "instagram profile api" (20).
+   - H1: "Scrape Instagram profile data: followers, posts and avatar".
+   - Llamada: `metadata(profileUrl)` + `data.followers.evaluate` (verificado, devuelve "104M").
+   - No apuntar a "instagram follower count" (8.100): es de contadores en vivo para consumidor.
+
+5. **`instagram-post-screenshots`**
+   - Lidera: "instagram post screenshot" (390, KD 6). Secundaria: "screenshot instagram post" (320, KD 1), "instagram post to image" (50).
+   - H1: "How to screenshot an Instagram post as an image".
+   - Llamada: `screenshot(url + 'embed/captioned/', { fullPage: true })`.
+   - SERP: mezcla de "¿Instagram avisa si haces captura?" y una guía de desarrollador (htmlcsstoimage.com, nº 2) con este mismo formato. Incluir una FAQ que responda la duda de la notificación en una frase.
+
+6. **`tiktok-scraper`**
+   - Lidera: "tiktok scraper" (880, KD 9). Secundarias: "tiktok scraper api" (30, KD 0), "scrape tiktok" (50), "tiktok metadata" (20), "tiktok caption extractor" (50, KD 0), "tiktok research api" (210, KD 4) como alternativa.
+   - H1: "Scrape TikTok video data from a URL".
+   - Llamada: `metadata(url)` y `embed(url)`.
+   - Límite: autor, fecha, caption y cover. Sin fichero de vídeo, sin contadores fiables, sin perfil. No apuntar a "tiktok transcript" (8.100): la API no lo devuelve.
+
+7. **`youtube-video-metadata`**
+   - Lidera: "youtube video metadata" (90, KD 16). Secundarias: "scrape youtube" (260, KD 16), "youtube scraper" (260), "youtube video info" (110), "youtube metadata extractor" (40, KD 10), "get youtube thumbnail from url" (110) como sección.
    - H1: "Get YouTube video metadata from a URL".
-   - Llamada: `microlink.metadata(url)`. Devuelve `title`, `description`, `author`, `date`, `image`.
-   - Ángulo: sin proyecto de Google Cloud, sin OAuth, sin contar unidades de cuota. Misma forma de respuesta que cualquier otra URL.
-   - Límite: sin vistas, likes ni comentarios. Sin fichero de vídeo ni de audio. Para eso, la YouTube Data API.
+   - Llamada: `metadata(url, { palette: true })`. La miniatura va aquí como sección, no como página aparte.
+   - Verificar antes: `description` llegó truncada con "…" en las pruebas. Si no hay forma de obtenerla completa, decirlo.
+   - Enlazar a `youtube-transcripts`.
 
-2. `youtube-thumbnails`
-   - Keywords: youtube thumbnail api, get youtube thumbnail from url.
-   - H1: "Get the YouTube thumbnail for any video URL".
-   - Llamada: `metadata(url, { palette: true })` y `embed=image.url` para usarla directa en un `<img>`.
-   - Devuelve: la miniatura con ancho, alto, peso y paleta de color.
-   - Límite: el tamaño depende del vídeo (1280x720 en los actuales, 480x360 en los antiguos). Leer `image.width` en vez de asumirlo. No genera fotogramas a un segundo concreto.
+8. **`social-media-mcp`**
+   - Lidera: "youtube mcp" (390, KD 33) y "instagram mcp" (320, KD 0). Secundarias: "tiktok mcp" (260), "youtube mcp server" (140, KD 5), "x mcp server" (110), "instagram mcp server" (90), "youtube transcript mcp" (90), "twitter mcp server" (50).
+   - H1: "Read YouTube, Instagram, TikTok and X from one MCP server".
+   - Contenido: instalar `@microlink/mcp`, y un ejemplo por red (transcript de YouTube, datos de un post de Instagram, texto de un post de X, datos de un vídeo de TikTok).
+   - SERP: repos de GitHub y directorios de MCP. Además de la página, dar de alta el servidor en esos directorios (mcpservers.org sale en la SERP).
 
-3. `youtube-embeds`
-   - Keywords: youtube oembed api, embed youtube video from url, youtube shorts embed.
-   - H1: "Embed YouTube videos from any link format".
-   - Llamada: `microlink.embed(url, { maxWidth })`.
-   - Devuelve: `html` del iframe. `watch`, `youtu.be` y `shorts` resuelven al mismo player.
-   - Enlazar a `/tools/embed-url/youtube` como versión sin código.
+9. **Hub `/use-cases/social-media`**: tarjetas por red, la tabla "qué se puede sacar de cada red" de la sección 2, cómo detectar un post borrado, y enlaces a las tools de los bloques A y B.
 
-**X / Twitter** (escribir siempre "X (Twitter)" en título o primera frase: la gente sigue buscando "twitter" y "tweet")
+### Descartado tras la investigación
 
-4. `x-post-data`
-   - Keywords: get tweet data from url, twitter api alternative, tweet text api.
-   - H1: "Get tweet text, author and media from a URL".
-   - Llamada: `metadata(url, { video: true })`. Paso extra: `markdown(url)` devuelve solo el texto del post, listo para un LLM.
-   - Ángulo: leer un post público sin cuenta de desarrollador de X.
-   - Límite: un post por llamada. Sin timeline, búsqueda, respuestas ni métricas.
+| Idea | Motivo |
+| --- | --- |
+| Landings de embed de YouTube, X, TikTok e Instagram | Las tools existentes ya posicionan (nº 1, nº 2, nº 9). Canibalización |
+| `youtube-thumbnails` como landing | SERP de tools y dominios de marca exacta. Pasa a ser sección de `youtube-video-metadata` |
+| `x-video-url` como landing | "twitter video url" 20 al mes. La demanda es de descargador y va al bloque A |
+| `social-link-previews` | "social media link preview" 30 al mes. Se integra en el hub |
+| `x-profile-data`, `youtube-channel-data` | 10 a 30 al mes, y el canal de YouTube tiene el bug del `title` |
+| URL del vídeo de YouTube, vídeo de TikTok y de reels | La API no lo entrega de forma fiable |
 
-5. `x-post-embeds`
-   - Keywords: twitter oembed api, embed tweet from url, embed tweet react.
-   - H1: "Embed X posts and tweets from a URL".
-   - Llamada: `microlink.embed(url)`. Devuelve `html` (blockquote) + `scripts`.
-   - Explicar que el script de widgets es el que pinta el post (ya documentado en `docs/guides/embed`).
-
-6. `tweet-screenshots`
-   - Keywords: tweet screenshot api, tweet to image api.
-   - H1: "Turn a tweet into an image with one API call".
-   - Llamada: `screenshot(url, { element: 'article' })`, más `colorScheme: 'dark'` para la versión oscura.
-   - Devuelve: PNG con solo el post (avatar, texto, media, fecha, contadores), sin la columna de login.
-   - Límite: en posts con vídeo la miniatura puede salir a medio cargar (añadir `waitForTimeout` y verificarlo). Es la captura del post real, no una tarjeta rediseñada.
-   - Usar una captura real como `figure` de la página.
-
-7. `x-video-url`
-   - Keywords: twitter video url api, get mp4 from tweet.
-   - H1: "Get the MP4 video URL from an X post".
-   - Llamada: `microlink.video(url)`. Devuelve MP4 hasta 1920x1080, con duración y peso.
-   - Límite: posts públicos con vídeo subido. Los directos no. Decir que los derechos del vídeo son de su autor.
-   - Enlazar a `/tools/video-downloader`.
-
-**TikTok**
-
-8. `tiktok-video-metadata`
-   - Keywords: tiktok video data api, tiktok oembed api, tiktok caption api.
-   - H1: "Get TikTok video metadata from a URL".
-   - Llamada: `metadata(url)`. Devuelve autor, fecha, caption y cover.
-   - Límite: sin fichero de vídeo y sin contadores fiables de likes o comentarios. Decirlo en el "When not to".
-
-9. `tiktok-embeds`
-   - Keywords: embed tiktok video from url, tiktok embed api.
-   - H1: "Embed TikTok videos from a URL".
-   - Llamada: `microlink.embed(url)`. Devuelve el iframe del player oficial.
-
-**Instagram**
-
-10. `instagram-post-data`
-    - Keywords: instagram post api, get instagram caption from url, instagram reel metadata.
-    - H1: "Get Instagram post and Reel data from a URL".
-    - Llamada: `metadata(url)`. Devuelve autor, fecha, imagen y un `description` con likes, comentarios y caption.
-    - Paso extra: regla `data` con `evaluate` para separar likes y comentarios en campos propios (el mismo patrón que funcionó con los seguidores).
-    - Ángulo: sin app de Meta, sin token, sin revisión de la app.
-    - Límite: posts públicos, cifras como las muestra Instagram ("66K"), sin fichero de vídeo en los reels, solo la primera imagen de un carrusel.
-
-11. `instagram-embeds`
-    - Keywords: instagram oembed without access token, embed instagram post from url.
-    - H1: "Embed Instagram posts without an access token".
-    - Llamada: `microlink.embed(url)`. Devuelve el blockquote oficial con caption.
-    - Es el dolor más claro de la vertical: el oEmbed de Meta exige app y token (verificar la afirmación en la documentación de Meta antes de escribirla).
-
-12. `instagram-post-screenshots`
-    - Keywords: instagram post screenshot api, instagram post to image.
-    - H1: "Capture an Instagram post as an image".
-    - Llamada: `screenshot(url + 'embed/captioned/', { fullPage: true })`.
-    - Explicar el porqué: la URL normal sale con el modal de la app, la URL embed sale limpia.
-    - Usar una captura real como `figure`.
-
-13. `instagram-profile-data`
-    - Keywords: instagram profile api, instagram follower count api, instagram profile picture api.
-    - H1: "Get Instagram profile data from a username".
-    - Llamada: `metadata('https://www.instagram.com/<user>/')` + regla `data.followers.evaluate`.
-    - Límite: perfiles públicos, cifras redondeadas ("104M"), avatar de 150x150, sin lista de posts.
-
-**Varias redes**
-
-14. `social-link-previews`
-    - Keywords: social media link preview api, unfurl youtube tiktok twitter links.
-    - H1: "Build link previews for social media URLs".
-    - Llamada: `metadata(url)` sobre las cuatro redes, misma forma de respuesta.
-    - Incluir una tabla honesta de qué campo llega por red (la de la sección 2, simplificada) y cómo detectar un post borrado.
-
-15. Hub `/use-cases/social-media`: intro, tarjetas agrupadas por red, tabla "qué puedes sacar de cada red" y enlace a `youtube-transcripts`.
-
-### Ola 2 (3)
-
-16. `social-content-for-ai-agents`: texto de posts de X, transcripts de YouTube y captions de TikTok e Instagram como contexto para un LLM, con el MCP (`/integrations/mcp`). Es la página pensada para que los agentes nos citen. Va después de la ola 1 porque enlaza a todas.
-17. `x-profile-data`: nombre, bio y avatar. Página corta: valorar fusionarla en `x-post-data`.
-18. `youtube-channel-data`: nombre, descripción y avatar. Bloqueada hasta arreglar el bug del `title`.
-
-### Descartadas
-
-- URL del vídeo de YouTube: funciona en 1 de 3 vídeos. No se puede prometer.
-- Audio de YouTube, vídeo de TikTok, vídeo de reels de Instagram: la API devuelve `null`.
-- Timelines, comentarios, hashtags, búsquedas dentro de la red: no se pueden extraer.
-- TikTok perfil: sin bio ni seguidores, no da para una página.
-
-## 6. Qué lleva cada landing
+## 6. Qué lleva cada caso de uso
 
 Además del contrato de `intent-landing.md`:
 
+- **Keyword principal** (la que "lidera" arriba) en título, H1, primera frase, un H2 y una pregunta de la FAQ. Las secundarias, repartidas en H2 y FAQ. Van todas al campo `keywords` del registro.
 - **Respuesta en las dos primeras frases**: qué se envía, qué vuelve. Los agentes citan el primer párrafo.
+- **El límite en el primer tercio de la página**, no solo en "When not to". En las SERPs de scraping el lector espera búsquedas y timelines: decirle pronto que aquí es un post por URL.
 - **Una respuesta JSON real** de la URL de ejemplo, recortada a los campos de la página. Regenerarla con la API, no inventarla.
 - **Tres pasos de código**: SDK (`microlink.io`), variante con el campo extra, y la URL cruda con `pro: true`.
-- **Comparación con la API oficial** en el bloque `why`: qué alta exige (proyecto Google Cloud, cuenta de desarrollador de X, app de Meta con token, aprobación de TikTok). Verificar cada afirmación en la documentación oficial del día. No citar precios de terceros.
-- **"When not to"** en la tercera tarjeta con el límite de la sección 5. Es lo que hace creíble la página para un agente.
-- **FAQ** con las preguntas literales: "Can I get … without the … API?", "Do I need an API key?", "Does it work with Shorts / Reels / private accounts?", "What comes back for a deleted post?", "Is it allowed?".
+- **Comparación con la API oficial** en el bloque `why`: qué alta exige. Verificar cada afirmación en la documentación oficial del día. No citar precios de terceros. No usar el argumento del token de Instagram sin comprobarlo.
+- **FAQ** con las preguntas literales: "Can I scrape … without the … API?", "Do I need an API key?", "Does it work with Shorts / Reels / private accounts?", "What comes back for a deleted post?", "Is it allowed?".
 - **Una FAQ de legalidad** por página: datos públicos, sin login, respetar los términos de cada red y los derechos del autor.
 - **URLs de ejemplo vivas** de cuentas institucionales. Usadas en las pruebas: `x.com/NASA/status/2113776971603689874`, `instagram.com/p/DKxwlfeyIbc/`, `instagram.com/reel/Cz37V8Qu__Y/`, `instagram.com/nasa/`, `youtube.com/watch?v=aqz-KE-bpKQ`, `tiktok.com/@scout2015/video/6718335390845095173`.
-- `related`: 6 slugs. Las otras páginas de la misma red + la misma tarea en otra red + una de otra vertical (`website-metadata/blocked-sites`, `youtube-transcripts`).
+- `related`: 6 slugs. Las otras páginas de la misma red + la misma tarea en otra red + una de otra vertical (`scraping/website-to-json`, `website-metadata/blocked-sites`, `youtube-transcripts`).
 
 ## 7. Para que los agentes nos encuentren
 
-- `llms.txt`: sección "Social media" con una línea por landing que nombre red + dato ("Get tweet text, author and MP4 from an X post URL").
+- `llms.txt`: sección "Social media" con una línea por página que nombre red + dato ("Scrape a tweet's text, author and MP4 from its URL").
 - Schema: `TechArticle` + `HowTo` + FAQ, ya lo emite `useCaseStructured`. No añadir nada a mano.
-- Enlaces entrantes desde `/embed/providers`, las cuatro `/tools/embed-url/*`, `/tools/video-downloader`, `/metadata`, `/link-preview` y el índice `/use-cases`.
+- Enlaces entrantes desde `/embed/providers`, las `/tools/embed-url/*`, `/tools/video-downloader`, `/metadata`, `/features/scraping`, `/integrations/mcp` y el índice `/use-cases`.
 - Añadir un ejemplo por red a `src/content/docs/guides/metadata` y `guides/embed`: los agentes leen las docs antes que las landings.
-- Añadir los casos sociales a la skill de `microlinkhq/skills` (repo externo, no editar `data/skills-repo`), para que un agente con la skill instalada sepa que `metadata`/`embed`/`video`/`screenshot` valen para estas redes y con qué límites.
+- Añadir los casos sociales a la skill de `microlinkhq/skills` (repo externo, no editar `data/skills-repo`).
+- Después de publicar: `/openseo:ai-prompt-research` sobre "scrape tweets / instagram / tiktok for AI agents" para ver qué citan hoy los asistentes y ajustar las FAQ.
 
 ## 8. Orden de trabajo
 
-1. Validar keywords con OpenSEO (`/openseo:keyword-research` y `/openseo:keyword-clustering` sobre las 14 landings en una sola tanda) y ajustar títulos y slugs.
-2. Vertical + hub + contrato + tests.
-3. Ola 1, una red por PR (YouTube, X, TikTok, Instagram, varias redes).
-4. Enlaces entrantes, docs y `llms.txt`.
-5. Ola 2.
-6. `npm test` y revisión visual del hub y de una landing por red.
+1. Bloque A, empezando por el `EXAMPLE_URL` roto de la tool de Instagram.
+2. Vertical + hub + excepción del contrato + tests.
+3. Casos de uso por demanda y facilidad: `instagram-post-scraper`, `scrape-tweets`, `tiktok-scraper`, `social-media-mcp`, `instagram-post-screenshots`, `tweet-screenshots`, `instagram-profile-scraper`, `youtube-video-metadata`.
+4. Tools del bloque B: `tweet-screenshot` y `embed-url/youtube-shorts`.
+5. Enlaces entrantes, docs y `llms.txt`.
+6. `npm test` y revisión visual del hub y de una página por red.
+7. A los 28 días del despliegue, revisar posiciones en OpenSEO para las keywords que lideran cada página.
