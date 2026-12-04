@@ -22,7 +22,7 @@ import {
 } from 'components/pages/embed-url'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
-const EXAMPLE_URL = 'https://x.com/elaborana/status/1925935744098652459'
+const EXAMPLE_URL = 'https://x.com/NASA/status/2113776971603689874'
 
 const FEATURES_LIST = [
   {
