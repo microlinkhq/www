@@ -191,7 +191,7 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'ConvertAPI wins on its tool catalog, file input, headers, footers and watermarks, regions, no-code integrations and entry\u00a0price.',
+    'ConvertAPI wins on its tool catalog, file input, regions, no-code integrations and entry\u00a0price.',
   items: [
     {
       title: `A catalog of ${COMPETITOR_TOOLS} conversion\u00a0tools`,
@@ -202,11 +202,6 @@ export const HONESTY = {
       title: 'Upload the file\u00a0itself',
       description:
         'Send an HTML file straight from your app. Microlink only takes a URL it can reach, so a local file has to be served\u00a0first.'
-    },
-    {
-      title: 'Headers and\u00a0footers',
-      description:
-        'Header and footer options on HTML to PDF. Microlink has no header or footer\u00a0templates.'
     },
     {
       title: `${COMPETITOR_REGIONS} processing\u00a0regions`,

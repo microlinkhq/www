@@ -305,6 +305,8 @@ A query parameter was rejected. Drop it, or pass a value the API accepts.
 
 Unknown [proxy.location](/docs/api/parameters/proxy/location) country codes are also rejected.
 
+A [pdf.headerTemplate](/docs/api/parameters/pdf/headerTemplate) or [pdf.footerTemplate](/docs/api/parameters/pdf/footerTemplate) that Chromium cannot print, such as one with a `<link rel="stylesheet">` tag, is also rejected. Put its CSS in a `<style>` tag.
+
 [detach](/docs/api/parameters/detach) is rejected when combined with [force](/docs/api/parameters/force), when the URL and request headers are too large to queue, or on an endpoint that does not support it.
 
 ## EINVALSTTL

@@ -114,7 +114,8 @@ export const PDF_FEATURES = [
   {
     id: 'headerFooter',
     feature: 'Header and footer\u00a0templates',
-    microlink: false
+    href: '/docs/api/parameters/pdf/displayHeaderFooter',
+    microlink: true
   },
   {
     id: 'watermark',

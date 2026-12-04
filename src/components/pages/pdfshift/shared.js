@@ -208,17 +208,12 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'PDFShift wins on raw HTML input, headers and footers, watermarks and encryption, webhooks and storage targets, a free sandbox and entry\u00a0price.',
+    'PDFShift wins on raw HTML input, watermarks and encryption, webhooks and storage targets, a free sandbox and entry\u00a0price.',
   items: [
     {
       title: 'Raw HTML\u00a0input',
       description:
         'Send the HTML itself, not a URL. Useful for invoices and reports your app renders on the fly. Microlink only takes a URL it can reach, with cookies or headers for pages behind a\u00a0login.'
-    },
-    {
-      title: 'Headers, footers and page\u00a0numbers',
-      description:
-        'Header and footer templates that print the page number and the total page\u00a0count.'
     },
     {
       title: 'Watermarks and\u00a0encryption',
@@ -336,17 +331,21 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink support headers, footers and page numbers?',
-    text: 'No. Microlink exposes paper size, margins, scale, orientation, page ranges and print or screen CSS. PDFShift documents header and footer templates with page and total page variables.',
+    text: 'Yes. Set pdf.displayHeaderFooter to true and pass HTML in pdf.headerTemplate and pdf.footerTemplate. Elements with the pageNumber and totalPages classes print the page number and the total page count, like PDFShift’s page variables.',
     answer: (
       <>
         <div>
-          No. Microlink exposes paper size, margins, scale, orientation, page
-          ranges and print or screen&nbsp;CSS.
+          Yes. Set <i>pdf.displayHeaderFooter</i> to true and pass HTML in{' '}
+          <i>pdf.headerTemplate</i> and <i>pdf.footerTemplate</i>.
         </div>
         <div>
-          PDFShift documents header and footer templates with page and total
-          page variables. If every PDF needs them, that is a real reason to
-          stay.
+          Elements with the <i>pageNumber</i> and <i>totalPages</i> classes
+          print the page number and the total page count, like PDFShift’s page
+          variables. See{' '}
+          <Link href='/docs/api/parameters/pdf/displayHeaderFooter'>
+            displayHeaderFooter
+          </Link>
+          .
         </div>
       </>
     )

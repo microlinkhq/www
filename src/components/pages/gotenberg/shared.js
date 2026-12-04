@@ -203,7 +203,7 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'Gotenberg wins on cost at scale, privacy, input formats, PDF post-processing, headers, footers and webhooks, and openness.',
+    'Gotenberg wins on cost at scale, privacy, input formats, PDF post-processing, webhooks and openness.',
   items: [
     {
       title: 'Very high volume on containers you already\u00a0run',
@@ -226,9 +226,9 @@ export const HONESTY = {
         'PDF stages merge and split files, add passwords and stamps, produce PDF/A and PDF/UA, and sign documents. Microlink has none of\u00a0these.'
     },
     {
-      title: 'Headers, footers and\u00a0webhooks',
+      title: 'Webhooks',
       description:
-        'Chromium conversions take header and footer HTML, and long jobs can report back to a webhook instead of holding the request\u00a0open.'
+        'Long jobs can report back to a webhook instead of holding the request\u00a0open.'
     },
     {
       title: 'Open source you can audit and\u00a0fork',
@@ -331,12 +331,12 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink merge, split, encrypt or sign PDFs?',
-    text: 'No. Microlink has no merge, watermark, encryption, PDF/A or webhook options, and no header and footer templates. Gotenberg covers all of them, plus split, PDF/UA and signing. If your pipeline post-processes every PDF, that is a real reason to stay.',
+    text: 'No. Microlink has no merge, watermark, encryption, PDF/A or webhook options. Gotenberg covers all of them, plus split, PDF/UA and signing. If your pipeline post-processes every PDF, that is a real reason to stay.',
     answer: (
       <>
         <div>
-          No. Microlink has no merge, watermark, encryption, PDF/A or webhook
-          options, and no header and footer&nbsp;templates.
+          No. Microlink has no merge, watermark, encryption, PDF/A or
+          webhook&nbsp;options.
         </div>
         <div>
           Gotenberg covers all of them, plus split, PDF/UA and signing. If your
