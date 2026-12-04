@@ -200,7 +200,7 @@ Government Agency
         'A company page (/company/) returns the name, follower count, About, industry, size, headquarters, locations, affiliated and similar pages and its latest updates with their text, age and comment count. The updates come without their own URLs.',
         'A profile (/in/) returns the name, headline, location, follower count, About, experience, education, the articles the person wrote and their recent activity with links to the posts.',
         'A post (/posts/) returns the author, the text, the date, the comment count and the first comments the public page shows.',
-        'A job posting (/jobs/view/) returns the title, company, location, how long ago it was posted, seniority level, employment type, industry and the full description, all in the Markdown.'
+        'A job posting (/jobs/view/) returns the title, company, location, how long ago it was posted, seniority level, employment type, industry and the full description, all in the Markdown. The [LinkedIn jobs scraper](/use-cases/social-media/linkedin-jobs-scraper) page covers postings and job search URLs.'
       ]
     },
     {
