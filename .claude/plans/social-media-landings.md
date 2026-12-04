@@ -188,15 +188,15 @@ Todo el trabajo va en una sola rama, `feat/social-media-use-cases`, y se mergea 
 - Un commit por página o por cambio coherente (`feat(use-cases): add scrape-tweets landing`), para poder revertir una página sin tocar las demás.
 - Al terminar cada paso, marcarlo como hecho en esta lista, en el mismo commit.
 
-Pasos, cada uno es una sesión:
+Pasos, cada uno es una sesión nueva. Entre corchetes, el modelo con el que abrirla: Fable donde hay decisiones de arquitectura o componentes nuevos, Opus donde se replica una estructura que ya existe. Si la sesión está abierta con otro modelo, cambiarlo con `/model` antes de empezar.
 
-- [ ] 1. Bloque A: `EXAMPLE_URL` roto de `/tools/embed-url/instagram` primero, luego el resto de la tabla.
-- [ ] 2. Vertical `social-media`: registro con las entradas de las 8 landings, hub, excepción del contrato, tests y `llms.txt`. Incluye la primera landing, `instagram-post-scraper`, como referencia para las demás.
-- [ ] 3. Instagram: `instagram-profile-scraper`, `instagram-post-screenshots`.
-- [ ] 4. X: `scrape-tweets`, `tweet-screenshots`.
-- [ ] 5. TikTok, YouTube y agentes: `tiktok-scraper`, `youtube-video-metadata`, `social-media-mcp`.
-- [ ] 6. Tool `/tools/tweet-screenshot`.
-- [ ] 7. Tool `/tools/embed-url/youtube-shorts`, enlaces entrantes y ejemplos en las docs.
-- [ ] 8. Revisión final: `npm test`, revisión visual del hub y de una página por red, y PR a `master`.
+- [ ] 1. **[Opus]** Bloque A: `EXAMPLE_URL` roto de `/tools/embed-url/instagram` primero, luego el resto de la tabla.
+- [ ] 2. **[Fable]** Vertical `social-media`: registro con las entradas de las 8 landings, hub, excepción del contrato, tests y `llms.txt`. Incluye la primera landing, `instagram-post-scraper`, como referencia para las demás.
+- [ ] 3. **[Opus]** Instagram: `instagram-profile-scraper`, `instagram-post-screenshots`.
+- [ ] 4. **[Opus]** X: `scrape-tweets`, `tweet-screenshots`.
+- [ ] 5. **[Opus]** TikTok, YouTube y agentes: `tiktok-scraper`, `youtube-video-metadata`, `social-media-mcp`.
+- [ ] 6. **[Fable]** Tool `/tools/tweet-screenshot`.
+- [ ] 7. **[Opus]** Tool `/tools/embed-url/youtube-shorts`, enlaces entrantes y ejemplos en las docs.
+- [ ] 8. **[Fable]** Revisión final: `npm test`, revisión visual del hub y de una página por red, y PR a `master`.
 
 A los 28 días del despliegue, revisar posiciones en OpenSEO para las keywords que lideran cada página.
