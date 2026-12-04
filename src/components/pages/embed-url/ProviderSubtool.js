@@ -248,7 +248,8 @@ export const ProviderSubtool = ({
   reasons,
   features,
   faq,
-  relatedLinks
+  relatedLinks,
+  children
 }) => (
   <Layout>
     <Hero title={heroTitle} subtitle={heroSubtitle} />
@@ -284,6 +285,7 @@ export const ProviderSubtool = ({
       }
       features={features}
     />
+    {children}
     <FaqSection questions={faq} />
     <RelatedLinks links={relatedLinks} />
   </Layout>
