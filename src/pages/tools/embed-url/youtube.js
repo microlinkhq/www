@@ -143,8 +143,17 @@ const EMBED_SNIPPETS = [
   },
   {
     heading: 'Embed YouTube Shorts',
-    description:
-      'A youtube.com/shorts/ link refuses to load inside an iframe. Swap /shorts/ for /embed/ and give the player a vertical 9:16 box, capped in width so it does not fill a desktop column.',
+    description: (
+      <>
+        A youtube.com/shorts/ link refuses to load inside an iframe. Swap
+        /shorts/ for /embed/ and give the player a vertical 9:16 box, capped in
+        width so it does not fill a desktop column. The{' '}
+        <Link href='/tools/embed-url/youtube-shorts'>
+          YouTube Shorts embed tool
+        </Link>{' '}
+        does it from the link.
+      </>
+    ),
     language: 'html',
     code: `<iframe
   src="https://www.youtube.com/embed/VIDEO_ID"
@@ -213,7 +222,6 @@ export const Head = () => (
           'embed youtube video in website',
           'youtube iframe code',
           'youtube embed html',
-          'embed youtube shorts',
           'youtube player embed'
         ],
         offers: {

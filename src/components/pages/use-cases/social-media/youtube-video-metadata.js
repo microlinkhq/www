@@ -133,7 +133,7 @@ export const CONTENT = {
         kicker: 'Starts from the link',
         title: 'Watch, youtu.be and Shorts links all work.',
         body: 'videos.list identifies videos by ID, so every link has to be parsed first. Here the link is the input, and the response carries the canonical URL to deduplicate on, the watch URL for videos and the /shorts/ URL for Shorts.',
-        note: 'To show the video instead of describing it, the [YouTube embed code tool](/tools/embed-url/youtube) returns the player. To read what is said in it, [YouTube transcripts as Markdown](/use-cases/website-to-markdown/youtube-transcripts) use the same API key.'
+        note: 'To show the video instead of describing it, the [YouTube embed code tool](/tools/embed-url/youtube) returns the player, and the [Shorts embed tool](/tools/embed-url/youtube-shorts) a vertical one. To read what is said in it, [YouTube transcripts as Markdown](/use-cases/website-to-markdown/youtube-transcripts) use the same API key.'
       },
       {
         kicker: 'Thumbnail and colors',
