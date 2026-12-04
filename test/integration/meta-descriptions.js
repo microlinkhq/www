@@ -25,6 +25,10 @@ const DESCRIPTIONS = [
     capture('src/pages/tools/html-to-image.js', META_DESCRIPTION)
   ],
   [
+    '/tools/tweet-screenshot',
+    capture('src/pages/tools/tweet-screenshot.js', META_DESCRIPTION)
+  ],
+  [
     '/docs/guides/embed/custom-previews-with-ai',
     capture(
       'src/content/docs/guides/embed/custom-previews-with-ai.md',

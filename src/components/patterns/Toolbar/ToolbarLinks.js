@@ -336,6 +336,13 @@ export const NAVIGATION_SECTIONS = [
             actively: 'exact',
             description: 'Capture many sites at once',
             icon: BookImageIcon
+          }),
+          createNavigationItem({
+            label: 'Tweet Screenshot',
+            href: '/tools/tweet-screenshot',
+            actively: 'exact',
+            description: 'Turn a post on X into a PNG',
+            icon: Image
           })
         ]
       },

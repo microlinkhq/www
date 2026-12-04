@@ -102,6 +102,12 @@ export const Head = () => (
               position: 12,
               url: 'https://microlink.io/tools/html-to-image',
               name: 'HTML to Image'
+            },
+            {
+              '@type': 'ListItem',
+              position: 13,
+              url: 'https://microlink.io/tools/tweet-screenshot',
+              name: 'Tweet Screenshot'
             }
           ]
         },
