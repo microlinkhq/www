@@ -6,6 +6,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 import microlink from '../../../src/helpers/microlink'
 import {
   DEFAULT_OPTIONS,
+  MAX_FIT_HEIGHT,
   MAX_REQUEST_URL_LENGTH,
   RENDER_FAILED_CODE,
   RENDER_FUNCTION,
@@ -194,9 +195,7 @@ describe('renderHtml', () => {
 })
 
 describe('RENDER_FUNCTION', () => {
-  const run = async (params, measurement) => {
-    const measured =
-      measurement && 'height' in measurement ? measurement.height : 180
+  const run = async (params, measurement = {}) => {
     const render = runInNewContext(`(${RENDER_FUNCTION})`, {
       require: createRequire(import.meta.url),
       Buffer,
@@ -204,9 +203,7 @@ describe('RENDER_FUNCTION', () => {
       window: globalThis.window,
       getComputedStyle: globalThis.getComputedStyle
     })
-    const calls = { viewports: [] }
-    let evaluations = 0
-    let measures = 0
+    const calls = { viewports: [], evaluations: 0 }
     const page = {
       setViewport: viewport => {
         calls.viewport = viewport
@@ -214,19 +211,10 @@ describe('RENDER_FUNCTION', () => {
       },
       setContent: html => (calls.html = html),
       evaluate: fn => {
-        evaluations += 1
-        if (evaluations === 1) return undefined
-        if (measurement && measurement.live) return fn()
-        if (measurement && measurement.steps) {
-          const value =
-            measurement.steps[Math.min(measures, measurement.steps.length - 1)]
-          measures += 1
-          return value
-        }
-        if (evaluations === 2) return measured
-        return measurement && 'grown' in measurement
-          ? measurement.grown
-          : measured
+        calls.evaluations += 1
+        if (calls.evaluations === 1) return undefined
+        if (measurement.live) return fn()
+        return 'height' in measurement ? measurement.height : 180
       },
       screenshot: options => (calls.screenshot = options)
     }
@@ -239,11 +227,14 @@ describe('RENDER_FUNCTION', () => {
   }
 
   test.each([true, 'true'])(
-    'fits the height to the content when fullPage is %j',
+    'fit height clips the capture to the content when fullPage is %j',
     async fullPage => {
-      const { screenshot, html, viewports } = await run({ fullPage })
-      expect(screenshot.fullPage).toBe(false)
-      expect(viewports[1]).toMatchObject({ height: 180 })
+      const { screenshot, html } = await run({ fullPage })
+      expect(screenshot).toMatchObject({
+        fullPage: false,
+        captureBeyondViewport: true,
+        clip: { x: 0, y: 0, width: 1200, height: 180 }
+      })
       expect(html).toBe(HTML)
     }
   )
@@ -251,67 +242,75 @@ describe('RENDER_FUNCTION', () => {
   test.each([false, 'false', undefined])(
     'keeps the fixed height when fullPage is %j',
     async fullPage => {
-      const { screenshot, viewports } = await run({ fullPage })
+      const { screenshot, viewports, evaluations } = await run({ fullPage })
       expect(screenshot.fullPage).toBe(false)
+      expect(screenshot.clip).toBeUndefined()
       expect(viewports).toHaveLength(1)
+      expect(evaluations).toBe(1)
     }
   )
 
-  test('a missing or empty measurement still opens a viewport', async () => {
-    expect(
-      (await run({ fullPage: true }, { height: undefined })).viewports[1].height
-    ).toBe(1)
-    expect(
-      (await run({ fullPage: true }, { height: 0 })).viewports[1].height
-    ).toBe(1)
-    expect(
-      (await run({ fullPage: true }, { height: -20 })).viewports[1].height
-    ).toBe(1)
-  })
-
-  test('a height that grows after the resize is measured again', async () => {
-    const { viewports } = await run(
+  test('fit height measures once and never resizes the viewport, so vh cannot chase it', async () => {
+    const { viewports, evaluations, screenshot } = await run(
       { fullPage: true },
-      { height: 180, grown: 420 }
+      { height: 4000 }
     )
-    expect(viewports.at(-1).height).toBe(420)
+    expect(viewports).toHaveLength(1)
+    expect(viewports[0].height).toBe(630)
+    expect(evaluations).toBe(2)
+    expect(screenshot.clip.height).toBe(4000)
   })
 
-  test('the fit includes the body, nested elements, and bottom margin', async () => {
+  test('a missing or empty measurement still clips one pixel', async () => {
+    for (const height of [undefined, 0, -20, 'nope']) {
+      expect(
+        (await run({ fullPage: true }, { height })).screenshot.clip.height
+      ).toBe(1)
+    }
+  })
+
+  test('a fractional measurement rounds up so the last row is kept', async () => {
+    expect(
+      (await run({ fullPage: true }, { height: 240.2 })).screenshot.clip.height
+    ).toBe(241)
+  })
+
+  test('fit height stops at MAX_FIT_HEIGHT', async () => {
+    const { screenshot } = await run({ fullPage: true }, { height: 50000 })
+    expect(screenshot.clip.height).toBe(MAX_FIT_HEIGHT)
+  })
+
+  test('the fit includes the body, nested elements, and bottom margin, not scripts or styles', async () => {
     const body = {
       tagName: 'BODY',
+      parentElement: null,
       getBoundingClientRect: () => ({ bottom: 36 })
     }
     const nested = {
       tagName: 'SPAN',
+      parentElement: body,
       getBoundingClientRect: () => ({ bottom: 120 })
     }
     const script = {
       tagName: 'SCRIPT',
+      parentElement: body,
       getBoundingClientRect: () => ({ bottom: 500 })
     }
-    body.querySelectorAll = () => [nested, script]
+    const style = {
+      tagName: 'STYLE',
+      parentElement: body,
+      getBoundingClientRect: () => ({ bottom: 600 })
+    }
+    body.querySelectorAll = () => [nested, script, style]
     vi.stubGlobal('document', { body })
     vi.stubGlobal('window', { scrollY: 0 })
     vi.stubGlobal('getComputedStyle', node => ({
-      marginBottom: node === nested ? '10' : '0'
+      marginBottom: node === nested ? '10' : '0',
+      overflow: 'visible',
+      overflowY: 'visible'
     }))
-    const { viewports } = await run({ fullPage: true }, { live: true })
-    expect(viewports.at(-1).height).toBe(130)
-    expect(viewports.at(-1).height).not.toBe(500)
-  })
-
-  test('fit height keeps measuring while the page grows, then stops', async () => {
-    const { viewports } = await run(
-      { fullPage: true },
-      { steps: [180, 300, 420] }
-    )
-    expect(viewports.at(-1).height).toBe(420)
-  })
-
-  test('fit height stops at 20000px instead of chasing a growing page', async () => {
-    const { viewports } = await run({ fullPage: true }, { height: 50000 })
-    expect(viewports.at(-1).height).toBe(20000)
+    const { screenshot } = await run({ fullPage: true }, { live: true })
+    expect(screenshot.clip.height).toBe(130)
   })
 
   test('content clipped by an ancestor does not extend the page', async () => {
@@ -338,8 +337,8 @@ describe('RENDER_FUNCTION', () => {
       overflow: node === frame ? 'hidden' : 'visible',
       overflowY: 'visible'
     }))
-    const { viewports } = await run({ fullPage: true }, { live: true })
-    expect(viewports.at(-1).height).toBe(80)
+    const { screenshot } = await run({ fullPage: true }, { live: true })
+    expect(screenshot.clip.height).toBe(80)
   })
 
   test('reads numeric options sent as strings', async () => {

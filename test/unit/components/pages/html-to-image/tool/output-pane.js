@@ -2,10 +2,12 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { ServerLocation } from '@gatsbyjs/reach-router'
 import { ThemeProvider } from 'styled-components'
-import { describe, expect, test } from 'vitest'
+import { runInNewContext } from 'node:vm'
+import { describe, expect, test, vi } from 'vitest'
 
 import { ErrorModal } from '../../../../../../src/components/patterns/ApiError/ErrorModal'
 import themeSpec from '../../../../../../src/theme'
+import { MEASURE_CONTENT_HEIGHT } from '../../../../../../src/helpers/html-to-image'
 
 import {
   describeImage,
@@ -13,7 +15,7 @@ import {
   OutputPane,
   PREVIEW_HEIGHT_SOURCE,
   heightForPreview,
-  listenForPreviewHeight,
+  pinViewportHeight,
   previewFitSize,
   previewFrameHeight,
   readPreviewHeight,
@@ -82,24 +84,16 @@ describe('previewFitSize', () => {
   })
 })
 
-describe('listenForPreviewHeight', () => {
-  test('listens only while fit height is on', () => {
-    expect(listenForPreviewHeight(true)).toBe(true)
-    expect(listenForPreviewHeight(false)).toBe(false)
-  })
-})
-
 describe('heightForPreview', () => {
-  const measurement = { source: '<p>Hi</p>', fullPage: true, height: 900 }
+  const measurement = { document: '<p>Hi</p><script>', height: 900 }
 
-  test('uses a measurement that belongs to this preview', () => {
-    expect(heightForPreview(measurement, '<p>Hi</p>', true)).toBe(900)
+  test('uses a measurement taken from this exact preview document', () => {
+    expect(heightForPreview(measurement, '<p>Hi</p><script>')).toBe(900)
   })
 
-  test('drops a measurement from other HTML or another fit mode', () => {
-    expect(heightForPreview(measurement, '<p>Bye</p>', true)).toBeNull()
-    expect(heightForPreview(measurement, '<p>Hi</p>', false)).toBeNull()
-    expect(heightForPreview(null, '<p>Hi</p>', true)).toBeNull()
+  test('drops a measurement from other HTML, another size or fit mode', () => {
+    expect(heightForPreview(measurement, '<p>Bye</p><script>')).toBeNull()
+    expect(heightForPreview(null, '<p>Hi</p><script>')).toBeNull()
   })
 })
 
@@ -131,19 +125,107 @@ describe('readPreviewHeight', () => {
   })
 })
 
-describe('withContentHeightProbe', () => {
-  test('adds the height probe before a body close, or after a fragment', () => {
-    expect(withContentHeightProbe('<body><p>Hi</p></body>')).toContain(
-      '</script></body>'
+const VIEWPORT = { width: 1200, height: 600 }
+
+describe('pinViewportHeight', () => {
+  test('turns viewport height units into pixels of the chosen size', () => {
+    expect(
+      pinViewportHeight(
+        '<style>.a{min-height:100vh;top:-.5vh;height:calc(50dvh - 8px)}</style>',
+        VIEWPORT
+      )
+    ).toBe(
+      '<style>.a{min-height:600px;top:-3px;height:calc(300px - 8px)}</style>'
     )
-    const fragment = withContentHeightProbe('<p>Hi</p>')
-    expect(fragment).toContain(PREVIEW_HEIGHT_SOURCE)
-    expect(fragment).toContain('querySelectorAll')
-    expect(fragment).toContain('marginBottom')
-    expect(fragment).toContain('requestAnimationFrame')
-    expect(fragment).toContain("tagName !== 'SCRIPT'")
-    expect(fragment).toContain('overflow')
-    expect(fragment).toContain('ResizeObserver')
+  })
+
+  test('vmin and vmax follow the shorter and longer side', () => {
+    expect(
+      pinViewportHeight(
+        '<style>.a{width:10vmin;height:10VMAX}</style>',
+        VIEWPORT
+      )
+    ).toBe('<style>.a{width:60px;height:120px}</style>')
+  })
+
+  test('pins inline styles too, with either quote', () => {
+    expect(
+      pinViewportHeight(
+        '<div style="height:20vh"></div><p style=\'top:1svh\'></p>',
+        VIEWPORT
+      )
+    ).toBe('<div style="height:120px"></div><p style=\'top:6px\'></p>')
+  })
+
+  test('leaves text and width units alone', () => {
+    const html = '<p>Set it to 100vh.</p><style>.a{width:50vw}</style>'
+    expect(pinViewportHeight(html, VIEWPORT)).toBe(html)
+  })
+})
+
+describe('withContentHeightProbe', () => {
+  const runProbe = html => {
+    const script = html.match(/<script>([\s\S]*?)<\/script>/)[1]
+    const listeners = {}
+    const postMessage = vi.fn()
+    const node = { tagName: 'DIV', parentElement: null }
+    node.getBoundingClientRect = () => ({ bottom: 700 })
+    const body = { ...node, tagName: 'BODY', querySelectorAll: () => [node] }
+    runInNewContext(script, {
+      window: {
+        scrollY: 0,
+        addEventListener: (type, fn) => (listeners[type] = fn)
+      },
+      document: { body, fonts: { ready: Promise.resolve() } },
+      parent: { postMessage },
+      getComputedStyle: () => ({
+        marginBottom: '0',
+        overflow: 'visible',
+        overflowY: 'visible'
+      })
+    })
+    return { listeners, postMessage }
+  }
+
+  test('adds the probe before a body close, or after a fragment', () => {
+    expect(withContentHeightProbe('<body><p>Hi</p></body>', VIEWPORT)).toMatch(
+      /<\/script><\/body>$/
+    )
+    expect(withContentHeightProbe('<p>Hi</p>', VIEWPORT)).toMatch(
+      /^<p>Hi<\/p><style>/
+    )
+  })
+
+  test('measures with the same code as the server render', () => {
+    expect(withContentHeightProbe('<p>Hi</p>', VIEWPORT)).toContain(
+      MEASURE_CONTENT_HEIGHT
+    )
+  })
+
+  test('posts one height after load and fonts, never on resize', async () => {
+    const { listeners, postMessage } = runProbe(
+      withContentHeightProbe('<p>Hi</p>', VIEWPORT)
+    )
+    expect(Object.keys(listeners)).toEqual(['load'])
+    expect(postMessage).not.toHaveBeenCalled()
+    listeners.load()
+    await Promise.resolve()
+    await Promise.resolve()
+    expect(postMessage).toHaveBeenCalledTimes(1)
+    expect(postMessage).toHaveBeenCalledWith(
+      { source: PREVIEW_HEIGHT_SOURCE, height: 700 },
+      '*'
+    )
+  })
+
+  test('keeps vh and the root height at the chosen size once the frame grows', () => {
+    const probed = withContentHeightProbe(
+      '<style>html,body{height:100%}.a{height:100vh}</style>',
+      VIEWPORT
+    )
+    expect(probed).toContain('.a{height:600px}')
+    expect(probed).toContain('html{max-height:600px!important}')
+    expect(probed).not.toMatch(/ResizeObserver|requestAnimationFrame/)
   })
 })
 

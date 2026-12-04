@@ -28,48 +28,45 @@ export const DEFAULT_OPTIONS = {
   fullPage: false
 }
 
+export const MAX_FIT_HEIGHT = 20000
+
+export const MEASURE_CONTENT_HEIGHT = `() => {
+  const clipBottom = node => {
+    let limit = Infinity
+    let parent = node.parentElement
+    while (parent) {
+      const style = getComputedStyle(parent)
+      const overflow = style.overflow + ' ' + style.overflowY
+      if (/hidden|scroll|auto|clip/.test(overflow)) {
+        limit = Math.min(limit, parent.getBoundingClientRect().bottom + window.scrollY)
+      }
+      parent = parent.parentElement
+    }
+    return limit
+  }
+  const nodes = [document.body, ...document.body.querySelectorAll('*')]
+    .filter(node => node.tagName !== 'SCRIPT' && node.tagName !== 'STYLE')
+  const bottom = nodes.reduce((tallest, node) => {
+    const rect = node.getBoundingClientRect()
+    const margin = parseFloat(getComputedStyle(node).marginBottom) || 0
+    const edge = rect.bottom + window.scrollY + margin
+    return Math.max(tallest, Math.min(edge, clipBottom(node)))
+  }, 0)
+  return Math.min(${MAX_FIT_HEIGHT}, Math.max(1, Math.ceil(bottom) || 1))
+}`
+
 export const RENDER_FUNCTION = `async ({ page, source, width, height, scale, format, fullPage }) => {
   const html = require('zlib').gunzipSync(Buffer.from(source, 'base64url')).toString()
   const viewport = { width: Number(width), height: Number(height), deviceScaleFactor: Number(scale) }
   await page.setViewport(viewport)
   await page.setContent(html, { waitUntil: 'load' })
   await page.evaluate(() => document.fonts.ready)
-  if (String(fullPage) === 'true') {
-    const measure = () => page.evaluate(() => {
-      const clipBottom = node => {
-        let limit = Infinity
-        let parent = node.parentElement
-        while (parent) {
-          const style = getComputedStyle(parent)
-          const overflow = style.overflow + ' ' + style.overflowY
-          if (/hidden|scroll|auto|clip/.test(overflow)) {
-            limit = Math.min(limit, parent.getBoundingClientRect().bottom + window.scrollY)
-          }
-          parent = parent.parentElement
-        }
-        return limit
-      }
-      const nodes = [document.body, ...document.body.querySelectorAll('*')]
-        .filter(node => node.tagName !== 'SCRIPT')
-      const bottom = nodes.reduce((tallest, node) => {
-        const rect = node.getBoundingClientRect()
-        const margin = parseFloat(getComputedStyle(node).marginBottom) || 0
-        const edge = rect.bottom + window.scrollY + margin
-        return Math.max(tallest, Math.min(edge, clipBottom(node)))
-      }, 0)
-      return Math.ceil(bottom)
-    })
-    const fitted = value => Math.min(20000, Math.max(1, Number(value) || 1))
-    let contentHeight = 0
-    for (let pass = 0; pass < 8; pass++) {
-      const next = fitted(await measure())
-      if (next === contentHeight) break
-      contentHeight = next
-      await page.setViewport({ ...viewport, height: contentHeight })
-      if (contentHeight === 20000) break
-    }
-  }
-  return page.screenshot({ type: format, encoding: 'base64', fullPage: false })
+  const capture = { type: format, encoding: 'base64', fullPage: false }
+  if (String(fullPage) !== 'true') return page.screenshot(capture)
+  const measured = Number(await page.evaluate(${MEASURE_CONTENT_HEIGHT}))
+  const contentHeight = Math.min(${MAX_FIT_HEIGHT}, Math.max(1, Math.ceil(measured) || 1))
+  const clip = { x: 0, y: 0, width: viewport.width, height: contentHeight }
+  return page.screenshot({ ...capture, clip, captureBeyondViewport: true })
 }`
 
 const BASE64_CHUNK = 0x8000

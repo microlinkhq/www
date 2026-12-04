@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { theme } from 'theme'
 
 import Box from 'components/elements/Box'
@@ -9,7 +9,12 @@ import { Pane, PaneBody, PaneFooter } from 'components/pages/editor/pane'
 import { useErrorModalFocus } from 'components/hook/use-error-modal-focus'
 import { ErrorModal } from 'components/patterns/ApiError/ErrorModal'
 import { getErrorMeta } from 'helpers/api-error'
-import { imageFilename, toRenderOptions } from 'helpers/html-to-image'
+import {
+  imageFilename,
+  MAX_FIT_HEIGHT,
+  MEASURE_CONTENT_HEIGHT,
+  toRenderOptions
+} from 'helpers/html-to-image'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 
 import { OutputBar } from './output-bar'
@@ -18,14 +23,39 @@ import { useElementSize } from './use-element-size'
 const FORMAT_LABELS = { png: 'PNG', jpeg: 'JPG', webp: 'WebP' }
 const pixels = new Intl.NumberFormat('en-US')
 const PREVIEW_DEBOUNCE_MS = 200
-const MAX_PREVIEW_HEIGHT = 20000
 export const PREVIEW_HEIGHT_SOURCE = 'html-to-image-preview-height'
 
-export const withContentHeightProbe = html => {
-  const probe = `<script>;(() => { const height = () => { const clipBottom = node => { let limit = Infinity; let parent = node.parentElement; while (parent) { const style = getComputedStyle(parent); if (/hidden|scroll|auto|clip/.test(style.overflow + ' ' + style.overflowY)) { limit = Math.min(limit, parent.getBoundingClientRect().bottom + window.scrollY) } parent = parent.parentElement } return limit }; const nodes = [document.body, ...document.body.querySelectorAll('*')].filter(node => node.tagName !== 'SCRIPT'); const bottom = nodes.reduce((tallest, node) => { const rect = node.getBoundingClientRect(); const margin = parseFloat(getComputedStyle(node).marginBottom) || 0; return Math.max(tallest, Math.min(rect.bottom + window.scrollY + margin, clipBottom(node))) }, 0); parent.postMessage({ source: '${PREVIEW_HEIGHT_SOURCE}', height: Math.ceil(bottom) }, '*') }; height(); requestAnimationFrame(height); window.addEventListener('load', height); if (window.ResizeObserver) new ResizeObserver(height).observe(document.documentElement) })()</script>`
-  return /<\/body>/i.test(html)
-    ? html.replace(/<\/body>/i, `${probe}</body>`)
-    : `${html}${probe}`
+const VIEWPORT_LENGTH = /(-?(?:\d+\.?\d*|\.\d+))[sld]?(vh|vmin|vmax)\b/gi
+const STYLE_CONTEXT =
+  /(<style\b[^>]*>)([\s\S]*?)(<\/style>)|(\sstyle\s*=\s*)("[^"]*"|'[^']*')/gi
+
+const viewportUnitInPixels = (unit, { width, height }) => {
+  const name = unit.toLowerCase()
+  if (name === 'vmin') return Math.min(width, height) / 100
+  if (name === 'vmax') return Math.max(width, height) / 100
+  return height / 100
+}
+
+const pinLengths = (css, viewport) =>
+  css.replace(
+    VIEWPORT_LENGTH,
+    (_, amount, unit) =>
+      `${+(Number(amount) * viewportUnitInPixels(unit, viewport)).toFixed(3)}px`
+  )
+
+export const pinViewportHeight = (html, viewport) =>
+  html.replace(STYLE_CONTEXT, (match, open, css, close, attribute, value) =>
+    open
+      ? `${open}${pinLengths(css, viewport)}${close}`
+      : `${attribute}${pinLengths(value, viewport)}`
+  )
+
+export const withContentHeightProbe = (html, viewport) => {
+  const probe = `<style>html{max-height:${viewport.height}px!important}</style><script>;window.addEventListener('load', () => document.fonts.ready.then(() => parent.postMessage({ source: '${PREVIEW_HEIGHT_SOURCE}', height: (${MEASURE_CONTENT_HEIGHT})() }, '*')))</script>`
+  const pinned = pinViewportHeight(html, viewport)
+  return /<\/body>/i.test(pinned)
+    ? pinned.replace(/<\/body>/i, `${probe}</body>`)
+    : `${pinned}${probe}`
 }
 
 export const previewFrameHeight = (fullPage, measuredHeight, presetHeight) =>
@@ -36,14 +66,8 @@ export const previewFitSize = (fullPage, width, height) => ({
   height: fullPage ? null : height
 })
 
-export const listenForPreviewHeight = fullPage => Boolean(fullPage)
-
-export const heightForPreview = (measurement, source, fullPage) =>
-  measurement &&
-  measurement.source === source &&
-  measurement.fullPage === fullPage
-    ? measurement.height
-    : null
+export const heightForPreview = (measurement, document) =>
+  measurement && measurement.document === document ? measurement.height : null
 
 export const readPreviewHeight = (event, frameWindow) => {
   if (!frameWindow || event.source !== frameWindow) return null
@@ -51,7 +75,7 @@ export const readPreviewHeight = (event, frameWindow) => {
   if (!data || data.source !== PREVIEW_HEIGHT_SOURCE) return null
   const height = Number(data.height)
   if (!Number.isFinite(height) || height <= 0) return null
-  return Math.min(Math.ceil(height), MAX_PREVIEW_HEIGHT)
+  return Math.min(Math.ceil(height), MAX_FIT_HEIGHT)
 }
 
 export const describeImage = ({ width, height, format }) =>
@@ -92,18 +116,23 @@ const LivePreview = ({ html, options, bounds, isLoading }) => {
   const source = useDebounced(html, PREVIEW_DEBOUNCE_MS)
   const frameRef = useRef(null)
   const { width, height, fullPage } = toRenderOptions(options)
+  const document = useMemo(
+    () =>
+      fullPage ? withContentHeightProbe(source, { width, height }) : source,
+    [fullPage, source, width, height]
+  )
   const [measurement, setMeasurement] = useState(null)
-  const measuredHeight = heightForPreview(measurement, source, fullPage)
+  const measuredHeight = heightForPreview(measurement, document)
 
   useEffect(() => {
-    if (!listenForPreviewHeight(fullPage)) return undefined
+    if (!fullPage) return undefined
     const onMessage = event => {
       const next = readPreviewHeight(event, frameRef.current?.contentWindow)
-      if (next) setMeasurement({ source, fullPage, height: next })
+      if (next) setMeasurement({ document, height: next })
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
-  }, [fullPage, source])
+  }, [fullPage, document])
 
   const frameHeight = previewFrameHeight(fullPage, measuredHeight, height)
   const scale = fitScale(previewFitSize(fullPage, width, height), bounds)
@@ -126,7 +155,7 @@ const LivePreview = ({ html, options, bounds, isLoading }) => {
       <iframe
         ref={frameRef}
         title='Live preview of your HTML'
-        srcDoc={fullPage ? withContentHeightProbe(source) : source}
+        srcDoc={document}
         sandbox='allow-scripts'
         width={width}
         height={frameHeight}
