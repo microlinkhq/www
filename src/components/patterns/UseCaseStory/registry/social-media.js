@@ -107,7 +107,6 @@ const ENTRIES = [
   },
   {
     slug: 'social-media/tiktok-scraper',
-    draft: true,
     vertical,
     category,
     name: 'TikTok video data',
@@ -125,10 +124,7 @@ const ENTRIES = [
     related: [
       'social-media/instagram-post-scraper',
       'social-media/scrape-tweets',
-      'social-media/youtube-video-metadata',
-      'social-media/social-media-mcp',
-      'scraping/website-to-json',
-      'website-metadata/blocked-sites'
+      'scraping/website-to-json'
     ]
   },
   {
