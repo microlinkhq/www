@@ -216,8 +216,8 @@ const ENTRIES = [
       'linkedin company scraper'
     ],
     related: [
+      'social-media/linkedin-profile-scraper',
       'social-media/scrape-tweets',
-      'social-media/instagram-profile-scraper',
       'scraping/website-to-json'
     ]
   },
@@ -225,7 +225,6 @@ const ENTRIES = [
     slug: 'social-media/linkedin-profile-scraper',
     vertical,
     category,
-    draft: true,
     name: 'LinkedIn profile data',
     cta: 'Scrape LinkedIn profiles',
     blurb:
@@ -239,9 +238,6 @@ const ENTRIES = [
     ],
     related: [
       'social-media/linkedin-scraper',
-      'social-media/linkedin-post-scraper',
-      'social-media/linkedin-jobs-scraper',
-      'social-media/linkedin-mcp',
       'social-media/instagram-profile-scraper',
       'website-metadata/blocked-sites'
     ]
