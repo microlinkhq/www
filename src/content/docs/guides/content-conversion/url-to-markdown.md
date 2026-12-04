@@ -7,17 +7,13 @@ import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
 
-Use [attr](/docs/sdk/methods/extract/attr) with `markdown` to serialize any URL as Markdown. This is the direct recipe for LLM ingestion, RAG pipelines, docs imports, and any workflow that should not carry raw HTML.
+Set [markdown](/docs/api/parameters/markdown) to `true` to serialize any URL as Markdown. This is the direct recipe for LLM ingestion, RAG pipelines, docs imports, and any workflow that should not carry raw HTML.
 
 <MultiCodeEditorInteractive
   height={280}
   mqlCode={{
     url: 'https://docs.stripe.com/api',
-    data: {
-      markdown: {
-        attr: 'markdown'
-      }
-    },
+    markdown: true,
     meta: false
   }}
 />
@@ -26,17 +22,13 @@ Use [attr](/docs/sdk/methods/extract/attr) with `markdown` to serialize any URL 
 
 ## Any source URL works the same way
 
-Point [url](/docs/api/parameters/url) at a web page, a PDF file, or an office document. Microlink converts a PDF or `docx`/`xlsx`/`pptx` file to an HTML DOM at fetch time, so the same `attr: 'markdown'` request turns it into readable Markdown:
+Point [url](/docs/api/parameters/url) at a web page, a PDF file, or an office document. Microlink converts a PDF or `docx`/`xlsx`/`pptx` file to an HTML DOM at fetch time, so the same `markdown=true` request turns it into readable Markdown:
 
 <MultiCodeEditorInteractive
   height={280}
   mqlCode={{
     url: 'https://cdn.microlink.io/file-examples/sample.docx',
-    data: {
-      markdown: {
-        attr: 'markdown'
-      }
-    },
+    markdown: true,
     meta: false
   }}
 />
@@ -51,11 +43,7 @@ Add [embed](/docs/api/parameters/embed) with `markdown` when the API URL should 
   height={300}
   mqlCode={{
     url: 'https://docs.stripe.com/api',
-    data: {
-      markdown: {
-        attr: 'markdown'
-      }
-    },
+    markdown: true,
     meta: false,
     embed: 'markdown'
   }}
@@ -66,8 +54,18 @@ Add [embed](/docs/api/parameters/embed) with `markdown` when the API URL should 
 The same request as a raw URL:
 
 ```bash
+https://api.microlink.io?url=https://docs.stripe.com/api&markdown=true&meta=false&embed=markdown
+```
+
+## The data rule behind it
+
+`markdown=true` is a shorthand for a [data](/docs/api/parameters/data) rule that reads the page with [attr](/docs/sdk/methods/extract/attr) set to `markdown`. This request is the same as the one above, with the same response and the same cache key:
+
+```bash
 https://api.microlink.io?url=https://docs.stripe.com/api&data.markdown.attr=markdown&meta=false&embed=markdown
 ```
+
+Write the data rule yourself when the field needs another name, as the [YouTube](#youtube-videos) example below does with `transcript`. Do not send both forms: the shorthand next to a `data.markdown` rule answers [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
 
 ## Scope noisy pages
 
@@ -77,11 +75,8 @@ If the full page includes navigation, footers, or cookie banners, scope the rule
   height={300}
   mqlCode={{
     url: 'https://microlink.io/docs/api/getting-started/overview',
-    data: {
-      markdown: {
-        selector: 'main',
-        attr: 'markdown'
-      }
+    markdown: {
+      selector: 'main'
     },
     meta: false,
     embed: 'markdown'
@@ -92,7 +87,7 @@ If the full page includes navigation, footers, or cookie banners, scope the rule
 
 ## Trim the Markdown
 
-A `markdown` rule takes four options next to `attr`. They only apply when `attr` is `markdown`; on any other rule, on an `evaluate` rule, or inside a nested rule they answer `EINVALDATA`.
+`markdown` takes four more options next to `selector`. On a data rule they only apply when `attr` is `markdown`; on any other rule, on an `evaluate` rule, or inside a nested rule they answer `EINVALDATA`.
 
 - `exclude`: a CSS selector, or a list of up to 50, for elements to remove before conversion, such as cookie banners or feedback widgets that [selector](/docs/sdk/methods/extract/selector) alone cannot leave out. When the rule has a `selector`, `exclude` only sees the selected element, so write it relative to that element.
 - `toc`: `false` skips the table of contents that opens a page with headings. It repeats every heading, so turn it off when the Markdown goes to an LLM or an embedding index.
@@ -103,15 +98,12 @@ A `markdown` rule takes four options next to `attr`. They only apply when `attr`
   height={340}
   mqlCode={{
     url: 'https://docs.stripe.com/api',
-    data: {
-      markdown: {
-        selector: 'main',
-        attr: 'markdown',
-        exclude: ['nav', 'footer'],
-        toc: false,
-        images: false,
-        links: false
-      }
+    markdown: {
+      selector: 'main',
+      exclude: ['nav', 'footer'],
+      toc: false,
+      images: false,
+      links: false
     },
     meta: false,
     embed: 'markdown'
@@ -123,7 +115,7 @@ A `markdown` rule takes four options next to `attr`. They only apply when `attr`
 The same request as a raw URL:
 
 ```bash
-https://api.microlink.io?url=https://docs.stripe.com/api&data.markdown.selector=main&data.markdown.attr=markdown&data.markdown.exclude=nav,footer&data.markdown.toc=false&data.markdown.images=false&data.markdown.links=false&meta=false&embed=markdown
+https://api.microlink.io?url=https://docs.stripe.com/api&markdown.selector=main&markdown.exclude=nav,footer&markdown.toc=false&markdown.images=false&markdown.links=false&meta=false&embed=markdown
 ```
 
 ## Keep metadata when useful

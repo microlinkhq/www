@@ -40,7 +40,7 @@ export const CONTENT = {
         request: {
           url: 'https://hard-target.com/article',
           params: {
-            data: { markdown: { attr: 'markdown' } },
+            markdown: true,
             meta: false,
             embed: 'markdown'
           },
@@ -152,7 +152,7 @@ export const CONTENT = {
       {
         title: 'Call the same request as a URL',
         description:
-          'Send url, data.markdown.attr=markdown, meta=false and embed=markdown to the pro endpoint with your API key in the x-api-key header to get the Markdown back as text/markdown.'
+          'Send url, markdown=true, meta=false and embed=markdown to the pro endpoint with your API key in the x-api-key header to get the Markdown back as text/markdown.'
       }
     ]
   }

@@ -343,6 +343,10 @@ const ROUTES_API = [
         href: '/docs/api/parameters/javascript'
       },
       {
+        name: 'markdown',
+        href: '/docs/api/parameters/markdown'
+      },
+      {
         name: 'mediaType',
         href: '/docs/api/parameters/mediaType'
       },
@@ -471,6 +475,10 @@ const ROUTES_API = [
       {
         name: 'staleTtl',
         href: '/docs/api/parameters/staleTtl'
+      },
+      {
+        name: 'text',
+        href: '/docs/api/parameters/text'
       },
       {
         name: 'timeout',

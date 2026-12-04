@@ -100,7 +100,7 @@ const go = {
             '@type': 'HowToStep',
             position: 1,
             name: 'Send the request',
-            text: 'Make an HTTP GET to api.microlink.io with the url and data.markdown.attr parameters.',
+            text: 'Make an HTTP GET to api.microlink.io with the url and markdown parameters.',
             url: `${PAGE_URL}#quickstart`
           },
           {
@@ -168,9 +168,9 @@ import (
 
 func main() {
   params := url.Values{
-    "url":                 {"https://example.com"},
-    "data.markdown.attr":  {"markdown"},
-    "meta":                {"false"}, // skip metadata for a faster response
+    "url":      {"https://example.com"},
+    "markdown": {"true"},
+    "meta":     {"false"}, // skip metadata for a faster response
   }
 
   res, err := http.Get("https://api.microlink.io?" + params.Encode())
@@ -208,10 +208,9 @@ import (
 
 func main() {
   params := url.Values{
-    "url":                    {"https://example.com/blog/post"},
-    "data.markdown.attr":     {"markdown"},
-    "data.markdown.selector": {"article"}, // keep just the article body
-    "meta":                   {"false"},
+    "url":               {"https://example.com/blog/post"},
+    "markdown.selector": {"article"}, // keep just the article body
+    "meta":              {"false"},
   }
 
   res, err := http.Get("https://api.microlink.io?" + params.Encode())
@@ -249,12 +248,11 @@ import (
 
 func main() {
   params := url.Values{
-    "url":                    {"https://app.example.com/docs"},
-    "data.markdown.attr":     {"markdown"},
-    "data.markdown.selector": {"main"},
-    "prerender":              {"true"},    // render JS in a real browser first
-    "waitForSelector":        {"main h1"}, // wait until the content exists
-    "meta":                   {"false"},
+    "url":               {"https://app.example.com/docs"},
+    "markdown.selector": {"main"},
+    "prerender":         {"true"},    // render JS in a real browser first
+    "waitForSelector":   {"main h1"}, // wait until the content exists
+    "meta":              {"false"},
   }
 
   res, err := http.Get("https://api.microlink.io?" + params.Encode())
@@ -292,10 +290,10 @@ import (
 
 func main() {
   params := url.Values{
-    "url":                {"https://example.com"},
-    "data.markdown.attr": {"markdown"},
-    "meta":               {"false"},
-    "embed":              {"markdown"}, // respond with text/markdown
+    "url":      {"https://example.com"},
+    "markdown": {"true"},
+    "meta":     {"false"},
+    "embed":    {"markdown"}, // respond with text/markdown
   }
 
   res, err := http.Get("https://api.microlink.io?" + params.Encode())
@@ -344,10 +342,10 @@ func main() {
   // GET /markdown?url=https://example.com
   r.GET("/markdown", func(c *gin.Context) {
     params := url.Values{
-      "url":                {c.Query("url")},
-      "data.markdown.attr": {"markdown"},
-      "meta":               {"false"},
-      "embed":              {"markdown"},
+      "url":      {c.Query("url")},
+      "markdown": {"true"},
+      "meta":     {"false"},
+      "embed":    {"markdown"},
     }
 
     res, err := http.Get("https://api.microlink.io?" + params.Encode())
@@ -388,10 +386,10 @@ func main() {
   // GET /markdown?url=https://example.com
   e.GET("/markdown", func(c echo.Context) error {
     params := url.Values{
-      "url":                {c.QueryParam("url")},
-      "data.markdown.attr": {"markdown"},
-      "meta":               {"false"},
-      "embed":              {"markdown"},
+      "url":      {c.QueryParam("url")},
+      "markdown": {"true"},
+      "meta":     {"false"},
+      "embed":    {"markdown"},
     }
 
     res, err := http.Get("https://api.microlink.io?" + params.Encode())
@@ -431,10 +429,9 @@ func main() {
 
   for _, target := range targets {
     params := url.Values{
-      "url":                    {target},
-      "data.markdown.attr":     {"markdown"},
-      "data.markdown.selector": {"article"},
-      "meta":                   {"false"},
+      "url":               {target},
+      "markdown.selector": {"article"},
+      "meta":              {"false"},
     }
 
     res, err := http.Get("https://api.microlink.io?" + params.Encode())
@@ -476,9 +473,9 @@ import (
 // go run markdown.go https://example.com
 func main() {
   params := url.Values{
-    "url":                {os.Args[1]},
-    "data.markdown.attr": {"markdown"},
-    "meta":               {"false"},
+    "url":      {os.Args[1]},
+    "markdown": {"true"},
+    "meta":     {"false"},
   }
 
   res, err := http.Get("https://api.microlink.io?" + params.Encode())
@@ -652,10 +649,10 @@ func main() {
         answer: (
           <>
             <div>
-              Pass a CSS selector with{' '}
-              <code>data.markdown.selector=article</code> and the extraction is
-              scoped to that element: headers, footers, and sidebars are dropped
-              before conversion, which keeps token counts down.
+              Pass a CSS selector with <code>markdown.selector=article</code>{' '}
+              and the extraction is scoped to that element: headers, footers,
+              and sidebars are dropped before conversion, which keeps token
+              counts down.
             </div>
             <div>
               See the{' '}

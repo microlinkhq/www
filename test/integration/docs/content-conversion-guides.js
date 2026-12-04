@@ -29,7 +29,13 @@ const conversionGuides = [
   {
     href: '/docs/guides/content-conversion/url-to-markdown',
     title: 'URL to Markdown',
-    mustContain: ['data.markdown.attr=markdown', "embed: 'markdown'", 'docx']
+    mustContain: [
+      'markdown: true',
+      'markdown=true&meta=false&embed=markdown',
+      'data.markdown.attr=markdown',
+      "embed: 'markdown'",
+      'docx'
+    ]
   },
   {
     href: '/docs/guides/content-conversion/url-to-html',

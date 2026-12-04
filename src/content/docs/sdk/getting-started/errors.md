@@ -53,6 +53,8 @@ console.log(microlink.last.response.headers.get('x-cache-status'))
 // => 'HIT'
 ```
 
+The client writes the Markdown request as a data rule. Called by hand, [markdown](/docs/api/parameters/markdown) is the shorter form of it: `?url=https%3A%2F%2Fexample.com&meta=false&markdown=true` returns the same response under the same cache key.
+
 It exposes `requestUrl`, the API URL that was called; `requestOptions`, the HTTP options sent with it, headers included; and `response`, the raw HTTP response with `url`, `statusCode`, `headers`, and `body`: the complete API envelope, with its [status](/docs/api/basics/format#status) and the full `data` payload a method unwraps from. The [CLI](/docs/sdk/getting-started/cli) prints the same information with `--trace`.
 
 [function](/docs/sdk/methods/function) issues its requests through its own transport, so `last` reflects the most recent call of any other method.

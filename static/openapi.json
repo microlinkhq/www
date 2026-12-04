@@ -328,6 +328,26 @@
             }
           },
           {
+            "name": "markdown",
+            "in": "query",
+            "required": false,
+            "description": "Convert any URL into Markdown with one query parameter. A shorthand for the data rule that serializes the page as Markdown, with options to scope and trim the output.",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              ]
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/markdown"
+            }
+          },
+          {
             "name": "mediaType",
             "in": "query",
             "required": false,
@@ -801,6 +821,26 @@
             },
             "externalDocs": {
               "url": "https://microlink.io/docs/api/parameters/styles"
+            }
+          },
+          {
+            "name": "text",
+            "in": "query",
+            "required": false,
+            "description": "Extract the readable text of any URL with one query parameter. A shorthand for the data rule that serializes the page as plain text, scoped by a CSS selector.",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              ]
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/text"
             }
           },
           {
