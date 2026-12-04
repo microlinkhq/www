@@ -181,10 +181,22 @@ Además del contrato de `intent-landing.md`:
 
 ## 8. Orden de trabajo
 
-1. Bloque A, empezando por el `EXAMPLE_URL` roto de la tool de Instagram.
-2. Vertical + hub + excepción del contrato + tests.
-3. Casos de uso por demanda y facilidad: `instagram-post-scraper`, `scrape-tweets`, `tiktok-scraper`, `social-media-mcp`, `instagram-post-screenshots`, `tweet-screenshots`, `instagram-profile-scraper`, `youtube-video-metadata`.
-4. Tools del bloque B: `tweet-screenshot` y `embed-url/youtube-shorts`.
-5. Enlaces entrantes, docs y `llms.txt`.
-6. `npm test` y revisión visual del hub y de una página por red.
-7. A los 28 días del despliegue, revisar posiciones en OpenSEO para las keywords que lideran cada página.
+Todo el trabajo va en una sola rama, `feat/social-media-use-cases`, y se mergea a `master` al final con un único PR. Reglas:
+
+- No crear ramas ni worktrees. Las sesiones van una detrás de otra, nunca en paralelo: comparten el mismo árbol de trabajo.
+- Cada sesión empieza con `git status` limpio y `git pull` de la rama, y termina con `npm test` en verde y sus commits hechos. No dejar trabajo sin commitear entre sesiones.
+- Un commit por página o por cambio coherente (`feat(use-cases): add scrape-tweets landing`), para poder revertir una página sin tocar las demás.
+- Al terminar cada paso, marcarlo como hecho en esta lista, en el mismo commit.
+
+Pasos, cada uno es una sesión:
+
+- [ ] 1. Bloque A: `EXAMPLE_URL` roto de `/tools/embed-url/instagram` primero, luego el resto de la tabla.
+- [ ] 2. Vertical `social-media`: registro con las entradas de las 8 landings, hub, excepción del contrato, tests y `llms.txt`. Incluye la primera landing, `instagram-post-scraper`, como referencia para las demás.
+- [ ] 3. Instagram: `instagram-profile-scraper`, `instagram-post-screenshots`.
+- [ ] 4. X: `scrape-tweets`, `tweet-screenshots`.
+- [ ] 5. TikTok, YouTube y agentes: `tiktok-scraper`, `youtube-video-metadata`, `social-media-mcp`.
+- [ ] 6. Tool `/tools/tweet-screenshot`.
+- [ ] 7. Tool `/tools/embed-url/youtube-shorts`, enlaces entrantes y ejemplos en las docs.
+- [ ] 8. Revisión final: `npm test`, revisión visual del hub y de una página por red, y PR a `master`.
+
+A los 28 días del despliegue, revisar posiciones en OpenSEO para las keywords que lideran cada página.
