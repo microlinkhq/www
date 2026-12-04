@@ -280,8 +280,17 @@ const TwitterEmbedPage = () => (
       title='Embed tweets from your code'
       caption={
         <>
-          This tool is one API call. Send a post URL from your backend and get
-          back the official X embed HTML, ready to drop into your page.
+          One API call returns the official X embed HTML. The same API can{' '}
+          <Link href='/use-cases/social-media/scrape-tweets'>
+            scrape the tweet
+          </Link>{' '}
+          or{' '}
+          <Link href='/use-cases/social-media/tweet-screenshots'>
+            screenshot it
+          </Link>
+          , and the{' '}
+          <Link href='/tools/tweet-screenshot'>tweet screenshot tool</Link>{' '}
+          saves one as a PNG.
         </>
       }
       mqlCode={{ url: EXAMPLE_URL, iframe: true }}

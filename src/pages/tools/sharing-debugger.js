@@ -117,6 +117,23 @@ const TOP_FAQ_ITEMS = [
 const FAQ_QUESTIONS = [
   ...TOP_FAQ_ITEMS,
   {
+    question: 'How do I check a link preview for LinkedIn only?',
+    answer: (
+      <>
+        <div>
+          Open the LinkedIn tab above, or use the{' '}
+          <Link href='/tools/linkedin-post-inspector'>
+            LinkedIn Post Inspector
+          </Link>
+          . It draws the card LinkedIn shows and checks the four og tags
+          LinkedIn&apos;s help page says must exist, plus the size of og:image.
+          Unlike LinkedIn&apos;s own Post Inspector, it does not ask you to sign
+          in.
+        </div>
+      </>
+    )
+  },
+  {
     question: 'How does social media caching work?',
     answer: (
       <>

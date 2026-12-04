@@ -121,7 +121,7 @@ export const CONTENT = {
         kicker: 'Starts from the link',
         title: 'The URL your user pasted is the whole input.',
         body: 'Official post lookup takes a numeric ID, so you parse it out of the link first. Here the link is the input: an x.com URL and the older twitter.com form resolve to the same post, and the response carries the canonical URL to deduplicate on.',
-        note: 'To show the post instead of reading it, the [tweet embed tool](/tools/embed-url/twitter-or-x) returns the official embed code. The same call reads [Instagram posts](/use-cases/social-media/instagram-post-scraper) too.'
+        note: 'To show the post instead of reading it, the [tweet embed tool](/tools/embed-url/twitter-or-x) returns the official embed code, and the [tweet screenshot tool](/tools/tweet-screenshot) a PNG of it. The same call reads [Instagram posts](/use-cases/social-media/instagram-post-scraper) too.'
       },
       {
         kicker: 'Video included',
