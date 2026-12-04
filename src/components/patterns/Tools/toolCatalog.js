@@ -7,7 +7,8 @@ import {
   Code as CodeIcon,
   FileText as FileTextIcon,
   Map as MapIcon,
-  Download as DownloadIcon
+  Download as DownloadIcon,
+  MessageSquareQuote as PostIcon
 } from 'lucide-react'
 
 import { Camera as CameraIcon } from 'components/icons/Camera'
@@ -16,6 +17,7 @@ import { Bug as BugIcon } from 'components/icons/Bug'
 import EmbedToolPreview from 'components/patterns/Tools/EmbedToolPreview'
 import SitemapPreview from 'components/patterns/Tools/SitemapPreview'
 import VideoDownloaderPreview from 'components/patterns/Tools/VideoDownloaderPreview'
+import TweetScreenshotPreview from 'components/patterns/Tools/TweetScreenshotPreview'
 
 export const TOOLS = [
   {
@@ -104,6 +106,14 @@ export const TOOLS = [
           transition: 'transform 600ms cubic-bezier(0.4, 0, 0.2, 1)',
           boxShadow: '0 4px 12px rgba(0,0,0,0.3)'
         }
+      },
+      {
+        title: 'Tweet Screenshot',
+        description:
+          'Paste the link to a post on X and download a PNG of the real post, in light or dark mode. Not a redrawn template: the card X itself draws. No login required.',
+        href: '/tools/tweet-screenshot',
+        icon: PostIcon,
+        preview: TweetScreenshotPreview
       }
     ]
   },
