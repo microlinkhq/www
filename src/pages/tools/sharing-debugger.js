@@ -66,6 +66,24 @@ const TOP_FAQ_ITEMS = [
     )
   },
   {
+    question: 'Is this a Twitter card validator?',
+    text: "Yes. X's own Card Validator no longer shows a card preview, so paste your URL here instead. You get a Twitter card preview next to Facebook, LinkedIn, WhatsApp, and Slack, and every missing title, description, or image comes with a ready-to-paste fix that includes the right twitter:card tag.",
+    answer: (
+      <>
+        <div>
+          Yes. X&apos;s own Card Validator no longer shows a card preview, so
+          paste your URL here instead. You get a <b>Twitter card preview</b>{' '}
+          next to Facebook, LinkedIn, WhatsApp, and Slack.
+        </div>
+        <div>
+          Every missing title, description, or image comes with a ready-to-paste
+          fix that includes the right <i>twitter:card</i> tag:{' '}
+          <i>summary_large_image</i> when the page has an image.
+        </div>
+      </>
+    )
+  },
+  {
     question: 'Why is my og:image missing or not showing?',
     text: 'A missing social image usually means og:image is absent, blocked, too large, too small, or cached incorrectly by the platform. Use a valid public image URL, ideally around 1200x630, and verify that both Open Graph and Twitter image tags point to the right file.',
     answer: (
@@ -282,8 +300,8 @@ const FAQ_QUESTIONS = [
 
 export const Head = () => (
   <Meta
-    title='Sharing Debugger Tool: Free Open Graph & Meta Tags Validator'
-    description='Validate Open Graph, Twitter Cards, JSON-LD, and meta tags for any URL. Preview how your links appear on Facebook, WhatsApp, X, LinkedIn, and Slack.'
+    title='Sharing Debugger: Open Graph, Twitter Card & Meta Tags Validator'
+    description='Free Twitter card validator and Open Graph debugger. Preview how your links appear on X, Facebook, WhatsApp, LinkedIn, and Slack, and get the meta tags that fix them.'
     noSuffix
     schemaType='SoftwareApplication'
     structured={[
@@ -298,7 +316,7 @@ export const Head = () => (
         applicationCategory: 'DeveloperApplication',
         operatingSystem: 'Web, Platform-Agnostic',
         keywords:
-          'sharing debugger, Open Graph debugger, meta tags validator, social media preview, Twitter Card validator, JSON-LD validator, og:image checker, link preview tool',
+          'sharing debugger, Open Graph debugger, meta tags validator, social media preview, Twitter Card validator, Twitter card preview, X card validator, JSON-LD validator, og:image checker, link preview tool',
         provider: {
           '@type': 'Organization',
           name: 'Microlink',
