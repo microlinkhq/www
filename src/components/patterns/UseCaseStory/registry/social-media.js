@@ -80,14 +80,13 @@ const ENTRIES = [
       'x scraper'
     ],
     related: [
+      'social-media/tweet-screenshots',
       'social-media/instagram-post-scraper',
-      'social-media/instagram-post-screenshots',
       'scraping/website-to-json'
     ]
   },
   {
     slug: 'social-media/tweet-screenshots',
-    draft: true,
     vertical,
     category,
     name: 'Tweet screenshots from code',
@@ -103,10 +102,7 @@ const ENTRIES = [
     related: [
       'social-media/scrape-tweets',
       'social-media/instagram-post-screenshots',
-      'social-media/social-media-mcp',
-      'website-screenshot/capture-element',
-      'website-screenshot/dark-mode',
-      'website-screenshot/open-graph-images'
+      'website-screenshot/capture-element'
     ]
   },
   {
