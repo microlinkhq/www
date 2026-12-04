@@ -151,7 +151,6 @@ const ENTRIES = [
   },
   {
     slug: 'social-media/social-media-mcp',
-    draft: true,
     vertical,
     category,
     name: 'Social media MCP server',
