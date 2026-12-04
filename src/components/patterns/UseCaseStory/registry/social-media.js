@@ -129,7 +129,6 @@ const ENTRIES = [
   },
   {
     slug: 'social-media/youtube-video-metadata',
-    draft: true,
     vertical,
     category,
     name: 'YouTube video metadata',
@@ -147,10 +146,7 @@ const ENTRIES = [
     related: [
       'website-to-markdown/youtube-transcripts',
       'social-media/tiktok-scraper',
-      'social-media/scrape-tweets',
-      'social-media/instagram-post-scraper',
-      'social-media/social-media-mcp',
-      'website-metadata/brand-colors'
+      'social-media/scrape-tweets'
     ]
   },
   {
