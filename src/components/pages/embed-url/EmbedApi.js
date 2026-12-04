@@ -7,7 +7,14 @@ import Caption from 'components/patterns/Caption/Caption'
 import ArrowLink from 'components/patterns/ArrowLink'
 import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
 
-const EmbedApi = ({ title, caption, mqlCode, docsHref, height = 120 }) => (
+const EmbedApi = ({
+  title,
+  caption,
+  mqlCode,
+  docsHref,
+  docsLabel = 'Read the docs',
+  height = 120
+}) => (
   <Box
     as='section'
     id='api'
@@ -33,7 +40,7 @@ const EmbedApi = ({ title, caption, mqlCode, docsHref, height = 120 }) => (
       <MultiCodeEditorInteractive height={height} mqlCode={mqlCode} />
     </Flex>
     <Flex css={theme({ pt: 4, justifyContent: 'center', fontSize: 2 })}>
-      <ArrowLink href={docsHref}>Read the docs</ArrowLink>
+      <ArrowLink href={docsHref}>{docsLabel}</ArrowLink>
     </Flex>
   </Box>
 )
