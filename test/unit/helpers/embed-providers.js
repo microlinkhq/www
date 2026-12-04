@@ -19,6 +19,17 @@ describe('buildLocalEmbedResponse', () => {
     )
     expect(response.publisher).toBe('YouTube')
     expect(response.iframe.html).toContain('youtube.com/embed/dQw4w9WgXcQ')
+    expect(response.iframe.html).toContain('padding-bottom:56.25%')
+  })
+
+  it('frames YouTube Shorts as a vertical 9:16 player', () => {
+    const response = buildLocalEmbedResponse(
+      'https://www.youtube.com/shorts/aqz-KE-bpKQ'
+    )
+    expect(response.iframe.html).toContain('youtube.com/embed/aqz-KE-bpKQ')
+    expect(response.iframe.html).toContain('max-width:360px')
+    expect(response.iframe.html).toContain('177.78%')
+    expect(response.iframe.html).not.toContain('56.25%')
   })
 
   it('returns null for invalid input', () => {

@@ -14,6 +14,7 @@ import Layout from 'components/patterns/Layout'
 
 import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
 import {
+  EmbedSnippets,
   EmbedTool,
   FaqSection,
   WhyChoose,
@@ -100,7 +101,12 @@ const FAQ_QUESTIONS = [
   {
     question: 'Does this work with YouTube Shorts?',
     answer:
-      'Yes. Paste any YouTube Shorts URL and the tool will extract the video ID and generate the correct embed code. Shorts are embedded as standard YouTube players.'
+      'Yes. Paste any YouTube Shorts URL and the tool extracts the video ID and generates a vertical 9:16 player, capped at 360px wide so it does not fill a desktop column.'
+  },
+  {
+    question: 'How do I make a YouTube embed responsive?',
+    answer:
+      'Give the iframe width: 100% and aspect-ratio: 16 / 9, and drop the fixed width and height attributes. The player then scales with its container on every screen. The code this tool generates is already responsive.'
   },
   {
     question: 'Can I embed a YouTube playlist?',
@@ -115,6 +121,38 @@ const FAQ_QUESTIONS = [
     question: 'What if the video blocks embedding?',
     answer:
       "If the video owner has disabled embedding, the tool falls back to a rich preview card showing the thumbnail, title, and channel. You can customize the card's style before copying."
+  }
+]
+
+const PLAYER_ALLOW =
+  'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+
+const EMBED_SNIPPETS = [
+  {
+    heading: 'Responsive YouTube embed',
+    description:
+      'Drop the fixed width and height that YouTube puts on its embed code. A full-width iframe with a 16:9 aspect ratio scales with its container on phones, laptops and wide screens.',
+    language: 'html',
+    code: `<iframe
+  src="https://www.youtube.com/embed/VIDEO_ID"
+  title="YouTube video player"
+  style="width: 100%; aspect-ratio: 16 / 9; border: 0"
+  allow="${PLAYER_ALLOW}"
+  allowfullscreen
+></iframe>`
+  },
+  {
+    heading: 'Embed YouTube Shorts',
+    description:
+      'A youtube.com/shorts/ link refuses to load inside an iframe. Swap /shorts/ for /embed/ and give the player a vertical 9:16 box, capped in width so it does not fill a desktop column.',
+    language: 'html',
+    code: `<iframe
+  src="https://www.youtube.com/embed/VIDEO_ID"
+  title="YouTube Shorts player"
+  style="width: 100%; max-width: 360px; aspect-ratio: 9 / 16; border: 0"
+  allow="${PLAYER_ALLOW}"
+  allowfullscreen
+></iframe>`
   }
 ]
 
@@ -188,48 +226,11 @@ export const Head = () => (
       {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'How do I embed a YouTube video on my website?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: "Paste any YouTube URL into the tool above and click Generate. You'll get a ready-to-paste iframe HTML snippet. Copy it and add it to your HTML, blog, CMS, or MDX file."
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Does this work with YouTube Shorts?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. Paste any YouTube Shorts URL and the tool will extract the video ID and generate the correct embed code. Shorts are embedded as standard YouTube players.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I embed a YouTube playlist?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. Paste a playlist URL and the tool generates an embed player that loads the full playlist. Viewers can navigate between videos directly in the player.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Is the YouTube embed generator free?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. YouTube embeds are resolved instantly from cache after the first request.`
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'What if the video blocks embedding?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: "If the video owner has disabled embedding, the tool falls back to a rich preview card showing the thumbnail, title, and channel. You can customize the card's style before copying."
-            }
-          }
-        ]
+        mainEntity: FAQ_QUESTIONS.map(({ question, answer }) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: { '@type': 'Answer', text: answer }
+        }))
       },
       embedBreadcrumb({ name: 'YouTube', slug: 'youtube' })
     ]}
@@ -274,6 +275,18 @@ const YouTubeEmbedPage = () => (
         </>
       }
       features={FEATURES_LIST}
+    />
+    <EmbedSnippets
+      id='shorts-and-responsive'
+      title='Embed YouTube Shorts and responsive videos'
+      caption={
+        <>
+          The tool already outputs both. To write the code by hand, replace{' '}
+          <b>VIDEO_ID</b> with the 11 characters after <b>v=</b>,{' '}
+          <b>youtu.be/</b> or <b>/shorts/</b> in the link.
+        </>
+      }
+      snippets={EMBED_SNIPPETS}
     />
     <FaqSection questions={FAQ_QUESTIONS} />
   </Layout>
