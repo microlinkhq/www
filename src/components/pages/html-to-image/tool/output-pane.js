@@ -160,7 +160,6 @@ export const statusMessage = ({ image, error, isLoading }) => {
 }
 
 export const fitScale = ({ width, height }, bounds) => {
-  if (!bounds.width) return 0
   const widthScale = bounds.width / width
   const heightScale =
     height && bounds.height ? bounds.height / height : widthScale
