@@ -1219,6 +1219,7 @@
   "src/pages/use-cases/social-media/instagram-post-screenshots.js": "2026-12-04T00:00:00.000Z",
   "src/pages/use-cases/social-media/instagram-profile-scraper.js": "2026-12-04T00:00:00.000Z",
   "src/pages/use-cases/social-media/linkedin-jobs-scraper.js": "2026-12-04T00:00:00.000Z",
+  "src/pages/use-cases/social-media/linkedin-mcp.js": "2026-12-04T00:00:00.000Z",
   "src/pages/use-cases/social-media/linkedin-post-scraper.js": "2026-12-04T00:00:00.000Z",
   "src/pages/use-cases/social-media/linkedin-profile-scraper.js": "2026-12-04T00:00:00.000Z",
   "src/pages/use-cases/social-media/linkedin-scraper.js": "2026-12-04T00:00:00.000Z",

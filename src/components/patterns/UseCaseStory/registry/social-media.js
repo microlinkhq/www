@@ -287,7 +287,6 @@ const ENTRIES = [
     slug: 'social-media/linkedin-mcp',
     vertical,
     category,
-    draft: true,
     name: 'LinkedIn MCP server',
     cta: 'Connect LinkedIn to your agent',
     blurb:

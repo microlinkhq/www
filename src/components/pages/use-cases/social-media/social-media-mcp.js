@@ -111,7 +111,7 @@ export const CONTENT = {
       }
     ],
     outro:
-      'A deleted post does not raise an error. The tool call succeeds and the post fields come back empty or with a generic title, so tell the agent to check author before it quotes anything. The per-network pages show what an empty result looks like on [TikTok](/use-cases/social-media/tiktok-scraper), [YouTube](/use-cases/social-media/youtube-video-metadata) and [X](/use-cases/social-media/scrape-tweets).'
+      'A deleted post does not raise an error. The tool call succeeds and the post fields come back empty or with a generic title, so tell the agent to check author before it quotes anything. The per-network pages show what an empty result looks like on [TikTok](/use-cases/social-media/tiktok-scraper), [YouTube](/use-cases/social-media/youtube-video-metadata) and [X](/use-cases/social-media/scrape-tweets). LinkedIn has its own page: the [LinkedIn MCP server](/use-cases/social-media/linkedin-mcp) guide covers profiles, company pages, job postings and posts.'
   },
   why: {
     title: 'Why one MCP server for TikTok, X, Instagram and YouTube',
