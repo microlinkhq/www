@@ -132,6 +132,9 @@ export const previewFitSize = (fullPage, width, height) => ({
 export const heightForPreview = (measurement, document) =>
   measurement && measurement.document === document ? measurement.height : null
 
+export const measurementFromPreview = (current, posted, document) =>
+  posted ? { document, height: posted } : current
+
 export const readPreviewHeight = (event, frameWindow, document) => {
   if (!frameWindow || event.source !== frameWindow) return null
   const data = event.data
@@ -161,10 +164,11 @@ export const statusMessage = ({ image, error, isLoading }) => {
 
 export const fitScale = ({ width, height }, bounds) => {
   const widthScale = bounds.width / width
-  const heightScale =
-    height && bounds.height ? bounds.height / height : widthScale
+  const heightScale = bounds.height ? bounds.height / height : widthScale
   return Math.min(1, widthScale, heightScale)
 }
+
+export const frameVisibility = scale => (scale > 0 ? 'visible' : 'hidden')
 
 const useDebounced = (value, delay) => {
   const [debounced, setDebounced] = useState(value)
@@ -188,18 +192,17 @@ const LivePreview = ({ html, options, bounds, isLoading }) => {
   const measuredHeight = heightForPreview(measurement, document)
 
   useEffect(() => {
-    if (!fullPage) return undefined
     const onMessage = event => {
       const next = readPreviewHeight(
         event,
         frameRef.current?.contentWindow,
         document
       )
-      if (next) setMeasurement({ document, height: next })
+      setMeasurement(current => measurementFromPreview(current, next, document))
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
-  }, [fullPage, document])
+  }, [document])
 
   const frameHeight = previewFrameHeight(fullPage, measuredHeight, height)
   const scale = fitScale(previewFitSize(fullPage, width, height), bounds)
@@ -229,7 +232,7 @@ const LivePreview = ({ html, options, bounds, isLoading }) => {
         tabIndex={-1}
         style={{
           border: 0,
-          visibility: scale > 0 ? 'visible' : 'hidden',
+          visibility: frameVisibility(scale),
           transform: `scale(${scale})`,
           transformOrigin: '0 0',
           pointerEvents: 'none'

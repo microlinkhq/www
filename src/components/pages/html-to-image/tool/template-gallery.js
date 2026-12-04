@@ -10,7 +10,7 @@ import Caption from 'components/patterns/Caption/Caption'
 
 import { templateHref } from '../shared'
 import { TEMPLATES } from '../templates'
-import { fitScale } from './output-pane'
+import { fitScale, frameVisibility } from './output-pane'
 import { canReplaceHtml } from './source-pane'
 import { useElementSize } from './use-element-size'
 
@@ -77,7 +77,7 @@ const TemplateThumbnail = ({ html, width, height }) => {
           height={height}
           style={{
             border: 0,
-            visibility: scale > 0 ? 'visible' : 'hidden',
+            visibility: frameVisibility(scale),
             transform: `scale(${scale})`,
             transformOrigin: '0 0',
             pointerEvents: 'none'

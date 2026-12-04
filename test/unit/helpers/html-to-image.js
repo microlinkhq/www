@@ -3,14 +3,20 @@ import { runInNewContext } from 'node:vm'
 import { gunzipSync } from 'node:zlib'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
+import {
+  FORMAT_OPTIONS,
+  SCALE_OPTIONS
+} from '../../../src/components/pages/html-to-image/shared'
 import microlink from '../../../src/helpers/microlink'
 import {
   DEFAULT_OPTIONS,
   MAX_FIT_HEIGHT,
   MAX_REQUEST_URL_LENGTH,
+  FORMATS,
   RENDER_FAILED_CODE,
   RENDER_FUNCTION,
   RENDER_URL,
+  SCALES,
   SIZE_LIMITS,
   TOO_LARGE_CODE,
   compressHtml,
@@ -99,6 +105,11 @@ describe('toRenderOptions', () => {
 
   test('keeps webp as a render format', () => {
     expect(toRenderOptions({ format: 'webp' }).format).toBe('webp')
+  })
+
+  test('every density and format in the menu is accepted, including the defaults', () => {
+    expect(SCALES).toEqual(SCALE_OPTIONS.map(option => option.value))
+    expect(FORMATS).toEqual(FORMAT_OPTIONS.map(option => option.value))
   })
 })
 

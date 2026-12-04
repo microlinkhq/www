@@ -12,9 +12,11 @@ import { MEASURE_CONTENT_HEIGHT } from '../../../../../../src/helpers/html-to-im
 import {
   describeImage,
   fitScale,
+  frameVisibility,
   OutputPane,
   PREVIEW_HEIGHT_SOURCE,
   heightForPreview,
+  measurementFromPreview,
   pinViewportHeight,
   previewFitSize,
   previewFrameHeight,
@@ -56,6 +58,29 @@ describe('fitScale', () => {
     expect(
       fitScale({ width: 1200, height: 630 }, { width: 600, height: 0 })
     ).toBe(0.5)
+  })
+})
+
+describe('frameVisibility', () => {
+  test('a measured preview is shown and an unmeasured one stays hidden', () => {
+    expect(frameVisibility(0.5)).toBe('visible')
+    expect(frameVisibility(0)).toBe('hidden')
+  })
+})
+
+describe('measurementFromPreview', () => {
+  const document = '<p>card</p>'
+  const current = { document, height: 240 }
+
+  test('a posted height replaces the previous measurement', () => {
+    expect(measurementFromPreview(current, 900, document)).toEqual({
+      document,
+      height: 900
+    })
+  })
+
+  test('a rejected message keeps the height already measured', () => {
+    expect(measurementFromPreview(current, null, document)).toBe(current)
   })
 })
 
