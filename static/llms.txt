@@ -39,6 +39,7 @@
 - [insights › lighthouse](https://microlink.io/docs/api/parameters/insights/lighthouse.md): Generate comprehensive Google Lighthouse reports for any URL. Export web performance audits in JSON, HTML, or CSV formats using custom configurations via Microlink API.
 - [insights › technologies](https://microlink.io/docs/api/parameters/insights/technologies.md): Identify the software stack behind any URL using Microlink technology detection. It returns a detailed list of frameworks, CDNs, and analytics tools with confidence scores.
 - [javascript](https://microlink.io/docs/api/parameters/javascript.md): Control whether JavaScript is executed within the headless browser for a target URL.
+- [markdown](https://microlink.io/docs/api/parameters/markdown.md): Convert any URL, a web page, a PDF or an office document, into clean Markdown with one query parameter. Scope it, exclude elements, and drop the table of contents, images, or link URLs.
 - [mediaType](https://microlink.io/docs/api/parameters/mediaType.md): Switch between "screen" and "print" CSS media queries to control how a website renders for capture.
 - [meta](https://microlink.io/docs/api/parameters/meta.md): Extract normalized metadata from any URL, including titles, descriptions, images, and logos.
 - [modules](https://microlink.io/docs/api/parameters/modules.md): Inject JavaScript modules into a webpage during the rendering process.
@@ -70,6 +71,7 @@
 - [scroll](https://microlink.io/docs/api/parameters/scroll.md): Navigate to specific sections of a webpage by scrolling to a DOM element matching a CSS selector.
 - [staleTtl](https://microlink.io/docs/api/parameters/staleTtl.md): Optimize API performance by serving cached content while simultaneously refreshing it in the background.
 - [styles](https://microlink.io/docs/api/parameters/styles.md): Inject custom CSS into a webpage before it is rendered or captured. The styles parameter supports both inline CSS rules and absolute URLs to external stylesheets.
+- [text](https://microlink.io/docs/api/parameters/text.md): Extract the readable text of any URL, a web page, a PDF or an office document, with one query parameter. Scope it to the content with a CSS selector.
 - [timeout](https://microlink.io/docs/api/parameters/timeout.md): Define the maximum duration allowed for the API to process a request before timing out. The timeout parameter accepts milliseconds, human-readable durations, or a percentage of your plan budget.
 - [ttl](https://microlink.io/docs/api/parameters/ttl.md): Define the cache expiration time for your requests to balance data freshness and response speed. The ttl parameter supports human-readable formats.
 - [url](https://microlink.io/docs/api/parameters/url.md): The primary address of the website you want to process. The url parameter is the core requirement for any Microlink API request, serving as the base for metadata extraction.

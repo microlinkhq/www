@@ -100,7 +100,7 @@ const nodejs = {
             '@type': 'HowToStep',
             position: 1,
             name: 'Send the request',
-            text: 'Make an HTTP GET to api.microlink.io with the url and data.markdown.attr parameters.',
+            text: 'Make an HTTP GET to api.microlink.io with the url and markdown parameters.',
             url: `${PAGE_URL}#quickstart`
           },
           {
@@ -162,7 +162,7 @@ const nodejs = {
           title: 'convert.mjs',
           source: `const params = new URLSearchParams({
   url: 'https://example.com',
-  'data.markdown.attr': 'markdown',
+  'markdown': 'true',
   meta: 'false' // skip metadata extraction for a faster response
 })
 
@@ -181,8 +181,8 @@ console.log(res.data.markdown)`
           title: 'scoped.mjs',
           source: `const params = new URLSearchParams({
   url: 'https://example.com/blog/post',
-  'data.markdown.attr': 'markdown',
-  'data.markdown.selector': 'article', // keep just the article body
+  'markdown': 'true',
+  'markdown.selector': 'article', // keep just the article body
   meta: 'false'
 })
 
@@ -201,8 +201,8 @@ console.log(res.data.markdown)`
           title: 'spa.mjs',
           source: `const params = new URLSearchParams({
   url: 'https://app.example.com/docs',
-  'data.markdown.attr': 'markdown',
-  'data.markdown.selector': 'main',
+  'markdown': 'true',
+  'markdown.selector': 'main',
   prerender: 'true',               // render JS in a real browser first
   waitForSelector: 'main h1',      // wait until the content exists
   meta: 'false'
@@ -225,7 +225,7 @@ console.log(res.data.markdown)`
 
 const params = new URLSearchParams({
   url: 'https://example.com',
-  'data.markdown.attr': 'markdown',
+  'markdown': 'true',
   meta: 'false',
   embed: 'markdown' // respond with text/markdown instead of JSON
 })
@@ -260,7 +260,7 @@ export async function GET (request) {
 
   const params = new URLSearchParams({
     url,
-    'data.markdown.attr': 'markdown',
+    'markdown': 'true',
     meta: 'false',
     embed: 'markdown'
   })
@@ -287,7 +287,7 @@ const app = express()
 app.get('/markdown', async (req, res) => {
   const params = new URLSearchParams({
     url: req.query.url,
-    'data.markdown.attr': 'markdown',
+    'markdown': 'true',
     meta: 'false'
   })
 
@@ -310,8 +310,8 @@ app.get('/markdown', async (req, res) => {
 export async function loadPage (url) {
   const params = new URLSearchParams({
     url,
-    'data.markdown.attr': 'markdown',
-    'data.markdown.selector': 'article',
+    'markdown': 'true',
+    'markdown.selector': 'article',
     meta: 'false'
   })
 
@@ -336,7 +336,7 @@ export async function loadPage (url) {
           source: `// node markdown.mjs https://example.com
 const params = new URLSearchParams({
   url: process.argv[2],
-  'data.markdown.attr': 'markdown',
+  'markdown': 'true',
   meta: 'false'
 })
 
@@ -505,10 +505,10 @@ process.stdout.write(data.markdown)`
         answer: (
           <>
             <div>
-              Pass a CSS selector with{' '}
-              <code>data.markdown.selector=article</code> and the extraction is
-              scoped to that element: headers, footers, and sidebars are dropped
-              before conversion, which keeps token counts down.
+              Pass a CSS selector with <code>markdown.selector=article</code>{' '}
+              and the extraction is scoped to that element: headers, footers,
+              and sidebars are dropped before conversion, which keeps token
+              counts down.
             </div>
             <div>
               See the{' '}

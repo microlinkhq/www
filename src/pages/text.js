@@ -134,7 +134,7 @@ const TextPage = () => (
         <>
           Stop paying model tokens to read navigation bars. Send a URL and get
           back clean prose, ready to embed or prompt with, via the{' '}
-          <Link href='/docs/api/parameters/data'>data API</Link>.
+          <Link href='/docs/api/parameters/text'>text parameter</Link>.
         </>
       }
       features={FEATURES}
