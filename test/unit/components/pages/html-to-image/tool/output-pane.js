@@ -273,6 +273,43 @@ describe('pinViewportHeight', () => {
     ).toBe('<div title="<!-- note" style="height:60px" ></div>')
   })
 
+  test('a raw element keeps its text when the start tag is not quoted', () => {
+    expect(
+      pinViewportHeight(
+        '<script src=https://host/a.js?v=1>var x = "<!--"</script><style>.a{height:10vh}</style>',
+        VIEWPORT
+      )
+    ).toBe(
+      '<script src=https://host/a.js?v=1>var x = "<!--"</script><style>.a{height:60px}</style>'
+    )
+    expect(
+      pinViewportHeight(
+        '<script src=app.js />var x = "<!--"</script><style>.a{height:10vh}</style>',
+        VIEWPORT
+      )
+    ).toBe(
+      '<script src=app.js />var x = "<!--"</script><style>.a{height:60px}</style>'
+    )
+    expect(
+      pinViewportHeight(
+        '<style />.a{height:10vh}</style><p>100vh</p>',
+        VIEWPORT
+      )
+    ).toBe('<style />.a{height:60px}</style><p>100vh</p>')
+    expect(
+      pinViewportHeight(
+        '<title />100vh</title><style>.a{height:10vh}</style>',
+        VIEWPORT
+      )
+    ).toBe('<title />100vh</title><style>.a{height:60px}</style>')
+    expect(
+      pinViewportHeight(
+        '<textarea />100vh</textarea><p style="height:10vh"></p>',
+        VIEWPORT
+      )
+    ).toBe('<textarea />100vh</textarea><p style="height:60px"></p>')
+  })
+
   test('a space before the end of a tag still bounds the region', () => {
     expect(
       pinViewportHeight(

@@ -28,9 +28,9 @@ export const PREVIEW_HEIGHT_SOURCE = 'html-to-image-preview-height'
 const VIEWPORT_LENGTH = /(-?(?:\d+\.?\d*|\.\d+))[sld]?(vh|vmin|vmax)\b/gi
 const STYLE_ATTRIBUTE = /(\sstyle\s*=\s*)("[^"]*"|'[^']*')/gi
 const ATTRIBUTE =
-  '\\s+[^\\s=>/]+(?:\\s*=\\s*(?:"[^"]*"|\'[^\']*\'|[^\\s"\'=><`]+))?'
+  '\\s+[^\\s=>/]+(?:\\s*=\\s*(?:"[^"]*"|\'[^\']*\'|[^\\s"\'><`]+))?'
 const elementRegion = name =>
-  `(<${name}\\b(?:${ATTRIBUTE})*\\s*>)([\\s\\S]*?)(<\\/${name}\\s*>|$)`
+  `(<${name}\\b(?:${ATTRIBUTE})*\\s*/?>)([\\s\\S]*?)(<\\/${name}\\s*>|$)`
 const TAG = `(<[a-zA-Z][^\\s>/]*(?:${ATTRIBUTE})*\\s*/?>)`
 const PIN_REGION = new RegExp(
   [
