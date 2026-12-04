@@ -6,4 +6,5 @@ export {
   embedBreadcrumb
 } from './ProviderSubtool'
 export { default as WhyChoose } from './WhyChoose'
+export { default as EmbedApi } from './EmbedApi'
 export { EMBED_INDEXABLE, isEmbedIndexable, embedRobots } from './indexable'
