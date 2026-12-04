@@ -1,7 +1,7 @@
 ---
 title: 'Introducing detach'
 subtitle: 'Queue a request now, collect it later'
-description: 'Run any Microlink API request in the background for up to 5 minutes, then collect the result by sending it again. Polling is free of charge.'
+description: 'Run any Microlink API request in the background, with 5 minutes for each run, then collect the result by sending it again. Polling is free of charge.'
 authors:
   - kiko
 date: '2026-12-03'
@@ -83,7 +83,7 @@ const { url } = await microlink.screenshot('https://example.com', {
 
 The call waits the `Retry-After` of each `202`, a little longer each time up to 30 seconds, and gives up after an hour with `EDETACHPENDING`. A request that was queued keeps running, so the same call made later picks up its result. One the API could not queue in that hour (`EDETACHQUEUE`) is not running, and the later call queues it.
 
-[mql](https://github.com/microlinkhq/microlink/tree/master/packages/mql) waits the same way with `mql.detached(url, options)`. A plain `mql` call with `detach` sends the request once and returns the pending answer. The function client, the CLI and the MCP tools take `detach` like the SDK.
+[mql](https://github.com/microlinkhq/microlink/tree/master/packages/mql) waits the same way with `mql.detached(url, options)`. A plain `mql` call with `detach` sends the request once: it returns the result when it is cached, and the pending answer when it is not. The function client, the CLI and the MCP tools take `detach` like the SDK.
 
 ## Five minutes instead of ninety seconds
 
