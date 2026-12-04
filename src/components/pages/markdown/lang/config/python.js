@@ -100,7 +100,7 @@ const python = {
             '@type': 'HowToStep',
             position: 1,
             name: 'Send the request',
-            text: 'Make an HTTP GET to api.microlink.io with the url and data.markdown.attr parameters.',
+            text: 'Make an HTTP GET to api.microlink.io with the url and markdown parameters.',
             url: `${PAGE_URL}#quickstart`
           },
           {
@@ -166,7 +166,7 @@ import urllib.request
 
 params = urllib.parse.urlencode({
     'url': 'https://example.com',
-    'data.markdown.attr': 'markdown',
+    'markdown': 'true',
     'meta': 'false',  # skip metadata extraction for a faster response
 })
 
@@ -189,8 +189,8 @@ import urllib.request
 
 params = urllib.parse.urlencode({
     'url': 'https://example.com/blog/post',
-    'data.markdown.attr': 'markdown',
-    'data.markdown.selector': 'article',  # keep just the article body
+    'markdown': 'true',
+    'markdown.selector': 'article',  # keep just the article body
     'meta': 'false',
 })
 
@@ -213,8 +213,8 @@ import urllib.request
 
 params = urllib.parse.urlencode({
     'url': 'https://app.example.com/docs',
-    'data.markdown.attr': 'markdown',
-    'data.markdown.selector': 'main',
+    'markdown': 'true',
+    'markdown.selector': 'main',
     'prerender': 'true',          # render JS in a real browser first
     'waitForSelector': 'main h1',  # wait until the content exists
     'meta': 'false',
@@ -238,7 +238,7 @@ import urllib.request
 
 params = urllib.parse.urlencode({
     'url': 'https://example.com',
-    'data.markdown.attr': 'markdown',
+    'markdown': 'true',
     'meta': 'false',
     'embed': 'markdown',  # respond with text/markdown instead of JSON
 })
@@ -281,7 +281,7 @@ async def markdown(url: str):
             'https://api.microlink.io',
             params={
                 'url': url,
-                'data.markdown.attr': 'markdown',
+                'markdown': 'true',
                 'meta': 'false',
                 'embed': 'markdown',
             },
@@ -309,7 +309,7 @@ app = Flask(__name__)
 def markdown():
     params = urllib.parse.urlencode({
         'url': request.args['url'],
-        'data.markdown.attr': 'markdown',
+        'markdown': 'true',
         'meta': 'false',
     })
 
@@ -335,8 +335,8 @@ from llama_index.core import Document
 def load_page(url: str) -> list[Document]:
     params = urllib.parse.urlencode({
         'url': url,
-        'data.markdown.attr': 'markdown',
-        'data.markdown.selector': 'article',
+        'markdown': 'true',
+        'markdown.selector': 'article',
         'meta': 'false',
     })
 
@@ -360,7 +360,7 @@ import urllib.request
 # python markdown.py https://example.com
 params = urllib.parse.urlencode({
     'url': sys.argv[1],
-    'data.markdown.attr': 'markdown',
+    'markdown': 'true',
     'meta': 'false',
 })
 
@@ -526,10 +526,10 @@ print(data['markdown'])`
         answer: (
           <>
             <div>
-              Pass a CSS selector with{' '}
-              <code>data.markdown.selector=article</code> and the extraction is
-              scoped to that element: headers, footers, and sidebars are dropped
-              before conversion, which keeps token counts down.
+              Pass a CSS selector with <code>markdown.selector=article</code>{' '}
+              and the extraction is scoped to that element: headers, footers,
+              and sidebars are dropped before conversion, which keeps token
+              counts down.
             </div>
             <div>
               See the{' '}
