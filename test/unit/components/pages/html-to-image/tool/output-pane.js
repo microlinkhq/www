@@ -265,6 +265,12 @@ describe('pinViewportHeight', () => {
     ).toBe(
       '<div title="<!-- note" style="height:600px"></div><style>.a{height:60px}</style>'
     )
+    expect(
+      pinViewportHeight(
+        '<div title="<!-- note" style="height:10vh" ></div>',
+        VIEWPORT
+      )
+    ).toBe('<div title="<!-- note" style="height:60px" ></div>')
   })
 
   test('a space before the end of a tag still bounds the region', () => {
