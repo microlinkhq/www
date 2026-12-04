@@ -138,6 +138,27 @@ export default UseCaseMobileScreenshotPage
 - Cross-vertical intents (spikes, proxy, geolocation) must differ in h1, parameters,
   consequences and FAQ from their siblings; link them through `related`.
 
+## Keyword research with OpenSEO
+
+The repo declares the OpenSEO plugin in `.claude/settings.json` (marketplace
+`every-app/open-seo`, plugin `openseo@openseo`), so Claude Code offers to install it on
+first open. It bundles the MCP server (`https://app.openseo.so/mcp`, OAuth sign-in through
+`/mcp`) and the `/openseo:*` skills. Never commit an OpenSEO API key.
+
+Before writing a landing, and before fixing its title:
+
+- Run `/openseo:keyword-research` on the intent to get volume and difficulty for the
+  candidate keywords, then pick the primary keyword and fill the registry `keywords`.
+- Run `/openseo:keyword-clustering` when planning several landings at once, so two slugs
+  never target the same cluster.
+- Run `/openseo:competitor-analysis` on the pages ranking for the primary keyword to see
+  which questions the FAQ must answer.
+- Run `/openseo:ai-prompt-research` to phrase FAQ questions the way people ask assistants.
+
+Research costs OpenSEO credits: batch the keywords of a whole wave into one run. Keyword
+data picks the target and the wording. It never justifies a claim the API has not been
+verified to deliver.
+
 ## Verification
 
 `npm test` runs `standard` and the two use-case suites (`test/integration/use-cases/*.js`).
