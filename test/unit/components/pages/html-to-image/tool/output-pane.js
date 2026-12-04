@@ -255,6 +255,44 @@ describe('pinViewportHeight', () => {
       '<STYLE>.a{height:60px}</STYLE>'
     )
   })
+
+  test('a comment marker inside an attribute does not hide the style', () => {
+    expect(
+      pinViewportHeight(
+        '<div title="<!-- note" style="height:100vh"></div><style>.a{height:10vh}</style>',
+        VIEWPORT
+      )
+    ).toBe(
+      '<div title="<!-- note" style="height:600px"></div><style>.a{height:60px}</style>'
+    )
+  })
+
+  test('a space before the end of a tag still bounds the region', () => {
+    expect(
+      pinViewportHeight(
+        '<style >.a{height:10vh}</style ><p>100vh</p>',
+        VIEWPORT
+      )
+    ).toBe('<style >.a{height:60px}</style ><p>100vh</p>')
+    expect(
+      pinViewportHeight(
+        '<script >var x = "100vh"</script ><style>.a{height:10vh}</style>',
+        VIEWPORT
+      )
+    ).toBe('<script >var x = "100vh"</script ><style>.a{height:60px}</style>')
+    expect(
+      pinViewportHeight(
+        '<title >100vh</title ><style>.a{height:10vh}</style>',
+        VIEWPORT
+      )
+    ).toBe('<title >100vh</title ><style>.a{height:60px}</style>')
+    expect(
+      pinViewportHeight(
+        '<textarea >100vh</textarea ><p style="height:10vh"></p>',
+        VIEWPORT
+      )
+    ).toBe('<textarea >100vh</textarea ><p style="height:60px"></p>')
+  })
 })
 
 describe('withContentHeightProbe', () => {

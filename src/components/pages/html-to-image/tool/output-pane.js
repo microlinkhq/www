@@ -27,14 +27,20 @@ export const PREVIEW_HEIGHT_SOURCE = 'html-to-image-preview-height'
 
 const VIEWPORT_LENGTH = /(-?(?:\d+\.?\d*|\.\d+))[sld]?(vh|vmin|vmax)\b/gi
 const STYLE_ATTRIBUTE = /(\sstyle\s*=\s*)("[^"]*"|'[^']*')/gi
+const ATTRIBUTE =
+  '\\s+[^\\s=>/]+(?:\\s*=\\s*(?:"[^"]*"|\'[^\']*\'|[^\\s"\'=><`]+))?'
+const elementRegion = name =>
+  `(<${name}\\b(?:${ATTRIBUTE})*\\s*>)([\\s\\S]*?)(<\\/${name}\\s*>|$)`
+const TAG = `(<[a-zA-Z][^\\s>/]*(?:${ATTRIBUTE})*\\s*/?>)`
 const PIN_REGION = new RegExp(
   [
     '<!--[\\s\\S]*?(?:-->|$)',
-    '(<script\\b[^>]*>)([\\s\\S]*?)(<\\/script>|$)',
-    '(<textarea\\b[^>]*>)([\\s\\S]*?)(<\\/textarea>|$)',
-    '(<title\\b[^>]*>)([\\s\\S]*?)(<\\/title>|$)',
-    '(<style\\b[^>]*>)([\\s\\S]*?)(<\\/style>|$)',
-    '(\\sstyle\\s*=\\s*)("[^"]*"|\'[^\']*\')'
+    elementRegion('script'),
+    elementRegion('textarea'),
+    elementRegion('title'),
+    elementRegion('style'),
+    '(\\sstyle\\s*=\\s*)("[^"]*"|\'[^\']*\')',
+    TAG
   ].join('|'),
   'gi'
 )
@@ -80,7 +86,8 @@ export const pinViewportHeight = (html, viewport) =>
       styleCss,
       styleClose,
       attribute,
-      value
+      value,
+      tag
     ) => {
       if (scriptOpen) {
         return keepText(scriptOpen, scriptBody, scriptClose, viewport)
@@ -93,6 +100,7 @@ export const pinViewportHeight = (html, viewport) =>
         return `${styleOpen}${pinLengths(styleCss, viewport)}${styleClose}`
       }
       if (attribute) return `${attribute}${pinLengths(value, viewport)}`
+      if (tag) return pinAttributes(tag, viewport)
       return match
     }
   )
