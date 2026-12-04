@@ -76,9 +76,9 @@ For a batch, that changes the failure mode. Thousands of URLs sent together are 
 
 ## What it costs
 
-Every request counts against your quota, as before. The first request and each repeat count once; the background run does not. `Retry-After` is the shortest wait, not the best one: a request that takes 2 minutes costs about 25 requests when it is repeated every {DETACHED_RETRY_AFTER_SECONDS} seconds, and about 8 when the wait grows up to 30 seconds. The [guide](/docs/guides/common/background-requests) has a loop that does that.
+A detached request costs 2 requests: the first one and the repeat that gets the result. The repeats in between are answered at the edge, like a cached response, and do not count. The background run does not count either. A request that takes 2 minutes costs 2 requests, however often you repeat it.
 
-`detach` works on the free endpoint too, but each repeat takes one of the requests of the day, so an [API key](/docs/api/basics/authentication) is the better fit.
+`detach` works on the free endpoint too, where it takes 2 of the requests of the day. The request belongs to your IP address there, so an [API key](/docs/api/basics/authentication) is the better fit.
 
 ## Get started
 

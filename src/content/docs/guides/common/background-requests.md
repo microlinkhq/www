@@ -4,6 +4,7 @@ description: 'Run slow or bulk Microlink API requests in the background with det
 ---
 
 import {
+  DETACHED_PENDING_EDGE_MINUTES,
   DETACHED_REQUEST_TIMEOUT_MINUTES,
   DETACHED_RETRY_AFTER_SECONDS,
   DETACHED_RESULT_HOURS,
@@ -27,9 +28,9 @@ Send the request with `detach`. While it is waiting or running, the API answers 
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io', screenshot: true, detach: true }} />
 
-Every repeat counts as a request, so a good loop does three things:
+A good loop does four things:
 
-- it waits longer each time, up to 30 seconds, so a slow request does not cost a request every {DETACHED_RETRY_AFTER_SECONDS} seconds;
+- it waits longer each time, up to 30 seconds, so a slow request is not asked about every {DETACHED_RETRY_AFTER_SECONDS} seconds;
 - it repeats on a `503` with the [EDETACHQUEUE](/docs/api/basics/error-codes#edetachqueue) code too, because that request was not queued yet, and on a `429` with the [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) code, because too many requests reached the API in the same second;
 - it adds a random part, up to half, to each wait, so requests sent together do not all repeat in the same second;
 - it gives up after a deadline of about an hour, because a request that keeps failing can take up to about 45 minutes to reach its final error. Giving up does not cancel it: the same request sent later picks up its answer.
@@ -142,13 +143,13 @@ const results = await pMap(
 )
 ```
 
-Each loop repeats only its own request, so a slow URL does not hold back the others. The limit is for your process and your quota: the API answers a pending request at once, whatever its queue looks like. Requests sent together become pending together, so without the random part of the wait their repeats would all arrive in the same second, and some would answer `429` [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency). The loop sends those again.
+Each loop repeats only its own request, so a slow URL does not hold back the others. The limit is for your process: the API answers a pending request at once, whatever its queue looks like. Requests sent together become pending together, so without the random part of the wait their repeats would all arrive in the same second, and some would answer `429` [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency). The loop sends those again.
 
 ## Keep the cost down
 
-- Back off between repeats, as the loops above do. A request that takes 2 minutes costs about 25 requests when it is repeated every {DETACHED_RETRY_AFTER_SECONDS} seconds, and about 8 with the backoff.
+- Repeat the same request. While it is pending, the repeats are answered at the edge and do not count, so a detached request costs 2: the first request and the repeat that gets the result. One that takes over {DETACHED_PENDING_EDGE_MINUTES} minutes costs about one more each {DETACHED_PENDING_EDGE_MINUTES} minutes.
 - Send work you know is fast without `detach`: one request, no repeats.
-- Use an [API key](/docs/api/basics/authentication). On the free endpoint, each repeat takes one of the requests of the day.
+- Use an [API key](/docs/api/basics/authentication). On the free endpoint, a detached request takes 2 of the requests of the day, and it belongs to your IP address.
 
 A successful result is also [cached](/docs/api/basics/cache) like any other response, so once a URL is done, the same request with or without `detach` is served from the cache.
 
