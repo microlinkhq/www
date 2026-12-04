@@ -10,7 +10,7 @@ Audiencia: desarrolladores y agentes. Donde la búsqueda es de herramienta (secc
 
 ## 2. Qué funciona de verdad (pruebas del 2026-12-04)
 
-Probado dos veces contra `pro.microlink.io` con API key, unas 60 llamadas sobre posts vivos de cuentas institucionales. **Cada landing solo puede prometer lo que esté en la columna "Funciona".**
+Probado dos veces contra `pro.microlink.io` con API key, unas 60 llamadas sobre posts vivos de cuentas institucionales. LinkedIn se añadió el mismo día: unas 25 llamadas sobre perfiles, empresas, posts, artículos y ofertas públicas; perfil y empresa repetidos en una segunda URL sin caché, el resto una vez. **Cada landing solo puede prometer lo que esté en la columna "Funciona".**
 
 | Red | URL | Funciona | No funciona |
 | --- | --- | --- | --- |
@@ -23,6 +23,12 @@ Probado dos veces contra `pro.microlink.io` con API key, unas 60 llamadas sobre 
 | Instagram | perfil | `title`, `description` con "104M Followers, 95 Following, 5,038 Posts", `image` (avatar 150x150). Una regla `data` con `evaluate` separa la cifra de seguidores ("104M") | Markdown = `null`. La captura redirige al login. Sin lista de posts |
 | Instagram | post y reel (URL normal) | `author`, `date`, `description` (likes, comentarios y caption), `image` (640x640 en posts, cover en reels), `iframe` (blockquote oficial). 5 de 5 posts y reels vivos | `video` = `null` en reels. La captura de la URL normal sale con el modal "See this post in the app" |
 | Instagram | post y reel vía `/embed/captioned/` | captura limpia con `screenshot.fullPage` (foto, likes, caption), Markdown con el caption | Sobre esta URL `iframe` es `null` y la metadata viene vacía: usarla solo para la captura |
+| LinkedIn | perfil (`/in/<handle>`) | `author` (nombre), `title` (nombre + cargo), `description` (cargo, resumen, experiencia, formación, ubicación), `image` (avatar 200x200). Markdown completo (23.000 a 36.000 caracteres): cargo, ubicación, seguidores ("41M followers"), About, experiencia, formación, artículos del autor y actividad reciente con enlaces a sus posts (2 a 10). Reproducido en 2 perfiles, sin caché | La captura del perfil sale con el muro "Join LinkedIn". Sin email ni teléfono. Un perfil inexistente devuelve `status: success`, título "Profile Not Found \| LinkedIn" y `author` a `null` |
+| LinkedIn | empresa (`/company/<slug>`) | `author` (nombre), `description` con seguidores ("7,167,967 followers") y About, `image` (logo 200x200). Markdown con sector, sede, seguidores, About, sedes, empleados destacados, páginas afiliadas y similares, y las últimas publicaciones (10 en NASA, 20 en Microsoft) con su texto, antigüedad relativa ("1d") y número de comentarios. Reproducido en 2 empresas | Las publicaciones de la página de empresa no traen su URL. `description` puede llegar con entidades HTML sin decodificar (`&#39;` en Microsoft): bug a reportar |
+| LinkedIn | post (`/posts/<slug>-activity-<id>`) | `author`, `title` (título + número de comentarios), `description` (texto), `image` (miniatura 640x360), `date` (coincide con la antigüedad "6h" del post: comprobar en un post antiguo). Markdown con autor, cargo, antigüedad, texto, comentarios y reacciones, y los primeros comentarios (9) con su autor. Captura de la URL limpia, sin muro, con barras laterales; la del embed (`/embed/feed/update/urn:li:activity:<id>`) da la tarjeta sola con reacciones (1.593) y comentarios (224) | `video` = `null` en un post con vídeo. Un post inexistente devuelve `status: success`, título "Public Post \| LinkedIn" y `description` "Sign in to view more content" |
+| LinkedIn | artículo (`/pulse/<slug>`) | `title`, `author`, `date`, `description` (primera frase). Markdown con el artículo entero (25.000 caracteres) | Una URL de `/pulse/` mal escrita redirige a "Top Content on LinkedIn" con `status: success` |
+| LinkedIn | oferta (`/jobs/view/<slug>-<id>`) | Markdown completo: puesto, empresa, ubicación, antigüedad ("3 weeks ago"), candidatos ("28 applicants"), nivel, tipo de contrato, sector y descripción | Metadata vacía: `title` es el slug de la URL y `author`, `date` y `description` llegan a `null`. Usar Markdown, no metadata |
+| LinkedIn | búsqueda de empleo (`/jobs/search?keywords=…&location=…`) | Markdown con 60 ofertas por URL, cada una con su enlace `/jobs/view/…`. La metadata da el total ("11,000+ Open Roles") | Paginación sin probar. Una sola URL de búsqueda probada |
 
 Conclusiones:
 
@@ -30,9 +36,11 @@ Conclusiones:
 - X es la única que da el fichero de vídeo de forma fiable.
 - Captura de un post suelto: X (con `element`) e Instagram (con la URL embed). 
 - Datos de perfil: Instagram (con cifras), X y YouTube (nombre, bio, avatar). TikTok no.
-- Ninguna red permite listar el contenido de un perfil (timeline, vídeos de un canal, grid). No prometerlo en ninguna página.
+- Ninguna red permite listar el contenido de un perfil (timeline, vídeos de un canal, grid). No prometerlo en ninguna página. **LinkedIn es la excepción**: el Markdown de una empresa trae sus últimas 10 a 20 publicaciones, el de un perfil su actividad reciente con enlaces, y una URL de búsqueda de empleo lista 60 ofertas. Prometer solo eso (lo que trae la página pública), nunca el historial completo.
+- LinkedIn es la red que más datos da sin login: perfiles con experiencia y formación, empresas con seguidores y publicaciones, posts con comentarios, artículos enteros y ofertas de empleo. El dato rico está en el Markdown, no en la metadata (en las ofertas la metadata viene vacía). Las landings de LinkedIn se construyen sobre `markdown(url)` y, donde haga falta un campo suelto, reglas `data`.
 - Un post borrado o inexistente no da error: devuelve campos vacíos o un título genérico. Cada landing debe enseñar a comprobar `author`/`date` antes de pintar.
 - Todas necesitan API key (el proxy se resuelve solo con cualquier key, la gratuita incluida). Los `request` de las landings llevan `pro: true`, como en `website-to-markdown/youtube-transcripts`.
+- El endpoint sin key no tiene proxy, así que no pasa los bloqueos de Instagram, X o LinkedIn. Lo único que se pide sin key en una landing es la `figure` (`apiUrlFor`): las de `instagram-post-screenshots` y `tweet-screenshots` pueden salir rotas para cualquier visitante. Decidir en el paso 8 entre servirlas como imagen estática generada con key (hay que ampliar el contrato de `figure` y su test) o quitarlas. Ninguna landing nueva de la vertical lleva `figure` en vivo hasta entonces.
 
 ## 3. Qué dice OpenSEO (investigación del 2026-12-04)
 
@@ -45,6 +53,13 @@ Cinco hallazgos que cambian el plan:
 3. **Las SERPs con volumen son de herramientas gratuitas.** "tweet screenshot" (TweetPik, PostSpark, 10015.io), "get youtube thumbnail", "tiktok thumbnail", "youtube description extractor": diez resultados, diez tools. Ahí compite una página `/tools/*`, no un caso de uso.
 4. **El ángulo "Instagram oEmbed sin token" está caducado.** En la SERP de "instagram oembed" aparece un artículo (wpmayor.com) que dice que Meta ha vuelto a permitir oEmbed sin token. No usar ese argumento sin leer antes la documentación de Meta.
 5. **Hay demanda de MCP por red.** "youtube mcp" (390), "instagram mcp" (320), "tiktok mcp" (260), "youtube mcp server" (140), "x mcp server" (110), "instagram mcp server" (90), "youtube transcript mcp" (90), "twitter mcp server" (50), casi todas con KD bajo. La página para agentes sube a la primera ola.
+
+6. **LinkedIn (investigación del 2026-12-04, unas 50 keywords y 7 SERPs).** Es la red con más demanda de la vertical y Microlink no aparece en el top 10 de ninguna keyword:
+   - Scraping: "linkedin scraper" (1.300, KD 21), "linkedin scraping" (1.300, KD 6, probablemente el mismo cubo), "linkedin data scraper" (260, KD 3), "scrape linkedin" (210, KD 9), "linkedin scraper api" y "linkedin scraping api" (140, KD 6 y 0), "linkedin data api" (70). SERP: GitHub, Chrome Web Store, Bright Data, Apify, PhantomBuster y comparativas. Va como caso de uso.
+   - Por tipo de página: "linkedin jobs scraper" / "linkedin job scraper" / "linkedin jobs api" (210 cada una, KD 14 a 16, mismo cubo), "linkedin profile scraper" (170, KD 13), "linkedin post api" / "linkedin posts api" (110, KD 26), "linkedin post scraper" (90, KD 8), "scrape linkedin profiles" (50), "scrape linkedin jobs" (50), "linkedin profile api" (50), "scrape linkedin posts" (40, KD 0), "linkedin company scraper" (30). SERPs de jobs y profile: Apify, PyPI, GitHub, Bright Data, PhantomBuster, extensiones. Casos de uso.
+   - MCP: "linkedin mcp" (1.900, KD 6) y "linkedin mcp server" (590, KD 8). Es la mayor demanda MCP de todas las redes (YouTube: 390). SERP: repos de GitHub, Taplio, Zapier, Apify, Bright Data, Docker Hub.
+   - Herramienta: "linkedin post inspector" (1.600, KD 6). El nº 1 es la herramienta oficial de LinkedIn y el resto son tools gratuitas pequeñas (ogimage.info, voicemoat.com, kinsta.com). `/tools/sharing-debugger` ya pinta la vista previa de LinkedIn y no aparece.
+   - Sin encaje: "linkedin post preview" (720) es de editores para redactar un post antes de publicarlo, no de previsualizar un enlace. "linkedin email scraper" (140) y "linkedin lead scraper" (30): la página pública no da emails. "linkedin post screenshot" y variantes: 10 al mes. "linkedin embed" (90): sin probar qué devuelve `iframe`.
 
 Límites de los datos: los volúmenes de variantes cercanas pueden ser el mismo cubo de Google ("scrape tweets", "tweet scraper" y "twitter scraper" dan los tres 880), así que no se suman. El KD 0 de "youtube transcript" (110.000) no es creíble sin mirar su SERP.
 
@@ -73,7 +88,7 @@ Antes de crear cualquier página de esta vertical:
 | `/tools/sharing-debugger` | "twitter card validator" 720, KD 1. "twitter card preview" 390, KD 3 | El validador oficial de X ya no existe y la SERP es débil. Añadir esos términos a título, H2 y FAQ |
 | `/tools/video-downloader` | "x video downloader" 60.500, KD 20. "twitter video to mp4" 40.500, KD 35 | Valorar una subpágina `/tools/video-downloader/twitter`. El MP4 de X es lo más fiable de toda la sección 2 |
 
-### Bloque B: tools nuevas (2)
+### Bloque B: tools nuevas (3)
 
 1. **`/tools/tweet-screenshot`**
    - Lidera: "tweet screenshot" (880, KD 7). Secundarias: "tweet to image" (210, KD 0), "twitter screenshot generator" (140), "twitter post screenshot" (90), "tweet screenshot generator" (50), "tweet to image converter" (50), "tweet to png" (40).
@@ -85,9 +100,15 @@ Antes de crear cualquier página de esta vertical:
    - Lidera: "embed youtube shorts" (260, KD 3). Secundarias: "how to embed youtube shorts" (140, KD 0), "youtube shorts embed" (70, KD 0).
    - Por qué: la SERP son foros y páginas de ayuda. Reutiliza `ProviderSubtool`. Las URLs de Shorts ya resuelven al player (verificado).
 
+3. **`/tools/sharing-debugger/linkedin`** (o un `/tools/linkedin-post-inspector` si el componente no admite subpáginas)
+   - Lidera: "linkedin post inspector" (1.600, KD 6). Secundaria: "linkedin preview tool" (30).
+   - Por qué: KD de un dígito, el resto de la SERP son tools pequeñas y `/tools/sharing-debugger` ya tiene el componente de vista previa de LinkedIn (`components/pages/sharing-debugger/preview/linkedin.js`). Es la misma tool con la vista de LinkedIn delante.
+   - Qué lleva: pegar URL, vista previa del enlace como la pinta LinkedIn, avisos de `og:*` que faltan. Explicar que la herramienta oficial pide login y que esta no.
+   - Antes: comprobar si "linkedin post inspector" se puede atacar desde la página actual (bloque A) o si hace falta la subpágina; elegir lo que no canibalice "twitter card validator".
+
 Tools con volumen que no entran ahora: miniaturas de YouTube ("youtube thumbnail downloader" 14.800, KD 29, SERP de dominios de marca exacta), miniaturas de TikTok e Instagram ("instagram thumbnail downloader" 1.600, "tiktok thumbnail downloader" 880, ambas KD 0) y foto de canal de YouTube ("youtube profile picture downloader" 1.600, KD 0). La API las entrega, pero son búsquedas de consumidor. Decisión de negocio, no técnica.
 
-### Bloque C: casos de uso en `/use-cases/social-media/*` (8 + hub)
+### Bloque C: casos de uso en `/use-cases/social-media/*` (13 + hub)
 
 Arquitectura: vertical nueva `social-media` en `registry/verticals.js` + `registry/social-media.js`. El slug lleva la red, así que hay que añadir esa excepción al contrato ("the slug names the job, not a brand"). `productHref`: `/metadata`. Comprobar que `src/helpers/llms-txt.js` lista la vertical.
 
@@ -142,7 +163,49 @@ Arquitectura: vertical nueva `social-media` en `registry/verticals.js` + `regist
    - Contenido: instalar `@microlink/mcp`, y un ejemplo por red (transcript de YouTube, datos de un post de Instagram, texto de un post de X, datos de un vídeo de TikTok).
    - SERP: repos de GitHub y directorios de MCP. Además de la página, dar de alta el servidor en esos directorios (mcpservers.org sale en la SERP).
 
-9. **Hub `/use-cases/social-media`**: tarjetas por red, la tabla "qué se puede sacar de cada red" de la sección 2, cómo detectar un post borrado, y enlaces a las tools de los bloques A y B.
+10. **`linkedin-scraper`**
+   - Lidera: "linkedin scraper" (1.300, KD 21) y "linkedin scraping" (1.300, KD 6). Secundarias: "linkedin data scraper" (260, KD 3), "scrape linkedin" (210, KD 9), "linkedin scraper api" (140, KD 6), "linkedin scraping api" (140, KD 0), "linkedin data api" (70), "linkedin company scraper" (30).
+   - H1: "Scrape LinkedIn company pages, profiles and posts from a URL".
+   - Llamadas: `markdown(url)` sobre una página de empresa (seguidores, About, sedes, últimas publicaciones) y `metadata(url)` para los campos normalizados. Es la puerta de entrada: enseña qué da cada tipo de URL de LinkedIn (tabla corta) y enlaza a las páginas de perfil, empleo y posts.
+   - SERP: GitHub, Bright Data, Apify, PhantomBuster, extensiones y comparativas. Casi todos piden cookies o cuenta de LinkedIn: el argumento es "sin cuenta, sin cookies, sin riesgo de baneo de tu perfil".
+   - Límite, arriba y claro: una URL pública por llamada. Sin búsqueda de personas, sin Sales Navigator, sin emails ni teléfonos, sin el historial completo de publicaciones (solo las que pinta la página pública).
+
+11. **`linkedin-profile-scraper`**
+   - Lidera: "linkedin profile scraper" (170, KD 13). Secundarias: "scrape linkedin profiles" (50, KD 14), "linkedin profile api" (50, KD 16), "linkedin profile data api" (10), "linkedin profile to json" (10).
+   - H1: "Scrape LinkedIn profile data: experience, education and activity".
+   - Llamadas: `metadata(url)` (nombre, cargo, avatar) + `markdown(url)` (experiencia, formación, ubicación, seguidores, artículos, actividad). Valorar reglas `data` para cargo y ubicación sueltos: verificar los selectores antes.
+   - Límite: perfiles públicos, lo que LinkedIn enseña sin login. Sin email ni teléfono, sin contactos, sin captura (muro "Join LinkedIn").
+
+12. **`linkedin-jobs-scraper`**
+   - Lidera: "linkedin jobs scraper" (210, KD 14). Secundarias: "linkedin job scraper" (mismo cubo), "linkedin jobs api" (210, KD 16), "scrape linkedin jobs" (50, KD 13), "linkedin job postings api" (10).
+   - H1: "Scrape LinkedIn job postings from a search or job URL".
+   - Llamadas: `markdown(searchUrl)` para la lista (60 ofertas con enlace) y `markdown(jobUrl)` para el detalle (puesto, empresa, ubicación, antigüedad, candidatos, nivel, contrato, sector, descripción). No usar metadata: en ofertas viene vacía.
+   - SERP: Apify, PyPI, JobSpy (GitHub), Bright Data, n8n. Encaja con caso de uso.
+   - Verificar antes: paginación de la búsqueda (`start=`), filtros de la URL que se respetan, y qué devuelve una oferta cerrada.
+
+13. **`linkedin-post-scraper`**
+   - Lidera: "linkedin post scraper" (90, KD 8). Secundarias: "linkedin posts api" / "linkedin post api" (110, KD 26), "scrape linkedin posts" (40, KD 0).
+   - H1: "Scrape LinkedIn posts and articles from a URL".
+   - Llamadas: `metadata(url)` (autor, texto, miniatura, fecha) + `markdown(url)` (texto, reacciones, comentarios y primeros comentarios). Los artículos `/pulse/` dan el texto entero en Markdown.
+   - Límite: un post por URL. Solo los primeros comentarios que pinta la página, sin vídeo, sin la lista de quién reaccionó.
+   - Verificar antes: `date` en un post de hace semanas (hoy solo comprobado en uno de 6 h), y qué devuelve un post de un perfil privado.
+
+14. **`linkedin-mcp`**
+   - Lidera: "linkedin mcp" (1.900, KD 6). Secundaria: "linkedin mcp server" (590, KD 8).
+   - H1: "Give your AI agent LinkedIn data with an MCP server".
+   - Por qué página propia y no dentro de `social-media-mcp`: tiene cinco veces la demanda de "youtube mcp" y su SERP (repos y vendedores de LinkedIn) es distinta. `social-media-mcp` sigue con las otras cuatro redes y enlaza a esta.
+   - Contenido: instalar `@microlink/mcp` y un ejemplo por tipo de URL (perfil, empresa, oferta, post), sin cuenta de LinkedIn. Los competidores de la SERP piden cookies de sesión o OAuth de tu propia cuenta: ese es el argumento.
+   - Verificar antes: qué herramientas de `@microlink/mcp` devuelven el Markdown de LinkedIn con proxy y con qué key.
+
+15. **Hub `/use-cases/social-media`**: tarjetas por red, la tabla "qué se puede sacar de cada red" de la sección 2, cómo detectar un post borrado, y enlaces a las tools de los bloques A y B. Al publicar LinkedIn, añadir su fila a `hub/networks.js`.
+
+Reglas propias de LinkedIn (aplican a las páginas 10 a 14):
+
+- **Legalidad**: LinkedIn es la red más litigiosa con el scraping. Antes de escribir, leer el User Agreement de LinkedIn del día y no afirmar nada sobre sentencias (hiQ y otras) sin fuente oficial. La FAQ de legalidad: datos públicos, sin login, sin cuenta, el usuario responde de cómo usa los datos y de la ley de protección de datos que le aplica (los perfiles son datos personales: mencionarlo de forma explícita).
+- **API oficial**: la de LinkedIn exige ser partner aprobado para datos de perfiles y empresas que no gestionas. Contrastarlo en `learn.microsoft.com/linkedin` antes de escribir la comparación; si no se puede verificar, dejarla fuera.
+- **Sin key no hay proxy**: las figuras en vivo (`apiUrlFor`, sin key) probablemente no pasan en LinkedIn. No poner `figure` en vivo en estas páginas: solo JSON y Markdown reales recortados.
+- **Ejemplos**: `linkedin.com/company/nasa/`, `linkedin.com/in/williamhgates/`, `linkedin.com/posts/williamhgates_an-open-letter-to-congress-activity-7534539015228895233-jUNZ`, `linkedin.com/pulse/open-letter-congress-bill-gates-zyote`, `linkedin.com/jobs/search?keywords=engineer&location=United%20States`. Las ofertas caducan: elegir una el mismo día de escribir y regenerar la respuesta.
+- `related` de cada una: las otras de LinkedIn + `social-media/instagram-profile-scraper` o `social-media/scrape-tweets` (misma tarea en otra red) + una de otra vertical (`scraping/website-to-json`, `website-metadata/blocked-sites`, `website-to-markdown/llm-context`).
 
 ### Descartado tras la investigación
 
@@ -154,6 +217,10 @@ Arquitectura: vertical nueva `social-media` en `registry/verticals.js` + `regist
 | `social-link-previews` | "social media link preview" 30 al mes. Se integra en el hub |
 | `x-profile-data`, `youtube-channel-data` | 10 a 30 al mes, y el canal de YouTube tiene el bug del `title` |
 | URL del vídeo de YouTube, vídeo de TikTok y de reels | La API no lo entrega de forma fiable |
+| `linkedin-post-screenshots` | "linkedin post screenshot" y variantes: 10 al mes. La captura funciona (URL del post y embed), pero no hay demanda |
+| "linkedin post preview" | 720 al mes, pero la SERP es de editores para redactar posts, no de previsualizar enlaces. No es nuestro producto |
+| "linkedin email scraper", "linkedin lead scraper" | La página pública no da emails ni teléfonos. No prometerlo |
+| Embed de LinkedIn (`/tools/embed-url/linkedin`) | "linkedin embed" 90 al mes y sin probar qué devuelve `iframe`. Revisar después del paso 5b |
 
 ## 6. Qué lleva cada caso de uso
 
@@ -167,7 +234,7 @@ Además del contrato de `intent-landing.md`:
 - **Comparación con la API oficial** en el bloque `why`: qué alta exige. Verificar cada afirmación en la documentación oficial del día. No citar precios de terceros. No usar el argumento del token de Instagram sin comprobarlo.
 - **FAQ** con las preguntas literales: "Can I scrape … without the … API?", "Do I need an API key?", "Does it work with Shorts / Reels / private accounts?", "What comes back for a deleted post?", "Is it allowed?".
 - **Una FAQ de legalidad** por página: datos públicos, sin login, respetar los términos de cada red y los derechos del autor.
-- **URLs de ejemplo vivas** de cuentas institucionales. Usadas en las pruebas: `x.com/NASA/status/2113776971603689874`, `instagram.com/p/DKxwlfeyIbc/`, `instagram.com/reel/Cz37V8Qu__Y/`, `instagram.com/nasa/`, `youtube.com/watch?v=aqz-KE-bpKQ`, `tiktok.com/@scout2015/video/6718335390845095173`.
+- **URLs de ejemplo vivas** de cuentas institucionales. Usadas en las pruebas: `x.com/NASA/status/2113776971603689874`, `instagram.com/p/DKxwlfeyIbc/`, `instagram.com/reel/Cz37V8Qu__Y/`, `instagram.com/nasa/`, `youtube.com/watch?v=aqz-KE-bpKQ`, `tiktok.com/@scout2015/video/6718335390845095173`. LinkedIn: ver las reglas propias del bloque C.
 - `related`: 6 slugs. Las otras páginas de la misma red + la misma tarea en otra red + una de otra vertical (`scraping/website-to-json`, `website-metadata/blocked-sites`, `youtube-transcripts`).
 
 ## 7. Para que los agentes nos encuentren
@@ -232,8 +299,9 @@ Pasos, cada uno es una sesión nueva. Entre corchetes, el modelo con el que abri
     - `scrape-tweets`: `social-media/tweet-screenshots`, `social-media/instagram-post-scraper`, `social-media/tiktok-scraper`, `social-media/youtube-video-metadata`, `social-media/social-media-mcp`, `scraping/website-to-json`.
     - `tweet-screenshots`: `social-media/scrape-tweets`, `social-media/instagram-post-screenshots`, `social-media/social-media-mcp`, `website-screenshot/capture-element`, `website-screenshot/dark-mode`, `website-screenshot/open-graph-images`.
 - [ ] 5. **[Opus]** TikTok, YouTube y agentes: `tiktok-scraper`, `youtube-video-metadata`, `social-media-mcp`.
+- [ ] 5b. **[Fable]** LinkedIn: registrar las 5 entradas (`linkedin-scraper`, `linkedin-profile-scraper`, `linkedin-jobs-scraper`, `linkedin-post-scraper`, `linkedin-mcp`) y publicarlas, más la fila del hub. Fable porque es la primera red construida sobre Markdown y no sobre metadata, y hay que decidir cómo se enseña una respuesta de 30.000 caracteres recortada. Antes, cerrar los "verificar antes" de cada página, la legalidad y la API oficial. Si la sesión se alarga, partir en dos: `linkedin-scraper` + `linkedin-profile-scraper` primero.
 - [ ] 6. **[Fable]** Tool `/tools/tweet-screenshot`.
-- [ ] 7. **[Opus]** Tool `/tools/embed-url/youtube-shorts`, enlaces entrantes y ejemplos en las docs.
+- [ ] 7. **[Opus]** Tool `/tools/embed-url/youtube-shorts`, tool de LinkedIn Post Inspector (bloque B.3), enlaces entrantes y ejemplos en las docs (LinkedIn incluido).
 - [ ] 8. **[Fable]** Revisión final: `npm test`, revisión visual del hub y de una página por red, y PR a `master`.
 
 A los 28 días del despliegue, revisar posiciones en OpenSEO para las keywords que lideran cada página.
