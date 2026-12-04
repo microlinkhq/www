@@ -77,6 +77,9 @@ describe('sectionFor', () => {
     expect(sectionFor('/use-cases/website-screenshot')).toBe(
       'Use cases: Screenshot API'
     )
+    expect(sectionFor('/use-cases/social-media/instagram-post-scraper')).toBe(
+      'Use cases: Social media'
+    )
     expect(sectionFor('/use-cases/customers/handinger')).toBe(
       'Customer stories'
     )

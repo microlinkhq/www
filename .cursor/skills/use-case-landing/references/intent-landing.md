@@ -6,9 +6,13 @@ Product use cases live under a vertical hub and are rendered by the shared
 ## Routes
 
 - Hub: `/use-cases/<vertical>` from `src/pages/use-cases/<vertical>/index.js`
-  (`website-screenshot`, `website-to-pdf`, `website-to-markdown`, `website-metadata`).
+  (`website-screenshot`, `website-to-pdf`, `website-to-markdown`, `website-metadata`,
+  `scraping`, `proxy`, `search-api`, `social-media`).
 - Landing: `/use-cases/<vertical>/<intent>` from `src/pages/use-cases/<vertical>/<intent>.js`.
 - One search intent per landing. The slug names the job, not a brand or a parameter.
+  The `social-media` vertical is the one exception: the network is part of the job
+  ("instagram scraper", "scrape tweets"), so its slugs carry the network name
+  (`social-media/instagram-post-scraper`). Never name a vendor or a competitor.
 
 ## Files per landing
 
@@ -34,6 +38,19 @@ Product use cases live under a vertical hub and are rendered by the shared
 itself. They render as the same `UseCaseCard` grid as `/use-cases`, so those two counts
 are the ones that fill the rows. Prefer 6 when real relations exist: same-vertical
 siblings plus the cross-vertical twin (`website-to-markdown/blocked-sites` with `website-metadata/blocked-sites`).
+
+A vertical planned as a wave can register its landings before they are written: add
+`draft: true` to the entry. Drafts stay out of `USE_CASES` (no card, no route, no
+related link) and are exported as `DRAFT_USE_CASES`, so names, keywords and final
+`related` are decided once. The test fails when a draft already has a page, so remove
+the flag in the same commit that adds the page. While a vertical has a single
+published landing, its `related` holds 3 slugs from other verticals. Switch to the
+same-vertical set as soon as a sibling ships (the test enforces it).
+
+A hub that needs more than the card grid passes sections as `children` of
+`VerticalHub` (see `src/pages/use-cases/social-media/index.js`), built in
+`src/components/pages/use-cases/<vertical>/hub/`. Set `productLinkLabel` on the
+vertical when its name is not a product (`Social media` links to the `Metadata API`).
 
 2. Content module `src/components/pages/use-cases/<vertical>/<intent>.js` exporting
 `CONTENT`. It must stay import-free (strings, arrays, objects only) so

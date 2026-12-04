@@ -1,6 +1,6 @@
 import { theme } from 'theme'
 import React from 'react'
-import { Code, Search } from 'lucide-react'
+import { Code, Search, Share2 } from 'lucide-react'
 
 import Flex from 'components/elements/Flex'
 import { Camera } from 'components/icons/Camera'
@@ -16,6 +16,7 @@ const ICONS = {
   markdown: Markdown,
   pdf: PDF,
   search: Search,
+  share: Share2,
   shield: ShieldUser
 }
 
