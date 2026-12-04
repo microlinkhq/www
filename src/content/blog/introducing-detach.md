@@ -1,7 +1,7 @@
 ---
 title: 'Introducing detach'
 subtitle: 'Queue a request now, collect it later'
-description: 'Run any Microlink API request in the background, with 5 minutes for each run, then collect the result by sending it again. Polling is free of charge.'
+description: 'Run any Microlink API request in the background, with 5 minutes for each run. Collect the result by sending it again, or have it posted to your webhook.'
 authors:
   - kiko
 date: '2026-12-03'
@@ -17,7 +17,7 @@ import {
 } from 'helpers/plan-timeouts'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 
-Starting today, any Microlink API request can run in the background. Add [detach](/docs/api/parameters/detach) to it, and the API queues it and answers at once. Send the same request again later to get the result.
+Starting today, any Microlink API request can run in the background. Add [detach](/docs/api/parameters/detach) to it, and the API queues it and answers at once. Send the same request again later to get the result, or name a webhook and the API posts the result to you.
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io', screenshot: true, detach: true }} />
 
@@ -27,6 +27,7 @@ Starting today, any Microlink API request can run in the background. Add [detach
 - The same request answers with the result once it is done: the normal `200`, or the error it ended with.
 - A detached request has **{DETACHED_REQUEST_TIMEOUT_MINUTES} minutes** to finish on every plan, instead of {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on pro and {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on free.
 - **Polling is free.** A detached request that finishes within {DETACHED_PENDING_EDGE_MINUTES} minutes costs 2 requests, the first one and the one that gets the result, however many times you poll in between.
+- **Or skip polling.** With `detach.webhook`, the API posts the result to your URL, signed with your API key, and the request costs 1 request.
 - Timeouts and server errors are tried up to 3 times before an error is returned.
 - The [SDK](/docs/sdk/getting-started/overview), `mql.detached` in [mql](https://github.com/microlinkhq/microlink/tree/master/packages/mql), the CLI and the MCP server poll for you and resolve with the result.
 
@@ -64,7 +65,7 @@ Wait at least {DETACHED_RETRY_AFTER_SECONDS} seconds and send it again. It answe
 
 While the request is pending, a repeat is answered at the edge and does not reach your quota.
 
-There is no job id to store and no webhook to expose. The request is its own id: sending it again while it runs does not queue it twice, and its answer is kept for {DETACHED_RESULT_HOURS} hours for the API key that sent it (or the IP address, on the free endpoint).
+There is no job id to store. The request is its own id: sending it again while it runs does not queue it twice, and its answer is kept for {DETACHED_RESULT_HOURS} hours for the API key that sent it (or the IP address, on the free endpoint).
 
 ## Let the client poll
 
@@ -85,6 +86,30 @@ The call waits the `Retry-After` of each `202`, a little longer each time up to 
 
 [mql](https://github.com/microlinkhq/microlink/tree/master/packages/mql) waits the same way with `mql.detached(url, options)`. A plain `mql` call with `detach` sends the request once: it returns the result when it is cached, and the pending answer when it is not. The function client, the CLI and the MCP tools take `detach` like the SDK.
 
+## Or have the result sent to you
+
+Polling is optional.
+
+Pass `detach.webhook` with an `https` URL, and the API posts the result there once the request is done:
+
+<MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io', screenshot: true, detach: { webhook: 'https://example.com/microlink' } }} />
+
+The delivery is a JSON `POST` with the body the same request would get once it finishes, and its status in `x-microlink-status-code`. A request that ends in an error is delivered too. It is signed the [Standard Webhooks](https://www.standardwebhooks.com) way with your API key, so there is no secret to set up, and any Standard Webhooks library verifies it:
+
+```js
+import { Webhook } from 'standardwebhooks'
+
+const webhook = new Webhook(process.env.MICROLINK_API_KEY, { format: 'raw' })
+
+const payload = webhook.verify(rawBody, headers)
+```
+
+A receiver that is down, slow or answers anything but a `2xx` gets the delivery again, a little later each time and after its own `Retry-After`, for up to {DETACHED_RESULT_HOURS} hours. A delivery can arrive twice, so drop a repeated `webhook-id`. If the result is already cached, the first request answers with it and no webhook follows.
+
+The [SDK](/docs/sdk/getting-started/overview), mql and the function client send the request once and stop. Once it is queued, the SDK and the function client resolve `undefined` and `mql.detached` resolves the pending answer. The CLI takes `--detach.webhook=<url>`.
+
+With this change alone, a detached request no longer needs a client that stays around to collect it.
+
 ## Five minutes instead of ninety seconds
 
 The time budget starts when the request starts running, not when you send it, and it is the same on every plan: {DETACHED_REQUEST_TIMEOUT_MINUTES} minutes. That covers the whole request: loading the page, rendering it, and building the response. The limits inside it stay the same, such as the time [function](/docs/api/parameters/function) code can run; the [reference](/docs/api/parameters/detach#time-budget) lists them.
@@ -101,9 +126,11 @@ For a batch, that changes the failure mode. Thousands of URLs sent together are 
 
 A detached request costs 2 requests: the first one and the repeat that gets the result. Every poll in between is answered at the edge, the same way a [cached](/docs/api/basics/cache) response is, and is free of charge. The background run is free too. A request that takes 2 minutes costs 2 requests whether you poll it every {DETACHED_RETRY_AFTER_SECONDS} seconds or every 30. One that runs longer than {DETACHED_PENDING_EDGE_MINUTES} minutes can cost one more for each further {DETACHED_PENDING_EDGE_MINUTES} minutes.
 
-`detach` works on the free endpoint too, where it takes 2 of the requests of the day. The request belongs to your IP address there, so an [API key](/docs/api/basics/authentication) is the better fit.
+With a webhook there is nothing to poll, so a detached request costs 1 request: the first one. The delivery is never billed.
+
+`detach` works on the free endpoint too, where it takes 2 of the requests of the day. A webhook needs an API key, which signs each delivery. The request belongs to your IP address there, so an [API key](/docs/api/basics/authentication) is the better fit.
 
 ## Get started
 
-- The [detach](/docs/api/parameters/detach) reference covers the parameter, the time budget and the error codes.
+- The [detach](/docs/api/parameters/detach) reference covers the parameter, the [webhook](/docs/api/parameters/detach#webhook), the time budget and the error codes.
 - The [background requests](/docs/guides/common/background-requests) guide polls from the shell or your own loop, and runs many URLs at once.
