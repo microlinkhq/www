@@ -27,6 +27,7 @@
 - [colorScheme](https://microlink.io/docs/api/parameters/colorScheme.md): Force the browser to render websites in light or dark mode using the prefers-color-scheme CSS media feature.
 - [data](https://microlink.io/docs/api/parameters/data.md): Define custom data extraction rules using CSS selectors. Extract specific content like prices, reviews, or any structured data from any URL, through the API or the SDK.
 - [detach](https://microlink.io/docs/api/parameters/detach.md): Queue a request and collect it later. detach answers 202 pending, runs it in the background for 5 minutes, and returns the result when you send it again.
+- [detach › webhook](https://microlink.io/docs/api/parameters/detach/webhook.md): Have the API post the result of a detached request to your https URL, signed with your API key, instead of sending the request again to collect it.
 - [device](https://microlink.io/docs/api/parameters/device.md): Emulate a wide range of mobile, tablet, and desktop devices by automatically setting the correct viewport, user agent, and screen resolution.
 - [embed](https://microlink.io/docs/api/parameters/embed.md): Return a specific data field directly as the response body with appropriate content-type headers. Embed screenshots, PDFs, or extracted data directly in HTML, CSS, or Markdown.
 - [filename](https://microlink.io/docs/api/parameters/filename.md): Define a custom name for generated assets like screenshots or PDFs using the filename parameter.
