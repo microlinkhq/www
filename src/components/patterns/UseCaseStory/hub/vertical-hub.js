@@ -31,9 +31,15 @@ import {
 const linkStyle = size =>
   theme({ color: 'link', fontWeight: 'bold', fontSize: size })
 
+const productLinkLabelOf = vertical =>
+  vertical.productLinkLabel || vertical.product
+
 const startHereLinks = vertical =>
   [
-    { href: vertical.productHref, label: `Microlink ${vertical.product}` },
+    {
+      href: vertical.productHref,
+      label: `Microlink ${productLinkLabelOf(vertical)}`
+    },
     { href: vertical.docsHref, label: vertical.docsLabel },
     vertical.toolHref && { href: vertical.toolHref, label: vertical.toolLabel },
     { href: '/docs/api/getting-started/overview', label: 'Microlink docs' }
@@ -46,7 +52,7 @@ const otherVerticalSlugs = vertical =>
       .map(entry => entry.slug)
   )
 
-export const VerticalHub = ({ vertical }) => {
+export const VerticalHub = ({ vertical, children }) => {
   const entries = verticalUseCases(vertical.slug)
 
   return (
@@ -90,7 +96,7 @@ export const VerticalHub = ({ vertical }) => {
                 href={vertical.productHref}
                 css={linkStyle([2, 2, 3, 3])}
               >
-                Start with the {vertical.product}
+                Start with the {productLinkLabelOf(vertical)}
               </ArrowLink>
             </Box>
           </SectionInner>
@@ -111,6 +117,8 @@ export const VerticalHub = ({ vertical }) => {
             </CardGrid>
           </SectionInner>
         </Section>
+
+        {children}
 
         <Section css={theme({ pt: 0 })}>
           <SectionInner>

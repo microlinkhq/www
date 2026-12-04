@@ -6,6 +6,7 @@ import { WEBSITE_METADATA } from './registry/website-metadata'
 import { SCRAPING } from './registry/scraping'
 import { PROXY } from './registry/proxy'
 import { SEARCH_API } from './registry/search-api'
+import { SOCIAL_MEDIA, SOCIAL_MEDIA_DRAFTS } from './registry/social-media'
 import { INDUSTRIES } from './registry/industries'
 
 export const ACCENT = {
@@ -39,8 +40,11 @@ export const USE_CASES = [
   ...WEBSITE_METADATA,
   ...SCRAPING,
   ...PROXY,
-  ...SEARCH_API
+  ...SEARCH_API,
+  ...SOCIAL_MEDIA
 ]
+
+export const DRAFT_USE_CASES = [...SOCIAL_MEDIA_DRAFTS]
 
 export { INDUSTRIES, VERTICALS }
 

@@ -174,5 +174,32 @@ export const VERTICALS = [
         label: 'Start with the Search API'
       }
     }
+  },
+  {
+    slug: 'social-media',
+    name: 'Social media',
+    product: 'Social media',
+    productLinkLabel: 'Metadata API',
+    productHref: '/metadata',
+    docsHref: '/docs/guides/metadata',
+    docsLabel: 'Metadata guide',
+    toolHref: '/tools/embed-url',
+    toolLabel: 'Free embed code tool',
+    icon: 'share',
+    iconBg: 'pink7',
+    hub: {
+      title: 'Social media scraping API use cases',
+      description:
+        'Recipes with code to read public YouTube, X, Instagram and TikTok posts from their URL: text, author, date, counts, media and screenshots.',
+      h1: 'Social media use cases',
+      intro:
+        'Recipes for reading public social media content from code: Instagram posts and Reels, tweets, TikTok videos and YouTube videos. Every recipe starts from the URL of one public post, video or profile and returns its data as JSON, with no login and no app review on the network. One job per page, with code you can paste and a plain list of what each network does not return.',
+      cta: {
+        headlinePrefix: 'Ready to read',
+        headlineAccent: 'social posts from a URL',
+        body: 'Every recipe on this page runs on the same endpoint. Start on the free API key, with proxy, headers and ttl included, and pick a paid plan when you need volume.',
+        label: 'Start with the Metadata API'
+      }
+    }
   }
 ]
