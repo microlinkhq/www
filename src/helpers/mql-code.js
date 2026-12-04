@@ -40,6 +40,35 @@ const microlink = createClient(${
 
 const CONTENT_METHODS = ['markdown', 'html', 'text']
 
+const FORMAT_SHORTHANDS = ['markdown', 'text']
+
+const isOptionObject = value =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+
+const toShorthandRule = (format, value) => {
+  if (value === true) return { attr: format }
+  if (isOptionObject(value)) return { ...value, attr: format }
+}
+
+const expandFormatShorthands = options => {
+  if (typeof options.function === 'string') return options
+  const expanded = { ...options }
+  const data = isOptionObject(options.data) ? { ...options.data } : {}
+  for (const format of FORMAT_SHORTHANDS) {
+    if (!Object.hasOwn(expanded, format)) continue
+    const value = expanded[format]
+    if (value === false) {
+      delete expanded[format]
+      continue
+    }
+    const rule = toShorthandRule(format, value)
+    if (!rule || Object.hasOwn(data, format)) continue
+    delete expanded[format]
+    data[format] = rule
+  }
+  return Object.keys(data).length > 0 ? { ...expanded, data } : expanded
+}
+
 const COLLECTION_METHODS = {
   emails: { selector: 'html', attr: 'html', type: 'email' },
   links: { selectorAll: 'a', attr: 'href', type: 'url' },
@@ -314,7 +343,7 @@ const renderSdkCall = (url, { method, binding, fn, rules, opts }) => {
 }
 
 export const sdkCall = (url, options = {}) =>
-  translateToSdkCalls(options)
+  translateToSdkCalls(expandFormatShorthands(options))
     .map(call => renderSdkCall(url, call))
     .join('\n\n')
 
@@ -841,7 +870,7 @@ const toCliFlag = ([name, value]) => {
 }
 
 const generateCliCommand = (url, { apiKey, ...options }) => {
-  const { method, data, flags } = toCliCommand(options)
+  const { method, data, flags } = toCliCommand(expandFormatShorthands(options))
   const entries = Object.entries(flags)
   if (!entries.every(isSentByCli)) return
 

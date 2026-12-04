@@ -100,7 +100,7 @@ const ruby = {
             '@type': 'HowToStep',
             position: 1,
             name: 'Send the request',
-            text: 'Make an HTTP GET to api.microlink.io with the url and data.markdown.attr parameters.',
+            text: 'Make an HTTP GET to api.microlink.io with the url and markdown parameters.',
             url: `${PAGE_URL}#quickstart`
           },
           {
@@ -167,7 +167,7 @@ require 'uri'
 uri = URI('https://api.microlink.io')
 uri.query = URI.encode_www_form(
   url: 'https://example.com',
-  'data.markdown.attr': 'markdown',
+  markdown: true,
   meta: false # skip metadata extraction for a faster response
 )
 
@@ -190,8 +190,7 @@ require 'uri'
 uri = URI('https://api.microlink.io')
 uri.query = URI.encode_www_form(
   url: 'https://example.com/blog/post',
-  'data.markdown.attr': 'markdown',
-  'data.markdown.selector': 'article', # keep just the article body
+  'markdown.selector': 'article', # keep just the article body
   meta: false
 )
 
@@ -214,8 +213,7 @@ require 'uri'
 uri = URI('https://api.microlink.io')
 uri.query = URI.encode_www_form(
   'url' => 'https://app.example.com/docs',
-  'data.markdown.attr' => 'markdown',
-  'data.markdown.selector' => 'main',
+  'markdown.selector' => 'main',
   'prerender' => 'true',        # render JS in a real browser first
   'waitForSelector' => 'main h1', # wait until the content exists
   'meta' => 'false'
@@ -239,7 +237,7 @@ require 'uri'
 uri = URI('https://api.microlink.io')
 uri.query = URI.encode_www_form(
   url: 'https://example.com',
-  'data.markdown.attr': 'markdown',
+  markdown: true,
   meta: false,
   embed: 'markdown' # respond with text/markdown instead of JSON
 )
@@ -271,7 +269,7 @@ File.write('page.md', Net::HTTP.get(uri))`
     uri = URI('https://api.microlink.io')
     uri.query = URI.encode_www_form(
       url: params.require(:url),
-      'data.markdown.attr': 'markdown',
+      markdown: true,
       meta: false
     )
 
@@ -298,7 +296,7 @@ get '/markdown' do
   uri = URI('https://api.microlink.io')
   uri.query = URI.encode_www_form(
     url: params[:url],
-    'data.markdown.attr': 'markdown',
+    markdown: true,
     meta: false,
     embed: 'markdown'
   )
@@ -321,8 +319,7 @@ end`
     uri = URI('https://api.microlink.io')
     uri.query = URI.encode_www_form(
       url: target_url,
-      'data.markdown.attr': 'markdown',
-      'data.markdown.selector': 'article',
+      'markdown.selector': 'article',
       meta: false
     )
 
@@ -350,7 +347,7 @@ require 'uri'
 uri = URI('https://api.microlink.io')
 uri.query = URI.encode_www_form(
   url: ARGV.fetch(0),
-  'data.markdown.attr': 'markdown',
+  markdown: true,
   meta: false
 )
 
@@ -514,10 +511,10 @@ puts res.dig('data', 'markdown')`
         answer: (
           <>
             <div>
-              Pass a CSS selector with{' '}
-              <code>data.markdown.selector=article</code> and the extraction is
-              scoped to that element: headers, footers, and sidebars are dropped
-              before conversion, which keeps token counts down.
+              Pass a CSS selector with <code>markdown.selector=article</code>{' '}
+              and the extraction is scoped to that element: headers, footers,
+              and sidebars are dropped before conversion, which keeps token
+              counts down.
             </div>
             <div>
               See the{' '}
