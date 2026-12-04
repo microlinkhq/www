@@ -292,7 +292,7 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
         description:
           'JSend fail/error payload. `code` is machine-readable; `message` is human-readable.',
         properties: {
-          status: { type: 'string', enum: ['fail', 'error'] },
+          status: { type: 'string', enum: ['fail'] },
           code: {
             type: 'string',
             enum: errorCodes,

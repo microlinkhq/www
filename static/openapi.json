@@ -1349,8 +1349,7 @@
           "status": {
             "type": "string",
             "enum": [
-              "fail",
-              "error"
+              "fail"
             ]
           },
           "code": {
