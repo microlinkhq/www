@@ -129,9 +129,9 @@ export const Hero = () => {
                   px: [4, 0]
                 })}
               >
-                Debug and validate metadata HTML markup, including Open Graph,
-                microdata, RDFa, JSON-LD, and more. Preview how your URL appears
-                on major social networks instantly.
+                Validate Open Graph, Twitter Cards, JSON-LD, microdata, and
+                RDFa. Preview how your URL appears on X, Facebook, LinkedIn, and
+                every major network.
               </Caption>
 
               <Flex css={{ justifyContent: 'center', alignItems: 'center' }}>
