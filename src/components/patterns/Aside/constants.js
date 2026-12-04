@@ -290,7 +290,13 @@ const ROUTES_API = [
       },
       {
         name: 'detach',
-        href: '/docs/api/parameters/detach'
+        href: '/docs/api/parameters/detach',
+        posts: [
+          {
+            name: 'webhook',
+            href: '/docs/api/parameters/detach/webhook'
+          }
+        ]
       },
       {
         name: 'device',

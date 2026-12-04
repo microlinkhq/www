@@ -73,6 +73,8 @@
   "src/content/docs/api/parameters/colorScheme.md": "2026-01-06T00:00:00.000Z",
   "src/content/docs/api/parameters/data.md": "2026-01-06T00:00:00.000Z",
   "src/content/docs/api/parameters/detach.md": "2026-12-03T00:00:00.000Z",
+  "src/content/docs/api/parameters/detach/index.md": "2026-12-04T00:00:00.000Z",
+  "src/content/docs/api/parameters/detach/webhook.md": "2026-12-04T00:00:00.000Z",
   "src/content/docs/api/parameters/device.md": "2026-01-06T00:00:00.000Z",
   "src/content/docs/api/parameters/embed.md": "2026-01-06T00:00:00.000Z",
   "src/content/docs/api/parameters/filename.md": "2026-01-06T00:00:00.000Z",

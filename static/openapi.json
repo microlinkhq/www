@@ -167,6 +167,18 @@
             }
           },
           {
+            "name": "detach.webhook",
+            "in": "query",
+            "required": false,
+            "description": "Have the API post the result of a detached request to your https URL, signed with your API key, instead of sending the request again to collect it. Requires an API key (free plan included).",
+            "schema": {
+              "type": "string"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/detach/webhook"
+            }
+          },
+          {
             "name": "device",
             "in": "query",
             "required": false,
