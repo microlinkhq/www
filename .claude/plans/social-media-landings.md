@@ -190,7 +190,12 @@ Todo el trabajo va en una sola rama, `feat/social-media-use-cases`, y se mergea 
 
 Pasos, cada uno es una sesión nueva. Entre corchetes, el modelo con el que abrirla: Fable donde hay decisiones de arquitectura o componentes nuevos, Opus donde se replica una estructura que ya existe. Si la sesión está abierta con otro modelo, cambiarlo con `/model` antes de empezar.
 
-- [ ] 1. **[Opus]** Bloque A: `EXAMPLE_URL` roto de `/tools/embed-url/instagram` primero, luego el resto de la tabla.
+- [x] 1. **[Opus]** Bloque A: `EXAMPLE_URL` roto de `/tools/embed-url/instagram` primero, luego el resto de la tabla.
+  - Hecho el 2026-12-04. El tuit de ejemplo de `/tools/embed-url/twitter-or-x` también estaba borrado: ahora apuntan al reel `Cz37V8Qu__Y` y a `x.com/NASA/status/2113776971603689874`.
+  - Componentes compartidos nuevos en `components/pages/embed-url`: `EmbedApi` (llamada SDK + "Read the docs") y `EmbedSnippets` (bloques de HTML). Reutilizarlos en el paso 7.
+  - Los enlaces a los casos de uso de X desde `/tools/embed-url/twitter-or-x` quedan para el paso 7 (enlaces entrantes): esas páginas aún no existen.
+  - Las URLs `/shorts/` ya salen como player vertical 9:16 (`helpers/embed-providers.js`). `/tools/embed-url/youtube-shorts` (paso 7) parte de ahí.
+  - `/tools/video-downloader/twitter`: no se construye. Las dos SERPs ("x video downloader", "twitter video to mp4") son 100 % descargadores de consumidor; solo dos vendedores de API (twitterapi.io, Sorsa) posicionan con uno como gancho. Es tool nueva y decisión de negocio (criterio 4 de la sección 4), no mejora de lo que ya posiciona.
 - [ ] 2. **[Fable]** Vertical `social-media`: registro con las entradas de las 8 landings, hub, excepción del contrato, tests y `llms.txt`. Incluye la primera landing, `instagram-post-scraper`, como referencia para las demás.
 - [ ] 3. **[Opus]** Instagram: `instagram-profile-scraper`, `instagram-post-screenshots`.
 - [ ] 4. **[Opus]** X: `scrape-tweets`, `tweet-screenshots`.
