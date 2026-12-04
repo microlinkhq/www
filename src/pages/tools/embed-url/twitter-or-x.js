@@ -280,9 +280,8 @@ const TwitterEmbedPage = () => (
       title='Embed tweets from your code'
       caption={
         <>
-          This tool is one API call. Send a post URL with <b>iframe</b> enabled
-          and get the official embed HTML, plus the post text, author, date and
-          image as JSON.
+          This tool is one API call. Send a post URL from your backend and get
+          back the official X embed HTML, ready to drop into your page.
         </>
       }
       mqlCode={{ url: EXAMPLE_URL, iframe: true }}

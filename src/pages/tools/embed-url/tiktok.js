@@ -242,9 +242,9 @@ const TikTokEmbedPage = () => (
       title='TikTok embed API'
       caption={
         <>
-          This tool is one API call. Send a TikTok video URL with <b>iframe</b>{' '}
-          enabled and get the official player HTML, plus the caption, creator,
-          date and cover image as JSON.
+          This tool is one API call. Send a TikTok video URL from your backend
+          and get back the official TikTok player HTML, ready to drop into your
+          page.
         </>
       }
       mqlCode={{ url: EXAMPLE_URL, iframe: true }}
