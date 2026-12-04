@@ -3,7 +3,8 @@ export const LANG_LANDINGS = [
   { lang: 'python', label: 'Python', href: '/pdf/python' },
   { lang: 'php', label: 'PHP', href: '/pdf/php' },
   { lang: 'ruby', label: 'Ruby', href: '/pdf/ruby' },
-  { lang: 'go', label: 'Go', href: '/pdf/go' }
+  { lang: 'go', label: 'Go', href: '/pdf/go' },
+  { lang: 'csharp', label: 'C#', href: '/pdf/csharp' }
 ]
 
 export default LANG_LANDINGS
