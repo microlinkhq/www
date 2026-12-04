@@ -217,6 +217,9 @@ const ENTRIES = [
     ],
     related: [
       'social-media/linkedin-profile-scraper',
+      'social-media/linkedin-jobs-scraper',
+      'social-media/linkedin-post-scraper',
+      'social-media/linkedin-mcp',
       'social-media/scrape-tweets',
       'scraping/website-to-json'
     ]
@@ -238,6 +241,9 @@ const ENTRIES = [
     ],
     related: [
       'social-media/linkedin-scraper',
+      'social-media/linkedin-post-scraper',
+      'social-media/linkedin-jobs-scraper',
+      'social-media/linkedin-mcp',
       'social-media/instagram-profile-scraper',
       'website-metadata/blocked-sites'
     ]
@@ -260,6 +266,9 @@ const ENTRIES = [
     related: [
       'social-media/linkedin-scraper',
       'social-media/linkedin-profile-scraper',
+      'social-media/linkedin-post-scraper',
+      'social-media/linkedin-mcp',
+      'social-media/scrape-tweets',
       'scraping/website-to-json'
     ]
   },
@@ -280,7 +289,10 @@ const ENTRIES = [
     related: [
       'social-media/linkedin-scraper',
       'social-media/linkedin-profile-scraper',
-      'social-media/linkedin-jobs-scraper'
+      'social-media/linkedin-jobs-scraper',
+      'social-media/linkedin-mcp',
+      'social-media/scrape-tweets',
+      'website-to-markdown/llm-context'
     ]
   },
   {
