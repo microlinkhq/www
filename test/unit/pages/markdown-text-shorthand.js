@@ -6,8 +6,18 @@ const SOURCES = import.meta.glob('../../../src/**/*.{js,md}', {
   import: 'default'
 })
 
+const MARKDOWN_DOC = '../../../src/content/docs/api/parameters/markdown.md'
+
 const LONG_FORM_RULE =
-  /data\.markdown\.attr|['"]data\.markdown\.(selector|exclude|toc|images|links)['"]/
+  /data\.markdown\.attr|['"]data\.markdown\.(selectorAll|selector|exclude|toc|images|links)['"]/
+
+const optionNames = doc => {
+  const table = doc.split('## Options')[1].split('\n## ')[0]
+  return [...table.matchAll(/^\| `([^`]+)`/gm)].map(match => match[1])
+}
+
+const namesOption = (source, option) =>
+  new RegExp(`(?<![A-Za-z])${option}(?![A-Za-z])`).test(source)
 
 const COPY_PASTE_PATHS = [
   '../../../src/components/pages/markdown/lang/config/go.js',
@@ -39,6 +49,26 @@ describe('markdown and text query shorthands', () => {
 
   test('the guide still shows the data rule form once', () => {
     expect(SOURCES[GUIDE]).toContain('## Name the field with a data rule')
+  })
+
+  test('the long-form ban lists every markdown option', () => {
+    const options = optionNames(SOURCES[MARKDOWN_DOC])
+    expect(options.length).toBeGreaterThan(0)
+    for (const option of options) {
+      expect(`"data.markdown.${option}"`).toMatch(LONG_FORM_RULE)
+    }
+    expect('data.markdown.attr').toMatch(LONG_FORM_RULE)
+  })
+
+  test('the guide names every markdown option', () => {
+    const options = optionNames(SOURCES[MARKDOWN_DOC])
+    for (const option of options) {
+      expect(namesOption(SOURCES[GUIDE], option)).toBe(true)
+    }
+    const trim = SOURCES[GUIDE].split('## Trim the Markdown')[1].split(
+      '\n## '
+    )[0]
+    expect(namesOption(trim, 'selectorAll')).toBe(true)
   })
 
   test.each(['markdown', 'text'])(

@@ -75,9 +75,11 @@ If the full page includes navigation, footers, or cookie banners, scope the conv
 
 <Figcaption>Use <code>main</code>, <code>article</code>, or a page-specific [selector](/docs/sdk/methods/extract/selector) when the full page is too noisy.</Figcaption>
 
+`selectorAll` converts every element that matches, and the field is then a list.
+
 ## Trim the Markdown
 
-`markdown` takes four options next to `selector`. Any other option answers `EINVALQUERY`.
+Next to `selector` and `selectorAll`, these four options trim the Markdown. Any other option answers `EINVALQUERY`.
 
 - `exclude`: a CSS selector, or a list of up to 50, for elements to remove before conversion, such as cookie banners or feedback widgets that [selector](/docs/sdk/methods/extract/selector) alone cannot leave out. When the rule has a `selector`, `exclude` only sees the selected element, so write it relative to that element.
 - `toc`: `false` skips the table of contents that opens a page with headings. It repeats every heading, so turn it off when the Markdown goes to an LLM or an embedding index.
@@ -131,7 +133,7 @@ https://api.microlink.io?url=https://docs.stripe.com/api&markdown.selector=main&
   }}
 />
 
-<Figcaption>A rule with <code>attr: 'markdown'</code> takes the same options. On any other rule they answer <code>EINVALDATA</code>.</Figcaption>
+<Figcaption><code>exclude</code>, <code>toc</code>, <code>images</code>, and <code>links</code> only apply when <code>attr</code> is <code>markdown</code>. On any other rule, on an evaluate rule, or inside a nested rule they answer <code>EINVALDATA</code>.</Figcaption>
 
 Sending `markdown` next to a `data.markdown` rule answers `EINVALQUERY`, so pick one form per request.
 
