@@ -4,6 +4,7 @@ description: 'Queue a request and collect it later. detach answers 202 pending, 
 ---
 
 import {
+  DETACHED_PENDING_EDGE_MINUTES,
   DETACHED_REQUEST_TIMEOUT_MINUTES,
   DETACHED_RETRY_AFTER_SECONDS,
   DETACHED_RESULT_HOURS,
@@ -42,7 +43,7 @@ Use it when a request needs more time than a connection allows, or when you send
    ```
 
 3. Wait at least the seconds in `Retry-After` ({DETACHED_RETRY_AFTER_SECONDS}), then send the **same request** again, `detach` included. It answers `202` while the request is still waiting or running.
-4. Once it has finished, the same request answers with the final response: the `200` you would get without `detach`, or the error the request ended with.
+4. Once it has finished, the same request answers with the final response: the `200` you would get without `detach`, or the error the request ended with. It can still answer `202` for a few seconds after the request finishes.
 
 The request runs and its answer is kept whether or not you come back for it, so a job that only warms the [cache](/docs/api/basics/cache) can be sent once and left.
 
@@ -62,7 +63,9 @@ A detached request is identified by three things:
 - its [timeout](/docs/api/parameters/timeout);
 - who sent it: the API key on `pro.microlink.io`, or the IP address on the free endpoint.
 
-Sending the same request again while it is pending does not queue it twice. Parameters that only shape the answer, such as [ttl](/docs/api/parameters/ttl), [staleTtl](/docs/api/parameters/staleTtl), [filter](/docs/api/parameters/filter) or [embed](/docs/api/parameters/embed), do not make a new request.
+Sending the same request again while it is pending does not queue it twice.
+
+While a request is pending, its `202` is kept at the edge for up to {DETACHED_PENDING_EDGE_MINUTES} minutes and is the same for everyone who sends that URL. If someone else's request for the same URL is pending, yours answers `202` too, and it is queued once theirs finishes or that `202` expires. A successful result is [cached](/docs/api/basics/cache) for both of you. Parameters that only shape the answer, such as [ttl](/docs/api/parameters/ttl), [staleTtl](/docs/api/parameters/staleTtl), [filter](/docs/api/parameters/filter) or [embed](/docs/api/parameters/embed), do not make a new request.
 
 ## Time budget
 
@@ -92,6 +95,8 @@ Errors that only happen with `detach`:
 
 ## Billing
 
-Every request counts, the repeats included; the background run does not. A request that takes 2 minutes costs about 25 requests if you repeat it every {DETACHED_RETRY_AFTER_SECONDS} seconds, and about 8 if you wait a little longer each time, up to 30 seconds. The [background requests](/docs/guides/common/background-requests) guide has a loop that does that.
+The first request counts, and so does the repeat that gets the final answer. The repeats in between are answered at the edge from the stored `202` and do not count, and neither does the background run. A request that takes 2 minutes costs 2 requests, however often you repeat it. A request that takes longer costs about one more every {DETACHED_PENDING_EDGE_MINUTES} minutes, each time the stored `202` expires.
 
-On the free endpoint, where a day is {KEYLESS_REQUESTS_PER_DAY} requests, polling every {DETACHED_RETRY_AFTER_SECONDS} seconds covers about 20 seconds of work. The request also belongs to your IP address there, so a client whose address changes between repeats (a serverless function, a phone) queues a new request each time. Use an [API key](/docs/api/basics/authentication) for detached requests.
+A pending answer carries no `x-rate-limit-*` headers, because it is shared by everyone who sends that URL. The final answer has them.
+
+On the free endpoint, where a day is {KEYLESS_REQUESTS_PER_DAY} requests, a detached request takes 2 of them. The request also belongs to your IP address there, so a client whose address changes between repeats (a serverless function, a phone) can queue a new request. Use an [API key](/docs/api/basics/authentication) for detached requests.
