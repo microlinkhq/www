@@ -19,14 +19,13 @@ const ENTRIES = [
       'scrape instagram'
     ],
     related: [
+      'social-media/instagram-profile-scraper',
       'scraping/website-to-json',
-      'website-metadata/custom-fields',
       'website-metadata/blocked-sites'
     ]
   },
   {
     slug: 'social-media/instagram-profile-scraper',
-    draft: true,
     vertical,
     category,
     name: 'Instagram profile data',
@@ -41,11 +40,8 @@ const ENTRIES = [
     ],
     related: [
       'social-media/instagram-post-scraper',
-      'social-media/instagram-post-screenshots',
-      'social-media/scrape-tweets',
-      'social-media/tiktok-scraper',
-      'social-media/social-media-mcp',
-      'website-metadata/custom-fields'
+      'website-metadata/custom-fields',
+      'website-metadata/blocked-sites'
     ]
   },
   {
