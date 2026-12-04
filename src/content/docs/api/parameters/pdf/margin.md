@@ -22,6 +22,8 @@ All possible units are:
 - <Type children="'in'"/> for inches.
 - <Type children="'cm'"/> for centimeters.
 - <Type children="'mm'"/> for millimeters.
+- <Type children="'pt'"/> for points.
+- <Type children="'pc'"/> for picas.
 
 You can pass an <Type children='<object>'/> specifing each corner side of the paper:
 
