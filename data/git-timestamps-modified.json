@@ -1221,6 +1221,7 @@
   "src/pages/use-cases/social-media/scrape-tweets.js": "2026-12-04T00:00:00.000Z",
   "src/pages/use-cases/social-media/tiktok-scraper.js": "2026-12-04T00:00:00.000Z",
   "src/pages/use-cases/social-media/tweet-screenshots.js": "2026-12-04T00:00:00.000Z",
+  "src/pages/use-cases/social-media/youtube-video-metadata.js": "2026-12-04T00:00:00.000Z",
   "src/pages/use-cases/upscale-extracted-images.js": "2026-12-03T00:00:00.000Z",
   "src/pages/use-cases/website-metadata/blocked-sites.js": "2026-09-17T00:00:00.000Z",
   "src/pages/use-cases/website-metadata/brand-colors.js": "2026-09-17T00:00:00.000Z",
