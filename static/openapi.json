@@ -152,15 +152,7 @@
             "required": false,
             "description": "Queue a request and collect it later. detach answers 202 pending, runs it in the background for 5 minutes, and returns the result when you send it again.",
             "schema": {
-              "oneOf": [
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              ]
+              "type": "boolean"
             },
             "externalDocs": {
               "url": "https://microlink.io/docs/api/parameters/detach"
