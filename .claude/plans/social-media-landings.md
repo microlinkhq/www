@@ -59,7 +59,7 @@ Reglas del repo que mandan: `.cursor/skills/use-case-landing/references/intent-l
 
 Formato: slug, keywords objetivo, H1 propuesto, llamada, qué devuelve, límite que hay que decir.
 
-Nota sobre keywords: Semrush no tenía unidades de API, así que **no hay volúmenes ni dificultad verificados**. Las keywords salen de la intención y de cómo lo pregunta un desarrollador. Validarlas antes de fijar títulos.
+Nota sobre keywords: **no hay volúmenes ni dificultad verificados** (Semrush no tenía unidades de API). Las keywords salen de la intención y de cómo lo pregunta un desarrollador. Validarlas con OpenSEO antes de fijar títulos: el plugin está declarado en `.claude/settings.json` y el flujo está en `.cursor/skills/use-case-landing/references/intent-landing.md` (sección "Keyword research with OpenSEO").
 
 ### Ola 1: verificadas, se pueden escribir ya (14 + hub)
 
@@ -205,7 +205,7 @@ Además del contrato de `intent-landing.md`:
 
 ## 8. Orden de trabajo
 
-1. Validar keywords (Semrush o Search Console) y ajustar títulos.
+1. Validar keywords con OpenSEO (`/openseo:keyword-research` y `/openseo:keyword-clustering` sobre las 14 landings en una sola tanda) y ajustar títulos y slugs.
 2. Vertical + hub + contrato + tests.
 3. Ola 1, una red por PR (YouTube, X, TikTok, Instagram, varias redes).
 4. Enlaces entrantes, docs y `llms.txt`.
