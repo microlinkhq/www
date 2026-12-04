@@ -196,6 +196,127 @@ const ENTRIES = [
       'website-to-markdown/youtube-transcripts',
       'website-to-markdown/llm-context'
     ]
+  },
+  {
+    slug: 'social-media/linkedin-scraper',
+    vertical,
+    category,
+    draft: true,
+    name: 'LinkedIn scraper for public pages',
+    cta: 'Scrape LinkedIn pages',
+    blurb:
+      'Read a public LinkedIn company page, profile or post from its URL as Markdown and JSON, with no LinkedIn account and no cookies.',
+    keywords: [
+      'linkedin scraper',
+      'linkedin scraping',
+      'linkedin data scraper',
+      'scrape linkedin',
+      'linkedin scraper api',
+      'linkedin scraping api',
+      'linkedin data api',
+      'linkedin company scraper'
+    ],
+    related: [
+      'social-media/linkedin-profile-scraper',
+      'social-media/linkedin-jobs-scraper',
+      'social-media/linkedin-post-scraper',
+      'social-media/linkedin-mcp',
+      'social-media/scrape-tweets',
+      'scraping/website-to-json'
+    ]
+  },
+  {
+    slug: 'social-media/linkedin-profile-scraper',
+    vertical,
+    category,
+    draft: true,
+    name: 'LinkedIn profile data',
+    cta: 'Scrape LinkedIn profiles',
+    blurb:
+      'Get the name, headline, location, experience, education and recent activity of a public LinkedIn profile from its URL.',
+    keywords: [
+      'linkedin profile scraper',
+      'scrape linkedin profiles',
+      'linkedin profile api',
+      'linkedin profile data api',
+      'linkedin profile to json'
+    ],
+    related: [
+      'social-media/linkedin-scraper',
+      'social-media/linkedin-post-scraper',
+      'social-media/linkedin-jobs-scraper',
+      'social-media/linkedin-mcp',
+      'social-media/instagram-profile-scraper',
+      'website-metadata/blocked-sites'
+    ]
+  },
+  {
+    slug: 'social-media/linkedin-jobs-scraper',
+    vertical,
+    category,
+    draft: true,
+    name: 'LinkedIn job postings',
+    cta: 'Scrape LinkedIn jobs',
+    blurb:
+      'Turn a LinkedIn job search or job posting URL into Markdown: the list of openings with their links, or one posting with its full description.',
+    keywords: [
+      'linkedin jobs scraper',
+      'linkedin job scraper',
+      'linkedin jobs api',
+      'scrape linkedin jobs',
+      'linkedin job postings api'
+    ],
+    related: [
+      'social-media/linkedin-scraper',
+      'social-media/linkedin-profile-scraper',
+      'social-media/linkedin-post-scraper',
+      'social-media/linkedin-mcp',
+      'social-media/scrape-tweets',
+      'scraping/website-to-json'
+    ]
+  },
+  {
+    slug: 'social-media/linkedin-post-scraper',
+    vertical,
+    category,
+    draft: true,
+    name: 'LinkedIn posts and articles',
+    cta: 'Scrape LinkedIn posts',
+    blurb:
+      'Get the author, text, date and first comments of a public LinkedIn post, or the full text of an article, from its URL.',
+    keywords: [
+      'linkedin post scraper',
+      'linkedin posts api',
+      'linkedin post api',
+      'scrape linkedin posts'
+    ],
+    related: [
+      'social-media/linkedin-scraper',
+      'social-media/linkedin-profile-scraper',
+      'social-media/linkedin-jobs-scraper',
+      'social-media/linkedin-mcp',
+      'social-media/scrape-tweets',
+      'website-to-markdown/llm-context'
+    ]
+  },
+  {
+    slug: 'social-media/linkedin-mcp',
+    vertical,
+    category,
+    draft: true,
+    name: 'LinkedIn MCP server',
+    cta: 'Connect LinkedIn to your agent',
+    blurb:
+      'Let an AI agent read public LinkedIn profiles, company pages, job postings and posts through an MCP server, with no LinkedIn account.',
+    keywords: ['linkedin mcp', 'linkedin mcp server'],
+    related: [
+      'social-media/linkedin-scraper',
+      'social-media/linkedin-profile-scraper',
+      'social-media/linkedin-jobs-scraper',
+      'social-media/linkedin-post-scraper',
+      'social-media/social-media-mcp',
+      'website-to-markdown/llm-context'
+    ]
   }
 ]
 
