@@ -383,15 +383,15 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What changes when I move URL conversions from PDFCrowd?',
-    text: 'Each conversion becomes one Microlink request with the page URL and pdf=true, plus pdf.format, pdf.margin, pdf.landscape, pdf.pageRanges or pdf.headerTemplate and pdf.footerTemplate when you need them. HTML strings have to be served at a URL first, and watermarks have to live in the page itself.',
+    text: 'Each conversion becomes one Microlink request with the page URL and pdf=true, plus pdf.format, pdf.margin, pdf.landscape, pdf.pageRanges, or pdf.displayHeaderFooter with pdf.headerTemplate and pdf.footerTemplate when you need them. HTML strings have to be served at a URL first, and watermarks have to live in the page itself.',
     answer: (
       <>
         <div>
           Each conversion becomes one Microlink request with the page URL and{' '}
           <i>pdf=true</i>, plus <i>pdf.format</i>, <i>pdf.margin</i>,{' '}
-          <i>pdf.landscape</i>, <i>pdf.pageRanges</i> or{' '}
-          <i>pdf.headerTemplate</i> and <i>pdf.footerTemplate</i> when you
-          need&nbsp;them.
+          <i>pdf.landscape</i>, <i>pdf.pageRanges</i>, or{' '}
+          <i>pdf.displayHeaderFooter</i> with <i>pdf.headerTemplate</i> and{' '}
+          <i>pdf.footerTemplate</i> when you need&nbsp;them.
         </div>
         <div>
           HTML strings have to be served at a URL first, and watermarks have to
