@@ -21,6 +21,9 @@ const ENTRIES = [
     related: [
       'social-media/instagram-profile-scraper',
       'social-media/instagram-post-screenshots',
+      'social-media/scrape-tweets',
+      'social-media/tiktok-scraper',
+      'social-media/youtube-video-metadata',
       'scraping/website-to-json'
     ]
   },
@@ -41,6 +44,9 @@ const ENTRIES = [
     related: [
       'social-media/instagram-post-scraper',
       'social-media/instagram-post-screenshots',
+      'social-media/scrape-tweets',
+      'social-media/tiktok-scraper',
+      'social-media/social-media-mcp',
       'website-metadata/custom-fields'
     ]
   },
@@ -60,7 +66,10 @@ const ENTRIES = [
     related: [
       'social-media/instagram-post-scraper',
       'social-media/instagram-profile-scraper',
-      'website-screenshot/capture-element'
+      'social-media/tweet-screenshots',
+      'social-media/social-media-mcp',
+      'website-screenshot/capture-element',
+      'website-screenshot/built-in-proxy'
     ]
   },
   {
@@ -82,6 +91,9 @@ const ENTRIES = [
     related: [
       'social-media/tweet-screenshots',
       'social-media/instagram-post-scraper',
+      'social-media/tiktok-scraper',
+      'social-media/youtube-video-metadata',
+      'social-media/social-media-mcp',
       'scraping/website-to-json'
     ]
   },
@@ -102,7 +114,10 @@ const ENTRIES = [
     related: [
       'social-media/scrape-tweets',
       'social-media/instagram-post-screenshots',
-      'website-screenshot/capture-element'
+      'social-media/social-media-mcp',
+      'website-screenshot/capture-element',
+      'website-screenshot/dark-mode',
+      'website-screenshot/open-graph-images'
     ]
   },
   {
@@ -124,7 +139,10 @@ const ENTRIES = [
     related: [
       'social-media/instagram-post-scraper',
       'social-media/scrape-tweets',
-      'scraping/website-to-json'
+      'social-media/youtube-video-metadata',
+      'social-media/social-media-mcp',
+      'scraping/website-to-json',
+      'website-metadata/blocked-sites'
     ]
   },
   {
@@ -146,7 +164,10 @@ const ENTRIES = [
     related: [
       'website-to-markdown/youtube-transcripts',
       'social-media/tiktok-scraper',
-      'social-media/scrape-tweets'
+      'social-media/scrape-tweets',
+      'social-media/instagram-post-scraper',
+      'social-media/social-media-mcp',
+      'website-metadata/brand-colors'
     ]
   },
   {
