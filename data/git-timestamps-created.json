@@ -1194,6 +1194,7 @@
   "src/pages/use-cases/search-api/serp-to-markdown.js": "2026-09-22T00:00:00.000Z",
   "src/pages/use-cases/social-media/index.js": "2026-12-04T00:00:00.000Z",
   "src/pages/use-cases/social-media/instagram-post-scraper.js": "2026-12-04T00:00:00.000Z",
+  "src/pages/use-cases/social-media/instagram-post-screenshots.js": "2026-12-04T00:00:00.000Z",
   "src/pages/use-cases/social-media/instagram-profile-scraper.js": "2026-12-04T00:00:00.000Z",
   "src/pages/use-cases/upscale-extracted-images.js": "2026-06-19T00:00:00.000Z",
   "src/pages/use-cases/website-metadata/blocked-sites.js": "2026-09-17T00:00:00.000Z",
