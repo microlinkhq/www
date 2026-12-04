@@ -201,7 +201,6 @@ const ENTRIES = [
     slug: 'social-media/linkedin-scraper',
     vertical,
     category,
-    draft: true,
     name: 'LinkedIn scraper for public pages',
     cta: 'Scrape LinkedIn pages',
     blurb:
@@ -217,11 +216,8 @@ const ENTRIES = [
       'linkedin company scraper'
     ],
     related: [
-      'social-media/linkedin-profile-scraper',
-      'social-media/linkedin-jobs-scraper',
-      'social-media/linkedin-post-scraper',
-      'social-media/linkedin-mcp',
       'social-media/scrape-tweets',
+      'social-media/instagram-profile-scraper',
       'scraping/website-to-json'
     ]
   },

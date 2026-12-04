@@ -74,6 +74,38 @@ export const NETWORKS = [
         missing: 'The bio and the follower count.'
       }
     ]
+  },
+  {
+    name: 'LinkedIn',
+    accent: 'blue7',
+    toolHref: '/tools/sharing-debugger',
+    toolLabel: 'LinkedIn link preview',
+    targets: [
+      {
+        kind: 'Company page',
+        returns:
+          'Name, follower count, About, industry, headquarters, locations, logo and the latest updates with their text and comment count, as Markdown.',
+        missing: 'The URL of each update and the older ones.'
+      },
+      {
+        kind: 'Profile',
+        returns:
+          'Name, headline, location, follower count, About, experience, education, avatar and recent activity with links, as Markdown.',
+        missing: 'Emails, phone numbers, connections and a screenshot.'
+      },
+      {
+        kind: 'Post',
+        returns:
+          'Author, text, date, image, comment count and the first comments.',
+        missing: 'The video file and the list of people who reacted.'
+      },
+      {
+        kind: 'Job posting',
+        returns:
+          'Title, company, location, seniority, employment type, industry and the full description, as Markdown.',
+        missing: 'The author field. People search and Sales Navigator.'
+      }
+    ]
   }
 ]
 
@@ -81,7 +113,7 @@ export const DELETED_POSTS = {
   title: 'A deleted post is not an error',
   paragraphs: [
     'When a post is deleted, made private or the URL is mistyped, the network serves a generic page and the request still succeeds. The response comes back with the post fields empty, or with a placeholder title such as "Video currently unavailable".',
-    'Check that author and date are present before you render or store a result. That one check covers the four networks.',
+    'Check that author and date are present before you render or store a result. That one check covers posts, videos, profiles and company pages on the five networks.',
     'The free tools run on the same API: the [embed code tool](/tools/embed-url) for any post, the [video downloader](/tools/video-downloader) for the MP4 of an X post and the [sharing debugger](/tools/sharing-debugger) to preview how a link unfurls.'
   ]
 }
