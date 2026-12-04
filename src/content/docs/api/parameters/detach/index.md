@@ -15,9 +15,9 @@ import {
 } from 'helpers/plan-timeouts'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
-import { Type } from 'components/markdown/Type'
+import { Type, TypeContainer } from 'components/markdown/Type'
 
-Type: <Type children='<boolean>'/><br/>
+Type: <TypeContainer><Type children='<boolean>'/> | <Type children='<object>'/></TypeContainer><br/>
 Default: <Type children='false'/>
 
 It queues the request over the target [url](/docs/api/parameters/url) instead of holding the connection open until it finishes. The API answers at once, runs the request in the background, and keeps the result for you to collect.
@@ -55,15 +55,39 @@ While you poll, read the answer this way:
 
 Keep `detach` on every repeat. Without it, a request that is not cached yet runs while you wait, like any other request.
 
+## Webhook
+
+Pass `detach.webhook` and the result comes to you instead: once the request finishes, the API sends it to that URL in a `POST`, and you do not repeat the request at all.
+
+<MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io', screenshot: true, detach: { webhook: 'https://example.com/microlink' } }} />
+
+The first request answers the same way: the `200` when the result is cached, else `202`. Only a `202` leads to a delivery; a request that answers `200` at once calls no webhook, since you already have its answer.
+
+The delivery is a JSON `POST` with the body the same request would get once it finishes, [filter](/docs/api/parameters/filter) applied, and the status of that answer in `x-microlink-status-code`: `200` with `"status": "success"`, or the error status with `"status": "fail"` and its `code`. It is signed the [Standard Webhooks](https://www.standardwebhooks.com) way with your API key, in the `webhook-id`, `webhook-timestamp` and `webhook-signature` headers. Check it before you trust the body:
+
+```js
+import { Webhook } from 'standardwebhooks'
+
+const webhook = new Webhook(process.env.MICROLINK_API_KEY, { format: 'raw' })
+
+// rawBody is the request body as received, before any JSON parsing
+const payload = webhook.verify(rawBody, headers)
+```
+
+Answer with any `2xx` once you have it. Any other answer, a timeout (10 seconds) or a connection error is tried again 15 seconds later, then 30, 60 and so on up to 15 minutes apart, or after your `Retry-After` when that is longer, for up to {DETACHED_RESULT_HOURS} hours. A redirect is never followed. A delivery can arrive more than once: `webhook-id` is the same on every try of one result, so use it to drop a duplicate. You can still repeat the request to read the answer, as without a webhook.
+
+The webhook needs an [API key](/docs/api/basics/authentication), which signs each delivery, so the free endpoint cannot use it. It must be an `https` URL whose host resolves to public addresses, checked when the request is queued (a lookup that fails answers [EDETACHQUEUE](/docs/api/basics/error-codes#edetachqueue), to send again), and it cannot be combined with [embed](/docs/api/parameters/embed), since a delivery is JSON.
+
 ## What makes a request the same
 
 A detached request is identified by three things:
 
 - its [cache](/docs/api/basics/cache) key: the URL and the parameters that change the response, such as `screenshot` or `data`, plus [cacheKey](/docs/api/parameters/cacheKey) when you set one;
 - its [timeout](/docs/api/parameters/timeout);
-- who sent it: the API key on `pro.microlink.io`, or the IP address on the free endpoint.
+- who sent it: the API key on `pro.microlink.io`, or the IP address on the free endpoint;
+- its [webhook](#webhook), when it has one.
 
-Sending the same request again while it is pending does not queue it twice.
+Sending the same request again while it is pending does not queue it twice. The same request with another webhook is another request, so each webhook gets its own delivery.
 
 While a request is pending, its `202` is kept at the edge for up to {DETACHED_PENDING_EDGE_MINUTES} minutes and is the same for everyone who sends that URL. If someone else's request for the same URL is pending, yours answers `202` too, and it is queued once theirs finishes or that `202` expires. A successful result is [cached](/docs/api/basics/cache) for both of you. Parameters that only shape the answer, such as [ttl](/docs/api/parameters/ttl), [staleTtl](/docs/api/parameters/staleTtl), [filter](/docs/api/parameters/filter) or [embed](/docs/api/parameters/embed), do not make a new request.
 
@@ -91,12 +115,14 @@ Errors that only happen with `detach`:
 
 - [EDETACHQUEUE](/docs/api/basics/error-codes#edetachqueue) (`503`): the request could not be queued. Send it again after `Retry-After`.
 - [EDETACHFAILED](/docs/api/basics/error-codes#edetachfailed) (`500`): the request did not finish after several attempts.
-- [EINVALQUERY](/docs/api/basics/error-codes#einvalquery) (`400`): `detach` was combined with `force`, the URL and headers are too large to queue, or the endpoint does not support it.
+- [EINVALQUERY](/docs/api/basics/error-codes#einvalquery) (`400`): `detach` was combined with `force`, the URL and headers are too large to queue, or the endpoint does not support it. With a webhook, also when it is not an `https` URL, its host does not resolve to public addresses, the request has no API key, or it uses `embed`.
 
 ## Billing
 
 The first request counts, and so does the repeat that gets the final answer. The repeats in between are answered at the edge from the stored `202` and do not count, and neither does the background run. A request that takes 2 minutes costs 2 requests, however often you repeat it. A request that takes longer costs about one more every {DETACHED_PENDING_EDGE_MINUTES} minutes, each time the stored `202` expires.
 
 A pending answer carries no `x-rate-limit-*` headers, because it is shared by everyone who sends that URL. The final answer has them.
+
+With a [webhook](#webhook), only the first request counts: the result reaches you without a repeat, and a delivery is never billed.
 
 On the free endpoint, where a day is {KEYLESS_REQUESTS_PER_DAY} requests, a detached request takes 2 of them. The request also belongs to your IP address there, so a client whose address changes between repeats (a serverless function, a phone) can queue a new request. Use an [API key](/docs/api/basics/authentication) for detached requests.

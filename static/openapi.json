@@ -152,10 +152,30 @@
             "required": false,
             "description": "Queue a request and collect it later. detach answers 202 pending, runs it in the background for 5 minutes, and returns the result when you send it again.",
             "schema": {
-              "type": "boolean"
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              ]
             },
             "externalDocs": {
               "url": "https://microlink.io/docs/api/parameters/detach"
+            }
+          },
+          {
+            "name": "detach.webhook",
+            "in": "query",
+            "required": false,
+            "description": "Have the API post the result of a detached request to your https URL, signed with your API key, instead of sending the request again to collect it. Requires an API key (free plan included).",
+            "schema": {
+              "type": "string"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/detach/webhook"
             }
           },
           {
