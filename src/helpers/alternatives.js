@@ -186,6 +186,24 @@ export const ALTERNATIVE_GROUPS = [
         slug: 'iframely',
         name: 'Iframely',
         summary: 'Embeds, metadata and screenshots from one per-request quota.'
+      },
+      {
+        slug: 'renderkit',
+        name: 'RenderKit',
+        summary:
+          'Logo, oEmbed and palette in every preview, screenshot at no extra cost.'
+      },
+      {
+        slug: 'linkpreview',
+        name: 'LinkPreview.net',
+        summary:
+          'A monthly quota with no hourly window, and richer fields on every plan.'
+      },
+      {
+        slug: 'opengraph',
+        name: 'OpenGraph.io',
+        summary:
+          'One price per preview, rendered, proxied or with a screenshot.'
       }
     ]
   }
