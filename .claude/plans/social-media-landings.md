@@ -206,7 +206,18 @@ Pasos, cada uno es una sesión nueva. Entre corchetes, el modelo con el que abri
   - Hub: `VerticalHub` acepta `children`. La tabla por red y el aviso de posts borrados están en `src/components/pages/use-cases/social-media/hub/` (`networks.js` son los datos). Al publicar cada landing no hay que tocar el hub: las tarjetas salen del registro.
   - `llms.txt`: la sección "Use cases: Social media" sale sola de `VERTICALS`. Nada que añadir a mano.
   - El endpoint sin key permite 5 peticiones al día: para regenerar respuestas reales en los pasos 3 a 5 hace falta una API key en la sesión (`MICROLINK_API_KEY`).
-- [ ] 3. **[Opus]** Instagram: `instagram-profile-scraper`, `instagram-post-screenshots`.
+- [x] 3. **[Opus]** Instagram: `instagram-profile-scraper`, `instagram-post-screenshots`.
+  - Hecho el 2026-12-04. Verificado con API key contra `pro.microlink.io` el mismo día. La sección 2 se sigue cumpliendo para Instagram.
+  - Perfil (`instagram.com/nasa/`): `author` no es el nombre, repite el título entero ("NASA (nasa) • Instagram photos and videos"). El nombre sale con una regla sobre `og:title` (`match(/^(.+) \(@/)`). No hay bio en la respuesta. Las cifras llegan como las pinta Instagram: número por debajo de mil (`95`), texto con separador hasta unos miles (`"5,038"`, `"2,398"`) y abreviadas por encima (`"585K"`, `"104M"`). Un perfil inexistente redirige al login: `status: success`, `url` acaba en `/accounts/login/`, título "Login • Instagram" y cifras a `null`. Perfiles privados: sin verificar, la página solo dice que quedan fuera.
+  - Captura (`/p/DKxwlfeyIbc/embed/captioned/`): limpia, sin muro de login. Con `viewport` 540×960 y `deviceScaleFactor: 2` sale a 1080×2032, que es el `figure`. El Reel sale con la portada y el botón de play, no el vídeo. Un post inexistente devuelve `status: success` con la imagen de "The link to this photo or video may be broken": la landing enseña a comprobarlo antes con el scraper de posts.
+  - Sin verificar: la figura se pide al endpoint sin key (así funciona `apiUrlFor`) y hoy esta IP tenía la cuota de 5 al día agotada (429). La misma query con key devuelve el PNG de 1080×2032. Comprobar en el preview que la figura carga.
+  - FAQ de la notificación: fuentes secundarias de 2026 (no la ayuda de Meta) dicen que Instagram solo avisa en mensajes efímeros de Direct. Si Meta lo cambia, revisar esa FAQ.
+  - `related` provisionales (el test exige que apunten a landings publicadas): las tres de Instagram se enlazan entre sí + una de otra vertical. Los 6 finales que hay que poner en el paso 5, cuando se publique todo:
+    - `instagram-post-scraper`: los de la nota del paso 2.
+    - `instagram-profile-scraper`: `social-media/instagram-post-scraper`, `social-media/instagram-post-screenshots`, `social-media/scrape-tweets`, `social-media/tiktok-scraper`, `social-media/social-media-mcp`, `website-metadata/custom-fields`.
+    - `instagram-post-screenshots`: `social-media/instagram-post-scraper`, `social-media/instagram-profile-scraper`, `social-media/tweet-screenshots`, `social-media/social-media-mcp`, `website-screenshot/capture-element`, `website-screenshot/built-in-proxy`.
+  - Los drafts del paso 4 tienen el mismo problema: al publicar `scrape-tweets` y `tweet-screenshots`, sus `related` solo pueden llevar slugs ya publicados.
+  - Las funciones `evaluate` del SDK se serializan y se ejecutan en la página: no pueden usar helpers declarados fuera. Cada regla lleva su propio `querySelector`.
 - [ ] 4. **[Opus]** X: `scrape-tweets`, `tweet-screenshots`.
 - [ ] 5. **[Opus]** TikTok, YouTube y agentes: `tiktok-scraper`, `youtube-video-metadata`, `social-media-mcp`.
 - [ ] 6. **[Fable]** Tool `/tools/tweet-screenshot`.

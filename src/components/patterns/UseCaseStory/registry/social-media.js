@@ -20,8 +20,8 @@ const ENTRIES = [
     ],
     related: [
       'social-media/instagram-profile-scraper',
-      'scraping/website-to-json',
-      'website-metadata/blocked-sites'
+      'social-media/instagram-post-screenshots',
+      'scraping/website-to-json'
     ]
   },
   {
@@ -40,13 +40,12 @@ const ENTRIES = [
     ],
     related: [
       'social-media/instagram-post-scraper',
-      'website-metadata/custom-fields',
-      'website-metadata/blocked-sites'
+      'social-media/instagram-post-screenshots',
+      'website-metadata/custom-fields'
     ]
   },
   {
     slug: 'social-media/instagram-post-screenshots',
-    draft: true,
     vertical,
     category,
     name: 'Instagram post screenshots',
@@ -61,10 +60,7 @@ const ENTRIES = [
     related: [
       'social-media/instagram-post-scraper',
       'social-media/instagram-profile-scraper',
-      'social-media/tweet-screenshots',
-      'social-media/social-media-mcp',
-      'website-screenshot/capture-element',
-      'website-screenshot/built-in-proxy'
+      'website-screenshot/capture-element'
     ]
   },
   {
