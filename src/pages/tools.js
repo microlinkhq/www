@@ -96,6 +96,12 @@ export const Head = () => (
               position: 11,
               url: 'https://microlink.io/tools/video-downloader',
               name: 'Video Downloader'
+            },
+            {
+              '@type': 'ListItem',
+              position: 12,
+              url: 'https://microlink.io/tools/html-to-image',
+              name: 'HTML to Image'
             }
           ]
         },

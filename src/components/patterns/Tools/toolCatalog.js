@@ -16,6 +16,7 @@ import { Bug as BugIcon } from 'components/icons/Bug'
 import EmbedToolPreview from 'components/patterns/Tools/EmbedToolPreview'
 import SitemapPreview from 'components/patterns/Tools/SitemapPreview'
 import VideoDownloaderPreview from 'components/patterns/Tools/VideoDownloaderPreview'
+import HtmlToImagePreview from 'components/patterns/Tools/HtmlToImagePreview'
 
 export const TOOLS = [
   {
@@ -104,6 +105,21 @@ export const TOOLS = [
           transition: 'transform 600ms cubic-bezier(0.4, 0, 0.2, 1)',
           boxShadow: '0 4px 12px rgba(0,0,0,0.3)'
         }
+      }
+    ]
+  },
+  {
+    category: 'Images',
+    description:
+      'Render your own HTML and CSS as an image. Paste the markup, set the size, and download a PNG, JPG or WebP.',
+    tools: [
+      {
+        title: 'HTML to Image',
+        description:
+          'Paste HTML and CSS, or start from an Open Graph template, and get a PNG, JPG or WebP image rendered in a real Chrome browser. No login required.',
+        href: '/tools/html-to-image',
+        icon: CodeIcon,
+        preview: HtmlToImagePreview
       }
     ]
   },

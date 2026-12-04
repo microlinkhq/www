@@ -390,6 +390,13 @@ export const NAVIGATION_SECTIONS = [
             icon: MarkdownIcon
           }),
           createNavigationItem({
+            label: 'HTML to Image',
+            href: '/tools/html-to-image',
+            actively: 'exact',
+            description: 'Render HTML and CSS as an image',
+            icon: Image
+          }),
+          createNavigationItem({
             label: 'Embed URL',
             href: '/tools/embed-url',
             actively: 'exact',

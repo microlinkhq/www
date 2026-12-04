@@ -9,9 +9,13 @@ import {
   space,
   radii
 } from 'theme'
+import Box from 'components/elements/Box'
+import { Button } from 'components/elements/Button/Button'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
+import { getErrorMeta } from 'helpers/api-error'
 import { ApiErrorTitle, ApiErrorBody } from './ApiError'
+import { UpgradePrompt, upgradeCodeFor } from './UpgradePrompt'
 
 const ErrorModalOverlay = styled('div')`
   ${theme({
@@ -77,72 +81,102 @@ const ErrorCloseButton = styled('button')`
   }
 `
 
-export const ErrorModal = ({ error, setError, errorModalRef }) => (
-  <ErrorModalOverlay
-    role='dialog'
-    aria-modal='true'
-    aria-label='Error'
-    onClick={e => {
-      if (e.target === e.currentTarget) setError(null)
-    }}
-  >
-    <ErrorModalWindow ref={errorModalRef} tabIndex={-1}>
-      <ErrorModalHeader>
-        <Flex css={theme({ alignItems: 'center', gap: 2 })}>
-          <svg
-            width='16'
-            height='16'
-            viewBox='0 0 16 16'
-            fill='none'
-            aria-hidden='true'
+export const ErrorModal = ({
+  error,
+  setError,
+  errorModalRef,
+  onRetry,
+  source
+}) => {
+  const upgradeCode = source ? upgradeCodeFor(error) : null
+  const showRetry = Boolean(onRetry) && getErrorMeta(error?.code).showRetry
+
+  return (
+    <ErrorModalOverlay
+      role='dialog'
+      aria-modal='true'
+      aria-label='Error'
+      onClick={e => {
+        if (e.target === e.currentTarget) setError(null)
+      }}
+    >
+      <ErrorModalWindow ref={errorModalRef} tabIndex={-1}>
+        <ErrorModalHeader>
+          <Flex css={theme({ alignItems: 'center', gap: 2 })}>
+            <svg
+              width='16'
+              height='16'
+              viewBox='0 0 16 16'
+              fill='none'
+              aria-hidden='true'
+            >
+              <circle
+                cx='8'
+                cy='8'
+                r='7'
+                stroke={colors.red6}
+                strokeWidth='1.5'
+              />
+              <path
+                d='M8 5v3M8 10.5v.5'
+                stroke={colors.red5}
+                strokeWidth='1.5'
+                strokeLinecap='round'
+              />
+            </svg>
+            <Text
+              as='span'
+              css={theme({
+                color: 'red5',
+                fontSize: 0,
+                fontWeight: 'bold',
+                letterSpacing: 0
+              })}
+            >
+              <ApiErrorTitle code={error.code} />
+            </Text>
+          </Flex>
+          <ErrorCloseButton
+            type='button'
+            aria-label='Dismiss error'
+            onClick={() => setError(null)}
           >
-            <circle
-              cx='8'
-              cy='8'
-              r='7'
-              stroke={colors.red6}
-              strokeWidth='1.5'
-            />
-            <path
-              d='M8 5v3M8 10.5v.5'
-              stroke={colors.red5}
-              strokeWidth='1.5'
-              strokeLinecap='round'
-            />
-          </svg>
-          <Text
-            as='span'
-            css={theme({
-              color: 'red5',
-              fontSize: 0,
-              fontWeight: 'bold',
-              letterSpacing: 0
-            })}
-          >
-            <ApiErrorTitle code={error.code} />
-          </Text>
-        </Flex>
-        <ErrorCloseButton
-          type='button'
-          aria-label='Dismiss error'
-          onClick={() => setError(null)}
-        >
-          &times;
-        </ErrorCloseButton>
-      </ErrorModalHeader>
-      <ErrorModalBody>
-        <Text
-          as='p'
-          css={theme({
-            color: 'white90',
-            fontSize: 1,
-            lineHeight: 2,
-            m: 0
-          })}
-        >
-          <ApiErrorBody code={error.code} fallback={error.message} />
-        </Text>
-      </ErrorModalBody>
-    </ErrorModalWindow>
-  </ErrorModalOverlay>
-)
+            &times;
+          </ErrorCloseButton>
+        </ErrorModalHeader>
+        <ErrorModalBody>
+          {upgradeCode
+            ? (
+              <Box css={theme({ bg: 'white', borderRadius: 2, p: 3 })}>
+                <UpgradePrompt code={upgradeCode} source={source} />
+              </Box>
+              )
+            : (
+              <>
+                <Text
+                  as='p'
+                  css={theme({
+                    color: 'white90',
+                    fontSize: 1,
+                    lineHeight: 2,
+                    m: 0
+                  })}
+                >
+                  <ApiErrorBody code={error.code} fallback={error.message} />
+                </Text>
+                {showRetry && (
+                  <Button
+                    type='button'
+                    onClick={onRetry}
+                    css={theme({ mt: 3, width: '100%' })}
+                  >
+                    Try again
+                  </Button>
+                )}
+              </>
+              )}
+        </ErrorModalBody>
+      </ErrorModalWindow>
+    </ErrorModalOverlay>
+  )
+}

@@ -108,7 +108,8 @@
           "src/components/pages/video-downloader/result/use-video-download.js",
           "src/pages/markdown.js",
           "src/pages/pdf.js",
-          "src/pages/screenshot.js"
+          "src/pages/screenshot.js",
+          "src/components/pages/html-to-image/tool/use-html-to-image.js"
         ],
         "rules": [
           "react-doctor/no-loading-flag-reset-outside-finally"
@@ -216,7 +217,9 @@
       },
       {
         "files": [
-          "src/components/pages/editor/monaco-editor.js"
+          "src/components/pages/editor/monaco-editor.js",
+          "src/components/pages/html-to-image/tool/html-editor.js",
+          "src/components/pages/editor/monaco-theme.js"
         ],
         "rules": [
           "react-doctor/prefer-dynamic-import"
@@ -341,6 +344,14 @@
         ],
         "rules": [
           "react-doctor/no-array-find-result-member-access-without-guard"
+        ]
+      },
+      {
+        "files": [
+          "src/components/pages/html-to-image/tool/output-bar.js"
+        ],
+        "rules": [
+          "react-doctor/control-has-associated-label"
         ]
       }
     ]

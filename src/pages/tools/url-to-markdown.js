@@ -1456,7 +1456,7 @@ const Hero = () => (
     <Heading
       css={theme({
         px: [3, 3],
-        maxWidth: layout.large
+        maxWidth: [layout.large, layout.large, '100%', '100%']
       })}
     >
       Website to Markdown <LineBreak breakpoints={[0, 1]} /> Converter

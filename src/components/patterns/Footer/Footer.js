@@ -112,6 +112,7 @@ const FOOTER_COLUMNS = [
       { label: 'Sharing Debugger', href: '/tools/sharing-debugger' },
       { label: 'Sitemap URLs', href: '/tools/sitemap' },
       { label: 'Website Screenshot', href: '/tools/website-screenshot' },
+      { label: 'HTML to Image', href: '/tools/html-to-image' },
       { label: 'Embed URL', href: '/tools/embed-url' },
       { label: 'URL to Markdown', href: '/tools/url-to-markdown' },
       { label: 'Video Downloader', href: '/tools/video-downloader' },

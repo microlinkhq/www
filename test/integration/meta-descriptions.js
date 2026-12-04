@@ -21,6 +21,10 @@ const DESCRIPTIONS = [
     capture('src/pages/tools/video-downloader.js', META_DESCRIPTION)
   ],
   [
+    '/tools/html-to-image',
+    capture('src/pages/tools/html-to-image.js', META_DESCRIPTION)
+  ],
+  [
     '/docs/guides/embed/custom-previews-with-ai',
     capture(
       'src/content/docs/guides/embed/custom-previews-with-ai.md',
