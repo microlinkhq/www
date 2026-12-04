@@ -22,7 +22,7 @@ We make [Microlink](/pdf), so read this as a vendor's comparison. We did not ben
 
 - Microlink costs {MICROLINK_PER_THOUSAND} per 1,000 PDFs on Pro. The other hosted APIs here cost {COMPETITOR_PER_THOUSAND.min} to {COMPETITOR_PER_THOUSAND.max} per 1,000 of their own billing units, on the plans closest in volume.
 - Providers bill different units. Microlink and DocRaptor bill one unit per document. PDFShift and PDFCrowd bill credits by output size, so a heavy PDF costs more than one. ConvertAPI bills per conversion.
-- Microlink takes the URL of a web page or of a Word, Excel or PowerPoint file, with cookies or headers for pages behind a login. It does not take raw HTML, and it has no header and footer templates, watermarks, encryption, PDF/A, merging or webhooks. PDFShift, PDFCrowd, ConvertAPI, DocRaptor and Gotenberg each cover some of them.
+- Microlink takes the URL of a web page or of a Word, Excel or PowerPoint file, with cookies or headers for pages behind a login. It does not take raw HTML, and it has no watermarks, encryption, PDF/A, merging or webhooks. PDFShift, PDFCrowd, ConvertAPI, DocRaptor and Gotenberg each cover some of them.
 - Microlink fits when your documents live at a URL and you want screenshots, metadata or markdown from the same API key.
 
 ## How we compared
@@ -51,9 +51,9 @@ Check what one unit buys before comparing rows:
 
 ### Microlink
 
-A URL and `pdf=true` returns a PDF of the page, printed by Chromium after its JavaScript runs. Point the same parameter at a `.docx`, `.xlsx` or `.pptx` URL and you get the document as a PDF, printed through HTML, so it keeps the text but not the original page layout. Paper size, margins, scale, orientation, page ranges and print or screen CSS are parameters. Ads and recognized cookie banners are blocked by default. The PDF comes back as a CDN URL, or as the file itself with `embed=pdf.url`. The free plan gives {FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card.
+A URL and `pdf=true` returns a PDF of the page, printed by Chromium after its JavaScript runs. Point the same parameter at a `.docx`, `.xlsx` or `.pptx` URL and you get the document as a PDF, printed through HTML, so it keeps the text but not the original page layout. Paper size, margins, scale, orientation, page ranges, print or screen CSS and header and footer templates with page numbers are parameters. Ads and recognized cookie banners are blocked by default. The PDF comes back as a CDN URL, or as the file itself with `embed=pdf.url`. The free plan gives {FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card.
 
-Where it falls short: no raw HTML input, no header and footer templates, no watermarks, no encryption, no PDF/A, no merging, no webhooks, no upload to your own bucket and no file uploads, since it needs a URL it can reach. A very long document can fail to render within the request timeout with an EPDFTOOLARGE error.
+Where it falls short: no raw HTML input, no watermarks, no encryption, no PDF/A, no merging, no webhooks, no upload to your own bucket and no file uploads, since it needs a URL it can reach. A very long document can fail to render within the request timeout with an EPDFTOOLARGE error.
 
 ### PDFShift
 
@@ -83,7 +83,7 @@ An MIT-licensed Docker image you run yourself. It bundles Chromium for URLs, HTM
 | One price per PDF, whatever it weighs | Microlink, DocRaptor |
 | Word, Excel and PowerPoint to PDF | ConvertAPI, Gotenberg, Microlink (text, not layout) |
 | Raw HTML input | PDFShift, PDFCrowd, DocRaptor, Gotenberg, ConvertAPI (as a file) |
-| Header and footer templates | PDFShift, PDFCrowd, ConvertAPI, Gotenberg, DocRaptor (in CSS) |
+| Header and footer templates | Microlink, PDFShift, PDFCrowd, ConvertAPI, Gotenberg, DocRaptor (in CSS) |
 | Print typography with CSS paged media | DocRaptor |
 | PDF/A | PDFCrowd, ConvertAPI, Gotenberg |
 | Merge | ConvertAPI, Gotenberg, PDFCrowd (separate API) |

@@ -414,6 +414,30 @@
             }
           },
           {
+            "name": "pdf.displayHeaderFooter",
+            "in": "query",
+            "required": false,
+            "description": "Print a header and a footer on every page of a PDF generated from any URL, with the page title, the date or page numbers such as 3/14.",
+            "schema": {
+              "type": "boolean"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/pdf/displayHeaderFooter"
+            }
+          },
+          {
+            "name": "pdf.footerTemplate",
+            "in": "query",
+            "required": false,
+            "description": "Set the HTML printed at the bottom of every page of a PDF generated from any URL, such as page numbers like 3/14, the date or the URL.",
+            "schema": {
+              "type": "string"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/pdf/footerTemplate"
+            }
+          },
+          {
             "name": "pdf.format",
             "in": "query",
             "required": false,
@@ -423,6 +447,18 @@
             },
             "externalDocs": {
               "url": "https://microlink.io/docs/api/parameters/pdf/format"
+            }
+          },
+          {
+            "name": "pdf.headerTemplate",
+            "in": "query",
+            "required": false,
+            "description": "Set the HTML printed at the top of every page of a PDF generated from any URL, with the page title, the date, the URL or page numbers.",
+            "schema": {
+              "type": "string"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/pdf/headerTemplate"
             }
           },
           {
@@ -499,6 +535,18 @@
             },
             "externalDocs": {
               "url": "https://microlink.io/docs/api/parameters/pdf/pageRanges"
+            }
+          },
+          {
+            "name": "pdf.preferCSSPageSize",
+            "in": "query",
+            "required": false,
+            "description": "Use the page size declared by the CSS @page rule of the target URL for its PDF, instead of the format, width and height parameters.",
+            "schema": {
+              "type": "boolean"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/pdf/preferCSSPageSize"
             }
           },
           {

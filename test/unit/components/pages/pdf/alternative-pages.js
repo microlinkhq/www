@@ -168,4 +168,14 @@ describe('PDF alternative pages', () => {
   test.each(PAGES)('%s carries the long document FAQ', (_, page) => {
     expect(page.FAQ_ITEMS).toContain(LONG_DOCUMENT_FAQ)
   })
+
+  test.each(PAGES)('%s turns header and footer templates on', (_, page) => {
+    for (const { text, answer } of page.FAQ_ITEMS) {
+      for (const copy of [text, toPlainText(answer)]) {
+        if (/headerTemplate|footerTemplate/.test(copy)) {
+          expect(copy).toContain('displayHeaderFooter')
+        }
+      }
+    }
+  })
 })

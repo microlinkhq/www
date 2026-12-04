@@ -44,12 +44,16 @@
 - [meta](https://microlink.io/docs/api/parameters/meta.md): Extract normalized metadata from any URL, including titles, descriptions, images, and logos.
 - [modules](https://microlink.io/docs/api/parameters/modules.md): Inject JavaScript modules into a webpage during the rendering process.
 - [palette](https://microlink.io/docs/api/parameters/palette.md): Extract dominant color palettes and accessibility-compliant color schemes from detected images.
+- [pdf › displayHeaderFooter](https://microlink.io/docs/api/parameters/pdf/displayHeaderFooter.md): Print a header and a footer on every page of a PDF generated from any URL, with the page title, the date or page numbers such as 3/14.
+- [pdf › footerTemplate](https://microlink.io/docs/api/parameters/pdf/footerTemplate.md): Set the HTML printed at the bottom of every page of a PDF generated from any URL, such as page numbers like 3/14, the date or the URL.
 - [pdf › format](https://microlink.io/docs/api/parameters/pdf/format.md): Customize the paper format for PDF generation from any URL. Supports standard sizes including A4, Letter, Legal, and Tabloid for high-quality.
+- [pdf › headerTemplate](https://microlink.io/docs/api/parameters/pdf/headerTemplate.md): Set the HTML printed at the top of every page of a PDF generated from any URL, with the page title, the date, the URL or page numbers.
 - [pdf › height](https://microlink.io/docs/api/parameters/pdf/height.md): Set a custom paper height for your PDF generation using pixels, inches, or other CSS units. Fine-tune the dimensions of your website-to-PDF conversions.
 - [pdf](https://microlink.io/docs/api/parameters/pdf.md): Generate high-quality PDFs from any website using Microlink headless browser infrastructure.
 - [pdf › landscape](https://microlink.io/docs/api/parameters/pdf/landscape.md): Set the paper orientation to landscape for your website-to-PDF conversions. Toggle between portrait and landscape modes to optimize the layout of generated PDF documents.
 - [pdf › margin](https://microlink.io/docs/api/parameters/pdf/margin.md): Configure custom paper margins for your website-to-PDF conversions. Specify unified margins or individual top, bottom, left, and right values.
 - [pdf › pageRanges](https://microlink.io/docs/api/parameters/pdf/pageRanges.md): Define specific page ranges for your website-to-PDF conversion. Extract single pages or custom intervals like "1-5, 8, 11-13" from any URL using the Microlink API pageRanges parameter.
+- [pdf › preferCSSPageSize](https://microlink.io/docs/api/parameters/pdf/preferCSSPageSize.md): Use the page size declared by the CSS @page rule of the target URL for its PDF, instead of the format, width and height parameters.
 - [pdf › scale](https://microlink.io/docs/api/parameters/pdf/scale.md): Adjust the zoom level of your website-to-PDF conversions using the scale parameter with Microlink API automated browser.
 - [pdf › width](https://microlink.io/docs/api/parameters/pdf/width.md): Set a custom paper width for your PDF generation using pixels, inches, or other CSS units. Fine-tune the horizontal dimensions of your website-to-PDF conversions.
 - [ping](https://microlink.io/docs/api/parameters/ping.md): Validate the accessibility of all URLs extracted in the response payload. The ping parameter verifies that links to images, videos, or audio are publicly reachable.

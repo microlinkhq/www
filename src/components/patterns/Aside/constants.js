@@ -367,8 +367,20 @@ const ROUTES_API = [
         href: '/docs/api/parameters/pdf',
         posts: [
           {
+            name: 'displayHeaderFooter',
+            href: '/docs/api/parameters/pdf/displayHeaderFooter'
+          },
+          {
+            name: 'footerTemplate',
+            href: '/docs/api/parameters/pdf/footerTemplate'
+          },
+          {
             name: 'format',
             href: '/docs/api/parameters/pdf/format'
+          },
+          {
+            name: 'headerTemplate',
+            href: '/docs/api/parameters/pdf/headerTemplate'
           },
           {
             name: 'height',
@@ -385,6 +397,10 @@ const ROUTES_API = [
           {
             name: 'pageRanges',
             href: '/docs/api/parameters/pdf/pageRanges'
+          },
+          {
+            name: 'preferCSSPageSize',
+            href: '/docs/api/parameters/pdf/preferCSSPageSize'
           },
           {
             name: 'scale',
