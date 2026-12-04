@@ -78,8 +78,8 @@ export const NETWORKS = [
   {
     name: 'LinkedIn',
     accent: 'blue7',
-    toolHref: '/tools/sharing-debugger',
-    toolLabel: 'LinkedIn link preview',
+    toolHref: '/tools/linkedin-post-inspector',
+    toolLabel: 'LinkedIn Post Inspector',
     targets: [
       {
         kind: 'Company page',
@@ -114,6 +114,6 @@ export const DELETED_POSTS = {
   paragraphs: [
     'When a post is deleted, made private or the URL is mistyped, the network serves a generic page and the request still succeeds. The response comes back with the post fields empty, or with a placeholder title such as "Video currently unavailable".',
     'Check that author and date are present before you render or store a result. That one check covers posts, videos, profiles and company pages on the five networks.',
-    'The free tools run on the same API: the [embed code tool](/tools/embed-url) for any post, the [video downloader](/tools/video-downloader) for the MP4 of an X post and the [sharing debugger](/tools/sharing-debugger) to preview how a link unfurls.'
+    'The free tools run on the same API: the [embed code tool](/tools/embed-url) for any post, the [video downloader](/tools/video-downloader) for the MP4 of an X post, the [tweet screenshot tool](/tools/tweet-screenshot) for a PNG of one, and the [sharing debugger](/tools/sharing-debugger) to preview how a link unfurls.'
   ]
 }

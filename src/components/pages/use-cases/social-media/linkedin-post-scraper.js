@@ -155,7 +155,7 @@ Imagine losing your job on Friday and needing a law degree by Monday just to und
         kicker: 'No partner approval',
         title: 'One API key instead of an approved app.',
         body: 'LinkedIn’s documentation says most permissions and partner programs require explicit approval. The products open to every developer, Sign In with LinkedIn and Share on LinkedIn, return the name, headline and photo of the member who signs in. Here there is no developer app and no OAuth flow: the link someone pasted is the whole input, and the response carries the canonical URL.',
-        note: 'To check how a link will look when it is shared in a LinkedIn post, use the [sharing debugger](/tools/sharing-debugger).'
+        note: 'To check how a link will look when it is shared in a LinkedIn post, use the [LinkedIn Post Inspector](/tools/linkedin-post-inspector).'
       },
       {
         kicker: 'An exact date',

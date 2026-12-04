@@ -177,7 +177,7 @@ Government Agency
         kicker: 'No partner approval',
         title: 'One API key instead of an app review.',
         body: 'The official LinkedIn API runs on OAuth 2.0, and its documentation says most permissions and partner programs require explicit approval from LinkedIn. The permissions open to every developer return the name, headline and photo of the member who signs in, and the Profile API is restricted to developers approved by LinkedIn. Organizations are looked up by ID or vanity name, not by the URL you hold.',
-        note: 'The same call reads posts on other networks, for example to [scrape tweets from a URL](/use-cases/social-media/scrape-tweets). To see how a link will unfurl when someone shares it on LinkedIn, use the [sharing debugger](/tools/sharing-debugger).'
+        note: 'The same call reads posts on other networks, for example to [scrape tweets from a URL](/use-cases/social-media/scrape-tweets). To see how a link will unfurl when someone shares it on LinkedIn, use the [LinkedIn Post Inspector](/tools/linkedin-post-inspector).'
       },
       {
         kicker: 'Markdown first',

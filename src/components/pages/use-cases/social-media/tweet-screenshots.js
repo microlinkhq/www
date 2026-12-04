@@ -138,7 +138,7 @@ const { url } = await microlink.screenshot(
         kicker: 'No app prompt',
         title: 'The embed page is public by design.',
         body: 'X serves the embed page to every website that shows the post, so a browser without a session renders it in full: author, text, media, date and like count. A capture of the x.com page often comes back with the app modal or a replies banner on top.',
-        note: 'To show the live post on a page instead of an image, the [tweet embed tool](/tools/embed-url/twitter-or-x) returns the official embed code.'
+        note: 'To capture one post without writing code, the [tweet screenshot tool](/tools/tweet-screenshot) runs this same capture in the browser. To show the live post on a page instead of an image, the [tweet embed tool](/tools/embed-url/twitter-or-x) returns the official embed code.'
       },
       {
         kicker: 'The real post',
