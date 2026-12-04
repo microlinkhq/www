@@ -41,6 +41,7 @@ describe('toolbar grouped sections', () => {
   test('Inspect holds the tools that look into a URL', () => {
     expect(labelsOf(groupOf('Tools', 'Inspect').items)).toEqual([
       'Sharing Debugger',
+      'LinkedIn Post Inspector',
       'Difftool',
       'Geolocation',
       'Sitemap URLs'
