@@ -621,6 +621,19 @@
             }
           },
           {
+            "name": "screenshot.clip",
+            "in": "query",
+            "required": false,
+            "description": "Capture one rectangle of a web page as a screenshot by giving its position and size in CSS pixels. Use clip to crop any region of the page, not only the visible viewport.",
+            "schema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/screenshot/clip"
+            }
+          },
+          {
             "name": "screenshot.codeScheme",
             "in": "query",
             "required": false,
