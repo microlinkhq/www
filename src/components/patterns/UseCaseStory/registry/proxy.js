@@ -19,7 +19,7 @@ export const PROXY = [
       'proxy/fix-403-and-429-errors',
       'proxy/detect-antibot-protection',
       'proxy/rotating-proxy-alternative',
-      'website-screenshot/built-in-proxy',
+      'proxy/geo-blocked-websites',
       'website-to-markdown/blocked-sites',
       'website-metadata/blocked-sites'
     ]
@@ -62,7 +62,7 @@ export const PROXY = [
     related: [
       'proxy/rotating-proxy-alternative',
       'proxy/geo-blocked-websites',
-      'website-screenshot/built-in-proxy'
+      'website-screenshot/proxy-geolocation'
     ]
   },
   {
@@ -83,7 +83,7 @@ export const PROXY = [
       'proxy/bring-your-own-proxy',
       'proxy/fix-403-and-429-errors',
       'proxy/geo-blocked-websites',
-      'website-screenshot/built-in-proxy',
+      'website-screenshot/proxy-geolocation',
       'website-to-markdown/blocked-sites'
     ]
   },

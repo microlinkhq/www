@@ -64,7 +64,7 @@ export const RELATED = {
 
 export const RELATED_USE_CASES = {
   useCases: [
-    'website-screenshot/built-in-proxy',
+    'proxy/scrape-cloudflare-protected-sites',
     'website-to-markdown/blocked-sites',
     'website-metadata/blocked-sites'
   ],

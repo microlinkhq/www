@@ -13,6 +13,11 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
 import {
+  PROXY_LOCATION_COUNTRIES,
+  SCREENSHOT_PROXY_FEATURE,
+  SCREENSHOT_PROXY_NOTE
+} from 'helpers/screenshot-proxy'
+import {
   benchmarkClaims,
   formatDuration
 } from 'components/patterns/SpeedSection/claims'
@@ -282,8 +287,6 @@ export const SERVICE_COLORS = {
   screenshotapi: colors.gray5
 }
 
-const PROXY_COUNTRIES = 181
-
 const COMPARISON_DATA = [
   {
     feature: 'Free\u00a0plan',
@@ -309,15 +312,15 @@ const COMPARISON_DATA = [
     screenshotapi: false
   },
   {
-    feature: 'Built\u2011in rotating\u00a0proxy',
-    note: `ScreenshotAPI includes classic proxies from Essential up, opted in per request. Premium proxies cost +${PREMIUM_PROXY_CREDITS}\u00a0credits.`,
+    feature: SCREENSHOT_PROXY_FEATURE,
+    note: `${SCREENSHOT_PROXY_NOTE} ScreenshotAPI includes classic proxies from Essential up, opted in per request. Premium proxies cost +${PREMIUM_PROXY_CREDITS}\u00a0credits.`,
     microlink: true,
     screenshotapi: true
   },
   {
     feature: 'Proxy\u00a0geolocation',
     note: 'Microlink proxy.location takes any of 181 ISO country codes on every API key, free\u00a0included.',
-    microlink: `${PROXY_COUNTRIES}\u00a0countries`,
+    microlink: `${PROXY_LOCATION_COUNTRIES}\u00a0countries`,
     screenshotapi: true
   },
   {
@@ -449,14 +452,16 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '05',
-    title: 'Proxy and antibot\u00a0built\u2011in',
+    title: 'A managed proxy on every API\u00a0key',
     description: (
       <>
-        Microlink <b>rotates proxies automatically</b> and detects{' '}
-        <b>30+&nbsp;antibot and CAPTCHA providers</b> (Cloudflare, DataDome,
-        Akamai
-        {'\u2026'}) when a target blocks the request, at the standard request
-        price. ScreenshotAPI has proxies too, but you opt in per request and
+        Set{' '}
+        <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
+        and Microlink routes the capture through a proxy in one of{' '}
+        {PROXY_LOCATION_COUNTRIES} countries, or set{' '}
+        <Link href='/docs/api/parameters/proxy/url'>proxy.url</Link> for your
+        own server, on every API key, free included, at the standard request
+        price. ScreenshotAPI also has proxies you opt into per request, and its
         premium proxies cost +{PREMIUM_PROXY_CREDITS}&nbsp;credits.
       </>
     )

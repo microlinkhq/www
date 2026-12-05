@@ -29,6 +29,7 @@ import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/Mult
 import { extractDomain } from 'helpers/extract-domain'
 import { useBreakpoint } from 'components/hook/use-breakpoint'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { PROXY_LOCATION_COUNTRIES } from 'helpers/screenshot-proxy'
 import { SCREENSHOT_API_BENCHMARK as BENCHMARK_DATA } from 'components/patterns/SpeedSection/screenshot-api-benchmark'
 import {
   averageWithoutUrl,
@@ -1327,9 +1328,9 @@ const WhyLatencyMatters = () => (
         })}
       >
         <Link href='/screenshot'>Microlink</Link> is built to keep this cycle as
-        tight as physically possible. With an API key, a built-in{' '}
-        <Link href='/docs/api/parameters/proxy'>proxy layer</Link> retries page
-        HTML hit by{' '}
+        tight as physically possible. With an API key, a managed{' '}
+        <Link href='/docs/api/parameters/proxy'>proxy</Link> retries page HTML
+        hit by{' '}
         <Link href='/blog/antibot-detection-at-scale'>anti-bot blocking</Link>{' '}
         (403s, CAPTCHAs) automatically; for screenshots, set{' '}
         <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>.
@@ -1519,15 +1520,15 @@ const FAQ_ITEMS = [
         </div>
         <div>
           Microlink is built to be the eyes of AI agents: sub-5-second cold
-          starts, built-in{' '}
-          <Link href='/docs/guides/common/proxy'>proxy rotation</Link> to bypass
-          CAPTCHAs and anti-bot blocking, and{' '}
-          <Link href='/metadata'>structured DOM extraction</Link> alongside
-          visual&nbsp;capture.
+          starts, a proxy in one of {PROXY_LOCATION_COUNTRIES} countries when
+          you set{' '}
+          <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>
+          , and <Link href='/metadata'>structured DOM extraction</Link>{' '}
+          alongside visual&nbsp;capture.
         </div>
       </>
     ),
-    text: 'Yes, and speed is critical for this use case. AI agents rely on screenshots for visual grounding during multi-step reasoning loops. When a single capture takes 10\u201315 seconds, the entire agent workflow stalls. Microlink is built to be the eyes of AI agents: sub-5-second cold starts, built-in proxy rotation to bypass CAPTCHAs and anti-bot blocking, and structured DOM extraction alongside visual capture.'
+    text: `Yes, and speed is critical for this use case. AI agents rely on screenshots for visual grounding during multi-step reasoning loops. When a single capture takes 10\u201315 seconds, the entire agent workflow stalls. Microlink is built to be the eyes of AI agents: sub-5-second cold starts, a proxy in one of ${PROXY_LOCATION_COUNTRIES} countries when you set proxy.location, and structured DOM extraction alongside visual capture.`
   },
   {
     question: 'Is Microlink open source?',
@@ -1545,12 +1546,12 @@ const FAQ_ITEMS = [
         <div>
           You can self-host it for full control, or use the{' '}
           <Link href='/pricing'>managed API</Link> to skip infrastructure work
-          and get automatic scaling, proxy rotation, and global
+          and get automatic scaling, managed proxies, and global
           edge&nbsp;deployment.
         </div>
       </>
     ),
-    text: 'Yes. Microlink is powered by browserless, an open-source headless Chrome/Chromium driver built on top of Puppeteer. The entire stack is available on GitHub under the microlinkhq organization. You can self-host it for full control, or use the managed API to skip infrastructure work and get automatic scaling, proxy rotation, and global edge deployment.'
+    text: 'Yes. Microlink is powered by browserless, an open-source headless Chrome/Chromium driver built on top of Puppeteer. The entire stack is available on GitHub under the microlinkhq organization. You can self-host it for full control, or use the managed API to skip infrastructure work and get automatic scaling, managed proxies, and global edge deployment.'
   },
   {
     question: 'How was this benchmark conducted?',

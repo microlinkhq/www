@@ -90,7 +90,7 @@ export const WEBSITE_METADATA = [
       'website-metadata/localized-metadata',
       'website-metadata/missing-or-wrong-metadata',
       'website-metadata/javascript-rendered-pages',
-      'website-screenshot/built-in-proxy',
+      'proxy/scrape-cloudflare-protected-sites',
       'website-to-markdown/blocked-sites'
     ]
   },
