@@ -60,3 +60,17 @@ The video detection introduce some human readable fields as part of the payload:
   }
 }
 ```
+
+## Playing the video on your page
+
+The `video.url` is the file as the source serves it, not a copy hosted by Microlink. Some sources sign that URL, so it stops working after a while: TikTok URLs expire about 48 hours after they are read, and Microlink caches the response for at most half of that, so a cached answer always leaves you time to use it.
+
+The same sources usually refuse requests that carry another site's `Referer`, the hot-linking protection that also applies to images. A TikTok URL plays when it is opened directly or downloaded from a server, and answers `403` inside a `<video>` on your page. Tell the browser not to send the `Referer`:
+
+```html
+<video src="{video.url}" referrerpolicy="no-referrer" controls></video>
+```
+
+<Figcaption children="Without the referrer policy, TikTok answers 403 to the browser." />
+
+To keep the file, download it as soon as you get the response instead of storing the URL.

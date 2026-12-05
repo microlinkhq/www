@@ -20,13 +20,13 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which sites does the video downloader work with?',
-    text: 'It works with X (Twitter) posts, Facebook videos, Streamable clips, and any web page that plays its own video file. If a page hides the file, you get a clear no video result instead of a broken download.',
+    text: 'It works with X (Twitter) posts, Facebook videos, TikTok videos, Streamable clips, and any web page that plays its own video file. If a page hides the file, you get a clear no video result instead of a broken download.',
     answer: (
       <>
         <div>
           It works with <b>X (Twitter)</b> posts, <b>Facebook</b> videos,{' '}
-          <b>Streamable</b> clips, and any web page that plays its own video
-          file, such as a news article or a product page.
+          <b>TikTok</b> videos, <b>Streamable</b> clips, and any web page that
+          plays its own video file, such as a news article or a product page.
         </div>
         <div>
           Some platforms keep the file behind a login or a private player. When
