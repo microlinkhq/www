@@ -2,6 +2,7 @@ import { createElement } from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
 import {
+  BUILD_FAILED_HINT,
   EMPTY_URL_HINT,
   ImageUrlPanel,
   NO_VARIABLES_HINT,
@@ -77,6 +78,13 @@ describe('ImageUrlPanel', () => {
     expect(markup).not.toMatch(/<input/)
   })
 
+  test('a URL the browser could not build says so and cannot be copied', () => {
+    const markup = renderPanel({ url: '', mqlCode: null, failed: true })
+    expect(markup).toContain(BUILD_FAILED_HINT.split('.')[0])
+    expect(markup).not.toContain('data-mql')
+    expect(copyButton(markup)).toMatch(/disabled/)
+  })
+
   test('a URL too large to send says so and cannot be copied', () => {
     const markup = renderPanel({ url: '', mqlCode: null, tooLarge: true })
     expect(markup).toContain(TOO_LARGE_HINT.split('.')[0])
@@ -90,6 +98,14 @@ describe('urlHint', () => {
     expect(urlHint({ html: '  ', tooLarge: true })).toBe(EMPTY_URL_HINT)
     expect(urlHint({ html: '<p>x</p>', tooLarge: true })).toBe(TOO_LARGE_HINT)
     expect(urlHint({ html: '<p>x</p>', tooLarge: false })).toBe('')
+  })
+
+  test('a URL the browser could not build says so, after the empty and too large hints', () => {
+    expect(urlHint({ html: '  ', failed: true })).toBe(EMPTY_URL_HINT)
+    expect(urlHint({ html: '<p>x</p>', tooLarge: true, failed: true })).toBe(
+      TOO_LARGE_HINT
+    )
+    expect(urlHint({ html: '<p>x</p>', failed: true })).toBe(BUILD_FAILED_HINT)
   })
 })
 

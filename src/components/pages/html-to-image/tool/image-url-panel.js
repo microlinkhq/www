@@ -18,6 +18,8 @@ export const NO_VARIABLES_HINT =
 export const EMPTY_URL_HINT = 'Paste some HTML to get its image URL.'
 export const TOO_LARGE_HINT =
   'This HTML is too large for one URL. Move big inline images or fonts to URLs.'
+export const BUILD_FAILED_HINT =
+  'This browser cannot build the image URL. Open the tool in a recent Chrome, Firefox or Safari.'
 export const COPIED_TEXT = 'Image URL copied'
 
 const EDITOR_HEIGHT = 220
@@ -29,9 +31,10 @@ export const submitOnEnter = onSubmit => event => {
   onSubmit()
 }
 
-export const urlHint = ({ html, tooLarge }) => {
+export const urlHint = ({ html, tooLarge, failed }) => {
   if (!html.trim()) return EMPTY_URL_HINT
   if (tooLarge) return TOO_LARGE_HINT
+  if (failed) return BUILD_FAILED_HINT
   return ''
 }
 
@@ -95,10 +98,10 @@ const UrlCode = ({ mqlCode, hint }) => {
   )
 }
 
-const UrlField = ({ html, url, mqlCode, tooLarge }) => {
+const UrlField = ({ html, url, mqlCode, tooLarge, failed }) => {
   const labelId = useId()
   const [ClipboardComponent, toClipboard] = useClipboard()
-  const hint = urlHint({ html, tooLarge })
+  const hint = urlHint({ html, tooLarge, failed })
 
   return (
     <Box
@@ -135,6 +138,7 @@ export const ImageUrlPanel = ({
   url,
   mqlCode,
   tooLarge,
+  failed,
   changeValue,
   onSubmit
 }) => (
@@ -169,7 +173,13 @@ export const ImageUrlPanel = ({
         changeValue={changeValue}
         onSubmit={onSubmit}
       />
-      <UrlField html={html} url={url} mqlCode={mqlCode} tooLarge={tooLarge} />
+      <UrlField
+        html={html}
+        url={url}
+        mqlCode={mqlCode}
+        tooLarge={tooLarge}
+        failed={failed}
+      />
     </Flex>
   </Box>
 )

@@ -260,6 +260,15 @@ describe('variables', () => {
     expect(findVariables('{{}} {{1st}} {{a b}} { {x} } {{ok}}')).toEqual(['ok'])
   })
 
+  test('a name may start with an underscore and hold digits, underscores and dashes', () => {
+    expect(findVariables('{{_id}} {{line2}} {{first_name}} {{h-1}}')).toEqual([
+      '_id',
+      'line2',
+      'first_name',
+      'h-1'
+    ])
+  })
+
   test('active values keep only placeholders in the HTML with a value', () => {
     expect(
       activeValues(CARD, { title: 'Hi', tag: '', gone: 'x', site: 7 })
@@ -331,7 +340,11 @@ describe('the page script', () => {
 
   test.each([
     ['plain text', { title: 'Hello' }, ''],
-    ['markup in a value', {}, `?title=${encodeURIComponent('<b>x</b> & "y"')}`],
+    [
+      'markup in a value',
+      {},
+      `?title=${encodeURIComponent('<b>x</b> & "y" it\'s')}`
+    ],
     ['a missing value', {}, ''],
     ['an inherited key', {}, '?other=1']
   ])('fills %s exactly like the live preview', async (_, defaults, search) => {
@@ -510,7 +523,6 @@ describe('renderHtml', () => {
       width: SCREENSHOT.width,
       height: SCREENSHOT.height
     })
-    expect(new URL(image.url).searchParams.get('embed')).toBe('screenshot.url')
     const [target, query] = request.mock.calls[0]
     expect(target).toBe(`${RENDER_URL}?title=Hi`)
     expect(query).not.toHaveProperty('embed')
@@ -522,6 +534,11 @@ describe('renderHtml', () => {
     const error = await renderHtml(incompressible(6000), {}).catch(err => err)
     expect(error.code).toBe(TOO_LARGE_CODE)
     expect(request).not.toHaveBeenCalled()
+  })
+
+  test('a URL exactly at the limit still fits, one character more does not', () => {
+    expect(exceedsUrlLimit('x'.repeat(MAX_REQUEST_URL_LENGTH))).toBe(false)
+    expect(exceedsUrlLimit('x'.repeat(MAX_REQUEST_URL_LENGTH + 1))).toBe(true)
   })
 
   test('sends HTML that fits under the URL limit', async () => {

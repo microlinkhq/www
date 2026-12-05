@@ -75,6 +75,7 @@ export const HtmlToImageTool = () => {
           url={imageUrl.url}
           mqlCode={imageUrl.mqlCode}
           tooLarge={imageUrl.tooLarge}
+          failed={imageUrl.failed}
           changeValue={state.changeValue}
           onSubmit={handleGenerate}
         />

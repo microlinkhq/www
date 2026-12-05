@@ -210,8 +210,7 @@ export const renderHtml = async (html, options, values, { signal } = {}) => {
     src: await downloadImage(screenshot.url, signal),
     format: query.screenshot.type,
     width: screenshot.width,
-    height: screenshot.height,
-    url
+    height: screenshot.height
   }
 }
 

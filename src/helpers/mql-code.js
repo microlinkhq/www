@@ -321,7 +321,7 @@ export const sdkCall = (url, options = {}) =>
 const generateJavaScriptCode = (url, options = {}) =>
   `${sdkPreamble(options.apiKey)}\n\n${sdkCall(url, options)}`
 
-const NEEDS_JSON_ESCAPE = /[\\\n\r\u2028\u2029]/
+const NEEDS_JSON_ESCAPE = /[\\\n\r]/
 
 /**
  * Format JavaScript object literal with proper indentation and unquoted keys

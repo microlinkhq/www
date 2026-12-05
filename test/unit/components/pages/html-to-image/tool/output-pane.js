@@ -416,8 +416,8 @@ describe('describeImage', () => {
   })
 
   test('a capture without a height reports only its width', () => {
-    expect(describeImage({ width: 2160, height: null, format: 'webp' })).toBe(
-      '2,160 px wide · WebP'
+    expect(describeImage({ width: 2160, height: null, format: 'jpeg' })).toBe(
+      '2,160 px wide · JPG'
     )
   })
 

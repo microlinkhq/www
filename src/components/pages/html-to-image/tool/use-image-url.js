@@ -3,15 +3,22 @@ import { buildRender, exceedsUrlLimit } from 'helpers/html-to-image'
 
 const URL_DEBOUNCE_MS = 250
 
-export const EMPTY_IMAGE_URL = { url: '', mqlCode: null, tooLarge: false }
+export const EMPTY_IMAGE_URL = {
+  url: '',
+  mqlCode: null,
+  tooLarge: false,
+  failed: false
+}
+
+export const FAILED_IMAGE_URL = { ...EMPTY_IMAGE_URL, failed: true }
 
 export const imageUrlState = ({ url, target, query }) =>
   exceedsUrlLimit(url)
     ? { ...EMPTY_IMAGE_URL, tooLarge: true }
     : {
+        ...EMPTY_IMAGE_URL,
         url,
-        mqlCode: { url: target, ...query, embed: 'screenshot.url' },
-        tooLarge: false
+        mqlCode: { url: target, ...query, embed: 'screenshot.url' }
       }
 
 const isSameSource = (source, html, options, values) =>
@@ -34,7 +41,7 @@ export const useImageUrl = (html, options, values) => {
       }
       const state = await buildRender(html, options, values).then(
         imageUrlState,
-        () => EMPTY_IMAGE_URL
+        () => FAILED_IMAGE_URL
       )
       if (cancelled) return
       setState(state)

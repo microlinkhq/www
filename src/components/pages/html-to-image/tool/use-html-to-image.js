@@ -3,7 +3,6 @@ import { useForcedError } from 'components/hook/use-forced-error'
 import { trackEvent } from 'helpers/gtag'
 import { normalizeApiError } from 'helpers/api-error'
 import {
-  activeValues,
   fillVariables,
   renderHtml,
   toRenderOptions
@@ -149,10 +148,7 @@ export const useHtmlToImage = () => {
     []
   )
 
-  const previewHtml = useMemo(
-    () => fillVariables(html, activeValues(html, values)),
-    [html, values]
-  )
+  const previewHtml = useMemo(() => fillVariables(html, values), [html, values])
 
   return {
     html,

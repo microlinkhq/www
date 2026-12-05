@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import {
   EMPTY_IMAGE_URL,
+  FAILED_IMAGE_URL,
   imageUrlState,
   useImageUrl
 } from '../../../../../../src/components/pages/html-to-image/tool/use-image-url'
@@ -40,6 +41,7 @@ describe('imageUrlState', () => {
         query
       })
     ).toEqual({
+      ...EMPTY_IMAGE_URL,
       url: 'https://api.microlink.io/?url=x',
       mqlCode: {
         url: 'https://example.com/?title=Hi',
@@ -62,8 +64,8 @@ describe('useImageUrl', () => {
   let view
   let builds
 
-  const Probe = ({ html, values }) => {
-    view = useImageUrl(html, OPTIONS, values)
+  const Probe = ({ html, values, options = OPTIONS }) => {
+    view = useImageUrl(html, options, values)
     return null
   }
 
@@ -132,11 +134,30 @@ describe('useImageUrl', () => {
     expect(view.url).toBe('https://api.microlink.io/?url=Two')
   })
 
-  test('a build that fails clears the URL instead of throwing', async () => {
+  test.each([
+    ['the HTML', { html: '<h2>{{title}}</h2>' }],
+    ['the size', { options: { width: 640, height: 480 } }]
+  ])(
+    'an edit to %s hides the previous URL until its own URL is built',
+    async (_, edit) => {
+      const values = { title: 'One' }
+      await render({ html: '<h1>{{title}}</h1>', values })
+      await wait(SETTLED_MS)
+      await settle(0, 'resolve', renderFor('One'))
+      expect(view.url).toBe('https://api.microlink.io/?url=One')
+      await render({ html: '<h1>{{title}}</h1>', values, ...edit })
+      expect(view.url).toBe('')
+      await wait(SETTLED_MS)
+      await settle(1, 'resolve', renderFor('Two'))
+      expect(view.url).toBe('https://api.microlink.io/?url=Two')
+    }
+  )
+
+  test('a build that fails clears the URL and reports it instead of throwing', async () => {
     await render({ html: '<h1>{{title}}</h1>', values: { title: 'Hi' } })
     await wait(SETTLED_MS)
     await settle(0, 'reject', new Error('no CompressionStream'))
-    expect(view).toEqual(EMPTY_IMAGE_URL)
+    expect(view).toEqual(FAILED_IMAGE_URL)
   })
 
   test('empty HTML has no URL and builds nothing', async () => {

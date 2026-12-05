@@ -1049,7 +1049,9 @@ const data = await microlink.screenshot('https://github.com')`)
       ['a backslash', 'a\\s+b'],
       ['both quotes and a backslash', 'it\'s "\\d"'],
       ['a carriage return', 'a\r\nb'],
+      ['a lone carriage return', 'a\rb'],
       ['a line separator', 'a\u2028b'],
+      ['a paragraph separator', 'a\u2029b'],
       [
         'a script with all of them',
         'x.replace(/{{\\s*(\\w+)\\s*}}/g, k => \'\\n\' + k)\n.then(y => "y")'

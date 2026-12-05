@@ -20,7 +20,7 @@ import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { OutputBar } from './output-bar'
 import { useElementSize } from './use-element-size'
 
-const FORMAT_LABELS = { png: 'PNG', jpeg: 'JPG', webp: 'WebP' }
+const FORMAT_LABELS = { png: 'PNG', jpeg: 'JPG' }
 const pixels = new Intl.NumberFormat('en-US')
 const PREVIEW_DEBOUNCE_MS = 200
 export const PREVIEW_HEIGHT_SOURCE = 'html-to-image-preview-height'
