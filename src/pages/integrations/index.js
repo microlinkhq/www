@@ -1,7 +1,9 @@
-import { Cpu, Edit3, GitMerge, Package, Terminal, Zap } from 'react-feather'
+import { Cpu, GitMerge, Package, PenLine, Terminal, Zap } from 'lucide-react'
 import React from 'react'
+import styled, { css } from 'styled-components'
 
 import Box from 'components/elements/Box'
+import Caps from 'components/elements/Caps'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import Meta from 'components/elements/Meta/Meta'
@@ -12,7 +14,13 @@ import { Link } from 'components/elements/Link'
 import Caption from 'components/patterns/Caption/Caption'
 import Layout from 'components/patterns/Layout'
 
-import { borders, colors, layout, radii, shadows, theme } from 'theme'
+import {
+  colors,
+  layout,
+  SECTION_VERTICAL_SPACING,
+  shadows,
+  theme
+} from 'theme'
 
 const INTEGRATIONS = [
   {
@@ -66,12 +74,61 @@ const INTEGRATIONS = [
     description:
       'Design a link preview and copy a zero-dependency component for React, Vue, Angular, Svelte, Astro, or vanilla JavaScript.',
     href: '/integrations/builder',
-    icon: Edit3,
+    icon: PenLine,
     accent: 'violet7'
   }
 ]
 
+const CardTitle = styled(Text).attrs({ as: 'h2' })(
+  theme({ fontWeight: 'bold', color: 'black', mt: 3 })
+)
+
 const CATEGORIES = [...new Set(INTEGRATIONS.map(({ category }) => category))]
+
+const Card = styled(Link)(
+  theme({
+    display: 'flex',
+    flexDirection: 'column',
+    minWidth: 0,
+    bg: 'white',
+    color: 'black',
+    border: 1,
+    borderColor: 'black10',
+    borderRadius: 3,
+    boxShadow: shadows[0],
+    p: [3, 3, 4, 4],
+    textDecoration: 'none',
+    _hover: { color: 'black' }
+  }),
+  css`
+    transition: box-shadow 150ms ease;
+
+    > a {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    &:hover {
+      box-shadow: ${shadows[2]};
+    }
+
+    &:focus-within {
+      outline: 2px solid ${colors.link};
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: box-shadow 150ms ease, transform 150ms ease;
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+    }
+  `
+)
 
 const IntegrationCard = ({
   name,
@@ -81,78 +138,40 @@ const IntegrationCard = ({
   icon: Icon,
   accent
 }) => (
-  <Link
-    href={href}
-    css={theme({
-      display: 'flex',
-      flexDirection: 'column',
-      color: 'black',
-      bg: 'white',
-      border: `${borders[1]} ${colors.black10}`,
-      borderRadius: radii[3],
-      boxShadow: shadows[0],
-      p: [3, 3, 4, 4],
-      textDecoration: 'none',
-      transition: 'transform 150ms ease, box-shadow 150ms ease',
-      ':hover': {
-        color: 'black',
-        boxShadow: shadows[2],
-        transform: 'translateY(-2px)'
-      },
-      ':focus-visible': {
-        outline: `2px solid ${colors[accent]}`,
-        outlineOffset: '2px'
-      }
-    })}
-  >
+  <Card href={href} externalIcon={false}>
     <Flex
-      css={theme({ alignItems: 'center', justifyContent: 'space-between' })}
+      css={theme({
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 2
+      })}
     >
       <Flex
         css={theme({
           alignItems: 'center',
           justifyContent: 'center',
+          flexShrink: 0,
           width: 48,
           height: 48,
-          color: accent,
           bg: 'black05',
-          borderRadius: radii[2]
+          color: accent,
+          borderRadius: 2
         })}
       >
-        <Icon size={24} />
+        <Icon size={24} aria-hidden />
       </Flex>
-      <Text
-        css={theme({
-          color: 'black50',
-          fontSize: 0,
-          fontWeight: 'bold',
-          letterSpacing: '0.04em',
-          textTransform: 'uppercase'
-        })}
-      >
+      <Caps css={theme({ color: 'black50', fontWeight: 'bold' })}>
         {category}
-      </Text>
+      </Caps>
     </Flex>
-    <Subhead
-      forwardedAs='h2'
-      css={theme({ fontSize: [2, 2, 3, 3], mt: 3, textAlign: 'left' })}
-    >
-      {name}
-    </Subhead>
-    <Text
-      css={theme({
-        color: 'black80',
-        fontSize: [1, 1, 2, 2],
-        lineHeight: 2,
-        mt: 2
-      })}
-    >
+    <CardTitle>{name}</CardTitle>
+    <Text css={theme({ color: 'black80', lineHeight: 2, mt: 2 })}>
       {description}
     </Text>
     <Text css={theme({ color: accent, fontWeight: 'bold', mt: 'auto', pt: 3 })}>
       Explore integration →
     </Text>
-  </Link>
+  </Card>
 )
 
 export const Head = () => (
@@ -234,8 +253,9 @@ const IntegrationsPage = () => (
               key={category}
               css={theme({
                 bg: 'black05',
-                border: `${borders[1]} ${colors.black10}`,
-                borderRadius: radii[4],
+                border: 1,
+                borderColor: 'black10',
+                borderRadius: 4,
                 color: 'black80',
                 fontSize: 1,
                 px: 3,
@@ -261,7 +281,7 @@ const IntegrationsPage = () => (
           gap: 3,
           maxWidth: layout.large,
           px: [3, 3, 4, 4],
-          py: [4, 4, 5, 5],
+          py: SECTION_VERTICAL_SPACING,
           width: '100%'
         })}
       >
@@ -272,10 +292,11 @@ const IntegrationsPage = () => (
 
       <Box
         css={theme({
-          borderTop: `${borders[1]} ${colors.black05}`,
+          borderTop: 1,
+          borderTopColor: 'black05',
           maxWidth: layout.large,
           px: [3, 3, 4, 4],
-          py: [4, 4, 5, 5],
+          py: SECTION_VERTICAL_SPACING,
           textAlign: 'center',
           width: '100%'
         })}
