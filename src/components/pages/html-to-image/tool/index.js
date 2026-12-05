@@ -70,12 +70,9 @@ export const HtmlToImageTool = () => {
           </PaneSlot>
         </Flex>
         <ImageUrlPanel
+          {...imageUrl}
           html={state.html}
           values={state.values}
-          url={imageUrl.url}
-          mqlCode={imageUrl.mqlCode}
-          tooLarge={imageUrl.tooLarge}
-          failed={imageUrl.failed}
           changeValue={state.changeValue}
           onSubmit={handleGenerate}
         />
