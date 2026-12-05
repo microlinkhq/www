@@ -453,6 +453,10 @@ const ROUTES_API = [
             href: '/docs/api/parameters/screenshot/animated'
           },
           {
+            name: 'clip',
+            href: '/docs/api/parameters/screenshot/clip'
+          },
+          {
             name: 'codeScheme',
             href: '/docs/api/parameters/screenshot/codeScheme'
           },

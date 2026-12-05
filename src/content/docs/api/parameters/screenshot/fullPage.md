@@ -40,6 +40,7 @@ Some screenshot options don't combine well with `fullPage`:
 
 - [animated](/docs/api/parameters/screenshot/animated) records the browser window, not the whole page.
 - [element](/docs/api/parameters/screenshot/element) is ignored. To capture one section, use `element` without `fullPage`.
+- [clip](/docs/api/parameters/screenshot/clip) fails with `EINVALQUERY`. A clip already reaches below the first screen, so use it without `fullPage`.
 - [overlay](/docs/api/parameters/screenshot/overlay) fails with `EINVALQUERY` when the screenshot is larger than the overlay background. Unless you use an image, the background is sized for the browser window, so a much taller page doesn't fit.
 
 ## Image size and fixed elements
