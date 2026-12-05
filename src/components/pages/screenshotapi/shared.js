@@ -502,8 +502,13 @@ const HONESTY_ITEMS = [
   },
   {
     title: 'Zapier, Make, or n8n\u00a0integrations',
-    description:
-      'ScreenshotAPI publishes official integrations and workflow guides for Zapier, Make, n8n, Google Sheets, viaSocket, and Slack. Microlink has fewer no\u2011code connectors\u00a0today.'
+    description: (
+      <>
+        ScreenshotAPI publishes official integrations and workflow guides for
+        Zapier, Make, n8n, Google Sheets, viaSocket, and Slack. Microlink has
+        fewer <Link href='/integrations'>no‑code connectors</Link>&nbsp;today.
+      </>
+    )
   },
   {
     title: 'Screenshots sent to your own\u00a0bucket',
