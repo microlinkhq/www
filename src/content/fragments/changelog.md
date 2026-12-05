@@ -2,8 +2,8 @@
 
 - [Microlink API](/docs/api/basics/format): The [response format](/docs/api/basics/format) page documents every response shape.
 - [Microlink API](/docs/api/parameters/pdf/headerTemplate): Documented PDF [headerTemplate](/docs/api/parameters/pdf/headerTemplate), [footerTemplate](/docs/api/parameters/pdf/footerTemplate), [displayHeaderFooter](/docs/api/parameters/pdf/displayHeaderFooter) and [preferCSSPageSize](/docs/api/parameters/pdf/preferCSSPageSize).
-- [Microlink Tools](/tools): Added [HTML to image](/tools/html-to-image), which renders HTML and CSS to PNG, JPG or WebP with a live preview.
 - [Microlink API](/docs/api/parameters/markdown): Added the [markdown](/docs/api/parameters/markdown) and [text](/docs/api/parameters/text) query parameters, shorthands for their data rules.
+- [Microlink Tools](/tools): Added [HTML to image](/tools/html-to-image), which renders HTML and CSS to PNG, JPG or WebP with a live preview.
 - [Microlink API](/docs/api/parameters/markdown#options): [markdown](/docs/api/parameters/markdown#options) takes `exclude`, `toc`, `images` and `links` options to remove elements, the table of contents, images or link URLs. The SDK, CLI and MCP send them too.
 - [Microlink API](/docs/api/parameters/data): [data](/docs/api/parameters/data) rules resolve a relative image, logo, audio or video URL against the page.
 - [Microlink Blog](/blog): Published [Introducing detach](/blog/introducing-detach).
