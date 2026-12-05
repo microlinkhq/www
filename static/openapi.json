@@ -351,7 +351,7 @@
             "name": "markdown",
             "in": "query",
             "required": false,
-            "description": "Convert any URL, a web page, a PDF or an office document, into clean Markdown with one query parameter. Scope it, exclude elements, and drop the table of contents, images, or link URLs.",
+            "description": "Convert any URL, a web page, a PDF or an office document, into clean Markdown with one query parameter. Scope it, exclude elements, drop the table of contents, images, or link URLs, or split it into chunks for embeddings.",
             "schema": {
               "oneOf": [
                 {

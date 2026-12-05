@@ -1,6 +1,6 @@
 ---
 title: 'markdown'
-description: 'Convert any URL, a web page, a PDF or an office document, into clean Markdown with one query parameter. Scope it, exclude elements, and drop the table of contents, images, or link URLs.'
+description: 'Convert any URL, a web page, a PDF or an office document, into clean Markdown with one query parameter. Scope it, exclude elements, drop the table of contents, images, or link URLs, or split it into chunks for embeddings.'
 ---
 
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
@@ -38,6 +38,7 @@ Pass an object instead of `true` to configure the conversion. Setting any option
 | `toc`         | `boolean`             | `false` skips the table of contents that opens a page with headings. |
 | `images`      | `boolean`             | `false` removes images. |
 | `links`       | `boolean`             | `false` keeps the text of each link and drops its URL. |
+| `chunk`       | `boolean` \| `object`  | Split the Markdown into chunks for embeddings. See [Chunk for embeddings](#chunk-for-embeddings). |
 
 <MultiCodeEditorInteractive
   mqlCode={{
@@ -60,6 +61,55 @@ https://api.microlink.io?url=https://docs.stripe.com/api&markdown.selector=main&
 ```
 
 A selector that matches nothing returns `null` for the field.
+
+## Chunk for embeddings
+
+`chunk` returns the Markdown as a list of chunks, ready to embed, instead of one string:
+
+<MultiCodeEditorInteractive
+  mqlCode={{ url: 'https://docs.stripe.com/api', markdown: { selector: 'main', chunk: true }, meta: false }}
+/>
+
+```json
+{
+  "data": {
+    "markdown": [
+      {
+        "text": "The Stripe API is organized around [REST](https://en.wikipedia.org/wiki/Representational_State_Transfer). ...",
+        "tokens": 278,
+        "headings": []
+      },
+      {
+        "text": "## Just getting started?\n\nCheck out our [development quickstart](https://docs.stripe.com/get-started/development-environment) guide.",
+        "tokens": 29,
+        "headings": ["Just getting started?"]
+      }
+    ]
+  },
+  "status": "success"
+}
+```
+
+Each chunk has:
+
+- `text`: a piece of the Markdown, copied as is.
+- `tokens`: the exact number of tokens in `text`, counted with the `o200k_base` tokenizer used by OpenAI models such as GPT-4o.
+- `headings`: the headings the chunk sits under, from the top level down, such as `["Install", "macOS"]`. It is empty for text before the first heading.
+
+A chunk never spans two headings. Within one heading, paragraphs, lists, code blocks, and tables are kept whole. One that alone is over the budget is split: prose at sentence ends, code and tables at line ends.
+
+`chunk: true` uses 512 tokens per chunk with 64 of overlap. Pass an object to change them:
+
+| Option    | Type      | Default | Description |
+|-----------|-----------|---------|-------------|
+| `tokens`  | `integer` | `512`   | The most tokens a chunk can have, from 256 to 8192. |
+| `overlap` | `integer` | `64`    | Up to this many tokens from the end of a chunk open the next chunk under the same heading, from 0 to 1024 and lower than `tokens`. |
+
+```bash
+https://api.microlink.io?url=https://docs.stripe.com/api&markdown.selector=main&markdown.chunk.tokens=1024&markdown.chunk.overlap=128&meta=false
+```
+
+Chunks leave out the table of contents, so `toc: true` with `chunk` answers `EINVALDATA`. With [embed](/docs/api/parameters/embed), `embed=markdown` answers the list as JSON.
 
 ## Return the Markdown itself
 
@@ -89,5 +139,7 @@ The request answers `400` with `EINVALQUERY` when:
 - the value is not `true`, `false`, or an object of options, such as `markdown=yes`.
 - an option is not in the table above, such as `markdown.attr`.
 - the same request also has a `data.markdown` rule. Use one form or the other.
+
+It answers `400` with `EINVALDATA` when `chunk` is not `true`, `false`, or an object with `tokens` and `overlap` in their ranges, or when `toc: true` comes with `chunk`.
 
 In a [function](/docs/api/parameters/function) request, `markdown` is one of the function's arguments and is not converted.
