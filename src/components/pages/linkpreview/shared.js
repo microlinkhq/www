@@ -93,7 +93,7 @@ export const PRICE_COMPARISON = {
       missing(
         `${REQUESTS_PER_SECOND_PER_DOMAIN} request per second to the same\u00a0domain`
       ),
-      missing('No JavaScript rendering or\u00a0screenshots')
+      missing('No JavaScript rendering, no documented\u00a0screenshots')
     ],
     source: PRICING_URL,
     checkedAt: CHECKED_AT
@@ -222,7 +222,7 @@ const COMPARISON_DATA = [
     linkpreview: false,
     note: 'LinkPreview.net’s docs list advanced bot prevention and CAPTCHA protection on the target site as beyond its\u00a0control.'
   },
-  { ...MICROLINK_FIELD_ROWS.screenshot, linkpreview: false },
+  { ...MICROLINK_FIELD_ROWS.screenshot, linkpreview: 'Not\u00a0documented' },
   {
     feature: 'Uptime\u00a0SLA',
     microlink: '99.9% on paid\u00a0plans',

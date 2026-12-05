@@ -21,7 +21,7 @@ import {
 } from 'components/pages/link-preview/alternative'
 import { perThousand } from 'helpers/pro-plans'
 
-const CHECKED_AT = '2026-12-03'
+const CHECKED_AT = '2026-12-05'
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 
 const PRICING_URL = 'https://www.opengraph.io/pricing'
@@ -43,7 +43,7 @@ export const CREDITS = {
   residentialProxy: 20,
   mobileProxy: 30,
   screenshot: 20,
-  oembed: 10,
+  oembed: 1,
   extract: 1
 }
 
@@ -141,8 +141,9 @@ const WHY_SWITCH_ITEMS = [
     title: 'The embed is not a second\u00a0call',
     description: (
       <>
-        OpenGraph.io serves oEmbed from its own endpoint at{' '}
-        <b>{CREDITS.oembed} credits</b> a call. On Microlink,{' '}
+        OpenGraph.io serves oEmbed from its own endpoint: a second call, from{' '}
+        <b>{CREDITS.oembed} credit</b>, plus proxy and rendering credits when it
+        builds a fallback card. On Microlink,{' '}
         <Link href='/docs/api/parameters/iframe'>iframe=true</Link> adds the
         embed HTML to the same metadata request, billed&nbsp;once.
       </>
@@ -209,7 +210,7 @@ const COMPARISON_DATA = [
   { ...MICROLINK_FIELD_ROWS.twitter, opengraph: true },
   {
     ...MICROLINK_FIELD_ROWS.oembed,
-    opengraph: `Separate call, ${CREDITS.oembed}\u00a0credits`
+    opengraph: `Separate call, from ${CREDITS.oembed}\u00a0credit`
   },
   { ...MICROLINK_FIELD_ROWS.palette, opengraph: 'Not\u00a0documented' },
   {

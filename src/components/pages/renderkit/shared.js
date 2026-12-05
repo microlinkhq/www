@@ -21,7 +21,7 @@ import {
 } from 'components/pages/link-preview/alternative'
 import { perThousand } from 'helpers/pro-plans'
 
-const CHECKED_AT = '2026-12-03'
+const CHECKED_AT = '2026-12-05'
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 
 const PRICING_URL = 'https://renderkit.tech/pricing'
@@ -38,14 +38,14 @@ export const GROWTH = {
 export const BUSINESS = { name: 'Business', price: 79, credits: 150000 }
 export const TRIAL_CREDITS = 500
 export const TRIAL_DAYS = 14
-export const METADATA_PREVIEW_CREDITS = 1
-export const SCREENSHOT_PREVIEW_CREDITS = 2
+export const EXTRACT_CREDITS = 1
+export const SCREENSHOT_CREDITS = 1
+export const FULL_PREVIEW_CREDITS = EXTRACT_CREDITS + SCREENSHOT_CREDITS
 
 const previewPer1000 = (plan, previewCredits) =>
   perThousand(plan.price * previewCredits, plan.credits)
-const metadataPer1000 = plan => previewPer1000(plan, METADATA_PREVIEW_CREDITS)
-const screenshotPer1000 = plan =>
-  previewPer1000(plan, SCREENSHOT_PREVIEW_CREDITS)
+const metadataPer1000 = plan => previewPer1000(plan, EXTRACT_CREDITS)
+const screenshotPer1000 = plan => previewPer1000(plan, FULL_PREVIEW_CREDITS)
 
 export const HOBBY_PER_1000 = metadataPer1000(HOBBY)
 export const HOBBY_SCREENSHOT_PER_1000 = screenshotPer1000(HOBBY)
@@ -71,7 +71,7 @@ export const PRICE_COMPARISON = {
       highlight={'Screenshot\u00a0included.'}
     />
   ),
-  caption: `Microlink: ${MICROLINK_VOLUME} requests for $${MICROLINK_PLAN.price}\u00a0per\u00a0month, with or without a screenshot. RenderKit\u00a0${GROWTH.name}: ${GROWTH_CREDITS} credits for $${GROWTH.price}\u00a0per\u00a0month, ${METADATA_PREVIEW_CREDITS} credit for metadata and ${SCREENSHOT_PREVIEW_CREDITS} with a\u00a0screenshot.`,
+  caption: `Microlink: ${MICROLINK_VOLUME} requests for $${MICROLINK_PLAN.price}\u00a0per\u00a0month, with or without a screenshot. RenderKit\u00a0${GROWTH.name}: ${GROWTH_CREDITS} credits for $${GROWTH.price}\u00a0per\u00a0month, ${EXTRACT_CREDITS} per extract and ${SCREENSHOT_CREDITS} per\u00a0screenshot.`,
   microlink: {
     cta: 'alternative-renderkit:pricing',
     secondaryHref: LINK_PREVIEW_HREF,
@@ -87,7 +87,7 @@ export const PRICE_COMPARISON = {
     quota: GROWTH.credits,
     unit: 'credits',
     items: [
-      `A preview with a screenshot spends ${SCREENSHOT_PREVIEW_CREDITS}\u00a0credits: $${GROWTH_SCREENSHOT_PER_1000} per 1,000`,
+      `Full metadata plus a screenshot is ${FULL_PREVIEW_CREDITS}\u00a0credits: $${GROWTH_SCREENSHOT_PER_1000} per 1,000`,
       missing(
         `Trial: ${TRIAL_CREDITS_LABEL} credits for ${TRIAL_DAYS} days, no\u00a0renewal`
       ),
@@ -99,7 +99,7 @@ export const PRICE_COMPARISON = {
     source: PRICING_URL,
     checkedAt: CHECKED_AT
   },
-  note: `Per 1,000 previews with a screenshot: $${MICROLINK_PRICE_PER_1000} on Microlink, $${HOBBY_SCREENSHOT_PER_1000} on RenderKit ${HOBBY.name}, $${GROWTH_SCREENSHOT_PER_1000} on ${GROWTH.name} and $${BUSINESS_SCREENSHOT_PER_1000} on\u00a0${BUSINESS.name}.`
+  note: `Per 1,000 previews with full metadata and a screenshot: $${MICROLINK_PRICE_PER_1000} on Microlink, $${HOBBY_SCREENSHOT_PER_1000} on RenderKit ${HOBBY.name}, $${GROWTH_SCREENSHOT_PER_1000} on ${GROWTH.name} and $${BUSINESS_SCREENSHOT_PER_1000} on\u00a0${BUSINESS.name}.`
 }
 
 const WHY_SWITCH_ITEMS = [
@@ -120,12 +120,14 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '02',
-    title: 'A screenshot does not double the\u00a0bill',
+    title: 'Full metadata and a screenshot, one\u00a0request',
     description: (
       <>
-        On RenderKit a metadata preview is {METADATA_PREVIEW_CREDITS} credit and
-        a preview that also screenshots the page is{' '}
-        <b>{SCREENSHOT_PREVIEW_CREDITS}</b>. On Microlink both are one request:{' '}
+        On RenderKit the full metadata is an extract ({EXTRACT_CREDITS} credit)
+        and the screenshot is another ({SCREENSHOT_CREDITS}). Its one-call
+        screenshot returns the title and og:* tags with the image for{' '}
+        {SCREENSHOT_CREDITS} credit, without the meta description, author or
+        date. On Microlink the full metadata and a screenshot are one request:{' '}
         <b>${MICROLINK_PRICE_PER_1000} per 1,000</b>, against{' '}
         <b>${HOBBY_SCREENSHOT_PER_1000}</b> on Hobby and{' '}
         <b>${GROWTH_SCREENSHOT_PER_1000}</b> on&nbsp;Growth.
@@ -195,7 +197,8 @@ const COMPARISON_DATA = [
     note: `RenderKit goes from $${HOBBY_PER_1000} on ${HOBBY.name} to $${BUSINESS_PER_1000} on ${BUSINESS.name}. Microlink costs the same per request on every Pro\u00a0plan.`
   },
   {
-    feature: 'Price per 1,000 previews with a\u00a0screenshot',
+    feature:
+      'Price per 1,000 previews with full metadata and a\u00a0screenshot',
     microlink: `$${MICROLINK_PRICE_PER_1000}`,
     renderkit: `$${BUSINESS_SCREENSHOT_PER_1000} to\u00a0$${HOBBY_SCREENSHOT_PER_1000}`
   },
@@ -203,7 +206,7 @@ const COMPARISON_DATA = [
   { ...MICROLINK_FIELD_ROWS.javascript, renderkit: true },
   {
     ...MICROLINK_FIELD_ROWS.screenshot,
-    renderkit: `${SCREENSHOT_PREVIEW_CREDITS}\u00a0credits`
+    renderkit: `+${SCREENSHOT_CREDITS}\u00a0credit`
   },
   {
     feature: 'Author and published\u00a0date',
@@ -245,12 +248,12 @@ const HONESTY_ITEMS = [
       BUSINESS.price
     }/month for ${formatNumber(
       BUSINESS.credits
-    )} credits, $${BUSINESS_PER_1000} per 1,000 metadata previews, about half of Microlink’s $${MICROLINK_PRICE_PER_1000}. With a screenshot it is $${BUSINESS_SCREENSHOT_PER_1000}, level with\u00a0Microlink.`
+    )} credits, $${BUSINESS_PER_1000} per 1,000 metadata previews, about half of Microlink’s $${MICROLINK_PRICE_PER_1000}. Its one-call screenshot with the title and og:* tags is also ${SCREENSHOT_CREDITS} credit, so an image card costs the same. Full metadata plus a screenshot is $${BUSINESS_SCREENSHOT_PER_1000}, level with\u00a0Microlink.`
   },
   {
     title: 'Hosted screenshots for a\u00a0year',
     description:
-      'RenderKit hosts screenshots as public, content\u2011addressed URLs on its CDN for 365 days, and identical renders share one immutable URL. If the preview image has to live in an archive, that is one less copy to\u00a0keep.'
+      'RenderKit hosts screenshots as public, content\u2011addressed URLs on its CDN for 365 days, and an identical render maps to the same file. If the preview image has to live in an archive, that is one less copy to\u00a0keep.'
   },
   {
     title: 'Async jobs with signed\u00a0webhooks',
@@ -271,7 +274,7 @@ export const FAQ_ITEMS = [
   {
     question:
       'How much does a link preview cost on RenderKit and on Microlink?',
-    text: `RenderKit bills credits: a metadata preview is ${METADATA_PREVIEW_CREDITS} credit and a preview with a screenshot is ${SCREENSHOT_PREVIEW_CREDITS}. Per 1,000 metadata previews that is $${HOBBY_PER_1000} on ${HOBBY.name} ($${HOBBY.price}/month), $${GROWTH_PER_1000} on ${GROWTH.name} ($${GROWTH.price}/month) and $${BUSINESS_PER_1000} on ${BUSINESS.name} ($${BUSINESS.price}/month). Microlink is $${MICROLINK_PLAN.price}/month for ${MICROLINK_VOLUME} requests, $${MICROLINK_PRICE_PER_1000} per 1,000, and a screenshot in the same request does not cost\u00a0more.`
+    text: `RenderKit bills credits: an extract with the full metadata is ${EXTRACT_CREDITS} credit, and full metadata plus a screenshot is ${FULL_PREVIEW_CREDITS}. A /v1/screenshot call with meta_og returns the image with the title and og:* tags for ${SCREENSHOT_CREDITS} credit, without the meta description. Per 1,000 metadata previews that is $${HOBBY_PER_1000} on ${HOBBY.name} ($${HOBBY.price}/month), $${GROWTH_PER_1000} on ${GROWTH.name} ($${GROWTH.price}/month) and $${BUSINESS_PER_1000} on ${BUSINESS.name} ($${BUSINESS.price}/month). Microlink is $${MICROLINK_PLAN.price}/month for ${MICROLINK_VOLUME} requests, $${MICROLINK_PRICE_PER_1000} per 1,000, and a screenshot in the same request does not cost\u00a0more.`
   },
   {
     question: 'Which fields does Microlink return that RenderKit does not?',
@@ -299,7 +302,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'When is RenderKit the better choice?',
-    text: `When you need metadata at high volume and nothing else: ${BUSINESS.name} costs $${BUSINESS_PER_1000} per 1,000 previews, about half of Microlink. Also when you want async jobs with signed webhooks, or screenshots hosted on a CDN for a year. If your cards need a logo, an embed or brand colors, Microlink returns them in the same\u00a0request.`
+    text: `When you need metadata at high volume and nothing else: ${BUSINESS.name} costs $${BUSINESS_PER_1000} per 1,000 previews, about half of Microlink, and the same for an image card with og:* tags. Also when you want async jobs with signed webhooks, or screenshots hosted on a CDN for a year. If your cards need a logo, an embed or brand colors, Microlink returns them in the same\u00a0request.`
   }
 ]
 

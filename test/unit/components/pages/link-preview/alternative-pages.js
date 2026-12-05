@@ -43,6 +43,36 @@ describe('link preview alternative pages', () => {
     expect(renderkit.BUSINESS_SCREENSHOT_PER_1000).toBe('1.05')
   })
 
+  test('RenderKit prices a one-call image card like a metadata preview', () => {
+    expect(renderkit.FULL_PREVIEW_CREDITS).toBe(2)
+    expect(renderkit.SCREENSHOT_CREDITS).toBe(1)
+    expect(faqText(renderkit)).toContain(
+      `meta_og returns the image with the title and og:* tags for ${renderkit.SCREENSHOT_CREDITS} credit`
+    )
+    expect(honestyText(renderkit)).toContain('an image card costs the same')
+  })
+
+  test('OpenGraph.io oEmbed starts at its v3.0 base credit', () => {
+    expect(opengraph.CREDITS.oembed).toBe(1)
+    expect(
+      competitorValue(
+        opengraph,
+        'opengraph',
+        MICROLINK_FIELD_ROWS.oembed.feature
+      )
+    ).toBe(`Separate call, from ${opengraph.CREDITS.oembed}\u00a0credit`)
+  })
+
+  test('LinkPreview.net screenshots are undocumented, not denied', () => {
+    expect(
+      competitorValue(
+        linkpreview,
+        'linkpreview',
+        MICROLINK_FIELD_ROWS.screenshot.feature
+      )
+    ).toBe('Not\u00a0documented')
+  })
+
   test('LinkPreview.net Pro fits 720,000 requests in a 30-day month', () => {
     expect(linkpreview.PRO_MONTHLY_CEILING).toBe('720,000')
   })
