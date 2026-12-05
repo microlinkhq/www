@@ -92,11 +92,11 @@ A selector that matches nothing returns `null` for the field.
 
 Each chunk has:
 
-- `text`: a piece of the Markdown, copied as is.
+- `text`: a piece of the Markdown, copied as is, except that a run of more than 64 spaces or tabs is shortened to 64, and a code block keeps at most 8 blank lines in a row.
 - `tokens`: the exact number of tokens in `text`, counted with the `o200k_base` tokenizer used by OpenAI models such as GPT-4o.
-- `headings`: the headings the chunk sits under, from the top level down, such as `["Install", "macOS"]`. It is empty for text before the first heading.
+- `headings`: the headings the chunk sits under, from the top level down, such as `["Install", "macOS"]`, as plain text, cut to 200 characters each, and shorter on a page with many small sections. It is empty for text before the first heading.
 
-A chunk never spans two headings. Within one heading, paragraphs, lists, code blocks, and tables are kept whole. One that alone is over the budget is split: prose at sentence ends, code and tables at line ends.
+A chunk never spans two headings. Within one heading, paragraphs, lists, code blocks, and tables are kept whole. One that alone is over the budget is split: prose at sentence ends, code and tables at line ends, then between words. A run with no space that is over 2048 bytes, such as a long row of dashes, is split every 2048 bytes.
 
 `chunk: true` uses 512 tokens per chunk with 64 of overlap. Pass an object to change them:
 
