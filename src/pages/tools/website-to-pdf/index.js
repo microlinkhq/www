@@ -1565,9 +1565,9 @@ const ProductInformation = () => (
 
 export const Head = () => (
   <Meta
-    title='Save Webpage as PDF: Free Online HTML to PDF Converter'
+    title='Link to PDF Converter: Save a Webpage as PDF for Free'
     noSuffix
-    description='Convert any webpage url to PDF instantly. Free online tool with custom margins, paper sizes, and API access. No login required. Try it now.'
+    description='Convert a link to PDF online. Paste a webpage URL and download it as a PDF with custom margins and paper size. Free, no login, with an HTML to PDF API.'
     schemaType='SoftwareApplication'
     structured={[
       {
