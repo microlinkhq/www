@@ -321,6 +321,8 @@ export const sdkCall = (url, options = {}) =>
 const generateJavaScriptCode = (url, options = {}) =>
   `${sdkPreamble(options.apiKey)}\n\n${sdkCall(url, options)}`
 
+const NEEDS_JSON_ESCAPE = /[\\\n\r\u2028\u2029]/
+
 /**
  * Format JavaScript object literal with proper indentation and unquoted keys
  * @param {*} obj - Object to format
@@ -331,6 +333,7 @@ const formatJavaScriptObject = (obj, indent = 0) => {
   if (obj === null) return 'null'
   if (obj === undefined) return 'undefined'
   if (typeof obj === 'string') {
+    if (NEEDS_JSON_ESCAPE.test(obj)) return JSON.stringify(obj)
     // Choose appropriate quote style to avoid conflicts
     if (obj.includes('"') && !obj.includes("'")) {
       // String contains double quotes but not single quotes - use single quotes
