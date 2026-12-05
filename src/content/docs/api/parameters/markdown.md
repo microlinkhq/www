@@ -103,7 +103,7 @@ A chunk never spans two headings. Within one heading, paragraphs, lists, code bl
 | Option    | Type      | Default | Description |
 |-----------|-----------|---------|-------------|
 | `tokens`  | `integer` | `512`   | The most tokens a chunk can have, from 256 to 8192. |
-| `overlap` | `integer` | `64`    | Up to this many tokens from the end of a chunk open the next chunk under the same heading, from 0 to 1024 and lower than `tokens`. |
+| `overlap` | `integer` | `64`    | Up to this many tokens from the end of a chunk open the next chunk under the same heading, from 0 to 1024 and at most half of `tokens`. |
 
 ```bash
 https://api.microlink.io?url=https://docs.stripe.com/api&markdown.selector=main&markdown.chunk.tokens=1024&markdown.chunk.overlap=128&meta=false
