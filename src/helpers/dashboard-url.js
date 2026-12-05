@@ -159,6 +159,7 @@ export const dashboardParams = ({
 
   const params = [
     ['from', landing],
+    ['ref', attribution ? attribution.referrer_host : undefined],
     ['product', resolvedProduct],
     ...UTM_KEYS.map(key => [key, utms[key]]),
     ['cta', cta],

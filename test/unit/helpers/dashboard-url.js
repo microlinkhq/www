@@ -209,6 +209,25 @@ describe('dashboard-url', () => {
       expect(url).not.toContain('news.ycombinator.com')
     })
 
+    it('sends the first-touch referring domain as ref', () => {
+      const url = signupUrl({
+        cta: 'x',
+        pathname: '/pricing',
+        attribution: { landing: '/', referrer_host: 'chatgpt.com' }
+      })
+      expect(query(url).ref).toBe('chatgpt.com')
+      expect(Object.keys(query(url))).toEqual(['from', 'ref', 'cta'])
+    })
+
+    it('omits ref when no referring domain was stored', () => {
+      const url = signupUrl({
+        cta: 'x',
+        pathname: '/pdf',
+        attribution: { landing: '/pdf' }
+      })
+      expect(query(url)).not.toHaveProperty('ref')
+    })
+
     it('encodes redirect and only accepts internal dashboard paths', () => {
       const ok = signupUrl({
         cta: 'x',
