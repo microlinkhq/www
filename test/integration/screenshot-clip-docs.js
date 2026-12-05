@@ -42,11 +42,9 @@ describe('screenshot.clip docs', () => {
   })
 
   test('the image size it names is the example rectangle at the default scale', () => {
-    const [, x, y, width, height] = CLIP_DOC.match(
-      /clip: \{ x: (\d+), y: (\d+), width: (\d+), height: (\d+) \}/
+    const [, width, height] = CLIP_DOC.match(
+      /clip: \{ x: \d+, y: \d+, width: (\d+), height: (\d+) \}/
     )
-    expect(Number(x)).toBeGreaterThanOrEqual(0)
-    expect(Number(y)).toBeGreaterThanOrEqual(0)
     expect(CLIP_DOC).toContain(
       `a ${width} by ${height} rectangle returns a ${
         width * DEFAULT_DEVICE_SCALE_FACTOR
