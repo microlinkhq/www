@@ -29,7 +29,6 @@ const PaneSlot = ({ children }) => (
 export const HtmlToImageTool = () => {
   const state = useHtmlToImage()
   const handlePickTemplate = state.pickTemplate
-  const handleRetry = state.generate
   const handleGenerate = state.generate
   const imageUrl = useImageUrl(state.html, state.options, state.values)
 
@@ -65,7 +64,7 @@ export const HtmlToImageTool = () => {
               changeOption={state.changeOption}
               changeSize={state.changeSize}
               dismissError={state.dismissError}
-              onRetry={handleRetry}
+              onRetry={handleGenerate}
             />
           </PaneSlot>
         </Flex>

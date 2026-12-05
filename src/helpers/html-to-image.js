@@ -111,9 +111,9 @@ const RAW_TEXT_ELEMENTS = [
   'plaintext'
 ]
 
-const RAW_TEXT_SOURCE = `<!--[\\s\\S]*?(?:-->|$)|<(${RAW_TEXT_ELEMENTS.join(
-  '|'
-)})(?=[\\s/>])[^>]*>[\\s\\S]*?(?:<\\/\\2\\s*>|$)`
+const RAW_TEXT_NAMES = RAW_TEXT_ELEMENTS.join('|')
+
+const RAW_TEXT_SOURCE = `<!--[\\s\\S]*?(?:-->|$)|<(${RAW_TEXT_NAMES})(?=[\\s/>])[^>]*>[\\s\\S]*?(?:<\\/\\2\\s*>|$)`
 
 const FILL_PATTERN = new RegExp(
   `(${RAW_TEXT_SOURCE})|${VARIABLE_PATTERN.source}`,
