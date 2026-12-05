@@ -52,7 +52,7 @@ const MONTHLY_FREE_RENEWAL = [
 
 const SEP = String.raw`(?:[ \t\n\u00a0]|&nbsp;|\\u00a0|<\/?b>)+`
 const WORD = String.raw`[^\s\u00a0,;:<>'"\`(){}\\&/]+`
-const DAILY = String.raw`(?:(?:per|a|every|each)${SEP}day\b|daily\b|${WORD}${SEP}?\/${SEP}?day\b)`
+const DAILY = String.raw`(?:(?:per|a|every|each)${SEP}day\b|daily\b|${WORD}(?:${SEP})?\/(?:${SEP})?day\b)`
 const NOT_A_REQUEST_COUNT = String.raw`(?!${SEP}(?:[—–·]|(?:browser-)?(?:minutes?|min|hours?|seconds?)\b|(?:thousand|million|billion)\b))`
 const QUOTA_LITERAL = new RegExp(
   String.raw`(?<![\d.,$€])\b(?:${GUARDED_QUOTAS.join(
@@ -197,6 +197,21 @@ describe('free tier quota', () => {
 
   test('copy reads the quota from helpers/free-tier instead of hardcoding it', () => {
     expect(hardcodedQuotas()).toEqual([])
+  })
+
+  test('the quota guard reads a per-day quota with or without spaces around the slash', () => {
+    const flagged = text => {
+      QUOTA_LITERAL.lastIndex = 0
+      return QUOTA_LITERAL.test(text)
+    }
+    expect(
+      [
+        `${FREE_PLAN_REQUESTS_PER_DAY} requests/day`,
+        `${FREE_PLAN_REQUESTS_PER_DAY}\\u00a0requests/day`,
+        `${KEYLESS_REQUESTS_PER_DAY}&nbsp;requests / day`,
+        `${FREE_PLAN_REQUESTS_PER_DAY} requests a day`
+      ].filter(text => !flagged(text))
+    ).toEqual([])
   })
 
   test('no free quota is stated per month', () => {
