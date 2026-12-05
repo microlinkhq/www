@@ -25,6 +25,6 @@ The `width` and `height` in the response are those of the image, which is the re
 
 A clip covers at most 40,000,000 device pixels, counted as `width` × `height` × the device scale factor squared. At the default scale factor of 2 that is 10,000,000 CSS pixels, such as 1280 by 7,800. A larger rectangle fails with `EINVALQUERY`.
 
-`clip` cannot be combined with [fullPage](/docs/api/parameters/screenshot/fullPage), [element](/docs/api/parameters/screenshot/element) or [animated](/docs/api/parameters/screenshot/animated). Any of them together with `clip`, or a `clip` that is not exactly `{ x, y, width, height }` with valid values, fails with `EINVALQUERY` and a 400.
+`clip` cannot be combined with [fullPage](/docs/api/parameters/screenshot/fullPage), [element](/docs/api/parameters/screenshot/element) or [animated](/docs/api/parameters/screenshot/animated). Turning any of them on together with `clip`, or a `clip` that is not exactly `{ x, y, width, height }` with valid values, fails with `EINVALQUERY` and a 400.
 
 To capture one DOM node without measuring it, use [element](/docs/api/parameters/screenshot/element) instead.

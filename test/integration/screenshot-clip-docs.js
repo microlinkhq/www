@@ -7,11 +7,16 @@ const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8')
 
 const CLIP_DOC = read('src/content/docs/api/parameters/screenshot/clip.md')
 const ASIDE = read('src/components/patterns/Aside/constants.js')
+const GUIDE = read('src/content/docs/guides/screenshot/customizing-output.md')
 
 const MAX_CLIP_DEVICE_PIXELS = 40_000_000
 const DEFAULT_DEVICE_SCALE_FACTOR = 2
 const DEFAULT_VIEWPORT_HEIGHT = 800
 const CLIP_HREF = '/docs/api/parameters/screenshot/clip'
+const REFUSED_OPTIONS = ['fullPage', 'element', 'animated']
+const REFUSED_SENTENCE = /`clip` cannot be combined with ([^.]+)\./
+
+const refusedList = doc => doc.match(REFUSED_SENTENCE)[1]
 
 const toNumber = value => Number(value.replace(/,/g, ''))
 
@@ -54,21 +59,22 @@ describe('screenshot.clip docs', () => {
   })
 
   test('names every option the API refuses next to clip', () => {
-    for (const option of ['fullPage', 'element', 'animated']) {
-      expect(CLIP_DOC).toContain(
+    for (const option of REFUSED_OPTIONS) {
+      expect(refusedList(CLIP_DOC)).toContain(
         `[${option}](/docs/api/parameters/screenshot/${option})`
       )
+      expect(refusedList(GUIDE)).toContain(`\`${option}\``)
     }
     expect(CLIP_DOC).toContain('EINVALQUERY')
   })
 
-  test('is linked from the sidebar, the screenshot page and the guide', () => {
+  test('is linked from the sidebar, the screenshot and fullPage pages and the guide', () => {
     expect(ASIDE).toContain(`href: '${CLIP_HREF}'`)
-    expect(
-      read('src/content/docs/api/parameters/screenshot/index.md')
-    ).toContain(`(${CLIP_HREF})`)
-    expect(
-      read('src/content/docs/guides/screenshot/customizing-output.md')
-    ).toContain(`href='${CLIP_HREF}'`)
+    for (const page of ['index', 'fullPage']) {
+      expect(
+        read(`src/content/docs/api/parameters/screenshot/${page}.md`)
+      ).toContain(`(${CLIP_HREF})`)
+    }
+    expect(GUIDE).toContain(`href='${CLIP_HREF}'`)
   })
 })
