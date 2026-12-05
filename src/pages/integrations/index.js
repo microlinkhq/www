@@ -96,9 +96,9 @@ const Card = styled(Link)(
     borderColor: 'black10',
     borderRadius: 3,
     boxShadow: shadows[0],
-    p: [3, 3, 4, 4],
     textDecoration: 'none',
-    _hover: { color: 'black' }
+    _hover: { color: 'black' },
+    '> a': { p: [3, 3, 4, 4] }
   }),
   css`
     transition: box-shadow 150ms ease;
@@ -269,7 +269,6 @@ const IntegrationsPage = () => (
       </Flex>
 
       <Box
-        as='main'
         css={theme({
           display: 'grid',
           gridTemplateColumns: [

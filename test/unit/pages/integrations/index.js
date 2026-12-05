@@ -42,6 +42,10 @@ describe('integrations hub page', () => {
     expect(headings[0]).toContain('Integrations')
   })
 
+  test('leaves the main landmark to Layout', () => {
+    expect(pageMarkup()).not.toMatch(/<main[\s>]/)
+  })
+
   test('the ItemList names every rendered card, in order', () => {
     const hrefs = cardHrefs(pageMarkup())
     expect(hrefs.length).toBeGreaterThan(0)
