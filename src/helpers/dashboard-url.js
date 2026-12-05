@@ -77,6 +77,9 @@ export const PATH_PRODUCTS = {
     '/docs/api/parameters/insights',
     '/alternative/embedly',
     '/alternative/iframely',
+    '/alternative/renderkit',
+    '/alternative/linkpreview',
+    '/alternative/opengraph',
     '/alternative/context-dev',
     '/alternative/clearbit'
   ],

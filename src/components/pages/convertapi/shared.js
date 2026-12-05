@@ -19,9 +19,9 @@ import {
   MICROLINK_PDF_PRICE,
   MICROLINK_PDF_VOLUME,
   PDF_HERO_EXAMPLES,
-  pdfComparisonRows,
-  perThousand
+  pdfComparisonRows
 } from 'components/pages/pdf/alternative'
+import { perThousand } from 'helpers/pro-plans'
 
 const COMPETITOR_PLAN = 'Business'
 const COMPETITOR_PRICE = 390
