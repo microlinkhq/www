@@ -15,7 +15,6 @@ import {
   MEASURE_CONTENT_HEIGHT,
   RENDER_FAILED_CODE,
   RENDER_FAILED_IN_PAGE,
-  RAW_TEXT_ELEMENTS,
   RENDER_URL,
   SCALES,
   SIZE_LIMITS,
@@ -287,7 +286,16 @@ describe('variables', () => {
     ).toBe('<h1>&#60;b&#62;Tom &#38; &#34;J&#34;&#39;s&#60;/b&#62;</h1>')
   })
 
-  test.each(RAW_TEXT_ELEMENTS)(
+  test.each([
+    'script',
+    'style',
+    'xmp',
+    'iframe',
+    'noembed',
+    'noframes',
+    'noscript',
+    'plaintext'
+  ])(
     'a value inside <%s> is written as it is, since that element never decodes entities',
     element => {
       const html = `<${element} data-x="1">a({{v}})</${element.toUpperCase()} ><p>{{v}}</p>`
@@ -315,6 +323,14 @@ describe('variables', () => {
         }
       )
     ).toBe('<style-guide>&#38;</style-guide><scripts>&#38;</scripts>')
+  })
+
+  test('raw text ends only at its own closing tag', () => {
+    expect(
+      fillVariables("<script>x = '</style>{{v}}'</script><p>{{v}}</p>", {
+        v: '&'
+      })
+    ).toBe("<script>x = '</style>&'</script><p>&#38;</p>")
   })
 
   test('a placeholder in raw text without a value stays visible', () => {
@@ -392,7 +408,7 @@ describe('the page script', () => {
     ['an inherited key', {}, '?other=1']
   ])('fills %s exactly like the live preview', async (_, defaults, search) => {
     const html =
-      '<style>h1{font-family:{{title}}}</style><h1>{{title}}</h1><!-- {{title}} --><i>{{constructor}}</i>'
+      '<STYLE>h1{font-family:{{title}}}</style><h1>{{title}}</h1><!-- {{title}} --><i>{{constructor}}</i>'
     const page = await runInPage(await scriptFor(html, defaults), { search })
     const fromUrl = Object.fromEntries(new URLSearchParams(search))
     expect(page.written).toBe(fillVariables(html, { ...defaults, ...fromUrl }))

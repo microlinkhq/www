@@ -100,7 +100,7 @@ export const activeValues = (html, values = {}) =>
       .map(name => [name, String(values[name])])
   )
 
-export const RAW_TEXT_ELEMENTS = [
+const RAW_TEXT_ELEMENTS = [
   'script',
   'style',
   'xmp',
