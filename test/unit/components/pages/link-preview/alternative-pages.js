@@ -52,6 +52,11 @@ describe('link preview alternative pages', () => {
     expect(honestyText(renderkit)).toContain('an image card costs the same')
   })
 
+  test('RenderKit names the runtime edge-proxy actually ships for', () => {
+    expect(faqText(renderkit)).toContain('deploys as a Vercel Edge Function')
+    expect(faqText(renderkit)).not.toMatch(/Cloudflare Workers/)
+  })
+
   test('OpenGraph.io oEmbed starts at its v3.0 base credit', () => {
     expect(opengraph.CREDITS.oembed).toBe(1)
     expect(

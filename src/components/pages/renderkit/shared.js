@@ -290,7 +290,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do I call the API from a public web page?',
-    text: 'RenderKit says it has no signed URLs: its screenshot URLs are public, content-addressed links that anyone with the link can open. To call Microlink from a public page, put @microlink/edge-proxy in front of it: it runs at the edge, on Cloudflare Workers or Vercel Edge, and keeps your API key on the\u00a0server.'
+    text: 'RenderKit says it has no signed URLs: its screenshot URLs are public, content-addressed links that anyone with the link can open. To call Microlink from a public page, put @microlink/edge-proxy in front of it: it deploys as a Vercel Edge Function, allows only the origins you list, and keeps your API key on the\u00a0server.'
   },
   {
     question: 'What happens when a site blocks the preview?',
