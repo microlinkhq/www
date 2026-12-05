@@ -277,6 +277,8 @@ You can call the API from any language that supports HTTP GET, but Microlink pro
 | <Link href='/docs/sdk/getting-started/overview' children='SDK' /> | Every product as a semantic method: one npm package for Node.js, browsers, and Deno |
 | <Link href='/docs/api/getting-started/cli' children='CLI' /> | Explore the API from your terminal during local development |
 
+The MCP server, the n8n node, the Zapier app and the rest are on the <Link href='/integrations' children='integrations page' />.
+
 ## What's next
 
 Now that you understand what Microlink does, pick the workflow that matches your goal:

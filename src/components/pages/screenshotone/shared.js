@@ -421,8 +421,13 @@ const HONESTY_ITEMS = [
   },
   {
     title: 'No\u2011code integrations',
-    description:
-      'ScreenshotOne publishes official integrations for Make, Zapier, n8n, Bubble, and Clay. Microlink has fewer no\u2011code connectors\u00a0today.'
+    description: (
+      <>
+        ScreenshotOne publishes official integrations for Make, Zapier, n8n,
+        Bubble, and Clay. Microlink has fewer{' '}
+        <Link href='/integrations'>no‑code connectors</Link>&nbsp;today.
+      </>
+    )
   },
   {
     title: 'Team access\u00a0control',
