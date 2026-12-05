@@ -63,8 +63,6 @@ describe('integrations hub page', () => {
   test('links the automation platforms where Microlink is listed', () => {
     const urls = itemList().map(({ url }) => url)
     expect(urls).toContain('https://zapier.com/apps/microlink/integrations')
-    expect(urls.some(url => url.startsWith('https://n8n.io/workflows/'))).toBe(
-      true
-    )
+    expect(urls).toContain(`${SITE_ORIGIN}/integrations/n8n`)
   })
 })

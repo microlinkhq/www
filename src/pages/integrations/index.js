@@ -54,8 +54,8 @@ const INTEGRATIONS = [
     name: 'n8n',
     category: 'Automation',
     description:
-      'Capture website intelligence (screenshot, PDF, and Markdown) inside n8n workflows with a ready-to-use Microlink template.',
-    href: 'https://n8n.io/workflows/16490-capture-website-intelligence-report-screenshot-pdf-and-markdown-with-microlink/',
+      'Take screenshots, PDFs, and Markdown inside n8n workflows with the Microlink node.',
+    href: '/integrations/n8n',
     icon: GitMerge,
     accent: 'red7'
   },
