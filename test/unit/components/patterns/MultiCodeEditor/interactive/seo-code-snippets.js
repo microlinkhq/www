@@ -1,5 +1,9 @@
 import React from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { ServerStyleSheet, ThemeProvider } from 'styled-components'
 import { describe, expect, test } from 'vitest'
+
+import themeSpec from '../../../../../../src/theme'
 
 import SeoCodeSnippets from '../../../../../../src/components/patterns/MultiCodeEditor/interactive/seo-code-snippets'
 import { headingsOf } from '../../../../../utils/headings'
@@ -42,4 +46,30 @@ describe('SeoCodeSnippets', () => {
       expect(example).toMatch(/<code itemProp="text" class="language-[^"]+">/)
     }
   )
+
+  test('clips its content with a doubled selector, so neither a long snippet line nor a parent `& > div` rule can widen the page', () => {
+    const sheet = new ServerStyleSheet()
+    try {
+      renderToStaticMarkup(
+        sheet.collectStyles(
+          <ThemeProvider theme={themeSpec}>
+            <SeoCodeSnippets
+              codeSnippets={{ cURL: `curl ${'a'.repeat(20000)}` }}
+              url='https://example.com'
+              mqlOpts={{}}
+            />
+          </ThemeProvider>
+        )
+      )
+      const css = sheet.getStyleTags()
+      const hidden = css.match(/(\.[\w-]+)\1\{([^}]*)\}/)
+      expect(hidden).not.toBeNull()
+      expect(hidden[2]).toMatch(/overflow:hidden/)
+      expect(hidden[2]).toMatch(/width:1px/)
+      expect(hidden[2]).toMatch(/clip:rect\(0,\s*0,\s*0,\s*0\)/)
+      expect(css).not.toMatch(/overflow:visible/)
+    } finally {
+      sheet.seal()
+    }
+  })
 })

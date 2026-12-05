@@ -8,12 +8,12 @@ const application = {
   '@id': TOOL_URL,
   name: TOOL_NAME,
   description:
-    'Convert HTML and CSS to a PNG, JPG or WebP image, rendered in a real Chrome browser. Live preview, Open Graph templates and social sizes. Free, no login.',
+    'Convert HTML and CSS to PNG or JPG in a real Chrome browser. Open Graph templates, live preview and an image URL that renders on demand. Free, no login.',
   url: TOOL_URL,
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Web, Platform-Agnostic',
   keywords:
-    'html to image, html to png, html to jpg, css to image, html to image converter, convert html to image, og image generator, open graph image generator, open graph image size',
+    'html to image, html to png, html to jpg, css to image, html to image converter, convert html to image, html to image api, dynamic og image, og image generator, open graph image generator, open graph image size',
   provider: {
     '@type': 'Organization',
     name: 'Microlink',

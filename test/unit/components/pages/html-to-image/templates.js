@@ -1,11 +1,9 @@
 import { describe, expect, test } from 'vitest'
 
-import microlink from '../../../../../src/helpers/microlink'
 import {
   MAX_REQUEST_URL_LENGTH,
-  RENDER_URL,
-  compressHtml,
-  toQuery
+  buildRender,
+  findVariables
 } from '../../../../../src/helpers/html-to-image'
 import { presetFor } from '../../../../../src/components/pages/html-to-image/shared'
 import {
@@ -27,11 +25,19 @@ describe('html to image templates', () => {
 
   test.each(TEMPLATES)(
     '$label fits in one API request',
-    async ({ html, options }) => {
-      const query = toQuery(await compressHtml(html), options)
-      expect(microlink.apiUrl(RENDER_URL, query).length).toBeLessThan(
-        MAX_REQUEST_URL_LENGTH
-      )
+    async ({ html, options, variables }) => {
+      const { url } = await buildRender(html, options, variables)
+      expect(url.length).toBeLessThan(MAX_REQUEST_URL_LENGTH)
+    }
+  )
+
+  test.each(TEMPLATES)(
+    '$label gives every placeholder a value and uses every value',
+    ({ html, variables }) => {
+      expect(findVariables(html).sort()).toEqual(Object.keys(variables).sort())
+      for (const value of Object.values(variables)) {
+        expect(value.trim()).not.toBe('')
+      }
     }
   )
 

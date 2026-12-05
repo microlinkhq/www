@@ -16,12 +16,12 @@ const SIZE_LIST = `${SIZE_NAMES.slice(0, -1).join(', ')} and ${SIZE_NAMES.at(
 export const FAQ_ITEMS = [
   {
     question: 'How do I convert HTML to an image?',
-    text: 'Paste your HTML and CSS into the editor, or start from a template. Pick a size and PNG, JPG or WebP, and press Generate. When the image appears, press Download to save it.',
+    text: 'Paste your HTML and CSS into the editor, or start from a template. Pick a size and PNG or JPG, and press Generate. When the image appears, press Download to save it, or copy its image URL.',
     answer: (
       <div>
         Paste your HTML and CSS into the editor, or start from a template. Pick
-        a size and PNG, JPG or WebP, and press <b>Generate</b>. When the image
-        appears, press <b>Download</b> to save it.
+        a size and PNG or JPG, and press <b>Generate</b>. When the image
+        appears, press <b>Download</b> to save it, or copy its image URL.
       </div>
     )
   },
@@ -45,13 +45,13 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which formats and sizes can I export?',
-    text: `PNG, JPG and WebP, at the sizes social networks use: ${SIZE_LIST}. At 2x pixel density a 1200 by 630 card exports at 2400 by 1260 for sharp results on high density screens. Turn on Fit height to capture the whole page at the chosen width.`,
+    text: `PNG and JPG, at the sizes social networks use: ${SIZE_LIST}. At 2x pixel density a 1200 by 630 card exports at 2400 by 1260 for sharp results on high density screens. Turn on Fit height to capture the whole page at the chosen width.`,
     answer: (
       <div>
-        <b>PNG</b>, <b>JPG</b> and <b>WebP</b>, at the sizes social networks
-        use: {SIZE_LIST}. At 2x pixel density a 1200 by 630 card exports at 2400
-        by 1260 for sharp results on high density screens. Turn on{' '}
-        <b>Fit height</b> to capture the whole page at the chosen width.
+        <b>PNG</b> and <b>JPG</b>, at the sizes social networks use: {SIZE_LIST}
+        . At 2x pixel density a 1200 by 630 card exports at 2400 by 1260 for
+        sharp results on high density screens. Turn on <b>Fit height</b> to
+        capture the whole page at the chosen width.
       </div>
     )
   },
@@ -70,14 +70,27 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I make Open Graph images with it?',
-    text: 'Yes. Start from one of the Open Graph templates, change the text and colors, and download the image. Set it as the og:image of your page. To make one image per page automatically, send the same HTML to the Microlink API from your build or your server.',
+    text: 'Yes. Start from one of the Open Graph templates, change the text and colors, and copy the image URL. Set it as the og:image of your page, with the title of that page in the URL, and every page gets its own image.',
     answer: (
       <div>
         Yes. Start from one of the Open Graph templates, change the text and
-        colors, and download the image. Set it as the og:image of your page. To
-        make one image per page automatically, send the same HTML to the{' '}
-        <Link href='/docs/api/parameters/function'>Microlink API</Link> from
-        your build or your server.
+        colors, and copy the <b>image URL</b>. Set it as the og:image of your
+        page, with the title of that page in the URL, and every page gets its
+        own image.
+      </div>
+    )
+  },
+  {
+    question: 'How do I make one image per page from a template?',
+    text: 'Write {{name}} where a value changes, like {{title}} or {{author}}. Each one becomes a field under the editor and a parameter of the image URL. Change it in the URL and the API renders a new image, so one template covers every blog post, product or user. A value you leave out keeps the one you set in the tool.',
+    answer: (
+      <div>
+        Write <b>{'{{name}}'}</b> where a value changes, like{' '}
+        <b>{'{{title}}'}</b> or <b>{'{{author}}'}</b>. Each one becomes a field
+        under the editor and a parameter of the image URL. Change it in the URL
+        and the API renders a new image, so one template covers every blog post,
+        product or user. A value you leave out keeps the one you set in the
+        tool.
       </div>
     )
   },
@@ -104,13 +117,14 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I convert HTML to an image from my code?',
-    text: 'Yes. Send the HTML as a parameter to the Microlink API with the function parameter, set it as the page content, and return a screenshot. Every language that can make an HTTP request works.',
+    text: 'Yes. The image URL is a plain GET request to the Microlink API that answers with the image itself, so it works from any language, an img tag or a meta tag. To fill it from your code, set your values in the url parameter of that URL.',
     answer: (
       <div>
-        Yes. Send the HTML as a parameter to the Microlink API with the{' '}
-        <Link href='/docs/api/parameters/function'>function parameter</Link>,
-        set it as the page content, and return a screenshot. Every language that
-        can make an HTTP request works.
+        Yes. The image URL is a plain GET request to the Microlink API that
+        answers with the image itself, thanks to the{' '}
+        <Link href='/docs/api/parameters/embed'>embed parameter</Link>, so it
+        works from any language, an img tag or a meta tag. To fill it from your
+        code, set your values in the url parameter of that URL.
       </div>
     )
   },

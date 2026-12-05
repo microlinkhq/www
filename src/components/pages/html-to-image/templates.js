@@ -35,13 +35,13 @@ const OPEN_GRAPH_CARD = `<style>
   }
 </style>
 
-<div class="tag">Engineering blog</div>
+<div class="tag">{{tag}}</div>
 
-<h1>How we render 10 million images a month</h1>
+<h1>{{title}}</h1>
 
 <footer>
-  <span>acme.dev/blog</span>
-  <span>8 min read</span>
+  <span>{{site}}</span>
+  <span>{{readTime}}</span>
 </footer>
 `
 
@@ -85,8 +85,8 @@ const QUOTE_CARD = `<style>
 </style>
 
 <figure>
-  <blockquote>Simplicity is prerequisite for reliability.</blockquote>
-  <figcaption>Edsger W. Dijkstra</figcaption>
+  <blockquote>{{quote}}</blockquote>
+  <figcaption>{{author}}</figcaption>
 </figure>
 `
 
@@ -165,8 +165,8 @@ const RECEIPT = `<style>
 
 <div class="receipt">
   <span class="paid">Paid</span>
-  <h2>Order #1042</h2>
-  <div class="muted">March 3, 2026 · Visa ending 4242</div>
+  <h2>{{order}}</h2>
+  <div class="muted">{{date}} · Visa ending 4242</div>
 
   <table>
     <tr>
@@ -265,8 +265,8 @@ const LAUNCH = `<style>
 <div class="prism"></div>
 
 <main>
-  <h1>Launch Week 04</h1>
-  <p>Five days. Five releases. Starting Monday.</p>
+  <h1>{{title}}</h1>
+  <p>{{subtitle}}</p>
 </main>
 `
 
@@ -392,7 +392,7 @@ const PRODUCT_SHOT = `<style>
 
 <div>
   <div class="mark"></div>
-  <h1>Deploy on push. Roll back in one click.</h1>
+  <h1>{{title}}</h1>
 </div>
 
 <div class="window">
@@ -541,9 +541,9 @@ const ANNOUNCEMENT = `<style>
   }
 </style>
 
-<h1>Project planning that fits on one page.</h1>
+<h1>{{title}}</h1>
 
-<div class="brand">Acme</div>
+<div class="brand">{{brand}}</div>
 
 <div class="board">
   <div class="column">
@@ -639,9 +639,9 @@ const SOFT_GRADIENT = `<style>
 <div class="blob pink"></div>
 <div class="blob green"></div>
 
-<div class="brand">ACME</div>
+<div class="brand">{{brand}}</div>
 
-<h1>Turn any website into structured data.</h1>
+<h1>{{title}}</h1>
 `
 
 const TWO_TONE = `<style>
@@ -701,12 +701,12 @@ const TWO_TONE = `<style>
   }
 </style>
 
-<div class="brand">Acme Calendar</div>
+<div class="brand">{{brand}}</div>
 
 <h1>
-  The calm way
+  {{title}}
   <br />
-  <span>to plan your week</span>
+  <span>{{subtitle}}</span>
 </h1>
 
 <i class="spark" style="top: 80px; right: 170px; background: #f59e0b"></i>
@@ -771,7 +771,7 @@ const INTEGRATIONS = `<style>
   }
 </style>
 
-<h1>One API. Every channel.</h1>
+<h1>{{title}}</h1>
 
 <svg viewBox="0 0 1200 630" fill="none" stroke="#6366f1" stroke-width="2">
   <path d="M 300 290 C 430 290, 430 400, 530 400" />
@@ -883,15 +883,15 @@ const CERTIFICATE = `<style>
 
 <div class="frame">
   <div class="kicker">Certificate of completion</div>
-  <h1>Advanced CSS Layout</h1>
+  <h1>{{course}}</h1>
   <div class="presented">This certifies that</div>
-  <div class="name">German Rodriguez</div>
+  <div class="name">{{name}}</div>
   <div class="reason">completed the twelve-week course with distinction</div>
 
   <footer>
     <span>Course lead</span>
     <div class="seal">2026</div>
-    <span>March 3, 2026</span>
+    <span>{{date}}</span>
   </footer>
 </div>
 `
@@ -966,14 +966,14 @@ const EVENT = `<style>
 <div class="tag">Speaker</div>
 
 <div>
-  <div class="avatar">MK</div>
-  <h1>Maya Kim</h1>
-  <div class="talk">Rendering at the edge: lessons from a billion images</div>
+  <div class="avatar">{{initials}}</div>
+  <h1>{{name}}</h1>
+  <div class="talk">{{talk}}</div>
 </div>
 
 <footer>
-  <b>WebConf 2026</b>
-  June 12, Lisbon
+  <b>{{event}}</b>
+  {{date}}
 </footer>
 `
 
@@ -1056,13 +1056,13 @@ const TESTIMONIAL = `<style>
     <i></i>
   </div>
 
-  <p>We replaced three internal tools with one API call. Our social cards now ship with every post.</p>
+  <p>{{quote}}</p>
 
   <div class="author">
-    <div class="initials">SL</div>
+    <div class="initials">{{initials}}</div>
     <div>
-      <b>Sam Lee</b>
-      <span>Head of Growth, Northwind</span>
+      <b>{{name}}</b>
+      <span>{{role}}</span>
     </div>
   </div>
 </div>
@@ -1138,7 +1138,7 @@ const RELEASE_NOTES = `<style>
 
 <div class="version">
   <span>Release</span>
-  <b>v2.4</b>
+  <b>{{version}}</b>
 </div>
 
 <ul>
@@ -1214,11 +1214,11 @@ const VIDEO_THUMBNAIL = `<style>
   }
 </style>
 
-<h1>CSS tricks you <span>missed</span></h1>
+<h1>{{title}} <span>{{highlight}}</span></h1>
 
 <div class="badge">
   <div>
-    10
+    {{count}}
     <small>in 8 min</small>
   </div>
 </div>
@@ -1290,7 +1290,7 @@ const HIRING = `<style>
   <span>Support Lead</span>
 </div>
 
-<div class="remote">Remote, anywhere in Europe</div>
+<div class="remote">{{location}}</div>
 `
 
 export const TEMPLATES = [
@@ -1298,91 +1298,158 @@ export const TEMPLATES = [
     value: 'open-graph',
     label: 'Social card',
     html: OPEN_GRAPH_CARD,
-    options: { width: 1200, height: 630, fullPage: false }
+    options: { width: 1200, height: 630, fullPage: false },
+    variables: {
+      tag: 'Engineering blog',
+      title: 'How we render 10 million images a month',
+      site: 'acme.dev/blog',
+      readTime: '8 min read'
+    }
   },
   {
     value: 'launch',
     label: 'Launch',
     html: LAUNCH,
-    options: { width: 1200, height: 630, fullPage: false }
+    options: { width: 1200, height: 630, fullPage: false },
+    variables: {
+      title: 'Launch Week 04',
+      subtitle: 'Five days. Five releases. Starting Monday.'
+    }
   },
   {
     value: 'product-shot',
     label: 'Product shot',
     html: PRODUCT_SHOT,
-    options: { width: 1200, height: 630, fullPage: false }
+    options: { width: 1200, height: 630, fullPage: false },
+    variables: {
+      title: 'Deploy on push. Roll back in one click.'
+    }
   },
   {
     value: 'announcement',
     label: 'Announcement',
     html: ANNOUNCEMENT,
-    options: { width: 1200, height: 630, fullPage: false }
+    options: { width: 1200, height: 630, fullPage: false },
+    variables: {
+      title: 'Project planning that fits on one page.',
+      brand: 'Acme'
+    }
   },
   {
     value: 'soft-gradient',
     label: 'Soft gradient',
     html: SOFT_GRADIENT,
-    options: { width: 1200, height: 630, fullPage: false }
+    options: { width: 1200, height: 630, fullPage: false },
+    variables: {
+      brand: 'ACME',
+      title: 'Turn any website into structured data.'
+    }
   },
   {
     value: 'two-tone',
     label: 'Two-tone',
     html: TWO_TONE,
-    options: { width: 1200, height: 630, fullPage: false }
+    options: { width: 1200, height: 630, fullPage: false },
+    variables: {
+      brand: 'Acme Calendar',
+      title: 'The calm way',
+      subtitle: 'to plan your week'
+    }
   },
   {
     value: 'integrations',
     label: 'Integrations',
     html: INTEGRATIONS,
-    options: { width: 1200, height: 630, fullPage: false }
+    options: { width: 1200, height: 630, fullPage: false },
+    variables: {
+      title: 'One API. Every channel.'
+    }
   },
   {
     value: 'certificate',
     label: 'Certificate',
     html: CERTIFICATE,
-    options: { width: 1600, height: 900, fullPage: false }
+    options: { width: 1600, height: 900, fullPage: false },
+    variables: {
+      course: 'Advanced CSS Layout',
+      name: 'German Rodriguez',
+      date: 'March 3, 2026'
+    }
   },
   {
     value: 'event',
     label: 'Event',
     html: EVENT,
-    options: { width: 1080, height: 1920, fullPage: false }
+    options: { width: 1080, height: 1920, fullPage: false },
+    variables: {
+      initials: 'MK',
+      name: 'Maya Kim',
+      talk: 'Rendering at the edge: lessons from a billion images',
+      event: 'WebConf 2026',
+      date: 'June 12, Lisbon'
+    }
   },
   {
     value: 'testimonial',
     label: 'Testimonial',
     html: TESTIMONIAL,
-    options: { width: 1080, height: 1080, fullPage: false }
+    options: { width: 1080, height: 1080, fullPage: false },
+    variables: {
+      quote:
+        'We replaced three internal tools with one API call. Our social cards now ship with every post.',
+      initials: 'SL',
+      name: 'Sam Lee',
+      role: 'Head of Growth, Northwind'
+    }
   },
   {
     value: 'release-notes',
     label: 'Release notes',
     html: RELEASE_NOTES,
-    options: { width: 1200, height: 630, fullPage: false }
+    options: { width: 1200, height: 630, fullPage: false },
+    variables: {
+      version: 'v2.4'
+    }
   },
   {
     value: 'video-thumbnail',
     label: 'Video thumbnail',
     html: VIDEO_THUMBNAIL,
-    options: { width: 1280, height: 720, fullPage: false }
+    options: { width: 1280, height: 720, fullPage: false },
+    variables: {
+      title: 'CSS tricks you',
+      highlight: 'missed',
+      count: '10'
+    }
   },
   {
     value: 'hiring',
     label: 'Hiring',
     html: HIRING,
-    options: { width: 1200, height: 627, fullPage: false }
+    options: { width: 1200, height: 627, fullPage: false },
+    variables: {
+      location: 'Remote, anywhere in Europe'
+    }
   },
   {
     value: 'quote',
     label: 'Quote',
     html: QUOTE_CARD,
-    options: { width: 1080, height: 1080, fullPage: false }
+    options: { width: 1080, height: 1080, fullPage: false },
+    variables: {
+      quote: 'Simplicity is prerequisite for reliability.',
+      author: 'Edsger W. Dijkstra'
+    }
   },
   {
     value: 'receipt',
     label: 'Receipt',
     html: RECEIPT,
-    options: { width: 1080, height: 1350, fullPage: true }
+    options: { width: 1080, height: 1350, fullPage: true },
+    variables: {
+      order: 'Order #1042',
+      date: 'March 3, 2026'
+    }
   }
 ]
 
