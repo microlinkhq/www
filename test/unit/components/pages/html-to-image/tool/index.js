@@ -69,6 +69,11 @@ describe('HtmlToImageTool', () => {
     expect(props.OutputPane.html).toBe(STATE.previewHtml)
   })
 
+  test('retrying in the preview and pressing Enter in a value field both generate', () => {
+    expect(props.OutputPane.onRetry).toBe(STATE.generate)
+    expect(props.ImageUrlPanel.onSubmit).toBe(STATE.generate)
+  })
+
   test('the image URL is built from the template, the size and the values', () => {
     expect(props.useImageUrl).toEqual([STATE.html, STATE.options, STATE.values])
   })
