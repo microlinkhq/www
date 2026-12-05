@@ -17,9 +17,9 @@ import {
   MICROLINK_FIELD_ROWS,
   MICROLINK_FIELDS,
   MICROLINK_PRICE_PER_1000,
-  MICROLINK_VOLUME,
-  perThousand
+  MICROLINK_VOLUME
 } from 'components/pages/link-preview/alternative'
+import { perThousand } from 'helpers/pro-plans'
 
 const CHECKED_AT = '2026-12-03'
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
@@ -43,7 +43,8 @@ export const CREDITS = {
   residentialProxy: 20,
   mobileProxy: 30,
   screenshot: 20,
-  oembed: 10
+  oembed: 10,
+  extract: 1
 }
 
 const creditPer1000 = credits =>
@@ -241,8 +242,7 @@ const HONESTY_ITEMS = [
   },
   {
     title: 'Selector extraction with an AI safety\u00a0check',
-    description:
-      'Its extract endpoint takes CSS selectors and can sanitize the text against prompt injection before it reaches your model, for 1 credit a\u00a0call.'
+    description: `Its extract endpoint takes CSS selectors and can sanitize the text against prompt injection before it reaches your model, for ${CREDITS.extract} credit a\u00a0call.`
   }
 ]
 
@@ -255,7 +255,7 @@ export const FAQ_ITEMS = [
     text: `OpenGraph.io ${DEVELOPER.name} is $${DEVELOPER.price}/month for ${DEVELOPER_CREDITS} credits. A static unfurl is ${CREDITS.site} credit ($${STATIC_PER_1000} per 1,000), JavaScript rendering ${CREDITS.javascript} ($${JAVASCRIPT_PER_1000} per 1,000) and a screenshot ${CREDITS.screenshot} ($${SCREENSHOT_PER_1000} per 1,000). Microlink is $${MICROLINK_PLAN.price}/month for ${MICROLINK_VOLUME} requests, $${MICROLINK_PRICE_PER_1000} per 1,000, whatever the request\u00a0does.`
   },
   {
-    question: 'When does a preview cost more than 1 credit on OpenGraph.io?',
+    question: `When does a preview cost more than ${CREDITS.site} credit on OpenGraph.io?`,
     text: `When the page needs JavaScript (${
       CREDITS.javascript
     } credits), a proxy (${CREDITS.standardProxy} standard, ${

@@ -4,12 +4,8 @@ import { DEFAULT_PLAN, pricePerThousand } from 'helpers/pro-plans'
 export const LINK_PREVIEW_HREF = '/link-preview'
 export const LINK_PREVIEW_LABEL = 'Explore the Link Preview API'
 
-export const MICROLINK_PRICE = DEFAULT_PLAN.monthlyPrice.USD
 export const MICROLINK_VOLUME = formatNumber(DEFAULT_PLAN.reqsPerMonthTotal)
 export const MICROLINK_PRICE_PER_1000 = pricePerThousand(DEFAULT_PLAN, 'USD')
-
-export const perThousand = (price, volume) =>
-  ((price / volume) * 1000).toFixed(2)
 
 export const MICROLINK_FIELDS =
   'title, description, image, logo, author, publisher, date, language and\u00a0URL'

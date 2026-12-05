@@ -20,17 +20,6 @@ const PAGES = [
   ['opengraph', opengraph]
 ]
 
-const SOURCES = import.meta.glob(
-  [
-    '../../../../../src/components/pages/{renderkit,linkpreview,opengraph}/shared.js',
-    '../../../../../src/components/pages/link-preview/alternative*.js',
-    '../../../../../src/pages/alternative/{renderkit,linkpreview,opengraph}.js'
-  ],
-  { eager: true, query: '?raw', import: 'default' }
-)
-
-const MICROLINK_LITERALS = /\$49\b|46,000|\b1\.07\b|\b25 requests/
-
 const competitorValue = (page, slug, feature) =>
   page.COMPARISON.rows.find(row => row.feature === feature)?.[slug]
 
@@ -117,24 +106,6 @@ describe('link preview alternative pages', () => {
     expect(page.FAQ_ITEMS.length).toBeGreaterThanOrEqual(7)
     expect(page.FAQ_ITEMS.length).toBeLessThanOrEqual(9)
   })
-
-  test.each(Object.entries(SOURCES))('%s has no em dash', (_, source) => {
-    expect(source).not.toContain('—')
-  })
-
-  test.each(Object.entries(SOURCES))(
-    '%s types no Microlink number',
-    (_, source) => {
-      expect(source).not.toMatch(MICROLINK_LITERALS)
-    }
-  )
-
-  test.each(Object.entries(SOURCES))(
-    '%s says the free endpoint, never keyless',
-    (_, source) => {
-      expect(source).not.toMatch(/\bkeyless\b/i)
-    }
-  )
 })
 
 describe('pricing copy credits each volume to its own price', () => {

@@ -1,5 +1,5 @@
 import React from 'react'
-import { theme, layout } from 'theme'
+import { layout, SECTION_VERTICAL_SPACING, theme } from 'theme'
 import Caption from 'components/patterns/Caption/Caption'
 import { AlternativeHeroActions } from 'components/patterns/ProductStory/alternative-hero-actions'
 import BluePrintBackground from 'components/patterns/BluePrintBackground/BluePrintBackground'
@@ -26,7 +26,7 @@ export const LinkPreviewAlternativeHero = ({
         flexDirection: 'column',
         alignItems: 'center',
         pt: 3,
-        pb: [4, 4, 5, 5],
+        pb: SECTION_VERTICAL_SPACING,
         px: [3, 3, 4, 4]
       })}
     >

@@ -17,9 +17,9 @@ import {
   MICROLINK_FIELD_ROWS,
   MICROLINK_FIELDS,
   MICROLINK_PRICE_PER_1000,
-  MICROLINK_VOLUME,
-  perThousand
+  MICROLINK_VOLUME
 } from 'components/pages/link-preview/alternative'
+import { perThousand } from 'helpers/pro-plans'
 
 const CHECKED_AT = '2026-12-03'
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
@@ -38,11 +38,14 @@ export const GROWTH = {
 export const BUSINESS = { name: 'Business', price: 79, credits: 150000 }
 export const TRIAL_CREDITS = 500
 export const TRIAL_DAYS = 14
+export const METADATA_PREVIEW_CREDITS = 1
 export const SCREENSHOT_PREVIEW_CREDITS = 2
 
-const metadataPer1000 = plan => perThousand(plan.price, plan.credits)
+const previewPer1000 = (plan, previewCredits) =>
+  perThousand(plan.price * previewCredits, plan.credits)
+const metadataPer1000 = plan => previewPer1000(plan, METADATA_PREVIEW_CREDITS)
 const screenshotPer1000 = plan =>
-  perThousand(plan.price * SCREENSHOT_PREVIEW_CREDITS, plan.credits)
+  previewPer1000(plan, SCREENSHOT_PREVIEW_CREDITS)
 
 export const HOBBY_PER_1000 = metadataPer1000(HOBBY)
 export const HOBBY_SCREENSHOT_PER_1000 = screenshotPer1000(HOBBY)
@@ -68,7 +71,7 @@ export const PRICE_COMPARISON = {
       highlight={'Screenshot\u00a0included.'}
     />
   ),
-  caption: `Microlink: ${MICROLINK_VOLUME} requests for $${MICROLINK_PLAN.price}\u00a0per\u00a0month, with or without a screenshot. RenderKit\u00a0${GROWTH.name}: ${GROWTH_CREDITS} credits for $${GROWTH.price}\u00a0per\u00a0month, 1 credit for metadata and ${SCREENSHOT_PREVIEW_CREDITS} with a\u00a0screenshot.`,
+  caption: `Microlink: ${MICROLINK_VOLUME} requests for $${MICROLINK_PLAN.price}\u00a0per\u00a0month, with or without a screenshot. RenderKit\u00a0${GROWTH.name}: ${GROWTH_CREDITS} credits for $${GROWTH.price}\u00a0per\u00a0month, ${METADATA_PREVIEW_CREDITS} credit for metadata and ${SCREENSHOT_PREVIEW_CREDITS} with a\u00a0screenshot.`,
   microlink: {
     cta: 'alternative-renderkit:pricing',
     secondaryHref: LINK_PREVIEW_HREF,
@@ -120,9 +123,9 @@ const WHY_SWITCH_ITEMS = [
     title: 'A screenshot does not double the\u00a0bill',
     description: (
       <>
-        On RenderKit a metadata preview is 1 credit and a preview that also
-        screenshots the page is <b>{SCREENSHOT_PREVIEW_CREDITS}</b>. On
-        Microlink both are one request:{' '}
+        On RenderKit a metadata preview is {METADATA_PREVIEW_CREDITS} credit and
+        a preview that also screenshots the page is{' '}
+        <b>{SCREENSHOT_PREVIEW_CREDITS}</b>. On Microlink both are one request:{' '}
         <b>${MICROLINK_PRICE_PER_1000} per 1,000</b>, against{' '}
         <b>${HOBBY_SCREENSHOT_PER_1000}</b> on Hobby and{' '}
         <b>${GROWTH_SCREENSHOT_PER_1000}</b> on&nbsp;Growth.
@@ -198,7 +201,10 @@ const COMPARISON_DATA = [
   },
   { ...MICROLINK_FIELD_ROWS.normalized, renderkit: true },
   { ...MICROLINK_FIELD_ROWS.javascript, renderkit: true },
-  { ...MICROLINK_FIELD_ROWS.screenshot, renderkit: '2\u00a0credits' },
+  {
+    ...MICROLINK_FIELD_ROWS.screenshot,
+    renderkit: `${SCREENSHOT_PREVIEW_CREDITS}\u00a0credits`
+  },
   {
     feature: 'Author and published\u00a0date',
     microlink: true,
@@ -265,7 +271,7 @@ export const FAQ_ITEMS = [
   {
     question:
       'How much does a link preview cost on RenderKit and on Microlink?',
-    text: `RenderKit bills credits: a metadata preview is 1 credit and a preview with a screenshot is ${SCREENSHOT_PREVIEW_CREDITS}. Per 1,000 metadata previews that is $${HOBBY_PER_1000} on ${HOBBY.name} ($${HOBBY.price}/month), $${GROWTH_PER_1000} on ${GROWTH.name} ($${GROWTH.price}/month) and $${BUSINESS_PER_1000} on ${BUSINESS.name} ($${BUSINESS.price}/month). Microlink is $${MICROLINK_PLAN.price}/month for ${MICROLINK_VOLUME} requests, $${MICROLINK_PRICE_PER_1000} per 1,000, and a screenshot in the same request does not cost\u00a0more.`
+    text: `RenderKit bills credits: a metadata preview is ${METADATA_PREVIEW_CREDITS} credit and a preview with a screenshot is ${SCREENSHOT_PREVIEW_CREDITS}. Per 1,000 metadata previews that is $${HOBBY_PER_1000} on ${HOBBY.name} ($${HOBBY.price}/month), $${GROWTH_PER_1000} on ${GROWTH.name} ($${GROWTH.price}/month) and $${BUSINESS_PER_1000} on ${BUSINESS.name} ($${BUSINESS.price}/month). Microlink is $${MICROLINK_PLAN.price}/month for ${MICROLINK_VOLUME} requests, $${MICROLINK_PRICE_PER_1000} per 1,000, and a screenshot in the same request does not cost\u00a0more.`
   },
   {
     question: 'Which fields does Microlink return that RenderKit does not?',

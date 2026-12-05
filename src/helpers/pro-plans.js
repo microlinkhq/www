@@ -29,5 +29,10 @@ export const PLANS = [
 
 export const DEFAULT_PLAN = PLANS[0]
 
+const THOUSAND = 1000
+
+export const perThousand = (price, volume) =>
+  ((price / volume) * THOUSAND).toFixed(2)
+
 export const pricePerThousand = (plan, currency) =>
   (plan.monthlyPrice[currency] / (plan.reqsPerMonthTotal / 1000)).toFixed(2)

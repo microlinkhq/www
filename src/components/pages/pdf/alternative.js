@@ -6,16 +6,11 @@ import {
 import { formatNumber } from 'helpers/format-number'
 import { DEFAULT_PLAN, pricePerThousand } from 'helpers/pro-plans'
 
-const THOUSAND = 1000
-
 export const MICROLINK_PDF_VOLUME = DEFAULT_PLAN.reqsPerMonthTotal
 export const MICROLINK_PDF_PRICE = DEFAULT_PLAN.monthlyPrice.USD
 export const MICROLINK_PDF_OFFER = `${formatNumber(
   MICROLINK_PDF_VOLUME
 )} PDFs for $${MICROLINK_PDF_PRICE}`
-
-export const perThousand = (price, volume) =>
-  ((price / volume) * THOUSAND).toFixed(2)
 
 export const MICROLINK_PDF_PER_THOUSAND = pricePerThousand(DEFAULT_PLAN, 'USD')
 
