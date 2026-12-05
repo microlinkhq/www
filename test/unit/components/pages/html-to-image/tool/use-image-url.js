@@ -117,6 +117,21 @@ describe('useImageUrl', () => {
     expect(view.url).toBe('https://api.microlink.io/?url=Two')
   })
 
+  test('an edit hides the previous URL until the URL for the new value is built', async () => {
+    await render({ html: '<h1>{{title}}</h1>', values: { title: 'One' } })
+    await wait(SETTLED_MS)
+    await settle(0, 'resolve', renderFor('One'))
+    expect(view.url).toBe('https://api.microlink.io/?url=One')
+    await render({ html: '<h1>{{title}}</h1>', values: { title: 'Two' } })
+    expect(view.url).toBe('')
+    expect(view.mqlCode).toMatchObject({
+      url: 'https://example.com/?title=One'
+    })
+    await wait(SETTLED_MS)
+    await settle(1, 'resolve', renderFor('Two'))
+    expect(view.url).toBe('https://api.microlink.io/?url=Two')
+  })
+
   test('a build that fails clears the URL instead of throwing', async () => {
     await render({ html: '<h1>{{title}}</h1>', values: { title: 'Hi' } })
     await wait(SETTLED_MS)

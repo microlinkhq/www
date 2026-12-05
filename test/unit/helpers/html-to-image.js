@@ -537,8 +537,10 @@ describe('renderHtml', () => {
   })
 
   test('a reply without a screenshot is a render failure', async () => {
-    mockScreenshot(undefined)
+    mockScreenshot(null)
+    const download = mockDownload()
     const error = await renderHtml(HTML, {}).catch(err => err)
+    expect(download).not.toHaveBeenCalled()
     expect(error).toMatchObject({
       code: RENDER_FAILED_CODE,
       message: 'The HTML could not be rendered.'

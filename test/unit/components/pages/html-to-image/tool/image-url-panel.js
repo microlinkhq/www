@@ -94,12 +94,16 @@ describe('urlHint', () => {
 })
 
 describe('submitOnEnter', () => {
-  test('Enter in a value field generates the image', () => {
+  test('Enter in a value field generates the image, except when it confirms an IME candidate', () => {
     const onSubmit = vi.fn()
     const preventDefault = vi.fn()
     submitOnEnter(onSubmit)({ key: 'Enter', preventDefault })
     submitOnEnter(onSubmit)({ key: 'a', preventDefault })
-    submitOnEnter(onSubmit)({ key: 'Enter', isComposing: true, preventDefault })
+    submitOnEnter(onSubmit)({
+      key: 'Enter',
+      nativeEvent: { isComposing: true },
+      preventDefault
+    })
     expect(onSubmit).toHaveBeenCalledTimes(1)
     expect(preventDefault).toHaveBeenCalledTimes(1)
   })

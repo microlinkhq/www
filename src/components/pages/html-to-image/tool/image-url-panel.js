@@ -24,7 +24,7 @@ const EDITOR_HEIGHT = 220
 const EDITOR_FRAME_HEIGHT = '384px'
 
 export const submitOnEnter = onSubmit => event => {
-  if (event.key !== 'Enter' || event.isComposing) return
+  if (event.key !== 'Enter' || event.nativeEvent?.isComposing) return
   event.preventDefault()
   onSubmit()
 }

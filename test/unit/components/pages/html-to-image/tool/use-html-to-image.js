@@ -314,6 +314,19 @@ describe('useHtmlToImage', () => {
     revoke.mockRestore()
   })
 
+  test('a render still pending when the tool unmounts is aborted and its blob URL released', async () => {
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {})
+    await mount()
+    await run(() => view.generate())
+    const pending = requests[0]
+    await act(async () => root.unmount())
+    expect(pending.signal.aborted).toBe(true)
+    await act(async () => pending.resolve(IMAGE))
+    expect(revoke).toHaveBeenCalledWith(IMAGE.src)
+    root = createHeadlessRoot({ window: { location: { search: '' } } })
+    revoke.mockRestore()
+  })
+
   test('ignores an unknown template', async () => {
     await mount()
     await run(() => view.pickTemplate('nope'))

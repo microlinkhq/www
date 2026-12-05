@@ -14,21 +14,31 @@ export const imageUrlState = ({ url, target, query }) =>
         tooLarge: false
       }
 
+const isSameSource = (source, html, options, values) =>
+  source !== null &&
+  source.html === html &&
+  source.options === options &&
+  source.values === values
+
 export const useImageUrl = (html, options, values) => {
   const [state, setState] = useState(EMPTY_IMAGE_URL)
+  const [source, setSource] = useState(null)
 
   useEffect(() => {
     let cancelled = false
     const timer = setTimeout(async () => {
       if (!html.trim()) {
         setState(EMPTY_IMAGE_URL)
+        setSource({ html, options, values })
         return
       }
       const state = await buildRender(html, options, values).then(
         imageUrlState,
         () => EMPTY_IMAGE_URL
       )
-      if (!cancelled) setState(state)
+      if (cancelled) return
+      setState(state)
+      setSource({ html, options, values })
     }, URL_DEBOUNCE_MS)
     return () => {
       cancelled = true
@@ -36,5 +46,7 @@ export const useImageUrl = (html, options, values) => {
     }
   }, [html, options, values])
 
-  return state
+  return isSameSource(source, html, options, values)
+    ? state
+    : { ...state, url: '' }
 }

@@ -141,6 +141,14 @@ export const useHtmlToImage = () => {
 
   useEffect(() => () => image && URL.revokeObjectURL(image.src), [image])
 
+  useEffect(
+    () => () => {
+      requestIdRef.current += 1
+      controllerRef.current?.abort()
+    },
+    []
+  )
+
   const previewHtml = useMemo(
     () => fillVariables(html, activeValues(html, values)),
     [html, values]
