@@ -1,16 +1,13 @@
 import { humanList } from 'helpers/human-list'
+import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import styled from 'styled-components'
 import React from 'react'
 
 import { LANGUAGE_MAP } from './language-map'
 
-const SeoContent = styled.div`
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: auto;
-  overflow: visible;
-`
+const SeoContent = styled.div(props => ({
+  '&&': visuallyHiddenCss(props)
+}))
 
 const SEOParagraph = ({ url, mqlOpts, languages }) => {
   let message = 'The following examples show how to use the Microlink API'
