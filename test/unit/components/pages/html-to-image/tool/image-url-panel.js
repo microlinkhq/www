@@ -96,6 +96,14 @@ describe('ImageUrlPanel', () => {
   })
 })
 
+describe('the image URL hint', () => {
+  test('replaces a code editor still showing the previous request', () => {
+    const markup = renderPanel({ html: '  ', url: '' })
+    expect(markup).toContain(EMPTY_URL_HINT)
+    expect(markup).not.toContain('data-mql')
+  })
+})
+
 describe('urlHint', () => {
   test('asks for HTML first, then reports a URL that is too large', () => {
     expect(urlHint({ html: '  ', tooLarge: true })).toBe(EMPTY_URL_HINT)

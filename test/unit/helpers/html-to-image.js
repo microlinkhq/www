@@ -358,6 +358,12 @@ describe('variables', () => {
     ).toBe('<textarea>&#38;</textarea><style>&</style>')
   })
 
+  test('a < that does not start a tag is text, so a style after it stays raw', () => {
+    expect(fillVariables('1 < 2 <style>{{v}}</style>', { v: '&' })).toBe(
+      '1 < 2 <style>&</style>'
+    )
+  })
+
   test('raw text ends only at its own closing tag', () => {
     expect(
       fillVariables("<script>x = '</style>{{v}}'</script><p>{{v}}</p>", {
