@@ -268,10 +268,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which fields does Microlink return that OpenGraph.io does not?',
-    text: `OpenGraph.io merges Open Graph, Twitter Card and inferred HTML values into a hybridGraph with title, description, image, site name and favicon. Microlink returns ${MICROLINK_FIELDS.replace(
-      /\u00a0/g,
-      ' '
-    )}, with the image and logo size and dimensions. palette=true adds the dominant colors, and iframe=true the oEmbed embed HTML in the same\u00a0request.`
+    text: `OpenGraph.io merges Open Graph, Twitter Card and inferred HTML values into a hybridGraph with title, description, image, site name and favicon. Microlink returns ${MICROLINK_FIELDS}, with the image and logo size and dimensions. palette=true adds the dominant colors, and iframe=true the oEmbed embed HTML in the same\u00a0request.`
   },
   {
     question: 'Does Microlink render JavaScript?',

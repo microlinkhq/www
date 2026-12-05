@@ -275,10 +275,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which fields does Microlink return that RenderKit does not?',
-    text: `RenderKit’s link preview page says it returns no favicon, logo, oEmbed data or twitter:* tags. Microlink returns ${MICROLINK_FIELDS.replace(
-      /\u00a0/g,
-      ' '
-    )}. Twitter Card and JSON-LD tags fill any normalized field the Open Graph tags leave out, iframe=true adds the oEmbed embed HTML, and palette=true adds the dominant colors of the image and\u00a0logo.`
+    text: `RenderKit’s link preview page says it returns no favicon, logo, oEmbed data or twitter:* tags. Microlink returns ${MICROLINK_FIELDS}. Twitter Card and JSON-LD tags fill any normalized field the Open Graph tags leave out, iframe=true adds the oEmbed embed HTML, and palette=true adds the dominant colors of the image and\u00a0logo.`
   },
   {
     question: 'Does Microlink render JavaScript for link previews?',

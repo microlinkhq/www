@@ -287,12 +287,7 @@ export const FAQ_ITEMS = [
   {
     question:
       'Which fields does Microlink return that LinkPreview.net does not?',
-    text: `LinkPreview.net returns title, description, image and URL on every plan, adds canonical URL, locale and site name from Basic, and image and icon size from ${
-      PRO.name
-    }. Microlink returns ${MICROLINK_FIELDS.replace(
-      /\u00a0/g,
-      ' '
-    )} on every plan, with the image and logo size, type and dimensions. iframe=true adds the oEmbed embed HTML and palette=true the dominant\u00a0colors.`
+    text: `LinkPreview.net returns title, description, image and URL on every plan, adds canonical URL, locale and site name from Basic, and image and icon size from ${PRO.name}. Microlink returns ${MICROLINK_FIELDS} on every plan, with the image and logo size, type and dimensions. iframe=true adds the oEmbed embed HTML and palette=true the dominant\u00a0colors.`
   },
   {
     question: 'Does Microlink work on pages built with JavaScript?',
