@@ -1,6 +1,6 @@
 ---
 title: 'Screenshot: Customizing output'
-description: 'Control what your Microlink screenshot captures and how it looks. Full-page mode, element targeting, format selection, transparent backgrounds, browser overlays, and code themes.'
+description: 'Control what your Microlink screenshot captures and how it looks. Full-page mode, element targeting, region clipping, format selection, transparent backgrounds, browser overlays, and code themes.'
 ---
 
 import { Figcaption } from 'components/markdown/Figcaption'
@@ -28,6 +28,16 @@ Use `screenshot.element` with a CSS selector to crop the output to one DOM node:
 <Figcaption>The API waits for the element to appear and become visible before capturing.</Figcaption>
 
 This is the best option for widgets, charts, hero sections, pricing tables, or embedded components. Unlike `scroll`, which repositions the viewport, `element` changes the captured area itself.
+
+## Capturing a region
+
+Use `screenshot.clip` to capture a rectangle of the page, given as `{ x, y, width, height }` in CSS pixels from the top-left corner of the page:
+
+<MultiCodeEditorInteractive height={250} mqlCode={{ url: 'https://microlink.io', screenshot: { clip: { x: 0, y: 600, width: 1280, height: 480 } }, meta: false }} />
+
+<Figcaption>The rectangle can start below the first screen: the position is measured on the page, not the browser window.</Figcaption>
+
+Reach for it when you know the coordinates, such as a fixed banner slot or a band of a long page. When the area is a DOM node, `element` finds it for you. `clip` cannot be combined with `fullPage`, `element` or `animated`. See the <Link href='/docs/api/parameters/screenshot/clip' children='clip reference' /> for the limits.
 
 ## Output format
 
