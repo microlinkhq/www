@@ -115,7 +115,7 @@ const RAW_TEXT_NAMES = RAW_TEXT_ELEMENTS.join('|')
 
 const ESCAPABLE_RAW_TEXT_NAMES = 'textarea|title'
 
-const TAG_BODY = '(?:"[^"]*"|\'[^\']*\'|[^\'">])*>?'
+const TAG_BODY = '(?:"[^"]*"|\'[^\']*\'|[^\'">])*>'
 
 const COMMENT_SOURCE = '(<!--[\\s\\S]*?(?:-->|$))'
 
@@ -123,7 +123,7 @@ const RAW_TEXT_SOURCE = `(<(${RAW_TEXT_NAMES})(?=[\\s/>])${TAG_BODY})([\\s\\S]*?
 
 const ESCAPABLE_RAW_TEXT_SOURCE = `<(${ESCAPABLE_RAW_TEXT_NAMES})(?=[\\s/>])${TAG_BODY}[\\s\\S]*?(?=<\\/\\5\\s*>|$)`
 
-const TAG_SOURCE = `<\\/?[A-Za-z]${TAG_BODY}`
+const TAG_SOURCE = `<[A-Za-z]${TAG_BODY}`
 
 const FILL_PATTERN = new RegExp(
   [

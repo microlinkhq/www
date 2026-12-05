@@ -350,6 +350,14 @@ describe('variables', () => {
     }
   )
 
+  test('text after a closed textarea is parsed again, so a style after it stays raw', () => {
+    expect(
+      fillVariables('<textarea>{{v}}</textarea><style>{{v}}</style>', {
+        v: '&'
+      })
+    ).toBe('<textarea>&#38;</textarea><style>&</style>')
+  })
+
   test('raw text ends only at its own closing tag', () => {
     expect(
       fillVariables("<script>x = '</style>{{v}}'</script><p>{{v}}</p>", {
