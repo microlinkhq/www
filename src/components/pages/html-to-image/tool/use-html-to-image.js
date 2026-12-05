@@ -1,8 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useForcedError } from 'components/hook/use-forced-error'
 import { trackEvent } from 'helpers/gtag'
 import { normalizeApiError } from 'helpers/api-error'
-import { renderHtml, toRenderOptions } from 'helpers/html-to-image'
+import {
+  activeValues,
+  fillVariables,
+  renderHtml,
+  toRenderOptions
+} from 'helpers/html-to-image'
 import { DEFAULT_TEMPLATE, TEMPLATES } from '../templates'
 import { GENERATE_EVENT, readTemplateParam, withTemplateParam } from '../shared'
 
@@ -18,6 +23,7 @@ export const useHtmlToImage = () => {
   const [html, setHtml] = useState(DEFAULT_TEMPLATE.html)
   const [template, setTemplate] = useState(DEFAULT_TEMPLATE.value)
   const [options, setOptions] = useState(initialOptions)
+  const [values, setValues] = useState(DEFAULT_TEMPLATE.variables)
   const [image, setImage] = useState(null)
   const [error, setError] = useState(null)
   const [inputError, setInputError] = useState('')
@@ -52,6 +58,14 @@ export const useHtmlToImage = () => {
     [invalidate]
   )
 
+  const changeValue = useCallback(
+    (name, value) => {
+      setValues(previous => ({ ...previous, [name]: value }))
+      invalidate()
+    },
+    [invalidate]
+  )
+
   const changeSize = useCallback(
     ({ width, height }) => {
       setOptions(previous => ({ ...previous, width, height }))
@@ -67,6 +81,7 @@ export const useHtmlToImage = () => {
       setTemplate(picked.value)
       setHtml(picked.html)
       setOptions(previous => ({ ...previous, ...picked.options }))
+      setValues(picked.variables)
       setInputError('')
       invalidate()
       return true
@@ -108,10 +123,11 @@ export const useHtmlToImage = () => {
     setImage(null)
     setIsLoading(true)
     try {
-      const rendered = await renderHtml(html, options, {
+      const rendered = await renderHtml(html, options, values, {
         signal: controller.signal
       })
       if (requestId === requestIdRef.current) setImage(rendered)
+      else URL.revokeObjectURL(rendered.src)
     } catch (err) {
       if (requestId === requestIdRef.current) {
         setError(normalizeApiError.fromMql(err, RENDER_FAILED))
@@ -119,14 +135,23 @@ export const useHtmlToImage = () => {
     } finally {
       if (requestId === requestIdRef.current) setIsLoading(false)
     }
-  }, [html, options, isLoading])
+  }, [html, options, values, isLoading])
 
   const dismissError = useCallback(() => setError(null), [])
 
+  useEffect(() => () => image && URL.revokeObjectURL(image.src), [image])
+
+  const previewHtml = useMemo(
+    () => fillVariables(html, activeValues(html, values)),
+    [html, values]
+  )
+
   return {
     html,
+    previewHtml,
     template,
     options,
+    values,
     image,
     error: shownError,
     inputError,
@@ -134,6 +159,7 @@ export const useHtmlToImage = () => {
     changeHtml,
     changeOption,
     changeSize,
+    changeValue,
     dismissError,
     pickTemplate,
     generate

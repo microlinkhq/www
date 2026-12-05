@@ -6,8 +6,7 @@ export const TOOL_NAME = 'Microlink HTML to Image Converter'
 
 export const FORMAT_OPTIONS = [
   { value: 'png', label: 'PNG' },
-  { value: 'jpeg', label: 'JPG' },
-  { value: 'webp', label: 'WebP' }
+  { value: 'jpeg', label: 'JPG' }
 ]
 
 export const SCALE_OPTIONS = [

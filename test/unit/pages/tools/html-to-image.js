@@ -72,7 +72,7 @@ describe('html to image page', () => {
     const { title, noSuffix } = metaProps()
     const rendered = fullTitle({ title, name: SITE_NAME, noSuffix })
     expect(rendered).toBe(
-      'HTML to Image: Convert HTML to PNG, JPG or WebP - Microlink'
+      'HTML to Image: Convert HTML to PNG or JPG - Microlink'
     )
     expect(rendered.length).toBeLessThanOrEqual(TITLE_MAX_LENGTH)
   })
@@ -116,7 +116,9 @@ describe('html to image page', () => {
     const controls = markup.match(/<(select|input)\b[^>]*>/g) ?? []
     expect(controls.length).toBeGreaterThanOrEqual(5)
     for (const control of controls) {
-      expect(control).toMatch(/aria-label="[^"]+"|type="checkbox"/)
+      expect(control).toMatch(
+        /aria-label="[^"]+"|aria-labelledby="[^"]+"|type="checkbox"/
+      )
     }
     expect(markup).toMatch(
       /<label[^>]*><input type="checkbox"[^>]*\/>Fit height<\/label>/
@@ -189,12 +191,33 @@ describe('html to image page', () => {
     expect(presetFor({ width: 600, height: 400 })).toBeUndefined()
   })
 
-  test('the API example never sends script tags, which the API firewall blocks', () => {
+  test('the API example embeds a screenshot filled from its url, with no script tag the firewall blocks', () => {
     const example = JSON.parse(
-      decodeEntities(pageMarkup().match(/<pre data-mql[^>]*>(.*?)<\/pre>/s)[1])
+      decodeEntities(
+        pageMarkup()
+          .split('id="api"')[1]
+          .match(/<pre data-mql[^>]*>(.*?)<\/pre>/s)[1]
+      )
     )
-    expect(example.markup).not.toMatch(/<script/i)
-    expect(example.function).toContain('page.setContent(markup)')
+    expect(example.scripts).not.toMatch(/<script/i)
+    expect(example.scripts).toContain('location.search')
+    expect(new URL(example.url).searchParams.get('title')).toBeTruthy()
+    expect(example).toMatchObject({ screenshot: true, embed: 'screenshot.url' })
+  })
+
+  test('the tool offers an image URL panel with a field per template variable', () => {
+    const markup = pageMarkup()
+    expect(markup).toContain('Generate it on demand')
+    for (const name of Object.keys(TEMPLATES[0].variables)) {
+      expect(markup).toMatch(new RegExp(`<input[^>]*name="${name}"`))
+    }
+  })
+
+  test('no WebP is promised anywhere, since the screenshot API cannot encode it', () => {
+    const { title, description, structured } = metaProps()
+    expect(textOf(pageMarkup())).not.toMatch(/webp/i)
+    expect(`${title} ${description}`).not.toMatch(/webp/i)
+    expect(JSON.stringify(structured)).not.toMatch(/webp/i)
   })
 
   test('the tool section can take focus after a template is chosen', () => {

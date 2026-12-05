@@ -2,39 +2,37 @@ import { describe, expect, test } from 'vitest'
 
 import {
   MAX_REQUEST_URL_LENGTH,
-  RENDER_URL,
-  compressHtml,
-  toQuery
+  buildRender
 } from '../../../src/helpers/html-to-image'
 
 const API_KEY = process.env.MICROLINK_API_KEY
-const ENDPOINT = 'https://pro.microlink.io'
+const API_ORIGIN = 'https://api.microlink.io'
+const PRO_ORIGIN = 'https://pro.microlink.io'
 const TEST_TIMEOUT = 60_000
 const PNG_SIGNATURE = '89504e470d0a1a0a'
 const JPEG_SIGNATURE = 'ffd8ff'
 
-const SCRIPTED_HTML =
-  '<body style="margin:0;background:#fff"><p id="x">static</p><script>document.getElementById("x").textContent="from script"</script></body>'
+const STANDARDS_MODE = '<!doctype html>'
 
-const requestUrl = query => {
-  const url = new URL(ENDPOINT)
-  url.searchParams.set('url', RENDER_URL)
-  for (const [key, value] of Object.entries(query)) {
-    url.searchParams.set(key, String(value))
-  }
-  return url.toString()
+const SCRIPTED_HTML = `${STANDARDS_MODE}<body style="margin:0"><div id="x" style="height:10px;background:#000"></div><script>document.getElementById("x").style.height="150px"</script></body>`
+
+const block = name => `<div style="height:{{${name}}}px;background:#000"></div>`
+
+const STACKED_HTML = `${STANDARDS_MODE}<body style="margin:0">${block(
+  'top'
+)}${block('bottom')}</body>`
+
+const fetchImage = async url => {
+  const response = await fetch(url.replace(API_ORIGIN, PRO_ORIGIN), {
+    headers: { 'x-api-key': API_KEY }
+  })
+  expect(response.status).toBe(200)
+  return Buffer.from(await response.arrayBuffer())
 }
 
-const render = async (html, options) => {
-  const url = requestUrl(toQuery(await compressHtml(html), options))
-  const response = await fetch(url, { headers: { 'x-api-key': API_KEY } })
-  return { url, response }
-}
-
-const imageBytes = async response => {
-  const { data } = await response.json()
-  expect(data.function.isFulfilled).toBe(true)
-  return Buffer.from(data.function.value, 'base64')
+const render = async (html, options, values) => {
+  const { url } = await buildRender(html, options, values)
+  return fetchImage(url)
 }
 
 const pngSize = bytes => ({
@@ -42,60 +40,22 @@ const pngSize = bytes => ({
   height: bytes.readUInt32BE(20)
 })
 
-describe.skipIf(!API_KEY)('html to image render function', () => {
-  test(
-    'fits the height to the content when asked for the full page',
-    async () => {
-      const tall =
-        '<body style="margin:0"><div style="height:900px;background:linear-gradient(#000,#fff)"></div></body>'
-      const { response } = await render(tall, {
-        width: 320,
-        height: 200,
-        scale: 1,
-        format: 'png',
-        fullPage: true
-      })
-      expect(response.status).toBe(200)
-      expect(pngSize(await imageBytes(response))).toEqual({
-        width: 320,
-        height: 900
-      })
-    },
-    TEST_TIMEOUT
-  )
+const overrideValue = (url, name, value) => {
+  const api = new URL(url)
+  const target = new URL(api.searchParams.get('url'))
+  target.searchParams.set(name, value)
+  api.searchParams.set('url', target.toString())
+  return api.toString()
+}
 
-  test(
-    'keeps the pixel density when fitting the height to the content',
-    async () => {
-      const tall =
-        '<body style="margin:0"><div style="height:900px;background:linear-gradient(#000,#fff)"></div></body>'
-      const { response } = await render(tall, {
-        width: 320,
-        height: 200,
-        scale: 2,
-        format: 'png',
-        fullPage: true
-      })
-      expect(response.status).toBe(200)
-      expect(pngSize(await imageBytes(response))).toEqual({
-        width: 640,
-        height: 1800
-      })
-    },
-    TEST_TIMEOUT
-  )
+const SMALL = { width: 320, height: 200, scale: 1, format: 'png' }
+const FIT = { ...SMALL, fullPage: true }
 
+describe.skipIf(!API_KEY)('html to image URL', () => {
   test(
-    'renders compressed HTML to a PNG at the requested size and density',
+    'the embed URL answers with a PNG at the requested size and density',
     async () => {
-      const { response } = await render(SCRIPTED_HTML, {
-        width: 320,
-        height: 200,
-        scale: 2,
-        format: 'png'
-      })
-      expect(response.status).toBe(200)
-      const bytes = await imageBytes(response)
+      const bytes = await render(SCRIPTED_HTML, { ...SMALL, scale: 2 })
       expect(bytes.subarray(0, 8).toString('hex')).toBe(PNG_SIGNATURE)
       expect(pngSize(bytes)).toEqual({ width: 640, height: 400 })
     },
@@ -103,16 +63,75 @@ describe.skipIf(!API_KEY)('html to image render function', () => {
   )
 
   test(
+    'inline scripts run before the capture',
+    async () => {
+      expect(pngSize(await render(SCRIPTED_HTML, FIT)).height).toBe(150)
+    },
+    TEST_TIMEOUT
+  )
+
+  test(
     'returns a JPEG when asked',
     async () => {
-      const { response } = await render('<h1>JPEG</h1>', {
-        width: 200,
-        height: 120,
-        scale: 1,
-        format: 'jpeg'
-      })
-      const bytes = await imageBytes(response)
+      const bytes = await render('<h1>JPEG</h1>', { ...SMALL, format: 'jpeg' })
       expect(bytes.subarray(0, 3).toString('hex')).toBe(JPEG_SIGNATURE)
+    },
+    TEST_TIMEOUT
+  )
+
+  test(
+    'fills variables with the values baked into the URL',
+    async () => {
+      const bytes = await render(STACKED_HTML, FIT, { top: 100, bottom: 60 })
+      expect(pngSize(bytes).height).toBe(160)
+    },
+    TEST_TIMEOUT
+  )
+
+  test(
+    'a value changed in the URL renders a new image and keeps the other defaults',
+    async () => {
+      const { url } = await buildRender(STACKED_HTML, FIT, {
+        top: 100,
+        bottom: 60
+      })
+      const bytes = await fetchImage(overrideValue(url, 'top', '300'))
+      expect(pngSize(bytes).height).toBe(360)
+    },
+    TEST_TIMEOUT
+  )
+
+  test(
+    'a value with markup, quotes, entities, URL syntax and emoji reaches the page unchanged',
+    async () => {
+      const value = 'A & B <x> "q" \'s $& #1 50% +1 ü 🙂 %23 &amp;'
+      const marker = `${STANDARDS_MODE}<body style="margin:0"><span id="v">{{title}}</span><script>const matches = document.getElementById('v').textContent === ${JSON.stringify(
+        value
+      )}; document.body.style.height = matches ? '111px' : '222px'; document.getElementById('v').style.display = 'none'</script></body>`
+      const { url } = await buildRender(marker, FIT, { title: 'baked' })
+      const bytes = await fetchImage(overrideValue(url, 'title', value))
+      expect(pngSize(bytes).height).toBe(111)
+    },
+    TEST_TIMEOUT
+  )
+
+  test(
+    'fit height crops to the content',
+    async () => {
+      const tall =
+        '<body style="margin:0"><div style="height:900px;background:linear-gradient(#000,#fff)"></div></body>'
+      const bytes = await render(tall, FIT)
+      expect(pngSize(bytes)).toEqual({ width: 320, height: 900 })
+    },
+    TEST_TIMEOUT
+  )
+
+  test(
+    'fit height shrinks a standards mode page to its content and keeps the pixel density',
+    async () => {
+      const short = `${STANDARDS_MODE}<body style="margin:0"><div style="height:120px;background:#000"></div></body>`
+      const bytes = await render(short, { ...FIT, scale: 2 })
+      expect(pngSize(bytes)).toEqual({ width: 640, height: 240 })
     },
     TEST_TIMEOUT
   )
@@ -124,13 +143,11 @@ describe.skipIf(!API_KEY)('html to image render function', () => {
       let url = ''
       while (url.length < MAX_REQUEST_URL_LENGTH - 200) {
         html += `<p>${Math.random().toString(36).slice(2)}</p>`
-        url = requestUrl(toQuery(await compressHtml(html), {}))
+        url = (await buildRender(html, SMALL)).url
       }
       expect(url.length).toBeLessThanOrEqual(MAX_REQUEST_URL_LENGTH)
-      const response = await fetch(url, {
-        headers: { 'x-api-key': API_KEY }
-      })
-      expect(response.status).not.toBe(414)
+      const bytes = await fetchImage(url)
+      expect(bytes.subarray(0, 8).toString('hex')).toBe(PNG_SIGNATURE)
     },
     TEST_TIMEOUT
   )

@@ -1,20 +1,14 @@
 import microlink from './microlink'
 import { HTML_RENDER_FAILED_CODE, HTML_TOO_LARGE_CODE } from './api-error'
 
-export const RENDER_URL = 'https://example.com'
+export const RENDER_URL = 'https://example.com/'
 
 export const MAX_REQUEST_URL_LENGTH = 8000
 
 export const TOO_LARGE_CODE = HTML_TOO_LARGE_CODE
 export const RENDER_FAILED_CODE = HTML_RENDER_FAILED_CODE
 
-export const MIME_TYPES = {
-  png: 'image/png',
-  jpeg: 'image/jpeg',
-  webp: 'image/webp'
-}
-
-export const FORMATS = Object.keys(MIME_TYPES)
+export const FORMATS = ['png', 'jpeg']
 
 export const SCALES = [1, 2]
 
@@ -55,20 +49,6 @@ export const MEASURE_CONTENT_HEIGHT = `() => {
   return Math.min(${MAX_FIT_HEIGHT}, Math.max(1, Math.ceil(bottom) || 1))
 }`
 
-export const RENDER_FUNCTION = `async ({ page, source, width, height, scale, format, fullPage }) => {
-  const html = require('zlib').gunzipSync(Buffer.from(source, 'base64url')).toString()
-  const viewport = { width: Number(width), height: Number(height), deviceScaleFactor: Number(scale) }
-  await page.setViewport(viewport)
-  await page.setContent(html, { waitUntil: 'load' })
-  await page.evaluate(() => document.fonts.ready)
-  const capture = { type: format, encoding: 'base64', fullPage: false }
-  if (String(fullPage) !== 'true') return page.screenshot(capture)
-  const measured = Number(await page.evaluate(${MEASURE_CONTENT_HEIGHT}))
-  const contentHeight = Math.min(${MAX_FIT_HEIGHT}, Math.max(1, Math.ceil(measured) || 1))
-  const clip = { x: 0, y: 0, width: viewport.width, height: contentHeight }
-  return page.screenshot({ ...capture, clip, captureBeyondViewport: true })
-}`
-
 const BASE64_CHUNK = 0x8000
 
 const toBase64Url = bytes => {
@@ -107,12 +87,97 @@ export const toRenderOptions = (options = {}) => {
   }
 }
 
-export const toQuery = (source, options) => ({
-  function: RENDER_FUNCTION,
-  meta: false,
-  source,
-  ...toRenderOptions(options)
-})
+export const VARIABLE_PATTERN = /{{\s*([A-Za-z_][\w-]*)\s*}}/g
+
+export const findVariables = html => [
+  ...new Set(Array.from(html.matchAll(VARIABLE_PATTERN), match => match[1]))
+]
+
+export const activeValues = (html, values = {}) =>
+  Object.fromEntries(
+    findVariables(html)
+      .filter(name => Object.hasOwn(values, name))
+      .map(name => [name, String(values[name])])
+  )
+
+const escapeHtml = value =>
+  value.replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`)
+
+export const fillVariables = (html, values = {}) =>
+  html.replace(VARIABLE_PATTERN, (match, name) =>
+    escapeHtml(Object.hasOwn(values, name) ? String(values[name]) : match)
+  )
+
+export const FILL_IN_PAGE = `([html, defaults]) => {
+  const query = new URLSearchParams(location.search)
+  const valueOf = name => query.has(name) ? query.get(name) : Object.hasOwn(defaults, name) ? defaults[name] : null
+  return html.replace(/${VARIABLE_PATTERN.source}/g, (match, name) =>
+    String(valueOf(name) ?? match).replace(/[&<>"']/g, char => '&#' + char.charCodeAt(0) + ';'))
+}`
+
+const decompressInPage = payload =>
+  `new Response(new Blob([Uint8Array.from(atob('${payload}'.replace(/-/g, '+').replace(/_/g, '/')), char => char.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text()`
+
+const WRITE_DOCUMENT = `html => {
+  document.open()
+  document.write(html)
+  document.close()
+}`
+
+const LOAD_EAGERLY = `() => {
+  for (const image of document.images) image.loading = 'eager'
+}`
+
+const PIN_TO_CONTENT = `() => {
+  const pin = () => document.documentElement.style.setProperty('height', (${MEASURE_CONTENT_HEIGHT})() + 'px', 'important')
+  pin()
+  new ResizeObserver(pin).observe(document.body)
+  document.addEventListener('load', pin, true)
+  document.fonts.addEventListener('loadingdone', pin)
+}`
+
+export const RENDER_FAILED_IN_PAGE = 'The HTML could not be rendered: '
+
+const SHOW_FAILURE = `error => {
+  document.documentElement.textContent = '${RENDER_FAILED_IN_PAGE}' + error.message
+}`
+
+export const renderScript = (payload, { fullPage }) =>
+  [
+    decompressInPage(payload),
+    `.then(text => (${FILL_IN_PAGE})(JSON.parse(text)))`,
+    `.then(${WRITE_DOCUMENT})`,
+    `.then(${LOAD_EAGERLY})`,
+    ...(fullPage ? [`.then(${PIN_TO_CONTENT})`] : []),
+    `.catch(${SHOW_FAILURE})`
+  ].join('\n')
+
+export const compressPayload = (html, values) =>
+  compressHtml(JSON.stringify([html, values]))
+
+export const renderTarget = values => {
+  const search = new URLSearchParams(values).toString()
+  return search ? `${RENDER_URL}?${search}` : RENDER_URL
+}
+
+export const toQuery = (payload, options) => {
+  const { width, height, scale, format, fullPage } = toRenderOptions(options)
+  return {
+    meta: false,
+    adblock: false,
+    viewport: { width, height, deviceScaleFactor: scale },
+    screenshot: fullPage ? { type: format, element: 'html' } : { type: format },
+    scripts: renderScript(payload, { fullPage })
+  }
+}
+
+export const buildRender = async (html, options, values = {}) => {
+  const active = activeValues(html, values)
+  const target = renderTarget(active)
+  const query = toQuery(await compressPayload(html, active), options)
+  const url = microlink.apiUrl(target, { ...query, embed: 'screenshot.url' })
+  return { target, query, url }
+}
 
 const failure = (code, message) =>
   Object.assign(new Error(message), { code, description: message })
@@ -123,25 +188,30 @@ export const tooLargeError = () =>
     'This HTML is too large to send in one request. Move big inline images or fonts to URLs and try again.'
   )
 
-export const renderHtml = async (html, options, { signal } = {}) => {
-  const query = toQuery(await compressHtml(html), options)
+const renderFailed = () =>
+  failure(RENDER_FAILED_CODE, 'The HTML could not be rendered.')
+
+export const exceedsUrlLimit = url => url.length > MAX_REQUEST_URL_LENGTH
+
+const downloadImage = async (url, signal) => {
+  const response = await fetch(url, { signal })
+  if (!response.ok) throw renderFailed()
+  return URL.createObjectURL(await response.blob())
+}
+
+export const renderHtml = async (html, options, values, { signal } = {}) => {
+  const { target, query, url } = await buildRender(html, options, values)
   signal?.throwIfAborted()
-  if (microlink.apiUrl(RENDER_URL, query).length > MAX_REQUEST_URL_LENGTH) {
-    throw tooLargeError()
-  }
-  const { data } = await microlink.request(RENDER_URL, query)
-  const { isFulfilled, value } = data.function ?? {}
-  if (!isFulfilled || typeof value !== 'string') {
-    throw failure(
-      RENDER_FAILED_CODE,
-      value?.message || 'The HTML could not be rendered.'
-    )
-  }
+  if (exceedsUrlLimit(url)) throw tooLargeError()
+  const { data } = await microlink.request(target, query)
+  const screenshot = data?.screenshot
+  if (!screenshot?.url) throw renderFailed()
   return {
-    src: `data:${MIME_TYPES[query.format]};base64,${value}`,
-    format: query.format,
-    width: query.width * query.scale,
-    height: query.fullPage ? null : query.height * query.scale
+    src: await downloadImage(screenshot.url, signal),
+    format: query.screenshot.type,
+    width: screenshot.width,
+    height: screenshot.height,
+    url
   }
 }
 
