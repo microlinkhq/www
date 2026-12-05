@@ -92,7 +92,7 @@ A selector that matches nothing returns `null` for the field.
 
 Each chunk has:
 
-- `text`: a piece of the Markdown, copied as is, except that a run of more than 64 spaces, tabs, or other whitespace within a line is shortened to 64, and a code block keeps at most 8 blank lines in a row.
+- `text`: a piece of the Markdown, copied as is, except that a run of more than 64 spaces, tabs, or other whitespace within a line is shortened to 64, a code block keeps at most 8 blank lines in a row, and every line ends with `\n`.
 - `tokens`: the exact number of tokens in `text`, counted with the `o200k_base` tokenizer used by OpenAI models such as GPT-4o.
 - `headings`: the headings the chunk sits under, from the top level down, such as `["Install", "macOS"]`, as plain text, cut to 200 characters each, and shorter on a page with many small sections. It is empty for text before the first heading, and an empty heading, such as `##` alone, is `""`.
 
