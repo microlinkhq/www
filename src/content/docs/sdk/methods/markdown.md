@@ -16,6 +16,10 @@ Headings, links, lists, tables, and code blocks are preserved; navigation chrome
 - [selector](/docs/sdk/methods/extract/selector) `<string>`: scopes the conversion to the first element matching the CSS selector.
 - [selectorAll](/docs/sdk/methods/extract/selectorAll) `<string> | <string[]>`: scopes the conversion to every matching element, resolving to an array with one Markdown string per match.
 - [type](/docs/sdk/methods/extract/type) `<string>`: overrides how the extracted value is normalized, per the [rules grammar](/docs/sdk/methods/extract).
+- `exclude` `<string> | <string[]>`: CSS selectors, up to 50, of elements to remove before conversion, such as cookie banners or feedback widgets. With `selector`, it only sees the selected element.
+- `toc` `<boolean>`: `false` skips the table of contents that opens a page with headings. It repeats every heading, so turn it off for LLMs and embeddings.
+- `images` `<boolean>`: `false` removes images.
+- `links` `<boolean>`: `false` keeps the text of each link and drops its URL.
 
 Any [shared option](/docs/sdk/getting-started/options) applies too. [prerender](/docs/api/parameters/prerender) and [waitForSelector](/docs/api/parameters/waitForSelector) matter most here: client-side rendered content only exists after JavaScript runs.
 
@@ -27,6 +31,24 @@ Keep just the article body, leaving out headers, footers, and sidebars:
 const markdown = await microlink.markdown('https://example.com/blog/post', {
   selector: 'article'
 })
+```
+
+Trim the output before it goes to an LLM:
+
+```js
+const markdown = await microlink.markdown('https://docs.stripe.com/api', {
+  selector: 'main',
+  exclude: ['nav', 'footer'],
+  toc: false,
+  images: false,
+  links: false
+})
+```
+
+From the CLI, the same options are flags:
+
+```bash
+npx microlink.io markdown https://docs.stripe.com/api --selector=main --exclude=nav,footer --no-toc --no-images --no-links
 ```
 
 One string per comment on a discussion page:

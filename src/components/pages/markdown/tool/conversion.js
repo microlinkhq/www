@@ -3,6 +3,46 @@ const MAX_RESPONSE_MARKDOWN_LENGTH = 300
 
 const RE_WWW_PREFIX = /^www\./
 
+const MAX_EXCLUDE_SELECTORS = 50
+
+export const DEFAULT_MARKDOWN_OPTIONS = {
+  customSelector: '',
+  excludeSelectors: '',
+  adblock: true,
+  cache: true,
+  meta: true,
+  toc: true,
+  images: true,
+  links: true,
+  waitForLoad: false
+}
+
+const TRIM_TOGGLES = ['toc', 'images', 'links']
+
+export const parseExcludeSelectors = value =>
+  value
+    .split(',')
+    .map(selector => selector.trim())
+    .filter(Boolean)
+    .slice(0, MAX_EXCLUDE_SELECTORS)
+
+export const hasNonDefaultOptions = options =>
+  Object.entries(DEFAULT_MARKDOWN_OPTIONS).some(([name, value]) =>
+    typeof value === 'string'
+      ? (options[name] ?? '').trim() !== value
+      : options[name] !== value
+  )
+
+const getTrimOptions = options => {
+  const trim = {}
+  const exclude = parseExcludeSelectors(options.excludeSelectors ?? '')
+  if (exclude.length > 0) trim.exclude = exclude
+  for (const name of TRIM_TOGGLES) {
+    if (options[name] === false) trim[name] = false
+  }
+  return trim
+}
+
 const META_NOISE_KEYS = new Set([
   'image_url',
   'image_type',
@@ -35,8 +75,8 @@ export const stripNoisyMeta = md => {
 export const getConversionRequest = options => {
   const selectorAll = options.customSelector.trim()
   const dataRule = selectorAll
-    ? { selectorAll, attr: 'markdown' }
-    : { attr: 'markdown' }
+    ? { selectorAll, attr: 'markdown', ...getTrimOptions(options) }
+    : { attr: 'markdown', ...getTrimOptions(options) }
 
   const mqlOpts = {
     meta: options.meta,
@@ -83,11 +123,12 @@ export const prependHistoryEntry = (
       responseData,
       settings: {
         url,
-        customSelector: options.customSelector,
-        adblock: options.adblock,
-        cache: options.cache,
-        meta: options.meta,
-        waitForLoad: options.waitForLoad
+        ...Object.fromEntries(
+          Object.keys(DEFAULT_MARKDOWN_OPTIONS).map(name => [
+            name,
+            options[name]
+          ])
+        )
       }
     },
     ...toEntries(history)
@@ -103,11 +144,12 @@ export const removeHistoryEntry = (history, id) =>
 
 export const getHistoryOptions = settings => ({
   url: settings.url,
-  customSelector: settings.customSelector || '',
-  adblock: settings.adblock !== undefined ? settings.adblock : true,
-  cache: settings.cache !== undefined ? settings.cache : true,
-  meta: settings.meta !== undefined ? settings.meta : true,
-  waitForLoad: settings.waitForLoad || false
+  ...Object.fromEntries(
+    Object.entries(DEFAULT_MARKDOWN_OPTIONS).map(([name, value]) => [
+      name,
+      settings[name] ?? value
+    ])
+  )
 })
 
 export const getHistoryFilename = entry => {
