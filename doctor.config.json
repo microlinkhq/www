@@ -227,7 +227,8 @@
       },
       {
         "files": [
-          "src/components/pages/editor/with-script.js"
+          "src/components/pages/editor/with-script.js",
+          "src/helpers/html-to-image.js"
         ],
         "rules": [
           "react-doctor/no-create-object-url-without-revoke"

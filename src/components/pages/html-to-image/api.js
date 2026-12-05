@@ -7,16 +7,14 @@ import Caption from 'components/patterns/Caption/Caption'
 import ArrowLink from 'components/patterns/ArrowLink'
 import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
 
-export const API_FUNCTION = `async ({ page, markup }) => {
-  await page.setContent(markup)
-  return page.screenshot({ encoding: 'base64' })
-}`
-
 export const API_EXAMPLE = {
-  url: 'https://example.com',
-  function: API_FUNCTION,
-  markup: '<h1 style="font-family: system-ui">Hello from HTML</h1>',
-  meta: false
+  url: 'https://example.com/?title=Hello%20from%20the%20URL',
+  scripts:
+    "document.body.innerHTML = '<h1 style=\"font: 72px system-ui\"></h1>'; document.querySelector('h1').textContent = new URLSearchParams(location.search).get('title')",
+  viewport: { width: 1200, height: 630 },
+  screenshot: true,
+  meta: false,
+  embed: 'screenshot.url'
 }
 
 export const HtmlToImageApi = () => (
@@ -32,8 +30,9 @@ export const HtmlToImageApi = () => (
   >
     <Subhead>HTML to image API</Subhead>
     <Caption forwardedAs='p' css={theme({ pt: [3, 3, 4, 4], px: [4, 0] })}>
-      This page is one API call. Send your HTML as a parameter, render it with{' '}
-      <b>function</b>, and get the image back as base64.
+      The image URL is one API call. <b>scripts</b> writes your HTML into the
+      page and fills it from the <b>url</b>, <b>screenshot</b> captures it, and{' '}
+      <b>embed</b> answers with the image itself.
     </Caption>
     <Flex
       css={theme({
@@ -46,7 +45,7 @@ export const HtmlToImageApi = () => (
       <MultiCodeEditorInteractive height={220} mqlCode={API_EXAMPLE} />
     </Flex>
     <Flex css={theme({ pt: 4, justifyContent: 'center', fontSize: 2 })}>
-      <ArrowLink href='/docs/api/parameters/function'>Read the docs</ArrowLink>
+      <ArrowLink href='/docs/api/parameters/embed'>Read the docs</ArrowLink>
     </Flex>
   </Box>
 )

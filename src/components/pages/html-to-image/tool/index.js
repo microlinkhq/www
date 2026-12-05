@@ -4,10 +4,12 @@ import React from 'react'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 
+import { ImageUrlPanel } from './image-url-panel'
 import { OutputPane } from './output-pane'
 import { SourcePane } from './source-pane'
 import { TemplateGallery } from './template-gallery'
 import { useHtmlToImage } from './use-html-to-image'
+import { useImageUrl } from './use-image-url'
 
 const WORKSPACE_HEIGHT = '720px'
 const STACKED_PANE_HEIGHT = '480px'
@@ -27,7 +29,8 @@ const PaneSlot = ({ children }) => (
 export const HtmlToImageTool = () => {
   const state = useHtmlToImage()
   const handlePickTemplate = state.pickTemplate
-  const handleRetry = state.generate
+  const handleGenerate = state.generate
+  const imageUrl = useImageUrl(state.html, state.options, state.values)
 
   return (
     <>
@@ -53,7 +56,7 @@ export const HtmlToImageTool = () => {
           </PaneSlot>
           <PaneSlot>
             <OutputPane
-              html={state.html}
+              html={state.previewHtml}
               options={state.options}
               image={state.image}
               error={state.error}
@@ -61,10 +64,17 @@ export const HtmlToImageTool = () => {
               changeOption={state.changeOption}
               changeSize={state.changeSize}
               dismissError={state.dismissError}
-              onRetry={handleRetry}
+              onRetry={handleGenerate}
             />
           </PaneSlot>
         </Flex>
+        <ImageUrlPanel
+          {...imageUrl}
+          html={state.html}
+          values={state.values}
+          changeValue={state.changeValue}
+          onSubmit={handleGenerate}
+        />
       </Container>
       <TemplateGallery template={state.template} onPick={handlePickTemplate} />
     </>

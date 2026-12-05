@@ -1,4 +1,3 @@
-import { createRequire } from 'node:module'
 import { runInNewContext } from 'node:vm'
 import { gunzipSync } from 'node:zlib'
 import { afterEach, describe, expect, test, vi } from 'vitest'
@@ -10,43 +9,172 @@ import {
 import microlink from '../../../src/helpers/microlink'
 import {
   DEFAULT_OPTIONS,
+  FORMATS,
   MAX_FIT_HEIGHT,
   MAX_REQUEST_URL_LENGTH,
-  FORMATS,
+  MEASURE_CONTENT_HEIGHT,
   RENDER_FAILED_CODE,
-  RENDER_FUNCTION,
+  RENDER_FAILED_IN_PAGE,
   RENDER_URL,
   SCALES,
   SIZE_LIMITS,
   TOO_LARGE_CODE,
+  activeValues,
+  buildRender,
   compressHtml,
+  compressPayload,
+  exceedsUrlLimit,
+  fillVariables,
+  findVariables,
   imageFilename,
   renderHtml,
+  renderScript,
+  renderTarget,
   toQuery,
   toRenderOptions
 } from '../../../src/helpers/html-to-image'
 
 const HTML = '<h1 style="font-family: Georgia">Ünïcode ✓ card</h1>'
-const PIXELS = 'iVBORw0KGgo'
+const CARD = '<p>{{tag}}</p><h1>{{ title }}</h1><footer>{{site}}</footer>'
+const SCREENSHOT = {
+  url: 'https://iad.microlink.io/abc.png',
+  width: 2400,
+  height: 1260
+}
+const OBJECT_URL = 'blob:https://microlink.io/1'
 
 const decompress = source =>
   gunzipSync(Buffer.from(source, 'base64url')).toString()
-
-const fulfilled = value => ({
-  data: { function: { isFulfilled: true, value } }
-})
 
 const incompressible = length =>
   Array.from({ length }, (_, index) =>
     String.fromCharCode(0x4e00 + ((index * 7919) % 20000))
   ).join('')
 
+const runInPage = async (
+  script,
+  { search = '', measured = 180, images = [] } = {}
+) => {
+  const page = {
+    written: '',
+    height: null,
+    measured,
+    listeners: {},
+    observed: [],
+    textContent: null
+  }
+  const listen = (target, event, handler) => {
+    page.listeners[`${target}:${event}`] = handler
+  }
+  const document = {
+    open: () => (page.opened = true),
+    write: html => (page.written += html),
+    close: () => (page.closed = true),
+    addEventListener: (event, handler) => listen('document', event, handler),
+    fonts: {
+      addEventListener: (event, handler) => listen('fonts', event, handler)
+    },
+    images,
+    documentElement: {
+      style: {
+        setProperty: (name, value, priority) =>
+          (page.height = { name, value, priority })
+      },
+      get textContent () {
+        return page.textContent
+      },
+      set textContent (text) {
+        page.textContent = text
+      }
+    },
+    body: {
+      tagName: 'BODY',
+      parentElement: null,
+      querySelectorAll: () => [],
+      getBoundingClientRect: () => ({ bottom: page.measured })
+    }
+  }
+  class ResizeObserver {
+    constructor (callback) {
+      this.callback = callback
+    }
+
+    observe (target) {
+      page.observed.push(target)
+      page.resize = this.callback
+    }
+  }
+  await runInNewContext(script, {
+    ResizeObserver,
+    atob,
+    Blob,
+    Response,
+    DecompressionStream,
+    URLSearchParams,
+    Uint8Array,
+    JSON,
+    String,
+    Object,
+    Array,
+    Promise,
+    Math,
+    location: { search },
+    document,
+    window: { scrollY: 0 },
+    getComputedStyle: () => ({
+      marginBottom: '0',
+      overflow: 'visible',
+      overflowY: 'visible'
+    })
+  })
+  return page
+}
+
+const scriptFor = async (html, values, options = {}) =>
+  renderScript(await compressPayload(html, values), options)
+
+const measure = ({ body, scrollY = 0, styleOf }) =>
+  runInNewContext(`(${MEASURE_CONTENT_HEIGHT})()`, {
+    document: { body },
+    window: { scrollY },
+    getComputedStyle: styleOf,
+    Math,
+    Infinity,
+    parseFloat
+  })
+
+const node = (tagName, bottom, parentElement = null) => ({
+  tagName,
+  parentElement,
+  getBoundingClientRect: () => ({ bottom })
+})
+
+const visible = () => ({
+  marginBottom: '0',
+  overflow: 'visible',
+  overflowY: 'visible'
+})
+
+const mockScreenshot = (screenshot = SCREENSHOT) =>
+  vi.spyOn(microlink, 'request').mockResolvedValue({ data: { screenshot } })
+
+const mockDownload = ({ ok = true } = {}) => {
+  const fetch = vi.fn().mockResolvedValue({
+    ok,
+    blob: async () => new Blob(['png'])
+  })
+  vi.stubGlobal('fetch', fetch)
+  vi.spyOn(URL, 'createObjectURL').mockReturnValue(OBJECT_URL)
+  return fetch
+}
+
 afterEach(() => {
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
 })
 
 describe('compressHtml', () => {
-  test('round-trips through the gunzip the render function runs', async () => {
+  test('round-trips through gunzip', async () => {
     expect(decompress(await compressHtml(HTML))).toBe(HTML)
   })
 
@@ -57,6 +185,11 @@ describe('compressHtml', () => {
   test('shrinks repetitive markup', async () => {
     const markup = '<p class="row">Hello world</p>'.repeat(500)
     expect((await compressHtml(markup)).length).toBeLessThan(markup.length / 10)
+  })
+
+  test('the payload carries the HTML and its default values', async () => {
+    const payload = await compressPayload(CARD, { title: 'Hi' })
+    expect(JSON.parse(decompress(payload))).toEqual([CARD, { title: 'Hi' }])
   })
 })
 
@@ -103,8 +236,8 @@ describe('toRenderOptions', () => {
     })
   })
 
-  test('keeps webp as a render format', () => {
-    expect(toRenderOptions({ format: 'webp' }).format).toBe('webp')
+  test('webp falls back to PNG, since the screenshot API cannot encode it', () => {
+    expect(toRenderOptions({ format: 'webp' }).format).toBe('png')
   })
 
   test('every density and format in the menu is accepted, including the defaults', () => {
@@ -113,287 +246,441 @@ describe('toRenderOptions', () => {
   })
 })
 
-describe('toQuery', () => {
-  test('never sends the markup under the reserved html name', () => {
-    const query = toQuery('abc', {})
-    expect(query).not.toHaveProperty('html')
-    expect(query).toMatchObject({ source: 'abc', meta: false })
+describe('variables', () => {
+  test('finds each placeholder once, in order, with or without inner spaces', () => {
+    expect(findVariables(`${CARD}{{tag}}{{read-time}}`)).toEqual([
+      'tag',
+      'title',
+      'site',
+      'read-time'
+    ])
   })
 
-  test('the render function reads every option the query sends', () => {
-    const params = RENDER_FUNCTION.match(/^async \(\{ ([^}]+) \}\)/)[1]
-      .split(', ')
-      .filter(name => name !== 'page')
-    const sent = Object.keys(toQuery('abc', {})).filter(
-      key => key !== 'function' && key !== 'meta'
-    )
-    expect(params.sort()).toEqual(sent.sort())
+  test('ignores braces that are not a placeholder name', () => {
+    expect(findVariables('{{}} {{1st}} {{a b}} { {x} } {{ok}}')).toEqual(['ok'])
   })
-})
 
-describe('renderHtml', () => {
-  test('returns the image as a data URL sized by the scale', async () => {
-    const request = vi
-      .spyOn(microlink, 'request')
-      .mockResolvedValue(fulfilled(PIXELS))
-    const image = await renderHtml(HTML, { format: 'jpeg', scale: 2 })
-    expect(image).toEqual({
-      src: `data:image/jpeg;base64,${PIXELS}`,
-      format: 'jpeg',
-      width: 2400,
-      height: 1260
-    })
-    const [url, query] = request.mock.calls[0]
-    expect(url).toBe(RENDER_URL)
-    expect(decompress(query.source)).toBe(HTML)
+  test('a name may start with an underscore and hold digits, underscores and dashes', () => {
+    expect(findVariables('{{_id}} {{line2}} {{first_name}} {{h-1}}')).toEqual([
+      '_id',
+      'line2',
+      'first_name',
+      'h-1'
+    ])
+  })
+
+  test('active values keep only placeholders in the HTML with a value', () => {
+    expect(
+      activeValues(CARD, { title: 'Hi', tag: '', gone: 'x', site: 7 })
+    ).toEqual({ title: 'Hi', tag: '', site: '7' })
+  })
+
+  test('inherited object keys are never values', () => {
+    expect(activeValues('{{constructor}}', {})).toEqual({})
+    expect(fillVariables('{{constructor}}', {})).toBe('{{constructor}}')
+  })
+
+  test('fills values as text, so markup in a value cannot inject HTML', () => {
+    expect(
+      fillVariables('<h1>{{title}}</h1>', { title: '<b>Tom & "J"\'s</b>' })
+    ).toBe('<h1>&#60;b&#62;Tom &#38; &#34;J&#34;&#39;s&#60;/b&#62;</h1>')
   })
 
   test.each([
-    ['png', 'image/png'],
-    ['webp', 'image/webp']
-  ])('returns a %s data URL', async (format, mime) => {
-    vi.spyOn(microlink, 'request').mockResolvedValue(fulfilled(PIXELS))
-    expect(await renderHtml(HTML, { format })).toMatchObject({
-      src: `data:${mime};base64,${PIXELS}`,
-      format
-    })
-  })
+    'script',
+    'style',
+    'xmp',
+    'iframe',
+    'noembed',
+    'noframes',
+    'noscript',
+    'plaintext'
+  ])(
+    'a value inside <%s> is written as it is, since that element never decodes entities, but its attributes still escape',
+    element => {
+      const html = `<${element} data-x="a>{{v}}">a({{v}})</${element.toUpperCase()} ><p>{{v}}</p>`
+      expect(fillVariables(html, { v: '"x" & y' })).toBe(
+        `<${element} data-x="a>&#34;x&#34; &#38; y">a("x" & y)</${element.toUpperCase()} ><p>&#34;x&#34; &#38; y</p>`
+      )
+    }
+  )
 
-  test('a full page image has no fixed height', async () => {
-    vi.spyOn(microlink, 'request').mockResolvedValue(fulfilled(PIXELS))
-    expect(await renderHtml(HTML, { fullPage: true })).toMatchObject({
-      height: null
-    })
-  })
-
-  test('refuses HTML whose request would pass the URL limit', async () => {
-    const request = vi.spyOn(microlink, 'request')
-    const error = await renderHtml(incompressible(6000)).catch(err => err)
-    expect(error.code).toBe(TOO_LARGE_CODE)
-    expect(request).not.toHaveBeenCalled()
-  })
-
-  test('sends HTML that fits under the URL limit', async () => {
-    vi.spyOn(microlink, 'request').mockResolvedValue(fulfilled(PIXELS))
-    const markup = '<p>Hello</p>'.repeat(2000)
-    const query = toQuery(await compressHtml(markup), {})
-    expect(microlink.apiUrl(RENDER_URL, query).length).toBeLessThanOrEqual(
-      MAX_REQUEST_URL_LENGTH
+  test('raw text runs to the end when its element never closes, and inside a comment', () => {
+    expect(fillVariables('<style>a{b:{{v}}}', { v: '"x"' })).toBe(
+      '<style>a{b:"x"}'
     )
-    await expect(renderHtml(markup)).resolves.toMatchObject({ format: 'png' })
+    expect(fillVariables('<!-- {{v}} --><p>{{v}}</p>', { v: '&' })).toBe(
+      '<!-- & --><p>&#38;</p>'
+    )
+    expect(fillVariables('<p>{{v}}</p><!-- {{v}}', { v: '&' })).toBe(
+      '<p>&#38;</p><!-- &'
+    )
   })
 
-  test('surfaces the function error message', async () => {
-    vi.spyOn(microlink, 'request').mockResolvedValue({
-      data: {
-        function: {
-          isFulfilled: false,
-          value: {
-            name: 'TimeoutError',
-            message: 'Function exceeded the 10s free plan timeout.'
-          }
+  test('an element whose name only starts like a raw text element is escaped', () => {
+    expect(
+      fillVariables(
+        '<style-guide>{{v}}</style-guide><scripts>{{v}}</scripts>',
+        {
+          v: '&'
         }
-      }
-    })
-    const error = await renderHtml(HTML).catch(err => err)
-    expect(error).toMatchObject({
-      code: RENDER_FAILED_CODE,
-      message: 'Function exceeded the 10s free plan timeout.'
-    })
+      )
+    ).toBe('<style-guide>&#38;</style-guide><scripts>&#38;</scripts>')
   })
 
-  test('a missing function result is a render failure', async () => {
-    vi.spyOn(microlink, 'request').mockResolvedValue({ data: {} })
-    const error = await renderHtml(HTML).catch(err => err)
-    expect(error.code).toBe(RENDER_FAILED_CODE)
-    expect(error.message).toBe('The HTML could not be rendered.')
+  test('a comment marker inside a quoted attribute is attribute text, not a comment', () => {
+    expect(
+      fillVariables('<div title="<!-- a" data-y=\'<style>\'>{{v}}</div>', {
+        v: '<b>'
+      })
+    ).toBe('<div title="<!-- a" data-y=\'<style>\'>&#60;b&#62;</div>')
   })
 
-  test('a rejected function with a string value is not an image', async () => {
-    vi.spyOn(microlink, 'request').mockResolvedValue({
-      data: { function: { isFulfilled: false, value: 'not-an-image' } }
-    })
-    const error = await renderHtml(HTML).catch(err => err)
-    expect(error.code).toBe(RENDER_FAILED_CODE)
-    expect(error.message).toBe('The HTML could not be rendered.')
+  test.each(['textarea', 'title'])(
+    'inside <%s> a comment or style marker is text, so values still escape',
+    element => {
+      expect(
+        fillVariables(
+          `<${element}><!-- <style>{{v}}</${element}><p>{{v}}</p>`,
+          { v: '<b>' }
+        )
+      ).toBe(
+        `<${element}><!-- <style>&#60;b&#62;</${element}><p>&#60;b&#62;</p>`
+      )
+    }
+  )
+
+  test('text after a closed textarea is parsed again, so a style after it stays raw', () => {
+    expect(
+      fillVariables('<textarea>{{v}}</textarea><style>{{v}}</style>', {
+        v: '&'
+      })
+    ).toBe('<textarea>&#38;</textarea><style>&</style>')
   })
 
-  test('an empty function error message uses the fallback', async () => {
-    vi.spyOn(microlink, 'request').mockResolvedValue({
-      data: { function: { isFulfilled: false, value: { message: '' } } }
-    })
-    const error = await renderHtml(HTML).catch(err => err)
-    expect(error.message).toBe('The HTML could not be rendered.')
+  test('a < that does not start a tag is text, so a style after it stays raw', () => {
+    expect(fillVariables('1 < 2 <style>{{v}}</style>', { v: '&' })).toBe(
+      '1 < 2 <style>&</style>'
+    )
+  })
+
+  test('raw text ends only at its own closing tag', () => {
+    expect(
+      fillVariables("<script>x = '</style>{{v}}'</script><p>{{v}}</p>", {
+        v: '&'
+      })
+    ).toBe("<script>x = '</style>&'</script><p>&#38;</p>")
+  })
+
+  test('a placeholder in raw text without a value stays visible', () => {
+    expect(fillVariables('<style>{{v}}</style>', {})).toBe(
+      '<style>{{v}}</style>'
+    )
+  })
+
+  test('an empty value renders empty, the same as an empty value in the URL', () => {
+    expect(
+      fillVariables('<p>{{tag}}</p>', activeValues('{{tag}}', { tag: '' }))
+    ).toBe('<p></p>')
+  })
+
+  test('a placeholder without a value stays visible', () => {
+    expect(fillVariables(CARD, { title: 'Hi' })).toBe(
+      '<p>{{tag}}</p><h1>Hi</h1><footer>{{site}}</footer>'
+    )
+  })
+
+  test('the target URL carries the values as query parameters', () => {
+    expect(renderTarget({})).toBe(RENDER_URL)
+    expect(renderTarget({ title: 'A & B', tag: 'café' })).toBe(
+      `${RENDER_URL}?title=A+%26+B&tag=caf%C3%A9`
+    )
   })
 })
 
-describe('RENDER_FUNCTION', () => {
-  const run = async (params, measurement = {}) => {
-    const render = runInNewContext(`(${RENDER_FUNCTION})`, {
-      require: createRequire(import.meta.url),
-      Buffer,
-      document: globalThis.document,
-      window: globalThis.window,
-      getComputedStyle: globalThis.getComputedStyle
-    })
-    const calls = { viewports: [], evaluations: 0 }
-    const page = {
-      setViewport: viewport => {
-        calls.viewport = viewport
-        calls.viewports.push(viewport)
-      },
-      setContent: html => (calls.html = html),
-      evaluate: fn => {
-        calls.evaluations += 1
-        if (calls.evaluations === 1) return undefined
-        if (measurement.live) return fn()
-        return 'height' in measurement ? measurement.height : 180
-      },
-      screenshot: options => (calls.screenshot = options)
+describe('the page script', () => {
+  test('parses as JavaScript, with and without fit height', async () => {
+    for (const fullPage of [false, true]) {
+      const script = await scriptFor(CARD, {}, { fullPage })
+      expect(() => runInNewContext(`() => ${script}`)).not.toThrow()
     }
-    await render({
-      ...toQuery(await compressHtml(HTML), {}),
-      ...params,
-      page
-    })
-    return calls
-  }
+  })
 
-  test.each([true, 'true'])(
-    'fit height clips the capture to the content when fullPage is %j',
-    async fullPage => {
-      const { screenshot, html } = await run({ fullPage })
-      expect(screenshot).toMatchObject({
-        fullPage: false,
-        captureBeyondViewport: true,
-        clip: { x: 0, y: 0, width: 1200, height: 180 }
-      })
-      expect(html).toBe(HTML)
-    }
-  )
+  test('writes the whole document, so doctype, body attributes and scripts survive', async () => {
+    const html =
+      '<!doctype html><body class="dark"><script>run()</script></body>'
+    const page = await runInPage(await scriptFor(html, {}))
+    expect(page).toMatchObject({ opened: true, closed: true, written: html })
+  })
 
-  test.each([false, 'false', undefined])(
-    'keeps the fixed height when fullPage is %j',
-    async fullPage => {
-      const { screenshot, viewports, evaluations } = await run({ fullPage })
-      expect(screenshot.fullPage).toBe(false)
-      expect(screenshot.clip).toBeUndefined()
-      expect(viewports).toHaveLength(1)
-      expect(evaluations).toBe(1)
-    }
-  )
-
-  test('fit height measures once and never resizes the viewport, so vh cannot chase it', async () => {
-    const { viewports, evaluations, screenshot } = await run(
-      { fullPage: true },
-      { height: 4000 }
+  test('the URL wins over the baked defaults, which win over the placeholder', async () => {
+    const page = await runInPage(
+      await scriptFor(CARD, { title: 'Default', tag: 'Blog' }),
+      { search: '?title=From+the+URL' }
     )
-    expect(viewports).toHaveLength(1)
-    expect(viewports[0].height).toBe(630)
-    expect(evaluations).toBe(2)
-    expect(screenshot.clip.height).toBe(4000)
+    expect(page.written).toBe(
+      '<p>Blog</p><h1>From the URL</h1><footer>{{site}}</footer>'
+    )
   })
 
-  test('a missing or empty measurement still clips one pixel', async () => {
-    for (const height of [undefined, 0, -20, 'nope']) {
-      expect(
-        (await run({ fullPage: true }, { height })).screenshot.clip.height
-      ).toBe(1)
-    }
+  test('an empty value in the URL renders empty, not the default', async () => {
+    const page = await runInPage(await scriptFor(CARD, { tag: 'Blog' }), {
+      search: '?tag='
+    })
+    expect(page.written).toContain('<p></p>')
   })
 
-  test('a fractional measurement rounds up so the last row is kept', async () => {
-    expect(
-      (await run({ fullPage: true }, { height: 240.2 })).screenshot.clip.height
-    ).toBe(241)
+  test.each([
+    ['plain text', { title: 'Hello' }, ''],
+    [
+      'a value inside a style element',
+      {},
+      `?title=${encodeURIComponent('"Inter" & co')}`
+    ],
+    ['a value inside a comment', { title: '<i>' }, ''],
+    [
+      'markup in a value',
+      {},
+      `?title=${encodeURIComponent('<b>x</b> & "y" it\'s')}`
+    ],
+    ['a missing value', {}, ''],
+    ['an inherited key', {}, '?other=1']
+  ])('fills %s exactly like the live preview', async (_, defaults, search) => {
+    const html =
+      '<STYLE data-t="{{title}}">h1{font-family:{{title}}}</style><h1>{{title}}</h1><!-- {{title}} --><div title="<!--">{{title}}</div><textarea><!-- {{title}}</textarea><i>{{constructor}}</i>'
+    const page = await runInPage(await scriptFor(html, defaults), { search })
+    const fromUrl = Object.fromEntries(new URLSearchParams(search))
+    expect(page.written).toBe(fillVariables(html, { ...defaults, ...fromUrl }))
   })
 
-  test('fit height stops at MAX_FIT_HEIGHT', async () => {
-    const { screenshot } = await run({ fullPage: true }, { height: 50000 })
-    expect(screenshot.clip.height).toBe(MAX_FIT_HEIGHT)
+  test('fit height pins the root to the measured content height', async () => {
+    const page = await runInPage(
+      await scriptFor(CARD, {}, { fullPage: true }),
+      {
+        measured: 240.2
+      }
+    )
+    expect(page.height).toEqual({
+      name: 'height',
+      value: '241px',
+      priority: 'important'
+    })
   })
 
-  test('the fit includes the body, nested elements, and bottom margin, not scripts or styles', async () => {
-    const body = {
-      tagName: 'BODY',
-      parentElement: null,
-      getBoundingClientRect: () => ({ bottom: 36 })
-    }
-    const nested = {
-      tagName: 'SPAN',
-      parentElement: body,
-      getBoundingClientRect: () => ({ bottom: 120 })
-    }
-    const script = {
-      tagName: 'SCRIPT',
-      parentElement: body,
-      getBoundingClientRect: () => ({ bottom: 500 })
-    }
-    const style = {
-      tagName: 'STYLE',
-      parentElement: body,
-      getBoundingClientRect: () => ({ bottom: 600 })
-    }
-    body.querySelectorAll = () => [nested, script, style]
-    vi.stubGlobal('document', { body })
-    vi.stubGlobal('window', { scrollY: 0 })
-    vi.stubGlobal('getComputedStyle', node => ({
-      marginBottom: node === nested ? '10' : '0',
-      overflow: 'visible',
-      overflowY: 'visible'
-    }))
-    const { screenshot } = await run({ fullPage: true }, { live: true })
-    expect(screenshot.clip.height).toBe(130)
+  test('fit height follows content that grows after an image or font loads', async () => {
+    const page = await runInPage(
+      await scriptFor(CARD, {}, { fullPage: true }),
+      {
+        measured: 40
+      }
+    )
+    expect(page.height.value).toBe('40px')
+    expect(page.observed).toHaveLength(1)
+    page.measured = 140
+    page.listeners['document:load']()
+    expect(page.height.value).toBe('140px')
+    page.measured = 150
+    page.listeners['fonts:loadingdone']()
+    expect(page.height.value).toBe('150px')
+    page.measured = 160
+    page.resize()
+    expect(page.height.value).toBe('160px')
+  })
+
+  test('never waits on images or fonts, so the API capture is never ahead of the script', async () => {
+    const image = { loading: 'lazy' }
+    const page = await runInPage(
+      await scriptFor(CARD, {}, { fullPage: true }),
+      {
+        images: [image]
+      }
+    )
+    expect(image.loading).toBe('eager')
+    expect(page.height.value).toBe('180px')
+    expect(renderScript('x', { fullPage: true })).not.toMatch(
+      /fonts\.ready|\.decode\(/
+    )
+  })
+
+  test('a payload that cannot be read renders a visible error instead of the blank page', async () => {
+    const page = await runInPage(
+      renderScript('bm90LWd6aXA', { fullPage: false })
+    )
+    expect(page.written).toBe('')
+    expect(page.textContent).toMatch(new RegExp(`^${RENDER_FAILED_IN_PAGE}`))
+  })
+
+  test('a fixed size never touches the root height', async () => {
+    const page = await runInPage(await scriptFor(CARD, {}))
+    expect(page.height).toBeNull()
+  })
+})
+
+describe('MEASURE_CONTENT_HEIGHT', () => {
+  test('includes the body, nested elements, and bottom margin, not scripts or styles', () => {
+    const body = node('BODY', 36)
+    const nested = node('SPAN', 120, body)
+    body.querySelectorAll = () => [
+      nested,
+      node('SCRIPT', 500, body),
+      node('STYLE', 600, body)
+    ]
+    const styleOf = target => ({
+      ...visible(),
+      marginBottom: target === nested ? '10' : '0'
+    })
+    expect(measure({ body, styleOf })).toBe(130)
   })
 
   test.each(['hidden', 'scroll', 'auto', 'clip'])(
     'content clipped by an ancestor with overflow %s does not extend the page',
-    async overflowValue => {
-      const body = {
-        tagName: 'BODY',
-        parentElement: null,
-        getBoundingClientRect: () => ({ bottom: 36 })
-      }
-      const frame = {
-        tagName: 'DIV',
-        parentElement: body,
-        getBoundingClientRect: () => ({ bottom: 80 })
-      }
-      const clipped = {
-        tagName: 'SPAN',
-        parentElement: frame,
-        getBoundingClientRect: () => ({ bottom: 200 })
-      }
-      body.querySelectorAll = () => [frame, clipped]
-      vi.stubGlobal('document', { body })
-      vi.stubGlobal('window', { scrollY: 0 })
-      vi.stubGlobal('getComputedStyle', node => ({
-        marginBottom: '0',
-        overflow: node === frame ? overflowValue : 'visible',
-        overflowY: 'visible'
-      }))
-      const { screenshot } = await run({ fullPage: true }, { live: true })
-      expect(screenshot.clip.height).toBe(80)
+    overflowValue => {
+      const body = node('BODY', 36)
+      const frame = node('DIV', 80, body)
+      body.querySelectorAll = () => [frame, node('SPAN', 200, frame)]
+      const styleOf = target => ({
+        ...visible(),
+        overflow: target === frame ? overflowValue : 'visible'
+      })
+      expect(measure({ body, styleOf })).toBe(80)
     }
   )
 
-  test('reads numeric options sent as strings', async () => {
-    const { viewport } = await run({ width: '640', height: '400', scale: '2' })
-    expect(viewport).toEqual({ width: 640, height: 400, deviceScaleFactor: 2 })
+  test('rounds up, never goes below one pixel and stops at MAX_FIT_HEIGHT', () => {
+    const at = bottom => {
+      const body = node('BODY', bottom)
+      body.querySelectorAll = () => []
+      return measure({ body, styleOf: visible })
+    }
+    expect(at(240.2)).toBe(241)
+    expect(at(0)).toBe(1)
+    expect(at(-20)).toBe(1)
+    expect(at(50000)).toBe(MAX_FIT_HEIGHT)
   })
 })
 
-test('a render cancelled while compressing never reaches the API', async () => {
-  const request = vi.spyOn(microlink, 'request')
-  const controller = new AbortController()
-  const pending = renderHtml(HTML, {}, { signal: controller.signal })
-  controller.abort()
-  await expect(pending).rejects.toMatchObject({ name: 'AbortError' })
-  expect(request).not.toHaveBeenCalled()
+describe('toQuery', () => {
+  test('sets the viewport, density and format, with adblock off so no element is hidden', () => {
+    const query = toQuery('abc', { width: 640, height: 400, scale: 1 })
+    expect(query).toMatchObject({
+      meta: false,
+      adblock: false,
+      viewport: { width: 640, height: 400, deviceScaleFactor: 1 },
+      screenshot: { type: 'png' }
+    })
+    expect(query).not.toHaveProperty('html')
+    expect(query).not.toHaveProperty('function')
+  })
+
+  test('fit height captures the root element instead of the viewport', () => {
+    expect(toQuery('abc', { fullPage: true }).screenshot).toEqual({
+      type: 'png',
+      element: 'html'
+    })
+    expect(toQuery('abc', { fullPage: false }).screenshot).toEqual({
+      type: 'png'
+    })
+  })
+
+  test('the script never contains a raw script tag, which the API firewall blocks', async () => {
+    const query = toQuery(await compressHtml('<script>x()</script>'), {})
+    expect(query.scripts).not.toMatch(/<script/i)
+  })
+})
+
+describe('buildRender', () => {
+  test('the image URL is a keyless embed GET with the values in its url', async () => {
+    const { url, target } = await buildRender(CARD, {}, { title: 'Hi' })
+    const api = new URL(url)
+    expect(api.origin).toBe('https://api.microlink.io')
+    expect(api.searchParams.get('url')).toBe(`${RENDER_URL}?title=Hi`)
+    expect(api.searchParams.get('url')).toBe(target)
+    expect(api.searchParams.get('embed')).toBe('screenshot.url')
+    expect(api.searchParams.has('apiKey')).toBe(false)
+  })
+
+  test('only values of placeholders still in the HTML reach the URL and the defaults', async () => {
+    const { query, target } = await buildRender(
+      '<h1>{{title}}</h1>',
+      {},
+      { title: 'Hi', removed: 'x', empty: '' }
+    )
+    expect(target).toBe(`${RENDER_URL}?title=Hi`)
+    const payload = query.scripts.match(/atob\('([\w-]+)'/)[1]
+    expect(JSON.parse(decompress(payload))[1]).toEqual({ title: 'Hi' })
+  })
+})
+
+describe('renderHtml', () => {
+  test('requests the screenshot without embed and downloads it as a blob', async () => {
+    const request = mockScreenshot()
+    const fetch = mockDownload()
+    const image = await renderHtml(CARD, { format: 'jpeg' }, { title: 'Hi' })
+    expect(image).toMatchObject({
+      src: OBJECT_URL,
+      format: 'jpeg',
+      width: SCREENSHOT.width,
+      height: SCREENSHOT.height
+    })
+    const [target, query] = request.mock.calls[0]
+    expect(target).toBe(`${RENDER_URL}?title=Hi`)
+    expect(query).not.toHaveProperty('embed')
+    expect(fetch.mock.calls[0][0]).toBe(SCREENSHOT.url)
+  })
+
+  test('refuses HTML whose URL would pass the limit', async () => {
+    const request = vi.spyOn(microlink, 'request')
+    const error = await renderHtml(incompressible(6000), {}).catch(err => err)
+    expect(error.code).toBe(TOO_LARGE_CODE)
+    expect(request).not.toHaveBeenCalled()
+  })
+
+  test('a URL exactly at the limit still fits, one character more does not', () => {
+    expect(exceedsUrlLimit('x'.repeat(MAX_REQUEST_URL_LENGTH))).toBe(false)
+    expect(exceedsUrlLimit('x'.repeat(MAX_REQUEST_URL_LENGTH + 1))).toBe(true)
+  })
+
+  test('sends HTML that fits under the URL limit', async () => {
+    mockScreenshot()
+    mockDownload()
+    const markup = '<p>Hello</p>'.repeat(2000)
+    const { url } = await buildRender(markup, {})
+    expect(exceedsUrlLimit(url)).toBe(false)
+    expect(url.length).toBeLessThanOrEqual(MAX_REQUEST_URL_LENGTH)
+    await expect(renderHtml(markup, {})).resolves.toMatchObject({
+      format: 'png'
+    })
+  })
+
+  test('a reply without a screenshot is a render failure', async () => {
+    mockScreenshot(null)
+    const download = mockDownload()
+    const error = await renderHtml(HTML, {}).catch(err => err)
+    expect(download).not.toHaveBeenCalled()
+    expect(error).toMatchObject({
+      code: RENDER_FAILED_CODE,
+      message: 'The HTML could not be rendered.'
+    })
+  })
+
+  test('a screenshot that cannot be downloaded is a render failure', async () => {
+    mockScreenshot()
+    mockDownload({ ok: false })
+    const error = await renderHtml(HTML, {}).catch(err => err)
+    expect(error.code).toBe(RENDER_FAILED_CODE)
+  })
+
+  test('a render cancelled while compressing never reaches the API', async () => {
+    const request = vi.spyOn(microlink, 'request')
+    const controller = new AbortController()
+    const pending = renderHtml(HTML, {}, {}, { signal: controller.signal })
+    controller.abort()
+    await expect(pending).rejects.toMatchObject({ name: 'AbortError' })
+    expect(request).not.toHaveBeenCalled()
+  })
 })
 
 test('the download keeps the format as its extension', () => {
   expect(imageFilename('png')).toBe('html-to-image.png')
   expect(imageFilename('jpeg')).toBe('html-to-image.jpg')
-  expect(imageFilename('webp')).toBe('html-to-image.webp')
 })

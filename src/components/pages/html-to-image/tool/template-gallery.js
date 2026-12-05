@@ -7,6 +7,7 @@ import Flex from 'components/elements/Flex'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import Caption from 'components/patterns/Caption/Caption'
+import { fillVariables } from 'helpers/html-to-image'
 
 import { templateHref } from '../shared'
 import { TEMPLATES } from '../templates'
@@ -111,7 +112,7 @@ const TemplateCard = ({ item, template, onPick }) => (
     })}
   >
     <TemplateThumbnail
-      html={item.html}
+      html={fillVariables(item.html, item.variables)}
       width={item.options.width}
       height={item.options.height}
     />
