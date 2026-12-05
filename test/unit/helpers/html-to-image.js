@@ -312,6 +312,9 @@ describe('variables', () => {
     expect(fillVariables('<!-- {{v}} --><p>{{v}}</p>', { v: '&' })).toBe(
       '<!-- & --><p>&#38;</p>'
     )
+    expect(fillVariables('<p>{{v}}</p><!-- {{v}}', { v: '&' })).toBe(
+      '<p>&#38;</p><!-- &'
+    )
   })
 
   test('an element whose name only starts like a raw text element is escaped', () => {
