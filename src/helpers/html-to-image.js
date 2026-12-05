@@ -113,10 +113,26 @@ const RAW_TEXT_ELEMENTS = [
 
 const RAW_TEXT_NAMES = RAW_TEXT_ELEMENTS.join('|')
 
-const RAW_TEXT_SOURCE = `<!--[\\s\\S]*?(?:-->|$)|<(${RAW_TEXT_NAMES})(?=[\\s/>])[^>]*>[\\s\\S]*?(?:<\\/\\2\\s*>|$)`
+const ESCAPABLE_RAW_TEXT_NAMES = 'textarea|title'
+
+const TAG_BODY = '(?:"[^"]*"|\'[^\']*\'|[^\'">])*>?'
+
+const COMMENT_SOURCE = '(<!--[\\s\\S]*?(?:-->|$))'
+
+const RAW_TEXT_SOURCE = `(<(${RAW_TEXT_NAMES})(?=[\\s/>])${TAG_BODY})([\\s\\S]*?)(?=<\\/\\3\\s*>|$)`
+
+const ESCAPABLE_RAW_TEXT_SOURCE = `<(${ESCAPABLE_RAW_TEXT_NAMES})(?=[\\s/>])${TAG_BODY}[\\s\\S]*?(?=<\\/\\5\\s*>|$)`
+
+const TAG_SOURCE = `<\\/?[A-Za-z]${TAG_BODY}`
 
 const FILL_PATTERN = new RegExp(
-  `(${RAW_TEXT_SOURCE})|${VARIABLE_PATTERN.source}`,
+  [
+    COMMENT_SOURCE,
+    RAW_TEXT_SOURCE,
+    ESCAPABLE_RAW_TEXT_SOURCE,
+    TAG_SOURCE,
+    VARIABLE_PATTERN.source
+  ].join('|'),
   'gi'
 )
 
@@ -126,22 +142,38 @@ const escapeHtml = value =>
 export const fillVariables = (html, values = {}) => {
   const valueOf = name =>
     Object.hasOwn(values, name) ? String(values[name]) : null
-  return html.replace(FILL_PATTERN, (match, rawText, element, name) =>
-    rawText
-      ? rawText.replace(
-        VARIABLE_PATTERN,
-        (placeholder, rawName) => valueOf(rawName) ?? placeholder
-      )
-      : escapeHtml(valueOf(name) ?? match)
+  const fill = (text, encode) =>
+    text.replace(VARIABLE_PATTERN, (placeholder, name) => {
+      const value = valueOf(name)
+      return value === null ? placeholder : encode(value)
+    })
+  const asIs = value => value
+  return html.replace(
+    FILL_PATTERN,
+    (match, comment, rawTextTag, rawTextName, rawText) => {
+      if (comment !== undefined) return fill(comment, asIs)
+      if (rawTextTag !== undefined) {
+        return fill(rawTextTag, escapeHtml) + fill(rawText, asIs)
+      }
+      return fill(match, escapeHtml)
+    }
   )
 }
 
 export const FILL_IN_PAGE = `([html, defaults]) => {
   const query = new URLSearchParams(location.search)
   const valueOf = name => query.has(name) ? query.get(name) : Object.hasOwn(defaults, name) ? defaults[name] : null
-  return html.replace(/${FILL_PATTERN.source}/gi, (match, rawText, element, name) => rawText
-    ? rawText.replace(/${VARIABLE_PATTERN.source}/g, (placeholder, rawName) => valueOf(rawName) ?? placeholder)
-    : String(valueOf(name) ?? match).replace(/[&<>"']/g, char => '&#' + char.charCodeAt(0) + ';'))
+  const escapeHtml = value => value.replace(/[&<>"']/g, char => '&#' + char.charCodeAt(0) + ';')
+  const asIs = value => value
+  const fill = (text, encode) => text.replace(/${VARIABLE_PATTERN.source}/g, (placeholder, name) => {
+    const value = valueOf(name)
+    return value === null ? placeholder : encode(value)
+  })
+  return html.replace(/${FILL_PATTERN.source}/gi, (match, comment, rawTextTag, rawTextName, rawText) => {
+    if (comment !== undefined) return fill(comment, asIs)
+    if (rawTextTag !== undefined) return fill(rawTextTag, escapeHtml) + fill(rawText, asIs)
+    return fill(match, escapeHtml)
+  })
 }`
 
 const decompressInPage = payload =>

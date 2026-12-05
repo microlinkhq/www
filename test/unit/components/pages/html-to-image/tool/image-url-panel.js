@@ -58,6 +58,7 @@ describe('ImageUrlPanel', () => {
     expect(markup).toContain('screenshot.url')
     expect(copyButton(markup)).not.toMatch(/disabled/)
     expect(markup).toContain('href="/docs/api/parameters/embed"')
+    expect(markup).toMatch(/aria-live="polite"[^>]*><\/div>/)
   })
 
   test('a variable named like an object method starts empty, as the preview shows it', () => {
@@ -80,7 +81,9 @@ describe('ImageUrlPanel', () => {
 
   test('a URL the browser could not build says so and cannot be copied', () => {
     const markup = renderPanel({ url: '', mqlCode: null, failed: true })
-    expect(markup).toContain(BUILD_FAILED_HINT.split('.')[0])
+    expect(markup).toMatch(
+      new RegExp(`aria-live="polite"[^>]*>${BUILD_FAILED_HINT.split('.')[0]}`)
+    )
     expect(markup).not.toContain('data-mql')
     expect(copyButton(markup)).toMatch(/disabled/)
   })

@@ -81,22 +81,19 @@ const VariableFields = ({ html, values, changeValue, onSubmit }) => {
   )
 }
 
-const UrlCode = ({ mqlCode, hint }) => {
-  if (hint) return <Text css={theme({ color: 'black60' })}>{hint}</Text>
-  return (
-    <Box
-      css={theme({
-        width: '100%',
-        minHeight: EDITOR_FRAME_HEIGHT,
-        '& > div, & > div > div:first-child': { width: '100%' }
-      })}
-    >
-      {mqlCode && (
-        <MultiCodeEditorInteractive height={EDITOR_HEIGHT} mqlCode={mqlCode} />
-      )}
-    </Box>
-  )
-}
+const UrlCode = ({ mqlCode }) => (
+  <Box
+    css={theme({
+      width: '100%',
+      minHeight: EDITOR_FRAME_HEIGHT,
+      '& > div, & > div > div:first-child': { width: '100%' }
+    })}
+  >
+    {mqlCode && (
+      <MultiCodeEditorInteractive height={EDITOR_HEIGHT} mqlCode={mqlCode} />
+    )}
+  </Box>
+)
 
 const UrlField = ({ html, url, mqlCode, tooLarge, failed }) => {
   const labelId = useId()
@@ -110,7 +107,10 @@ const UrlField = ({ html, url, mqlCode, tooLarge, failed }) => {
       css={theme({ flex: [null, null, 3, 3], minWidth: 0 })}
     >
       <SectionLabel id={labelId}>{PANEL_TITLE}</SectionLabel>
-      <UrlCode mqlCode={mqlCode} hint={hint} />
+      <Text aria-live='polite' css={theme({ color: 'black60' })}>
+        {hint}
+      </Text>
+      {!hint && <UrlCode mqlCode={mqlCode} />}
       <Flex
         css={theme({
           alignItems: 'center',

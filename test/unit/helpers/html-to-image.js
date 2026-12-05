@@ -296,11 +296,11 @@ describe('variables', () => {
     'noscript',
     'plaintext'
   ])(
-    'a value inside <%s> is written as it is, since that element never decodes entities',
+    'a value inside <%s> is written as it is, since that element never decodes entities, but its attributes still escape',
     element => {
-      const html = `<${element} data-x="1">a({{v}})</${element.toUpperCase()} ><p>{{v}}</p>`
+      const html = `<${element} data-x="a>{{v}}">a({{v}})</${element.toUpperCase()} ><p>{{v}}</p>`
       expect(fillVariables(html, { v: '"x" & y' })).toBe(
-        `<${element} data-x="1">a("x" & y)</${element.toUpperCase()} ><p>&#34;x&#34; &#38; y</p>`
+        `<${element} data-x="a>&#34;x&#34; &#38; y">a("x" & y)</${element.toUpperCase()} ><p>&#34;x&#34; &#38; y</p>`
       )
     }
   )
@@ -327,6 +327,28 @@ describe('variables', () => {
       )
     ).toBe('<style-guide>&#38;</style-guide><scripts>&#38;</scripts>')
   })
+
+  test('a comment marker inside a quoted attribute is attribute text, not a comment', () => {
+    expect(
+      fillVariables('<div title="<!-- a" data-y=\'<style>\'>{{v}}</div>', {
+        v: '<b>'
+      })
+    ).toBe('<div title="<!-- a" data-y=\'<style>\'>&#60;b&#62;</div>')
+  })
+
+  test.each(['textarea', 'title'])(
+    'inside <%s> a comment or style marker is text, so values still escape',
+    element => {
+      expect(
+        fillVariables(
+          `<${element}><!-- <style>{{v}}</${element}><p>{{v}}</p>`,
+          { v: '<b>' }
+        )
+      ).toBe(
+        `<${element}><!-- <style>&#60;b&#62;</${element}><p>&#60;b&#62;</p>`
+      )
+    }
+  )
 
   test('raw text ends only at its own closing tag', () => {
     expect(
@@ -411,7 +433,7 @@ describe('the page script', () => {
     ['an inherited key', {}, '?other=1']
   ])('fills %s exactly like the live preview', async (_, defaults, search) => {
     const html =
-      '<STYLE>h1{font-family:{{title}}}</style><h1>{{title}}</h1><!-- {{title}} --><i>{{constructor}}</i>'
+      '<STYLE data-t="{{title}}">h1{font-family:{{title}}}</style><h1>{{title}}</h1><!-- {{title}} --><div title="<!--">{{title}}</div><textarea><!-- {{title}}</textarea><i>{{constructor}}</i>'
     const page = await runInPage(await scriptFor(html, defaults), { search })
     const fromUrl = Object.fromEntries(new URLSearchParams(search))
     expect(page.written).toBe(fillVariables(html, { ...defaults, ...fromUrl }))
