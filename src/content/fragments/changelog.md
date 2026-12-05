@@ -1,6 +1,17 @@
 ### December 2026
 
+- [Microlink API](/docs/api/basics/format): The [response format](/docs/api/basics/format) page documents every response shape, and every error answers with `status: fail`.
+- [Microlink API](/docs/api/parameters/detach/webhook): Added [detach.webhook](/docs/api/parameters/detach/webhook), which posts the result of a detached request to your `https` URL, signed with your API key. The SDK, CLI and MCP support it.
+- [Microlink](https://dashboard.microlink.io): Usage for a past range counts every plan a key was on.
+- [Microlink API](/docs/api/parameters/pdf/headerTemplate): Documented PDF [headerTemplate](/docs/api/parameters/pdf/headerTemplate), [footerTemplate](/docs/api/parameters/pdf/footerTemplate), [displayHeaderFooter](/docs/api/parameters/pdf/displayHeaderFooter) and [preferCSSPageSize](/docs/api/parameters/pdf/preferCSSPageSize). A template that cannot print answers `400`.
+- [Microlink API](/docs/api/getting-started/overview): Plain-text and JSON pages keep their text instead of being read as HTML.
+- [Microlink Tools](/tools): Added [HTML to image](/tools/html-to-image), which renders HTML and CSS to PNG, JPG or WebP with a live preview.
+- [Microlink API](/docs/api/parameters/markdown): Added the [markdown](/docs/api/parameters/markdown) and [text](/docs/api/parameters/text) query parameters, shorthands for their data rules.
+- [Microlink SDK](/docs/sdk/getting-started/overview): `markdown()` takes `exclude`, `toc`, `images` and `links` options, with matching CLI flags.
+- [Microlink API](/docs/api/parameters/data): [data](/docs/api/parameters/data) rules resolve a relative image, logo, audio or video URL against the page.
+- [Microlink API](/docs/api/parameters/detach): Repeated polls of a [detach](/docs/api/parameters/detach) request are answered at the edge and do not count against your quota.
 - [Microlink Blog](/blog): Published [Introducing detach](/blog/introducing-detach).
+- [Microlink SDK](/docs/sdk/getting-started/overview): The SDK, function client, CLI and MCP wait for a [detach](/docs/api/parameters/detach) request until its result is ready.
 - [Microlink API](/docs/api/parameters/detach): Added [detach](/docs/api/parameters/detach), which queues a request, answers `202` while it runs with a 5 minute budget, and returns its result when you send the same request again. Added the [background requests](/docs/guides/common/background-requests) guide and the [EDETACHQUEUE](/docs/api/basics/error-codes#edetachqueue) and [EDETACHFAILED](/docs/api/basics/error-codes#edetachfailed) codes.
 - [Microlink API](/docs/api/basics/error-codes#eanimatedscreenshot): Added [EANIMATEDSCREENSHOT](/docs/api/basics/error-codes#eanimatedscreenshot) when an animated screenshot needs more time than the free plan allows.
 
