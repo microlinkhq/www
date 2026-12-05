@@ -100,19 +100,48 @@ export const activeValues = (html, values = {}) =>
       .map(name => [name, String(values[name])])
   )
 
+export const RAW_TEXT_ELEMENTS = [
+  'script',
+  'style',
+  'xmp',
+  'iframe',
+  'noembed',
+  'noframes',
+  'noscript',
+  'plaintext'
+]
+
+const RAW_TEXT_SOURCE = `<!--[\\s\\S]*?(?:-->|$)|<(${RAW_TEXT_ELEMENTS.join(
+  '|'
+)})(?=[\\s/>])[^>]*>[\\s\\S]*?(?:<\\/\\2\\s*>|$)`
+
+const FILL_PATTERN = new RegExp(
+  `(${RAW_TEXT_SOURCE})|${VARIABLE_PATTERN.source}`,
+  'gi'
+)
+
 const escapeHtml = value =>
   value.replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`)
 
-export const fillVariables = (html, values = {}) =>
-  html.replace(VARIABLE_PATTERN, (match, name) =>
-    escapeHtml(Object.hasOwn(values, name) ? String(values[name]) : match)
+export const fillVariables = (html, values = {}) => {
+  const valueOf = name =>
+    Object.hasOwn(values, name) ? String(values[name]) : null
+  return html.replace(FILL_PATTERN, (match, rawText, element, name) =>
+    rawText
+      ? rawText.replace(
+        VARIABLE_PATTERN,
+        (placeholder, rawName) => valueOf(rawName) ?? placeholder
+      )
+      : escapeHtml(valueOf(name) ?? match)
   )
+}
 
 export const FILL_IN_PAGE = `([html, defaults]) => {
   const query = new URLSearchParams(location.search)
   const valueOf = name => query.has(name) ? query.get(name) : Object.hasOwn(defaults, name) ? defaults[name] : null
-  return html.replace(/${VARIABLE_PATTERN.source}/g, (match, name) =>
-    String(valueOf(name) ?? match).replace(/[&<>"']/g, char => '&#' + char.charCodeAt(0) + ';'))
+  return html.replace(/${FILL_PATTERN.source}/gi, (match, rawText, element, name) => rawText
+    ? rawText.replace(/${VARIABLE_PATTERN.source}/g, (placeholder, rawName) => valueOf(rawName) ?? placeholder)
+    : String(valueOf(name) ?? match).replace(/[&<>"']/g, char => '&#' + char.charCodeAt(0) + ';'))
 }`
 
 const decompressInPage = payload =>

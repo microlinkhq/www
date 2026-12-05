@@ -15,6 +15,7 @@ import {
   MEASURE_CONTENT_HEIGHT,
   RENDER_FAILED_CODE,
   RENDER_FAILED_IN_PAGE,
+  RAW_TEXT_ELEMENTS,
   RENDER_URL,
   SCALES,
   SIZE_LIMITS,
@@ -286,6 +287,42 @@ describe('variables', () => {
     ).toBe('<h1>&#60;b&#62;Tom &#38; &#34;J&#34;&#39;s&#60;/b&#62;</h1>')
   })
 
+  test.each(RAW_TEXT_ELEMENTS)(
+    'a value inside <%s> is written as it is, since that element never decodes entities',
+    element => {
+      const html = `<${element} data-x="1">a({{v}})</${element.toUpperCase()} ><p>{{v}}</p>`
+      expect(fillVariables(html, { v: '"x" & y' })).toBe(
+        `<${element} data-x="1">a("x" & y)</${element.toUpperCase()} ><p>&#34;x&#34; &#38; y</p>`
+      )
+    }
+  )
+
+  test('raw text runs to the end when its element never closes, and inside a comment', () => {
+    expect(fillVariables('<style>a{b:{{v}}}', { v: '"x"' })).toBe(
+      '<style>a{b:"x"}'
+    )
+    expect(fillVariables('<!-- {{v}} --><p>{{v}}</p>', { v: '&' })).toBe(
+      '<!-- & --><p>&#38;</p>'
+    )
+  })
+
+  test('an element whose name only starts like a raw text element is escaped', () => {
+    expect(
+      fillVariables(
+        '<style-guide>{{v}}</style-guide><scripts>{{v}}</scripts>',
+        {
+          v: '&'
+        }
+      )
+    ).toBe('<style-guide>&#38;</style-guide><scripts>&#38;</scripts>')
+  })
+
+  test('a placeholder in raw text without a value stays visible', () => {
+    expect(fillVariables('<style>{{v}}</style>', {})).toBe(
+      '<style>{{v}}</style>'
+    )
+  })
+
   test('an empty value renders empty, the same as an empty value in the URL', () => {
     expect(
       fillVariables('<p>{{tag}}</p>', activeValues('{{tag}}', { tag: '' }))
@@ -341,6 +378,12 @@ describe('the page script', () => {
   test.each([
     ['plain text', { title: 'Hello' }, ''],
     [
+      'a value inside a style element',
+      {},
+      `?title=${encodeURIComponent('"Inter" & co')}`
+    ],
+    ['a value inside a comment', { title: '<i>' }, ''],
+    [
       'markup in a value',
       {},
       `?title=${encodeURIComponent('<b>x</b> & "y" it\'s')}`
@@ -348,7 +391,8 @@ describe('the page script', () => {
     ['a missing value', {}, ''],
     ['an inherited key', {}, '?other=1']
   ])('fills %s exactly like the live preview', async (_, defaults, search) => {
-    const html = '<h1>{{title}}</h1><i>{{constructor}}</i>'
+    const html =
+      '<style>h1{font-family:{{title}}}</style><h1>{{title}}</h1><!-- {{title}} --><i>{{constructor}}</i>'
     const page = await runInPage(await scriptFor(html, defaults), { search })
     const fromUrl = Object.fromEntries(new URLSearchParams(search))
     expect(page.written).toBe(fillVariables(html, { ...defaults, ...fromUrl }))

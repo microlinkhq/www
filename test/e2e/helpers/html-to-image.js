@@ -116,6 +116,19 @@ describe.skipIf(!API_KEY)('html to image URL', () => {
   )
 
   test(
+    'a value inside a style or script element reaches the CSS and the code unescaped',
+    async () => {
+      const html = `${STANDARDS_MODE}<style>body{margin:0;font-family:{{font}}}</style><body><script>document.body.style.height = ({{height}}) + 'px'</script></body>`
+      const bytes = await render(html, FIT, {
+        font: '"Open Sans", serif',
+        height: 'getComputedStyle(document.body).fontFamily === \'"Open Sans", serif\' && 1 < 2 ? 140 : 70'
+      })
+      expect(pngSize(bytes).height).toBe(140)
+    },
+    TEST_TIMEOUT
+  )
+
+  test(
     'fit height crops to the content',
     async () => {
       const tall =
