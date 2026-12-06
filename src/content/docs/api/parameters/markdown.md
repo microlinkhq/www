@@ -60,7 +60,7 @@ As a raw URL:
 https://api.microlink.io?url=https://docs.stripe.com/api&markdown.selector=main&markdown.exclude=nav,footer&markdown.toc=false&markdown.images=false&markdown.links=false&meta=false
 ```
 
-A selector that matches nothing returns `null` for the field.
+A selector that matches nothing returns `null` for the field, or an empty list with [chunk](#chunk-for-embeddings).
 
 ## Chunk for embeddings
 
