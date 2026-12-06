@@ -79,7 +79,7 @@ If the full page includes navigation, footers, or cookie banners, scope the conv
 
 ## Trim the Markdown
 
-Next to `selector` and `selectorAll`, these four options trim the Markdown. Any other option answers `EINVALQUERY`.
+Next to `selector` and `selectorAll`, these four options trim the Markdown, and `chunk` splits it (see [Chunk for embeddings](#chunk-for-embeddings)). Any other option answers `EINVALQUERY`.
 
 - `exclude`: a CSS selector, or a list of up to 50, for elements to remove before conversion, such as cookie banners or feedback widgets that [selector](/docs/sdk/methods/extract/selector) alone cannot leave out. When the rule has a `selector`, `exclude` only sees the selected element, so write it relative to that element.
 - `toc`: `false` skips the table of contents that opens a page with headings. It repeats every heading, so turn it off when the Markdown goes to an LLM or an embedding index.
@@ -133,9 +133,26 @@ https://api.microlink.io?url=https://docs.stripe.com/api&markdown.selector=main&
   }}
 />
 
-<Figcaption><code>exclude</code>, <code>toc</code>, <code>images</code>, and <code>links</code> only apply when <code>attr</code> is <code>markdown</code>. On any other rule, on an evaluate rule, or inside a nested rule they answer <code>EINVALDATA</code>.</Figcaption>
+<Figcaption><code>exclude</code>, <code>toc</code>, <code>images</code>, <code>links</code>, and <code>chunk</code> only apply when <code>attr</code> is <code>markdown</code>. On any other rule, on an evaluate rule, or inside a nested rule they answer <code>EINVALDATA</code>.</Figcaption>
 
 Sending `markdown` next to a `data.markdown` rule answers `EINVALQUERY`, so pick one form per request.
+
+## Chunk for embeddings
+
+`chunk` splits the Markdown into a list of `{ text, tokens, headings }` ready to embed, so a RAG pipeline can index the response as it comes:
+
+<MultiCodeEditorInteractive
+  height={240}
+  mqlCode={{
+    url: 'https://docs.stripe.com/api',
+    markdown: { selector: 'main', chunk: { tokens: 512, overlap: 64 } },
+    meta: false
+  }}
+/>
+
+<Figcaption><code>tokens</code> is the exact count of the <code>o200k_base</code> tokenizer, and <code>headings</code> is the path of headings the chunk sits under.</Figcaption>
+
+A chunk never spans two headings, and paragraphs, lists, code blocks, and tables are only split when one alone is over the budget. See [markdown](/docs/api/parameters/markdown#chunk-for-embeddings) for the options and their ranges.
 
 ## Keep metadata when useful
 
