@@ -107,8 +107,8 @@ x-request-id: iad:ba5a0c60-db4e-48c8-be6d-05ebaca22c61
 x-response-time: 5.1s
 ```
 
-Disabling metadata never turns off the media you ask for. [video](/docs/api/parameters/video), [audio](/docs/api/parameters/audio) and [iframe](/docs/api/parameters/iframe) return the same value as with metadata on, and the response holds only that field and `url`:
+Disabling metadata never turns off the media you ask for. [video](/docs/api/parameters/video), [audio](/docs/api/parameters/audio) and [iframe](/docs/api/parameters/iframe) return the same value as with metadata on. No metadata field comes with it: the response holds `url`, the media field and anything else you asked for, such as a [screenshot](/docs/api/parameters/screenshot):
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://open.spotify.com/track/3BovdzfaX4jb5KFQwoPfAw', audio: true, meta: false }} />
 
-When the media lives in the page (an `og:video` tag, an oEmbed link), the page is still fetched to find it, and `x-fetch-mode` is <Type children="'fetch'"/>, as in the Spotify example. When the URL alone answers, as for a YouTube video or an embed from a known provider such as YouTube or Facebook, it is <Type children="'skipped'"/>.
+When the media lives in the page (an `og:video` tag, an oEmbed link), the page is still fetched to find it, and `x-fetch-mode` reports how it was fetched (<Type children="'fetch'"/> for the Spotify example, or <Type children="'prerender'"/> when the page is rendered in a browser). When the URL alone answers, as for a YouTube video or an embed from a known provider such as YouTube or Facebook, it is <Type children="'skipped'"/>.
