@@ -90,14 +90,22 @@ const OWN_DOMAIN = 'microlink.io'
 
 const isOwnHost = host => host === OWN_DOMAIN || host.endsWith(`.${OWN_DOMAIN}`)
 
-export const referrerHost = referrer => {
-  if (typeof referrer !== 'string' || !referrer) return undefined
+const hostnameOf = referrer => {
   try {
-    const host = new URL(referrer).hostname.toLowerCase().replace(/^www\./, '')
-    return host && !isOwnHost(host) ? truncate(host) : undefined
+    return new URL(referrer).hostname
   } catch {
-    return undefined
+    return ''
   }
+}
+
+export const referrerHost = referrer => {
+  const host = hostnameOf(referrer)
+    .toLowerCase()
+    .replace(/\.$/, '')
+    .replace(/^www\./, '')
+  const isStorable =
+    host && host.length <= ATTRIBUTION_VALUE_MAX_LENGTH && !isOwnHost(host)
+  return isStorable ? host : undefined
 }
 
 const currentReferrer = () =>
