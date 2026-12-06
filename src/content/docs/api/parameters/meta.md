@@ -90,9 +90,9 @@ If you don't need any of this, you can explicitly disable the default behavior
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://www.youtube.com/watch?v=9P6rdqiybaw', meta: false }} />
 
-Doing that you can speed up response timing for those cases you are not interested in consuming the metadata, like [screenshot](/docs/api/parameters/screenshot) or [video](/docs/api/parameters/video).
+Doing that you can speed up response timing for those cases you are not interested in consuming the metadata, like [screenshot](/docs/api/parameters/screenshot) or [pdf](/docs/api/parameters/pdf).
 
-This will be reflected at `x-fetch-mode` response header whose value should be <Type children="'skipped'"/>.
+The `x-fetch-mode` response header reports whether the page HTML was fetched, which is separate from the browser that takes a screenshot or prints a PDF. When nothing in the request needs that HTML, its value should be <Type children="'skipped'"/>.
 
 ```headers{4}
 cache-control: public, immutable, max-age=86399
@@ -106,3 +106,9 @@ x-rate-limit-reset: 1751787476
 x-request-id: iad:ba5a0c60-db4e-48c8-be6d-05ebaca22c61
 x-response-time: 5.1s
 ```
+
+Disabling metadata never turns off the media you ask for. [video](/docs/api/parameters/video), [audio](/docs/api/parameters/audio) and [iframe](/docs/api/parameters/iframe) return the same value as with metadata on. No metadata field comes with it: the response holds `url`, the media field and anything else you asked for, such as a [screenshot](/docs/api/parameters/screenshot):
+
+<MultiCodeEditorInteractive mqlCode={{ url: 'https://open.spotify.com/track/3BovdzfaX4jb5KFQwoPfAw', audio: true, meta: false }} />
+
+When the media lives in the page (an `og:video` tag, an oEmbed link), the page is still fetched to find it, and `x-fetch-mode` reports how it was fetched (<Type children="'fetch'"/> for the Spotify example, or <Type children="'prerender'"/> when the page is rendered in a browser). When the URL alone answers, as for a YouTube video or an embed from a known provider such as YouTube or Facebook, it is <Type children="'skipped'"/>.
