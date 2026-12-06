@@ -214,7 +214,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What output formats does Microlink support?',
-    text: 'PNG and JPEG for still screenshots (served as WebP through the CDN when the client supports it), MP4 video for animated captures, and PDF generation, all from the same API\u00a0endpoint.'
+    text: 'PNG, JPEG and WebP for still screenshots, MP4 video for animated captures, and PDF generation, all from the same API\u00a0endpoint.'
   },
   {
     question: 'Can I use the screenshot API without a server?',

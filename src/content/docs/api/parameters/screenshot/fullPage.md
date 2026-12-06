@@ -32,7 +32,7 @@ Some lazy content can still be missing:
 
 ## Combine it with other options
 
-Use [device](/docs/api/parameters/device) or [viewport](/docs/api/parameters/viewport) to set the page width, and [type](/docs/api/parameters/screenshot/type) to choose PNG or JPEG. This example takes a mobile screenshot as a JPEG:
+Use [device](/docs/api/parameters/device) or [viewport](/docs/api/parameters/viewport) to set the page width, and [type](/docs/api/parameters/screenshot/type) to choose PNG, JPEG or WebP. This example takes a mobile screenshot as a JPEG:
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io/use-cases', device: 'iPhone 15', screenshot: { fullPage: true, type: 'jpeg' } }} />
 
@@ -45,6 +45,6 @@ Some screenshot options don't combine well with `fullPage`:
 
 ## Image size and fixed elements
 
-A full-page capture has at most about 40 million pixels, in both PNG and JPEG. Microlink scales down larger pages to fit. The default device has a device scale factor of 2, so this happens when a page 1,280 CSS pixels wide is taller than about 7,800 CSS pixels.
+A full-page capture has at most about 40 million pixels, in every format. A WebP also holds at most 16,383 pixels a side: a page taller than that after scaling fails with [EIMAGESIZE](/docs/api/basics/error-codes#eimagesize), so use PNG or JPEG for it. Microlink scales down larger pages to fit. The default device has a device scale factor of 2, so this happens when a page 1,280 CSS pixels wide is taller than about 7,800 CSS pixels.
 
 `fullPage` doesn't hide fixed or sticky elements. A bar fixed to the bottom of the window can cover content partway down the image. Use [styles](/docs/api/parameters/styles) to hide it.

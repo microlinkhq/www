@@ -23,6 +23,7 @@ const ERROR_META = {
   },
   EPDFTOOLARGE: { title: 'Document too large', showRetry: false },
   EPAGERANGE: { title: 'Page range not found', showRetry: false },
+  EIMAGESIZE: { title: 'Screenshot too large for WebP', showRetry: false },
   EPROXYNEEDED: { title: 'Antibot detected', showRetry: false },
   EUNREACHABLE: { title: 'URL did not respond', showRetry: false },
   EMPTY_MARKDOWN: {

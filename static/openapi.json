@@ -806,7 +806,7 @@
             "name": "screenshot.quality",
             "in": "query",
             "required": false,
-            "description": "Control JPEG compression for website screenshots. Set quality between 0 and 100 to balance file size and visual fidelity.",
+            "description": "Control JPEG or WebP compression for website screenshots. Set quality between 0 and 100 to balance file size and visual fidelity.",
             "schema": {
               "type": "number"
             },
@@ -818,7 +818,7 @@
             "name": "screenshot.type",
             "in": "query",
             "required": false,
-            "description": "Choose between JPEG or PNG file formats for your website screenshots. Assets are automatically optimized and served in modern formats based on client device capabilities.",
+            "description": "Choose PNG, JPEG or WebP as the file format of your website screenshots. Assets are automatically optimized and served in modern formats based on client device capabilities.",
             "schema": {
               "type": "string"
             },
@@ -1402,6 +1402,7 @@
               "EGOOGLELINK",
               "EHEADERS",
               "EHTMLNESTED",
+              "EIMAGESIZE",
               "EINVALURL",
               "EINVALPROXY",
               "EINVALURLCLIENT",
