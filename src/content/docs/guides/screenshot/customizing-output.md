@@ -41,7 +41,7 @@ Reach for it when you know the coordinates, such as a fixed banner slot or a ban
 
 ## Output format
 
-PNG is the default. Switch to JPEG when you care more about file size than lossless quality or transparency:
+PNG is the default. Switch to JPEG when you care more about file size than lossless quality or transparency, or to WebP for a smaller file that keeps transparency:
 
 <MultiCodeEditorInteractive height={220} mqlCode={{ url: 'https://github.com/microlinkhq', screenshot: { type: 'jpeg' }, meta: false }} />
 
@@ -51,8 +51,9 @@ PNG is the default. Switch to JPEG when you care more about file size than lossl
 |--------|----------|:------------:|
 | `png`  | Lossless quality, transparent backgrounds | Yes |
 | `jpeg` | Smaller file size, photos | No |
+| `webp` | Smaller file size with transparency | Yes |
 
-With JPEG, set <Link href='/docs/api/parameters/screenshot/quality' children='screenshot.quality' /> (`0`–`100`, default `80`) to trade file size for visual fidelity:
+With JPEG or WebP, set <Link href='/docs/api/parameters/screenshot/quality' children='screenshot.quality' /> (`0`–`100`, default `80`) to trade file size for visual fidelity:
 
 <MultiCodeEditorInteractive height={230} mqlCode={{ url: 'https://github.com/microlinkhq', screenshot: { type: 'jpeg', quality: 50 }, meta: false }} />
 

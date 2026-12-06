@@ -210,12 +210,7 @@ const COMPARISON_DATA = [
     microlink: 'No rate limit on paid\u00a0plans',
     apiflash: `${PRICING_FACTS.competitorRateLimit}/s, burst\u00a0${PRICING_FACTS.competitorBurst}`
   },
-  {
-    feature: 'WebP\u00a0output',
-    note: 'Microlink renders PNG or JPEG, and its CDN serves WebP to devices that support\u00a0it.',
-    microlink: 'Automatic via\u00a0CDN',
-    apiflash: true
-  },
+  { feature: 'WebP\u00a0output', microlink: true, apiflash: true },
   { feature: 'PDF\u00a0generation', microlink: true, apiflash: false },
   {
     feature: 'Video output\u00a0(MP4)',
@@ -381,11 +376,6 @@ const HONESTY_ITEMS = [
     title: 'AWS Lambda + isolated Chrome\u00a0model',
     description:
       'ApiFlash runs on AWS Lambda and says each screenshot gets a brand\u2011new isolated Chrome instance that is destroyed after capture. No cookies, cache, or session state carry over from one capture to the\u00a0next.'
-  },
-  {
-    title: 'WebP files from the\u00a0API',
-    description:
-      'ApiFlash returns PNG, JPEG, or WebP from the capture call. Microlink renders PNG or JPEG and serves WebP only through its CDN, to devices that support\u00a0it.'
   }
 ]
 
@@ -429,7 +419,7 @@ export const COMPARISON = {
   caption: (
     <>
       ApiFlash facts come from its public site and docs. Rows where it does
-      more, S3 upload and WebP files, are listed&nbsp;too.
+      more, such as S3 upload, are listed&nbsp;too.
     </>
   ),
   columns: ['Microlink', 'ApiFlash'],
@@ -444,6 +434,6 @@ export const HONESTY = {
       When <GradientText>ApiFlash</GradientText> is the better&nbsp;pick.
     </>
   ),
-  caption: `S3 export, a $${PRICING_FACTS.competitorLitePrice} entry plan, a fresh Chrome per capture, and WebP files straight from the${NBSP}API.`,
+  caption: `S3 export, a $${PRICING_FACTS.competitorLitePrice} entry plan, and a fresh Chrome per${NBSP}capture.`,
   items: HONESTY_ITEMS
 }
