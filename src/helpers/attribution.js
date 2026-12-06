@@ -86,6 +86,31 @@ const compact = entry =>
 
 export const canStoreAttribution = () => getStoredConsent() !== 'denied'
 
+const OWN_DOMAIN = 'microlink.io'
+
+const isOwnHost = host => host === OWN_DOMAIN || host.endsWith(`.${OWN_DOMAIN}`)
+
+const hostnameOf = referrer => {
+  try {
+    return new URL(referrer).hostname
+  } catch {
+    return ''
+  }
+}
+
+export const referrerHost = referrer => {
+  const host = hostnameOf(referrer)
+    .toLowerCase()
+    .replace(/\.$/, '')
+    .replace(/^www\./, '')
+  const isStorable =
+    host && host.length <= ATTRIBUTION_VALUE_MAX_LENGTH && !isOwnHost(host)
+  return isStorable ? host : undefined
+}
+
+const currentReferrer = () =>
+  typeof document === 'undefined' ? undefined : document.referrer
+
 export const getAttribution = ({
   now = Date.now(),
   storage = getStorage()
@@ -93,6 +118,7 @@ export const getAttribution = ({
 
 export const recordAttribution = ({
   location = typeof window === 'undefined' ? undefined : window.location,
+  referrer = currentReferrer(),
   now = Date.now(),
   storage = getStorage()
 } = {}) => {
@@ -110,6 +136,7 @@ export const recordAttribution = ({
     storage,
     compact({
       landing: normalizePath(location.pathname),
+      referrer_host: referrerHost(referrer),
       ...landingUtms,
       first_seen_at: new Date(now).toISOString()
     })
