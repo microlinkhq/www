@@ -90,9 +90,15 @@ If you don't need any of this, you can explicitly disable the default behavior
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://www.youtube.com/watch?v=9P6rdqiybaw', meta: false }} />
 
-Doing that you can speed up response timing for those cases you are not interested in consuming the metadata, like [screenshot](/docs/api/parameters/screenshot) or [video](/docs/api/parameters/video).
+Doing that you can speed up response timing for those cases you are not interested in consuming the metadata, like [screenshot](/docs/api/parameters/screenshot) or [pdf](/docs/api/parameters/pdf).
 
-This will be reflected at `x-fetch-mode` response header whose value should be <Type children="'skipped'"/>.
+When nothing else needs the page, this will be reflected at `x-fetch-mode` response header whose value should be <Type children="'skipped'"/>.
+
+Disabling metadata never turns off the media you ask for. [video](/docs/api/parameters/video), [audio](/docs/api/parameters/audio) and [iframe](/docs/api/parameters/iframe) return the same value as with metadata on, and the response holds only that field and `url`:
+
+<MultiCodeEditorInteractive mqlCode={{ url: 'https://open.spotify.com/track/3BovdzfaX4jb5KFQwoPfAw', audio: true, meta: false }} />
+
+When the media lives in the page (an `og:video` tag, an oEmbed link), the page is still fetched to find it. When the URL alone answers, as for a YouTube video or an embed from a known provider such as YouTube or Facebook, it is skipped.
 
 ```headers{4}
 cache-control: public, immutable, max-age=86399
