@@ -203,9 +203,9 @@ The screenshot would be larger than its image format can hold.
 
 **Solution**
 
-A WebP image holds at most 16,383 pixels a side. The [screenshot](/docs/api/parameters/screenshot) asked for with [type](/docs/api/parameters/screenshot/type) `webp` would be taller or wider than that, which happens with a [fullPage](/docs/api/parameters/screenshot/fullPage) capture of a long page.
+A WebP image holds at most 16,383 pixels a side. The [screenshot](/docs/api/parameters/screenshot) asked for with [type](/docs/api/parameters/screenshot/type) `webp` would be taller or wider than that, which happens with a [fullPage](/docs/api/parameters/screenshot/fullPage) capture of a long page, or with a wide [viewport](/docs/api/parameters/viewport), [clip](/docs/api/parameters/screenshot/clip) or [element](/docs/api/parameters/screenshot/element).
 
-Use `png` or `jpeg`, a lower [deviceScaleFactor](/docs/api/parameters/viewport), or drop `fullPage`.
+Use `png` or `jpeg`, or capture a smaller area: a lower [deviceScaleFactor](/docs/api/parameters/viewport), a narrower `viewport`, a smaller `clip` or `element`, or no `fullPage`.
 
 ## EINVALURL
 
