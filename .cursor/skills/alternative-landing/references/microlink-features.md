@@ -10,6 +10,7 @@ These are the confirmed Microlink capabilities. Use these capabilities when buil
 
 - Screenshot capture
 - Full-page screenshots
+- PNG, JPEG and WebP screenshot output (`screenshot.type`; WebP from the API itself since api 4.22.0, verified in production 2026-12-06; a WebP holds at most 16383 pixels a side, past that the request answers `EIMAGESIZE`)
 - Element-level capture (CSS selector)
 - PDF generation
 - Office documents to PDF and screenshot (a .docx, .xlsx or .pptx URL with `pdf` or `screenshot`; verified in production 2026-12-03)
