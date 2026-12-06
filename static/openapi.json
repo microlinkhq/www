@@ -1402,6 +1402,7 @@
               "EGOOGLELINK",
               "EHEADERS",
               "EHTMLNESTED",
+              "EIMAGESIZE",
               "EINVALURL",
               "EINVALPROXY",
               "EINVALURLCLIENT",

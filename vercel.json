@@ -587,6 +587,10 @@
       "destination": "/docs/api/basics/error-codes#eintegration"
     },
     {
+      "source": "/eimagesize",
+      "destination": "/docs/api/basics/error-codes#eimagesize"
+    },
+    {
       "source": "/epagerange",
       "destination": "/docs/api/basics/error-codes#epagerange"
     },

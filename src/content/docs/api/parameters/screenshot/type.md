@@ -14,6 +14,6 @@ It specifies the screenshot file type for the [screenshot](/docs/api/parameters/
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io', screenshot: { type: 'jpeg' } }} />
 
-This query parameter just defines the file format to be used at asset generation. For JPEG or WebP output, pair it with [quality](/docs/api/parameters/screenshot/quality) to control compression. PNG and WebP keep transparency with [omitBackground](/docs/api/parameters/screenshot/omitBackground); JPEG does not.
+This query parameter just defines the file format to be used at asset generation. For JPEG or WebP output, pair it with [quality](/docs/api/parameters/screenshot/quality) to control compression. PNG and WebP keep transparency with [omitBackground](/docs/api/parameters/screenshot/omitBackground); JPEG does not. A WebP holds at most 16,383 pixels a side, so a taller [fullPage](/docs/api/parameters/screenshot/fullPage) capture fails with [EIMAGESIZE](/docs/api/basics/error-codes#eimagesize).
 
 When you consume the asset thought [Microlink CDN](/blog/edge-cdn/), it automatically optimizes the assets to serve the best format possible (like WebP) based on your device (it's determining via `user-agent` header).
