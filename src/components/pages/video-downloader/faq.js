@@ -20,13 +20,14 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which sites does the video downloader work with?',
-    text: 'It works with X (Twitter) posts, Facebook videos, TikTok videos, Streamable clips, and any web page that plays its own video file. If a page hides the file, you get a clear no video result instead of a broken download.',
+    text: 'It works with X (Twitter) posts, Facebook videos, TikTok videos, YouTube videos, Streamable clips, and any web page that plays its own video file. If a page hides the file, you get a clear no video result instead of a broken download.',
     answer: (
       <>
         <div>
           It works with <b>X (Twitter)</b> posts, <b>Facebook</b> videos,{' '}
-          <b>TikTok</b> videos, <b>Streamable</b> clips, and any web page that
-          plays its own video file, such as a news article or a product page.
+          <b>TikTok</b> videos, <b>YouTube</b> videos, <b>Streamable</b> clips,
+          and any web page that plays its own video file, such as a news article
+          or a product page.
         </div>
         <div>
           Some platforms keep the file behind a login or a private player. When
@@ -58,13 +59,13 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What quality and format will I get?',
-    text: 'You get the file the platform serves, at the best quality it offers to a browser, usually MP4. Play the preview to check it before you download. There is no watermark and no re-encoding.',
+    text: 'You get the file the platform serves, at the best quality it offers to a browser, usually MP4. YouTube serves an MP4 with sound at up to 360p. Play the preview to check it before you download. There is no watermark and no re-encoding.',
     answer: (
       <div>
         You get the file the platform serves, at the best quality it offers to a
-        browser, usually <b>MP4</b>. Play the preview to check it before you
-        download. We don’t add a watermark and we don’t re-encode, so what you
-        save is the original file.
+        browser, usually <b>MP4</b>. YouTube serves an MP4 with sound at up to
+        360p. Play the preview to check it before you download. We don’t add a
+        watermark and we don’t re-encode, so what you save is the original file.
       </div>
     )
   },
