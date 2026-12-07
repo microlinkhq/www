@@ -1,7 +1,7 @@
 const vertical = 'social-media'
 const category = 'Social media'
 
-const ENTRIES = [
+export const SOCIAL_MEDIA = [
   {
     slug: 'social-media/instagram-post-scraper',
     vertical,
@@ -314,7 +314,3 @@ const ENTRIES = [
     ]
   }
 ]
-
-export const SOCIAL_MEDIA = ENTRIES.filter(({ draft }) => !draft)
-
-export const SOCIAL_MEDIA_DRAFTS = ENTRIES.filter(({ draft }) => draft)

@@ -6,7 +6,7 @@ import { WEBSITE_METADATA } from './registry/website-metadata'
 import { SCRAPING } from './registry/scraping'
 import { PROXY } from './registry/proxy'
 import { SEARCH_API } from './registry/search-api'
-import { SOCIAL_MEDIA, SOCIAL_MEDIA_DRAFTS } from './registry/social-media'
+import { SOCIAL_MEDIA } from './registry/social-media'
 import { INDUSTRIES } from './registry/industries'
 
 export const ACCENT = {
@@ -32,7 +32,7 @@ const PARTNER_RECIPES = [
   }
 ]
 
-export const USE_CASES = [
+const ENTRIES = [
   ...PARTNER_RECIPES,
   ...WEBSITE_SCREENSHOT,
   ...WEBSITE_TO_PDF,
@@ -44,7 +44,9 @@ export const USE_CASES = [
   ...SOCIAL_MEDIA
 ]
 
-export const DRAFT_USE_CASES = [...SOCIAL_MEDIA_DRAFTS]
+export const USE_CASES = ENTRIES.filter(({ draft }) => !draft)
+
+export const DRAFT_USE_CASES = ENTRIES.filter(({ draft }) => draft)
 
 export { INDUSTRIES, VERTICALS }
 

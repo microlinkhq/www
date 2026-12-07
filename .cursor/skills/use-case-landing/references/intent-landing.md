@@ -40,8 +40,8 @@ are the ones that fill the rows. Prefer 6 when real relations exist: same-vertic
 siblings plus the cross-vertical twin (`website-to-markdown/blocked-sites` with `website-metadata/blocked-sites`).
 
 A vertical planned as a wave can register its landings before they are written: add
-`draft: true` to the entry. Drafts stay out of `USE_CASES` (no card, no route, no
-related link) and are exported as `DRAFT_USE_CASES`, so names, keywords and final
+`draft: true` to the entry, in any vertical's registry. `use-cases.js` keeps drafts out of
+`USE_CASES` (no card, no route, no related link) and exports them as `DRAFT_USE_CASES`, so names, keywords and final
 `related` are decided once. The test fails when a draft already has a page, so remove
 the flag in the same commit that adds the page. While a vertical has a single
 published landing, its `related` holds 3 slugs from other verticals. Switch to the
