@@ -472,10 +472,32 @@ const text = await microlink.text('https://github.com', {
             meta: false
           }
         ],
+        [
+          { markdown: true, data: null, meta: false },
+          { data: { markdown: { attr: 'markdown' } }, meta: false }
+        ],
         [{ markdown: false }, {}]
       ])('%j writes the SDK and CLI of its data rule', (shorthand, rule) => {
         expect(sdkAndCli(shorthand)).toEqual(sdkAndCli(rule))
       })
+
+      test.each([
+        [{ markdown: 'yes' }, 'markdown: "yes"'],
+        [{ markdown: null }, 'markdown: null'],
+        [{ text: ['main'] }, 'text: [\n    "main"\n  ]'],
+        [
+          {
+            markdown: true,
+            data: { markdown: { selector: 'main', attr: 'markdown' } }
+          },
+          'markdown: true'
+        ]
+      ])(
+        '%j stays as written, the request the API rejects',
+        (options, written) => {
+          expect(mqlCode(testUrl, options).JavaScript).toContain(written)
+        }
+      )
 
       test('the URL snippets send the shorthand as written', () => {
         const { cURL, Python } = mqlCode(testUrl, {

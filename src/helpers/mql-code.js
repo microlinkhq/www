@@ -53,20 +53,21 @@ const toShorthandRule = (format, value) => {
 const expandFormatShorthands = options => {
   if (typeof options.function === 'string') return options
   const expanded = { ...options }
-  const data = isOptionObject(options.data) ? { ...options.data } : {}
+  const rules = {}
   for (const format of FORMAT_SHORTHANDS) {
-    if (!Object.hasOwn(expanded, format)) continue
-    const value = expanded[format]
+    const value = options[format]
     if (value === false) {
       delete expanded[format]
       continue
     }
     const rule = toShorthandRule(format, value)
-    if (!rule || Object.hasOwn(data, format)) continue
+    if (!rule || Object.hasOwn(options.data ?? {}, format)) continue
     delete expanded[format]
-    data[format] = rule
+    rules[format] = rule
   }
-  return Object.keys(data).length > 0 ? { ...expanded, data } : expanded
+  return Object.keys(rules).length > 0
+    ? { ...expanded, data: { ...options.data, ...rules } }
+    : expanded
 }
 
 const COLLECTION_METHODS = {
