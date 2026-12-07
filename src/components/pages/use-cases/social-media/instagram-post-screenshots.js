@@ -23,7 +23,7 @@ export const CONTENT = {
     paragraphs: [
       'You need a post as an image: for a moderation archive, a client report, a newsletter or a wall of customer mentions. Capture the post URL from a server and the image shows Instagram’s “See this post in the app” modal on top of the post, or the login page instead of it.',
       'The usual workarounds do not scale. Capturing by hand takes a person per post, and a headless browser signed in to an account gets that account flagged. The official Instagram API is built for professional accounts you own or manage: it needs a Meta app and OAuth tokens, and App Review before it serves anything about accounts you do not manage.',
-      'Every public post also has an embed page, the one Instagram serves to websites that show the post, and it renders without a login. The [Screenshot API](/screenshot) opens that page and, with [full page capture](/docs/api/parameters/screenshot/fullPage), returns the whole card as one image.'
+      'A public post also has an embed page, the one Instagram serves to websites that show the post, and it renders without a login. The [Screenshot API](/screenshot) opens that page and, with [full page capture](/docs/api/parameters/screenshot/fullPage), returns the whole card as one image. An account can turn embeds off, and then the page does not show its posts.'
     ],
     figure: {
       request: {
@@ -189,7 +189,7 @@ const { url, width, height } = await microlink.screenshot(
   cta: {
     headlinePrefix: 'Ready to capture',
     headlineAccent: 'Instagram posts as images',
-    body: 'A clean PNG with the photo, the likes and the caption from the URL of any public post or Reel. Get your free API key and capture your first post today.',
+    body: 'A clean PNG with the photo, the likes and the caption from the URL of a public post or Reel. Get your free API key and capture your first post today.',
     href: '/screenshot',
     label: 'Screenshot a post'
   },
