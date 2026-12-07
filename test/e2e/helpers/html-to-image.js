@@ -121,7 +121,8 @@ describe.skipIf(!API_KEY)('html to image URL', () => {
       const html = `${STANDARDS_MODE}<style>body{margin:0;font-family:{{font}}}</style><body><script>document.body.style.height = ({{height}}) + 'px'</script></body>`
       const bytes = await render(html, FIT, {
         font: '"Open Sans", serif',
-        height: 'getComputedStyle(document.body).fontFamily === \'"Open Sans", serif\' && 1 < 2 ? 140 : 70'
+        height:
+          'getComputedStyle(document.body).fontFamily === \'"Open Sans", serif\' && 1 < 2 ? 140 : 70'
       })
       expect(pngSize(bytes).height).toBe(140)
     },

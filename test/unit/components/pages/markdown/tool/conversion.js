@@ -1,23 +1,30 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import {
+  DEFAULT_MARKDOWN_OPTIONS,
   editHistoryEntry,
   getConversionRequest,
   getHistoryFilename,
   getHistoryOptions,
+  hasNonDefaultOptions,
   prependHistoryEntry,
   removeHistoryEntry,
   stringifyTruncatedResponse,
-  stripNoisyMeta
+  stripNoisyMeta,
+  toSelector
 } from '../../../../../../src/components/pages/markdown/tool/conversion'
 
 const NOW = 1800000000000
 const OPTIONS = {
   url: 'example.com',
   customSelector: '',
+  excludeSelectors: '',
   adblock: true,
   cache: true,
   meta: true,
+  toc: true,
+  images: true,
+  links: true,
   waitForLoad: false
 }
 
@@ -83,6 +90,89 @@ describe('getConversionRequest', () => {
       prerender: true,
       waitUntil: 'load'
     })
+  })
+
+  test('sends the trim options on the markdown rule only when changed', () => {
+    expect(
+      getConversionRequest({
+        ...OPTIONS,
+        excludeSelectors: ' nav, footer, .cookie-banner, ',
+        toc: false,
+        images: false,
+        links: false
+      }).data
+    ).toEqual({
+      markdown: {
+        attr: 'markdown',
+        exclude: 'nav, footer, .cookie-banner',
+        toc: false,
+        images: false,
+        links: false
+      }
+    })
+  })
+
+  test('keeps the trim options next to a selector', () => {
+    expect(
+      getConversionRequest({
+        ...OPTIONS,
+        customSelector: 'main',
+        excludeSelectors: 'pre',
+        toc: false
+      }).data
+    ).toEqual({
+      markdown: {
+        selectorAll: 'main',
+        attr: 'markdown',
+        exclude: 'pre',
+        toc: false
+      }
+    })
+  })
+})
+
+describe('toSelector', () => {
+  test.each([
+    [' nav, footer ', 'nav, footer'],
+    [', nav, footer,', 'nav, footer'],
+    [':is(h1, footer)', ':is(h1, footer)'],
+    ['[data-x="a,b"]', '[data-x="a,b"]'],
+    [' , ', ''],
+    ['.foo\\,', '.foo\\,'],
+    ['.foo\\, ', '.foo\\,'],
+    ['.foo\\ ', '.foo\\ '],
+    ['.foo\\\\,', '.foo\\\\']
+  ])('turns %j into %j', (value, selector) => {
+    expect(toSelector(value)).toBe(selector)
+  })
+})
+
+describe('hasNonDefaultOptions', () => {
+  test('is false for the defaults, ignoring blank text fields', () => {
+    expect(hasNonDefaultOptions(DEFAULT_MARKDOWN_OPTIONS)).toBe(false)
+    expect(
+      hasNonDefaultOptions({
+        ...DEFAULT_MARKDOWN_OPTIONS,
+        excludeSelectors: ' , ',
+        customSelector: ' '
+      })
+    ).toBe(false)
+  })
+
+  test.each([
+    ['toc', false],
+    ['images', false],
+    ['links', false],
+    ['excludeSelectors', 'nav'],
+    ['customSelector', 'main'],
+    ['waitForLoad', true],
+    ['adblock', false],
+    ['cache', false],
+    ['meta', false]
+  ])('is true when %s is %j', (name, value) => {
+    expect(
+      hasNonDefaultOptions({ ...DEFAULT_MARKDOWN_OPTIONS, [name]: value })
+    ).toBe(true)
   })
 })
 
@@ -176,9 +266,13 @@ describe('history', () => {
     const saved = {
       url: 'https://example.com',
       customSelector: 'article',
+      excludeSelectors: 'nav',
       adblock: false,
       cache: false,
       meta: false,
+      toc: false,
+      images: false,
+      links: false,
       waitForLoad: true
     }
     expect(getHistoryOptions(saved)).toEqual(saved)

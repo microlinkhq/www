@@ -29,11 +29,14 @@ const itemList = () =>
 const pageMarkup = () => renderMarkup(<IntegrationsPage />, { url: PAGE_URL })
 
 const cardHrefs = markup =>
-  [...markup.matchAll(/<a[^>]*href="([^"]+)"[^>]*>[\s\S]*?Explore integration/g)].map(
-    ([, href]) => href
-  )
+  [
+    ...markup.matchAll(
+      /<a[^>]*href="([^"]+)"[^>]*>[\s\S]*?Explore integration/g
+    )
+  ].map(([, href]) => href)
 
-const absolute = href => (href.startsWith('http') ? href : `${SITE_ORIGIN}${href}`)
+const absolute = href =>
+  href.startsWith('http') ? href : `${SITE_ORIGIN}${href}`
 
 describe('integrations hub page', () => {
   test('has one h1 named Integrations', () => {

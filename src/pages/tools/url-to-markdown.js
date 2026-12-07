@@ -67,10 +67,12 @@ import { SettingCheckbox } from 'components/pages/screenshot/tool/settings'
 import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
 import { UseCases } from 'components/pages/screenshot/tool/use-cases'
 import {
+  DEFAULT_MARKDOWN_OPTIONS,
   editHistoryEntry,
   getConversionRequest,
   getHistoryFilename,
   getHistoryOptions,
+  hasNonDefaultOptions,
   prependHistoryEntry,
   removeHistoryEntry,
   stringifyTruncatedResponse,
@@ -502,6 +504,21 @@ const MARKDOWN_SETTINGS = [
     hint: 'Returns page metadata (URL, title, description, logo, etc.) alongside the markdown, useful for giving extra context to an LLM'
   },
   {
+    name: 'toc',
+    label: 'Include table of contents',
+    hint: 'Opens the markdown with a list of every heading. Turn it off for LLMs and embeddings, since it repeats each heading'
+  },
+  {
+    name: 'images',
+    label: 'Include images',
+    hint: 'Keeps images in the markdown. Turn it off to keep only the text'
+  },
+  {
+    name: 'links',
+    label: 'Include link URLs',
+    hint: 'Keeps the URL of every link. Turn it off to keep only the link text'
+  },
+  {
     name: 'adblock',
     label: 'Block ads and banners',
     hint: 'Removes ads and cookie banners before extraction'
@@ -560,12 +577,34 @@ const SettingsPopover = ({
                 id='md-selector'
                 label='HTML Selector'
                 hint='Matches every element and joins their markdown.'
-                placeholder='e.g., article'
+                placeholder='e.g., article…'
                 value={options.customSelector}
                 onChange={e =>
                   setOptions(prev => ({
                     ...prev,
                     customSelector: e.target.value
+                  }))}
+                spellCheck={false}
+                autoComplete='off'
+                css={theme({
+                  width: '100%',
+                  fontFamily: 'mono',
+                  fontSize: [1, 1, 0, 0]
+                })}
+              />
+            </Box>
+
+            <Box css={theme({ pt: 3 })}>
+              <Input
+                id='md-exclude'
+                label='Exclude selectors'
+                hint='Removes these elements before conversion. Separate selectors with commas.'
+                placeholder='e.g., nav, footer, .cookie-banner…'
+                value={options.excludeSelectors}
+                onChange={e =>
+                  setOptions(prev => ({
+                    ...prev,
+                    excludeSelectors: e.target.value
                   }))}
                 spellCheck={false}
                 autoComplete='off'
@@ -1067,12 +1106,7 @@ const Omnibar = ({ options, setOptions, onSubmit, isLoading }) => {
   const [showAdvanced, setShowAdvanced] = useState(false)
   const popoverAnchorRef = useRef(null)
 
-  const hasNonDefaultSettings =
-    !options.adblock ||
-    !options.cache ||
-    !options.meta ||
-    options.waitForLoad ||
-    options.customSelector.trim() !== ''
+  const hasNonDefaultSettings = hasNonDefaultOptions(options)
 
   const handleUrlChange = useCallback(
     e => {
@@ -1187,11 +1221,7 @@ const Omnibar = ({ options, setOptions, onSubmit, isLoading }) => {
 const MarkdownTool = () => {
   const [options, setOptions] = useState({
     url: '',
-    customSelector: '',
-    adblock: true,
-    cache: true,
-    meta: true,
-    waitForLoad: false
+    ...DEFAULT_MARKDOWN_OPTIONS
   })
 
   const [isLoading, setIsLoading] = useState(false)
@@ -1722,6 +1752,28 @@ const ProductInformation = () => (
         )
       },
       {
+        question: 'How do I trim the markdown before it goes to an LLM?',
+        answer: (
+          <>
+            <div>
+              In the settings, uncheck <b>Include table of contents</b>,{' '}
+              <b>Include images</b> or <b>Include link URLs</b>. Turning off
+              link URLs keeps the link text. In <b>Advanced options</b>, add{' '}
+              <b>Exclude selectors</b>, such as{' '}
+              <code>nav, footer, .cookie-banner</code>, to remove those elements
+              before conversion.
+            </div>
+            <div>
+              The same options work in the API. See{' '}
+              <Link href='/docs/guides/content-conversion/url-to-markdown#trim-the-markdown'>
+                Trim the Markdown
+              </Link>
+              .
+            </div>
+          </>
+        )
+      },
+      {
         question: 'How does it handle JavaScript-rendered pages?',
         answer: (
           <>
@@ -1910,6 +1962,14 @@ export const Head = () => (
             acceptedAnswer: {
               '@type': 'Answer',
               text: 'Yes. Open Advanced options and enter any HTML selector, for example article, .post-body, or #main-content. All matching elements are joined automatically into one markdown output.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'How do I trim the markdown before it goes to an LLM?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'In the settings, uncheck "Include table of contents", "Include images" or "Include link URLs". Turning off link URLs keeps the link text. In Advanced options, add "Exclude selectors", such as nav, footer, .cookie-banner, to remove those elements before conversion. The same options work in the API.'
             }
           },
           {

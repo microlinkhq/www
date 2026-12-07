@@ -14,13 +14,7 @@ import { Link } from 'components/elements/Link'
 import Caption from 'components/patterns/Caption/Caption'
 import Layout from 'components/patterns/Layout'
 
-import {
-  colors,
-  layout,
-  SECTION_VERTICAL_SPACING,
-  shadows,
-  theme
-} from 'theme'
+import { colors, layout, SECTION_VERTICAL_SPACING, shadows, theme } from 'theme'
 
 const INTEGRATIONS = [
   {
