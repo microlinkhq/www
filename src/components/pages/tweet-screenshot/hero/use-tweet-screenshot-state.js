@@ -16,7 +16,7 @@ export const INVALID_INPUT =
   'Enter the link to a single post, like x.com/user/status/123.'
 export const CAPTURE_EVENT = 'tweet screenshot capture'
 
-const queryOf = (url, theme) => (url ? { url, theme } : {})
+const queryOf = (url, theme) => (url ? { url, theme } : { theme })
 
 const readLocation = () => {
   const params = new URLSearchParams(window.location.search)
@@ -148,7 +148,7 @@ export const useTweetScreenshotState = () => {
   const handleTheme = nextTheme => {
     if (nextTheme === theme) return
     setTheme(nextTheme)
-    if (!currentUrl) return
+    if (!currentUrl) return setQuery({ theme: nextTheme })
     const draft = inputUrl.trim()
     if (draft && postIdOf(draft) !== postIdOf(currentUrl)) return
     submitUrl(currentUrl, nextTheme)
