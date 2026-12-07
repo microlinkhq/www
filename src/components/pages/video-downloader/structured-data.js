@@ -13,7 +13,7 @@ const application = {
   applicationCategory: 'MultimediaApplication',
   operatingSystem: 'Web, Platform-Agnostic',
   keywords:
-    'video downloader, online video downloader, download video from link, download video from url, mp4 downloader, twitter video downloader, x video downloader, facebook video downloader, tiktok video downloader, youtube video downloader',
+    'video downloader, online video downloader, download video from link, download video from url, mp4 downloader, twitter video downloader, x video downloader, facebook video downloader, instagram video downloader, instagram reels downloader, tiktok video downloader, youtube video downloader',
   provider: {
     '@type': 'Organization',
     name: 'Microlink',

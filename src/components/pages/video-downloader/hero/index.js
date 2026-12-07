@@ -2,7 +2,7 @@ import React, { useCallback, useState } from 'react'
 import { theme } from 'theme'
 import { Film, ShieldCheck, Zap } from 'lucide-react'
 import prependHttp from 'prepend-http'
-import { siFacebook, siTiktok, siX, siYoutube } from 'simple-icons'
+import { siFacebook, siInstagram, siTiktok, siX, siYoutube } from 'simple-icons'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
@@ -64,6 +64,7 @@ export const Hero = () => {
       <Caption forwardedAs='h2' css={theme({ pt: [3, 3, 4, 4], px: [4, 0] })}>
         Paste a link from <Platform icon={siX}>X/Twitter</Platform>,{' '}
         <Platform icon={siFacebook}>Facebook</Platform>,{' '}
+        <Platform icon={siInstagram}>Instagram</Platform>,{' '}
         <Platform icon={siTiktok}>TikTok</Platform>,{' '}
         <Platform icon={siYoutube}>YouTube</Platform> or any page with a video.
         Download the original file.
