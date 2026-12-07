@@ -577,7 +577,7 @@ const SettingsPopover = ({
                 id='md-selector'
                 label='HTML Selector'
                 hint='Matches every element and joins their markdown.'
-                placeholder='e.g., article'
+                placeholder='e.g., article…'
                 value={options.customSelector}
                 onChange={e =>
                   setOptions(prev => ({
@@ -599,7 +599,7 @@ const SettingsPopover = ({
                 id='md-exclude'
                 label='Exclude selectors'
                 hint='Removes these elements before conversion. Separate selectors with commas.'
-                placeholder='e.g., nav, footer, .cookie-banner'
+                placeholder='e.g., nav, footer, .cookie-banner…'
                 value={options.excludeSelectors}
                 onChange={e =>
                   setOptions(prev => ({

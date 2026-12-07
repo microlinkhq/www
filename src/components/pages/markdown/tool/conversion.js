@@ -24,7 +24,7 @@ export const toSelector = value => value.replace(RE_EDGE_SEPARATORS, '')
 export const hasNonDefaultOptions = options =>
   Object.entries(DEFAULT_MARKDOWN_OPTIONS).some(([name, value]) =>
     typeof value === 'string'
-      ? toSelector(options[name] ?? '') !== value
+      ? toSelector(options[name]) !== value
       : options[name] !== value
   )
 
