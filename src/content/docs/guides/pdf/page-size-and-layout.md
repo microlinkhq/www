@@ -36,7 +36,7 @@ Use `pdf.width` and `pdf.height` when you need an exact custom page size rather 
 
 <Figcaption>Custom dimensions are useful for receipts, certificates, labels, or any non-standard document size.</Figcaption>
 
-The values accept CSS units such as `px`, `in`, `cm`, and `mm`.
+The values accept CSS units such as `px`, `in`, `cm`, `mm`, `pt`, and `pc`.
 
 ## Choose format vs custom size
 
