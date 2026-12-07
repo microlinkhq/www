@@ -143,6 +143,7 @@ export const useTweetScreenshotState = () => {
     if (event.key !== 'Escape') return
     skipBlurRef.current = true
     setInputUrl(currentUrl)
+    setInputError('')
     event.target.blur()
   }
 
