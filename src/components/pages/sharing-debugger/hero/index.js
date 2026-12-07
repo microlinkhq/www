@@ -117,6 +117,7 @@ export const Hero = () => {
           trimmedInput &&
           currentAnalyzedUrl &&
           prependHttp(trimmedInput) === prependHttp(currentAnalyzedUrl)
+        const resultLogo = inputMatchesResult ? metadata?.logo?.url : undefined
 
         return (
           <Box as='section' id='hero'>
@@ -162,11 +163,9 @@ export const Hero = () => {
                       }}
                       iconComponent={
                         <InputIcon.Microlink
-                          src={
-                            inputMatchesResult ? metadata?.logo?.url : undefined
-                          }
+                          src={resultLogo}
                           url={
-                            trimmedInput ? prependHttp(trimmedInput) : undefined
+                            resultLogo ? prependHttp(trimmedInput) : undefined
                           }
                         />
                       }
