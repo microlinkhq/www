@@ -186,7 +186,7 @@ The same call on a post from each network, with an API key:
 | YouTube | `youtube.com/watch?v=aqz-KE-bpKQ` | Blender | YouTube | 1278×720 |
 | LinkedIn | `linkedin.com/posts/williamhgates_…` | Bill Gates | LinkedIn | 640×360 |
 
-Every one returned `title`, `description`, `date` and the canonical `url` as well. A deleted post does not return an error: the request succeeds with the post fields empty, so check `author` before you store a result. Each network has its own guide with the fields it returns and the ones it does not, in the <Link href='/use-cases/social-media' children='social media use cases' />.
+Every one returned `title`, `description`, `date` and the canonical `url` as well. A deleted post does not return an error: the request succeeds, with empty fields or placeholder values such as a generic page title. The check that tells a real post apart depends on the network, and each one has its own guide with that check, the fields it returns and the ones it does not, in the <Link href='/use-cases/social-media' children='social media use cases' />.
 
 ## What's next
 
