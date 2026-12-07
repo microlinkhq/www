@@ -69,9 +69,8 @@ export const stripNoisyMeta = md => {
 
 export const getConversionRequest = options => {
   const selectorAll = toSelector(options.customSelector)
-  const dataRule = selectorAll
-    ? { selectorAll, attr: 'markdown', ...getTrimOptions(options) }
-    : { attr: 'markdown', ...getTrimOptions(options) }
+  const markdownRule = { attr: 'markdown', ...getTrimOptions(options) }
+  const dataRule = selectorAll ? { selectorAll, ...markdownRule } : markdownRule
 
   const mqlOpts = {
     meta: options.meta,
