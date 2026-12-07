@@ -146,7 +146,7 @@ export const CONTENT = {
       {
         kicker: 'More than LinkedIn',
         title: 'The same server reads the rest of the web.',
-        body: 'The tools are not built for one site. The agent that reads a profile can open the company’s own website, turn an article into Markdown, take a screenshot or generate a PDF, with the same key and the same cache, and repeated requests do not count against your quota.',
+        body: 'The tools are not built for one site. The agent that reads a profile can open the company’s own website, turn an article into Markdown, take a screenshot or generate a PDF, with the same key and the same cache, and cache hits do not count against your quota.',
         note: 'When not to: people search, Sales Navigator, emails or phone numbers, connection lists, a full post history, or any action on LinkedIn such as posting, messaging or applying. Each call reads one public URL. For YouTube, Instagram, TikTok and X, see the [social media MCP server](/use-cases/social-media/social-media-mcp).'
       }
     ]

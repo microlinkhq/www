@@ -153,7 +153,7 @@ const { url, width, height } = await microlink.screenshot(
       {
         kicker: 'Hosted image',
         title: 'A PNG on a CDN, not a browser to run.',
-        body: 'The response carries the URL of the image with its width and height. There is no browser to keep alive, and repeated requests for the same post are served from cache without counting against your quota.',
+        body: 'The response carries the URL of the image with its width and height. There is no browser to keep alive, and a repeated request for the same post within the cache window (24 hours by default) is served from cache, which does not count against your quota.',
         note: 'When not to: Stories, profiles, private posts or the video of a Reel. This call captures one public post or Reel as a still image. To read the numbers as data, [scrape the Instagram profile](/use-cases/social-media/instagram-profile-scraper) or the post instead.'
       }
     ]
