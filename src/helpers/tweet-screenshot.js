@@ -73,9 +73,14 @@ const isCropped = ({ width, height } = {}) =>
   height > 0 &&
   !(width === UNCROPPED.width && height === UNCROPPED.height)
 
+export const IMAGE_NOT_LOADED = 'The screenshot did not load. Try again.'
+
+const isMeasured = ({ width, height } = {}) => width > 0 && height > 0
+
 export const toScreenshotResult = (data = {}, { id, theme }, size = {}) => {
   const text = typeof data.post === 'string' ? data.post.trim() : ''
   const image = data.screenshot?.url
+  if (image && !text && !isMeasured(size)) throw new Error(IMAGE_NOT_LOADED)
   if (!image || !(text || isCropped(size))) return { id, theme, found: false }
   return { id, theme, found: true, image, ...authorOf(text), ...size }
 }

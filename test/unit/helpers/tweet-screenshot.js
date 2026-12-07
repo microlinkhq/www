@@ -2,6 +2,7 @@ import { describe, expect, test, vi } from 'vitest'
 
 import {
   CARD_TEXT,
+  IMAGE_NOT_LOADED,
   REQUEST_OPTIONS,
   downloadScreenshot,
   embedUrlOf,
@@ -117,11 +118,6 @@ describe('toScreenshotResult', () => {
       { post: '  \n ', screenshot: { url: IMAGE } },
       uncropped
     ],
-    [
-      'no card and an unmeasured image',
-      { post: null, screenshot: { url: IMAGE } },
-      {}
-    ],
     ['a missing image', { post: CARD }, card],
     ['an empty payload', undefined, undefined]
   ])('reports a deleted post for %s', (_, data, size) => {
@@ -129,6 +125,12 @@ describe('toScreenshotResult', () => {
       ...post,
       found: false
     })
+  })
+
+  test('reports a failed capture, not a deleted post, when the image did not load', () => {
+    expect(() =>
+      toScreenshotResult({ post: null, screenshot: { url: IMAGE } }, post, {})
+    ).toThrow(IMAGE_NOT_LOADED)
   })
 })
 
