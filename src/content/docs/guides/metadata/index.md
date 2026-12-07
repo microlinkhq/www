@@ -144,9 +144,9 @@ Throughout this guide, <ProBadge /> marks the features that need an API key, the
 
 See the <Link href='/docs/api/basics/authentication' children='authentication' /> and <Link href='/docs/api/basics/rate-limit' children='rate limit' /> docs for details.
 
-## Social media URLs <ProBadge />
+## Social media URLs
 
-The link to a public post works like any other URL. Instagram, X, TikTok and LinkedIn need the <Link href='/docs/api/parameters/proxy' children='proxy' />, which comes with any API key, the free one included. Requests to those networks without a key fail.
+The link to a public post works like any other URL. Instagram, X, TikTok and LinkedIn can block automated requests. Without a key, a blocked request fails. With any API key, the free one included, the <Link href='/docs/api/parameters/proxy' children='proxy' /> retries it, so use one for these networks.
 
 <MultiCodeEditorInteractive
   height={220}
