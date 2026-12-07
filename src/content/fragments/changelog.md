@@ -1,5 +1,20 @@
 ### December 2026
 
+- [Microlink Tools](/tools/video-downloader): The [video downloader](/tools/video-downloader) names the sites it reads: X, Facebook, TikTok, YouTube and Instagram.
+- [Microlink API](/docs/api/parameters/video): [video](/docs/api/parameters/video) reads YouTube videos behind the bot wall and rate-limited Instagram reels.
+- [Microlink API](/docs/api/parameters/pdf/margin): A PDF [margin](/docs/api/parameters/pdf/margin), [width](/docs/api/parameters/pdf/width) or [height](/docs/api/parameters/pdf/height) that leaves no room to print fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
+- [Microlink API](/docs/api/parameters/viewport): Documented a [deviceScaleFactor](/docs/api/parameters/viewport) below 1 for thumbnails.
+- [Microlink API](/docs/api/parameters/markdown#chunk-for-embeddings): [markdown](/docs/api/parameters/markdown#chunk-for-embeddings) takes `chunk` to split the Markdown into chunks for embeddings. The SDK and CLI send it too.
+- [Microlink Tools](/tools/url-to-markdown): [URL to Markdown](/tools/url-to-markdown) can drop the table of contents, images, link URLs and any selector you exclude.
+- [Microlink](/editor): The [editor](/editor) adds templates for agents: page state, structured data, page outline and technology signals.
+- [Metascraper v5.59](https://metascraper.js.org): Image detection skips tracking beacons, placeholders and hidden images. Amazon reads the main product image first.
+- [Microlink API](/docs/api/parameters/screenshot/type): [screenshot.type](/docs/api/parameters/screenshot/type) takes `webp`. The SDK and CLI accept it too.
+- [Microlink API](/docs/api/parameters/meta): `meta: false` keeps the [video](/docs/api/parameters/video), [audio](/docs/api/parameters/audio) or [iframe](/docs/api/parameters/iframe) you ask for.
+- [Microlink](/integrations): Added the [integrations](/integrations) hub.
+- [Microlink API](/docs/api/parameters/video): [video](/docs/api/parameters/video) reads TikTok videos. The docs explain how long signed video URLs last.
+- [Microlink Tools](/tools/html-to-image): [HTML to image](/tools/html-to-image) gives an image URL that renders on demand, with `{{variables}}` set from the query.
+- [Microlink](/alternative): Added [RenderKit](/alternative/renderkit), [LinkPreview.net](/alternative/linkpreview) and [OpenGraph.io](/alternative/opengraph) alternatives.
+- [Microlink API](/docs/api/parameters/screenshot/clip): Documented [screenshot.clip](/docs/api/parameters/screenshot/clip). An invalid clip fails with `EINVALQUERY`, and the response reports the clipped image size.
 - [Microlink API](/docs/api/basics/format): The [response format](/docs/api/basics/format) page documents every response shape.
 - [Microlink API](/docs/api/parameters/pdf/headerTemplate): Documented PDF [headerTemplate](/docs/api/parameters/pdf/headerTemplate), [footerTemplate](/docs/api/parameters/pdf/footerTemplate), [displayHeaderFooter](/docs/api/parameters/pdf/displayHeaderFooter) and [preferCSSPageSize](/docs/api/parameters/pdf/preferCSSPageSize).
 - [Microlink API](/docs/api/parameters/markdown): Added the [markdown](/docs/api/parameters/markdown) and [text](/docs/api/parameters/text) query parameters, shorthands for their data rules.
