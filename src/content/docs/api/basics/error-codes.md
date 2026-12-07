@@ -12,15 +12,17 @@ import { Type } from 'components/markdown/Type'
 
 import ProBadge from 'components/patterns/ProBadge/ProBadge'
 
-Microlink API considers an unexpected situation any request performed on which [status](/docs/api/basics/format#status) is different from <Type children="'success'"/>.
+A request fails when its [status](/docs/api/basics/format#status) is <Type children="'fail'"/>.
 
 When this happens, the response payload includes some useful information in order to determine the root cause of the problem:
 
-- `id`: The unique identifier associated with the request.
 - `code`: The error code that represents the final request state.
-- `message`: A brief explanantion about why the error happened.
+- `message`: A brief explanation about why the error happened.
+- `data`: When present, the details of the error, keyed by the parameter it is about.
 - `more`: A link pointing this documentation.
-- `report`: A link for reporting the problem directly to us.
+- `report`: When present, a link for reporting the problem directly to us.
+
+A response from the API carries its request id in the `x-request-id` header; send it to us to make the request possible to reproduce.
 
 If you are experience any of these errors are you not sure how to proceed, please feel free to [reach us](mailto:hello@microlink.io).
 
@@ -193,6 +195,18 @@ The target is XML or another document whose tags do not close the way HTML expec
 
 Request the file directly, or pass a page that is HTML.
 
+## EIMAGESIZE
+
+**Message**
+
+The screenshot would be larger than its image format can hold.
+
+**Solution**
+
+A WebP image holds at most 16,383 pixels a side. The [screenshot](/docs/api/parameters/screenshot) asked for with [type](/docs/api/parameters/screenshot/type) `webp` would be taller or wider than that, which happens with a [fullPage](/docs/api/parameters/screenshot/fullPage) capture of a long page, or with a wide [viewport](/docs/api/parameters/viewport), [clip](/docs/api/parameters/screenshot/clip) or [element](/docs/api/parameters/screenshot/element).
+
+Use `png` or `jpeg`, or capture a smaller area: a lower [deviceScaleFactor](/docs/api/parameters/viewport), a narrower `viewport`, a smaller `clip` or `element`, or no `fullPage`.
+
 ## EINVALURL
 
 **Message**
@@ -304,6 +318,8 @@ The `pdf.scale` query parameter must be between 0.1 and 2.
 A query parameter was rejected. Drop it, or pass a value the API accepts.
 
 Unknown [proxy.location](/docs/api/parameters/proxy/location) country codes are also rejected.
+
+A [pdf.headerTemplate](/docs/api/parameters/pdf/headerTemplate) or [pdf.footerTemplate](/docs/api/parameters/pdf/footerTemplate) that Chromium cannot print, such as one with a `<link rel="stylesheet">` tag, is also rejected. Put its CSS in a `<style>` tag.
 
 [detach](/docs/api/parameters/detach) is rejected when combined with [force](/docs/api/parameters/force), when the URL and request headers are too large to queue, or on an endpoint that does not support it.
 

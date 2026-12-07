@@ -15,6 +15,11 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
 import {
+  PROXY_LOCATION_COUNTRIES,
+  SCREENSHOT_PROXY_FEATURE,
+  SCREENSHOT_PROXY_NOTE
+} from 'helpers/screenshot-proxy'
+import {
   benchmarkClaims,
   formatDuration
 } from 'components/patterns/SpeedSection/claims'
@@ -257,10 +262,10 @@ const COMPARISON_DATA = [
   { feature: 'Metadata extraction\u00a0(JSON)', microlink: true, urlbox: true },
   { feature: 'Video\u00a0output', microlink: true, urlbox: 'Ultra+' },
   {
-    feature: 'Built\u2011in rotating\u00a0proxy',
+    feature: SCREENSHOT_PROXY_FEATURE,
     microlink: true,
     urlbox: 'Paid add\u2011on',
-    note: 'Urlbox sells managed proxies through its pov option, billed at 2× to 50× the\u00a0render.'
+    note: `${SCREENSHOT_PROXY_NOTE} Urlbox sells managed proxies through its pov option, billed at 2× to 50× the\u00a0render.`
   },
   {
     feature: 'Antibot and CAPTCHA (30+\u00a0providers)',
@@ -382,14 +387,17 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '05',
-    title: 'Proxy and antibot\u00a0built\u2011in',
+    title: 'A managed proxy on every API\u00a0key',
     description: (
       <>
-        Microlink <b>rotates proxies automatically</b> and detects{' '}
-        <b>30+&nbsp;antibot and CAPTCHA providers</b> (Cloudflare, DataDome,
-        Akamai
-        {'\u2026'}) when a target blocks the request, at no extra cost. Urlbox
-        sells managed proxies as a paid add&#8209;on billed per&nbsp;render.
+        Set{' '}
+        <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
+        and Microlink routes the capture through a proxy in one of{' '}
+        {PROXY_LOCATION_COUNTRIES} countries, or set{' '}
+        <Link href='/docs/api/parameters/proxy/url'>proxy.url</Link> for your
+        own server, on every API key, free included, at the standard request
+        price. Urlbox sells managed proxies as a paid add&#8209;on billed
+        per&nbsp;render.
       </>
     )
   },

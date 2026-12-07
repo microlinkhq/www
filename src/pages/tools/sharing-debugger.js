@@ -282,8 +282,8 @@ const FAQ_QUESTIONS = [
 
 export const Head = () => (
   <Meta
-    title='Sharing Debugger Tool: Free Open Graph & Meta Tags Validator'
-    description='Validate Open Graph, Twitter Cards, JSON-LD, and meta tags for any URL. Preview how your links appear on Facebook, WhatsApp, X, LinkedIn, and Slack.'
+    title='Sharing Debugger for Facebook, X and LinkedIn Link Previews'
+    description='A free alternative to the Facebook Sharing Debugger. Check Open Graph, Twitter Cards and JSON-LD for any URL and preview the link on Facebook, WhatsApp, X, LinkedIn and Slack.'
     noSuffix
     schemaType='SoftwareApplication'
     structured={[

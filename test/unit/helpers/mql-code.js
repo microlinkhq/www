@@ -1,3 +1,4 @@
+import { runInNewContext } from 'node:vm'
 import { expect, test, describe } from 'vitest'
 import { mqlCode, sdkPreamble } from '../../../src/helpers/mql-code'
 
@@ -1042,6 +1043,32 @@ const data = await microlink.screenshot('https://github.com')`)
         "function=%60%23%7Ba%7D%60%20%22%24b%22%20'c'%20%5Cd%20%26%20e%25%21%0A"
       )
     })
+
+    test.each([
+      ['a line break', 'a\nb'],
+      ['a backslash', 'a\\s+b'],
+      ['both quotes and a backslash', 'it\'s "\\d"'],
+      ['a carriage return', 'a\r\nb'],
+      ['a lone carriage return', 'a\rb'],
+      ['a line separator', 'a\u2028b'],
+      ['a paragraph separator', 'a\u2029b'],
+      [
+        'a script with all of them',
+        'x.replace(/{{\\s*(\\w+)\\s*}}/g, k => \'\\n\' + k)\n.then(y => "y")'
+      ]
+    ])(
+      'a JavaScript option with %s evaluates back to the same string',
+      (_, value) => {
+        const { JavaScript } = mqlCode(testUrl, {
+          screenshot: true,
+          scripts: value
+        })
+        const literal = JavaScript.match(
+          /microlink\.screenshot\([^,]+, (\{[\s\S]*\})\)$/
+        )[1]
+        expect(runInNewContext(`(${literal})`).scripts).toBe(value)
+      }
+    )
 
     test.each([
       ['Python', 'a "b"', "'''a \"b\"'''"],

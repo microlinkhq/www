@@ -1,5 +1,8 @@
 import { ACCOUNT_ERROR_CODE } from './session-request'
 
+export const HTML_TOO_LARGE_CODE = 'EHTMLTOOLARGE'
+export const HTML_RENDER_FAILED_CODE = 'EHTMLRENDER'
+
 const ERROR_META = {
   EANIMATEDSCREENSHOT: {
     title: 'Animated screenshot needs more time',
@@ -13,8 +16,14 @@ const ERROR_META = {
   ETIMEOUT: { title: 'Request timed out', showRetry: true },
   EFATAL: { title: 'Processing failed', showRetry: true },
   EGOOGLELINK: { title: 'Google link not resolved', showRetry: true },
+  [HTML_TOO_LARGE_CODE]: { title: 'HTML too large', showRetry: false },
+  [HTML_RENDER_FAILED_CODE]: {
+    title: 'HTML could not be rendered',
+    showRetry: true
+  },
   EPDFTOOLARGE: { title: 'Document too large', showRetry: false },
   EPAGERANGE: { title: 'Page range not found', showRetry: false },
+  EIMAGESIZE: { title: 'Screenshot too large for WebP', showRetry: false },
   EPROXYNEEDED: { title: 'Antibot detected', showRetry: false },
   EUNREACHABLE: { title: 'URL did not respond', showRetry: false },
   EMPTY_MARKDOWN: {

@@ -33,7 +33,7 @@ Product use cases live under a vertical hub and are rendered by the shared
 `related` holds exactly 3 or exactly 6 slugs, at least one from the same vertical, never
 itself. They render as the same `UseCaseCard` grid as `/use-cases`, so those two counts
 are the ones that fill the rows. Prefer 6 when real relations exist: same-vertical
-siblings plus the cross-vertical twin (`blocked-sites` with `built-in-proxy`).
+siblings plus the cross-vertical twin (`website-to-markdown/blocked-sites` with `website-metadata/blocked-sites`).
 
 2. Content module `src/components/pages/use-cases/<vertical>/<intent>.js` exporting
 `CONTENT`. It must stay import-free (strings, arrays, objects only) so

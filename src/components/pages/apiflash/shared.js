@@ -10,6 +10,11 @@ import {
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import {
+  PROXY_LOCATION_COUNTRIES,
+  SCREENSHOT_PROXY_FEATURE,
+  SCREENSHOT_PROXY_NOTE
+} from 'helpers/screenshot-proxy'
 import { benchmarkClaims } from 'components/patterns/SpeedSection/claims'
 import {
   formatPerThousand,
@@ -172,7 +177,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink handle bot-protected pages better than ApiFlash?',
-    text: 'ApiFlash says some strict bot protections may still block access and recommends supplying your own proxy through the proxy parameter. Proxy sourcing and tuning stay on you. Microlink includes a built-in proxy layer plus detection for 30+ antibot and CAPTCHA providers on every\u00a0request.'
+    text: `Not on its own. ApiFlash says some strict bot protections may still block access and recommends supplying your own proxy through the proxy parameter. A Microlink screenshot also goes through a proxy only when you ask: proxy.location routes the capture through a proxy in one of ${PROXY_LOCATION_COUNTRIES} countries with no proxy account of your own, and proxy.url takes your own server. Both work on every API key, free\u00a0included.`
   },
   {
     question:
@@ -194,8 +199,6 @@ export const SERVICE_COLORS = {
 
 const ENTERPRISE_PLAN = 'Enterprise plan'
 
-const PROXY_COUNTRIES = 181
-
 const COMPARISON_DATA = [
   {
     feature: 'Free\u00a0plan',
@@ -207,12 +210,7 @@ const COMPARISON_DATA = [
     microlink: 'No rate limit on paid\u00a0plans',
     apiflash: `${PRICING_FACTS.competitorRateLimit}/s, burst\u00a0${PRICING_FACTS.competitorBurst}`
   },
-  {
-    feature: 'WebP\u00a0output',
-    note: 'Microlink renders PNG or JPEG, and its CDN serves WebP to devices that support\u00a0it.',
-    microlink: 'Automatic via\u00a0CDN',
-    apiflash: true
-  },
+  { feature: 'WebP\u00a0output', microlink: true, apiflash: true },
   { feature: 'PDF\u00a0generation', microlink: true, apiflash: false },
   {
     feature: 'Video output\u00a0(MP4)',
@@ -228,15 +226,15 @@ const COMPARISON_DATA = [
   { feature: 'Signed request\u00a0URLs', microlink: true, apiflash: false },
   { feature: 'S3 direct\u00a0upload', microlink: false, apiflash: true },
   {
-    feature: 'Built\u2011in rotating\u00a0proxy',
-    note: 'ApiFlash lists managed proxies on its custom Enterprise\u00a0plan.',
+    feature: SCREENSHOT_PROXY_FEATURE,
+    note: `${SCREENSHOT_PROXY_NOTE} ApiFlash lists managed proxies on its custom Enterprise\u00a0plan.`,
     microlink: true,
     apiflash: ENTERPRISE_PLAN
   },
   {
     feature: 'Proxy IP\u00a0geolocation',
     note: 'Microlink proxy.location takes any of 181 ISO country codes on every API key, free included. ApiFlash sets the proxy country on\u00a0Enterprise.',
-    microlink: `${PROXY_COUNTRIES}\u00a0countries`,
+    microlink: `${PROXY_LOCATION_COUNTRIES}\u00a0countries`,
     apiflash: ENTERPRISE_PLAN
   },
   {
@@ -320,14 +318,18 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '04',
-    title: 'Built for blocked\u00a0pages',
+    title: 'A managed proxy on every API\u00a0key',
     description: (
       <>
         ApiFlash documents a BYO&#8209;proxy approach when stricter bot
-        protection gets in the way. Microlink includes a{' '}
-        <b>built&#8209;in proxy layer</b> and detection for{' '}
-        <b>30+ antibot and CAPTCHA providers</b> so protected pages need less
-        infrastructure around&nbsp;them.
+        protection gets in the way, and lists managed proxies on its custom
+        Enterprise plan. On Microlink, set{' '}
+        <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
+        and the capture goes through a proxy in one of{' '}
+        {PROXY_LOCATION_COUNTRIES} countries, or set{' '}
+        <Link href='/docs/api/parameters/proxy/url'>proxy.url</Link> for your
+        own server. Both work on every API key, free included, and you opt in
+        per&nbsp;request.
       </>
     )
   },
@@ -374,11 +376,6 @@ const HONESTY_ITEMS = [
     title: 'AWS Lambda + isolated Chrome\u00a0model',
     description:
       'ApiFlash runs on AWS Lambda and says each screenshot gets a brand\u2011new isolated Chrome instance that is destroyed after capture. No cookies, cache, or session state carry over from one capture to the\u00a0next.'
-  },
-  {
-    title: 'WebP files from the\u00a0API',
-    description:
-      'ApiFlash returns PNG, JPEG, or WebP from the capture call. Microlink renders PNG or JPEG and serves WebP only through its CDN, to devices that support\u00a0it.'
   }
 ]
 
@@ -422,7 +419,7 @@ export const COMPARISON = {
   caption: (
     <>
       ApiFlash facts come from its public site and docs. Rows where it does
-      more, S3 upload and WebP files, are listed&nbsp;too.
+      more, such as S3 upload, are listed&nbsp;too.
     </>
   ),
   columns: ['Microlink', 'ApiFlash'],
@@ -437,6 +434,6 @@ export const HONESTY = {
       When <GradientText>ApiFlash</GradientText> is the better&nbsp;pick.
     </>
   ),
-  caption: `S3 export, a $${PRICING_FACTS.competitorLitePrice} entry plan, a fresh Chrome per capture, and WebP files straight from the${NBSP}API.`,
+  caption: `S3 export, a $${PRICING_FACTS.competitorLitePrice} entry plan, and a fresh Chrome per${NBSP}capture.`,
   items: HONESTY_ITEMS
 }

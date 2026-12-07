@@ -16,8 +16,8 @@ The image is uploaded to the Microlink CDN and cached according to [ttl](/docs/a
 ## Options
 
 - [fullPage](/docs/api/parameters/screenshot/fullPage) `<boolean>`: captures the entire scrollable page instead of the visible viewport (default: `false`).
-- [type](/docs/api/parameters/screenshot/type) `<string>`: the image format, `'png'` or `'jpeg'` (default: `'png'`).
-- [quality](/docs/api/parameters/screenshot/quality) `<number>`: the JPEG compression quality, from `0` to `100`; only applied when type is `'jpeg'` (default: `80`).
+- [type](/docs/api/parameters/screenshot/type) `<string>`: the image format, `'png'`, `'jpeg'` or `'webp'` (default: `'png'`).
+- [quality](/docs/api/parameters/screenshot/quality) `<number>`: the JPEG or WebP compression quality, from `0` to `100`; only applied when type is `'jpeg'` or `'webp'` (default: `80`).
 - [element](/docs/api/parameters/screenshot/element) `<string>`: captures only the DOM element matching the CSS selector, waiting for it to be visible.
 - [omitBackground](/docs/api/parameters/screenshot/omitBackground) `<boolean>`: omits the default white background, producing transparent captures (default: `false`).
 - [overlay](/docs/api/parameters/screenshot/overlay) `<object>`: composes the capture over a `browser` frame (`'light'` or `'dark'`) and a `background` color, gradient, or image URL.

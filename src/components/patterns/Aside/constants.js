@@ -290,7 +290,13 @@ const ROUTES_API = [
       },
       {
         name: 'detach',
-        href: '/docs/api/parameters/detach'
+        href: '/docs/api/parameters/detach',
+        posts: [
+          {
+            name: 'webhook',
+            href: '/docs/api/parameters/detach/webhook'
+          }
+        ]
       },
       {
         name: 'device',
@@ -343,6 +349,10 @@ const ROUTES_API = [
         href: '/docs/api/parameters/javascript'
       },
       {
+        name: 'markdown',
+        href: '/docs/api/parameters/markdown'
+      },
+      {
         name: 'mediaType',
         href: '/docs/api/parameters/mediaType'
       },
@@ -363,8 +373,20 @@ const ROUTES_API = [
         href: '/docs/api/parameters/pdf',
         posts: [
           {
+            name: 'displayHeaderFooter',
+            href: '/docs/api/parameters/pdf/displayHeaderFooter'
+          },
+          {
+            name: 'footerTemplate',
+            href: '/docs/api/parameters/pdf/footerTemplate'
+          },
+          {
             name: 'format',
             href: '/docs/api/parameters/pdf/format'
+          },
+          {
+            name: 'headerTemplate',
+            href: '/docs/api/parameters/pdf/headerTemplate'
           },
           {
             name: 'height',
@@ -381,6 +403,10 @@ const ROUTES_API = [
           {
             name: 'pageRanges',
             href: '/docs/api/parameters/pdf/pageRanges'
+          },
+          {
+            name: 'preferCSSPageSize',
+            href: '/docs/api/parameters/pdf/preferCSSPageSize'
           },
           {
             name: 'scale',
@@ -427,6 +453,10 @@ const ROUTES_API = [
             href: '/docs/api/parameters/screenshot/animated'
           },
           {
+            name: 'clip',
+            href: '/docs/api/parameters/screenshot/clip'
+          },
+          {
             name: 'codeScheme',
             href: '/docs/api/parameters/screenshot/codeScheme'
           },
@@ -471,6 +501,10 @@ const ROUTES_API = [
       {
         name: 'staleTtl',
         href: '/docs/api/parameters/staleTtl'
+      },
+      {
+        name: 'text',
+        href: '/docs/api/parameters/text'
       },
       {
         name: 'timeout',

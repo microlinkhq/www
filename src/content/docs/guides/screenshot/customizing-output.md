@@ -1,6 +1,6 @@
 ---
 title: 'Screenshot: Customizing output'
-description: 'Control what your Microlink screenshot captures and how it looks. Full-page mode, element targeting, format selection, transparent backgrounds, browser overlays, and code themes.'
+description: 'Control what your Microlink screenshot captures and how it looks. Full-page mode, element targeting, region clipping, format selection, transparent backgrounds, browser overlays, and code themes.'
 ---
 
 import { Figcaption } from 'components/markdown/Figcaption'
@@ -29,9 +29,19 @@ Use `screenshot.element` with a CSS selector to crop the output to one DOM node:
 
 This is the best option for widgets, charts, hero sections, pricing tables, or embedded components. Unlike `scroll`, which repositions the viewport, `element` changes the captured area itself.
 
+## Capturing a region
+
+Use `screenshot.clip` to capture a rectangle of the page, given as `{ x, y, width, height }` in CSS pixels from the top-left corner of the page:
+
+<MultiCodeEditorInteractive height={250} mqlCode={{ url: 'https://microlink.io', screenshot: { clip: { x: 0, y: 600, width: 1280, height: 480 } }, meta: false }} />
+
+<Figcaption>The rectangle can start below the first screen: the position is measured on the page, not the browser window.</Figcaption>
+
+Reach for it when you know the coordinates, such as a fixed banner slot or a band of a long page. When the area is a DOM node, `element` finds it for you. `clip` cannot be combined with `fullPage`, `element` or `animated`. See the <Link href='/docs/api/parameters/screenshot/clip' children='clip reference' /> for the limits.
+
 ## Output format
 
-PNG is the default. Switch to JPEG when you care more about file size than lossless quality or transparency:
+PNG is the default. Switch to JPEG when you care more about file size than lossless quality or transparency, or to WebP for a smaller file that keeps transparency:
 
 <MultiCodeEditorInteractive height={220} mqlCode={{ url: 'https://github.com/microlinkhq', screenshot: { type: 'jpeg' }, meta: false }} />
 
@@ -41,8 +51,9 @@ PNG is the default. Switch to JPEG when you care more about file size than lossl
 |--------|----------|:------------:|
 | `png`  | Lossless quality, transparent backgrounds | Yes |
 | `jpeg` | Smaller file size, photos | No |
+| `webp` | Smaller file size with transparency | Yes |
 
-With JPEG, set <Link href='/docs/api/parameters/screenshot/quality' children='screenshot.quality' /> (`0`–`100`, default `80`) to trade file size for visual fidelity:
+With JPEG or WebP, set <Link href='/docs/api/parameters/screenshot/quality' children='screenshot.quality' /> (`0`–`100`, default `80`) to trade file size for visual fidelity:
 
 <MultiCodeEditorInteractive height={230} mqlCode={{ url: 'https://github.com/microlinkhq', screenshot: { type: 'jpeg', quality: 50 }, meta: false }} />
 

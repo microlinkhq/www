@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Screenshot a website from another country, as locals see it',
     intro:
-      'To screenshot a website from another country, the request has to come from there. Prices, availability, legal notices and even the language change with the visitor’s location, so ad verification, price monitoring, localization QA and compliance checks all need the regional version of a page. [proxy.location](/docs/api/parameters/proxy/location) pins the exit country of the built-in proxy with a two-letter code.',
+      'To screenshot a website from another country, the request has to come from there. Prices, availability, legal notices and even the language change with the visitor’s location, so ad verification, price monitoring, localization QA and compliance checks all need the regional version of a page. [proxy.location](/docs/api/parameters/proxy/location) routes the capture through a proxy in the country you pick with a two-letter code.',
     cta: { label: 'Start with the Screenshot API', href: '/screenshot' }
   },
   problem: {
@@ -105,7 +105,7 @@ export const CONTENT = {
         kicker: 'Verifiable',
         title: 'geolocation.microlink.io shows the country the target sees.',
         body: 'Before capturing a thousand pages, capture the geolocation endpoint with the same proxy.location. It echoes the exit IP and country, so a misconfigured code is caught in one request.',
-        note: 'When not to: if the page localizes only from the browser language, a forwarded Accept-Language header is enough and needs no country. If the site blocks automation altogether, start with the [built-in proxy recipe](/use-cases/website-screenshot/built-in-proxy).'
+        note: 'When not to: if the page localizes only from the browser language, a forwarded Accept-Language header is enough and needs no country. If the site blocks automation altogether, route the capture through a proxy you choose with [proxy.url](/use-cases/proxy/bring-your-own-proxy).'
       }
     ]
   },

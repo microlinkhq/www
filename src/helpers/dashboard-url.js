@@ -77,6 +77,9 @@ export const PATH_PRODUCTS = {
     '/docs/api/parameters/insights',
     '/alternative/embedly',
     '/alternative/iframely',
+    '/alternative/renderkit',
+    '/alternative/linkpreview',
+    '/alternative/opengraph',
     '/alternative/context-dev',
     '/alternative/clearbit'
   ],
@@ -159,6 +162,7 @@ export const dashboardParams = ({
 
   const params = [
     ['from', landing],
+    ['ref', attribution ? attribution.referrer_host : undefined],
     ['product', resolvedProduct],
     ...UTM_KEYS.map(key => [key, utms[key]]),
     ['cta', cta],

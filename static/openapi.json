@@ -152,10 +152,30 @@
             "required": false,
             "description": "Queue a request and collect it later. detach answers 202 pending, runs it in the background for 5 minutes, and returns the result when you send it again.",
             "schema": {
-              "type": "boolean"
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              ]
             },
             "externalDocs": {
               "url": "https://microlink.io/docs/api/parameters/detach"
+            }
+          },
+          {
+            "name": "detach.webhook",
+            "in": "query",
+            "required": false,
+            "description": "Have the API post the result of a detached request to your https URL, signed with your API key, instead of sending the request again to collect it. Requires an API key (free plan included).",
+            "schema": {
+              "type": "string"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/detach/webhook"
             }
           },
           {
@@ -328,6 +348,26 @@
             }
           },
           {
+            "name": "markdown",
+            "in": "query",
+            "required": false,
+            "description": "Convert any URL, a web page, a PDF or an office document, into clean Markdown with one query parameter. Scope it, exclude elements, and drop the table of contents, images, or link URLs.",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              ]
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/markdown"
+            }
+          },
+          {
             "name": "mediaType",
             "in": "query",
             "required": false,
@@ -394,6 +434,30 @@
             }
           },
           {
+            "name": "pdf.displayHeaderFooter",
+            "in": "query",
+            "required": false,
+            "description": "Print a header and a footer on every page of a PDF generated from any URL, with the page title, the date or page numbers such as 3/14.",
+            "schema": {
+              "type": "boolean"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/pdf/displayHeaderFooter"
+            }
+          },
+          {
+            "name": "pdf.footerTemplate",
+            "in": "query",
+            "required": false,
+            "description": "Set the HTML printed at the bottom of every page of a PDF generated from any URL, such as page numbers like 3/14, the date or the URL.",
+            "schema": {
+              "type": "string"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/pdf/footerTemplate"
+            }
+          },
+          {
             "name": "pdf.format",
             "in": "query",
             "required": false,
@@ -403,6 +467,18 @@
             },
             "externalDocs": {
               "url": "https://microlink.io/docs/api/parameters/pdf/format"
+            }
+          },
+          {
+            "name": "pdf.headerTemplate",
+            "in": "query",
+            "required": false,
+            "description": "Set the HTML printed at the top of every page of a PDF generated from any URL, with the page title, the date, the URL or page numbers.",
+            "schema": {
+              "type": "string"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/pdf/headerTemplate"
             }
           },
           {
@@ -479,6 +555,18 @@
             },
             "externalDocs": {
               "url": "https://microlink.io/docs/api/parameters/pdf/pageRanges"
+            }
+          },
+          {
+            "name": "pdf.preferCSSPageSize",
+            "in": "query",
+            "required": false,
+            "description": "Use the page size declared by the CSS @page rule of the target URL for its PDF, instead of the format, width and height parameters.",
+            "schema": {
+              "type": "boolean"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/pdf/preferCSSPageSize"
             }
           },
           {
@@ -621,6 +709,19 @@
             }
           },
           {
+            "name": "screenshot.clip",
+            "in": "query",
+            "required": false,
+            "description": "Capture one rectangle of a web page as a screenshot by giving its position and size in CSS pixels. Use clip to crop any region of the page, not only the visible viewport.",
+            "schema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/screenshot/clip"
+            }
+          },
+          {
             "name": "screenshot.codeScheme",
             "in": "query",
             "required": false,
@@ -705,7 +806,7 @@
             "name": "screenshot.quality",
             "in": "query",
             "required": false,
-            "description": "Control JPEG compression for website screenshots. Set quality between 0 and 100 to balance file size and visual fidelity.",
+            "description": "Control JPEG or WebP compression for website screenshots. Set quality between 0 and 100 to balance file size and visual fidelity.",
             "schema": {
               "type": "number"
             },
@@ -717,7 +818,7 @@
             "name": "screenshot.type",
             "in": "query",
             "required": false,
-            "description": "Choose between JPEG or PNG file formats for your website screenshots. Assets are automatically optimized and served in modern formats based on client device capabilities.",
+            "description": "Choose PNG, JPEG or WebP as the file format of your website screenshots. Assets are automatically optimized and served in modern formats based on client device capabilities.",
             "schema": {
               "type": "string"
             },
@@ -801,6 +902,26 @@
             },
             "externalDocs": {
               "url": "https://microlink.io/docs/api/parameters/styles"
+            }
+          },
+          {
+            "name": "text",
+            "in": "query",
+            "required": false,
+            "description": "Extract the readable text of any URL, a web page, a PDF or an office document, with one query parameter. Scope it to the content with a CSS selector.",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              ]
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/text"
             }
           },
           {
@@ -1261,8 +1382,7 @@
           "status": {
             "type": "string",
             "enum": [
-              "fail",
-              "error"
+              "fail"
             ]
           },
           "code": {
@@ -1282,6 +1402,7 @@
               "EGOOGLELINK",
               "EHEADERS",
               "EHTMLNESTED",
+              "EIMAGESIZE",
               "EINVALURL",
               "EINVALPROXY",
               "EINVALURLCLIENT",

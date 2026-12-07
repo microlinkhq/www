@@ -15,6 +15,11 @@ import { AlternativePricingTitle } from 'components/patterns/ProductStory/altern
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import {
+  PROXY_LOCATION_COUNTRIES,
+  SCREENSHOT_PROXY_FEATURE,
+  SCREENSHOT_PROXY_NOTE
+} from 'helpers/screenshot-proxy'
 
 export const COMPETITOR_PRICE = 199
 const COMPETITOR_VOLUME = 50000
@@ -360,7 +365,8 @@ const COMPARISON_DATA = [
     url2png: false
   },
   {
-    feature: 'Built\u2011in rotating\u00a0proxy',
+    feature: SCREENSHOT_PROXY_FEATURE,
+    note: SCREENSHOT_PROXY_NOTE,
     microlink: true,
     url2png: false
   },
@@ -446,13 +452,16 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '05',
-    title: 'Built for harder\u00a0targets',
+    title: 'A managed proxy on every API\u00a0key',
     description: (
       <>
-        Microlink includes <b>built-in proxying</b> and{' '}
-        <b>detection for 30+ antibot and CAPTCHA providers</b>. URL2PNG’s public
-        material does not document built&#8209;in proxying or
-        blocked&#8209;page&nbsp;tooling.
+        Set{' '}
+        <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
+        and Microlink routes the capture through a proxy in one of{' '}
+        {PROXY_LOCATION_COUNTRIES} countries, or set{' '}
+        <Link href='/docs/api/parameters/proxy/url'>proxy.url</Link> for your
+        own server, on every API key, free included, at the standard request
+        price. URL2PNG’s docs list no proxy&nbsp;option.
       </>
     )
   },

@@ -120,7 +120,7 @@ const textColorViolations = source => {
 
 describe('alternative pages text color', () => {
   test('finds every alternative page', () => {
-    expect(ALTERNATIVE_PAGES).toHaveLength(26)
+    expect(ALTERNATIVE_PAGES).toHaveLength(29)
   })
 
   test('story card title and description are both black', () => {

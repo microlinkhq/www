@@ -73,6 +73,8 @@ You can set:
 }
 ```
 
+A larger margin also makes room for a title or page numbers printed on every page with [displayHeaderFooter](/docs/api/parameters/pdf/displayHeaderFooter).
+
 ## Landscape orientation
 
 Use `pdf.landscape` when the page is wide and a portrait document would compress it too much:

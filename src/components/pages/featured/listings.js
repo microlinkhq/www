@@ -67,7 +67,7 @@ export const LISTINGS = [
   },
   {
     name: 'Datacircle',
-    url: 'https://datacircle.dev/web-scraping-apis/microlink/39-monthly-pro-46000-requests-month-get-html-markdown-text-links-images-and-screenshot',
+    url: 'https://datacircle.dev/provider/microlink',
     logo: '/images/featured/datacircle.png',
     description: 'Web scraping APIs compared by price per plan.'
   },

@@ -51,6 +51,9 @@ describe('dashboard-url', () => {
       expect(productFromPath('/alternative/jina-reader')).toBe('extract')
       expect(productFromPath('/alternative/serpapi')).toBe('search')
       expect(productFromPath('/alternative/clearbit')).toBe('metadata')
+      for (const slug of ['renderkit', 'linkpreview', 'opengraph']) {
+        expect(productFromPath(`/alternative/${slug}`), slug).toBe('metadata')
+      }
       expect(productFromPath('/docs/guides/pdf/basics')).toBe('pdf')
       expect(productFromPath('/use-cases/website-metadata/anything')).toBe(
         'metadata'
@@ -207,6 +210,25 @@ describe('dashboard-url', () => {
       })
       expect(query(url)).not.toHaveProperty('ref')
       expect(url).not.toContain('news.ycombinator.com')
+    })
+
+    it('sends the first-touch referring domain as ref', () => {
+      const url = signupUrl({
+        cta: 'x',
+        pathname: '/pricing',
+        attribution: { landing: '/', referrer_host: 'chatgpt.com' }
+      })
+      expect(query(url).ref).toBe('chatgpt.com')
+      expect(Object.keys(query(url))).toEqual(['from', 'ref', 'cta'])
+    })
+
+    it('omits ref when no referring domain was stored', () => {
+      const url = signupUrl({
+        cta: 'x',
+        pathname: '/pdf',
+        attribution: { landing: '/pdf' }
+      })
+      expect(query(url)).not.toHaveProperty('ref')
     })
 
     it('encodes redirect and only accepts internal dashboard paths', () => {

@@ -100,7 +100,7 @@ const php = {
             '@type': 'HowToStep',
             position: 1,
             name: 'Send the request',
-            text: 'Make an HTTP GET to api.microlink.io with the url and data.markdown.attr parameters.',
+            text: 'Make an HTTP GET to api.microlink.io with the url and markdown parameters.',
             url: `${PAGE_URL}#quickstart`
           },
           {
@@ -160,7 +160,7 @@ const php = {
           source: `<?php
 $query = http_build_query([
   'url' => 'https://example.com',
-  'data.markdown.attr' => 'markdown',
+  'markdown' => 'true',
   'meta' => 'false', // skip metadata extraction for a faster response
 ]);
 
@@ -179,8 +179,8 @@ echo $res['data']['markdown'];`
           source: `<?php
 $query = http_build_query([
   'url' => 'https://example.com/blog/post',
-  'data.markdown.attr' => 'markdown',
-  'data.markdown.selector' => 'article', // keep just the article body
+  'markdown' => 'true',
+  'markdown.selector' => 'article', // keep just the article body
   'meta' => 'false',
 ]);
 
@@ -199,8 +199,8 @@ echo $res['data']['markdown'];`
           source: `<?php
 $query = http_build_query([
   'url' => 'https://app.example.com/docs',
-  'data.markdown.attr' => 'markdown',
-  'data.markdown.selector' => 'main',
+  'markdown' => 'true',
+  'markdown.selector' => 'main',
   'prerender' => 'true',        // render JS in a real browser first
   'waitForSelector' => 'main h1', // wait until the content exists
   'meta' => 'false',
@@ -221,7 +221,7 @@ echo $res['data']['markdown'];`
           source: `<?php
 $query = http_build_query([
   'url' => 'https://example.com',
-  'data.markdown.attr' => 'markdown',
+  'markdown' => 'true',
   'meta' => 'false',
   'embed' => 'markdown', // respond with text/markdown instead of JSON
 ]);
@@ -257,7 +257,7 @@ use Illuminate\\Support\\Facades\\Route;
 Route::get('/markdown', function () {
     $res = Http::get('https://api.microlink.io', [
         'url' => request('url'),
-        'data.markdown.attr' => 'markdown',
+        'markdown' => 'true',
         'meta' => 'false',
     ]);
 
@@ -288,7 +288,7 @@ class MarkdownController
         $res = $client->request('GET', 'https://api.microlink.io', [
             'query' => [
                 'url' => $_GET['url'],
-                'data.markdown.attr' => 'markdown',
+                'markdown' => 'true',
                 'meta' => 'false',
                 'embed' => 'markdown',
             ],
@@ -314,7 +314,7 @@ class MarkdownController
 add_shortcode('microlink_markdown', function ($atts) {
     $endpoint = add_query_arg([
         'url' => $atts['url'],
-        'data.markdown.attr' => 'markdown',
+        'markdown' => 'true',
         'meta' => 'false',
     ], 'https://api.microlink.io');
 
@@ -335,7 +335,7 @@ add_shortcode('microlink_markdown', function ($atts) {
 // php markdown.php https://example.com
 $query = http_build_query([
   'url' => $argv[1],
-  'data.markdown.attr' => 'markdown',
+  'markdown' => 'true',
   'meta' => 'false',
 ]);
 
@@ -499,10 +499,10 @@ echo $res['data']['markdown'];`
         answer: (
           <>
             <div>
-              Pass a CSS selector with{' '}
-              <code>data.markdown.selector=article</code> and the extraction is
-              scoped to that element: headers, footers, and sidebars are dropped
-              before conversion, which keeps token counts down.
+              Pass a CSS selector with <code>markdown.selector=article</code>{' '}
+              and the extraction is scoped to that element: headers, footers,
+              and sidebars are dropped before conversion, which keeps token
+              counts down.
             </div>
             <div>
               See the{' '}

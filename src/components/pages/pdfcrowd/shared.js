@@ -23,9 +23,9 @@ import {
   MICROLINK_PDF_PRICE,
   MICROLINK_PDF_VOLUME,
   PDF_HERO_EXAMPLES,
-  pdfComparisonRows,
-  perThousand
+  pdfComparisonRows
 } from 'components/pages/pdf/alternative'
+import { perThousand } from 'helpers/pro-plans'
 
 const COMPETITOR_PLAN = 'Enterprise 50'
 const COMPETITOR_PRICE = 221
@@ -210,17 +210,12 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'PDFCrowd wins on HTML input, headers, footers, watermarks and passwords, PDF/A, client libraries, no-code tools and a long track\u00a0record.',
+    'PDFCrowd wins on HTML input, watermarks and passwords, PDF/A, client libraries, no-code tools and a long track\u00a0record.',
   items: [
     {
       title: 'Raw HTML\u00a0input',
       description:
         'Convert an HTML string your app builds, not only a live URL. Microlink only takes a URL it can reach, with cookies or headers for pages behind a\u00a0login.'
-    },
-    {
-      title: 'Headers, footers and page\u00a0numbers',
-      description:
-        'Repeat a header and footer on every page with page numbers, without adding them to the source\u00a0page.'
     },
     {
       title: 'Watermarks and\u00a0passwords',
@@ -339,7 +334,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can Microlink add watermarks, passwords or PDF/A?',
-    text: 'No. Microlink returns the rendered PDF with layout options such as paper size, margins, scale and page ranges. PDFCrowd adds headers and footers with page numbers, watermarks, password protection and PDF/A, so a workflow that depends on them is a reason to stay.',
+    text: 'No. Microlink returns the rendered PDF with layout options such as paper size, margins, scale and page ranges. PDFCrowd adds watermarks, password protection and PDF/A, so a workflow that depends on them is a reason to stay.',
     answer: (
       <>
         <div>
@@ -347,9 +342,8 @@ export const FAQ_ITEMS = [
           paper size, margins, scale and page&nbsp;ranges.
         </div>
         <div>
-          PDFCrowd adds headers and footers with page numbers, watermarks,
-          password protection and PDF/A, so a workflow that depends on them is a
-          reason to&nbsp;stay.
+          PDFCrowd adds watermarks, password protection and PDF/A, so a workflow
+          that depends on them is a reason to&nbsp;stay.
         </div>
       </>
     )
@@ -389,17 +383,19 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What changes when I move URL conversions from PDFCrowd?',
-    text: 'Each conversion becomes one Microlink request with the page URL and pdf=true, plus pdf.format, pdf.margin, pdf.landscape or pdf.pageRanges when you need them. HTML strings have to be served at a URL first, and headers, footers or watermarks have to live in the page itself.',
+    text: 'Each conversion becomes one Microlink request with the page URL and pdf=true, plus pdf.format, pdf.margin, pdf.landscape, pdf.pageRanges, or pdf.displayHeaderFooter with pdf.headerTemplate and pdf.footerTemplate when you need them. HTML strings have to be served at a URL first, and watermarks have to live in the page itself.',
     answer: (
       <>
         <div>
           Each conversion becomes one Microlink request with the page URL and{' '}
           <i>pdf=true</i>, plus <i>pdf.format</i>, <i>pdf.margin</i>,{' '}
-          <i>pdf.landscape</i> or <i>pdf.pageRanges</i> when you need&nbsp;them.
+          <i>pdf.landscape</i>, <i>pdf.pageRanges</i>, or{' '}
+          <i>pdf.displayHeaderFooter</i> with <i>pdf.headerTemplate</i> and{' '}
+          <i>pdf.footerTemplate</i> when you need&nbsp;them.
         </div>
         <div>
-          HTML strings have to be served at a URL first, and headers, footers or
-          watermarks have to live in the page itself. Start from the{' '}
+          HTML strings have to be served at a URL first, and watermarks have to
+          live in the page itself. Start from the{' '}
           <Link href='/docs/guides/pdf'>PDF&nbsp;guide</Link>.
         </div>
       </>

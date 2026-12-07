@@ -40,7 +40,7 @@ export const CONTENT = {
         request: {
           url: 'https://hard-target.com/article',
           params: {
-            data: { markdown: { attr: 'markdown' } },
+            markdown: true,
             meta: false,
             embed: 'markdown'
           },
@@ -83,7 +83,7 @@ export const CONTENT = {
         kicker: 'Provider-aware routing',
         title: 'Microlink identifies who is blocking and routes accordingly.',
         body: 'Rather than blindly rotating IPs, the API escalates through proxy tiers after a 403, up to residential exits, and caches the tier that worked per domain. The next page on the same site skips the climb.',
-        note: 'The same API key unblocks [screenshots of blocked websites](/use-cases/website-screenshot/built-in-proxy) and [link previews for bot-protected sites](/use-cases/website-metadata/blocked-sites), so one fix covers every workflow that touches the same domain.'
+        note: 'The same API key unblocks [link previews for bot-protected sites](/use-cases/website-metadata/blocked-sites), so one fix covers every HTML workflow that touches the same domain. A screenshot goes through a proxy only when you set [proxy.location](/use-cases/website-screenshot/proxy-geolocation) or proxy.url.'
       },
       {
         kicker: 'A signal you can act on',
@@ -152,7 +152,7 @@ export const CONTENT = {
       {
         title: 'Call the same request as a URL',
         description:
-          'Send url, data.markdown.attr=markdown, meta=false and embed=markdown to the pro endpoint with your API key in the x-api-key header to get the Markdown back as text/markdown.'
+          'Send url, markdown=true, meta=false and embed=markdown to the pro endpoint with your API key in the x-api-key header to get the Markdown back as text/markdown.'
       }
     ]
   }

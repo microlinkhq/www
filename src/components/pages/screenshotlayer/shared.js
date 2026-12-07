@@ -15,6 +15,11 @@ import { AlternativePricingTitle } from 'components/patterns/ProductStory/altern
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import {
+  PROXY_LOCATION_COUNTRIES,
+  SCREENSHOT_PROXY_FEATURE,
+  SCREENSHOT_PROXY_NOTE
+} from 'helpers/screenshot-proxy'
 import { benchmarkClaims } from 'components/patterns/SpeedSection/claims'
 import { colors } from 'theme'
 
@@ -211,7 +216,7 @@ export const PRICE_COMPARISON = {
     secondaryLabel: 'Explore the Screenshot API',
     items: [
       'Screenshots, PDF, metadata, previews, and remote\u00a0JS',
-      'Proxy and antibot handling included'
+      `Proxies in ${PROXY_LOCATION_COUNTRIES} countries on request`
     ]
   },
   competitor: {
@@ -459,7 +464,8 @@ const COMPARISON_DATA = [
     screenshotlayer: false
   },
   {
-    feature: 'Built\u2011in rotating\u00a0proxy',
+    feature: SCREENSHOT_PROXY_FEATURE,
+    note: SCREENSHOT_PROXY_NOTE,
     microlink: true,
     screenshotlayer: false
   },
@@ -570,10 +576,13 @@ const WHY_SWITCH_ITEMS = [
     title: 'Harder pages need less manual\u00a0setup',
     description: (
       <>
-        Screenshotlayer documents no built&#8209;in proxy rotation or antibot
-        tooling. Microlink includes <b>built&#8209;in proxying</b> and{' '}
-        <b>detection for 30+ antibot and CAPTCHA providers</b>, which removes
-        work when targets stop being friendly public&nbsp;pages.
+        Screenshotlayer documents no proxy option. Set{' '}
+        <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
+        and Microlink routes the capture through a proxy in one of{' '}
+        {PROXY_LOCATION_COUNTRIES} countries, or set{' '}
+        <Link href='/docs/api/parameters/proxy/url'>proxy.url</Link> for your
+        own server, on every API key, free included, at the standard request
+        price.
       </>
     )
   }

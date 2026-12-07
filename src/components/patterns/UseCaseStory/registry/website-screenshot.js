@@ -88,33 +88,10 @@ export const WEBSITE_SCREENSHOT = [
     related: [
       'website-screenshot/faster-smaller-screenshots',
       'website-screenshot/open-graph-images',
-      'website-screenshot/built-in-proxy',
+      'website-screenshot/proxy-geolocation',
       'website-to-pdf/batch-generation',
       'website-to-markdown/bulk-conversion',
       'website-metadata/high-volume-link-previews'
-    ]
-  },
-  {
-    slug: 'website-screenshot/built-in-proxy',
-    vertical,
-    category,
-    name: 'Screenshot blocked websites',
-    cta: 'Screenshot blocked websites',
-    blurb:
-      'When a site blocks headless browsers, any API key escalates the capture through proxy tiers automatically.',
-    keywords: [
-      'screenshot blocked website',
-      'screenshot cloudflare protected site',
-      'screenshot api proxy',
-      'bypass bot protection screenshot'
-    ],
-    related: [
-      'website-screenshot/proxy-geolocation',
-      'website-screenshot/behind-login',
-      'website-screenshot/dynamic-content',
-      'website-screenshot/traffic-spikes',
-      'website-to-markdown/blocked-sites',
-      'website-metadata/blocked-sites'
     ]
   },
   {
@@ -132,7 +109,7 @@ export const WEBSITE_SCREENSHOT = [
       'screenshot geo-targeted page'
     ],
     related: [
-      'website-screenshot/built-in-proxy',
+      'proxy/geo-blocked-websites',
       'website-screenshot/block-cookie-banners-and-ads',
       'website-screenshot/mobile',
       'website-screenshot/behind-login',
@@ -226,7 +203,7 @@ export const WEBSITE_SCREENSHOT = [
     related: [
       'website-screenshot/capture-element',
       'website-screenshot/dynamic-content',
-      'website-screenshot/built-in-proxy',
+      'website-screenshot/proxy-geolocation',
       'website-screenshot/block-cookie-banners-and-ads',
       'website-screenshot/traffic-spikes',
       'website-to-pdf/invoices-and-receipts'

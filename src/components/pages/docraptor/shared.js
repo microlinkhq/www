@@ -19,9 +19,9 @@ import {
   MICROLINK_PDF_PRICE,
   MICROLINK_PDF_VOLUME,
   PDF_HERO_EXAMPLES,
-  pdfComparisonRows,
-  perThousand
+  pdfComparisonRows
 } from 'components/pages/pdf/alternative'
+import { perThousand } from 'helpers/pro-plans'
 
 const COMPETITOR_PLAN = 'Silver'
 const COMPETITOR_PRICE = 1000
@@ -331,7 +331,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is Microlink a fit for print documents like books or contracts?',
-    text: 'Often not. DocRaptor supports CSS paged media through Prince: running headers and footers, page numbers and tables of contents. Microlink exposes paper size, margins, scale, orientation, page ranges and print or screen CSS, with no header or footer templates. Microlink fits when the source is a live web page.',
+    text: 'Often not. DocRaptor supports CSS paged media through Prince: running headers and footers, page numbers and tables of contents. Microlink exposes paper size, margins, scale, orientation, page ranges, print or screen CSS and header and footer templates with page numbers. Microlink fits when the source is a live web page.',
     answer: (
       <>
         <div>
@@ -339,9 +339,9 @@ export const FAQ_ITEMS = [
           running headers and footers, page numbers and tables of contents.
         </div>
         <div>
-          Microlink exposes paper size, margins, scale, orientation, page ranges
-          and print or screen CSS, with no header or footer templates. Microlink
-          fits when the source is a live web&nbsp;page.
+          Microlink exposes paper size, margins, scale, orientation, page
+          ranges, print or screen CSS and header and footer templates with page
+          numbers. Microlink fits when the source is a live web&nbsp;page.
         </div>
       </>
     )

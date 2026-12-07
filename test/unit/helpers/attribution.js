@@ -3,11 +3,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   ATTRIBUTION_MAX_AGE_MS,
   ATTRIBUTION_STORAGE_KEY,
+  ATTRIBUTION_VALUE_MAX_LENGTH,
   clearAttribution,
   getAttribution,
   normalizePath,
   parseUtms,
-  recordAttribution
+  recordAttribution,
+  referrerHost
 } from '../../../src/helpers/attribution.js'
 
 const NOW = Date.parse('2026-10-07T10:00:00.000Z')
@@ -97,14 +99,37 @@ describe('attribution', () => {
       })
     })
 
-    it('never stores the referrer', () => {
+    it('stores only the referring domain, never the full referrer url', () => {
       const storage = createStorage()
       vi.stubGlobal('document', {
-        referrer: 'https://news.ycombinator.com/item'
+        referrer: 'https://news.ycombinator.com/item?id=42&user=jane'
       })
       recordAttribution({ location: location('/pdf'), now: NOW, storage })
       vi.unstubAllGlobals()
-      expect(stored(storage)).not.toHaveProperty('referrer')
+      expect(stored(storage)).toEqual({
+        landing: '/pdf',
+        referrer_host: 'news.ycombinator.com',
+        first_seen_at: '2026-10-07T10:00:00.000Z'
+      })
+      expect(storage.data[ATTRIBUTION_STORAGE_KEY]).not.toContain('item')
+      expect(storage.data[ATTRIBUTION_STORAGE_KEY]).not.toContain('jane')
+    })
+
+    it('keeps the first referring domain on later visits', () => {
+      const storage = createStorage()
+      recordAttribution({
+        location: location('/'),
+        referrer: 'https://chatgpt.com/',
+        now: NOW,
+        storage
+      })
+      recordAttribution({
+        location: location('/pricing'),
+        referrer: 'https://www.google.com/',
+        now: NOW + 1000,
+        storage
+      })
+      expect(stored(storage).referrer_host).toBe('chatgpt.com')
     })
 
     it('still reads a legacy entry that has a referrer field', () => {
@@ -224,6 +249,53 @@ describe('attribution', () => {
     it('returns undefined without a window', () => {
       vi.stubGlobal('window', undefined)
       expect(recordAttribution()).toBeUndefined()
+    })
+  })
+
+  describe('referrerHost', () => {
+    it.each([
+      ['https://chatgpt.com/c/123?q=secret', 'chatgpt.com'],
+      ['https://www.google.com/search?q=screenshot+api', 'google.com'],
+      ['https://WWW.Perplexity.AI/search/abc', 'perplexity.ai'],
+      ['android-app://com.google.android.gm/', 'com.google.android.gm'],
+      ['android-app://COM.Google.Android.GM/', 'com.google.android.gm'],
+      ['https://google.com./search', 'google.com'],
+      ['https://www.bing.com./', 'bing.com']
+    ])('%s is %s', (referrer, host) => {
+      expect(referrerHost(referrer)).toBe(host)
+    })
+
+    it.each([
+      ['https://microlink.io/pricing'],
+      ['https://www.microlink.io/'],
+      ['https://dashboard.microlink.io/'],
+      ['https://microlink.io./pricing'],
+      ['https://www.microlink.io./'],
+      [''],
+      [undefined],
+      ['not a url'],
+      ['about:blank']
+    ])('%s has no referring domain', referrer => {
+      expect(referrerHost(referrer)).toBeUndefined()
+    })
+
+    it('does not treat a lookalike domain as microlink.io', () => {
+      expect(referrerHost('https://notmicrolink.io/')).toBe('notmicrolink.io')
+    })
+
+    it('drops a domain too long to store whole instead of cutting it', () => {
+      const domainOfLength = length =>
+        `${'a'.repeat(63)}.${'b'.repeat(63)}.${'c'.repeat(63)}.${'d'.repeat(
+          length - 195
+        )}.io`
+      const longest = domainOfLength(ATTRIBUTION_VALUE_MAX_LENGTH)
+      expect(longest).toHaveLength(ATTRIBUTION_VALUE_MAX_LENGTH)
+      expect(referrerHost(`https://${longest}/`)).toBe(longest)
+      expect(
+        referrerHost(
+          `https://${domainOfLength(ATTRIBUTION_VALUE_MAX_LENGTH + 1)}/`
+        )
+      ).toBeUndefined()
     })
   })
 

@@ -18,6 +18,11 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
 import {
+  PROXY_LOCATION_COUNTRIES,
+  SCREENSHOT_PROXY_FEATURE,
+  SCREENSHOT_PROXY_NOTE
+} from 'helpers/screenshot-proxy'
+import {
   benchmarkClaims,
   formatDuration
 } from 'components/patterns/SpeedSection/claims'
@@ -226,8 +231,6 @@ export const SERVICE_COLORS = {
   screenshotone: colors.gray5
 }
 
-const PROXY_COUNTRIES = 181
-
 const COMPARISON_DATA = [
   {
     feature: 'Free\u00a0plan',
@@ -247,14 +250,14 @@ const COMPARISON_DATA = [
     screenshotone: true
   },
   {
-    feature: 'Built\u2011in rotating\u00a0proxy',
+    feature: SCREENSHOT_PROXY_FEATURE,
     microlink: true,
-    screenshotone: false,
-    note: 'ScreenshotOne routes IP location through datacenter proxies on Growth and\u00a0Scale.'
+    screenshotone: true,
+    note: `${SCREENSHOT_PROXY_NOTE} ScreenshotOne routes IP location through datacenter proxies on Growth and\u00a0Scale.`
   },
   {
     feature: 'Proxy\u00a0geolocation',
-    microlink: `${PROXY_COUNTRIES}\u00a0countries`,
+    microlink: `${PROXY_LOCATION_COUNTRIES}\u00a0countries`,
     screenshotone: 'Growth+',
     note: 'Microlink proxy.location takes any of 181 ISO country codes on every API key, free included. ScreenshotOne lists IP location controls from the Growth plan\u00a0upward.'
   },
@@ -374,14 +377,16 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '05',
-    title: 'Proxy and antibot\u00a0built\u2011in',
+    title: 'A managed proxy on every API\u00a0key',
     description: (
       <>
-        Microlink <b>rotates proxies automatically</b> and detects{' '}
-        <b>30+&nbsp;antibot and CAPTCHA providers</b> (Cloudflare, DataDome,
-        Akamai
-        {'\u2026'}) when a target blocks the request, with nothing
-        to&nbsp;configure.
+        Set{' '}
+        <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
+        and Microlink routes the capture through a proxy in one of{' '}
+        {PROXY_LOCATION_COUNTRIES} countries, or set{' '}
+        <Link href='/docs/api/parameters/proxy/url'>proxy.url</Link> for your
+        own server, on every API key, free included, at the standard request
+        price.
       </>
     )
   },
@@ -416,8 +421,13 @@ const HONESTY_ITEMS = [
   },
   {
     title: 'No\u2011code integrations',
-    description:
-      'ScreenshotOne publishes official integrations for Make, Zapier, n8n, Bubble, and Clay. Microlink has fewer no\u2011code connectors\u00a0today.'
+    description: (
+      <>
+        ScreenshotOne publishes official integrations for Make, Zapier, n8n,
+        Bubble, and Clay. Microlink has fewer{' '}
+        <Link href='/integrations'>no‑code connectors</Link>&nbsp;today.
+      </>
+    )
   },
   {
     title: 'Team access\u00a0control',

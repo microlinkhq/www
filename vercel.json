@@ -587,6 +587,10 @@
       "destination": "/docs/api/basics/error-codes#eintegration"
     },
     {
+      "source": "/eimagesize",
+      "destination": "/docs/api/basics/error-codes#eimagesize"
+    },
+    {
       "source": "/epagerange",
       "destination": "/docs/api/basics/error-codes#epagerange"
     },
@@ -817,6 +821,10 @@
     {
       "source": "/use-cases/techtailors",
       "destination": "/use-cases/customers/techtailors"
+    },
+    {
+      "source": "/use-cases/website-screenshot/built-in-proxy",
+      "destination": "/use-cases/website-screenshot/proxy-geolocation"
     },
     {
       "source": "/feature/:path*",

@@ -11,5 +11,9 @@ export const EXAMPLES = [
     label: 'Facebook video',
     url: 'https://www.facebook.com/watch/?v=10153231379946729'
   },
+  {
+    label: 'TikTok video',
+    url: 'https://www.tiktok.com/@scout2015/video/6718335390845095173'
+  },
   { label: 'Streamable clip', url: 'https://streamable.com/moo' }
 ]
