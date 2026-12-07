@@ -111,7 +111,7 @@ export const CONTENT = {
       }
     ],
     outro:
-      'A deleted post does not raise an error. The tool call succeeds and the post fields come back empty or with a generic title, so tell the agent to check author before it quotes anything. The per-network pages show what an empty result looks like on [TikTok](/use-cases/social-media/tiktok-scraper), [YouTube](/use-cases/social-media/youtube-video-metadata) and [X](/use-cases/social-media/scrape-tweets). LinkedIn has its own page: the [LinkedIn MCP server](/use-cases/social-media/linkedin-mcp) guide covers profiles, company pages, job postings and posts.'
+      'A deleted post does not raise an error. The tool call succeeds and the post fields come back empty or with a generic title, so tell the agent to check author on a microlink_metadata result before it quotes anything. A microlink_markdown result is plain text with no author field: tell the agent to check that it holds the transcript or the post text it asked for. The per-network pages show what an empty result looks like on [TikTok](/use-cases/social-media/tiktok-scraper), [YouTube](/use-cases/social-media/youtube-video-metadata) and [X](/use-cases/social-media/scrape-tweets). LinkedIn has its own page: the [LinkedIn MCP server](/use-cases/social-media/linkedin-mcp) guide covers profiles, company pages, job postings and posts.'
   },
   why: {
     title: 'Why one MCP server for TikTok, X, Instagram and YouTube',
@@ -194,7 +194,7 @@ export const CONTENT = {
       {
         title: 'Check the result',
         description:
-          'Read the result under data, and confirm the author is present before the agent quotes or stores the post.'
+          'Read the result under data. Confirm the author on a metadata result, and the expected text on a Markdown one, before the agent quotes or stores the post.'
       }
     ]
   }

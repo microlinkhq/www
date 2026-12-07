@@ -124,7 +124,7 @@ export const CONTENT = {
       }
     ],
     outro:
-      'A page that does not exist does not raise an error. The tool call succeeds with a generic title such as “LinkedIn” or “Profile Not Found | LinkedIn” and author set to null, so tell the agent to check author before it quotes anything. Job postings need one more check: while writing this page, microlink_metadata returned a job with title set to the last part of its URL and every other field null, twice. microlink_markdown on the same posting returned it whole. The [LinkedIn jobs scraper](/use-cases/social-media/linkedin-jobs-scraper) page explains the retry.'
+      'A page that does not exist does not raise an error. A microlink_metadata call succeeds with a generic title such as “LinkedIn” or “Profile Not Found | LinkedIn” and author set to null, so tell the agent to check author before it quotes a profile or a post. A microlink_markdown result is plain text with no author field: tell the agent to check that it holds what it asked for, such as the job title or the company name. Job postings need one more check: while writing this page, microlink_metadata returned a job with title set to the last part of its URL and every other field null, twice. microlink_markdown on the same posting returned it whole. The [LinkedIn jobs scraper](/use-cases/social-media/linkedin-jobs-scraper) page explains the retry.'
   },
   why: {
     title: 'Why a LinkedIn MCP server that never logs in',
@@ -208,7 +208,7 @@ export const CONTENT = {
       {
         title: 'Check the result',
         description:
-          'Read the result under data, confirm the author is present, and repeat a job posting call with force when it comes back empty.'
+          'Read the result under data. Confirm the author on a metadata result and the expected content on a Markdown one, and repeat a job posting call with force when it comes back empty.'
       }
     ]
   }
