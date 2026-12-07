@@ -32,12 +32,15 @@ const ogRule = (tag, type) => ({
 export const REQUEST_OPTIONS = {
   meta: true,
   force: true,
-  data: Object.fromEntries(
-    OG_TAGS.map(({ tag, key }) => [
-      key,
-      ogRule(tag, key === 'ogImage' ? 'image' : undefined)
-    ])
-  )
+  data: {
+    ...Object.fromEntries(
+      OG_TAGS.map(({ tag, key }) => [
+        key,
+        ogRule(tag, key === 'ogImage' ? 'image' : undefined)
+      ])
+    ),
+    ogImageContent: ogRule('og:image')
+  }
 }
 
 export const normalizeLink = input => {
@@ -108,14 +111,30 @@ const imageFindings = image => {
   return findings
 }
 
+const UNREADABLE_IMAGE = {
+  status: STATUS_ERROR,
+  text: 'The tag is there, but its URL does not return an image. Check that the file exists and is public.'
+}
+
+const tagValueOf = (data, key) =>
+  tagValue(data, key) ||
+  (key === 'ogImage' ? tagValue(data, 'ogImageContent') : null)
+
+const findingsOf = (data, key) => {
+  if (key !== 'ogImage') return []
+  return data.ogImage ? imageFindings(data.ogImage) : [UNREADABLE_IMAGE]
+}
+
 const worst = findings => {
-  if (findings.some(({ status }) => status === STATUS_ERROR)) { return STATUS_ERROR }
+  if (findings.some(({ status }) => status === STATUS_ERROR)) {
+    return STATUS_ERROR
+  }
   return findings.length ? STATUS_WARNING : STATUS_OK
 }
 
 export const checkTags = data =>
   OG_TAGS.map(({ tag, key }) => {
-    const value = tagValue(data, key)
+    const value = tagValueOf(data, key)
     if (!value) {
       return {
         tag,
@@ -129,7 +148,7 @@ export const checkTags = data =>
         ]
       }
     }
-    const findings = key === 'ogImage' ? imageFindings(data[key]) : []
+    const findings = findingsOf(data, key)
     return { tag, value, status: worst(findings), findings }
   })
 

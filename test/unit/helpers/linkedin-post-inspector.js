@@ -71,12 +71,17 @@ describe('REQUEST_OPTIONS', () => {
       'ogTitle',
       'ogDescription',
       'ogImage',
-      'ogUrl'
+      'ogUrl',
+      'ogImageContent'
     ])
     expect(REQUEST_OPTIONS.data.ogImage).toEqual({
       selector: 'meta[property="og:image"]',
       attr: 'content',
       type: 'image'
+    })
+    expect(REQUEST_OPTIONS.data.ogImageContent).toEqual({
+      selector: 'meta[property="og:image"]',
+      attr: 'content'
     })
     expect(REQUEST_OPTIONS.data.ogTitle.type).toBeUndefined()
   })
@@ -152,6 +157,25 @@ describe('checkTags', () => {
       'og:image'
     )
     expect(image.status).toBe(STATUS_WARNING)
+  })
+})
+
+describe('an og:image whose URL does not load', () => {
+  const BROKEN = {
+    ...STRIPE,
+    ogImage: null,
+    ogImageContent: 'https://stripe.com/deleted.png'
+  }
+
+  test('is reported as an unreadable image, not as a missing tag', () => {
+    const image = byTag(checkTags(BROKEN), 'og:image')
+    expect(image.value).toBe('https://stripe.com/deleted.png')
+    expect(image.status).toBe(STATUS_ERROR)
+    expect(image.findings[0].text).toMatch(/does not return an image/)
+  })
+
+  test('does not ask to add a second og:image tag', () => {
+    expect(fixSnippet(BROKEN, checkTags(BROKEN))).toBe('')
   })
 })
 
