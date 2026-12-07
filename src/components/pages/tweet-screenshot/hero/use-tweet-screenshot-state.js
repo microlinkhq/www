@@ -148,7 +148,10 @@ export const useTweetScreenshotState = () => {
   const handleTheme = nextTheme => {
     if (nextTheme === theme) return
     setTheme(nextTheme)
-    if (currentUrl) submitUrl(currentUrl, nextTheme)
+    if (!currentUrl) return
+    const draft = inputUrl.trim()
+    if (draft && postIdOf(draft) !== postIdOf(currentUrl)) return
+    submitUrl(currentUrl, nextTheme)
   }
 
   const handleExample = url => {
