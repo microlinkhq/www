@@ -174,6 +174,7 @@ export const Hero = () => {
 
       {result && (
         <ScreenshotResult
+          key={`${result.id}:${result.theme}`}
           result={result}
           postUrl={prependHttp(currentUrl)}
           onStatus={announceDownload}

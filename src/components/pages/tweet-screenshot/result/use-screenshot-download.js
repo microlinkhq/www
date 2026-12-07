@@ -9,13 +9,14 @@ export const DOWNLOAD_FAILED =
 export const useScreenshotDownload = ({ url, filename, onStatus }) => {
   const [isDownloading, setIsDownloading] = useState(false)
   const [failed, setFailed] = useState(false)
-  const currentRef = useRef(url)
+  const mountedRef = useRef(false)
 
   useEffect(() => {
-    currentRef.current = url
-    setIsDownloading(false)
-    setFailed(false)
-  }, [url])
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+    }
+  }, [])
 
   const download = useCallback(async () => {
     trackEvent(DOWNLOAD_EVENT)
@@ -23,13 +24,12 @@ export const useScreenshotDownload = ({ url, filename, onStatus }) => {
     setFailed(false)
     try {
       await downloadScreenshot(url, filename)
-      if (currentRef.current === url) onStatus(`Saved ${filename}.`)
+      if (mountedRef.current) onStatus(`Saved ${filename}.`)
     } catch {
-      if (currentRef.current !== url) return
       setFailed(true)
-      onStatus(DOWNLOAD_FAILED)
+      if (mountedRef.current) onStatus(DOWNLOAD_FAILED)
     } finally {
-      if (currentRef.current === url) setIsDownloading(false)
+      setIsDownloading(false)
     }
   }, [url, filename, onStatus])
 
