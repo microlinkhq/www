@@ -137,7 +137,11 @@ describe('toSelector', () => {
     [', nav, footer,', 'nav, footer'],
     [':is(h1, footer)', ':is(h1, footer)'],
     ['[data-x="a,b"]', '[data-x="a,b"]'],
-    [' , ', '']
+    [' , ', ''],
+    ['.foo\\,', '.foo\\,'],
+    ['.foo\\, ', '.foo\\,'],
+    ['.foo\\ ', '.foo\\ '],
+    ['.foo\\\\,', '.foo\\\\']
   ])('turns %j into %j', (value, selector) => {
     expect(toSelector(value)).toBe(selector)
   })

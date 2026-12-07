@@ -3,7 +3,7 @@ const MAX_RESPONSE_MARKDOWN_LENGTH = 300
 
 const RE_WWW_PREFIX = /^www\./
 
-const RE_EDGE_SEPARATORS = /^[\s,]+|[\s,]+$/g
+const RE_UNESCAPED_EDGE_SEPARATORS = /^[\s,]+|(?<=(?:^|[^\\])(?:\\\\)*)[\s,]+$/g
 
 export const DEFAULT_MARKDOWN_OPTIONS = {
   customSelector: '',
@@ -19,7 +19,8 @@ export const DEFAULT_MARKDOWN_OPTIONS = {
 
 const TRIM_TOGGLES = ['toc', 'images', 'links']
 
-export const toSelector = value => value.replace(RE_EDGE_SEPARATORS, '')
+export const toSelector = value =>
+  value.replace(RE_UNESCAPED_EDGE_SEPARATORS, '')
 
 export const hasNonDefaultOptions = options =>
   Object.entries(DEFAULT_MARKDOWN_OPTIONS).some(([name, value]) =>
