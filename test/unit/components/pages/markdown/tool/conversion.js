@@ -7,11 +7,11 @@ import {
   getHistoryFilename,
   getHistoryOptions,
   hasNonDefaultOptions,
-  parseExcludeSelectors,
   prependHistoryEntry,
   removeHistoryEntry,
   stringifyTruncatedResponse,
-  stripNoisyMeta
+  stripNoisyMeta,
+  toSelector
 } from '../../../../../../src/components/pages/markdown/tool/conversion'
 
 const NOW = 1800000000000
@@ -96,7 +96,7 @@ describe('getConversionRequest', () => {
     expect(
       getConversionRequest({
         ...OPTIONS,
-        excludeSelectors: ' nav, footer ,, .cookie-banner ',
+        excludeSelectors: ' nav, footer, .cookie-banner, ',
         toc: false,
         images: false,
         links: false
@@ -104,7 +104,7 @@ describe('getConversionRequest', () => {
     ).toEqual({
       markdown: {
         attr: 'markdown',
-        exclude: ['nav', 'footer', '.cookie-banner'],
+        exclude: 'nav, footer, .cookie-banner',
         toc: false,
         images: false,
         links: false
@@ -124,19 +124,22 @@ describe('getConversionRequest', () => {
       markdown: {
         selectorAll: 'main',
         attr: 'markdown',
-        exclude: ['pre'],
+        exclude: 'pre',
         toc: false
       }
     })
   })
 })
 
-describe('parseExcludeSelectors', () => {
-  test('caps the list at 50 selectors', () => {
-    const value = Array.from({ length: 60 }, (_, index) => `.x${index}`).join(
-      ','
-    )
-    expect(parseExcludeSelectors(value)).toHaveLength(50)
+describe('toSelector', () => {
+  test.each([
+    [' nav, footer ', 'nav, footer'],
+    [', nav, footer,', 'nav, footer'],
+    [':is(h1, footer)', ':is(h1, footer)'],
+    ['[data-x="a,b"]', '[data-x="a,b"]'],
+    [' , ', '']
+  ])('turns %j into %j', (value, selector) => {
+    expect(toSelector(value)).toBe(selector)
   })
 })
 
@@ -146,7 +149,8 @@ describe('hasNonDefaultOptions', () => {
     expect(
       hasNonDefaultOptions({
         ...DEFAULT_MARKDOWN_OPTIONS,
-        excludeSelectors: ' '
+        excludeSelectors: ' , ',
+        customSelector: ' '
       })
     ).toBe(false)
   })
@@ -157,7 +161,10 @@ describe('hasNonDefaultOptions', () => {
     ['links', false],
     ['excludeSelectors', 'nav'],
     ['customSelector', 'main'],
-    ['waitForLoad', true]
+    ['waitForLoad', true],
+    ['adblock', false],
+    ['cache', false],
+    ['meta', false]
   ])('is true when %s is %j', (name, value) => {
     expect(
       hasNonDefaultOptions({ ...DEFAULT_MARKDOWN_OPTIONS, [name]: value })

@@ -3,7 +3,7 @@ const MAX_RESPONSE_MARKDOWN_LENGTH = 300
 
 const RE_WWW_PREFIX = /^www\./
 
-const MAX_EXCLUDE_SELECTORS = 50
+const RE_EDGE_SEPARATORS = /^[\s,]+|[\s,]+$/g
 
 export const DEFAULT_MARKDOWN_OPTIONS = {
   customSelector: '',
@@ -19,24 +19,19 @@ export const DEFAULT_MARKDOWN_OPTIONS = {
 
 const TRIM_TOGGLES = ['toc', 'images', 'links']
 
-export const parseExcludeSelectors = value =>
-  value
-    .split(',')
-    .map(selector => selector.trim())
-    .filter(Boolean)
-    .slice(0, MAX_EXCLUDE_SELECTORS)
+export const toSelector = value => value.replace(RE_EDGE_SEPARATORS, '')
 
 export const hasNonDefaultOptions = options =>
   Object.entries(DEFAULT_MARKDOWN_OPTIONS).some(([name, value]) =>
     typeof value === 'string'
-      ? (options[name] ?? '').trim() !== value
+      ? toSelector(options[name] ?? '') !== value
       : options[name] !== value
   )
 
 const getTrimOptions = options => {
   const trim = {}
-  const exclude = parseExcludeSelectors(options.excludeSelectors ?? '')
-  if (exclude.length > 0) trim.exclude = exclude
+  const exclude = toSelector(options.excludeSelectors)
+  if (exclude) trim.exclude = exclude
   for (const name of TRIM_TOGGLES) {
     if (options[name] === false) trim[name] = false
   }
@@ -73,7 +68,7 @@ export const stripNoisyMeta = md => {
 }
 
 export const getConversionRequest = options => {
-  const selectorAll = options.customSelector.trim()
+  const selectorAll = toSelector(options.customSelector)
   const dataRule = selectorAll
     ? { selectorAll, attr: 'markdown', ...getTrimOptions(options) }
     : { attr: 'markdown', ...getTrimOptions(options) }

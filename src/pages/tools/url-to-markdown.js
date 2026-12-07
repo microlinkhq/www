@@ -598,7 +598,7 @@ const SettingsPopover = ({
               <Input
                 id='md-exclude'
                 label='Exclude selectors'
-                hint='Removes these elements before conversion. Separate up to 50 selectors with commas.'
+                hint='Removes these elements before conversion. Separate selectors with commas.'
                 placeholder='e.g., nav, footer, .cookie-banner'
                 value={options.excludeSelectors}
                 onChange={e =>
@@ -1758,8 +1758,8 @@ const ProductInformation = () => (
             <div>
               In the settings, uncheck <b>Include table of contents</b>,{' '}
               <b>Include images</b> or <b>Include link URLs</b>. Turning off
-              link URLs keeps the link text. In <b>Advanced options</b>, list up
-              to 50 <b>Exclude selectors</b>, such as{' '}
+              link URLs keeps the link text. In <b>Advanced options</b>, add{' '}
+              <b>Exclude selectors</b>, such as{' '}
               <code>nav, footer, .cookie-banner</code>, to remove those elements
               before conversion.
             </div>
@@ -1969,7 +1969,7 @@ export const Head = () => (
             name: 'How do I trim the markdown before it goes to an LLM?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'In the settings, uncheck "Include table of contents", "Include images" or "Include link URLs". Turning off link URLs keeps the link text. In Advanced options, list up to 50 "Exclude selectors", such as nav, footer, .cookie-banner, to remove those elements before conversion. The same options work in the API.'
+              text: 'In the settings, uncheck "Include table of contents", "Include images" or "Include link URLs". Turning off link URLs keeps the link text. In Advanced options, add "Exclude selectors", such as nav, footer, .cookie-banner, to remove those elements before conversion. The same options work in the API.'
             }
           },
           {
