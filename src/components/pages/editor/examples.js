@@ -231,7 +231,7 @@ export const EXAMPLES = [
           if (child.nodeType !== Node.ELEMENT_NODE) return ''
           return child.matches('input,select,textarea,button') ? '' : labelText(child)
         })
-        .join(' ')
+        .join('')
       const labelledBy = clean(
         (element.getAttribute('aria-labelledby') || '')
           .split(/\\s+/)

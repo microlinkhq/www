@@ -114,6 +114,18 @@ test('page state names a field wrapped in its label from the label text only', (
   expect(elements[0].text).toBe('Shipping speed (required)')
 })
 
+test('page state keeps inline label markup inside one word', () => {
+  const input = createElement({
+    tagName: 'INPUT',
+    type: 'email',
+    labels: [labelNode('E', labelNode('mail'), ' address')]
+  })
+
+  const { elements } = pageState([input])
+
+  expect(elements[0].text).toBe('Email address')
+})
+
 test('page state prefers a field label over its placeholder', () => {
   const input = createElement({
     tagName: 'INPUT',
