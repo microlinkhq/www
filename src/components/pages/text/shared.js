@@ -37,7 +37,7 @@ export const HERO = {
   editorHeight: 100,
   mqlCode: {
     url: 'https://stripe.dev/blog/payment-api-design',
-    data: { text: { attr: 'text' } },
+    text: true,
     meta: false
   }
 }

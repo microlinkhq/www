@@ -430,6 +430,85 @@ const text = await microlink.text('https://github.com', {
 })`)
     })
 
+    describe('markdown and text shorthands', () => {
+      const sdkAndCli = options => {
+        const { JavaScript, CLI } = mqlCode(testUrl, options)
+        return { JavaScript, CLI }
+      }
+
+      test.each([
+        [
+          { markdown: true, meta: false, embed: 'markdown' },
+          {
+            data: { markdown: { attr: 'markdown' } },
+            meta: false,
+            embed: 'markdown'
+          }
+        ],
+        [
+          { markdown: { selector: 'main' }, meta: false },
+          {
+            data: { markdown: { selector: 'main', attr: 'markdown' } },
+            meta: false
+          }
+        ],
+        [
+          { markdown: { selector: 'main', toc: false }, meta: false },
+          {
+            data: {
+              markdown: { selector: 'main', toc: false, attr: 'markdown' }
+            },
+            meta: false
+          }
+        ],
+        [
+          { text: { selector: 'article' }, meta: false },
+          { data: { text: { selector: 'article', attr: 'text' } }, meta: false }
+        ],
+        [
+          { markdown: true, data: { title: { selector: 'h1' } }, meta: false },
+          {
+            data: { title: { selector: 'h1' }, markdown: { attr: 'markdown' } },
+            meta: false
+          }
+        ],
+        [{ markdown: false }, {}]
+      ])('%j writes the SDK and CLI of its data rule', (shorthand, rule) => {
+        expect(sdkAndCli(shorthand)).toEqual(sdkAndCli(rule))
+      })
+
+      test('the URL snippets send the shorthand as written', () => {
+        const { cURL, Python } = mqlCode(testUrl, {
+          markdown: { selector: 'main' },
+          meta: false
+        })
+        expect(cURL).toContain('-d "markdown.selector=main"')
+        expect(cURL).not.toContain('data.markdown')
+        expect(Python).toContain('"markdown.selector": "main"')
+      })
+
+      test('uses the markdown method in the SDK and the CLI', () => {
+        const { JavaScript, CLI } = mqlCode(testUrl, {
+          markdown: true,
+          meta: false,
+          embed: 'markdown'
+        })
+        expect(JavaScript).toContain(
+          "const markdown = await microlink.markdown('https://github.com')"
+        )
+        expect(CLI).toBe('microlink markdown https://github.com')
+      })
+
+      test('a function request keeps markdown as its argument', () => {
+        const { JavaScript } = mqlCode(testUrl, {
+          function: '({ markdown }) => markdown',
+          markdown: true
+        })
+        expect(JavaScript).toContain('microlink.function(')
+        expect(JavaScript).toContain('markdown: true')
+      })
+    })
+
     test('emails collection rule becomes the emails method', () => {
       const result = mqlCode('https://microlink.io', {
         data: { emails: { selector: 'html', attr: 'html', type: 'email' } }
