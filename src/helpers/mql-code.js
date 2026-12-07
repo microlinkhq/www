@@ -38,7 +38,15 @@ const microlink = createClient(${
   apiKey ? `{ apiKey: ${JSON.stringify(apiKey)} }` : ''
 })`
 
-const CONTENT_METHODS = ['markdown', 'html', 'text']
+const CONTENT_OPTIONS = ['selector', 'selectorAll', 'type']
+
+const CONTENT_METHOD_OPTIONS = {
+  markdown: [...CONTENT_OPTIONS, 'exclude', 'toc', 'images', 'links'],
+  html: CONTENT_OPTIONS,
+  text: CONTENT_OPTIONS
+}
+
+const CONTENT_METHODS = Object.keys(CONTENT_METHOD_OPTIONS)
 
 const FORMAT_SHORTHANDS = ['markdown', 'text']
 
@@ -79,12 +87,15 @@ const COLLECTION_METHODS = {
 const isContentConversion = data => {
   const keys = Object.keys(data)
   if (keys.length !== 1 || !CONTENT_METHODS.includes(keys[0])) return false
-  const rule = data[keys[0]]
+  const [method] = keys
+  const rule = data[method]
   return (
     rule !== null &&
     typeof rule === 'object' &&
-    rule.attr === keys[0] &&
-    Object.keys(rule).every(key => key === 'attr' || key === 'selector')
+    rule.attr === method &&
+    Object.keys(rule).every(
+      key => key === 'attr' || CONTENT_METHOD_OPTIONS[method].includes(key)
+    )
   )
 }
 
@@ -263,12 +274,12 @@ const translateToSdkCalls = options => {
     const { data, ...shared } = rest
     if (isContentConversion(data)) {
       const method = Object.keys(data)[0]
-      const { selector } = data[method]
+      const { attr, ...contentOptions } = data[method]
       return [
         {
           method,
           binding: method,
-          opts: { ...(selector && { selector }), ...shared }
+          opts: { ...contentOptions, ...shared }
         }
       ]
     }
@@ -731,18 +742,16 @@ const toCurlValue = value => {
   return /[^\w\-.~:/,@()?=]/.test(string) ? encodeQueryPart(string) : string
 }
 
-const CLI_CONTENT_FLAGS = ['selector', 'selectorAll', 'type']
-
 const toCliContent = method => ({
   prefix: `data.${method}`,
   defaults: { [`data.${method}.attr`]: method },
-  flags: new Set(CLI_CONTENT_FLAGS)
+  flags: new Set(CONTENT_METHOD_OPTIONS[method])
 })
 
 const toCliCollection = method => ({
   prefix: `data.${method}`,
   defaults: flattenObject(COLLECTION_METHODS[method], `data.${method}`),
-  flags: new Set([...CLI_CONTENT_FLAGS, 'attr'])
+  flags: new Set([...CONTENT_OPTIONS, 'attr'])
 })
 
 const CLI_PRODUCTS = {
@@ -826,6 +835,23 @@ const CLI_OUTPUT_OPTIONS = [
   'filter'
 ]
 
+const joinSelectorLists = rule =>
+  Object.fromEntries(
+    Object.entries(rule).map(([name, value]) => [
+      name,
+      Array.isArray(value) ? value.join(',') : value
+    ])
+  )
+
+const toCliParams = (method, options) => {
+  if (!CONTENT_METHODS.includes(method)) return flattenObject(options)
+  const { data, ...shared } = options
+  return flattenObject({
+    ...shared,
+    data: { [method]: joinSelectorLists(data[method]) }
+  })
+}
+
 const toCliCommand = options => {
   const apiFlags = { flags: flattenObject(options) }
   const { meta = false, ...rest } = options
@@ -841,7 +867,7 @@ const toCliCommand = options => {
     return { method, data, flags: flattenObject(shared) }
   }
 
-  const params = flattenObject(rest)
+  const params = toCliParams(method, rest)
   if (CONTENT_METHODS.includes(method) && params.embed === method) {
     delete params.embed
   }

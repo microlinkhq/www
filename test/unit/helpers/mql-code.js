@@ -463,7 +463,10 @@ const text = await microlink.text('https://github.com', {
         ],
         [
           { text: { selector: 'article' }, meta: false },
-          { data: { text: { selector: 'article', attr: 'text' } }, meta: false }
+          {
+            data: { text: { selector: 'article', attr: 'text' } },
+            meta: false
+          }
         ],
         [
           { markdown: true, data: { title: { selector: 'h1' } }, meta: false },
@@ -519,6 +522,52 @@ const text = await microlink.text('https://github.com', {
           "const markdown = await microlink.markdown('https://github.com')"
         )
         expect(CLI).toBe('microlink markdown https://github.com')
+      })
+
+      test('passes the markdown trim options to the markdown method', () => {
+        const { JavaScript, CLI } = mqlCode('https://docs.stripe.com/api', {
+          markdown: {
+            selector: 'main',
+            exclude: ['nav', 'footer'],
+            toc: false,
+            images: false,
+            links: false
+          },
+          meta: false
+        })
+        expect(JavaScript).toContain(
+          "const markdown = await microlink.markdown('https://docs.stripe.com/api', {"
+        )
+        expect(JavaScript).toContain('toc: false,')
+        expect(JavaScript).not.toContain('attr')
+        expect(CLI).toBe(
+          "microlink markdown https://docs.stripe.com/api --selector main --exclude 'nav,footer' --toc false --images false --links false"
+        )
+      })
+
+      test('passes selectorAll to the text method', () => {
+        const { JavaScript, CLI } = mqlCode(testUrl, {
+          text: { selectorAll: ['h1', 'h2'] },
+          meta: false,
+          embed: 'text'
+        })
+        expect(JavaScript).toContain(
+          "const text = await microlink.text('https://github.com', {"
+        )
+        expect(CLI).toBe(
+          "microlink text https://github.com --selectorAll 'h1,h2'"
+        )
+      })
+
+      test('leaves chunk to extract, which the markdown method does not route', () => {
+        const { JavaScript, CLI } = mqlCode(testUrl, {
+          markdown: { selector: 'main', chunk: true },
+          meta: false
+        })
+        expect(JavaScript).toContain('microlink.extract(')
+        expect(CLI).toBe(
+          'microlink extract https://github.com --data \'{"markdown":{"selector":"main","chunk":true,"attr":"markdown"}}\''
+        )
       })
 
       test('a function request keeps markdown as its argument', () => {
