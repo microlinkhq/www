@@ -52,7 +52,7 @@ Available viewport properties:
 |----------|------|-------------|
 | `width` | `<number>` | Page width in pixels |
 | `height` | `<number>` | Page height in pixels |
-| `deviceScaleFactor` | `<number>` | Pixel density (1 = standard, 2 = retina) |
+| `deviceScaleFactor` | `<number>` | Pixel density (1 = standard, 2 = retina, below 1 = a smaller image) |
 | `isMobile` | `<boolean>` | Respect the `<meta viewport>` tag |
 | `hasTouch` | `<boolean>` | Enable touch event support |
 | `isLandscape` | `<boolean>` | Landscape orientation |

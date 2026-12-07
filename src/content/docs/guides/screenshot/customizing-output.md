@@ -1,6 +1,6 @@
 ---
 title: 'Screenshot: Customizing output'
-description: 'Control what your Microlink screenshot captures and how it looks. Full-page mode, element targeting, region clipping, format selection, transparent backgrounds, browser overlays, and code themes.'
+description: 'Control what your Microlink screenshot captures and how it looks. Full-page mode, element targeting, region clipping, thumbnails, format selection, transparent backgrounds, browser overlays, and code themes.'
 ---
 
 import { Figcaption } from 'components/markdown/Figcaption'
@@ -38,6 +38,16 @@ Use `screenshot.clip` to capture a rectangle of the page, given as `{ x, y, widt
 <Figcaption>The rectangle can start below the first screen: the position is measured on the page, not the browser window.</Figcaption>
 
 Reach for it when you know the coordinates, such as a fixed banner slot or a band of a long page. When the area is a DOM node, `element` finds it for you. `clip` cannot be combined with `fullPage`, `element` or `animated`. See the <Link href='/docs/api/parameters/screenshot/clip' children='clip reference' /> for the limits.
+
+## Thumbnails
+
+A screenshot is `viewport.width` × `deviceScaleFactor` pixels wide. To get a smaller image of the same page, lower `deviceScaleFactor` below 1 instead of narrowing the viewport. For a 200px wide thumbnail of the default 1280px viewport, use 200 / 1280 = `0.15625`:
+
+<MultiCodeEditorInteractive height={250} mqlCode={{ url: 'https://microlink.io', screenshot: true, viewport: { deviceScaleFactor: 0.15625 }, meta: false }} />
+
+<Figcaption>A 200×125 thumbnail of the desktop layout.</Figcaption>
+
+The page is still laid out at 1280px, so the thumbnail shows the desktop design scaled down. A narrower `viewport.width` would instead lay the page out at that width, which usually switches it to its mobile layout.
 
 ## Output format
 

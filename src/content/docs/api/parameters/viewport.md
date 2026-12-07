@@ -30,7 +30,7 @@ The default viewport values are provided by the default [device](/docs/api/param
 
 - `width` <Type children='<number>'/>: The page width in pixels
 - `height` <Type children='<number>'/>: The page height in pixels.
-- `deviceScaleFactor` <Type children='<number>'/>: Specify device scale factor.
+- `deviceScaleFactor` <Type children='<number>'/>: Specify device scale factor. The screenshot is `width` × `deviceScaleFactor` pixels wide; a value below 1 gives a smaller image of the same layout, such as a thumbnail.
 - `isMobile` <Type><Type children='<boolean>'/></Type>: Whether the meta viewport tag is taken into account.
 - `hasTouch` <Type><Type children='<boolean>'/></Type>: Specifies if viewport supports touch events.
 - `isLandscape` <Type><Type children='<boolean>'/></Type>: Specifies if viewport is in landscape mode.
