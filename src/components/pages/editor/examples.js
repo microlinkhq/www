@@ -234,9 +234,8 @@ export const EXAMPLES = [
       const label = element.labels
         ? clean([...element.labels].map(node => node.textContent).join(' '))
         : ''
-      const own = element.tagName === 'SELECT'
-        ? element.selectedOptions[0]?.textContent
-        : element.innerText
+      const isField = /^(INPUT|SELECT|TEXTAREA)$/.test(element.tagName)
+      const content = isField ? '' : element.innerText
       const value = element.tagName === 'INPUT' &&
         /^(button|submit|reset)$/.test(element.type)
         ? element.value
@@ -245,13 +244,14 @@ export const EXAMPLES = [
         (element.tagName === 'INPUT' && element.type === 'image')
         ? element.getAttribute('alt')
         : element.querySelector('img[alt]')?.getAttribute('alt')
-      return clean(element.getAttribute('aria-label')) ||
-        clean(element.getAttribute('placeholder')) ||
-        clean(own) ||
-        labelledBy ||
+      return labelledBy ||
+        clean(element.getAttribute('aria-label')) ||
         label ||
         clean(value) ||
-        clean(alt)
+        clean(content) ||
+        clean(alt) ||
+        clean(element.getAttribute('placeholder')) ||
+        clean(element.getAttribute('title'))
     }
     return {
       title: document.title,
@@ -326,8 +326,16 @@ export const EXAMPLES = [
   stylesheets: [...document.querySelectorAll('link[rel="stylesheet"][href]')]
     .map(link => new URL(link.href).hostname)
     .filter((host, index, hosts) => hosts.indexOf(host) === index),
-  globals: ['React', 'Vue', 'angular', 'jQuery', 'Shopify', 'WordPress']
-    .filter(name => name in window)
+  globals: Object.entries({
+    React: 'React',
+    Vue: 'Vue',
+    AngularJS: 'angular',
+    jQuery: 'jQuery',
+    Shopify: 'Shopify',
+    WordPress: 'wp'
+  })
+    .filter(([, global]) => global in window)
+    .map(([technology]) => technology)
 }))`
       })
     )
