@@ -148,6 +148,7 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
     [{ insights: { lighthouse: { preset: 'desktop' }, technologies: false } }],
     [{ data: { links: { attr: 'href', type: 'url' } } }],
     [{ data: { links: { ...LINKS, evaluate: 'a' } } }],
+    [{ data: { text: { attr: 'text', selectorAll: ['h1', 'h2'] } } }],
     [{ function: '({ page }) => {\n  return `it\'s "$x" !!\\d`\n}' }],
     [{ click: ['-a', '--b', "'c", '日本 🎉', '$HOME', '`id`'] }],
     [{ device: 'NaN', timeout: 5, retry: '-5', ttl: 0 }]

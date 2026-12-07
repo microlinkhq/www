@@ -835,20 +835,17 @@ const CLI_OUTPUT_OPTIONS = [
   'filter'
 ]
 
-const joinSelectorLists = rule =>
-  Object.fromEntries(
-    Object.entries(rule).map(([name, value]) => [
-      name,
-      Array.isArray(value) ? value.join(',') : value
-    ])
-  )
+const joinExcludeList = rule =>
+  Array.isArray(rule.exclude)
+    ? { ...rule, exclude: rule.exclude.join(',') }
+    : rule
 
 const toCliParams = (method, options) => {
   if (!CONTENT_METHODS.includes(method)) return flattenObject(options)
   const { data, ...shared } = options
   return flattenObject({
     ...shared,
-    data: { [method]: joinSelectorLists(data[method]) }
+    data: { [method]: joinExcludeList(data[method]) }
   })
 }
 

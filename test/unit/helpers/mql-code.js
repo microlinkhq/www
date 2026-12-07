@@ -547,16 +547,14 @@ const text = await microlink.text('https://github.com', {
 
       test('passes selectorAll to the text method', () => {
         const { JavaScript, CLI } = mqlCode(testUrl, {
-          text: { selectorAll: ['h1', 'h2'] },
+          text: { selectorAll: 'h1' },
           meta: false,
           embed: 'text'
         })
         expect(JavaScript).toContain(
           "const text = await microlink.text('https://github.com', {"
         )
-        expect(CLI).toBe(
-          "microlink text https://github.com --selectorAll 'h1,h2'"
-        )
+        expect(CLI).toBe('microlink text https://github.com --selectorAll h1')
       })
 
       test('a rule named markdown without attr markdown stays an extract rule', () => {
