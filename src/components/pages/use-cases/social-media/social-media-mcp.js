@@ -134,7 +134,7 @@ export const CONTENT = {
         kicker: 'More than social',
         title: 'The same server reads the rest of the web.',
         body: 'The tools are not built for one network. The agent that reads a tweet can also take a screenshot, generate a PDF or turn any article into Markdown, with the same key and the same cache, and cache hits do not count against your quota.',
-        note: 'When not to: search inside a network, timelines, the posts of a profile, follower lists or engagement counts. Each call reads one public URL. For those jobs, connect a tool built on the network’s official API.'
+        note: 'When not to: search inside a network, timelines, the posts of a profile, follower lists or engagement tracked over time. Each call reads one public URL as it is now. For those jobs, connect a tool built on the network’s official API.'
       }
     ]
   },
