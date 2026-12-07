@@ -127,7 +127,7 @@ export const CONTENT = {
       {
         kicker: 'Starts from the link',
         title: 'The URL in the chat is the whole input.',
-        body: 'Official APIs look content up by numeric IDs, usernames or queries. People paste links. Every tool here takes the URL as it is, watch, youtu.be and Shorts links included, and returns the canonical URL with the result.',
+        body: 'Official APIs look content up by numeric IDs, usernames or queries. People paste links. Every tool here takes the URL as it is, watch, youtu.be and Shorts links included, and the metadata tool returns the canonical URL with its result.',
         note: 'To feed whole pages to a model, not only social posts, see [Markdown as LLM context](/use-cases/website-to-markdown/llm-context).'
       },
       {

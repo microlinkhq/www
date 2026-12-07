@@ -140,7 +140,7 @@ export const CONTENT = {
       {
         kicker: 'Starts from the link',
         title: 'The URL in the chat is the whole input.',
-        body: 'People paste links. Every tool takes the LinkedIn URL as it is, a profile, a company page, a job posting, a job search, a post or an article, and returns the canonical URL with the result. A job search URL returns the 60 postings the public page lists, each with its link, so the agent can open the ones that matter.',
+        body: 'People paste links. Every tool takes the LinkedIn URL as it is, a profile, a company page, a job posting, a job search, a post or an article. The metadata tool returns the canonical URL with its result, and the Markdown tool returns the text of the page. A job search URL returns the 60 postings the public page lists, each with its link, so the agent can open the ones that matter.',
         note: 'The Markdown of a profile or a company page is long. To keep it useful in a prompt, see [web pages as LLM context](/use-cases/website-to-markdown/llm-context).'
       },
       {
