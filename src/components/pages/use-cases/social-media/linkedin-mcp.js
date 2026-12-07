@@ -170,7 +170,7 @@ export const CONTENT = {
     {
       question: 'Do I need an API key for the LinkedIn MCP server?',
       answer:
-        'Yes. Without a key the server calls the keyless endpoint, which has no proxy, and LinkedIn needs one, so every request fails. Set MICROLINK_API_KEY in the server config or pass apiKey in a call. The free key includes the proxy.'
+        'Use one. Without a key the server calls the keyless endpoint, which has no proxy, so a request that LinkedIn blocks fails. Set MICROLINK_API_KEY in the server config or pass apiKey in a call. The free key includes the proxy.'
     },
     {
       question: 'Is it legal for an AI agent to read LinkedIn pages?',

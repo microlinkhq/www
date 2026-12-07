@@ -158,7 +158,7 @@ export const CONTENT = {
     {
       question: 'Do I need an API key for the social media MCP server?',
       answer:
-        'Yes, for Instagram, X, TikTok and LinkedIn. Without a key the server calls the keyless endpoint, which has no proxy, and those networks need one, so every request to them fails. Set MICROLINK_API_KEY in the server config or pass apiKey in a call. The free key includes the proxy.'
+        'Use one for Instagram, X, TikTok and LinkedIn. Without a key the server calls the keyless endpoint, which has no proxy, so a request that one of those networks blocks fails. Set MICROLINK_API_KEY in the server config or pass apiKey in a call. The free key includes the proxy.'
     },
     {
       question: 'Is it legal for an AI agent to read social media posts?',

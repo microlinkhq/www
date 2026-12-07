@@ -155,8 +155,9 @@ export const SocialMediaCoverage = () => (
         </Subhead>
         <Text as='p' css={theme({ py: [3, 3, 4, 4] })}>
           Every request starts from the URL of one public page: a post, a video,
-          a profile or a company page. Instagram, X, TikTok and LinkedIn need an
-          API key, and the free one works. A request returns what that one page
+          a profile or a company page. Instagram, X, TikTok and LinkedIn can
+          block automated requests, and an API key, the free one included, adds
+          the proxy that gets past them. A request returns what that one page
           shows, so full timelines, channel uploads and profile grids are out of
           scope. On LinkedIn, that page includes the latest updates of a company
           and the recent activity of a profile.
