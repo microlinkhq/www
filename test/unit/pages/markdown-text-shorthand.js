@@ -9,7 +9,7 @@ const SOURCES = import.meta.glob('../../../src/**/*.{js,md}', {
 const MARKDOWN_DOC = '../../../src/content/docs/api/parameters/markdown.md'
 
 const LONG_FORM_RULE =
-  /data\.markdown\.attr|['"]data\.markdown\.(selectorAll|selector|exclude|toc|images|links)['"]/
+  /data\.markdown\.attr|['"]data\.markdown\.(selectorAll|selector|exclude|toc|images|links|chunk)['"]/
 
 const optionNames = doc => {
   const table = doc.split('## Options')[1].split('\n## ')[0]
