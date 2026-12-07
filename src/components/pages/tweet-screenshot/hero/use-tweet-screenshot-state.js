@@ -152,7 +152,9 @@ export const useTweetScreenshotState = () => {
     setTheme(nextTheme)
     if (!currentUrl) return setQuery({ theme: nextTheme })
     const draft = inputUrl.trim()
-    if (draft && postIdOf(draft) !== postIdOf(currentUrl)) return
+    if (draft && postIdOf(draft) !== postIdOf(currentUrl)) {
+      return setQuery(queryOf(currentUrl, nextTheme))
+    }
     submitUrl(currentUrl, nextTheme)
   }
 
