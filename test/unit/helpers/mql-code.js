@@ -559,6 +559,14 @@ const text = await microlink.text('https://github.com', {
         )
       })
 
+      test('a rule named markdown without attr markdown stays an extract rule', () => {
+        const { JavaScript } = mqlCode(testUrl, {
+          data: { markdown: { selector: 'h1' } },
+          meta: false
+        })
+        expect(JavaScript).toContain('microlink.extract(')
+      })
+
       test('leaves chunk to extract, which the markdown method does not route', () => {
         const { JavaScript, CLI } = mqlCode(testUrl, {
           markdown: { selector: 'main', chunk: true },
