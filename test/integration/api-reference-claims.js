@@ -30,7 +30,8 @@ const WRONG_EVERYWHERE = [
   /resolve immediately with (?:the )?(?:prefetched|content already fetched)/,
   /markdown\(\) calls resolve immediately/,
   /rejected with \[EHEADERS\]/,
-  /at least with a CSS selector/
+  /at least with a CSS selector/,
+  /serve the best format possible|served in modern formats based on client device/i
 ]
 
 const CLAIMS = [
