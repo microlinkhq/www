@@ -146,7 +146,7 @@ See the <Link href='/docs/api/basics/authentication' children='authentication' /
 
 ## Social media URLs
 
-The link to a public post works like any other URL. Instagram, X, TikTok and LinkedIn can block automated requests. Without a key, a blocked request fails. With any API key, the free one included, the <Link href='/docs/api/parameters/proxy' children='proxy' /> retries it, so use one for these networks.
+The link to a public post works like any other URL. Instagram, X, TikTok and LinkedIn can block automated requests. Without a key, a blocked request fails. With any API key, the free one included, the <Link href='/docs/api/parameters/proxy' children='proxy' /> retries the request when it detects the block, so use one for these networks.
 
 <MultiCodeEditorInteractive
   height={220}

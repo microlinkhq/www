@@ -151,7 +151,7 @@ See the <Link href='https://oembed.com/' children='oEmbed specification' /> for 
 
 ## Social media posts
 
-A post URL returns the network's own embed. Instagram, X, TikTok and LinkedIn can block automated requests, and with any API key, the free one included, the <Link href='/docs/api/parameters/proxy' children='proxy' /> retries a blocked one:
+A post URL returns the network's own embed. Instagram, X, TikTok and LinkedIn can block automated requests, and with any API key, the free one included, the <Link href='/docs/api/parameters/proxy' children='proxy' /> retries a request when it detects the block:
 
 <MultiCodeEditorInteractive height={220} mqlCode={{
   url: 'https://www.youtube.com/shorts/_hFKxXG_SrY',

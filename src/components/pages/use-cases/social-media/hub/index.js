@@ -157,10 +157,10 @@ export const SocialMediaCoverage = () => (
           Every request starts from the URL of one public page: a post, a video,
           a profile or a company page. Instagram, X, TikTok and LinkedIn can
           block automated requests, and an API key, the free one included, adds
-          the proxy that gets past them. A request returns what that one page
-          shows, so full timelines, channel uploads and profile grids are out of
-          scope. On LinkedIn, that page includes the latest updates of a company
-          and the recent activity of a profile.
+          the proxy that retries a request when it detects the block. A request
+          returns what that one page shows, so full timelines, channel uploads
+          and profile grids are out of scope. On LinkedIn, that page includes
+          the latest updates of a company and the recent activity of a profile.
         </Text>
         <NetworkGrid>
           {NETWORKS.map((network, index) => (
