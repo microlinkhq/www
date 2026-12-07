@@ -16,3 +16,5 @@ It sets the paper width for the [pdf](/docs/api/parameters/pdf) over the target 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://www.raycast.com', pdf: { width: '640px' } }} />
 
 The value accepts values labeled with units.
+
+The page must be wider than its left and right [margin](/docs/api/parameters/pdf/margin) together, and at most 65535pt (about 910in) wide. Otherwise the request fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).

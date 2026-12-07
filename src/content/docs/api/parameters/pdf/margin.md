@@ -45,3 +45,5 @@ Or, in case you pass an <Type children='<string>'/>, it will be used for all the
   margin: '4mm'
 }
 ```
+
+Each side is zero or more, and the margins must leave room to print: the left and right margins together are narrower than the page, and the top and bottom margins together are shorter than it. Otherwise the request fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).

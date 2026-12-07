@@ -16,3 +16,5 @@ It sets the paper height for the [pdf](/docs/api/parameters/pdf) over the target
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://oxide.computer', pdf: { height: '480px' } }} />
 
 The value accepts values labeled with units.
+
+The page must be taller than its top and bottom [margin](/docs/api/parameters/pdf/margin) together, and at most 65535pt (about 910in) high. Otherwise the request fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
