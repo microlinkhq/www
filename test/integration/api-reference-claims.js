@@ -31,7 +31,7 @@ const WRONG_EVERYWHERE = [
   /markdown\(\) calls resolve immediately/,
   /rejected with \[EHEADERS\]/,
   /at least with a CSS selector/,
-  /serve the best format possible|served in modern formats based on client device/i
+  /determining via `user-agent`|based on client device capabilities/i
 ]
 
 const CLAIMS = [
