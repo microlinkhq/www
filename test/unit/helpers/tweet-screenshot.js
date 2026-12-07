@@ -42,6 +42,8 @@ describe('postIdOf', () => {
     'https://notx.com/NASA/status/20',
     'https://x.com.evil.test/NASA/status/20',
     'not a url',
+    'javascript://x.com/u/status/1/%0Aalert(1)',
+    'ftp://x.com/jack/status/20',
     null,
     undefined
   ])('rejects %j', input => {

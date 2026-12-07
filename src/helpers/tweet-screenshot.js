@@ -39,6 +39,7 @@ export const REQUEST_OPTIONS = {
 }
 
 const POST_HOSTS = ['x.com', 'twitter.com']
+const WEB_PROTOCOLS = ['http:', 'https:']
 const HOST_PREFIX = /^(?:www|mobile|m)\./
 const STATUS_PATH = /^\/(?:\w{1,15}|i\/web|i)\/status(?:es)?\/(\d+)(?:\/|$)/
 const HANDLE = /^@\w{1,15}$/
@@ -49,7 +50,8 @@ export const postIdOf = input => {
   const trimmed = String(input ?? '').trim()
   if (!trimmed) return null
   try {
-    const { hostname, pathname } = new URL(prependHttp(trimmed))
+    const { protocol, hostname, pathname } = new URL(prependHttp(trimmed))
+    if (!WEB_PROTOCOLS.includes(protocol)) return null
     const host = hostname.toLowerCase().replace(HOST_PREFIX, '')
     if (!POST_HOSTS.includes(host)) return null
     return pathname.match(STATUS_PATH)?.[1] ?? null
