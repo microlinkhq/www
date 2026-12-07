@@ -58,8 +58,13 @@ export const CONTENT = {
       },
       {
         label: '2 · Any post URL, at the width of the card',
-        sdk: `const toEmbed = postUrl =>
-  postUrl.replace(/\\/?(\\?.*)?$/, '/embed/captioned/')
+        sdk: `const toEmbed = postUrl => {
+  const url = new URL(postUrl)
+  url.search = ''
+  url.hash = ''
+  url.pathname = url.pathname.replace(/\\/?$/, '/embed/captioned/')
+  return url.toString()
+}
 
 const { url, width, height } = await microlink.screenshot(
   toEmbed('${POST_URL}'),
@@ -68,7 +73,7 @@ const { url, width, height } = await microlink.screenshot(
     viewport: { width: 540, height: 960, deviceScaleFactor: 2 }
   }
 )`,
-        note: 'toEmbed accepts the link as people paste it, with or without the trailing slash or a share query. A 540 px [viewport](/docs/api/parameters/viewport) matches the width of the card, and the 2× pixel density keeps the text sharp: the example comes back at 1080×2032.'
+        note: 'toEmbed accepts the link as people paste it, with or without the trailing slash, a share query or a #fragment. A 540 px [viewport](/docs/api/parameters/viewport) matches the width of the card, and the 2× pixel density keeps the text sharp: the example comes back at 1080×2032.'
       },
       {
         label: '3 · The same request as a URL',
