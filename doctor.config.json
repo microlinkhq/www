@@ -7,6 +7,14 @@
     "overrides": [
       {
         "files": [
+          "test/unit/components/pages/editor/examples.js"
+        ],
+        "rules": [
+          "react-doctor/no-eval"
+        ]
+      },
+      {
+        "files": [
           "src/components/pages/home/hero/use-attract-cycle.js",
           "src/components/pages/metadata/hero/use-reveal-lines.js",
           "src/pages/embed/index.js",

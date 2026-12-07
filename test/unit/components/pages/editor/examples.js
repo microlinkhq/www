@@ -13,6 +13,19 @@ const exampleFunction = id => {
   return new Function('createClient', body)(createClient)
 }
 
+const TEXT_NODE = 3
+const ELEMENT_NODE = 1
+
+const textNode = textContent => ({ nodeType: TEXT_NODE, textContent })
+
+const labelNode = (...childNodes) => ({
+  nodeType: ELEMENT_NODE,
+  childNodes: childNodes.map(child =>
+    typeof child === 'string' ? textNode(child) : child
+  ),
+  matches: () => false
+})
+
 const createElement = ({
   tagName,
   type,
@@ -23,6 +36,7 @@ const createElement = ({
   image
 }) => ({
   tagName,
+  nodeType: ELEMENT_NODE,
   localName: tagName.toLowerCase(),
   type,
   value,
@@ -30,8 +44,15 @@ const createElement = ({
   labels,
   getAttribute: name => attributes[name] ?? null,
   getClientRects: () => [{}],
-  querySelector: () => image ?? null
+  querySelector: () => image ?? null,
+  matches: selector => selector.split(',').includes(tagName.toLowerCase())
 })
+
+const stubBrowser = () => {
+  vi.stubGlobal('Node', { TEXT_NODE, ELEMENT_NODE })
+  vi.stubGlobal('location', { href: 'https://example.com/' })
+  vi.stubGlobal('getComputedStyle', () => ({ visibility: 'visible' }))
+}
 
 const pageState = elements => {
   const body = { children: elements }
@@ -42,10 +63,9 @@ const pageState = elements => {
     body,
     title: 'Fixture',
     getElementById: id =>
-      ({ 'country-label': { textContent: 'Country' } }[id] ?? null)
+      ({ 'country-label': labelNode('Country') }[id] ?? null)
   })
-  vi.stubGlobal('location', { href: 'https://example.com/' })
-  vi.stubGlobal('getComputedStyle', () => ({ visibility: 'visible' }))
+  stubBrowser()
   const page = { $$eval: (selector, fn) => fn(elements) }
   return exampleFunction('page-state')({ page })
 }
@@ -57,7 +77,7 @@ afterEach(() => {
 test('page state names a select from its label, not its selected option', () => {
   const select = createElement({
     tagName: 'SELECT',
-    labels: [{ textContent: 'Shipping speed' }],
+    labels: [labelNode('Shipping speed')],
     innerText: 'Express\nStandard'
   })
   select.selectedOptions = [{ textContent: 'Express' }]
@@ -79,12 +99,27 @@ test('page state names a filled textarea from aria-labelledby, not its content',
   expect(elements[0]).toMatchObject({ role: 'textbox', text: 'Country' })
 })
 
+test('page state names a field wrapped in its label from the label text only', () => {
+  const select = createElement({
+    tagName: 'SELECT',
+    innerText: 'Express\nStandard'
+  })
+  select.labels = [
+    labelNode('Shipping ', labelNode('speed'), select, ' (required)')
+  ]
+  select.selectedOptions = [{ textContent: 'Express' }]
+
+  const { elements } = pageState([select])
+
+  expect(elements[0].text).toBe('Shipping speed (required)')
+})
+
 test('page state prefers a field label over its placeholder', () => {
   const input = createElement({
     tagName: 'INPUT',
     type: 'email',
     attributes: { placeholder: 'you@example.com…' },
-    labels: [{ textContent: 'Email' }]
+    labels: [labelNode('Email')]
   })
   const unlabelled = createElement({
     tagName: 'INPUT',

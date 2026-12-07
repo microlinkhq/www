@@ -225,14 +225,23 @@ export const EXAMPLES = [
     }
     const text = element => {
       const clean = value => (value || '').replace(/\\s+/g, ' ').trim()
+      const labelText = node => [...node.childNodes]
+        .map(child => {
+          if (child.nodeType === Node.TEXT_NODE) return child.textContent
+          if (child.nodeType !== Node.ELEMENT_NODE) return ''
+          return child.matches('input,select,textarea,button') ? '' : labelText(child)
+        })
+        .join(' ')
       const labelledBy = clean(
         (element.getAttribute('aria-labelledby') || '')
           .split(/\\s+/)
-          .map(id => document.getElementById(id)?.textContent || '')
+          .map(id => document.getElementById(id))
+          .filter(Boolean)
+          .map(labelText)
           .join(' ')
       )
       const label = element.labels
-        ? clean([...element.labels].map(node => node.textContent).join(' '))
+        ? clean([...element.labels].map(labelText).join(' '))
         : ''
       const isField = /^(INPUT|SELECT|TEXTAREA)$/.test(element.tagName)
       const content = isField ? '' : element.innerText
