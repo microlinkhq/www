@@ -106,6 +106,7 @@ export const useLinkedInInspectorState = () => {
   const handleSubmit = event => {
     event.preventDefault()
     skipBlurRef.current = true
+    if (normalizeLink(inputUrl) === null) { event.currentTarget.elements.url.focus() }
     trackEvent(INSPECT_EVENT)
     inspect(inputUrl)
   }

@@ -130,6 +130,7 @@ export const useTweetScreenshotState = () => {
   const handleSubmit = event => {
     event.preventDefault()
     skipBlurRef.current = true
+    if (postIdOf(inputUrl) === null) event.currentTarget.elements.url.focus()
     submitUrl(inputUrl, theme)
   }
 
