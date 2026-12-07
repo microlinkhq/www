@@ -818,7 +818,7 @@
             "name": "screenshot.type",
             "in": "query",
             "required": false,
-            "description": "Choose PNG, JPEG or WebP as the file format of your website screenshots. Assets are automatically optimized and served in modern formats based on client device capabilities.",
+            "description": "Choose PNG, JPEG or WebP as the file format of your website screenshots. The Microlink CDN serves a smaller copy, as WebP to browsers that accept it.",
             "schema": {
               "type": "string"
             },

@@ -72,7 +72,7 @@
 - [screenshot › omitBackground](https://microlink.io/docs/api/parameters/screenshot/omitBackground.md): Generate transparent screenshots by omitting the default white background of the webpage.
 - [screenshot › overlay](https://microlink.io/docs/api/parameters/screenshot/overlay.md): Create professional screenshot compositions with customizable browser overlays and backgrounds.
 - [screenshot › quality](https://microlink.io/docs/api/parameters/screenshot/quality.md): Control JPEG or WebP compression for website screenshots. Set quality between 0 and 100 to balance file size and visual fidelity.
-- [screenshot › type](https://microlink.io/docs/api/parameters/screenshot/type.md): Choose PNG, JPEG or WebP as the file format of your website screenshots. Assets are automatically optimized and served in modern formats based on client device capabilities.
+- [screenshot › type](https://microlink.io/docs/api/parameters/screenshot/type.md): Choose PNG, JPEG or WebP as the file format of your website screenshots. The Microlink CDN serves a smaller copy, as WebP to browsers that accept it.
 - [scripts](https://microlink.io/docs/api/parameters/scripts.md): Inject custom JavaScript into a webpage before it is rendered or captured.
 - [scroll](https://microlink.io/docs/api/parameters/scroll.md): Navigate to specific sections of a webpage by scrolling to a DOM element matching a CSS selector.
 - [staleTtl](https://microlink.io/docs/api/parameters/staleTtl.md): Optimize API performance by serving cached content while simultaneously refreshing it in the background.
