@@ -174,7 +174,7 @@ The response for that LinkedIn post, trimmed to the normalized fields:
 }
 ```
 
-<Figcaption>The comment count in the title and description is the one the page showed when this response was generated. A cached response keeps it for up to 24 hours: pass <Link href='/docs/api/parameters/force' children='force' /> for the current count.</Figcaption>
+<Figcaption>The comment count in the title and description is the one the page showed when this response was generated. A cached response keeps it for as long as its <Link href='/docs/api/parameters/ttl' children='ttl' />, 24 hours by default: pass <Link href='/docs/api/parameters/force' children='force' /> for the current count.</Figcaption>
 
 The same call on a post from each network, with an API key:
 
