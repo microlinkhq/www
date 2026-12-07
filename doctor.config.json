@@ -133,6 +133,14 @@
       },
       {
         "files": [
+          "src/helpers/mql-code.js"
+        ],
+        "rules": [
+          "react-doctor/js-set-map-lookups"
+        ]
+      },
+      {
+        "files": [
           "src/components/hook/use-card-data.js"
         ],
         "rules": [
