@@ -121,7 +121,7 @@ export const useTweetScreenshotState = () => {
     trackEvent(CAPTURE_EVENT)
     const isShown =
       `${postIdOf(value)}:${nextTheme}` === lastSubmittedRef.current &&
-      result &&
+      result?.found &&
       !shownError
     if (isShown) return
     capture(value, nextTheme)
