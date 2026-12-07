@@ -31,7 +31,9 @@ const NetworkGrid = styled(Box)`
   }
 `
 
-const NetworkCard = styled(Box)`
+const NetworkCard = styled(Box).withConfig({
+  shouldForwardProp: prop => prop !== '$wide'
+})`
   ${theme({
     display: 'flex',
     flexDirection: 'column',
@@ -44,6 +46,22 @@ const NetworkCard = styled(Box)`
     minWidth: 0
   })}
   box-shadow: ${shadows[1]};
+
+  @media (min-width: ${breakpoints[1]}) {
+    grid-column: ${({ $wide }) => ($wide ? '1 / -1' : 'auto')};
+  }
+`
+
+const TargetGrid = styled(Box).withConfig({
+  shouldForwardProp: prop => prop !== '$wide'
+})`
+  display: grid;
+  grid-template-columns: 1fr;
+  ${theme({ gap: [3, 3, 4, 4] })}
+
+  @media (min-width: ${breakpoints[1]}) {
+    grid-template-columns: ${({ $wide }) => ($wide ? 'repeat(2, 1fr)' : '1fr')};
+  }
 `
 
 const AccentMark = styled(Box).withConfig({
@@ -82,8 +100,8 @@ const Coverage = ({ icon: Icon, color, label, children }) => (
   </Flex>
 )
 
-const Network = ({ network }) => (
-  <NetworkCard>
+const Network = ({ network, wide }) => (
+  <NetworkCard $wide={wide}>
     <Flex css={theme({ flexDirection: 'column', gap: 2 })}>
       <AccentMark $accent={network.accent} aria-hidden='true' />
       <Text
@@ -99,19 +117,21 @@ const Network = ({ network }) => (
         {network.name}
       </Text>
     </Flex>
-    {network.targets.map(({ kind, returns, missing }) => (
-      <Flex key={kind} css={theme({ flexDirection: 'column', gap: 2 })}>
-        <Kind as='h4' css={theme({ m: 0 })}>
-          {kind}
-        </Kind>
-        <Coverage icon={Check} color='green7' label='Returns'>
-          {returns}
-        </Coverage>
-        <Coverage icon={X} color='red7' label='Not available'>
-          {missing}
-        </Coverage>
-      </Flex>
-    ))}
+    <TargetGrid $wide={wide}>
+      {network.targets.map(({ kind, returns, missing }) => (
+        <Flex key={kind} css={theme({ flexDirection: 'column', gap: 2 })}>
+          <Kind as='h4' css={theme({ m: 0 })}>
+            {kind}
+          </Kind>
+          <Coverage icon={Check} color='green7' label='Returns'>
+            {returns}
+          </Coverage>
+          <Coverage icon={X} color='red7' label='Not available'>
+            {missing}
+          </Coverage>
+        </Flex>
+      ))}
+    </TargetGrid>
     <Box css={theme({ mt: 'auto' })}>
       <ArrowLink
         href={network.toolHref}
@@ -134,13 +154,20 @@ export const SocialMediaCoverage = () => (
           What you can read from each network
         </Subhead>
         <Text as='p' css={theme({ py: [3, 3, 4, 4] })}>
-          Every request starts from the URL of one public post, video or
-          profile. No network lets you list the content of a profile, so
-          timelines, channel uploads and profile grids are out of scope.
+          Every request starts from the URL of one public page: a post, a video,
+          a profile or a company page. Instagram, X, TikTok and LinkedIn need an
+          API key, and the free one works. A request returns what that one page
+          shows, so full timelines, channel uploads and profile grids are out of
+          scope. On LinkedIn, that page includes the latest updates of a company
+          and the recent activity of a profile.
         </Text>
         <NetworkGrid>
-          {NETWORKS.map(network => (
-            <Network key={network.name} network={network} />
+          {NETWORKS.map((network, index) => (
+            <Network
+              key={network.name}
+              network={network}
+              wide={NETWORKS.length % 2 === 1 && index === NETWORKS.length - 1}
+            />
           ))}
         </NetworkGrid>
       </SectionInner>
