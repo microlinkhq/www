@@ -16,7 +16,8 @@ const safeDecode = value => {
 const YOUTUBE_VIDEO_ID_RE =
   /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|v\/|live\/)|youtu\.be\/)([\w-]{11})/i
 
-const YOUTUBE_SHORTS_RE = /youtube\.com\/shorts\//i
+const YOUTUBE_SHORTS_RE =
+  /^(?:https?:\/\/)?(?:[\w-]+\.)?youtube\.com\/shorts\//i
 
 const YOUTUBE_FRAME_STYLE = {
   video: 'left:0;width:100%;height:0;position:relative;padding-bottom:56.25%',

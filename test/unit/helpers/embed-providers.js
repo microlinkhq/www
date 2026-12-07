@@ -32,6 +32,21 @@ describe('buildLocalEmbedResponse', () => {
     expect(response.iframe.html).not.toContain('56.25%')
   })
 
+  it('keeps the 16:9 player for a watch URL that mentions a Short in its query', () => {
+    const response = buildLocalEmbedResponse(
+      'https://www.youtube.com/watch?v=dQw4w9WgXcQ&ref=https://www.youtube.com/shorts/aqz-KE-bpKQ'
+    )
+    expect(response.iframe.html).toContain('youtube.com/embed/dQw4w9WgXcQ')
+    expect(response.iframe.html).toContain('padding-bottom:56.25%')
+  })
+
+  it('frames a Short from the mobile site as vertical too', () => {
+    const response = buildLocalEmbedResponse(
+      'https://m.youtube.com/shorts/aqz-KE-bpKQ'
+    )
+    expect(response.iframe.html).toContain('177.78%')
+  })
+
   it('returns null for invalid input', () => {
     expect(buildLocalEmbedResponse('')).toBeNull()
     expect(buildLocalEmbedResponse(undefined)).toBeNull()
