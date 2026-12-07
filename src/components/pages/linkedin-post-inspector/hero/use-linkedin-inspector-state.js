@@ -103,18 +103,11 @@ export const useLinkedInInspectorState = () => {
     return () => window.removeEventListener('popstate', onPopState)
   }, [setQuery, loadFromQuery])
 
-  const submitUrl = value => {
-    trackEvent(INSPECT_EVENT)
-    const isShown =
-      normalizeLink(value) === lastSubmittedRef.current && result && !shownError
-    if (isShown) return
-    inspect(value)
-  }
-
   const handleSubmit = event => {
     event.preventDefault()
     skipBlurRef.current = true
-    submitUrl(inputUrl)
+    trackEvent(INSPECT_EVENT)
+    inspect(inputUrl)
   }
 
   const handleChange = event => {
