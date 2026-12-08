@@ -38,11 +38,14 @@ export const HERO = {
   examples: [
     {
       label: 'Video',
-      mqlCode: { url: 'https://vimeo.com/571394002', video: true }
+      mqlCode: {
+        url: 'https://x.com/SpaceX/status/1732824684683784516',
+        video: true
+      }
     },
     {
       label: 'Audio',
-      mqlCode: { url: 'https://soundcloud.com/tycho/tycho-awake', audio: true }
+      mqlCode: { url: 'https://changelog.com/podcast/600', audio: true }
     }
   ]
 }
