@@ -63,7 +63,7 @@ A designer can ask for one URL at mobile, tablet, and desktop in a single prompt
 - [microlink_meta](/metadata): normalized metadata, including title, description, author, date, image, and favicon.
 - `microlink_extract`: metadata, CSS selector scraping, screenshot, PDF, video, and [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) in one request.
 - [microlink_insights](/insights): a Lighthouse audit plus [Wappalyzer](https://www.wappalyzer.com) tech-stack detection.
-- `microlink_video` and `microlink_audio`: direct playable sources from YouTube, Vimeo, TikTok, SoundCloud, Spotify, and hundreds more.
+- `microlink_video` and `microlink_audio`: direct playable files from YouTube, TikTok, X, Facebook, podcast pages, and hundreds more.
 - `microlink_palette`: the dominant color palette of any page, as hex codes plus [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/)-safe colors.
 
 ## Prompts replace API calls
