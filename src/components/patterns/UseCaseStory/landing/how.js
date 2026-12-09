@@ -13,19 +13,27 @@ import {
 } from 'components/patterns/CustomerStory/primitives'
 import { sdkExample } from 'components/patterns/ExamplesSwitcher'
 
-import { CodeBlock } from './code-block'
+import { CodeBlock, RequestBlock } from './code-block'
 import { inline } from './inline-links'
 import { ParamsList } from './params-list'
-import { curlFor } from './request'
 import { ACCENT } from '../use-cases'
 
-const sourceOf = step => {
-  if (step.sdk) return sdkExample(step.sdk)
-  if (step.request) return curlFor(step.request)
-  return step.code
-}
+const sourceOf = step => (step.sdk ? sdkExample(step.sdk) : step.code)
 
-const languageOf = step => step.language || (step.request ? 'bash' : 'js')
+const Step = ({ step }) =>
+  step.request
+    ? (
+      <RequestBlock step={step.label} request={step.request} note={step.note} />
+      )
+    : (
+      <CodeBlock
+        step={step.label}
+        language={step.language || 'js'}
+        note={step.note}
+      >
+        {sourceOf(step)}
+      </CodeBlock>
+      )
 
 export const HowSection = ({ how }) => (
   <Section id='how-it-works' css={theme({ scrollMarginTop: 4 })}>
@@ -46,14 +54,7 @@ export const HowSection = ({ how }) => (
           })}
         >
           {how.steps.map(step => (
-            <CodeBlock
-              key={step.label}
-              step={step.label}
-              language={languageOf(step)}
-              note={step.note}
-            >
-              {sourceOf(step)}
-            </CodeBlock>
+            <Step key={step.label} step={step} />
           ))}
         </Flex>
       </Figure>
