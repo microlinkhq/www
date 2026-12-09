@@ -8,11 +8,11 @@
 
 ## API
 
-- [Authentication](https://microlink.io/docs/api/basics/authentication.md): Securely authenticate your Microlink API requests using x-api-key headers. Includes best practices for Pro plan integration and protecting tokens via proxy for frontend usage.
+- [Authentication](https://microlink.io/docs/api/basics/authentication.md): Securely authenticate your Microlink API requests using x-api-key headers. Includes best practices for production integration and protecting tokens via proxy for frontend usage.
 - [Cache](https://microlink.io/docs/api/basics/cache.md): Optimize API performance with Microlink built-in cache layer. Understand unified vs. edge node caching, x-cache-status headers, and how to use ttl or force for cache invalidation.
 - [Compression](https://microlink.io/docs/api/basics/compression.md): Reduce API latency and payload size using Brotli and Gzip compression. Learn how to configure Accept-Encoding headers and verify content-encoding for optimized Microlink API responses.
 - [Endpoint](https://microlink.io/docs/api/basics/endpoint.md): Access Microlink API via free and pro endpoints. Learn how to perform HTTP GET requests, use camelCase or snake_case query parameters, and automate endpoint selection using the SDK.
-- [Error codes](https://microlink.io/docs/api/basics/error-codes.md): Troubleshoot Microlink API error codes including EAUTH, ERATE, and EBRWSRTIMEOUT. Find solutions for authentication issues, rate limits, timeouts, and specific Pro plan parameter requirements.
+- [Error codes](https://microlink.io/docs/api/basics/error-codes.md): Troubleshoot Microlink API error codes including EAUTH, ERATE, and EBRWSRTIMEOUT. Find solutions for authentication issues, rate limits, timeouts, and parameters that need an API key.
 - [Format](https://microlink.io/docs/api/basics/format.md): Understand the Microlink API response format based on the JSend specification. Learn about status codes, JSON data payloads, and how to handle error messages.
 - [Rate limit](https://microlink.io/docs/api/basics/rate-limit.md): Understand Microlink API rate limits for free and pro endpoints. Monitor usage via x-rate-limit headers, handle HTTP 429, and scale your quota for high-concurrency.
 - [CLI](https://microlink.io/docs/api/getting-started/cli.md): Install and use the CLI to interact with the API from your terminal. Every product is a subcommand; flags map to API options.
@@ -40,7 +40,14 @@
 - [insights › lighthouse](https://microlink.io/docs/api/parameters/insights/lighthouse.md): Generate comprehensive Google Lighthouse reports for any URL. Export web performance audits in JSON, HTML, or CSV formats using custom configurations via Microlink API.
 - [insights › technologies](https://microlink.io/docs/api/parameters/insights/technologies.md): Identify the software stack behind any URL using Microlink technology detection. It returns a detailed list of frameworks, CDNs, and analytics tools with confidence scores.
 - [javascript](https://microlink.io/docs/api/parameters/javascript.md): Control whether JavaScript is executed within the headless browser for a target URL.
+- [markdown › chunk](https://microlink.io/docs/api/parameters/markdown/chunk.md): Split the Markdown of any URL into token-counted chunks under their headings, ready to embed for RAG and semantic search.
+- [markdown › exclude](https://microlink.io/docs/api/parameters/markdown/exclude.md): Remove cookie banners, navigation, footers, or any element you name with CSS selectors before converting a page into Markdown.
+- [markdown › images](https://microlink.io/docs/api/parameters/markdown/images.md): Remove images from the Markdown of a page, to keep only the text an LLM or a search index needs.
 - [markdown](https://microlink.io/docs/api/parameters/markdown.md): Convert any URL, a web page, a PDF or an office document, into clean Markdown with one query parameter. Scope it, exclude elements, drop the table of contents, images, or link URLs, or split it into chunks for embeddings.
+- [markdown › links](https://microlink.io/docs/api/parameters/markdown/links.md): Keep the text of each link and drop its URL from the Markdown of a page, so the content uses fewer tokens.
+- [markdown › selector](https://microlink.io/docs/api/parameters/markdown/selector.md): Convert only the part of a page you need into Markdown, such as the main content or the article body, with a CSS selector.
+- [markdown › selectorAll](https://microlink.io/docs/api/parameters/markdown/selectorAll.md): Convert every element matching a CSS selector into its own Markdown string, such as each article in a feed or each section of a page.
+- [markdown › toc](https://microlink.io/docs/api/parameters/markdown/toc.md): Skip the table of contents that opens the Markdown of a page with headings, and keep only the content.
 - [mediaType](https://microlink.io/docs/api/parameters/mediaType.md): Switch between "screen" and "print" CSS media queries to control how a website renders for capture.
 - [meta](https://microlink.io/docs/api/parameters/meta.md): Extract normalized metadata from any URL, including titles, descriptions, images, and logos.
 - [modules](https://microlink.io/docs/api/parameters/modules.md): Inject JavaScript modules into a webpage during the rendering process.
@@ -94,7 +101,7 @@
 - [Overview](https://microlink.io/docs/cards/getting-started/overview.md): Create, automate, and scale dynamic visual assets with Microlink Cards, merges code and data. Use a React-based interactive editor, generate optimized images on the fly.
 - [Presets](https://microlink.io/docs/cards/getting-started/presets.md): Utilize pre-defined design templates as the foundation for your dynamic visuals. Presets serve as reusable design building blocks that allow for the infinite generation of social media assets.
 - [Query Variables](https://microlink.io/docs/cards/getting-started/query-variables.md): Dynamicize your designs by passing data directly through URL parameters to create unique variations of a single template.
-- [Authentication](https://microlink.io/docs/cards/others/authentication.md): Securely authenticate your API requests while protecting your credentials from public exposure. You can safely inject your Pro API key and restrict usage to authorized domains.
+- [Authentication](https://microlink.io/docs/cards/others/authentication.md): Securely authenticate your API requests while protecting your credentials from public exposure. You can safely inject your API key and restrict usage to authorized domains.
 - [Encoding](https://microlink.io/docs/cards/others/encoding.md): Manage how your design state and configuration are stored within the URL to ensure compatibility with the Microlink API.
 - [Pricing](https://microlink.io/docs/cards/others/pricing.md): Cards operates on a consumption-based model tied to the Microlink API. Cloud-rendered screenshot served via a global edge network, usage counts toward your API quota.
 
@@ -119,12 +126,12 @@
 - [Data extraction: Private pages](https://microlink.io/docs/guides/data-extraction/private-pages.md): Extract data from authenticated, session-based, or header-dependent pages safely.
 - [Data extraction: Troubleshooting](https://microlink.io/docs/guides/data-extraction/troubleshooting.md): Debug empty fields, wrong selectors, timing issues, and collection shape errors when extracting custom data.
 - [Embed: Caching and performance](https://microlink.io/docs/guides/embed/caching-and-performance.md): Keep embeds fast at scale. Cache embed responses, avoid hot-linking issues, prefer direct embed for static markup, and tune TTL for the right freshness.
-- [Embed: Generate custom previews with AI](https://microlink.io/docs/guides/embed/custom-previews-with-ai.md): Skip the Embed SDK and ship link previews styled to your project. Use the Microlink metadata API for the data and let Cursor, Claude Code, or any AI coding assistant generate the markup that matches your existing design system.
+- [Embed: Generate custom previews with AI](https://microlink.io/docs/guides/embed/custom-previews-with-ai.md): Build link previews in your own design system. Fetch the data from the Microlink metadata API and let an AI coding assistant write the markup.
 - [Embed: iframe parameter](https://microlink.io/docs/guides/embed/iframe.md): Return ready-to-inject embed HTML and scripts from any oEmbed provider. Learn what the iframe field returns, how to inject it, when to use it instead of a custom card, and which providers are supported.
 - [Embed](https://microlink.io/docs/guides/embed.md): Turn any URL into a rich preview, an interactive player, or an asset URL. Pick the Embed SDK, the oEmbed iframe or metadata HTML. Each starts from one API call.
 - [Embed: Metadata API with custom HTML/CSS](https://microlink.io/docs/guides/embed/metadata-api.md): Build link previews entirely in your own markup. Use the Microlink metadata API to fetch normalized fields, then style them with custom HTML and CSS to match your design system.
 - [Embed: Private pages and proxy](https://microlink.io/docs/guides/embed/private-pages-and-proxy.md): Embed authenticated dashboards, geofenced content, and pages blocked by antibot systems. Forward credentials safely, route through proxies, and keep secrets out of public embed URLs.
-- [Embed: SDK](https://microlink.io/docs/guides/embed/sdk.md): The Microlink Embed SDK turns any URL into a preview card or interactive iframe with one drop-in component. Available for React, Vue, and vanilla JavaScript, under 10KB, framework-agnostic.
+- [Embed: SDK](https://microlink.io/docs/guides/embed/sdk.md): The Microlink Embed SDK turns any URL into a preview card or interactive iframe with one drop-in component. Available for React and vanilla JavaScript, framework-agnostic.
 - [Embed: Troubleshooting](https://microlink.io/docs/guides/embed/troubleshooting.md): Debug embed-specific failures: missing iframes, broken images, hot-linking blocks, missing og:image, and inconsistent provider widgets.
 - [Function: Browser interaction](https://microlink.io/docs/guides/function/browser-interaction.md): Use Puppeteer to interact with a headless browser: click, wait, navigate, extract data, and combine with other Microlink parameters.
 - [Function](https://microlink.io/docs/guides/function.md): Run custom JavaScript remotely inside Microlink's headless browser, return exactly the result you need, and know when to reach for functions over simpler workflows.
@@ -154,7 +161,7 @@
 - [PDF: Troubleshooting](https://microlink.io/docs/guides/pdf/troubleshooting.md): Debug PDF generation failures and wrong output. Fix missing content, bad layout, and wrong print styling.
 - [Screenshot: Browser settings](https://microlink.io/docs/guides/screenshot/browser-settings.md): Configure the headless browser before capturing a screenshot. Set viewport dimensions, emulate devices, force dark mode, control CSS media type, and manage animations.
 - [Screenshot: Caching and performance](https://microlink.io/docs/guides/screenshot/caching-and-performance.md): Optimize Microlink screenshot requests for speed and cost. Disable unnecessary metadata, tune browser settings, and apply the right cache strategy.
-- [Screenshot: Customizing output](https://microlink.io/docs/guides/screenshot/customizing-output.md): Control what your Microlink screenshot captures and how it looks. Full-page mode, element targeting, format selection, transparent backgrounds, browser overlays, and code themes.
+- [Screenshot: Customizing output](https://microlink.io/docs/guides/screenshot/customizing-output.md): Control what your Microlink screenshot captures and how it looks. Full-page mode, element targeting, region clipping, thumbnails, format selection, transparent backgrounds, browser overlays, and code themes.
 - [Screenshot: Delivery and embedding](https://microlink.io/docs/guides/screenshot/embedding.md): Choose the right way to consume Microlink screenshots. Use JSON responses and CDN URLs in app workflows, or embed screenshots directly in HTML, CSS, Markdown, and OG tags.
 - [Screenshot](https://microlink.io/docs/guides/screenshot.md): Take your first website screenshot with Microlink API, learn how screenshot options work, and choose the right delivery mode for your use case.
 - [Screenshot: Page interaction](https://microlink.io/docs/guides/screenshot/page-interaction.md): Interact with web pages before taking a screenshot. Click buttons, scroll to sections, wait for content, inject CSS and JavaScript, and block ads.
@@ -177,15 +184,13 @@
 
 ## SDK
 
-- [CLI](https://microlink.io/docs/sdk/getting-started/cli.md): Use the microlink binary bundled with the Microlink SDK. Every product is a subcommand, with flags mapping one-to-one to the SDK options, plus login, tracing, and structured input.
+- [CLI](https://microlink.io/docs/sdk/getting-started/cli.md): Use the microlink binary bundled with the Microlink SDK. Every product is a subcommand, with flags mapping one-to-one to the SDK options, plus setup, login, tracing, and structured input.
 - [Errors](https://microlink.io/docs/sdk/getting-started/errors.md): Handle Microlink SDK failures with MicrolinkError. Every method throws a typed error carrying code, statusCode, and a human-readable description, and the client keeps the last request around for debugging.
 - [Options](https://microlink.io/docs/sdk/getting-started/options.md): How the Microlink SDK routes options, plus the shared options every method accepts: browser emulation, page lifecycle, cache, and request controls.
 - [Overview](https://microlink.io/docs/sdk/getting-started/overview.md): Get started with the Microlink SDK. The microlink.io package exposes every Microlink product as a method for Node.js, browsers, and Deno, custom data extraction rules included.
+- [audio](https://microlink.io/docs/sdk/methods/audio.md): Get the primary audio track of any URL as a direct asset with the Microlink SDK, with duration, size, and format.
 - [audios](https://microlink.io/docs/sdk/methods/audios.md): Get every audio source on a page as an array of absolute URLs with the Microlink SDK.
 - [emails](https://microlink.io/docs/sdk/methods/emails.md): Get every email address found on a page as an array of bare strings with the Microlink SDK, from mailto links and plain text alike.
-- [images](https://microlink.io/docs/sdk/methods/images.md): Get every image on a page as an array of absolute URLs with the Microlink SDK, including lazy-loaded galleries via a custom attribute.
-- [links](https://microlink.io/docs/sdk/methods/links.md): Get every link on a page as an array of absolute, deduplicated URLs with the Microlink SDK, optionally scoped to a CSS selector.
-- [videos](https://microlink.io/docs/sdk/methods/videos.md): Get every video source on a page as an array of absolute URLs with the Microlink SDK.
 - [embed](https://microlink.io/docs/sdk/methods/embed.md): Get oEmbed-style iframe HTML for any URL with the Microlink SDK: ready-to-render markup and the scripts it needs, for hundreds of providers such as YouTube, X, Spotify, and TikTok.
 - [attr](https://microlink.io/docs/sdk/methods/extract/attr.md): Extract HTML attributes, text, inner HTML, Markdown, or JSON from any URL with the attr primitive of extract in the Microlink SDK, and nest rules under it to build objects.
 - [evaluate](https://microlink.io/docs/sdk/methods/extract/evaluate.md): Execute custom JavaScript strings or functions within the headless browser context to extract dynamic data or interact with the DOM using the evaluate primitive through the Microlink SDK.
@@ -195,14 +200,26 @@
 - [type](https://microlink.io/docs/sdk/methods/extract/type.md): Validate and cast extracted values into specific data types like strings, numbers, images, or URLs with the Microlink SDK. Ensure data consistency and correctness for your API responses.
 - [function](https://microlink.io/docs/sdk/methods/function.md): Execute your own JavaScript against a live page with the Microlink SDK: full Puppeteer access, npm packages, named arguments, profiling, and automatic compression, with no browser fleet to manage.
 - [html](https://microlink.io/docs/sdk/methods/html.md): Get the rendered HTML of any URL with the Microlink SDK, optionally scoped to a CSS selector.
+- [images](https://microlink.io/docs/sdk/methods/images.md): Get every image on a page as an array of absolute URLs with the Microlink SDK, including lazy-loaded galleries via a custom attribute.
 - [lighthouse](https://microlink.io/docs/sdk/methods/lighthouse.md): Run a full Lighthouse report for any URL with the Microlink SDK, choosing categories and audits and getting the report as JSON, HTML, or CSV.
-- [technologies](https://microlink.io/docs/sdk/methods/technologies.md): Detect the tech stack behind any URL with the Microlink SDK: frameworks, CDNs, analytics, and more, each with a confidence score, logo, and categories.
+- [links](https://microlink.io/docs/sdk/methods/links.md): Get every link on a page as an array of absolute, deduplicated URLs with the Microlink SDK, optionally scoped to a CSS selector.
 - [logo](https://microlink.io/docs/sdk/methods/logo.md): Get the brand logo behind any URL with the Microlink SDK, as a hosted image asset, with an optional square variant and color palette.
 - [markdown](https://microlink.io/docs/sdk/methods/markdown.md): Convert any URL to clean Markdown with the Microlink SDK, scoped to a CSS selector when needed. Ready for LLM context windows, RAG pipelines, and documentation imports.
-- [audio](https://microlink.io/docs/sdk/methods/audio.md): Get the primary audio track of any URL as a direct asset with the Microlink SDK, with duration, size, and format.
-- [video](https://microlink.io/docs/sdk/methods/video.md): Get the primary video of any URL as a direct, playable asset with the Microlink SDK, with duration, dimensions, size, and format.
 - [metadata](https://microlink.io/docs/sdk/methods/metadata.md): Get unified metadata for any URL with the Microlink SDK: title, description, image, logo, author, publisher, date, and language, normalized from Open Graph, Twitter Cards, JSON-LD, and HTML.
 - [pdf](https://microlink.io/docs/sdk/methods/pdf.md): Print any URL to a hosted PDF with the Microlink SDK: paper format, landscape, margins, scale, page ranges, custom paper size, and background graphics.
 - [screenshot](https://microlink.io/docs/sdk/methods/screenshot.md): Capture any URL as a hosted image with the Microlink SDK: full page, element, JPEG quality, transparent background, browser overlays, device emulation, and short video recordings.
+- [autocomplete](https://microlink.io/docs/sdk/methods/search/autocomplete.md): Get Google autocomplete suggestions as structured data with the Microlink SDK: query strings for expansion, demand modeling, and prompt seeding.
+- [image search](https://microlink.io/docs/sdk/methods/search/images.md): Get Google Images results as structured data with the Microlink SDK: full-resolution URLs, dimensions, thumbnails, and creator attribution.
 - [search](https://microlink.io/docs/sdk/methods/search.md): Get Google results as structured data with the Microlink SDK: web, news, images, videos, places, maps, shopping, scholar, patents, and autocomplete, with pagination and per-result content expansion.
+- [maps](https://microlink.io/docs/sdk/methods/search/maps.md): Get Google Maps places as structured data with the Microlink SDK: hours, price level, ratings, place types, and Place IDs.
+- [news](https://microlink.io/docs/sdk/methods/search/news.md): Get Google News articles as structured data with the Microlink SDK: headline, publisher, publication date, snippet, and thumbnail.
+- [patents](https://microlink.io/docs/sdk/methods/search/patents.md): Get Google Patents filings as structured data with the Microlink SDK: inventor, assignee, ISO 8601 dates, figures, and PDF links.
+- [places](https://microlink.io/docs/sdk/methods/search/places.md): Get Google Places listings as structured data with the Microlink SDK: address, coordinates, rating, phone, and category.
+- [scholar](https://microlink.io/docs/sdk/methods/search/scholar.md): Get Google Scholar papers as structured data with the Microlink SDK: citations, publication year, publisher line, and PDF links.
+- [web search](https://microlink.io/docs/sdk/methods/search/search.md): Get Google web results as structured data with the Microlink SDK: title, URL, and snippet, plus knowledge graph, related questions, and related searches.
+- [shopping](https://microlink.io/docs/sdk/methods/search/shopping.md): Get Google Shopping results as structured data with the Microlink SDK: parsed prices, merchant, ratings, and product identifiers.
+- [video search](https://microlink.io/docs/sdk/methods/search/videos.md): Get Google Videos results as structured data with the Microlink SDK: title, channel, duration, publish date, and thumbnail.
+- [technologies](https://microlink.io/docs/sdk/methods/technologies.md): Detect the tech stack behind any URL with the Microlink SDK: frameworks, CDNs, analytics, and more, each with a confidence score, logo, and categories.
 - [text](https://microlink.io/docs/sdk/methods/text.md): Get readable plain text from any URL with the Microlink SDK, with the markup stripped out and optionally scoped to a CSS selector.
+- [video](https://microlink.io/docs/sdk/methods/video.md): Get the primary video of any URL as a direct, playable asset with the Microlink SDK, with duration, dimensions, size, and format.
+- [videos](https://microlink.io/docs/sdk/methods/videos.md): Get every video source on a page as an array of absolute URLs with the Microlink SDK.

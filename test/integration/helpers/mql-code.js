@@ -35,8 +35,8 @@ describe.each(CONTENT_METHODS)('the %s SDK method', method => {
   })
 
   test('leaves an undocumented option to extract', () => {
-    expect(documentedOptions(method)).not.toContain('chunk')
-    expect(sdkMethodOf(method, 'chunk')).toBe('extract')
+    expect(documentedOptions(method)).not.toContain('undocumented')
+    expect(sdkMethodOf(method, 'undocumented')).toBe('extract')
   })
 })
 
@@ -45,7 +45,7 @@ test('markdown documents options that text does not take', () => {
   const markdownOnly = documentedOptions('markdown').filter(
     option => !textOptions.includes(option)
   )
-  expect(markdownOnly).toEqual(['exclude', 'toc', 'images', 'links'])
+  expect(markdownOnly).toEqual(['exclude', 'toc', 'images', 'links', 'chunk'])
   for (const option of markdownOnly) {
     expect(sdkMethodOf('text', option)).toBe('extract')
   }
