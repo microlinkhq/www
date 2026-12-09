@@ -13,6 +13,6 @@ It sets whether the [markdown](/docs/api/parameters/markdown) over the target [u
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://docs.stripe.com/api', markdown: { toc: false }, meta: false }} />
 
-When the page has headings, the Markdown starts with a `## Table of Contents` list that links to each one. Set it to `false` to skip it.
+When the page has headings, the Markdown starts with a table of contents that links to each one. Set it to `false` to skip it.
 
-[chunk](/docs/api/parameters/markdown/chunk) always leaves the table of contents out, so `toc: true` with `chunk` fails with [EINVALDATA](/docs/api/basics/error-codes#einvaldata).
+Chunks never include it, so turning it on together with [chunk](/docs/api/parameters/markdown/chunk) fails with [EINVALDATA](/docs/api/basics/error-codes#einvaldata).

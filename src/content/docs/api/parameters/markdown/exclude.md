@@ -12,6 +12,8 @@ It removes the elements matching the given [CSS selectors](https://developer.moz
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://docs.stripe.com/api', markdown: { selector: 'main', exclude: ['nav', 'footer'] }, meta: false }} />
 
-Use it to drop what is not content, such as cookie banners, navigation, or footers. Pass one selector as a <Type children='<string>'/>, or up to 50 as a list. In raw query strings, separate them with commas, such as `markdown.exclude=nav,footer`.
+Use it to drop what is not content, such as cookie banners, navigation, or footers.
 
-With [selector](/docs/api/parameters/markdown/selector) or [selectorAll](/docs/api/parameters/markdown/selectorAll), write them relative to the selected element: only the elements inside it are removed.
+Pass one selector, or a list of up to 50. In a query string, separate them with commas, such as `markdown.exclude=nav,footer`.
+
+When you also scope the conversion with [selector](/docs/api/parameters/markdown/selector), write the selectors relative to the selected element. Only the elements inside it are removed.

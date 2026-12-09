@@ -26,6 +26,8 @@ The field is then a list, with one Markdown string per element, in page order:
 }
 ```
 
-Each element is converted on its own, so each one gets its own table of contents when it has headings. Set [toc](/docs/api/parameters/markdown/toc) to `false` to drop them.
+Each element is converted on its own, so each one gets its own table of contents when it has headings. Turn off [toc](/docs/api/parameters/markdown/toc) to drop them, as the example does.
 
-A selector that matches nothing returns `null` for the field. With [chunk](/docs/api/parameters/markdown/chunk), the field is a list with one list of chunks per element. To convert only the first match, use [selector](/docs/api/parameters/markdown/selector).
+When nothing matches, the field is `null`.
+
+Combined with [chunk](/docs/api/parameters/markdown/chunk), you get one list of chunks per element.

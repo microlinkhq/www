@@ -35,9 +35,9 @@ It splits the [markdown](/docs/api/parameters/markdown) over the target [url](/d
 
 Each chunk has:
 
-- `text`: a piece of the Markdown, copied as is, except that a run of more than 64 spaces, tabs, or other whitespace within a line is shortened to 64, a code block keeps at most 8 blank lines in a row, and every line ends with `\n`.
-- `tokens`: the exact number of tokens in `text`, counted with the `o200k_base` tokenizer used by OpenAI models such as GPT-4o.
-- `headings`: the headings the chunk sits under, from the top level down, such as `["Install", "macOS"]`, as plain text, cut to 200 characters each, and shorter on a page with many small sections. It is empty for text before the first heading, and an empty heading, such as `##` alone, is `""`.
+- `text`: a piece of the Markdown, copied as is. Runs of whitespace longer than 64 characters are shortened, code blocks keep at most 8 blank lines in a row, and every line ends with a newline.
+- `tokens`: the exact token count of the text, using the o200k_base tokenizer of OpenAI models such as GPT-4o.
+- `headings`: the headings the chunk sits under, from the top level down, as plain text. Each one is cut to 200 characters, or less on a page with many small sections. The list is empty for text before the first heading.
 
 ## How the Markdown is split
 
@@ -45,10 +45,10 @@ A chunk never spans two headings, including headings inside lists and block quot
 
 ## Chunk size and overlap
 
-`chunk: true` uses 512 tokens per chunk with 64 of overlap. Pass an object to change them:
+By default, a chunk has up to 512 tokens, with 64 tokens of overlap. Pass an object to change them:
 
 - `tokens` (default <Type children='512'/>): the most tokens a chunk can have, from <Type children='256'/> to <Type children='8192'/>.
-- `overlap` (default <Type children='64'/>): up to this many tokens from the end of a chunk open the next chunk under the same heading, from <Type children='0'/> to <Type children='1024'/> and at most half of `tokens`.
+- `overlap` (default <Type children='64'/>): how many tokens from the end of a chunk are repeated at the start of the next one under the same heading, from <Type children='0'/> to <Type children='1024'/>, and at most half of the chunk size.
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://docs.stripe.com/api', markdown: { selector: 'main', chunk: { tokens: 1024, overlap: 128 } }, meta: false }} />
 
@@ -56,7 +56,7 @@ Values out of these ranges fail with [EINVALDATA](/docs/api/basics/error-codes#e
 
 ## With other options
 
-- Chunks leave out the table of contents, so [toc](/docs/api/parameters/markdown/toc) `true` with `chunk` fails with [EINVALDATA](/docs/api/basics/error-codes#einvaldata).
-- With [selectorAll](/docs/api/parameters/markdown/selectorAll), the field is a list with one list of chunks per element.
-- A [selector](/docs/api/parameters/markdown/selector) that matches nothing returns an empty list.
-- With [embed](/docs/api/parameters/embed), `embed=markdown` answers the list as JSON.
+- Chunks never include the table of contents, so turning on [toc](/docs/api/parameters/markdown/toc) with chunks fails with EINVALDATA.
+- With [selectorAll](/docs/api/parameters/markdown/selectorAll), you get one list of chunks per element.
+- When the selector matches nothing, you get an empty list.
+- With [embed](/docs/api/parameters/embed), the response body is the list as JSON.

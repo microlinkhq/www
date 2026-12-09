@@ -24,9 +24,9 @@ When it's enabled, a new `markdown` data field will be part of the response payl
 }
 ```
 
-The URL can be a web page, a PDF file with a text layer, or a `docx`, `xlsx`, `pptx`, `odt`, `rtf`, or `epub` document.
+The URL can be a web page, a PDF with a text layer, or an office document such as Word, Excel, PowerPoint, OpenDocument, RTF, or EPUB.
 
-In the SDK, use `markdown: true` for the default behavior or pass an object when you need Markdown-specific options:
+Pass an object instead of `true` to configure the conversion:
 
 ```js
 {
@@ -37,9 +37,17 @@ In the SDK, use `markdown: true` for the default behavior or pass an object when
 }
 ```
 
-In raw query strings, the same options are expressed with dot notation such as `markdown.selector=main`. Setting any option enables `markdown`, so `markdown.toc=false` alone is enough.
+In a query string, use dot notation, such as `markdown.toc=false`. Setting any option turns Markdown on.
 
-You can configure different specific options, such as [selector](/docs/api/parameters/markdown/selector), [selectorAll](/docs/api/parameters/markdown/selectorAll), [exclude](/docs/api/parameters/markdown/exclude), [toc](/docs/api/parameters/markdown/toc), [images](/docs/api/parameters/markdown/images), or [links](/docs/api/parameters/markdown/links), or split it into chunks for embeddings with [chunk](/docs/api/parameters/markdown/chunk):
+You can configure different specific options:
+
+- [selector](/docs/api/parameters/markdown/selector) converts only the first element that matches.
+- [selectorAll](/docs/api/parameters/markdown/selectorAll) converts every element that matches.
+- [exclude](/docs/api/parameters/markdown/exclude) removes elements before the conversion.
+- [toc](/docs/api/parameters/markdown/toc) skips the table of contents.
+- [images](/docs/api/parameters/markdown/images) removes images.
+- [links](/docs/api/parameters/markdown/links) keeps the text of each link and drops its URL.
+- [chunk](/docs/api/parameters/markdown/chunk) splits the result into chunks for embeddings.
 
 <MultiCodeEditorInteractive
   mqlCode={{
@@ -55,16 +63,18 @@ You can configure different specific options, such as [selector](/docs/api/param
   }}
 />
 
-Also, combine it with [embed](/docs/api/parameters/embed) to get the Markdown as the response body, with a `text/markdown` content type, instead of JSON:
+Also, combine it with [embed](/docs/api/parameters/embed) to get the Markdown itself as the response body, instead of JSON:
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://docs.stripe.com/api', markdown: true, meta: false, embed: 'markdown' }} />
 
-[meta](/docs/api/parameters/meta) keeps its default, as with [screenshot](/docs/api/parameters/screenshot). With metadata on and `embed=markdown`, the body opens with YAML frontmatter (title, description, author, date, and more). Set `meta=false` for the Markdown body alone.
+With metadata on, the body opens with YAML frontmatter: title, description, author, date, and more. Set `meta: false` to get only the Markdown.
 
-`markdown` is a shorthand for a [data](/docs/api/parameters/data) rule called `markdown` with `attr: 'markdown'`. This request is the same request as `markdown: { selector: 'main' }`, and they share one cache entry:
+Under the hood, `markdown` is a shorthand for a [data](/docs/api/parameters/data) rule. This request does the same as `markdown: { selector: 'main' }`, and both share one cache entry:
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://docs.stripe.com/api', data: { markdown: { selector: 'main', attr: 'markdown' } } }} />
 
-Use the [data](/docs/api/parameters/data) form when you need another field name or several Markdown fields in one response. There is no `html` shorthand: use a `data` rule with `attr: 'html'`. A request with both `markdown` and a `data.markdown` rule fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery), and so does a value that is not `true`, `false`, or an object of the options above, such as `markdown=yes` or `markdown.attr`.
+Use the data form when you need a different field name, or more than one Markdown field in the same response. For HTML, there is no shorthand: use a data rule with `attr: 'html'`.
 
-In a [function](/docs/api/parameters/function) request, `markdown` is one of the function's arguments and is not converted.
+The request fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery) when it mixes both forms, or when the value is not `true`, `false`, or an object of the options above.
+
+Inside a [function](/docs/api/parameters/function) request, markdown is passed to the function as an argument and is not converted.

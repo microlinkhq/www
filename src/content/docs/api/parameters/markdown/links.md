@@ -19,4 +19,4 @@ By default, a link is `[text](url)`. Set it to `false` to keep the text alone:
 The Stripe API is organized around REST. Our API has predictable resource-oriented URLs, ...
 ```
 
-The links of the [table of contents](/docs/api/parameters/markdown/toc) lose their URL too.
+The links in the table of contents lose their URL too.

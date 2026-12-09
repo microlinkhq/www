@@ -12,6 +12,8 @@ It converts only the first element matching the given [CSS selector](https://dev
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://docs.stripe.com/api', markdown: { selector: 'main' }, meta: false }} />
 
-Scoping the conversion to the content, such as `main` or `article`, leaves out the navigation, sidebars, and footer around it, so the Markdown is shorter and costs fewer tokens.
+Point it at the content, such as `main` or `article`. The navigation, sidebars, and footer around it are left out, so the Markdown is shorter and costs fewer tokens.
 
-A selector that matches nothing returns `null` for the field. To convert every match, use [selectorAll](/docs/api/parameters/markdown/selectorAll). To remove elements inside the selected one, use [exclude](/docs/api/parameters/markdown/exclude).
+When nothing matches, the field is `null`.
+
+To convert every match instead of the first one, use [selectorAll](/docs/api/parameters/markdown/selectorAll).
