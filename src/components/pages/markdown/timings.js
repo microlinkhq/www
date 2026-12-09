@@ -19,7 +19,7 @@ const TIMINGS_ACCENT = `radial-gradient(
 export const Timings = props => (
   <LiveTimings
     accent={TIMINGS_ACCENT}
-    outcome='Get clean markdown back'
+    outcome='Get clean Markdown back'
     {...props}
   />
 )

@@ -1,15 +1,15 @@
 import React, { useState, useCallback, useEffect } from 'react'
-import { SECTION_VERTICAL_SPACING, colors, theme } from 'theme'
-import { Link } from 'components/elements/Link'
+import { colors } from 'theme'
 import Meta from 'components/elements/Meta/Meta'
-import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 import OpenSource, { getRepoStars } from 'components/patterns/OpenSource'
 import { Capabilities } from 'components/pages/markdown/capabilities'
+import { Chunks } from 'components/pages/markdown/chunks'
 import { Clients } from 'components/patterns/Clients'
 import { CodeExample } from 'components/pages/markdown/code-example'
 import { CallToAction } from 'components/pages/markdown/cta'
 import { Hero } from 'components/pages/markdown/hero'
+import { Options } from 'components/pages/markdown/options'
 import { Playground } from 'components/pages/markdown/playground'
 import { Pricing } from 'components/pages/markdown/pricing'
 import {
@@ -18,65 +18,28 @@ import {
 } from 'components/pages/markdown/product-information'
 import toPlainText from 'components/patterns/Faq/to-plain-text'
 import { UseCases } from 'components/pages/markdown/use-cases'
-import { HERO_LAYOUT, Subhead } from 'components/pages/markdown/shared'
+import { HERO_LAYOUT } from 'components/pages/markdown/shared'
+import { Sources } from 'components/pages/markdown/sources'
 import { Timings } from 'components/pages/markdown/timings'
 import { TokenSavings } from 'components/pages/markdown/token-savings'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const REPOS = ['browserless', 'html-get', 'metascraper']
 
-const FEATURES = [
-  {
-    title: 'Token Efficient by Default',
-    description:
-      'Return clean markdown instead of HTML noise so your agents spend context budget on meaning, not markup. 80% fewer tokens on average.'
-  },
-  {
-    title: 'Works on Any Website',
-    description:
-      'Our HTML to markdown converter processes any public URL without the target site needing CDN opt-in or special configuration. The entire web is your dataset.'
-  },
-  {
-    title: 'Built for Agent Workloads',
-    description:
-      'Purpose-built for AI crawling, summarization, RAG indexing, LangChain, LlamaIndex, and large-scale LLM data preparation.'
-  },
-  {
-    title: 'Streaming Friendly',
-    description:
-      'Compact markdown payloads move cleanly through queues, workers, and inference services with lower latency than HTML.'
-  },
-  {
-    title: 'Metadata Included',
-    description:
-      'Pair markdown content with structured metadata (title, description, author, date) for better chunking, ranking, and traceability.'
-  },
-  {
-    title: 'Fast Integration',
-    description:
-      'Ship quickly from browser demos, server workers, or SDK clients. One URL in, clean markdown out. Minimal glue code.'
-  },
-  {
-    title: 'Flexible Scope Control',
-    description:
-      'Extract the whole page, narrow to a CSS selector like main or article, or combine multiple selectors with fallback arrays for precise content targeting.'
-  },
-  {
-    title: 'YAML Frontmatter',
-    description:
-      'Enable the meta parameter to prepend structured YAML frontmatter (title, author, date, description) for downstream chunking and traceability.'
-  },
-  {
-    title: 'Shortcut Endpoint',
-    description:
-      'Skip the full API call. Use markdown.microlink.io/{url} for direct markdown output, ideal for quick scripts, curl one-liners, and pipeline prototyping.'
-  }
+const FEATURE_LIST = [
+  'Web pages, PDFs, docx, xlsx, pptx, odt, rtf and epub files to Markdown',
+  'YouTube caption transcripts as Markdown',
+  'Chunks for embeddings with exact o200k_base token counts and heading paths',
+  'CSS selector scoping and element exclusion',
+  'Table of contents, image and link URL removal',
+  'YAML frontmatter metadata',
+  'Raw Markdown response body with embed=markdown'
 ]
 
 export const Head = () => (
   <Meta
-    title='URL to Markdown API: Free API Key, No Credit Card'
-    description='Convert any web page to clean markdown. Built for AI agents, RAG pipelines, and LLM ingestion reducing token usage by 80%. Free API key, no credit card.'
+    title='URL to Markdown API: Pages, PDFs and RAG Chunks'
+    description='Convert any URL to clean Markdown with one API call: web pages, PDFs, Office files and YouTube transcripts, in token-counted chunks for RAG. Free API key.'
     structured={{
       '@context': 'https://schema.org',
       '@graph': [
@@ -85,9 +48,10 @@ export const Head = () => (
           '@id': 'https://microlink.io/markdown',
           name: 'Microlink URL to Markdown API',
           description:
-            'Free URL to markdown API: convert any web page to clean markdown with 80% fewer tokens than raw HTML. Purpose-built for AI agents, RAG ingestion, and LLM content processing at scale.',
+            'URL to Markdown API: convert web pages, PDFs, Office documents and YouTube transcripts into clean Markdown with about 80% fewer tokens than raw HTML, or into token-counted chunks for embeddings and RAG.',
           url: 'https://microlink.io/markdown',
           applicationCategory: ['DeveloperApplication', 'WebAPI'],
+          featureList: FEATURE_LIST,
           operatingSystem: 'Web, Platform-Agnostic',
           provider: {
             '@type': 'Organization',
@@ -108,7 +72,7 @@ export const Head = () => (
             description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day and proxy, headers and ttl. Pro plans scale for high concurrency.`
           },
           keywords:
-            'url to markdown api, url to markdown free, web to markdown api, html to markdown api, url to markdown service, markdown for AI agents, RAG ingestion, LLM preprocessing, token-efficient content',
+            'url to markdown api, html to markdown api, website to markdown api, webpage to markdown api, pdf to markdown api, docx to markdown, markdown chunking for rag, markdown for llm, youtube transcript to markdown',
           interactionStatistic: {
             '@type': 'InteractionCounter',
             interactionType: {
@@ -190,51 +154,19 @@ const MarkdownPage = () => {
         timingHistory={timingHistory}
       />
       <Capabilities />
+      <Sources />
+      <Chunks />
+      <Options />
       <CodeExample />
       <Clients />
       <Pricing />
       <OpenSource
         repos={REPOS}
         accent={colors.orange7}
-        caption='The Microlink markdown engine is powered by battle-tested open source libraries used by thousands of developers worldwide. Explore the code, contribute, or run it yourself.'
+        caption='The Markdown conversion runs on open source libraries we maintain. Read the code, contribute, or run it yourself.'
       />
       <Playground />
       <TokenSavings />
-      <Features
-        css={theme({ px: 4, py: SECTION_VERTICAL_SPACING })}
-        title={
-          <Subhead
-            css={theme({
-              width: '100%',
-              textAlign: 'left'
-            })}
-          >
-            The best URL to markdown service,{' '}
-            <span
-              css={theme({
-                display: 'block',
-                color: 'orange7',
-                width: '100%',
-                textAlign: 'left'
-              })}
-            >
-              with no compromises.
-            </span>
-          </Subhead>
-        }
-        caption={
-          <>
-            No more custom scrapers or brittle parsing. Our URL to markdown API
-            lets you convert any web page to markdown with easy integration via
-            the{' '}
-            <Link href='/docs/guides/content-conversion/url-to-markdown'>
-              URL to Markdown API documentation
-            </Link>
-            .
-          </>
-        }
-        features={FEATURES}
-      />
       <UseCases />
       <ProductInformation />
       <CallToAction />

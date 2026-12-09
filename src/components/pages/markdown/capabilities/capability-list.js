@@ -23,7 +23,7 @@ const CAPABILITIES = [
         <polyline points='22 12 18 12 15 21 9 3 6 12 2 12' />
       </svg>
     ),
-    title: '80% fewer tokens',
+    title: 'About 80% fewer tokens',
     description:
       'Markdown drops markup, scripts and styles, so the same page costs about 80% fewer tokens than raw HTML.'
   },
@@ -44,9 +44,9 @@ const CAPABILITIES = [
         <path d='M21 21l-4.35-4.35' />
       </svg>
     ),
-    title: 'Flexible scope control',
+    title: 'Only the content you want',
     description:
-      'Extract the whole page, narrow to a CSS selector like main or article, or combine multiple selectors with fallback arrays for precise content targeting.'
+      'Convert the whole page, or narrow it to main or article. Exclude cookie banners, and drop the table of contents, images or link URLs.'
   },
   {
     icon: (
@@ -70,7 +70,7 @@ const CAPABILITIES = [
     ),
     title: 'YAML frontmatter metadata',
     description:
-      'Enable the meta parameter to get title, author, date, description, word count, and reading time as structured YAML frontmatter prepended to the markdown output.'
+      'With embed=markdown and metadata on, the Markdown opens with the title, description, author, date, word count and reading time.'
   },
   {
     icon: (
@@ -90,7 +90,7 @@ const CAPABILITIES = [
       </svg>
     ),
     title: 'Sub-second cached responses',
-    description: `Cached responses return in milliseconds from ${CDN_EDGES} Cloudflare edge locations. Configure TTL caching rules to keep your content fresh with minimal latency.`
+    description: `Cached responses come back in milliseconds from ${CDN_EDGES} Cloudflare edge locations, and cache hits are free. Set ttl to decide how fresh is fresh enough.`
   }
 ]
 

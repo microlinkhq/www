@@ -3,5 +3,5 @@ import React from 'react'
 import { ProductPricing } from 'components/patterns/ProductStory/pricing'
 
 export const Pricing = () => (
-  <ProductPricing title='Free to start, scales when ready' />
+  <ProductPricing title='Markdown API pricing, free to start' />
 )
