@@ -350,7 +350,37 @@ const ROUTES_API = [
       },
       {
         name: 'markdown',
-        href: '/docs/api/parameters/markdown'
+        href: '/docs/api/parameters/markdown',
+        posts: [
+          {
+            name: 'chunk',
+            href: '/docs/api/parameters/markdown/chunk'
+          },
+          {
+            name: 'exclude',
+            href: '/docs/api/parameters/markdown/exclude'
+          },
+          {
+            name: 'images',
+            href: '/docs/api/parameters/markdown/images'
+          },
+          {
+            name: 'links',
+            href: '/docs/api/parameters/markdown/links'
+          },
+          {
+            name: 'selector',
+            href: '/docs/api/parameters/markdown/selector'
+          },
+          {
+            name: 'selectorAll',
+            href: '/docs/api/parameters/markdown/selectorAll'
+          },
+          {
+            name: 'toc',
+            href: '/docs/api/parameters/markdown/toc'
+          }
+        ]
       },
       {
         name: 'mediaType',

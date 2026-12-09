@@ -6,14 +6,19 @@ const SOURCES = import.meta.glob('../../../src/**/*.{js,md}', {
   import: 'default'
 })
 
-const MARKDOWN_DOC = '../../../src/content/docs/api/parameters/markdown.md'
+const MARKDOWN_DOC =
+  '../../../src/content/docs/api/parameters/markdown/index.md'
 
 const LONG_FORM_RULE =
   /data\.markdown\.attr|['"]data\.markdown\.(selectorAll|selector|exclude|toc|images|links|chunk)['"]/
 
 const optionNames = doc => {
   const table = doc.split('## Options')[1].split('\n## ')[0]
-  return [...table.matchAll(/^\| `([^`]+)`/gm)].map(match => match[1])
+  return [
+    ...table.matchAll(
+      /^\| \[([^\]]+)\]\(\/docs\/api\/parameters\/markdown\/\1\)/gm
+    )
+  ].map(match => match[1])
 }
 
 const namesOption = (source, option) =>
@@ -60,6 +65,16 @@ describe('markdown and text query shorthands', () => {
     expect('data.markdown.attr').toMatch(LONG_FORM_RULE)
   })
 
+  test('every markdown option has its own page', () => {
+    for (const option of optionNames(SOURCES[MARKDOWN_DOC])) {
+      expect(
+        SOURCES[
+          `../../../src/content/docs/api/parameters/markdown/${option}.md`
+        ]
+      ).toBeDefined()
+    }
+  })
+
   test('the guide names every markdown option', () => {
     const options = optionNames(SOURCES[MARKDOWN_DOC])
     for (const option of options) {
@@ -71,15 +86,15 @@ describe('markdown and text query shorthands', () => {
     expect(namesOption(trim, 'selectorAll')).toBe(true)
   })
 
-  test.each(['markdown', 'text'])(
-    'the %s parameter page is in the sidebar',
-    name => {
-      expect(
-        SOURCES[`../../../src/content/docs/api/parameters/${name}.md`]
-      ).toBeDefined()
-      const sidebar =
-        SOURCES['../../../src/components/patterns/Aside/constants.js']
-      expect(sidebar).toContain(`href: '/docs/api/parameters/${name}'`)
-    }
-  )
+  test.each([
+    ['markdown', 'markdown/index.md'],
+    ['text', 'text.md']
+  ])('the %s parameter page is in the sidebar', (name, file) => {
+    expect(
+      SOURCES[`../../../src/content/docs/api/parameters/${file}`]
+    ).toBeDefined()
+    const sidebar =
+      SOURCES['../../../src/components/patterns/Aside/constants.js']
+    expect(sidebar).toContain(`href: '/docs/api/parameters/${name}'`)
+  })
 })

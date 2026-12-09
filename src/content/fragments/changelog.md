@@ -4,7 +4,7 @@
 - [Microlink API](/docs/api/parameters/video): [video](/docs/api/parameters/video) reads YouTube videos behind the bot wall and rate-limited Instagram reels.
 - [Microlink API](/docs/api/parameters/pdf/margin): A PDF [margin](/docs/api/parameters/pdf/margin), [width](/docs/api/parameters/pdf/width) or [height](/docs/api/parameters/pdf/height) that leaves no room to print fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
 - [Microlink API](/docs/api/parameters/viewport): Documented a [deviceScaleFactor](/docs/api/parameters/viewport) below 1 for thumbnails.
-- [Microlink API](/docs/api/parameters/markdown#chunk-for-embeddings): [markdown](/docs/api/parameters/markdown#chunk-for-embeddings) takes `chunk` to split the Markdown into chunks for embeddings. The SDK and CLI send it too.
+- [Microlink API](/docs/api/parameters/markdown/chunk): [markdown](/docs/api/parameters/markdown/chunk) takes `chunk` to split the Markdown into chunks for embeddings. The SDK and CLI send it too.
 - [Microlink Tools](/tools/url-to-markdown): [URL to Markdown](/tools/url-to-markdown) can drop the table of contents, images, link URLs and any selector you exclude.
 - [Microlink](/editor): The [editor](/editor) adds templates for agents: page state, structured data, page outline and technology signals.
 - [Metascraper v5.59](https://metascraper.js.org): Image detection skips tracking beacons, placeholders and hidden images. Amazon reads the main product image first.
