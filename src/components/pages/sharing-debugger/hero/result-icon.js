@@ -1,8 +1,7 @@
 import prependHttp from 'prepend-http'
 
 const isSameUrl = (input, analyzedUrl) =>
-  Boolean(input && analyzedUrl) &&
-  prependHttp(input) === prependHttp(analyzedUrl)
+  Boolean(analyzedUrl) && prependHttp(input) === prependHttp(analyzedUrl)
 
 export const resultIconOf = ({ inputUrl, analyzedUrl, logoUrl }) => {
   const input = inputUrl.trim()

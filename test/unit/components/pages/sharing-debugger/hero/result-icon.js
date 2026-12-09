@@ -19,7 +19,9 @@ describe('resultIconOf', () => {
     ['a different url is typed', 'ogp.me', 'https://stripe.com', LOGO],
     ['the field is empty', '  ', 'https://stripe.com', LOGO],
     ['nothing was analyzed yet', 'stripe.com', '', LOGO],
-    ['the result has no logo', 'stripe.com', 'https://stripe.com', undefined]
+    ['the result has no logo', 'stripe.com', 'https://stripe.com', undefined],
+    ['the analyzed url is unknown', 'stripe.com', undefined, LOGO],
+    ['both urls are empty', '', '', LOGO]
   ])(
     'asks the api for no logo when %s',
     (_, inputUrl, analyzedUrl, logoUrl) => {
