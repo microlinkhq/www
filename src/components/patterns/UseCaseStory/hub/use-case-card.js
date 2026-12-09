@@ -11,12 +11,7 @@ import { accentOf, pathToUseCase } from '../use-cases'
 export { CardGrid } from 'components/patterns/CustomerStory/primitives'
 
 const FALLBACK_CTA = 'View use case'
-const WASH_TONE = '1'
-const WASH_FADE_TONE = '0'
-const WASH_OVERHANG = '-32px'
 const CARD_ROWS = 3
-
-const toneOf = (accent, tone) => accent.replace(/\d+$/, tone)
 
 const Arrow = styled('span')`
   display: inline-block;
@@ -34,7 +29,6 @@ const Card = styled(Box).withConfig({
   grid-template-rows: subgrid;
   row-gap: 0;
   overflow: hidden;
-  isolation: isolate;
   box-shadow: ${shadows[1]};
   transition: border-color ${transition.medium}, box-shadow ${transition.medium};
 
@@ -76,59 +70,14 @@ const Card = styled(Box).withConfig({
   }
 `
 
-const Band = styled(Box).withConfig({
-  shouldForwardProp: prop => prop !== '$accent'
-})`
-  &::after {
-    content: '';
-    z-index: -1;
-    background-image: linear-gradient(
-      180deg,
-      ${({ $accent }) => colors[toneOf($accent, WASH_TONE)]} 0%,
-      ${({ $accent }) => colors[toneOf($accent, WASH_FADE_TONE)]} 50%,
-      ${colors.white} 100%
-    );
-
-    ${theme({
-      position: 'absolute',
-      top: 0,
-      right: 0,
-      bottom: WASH_OVERHANG,
-      left: 0
-    })}
-  }
-
+const Band = styled(Box)`
   ${theme({
-    position: 'relative',
     display: 'flex',
     flexDirection: 'column',
     gap: 2,
     px: [3, 3, 4, 4],
     pt: 4
   })}
-
-  &::before {
-    content: '';
-    background-image: radial-gradient(
-      color-mix(in srgb, ${({ $accent }) => colors[$accent]} 45%, transparent)
-        1px,
-      transparent 1.5px
-    );
-    background-size: 10px 10px;
-    mask-image: radial-gradient(
-      ellipse at top right,
-      black 0%,
-      transparent 65%
-    );
-
-    ${theme({
-      position: 'absolute',
-      top: 0,
-      right: 0,
-      bottom: 0,
-      left: 0
-    })}
-  }
 `
 
 const AccentMark = styled(Box).withConfig({
@@ -136,7 +85,6 @@ const AccentMark = styled(Box).withConfig({
 })`
   ${({ $accent }) =>
     theme({
-      position: 'relative',
       width: '24px',
       height: '3px',
       borderRadius: 2,
@@ -173,12 +121,11 @@ export const UseCaseCard = ({
 
   return (
     <Card $accent={accent}>
-      <Band $accent={accent}>
+      <Band>
         <AccentMark $accent={accent} aria-hidden='true' />
         <Text
           as='h3'
           css={theme({
-            position: 'relative',
             m: 0,
             color: 'black',
             fontSize: 2,
