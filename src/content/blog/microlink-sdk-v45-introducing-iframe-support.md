@@ -41,7 +41,7 @@ The card gives any website or application a consistent URL preview. Some domains
 
 The [media](/link-preview) value decides how the SDK calls the [Microlink API](/docs/api/getting-started/overview), so the response carries the field that media type needs.
 
-For an audio provider like **SoundCloud** or **Spotify**, `media: ['audio']` tells Microlink API to detect the streaming source behind the URL by enabling the [audio](/docs/api/parameters/audio) parameter. The response includes an `audio` field with the source URL, its type, duration, and size:
+For an audio provider like **Spotify**, `media: ['audio']` tells Microlink API to detect the streaming source behind the URL by enabling the [audio](/docs/api/parameters/audio) parameter. The response includes an `audio` field with the source URL, its type, duration, and size:
 
 ```json
 {
