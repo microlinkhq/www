@@ -6,6 +6,7 @@ import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
+import { withBrandLogos } from 'components/patterns/BrandName'
 
 import ArrowLink from 'components/patterns/ArrowLink'
 import { Eyebrow } from 'components/patterns/CustomerStory/chrome'
@@ -86,10 +87,10 @@ export const VerticalHub = ({ vertical, children }) => {
               variant={null}
               css={theme({ textAlign: 'left', scrollMarginTop: 4 })}
             >
-              {vertical.hub.h1}
+              {withBrandLogos(vertical.hub.h1)}
             </Heading>
             <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
-              {vertical.hub.intro}
+              {withBrandLogos(vertical.hub.intro)}
             </Text>
             <Box css={theme({ pt: [3, 3, 4, 4] })}>
               <ArrowLink
@@ -131,7 +132,7 @@ export const VerticalHub = ({ vertical, children }) => {
             <Flex css={theme({ flexDirection: 'column', gap: 3 })}>
               {startHereLinks(vertical).map(({ href, label }) => (
                 <ArrowLink key={href} href={href} css={linkStyle([1, 2, 2, 2])}>
-                  {label}
+                  {withBrandLogos(label)}
                 </ArrowLink>
               ))}
             </Flex>

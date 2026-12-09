@@ -5,6 +5,7 @@ import Flex from 'components/elements/Flex'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import Caption from 'components/patterns/Caption/Caption'
+import { withBrandLogosTree } from 'components/patterns/BrandName/tree'
 
 const StepNumber = ({ children }) => (
   <Flex
@@ -39,9 +40,9 @@ export const ToolSteps = ({ title, caption, steps }) => (
       mx: 'auto'
     })}
   >
-    <Subhead>{title}</Subhead>
+    <Subhead>{withBrandLogosTree(title)}</Subhead>
     <Caption forwardedAs='p' css={theme({ pt: [3, 3, 4, 4], px: [4, 0] })}>
-      {caption}
+      {withBrandLogosTree(caption)}
     </Caption>
     <Box
       as='ol'
@@ -56,10 +57,10 @@ export const ToolSteps = ({ title, caption, steps }) => (
           <StepNumber>{index + 1}</StepNumber>
           <Box>
             <Text as='h3' css={theme({ fontWeight: 'bold' })}>
-              {name}
+              {withBrandLogosTree(name)}
             </Text>
             <Text as='p' css={theme({ pt: 1, color: 'black60' })}>
-              {text}
+              {withBrandLogosTree(text)}
             </Text>
           </Box>
         </Flex>

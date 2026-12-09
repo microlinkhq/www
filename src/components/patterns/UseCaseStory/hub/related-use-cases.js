@@ -1,4 +1,5 @@
 import { theme } from 'theme'
+import { withBrandLogos } from 'components/patterns/BrandName'
 import React from 'react'
 
 import Box from 'components/elements/Box'
@@ -21,7 +22,7 @@ export const RelatedUseCasesSection = ({
     <FeatureSection id='use-cases'>
       <Eyebrow>{eyebrow}</Eyebrow>
       <Subhead css={theme({ textAlign: 'left', pb: [3, 3, 4, 4] })}>
-        {title}
+        {withBrandLogos(title)}
       </Subhead>
       <Box
         css={theme({

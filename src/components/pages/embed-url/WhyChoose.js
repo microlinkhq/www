@@ -8,6 +8,7 @@ import Box from 'components/elements/Box'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Subhead from 'components/elements/Subhead'
+import { withBrandLogosTree } from 'components/patterns/BrandName/tree'
 import Text from 'components/elements/Text'
 
 const hexToRgb = hex => {
@@ -63,7 +64,7 @@ const WhyChoose = ({ heading, reasons, accentColor }) => {
         py: SECTION_VERTICAL_SPACING
       })}
     >
-      <Subhead>{heading}</Subhead>
+      <Subhead>{withBrandLogosTree(heading)}</Subhead>
       <Box
         css={theme({
           display: 'grid',
@@ -92,12 +93,12 @@ const WhyChoose = ({ heading, reasons, accentColor }) => {
                   pb: 1
                 })}
               >
-                {title}
+                {withBrandLogosTree(title)}
               </Text>
               <Text
                 css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}
               >
-                {description}
+                {withBrandLogosTree(description)}
               </Text>
             </Box>
           </Flex>

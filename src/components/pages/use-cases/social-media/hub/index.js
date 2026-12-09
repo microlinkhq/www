@@ -7,6 +7,8 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
+import { withBrandLogos } from 'components/patterns/BrandName'
+import { BrandLogos } from 'components/patterns/BrandName/tree'
 
 import ArrowLink from 'components/patterns/ArrowLink'
 import {
@@ -111,7 +113,7 @@ const Network = ({ network, wide }) => (
           lineHeight: 1
         })}
       >
-        {network.name}
+        {withBrandLogos(network.name)}
       </Text>
     </Flex>
     <TargetGrid $wide={wide}>
@@ -121,10 +123,10 @@ const Network = ({ network, wide }) => (
             {kind}
           </Kind>
           <Coverage icon={Check} color='green7' label='Returns'>
-            {returns}
+            {withBrandLogos(returns)}
           </Coverage>
           <Coverage icon={X} color='red7' label='Not available'>
-            {missing}
+            {withBrandLogos(missing)}
           </Coverage>
         </Flex>
       ))}
@@ -134,7 +136,7 @@ const Network = ({ network, wide }) => (
         href={network.toolHref}
         css={theme({ color: 'link', fontWeight: 'bold', fontSize: 1 })}
       >
-        {network.toolLabel}
+        {withBrandLogos(network.toolLabel)}
       </ArrowLink>
     </Box>
   </NetworkCard>
@@ -150,15 +152,18 @@ export const SocialMediaCoverage = () => (
         <Subhead css={theme({ textAlign: 'left' })}>
           What you can read from each network
         </Subhead>
-        <Text as='p' css={theme({ py: [3, 3, 4, 4] })}>
-          Every request starts from the URL of one public page: a post, a video,
-          a profile or a company page. Instagram, X, TikTok and LinkedIn can
-          block automated requests, and an API key, the free one included, adds
-          the proxy that retries a request when it detects the block. A request
-          returns what that one page shows, so full timelines, channel uploads
-          and profile grids are out of scope. On LinkedIn, that page includes
-          the latest updates of a company and the recent activity of a profile.
-        </Text>
+        <BrandLogos>
+          <Text as='p' css={theme({ py: [3, 3, 4, 4] })}>
+            Every request starts from the URL of one public page: a post, a
+            video, a profile or a company page. Instagram, X, TikTok and
+            LinkedIn can block automated requests, and an API key, the free one
+            included, adds the proxy that retries a request when it detects the
+            block. A request returns what that one page shows, so full
+            timelines, channel uploads and profile grids are out of scope. On
+            LinkedIn, that page includes the latest updates of a company and the
+            recent activity of a profile.
+          </Text>
+        </BrandLogos>
         <NetworkGrid>
           {NETWORKS.map((network, index) => (
             <Network

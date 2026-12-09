@@ -10,6 +10,7 @@ import { Button } from 'components/elements/Button/Button'
 import Input, { URL_FIELD_WIDTH } from 'components/elements/Input/Input'
 import InputIcon from 'components/elements/Input/InputIcon'
 import Caption from 'components/patterns/Caption/Caption'
+import { BrandLogos } from 'components/patterns/BrandName/tree'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { ToolHighlights } from 'components/patterns/Tools/ToolHighlights'
 import { ToolExamples } from 'components/patterns/Tools/ToolExamples'
@@ -42,10 +43,14 @@ export const Hero = () => {
 
   return (
     <Box as='section' id='hero' css={theme({ width: '100%', minWidth: 0 })}>
-      <Heading>LinkedIn Post Inspector</Heading>
+      <Heading>
+        <BrandLogos>LinkedIn Post Inspector</BrandLogos>
+      </Heading>
       <Caption forwardedAs='h2' css={theme({ pt: [3, 3, 4, 4], px: [4, 0] })}>
-        Paste a URL. See the card LinkedIn will draw for it and which og tags
-        are missing. No LinkedIn account needed.
+        <BrandLogos>
+          Paste a URL. See the card LinkedIn will draw for it and which og tags
+          are missing. No LinkedIn account needed.
+        </BrandLogos>
       </Caption>
 
       <ToolHighlights items={HIGHLIGHTS} />

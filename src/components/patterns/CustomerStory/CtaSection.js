@@ -1,5 +1,6 @@
 import { colors, layout, theme } from 'theme'
 import React from 'react'
+import { withBrandLogos } from 'components/patterns/BrandName'
 
 import Flex from 'components/elements/Flex'
 import Subhead from 'components/elements/Subhead'
@@ -42,8 +43,11 @@ export const CtaSection = ({
     >
       <SectionInner css={theme({ textAlign: 'center' })}>
         <Subhead css={theme({ color: 'black' })}>
-          {headlinePrefix}{' '}
-          <span css={theme({ color: accent.text })}>{headlineAccent}</span>?
+          {withBrandLogos(headlinePrefix)}{' '}
+          <span css={theme({ color: accent.text })}>
+            {withBrandLogos(headlineAccent)}
+          </span>
+          ?
         </Subhead>
         <Text
           as='p'
@@ -54,7 +58,7 @@ export const CtaSection = ({
             mx: 'auto'
           })}
         >
-          {body}
+          {withBrandLogos(body)}
         </Text>
         <Flex
           css={theme({

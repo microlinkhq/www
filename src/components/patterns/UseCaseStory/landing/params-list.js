@@ -4,6 +4,7 @@ import React from 'react'
 import Box from 'components/elements/Box'
 import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
+import { withBrandLogos } from 'components/patterns/BrandName'
 import { FeatureTable, TableScroll } from 'components/elements/Table/Table'
 
 import { CodeStep } from './code-block'
@@ -38,7 +39,7 @@ export const ParamsList = ({ params }) => (
                   {name}
                 </Link>
               </Text>
-              <td>{note}</td>
+              <td>{withBrandLogos(note)}</td>
             </tr>
           ))}
         </tbody>

@@ -6,6 +6,7 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
+import { withBrandLogos } from 'components/patterns/BrandName'
 
 import { Eyebrow } from 'components/patterns/CustomerStory/chrome'
 import {
@@ -28,7 +29,9 @@ export const WhySection = ({ why, eyebrow = 'Why it works' }) => (
         <Eyebrow accent={ACCENT} css={theme({ pb: 2, display: 'block' })}>
           {eyebrow}
         </Eyebrow>
-        <Subhead css={theme({ textAlign: 'left' })}>{why.title}</Subhead>
+        <Subhead css={theme({ textAlign: 'left' })}>
+          {withBrandLogos(why.title)}
+        </Subhead>
         <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
           {inline(why.intro)}
         </Text>
@@ -47,8 +50,8 @@ export const WhySection = ({ why, eyebrow = 'Why it works' }) => (
               accent={ACCENT}
               number={index + 1}
               kicker={kicker}
-              title={title}
-              body={body}
+              title={withBrandLogos(title)}
+              body={withBrandLogos(body)}
             />
             {note && <UseCaseItem>{inline(note)}</UseCaseItem>}
           </React.Fragment>

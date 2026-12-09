@@ -8,6 +8,8 @@ import { withSlug } from 'helpers/hoc/with-slug'
 import { slug as slugger } from 'github-slugger'
 import Caption from '../Caption/Caption'
 import toParagraphs from './to-paragraphs'
+import { withBrandLogos } from 'components/patterns/BrandName'
+import { withBrandLogosTree } from 'components/patterns/BrandName/tree'
 import { layout, theme } from 'theme'
 import styled from 'styled-components'
 
@@ -81,7 +83,9 @@ const Faq = ({ title, caption, questions, css, ...props }) => {
                 })}
                 key={question}
               >
-                <Question index={index}>{question}</Question>
+                <Question index={index} id={slugger(question.trim())}>
+                  {withBrandLogos(question)}
+                </Question>
                 {toParagraphs(answer).map(paraph => (
                   <Text
                     css={theme({
@@ -89,7 +93,7 @@ const Faq = ({ title, caption, questions, css, ...props }) => {
                     })}
                     key={paraph.key ?? slugger(question)}
                   >
-                    {paraph}
+                    {withBrandLogosTree(paraph)}
                   </Text>
                 ))}
               </Text>

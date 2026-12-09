@@ -5,6 +5,7 @@ import styled from 'styled-components'
 import Box from 'components/elements/Box'
 import CodeEditor from 'components/elements/CodeEditor/CodeEditor'
 import Text from 'components/elements/Text'
+import { withBrandLogos } from 'components/patterns/BrandName'
 import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
 
 import { inline } from './inline-links'
@@ -23,7 +24,7 @@ export const CodeStep = styled(Text)`
 
 const StepLabel = ({ children }) => (
   <CodeStep css={theme({ color: ACCENT.text, pb: 2, display: 'block' })}>
-    {children}
+    {withBrandLogos(children)}
   </CodeStep>
 )
 

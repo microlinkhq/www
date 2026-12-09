@@ -10,6 +10,7 @@ import { Button } from 'components/elements/Button/Button'
 import Input, { URL_FIELD_WIDTH } from 'components/elements/Input/Input'
 import InputIcon from 'components/elements/Input/InputIcon'
 import Caption from 'components/patterns/Caption/Caption'
+import { BrandLogos } from 'components/patterns/BrandName/tree'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { ToolHighlights } from 'components/patterns/Tools/ToolHighlights'
 import { ToolExamples } from 'components/patterns/Tools/ToolExamples'
@@ -59,8 +60,10 @@ export const Hero = () => {
     <Box as='section' id='hero' css={theme({ width: '100%', minWidth: 0 })}>
       <Heading>Tweet Screenshot</Heading>
       <Caption forwardedAs='h2' css={theme({ pt: [3, 3, 4, 4], px: [4, 0] })}>
-        Paste the link to a post on X. Get a clean PNG of the real post, in
-        light or dark mode.
+        <BrandLogos>
+          Paste the link to a post on X. Get a clean PNG of the real post, in
+          light or dark mode.
+        </BrandLogos>
       </Caption>
 
       <ToolHighlights items={HIGHLIGHTS} />

@@ -5,6 +5,7 @@ import styled from 'styled-components'
 import Box from 'components/elements/Box'
 import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
+import { withBrandLogos } from 'components/patterns/BrandName'
 
 import { accentOf, pathToUseCase } from '../use-cases'
 
@@ -134,7 +135,7 @@ export const UseCaseCard = ({
             minWidth: 0
           })}
         >
-          {entry.name}
+          {withBrandLogos(entry.name)}
         </Text>
       </Band>
       <Text
@@ -146,13 +147,13 @@ export const UseCaseCard = ({
           pt: 4
         })}
       >
-        {entry.blurb}
+        {withBrandLogos(entry.blurb)}
       </Text>
       <Box css={theme({ px: [3, 3, 4, 4], pt: 3, pb: [3, 3, 4, 4] })}>
         <CardLink href={href} css={theme({ color: 'link' })}>
-          {lead}
+          {withBrandLogos(lead)}
           <KeepTogether>
-            {lastWord}&nbsp;<Arrow aria-hidden='true'>→</Arrow>
+            {withBrandLogos(lastWord)}&nbsp;<Arrow aria-hidden='true'>→</Arrow>
           </KeepTogether>
         </CardLink>
       </Box>

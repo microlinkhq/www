@@ -12,6 +12,7 @@ import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
+import { withBrandLogosTree } from 'components/patterns/BrandName/tree'
 import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
@@ -41,7 +42,7 @@ const Hero = ({ title, subtitle }) => (
         maxWidth: layout.large
       })}
     >
-      {title}
+      {withBrandLogosTree(title)}
     </Heading>
     <Caption
       forwardedAs='h2'
@@ -51,7 +52,7 @@ const Hero = ({ title, subtitle }) => (
         maxWidth: layout.large
       })}
     >
-      {subtitle}
+      {withBrandLogosTree(subtitle)}
     </Caption>
   </Flex>
 )
@@ -74,7 +75,7 @@ const HowItWorksSection = ({ heading, steps }) => (
         maxWidth: layout.large
       })}
     >
-      {heading}
+      {withBrandLogosTree(heading)}
     </Caption>
     <Flex
       css={theme({
@@ -94,10 +95,10 @@ const HowItWorksSection = ({ heading, steps }) => (
               as='h3'
               css={theme({ fontWeight: 'regular', pb: 2, fontSize: 1 })}
             >
-              {title}
+              {withBrandLogosTree(title)}
             </Caps>
             <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-              {description}
+              {withBrandLogosTree(description)}
             </Text>
           </StepCard>
         )
