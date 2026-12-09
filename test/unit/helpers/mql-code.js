@@ -598,6 +598,21 @@ const text = await microlink.text('https://github.com', {
         }
       })
 
+      test('leaves an empty chunk object alone in a function request', () => {
+        for (const options of [
+          { function: '({ markdown }) => markdown', markdown: { chunk: {} } },
+          {
+            function: '({ data }) => data',
+            data: { markdown: { attr: 'markdown', chunk: {} } }
+          }
+        ]) {
+          const { JavaScript, cURL } = mqlCode(testUrl, options)
+          expect(JavaScript).toContain('chunk: {}')
+          expect(JavaScript).not.toContain('chunk: true')
+          expect(cURL).not.toContain('chunk=true')
+        }
+      })
+
       test('leaves an empty chunk object alone on a rule that is not markdown', () => {
         const { cURL } = mqlCode('https://docs.stripe.com/api', {
           data: { body: { selector: 'main', attr: 'text', chunk: {} } },

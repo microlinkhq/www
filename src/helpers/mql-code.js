@@ -67,7 +67,10 @@ const withChunkEnabled = rule =>
 
 const isMarkdownRule = rule => isOptionObject(rule) && rule.attr === 'markdown'
 
+const isFunctionRequest = options => typeof options.function === 'string'
+
 const withEmptyChunksEnabled = options => {
+  if (isFunctionRequest(options)) return options
   const { markdown, data } = options
   return {
     ...options,
@@ -84,7 +87,7 @@ const withEmptyChunksEnabled = options => {
 }
 
 const expandFormatShorthands = options => {
-  if (typeof options.function === 'string') return options
+  if (isFunctionRequest(options)) return options
   const expanded = { ...options }
   const rules = {}
   for (const format of FORMAT_SHORTHANDS) {
