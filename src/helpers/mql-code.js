@@ -15,14 +15,15 @@ export const mqlCode = (url, options = {}) => {
     throw new Error('URL parameter is required and must be a string')
   }
 
-  const { binding, ...publicOptions } = options
+  const sdkOptions = withEmptyChunksEnabled(options)
+  const { binding, ...publicOptions } = sdkOptions
 
   const cliCommand = generateCliCommand(url, publicOptions)
 
   const codeSnippets = {
     ...(cliCommand && { CLI: cliCommand }),
     cURL: generateCurlCommand(url, publicOptions),
-    JavaScript: generateJavaScriptCode(url, options),
+    JavaScript: generateJavaScriptCode(url, sdkOptions),
     Python: generatePythonCode(url, publicOptions),
     Ruby: generateRubyCode(url, publicOptions),
     PHP: generatePhpCode(url, publicOptions),
@@ -56,6 +57,30 @@ const isOptionObject = value =>
 const toShorthandRule = (format, value) => {
   if (value === true) return { attr: format }
   if (isOptionObject(value)) return { ...value, attr: format }
+}
+
+const isEmptyOptionObject = value =>
+  isOptionObject(value) && Object.keys(value).length === 0
+
+const withChunkEnabled = rule =>
+  isEmptyOptionObject(rule.chunk) ? { ...rule, chunk: true } : rule
+
+const isMarkdownRule = rule => isOptionObject(rule) && rule.attr === 'markdown'
+
+const withEmptyChunksEnabled = options => {
+  const { markdown, data } = options
+  return {
+    ...options,
+    ...(isOptionObject(markdown) && { markdown: withChunkEnabled(markdown) }),
+    ...(isOptionObject(data) && {
+      data: Object.fromEntries(
+        Object.entries(data).map(([name, rule]) => [
+          name,
+          isMarkdownRule(rule) ? withChunkEnabled(rule) : rule
+        ])
+      )
+    })
+  }
 }
 
 const expandFormatShorthands = options => {

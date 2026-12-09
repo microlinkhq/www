@@ -575,6 +575,37 @@ const text = await microlink.text('https://github.com', {
         )
       })
 
+      test('sends an empty chunk object as chunk true, as the SDK does', () => {
+        for (const options of [
+          { markdown: { selector: 'main', chunk: {} }, meta: false },
+          {
+            data: {
+              markdown: { selector: 'main', attr: 'markdown', chunk: {} }
+            },
+            meta: false
+          }
+        ]) {
+          const { JavaScript, CLI, cURL, Python } = mqlCode(
+            'https://docs.stripe.com/api',
+            options
+          )
+          expect(JavaScript).toContain('chunk: true')
+          expect(CLI).toBe(
+            'microlink markdown https://docs.stripe.com/api --selector main --chunk'
+          )
+          expect(cURL).toContain('chunk=true')
+          expect(Python).toContain('chunk": "true"')
+        }
+      })
+
+      test('leaves an empty chunk object alone on a rule that is not markdown', () => {
+        const { cURL } = mqlCode('https://docs.stripe.com/api', {
+          data: { body: { selector: 'main', attr: 'text', chunk: {} } },
+          meta: false
+        })
+        expect(cURL).not.toContain('chunk')
+      })
+
       test('passes type to the markdown method', () => {
         const { JavaScript, CLI } = mqlCode('https://docs.stripe.com/api', {
           markdown: { selector: 'main', type: 'string' },
