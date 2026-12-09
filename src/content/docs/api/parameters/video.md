@@ -65,18 +65,16 @@ The video detection introduce some human readable fields as part of the payload:
 
 The `video.url` is the file as the source serves it, not a copy hosted by Microlink. Some sources sign that URL, so it stops working after a while: TikTok URLs expire about 48 hours after they are read, and Microlink caches the response for at most half of that, so a cached answer always leaves you time to use it.
 
+A TikTok video needs an [API key](/docs/api/basics/authentication), a free one included: TikTok only hands out playable files to requests from a residential network, which the [pro endpoint](/docs/api/basics/endpoint) uses for it. Without a key, `video` is `null` for TikTok. Keep the key on your server, as for any other request, and pass `data.video.url` to your page.
+
 The same sources usually refuse requests that carry another site's `Referer`, the hot-linking protection that also applies to images. A TikTok URL plays when it is opened directly or downloaded from a server, and answers `403` inside a `<video>` on your page. A `<video>` element ignores the `referrerpolicy` attribute, so set the policy for the whole page:
 
 ```html
 <meta name="referrer" content="no-referrer">
-<video id="player" controls></video>
-<script type="module">
-  const { data } = await fetch(
-    'https://api.microlink.io/?url=https://www.tiktok.com/@scout2015/video/6718335390845095173&video'
-  ).then(res => res.json())
-  document.getElementById('player').src = data.video.url
-</script>
+<video controls src="VIDEO_URL"></video>
 ```
+
+`VIDEO_URL` is the `data.video.url` your server got from the API.
 
 <Figcaption children="Without the page referrer policy, TikTok answers 403 to the browser." />
 
