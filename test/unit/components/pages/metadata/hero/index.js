@@ -1,0 +1,127 @@
+import React, { act } from 'react'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+
+import { Hero } from '../../../../../../src/components/pages/metadata/hero'
+import { SAVED_METADATA } from '../../../../../../src/helpers/saved-metadata'
+import { stubApiRequests } from '../../../../../utils/api-requests'
+import { mountInFakeDom } from '../../../../../utils/fake-dom'
+
+vi.mock('helpers/api-fetch', () => ({
+  fetchApi: (...args) => globalThis.__fetchApi(...args)
+}))
+vi.mock('helpers/gtag', () => ({ trackEvent: () => {} }))
+vi.mock('components/pages/metadata/hero/intro', () => ({
+  HeroIntro: () => null
+}))
+vi.mock('components/patterns/NerdStats/NerdStats', async importOriginal => ({
+  ...(await importOriginal()),
+  default: ({ mqlQuery }) => `Response details ${mqlQuery}`
+}))
+
+const LABEL = 'Saved example'
+const OTHER_URL = 'https://example.com/a?b=1&c=2'
+const LONGEST_OLD_DELAY_MS = 120000
+const BLUR_MS = 200
+const SLOW_CLICK_MS = 400
+const LINE_REVEAL_MS = 5000
+const LIVE_DATA = { url: OTHER_URL, title: 'Live title' }
+
+let requests
+let page
+
+const input = () => page.byLabel('Browser address bar')
+const urls = () => requests.map(({ url }) => url)
+const queries = () => globalThis.__fetchApi.mock.calls.map(([query]) => query)
+
+const enter = async url => {
+  await page.focus(input())
+  await page.type(input(), url.replace('https://', ''))
+  await page.press(input(), 'Enter')
+  await page.wait(BLUR_MS)
+}
+
+beforeEach(async () => {
+  vi.useFakeTimers()
+  requests = stubApiRequests()
+  page = await mountInFakeDom(<Hero onRequestTiming={() => {}} />, {
+    window: { matchMedia: () => ({ matches: false }) }
+  })
+})
+
+afterEach(async () => {
+  await page.unmount()
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+})
+
+describe('metadata hero', () => {
+  test('never calls the API, however long the page stays open', async () => {
+    await page.wait(LONGEST_OLD_DELAY_MS)
+    expect(requests).toEqual([])
+    expect(page.text()).toContain(LABEL)
+    expect(`https://${input().value}`).toBe(SAVED_METADATA.url)
+  })
+
+  test('Enter on a new URL asks for the fields the preview shows', async () => {
+    await enter(OTHER_URL)
+    expect(urls()).toEqual([OTHER_URL])
+    expect(queries()[0]).toMatch(/&palette&video&audio$/)
+  })
+
+  test('a live result drops the saved label', async () => {
+    await enter(OTHER_URL)
+    await act(async () => requests[0].succeed(LIVE_DATA))
+    await page.wait(LINE_REVEAL_MS)
+    expect(page.text()).not.toContain(LABEL)
+    expect(page.text()).toContain('Live title')
+  })
+
+  test('the footer shows the encoded API URL it copies', async () => {
+    await enter(OTHER_URL)
+    expect(page.text()).toContain(
+      `https://api.microlink.io?url=${encodeURIComponent(
+        OTHER_URL
+      )}&palette&video&audio`
+    )
+  })
+
+  test('a slow click on Go back does not also send the draft', async () => {
+    await enter('https://example.com/first')
+    await act(async () => requests[0].succeed(LIVE_DATA))
+    requests.length = 0
+    await page.focus(input())
+    await page.type(input(), 'example.com/draft')
+    await page.click(page.byLabel('Go back'), () => page.wait(SLOW_CLICK_MS))
+    await page.wait(BLUR_MS)
+    expect(urls()).toEqual([SAVED_METADATA.url])
+  })
+
+  test('the first nerd stats click requests the shown URL once', async () => {
+    await page.click(page.byLabel('Show nerd stats'))
+    expect(urls()).toEqual([SAVED_METADATA.url])
+    await act(async () => requests[0].succeed(LIVE_DATA))
+    expect(page.text()).toContain('Response details')
+    expect(page.text()).toContain("microlink.metadata('https://microlink.io/'")
+    expect(page.text()).toContain('palette: true')
+
+    await page.click(page.byLabel('Hide nerd stats'))
+    await page.click(page.byLabel('Show nerd stats'))
+    expect(requests).toHaveLength(1)
+  })
+
+  test('arrow keys and Enter pick a URL from the history', async () => {
+    await page.focus(input())
+    await page.press(input(), 'ArrowDown')
+    await page.press(input(), 'ArrowDown')
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    expect(requests).toHaveLength(1)
+    expect(urls()[0]).not.toBe(SAVED_METADATA.url)
+  })
+
+  test('unmounting during a request aborts it', async () => {
+    await enter(OTHER_URL)
+    await page.unmount()
+    expect(requests[0].signal.aborted).toBe(true)
+  })
+})

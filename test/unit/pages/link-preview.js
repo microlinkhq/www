@@ -3,7 +3,7 @@ import { vi } from 'vitest'
 
 import LinkPreviewPage from '../../../src/pages/link-preview'
 import { findDemoLinkById } from '../../../src/helpers/demo-links'
-import { describeUrlFormDemo } from '../../utils/url-form-demo'
+import { describePreviewBrowserDemo } from '../../utils/preview-browser-demo'
 
 vi.mock('components/patterns/Layout', () => ({
   default: ({ children }) => children
@@ -42,7 +42,7 @@ vi.mock('components/hook/use-healthcheck', () => ({
   useHealthcheck: () => ({ meta: { p95_pretty: '1s', avg_pretty: '1s' } })
 }))
 
-describeUrlFormDemo({
+describePreviewBrowserDemo({
   name: '/link-preview hero',
   render: () => <LinkPreviewPage />,
   pathname: '/link-preview',

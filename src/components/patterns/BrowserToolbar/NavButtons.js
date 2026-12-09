@@ -2,6 +2,7 @@ import React from 'react'
 import styled from 'styled-components'
 import { borders, colors, theme, transition } from 'theme'
 import Flex from 'components/elements/Flex'
+import { keepInputFocused } from './keep-input-focused'
 
 const NavButtonGroup = styled(Flex)`
   ${theme({ alignItems: 'center', gap: 1, flexShrink: 0 })};
@@ -56,6 +57,7 @@ export const NavButtons = ({
       $outlineOffset={outlineOffset}
       aria-label='Go back'
       disabled={navIndex === 0}
+      onMouseDown={keepInputFocused}
       onClick={handleBack}
     >
       <svg
@@ -79,6 +81,7 @@ export const NavButtons = ({
       $outlineOffset={outlineOffset}
       aria-label='Go forward'
       disabled={navIndex >= navStack.length - 1}
+      onMouseDown={keepInputFocused}
       onClick={handleForward}
     >
       <svg

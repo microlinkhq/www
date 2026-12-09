@@ -30,6 +30,7 @@ export const useFetchScreenshot = ({
       awaitingSrcRef.current = null
       setIsLoading(true)
       setError(null)
+      setNerdStats(null)
 
       const t0 = Date.now()
 

@@ -1,4 +1,8 @@
 import { useCallback } from 'react'
+import {
+  buildSdkQuery,
+  extractNerdStats
+} from 'components/patterns/NerdStats/NerdStats'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
@@ -12,7 +16,8 @@ export const useFetchPdf = ({
   awaitingSrcRef,
   setIsLoading,
   setError,
-  setPdfSrc
+  setPdfSrc,
+  setNerdStats
 }) =>
   useCallback(
     async (url, { track } = {}) => {
@@ -24,6 +29,7 @@ export const useFetchPdf = ({
       awaitingSrcRef.current = null
       setIsLoading(true)
       setError(null)
+      setNerdStats(null)
 
       const t0 = Date.now()
 
@@ -42,6 +48,15 @@ export const useFetchPdf = ({
         }
 
         onRequestTiming?.(elapsedMs, url)
+
+        setNerdStats({
+          stats: extractNerdStats(res.headers),
+          query: buildSdkQuery(
+            url,
+            scale ? { pdf: true, scale: 1.2 } : { pdf: true }
+          ),
+          response: JSON.stringify(json.data, null, 2)
+        })
 
         const src = json?.data?.pdf?.url
         if (src) {
@@ -69,6 +84,7 @@ export const useFetchPdf = ({
       awaitingSrcRef,
       setIsLoading,
       setError,
-      setPdfSrc
+      setPdfSrc,
+      setNerdStats
     ]
   )

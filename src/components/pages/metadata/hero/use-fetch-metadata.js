@@ -1,7 +1,13 @@
 import { useCallback } from 'react'
+import {
+  buildSdkQuery,
+  extractNerdStats
+} from 'components/patterns/NerdStats/NerdStats'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
+
+const SDK_OPTIONS = { palette: true }
 
 export const useFetchMetadata = ({
   onRequestTiming,
@@ -10,7 +16,8 @@ export const useFetchMetadata = ({
   abortRef,
   setIsLoading,
   setError,
-  setMetaData
+  setMetaData,
+  setNerdStats
 }) =>
   useCallback(
     async (url, { track } = {}) => {
@@ -21,6 +28,7 @@ export const useFetchMetadata = ({
 
       setIsLoading(true)
       setError(null)
+      setNerdStats(null)
 
       const t0 = Date.now()
 
@@ -41,6 +49,11 @@ export const useFetchMetadata = ({
         const data = json?.data
         if (data) {
           setMetaData(data)
+          setNerdStats({
+            stats: extractNerdStats(res.headers),
+            query: buildSdkQuery(url, SDK_OPTIONS),
+            response: JSON.stringify(data, null, 2)
+          })
           onUrlChange?.(url)
           onDataChange?.(data)
         }
@@ -59,6 +72,7 @@ export const useFetchMetadata = ({
       abortRef,
       setIsLoading,
       setError,
-      setMetaData
+      setMetaData,
+      setNerdStats
     ]
   )

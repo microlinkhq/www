@@ -1,9 +1,10 @@
 import React from 'react'
 import styled from 'styled-components'
-import { borders, colors, fontSizes, radii, theme } from 'theme'
+import { fontSizes, radii, theme } from 'theme'
 import Flex from 'components/elements/Flex'
 import { AddressBar } from './AddressBar'
 import { NavButtons } from './NavButtons'
+import { NerdButton } from './NerdButton'
 
 const BrowserHeader = styled(Flex)`
   ${theme({
@@ -11,14 +12,14 @@ const BrowserHeader = styled(Flex)`
     height: fontSizes[4],
     alignItems: 'center',
     px: 2,
-    gap: 2,
+    gap: 1,
     flexShrink: 0,
     minWidth: 0,
     position: 'relative',
-    zIndex: 2
+    zIndex: 2,
+    borderBottom: 1,
+    borderBottomColor: 'black05'
   })};
-  border-bottom: ${borders[1]} ${colors.black05};
-  border-radius: ${radii[5]} ${radii[5]} 0 0;
 `
 
 export const BrowserToolbar = ({
@@ -35,7 +36,10 @@ export const BrowserToolbar = ({
   handleBlur,
   handleKeyDown,
   history,
-  handleHistoryClick
+  activeIndex,
+  handleHistoryClick,
+  showNerdStats,
+  handleNerdClick
 }) => (
   <BrowserHeader>
     <NavButtons
@@ -43,6 +47,7 @@ export const BrowserToolbar = ({
       navStack={navStack}
       handleBack={handleBack}
       handleForward={handleForward}
+      outlineOffset={radii[1]}
     />
     <AddressBar
       ui={ui}
@@ -54,9 +59,9 @@ export const BrowserToolbar = ({
       handleBlur={handleBlur}
       handleKeyDown={handleKeyDown}
       history={history}
+      activeIndex={activeIndex}
       handleHistoryClick={handleHistoryClick}
-      historyZIndex={100}
-      inputWidth={0}
     />
+    <NerdButton active={showNerdStats} onClick={handleNerdClick} />
   </BrowserHeader>
 )

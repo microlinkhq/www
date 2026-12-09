@@ -55,6 +55,7 @@ const fetchFromApi = (url, fromCache, opts) => {
 }
 
 const defaultFromCache = variations => findDemoLinkByVariations(variations)
+const skipDemoCache = () => null
 const withProtocol = url =>
   Array.isArray(url) ? url.map(prependHttp) : prependHttp(url)
 const isValidQueryUrl = url => {
@@ -82,6 +83,7 @@ const FetchProvider = ({ fromCache = defaultFromCache, mqlOpts, children }) => {
         queryUrl,
         syncQuery = true,
         silent = false,
+        skipCache = false,
         ...fetchOpts
       } = opts || {}
       try {
@@ -92,7 +94,10 @@ const FetchProvider = ({ fromCache = defaultFromCache, mqlOpts, children }) => {
         setStatus('fetching')
 
         const doFetch = url =>
-          fetchFromApi(url, fromCache, { ...mqlOpts, ...fetchOpts })
+          fetchFromApi(url, skipCache ? skipDemoCache : fromCache, {
+            ...mqlOpts,
+            ...fetchOpts
+          })
 
         const { data, response } = Array.isArray(url)
           ? await Promise.all(url.map(doFetch))

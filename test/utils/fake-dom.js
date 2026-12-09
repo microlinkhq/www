@@ -171,7 +171,9 @@ export const mountInFakeDom = async (element, { window = {} } = {}) => {
         reactProps(node).onChange({ target: node })
       }),
     press: (node, key) =>
-      run(() => reactProps(node).onKeyDown({ key, target: node })),
+      run(() =>
+        reactProps(node).onKeyDown({ key, target: node, preventDefault () {} })
+      ),
     click: async (node, whileHeld) => {
       if (reactProps(node).disabled) return
       node.clickRuns = (node.clickRuns ?? 0) + 1

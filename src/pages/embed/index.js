@@ -8,10 +8,9 @@ import {
   radii,
   shadows
 } from 'theme'
-import React, { useState, useRef } from 'react'
+import React from 'react'
 import styled from 'styled-components'
 
-import { trackEvent } from 'helpers/gtag'
 import { SAVED_METADATA } from 'helpers/saved-metadata'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 
@@ -24,7 +23,6 @@ import CodeEditor from 'components/elements/CodeEditor/CodeEditor'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
-import Input from 'components/elements/Input/Input'
 import LineBreak from 'components/elements/LineBreak'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
@@ -34,7 +32,7 @@ import Text from 'components/elements/Text'
 import ArrowLink from 'components/patterns/ArrowLink'
 import { CallToAction as FreeKeyCallToAction } from 'components/patterns/CallToAction'
 import { SignupLink } from 'components/patterns/SignupLink'
-import { SavedLabel } from 'components/patterns/SavedLabel'
+import { PreviewBrowser } from 'components/patterns/BrowserToolbar/PreviewBrowser'
 import Caption from 'components/patterns/Caption/Caption'
 import { CapabilityList } from 'components/patterns/CapabilityList'
 import { Clients } from 'components/patterns/Clients'
@@ -102,66 +100,6 @@ const HERO_LAYOUT = {
   gap: [3, 3, 4, 5]
 }
 
-const HeroPreviewShell = styled(Box)`
-  ${theme({
-    width: '100%',
-    maxWidth: layout.large,
-    mx: 'auto',
-    bg: 'white',
-    borderRadius: 3,
-    overflow: 'hidden'
-  })};
-  box-shadow: ${shadows[3]};
-`
-
-const HeroInputBar = styled('form')`
-  ${theme({
-    width: '100%',
-    px: [2, 3, 3, 3],
-    pt: 3,
-    pb: '10px',
-    bg: 'white'
-  })};
-  display: flex;
-  align-items: stretch;
-  gap: 8px;
-  border-bottom: ${borders[1]} ${colors.black05};
-`
-
-const HeroPreviewButton = styled('button')`
-  ${theme({
-    px: 3,
-    py: '8px',
-    fontFamily: 'mono',
-    fontSize: 0,
-    fontWeight: 'bold',
-    color: 'white',
-    borderRadius: 4
-  })};
-  background: ${ACCENT};
-  border: ${borders[1]} ${ACCENT};
-  cursor: pointer;
-  letter-spacing: 0;
-  flex-shrink: 0;
-  transition: opacity ${transition.short};
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-
-  &:hover {
-    opacity: 0.85;
-  }
-
-  &:focus-visible {
-    outline: ${borders[2]} ${ACCENT};
-    outline-offset: ${radii[1]};
-  }
-
-  &:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-`
-
 const HeroPreviewBody = styled(Box)`
   ${theme({
     position: 'relative',
@@ -206,150 +144,15 @@ const HeroPreview = React.memo(
   (prev, next) => prev.url === next.url
 )
 
-const HeroApiBar = styled(Flex)`
-  ${theme({
-    width: '100%',
-    bg: 'white',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 2,
-    px: [2, 3, 3, 3],
-    py: '10px',
-    minWidth: 0
-  })};
-  border-top: ${borders[1]} ${colors.black05};
-`
-
-const HeroApiUrl = styled('span')`
-  ${theme({
-    fontSize: ['13px', '13px', '14px', '14px'],
-    fontFamily: 'mono',
-    letterSpacing: 0,
-    flex: 1,
-    minWidth: 0,
-    color: 'black70'
-  })};
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-
-  strong {
-    color: ${colors.black};
-    font-weight: bold;
-  }
-`
-
-const HeroCopyButton = styled('button')`
-  ${theme({
-    bg: 'transparent',
-    p: 1,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexShrink: 0,
-    color: 'black60'
-  })};
-  border: none;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: color ${transition.short}, transform ${transition.short};
-
-  &:hover {
-    color: ${colors.black};
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    &:active {
-      transform: scale(0.97);
-    }
-  }
-
-  &:focus-visible {
-    outline: ${borders[2]} ${colors.black40};
-    outline-offset: ${radii[2]};
-    border-radius: ${radii[2]};
-  }
-
-  svg.icon-check {
-    color: ${colors.green5};
-  }
-`
-
-const fallbackCopy = text => {
-  try {
-    const el = document.createElement('textarea')
-    el.value = text
-    el.setAttribute('readonly', '')
-    el.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0'
-    document.body.appendChild(el)
-    el.focus()
-    el.select()
-    const ok = document.execCommand('copy')
-    document.body.removeChild(el)
-    return ok
-  } catch {
-    return false
-  }
-}
-
-const normalizeInputUrl = raw => {
-  const trimmed = (raw || '').trim()
-  if (!trimmed) return null
-  const withProtocol = /^https?:\/\//i.test(trimmed)
-    ? trimmed
-    : `https://${trimmed}`
-  try {
-    const parsed = new URL(withProtocol)
-    if (!parsed.hostname.includes('.')) return null
-    return parsed.href
-  } catch {
-    return null
-  }
-}
-
 const Hero = function Hero ({
   data,
   isSaved,
   isLoading,
   onSubmit,
+  response,
   heroLayout = HERO_LAYOUT
 }) {
   const isMounted = useMounted()
-  const [isCopied, setIsCopied] = useState(false)
-  const [inputValue, setInputValue] = useState('')
-  const copyTimerRef = useRef(null)
-
-  const handleInputChange = e => setInputValue(e.target.value)
-
-  const handleInputSubmit = e => {
-    e.preventDefault()
-    if (isLoading) return
-    const normalized = normalizeInputUrl(inputValue)
-    if (!normalized || normalized === data.url) return
-    trackEvent('demo submit', { product: 'embed' })
-    onSubmit(normalized, { queryUrl: normalized, syncQuery: false })
-  }
-
-  const apiUrl = `https://api.microlink.io?url=${encodeURIComponent(data.url)}`
-
-  const handleCopy = () => {
-    const markCopied = () => {
-      setIsCopied(true)
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
-      copyTimerRef.current = setTimeout(() => setIsCopied(false), 1500)
-    }
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard
-        .writeText(apiUrl)
-        .then(markCopied)
-        .catch(() => {
-          if (fallbackCopy(apiUrl)) markCopied()
-        })
-    } else if (fallbackCopy(apiUrl)) {
-      markCopied()
-    }
-  }
 
   return (
     <Container
@@ -375,7 +178,7 @@ const Hero = function Hero ({
         <Flex
           css={theme({
             flexDirection: 'column',
-            width: ['100%', '100%', '100%', '50%'],
+            width: ['100%', '100%', '100%', heroLayout.secondaryWidth],
             justifyContent: 'center',
             alignItems: ['center', 'center', 'center', 'flex-start']
           })}
@@ -422,7 +225,7 @@ const Hero = function Hero ({
 
         <Flex
           css={theme({
-            width: ['100%', '100%', '100%', '50%'],
+            width: ['100%', '100%', '100%', heroLayout.mainWidth],
             minWidth: 0,
             pt: [4, 4, 5, 0],
             flexDirection: 'column',
@@ -437,90 +240,21 @@ const Hero = function Hero ({
               minWidth: 0
             })}
           >
-            <HeroPreviewShell>
-              <HeroInputBar onSubmit={handleInputSubmit}>
-                <Input
-                  label='URL'
-                  raised
-                  autoFocus
-                  type='text'
-                  value={inputValue}
-                  onChange={handleInputChange}
-                  placeholder={data.url}
-                  spellCheck={false}
-                  autoComplete='off'
-                  autoCorrect='off'
-                  autoCapitalize='off'
-                  labelCss={{ flex: 1, minWidth: 0 }}
-                  css={theme({
-                    fontFamily: 'mono',
-                    fontSize: [1, 1, 0, 0],
-                    color: 'black'
-                  })}
-                />
-                <HeroPreviewButton
-                  type='submit'
-                  disabled={isLoading}
-                  aria-label={isLoading ? 'Loading preview' : 'Preview URL'}
-                  aria-busy={isLoading}
-                >
-                  {isLoading ? 'Loading…' : 'Preview'}
-                </HeroPreviewButton>
-              </HeroInputBar>
-
+            <PreviewBrowser
+              data={data}
+              savedUrl={SAVED_METADATA.url}
+              isSaved={isSaved}
+              isLoading={isLoading}
+              response={response}
+              onSubmit={onSubmit}
+              product='embed'
+            >
               <HeroPreviewBody>
                 <Box css={theme({ width: '100%' })}>
                   <HeroPreview url={data.url} data={data} />
                 </Box>
-                {isSaved && <SavedLabel />}
               </HeroPreviewBody>
-
-              <HeroApiBar>
-                <HeroApiUrl>
-                  https://api.microlink.io?
-                  <strong>url={encodeURIComponent(data.url)}</strong>
-                </HeroApiUrl>
-                <HeroCopyButton
-                  type='button'
-                  onClick={handleCopy}
-                  aria-label={isCopied ? 'Copied!' : 'Copy API URL'}
-                >
-                  {isCopied
-                    ? (
-                      <svg
-                        className='icon-check'
-                        width='16'
-                        height='16'
-                        viewBox='0 0 16 16'
-                        fill='none'
-                        aria-hidden='true'
-                      >
-                        <path
-                          d='M3 8l3.5 3.5L13 4.5'
-                          stroke='currentColor'
-                          strokeWidth='1.8'
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                        />
-                      </svg>
-                      )
-                    : (
-                      <svg
-                        width='16'
-                        height='16'
-                        viewBox='0 0 16 16'
-                        fill='currentColor'
-                        aria-hidden='true'
-                      >
-                        <path
-                          fillRule='evenodd'
-                          d='M5.75 1a.75.75 0 00-.75.75v3c0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75v-3a.75.75 0 00-.75-.75h-4.5zm.75 3V2.5h3V4h-3zm-2.874-.467a.75.75 0 00-.752-1.298A1.75 1.75 0 002 3.75v9.5c0 .966.784 1.75 1.75 1.75h8.5A1.75 1.75 0 0014 13.25v-9.5a1.75 1.75 0 00-.874-1.515.75.75 0 10-.752 1.298.25.25 0 01.126.217v9.5a.25.25 0 01-.25.25h-8.5a.25.25 0 01-.25-.25v-9.5a.25.25 0 01.126-.217z'
-                        />
-                      </svg>
-                      )}
-                </HeroCopyButton>
-              </HeroApiBar>
-            </HeroPreviewShell>
+            </PreviewBrowser>
           </Box>
         </Flex>
       </Flex>
@@ -1732,7 +1466,7 @@ const EmbedPage = () => {
   return (
     <Layout>
       <FetchProvider>
-        {({ status, doFetch, data }) => {
+        {({ status, doFetch, data, response }) => {
           const isLoading = status === 'fetching'
           const unifiedData = data || SAVED_METADATA
 
@@ -1743,6 +1477,7 @@ const EmbedPage = () => {
                 isSaved={unifiedData === SAVED_METADATA}
                 isLoading={isLoading}
                 onSubmit={doFetch}
+                response={response}
               />
               <Providers />
               <Capabilities />

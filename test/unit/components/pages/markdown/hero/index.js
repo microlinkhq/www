@@ -45,7 +45,7 @@ const mount = async (element = <Hero onRequestTiming={onRequestTiming} />) => {
   })
 }
 
-const input = () => page.byLabel('Source URL')
+const input = () => page.byLabel('Browser address bar')
 const pane = () => page.all(node => node.nodeName === 'PRE')[0].textContent
 const urls = () => requests.map(({ url }) => url)
 const settle = async callback => {

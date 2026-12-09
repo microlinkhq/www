@@ -8,9 +8,10 @@ import { renderMarkup } from './render-markup'
 const LABEL = 'Saved example'
 const LONGEST_OLD_DELAY_MS = 120000
 const OTHER_URL = 'https://example.com/a?b=1&c=2'
+const BLUR_MS = 200
 const API_HOST = /^https:\/\/(api|pro)\.microlink\.io/
 
-export const describeUrlFormDemo = ({ name, render, pathname, saved }) =>
+export const describePreviewBrowserDemo = ({ name, render, pathname, saved }) =>
   describe(name, () => {
     let apiRequests
     let cardRequests
@@ -37,12 +38,13 @@ export const describeUrlFormDemo = ({ name, render, pathname, saved }) =>
           Object.values(node.attributes).some(value => API_HOST.test(value))
         )
         .map(node => node.nodeName)
-    const form = () => page.all(node => node.nodeName === 'FORM')[0]
-    const isInside = (node, ancestor) =>
-      node === ancestor ||
-      (node.parentNode && isInside(node.parentNode, ancestor))
-    const input = () =>
-      page.all(node => node.nodeName === 'INPUT' && isInside(node, form()))[0]
+    const input = () => page.byLabel('Browser address bar')
+    const enter = async url => {
+      await page.focus(input())
+      await page.type(input(), url)
+      await page.press(input(), 'Enter')
+      await page.wait(BLUR_MS)
+    }
     const cardTitles = () =>
       page
         .all(node => node.attributes['data-card-title'] !== undefined)
@@ -86,25 +88,36 @@ export const describeUrlFormDemo = ({ name, render, pathname, saved }) =>
       expect(html).not.toMatch(/(src|href)="https:\/\/(api|pro)\.microlink\.io/)
     })
 
-    test('submitting a new URL sends exactly one request for it', async () => {
-      await page.type(input(), OTHER_URL)
-      await act(async () =>
-        page.props(form()).onSubmit({ preventDefault () {} })
-      )
-      await page.wait(0)
+    test('Enter on a new URL sends exactly one request for it', async () => {
+      await enter(OTHER_URL)
       expect(requestedUrls()).toEqual([OTHER_URL])
       expect(events).toHaveLength(1)
     })
 
-    test('submitting the saved URL keeps the labelled saved result', async () => {
-      await page.type(input(), saved.url)
-      await act(async () =>
-        page.props(form()).onSubmit({ preventDefault () {} })
-      )
+    test('Enter on the saved URL reloads it from the saved result', async () => {
+      await enter(saved.url)
       await page.wait(1000)
       expect(requestedUrls()).toEqual([])
-      expect(events).toEqual([])
       expect(page.text()).toContain(LABEL)
+    })
+
+    test('the first nerd stats click asks the API for the saved URL', async () => {
+      await page.click(page.byLabel('Show nerd stats'))
+      await page.wait(0)
+      expect(requestedUrls()).toEqual([saved.url])
+      expect(events).toEqual([])
+    })
+
+    test('back returns to the saved result without a request', async () => {
+      await enter(OTHER_URL)
+      await act(async () =>
+        cardRequests[0].succeed({ url: OTHER_URL, title: 'Other page' })
+      )
+      await page.click(page.byLabel('Go back'))
+      await page.wait(1000)
+      expect(requestedUrls()).toEqual([OTHER_URL])
+      expect(page.text()).toContain(LABEL)
+      expect(`https://${input().value}`).toBe(saved.url)
     })
 
     test('the API query encodes a URL that contains a query string', async () => {
@@ -117,10 +130,7 @@ export const describeUrlFormDemo = ({ name, render, pathname, saved }) =>
           }
         }
       })
-      await page.type(input(), OTHER_URL)
-      await act(async () =>
-        page.props(form()).onSubmit({ preventDefault () {} })
-      )
+      await enter(OTHER_URL)
       await act(async () =>
         cardRequests[0].succeed({ url: OTHER_URL, title: 'Other page' })
       )
@@ -133,10 +143,7 @@ export const describeUrlFormDemo = ({ name, render, pathname, saved }) =>
     })
 
     test('a successful request replaces the saved result', async () => {
-      await page.type(input(), OTHER_URL)
-      await act(async () =>
-        page.props(form()).onSubmit({ preventDefault () {} })
-      )
+      await enter(OTHER_URL)
       await act(async () =>
         cardRequests[0].succeed({ url: OTHER_URL, title: 'Other page' })
       )
