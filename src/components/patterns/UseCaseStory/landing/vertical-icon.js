@@ -9,7 +9,7 @@ import { Markdown } from 'components/icons/Markdown'
 import { PDF } from 'components/icons/PDF'
 import { ShieldUser } from 'components/icons/ShieldUser'
 
-const ICONS = {
+export const VERTICAL_ICONS = {
   camera: Camera,
   code: Code,
   globe: Globe,
@@ -21,7 +21,7 @@ const ICONS = {
 }
 
 export const VerticalIconTile = ({ vertical, size = 40, ...props }) => {
-  const Icon = ICONS[vertical.icon] || Globe
+  const Icon = VERTICAL_ICONS[vertical.icon] || Globe
   const glyph = Math.round(size * 0.5)
 
   return (
