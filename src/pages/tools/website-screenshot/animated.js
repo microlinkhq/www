@@ -50,7 +50,6 @@ import {
   PreviewOuter,
   PanelRibbonLayout,
   StickyGenerateWrapper,
-  SegmentedControl,
   ApiDocsCard,
   PreviewEmptyState,
   ScreenshotHistory,
@@ -59,6 +58,7 @@ import {
   MAX_HISTORY_ITEMS,
   HISTORY_MAX_AGE_MS
 } from 'components/pages/screenshot'
+import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 import { PreviewErrorState } from 'components/pages/screenshot/preview-display-states'
 import { LoadingPreview } from 'components/pages/screenshot/tool/animated/loading-preview'
 import { ResultPreview } from 'components/pages/screenshot/tool/animated/result-preview'

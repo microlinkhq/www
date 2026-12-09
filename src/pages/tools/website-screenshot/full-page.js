@@ -62,12 +62,12 @@ import {
   FORMAT_OPTIONS,
   DEFAULT_THUMB_SIZE,
   DEFAULT_THUMB_QUALITY,
-  SegmentedControl,
   ScreenshotHistory,
   PreviewDisplay,
   createThumbnail,
   ApiDocsCard
 } from 'components/pages/screenshot'
+import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
 import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
 import { ApiBanner } from 'components/pages/screenshot/tool/api-banner'

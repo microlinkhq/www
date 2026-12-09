@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { ServerStyleSheet, ThemeProvider } from 'styled-components'
 import { describe, expect, test } from 'vitest'
 import themeSpec from '../../../../../src/theme'
-import { SegmentedControl } from '../../../../../src/components/pages/screenshot'
+import { SegmentedControl } from '../../../../../src/components/elements/SegmentedControl/SegmentedControl'
 
 const cssOf = element => {
   const sheet = new ServerStyleSheet()
