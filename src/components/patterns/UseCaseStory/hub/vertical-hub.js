@@ -31,7 +31,7 @@ import {
 const linkStyle = size =>
   theme({ color: 'link', fontWeight: 'bold', fontSize: size })
 
-const productLinkLabelOf = vertical =>
+export const productLinkLabelOf = vertical =>
   vertical.productLinkLabel || vertical.product
 
 const startHereLinks = vertical =>

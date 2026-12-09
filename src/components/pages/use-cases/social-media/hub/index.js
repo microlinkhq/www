@@ -21,6 +21,9 @@ import { DELETED_POSTS, NETWORKS } from './networks'
 
 const STATUS_ICON_SIZE = 16
 
+export const spansFullRow = (index, count) =>
+  count % 2 === 1 && index === count - 1
+
 const NetworkGrid = styled(Box)`
   display: grid;
   grid-template-columns: 1fr;
@@ -167,7 +170,7 @@ export const SocialMediaCoverage = () => (
             <Network
               key={network.name}
               network={network}
-              wide={NETWORKS.length % 2 === 1 && index === NETWORKS.length - 1}
+              wide={spansFullRow(index, NETWORKS.length)}
             />
           ))}
         </NetworkGrid>

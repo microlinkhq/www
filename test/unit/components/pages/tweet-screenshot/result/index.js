@@ -1,5 +1,5 @@
 import React from 'react'
-import { describe, expect, test } from 'vitest'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { renderMarkup } from '../../../../../utils/render-markup'
 import {
@@ -7,6 +7,20 @@ import {
   displaySize,
   resultStatus
 } from '../../../../../../src/components/pages/tweet-screenshot/result'
+import { DOWNLOAD_FAILED } from '../../../../../../src/components/pages/tweet-screenshot/result/use-screenshot-download'
+
+vi.mock(
+  '../../../../../../src/components/pages/tweet-screenshot/result/use-screenshot-download',
+  async importOriginal => ({
+    ...(await importOriginal()),
+    useScreenshotDownload: () => ({
+      isDownloading: false,
+      failed: false,
+      download () {},
+      ...globalThis.__download
+    })
+  })
+)
 
 const IMAGE = 'https://iad.microlink.io/card.png'
 const FOUND = {
@@ -42,11 +56,44 @@ describe('displaySize', () => {
   test('halves a measured card and skips a card with no pixels', () => {
     expect(displaySize(FOUND)).toEqual({ width: 548, height: 223 })
     expect(displaySize({ width: 0, height: 446 })).toEqual({})
+    expect(displaySize({ width: 1096, height: 0 })).toEqual({})
     expect(displaySize({})).toEqual({})
   })
 })
 
 describe('ScreenshotResult', () => {
+  const renderFound = () =>
+    renderMarkup(
+      <ScreenshotResult
+        result={FOUND}
+        postUrl='https://x.com/NASA/status/20'
+        onStatus={() => {}}
+      />
+    )
+  const downloadButton = html => html.match(/<button[^>]*>/)[0]
+
+  afterEach(() => {
+    delete globalThis.__download
+  })
+
+  test('keeps the download button ready and quiet before a download', () => {
+    const html = renderFound()
+    expect(downloadButton(html)).not.toMatch(/disabled|aria-busy="true"/)
+    expect(html).not.toContain(DOWNLOAD_FAILED)
+  })
+
+  test('busies and disables the download button while it downloads', () => {
+    globalThis.__download = { isDownloading: true }
+    const button = downloadButton(renderFound())
+    expect(button).toContain('disabled')
+    expect(button).toContain('aria-busy="true"')
+  })
+
+  test('tells how to save the image when the download failed', () => {
+    globalThis.__download = { failed: true }
+    expect(renderFound()).toContain(DOWNLOAD_FAILED)
+  })
+
   test('shows the capture and the download for a live post', () => {
     const html = renderMarkup(
       <ScreenshotResult

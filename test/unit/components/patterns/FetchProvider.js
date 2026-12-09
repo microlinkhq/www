@@ -1,14 +1,24 @@
-import { describe, expect, test, vi } from 'vitest'
+import { act, createElement } from 'react'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
-import {
+import FetchProvider, {
   applyFetchError,
   errorCopy,
   fetchErrorState,
   finishFetch
 } from '../../../../src/components/patterns/FetchProvider'
+import { createHeadlessRoot } from '../../../utils/headless-root'
 
 vi.mock('helpers/demo-links', () => ({
   findDemoLinkByVariations: () => undefined
+}))
+
+vi.mock('components/hook/use-query-state', () => ({
+  useQueryState: () => [globalThis.__query.value, globalThis.__query.set]
+}))
+
+vi.mock('helpers/microlink', () => ({
+  default: { request: (...args) => globalThis.__request(...args) }
 }))
 
 describe('FetchProvider error copy', () => {
@@ -72,5 +82,55 @@ describe('FetchProvider fetch failure', () => {
     applyFetchError(false, err, setStatus, setError)
     expect(setStatus).toHaveBeenCalledWith('error')
     expect(setError).toHaveBeenCalledWith(err)
+  })
+})
+
+describe('FetchProvider requests', () => {
+  let root
+  let doFetch
+
+  const children = ({ doFetch: fetch }) => {
+    doFetch = fetch
+    return null
+  }
+  const mount = () =>
+    act(async () => root.render(createElement(FetchProvider, null, children)))
+
+  beforeEach(() => {
+    globalThis.__query = {
+      value: {},
+      set: vi.fn(next => {
+        globalThis.__query.value = { ...globalThis.__query.value, ...next }
+      })
+    }
+    vi.stubGlobal(
+      '__request',
+      vi.fn(async () => ({ data: {}, response: {} }))
+    )
+    root = createHeadlessRoot()
+  })
+
+  afterEach(async () => {
+    await act(async () => root.unmount())
+    vi.unstubAllGlobals()
+    delete globalThis.__query
+  })
+
+  test('fetches a submitted url once, not again from the query it writes', async () => {
+    await mount()
+    await act(async () => doFetch('https://stripe.com'))
+    await mount()
+    expect(globalThis.__query.set).toHaveBeenCalledWith({
+      url: 'https://stripe.com'
+    })
+    expect(globalThis.__request).toHaveBeenCalledTimes(1)
+  })
+
+  test('fetches the url of the query once on load', async () => {
+    globalThis.__query.value = { url: 'stripe.com' }
+    await mount()
+    await mount()
+    expect(globalThis.__request).toHaveBeenCalledTimes(1)
+    expect(globalThis.__request.mock.calls[0][0]).toBe('https://stripe.com')
   })
 })

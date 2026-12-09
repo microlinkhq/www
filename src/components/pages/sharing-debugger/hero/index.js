@@ -22,6 +22,7 @@ import { Link } from 'components/elements/Link'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { PlatformTabs } from './platform-tabs'
 import { PreviewGrid } from './preview-grid'
+import { resultIconOf } from './result-icon'
 import {
   DEFAULT_URL,
   useSharingDebuggerState
@@ -112,12 +113,11 @@ export const Hero = () => {
           setIsDefaultDemo(false)
         }
 
-        const trimmedInput = inputUrl.trim()
-        const inputMatchesResult =
-          trimmedInput &&
-          currentAnalyzedUrl &&
-          prependHttp(trimmedInput) === prependHttp(currentAnalyzedUrl)
-        const resultLogo = inputMatchesResult ? metadata?.logo?.url : undefined
+        const resultIcon = resultIconOf({
+          inputUrl,
+          analyzedUrl: currentAnalyzedUrl,
+          logoUrl: metadata?.logo?.url
+        })
 
         return (
           <Box as='section' id='hero'>
@@ -161,14 +161,7 @@ export const Hero = () => {
                           URL_FIELD_WIDTH
                         ]
                       }}
-                      iconComponent={
-                        <InputIcon.Microlink
-                          src={resultLogo}
-                          url={
-                            resultLogo ? prependHttp(trimmedInput) : undefined
-                          }
-                        />
-                      }
+                      iconComponent={<InputIcon.Microlink {...resultIcon} />}
                       aria-invalid={Boolean(inputError)}
                       label='URL'
                       autoCapitalize='none'

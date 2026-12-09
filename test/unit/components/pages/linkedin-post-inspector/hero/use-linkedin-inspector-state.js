@@ -263,4 +263,69 @@ describe('useLinkedInInspectorState', () => {
     expect(view.inputUrl).toBe('typed')
     expect(target.blur).not.toHaveBeenCalled()
   })
+
+  test('a superseded failure never shows over the newer request', async () => {
+    await mount()
+    await submit('stripe.com')
+    await submit('ogp.me')
+    await settle(0, 'reject', new Error('boom'))
+    expect(view.error).toBe(null)
+    expect(view.isLoading).toBe(true)
+  })
+
+  test('a new request clears the last result and the last error', async () => {
+    await mount()
+    await submit('stripe.com')
+    await settle(0, 'resolve', PAGE)
+    await submit('ogp.me')
+    expect(view.result).toBe(null)
+    await settle(1, 'reject', new Error('boom'))
+    await submit('stripe.com')
+    expect(view.error).toBe(null)
+  })
+
+  test('enter skips the blur it causes, then blur checks again', async () => {
+    await mount()
+    await submit('stripe.com')
+    await submit('nope')
+    await run(() => view.handleBlur({ target: { value: 'stripe.com' } }))
+    expect(view.inputError).toBe(INVALID_INPUT)
+    await run(() => view.handleBlur({ target: { value: 'nope' } }))
+    expect(view.inputError).toBe(INVALID_INPUT)
+    await run(() => view.handleBlur({ target: { value: 'stripe.com' } }))
+    expect(view.inputError).toBe('')
+  })
+
+  test('escape skips the blur it causes', async () => {
+    await mount()
+    await submit('stripe.com')
+    await run(() =>
+      view.handleKeyDown({ key: 'Escape', target: { blur () {} } })
+    )
+    await run(() => view.handleExample('nope'))
+    expect(view.inputError).toBe(INVALID_INPUT)
+    await run(() => view.handleBlur({ target: { value: 'stripe.com' } }))
+    expect(view.inputError).toBe(INVALID_INPUT)
+  })
+
+  test('the field follows a url the query gets later', async () => {
+    await mount()
+    globalThis.__query.value = { url: 'ogp.me' }
+    await mount()
+    expect(view.inputUrl).toBe('ogp.me')
+    expect(requests).toHaveLength(0)
+  })
+
+  test('going back to the empty page clears the query and asks for nothing', async () => {
+    await mount()
+    expect(view.inputError).toBe('')
+    await submit('stripe.com')
+    location.search = ''
+    await run(() => popstate())
+    expect(globalThis.__query.set).toHaveBeenLastCalledWith(
+      {},
+      { replace: true, navigate: false }
+    )
+    expect(view.inputError).toBe('')
+  })
 })

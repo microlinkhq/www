@@ -63,7 +63,6 @@ export const useTweetScreenshotState = () => {
       setIsLoading(true)
       setInputUrl(trimmedValue)
       setCurrentUrl(trimmedValue)
-      setTheme(nextTheme)
       lastSubmittedRef.current = `${id}:${nextTheme}`
 
       if (syncQuery) setQuery(queryOf(trimmedValue, nextTheme))

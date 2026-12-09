@@ -312,4 +312,132 @@ describe('useTweetScreenshotState', () => {
     await run(() => view.handleBlur({ target: { value: POST } }))
     expect(view.inputError).toBe('')
   })
+
+  test('a superseded failure never shows over the newer request', async () => {
+    await mount()
+    await submit(POST)
+    await submit(OTHER)
+    await settle(0, 'reject', new Error('boom'))
+    expect(view.error).toBe(null)
+    expect(view.isLoading).toBe(true)
+  })
+
+  test('a new capture clears the last result and the last error', async () => {
+    await mount()
+    await submit(POST)
+    await settle(0, 'resolve', FOUND)
+    await submit(OTHER)
+    expect(view.result).toBe(null)
+    await settle(1, 'reject', new Error('boom'))
+    await submit(POST)
+    expect(view.error).toBe(null)
+  })
+
+  test('typing clears the error', async () => {
+    await mount()
+    await submit('https://x.com/jack')
+    await run(() => view.handleChange({ target: { value: 'h' } }))
+    expect(view.inputError).toBe('')
+    expect(view.inputUrl).toBe('h')
+  })
+
+  test('other keys leave the field alone', async () => {
+    await mount()
+    await run(() => view.handleChange({ target: { value: 'typed' } }))
+    const target = { blur: vi.fn() }
+    await run(() => view.handleKeyDown({ key: 'Enter', target }))
+    expect(view.inputUrl).toBe('typed')
+    expect(target.blur).not.toHaveBeenCalled()
+  })
+
+  test('enter skips the blur it causes, then blur checks again', async () => {
+    await mount()
+    await submit(POST)
+    await submit('https://x.com/jack')
+    await run(() => view.handleBlur({ target: { value: POST } }))
+    expect(view.inputError).toBe(INVALID_INPUT)
+    await run(() =>
+      view.handleBlur({ target: { value: 'https://x.com/jack' } })
+    )
+    expect(view.inputError).toBe(INVALID_INPUT)
+    await run(() => view.handleBlur({ target: { value: POST } }))
+    expect(view.inputError).toBe('')
+  })
+
+  test('escape skips the blur it causes', async () => {
+    await mount()
+    await submit(POST)
+    await run(() =>
+      view.handleKeyDown({ key: 'Escape', target: { blur () {} } })
+    )
+    await run(() => view.handleExample('https://x.com/jack'))
+    expect(view.inputError).toBe(INVALID_INPUT)
+    await run(() => view.handleBlur({ target: { value: POST } }))
+    expect(view.inputError).toBe(INVALID_INPUT)
+  })
+
+  test('the field follows a url the query gets later', async () => {
+    await mount()
+    globalThis.__query.value = { url: OTHER }
+    await mount()
+    expect(view.inputUrl).toBe(OTHER)
+    expect(requests).toHaveLength(0)
+  })
+
+  test('going back to the empty page keeps only the theme in the query', async () => {
+    await mount()
+    await submit(POST)
+    location.search = ''
+    await run(() => popstate())
+    expect(globalThis.__query.set).toHaveBeenLastCalledWith(
+      { theme: 'light' },
+      { replace: true, navigate: false }
+    )
+  })
+
+  test('going back to an unknown theme loads light', async () => {
+    await mount()
+    location.search = `?url=${encodeURIComponent(OTHER)}&theme=sepia`
+    await run(() => popstate())
+    expect(view.theme).toBe('light')
+    expect(requests.map(({ input }) => input)).toEqual([
+      { id: '99', theme: 'light' }
+    ])
+  })
+
+  test('going back to the empty page forgets the shown post', async () => {
+    await mount()
+    await submit(POST)
+    await settle(0, 'resolve', FOUND)
+    location.search = ''
+    await run(() => popstate())
+    await submit('https://x.com/jack')
+    await run(() =>
+      view.handleBlur({ target: { value: 'https://x.com/jack' } })
+    )
+    await run(() => view.handleBlur({ target: { value: POST } }))
+    expect(view.inputError).toBe(INVALID_INPUT)
+  })
+
+  test('captures the shown post again while a forced error is on screen', async () => {
+    globalThis.__query.value = { state: 'ERATE' }
+    await mount()
+    await submit(POST)
+    await settle(0, 'resolve', FOUND)
+    expect(view.error.code).toBe('ERATE')
+    await submit(POST)
+    expect(requests).toHaveLength(2)
+  })
+
+  test('recaptures the shown post in the new theme once the field is emptied', async () => {
+    await mount()
+    await submit(POST)
+    await settle(0, 'resolve', FOUND)
+    await run(() => view.handleChange({ target: { value: '' } }))
+    await run(() => view.handleTheme('dark'))
+    expect(requests.map(({ input }) => input)).toEqual([
+      { id: '20', theme: 'light' },
+      { id: '20', theme: 'dark' }
+    ])
+  })
 })

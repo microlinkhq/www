@@ -8,7 +8,7 @@ import Flex from 'components/elements/Flex'
 import { THUMBNAIL_MAX_WIDTH } from 'helpers/linkedin-post-inspector'
 import { getTitle, getHostname, getImageUrl } from './utils'
 
-const isThumbnail = metadata => {
+export const isThumbnail = metadata => {
   const width = metadata?.image?.width
   return Boolean(width) && width < THUMBNAIL_MAX_WIDTH
 }
