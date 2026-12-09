@@ -106,6 +106,7 @@ describe('TagChecks rows', () => {
 describe('InspectResult', () => {
   const render = (data, inspectedUrl = 'https://stripe.com/') =>
     renderMarkup(<InspectResult data={data} inspectedUrl={inspectedUrl} />)
+  const previewOf = data => render(data).split('Open Graph tags')[0]
 
   test('asks for no tags when every tag is in place', () => {
     expect(render(STRIPE)).not.toContain('Add these tags to the page head')
@@ -118,7 +119,7 @@ describe('InspectResult', () => {
   })
 
   test('previews the og title and og url before the page ones', () => {
-    const html = render({
+    const html = previewOf({
       ...STRIPE,
       title: 'Page title',
       ogTitle: 'Card title',
@@ -132,7 +133,7 @@ describe('InspectResult', () => {
   })
 
   test('falls back to the page title and url without og tags', () => {
-    const html = render({
+    const html = previewOf({
       ...STRIPE,
       title: 'Page title',
       ogTitle: null,
@@ -144,8 +145,8 @@ describe('InspectResult', () => {
   })
 
   test('previews og:image, never another image of the page', () => {
-    expect(render(STRIPE)).toContain(STRIPE.ogImage.url)
-    const html = render({
+    expect(previewOf(STRIPE)).toContain(STRIPE.ogImage.url)
+    const html = previewOf({
       ...STRIPE,
       ogImage: null,
       image: { url: 'https://stripe.com/logo.png', width: 1200 }

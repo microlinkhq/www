@@ -299,6 +299,7 @@ describe('useLinkedInInspectorState', () => {
   test('escape skips the blur it causes', async () => {
     await mount()
     await submit('stripe.com')
+    await run(() => view.handleBlur({ target: { value: 'stripe.com' } }))
     await run(() =>
       view.handleKeyDown({ key: 'Escape', target: { blur () {} } })
     )

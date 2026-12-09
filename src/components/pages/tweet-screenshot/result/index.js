@@ -97,7 +97,6 @@ const Captured = ({ result, onStatus }) => {
           type='button'
           variant='featured'
           loading={isDownloading}
-          disabled={isDownloading}
           onClick={download}
         >
           Download PNG

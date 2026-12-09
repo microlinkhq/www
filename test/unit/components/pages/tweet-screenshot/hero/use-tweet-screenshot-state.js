@@ -367,6 +367,7 @@ describe('useTweetScreenshotState', () => {
   test('escape skips the blur it causes', async () => {
     await mount()
     await submit(POST)
+    await run(() => view.handleBlur({ target: { value: POST } }))
     await run(() =>
       view.handleKeyDown({ key: 'Escape', target: { blur () {} } })
     )
