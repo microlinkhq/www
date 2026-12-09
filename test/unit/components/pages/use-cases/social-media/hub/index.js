@@ -4,7 +4,7 @@ import { ServerLocation } from '@gatsbyjs/reach-router'
 import { ServerStyleSheet, ThemeProvider } from 'styled-components'
 import { describe, expect, test, vi } from 'vitest'
 
-import themeSpec from '../../../../../../../src/theme'
+import themeSpec, { colors } from '../../../../../../../src/theme'
 
 import {
   SocialMediaCoverage,
@@ -36,7 +36,7 @@ describe('spansFullRow', () => {
 })
 
 describe('SocialMediaCoverage', () => {
-  test('spans the last card across the row when the count is odd', () => {
+  const renderStyles = () => {
     const sheet = new ServerStyleSheet()
     try {
       renderToStaticMarkup(
@@ -48,11 +48,23 @@ describe('SocialMediaCoverage', () => {
           </ServerLocation>
         )
       )
-      const css = sheet.getStyleTags()
-      expect(NETWORKS.length % 2).toBe(1)
-      expect(css.match(/grid-column:1\/-1/g)).toHaveLength(1)
+      return sheet.getStyleTags()
     } finally {
       sheet.seal()
+    }
+  }
+
+  test('spans the last card across the row and splits its targets in two', () => {
+    const css = renderStyles()
+    expect(NETWORKS.length % 2).toBe(1)
+    expect(css.match(/grid-column:1\/-1/g)).toHaveLength(1)
+    expect(css.match(/grid-template-columns:repeat\(2, 1fr\)/g)).toHaveLength(2)
+  })
+
+  test('marks each network with its own accent', () => {
+    const css = renderStyles()
+    for (const { accent } of NETWORKS) {
+      expect(css, accent).toContain(`background-color:${colors[accent]}`)
     }
   })
 })

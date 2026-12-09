@@ -34,9 +34,7 @@ const NetworkGrid = styled(Box)`
   }
 `
 
-const NetworkCard = styled(Box).withConfig({
-  shouldForwardProp: prop => prop !== '$wide'
-})`
+const NetworkCard = styled(Box)`
   ${theme({
     display: 'flex',
     flexDirection: 'column',
@@ -55,9 +53,7 @@ const NetworkCard = styled(Box).withConfig({
   }
 `
 
-const TargetGrid = styled(Box).withConfig({
-  shouldForwardProp: prop => prop !== '$wide'
-})`
+const TargetGrid = styled(Box)`
   display: grid;
   grid-template-columns: 1fr;
   ${theme({ gap: [3, 3, 4, 4] })}
@@ -67,9 +63,7 @@ const TargetGrid = styled(Box).withConfig({
   }
 `
 
-const AccentMark = styled(Box).withConfig({
-  shouldForwardProp: prop => prop !== '$accent'
-})`
+const AccentMark = styled(Box)`
   ${({ $accent }) =>
     theme({ width: '24px', height: '3px', borderRadius: 2, bg: $accent })}
 `
@@ -185,17 +179,13 @@ export const SocialMediaCoverage = () => (
         <Subhead css={theme({ textAlign: 'left', pb: [3, 3, 4, 4] })}>
           {DELETED_POSTS.title}
         </Subhead>
-        {DELETED_POSTS.paragraphs.map((paragraph, index) => (
-          <Text
-            as='p'
-            key={paragraph}
-            css={theme({
-              pb: index < DELETED_POSTS.paragraphs.length - 1 ? 4 : 0
-            })}
-          >
-            {inline(paragraph)}
-          </Text>
-        ))}
+        <Flex css={theme({ flexDirection: 'column', gap: 4 })}>
+          {DELETED_POSTS.paragraphs.map(paragraph => (
+            <Text as='p' key={paragraph}>
+              {inline(paragraph)}
+            </Text>
+          ))}
+        </Flex>
       </SectionInner>
     </Section>
   </>
