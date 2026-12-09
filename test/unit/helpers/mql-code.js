@@ -545,6 +545,36 @@ const text = await microlink.text('https://github.com', {
         )
       })
 
+      test('passes chunk to the markdown method', () => {
+        const { JavaScript, CLI } = mqlCode('https://docs.stripe.com/api', {
+          markdown: { selector: 'main', chunk: true },
+          meta: false
+        })
+        expect(JavaScript).toContain(
+          "const markdown = await microlink.markdown('https://docs.stripe.com/api', {"
+        )
+        expect(JavaScript).toContain('chunk: true')
+        expect(JavaScript).not.toContain('attr')
+        expect(CLI).toBe(
+          'microlink markdown https://docs.stripe.com/api --selector main --chunk'
+        )
+      })
+
+      test('passes the chunk size and overlap to the markdown method', () => {
+        const { JavaScript, CLI } = mqlCode('https://docs.stripe.com/api', {
+          markdown: { selector: 'main', chunk: { tokens: 1024, overlap: 128 } },
+          meta: false
+        })
+        expect(JavaScript).toContain(
+          "const markdown = await microlink.markdown('https://docs.stripe.com/api', {"
+        )
+        expect(JavaScript).toContain('tokens: 1024')
+        expect(JavaScript).toContain('overlap: 128')
+        expect(CLI).toBe(
+          'microlink markdown https://docs.stripe.com/api --selector main --chunk.tokens 1024 --chunk.overlap 128'
+        )
+      })
+
       test('passes selectorAll to the text method', () => {
         const { JavaScript, CLI } = mqlCode(testUrl, {
           text: { selectorAll: 'h1' },
@@ -563,17 +593,6 @@ const text = await microlink.text('https://github.com', {
           meta: false
         })
         expect(JavaScript).toContain('microlink.extract(')
-      })
-
-      test('leaves chunk to extract, which the markdown method does not route', () => {
-        const { JavaScript, CLI } = mqlCode(testUrl, {
-          markdown: { selector: 'main', chunk: true },
-          meta: false
-        })
-        expect(JavaScript).toContain('microlink.extract(')
-        expect(CLI).toBe(
-          'microlink extract https://github.com --data \'{"markdown":{"selector":"main","chunk":true,"attr":"markdown"}}\''
-        )
       })
 
       test('a function request keeps markdown as its argument', () => {

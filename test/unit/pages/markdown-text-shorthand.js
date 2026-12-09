@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
+import { mqlCode } from '../../../src/helpers/mql-code.js'
+
 const SOURCES = import.meta.glob('../../../src/**/*.{js,md}', {
   eager: true,
   query: '?raw',
@@ -68,6 +70,29 @@ describe('markdown and text query shorthands', () => {
       expect(SOURCES[MARKDOWN_DOC]).toContain(
         `[${option}](/docs/api/parameters/markdown/${option})`
       )
+    }
+  })
+
+  test('the SDK and CLI tabs send every markdown option to the markdown method', () => {
+    const SAMPLE_VALUE = {
+      selector: 'main',
+      selectorAll: 'h2',
+      exclude: ['nav'],
+      toc: false,
+      images: false,
+      links: false,
+      chunk: true
+    }
+    expect(Object.keys(SAMPLE_VALUE).sort()).toEqual(
+      [...MARKDOWN_OPTIONS].sort()
+    )
+    for (const option of MARKDOWN_OPTIONS) {
+      const { JavaScript, CLI } = mqlCode('https://example.com', {
+        markdown: { [option]: SAMPLE_VALUE[option] },
+        meta: false
+      })
+      expect(JavaScript).toContain('microlink.markdown(')
+      expect(CLI).toMatch(/^microlink markdown /)
     }
   })
 

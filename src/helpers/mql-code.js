@@ -41,7 +41,7 @@ const microlink = createClient(${
 const CONTENT_OPTIONS = ['selector', 'selectorAll', 'type']
 
 const CONTENT_METHOD_OPTIONS = {
-  markdown: [...CONTENT_OPTIONS, 'exclude', 'toc', 'images', 'links'],
+  markdown: [...CONTENT_OPTIONS, 'exclude', 'toc', 'images', 'links', 'chunk'],
   html: CONTENT_OPTIONS,
   text: CONTENT_OPTIONS
 }
@@ -742,10 +742,17 @@ const toCurlValue = value => {
   return /[^\w\-.~:/,@()?=]/.test(string) ? encodeQueryPart(string) : string
 }
 
+const CLI_CONTENT_NESTED_FLAGS = {
+  markdown: ['chunk.tokens', 'chunk.overlap']
+}
+
 const toCliContent = method => ({
   prefix: `data.${method}`,
   defaults: { [`data.${method}.attr`]: method },
-  flags: new Set(CONTENT_METHOD_OPTIONS[method])
+  flags: new Set([
+    ...CONTENT_METHOD_OPTIONS[method],
+    ...(CLI_CONTENT_NESTED_FLAGS[method] ?? [])
+  ])
 })
 
 const toCliCollection = method => ({

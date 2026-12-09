@@ -14,6 +14,8 @@ It removes the elements matching the given [CSS selectors](https://developer.moz
 
 Use it to drop what is not content, such as cookie banners, navigation, or footers.
 
-Pass one selector, or a list of up to 50. In a query string, separate them with commas, such as `markdown.exclude=nav,footer`.
+Pass one selector, or a list of up to 50. In a query string, you can also separate them with commas, such as `markdown.exclude=nav,footer`. All together, the selectors are at most 2,048 characters.
 
-When you also scope the conversion with [selector](/docs/api/parameters/markdown/selector), write the selectors relative to the selected element. Only the elements inside it are removed.
+An invalid selector, or too many, fails with [EINVALDATA](/docs/api/basics/error-codes#einvaldata).
+
+When you also scope the conversion with [selector](/docs/api/parameters/markdown/selector) or [selectorAll](/docs/api/parameters/markdown/selectorAll), write the selectors relative to the selected element. Only the elements inside it are removed.
