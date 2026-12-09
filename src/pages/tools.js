@@ -111,7 +111,7 @@ export const Head = () => (
             },
             {
               '@type': 'ListItem',
-              position: 13,
+              position: 14,
               url: 'https://microlink.io/tools/linkedin-post-inspector',
               name: 'LinkedIn Post Inspector'
             }

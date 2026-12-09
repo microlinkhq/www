@@ -69,7 +69,7 @@ export const SOCIAL_MEDIA = [
       'social-media/tweet-screenshots',
       'social-media/social-media-mcp',
       'website-screenshot/capture-element',
-      'website-screenshot/built-in-proxy'
+      'website-screenshot/proxy-geolocation'
     ]
   },
   {
