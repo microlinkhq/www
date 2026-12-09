@@ -57,18 +57,13 @@ You can configure different specific options, such as [selector](/docs/api/param
 
 Also, combine it with [embed](/docs/api/parameters/embed) to get the Markdown as the response body, with a `text/markdown` content type, instead of JSON:
 
-```bash
-https://api.microlink.io?url=https://docs.stripe.com/api&markdown=true&meta=false&embed=markdown
-```
+<MultiCodeEditorInteractive mqlCode={{ url: 'https://docs.stripe.com/api', markdown: true, meta: false, embed: 'markdown' }} />
 
 [meta](/docs/api/parameters/meta) keeps its default, as with [screenshot](/docs/api/parameters/screenshot). With metadata on and `embed=markdown`, the body opens with YAML frontmatter (title, description, author, date, and more). Set `meta=false` for the Markdown body alone.
 
-`markdown` is a shorthand for a [data](/docs/api/parameters/data) rule called `markdown` with `attr: 'markdown'`. These two requests are the same request, and they share one cache entry:
+`markdown` is a shorthand for a [data](/docs/api/parameters/data) rule called `markdown` with `attr: 'markdown'`. This request is the same request as `markdown: { selector: 'main' }`, and they share one cache entry:
 
-```bash
-https://api.microlink.io?url=https://docs.stripe.com/api&markdown.selector=main
-https://api.microlink.io?url=https://docs.stripe.com/api&data.markdown.selector=main&data.markdown.attr=markdown
-```
+<MultiCodeEditorInteractive mqlCode={{ url: 'https://docs.stripe.com/api', data: { markdown: { selector: 'main', attr: 'markdown' } } }} />
 
 Use the [data](/docs/api/parameters/data) form when you need another field name or several Markdown fields in one response. There is no `html` shorthand: use a `data` rule with `attr: 'html'`. A request with both `markdown` and a `data.markdown` rule fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery), and so does a value that is not `true`, `false`, or an object of the options above, such as `markdown=yes` or `markdown.attr`.
 
