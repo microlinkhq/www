@@ -11,9 +11,10 @@ import Text from 'components/elements/Text'
 import CodeEditor from 'components/elements/CodeEditor/CodeEditor'
 
 import ArrowLink from 'components/patterns/ArrowLink'
+import { UseCaseCallToAction } from 'components/patterns/UseCaseStory/landing/call-to-action'
+import { useCaseSignupCta } from 'components/patterns/UseCaseStory/use-cases'
 import {
   ACCENT,
-  CtaSection,
   DashedGridOverlay,
   Eyebrow,
   Figure,
@@ -361,8 +362,8 @@ const UseCaseUpscaleImagesPage = () => (
       <WhyItWorks />
       <HowItWorks />
       <LearnMore />
-      <CtaSection
-        accent={ACCENT}
+      <UseCaseCallToAction
+        cta={useCaseSignupCta('upscale-extracted-images')}
         headlinePrefix='Ready to extract and upscale'
         headlineAccent='any image'
         body='Pull the main image from any URL with a single Microlink call, then upscale it on demand. Drop the whole pipeline into your product.'

@@ -10,7 +10,7 @@ import { withBrandLogos } from 'components/patterns/BrandName'
 
 import ArrowLink from 'components/patterns/ArrowLink'
 import { Eyebrow } from 'components/patterns/CustomerStory/chrome'
-import { CtaSection } from 'components/patterns/CustomerStory/CtaSection'
+import { UseCaseCallToAction } from '../landing/call-to-action'
 import {
   Section,
   SectionInner
@@ -139,10 +139,9 @@ export const VerticalHub = ({ vertical, children }) => {
           </SectionInner>
         </Section>
 
-        <CtaSection
-          accent={ACCENT}
+        <UseCaseCallToAction
           href={vertical.productHref}
-          signupCta={useCaseSignupCta(vertical.slug)}
+          cta={useCaseSignupCta(vertical.slug)}
           {...vertical.hub.cta}
         />
         <MoreUseCases

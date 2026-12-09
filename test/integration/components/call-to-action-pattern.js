@@ -107,6 +107,8 @@ const ctaConfigFor = file => {
 }
 
 const CALLERS = [...PAGE_CTAS, ...PRODUCT_PAGES]
+const USE_CASE_CALLER =
+  'components/patterns/UseCaseStory/landing/call-to-action.js'
 
 const routeFileFor = href => {
   const route = href.replace(/^\/|\/$/g, '')
@@ -203,7 +205,20 @@ describe('call to action pattern', () => {
       .filter(file => file.endsWith('.js'))
       .filter(file => read(file).includes(PATTERN_IMPORT))
     expect(importers).toContain('components/pages/home/call-to-action.js')
-    expect(CALLERS).toEqual(expect.arrayContaining(importers))
+    expect([...CALLERS, USE_CASE_CALLER]).toEqual(
+      expect.arrayContaining(importers)
+    )
+  })
+
+  test('use case pages close with the shared pattern, tracked per page', () => {
+    const source = read(USE_CASE_CALLER)
+    expect(source).toContain(PATTERN_IMPORT)
+    expect(source).toMatch(/\bcta=\{cta\}/)
+    expect(source).toMatch(/\bcaption=/)
+    const signupIds = read('components/patterns/UseCaseStory/use-cases.js')
+    expect(signupIds).toMatch(
+      /useCaseSignupCta = slug =>\s*`use-cases-\$\{[^}]+\}:footer-cta`/
+    )
   })
 
   test.each(CALLERS)('%s sets the call to action copy', file => {
