@@ -35,7 +35,7 @@ It splits the [markdown](/docs/api/parameters/markdown) over the target [url](/d
 
 Each chunk has:
 
-- `text`: a piece of the Markdown, copied as is. Within a line, runs of more than 64 whitespace characters are shortened to 64, code blocks keep at most 8 blank lines in a row, and every line ends with a newline.
+- `text`: a piece of the Markdown, copied as is. Within a line, runs of more than 64 whitespace characters are shortened to 64, code blocks keep at most 8 blank lines in a row, and every line break is a plain line feed.
 - `tokens`: the exact token count of the text, using the o200k_base tokenizer of OpenAI models such as GPT-4o.
 - `headings`: the headings the chunk sits under, from the top level down, as plain text. Each one is cut to 200 characters, or less on a page with many small sections. The list is empty for text before the first heading, and a heading with no text, such as `##` alone, is an empty string.
 
