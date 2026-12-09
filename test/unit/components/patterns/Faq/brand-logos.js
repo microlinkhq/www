@@ -5,7 +5,7 @@ import { renderMarkup } from '../../../../utils/render-markup'
 import Faq from '../../../../../src/components/patterns/Faq/Faq'
 
 describe('Faq brand logos', () => {
-  test('marks brands in questions and answers and keeps the question anchor', () => {
+  test('marks brands in answers only and keeps the question anchor', () => {
     const html = renderMarkup(
       <Faq
         title='FAQ'
@@ -19,6 +19,9 @@ describe('Faq brand logos', () => {
     )
     expect(html).toContain('id="can-i-get-youtube-video-metadata"')
     expect(html).toContain('href="#can-i-get-youtube-video-metadata"')
-    expect((html.match(/<svg[^>]*fill="#/g) || []).length).toBe(2)
+    expect((html.match(/<svg[^>]*fill="#/g) || []).length).toBe(1)
+    expect(html).toMatch(
+      /<a href="#can-i-get-youtube-video-metadata"[^>]*>Can I get YouTube video metadata\?<\/a>/
+    )
   })
 })

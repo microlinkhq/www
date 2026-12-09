@@ -40,9 +40,9 @@ export const ToolSteps = ({ title, caption, steps }) => (
       mx: 'auto'
     })}
   >
-    <Subhead>{withBrandLogosTree(title)}</Subhead>
+    <Subhead>{title}</Subhead>
     <Caption forwardedAs='p' css={theme({ pt: [3, 3, 4, 4], px: [4, 0] })}>
-      {withBrandLogosTree(caption)}
+      {caption}
     </Caption>
     <Box
       as='ol'
@@ -57,7 +57,7 @@ export const ToolSteps = ({ title, caption, steps }) => (
           <StepNumber>{index + 1}</StepNumber>
           <Box>
             <Text as='h3' css={theme({ fontWeight: 'bold' })}>
-              {withBrandLogosTree(name)}
+              {name}
             </Text>
             <Text as='p' css={theme({ pt: 1, color: 'black60' })}>
               {withBrandLogosTree(text)}

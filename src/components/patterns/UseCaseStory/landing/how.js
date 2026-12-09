@@ -4,7 +4,6 @@ import React from 'react'
 import Flex from 'components/elements/Flex'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
-import { withBrandLogos } from 'components/patterns/BrandName'
 
 import { Eyebrow } from 'components/patterns/CustomerStory/chrome'
 import {
@@ -42,9 +41,7 @@ export const HowSection = ({ how }) => (
       <Eyebrow accent={ACCENT} css={theme({ pb: 2, display: 'block' })}>
         How it works
       </Eyebrow>
-      <Subhead css={theme({ textAlign: 'left' })}>
-        {withBrandLogos(how.title)}
-      </Subhead>
+      <Subhead css={theme({ textAlign: 'left' })}>{how.title}</Subhead>
       <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
         {inline(how.intro)}
       </Text>

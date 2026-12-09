@@ -87,7 +87,7 @@ export const VerticalHub = ({ vertical, children }) => {
               variant={null}
               css={theme({ textAlign: 'left', scrollMarginTop: 4 })}
             >
-              {withBrandLogos(vertical.hub.h1)}
+              {vertical.hub.h1}
             </Heading>
             <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
               {withBrandLogos(vertical.hub.intro)}

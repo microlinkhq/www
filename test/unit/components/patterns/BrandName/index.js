@@ -8,10 +8,15 @@ import {
 } from '../../../../../src/components/patterns/BrandName'
 import { BRANDS } from '../../../../../src/components/patterns/BrandName/brands'
 
+const partsOf = text => {
+  const result = withBrandLogos(text)
+  return typeof result === 'string' ? [result] : result.props.children
+}
+
 const brandsIn = text =>
-  []
-    .concat(withBrandLogos(text))
-    .flatMap(node => (typeof node === 'string' ? [] : [node.props.brand]))
+  partsOf(text).flatMap(node =>
+    typeof node === 'string' ? [] : [node.props.brand]
+  )
 
 describe('withBrandLogos', () => {
   test('returns text without a brand untouched', () => {
@@ -33,21 +38,27 @@ describe('withBrandLogos', () => {
   })
 
   test('keeps the text around each brand in order', () => {
-    const nodes = withBrandLogos('Instagram, X, TikTok and LinkedIn.')
+    const nodes = partsOf('Instagram, X, TikTok and LinkedIn.')
     expect(
       nodes.map(node =>
-        typeof node === 'string' ? node : `<${node.props.brand}>`
+        typeof node === 'string' ? node : `<${node.props.children}>`
       )
     ).toEqual([
-      '<Instagram>',
-      ', ',
-      '<X>',
-      ', ',
+      '<Instagram,>',
+      ' ',
+      '<X,>',
+      ' ',
       '<TikTok>',
       ' and ',
-      '<LinkedIn>',
-      '.'
+      '<LinkedIn.>'
     ])
+  })
+
+  test('keeps trailing punctuation and possessives on the line of the logo', () => {
+    const [, name] = partsOf('Read YouTube, Instagram and X’s posts')
+    expect(name.props.children).toBe('YouTube,')
+    expect(partsOf('follow X’s terms')[1].props.children).toBe('X’s')
+    expect(partsOf('the Instagram API).')[1].props.children).toBe('Instagram')
   })
 
   test('marks possessives and slashes but not parts of other words', () => {
@@ -65,6 +76,17 @@ describe('BrandName', () => {
     const html = renderMarkup(<BrandName brand='LinkedIn' />)
     expect(html).toMatch(/<svg[^>]*aria-hidden="true"[^>]*fill="#0A66C2"/)
     expect(html.indexOf('<svg')).toBeLessThan(html.indexOf('LinkedIn'))
+  })
+
+  test('keeps the spaces around a brand inside a flex container', () => {
+    const html = renderMarkup(
+      <span css={{ display: 'flex' }}>
+        {withBrandLogos('YouTube embed code')}
+      </span>
+    )
+    expect(html).toMatch(
+      /<span><span[^>]*><svg[\s\S]*?<\/svg>YouTube<\/span> embed code<\/span>/
+    )
   })
 
   test('takes a custom label', () => {

@@ -113,7 +113,7 @@ const Network = ({ network, wide }) => (
           lineHeight: 1
         })}
       >
-        {withBrandLogos(network.name)}
+        {network.name}
       </Text>
     </Flex>
     <TargetGrid $wide={wide}>

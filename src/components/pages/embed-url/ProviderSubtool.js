@@ -42,7 +42,7 @@ const Hero = ({ title, subtitle }) => (
         maxWidth: layout.large
       })}
     >
-      {withBrandLogosTree(title)}
+      {title}
     </Heading>
     <Caption
       forwardedAs='h2'
@@ -52,7 +52,7 @@ const Hero = ({ title, subtitle }) => (
         maxWidth: layout.large
       })}
     >
-      {withBrandLogosTree(subtitle)}
+      {subtitle}
     </Caption>
   </Flex>
 )
@@ -75,7 +75,7 @@ const HowItWorksSection = ({ heading, steps }) => (
         maxWidth: layout.large
       })}
     >
-      {withBrandLogosTree(heading)}
+      {heading}
     </Caption>
     <Flex
       css={theme({
@@ -95,7 +95,7 @@ const HowItWorksSection = ({ heading, steps }) => (
               as='h3'
               css={theme({ fontWeight: 'regular', pb: 2, fontSize: 1 })}
             >
-              {withBrandLogosTree(title)}
+              {title}
             </Caps>
             <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
               {withBrandLogosTree(description)}

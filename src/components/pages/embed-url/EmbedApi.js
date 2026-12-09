@@ -5,7 +5,6 @@ import Flex from 'components/elements/Flex'
 import Subhead from 'components/elements/Subhead'
 import Caption from 'components/patterns/Caption/Caption'
 import ArrowLink from 'components/patterns/ArrowLink'
-import { withBrandLogosTree } from 'components/patterns/BrandName/tree'
 import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
 
 const EmbedApi = ({
@@ -26,9 +25,9 @@ const EmbedApi = ({
       mx: 'auto'
     })}
   >
-    <Subhead css={theme({ px: [3, 0] })}>{withBrandLogosTree(title)}</Subhead>
+    <Subhead css={theme({ px: [3, 0] })}>{title}</Subhead>
     <Caption forwardedAs='p' css={theme({ pt: [3, 3, 4, 4], px: [4, 0] })}>
-      {withBrandLogosTree(caption)}
+      {caption}
     </Caption>
     <Flex
       css={theme({

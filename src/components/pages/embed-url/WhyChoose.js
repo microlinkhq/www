@@ -64,7 +64,7 @@ const WhyChoose = ({ heading, reasons, accentColor }) => {
         py: SECTION_VERTICAL_SPACING
       })}
     >
-      <Subhead>{withBrandLogosTree(heading)}</Subhead>
+      <Subhead>{heading}</Subhead>
       <Box
         css={theme({
           display: 'grid',
@@ -93,7 +93,7 @@ const WhyChoose = ({ heading, reasons, accentColor }) => {
                   pb: 1
                 })}
               >
-                {withBrandLogosTree(title)}
+                {title}
               </Text>
               <Text
                 css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}

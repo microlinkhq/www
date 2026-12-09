@@ -135,7 +135,7 @@ export const UseCaseCard = ({
             minWidth: 0
           })}
         >
-          {withBrandLogos(entry.name)}
+          {entry.name}
         </Text>
       </Band>
       <Text

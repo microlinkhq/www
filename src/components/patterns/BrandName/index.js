@@ -6,7 +6,9 @@ import Box from 'components/elements/Box'
 import { BRANDS } from './brands'
 
 const BRAND_PATTERN = new RegExp(
-  `(?<![\\w@./-])(${Object.keys(BRANDS).join('|')})(?![\\w-])`,
+  `(?<![\\w@./-])(${Object.keys(BRANDS).join(
+    '|'
+  )})(?![\\w-])((?:[’']s)?[,.;:!?)”]*)`,
   'g'
 )
 
@@ -50,12 +52,16 @@ export const withBrandLogos = text => {
   const nodes = []
   let cursor = 0
   for (const match of text.matchAll(BRAND_PATTERN)) {
-    const [brand] = match
+    const [whole, brand] = match
     if (match.index > cursor) nodes.push(text.slice(cursor, match.index))
-    nodes.push(<BrandName key={`${brand}-${match.index}`} brand={brand} />)
-    cursor = match.index + brand.length
+    nodes.push(
+      <BrandName key={`${brand}-${match.index}`} brand={brand}>
+        {whole}
+      </BrandName>
+    )
+    cursor = match.index + whole.length
   }
   if (cursor === 0) return text
   if (cursor < text.length) nodes.push(text.slice(cursor))
-  return nodes
+  return <span key={text}>{nodes}</span>
 }

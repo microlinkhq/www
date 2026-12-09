@@ -86,7 +86,7 @@ export const UseCaseHero = ({ vertical, hero }) => (
         variant={null}
         css={theme({ textAlign: 'left', scrollMarginTop: 4 })}
       >
-        {withBrandLogos(hero.title)}
+        {hero.title}
       </Heading>
       <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
         {inline(hero.intro)}

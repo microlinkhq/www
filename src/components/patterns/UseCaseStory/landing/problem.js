@@ -98,7 +98,7 @@ export const ProblemSection = ({ problem }) => (
         {problem.eyebrow || 'The problem'}
       </Eyebrow>
       <Subhead css={theme({ pb: [3, 3, 4, 4], textAlign: 'left' })}>
-        {withBrandLogos(problem.title)}
+        {problem.title}
       </Subhead>
       {problem.paragraphs.map((paragraph, index) => (
         <Text

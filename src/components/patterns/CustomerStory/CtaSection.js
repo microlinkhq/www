@@ -43,11 +43,8 @@ export const CtaSection = ({
     >
       <SectionInner css={theme({ textAlign: 'center' })}>
         <Subhead css={theme({ color: 'black' })}>
-          {withBrandLogos(headlinePrefix)}{' '}
-          <span css={theme({ color: accent.text })}>
-            {withBrandLogos(headlineAccent)}
-          </span>
-          ?
+          {headlinePrefix}{' '}
+          <span css={theme({ color: accent.text })}>{headlineAccent}</span>?
         </Subhead>
         <Text
           as='p'

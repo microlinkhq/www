@@ -1,6 +1,5 @@
 import { theme } from 'theme'
 import React from 'react'
-import { withBrandLogos } from 'components/patterns/BrandName'
 
 import Subhead from 'components/elements/Subhead'
 
@@ -47,7 +46,7 @@ export const MoreUseCases = ({
           {eyebrow}
         </Eyebrow>
         <Subhead css={theme({ textAlign: 'left', pb: [3, 3, 4, 4] })}>
-          {withBrandLogos(title)}
+          {title}
         </Subhead>
         <CardGrid>
           {list.map(entry => (
