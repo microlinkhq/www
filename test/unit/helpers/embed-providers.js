@@ -47,6 +47,14 @@ describe('buildLocalEmbedResponse', () => {
     expect(response.iframe.html).toContain('177.78%')
   })
 
+  it.each([
+    'http://www.youtube.com/shorts/aqz-KE-bpKQ',
+    'youtube.com/shorts/aqz-KE-bpKQ',
+    'https://www.YouTube.com/Shorts/aqz-KE-bpKQ'
+  ])('frames %s as vertical, whatever the scheme or case', url => {
+    expect(buildLocalEmbedResponse(url).iframe.html).toContain('177.78%')
+  })
+
   it('returns null for invalid input', () => {
     expect(buildLocalEmbedResponse('')).toBeNull()
     expect(buildLocalEmbedResponse(undefined)).toBeNull()

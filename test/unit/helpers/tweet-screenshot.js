@@ -1,7 +1,9 @@
+import { runInNewContext } from 'node:vm'
 import { describe, expect, test, vi } from 'vitest'
 
 import {
   CARD_TEXT,
+  CARD_WAIT_MS,
   IMAGE_NOT_LOADED,
   REQUEST_OPTIONS,
   downloadScreenshot,
@@ -11,6 +13,7 @@ import {
   screenshotAlt,
   screenshotFilename,
   themeOf,
+  redrawAsPng,
   toPng,
   toScreenshotResult
 } from '../../../src/helpers/tweet-screenshot'
@@ -29,7 +32,11 @@ describe('postIdOf', () => {
     ['https://x.com/i/web/status/20', '20'],
     ['https://x.com/i/status/20', '20'],
     ['http://x.com/jack/status/20', '20'],
-    ['https://m.x.com/jack/status/20', '20']
+    ['https://m.x.com/jack/status/20', '20'],
+    ['https://x.com./jack/status/20', '20'],
+    ['https://www.x.com./jack/status/20', '20'],
+    ['https://x.com/jack/STATUS/20', '20'],
+    ['https://x.com/I/WEB/Status/20', '20']
   ])('reads the id from %s', (input, id) => {
     expect(postIdOf(input)).toBe(id)
   })
@@ -103,6 +110,45 @@ describe('toScreenshotResult', () => {
     ).toMatchObject({ found: true, image: IMAGE, name: null, ...card })
   })
 
+  test('reads no author from a handle line longer than X allows', () => {
+    expect(
+      toScreenshotResult(
+        { post: 'NASA\n@abcdefghijklmnop\nFollow', screenshot: { url: IMAGE } },
+        post,
+        card
+      )
+    ).toMatchObject({ found: true, name: null, handle: null })
+  })
+
+  test('treats a card text that is not a string as empty', () => {
+    expect(
+      toScreenshotResult(
+        { post: 42, screenshot: { url: IMAGE } },
+        post,
+        uncropped
+      )
+    ).toEqual({ ...post, found: false })
+  })
+
+  test.each([
+    ['full width and shorter', { width: 1100, height: 900 }],
+    ['full height and narrower', { width: 800, height: 1600 }]
+  ])('trusts an image cropped on one side only: %s', (_, size) => {
+    expect(
+      toScreenshotResult({ post: null, screenshot: { url: IMAGE } }, post, size)
+    ).toMatchObject({ found: true, ...size })
+  })
+
+  test('trusts the card text even when the image is the full viewport', () => {
+    expect(
+      toScreenshotResult(
+        { post: CARD, screenshot: { url: IMAGE } },
+        post,
+        uncropped
+      )
+    ).toMatchObject({ found: true, handle: '@NASA', ...uncropped })
+  })
+
   test('trusts the card text when the image could not be measured', () => {
     expect(
       toScreenshotResult({ post: CARD, screenshot: { url: IMAGE } }, post)
@@ -129,9 +175,15 @@ describe('toScreenshotResult', () => {
     })
   })
 
-  test('reports a failed capture, not a deleted post, when the image did not load', () => {
+  test.each([
+    ['no size', {}],
+    ['no height', { width: 1096 }],
+    ['no width', { height: 446 }],
+    ['a zero height', { width: 1096, height: 0 }],
+    ['a zero width', { width: 0, height: 446 }]
+  ])('reports a failed capture, not a deleted post, for %s', (_, size) => {
     expect(() =>
-      toScreenshotResult({ post: null, screenshot: { url: IMAGE } }, post, {})
+      toScreenshotResult({ post: null, screenshot: { url: IMAGE } }, post, size)
     ).toThrow(IMAGE_NOT_LOADED)
   })
 })
@@ -186,6 +238,19 @@ describe('fetchTweetScreenshot', () => {
         { request, sizeOf }
       )
     ).toMatchObject({ found: true, image: IMAGE, handle: null })
+  })
+
+  test('does not measure when the capture returned no image', async () => {
+    const request = async () => ({ data: { post: CARD } })
+    const sizeOf = vi.fn(async () => ({}))
+
+    expect(
+      await fetchTweetScreenshot(
+        { id: '3', theme: 'light' },
+        { request, sizeOf }
+      )
+    ).toEqual({ id: '3', theme: 'light', found: false })
+    expect(sizeOf).not.toHaveBeenCalled()
   })
 
   test('lets an API failure reach the caller', async () => {
@@ -249,5 +314,63 @@ describe('downloadScreenshot', () => {
       downloadScreenshot(IMAGE, 'a.png', { fetcher, save })
     ).rejects.toThrow('404')
     expect(save).not.toHaveBeenCalled()
+  })
+})
+
+describe('CARD_TEXT', () => {
+  const run = document =>
+    runInNewContext(CARD_TEXT, { document, setTimeout, Date })
+
+  test('resolves the text of the first card on the page', async () => {
+    const querySelector = vi.fn(() => ({ innerText: CARD }))
+    await expect(run({ querySelector })).resolves.toBe(CARD)
+    expect(querySelector).toHaveBeenCalledWith('article')
+  })
+
+  test('resolves null when no card shows up in time', async () => {
+    vi.useFakeTimers()
+    try {
+      const pending = run({ querySelector: () => null })
+      await vi.advanceTimersByTimeAsync(CARD_WAIT_MS + 200)
+      await expect(pending).resolves.toBeNull()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+})
+
+describe('redrawAsPng', () => {
+  const stubCanvas = png => {
+    const drawImage = vi.fn()
+    const canvas = {
+      getContext: () => ({ drawImage }),
+      toBlob: (done, type) => done(png && new Blob(['png'], { type }))
+    }
+    vi.stubGlobal('createImageBitmap', async () => ({ width: 4, height: 3 }))
+    vi.stubGlobal('document', { createElement: () => canvas })
+    return { canvas, drawImage }
+  }
+
+  test('draws the bitmap on a same-sized canvas and encodes a PNG', async () => {
+    const { canvas, drawImage } = stubCanvas(true)
+    try {
+      const png = await redrawAsPng(new Blob(['webp'], { type: 'image/webp' }))
+      expect(png.type).toBe('image/png')
+      expect([canvas.width, canvas.height]).toEqual([4, 3])
+      expect(drawImage).toHaveBeenCalledTimes(1)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  test('fails when the browser cannot encode the PNG', async () => {
+    stubCanvas(false)
+    try {
+      await expect(
+        redrawAsPng(new Blob(['webp'], { type: 'image/webp' }))
+      ).rejects.toThrow('PNG encoding failed')
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })

@@ -26,7 +26,7 @@ export const OG_TAGS = [
 const ogRule = (tag, type) => ({
   selector: `meta[property="${tag}"]`,
   attr: 'content',
-  ...(type && { type })
+  type
 })
 
 export const REQUEST_OPTIONS = {
@@ -44,9 +44,7 @@ export const REQUEST_OPTIONS = {
 }
 
 export const normalizeLink = input => {
-  const trimmed = String(input ?? '').trim()
-  if (!trimmed) return null
-  const url = prependHttp(trimmed)
+  const url = prependHttp(String(input ?? '').trim())
   return hasDomainLikeHostname(url) ? url : null
 }
 
@@ -59,7 +57,7 @@ export const inspectLink = async (url, { request = apiRequest } = {}) => {
 
 const tagValue = (data, key) => {
   const value = data?.[key]
-  if (value && typeof value === 'object') return value.url || null
+  if (value && typeof value === 'object') return value.url
   return typeof value === 'string' && value.trim() ? value.trim() : null
 }
 

@@ -41,18 +41,19 @@ export const REQUEST_OPTIONS = {
 const POST_HOSTS = ['x.com', 'twitter.com']
 const WEB_PROTOCOLS = ['http:', 'https:']
 const HOST_PREFIX = /^(?:www|mobile|m)\./
-const STATUS_PATH = /^\/(?:\w{1,15}|i\/web|i)\/status(?:es)?\/(\d+)(?:\/|$)/
+const TRAILING_DOT = /\.$/
+const STATUS_PATH = /^\/(?:\w{1,15}|i\/web)\/status(?:es)?\/(\d+)(?:\/|$)/i
 const HANDLE = /^@\w{1,15}$/
 
 export const themeOf = value => (THEMES.includes(value) ? value : DEFAULT_THEME)
 
 export const postIdOf = input => {
-  const trimmed = String(input ?? '').trim()
-  if (!trimmed) return null
   try {
-    const { protocol, hostname, pathname } = new URL(prependHttp(trimmed))
+    const { protocol, hostname, pathname } = new URL(
+      prependHttp(String(input ?? '').trim())
+    )
     if (!WEB_PROTOCOLS.includes(protocol)) return null
-    const host = hostname.toLowerCase().replace(HOST_PREFIX, '')
+    const host = hostname.replace(TRAILING_DOT, '').replace(HOST_PREFIX, '')
     if (!POST_HOSTS.includes(host)) return null
     return pathname.match(STATUS_PATH)?.[1] ?? null
   } catch {
@@ -68,10 +69,8 @@ const authorOf = text => {
   return HANDLE.test(handle) ? { name, handle } : { name: null, handle: null }
 }
 
-const isCropped = ({ width, height } = {}) =>
-  width > 0 &&
-  height > 0 &&
-  !(width === UNCROPPED.width && height === UNCROPPED.height)
+const isCropped = ({ width, height }) =>
+  width !== UNCROPPED.width || height !== UNCROPPED.height
 
 export const IMAGE_NOT_LOADED = 'The screenshot did not load. Try again.'
 
@@ -112,7 +111,7 @@ export const screenshotAlt = ({ name, handle }) =>
     ? `Screenshot of a post by ${name} (${handle}) on X`
     : 'Screenshot of a post on X'
 
-const redrawAsPng = async blob => {
+export const redrawAsPng = async blob => {
   const bitmap = await globalThis.createImageBitmap(blob)
   const canvas = document.createElement('canvas')
   canvas.width = bitmap.width

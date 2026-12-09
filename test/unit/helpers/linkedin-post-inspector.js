@@ -189,12 +189,66 @@ describe('checkTags', () => {
     expect(image.findings[0].text).toMatch(/1200 × 627/)
   })
 
-  test('warns when the image could not be measured', () => {
+  test.each([
+    ['no size', {}],
+    ['no height', { width: 1200 }],
+    ['no width', { height: 627 }]
+  ])('warns when the image could not be measured: %s', (_, size) => {
     const image = byTag(
-      checkTags({ ...STRIPE, ogImage: { url: 'https://stripe.com/og.png' } }),
+      checkTags({
+        ...STRIPE,
+        ogImage: { url: 'https://stripe.com/og.png', ...size }
+      }),
       'og:image'
     )
     expect(image.status).toBe(STATUS_WARNING)
+    expect(image.findings[0].text).toMatch(/could not download the image/)
+  })
+
+  test('warns about an image wide enough but too short', () => {
+    const image = byTag(
+      checkTags({
+        ...STRIPE,
+        ogImage: { ...STRIPE.ogImage, width: 1200, height: 600 }
+      }),
+      'og:image'
+    )
+    expect(image.findings.map(({ text }) => text)).toEqual([
+      '1200 × 600 px is under the 1200 × 627 px minimum LinkedIn asks for.'
+    ])
+  })
+
+  test('trims a tag value and treats a blank or non-text one as missing', () => {
+    const checks = checkTags({
+      ...STRIPE,
+      ogTitle: '  Stripe  ',
+      ogDescription: '   ',
+      ogUrl: 42
+    })
+    expect(byTag(checks, 'og:title').value).toBe('Stripe')
+    expect(byTag(checks, 'og:description').value).toBeNull()
+    expect(byTag(checks, 'og:url').value).toBeNull()
+  })
+
+  test('judges the image size on og:image only', () => {
+    const checks = checkTags({ ...OGP, ogImage: null })
+    for (const tag of ['og:title', 'og:description', 'og:url']) {
+      expect(byTag(checks, tag)).toMatchObject({
+        status: STATUS_OK,
+        findings: []
+      })
+    }
+  })
+
+  test('never reads the og:image content as another tag', () => {
+    const checks = checkTags({
+      ...HACKER_NEWS,
+      ogImageContent: 'https://news.ycombinator.com/og.png'
+    })
+    expect(byTag(checks, 'og:title').value).toBeNull()
+    expect(byTag(checks, 'og:image').value).toBe(
+      'https://news.ycombinator.com/og.png'
+    )
   })
 })
 
@@ -231,6 +285,27 @@ describe('fixSnippet', () => {
         '<meta property="og:url" content="https://news.ycombinator.com/" />'
       ].join('\n')
     )
+  })
+
+  test('writes only the tags that are missing', () => {
+    const data = { ...STRIPE, ogDescription: null }
+    expect(fixSnippet(data, checkTags(data))).toBe(
+      '<meta property="og:description" content="A clear description of the page." />'
+    )
+  })
+
+  test('suggests the page description and a root image path without a url', () => {
+    const data = {
+      ...HACKER_NEWS,
+      url: undefined,
+      description: 'Links for the curious.'
+    }
+    expect(fixSnippet(data, checkTags(data)).split('\n')).toEqual([
+      '<meta property="og:title" content="Hacker News" />',
+      '<meta property="og:description" content="Links for the curious." />',
+      '<meta property="og:image" content="/og-image.png" />',
+      '<meta property="og:url" content="https://example.com/page" />'
+    ])
   })
 
   test('escapes quotes in the suggested content', () => {
