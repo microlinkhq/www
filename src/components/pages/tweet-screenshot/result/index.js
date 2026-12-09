@@ -19,7 +19,7 @@ import {
 const CARD_MAX_WIDTH = `${VIEWPORT.width}px`
 const PLACEHOLDER_HEIGHT = '320px'
 
-const displaySize = ({ width, height }) =>
+export const displaySize = ({ width, height }) =>
   width > 0 && height > 0
     ? {
         width: width / VIEWPORT.deviceScaleFactor,

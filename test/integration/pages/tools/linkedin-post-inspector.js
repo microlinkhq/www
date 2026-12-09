@@ -40,6 +40,16 @@ describe('linkedin post inspector page', () => {
     )
   })
 
+  test('sizes that card with the same thumbnail cutoff as the checks', () => {
+    const preview = read(
+      'src/components/pages/sharing-debugger/preview/linkedin.js'
+    )
+    expect(preview).toContain(
+      "import { THUMBNAIL_MAX_WIDTH } from 'helpers/linkedin-post-inspector'"
+    )
+    expect(preview).not.toMatch(/\b401\b/)
+  })
+
   test.each(TOOL_SOURCES)('%s calls the API only through the helper', file => {
     const source = read(file)
     expect(source).not.toMatch(/api\.microlink\.io|pro\.microlink\.io/)

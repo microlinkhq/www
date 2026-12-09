@@ -129,7 +129,7 @@ const data = {
     {
       question: 'How do I make a YouTube Shorts embed responsive?',
       answer:
-        'Give the iframe width: 100%, a max-width such as 360px, and aspect-ratio: 9 / 16, and drop its fixed width and height. The code from this tool already does it with a wrapper.'
+        'Give the iframe width: 100%, a max-width such as 360px, and aspect-ratio: 9 / 16, and drop its fixed width and height. The HTML from this tool is already a vertical box: a wrapper at most 360px wide.'
     },
     {
       question: 'Can I embed a Short from a youtu.be link?',

@@ -1,10 +1,13 @@
 import { describe, expect, test, vi } from 'vitest'
 
 import {
+  MAX_IMAGE_BYTES,
+  MIN_IMAGE,
   REQUEST_OPTIONS,
   STATUS_ERROR,
   STATUS_OK,
   STATUS_WARNING,
+  THUMBNAIL_MAX_WIDTH,
   checkTags,
   countIssues,
   fixSnippet,
@@ -149,6 +152,41 @@ describe('checkTags', () => {
       'og:image'
     )
     expect(image.status).toBe(STATUS_ERROR)
+  })
+
+  test('accepts an image exactly at the minimum and at 5 MB', () => {
+    const image = byTag(
+      checkTags({
+        ...STRIPE,
+        ogImage: {
+          ...STRIPE.ogImage,
+          width: MIN_IMAGE.width,
+          height: MIN_IMAGE.height,
+          size: MAX_IMAGE_BYTES
+        }
+      }),
+      'og:image'
+    )
+    expect(image.status).toBe(STATUS_OK)
+    expect(image.findings).toEqual([])
+  })
+
+  test('treats the thumbnail cutoff as a large card', () => {
+    const image = byTag(
+      checkTags({
+        ...STRIPE,
+        ogImage: {
+          ...STRIPE.ogImage,
+          width: THUMBNAIL_MAX_WIDTH,
+          height: MIN_IMAGE.height
+        }
+      }),
+      'og:image'
+    )
+    expect(image.findings.map(({ text }) => text).join('\n')).not.toMatch(
+      /thumbnail/
+    )
+    expect(image.findings[0].text).toMatch(/1200 × 627/)
   })
 
   test('warns when the image could not be measured', () => {

@@ -5,14 +5,15 @@ import { theme, touchTargets, transition } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
+import { THEMES } from 'helpers/tweet-screenshot'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 
 const ICON_SIZE = 16
 
-const OPTIONS = [
-  { value: 'light', label: 'Light', Icon: Sun },
-  { value: 'dark', label: 'Dark', Icon: Moon }
-]
+const THEME_OPTION = {
+  light: { label: 'Light', Icon: Sun },
+  dark: { label: 'Dark', Icon: Moon }
+}
 
 const Radio = styled.input`
   ${visuallyHiddenCss}
@@ -77,21 +78,24 @@ export const ThemeField = ({ value, onChange }) => (
         borderRadius: 3
       })}
     >
-      {OPTIONS.map(({ value: option, label, Icon }) => (
-        <Option key={option}>
-          <Radio
-            type='radio'
-            name='theme'
-            value={option}
-            checked={value === option}
-            onChange={() => onChange(option)}
-          />
-          <Icon size={ICON_SIZE} aria-hidden />
-          <Text as='span' css={theme({ fontSize: 1, color: 'inherit' })}>
-            {label}
-          </Text>
-        </Option>
-      ))}
+      {THEMES.map(option => {
+        const { label, Icon } = THEME_OPTION[option]
+        return (
+          <Option key={option}>
+            <Radio
+              type='radio'
+              name='theme'
+              value={option}
+              checked={value === option}
+              onChange={() => onChange(option)}
+            />
+            <Icon size={ICON_SIZE} aria-hidden />
+            <Text as='span' css={theme({ fontSize: 1, color: 'inherit' })}>
+              {label}
+            </Text>
+          </Option>
+        )
+      })}
     </Box>
   </Flex>
 )

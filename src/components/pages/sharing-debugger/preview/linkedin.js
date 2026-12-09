@@ -5,9 +5,8 @@ import Text from 'components/elements/Text'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 
+import { THUMBNAIL_MAX_WIDTH } from 'helpers/linkedin-post-inspector'
 import { getTitle, getHostname, getImageUrl } from './utils'
-
-const THUMBNAIL_MAX_WIDTH = 401
 
 const isThumbnail = metadata => {
   const width = metadata?.image?.width

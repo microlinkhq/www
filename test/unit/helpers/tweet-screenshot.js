@@ -27,7 +27,9 @@ describe('postIdOf', () => {
     ['https://mobile.twitter.com/jack/status/20/photo/1', '20'],
     ['https://twitter.com/jack/statuses/20', '20'],
     ['https://x.com/i/web/status/20', '20'],
-    ['https://x.com/i/status/20', '20']
+    ['https://x.com/i/status/20', '20'],
+    ['http://x.com/jack/status/20', '20'],
+    ['https://m.x.com/jack/status/20', '20']
   ])('reads the id from %s', (input, id) => {
     expect(postIdOf(input)).toBe(id)
   })
