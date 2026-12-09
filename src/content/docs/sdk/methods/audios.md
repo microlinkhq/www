@@ -24,4 +24,4 @@ const episodes = await microlink.audios('https://example.com/podcast', {
 })
 ```
 
-This sweeps the markup; a Spotify or SoundCloud page has no `audio` element with a direct source. For the primary track of such a page, resolved through the provider, use [audio](/docs/sdk/methods/audio).
+This sweeps the markup; a Spotify page has no `audio` element with a direct source. For the primary track of such a page, resolved through the provider, use [audio](/docs/sdk/methods/audio).
