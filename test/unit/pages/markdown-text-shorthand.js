@@ -12,14 +12,12 @@ const MARKDOWN_DOC =
 const LONG_FORM_RULE =
   /data\.markdown\.attr|['"]data\.markdown\.(selectorAll|selector|exclude|toc|images|links|chunk)['"]/
 
-const optionNames = doc => {
-  const table = doc.split('## Options')[1].split('\n## ')[0]
-  return [
-    ...table.matchAll(
-      /^\| \[([^\]]+)\]\(\/docs\/api\/parameters\/markdown\/\1\)/gm
-    )
-  ].map(match => match[1])
-}
+const MARKDOWN_OPTION_PAGE =
+  /^\.\.\/\.\.\/\.\.\/src\/content\/docs\/api\/parameters\/markdown\/(?!index\.md$)(.+)\.md$/
+
+const MARKDOWN_OPTIONS = Object.keys(SOURCES)
+  .map(path => path.match(MARKDOWN_OPTION_PAGE)?.[1])
+  .filter(Boolean)
 
 const namesOption = (source, option) =>
   new RegExp(`(?<![A-Za-z])${option}(?![A-Za-z])`).test(source)
@@ -57,27 +55,24 @@ describe('markdown and text query shorthands', () => {
   })
 
   test('the long-form ban lists every markdown option', () => {
-    const options = optionNames(SOURCES[MARKDOWN_DOC])
-    expect(options.length).toBeGreaterThan(0)
-    for (const option of options) {
+    expect(MARKDOWN_OPTIONS.length).toBeGreaterThan(0)
+    for (const option of MARKDOWN_OPTIONS) {
       expect(`"data.markdown.${option}"`).toMatch(LONG_FORM_RULE)
     }
     expect('data.markdown.attr').toMatch(LONG_FORM_RULE)
   })
 
-  test('every markdown option has its own page', () => {
-    for (const option of optionNames(SOURCES[MARKDOWN_DOC])) {
-      expect(
-        SOURCES[
-          `../../../src/content/docs/api/parameters/markdown/${option}.md`
-        ]
-      ).toBeDefined()
+  test('the markdown page links every option page', () => {
+    expect(MARKDOWN_OPTIONS.length).toBeGreaterThan(0)
+    for (const option of MARKDOWN_OPTIONS) {
+      expect(SOURCES[MARKDOWN_DOC]).toContain(
+        `[${option}](/docs/api/parameters/markdown/${option})`
+      )
     }
   })
 
   test('the guide names every markdown option', () => {
-    const options = optionNames(SOURCES[MARKDOWN_DOC])
-    for (const option of options) {
+    for (const option of MARKDOWN_OPTIONS) {
       expect(namesOption(SOURCES[GUIDE], option)).toBe(true)
     }
     const trim = SOURCES[GUIDE].split('## Trim the Markdown')[1].split(

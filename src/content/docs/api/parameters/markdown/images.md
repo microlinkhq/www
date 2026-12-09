@@ -9,12 +9,8 @@ import { Type } from 'components/markdown/Type'
 Type: <Type children='<boolean>'/><br/>
 Default: <Type children='true'/>
 
-It sets whether the [markdown](/docs/api/parameters/markdown) of the target [url](/docs/api/parameters/url) keeps its images.
-
-By default, every image becomes `![alt](url)`. Set it to `false` to remove them:
+It sets whether the [markdown](/docs/api/parameters/markdown) over the target [url](/docs/api/parameters/url) keeps its images.
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://en.wikipedia.org/wiki/Markdown', markdown: { selector: 'main', images: false }, meta: false }} />
 
-```bash
-https://api.microlink.io?url=https://en.wikipedia.org/wiki/Markdown&markdown.selector=main&markdown.images=false&meta=false
-```
+By default, every image becomes `![alt](url)`. Set it to `false` to remove them.
