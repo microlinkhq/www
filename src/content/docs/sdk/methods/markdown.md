@@ -20,6 +20,7 @@ Headings, links, lists, tables, and code blocks are preserved; navigation chrome
 - `toc` `<boolean>`: `false` skips the table of contents that opens a page with headings. It repeats every heading, so turn it off for LLMs and embeddings.
 - `images` `<boolean>`: `false` removes images.
 - `links` `<boolean>`: `false` keeps the text of each link and drops its URL.
+- [chunk](/docs/api/parameters/markdown/chunk) `<boolean> | <object>`: resolves to an array of `{ text, tokens, headings }` chunks ready to embed, instead of one string. Pass `{ tokens, overlap }` to change the chunk size (512 tokens by default) and the overlap (64 by default).
 
 Any [shared option](/docs/sdk/getting-started/options) applies too. [prerender](/docs/api/parameters/prerender) and [waitForSelector](/docs/api/parameters/waitForSelector) matter most here: client-side rendered content only exists after JavaScript runs.
 
@@ -49,6 +50,17 @@ From the CLI, the same options are flags:
 
 ```bash
 npx microlink.io markdown https://docs.stripe.com/api --selector=main --exclude=nav,footer --no-toc --no-images --no-links
+```
+
+Split it into chunks for embeddings:
+
+```js
+const chunks = await microlink.markdown('https://docs.stripe.com/api', {
+  selector: 'main',
+  chunk: { tokens: 1024, overlap: 128 }
+})
+
+console.log(chunks[0].tokens)
 ```
 
 One string per comment on a discussion page:

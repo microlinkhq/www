@@ -545,6 +545,93 @@ const text = await microlink.text('https://github.com', {
         )
       })
 
+      test('passes chunk to the markdown method', () => {
+        const { JavaScript, CLI } = mqlCode('https://docs.stripe.com/api', {
+          markdown: { selector: 'main', chunk: true },
+          meta: false
+        })
+        expect(JavaScript).toContain(
+          "const markdown = await microlink.markdown('https://docs.stripe.com/api', {"
+        )
+        expect(JavaScript).toContain('chunk: true')
+        expect(JavaScript).not.toContain('attr')
+        expect(CLI).toBe(
+          'microlink markdown https://docs.stripe.com/api --selector main --chunk'
+        )
+      })
+
+      test('passes the chunk size and overlap to the markdown method', () => {
+        const { JavaScript, CLI } = mqlCode('https://docs.stripe.com/api', {
+          markdown: { selector: 'main', chunk: { tokens: 1024, overlap: 128 } },
+          meta: false
+        })
+        expect(JavaScript).toContain(
+          "const markdown = await microlink.markdown('https://docs.stripe.com/api', {"
+        )
+        expect(JavaScript).toContain('tokens: 1024')
+        expect(JavaScript).toContain('overlap: 128')
+        expect(CLI).toBe(
+          'microlink markdown https://docs.stripe.com/api --selector main --chunk.tokens 1024 --chunk.overlap 128'
+        )
+      })
+
+      test('sends an empty chunk object as chunk true, as the SDK does', () => {
+        for (const options of [
+          { markdown: { selector: 'main', chunk: {} }, meta: false },
+          {
+            data: {
+              markdown: { selector: 'main', attr: 'markdown', chunk: {} }
+            },
+            meta: false
+          }
+        ]) {
+          const { JavaScript, CLI, cURL, Python } = mqlCode(
+            'https://docs.stripe.com/api',
+            options
+          )
+          expect(JavaScript).toContain('chunk: true')
+          expect(CLI).toBe(
+            'microlink markdown https://docs.stripe.com/api --selector main --chunk'
+          )
+          expect(cURL).toContain('chunk=true')
+          expect(Python).toContain('chunk": "true"')
+        }
+      })
+
+      test('leaves an empty chunk object alone in a function request', () => {
+        for (const options of [
+          { function: '({ markdown }) => markdown', markdown: { chunk: {} } },
+          {
+            function: '({ data }) => data',
+            data: { markdown: { attr: 'markdown', chunk: {} } }
+          }
+        ]) {
+          const { JavaScript, cURL } = mqlCode(testUrl, options)
+          expect(JavaScript).toContain('chunk: {}')
+          expect(JavaScript).not.toContain('chunk: true')
+          expect(cURL).not.toContain('chunk=true')
+        }
+      })
+
+      test('leaves an empty chunk object alone on a rule that is not markdown', () => {
+        const { cURL } = mqlCode('https://docs.stripe.com/api', {
+          data: { body: { selector: 'main', attr: 'text', chunk: {} } },
+          meta: false
+        })
+        expect(cURL).not.toContain('chunk')
+      })
+
+      test('passes type to the markdown method', () => {
+        const { JavaScript, CLI } = mqlCode('https://docs.stripe.com/api', {
+          markdown: { selector: 'main', type: 'string' },
+          meta: false
+        })
+        expect(JavaScript).toContain('microlink.markdown(')
+        expect(CLI).toBe(
+          'microlink markdown https://docs.stripe.com/api --selector main --type string'
+        )
+      })
+
       test('passes selectorAll to the text method', () => {
         const { JavaScript, CLI } = mqlCode(testUrl, {
           text: { selectorAll: 'h1' },
@@ -563,17 +650,6 @@ const text = await microlink.text('https://github.com', {
           meta: false
         })
         expect(JavaScript).toContain('microlink.extract(')
-      })
-
-      test('leaves chunk to extract, which the markdown method does not route', () => {
-        const { JavaScript, CLI } = mqlCode(testUrl, {
-          markdown: { selector: 'main', chunk: true },
-          meta: false
-        })
-        expect(JavaScript).toContain('microlink.extract(')
-        expect(CLI).toBe(
-          'microlink extract https://github.com --data \'{"markdown":{"selector":"main","chunk":true,"attr":"markdown"}}\''
-        )
       })
 
       test('a function request keeps markdown as its argument', () => {

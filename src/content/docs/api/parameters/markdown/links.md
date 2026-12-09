@@ -1,0 +1,22 @@
+---
+title: 'markdown › links'
+description: 'Keep the text of each link and drop its URL from the Markdown of a page, so the content uses fewer tokens.'
+---
+
+import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
+import { Type } from 'components/markdown/Type'
+
+Type: <Type children='<boolean>'/><br/>
+Default: <Type children='true'/>
+
+It sets whether the [markdown](/docs/api/parameters/markdown) over the target [url](/docs/api/parameters/url) keeps the URL of each link.
+
+<MultiCodeEditorInteractive mqlCode={{ url: 'https://docs.stripe.com/api', markdown: { selector: 'main', links: false }, meta: false }} />
+
+By default, a link is `[text](url)`. Set it to `false` to keep the text alone:
+
+```markdown
+The Stripe API is organized around REST. Our API has predictable resource-oriented URLs, ...
+```
+
+The links in the table of contents lose their URL too.

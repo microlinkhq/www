@@ -152,7 +152,7 @@ Sending `markdown` next to a `data.markdown` rule answers `EINVALQUERY`, so pick
 
 <Figcaption><code>tokens</code> is the exact count of the <code>o200k_base</code> tokenizer, and <code>headings</code> is the path of headings the chunk sits under.</Figcaption>
 
-A chunk never spans two headings, and paragraphs, lists, code blocks, and tables are only split when one alone is over the budget. See [markdown](/docs/api/parameters/markdown#chunk-for-embeddings) for the options and their ranges.
+A chunk never spans two headings, and paragraphs, lists, code blocks, and tables are only split when one alone is over the budget. See [chunk](/docs/api/parameters/markdown/chunk) for the options and their ranges.
 
 ## Keep metadata when useful
 
