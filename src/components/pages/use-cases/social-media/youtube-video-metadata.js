@@ -56,7 +56,7 @@ export const CONTENT = {
         note: 'The [evaluate](/docs/sdk/methods/extract/evaluate) rule reads the description from the data YouTube embeds in the watch page, with its line breaks. Long links come back shortened the way YouTube displays them. It works on watch and youtu.be URLs, not on /shorts/ ones, so send a Short as youtu.be/ plus its ID. The rule follows YouTube’s page structure, so check it returns a string before you rely on it.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: VIDEO_URL,
           params: {
@@ -65,7 +65,7 @@ export const CONTENT = {
           },
           pro: true
         },
-        note: 'The URL form works from any language and returns both descriptions in one response. It targets the pro endpoint, so the proxy that comes with every API key is available when YouTube blocks the request.'
+        note: 'The request returns both descriptions in one response. It targets the pro endpoint, so the proxy that comes with every API key is available when YouTube blocks the request.'
       },
       {
         label: '4 · What comes back',

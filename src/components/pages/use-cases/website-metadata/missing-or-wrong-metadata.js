@@ -45,7 +45,7 @@ export const CONTENT = {
         note: 'Rules are evaluated in order, and the first one that matches and passes its type wins. The :not([content=""]) part skips an og:title tag that exists but is empty.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://example.com/post',
           params: {

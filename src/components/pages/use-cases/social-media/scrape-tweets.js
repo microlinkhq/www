@@ -42,13 +42,13 @@ export const CONTENT = {
         note: '[markdown](/docs/sdk/methods/markdown) returns the text of the post as X shows it, with its line breaks and short links. [video](/docs/sdk/methods/video) returns the MP4 asset with its duration, width, height and size, or null for a post without video.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: POST_URL,
           params: { video: true },
           pro: true
         },
-        note: 'The URL form works from any language. It targets the pro endpoint, so the proxy that comes with every API key is available when X blocks the request.'
+        note: 'The request targets the pro endpoint, so the proxy that comes with every API key is available when X blocks the request.'
       },
       {
         label: '4 · What comes back',

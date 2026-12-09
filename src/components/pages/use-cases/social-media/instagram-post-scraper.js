@@ -61,7 +61,7 @@ export const CONTENT = {
         note: 'Each [evaluate](/docs/sdk/methods/extract/evaluate) rule runs in the page and returns one value, so likes and comments arrive next to the normalized fields. Counts under a thousand come back as numbers. Larger ones keep Instagram’s own formatting, such as 3,139, and arrive as text, so normalize them before you do math.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: POST_URL,
           params: {
@@ -76,7 +76,7 @@ export const CONTENT = {
           },
           pro: true
         },
-        note: 'The URL form works from any language. It targets the pro endpoint, so the proxy that comes with every API key is available when Instagram blocks the request.'
+        note: 'The request targets the pro endpoint, so the proxy that comes with every API key is available when Instagram blocks the request.'
       },
       {
         label: '4 · What comes back',

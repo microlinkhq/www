@@ -50,7 +50,7 @@ export const CONTENT = {
         note: 'ttl keeps the response for a day, and staleTtl at 1h serves the cached copy in its last hour while a fresh one is fetched in the background. Cache hits never reach the target site and never count toward your quota.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://example.com/pricing',
           params: { ttl: '1d', staleTtl: '1h', retry: 3 },

@@ -47,7 +47,7 @@ export const CONTENT = {
         note: 'selectorAll resolves to an array with one Markdown string per matching element, which suits threads, listings and search results where each item should become its own document.'
       },
       {
-        label: '3 · Remove leftovers, as a URL',
+        label: '3 · Remove leftovers, in any language',
         request: {
           url: 'https://example.com/blog/post',
           params: {

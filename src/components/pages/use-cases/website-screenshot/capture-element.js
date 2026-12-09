@@ -57,7 +57,7 @@ export const CONTENT = {
         note: '[click](/docs/api/parameters/click) changes the page state before the capture, so the element is captured the way it looks after the interaction.'
       },
       {
-        label: '4 · The same request as a URL',
+        label: '4 · The same request in any language',
         request: {
           url: 'https://example.com/pricing',
           params: { meta: false, screenshot: { element: '#pricing-table' } }

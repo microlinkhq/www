@@ -57,7 +57,7 @@ export const CONTENT = {
         note: 'javascript: false disables script execution in the browser page. Use it for server-rendered pages that are complete without it, and leave it on for client-rendered apps.'
       },
       {
-        label: '4 · The same request as a URL',
+        label: '4 · The same request in any language',
         request: {
           url: 'https://example.com',
           params: {

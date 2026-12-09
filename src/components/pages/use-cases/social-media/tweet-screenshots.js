@@ -74,7 +74,7 @@ const { url } = await microlink.screenshot(
         note: 'toEmbed reads the ID from an x.com or twitter.com link and picks the theme. The embed page sets its colors from theme, not from the browser color scheme. A 550 px [viewport](/docs/api/parameters/viewport) matches the width of the card, and the 2× pixel density keeps the text sharp.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: `${EMBED_URL}&theme=dark`,
           params: {
@@ -84,7 +84,7 @@ const { url } = await microlink.screenshot(
           },
           pro: true
         },
-        note: 'The URL form works from any language. meta: false skips the metadata of the embed page, which carries nothing useful, so the response holds only the screenshot.'
+        note: 'Setting meta: false skips the metadata of the embed page, which carries nothing useful, so the response holds only the screenshot.'
       },
       {
         label: '4 · What comes back',

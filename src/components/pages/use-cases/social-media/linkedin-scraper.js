@@ -39,13 +39,13 @@ export const CONTENT = {
         note: 'On a company page, author is the company name, description opens with the follower count and the tagline, image is the 200×200 logo and url is the canonical address to deduplicate on.'
       },
       {
-        label: '3 · Both in one request, as a URL',
+        label: '3 · Both in one request, in any language',
         request: {
           url: COMPANY_URL,
           params: { data: { markdown: { attr: 'markdown' } } },
           pro: true
         },
-        note: 'The URL form works from any language. The [data parameter](/docs/api/parameters/data) adds the Markdown next to the normalized fields, and in this form the Markdown opens with a front matter block that repeats them. It targets the pro endpoint, so the proxy that comes with every API key is available.'
+        note: 'The [data parameter](/docs/api/parameters/data) adds the Markdown next to the normalized fields, and in this form the Markdown opens with a front matter block that repeats them. It targets the pro endpoint, so the proxy that comes with every API key is available.'
       },
       {
         label: '4 · The JSON that comes back',

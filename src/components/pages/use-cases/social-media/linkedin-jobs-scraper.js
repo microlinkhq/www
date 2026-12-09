@@ -49,13 +49,13 @@ const jobUrls = Array.from(
         note: 'A job URL sometimes comes back empty: the request succeeds and the Markdown is null. That happened several times while writing this page. Check for null and repeat with force, which skips the cache and reads the page again.'
       },
       {
-        label: '3 · The posting as a URL',
+        label: '3 · The posting in any language',
         request: {
           url: JOB_URL,
           params: { data: { markdown: { attr: 'markdown' } } },
           pro: true
         },
-        note: 'The URL form works from any language. The [data parameter](/docs/api/parameters/data) adds the Markdown next to the normalized fields. It targets the pro endpoint, so the proxy that comes with every API key is available. Add force=true to the query when markdown is null.'
+        note: 'The [data parameter](/docs/api/parameters/data) adds the Markdown next to the normalized fields. It targets the pro endpoint, so the proxy that comes with every API key is available. Add force=true to the query when markdown is null.'
       },
       {
         label: '4 · The JSON that comes back',

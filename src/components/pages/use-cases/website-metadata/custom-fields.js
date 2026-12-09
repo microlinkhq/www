@@ -45,7 +45,7 @@ export const CONTENT = {
         note: 'selectorAll returns every match as an array. Each rule validates independently, so a missing rating does not affect the headings.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://example.com/product',
           params: {

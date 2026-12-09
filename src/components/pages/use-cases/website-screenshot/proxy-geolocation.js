@@ -36,7 +36,7 @@ export const CONTENT = {
         note: 'The SDK sends headers as real HTTP request headers, and any header prefixed with x-api-header- is forwarded to the target with the prefix stripped. Sites that negotiate language from Accept-Language render in Japanese instead of falling back to English.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://example.com/pricing',
           params: {

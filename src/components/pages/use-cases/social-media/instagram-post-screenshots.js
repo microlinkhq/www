@@ -76,7 +76,7 @@ const { url, width, height } = await microlink.screenshot(
         note: 'toEmbed accepts the link as people paste it, with or without the trailing slash, a share query or a #fragment. A 540 px [viewport](/docs/api/parameters/viewport) matches the width of the card, and the 2× pixel density keeps the text sharp: the example comes back at 1080×2032.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: EMBED_URL,
           params: {
@@ -86,7 +86,7 @@ const { url, width, height } = await microlink.screenshot(
           },
           pro: true
         },
-        note: 'The URL form works from any language. meta: false skips the metadata of the embed page, which carries nothing useful, so the response holds only the screenshot.'
+        note: 'Setting meta: false skips the metadata of the embed page, which carries nothing useful, so the response holds only the screenshot.'
       },
       {
         label: '4 · What comes back',

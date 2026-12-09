@@ -62,7 +62,7 @@ export const CONTENT = {
         note: '[markdown](/docs/sdk/methods/markdown) resolves to a string with the About text, the articles the person wrote, their recent activity with links to each post, and the Experience and Education lists with titles, organizations and years.'
       },
       {
-        label: '3 · The fields as a URL',
+        label: '3 · The fields in any language',
         request: {
           url: PROFILE_URL,
           params: {
@@ -79,7 +79,7 @@ export const CONTENT = {
           },
           pro: true
         },
-        note: 'The URL form works from any language and returns the three rules next to the normalized fields. It targets the pro endpoint, so the proxy that comes with every API key is available when LinkedIn blocks the request.'
+        note: 'The request returns the three rules next to the normalized fields. It targets the pro endpoint, so the proxy that comes with every API key is available when LinkedIn blocks the request.'
       },
       {
         label: '4 · The JSON that comes back',

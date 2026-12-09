@@ -36,7 +36,7 @@ export const CONTENT = {
         note: 'The free endpoint runs first. Only URLs that fail with EPROXYNEEDED move to the keyed client, where the proxy resolves automatically, with three server-side retries for intermittent challenges and a one-day ttl so repeat reads come from the cache.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://hard-target.com/article',
           params: {

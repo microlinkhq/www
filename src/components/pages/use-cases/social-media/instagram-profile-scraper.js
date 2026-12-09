@@ -75,7 +75,7 @@ export const CONTENT = {
         note: 'Each [evaluate](/docs/sdk/methods/extract/evaluate) rule runs inside the page, so it carries its own selector, and returns one value. Counts come back the way Instagram prints them: under a thousand as numbers, then as text with a separator such as 5,038, and rounded large counts such as 104M. Normalize them before you do math.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: PROFILE_URL,
           params: {
@@ -96,7 +96,7 @@ export const CONTENT = {
           },
           pro: true
         },
-        note: 'The URL form works from any language. It targets the pro endpoint, so the proxy that comes with every API key is available when Instagram blocks the request.'
+        note: 'The request targets the pro endpoint, so the proxy that comes with every API key is available when Instagram blocks the request.'
       },
       {
         label: '4 · What comes back',

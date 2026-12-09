@@ -40,13 +40,13 @@ export const CONTENT = {
         note: '[embed](/docs/sdk/methods/embed) returns the official TikTok player as an iframe, ready to drop into a page. The video plays inside TikTok’s player, the API does not hand you the file.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: VIDEO_URL,
           params: { iframe: true },
           pro: true
         },
-        note: 'The URL form works from any language and returns the video data and the player in one response. It targets the pro endpoint, so the proxy that comes with every API key is available when TikTok blocks the request.'
+        note: 'The request returns the video data and the player in one response. It targets the pro endpoint, so the proxy that comes with every API key is available when TikTok blocks the request.'
       },
       {
         label: '4 · What comes back',

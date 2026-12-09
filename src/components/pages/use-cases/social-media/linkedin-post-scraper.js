@@ -47,13 +47,13 @@ export const CONTENT = {
         note: 'An article URL returns the full text with its headings, its links and its quotes, after the author, their headline and the publication day. The metadata call works on it too: title, author, date and a description with the first sentence.'
       },
       {
-        label: '4 · Fields and Markdown in one request, as a URL',
+        label: '4 · Fields and Markdown in one request, in any language',
         request: {
           url: POST_URL,
           params: { data: { markdown: { attr: 'markdown' } } },
           pro: true
         },
-        note: 'The URL form works from any language. The [data parameter](/docs/api/parameters/data) adds the Markdown next to the normalized fields. It targets the pro endpoint, so the proxy that comes with every API key is available.'
+        note: 'The [data parameter](/docs/api/parameters/data) adds the Markdown next to the normalized fields. It targets the pro endpoint, so the proxy that comes with every API key is available.'
       },
       {
         label: '5 · The JSON that comes back',

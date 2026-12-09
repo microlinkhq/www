@@ -56,7 +56,7 @@ export const CONTENT = {
         note: 'Landscape stops a wide table from being squeezed, scale 0.8 enlarges the content over the 0.65 default, and pageRanges keeps a two-page preview. printBackground includes background colors and images in the output.'
       },
       {
-        label: '3 · Custom paper as a URL',
+        label: '3 · Custom paper in any language',
         request: {
           url: 'https://example.com/ticket',
           params: {
