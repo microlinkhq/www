@@ -575,6 +575,17 @@ const text = await microlink.text('https://github.com', {
         )
       })
 
+      test('passes type to the markdown method', () => {
+        const { JavaScript, CLI } = mqlCode('https://docs.stripe.com/api', {
+          markdown: { selector: 'main', type: 'string' },
+          meta: false
+        })
+        expect(JavaScript).toContain('microlink.markdown(')
+        expect(CLI).toBe(
+          'microlink markdown https://docs.stripe.com/api --selector main --type string'
+        )
+      })
+
       test('passes selectorAll to the text method', () => {
         const { JavaScript, CLI } = mqlCode(testUrl, {
           text: { selectorAll: 'h1' },
