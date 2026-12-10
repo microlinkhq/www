@@ -4,15 +4,19 @@ import Output, { PANEL_HEIGHT } from 'components/pages/home/output'
 import { SEARCH_EXAMPLE } from 'components/pages/home/catalog'
 import ServerTiming from 'components/patterns/ServerTiming/ServerTiming'
 import { trackEvent } from 'helpers/gtag'
-import { transition, theme } from 'theme'
+import { touchTargets, transition, theme } from 'theme'
 import React, { useEffect, useRef, useState } from 'react'
 import styled, { keyframes } from 'styled-components'
 
-import { Copy as CopyIcon, Check as CheckIcon } from 'lucide-react'
+import {
+  Copy as CopyIcon,
+  Check as CheckIcon,
+  Globe as GlobeIcon
+} from 'lucide-react'
 
 import { CODE_TAB, INSTALL_COMMENT } from './constants'
 import { JsonView } from './json-view'
-import { GRADIENT, Mono, SYNTAX, fadeIn, reduceMotion } from './primitives'
+import { GRADIENT, fadeIn, reduceMotion } from './primitives'
 import {
   CodeContent,
   ErrorContent,
@@ -31,13 +35,34 @@ const loadingSlide = keyframes`
   100% { transform: translateX(400%) }
 `
 
-const ContentArea = styled.div`
-  ${theme({ position: 'relative' })};
+const withoutProtocol = url => url.replace(/^https?:\/\//, '')
+
+const browsableApiUrl = url =>
+  url.replace('://pro.microlink.io', '://api.microlink.io')
+
+const HeaderAction = styled.button`
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color ${transition.short};
+  ${theme({
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minWidth: [touchTargets.minHeight, '28px', '28px', '28px'],
+    height: '100%',
+    p: 0,
+    border: 0,
+    bg: 'transparent',
+    color: 'black20',
+    borderRadius: 2
+  })};
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      ${theme({ color: 'black' })};
+    }
+  }
 `
-
-const COPY_BUTTON_SIZE = '32px'
-
-const COPY_BUTTON_TOUCH_SIZE = '44px'
 
 const Panel = styled.div`
   ${theme({
@@ -148,38 +173,9 @@ const copyBody = (req, tab, snippet, snippetArg) => {
 const copyPayload = (req, tab, snippet, snippetArg) =>
   `// ${req.apiUrl}\n${copyBody(req, tab, snippet, snippetArg)}`
 
-const CopyResultButton = styled.button`
-  cursor: pointer;
-  transition: color ${transition.short};
-  ${theme({
-    position: 'absolute',
-    top: 3,
-    right: 3,
-    zIndex: 1,
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    size: [
-      COPY_BUTTON_TOUCH_SIZE,
-      COPY_BUTTON_SIZE,
-      COPY_BUTTON_SIZE,
-      COPY_BUTTON_SIZE
-    ],
-    border: 1,
-    borderColor: 'gray2',
-    bg: 'white',
-    color: 'gray6',
-    borderRadius: 2
-  })};
-
+const CopyResultButton = styled(HeaderAction)`
   &[data-copied='true'] {
     ${theme({ color: 'green8' })};
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      ${theme({ color: 'black' })};
-    }
   }
 `
 
@@ -215,97 +211,102 @@ export const ResultPanel = React.memo(({ tab, setTab, req }) => {
 
       <Flex
         css={theme({
-          alignItems: 'center',
-          gap: 3,
-          py: 3,
-          px: 3,
+          alignItems: 'stretch',
+          minHeight: '36px',
+          bg: 'gray1',
           borderBottom: 1,
-          borderBottomColor: 'gray1'
+          borderBottomColor: 'black10'
         })}
       >
-        <Mono
-          css={theme({
-            fontSize: 0,
-            color: SYNTAX.body,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap'
-          })}
+        <Box css={theme({ flex: 1, minWidth: 0 })}>
+          <ResultTabs tab={tab} setTab={setTab} />
+        </Box>
+        <Flex
+          role='group'
+          aria-label='Result actions'
+          css={theme({ alignItems: 'stretch', gap: 1, px: 2 })}
         >
-          <Box as='span' css={theme({ color: 'green8', fontWeight: 'bold' })}>
-            GET
-          </Box>{' '}
-          {req.apiUrl}
-        </Mono>
-      </Flex>
-
-      <Flex
-        css={theme({
-          justifyContent: 'center',
-          py: 2,
-          px: 3,
-          borderBottom: 1,
-          borderBottomColor: 'gray1'
-        })}
-      >
-        <ResultTabs tab={tab} setTab={setTab} />
-      </Flex>
-
-      <ContentArea>
-        {!hideTabs && !isLoading && body && (
-          <CopyResultButton
-            type='button'
-            data-copied={copied}
-            aria-label='Copy result'
-            onClick={copyResult}
-          >
-            {copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
-          </CopyResultButton>
-        )}
-        <TabContent
-          key={isError ? 'error' : isRateLimited ? 'rate-limited' : tab}
-          id={RESULT_PANEL_ID}
-          role='tabpanel'
-          aria-labelledby={resultTabId(tab)}
-          tabIndex={0}
-        >
-          {isError && <ErrorContent req={req} />}
-
-          {isRateLimited && <RateLimitedContent />}
-
-          {!hideTabs &&
-            tab === 'output' &&
-            (isLoading || !body ? <Skeleton /> : <Output req={req} />)}
-
-          {!hideTabs &&
-            tab === 'data' &&
-            (isLoading || !body ? <Skeleton /> : <JsonView src={body} />)}
-
-          {!hideTabs &&
-            tab === 'headers' &&
-            (isLoading || !headerRows
-              ? (
-                <Skeleton />
-                )
-              : (
-                <HeadersContent headerRows={headerRows} />
-                ))}
-
-          {!hideTabs &&
-            tab === 'timing' &&
-            (isLoading || !bars
-              ? (
-                <Skeleton />
-                )
-              : (
-                <ServerTiming bars={bars} maxHeight={PANEL_HEIGHT} />
-                ))}
-
-          {!hideTabs && tab === 'code' && (
-            <CodeContent snippet={snippet} snippetArg={snippetArg} />
+          {!isLoading && req.apiUrl && (
+            <HeaderAction
+              as='a'
+              href={browsableApiUrl(req.apiUrl)}
+              target='_blank'
+              rel='noopener noreferrer'
+              title='Open API request in browser'
+              aria-label='Open API request in browser'
+            >
+              <GlobeIcon size={16} aria-hidden='true' />
+            </HeaderAction>
           )}
-        </TabContent>
-      </ContentArea>
+          {!hideTabs && !isLoading && body && (
+            <CopyResultButton
+              type='button'
+              data-copied={copied}
+              title='Copy result'
+              aria-label='Copy result'
+              onClick={copyResult}
+            >
+              {copied
+                ? (
+                  <CheckIcon size={16} aria-hidden='true' />
+                  )
+                : (
+                  <CopyIcon size={16} aria-hidden='true' />
+                  )}
+            </CopyResultButton>
+          )}
+        </Flex>
+      </Flex>
+
+      <TabContent
+        key={isError ? 'error' : isRateLimited ? 'rate-limited' : tab}
+        id={RESULT_PANEL_ID}
+        role='tabpanel'
+        aria-labelledby={resultTabId(tab)}
+        tabIndex={0}
+      >
+        {isError && <ErrorContent req={req} />}
+
+        {isRateLimited && <RateLimitedContent />}
+
+        {!hideTabs &&
+          tab === 'output' &&
+          (isLoading || !body ? <Skeleton /> : <Output req={req} />)}
+
+        {!hideTabs &&
+          tab === 'data' &&
+          (isLoading || !body
+            ? (
+              <Skeleton />
+              )
+            : (
+              <JsonView src={body} comment={withoutProtocol(req.apiUrl)} />
+              ))}
+
+        {!hideTabs &&
+          tab === 'headers' &&
+          (isLoading || !headerRows
+            ? (
+              <Skeleton />
+              )
+            : (
+              <HeadersContent headerRows={headerRows} />
+              ))}
+
+        {!hideTabs &&
+          tab === 'timing' &&
+          (isLoading || !bars
+            ? (
+              <Skeleton />
+              )
+            : (
+              <ServerTiming bars={bars} maxHeight={PANEL_HEIGHT} />
+              ))}
+
+        {!hideTabs && tab === 'code' && (
+          <CodeContent snippet={snippet} snippetArg={snippetArg} />
+        )}
+      </TabContent>
     </Panel>
   )
 })

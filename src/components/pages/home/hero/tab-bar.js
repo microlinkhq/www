@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
+import { HeroEditorTabs } from 'components/patterns/MultiCodeEditor/hero-editor-tabs'
 
 export const RESULT_TABS = [
   { key: 'output', label: 'Output' },
@@ -10,24 +10,21 @@ export const RESULT_TABS = [
   { key: 'code', label: 'Code' }
 ]
 
-const RESULT_TAB_OPTIONS = RESULT_TABS.map(({ key, label }) => ({
-  value: key,
-  label
-}))
+const RESULT_TAB_ID_PREFIX = 'hero-tab'
 
 export const RESULT_PANEL_ID = 'hero-tabpanel'
 
-export const resultTabId = key => `hero-tab-${key}`
+const indexOfTab = key => RESULT_TABS.findIndex(tab => tab.key === key)
 
-const resultPanelId = () => RESULT_PANEL_ID
+export const resultTabId = key => `${RESULT_TAB_ID_PREFIX}-${indexOfTab(key)}`
 
 export const ResultTabs = ({ tab, setTab }) => (
-  <SegmentedTabs
-    label='Response views'
-    options={RESULT_TAB_OPTIONS}
-    value={tab}
-    onChange={setTab}
-    tabId={resultTabId}
-    panelId={resultPanelId}
+  <HeroEditorTabs
+    examples={RESULT_TABS}
+    selectedIndex={indexOfTab(tab)}
+    onSelect={index => setTab(RESULT_TABS[index].key)}
+    ariaLabel='Response views'
+    idPrefix={RESULT_TAB_ID_PREFIX}
+    controlsId={RESULT_PANEL_ID}
   />
 )

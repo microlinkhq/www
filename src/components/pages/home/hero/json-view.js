@@ -54,7 +54,7 @@ const tokenizeJson = src => {
 
 const jsonNodesCache = new WeakMap()
 
-export const JsonView = ({ src }) => {
+export const JsonView = ({ src, comment }) => {
   let nodes = jsonNodesCache.get(src)
   if (!nodes) {
     nodes = tokenizeJson(src)
@@ -63,6 +63,11 @@ export const JsonView = ({ src }) => {
 
   return (
     <Code css={theme({ fontSize: 0, lineHeight: 1.85, color: SYNTAX.body })}>
+      {comment && (
+        <Box as='span' css={theme({ display: 'block', color: SYNTAX.muted })}>
+          {`// ${comment}`}
+        </Box>
+      )}
       {nodes}
     </Code>
   )
