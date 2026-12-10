@@ -133,6 +133,37 @@ describe('handleSegmentKeyDown', () => {
     expect(event.prevented).toBe(true)
   })
 
+  test.each(['Home', 'ArrowLeft'])(
+    '%s onto the selected option keeps focus without selecting it again',
+    key => {
+      const selected = []
+      const { event, focused } = keyEvent(key)
+      handleSegmentKeyDown({
+        event,
+        moves: TAB_MOVES,
+        options: OPTIONS.slice(0, key === 'Home' ? 3 : 1),
+        value: 'png',
+        onChange: value => selected.push(value)
+      })
+      expect(selected).toEqual([])
+      expect(focused).toEqual([0])
+      expect(event.prevented).toBe(true)
+    }
+  )
+
+  test('Home selects the first option when the value is not one of them', () => {
+    const selected = []
+    const { event } = keyEvent('Home')
+    handleSegmentKeyDown({
+      event,
+      moves: TAB_MOVES,
+      options: OPTIONS,
+      value: 'gif',
+      onChange: value => selected.push(value)
+    })
+    expect(selected).toEqual(['png'])
+  })
+
   test('leaves other keys to the browser', () => {
     const selected = []
     const { event, focused } = keyEvent('Tab')

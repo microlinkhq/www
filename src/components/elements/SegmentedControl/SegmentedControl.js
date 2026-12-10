@@ -115,7 +115,7 @@ export const handleSegmentKeyDown = ({
   const next = nextSegmentIndex(moves, event.key, current, options.length)
   if (next === null) return
   event.preventDefault()
-  onChange(options[next].value)
+  if (options[next].value !== value) onChange(options[next].value)
   event.currentTarget.querySelectorAll('button')[next]?.focus()
 }
 

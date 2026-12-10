@@ -2,7 +2,7 @@ import If from 'components/elements/If'
 import { theme } from 'theme'
 
 import { useCodeLanguage } from 'components/hook/use-code-language'
-import React, { useState, useCallback, useMemo } from 'react'
+import React, { useState, useCallback, useId, useMemo } from 'react'
 import { mqlCode } from 'helpers/mql-code'
 
 import Terminal, { TERMINAL_WIDTH } from 'components/elements/Terminal/Terminal'
@@ -67,6 +67,8 @@ function MultiCodeEditorInteractive ({
   const normalizedDefaultView = bodyPreviewOnly ? 'body' : 'code'
   const [activeView, setActiveView] = useState(normalizedDefaultView)
   const [isExpanded, setIsExpanded] = useState(false)
+  const viewsId = useId()
+  const navigationId = !bodyPreviewOnly && responseData ? viewsId : null
 
   const requestKey = JSON.stringify(mqlCodeProps ?? null)
   const [previousDefaults, setPreviousDefaults] = useState({
@@ -198,6 +200,7 @@ function MultiCodeEditorInteractive ({
             />
 
             <ContentArea
+              viewsId={navigationId}
               activeView={activeView}
               code={code}
               setCode={setCode}
@@ -226,8 +229,9 @@ function MultiCodeEditorInteractive ({
           )}
         </Terminal>
 
-        {!bodyPreviewOnly && responseData && (
+        {navigationId && (
           <ViewNavigation
+            viewsId={navigationId}
             activeView={activeView}
             onViewClick={handleViewClick}
             isExpanded={isExpanded}
