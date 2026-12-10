@@ -41,13 +41,17 @@ export const IconButton = ({ children, ...props }) => (
 )
 
 export const EDITOR_FILE_PANEL_ID = 'editor-file-panel'
-export const fileTabId = name => `editor-file-tab-${name}`
+export const fileTabId = name => `editor-file-tab-${encodeURIComponent(name)}`
 const filePanelId = () => EDITOR_FILE_PANEL_ID
 
 const fileOptions = names => names.map(name => ({ value: name, label: name }))
 
 export const isClosableFile = (name, names) =>
   name !== ENTRY_FILE && names.length > 1
+
+export const keepEditorFocus = event => {
+  event.preventDefault()
+}
 
 const FileBar = ({
   files,
@@ -70,22 +74,27 @@ const FileBar = ({
           minWidth: 0
         })}
       >
-        <SegmentedTabs
-          label='Files'
-          options={fileOptions(names)}
-          value={activeFile}
-          onChange={onSelect}
-          tabId={fileTabId}
-          panelId={filePanelId}
-        />
-        {isClosableFile(activeFile, names) && (
-          <IconButton
-            aria-label={`Close ${activeFile}`}
-            onClick={() => onClose(activeFile)}
-          >
-            <IconClose />
-          </IconButton>
-        )}
+        <Flex
+          onMouseDown={keepEditorFocus}
+          css={theme({ alignItems: 'center', gap: 1, minWidth: 0 })}
+        >
+          <SegmentedTabs
+            label='Files'
+            options={fileOptions(names)}
+            value={activeFile}
+            onChange={onSelect}
+            tabId={fileTabId}
+            panelId={filePanelId}
+          />
+          {isClosableFile(activeFile, names) && (
+            <IconButton
+              aria-label={`Close ${activeFile}`}
+              onClick={() => onClose(activeFile)}
+            >
+              <IconClose />
+            </IconButton>
+          )}
+        </Flex>
         <IconButton aria-label='Add file' onClick={onAdd}>
           <IconPlus />
         </IconButton>

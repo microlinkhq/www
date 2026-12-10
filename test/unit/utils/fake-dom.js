@@ -5,9 +5,9 @@ import { mountInFakeDom } from '../../utils/fake-dom'
 
 const buttonWith = attribute => {
   if (attribute === 'aria-selected') {
-    return <button aria-selected='true' />
+    return <button role='tab' aria-selected='true' />
   }
-  return <button aria-checked='true' />
+  return <button role='radio' aria-checked='true' />
 }
 
 describe('fake-dom querySelector', () => {

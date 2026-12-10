@@ -4,7 +4,8 @@ import { describe, expect, test } from 'vitest'
 import FileBar, {
   EDITOR_FILE_PANEL_ID,
   fileTabId,
-  isClosableFile
+  isClosableFile,
+  keepEditorFocus
 } from '../../../../../src/components/pages/editor/chrome'
 import Results, {
   resultPanelId,
@@ -42,6 +43,25 @@ describe('editor file tabs', () => {
     const html = fileBar({ [ENTRY_FILE]: '' }, ENTRY_FILE)
     expect(html).toContain(`id="${fileTabId(ENTRY_FILE)}"`)
     expect(html).toContain(`aria-controls="${EDITOR_FILE_PANEL_ID}"`)
+  })
+
+  test('mousedown on the file tabs does not move focus into the chrome', () => {
+    const event = {
+      preventDefault: () => {
+        event.called = true
+      }
+    }
+    keepEditorFocus(event)
+    expect(event.called).toBe(true)
+  })
+
+  test('file tab ids stay a single token when the name has spaces', () => {
+    const name = 'my helper.mjs'
+    expect(fileTabId(name)).toBe(`editor-file-tab-${encodeURIComponent(name)}`)
+    expect(fileTabId(name)).not.toMatch(/\s/)
+    expect(fileBar({ [ENTRY_FILE]: '', [name]: '' }, name)).toContain(
+      `id="${fileTabId(name)}"`
+    )
   })
 
   test('offers to close the active file only when it can be closed', () => {

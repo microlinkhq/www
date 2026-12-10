@@ -1358,6 +1358,8 @@ const HtmlPane = ({ html, provider }) => {
 
 /* ─── Config Editor Tabs ───────────────────────────────── */
 
+export const CARD_STYLE_SCROLLABLE = true
+
 export const cardVariantOptions = activeVariant =>
   CARD_VARIANTS.map(({ id, label }) => ({
     value: id,
@@ -1389,6 +1391,7 @@ const LayoutTab = ({ config, set, setHoverTarget }) => {
           options={cardVariantOptions(config.variant)}
           value={config.variant}
           onChange={id => set('variant', id)}
+          scrollable={CARD_STYLE_SCROLLABLE}
         />
       </Box>
 
