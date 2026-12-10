@@ -25,7 +25,7 @@ const ExpandHint = ({ isExpanded }) => (
   />
 )
 
-export const viewOptions = (activeView, isExpanded) =>
+const viewOptions = (activeView, isExpanded) =>
   VIEWS.map(view =>
     view.value === activeView
       ? {

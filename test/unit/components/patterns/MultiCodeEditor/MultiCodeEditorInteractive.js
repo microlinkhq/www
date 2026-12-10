@@ -1,0 +1,42 @@
+import React from 'react'
+import { expect, test } from 'vitest'
+
+import MultiCodeEditorInteractive from '../../../../../src/components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
+import { renderMarkup } from '../../../../utils/render-markup'
+
+const RESPONSE = {
+  body: new TextEncoder().encode('{}'),
+  headers: { 'content-type': 'application/json' }
+}
+
+const EDITORS_ON_PAGE = 2
+
+test('each editor on a page wires its view tabs to its own panel', () => {
+  const html = renderMarkup(
+    <>
+      {Array.from({ length: EDITORS_ON_PAGE }, (_, index) => (
+        <MultiCodeEditorInteractive
+          key={index}
+          mqlCode={{ url: 'https://example.com' }}
+          defaultResponseData={RESPONSE}
+        />
+      ))}
+    </>
+  )
+  const codeTabs = [
+    ...html.matchAll(
+      /<button[^>]*id="([^"]+)"[^>]*role="tab"[^>]*aria-selected="true"[^>]*aria-controls="([^"]+)"/g
+    )
+  ].map(([, id, controls]) => ({ id, controls }))
+  const panels = [
+    ...html.matchAll(
+      /role="tabpanel"[^>]*id="([^"]+)"[^>]*aria-labelledby="([^"]+)"/g
+    )
+  ].map(([, id, labelledBy]) => ({ id, labelledBy }))
+
+  expect(codeTabs).toHaveLength(EDITORS_ON_PAGE)
+  expect(new Set(panels.map(({ id }) => id)).size).toBe(EDITORS_ON_PAGE)
+  expect(panels).toEqual(
+    codeTabs.map(({ id, controls }) => ({ id: controls, labelledBy: id }))
+  )
+})

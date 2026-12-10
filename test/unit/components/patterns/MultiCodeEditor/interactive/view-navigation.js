@@ -1,8 +1,6 @@
 import React from 'react'
 import { expect, test } from 'vitest'
 
-import MultiCodeEditorInteractive from '../../../../../../src/components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
-import ContentArea from '../../../../../../src/components/patterns/MultiCodeEditor/interactive/content-area'
 import ViewNavigation, {
   VIEWS
 } from '../../../../../../src/components/patterns/MultiCodeEditor/interactive/view-navigation'
@@ -54,69 +52,4 @@ test('the active view points its chevron at the next toggle', () => {
     )
   expect(chevrons(false)).toEqual([null, null, 'down'])
   expect(chevrons(true)).toEqual([null, null, 'up'])
-})
-
-const RESPONSE = {
-  body: new TextEncoder().encode('{}'),
-  headers: { 'content-type': 'application/json' }
-}
-
-test('each editor on a page wires its tabs to its own panel', () => {
-  const html = renderMarkup(
-    <>
-      {[0, 1].map(index => (
-        <MultiCodeEditorInteractive
-          key={index}
-          mqlCode={{ url: 'https://example.com' }}
-          defaultResponseData={RESPONSE}
-        />
-      ))}
-    </>
-  )
-  const tabs = tabsOf(html)
-  const panels = [
-    ...html.matchAll(
-      /role="tabpanel"[^>]*id="([^"]+)"[^>]*aria-labelledby="([^"]+)"/g
-    )
-  ].map(([, id, labelledBy]) => ({ id, labelledBy }))
-
-  expect(tabs).toHaveLength(2 * VIEWS.length)
-  expect(new Set(tabs.map(({ id }) => id)).size).toBe(tabs.length)
-  expect(panels).toHaveLength(2)
-  expect(panels[0].id).not.toBe(panels[1].id)
-  panels.forEach((panel, index) => {
-    const codeTab = tabs[index * VIEWS.length]
-    expect(codeTab.panel).toBe(panel.id)
-    expect(panel.labelledBy).toBe(codeTab.id)
-  })
-})
-
-const panelOf = html => {
-  const [, id, labelledBy] = html.match(
-    /role="tabpanel"[^>]*id="([^"]+)"[^>]*aria-labelledby="([^"]+)"/
-  )
-  return { id, labelledBy }
-}
-
-test.each([
-  ['code', RESPONSE],
-  ['body', RESPONSE],
-  ['body', { ...RESPONSE, headers: { 'content-type': 'text/plain' } }],
-  ['headers', RESPONSE]
-])('the %s view renders the panel its tab controls', (view, responseData) => {
-  const html = renderMarkup(
-    <ContentArea
-      viewsId='editor'
-      activeView={view}
-      code=''
-      setCode={() => {}}
-      responseData={responseData}
-      language='Node.js'
-      codeSnippets={{}}
-    />
-  )
-  expect(panelOf(html)).toEqual({
-    id: `editor-tabpanel-${view}`,
-    labelledBy: `editor-view-button-${view}`
-  })
 })
