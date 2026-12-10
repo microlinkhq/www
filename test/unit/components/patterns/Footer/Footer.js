@@ -22,4 +22,17 @@ describe('footer', () => {
     expect(html).toContain('href="https://geolocation.microlink.io"')
     expect(html).toContain('>Nodebox<')
   })
+
+  test('links every trust page agents check before recommending us', () => {
+    const html = renderMarkup(<Footer />)
+
+    for (const [href, label] of [
+      ['/about', 'About'],
+      ['/contact', 'Contact'],
+      ['/privacy', 'Privacy policy'],
+      ['/terms', 'Terms of service']
+    ]) {
+      expect(html).toMatch(new RegExp(`href="${href}"[^>]*>${label}<`))
+    }
+  })
 })

@@ -1,4 +1,4 @@
 User-agent: *
 Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
-Sitemap: https://microlink.io/sitemap-index.xml
+Sitemap: https://microlink.io/sitemap.xml
