@@ -10,6 +10,7 @@ import { colors, fontSizes, fontWeights, theme, transition } from 'theme'
 import InteractiveCodeEditor from './interactive-code-editor'
 import { contentTypeOf } from './hooks'
 import { Content, fontStyles } from './content'
+import { viewPanelId, viewTabId } from './view-navigation'
 
 const IMAGE_OVERLAY_STYLE = {
   position: 'absolute',
@@ -105,7 +106,15 @@ const ContentArea = React.memo(
                 2
               )
 
-              return <Code language='json'>{formattedJson}</Code>
+              return (
+                <div
+                  role='tabpanel'
+                  id={viewPanelId(activeView)}
+                  aria-labelledby={viewTabId(activeView)}
+                >
+                  <Code language='json'>{formattedJson}</Code>
+                </div>
+              )
             }
 
             if (contentType.startsWith('image/')) {
@@ -129,8 +138,8 @@ const ContentArea = React.memo(
                   role='button'
                   tabIndex={0}
                   aria-label='Click to open image in new tab'
-                  id={`tabpanel-${activeView}`}
-                  aria-labelledby={`view-button-${activeView}`}
+                  id={viewPanelId(activeView)}
+                  aria-labelledby={viewTabId(activeView)}
                   onMouseEnter={e => {
                     const overlay =
                       e.currentTarget.querySelector('.image-overlay')
@@ -170,8 +179,8 @@ const ContentArea = React.memo(
                 as='pre'
                 role='tabpanel'
                 aria-label='Response content'
-                id={`tabpanel-${activeView}`}
-                aria-labelledby={`view-button-${activeView}`}
+                id={viewPanelId(activeView)}
+                aria-labelledby={viewTabId(activeView)}
               >
                 {contentType && contentType.includes('text/')
                   ? new TextDecoder().decode(body)
@@ -187,8 +196,8 @@ const ContentArea = React.memo(
             <TerminalText
               style={{ padding: 0, ...fontStyles }}
               role='tabpanel'
-              id={`tabpanel-${activeView}`}
-              aria-labelledby={`view-button-${activeView}`}
+              id={viewPanelId(activeView)}
+              aria-labelledby={viewTabId(activeView)}
               aria-label='Response headers'
             >
               {!responseData

@@ -1,102 +1,57 @@
 import { ChevronUp, ChevronDown } from 'lucide-react'
 import LucideIcon from 'components/icons/Lucide'
 import Flex from 'components/elements/Flex'
-import Text from 'components/elements/Text'
-import { fontWeights, theme } from 'theme'
+import { TERMINAL_WIDTH } from 'components/elements/Terminal/Terminal'
+import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
+import { theme } from 'theme'
 import React from 'react'
 
-function ViewButton ({ view, activeView, onClick, isExpanded, disabled }) {
-  const isActive = activeView === view
-  const buttonId = `view-button-${view}`
-  const ariaLabel = `View ${view} content${
-    isActive ? ' (currently active)' : ''
-  }`
+export const VIEWS = [
+  { value: 'code', label: 'Code' },
+  { value: 'body', label: 'Body' },
+  { value: 'headers', label: 'Headers' }
+]
 
-  return (
-    <button
-      id={buttonId}
-      type='button'
-      disabled={disabled}
-      onClick={onClick}
-      aria-label={ariaLabel}
-      role='tab'
-      aria-selected={isActive}
-      aria-controls={`tabpanel-${view}`}
-      css={theme({
-        outline: 'none',
-        background: 'none',
-        border: 'none',
-        cursor: 'pointer',
-        color: isActive ? 'black' : 'black50',
-        fontWeight: isActive ? fontWeights.bold : fontWeights.normal,
-        display: 'flex',
-        alignItems: 'center',
-        gap: '0.25rem',
-        _hover: {
-          textDecoration: 'underline'
+export const viewTabId = view => `view-button-${view}`
+
+export const viewPanelId = view => `tabpanel-${view}`
+
+const ExpandHint = ({ isExpanded }) => (
+  <LucideIcon
+    icon={isExpanded ? ChevronUp : ChevronDown}
+    color='black'
+    size={[0, 0, 0, 0]}
+    aria-hidden='true'
+  />
+)
+
+export const viewOptions = (activeView, isExpanded) =>
+  VIEWS.map(view =>
+    view.value === activeView
+      ? {
+          ...view,
+          label: (
+            <>
+              {view.label}
+              <ExpandHint isExpanded={isExpanded} />
+            </>
+          )
         }
-      })}
-      onKeyDown={e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault()
-          onClick()
-        }
-      }}
-    >
-      {view}
-      {isActive && (
-        <LucideIcon
-          icon={isExpanded ? ChevronUp : ChevronDown}
-          color='black'
-          size={[0, 0, 0, 0]}
-          aria-hidden='true'
-        />
-      )}
-    </button>
+      : view
   )
-}
 
 const ViewNavigation = React.memo(({ activeView, onViewClick, isExpanded }) => (
   <Flex
-    as='nav'
-    role='tablist'
-    aria-label='Response view options'
-    css={theme({
-      pt: 2,
-      justifyContent: 'flex-end'
-    })}
+    css={theme({ width: TERMINAL_WIDTH, pt: 2, justifyContent: 'flex-end' })}
   >
-    <Text
-      style={{
-        display: 'flex',
-        justifyContent: 'flex-end'
-      }}
-      css={theme({
-        fontSize: 0,
-        color: 'black50'
-      })}
-    >
-      <ViewButton
-        view='code'
-        activeView={activeView}
-        onClick={() => onViewClick('code')}
-        isExpanded={isExpanded}
-      />
-      <span aria-hidden='true'>|</span>
-      <ViewButton
-        view='body'
-        activeView={activeView}
-        onClick={() => onViewClick('body')}
-        isExpanded={isExpanded}
-      />
-      <span aria-hidden='true'>|</span>
-      <ViewButton
-        view='headers'
-        activeView={activeView}
-        onClick={() => onViewClick('headers')}
-        isExpanded={isExpanded}
-      />
-    </Text>
+    <SegmentedTabs
+      label='Response view options'
+      options={viewOptions(activeView, isExpanded)}
+      value={activeView}
+      onChange={onViewClick}
+      tabId={viewTabId}
+      panelId={viewPanelId}
+    />
   </Flex>
 ))
 
