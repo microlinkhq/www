@@ -40,7 +40,7 @@ function InteractiveCodeEditor ({ activeLanguage, editable, code, setCode }) {
         width: '100%',
         height: '100%'
       }}
-      role='group'
+      role='tabpanel'
       aria-label='Code editor'
       id={viewPanelId('code')}
       aria-labelledby={viewTabId('code')}

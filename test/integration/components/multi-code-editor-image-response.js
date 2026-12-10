@@ -9,6 +9,10 @@ const { source: editor } = sourceHarness(
   'src/components/patterns/MultiCodeEditor/MultiCodeEditorInteractive.js'
 )
 
+const { source: codeEditor } = sourceHarness(
+  'src/components/patterns/MultiCodeEditor/interactive/interactive-code-editor.js'
+)
+
 const responseView = slice(
   "if (contentType.includes('application/json'))",
   'const handleKeyDown'
@@ -23,6 +27,12 @@ describe('response view', () => {
     expect(responseView).toContain('if (!imageUrl) return null')
     expect(responseView.indexOf('if (!imageUrl) return null')).toBeLessThan(
       responseView.indexOf('handleImageClick')
+    )
+  })
+
+  test('the code view is a tabpanel the code tab controls', () => {
+    expect(codeEditor).toMatch(
+      /role='tabpanel'\s*aria-label='Code editor'\s*id=\{viewPanelId\('code'\)\}\s*aria-labelledby=\{viewTabId\('code'\)\}/
     )
   })
 
