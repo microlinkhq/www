@@ -253,13 +253,20 @@ export const DEMO_OPTIONS = HERO_DEMOS.map(demo => ({
   icon: <DemoIcon icon={demo.icon} />
 }))
 
-const demoById = id => HERO_DEMOS.find(demo => demo.id === id)
+export const demoById = id => HERO_DEMOS.find(demo => demo.id === id)
 
 export const EMBED_SOURCES = [
   { value: 'iframe', label: 'Iframe' },
   { value: 'sdk', label: 'SDK' },
   { value: 'custom', label: 'Custom' }
 ]
+
+export const pickEmbedSource = (source, choices) => {
+  if (source === 'iframe') return choices.iframe
+  if (source === 'sdk') return choices.sdk
+  if (source === 'custom') return choices.custom
+  return undefined
+}
 
 export const EMBED_SOURCE_PANEL_ID = 'embed-source-panel'
 export const embedSourceTabId = value => `embed-source-tab-${value}`
@@ -459,8 +466,11 @@ export const InteractiveExample = ({
   const apiUrl = `https://api.microlink.io?iframe&url=${demoUrl}`
   const metadataUrl = `https://api.microlink.io?url=${demoUrl}`
   const sdkLine = `<Microlink url='${demoUrl}' />`
-  const copyText =
-    source === 'iframe' ? apiUrl : source === 'sdk' ? sdkLine : metadataUrl
+  const copyText = pickEmbedSource(source, {
+    iframe: apiUrl,
+    sdk: sdkLine,
+    custom: metadataUrl
+  })
 
   const handleCopy = () => {
     const markCopied = () => {
@@ -497,29 +507,31 @@ export const InteractiveExample = ({
         id={EMBED_SOURCE_PANEL_ID}
         aria-labelledby={embedSourceTabId(source)}
       >
-        {source === 'iframe' && (
-          <ExampleIframeFrame
-            key={`iframe-${demoUrl}`}
-            dangerouslySetInnerHTML={{ __html: iframeHtml }}
-          />
-        )}
-        {source === 'sdk' && (
-          <ExampleIframeFrame>
-            <MicrolinkCard
-              key={`sdk-${demoUrl}`}
-              url={demoUrl}
-              size='large'
-              media={['video', 'audio', 'image', 'logo']}
-              fetchData={false}
-              setData={activeDemo.data}
+        {pickEmbedSource(source, {
+          iframe: (
+            <ExampleIframeFrame
+              key={`iframe-${demoUrl}`}
+              dangerouslySetInnerHTML={{ __html: iframeHtml }}
             />
-          </ExampleIframeFrame>
-        )}
-        {source === 'custom' && (
-          <ExampleIframeFrame>
-            <HeroCard key={`custom-${demoUrl}`} data={activeDemo.data} />
-          </ExampleIframeFrame>
-        )}
+          ),
+          sdk: (
+            <ExampleIframeFrame>
+              <MicrolinkCard
+                key={`sdk-${demoUrl}`}
+                url={demoUrl}
+                size='large'
+                media={['video', 'audio', 'image', 'logo']}
+                fetchData={false}
+                setData={activeDemo.data}
+              />
+            </ExampleIframeFrame>
+          ),
+          custom: (
+            <ExampleIframeFrame>
+              <HeroCard key={`custom-${demoUrl}`} data={activeDemo.data} />
+            </ExampleIframeFrame>
+          )
+        })}
       </ExampleBody>
       <ExampleDemoSelector>
         <SegmentedControl
@@ -533,25 +545,27 @@ export const InteractiveExample = ({
       {!hideFooter && (
         <ExampleFooter>
           <ExampleFooterText>
-            {source === 'iframe' && (
-              <>
-                <strong>https://api.microlink.io?iframe&url=</strong>
-                {demoUrl}
-              </>
-            )}
-            {source === 'sdk' && (
-              <>
-                <strong>{"<Microlink url='"}</strong>
-                {demoUrl}
-                <strong>{"' />"}</strong>
-              </>
-            )}
-            {source === 'custom' && (
-              <>
-                <strong>https://api.microlink.io</strong>
-                {`?url=${demoUrl}`}
-              </>
-            )}
+            {pickEmbedSource(source, {
+              iframe: (
+                <>
+                  <strong>https://api.microlink.io?iframe&url=</strong>
+                  {demoUrl}
+                </>
+              ),
+              sdk: (
+                <>
+                  <strong>{"<Microlink url='"}</strong>
+                  {demoUrl}
+                  <strong>{"' />"}</strong>
+                </>
+              ),
+              custom: (
+                <>
+                  <strong>https://api.microlink.io</strong>
+                  {`?url=${demoUrl}`}
+                </>
+              )
+            })}
           </ExampleFooterText>
           <ExampleCopyButton
             type='button'

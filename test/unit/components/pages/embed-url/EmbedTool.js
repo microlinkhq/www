@@ -2,11 +2,18 @@ import { describe, expect, test } from 'vitest'
 
 import {
   EDITOR_PANEL_ID,
+  EDITOR_TAB_OPTIONS,
   PREVIEW_FORMATS,
+  THEME_SEGMENTS,
   cardVariantOptions,
-  editorTabId
+  editorTabId,
+  previewFormatOf,
+  useCardFromFormat
 } from '../../../../../src/components/pages/embed-url/EmbedTool'
-import { CARD_VARIANTS } from '../../../../../src/helpers/link-card'
+import {
+  CARD_VARIANTS,
+  THEME_OPTIONS
+} from '../../../../../src/helpers/link-card'
 import { renderMarkup } from '../../../../utils/render-markup'
 
 describe('EmbedTool switchers', () => {
@@ -28,9 +35,25 @@ describe('EmbedTool switchers', () => {
       'iframe',
       'card'
     ])
+    expect(previewFormatOf(false)).toBe('iframe')
+    expect(previewFormatOf(true)).toBe('card')
+    expect(useCardFromFormat('card')).toBe(true)
+    expect(useCardFromFormat('iframe')).toBe(false)
   })
 
-  test('card settings tabs get their own ids', () => {
+  test('theme segments cover every theme option', () => {
+    expect(THEME_SEGMENTS.map(segment => segment.value)).toEqual(
+      THEME_OPTIONS.map(option => option.id)
+    )
+  })
+
+  test('card settings tabs cover every editor tab', () => {
+    expect(EDITOR_TAB_OPTIONS.map(option => option.value)).toEqual([
+      'layout',
+      'frame',
+      'fonts',
+      'colors'
+    ])
     expect(editorTabId('layout')).not.toBe(editorTabId('colors'))
     expect(EDITOR_PANEL_ID).not.toContain(' ')
   })

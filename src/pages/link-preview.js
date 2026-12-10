@@ -128,7 +128,7 @@ const HeroPreviewButton = styled('button')`
   }
 `
 
-const CHIP_GROUPS = [
+export const CHIP_GROUPS = [
   { id: 'hero', label: 'Hero', variantIds: ['hero'] },
   { id: 'inline', label: 'Inline', variantIds: ['oneline', 'twitter'] },
   {
@@ -140,7 +140,7 @@ const CHIP_GROUPS = [
   { id: 'tweet', label: 'Tweet', variantIds: ['tweet'] }
 ]
 
-const CHIP_OPTIONS = CHIP_GROUPS.map(({ id, label }) => ({
+export const CHIP_OPTIONS = CHIP_GROUPS.map(({ id, label }) => ({
   value: id,
   label
 }))

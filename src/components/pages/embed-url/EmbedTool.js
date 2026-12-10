@@ -1369,7 +1369,7 @@ export const cardVariantOptions = activeVariant =>
     )
   }))
 
-const THEME_SEGMENTS = THEME_OPTIONS.map(({ id, label }) => ({
+export const THEME_SEGMENTS = THEME_OPTIONS.map(({ id, label }) => ({
   value: id,
   label
 }))
@@ -1741,7 +1741,7 @@ const EDITOR_TABS = [
   { id: 'colors', label: 'Colors', Component: ColorsTab }
 ]
 
-const EDITOR_TAB_OPTIONS = EDITOR_TABS.map(({ id, label }) => ({
+export const EDITOR_TAB_OPTIONS = EDITOR_TABS.map(({ id, label }) => ({
   value: id,
   label
 }))
@@ -1855,6 +1855,10 @@ export const PREVIEW_FORMATS = [
   { value: 'card', label: 'Card' }
 ]
 
+export const previewFormatOf = useCard => (useCard ? 'card' : 'iframe')
+
+export const useCardFromFormat = format => format === 'card'
+
 const PreviewFormatToggle = ({ useCard, setUseCard }) => (
   <Flex
     css={{
@@ -1867,8 +1871,8 @@ const PreviewFormatToggle = ({ useCard, setUseCard }) => (
     <SegmentedControl
       name='Preview format'
       options={PREVIEW_FORMATS}
-      value={useCard ? 'card' : 'iframe'}
-      onChange={format => setUseCard(format === 'card')}
+      value={previewFormatOf(useCard)}
+      onChange={format => setUseCard(useCardFromFormat(format))}
     />
     <Text
       css={theme({

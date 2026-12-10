@@ -11,6 +11,13 @@ import { renderMarkup } from '../../../../utils/render-markup'
 describe('search Playground output tabs', () => {
   const html = renderMarkup(<Playground />)
 
+  test('the output formats are json and preview', () => {
+    expect(VERTICAL_OUTPUT_TABS.map(tab => tab.value)).toEqual([
+      'json',
+      'preview'
+    ])
+  })
+
   test('switch the output through a labelled tablist', () => {
     expect(html).toMatch(
       /role="tablist"[^>]*aria-label="Output format"|aria-label="Output format"[^>]*role="tablist"/

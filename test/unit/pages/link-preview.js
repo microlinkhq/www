@@ -1,7 +1,10 @@
 import React from 'react'
-import { vi } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
-import LinkPreviewPage from '../../../src/pages/link-preview'
+import LinkPreviewPage, {
+  CHIP_GROUPS,
+  CHIP_OPTIONS
+} from '../../../src/pages/link-preview'
 import { findDemoLinkById } from '../../../src/helpers/demo-links'
 import { describeUrlFormDemo } from '../../utils/url-form-demo'
 
@@ -41,6 +44,14 @@ vi.mock('components/patterns/ToolPlayground', () => ({
 vi.mock('components/hook/use-healthcheck', () => ({
   useHealthcheck: () => ({ meta: { p95_pretty: '1s', avg_pretty: '1s' } })
 }))
+
+describe('link-preview preview style chips', () => {
+  test('one segmented option per chip group', () => {
+    expect(CHIP_OPTIONS.map(option => option.value)).toEqual(
+      CHIP_GROUPS.map(group => group.id)
+    )
+  })
+})
 
 describeUrlFormDemo({
   name: '/link-preview hero',

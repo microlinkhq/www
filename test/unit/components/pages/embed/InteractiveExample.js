@@ -6,7 +6,9 @@ import {
   EMBED_SOURCES,
   EMBED_SOURCE_PANEL_ID,
   InteractiveExample,
-  embedSourceTabId
+  demoById,
+  embedSourceTabId,
+  pickEmbedSource
 } from '../../../../../src/components/pages/embed/InteractiveExample'
 import { renderMarkup } from '../../../../utils/render-markup'
 
@@ -17,6 +19,14 @@ const buttonsWith = (html, role) =>
 
 describe('embed InteractiveExample', () => {
   const html = renderMarkup(<InteractiveExample />)
+
+  test('the source options are iframe, sdk, and custom', () => {
+    expect(EMBED_SOURCES.map(source => source.value)).toEqual([
+      'iframe',
+      'sdk',
+      'custom'
+    ])
+  })
 
   test('the source is a tablist driving one panel', () => {
     expect(html).toContain('aria-label="Embed source"')
@@ -33,6 +43,32 @@ describe('embed InteractiveExample', () => {
         )}"`
       )
     )
+  })
+
+  test.each([
+    ['iframe', { iframe: 'a', sdk: 'b', custom: 'c' }, 'a'],
+    ['sdk', { iframe: 'a', sdk: 'b', custom: 'c' }, 'b'],
+    ['custom', { iframe: 'a', sdk: 'b', custom: 'c' }, 'c'],
+    ['other', { iframe: 'a', sdk: 'b', custom: 'c' }, undefined]
+  ])(
+    'pickEmbedSource(%s) returns that source choice',
+    (source, choices, expected) => {
+      expect(pickEmbedSource(source, choices)).toBe(expected)
+    }
+  )
+
+  test('the example URL options match every hero demo', () => {
+    expect(DEMO_OPTIONS.map(option => option.value)).toEqual([
+      'ted',
+      'soundcloud',
+      'producthunt',
+      'spotify',
+      'vimeo',
+      'youtube'
+    ])
+    DEMO_OPTIONS.forEach(option => {
+      expect(demoById(option.value).id).toBe(option.value)
+    })
   })
 
   test('the example URL is one radio group with the first demo checked', () => {
