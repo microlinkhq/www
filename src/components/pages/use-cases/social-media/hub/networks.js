@@ -112,8 +112,8 @@ export const NETWORKS = [
 export const DELETED_POSTS = {
   title: 'A deleted post is not an error',
   paragraphs: [
-    'When a post is deleted, made private or the URL is mistyped, the network serves a generic page and the request still succeeds. The response comes back with the post fields empty, or with a placeholder title such as "Video currently unavailable".',
-    'Before you render or store a result, check a field that every live result of that kind has. Posts and videos always have author and date. Profiles and company pages have no date: a missing Instagram profile comes back from the login page, with a URL ending in /accounts/login/, and a missing LinkedIn profile comes back titled "Profile Not Found | LinkedIn" with no author. A live LinkedIn job posting has no author either, so check its title: a missing posting comes back titled just "LinkedIn".',
+    'When a post is deleted, made private or the URL is mistyped, the network serves a generic page and the request still succeeds. The response comes back with the post fields empty, or with a placeholder title such as "- YouTube" or "TikTok - Make Your Day".',
+    'Before you render or store a result, check a field that every live result of that kind has. Posts and videos always have an author, so check author: a missing TikTok video can still return a date, read from its ID. Profiles and company pages have no date: a missing Instagram profile comes back from the login page, with a URL ending in /accounts/login/, and a missing LinkedIn profile comes back titled "Profile Not Found | LinkedIn" with no author. A live LinkedIn job posting has no author either, so check its title: a missing posting comes back titled just "LinkedIn".',
     'The free tools run on the same API: the [embed code tool](/tools/embed-url) for any post, the [video downloader](/tools/video-downloader) for the MP4 of an X post, the [tweet screenshot tool](/tools/tweet-screenshot) for a PNG of one, and the [sharing debugger](/tools/sharing-debugger) to preview how a link unfurls.'
   ]
 }
