@@ -13,9 +13,10 @@ const PDF_SCALE = 1.2
 const pdfOptions = url =>
   SCALED_URLS.includes(url) ? { pdf: true, scale: PDF_SCALE } : { pdf: true }
 
-export const pdfQuery = url =>
-  `url=${encodeURIComponent(url)}&pdf` +
-  (SCALED_URLS.includes(url) ? `&scale=${PDF_SCALE}` : '')
+export const pdfQuery = url => {
+  const { scale } = pdfOptions(url)
+  return `url=${encodeURIComponent(url)}&pdf` + (scale ? `&scale=${scale}` : '')
+}
 
 export const useFetchPdf = ({
   onRequestTiming,
