@@ -3,7 +3,8 @@ export {
   FaqSection,
   ProviderSubtool,
   providerHead,
-  embedBreadcrumb
+  embedBreadcrumb,
+  faqStructured
 } from './ProviderSubtool'
 export { default as WhyChoose } from './WhyChoose'
 export { default as EmbedApi } from './EmbedApi'

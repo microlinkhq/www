@@ -127,6 +127,16 @@ export const FaqSection = ({ questions }) => (
 
 // Breadcrumb trail (Home › Tools › Embed URL › Provider) shared by every
 // embed-url subtool page so the BreadcrumbList schema stays consistent.
+export const faqStructured = questions => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: questions.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer }
+  }))
+})
+
 export const embedBreadcrumb = ({ name, slug }) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -222,15 +232,7 @@ export const providerHead = ({
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} requests per day`
         }
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faq.map(({ question, answer }) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: { '@type': 'Answer', text: answer }
-        }))
-      },
+      faqStructured(faq),
       embedBreadcrumb({ name: name || metaTitle.split(': ')[0], slug })
     ]}
   />

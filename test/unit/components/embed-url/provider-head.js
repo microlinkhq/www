@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
 
-import { providerHead } from '../../../../src/components/pages/embed-url/ProviderSubtool'
+import {
+  faqStructured,
+  providerHead
+} from '../../../../src/components/pages/embed-url/ProviderSubtool'
 
 vi.mock('styles/main.scss', () => ({}))
 
@@ -34,5 +37,31 @@ describe('providerHead', () => {
 
   it('uses the text before the colon when the provider name is omitted', () => {
     expect(breadcrumbName({})).toBe('hearthis.at Embed Code Generator')
+  })
+})
+
+describe('faqStructured', () => {
+  it('turns visible questions into FAQPage entries in order', () => {
+    expect(
+      faqStructured([
+        { question: 'Is it free?', answer: 'Yes.' },
+        { question: 'Does it autoplay?', answer: 'Muted.' }
+      ])
+    ).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Is it free?',
+          acceptedAnswer: { '@type': 'Answer', text: 'Yes.' }
+        },
+        {
+          '@type': 'Question',
+          name: 'Does it autoplay?',
+          acceptedAnswer: { '@type': 'Answer', text: 'Muted.' }
+        }
+      ]
+    })
   })
 })

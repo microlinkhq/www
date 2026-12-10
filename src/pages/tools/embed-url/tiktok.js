@@ -19,6 +19,7 @@ import {
   FaqSection,
   WhyChoose,
   embedBreadcrumb,
+  faqStructured,
   embedRobots
 } from 'components/pages/embed-url'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
@@ -185,15 +186,7 @@ export const Head = () => (
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} requests per day`
         }
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: FAQ_QUESTIONS.map(({ question, answer }) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: { '@type': 'Answer', text: answer }
-        }))
-      },
+      faqStructured(FAQ_QUESTIONS),
       embedBreadcrumb({ name: 'TikTok', slug: 'tiktok' })
     ]}
   />
