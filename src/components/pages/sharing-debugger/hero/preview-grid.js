@@ -3,6 +3,7 @@ import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Caps from 'components/elements/Caps'
 import { PREVIEWS } from 'components/pages/sharing-debugger/preview'
+import { PREVIEW_PANEL_ID, platformTabId } from './platform-tabs'
 
 export const PreviewGrid = ({ selectedPlatform, metadata }) => {
   const platforms =
@@ -10,15 +11,14 @@ export const PreviewGrid = ({ selectedPlatform, metadata }) => {
       ? Object.entries(PREVIEWS).filter(([key, value]) => value.component)
       : [[selectedPlatform, PREVIEWS[selectedPlatform]]]
 
-  const activeTabId = `sharing-debugger-tab-${selectedPlatform}`
   const isAll = selectedPlatform === 'all'
 
   return (
     <Box
       as='section'
-      id='preview'
+      id={PREVIEW_PANEL_ID}
       role='tabpanel'
-      aria-labelledby={activeTabId}
+      aria-labelledby={platformTabId(selectedPlatform)}
       tabIndex={0}
       css={theme({
         width: '100%',

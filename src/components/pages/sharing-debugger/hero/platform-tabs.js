@@ -1,86 +1,52 @@
 import React, { createElement } from 'react'
+import styled from 'styled-components'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
-import Tooltip from 'components/patterns/Tooltip/Tooltip'
+import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 import { PREVIEWS } from 'components/pages/sharing-debugger/preview'
+import { visuallyHiddenCss } from 'helpers/visually-hidden'
+
+const PLATFORM_ICON_SIZE = '18px'
+
+const PlatformName = styled.span(props => ({
+  '&&': visuallyHiddenCss(props)
+}))
+
+const PlatformIcon = ({ icon, name }) => (
+  <Box
+    as='span'
+    title={name}
+    aria-hidden='true'
+    css={theme({ display: 'flex', alignItems: 'center' })}
+  >
+    {createElement(icon, { size: PLATFORM_ICON_SIZE })}
+  </Box>
+)
+
+export const PLATFORM_OPTIONS = Object.entries(PREVIEWS).map(
+  ([key, { icon, name }]) => ({
+    value: key,
+    icon: <PlatformIcon icon={icon} name={name} />,
+    label: <PlatformName>{name}</PlatformName>
+  })
+)
+
+export const platformTabId = key => `sharing-debugger-tab-${key}`
+
+export const PREVIEW_PANEL_ID = 'preview'
+
+const previewPanelId = () => PREVIEW_PANEL_ID
 
 export const PlatformTabs = ({ selectedPlatform, setSelectedPlatform }) => (
   <Flex id='providers' css={theme({ justifyContent: 'center', mb: 3 })}>
-    <Flex
-      as='div'
-      role='tablist'
-      aria-label='Preview platforms'
-      css={theme({
-        gap: 2,
-        flexWrap: 'wrap',
-        justifyContent: 'center'
-      })}
-    >
-      {Object.entries(PREVIEWS).map(([key, { icon, name }]) => {
-        const isActive = selectedPlatform === key
-        return (
-          <Tooltip
-            key={key}
-            type='pointer'
-            tabIndex={-1}
-            tooltipsOpts={{
-              interactive: false,
-              hideOnClick: true
-            }}
-            content={<Tooltip.Content>{name}</Tooltip.Content>}
-            css={theme({
-              display: 'flex',
-              alignItems: 'center'
-            })}
-          >
-            <Box
-              as='button'
-              id={`sharing-debugger-tab-${key}`}
-              type='button'
-              role='tab'
-              aria-label={name}
-              aria-selected={isActive}
-              aria-controls={`sharing-debugger-panel-${key}`}
-              onClick={() => setSelectedPlatform(key)}
-              css={theme({
-                alignItems: 'center',
-                display: 'flex',
-                justifyContent: 'center',
-                minHeight: '44px',
-                minWidth: '44px',
-                p: 2,
-                border: 1,
-                borderColor: isActive ? 'black' : 'black10',
-                borderRadius: 2,
-                bg: isActive ? 'black' : 'white',
-                color: isActive ? 'white' : 'black70',
-                cursor: 'pointer',
-                _hover: {
-                  color: isActive ? 'white' : 'black',
-                  borderColor: isActive ? 'black' : 'black30'
-                },
-                _focusVisible: {
-                  outline: '2px solid',
-                  outlineColor: 'link',
-                  outlineOffset: '2px'
-                }
-              })}
-            >
-              <Box
-                as='span'
-                aria-hidden='true'
-                css={theme({
-                  display: 'flex',
-                  alignItems: 'center'
-                })}
-              >
-                {createElement(icon, { size: '18px' })}
-              </Box>
-            </Box>
-          </Tooltip>
-        )
-      })}
-    </Flex>
+    <SegmentedTabs
+      label='Preview platforms'
+      options={PLATFORM_OPTIONS}
+      value={selectedPlatform}
+      onChange={setSelectedPlatform}
+      tabId={platformTabId}
+      panelId={previewPanelId}
+    />
   </Flex>
 )
