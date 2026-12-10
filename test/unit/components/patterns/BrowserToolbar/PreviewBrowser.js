@@ -92,6 +92,7 @@ describe('PreviewBrowser', () => {
       [SAVED.url, { queryUrl: SAVED.url, syncQuery: false, skipCache: true }]
     ])
     expect(events).toEqual([])
+    expect(page.text()).not.toContain('Response details')
   })
 
   test('a deep link moves the address bar to its URL without a second request', async () => {
@@ -214,6 +215,44 @@ describe('PreviewBrowser', () => {
     ])
   })
 
+  test('ArrowUp from a picked entry moves to the one above it', async () => {
+    vi.useFakeTimers()
+    const { onSubmit } = await mount()
+    await typeDraft('example.com')
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    await typeDraft('example.org')
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    await page.focus(input())
+    await page.press(input(), 'ArrowDown')
+    await page.press(input(), 'ArrowDown')
+    await page.press(input(), 'ArrowUp')
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    expect(submitted(onSubmit).at(-1)).toBe('https://example.org')
+  })
+
+  test('focusing the field again forgets the entry the arrows picked', async () => {
+    vi.useFakeTimers()
+    const { onSubmit } = await mount()
+    await typeDraft('example.com')
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    await page.focus(input())
+    await page.press(input(), 'ArrowDown')
+    await page.press(input(), 'ArrowDown')
+    await page.blur(input())
+    await page.wait(BLUR_MS)
+    await page.focus(input())
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    expect(submitted(onSubmit)).toEqual([
+      'https://example.com',
+      'https://example.com'
+    ])
+  })
+
   test('typing after an arrow key submits what was typed', async () => {
     vi.useFakeTimers()
     const { onSubmit } = await mount()
@@ -259,6 +298,8 @@ describe('PreviewBrowser', () => {
     await clickOn(footerNode)
     expect(listbox()).toHaveLength(1)
     await clickOn(input())
+    expect(listbox()).toHaveLength(1)
+    await clickOn(listbox()[0])
     expect(listbox()).toHaveLength(1)
     await clickOn(frame)
     expect(listbox()).toHaveLength(0)

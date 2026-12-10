@@ -41,6 +41,14 @@ describe('ApiFooter', () => {
     expect(page.byLabel('Copy API URL')).toBeDefined()
   })
 
+  test('leaving the page right after a copy leaves no timer behind', async () => {
+    vi.stubGlobal('__copyText', async () => true)
+    page = await mountInFakeDom(<ApiFooter apiUrl={API_URL} product='pdf' />)
+    await copy()
+    await page.unmount()
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
   test('a copy that fails does not claim it copied', async () => {
     vi.stubGlobal('__copyText', async () => false)
     page = await mountInFakeDom(<ApiFooter apiUrl={API_URL} product='pdf' />)

@@ -118,6 +118,14 @@ describe('metadata hero', () => {
     expect(page.text()).not.toContain('Response details')
   })
 
+  test('a 200 without a JSON body keeps the preview and asks again for details', async () => {
+    await enter(OTHER_URL)
+    await act(async () => requests[0].succeedWithoutBody())
+    expect(page.text()).toContain(LABEL)
+    await page.click(page.byLabel('Show nerd stats'))
+    expect(requests).toHaveLength(2)
+  })
+
   test('arrow keys and Enter pick a URL from the history', async () => {
     await page.focus(input())
     await page.press(input(), 'ArrowDown')

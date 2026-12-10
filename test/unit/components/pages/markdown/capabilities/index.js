@@ -450,3 +450,17 @@ test.each([
     '<p>second page</p>'
   ])
 })
+
+test('a click in the viewer leaves the field, a click on the field does not', async () => {
+  const ancestors = node => (node ? [node, ...ancestors(node.parentNode)] : [])
+  const viewer = ancestors(input()).find(node => page.props(node).onClick)
+  const clickOn = target =>
+    act(async () => page.props(viewer).onClick({ target }))
+
+  await page.focus(input())
+  await page.type(input(), 'example.com/a?b=1')
+  await clickOn(input())
+  expect(input().value).toBe('example.com/a?b=1')
+  await clickOn(viewer)
+  expect(input().value).toBe('example.com/a')
+})

@@ -176,7 +176,6 @@ export const useBrowserNavigation = ({
       submitUrl(e.target.value)
     }
     if (e.key === 'Escape') {
-      setActiveIndex(-1)
       leaveField()
       discardDraft()
     }
