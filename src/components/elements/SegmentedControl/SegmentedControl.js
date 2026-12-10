@@ -148,11 +148,15 @@ export const revealSelectedSegment = strip => {
   })
 }
 
-const ScrollingStrip = ({ value, children, ...props }) => {
-  const stripRef = useRef(null)
+export const useRevealSelected = (stripRef, value) => {
   useEffect(() => {
     revealSelectedSegment(stripRef.current)
-  }, [value])
+  }, [stripRef, value])
+}
+
+const ScrollingStrip = ({ value, children, ...props }) => {
+  const stripRef = useRef(null)
+  useRevealSelected(stripRef, value)
 
   return (
     <FadeBackgroundHorizontalProvider

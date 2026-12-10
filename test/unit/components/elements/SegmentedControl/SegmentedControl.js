@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { act, createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { ServerStyleSheet, ThemeProvider } from 'styled-components'
 import { afterEach, describe, expect, test, vi } from 'vitest'
@@ -8,9 +8,11 @@ import {
   SegmentedTabs,
   handleSegmentKeyDown,
   nextSegmentIndex,
-  revealSelectedSegment
+  revealSelectedSegment,
+  useRevealSelected
 } from '../../../../../src/components/elements/SegmentedControl/SegmentedControl'
 import { renderMarkup } from '../../../../utils/render-markup'
+import { createHeadlessRoot } from '../../../../utils/headless-root'
 
 const cssOf = element => {
   const sheet = new ServerStyleSheet()
@@ -313,5 +315,34 @@ describe('scrollable SegmentedControl', () => {
     expect(
       buttonsOf(html).map(tag => tag.includes('aria-checked="true"'))
     ).toEqual([false, true, false])
+  })
+})
+
+describe('useRevealSelected', () => {
+  test('scrolls again each time the selection changes, and only then', async () => {
+    const { strip, scrolls } = stripOf({
+      scrollWidth: 600,
+      clientWidth: 300,
+      tab: { offsetLeft: 400, offsetWidth: 100 }
+    })
+    const stripRef = { current: strip }
+    const Probe = ({ value }) => {
+      useRevealSelected(stripRef, value)
+      return null
+    }
+    const root = createHeadlessRoot({
+      window: { matchMedia: () => ({ matches: false }) }
+    })
+    try {
+      const render = value =>
+        act(async () => root.render(createElement(Probe, { value })))
+      await render('png')
+      await render('png')
+      await render('jpeg')
+      expect(scrolls).toHaveLength(2)
+    } finally {
+      await act(async () => root.unmount())
+      vi.unstubAllGlobals()
+    }
   })
 })

@@ -34,14 +34,20 @@ describe('MultiCodeEditor', () => {
   test('lets the language row scroll when it is wider than the header', () => {
     const sheet = new ServerStyleSheet()
     try {
-      renderToStaticMarkup(
+      const html = renderToStaticMarkup(
         sheet.collectStyles(
           <ThemeProvider theme={themeSpec}>
             <MultiCodeEditor languages={LANGUAGES} />
           </ThemeProvider>
         )
       )
-      expect(sheet.getStyleTags()).toContain('overflow-x:auto')
+      const css = sheet.getStyleTags()
+      const [group] = html.match(/<div[^>]*role="radiogroup"[^>]*>/)
+      const [, classes] = group.match(/class="([^"]+)"/)
+      const scrolls = classes
+        .split(' ')
+        .some(name => new RegExp(`\\.${name}\\{[^}]*overflow-x:auto`).test(css))
+      expect(scrolls).toBe(true)
     } finally {
       sheet.seal()
     }
