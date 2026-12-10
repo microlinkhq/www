@@ -10,6 +10,8 @@ import { SCALED_URLS } from './history'
 
 const PDF_SCALE = 1.2
 
+export const pdfSnippet = url => buildSdkQuery(url, pdfOptions(url))
+
 const pdfOptions = url =>
   SCALED_URLS.includes(url) ? { pdf: true, scale: PDF_SCALE } : { pdf: true }
 
@@ -62,7 +64,6 @@ export const useFetchPdf = ({
         if (data) {
           setNerdStats({
             stats: extractNerdStats(res.headers),
-            query: buildSdkQuery(url, pdfOptions(url)),
             response: JSON.stringify(data, null, 2)
           })
         }

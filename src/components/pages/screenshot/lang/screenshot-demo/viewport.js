@@ -3,7 +3,7 @@ import styled from 'styled-components'
 import { colors, theme } from 'theme'
 import Box from 'components/elements/Box'
 import { ErrorModal } from 'components/patterns/ApiError/ErrorModal'
-import NerdStatsOverlay from 'components/patterns/NerdStats/NerdStats'
+import { BrowserDetails } from 'components/patterns/BrowserToolbar/BrowserDetails'
 import { rotate, dash } from 'components/keyframes'
 import { clearLoadingForAwaitedAsset } from 'components/hook/clear-loading-for-awaited-asset'
 import { SavedLabel } from 'components/patterns/SavedLabel'
@@ -41,7 +41,7 @@ export const Viewport = ({
   hasImageRef,
   awaitingSrcRef,
   isSaved,
-  showNerdStats,
+  details,
   nerdStats,
   nerdQuery,
   nerdResponse,
@@ -97,13 +97,12 @@ export const Viewport = ({
         </Spinner>
       </ScreenshotOverlay>
     )}
-    {showNerdStats && nerdStats && (
-      <NerdStatsOverlay
-        stats={nerdStats}
-        mqlQuery={nerdQuery}
-        responseData={nerdResponse}
-      />
-    )}
+    <BrowserDetails
+      {...details}
+      stats={nerdStats}
+      query={nerdQuery}
+      response={nerdResponse}
+    />
     {error && (
       <ErrorModal
         error={error}

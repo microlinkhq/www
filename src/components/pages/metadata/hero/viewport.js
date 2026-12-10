@@ -2,7 +2,7 @@ import React, { useRef } from 'react'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import { ErrorModal } from 'components/patterns/ApiError/ErrorModal'
-import NerdStatsOverlay from 'components/patterns/NerdStats/NerdStats'
+import { BrowserDetails } from 'components/patterns/BrowserToolbar/BrowserDetails'
 import { useErrorModalFocus } from 'components/hook/use-error-modal-focus'
 import { MetadataPreview } from './preview'
 
@@ -10,8 +10,9 @@ export const Viewport = ({
   metaData,
   isSaved,
   isLoading,
-  showNerdStats,
+  details,
   nerdStats,
+  sdkSnippet,
   error,
   setError
 }) => {
@@ -31,13 +32,12 @@ export const Viewport = ({
         isSaved={isSaved}
         isLoading={isLoading}
       />
-      {showNerdStats && nerdStats && (
-        <NerdStatsOverlay
-          stats={nerdStats.stats}
-          mqlQuery={nerdStats.query}
-          responseData={nerdStats.response}
-        />
-      )}
+      <BrowserDetails
+        {...details}
+        stats={nerdStats?.stats}
+        query={sdkSnippet}
+        response={nerdStats?.response}
+      />
       {error && (
         <ErrorModal
           error={error}

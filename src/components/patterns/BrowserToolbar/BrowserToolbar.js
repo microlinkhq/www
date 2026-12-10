@@ -4,7 +4,7 @@ import { fontSizes, radii, theme } from 'theme'
 import Flex from 'components/elements/Flex'
 import { AddressBar } from './AddressBar'
 import { NavButtons } from './NavButtons'
-import { NerdButton } from './NerdButton'
+import { BrowserTabs } from './BrowserTabs'
 
 const BrowserHeader = styled(Flex)`
   ${theme({
@@ -16,7 +16,7 @@ const BrowserHeader = styled(Flex)`
     flexShrink: 0,
     minWidth: 0,
     position: 'relative',
-    zIndex: 2,
+    zIndex: 3,
     borderBottom: 1,
     borderBottomColor: 'black05'
   })};
@@ -38,30 +38,37 @@ export const BrowserToolbar = ({
   history,
   activeIndex,
   handleHistoryClick,
-  showNerdStats,
-  handleNerdClick
+  tabsId,
+  activeTab,
+  handleTabChange
 }) => (
-  <BrowserHeader>
-    <NavButtons
-      navIndex={navIndex}
-      navStack={navStack}
-      handleBack={handleBack}
-      handleForward={handleForward}
-      outlineOffset={radii[1]}
+  <>
+    <BrowserTabs
+      tabsId={tabsId}
+      activeTab={activeTab}
+      handleTabChange={handleTabChange}
     />
-    <AddressBar
-      ui={ui}
-      inputRef={inputRef}
-      displayValue={displayValue}
-      handleChange={handleChange}
-      handlePaste={handlePaste}
-      handleFocus={handleFocus}
-      handleBlur={handleBlur}
-      handleKeyDown={handleKeyDown}
-      history={history}
-      activeIndex={activeIndex}
-      handleHistoryClick={handleHistoryClick}
-    />
-    <NerdButton active={showNerdStats} onClick={handleNerdClick} />
-  </BrowserHeader>
+    <BrowserHeader>
+      <NavButtons
+        navIndex={navIndex}
+        navStack={navStack}
+        handleBack={handleBack}
+        handleForward={handleForward}
+        outlineOffset={radii[1]}
+      />
+      <AddressBar
+        ui={ui}
+        inputRef={inputRef}
+        displayValue={displayValue}
+        handleChange={handleChange}
+        handlePaste={handlePaste}
+        handleFocus={handleFocus}
+        handleBlur={handleBlur}
+        handleKeyDown={handleKeyDown}
+        history={history}
+        activeIndex={activeIndex}
+        handleHistoryClick={handleHistoryClick}
+      />
+    </BrowserHeader>
+  </>
 )

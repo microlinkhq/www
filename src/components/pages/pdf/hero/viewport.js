@@ -5,7 +5,7 @@ import Box from 'components/elements/Box'
 import PdfViewer from 'components/elements/PdfViewer/PdfViewer'
 import { rotate, dash } from 'components/keyframes'
 import { clearLoadingForAwaitedAsset } from 'components/hook/clear-loading-for-awaited-asset'
-import NerdStatsOverlay from 'components/patterns/NerdStats/NerdStats'
+import { BrowserDetails } from 'components/patterns/BrowserToolbar/BrowserDetails'
 import { SavedLabel } from 'components/patterns/SavedLabel'
 import { ErrorModal } from './error-modal'
 
@@ -82,8 +82,9 @@ export const Viewport = ({
   awaitingSrcRef,
   setIsLoading,
   isLoading,
-  showNerdStats,
+  details,
   nerdStats,
+  sdkSnippet,
   error,
   setError
 }) => {
@@ -161,13 +162,12 @@ export const Viewport = ({
           </Spinner>
         </PdfOverlay>
       )}
-      {showNerdStats && nerdStats && (
-        <NerdStatsOverlay
-          stats={nerdStats.stats}
-          mqlQuery={nerdStats.query}
-          responseData={nerdStats.response}
-        />
-      )}
+      <BrowserDetails
+        {...details}
+        stats={nerdStats?.stats}
+        query={sdkSnippet}
+        response={nerdStats?.response}
+      />
       {error && <ErrorModal error={error} setError={setError} />}
     </Box>
   )

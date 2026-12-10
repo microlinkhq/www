@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import {
   addToHistory,
   handleProtocolPaste,
@@ -9,6 +9,7 @@ import {
   toNavigableUrl
 } from 'helpers/browser-address'
 import { API_FOOTER_CLASS } from 'components/patterns/BrowserToolbar/BrowserWindow'
+import { BROWSER_TAB, tabNeedsResponse } from 'helpers/browser-tabs'
 import { useAttractPulse } from './use-attract-pulse'
 import { useDemoUi } from './use-demo-ui'
 
@@ -30,6 +31,8 @@ export const useBrowserNavigation = ({
   const [navIndex, setNavIndex] = useState(0)
   const [activeIndex, setActiveIndex] = useState(-1)
   const [followedUrl, setFollowedUrl] = useState()
+  const [activeTab, setActiveTab] = useState(BROWSER_TAB)
+  const tabsId = useId()
   const inputRef = useRef(null)
   const skipBlurRef = useRef(false)
   const blurTimerRef = useRef(null)
@@ -39,13 +42,11 @@ export const useBrowserNavigation = ({
     isPulsing,
     isFocused,
     hasInteracted,
-    showNerdStats,
     setIsGlowing,
     setIsAttractMode,
     setIsPulsing,
     setIsFocused,
-    setHasInteracted,
-    setShowNerdStats
+    setHasInteracted
   } = useDemoUi()
 
   const followTarget = followUrl ? toNavigableUrl(followUrl) : ''
@@ -62,6 +63,7 @@ export const useBrowserNavigation = ({
   useEffect(() => () => clearTimeout(blurTimerRef.current), [])
 
   const currentUrl = navStack[navIndex]
+  const showsResponse = tabNeedsResponse(activeTab)
 
   const stopAttract = () => {
     setIsGlowing(false)
@@ -87,11 +89,14 @@ export const useBrowserNavigation = ({
     setIsFocused(false)
     const nextStack = pushToStack(navStack, navIndex, normalized)
     setInputUrl(normalized)
-    setShowNerdStats(false)
     setHistory(entries => addToHistory(entries, normalized))
     setNavStack(nextStack)
     setNavIndex(nextStack.length - 1)
-    load(normalized, { track: true, ...loadOptions })
+    load(normalized, {
+      track: true,
+      needsResponseDetails: showsResponse,
+      ...loadOptions
+    })
   }
 
   const goTo = nextIndex => {
@@ -100,8 +105,7 @@ export const useBrowserNavigation = ({
     const url = navStack[nextIndex]
     setNavIndex(nextIndex)
     setInputUrl(url)
-    setShowNerdStats(false)
-    load(url)
+    load(url, { needsResponseDetails: showsResponse })
   }
 
   const handleBack = () => {
@@ -183,21 +187,23 @@ export const useBrowserNavigation = ({
     }
   }
 
-  const handleNerdClick = () => {
+  const handleTabChange = tab => {
     leaveField()
     stopAttract()
 
+    const needsResponseDetails = tabNeedsResponse(tab)
     const draft = toNavigableUrl(inputUrl)
     if (draft && draft !== currentUrl) {
-      submitUrl(draft, { needsResponseDetails: true })
+      submitUrl(draft, { needsResponseDetails })
     } else {
       discardDraft()
-      if (!showNerdStats && !hasNerdStats && !detailsPending) {
-        load(currentUrl, { needsResponseDetails: true })
+      const opensResponse = needsResponseDetails && !showsResponse
+      if (opensResponse && !hasNerdStats && !detailsPending) {
+        load(currentUrl, { needsResponseDetails })
       }
     }
 
-    setShowNerdStats(!showNerdStats)
+    setActiveTab(tab)
   }
 
   const handleWindowClick = e => {
@@ -206,7 +212,7 @@ export const useBrowserNavigation = ({
 
   return {
     currentUrl,
-    showNerdStats,
+    details: { tabsId, activeTab, isLoading: detailsPending },
     handleWindowClick,
     toolbar: {
       navIndex,
@@ -226,8 +232,9 @@ export const useBrowserNavigation = ({
       history,
       activeIndex,
       handleHistoryClick,
-      showNerdStats,
-      handleNerdClick
+      tabsId,
+      activeTab,
+      handleTabChange
     }
   }
 }

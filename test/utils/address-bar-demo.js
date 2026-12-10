@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { stubApiRequests } from './api-requests'
 import { mountInFakeDom } from './fake-dom'
 import { renderMarkup } from './render-markup'
+import { browserTab } from './browser-tabs'
 
 const LABEL = 'Saved example'
 const LONGEST_OLD_DELAY_MS = 120000
@@ -172,7 +173,7 @@ export const describeAddressBarDemo = ({
       await page.type(input(), 'example.org')
       await page.press(input(), 'Enter')
       await page.wait(BLUR_MS)
-      await page.click(page.byLabel('Show nerd stats'))
+      await page.click(browserTab(page, 'Headers'))
       expect(requests).toHaveLength(2)
       expect(page.text()).not.toContain('example.com/a')
     })

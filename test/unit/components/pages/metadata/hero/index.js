@@ -5,6 +5,7 @@ import { Hero } from '../../../../../../src/components/pages/metadata/hero'
 import { SAVED_METADATA } from '../../../../../../src/helpers/saved-metadata'
 import { stubApiRequests } from '../../../../../utils/api-requests'
 import { mountInFakeDom } from '../../../../../utils/fake-dom'
+import { browserTab } from '../../../../../utils/browser-tabs'
 
 vi.mock('helpers/api-fetch', () => ({
   fetchApi: (...args) => globalThis.__fetchApi(...args)
@@ -13,9 +14,9 @@ vi.mock('helpers/gtag', () => ({ trackEvent: () => {} }))
 vi.mock('components/pages/metadata/hero/intro', () => ({
   HeroIntro: () => null
 }))
-vi.mock('components/patterns/NerdStats/NerdStats', async importOriginal => ({
-  ...(await importOriginal()),
-  default: ({ mqlQuery }) => `Response details ${mqlQuery}`
+vi.mock('components/patterns/BrowserToolbar/BrowserDetails', () => ({
+  BrowserDetails: ({ activeTab, stats, query }) =>
+    activeTab !== 'browser' && stats ? `Response details ${query}` : null
 }))
 
 const LABEL = 'Saved example'
@@ -96,16 +97,16 @@ describe('metadata hero', () => {
     expect(urls()).toEqual([SAVED_METADATA.url])
   })
 
-  test('the first nerd stats click requests the shown URL once', async () => {
-    await page.click(page.byLabel('Show nerd stats'))
+  test('the first Headers tab click requests the shown URL once', async () => {
+    await page.click(browserTab(page, 'Headers'))
     expect(urls()).toEqual([SAVED_METADATA.url])
     await act(async () => requests[0].succeed(LIVE_DATA))
     expect(page.text()).toContain('Response details')
     expect(page.text()).toContain("microlink.metadata('https://microlink.io/'")
     expect(page.text()).toContain('palette: true')
 
-    await page.click(page.byLabel('Hide nerd stats'))
-    await page.click(page.byLabel('Show nerd stats'))
+    await page.click(browserTab(page, 'Browser'))
+    await page.click(browserTab(page, 'Headers'))
     expect(requests).toHaveLength(1)
   })
 
@@ -113,7 +114,7 @@ describe('metadata hero', () => {
     await enter(OTHER_URL)
     await act(async () => requests[0].succeed(LIVE_DATA))
     await enter('https://example.org')
-    await page.click(page.byLabel('Show nerd stats'))
+    await page.click(browserTab(page, 'Headers'))
     expect(requests).toHaveLength(2)
     expect(page.text()).not.toContain('Response details')
   })
@@ -122,7 +123,7 @@ describe('metadata hero', () => {
     await enter(OTHER_URL)
     await act(async () => requests[0].succeedWithoutBody())
     expect(page.text()).toContain(LABEL)
-    await page.click(page.byLabel('Show nerd stats'))
+    await page.click(browserTab(page, 'Headers'))
     expect(requests).toHaveLength(2)
   })
 

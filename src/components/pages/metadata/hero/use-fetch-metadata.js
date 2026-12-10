@@ -9,6 +9,8 @@ import { trackEvent } from 'helpers/gtag'
 
 const SDK_OPTIONS = { palette: true }
 
+export const metadataSnippet = url => buildSdkQuery(url, SDK_OPTIONS)
+
 export const metadataQuery = url =>
   `url=${encodeURIComponent(url)}&palette&video&audio`
 
@@ -54,7 +56,6 @@ export const useFetchMetadata = ({
           setMetaData(data)
           setNerdStats({
             stats: extractNerdStats(res.headers),
-            query: buildSdkQuery(url, SDK_OPTIONS),
             response: JSON.stringify(data, null, 2)
           })
           onUrlChange?.(url)

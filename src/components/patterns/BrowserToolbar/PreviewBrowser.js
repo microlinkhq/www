@@ -1,16 +1,17 @@
-import React from 'react'
+import React, { useMemo, useState } from 'react'
 import styled from 'styled-components'
 import { theme, transition } from 'theme'
 import Box from 'components/elements/Box'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { useQueryState } from 'components/hook/use-query-state'
-import NerdStatsOverlay, {
+import {
   buildSdkQuery,
   extractNerdStats
 } from 'components/patterns/NerdStats/NerdStats'
 import { SavedLabel } from 'components/patterns/SavedLabel'
 import { trackEvent } from 'helpers/gtag'
 import { ApiFooter } from './ApiFooter'
+import { BrowserDetails } from './BrowserDetails'
 import { BrowserToolbar } from './BrowserToolbar'
 import { BrowserWindow } from './BrowserWindow'
 
@@ -46,10 +47,13 @@ export const PreviewBrowser = ({
   children
 }) => {
   const nerdStats = isLoading ? null : extractNerdStats(response?.headers)
+  const responseJson = useMemo(() => JSON.stringify(data, null, 2), [data])
+  const [loadSkipsCache, setLoadSkipsCache] = useState(false)
   const deepLinkUrl = useDeepLinkUrl()
 
   const load = (url, { track, needsResponseDetails } = {}) => {
     if (track) trackEvent('demo submit', { product })
+    setLoadSkipsCache(Boolean(needsResponseDetails))
     onSubmit(url, {
       queryUrl: url,
       syncQuery: false,
@@ -62,6 +66,7 @@ export const PreviewBrowser = ({
     defaultHistory: [savedUrl],
     load,
     hasNerdStats: Boolean(nerdStats),
+    detailsPending: isLoading && loadSkipsCache,
     followUrl: deepLinkUrl
   })
 
@@ -76,13 +81,13 @@ export const PreviewBrowser = ({
       <PreviewArea aria-busy={isLoading}>
         {children}
         {isSaved && <SavedLabel />}
-        {browser.showNerdStats && nerdStats && (
-          <NerdStatsOverlay
-            stats={nerdStats}
-            mqlQuery={buildSdkQuery(data.url, NERD_QUERY_OPTIONS)}
-            responseData={JSON.stringify(data, null, 2)}
-          />
-        )}
+        <BrowserDetails
+          {...browser.details}
+          isLoading={isLoading}
+          stats={nerdStats}
+          query={buildSdkQuery(browser.currentUrl, NERD_QUERY_OPTIONS)}
+          response={isLoading ? null : responseJson}
+        />
       </PreviewArea>
       <ApiFooter apiUrl={apiUrl} product={product} />
     </BrowserWindow>

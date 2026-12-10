@@ -10,7 +10,7 @@ import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { HERO_LAYOUT } from '../shared'
 import { HeroIntro } from './intro'
 import { Viewport } from './viewport'
-import { useFetchScreenshot } from './use-fetch-screenshot'
+import { screenshotSnippet, useFetchScreenshot } from './use-fetch-screenshot'
 
 const FIRST_URL = 'https://apple.com'
 const FIRST_IMAGE_URL = 'https://cdn.microlink.io/www/apple.png'
@@ -31,7 +31,6 @@ export const Hero = function Hero ({
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)
   const [nerdStats, setNerdStats] = useState(null)
-  const [nerdQuery, setNerdQuery] = useState(null)
   const [nerdResponse, setNerdResponse] = useState(null)
   const abortRef = useRef(null)
   const hasImageRef = useRef(false)
@@ -45,7 +44,6 @@ export const Hero = function Hero ({
     setIsLoading,
     setError,
     setNerdStats,
-    setNerdQuery,
     setNerdResponse,
     setScreenshotSrc: setFromResult,
     awaitingSrcRef,
@@ -120,9 +118,9 @@ export const Hero = function Hero ({
                 hasImageRef={hasImageRef}
                 awaitingSrcRef={awaitingSrcRef}
                 isSaved={isSaved}
-                showNerdStats={browser.showNerdStats}
+                details={browser.details}
                 nerdStats={nerdStats}
-                nerdQuery={nerdQuery}
+                nerdQuery={screenshotSnippet(browser.currentUrl)}
                 nerdResponse={nerdResponse}
                 error={error}
                 setError={setError}

@@ -1,8 +1,9 @@
-import React, { act } from 'react'
+import React, { act, useState } from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { PreviewBrowser } from '../../../../../src/components/patterns/BrowserToolbar/PreviewBrowser'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
+import { browserTab, selectedBrowserTab } from '../../../../utils/browser-tabs'
 
 const SAVED = { url: 'https://saved.example/', title: 'Saved title' }
 const BLUR_MS = 200
@@ -12,10 +13,6 @@ let page
 
 vi.mock('components/hook/use-query-state', () => ({
   useQueryState: () => [deepLinkQuery, () => {}]
-}))
-vi.mock('components/patterns/NerdStats/NerdStats', async importOriginal => ({
-  ...(await importOriginal()),
-  default: () => 'Response details'
 }))
 vi.mock('helpers/gtag', () => ({
   trackEvent: (...args) => globalThis.__trackEvent?.(...args)
@@ -85,14 +82,14 @@ describe('PreviewBrowser', () => {
     expect(events).toEqual([['demo submit', { product: 'link-preview' }]])
   })
 
-  test('nerd stats on a cached result skip the cache to get headers', async () => {
+  test('the Headers tab on a cached result skips the cache to get headers', async () => {
     const { onSubmit, events } = await mount()
-    await page.click(page.byLabel('Show nerd stats'))
+    await page.click(browserTab(page, 'Headers'))
     expect(onSubmit.mock.calls).toEqual([
       [SAVED.url, { queryUrl: SAVED.url, syncQuery: false, skipCache: true }]
     ])
     expect(events).toEqual([])
-    expect(page.text()).not.toContain('Response details')
+    expect(page.text()).not.toContain('HIT')
   })
 
   test('a deep link moves the address bar to its URL without a second request', async () => {
@@ -221,10 +218,10 @@ describe('PreviewBrowser', () => {
     expect(submitted(onSubmit)).toEqual(['http://plain.example/'])
   })
 
-  test('nerd stats with a pending draft run it and skip the cache', async () => {
+  test('the Headers tab with a pending draft runs it and skips the cache', async () => {
     const { onSubmit } = await mount()
     await typeDraft('example.com')
-    await page.click(page.byLabel('Show nerd stats'))
+    await page.click(browserTab(page, 'Headers'))
     expect(onSubmit.mock.calls).toEqual([
       [
         'https://example.com',
@@ -302,33 +299,173 @@ describe('PreviewBrowser', () => {
     expect(submitted(onSubmit)).toEqual(['https://example.com'])
   })
 
-  test('nerd stats with a draft that is not a URL load the URL that ran', async () => {
+  test('the Headers tab with a draft that is not a URL loads the URL that ran', async () => {
     const { onSubmit } = await mount()
     await typeDraft('foo')
-    await page.click(page.byLabel('Show nerd stats'))
+    await page.click(browserTab(page, 'Headers'))
     expect(submitted(onSubmit)).toEqual([SAVED.url])
   })
 
-  test('the response details stay hidden until nerd stats are asked for', async () => {
+  test('the response details stay hidden until the Code tab is opened', async () => {
     await mount({
       response: { headers: new Headers({ 'x-cache-status': 'HIT' }) }
     })
-    const overlay = () => page.text().includes('Response details')
+    const overlay = () => page.text().includes('HIT')
     expect(overlay()).toBe(false)
-    await page.click(page.byLabel('Show nerd stats'))
+    await page.click(browserTab(page, 'Headers'))
     expect(overlay()).toBe(true)
   })
 
-  test('nerd stats while the next URL loads hide the last details and ask the API', async () => {
+  test('the Headers tab while the next URL loads hides the last details and asks the API', async () => {
     const { onSubmit } = await mount({
       isLoading: true,
       response: { headers: new Headers({ 'x-cache-status': 'HIT' }) }
     })
-    await page.click(page.byLabel('Show nerd stats'))
-    expect(page.text()).not.toContain('Response details')
+    await page.click(browserTab(page, 'Headers'))
+    expect(page.text()).not.toContain('HIT')
     expect(onSubmit.mock.calls).toEqual([
       [SAVED.url, { queryUrl: SAVED.url, syncQuery: false, skipCache: true }]
     ])
+  })
+
+  test('the browser tab is open first and the details panel is hidden', async () => {
+    await mount({
+      response: { headers: new Headers({ 'x-cache-status': 'HIT' }) }
+    })
+    expect(selectedBrowserTab(page)).toBe('Browser')
+    const panel = page.all(node => node.attributes.role === 'tabpanel')[0]
+    expect(panel.attributes).toHaveProperty('hidden')
+    expect(page.text()).not.toContain('HIT')
+  })
+
+  test('moving between detail tabs asks the API once', async () => {
+    const { onSubmit } = await mount()
+    await page.click(browserTab(page, 'Code'))
+    await page.click(browserTab(page, 'Response'))
+    await page.click(browserTab(page, 'Headers'))
+    expect(selectedBrowserTab(page)).toBe('Headers')
+    expect(onSubmit).toHaveBeenCalledTimes(1)
+  })
+
+  test('a new URL keeps the open tab and asks for its details', async () => {
+    vi.useFakeTimers()
+    const { onSubmit } = await mount()
+    await page.click(browserTab(page, 'Headers'))
+    await typeDraft('example.com')
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    expect(selectedBrowserTab(page)).toBe('Headers')
+    expect(onSubmit.mock.calls.at(-1)).toEqual([
+      'https://example.com',
+      { queryUrl: 'https://example.com', syncQuery: false, skipCache: true }
+    ])
+  })
+
+  test('back from the Headers tab asks for the details of that URL', async () => {
+    vi.useFakeTimers()
+    const { onSubmit } = await mount()
+    await typeDraft('example.com')
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    await page.click(browserTab(page, 'Headers'))
+    await page.click(page.byLabel('Go back'))
+    expect(onSubmit.mock.calls.at(-1)).toEqual([
+      SAVED.url,
+      { queryUrl: SAVED.url, syncQuery: false, skipCache: true }
+    ])
+  })
+
+  test('a tab keeps the address bar focused while the mouse is down', async () => {
+    let prevented = false
+    await mount()
+    await page.focus(input())
+    page.props(browserTab(page, 'Code')).onMouseDown({
+      preventDefault: () => {
+        prevented = true
+      }
+    })
+    expect(prevented).toBe(true)
+  })
+
+  test('a tab takes focus when the address bar is not focused', async () => {
+    let prevented = false
+    await mount()
+    page.props(browserTab(page, 'Code')).onMouseDown({
+      preventDefault: () => {
+        prevented = true
+      }
+    })
+    expect(prevented).toBe(false)
+  })
+
+  test('the Code tab shows the snippet without asking the API', async () => {
+    const { onSubmit } = await mount()
+    await page.click(browserTab(page, 'Code'))
+    expect(selectedBrowserTab(page)).toBe('Code')
+    expect(onSubmit).not.toHaveBeenCalled()
+  })
+
+  test('a detail tab while a request without the cache runs asks nothing more', async () => {
+    const onSubmit = vi.fn()
+    const LoadingPage = () => {
+      const [isLoading, setIsLoading] = useState(false)
+      return (
+        <PreviewBrowser
+          data={SAVED}
+          savedUrl={SAVED.url}
+          isSaved
+          isLoading={isLoading}
+          onSubmit={(...args) => {
+            onSubmit(...args)
+            setIsLoading(true)
+          }}
+          product='link-preview'
+        >
+          <div>preview</div>
+        </PreviewBrowser>
+      )
+    }
+    page = await mountInFakeDom(<LoadingPage />, {
+      window: { matchMedia: () => ({ matches: false }) }
+    })
+    await page.click(browserTab(page, 'Headers'))
+    await page.click(browserTab(page, 'Browser'))
+    await page.click(browserTab(page, 'Response'))
+    expect(onSubmit).toHaveBeenCalledTimes(1)
+    expect(page.text()).toContain('Loading the response…')
+  })
+
+  test('arrow keys move between the tabs', async () => {
+    await mount()
+    const tablist = page.all(node => node.attributes.role === 'tablist')[0]
+    await page.press(tablist, 'ArrowRight', {
+      currentTarget: { querySelectorAll: () => [] }
+    })
+    expect(selectedBrowserTab(page)).toBe('Code')
+    await page.press(tablist, 'End', {
+      currentTarget: { querySelectorAll: () => [] }
+    })
+    expect(selectedBrowserTab(page)).toBe('Headers')
+  })
+
+  test('the details panel is always in the page so the tabs point at it', async () => {
+    await mount()
+    const ids = page
+      .all(node => node.attributes.role === 'tab')
+      .map(node => node.attributes['aria-controls'])
+      .filter(Boolean)
+    const panel = page.all(node => node.attributes.role === 'tabpanel')[0]
+    expect(new Set(ids)).toEqual(new Set([panel.attributes.id]))
+    expect(panel.attributes).toHaveProperty('hidden')
+  })
+
+  test('the Headers tab shows the headers of the response', async () => {
+    await mount({
+      response: { headers: new Headers({ 'x-cache-status': 'HIT' }) }
+    })
+    await page.click(browserTab(page, 'Headers'))
+    expect(page.text()).toContain('Cache')
+    expect(page.text()).toContain('HIT')
   })
 
   test('a click in the window closes the history, a click on the footer keeps it', async () => {

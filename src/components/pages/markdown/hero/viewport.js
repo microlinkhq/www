@@ -3,7 +3,7 @@ import { colors, theme } from 'theme'
 import Box from 'components/elements/Box'
 import Text from 'components/elements/Text'
 import { ApiErrorBody } from 'components/patterns/ApiError/ApiError'
-import NerdStatsOverlay from 'components/patterns/NerdStats/NerdStats'
+import { BrowserDetails } from 'components/patterns/BrowserToolbar/BrowserDetails'
 import {
   MarkdownContentArea,
   MarkdownOverlay,
@@ -19,7 +19,7 @@ export const Viewport = ({
   displayedContent,
   isSaved,
   isLoading,
-  showNerdStats,
+  details,
   nerdStats,
   nerdQuery,
   nerdResponse,
@@ -52,13 +52,12 @@ export const Viewport = ({
         </Spinner>
       </MarkdownOverlay>
     )}
-    {showNerdStats && nerdStats && (
-      <NerdStatsOverlay
-        stats={nerdStats}
-        mqlQuery={nerdQuery}
-        responseData={nerdResponse}
-      />
-    )}
+    <BrowserDetails
+      {...details}
+      stats={nerdStats}
+      query={nerdQuery}
+      response={nerdResponse}
+    />
     {error && (
       <ErrorInline role='alert' aria-label='Error'>
         <svg

@@ -98,6 +98,10 @@ class FakeNode {
 
   removeEventListener () {}
 
+  querySelector () {
+    return null
+  }
+
   setSelectionRange () {}
 
   focus () {
@@ -138,6 +142,8 @@ export const mountInFakeDom = async (element, { window = {} } = {}) => {
   const document = createDocument()
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
   vi.stubGlobal('document', document)
+  vi.stubGlobal('addEventListener', () => {})
+  vi.stubGlobal('removeEventListener', () => {})
   vi.stubGlobal('window', {
     document,
     HTMLIFrameElement: class {},

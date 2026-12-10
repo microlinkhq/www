@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { stubApiRequests, stubMicrolinkRequests } from './api-requests'
 import { mountInFakeDom } from './fake-dom'
 import { renderMarkup } from './render-markup'
+import { browserTab } from './browser-tabs'
 
 const LABEL = 'Saved example'
 const LONGEST_OLD_DELAY_MS = 120000
@@ -101,8 +102,8 @@ export const describePreviewBrowserDemo = ({ name, render, pathname, saved }) =>
       expect(page.text()).toContain(LABEL)
     })
 
-    test('the first nerd stats click asks the API for the saved URL', async () => {
-      await page.click(page.byLabel('Show nerd stats'))
+    test('the first Headers tab click asks the API for the saved URL', async () => {
+      await page.click(browserTab(page, 'Headers'))
       await page.wait(0)
       expect(requestedUrls()).toEqual([saved.url])
       expect(events).toEqual([])

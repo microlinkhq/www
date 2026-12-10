@@ -331,7 +331,8 @@ export const SegmentedTabs = ({
   label,
   tabId = noId,
   panelId = noId,
-  look = 'segmented'
+  look = 'segmented',
+  onTabMouseDown
 }) => {
   const tabStop = tabStopOf(options, value)
   const { Track, Tab, fadeColor } = TAB_LOOKS[look]
@@ -363,6 +364,7 @@ export const SegmentedTabs = ({
             aria-controls={panelId(option.value)}
             tabIndex={option.value === tabStop ? 0 : -1}
             $active={isActive}
+            onMouseDown={onTabMouseDown}
             onClick={() => onChange(option.value)}
           >
             <SegmentLabel option={option} />

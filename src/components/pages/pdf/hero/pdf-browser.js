@@ -7,7 +7,7 @@ import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { SAVED_EXAMPLE } from '../saved-example'
 import { DEFAULT_HISTORY } from './history'
 import { Viewport } from './viewport'
-import { pdfQuery, useFetchPdf } from './use-fetch-pdf'
+import { pdfQuery, pdfSnippet, useFetchPdf } from './use-fetch-pdf'
 
 export const PdfBrowser = ({ onRequestTiming }) => {
   const [pdfSrc, setPdfSrc] = useState(SAVED_EXAMPLE.pdfUrl)
@@ -39,7 +39,7 @@ export const PdfBrowser = ({ onRequestTiming }) => {
     firstUrl: SAVED_EXAMPLE.url,
     defaultHistory: DEFAULT_HISTORY,
     load: fetchPdf,
-    hasNerdStats: Boolean(nerdStats),
+    hasNerdStats: Boolean(nerdStats?.stats),
     detailsPending: isLoading
   })
 
@@ -55,8 +55,9 @@ export const PdfBrowser = ({ onRequestTiming }) => {
         awaitingSrcRef={awaitingSrcRef}
         setIsLoading={setIsLoading}
         isLoading={isLoading}
-        showNerdStats={browser.showNerdStats}
+        details={browser.details}
         nerdStats={nerdStats}
+        sdkSnippet={pdfSnippet(browser.currentUrl)}
         error={error}
         setError={setError}
       />

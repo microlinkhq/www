@@ -8,7 +8,7 @@ import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolba
 import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { Viewport } from './viewport'
 import { useErrorModalFocus } from 'components/hook/use-error-modal-focus'
-import { useFetchScreenshot } from './use-fetch-screenshot'
+import { screenshotSnippet, useFetchScreenshot } from './use-fetch-screenshot'
 
 const FIRST_URL = 'https://apple.com'
 const FIRST_IMAGE_URL = 'https://cdn.microlink.io/www/apple.png'
@@ -26,7 +26,6 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)
   const [nerdStats, setNerdStats] = useState(null)
-  const [nerdQuery, setNerdQuery] = useState(null)
   const [nerdResponse, setNerdResponse] = useState(null)
   const abortRef = useRef(null)
   const hasImageRef = useRef(false)
@@ -41,7 +40,6 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
     setIsLoading,
     setError,
     setNerdStats,
-    setNerdQuery,
     setNerdResponse,
     setScreenshotSrc: setFromResult,
     awaitingSrcRef,
@@ -88,9 +86,9 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
           hasImageRef={hasImageRef}
           awaitingSrcRef={awaitingSrcRef}
           isSaved={isSaved}
-          showNerdStats={browser.showNerdStats}
+          details={browser.details}
           nerdStats={nerdStats}
-          nerdQuery={nerdQuery}
+          nerdQuery={screenshotSnippet(browser.currentUrl)}
           nerdResponse={nerdResponse}
           error={error}
           setError={setError}

@@ -11,7 +11,7 @@ import { SAVED_EXAMPLE } from '../saved-example'
 import { Footer } from './footer'
 import { HeroIntro } from './intro'
 import { Viewport } from './viewport'
-import { useFetchMarkdown } from './use-fetch-markdown'
+import { markdownSnippet, useFetchMarkdown } from './use-fetch-markdown'
 import { useStreamedContent } from './use-streamed-content'
 
 const DEFAULT_HISTORY = [
@@ -103,9 +103,9 @@ export const Hero = function Hero ({
                 displayedContent={displayedContent}
                 isSaved={isSaved}
                 isLoading={isLoading}
-                showNerdStats={browser.showNerdStats}
+                details={browser.details}
                 nerdStats={output.nerdStats}
-                nerdQuery={output.nerdQuery}
+                nerdQuery={markdownSnippet(browser.currentUrl)}
                 nerdResponse={output.nerdResponse}
                 error={error}
                 setError={setError}

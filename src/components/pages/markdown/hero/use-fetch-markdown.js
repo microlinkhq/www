@@ -7,6 +7,9 @@ import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
 
+export const markdownSnippet = url =>
+  buildSdkQuery(url, { data: { markdown: { attr: 'markdown' } }, meta: false })
+
 export const useFetchMarkdown = ({
   onRequestTiming,
   abortRef,
@@ -51,10 +54,6 @@ export const useFetchMarkdown = ({
           url,
           markdown: typeof md === 'string' ? md : JSON.stringify(md),
           nerdStats: extractNerdStats(res.headers),
-          nerdQuery: buildSdkQuery(url, {
-            data: { markdown: { attr: 'markdown' } },
-            meta: false
-          }),
           nerdResponse: JSON.stringify(json.data, null, 2)
         })
       } catch (err) {

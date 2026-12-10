@@ -10,7 +10,11 @@ import { FIRST_URL, HERO_LAYOUT } from '../shared'
 import { SAVED_METADATA } from 'helpers/saved-metadata'
 import { HeroIntro } from './intro'
 import { Viewport } from './viewport'
-import { metadataQuery, useFetchMetadata } from './use-fetch-metadata'
+import {
+  metadataQuery,
+  metadataSnippet,
+  useFetchMetadata
+} from './use-fetch-metadata'
 
 const DEFAULT_HISTORY = [
   SAVED_METADATA.url,
@@ -47,7 +51,7 @@ export const Hero = function Hero ({
     firstUrl: SAVED_METADATA.url,
     defaultHistory: DEFAULT_HISTORY,
     load: fetchMetadata,
-    hasNerdStats: Boolean(nerdStats),
+    hasNerdStats: Boolean(nerdStats?.stats),
     detailsPending: isLoading
   })
 
@@ -102,8 +106,9 @@ export const Hero = function Hero ({
                 metaData={metaData}
                 isSaved={metaData === SAVED_METADATA}
                 isLoading={isLoading}
-                showNerdStats={browser.showNerdStats}
+                details={browser.details}
                 nerdStats={nerdStats}
+                sdkSnippet={metadataSnippet(browser.currentUrl)}
                 error={error}
                 setError={setError}
               />

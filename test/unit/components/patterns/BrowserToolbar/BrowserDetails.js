@@ -1,0 +1,71 @@
+import React from 'react'
+import { afterEach, describe, expect, test, vi } from 'vitest'
+
+import { BrowserDetails } from '../../../../../src/components/patterns/BrowserToolbar/BrowserDetails'
+import { mountInFakeDom } from '../../../../utils/fake-dom'
+
+const STATS = { 'x-cache-status': 'HIT', 'x-region': 'iad' }
+
+let page
+
+const mount = async props => {
+  page = await mountInFakeDom(
+    <BrowserDetails tabsId='hero' activeTab='headers' {...props} />
+  )
+}
+
+const panel = () => page.all(node => node.attributes.role === 'tabpanel')[0]
+
+afterEach(async () => {
+  await page.unmount()
+  vi.unstubAllGlobals()
+})
+
+describe('BrowserDetails', () => {
+  test('on the browser tab the panel is hidden and empty', async () => {
+    await mount({ activeTab: 'browser', stats: STATS })
+    expect(panel().attributes).toHaveProperty('hidden')
+    expect(page.text()).toBe('')
+  })
+
+  test('the panel is labelled by the tab that opened it', async () => {
+    await mount({ stats: STATS })
+    expect(panel().attributes.id).toBe('hero-details')
+    expect(panel().attributes['aria-labelledby']).toBe('hero-tab-headers')
+  })
+
+  test('headers are grouped by section', async () => {
+    await mount({ stats: STATS })
+    expect(page.text()).toContain('Cache')
+    expect(page.text()).toContain('HIT')
+    expect(page.text()).toContain('Infrastructure')
+    expect(page.text()).toContain('iad')
+  })
+
+  test('the Code tab shows its snippet before any response', async () => {
+    await mount({ activeTab: 'code', query: 'snippet', isLoading: true })
+    expect(page.text()).not.toContain('Loading the response…')
+    expect(page.all(node => node.nodeName === 'CODE')).toHaveLength(1)
+  })
+
+  test('the Response tab shows the body even without headers', async () => {
+    await mount({ activeTab: 'response', response: '{}' })
+    expect(page.all(node => node.nodeName === 'CODE')).toHaveLength(1)
+  })
+
+  test('the Headers tab waits for headers', async () => {
+    await mount({ activeTab: 'headers', response: '{}', isLoading: true })
+    expect(page.text()).toBe('Loading the response…')
+  })
+
+  test.each([
+    [true, 'Loading the response…'],
+    [false, 'No response to show yet.']
+  ])(
+    'with no response yet and loading %s it says so',
+    async (isLoading, text) => {
+      await mount({ activeTab: 'code', isLoading })
+      expect(page.text()).toBe(text)
+    }
+  )
+})

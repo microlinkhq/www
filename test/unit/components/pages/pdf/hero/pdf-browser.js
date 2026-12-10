@@ -5,6 +5,7 @@ import { PdfBrowser } from '../../../../../../src/components/pages/pdf/hero/pdf-
 import { SCALED_URLS } from '../../../../../../src/components/pages/pdf/hero/history'
 import { stubApiRequests } from '../../../../../utils/api-requests'
 import { mountInFakeDom } from '../../../../../utils/fake-dom'
+import { browserTab } from '../../../../../utils/browser-tabs'
 
 vi.mock('helpers/api-fetch', () => ({
   fetchApi: (...args) => globalThis.__fetchApi(...args)
@@ -15,9 +16,9 @@ vi.mock('components/elements/PdfViewer/PdfViewer', () => ({
     <button aria-label={`Fail ${src}`} onClick={() => onError?.()} />
   )
 }))
-vi.mock('components/patterns/NerdStats/NerdStats', async importOriginal => ({
-  ...(await importOriginal()),
-  default: ({ mqlQuery }) => `Response details ${mqlQuery}`
+vi.mock('components/patterns/BrowserToolbar/BrowserDetails', () => ({
+  BrowserDetails: ({ activeTab, stats, query }) =>
+    activeTab !== 'browser' && stats ? `Response details ${query}` : null
 }))
 
 const BLUR_MS = 200
@@ -64,12 +65,12 @@ describe('PdfBrowser', () => {
     )
   })
 
-  test('the nerd stats snippet carries the scale the request sends', async () => {
+  test('the snippet carries the scale the request sends', async () => {
     await enter(SCALED_URL)
     await act(async () =>
       requests[0].succeed({ pdf: { url: 'https://example.com/a.pdf' } })
     )
-    await page.click(page.byLabel('Show nerd stats'))
+    await page.click(browserTab(page, 'Headers'))
     expect(page.text()).toContain('scale: 1.2')
   })
 
@@ -88,7 +89,7 @@ describe('PdfBrowser', () => {
     await enter('https://example.com')
     await act(async () => requests[0].succeedWithoutBody())
     expect(dialogs()).toEqual([])
-    await page.click(page.byLabel('Show nerd stats'))
+    await page.click(browserTab(page, 'Headers'))
     expect(requests).toHaveLength(2)
   })
 })

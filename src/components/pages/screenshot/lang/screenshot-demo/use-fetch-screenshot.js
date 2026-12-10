@@ -7,13 +7,14 @@ import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
 
+export const screenshotSnippet = url => buildSdkQuery(url, { screenshot: true })
+
 export const useFetchScreenshot = ({
   onRequestTiming,
   abortRef,
   setIsLoading,
   setError,
   setNerdStats,
-  setNerdQuery,
   setNerdResponse,
   setScreenshotSrc,
   awaitingSrcRef,
@@ -31,6 +32,7 @@ export const useFetchScreenshot = ({
       setIsLoading(true)
       setError(null)
       setNerdStats(null)
+      setNerdResponse(null)
 
       const t0 = Date.now()
       let waitingForImage = false
@@ -52,7 +54,6 @@ export const useFetchScreenshot = ({
 
         const stats = extractNerdStats(res.headers)
         setNerdStats(stats)
-        setNerdQuery(buildSdkQuery(url, { screenshot: true }))
         setNerdResponse(JSON.stringify(json.data, null, 2))
 
         const src = json?.data?.screenshot?.url
@@ -77,7 +78,6 @@ export const useFetchScreenshot = ({
       setIsLoading,
       setError,
       setNerdStats,
-      setNerdQuery,
       setNerdResponse,
       setScreenshotSrc,
       awaitingSrcRef,

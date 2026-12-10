@@ -11,6 +11,10 @@ import {
 import { stubApiRequests } from '../../../../../utils/api-requests'
 import { mountInFakeDom } from '../../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../../utils/render-markup'
+import {
+  browserTab,
+  selectedBrowserTab
+} from '../../../../../utils/browser-tabs'
 
 vi.mock('helpers/api-fetch', () => ({
   fetchApi: (...args) => globalThis.__fetchApi(...args)
@@ -19,9 +23,9 @@ vi.mock('helpers/gtag', () => ({ trackEvent: () => {} }))
 vi.mock('components/pages/markdown/hero/intro', () => ({
   HeroIntro: () => null
 }))
-vi.mock('components/patterns/NerdStats/NerdStats', async importOriginal => ({
-  ...(await importOriginal()),
-  default: () => 'Response details'
+vi.mock('components/patterns/BrowserToolbar/BrowserDetails', () => ({
+  BrowserDetails: ({ activeTab, stats }) =>
+    activeTab !== 'browser' && stats ? 'Response details' : null
 }))
 
 const LABEL = 'Saved excerpt'
@@ -307,12 +311,12 @@ describe('actions that call the API once', () => {
     expect(urls()).toEqual([OTHER_URL, SAVED_EXAMPLE.url, OTHER_URL])
   })
 
-  test('the first nerd stats click', async () => {
-    const nerd = () => page.byLabel('Show nerd stats')
+  test('the first Headers tab click', async () => {
+    const nerd = () => browserTab(page, 'Headers')
     await page.click(nerd())
     expect(urls()).toEqual([SAVED_EXAMPLE.url])
 
-    await page.click(page.byLabel('Hide nerd stats'))
+    await page.click(browserTab(page, 'Browser'))
     await page.click(nerd())
     expect(requests).toHaveLength(1)
 
@@ -321,50 +325,53 @@ describe('actions that call the API once', () => {
     expect(page.text()).not.toContain(LABEL)
     expect(page.text()).toContain('Response details')
 
-    await page.click(page.byLabel('Hide nerd stats'))
+    await page.click(browserTab(page, 'Browser'))
     await page.click(nerd())
     expect(requests).toHaveLength(1)
   })
 
-  test('hiding the nerd stats of a request that failed', async () => {
-    await page.click(page.byLabel('Show nerd stats'))
+  test('the browser tab after a request that failed', async () => {
+    await page.click(browserTab(page, 'Headers'))
     await settle(() => requests[0].fail())
-    await page.click(page.byLabel('Hide nerd stats'))
+    await page.click(browserTab(page, 'Browser'))
     expect(requests).toHaveLength(1)
-    expect(page.byLabel('Show nerd stats')).toBeDefined()
+    expect(selectedBrowserTab(page)).toBe('Browser')
   })
 
   test.each([
     ['clicked', undefined],
     ['clicked slowly', holdUntilRequestsFail]
-  ])('nerd stats %s while a new URL is still a draft', async (_, whileHeld) => {
-    await page.focus(input())
-    await page.type(input(), OTHER_URL)
-    await page.click(page.byLabel('Show nerd stats'), whileHeld)
-    await page.wait(BLUR_MS)
-    expect(urls()).toEqual([OTHER_URL])
-    expect(page.byLabel('Hide nerd stats')).toBeDefined()
-    expect(page.byLabel('Recent URLs')).toBeUndefined()
-  })
+  ])(
+    'the Headers tab %s while a new URL is still a draft',
+    async (_, whileHeld) => {
+      await page.focus(input())
+      await page.type(input(), OTHER_URL)
+      await page.click(browserTab(page, 'Headers'), whileHeld)
+      await page.wait(BLUR_MS)
+      expect(urls()).toEqual([OTHER_URL])
+      expect(selectedBrowserTab(page)).toBe('Headers')
+      expect(page.byLabel('Recent URLs')).toBeUndefined()
+    }
+  )
 
-  test('nerd stats clicked while the field is empty', async () => {
+  test('the Headers tab clicked while the field is empty', async () => {
     await page.focus(input())
     await page.type(input(), '')
-    await page.click(page.byLabel('Show nerd stats'))
+    await page.click(browserTab(page, 'Headers'))
     await page.wait(BLUR_MS)
     expect(urls()).toEqual([SAVED_EXAMPLE.url])
     expect(`https://${input().value}`).toBe(SAVED_EXAMPLE.url)
   })
 
-  test('nerd stats hidden while a new URL is still a draft', async () => {
-    await page.click(page.byLabel('Show nerd stats'))
+  test('the browser tab picked while a new URL is still a draft', async () => {
+    await page.click(browserTab(page, 'Headers'))
     await settle(() => requests[0].succeed({ markdown: 'live text' }))
     await page.focus(input())
     await page.type(input(), OTHER_URL)
-    await page.click(page.byLabel('Hide nerd stats'))
+    await page.click(browserTab(page, 'Browser'))
     await page.wait(BLUR_MS)
     expect(urls()).toEqual([SAVED_EXAMPLE.url, OTHER_URL])
-    expect(page.byLabel('Show nerd stats')).toBeDefined()
+    expect(selectedBrowserTab(page)).toBe('Browser')
   })
 
   test.each(['Go back', 'Go forward'])(
@@ -488,13 +495,15 @@ describe('when a request the visitor made fails', () => {
   })
 
   test('old response details are not kept for the new URL', async () => {
-    await page.click(page.byLabel('Show nerd stats'))
+    await page.click(browserTab(page, 'Headers'))
     await settle(() => requests[0].succeed({ markdown: 'live text' }))
     await enter(OTHER_URL)
     await settle(() => requests[1].fail())
     await page.click(page.byLabel('Dismiss error'))
+    expect(selectedBrowserTab(page)).toBe('Headers')
     expect(page.text()).not.toContain('Response details')
-    await page.click(page.byLabel('Show nerd stats'))
+    await page.click(browserTab(page, 'Browser'))
+    await page.click(browserTab(page, 'Headers'))
     expect(page.text()).not.toContain('Response details')
     expect(urls()).toEqual([SAVED_EXAMPLE.url, OTHER_URL, OTHER_URL])
   })

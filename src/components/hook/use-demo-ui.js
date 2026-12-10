@@ -5,8 +5,7 @@ const INITIAL_STATE = {
   isAttractMode: false,
   isPulsing: false,
   isFocused: false,
-  hasInteracted: false,
-  showNerdStats: false
+  hasInteracted: false
 }
 
 const reducer = (state, { flag, value }) => {
@@ -36,10 +35,6 @@ export const useDemoUi = () => {
     value => dispatch({ flag: 'hasInteracted', value }),
     []
   )
-  const setShowNerdStats = useCallback(
-    value => dispatch({ flag: 'showNerdStats', value }),
-    []
-  )
 
   return {
     ...ui,
@@ -47,7 +42,6 @@ export const useDemoUi = () => {
     setIsAttractMode,
     setIsPulsing,
     setIsFocused,
-    setHasInteracted,
-    setShowNerdStats
+    setHasInteracted
   }
 }
