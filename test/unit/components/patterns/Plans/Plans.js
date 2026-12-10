@@ -12,9 +12,12 @@ vi.mock('components/hook/use-oss-total-stars', () => ({
 
 const viewport = vi.hoisted(() => ({ breakpoint: 2 }))
 
-vi.mock('components/hook/use-breakpoint', () => ({
-  useBreakpoint: () => viewport.breakpoint
-}))
+vi.mock('components/hook/use-breakpoint', async importOriginal => {
+  const { useBreakpoint } = await importOriginal()
+  return {
+    useBreakpoint: () => viewport.breakpoint ?? useBreakpoint()
+  }
+})
 
 const PHONE = 0
 const DESKTOP = 2
@@ -77,4 +80,16 @@ test('on desktop, where the plan tabs are hidden, the cards are not tab panels',
   }
   expect(markup).not.toContain('role="tabpanel"')
   expect(markup).not.toContain('aria-labelledby="plan-tab-')
+})
+
+test('the server markup, before the viewport is known, matches the desktop markup', () => {
+  viewport.breakpoint = undefined
+  const markup = renderMarkup(
+    <CurrencyProvider>
+      <Plans />
+    </CurrencyProvider>,
+    { url: '/pricing' }
+  )
+  expect(markup).toContain('id="panel-pro"')
+  expect(markup).not.toContain('role="tabpanel"')
 })

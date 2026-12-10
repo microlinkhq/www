@@ -401,3 +401,31 @@ describe('arrow keys per orientation', () => {
     }
   )
 })
+
+describe('SegmentedTabs in a narrow row', () => {
+  test('its fade wrapper can shrink, so the strip scrolls instead of overflowing', () => {
+    const sheet = new ServerStyleSheet()
+    try {
+      const html = renderToStaticMarkup(
+        sheet.collectStyles(
+          <ThemeProvider theme={themeSpec}>
+            <SegmentedTabs
+              label='Plans'
+              value='jpeg'
+              onChange={() => {}}
+              options={OPTIONS}
+            />
+          </ThemeProvider>
+        )
+      )
+      const css = sheet.getStyleTags()
+      const [, wrapperClasses] = html.match(/^<div class="([^"]+)"/)
+      const shrinks = wrapperClasses
+        .split(' ')
+        .some(name => new RegExp(`\\.${name}\\{[^}]*min-width:0`).test(css))
+      expect(shrinks).toBe(true)
+    } finally {
+      sheet.seal()
+    }
+  })
+})
