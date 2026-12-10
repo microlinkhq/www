@@ -24,6 +24,7 @@ const { htmlToMarkdown } = require('./src/helpers/html-to-markdown')
 const { prependTitle } = require('./src/helpers/markdown-title')
 const { buildLlmsTxt, pageLabel } = require('./src/helpers/llms-txt')
 const { publishAgentSkills } = require('./src/helpers/agent-skills')
+const { writeSitemapUrlset } = require('./src/helpers/sitemap-urlset')
 const {
   parseLatestChangelogEntry
 } = require('./src/helpers/parse-latest-changelog-entry')
@@ -164,7 +165,13 @@ const createAgentSkillsIndex = ({ reporter }) => {
   })
 }
 
+const createSitemapUrlset = ({ reporter }) => {
+  const urls = writeSitemapUrlset(path.join(process.cwd(), 'public'))
+  reporter.info(`sitemap.xml written with ${urls} urls`)
+}
+
 exports.onPostBuild = async ({ graphql, reporter }) => {
+  createSitemapUrlset({ reporter })
   createAgentSkillsIndex({ reporter })
   await createPageMarkdownFiles({ graphql, reporter })
   await generateOgImages({ graphql, reporter })

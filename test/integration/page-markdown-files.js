@@ -96,6 +96,14 @@ const graphql = async query =>
         }
       }
 
+const SITEMAP_URL =
+  '<url><loc>https://microlink.io/pricing</loc><lastmod>2026-12-01T00:00:00.000Z</lastmod></url>'
+
+const SITEMAP_CHUNK = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${SITEMAP_URL}</urlset>`
+
+const SITEMAP_INDEX =
+  '<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://microlink.io/sitemap-0.xml</loc></sitemap></sitemapindex>'
+
 const writeFixture = (root, relativePath, content) => {
   const file = path.join(root, relativePath)
   fs.mkdirSync(path.dirname(file), { recursive: true })
@@ -114,6 +122,8 @@ describe.each(['production', 'preview'])(
     beforeAll(async () => {
       root = fs.mkdtempSync(path.join(os.tmpdir(), 'page-markdown-'))
       writeFixture(root, 'data/git-timestamps-modified.json', '{}')
+      writeFixture(root, 'public/sitemap-index.xml', SITEMAP_INDEX)
+      writeFixture(root, 'public/sitemap-0.xml', SITEMAP_CHUNK)
       for (const file of STALE_MARKDOWN) {
         writeFixture(root, path.join('public', file), '# Old build\n')
       }
@@ -177,6 +187,10 @@ describe.each(['production', 'preview'])(
       expect(readPublic('llms.txt')).toContain(
         `[${title}](https://microlink.io/${file})`
       )
+    })
+
+    test('writes sitemap.xml with the urls the sitemap index lists', () => {
+      expect(readPublic('sitemap.xml')).toBe(SITEMAP_CHUNK)
     })
 
     test('names a page that has no title after its path', () => {

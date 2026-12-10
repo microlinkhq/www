@@ -87,7 +87,7 @@ const FOOTER_COLUMNS = [
       { label: 'Manifesto', href: '/manifesto' },
       { label: 'Featured on', href: '/featured' },
       { label: 'Bug Reports', href: issueUrl.bug() },
-      { label: 'Contact', href: 'mailto:hello@microlink.io' },
+      { label: 'Contact', href: '/contact' },
       { label: 'GitHub', href: 'https://github.com/microlinkhq' },
       {
         label: 'LinkedIn',

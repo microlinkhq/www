@@ -1,6 +1,7 @@
 import GradualBlur from 'components/pages/home/gradual-blur'
 import Hero from 'components/pages/home/hero'
 import { getFaqQuestions } from 'components/pages/home/faqs'
+import { ORGANIZATION_SCHEMA } from 'components/pages/home/organization-schema'
 import Meta from 'components/elements/Meta/Meta'
 import Layout from 'components/patterns/Layout'
 import LazyRender from 'components/elements/IntersectionObserver'
@@ -144,6 +145,9 @@ export const Head = () => {
     <>
       <Meta noSuffix />
       <script type='application/ld+json'>{structuredData}</script>
+      <script type='application/ld+json'>
+        {JSON.stringify(ORGANIZATION_SCHEMA)}
+      </script>
       <script type='application/ld+json'>{faqStructuredData}</script>
     </>
   )

@@ -256,7 +256,7 @@ describe('robots.txt Content Signals', () => {
   })
 
   test('keeps the sitemap', () => {
-    expect(robots).toContain('Sitemap: https://microlink.io/sitemap-index.xml')
+    expect(robots).toContain('Sitemap: https://microlink.io/sitemap.xml')
   })
 })
 

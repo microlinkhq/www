@@ -33,6 +33,7 @@ const TRAILING_SLASH = /(.)\/+$/
 const DYNAMIC_SEGMENT = /[[:*(]/
 const NAMED_SEGMENT = /^\/[\w/-]*:\w+/
 const GATSBY_SITEMAP_INDEX = '/sitemap-index.xml'
+const SITEMAP_URLSET = '/sitemap.xml'
 const ABSOLUTE_SITE_LINK =
   /(?:\]\(|\bhref(?:=|: ?)\{?\s*["'`])(?:https?:)?\/\/(?:www\.)?microlink\.io([/?#][^)"'`\s]*)?(?=[)"'`\s])/g
 const SAMPLE_OUTPUT_FILES = new Set([
@@ -117,7 +118,8 @@ const knownRoutes = new Set([
   ),
   ...Object.keys(SKILL_CATEGORY).map(slug => `/skills/${slug}`),
   ...generatedStaticFiles,
-  GATSBY_SITEMAP_INDEX
+  GATSBY_SITEMAP_INDEX,
+  SITEMAP_URLSET
 ])
 
 const isStaticAsset = route =>
