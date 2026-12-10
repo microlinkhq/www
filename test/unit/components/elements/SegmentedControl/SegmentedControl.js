@@ -2,7 +2,7 @@ import React, { act, createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { ServerStyleSheet, ThemeProvider } from 'styled-components'
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import themeSpec from '../../../../../src/theme'
+import themeSpec, { colors } from '../../../../../src/theme'
 import {
   SegmentedControl,
   SegmentedTabs,
@@ -10,8 +10,10 @@ import {
   RADIO_MOVES,
   TAB_MOVES,
   nextSegmentIndex,
+  revealAxisOf,
   revealSelectedSegment,
-  useRevealSelected
+  useRevealSelected,
+  useStripRef
 } from '../../../../../src/components/elements/SegmentedControl/SegmentedControl'
 import { renderMarkup } from '../../../../utils/render-markup'
 import { createHeadlessRoot } from '../../../../utils/headless-root'
@@ -518,5 +520,214 @@ describe('SegmentedTabs window look', () => {
     )
     expect(html).toContain('data-icon="element"')
     expect(html).toContain('data-icon="component"')
+  })
+})
+
+describe('SegmentedTabs cards look', () => {
+  const cards = props => (
+    <SegmentedTabs
+      look='cards'
+      label='Examples'
+      value='jpeg'
+      onChange={() => {}}
+      options={OPTIONS}
+      tabId={value => `tab-${value}`}
+      panelId={() => 'panel'}
+      {...props}
+    />
+  )
+
+  test('is a vertical tablist with the usual tab wiring', () => {
+    const html = renderMarkup(cards())
+    expect(html).toContain('role="tablist"')
+    expect(html).toContain('aria-label="Examples"')
+    expect(html).toContain('aria-orientation="vertical"')
+    const buttons = buttonsOf(html)
+    expect(buttons.map(tag => tag.match(/aria-selected="(\w+)"/)[1])).toEqual([
+      'false',
+      'true',
+      'false'
+    ])
+    buttons.forEach(tag => expect(tag).toContain('aria-controls="panel"'))
+  })
+
+  test.each([
+    ['ArrowDown', ['webp']],
+    ['ArrowUp', ['png']],
+    ['ArrowRight', ['webp']],
+    ['ArrowLeft', ['png']],
+    ['End', ['webp']],
+    ['Home', ['png']]
+  ])('moves on %s', (key, expected) => {
+    const selected = []
+    const strip = SegmentedTabs({
+      look: 'cards',
+      options: OPTIONS,
+      value: 'jpeg',
+      onChange: value => selected.push(value)
+    })
+    strip.props.onKeyDown(keyEvent(key).event)
+    expect(selected).toEqual(expected)
+  })
+
+  test('hands the scrolling track to the caller', () => {
+    const trackRef = { current: null }
+    const strip = SegmentedTabs({
+      look: 'cards',
+      options: OPTIONS,
+      value: 'jpeg',
+      onChange: () => {},
+      trackRef
+    })
+    expect(strip.props.trackRef).toBe(trackRef)
+  })
+
+  test('draws the selected card in the secondary color', () => {
+    const html = renderMarkup(cards())
+    const css = cssOf(cards())
+    expect(css).toContain('overflow-y:auto')
+    expect(css).toMatch(/outline:2px solid #[0-9a-f]+;outline-offset:2px/i)
+
+    const styleBlock = tag => {
+      const classNames = tag.match(/class="([^"]+)"/)[1].split(/\s+/)
+      return classNames
+        .map(name => css.match(new RegExp(`\\.${name}\\{[^}]*\\}`)))
+        .find(Boolean)[0]
+    }
+    const selected = styleBlock(
+      buttonsOf(html).find(tag => tag.includes('aria-selected="true"'))
+    )
+    const idle = styleBlock(
+      buttonsOf(html).find(tag => tag.includes('aria-selected="false"'))
+    )
+    expect(selected).toContain(`border-color:${colors.secondary}`)
+    expect(selected).toContain(`background-color:${colors.pinkest}`)
+    expect(selected).toContain(`box-shadow:inset 0 0 0 1px ${colors.secondary}`)
+    expect(idle).toContain(`border-color:${colors.gray2}`)
+    expect(idle).toContain(`background-color:${colors.white}`)
+    expect(idle).toContain('box-shadow:none')
+  })
+
+  test('keeps the focus ring in forced colors', () => {
+    const css = cssOf(cards())
+    expect(css).toMatch(
+      /@media \(forced-colors: active\)\{[^}]*:focus-visible\{[^}]*outline:2px solid CanvasText/
+    )
+  })
+})
+
+describe('revealAxisOf', () => {
+  test.each([
+    ['vertical', 'y'],
+    ['horizontal', 'x'],
+    [null, 'x']
+  ])('maps aria-orientation %s to %s', (orientation, axis) => {
+    const strip =
+      orientation === null
+        ? null
+        : {
+            getAttribute: name =>
+              name === 'aria-orientation' ? orientation : null
+          }
+    expect(revealAxisOf(strip)).toBe(axis)
+  })
+
+  test('revealSelectedSegment follows aria-orientation when the axis is omitted', () => {
+    const scrolls = []
+    const strip = {
+      getAttribute: name => (name === 'aria-orientation' ? 'vertical' : null),
+      scrollHeight: 900,
+      clientHeight: 300,
+      scrollWidth: 300,
+      clientWidth: 300,
+      querySelector: () => ({ offsetTop: 500, offsetHeight: 100 }),
+      scrollTo: options => scrolls.push(options)
+    }
+    revealSelectedSegment(strip)
+    expect(scrolls).toEqual([{ top: 400, behavior: 'smooth' }])
+  })
+})
+
+describe('useStripRef', () => {
+  test('reuses the caller ref, or keeps one of its own', async () => {
+    const seen = []
+    const provided = { current: null }
+    const Probe = ({ trackRef }) => {
+      seen.push(useStripRef(trackRef))
+      return null
+    }
+    const root = createHeadlessRoot()
+    try {
+      await act(async () =>
+        root.render(createElement(Probe, { trackRef: provided }))
+      )
+      await act(async () => root.render(createElement(Probe, {})))
+      expect(seen[0]).toBe(provided)
+      expect(seen[1]).toEqual({ current: null })
+      expect(seen[1]).not.toBe(provided)
+    } finally {
+      await act(async () => root.unmount())
+      vi.unstubAllGlobals()
+    }
+  })
+})
+
+describe('revealSelectedSegment on the vertical axis', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  const verticalStrip = ({
+    scrollHeight = 900,
+    clientHeight = 300,
+    tab = { offsetTop: 500, offsetHeight: 100 }
+  } = {}) => {
+    const scrolls = []
+    return {
+      scrolls,
+      strip: {
+        scrollHeight,
+        clientHeight,
+        scrollWidth: 300,
+        clientWidth: 300,
+        querySelector: () => tab,
+        scrollTo: options => scrolls.push(options)
+      }
+    }
+  }
+
+  test('centers the selected card in an overflowing list', () => {
+    const { strip, scrolls } = verticalStrip()
+    revealSelectedSegment(strip, 'y')
+    expect(scrolls).toEqual([{ top: 400, behavior: 'smooth' }])
+  })
+
+  test('does not scroll a list that fits', () => {
+    const { strip, scrolls } = verticalStrip({
+      scrollHeight: 300,
+      clientHeight: 300
+    })
+    revealSelectedSegment(strip, 'y')
+    expect(scrolls).toEqual([])
+  })
+
+  test('jumps without smooth scrolling under reduced motion', () => {
+    vi.stubGlobal('window', { matchMedia: () => ({ matches: true }) })
+    const { strip, scrolls } = verticalStrip()
+    revealSelectedSegment(strip, 'y')
+    expect(scrolls).toEqual([{ top: 400, behavior: 'auto' }])
+  })
+
+  test.each([
+    ['no card is selected', { tab: null }],
+    ['the strip has not mounted', { strip: null }]
+  ])('does not scroll when %s', (_, shape) => {
+    if (shape.strip === null) {
+      expect(() => revealSelectedSegment(null, 'y')).not.toThrow()
+      return
+    }
+    const { strip, scrolls } = verticalStrip(shape)
+    revealSelectedSegment(strip, 'y')
+    expect(scrolls).toEqual([])
   })
 })
