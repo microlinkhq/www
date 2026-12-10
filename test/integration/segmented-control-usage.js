@@ -11,7 +11,6 @@ const NOT_YET_MIGRATED = [
   'src/components/pages/editor/results-views.js',
   'src/components/pages/embed-url/EmbedTool.js',
   'src/components/pages/embed/InteractiveExample.js',
-  'src/components/pages/home/hero/tab-bar.js',
   'src/components/pages/search/Playground.js',
   'src/components/pages/sharing-debugger/hero/platform-tabs.js',
   'src/components/patterns/ExamplesSwitcher/ExamplesSwitcher.js',
