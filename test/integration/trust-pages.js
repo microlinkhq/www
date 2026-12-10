@@ -6,6 +6,9 @@ const MIN_TRUST_PAGE_CHARACTERS = 500
 const FRONTMATTER = /^---\n[\s\S]*?\n---\n/
 const IMPORT_LINE = /^import .*$/gm
 const TRUST_PAGES = ['about', 'contact', 'privacy', 'terms']
+const WRAPPED_EMAIL = /<Email children='[^']*' \/>/g
+const MAILTO_HREF = /mailto:[^'")\s]+/g
+const EMAIL_ADDRESS = /[\w.+-]+@[\w-]+\.[\w.]+/
 
 const read = relpath =>
   fs.readFileSync(path.join(process.cwd(), relpath), 'utf8')
@@ -21,9 +24,11 @@ describe('trust pages', () => {
 
   test('/contact never prints a bare email Cloudflare would rewrite', () => {
     const prose = proseOf(read('src/content/contact.md'))
-    const withoutWrapped = prose.replace(/<Email children='[^']*' \/>/g, '')
-    expect(withoutWrapped).not.toMatch(/>hello@microlink\.io</)
-    expect(withoutWrapped).not.toMatch(/\[hello@microlink\.io\]/)
+    expect(prose).toContain("<Email children='hello@microlink.io' />")
+    const visibleText = prose
+      .replace(WRAPPED_EMAIL, '')
+      .replace(MAILTO_HREF, '')
+    expect(visibleText).not.toMatch(EMAIL_ADDRESS)
   })
 
   test('the homepage head renders the Organization JSON-LD', () => {

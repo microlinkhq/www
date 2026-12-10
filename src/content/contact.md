@@ -25,7 +25,7 @@ For invoices with net 30 terms, an NDA, a countersigned DPA, or a dedicated endp
 
 ## Billing and cancellation
 
-Email the inbox from the address you signed up with to cancel a plan or change billing details. We process cancellations within 24 hours, as the [terms of service](/terms) state.
+Email the inbox from the address you signed up with to cancel a Free or Pro plan or change billing details. We process those cancellations within 24 hours, as the [terms of service](/terms) state. Business and Enterprise plans follow the cancellation terms of their signed agreement.
 
 ## Security
 
