@@ -12,7 +12,6 @@ const NOT_YET_MIGRATED = [
   'src/components/pages/embed-url/EmbedTool.js',
   'src/components/pages/embed/InteractiveExample.js',
   'src/components/pages/search/Playground.js',
-  'src/components/patterns/ExamplesSwitcher/ExamplesSwitcher.js',
   'src/components/patterns/UseCaseSwitcher/index.js',
   'src/pages/link-preview.js'
 ]

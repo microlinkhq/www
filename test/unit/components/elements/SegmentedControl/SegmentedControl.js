@@ -520,3 +520,96 @@ describe('SegmentedTabs window look', () => {
     expect(html).toContain('data-icon="component"')
   })
 })
+
+describe('SegmentedTabs cards look', () => {
+  const cards = props => (
+    <SegmentedTabs
+      look='cards'
+      label='Examples'
+      value='jpeg'
+      onChange={() => {}}
+      options={OPTIONS}
+      tabId={value => `tab-${value}`}
+      panelId={() => 'panel'}
+      {...props}
+    />
+  )
+
+  test('is a vertical tablist with the usual tab wiring', () => {
+    const html = renderMarkup(cards())
+    expect(html).toContain('role="tablist"')
+    expect(html).toContain('aria-label="Examples"')
+    expect(html).toContain('aria-orientation="vertical"')
+    const buttons = buttonsOf(html)
+    expect(buttons.map(tag => tag.match(/aria-selected="(\w+)"/)[1])).toEqual([
+      'false',
+      'true',
+      'false'
+    ])
+    buttons.forEach(tag => expect(tag).toContain('aria-controls="panel"'))
+  })
+
+  test.each([
+    ['ArrowDown', ['webp']],
+    ['ArrowUp', ['png']],
+    ['ArrowRight', ['webp']],
+    ['ArrowLeft', ['png']],
+    ['End', ['webp']],
+    ['Home', ['png']]
+  ])('moves on %s', (key, expected) => {
+    const selected = []
+    const strip = SegmentedTabs({
+      look: 'cards',
+      options: OPTIONS,
+      value: 'jpeg',
+      onChange: value => selected.push(value)
+    })
+    strip.props.onKeyDown(keyEvent(key).event)
+    expect(selected).toEqual(expected)
+  })
+
+  test('hands the scrolling track to the caller', () => {
+    const trackRef = { current: null }
+    const strip = SegmentedTabs({
+      look: 'cards',
+      options: OPTIONS,
+      value: 'jpeg',
+      onChange: () => {},
+      trackRef
+    })
+    expect(strip.props.trackRef).toBe(trackRef)
+  })
+
+  test('draws the selected card in the secondary color', () => {
+    const css = cssOf(cards())
+    expect(css).toContain('overflow-y:auto')
+    expect(css).toMatch(/outline:2px solid #[0-9a-f]+;outline-offset:2px/i)
+    expect(css).toMatch(/box-shadow:inset 0 0 0 1px/)
+  })
+})
+
+describe('revealSelectedSegment on the vertical axis', () => {
+  test('centers the selected card in an overflowing list', () => {
+    const scrolls = []
+    const strip = {
+      scrollHeight: 900,
+      clientHeight: 300,
+      querySelector: () => ({ offsetTop: 500, offsetHeight: 100 }),
+      scrollTo: options => scrolls.push(options)
+    }
+    revealSelectedSegment(strip, 'y')
+    expect(scrolls).toEqual([{ top: 400, behavior: 'smooth' }])
+  })
+
+  test('does not scroll a list that fits', () => {
+    const scrolls = []
+    const strip = {
+      scrollHeight: 300,
+      clientHeight: 300,
+      querySelector: () => ({ offsetTop: 100, offsetHeight: 100 }),
+      scrollTo: options => scrolls.push(options)
+    }
+    revealSelectedSegment(strip, 'y')
+    expect(scrolls).toEqual([])
+  })
+})

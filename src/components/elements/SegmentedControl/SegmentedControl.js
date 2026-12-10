@@ -98,6 +98,8 @@ export const RADIO_MOVES = {
   ArrowUp: backward
 }
 
+const VERTICAL_TAB_MOVES = RADIO_MOVES
+
 export const nextSegmentIndex = (moves, key, index, count) =>
   count > 0 && moves[key] ? moves[key](index, count) : null
 
@@ -149,22 +151,45 @@ const ScrollingOption = styled(SegmentedOption)`
   ${theme({ flex: 'none', whiteSpace: 'nowrap' })}
 `
 
-export const revealSelectedSegment = strip => {
+const SCROLL_AXES = {
+  x: {
+    scrollSize: 'scrollWidth',
+    clientSize: 'clientWidth',
+    offset: 'offsetLeft',
+    size: 'offsetWidth',
+    edge: 'left'
+  },
+  y: {
+    scrollSize: 'scrollHeight',
+    clientSize: 'clientHeight',
+    offset: 'offsetTop',
+    size: 'offsetHeight',
+    edge: 'top'
+  }
+}
+
+export const revealSelectedSegment = (strip, axis = 'x') => {
+  const { scrollSize, clientSize, offset, size, edge } = SCROLL_AXES[axis]
   const selected = strip?.querySelector(
     '[aria-selected="true"], [aria-checked="true"]'
   )
-  if (!selected || strip.scrollWidth <= strip.clientWidth) return
+  if (!selected || strip[scrollSize] <= strip[clientSize]) return
 
   strip.scrollTo({
-    left: selected.offsetLeft - (strip.clientWidth - selected.offsetWidth) / 2,
+    [edge]: selected[offset] - (strip[clientSize] - selected[size]) / 2,
     behavior: prefersReducedMotion() ? 'auto' : 'smooth'
   })
 }
 
-export const useRevealSelected = (stripRef, value) => {
+export const useRevealSelected = (stripRef, value, axis = 'x') => {
   useEffect(() => {
-    revealSelectedSegment(stripRef.current)
-  }, [stripRef, value])
+    revealSelectedSegment(stripRef.current, axis)
+  }, [stripRef, value, axis])
+}
+
+const useStripRef = trackRef => {
+  const ownRef = useRef(null)
+  return trackRef || ownRef
 }
 
 const WINDOW_TAB_HEIGHT = '36px'
@@ -245,23 +270,77 @@ const WindowTab = styled(Box)
   }
 `
 
-const TAB_LOOKS = {
-  segmented: {
-    Track: ScrollingTrack,
-    Tab: ScrollingOption,
-    fadeColor: colors.white
-  },
-  window: { Track: WindowTrack, Tab: WindowTab, fadeColor: colors.gray1 }
-}
+const CardTrack = styled(Flex)`
+  ${theme({
+    position: 'relative',
+    flexDirection: 'column',
+    gap: 2,
+    height: '100%',
+    minWidth: 0,
+    overflowY: 'auto',
+    overscrollBehavior: 'contain',
+    pr: 1,
+    scrollSnapType: 'y proximity'
+  })}
+`
+
+const CardTab = styled(Box)
+  .withConfig({
+    shouldForwardProp: prop => !['$active'].includes(prop)
+  })
+  .attrs({ as: 'button', type: 'button' })`
+  ${({ $active }) =>
+    theme({
+      appearance: 'none',
+      display: 'flex',
+      alignItems: 'center',
+      flexShrink: 0,
+      gap: 3,
+      width: '100%',
+      p: 3,
+      m: 0,
+      border: 1,
+      borderColor: $active ? 'secondary' : 'gray2',
+      borderRadius: 3,
+      bg: $active ? 'pinkest' : 'white',
+      boxShadow: $active ? `inset 0 0 0 1px ${colors.secondary}` : 'none',
+      color: 'inherit',
+      fontFamily: 'sans',
+      textAlign: 'left',
+      overflow: 'hidden',
+      scrollSnapAlign: 'start',
+      cursor: 'pointer'
+    })}
+  transition: border-color ${transition.medium},
+    background-color ${transition.medium}, box-shadow ${transition.medium};
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not([aria-selected='true']) {
+      ${theme({ borderColor: 'gray4' })};
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${colors.secondary};
+    outline-offset: 2px;
+  }
+`
 
 const ScrollingStrip = ({
   value,
   children,
+  trackRef,
   Track = ScrollingTrack,
   fadeColor = colors.white,
   ...props
 }) => {
-  const stripRef = useRef(null)
+  const stripRef = useStripRef(trackRef)
   useRevealSelected(stripRef, value)
 
   return (
@@ -274,6 +353,31 @@ const ScrollingStrip = ({
       </Track>
     </FadeBackgroundHorizontalProvider>
   )
+}
+
+const CardStrip = ({ value, children, trackRef, ...props }) => {
+  const stripRef = useStripRef(trackRef)
+  useRevealSelected(stripRef, value, 'y')
+
+  return (
+    <CardTrack ref={stripRef} aria-orientation='vertical' {...props}>
+      {children}
+    </CardTrack>
+  )
+}
+
+const SegmentedStrip = props => (
+  <ScrollingStrip Track={ScrollingTrack} fadeColor={colors.white} {...props} />
+)
+
+const WindowStrip = props => (
+  <ScrollingStrip Track={WindowTrack} fadeColor={colors.gray1} {...props} />
+)
+
+const TAB_LOOKS = {
+  segmented: { Strip: SegmentedStrip, Tab: ScrollingOption, moves: TAB_MOVES },
+  window: { Strip: WindowStrip, Tab: WindowTab, moves: TAB_MOVES },
+  cards: { Strip: CardStrip, Tab: CardTab, moves: VERTICAL_TAB_MOVES }
 }
 
 export const SegmentedControl = ({
@@ -331,22 +435,22 @@ export const SegmentedTabs = ({
   label,
   tabId = noId,
   panelId = noId,
-  look = 'segmented'
+  look = 'segmented',
+  trackRef
 }) => {
   const tabStop = tabStopOf(options, value)
-  const { Track, Tab, fadeColor } = TAB_LOOKS[look]
+  const { Strip, Tab, moves } = TAB_LOOKS[look]
 
   return (
-    <ScrollingStrip
+    <Strip
       value={value}
-      Track={Track}
-      fadeColor={fadeColor}
+      trackRef={trackRef}
       role='tablist'
       aria-label={label}
       onKeyDown={event =>
         handleSegmentKeyDown({
           event,
-          moves: TAB_MOVES,
+          moves,
           options,
           value,
           onChange
@@ -369,6 +473,6 @@ export const SegmentedTabs = ({
           </Tab>
         )
       })}
-    </ScrollingStrip>
+    </Strip>
   )
 }
