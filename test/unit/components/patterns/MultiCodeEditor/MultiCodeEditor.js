@@ -1,0 +1,29 @@
+import React from 'react'
+import { describe, expect, test } from 'vitest'
+
+import MultiCodeEditor from '../../../../../src/components/patterns/MultiCodeEditor/MultiCodeEditor'
+import { renderMarkup } from '../../../../utils/render-markup'
+
+const LANGUAGES = {
+  Express: 'app.get()',
+  'Next.js': 'export async function GET () {}',
+  Fastify: 'fastify.get()'
+}
+
+describe('MultiCodeEditor', () => {
+  test('picks the language with the shared segmented control', () => {
+    const html = renderMarkup(<MultiCodeEditor languages={LANGUAGES} />)
+    expect(html).toMatch(/role="radiogroup"[^>]*aria-label="Code language"/)
+    const options = [
+      ...html.matchAll(
+        /<button[^>]*role="radio"[^>]*aria-checked="(true|false)"[^>]*>([^<]*)/g
+      )
+    ].map(([, checked, label]) => [label, checked])
+    expect(options).toEqual([
+      ['Express', 'false'],
+      ['Next.js', 'true'],
+      ['Fastify', 'false']
+    ])
+    expect(html).not.toMatch(/<ul\b/)
+  })
+})

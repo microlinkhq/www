@@ -24,3 +24,24 @@ test.each([
   )
   expect(headingsOf(markup)).toEqual(PLAN_NAMES.map(text => ({ level, text })))
 })
+
+test('the mobile plan switcher is a tablist wired to the plan cards', () => {
+  const markup = renderMarkup(
+    <CurrencyProvider>
+      <Plans />
+    </CurrencyProvider>,
+    { url: '/pricing' }
+  )
+  expect(markup).toMatch(/role="tablist"[^>]*aria-label="Pricing plans"/)
+  const tabs = [
+    ...markup.matchAll(
+      /<button[^>]*role="tab"[^>]*aria-selected="(true|false)"[^>]*aria-controls="([^"]+)"[^>]*>([^<]*)/g
+    )
+  ].map(([, selected, panel, label]) => [label, panel, selected])
+  expect(tabs).toEqual([
+    ['Free', 'panel-free', 'false'],
+    ['Pro', 'panel-pro', 'true'],
+    ['Business &amp; Enterprise', 'panel-enterprise', 'false']
+  ])
+  for (const [, panel] of tabs) expect(markup).toContain(`id="${panel}"`)
+})

@@ -10,7 +10,7 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import Meta from 'components/elements/Meta/Meta'
-import Toggle from 'components/elements/Toggle/Toggle'
+import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 
 import UserAgentList from 'components/pages/user-agents/UserAgentList'
 import UserAgentsFaq, {
@@ -20,6 +20,12 @@ import toPlainText from 'components/patterns/Faq/to-plain-text'
 import { USER_AGENTS_COUNT } from 'components/pages/user-agents/counts'
 
 import userAgents from '../../static/user-agents.json'
+
+const USER_AGENT_TYPES = [
+  { value: 'user', label: 'User' },
+  { value: 'ai', label: 'AI' },
+  { value: 'crawler', label: 'Crawler' }
+]
 
 export const Head = () => (
   <Meta
@@ -106,19 +112,12 @@ const UserAgentsPage = () => {
           })}
         >
           <Box>
-            <Toggle
-              css={theme({
-                width: 'auto'
-              })}
-              defaultValue={type}
+            <SegmentedControl
+              name='User agent type'
+              options={USER_AGENT_TYPES}
+              value={type}
               onChange={value => setType({ type: value })}
-            >
-              {[
-                { id: 'user', node: 'User' },
-                { id: 'ai', node: 'AI' },
-                { id: 'crawler', node: 'Crawler' }
-              ]}
-            </Toggle>
+            />
           </Box>
         </Flex>
 

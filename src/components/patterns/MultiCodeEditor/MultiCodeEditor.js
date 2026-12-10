@@ -5,15 +5,16 @@ import Box from 'components/elements/Box'
 import { useCodeLanguage } from 'components/hook/use-code-language'
 import React, { useMemo } from 'react'
 import { Download } from 'lucide-react'
-import Tabs from '../Tabs'
+import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 import styled from 'styled-components'
-import { cx, theme } from 'theme'
+import { cx } from 'theme'
 
-const SelectLanguage = ({ value, onClick, ...props }) => (
-  <Tabs
+const SelectLanguage = ({ value, onChange, languages }) => (
+  <SegmentedControl
+    name='Code language'
     value={value}
-    onClick={event => onClick(event.target.textContent)}
-    {...props}
+    onChange={onChange}
+    options={languages.map(language => ({ value: language, label: language }))}
   />
 )
 
@@ -67,12 +68,10 @@ const ActionComponent = ({
       <Actions>
         <Box css={{ width: '100%' }}>
           <SelectLanguage
-            css={theme({ py: '2px' })}
             value={language}
-            onClick={setLanguage}
-          >
-            {languages}
-          </SelectLanguage>
+            onChange={setLanguage}
+            languages={languages}
+          />
         </Box>
       </Actions>
       {filename && (

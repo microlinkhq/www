@@ -1,10 +1,13 @@
-import React, { useCallback } from 'react'
+import React, { useEffect, useRef } from 'react'
 import styled from 'styled-components'
 import { colors, shadows, theme, transition } from 'theme'
 
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import { focusRing } from 'components/elements/field-chrome'
+import { FadeBackgroundHorizontalProvider } from 'components/elements/FadeBackground/FadeBackground'
+
+import { prefersReducedMotion } from 'helpers/reduced-motion'
 
 const MOBILE_MAX_WIDTH = '767px'
 
@@ -77,44 +80,143 @@ export const SegmentedOption = styled(Box)
   }
 `
 
-export const SegmentedControl = ({ options, value, onChange, name }) => {
-  const handleKeyDown = useCallback(
-    e => {
-      const currentIndex = options.findIndex(opt => opt.value === value)
-      let nextIndex
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        e.preventDefault()
-        nextIndex = (currentIndex + 1) % options.length
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        e.preventDefault()
-        nextIndex = (currentIndex - 1 + options.length) % options.length
-      } else {
-        return
-      }
-      onChange(options[nextIndex].value)
-    },
-    [options, value, onChange]
-  )
+const NEXT_INDEX = {
+  ArrowRight: (index, count) => (index + 1) % count,
+  ArrowDown: (index, count) => (index + 1) % count,
+  ArrowLeft: (index, count) => (index - 1 + count) % count,
+  ArrowUp: (index, count) => (index - 1 + count) % count,
+  Home: () => 0,
+  End: (index, count) => count - 1
+}
+
+export const nextSegmentIndex = (key, index, count) =>
+  NEXT_INDEX[key] ? NEXT_INDEX[key](index, count) : null
+
+export const handleSegmentKeyDown = ({ event, options, value, onChange }) => {
+  const current = options.findIndex(option => option.value === value)
+  const next = nextSegmentIndex(event.key, current, options.length)
+  if (next === null) return
+  event.preventDefault()
+  onChange(options[next].value)
+  event.currentTarget.querySelectorAll('button')[next]?.focus()
+}
+
+const SegmentLabel = ({ option }) => (
+  <>
+    {option.icon && <option.icon />}
+    {option.label}
+  </>
+)
+
+export const SegmentedControl = ({
+  options,
+  value,
+  onChange,
+  name,
+  ...props
+}) => (
+  <SegmentedTrack
+    role='radiogroup'
+    aria-label={name}
+    onKeyDown={event =>
+      handleSegmentKeyDown({ event, options, value, onChange })}
+    {...props}
+  >
+    {options.map(option => {
+      const isActive = value === option.value
+      return (
+        <SegmentedOption
+          key={option.value}
+          role='radio'
+          aria-checked={isActive}
+          tabIndex={isActive ? 0 : -1}
+          $active={isActive}
+          onClick={() => onChange(option.value)}
+        >
+          <SegmentLabel option={option} />
+        </SegmentedOption>
+      )
+    })}
+  </SegmentedTrack>
+)
+
+const TabStrip = styled(SegmentedTrack)`
+  ${theme({
+    flexWrap: 'nowrap',
+    width: 'fit-content',
+    maxWidth: '100%',
+    overflowX: 'auto',
+    overflowY: 'hidden'
+  })}
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+`
+
+const Tab = styled(SegmentedOption)`
+  ${theme({ flex: 'none', whiteSpace: 'nowrap' })}
+`
+
+const useRevealActiveTab = (stripRef, value) => {
+  useEffect(() => {
+    const strip = stripRef.current
+    const tab = strip?.querySelector('[aria-selected="true"]')
+    if (!tab || strip.scrollWidth <= strip.clientWidth) return
+
+    strip.scrollTo({
+      left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2,
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+    })
+  }, [stripRef, value])
+}
+
+export const SegmentedTabs = ({
+  options,
+  value,
+  onChange,
+  label,
+  tabId,
+  panelId,
+  fadeColor = colors.white,
+  ...props
+}) => {
+  const stripRef = useRef(null)
+  useRevealActiveTab(stripRef, value)
 
   return (
-    <SegmentedTrack role='radiogroup' aria-label={name}>
-      {options.map(opt => {
-        const isActive = value === opt.value
-        return (
-          <SegmentedOption
-            key={opt.value}
-            role='radio'
-            aria-checked={isActive}
-            tabIndex={isActive ? 0 : -1}
-            $active={isActive}
-            onClick={() => onChange(opt.value)}
-            onKeyDown={handleKeyDown}
-          >
-            {opt.icon && <opt.icon />}
-            {opt.label}
-          </SegmentedOption>
-        )
-      })}
-    </SegmentedTrack>
+    <FadeBackgroundHorizontalProvider
+      containerRef={stripRef}
+      fadeColor={fadeColor}
+    >
+      <TabStrip
+        ref={stripRef}
+        role='tablist'
+        aria-label={label}
+        onKeyDown={event =>
+          handleSegmentKeyDown({ event, options, value, onChange })}
+        {...props}
+      >
+        {options.map(option => {
+          const isActive = option.value === value
+          return (
+            <Tab
+              key={option.value}
+              id={tabId(option.value)}
+              role='tab'
+              aria-selected={isActive}
+              aria-controls={panelId(option.value)}
+              tabIndex={isActive ? 0 : -1}
+              $active={isActive}
+              onClick={() => onChange(option.value)}
+            >
+              <SegmentLabel option={option} />
+            </Tab>
+          )
+        })}
+      </TabStrip>
+    </FadeBackgroundHorizontalProvider>
   )
 }

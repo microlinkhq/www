@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
-import Toggle from 'components/elements/Toggle/Toggle'
+import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 import { theme } from 'theme'
 
 import EnterprisePlanCard from './EnterprisePlanCard'
@@ -11,10 +11,14 @@ import PlansFooter from './PlansFooter'
 import ProPlanCard from './ProPlanCard'
 
 const PLAN_TABS = [
-  { id: 'free', node: 'Free' },
-  { id: 'pro', node: 'Pro' },
-  { id: 'enterprise', node: 'Business & Enterprise' }
+  { value: 'free', label: 'Free' },
+  { value: 'pro', label: 'Pro' },
+  { value: 'enterprise', label: 'Business & Enterprise' }
 ]
+
+const planTabId = plan => `plan-tab-${plan}`
+
+const planPanelId = plan => `panel-${plan}`
 
 const DEFAULT_PLAN_TAB = 'pro'
 
@@ -40,14 +44,14 @@ const Plans = ({ footer = 'none', nameAs = 'h3' }) => {
           width: '100%'
         })}
       >
-        <Toggle
-          aria-label='Pricing plans'
-          defaultValue={DEFAULT_PLAN_TAB}
+        <SegmentedTabs
+          label='Pricing plans'
+          options={PLAN_TABS}
+          value={activePlan}
           onChange={setActivePlan}
-          css={theme({ width: 'auto' })}
-        >
-          {PLAN_TABS}
-        </Toggle>
+          tabId={planTabId}
+          panelId={planPanelId}
+        />
       </Flex>
       <Flex
         css={theme({

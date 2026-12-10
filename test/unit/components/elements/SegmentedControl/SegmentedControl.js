@@ -3,7 +3,13 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { ServerStyleSheet, ThemeProvider } from 'styled-components'
 import { describe, expect, test } from 'vitest'
 import themeSpec from '../../../../../src/theme'
-import { SegmentedControl } from '../../../../../src/components/elements/SegmentedControl/SegmentedControl'
+import {
+  SegmentedControl,
+  SegmentedTabs,
+  handleSegmentKeyDown,
+  nextSegmentIndex
+} from '../../../../../src/components/elements/SegmentedControl/SegmentedControl'
+import { renderMarkup } from '../../../../utils/render-markup'
 
 const cssOf = element => {
   const sheet = new ServerStyleSheet()
@@ -35,5 +41,129 @@ describe('SegmentedControl', () => {
     expect(css).toMatch(
       /@media \(forced-colors: active\)\{[^}]*:focus-visible\{[^}]*outline:2px solid CanvasText/
     )
+  })
+})
+
+const OPTIONS = [
+  { value: 'png', label: 'PNG' },
+  { value: 'jpeg', label: 'JPEG' },
+  { value: 'webp', label: 'WebP' }
+]
+
+const buttonsOf = html =>
+  [...html.matchAll(/<button\b[^>]*>[^<]*/g)].map(([tag]) => tag)
+
+const keyEvent = key => {
+  const focused = []
+  const buttons = OPTIONS.map((_, index) => ({
+    focus: () => focused.push(index)
+  }))
+  return {
+    event: {
+      key,
+      prevented: false,
+      preventDefault () {
+        this.prevented = true
+      },
+      currentTarget: { querySelectorAll: () => buttons }
+    },
+    focused
+  }
+}
+
+describe('nextSegmentIndex', () => {
+  test.each([
+    ['ArrowRight', 0, 1],
+    ['ArrowDown', 0, 1],
+    ['ArrowRight', 2, 0],
+    ['ArrowLeft', 0, 2],
+    ['ArrowUp', 1, 0],
+    ['Home', 2, 0],
+    ['End', 0, 2],
+    ['Enter', 1, null],
+    ['Tab', 1, null]
+  ])('%s from %i goes to %s', (key, index, expected) => {
+    expect(nextSegmentIndex(key, index, OPTIONS.length)).toBe(expected)
+  })
+})
+
+describe('handleSegmentKeyDown', () => {
+  test('selects the next option and moves focus onto it', () => {
+    const selected = []
+    const { event, focused } = keyEvent('ArrowRight')
+    handleSegmentKeyDown({
+      event,
+      options: OPTIONS,
+      value: 'jpeg',
+      onChange: value => selected.push(value)
+    })
+    expect(selected).toEqual(['webp'])
+    expect(focused).toEqual([2])
+    expect(event.prevented).toBe(true)
+  })
+
+  test('leaves other keys to the browser', () => {
+    const selected = []
+    const { event, focused } = keyEvent('Tab')
+    handleSegmentKeyDown({
+      event,
+      options: OPTIONS,
+      value: 'jpeg',
+      onChange: value => selected.push(value)
+    })
+    expect(selected).toEqual([])
+    expect(focused).toEqual([])
+    expect(event.prevented).toBe(false)
+  })
+})
+
+describe('SegmentedControl markup', () => {
+  test('is a labelled radio group with one focusable checked option', () => {
+    const html = renderMarkup(
+      <SegmentedControl
+        name='Format'
+        value='jpeg'
+        onChange={() => {}}
+        options={OPTIONS}
+        data-testid='format'
+      />
+    )
+    expect(html).toMatch(/role="radiogroup"[^>]*aria-label="Format"/)
+    expect(html).toContain('data-testid="format"')
+    const buttons = buttonsOf(html)
+    expect(buttons).toHaveLength(OPTIONS.length)
+    OPTIONS.forEach(({ value, label }, index) => {
+      const isActive = value === 'jpeg'
+      expect(buttons[index]).toContain('role="radio"')
+      expect(buttons[index]).toContain(`aria-checked="${isActive}"`)
+      expect(buttons[index]).toContain(`tabindex="${isActive ? 0 : -1}"`)
+      expect(buttons[index].endsWith(label)).toBe(true)
+    })
+  })
+})
+
+describe('SegmentedTabs markup', () => {
+  test('is a labelled tablist wiring each tab to its panel', () => {
+    const html = renderMarkup(
+      <SegmentedTabs
+        label='Plans'
+        value='jpeg'
+        onChange={() => {}}
+        options={OPTIONS}
+        tabId={value => `tab-${value}`}
+        panelId={value => `panel-${value}`}
+      />
+    )
+    expect(html).toMatch(/role="tablist"[^>]*aria-label="Plans"/)
+    const buttons = buttonsOf(html)
+    expect(buttons).toHaveLength(OPTIONS.length)
+    OPTIONS.forEach(({ value }, index) => {
+      const isActive = value === 'jpeg'
+      expect(buttons[index]).toContain(`id="tab-${value}"`)
+      expect(buttons[index]).toContain('role="tab"')
+      expect(buttons[index]).toContain(`aria-controls="panel-${value}"`)
+      expect(buttons[index]).toContain(`aria-selected="${isActive}"`)
+      expect(buttons[index]).toContain(`tabindex="${isActive ? 0 : -1}"`)
+    })
   })
 })
