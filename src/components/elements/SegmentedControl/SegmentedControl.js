@@ -98,8 +98,6 @@ export const RADIO_MOVES = {
   ArrowUp: backward
 }
 
-const VERTICAL_TAB_MOVES = RADIO_MOVES
-
 export const nextSegmentIndex = (moves, key, index, count) =>
   count > 0 && moves[key] ? moves[key](index, count) : null
 
@@ -386,7 +384,7 @@ const WindowStrip = props => (
 const TAB_LOOKS = {
   segmented: { Strip: SegmentedStrip, Tab: ScrollingOption, moves: TAB_MOVES },
   window: { Strip: WindowStrip, Tab: WindowTab, moves: TAB_MOVES },
-  cards: { Strip: CardStrip, Tab: CardTab, moves: VERTICAL_TAB_MOVES }
+  cards: { Strip: CardStrip, Tab: CardTab, moves: RADIO_MOVES }
 }
 
 export const SegmentedControl = ({

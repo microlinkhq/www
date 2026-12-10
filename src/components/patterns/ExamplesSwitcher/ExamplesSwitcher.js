@@ -77,7 +77,6 @@ const EMPTY_PANELS = []
 
 export const EXAMPLE_PANEL_ID = `${BASE_ID}-panel`
 export const exampleTabId = index => `${BASE_ID}-tab-${index}`
-const examplePanelId = () => EXAMPLE_PANEL_ID
 
 const TABS_FRAME_STYLE = theme({
   position: 'absolute',
@@ -169,7 +168,7 @@ const ExamplesSwitcher = ({
             value={activeIndex}
             onChange={setSelectedIndex}
             tabId={exampleTabId}
-            panelId={examplePanelId}
+            panelId={() => EXAMPLE_PANEL_ID}
             trackRef={listRef}
           />
         </Box>
