@@ -763,6 +763,11 @@
       "destination": "/docs/api/parameters/waitUntil"
     },
     {
+      "source": "/llms-full.txt",
+      "destination": "/llms.txt",
+      "permanent": false
+    },
+    {
       "source": "/blog/unavatar-generally-available",
       "destination": "/blog/unavatario-generally-available-now"
     },
