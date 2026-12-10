@@ -12,9 +12,9 @@ export const VIEWS = [
   { value: 'headers', label: 'Headers' }
 ]
 
-export const viewTabId = view => `view-button-${view}`
+export const viewTabId = (viewsId, view) => `${viewsId}-view-button-${view}`
 
-export const viewPanelId = view => `tabpanel-${view}`
+export const viewPanelId = (viewsId, view) => `${viewsId}-tabpanel-${view}`
 
 const ExpandHint = ({ isExpanded }) => (
   <LucideIcon
@@ -40,20 +40,22 @@ export const viewOptions = (activeView, isExpanded) =>
       : view
   )
 
-const ViewNavigation = React.memo(({ activeView, onViewClick, isExpanded }) => (
-  <Flex
-    css={theme({ width: TERMINAL_WIDTH, pt: 2, justifyContent: 'flex-end' })}
-  >
-    <SegmentedTabs
-      label='Response view options'
-      options={viewOptions(activeView, isExpanded)}
-      value={activeView}
-      onChange={onViewClick}
-      tabId={viewTabId}
-      panelId={viewPanelId}
-    />
-  </Flex>
-))
+const ViewNavigation = React.memo(
+  ({ viewsId, activeView, onViewClick, isExpanded }) => (
+    <Flex
+      css={theme({ width: TERMINAL_WIDTH, pt: 2, justifyContent: 'flex-end' })}
+    >
+      <SegmentedTabs
+        label='Response view options'
+        options={viewOptions(activeView, isExpanded)}
+        value={activeView}
+        onChange={onViewClick}
+        tabId={view => viewTabId(viewsId, view)}
+        panelId={view => viewPanelId(viewsId, view)}
+      />
+    </Flex>
+  )
+)
 
 ViewNavigation.displayName = 'ViewNavigation'
 

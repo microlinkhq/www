@@ -21,7 +21,13 @@ const EDITOR_TEXTAREA_STYLE = {
   caretColor: colors.secondary
 }
 
-function InteractiveCodeEditor ({ activeLanguage, editable, code, setCode }) {
+function InteractiveCodeEditor ({
+  viewsId,
+  activeLanguage,
+  editable,
+  code,
+  setCode
+}) {
   const textareaRef = useRef(null)
   const codeRef = useRef(null)
   const langClass = LANGUAGE_MAP[activeLanguage] || 'javascript'
@@ -42,8 +48,8 @@ function InteractiveCodeEditor ({ activeLanguage, editable, code, setCode }) {
       }}
       role='tabpanel'
       aria-label='Code editor'
-      id={viewPanelId('code')}
-      aria-labelledby={viewTabId('code')}
+      id={viewPanelId(viewsId, 'code')}
+      aria-labelledby={viewTabId(viewsId, 'code')}
       aria-describedby='code-editor-help'
     >
       <Content

@@ -32,7 +32,7 @@ describe('response view', () => {
 
   test('the code view is a tabpanel the code tab controls', () => {
     expect(codeEditor).toMatch(
-      /role='tabpanel'\s*aria-label='Code editor'\s*id=\{viewPanelId\('code'\)\}\s*aria-labelledby=\{viewTabId\('code'\)\}/
+      /role='tabpanel'\s*aria-label='Code editor'\s*id=\{viewPanelId\(viewsId, 'code'\)\}\s*aria-labelledby=\{viewTabId\(viewsId, 'code'\)\}/
     )
   })
 
@@ -41,11 +41,15 @@ describe('response view', () => {
       "if (contentType.startsWith('image/'))",
       "aria-label='Response content'"
     )
-    expect(responseView).toMatch(/<ViewPanel view=\{activeView\}>\s*<Code/)
-    expect(imageView).toMatch(/<ViewPanel view=\{activeView\}>\s*<Flex/)
+    expect(responseView).toMatch(
+      /<ViewPanel viewsId=\{viewsId\} view=\{activeView\}>\s*<Code/
+    )
+    expect(imageView).toMatch(
+      /<ViewPanel viewsId=\{viewsId\} view=\{activeView\}>\s*<Flex/
+    )
     expect(imageView).not.toContain('viewPanelId(')
     expect(source).toMatch(
-      /const ViewPanel = [^]*?role='tabpanel'[^]*?id=\{viewPanelId\(view\)\}[^]*?aria-labelledby=\{viewTabId\(view\)\}/
+      /const ViewPanel = [^]*?role='tabpanel'[^]*?id=\{viewPanelId\(viewsId, view\)\}[^]*?aria-labelledby=\{viewTabId\(viewsId, view\)\}/
     )
   })
 

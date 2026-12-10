@@ -1,11 +1,9 @@
 import React from 'react'
 import { expect, test } from 'vitest'
 
+import MultiCodeEditorInteractive from '../../../../../../src/components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
 import ViewNavigation, {
-  VIEWS,
-  viewOptions,
-  viewPanelId,
-  viewTabId
+  VIEWS
 } from '../../../../../../src/components/patterns/MultiCodeEditor/interactive/view-navigation'
 import { renderMarkup } from '../../../../../utils/render-markup'
 
@@ -20,51 +18,74 @@ const tabsOf = html =>
     panel,
     tabindex,
     label: content.replace(/<[^>]+>/g, ''),
-    hasChevron: content.includes('<svg')
+    chevron: content.match(/lucide-chevron-(up|down)/)?.[1] ?? null
   }))
 
-test('the response views are segmented tabs wired to the editor panels', () => {
-  const html = renderMarkup(
+const renderNavigation = ({ activeView = 'body', isExpanded = false } = {}) =>
+  renderMarkup(
     <ViewNavigation
-      activeView='body'
+      viewsId='editor'
+      activeView={activeView}
       onViewClick={() => {}}
-      isExpanded={false}
+      isExpanded={isExpanded}
     />
   )
+
+test('the response views are segmented tabs wired to the editor panels', () => {
+  const html = renderNavigation()
   expect(html).toMatch(/role="tablist"[^>]*aria-label="Response view options"/)
   expect(tabsOf(html)).toEqual(
     VIEWS.map(({ value, label }) => ({
-      id: viewTabId(value),
+      id: `editor-view-button-${value}`,
       selected: String(value === 'body'),
-      panel: viewPanelId(value),
+      panel: `editor-tabpanel-${value}`,
       tabindex: value === 'body' ? '0' : '-1',
       label,
-      hasChevron: value === 'body'
+      chevron: value === 'body' ? 'down' : null
     }))
   )
 })
 
-test('the panel ids match the ones the content area renders', () => {
-  expect(viewTabId('code')).toBe('view-button-code')
-  expect(viewPanelId('headers')).toBe('tabpanel-headers')
+test('the active view points its chevron at the next toggle', () => {
+  const chevrons = isExpanded =>
+    tabsOf(renderNavigation({ activeView: 'headers', isExpanded })).map(
+      ({ chevron }) => chevron
+    )
+  expect(chevrons(false)).toEqual([null, null, 'down'])
+  expect(chevrons(true)).toEqual([null, null, 'up'])
 })
 
-test.each([
-  [false, 'lucide-chevron-down'],
-  [true, 'lucide-chevron-up']
-])(
-  'the active view points its chevron at the next toggle (expanded: %s)',
-  (isExpanded, chevron) => {
-    const html = renderMarkup(
-      <ViewNavigation
-        activeView='headers'
-        onViewClick={() => {}}
-        isExpanded={isExpanded}
-      />
+const RESPONSE = {
+  body: new TextEncoder().encode('{}'),
+  headers: { 'content-type': 'application/json' }
+}
+
+test('each editor on a page wires its tabs to its own panel', () => {
+  const html = renderMarkup(
+    <>
+      {[0, 1].map(index => (
+        <MultiCodeEditorInteractive
+          key={index}
+          mqlCode={{ url: 'https://example.com' }}
+          defaultResponseData={RESPONSE}
+        />
+      ))}
+    </>
+  )
+  const tabs = tabsOf(html)
+  const panels = [
+    ...html.matchAll(
+      /role="tabpanel"[^>]*id="([^"]+)"[^>]*aria-labelledby="([^"]+)"/g
     )
-    expect(html).toContain(chevron)
-    expect(
-      viewOptions('headers', isExpanded).map(({ label }) => typeof label)
-    ).toEqual(['string', 'string', 'object'])
-  }
-)
+  ].map(([, id, labelledBy]) => ({ id, labelledBy }))
+
+  expect(tabs).toHaveLength(2 * VIEWS.length)
+  expect(new Set(tabs.map(({ id }) => id)).size).toBe(tabs.length)
+  expect(panels).toHaveLength(2)
+  expect(panels[0].id).not.toBe(panels[1].id)
+  panels.forEach((panel, index) => {
+    const codeTab = tabs[index * VIEWS.length]
+    expect(codeTab.panel).toBe(panel.id)
+    expect(panel.labelledBy).toBe(codeTab.id)
+  })
+})

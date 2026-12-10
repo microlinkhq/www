@@ -12,11 +12,11 @@ import { contentTypeOf } from './hooks'
 import { Content, fontStyles } from './content'
 import { viewPanelId, viewTabId } from './view-navigation'
 
-const ViewPanel = ({ view, ...props }) => (
+const ViewPanel = ({ viewsId, view, ...props }) => (
   <div
     role='tabpanel'
-    id={viewPanelId(view)}
-    aria-labelledby={viewTabId(view)}
+    id={viewPanelId(viewsId, view)}
+    aria-labelledby={viewTabId(viewsId, view)}
     {...props}
   />
 )
@@ -42,6 +42,7 @@ const IMAGE_OVERLAY_STYLE = {
 
 const ContentArea = React.memo(
   ({
+    viewsId,
     activeView,
     code,
     setCode,
@@ -74,6 +75,7 @@ const ContentArea = React.memo(
           condition={activeView === 'code'}
           render={() => (
             <InteractiveCodeEditor
+              viewsId={viewsId}
               codeSnippets={codeSnippets}
               activeLanguage={language}
               editable={editable}
@@ -116,7 +118,7 @@ const ContentArea = React.memo(
               )
 
               return (
-                <ViewPanel view={activeView}>
+                <ViewPanel viewsId={viewsId} view={activeView}>
                   <Code language='json'>{formattedJson}</Code>
                 </ViewPanel>
               )
@@ -137,7 +139,7 @@ const ContentArea = React.memo(
               }
 
               return (
-                <ViewPanel view={activeView}>
+                <ViewPanel viewsId={viewsId} view={activeView}>
                   <Flex
                     onClick={handleImageClick}
                     onKeyDown={handleKeyDown}
@@ -184,8 +186,8 @@ const ContentArea = React.memo(
                 as='pre'
                 role='tabpanel'
                 aria-label='Response content'
-                id={viewPanelId(activeView)}
-                aria-labelledby={viewTabId(activeView)}
+                id={viewPanelId(viewsId, activeView)}
+                aria-labelledby={viewTabId(viewsId, activeView)}
               >
                 {contentType && contentType.includes('text/')
                   ? new TextDecoder().decode(body)
@@ -201,8 +203,8 @@ const ContentArea = React.memo(
             <TerminalText
               style={{ padding: 0, ...fontStyles }}
               role='tabpanel'
-              id={viewPanelId(activeView)}
-              aria-labelledby={viewTabId(activeView)}
+              id={viewPanelId(viewsId, activeView)}
+              aria-labelledby={viewTabId(viewsId, activeView)}
               aria-label='Response headers'
             >
               {!responseData
