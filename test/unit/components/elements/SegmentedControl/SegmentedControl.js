@@ -10,8 +10,10 @@ import {
   RADIO_MOVES,
   TAB_MOVES,
   nextSegmentIndex,
+  revealAxisOf,
   revealSelectedSegment,
-  useRevealSelected
+  useRevealSelected,
+  useStripRef
 } from '../../../../../src/components/elements/SegmentedControl/SegmentedControl'
 import { renderMarkup } from '../../../../utils/render-markup'
 import { createHeadlessRoot } from '../../../../utils/headless-root'
@@ -586,29 +588,126 @@ describe('SegmentedTabs cards look', () => {
     expect(css).toMatch(/outline:2px solid #[0-9a-f]+;outline-offset:2px/i)
     expect(css).toMatch(/box-shadow:inset 0 0 0 1px/)
   })
+
+  test('keeps the focus ring in forced colors', () => {
+    const css = cssOf(cards())
+    expect(css).toMatch(
+      /@media \(forced-colors: active\)\{[^}]*:focus-visible\{[^}]*outline:2px solid CanvasText/
+    )
+  })
 })
 
-describe('revealSelectedSegment on the vertical axis', () => {
-  test('centers the selected card in an overflowing list', () => {
+describe('revealAxisOf', () => {
+  test.each([
+    ['vertical', 'y'],
+    ['horizontal', 'x'],
+    [null, 'x']
+  ])('maps aria-orientation %s to %s', (orientation, axis) => {
+    const strip =
+      orientation === null
+        ? null
+        : {
+            getAttribute: name =>
+              name === 'aria-orientation' ? orientation : null
+          }
+    expect(revealAxisOf(strip)).toBe(axis)
+  })
+
+  test('revealSelectedSegment follows aria-orientation when the axis is omitted', () => {
     const scrolls = []
     const strip = {
+      getAttribute: name => (name === 'aria-orientation' ? 'vertical' : null),
       scrollHeight: 900,
       clientHeight: 300,
+      scrollWidth: 300,
+      clientWidth: 300,
       querySelector: () => ({ offsetTop: 500, offsetHeight: 100 }),
       scrollTo: options => scrolls.push(options)
     }
+    revealSelectedSegment(strip)
+    expect(scrolls).toEqual([{ top: 400, behavior: 'smooth' }])
+  })
+})
+
+describe('useStripRef', () => {
+  test('reuses the caller ref, or keeps one of its own', async () => {
+    const seen = []
+    const provided = { current: null }
+    const Probe = ({ trackRef }) => {
+      seen.push(useStripRef(trackRef))
+      return null
+    }
+    const root = createHeadlessRoot()
+    try {
+      await act(async () =>
+        root.render(createElement(Probe, { trackRef: provided }))
+      )
+      await act(async () => root.render(createElement(Probe, {})))
+      expect(seen[0]).toBe(provided)
+      expect(seen[1]).toEqual({ current: null })
+      expect(seen[1]).not.toBe(provided)
+    } finally {
+      await act(async () => root.unmount())
+      vi.unstubAllGlobals()
+    }
+  })
+})
+
+describe('revealSelectedSegment on the vertical axis', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  const verticalStrip = ({
+    scrollHeight = 900,
+    clientHeight = 300,
+    tab = { offsetTop: 500, offsetHeight: 100 }
+  } = {}) => {
+    const scrolls = []
+    return {
+      scrolls,
+      strip: {
+        scrollHeight,
+        clientHeight,
+        scrollWidth: 300,
+        clientWidth: 300,
+        querySelector: () => tab,
+        scrollTo: options => scrolls.push(options)
+      }
+    }
+  }
+
+  test('centers the selected card in an overflowing list', () => {
+    const { strip, scrolls } = verticalStrip()
     revealSelectedSegment(strip, 'y')
     expect(scrolls).toEqual([{ top: 400, behavior: 'smooth' }])
   })
 
   test('does not scroll a list that fits', () => {
-    const scrolls = []
-    const strip = {
+    const { strip, scrolls } = verticalStrip({
       scrollHeight: 300,
-      clientHeight: 300,
-      querySelector: () => ({ offsetTop: 100, offsetHeight: 100 }),
-      scrollTo: options => scrolls.push(options)
+      clientHeight: 300
+    })
+    revealSelectedSegment(strip, 'y')
+    expect(scrolls).toEqual([])
+  })
+
+  test('jumps without smooth scrolling under reduced motion', () => {
+    vi.stubGlobal('window', { matchMedia: () => ({ matches: true }) })
+    const { strip, scrolls } = verticalStrip()
+    revealSelectedSegment(strip, 'y')
+    expect(scrolls).toEqual([{ top: 400, behavior: 'auto' }])
+  })
+
+  test.each([
+    ['no card is selected', { tab: null }],
+    ['the strip has not mounted', { strip: null }]
+  ])('does not scroll when %s', (_, shape) => {
+    if (shape.strip === null) {
+      expect(() => revealSelectedSegment(null, 'y')).not.toThrow()
+      return
     }
+    const { strip, scrolls } = verticalStrip(shape)
     revealSelectedSegment(strip, 'y')
     expect(scrolls).toEqual([])
   })

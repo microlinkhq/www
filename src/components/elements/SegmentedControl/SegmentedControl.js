@@ -168,7 +168,10 @@ const SCROLL_AXES = {
   }
 }
 
-export const revealSelectedSegment = (strip, axis = 'x') => {
+export const revealAxisOf = strip =>
+  strip?.getAttribute?.('aria-orientation') === 'vertical' ? 'y' : 'x'
+
+export const revealSelectedSegment = (strip, axis = revealAxisOf(strip)) => {
   const { scrollSize, clientSize, offset, size, edge } = SCROLL_AXES[axis]
   const selected = strip?.querySelector(
     '[aria-selected="true"], [aria-checked="true"]'
@@ -181,13 +184,13 @@ export const revealSelectedSegment = (strip, axis = 'x') => {
   })
 }
 
-export const useRevealSelected = (stripRef, value, axis = 'x') => {
+export const useRevealSelected = (stripRef, value, axis) => {
   useEffect(() => {
     revealSelectedSegment(stripRef.current, axis)
   }, [stripRef, value, axis])
 }
 
-const useStripRef = trackRef => {
+export const useStripRef = trackRef => {
   const ownRef = useRef(null)
   return trackRef || ownRef
 }
@@ -330,6 +333,12 @@ const CardTab = styled(Box)
     outline: 2px solid ${colors.secondary};
     outline-offset: 2px;
   }
+
+  @media (forced-colors: active) {
+    &:focus-visible {
+      outline: 2px solid CanvasText;
+    }
+  }
 `
 
 const ScrollingStrip = ({
@@ -357,7 +366,7 @@ const ScrollingStrip = ({
 
 const CardStrip = ({ value, children, trackRef, ...props }) => {
   const stripRef = useStripRef(trackRef)
-  useRevealSelected(stripRef, value, 'y')
+  useRevealSelected(stripRef, value)
 
   return (
     <CardTrack ref={stripRef} aria-orientation='vertical' {...props}>
