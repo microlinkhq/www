@@ -9,7 +9,6 @@ import NerdStatsOverlay, {
   extractNerdStats
 } from 'components/patterns/NerdStats/NerdStats'
 import { SavedLabel } from 'components/patterns/SavedLabel'
-import { ensureProtocol } from 'helpers/browser-address'
 import { trackEvent } from 'helpers/gtag'
 import { ApiFooter } from './ApiFooter'
 import { BrowserToolbar } from './BrowserToolbar'
@@ -32,7 +31,7 @@ const PreviewArea = styled(Box)`
 const useDeepLinkUrl = () => {
   const [query] = useQueryState()
   const url = query?.url
-  return typeof url === 'string' && url ? ensureProtocol(url) : undefined
+  return typeof url === 'string' ? url : undefined
 }
 
 export const PreviewBrowser = ({

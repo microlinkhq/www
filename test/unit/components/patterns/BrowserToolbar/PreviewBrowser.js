@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { act } from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { PreviewBrowser } from '../../../../../src/components/patterns/BrowserToolbar/PreviewBrowser'
@@ -12,6 +12,10 @@ let page
 
 vi.mock('components/hook/use-query-state', () => ({
   useQueryState: () => [deepLinkQuery, () => {}]
+}))
+vi.mock('components/patterns/NerdStats/NerdStats', async importOriginal => ({
+  ...(await importOriginal()),
+  default: () => 'Response details'
 }))
 vi.mock('helpers/gtag', () => ({
   trackEvent: (...args) => globalThis.__trackEvent?.(...args)
@@ -188,6 +192,82 @@ describe('PreviewBrowser', () => {
         { queryUrl: 'https://example.com', syncQuery: false, skipCache: true }
       ]
     ])
+  })
+
+  test('ArrowUp from the field wraps to the last history entry', async () => {
+    vi.useFakeTimers()
+    const { onSubmit } = await mount()
+    await typeDraft('example.com')
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    await typeDraft('example.org')
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    await page.focus(input())
+    await page.press(input(), 'ArrowUp')
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    expect(submitted(onSubmit)).toEqual([
+      'https://example.com',
+      'https://example.org',
+      SAVED.url
+    ])
+  })
+
+  test('typing after an arrow key submits what was typed', async () => {
+    vi.useFakeTimers()
+    const { onSubmit } = await mount()
+    await page.focus(input())
+    await page.press(input(), 'ArrowDown')
+    await page.type(input(), 'example.com')
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    expect(submitted(onSubmit)).toEqual(['https://example.com'])
+  })
+
+  test('nerd stats with a draft that is not a URL load the URL that ran', async () => {
+    const { onSubmit } = await mount()
+    await typeDraft('foo')
+    await page.click(page.byLabel('Show nerd stats'))
+    expect(submitted(onSubmit)).toEqual([SAVED.url])
+  })
+
+  test('the response details stay hidden until nerd stats are asked for', async () => {
+    await mount({
+      response: { headers: new Headers({ 'x-cache-status': 'HIT' }) }
+    })
+    const overlay = () => page.text().includes('Response details')
+    expect(overlay()).toBe(false)
+    await page.click(page.byLabel('Show nerd stats'))
+    expect(overlay()).toBe(true)
+  })
+
+  test('a click in the window closes the history, a click on the footer keeps it', async () => {
+    await mount()
+    const listbox = () => page.all(node => node.attributes.role === 'listbox')
+    const ancestors = node =>
+      node ? [node, ...ancestors(node.parentNode)] : []
+    const frame = ancestors(input()).find(node => page.props(node).onClick)
+    const footerNode = page.all(node =>
+      node.attributes.class?.includes('browser-api-footer')
+    )[0]
+    const clickOn = target =>
+      act(async () => page.props(frame).onClick({ target }))
+
+    await page.focus(input())
+    expect(listbox()).toHaveLength(1)
+    await clickOn(footerNode)
+    expect(listbox()).toHaveLength(1)
+    await clickOn(input())
+    expect(listbox()).toHaveLength(1)
+    await clickOn(frame)
+    expect(listbox()).toHaveLength(0)
+  })
+
+  test('a deep link with several URLs leaves the saved URL in place', async () => {
+    deepLinkQuery = { url: ['github.com', 'vercel.com'] }
+    await mount()
+    expect(`https://${input().value}`).toBe(SAVED.url)
   })
 
   test('a deep link that is not a URL leaves the saved URL in place', async () => {

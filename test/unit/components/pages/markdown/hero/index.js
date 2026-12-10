@@ -518,3 +518,9 @@ test.each([
   await settle(() => requests[1].succeed({ markdown: 'second page' }))
   expect(pane().trimEnd()).toBe('second page')
 })
+
+test('unmounting during a request aborts it', async () => {
+  await enter(OTHER_URL)
+  await page.unmount()
+  expect(requests[0].signal.aborted).toBe(true)
+})

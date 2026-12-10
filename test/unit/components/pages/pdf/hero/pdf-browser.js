@@ -75,5 +75,7 @@ describe('PdfBrowser', () => {
     await enter('https://example.com')
     await act(async () => requests[0].succeedWithoutBody())
     expect(dialogs()).toEqual([])
+    await page.click(page.byLabel('Show nerd stats'))
+    expect(requests).toHaveLength(2)
   })
 })

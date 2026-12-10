@@ -67,6 +67,25 @@ class FakeNode {
     return child
   }
 
+  matches (selector) {
+    return selector.split(',').some(part => {
+      const simple = part.trim()
+      if (simple.startsWith('.')) {
+        return (this.attributes.class ?? '')
+          .split(' ')
+          .includes(simple.slice(1))
+      }
+      const attribute = simple.match(/^\[([\w-]+)="([^"]*)"\]$/)
+      if (attribute) return this.attributes[attribute[1]] === attribute[2]
+      return this.nodeName === simple.toUpperCase()
+    })
+  }
+
+  closest (selector) {
+    if (this.nodeType === 1 && this.matches(selector)) return this
+    return this.parentNode?.closest?.(selector) ?? null
+  }
+
   setAttribute (name, value) {
     this.attributes[name] = String(value)
   }

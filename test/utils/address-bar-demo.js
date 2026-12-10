@@ -165,6 +165,18 @@ export const describeAddressBarDemo = ({
       })
     }
 
+    test('the next URL does not show the response details of the last one', async () => {
+      await requestOtherUrl()
+      await act(async () => requests[0].succeed(result))
+      await page.focus(input())
+      await page.type(input(), 'example.org')
+      await page.press(input(), 'Enter')
+      await page.wait(BLUR_MS)
+      await page.click(page.byLabel('Show nerd stats'))
+      expect(requests).toHaveLength(2)
+      expect(page.text()).not.toContain('example.com/a')
+    })
+
     test('focusing and leaving the field sends nothing', async () => {
       await page.focus(input())
       await page.blur(input())

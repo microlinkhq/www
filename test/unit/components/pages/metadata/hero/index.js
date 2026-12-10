@@ -109,6 +109,15 @@ describe('metadata hero', () => {
     expect(requests).toHaveLength(1)
   })
 
+  test('the next URL does not show the response details of the last one', async () => {
+    await enter(OTHER_URL)
+    await act(async () => requests[0].succeed(LIVE_DATA))
+    await enter('https://example.org')
+    await page.click(page.byLabel('Show nerd stats'))
+    expect(requests).toHaveLength(2)
+    expect(page.text()).not.toContain('Response details')
+  })
+
   test('arrow keys and Enter pick a URL from the history', async () => {
     await page.focus(input())
     await page.press(input(), 'ArrowDown')

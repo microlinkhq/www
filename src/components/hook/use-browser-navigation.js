@@ -141,11 +141,10 @@ export const useBrowserNavigation = ({
         skipBlurRef.current = false
         return
       }
-      const normalized = toNavigableUrl(value)
-      if (normalized && normalized !== currentUrl) {
-        submitUrl(normalized)
-      } else {
+      if (toNavigableUrl(value) === currentUrl) {
         discardDraft()
+      } else {
+        submitUrl(value)
       }
     }, BLUR_SUBMIT_DELAY_MS)
   }
@@ -157,20 +156,18 @@ export const useBrowserNavigation = ({
   }
 
   const handleKeyDown = e => {
-    const isHistoryOpen = isFocused && history.length > 0
-
-    if (isHistoryOpen && e.key === 'ArrowDown') {
+    if (e.key === 'ArrowDown') {
       e.preventDefault()
       setActiveIndex(index => (index + 1) % history.length)
       return
     }
-    if (isHistoryOpen && e.key === 'ArrowUp') {
+    if (e.key === 'ArrowUp') {
       e.preventDefault()
       setActiveIndex(index => (index <= 0 ? history.length - 1 : index - 1))
       return
     }
     if (e.key === 'Enter') {
-      if (isHistoryOpen && activeIndex >= 0) {
+      if (activeIndex >= 0) {
         e.preventDefault()
         handleHistoryClick(history[activeIndex])
         return
