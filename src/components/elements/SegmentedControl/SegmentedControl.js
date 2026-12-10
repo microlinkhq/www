@@ -92,7 +92,7 @@ const NEXT_INDEX = {
 }
 
 export const nextSegmentIndex = (key, index, count) =>
-  NEXT_INDEX[key] ? NEXT_INDEX[key](index, count) : null
+  count > 0 && NEXT_INDEX[key] ? NEXT_INDEX[key](index, count) : null
 
 export const handleSegmentKeyDown = ({ event, options, value, onChange }) => {
   const current = Math.max(
@@ -116,13 +116,7 @@ const SegmentLabel = ({ option }) => (
   </>
 )
 
-export const SegmentedControl = ({
-  options,
-  value,
-  onChange,
-  name,
-  ...props
-}) => {
+export const SegmentedControl = ({ options, value, onChange, name }) => {
   const tabStop = tabStopOf(options, value)
   return (
     <SegmentedTrack
@@ -130,7 +124,6 @@ export const SegmentedControl = ({
       aria-label={name}
       onKeyDown={event =>
         handleSegmentKeyDown({ event, options, value, onChange })}
-      {...props}
     >
       {options.map(option => {
         const isActive = value === option.value
@@ -171,16 +164,19 @@ const Tab = styled(SegmentedOption)`
   ${theme({ flex: 'none', whiteSpace: 'nowrap' })}
 `
 
+export const revealActiveTab = strip => {
+  const tab = strip?.querySelector('[aria-selected="true"]')
+  if (!tab || strip.scrollWidth <= strip.clientWidth) return
+
+  strip.scrollTo({
+    left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2,
+    behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+  })
+}
+
 const useRevealActiveTab = (stripRef, value) => {
   useEffect(() => {
-    const strip = stripRef.current
-    const tab = strip?.querySelector('[aria-selected="true"]')
-    if (!tab || strip.scrollWidth <= strip.clientWidth) return
-
-    strip.scrollTo({
-      left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2,
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth'
-    })
+    revealActiveTab(stripRef.current)
   }, [stripRef, value])
 }
 
@@ -190,9 +186,7 @@ export const SegmentedTabs = ({
   onChange,
   label,
   tabId = noId,
-  panelId = noId,
-  fadeColor = colors.white,
-  ...props
+  panelId = noId
 }) => {
   const stripRef = useRef(null)
   useRevealActiveTab(stripRef, value)
@@ -201,7 +195,7 @@ export const SegmentedTabs = ({
   return (
     <FadeBackgroundHorizontalProvider
       containerRef={stripRef}
-      fadeColor={fadeColor}
+      fadeColor={colors.white}
     >
       <TabStrip
         ref={stripRef}
@@ -209,7 +203,6 @@ export const SegmentedTabs = ({
         aria-label={label}
         onKeyDown={event =>
           handleSegmentKeyDown({ event, options, value, onChange })}
-        {...props}
       >
         {options.map(option => {
           const isActive = option.value === value

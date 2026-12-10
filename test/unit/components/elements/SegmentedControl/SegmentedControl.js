@@ -1,13 +1,14 @@
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { ServerStyleSheet, ThemeProvider } from 'styled-components'
-import { describe, expect, test } from 'vitest'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 import themeSpec from '../../../../../src/theme'
 import {
   SegmentedControl,
   SegmentedTabs,
   handleSegmentKeyDown,
-  nextSegmentIndex
+  nextSegmentIndex,
+  revealActiveTab
 } from '../../../../../src/components/elements/SegmentedControl/SegmentedControl'
 import { renderMarkup } from '../../../../utils/render-markup'
 
@@ -85,6 +86,13 @@ describe('nextSegmentIndex', () => {
   ])('%s from %i goes to %s', (key, index, expected) => {
     expect(nextSegmentIndex(key, index, OPTIONS.length)).toBe(expected)
   })
+
+  test.each(['ArrowRight', 'ArrowLeft', 'Home', 'End'])(
+    '%s with no options goes nowhere',
+    key => {
+      expect(nextSegmentIndex(key, 0, 0)).toBe(null)
+    }
+  )
 })
 
 describe('handleSegmentKeyDown', () => {
@@ -125,11 +133,9 @@ describe('SegmentedControl markup', () => {
         value='jpeg'
         onChange={() => {}}
         options={OPTIONS}
-        data-testid='format'
       />
     )
     expect(html).toMatch(/role="radiogroup"[^>]*aria-label="Format"/)
-    expect(html).toContain('data-testid="format"')
     const buttons = buttonsOf(html)
     expect(buttons).toHaveLength(OPTIONS.length)
     OPTIONS.forEach(({ value, label }, index) => {
@@ -193,5 +199,61 @@ describe('no option matches the value', () => {
       onChange: value => selected.push(value)
     })
     expect(selected).toEqual(['webp'])
+  })
+})
+
+const stripOf = ({ scrollWidth, clientWidth, tab }) => {
+  const scrolls = []
+  return {
+    scrolls,
+    strip: {
+      scrollWidth,
+      clientWidth,
+      querySelector: () => tab,
+      scrollTo: options => scrolls.push(options)
+    }
+  }
+}
+
+describe('revealActiveTab', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  test('jumps without smooth scrolling under reduced motion', () => {
+    vi.stubGlobal('window', { matchMedia: () => ({ matches: true }) })
+    const { strip, scrolls } = stripOf({
+      scrollWidth: 600,
+      clientWidth: 300,
+      tab: { offsetLeft: 400, offsetWidth: 100 }
+    })
+    revealActiveTab(strip)
+    expect(scrolls).toEqual([{ left: 300, behavior: 'auto' }])
+  })
+
+  test('centers the selected tab in an overflowing strip', () => {
+    const { strip, scrolls } = stripOf({
+      scrollWidth: 600,
+      clientWidth: 300,
+      tab: { offsetLeft: 400, offsetWidth: 100 }
+    })
+    revealActiveTab(strip)
+    expect(scrolls).toEqual([{ left: 300, behavior: 'smooth' }])
+  })
+
+  test.each([
+    ['the strip fits', { scrollWidth: 300, clientWidth: 300 }],
+    ['no tab is selected', { scrollWidth: 600, clientWidth: 300, tab: null }]
+  ])('does not scroll when %s', (_, shape) => {
+    const { strip, scrolls } = stripOf({
+      tab: { offsetLeft: 400, offsetWidth: 100 },
+      ...shape
+    })
+    revealActiveTab(strip)
+    expect(scrolls).toEqual([])
+  })
+
+  test('does nothing before the strip mounts', () => {
+    expect(() => revealActiveTab(null)).not.toThrow()
   })
 })

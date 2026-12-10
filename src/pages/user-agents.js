@@ -18,14 +18,12 @@ import UserAgentsFaq, {
 } from 'components/pages/user-agents/UserAgentsFaq'
 import toPlainText from 'components/patterns/Faq/to-plain-text'
 import { USER_AGENTS_COUNT } from 'components/pages/user-agents/counts'
+import {
+  USER_AGENT_TYPES,
+  userAgentTypeOf
+} from 'components/pages/user-agents/types'
 
 import userAgents from '../../static/user-agents.json'
-
-const USER_AGENT_TYPES = [
-  { value: 'user', label: 'User' },
-  { value: 'ai', label: 'AI' },
-  { value: 'crawler', label: 'Crawler' }
-]
 
 export const Head = () => (
   <Meta
@@ -77,9 +75,7 @@ export const Head = () => (
 
 const UserAgentsPage = () => {
   const [query, setType] = useQueryState()
-  const type = USER_AGENT_TYPES.some(({ value }) => value === query.type)
-    ? query.type
-    : 'user'
+  const type = userAgentTypeOf(query.type)
   const breakpoint = useBreakpoint()
 
   const terminalTitle =
