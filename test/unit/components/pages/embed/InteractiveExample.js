@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest'
 
 import {
   DEMO_OPTIONS,
+  DEMO_URL_SCROLLABLE,
   EMBED_SOURCES,
   EMBED_SOURCE_PANEL_ID,
   InteractiveExample,
@@ -69,9 +70,13 @@ describe('embed InteractiveExample', () => {
     DEMO_OPTIONS.forEach(option => {
       expect(demoById(option.value).id).toBe(option.value)
     })
+    expect(DEMO_URL_SCROLLABLE).toBe(true)
   })
 
   test('the example URL is one radio group with the first demo checked', () => {
+    expect(html).toMatch(
+      /<div[^>]*>\s*<div[^>]*>\s*<div[^>]*role="radiogroup"[^>]*aria-label="Pick an example URL"/
+    )
     expect(html).toMatch(
       /role="radiogroup"[^>]*aria-label="Pick an example URL"/
     )

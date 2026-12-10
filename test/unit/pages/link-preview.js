@@ -1,12 +1,14 @@
 import React from 'react'
-import { describe, expect, test, vi } from 'vitest'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import LinkPreviewPage, {
   CHIP_GROUPS,
-  CHIP_OPTIONS
+  CHIP_OPTIONS,
+  CHIP_SCROLLABLE
 } from '../../../src/pages/link-preview'
 import { findDemoLinkById } from '../../../src/helpers/demo-links'
 import { describeUrlFormDemo } from '../../utils/url-form-demo'
+import { mountInFakeDom } from '../../utils/fake-dom'
 
 vi.mock('components/patterns/Layout', () => ({
   default: ({ children }) => children
@@ -46,10 +48,35 @@ vi.mock('components/hook/use-healthcheck', () => ({
 }))
 
 describe('link-preview preview style chips', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
   test('one segmented option per chip group', () => {
     expect(CHIP_OPTIONS.map(option => option.value)).toEqual(
       CHIP_GROUPS.map(group => group.id)
     )
+    expect(CHIP_SCROLLABLE).toBe(true)
+  })
+
+  test('the preview style chips scroll inside a fade frame', async () => {
+    const page = await mountInFakeDom(<LinkPreviewPage />, {
+      window: {
+        matchMedia: () => ({ matches: false }),
+        location: { search: '', pathname: '/link-preview' },
+        history: { replaceState () {} },
+        addEventListener () {},
+        removeEventListener () {}
+      }
+    })
+    const group = page.all(
+      node => node.attributes['aria-label'] === 'Pick a preview style'
+    )[0]
+    const frameChildren = group.parentNode.childNodes.filter(
+      node => node.nodeType === 1
+    )
+    expect(frameChildren.length).toBeGreaterThan(1)
+    await page.unmount()
   })
 })
 

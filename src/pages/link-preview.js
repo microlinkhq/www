@@ -140,6 +140,8 @@ export const CHIP_GROUPS = [
   { id: 'tweet', label: 'Tweet', variantIds: ['tweet'] }
 ]
 
+export const CHIP_SCROLLABLE = true
+
 export const CHIP_OPTIONS = CHIP_GROUPS.map(({ id, label }) => ({
   value: id,
   label
@@ -855,7 +857,7 @@ const CapabilityTool = ({
             options={CHIP_OPTIONS}
             value={chipId}
             onChange={onChipChange}
-            scrollable
+            scrollable={CHIP_SCROLLABLE}
           />
         </HeroVariantBar>
 

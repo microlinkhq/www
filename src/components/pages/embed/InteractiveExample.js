@@ -247,6 +247,8 @@ const DemoIcon = ({ icon }) => (
   </svg>
 )
 
+export const DEMO_URL_SCROLLABLE = true
+
 export const DEMO_OPTIONS = HERO_DEMOS.map(demo => ({
   value: demo.id,
   label: demo.label,
@@ -539,7 +541,7 @@ export const InteractiveExample = ({
           options={DEMO_OPTIONS}
           value={activeDemo.id}
           onChange={id => setActiveDemo(demoById(id))}
-          scrollable
+          scrollable={DEMO_URL_SCROLLABLE}
         />
       </ExampleDemoSelector>
       {!hideFooter && (
