@@ -4,6 +4,7 @@ import React from 'react'
 
 import {
   CARD_STYLE_SCROLLABLE,
+  CardStyleControl,
   EDITOR_PANEL_ID,
   EDITOR_TAB_OPTIONS,
   PREVIEW_FORMATS,
@@ -13,7 +14,6 @@ import {
   previewFormatOf,
   useCardFromFormat
 } from '../../../../../src/components/pages/embed-url/EmbedTool'
-import { SegmentedControl } from '../../../../../src/components/elements/SegmentedControl/SegmentedControl'
 import {
   CARD_VARIANTS,
   THEME_OPTIONS
@@ -34,15 +34,7 @@ describe('EmbedTool switchers', () => {
     expect(renderMarkup(options[0].label)).toContain(active.label)
     expect(CARD_STYLE_SCROLLABLE).toBe(true)
     expect(
-      renderMarkup(
-        <SegmentedControl
-          name='Card style'
-          options={options}
-          value={active.id}
-          onChange={() => {}}
-          scrollable={CARD_STYLE_SCROLLABLE}
-        />
-      )
+      renderMarkup(<CardStyleControl variant={active.id} onChange={() => {}} />)
     ).toMatch(
       /<div[^>]*>\s*<div[^>]*role="radiogroup"[^>]*aria-label="Card style"/
     )

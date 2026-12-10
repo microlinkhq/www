@@ -1371,6 +1371,16 @@ export const cardVariantOptions = activeVariant =>
     )
   }))
 
+export const CardStyleControl = ({ variant, onChange }) => (
+  <SegmentedControl
+    name='Card style'
+    options={cardVariantOptions(variant)}
+    value={variant}
+    onChange={onChange}
+    scrollable={CARD_STYLE_SCROLLABLE}
+  />
+)
+
 export const THEME_SEGMENTS = THEME_OPTIONS.map(({ id, label }) => ({
   value: id,
   label
@@ -1386,12 +1396,9 @@ const LayoutTab = ({ config, set, setHoverTarget }) => {
     <Box>
       <SectionHeader>Card style</SectionHeader>
       <Box css={theme({ mb: 2 })}>
-        <SegmentedControl
-          name='Card style'
-          options={cardVariantOptions(config.variant)}
-          value={config.variant}
+        <CardStyleControl
+          variant={config.variant}
           onChange={id => set('variant', id)}
-          scrollable={CARD_STYLE_SCROLLABLE}
         />
       </Box>
 

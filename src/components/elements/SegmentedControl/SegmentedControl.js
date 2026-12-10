@@ -271,6 +271,8 @@ const WindowTab = styled(Box)
   }
 `
 
+export const CARD_TRACK_INLINE_SPACE = 1
+
 const CardTrack = styled(Flex)`
   ${theme({
     position: 'relative',
@@ -280,7 +282,7 @@ const CardTrack = styled(Flex)`
     minWidth: 0,
     overflowY: 'auto',
     overscrollBehavior: 'contain',
-    px: 1,
+    px: CARD_TRACK_INLINE_SPACE,
     scrollSnapType: 'y proximity'
   })}
 `

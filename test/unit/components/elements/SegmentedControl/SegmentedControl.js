@@ -11,6 +11,7 @@ import {
   TAB_MOVES,
   nextSegmentIndex,
   revealAxisOf,
+  CARD_TRACK_INLINE_SPACE,
   revealSelectedSegment,
   useRevealSelected,
   useStripRef
@@ -729,5 +730,11 @@ describe('revealSelectedSegment on the vertical axis', () => {
     const { strip, scrolls } = verticalStrip(shape)
     revealSelectedSegment(strip, 'y')
     expect(scrolls).toEqual([])
+  })
+})
+
+describe('card track inset', () => {
+  test('leaves room for focus rings beside the cards', () => {
+    expect(CARD_TRACK_INLINE_SPACE).toBe(1)
   })
 })
