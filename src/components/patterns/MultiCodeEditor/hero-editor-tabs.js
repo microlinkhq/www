@@ -3,7 +3,16 @@ import { theme, touchTargets, transition } from 'theme'
 
 import Box from 'components/elements/Box'
 
-const REVEAL_TAB = { block: 'nearest', inline: 'nearest' }
+export const revealTabInStrip = tab => {
+  const strip = tab.parentElement
+  const stripBox = strip.getBoundingClientRect()
+  const tabBox = tab.getBoundingClientRect()
+  if (tabBox.left < stripBox.left) {
+    strip.scrollLeft -= stripBox.left - tabBox.left
+  } else if (tabBox.right > stripBox.right) {
+    strip.scrollLeft += tabBox.right - stripBox.right
+  }
+}
 
 const tablistCss = theme({
   display: 'flex',
@@ -98,7 +107,7 @@ export const HeroEditorTabs = ({
             tabIndex={isActive ? 0 : -1}
             onClick={event => {
               onSelect(index)
-              event.currentTarget.scrollIntoView(REVEAL_TAB)
+              revealTabInStrip(event.currentTarget)
             }}
             css={[
               tabCss(isActive),
