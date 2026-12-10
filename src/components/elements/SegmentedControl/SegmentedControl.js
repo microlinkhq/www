@@ -116,35 +116,7 @@ const SegmentLabel = ({ option }) => (
   </>
 )
 
-export const SegmentedControl = ({ options, value, onChange, name }) => {
-  const tabStop = tabStopOf(options, value)
-  return (
-    <SegmentedTrack
-      role='radiogroup'
-      aria-label={name}
-      onKeyDown={event =>
-        handleSegmentKeyDown({ event, options, value, onChange })}
-    >
-      {options.map(option => {
-        const isActive = value === option.value
-        return (
-          <SegmentedOption
-            key={option.value}
-            role='radio'
-            aria-checked={isActive}
-            tabIndex={option.value === tabStop ? 0 : -1}
-            $active={isActive}
-            onClick={() => onChange(option.value)}
-          >
-            <SegmentLabel option={option} />
-          </SegmentedOption>
-        )
-      })}
-    </SegmentedTrack>
-  )
-}
-
-const TabStrip = styled(SegmentedTrack)`
+const ScrollingTrack = styled(SegmentedTrack)`
   ${theme({
     flexWrap: 'nowrap',
     width: 'fit-content',
@@ -160,24 +132,80 @@ const TabStrip = styled(SegmentedTrack)`
   }
 `
 
-const Tab = styled(SegmentedOption)`
+const ScrollingOption = styled(SegmentedOption)`
   ${theme({ flex: 'none', whiteSpace: 'nowrap' })}
 `
 
-export const revealActiveTab = strip => {
-  const tab = strip?.querySelector('[aria-selected="true"]')
-  if (!tab || strip.scrollWidth <= strip.clientWidth) return
+export const revealSelectedSegment = strip => {
+  const selected = strip?.querySelector(
+    '[aria-selected="true"], [aria-checked="true"]'
+  )
+  if (!selected || strip.scrollWidth <= strip.clientWidth) return
 
   strip.scrollTo({
-    left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2,
+    left: selected.offsetLeft - (strip.clientWidth - selected.offsetWidth) / 2,
     behavior: prefersReducedMotion() ? 'auto' : 'smooth'
   })
 }
 
-const useRevealActiveTab = (stripRef, value) => {
+const ScrollingStrip = ({ value, children, ...props }) => {
+  const stripRef = useRef(null)
   useEffect(() => {
-    revealActiveTab(stripRef.current)
-  }, [stripRef, value])
+    revealSelectedSegment(stripRef.current)
+  }, [value])
+
+  return (
+    <FadeBackgroundHorizontalProvider
+      containerRef={stripRef}
+      fadeColor={colors.white}
+    >
+      <ScrollingTrack ref={stripRef} {...props}>
+        {children}
+      </ScrollingTrack>
+    </FadeBackgroundHorizontalProvider>
+  )
+}
+
+export const SegmentedControl = ({
+  options,
+  value,
+  onChange,
+  name,
+  scrollable = false
+}) => {
+  const tabStop = tabStopOf(options, value)
+  const Option = scrollable ? ScrollingOption : SegmentedOption
+  const track = {
+    role: 'radiogroup',
+    'aria-label': name,
+    onKeyDown: event =>
+      handleSegmentKeyDown({ event, options, value, onChange })
+  }
+  const radios = options.map(option => {
+    const isActive = value === option.value
+    return (
+      <Option
+        key={option.value}
+        role='radio'
+        aria-checked={isActive}
+        tabIndex={option.value === tabStop ? 0 : -1}
+        $active={isActive}
+        onClick={() => onChange(option.value)}
+      >
+        <SegmentLabel option={option} />
+      </Option>
+    )
+  })
+
+  return scrollable
+    ? (
+      <ScrollingStrip value={value} {...track}>
+        {radios}
+      </ScrollingStrip>
+      )
+    : (
+      <SegmentedTrack {...track}>{radios}</SegmentedTrack>
+      )
 }
 
 export const SegmentedTabs = ({
@@ -188,40 +216,33 @@ export const SegmentedTabs = ({
   tabId = noId,
   panelId = noId
 }) => {
-  const stripRef = useRef(null)
-  useRevealActiveTab(stripRef, value)
   const tabStop = tabStopOf(options, value)
 
   return (
-    <FadeBackgroundHorizontalProvider
-      containerRef={stripRef}
-      fadeColor={colors.white}
+    <ScrollingStrip
+      value={value}
+      role='tablist'
+      aria-label={label}
+      onKeyDown={event =>
+        handleSegmentKeyDown({ event, options, value, onChange })}
     >
-      <TabStrip
-        ref={stripRef}
-        role='tablist'
-        aria-label={label}
-        onKeyDown={event =>
-          handleSegmentKeyDown({ event, options, value, onChange })}
-      >
-        {options.map(option => {
-          const isActive = option.value === value
-          return (
-            <Tab
-              key={option.value}
-              id={tabId(option.value)}
-              role='tab'
-              aria-selected={isActive}
-              aria-controls={panelId(option.value)}
-              tabIndex={option.value === tabStop ? 0 : -1}
-              $active={isActive}
-              onClick={() => onChange(option.value)}
-            >
-              <SegmentLabel option={option} />
-            </Tab>
-          )
-        })}
-      </TabStrip>
-    </FadeBackgroundHorizontalProvider>
+      {options.map(option => {
+        const isActive = option.value === value
+        return (
+          <ScrollingOption
+            key={option.value}
+            id={tabId(option.value)}
+            role='tab'
+            aria-selected={isActive}
+            aria-controls={panelId(option.value)}
+            tabIndex={option.value === tabStop ? 0 : -1}
+            $active={isActive}
+            onClick={() => onChange(option.value)}
+          >
+            <SegmentLabel option={option} />
+          </ScrollingOption>
+        )
+      })}
+    </ScrollingStrip>
   )
 }

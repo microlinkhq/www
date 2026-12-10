@@ -1,5 +1,9 @@
 import React from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { ServerStyleSheet, ThemeProvider } from 'styled-components'
 import { describe, expect, test } from 'vitest'
+
+import themeSpec from '../../../../../src/theme'
 
 import MultiCodeEditor from '../../../../../src/components/patterns/MultiCodeEditor/MultiCodeEditor'
 import { renderMarkup } from '../../../../utils/render-markup'
@@ -25,5 +29,21 @@ describe('MultiCodeEditor', () => {
       ['Fastify', 'false']
     ])
     expect(html).not.toMatch(/<ul\b/)
+  })
+
+  test('lets the language row scroll when it is wider than the header', () => {
+    const sheet = new ServerStyleSheet()
+    try {
+      renderToStaticMarkup(
+        sheet.collectStyles(
+          <ThemeProvider theme={themeSpec}>
+            <MultiCodeEditor languages={LANGUAGES} />
+          </ThemeProvider>
+        )
+      )
+      expect(sheet.getStyleTags()).toContain('overflow-x:auto')
+    } finally {
+      sheet.seal()
+    }
   })
 })

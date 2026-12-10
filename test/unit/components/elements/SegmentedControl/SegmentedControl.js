@@ -8,7 +8,7 @@ import {
   SegmentedTabs,
   handleSegmentKeyDown,
   nextSegmentIndex,
-  revealActiveTab
+  revealSelectedSegment
 } from '../../../../../src/components/elements/SegmentedControl/SegmentedControl'
 import { renderMarkup } from '../../../../utils/render-markup'
 
@@ -202,20 +202,26 @@ describe('no option matches the value', () => {
   })
 })
 
-const stripOf = ({ scrollWidth, clientWidth, tab }) => {
+const stripOf = ({
+  scrollWidth,
+  clientWidth,
+  tab,
+  selectedBy = 'aria-selected'
+}) => {
   const scrolls = []
   return {
     scrolls,
     strip: {
       scrollWidth,
       clientWidth,
-      querySelector: () => tab,
+      querySelector: selector =>
+        selector.includes(`[${selectedBy}="true"]`) ? tab : null,
       scrollTo: options => scrolls.push(options)
     }
   }
 }
 
-describe('revealActiveTab', () => {
+describe('revealSelectedSegment', () => {
   afterEach(() => {
     vi.unstubAllGlobals()
   })
@@ -227,7 +233,7 @@ describe('revealActiveTab', () => {
       clientWidth: 300,
       tab: { offsetLeft: 400, offsetWidth: 100 }
     })
-    revealActiveTab(strip)
+    revealSelectedSegment(strip)
     expect(scrolls).toEqual([{ left: 300, behavior: 'auto' }])
   })
 
@@ -237,7 +243,7 @@ describe('revealActiveTab', () => {
       clientWidth: 300,
       tab: { offsetLeft: 400, offsetWidth: 100 }
     })
-    revealActiveTab(strip)
+    revealSelectedSegment(strip)
     expect(scrolls).toEqual([{ left: 300, behavior: 'smooth' }])
   })
 
@@ -249,11 +255,63 @@ describe('revealActiveTab', () => {
       tab: { offsetLeft: 400, offsetWidth: 100 },
       ...shape
     })
-    revealActiveTab(strip)
+    revealSelectedSegment(strip)
     expect(scrolls).toEqual([])
   })
 
+  test('centers the checked option of a scrolling radio group', () => {
+    const { strip, scrolls } = stripOf({
+      scrollWidth: 600,
+      clientWidth: 300,
+      tab: { offsetLeft: 400, offsetWidth: 100 },
+      selectedBy: 'aria-checked'
+    })
+    revealSelectedSegment(strip)
+    expect(scrolls).toEqual([{ left: 300, behavior: 'smooth' }])
+  })
+
   test('does nothing before the strip mounts', () => {
-    expect(() => revealActiveTab(null)).not.toThrow()
+    expect(() => revealSelectedSegment(null)).not.toThrow()
+  })
+})
+
+describe('scrollable SegmentedControl', () => {
+  const render = scrollable =>
+    cssOf(
+      <SegmentedControl
+        name='Code language'
+        value='jpeg'
+        onChange={() => {}}
+        options={OPTIONS}
+        scrollable={scrollable}
+      />
+    )
+
+  test('scrolls sideways instead of squeezing the options', () => {
+    const css = render(true)
+    expect(css).toContain('overflow-x:auto')
+    expect(css).toContain('flex:none')
+  })
+
+  test('stays a full width track by default', () => {
+    const css = render(false)
+    expect(css).not.toContain('overflow-x:auto')
+    expect(css).not.toContain('flex:none')
+  })
+
+  test('is still one labelled radio group', () => {
+    const html = renderMarkup(
+      <SegmentedControl
+        scrollable
+        name='Code language'
+        value='jpeg'
+        onChange={() => {}}
+        options={OPTIONS}
+      />
+    )
+    expect(html).toMatch(/role="radiogroup"[^>]*aria-label="Code language"/)
+    expect(
+      buttonsOf(html).map(tag => tag.includes('aria-checked="true"'))
+    ).toEqual([false, true, false])
   })
 })

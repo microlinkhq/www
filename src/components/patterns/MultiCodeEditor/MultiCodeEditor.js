@@ -11,6 +11,7 @@ import { cx } from 'theme'
 
 const SelectLanguage = ({ value, onChange, languages }) => (
   <SegmentedControl
+    scrollable
     name='Code language'
     value={value}
     onChange={onChange}
