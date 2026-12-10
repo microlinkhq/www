@@ -33,4 +33,21 @@ describe('fake-dom querySelector', () => {
       expect(root.querySelector(`[${other}="true"]`)).toBeNull()
     }
   )
+
+  test('rejects a selector it cannot parse', async () => {
+    const dom = await mountInFakeDom(<button role='tab' aria-selected='true' />)
+    const root = dom.all(candidate => candidate.attributes.role === 'tab')[0]
+      .parentNode
+    expect(() => root.querySelector('.tab')).toThrow(
+      /fake DOM cannot match the selector/
+    )
+  })
+
+  test('does not match the element querySelector is called on', async () => {
+    const dom = await mountInFakeDom(<button role='tab' aria-selected='true' />)
+    const node = dom.all(
+      candidate => candidate.attributes['aria-selected'] === 'true'
+    )[0]
+    expect(node.querySelector('[aria-selected="true"]')).toBeNull()
+  })
 })
