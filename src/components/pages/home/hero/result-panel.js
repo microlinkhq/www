@@ -19,8 +19,7 @@ import {
   HeadersContent,
   RateLimitedContent
 } from './result-contents'
-import { RESULT_TABS, ResultTabs } from './tab-bar'
-import { useTabIndicator } from './use-tab-indicator'
+import { RESULT_PANEL_ID, ResultTabs, resultTabId } from './tab-bar'
 
 const skeletonPulse = keyframes`
   0%, 100% { opacity: 1 }
@@ -193,32 +192,6 @@ export const ResultPanel = React.memo(({ tab, setTab, req }) => {
       .catch(() => {})
   }
 
-  const barRef = useRef(null)
-  const indicatorRef = useRef(null)
-
-  useTabIndicator({ barRef, indicatorRef, tab })
-
-  const onTabKeyDown = e => {
-    const keys = RESULT_TABS.map(t => t.key)
-    const i = keys.indexOf(tab)
-    let next = null
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-      next = (i + 1) % keys.length
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-      next = (i - 1 + keys.length) % keys.length
-    } else if (e.key === 'Home') {
-      next = 0
-    } else if (e.key === 'End') {
-      next = keys.length - 1
-    }
-    if (next === null) return
-    e.preventDefault()
-    setTab(keys[next])
-    const btns =
-      barRef.current && barRef.current.querySelectorAll('[role="tab"]')
-    if (btns && btns[next]) btns[next].focus()
-  }
-
   return (
     <Panel>
       {isLoading && <LoadingBar />}
@@ -253,19 +226,14 @@ export const ResultPanel = React.memo(({ tab, setTab, req }) => {
         css={theme({
           alignItems: 'center',
           justifyContent: 'space-between',
-          pt: 3,
+          gap: 3,
+          py: 2,
           px: 3,
           borderBottom: 1,
           borderBottomColor: 'gray1'
         })}
       >
-        <ResultTabs
-          barRef={barRef}
-          indicatorRef={indicatorRef}
-          tab={tab}
-          setTab={setTab}
-          onTabKeyDown={onTabKeyDown}
-        />
+        <ResultTabs tab={tab} setTab={setTab} />
         {!hideTabs && !isLoading && body && (
           <CopyResultButton
             type='button'
@@ -280,9 +248,9 @@ export const ResultPanel = React.memo(({ tab, setTab, req }) => {
 
       <TabContent
         key={isError ? 'error' : isRateLimited ? 'rate-limited' : tab}
-        id='hero-tabpanel'
+        id={RESULT_PANEL_ID}
         role='tabpanel'
-        aria-labelledby={`hero-tab-${tab}`}
+        aria-labelledby={resultTabId(tab)}
         tabIndex={0}
       >
         {isError && <ErrorContent req={req} />}
