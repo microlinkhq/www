@@ -18,6 +18,8 @@ It routes the request through a [proxy](/docs/api/parameters/proxy) IP in the gi
   proxy: { location: 'us' }
 }} />
 
+An Amazon store outside the US, such as `amazon.es` or `amazon.co.uk`, only shows its price and availability to visitors in its own country. Microlink routes those URLs through the store's country by default, as if `location` were set, so you don't need to set it. The location you set always wins. On the free endpoint they fail with [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded).
+
 The value is case-insensitive. Unknown codes are rejected with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery). `location` and [url](/docs/api/parameters/proxy/url) are exclusive.
 
 The following country codes are supported:

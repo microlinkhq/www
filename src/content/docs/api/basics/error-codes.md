@@ -425,6 +425,8 @@ The URL provided uses antibot protection. Upgrade to a <ProBadge/> plan.
 
 Send the request with an [API key](/docs/api/basics/authentication), the free one included. Microlink can then retry the page's HTML through the [proxy](/docs/api/parameters/proxy). Some sites may still block it.
 
+An Amazon store outside the US, such as `amazon.es`, fails with this code on the free endpoint, since it shows its price only to visitors in its own country. With an [API key](/docs/api/basics/authentication), Microlink routes it through that country's [proxy location](/docs/api/parameters/proxy/location).
+
 ## ERATE
 
 **Message**
