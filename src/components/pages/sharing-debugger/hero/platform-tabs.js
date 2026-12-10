@@ -24,7 +24,7 @@ const PlatformIcon = ({ icon, name }) => (
   </Box>
 )
 
-export const PLATFORM_OPTIONS = Object.entries(PREVIEWS).map(
+const PLATFORM_OPTIONS = Object.entries(PREVIEWS).map(
   ([key, { icon, name }]) => ({
     value: key,
     icon: <PlatformIcon icon={icon} name={name} />,
