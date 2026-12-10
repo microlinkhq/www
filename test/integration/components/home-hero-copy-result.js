@@ -14,7 +14,7 @@ const copyPayload = evaluate(helpers, 'copyPayload')
 const snippetText = evaluate(helpers, 'snippetText')
 
 describe('hero copy result', () => {
-  test('the tab bar hosts a copy result button', () => {
+  test('the result panel hosts a copy result button', () => {
     expect(source).toContain("aria-label='Copy result'")
     expect(source).toContain('copyPayload(req, tab, snippet, snippetArg)')
     expect(source).toContain("trackEvent('hero copy result'")

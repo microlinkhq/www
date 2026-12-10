@@ -31,6 +31,14 @@ const loadingSlide = keyframes`
   100% { transform: translateX(400%) }
 `
 
+const ContentArea = styled.div`
+  ${theme({ position: 'relative' })};
+`
+
+const COPY_BUTTON_SIZE = '32px'
+
+const COPY_BUTTON_TOUCH_SIZE = '44px'
+
 const Panel = styled.div`
   ${theme({
     position: 'relative',
@@ -144,14 +152,23 @@ const CopyResultButton = styled.button`
   cursor: pointer;
   transition: color ${transition.short};
   ${theme({
+    position: 'absolute',
+    top: 3,
+    right: 3,
+    zIndex: 1,
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    border: 0,
-    bg: 'transparent',
+    size: [
+      COPY_BUTTON_TOUCH_SIZE,
+      COPY_BUTTON_SIZE,
+      COPY_BUTTON_SIZE,
+      COPY_BUTTON_SIZE
+    ],
+    border: 1,
+    borderColor: 'gray2',
+    bg: 'white',
     color: 'gray6',
-    p: 1,
-    pb: '14px',
     borderRadius: 2
   })};
 
@@ -224,9 +241,7 @@ export const ResultPanel = React.memo(({ tab, setTab, req }) => {
 
       <Flex
         css={theme({
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 3,
+          justifyContent: 'center',
           py: 2,
           px: 3,
           borderBottom: 1,
@@ -234,6 +249,9 @@ export const ResultPanel = React.memo(({ tab, setTab, req }) => {
         })}
       >
         <ResultTabs tab={tab} setTab={setTab} />
+      </Flex>
+
+      <ContentArea>
         {!hideTabs && !isLoading && body && (
           <CopyResultButton
             type='button'
@@ -244,51 +262,50 @@ export const ResultPanel = React.memo(({ tab, setTab, req }) => {
             {copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
           </CopyResultButton>
         )}
-      </Flex>
+        <TabContent
+          key={isError ? 'error' : isRateLimited ? 'rate-limited' : tab}
+          id={RESULT_PANEL_ID}
+          role='tabpanel'
+          aria-labelledby={resultTabId(tab)}
+          tabIndex={0}
+        >
+          {isError && <ErrorContent req={req} />}
 
-      <TabContent
-        key={isError ? 'error' : isRateLimited ? 'rate-limited' : tab}
-        id={RESULT_PANEL_ID}
-        role='tabpanel'
-        aria-labelledby={resultTabId(tab)}
-        tabIndex={0}
-      >
-        {isError && <ErrorContent req={req} />}
+          {isRateLimited && <RateLimitedContent />}
 
-        {isRateLimited && <RateLimitedContent />}
+          {!hideTabs &&
+            tab === 'output' &&
+            (isLoading || !body ? <Skeleton /> : <Output req={req} />)}
 
-        {!hideTabs &&
-          tab === 'output' &&
-          (isLoading || !body ? <Skeleton /> : <Output req={req} />)}
+          {!hideTabs &&
+            tab === 'data' &&
+            (isLoading || !body ? <Skeleton /> : <JsonView src={body} />)}
 
-        {!hideTabs &&
-          tab === 'data' &&
-          (isLoading || !body ? <Skeleton /> : <JsonView src={body} />)}
+          {!hideTabs &&
+            tab === 'headers' &&
+            (isLoading || !headerRows
+              ? (
+                <Skeleton />
+                )
+              : (
+                <HeadersContent headerRows={headerRows} />
+                ))}
 
-        {!hideTabs &&
-          tab === 'headers' &&
-          (isLoading || !headerRows
-            ? (
-              <Skeleton />
-              )
-            : (
-              <HeadersContent headerRows={headerRows} />
-              ))}
+          {!hideTabs &&
+            tab === 'timing' &&
+            (isLoading || !bars
+              ? (
+                <Skeleton />
+                )
+              : (
+                <ServerTiming bars={bars} maxHeight={PANEL_HEIGHT} />
+                ))}
 
-        {!hideTabs &&
-          tab === 'timing' &&
-          (isLoading || !bars
-            ? (
-              <Skeleton />
-              )
-            : (
-              <ServerTiming bars={bars} maxHeight={PANEL_HEIGHT} />
-              ))}
-
-        {!hideTabs && tab === 'code' && (
-          <CodeContent snippet={snippet} snippetArg={snippetArg} />
-        )}
-      </TabContent>
+          {!hideTabs && tab === 'code' && (
+            <CodeContent snippet={snippet} snippetArg={snippetArg} />
+          )}
+        </TabContent>
+      </ContentArea>
     </Panel>
   )
 })
