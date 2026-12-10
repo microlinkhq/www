@@ -91,15 +91,15 @@ describe('sharing debugger PlatformTabs', () => {
   test.each(PLATFORMS.map(([key]) => key))(
     'labels the preview panel with the selected %s tab',
     key => {
-      const tabIds = tabsOf(renderMarkup(renderTabs(key))).map(({ id }) => id)
+      const selectedTab = tabsOf(renderMarkup(renderTabs(key))).find(
+        ({ selected }) => selected === 'true'
+      )
       const panel = renderMarkup(
         <PreviewGrid selectedPlatform={key} metadata={METADATA} />
       ).match(/^<section[^>]*>/)[0]
       expect(panel).toContain(`id="${PREVIEW_PANEL_ID}"`)
       expect(panel).toContain('role="tabpanel"')
-      const [, labelledBy] = panel.match(/aria-labelledby="([^"]+)"/)
-      expect(tabIds).toContain(labelledBy)
-      expect(labelledBy).toBe(platformTabId(key))
+      expect(panel).toContain(`aria-labelledby="${selectedTab.id}"`)
     }
   )
 })
