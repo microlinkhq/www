@@ -20,6 +20,7 @@ const TEXT_FROM_OTHER_SITES = new Set([
 
 const filesUnder = dir =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    if (entry.name.startsWith('.')) return []
     const file = path.join(dir, entry.name)
     if (entry.isDirectory()) return filesUnder(file)
     return [file]
