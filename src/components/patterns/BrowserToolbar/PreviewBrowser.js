@@ -45,7 +45,7 @@ export const PreviewBrowser = ({
   header,
   children
 }) => {
-  const nerdStats = extractNerdStats(response?.headers)
+  const nerdStats = isLoading ? null : extractNerdStats(response?.headers)
   const deepLinkUrl = useDeepLinkUrl()
 
   const load = (url, { track, needsResponseDetails } = {}) => {

@@ -126,6 +126,15 @@ describe('metadata hero', () => {
     expect(requests).toHaveLength(2)
   })
 
+  test('a replaced request that answers late changes nothing', async () => {
+    await enter(OTHER_URL)
+    await enter('https://example.org')
+    expect(requests[0].signal.aborted).toBe(true)
+    await act(async () => requests[0].succeed(LIVE_DATA))
+    expect(page.text()).not.toContain('Live title')
+    expect(page.text()).toContain(LABEL)
+  })
+
   test('arrow keys and Enter pick a URL from the history', async () => {
     await page.focus(input())
     await page.press(input(), 'ArrowDown')

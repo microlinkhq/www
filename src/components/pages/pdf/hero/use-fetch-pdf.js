@@ -48,10 +48,11 @@ export const useFetchPdf = ({
         const { res, json } = await fetchApi(pdfQuery(url), {
           signal: controller.signal
         })
+        if (controller.signal.aborted) return
         const elapsedMs = Date.now() - t0
 
         if (!res.ok) {
-          if (!controller.signal.aborted) setError(normalizeApiError(json, res))
+          setError(normalizeApiError(json, res))
           return
         }
 

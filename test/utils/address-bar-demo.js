@@ -177,6 +177,22 @@ export const describeAddressBarDemo = ({
       expect(page.text()).not.toContain('example.com/a')
     })
 
+    test.each([
+      ['answers', (request, data) => request.succeed(data)],
+      ['answers with an error', request => request.fail()]
+    ])('a replaced request changes nothing if it %s', async (_, finish) => {
+      const resultSrc = Object.values(result)[0].url
+      await requestOtherUrl()
+      await page.focus(input())
+      await page.type(input(), 'example.org')
+      await page.press(input(), 'Enter')
+      await page.wait(BLUR_MS)
+      expect(requests[0].signal.aborted).toBe(true)
+      await act(async () => finish(requests[0], result))
+      expect(asset(resultSrc)).toBeUndefined()
+      expect(page.all(node => node.attributes.role === 'dialog')).toEqual([])
+    })
+
     test('focusing and leaving the field sends nothing', async () => {
       await page.focus(input())
       await page.blur(input())
