@@ -63,11 +63,9 @@ export const JsonView = ({ src, comment }) => {
 
   return (
     <Code css={theme({ fontSize: 0, lineHeight: 1.85, color: SYNTAX.body })}>
-      {comment && (
-        <Box as='span' css={theme({ display: 'block', color: SYNTAX.muted })}>
-          {`// ${comment}`}
-        </Box>
-      )}
+      <Box as='span' css={theme({ display: 'block', color: SYNTAX.muted })}>
+        {`// ${comment}`}
+      </Box>
       {nodes}
     </Code>
   )
