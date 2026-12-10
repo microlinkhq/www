@@ -64,8 +64,9 @@ Once you've added the MCP to your favorite LLM client, try asking it to take a s
 - **microlink_technologies**: Detect the technologies that a site uses.
 - **microlink_function**: Run a JavaScript function in a remote browser.
 
-### Get help and buy a plan
+### Sign in, get help and buy a plan
 
+- **microlink_login**: Sign in to the Microlink dashboard and save an API key for the server, so you don't need to set `MICROLINK_API_KEY`. The server uses that key for every later call.
 - **microlink_docs**: Get the parameter docs for a product.
 - **microlink_list_plans**: List the paid plans available to new customers.
 - **microlink_create_checkout_session**: Start checkout for a paid plan.
