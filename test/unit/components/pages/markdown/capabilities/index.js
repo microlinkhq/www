@@ -180,6 +180,17 @@ describe('actions that must not call the API', () => {
     expect(`https://${input().value}`).toBe(SAVED_EXAMPLE.url)
   })
 
+  test('an http address keeps its scheme in the field and the request', async () => {
+    await page.focus(input())
+    await page.type(input(), 'http://plain.example/')
+    expect(input().value).toBe('http://plain.example/')
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    expect(requests.map(request => request.url)).toContain(
+      'http://plain.example/'
+    )
+  })
+
   test('Escape, then focusing again at once, drops the draft', async () => {
     await page.focus(input())
     await page.type(input(), 'example.com/draft')
