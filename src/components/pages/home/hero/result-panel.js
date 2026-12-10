@@ -53,7 +53,7 @@ const HeaderAction = styled.button`
     p: 0,
     border: 0,
     bg: 'transparent',
-    color: 'black20',
+    color: 'black50',
     borderRadius: 2
   })};
 
