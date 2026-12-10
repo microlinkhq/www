@@ -16,6 +16,15 @@ export const viewTabId = (viewsId, view) => `${viewsId}-view-button-${view}`
 
 export const viewPanelId = (viewsId, view) => `${viewsId}-tabpanel-${view}`
 
+export const viewPanelProps = (viewsId, view) =>
+  viewsId
+    ? {
+        role: 'tabpanel',
+        id: viewPanelId(viewsId, view),
+        'aria-labelledby': viewTabId(viewsId, view)
+      }
+    : { role: 'group' }
+
 const ExpandHint = ({ isExpanded }) => (
   <LucideIcon
     icon={isExpanded ? ChevronUp : ChevronDown}

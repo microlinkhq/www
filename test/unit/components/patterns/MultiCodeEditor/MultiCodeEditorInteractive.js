@@ -40,3 +40,20 @@ test('each editor on a page wires its view tabs to its own panel', () => {
     codeTabs.map(({ id, controls }) => ({ id: controls, labelledBy: id }))
   )
 })
+
+test.each([
+  ['before the first response', {}],
+  [
+    'in body preview mode',
+    { bodyPreviewOnly: true, defaultResponseData: RESPONSE }
+  ]
+])('shows no tabs and no tabpanel %s', (_, props) => {
+  const html = renderMarkup(
+    <MultiCodeEditorInteractive
+      mqlCode={{ url: 'https://example.com' }}
+      {...props}
+    />
+  )
+  expect(html).not.toMatch(/role="tab(list|panel)?"/)
+  expect(html).not.toContain('aria-labelledby')
+})

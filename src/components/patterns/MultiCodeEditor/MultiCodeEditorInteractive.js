@@ -68,6 +68,7 @@ function MultiCodeEditorInteractive ({
   const [activeView, setActiveView] = useState(normalizedDefaultView)
   const [isExpanded, setIsExpanded] = useState(false)
   const viewsId = useId()
+  const navigationId = !bodyPreviewOnly && responseData ? viewsId : null
 
   const requestKey = JSON.stringify(mqlCodeProps ?? null)
   const [previousDefaults, setPreviousDefaults] = useState({
@@ -199,7 +200,7 @@ function MultiCodeEditorInteractive ({
             />
 
             <ContentArea
-              viewsId={viewsId}
+              viewsId={navigationId}
               activeView={activeView}
               code={code}
               setCode={setCode}
@@ -228,9 +229,9 @@ function MultiCodeEditorInteractive ({
           )}
         </Terminal>
 
-        {!bodyPreviewOnly && responseData && (
+        {navigationId && (
           <ViewNavigation
-            viewsId={viewsId}
+            viewsId={navigationId}
             activeView={activeView}
             onViewClick={handleViewClick}
             isExpanded={isExpanded}

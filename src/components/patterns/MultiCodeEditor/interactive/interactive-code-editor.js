@@ -6,7 +6,7 @@ import { colors } from 'theme'
 
 import { LANGUAGE_MAP } from './language-map'
 import { Content } from './content'
-import { viewPanelId, viewTabId } from './view-navigation'
+import { viewPanelProps } from './view-navigation'
 
 const EDITOR_TEXTAREA_STYLE = {
   position: 'absolute',
@@ -46,10 +46,8 @@ function InteractiveCodeEditor ({
         width: '100%',
         height: '100%'
       }}
-      role='tabpanel'
       aria-label='Code editor'
-      id={viewPanelId(viewsId, 'code')}
-      aria-labelledby={viewTabId(viewsId, 'code')}
+      {...viewPanelProps(viewsId, 'code')}
       aria-describedby='code-editor-help'
     >
       <Content

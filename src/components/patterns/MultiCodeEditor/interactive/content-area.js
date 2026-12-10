@@ -10,15 +10,10 @@ import { colors, fontSizes, fontWeights, theme, transition } from 'theme'
 import InteractiveCodeEditor from './interactive-code-editor'
 import { contentTypeOf } from './hooks'
 import { Content, fontStyles } from './content'
-import { viewPanelId, viewTabId } from './view-navigation'
+import { viewPanelProps } from './view-navigation'
 
 const ViewPanel = ({ viewsId, view, ...props }) => (
-  <div
-    role='tabpanel'
-    id={viewPanelId(viewsId, view)}
-    aria-labelledby={viewTabId(viewsId, view)}
-    {...props}
-  />
+  <div {...viewPanelProps(viewsId, view)} {...props} />
 )
 
 const IMAGE_OVERLAY_STYLE = {
@@ -184,10 +179,8 @@ const ContentArea = React.memo(
             return (
               <Content
                 as='pre'
-                role='tabpanel'
                 aria-label='Response content'
-                id={viewPanelId(viewsId, activeView)}
-                aria-labelledby={viewTabId(viewsId, activeView)}
+                {...viewPanelProps(viewsId, activeView)}
               >
                 {contentType && contentType.includes('text/')
                   ? new TextDecoder().decode(body)
@@ -202,10 +195,8 @@ const ContentArea = React.memo(
           render={() => (
             <TerminalText
               style={{ padding: 0, ...fontStyles }}
-              role='tabpanel'
-              id={viewPanelId(viewsId, activeView)}
-              aria-labelledby={viewTabId(viewsId, activeView)}
               aria-label='Response headers'
+              {...viewPanelProps(viewsId, activeView)}
             >
               {!responseData
                 ? (

@@ -21,15 +21,17 @@ const panelOf = html => {
   return { id, labelledBy }
 }
 
-test.each([
+const VIEW_CASES = [
   ['code', JSON_RESPONSE],
   ['body', JSON_RESPONSE],
   ['body', TEXT_RESPONSE],
   ['headers', JSON_RESPONSE]
-])('the %s view renders the panel its tab controls', (view, responseData) => {
-  const html = renderMarkup(
+]
+
+const renderView = (view, responseData, viewsId) =>
+  renderMarkup(
     <ContentArea
-      viewsId='editor'
+      viewsId={viewsId}
       activeView={view}
       code=''
       setCode={() => {}}
@@ -38,8 +40,22 @@ test.each([
       codeSnippets={{}}
     />
   )
-  expect(panelOf(html)).toEqual({
-    id: `editor-tabpanel-${view}`,
-    labelledBy: `editor-view-button-${view}`
-  })
-})
+
+test.each(VIEW_CASES)(
+  'the %s view renders the panel its tab controls',
+  (view, responseData) => {
+    expect(panelOf(renderView(view, responseData, 'editor'))).toEqual({
+      id: `editor-tabpanel-${view}`,
+      labelledBy: `editor-view-button-${view}`
+    })
+  }
+)
+
+test.each(VIEW_CASES)(
+  'the %s view is a plain group when no tabs are shown',
+  (view, responseData) => {
+    const html = renderView(view, responseData, null)
+    expect(html).toContain('role="group"')
+    expect(html).not.toMatch(/tabpanel|aria-labelledby|view-button/)
+  }
+)
