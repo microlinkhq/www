@@ -9,6 +9,9 @@ import { trackEvent } from 'helpers/gtag'
 
 const SDK_OPTIONS = { palette: true }
 
+export const metadataQuery = url =>
+  `url=${encodeURIComponent(url)}&palette&video&audio`
+
 export const useFetchMetadata = ({
   onRequestTiming,
   onUrlChange,
@@ -33,10 +36,9 @@ export const useFetchMetadata = ({
       const t0 = Date.now()
 
       try {
-        const { res, json } = await fetchApi(
-          `url=${encodeURIComponent(url)}&palette&video&audio`,
-          { signal: controller.signal }
-        )
+        const { res, json } = await fetchApi(metadataQuery(url), {
+          signal: controller.signal
+        })
         const elapsedMs = Date.now() - t0
 
         if (!res.ok) {

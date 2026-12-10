@@ -8,13 +8,12 @@ import {
   Subhead,
   DocumentViewer,
   countWords,
-  ensureProtocol,
   estimateTokens,
   formatCompactNumber,
-  stripForDisplay,
-  stripProtocol,
   HERO_LAYOUT
 } from '../shared'
+import { ensureProtocol, stripForDisplay } from 'helpers/browser-address'
+import { stripProtocol } from 'helpers/strip-protocol'
 import { SAVED_EXAMPLE } from '../saved-example'
 import { useTimerRef } from '../use-timer-ref'
 import { formatCompactNumberRound } from './format'
@@ -126,12 +125,7 @@ export const Capabilities = () => {
         >
           <DocumentViewer
             onClick={e => {
-              if (
-                !e.target.closest('input') &&
-                !e.target.closest('.document-footer')
-              ) {
-                setCapFocused(false)
-              }
+              if (!e.target.closest('input')) setCapFocused(false)
             }}
           >
             <CapSourceBar

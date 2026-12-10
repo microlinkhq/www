@@ -14,7 +14,6 @@ import Flex from 'components/elements/Flex'
 import Subhead from 'components/elements/Subhead'
 import Caption from 'components/patterns/Caption/Caption'
 import { dash, rotate } from 'components/keyframes'
-import { stripProtocol } from 'helpers/strip-protocol'
 
 export const DocumentViewer = styled('div')`
   ${theme({
@@ -331,17 +330,6 @@ export const formatCompactNumber = n => {
   if (n >= 1000) return `${(n / 1000).toFixed(1)}k`
   return `${n}`
 }
-
-export const ensureProtocol = value => {
-  const trimmed = value.trim()
-  if (!trimmed) return trimmed
-  if (/^https?:\/\//i.test(trimmed)) return trimmed
-  return `https://${trimmed}`
-}
-
-export { stripProtocol }
-
-export const stripForDisplay = url => stripProtocol(url).replace(/\?.*$/, '')
 
 export const HERO_LAYOUT = {
   maxWidth: ['100%', '100%', '100%', `calc(${layout.large} * 1.7)`],

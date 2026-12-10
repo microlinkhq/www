@@ -7,7 +7,7 @@ import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { SAVED_EXAMPLE } from '../saved-example'
 import { DEFAULT_HISTORY } from './history'
 import { Viewport } from './viewport'
-import { useFetchPdf } from './use-fetch-pdf'
+import { pdfQuery, useFetchPdf } from './use-fetch-pdf'
 
 export const PdfBrowser = ({ onRequestTiming }) => {
   const [pdfSrc, setPdfSrc] = useState(SAVED_EXAMPLE.pdfUrl)
@@ -43,9 +43,7 @@ export const PdfBrowser = ({ onRequestTiming }) => {
     isLoading
   })
 
-  const apiUrl = `https://api.microlink.io?pdf&url=${encodeURIComponent(
-    browser.currentUrl
-  )}`
+  const apiUrl = `https://api.microlink.io?${pdfQuery(browser.currentUrl)}`
 
   return (
     <BrowserWindow onClick={browser.handleWindowClick}>

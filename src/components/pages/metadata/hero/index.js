@@ -10,7 +10,7 @@ import { FIRST_URL, HERO_LAYOUT } from '../shared'
 import { SAVED_METADATA } from 'helpers/saved-metadata'
 import { HeroIntro } from './intro'
 import { Viewport } from './viewport'
-import { useFetchMetadata } from './use-fetch-metadata'
+import { metadataQuery, useFetchMetadata } from './use-fetch-metadata'
 
 const DEFAULT_HISTORY = [
   SAVED_METADATA.url,
@@ -51,9 +51,7 @@ export const Hero = function Hero ({
     isLoading
   })
 
-  const apiUrl = `https://api.microlink.io?url=${encodeURIComponent(
-    browser.currentUrl
-  )}&palette&video&audio`
+  const apiUrl = `https://api.microlink.io?${metadataQuery(browser.currentUrl)}`
 
   return (
     <Flex

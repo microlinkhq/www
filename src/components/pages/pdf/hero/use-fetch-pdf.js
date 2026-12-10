@@ -8,6 +8,15 @@ import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
 import { SCALED_URLS } from './history'
 
+const PDF_SCALE = 1.2
+
+const pdfOptions = url =>
+  SCALED_URLS.includes(url) ? { pdf: true, scale: PDF_SCALE } : { pdf: true }
+
+export const pdfQuery = url =>
+  `url=${encodeURIComponent(url)}&pdf` +
+  (SCALED_URLS.includes(url) ? `&scale=${PDF_SCALE}` : '')
+
 export const useFetchPdf = ({
   onRequestTiming,
   abortRef,
@@ -35,11 +44,9 @@ export const useFetchPdf = ({
 
       let waitForPdfRender = false
       try {
-        const scale = SCALED_URLS.includes(url)
-        const { res, json } = await fetchApi(
-          `url=${encodeURIComponent(url)}&pdf` + (scale ? '&scale=1.2' : ''),
-          { signal: controller.signal }
-        )
+        const { res, json } = await fetchApi(pdfQuery(url), {
+          signal: controller.signal
+        })
         const elapsedMs = Date.now() - t0
 
         if (!res.ok) {
@@ -49,16 +56,16 @@ export const useFetchPdf = ({
 
         onRequestTiming?.(elapsedMs, url)
 
-        setNerdStats({
-          stats: extractNerdStats(res.headers),
-          query: buildSdkQuery(
-            url,
-            scale ? { pdf: true, scale: 1.2 } : { pdf: true }
-          ),
-          response: JSON.stringify(json.data, null, 2)
-        })
+        const data = json?.data
+        if (data) {
+          setNerdStats({
+            stats: extractNerdStats(res.headers),
+            query: buildSdkQuery(url, pdfOptions(url)),
+            response: JSON.stringify(data, null, 2)
+          })
+        }
 
-        const src = json?.data?.pdf?.url
+        const src = data?.pdf?.url
         if (src) {
           awaitingSrcRef.current = src
           hasPdfRef.current = true

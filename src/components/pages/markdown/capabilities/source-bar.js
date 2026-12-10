@@ -1,14 +1,9 @@
 import React from 'react'
 import { css } from 'styled-components'
 import { space, theme } from 'theme'
-import {
-  DocumentHeader,
-  SourceBar,
-  SourceInput,
-  SourcePrompt,
-  ensureProtocol,
-  stripProtocol
-} from '../shared'
+import { DocumentHeader, SourceBar, SourceInput, SourcePrompt } from '../shared'
+import { ensureProtocol } from 'helpers/browser-address'
+import { stripProtocol } from 'helpers/strip-protocol'
 
 export const CapSourceBar = ({
   capInputRef,

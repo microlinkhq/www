@@ -17,6 +17,7 @@ import {
 } from 'simple-icons'
 
 import { HeroCard } from './PreviewCards'
+import { copyText as copyToClipboard } from 'helpers/copy-text'
 
 const YOUTUBE_DEMO_DATA = {
   title: 'Wormholes Explained – Breaking Spacetime',
@@ -228,23 +229,6 @@ const HERO_DEMOS = [
     data: YOUTUBE_DEMO_DATA
   }
 ]
-
-const fallbackCopy = text => {
-  try {
-    const el = document.createElement('textarea')
-    el.value = text
-    el.setAttribute('readonly', '')
-    el.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0'
-    document.body.appendChild(el)
-    el.focus()
-    el.select()
-    const ok = document.execCommand('copy')
-    document.body.removeChild(el)
-    return ok
-  } catch {
-    return false
-  }
-}
 
 const HeroDemoButton = styled('button')`
   ${theme({
@@ -509,22 +493,11 @@ export const InteractiveExample = ({
   const copyText =
     source === 'iframe' ? apiUrl : source === 'sdk' ? sdkLine : metadataUrl
 
-  const handleCopy = () => {
-    const markCopied = () => {
-      setIsCopied(true)
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
-      copyTimerRef.current = setTimeout(() => setIsCopied(false), 1500)
-    }
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard
-        .writeText(copyText)
-        .then(markCopied)
-        .catch(() => {
-          if (fallbackCopy(copyText)) markCopied()
-        })
-    } else if (fallbackCopy(copyText)) {
-      markCopied()
-    }
+  const handleCopy = async () => {
+    if (!(await copyToClipboard(copyText))) return
+    setIsCopied(true)
+    clearTimeout(copyTimerRef.current)
+    copyTimerRef.current = setTimeout(() => setIsCopied(false), 1500)
   }
 
   return (
