@@ -14,8 +14,10 @@ export const captionOf = body =>
 export const titleOf = ({ headlinePrefix, headlineAccent }) =>
   `${headlinePrefix} ${headlineAccent}?`
 
-export const UseCaseCallToAction = ({
+export const StoryCallToAction = ({
   cta,
+  action,
+  facts,
   href,
   label,
   body,
@@ -25,6 +27,8 @@ export const UseCaseCallToAction = ({
     title={titleOf(headline)}
     caption={captionOf(body)}
     cta={cta}
+    action={action}
+    facts={facts}
     links={href && label ? [{ href, label }] : []}
   />
 )

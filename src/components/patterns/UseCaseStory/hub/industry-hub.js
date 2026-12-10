@@ -9,7 +9,7 @@ import Text from 'components/elements/Text'
 
 import ArrowLink from 'components/patterns/ArrowLink'
 import { Eyebrow } from 'components/patterns/CustomerStory/chrome'
-import { UseCaseCallToAction } from '../landing/call-to-action'
+import { StoryCallToAction } from 'components/patterns/CallToAction/story'
 import {
   Section,
   SectionInner
@@ -139,7 +139,7 @@ export const IndustryHub = ({ industry }) => (
       <IndustryBuild build={industry.build} />
       <OtherIndustries industry={industry} />
       <UseCaseFaqSection questions={industry.faq} />
-      <UseCaseCallToAction
+      <StoryCallToAction
         cta={useCaseSignupCta(industry.slug)}
         {...industry.ctaSection}
       />

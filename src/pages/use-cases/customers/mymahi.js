@@ -1,5 +1,7 @@
 import { layout, theme } from 'theme'
 import React from 'react'
+import { StoryCallToAction } from 'components/patterns/CallToAction/story'
+import { useCaseSignupCta } from 'components/patterns/UseCaseStory/use-cases'
 import styled from 'styled-components'
 
 import Box from 'components/elements/Box'
@@ -12,7 +14,6 @@ import Text from 'components/elements/Text'
 import ArrowLink from 'components/patterns/ArrowLink'
 import {
   ACCENT,
-  CtaSection,
   DashedGridOverlay,
   Eyebrow,
   Figure,
@@ -294,9 +295,8 @@ const CustomerStoryPage = () => (
       <AboutCustomer />
       <HowTheyUseIt />
       <WhyMicrolink />
-      <CtaSection
-        accent={ACCENT}
-        mt={0}
+      <StoryCallToAction
+        cta={useCaseSignupCta('customers/mymahi')}
         headlinePrefix='Ready to ship link'
         headlineAccent='previews'
         body='Extract title, description, and preview image from any URL with a single API call. Cache the response and serve previews straight from your own database, the way MyMahi does.'

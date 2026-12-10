@@ -1,11 +1,11 @@
 import React from 'react'
 import { describe, expect, test } from 'vitest'
 import {
-  UseCaseCallToAction,
+  StoryCallToAction,
   captionOf,
   titleOf
-} from '../../../../../../src/components/patterns/UseCaseStory/landing/call-to-action'
-import { renderMarkup } from '../../../../../utils/render-markup'
+} from '../../../../../src/components/patterns/CallToAction/story'
+import { renderMarkup } from '../../../../utils/render-markup'
 
 const CTA = {
   headlinePrefix: 'Ready to read',
@@ -17,7 +17,7 @@ const CTA = {
 
 const render = props =>
   renderMarkup(
-    <UseCaseCallToAction cta='use-cases-x:footer-cta' {...CTA} {...props} />,
+    <StoryCallToAction cta='use-cases-x:footer-cta' {...CTA} {...props} />,
     { url: '/use-cases/x' }
   )
 
@@ -41,7 +41,7 @@ describe('titleOf', () => {
   })
 })
 
-describe('UseCaseCallToAction', () => {
+describe('StoryCallToAction', () => {
   test('renders the standard card with the use case copy', () => {
     const markup = render()
     expect(markup).toContain('Ready to read Instagram posts as JSON?')
@@ -54,5 +54,21 @@ describe('UseCaseCallToAction', () => {
 
   test('renders no next step without a link', () => {
     expect(render({ href: undefined })).not.toContain('Other ways to start')
+  })
+
+  test('an action replaces the signup button and opens off site', () => {
+    const markup = render({
+      facts: [],
+      action: {
+        href: 'https://chromewebstore.google.com/detail/x',
+        label: 'Add to Chrome',
+        external: true
+      }
+    })
+    expect(markup).toMatch(
+      /<(a|button)\b[^>]*href="https:\/\/chromewebstore\.google\.com\/detail\/x"[^>]*target="_blank"[^>]*rel="noopener noreferrer"[^>]*>Add to Chrome<\/\1>/
+    )
+    expect(markup).not.toContain('Get your free API key')
+    expect(markup).not.toContain('requests/day')
   })
 })

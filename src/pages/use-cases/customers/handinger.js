@@ -1,5 +1,7 @@
 import { layout, theme } from 'theme'
 import React from 'react'
+import { StoryCallToAction } from 'components/patterns/CallToAction/story'
+import { useCaseSignupCta } from 'components/patterns/UseCaseStory/use-cases'
 import styled from 'styled-components'
 
 import Box from 'components/elements/Box'
@@ -12,7 +14,6 @@ import Text from 'components/elements/Text'
 import ArrowLink from 'components/patterns/ArrowLink'
 import {
   ACCENT,
-  CtaSection,
   DashedGridOverlay,
   Eyebrow,
   Figure,
@@ -298,8 +299,8 @@ const CustomerStoryPage = () => (
       <AboutCustomer />
       <HowTheyUseIt />
       <WhyMicrolink />
-      <CtaSection
-        accent={ACCENT}
+      <StoryCallToAction
+        cta={useCaseSignupCta('customers/handinger')}
         headlinePrefix='Ready to give your agents'
         headlineAccent='Google search'
         body="Scrape Google search, Maps, news, and more through one unified API: structured, LLM-ready results your product can act on, the way Handinger's agents do."

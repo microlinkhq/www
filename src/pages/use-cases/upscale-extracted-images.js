@@ -11,7 +11,7 @@ import Text from 'components/elements/Text'
 import CodeEditor from 'components/elements/CodeEditor/CodeEditor'
 
 import ArrowLink from 'components/patterns/ArrowLink'
-import { UseCaseCallToAction } from 'components/patterns/UseCaseStory/landing/call-to-action'
+import { StoryCallToAction } from 'components/patterns/CallToAction/story'
 import { useCaseSignupCta } from 'components/patterns/UseCaseStory/use-cases'
 import {
   ACCENT,
@@ -362,7 +362,7 @@ const UseCaseUpscaleImagesPage = () => (
       <WhyItWorks />
       <HowItWorks />
       <LearnMore />
-      <UseCaseCallToAction
+      <StoryCallToAction
         cta={useCaseSignupCta('upscale-extracted-images')}
         headlinePrefix='Ready to extract and upscale'
         headlineAccent='any image'

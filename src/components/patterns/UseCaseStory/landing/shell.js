@@ -3,7 +3,7 @@ import React from 'react'
 
 import Box from 'components/elements/Box'
 
-import { UseCaseCallToAction } from './call-to-action'
+import { StoryCallToAction } from 'components/patterns/CallToAction/story'
 import { DashedGridOverlay } from 'components/patterns/DashedGridOverlay'
 import Layout from 'components/patterns/Layout'
 
@@ -36,7 +36,7 @@ export const UseCaseLanding = ({ content }) => {
           title='Solve the next problem with the same API'
           mt={0}
         />
-        <UseCaseCallToAction
+        <StoryCallToAction
           cta={useCaseSignupCta(content.slug)}
           {...content.cta}
         />

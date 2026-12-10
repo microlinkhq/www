@@ -27,6 +27,5 @@ export {
 } from './CustomerCard'
 export { Testimonial } from './Testimonial'
 export { MoreCustomers } from './MoreCustomers'
-export { CtaSection } from './CtaSection'
 export { WhyCard } from './WhyCards'
 export { FlowDiagram } from './FlowDiagram'

@@ -7,7 +7,7 @@ import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
 import { Eyebrow, StoryTag } from 'components/patterns/CustomerStory/chrome'
-import { UseCaseCallToAction } from '../landing/call-to-action'
+import { StoryCallToAction } from 'components/patterns/CallToAction/story'
 import { CustomerCard } from 'components/patterns/CustomerStory/CustomerCard'
 import {
   CUSTOMERS,
@@ -85,7 +85,7 @@ export const CustomersHub = () => (
         </SectionInner>
       </Section>
 
-      <UseCaseCallToAction
+      <StoryCallToAction
         cta={useCaseSignupCta('customers')}
         {...CUSTOMERS_HUB.cta}
       />
