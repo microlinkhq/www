@@ -2,7 +2,7 @@ import React, { act, createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { ServerStyleSheet, ThemeProvider } from 'styled-components'
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import themeSpec from '../../../../../src/theme'
+import themeSpec, { colors } from '../../../../../src/theme'
 import {
   SegmentedControl,
   SegmentedTabs,
@@ -583,10 +583,29 @@ describe('SegmentedTabs cards look', () => {
   })
 
   test('draws the selected card in the secondary color', () => {
+    const html = renderMarkup(cards())
     const css = cssOf(cards())
     expect(css).toContain('overflow-y:auto')
     expect(css).toMatch(/outline:2px solid #[0-9a-f]+;outline-offset:2px/i)
-    expect(css).toMatch(/box-shadow:inset 0 0 0 1px/)
+
+    const styleBlock = tag => {
+      const classNames = tag.match(/class="([^"]+)"/)[1].split(/\s+/)
+      return classNames
+        .map(name => css.match(new RegExp(`\\.${name}\\{[^}]*\\}`)))
+        .find(Boolean)[0]
+    }
+    const selected = styleBlock(
+      buttonsOf(html).find(tag => tag.includes('aria-selected="true"'))
+    )
+    const idle = styleBlock(
+      buttonsOf(html).find(tag => tag.includes('aria-selected="false"'))
+    )
+    expect(selected).toContain(`border-color:${colors.secondary}`)
+    expect(selected).toContain(`background-color:${colors.pinkest}`)
+    expect(selected).toContain(`box-shadow:inset 0 0 0 1px ${colors.secondary}`)
+    expect(idle).toContain(`border-color:${colors.gray2}`)
+    expect(idle).toContain(`background-color:${colors.white}`)
+    expect(idle).toContain('box-shadow:none')
   })
 
   test('keeps the focus ring in forced colors', () => {

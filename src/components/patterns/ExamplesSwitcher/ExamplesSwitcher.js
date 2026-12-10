@@ -130,7 +130,7 @@ const ExamplesSwitcher = ({
     index >= DESKTOP_FROM && tabsHeight ? tabsHeight : value
   )
 
-  if (!panels.length || !active) return null
+  if (!active) return null
 
   return (
     <Box
