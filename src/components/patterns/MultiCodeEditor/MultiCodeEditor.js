@@ -3,24 +3,25 @@ import CodeCopy from 'components/elements/Codecopy'
 import Flex from 'components/elements/Flex'
 import Box from 'components/elements/Box'
 import { useCodeLanguage } from 'components/hook/use-code-language'
-import React, { useMemo } from 'react'
+import React, { createContext, useContext, useMemo } from 'react'
 import { Download } from 'lucide-react'
-import Tabs from '../Tabs'
+import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 import styled from 'styled-components'
-import { cx, theme } from 'theme'
+import { cx } from 'theme'
 
-const SelectLanguage = ({ value, onClick, ...props }) => (
-  <Tabs
+const SelectLanguage = ({ value, onChange, languages }) => (
+  <SegmentedControl
+    scrollable
+    name='Code language'
     value={value}
-    onClick={event => onClick(event.target.textContent)}
-    {...props}
+    onChange={onChange}
+    options={languages.map(language => ({ value: language, label: language }))}
   />
 )
 
 const Actions = styled(Flex)`
   position: relative;
   overflow: visible;
-  top: 4px;
   width: 85%;
   margin-left: auto;
 `
@@ -67,12 +68,10 @@ const ActionComponent = ({
       <Actions>
         <Box css={{ width: '100%' }}>
           <SelectLanguage
-            css={theme({ py: '2px' })}
             value={language}
-            onClick={setLanguage}
-          >
-            {languages}
-          </SelectLanguage>
+            onChange={setLanguage}
+            languages={languages}
+          />
         </Box>
       </Actions>
       {filename && (
@@ -90,7 +89,23 @@ const ActionComponent = ({
   )
 }
 
+const EditorActionsContext = createContext(null)
+
+const EditorActions = ({ text }) => (
+  <ActionComponent {...useContext(EditorActionsContext)} text={text} />
+)
+
 const DEFAULT_LANGUAGE_INDEX = 1
+
+const HEADER = {
+  style: {
+    marginBottom: '8px',
+    height: 'auto',
+    minHeight: '36px',
+    paddingTop: 0,
+    paddingBottom: 0
+  }
+}
 
 const MultiCodeEditor = ({
   interactive,
@@ -113,24 +128,28 @@ const MultiCodeEditor = ({
   // so it gets colors, without affecting other pages that reuse the label.
   const editorLanguage = (aliases && aliases[language]) || language
 
+  const actions = useMemo(
+    () => ({
+      setLanguage,
+      language,
+      languages,
+      filename: download && download[language]
+    }),
+    [setLanguage, language, languages, download]
+  )
+
   return (
-    <CodeEditor
-      interactive={interactive}
-      header={{ style: { marginBottom: '8px' } }}
-      language={editorLanguage}
-      {...props}
-      ActionComponent={props => (
-        <ActionComponent
-          setLanguage={setLanguage}
-          language={language}
-          languages={languages}
-          filename={download && download[language]}
-          {...props}
-        />
-      )}
-    >
-      {typeof code === 'function' ? code(props) : code}
-    </CodeEditor>
+    <EditorActionsContext.Provider value={actions}>
+      <CodeEditor
+        interactive={interactive}
+        header={HEADER}
+        language={editorLanguage}
+        {...props}
+        ActionComponent={EditorActions}
+      >
+        {typeof code === 'function' ? code(props) : code}
+      </CodeEditor>
+    </EditorActionsContext.Provider>
   )
 }
 

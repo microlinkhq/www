@@ -2,24 +2,29 @@ import React, { useState } from 'react'
 
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
-import Toggle from 'components/elements/Toggle/Toggle'
+import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
+import { useBreakpoint } from 'components/hook/use-breakpoint'
 import { theme } from 'theme'
 
 import EnterprisePlanCard from './EnterprisePlanCard'
 import FreePlanCard from './FreePlanCard'
 import PlansFooter from './PlansFooter'
 import ProPlanCard from './ProPlanCard'
+import { planPanelId, planTabId } from './shared'
 
 const PLAN_TABS = [
-  { id: 'free', node: 'Free' },
-  { id: 'pro', node: 'Pro' },
-  { id: 'enterprise', node: 'Business & Enterprise' }
+  { value: 'free', label: 'Free' },
+  { value: 'pro', label: 'Pro' },
+  { value: 'enterprise', label: 'Business & Enterprise' }
 ]
 
 const DEFAULT_PLAN_TAB = 'pro'
 
+const PLAN_TABS_DISPLAY = ['flex', 'flex', 'none', 'none']
+
 const Plans = ({ footer = 'none', nameAs = 'h3' }) => {
   const [activePlan, setActivePlan] = useState(DEFAULT_PLAN_TAB)
+  const tabbed = PLAN_TABS_DISPLAY[useBreakpoint()] !== 'none'
 
   return (
     <Container
@@ -34,20 +39,20 @@ const Plans = ({ footer = 'none', nameAs = 'h3' }) => {
     >
       <Flex
         css={theme({
-          display: ['flex', 'flex', 'none', 'none'],
+          display: PLAN_TABS_DISPLAY,
           justifyContent: 'center',
           pb: 4,
           width: '100%'
         })}
       >
-        <Toggle
-          aria-label='Pricing plans'
-          defaultValue={DEFAULT_PLAN_TAB}
+        <SegmentedTabs
+          label='Pricing plans'
+          options={PLAN_TABS}
+          value={activePlan}
           onChange={setActivePlan}
-          css={theme({ width: 'auto' })}
-        >
-          {PLAN_TABS}
-        </Toggle>
+          tabId={planTabId}
+          panelId={planPanelId}
+        />
       </Flex>
       <Flex
         css={theme({
@@ -58,9 +63,13 @@ const Plans = ({ footer = 'none', nameAs = 'h3' }) => {
           width: '100%'
         })}
       >
-        <FreePlanCard activePlan={activePlan} nameAs={nameAs} />
-        <ProPlanCard activePlan={activePlan} nameAs={nameAs} />
-        <EnterprisePlanCard activePlan={activePlan} nameAs={nameAs} />
+        <FreePlanCard activePlan={activePlan} nameAs={nameAs} tabbed={tabbed} />
+        <ProPlanCard activePlan={activePlan} nameAs={nameAs} tabbed={tabbed} />
+        <EnterprisePlanCard
+          activePlan={activePlan}
+          nameAs={nameAs}
+          tabbed={tabbed}
+        />
       </Flex>
 
       {footer !== 'none' && <PlansFooter footer={footer} />}
