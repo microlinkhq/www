@@ -1,3 +1,4 @@
+import { stripProtocol } from 'helpers/strip-protocol'
 import { hasDomainLikeHostname } from 'helpers/url-input'
 
 export const MAX_HISTORY = 6
@@ -29,22 +30,28 @@ export const addToHistory = (history, url) =>
 export const pushToStack = (stack, index, url) =>
   [...stack.slice(0, index + 1), url].slice(-MAX_HISTORY)
 
+const displayAddress = (scheme, address) =>
+  HTTPS_PROTOCOL.test(scheme) ? address : `${scheme}${address}`
+
 export const handleProtocolPaste = (event, onValue) => {
   const pastedText = (event.clipboardData?.getData('text') ?? '').trim()
-  const strippedText = stripHttps(pastedText)
-  if (strippedText === pastedText) return
+  const [scheme] = pastedText.match(HAS_PROTOCOL) ?? []
+  if (!scheme) return
 
   event.preventDefault()
   const input = event.currentTarget
   const start = input.selectionStart ?? input.value.length
   const end = input.selectionEnd ?? input.value.length
-  const nextValue =
-    input.value.slice(0, start) + strippedText + input.value.slice(end)
+  const beforeCursor = input.value.slice(0, start) + stripProtocol(pastedText)
+  const address = stripProtocol(beforeCursor + input.value.slice(end))
 
-  onValue(toAddress(nextValue))
+  onValue(`${scheme}${address}`)
 
   setTimeout(() => {
-    const cursorPosition = start + strippedText.length
+    const cursorPosition = displayAddress(
+      scheme,
+      stripProtocol(beforeCursor)
+    ).length
     input.setSelectionRange(cursorPosition, cursorPosition)
   }, 0)
 }

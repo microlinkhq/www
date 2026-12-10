@@ -85,10 +85,30 @@ describe('handleProtocolPaste', () => {
     expect(onValue).not.toHaveBeenCalled()
   })
 
-  test('an http URL pastes natively, so its scheme stays', () => {
-    const { event, onValue } = paste('http://example.com')
-    expect(event.preventDefault).not.toHaveBeenCalled()
-    expect(onValue).not.toHaveBeenCalled()
+  test('an http URL keeps its scheme and puts the cursor after it', () => {
+    vi.useFakeTimers()
+    const { event, onValue, input } = paste('http://example.com', '')
+    expect(event.preventDefault).toHaveBeenCalled()
+    expect(onValue).toHaveBeenCalledWith('http://example.com')
+    vi.runAllTimers()
+    expect(input.setSelectionRange).toHaveBeenCalledWith(18, 18)
+    vi.useRealTimers()
+  })
+
+  test('the pasted scheme replaces the one the field shows', () => {
+    vi.useFakeTimers()
+    const { onValue, input } = paste(
+      'https://secure.example',
+      'http://plain.example',
+      [7, 20]
+    )
+    expect(onValue).toHaveBeenCalledWith('https://secure.example')
+    vi.runAllTimers()
+    expect(input.setSelectionRange).toHaveBeenCalledWith(14, 14)
+    expect(
+      paste('http://plain.example', 'secure.example', [0, 14]).onValue
+    ).toHaveBeenCalledWith('http://plain.example')
+    vi.useRealTimers()
   })
 
   test('a URL with a protocol replaces the selection without it', () => {
