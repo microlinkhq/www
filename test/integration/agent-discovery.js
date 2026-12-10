@@ -297,3 +297,20 @@ describe('auth.md', () => {
     expect(served['cross-origin-resource-policy']).toBe('cross-origin')
   })
 })
+
+describe('llms-full.txt', () => {
+  const { redirects } = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8')
+  )
+
+  test('temporarily redirects to llms.txt while no full text exists', () => {
+    expect(redirects).toContainEqual({
+      source: '/llms-full.txt',
+      destination: '/llms.txt',
+      permanent: false
+    })
+    expect(
+      fs.existsSync(path.join(process.cwd(), 'static/llms-full.txt'))
+    ).toBe(false)
+  })
+})
