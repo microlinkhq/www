@@ -11,7 +11,9 @@ vi.mock('helpers/api-fetch', () => ({
 }))
 vi.mock('helpers/gtag', () => ({ trackEvent: () => {} }))
 vi.mock('components/elements/PdfViewer/PdfViewer', () => ({
-  default: ({ src }) => <div data-pdf-src={src} />
+  default: ({ src, onError }) => (
+    <button aria-label={`Fail ${src}`} onClick={() => onError?.()} />
+  )
 }))
 vi.mock('components/patterns/NerdStats/NerdStats', async importOriginal => ({
   ...(await importOriginal()),
@@ -69,6 +71,17 @@ describe('PdfBrowser', () => {
     )
     await page.click(page.byLabel('Show nerd stats'))
     expect(page.text()).toContain('scale: 1.2')
+  })
+
+  test('a PDF the viewer cannot open clears the generating overlay', async () => {
+    const asset = 'https://example.com/broken.pdf'
+    await enter('https://example.com')
+    await act(async () => requests[0].succeed({ pdf: { url: asset } }))
+    expect(page.byLabel('Generating PDF…')).toBeTruthy()
+    await page.click(page.byLabel(`Fail ${asset}`))
+    expect(
+      page.all(node => node.attributes['aria-label'] === 'Generating PDF…')
+    ).toEqual([])
   })
 
   test('a 200 without a JSON body is not reported as a network error', async () => {

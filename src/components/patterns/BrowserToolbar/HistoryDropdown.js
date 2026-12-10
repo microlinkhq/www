@@ -1,7 +1,7 @@
 import React from 'react'
 import styled from 'styled-components'
 import { borders, colors, cx, shadows, space, theme, transition } from 'theme'
-import { stripProtocol } from 'helpers/strip-protocol'
+import { stripHttps } from 'helpers/browser-address'
 
 export const HISTORY_LISTBOX_ID = 'recent-urls-listbox'
 
@@ -110,7 +110,7 @@ export const HistoryDropdown = ({
               strokeLinecap='round'
             />
           </svg>
-          <span>{stripProtocol(url)}</span>
+          <span>{stripHttps(url)}</span>
         </HistoryItem>
       ))}
     </HistoryList>

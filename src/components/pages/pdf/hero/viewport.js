@@ -87,7 +87,7 @@ export const Viewport = ({
   error,
   setError
 }) => {
-  const handleLoad = useCallback(() => {
+  const settleLoading = useCallback(() => {
     clearLoadingForAwaitedAsset(awaitingSrcRef, pdfSrc, setIsLoading)
   }, [awaitingSrcRef, pdfSrc, setIsLoading])
 
@@ -120,7 +120,8 @@ export const Viewport = ({
           key={imgKeyRef.current}
           src={pdfSrc}
           showToolbar={false}
-          onLoad={handleLoad}
+          onLoad={settleLoading}
+          onError={settleLoading}
           style={{
             width: '100%',
             height: '100%',

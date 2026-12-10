@@ -7,6 +7,7 @@ import {
   handleProtocolPaste,
   pushToStack,
   stripForDisplay,
+  toAddress,
   toNavigableUrl
 } from '../../../src/helpers/browser-address'
 
@@ -23,8 +24,24 @@ describe('ensureProtocol', () => {
   })
 })
 
-test('stripForDisplay drops the protocol and the query string', () => {
+test('stripForDisplay drops https and the query string', () => {
   expect(stripForDisplay('https://example.com/a?b=1')).toBe('example.com/a')
+})
+
+test('stripForDisplay keeps an http scheme visible', () => {
+  expect(stripForDisplay('http://example.com/a')).toBe('http://example.com/a')
+})
+
+describe('toAddress', () => {
+  test.each([
+    ['example.com', 'https://example.com'],
+    [' https://example.com ', 'https://example.com'],
+    ['http://example.com/path', 'http://example.com/path'],
+    ['HTTP://example.com', 'HTTP://example.com'],
+    ['', '']
+  ])('%j becomes %j', (input, expected) => {
+    expect(toAddress(input)).toBe(expected)
+  })
 })
 
 test('addToHistory moves a URL to the front without duplicates, capped', () => {
@@ -64,6 +81,12 @@ describe('handleProtocolPaste', () => {
 
   test('a URL without a protocol pastes natively', () => {
     const { event, onValue } = paste('example.com')
+    expect(event.preventDefault).not.toHaveBeenCalled()
+    expect(onValue).not.toHaveBeenCalled()
+  })
+
+  test('an http URL pastes natively, so its scheme stays', () => {
+    const { event, onValue } = paste('http://example.com')
     expect(event.preventDefault).not.toHaveBeenCalled()
     expect(onValue).not.toHaveBeenCalled()
   })

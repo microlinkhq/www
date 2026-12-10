@@ -2,8 +2,7 @@ import React from 'react'
 import { css } from 'styled-components'
 import { space, theme } from 'theme'
 import { DocumentHeader, SourceBar, SourceInput, SourcePrompt } from '../shared'
-import { ensureProtocol } from 'helpers/browser-address'
-import { stripProtocol } from 'helpers/strip-protocol'
+import { ensureProtocol, toAddress } from 'helpers/browser-address'
 
 export const CapSourceBar = ({
   capInputRef,
@@ -54,7 +53,7 @@ export const CapSourceBar = ({
         type='url'
         size='1'
         value={capDisplayValue}
-        onChange={e => setCapUrl(ensureProtocol(stripProtocol(e.target.value)))}
+        onChange={e => setCapUrl(toAddress(e.target.value))}
         onFocus={() => {
           clearTimeout(capBlurTimerRef.current)
           capSkipBlurRef.current = false

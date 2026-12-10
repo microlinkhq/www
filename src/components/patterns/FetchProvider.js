@@ -112,6 +112,7 @@ const FetchProvider = ({ fromCache = defaultFromCache, mqlOpts, children }) => {
       } catch (err) {
         finishFetch(generation, fetchGeneration.current, () => {
           console.error('FetchProvider:', err)
+          setResponse({})
           applyFetchError(silent, err, setStatus, setError)
         })
       }

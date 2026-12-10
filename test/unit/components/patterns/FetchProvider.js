@@ -172,6 +172,27 @@ describe('FetchProvider cache', () => {
     expect(state().data).toBe(CACHED.data)
   })
 
+  test('a failed request drops the response of the one before it', async () => {
+    const { network, state } = await mountProvider()
+    await act(async () =>
+      state().doFetch('https://example.com', {
+        syncQuery: false,
+        skipCache: true
+      })
+    )
+    expect(state().response).toBe(LIVE.response)
+    network.mockRejectedValueOnce(
+      Object.assign(new Error('fail'), { code: 'EFAIL' })
+    )
+    await act(async () =>
+      state().doFetch('https://example.org', {
+        syncQuery: false,
+        skipCache: true
+      })
+    )
+    expect(state().response).toEqual({})
+  })
+
   test('skipCache asks the API, so the response carries its headers', async () => {
     const { network, state } = await mountProvider()
     await act(async () =>

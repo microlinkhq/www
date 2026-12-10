@@ -189,9 +189,22 @@ export const mountInFakeDom = async (element, { window = {} } = {}) => {
         node.value = value
         reactProps(node).onChange({ target: node })
       }),
-    press: (node, key) =>
+    press: (node, key, event) =>
       run(() =>
-        reactProps(node).onKeyDown({ key, target: node, preventDefault () {} })
+        reactProps(node).onKeyDown({
+          key,
+          target: node,
+          preventDefault () {},
+          ...event
+        })
+      ),
+    paste: (node, text) =>
+      run(() =>
+        reactProps(node).onPaste({
+          clipboardData: { getData: () => text },
+          currentTarget: node,
+          preventDefault () {}
+        })
       ),
     click: async (node, whileHeld) => {
       if (reactProps(node).disabled) return

@@ -12,8 +12,11 @@ import {
   formatCompactNumber,
   HERO_LAYOUT
 } from '../shared'
-import { ensureProtocol, stripForDisplay } from 'helpers/browser-address'
-import { stripProtocol } from 'helpers/strip-protocol'
+import {
+  ensureProtocol,
+  stripForDisplay,
+  stripHttps
+} from 'helpers/browser-address'
 import { SAVED_EXAMPLE } from '../saved-example'
 import { useTimerRef } from '../use-timer-ref'
 import { formatCompactNumberRound } from './format'
@@ -65,7 +68,7 @@ export const Capabilities = () => {
   })
 
   const capDisplayValue = capFocused
-    ? stripProtocol(capUrl)
+    ? stripHttps(capUrl)
     : stripForDisplay(capUrl)
 
   const discardCapDraft = () => {

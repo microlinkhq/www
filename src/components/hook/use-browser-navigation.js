@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { stripProtocol } from 'helpers/strip-protocol'
 import {
   addToHistory,
-  ensureProtocol,
   handleProtocolPaste,
   pushToStack,
   stripForDisplay,
+  stripHttps,
+  toAddress,
   toNavigableUrl
 } from 'helpers/browser-address'
 import { API_FOOTER_CLASS } from 'components/patterns/BrowserToolbar/BrowserWindow'
@@ -115,7 +115,7 @@ export const useBrowserNavigation = ({
   }
 
   const handleChange = e => {
-    setInputUrl(ensureProtocol(stripProtocol(e.target.value)))
+    setInputUrl(toAddress(e.target.value))
     setActiveIndex(-1)
     stopAttract()
   }
@@ -123,6 +123,7 @@ export const useBrowserNavigation = ({
   const handlePaste = e =>
     handleProtocolPaste(e, value => {
       setInputUrl(value)
+      setActiveIndex(-1)
       stopAttract()
     })
 
@@ -156,6 +157,7 @@ export const useBrowserNavigation = ({
   }
 
   const handleKeyDown = e => {
+    if (e.nativeEvent?.isComposing) return
     if (e.key === 'ArrowDown') {
       e.preventDefault()
       setActiveIndex(index => (index + 1) % history.length)
@@ -214,7 +216,7 @@ export const useBrowserNavigation = ({
       ui: { isGlowing, isAttractMode, isPulsing, isFocused, hasInteracted },
       inputRef,
       displayValue: isFocused
-        ? stripProtocol(inputUrl)
+        ? stripHttps(inputUrl)
         : stripForDisplay(inputUrl),
       handleChange,
       handlePaste,

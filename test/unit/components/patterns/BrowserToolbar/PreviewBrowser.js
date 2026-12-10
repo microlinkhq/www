@@ -183,6 +183,44 @@ describe('PreviewBrowser', () => {
     expect(submitted(onSubmit)).toEqual(['https://example.com', SAVED.url])
   })
 
+  test('a paste after an arrow key submits what was pasted', async () => {
+    vi.useFakeTimers()
+    const { onSubmit } = await mount()
+    await page.focus(input())
+    await page.type(input(), '')
+    await page.press(input(), 'ArrowDown')
+    await page.paste(input(), 'https://pasted.example/new')
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    expect(submitted(onSubmit)).toEqual(['https://pasted.example/new'])
+  })
+
+  test('Enter that confirms an IME candidate does not submit', async () => {
+    vi.useFakeTimers()
+    const { onSubmit } = await mount()
+    await page.focus(input())
+    await page.type(input(), 'example.com')
+    await page.press(input(), 'ArrowDown', {
+      nativeEvent: { isComposing: true }
+    })
+    await page.press(input(), 'Enter', { nativeEvent: { isComposing: true } })
+    await page.wait(BLUR_MS)
+    expect(onSubmit).not.toHaveBeenCalled()
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    expect(submitted(onSubmit)).toEqual(['https://example.com'])
+  })
+
+  test('an http address keeps its scheme in the field and the request', async () => {
+    vi.useFakeTimers()
+    const { onSubmit } = await mount()
+    await typeDraft('http://plain.example/')
+    expect(input().value).toBe('http://plain.example/')
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    expect(submitted(onSubmit)).toEqual(['http://plain.example/'])
+  })
+
   test('nerd stats with a pending draft run it and skip the cache', async () => {
     const { onSubmit } = await mount()
     await typeDraft('example.com')
