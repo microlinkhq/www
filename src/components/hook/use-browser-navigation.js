@@ -205,7 +205,6 @@ export const useBrowserNavigation = ({
   return {
     currentUrl,
     showNerdStats,
-    stopAttract,
     handleWindowClick,
     toolbar: {
       navIndex,
