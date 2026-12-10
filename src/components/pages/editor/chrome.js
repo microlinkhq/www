@@ -3,7 +3,7 @@ import { theme, touchTargets } from 'theme'
 
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
-import Text from 'components/elements/Text'
+import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 
 import { ENTRY_FILE } from './shared'
 import { IconClose, IconPlay, IconPlus, IconReset } from './icons'
@@ -40,78 +40,18 @@ export const IconButton = ({ children, ...props }) => (
   </Box>
 )
 
-const FileTab = ({ name, selected, closable, onSelect, onClose }) => (
-  <Flex
-    css={theme({
-      alignItems: 'center',
-      bg: selected ? 'gray1' : 'transparent',
-      borderRadius: 2,
-      color: selected ? 'black' : 'black60',
-      '&:hover': { color: 'black', bg: 'gray1' }
-    })}
-  >
-    <Box
-      as='button'
-      type='button'
-      role='tab'
-      aria-selected={selected}
-      onClick={onSelect}
-      onMouseDown={event => event.preventDefault()}
-      css={theme({
-        appearance: 'none',
-        bg: 'transparent',
-        border: 0,
-        color: 'inherit',
-        fontFamily: 'mono',
-        fontSize: 0,
-        fontWeight: selected ? 'bold' : 'normal',
-        pl: 3,
-        pr: closable ? 1 : 3,
-        py: 2,
-        minHeight: [touchTargets.minHeight, '32px', '32px', '32px'],
-        cursor: 'pointer',
-        '&:focus-visible': {
-          outline: '2px solid',
-          outlineColor: 'link'
-        }
-      })}
-    >
-      <Text as='span' css={theme({ fontSize: 'inherit' })}>
-        {name}
-      </Text>
-    </Box>
-    {closable && (
-      <Box
-        as='button'
-        type='button'
-        aria-label={`Close ${name}`}
-        onMouseDown={event => event.preventDefault()}
-        onClick={onClose}
-        css={theme({
-          appearance: 'none',
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          bg: 'transparent',
-          border: 0,
-          width: '24px',
-          height: '24px',
-          mr: 1,
-          borderRadius: 1,
-          color: 'black50',
-          cursor: 'pointer',
-          '&:hover': { color: 'black', bg: 'black05' },
-          '&:focus-visible': {
-            outline: '2px solid',
-            outlineColor: 'link'
-          }
-        })}
-      >
-        <IconClose />
-      </Box>
-    )}
-  </Flex>
-)
+export const EDITOR_FILE_PANEL_ID = 'editor-file-panel'
+export const fileTabId = name => `editor-file-tab-${encodeURIComponent(name)}`
+const filePanelId = () => EDITOR_FILE_PANEL_ID
+
+const fileOptions = names => names.map(name => ({ value: name, label: name }))
+
+export const isClosableFile = (name, names) =>
+  name !== ENTRY_FILE && names.length > 1
+
+export const keepEditorFocus = event => {
+  event.preventDefault()
+}
 
 const FileBar = ({
   files,
@@ -127,26 +67,34 @@ const FileBar = ({
   return (
     <PaneBar>
       <Flex
-        role='tablist'
-        aria-label='Files'
         css={theme({
           alignItems: 'center',
           gap: 1,
           flex: 1,
-          minWidth: 0,
-          overflowX: 'auto'
+          minWidth: 0
         })}
       >
-        {names.map(name => (
-          <FileTab
-            key={name}
-            name={name}
-            selected={name === activeFile}
-            closable={name !== ENTRY_FILE && names.length > 1}
-            onSelect={() => onSelect(name)}
-            onClose={() => onClose(name)}
+        <Flex
+          onMouseDown={keepEditorFocus}
+          css={theme({ alignItems: 'center', gap: 1, minWidth: 0 })}
+        >
+          <SegmentedTabs
+            label='Files'
+            options={fileOptions(names)}
+            value={activeFile}
+            onChange={onSelect}
+            tabId={fileTabId}
+            panelId={filePanelId}
           />
-        ))}
+          {isClosableFile(activeFile, names) && (
+            <IconButton
+              aria-label={`Close ${activeFile}`}
+              onClick={() => onClose(activeFile)}
+            >
+              <IconClose />
+            </IconButton>
+          )}
+        </Flex>
         <IconButton aria-label='Add file' onClick={onAdd}>
           <IconPlus />
         </IconButton>
