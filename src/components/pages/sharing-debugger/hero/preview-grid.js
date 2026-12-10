@@ -36,7 +36,6 @@ export const PreviewGrid = ({ selectedPlatform, metadata }) => {
       {platforms.map(([key, { name, component }]) => (
         <Box
           key={key}
-          id={`sharing-debugger-panel-${key}`}
           css={theme({
             mx: 'auto',
             ...(isAll && {
