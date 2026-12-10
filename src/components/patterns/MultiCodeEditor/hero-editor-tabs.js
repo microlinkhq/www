@@ -3,6 +3,8 @@ import { theme, touchTargets, transition } from 'theme'
 
 import Box from 'components/elements/Box'
 
+const REVEAL_TAB = { block: 'nearest', inline: 'nearest' }
+
 const tablistCss = theme({
   display: 'flex',
   alignItems: 'stretch',
@@ -94,7 +96,10 @@ export const HeroEditorTabs = ({
             aria-selected={isActive}
             aria-controls={controlsId}
             tabIndex={isActive ? 0 : -1}
-            onClick={() => onSelect(index)}
+            onClick={event => {
+              onSelect(index)
+              event.currentTarget.scrollIntoView(REVEAL_TAB)
+            }}
             css={[
               tabCss(isActive),
               {
