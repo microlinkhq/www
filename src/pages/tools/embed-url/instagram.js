@@ -22,7 +22,7 @@ import {
 } from 'components/pages/embed-url'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
-const EXAMPLE_URL = 'https://www.instagram.com/p/CsGRq_RMhXz/'
+const EXAMPLE_URL = 'https://www.instagram.com/reel/Cz37V8Qu__Y/'
 
 const FEATURES_LIST = [
   {

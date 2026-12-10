@@ -1,5 +1,7 @@
 import { layout, theme } from 'theme'
 import React from 'react'
+import { StoryCallToAction } from 'components/patterns/CallToAction/story'
+import { useCaseSignupCta } from 'components/patterns/UseCaseStory/use-cases'
 import styled from 'styled-components'
 
 import Box from 'components/elements/Box'
@@ -12,7 +14,6 @@ import Text from 'components/elements/Text'
 import ArrowLink from 'components/patterns/ArrowLink'
 import {
   ACCENT,
-  CtaSection,
   DashedGridOverlay,
   Eyebrow,
   Figure,
@@ -293,8 +294,8 @@ const CustomerStoryPage = () => (
       <AboutCustomer />
       <HowTheyUseIt />
       <WhyMicrolink />
-      <CtaSection
-        accent={ACCENT}
+      <StoryCallToAction
+        cta={useCaseSignupCta('customers/luckynote')}
         headlinePrefix='Ready to ship link'
         headlineAccent='previews'
         body='Extract titles, descriptions, and images from any URL with a single API call. Drop them straight into your product, the way Luckynote does.'

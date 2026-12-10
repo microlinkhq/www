@@ -6,6 +6,7 @@ import { colors } from 'theme'
 
 import { LANGUAGE_MAP } from './language-map'
 import { Content } from './content'
+import { viewPanelProps } from './view-navigation'
 
 const EDITOR_TEXTAREA_STYLE = {
   position: 'absolute',
@@ -20,7 +21,13 @@ const EDITOR_TEXTAREA_STYLE = {
   caretColor: colors.secondary
 }
 
-function InteractiveCodeEditor ({ activeLanguage, editable, code, setCode }) {
+function InteractiveCodeEditor ({
+  viewsId,
+  activeLanguage,
+  editable,
+  code,
+  setCode
+}) {
   const textareaRef = useRef(null)
   const codeRef = useRef(null)
   const langClass = LANGUAGE_MAP[activeLanguage] || 'javascript'
@@ -39,10 +46,8 @@ function InteractiveCodeEditor ({ activeLanguage, editable, code, setCode }) {
         width: '100%',
         height: '100%'
       }}
-      role='group'
       aria-label='Code editor'
-      id='tabpanel-code'
-      aria-labelledby='view-button-code'
+      {...viewPanelProps(viewsId, 'code')}
       aria-describedby='code-editor-help'
     >
       <Content

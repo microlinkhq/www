@@ -1,6 +1,6 @@
 import { theme } from 'theme'
 import React from 'react'
-import { Code, Search } from 'lucide-react'
+import { Code, Search, Share2 } from 'lucide-react'
 
 import Flex from 'components/elements/Flex'
 import { Camera } from 'components/icons/Camera'
@@ -9,18 +9,19 @@ import { Markdown } from 'components/icons/Markdown'
 import { PDF } from 'components/icons/PDF'
 import { ShieldUser } from 'components/icons/ShieldUser'
 
-const ICONS = {
+export const VERTICAL_ICONS = {
   camera: Camera,
   code: Code,
   globe: Globe,
   markdown: Markdown,
   pdf: PDF,
   search: Search,
+  share: Share2,
   shield: ShieldUser
 }
 
 export const VerticalIconTile = ({ vertical, size = 40, ...props }) => {
-  const Icon = ICONS[vertical.icon] || Globe
+  const Icon = VERTICAL_ICONS[vertical.icon] || Globe
   const glyph = Math.round(size * 0.5)
 
   return (

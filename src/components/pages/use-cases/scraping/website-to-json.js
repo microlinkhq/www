@@ -56,7 +56,7 @@ export const CONTENT = {
         note: 'An object under attr is evaluated relative to each element matched by selectorAll, so the result is an array of objects. Nested rules can nest again to describe a whole section of the page.'
       },
       {
-        label: '3 · The same schema as a URL',
+        label: '3 · The same schema in any language',
         request: {
           url: 'https://example.com',
           params: {

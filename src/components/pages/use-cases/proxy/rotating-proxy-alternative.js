@@ -48,7 +48,7 @@ for (const url of urls) {
         note: 'proxy.location is the one routing decision left to you: a two-letter country code for sites that serve regional content. Everything else about the route stays automatic.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://shop.example.com/item/42',
           params: {

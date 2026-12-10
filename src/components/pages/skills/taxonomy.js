@@ -52,6 +52,7 @@ export const SKILL_CATEGORY = {
   'create-local-skill': 'agent',
   'run-skill': 'agent',
   'loop-review': 'agent',
+  'resolve-issues': 'agent',
   'seo-link-building': 'agent',
   teardown: 'agent',
   'weekly-summary': 'agent'

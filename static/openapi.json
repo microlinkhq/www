@@ -348,6 +348,60 @@
             }
           },
           {
+            "name": "markdown.chunk",
+            "in": "query",
+            "required": false,
+            "description": "Split the Markdown of any URL into token-counted chunks under their headings, ready to embed for RAG and semantic search.",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              ]
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/markdown/chunk"
+            }
+          },
+          {
+            "name": "markdown.exclude",
+            "in": "query",
+            "required": false,
+            "description": "Remove cookie banners, navigation, footers, or any element you name with CSS selectors before converting a page into Markdown.",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/markdown/exclude"
+            }
+          },
+          {
+            "name": "markdown.images",
+            "in": "query",
+            "required": false,
+            "description": "Remove images from the Markdown of a page, to keep only the text an LLM or a search index needs.",
+            "schema": {
+              "type": "boolean"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/markdown/images"
+            }
+          },
+          {
             "name": "markdown",
             "in": "query",
             "required": false,
@@ -365,6 +419,54 @@
             },
             "externalDocs": {
               "url": "https://microlink.io/docs/api/parameters/markdown"
+            }
+          },
+          {
+            "name": "markdown.links",
+            "in": "query",
+            "required": false,
+            "description": "Keep the text of each link and drop its URL from the Markdown of a page, so the content uses fewer tokens.",
+            "schema": {
+              "type": "boolean"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/markdown/links"
+            }
+          },
+          {
+            "name": "markdown.selector",
+            "in": "query",
+            "required": false,
+            "description": "Convert only the part of a page you need into Markdown, such as the main content or the article body, with a CSS selector.",
+            "schema": {
+              "type": "string"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/markdown/selector"
+            }
+          },
+          {
+            "name": "markdown.selectorAll",
+            "in": "query",
+            "required": false,
+            "description": "Convert every element matching a CSS selector into its own Markdown string, such as each article in a feed or each section of a page.",
+            "schema": {
+              "type": "string"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/markdown/selectorAll"
+            }
+          },
+          {
+            "name": "markdown.toc",
+            "in": "query",
+            "required": false,
+            "description": "Skip the table of contents that opens the Markdown of a page with headings, and keep only the content.",
+            "schema": {
+              "type": "boolean"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/markdown/toc"
             }
           },
           {

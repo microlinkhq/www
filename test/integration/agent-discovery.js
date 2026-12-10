@@ -256,7 +256,7 @@ describe('robots.txt Content Signals', () => {
   })
 
   test('keeps the sitemap', () => {
-    expect(robots).toContain('Sitemap: https://microlink.io/sitemap-index.xml')
+    expect(robots).toContain('Sitemap: https://microlink.io/sitemap.xml')
   })
 })
 
@@ -295,5 +295,22 @@ describe('auth.md', () => {
     expect(served['content-type']).toMatch(/^text\/markdown/)
     expect(served['access-control-allow-origin']).toBe('*')
     expect(served['cross-origin-resource-policy']).toBe('cross-origin')
+  })
+})
+
+describe('llms-full.txt', () => {
+  const { redirects } = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8')
+  )
+
+  test('temporarily redirects to llms.txt while no full text exists', () => {
+    expect(redirects).toContainEqual({
+      source: '/llms-full.txt',
+      destination: '/llms.txt',
+      permanent: false
+    })
+    expect(
+      fs.existsSync(path.join(process.cwd(), 'static/llms-full.txt'))
+    ).toBe(false)
   })
 })

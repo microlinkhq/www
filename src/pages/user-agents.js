@@ -10,7 +10,7 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import Meta from 'components/elements/Meta/Meta'
-import Toggle from 'components/elements/Toggle/Toggle'
+import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 
 import UserAgentList from 'components/pages/user-agents/UserAgentList'
 import UserAgentsFaq, {
@@ -18,6 +18,10 @@ import UserAgentsFaq, {
 } from 'components/pages/user-agents/UserAgentsFaq'
 import toPlainText from 'components/patterns/Faq/to-plain-text'
 import { USER_AGENTS_COUNT } from 'components/pages/user-agents/counts'
+import {
+  USER_AGENT_TYPES,
+  userAgentTypeOf
+} from 'components/pages/user-agents/types'
 
 import userAgents from '../../static/user-agents.json'
 
@@ -70,7 +74,8 @@ export const Head = () => (
 )
 
 const UserAgentsPage = () => {
-  const [{ type = 'user' }, setType] = useQueryState()
+  const [query, setType] = useQueryState()
+  const type = userAgentTypeOf(query.type)
   const breakpoint = useBreakpoint()
 
   const terminalTitle =
@@ -78,7 +83,7 @@ const UserAgentsPage = () => {
       ? 'microlink.io/user-agents.json'
       : 'curl -L microlink.io/user-agents.json'
 
-  const data = userAgents[type] || userAgents.user
+  const data = userAgents[type]
 
   return (
     <Layout css={theme({ maxWidth: layout.small, mx: 'auto' })}>
@@ -106,19 +111,12 @@ const UserAgentsPage = () => {
           })}
         >
           <Box>
-            <Toggle
-              css={theme({
-                width: 'auto'
-              })}
-              defaultValue={type}
+            <SegmentedControl
+              name='User agent type'
+              options={USER_AGENT_TYPES}
+              value={type}
               onChange={value => setType({ type: value })}
-            >
-              {[
-                { id: 'user', node: 'User' },
-                { id: 'ai', node: 'AI' },
-                { id: 'crawler', node: 'Crawler' }
-              ]}
-            </Toggle>
+            />
           </Box>
         </Flex>
 

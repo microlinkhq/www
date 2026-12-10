@@ -62,7 +62,7 @@ export const CONTENT = {
         note: 'click changes the page state and waitForSelector holds the capture until the result of that click exists. click also accepts an array of selectors in the SDK when several elements need a click.'
       },
       {
-        label: '4 · The same request as a URL',
+        label: '4 · The same request in any language',
         request: {
           url: 'https://app.example.com/report',
           params: {

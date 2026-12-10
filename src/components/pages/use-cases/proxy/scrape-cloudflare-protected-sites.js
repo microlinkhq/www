@@ -46,7 +46,7 @@ console.log(mode, mode.endsWith('-proxy'))
         note: 'A value that ends in -proxy, such as prerender-proxy or fetch-proxy, means the request went through the proxy route. It is informational: nothing in your request needs to change.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://shop.example.com/product/42',
           params: {

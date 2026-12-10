@@ -88,6 +88,7 @@ const FetchProvider = ({ fromCache = defaultFromCache, mqlOpts, children }) => {
       } = opts || {}
       try {
         if (syncQuery) {
+          didInitialFetch.current = true
           setQuery({ url: queryUrl || url, ...fetchOpts })
         }
         setError(null)

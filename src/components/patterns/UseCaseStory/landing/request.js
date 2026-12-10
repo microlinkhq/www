@@ -7,9 +7,8 @@ export const apiUrlFor = ({ url, params = {}, pro = false }) => {
   return microlink.apiUrl(url, options)
 }
 
-export const curlFor = request => {
-  const apiUrl = apiUrlFor(request)
-  return request.pro
-    ? `curl '${apiUrl}' \\\n  -H 'x-api-key: $MICROLINK_API_KEY'`
-    : `curl '${apiUrl}'`
-}
+export const mqlCodeFor = ({ url, params = {}, pro = false }) => ({
+  url,
+  ...params,
+  ...(pro && { apiKey: PRO_API_KEY_PLACEHOLDER })
+})

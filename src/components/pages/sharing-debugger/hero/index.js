@@ -22,6 +22,7 @@ import { Link } from 'components/elements/Link'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { PlatformTabs } from './platform-tabs'
 import { PreviewGrid } from './preview-grid'
+import { resultIconOf } from './result-icon'
 import {
   DEFAULT_URL,
   useSharingDebuggerState
@@ -112,11 +113,11 @@ export const Hero = () => {
           setIsDefaultDemo(false)
         }
 
-        const trimmedInput = inputUrl.trim()
-        const inputMatchesResult =
-          trimmedInput &&
-          currentAnalyzedUrl &&
-          prependHttp(trimmedInput) === prependHttp(currentAnalyzedUrl)
+        const resultIcon = resultIconOf({
+          inputUrl,
+          analyzedUrl: currentAnalyzedUrl,
+          logoUrl: metadata?.logo?.url
+        })
 
         return (
           <Box as='section' id='hero'>
@@ -129,9 +130,9 @@ export const Hero = () => {
                   px: [4, 0]
                 })}
               >
-                Debug and validate metadata HTML markup, including Open Graph,
-                microdata, RDFa, JSON-LD, and more. Preview how your URL appears
-                on major social networks instantly.
+                Validate Open Graph, Twitter Cards, JSON-LD, microdata, and
+                RDFa. Preview how your URL appears on X, Facebook, LinkedIn, and
+                every major network.
               </Caption>
 
               <Flex css={{ justifyContent: 'center', alignItems: 'center' }}>
@@ -160,16 +161,7 @@ export const Hero = () => {
                           URL_FIELD_WIDTH
                         ]
                       }}
-                      iconComponent={
-                        <InputIcon.Microlink
-                          src={
-                            inputMatchesResult ? metadata?.logo?.url : undefined
-                          }
-                          url={
-                            trimmedInput ? prependHttp(trimmedInput) : undefined
-                          }
-                        />
-                      }
+                      iconComponent={<InputIcon.Microlink {...resultIcon} />}
                       aria-invalid={Boolean(inputError)}
                       label='URL'
                       autoCapitalize='none'

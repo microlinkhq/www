@@ -763,8 +763,9 @@
       "destination": "/docs/api/parameters/waitUntil"
     },
     {
-      "source": "/sitemap.xml",
-      "destination": "/sitemap-index.xml"
+      "source": "/llms-full.txt",
+      "destination": "/llms.txt",
+      "permanent": false
     },
     {
       "source": "/blog/unavatar-generally-available",

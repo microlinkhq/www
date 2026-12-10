@@ -47,7 +47,7 @@ export const CONTENT = {
         note: 'When the app injects the tag late, wait for the tag rather than for visible content. Any CSS selector works, including attribute selectors on meta elements.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://app.example.com/items/42',
           params: { prerender: true, waitForSelector: 'main h1' }

@@ -75,12 +75,12 @@ import {
   OptionLabel,
   PreviewCanvas,
   PanelRibbonLayout,
-  SegmentedControl,
   ApiDocsCard,
   createThumbnail,
   PreviewDisplay,
   FORMAT_OPTIONS
 } from 'components/pages/screenshot'
+import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 import { createHistoryEntry } from 'components/pages/screenshot/tool/bulk/history-entry'
 import { getRequestOptions } from 'components/pages/screenshot/tool/bulk/request-options'
 import { ViewportField } from 'components/pages/screenshot/tool/bulk/viewport-field'

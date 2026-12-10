@@ -8,7 +8,7 @@ import React, {
 } from 'react'
 import styled from 'styled-components'
 import Box from 'components/elements/Box'
-import { colors, space } from 'theme'
+import { colors, space, theme } from 'theme'
 
 const HEIGHT = space[4]
 const SCROLL_THRESHOLD = 1
@@ -206,6 +206,11 @@ export const FadeBackgroundProvider = ({ children, containerRef }) => {
   )
 }
 
+const HorizontalFadeFrame = styled(Box)`
+  ${theme({ position: 'relative' })}
+  min-width: 0;
+`
+
 export const FadeBackgroundHorizontalProvider = ({
   children,
   containerRef,
@@ -219,11 +224,11 @@ export const FadeBackgroundHorizontalProvider = ({
 
   return (
     <FadeBackgroundHorizontalContext.Provider value={value}>
-      <Box css={{ position: 'relative' }}>
+      <HorizontalFadeFrame>
         {children}
         <FadeBackground.Left />
         <FadeBackground.Right />
-      </Box>
+      </HorizontalFadeFrame>
     </FadeBackgroundHorizontalContext.Provider>
   )
 }

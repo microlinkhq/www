@@ -6,9 +6,13 @@ Product use cases live under a vertical hub and are rendered by the shared
 ## Routes
 
 - Hub: `/use-cases/<vertical>` from `src/pages/use-cases/<vertical>/index.js`
-  (`website-screenshot`, `website-to-pdf`, `website-to-markdown`, `website-metadata`).
+  (`website-screenshot`, `website-to-pdf`, `website-to-markdown`, `website-metadata`,
+  `scraping`, `proxy`, `search-api`, `social-media`).
 - Landing: `/use-cases/<vertical>/<intent>` from `src/pages/use-cases/<vertical>/<intent>.js`.
 - One search intent per landing. The slug names the job, not a brand or a parameter.
+  The `social-media` vertical is the one exception: the network is part of the job
+  ("instagram scraper", "scrape tweets"), so its slugs carry the network name
+  (`social-media/instagram-post-scraper`). Never name a vendor or a competitor.
 
 ## Files per landing
 
@@ -34,6 +38,19 @@ Product use cases live under a vertical hub and are rendered by the shared
 itself. They render as the same `UseCaseCard` grid as `/use-cases`, so those two counts
 are the ones that fill the rows. Prefer 6 when real relations exist: same-vertical
 siblings plus the cross-vertical twin (`website-to-markdown/blocked-sites` with `website-metadata/blocked-sites`).
+
+A vertical planned as a wave can register its landings before they are written: add
+`draft: true` to the entry, in any vertical's registry. `use-cases.js` keeps drafts out of
+`USE_CASES` (no card, no route, no related link) and exports them as `DRAFT_USE_CASES`, so names, keywords and final
+`related` are decided once. The test fails when a draft already has a page, so remove
+the flag in the same commit that adds the page. While a vertical has a single
+published landing, its `related` holds 3 slugs from other verticals. Switch to the
+same-vertical set as soon as a sibling ships (the test enforces it).
+
+A hub that needs more than the card grid passes sections as `children` of
+`VerticalHub` (see `src/pages/use-cases/social-media/index.js`), built in
+`src/components/pages/use-cases/<vertical>/hub/`. Set `productLinkLabel` on the
+vertical when its name is not a product (`Social media` links to the `Metadata API`).
 
 2. Content module `src/components/pages/use-cases/<vertical>/<intent>.js` exporting
 `CONTENT`. It must stay import-free (strings, arrays, objects only) so
@@ -137,6 +154,45 @@ export default UseCaseMobileScreenshotPage
   "Free", "Tool", "Generator" (owned by `/tools`) nor the "<X> API:" prefix (owned by `/features`).
 - Cross-vertical intents (spikes, proxy, geolocation) must differ in h1, parameters,
   consequences and FAQ from their siblings; link them through `related`.
+
+## Keyword research with OpenSEO
+
+The repo declares the OpenSEO plugin in `.claude/settings.json` (marketplace
+`every-app/open-seo`, plugin `openseo@openseo`), so Claude Code offers to install it on
+first open. It bundles the MCP server (`https://app.openseo.so/mcp`, OAuth sign-in through
+`/mcp`) and the `/openseo:*` skills. Never commit an OpenSEO API key.
+
+Before writing a landing, and before fixing its title:
+
+- Run `/openseo:keyword-research` on the intent to get volume and difficulty for the
+  candidate keywords, then pick the primary keyword and fill the registry `keywords`.
+- Run `/openseo:keyword-clustering` when planning several landings at once, so two slugs
+  never target the same cluster.
+- Run `/openseo:competitor-analysis` on the pages ranking for the primary keyword to see
+  which questions the FAQ must answer.
+- Run `/openseo:ai-prompt-research` to phrase FAQ questions the way people ask assistants.
+
+Research costs OpenSEO credits: batch the keywords of a whole wave into one run. Keyword
+data picks the target and the wording. It never justifies a claim the API has not been
+verified to deliver.
+
+Rules learned from the first run (social media vertical, 2026-12-04):
+
+- The primary keyword is the task term, not the "<x> api" variant. "tweet screenshot" has
+  880 searches a month, "tweet screenshot api" has none. Keep the api variant as a
+  secondary keyword.
+- Read the SERP of the primary keyword before choosing the page type. If microlink.io is
+  already in the top 10 with another page, improve that page instead of adding a landing.
+  If the ten results are free tools, the page belongs under `/tools`. Guides, docs, repos
+  and scraping APIs mean a use-case landing fits.
+- Close variants can share one volume bucket ("scrape tweets", "tweet scraper"). Never sum
+  them.
+- When the SERP expects more than the API returns (scraper SERPs expect timelines and
+  search), state the scope in the hero intro, not only in the "When not to" card.
+- The project goal in OpenSEO is paid customers, not traffic. A consumer keyword with high
+  volume and no path to the API is not a priority.
+- Append a research log entry in the OpenSEO project when a run ends, and check that log
+  before buying the same research again.
 
 ## Verification
 

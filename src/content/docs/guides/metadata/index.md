@@ -144,6 +144,50 @@ Throughout this guide, <ProBadge /> marks the features that need an API key, the
 
 See the <Link href='/docs/api/basics/authentication' children='authentication' /> and <Link href='/docs/api/basics/rate-limit' children='rate limit' /> docs for details.
 
+## Social media URLs
+
+The link to a public post works like any other URL. Instagram, X, TikTok and LinkedIn can block automated requests. Without a key, a blocked request fails. With any API key, the free one included, the <Link href='/docs/api/parameters/proxy' children='proxy' /> retries the request when it detects the block, so use one for these networks.
+
+<MultiCodeEditorInteractive
+  height={220}
+  mqlCode={{
+    url: 'https://www.linkedin.com/posts/williamhgates_an-open-letter-to-congress-activity-7534539015228895233-jUNZ',
+    apiKey: 'YOUR_API_TOKEN'
+  }}
+/>
+
+The response for that LinkedIn post, trimmed to the normalized fields:
+
+```json
+{
+  "title": "An open letter to Congress | Bill Gates | 350 comments",
+  "description": "Addressing AI should be the highest priority of Congress. Today, I shared a letter outlining seven steps that members can take to harness AI for the benefit and safety of all Americans. | 350 comments on LinkedIn",
+  "author": "Bill Gates",
+  "publisher": "LinkedIn",
+  "date": "2026-12-04T08:48:06.195Z",
+  "image": {
+    "url": "https://dms.licdn.com/playlist/vid/v2/D4E12AQHT_tUw78Deug/thumbnail-with-play-button-overlay-low/B4EaI.SzkdKUCM-/0/1796341447961?e=2147483647&v=beta&t=CWE3LiDN5TUIDZioe3q4jcdp0sWVzsSbrXMEY0L-NOk",
+    "width": 640,
+    "height": 360
+  },
+  "url": "https://www.linkedin.com/posts/williamhgates_an-open-letter-to-congress-activity-7534539015228895233-jUNZ"
+}
+```
+
+<Figcaption>The comment count in the title and description is the one the page showed when this response was generated. A cached response keeps it for up to its <Link href='/docs/api/parameters/ttl' children='ttl' />, 24 hours by default: pass <Link href='/docs/api/parameters/force' children='force' /> for the current count.</Figcaption>
+
+The same call on a post from each network, with an API key:
+
+| Network | Example URL | `author` | `publisher` | `image` |
+|---------|-------------|----------|-------------|---------|
+| X | `x.com/NASA/status/2113776971603689874` | NASA | X | 1200×675 |
+| Instagram | `instagram.com/p/DKxwlfeyIbc/` | NASA Science | Instagram | 640×640 |
+| TikTok | `tiktok.com/@scout2015/video/6718335390845095173` | Scout, Suki & Stella | TikTok | 540×960 |
+| YouTube | `youtube.com/watch?v=aqz-KE-bpKQ` | Blender | YouTube | 1278×720 |
+| LinkedIn | `linkedin.com/posts/williamhgates_…` | Bill Gates | LinkedIn | 640×360 |
+
+Every one returned `title`, `description`, `date` and the canonical `url` as well. A deleted post does not return an error: the request succeeds, with empty fields or placeholder values such as a generic page title. The check that tells a real post apart depends on the network, and each one has its own guide with that check, the fields it returns and the ones it does not, in the <Link href='/use-cases/social-media' children='social media use cases' />.
+
 ## What's next
 
 Pick the next step based on the result you want:

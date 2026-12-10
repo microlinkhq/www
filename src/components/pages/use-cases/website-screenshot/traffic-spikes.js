@@ -38,7 +38,7 @@ export const CONTENT = {
         note: 'No per-second limiter sits in front of the API, so Promise.all over a list of targets is fine and only your quota bounds it. retry raises the server-side retries with exponential backoff from the default of 2 to 3.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://example.com',
           params: { screenshot: true, meta: false, ttl: '1d', staleTtl: '1h' },

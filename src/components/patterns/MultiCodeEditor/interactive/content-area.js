@@ -10,6 +10,11 @@ import { colors, fontSizes, fontWeights, theme, transition } from 'theme'
 import InteractiveCodeEditor from './interactive-code-editor'
 import { contentTypeOf } from './hooks'
 import { Content, fontStyles } from './content'
+import { viewPanelProps } from './view-navigation'
+
+const ViewPanel = ({ viewsId, view, ...props }) => (
+  <div {...viewPanelProps(viewsId, view)} {...props} />
+)
 
 const IMAGE_OVERLAY_STYLE = {
   position: 'absolute',
@@ -32,6 +37,7 @@ const IMAGE_OVERLAY_STYLE = {
 
 const ContentArea = React.memo(
   ({
+    viewsId,
     activeView,
     code,
     setCode,
@@ -64,6 +70,7 @@ const ContentArea = React.memo(
           condition={activeView === 'code'}
           render={() => (
             <InteractiveCodeEditor
+              viewsId={viewsId}
               codeSnippets={codeSnippets}
               activeLanguage={language}
               editable={editable}
@@ -105,7 +112,11 @@ const ContentArea = React.memo(
                 2
               )
 
-              return <Code language='json'>{formattedJson}</Code>
+              return (
+                <ViewPanel viewsId={viewsId} view={activeView}>
+                  <Code language='json'>{formattedJson}</Code>
+                </ViewPanel>
+              )
             }
 
             if (contentType.startsWith('image/')) {
@@ -123,55 +134,53 @@ const ContentArea = React.memo(
               }
 
               return (
-                <Flex
-                  onClick={handleImageClick}
-                  onKeyDown={handleKeyDown}
-                  role='button'
-                  tabIndex={0}
-                  aria-label='Click to open image in new tab'
-                  id={`tabpanel-${activeView}`}
-                  aria-labelledby={`view-button-${activeView}`}
-                  onMouseEnter={e => {
-                    const overlay =
-                      e.currentTarget.querySelector('.image-overlay')
-                    if (overlay) overlay.style.opacity = '1'
-                  }}
-                  onMouseLeave={e => {
-                    const overlay =
-                      e.currentTarget.querySelector('.image-overlay')
-                    if (overlay) overlay.style.opacity = '0'
-                  }}
-                >
-                  <Image
-                    src={imageUrl}
-                    alt='API response image - click to view full size'
-                    style={{
-                      maxWidth: '100%',
-                      maxHeight: '100%',
-                      objectFit: 'contain',
-                      cursor: 'pointer',
-                      transition: `opacity ${transition.normal}`
+                <ViewPanel viewsId={viewsId} view={activeView}>
+                  <Flex
+                    onClick={handleImageClick}
+                    onKeyDown={handleKeyDown}
+                    role='button'
+                    tabIndex={0}
+                    aria-label='Click to open image in new tab'
+                    onMouseEnter={e => {
+                      const overlay =
+                        e.currentTarget.querySelector('.image-overlay')
+                      if (overlay) overlay.style.opacity = '1'
                     }}
-                    title='Click to open image in new tab'
-                  />
-                  <div
-                    style={IMAGE_OVERLAY_STYLE}
-                    className='image-overlay'
-                    aria-hidden='true'
+                    onMouseLeave={e => {
+                      const overlay =
+                        e.currentTarget.querySelector('.image-overlay')
+                      if (overlay) overlay.style.opacity = '0'
+                    }}
                   >
-                    Click to open
-                  </div>
-                </Flex>
+                    <Image
+                      src={imageUrl}
+                      alt='API response image - click to view full size'
+                      style={{
+                        maxWidth: '100%',
+                        maxHeight: '100%',
+                        objectFit: 'contain',
+                        cursor: 'pointer',
+                        transition: `opacity ${transition.normal}`
+                      }}
+                      title='Click to open image in new tab'
+                    />
+                    <div
+                      style={IMAGE_OVERLAY_STYLE}
+                      className='image-overlay'
+                      aria-hidden='true'
+                    >
+                      Click to open
+                    </div>
+                  </Flex>
+                </ViewPanel>
               )
             }
 
             return (
               <Content
                 as='pre'
-                role='tabpanel'
                 aria-label='Response content'
-                id={`tabpanel-${activeView}`}
-                aria-labelledby={`view-button-${activeView}`}
+                {...viewPanelProps(viewsId, activeView)}
               >
                 {contentType && contentType.includes('text/')
                   ? new TextDecoder().decode(body)
@@ -186,10 +195,8 @@ const ContentArea = React.memo(
           render={() => (
             <TerminalText
               style={{ padding: 0, ...fontStyles }}
-              role='tabpanel'
-              id={`tabpanel-${activeView}`}
-              aria-labelledby={`view-button-${activeView}`}
               aria-label='Response headers'
+              {...viewPanelProps(viewsId, activeView)}
             >
               {!responseData
                 ? (

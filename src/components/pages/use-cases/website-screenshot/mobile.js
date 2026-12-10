@@ -65,7 +65,7 @@ export const CONTENT = {
         note: 'Each device is its own request and its own cache entry. There is no throttling, so the three captures run in parallel within your quota.'
       },
       {
-        label: '4 · The same request as a URL',
+        label: '4 · The same request in any language',
         request: {
           url: 'https://example.com',
           params: { screenshot: true, meta: false, device: 'iPhone 15 Pro' }

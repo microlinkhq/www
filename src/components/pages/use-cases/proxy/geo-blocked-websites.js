@@ -42,7 +42,7 @@ export const CONTENT = {
         note: 'The page is requested from a Japanese IP and converted to Markdown. The x-api-header- prefix forwards Accept-Language to the site, for pages that negotiate language as well as region.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://example.jp/catalog',
           params: {

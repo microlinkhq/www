@@ -259,7 +259,8 @@
       },
       {
         "files": [
-          "src/pages/features/*.js"
+          "src/pages/features/*.js",
+          "src/components/pages/tweet-screenshot/faq.js"
         ],
         "rules": [
           "react-doctor/duplicate-jsx-subtree"

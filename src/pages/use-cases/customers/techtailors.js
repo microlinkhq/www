@@ -1,5 +1,7 @@
 import { layout, theme } from 'theme'
 import React from 'react'
+import { StoryCallToAction } from 'components/patterns/CallToAction/story'
+import { useCaseSignupCta } from 'components/patterns/UseCaseStory/use-cases'
 import styled from 'styled-components'
 
 import Box from 'components/elements/Box'
@@ -12,7 +14,6 @@ import Text from 'components/elements/Text'
 import ArrowLink from 'components/patterns/ArrowLink'
 import {
   ACCENT,
-  CtaSection,
   DashedGridOverlay,
   Eyebrow,
   Figure,
@@ -287,8 +288,8 @@ const CustomerStoryPage = () => (
       <AboutCustomer />
       <HowTheyUseIt />
       <WhyMicrolink />
-      <CtaSection
-        accent={ACCENT}
+      <StoryCallToAction
+        cta={useCaseSignupCta('customers/techtailors')}
         headlinePrefix='Ready to add link'
         headlineAccent='previews'
         body='Turn any URL into a preview card with one HTTPS call: title, description, image, logo, and brand palette, rendered in your own markup, the way TechTailors does across its client sites.'

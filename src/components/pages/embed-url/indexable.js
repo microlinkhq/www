@@ -12,6 +12,7 @@
 
 const EMBED_INDEXABLE = [
   'youtube',
+  'youtube-shorts',
   'instagram',
   'twitter-or-x',
   'tiktok',

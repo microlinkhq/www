@@ -14,10 +14,12 @@ import Layout from 'components/patterns/Layout'
 
 import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
 import {
+  EmbedApi,
   EmbedTool,
   FaqSection,
   WhyChoose,
   embedBreadcrumb,
+  faqStructured,
   embedRobots
 } from 'components/pages/embed-url'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
@@ -105,7 +107,12 @@ const FAQ_QUESTIONS = [
   {
     question: 'Does the embed play automatically?',
     answer:
-      'Autoplay behavior depends on the browser and platform. Most browsers require a user interaction before allowing autoplay with sound. The embed will show the video thumbnail until the visitor clicks play.'
+      "Yes, muted. The code is TikTok's own player iframe with autoplay and mute switched on, because browsers block autoplay with sound. Visitors tap the player to turn the sound on."
+  },
+  {
+    question: 'Is this the official TikTok embed?',
+    answer:
+      "Yes. Video links return TikTok's Embed Player, a 325×578 iframe served from tiktok.com that needs no extra script. Profile links return TikTok's blockquote embed, which loads TikTok's embed.js to draw the profile."
   },
   {
     question: 'Is the TikTok embed generator free?',
@@ -147,9 +154,9 @@ const Hero = () => (
 
 export const Head = () => (
   <Meta
-    title='TikTok Embed Code Generator: Embed TikTok Videos'
+    title='TikTok Embed Code Generator & API: Embed Any TikTok Video'
     noSuffix
-    description='Free TikTok embed code generator. Paste any TikTok URL. Get a ready-to-paste embed for videos and profiles. No signup, no API key.'
+    description='Free TikTok embed code generator. Paste any TikTok URL and get the official player embed for videos and profiles, or call the same embed API from your code. No signup.'
     robots={embedRobots('tiktok')}
     structured={[
       {
@@ -179,44 +186,7 @@ export const Head = () => (
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} requests per day`
         }
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'How do I embed a TikTok video on my website?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: "Paste any TikTok video URL into the tool and click Generate. You'll get a ready-to-paste HTML snippet with the native TikTok player. Copy it and add it to your HTML, blog, CMS, or MDX file."
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I embed TikTok videos in WordPress?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. Copy the generated embed code and paste it into a Custom HTML block in WordPress. The TikTok player will render directly in your post or page.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Does the embed play automatically?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Autoplay behavior depends on the browser and platform. Most browsers require a user interaction before allowing autoplay with sound. The embed will show the video thumbnail until the visitor clicks play.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Is the TikTok embed generator free?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. TikTok embeds are resolved instantly from cache after the first request.`
-            }
-          }
-        ]
-      },
+      faqStructured(FAQ_QUESTIONS),
       embedBreadcrumb({ name: 'TikTok', slug: 'tiktok' })
     ]}
   />
@@ -260,6 +230,18 @@ const TikTokEmbedPage = () => (
         </>
       }
       features={FEATURES_LIST}
+    />
+    <EmbedApi
+      title='TikTok embed API'
+      caption={
+        <>
+          This tool is one API call. Send a TikTok video URL from your backend
+          and get back the official TikTok player HTML, ready to drop into your
+          page.
+        </>
+      }
+      mqlCode={{ url: EXAMPLE_URL, iframe: true }}
+      docsHref='/docs/api/parameters/iframe'
     />
     <FaqSection questions={FAQ_QUESTIONS} />
   </Layout>

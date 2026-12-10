@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url'
 import { describe, expect, test } from 'vitest'
 
 import {
+  DRAFT_USE_CASES,
   INDUSTRIES,
   USE_CASES,
   VERTICALS,
@@ -170,7 +171,9 @@ describe('use case registry', () => {
   })
 
   test('card link labels are present and never repeat', () => {
-    const labels = [...USE_CASES, ...INDUSTRIES].map(({ cta }) => cta)
+    const labels = [...USE_CASES, ...DRAFT_USE_CASES, ...INDUSTRIES].map(
+      ({ cta }) => cta
+    )
     expect(labels.filter(label => !label)).toEqual([])
     expect(new Set(labels).size).toBe(labels.length)
   })
@@ -195,10 +198,42 @@ describe('use case registry', () => {
     expect(RELATED_LENGTHS).toContain(entry.related.length)
     expect(entry.related).not.toContain(entry.slug)
     expect(entry.related.filter(slug => !slugs.includes(slug))).toEqual([])
+    const hasSiblings = verticalUseCases(entry.vertical).length > 1
     expect(
       entry.related.some(slug => slug.startsWith(`${entry.vertical}/`))
-    ).toBe(true)
+    ).toBe(hasSiblings)
   })
+
+  test('draft slugs are namespaced and never collide with a landing', () => {
+    const published = USE_CASES.map(({ slug }) => slug)
+    const drafts = DRAFT_USE_CASES.map(({ slug }) => slug)
+    expect(new Set(drafts).size).toBe(drafts.length)
+    expect(drafts.filter(slug => published.includes(slug))).toEqual([])
+    for (const entry of DRAFT_USE_CASES) {
+      expect(verticalSlugs).toContain(entry.vertical)
+      expect(entry.slug.startsWith(`${entry.vertical}/`)).toBe(true)
+    }
+  })
+
+  test.each(DRAFT_USE_CASES)('$slug draft ships no page yet', entry => {
+    expect(exists(pageFile(entry.slug)), pageFile(entry.slug)).toBe(false)
+    expect(entry.name).toBeTruthy()
+    expect(entry.blurb).toBeTruthy()
+    expect(entry.keywords.length).toBeGreaterThan(0)
+  })
+
+  test.each(DRAFT_USE_CASES)(
+    '$slug draft related slugs resolve once every draft ships',
+    entry => {
+      const slugs = [...USE_CASES, ...DRAFT_USE_CASES].map(({ slug }) => slug)
+      expect(RELATED_LENGTHS).toContain(entry.related.length)
+      expect(entry.related).not.toContain(entry.slug)
+      expect(entry.related.filter(slug => !slugs.includes(slug))).toEqual([])
+      expect(
+        entry.related.some(slug => slug.startsWith(`${entry.vertical}/`))
+      ).toBe(true)
+    }
+  )
 
   test.each(landings)('$slug ships a page and a content module', entry => {
     expect(exists(pageFile(entry.slug)), pageFile(entry.slug)).toBe(true)

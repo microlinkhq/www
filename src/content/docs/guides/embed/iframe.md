@@ -149,6 +149,29 @@ The iframe parameter accepts an object that forwards consumer options to the oEm
 
 See the <Link href='https://oembed.com/' children='oEmbed specification' /> for the full list of consumer parameters.
 
+## Social media posts
+
+A post URL returns the network's own embed. Instagram, X, TikTok and LinkedIn can block automated requests, and with any API key, the free one included, the <Link href='/docs/api/parameters/proxy' children='proxy' /> retries a request when it detects the block:
+
+<MultiCodeEditorInteractive height={220} mqlCode={{
+  url: 'https://www.youtube.com/shorts/_hFKxXG_SrY',
+  iframe: true,
+  apiKey: 'YOUR_API_TOKEN'
+}} />
+
+What came back for a post on each network:
+
+| Network | Example URL | `iframe.html` | `iframe.scripts` |
+|---------|-------------|---------------|------------------|
+| X | `x.com/NASA/status/2113776971603689874` | `<blockquote class="twitter-tweet">` with the text of the post | `platform.x.com/widgets.js` |
+| Instagram | `instagram.com/p/DKxwlfeyIbc/` | `<blockquote class="instagram-media">` | `platform.instagram.com/en_US/embeds.js` |
+| TikTok | `tiktok.com/@scout2015/video/6718335390845095173` | `<iframe>` of the TikTok player, 325×578 | none |
+| YouTube | `youtube.com/watch?v=aqz-KE-bpKQ` | `<iframe>` of the YouTube player, 200×113 | none |
+| YouTube Shorts | `youtube.com/shorts/_hFKxXG_SrY` | `<iframe>` of the YouTube player, 113×200 | none |
+| LinkedIn | `linkedin.com/posts/williamhgates_…` | `iframe` is `null` | none |
+
+The width and height are the ones the provider's oEmbed hands out: size the iframe with CSS. For a Short, keep the vertical 9:16 box, as the <Link href='/tools/embed-url/youtube-shorts' children='YouTube Shorts embed tool' /> does. A LinkedIn post comes back without an iframe, so render a card from its metadata instead.
+
 ## When iframe discovery fails
 
 Not every URL has an oEmbed endpoint. If discovery fails, the `iframe` field is absent from the response. The rest of the metadata is still returned.

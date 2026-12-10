@@ -4,23 +4,26 @@ import Output, { PANEL_HEIGHT } from 'components/pages/home/output'
 import { SEARCH_EXAMPLE } from 'components/pages/home/catalog'
 import ServerTiming from 'components/patterns/ServerTiming/ServerTiming'
 import { trackEvent } from 'helpers/gtag'
-import { transition, theme } from 'theme'
+import { touchTargets, transition, theme } from 'theme'
 import React, { useEffect, useRef, useState } from 'react'
 import styled, { keyframes } from 'styled-components'
 
-import { Copy as CopyIcon, Check as CheckIcon } from 'lucide-react'
+import {
+  Copy as CopyIcon,
+  Check as CheckIcon,
+  Globe as GlobeIcon
+} from 'lucide-react'
 
 import { CODE_TAB, INSTALL_COMMENT } from './constants'
 import { JsonView } from './json-view'
-import { GRADIENT, Mono, SYNTAX, fadeIn, reduceMotion } from './primitives'
+import { GRADIENT, fadeIn, reduceMotion } from './primitives'
 import {
   CodeContent,
   ErrorContent,
   HeadersContent,
   RateLimitedContent
 } from './result-contents'
-import { RESULT_TABS, ResultTabs } from './tab-bar'
-import { useTabIndicator } from './use-tab-indicator'
+import { RESULT_PANEL_ID, ResultTabs, resultTabId } from './tab-bar'
 
 const skeletonPulse = keyframes`
   0%, 100% { opacity: 1 }
@@ -30,6 +33,32 @@ const skeletonPulse = keyframes`
 const loadingSlide = keyframes`
   0% { transform: translateX(-100%) }
   100% { transform: translateX(400%) }
+`
+
+const withoutProtocol = url => url.replace(/^https?:\/\//, '')
+
+const HeaderAction = styled.button`
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color ${transition.short};
+  ${theme({
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minWidth: [touchTargets.minHeight, '28px', '28px', '28px'],
+    height: '100%',
+    p: 0,
+    border: 0,
+    bg: 'transparent',
+    color: 'black50',
+    borderRadius: 2
+  })};
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      ${theme({ color: 'black' })};
+    }
+  }
 `
 
 const Panel = styled.div`
@@ -141,29 +170,9 @@ const copyBody = (req, tab, snippet, snippetArg) => {
 const copyPayload = (req, tab, snippet, snippetArg) =>
   `// ${req.apiUrl}\n${copyBody(req, tab, snippet, snippetArg)}`
 
-const CopyResultButton = styled.button`
-  cursor: pointer;
-  transition: color ${transition.short};
-  ${theme({
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    border: 0,
-    bg: 'transparent',
-    color: 'gray6',
-    p: 1,
-    pb: '14px',
-    borderRadius: 2
-  })};
-
+const CopyResultButton = styled(HeaderAction)`
   &[data-copied='true'] {
     ${theme({ color: 'green8' })};
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      ${theme({ color: 'black' })};
-    }
   }
 `
 
@@ -173,6 +182,7 @@ export const ResultPanel = React.memo(({ tab, setTab, req }) => {
   const isError = status === 'error'
   const isRateLimited = status === 'rate-limited'
   const hideTabs = isError || isRateLimited
+  const canOpenRequest = !isLoading && D.vertical !== 'search'
   const snippet = CODE_TAB[D.vertical]
   const snippetArg = snippet.query ? SEARCH_EXAMPLE.query : D.fullUrl
 
@@ -193,96 +203,64 @@ export const ResultPanel = React.memo(({ tab, setTab, req }) => {
       .catch(() => {})
   }
 
-  const barRef = useRef(null)
-  const indicatorRef = useRef(null)
-
-  useTabIndicator({ barRef, indicatorRef, tab })
-
-  const onTabKeyDown = e => {
-    const keys = RESULT_TABS.map(t => t.key)
-    const i = keys.indexOf(tab)
-    let next = null
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-      next = (i + 1) % keys.length
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-      next = (i - 1 + keys.length) % keys.length
-    } else if (e.key === 'Home') {
-      next = 0
-    } else if (e.key === 'End') {
-      next = keys.length - 1
-    }
-    if (next === null) return
-    e.preventDefault()
-    setTab(keys[next])
-    const btns =
-      barRef.current && barRef.current.querySelectorAll('[role="tab"]')
-    if (btns && btns[next]) btns[next].focus()
-  }
-
   return (
     <Panel>
       {isLoading && <LoadingBar />}
 
       <Flex
         css={theme({
-          alignItems: 'center',
-          gap: 3,
-          py: 3,
-          px: 3,
+          alignItems: 'stretch',
+          minHeight: '36px',
+          bg: 'gray1',
           borderBottom: 1,
-          borderBottomColor: 'gray1'
+          borderBottomColor: 'black10'
         })}
       >
-        <Mono
-          css={theme({
-            fontSize: 0,
-            color: SYNTAX.body,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap'
-          })}
+        <Box css={theme({ flex: 1, minWidth: 0 })}>
+          <ResultTabs tab={tab} setTab={setTab} />
+        </Box>
+        <Flex
+          role='group'
+          aria-label='Result actions'
+          css={theme({ alignItems: 'stretch', gap: 1, px: 2 })}
         >
-          <Box as='span' css={theme({ color: 'green8', fontWeight: 'bold' })}>
-            GET
-          </Box>{' '}
-          {req.apiUrl}
-        </Mono>
-      </Flex>
-
-      <Flex
-        css={theme({
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          pt: 3,
-          px: 3,
-          borderBottom: 1,
-          borderBottomColor: 'gray1'
-        })}
-      >
-        <ResultTabs
-          barRef={barRef}
-          indicatorRef={indicatorRef}
-          tab={tab}
-          setTab={setTab}
-          onTabKeyDown={onTabKeyDown}
-        />
-        {!hideTabs && !isLoading && body && (
-          <CopyResultButton
-            type='button'
-            data-copied={copied}
-            aria-label='Copy result'
-            onClick={copyResult}
-          >
-            {copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
-          </CopyResultButton>
-        )}
+          {canOpenRequest && (
+            <HeaderAction
+              as='a'
+              href={req.apiUrl}
+              target='_blank'
+              rel='noopener noreferrer'
+              title='Open API request in browser'
+              aria-label='Open API request in browser'
+            >
+              <GlobeIcon size={16} aria-hidden='true' />
+            </HeaderAction>
+          )}
+          {!hideTabs && body && (
+            <CopyResultButton
+              type='button'
+              data-copied={copied}
+              title='Copy result'
+              aria-label='Copy result'
+              onClick={copyResult}
+            >
+              {copied
+                ? (
+                  <CheckIcon size={16} aria-hidden='true' />
+                  )
+                : (
+                  <CopyIcon size={16} aria-hidden='true' />
+                  )}
+            </CopyResultButton>
+          )}
+        </Flex>
       </Flex>
 
       <TabContent
         key={isError ? 'error' : isRateLimited ? 'rate-limited' : tab}
-        id='hero-tabpanel'
+        id={RESULT_PANEL_ID}
         role='tabpanel'
-        aria-labelledby={`hero-tab-${tab}`}
+        aria-labelledby={resultTabId(tab)}
         tabIndex={0}
       >
         {isError && <ErrorContent req={req} />}
@@ -295,7 +273,13 @@ export const ResultPanel = React.memo(({ tab, setTab, req }) => {
 
         {!hideTabs &&
           tab === 'data' &&
-          (isLoading || !body ? <Skeleton /> : <JsonView src={body} />)}
+          (isLoading || !body
+            ? (
+              <Skeleton />
+              )
+            : (
+              <JsonView src={body} comment={withoutProtocol(req.apiUrl)} />
+              ))}
 
         {!hideTabs &&
           tab === 'headers' &&

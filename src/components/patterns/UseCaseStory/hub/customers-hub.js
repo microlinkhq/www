@@ -7,7 +7,7 @@ import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
 import { Eyebrow, StoryTag } from 'components/patterns/CustomerStory/chrome'
-import { CtaSection } from 'components/patterns/CustomerStory/CtaSection'
+import { StoryCallToAction } from 'components/patterns/CallToAction/story'
 import { CustomerCard } from 'components/patterns/CustomerStory/CustomerCard'
 import {
   CUSTOMERS,
@@ -23,7 +23,12 @@ import Layout from 'components/patterns/Layout'
 
 import { UseCaseBreadcrumbs } from '../landing/hero'
 import { MoreUseCases } from '../MoreUseCases'
-import { ACCENT, VERTICALS, verticalUseCases } from '../use-cases'
+import {
+  ACCENT,
+  VERTICALS,
+  useCaseSignupCta,
+  verticalUseCases
+} from '../use-cases'
 
 const USE_CASES_PER_VERTICAL = 2
 
@@ -80,7 +85,10 @@ export const CustomersHub = () => (
         </SectionInner>
       </Section>
 
-      <CtaSection accent={ACCENT} {...CUSTOMERS_HUB.cta} />
+      <StoryCallToAction
+        cta={useCaseSignupCta('customers')}
+        {...CUSTOMERS_HUB.cta}
+      />
       <MoreUseCases
         accent={ACCENT}
         slugs={featuredUseCaseSlugs()}

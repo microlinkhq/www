@@ -5,7 +5,6 @@ import { SRC, elementsOf, lineAt, relative, walk } from '../utils/jsx-source'
 
 const SKIP = /\.stories\.|[\\/]story\.jsx$/
 const VARIANTS = Object.keys(variants.buttons)
-const NOT_A_CTA = new Set(['ButtonToggle'])
 const ALWAYS_BUTTONS = ['Button', 'Checkout']
 const TYPO_ASSIGN = () =>
   /(fontSize|fontWeight|letterSpacing|textTransform)\s*[:=]\s*([^,}\n]+)/g
@@ -61,9 +60,7 @@ const buttonNames = sourceMap => {
   const styled = [...sourceMap.values()].flatMap(src =>
     [...src.matchAll(STYLED_BUTTON())].map(([, name]) => name)
   )
-  return [...new Set([...ALWAYS_BUTTONS, ...styled])].filter(
-    name => !NOT_A_CTA.has(name)
-  )
+  return [...new Set([...ALWAYS_BUTTONS, ...styled])]
 }
 
 const elementsIn = sourceMap => {

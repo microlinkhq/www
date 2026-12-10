@@ -36,7 +36,7 @@ export const CONTENT = {
         note: 'The language header completes the localization, and the rule captures the price text exactly as displayed, currency symbol included.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://example.com/product',
           params: {

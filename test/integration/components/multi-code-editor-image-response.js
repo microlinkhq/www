@@ -26,6 +26,17 @@ describe('response view', () => {
     )
   })
 
+  test('the image body sits in the shared view panel', () => {
+    const imageView = slice(
+      "if (contentType.startsWith('image/'))",
+      "aria-label='Response content'"
+    )
+    expect(imageView).toMatch(
+      /<ViewPanel viewsId=\{viewsId\} view=\{activeView\}>\s*<Flex/
+    )
+    expect(imageView).not.toContain('viewPanelProps(')
+  })
+
   test('tolerates a failed request with no content type', () => {
     expect(source.match(/const contentType = (.*)/g)).toEqual([
       'const contentType = contentTypeOf(headers)',

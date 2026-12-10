@@ -15,14 +15,15 @@ export const mqlCode = (url, options = {}) => {
     throw new Error('URL parameter is required and must be a string')
   }
 
-  const { binding, ...publicOptions } = options
+  const sdkOptions = withEmptyChunksEnabled(options)
+  const { binding, ...publicOptions } = sdkOptions
 
   const cliCommand = generateCliCommand(url, publicOptions)
 
   const codeSnippets = {
     ...(cliCommand && { CLI: cliCommand }),
     cURL: generateCurlCommand(url, publicOptions),
-    JavaScript: generateJavaScriptCode(url, options),
+    JavaScript: generateJavaScriptCode(url, sdkOptions),
     Python: generatePythonCode(url, publicOptions),
     Ruby: generateRubyCode(url, publicOptions),
     PHP: generatePhpCode(url, publicOptions),
@@ -41,7 +42,7 @@ const microlink = createClient(${
 const CONTENT_OPTIONS = ['selector', 'selectorAll', 'type']
 
 const CONTENT_METHOD_OPTIONS = {
-  markdown: [...CONTENT_OPTIONS, 'exclude', 'toc', 'images', 'links'],
+  markdown: [...CONTENT_OPTIONS, 'exclude', 'toc', 'images', 'links', 'chunk'],
   html: CONTENT_OPTIONS,
   text: CONTENT_OPTIONS
 }
@@ -58,8 +59,35 @@ const toShorthandRule = (format, value) => {
   if (isOptionObject(value)) return { ...value, attr: format }
 }
 
+const isEmptyOptionObject = value =>
+  isOptionObject(value) && Object.keys(value).length === 0
+
+const withChunkEnabled = rule =>
+  isEmptyOptionObject(rule.chunk) ? { ...rule, chunk: true } : rule
+
+const isMarkdownRule = rule => isOptionObject(rule) && rule.attr === 'markdown'
+
+const isFunctionRequest = options => typeof options.function === 'string'
+
+const withEmptyChunksEnabled = options => {
+  if (isFunctionRequest(options)) return options
+  const { markdown, data } = options
+  return {
+    ...options,
+    ...(isOptionObject(markdown) && { markdown: withChunkEnabled(markdown) }),
+    ...(isOptionObject(data) && {
+      data: Object.fromEntries(
+        Object.entries(data).map(([name, rule]) => [
+          name,
+          isMarkdownRule(rule) ? withChunkEnabled(rule) : rule
+        ])
+      )
+    })
+  }
+}
+
 const expandFormatShorthands = options => {
-  if (typeof options.function === 'string') return options
+  if (isFunctionRequest(options)) return options
   const expanded = { ...options }
   const rules = {}
   for (const format of FORMAT_SHORTHANDS) {
@@ -742,10 +770,17 @@ const toCurlValue = value => {
   return /[^\w\-.~:/,@()?=]/.test(string) ? encodeQueryPart(string) : string
 }
 
+const CLI_CONTENT_NESTED_FLAGS = {
+  markdown: ['chunk.tokens', 'chunk.overlap']
+}
+
 const toCliContent = method => ({
   prefix: `data.${method}`,
   defaults: { [`data.${method}.attr`]: method },
-  flags: new Set(CONTENT_METHOD_OPTIONS[method])
+  flags: new Set([
+    ...CONTENT_METHOD_OPTIONS[method],
+    ...(CLI_CONTENT_NESTED_FLAGS[method] ?? [])
+  ])
 })
 
 const toCliCollection = method => ({

@@ -6,10 +6,11 @@ import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
+import { withBrandLogos } from 'components/patterns/BrandName'
 
 import ArrowLink from 'components/patterns/ArrowLink'
 import { Eyebrow } from 'components/patterns/CustomerStory/chrome'
-import { CtaSection } from 'components/patterns/CustomerStory/CtaSection'
+import { StoryCallToAction } from 'components/patterns/CallToAction/story'
 import {
   Section,
   SectionInner
@@ -31,9 +32,15 @@ import {
 const linkStyle = size =>
   theme({ color: 'link', fontWeight: 'bold', fontSize: size })
 
+export const productLinkLabelOf = vertical =>
+  vertical.productLinkLabel || vertical.product
+
 const startHereLinks = vertical =>
   [
-    { href: vertical.productHref, label: `Microlink ${vertical.product}` },
+    {
+      href: vertical.productHref,
+      label: `Microlink ${productLinkLabelOf(vertical)}`
+    },
     { href: vertical.docsHref, label: vertical.docsLabel },
     vertical.toolHref && { href: vertical.toolHref, label: vertical.toolLabel },
     { href: '/docs/api/getting-started/overview', label: 'Microlink docs' }
@@ -46,7 +53,7 @@ const otherVerticalSlugs = vertical =>
       .map(entry => entry.slug)
   )
 
-export const VerticalHub = ({ vertical }) => {
+export const VerticalHub = ({ vertical, children }) => {
   const entries = verticalUseCases(vertical.slug)
 
   return (
@@ -83,14 +90,14 @@ export const VerticalHub = ({ vertical }) => {
               {vertical.hub.h1}
             </Heading>
             <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
-              {vertical.hub.intro}
+              {withBrandLogos(vertical.hub.intro)}
             </Text>
             <Box css={theme({ pt: [3, 3, 4, 4] })}>
               <ArrowLink
                 href={vertical.productHref}
                 css={linkStyle([2, 2, 3, 3])}
               >
-                Start with the {vertical.product}
+                Start with the {productLinkLabelOf(vertical)}
               </ArrowLink>
             </Box>
           </SectionInner>
@@ -112,6 +119,8 @@ export const VerticalHub = ({ vertical }) => {
           </SectionInner>
         </Section>
 
+        {children}
+
         <Section css={theme({ pt: 0 })}>
           <SectionInner>
             <Eyebrow accent={ACCENT} css={theme({ pb: 2, display: 'block' })}>
@@ -123,17 +132,16 @@ export const VerticalHub = ({ vertical }) => {
             <Flex css={theme({ flexDirection: 'column', gap: 3 })}>
               {startHereLinks(vertical).map(({ href, label }) => (
                 <ArrowLink key={href} href={href} css={linkStyle([1, 2, 2, 2])}>
-                  {label}
+                  {withBrandLogos(label)}
                 </ArrowLink>
               ))}
             </Flex>
           </SectionInner>
         </Section>
 
-        <CtaSection
-          accent={ACCENT}
+        <StoryCallToAction
           href={vertical.productHref}
-          signupCta={useCaseSignupCta(vertical.slug)}
+          cta={useCaseSignupCta(vertical.slug)}
           {...vertical.hub.cta}
         />
         <MoreUseCases
