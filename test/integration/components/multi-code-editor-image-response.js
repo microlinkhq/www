@@ -34,7 +34,7 @@ describe('response view', () => {
     expect(imageView).toMatch(
       /<ViewPanel viewsId=\{viewsId\} view=\{activeView\}>\s*<Flex/
     )
-    expect(imageView).not.toContain('viewPanelId(')
+    expect(imageView).not.toContain('viewPanelProps(')
   })
 
   test('tolerates a failed request with no content type', () => {

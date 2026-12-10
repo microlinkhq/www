@@ -12,9 +12,9 @@ export const VIEWS = [
   { value: 'headers', label: 'Headers' }
 ]
 
-export const viewTabId = (viewsId, view) => `${viewsId}-view-button-${view}`
+const viewTabId = (viewsId, view) => `${viewsId}-view-button-${view}`
 
-export const viewPanelId = (viewsId, view) => `${viewsId}-tabpanel-${view}`
+const viewPanelId = (viewsId, view) => `${viewsId}-tabpanel-${view}`
 
 export const viewPanelProps = (viewsId, view) =>
   viewsId
