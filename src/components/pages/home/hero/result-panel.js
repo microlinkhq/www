@@ -238,7 +238,7 @@ export const ResultPanel = React.memo(({ tab, setTab, req }) => {
               <GlobeIcon size={16} aria-hidden='true' />
             </HeaderAction>
           )}
-          {!hideTabs && !isLoading && body && (
+          {!hideTabs && body && (
             <CopyResultButton
               type='button'
               data-copied={copied}
