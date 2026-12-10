@@ -19,6 +19,10 @@ For a chat with the engineers, join the [community](/community). Before you writ
 
 Report a bug in the [open issue tracker](https://github.com/microlinkhq/open/issues/new?template=Bug_report.md) on GitHub. A minimal URL that reproduces the problem gets it fixed faster.
 
+## Feedback
+
+Send feedback through the [feedback form](https://feedback.microlink.io): wrong output, a docs page that does not match the API, friction, or a feature you miss. No account needed, and it costs no credits. When it is about a request, include its `x-request-id` header. Agents send feedback to the same place, as [agent-feedback.json](https://feedback.microlink.io/.well-known/agent-feedback.json) describes.
+
 ## Sales and invoices
 
 For invoices with net 30 terms, an NDA, a countersigned DPA, or a dedicated endpoint and browser pool, see [Enterprise](/enterprise) or email the inbox. Plans and prices are on the [pricing page](/pricing).
@@ -34,10 +38,3 @@ Report a vulnerability as the [security policy](/security#responsible-disclosure
 ## Privacy
 
 For data protection requests under the GDPR, email the inbox. See the [privacy policy](/privacy) and the [Data Processing Agreement](/dpa).
-
-## Company
-
-Microlink Labs, S.L.<br />
-Paseo Fotógrafo Verdú, 2, Piso 4, Puerta IZ<br />
-30002 Murcia, Spain<br />
-CIF B93825263 · EU VAT ESB93825263

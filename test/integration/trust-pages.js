@@ -31,6 +31,14 @@ describe('trust pages', () => {
     expect(visibleText).not.toMatch(EMAIL_ADDRESS)
   })
 
+  test('/contact links the feedback form people and agents use', () => {
+    const prose = proseOf(read('src/content/contact.md'))
+    expect(prose).toContain('](https://feedback.microlink.io)')
+    expect(prose).toContain(
+      '](https://feedback.microlink.io/.well-known/agent-feedback.json)'
+    )
+  })
+
   test('the homepage head renders the Organization JSON-LD', () => {
     const source = read('src/pages/index.js')
     expect(source).toContain(
