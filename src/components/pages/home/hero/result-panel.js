@@ -37,9 +37,6 @@ const loadingSlide = keyframes`
 
 const withoutProtocol = url => url.replace(/^https?:\/\//, '')
 
-const browsableApiUrl = url =>
-  url.replace('://pro.microlink.io', '://api.microlink.io')
-
 const HeaderAction = styled.button`
   cursor: pointer;
   touch-action: manipulation;
@@ -185,6 +182,7 @@ export const ResultPanel = React.memo(({ tab, setTab, req }) => {
   const isError = status === 'error'
   const isRateLimited = status === 'rate-limited'
   const hideTabs = isError || isRateLimited
+  const canOpenRequest = !isLoading && D.vertical !== 'search'
   const snippet = CODE_TAB[D.vertical]
   const snippetArg = snippet.query ? SEARCH_EXAMPLE.query : D.fullUrl
 
@@ -226,10 +224,10 @@ export const ResultPanel = React.memo(({ tab, setTab, req }) => {
           aria-label='Result actions'
           css={theme({ alignItems: 'stretch', gap: 1, px: 2 })}
         >
-          {!isLoading && (
+          {canOpenRequest && (
             <HeaderAction
               as='a'
-              href={browsableApiUrl(req.apiUrl)}
+              href={req.apiUrl}
               target='_blank'
               rel='noopener noreferrer'
               title='Open API request in browser'

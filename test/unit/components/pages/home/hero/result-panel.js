@@ -35,11 +35,15 @@ describe('hero result panel actions', () => {
     expect(link).toContain('rel="noopener noreferrer"')
   })
 
-  test('a keyed request opens on the free endpoint, which needs no header', () => {
-    const link = browserLink(
-      render({ status: 'success', body: BODY, apiUrl: PRO_URL })
-    )
-    expect(hrefOf(link)).toBe(API_URL)
+  test('search has no link: its API URL is a placeholder, not the search', () => {
+    const html = render({
+      status: 'success',
+      body: BODY,
+      apiUrl: PRO_URL,
+      D: { vertical: 'search', fullUrl: FULL_URL }
+    })
+    expect(browserLink(html)).toBeUndefined()
+    expect(html).toContain('aria-label="Copy result"')
   })
 
   test.each(['error', 'rate-limited'])(
