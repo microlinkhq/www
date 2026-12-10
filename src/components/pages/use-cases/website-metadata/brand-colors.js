@@ -43,7 +43,7 @@ export const CONTENT = {
         note: 'Restricting [meta](/docs/api/parameters/meta) to title and logo skips the detection you do not render. The logo palette is often the truest brand color, because preview images tend to be photographs.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://example.com',
           params: { palette: true, meta: { image: true, logo: true } }

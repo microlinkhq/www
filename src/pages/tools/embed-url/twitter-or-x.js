@@ -14,6 +14,7 @@ import Layout from 'components/patterns/Layout'
 
 import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
 import {
+  EmbedApi,
   EmbedTool,
   FaqSection,
   WhyChoose,
@@ -22,7 +23,7 @@ import {
 } from 'components/pages/embed-url'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
-const EXAMPLE_URL = 'https://x.com/elaborana/status/1925935744098652459'
+const EXAMPLE_URL = 'https://x.com/NASA/status/2113776971603689874'
 
 const FEATURES_LIST = [
   {
@@ -274,6 +275,26 @@ const TwitterEmbedPage = () => (
         </>
       }
       features={FEATURES_LIST}
+    />
+    <EmbedApi
+      title='Embed tweets from your code'
+      caption={
+        <>
+          One API call returns the official X embed HTML. The same API can{' '}
+          <Link href='/use-cases/social-media/scrape-tweets'>
+            scrape the tweet
+          </Link>{' '}
+          or{' '}
+          <Link href='/use-cases/social-media/tweet-screenshots'>
+            screenshot it
+          </Link>
+          , and the{' '}
+          <Link href='/tools/tweet-screenshot'>tweet screenshot tool</Link>{' '}
+          saves one as a PNG.
+        </>
+      }
+      mqlCode={{ url: EXAMPLE_URL, iframe: true }}
+      docsHref='/docs/api/parameters/iframe'
     />
     <FaqSection questions={FAQ_QUESTIONS} />
   </Layout>

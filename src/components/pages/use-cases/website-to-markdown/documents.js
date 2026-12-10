@@ -52,7 +52,7 @@ export const CONTENT = {
         note: 'The [text method](/docs/sdk/methods/text) strips the markup and collapses whitespace, the smallest readable body for summarizers and classifiers that ignore headings and tables.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://cdn.microlink.io/file-examples/sample.docx',
           params: {

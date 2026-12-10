@@ -36,7 +36,7 @@ export const CONTENT = {
         note: 'Most links unfurl on the free endpoint. EPROXYNEEDED marks the ones behind antibot protection, and only those move to the keyed client, where retry adds server-side attempts and ttl caches the unblocked preview for a day.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://hard-target.com/article',
           params: {

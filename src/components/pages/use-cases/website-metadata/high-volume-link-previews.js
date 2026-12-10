@@ -38,7 +38,7 @@ export const CONTENT = {
         note: 'There is no per-second throttling, so the whole burst goes out at once. retry handles transient browser errors server-side, with exponential backoff.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://example.com/article',
           params: {

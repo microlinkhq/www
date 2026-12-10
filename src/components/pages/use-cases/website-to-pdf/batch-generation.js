@@ -65,7 +65,7 @@ const documents = await pool(urls, 20, url => microlink.pdf(url, { ttl: '7d' }))
         note: 'Microlink does not throttle, but a bounded pool keeps your own memory and the target site comfortable. Catching per document means one failed render is logged and requeued instead of rejecting the whole batch.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://app.example.com/statements/42',
           params: { pdf: true, meta: false, retry: 3, ttl: '7d' },

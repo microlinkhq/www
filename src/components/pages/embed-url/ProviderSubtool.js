@@ -12,6 +12,7 @@ import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
+import { withBrandLogosTree } from 'components/patterns/BrandName/tree'
 import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
@@ -97,7 +98,7 @@ const HowItWorksSection = ({ heading, steps }) => (
               {title}
             </Caps>
             <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-              {description}
+              {withBrandLogosTree(description)}
             </Text>
           </StepCard>
         )
@@ -126,6 +127,16 @@ export const FaqSection = ({ questions }) => (
 
 // Breadcrumb trail (Home › Tools › Embed URL › Provider) shared by every
 // embed-url subtool page so the BreadcrumbList schema stays consistent.
+export const faqStructured = questions => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: questions.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer }
+  }))
+})
+
 export const embedBreadcrumb = ({ name, slug }) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -221,15 +232,7 @@ export const providerHead = ({
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} requests per day`
         }
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faq.map(({ question, answer }) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: { '@type': 'Answer', text: answer }
-        }))
-      },
+      faqStructured(faq),
       embedBreadcrumb({ name: name || metaTitle.split(': ')[0], slug })
     ]}
   />
@@ -248,7 +251,8 @@ export const ProviderSubtool = ({
   reasons,
   features,
   faq,
-  relatedLinks
+  relatedLinks,
+  children
 }) => (
   <Layout>
     <Hero title={heroTitle} subtitle={heroSubtitle} />
@@ -284,6 +288,7 @@ export const ProviderSubtool = ({
       }
       features={features}
     />
+    {children}
     <FaqSection questions={faq} />
     <RelatedLinks links={relatedLinks} />
   </Layout>

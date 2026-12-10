@@ -58,7 +58,7 @@ await writeFile('archive/long-read.pdf', Buffer.from(await response.arrayBuffer(
         note: 'The hosted URL is for delivery, not for retention. Copy the file into storage you control, such as a bucket or a document store, under the retention policy your archive needs.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://example.com/blog/long-read',
           params: {

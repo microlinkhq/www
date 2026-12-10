@@ -2,7 +2,6 @@ import React, { useCallback, useState } from 'react'
 import { theme } from 'theme'
 import { Film, ShieldCheck, Zap } from 'lucide-react'
 import prependHttp from 'prepend-http'
-import { siFacebook, siInstagram, siTiktok, siX, siYoutube } from 'simple-icons'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
@@ -19,7 +18,7 @@ import { useReferrerPolicy } from 'components/hook/use-referrer-policy'
 import { VideoResult, resultStatus } from '../result'
 import { EXAMPLES, TOOL_PATH } from '../shared'
 import { useVideoDownloaderState } from './use-video-downloader-state'
-import { Platform } from './platform'
+import { BrandName } from 'components/patterns/BrandName'
 
 const HIGHLIGHTS = [
   { Icon: Film, label: 'Original file' },
@@ -62,12 +61,10 @@ export const Hero = () => {
     <Box as='section' id='hero' css={theme({ width: '100%', minWidth: 0 })}>
       <Heading>Video Downloader</Heading>
       <Caption forwardedAs='h2' css={theme({ pt: [3, 3, 4, 4], px: [4, 0] })}>
-        Paste a link from <Platform icon={siX}>X/Twitter</Platform>,{' '}
-        <Platform icon={siFacebook}>Facebook</Platform>,{' '}
-        <Platform icon={siInstagram}>Instagram</Platform>,{' '}
-        <Platform icon={siTiktok}>TikTok</Platform>,{' '}
-        <Platform icon={siYoutube}>YouTube</Platform> or any page with a video.
-        Download the original file.
+        Paste a link from <BrandName brand='X'>X/Twitter</BrandName>,{' '}
+        <BrandName brand='Facebook' />, <BrandName brand='Instagram' />,{' '}
+        <BrandName brand='TikTok' />, <BrandName brand='YouTube' /> or any page
+        with a video. Download the original file.
       </Caption>
 
       <ToolHighlights items={HIGHLIGHTS} />

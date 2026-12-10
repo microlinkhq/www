@@ -36,7 +36,7 @@ export const CONTENT = {
         note: 'links() returns absolute, deduplicated URLs. Scope it to the navigation and you get the site map of a documentation site in one request.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://docs.example.com/guide',
           params: {

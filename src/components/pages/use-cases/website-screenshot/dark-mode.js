@@ -60,7 +60,7 @@ export const CONTENT = {
         note: 'colorScheme composes with [device emulation](/docs/api/parameters/device), so the dark mobile variant takes one request.'
       },
       {
-        label: '4 · The same request as a URL',
+        label: '4 · The same request in any language',
         request: {
           url: 'https://example.com',
           params: { screenshot: true, meta: false, colorScheme: 'dark' }

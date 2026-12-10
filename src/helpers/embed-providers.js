@@ -16,10 +16,19 @@ const safeDecode = value => {
 const YOUTUBE_VIDEO_ID_RE =
   /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|v\/|live\/)|youtu\.be\/)([\w-]{11})/i
 
-const youtubeIframeHtml = videoId =>
-  `<div style="left:0;width:100%;height:0;position:relative;padding-bottom:56.25%"><iframe src="https://www.youtube.com/embed/${videoId}?rel=0" style="top:0;left:0;width:100%;height:100%;position:absolute;border:0" allowfullscreen scrolling="no" allow="accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;" referrerpolicy="strict-origin"></iframe></div>`
+const YOUTUBE_SHORTS_RE =
+  /^(?:https?:\/\/)?(?:[\w-]+\.)?youtube\.com\/shorts\//i
 
-const buildYouTubeResponse = (url, videoId) => ({
+const YOUTUBE_FRAME_STYLE = {
+  video: 'left:0;width:100%;height:0;position:relative;padding-bottom:56.25%',
+  short:
+    'left:0;width:100%;max-width:360px;margin:0 auto;height:0;position:relative;padding-bottom:min(177.78%,640px)'
+}
+
+const youtubeIframeHtml = (videoId, format) =>
+  `<div style="${YOUTUBE_FRAME_STYLE[format]}"><iframe src="https://www.youtube.com/embed/${videoId}?rel=0" style="top:0;left:0;width:100%;height:100%;position:absolute;border:0" allowfullscreen scrolling="no" allow="accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;" referrerpolicy="strict-origin"></iframe></div>`
+
+const buildYouTubeResponse = (url, videoId, format) => ({
   url,
   title: 'YouTube video',
   description: '',
@@ -32,7 +41,7 @@ const buildYouTubeResponse = (url, videoId) => ({
     url: 'https://www.youtube.com/s/desktop/47009d78/img/favicon_144x144.png'
   },
   iframe: {
-    html: youtubeIframeHtml(videoId),
+    html: youtubeIframeHtml(videoId, format),
     scripts: []
   }
 })
@@ -135,9 +144,13 @@ const PROVIDERS = [
     name: 'youtube',
     test: url => {
       const m = url.match(YOUTUBE_VIDEO_ID_RE)
-      return m ? { videoId: m[1] } : null
+      if (!m) return null
+      return {
+        videoId: m[1],
+        format: YOUTUBE_SHORTS_RE.test(url) ? 'short' : 'video'
+      }
     },
-    build: (url, ctx) => buildYouTubeResponse(url, ctx.videoId)
+    build: (url, ctx) => buildYouTubeResponse(url, ctx.videoId, ctx.format)
   },
   {
     name: 'figma',

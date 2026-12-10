@@ -18,6 +18,8 @@ const actionCss = theme({
   whiteSpace: 'normal'
 })
 
+const EXTERNAL_LINK = { target: '_blank', rel: 'noopener noreferrer' }
+
 export const PLAYGROUND_LABEL = 'Open the playground'
 
 const signedOutCaption = outcome =>
@@ -31,8 +33,15 @@ export const captionFor = ({ caption, outcome, signedIn }) =>
 
 export const PrimaryAction = ({ action, cta, signedIn }) => {
   if (action) {
+    const handleClick = action.onClick
     return (
-      <Button forwardedAs='a' href={action.href} css={actionCss}>
+      <Button
+        forwardedAs='a'
+        href={action.href}
+        onClick={handleClick}
+        {...(action.external && EXTERNAL_LINK)}
+        css={actionCss}
+      >
         {action.label}
       </Button>
     )

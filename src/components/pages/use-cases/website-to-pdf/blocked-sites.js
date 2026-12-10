@@ -47,7 +47,7 @@ const record = {
         note: 'x-fetch-mode ends in -proxy, for example prerender-proxy, when the page was reached through the proxy. Storing it with the file tells you later which archived PDFs came from protected sites.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://news.example.com/2026/report',
           params: {

@@ -111,12 +111,17 @@ const FOOTER_COLUMNS = [
     links: [
       { label: 'Free Tools', href: '/free-tools' },
       { label: 'Sharing Debugger', href: '/tools/sharing-debugger' },
+      {
+        label: 'LinkedIn Post Inspector',
+        href: '/tools/linkedin-post-inspector'
+      },
       { label: 'Sitemap URLs', href: '/tools/sitemap' },
       { label: 'Website Screenshot', href: '/tools/website-screenshot' },
       { label: 'HTML to Image', href: '/tools/html-to-image' },
       { label: 'Embed URL', href: '/tools/embed-url' },
       { label: 'URL to Markdown', href: '/tools/url-to-markdown' },
       { label: 'Video Downloader', href: '/tools/video-downloader' },
+      { label: 'Tweet Screenshot', href: '/tools/tweet-screenshot' },
       { label: 'Website to PDF', href: '/tools/website-to-pdf' },
       { label: 'Bulk Screenshots', href: '/tools/website-screenshot/bulk' },
       { label: 'Bulk URLs to PDFs', href: '/tools/website-to-pdf/bulk' },

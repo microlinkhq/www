@@ -45,7 +45,6 @@ import {
   PreviewOuter,
   PanelRibbonLayout,
   StickyGenerateWrapper,
-  SegmentedControl,
   PreviewDisplay,
   ApiDocsCard,
   ScreenshotHistory,
@@ -55,6 +54,7 @@ import {
   FORMAT_OPTIONS,
   MOBILE_BP
 } from 'components/pages/screenshot'
+import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
 import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
 import { ApiBanner } from 'components/pages/screenshot/tool/api-banner'

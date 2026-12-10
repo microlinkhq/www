@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { Chrome } from 'components/icons/Chrome'
 import React from 'react'
+import { StoryCallToAction } from 'components/patterns/CallToAction/story'
 import styled from 'styled-components'
 
 import Box from 'components/elements/Box'
@@ -33,7 +34,6 @@ import {
   SHARING_DEBUGGER_EXTENSION_URL
 } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import {
-  CtaSection,
   DashedGridOverlay,
   EXTENSIONS,
   Eyebrow,
@@ -351,8 +351,14 @@ const SharingDebuggerExtensionPage = () => (
       <HowItWorks />
       <Features />
       <Pricing />
-      <CtaSection
-        accent={ACCENT}
+      <StoryCallToAction
+        facts={[]}
+        action={{
+          href: SHARING_DEBUGGER_EXTENSION_URL,
+          label: 'Add to Chrome',
+          external: true,
+          onClick: () => trackEvent(EVENT_NAME)
+        }}
         headlinePrefix='Ready to debug'
         headlineAccent='every link you ship'
         body='The extension runs on the Microlink Metadata API, the same endpoint you can call from your own code to turn any URL into structured, normalized metadata.'

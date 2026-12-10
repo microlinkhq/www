@@ -53,7 +53,7 @@ export const CONTENT = {
         note: 'A quick lifecycle event plus a selector wait is the fastest reliable pattern when the default navigation signal is too slow. selectorAll resolves to an array with one Markdown string per card.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://app.example.com/docs',
           params: {

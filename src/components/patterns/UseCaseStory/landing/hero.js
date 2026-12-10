@@ -5,6 +5,7 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import { Link } from 'components/elements/Link'
+import { withBrandLogos } from 'components/patterns/BrandName'
 import Text from 'components/elements/Text'
 
 import ArrowLink from 'components/patterns/ArrowLink'
@@ -99,7 +100,7 @@ export const UseCaseHero = ({ vertical, hero }) => (
             fontSize: [2, 2, 3, 3]
           })}
         >
-          {hero.cta.label}
+          {withBrandLogos(hero.cta.label)}
         </ArrowLink>
       </Box>
     </SectionInner>

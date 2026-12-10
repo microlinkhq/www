@@ -156,6 +156,7 @@ const NextSteps = ({ links }) => (
 
 export const CallToAction = ({
   id,
+  title = 'Start building',
   outcome,
   caption,
   cta,
@@ -211,7 +212,7 @@ export const CallToAction = ({
               py: [5, 5, 6, 6]
             })}
           >
-            <Subhead>Start building</Subhead>
+            <Subhead>{title}</Subhead>
             <Caption
               forwardedAs='div'
               css={theme({

@@ -68,11 +68,23 @@ const toGroup = vertical => ({
   entries: verticalUseCases(vertical.slug).slice(0, MAX_CARDS_PER_TAB)
 })
 
-const toGroups = () => {
+const toAllGroup = partners => ({
+  id: 'all',
+  label: 'All',
+  accent: 'link',
+  Card: UseCaseCard,
+  entries: [
+    ...VERTICALS.flatMap(({ slug }) => verticalUseCases(slug)),
+    ...partners
+  ]
+})
+
+export const toGroups = () => {
   const verticals = VERTICALS.map(toGroup)
   const partners = partnerUseCases()
 
   return [
+    toAllGroup(partners),
     CUSTOMERS_GROUP,
     ...verticals,
     INDUSTRIES_GROUP,

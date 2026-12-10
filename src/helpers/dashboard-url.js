@@ -71,6 +71,7 @@ export const PATH_PRODUCTS = {
     '/tools/sharing-debugger',
     '/extensions/chrome/sharing-debugger',
     '/use-cases/website-metadata',
+    '/use-cases/social-media',
     '/docs/guides/metadata',
     '/docs/guides/embed',
     '/docs/guides/insights',

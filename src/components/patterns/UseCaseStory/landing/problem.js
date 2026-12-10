@@ -4,6 +4,7 @@ import React from 'react'
 import Box from 'components/elements/Box'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
+import { withBrandLogos } from 'components/patterns/BrandName'
 
 import ArrowLink from 'components/patterns/ArrowLink'
 import { Eyebrow } from 'components/patterns/CustomerStory/chrome'
@@ -120,7 +121,7 @@ export const ProblemSection = ({ problem }) => (
               fontSize: [1, 2, 2, 2]
             })}
           >
-            {problem.live.label}
+            {withBrandLogos(problem.live.label)}
           </ArrowLink>
         </Box>
       )}

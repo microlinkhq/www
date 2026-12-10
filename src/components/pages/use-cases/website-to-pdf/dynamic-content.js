@@ -62,7 +62,7 @@ export const CONTENT = {
         note: 'click opens collapsed accordions and tabs, and waitForSelector holds the print until the content they reveal is in the DOM. Selectors passed as an array are clicked in order.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://app.example.com/report',
           params: {

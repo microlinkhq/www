@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { Chrome } from 'components/icons/Chrome'
 import React from 'react'
+import { StoryCallToAction } from 'components/patterns/CallToAction/story'
 import styled from 'styled-components'
 
 import Box from 'components/elements/Box'
@@ -27,7 +28,6 @@ import {
   SCREENSHOT_EXTENSION_URL
 } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import {
-  CtaSection,
   DashedGridOverlay,
   EXTENSIONS,
   Eyebrow,
@@ -313,8 +313,14 @@ const WebsiteScreenshotExtensionPage = () => (
       <HowItWorks />
       <Features />
       <Pricing />
-      <CtaSection
-        accent={ACCENT}
+      <StoryCallToAction
+        facts={[]}
+        action={{
+          href: SCREENSHOT_EXTENSION_URL,
+          label: 'Add to Chrome',
+          external: true,
+          onClick: () => trackEvent(EVENT_NAME)
+        }}
         headlinePrefix='Ready to capture'
         headlineAccent='pixel-perfect screenshots'
         body='The extension runs on the Microlink Screenshot API, the same endpoint you can call from your own code to capture any URL at any viewport.'

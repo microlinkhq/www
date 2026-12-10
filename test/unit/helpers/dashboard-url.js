@@ -61,6 +61,9 @@ describe('dashboard-url', () => {
       expect(productFromPath('/use-cases/scraping/behind-login')).toBe(
         'extract'
       )
+      expect(productFromPath('/use-cases/social-media/tiktok-scraper')).toBe(
+        'metadata'
+      )
     })
 
     it('matches whole path segments only', () => {

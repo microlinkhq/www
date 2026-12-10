@@ -10,7 +10,7 @@ const { builtinPlugins } = require(path.join(
   gatsbyDir,
   'dist/utils/webpack-plugins'
 ))
-const { onCreateWebpackConfig } = require(path.join(
+const { onCreatePage, onCreateWebpackConfig } = require(path.join(
   process.cwd(),
   'gatsby-node'
 ))
@@ -213,4 +213,25 @@ describe('dev webpack cache stays in memory', () => {
       expect(runStage(stage).replaced.cache).toEqual(BASE_CONFIG.cache)
     }
   )
+})
+
+describe('embed provider pages in develop', () => {
+  const developPage = pagePath => {
+    vi.stubEnv('NODE_ENV', 'development')
+    const deletePage = vi.fn()
+    onCreatePage({ page: { path: pagePath }, actions: { deletePage } })
+    vi.unstubAllEnvs()
+    return deletePage
+  }
+
+  test.each(['youtube', 'youtube-shorts', 'twitter-or-x', 'tiktok'])(
+    'keeps the hand-written %s page',
+    slug => {
+      expect(developPage(`/tools/embed-url/${slug}/`)).not.toHaveBeenCalled()
+    }
+  )
+
+  test('drops a templated provider page', () => {
+    expect(developPage('/tools/embed-url/23hq/')).toHaveBeenCalledOnce()
+  })
 })

@@ -43,7 +43,7 @@ export const CONTENT = {
         note: 'The default set minus media: title, description, lang, author, publisher, date and url, without any image fetching.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://example.com',
           params: {

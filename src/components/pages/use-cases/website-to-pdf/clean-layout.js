@@ -50,7 +50,7 @@ export const CONTENT = {
         note: 'Injected CSS removes the navigation that would repeat on each page and gives long text a readable measure. styles accepts inline rules or the absolute URL of a stylesheet.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://example.com/article',
           params: {

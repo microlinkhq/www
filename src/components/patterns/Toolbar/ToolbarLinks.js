@@ -336,6 +336,13 @@ export const NAVIGATION_SECTIONS = [
             actively: 'exact',
             description: 'Capture many sites at once',
             icon: BookImageIcon
+          }),
+          createNavigationItem({
+            label: 'Tweet Screenshot',
+            href: '/tools/tweet-screenshot',
+            actively: 'exact',
+            description: 'Turn a post on X into a PNG',
+            icon: Image
           })
         ]
       },
@@ -421,6 +428,13 @@ export const NAVIGATION_SECTIONS = [
             actively: 'exact',
             description: 'Preview social share cards',
             icon: BugIcon
+          }),
+          createNavigationItem({
+            label: 'LinkedIn Post Inspector',
+            href: '/tools/linkedin-post-inspector',
+            actively: 'exact',
+            description: 'Check a link before sharing it on LinkedIn',
+            icon: SearchIcon
           }),
           createNavigationItem({
             label: 'Difftool',

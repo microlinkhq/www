@@ -56,7 +56,7 @@ const rows = await Promise.all(
         note: 'Some stores pick the currency from the IP but the language, and occasionally the price format, from Accept-Language. The x-api-header- prefix forwards it to the store so both signals point at the same market.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://shop.example.com/product/42',
           params: {

@@ -54,7 +54,7 @@ export const CONTENT = {
         note: 'CSS animations and transitions are off by default, which keeps still captures identical between runs. A recording of CSS-driven motion needs them on, so set [animations](/docs/api/parameters/animations) to true.'
       },
       {
-        label: '4 · The same recording as a URL',
+        label: '4 · The same recording in any language',
         request: {
           url: 'https://example.com',
           params: {

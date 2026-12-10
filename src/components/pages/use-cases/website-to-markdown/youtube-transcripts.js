@@ -36,7 +36,7 @@ export const CONTENT = {
         note: 'Name the rule transcript and it rides along with the normalized video fields, so one request gives you the text plus the title, channel and publication date to cite it with.'
       },
       {
-        label: '3 · The same request as a URL',
+        label: '3 · The same request in any language',
         request: {
           url: 'https://www.youtube.com/watch?v=tY2M2g-tG1Q',
           params: {
@@ -45,7 +45,7 @@ export const CONTENT = {
           },
           pro: true
         },
-        note: 'The URL form targets the pro endpoint because YouTube needs the proxy that comes with every API key. Read the transcript from data.transcript in the JSON response, or add embed=transcript to receive it directly as the response body.'
+        note: 'The request targets the pro endpoint because YouTube needs the proxy that comes with every API key. Read the transcript from data.transcript in the JSON response, or add embed=transcript to receive it directly as the response body.'
       }
     ],
     params: [
