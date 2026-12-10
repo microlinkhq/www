@@ -3,7 +3,6 @@ import { describe, expect, test } from 'vitest'
 import { SRC, relative, walk } from '../utils/jsx-source'
 
 const OWNER = 'src/components/elements/SegmentedControl/'
-const SKIP = /\.stories\.|[\\/]story\.jsx$/
 const SWITCHER_ROLE =
   /\brole['"]?\s*[:=,]\s*\{?[^}\n]*?['"`](tablist|radiogroup)['"`]/
 
@@ -27,7 +26,7 @@ const drawsOwnSwitcher = source => SWITCHER_ROLE.test(source)
 const filesDrawingOwnSwitcher = () =>
   walk(SRC)
     .map(relative)
-    .filter(file => !file.startsWith(OWNER) && !SKIP.test(file))
+    .filter(file => !file.startsWith(OWNER))
     .filter(file => drawsOwnSwitcher(fs.readFileSync(file, 'utf8')))
     .sort()
 
