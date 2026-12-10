@@ -21,7 +21,7 @@ Report a bug in the [open issue tracker](https://github.com/microlinkhq/open/iss
 
 ## Feedback
 
-Send feedback through the [feedback form](https://feedback.microlink.io): wrong output, a docs page that does not match the API, friction, or a feature you miss. No account needed, and it costs no credits. When it is about a request, include its `x-request-id` header. Agents send feedback to the same place, as [agent-feedback.json](https://feedback.microlink.io/.well-known/agent-feedback.json) describes.
+Report wrong output, a docs page that does not match the API, friction, or a feature you miss with one HTTP request, as the [feedback page](https://feedback.microlink.io) shows. It works the same for people and agents: no account, no SDK, no credits. When it is about a request, include its `x-request-id` header. Agents find the endpoint through [agent-feedback.json](https://feedback.microlink.io/.well-known/agent-feedback.json). If you would rather write, email the inbox.
 
 ## Sales and invoices
 

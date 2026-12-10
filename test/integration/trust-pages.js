@@ -31,7 +31,7 @@ describe('trust pages', () => {
     expect(visibleText).not.toMatch(EMAIL_ADDRESS)
   })
 
-  test('/contact links the feedback form people and agents use', () => {
+  test('/contact links the feedback endpoint people and agents use', () => {
     const prose = proseOf(read('src/content/contact.md'))
     expect(prose).toContain('](https://feedback.microlink.io)')
     expect(prose).toContain(
