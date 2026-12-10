@@ -1,4 +1,4 @@
-import { breakpoints, colors, space, theme, transition } from 'theme'
+import { breakpoints, colors, space, theme } from 'theme'
 import React, { useRef, useState, useSyncExternalStore } from 'react'
 import styled, { css } from 'styled-components'
 import { ChevronDown, ChevronUp } from 'lucide-react'
@@ -7,14 +7,9 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import CodeEditor from 'components/elements/CodeEditor/CodeEditor'
+import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 
-import { prefersReducedMotion } from 'helpers/reduced-motion'
-
-import {
-  EXAMPLE_DESCRIPTION_STYLE,
-  EXAMPLE_TITLE_STYLE,
-  SECONDARY_FOCUS_RING
-} from './styles'
+import { EXAMPLE_DESCRIPTION_STYLE, EXAMPLE_TITLE_STYLE } from './styles'
 import useScrollCues from './use-scroll-cues'
 import useTabsHeight from './use-tabs-height'
 import ExamplesSelect from './examples-select'
@@ -41,37 +36,6 @@ const useIsDesktop = () =>
     getDesktopSnapshot,
     getDesktopServerSnapshot
   )
-
-const TabList = styled(Flex).attrs({
-  as: 'div',
-  role: 'tablist',
-  'aria-orientation': 'vertical'
-})(
-  theme({
-    flexDirection: 'column',
-    gap: 2,
-    minWidth: 0,
-    overflowY: 'auto',
-    overscrollBehavior: 'contain',
-    pr: 1,
-    scrollSnapType: 'y proximity'
-  }),
-  ({ $height, $stretch }) => {
-    if ($height) {
-      return css`
-        height: ${$height};
-        max-height: ${$height};
-      `
-    }
-    if ($stretch) {
-      return css`
-        height: 0;
-        min-height: 100%;
-      `
-    }
-    return undefined
-  }
-)
 
 const ScrollCue = styled(Flex).attrs({
   'aria-hidden': true
@@ -109,48 +73,43 @@ const ScrollCue = styled(Flex).attrs({
       `
 )
 
-const TabCard = styled('button')(
-  theme({
-    appearance: 'none',
-    width: '100%',
-    textAlign: 'left',
-    cursor: 'pointer',
-    bg: 'white',
-    border: 1,
-    borderColor: 'gray2',
-    borderRadius: 3,
-    p: 3,
-    m: 0,
-    color: 'inherit',
-    fontFamily: 'sans',
-    touchAction: 'manipulation',
-    flexShrink: 0,
-    scrollSnapAlign: 'start',
-    overflow: 'hidden'
-  }),
-  css`
-    transition: border-color ${transition.medium},
-      background-color ${transition.medium}, box-shadow ${transition.medium};
+const EMPTY_PANELS = []
 
-    &[aria-selected='true'] {
-      border-color: ${colors.secondary};
-      background-color: ${colors.pinkest};
-      box-shadow: inset 0 0 0 1px ${colors.secondary};
-    }
+export const EXAMPLE_PANEL_ID = `${BASE_ID}-panel`
+export const exampleTabId = index => `${BASE_ID}-tab-${index}`
 
-    @media (hover: hover) and (pointer: fine) {
-      &:hover:not([aria-selected='true']) {
-        border-color: ${colors.gray4};
-      }
-    }
+const TABS_FRAME_STYLE = theme({
+  position: 'absolute',
+  top: 0,
+  right: 0,
+  bottom: 0,
+  left: 0
+})
 
-    &:focus-visible {
-      ${SECONDARY_FOCUS_RING}
-    }
-  `
+const CardText = styled(Box).attrs({ as: 'span' })(
+  theme({ display: 'block', flex: 1, minWidth: 0 })
 )
 
-const EMPTY_PANELS = []
+const CardTitle = styled(Text).attrs({ as: 'span' })(
+  EXAMPLE_TITLE_STYLE,
+  theme({ display: 'block', pb: 1 })
+)
+
+const CardDescription = styled(Text).attrs({ as: 'span' })(
+  EXAMPLE_DESCRIPTION_STYLE
+)
+
+const ExampleLabel = ({ title, description }) => (
+  <CardText>
+    <CardTitle>{title}</CardTitle>
+    <CardDescription>{description}</CardDescription>
+  </CardText>
+)
+
+export const exampleOption = (panel, index) => ({
+  value: index,
+  label: <ExampleLabel title={panel.title} description={panel.description} />
+})
 
 const ExamplesSwitcher = ({
   panels = EMPTY_PANELS,
@@ -158,7 +117,6 @@ const ExamplesSwitcher = ({
   visibleTabs
 }) => {
   const listRef = useRef(null)
-  const tabRefs = useRef([])
   const [selectedIndex, setSelectedIndex] = useState(0)
   const isDesktop = useIsDesktop()
   const tabsHeight = useTabsHeight(listRef, panels, visibleTabs)
@@ -171,33 +129,7 @@ const ExamplesSwitcher = ({
     index >= DESKTOP_FROM && tabsHeight ? tabsHeight : value
   )
 
-  if (!panels.length || !active) return null
-
-  const selectIndex = (index, { focus } = {}) => {
-    if (index < 0 || index >= panels.length) return
-    setSelectedIndex(index)
-    if (focus) tabRefs.current[index]?.focus()
-    tabRefs.current[index]?.scrollIntoView({
-      block: 'nearest',
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth'
-    })
-  }
-
-  const onKeyDown = (event, index) => {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
-      event.preventDefault()
-      selectIndex((index + 1) % panels.length, { focus: true })
-    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
-      event.preventDefault()
-      selectIndex((index - 1 + panels.length) % panels.length, { focus: true })
-    } else if (event.key === 'Home') {
-      event.preventDefault()
-      selectIndex(0, { focus: true })
-    } else if (event.key === 'End') {
-      event.preventDefault()
-      selectIndex(panels.length - 1, { focus: true })
-    }
-  }
+  if (!active) return null
 
   return (
     <Box
@@ -228,34 +160,18 @@ const ExamplesSwitcher = ({
           height: tabsHeight
         })}
       >
-        <TabList ref={listRef} $height={tabsHeight} $stretch={!visibleTabs}>
-          {panels.map((panel, index) => {
-            const selected = index === activeIndex
-            const tabId = `${BASE_ID}-tab-${panel.id}`
-            const panelId = `${BASE_ID}-panel-${panel.id}`
-            return (
-              <TabCard
-                key={panel.id}
-                id={tabId}
-                ref={node => {
-                  tabRefs.current[index] = node
-                }}
-                type='button'
-                role='tab'
-                aria-selected={selected}
-                aria-controls={selected ? panelId : undefined}
-                tabIndex={selected ? 0 : -1}
-                onClick={() => selectIndex(index)}
-                onKeyDown={event => onKeyDown(event, index)}
-              >
-                <Text pb={1} css={EXAMPLE_TITLE_STYLE}>
-                  {panel.title}
-                </Text>
-                <Text css={EXAMPLE_DESCRIPTION_STYLE}>{panel.description}</Text>
-              </TabCard>
-            )
-          })}
-        </TabList>
+        <Box css={TABS_FRAME_STYLE}>
+          <SegmentedTabs
+            look='cards'
+            label='Examples'
+            options={panels.map(exampleOption)}
+            value={activeIndex}
+            onChange={setSelectedIndex}
+            tabId={exampleTabId}
+            panelId={() => EXAMPLE_PANEL_ID}
+            trackRef={listRef}
+          />
+        </Box>
         {scrollCues.up && (
           <ScrollCue $edge='top'>
             <ChevronUp size={18} strokeWidth={2.25} />
@@ -269,8 +185,8 @@ const ExamplesSwitcher = ({
       </Box>
       <Box
         role={isDesktop ? 'tabpanel' : 'region'}
-        id={`${BASE_ID}-panel-${active.id}`}
-        aria-labelledby={isDesktop ? `${BASE_ID}-tab-${active.id}` : undefined}
+        id={EXAMPLE_PANEL_ID}
+        aria-labelledby={isDesktop ? exampleTabId(activeIndex) : undefined}
         aria-label={active.title}
         css={theme({
           minWidth: 0,
