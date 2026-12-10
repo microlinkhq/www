@@ -48,7 +48,7 @@ export const Hero = function Hero ({
     defaultHistory: DEFAULT_HISTORY,
     load: fetchMarkdown,
     hasNerdStats: Boolean(output.nerdStats),
-    isLoading
+    detailsPending: isLoading
   })
 
   const apiUrl = `https://markdown.microlink.io/${stripProtocol(

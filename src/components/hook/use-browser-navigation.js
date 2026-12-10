@@ -21,7 +21,7 @@ export const useBrowserNavigation = ({
   defaultHistory,
   load,
   hasNerdStats,
-  isLoading,
+  detailsPending = false,
   followUrl
 }) => {
   const [inputUrl, setInputUrl] = useState(firstUrl)
@@ -190,7 +190,7 @@ export const useBrowserNavigation = ({
       submitUrl(draft, { needsResponseDetails: true })
     } else {
       discardDraft()
-      if (!showNerdStats && !hasNerdStats && !isLoading) {
+      if (!showNerdStats && !hasNerdStats && !detailsPending) {
         load(currentUrl, { needsResponseDetails: true })
       }
     }

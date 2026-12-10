@@ -40,7 +40,7 @@ export const PdfBrowser = ({ onRequestTiming }) => {
     defaultHistory: DEFAULT_HISTORY,
     load: fetchPdf,
     hasNerdStats: Boolean(nerdStats),
-    isLoading
+    detailsPending: isLoading
   })
 
   const apiUrl = `https://api.microlink.io?${pdfQuery(browser.currentUrl)}`

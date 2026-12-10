@@ -281,14 +281,16 @@ describe('PreviewBrowser', () => {
     expect(overlay()).toBe(true)
   })
 
-  test('the last response details stay hidden while the next URL loads', async () => {
+  test('nerd stats while the next URL loads hide the last details and ask the API', async () => {
     const { onSubmit } = await mount({
       isLoading: true,
       response: { headers: new Headers({ 'x-cache-status': 'HIT' }) }
     })
     await page.click(page.byLabel('Show nerd stats'))
     expect(page.text()).not.toContain('Response details')
-    expect(onSubmit).not.toHaveBeenCalled()
+    expect(onSubmit.mock.calls).toEqual([
+      [SAVED.url, { queryUrl: SAVED.url, syncQuery: false, skipCache: true }]
+    ])
   })
 
   test('a click in the window closes the history, a click on the footer keeps it', async () => {

@@ -58,7 +58,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
     defaultHistory: DEFAULT_HISTORY,
     load: fetchScreenshot,
     hasNerdStats: Boolean(nerdStats),
-    isLoading
+    detailsPending: isLoading
   })
 
   const apiUrl = `https://api.microlink.io?screenshot&url=${encodeURIComponent(

@@ -62,7 +62,6 @@ export const PreviewBrowser = ({
     defaultHistory: [savedUrl],
     load,
     hasNerdStats: Boolean(nerdStats),
-    isLoading,
     followUrl: deepLinkUrl
   })
 

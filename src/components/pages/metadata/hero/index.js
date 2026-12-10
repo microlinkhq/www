@@ -48,7 +48,7 @@ export const Hero = function Hero ({
     defaultHistory: DEFAULT_HISTORY,
     load: fetchMetadata,
     hasNerdStats: Boolean(nerdStats),
-    isLoading
+    detailsPending: isLoading
   })
 
   const apiUrl = `https://api.microlink.io?${metadataQuery(browser.currentUrl)}`
