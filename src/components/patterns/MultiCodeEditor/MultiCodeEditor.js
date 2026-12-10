@@ -3,7 +3,7 @@ import CodeCopy from 'components/elements/Codecopy'
 import Flex from 'components/elements/Flex'
 import Box from 'components/elements/Box'
 import { useCodeLanguage } from 'components/hook/use-code-language'
-import React, { useMemo } from 'react'
+import React, { createContext, useContext, useMemo } from 'react'
 import { Download } from 'lucide-react'
 import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 import styled from 'styled-components'
@@ -21,7 +21,6 @@ const SelectLanguage = ({ value, onChange, languages }) => (
 const Actions = styled(Flex)`
   position: relative;
   overflow: visible;
-  top: 4px;
   width: 85%;
   margin-left: auto;
 `
@@ -89,6 +88,12 @@ const ActionComponent = ({
   )
 }
 
+const EditorActionsContext = createContext(null)
+
+const EditorActions = ({ text }) => (
+  <ActionComponent {...useContext(EditorActionsContext)} text={text} />
+)
+
 const DEFAULT_LANGUAGE_INDEX = 1
 
 const MultiCodeEditor = ({
@@ -112,24 +117,28 @@ const MultiCodeEditor = ({
   // so it gets colors, without affecting other pages that reuse the label.
   const editorLanguage = (aliases && aliases[language]) || language
 
+  const actions = useMemo(
+    () => ({
+      setLanguage,
+      language,
+      languages,
+      filename: download && download[language]
+    }),
+    [setLanguage, language, languages, download]
+  )
+
   return (
-    <CodeEditor
-      interactive={interactive}
-      header={{ style: { marginBottom: '8px' } }}
-      language={editorLanguage}
-      {...props}
-      ActionComponent={props => (
-        <ActionComponent
-          setLanguage={setLanguage}
-          language={language}
-          languages={languages}
-          filename={download && download[language]}
-          {...props}
-        />
-      )}
-    >
-      {typeof code === 'function' ? code(props) : code}
-    </CodeEditor>
+    <EditorActionsContext.Provider value={actions}>
+      <CodeEditor
+        interactive={interactive}
+        header={{ style: { marginBottom: '8px' } }}
+        language={editorLanguage}
+        {...props}
+        ActionComponent={EditorActions}
+      >
+        {typeof code === 'function' ? code(props) : code}
+      </CodeEditor>
+    </EditorActionsContext.Provider>
   )
 }
 
