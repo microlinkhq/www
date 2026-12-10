@@ -429,3 +429,63 @@ describe('SegmentedTabs in a narrow row', () => {
     }
   })
 })
+
+describe('SegmentedTabs window look', () => {
+  const windowTabs = () =>
+    renderMarkup(
+      <SegmentedTabs
+        look='window'
+        label='Examples'
+        value='jpeg'
+        onChange={() => {}}
+        options={OPTIONS}
+        tabId={value => `tab-${value}`}
+        panelId={() => 'editor'}
+      />
+    )
+
+  test('keeps the tablist wiring of the segmented look', () => {
+    const html = windowTabs()
+    expect(html).toMatch(/role="tablist"[^>]*aria-label="Examples"/)
+    const buttons = buttonsOf(html)
+    expect(buttons.map(tag => tag.match(/aria-selected="(\w+)"/)[1])).toEqual([
+      'false',
+      'true',
+      'false'
+    ])
+    buttons.forEach(tag => expect(tag).toContain('aria-controls="editor"'))
+  })
+
+  test('draws joined tabs, the selected one opening into the panel', () => {
+    const css = cssOf(
+      <SegmentedTabs
+        look='window'
+        label='Examples'
+        value='jpeg'
+        onChange={() => {}}
+        options={OPTIONS}
+      />
+    )
+    expect(css).toContain('border-right:1px solid')
+    expect(css).toMatch(/border-bottom-color:#fff(fff)?\b/i)
+    expect(css).toContain('outline-offset:-2px')
+  })
+
+  test('an option icon may be an element as well as a component', () => {
+    const Icon = () => <svg data-icon='component' />
+    const html = renderMarkup(
+      <SegmentedTabs
+        look='window'
+        label='Clients'
+        value='a'
+        onChange={() => {}}
+        options={[
+          { value: 'a', label: 'A', icon: <svg data-icon='element' /> },
+          { value: 'b', label: 'B', icon: Icon }
+        ]}
+      />
+    )
+    expect(html).toContain('data-icon="element"')
+    expect(html).toContain('data-icon="component"')
+  })
+})

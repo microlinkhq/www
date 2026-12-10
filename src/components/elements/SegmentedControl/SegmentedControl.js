@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from 'react'
+import React, { isValidElement, useEffect, useRef } from 'react'
 import styled from 'styled-components'
-import { colors, shadows, theme, transition } from 'theme'
+import { colors, shadows, theme, touchTargets, transition } from 'theme'
 
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -124,7 +124,7 @@ const tabStopOf = (options, value) =>
 
 const SegmentLabel = ({ option }) => (
   <>
-    {option.icon && <option.icon />}
+    {isValidElement(option.icon) ? option.icon : option.icon && <option.icon />}
     {option.label}
   </>
 )
@@ -167,18 +167,111 @@ export const useRevealSelected = (stripRef, value) => {
   }, [stripRef, value])
 }
 
-const ScrollingStrip = ({ value, children, ...props }) => {
+const WINDOW_TAB_HEIGHT = '36px'
+
+const WindowTrack = styled(Flex)`
+  ${theme({
+    alignItems: 'stretch',
+    flexWrap: 'nowrap',
+    width: '100%',
+    minWidth: 0,
+    overflowX: 'auto',
+    overflowY: 'hidden'
+  })}
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+`
+
+const WindowTab = styled(Box)
+  .withConfig({
+    shouldForwardProp: prop => !['$active'].includes(prop)
+  })
+  .attrs({ as: 'button', type: 'button' })`
+  ${({ $active }) =>
+    theme({
+      appearance: 'none',
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      flex: 'none',
+      gap: 2,
+      height: [
+        touchTargets.minHeight,
+        WINDOW_TAB_HEIGHT,
+        WINDOW_TAB_HEIGHT,
+        WINDOW_TAB_HEIGHT
+      ],
+      px: 2,
+      py: 0,
+      mb: '-1px',
+      border: 0,
+      borderRight: 1,
+      borderRightColor: 'black10',
+      borderBottom: 1,
+      borderBottomColor: $active ? 'white' : 'transparent',
+      borderRadius: 0,
+      bg: $active ? 'white' : 'transparent',
+      color: $active ? 'black' : 'black50',
+      fontFamily: 'sans',
+      fontSize: 0,
+      fontWeight: 'regular',
+      lineHeight: 0,
+      whiteSpace: 'nowrap',
+      cursor: 'pointer'
+    })}
+  transition: color ${transition.short}, background-color ${transition.short},
+    border-color ${transition.short};
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      ${theme({ color: 'black' })};
+    }
+  }
+
+  &:focus-visible {
+    ${theme({ zIndex: 1 })};
+    outline: 2px solid ${colors.link};
+    outline-offset: -2px;
+  }
+`
+
+const TAB_LOOKS = {
+  segmented: {
+    Track: ScrollingTrack,
+    Tab: ScrollingOption,
+    fadeColor: colors.white
+  },
+  window: { Track: WindowTrack, Tab: WindowTab, fadeColor: colors.gray1 }
+}
+
+const ScrollingStrip = ({
+  value,
+  children,
+  Track = ScrollingTrack,
+  fadeColor = colors.white,
+  ...props
+}) => {
   const stripRef = useRef(null)
   useRevealSelected(stripRef, value)
 
   return (
     <FadeBackgroundHorizontalProvider
       containerRef={stripRef}
-      fadeColor={colors.white}
+      fadeColor={fadeColor}
     >
-      <ScrollingTrack ref={stripRef} {...props}>
+      <Track ref={stripRef} {...props}>
         {children}
-      </ScrollingTrack>
+      </Track>
     </FadeBackgroundHorizontalProvider>
   )
 }
@@ -237,13 +330,17 @@ export const SegmentedTabs = ({
   onChange,
   label,
   tabId = noId,
-  panelId = noId
+  panelId = noId,
+  look = 'segmented'
 }) => {
   const tabStop = tabStopOf(options, value)
+  const { Track, Tab, fadeColor } = TAB_LOOKS[look]
 
   return (
     <ScrollingStrip
       value={value}
+      Track={Track}
+      fadeColor={fadeColor}
       role='tablist'
       aria-label={label}
       onKeyDown={event =>
@@ -258,7 +355,7 @@ export const SegmentedTabs = ({
       {options.map(option => {
         const isActive = option.value === value
         return (
-          <ScrollingOption
+          <Tab
             key={option.value}
             id={tabId(option.value)}
             role='tab'
@@ -269,7 +366,7 @@ export const SegmentedTabs = ({
             onClick={() => onChange(option.value)}
           >
             <SegmentLabel option={option} />
-          </ScrollingOption>
+          </Tab>
         )
       })}
     </ScrollingStrip>
