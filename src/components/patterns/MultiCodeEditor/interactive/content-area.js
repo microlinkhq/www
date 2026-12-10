@@ -12,6 +12,15 @@ import { contentTypeOf } from './hooks'
 import { Content, fontStyles } from './content'
 import { viewPanelId, viewTabId } from './view-navigation'
 
+const ViewPanel = ({ view, ...props }) => (
+  <div
+    role='tabpanel'
+    id={viewPanelId(view)}
+    aria-labelledby={viewTabId(view)}
+    {...props}
+  />
+)
+
 const IMAGE_OVERLAY_STYLE = {
   position: 'absolute',
   top: 0,
@@ -107,13 +116,9 @@ const ContentArea = React.memo(
               )
 
               return (
-                <div
-                  role='tabpanel'
-                  id={viewPanelId(activeView)}
-                  aria-labelledby={viewTabId(activeView)}
-                >
+                <ViewPanel view={activeView}>
                   <Code language='json'>{formattedJson}</Code>
-                </div>
+                </ViewPanel>
               )
             }
 
@@ -132,45 +137,45 @@ const ContentArea = React.memo(
               }
 
               return (
-                <Flex
-                  onClick={handleImageClick}
-                  onKeyDown={handleKeyDown}
-                  role='button'
-                  tabIndex={0}
-                  aria-label='Click to open image in new tab'
-                  id={viewPanelId(activeView)}
-                  aria-labelledby={viewTabId(activeView)}
-                  onMouseEnter={e => {
-                    const overlay =
-                      e.currentTarget.querySelector('.image-overlay')
-                    if (overlay) overlay.style.opacity = '1'
-                  }}
-                  onMouseLeave={e => {
-                    const overlay =
-                      e.currentTarget.querySelector('.image-overlay')
-                    if (overlay) overlay.style.opacity = '0'
-                  }}
-                >
-                  <Image
-                    src={imageUrl}
-                    alt='API response image - click to view full size'
-                    style={{
-                      maxWidth: '100%',
-                      maxHeight: '100%',
-                      objectFit: 'contain',
-                      cursor: 'pointer',
-                      transition: `opacity ${transition.normal}`
+                <ViewPanel view={activeView}>
+                  <Flex
+                    onClick={handleImageClick}
+                    onKeyDown={handleKeyDown}
+                    role='button'
+                    tabIndex={0}
+                    aria-label='Click to open image in new tab'
+                    onMouseEnter={e => {
+                      const overlay =
+                        e.currentTarget.querySelector('.image-overlay')
+                      if (overlay) overlay.style.opacity = '1'
                     }}
-                    title='Click to open image in new tab'
-                  />
-                  <div
-                    style={IMAGE_OVERLAY_STYLE}
-                    className='image-overlay'
-                    aria-hidden='true'
+                    onMouseLeave={e => {
+                      const overlay =
+                        e.currentTarget.querySelector('.image-overlay')
+                      if (overlay) overlay.style.opacity = '0'
+                    }}
                   >
-                    Click to open
-                  </div>
-                </Flex>
+                    <Image
+                      src={imageUrl}
+                      alt='API response image - click to view full size'
+                      style={{
+                        maxWidth: '100%',
+                        maxHeight: '100%',
+                        objectFit: 'contain',
+                        cursor: 'pointer',
+                        transition: `opacity ${transition.normal}`
+                      }}
+                      title='Click to open image in new tab'
+                    />
+                    <div
+                      style={IMAGE_OVERLAY_STYLE}
+                      className='image-overlay'
+                      aria-hidden='true'
+                    >
+                      Click to open
+                    </div>
+                  </Flex>
+                </ViewPanel>
               )
             }
 

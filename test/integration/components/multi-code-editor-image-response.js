@@ -26,6 +26,19 @@ describe('response view', () => {
     )
   })
 
+  test('every response body is a tabpanel the view tabs control', () => {
+    const imageView = slice(
+      "if (contentType.startsWith('image/'))",
+      "aria-label='Response content'"
+    )
+    expect(responseView).toMatch(/<ViewPanel view=\{activeView\}>\s*<Code/)
+    expect(imageView).toMatch(/<ViewPanel view=\{activeView\}>\s*<Flex/)
+    expect(imageView).not.toContain('viewPanelId(')
+    expect(source).toMatch(
+      /const ViewPanel = [^]*?role='tabpanel'[^]*?id=\{viewPanelId\(view\)\}[^]*?aria-labelledby=\{viewTabId\(view\)\}/
+    )
+  })
+
   test('tolerates a failed request with no content type', () => {
     expect(source.match(/const contentType = (.*)/g)).toEqual([
       'const contentType = contentTypeOf(headers)',

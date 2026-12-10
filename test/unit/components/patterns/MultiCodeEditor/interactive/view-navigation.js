@@ -3,6 +3,7 @@ import { expect, test } from 'vitest'
 
 import ViewNavigation, {
   VIEWS,
+  viewOptions,
   viewPanelId,
   viewTabId
 } from '../../../../../../src/components/patterns/MultiCodeEditor/interactive/view-navigation'
@@ -47,3 +48,23 @@ test('the panel ids match the ones the content area renders', () => {
   expect(viewTabId('code')).toBe('view-button-code')
   expect(viewPanelId('headers')).toBe('tabpanel-headers')
 })
+
+test.each([
+  [false, 'lucide-chevron-down'],
+  [true, 'lucide-chevron-up']
+])(
+  'the active view points its chevron at the next toggle (expanded: %s)',
+  (isExpanded, chevron) => {
+    const html = renderMarkup(
+      <ViewNavigation
+        activeView='headers'
+        onViewClick={() => {}}
+        isExpanded={isExpanded}
+      />
+    )
+    expect(html).toContain(chevron)
+    expect(
+      viewOptions('headers', isExpanded).map(({ label }) => typeof label)
+    ).toEqual(['string', 'string', 'object'])
+  }
+)
