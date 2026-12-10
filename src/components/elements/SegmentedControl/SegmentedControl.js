@@ -280,7 +280,6 @@ const CardTrack = styled(Flex)`
     minWidth: 0,
     overflowY: 'auto',
     overscrollBehavior: 'contain',
-    pr: 1,
     scrollSnapType: 'y proximity'
   })}
 `

@@ -183,11 +183,11 @@ export const useHorizontalFadeMask = containerRef => {
         : null
 
     resizeObserver?.observe(container)
-    globalThis.addEventListener('resize', updateScrollState, { passive: true })
+    window.addEventListener('resize', updateScrollState, { passive: true })
 
     return () => {
       container.removeEventListener('scroll', updateScrollState)
-      globalThis.removeEventListener('resize', updateScrollState)
+      window.removeEventListener('resize', updateScrollState)
       resizeObserver?.disconnect()
     }
   }, [containerRef, updateScrollState])

@@ -27,6 +27,10 @@ import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Input, { URL_FIELD_WIDTH } from 'components/elements/Input/Input'
 import Text from 'components/elements/Text'
+import {
+  SegmentedControl,
+  SegmentedTabs
+} from 'components/elements/SegmentedControl/SegmentedControl'
 
 import Tooltip from 'components/patterns/Tooltip/Tooltip'
 import { useClipboard } from 'components/hook/use-clipboard'
@@ -207,52 +211,8 @@ const IframePreviewFrame = styled(EmbedPreviewFrame)`
   ${PROVIDER_FRAME_WIDTH_CSS}
 `
 
-const VariantSelector = styled(Flex)`
-  ${theme({ gap: 1, p: 1 })}
-  background: ${colors.black05};
-  border-radius: 10px;
-  align-items: stretch;
-  width: 100%;
-`
-
-const VariantButton = styled(Box).attrs({ as: 'button', type: 'button' })`
-  ${theme({
-    fontFamily: 'sans',
-    fontSize: 0,
-    fontWeight: 'bold',
-    px: 2,
-    py: 2,
-    borderRadius: '8px',
-    cursor: 'pointer'
-  })}
-  flex: 1 1 0;
-  min-width: 0;
-  border: none;
-  background: ${({ $active }) => ($active ? colors.white : 'transparent')};
-  color: ${({ $active }) => ($active ? colors.black : colors.black60)};
-  box-shadow: ${({ $active }) =>
-    $active ? '0 1px 2px rgba(0, 0, 0, 0.08)' : 'none'};
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: background ${transition.short}, color ${transition.short};
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-
-  &:hover {
-    color: ${colors.black};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${colors.link};
-    outline-offset: 2px;
-  }
+const VariantLabel = styled(Flex).attrs({ as: 'span' })`
+  ${theme({ flexDirection: 'column', alignItems: 'center', gap: 2 })}
 `
 
 const VariantThumb = styled(Box).withConfig({
@@ -396,40 +356,11 @@ const EditorShell = styled(ToolSheet)`
 `
 
 const EditorTabBar = styled(Flex)`
-  ${theme({ px: 3, py: 0, gap: 1 })}
-  align-items: stretch;
+  ${theme({ px: 3, py: 2, gap: 1 })}
+  align-items: center;
   border-bottom: 1px solid ${colors.black05};
   background: #fff;
   flex-shrink: 0;
-`
-
-const EditorTab = styled(Box).attrs({ as: 'button', type: 'button' })`
-  ${theme({
-    fontFamily: 'sans',
-    fontSize: 1,
-    fontWeight: 'bold',
-    px: 2,
-    py: '12px',
-    cursor: 'pointer'
-  })}
-  background: transparent;
-  border: none;
-  color: ${({ $active }) => ($active ? colors.black : colors.black60)};
-  border-bottom: 2px solid
-    ${({ $active }) => ($active ? colors.link : 'transparent')};
-  margin-bottom: -1px;
-  transition: color ${transition.short}, border-color ${transition.short};
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-
-  &:hover {
-    color: ${colors.black};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${colors.link};
-    outline-offset: -2px;
-  }
 `
 
 const EditorBody = styled(Box)`
@@ -623,45 +554,6 @@ const SmallActionButton = styled(Box).attrs({ as: 'button', type: 'button' })`
 
   &:hover {
     background: ${colors.black05};
-    color: ${colors.black};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${colors.link};
-    outline-offset: 2px;
-  }
-`
-
-const ViewToggle = styled(Flex)`
-  ${theme({ gap: '4px', p: '4px' })}
-  background: ${colors.black05};
-  border-radius: 10px;
-  align-items: center;
-  flex-shrink: 0;
-`
-
-const ViewToggleButton = styled(Box).attrs({ as: 'button', type: 'button' })`
-  ${theme({
-    fontFamily: 'sans',
-    fontSize: 1,
-    fontWeight: 'bold',
-    px: 3,
-    py: '8px',
-    borderRadius: '8px',
-    cursor: 'pointer'
-  })}
-  min-width: 110px;
-  text-align: center;
-  border: none;
-  background: ${({ $active }) => ($active ? colors.white : 'transparent')};
-  color: ${({ $active }) => ($active ? colors.black : colors.black60)};
-  box-shadow: ${({ $active }) =>
-    $active ? '0 1px 2px rgba(0, 0, 0, 0.08)' : 'none'};
-  transition: background ${transition.short}, color ${transition.short};
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-
-  &:hover {
     color: ${colors.black};
   }
 
@@ -1466,6 +1358,22 @@ const HtmlPane = ({ html, provider }) => {
 
 /* ─── Config Editor Tabs ───────────────────────────────── */
 
+export const cardVariantOptions = activeVariant =>
+  CARD_VARIANTS.map(({ id, label }) => ({
+    value: id,
+    label: (
+      <VariantLabel>
+        <VariantPreview id={id} active={id === activeVariant} />
+        {label}
+      </VariantLabel>
+    )
+  }))
+
+const THEME_SEGMENTS = THEME_OPTIONS.map(({ id, label }) => ({
+  value: id,
+  label
+}))
+
 const LayoutTab = ({ config, set, setHoverTarget }) => {
   const hover = target => ({
     onMouseEnter: () => setHoverTarget(target),
@@ -1475,27 +1383,14 @@ const LayoutTab = ({ config, set, setHoverTarget }) => {
   return (
     <Box>
       <SectionHeader>Card style</SectionHeader>
-      <VariantSelector
-        role='radiogroup'
-        aria-label='Card style'
-        css={{ marginBottom: 8 }}
-      >
-        {CARD_VARIANTS.map(({ id, label }) => {
-          const isActive = config.variant === id
-          return (
-            <VariantButton
-              key={id}
-              role='radio'
-              aria-checked={isActive}
-              $active={isActive}
-              onClick={() => set('variant', id)}
-            >
-              <VariantPreview id={id} active={isActive} />
-              {label}
-            </VariantButton>
-          )
-        })}
-      </VariantSelector>
+      <Box css={theme({ mb: 2 })}>
+        <SegmentedControl
+          name='Card style'
+          options={cardVariantOptions(config.variant)}
+          value={config.variant}
+          onChange={id => set('variant', id)}
+        />
+      </Box>
 
       <SectionHeader>Elements to include</SectionHeader>
       <Box
@@ -1802,19 +1697,14 @@ const ColorsTab = ({ config, set, setHoverTarget }) => {
     <Box>
       <SectionHeader>Theme</SectionHeader>
       <Flex css={theme({ width: '100%', pb: 3, pt: 1 })} {...hover('frame')}>
-        <VariantSelector role='radiogroup' aria-label='Theme'>
-          {THEME_OPTIONS.map(({ id, label }) => (
-            <VariantButton
-              key={id}
-              role='radio'
-              aria-checked={config.theme === id}
-              $active={config.theme === id}
-              onClick={() => set('theme', id)}
-            >
-              {label}
-            </VariantButton>
-          ))}
-        </VariantSelector>
+        <Box css={theme({ width: '100%' })}>
+          <SegmentedControl
+            name='Theme'
+            options={THEME_SEGMENTS}
+            value={config.theme}
+            onChange={id => set('theme', id)}
+          />
+        </Box>
       </Flex>
 
       <SectionHeader>
@@ -1851,6 +1741,15 @@ const EDITOR_TABS = [
   { id: 'colors', label: 'Colors', Component: ColorsTab }
 ]
 
+const EDITOR_TAB_OPTIONS = EDITOR_TABS.map(({ id, label }) => ({
+  value: id,
+  label
+}))
+
+export const EDITOR_PANEL_ID = 'embed-card-settings-panel'
+export const editorTabId = id => `embed-card-settings-tab-${id}`
+const editorPanelId = () => EDITOR_PANEL_ID
+
 const ConfigEditor = ({ config, setConfig, setHoverTarget }) => {
   const [tab, setTab] = useState('layout')
 
@@ -1874,18 +1773,20 @@ const ConfigEditor = ({ config, setConfig, setHoverTarget }) => {
   return (
     <EditorShell>
       <EditorTabBar>
-        {EDITOR_TABS.map(({ id, label }) => (
-          <EditorTab
-            key={id}
-            $active={tab === id}
-            onClick={() => setTab(id)}
-            aria-pressed={tab === id}
-          >
-            {label}
-          </EditorTab>
-        ))}
+        <SegmentedTabs
+          label='Card settings'
+          options={EDITOR_TAB_OPTIONS}
+          value={tab}
+          onChange={setTab}
+          tabId={editorTabId}
+          panelId={editorPanelId}
+        />
       </EditorTabBar>
-      <EditorBody>
+      <EditorBody
+        role='tabpanel'
+        id={EDITOR_PANEL_ID}
+        aria-labelledby={editorTabId(tab)}
+      >
         <ActiveTab config={config} set={set} setHoverTarget={setHoverTarget} />
       </EditorBody>
     </EditorShell>
@@ -1949,6 +1850,11 @@ const ResultError = ({ error, onRetry }) => (
   </ToolSheet>
 )
 
+export const PREVIEW_FORMATS = [
+  { value: 'iframe', label: 'Iframe' },
+  { value: 'card', label: 'Card' }
+]
+
 const PreviewFormatToggle = ({ useCard, setUseCard }) => (
   <Flex
     css={{
@@ -1958,24 +1864,12 @@ const PreviewFormatToggle = ({ useCard, setUseCard }) => (
       gap: 6
     }}
   >
-    <ViewToggle role='radiogroup' aria-label='Preview format'>
-      <ViewToggleButton
-        role='radio'
-        aria-checked={!useCard}
-        $active={!useCard}
-        onClick={() => setUseCard(false)}
-      >
-        Iframe
-      </ViewToggleButton>
-      <ViewToggleButton
-        role='radio'
-        aria-checked={useCard}
-        $active={useCard}
-        onClick={() => setUseCard(true)}
-      >
-        Card
-      </ViewToggleButton>
-    </ViewToggle>
+    <SegmentedControl
+      name='Preview format'
+      options={PREVIEW_FORMATS}
+      value={useCard ? 'card' : 'iframe'}
+      onChange={format => setUseCard(format === 'card')}
+    />
     <Text
       css={theme({
         fontSize: 0,

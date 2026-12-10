@@ -81,7 +81,7 @@ export const exampleTabId = index => `${BASE_ID}-tab-${index}`
 const TABS_FRAME_STYLE = theme({
   position: 'absolute',
   top: 0,
-  right: 0,
+  right: 1,
   bottom: 0,
   left: 0
 })

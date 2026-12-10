@@ -6,6 +6,10 @@ import MicrolinkCard from 'components/patterns/Microlink/Microlink'
 
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
+import {
+  SegmentedControl,
+  SegmentedTabs
+} from 'components/elements/SegmentedControl/SegmentedControl'
 
 import {
   siProducthunt,
@@ -229,6 +233,38 @@ const HERO_DEMOS = [
   }
 ]
 
+const DEMO_ICON_SIZE = '14px'
+
+const DemoIcon = ({ icon }) => (
+  <svg
+    aria-hidden='true'
+    viewBox='0 0 24 24'
+    width={DEMO_ICON_SIZE}
+    height={DEMO_ICON_SIZE}
+    fill={`#${icon.hex}`}
+  >
+    <path d={icon.path} />
+  </svg>
+)
+
+export const DEMO_OPTIONS = HERO_DEMOS.map(demo => ({
+  value: demo.id,
+  label: demo.label,
+  icon: <DemoIcon icon={demo.icon} />
+}))
+
+const demoById = id => HERO_DEMOS.find(demo => demo.id === id)
+
+export const EMBED_SOURCES = [
+  { value: 'iframe', label: 'Iframe' },
+  { value: 'sdk', label: 'SDK' },
+  { value: 'custom', label: 'Custom' }
+]
+
+export const EMBED_SOURCE_PANEL_ID = 'embed-source-panel'
+export const embedSourceTabId = value => `embed-source-tab-${value}`
+const embedSourcePanelId = () => EMBED_SOURCE_PANEL_ID
+
 const fallbackCopy = text => {
   try {
     const el = document.createElement('textarea')
@@ -245,51 +281,6 @@ const fallbackCopy = text => {
     return false
   }
 }
-
-const HeroDemoButton = styled('button')`
-  ${theme({
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: 2,
-    px: 2,
-    py: 1,
-    borderRadius: 4,
-    bg: 'white',
-    fontFamily: 'mono',
-    fontSize: 0,
-    color: 'black70',
-    fontWeight: 'bold'
-  })};
-  border: ${borders[1]} ${colors.black10};
-  cursor: pointer;
-  letter-spacing: 0;
-  transition: color ${transition.short}, background ${transition.short},
-    border-color ${transition.short};
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-
-  & svg {
-    width: 14px;
-    height: 14px;
-    flex-shrink: 0;
-  }
-
-  &:hover {
-    color: ${colors.black};
-    border-color: ${colors.black40};
-  }
-
-  &[aria-pressed='true'] {
-    color: ${colors.white};
-    background: ${colors.black};
-    border-color: ${colors.black};
-  }
-
-  &:focus-visible {
-    outline: ${borders[2]} ${colors.black40};
-    outline-offset: ${radii[1]};
-  }
-`
 
 const ExampleShell = styled(Box)`
   ${theme({
@@ -314,44 +305,6 @@ const ExampleToolbar = styled(Flex)`
     bg: 'white',
     flexWrap: 'wrap'
   })};
-`
-
-const ToggleGroup = styled(Flex)`
-  ${theme({ alignItems: 'center', gap: 0 })};
-  background: ${colors.black05};
-  padding: 4px;
-  border-radius: ${radii[3]};
-`
-
-const ToggleButton = styled('button')`
-  ${theme({
-    px: [3, 3, 4, 4],
-    py: 2,
-    fontFamily: 'mono',
-    fontSize: 1,
-    fontWeight: 'bold'
-  })};
-  min-width: 60px;
-  letter-spacing: 0;
-  background: ${({ $active }) => ($active ? colors.white : 'transparent')};
-  color: ${({ $active }) => ($active ? colors.black : colors.black60)};
-  box-shadow: ${({ $active }) =>
-    $active ? `0 1px 2px ${colors.black10}` : 'none'};
-  border: none;
-  border-radius: ${radii[2]};
-  cursor: pointer;
-  transition: color ${transition.short}, background ${transition.short};
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-
-  &:hover {
-    color: ${colors.black};
-  }
-
-  &:focus-visible {
-    outline: ${borders[2]} ${colors.black40};
-    outline-offset: ${radii[1]};
-  }
 `
 
 const ExampleBody = styled(Box)`
@@ -530,37 +483,20 @@ export const InteractiveExample = ({
   return (
     <ExampleShell $flat={flat}>
       <ExampleToolbar>
-        <ToggleGroup role='tablist' aria-label='Embed source'>
-          <ToggleButton
-            type='button'
-            role='tab'
-            aria-selected={source === 'iframe'}
-            $active={source === 'iframe'}
-            onClick={() => setSource('iframe')}
-          >
-            Iframe
-          </ToggleButton>
-          <ToggleButton
-            type='button'
-            role='tab'
-            aria-selected={source === 'sdk'}
-            $active={source === 'sdk'}
-            onClick={() => setSource('sdk')}
-          >
-            SDK
-          </ToggleButton>
-          <ToggleButton
-            type='button'
-            role='tab'
-            aria-selected={source === 'custom'}
-            $active={source === 'custom'}
-            onClick={() => setSource('custom')}
-          >
-            Custom
-          </ToggleButton>
-        </ToggleGroup>
+        <SegmentedTabs
+          label='Embed source'
+          options={EMBED_SOURCES}
+          value={source}
+          onChange={setSource}
+          tabId={embedSourceTabId}
+          panelId={embedSourcePanelId}
+        />
       </ExampleToolbar>
-      <ExampleBody>
+      <ExampleBody
+        role='tabpanel'
+        id={EMBED_SOURCE_PANEL_ID}
+        aria-labelledby={embedSourceTabId(source)}
+      >
         {source === 'iframe' && (
           <ExampleIframeFrame
             key={`iframe-${demoUrl}`}
@@ -585,28 +521,14 @@ export const InteractiveExample = ({
           </ExampleIframeFrame>
         )}
       </ExampleBody>
-      <ExampleDemoSelector role='radiogroup' aria-label='Pick an example URL'>
-        {HERO_DEMOS.map(demo => {
-          const isActive = activeDemo.id === demo.id
-          return (
-            <HeroDemoButton
-              key={demo.id}
-              type='button'
-              role='radio'
-              aria-checked={isActive}
-              onClick={() => setActiveDemo(demo)}
-            >
-              <svg
-                aria-hidden='true'
-                viewBox='0 0 24 24'
-                fill={isActive ? 'currentColor' : `#${demo.icon.hex}`}
-              >
-                <path d={demo.icon.path} />
-              </svg>
-              <span>{demo.label}</span>
-            </HeroDemoButton>
-          )
-        })}
+      <ExampleDemoSelector>
+        <SegmentedControl
+          name='Pick an example URL'
+          options={DEMO_OPTIONS}
+          value={activeDemo.id}
+          onChange={id => setActiveDemo(demoById(id))}
+          scrollable
+        />
       </ExampleDemoSelector>
       {!hideFooter && (
         <ExampleFooter>
