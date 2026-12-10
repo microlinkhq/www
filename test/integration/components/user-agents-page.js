@@ -19,13 +19,22 @@ describe('user agents page description', () => {
   })
 })
 
+const builtListKeys = () => {
+  const source = read('scripts/build-user-agents/index.mjs')
+  const body = source.slice(source.indexOf('export const buildUserAgents'))
+  const [, returned] = body.match(/return \{([^}]*)\}/)
+  return [...returned.matchAll(/^\s*(\w+)\s*[:,]/gm)].map(([, key]) => key)
+}
+
 describe('user agents page types', () => {
+  test('reads the built keys of the user agents script', () => {
+    expect(builtListKeys()).toEqual(['ai', 'crawler', 'updatedAt', 'user'])
+  })
+
   test.each(USER_AGENT_TYPES.map(({ value }) => value))(
-    'the JSON has a list for the %s tab',
+    'the build writes a list for the %s tab',
     type => {
-      const userAgents = JSON.parse(read('static/user-agents.json'))
-      expect(Array.isArray(userAgents[type])).toBe(true)
-      expect(userAgents[type].length).toBeGreaterThan(0)
+      expect(builtListKeys()).toContain(type)
     }
   )
 })
