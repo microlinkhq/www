@@ -12,12 +12,13 @@ import {
   PlanName,
   PlanTagline,
   PricingCard,
-  planDisplay
+  planDisplay,
+  planPanelProps
 } from './shared'
 
 const EnterprisePlanCard = ({ activePlan, nameAs }) => (
   <PricingCard
-    id='panel-enterprise'
+    {...planPanelProps('enterprise')}
     css={theme({ display: planDisplay(activePlan, 'enterprise') })}
   >
     <PlanName as={nameAs}>Business & Enterprise</PlanName>

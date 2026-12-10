@@ -17,7 +17,8 @@ import {
   PlanTagline,
   PriceTag,
   PricingCard,
-  planDisplay
+  planDisplay,
+  planPanelProps
 } from './shared'
 
 const FreePlanSignupLink = () => {
@@ -32,7 +33,7 @@ const FreePlanSignupLink = () => {
 
 const FreePlanCard = ({ activePlan, nameAs }) => (
   <PricingCard
-    id='panel-free'
+    {...planPanelProps('free')}
     css={theme({ display: planDisplay(activePlan, 'free') })}
   >
     <PlanName as={nameAs}>Free</PlanName>

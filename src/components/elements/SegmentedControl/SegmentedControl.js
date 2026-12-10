@@ -80,6 +80,8 @@ export const SegmentedOption = styled(Box)
   }
 `
 
+const noId = () => undefined
+
 const NEXT_INDEX = {
   ArrowRight: (index, count) => (index + 1) % count,
   ArrowDown: (index, count) => (index + 1) % count,
@@ -93,13 +95,19 @@ export const nextSegmentIndex = (key, index, count) =>
   NEXT_INDEX[key] ? NEXT_INDEX[key](index, count) : null
 
 export const handleSegmentKeyDown = ({ event, options, value, onChange }) => {
-  const current = options.findIndex(option => option.value === value)
+  const current = Math.max(
+    0,
+    options.findIndex(option => option.value === value)
+  )
   const next = nextSegmentIndex(event.key, current, options.length)
   if (next === null) return
   event.preventDefault()
   onChange(options[next].value)
   event.currentTarget.querySelectorAll('button')[next]?.focus()
 }
+
+const tabStopOf = (options, value) =>
+  options.some(option => option.value === value) ? value : options[0]?.value
 
 const SegmentLabel = ({ option }) => (
   <>
@@ -114,31 +122,34 @@ export const SegmentedControl = ({
   onChange,
   name,
   ...props
-}) => (
-  <SegmentedTrack
-    role='radiogroup'
-    aria-label={name}
-    onKeyDown={event =>
-      handleSegmentKeyDown({ event, options, value, onChange })}
-    {...props}
-  >
-    {options.map(option => {
-      const isActive = value === option.value
-      return (
-        <SegmentedOption
-          key={option.value}
-          role='radio'
-          aria-checked={isActive}
-          tabIndex={isActive ? 0 : -1}
-          $active={isActive}
-          onClick={() => onChange(option.value)}
-        >
-          <SegmentLabel option={option} />
-        </SegmentedOption>
-      )
-    })}
-  </SegmentedTrack>
-)
+}) => {
+  const tabStop = tabStopOf(options, value)
+  return (
+    <SegmentedTrack
+      role='radiogroup'
+      aria-label={name}
+      onKeyDown={event =>
+        handleSegmentKeyDown({ event, options, value, onChange })}
+      {...props}
+    >
+      {options.map(option => {
+        const isActive = value === option.value
+        return (
+          <SegmentedOption
+            key={option.value}
+            role='radio'
+            aria-checked={isActive}
+            tabIndex={option.value === tabStop ? 0 : -1}
+            $active={isActive}
+            onClick={() => onChange(option.value)}
+          >
+            <SegmentLabel option={option} />
+          </SegmentedOption>
+        )
+      })}
+    </SegmentedTrack>
+  )
+}
 
 const TabStrip = styled(SegmentedTrack)`
   ${theme({
@@ -178,13 +189,14 @@ export const SegmentedTabs = ({
   value,
   onChange,
   label,
-  tabId,
-  panelId,
+  tabId = noId,
+  panelId = noId,
   fadeColor = colors.white,
   ...props
 }) => {
   const stripRef = useRef(null)
   useRevealActiveTab(stripRef, value)
+  const tabStop = tabStopOf(options, value)
 
   return (
     <FadeBackgroundHorizontalProvider
@@ -208,7 +220,7 @@ export const SegmentedTabs = ({
               role='tab'
               aria-selected={isActive}
               aria-controls={panelId(option.value)}
-              tabIndex={isActive ? 0 : -1}
+              tabIndex={option.value === tabStop ? 0 : -1}
               $active={isActive}
               onClick={() => onChange(option.value)}
             >

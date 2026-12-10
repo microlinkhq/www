@@ -167,3 +167,31 @@ describe('SegmentedTabs markup', () => {
     })
   })
 })
+
+describe('no option matches the value', () => {
+  test.each([
+    [
+      'SegmentedControl',
+      props => <SegmentedControl name='Format' {...props} />
+    ],
+    ['SegmentedTabs', props => <SegmentedTabs label='Format' {...props} />]
+  ])('%s keeps the first option reachable by Tab', (_, render) => {
+    const html = renderMarkup(
+      render({ value: 'gif', onChange: () => {}, options: OPTIONS })
+    )
+    const stops = buttonsOf(html).map(tag => tag.includes('tabindex="0"'))
+    expect(stops).toEqual([true, false, false])
+  })
+
+  test('arrow keys start from the first option', () => {
+    const selected = []
+    const { event } = keyEvent('ArrowLeft')
+    handleSegmentKeyDown({
+      event,
+      options: OPTIONS,
+      value: 'gif',
+      onChange: value => selected.push(value)
+    })
+    expect(selected).toEqual(['webp'])
+  })
+})

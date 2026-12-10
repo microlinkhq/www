@@ -76,7 +76,10 @@ export const Head = () => (
 )
 
 const UserAgentsPage = () => {
-  const [{ type = 'user' }, setType] = useQueryState()
+  const [query, setType] = useQueryState()
+  const type = USER_AGENT_TYPES.some(({ value }) => value === query.type)
+    ? query.type
+    : 'user'
   const breakpoint = useBreakpoint()
 
   const terminalTitle =
@@ -84,7 +87,7 @@ const UserAgentsPage = () => {
       ? 'microlink.io/user-agents.json'
       : 'curl -L microlink.io/user-agents.json'
 
-  const data = userAgents[type] || userAgents.user
+  const data = userAgents[type]
 
   return (
     <Layout css={theme({ maxWidth: layout.small, mx: 'auto' })}>

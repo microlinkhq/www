@@ -9,16 +9,13 @@ import EnterprisePlanCard from './EnterprisePlanCard'
 import FreePlanCard from './FreePlanCard'
 import PlansFooter from './PlansFooter'
 import ProPlanCard from './ProPlanCard'
+import { planPanelId, planTabId } from './shared'
 
 const PLAN_TABS = [
   { value: 'free', label: 'Free' },
   { value: 'pro', label: 'Pro' },
   { value: 'enterprise', label: 'Business & Enterprise' }
 ]
-
-const planTabId = plan => `plan-tab-${plan}`
-
-const planPanelId = plan => `panel-${plan}`
 
 const DEFAULT_PLAN_TAB = 'pro'
 

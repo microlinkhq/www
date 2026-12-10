@@ -43,5 +43,13 @@ test('the mobile plan switcher is a tablist wired to the plan cards', () => {
     ['Pro', 'panel-pro', 'true'],
     ['Business &amp; Enterprise', 'panel-enterprise', 'false']
   ])
-  for (const [, panel] of tabs) expect(markup).toContain(`id="${panel}"`)
+  for (const [, panel] of tabs) {
+    const plan = panel.replace('panel-', '')
+    expect(markup).toMatch(
+      new RegExp(
+        `id="${panel}"[^>]*role="tabpanel"[^>]*aria-labelledby="plan-tab-${plan}"`
+      )
+    )
+    expect(markup).toContain(`id="plan-tab-${plan}"`)
+  }
 })

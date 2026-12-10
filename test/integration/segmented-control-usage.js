@@ -4,7 +4,8 @@ import { SRC, relative, walk } from '../utils/jsx-source'
 
 const OWNER = 'src/components/elements/SegmentedControl/'
 const SKIP = /\.stories\.|[\\/]story\.jsx$/
-const SWITCHER_ROLE = /\brole\s*[:=]\s*\{?\s*['"](tablist|radiogroup)['"]/
+const SWITCHER_ROLE =
+  /\brole['"]?\s*[:=,]\s*\{?[^}\n]*?['"`](tablist|radiogroup)['"`]/
 
 const NOT_YET_MIGRATED = [
   'src/components/pages/editor/chrome.js',
@@ -40,6 +41,10 @@ describe('segmented control usage', () => {
     ['role="radiogroup"', true],
     ["role: 'tablist'", true],
     ["role={'radiogroup'}", true],
+    ['role={`tablist`}', true],
+    ["'role': 'radiogroup'", true],
+    ["role={isList ? 'tablist' : undefined}", true],
+    ["setAttribute('role', 'tablist')", true],
     ["role='tab'", false],
     ["role='radio'", false],
     ["role='toolbar'", false]
