@@ -9,6 +9,17 @@ import {
 } from '../../../../../../src/components/pages/home/hero/tab-bar'
 import { renderMarkup } from '../../../../../utils/render-markup'
 
+test('selecting a tab index sets the key of that tab', () => {
+  RESULT_TABS.forEach(({ key }, index) => {
+    const selected = []
+    ResultTabs({
+      tab: 'output',
+      setTab: next => selected.push(next)
+    }).props.onSelect(index)
+    expect(selected).toEqual([key])
+  })
+})
+
 test('the response views are segmented tabs wired to the one result panel', () => {
   const html = renderMarkup(<ResultTabs tab='headers' setTab={() => {}} />)
   expect(html).toMatch(/role="tablist"[^>]*aria-label="Response views"/)

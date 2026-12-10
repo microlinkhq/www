@@ -226,7 +226,7 @@ export const ResultPanel = React.memo(({ tab, setTab, req }) => {
           aria-label='Result actions'
           css={theme({ alignItems: 'stretch', gap: 1, px: 2 })}
         >
-          {!isLoading && req.apiUrl && (
+          {!isLoading && (
             <HeaderAction
               as='a'
               href={browsableApiUrl(req.apiUrl)}
