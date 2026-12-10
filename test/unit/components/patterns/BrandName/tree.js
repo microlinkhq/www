@@ -1,5 +1,5 @@
 import React from 'react'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
 import { renderMarkup } from '../../../../utils/render-markup'
 import Text from '../../../../../src/components/elements/Text'
@@ -39,6 +39,30 @@ describe('withBrandLogosTree', () => {
       </BrandLogos>
     )
     expect(logos(html)).toBe(0)
+  })
+
+  test('marks brands in an array of nodes', () => {
+    const html = renderMarkup(<>{withBrandLogosTree(['Read ', 'YouTube'])}</>)
+    expect(logos(html)).toBe(1)
+  })
+
+  test('returns an element without children untouched', () => {
+    const node = <hr />
+    expect(withBrandLogosTree(node)).toBe(node)
+  })
+
+  test('spreads several children without a missing key warning', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const html = renderMarkup(
+      withBrandLogosTree(
+        <p>
+          Read <b>YouTube</b> and TikTok
+        </p>
+      )
+    )
+    expect(logos(html)).toBe(2)
+    expect(error).not.toHaveBeenCalled()
+    error.mockRestore()
   })
 
   test('keeps text without a brand as is', () => {

@@ -28,6 +28,14 @@ describe('captionOf', () => {
     )
   })
 
+  test('drops a sign-up sentence that says free key without API', () => {
+    const body =
+      'Author, date and caption from any public post. Start on a free key today.'
+    expect(captionOf(body)).toBe(
+      'Author, date and caption from any public post.'
+    )
+  })
+
   test('keeps a sign-up sentence that opens the body', () => {
     const body =
       'Every team started on the free API key. Pick a paid plan when you need more volume.'
