@@ -97,6 +97,16 @@ const EditorActions = ({ text }) => (
 
 const DEFAULT_LANGUAGE_INDEX = 1
 
+const HEADER = {
+  style: {
+    marginBottom: '8px',
+    height: 'auto',
+    minHeight: '36px',
+    paddingTop: 0,
+    paddingBottom: 0
+  }
+}
+
 const MultiCodeEditor = ({
   interactive,
   languages: codeByLanguage,
@@ -132,7 +142,7 @@ const MultiCodeEditor = ({
     <EditorActionsContext.Provider value={actions}>
       <CodeEditor
         interactive={interactive}
-        header={{ style: { marginBottom: '8px' } }}
+        header={HEADER}
         language={editorLanguage}
         {...props}
         ActionComponent={EditorActions}

@@ -7,6 +7,8 @@ import {
   SegmentedControl,
   SegmentedTabs,
   handleSegmentKeyDown,
+  RADIO_MOVES,
+  TAB_MOVES,
   nextSegmentIndex,
   revealSelectedSegment,
   useRevealSelected
@@ -86,13 +88,31 @@ describe('nextSegmentIndex', () => {
     ['Enter', 1, null],
     ['Tab', 1, null]
   ])('%s from %i goes to %s', (key, index, expected) => {
-    expect(nextSegmentIndex(key, index, OPTIONS.length)).toBe(expected)
+    expect(nextSegmentIndex(RADIO_MOVES, key, index, OPTIONS.length)).toBe(
+      expected
+    )
   })
+
+  test.each([
+    ['ArrowRight', 1, 2],
+    ['ArrowLeft', 1, 0],
+    ['Home', 2, 0],
+    ['End', 0, 2],
+    ['ArrowDown', 1, null],
+    ['ArrowUp', 1, null]
+  ])(
+    'a horizontal tab strip moves on %s from %i to %s',
+    (key, index, expected) => {
+      expect(nextSegmentIndex(TAB_MOVES, key, index, OPTIONS.length)).toBe(
+        expected
+      )
+    }
+  )
 
   test.each(['ArrowRight', 'ArrowLeft', 'Home', 'End'])(
     '%s with no options goes nowhere',
     key => {
-      expect(nextSegmentIndex(key, 0, 0)).toBe(null)
+      expect(nextSegmentIndex(RADIO_MOVES, key, 0, 0)).toBe(null)
     }
   )
 })
@@ -103,6 +123,7 @@ describe('handleSegmentKeyDown', () => {
     const { event, focused } = keyEvent('ArrowRight')
     handleSegmentKeyDown({
       event,
+      moves: RADIO_MOVES,
       options: OPTIONS,
       value: 'jpeg',
       onChange: value => selected.push(value)
@@ -117,6 +138,7 @@ describe('handleSegmentKeyDown', () => {
     const { event, focused } = keyEvent('Tab')
     handleSegmentKeyDown({
       event,
+      moves: RADIO_MOVES,
       options: OPTIONS,
       value: 'jpeg',
       onChange: value => selected.push(value)
@@ -196,6 +218,7 @@ describe('no option matches the value', () => {
     const { event } = keyEvent('ArrowLeft')
     handleSegmentKeyDown({
       event,
+      moves: RADIO_MOVES,
       options: OPTIONS,
       value: 'gif',
       onChange: value => selected.push(value)
@@ -345,4 +368,36 @@ describe('useRevealSelected', () => {
       vi.unstubAllGlobals()
     }
   })
+})
+
+describe('arrow keys per orientation', () => {
+  const pressOn = (Component, key) => {
+    const selected = []
+    const track = Component({
+      options: OPTIONS,
+      value: 'jpeg',
+      onChange: value => selected.push(value)
+    })
+    track.props.onKeyDown(keyEvent(key).event)
+    return selected
+  }
+
+  test.each([
+    ['ArrowDown', ['webp']],
+    ['ArrowUp', ['png']],
+    ['ArrowRight', ['webp']]
+  ])('a radio group moves on %s', (key, expected) => {
+    expect(pressOn(SegmentedControl, key)).toEqual(expected)
+  })
+
+  test.each([
+    ['ArrowDown', []],
+    ['ArrowUp', []],
+    ['ArrowRight', ['webp']]
+  ])(
+    'a horizontal tab strip leaves %s to the page unless it is sideways',
+    (key, expected) => {
+      expect(pressOn(SegmentedTabs, key)).toEqual(expected)
+    }
+  )
 })

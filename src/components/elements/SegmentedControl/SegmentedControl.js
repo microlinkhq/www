@@ -82,24 +82,37 @@ export const SegmentedOption = styled(Box)
 
 const noId = () => undefined
 
-const NEXT_INDEX = {
-  ArrowRight: (index, count) => (index + 1) % count,
-  ArrowDown: (index, count) => (index + 1) % count,
-  ArrowLeft: (index, count) => (index - 1 + count) % count,
-  ArrowUp: (index, count) => (index - 1 + count) % count,
+const forward = (index, count) => (index + 1) % count
+const backward = (index, count) => (index - 1 + count) % count
+
+export const TAB_MOVES = {
+  ArrowRight: forward,
+  ArrowLeft: backward,
   Home: () => 0,
   End: (index, count) => count - 1
 }
 
-export const nextSegmentIndex = (key, index, count) =>
-  count > 0 && NEXT_INDEX[key] ? NEXT_INDEX[key](index, count) : null
+export const RADIO_MOVES = {
+  ...TAB_MOVES,
+  ArrowDown: forward,
+  ArrowUp: backward
+}
 
-export const handleSegmentKeyDown = ({ event, options, value, onChange }) => {
+export const nextSegmentIndex = (moves, key, index, count) =>
+  count > 0 && moves[key] ? moves[key](index, count) : null
+
+export const handleSegmentKeyDown = ({
+  event,
+  moves,
+  options,
+  value,
+  onChange
+}) => {
   const current = Math.max(
     0,
     options.findIndex(option => option.value === value)
   )
-  const next = nextSegmentIndex(event.key, current, options.length)
+  const next = nextSegmentIndex(moves, event.key, current, options.length)
   if (next === null) return
   event.preventDefault()
   onChange(options[next].value)
@@ -183,7 +196,13 @@ export const SegmentedControl = ({
     role: 'radiogroup',
     'aria-label': name,
     onKeyDown: event =>
-      handleSegmentKeyDown({ event, options, value, onChange })
+      handleSegmentKeyDown({
+        event,
+        moves: RADIO_MOVES,
+        options,
+        value,
+        onChange
+      })
   }
   const radios = options.map(option => {
     const isActive = value === option.value
@@ -228,7 +247,13 @@ export const SegmentedTabs = ({
       role='tablist'
       aria-label={label}
       onKeyDown={event =>
-        handleSegmentKeyDown({ event, options, value, onChange })}
+        handleSegmentKeyDown({
+          event,
+          moves: TAB_MOVES,
+          options,
+          value,
+          onChange
+        })}
     >
       {options.map(option => {
         const isActive = option.value === value

@@ -31,6 +31,15 @@ describe('MultiCodeEditor', () => {
     expect(html).not.toMatch(/<ul\b/)
   })
 
+  test('lets the header grow to the language row instead of clipping it', () => {
+    const html = renderMarkup(<MultiCodeEditor languages={LANGUAGES} />)
+    const [header] = html.match(/<div[^>]*style="[^"]*"[^>]*>/)
+    expect(header).toContain('height:auto')
+    expect(header).toContain('min-height:36px')
+    expect(header).toContain('padding-top:0')
+    expect(header).toContain('padding-bottom:0')
+  })
+
   test('lets the language row scroll when it is wider than the header', () => {
     const sheet = new ServerStyleSheet()
     try {

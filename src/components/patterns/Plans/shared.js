@@ -154,8 +154,11 @@ export const planTabId = plan => `plan-tab-${plan}`
 
 export const planPanelId = plan => `panel-${plan}`
 
-export const planPanelProps = plan => ({
-  id: planPanelId(plan),
-  role: 'tabpanel',
-  'aria-labelledby': planTabId(plan)
-})
+export const planPanelProps = (plan, tabbed) =>
+  tabbed
+    ? {
+        id: planPanelId(plan),
+        role: 'tabpanel',
+        'aria-labelledby': planTabId(plan)
+      }
+    : { id: planPanelId(plan) }

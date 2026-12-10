@@ -3,6 +3,7 @@ import React, { useState } from 'react'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
+import { useBreakpoint } from 'components/hook/use-breakpoint'
 import { theme } from 'theme'
 
 import EnterprisePlanCard from './EnterprisePlanCard'
@@ -19,8 +20,11 @@ const PLAN_TABS = [
 
 const DEFAULT_PLAN_TAB = 'pro'
 
+const PLAN_TABS_DISPLAY = ['flex', 'flex', 'none', 'none']
+
 const Plans = ({ footer = 'none', nameAs = 'h3' }) => {
   const [activePlan, setActivePlan] = useState(DEFAULT_PLAN_TAB)
+  const tabbed = PLAN_TABS_DISPLAY[useBreakpoint()] !== 'none'
 
   return (
     <Container
@@ -35,7 +39,7 @@ const Plans = ({ footer = 'none', nameAs = 'h3' }) => {
     >
       <Flex
         css={theme({
-          display: ['flex', 'flex', 'none', 'none'],
+          display: PLAN_TABS_DISPLAY,
           justifyContent: 'center',
           pb: 4,
           width: '100%'
@@ -59,9 +63,13 @@ const Plans = ({ footer = 'none', nameAs = 'h3' }) => {
           width: '100%'
         })}
       >
-        <FreePlanCard activePlan={activePlan} nameAs={nameAs} />
-        <ProPlanCard activePlan={activePlan} nameAs={nameAs} />
-        <EnterprisePlanCard activePlan={activePlan} nameAs={nameAs} />
+        <FreePlanCard activePlan={activePlan} nameAs={nameAs} tabbed={tabbed} />
+        <ProPlanCard activePlan={activePlan} nameAs={nameAs} tabbed={tabbed} />
+        <EnterprisePlanCard
+          activePlan={activePlan}
+          nameAs={nameAs}
+          tabbed={tabbed}
+        />
       </Flex>
 
       {footer !== 'none' && <PlansFooter footer={footer} />}

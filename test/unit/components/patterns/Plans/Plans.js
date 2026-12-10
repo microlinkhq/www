@@ -10,6 +10,15 @@ vi.mock('components/hook/use-oss-total-stars', () => ({
   useOssTotalStars: () => 0
 }))
 
+const viewport = vi.hoisted(() => ({ breakpoint: 2 }))
+
+vi.mock('components/hook/use-breakpoint', () => ({
+  useBreakpoint: () => viewport.breakpoint
+}))
+
+const PHONE = 0
+const DESKTOP = 2
+
 const PLAN_NAMES = ['Free', 'Pro', 'Business &amp; Enterprise']
 
 test.each([
@@ -26,6 +35,7 @@ test.each([
 })
 
 test('the mobile plan switcher is a tablist wired to the plan cards', () => {
+  viewport.breakpoint = PHONE
   const markup = renderMarkup(
     <CurrencyProvider>
       <Plans />
@@ -52,4 +62,19 @@ test('the mobile plan switcher is a tablist wired to the plan cards', () => {
     )
     expect(markup).toContain(`id="plan-tab-${plan}"`)
   }
+})
+
+test('on desktop, where the plan tabs are hidden, the cards are not tab panels', () => {
+  viewport.breakpoint = DESKTOP
+  const markup = renderMarkup(
+    <CurrencyProvider>
+      <Plans />
+    </CurrencyProvider>,
+    { url: '/pricing' }
+  )
+  for (const plan of ['free', 'pro', 'enterprise']) {
+    expect(markup).toContain(`id="panel-${plan}"`)
+  }
+  expect(markup).not.toContain('role="tabpanel"')
+  expect(markup).not.toContain('aria-labelledby="plan-tab-')
 })

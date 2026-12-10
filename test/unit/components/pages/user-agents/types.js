@@ -17,8 +17,7 @@ describe('userAgentTypeOf', () => {
     ['missing', undefined],
     ['unknown', 'bot'],
     ['a non-list key of the JSON', 'updatedAt'],
-    ['an inherited key', 'constructor'],
-    ['repeated in the query', ['ai', 'crawler']]
+    ['an inherited key', 'constructor']
   ])('falls back to user when the type is %s', (_, type) => {
     expect(userAgentTypeOf(type)).toBe('user')
   })

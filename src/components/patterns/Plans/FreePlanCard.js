@@ -31,9 +31,9 @@ const FreePlanSignupLink = () => {
   )
 }
 
-const FreePlanCard = ({ activePlan, nameAs }) => (
+const FreePlanCard = ({ activePlan, nameAs, tabbed }) => (
   <PricingCard
-    {...planPanelProps('free')}
+    {...planPanelProps('free', tabbed)}
     css={theme({ display: planDisplay(activePlan, 'free') })}
   >
     <PlanName as={nameAs}>Free</PlanName>

@@ -21,7 +21,7 @@ import {
   planPanelProps
 } from './shared'
 
-const ProPlanCard = ({ activePlan, nameAs }) => {
+const ProPlanCard = ({ activePlan, nameAs, tabbed }) => {
   const [plan, setPlan] = useState(DEFAULT_PLAN)
   const [currency] = useCurrencyContext()
   const { monthlyPrice, reqsPerMonthTotal } = plan
@@ -33,7 +33,7 @@ const ProPlanCard = ({ activePlan, nameAs }) => {
 
   return (
     <ProPricingCard
-      {...planPanelProps('pro')}
+      {...planPanelProps('pro', tabbed)}
       css={theme({ display: planDisplay(activePlan, 'pro') })}
     >
       <PlanName as={nameAs}>Pro</PlanName>
