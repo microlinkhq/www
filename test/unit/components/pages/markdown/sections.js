@@ -68,6 +68,9 @@ describe('markdown landing sections', () => {
   test('options lists one row per option', () => {
     const markup = render(<Options />)
     expect(countOf(markup, /<th scope="row"/g)).toBe(OPTIONS.length)
+    expect(markup).toContain(
+      'With chunk on, the body is the list of chunks as JSON.'
+    )
     for (const { name } of OPTIONS) {
       expect(markup).toContain(`<wbr/>${name}<wbr/>`)
     }

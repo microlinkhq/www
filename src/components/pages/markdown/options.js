@@ -100,7 +100,8 @@ export const Options = () => (
       <Text css={theme({ color: 'black70', textAlign: 'center', pt: 2 })}>
         Add <Link href='/docs/api/parameters/embed'>embed=markdown</Link> to get
         the Markdown itself as the response body. With metadata on, it opens
-        with YAML frontmatter: title, description, author and date.
+        with YAML frontmatter: title, description, author and date. With chunk
+        on, the body is the list of chunks as JSON.
       </Text>
       <ArrowLink href='/docs/api/parameters/markdown'>
         See every option

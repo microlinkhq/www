@@ -133,6 +133,8 @@ describe('markdown landing matches the markdown parameter docs', () => {
   })
 
   test('the saved chunks have the shape the API returns', () => {
+    const texts = CHUNK_EXAMPLE.chunks.map(({ text }) => text)
+    expect(new Set(texts).size).toBe(texts.length)
     expect(CHUNK_EXAMPLE.chunks.length).toBeLessThanOrEqual(CHUNK_EXAMPLE.total)
     for (const chunk of CHUNK_EXAMPLE.chunks) {
       expect(Object.keys(chunk).sort()).toEqual(['headings', 'text', 'tokens'])

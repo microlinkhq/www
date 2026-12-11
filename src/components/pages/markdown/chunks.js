@@ -100,8 +100,8 @@ const ChunkViewer = () => (
       role='list'
       css={theme({ listStyle: 'none', p: 0, m: 0 })}
     >
-      {CHUNK_EXAMPLE.chunks.map((chunk, index) => (
-        <ChunkCard key={`${index}-${chunk.tokens}`} {...chunk} />
+      {CHUNK_EXAMPLE.chunks.map(chunk => (
+        <ChunkCard key={chunk.text} {...chunk} />
       ))}
     </Box>
     <Text
