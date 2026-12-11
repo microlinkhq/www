@@ -18,7 +18,7 @@ test('the title is the only heading of the markdown hero intro', () => {
     { url: '/markdown' }
   )
   expect(headingsOf(markup)).toEqual([
-    { level: 1, text: 'URL to markdown API for AI agents' }
+    { level: 1, text: 'URL to Markdown API' }
   ])
   expect(markup).toContain('80% fewer tokens than raw HTML')
 })

@@ -21,7 +21,7 @@ export const HeroIntro = ({ heroLayout }) => (
         textAlign: ['center', 'center', 'center', 'left']
       })}
     >
-      URL to markdown API for AI agents
+      URL to Markdown API
     </Heading>
     <Caption
       forwardedAs='p'
@@ -32,9 +32,8 @@ export const HeroIntro = ({ heroLayout }) => (
         textAlign: ['center', 'center', 'center', 'left']
       })}
     >
-      The URL to markdown API that converts any web page to clean markdown with
-      80% fewer tokens than raw HTML. Built for AI agent crawling, LLM
-      ingestion, and RAG pipelines.
+      Send a URL, get clean Markdown back: web pages, PDFs and Office files.
+      About 80% fewer tokens than raw HTML, and chunks ready for RAG.
     </Caption>
     <Flex
       css={theme({

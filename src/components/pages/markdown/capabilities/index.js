@@ -112,7 +112,7 @@ export const Capabilities = () => {
             width: '100%'
           })}
         >
-          Any webpage to markdown,
+          Any web page to Markdown,
           <LineBreak />
           <span css={theme({ color: 'orange7' })}>one API call away</span>
         </Subhead>

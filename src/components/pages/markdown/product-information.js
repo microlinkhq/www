@@ -11,49 +11,132 @@ export const getFaqQuestions = () => {
   if (questions) return questions
   questions = [
     {
-      question: 'What is Microlink Markdown?',
+      question: 'What is a URL to Markdown API?',
       answer: (
         <>
           <div>
-            Microlink Markdown is an extraction API that takes any URL and
-            returns clean markdown content ready for AI workflows. It is built
-            on the same{' '}
-            <Link href='/docs/api/getting-started/overview'>Microlink API</Link>{' '}
-            surface your team already uses for metadata, screenshots, and PDFs.
+            An API that takes a URL and returns the page as clean Markdown:
+            headings, lists, tables, links and code, without the scripts, styles
+            and layout markup of the HTML.
           </div>
           <div>
-            Use it for{' '}
+            With Microlink it is one GET request:{' '}
+            <i>
+              https://api.microlink.io?url=https://example.com&amp;markdown=true
+            </i>
+            . Pages that build their content with JavaScript load in a real
+            browser first. See the{' '}
+            <Link href='/docs/api/parameters/markdown'>markdown parameter</Link>{' '}
+            for every option.
+          </div>
+        </>
+      )
+    },
+    {
+      question: 'How do I convert a web page to Markdown for an LLM?',
+      answer: (
+        <>
+          <div>
+            Send the page URL with markdown=true and read data.markdown from the
+            JSON response. Add embed=markdown to get the Markdown itself as the
+            response body, ready to paste into a prompt.
+          </div>
+          <div>
+            Narrow it with markdown.selector=main and turn off the table of
+            contents with markdown.toc=false, since it repeats every heading.
+            Try any URL in the free{' '}
+            <Link href='/tools/url-to-markdown'>URL to Markdown tool</Link>.
+          </div>
+        </>
+      )
+    },
+    {
+      question: 'How should I choose a URL to Markdown API for RAG?',
+      answer: (
+        <>
+          <div>
+            Run it on the pages you plan to index. Look for complete content on
+            pages built with JavaScript, a way to leave navigation and cookie
+            banners out, PDFs and Office files through the same request, and
+            chunks with real token counts.
+          </div>
+          <div>
+            With Microlink, markdown.selector and markdown.exclude keep the page
+            chrome out, and markdown.chunk returns chunks that follow your
+            headings with the exact o200k_base token count. Read the{' '}
             <Link href='/docs/guides/content-conversion/url-to-markdown'>
-              crawling, summarization, and RAG ingestion
+              URL to Markdown guide
             </Link>{' '}
-            where clean text beats noisy HTML.
+            for the full recipe.
           </div>
         </>
       )
     },
     {
-      question: 'Why do AI agents prefer markdown over HTML?',
+      question: 'Can the API split the Markdown into chunks for embeddings?',
       answer: (
         <>
           <div>
-            HTML pages are padded with navigation bars, script tags, class
-            attributes, and styling that carry zero semantic value for AI.
-            Markdown’s explicit structure lets AI models focus on meaning, not
-            markup, which improves comprehension and reduces LLM API costs at
-            scale.
+            Yes. markdown.chunk=true returns a list of chunks instead of one
+            string. Each one has its text, its token count and the headings it
+            sits under, such as ["Install", "macOS"].
           </div>
           <div>
-            You can further tune extraction with{' '}
-            <Link href='/docs/guides/content-conversion/url-to-markdown#scope-noisy-pages'>
-              CSS selector scoping
-            </Link>{' '}
-            to target only the content your agents need.
+            The default is 512 tokens per chunk with 64 of overlap. Set
+            markdown.chunk.tokens from 256 to 8192, and markdown.chunk.overlap
+            from 0 to 1024, at most half the chunk size. A chunk never spans two
+            headings. See{' '}
+            <Link href='/docs/api/parameters/markdown/chunk#chunk-size-and-overlap'>
+              chunk size and overlap
+            </Link>
+            .
           </div>
         </>
       )
     },
     {
-      question: 'How much do I save on tokens by converting to markdown?',
+      question:
+        'Can I convert PDF, Word, Excel or PowerPoint files to Markdown?',
+      answer: (
+        <>
+          <div>
+            Yes. Point the url parameter at a PDF with a text layer, or a docx,
+            xlsx, pptx, odt, rtf or epub file, and send the same markdown=true
+            request. Each Excel sheet becomes a heading with a Markdown table.
+          </div>
+          <div>
+            Scanned PDFs without a text layer and the legacy doc, xls and ppt
+            formats are not converted. See{' '}
+            <Link href='/use-cases/website-to-markdown/documents'>
+              PDF and office documents to Markdown
+            </Link>
+            .
+          </div>
+        </>
+      )
+    },
+    {
+      question: 'Can I get a YouTube transcript as Markdown?',
+      answer: (
+        <>
+          <div>
+            Yes, with an API key (the free one works). A watch, share, shorts or
+            embed URL returns the video’s captions as the Markdown body, with
+            its title, author and date.
+          </div>
+          <div>
+            Videos without captions, and live or private videos, return the
+            metadata alone. See{' '}
+            <Link href='/use-cases/website-to-markdown/youtube-transcripts'>
+              YouTube transcripts as Markdown
+            </Link>
+            .
+          </div>
+        </>
+      )
+    },
+    {
+      question: 'How many tokens do I save by converting to Markdown?',
       answer: (
         <>
           <div>
@@ -62,9 +145,42 @@ export const getFaqQuestions = () => {
             context window.
           </div>
           <div>
-            This directly lowers your LLM API costs and increases how much
-            information you can process per request. Try it instantly in the{' '}
-            <Link href='/tools/'>interactive HTML to Markdown tool</Link>.
+            The HTML and Markdown comparison on this page estimates the tokens
+            of both. Try any page in the{' '}
+            <Link href='/tools/url-to-markdown'>URL to Markdown tool</Link>.
+          </div>
+        </>
+      )
+    },
+    {
+      question: 'Can I control what content is extracted?',
+      answer: (
+        <>
+          <div>
+            Yes. markdown.selector converts one element, such as main or
+            article, and markdown.selectorAll converts every match as a list.
+            markdown.exclude removes up to 50 selectors before converting.
+          </div>
+          <div>
+            markdown.toc=false skips the table of contents,
+            markdown.images=false removes images, and markdown.links=false keeps
+            link text without the URLs. See{' '}
+            <Link href='/docs/api/parameters/markdown'>the options</Link>.
+          </div>
+        </>
+      )
+    },
+    {
+      question: 'Can I get metadata alongside the Markdown?',
+      answer: (
+        <>
+          <div>
+            Yes. Metadata is on by default. With embed=markdown the body opens
+            with YAML frontmatter: title, description, author, publisher, date,
+            word count and reading time. Set meta=false for the Markdown alone.
+          </div>
+          <div>
+            See <Link href='/metadata'>the Metadata API</Link> for every field.
           </div>
         </>
       )
@@ -74,36 +190,34 @@ export const getFaqQuestions = () => {
       answer: (
         <>
           <div>
-            Yes. Microlink extracts markdown from any public URL. The target
-            website does not need to natively serve markdown or have any special
-            CDN or server-level configuration.
+            It works on public URLs. The site does not need to serve Markdown
+            itself or opt in at its CDN.
           </div>
           <div>
-            Unlike solutions that require opt-in at the infrastructure layer,
-            Microlink works on the entire web immediately. See{' '}
-            <Link href='/docs/guides/data-extraction/delivery-and-response'>
-              delivery and response
-            </Link>{' '}
-            for production configuration options.
+            For pages that block bots, see{' '}
+            <Link href='/use-cases/website-to-markdown/blocked-sites'>
+              Markdown from bot-protected pages
+            </Link>
+            .
           </div>
         </>
       )
     },
     {
       question:
-        'How does Microlink compare to other URL to markdown providers?',
+        'How does Microlink compare to other URL to Markdown providers?',
       answer: (
         <>
           <div>
-            Choose Microlink Markdown when you already have the URLs. Each
-            request converts one URL, and the same API returns screenshots,
-            PDFs, and metadata. To find pages for a query and get their
-            Markdown, use <Link href='/search'>Microlink Search</Link>.
+            Choose Microlink when you already have the URLs. Each request
+            converts one URL, and the same API returns screenshots, PDFs, and
+            metadata. To find pages for a query and get their Markdown, use{' '}
+            <Link href='/search'>Microlink Search</Link>.
           </div>
           <div>
             Choose a crawler such as Firecrawl when you need to find and convert
-            the pages on a whole site. With Microlink Markdown, your code
-            supplies each URL.
+            the pages on a whole site. With Microlink, your code supplies each
+            URL.
           </div>
           <div>
             Microlink charges the same price for each request, whichever output
@@ -121,143 +235,34 @@ export const getFaqQuestions = () => {
       )
     },
     {
-      question: 'Can I control what content is extracted?',
-      answer: (
-        <>
-          <div>
-            Absolutely. Use the{' '}
-            <Link href='/docs/guides/content-conversion/url-to-markdown#scope-noisy-pages'>
-              selector parameter
-            </Link>{' '}
-            to target specific DOM elements: narrow to main, article, or any CSS
-            selector. You can also use fallback arrays that try selectors in
-            order.
-          </div>
-          <div>
-            Omit the selector entirely to convert the whole page, or combine
-            multiple fields to extract different sections of the same page in a
-            single API call.
-          </div>
-        </>
-      )
-    },
-    {
-      question: 'Can I get metadata alongside the markdown?',
-      answer: (
-        <>
-          <div>
-            Yes. Set <i>meta: true</i> to prepend a YAML frontmatter block with
-            normalized metadata: title, description, author, publisher, date,
-            word count, and reading time.
-          </div>
-          <div>
-            This structure supports LLM and RAG pipelines by providing source
-            context without additional requests. See{' '}
-            <Link href='/metadata'>structured metadata extraction</Link> for
-            details.
-          </div>
-        </>
-      )
-    },
-    {
       question: 'How do I integrate it?',
       answer: (
         <>
           <div>
-            In minutes. Visit our{' '}
-            <Link href='/docs/guides/content-conversion/url-to-markdown'>
-              documentation
-            </Link>{' '}
-            for interactive playground examples, the official{' '}
+            Call the API over HTTP, or use the{' '}
             <Link href='/docs/sdk/getting-started/overview'>Microlink SDK</Link>
-            , and copy-paste code snippets for Node.js, Python, Ruby, Go, and
-            more.
+            , the CLI or the <Link href='/integrations/mcp'>MCP server</Link>.
+            The <Link href='/markdown/nodejs'>language guides</Link> cover
+            Node.js, Python, Ruby, PHP and Go.
           </div>
           <div>
-            Or use the shortcut endpoint markdown.microlink.io/{'{url}'} for the
-            simplest possible integration: just an HTTP GET.
+            For a quick test, open markdown.microlink.io/{'{url}'} in a browser
+            or with curl and the Markdown comes back as the body.
           </div>
         </>
       )
     },
     {
-      question: 'Where can I see all parameters?',
-      answer: (
-        <>
-          <div>
-            Visit the{' '}
-            <Link href='/docs/api/getting-started/overview'>
-              Microlink API documentation
-            </Link>{' '}
-            for parameter details, request examples, and SDK usage guides.
-          </div>
-          <div>
-            Key parameters include{' '}
-            <Link href='/docs/api/parameters/embed'>embed</Link> for raw
-            markdown output, <Link href='/docs/api/parameters/ttl'>ttl</Link>{' '}
-            for cache control, and the data extraction rules for{' '}
-            <Link href='/docs/guides/data-extraction/page-preparation'>
-              CSS selector scoping
-            </Link>
-            .
-          </div>
-        </>
-      )
-    },
-    {
-      question: 'Is the URL to markdown API free?',
+      question: 'Is the URL to Markdown API free?',
       answer: (
         <>
           <div>
             Yes. Sign up for a free API key: {FREE_PLAN_REQUESTS_PER_DAY}
             &nbsp;requests per day with proxy, headers and ttl, no credit card.
-            Call the endpoint with the key and get clean markdown back.
+            Every request costs the same, with or without chunks.
           </div>
           <div>
-            For production workloads that need higher volume and priority
-            support, see our <Link href='/pricing'>Pro plans</Link>.
-          </div>
-        </>
-      )
-    },
-    {
-      question: 'What is a URL to markdown service and how does it work?',
-      answer: (
-        <>
-          <div>
-            A URL to markdown service takes any web page URL as input, fetches
-            the page with a full headless browser, strips away HTML noise (ads,
-            navigation, scripts), and returns clean, structured markdown text.
-          </div>
-          <div>
-            Microlink&rsquo;s URL to markdown API does this in a single REST
-            call:{' '}
-            <i>
-              https://api.microlink.io?url=example.com&data.markdown.attr=markdown
-            </i>
-            . The result is ready for AI agents, RAG pipelines, or any
-            downstream text processing.
-          </div>
-        </>
-      )
-    },
-    {
-      question: 'How do I convert a web page to markdown for AI or LLMs?',
-      answer: (
-        <>
-          <div>
-            Send the page URL to the Microlink API with the markdown data
-            extraction rule. The API renders the page, removes clutter, and
-            returns clean markdown with about 80% fewer tokens than raw HTML.
-          </div>
-          <div>
-            You can also use the shortcut endpoint{' '}
-            <code>markdown.microlink.io/&#123;url&#125;</code> for quick scripts
-            and pipeline prototyping. Try it live in our{' '}
-            <Link href='/tools/url-to-markdown'>
-              interactive URL to Markdown tool
-            </Link>
-            .
+            For more volume, see the <Link href='/pricing'>Pro plans</Link>.
           </div>
         </>
       )
@@ -269,11 +274,11 @@ export const getFaqQuestions = () => {
 export const ProductInformation = () => {
   return (
     <Faq
-      title='Product Information'
+      title='URL to Markdown API FAQ'
       caption={
         <>
-          Everything you need to know about <LineBreak /> Microlink URL to
-          markdown API.
+          Everything you need to know about <LineBreak /> the Microlink URL to
+          Markdown API.
         </>
       }
       css={theme({

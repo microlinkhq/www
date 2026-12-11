@@ -109,7 +109,7 @@ export const CodeExample = () => {
               width: '100%'
             })}
           >
-            URL to markdown API <LineBreak /> in{' '}
+            URL to Markdown API <LineBreak /> in{' '}
             <span css={visuallyHiddenCss}>
               {humanList(CODE_EXAMPLE_LANGUAGES)}
             </span>
@@ -131,8 +131,8 @@ export const CodeExample = () => {
               ]
             })}
           >
-            Microlink URL to Markdown API delivers enterprise-grade URL to
-            markdown conversion through a developer-friendly REST API endpoint.
+            One GET request: markdown=true, or an object with the options you
+            need. Call it from the Node.js SDK, the CLI, MCP or any HTTP client.
           </Caption>
           <Flex
             css={theme({
@@ -176,14 +176,14 @@ export const CodeExample = () => {
             ]}
           >
             <MultiCodeEditorInteractive
-              height={100}
+              height={140}
               mqlCode={{
                 url: 'https://docs.stripe.com/api',
-                data: {
-                  markdown: {
-                    attr: 'markdown'
-                  }
+                markdown: {
+                  selector: 'main',
+                  toc: false
                 },
+                meta: false,
                 embed: 'markdown'
               }}
             />

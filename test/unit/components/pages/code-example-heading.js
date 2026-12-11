@@ -9,7 +9,7 @@ vi.mock(
 vi.mock('components/patterns/ArrowLink', () => ({ default: () => null }))
 
 const HEADINGS = {
-  markdown: 'URL to markdown API',
+  markdown: 'URL to Markdown API',
   metadata: 'Metadata API',
   pdf: 'HTML to PDF API',
   screenshot: 'Screenshot API'

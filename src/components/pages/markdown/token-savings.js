@@ -46,7 +46,7 @@ export const TokenSavings = () => (
           textAlign: 'center'
         })}
       >
-        80% fewer tokens per page{' '}
+        About 80% fewer tokens{' '}
         <span css={theme({ display: 'block', color: 'white60' })}>
           more content per context window
         </span>
@@ -60,10 +60,10 @@ export const TokenSavings = () => (
           px: [4, 4, 4, 0]
         })}
       >
-        A markdown converter for LLMs: markup, scripts and styles are dropped,
-        so the same page costs about 80% fewer tokens than raw HTML.
+        The Markdown converter drops markup, scripts and styles, so the same
+        page costs about 80% fewer tokens than raw HTML.
         <br />
-        Feed more content into every LLM call and cut inference costs at scale.
+        More of the page fits in each LLM call, and each call costs less.
       </Caption>
       <ArrowLink
         href='/docs/guides/content-conversion/url-to-markdown'

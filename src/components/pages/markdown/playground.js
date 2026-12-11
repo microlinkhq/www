@@ -66,9 +66,8 @@ export const Playground = () => {
             textAlign: 'center'
           })}
         >
-          Skip the setup. Our interactive markdown tool lets you test the API
-          instantly: paste any URL, configure options, and see the result in
-          real time.
+          No setup and no key. Paste any URL into the free URL to Markdown tool,
+          pick the options, then copy or download the Markdown.
         </Caption>
 
         <Flex
