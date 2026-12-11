@@ -46,6 +46,12 @@ const FULL_PAGE_IMAGE = {
   display: 'block'
 }
 
+const ScreenshotImage = styled('img')`
+  ${({ $fullPage }) => theme($fullPage ? FULL_PAGE_IMAGE : VIEWPORT_IMAGE)}
+  filter: ${({ $visible }) => ($visible ? 'blur(0px)' : 'blur(6px)')};
+  transition: filter 0.5s ease;
+`
+
 const ImageScroller = styled('div')`
   ${({ $fullPage }) =>
     theme({
@@ -95,7 +101,9 @@ export const Viewport = ({
           tabIndex: 0
         })}
       >
-        <img
+        <ScreenshotImage
+          $fullPage={isFullPage}
+          $visible={imgVisible}
           src={screenshotSrc}
           alt='Website screenshot'
           decoding='async'
@@ -116,13 +124,6 @@ export const Viewport = ({
               screenshotSrc,
               setIsLoading
             )}
-          css={[
-            theme(isFullPage ? FULL_PAGE_IMAGE : VIEWPORT_IMAGE),
-            {
-              filter: imgVisible ? 'blur(0px)' : 'blur(6px)',
-              transition: 'filter 0.5s ease'
-            }
-          ]}
         />
       </ImageScroller>
       {isSaved && <SavedLabel />}

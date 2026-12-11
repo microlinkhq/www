@@ -1,8 +1,11 @@
 import React from 'react'
-import { vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { Hero } from '../../../../../../src/components/pages/screenshot/hero'
 import { describeAddressBarDemo } from '../../../../../utils/address-bar-demo'
+import { stubApiRequests } from '../../../../../utils/api-requests'
+import { mountInFakeDom } from '../../../../../utils/fake-dom'
+import { setOption } from '../../../../../utils/option-toggles'
 
 vi.mock('helpers/api-fetch', () => ({
   fetchApi: (...args) => globalThis.__fetchApi(...args)
@@ -25,4 +28,33 @@ describeAddressBarDemo({
     { name: 'darkMode', query: ['colorScheme', 'dark'] },
     { name: 'adblock', query: ['adblock', 'false'] }
   ]
+})
+
+describe('Screenshot hero full page option', () => {
+  let page
+
+  const fullPageRegion = () =>
+    page.all(node => node.attributes['aria-label'] === 'Full page screenshot')
+
+  beforeEach(async () => {
+    vi.useFakeTimers()
+    stubApiRequests()
+    page = await mountInFakeDom(<Hero onRequestTiming={() => {}} />, {
+      window: { matchMedia: () => ({ matches: false }) }
+    })
+  })
+
+  afterEach(async () => {
+    await page.unmount()
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
+
+  test('turns the viewport into a scrollable region and back', async () => {
+    expect(fullPageRegion()).toHaveLength(0)
+    await setOption(page, 'fullPage', true)
+    expect(fullPageRegion()).toHaveLength(1)
+    await setOption(page, 'fullPage', false)
+    expect(fullPageRegion()).toHaveLength(0)
+  })
 })

@@ -37,12 +37,18 @@ const render = props => {
   }
 }
 
+const rulesOf = (attributes, css) => {
+  const className = attributes.match(/class="[^"]*?([\w-]+)"/)[1]
+  return css.match(new RegExp(`\\.${className}\\{([^}]*)\\}`))[1]
+}
+
 const scrollerOf = ({ html, css }) => {
   const [, attributes, inner] = html.match(/<div([^>]*)>(<img[^>]*>)<\/div>/)
-  const className = attributes.match(/class="[^"]*?([\w-]+)"/)[1]
-  const rules = css.match(new RegExp(`\\.${className}\\{([^}]*)\\}`))[1]
-  return { attributes, inner, rules }
+  return { attributes, inner, rules: rulesOf(attributes, css) }
 }
+
+const imageRulesOf = ({ html, css }) =>
+  rulesOf(html.match(/<img([^>]*)>/)[1], css)
 
 describe('screenshot viewport', () => {
   test('a viewport screenshot is clipped, never scrollable', () => {
@@ -59,6 +65,24 @@ describe('screenshot viewport', () => {
     expect(scroller.attributes).toContain('tabindex="0"')
     expect(scroller.attributes).toContain('role="region"')
     expect(scroller.attributes).toContain('aria-label="Full page screenshot"')
+  })
+
+  test('a viewport image covers the frame, a full page one keeps its height', () => {
+    const viewport = imageRulesOf(render({ isFullPage: false }))
+    expect(viewport).toContain('position:absolute')
+    expect(viewport).toContain('object-fit:cover')
+    const fullPage = imageRulesOf(render({ isFullPage: true }))
+    expect(fullPage).toContain('height:auto')
+    expect(fullPage).not.toContain('position:absolute')
+  })
+
+  test('the image stays blurred until it loads', () => {
+    expect(imageRulesOf(render({ imgVisible: false }))).toContain(
+      'filter:blur(6px)'
+    )
+    expect(imageRulesOf(render({ imgVisible: true }))).toContain(
+      'filter:blur(0px)'
+    )
   })
 
   test('only the image scrolls: labels and the spinner stay in the frame', () => {

@@ -51,6 +51,21 @@ describe('toggleParams', () => {
     ).toEqual({ screenshot: { type: 'png', fullPage: true }, adblock: false })
   })
 
+  test('null and arrays replace the base value instead of merging into it', () => {
+    const replacing = [
+      {
+        name: 'swap',
+        defaultValue: true,
+        params: () => ({ screenshot: null, filter: ['b'] })
+      }
+    ]
+    expect(
+      toggleParams({ screenshot: { type: 'png' }, filter: ['a'] }, replacing, {
+        swap: true
+      })
+    ).toEqual({ screenshot: null, filter: ['b'] })
+  })
+
   test('skips a disabled toggle', () => {
     expect(
       toggleParams({}, TOGGLES, { full: true, ads: true, locked: true })
@@ -79,6 +94,12 @@ describe('paramsQuery', () => {
       })
     ).toBe(
       'palette&screenshot.fullPage=true&adblock=false&colorScheme=dark&pdf.margin=1%20cm'
+    )
+  })
+
+  test('null and arrays are values, not nested params', () => {
+    expect(paramsQuery({ filter: ['title', 'image'], waitFor: null })).toBe(
+      'filter=title%2Cimage&waitFor=null'
     )
   })
 
