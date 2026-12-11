@@ -6,7 +6,7 @@ const API_URL = 'https://api.microlink.io?url=https%3A%2F%2Fexample.com'
 
 const CONTENT = {
   apiUrl: API_URL,
-  query: "await mql('https://example.com')",
+  code: "await mql('https://example.com')",
   response: '{"status":"success"}',
   stats: { 'x-response-time': '1.2s', 'x-cache-status': 'HIT' }
 }
@@ -22,7 +22,7 @@ describe('tabCopy', () => {
   test('the code tab copies the snippet', () => {
     expect(tabCopy('code', CONTENT)).toEqual({
       label: 'Copy code',
-      text: CONTENT.query
+      text: CONTENT.code
     })
   })
 
@@ -44,6 +44,6 @@ describe('tabCopy', () => {
   test('a tab with nothing loaded yet has no text to copy', () => {
     expect(tabCopy('response', { apiUrl: API_URL }).text).toBeNull()
     expect(tabCopy('headers', { apiUrl: API_URL }).text).toBeNull()
-    expect(tabCopy('code', { apiUrl: API_URL, query: '' }).text).toBeNull()
+    expect(tabCopy('code', { apiUrl: API_URL, code: '' }).text).toBeNull()
   })
 })

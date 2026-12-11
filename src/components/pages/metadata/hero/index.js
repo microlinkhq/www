@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -12,7 +12,7 @@ import { HeroIntro } from './intro'
 import { Viewport } from './viewport'
 import {
   metadataQuery,
-  metadataSnippet,
+  metadataSnippets,
   useFetchMetadata
 } from './use-fetch-metadata'
 
@@ -55,7 +55,10 @@ export const Hero = function Hero ({
     detailsPending: isLoading
   })
 
-  const sdkSnippet = metadataSnippet(browser.currentUrl)
+  const snippets = useMemo(
+    () => metadataSnippets(browser.currentUrl),
+    [browser.currentUrl]
+  )
   const apiUrl = `https://api.microlink.io?${metadataQuery(browser.currentUrl)}`
 
   return (
@@ -107,7 +110,7 @@ export const Hero = function Hero ({
                 apiUrl={apiUrl}
                 content={{
                   stats: nerdStats?.stats,
-                  query: sdkSnippet,
+                  snippets,
                   response: nerdStats?.response
                 }}
               />
@@ -117,7 +120,7 @@ export const Hero = function Hero ({
                 isLoading={isLoading}
                 details={browser.details}
                 nerdStats={nerdStats}
-                sdkSnippet={sdkSnippet}
+                snippets={snippets}
                 error={error}
                 setError={setError}
               />

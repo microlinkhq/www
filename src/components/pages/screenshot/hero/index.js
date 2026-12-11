@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -10,7 +10,7 @@ import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { HERO_LAYOUT } from '../shared'
 import { HeroIntro } from './intro'
 import { Viewport } from './viewport'
-import { screenshotSnippet, useFetchScreenshot } from './use-fetch-screenshot'
+import { screenshotSnippets, useFetchScreenshot } from './use-fetch-screenshot'
 
 const FIRST_URL = 'https://apple.com'
 const FIRST_IMAGE_URL = 'https://cdn.microlink.io/www/apple.png'
@@ -61,7 +61,10 @@ export const Hero = function Hero ({
     detailsPending: isLoading
   })
 
-  const sdkSnippet = screenshotSnippet(browser.currentUrl)
+  const snippets = useMemo(
+    () => screenshotSnippets(browser.currentUrl),
+    [browser.currentUrl]
+  )
   const apiUrl = `https://api.microlink.io?screenshot&url=${encodeURIComponent(
     browser.currentUrl
   )}`
@@ -113,7 +116,7 @@ export const Hero = function Hero ({
                 apiUrl={apiUrl}
                 content={{
                   stats: nerdStats,
-                  query: sdkSnippet,
+                  snippets,
                   response: nerdResponse
                 }}
               />
@@ -129,7 +132,7 @@ export const Hero = function Hero ({
                 isSaved={isSaved}
                 details={browser.details}
                 nerdStats={nerdStats}
-                nerdQuery={sdkSnippet}
+                snippets={snippets}
                 nerdResponse={nerdResponse}
                 error={error}
                 setError={setError}

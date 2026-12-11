@@ -84,7 +84,7 @@ export const Viewport = ({
   isLoading,
   details,
   nerdStats,
-  sdkSnippet,
+  snippets,
   error,
   setError
 }) => {
@@ -165,7 +165,7 @@ export const Viewport = ({
       <BrowserDetails
         {...details}
         stats={nerdStats?.stats}
-        query={sdkSnippet}
+        snippets={snippets}
         response={nerdStats?.response}
       />
       {error && <ErrorModal error={error} setError={setError} />}

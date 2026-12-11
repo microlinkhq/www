@@ -8,6 +8,7 @@ import { copyText } from 'helpers/copy-text'
 import { trackEvent } from 'helpers/gtag'
 import { tabCopy } from './tab-copy-text'
 import { useCopiedFlag } from './use-copied-flag'
+import { useSnippetLanguage } from './use-snippet-language'
 
 const ACTION_ICON_SIZE = 16
 const ACTION_WIDTH = '28px'
@@ -63,7 +64,8 @@ const Action = styled('button')`
 
 const CopyAction = ({ activeTab, content }) => {
   const [isCopied, markCopied] = useCopiedFlag()
-  const { label, text } = tabCopy(activeTab, content)
+  const { code } = useSnippetLanguage(content.snippets)
+  const { label, text } = tabCopy(activeTab, { ...content, code })
   if (!text) return null
 
   const handleCopy = async () => {

@@ -1,10 +1,11 @@
-import React from 'react'
+import React, { act } from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { BrowserDetails } from '../../../../../src/components/patterns/BrowserToolbar/BrowserDetails'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 
 const STATS = { 'x-cache-status': 'HIT', 'x-region': 'iad' }
+const SNIPPETS = { cURL: 'curl snippet', JavaScript: 'js snippet' }
 
 let page
 
@@ -13,6 +14,10 @@ const mount = async props => {
     <BrowserDetails tabsId='hero' activeTab='headers' {...props} />
   )
 }
+
+const codeHtml = () =>
+  page.props(page.all(node => node.nodeName === 'CODE')[0])
+    .dangerouslySetInnerHTML.__html
 
 const panel = () => page.all(node => node.attributes.role === 'tabpanel')[0]
 
@@ -43,9 +48,30 @@ describe('BrowserDetails', () => {
   })
 
   test('the Code tab shows its snippet before any response', async () => {
-    await mount({ activeTab: 'code', query: 'snippet', isLoading: true })
+    await mount({ activeTab: 'code', snippets: SNIPPETS, isLoading: true })
     expect(page.text()).not.toContain('Loading the response…')
     expect(page.all(node => node.nodeName === 'CODE')).toHaveLength(1)
+  })
+
+  test('the Code tab opens on JavaScript and switches language', async () => {
+    await mount({ activeTab: 'code', snippets: SNIPPETS })
+    const select = page.byLabel('Code language')
+    expect(page.props(select).value).toBe('JavaScript')
+    expect(codeHtml()).toContain('js')
+    expect(codeHtml()).not.toContain('curl')
+    await act(async () =>
+      page.props(select).onChange({ target: { value: 'cURL' } })
+    )
+    expect(codeHtml()).toContain('curl')
+    expect(page.props(select).value).toBe('cURL')
+    await act(async () =>
+      page.props(select).onChange({ target: { value: 'JavaScript' } })
+    )
+  })
+
+  test('the Code tab waits when there are no snippets', async () => {
+    await mount({ activeTab: 'code', snippets: {}, isLoading: true })
+    expect(page.text()).toBe('Loading the response…')
   })
 
   test('the Response tab shows the body even without headers', async () => {

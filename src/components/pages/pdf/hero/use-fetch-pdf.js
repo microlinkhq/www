@@ -1,8 +1,6 @@
 import { useCallback } from 'react'
-import {
-  buildSdkQuery,
-  extractNerdStats
-} from 'components/patterns/NerdStats/NerdStats'
+import { extractNerdStats } from 'components/patterns/NerdStats/NerdStats'
+import { mqlCode } from 'helpers/mql-code'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
@@ -10,7 +8,7 @@ import { SCALED_URLS } from './history'
 
 const PDF_SCALE = 1.2
 
-export const pdfSnippet = url => buildSdkQuery(url, pdfOptions(url))
+export const pdfSnippets = url => mqlCode(url, pdfOptions(url))
 
 const pdfOptions = url =>
   SCALED_URLS.includes(url) ? { pdf: true, scale: PDF_SCALE } : { pdf: true }

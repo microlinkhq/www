@@ -17,8 +17,10 @@ vi.mock('components/elements/PdfViewer/PdfViewer', () => ({
   )
 }))
 vi.mock('components/patterns/BrowserToolbar/BrowserDetails', () => ({
-  BrowserDetails: ({ activeTab, stats, query }) =>
-    activeTab !== 'browser' && stats ? `Response details ${query}` : null
+  BrowserDetails: ({ activeTab, stats, snippets }) =>
+    activeTab !== 'browser' && stats
+      ? `Response details ${snippets?.JavaScript}`
+      : null
 }))
 
 const BLUR_MS = 200

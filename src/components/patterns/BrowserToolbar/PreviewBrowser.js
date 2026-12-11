@@ -4,18 +4,16 @@ import { theme, transition } from 'theme'
 import Box from 'components/elements/Box'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { useQueryState } from 'components/hook/use-query-state'
-import {
-  buildSdkQuery,
-  extractNerdStats
-} from 'components/patterns/NerdStats/NerdStats'
+import { extractNerdStats } from 'components/patterns/NerdStats/NerdStats'
 import { SavedLabel } from 'components/patterns/SavedLabel'
 import { trackEvent } from 'helpers/gtag'
+import { mqlCode } from 'helpers/mql-code'
 import { ApiFooter } from './ApiFooter'
 import { BrowserDetails } from './BrowserDetails'
 import { BrowserToolbar } from './BrowserToolbar'
 import { BrowserWindow } from './BrowserWindow'
 
-const NERD_QUERY_OPTIONS = { meta: true }
+const SNIPPET_OPTIONS = { meta: true }
 
 const PreviewArea = styled(Box)`
   ${theme({ position: 'relative', width: '100%', minWidth: 0 })};
@@ -74,9 +72,14 @@ export const PreviewBrowser = ({
     browser.currentUrl
   )}`
 
+  const snippets = useMemo(
+    () => mqlCode(browser.currentUrl, SNIPPET_OPTIONS),
+    [browser.currentUrl]
+  )
+
   const content = {
     stats: nerdStats,
-    query: buildSdkQuery(browser.currentUrl, NERD_QUERY_OPTIONS),
+    snippets,
     response: isLoading ? null : responseJson
   }
 

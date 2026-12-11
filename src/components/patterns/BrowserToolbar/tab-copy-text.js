@@ -11,7 +11,7 @@ const headersText = stats =>
 
 const COPY_SOURCES = {
   browser: { label: 'Copy API URL', text: ({ apiUrl }) => apiUrl },
-  code: { label: 'Copy code', text: ({ query }) => query },
+  code: { label: 'Copy code', text: ({ code }) => code },
   response: { label: 'Copy response', text: ({ response }) => response },
   headers: {
     label: 'Copy headers',

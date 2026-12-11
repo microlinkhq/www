@@ -1,13 +1,11 @@
 import { useCallback } from 'react'
-import {
-  extractNerdStats,
-  buildSdkQuery
-} from 'components/patterns/NerdStats/NerdStats'
+import { extractNerdStats } from 'components/patterns/NerdStats/NerdStats'
+import { mqlCode } from 'helpers/mql-code'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
 
-export const screenshotSnippet = url => buildSdkQuery(url, { screenshot: true })
+export const screenshotSnippets = url => mqlCode(url, { screenshot: true })
 
 export const useFetchScreenshot = ({
   onRequestTiming,

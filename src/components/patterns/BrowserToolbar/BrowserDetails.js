@@ -7,6 +7,7 @@ import Text from 'components/elements/Text'
 import Email from 'components/elements/Email'
 import { Code } from 'components/elements/CodeEditor/CodeEditor'
 import { nerdStatsSections } from 'components/patterns/NerdStats/NerdStats'
+import { CodeSnippets } from './CodeSnippets'
 import { BROWSER_TAB, browserPanelId, browserTabId } from 'helpers/browser-tabs'
 
 const HEADER_LABEL_WIDTH = space[6]
@@ -91,12 +92,6 @@ const HeadersView = ({ stats }) => (
   </Flex>
 )
 
-const CodeView = ({ query }) => (
-  <Code language='javascript' wrap>
-    {query}
-  </Code>
-)
-
 const ResponseView = ({ response }) => (
   <Code language='json' wrap>
     {response}
@@ -118,7 +113,11 @@ const Pending = ({ isLoading }) => (
 )
 
 const VIEWS = {
-  code: { View: CodeView, isReady: ({ query }) => Boolean(query) },
+  code: {
+    View: CodeSnippets,
+    isReady: ({ snippets }) =>
+      Boolean(snippets) && Object.keys(snippets).length > 0
+  },
   response: {
     View: ResponseView,
     isReady: ({ response }) => Boolean(response)
@@ -160,7 +159,7 @@ export const BrowserDetails = ({
   tabsId,
   activeTab,
   stats,
-  query,
+  snippets,
   response,
   isLoading
 }) => {
@@ -182,7 +181,7 @@ export const BrowserDetails = ({
           activeTab={activeTab}
           isLoading={isLoading}
           stats={stats}
-          query={query}
+          snippets={snippets}
           response={response}
         />
       )}

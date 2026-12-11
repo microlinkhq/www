@@ -21,7 +21,7 @@ export const Viewport = ({
   isLoading,
   details,
   nerdStats,
-  nerdQuery,
+  snippets,
   nerdResponse,
   error,
   setError
@@ -55,7 +55,7 @@ export const Viewport = ({
     <BrowserDetails
       {...details}
       stats={nerdStats}
-      query={nerdQuery}
+      snippets={snippets}
       response={nerdResponse}
     />
     {error && (

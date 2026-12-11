@@ -1,15 +1,13 @@
 import { useCallback } from 'react'
-import {
-  buildSdkQuery,
-  extractNerdStats
-} from 'components/patterns/NerdStats/NerdStats'
+import { extractNerdStats } from 'components/patterns/NerdStats/NerdStats'
+import { mqlCode } from 'helpers/mql-code'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
 
 const SDK_OPTIONS = { palette: true }
 
-export const metadataSnippet = url => buildSdkQuery(url, SDK_OPTIONS)
+export const metadataSnippets = url => mqlCode(url, SDK_OPTIONS)
 
 export const metadataQuery = url =>
   `url=${encodeURIComponent(url)}&palette&video&audio`

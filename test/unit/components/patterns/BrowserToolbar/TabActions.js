@@ -7,6 +7,7 @@ import { mountInFakeDom } from '../../../../utils/fake-dom'
 const COPIED_FEEDBACK_MS = 1500
 const API_URL = 'https://api.microlink.io?url=https%3A%2F%2Fexample.com'
 const QUERY = "await mql('https://example.com')"
+const CURL = 'curl https://api.microlink.io'
 
 vi.mock('helpers/copy-text', () => ({
   copyText: (...args) => globalThis.__copyText(...args)
@@ -20,7 +21,7 @@ const mount = (props, window) =>
     <TabActions
       activeTab='browser'
       apiUrl={API_URL}
-      content={{ query: QUERY }}
+      content={{ snippets: { cURL: CURL, JavaScript: QUERY } }}
       {...props}
     />,
     { window }
@@ -58,6 +59,14 @@ describe('TabActions', () => {
     expect(page.byLabel('Copied!')).toBeDefined()
     await page.wait(COPIED_FEEDBACK_MS)
     expect(page.byLabel('Copy code')).toBeDefined()
+  })
+
+  test('on the code tab copy takes the language picked in the Code view', async () => {
+    const copyText = vi.fn(async () => true)
+    vi.stubGlobal('__copyText', copyText)
+    page = await mount({ activeTab: 'code' })
+    await click('Copy code')
+    expect(copyText).toHaveBeenCalledWith(QUERY)
   })
 
   test('on the browser tab copy takes the API URL', async () => {

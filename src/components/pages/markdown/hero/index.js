@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -11,7 +11,7 @@ import { SAVED_EXAMPLE } from '../saved-example'
 import { Footer } from './footer'
 import { HeroIntro } from './intro'
 import { Viewport } from './viewport'
-import { markdownSnippet, useFetchMarkdown } from './use-fetch-markdown'
+import { markdownSnippets, useFetchMarkdown } from './use-fetch-markdown'
 import { useStreamedContent } from './use-streamed-content'
 
 const DEFAULT_HISTORY = [
@@ -51,7 +51,10 @@ export const Hero = function Hero ({
     detailsPending: isLoading
   })
 
-  const sdkSnippet = markdownSnippet(browser.currentUrl)
+  const snippets = useMemo(
+    () => markdownSnippets(browser.currentUrl),
+    [browser.currentUrl]
+  )
   const apiUrl = `https://markdown.microlink.io/${stripProtocol(
     browser.currentUrl
   )}`
@@ -104,7 +107,7 @@ export const Hero = function Hero ({
                 apiUrl={apiUrl}
                 content={{
                   stats: output.nerdStats,
-                  query: sdkSnippet,
+                  snippets,
                   response: output.nerdResponse
                 }}
               />
@@ -114,7 +117,7 @@ export const Hero = function Hero ({
                 isLoading={isLoading}
                 details={browser.details}
                 nerdStats={output.nerdStats}
-                nerdQuery={sdkSnippet}
+                snippets={snippets}
                 nerdResponse={output.nerdResponse}
                 error={error}
                 setError={setError}
