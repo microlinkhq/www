@@ -104,6 +104,7 @@ describe('metadata hero', () => {
     expect(urls()).toEqual([SAVED_METADATA.url])
     await act(async () => requests[0].succeed(LIVE_DATA))
     expect(page.text()).toContain('Response details')
+    expect(page.byLabel('Copy headers')).toBeDefined()
     expect(page.text()).toContain("microlink.metadata('https://microlink.io/'")
     expect(page.text()).toContain('palette: true')
 

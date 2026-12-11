@@ -71,6 +71,7 @@ describe('PdfBrowser', () => {
     )
     await page.click(browserTab(page, 'Headers'))
     expect(page.text()).toContain('scale: 1.2')
+    expect(page.byLabel('Copy headers')).toBeDefined()
   })
 
   test('a PDF the viewer cannot open clears the generating overlay', async () => {
