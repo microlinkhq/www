@@ -31,6 +31,42 @@ const SpinnerCircle = styled('circle')`
   stroke-linecap: round;
 `
 
+const VIEWPORT_IMAGE = {
+  position: 'absolute',
+  inset: 0,
+  width: '100%',
+  height: '100%',
+  objectFit: 'cover',
+  display: 'block'
+}
+
+const FULL_PAGE_IMAGE = {
+  width: '100%',
+  height: 'auto',
+  display: 'block'
+}
+
+const ScreenshotImage = styled('img')`
+  ${({ $fullPage }) => theme($fullPage ? FULL_PAGE_IMAGE : VIEWPORT_IMAGE)}
+  filter: ${({ $visible }) => ($visible ? 'blur(0px)' : 'blur(6px)')};
+  transition: filter 0.5s ease;
+`
+
+const ImageScroller = styled('div')`
+  ${({ $fullPage }) =>
+    theme({
+      position: 'absolute',
+      inset: 0,
+      overflowX: 'hidden',
+      overflowY: $fullPage ? 'auto' : 'hidden',
+      overscrollBehavior: 'contain'
+    })}
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+`
+
 export const Viewport = ({
   imgKey,
   screenshotSrc,
@@ -39,6 +75,7 @@ export const Viewport = ({
   isLoading,
   setIsLoading,
   hasImageRef,
+  isFullPage,
   awaitingSrcRef,
   isSaved,
   details,
@@ -49,6 +86,7 @@ export const Viewport = ({
   setError
 }) => {
   const errorModalRef = useRef(null)
+  const scrollerRef = useRef(null)
   useErrorModalFocus({ error, setError, errorModalRef })
 
   return (
@@ -59,43 +97,42 @@ export const Viewport = ({
         overflow: 'hidden'
       })}
     >
-      <img
-        key={imgKey}
-        src={screenshotSrc}
-        alt='Website screenshot'
-        decoding='async'
-        loading='eager'
-        fetchpriority='high'
-        onLoad={() => {
-          hasImageRef.current = true
-          setImgVisible(true)
-          clearLoadingForAwaitedAsset(
-            awaitingSrcRef,
-            screenshotSrc,
-            setIsLoading
-          )
-        }}
-        onError={() =>
-          clearLoadingForAwaitedAsset(
-            awaitingSrcRef,
-            screenshotSrc,
-            setIsLoading
-          )}
-        css={[
-          theme({
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            display: 'block'
-          }),
-          {
-            filter: imgVisible ? 'blur(0px)' : 'blur(6px)',
-            transition: 'filter 0.5s ease'
-          }
-        ]}
-      />
+      <ImageScroller
+        ref={scrollerRef}
+        $fullPage={isFullPage}
+        {...(isFullPage && {
+          role: 'region',
+          'aria-label': 'Full page screenshot',
+          tabIndex: 0
+        })}
+      >
+        <ScreenshotImage
+          key={imgKey}
+          $fullPage={isFullPage}
+          $visible={imgVisible}
+          src={screenshotSrc}
+          alt='Website screenshot'
+          decoding='async'
+          loading='eager'
+          fetchpriority='high'
+          onLoad={() => {
+            scrollerRef.current.scrollTop = 0
+            hasImageRef.current = true
+            setImgVisible(true)
+            clearLoadingForAwaitedAsset(
+              awaitingSrcRef,
+              screenshotSrc,
+              setIsLoading
+            )
+          }}
+          onError={() =>
+            clearLoadingForAwaitedAsset(
+              awaitingSrcRef,
+              screenshotSrc,
+              setIsLoading
+            )}
+        />
+      </ImageScroller>
       {isSaved && <SavedLabel />}
       {isLoading && (
         <ScreenshotOverlay

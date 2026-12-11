@@ -16,7 +16,7 @@ export const mqlCode = (url, options = {}) => {
   }
 
   const sdkOptions = withEmptyChunksEnabled(options)
-  const { binding, ...publicOptions } = sdkOptions
+  const { binding, sdkMethod, ...publicOptions } = sdkOptions
 
   const cliCommand = generateCliCommand(url, publicOptions)
 
@@ -183,12 +183,16 @@ const getFieldList = (meta, filter) => {
   }
 }
 
-const translateToSdkCalls = options => {
+const translateToSdkCalls = ({ sdkMethod, ...options }) => {
   const { apiKey, meta, filter, embed, ...rest } = options
   const fieldList = getFieldList(meta, filter)
 
   if (rest.headers !== null && typeof rest.headers === 'object') {
     rest.headers = toForwardedHeaders(rest.headers)
+  }
+
+  if (sdkMethod === 'metadata') {
+    return [{ method: 'metadata', binding: 'data', opts: rest }]
   }
 
   if (rest.screenshot && rest.pdf) {

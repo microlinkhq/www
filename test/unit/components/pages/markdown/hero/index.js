@@ -11,6 +11,11 @@ import {
   openedRequest,
   selectedBrowserTab
 } from '../../../../../utils/browser-tabs'
+import {
+  lastQuery,
+  optionCheckbox,
+  setOption
+} from '../../../../../utils/option-toggles'
 
 vi.mock('helpers/api-fetch', () => ({
   fetchApi: (...args) => globalThis.__fetchApi(...args)
@@ -523,4 +528,97 @@ test('unmounting during a request aborts it', async () => {
   await enter(OTHER_URL)
   await page.unmount()
   expect(requests[0].signal.aborted).toBe(true)
+})
+
+describe('markdown options', () => {
+  const checkbox = name => optionCheckbox(page, name)
+  const toggle = (name, checked) => setOption(page, name, checked)
+
+  test('start checked and call nothing until changed', async () => {
+    for (const name of ['toc', 'images', 'links']) {
+      expect(page.props(checkbox(name)).checked).toBe(true)
+    }
+    await page.wait(LONGEST_OLD_DELAY_MS)
+    expect(requests).toHaveLength(0)
+  })
+
+  test('unchecking one asks for the current URL without it', async () => {
+    await toggle('toc', false)
+    await page.wait(BLUR_MS)
+    expect(urls()).toEqual([SAVED_EXAMPLE.url])
+    expect(lastQuery()).toEqual({
+      'markdown.toc': 'false',
+      meta: 'false',
+      url: SAVED_EXAMPLE.url
+    })
+    expect(page.props(checkbox('toc')).checked).toBe(false)
+
+    await settle(() => requests[0].succeed({ markdown: 'no toc' }))
+    expect(pane().trimEnd()).toBe('no toc')
+  })
+
+  test('the next URL keeps the options and the globe shows them', async () => {
+    await toggle('images', false)
+    await toggle('links', false)
+    expect(requests[0].signal.aborted).toBe(true)
+    await enter(OTHER_URL)
+    expect(lastQuery()).toEqual({
+      'markdown.images': 'false',
+      'markdown.links': 'false',
+      meta: 'false',
+      url: OTHER_URL
+    })
+    const [query] = globalThis.__fetchApi.mock.calls.at(-1)
+    expect(await openedRequest(page)).toBe(`https://api.microlink.io?${query}`)
+  })
+
+  test('chunks disable the table of contents and render each chunk', async () => {
+    await toggle('chunk', true)
+    expect(page.props(checkbox('toc')).checked).toBe(false)
+    expect(page.props(checkbox('toc')).disabled).toBe(true)
+    expect(lastQuery()).toEqual({
+      'markdown.chunk': 'true',
+      meta: 'false',
+      url: SAVED_EXAMPLE.url
+    })
+
+    await settle(() =>
+      requests[0].succeed({
+        markdown: [
+          { text: 'first', tokens: 3, headings: [] },
+          { text: 'second', tokens: 4, headings: [] }
+        ]
+      })
+    )
+    expect(pane().trimEnd()).toBe(
+      '<!-- chunk 1 of 2 · 3 tokens -->\n\nfirst\n\n' +
+        '<!-- chunk 2 of 2 · 4 tokens -->\n\nsecond'
+    )
+
+    await toggle('chunk', false)
+    expect(page.props(checkbox('toc')).checked).toBe(true)
+    expect(page.props(checkbox('toc')).disabled).toBe(false)
+  })
+
+  test('an option set while a blurred draft waits reaches that draft', async () => {
+    await page.focus(input())
+    await page.type(input(), OTHER_URL)
+    await page.blur(input())
+    await toggle('links', false)
+    await page.wait(BLUR_MS)
+    expect(lastQuery()).toMatchObject({
+      'markdown.links': 'false',
+      url: OTHER_URL
+    })
+  })
+
+  test('checking it again goes back to plain markdown', async () => {
+    await toggle('toc', false)
+    await toggle('toc', true)
+    expect(lastQuery()).toEqual({
+      markdown: '',
+      meta: 'false',
+      url: SAVED_EXAMPLE.url
+    })
+  })
 })

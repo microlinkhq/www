@@ -8,12 +8,11 @@ import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { HERO_LAYOUT } from '../shared'
 import { SAVED_EXAMPLE } from '../saved-example'
 import { HeroIntro } from './intro'
+import { useOptionToggles } from 'components/hook/use-option-toggles'
+import { OptionToggles } from 'components/patterns/OptionToggles/OptionToggles'
+import { MARKDOWN_TOGGLES, markdownQuery } from './markdown-options'
 import { Viewport } from './viewport'
-import {
-  markdownQuery,
-  markdownSnippets,
-  useFetchMarkdown
-} from './use-fetch-markdown'
+import { markdownSnippets, useFetchMarkdown } from './use-fetch-markdown'
 import { useStreamedContent } from './use-streamed-content'
 
 const DEFAULT_HISTORY = [
@@ -34,12 +33,20 @@ export const Hero = function Hero ({
 
   const { displayedContent } = useStreamedContent(output.markdown)
 
+  const [options, handleToggle] = useOptionToggles({
+    toggles: MARKDOWN_TOGGLES,
+    product: 'markdown',
+    onChange: nextOptions =>
+      fetchMarkdown(browser.currentUrl, { options: nextOptions })
+  })
+
   const fetchMarkdown = useFetchMarkdown({
     onRequestTiming,
     abortRef,
     setIsLoading,
     setError,
-    setOutput
+    setOutput,
+    options
   })
 
   useEffect(() => () => abortRef.current?.abort(), [])
@@ -53,10 +60,13 @@ export const Hero = function Hero ({
   })
 
   const snippets = useMemo(
-    () => markdownSnippets(browser.currentUrl),
-    [browser.currentUrl]
+    () => markdownSnippets(browser.currentUrl, options),
+    [browser.currentUrl, options]
   )
-  const apiUrl = `https://api.microlink.io?${markdownQuery(browser.currentUrl)}`
+  const apiUrl = `https://api.microlink.io?${markdownQuery(
+    browser.currentUrl,
+    options
+  )}`
 
   return (
     <Flex
@@ -121,6 +131,12 @@ export const Hero = function Hero ({
                 setError={setError}
               />
             </BrowserWindow>
+            <OptionToggles
+              label='Markdown options'
+              toggles={MARKDOWN_TOGGLES}
+              values={options}
+              onToggle={handleToggle}
+            />
           </Box>
         </Flex>
       </Flex>

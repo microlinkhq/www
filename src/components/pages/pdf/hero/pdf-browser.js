@@ -6,7 +6,10 @@ import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { SAVED_EXAMPLE } from '../saved-example'
 import { DEFAULT_HISTORY } from './history'
 import { Viewport } from './viewport'
-import { pdfQuery, pdfSnippets, useFetchPdf } from './use-fetch-pdf'
+import { pdfSnippets, useFetchPdf } from './use-fetch-pdf'
+import { useOptionToggles } from 'components/hook/use-option-toggles'
+import { OptionToggles } from 'components/patterns/OptionToggles/OptionToggles'
+import { PDF_TOGGLES, pdfQuery } from './pdf-options'
 
 export const PdfBrowser = ({ onRequestTiming }) => {
   const [pdfSrc, setPdfSrc] = useState(SAVED_EXAMPLE.pdfUrl)
@@ -20,6 +23,13 @@ export const PdfBrowser = ({ onRequestTiming }) => {
 
   const { isSaved, setFromResult } = useSavedResult(setPdfSrc)
 
+  const [options, handleToggle] = useOptionToggles({
+    toggles: PDF_TOGGLES,
+    product: 'pdf',
+    onChange: nextOptions =>
+      fetchPdf(browser.currentUrl, { options: nextOptions })
+  })
+
   const fetchPdf = useFetchPdf({
     onRequestTiming,
     abortRef,
@@ -29,7 +39,8 @@ export const PdfBrowser = ({ onRequestTiming }) => {
     setIsLoading,
     setError,
     setPdfSrc: setFromResult,
-    setNerdStats
+    setNerdStats,
+    options
   })
 
   useEffect(() => () => abortRef.current?.abort(), [])
@@ -43,35 +54,46 @@ export const PdfBrowser = ({ onRequestTiming }) => {
   })
 
   const snippets = useMemo(
-    () => pdfSnippets(browser.currentUrl),
-    [browser.currentUrl]
+    () => pdfSnippets(browser.currentUrl, options),
+    [browser.currentUrl, options]
   )
-  const apiUrl = `https://api.microlink.io?${pdfQuery(browser.currentUrl)}`
+  const apiUrl = `https://api.microlink.io?${pdfQuery(
+    browser.currentUrl,
+    options
+  )}`
 
   return (
-    <BrowserWindow onClick={browser.handleWindowClick}>
-      <BrowserToolbar
-        {...browser.toolbar}
-        apiUrl={apiUrl}
-        content={{
-          headers: nerdStats?.stats,
-          snippets,
-          response: nerdStats?.response
-        }}
+    <>
+      <BrowserWindow onClick={browser.handleWindowClick}>
+        <BrowserToolbar
+          {...browser.toolbar}
+          apiUrl={apiUrl}
+          content={{
+            headers: nerdStats?.stats,
+            snippets,
+            response: nerdStats?.response
+          }}
+        />
+        <Viewport
+          pdfSrc={pdfSrc}
+          isSaved={isSaved}
+          imgKeyRef={imgKeyRef}
+          awaitingSrcRef={awaitingSrcRef}
+          setIsLoading={setIsLoading}
+          isLoading={isLoading}
+          details={browser.details}
+          nerdStats={nerdStats}
+          snippets={snippets}
+          error={error}
+          setError={setError}
+        />
+      </BrowserWindow>
+      <OptionToggles
+        label='PDF options'
+        toggles={PDF_TOGGLES}
+        values={options}
+        onToggle={handleToggle}
       />
-      <Viewport
-        pdfSrc={pdfSrc}
-        isSaved={isSaved}
-        imgKeyRef={imgKeyRef}
-        awaitingSrcRef={awaitingSrcRef}
-        setIsLoading={setIsLoading}
-        isLoading={isLoading}
-        details={browser.details}
-        nerdStats={nerdStats}
-        snippets={snippets}
-        error={error}
-        setError={setError}
-      />
-    </BrowserWindow>
+    </>
   )
 }

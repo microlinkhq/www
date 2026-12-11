@@ -4,19 +4,10 @@ import { mqlCode } from 'helpers/mql-code'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
-import { SCALED_URLS } from './history'
+import { pdfParams, pdfQuery } from './pdf-options'
 
-const PDF_SCALE = 1.2
-
-export const pdfSnippets = url => mqlCode(url, pdfOptions(url))
-
-const pdfOptions = url =>
-  SCALED_URLS.includes(url) ? { pdf: true, scale: PDF_SCALE } : { pdf: true }
-
-export const pdfQuery = url => {
-  const { scale } = pdfOptions(url)
-  return `url=${encodeURIComponent(url)}&pdf` + (scale ? `&scale=${scale}` : '')
-}
+export const pdfSnippets = (url, options) =>
+  mqlCode(url, pdfParams(url, options))
 
 export const useFetchPdf = ({
   onRequestTiming,
@@ -27,10 +18,11 @@ export const useFetchPdf = ({
   setIsLoading,
   setError,
   setPdfSrc,
-  setNerdStats
+  setNerdStats,
+  options
 }) =>
   useCallback(
-    async (url, { track } = {}) => {
+    async (url, { track, options: requestOptions = options } = {}) => {
       if (track) trackEvent('demo submit', { product: 'pdf' })
       if (abortRef.current) abortRef.current.abort()
       const controller = new window.AbortController()
@@ -45,7 +37,7 @@ export const useFetchPdf = ({
 
       let waitForPdfRender = false
       try {
-        const { res, json } = await fetchApi(pdfQuery(url), {
+        const { res, json } = await fetchApi(pdfQuery(url, requestOptions), {
           signal: controller.signal
         })
         if (controller.signal.aborted) return
@@ -93,6 +85,7 @@ export const useFetchPdf = ({
       setIsLoading,
       setError,
       setPdfSrc,
-      setNerdStats
+      setNerdStats,
+      options
     ]
   )

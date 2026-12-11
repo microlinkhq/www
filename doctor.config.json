@@ -365,7 +365,8 @@
       },
       {
         "files": [
-          "src/components/pages/html-to-image/tool/output-bar.js"
+          "src/components/pages/html-to-image/tool/output-bar.js",
+          "src/components/patterns/OptionToggles/OptionToggles.js"
         ],
         "rules": [
           "react-doctor/control-has-associated-label"

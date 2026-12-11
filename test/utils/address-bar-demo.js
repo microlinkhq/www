@@ -4,7 +4,8 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { stubApiRequests } from './api-requests'
 import { mountInFakeDom } from './fake-dom'
 import { renderMarkup } from './render-markup'
-import { browserTab } from './browser-tabs'
+import { browserTab, openedRequest } from './browser-tabs'
+import { lastQuery, optionCheckbox, setOption } from './option-toggles'
 
 const LABEL = 'Saved example'
 const LONGEST_OLD_DELAY_MS = 120000
@@ -19,7 +20,8 @@ export const describeAddressBarDemo = ({
   result,
   scaledUrls,
   abortsOnUnmount,
-  assetErrors
+  assetErrors,
+  optionToggles = []
 }) =>
   describe(name, () => {
     let requests
@@ -151,6 +153,53 @@ export const describeAddressBarDemo = ({
           expect(last.url).toBe(url)
           expect(last.scale).toBe(scaledUrls.includes(url) ? '1.2' : null)
         }
+      })
+    }
+
+    for (const {
+      name: option,
+      query: [key, value]
+    } of optionToggles) {
+      test(`the ${option} option asks again for the shown URL`, async () => {
+        const startsChecked = page.props(optionCheckbox(page, option)).checked
+        await setOption(page, option, !startsChecked)
+        expect(requests.map(({ url }) => url)).toEqual([savedUrl])
+        expect(lastQuery()[key]).toBe(value)
+        expect(page.props(optionCheckbox(page, option)).checked).toBe(
+          !startsChecked
+        )
+      })
+
+      test(`the ${option} option sticks to the next URL and the globe`, async () => {
+        const startsChecked = page.props(optionCheckbox(page, option)).checked
+        await setOption(page, option, !startsChecked)
+        await page.focus(input())
+        await page.type(input(), OTHER_URL.replace('https://', ''))
+        await page.press(input(), 'Enter')
+        await page.wait(BLUR_MS)
+        expect(requests[0].signal.aborted).toBe(true)
+        expect(lastQuery()).toMatchObject({ [key]: value, url: OTHER_URL })
+        const [query] = globalThis.__fetchApi.mock.calls.at(-1)
+        expect(await openedRequest(page)).toBe(
+          `https://api.microlink.io?${query}`
+        )
+      })
+
+      test(`${option} set while a blurred draft waits reaches that draft`, async () => {
+        const startsChecked = page.props(optionCheckbox(page, option)).checked
+        await page.focus(input())
+        await page.type(input(), OTHER_URL.replace('https://', ''))
+        await page.blur(input())
+        await setOption(page, option, !startsChecked)
+        await page.wait(BLUR_MS)
+        expect(lastQuery()).toMatchObject({ [key]: value, url: OTHER_URL })
+      })
+
+      test(`setting ${option} back leaves it out of the request`, async () => {
+        const startsChecked = page.props(optionCheckbox(page, option)).checked
+        await setOption(page, option, !startsChecked)
+        await setOption(page, option, startsChecked)
+        expect(lastQuery()[key]).toBeUndefined()
       })
     }
 
