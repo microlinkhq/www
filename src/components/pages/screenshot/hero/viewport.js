@@ -86,6 +86,7 @@ export const Viewport = ({
   setError
 }) => {
   const errorModalRef = useRef(null)
+  const scrollerRef = useRef(null)
   useErrorModalFocus({ error, setError, errorModalRef })
 
   return (
@@ -97,7 +98,7 @@ export const Viewport = ({
       })}
     >
       <ImageScroller
-        key={imgKey}
+        ref={scrollerRef}
         $fullPage={isFullPage}
         {...(isFullPage && {
           role: 'region',
@@ -106,6 +107,7 @@ export const Viewport = ({
         })}
       >
         <ScreenshotImage
+          key={imgKey}
           $fullPage={isFullPage}
           $visible={imgVisible}
           src={screenshotSrc}
@@ -114,6 +116,7 @@ export const Viewport = ({
           loading='eager'
           fetchpriority='high'
           onLoad={() => {
+            scrollerRef.current.scrollTop = 0
             hasImageRef.current = true
             setImgVisible(true)
             clearLoadingForAwaitedAsset(

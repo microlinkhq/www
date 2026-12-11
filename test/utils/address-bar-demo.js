@@ -185,6 +185,16 @@ export const describeAddressBarDemo = ({
         )
       })
 
+      test(`${option} set while a blurred draft waits reaches that draft`, async () => {
+        const startsChecked = page.props(optionCheckbox(page, option)).checked
+        await page.focus(input())
+        await page.type(input(), OTHER_URL.replace('https://', ''))
+        await page.blur(input())
+        await setOption(page, option, !startsChecked)
+        await page.wait(BLUR_MS)
+        expect(lastQuery()).toMatchObject({ [key]: value, url: OTHER_URL })
+      })
+
       test(`setting ${option} back leaves it out of the request`, async () => {
         const startsChecked = page.props(optionCheckbox(page, option)).checked
         await setOption(page, option, !startsChecked)

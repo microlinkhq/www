@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { Hero } from '../../../../../../src/components/pages/screenshot/hero'
@@ -32,13 +32,14 @@ describeAddressBarDemo({
 
 describe('Screenshot hero full page option', () => {
   let page
+  let requests
 
   const fullPageRegion = () =>
     page.all(node => node.attributes['aria-label'] === 'Full page screenshot')
 
   beforeEach(async () => {
     vi.useFakeTimers()
-    stubApiRequests()
+    requests = stubApiRequests()
     page = await mountInFakeDom(<Hero onRequestTiming={() => {}} />, {
       window: { matchMedia: () => ({ matches: false }) }
     })
@@ -56,5 +57,20 @@ describe('Screenshot hero full page option', () => {
     expect(fullPageRegion()).toHaveLength(1)
     await setOption(page, 'fullPage', false)
     expect(fullPageRegion()).toHaveLength(0)
+  })
+
+  test('a new capture keeps the focused region and scrolls it to the top', async () => {
+    await setOption(page, 'fullPage', true)
+    const [region] = fullPageRegion()
+    region.scrollTop = 900
+    await act(async () =>
+      requests[0].succeed({
+        screenshot: { url: 'https://example.com/tall.png' }
+      })
+    )
+    const [image] = page.all(node => node.nodeName === 'IMG')
+    await act(async () => page.props(image).onLoad())
+    expect(fullPageRegion()).toEqual([region])
+    expect(region.scrollTop).toBe(0)
   })
 })

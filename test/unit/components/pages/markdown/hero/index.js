@@ -600,6 +600,18 @@ describe('markdown options', () => {
     expect(page.props(checkbox('toc')).disabled).toBe(false)
   })
 
+  test('an option set while a blurred draft waits reaches that draft', async () => {
+    await page.focus(input())
+    await page.type(input(), OTHER_URL)
+    await page.blur(input())
+    await toggle('links', false)
+    await page.wait(BLUR_MS)
+    expect(lastQuery()).toMatchObject({
+      'markdown.links': 'false',
+      url: OTHER_URL
+    })
+  })
+
   test('checking it again goes back to plain markdown', async () => {
     await toggle('toc', false)
     await toggle('toc', true)

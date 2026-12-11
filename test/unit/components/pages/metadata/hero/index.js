@@ -189,6 +189,15 @@ describe('metadata options', () => {
     expect(await openedRequest(page)).toBe(`https://api.microlink.io?${query}`)
   })
 
+  test('an option set while a blurred draft waits reaches that draft', async () => {
+    await page.focus(input())
+    await page.type(input(), OTHER_URL)
+    await page.blur(input())
+    await setOption(page, 'iframe', true)
+    await page.wait(BLUR_MS)
+    expect(lastQuery()).toMatchObject({ iframe: '', url: OTHER_URL })
+  })
+
   test('the code stays one metadata call with the chosen flags', async () => {
     await setOption(page, 'iframe', true)
     await page.click(browserTab(page, 'Headers'))

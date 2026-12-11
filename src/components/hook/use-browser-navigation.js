@@ -66,6 +66,10 @@ export const useBrowserNavigation = ({
   useEffect(() => {
     latestUrlRef.current = currentUrl
   }, [currentUrl])
+  const latestLoadRef = useRef(load)
+  useEffect(() => {
+    latestLoadRef.current = load
+  }, [load])
   const showsResponse = tabNeedsResponse(activeTab)
 
   const stopAttract = () => {
@@ -95,7 +99,7 @@ export const useBrowserNavigation = ({
     setHistory(entries => addToHistory(entries, normalized))
     setNavStack(nextStack)
     setNavIndex(nextStack.length - 1)
-    load(normalized, {
+    latestLoadRef.current(normalized, {
       track: true,
       needsResponseDetails: showsResponse,
       ...loadOptions
