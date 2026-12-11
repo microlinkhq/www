@@ -46,7 +46,9 @@ const DetailsPanel = styled(Box)`
 `
 
 const HeadersView = ({ headers }) => (
-  <ResponseHeaders rows={headerRows(headers)} />
+  <Box css={theme({ pt: 2, px: 3, pb: 3 })}>
+    <ResponseHeaders rows={headerRows(headers)} />
+  </Box>
 )
 
 const TimingView = ({ headers }) => <ServerTiming bars={timingBars(headers)} />
