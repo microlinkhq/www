@@ -8,7 +8,6 @@ import { extractNerdStats } from 'components/patterns/NerdStats/NerdStats'
 import { SavedLabel } from 'components/patterns/SavedLabel'
 import { trackEvent } from 'helpers/gtag'
 import { mqlCode } from 'helpers/mql-code'
-import { ApiFooter } from './ApiFooter'
 import { BrowserDetails } from './BrowserDetails'
 import { BrowserToolbar } from './BrowserToolbar'
 import { BrowserWindow } from './BrowserWindow'
@@ -96,7 +95,6 @@ export const PreviewBrowser = ({
           {...content}
         />
       </PreviewArea>
-      <ApiFooter apiUrl={apiUrl} product={product} />
     </BrowserWindow>
   )
 }

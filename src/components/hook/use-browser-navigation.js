@@ -8,14 +8,13 @@ import {
   toAddress,
   toNavigableUrl
 } from 'helpers/browser-address'
-import { API_FOOTER_CLASS } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { BROWSER_TAB, tabNeedsResponse } from 'helpers/browser-tabs'
 import { useAttractPulse } from './use-attract-pulse'
 import { useDemoUi } from './use-demo-ui'
 
 const BLUR_SUBMIT_DELAY_MS = 150
 
-const STAYS_FOCUSED_SELECTOR = `input, [role="listbox"], .${API_FOOTER_CLASS}`
+const STAYS_FOCUSED_SELECTOR = 'input, [role="listbox"]'
 
 export const useBrowserNavigation = ({
   firstUrl,

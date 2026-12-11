@@ -1,8 +1,6 @@
 import styled from 'styled-components'
 import { colors, shadows, theme } from 'theme'
 
-export const API_FOOTER_CLASS = 'browser-api-footer'
-
 export const BrowserWindow = styled('div')`
   ${theme({
     borderRadius: 5,
@@ -17,7 +15,7 @@ export const BrowserWindow = styled('div')`
   })};
   box-shadow: ${shadows[3]};
 
-  &:hover:not(:has(.${API_FOOTER_CLASS}:hover)) .address-bar {
+  &:hover .address-bar {
     background: ${colors.gray1};
     border-color: ${colors.black10};
     box-shadow: none;

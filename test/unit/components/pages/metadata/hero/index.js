@@ -5,7 +5,7 @@ import { Hero } from '../../../../../../src/components/pages/metadata/hero'
 import { SAVED_METADATA } from '../../../../../../src/helpers/saved-metadata'
 import { stubApiRequests } from '../../../../../utils/api-requests'
 import { mountInFakeDom } from '../../../../../utils/fake-dom'
-import { browserTab } from '../../../../../utils/browser-tabs'
+import { browserTab, openedRequest } from '../../../../../utils/browser-tabs'
 
 vi.mock('helpers/api-fetch', () => ({
   fetchApi: (...args) => globalThis.__fetchApi(...args)
@@ -79,9 +79,9 @@ describe('metadata hero', () => {
     expect(page.text()).toContain('Live title')
   })
 
-  test('the footer shows the encoded API URL it copies', async () => {
+  test('the globe opens the encoded API URL', async () => {
     await enter(OTHER_URL)
-    expect(page.text()).toContain(
+    expect(await openedRequest(page)).toBe(
       `https://api.microlink.io?url=${encodeURIComponent(
         OTHER_URL
       )}&palette&video&audio`

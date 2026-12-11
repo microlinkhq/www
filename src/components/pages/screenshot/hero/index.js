@@ -4,7 +4,6 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { useSavedResult } from 'components/hook/use-saved-result'
-import { ApiFooter } from 'components/patterns/BrowserToolbar/ApiFooter'
 import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { HERO_LAYOUT } from '../shared'
@@ -137,7 +136,6 @@ export const Hero = function Hero ({
                 error={error}
                 setError={setError}
               />
-              <ApiFooter apiUrl={apiUrl} product='screenshot' />
             </BrowserWindow>
           </Box>
         </Flex>

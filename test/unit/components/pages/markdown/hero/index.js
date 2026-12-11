@@ -3,16 +3,12 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { Hero } from '../../../../../../src/components/pages/markdown/hero'
 import { SAVED_EXAMPLE } from '../../../../../../src/components/pages/markdown/saved-example'
-import {
-  countWords,
-  estimateTokens,
-  formatCompactNumber
-} from '../../../../../../src/components/pages/markdown/shared'
 import { stubApiRequests } from '../../../../../utils/api-requests'
 import { mountInFakeDom } from '../../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../../utils/render-markup'
 import {
   browserTab,
+  openedRequest,
   selectedBrowserTab
 } from '../../../../../utils/browser-tabs'
 
@@ -107,15 +103,11 @@ describe('before the visitor does anything', () => {
     expect(pane().trimEnd()).toBe(SAVED_TEXT)
   })
 
-  test('serves the excerpt, its counts and its label in the first HTML', () => {
+  test('serves the excerpt and its label in the first HTML', () => {
     const html = renderMarkup(<Hero onRequestTiming={onRequestTiming} />)
     expect(html).toContain(SAVED_HEADING)
     expect(html).toContain(SAVED_TEXT.split('\n').at(-1))
     expect(html).toContain(LABEL)
-    expect(html.replace(/<!-- -->/g, '')).toContain(
-      `Excerpt: ${formatCompactNumber(countWords(SAVED_TEXT))} words · ` +
-        `${formatCompactNumber(estimateTokens(SAVED_TEXT))} tokens`
-    )
     expect(html).not.toContain('role="alert"')
     expect(html).not.toContain('role="status"')
     expect(html).not.toContain('request limit')
@@ -217,9 +209,20 @@ describe('actions that call the API once', () => {
     await settle(() => requests[0].succeed({ markdown: 'live text' }))
     expect(pane().trimEnd()).toBe('live text')
     expect(page.text()).not.toContain(LABEL)
-    expect(page.text()).toContain('2 words · 3 tokens')
-    expect(page.text()).not.toContain('Excerpt:')
     expect(onRequestTiming).toHaveBeenCalledTimes(1)
+  })
+
+  test('the request and the globe use the API markdown parameter', async () => {
+    await page.focus(input())
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    const [query] = globalThis.__fetchApi.mock.calls[0]
+    expect(Object.fromEntries(new URLSearchParams(query))).toEqual({
+      markdown: '',
+      meta: 'false',
+      url: SAVED_EXAMPLE.url
+    })
+    expect(await openedRequest(page)).toBe(`https://api.microlink.io?${query}`)
   })
 
   test('a live answer equal to the excerpt still drops the label', async () => {
@@ -482,7 +485,6 @@ describe('when a request the visitor made fails', () => {
     expect(page.byLabel('Error')).toBeDefined()
     await page.click(page.byLabel('Dismiss error'))
     expect(pane().trimEnd()).toBe('live text')
-    expect(page.text()).toContain('2 words · 3 tokens')
     expect(page.text()).not.toContain(LABEL)
   })
 

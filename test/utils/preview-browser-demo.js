@@ -137,8 +137,6 @@ export const describePreviewBrowserDemo = ({ name, render, pathname, saved }) =>
       )
       await page.wait(1000)
       const encoded = `url=${encodeURIComponent(OTHER_URL)}`
-      expect(page.text()).toContain(encoded)
-      expect(page.text()).not.toContain(`url=${OTHER_URL}`)
       await page.click(page.byLabel('Copy API URL'))
       expect(copied).toEqual([`https://api.microlink.io?${encoded}`])
     })

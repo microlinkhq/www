@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { useSavedResult } from 'components/hook/use-saved-result'
-import { ApiFooter } from 'components/patterns/BrowserToolbar/ApiFooter'
 import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { SAVED_EXAMPLE } from '../saved-example'
@@ -73,7 +72,6 @@ export const PdfBrowser = ({ onRequestTiming }) => {
         error={error}
         setError={setError}
       />
-      <ApiFooter apiUrl={apiUrl} product='pdf' />
     </BrowserWindow>
   )
 }

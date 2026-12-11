@@ -5,7 +5,7 @@ import { PdfBrowser } from '../../../../../../src/components/pages/pdf/hero/pdf-
 import { SCALED_URLS } from '../../../../../../src/components/pages/pdf/hero/history'
 import { stubApiRequests } from '../../../../../utils/api-requests'
 import { mountInFakeDom } from '../../../../../utils/fake-dom'
-import { browserTab } from '../../../../../utils/browser-tabs'
+import { browserTab, openedRequest } from '../../../../../utils/browser-tabs'
 
 vi.mock('helpers/api-fetch', () => ({
   fetchApi: (...args) => globalThis.__fetchApi(...args)
@@ -30,9 +30,6 @@ let requests
 let page
 
 const input = () => page.byLabel('Browser address bar')
-const footer = () =>
-  page.all(node => node.attributes.class?.includes('browser-api-footer'))[0]
-    .textContent
 const dialogs = () => page.all(node => node.attributes.role === 'dialog')
 
 const enter = async url => {
@@ -57,10 +54,10 @@ afterEach(async () => {
 })
 
 describe('PdfBrowser', () => {
-  test('the footer copies the same scaled query the request sends', async () => {
+  test('the globe opens the same scaled query the request sends', async () => {
     await enter(SCALED_URL)
     expect(requests.at(-1).scale).toBe('1.2')
-    expect(footer()).toContain(
+    expect(await openedRequest(page)).toBe(
       `https://api.microlink.io?url=${encodeURIComponent(
         SCALED_URL
       )}&pdf&scale=1.2`

@@ -3,7 +3,6 @@ import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { useSavedResult } from 'components/hook/use-saved-result'
-import { ApiFooter } from 'components/patterns/BrowserToolbar/ApiFooter'
 import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { Viewport } from './viewport'
@@ -106,7 +105,6 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
           setError={setError}
           errorModalRef={errorModalRef}
         />
-        <ApiFooter apiUrl={apiUrl} product='screenshot' />
       </BrowserWindow>
     </Box>
   )

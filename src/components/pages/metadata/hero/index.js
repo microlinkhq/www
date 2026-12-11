@@ -3,7 +3,6 @@ import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
-import { ApiFooter } from 'components/patterns/BrowserToolbar/ApiFooter'
 import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { FIRST_URL, HERO_LAYOUT } from '../shared'
@@ -124,7 +123,6 @@ export const Hero = function Hero ({
                 error={error}
                 setError={setError}
               />
-              <ApiFooter apiUrl={apiUrl} product='metadata' />
             </BrowserWindow>
           </Box>
         </Flex>

@@ -5,13 +5,15 @@ import Flex from 'components/elements/Flex'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
-import { stripProtocol } from 'helpers/strip-protocol'
 import { HERO_LAYOUT } from '../shared'
 import { SAVED_EXAMPLE } from '../saved-example'
-import { Footer } from './footer'
 import { HeroIntro } from './intro'
 import { Viewport } from './viewport'
-import { markdownSnippets, useFetchMarkdown } from './use-fetch-markdown'
+import {
+  markdownQuery,
+  markdownSnippets,
+  useFetchMarkdown
+} from './use-fetch-markdown'
 import { useStreamedContent } from './use-streamed-content'
 
 const DEFAULT_HISTORY = [
@@ -55,9 +57,7 @@ export const Hero = function Hero ({
     () => markdownSnippets(browser.currentUrl),
     [browser.currentUrl]
   )
-  const apiUrl = `https://markdown.microlink.io/${stripProtocol(
-    browser.currentUrl
-  )}`
+  const apiUrl = `https://api.microlink.io?${markdownQuery(browser.currentUrl)}`
 
   return (
     <Flex
@@ -121,11 +121,6 @@ export const Hero = function Hero ({
                 nerdResponse={output.nerdResponse}
                 error={error}
                 setError={setError}
-              />
-              <Footer
-                apiUrl={apiUrl}
-                displayedContent={displayedContent}
-                isSaved={isSaved}
               />
             </BrowserWindow>
           </Box>

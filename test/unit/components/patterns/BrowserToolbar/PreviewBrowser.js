@@ -3,7 +3,11 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { PreviewBrowser } from '../../../../../src/components/patterns/BrowserToolbar/PreviewBrowser'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
-import { browserTab, selectedBrowserTab } from '../../../../utils/browser-tabs'
+import {
+  browserTab,
+  openedRequest,
+  selectedBrowserTab
+} from '../../../../utils/browser-tabs'
 
 const SAVED = { url: 'https://saved.example/', title: 'Saved title' }
 const BLUR_MS = 200
@@ -40,9 +44,6 @@ const mount = async (props = {}) => {
 }
 
 const input = () => page.byLabel('Browser address bar')
-const footer = () =>
-  page.all(node => node.attributes.class?.includes('browser-api-footer'))[0]
-    .textContent
 
 afterEach(async () => {
   await page.unmount()
@@ -55,7 +56,7 @@ describe('PreviewBrowser', () => {
   test('starts on the saved URL with no request', async () => {
     const { onSubmit } = await mount()
     expect(`https://${input().value}`).toBe(SAVED.url)
-    expect(footer()).toContain(
+    expect(await openedRequest(page)).toBe(
       `https://api.microlink.io?url=${encodeURIComponent(SAVED.url)}`
     )
     expect(page.text()).toContain('Saved example')
@@ -96,7 +97,7 @@ describe('PreviewBrowser', () => {
     deepLinkQuery = { url: 'github.com' }
     const { onSubmit } = await mount()
     expect(input().value).toBe('github.com')
-    expect(footer()).toContain(
+    expect(await openedRequest(page)).toContain(
       `url=${encodeURIComponent('https://github.com')}`
     )
     expect(page.byLabel('Go back').attributes.disabled).toBeDefined()
@@ -141,13 +142,6 @@ describe('PreviewBrowser', () => {
       expect(page.byLabel('Go back').attributes.disabled).toBeDefined()
     }
   )
-
-  test('the footer shows the URL that ran, not the draft', async () => {
-    await mount()
-    await typeDraft('example.com/draft')
-    expect(footer()).toContain(encodeURIComponent(SAVED.url))
-    expect(footer()).not.toContain('draft')
-  })
 
   test('back and forward load the URL they show', async () => {
     vi.useFakeTimers()
@@ -490,21 +484,16 @@ describe('PreviewBrowser', () => {
     expect(page.text()).toContain('HIT')
   })
 
-  test('a click in the window closes the history, a click on the footer keeps it', async () => {
+  test('a click in the window closes the history, a click in it keeps it', async () => {
     await mount()
     const listbox = () => page.all(node => node.attributes.role === 'listbox')
     const ancestors = node =>
       node ? [node, ...ancestors(node.parentNode)] : []
     const frame = ancestors(input()).find(node => page.props(node).onClick)
-    const footerNode = page.all(node =>
-      node.attributes.class?.includes('browser-api-footer')
-    )[0]
     const clickOn = target =>
       act(async () => page.props(frame).onClick({ target }))
 
     await page.focus(input())
-    expect(listbox()).toHaveLength(1)
-    await clickOn(footerNode)
     expect(listbox()).toHaveLength(1)
     await clickOn(input())
     expect(listbox()).toHaveLength(1)
