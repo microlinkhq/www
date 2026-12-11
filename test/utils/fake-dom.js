@@ -98,9 +98,16 @@ class FakeNode {
 
   removeEventListener () {}
 
-  querySelector () {
-    return null
+  querySelector (selector) {
+    const matchers = selector.split(',').map(attributeMatcher)
+    return (
+      descendants(this)
+        .slice(1)
+        .find(node => matchers.some(matches => matches(node))) ?? null
+    )
   }
+
+  scrollTo () {}
 
   setSelectionRange () {}
 
@@ -131,6 +138,15 @@ const createDocument = () => {
     createTextNode: text => new FakeNode('#text', document, text)
   }
   return document
+}
+
+const ATTRIBUTE_SELECTOR = /^\s*\[([\w-]+)="([^"]*)"\]\s*$/
+
+const attributeMatcher = selector => {
+  const match = selector.match(ATTRIBUTE_SELECTOR)
+  if (!match) throw new Error(`fake DOM cannot match the selector ${selector}`)
+  const [, name, value] = match
+  return node => node.attributes?.[name] === value
 }
 
 const descendants = node => [

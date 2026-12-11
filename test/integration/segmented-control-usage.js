@@ -6,16 +6,6 @@ const OWNER = 'src/components/elements/SegmentedControl/'
 const SWITCHER_ROLE =
   /\brole['"]?\s*[:=,]\s*\{?[^}\n]*?['"`](tablist|radiogroup)['"`]/
 
-const NOT_YET_MIGRATED = [
-  'src/components/pages/editor/chrome.js',
-  'src/components/pages/editor/results-views.js',
-  'src/components/pages/embed-url/EmbedTool.js',
-  'src/components/pages/embed/InteractiveExample.js',
-  'src/components/pages/search/Playground.js',
-  'src/components/patterns/UseCaseSwitcher/index.js',
-  'src/pages/link-preview.js'
-]
-
 const drawsOwnSwitcher = source => SWITCHER_ROLE.test(source)
 
 const filesDrawingOwnSwitcher = () =>
@@ -26,8 +16,8 @@ const filesDrawingOwnSwitcher = () =>
     .sort()
 
 describe('segmented control usage', () => {
-  test('only files not yet migrated draw their own tab bar or radio group', () => {
-    expect(filesDrawingOwnSwitcher()).toEqual([...NOT_YET_MIGRATED].sort())
+  test('no file outside SegmentedControl draws its own tab bar or radio group', () => {
+    expect(filesDrawingOwnSwitcher()).toEqual([])
   })
 
   test.each([

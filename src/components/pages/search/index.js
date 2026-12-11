@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { borders, colors, layout, radii, theme, transition } from 'theme'
+import { borders, colors, layout, theme, transition } from 'theme'
 
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -391,45 +391,6 @@ export const VerticalExampleOption = styled('button').withConfig({
   &:focus-visible {
     outline: ${borders[2]} ${colors.link};
     outline-offset: -2px;
-  }
-`
-
-export const VerticalOutputTab = styled('button').withConfig({
-  shouldForwardProp: prop => prop !== '$active'
-})`
-  ${theme({
-    appearance: 'none',
-    px: 2,
-    py: 1,
-    fontFamily: 'mono',
-    fontSize: 0,
-    fontWeight: 'bold',
-    borderRadius: 4,
-    letterSpacing: 0,
-    lineHeight: 1,
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 1,
-    cursor: 'pointer'
-  })};
-  background: ${({ $active }) => ($active ? colors.black : 'transparent')};
-  color: ${({ $active }) => ($active ? colors.white : colors.black70)};
-  border: ${borders[1]}
-    ${({ $active }) => ($active ? colors.black : colors.black10)};
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: background ${transition.short}, color ${transition.short},
-    border-color ${transition.short};
-
-  &:hover {
-    color: ${({ $active }) => ($active ? colors.white : colors.black)};
-    border-color: ${({ $active }) => ($active ? colors.black : colors.black40)};
-  }
-
-  &:focus-visible {
-    outline: ${borders[2]} ${colors.black40};
-    outline-offset: ${radii[1]};
   }
 `
 

@@ -6,6 +6,7 @@ import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import Spinner from 'components/elements/Spinner'
 import Dot from 'components/elements/Dot/Dot'
+import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 import JsonView from 'components/elements/JsonView/JsonView'
 import ServerTiming from 'components/patterns/ServerTiming/ServerTiming'
 import { parseServerTiming } from 'helpers/server-timing'
@@ -20,17 +21,19 @@ import {
   Kbd,
   LOG_ORDER,
   LogRow,
-  ResultTabs,
   SyntaxHighlight,
   toPayload
 } from './results-views'
 
 const TABS = [
-  { id: 'output', label: 'Output' },
-  { id: 'trace', label: 'Trace' },
-  { id: 'timing', label: 'Timing' },
-  { id: 'logs', label: 'Logs' }
+  { value: 'output', label: 'Output' },
+  { value: 'trace', label: 'Trace' },
+  { value: 'timing', label: 'Timing' },
+  { value: 'logs', label: 'Logs' }
 ]
+
+export const resultTabId = value => `${value}-tab`
+export const resultPanelId = value => `${value}-panel`
 
 const COPY_ARIA_LABEL = {
   output: 'Copy output',
@@ -167,7 +170,14 @@ const Results = ({
   return (
     <Pane>
       <PaneBar>
-        <ResultTabs tabs={TABS} active={tab} onChange={setTab} />
+        <SegmentedTabs
+          label='Result'
+          options={TABS}
+          value={tab}
+          onChange={setTab}
+          tabId={resultTabId}
+          panelId={resultPanelId}
+        />
         {(status === 'success' || status === 'error') && (
           <Flex
             css={theme({
@@ -191,8 +201,8 @@ const Results = ({
       <PaneBody>
         <Box
           role='tabpanel'
-          id={`${tab}-panel`}
-          aria-labelledby={`${tab}-tab`}
+          id={resultPanelId(tab)}
+          aria-labelledby={resultTabId(tab)}
           css={theme({ height: '100%', overflow: 'auto' })}
         >
           <ResultBody

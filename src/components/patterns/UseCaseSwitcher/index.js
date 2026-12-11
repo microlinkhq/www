@@ -1,5 +1,5 @@
 import { breakpoints, colors, theme, touchTargets, transition } from 'theme'
-import React, { useRef, useState, useSyncExternalStore } from 'react'
+import React, { useState, useSyncExternalStore } from 'react'
 import styled, { css } from 'styled-components'
 import { ChevronDown } from 'lucide-react'
 
@@ -7,6 +7,7 @@ import Box from 'components/elements/Box'
 import CodeEditor from 'components/elements/CodeEditor/CodeEditor'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
+import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 
 import {
   EXAMPLE_TITLE_STYLE,
@@ -32,68 +33,50 @@ const useIsDesktop = () =>
     getDesktopServerSnapshot
   )
 
-const TabIcon = styled(Flex)(
-  theme({
-    width: '32px',
-    height: '32px',
-    borderRadius: 2,
-    bg: 'pinky',
-    color: 'secondary',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexShrink: 0
-  }),
-  css`
+const TabIcon = styled(Flex)
+  .withConfig({
+    shouldForwardProp: prop => !['$active'].includes(prop)
+  })
+  .attrs({ as: 'span' })(
+    ({ $active }) =>
+      theme({
+        width: '32px',
+        height: '32px',
+        borderRadius: 2,
+        bg: $active ? 'secondary' : 'pinky',
+        color: $active ? 'white' : 'secondary',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexShrink: 0
+      }),
+    css`
     transition: background-color ${transition.medium},
       color ${transition.medium};
-  `
-)
 
-const TabButton = styled('button')(
-  theme({
-    appearance: 'none',
-    display: 'flex',
-    alignItems: 'center',
-    gap: 3,
-    width: '100%',
-    textAlign: 'left',
-    cursor: 'pointer',
-    bg: 'white',
-    border: 1,
-    borderColor: 'gray2',
-    borderRadius: 3,
-    p: 3,
-    m: 0,
-    color: 'inherit',
-    fontFamily: 'sans',
-    touchAction: 'manipulation'
-  }),
-  css`
-    transition: border-color ${transition.medium},
-      background-color ${transition.medium}, box-shadow ${transition.medium};
-
-    &[aria-selected='true'] {
-      border-color: ${colors.secondary};
-      background-color: ${colors.pinkest};
-      box-shadow: inset 0 0 0 1px ${colors.secondary};
-    }
-
-    &[aria-selected='true'] ${TabIcon} {
-      background-color: ${colors.secondary};
-      color: ${colors.white};
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      &:hover:not([aria-selected='true']) {
-        border-color: ${colors.gray4};
-      }
-    }
-
-    &:focus-visible {
-      ${SECONDARY_FOCUS_RING}
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   `
-)
+  )
+
+const TabTitle = styled(Text).attrs({ as: 'span' })(EXAMPLE_TITLE_STYLE)
+
+export const useCaseTabId = (baseId, index) => `${baseId}-tab-${index}`
+export const useCasePanelId = baseId => `${baseId}-panel`
+
+export const useCaseOptions = (panels, activeIndex) =>
+  panels.map((panel, index) => {
+    const Icon = panel.icon
+    return {
+      value: index,
+      icon: Icon && (
+        <TabIcon aria-hidden='true' $active={index === activeIndex}>
+          <Icon size={16} />
+        </TabIcon>
+      ),
+      label: <TabTitle>{panel.title}</TabTitle>
+    }
+  })
 
 const PanelDescription = styled(Text)(
   theme({
@@ -144,7 +127,6 @@ const UseCaseSwitcher = ({
   selectLabel = 'Choose a use case',
   tablistLabel = 'Use cases'
 }) => {
-  const tabRefs = useRef([])
   const [selectedIndex, setSelectedIndex] = useState(0)
   const isDesktop = useIsDesktop()
   const activeIndex = panels.length
@@ -153,28 +135,6 @@ const UseCaseSwitcher = ({
   const active = panels[activeIndex]
 
   if (!panels.length || !active) return null
-
-  const selectIndex = (index, { focus } = {}) => {
-    if (index < 0 || index >= panels.length) return
-    setSelectedIndex(index)
-    if (focus) tabRefs.current[index]?.focus()
-  }
-
-  const onKeyDown = (event, index) => {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
-      event.preventDefault()
-      selectIndex((index + 1) % panels.length, { focus: true })
-    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
-      event.preventDefault()
-      selectIndex((index - 1 + panels.length) % panels.length, { focus: true })
-    } else if (event.key === 'Home') {
-      event.preventDefault()
-      selectIndex(0, { focus: true })
-    } else if (event.key === 'End') {
-      event.preventDefault()
-      selectIndex(panels.length - 1, { focus: true })
-    }
-  }
 
   return (
     <Box
@@ -231,52 +191,29 @@ const UseCaseSwitcher = ({
         </Box>
       </Box>
 
-      <Flex
-        role='tablist'
-        aria-orientation='vertical'
-        aria-label={tablistLabel}
+      <Box
         css={theme({
-          display: ['none', 'none', 'flex', 'flex'],
-          flexDirection: 'column',
-          gap: 2,
+          display: ['none', 'none', 'block', 'block'],
           minWidth: 0
         })}
       >
-        {panels.map((panel, index) => {
-          const selected = index === activeIndex
-          const Icon = panel.icon
-          return (
-            <TabButton
-              key={panel.id}
-              id={`${baseId}-tab-${panel.id}`}
-              ref={node => {
-                tabRefs.current[index] = node
-              }}
-              type='button'
-              role='tab'
-              aria-selected={selected}
-              aria-controls={
-                selected ? `${baseId}-panel-${panel.id}` : undefined
-              }
-              tabIndex={selected ? 0 : -1}
-              onClick={() => selectIndex(index)}
-              onKeyDown={event => onKeyDown(event, index)}
-            >
-              {Icon && (
-                <TabIcon aria-hidden='true'>
-                  <Icon size={16} />
-                </TabIcon>
-              )}
-              <Text css={EXAMPLE_TITLE_STYLE}>{panel.title}</Text>
-            </TabButton>
-          )
-        })}
-      </Flex>
+        <SegmentedTabs
+          look='cards'
+          label={tablistLabel}
+          options={useCaseOptions(panels, activeIndex)}
+          value={activeIndex}
+          onChange={setSelectedIndex}
+          tabId={index => useCaseTabId(baseId, index)}
+          panelId={() => useCasePanelId(baseId)}
+        />
+      </Box>
 
       <Box
         role={isDesktop ? 'tabpanel' : 'region'}
-        id={`${baseId}-panel-${active.id}`}
-        aria-labelledby={isDesktop ? `${baseId}-tab-${active.id}` : undefined}
+        id={useCasePanelId(baseId)}
+        aria-labelledby={
+          isDesktop ? useCaseTabId(baseId, activeIndex) : undefined
+        }
         aria-label={active.title}
         css={theme({
           minWidth: 0,

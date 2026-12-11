@@ -28,6 +28,7 @@ import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
+import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 
 import { CallToAction as FreeKeyCallToAction } from 'components/patterns/CallToAction'
 import { SignupLink } from 'components/patterns/SignupLink'
@@ -59,7 +60,7 @@ const ACCENT = '#3e55ff'
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 
-const CHIP_GROUPS = [
+export const CHIP_GROUPS = [
   { id: 'hero', label: 'Hero', variantIds: ['hero'] },
   { id: 'inline', label: 'Inline', variantIds: ['oneline', 'twitter'] },
   {
@@ -71,6 +72,13 @@ const CHIP_GROUPS = [
   { id: 'tweet', label: 'Tweet', variantIds: ['tweet'] }
 ]
 
+export const CHIP_SCROLLABLE = true
+
+export const CHIP_OPTIONS = CHIP_GROUPS.map(({ id, label }) => ({
+  value: id,
+  label
+}))
+
 const HeroVariantBar = styled(Flex)`
   ${theme({
     width: '100%',
@@ -78,44 +86,11 @@ const HeroVariantBar = styled(Flex)`
     pt: 2,
     pb: 2,
     bg: 'white',
-    gap: 1,
     alignItems: 'center',
-    flexWrap: 'wrap',
     justifyContent: 'center',
     borderBottom: 1,
     borderBottomColor: 'black05'
   })};
-`
-
-const VariantButton = styled('button')`
-  ${theme({
-    px: 2,
-    py: 1,
-    fontFamily: 'mono',
-    fontSize: 0,
-    fontWeight: 'bold',
-    borderRadius: 4
-  })};
-  background: ${({ $active }) => ($active ? colors.black : 'transparent')};
-  color: ${({ $active }) => ($active ? colors.white : colors.black70)};
-  border: ${borders[1]}
-    ${({ $active }) => ($active ? colors.black : colors.black10)};
-  cursor: pointer;
-  letter-spacing: 0;
-  transition: background ${transition.short}, color ${transition.short},
-    border-color ${transition.short};
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-
-  &:hover {
-    color: ${({ $active }) => ($active ? colors.white : colors.black)};
-    border-color: ${({ $active }) => ($active ? colors.black : colors.black40)};
-  }
-
-  &:focus-visible {
-    outline: ${borders[2]} ${colors.black40};
-    outline-offset: ${radii[1]};
-  }
 `
 
 const HeroPreviewBody = styled(Box)`
@@ -589,22 +564,14 @@ const CapabilityTool = ({
       onSubmit={onSubmit}
       product='link-preview'
       header={
-        <HeroVariantBar role='radiogroup' aria-label='Pick a preview style'>
-          {CHIP_GROUPS.map(group => {
-            const isActive = group.id === chipId
-            return (
-              <VariantButton
-                key={group.id}
-                type='button'
-                role='radio'
-                aria-checked={isActive}
-                $active={isActive}
-                onClick={() => onChipChange(group.id)}
-              >
-                {group.label}
-              </VariantButton>
-            )
-          })}
+        <HeroVariantBar>
+          <SegmentedControl
+            name='Pick a preview style'
+            options={CHIP_OPTIONS}
+            value={chipId}
+            onChange={onChipChange}
+            scrollable={CHIP_SCROLLABLE}
+          />
         </HeroVariantBar>
       }
     >

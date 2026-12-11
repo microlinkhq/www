@@ -20,6 +20,7 @@ import Box from 'components/elements/Box'
 import CodeEditor from 'components/elements/CodeEditor/CodeEditor'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
+import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 
 import GOOGLE_EXAMPLES from 'data/google-examples'
 import {
@@ -40,7 +41,6 @@ import {
   VerticalExampleOption,
   VerticalExampleOptionIcon,
   VerticalExamplePanel,
-  VerticalOutputTab,
   VerticalPreviewContent,
   VerticalResultList,
   VerticalTabButton,
@@ -51,10 +51,13 @@ import VerticalTablist from './VerticalTablist'
 
 import { HeroResultCard } from './ResultCards'
 
-const VERTICAL_OUTPUT_TABS = [
-  { id: 'json', label: 'JSON' },
-  { id: 'preview', label: 'Preview' }
+export const VERTICAL_OUTPUT_TABS = [
+  { value: 'json', label: 'JSON' },
+  { value: 'preview', label: 'Preview' }
 ]
+
+export const outputTabId = value => `vertical-output-tab-${value}`
+export const outputPanelId = value => `vertical-output-panel-${value}`
 
 const SURFACE_ICONS = {
   search: Search,
@@ -224,8 +227,7 @@ const PlaygroundOutputPanels = ({
   activeVerticalPayload,
   activeVerticalPreview,
   activeOutputTab,
-  setActiveOutputTab,
-  handleOutputTabKeyDown
+  setActiveOutputTab
 }) => (
   <Flex
     css={theme({
@@ -290,14 +292,10 @@ const PlaygroundOutputPanels = ({
       })}
     >
       <Flex
-        role='tablist'
-        aria-label='Output format'
         css={theme({
           width: '100%',
           alignItems: 'center',
           justifyContent: 'flex-start',
-          gap: 2,
-          bg: 'transparent',
           borderBottom: 1,
           borderBottomColor: 'black10',
           px: [3, 3, 4, 4],
@@ -305,32 +303,21 @@ const PlaygroundOutputPanels = ({
           flexShrink: 0
         })}
       >
-        {VERTICAL_OUTPUT_TABS.map((tab, index) => {
-          const isActive = activeOutputTab === tab.id
-          return (
-            <VerticalOutputTab
-              key={tab.id}
-              id={`vertical-output-tab-${tab.id}`}
-              type='button'
-              role='tab'
-              $active={isActive}
-              aria-selected={isActive}
-              aria-controls={`vertical-output-panel-${tab.id}`}
-              tabIndex={isActive ? 0 : -1}
-              onClick={() => setActiveOutputTab(tab.id)}
-              onKeyDown={event => handleOutputTabKeyDown(event, index)}
-            >
-              {tab.label}
-            </VerticalOutputTab>
-          )
-        })}
+        <SegmentedTabs
+          label='Output format'
+          options={VERTICAL_OUTPUT_TABS}
+          value={activeOutputTab}
+          onChange={setActiveOutputTab}
+          tabId={outputTabId}
+          panelId={outputPanelId}
+        />
       </Flex>
 
       {activeOutputTab === 'json' && (
         <Flex
-          id='vertical-output-panel-json'
+          id={outputPanelId('json')}
           role='tabpanel'
-          aria-labelledby='vertical-output-tab-json'
+          aria-labelledby={outputTabId('json')}
           css={theme({
             flexDirection: 'column',
             flex: 1,
@@ -368,9 +355,9 @@ const PlaygroundOutputPanels = ({
 
       {activeOutputTab === 'preview' && (
         <Flex
-          id='vertical-output-panel-preview'
+          id={outputPanelId('preview')}
           role='tabpanel'
-          aria-labelledby='vertical-output-tab-preview'
+          aria-labelledby={outputTabId('preview')}
           css={theme({
             flexDirection: 'column',
             height: ['auto', 'auto', 'auto', 0],
@@ -450,16 +437,6 @@ const Playground = () => {
         items: GOOGLE_VERTICALS,
         onSelect: setActiveVerticalId,
         focusTab: id => focusElement(`google-vertical-chip-${id}`)
-      }),
-    []
-  )
-
-  const handleOutputTabKeyDown = useMemo(
-    () =>
-      createTablistKeyHandler({
-        items: VERTICAL_OUTPUT_TABS,
-        onSelect: setActiveOutputTab,
-        focusTab: id => focusElement(`vertical-output-tab-${id}`)
       }),
     []
   )
@@ -547,7 +524,6 @@ const Playground = () => {
             activeVerticalPreview={activeVerticalPreview}
             activeOutputTab={activeOutputTab}
             setActiveOutputTab={setActiveOutputTab}
-            handleOutputTabKeyDown={handleOutputTabKeyDown}
           />
         </VerticalExampleGrid>
       </VerticalExampleShell>

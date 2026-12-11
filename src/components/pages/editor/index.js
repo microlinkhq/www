@@ -12,7 +12,7 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 
-import FileBar from './chrome'
+import FileBar, { EDITOR_FILE_PANEL_ID, fileTabId } from './chrome'
 import {
   DEFAULT_EXAMPLE,
   DEFAULT_FILES,
@@ -221,19 +221,26 @@ const Editor = () => {
           isRunning={status === 'running'}
         />
         <PaneBody>
-          {mounted && (
-            <Suspense fallback={null}>
-              <MonacoEditor
-                files={files}
-                activeFile={activeFile}
-                onFilesChange={onFileChange}
-                onEvaluate={evaluate}
-                onReady={api => {
-                  editorApi.current = api
-                }}
-              />
-            </Suspense>
-          )}
+          <Box
+            role='tabpanel'
+            id={EDITOR_FILE_PANEL_ID}
+            aria-labelledby={fileTabId(activeFile)}
+            css={theme({ height: '100%' })}
+          >
+            {mounted && (
+              <Suspense fallback={null}>
+                <MonacoEditor
+                  files={files}
+                  activeFile={activeFile}
+                  onFilesChange={onFileChange}
+                  onEvaluate={evaluate}
+                  onReady={api => {
+                    editorApi.current = api
+                  }}
+                />
+              </Suspense>
+            )}
+          </Box>
         </PaneBody>
         <PaneFooter>
           <Templates
