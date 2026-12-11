@@ -184,15 +184,15 @@ const getFieldList = (meta, filter) => {
 }
 
 const translateToSdkCalls = ({ sdkMethod, ...options }) => {
-  if (sdkMethod === 'metadata') {
-    const { apiKey, binding, ...opts } = options
-    return [{ method: 'metadata', binding: 'data', opts }]
-  }
   const { apiKey, meta, filter, embed, ...rest } = options
   const fieldList = getFieldList(meta, filter)
 
   if (rest.headers !== null && typeof rest.headers === 'object') {
     rest.headers = toForwardedHeaders(rest.headers)
+  }
+
+  if (sdkMethod === 'metadata') {
+    return [{ method: 'metadata', binding: 'data', opts: rest }]
   }
 
   if (rest.screenshot && rest.pdf) {

@@ -46,6 +46,17 @@ const FULL_PAGE_IMAGE = {
   display: 'block'
 }
 
+const ImageScroller = styled('div')`
+  ${({ $fullPage }) =>
+    theme({
+      position: 'absolute',
+      inset: 0,
+      overflowX: 'hidden',
+      overflowY: $fullPage ? 'auto' : 'hidden',
+      overscrollBehavior: 'contain'
+    })}
+`
+
 export const Viewport = ({
   imgKey,
   screenshotSrc,
@@ -72,41 +83,48 @@ export const Viewport = ({
       css={theme({
         position: 'relative',
         aspectRatio: '16/10',
-        overflowX: 'hidden',
-        overflowY: isFullPage ? 'auto' : 'hidden',
-        overscrollBehavior: 'contain'
+        overflow: 'hidden'
       })}
     >
-      <img
+      <ImageScroller
         key={imgKey}
-        src={screenshotSrc}
-        alt='Website screenshot'
-        decoding='async'
-        loading='eager'
-        fetchpriority='high'
-        onLoad={() => {
-          hasImageRef.current = true
-          setImgVisible(true)
-          clearLoadingForAwaitedAsset(
-            awaitingSrcRef,
-            screenshotSrc,
-            setIsLoading
-          )
-        }}
-        onError={() =>
-          clearLoadingForAwaitedAsset(
-            awaitingSrcRef,
-            screenshotSrc,
-            setIsLoading
-          )}
-        css={[
-          theme(isFullPage ? FULL_PAGE_IMAGE : VIEWPORT_IMAGE),
-          {
-            filter: imgVisible ? 'blur(0px)' : 'blur(6px)',
-            transition: 'filter 0.5s ease'
-          }
-        ]}
-      />
+        $fullPage={isFullPage}
+        {...(isFullPage && {
+          role: 'region',
+          'aria-label': 'Full page screenshot',
+          tabIndex: 0
+        })}
+      >
+        <img
+          src={screenshotSrc}
+          alt='Website screenshot'
+          decoding='async'
+          loading='eager'
+          fetchpriority='high'
+          onLoad={() => {
+            hasImageRef.current = true
+            setImgVisible(true)
+            clearLoadingForAwaitedAsset(
+              awaitingSrcRef,
+              screenshotSrc,
+              setIsLoading
+            )
+          }}
+          onError={() =>
+            clearLoadingForAwaitedAsset(
+              awaitingSrcRef,
+              screenshotSrc,
+              setIsLoading
+            )}
+          css={[
+            theme(isFullPage ? FULL_PAGE_IMAGE : VIEWPORT_IMAGE),
+            {
+              filter: imgVisible ? 'blur(0px)' : 'blur(6px)',
+              transition: 'filter 0.5s ease'
+            }
+          ]}
+        />
+      </ImageScroller>
       {isSaved && <SavedLabel />}
       {isLoading && (
         <ScreenshotOverlay

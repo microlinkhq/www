@@ -20,5 +20,9 @@ describeAddressBarDemo({
   result: { screenshot: { url: 'https://example.com/result.png' } },
   abortsOnUnmount: true,
   assetErrors: true,
-  optionToggle: { name: 'fullPage', query: ['screenshot.fullPage', 'true'] }
+  optionToggles: [
+    { name: 'fullPage', query: ['screenshot.fullPage', 'true'] },
+    { name: 'darkMode', query: ['colorScheme', 'dark'] },
+    { name: 'adblock', query: ['adblock', 'false'] }
+  ]
 })

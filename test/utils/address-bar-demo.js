@@ -21,7 +21,7 @@ export const describeAddressBarDemo = ({
   scaledUrls,
   abortsOnUnmount,
   assetErrors,
-  optionToggle
+  optionToggles = []
 }) =>
   describe(name, () => {
     let requests
@@ -156,12 +156,10 @@ export const describeAddressBarDemo = ({
       })
     }
 
-    if (optionToggle) {
-      const {
-        name: option,
-        query: [key, value]
-      } = optionToggle
-
+    for (const {
+      name: option,
+      query: [key, value]
+    } of optionToggles) {
       test(`the ${option} option asks again for the shown URL`, async () => {
         const startsChecked = page.props(optionCheckbox(page, option)).checked
         await setOption(page, option, !startsChecked)

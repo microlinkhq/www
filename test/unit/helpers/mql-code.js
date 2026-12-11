@@ -1408,6 +1408,18 @@ const data = await microlink.screenshot('https://github.com')`)
       expect(result.JavaScript).not.toContain('sdkMethod')
     })
 
+    test('forwards headers the way every other call does', () => {
+      const result = mqlCode(testUrl, {
+        video: true,
+        headers: { userAgent: 'googlebot' },
+        sdkMethod: 'metadata'
+      })
+      expect(result.JavaScript).toContain(
+        '"x-api-header-user-agent": "googlebot"'
+      )
+      expect(result.JavaScript).not.toContain('userAgent')
+    })
+
     test('without it, video still routes to the video method', () => {
       expect(mqlCode(testUrl, options).JavaScript).toContain('microlink.video(')
     })

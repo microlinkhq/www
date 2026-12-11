@@ -22,5 +22,8 @@ describeAddressBarDemo({
   result: { pdf: { url: 'https://example.com/result.pdf' } },
   scaledUrls: [FIRST_URL, 'https://nav.al/david-deutsch'],
   abortsOnUnmount: true,
-  optionToggle: { name: 'landscape', query: ['pdf.landscape', 'true'] }
+  optionToggles: [
+    { name: 'landscape', query: ['pdf.landscape', 'true'] },
+    { name: 'adblock', query: ['adblock', 'false'] }
+  ]
 })

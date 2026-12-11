@@ -11,6 +11,11 @@ import {
   openedRequest,
   selectedBrowserTab
 } from '../../../../../utils/browser-tabs'
+import {
+  lastQuery,
+  optionCheckbox,
+  setOption
+} from '../../../../../utils/option-toggles'
 
 vi.mock('helpers/api-fetch', () => ({
   fetchApi: (...args) => globalThis.__fetchApi(...args)
@@ -526,18 +531,8 @@ test('unmounting during a request aborts it', async () => {
 })
 
 describe('markdown options', () => {
-  const checkbox = name =>
-    page.all(
-      node => node.nodeName === 'INPUT' && node.attributes.name === name
-    )[0]
-  const toggle = (name, checked) =>
-    act(async () =>
-      page.props(checkbox(name)).onChange({ target: { checked } })
-    )
-  const lastQuery = () =>
-    Object.fromEntries(
-      new URLSearchParams(globalThis.__fetchApi.mock.calls.at(-1)[0])
-    )
+  const checkbox = name => optionCheckbox(page, name)
+  const toggle = (name, checked) => setOption(page, name, checked)
 
   test('start checked and call nothing until changed', async () => {
     for (const name of ['toc', 'images', 'links']) {
