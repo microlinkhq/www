@@ -48,10 +48,12 @@ describe('markdown landing sections', () => {
     expect(countOf(markup, />Before the first heading</g)).toBe(
       headingless.length
     )
-    for (const { headings } of CHUNK_EXAMPLE.chunks) {
-      if (headings.length) {
-        expect(markup).toContain(`>${headings.join(' › ')}</span>`)
-      }
+    const headingPaths = CHUNK_EXAMPLE.chunks
+      .filter(({ headings }) => headings.length)
+      .map(({ headings }) => headings.join(' › '))
+    for (const headingPath of headingPaths) {
+      expect(headingPath).not.toBe('')
+      expect(markup).toContain(`>${headingPath}</span>`)
     }
     expect(countOf(markup, /<li\b/g)).toBe(
       CHUNK_FACTS.length + CHUNK_EXAMPLE.chunks.length
