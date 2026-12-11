@@ -36,9 +36,7 @@ export const useFetchMetadata = ({
       try {
         const { res, json } = await fetchApi(
           metadataQuery(url, requestOptions),
-          {
-            signal: controller.signal
-          }
+          { signal: controller.signal }
         )
         if (controller.signal.aborted) return
         const elapsedMs = Date.now() - t0

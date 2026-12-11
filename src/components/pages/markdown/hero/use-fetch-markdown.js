@@ -35,9 +35,7 @@ export const useFetchMarkdown = ({
       try {
         const { res, json } = await fetchApi(
           markdownQuery(url, requestOptions),
-          {
-            signal: controller.signal
-          }
+          { signal: controller.signal }
         )
         if (controller.signal.aborted) return
         const elapsedMs = Date.now() - t0
