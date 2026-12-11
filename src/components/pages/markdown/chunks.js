@@ -115,8 +115,8 @@ const ChunkViewer = () => (
         borderTopColor: 'black05'
       })}
     >
-      Saved API output for the Stripe API reference, cut to four lines per
-      chunk.
+      Saved API output for the Stripe API reference, cut to{' '}
+      {CHUNK_PREVIEW_LINES} lines per chunk.
     </Text>
   </DocumentViewer>
 )

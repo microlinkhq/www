@@ -57,6 +57,7 @@ describe('markdown landing sections', () => {
       CHUNK_FACTS.length + CHUNK_EXAMPLE.chunks.length
     )
     expect(countOf(markup, /<pre\b/g)).toBe(CHUNK_EXAMPLE.chunks.length)
+    expect(markup).toContain('cut to 4 lines per chunk')
     for (const fact of CHUNK_FACTS) {
       expect(markup).toContain(`>${fact}</li>`)
     }
