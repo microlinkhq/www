@@ -59,10 +59,9 @@ describe('home design language', () => {
     expect(extra.match(/icon:/g)).toHaveLength(4)
   })
 
-  test('window chrome uses the shared traffic light tokens', () => {
-    expect(products).toContain('colors.fullscreen')
-    expect(products).toContain('colors.minimize')
-    expect(products).toContain('colors.close')
+  test('product mockups draw no window traffic lights', () => {
+    expect(products).not.toMatch(/colors\.(fullscreen|minimize|close)\b/)
+    expect(products).not.toContain('TrafficDot')
   })
 
   test('hero accents come from the theme, not a private gradient', () => {

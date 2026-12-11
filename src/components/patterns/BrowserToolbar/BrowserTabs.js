@@ -3,7 +3,6 @@ import styled from 'styled-components'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
-import { TerminalButton } from 'components/elements/Terminal/Terminal'
 import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 import {
   BROWSER_TAB,
@@ -35,17 +34,6 @@ const TabsSlot = styled(Box)`
   ${theme({ flex: 1, minWidth: 0 })};
 `
 
-const WindowButtons = styled(Flex)`
-  ${theme({
-    display: ['none', 'flex', 'flex', 'flex'],
-    alignItems: 'center',
-    flexShrink: 0,
-    px: 3,
-    borderRight: 1,
-    borderRightColor: 'black10'
-  })};
-`
-
 export const BrowserTabs = ({
   tabsId,
   activeTab,
@@ -54,11 +42,6 @@ export const BrowserTabs = ({
   content
 }) => (
   <TabStrip>
-    <WindowButtons aria-hidden='true'>
-      <TerminalButton.Red />
-      <TerminalButton.Yellow />
-      <TerminalButton.Green />
-    </WindowButtons>
     <TabsSlot>
       <SegmentedTabs
         look='window'

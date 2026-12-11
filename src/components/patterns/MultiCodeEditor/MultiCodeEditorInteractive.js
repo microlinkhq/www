@@ -35,7 +35,6 @@ function MultiCodeEditorInteractive ({
   defaultResponseData,
   onLoadingChange,
   headerContent,
-  showWindowButtons = true,
   showAction = true,
   contentId,
   contentRole,
@@ -179,7 +178,6 @@ function MultiCodeEditorInteractive ({
           text={getCurrentViewText()}
           ActionComponent={MemoizedActionComponent}
           headerContent={headerContent}
-          showWindowButtons={showWindowButtons}
           showAction={showAction}
           contentId={contentId}
           contentRole={contentRole}

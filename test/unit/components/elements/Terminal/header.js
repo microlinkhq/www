@@ -6,8 +6,6 @@ import { renderMarkup } from '../../../../utils/render-markup'
 
 const Action = ({ text }) => <button data-action={text}>copy</button>
 
-const SPACER = '<div aria-hidden="true"'
-
 const render = props =>
   renderMarkup(
     <Terminal ActionComponent={Action} showFade={false} {...props}>
@@ -15,10 +13,12 @@ const render = props =>
     </Terminal>
   )
 
+const SPACER = '<div aria-hidden="true"'
+
 const actionsIn = html => html.split('data-action="npm install"').length - 1
 
 describe('Terminal header', () => {
-  test('shows a title or a spacer between the buttons and the action', () => {
+  test('shows a title or a spacer before the action', () => {
     const titled = render({ title: 'Install' })
     expect(titled).toContain('Install</')
     expect(titled).not.toContain(SPACER)
@@ -27,6 +27,12 @@ describe('Terminal header', () => {
     const untitled = render({ title: 'Install', showTitle: false })
     expect(untitled).not.toContain('Install</')
     expect(untitled).toContain(SPACER)
+    expect(actionsIn(untitled)).toBe(1)
+  })
+
+  test('draws no window buttons', () => {
+    const html = render({ title: 'Install' })
+    expect(html).not.toMatch(/color="(fullscreen|minimize|close)"/)
   })
 
   test('header content replaces the title', () => {
@@ -36,8 +42,8 @@ describe('Terminal header', () => {
     expect(actionsIn(html)).toBe(1)
   })
 
-  test('a bare header still shows one compact action', () => {
-    const html = render({ showWindowButtons: false })
+  test('a compact action replaces the header row', () => {
+    const html = render({ compactAction: true })
     expect(html).not.toContain(SPACER)
     expect(actionsIn(html)).toBe(1)
   })
