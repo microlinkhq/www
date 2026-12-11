@@ -17,8 +17,8 @@ vi.mock('components/elements/PdfViewer/PdfViewer', () => ({
   )
 }))
 vi.mock('components/patterns/BrowserToolbar/BrowserDetails', () => ({
-  BrowserDetails: ({ activeTab, stats, snippets }) =>
-    activeTab !== 'browser' && stats
+  BrowserDetails: ({ activeTab, headers, snippets }) =>
+    activeTab !== 'browser' && headers
       ? `Response details ${snippets?.JavaScript}`
       : null
 }))
@@ -71,6 +71,7 @@ describe('PdfBrowser', () => {
     )
     await page.click(browserTab(page, 'Headers'))
     expect(page.text()).toContain('scale: 1.2')
+    expect(page.byLabel('Copy headers')).toBeDefined()
   })
 
   test('a PDF the viewer cannot open clears the generating overlay', async () => {

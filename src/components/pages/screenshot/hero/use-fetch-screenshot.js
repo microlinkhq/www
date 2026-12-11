@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { extractNerdStats } from 'components/patterns/NerdStats/NerdStats'
+import { responseHeaders } from 'helpers/response-headers'
 import { mqlCode } from 'helpers/mql-code'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
@@ -50,7 +50,7 @@ export const useFetchScreenshot = ({
 
         onRequestTiming?.(elapsedMs, url)
 
-        const stats = extractNerdStats(res.headers)
+        const stats = responseHeaders(res.headers)
         setNerdStats(stats)
         setNerdResponse(JSON.stringify(json.data, null, 2))
 

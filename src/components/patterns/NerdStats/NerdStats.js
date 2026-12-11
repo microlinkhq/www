@@ -404,7 +404,7 @@ const ToggleButton = styled.button`
   }
 `
 
-export const nerdStatsSections = stats =>
+const nerdStatsSections = stats =>
   FULL_SECTIONS.map(section => ({
     ...section,
     entries: section.keys

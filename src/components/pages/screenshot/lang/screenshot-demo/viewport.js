@@ -99,7 +99,7 @@ export const Viewport = ({
     )}
     <BrowserDetails
       {...details}
-      stats={nerdStats}
+      headers={nerdStats}
       snippets={snippets}
       response={nerdResponse}
     />

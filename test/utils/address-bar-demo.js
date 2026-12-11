@@ -166,6 +166,14 @@ export const describeAddressBarDemo = ({
       })
     }
 
+    test('the Headers tab lists the response headers and copies them', async () => {
+      await page.click(browserTab(page, 'Headers'))
+      await act(async () => requests[0].succeed(result))
+      expect(page.text()).toContain('x-cache-status')
+      expect(page.text()).toContain('MISS')
+      expect(page.byLabel('Copy headers')).toBeDefined()
+    })
+
     test('the next URL does not show the response details of the last one', async () => {
       await requestOtherUrl()
       await act(async () => requests[0].succeed(result))

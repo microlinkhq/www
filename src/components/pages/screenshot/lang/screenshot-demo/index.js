@@ -81,7 +81,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
           {...browser.toolbar}
           apiUrl={apiUrl}
           content={{
-            stats: nerdStats,
+            headers: nerdStats,
             snippets,
             response: nerdResponse
           }}

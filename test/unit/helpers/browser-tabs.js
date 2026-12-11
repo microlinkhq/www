@@ -13,17 +13,19 @@ describe('browser tabs', () => {
     expect(BROWSER_TABS[0].value).toBe(BROWSER_TAB)
     expect(BROWSER_TABS.map(tab => tab.label)).toEqual([
       'Browser',
-      'Code',
-      'Response',
-      'Headers'
+      'Data',
+      'Headers',
+      'Timing',
+      'Code'
     ])
   })
 
   test.each([
     ['browser', false],
     ['code', false],
-    ['response', true],
+    ['data', true],
     ['headers', true],
+    ['timing', true],
     ['unknown', false]
   ])('%s needs an API response: %s', (tab, expected) => {
     expect(tabNeedsResponse(tab)).toBe(expected)

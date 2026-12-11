@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { extractNerdStats } from 'components/patterns/NerdStats/NerdStats'
+import { responseHeaders } from 'helpers/response-headers'
 import { mqlCode } from 'helpers/mql-code'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
@@ -53,7 +53,7 @@ export const useFetchMetadata = ({
         if (data) {
           setMetaData(data)
           setNerdStats({
-            stats: extractNerdStats(res.headers),
+            stats: responseHeaders(res.headers),
             response: JSON.stringify(data, null, 2)
           })
           onUrlChange?.(url)

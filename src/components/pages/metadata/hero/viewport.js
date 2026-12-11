@@ -34,7 +34,7 @@ export const Viewport = ({
       />
       <BrowserDetails
         {...details}
-        stats={nerdStats?.stats}
+        headers={nerdStats?.stats}
         snippets={snippets}
         response={nerdStats?.response}
       />

@@ -20,8 +20,8 @@ vi.mock('components/pages/markdown/hero/intro', () => ({
   HeroIntro: () => null
 }))
 vi.mock('components/patterns/BrowserToolbar/BrowserDetails', () => ({
-  BrowserDetails: ({ activeTab, stats }) =>
-    activeTab !== 'browser' && stats ? 'Response details' : null
+  BrowserDetails: ({ activeTab, headers }) =>
+    activeTab !== 'browser' && headers ? 'Response details' : null
 }))
 
 const LABEL = 'Saved excerpt'
@@ -318,6 +318,7 @@ describe('actions that call the API once', () => {
     await settle(() => requests[0].succeed({ markdown: 'live text' }))
     expect(pane().trimEnd()).toBe('live text')
     expect(page.text()).toContain('Response details')
+    expect(page.byLabel('Copy headers')).toBeDefined()
 
     await page.click(browserTab(page, 'Browser'))
     await page.click(nerd())

@@ -2,9 +2,10 @@ export const BROWSER_TAB = 'browser'
 
 export const BROWSER_TABS = [
   { value: BROWSER_TAB, label: 'Browser' },
-  { value: 'code', label: 'Code' },
-  { value: 'response', label: 'Response', needsResponse: true },
-  { value: 'headers', label: 'Headers', needsResponse: true }
+  { value: 'data', label: 'Data', needsResponse: true },
+  { value: 'headers', label: 'Headers', needsResponse: true },
+  { value: 'timing', label: 'Timing', needsResponse: true },
+  { value: 'code', label: 'Code' }
 ]
 
 export const tabNeedsResponse = tab =>

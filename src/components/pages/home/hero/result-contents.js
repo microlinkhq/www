@@ -4,6 +4,7 @@ import { PANEL_HEIGHT } from 'components/pages/home/output'
 import { theme, colors } from 'theme'
 import React from 'react'
 import { SignupLink } from 'components/patterns/SignupLink'
+import { ResponseHeaders } from 'components/patterns/ResponseHeaders/ResponseHeaders'
 import styled from 'styled-components'
 
 import { INSTALL_COMMENT } from './constants'
@@ -141,31 +142,7 @@ export const HeadersContent = ({ headerRows }) => (
       overflow: 'auto'
     })}
   >
-    {headerRows.map(h => (
-      <Box
-        key={h.k}
-        css={theme({
-          display: 'grid',
-          gridTemplateColumns: '230px 1fr',
-          gap: 3,
-          py: 2,
-          borderBottom: 1,
-          borderBottomColor: 'gray1',
-          fontFamily: 'mono',
-          fontSize: 0
-        })}
-      >
-        <Box as='span' css={theme({ color: SYNTAX.number })}>
-          {h.k}
-        </Box>
-        <Box
-          as='span'
-          css={theme({ color: SYNTAX.body, wordBreak: 'break-all' })}
-        >
-          {h.v}
-        </Box>
-      </Box>
-    ))}
+    <ResponseHeaders rows={headerRows} />
   </Box>
 )
 

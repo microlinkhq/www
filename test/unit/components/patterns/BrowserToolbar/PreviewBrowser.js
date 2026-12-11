@@ -336,7 +336,7 @@ describe('PreviewBrowser', () => {
   test('moving between detail tabs asks the API once', async () => {
     const { onSubmit } = await mount()
     await page.click(browserTab(page, 'Code'))
-    await page.click(browserTab(page, 'Response'))
+    await page.click(browserTab(page, 'Data'))
     await page.click(browserTab(page, 'Headers'))
     expect(selectedBrowserTab(page)).toBe('Headers')
     expect(onSubmit).toHaveBeenCalledTimes(1)
@@ -447,7 +447,7 @@ describe('PreviewBrowser', () => {
     })
     await page.click(browserTab(page, 'Headers'))
     await page.click(browserTab(page, 'Browser'))
-    await page.click(browserTab(page, 'Response'))
+    await page.click(browserTab(page, 'Data'))
     expect(onSubmit).toHaveBeenCalledTimes(1)
     expect(page.text()).toContain('Loading the response…')
   })
@@ -478,7 +478,7 @@ describe('PreviewBrowser', () => {
     page = await mountInFakeDom(<RequestPage />, {
       window: { matchMedia: () => ({ matches: false }) }
     })
-    await page.click(browserTab(page, 'Response'))
+    await page.click(browserTab(page, 'Data'))
     expect(page.text()).not.toContain('No response to show yet.')
 
     await typeDraft('example.com/broken')
@@ -521,7 +521,7 @@ describe('PreviewBrowser', () => {
     page = await mountInFakeDom(<RequestPage />, {
       window: { matchMedia: () => ({ matches: false }) }
     })
-    await page.click(browserTab(page, 'Response'))
+    await page.click(browserTab(page, 'Data'))
     expect(page.text()).not.toContain('No response to show yet.')
     await page.focus(input())
     await page.press(input(), 'Enter')
@@ -585,11 +585,11 @@ describe('PreviewBrowser', () => {
     await page.press(tablist, 'ArrowRight', {
       currentTarget: { querySelectorAll: () => [] }
     })
-    expect(selectedBrowserTab(page)).toBe('Code')
+    expect(selectedBrowserTab(page)).toBe('Data')
     await page.press(tablist, 'End', {
       currentTarget: { querySelectorAll: () => [] }
     })
-    expect(selectedBrowserTab(page)).toBe('Headers')
+    expect(selectedBrowserTab(page)).toBe('Code')
   })
 
   test('every tab points at a panel in the page, the Browser tab at the preview', async () => {
@@ -629,7 +629,7 @@ describe('PreviewBrowser', () => {
       response: { headers: new Headers({ 'x-cache-status': 'HIT' }) }
     })
     await page.click(browserTab(page, 'Headers'))
-    expect(page.text()).toContain('Cache')
+    expect(page.text()).toContain('x-cache-status')
     expect(page.text()).toContain('HIT')
   })
 

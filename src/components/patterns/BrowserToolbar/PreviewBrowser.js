@@ -4,7 +4,7 @@ import { theme, transition } from 'theme'
 import Box from 'components/elements/Box'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { useQueryState } from 'components/hook/use-query-state'
-import { extractNerdStats } from 'components/patterns/NerdStats/NerdStats'
+import { responseHeaders } from 'helpers/response-headers'
 import { SavedLabel } from 'components/patterns/SavedLabel'
 import { trackEvent } from 'helpers/gtag'
 import { mqlCode } from 'helpers/mql-code'
@@ -44,7 +44,7 @@ export const PreviewBrowser = ({
   header,
   children
 }) => {
-  const nerdStats = isLoading ? null : extractNerdStats(response?.headers)
+  const nerdStats = isLoading ? null : responseHeaders(response?.headers)
   const responseJson = useMemo(() => JSON.stringify(data, null, 2), [data])
   const [loadSkipsCache, setLoadSkipsCache] = useState(false)
   const deepLinkUrl = useDeepLinkUrl()
@@ -82,7 +82,7 @@ export const PreviewBrowser = ({
   const showsBody = !isLoading && !hasFailed && body.url === browser.currentUrl
 
   const content = {
-    stats: nerdStats,
+    headers: nerdStats,
     snippets,
     response: showsBody ? responseJson : null
   }

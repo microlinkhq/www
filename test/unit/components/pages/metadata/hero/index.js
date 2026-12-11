@@ -15,8 +15,8 @@ vi.mock('components/pages/metadata/hero/intro', () => ({
   HeroIntro: () => null
 }))
 vi.mock('components/patterns/BrowserToolbar/BrowserDetails', () => ({
-  BrowserDetails: ({ activeTab, stats, snippets }) =>
-    activeTab !== 'browser' && stats
+  BrowserDetails: ({ activeTab, headers, snippets }) =>
+    activeTab !== 'browser' && headers
       ? `Response details ${snippets?.JavaScript}`
       : null
 }))
@@ -104,6 +104,7 @@ describe('metadata hero', () => {
     expect(urls()).toEqual([SAVED_METADATA.url])
     await act(async () => requests[0].succeed(LIVE_DATA))
     expect(page.text()).toContain('Response details')
+    expect(page.byLabel('Copy headers')).toBeDefined()
     expect(page.text()).toContain("microlink.metadata('https://microlink.io/'")
     expect(page.text()).toContain('palette: true')
 

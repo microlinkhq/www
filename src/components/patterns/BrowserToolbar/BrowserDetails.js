@@ -1,12 +1,14 @@
 import React, { useEffect, useRef } from 'react'
 import styled from 'styled-components'
-import { colors, space, theme } from 'theme'
+import { colors, theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
-import Email from 'components/elements/Email'
 import { Code } from 'components/elements/CodeEditor/CodeEditor'
-import { nerdStatsSections } from 'components/patterns/NerdStats/NerdStats'
+import { ResponseHeaders } from 'components/patterns/ResponseHeaders/ResponseHeaders'
+import { headerRows } from 'helpers/response-headers'
+import ServerTiming from 'components/patterns/ServerTiming/ServerTiming'
+import { timingBars } from './timing-bars'
 import { CodeSnippets } from './CodeSnippets'
 import {
   BROWSER_TAB,
@@ -14,8 +16,6 @@ import {
   browserTabId,
   browserViewId
 } from 'helpers/browser-tabs'
-
-const HEADER_LABEL_WIDTH = space[6]
 
 const DetailsPanel = styled(Box)`
   ${theme({
@@ -45,64 +45,15 @@ const DetailsPanel = styled(Box)`
   }
 `
 
-const SectionTitle = styled(Text)`
-  ${theme({
-    fontFamily: 'mono',
-    fontSize: 0,
-    fontWeight: 'bold',
-    color: 'black50',
-    textTransform: 'uppercase',
-    letterSpacing: 2,
-    mb: 2
-  })};
-`
-
-const HeaderRow = styled(Flex)`
-  ${theme({
-    gap: 3,
-    py: 1,
-    alignItems: 'baseline',
-    fontFamily: 'mono',
-    fontSize: 0,
-    lineHeight: 2,
-    borderBottom: 1,
-    borderBottomColor: 'black05'
-  })};
-`
-
-const HeaderLabel = styled('span')`
-  ${theme({ color: 'black50', flexShrink: 0, width: HEADER_LABEL_WIDTH })};
-`
-
-const HeaderValue = styled('span')`
-  ${theme({ color: 'black', minWidth: 0 })};
-  word-break: break-all;
-  font-variant-numeric: tabular-nums;
-`
-
-const HeadersView = ({ stats }) => (
-  <Flex css={theme({ flexDirection: 'column', gap: 4 })}>
-    {nerdStatsSections(stats).map(section => (
-      <Box key={section.label}>
-        <SectionTitle>{section.label}</SectionTitle>
-        {section.entries.map(({ key, label, value }) => (
-          <HeaderRow key={key}>
-            <HeaderLabel>{label}</HeaderLabel>
-            <HeaderValue>{value}</HeaderValue>
-          </HeaderRow>
-        ))}
-      </Box>
-    ))}
-    <Text css={theme({ fontSize: 0, color: 'black50' })}>
-      If you’re reading this, you’re our kind of people.{' '}
-      <a href='mailto:hello@microlink.io'>
-        Say hi at <Email>hello@microlink.io</Email>
-      </a>
-    </Text>
-  </Flex>
+const HeadersView = ({ headers }) => (
+  <Box css={theme({ pt: 2, px: 3, pb: 3 })}>
+    <ResponseHeaders rows={headerRows(headers)} />
+  </Box>
 )
 
-const ResponseView = ({ response }) => (
+const TimingView = ({ headers }) => <ServerTiming bars={timingBars(headers)} />
+
+const DataView = ({ response }) => (
   <Code language='json' wrap>
     {response}
   </Code>
@@ -128,11 +79,12 @@ const VIEWS = {
     isReady: ({ snippets }) =>
       Boolean(snippets) && Object.keys(snippets).length > 0
   },
-  response: {
-    View: ResponseView,
+  data: {
+    View: DataView,
     isReady: ({ response }) => Boolean(response)
   },
-  headers: { View: HeadersView, isReady: ({ stats }) => Boolean(stats) }
+  headers: { View: HeadersView, isReady: ({ headers }) => Boolean(headers) },
+  timing: { View: TimingView, isReady: ({ headers }) => Boolean(headers) }
 }
 
 const coveredSiblings = panel => {
@@ -195,7 +147,7 @@ const DetailsContent = ({ activeTab, isLoading, ...content }) => {
 export const BrowserDetails = ({
   tabsId,
   activeTab,
-  stats,
+  headers,
   snippets,
   response,
   isLoading
@@ -218,7 +170,7 @@ export const BrowserDetails = ({
         <DetailsContent
           activeTab={activeTab}
           isLoading={isLoading}
-          stats={stats}
+          headers={headers}
           snippets={snippets}
           response={response}
         />

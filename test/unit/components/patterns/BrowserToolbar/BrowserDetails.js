@@ -4,7 +4,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 import { BrowserDetails } from '../../../../../src/components/patterns/BrowserToolbar/BrowserDetails'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 
-const STATS = { 'x-cache-status': 'HIT', 'x-region': 'iad' }
+const HEADERS = { 'x-region': 'iad', 'cf-cache-status': 'HIT' }
 const SNIPPETS = { cURL: 'curl snippet', JavaScript: 'js snippet' }
 
 let page
@@ -29,23 +29,20 @@ afterEach(async () => {
 
 describe('BrowserDetails', () => {
   test('on the browser tab the panel is hidden and empty', async () => {
-    await mount({ activeTab: 'browser', stats: STATS })
+    await mount({ activeTab: 'browser', headers: HEADERS })
     expect(panel().attributes).toHaveProperty('hidden')
     expect(page.text()).toBe('')
   })
 
   test('the panel is labelled by the tab that opened it', async () => {
-    await mount({ stats: STATS })
+    await mount({ headers: HEADERS })
     expect(panel().attributes.id).toBe('hero-details')
     expect(panel().attributes['aria-labelledby']).toBe('hero-tab-headers')
   })
 
-  test('headers are grouped by section', async () => {
-    await mount({ stats: STATS })
-    expect(page.text()).toContain('Cache')
-    expect(page.text()).toContain('HIT')
-    expect(page.text()).toContain('Infrastructure')
-    expect(page.text()).toContain('iad')
+  test('headers are listed raw, one row per header, alphabetically', async () => {
+    await mount({ headers: HEADERS })
+    expect(page.text()).toBe('cf-cache-statusHITx-regioniad')
   })
 
   test('the Code tab shows its snippet before any response', async () => {
@@ -75,9 +72,29 @@ describe('BrowserDetails', () => {
     expect(page.text()).toBe('Loading the response…')
   })
 
-  test('the Response tab shows the body even without headers', async () => {
-    await mount({ activeTab: 'response', response: '{}' })
+  test('the Data tab shows the body even without headers', async () => {
+    await mount({ activeTab: 'data', response: '{}' })
     expect(page.all(node => node.nodeName === 'CODE')).toHaveLength(1)
+  })
+
+  test('the Timing tab shows one bar per server-timing phase', async () => {
+    await mount({
+      activeTab: 'timing',
+      headers: { 'server-timing': 'fetch;dur=30,render;dur=10' }
+    })
+    expect(page.text()).toContain('fetch')
+    expect(page.text()).toContain('30.0ms (75%)')
+    expect(page.text()).toContain('render')
+  })
+
+  test('the Timing tab says when the response has no server-timing header', async () => {
+    await mount({ activeTab: 'timing', headers: HEADERS })
+    expect(page.text()).toBe('No server-timing header on this response.')
+  })
+
+  test('the Timing tab waits for headers', async () => {
+    await mount({ activeTab: 'timing', response: '{}', isLoading: true })
+    expect(page.text()).toBe('Loading the response…')
   })
 
   test('the Headers tab waits for headers', async () => {
@@ -114,7 +131,7 @@ describe('BrowserDetails', () => {
       return (
         <div>
           <div key={version} id={`preview-${version}`} />
-          <BrowserDetails tabsId='hero' activeTab='headers' stats={STATS} />
+          <BrowserDetails tabsId='hero' activeTab='headers' headers={HEADERS} />
         </div>
       )
     }
