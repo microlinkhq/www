@@ -3,13 +3,7 @@ import { describe, expect, test, vi } from 'vitest'
 
 import { Chunks } from '../../../../../src/components/pages/markdown/chunks'
 import { CHUNK_EXAMPLE } from '../../../../../src/components/pages/markdown/chunk-example'
-import {
-  CHUNK_FACTS,
-  OPTIONS,
-  SOURCES
-} from '../../../../../src/components/pages/markdown/content'
-import { Options } from '../../../../../src/components/pages/markdown/options'
-import { Sources } from '../../../../../src/components/pages/markdown/sources'
+import { CHUNK_FACTS } from '../../../../../src/components/pages/markdown/content'
 import { headingsOf } from '../../../../utils/headings'
 import { renderMarkup } from '../../../../utils/render-markup'
 
@@ -26,7 +20,7 @@ vi.mock('components/patterns/Caption/Caption', withCompiledCssProp)
 const render = element => renderMarkup(element, { url: '/markdown' })
 const countOf = (markup, pattern) => (markup.match(pattern) || []).length
 
-describe('markdown landing sections', () => {
+describe('markdown chunks section', () => {
   test('chunks shows the saved chunks of the example URL', () => {
     const markup = render(<Chunks />)
     expect(headingsOf(markup)[0]).toEqual({
@@ -63,35 +57,5 @@ describe('markdown landing sections', () => {
     for (const fact of CHUNK_FACTS) {
       expect(markup).toContain(`>${fact}</li>`)
     }
-  })
-
-  test('options lists one row per option', () => {
-    const markup = render(<Options />)
-    expect(countOf(markup, /<th scope="row"/g)).toBe(OPTIONS.length)
-    expect(markup).toContain(
-      'With chunk on, the body is the list of chunks as JSON.'
-    )
-    for (const { name } of OPTIONS) {
-      expect(markup).toContain(`<wbr/>${name}<wbr/>`)
-    }
-  })
-
-  test('sources shows one linked card per format', () => {
-    const markup = render(<Sources />)
-    expect(headingsOf(markup).map(({ text }) => text)).toEqual([
-      'PDF, Office and YouTube to Markdown,one request.',
-      ...SOURCES.map(({ title }) => title)
-    ])
-    for (const { href } of SOURCES) {
-      expect(markup).toContain(`href="${href}"`)
-    }
-    const files = SOURCES.filter(({ icon }) => icon !== 'youtube')
-    expect(countOf(markup, /viewBox="0 0 40 40"/g)).toBe(files.length)
-    for (const { icon } of files) {
-      expect(markup).toContain(`aria-label="${icon.toUpperCase()} file"`)
-    }
-    expect(countOf(markup, /lucide-captions/g)).toBe(
-      SOURCES.length - files.length
-    )
   })
 })
