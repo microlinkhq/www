@@ -62,6 +62,10 @@ export const useBrowserNavigation = ({
   useEffect(() => () => clearTimeout(blurTimerRef.current), [])
 
   const currentUrl = navStack[navIndex]
+  const latestUrlRef = useRef(currentUrl)
+  useEffect(() => {
+    latestUrlRef.current = currentUrl
+  }, [currentUrl])
   const showsResponse = tabNeedsResponse(activeTab)
 
   const stopAttract = () => {
@@ -145,6 +149,7 @@ export const useBrowserNavigation = ({
         skipBlurRef.current = false
         return
       }
+      if (latestUrlRef.current !== currentUrl) return
       if (toNavigableUrl(value) === currentUrl) {
         discardDraft()
       } else {
@@ -206,7 +211,9 @@ export const useBrowserNavigation = ({
   }
 
   const handleWindowClick = e => {
-    if (!e.target.closest(STAYS_FOCUSED_SELECTOR)) setIsFocused(false)
+    if (e.target.closest(STAYS_FOCUSED_SELECTOR)) return
+    if (document.activeElement === inputRef.current) return
+    setIsFocused(false)
   }
 
   return {

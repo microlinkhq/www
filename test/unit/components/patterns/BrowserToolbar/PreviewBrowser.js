@@ -44,6 +44,8 @@ const mount = async (props = {}) => {
 }
 
 const input = () => page.byLabel('Browser address bar')
+const detailsPanel = () =>
+  page.all(node => node.attributes.id?.endsWith('-details'))[0]
 
 afterEach(async () => {
   await page.unmount()
@@ -327,8 +329,7 @@ describe('PreviewBrowser', () => {
       response: { headers: new Headers({ 'x-cache-status': 'HIT' }) }
     })
     expect(selectedBrowserTab(page)).toBe('Browser')
-    const panel = page.all(node => node.attributes.role === 'tabpanel')[0]
-    expect(panel.attributes).toHaveProperty('hidden')
+    expect(detailsPanel().attributes).toHaveProperty('hidden')
     expect(page.text()).not.toContain('HIT')
   })
 
@@ -491,6 +492,75 @@ describe('PreviewBrowser', () => {
     expect(page.text()).not.toContain('No response to show yet.')
   })
 
+  test('a failed refresh of the same URL hides its last body', async () => {
+    const outcome = {}
+    const RequestPage = () => {
+      const [isLoading, setIsLoading] = useState(false)
+      const [hasFailed, setHasFailed] = useState(false)
+      outcome.fail = () => {
+        setHasFailed(true)
+        setIsLoading(false)
+      }
+      return (
+        <PreviewBrowser
+          data={SAVED}
+          savedUrl={SAVED.url}
+          isSaved
+          isLoading={isLoading}
+          hasFailed={hasFailed}
+          onSubmit={() => {
+            setHasFailed(false)
+            setIsLoading(true)
+          }}
+          product='link-preview'
+        >
+          <div>preview</div>
+        </PreviewBrowser>
+      )
+    }
+    page = await mountInFakeDom(<RequestPage />, {
+      window: { matchMedia: () => ({ matches: false }) }
+    })
+    await page.click(browserTab(page, 'Response'))
+    expect(page.text()).not.toContain('No response to show yet.')
+    await page.focus(input())
+    await page.press(input(), 'Enter')
+    await act(async () => outcome.fail())
+    expect(page.text()).toContain('No response to show yet.')
+  })
+
+  test('a URL followed during the blur delay is not replaced by the draft', async () => {
+    vi.useFakeTimers()
+    const onSubmit = vi.fn()
+    const rerender = {}
+    const FollowPage = () => {
+      const [, setTick] = useState(0)
+      rerender.now = () => setTick(value => value + 1)
+      return (
+        <PreviewBrowser
+          data={SAVED}
+          savedUrl={SAVED.url}
+          isSaved
+          isLoading={false}
+          onSubmit={onSubmit}
+          product='link-preview'
+        >
+          <div>preview</div>
+        </PreviewBrowser>
+      )
+    }
+    page = await mountInFakeDom(<FollowPage />, {
+      window: { matchMedia: () => ({ matches: false }) }
+    })
+    await typeDraft('example.com/draft')
+    await act(async () => input().blur())
+    deepLinkQuery = { url: 'github.com' }
+    await act(async () => rerender.now())
+    await page.wait(BLUR_MS)
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(input().value).toBe('github.com')
+  })
+
   test('the globe and copy buttons keep a typed draft in the address bar', async () => {
     await mount()
     await page.focus(input())
@@ -521,15 +591,36 @@ describe('PreviewBrowser', () => {
     expect(selectedBrowserTab(page)).toBe('Headers')
   })
 
-  test('the details panel is always in the page so the tabs point at it', async () => {
+  test('every tab points at a panel in the page, the Browser tab at the preview', async () => {
     await mount()
-    const ids = page
-      .all(node => node.attributes.role === 'tab')
-      .map(node => node.attributes['aria-controls'])
-      .filter(Boolean)
-    const panel = page.all(node => node.attributes.role === 'tabpanel')[0]
-    expect(new Set(ids)).toEqual(new Set([panel.attributes.id]))
-    expect(panel.attributes).toHaveProperty('hidden')
+    const tabs = page.all(node => node.attributes.role === 'tab')
+    const ids = tabs.map(node => node.attributes['aria-controls'])
+    ids.forEach(id =>
+      expect(page.all(node => node.attributes.id === id)).toHaveLength(1)
+    )
+    const [view] = page.all(node => node.attributes.id === ids[0])
+    expect(view.attributes.role).toBe('tabpanel')
+    expect(view.attributes['aria-labelledby']).toBe(tabs[0].attributes.id)
+    expect(view.textContent).toContain('preview')
+    expect(detailsPanel().attributes).toHaveProperty('hidden')
+
+    await page.click(browserTab(page, 'Code'))
+    expect(view.attributes.role).toBeUndefined()
+    expect(view.attributes.id).toBe(ids[0])
+  })
+
+  test('Copy keeps the address bar showing the full URL while it stays focused', async () => {
+    deepLinkQuery = { url: 'https://example.com/?q=one' }
+    await mount()
+    await page.focus(input())
+    expect(input().value).toBe('example.com/?q=one')
+    const ancestors = node =>
+      node ? [node, ...ancestors(node.parentNode)] : []
+    const frame = ancestors(input()).find(node => page.props(node).onClick)
+    await act(async () =>
+      page.props(frame).onClick({ target: page.byLabel('Copy API URL') })
+    )
+    expect(input().value).toBe('example.com/?q=one')
   })
 
   test('the Headers tab shows the headers of the response', async () => {
@@ -556,6 +647,7 @@ describe('PreviewBrowser', () => {
     expect(listbox()).toHaveLength(1)
     await clickOn(listbox()[0])
     expect(listbox()).toHaveLength(1)
+    await act(async () => input().blur())
     await clickOn(frame)
     expect(listbox()).toHaveLength(0)
   })

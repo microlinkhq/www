@@ -49,6 +49,13 @@ class FakeNode {
       : []
   }
 
+  get previousElementSibling () {
+    const elements = (this.parentNode?.childNodes ?? []).filter(
+      node => node.nodeType === 1
+    )
+    return elements[elements.indexOf(this) - 1] ?? null
+  }
+
   appendChild (child) {
     return this.insertBefore(child, null)
   }

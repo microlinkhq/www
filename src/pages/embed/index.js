@@ -148,6 +148,7 @@ const Hero = function Hero ({
   data,
   isSaved,
   isLoading,
+  hasFailed,
   onSubmit,
   response,
   heroLayout = HERO_LAYOUT
@@ -245,6 +246,7 @@ const Hero = function Hero ({
               savedUrl={SAVED_METADATA.url}
               isSaved={isSaved}
               isLoading={isLoading}
+              hasFailed={hasFailed}
               response={response}
               onSubmit={onSubmit}
               product='embed'
@@ -1476,6 +1478,7 @@ const EmbedPage = () => {
                 data={unifiedData}
                 isSaved={unifiedData === SAVED_METADATA}
                 isLoading={isLoading}
+                hasFailed={status === 'error'}
                 onSubmit={doFetch}
                 response={response}
               />

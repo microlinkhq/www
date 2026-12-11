@@ -1,11 +1,15 @@
 import { nerdStatsSections } from 'components/patterns/NerdStats/NerdStats'
 
+const textValue = ({ key, value }, stats) =>
+  typeof value === 'string' || typeof value === 'number' ? value : stats[key]
+
 const headersText = stats =>
   nerdStatsSections(stats)
     .map(({ label, entries }) =>
-      [label, ...entries.map(entry => `${entry.label}: ${entry.value}`)].join(
-        '\n'
-      )
+      [
+        label,
+        ...entries.map(entry => `${entry.label}: ${textValue(entry, stats)}`)
+      ].join('\n')
     )
     .join('\n\n')
 

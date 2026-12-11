@@ -8,7 +8,12 @@ import Email from 'components/elements/Email'
 import { Code } from 'components/elements/CodeEditor/CodeEditor'
 import { nerdStatsSections } from 'components/patterns/NerdStats/NerdStats'
 import { CodeSnippets } from './CodeSnippets'
-import { BROWSER_TAB, browserPanelId, browserTabId } from 'helpers/browser-tabs'
+import {
+  BROWSER_TAB,
+  browserPanelId,
+  browserTabId,
+  browserViewId
+} from 'helpers/browser-tabs'
 
 const HEADER_LABEL_WIDTH = space[6]
 
@@ -27,6 +32,11 @@ const DetailsPanel = styled(Box)`
 
   &[hidden] {
     display: none;
+  }
+
+  & pre,
+  & code {
+    overflow-wrap: anywhere;
   }
 
   &:focus-visible {
@@ -138,10 +148,38 @@ const coveredSiblings = panel => {
 const useInertUnder = (panelRef, isOpen) => {
   useEffect(() => {
     if (!isOpen) return
-    const covered = coveredSiblings(panelRef.current)
-    covered.forEach(node => node.setAttribute('inert', ''))
-    return () => covered.forEach(node => node.removeAttribute('inert'))
+    const panel = panelRef.current
+    const covered = new Set()
+    const cover = () =>
+      coveredSiblings(panel).forEach(node => {
+        node.setAttribute('inert', '')
+        covered.add(node)
+      })
+    cover()
+    const observer = window.MutationObserver
+      ? new window.MutationObserver(cover)
+      : null
+    observer?.observe(panel.parentNode, { childList: true })
+    return () => {
+      observer?.disconnect()
+      covered.forEach(node => node.removeAttribute('inert'))
+    }
   }, [panelRef, isOpen])
+}
+
+const useBrowserView = (panelRef, tabsId, isOpen) => {
+  useEffect(() => {
+    const view = panelRef.current?.parentNode
+    if (!view) return
+    view.setAttribute('id', browserViewId(tabsId))
+    if (isOpen) return
+    view.setAttribute('role', 'tabpanel')
+    view.setAttribute('aria-labelledby', browserTabId(tabsId, BROWSER_TAB))
+    return () => {
+      view.removeAttribute('role')
+      view.removeAttribute('aria-labelledby')
+    }
+  }, [panelRef, tabsId, isOpen])
 }
 
 const DetailsContent = ({ activeTab, isLoading, ...content }) => {
@@ -166,6 +204,7 @@ export const BrowserDetails = ({
   const panelRef = useRef(null)
   const isOpen = activeTab !== BROWSER_TAB
   useInertUnder(panelRef, isOpen)
+  useBrowserView(panelRef, tabsId, isOpen)
 
   return (
     <DetailsPanel

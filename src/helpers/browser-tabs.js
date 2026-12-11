@@ -15,3 +15,4 @@ export const tabNeedsResponse = tab =>
 export const browserTabId = (tabsId, tab) => `${tabsId}-tab-${tab}`
 
 export const browserPanelId = tabsId => `${tabsId}-details`
+export const browserViewId = tabsId => `${tabsId}-view`

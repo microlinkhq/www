@@ -9,7 +9,8 @@ import {
   BROWSER_TAB,
   BROWSER_TABS,
   browserPanelId,
-  browserTabId
+  browserTabId,
+  browserViewId
 } from 'helpers/browser-tabs'
 import { keepAddressFocused } from './keep-input-focused'
 import { TabActions } from './TabActions'
@@ -68,7 +69,7 @@ export const BrowserTabs = ({
         onTabMouseDown={keepAddressFocused}
         tabId={tab => browserTabId(tabsId, tab)}
         panelId={tab =>
-          tab === BROWSER_TAB ? undefined : browserPanelId(tabsId)}
+          tab === BROWSER_TAB ? browserViewId(tabsId) : browserPanelId(tabsId)}
       />
     </TabsSlot>
     {apiUrl && (

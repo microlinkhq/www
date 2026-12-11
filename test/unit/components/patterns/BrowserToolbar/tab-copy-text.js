@@ -46,4 +46,12 @@ describe('tabCopy', () => {
     expect(tabCopy('headers', { apiUrl: API_URL }).text).toBeNull()
     expect(tabCopy('code', { apiUrl: API_URL, code: '' }).text).toBeNull()
   })
+
+  test('a header shown as markup copies as its text', () => {
+    const { text } = tabCopy('headers', {
+      stats: { 'server-timing': 'fetch;dur=12' }
+    })
+    expect(text).not.toContain('[object Object]')
+    expect(text).toContain('fetch;dur=12')
+  })
 })

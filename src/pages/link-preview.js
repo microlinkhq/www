@@ -127,6 +127,7 @@ const Hero = function Hero ({
   data,
   isSaved,
   isLoading,
+  hasFailed,
   onSubmit,
   chipId,
   onChipChange,
@@ -218,6 +219,7 @@ const Hero = function Hero ({
             data={data}
             isSaved={isSaved}
             isLoading={isLoading}
+            hasFailed={hasFailed}
             onSubmit={onSubmit}
             chipId={chipId}
             onChipChange={onChipChange}
@@ -549,6 +551,7 @@ const CapabilityTool = ({
   data,
   isSaved,
   isLoading,
+  hasFailed,
   onSubmit,
   chipId,
   onChipChange,
@@ -560,6 +563,7 @@ const CapabilityTool = ({
       savedUrl={SAVED_METADATA.url}
       isSaved={isSaved}
       isLoading={isLoading}
+      hasFailed={hasFailed}
       response={response}
       onSubmit={onSubmit}
       product='link-preview'
@@ -1431,6 +1435,7 @@ const LinkPreviewBody = ({ status, doFetch, data, response }) => {
         data={unifiedData}
         isSaved={unifiedData === SAVED_METADATA}
         isLoading={isLoading}
+        hasFailed={status === 'error'}
         onSubmit={doFetch}
         chipId={chipId}
         onChipChange={setChipId}

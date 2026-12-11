@@ -1,4 +1,4 @@
-import React, { act } from 'react'
+import React, { act, useState } from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { BrowserDetails } from '../../../../../src/components/patterns/BrowserToolbar/BrowserDetails'
@@ -19,7 +19,8 @@ const codeHtml = () =>
   page.props(page.all(node => node.nodeName === 'CODE')[0])
     .dangerouslySetInnerHTML.__html
 
-const panel = () => page.all(node => node.attributes.role === 'tabpanel')[0]
+const panel = () =>
+  page.all(node => node.attributes.id?.endsWith('-details'))[0]
 
 afterEach(async () => {
   await page.unmount()
@@ -94,4 +95,36 @@ describe('BrowserDetails', () => {
       expect(page.text()).toBe(text)
     }
   )
+
+  test('a preview that replaces its node while details are open is inert too', async () => {
+    const observers = []
+    class RecordingObserver {
+      constructor (callback) {
+        this.callback = callback
+        observers.push(this)
+      }
+
+      observe () {}
+      disconnect () {}
+    }
+    const swap = {}
+    const Page = () => {
+      const [version, setVersion] = useState(0)
+      swap.next = () => setVersion(value => value + 1)
+      return (
+        <div>
+          <div key={version} id={`preview-${version}`} />
+          <BrowserDetails tabsId='hero' activeTab='headers' stats={STATS} />
+        </div>
+      )
+    }
+    page = await mountInFakeDom(<Page />, {
+      window: { MutationObserver: RecordingObserver }
+    })
+    const preview = id => page.all(node => node.attributes.id === id)[0]
+    expect(preview('preview-0').attributes).toHaveProperty('inert')
+    await act(async () => swap.next())
+    await act(async () => observers.forEach(observer => observer.callback()))
+    expect(preview('preview-1').attributes).toHaveProperty('inert')
+  })
 })

@@ -37,6 +37,7 @@ export const PreviewBrowser = ({
   savedUrl,
   isSaved,
   isLoading,
+  hasFailed,
   response,
   onSubmit,
   product,
@@ -78,7 +79,7 @@ export const PreviewBrowser = ({
 
   const [body, setBody] = useState({ data, url: savedUrl })
   if (data !== body.data) setBody({ data, url: browser.currentUrl })
-  const showsBody = !isLoading && body.url === browser.currentUrl
+  const showsBody = !isLoading && !hasFailed && body.url === browser.currentUrl
 
   const content = {
     stats: nerdStats,
