@@ -15,8 +15,8 @@ vi.mock('components/pages/metadata/hero/intro', () => ({
   HeroIntro: () => null
 }))
 vi.mock('components/patterns/BrowserToolbar/BrowserDetails', () => ({
-  BrowserDetails: ({ activeTab, stats, snippets }) =>
-    activeTab !== 'browser' && stats
+  BrowserDetails: ({ activeTab, headers, snippets }) =>
+    activeTab !== 'browser' && headers
       ? `Response details ${snippets?.JavaScript}`
       : null
 }))

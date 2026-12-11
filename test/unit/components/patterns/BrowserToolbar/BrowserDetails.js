@@ -4,7 +4,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 import { BrowserDetails } from '../../../../../src/components/patterns/BrowserToolbar/BrowserDetails'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 
-const STATS = { 'x-cache-status': 'HIT', 'x-region': 'iad' }
+const HEADERS = { 'x-region': 'iad', 'cf-cache-status': 'HIT' }
 const SNIPPETS = { cURL: 'curl snippet', JavaScript: 'js snippet' }
 
 let page
@@ -29,23 +29,20 @@ afterEach(async () => {
 
 describe('BrowserDetails', () => {
   test('on the browser tab the panel is hidden and empty', async () => {
-    await mount({ activeTab: 'browser', stats: STATS })
+    await mount({ activeTab: 'browser', headers: HEADERS })
     expect(panel().attributes).toHaveProperty('hidden')
     expect(page.text()).toBe('')
   })
 
   test('the panel is labelled by the tab that opened it', async () => {
-    await mount({ stats: STATS })
+    await mount({ headers: HEADERS })
     expect(panel().attributes.id).toBe('hero-details')
     expect(panel().attributes['aria-labelledby']).toBe('hero-tab-headers')
   })
 
-  test('headers are grouped by section', async () => {
-    await mount({ stats: STATS })
-    expect(page.text()).toContain('Cache')
-    expect(page.text()).toContain('HIT')
-    expect(page.text()).toContain('Infrastructure')
-    expect(page.text()).toContain('iad')
+  test('headers are listed raw, one row per header, alphabetically', async () => {
+    await mount({ headers: HEADERS })
+    expect(page.text()).toBe('cf-cache-statusHITx-regioniad')
   })
 
   test('the Code tab shows its snippet before any response', async () => {
@@ -83,7 +80,7 @@ describe('BrowserDetails', () => {
   test('the Timing tab shows one bar per server-timing phase', async () => {
     await mount({
       activeTab: 'timing',
-      stats: { 'server-timing': 'fetch;dur=30,render;dur=10' }
+      headers: { 'server-timing': 'fetch;dur=30,render;dur=10' }
     })
     expect(page.text()).toContain('fetch')
     expect(page.text()).toContain('30.0ms (75%)')
@@ -91,7 +88,7 @@ describe('BrowserDetails', () => {
   })
 
   test('the Timing tab waits without a server-timing header', async () => {
-    await mount({ activeTab: 'timing', stats: STATS, isLoading: true })
+    await mount({ activeTab: 'timing', headers: HEADERS, isLoading: true })
     expect(page.text()).toBe('Loading the response…')
   })
 
@@ -129,7 +126,7 @@ describe('BrowserDetails', () => {
       return (
         <div>
           <div key={version} id={`preview-${version}`} />
-          <BrowserDetails tabsId='hero' activeTab='headers' stats={STATS} />
+          <BrowserDetails tabsId='hero' activeTab='headers' headers={HEADERS} />
         </div>
       )
     }

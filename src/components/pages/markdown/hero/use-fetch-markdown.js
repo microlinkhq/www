@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { extractNerdStats } from 'components/patterns/NerdStats/NerdStats'
+import { responseHeaders } from 'helpers/response-headers'
 import { mqlCode } from 'helpers/mql-code'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
@@ -51,7 +51,7 @@ export const useFetchMarkdown = ({
         setOutput({
           url,
           markdown: typeof md === 'string' ? md : JSON.stringify(md),
-          nerdStats: extractNerdStats(res.headers),
+          nerdStats: responseHeaders(res.headers),
           nerdResponse: JSON.stringify(json.data, null, 2)
         })
       } catch (err) {

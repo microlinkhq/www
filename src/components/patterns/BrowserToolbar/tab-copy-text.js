@@ -1,21 +1,13 @@
-import { nerdStatsSections } from 'components/patterns/NerdStats/NerdStats'
+import { headerRows } from 'helpers/response-headers'
 import { timingBars } from './timing-bars'
 
-const textValue = ({ key, value }, stats) =>
-  typeof value === 'string' || typeof value === 'number' ? value : stats[key]
+const headersText = headers =>
+  headerRows(headers)
+    .map(({ k, v }) => `${k}: ${v}`)
+    .join('\n')
 
-const headersText = stats =>
-  nerdStatsSections(stats)
-    .map(({ label, entries }) =>
-      [
-        label,
-        ...entries.map(entry => `${entry.label}: ${textValue(entry, stats)}`)
-      ].join('\n')
-    )
-    .join('\n\n')
-
-const timingText = stats =>
-  timingBars(stats)
+const timingText = headers =>
+  timingBars(headers)
     .map(({ name, dur, share }) => `${name}  ${dur} (${share})`)
     .join('\n')
 
@@ -25,9 +17,9 @@ const COPY_SOURCES = {
   data: { label: 'Copy data', text: ({ response }) => response },
   headers: {
     label: 'Copy headers',
-    text: ({ stats }) => (stats ? headersText(stats) : null)
+    text: ({ headers }) => (headers ? headersText(headers) : null)
   },
-  timing: { label: 'Copy timing', text: ({ stats }) => timingText(stats) }
+  timing: { label: 'Copy timing', text: ({ headers }) => timingText(headers) }
 }
 
 export const tabCopy = (tab, content) => {

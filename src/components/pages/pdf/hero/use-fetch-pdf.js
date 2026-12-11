@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { extractNerdStats } from 'components/patterns/NerdStats/NerdStats'
+import { responseHeaders } from 'helpers/response-headers'
 import { mqlCode } from 'helpers/mql-code'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
@@ -61,7 +61,7 @@ export const useFetchPdf = ({
         const data = json?.data
         if (data) {
           setNerdStats({
-            stats: extractNerdStats(res.headers),
+            stats: responseHeaders(res.headers),
             response: JSON.stringify(data, null, 2)
           })
         }

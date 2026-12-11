@@ -20,8 +20,8 @@ vi.mock('components/pages/markdown/hero/intro', () => ({
   HeroIntro: () => null
 }))
 vi.mock('components/patterns/BrowserToolbar/BrowserDetails', () => ({
-  BrowserDetails: ({ activeTab, stats }) =>
-    activeTab !== 'browser' && stats ? 'Response details' : null
+  BrowserDetails: ({ activeTab, headers }) =>
+    activeTab !== 'browser' && headers ? 'Response details' : null
 }))
 
 const LABEL = 'Saved excerpt'

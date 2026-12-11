@@ -1,6 +1,7 @@
 import { PRODUCTS } from 'components/pages/home/catalog'
 import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { parseServerTiming } from 'helpers/server-timing'
+import { headerRows } from 'helpers/response-headers'
 import { colors } from 'theme'
 import microlink from 'helpers/microlink'
 
@@ -12,13 +13,6 @@ import { VIOLET, ERROR, WARN } from './primitives'
 const { REQUEST_OPTS, INITIAL_VERTICAL, heroDemoPath } = heroDemoRequests
 
 const SUCCESS = colors.green8
-
-const headersToRows = headers => {
-  if (!headers) return []
-  return Object.entries(headers)
-    .map(([k, v]) => ({ k, v }))
-    .sort((a, b) => a.k.localeCompare(b.k))
-}
 
 const fmtDuration = ms =>
   ms >= 1000 ? `${(ms / 1000).toFixed(1)}s` : `${ms}ms`
@@ -94,7 +88,7 @@ const snapshotReq = (snapshot, cached, elapsedMs) => ({
   D: snapshot,
   apiUrl: cached.apiUrl,
   body: cached.body,
-  headerRows: headersToRows(cached.headers),
+  headerRows: headerRows(cached.headers),
   ...parseServerTiming(cached.headers['server-timing']),
   elapsedMs
 })

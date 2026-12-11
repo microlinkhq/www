@@ -114,7 +114,7 @@ export const Hero = function Hero ({
                 {...browser.toolbar}
                 apiUrl={apiUrl}
                 content={{
-                  stats: nerdStats,
+                  headers: nerdStats,
                   snippets,
                   response: nerdResponse
                 }}

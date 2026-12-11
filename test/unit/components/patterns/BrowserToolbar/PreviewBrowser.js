@@ -629,7 +629,7 @@ describe('PreviewBrowser', () => {
       response: { headers: new Headers({ 'x-cache-status': 'HIT' }) }
     })
     await page.click(browserTab(page, 'Headers'))
-    expect(page.text()).toContain('Cache')
+    expect(page.text()).toContain('x-cache-status')
     expect(page.text()).toContain('HIT')
   })
 

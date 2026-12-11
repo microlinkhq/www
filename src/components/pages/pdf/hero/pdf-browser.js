@@ -54,7 +54,7 @@ export const PdfBrowser = ({ onRequestTiming }) => {
         {...browser.toolbar}
         apiUrl={apiUrl}
         content={{
-          stats: nerdStats?.stats,
+          headers: nerdStats?.stats,
           snippets,
           response: nerdStats?.response
         }}
