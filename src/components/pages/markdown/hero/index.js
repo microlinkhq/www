@@ -31,7 +31,6 @@ export const Hero = function Hero ({
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)
   const abortRef = useRef(null)
-  const isSaved = output === SAVED_EXAMPLE
 
   const { displayedContent } = useStreamedContent(output.markdown)
 
@@ -113,7 +112,6 @@ export const Hero = function Hero ({
               />
               <Viewport
                 displayedContent={displayedContent}
-                isSaved={isSaved}
                 isLoading={isLoading}
                 details={browser.details}
                 nerdStats={output.nerdStats}

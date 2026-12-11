@@ -77,9 +77,9 @@ afterEach(async () => {
 })
 
 describe('before the visitor does anything', () => {
-  test('shows the whole saved excerpt, its label and its URL', async () => {
+  test('shows the whole saved excerpt and its URL, with no saved label', async () => {
     expect(pane().trimEnd()).toBe(SAVED_TEXT)
-    expect(page.text()).toContain(LABEL)
+    expect(page.text()).not.toContain(LABEL)
     expect(`https://${input().value}`).toBe(SAVED_EXAMPLE.url)
   })
 
@@ -103,11 +103,11 @@ describe('before the visitor does anything', () => {
     expect(pane().trimEnd()).toBe(SAVED_TEXT)
   })
 
-  test('serves the excerpt and its label in the first HTML', () => {
+  test('serves the excerpt without a saved label in the first HTML', () => {
     const html = renderMarkup(<Hero onRequestTiming={onRequestTiming} />)
     expect(html).toContain(SAVED_HEADING)
     expect(html).toContain(SAVED_TEXT.split('\n').at(-1))
-    expect(html).toContain(LABEL)
+    expect(html).not.toContain(LABEL)
     expect(html).not.toContain('role="alert"')
     expect(html).not.toContain('role="status"')
     expect(html).not.toContain('request limit')
@@ -203,12 +203,10 @@ describe('actions that call the API once', () => {
     await page.press(input(), 'Enter')
     await page.wait(BLUR_MS)
     expect(urls()).toEqual([SAVED_EXAMPLE.url])
-    expect(page.text()).toContain(LABEL)
     expect(pane().trimEnd()).toBe(SAVED_TEXT)
 
     await settle(() => requests[0].succeed({ markdown: 'live text' }))
     expect(pane().trimEnd()).toBe('live text')
-    expect(page.text()).not.toContain(LABEL)
     expect(onRequestTiming).toHaveBeenCalledTimes(1)
   })
 
@@ -229,35 +227,30 @@ describe('actions that call the API once', () => {
     await enter(SAVED_EXAMPLE.url)
     await settle(() => requests[0].succeed({ markdown: SAVED_TEXT }))
     expect(pane().trimEnd()).toBe(SAVED_TEXT)
-    expect(page.text()).not.toContain(LABEL)
   })
 
   test('an empty live answer does not leave the excerpt behind', async () => {
     await enter(SAVED_EXAMPLE.url)
     await settle(() => requests[0].succeed({}))
     expect(pane()).toBe('')
-    expect(page.text()).not.toContain(LABEL)
   })
 
   test('a null live answer does not leave the excerpt behind', async () => {
     await enter(SAVED_EXAMPLE.url)
     await settle(() => requests[0].succeed({ markdown: null }))
     expect(pane()).toBe('')
-    expect(page.text()).not.toContain(LABEL)
   })
 
   test('a markdown value that is not text is shown as JSON', async () => {
     await enter(OTHER_URL)
     await settle(() => requests[0].succeed({ markdown: { title: 'live' } }))
     expect(pane().trimEnd()).toBe('{"title":"live"}')
-    expect(page.text()).not.toContain(LABEL)
   })
 
   test('Enter on a new URL hides the excerpt while it loads', async () => {
     await enter(OTHER_URL)
     expect(urls()).toEqual([OTHER_URL])
     expect(pane()).toBe('')
-    expect(page.text()).not.toContain(LABEL)
     expect(page.byLabel('Loading markdown')).toBeDefined()
     expect(input().value).toBe('example.com/a')
 
@@ -308,7 +301,6 @@ describe('actions that call the API once', () => {
     expect(pane()).toBe('')
     await settle(() => requests[1].succeed({ markdown: 'live saved page' }))
     expect(pane().trimEnd()).toBe('live saved page')
-    expect(page.text()).not.toContain(LABEL)
 
     await page.click(page.byLabel('Go forward'))
     expect(urls()).toEqual([OTHER_URL, SAVED_EXAMPLE.url, OTHER_URL])
@@ -325,7 +317,6 @@ describe('actions that call the API once', () => {
 
     await settle(() => requests[0].succeed({ markdown: 'live text' }))
     expect(pane().trimEnd()).toBe('live text')
-    expect(page.text()).not.toContain(LABEL)
     expect(page.text()).toContain('Response details')
 
     await page.click(browserTab(page, 'Browser'))
@@ -453,7 +444,6 @@ describe('when a request the visitor made fails', () => {
     await page.click(page.byLabel('Dismiss error'))
     expect(page.byLabel('Error')).toBeUndefined()
     expect(pane()).toBe('')
-    expect(page.text()).not.toContain(LABEL)
     expect(input().value).toBe('example.com/a')
     expect(requests).toHaveLength(1)
   })
@@ -467,13 +457,12 @@ describe('when a request the visitor made fails', () => {
     )
   })
 
-  test('the saved URL keeps its excerpt and its label', async () => {
+  test('the saved URL keeps its excerpt', async () => {
     await enter(SAVED_EXAMPLE.url)
     await settle(() => requests[0].fail())
     expect(page.byLabel('Error')).toBeDefined()
     await page.click(page.byLabel('Dismiss error'))
     expect(pane().trimEnd()).toBe(SAVED_TEXT)
-    expect(page.text()).toContain(LABEL)
   })
 
   test('a live result stays if the same URL then fails', async () => {
@@ -485,7 +474,6 @@ describe('when a request the visitor made fails', () => {
     expect(page.byLabel('Error')).toBeDefined()
     await page.click(page.byLabel('Dismiss error'))
     expect(pane().trimEnd()).toBe('live text')
-    expect(page.text()).not.toContain(LABEL)
   })
 
   test('the next request clears the error', async () => {

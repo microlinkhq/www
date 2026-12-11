@@ -13,11 +13,9 @@ import {
   ErrorDismissButton,
   highlightMarkdown
 } from '../shared'
-import { SavedLabel } from 'components/patterns/SavedLabel'
 
 export const Viewport = ({
   displayedContent,
-  isSaved,
   isLoading,
   details,
   nerdStats,
@@ -33,7 +31,6 @@ export const Viewport = ({
       overflow: 'hidden'
     })}
   >
-    {isSaved && <SavedLabel>Saved excerpt</SavedLabel>}
     <MarkdownContentArea
       css={theme({
         position: 'absolute',
