@@ -82,10 +82,7 @@ const VIEWS = {
     isReady: ({ response }) => Boolean(response)
   },
   headers: { View: HeadersView, isReady: ({ headers }) => Boolean(headers) },
-  timing: {
-    View: TimingView,
-    isReady: ({ headers }) => timingBars(headers).length > 0
-  }
+  timing: { View: TimingView, isReady: ({ headers }) => Boolean(headers) }
 }
 
 const coveredSiblings = panel => {

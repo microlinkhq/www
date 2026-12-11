@@ -87,8 +87,13 @@ describe('BrowserDetails', () => {
     expect(page.text()).toContain('render')
   })
 
-  test('the Timing tab waits without a server-timing header', async () => {
-    await mount({ activeTab: 'timing', headers: HEADERS, isLoading: true })
+  test('the Timing tab says when the response has no server-timing header', async () => {
+    await mount({ activeTab: 'timing', headers: HEADERS })
+    expect(page.text()).toBe('No server-timing header on this response.')
+  })
+
+  test('the Timing tab waits for headers', async () => {
+    await mount({ activeTab: 'timing', response: '{}', isLoading: true })
     expect(page.text()).toBe('Loading the response…')
   })
 
