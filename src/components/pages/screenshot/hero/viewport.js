@@ -61,6 +61,10 @@ const ImageScroller = styled('div')`
       overflowY: $fullPage ? 'auto' : 'hidden',
       overscrollBehavior: 'contain'
     })}
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
 `
 
 export const Viewport = ({

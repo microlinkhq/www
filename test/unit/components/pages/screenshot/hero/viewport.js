@@ -67,6 +67,15 @@ describe('screenshot viewport', () => {
     expect(scroller.attributes).toContain('aria-label="Full page screenshot"')
   })
 
+  test('the scroller draws its focus ring inside the clipped frame', () => {
+    const { html, css } = render({ isFullPage: true })
+    const [, attributes] = html.match(/<div([^>]*)><img/)
+    const className = attributes.match(/class="[^"]*?([\w-]+)"/)[1]
+    expect(css).toMatch(
+      new RegExp(`\\.${className}:focus-visible\\{outline-offset:-2px;?\\}`)
+    )
+  })
+
   test('a viewport image covers the frame, a full page one keeps its height', () => {
     const viewport = imageRulesOf(render({ isFullPage: false }))
     expect(viewport).toContain('position:absolute')
