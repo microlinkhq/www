@@ -40,13 +40,17 @@ export const BrowserToolbar = ({
   handleHistoryClick,
   tabsId,
   activeTab,
-  handleTabChange
+  handleTabChange,
+  apiUrl,
+  content
 }) => (
   <>
     <BrowserTabs
       tabsId={tabsId}
       activeTab={activeTab}
       handleTabChange={handleTabChange}
+      apiUrl={apiUrl}
+      content={content}
     />
     <BrowserHeader>
       <NavButtons

@@ -55,6 +55,7 @@ export const Hero = function Hero ({
     detailsPending: isLoading
   })
 
+  const sdkSnippet = metadataSnippet(browser.currentUrl)
   const apiUrl = `https://api.microlink.io?${metadataQuery(browser.currentUrl)}`
 
   return (
@@ -101,14 +102,22 @@ export const Hero = function Hero ({
             })}
           >
             <BrowserWindow onClick={browser.handleWindowClick}>
-              <BrowserToolbar {...browser.toolbar} />
+              <BrowserToolbar
+                {...browser.toolbar}
+                apiUrl={apiUrl}
+                content={{
+                  stats: nerdStats?.stats,
+                  query: sdkSnippet,
+                  response: nerdStats?.response
+                }}
+              />
               <Viewport
                 metaData={metaData}
                 isSaved={metaData === SAVED_METADATA}
                 isLoading={isLoading}
                 details={browser.details}
                 nerdStats={nerdStats}
-                sdkSnippet={metadataSnippet(browser.currentUrl)}
+                sdkSnippet={sdkSnippet}
                 error={error}
                 setError={setError}
               />

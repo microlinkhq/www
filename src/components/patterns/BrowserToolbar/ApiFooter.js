@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React from 'react'
 import styled from 'styled-components'
 import { borders, colors, radii, theme, transition } from 'theme'
 import Flex from 'components/elements/Flex'
@@ -7,8 +7,7 @@ import { fadeInDown } from 'components/keyframes'
 import { copyText } from 'helpers/copy-text'
 import { trackEvent } from 'helpers/gtag'
 import { API_FOOTER_CLASS } from './BrowserWindow'
-
-const COPIED_FEEDBACK_MS = 1500
+import { useCopiedFlag } from './use-copied-flag'
 
 const FooterBar = styled(Flex)`
   ${theme({
@@ -98,21 +97,6 @@ const ClipboardIcon = () => (
     />
   </svg>
 )
-
-const useCopiedFlag = () => {
-  const [isCopied, setIsCopied] = useState(false)
-  const timerRef = useRef(null)
-
-  useEffect(() => () => clearTimeout(timerRef.current), [])
-
-  const markCopied = () => {
-    setIsCopied(true)
-    clearTimeout(timerRef.current)
-    timerRef.current = setTimeout(() => setIsCopied(false), COPIED_FEEDBACK_MS)
-  }
-
-  return [isCopied, markCopied]
-}
 
 export const ApiFooter = ({ apiUrl, product, children }) => {
   const [isCopied, markCopied] = useCopiedFlag()

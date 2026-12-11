@@ -398,6 +398,28 @@ describe('PreviewBrowser', () => {
     expect(prevented).toBe(false)
   })
 
+  test('the globe opens the request that ran, not the draft', async () => {
+    await mount()
+    await typeDraft('example.com/draft')
+    const open = vi.fn()
+    window.open = open
+    await act(async () =>
+      page.props(page.byLabel('Open API request in a new tab')).onClick()
+    )
+    expect(open).toHaveBeenCalledWith(
+      `https://api.microlink.io?url=${encodeURIComponent(SAVED.url)}`,
+      '_blank',
+      'noopener,noreferrer'
+    )
+  })
+
+  test('the copy button follows the open tab', async () => {
+    await mount()
+    expect(page.byLabel('Copy API URL')).toBeDefined()
+    await page.click(browserTab(page, 'Code'))
+    expect(page.byLabel('Copy code')).toBeDefined()
+  })
+
   test('the Code tab shows the snippet without asking the API', async () => {
     const { onSubmit } = await mount()
     await page.click(browserTab(page, 'Code'))

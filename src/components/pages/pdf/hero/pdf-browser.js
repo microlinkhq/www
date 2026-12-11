@@ -43,11 +43,20 @@ export const PdfBrowser = ({ onRequestTiming }) => {
     detailsPending: isLoading
   })
 
+  const sdkSnippet = pdfSnippet(browser.currentUrl)
   const apiUrl = `https://api.microlink.io?${pdfQuery(browser.currentUrl)}`
 
   return (
     <BrowserWindow onClick={browser.handleWindowClick}>
-      <BrowserToolbar {...browser.toolbar} />
+      <BrowserToolbar
+        {...browser.toolbar}
+        apiUrl={apiUrl}
+        content={{
+          stats: nerdStats?.stats,
+          query: sdkSnippet,
+          response: nerdStats?.response
+        }}
+      />
       <Viewport
         pdfSrc={pdfSrc}
         isSaved={isSaved}
@@ -57,7 +66,7 @@ export const PdfBrowser = ({ onRequestTiming }) => {
         isLoading={isLoading}
         details={browser.details}
         nerdStats={nerdStats}
-        sdkSnippet={pdfSnippet(browser.currentUrl)}
+        sdkSnippet={sdkSnippet}
         error={error}
         setError={setError}
       />

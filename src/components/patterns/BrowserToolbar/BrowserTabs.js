@@ -1,6 +1,7 @@
 import React from 'react'
 import styled from 'styled-components'
 import { theme } from 'theme'
+import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import { TerminalButton } from 'components/elements/Terminal/Terminal'
 import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
@@ -11,6 +12,7 @@ import {
   browserTabId
 } from 'helpers/browser-tabs'
 import { keepAddressFocused } from './keep-input-focused'
+import { TabActions } from './TabActions'
 
 const BROWSER_TAB_OPTIONS = BROWSER_TABS.map(({ value, label }) => ({
   value,
@@ -28,6 +30,10 @@ const TabStrip = styled(Flex)`
   })};
 `
 
+const TabsSlot = styled(Box)`
+  ${theme({ flex: 1, minWidth: 0 })};
+`
+
 const WindowButtons = styled(Flex)`
   ${theme({
     display: ['none', 'flex', 'flex', 'flex'],
@@ -39,23 +45,34 @@ const WindowButtons = styled(Flex)`
   })};
 `
 
-export const BrowserTabs = ({ tabsId, activeTab, handleTabChange }) => (
+export const BrowserTabs = ({
+  tabsId,
+  activeTab,
+  handleTabChange,
+  apiUrl,
+  content
+}) => (
   <TabStrip>
     <WindowButtons aria-hidden='true'>
       <TerminalButton.Red />
       <TerminalButton.Yellow />
       <TerminalButton.Green />
     </WindowButtons>
-    <SegmentedTabs
-      look='window'
-      label='Browser views'
-      options={BROWSER_TAB_OPTIONS}
-      value={activeTab}
-      onChange={handleTabChange}
-      onTabMouseDown={keepAddressFocused}
-      tabId={tab => browserTabId(tabsId, tab)}
-      panelId={tab =>
-        tab === BROWSER_TAB ? undefined : browserPanelId(tabsId)}
-    />
+    <TabsSlot>
+      <SegmentedTabs
+        look='window'
+        label='Browser views'
+        options={BROWSER_TAB_OPTIONS}
+        value={activeTab}
+        onChange={handleTabChange}
+        onTabMouseDown={keepAddressFocused}
+        tabId={tab => browserTabId(tabsId, tab)}
+        panelId={tab =>
+          tab === BROWSER_TAB ? undefined : browserPanelId(tabsId)}
+      />
+    </TabsSlot>
+    {apiUrl && (
+      <TabActions activeTab={activeTab} apiUrl={apiUrl} content={content} />
+    )}
   </TabStrip>
 )

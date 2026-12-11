@@ -74,9 +74,15 @@ export const PreviewBrowser = ({
     browser.currentUrl
   )}`
 
+  const content = {
+    stats: nerdStats,
+    query: buildSdkQuery(browser.currentUrl, NERD_QUERY_OPTIONS),
+    response: isLoading ? null : responseJson
+  }
+
   return (
     <BrowserWindow onClick={browser.handleWindowClick}>
-      <BrowserToolbar {...browser.toolbar} />
+      <BrowserToolbar {...browser.toolbar} apiUrl={apiUrl} content={content} />
       {header}
       <PreviewArea aria-busy={isLoading}>
         {children}
@@ -84,9 +90,7 @@ export const PreviewBrowser = ({
         <BrowserDetails
           {...browser.details}
           isLoading={isLoading}
-          stats={nerdStats}
-          query={buildSdkQuery(browser.currentUrl, NERD_QUERY_OPTIONS)}
-          response={isLoading ? null : responseJson}
+          {...content}
         />
       </PreviewArea>
       <ApiFooter apiUrl={apiUrl} product={product} />

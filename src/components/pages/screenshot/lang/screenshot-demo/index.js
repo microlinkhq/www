@@ -59,6 +59,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
     detailsPending: isLoading
   })
 
+  const sdkSnippet = screenshotSnippet(browser.currentUrl)
   const apiUrl = `https://api.microlink.io?screenshot&url=${encodeURIComponent(
     browser.currentUrl
   )}`
@@ -74,7 +75,15 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
       })}
     >
       <BrowserWindow onClick={browser.handleWindowClick}>
-        <BrowserToolbar {...browser.toolbar} />
+        <BrowserToolbar
+          {...browser.toolbar}
+          apiUrl={apiUrl}
+          content={{
+            stats: nerdStats,
+            query: sdkSnippet,
+            response: nerdResponse
+          }}
+        />
         <Viewport
           alt={alt}
           imgKey={imgKey}
@@ -88,7 +97,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
           isSaved={isSaved}
           details={browser.details}
           nerdStats={nerdStats}
-          nerdQuery={screenshotSnippet(browser.currentUrl)}
+          nerdQuery={sdkSnippet}
           nerdResponse={nerdResponse}
           error={error}
           setError={setError}

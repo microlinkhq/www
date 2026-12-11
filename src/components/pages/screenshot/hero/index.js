@@ -61,6 +61,7 @@ export const Hero = function Hero ({
     detailsPending: isLoading
   })
 
+  const sdkSnippet = screenshotSnippet(browser.currentUrl)
   const apiUrl = `https://api.microlink.io?screenshot&url=${encodeURIComponent(
     browser.currentUrl
   )}`
@@ -107,7 +108,15 @@ export const Hero = function Hero ({
             })}
           >
             <BrowserWindow onClick={browser.handleWindowClick}>
-              <BrowserToolbar {...browser.toolbar} />
+              <BrowserToolbar
+                {...browser.toolbar}
+                apiUrl={apiUrl}
+                content={{
+                  stats: nerdStats,
+                  query: sdkSnippet,
+                  response: nerdResponse
+                }}
+              />
               <Viewport
                 imgKey={imgKey}
                 screenshotSrc={screenshotSrc}
@@ -120,7 +129,7 @@ export const Hero = function Hero ({
                 isSaved={isSaved}
                 details={browser.details}
                 nerdStats={nerdStats}
-                nerdQuery={screenshotSnippet(browser.currentUrl)}
+                nerdQuery={sdkSnippet}
                 nerdResponse={nerdResponse}
                 error={error}
                 setError={setError}

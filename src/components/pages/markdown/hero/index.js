@@ -51,6 +51,7 @@ export const Hero = function Hero ({
     detailsPending: isLoading
   })
 
+  const sdkSnippet = markdownSnippet(browser.currentUrl)
   const apiUrl = `https://markdown.microlink.io/${stripProtocol(
     browser.currentUrl
   )}`
@@ -98,14 +99,22 @@ export const Hero = function Hero ({
             })}
           >
             <BrowserWindow onClick={browser.handleWindowClick}>
-              <BrowserToolbar {...browser.toolbar} />
+              <BrowserToolbar
+                {...browser.toolbar}
+                apiUrl={apiUrl}
+                content={{
+                  stats: output.nerdStats,
+                  query: sdkSnippet,
+                  response: output.nerdResponse
+                }}
+              />
               <Viewport
                 displayedContent={displayedContent}
                 isSaved={isSaved}
                 isLoading={isLoading}
                 details={browser.details}
                 nerdStats={output.nerdStats}
-                nerdQuery={markdownSnippet(browser.currentUrl)}
+                nerdQuery={sdkSnippet}
                 nerdResponse={output.nerdResponse}
                 error={error}
                 setError={setError}
