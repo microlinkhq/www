@@ -6,6 +6,7 @@ import Flex from 'components/elements/Flex'
 import { fadeInDown } from 'components/keyframes'
 import { copyText } from 'helpers/copy-text'
 import { trackEvent } from 'helpers/gtag'
+import { keepAddressFocused } from './keep-input-focused'
 import { tabCopy } from './tab-copy-text'
 import { useCopiedFlag } from './use-copied-flag'
 import { useSnippetLanguage } from './use-snippet-language'
@@ -81,6 +82,7 @@ const CopyAction = ({ activeTab, content }) => {
       data-copied={isCopied}
       title={label}
       aria-label={isCopied ? 'Copied!' : label}
+      onMouseDown={keepAddressFocused}
       onClick={handleCopy}
     >
       <Icon size={ACTION_ICON_SIZE} aria-hidden='true' />
@@ -99,6 +101,7 @@ export const TabActions = ({ activeTab, apiUrl, content }) => (
       type='button'
       title='Open API request in a new tab'
       aria-label='Open API request in a new tab'
+      onMouseDown={keepAddressFocused}
       onClick={() => openRequest(apiUrl)}
     >
       <Globe size={ACTION_ICON_SIZE} aria-hidden='true' />

@@ -451,6 +451,63 @@ describe('PreviewBrowser', () => {
     expect(page.text()).toContain('Loading the response…')
   })
 
+  test('a failed request does not show the last body for the new URL', async () => {
+    const outcome = {}
+    const RequestPage = () => {
+      const [isLoading, setIsLoading] = useState(false)
+      const [data, setData] = useState(SAVED)
+      outcome.fail = () => setIsLoading(false)
+      outcome.succeed = next => {
+        setData(next)
+        setIsLoading(false)
+      }
+      return (
+        <PreviewBrowser
+          data={data}
+          savedUrl={SAVED.url}
+          isSaved={data === SAVED}
+          isLoading={isLoading}
+          onSubmit={() => setIsLoading(true)}
+          product='link-preview'
+        >
+          <div>preview</div>
+        </PreviewBrowser>
+      )
+    }
+    page = await mountInFakeDom(<RequestPage />, {
+      window: { matchMedia: () => ({ matches: false }) }
+    })
+    await page.click(browserTab(page, 'Response'))
+    expect(page.text()).not.toContain('No response to show yet.')
+
+    await typeDraft('example.com/broken')
+    await page.press(input(), 'Enter')
+    await act(async () => outcome.fail())
+    expect(page.text()).toContain('No response to show yet.')
+
+    await typeDraft('example.com/works')
+    await page.press(input(), 'Enter')
+    await act(async () => outcome.succeed({ url: 'https://example.com/works' }))
+    expect(page.text()).not.toContain('No response to show yet.')
+  })
+
+  test('the globe and copy buttons keep a typed draft in the address bar', async () => {
+    await mount()
+    await page.focus(input())
+    const prevented = ['Open API request in a new tab', 'Copy API URL'].map(
+      label => {
+        let wasPrevented = false
+        page.props(page.byLabel(label)).onMouseDown({
+          preventDefault: () => {
+            wasPrevented = true
+          }
+        })
+        return wasPrevented
+      }
+    )
+    expect(prevented).toEqual([true, true])
+  })
+
   test('arrow keys move between the tabs', async () => {
     await mount()
     const tablist = page.all(node => node.attributes.role === 'tablist')[0]

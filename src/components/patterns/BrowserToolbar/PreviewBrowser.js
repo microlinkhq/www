@@ -76,10 +76,14 @@ export const PreviewBrowser = ({
     [browser.currentUrl]
   )
 
+  const [body, setBody] = useState({ data, url: savedUrl })
+  if (data !== body.data) setBody({ data, url: browser.currentUrl })
+  const showsBody = !isLoading && body.url === browser.currentUrl
+
   const content = {
     stats: nerdStats,
     snippets,
-    response: isLoading ? null : responseJson
+    response: showsBody ? responseJson : null
   }
 
   return (
