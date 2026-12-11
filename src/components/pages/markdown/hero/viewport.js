@@ -3,7 +3,7 @@ import { colors, theme } from 'theme'
 import Box from 'components/elements/Box'
 import Text from 'components/elements/Text'
 import { ApiErrorBody } from 'components/patterns/ApiError/ApiError'
-import NerdStatsOverlay from 'components/patterns/NerdStats/NerdStats'
+import { BrowserDetails } from 'components/patterns/BrowserToolbar/BrowserDetails'
 import {
   MarkdownContentArea,
   MarkdownOverlay,
@@ -13,15 +13,13 @@ import {
   ErrorDismissButton,
   highlightMarkdown
 } from '../shared'
-import { SavedLabel } from 'components/patterns/SavedLabel'
 
 export const Viewport = ({
   displayedContent,
-  isSaved,
   isLoading,
-  showNerdStats,
+  details,
   nerdStats,
-  nerdQuery,
+  snippets,
   nerdResponse,
   error,
   setError
@@ -33,7 +31,6 @@ export const Viewport = ({
       overflow: 'hidden'
     })}
   >
-    {isSaved && <SavedLabel>Saved excerpt</SavedLabel>}
     <MarkdownContentArea
       css={theme({
         position: 'absolute',
@@ -52,13 +49,12 @@ export const Viewport = ({
         </Spinner>
       </MarkdownOverlay>
     )}
-    {showNerdStats && nerdStats && (
-      <NerdStatsOverlay
-        stats={nerdStats}
-        mqlQuery={nerdQuery}
-        responseData={nerdResponse}
-      />
-    )}
+    <BrowserDetails
+      {...details}
+      stats={nerdStats}
+      snippets={snippets}
+      response={nerdResponse}
+    />
     {error && (
       <ErrorInline role='alert' aria-label='Error'>
         <svg

@@ -17,10 +17,10 @@ const render = props =>
   )
 
 describe('AddressBar', () => {
-  test('lists recent urls without their protocol', () => {
+  test('lists recent urls without https, http stays visible', () => {
     const html = render()
     expect(html).toContain('<span>first.com/path</span>')
-    expect(html).toContain('<span>second.com</span>')
+    expect(html).toContain('<span>http://second.com</span>')
   })
 
   test('is a plain input when the history has no active option', () => {

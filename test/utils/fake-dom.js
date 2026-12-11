@@ -49,6 +49,13 @@ class FakeNode {
       : []
   }
 
+  get previousElementSibling () {
+    const elements = (this.parentNode?.childNodes ?? []).filter(
+      node => node.nodeType === 1
+    )
+    return elements[elements.indexOf(this) - 1] ?? null
+  }
+
   appendChild (child) {
     return this.insertBefore(child, null)
   }
@@ -65,6 +72,25 @@ class FakeNode {
     this.childNodes = this.childNodes.filter(node => node !== child)
     child.parentNode = null
     return child
+  }
+
+  matches (selector) {
+    return selector.split(',').some(part => {
+      const simple = part.trim()
+      if (simple.startsWith('.')) {
+        return (this.attributes.class ?? '')
+          .split(' ')
+          .includes(simple.slice(1))
+      }
+      const attribute = simple.match(/^\[([\w-]+)="([^"]*)"\]$/)
+      if (attribute) return this.attributes[attribute[1]] === attribute[2]
+      return this.nodeName === simple.toUpperCase()
+    })
+  }
+
+  closest (selector) {
+    if (this.nodeType === 1 && this.matches(selector)) return this
+    return this.parentNode?.closest?.(selector) ?? null
   }
 
   setAttribute (name, value) {
@@ -139,6 +165,8 @@ export const mountInFakeDom = async (element, { window = {} } = {}) => {
   const document = createDocument()
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
   vi.stubGlobal('document', document)
+  vi.stubGlobal('addEventListener', () => {})
+  vi.stubGlobal('removeEventListener', () => {})
   vi.stubGlobal('window', {
     document,
     HTMLIFrameElement: class {},
@@ -190,8 +218,23 @@ export const mountInFakeDom = async (element, { window = {} } = {}) => {
         node.value = value
         reactProps(node).onChange({ target: node })
       }),
-    press: (node, key) =>
-      run(() => reactProps(node).onKeyDown({ key, target: node })),
+    press: (node, key, event) =>
+      run(() =>
+        reactProps(node).onKeyDown({
+          key,
+          target: node,
+          preventDefault () {},
+          ...event
+        })
+      ),
+    paste: (node, text) =>
+      run(() =>
+        reactProps(node).onPaste({
+          clipboardData: { getData: () => text },
+          currentTarget: node,
+          preventDefault () {}
+        })
+      ),
     click: async (node, whileHeld) => {
       if (reactProps(node).disabled) return
       node.clickRuns = (node.clickRuns ?? 0) + 1

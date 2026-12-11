@@ -5,7 +5,6 @@ import { describe, expect, test } from 'vitest'
 
 import themeSpec from '../../../../../src/theme'
 import { CapSourceBar } from '../../../../../src/components/pages/markdown/capabilities/source-bar'
-import { SourceToolbar } from '../../../../../src/components/pages/markdown/hero/source-toolbar'
 
 const noop = () => {}
 
@@ -38,17 +37,6 @@ const rulesFor = (css, matches) =>
     .join(';')
 
 const TOOLBARS = {
-  hero: (
-    <SourceToolbar
-      ui={{}}
-      navIndex={0}
-      navStack={['https://example.com']}
-      inputRef={createRef()}
-      history={[]}
-      displayValue='example.com'
-      handleChange={noop}
-    />
-  ),
   capabilities: (
     <CapSourceBar
       capInputRef={createRef()}

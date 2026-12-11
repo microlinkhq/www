@@ -1,8 +1,22 @@
 import { useCallback } from 'react'
+import { extractNerdStats } from 'components/patterns/NerdStats/NerdStats'
+import { mqlCode } from 'helpers/mql-code'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
 import { SCALED_URLS } from './history'
+
+const PDF_SCALE = 1.2
+
+export const pdfSnippets = url => mqlCode(url, pdfOptions(url))
+
+const pdfOptions = url =>
+  SCALED_URLS.includes(url) ? { pdf: true, scale: PDF_SCALE } : { pdf: true }
+
+export const pdfQuery = url => {
+  const { scale } = pdfOptions(url)
+  return `url=${encodeURIComponent(url)}&pdf` + (scale ? `&scale=${scale}` : '')
+}
 
 export const useFetchPdf = ({
   onRequestTiming,
@@ -12,7 +26,8 @@ export const useFetchPdf = ({
   awaitingSrcRef,
   setIsLoading,
   setError,
-  setPdfSrc
+  setPdfSrc,
+  setNerdStats
 }) =>
   useCallback(
     async (url, { track } = {}) => {
@@ -24,26 +39,34 @@ export const useFetchPdf = ({
       awaitingSrcRef.current = null
       setIsLoading(true)
       setError(null)
+      setNerdStats(null)
 
       const t0 = Date.now()
 
       let waitForPdfRender = false
       try {
-        const scale = SCALED_URLS.includes(url)
-        const { res, json } = await fetchApi(
-          `url=${encodeURIComponent(url)}&pdf` + (scale ? '&scale=1.2' : ''),
-          { signal: controller.signal }
-        )
+        const { res, json } = await fetchApi(pdfQuery(url), {
+          signal: controller.signal
+        })
+        if (controller.signal.aborted) return
         const elapsedMs = Date.now() - t0
 
         if (!res.ok) {
-          if (!controller.signal.aborted) setError(normalizeApiError(json, res))
+          setError(normalizeApiError(json, res))
           return
         }
 
         onRequestTiming?.(elapsedMs, url)
 
-        const src = json?.data?.pdf?.url
+        const data = json?.data
+        if (data) {
+          setNerdStats({
+            stats: extractNerdStats(res.headers),
+            response: JSON.stringify(data, null, 2)
+          })
+        }
+
+        const src = data?.pdf?.url
         if (src) {
           awaitingSrcRef.current = src
           hasPdfRef.current = true
@@ -69,6 +92,7 @@ export const useFetchPdf = ({
       awaitingSrcRef,
       setIsLoading,
       setError,
-      setPdfSrc
+      setPdfSrc,
+      setNerdStats
     ]
   )

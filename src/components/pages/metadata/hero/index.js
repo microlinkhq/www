@@ -1,43 +1,19 @@
-import React, { useEffect, useRef, useState } from 'react'
-import styled from 'styled-components'
-import { borders, colors, shadows, theme } from 'theme'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
-import { useAttractPulse } from 'components/hook/use-attract-pulse'
-import { useDemoUi } from 'components/hook/use-demo-ui'
+import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
+import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
+import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { FIRST_URL, HERO_LAYOUT } from '../shared'
 import { SAVED_METADATA } from 'helpers/saved-metadata'
-import { stripProtocol } from 'helpers/strip-protocol'
-import { ensureProtocol, stripForDisplay } from './url'
-import { addToHistory, MAX_HISTORY } from './history'
-import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
-import { Footer } from './footer'
 import { HeroIntro } from './intro'
 import { Viewport } from './viewport'
-import { useFetchMetadata } from './use-fetch-metadata'
-
-const BrowserWindow = styled('div')`
-  ${theme({
-    borderRadius: 5,
-    bg: 'white',
-    display: 'flex',
-    flexDirection: 'column',
-    minWidth: 0,
-    position: 'relative'
-  })};
-  border: ${borders[1]} ${colors.black05};
-  box-shadow: ${shadows[3]};
-
-  &:hover:not(:has(.meta-api-bar:hover)) .address-bar {
-    background: ${colors.gray1};
-    border-color: ${colors.black10};
-    box-shadow: none;
-
-    input {
-      color: ${colors.gray8};
-    }
-  }
-`
+import {
+  metadataQuery,
+  metadataSnippets,
+  useFetchMetadata
+} from './use-fetch-metadata'
 
 const DEFAULT_HISTORY = [
   SAVED_METADATA.url,
@@ -51,28 +27,11 @@ export const Hero = function Hero ({
   onUrlChange,
   onDataChange
 }) {
-  const [inputUrl, setInputUrl] = useState(SAVED_METADATA.url)
-  const [history, setHistory] = useState(DEFAULT_HISTORY)
-  const inputRef = useRef(null)
   const [metaData, setMetaData] = useState(SAVED_METADATA)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)
-  const [navStack, setNavStack] = useState([SAVED_METADATA.url])
-  const [navIndex, setNavIndex] = useState(0)
-  const {
-    isGlowing,
-    isAttractMode,
-    isPulsing,
-    isFocused,
-    hasInteracted,
-    setIsGlowing,
-    setIsAttractMode,
-    setIsPulsing,
-    setIsFocused,
-    setHasInteracted
-  } = useDemoUi()
+  const [nerdStats, setNerdStats] = useState(null)
   const abortRef = useRef(null)
-  const skipBlurRef = useRef(false)
 
   const fetchMetadata = useFetchMetadata({
     onRequestTiming,
@@ -81,129 +40,25 @@ export const Hero = function Hero ({
     abortRef,
     setIsLoading,
     setError,
-    setMetaData
+    setMetaData,
+    setNerdStats
   })
 
   useEffect(() => () => abortRef.current?.abort(), [])
 
-  useAttractPulse({ hasInteracted, setIsGlowing, setIsPulsing })
+  const browser = useBrowserNavigation({
+    firstUrl: SAVED_METADATA.url,
+    defaultHistory: DEFAULT_HISTORY,
+    load: fetchMetadata,
+    hasNerdStats: Boolean(nerdStats?.stats),
+    detailsPending: isLoading
+  })
 
-  const apiUrl = `https://api.microlink.io?url=${encodeURIComponent(inputUrl)}`
-
-  const displayValue = isFocused
-    ? stripProtocol(inputUrl)
-    : stripForDisplay(inputUrl)
-
-  const handleChange = e => {
-    setInputUrl(ensureProtocol(stripProtocol(e.target.value)))
-    stopAttract()
-  }
-
-  const handlePaste = e => {
-    const pastedText = e.clipboardData?.getData('text') ?? ''
-    const trimmedText = pastedText.trim()
-    const strippedText = stripProtocol(trimmedText)
-    if (strippedText === trimmedText) return
-    e.preventDefault()
-    const inputEl = e.currentTarget
-    const start = inputEl.selectionStart ?? inputEl.value.length
-    const end = inputEl.selectionEnd ?? inputEl.value.length
-    const nextValue =
-      inputEl.value.slice(0, start) + strippedText + inputEl.value.slice(end)
-    setInputUrl(ensureProtocol(stripProtocol(nextValue)))
-    stopAttract()
-    setTimeout(() => {
-      const cursorPosition = start + strippedText.length
-      inputEl.setSelectionRange(cursorPosition, cursorPosition)
-    }, 0)
-  }
-
-  const stopAttract = () => {
-    setIsGlowing(false)
-    setIsAttractMode(false)
-    setIsPulsing(false)
-    setHasInteracted(true)
-  }
-
-  const handleFocus = () => {
-    skipBlurRef.current = false
-    setIsFocused(true)
-    stopAttract()
-  }
-
-  const submitUrl = url => {
-    const normalized = ensureProtocol(url)
-    setIsFocused(false)
-    if (!normalized) return
-    const newStack = [...navStack.slice(0, navIndex + 1), normalized].slice(
-      -MAX_HISTORY
-    )
-    const newIndex = newStack.length - 1
-    setInputUrl(normalized)
-    setHistory(h => addToHistory(h, normalized))
-    setNavStack(newStack)
-    setNavIndex(newIndex)
-    fetchMetadata(normalized, { track: true })
-  }
-
-  const handleBack = () => {
-    if (navIndex === 0) return
-    skipBlurRef.current = true
-    stopAttract()
-    const newIndex = navIndex - 1
-    const url = navStack[newIndex]
-    setNavIndex(newIndex)
-    setInputUrl(url)
-    fetchMetadata(url)
-  }
-
-  const handleForward = () => {
-    if (navIndex >= navStack.length - 1) return
-    skipBlurRef.current = true
-    stopAttract()
-    const newIndex = navIndex + 1
-    const url = navStack[newIndex]
-    setNavIndex(newIndex)
-    setInputUrl(url)
-    fetchMetadata(url)
-  }
-
-  const handleBlur = e => {
-    const value = e.target.value
-    setTimeout(() => {
-      if (skipBlurRef.current) {
-        skipBlurRef.current = false
-        return
-      }
-      const normalized = ensureProtocol(value)
-      if (normalized && normalized !== navStack[navIndex]) {
-        submitUrl(normalized)
-      } else {
-        setInputUrl(normalized)
-        setIsFocused(false)
-      }
-    }, 150)
-  }
-
-  const handleKeyDown = e => {
-    if (e.key === 'Enter') {
-      skipBlurRef.current = true
-      e.target.blur()
-      submitUrl(e.target.value)
-    }
-    if (e.key === 'Escape') {
-      skipBlurRef.current = true
-      e.target.blur()
-      setIsFocused(false)
-    }
-  }
-
-  const handleHistoryClick = url => {
-    skipBlurRef.current = true
-    stopAttract()
-    inputRef.current?.blur()
-    submitUrl(url)
-  }
+  const snippets = useMemo(
+    () => metadataSnippets(browser.currentUrl),
+    [browser.currentUrl]
+  )
+  const apiUrl = `https://api.microlink.io?${metadataQuery(browser.currentUrl)}`
 
   return (
     <Flex
@@ -248,47 +103,26 @@ export const Hero = function Hero ({
               position: 'relative'
             })}
           >
-            <BrowserWindow
-              onClick={e => {
-                if (
-                  !e.target.closest('input') &&
-                  !e.target.closest('[role="listbox"]') &&
-                  !e.target.closest('.meta-api-bar')
-                ) {
-                  setIsFocused(false)
-                }
-              }}
-            >
+            <BrowserWindow onClick={browser.handleWindowClick}>
               <BrowserToolbar
-                navIndex={navIndex}
-                navStack={navStack}
-                handleBack={handleBack}
-                handleForward={handleForward}
-                ui={{
-                  isGlowing,
-                  isAttractMode,
-                  isPulsing,
-                  isFocused,
-                  hasInteracted
+                {...browser.toolbar}
+                apiUrl={apiUrl}
+                content={{
+                  stats: nerdStats?.stats,
+                  snippets,
+                  response: nerdStats?.response
                 }}
-                inputRef={inputRef}
-                displayValue={displayValue}
-                handleChange={handleChange}
-                handlePaste={handlePaste}
-                handleFocus={handleFocus}
-                handleBlur={handleBlur}
-                handleKeyDown={handleKeyDown}
-                history={history}
-                handleHistoryClick={handleHistoryClick}
               />
               <Viewport
                 metaData={metaData}
                 isSaved={metaData === SAVED_METADATA}
                 isLoading={isLoading}
+                details={browser.details}
+                nerdStats={nerdStats}
+                snippets={snippets}
                 error={error}
                 setError={setError}
               />
-              <Footer apiUrl={apiUrl} inputUrl={inputUrl} />
             </BrowserWindow>
           </Box>
         </Flex>

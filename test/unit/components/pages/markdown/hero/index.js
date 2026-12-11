@@ -3,14 +3,14 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { Hero } from '../../../../../../src/components/pages/markdown/hero'
 import { SAVED_EXAMPLE } from '../../../../../../src/components/pages/markdown/saved-example'
-import {
-  countWords,
-  estimateTokens,
-  formatCompactNumber
-} from '../../../../../../src/components/pages/markdown/shared'
 import { stubApiRequests } from '../../../../../utils/api-requests'
 import { mountInFakeDom } from '../../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../../utils/render-markup'
+import {
+  browserTab,
+  openedRequest,
+  selectedBrowserTab
+} from '../../../../../utils/browser-tabs'
 
 vi.mock('helpers/api-fetch', () => ({
   fetchApi: (...args) => globalThis.__fetchApi(...args)
@@ -19,9 +19,9 @@ vi.mock('helpers/gtag', () => ({ trackEvent: () => {} }))
 vi.mock('components/pages/markdown/hero/intro', () => ({
   HeroIntro: () => null
 }))
-vi.mock('components/patterns/NerdStats/NerdStats', async importOriginal => ({
-  ...(await importOriginal()),
-  default: () => 'Response details'
+vi.mock('components/patterns/BrowserToolbar/BrowserDetails', () => ({
+  BrowserDetails: ({ activeTab, stats }) =>
+    activeTab !== 'browser' && stats ? 'Response details' : null
 }))
 
 const LABEL = 'Saved excerpt'
@@ -45,7 +45,7 @@ const mount = async (element = <Hero onRequestTiming={onRequestTiming} />) => {
   })
 }
 
-const input = () => page.byLabel('Source URL')
+const input = () => page.byLabel('Browser address bar')
 const pane = () => page.all(node => node.nodeName === 'PRE')[0].textContent
 const urls = () => requests.map(({ url }) => url)
 const settle = async callback => {
@@ -77,9 +77,9 @@ afterEach(async () => {
 })
 
 describe('before the visitor does anything', () => {
-  test('shows the whole saved excerpt, its label and its URL', async () => {
+  test('shows the whole saved excerpt and its URL, with no saved label', async () => {
     expect(pane().trimEnd()).toBe(SAVED_TEXT)
-    expect(page.text()).toContain(LABEL)
+    expect(page.text()).not.toContain(LABEL)
     expect(`https://${input().value}`).toBe(SAVED_EXAMPLE.url)
   })
 
@@ -103,15 +103,11 @@ describe('before the visitor does anything', () => {
     expect(pane().trimEnd()).toBe(SAVED_TEXT)
   })
 
-  test('serves the excerpt, its counts and its label in the first HTML', () => {
+  test('serves the excerpt without a saved label in the first HTML', () => {
     const html = renderMarkup(<Hero onRequestTiming={onRequestTiming} />)
     expect(html).toContain(SAVED_HEADING)
     expect(html).toContain(SAVED_TEXT.split('\n').at(-1))
-    expect(html).toContain(LABEL)
-    expect(html.replace(/<!-- -->/g, '')).toContain(
-      `Excerpt: ${formatCompactNumber(countWords(SAVED_TEXT))} words · ` +
-        `${formatCompactNumber(estimateTokens(SAVED_TEXT))} tokens`
-    )
+    expect(html).not.toContain(LABEL)
     expect(html).not.toContain('role="alert"')
     expect(html).not.toContain('role="status"')
     expect(html).not.toContain('request limit')
@@ -207,50 +203,54 @@ describe('actions that call the API once', () => {
     await page.press(input(), 'Enter')
     await page.wait(BLUR_MS)
     expect(urls()).toEqual([SAVED_EXAMPLE.url])
-    expect(page.text()).toContain(LABEL)
     expect(pane().trimEnd()).toBe(SAVED_TEXT)
 
     await settle(() => requests[0].succeed({ markdown: 'live text' }))
     expect(pane().trimEnd()).toBe('live text')
-    expect(page.text()).not.toContain(LABEL)
-    expect(page.text()).toContain('2 words · 3 tokens')
-    expect(page.text()).not.toContain('Excerpt:')
     expect(onRequestTiming).toHaveBeenCalledTimes(1)
+  })
+
+  test('the request and the globe use the API markdown parameter', async () => {
+    await page.focus(input())
+    await page.press(input(), 'Enter')
+    await page.wait(BLUR_MS)
+    const [query] = globalThis.__fetchApi.mock.calls[0]
+    expect(Object.fromEntries(new URLSearchParams(query))).toEqual({
+      markdown: '',
+      meta: 'false',
+      url: SAVED_EXAMPLE.url
+    })
+    expect(await openedRequest(page)).toBe(`https://api.microlink.io?${query}`)
   })
 
   test('a live answer equal to the excerpt still drops the label', async () => {
     await enter(SAVED_EXAMPLE.url)
     await settle(() => requests[0].succeed({ markdown: SAVED_TEXT }))
     expect(pane().trimEnd()).toBe(SAVED_TEXT)
-    expect(page.text()).not.toContain(LABEL)
   })
 
   test('an empty live answer does not leave the excerpt behind', async () => {
     await enter(SAVED_EXAMPLE.url)
     await settle(() => requests[0].succeed({}))
     expect(pane()).toBe('')
-    expect(page.text()).not.toContain(LABEL)
   })
 
   test('a null live answer does not leave the excerpt behind', async () => {
     await enter(SAVED_EXAMPLE.url)
     await settle(() => requests[0].succeed({ markdown: null }))
     expect(pane()).toBe('')
-    expect(page.text()).not.toContain(LABEL)
   })
 
   test('a markdown value that is not text is shown as JSON', async () => {
     await enter(OTHER_URL)
     await settle(() => requests[0].succeed({ markdown: { title: 'live' } }))
     expect(pane().trimEnd()).toBe('{"title":"live"}')
-    expect(page.text()).not.toContain(LABEL)
   })
 
   test('Enter on a new URL hides the excerpt while it loads', async () => {
     await enter(OTHER_URL)
     expect(urls()).toEqual([OTHER_URL])
     expect(pane()).toBe('')
-    expect(page.text()).not.toContain(LABEL)
     expect(page.byLabel('Loading markdown')).toBeDefined()
     expect(input().value).toBe('example.com/a')
 
@@ -301,70 +301,71 @@ describe('actions that call the API once', () => {
     expect(pane()).toBe('')
     await settle(() => requests[1].succeed({ markdown: 'live saved page' }))
     expect(pane().trimEnd()).toBe('live saved page')
-    expect(page.text()).not.toContain(LABEL)
 
     await page.click(page.byLabel('Go forward'))
     expect(urls()).toEqual([OTHER_URL, SAVED_EXAMPLE.url, OTHER_URL])
   })
 
-  test('the first nerd stats click', async () => {
-    const nerd = () => page.byLabel('Show nerd stats')
+  test('the first Headers tab click', async () => {
+    const nerd = () => browserTab(page, 'Headers')
     await page.click(nerd())
     expect(urls()).toEqual([SAVED_EXAMPLE.url])
 
-    await page.click(page.byLabel('Hide nerd stats'))
+    await page.click(browserTab(page, 'Browser'))
     await page.click(nerd())
     expect(requests).toHaveLength(1)
 
     await settle(() => requests[0].succeed({ markdown: 'live text' }))
     expect(pane().trimEnd()).toBe('live text')
-    expect(page.text()).not.toContain(LABEL)
     expect(page.text()).toContain('Response details')
 
-    await page.click(page.byLabel('Hide nerd stats'))
+    await page.click(browserTab(page, 'Browser'))
     await page.click(nerd())
     expect(requests).toHaveLength(1)
   })
 
-  test('hiding the nerd stats of a request that failed', async () => {
-    await page.click(page.byLabel('Show nerd stats'))
+  test('the browser tab after a request that failed', async () => {
+    await page.click(browserTab(page, 'Headers'))
     await settle(() => requests[0].fail())
-    await page.click(page.byLabel('Hide nerd stats'))
+    await page.click(browserTab(page, 'Browser'))
     expect(requests).toHaveLength(1)
-    expect(page.byLabel('Show nerd stats')).toBeDefined()
+    expect(selectedBrowserTab(page)).toBe('Browser')
   })
 
   test.each([
     ['clicked', undefined],
     ['clicked slowly', holdUntilRequestsFail]
-  ])('nerd stats %s while a new URL is still a draft', async (_, whileHeld) => {
-    await page.focus(input())
-    await page.type(input(), OTHER_URL)
-    await page.click(page.byLabel('Show nerd stats'), whileHeld)
-    await page.wait(BLUR_MS)
-    expect(urls()).toEqual([OTHER_URL])
-    expect(page.byLabel('Hide nerd stats')).toBeDefined()
-    expect(page.byLabel('Recent URLs')).toBeUndefined()
-  })
+  ])(
+    'the Headers tab %s while a new URL is still a draft',
+    async (_, whileHeld) => {
+      await page.focus(input())
+      await page.type(input(), OTHER_URL)
+      await page.click(browserTab(page, 'Headers'), whileHeld)
+      await page.wait(BLUR_MS)
+      expect(urls()).toEqual([OTHER_URL])
+      expect(selectedBrowserTab(page)).toBe('Headers')
+      expect(page.byLabel('Recent URLs')).toBeUndefined()
+    }
+  )
 
-  test('nerd stats clicked while the field is empty', async () => {
+  test('the Headers tab clicked while the field is empty', async () => {
     await page.focus(input())
     await page.type(input(), '')
-    await page.click(page.byLabel('Show nerd stats'))
+    await page.click(browserTab(page, 'Headers'))
     await page.wait(BLUR_MS)
     expect(urls()).toEqual([SAVED_EXAMPLE.url])
     expect(`https://${input().value}`).toBe(SAVED_EXAMPLE.url)
   })
 
-  test('nerd stats hidden while a new URL is still a draft', async () => {
-    await page.click(page.byLabel('Show nerd stats'))
+  test('the browser tab picked while a new URL is still a draft', async () => {
+    await page.click(browserTab(page, 'Headers'))
     await settle(() => requests[0].succeed({ markdown: 'live text' }))
     await page.focus(input())
     await page.type(input(), OTHER_URL)
-    await page.click(page.byLabel('Hide nerd stats'))
+    await page.click(browserTab(page, 'Browser'))
     await page.wait(BLUR_MS)
     expect(urls()).toEqual([SAVED_EXAMPLE.url, OTHER_URL])
-    expect(page.byLabel('Show nerd stats')).toBeDefined()
+    expect(selectedBrowserTab(page)).toBe('Browser')
   })
 
   test.each(['Go back', 'Go forward'])(
@@ -443,7 +444,6 @@ describe('when a request the visitor made fails', () => {
     await page.click(page.byLabel('Dismiss error'))
     expect(page.byLabel('Error')).toBeUndefined()
     expect(pane()).toBe('')
-    expect(page.text()).not.toContain(LABEL)
     expect(input().value).toBe('example.com/a')
     expect(requests).toHaveLength(1)
   })
@@ -457,13 +457,12 @@ describe('when a request the visitor made fails', () => {
     )
   })
 
-  test('the saved URL keeps its excerpt and its label', async () => {
+  test('the saved URL keeps its excerpt', async () => {
     await enter(SAVED_EXAMPLE.url)
     await settle(() => requests[0].fail())
     expect(page.byLabel('Error')).toBeDefined()
     await page.click(page.byLabel('Dismiss error'))
     expect(pane().trimEnd()).toBe(SAVED_TEXT)
-    expect(page.text()).toContain(LABEL)
   })
 
   test('a live result stays if the same URL then fails', async () => {
@@ -475,8 +474,6 @@ describe('when a request the visitor made fails', () => {
     expect(page.byLabel('Error')).toBeDefined()
     await page.click(page.byLabel('Dismiss error'))
     expect(pane().trimEnd()).toBe('live text')
-    expect(page.text()).toContain('2 words · 3 tokens')
-    expect(page.text()).not.toContain(LABEL)
   })
 
   test('the next request clears the error', async () => {
@@ -488,13 +485,15 @@ describe('when a request the visitor made fails', () => {
   })
 
   test('old response details are not kept for the new URL', async () => {
-    await page.click(page.byLabel('Show nerd stats'))
+    await page.click(browserTab(page, 'Headers'))
     await settle(() => requests[0].succeed({ markdown: 'live text' }))
     await enter(OTHER_URL)
     await settle(() => requests[1].fail())
     await page.click(page.byLabel('Dismiss error'))
+    expect(selectedBrowserTab(page)).toBe('Headers')
     expect(page.text()).not.toContain('Response details')
-    await page.click(page.byLabel('Show nerd stats'))
+    await page.click(browserTab(page, 'Browser'))
+    await page.click(browserTab(page, 'Headers'))
     expect(page.text()).not.toContain('Response details')
     expect(urls()).toEqual([SAVED_EXAMPLE.url, OTHER_URL, OTHER_URL])
   })
@@ -517,4 +516,10 @@ test.each([
 
   await settle(() => requests[1].succeed({ markdown: 'second page' }))
   expect(pane().trimEnd()).toBe('second page')
+})
+
+test('unmounting during a request aborts it', async () => {
+  await enter(OTHER_URL)
+  await page.unmount()
+  expect(requests[0].signal.aborted).toBe(true)
 })

@@ -2,10 +2,20 @@ import React, { useRef } from 'react'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import { ErrorModal } from 'components/patterns/ApiError/ErrorModal'
+import { BrowserDetails } from 'components/patterns/BrowserToolbar/BrowserDetails'
 import { useErrorModalFocus } from 'components/hook/use-error-modal-focus'
 import { MetadataPreview } from './preview'
 
-export const Viewport = ({ metaData, isSaved, isLoading, error, setError }) => {
+export const Viewport = ({
+  metaData,
+  isSaved,
+  isLoading,
+  details,
+  nerdStats,
+  snippets,
+  error,
+  setError
+}) => {
   const errorModalRef = useRef(null)
   useErrorModalFocus({ error, setError, errorModalRef })
 
@@ -21,6 +31,12 @@ export const Viewport = ({ metaData, isSaved, isLoading, error, setError }) => {
         data={metaData}
         isSaved={isSaved}
         isLoading={isLoading}
+      />
+      <BrowserDetails
+        {...details}
+        stats={nerdStats?.stats}
+        snippets={snippets}
+        response={nerdStats?.response}
       />
       {error && (
         <ErrorModal

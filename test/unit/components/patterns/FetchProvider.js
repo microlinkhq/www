@@ -1,4 +1,4 @@
-import { act, createElement } from 'react'
+import React, { act, createElement } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import FetchProvider, {
@@ -9,10 +9,11 @@ import FetchProvider, {
 } from '../../../../src/components/patterns/FetchProvider'
 import { createHeadlessRoot } from '../../../utils/headless-root'
 
+import { mountInFakeDom } from '../../../utils/fake-dom'
+
 vi.mock('helpers/demo-links', () => ({
   findDemoLinkByVariations: () => undefined
 }))
-
 vi.mock('components/hook/use-query-state', () => ({
   useQueryState: () => [globalThis.__query.value, globalThis.__query.set]
 }))
@@ -132,5 +133,77 @@ describe('FetchProvider requests', () => {
     await mount()
     expect(globalThis.__request).toHaveBeenCalledTimes(1)
     expect(globalThis.__request.mock.calls[0][0]).toBe('https://stripe.com')
+  })
+})
+
+describe('FetchProvider cache', () => {
+  const CACHED = { data: { title: 'cached' }, response: {} }
+  const LIVE = { data: { title: 'live' }, response: { headers: {} } }
+  let page
+
+  const mountProvider = async () => {
+    const network = vi.fn(async () => LIVE)
+    vi.stubGlobal('__request', network)
+    globalThis.__query = { value: {}, set: () => {} }
+    let state
+    page = await mountInFakeDom(
+      <FetchProvider fromCache={() => CACHED}>
+        {fetchState => {
+          state = fetchState
+          return null
+        }}
+      </FetchProvider>
+    )
+    return { network, state: () => state }
+  }
+
+  afterEach(async () => {
+    await page.unmount()
+    vi.unstubAllGlobals()
+    delete globalThis.__query
+  })
+
+  test('a known URL is served from the cache', async () => {
+    const { network, state } = await mountProvider()
+    await act(async () =>
+      state().doFetch('https://example.com', { syncQuery: false })
+    )
+    expect(network).not.toHaveBeenCalled()
+    expect(state().data).toBe(CACHED.data)
+  })
+
+  test('a failed request drops the response of the one before it', async () => {
+    const { network, state } = await mountProvider()
+    await act(async () =>
+      state().doFetch('https://example.com', {
+        syncQuery: false,
+        skipCache: true
+      })
+    )
+    expect(state().response).toBe(LIVE.response)
+    network.mockRejectedValueOnce(
+      Object.assign(new Error('fail'), { code: 'EFAIL' })
+    )
+    await act(async () =>
+      state().doFetch('https://example.org', {
+        syncQuery: false,
+        skipCache: true
+      })
+    )
+    expect(state().response).toEqual({})
+  })
+
+  test('skipCache asks the API, so the response carries its headers', async () => {
+    const { network, state } = await mountProvider()
+    await act(async () =>
+      state().doFetch('https://example.com', {
+        syncQuery: false,
+        skipCache: true
+      })
+    )
+    expect(network).toHaveBeenCalledTimes(1)
+    expect(network.mock.calls[0][1]).not.toHaveProperty('skipCache')
+    expect(state().data).toBe(LIVE.data)
+    expect(state().response).toBe(LIVE.response)
   })
 })

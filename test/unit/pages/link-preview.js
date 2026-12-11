@@ -7,7 +7,7 @@ import LinkPreviewPage, {
   CHIP_SCROLLABLE
 } from '../../../src/pages/link-preview'
 import { findDemoLinkById } from '../../../src/helpers/demo-links'
-import { describeUrlFormDemo } from '../../utils/url-form-demo'
+import { describePreviewBrowserDemo } from '../../utils/preview-browser-demo'
 import { mountInFakeDom } from '../../utils/fake-dom'
 
 vi.mock('components/patterns/Layout', () => ({
@@ -80,7 +80,7 @@ describe('link-preview preview style chips', () => {
   })
 })
 
-describeUrlFormDemo({
+describePreviewBrowserDemo({
   name: '/link-preview hero',
   render: () => <LinkPreviewPage />,
   pathname: '/link-preview',

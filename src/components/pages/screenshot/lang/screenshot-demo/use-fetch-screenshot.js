@@ -1,11 +1,11 @@
 import { useCallback } from 'react'
-import {
-  extractNerdStats,
-  buildSdkQuery
-} from 'components/patterns/NerdStats/NerdStats'
+import { extractNerdStats } from 'components/patterns/NerdStats/NerdStats'
+import { mqlCode } from 'helpers/mql-code'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
+
+export const screenshotSnippets = url => mqlCode(url, { screenshot: true })
 
 export const useFetchScreenshot = ({
   onRequestTiming,
@@ -13,7 +13,6 @@ export const useFetchScreenshot = ({
   setIsLoading,
   setError,
   setNerdStats,
-  setNerdQuery,
   setNerdResponse,
   setScreenshotSrc,
   awaitingSrcRef,
@@ -30,6 +29,8 @@ export const useFetchScreenshot = ({
       awaitingSrcRef.current = null
       setIsLoading(true)
       setError(null)
+      setNerdStats(null)
+      setNerdResponse(null)
 
       const t0 = Date.now()
       let waitingForImage = false
@@ -39,10 +40,11 @@ export const useFetchScreenshot = ({
           `url=${encodeURIComponent(url)}&screenshot`,
           { signal: controller.signal }
         )
+        if (controller.signal.aborted) return
         const elapsedMs = Date.now() - t0
 
         if (!res.ok) {
-          if (!controller.signal.aborted) setError(normalizeApiError(json, res))
+          setError(normalizeApiError(json, res))
           return
         }
 
@@ -50,7 +52,6 @@ export const useFetchScreenshot = ({
 
         const stats = extractNerdStats(res.headers)
         setNerdStats(stats)
-        setNerdQuery(buildSdkQuery(url, { screenshot: true }))
         setNerdResponse(JSON.stringify(json.data, null, 2))
 
         const src = json?.data?.screenshot?.url
@@ -75,7 +76,6 @@ export const useFetchScreenshot = ({
       setIsLoading,
       setError,
       setNerdStats,
-      setNerdQuery,
       setNerdResponse,
       setScreenshotSrc,
       awaitingSrcRef,

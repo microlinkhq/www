@@ -1,11 +1,15 @@
 import { useCallback } from 'react'
-import {
-  extractNerdStats,
-  buildSdkQuery
-} from 'components/patterns/NerdStats/NerdStats'
+import { extractNerdStats } from 'components/patterns/NerdStats/NerdStats'
+import { mqlCode } from 'helpers/mql-code'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
+
+export const markdownSnippets = url =>
+  mqlCode(url, { markdown: true, meta: false })
+
+export const markdownQuery = url =>
+  `markdown&meta=false&url=${encodeURIComponent(url)}`
 
 export const useFetchMarkdown = ({
   onRequestTiming,
@@ -30,12 +34,9 @@ export const useFetchMarkdown = ({
       const t0 = Date.now()
 
       try {
-        const { res, json } = await fetchApi(
-          `url=${encodeURIComponent(
-            url
-          )}&data.markdown.attr=markdown&meta=false`,
-          { signal: controller.signal }
-        )
+        const { res, json } = await fetchApi(markdownQuery(url), {
+          signal: controller.signal
+        })
         if (controller.signal.aborted) return
         const elapsedMs = Date.now() - t0
 
@@ -51,10 +52,6 @@ export const useFetchMarkdown = ({
           url,
           markdown: typeof md === 'string' ? md : JSON.stringify(md),
           nerdStats: extractNerdStats(res.headers),
-          nerdQuery: buildSdkQuery(url, {
-            data: { markdown: { attr: 'markdown' } },
-            meta: false
-          }),
           nerdResponse: JSON.stringify(json.data, null, 2)
         })
       } catch (err) {

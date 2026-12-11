@@ -21,6 +21,7 @@ import {
 } from 'simple-icons'
 
 import { HeroCard } from './PreviewCards'
+import { copyText as copyToClipboard } from 'helpers/copy-text'
 
 const YOUTUBE_DEMO_DATA = {
   title: 'Wormholes Explained – Breaking Spacetime',
@@ -274,23 +275,6 @@ export const EMBED_SOURCE_PANEL_ID = 'embed-source-panel'
 export const embedSourceTabId = value => `embed-source-tab-${value}`
 const embedSourcePanelId = () => EMBED_SOURCE_PANEL_ID
 
-const fallbackCopy = text => {
-  try {
-    const el = document.createElement('textarea')
-    el.value = text
-    el.setAttribute('readonly', '')
-    el.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0'
-    document.body.appendChild(el)
-    el.focus()
-    el.select()
-    const ok = document.execCommand('copy')
-    document.body.removeChild(el)
-    return ok
-  } catch {
-    return false
-  }
-}
-
 const ExampleShell = styled(Box)`
   ${theme({
     width: '100%',
@@ -474,22 +458,11 @@ export const InteractiveExample = ({
     custom: metadataUrl
   })
 
-  const handleCopy = () => {
-    const markCopied = () => {
-      setIsCopied(true)
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
-      copyTimerRef.current = setTimeout(() => setIsCopied(false), 1500)
-    }
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard
-        .writeText(copyText)
-        .then(markCopied)
-        .catch(() => {
-          if (fallbackCopy(copyText)) markCopied()
-        })
-    } else if (fallbackCopy(copyText)) {
-      markCopied()
-    }
+  const handleCopy = async () => {
+    if (!(await copyToClipboard(copyText))) return
+    setIsCopied(true)
+    clearTimeout(copyTimerRef.current)
+    copyTimerRef.current = setTimeout(() => setIsCopied(false), 1500)
   }
 
   return (

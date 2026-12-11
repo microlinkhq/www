@@ -57,6 +57,7 @@ const PdfViewer = ({
   src,
   showToolbar = true,
   onLoad,
+  onError,
   style,
   className,
   ...rest
@@ -122,6 +123,7 @@ const PdfViewer = ({
           if (err?.name === 'RenderingCancelledException') return
           setError(err?.message || 'Failed to load PDF')
           setIsDocLoading(false)
+          onError?.()
         })
     })
 
@@ -129,7 +131,7 @@ const PdfViewer = ({
       cancelled = true
       cleanup()
     }
-  }, [src, cleanup])
+  }, [src, cleanup, onError])
 
   useEffect(() => {
     if (!pdf || totalPages === 0) return

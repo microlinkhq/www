@@ -5,6 +5,7 @@ import Box from 'components/elements/Box'
 import PdfViewer from 'components/elements/PdfViewer/PdfViewer'
 import { rotate, dash } from 'components/keyframes'
 import { clearLoadingForAwaitedAsset } from 'components/hook/clear-loading-for-awaited-asset'
+import { BrowserDetails } from 'components/patterns/BrowserToolbar/BrowserDetails'
 import { SavedLabel } from 'components/patterns/SavedLabel'
 import { ErrorModal } from './error-modal'
 
@@ -81,10 +82,13 @@ export const Viewport = ({
   awaitingSrcRef,
   setIsLoading,
   isLoading,
+  details,
+  nerdStats,
+  snippets,
   error,
   setError
 }) => {
-  const handleLoad = useCallback(() => {
+  const settleLoading = useCallback(() => {
     clearLoadingForAwaitedAsset(awaitingSrcRef, pdfSrc, setIsLoading)
   }, [awaitingSrcRef, pdfSrc, setIsLoading])
 
@@ -117,7 +121,8 @@ export const Viewport = ({
           key={imgKeyRef.current}
           src={pdfSrc}
           showToolbar={false}
-          onLoad={handleLoad}
+          onLoad={settleLoading}
+          onError={settleLoading}
           style={{
             width: '100%',
             height: '100%',
@@ -157,6 +162,12 @@ export const Viewport = ({
           </Spinner>
         </PdfOverlay>
       )}
+      <BrowserDetails
+        {...details}
+        stats={nerdStats?.stats}
+        snippets={snippets}
+        response={nerdStats?.response}
+      />
       {error && <ErrorModal error={error} setError={setError} />}
     </Box>
   )

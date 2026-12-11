@@ -404,10 +404,8 @@ const ToggleButton = styled.button`
   }
 `
 
-const NerdStatsOverlay = ({ stats, mqlQuery, responseData }) => {
-  if (!stats) return null
-
-  const sections = FULL_SECTIONS.map(section => ({
+export const nerdStatsSections = stats =>
+  FULL_SECTIONS.map(section => ({
     ...section,
     entries: section.keys
       .filter(k => stats[k] != null)
@@ -417,6 +415,11 @@ const NerdStatsOverlay = ({ stats, mqlQuery, responseData }) => {
         value: formatValue(k, stats[k])
       }))
   })).filter(s => s.entries.length > 0)
+
+const NerdStatsOverlay = ({ stats, mqlQuery, responseData }) => {
+  if (!stats) return null
+
+  const sections = nerdStatsSections(stats)
 
   if (sections.length === 0) return null
 
