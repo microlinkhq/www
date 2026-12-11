@@ -16,10 +16,10 @@ const OptionsTable = styled('table')`
     width: '100%',
     fontFamily: 'sans',
     fontSize: [0, 0, 1, 1],
-    color: 'black80'
+    color: 'black80',
+    textAlign: 'left'
   })};
   border-collapse: collapse;
-  text-align: left;
 
   th,
   td {
@@ -27,9 +27,9 @@ const OptionsTable = styled('table')`
       py: 3,
       pr: 3,
       borderBottom: 1,
-      borderBottomColor: 'black05'
+      borderBottomColor: 'black05',
+      verticalAlign: 'top'
     })};
-    vertical-align: top;
   }
 
   thead th {
@@ -102,7 +102,7 @@ export const Options = () => (
         the Markdown itself as the response body. With metadata on, it opens
         with YAML frontmatter: title, description, author and date.
       </Text>
-      <ArrowLink href='/docs/api/parameters/markdown#options'>
+      <ArrowLink href='/docs/api/parameters/markdown'>
         See every option
       </ArrowLink>
     </Flex>

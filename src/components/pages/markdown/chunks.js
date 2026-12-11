@@ -7,6 +7,7 @@ import Flex from 'components/elements/Flex'
 import LineBreak from 'components/elements/LineBreak'
 import Text from 'components/elements/Text'
 import ArrowLink from 'components/patterns/ArrowLink'
+import { stripForDisplay } from 'helpers/browser-address'
 import { CHUNK_EXAMPLE } from './chunk-example'
 import { CHUNK_FACTS } from './content'
 import {
@@ -15,8 +16,7 @@ import {
   DocumentViewer,
   HERO_LAYOUT,
   Subhead,
-  WordCountBadge,
-  stripForDisplay
+  WordCountBadge
 } from './shared'
 
 const CHUNK_PREVIEW_LINES = 4
@@ -27,39 +27,44 @@ const ChunkText = styled('pre')`
     fontFamily: 'mono',
     fontSize: 0,
     lineHeight: 2,
-    color: 'black80'
+    color: 'black80',
+    whiteSpace: 'pre-wrap',
+    display: '-webkit-box',
+    overflow: 'hidden'
   })};
-  white-space: pre-wrap;
   word-break: break-word;
-  display: -webkit-box;
   -webkit-line-clamp: ${CHUNK_PREVIEW_LINES};
   -webkit-box-orient: vertical;
-  overflow: hidden;
 `
 
-const HeadingPath = ({ headings }) => (
+const ChunkItem = styled('li')`
+  ${theme({ p: 3 })};
+
+  & + & {
+    ${theme({ borderTop: 1, borderTopColor: 'black05' })};
+  }
+`
+
+const HeadingLabel = ({ color, children }) => (
   <Text
     forwardedAs='span'
-    css={theme({
-      fontSize: 0,
-      fontWeight: 'bold',
-      color: headings.length ? 'black80' : 'black50',
-      minWidth: 0
-    })}
+    css={theme({ fontSize: 0, fontWeight: 'bold', color, minWidth: 0 })}
   >
-    {headings.length ? headings.join(' › ') : 'Before the first heading'}
+    {children}
   </Text>
 )
 
-const ChunkCard = ({ text, tokens, headings, index }) => (
-  <Box
-    forwardedAs='li'
-    css={theme({
-      p: 3,
-      borderTop: index === 0 ? 0 : 1,
-      borderTopColor: 'black05'
-    })}
-  >
+const HeadingPath = ({ headings }) =>
+  headings.length
+    ? (
+      <HeadingLabel color='black80'>{headings.join(' › ')}</HeadingLabel>
+      )
+    : (
+      <HeadingLabel color='black50'>Before the first heading</HeadingLabel>
+      )
+
+const ChunkCard = ({ text, tokens, headings }) => (
+  <ChunkItem>
     <Flex
       css={theme({
         justifyContent: 'space-between',
@@ -74,7 +79,7 @@ const ChunkCard = ({ text, tokens, headings, index }) => (
       </WordCountBadge>
     </Flex>
     <ChunkText>{text}</ChunkText>
-  </Box>
+  </ChunkItem>
 )
 
 const ChunkViewer = () => (
@@ -96,7 +101,7 @@ const ChunkViewer = () => (
       css={theme({ listStyle: 'none', p: 0, m: 0 })}
     >
       {CHUNK_EXAMPLE.chunks.map((chunk, index) => (
-        <ChunkCard key={`${index}-${chunk.tokens}`} index={index} {...chunk} />
+        <ChunkCard key={`${index}-${chunk.tokens}`} {...chunk} />
       ))}
     </Box>
     <Text
@@ -192,7 +197,7 @@ export const Chunks = () => (
             </Text>
           ))}
         </Box>
-        <ArrowLink href='/docs/api/parameters/markdown#chunk-for-embeddings'>
+        <ArrowLink href='/docs/api/parameters/markdown/chunk'>
           Read the chunk docs
         </ArrowLink>
       </Flex>

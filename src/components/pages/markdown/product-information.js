@@ -86,8 +86,8 @@ export const getFaqQuestions = () => {
             markdown.chunk.tokens from 256 to 8192, and markdown.chunk.overlap
             from 0 to 1024, at most half the chunk size. A chunk never spans two
             headings. See{' '}
-            <Link href='/docs/api/parameters/markdown#chunk-for-embeddings'>
-              chunk for embeddings
+            <Link href='/docs/api/parameters/markdown/chunk#chunk-size-and-overlap'>
+              chunk size and overlap
             </Link>
             .
           </div>
@@ -165,10 +165,7 @@ export const getFaqQuestions = () => {
             markdown.toc=false skips the table of contents,
             markdown.images=false removes images, and markdown.links=false keeps
             link text without the URLs. See{' '}
-            <Link href='/docs/api/parameters/markdown#options'>
-              the options
-            </Link>
-            .
+            <Link href='/docs/api/parameters/markdown'>the options</Link>.
           </div>
         </>
       )

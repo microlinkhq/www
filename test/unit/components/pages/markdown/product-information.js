@@ -13,12 +13,12 @@ vi.mock('components/patterns/OpenSource', () => ({
   default: () => null,
   getRepoStars: () => 0
 }))
-vi.mock('components/patterns/Features/Features', () => ({
-  default: () => null
-}))
 vi.mock('components/pages/markdown/capabilities', () => ({
   Capabilities: () => null
 }))
+vi.mock('components/pages/markdown/sources', () => ({ Sources: () => null }))
+vi.mock('components/pages/markdown/chunks', () => ({ Chunks: () => null }))
+vi.mock('components/pages/markdown/options', () => ({ Options: () => null }))
 vi.mock('components/patterns/Clients', () => ({ Clients: () => null }))
 vi.mock('components/pages/markdown/code-example', () => ({
   CodeExample: () => null
