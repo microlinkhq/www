@@ -7,6 +7,8 @@ import Text from 'components/elements/Text'
 import Email from 'components/elements/Email'
 import { Code } from 'components/elements/CodeEditor/CodeEditor'
 import { nerdStatsSections } from 'components/patterns/NerdStats/NerdStats'
+import ServerTiming from 'components/patterns/ServerTiming/ServerTiming'
+import { timingBars } from './timing-bars'
 import { CodeSnippets } from './CodeSnippets'
 import {
   BROWSER_TAB,
@@ -102,7 +104,9 @@ const HeadersView = ({ stats }) => (
   </Flex>
 )
 
-const ResponseView = ({ response }) => (
+const TimingView = ({ stats }) => <ServerTiming bars={timingBars(stats)} />
+
+const DataView = ({ response }) => (
   <Code language='json' wrap>
     {response}
   </Code>
@@ -128,11 +132,15 @@ const VIEWS = {
     isReady: ({ snippets }) =>
       Boolean(snippets) && Object.keys(snippets).length > 0
   },
-  response: {
-    View: ResponseView,
+  data: {
+    View: DataView,
     isReady: ({ response }) => Boolean(response)
   },
-  headers: { View: HeadersView, isReady: ({ stats }) => Boolean(stats) }
+  headers: { View: HeadersView, isReady: ({ stats }) => Boolean(stats) },
+  timing: {
+    View: TimingView,
+    isReady: ({ stats }) => timingBars(stats).length > 0
+  }
 }
 
 const coveredSiblings = panel => {

@@ -8,7 +8,11 @@ const CONTENT = {
   apiUrl: API_URL,
   code: "await mql('https://example.com')",
   response: '{"status":"success"}',
-  stats: { 'x-response-time': '1.2s', 'x-cache-status': 'HIT' }
+  stats: {
+    'x-response-time': '1.2s',
+    'x-cache-status': 'HIT',
+    'server-timing': 'fetch;dur=30,render;dur=10,total;dur=40'
+  }
 }
 
 describe('tabCopy', () => {
@@ -26,10 +30,21 @@ describe('tabCopy', () => {
     })
   })
 
-  test('the response tab copies the response body', () => {
-    expect(tabCopy('response', CONTENT)).toEqual({
-      label: 'Copy response',
+  test('the data tab copies the response body', () => {
+    expect(tabCopy('data', CONTENT)).toEqual({
+      label: 'Copy data',
       text: CONTENT.response
+    })
+  })
+
+  test('the timing tab copies one phase per line with its share', () => {
+    expect(tabCopy('timing', CONTENT)).toEqual({
+      label: 'Copy timing',
+      text: [
+        'fetch  30.0ms (75%)',
+        'render  10.0ms (25%)',
+        'total  40.0ms (100%)'
+      ].join('\n')
     })
   })
 
@@ -42,7 +57,11 @@ describe('tabCopy', () => {
   })
 
   test('a tab with nothing loaded yet has no text to copy', () => {
-    expect(tabCopy('response', { apiUrl: API_URL }).text).toBeNull()
+    expect(tabCopy('data', { apiUrl: API_URL }).text).toBeNull()
+    expect(tabCopy('timing', { apiUrl: API_URL }).text).toBeNull()
+    expect(
+      tabCopy('timing', { stats: { 'x-cache-status': 'HIT' } }).text
+    ).toBeNull()
     expect(tabCopy('headers', { apiUrl: API_URL }).text).toBeNull()
     expect(tabCopy('code', { apiUrl: API_URL, code: '' }).text).toBeNull()
   })

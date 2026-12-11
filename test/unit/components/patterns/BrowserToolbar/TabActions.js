@@ -79,8 +79,8 @@ describe('TabActions', () => {
 
   test('a tab with nothing to copy yet shows no copy button', async () => {
     vi.stubGlobal('__copyText', async () => true)
-    page = await mount({ activeTab: 'response' })
-    expect(page.byLabel('Copy response')).toBeUndefined()
+    page = await mount({ activeTab: 'data' })
+    expect(page.byLabel('Copy data')).toBeUndefined()
     expect(page.byLabel('Open API request in a new tab')).toBeDefined()
   })
 

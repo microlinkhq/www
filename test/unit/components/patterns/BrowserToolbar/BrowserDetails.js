@@ -75,9 +75,24 @@ describe('BrowserDetails', () => {
     expect(page.text()).toBe('Loading the response…')
   })
 
-  test('the Response tab shows the body even without headers', async () => {
-    await mount({ activeTab: 'response', response: '{}' })
+  test('the Data tab shows the body even without headers', async () => {
+    await mount({ activeTab: 'data', response: '{}' })
     expect(page.all(node => node.nodeName === 'CODE')).toHaveLength(1)
+  })
+
+  test('the Timing tab shows one bar per server-timing phase', async () => {
+    await mount({
+      activeTab: 'timing',
+      stats: { 'server-timing': 'fetch;dur=30,render;dur=10' }
+    })
+    expect(page.text()).toContain('fetch')
+    expect(page.text()).toContain('30.0ms (75%)')
+    expect(page.text()).toContain('render')
+  })
+
+  test('the Timing tab waits without a server-timing header', async () => {
+    await mount({ activeTab: 'timing', stats: STATS, isLoading: true })
+    expect(page.text()).toBe('Loading the response…')
   })
 
   test('the Headers tab waits for headers', async () => {
