@@ -68,8 +68,7 @@ const optionPages = () =>
 const landingSources = dir =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
     const file = path.join(dir, entry.name)
-    if (entry.isDirectory()) return landingSources(file)
-    return entry.name.endsWith('.js') ? [file] : []
+    return entry.isDirectory() ? landingSources(file) : [file]
   })
 
 const DOCS_HREF =
@@ -152,6 +151,11 @@ describe('markdown landing matches the markdown parameter docs', () => {
   test('every docs link on the landing reaches a page and heading that exist', () => {
     const links = docsLinks()
     expect(links.some(({ anchor }) => anchor)).toBe(true)
+    expect(
+      links.some(
+        ({ from }) => path.dirname(from) !== path.relative(ROOT, LANDING)
+      )
+    ).toBe(true)
     for (const { from, page, anchor } of links) {
       const file = docFile(page)
       expect(file, `${from} links ${page}`).toBeDefined()
