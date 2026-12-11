@@ -149,12 +149,11 @@ const useInertUnder = (panelRef, isOpen) => {
   useEffect(() => {
     if (!isOpen) return
     const panel = panelRef.current
-    const covered = new Set()
-    const cover = () =>
-      coveredSiblings(panel).forEach(node => {
-        node.setAttribute('inert', '')
-        covered.add(node)
-      })
+    let covered = []
+    const cover = () => {
+      covered = coveredSiblings(panel)
+      covered.forEach(node => node.setAttribute('inert', ''))
+    }
     cover()
     const observer = window.MutationObserver
       ? new window.MutationObserver(cover)

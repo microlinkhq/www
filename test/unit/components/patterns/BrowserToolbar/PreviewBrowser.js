@@ -559,6 +559,7 @@ describe('PreviewBrowser', () => {
     await page.wait(BLUR_MS)
     expect(onSubmit).not.toHaveBeenCalled()
     expect(input().value).toBe('github.com')
+    expect(page.all(node => node.attributes.role === 'listbox')).toHaveLength(0)
   })
 
   test('the globe and copy buttons keep a typed draft in the address bar', async () => {

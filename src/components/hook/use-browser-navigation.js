@@ -149,7 +149,10 @@ export const useBrowserNavigation = ({
         skipBlurRef.current = false
         return
       }
-      if (latestUrlRef.current !== currentUrl) return
+      if (latestUrlRef.current !== currentUrl) {
+        setIsFocused(false)
+        return
+      }
       if (toNavigableUrl(value) === currentUrl) {
         discardDraft()
       } else {
