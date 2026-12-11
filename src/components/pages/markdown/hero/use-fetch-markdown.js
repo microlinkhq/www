@@ -4,22 +4,28 @@ import { mqlCode } from 'helpers/mql-code'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
+import {
+  markdownParameter,
+  markdownQueryFlags,
+  markdownText
+} from './markdown-options'
 
-export const markdownSnippets = url =>
-  mqlCode(url, { markdown: true, meta: false })
+export const markdownSnippets = (url, options) =>
+  mqlCode(url, { markdown: markdownParameter(options), meta: false })
 
-export const markdownQuery = url =>
-  `markdown&meta=false&url=${encodeURIComponent(url)}`
+export const markdownQuery = (url, options) =>
+  `${markdownQueryFlags(options)}&meta=false&url=${encodeURIComponent(url)}`
 
 export const useFetchMarkdown = ({
   onRequestTiming,
   abortRef,
   setIsLoading,
   setError,
-  setOutput
+  setOutput,
+  options
 }) =>
   useCallback(
-    async (url, { track } = {}) => {
+    async (url, { track, options: requestOptions = options } = {}) => {
       if (track) trackEvent('demo submit', { product: 'markdown' })
       if (abortRef.current) abortRef.current.abort()
       const controller = new window.AbortController()
@@ -34,9 +40,12 @@ export const useFetchMarkdown = ({
       const t0 = Date.now()
 
       try {
-        const { res, json } = await fetchApi(markdownQuery(url), {
-          signal: controller.signal
-        })
+        const { res, json } = await fetchApi(
+          markdownQuery(url, requestOptions),
+          {
+            signal: controller.signal
+          }
+        )
         if (controller.signal.aborted) return
         const elapsedMs = Date.now() - t0
 
@@ -47,10 +56,9 @@ export const useFetchMarkdown = ({
 
         onRequestTiming?.(elapsedMs, url)
 
-        const md = json?.data?.markdown || ''
         setOutput({
           url,
-          markdown: typeof md === 'string' ? md : JSON.stringify(md),
+          markdown: markdownText(json?.data?.markdown || ''),
           nerdStats: responseHeaders(res.headers),
           nerdResponse: JSON.stringify(json.data, null, 2)
         })
@@ -62,5 +70,5 @@ export const useFetchMarkdown = ({
         if (!controller.signal.aborted) setIsLoading(false)
       }
     },
-    [onRequestTiming, abortRef, setIsLoading, setError, setOutput]
+    [onRequestTiming, abortRef, setIsLoading, setError, setOutput, options]
   )
