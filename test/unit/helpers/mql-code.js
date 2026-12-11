@@ -1386,4 +1386,30 @@ const data = await microlink.screenshot('https://github.com')`)
       expect(mqlCode(testUrl, { embed }).Python).toContain(`print(${body})`)
     })
   })
+
+  describe('sdkMethod', () => {
+    const options = { palette: true, video: true, audio: true, iframe: true }
+
+    test('metadata keeps media flags as options of one metadata call', () => {
+      const result = mqlCode(testUrl, { ...options, sdkMethod: 'metadata' })
+      expect(result.JavaScript).toContain(
+        `await microlink.metadata('${testUrl}', {`
+      )
+      expect(result.JavaScript).not.toMatch(/microlink\.(video|audio|embed)\(/)
+      for (const flag of ['palette', 'video', 'audio', 'iframe']) {
+        expect(result.JavaScript).toContain(`${flag}: true`)
+      }
+    })
+
+    test('never reaches the query of the other languages', () => {
+      const result = mqlCode(testUrl, { palette: true, sdkMethod: 'metadata' })
+      expect(result.cURL).not.toContain('sdkMethod')
+      expect(result.Python).not.toContain('sdkMethod')
+      expect(result.JavaScript).not.toContain('sdkMethod')
+    })
+
+    test('without it, video still routes to the video method', () => {
+      expect(mqlCode(testUrl, options).JavaScript).toContain('microlink.video(')
+    })
+  })
 })

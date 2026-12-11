@@ -4,13 +4,10 @@ import { mqlCode } from 'helpers/mql-code'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
+import { metadataParams, metadataQuery } from './metadata-options'
 
-const SDK_OPTIONS = { palette: true }
-
-export const metadataSnippets = url => mqlCode(url, SDK_OPTIONS)
-
-export const metadataQuery = url =>
-  `url=${encodeURIComponent(url)}&palette&video&audio`
+export const metadataSnippets = (url, options) =>
+  mqlCode(url, { ...metadataParams(options), sdkMethod: 'metadata' })
 
 export const useFetchMetadata = ({
   onRequestTiming,
@@ -20,10 +17,11 @@ export const useFetchMetadata = ({
   setIsLoading,
   setError,
   setMetaData,
-  setNerdStats
+  setNerdStats,
+  options
 }) =>
   useCallback(
-    async (url, { track } = {}) => {
+    async (url, { track, options: requestOptions = options } = {}) => {
       if (track) trackEvent('demo submit', { product: 'metadata' })
       if (abortRef.current) abortRef.current.abort()
       const controller = new window.AbortController()
@@ -36,9 +34,12 @@ export const useFetchMetadata = ({
       const t0 = Date.now()
 
       try {
-        const { res, json } = await fetchApi(metadataQuery(url), {
-          signal: controller.signal
-        })
+        const { res, json } = await fetchApi(
+          metadataQuery(url, requestOptions),
+          {
+            signal: controller.signal
+          }
+        )
         if (controller.signal.aborted) return
         const elapsedMs = Date.now() - t0
 
@@ -75,6 +76,7 @@ export const useFetchMetadata = ({
       setIsLoading,
       setError,
       setMetaData,
-      setNerdStats
+      setNerdStats,
+      options
     ]
   )

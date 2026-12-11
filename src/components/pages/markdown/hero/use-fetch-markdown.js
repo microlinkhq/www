@@ -4,17 +4,10 @@ import { mqlCode } from 'helpers/mql-code'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
-import {
-  markdownParameter,
-  markdownQueryFlags,
-  markdownText
-} from './markdown-options'
+import { markdownParams, markdownQuery, markdownText } from './markdown-options'
 
 export const markdownSnippets = (url, options) =>
-  mqlCode(url, { markdown: markdownParameter(options), meta: false })
-
-export const markdownQuery = (url, options) =>
-  `${markdownQueryFlags(options)}&meta=false&url=${encodeURIComponent(url)}`
+  mqlCode(url, markdownParams(options))
 
 export const useFetchMarkdown = ({
   onRequestTiming,

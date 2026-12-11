@@ -10,6 +10,9 @@ import { HERO_LAYOUT } from '../shared'
 import { HeroIntro } from './intro'
 import { Viewport } from './viewport'
 import { screenshotSnippets, useFetchScreenshot } from './use-fetch-screenshot'
+import { useOptionToggles } from 'components/hook/use-option-toggles'
+import { OptionToggles } from 'components/patterns/OptionToggles/OptionToggles'
+import { SCREENSHOT_TOGGLES, screenshotQuery } from './screenshot-options'
 
 const FIRST_URL = 'https://apple.com'
 const FIRST_IMAGE_URL = 'https://cdn.microlink.io/www/apple.png'
@@ -37,6 +40,13 @@ export const Hero = function Hero ({
 
   const { isSaved, setFromResult } = useSavedResult(setScreenshotSrc)
 
+  const [options, handleToggle] = useOptionToggles({
+    toggles: SCREENSHOT_TOGGLES,
+    product: 'screenshot',
+    onChange: nextOptions =>
+      fetchScreenshot(browser.currentUrl, { options: nextOptions })
+  })
+
   const fetchScreenshot = useFetchScreenshot({
     onRequestTiming,
     abortRef,
@@ -47,7 +57,8 @@ export const Hero = function Hero ({
     setScreenshotSrc: setFromResult,
     awaitingSrcRef,
     setImgKey,
-    setImgVisible
+    setImgVisible,
+    options
   })
 
   useEffect(() => () => abortRef.current?.abort(), [])
@@ -61,11 +72,12 @@ export const Hero = function Hero ({
   })
 
   const snippets = useMemo(
-    () => screenshotSnippets(browser.currentUrl),
-    [browser.currentUrl]
+    () => screenshotSnippets(browser.currentUrl, options),
+    [browser.currentUrl, options]
   )
-  const apiUrl = `https://api.microlink.io?screenshot&url=${encodeURIComponent(
-    browser.currentUrl
+  const apiUrl = `https://api.microlink.io?${screenshotQuery(
+    browser.currentUrl,
+    options
   )}`
 
   return (
@@ -127,6 +139,7 @@ export const Hero = function Hero ({
                 isLoading={isLoading}
                 setIsLoading={setIsLoading}
                 hasImageRef={hasImageRef}
+                isFullPage={options.fullPage}
                 awaitingSrcRef={awaitingSrcRef}
                 isSaved={isSaved}
                 details={browser.details}
@@ -137,6 +150,12 @@ export const Hero = function Hero ({
                 setError={setError}
               />
             </BrowserWindow>
+            <OptionToggles
+              label='Screenshot options'
+              toggles={SCREENSHOT_TOGGLES}
+              values={options}
+              onToggle={handleToggle}
+            />
           </Box>
         </Flex>
       </Flex>

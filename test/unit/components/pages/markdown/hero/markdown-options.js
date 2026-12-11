@@ -1,64 +1,71 @@
 import { describe, expect, test } from 'vitest'
 
+import { defaultToggleValues } from '../../../../../../src/helpers/option-toggles'
 import {
-  DEFAULT_MARKDOWN_TOGGLES,
-  isToggleChecked,
-  isToggleDisabled,
-  markdownParameter,
-  markdownQueryFlags,
+  MARKDOWN_TOGGLES,
+  markdownParams,
+  markdownQuery,
   markdownText
 } from '../../../../../../src/components/pages/markdown/hero/markdown-options'
 
-describe('with every option on', () => {
-  test('asks for plain markdown', () => {
-    expect(markdownParameter(DEFAULT_MARKDOWN_TOGGLES)).toBe(true)
-    expect(markdownQueryFlags(DEFAULT_MARKDOWN_TOGGLES)).toBe('markdown')
+const DEFAULTS = defaultToggleValues(MARKDOWN_TOGGLES)
+const URL = 'https://example.com/a?b=1'
+const query = values =>
+  Object.fromEntries(new URLSearchParams(markdownQuery(URL, values)))
+
+describe('with every option at its default', () => {
+  test('asks for plain markdown, without the page metadata', () => {
+    expect(markdownParams(DEFAULTS)).toEqual({ markdown: true, meta: false })
+    expect(markdownQuery(URL, DEFAULTS)).toBe(
+      `markdown&meta=false&url=${encodeURIComponent(URL)}`
+    )
   })
 
-  test('treats missing options as on', () => {
-    expect(markdownParameter(undefined)).toBe(true)
-    expect(markdownQueryFlags({})).toBe('markdown')
+  test('chunks are off', () => {
+    expect(DEFAULTS).toEqual({
+      toc: true,
+      images: true,
+      links: true,
+      chunk: false
+    })
   })
 })
 
 describe('with options turned off', () => {
-  const options = { toc: false, images: true, links: false }
+  const values = { ...DEFAULTS, toc: false, links: false }
 
-  test('sends only the ones turned off, as false', () => {
-    expect(markdownParameter(options)).toEqual({ toc: false, links: false })
+  test('sends only those, as false', () => {
+    expect(markdownParams(values)).toEqual({
+      markdown: { toc: false, links: false },
+      meta: false
+    })
   })
 
   test('uses the documented dot notation in the query', () => {
-    expect(markdownQueryFlags(options)).toBe(
-      'markdown.toc=false&markdown.links=false'
-    )
-  })
-
-  test('ignores keys that are not markdown options', () => {
-    expect(markdownParameter({ cache: false })).toBe(true)
+    expect(query(values)).toEqual({
+      'markdown.toc': 'false',
+      'markdown.links': 'false',
+      meta: 'false',
+      url: URL
+    })
   })
 })
 
 describe('chunk mode', () => {
-  const chunked = { ...DEFAULT_MARKDOWN_TOGGLES, chunk: true }
-
-  test('is off by default', () => {
-    expect(DEFAULT_MARKDOWN_TOGGLES.chunk).toBe(false)
-  })
+  const chunked = { ...DEFAULTS, chunk: true }
 
   test('sends chunk=true and nothing about the table of contents', () => {
-    expect(markdownParameter(chunked)).toEqual({ chunk: true })
-    expect(markdownQueryFlags(chunked)).toBe('markdown.chunk=true')
-    expect(markdownQueryFlags({ ...chunked, toc: false, images: false })).toBe(
-      'markdown.images=false&markdown.chunk=true'
-    )
-  })
-
-  test('shows the table of contents unchecked and disabled', () => {
-    expect(isToggleDisabled('toc', chunked)).toBe(true)
-    expect(isToggleChecked('toc', chunked)).toBe(false)
-    expect(isToggleDisabled('images', chunked)).toBe(false)
-    expect(isToggleChecked('images', chunked)).toBe(true)
+    expect(query(chunked)).toEqual({
+      'markdown.chunk': 'true',
+      meta: 'false',
+      url: URL
+    })
+    expect(query({ ...chunked, toc: false, images: false })).toEqual({
+      'markdown.images': 'false',
+      'markdown.chunk': 'true',
+      meta: 'false',
+      url: URL
+    })
   })
 })
 

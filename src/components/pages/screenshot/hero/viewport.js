@@ -31,6 +31,21 @@ const SpinnerCircle = styled('circle')`
   stroke-linecap: round;
 `
 
+const VIEWPORT_IMAGE = {
+  position: 'absolute',
+  inset: 0,
+  width: '100%',
+  height: '100%',
+  objectFit: 'cover',
+  display: 'block'
+}
+
+const FULL_PAGE_IMAGE = {
+  width: '100%',
+  height: 'auto',
+  display: 'block'
+}
+
 export const Viewport = ({
   imgKey,
   screenshotSrc,
@@ -39,6 +54,7 @@ export const Viewport = ({
   isLoading,
   setIsLoading,
   hasImageRef,
+  isFullPage,
   awaitingSrcRef,
   isSaved,
   details,
@@ -56,7 +72,9 @@ export const Viewport = ({
       css={theme({
         position: 'relative',
         aspectRatio: '16/10',
-        overflow: 'hidden'
+        overflowX: 'hidden',
+        overflowY: isFullPage ? 'auto' : 'hidden',
+        overscrollBehavior: 'contain'
       })}
     >
       <img
@@ -82,14 +100,7 @@ export const Viewport = ({
             setIsLoading
           )}
         css={[
-          theme({
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            display: 'block'
-          }),
+          theme(isFullPage ? FULL_PAGE_IMAGE : VIEWPORT_IMAGE),
           {
             filter: imgVisible ? 'blur(0px)' : 'blur(6px)',
             transition: 'filter 0.5s ease'

@@ -9,11 +9,10 @@ import { FIRST_URL, HERO_LAYOUT } from '../shared'
 import { SAVED_METADATA } from 'helpers/saved-metadata'
 import { HeroIntro } from './intro'
 import { Viewport } from './viewport'
-import {
-  metadataQuery,
-  metadataSnippets,
-  useFetchMetadata
-} from './use-fetch-metadata'
+import { metadataSnippets, useFetchMetadata } from './use-fetch-metadata'
+import { useOptionToggles } from 'components/hook/use-option-toggles'
+import { OptionToggles } from 'components/patterns/OptionToggles/OptionToggles'
+import { METADATA_TOGGLES, metadataQuery } from './metadata-options'
 
 const DEFAULT_HISTORY = [
   SAVED_METADATA.url,
@@ -33,6 +32,13 @@ export const Hero = function Hero ({
   const [nerdStats, setNerdStats] = useState(null)
   const abortRef = useRef(null)
 
+  const [options, handleToggle] = useOptionToggles({
+    toggles: METADATA_TOGGLES,
+    product: 'metadata',
+    onChange: nextOptions =>
+      fetchMetadata(browser.currentUrl, { options: nextOptions })
+  })
+
   const fetchMetadata = useFetchMetadata({
     onRequestTiming,
     onUrlChange,
@@ -41,7 +47,8 @@ export const Hero = function Hero ({
     setIsLoading,
     setError,
     setMetaData,
-    setNerdStats
+    setNerdStats,
+    options
   })
 
   useEffect(() => () => abortRef.current?.abort(), [])
@@ -55,10 +62,13 @@ export const Hero = function Hero ({
   })
 
   const snippets = useMemo(
-    () => metadataSnippets(browser.currentUrl),
-    [browser.currentUrl]
+    () => metadataSnippets(browser.currentUrl, options),
+    [browser.currentUrl, options]
   )
-  const apiUrl = `https://api.microlink.io?${metadataQuery(browser.currentUrl)}`
+  const apiUrl = `https://api.microlink.io?${metadataQuery(
+    browser.currentUrl,
+    options
+  )}`
 
   return (
     <Flex
@@ -124,6 +134,12 @@ export const Hero = function Hero ({
                 setError={setError}
               />
             </BrowserWindow>
+            <OptionToggles
+              label='Metadata options'
+              toggles={METADATA_TOGGLES}
+              values={options}
+              onToggle={handleToggle}
+            />
           </Box>
         </Flex>
       </Flex>

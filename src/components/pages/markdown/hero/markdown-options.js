@@ -1,39 +1,46 @@
+import {
+  defaultToggleValues,
+  paramsQuery,
+  toggleParams
+} from 'helpers/option-toggles'
+
+const dropWhenOff = name => on => on ? {} : { markdown: { [name]: false } }
+
 export const MARKDOWN_TOGGLES = [
-  { name: 'toc', label: 'Table of contents', defaultValue: true },
-  { name: 'images', label: 'Images', defaultValue: true },
-  { name: 'links', label: 'Link URLs', defaultValue: true },
-  { name: 'chunk', label: 'Chunks', defaultValue: false }
+  {
+    name: 'toc',
+    label: 'Table of contents',
+    defaultValue: true,
+    params: dropWhenOff('toc'),
+    disabledWhen: values => values.chunk === true
+  },
+  {
+    name: 'images',
+    label: 'Images',
+    defaultValue: true,
+    params: dropWhenOff('images')
+  },
+  {
+    name: 'links',
+    label: 'Link URLs',
+    defaultValue: true,
+    params: dropWhenOff('links')
+  },
+  {
+    name: 'chunk',
+    label: 'Chunks',
+    defaultValue: false,
+    params: on => (on ? { markdown: { chunk: true } } : {})
+  }
 ]
 
-export const DEFAULT_MARKDOWN_TOGGLES = Object.fromEntries(
-  MARKDOWN_TOGGLES.map(({ name, defaultValue }) => [name, defaultValue])
-)
+const DEFAULT_VALUES = defaultToggleValues(MARKDOWN_TOGGLES)
 
-export const isToggleDisabled = (name, options) =>
-  name === 'toc' && options.chunk === true
+export const markdownParams = (values = DEFAULT_VALUES) =>
+  toggleParams({ markdown: true, meta: false }, MARKDOWN_TOGGLES, values)
 
-export const isToggleChecked = (name, options) =>
-  !isToggleDisabled(name, options) && options[name]
-
-const changedToggles = options =>
-  MARKDOWN_TOGGLES.filter(
-    ({ name, defaultValue }) =>
-      options?.[name] !== undefined &&
-      options[name] !== defaultValue &&
-      !isToggleDisabled(name, options)
-  ).map(({ name }) => [name, options[name]])
-
-export const markdownParameter = options => {
-  const changed = changedToggles(options)
-  return changed.length === 0 ? true : Object.fromEntries(changed)
-}
-
-export const markdownQueryFlags = options => {
-  const changed = changedToggles(options)
-  return changed.length === 0
-    ? 'markdown'
-    : changed.map(([name, value]) => `markdown.${name}=${value}`).join('&')
-}
+export const markdownQuery = (url, values) =>
+  `${paramsQuery(markdownParams(values))}&url=${encodeURIComponent(url)}`
 
 const chunkHeader = ({ tokens }, index, total) =>
   `<!-- chunk ${index + 1} of ${total} · ${tokens} tokens -->`

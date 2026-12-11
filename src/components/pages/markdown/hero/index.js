@@ -7,16 +7,12 @@ import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolba
 import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { HERO_LAYOUT } from '../shared'
 import { SAVED_EXAMPLE } from '../saved-example'
-import { trackEvent } from 'helpers/gtag'
 import { HeroIntro } from './intro'
-import { DEFAULT_MARKDOWN_TOGGLES } from './markdown-options'
-import { MarkdownOptions } from './options'
+import { useOptionToggles } from 'components/hook/use-option-toggles'
+import { OptionToggles } from 'components/patterns/OptionToggles/OptionToggles'
+import { MARKDOWN_TOGGLES, markdownQuery } from './markdown-options'
 import { Viewport } from './viewport'
-import {
-  markdownQuery,
-  markdownSnippets,
-  useFetchMarkdown
-} from './use-fetch-markdown'
+import { markdownSnippets, useFetchMarkdown } from './use-fetch-markdown'
 import { useStreamedContent } from './use-streamed-content'
 
 const DEFAULT_HISTORY = [
@@ -33,10 +29,16 @@ export const Hero = function Hero ({
   const [output, setOutput] = useState(SAVED_EXAMPLE)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)
-  const [options, setOptions] = useState(DEFAULT_MARKDOWN_TOGGLES)
   const abortRef = useRef(null)
 
   const { displayedContent } = useStreamedContent(output.markdown)
+
+  const [options, handleToggle] = useOptionToggles({
+    toggles: MARKDOWN_TOGGLES,
+    product: 'markdown',
+    onChange: nextOptions =>
+      fetchMarkdown(browser.currentUrl, { options: nextOptions })
+  })
 
   const fetchMarkdown = useFetchMarkdown({
     onRequestTiming,
@@ -65,13 +67,6 @@ export const Hero = function Hero ({
     browser.currentUrl,
     options
   )}`
-
-  const handleToggle = (name, checked) => {
-    const nextOptions = { ...options, [name]: checked }
-    setOptions(nextOptions)
-    trackEvent('demo option', { product: 'markdown', option: name, checked })
-    fetchMarkdown(browser.currentUrl, { options: nextOptions })
-  }
 
   return (
     <Flex
@@ -136,7 +131,12 @@ export const Hero = function Hero ({
                 setError={setError}
               />
             </BrowserWindow>
-            <MarkdownOptions options={options} onToggle={handleToggle} />
+            <OptionToggles
+              label='Markdown options'
+              toggles={MARKDOWN_TOGGLES}
+              values={options}
+              onToggle={handleToggle}
+            />
           </Box>
         </Flex>
       </Flex>

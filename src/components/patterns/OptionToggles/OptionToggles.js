@@ -3,11 +3,7 @@ import styled from 'styled-components'
 import { colors, theme } from 'theme'
 import Flex from 'components/elements/Flex'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
-import {
-  MARKDOWN_TOGGLES,
-  isToggleChecked,
-  isToggleDisabled
-} from './markdown-options'
+import { isToggleChecked, isToggleDisabled } from 'helpers/option-toggles'
 
 const Fieldset = styled(Flex).attrs({ as: 'fieldset' })`
   ${theme({
@@ -61,19 +57,19 @@ const OptionLabel = styled(Flex).attrs({ as: 'label' })`
   }
 `
 
-export const MarkdownOptions = ({ options, onToggle }) => (
+export const OptionToggles = ({ label, toggles, values, onToggle }) => (
   <Fieldset>
-    <Legend>Markdown options</Legend>
-    {MARKDOWN_TOGGLES.map(({ name, label }) => (
-      <OptionLabel key={name}>
+    <Legend>{label}</Legend>
+    {toggles.map(toggle => (
+      <OptionLabel key={toggle.name}>
         <input
           type='checkbox'
-          name={name}
-          checked={isToggleChecked(name, options)}
-          disabled={isToggleDisabled(name, options)}
-          onChange={e => onToggle(name, e.target.checked)}
+          name={toggle.name}
+          checked={isToggleChecked(toggle, values)}
+          disabled={isToggleDisabled(toggle, values)}
+          onChange={e => onToggle(toggle.name, e.target.checked)}
         />
-        {label}
+        {toggle.label}
       </OptionLabel>
     ))}
   </Fieldset>

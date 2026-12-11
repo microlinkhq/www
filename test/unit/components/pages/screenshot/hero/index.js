@@ -19,5 +19,6 @@ describeAddressBarDemo({
   savedAsset: 'https://cdn.microlink.io/www/apple.png',
   result: { screenshot: { url: 'https://example.com/result.png' } },
   abortsOnUnmount: true,
-  assetErrors: true
+  assetErrors: true,
+  optionToggle: { name: 'fullPage', query: ['screenshot.fullPage', 'true'] }
 })

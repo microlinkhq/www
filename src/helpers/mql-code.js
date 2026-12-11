@@ -16,7 +16,7 @@ export const mqlCode = (url, options = {}) => {
   }
 
   const sdkOptions = withEmptyChunksEnabled(options)
-  const { binding, ...publicOptions } = sdkOptions
+  const { binding, sdkMethod, ...publicOptions } = sdkOptions
 
   const cliCommand = generateCliCommand(url, publicOptions)
 
@@ -183,7 +183,11 @@ const getFieldList = (meta, filter) => {
   }
 }
 
-const translateToSdkCalls = options => {
+const translateToSdkCalls = ({ sdkMethod, ...options }) => {
+  if (sdkMethod === 'metadata') {
+    const { apiKey, binding, ...opts } = options
+    return [{ method: 'metadata', binding: 'data', opts }]
+  }
   const { apiKey, meta, filter, embed, ...rest } = options
   const fieldList = getFieldList(meta, filter)
 

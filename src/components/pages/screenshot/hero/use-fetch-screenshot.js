@@ -4,8 +4,10 @@ import { mqlCode } from 'helpers/mql-code'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
+import { screenshotParams, screenshotQuery } from './screenshot-options'
 
-export const screenshotSnippets = url => mqlCode(url, { screenshot: true })
+export const screenshotSnippets = (url, options) =>
+  mqlCode(url, screenshotParams(options))
 
 export const useFetchScreenshot = ({
   onRequestTiming,
@@ -17,10 +19,11 @@ export const useFetchScreenshot = ({
   setScreenshotSrc,
   awaitingSrcRef,
   setImgKey,
-  setImgVisible
+  setImgVisible,
+  options
 }) =>
   useCallback(
-    async (url, { track } = {}) => {
+    async (url, { track, options: requestOptions = options } = {}) => {
       if (track) trackEvent('demo submit', { product: 'screenshot' })
       if (abortRef.current) abortRef.current.abort()
       const controller = new window.AbortController()
@@ -37,7 +40,7 @@ export const useFetchScreenshot = ({
       let waitForImageLoad = false
       try {
         const { res, json } = await fetchApi(
-          `url=${encodeURIComponent(url)}&screenshot`,
+          screenshotQuery(url, requestOptions),
           { signal: controller.signal }
         )
         if (controller.signal.aborted) return
@@ -82,6 +85,7 @@ export const useFetchScreenshot = ({
       setScreenshotSrc,
       awaitingSrcRef,
       setImgKey,
-      setImgVisible
+      setImgVisible,
+      options
     ]
   )

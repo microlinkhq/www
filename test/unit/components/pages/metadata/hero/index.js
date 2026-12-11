@@ -6,6 +6,11 @@ import { SAVED_METADATA } from '../../../../../../src/helpers/saved-metadata'
 import { stubApiRequests } from '../../../../../utils/api-requests'
 import { mountInFakeDom } from '../../../../../utils/fake-dom'
 import { browserTab, openedRequest } from '../../../../../utils/browser-tabs'
+import {
+  lastQuery,
+  optionCheckbox,
+  setOption
+} from '../../../../../utils/option-toggles'
 
 vi.mock('helpers/api-fetch', () => ({
   fetchApi: (...args) => globalThis.__fetchApi(...args)
@@ -153,5 +158,43 @@ describe('metadata hero', () => {
     await enter(OTHER_URL)
     await page.unmount()
     expect(requests[0].signal.aborted).toBe(true)
+  })
+})
+
+describe('metadata options', () => {
+  const checked = name => page.props(optionCheckbox(page, name)).checked
+
+  test('start as the request the preview needs, iframe off', async () => {
+    expect(['palette', 'video', 'audio', 'iframe'].map(checked)).toEqual([
+      true,
+      true,
+      true,
+      false
+    ])
+    await page.wait(LONGEST_OLD_DELAY_MS)
+    expect(requests).toEqual([])
+  })
+
+  test('turning video off asks again for the shown URL without it', async () => {
+    await setOption(page, 'video', false)
+    expect(urls()).toEqual([SAVED_METADATA.url])
+    expect(queries()[0]).toMatch(/&palette&audio$/)
+  })
+
+  test('iframe joins the request, the next URL and the globe', async () => {
+    await setOption(page, 'iframe', true)
+    await enter(OTHER_URL)
+    expect(lastQuery()).toMatchObject({ iframe: '', url: OTHER_URL })
+    const [query] = globalThis.__fetchApi.mock.calls.at(-1)
+    expect(await openedRequest(page)).toBe(`https://api.microlink.io?${query}`)
+  })
+
+  test('the code stays one metadata call with the chosen flags', async () => {
+    await setOption(page, 'iframe', true)
+    await page.click(browserTab(page, 'Headers'))
+    await act(async () => requests.at(-1).succeed(LIVE_DATA))
+    expect(page.text()).toContain("microlink.metadata('https://microlink.io/'")
+    expect(page.text()).toContain('iframe: true')
+    expect(page.text()).not.toMatch(/microlink\.(video|audio|embed)\(/)
   })
 })

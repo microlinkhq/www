@@ -21,5 +21,6 @@ describeAddressBarDemo({
   savedAsset: 'https://cdn.microlink.io/pdf/rauchg.pdf',
   result: { pdf: { url: 'https://example.com/result.pdf' } },
   scaledUrls: [FIRST_URL, 'https://nav.al/david-deutsch'],
-  abortsOnUnmount: true
+  abortsOnUnmount: true,
+  optionToggle: { name: 'adblock', query: ['adblock', 'false'] }
 })
