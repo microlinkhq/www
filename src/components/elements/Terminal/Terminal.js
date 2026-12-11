@@ -1,20 +1,10 @@
-import {
-  theme,
-  speed,
-  toMs,
-  timings,
-  cx,
-  colors,
-  radii,
-  borders,
-  space
-} from 'theme'
+import { theme, cx, radii, borders, space } from 'theme'
 import {
   FadeBackground,
   FadeBackgroundProvider
 } from '../FadeBackground/FadeBackground'
 import { childrenTextAll } from 'helpers/children-text-all'
-import styled, { css, keyframes } from 'styled-components'
+import styled, { css } from 'styled-components'
 import { aspectRatio } from 'helpers/aspect-ratio'
 import { wordBreak } from 'helpers/style'
 import { blinkCursorLayoutStyle, blinkCursorStyle } from './blink-cursor'
@@ -40,15 +30,6 @@ export const { width: TERMINAL_WIDTH, height: TERMINAL_HEIGHT } = aspectRatio([
   0.68,
   0.68
 ])
-
-const createBgAnimation = color => keyframes`
-from {
-  background: transparent;
-}
-to {
-  background: ${color};
-}
-`
 
 const fromString = text => {
   if (Array.isArray(text)) return text
@@ -96,106 +77,18 @@ const TerminalHeader = styled('div')`
     `}
 `
 
-const animationStyle = css`
-  background: transparent;
-  animation-name: ${props => createBgAnimation(cx(props.color))};
-  animation-timing-function: ${timings.long};
-  animation-fill-mode: both;
-  animation-direction: alternate;
-  animation-iteration-count: infinite;
-`
-
-export const TerminalButton = styled('div')`
-  border-radius: 50px;
-  width: 12px;
-  height: 12px;
-
-  border: 1px solid;
-  border-color: ${colors.black10};
-  background: ${props => cx(props.color)};
-  ${({ $loading }) => $loading && animationStyle}
-`
-
-const animationSpeed = speed.slowly
-const animationDuration = toMs(animationSpeed)
-const animationDelay = (n = 1) => `${(animationSpeed / 2) * n}ms`
-
-const TerminalButtonRed = ({ loading, ...props }) => (
-  <TerminalButton
-    color='fullscreen'
-    $loading={loading}
-    style={
-      loading
-        ? {
-            animationDelay: animationDelay(1),
-            animationDuration
-          }
-        : undefined
-    }
-    {...props}
-  />
-)
-
-const TerminalButtonYellow = ({ loading, ...props }) => (
-  <TerminalButton
-    $loading={loading}
-    style={Object.assign(
-      { margin: '0 4px' },
-      loading && { animationDelay: animationDelay(2), animationDuration }
-    )}
-    color='minimize'
-    {...props}
-  />
-)
-
-const TerminalButtonGreen = ({ loading, ...props }) => (
-  <TerminalButton
-    $loading={loading}
-    color='close'
-    style={
-      loading
-        ? {
-            animationDelay: animationDelay(3),
-            animationDuration
-          }
-        : undefined
-    }
-    {...props}
-  />
-)
-
-TerminalButton.Green = TerminalButtonGreen
-TerminalButton.Yellow = TerminalButtonYellow
-TerminalButton.Red = TerminalButtonRed
-
 const TerminalTitleWrapper = styled('div')`
   display: flex;
   justify-content: center;
   flex: 1;
-  margin-left: ${props => (props.$showWindowButtons ? '-3rem' : 0)};
 `
 
 const TerminalHeaderSpacer = styled('div')`
   flex: 1;
 `
 
-const TerminalWindowButtons = styled('div')`
-  display: flex;
-  align-items: center;
-
-  ${props =>
-    props.$flush &&
-    css`
-      padding: 0 ${space[3]};
-      flex-shrink: 0;
-      border-right: ${borders[1]};
-      border-right-color: ${cx('black10')};
-      ${theme({ display: ['none', 'flex', 'flex', 'flex'] })}
-    `}
-`
-
-const TerminalTitle = ({ children, showWindowButtons = true }) => (
-  <TerminalTitleWrapper $showWindowButtons={showWindowButtons}>
+const TerminalTitle = ({ children }) => (
+  <TerminalTitleWrapper>
     <Text
       css={theme({
         color: 'black40',
@@ -257,38 +150,29 @@ const getHeaderLayout = ({
   title,
   headerContent,
   showHeader,
-  showWindowButtons,
   showTitle,
-  showAction
+  showAction,
+  compactAction
 }) => {
   const hasTitle = showTitle && title
   const hasHeaderContent = Boolean(headerContent)
   const useCompactAction =
-    showHeader &&
-    !showWindowButtons &&
-    !hasTitle &&
-    !hasHeaderContent &&
-    showAction
+    compactAction && showHeader && !hasTitle && !hasHeaderContent && showAction
   const renderHeader =
     showHeader &&
-    (hasHeaderContent ||
-      (!useCompactAction && (showWindowButtons || hasTitle || showAction)))
+    (hasHeaderContent || (!useCompactAction && (hasTitle || showAction)))
 
   return { hasTitle, hasHeaderContent, useCompactAction, renderHeader }
 }
 
-const TerminalHeaderTitle = ({ title, hasTitle, showWindowButtons }) => (
-  <>
-    {hasTitle && (
-      <TerminalTitle showWindowButtons={showWindowButtons}>
-        {title}
-      </TerminalTitle>
-    )}
-    {!hasTitle && showWindowButtons && (
+const TerminalHeaderTitle = ({ title, hasTitle }) =>
+  hasTitle
+    ? (
+      <TerminalTitle>{title}</TerminalTitle>
+      )
+    : (
       <TerminalHeaderSpacer aria-hidden='true' />
-    )}
-  </>
-)
+      )
 
 const TerminalHeaderAction = ({ ActionComponent, text, hasHeaderContent }) =>
   hasHeaderContent
@@ -315,7 +199,6 @@ const TerminalProvider = ({
   ActionComponent = CodeCopy,
   text,
   children,
-  loading = false,
   title,
   header,
   headerContent,
@@ -324,9 +207,9 @@ const TerminalProvider = ({
   contentLabelledBy,
   showFade = true,
   showHeader = true,
-  showWindowButtons = true,
   showTitle = true,
   showAction = true,
+  compactAction = false,
   autoHeight = false,
   ...props
 }) => {
@@ -336,9 +219,9 @@ const TerminalProvider = ({
       title,
       headerContent,
       showHeader,
-      showWindowButtons,
       showTitle,
-      showAction
+      showAction,
+      compactAction
     })
 
   return (
@@ -354,23 +237,12 @@ const TerminalProvider = ({
       >
         {renderHeader && (
           <TerminalHeader {...header} $flush={hasHeaderContent}>
-            {showWindowButtons && (
-              <TerminalWindowButtons $flush={hasHeaderContent}>
-                <TerminalButton.Red loading={loading} />
-                <TerminalButton.Yellow loading={loading} />
-                <TerminalButton.Green loading={loading} />
-              </TerminalWindowButtons>
-            )}
             {hasHeaderContent
               ? (
                 <Box css={theme({ flex: 1, minWidth: 0 })}>{headerContent}</Box>
                 )
               : (
-                <TerminalHeaderTitle
-                  title={title}
-                  hasTitle={hasTitle}
-                  showWindowButtons={showWindowButtons}
-                />
+                <TerminalHeaderTitle title={title} hasTitle={hasTitle} />
                 )}
             {showAction && ActionComponent && (
               <TerminalHeaderAction

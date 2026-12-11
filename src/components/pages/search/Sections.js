@@ -210,7 +210,7 @@ const TutorialStepPanel = ({ panel }) => {
     <Box css={panelWrapperCss}>
       <CodeEditor
         language={panel.language}
-        showWindowButtons={false}
+        compactAction
         css={theme({
           width: '100%',
           border: 0,

@@ -599,16 +599,6 @@ const ScreenshotPreview = () => (
             overflow: 'hidden'
           }}
         >
-          <Flex
-            css={{
-              padding: '9px 14px',
-              gap: '7px',
-              alignItems: 'center',
-              borderBottom: `1px solid ${tone.neutral}`
-            }}
-          >
-            <WindowDots />
-          </Flex>
           <Box css={{ padding: '16px 18px 18px', textAlign: 'center' }}>
             <Flex
               css={{
@@ -667,21 +657,6 @@ const ScreenshotPreview = () => (
       </ShotStage>
     </ShotFit>
   </Flex>
-)
-
-const TrafficDot = styled.span`
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex-shrink: 0;
-`
-
-const WindowDots = () => (
-  <>
-    <TrafficDot css={{ background: colors.fullscreen }} />
-    <TrafficDot css={{ background: colors.minimize }} />
-    <TrafficDot css={{ background: colors.close }} />
-  </>
 )
 
 const MiniButton = styled.span`
@@ -1555,15 +1530,6 @@ const AnimatedPreview = () => (
         overflow: 'hidden'
       }}
     >
-      <Flex
-        css={{
-          padding: '10px 14px',
-          gap: '7px',
-          borderBottom: `1px solid ${colors.gray1}`
-        }}
-      >
-        <WindowDots />
-      </Flex>
       <Flex>
         <Box
           css={{
@@ -1997,23 +1963,6 @@ const DeniedSite = () => (
           overflow: 'hidden'
         }}
       >
-        <Flex
-          css={{
-            padding: '9px 12px',
-            gap: '6px',
-            borderBottom: `1px solid ${tone.borderSoft}`
-          }}
-        >
-          <TrafficDot
-            css={{ width: '7px', height: '7px', background: tone.arrow }}
-          />
-          <TrafficDot
-            css={{ width: '7px', height: '7px', background: tone.arrow }}
-          />
-          <TrafficDot
-            css={{ width: '7px', height: '7px', background: tone.arrow }}
-          />
-        </Flex>
         <Box css={{ padding: '20px 16px 18px' }}>
           <Flex css={{ justifyContent: 'center', marginBottom: '12px' }}>
             <svg width='46' height='46' viewBox='0 0 24 24' fill='none'>
