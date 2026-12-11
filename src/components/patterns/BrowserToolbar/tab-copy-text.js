@@ -17,7 +17,7 @@ const COPY_SOURCES = {
   data: { label: 'Copy data', text: ({ response }) => response },
   headers: {
     label: 'Copy headers',
-    text: ({ headers }) => (headers ? headersText(headers) : null)
+    text: ({ headers }) => headersText(headers)
   },
   timing: { label: 'Copy timing', text: ({ headers }) => timingText(headers) }
 }
