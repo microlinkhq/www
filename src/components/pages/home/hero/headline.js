@@ -45,6 +45,6 @@ const GlintHeading = styled(Heading)`
 export const HeroHeadline = () => (
   <Heading variant={null}>
     The web, <LineBreak breakpoints={[0]} />
-    <GlintHeading forwardedAs='span'>ready for AI</GlintHeading>
+    <GlintHeading forwardedAs='span'>ready for agents</GlintHeading>
   </Heading>
 )

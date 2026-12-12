@@ -1,0 +1,44 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { describe, expect, test } from 'vitest'
+
+const read = file =>
+  fs.readFileSync(
+    path.join(process.cwd(), 'src/components/pages/home/hero', file),
+    'utf8'
+  )
+
+const hero = read('index.js')
+const actions = read('actions.js')
+const headline = read('headline.js')
+
+describe('home hero is agent-first', () => {
+  test('the headline names agents', () => {
+    expect(headline).toMatch(/ready for agents<\/GlintHeading>/)
+  })
+
+  test('the hero renders the signup actions and the agent strip', () => {
+    expect(hero).toContain('<HeroActions />')
+    expect(hero).toContain('<AgentConnect D={D} />')
+  })
+
+  test('the hero opens on the headline, with no badge above it', () => {
+    expect(hero).not.toContain('HeroBadge')
+    expect(
+      fs.existsSync(
+        path.join(process.cwd(), 'src/components/pages/home/hero/badge.js')
+      )
+    ).toBe(false)
+  })
+
+  test('the primary CTA is a navigating signup Button', () => {
+    expect(actions).toMatch(
+      /<SignupLink component=\{Button\} as='a' cta='home:hero'>/
+    )
+  })
+
+  test('the secondary action is the connect menu, not a second button', () => {
+    expect(actions).toContain('<ConnectMenu />')
+    expect(actions).not.toContain('ArrowLink')
+  })
+})

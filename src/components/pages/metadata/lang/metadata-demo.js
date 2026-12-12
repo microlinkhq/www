@@ -5,10 +5,10 @@ import Box from 'components/elements/Box'
 import CodeEditor from 'components/elements/CodeEditor/CodeEditor'
 
 const SAMPLE_RESPONSE = `{
-  "title": "Microlink | The web, ready for AI",
+  "title": "Microlink | The web, ready for agents",
   "author": "Microlink",
   "lang": "en",
-  "description": "A single API for turning any URL into data. Built for apps & agents. Powered by real browsers. Free API key, no credit card.",
+  "description": "One API that turns any link into screenshots, PDFs, markdown and data for your AI agents. Connect through MCP, a skill or code. Free API key, no credit card.",
   "url": "https://microlink.io/",
   "publisher": "Microlink",
   "date": null,

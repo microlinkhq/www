@@ -43,9 +43,9 @@ module.exports = {
     // Basic
     name: 'Microlink',
     author: 'Microlink Labs, S.L.',
-    headline: 'Microlink | The web, ready for AI',
+    headline: 'Microlink | The web, ready for agents',
     description:
-      'A single API for turning any URL into data. Built for apps & agents. Powered by real browsers. Free API key, no credit card.',
+      'One API that turns any link into screenshots, PDFs, markdown and data for your AI agents. Connect through MCP, a skill or code. Free API key, no credit card.',
     siteUrl: SITE_URL,
     canonicalUrl: CANONICAL_URL,
     ogImageBase: OG_IMAGE_BASE,
