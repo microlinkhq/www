@@ -1,8 +1,11 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
 import {
   moveHistory,
   startHistory,
+  stepHistory,
   visitEntry
 } from '../../../../../../src/components/pages/home/hero/use-run-history'
 
@@ -43,4 +46,49 @@ describe('hero run history', () => {
       index: 1
     })
   })
+
+  test('a visit with no current entry appends', () => {
+    expect(visitEntry({ entries: [], index: 0 }, screenshot)).toEqual({
+      entries: [screenshot],
+      index: 0
+    })
+  })
+
+  test('stepping off either end does not move', () => {
+    const history = startHistory(screenshot)
+    expect(stepHistory(history, -1)).toBeNull()
+    expect(stepHistory(history, 1)).toBeNull()
+  })
+
+  test('stepping back lands on the previous entry', () => {
+    const history = visitEntry(startHistory(screenshot), pdf)
+    const next = stepHistory(history, -1)
+    expect(next.entries[next.index]).toBe(screenshot)
+  })
+})
+
+test('the hero ignores a step that does not move', () => {
+  const hero = fs.readFileSync(
+    path.join(process.cwd(), 'src/components/pages/home/hero/index.js'),
+    'utf8'
+  )
+  const navigate = hero.slice(
+    hero.indexOf('const navigate'),
+    hero.indexOf('const onEditorInput')
+  )
+  expect(navigate).toContain('const entry = runHistory.step(offset)')
+  expect(navigate).toMatch(/if \(!entry\) return/)
+
+  const source = fs.readFileSync(
+    path.join(
+      process.cwd(),
+      'src/components/pages/home/hero/use-run-history.js'
+    ),
+    'utf8'
+  )
+  const step = source.slice(source.indexOf('const step = offset'))
+  expect(step).toContain('stepHistory(history, offset)')
+  expect(step.indexOf('if (!next) return null')).toBeLessThan(
+    step.indexOf('setHistory(next)')
+  )
 })

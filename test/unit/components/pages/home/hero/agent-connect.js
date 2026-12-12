@@ -1,9 +1,11 @@
 import React from 'react'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
 import {
   AGENT_METHODS,
-  AgentConnect
+  AgentConnect,
+  firstLine,
+  trackCopy
 } from '../../../../../../src/components/pages/home/hero/agent-connect'
 import {
   MCP_INSTALL_COMMAND,
@@ -58,5 +60,31 @@ describe('hero agent connect', () => {
     const html = renderMarkup(<AgentConnect D={D} />)
     expect(commandOf('prompt')).toContain('\n')
     expect(html).not.toContain('integrations/mcp</code>')
+    expect(firstLine('one\ntwo')).toBe('one')
+    expect(firstLine('only')).toBe('only')
+  })
+
+  test('a shell command shows the prompt glyph and the prompt tab does not', () => {
+    const prompt = renderMarkup(<AgentConnect D={D} />)
+    const mcp = renderMarkup(<AgentConnect D={D} initialMethod='mcp' />)
+    const shellPrompt = /aria-hidden="true"[^>]*>\$</
+    expect(prompt).not.toMatch(shellPrompt)
+    expect(mcp).toMatch(shellPrompt)
+    expect(mcp).toContain(MCP_INSTALL_COMMAND)
+  })
+
+  test('copying the prompt is its own event, other methods share one', () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {})
+    trackCopy('prompt', D)
+    expect(log).toHaveBeenCalledWith('[gtag] hero copy prompt', {
+      product: 'screenshot'
+    })
+    log.mockClear()
+    trackCopy('mcp', D)
+    expect(log).toHaveBeenCalledWith('[gtag] hero copy agent setup', {
+      method: 'mcp',
+      product: 'screenshot'
+    })
+    log.mockRestore()
   })
 })

@@ -161,7 +161,7 @@ $res = json_decode(file_get_contents("https://api.microlink.io?$query"), true);
 $data = $res['data'];
 
 echo $data['title'];        // 'Microlink | Web scraping API for AI agents'
-echo $data['description'];  // 'A single API for turning any URL into data…'
+echo $data['description'];  // 'The web scraping API for AI agents. Any URL, rendered in a real browser, returned as markdown, screenshots, PDFs or JSON over MCP or code. Free API key.'
 echo $data['image']['url']; // absolute URL
 echo $data['logo']['url'];  // absolute URL`
         }

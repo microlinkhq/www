@@ -15,6 +15,12 @@ export const moveHistory = (history, offset) => {
   return history.entries[index] ? { ...history, index } : history
 }
 
+export const stepHistory = (history, offset) => {
+  const next = moveHistory(history, offset)
+  if (next === history) return null
+  return next
+}
+
 export const useRunHistory = initialEntry => {
   const [history, setHistory] = useState(() => startHistory(initialEntry))
 
@@ -29,8 +35,8 @@ export const useRunHistory = initialEntry => {
   )
 
   const step = offset => {
-    const next = moveHistory(history, offset)
-    if (next === history) return null
+    const next = stepHistory(history, offset)
+    if (!next) return null
     setHistory(next)
     return next.entries[next.index]
   }

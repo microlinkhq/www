@@ -170,7 +170,7 @@ with urllib.request.urlopen(f'https://api.microlink.io?{params}') as res:
     data = json.load(res)['data']
 
 print(data['title'])        # 'Microlink | Web scraping API for AI agents'
-print(data['description'])  # 'A single API for turning any URL into data…'
+print(data['description'])  # 'The web scraping API for AI agents. Any URL, rendered in a real browser, returned as markdown, screenshots, PDFs or JSON over MCP or code. Free API key.'
 print(data['image']['url']) # absolute URL
 print(data['logo']['url'])  # absolute URL`
         }

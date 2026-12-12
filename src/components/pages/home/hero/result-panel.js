@@ -1,4 +1,5 @@
 import Flex from 'components/elements/Flex'
+import { whenCopied } from 'helpers/copy-text'
 import { trackEvent } from 'helpers/gtag'
 import { space, transition, theme } from 'theme'
 import React, { useEffect, useRef, useState } from 'react'
@@ -133,16 +134,12 @@ const ResultActions = React.memo(({ tab, req }) => {
   useEffect(() => () => clearTimeout(copiedTimer.current), [])
 
   const copyResult = () => {
-    if (typeof navigator === 'undefined' || !navigator.clipboard) return
-    navigator.clipboard
-      .writeText(copyPayload(req, tab, snippet, snippetArg))
-      .then(() => {
-        trackEvent('hero copy result', { tab, product: D.vertical })
-        setCopied(true)
-        clearTimeout(copiedTimer.current)
-        copiedTimer.current = setTimeout(() => setCopied(false), 1500)
-      })
-      .catch(() => {})
+    whenCopied(copyPayload(req, tab, snippet, snippetArg), () => {
+      trackEvent('hero copy result', { tab, product: D.vertical })
+      setCopied(true)
+      clearTimeout(copiedTimer.current)
+      copiedTimer.current = setTimeout(() => setCopied(false), 1500)
+    })
   }
 
   return (

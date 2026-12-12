@@ -1,3 +1,4 @@
+import { whenCopied } from 'helpers/copy-text'
 import { trackEvent } from 'helpers/gtag'
 import { unavatarDomainUrl } from 'helpers/unavatar'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
@@ -47,7 +48,7 @@ const TAB_OPTIONS = CONNECT_GROUPS.map(({ value, label }) => {
   }
 })
 
-const hideFailedLogo = event => {
+export const hideFailedLogo = event => {
   event.currentTarget.dataset.failed = 'true'
 }
 
@@ -74,16 +75,12 @@ const useCopied = () => {
   useEffect(() => () => clearTimeout(timer.current), [])
 
   const copy = item => {
-    if (typeof navigator === 'undefined' || !navigator.clipboard) return
-    navigator.clipboard
-      .writeText(item.copy)
-      .then(() => {
-        trackEvent('hero connect agent', { client: item.id, action: 'copy' })
-        setCopied(item.id)
-        clearTimeout(timer.current)
-        timer.current = setTimeout(() => setCopied(null), COPIED_FEEDBACK_MS)
-      })
-      .catch(() => {})
+    whenCopied(item.copy, () => {
+      trackEvent('hero connect agent', { client: item.id, action: 'copy' })
+      setCopied(item.id)
+      clearTimeout(timer.current)
+      timer.current = setTimeout(() => setCopied(null), COPIED_FEEDBACK_MS)
+    })
   }
 
   return [copied, copy]
@@ -103,7 +100,7 @@ const useDismiss = ({ open, rootRef, close }) => {
 const trackOpen = item =>
   trackEvent('hero connect agent', { client: item.id, action: 'open' })
 
-const ClientRow = ({ client, copied, copy }) => {
+export const ClientRow = ({ client, copied, copy }) => {
   const isCopied = copied === client.id
   if (client.href) {
     return (
@@ -158,7 +155,7 @@ const ClientRow = ({ client, copied, copy }) => {
   )
 }
 
-const GroupFooter = ({ footer, copied, copy }) => {
+export const GroupFooter = ({ footer, copied, copy }) => {
   if (footer.href) {
     return (
       <Footer {...linkProps(footer.href)} onClick={() => trackOpen(footer)}>

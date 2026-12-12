@@ -192,9 +192,7 @@ const PARSE_RULES = [
   ['preview', /preview|unfurl|link ?card|rich card/]
 ]
 
-const PROMPT_VERTICALS = Object.keys(PROMPTS).sort(
-  (a, b) => PROMPTS[b].length - PROMPTS[a].length
-)
+const PROMPT_VERTICALS = Object.keys(PROMPTS)
 
 const keywordVertical = text =>
   (PARSE_RULES.find(([, rule]) => rule.test(text)) || ['screenshot'])[0]

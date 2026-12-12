@@ -1,7 +1,14 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import React from 'react'
 import { describe, expect, test } from 'vitest'
 
-import { ConnectMenu } from '../../../../../../src/components/pages/home/hero/connect-menu'
+import {
+  ClientRow,
+  ConnectMenu,
+  GroupFooter,
+  hideFailedLogo
+} from '../../../../../../src/components/pages/home/hero/connect-menu'
 import {
   CONNECT_GROUPS,
   TRIGGER_LOGOS,
@@ -74,6 +81,62 @@ describe('hero connect menu', () => {
       expect(Boolean(client.copy) !== Boolean(client.href)).toBe(true)
       expect(client.description).toBeTruthy()
     })
+  })
+
+  test('https and http open off-site, a site path does not', () => {
+    expect(isExternal('https://claude.ai/new')).toBe(true)
+    expect(isExternal('http://example.com/setup')).toBe(true)
+    expect(isExternal('/docs/api/getting-started/mcp')).toBe(false)
+  })
+
+  test('a chat row opens off-site and a copy row is a button', () => {
+    const claude = renderMarkup(
+      <ClientRow
+        client={clientOf('chat', 'claude')}
+        copied={null}
+        copy={() => {}}
+      />
+    )
+    expect(claude).toContain('target="_blank"')
+    expect(claude).toContain('rel="noopener noreferrer"')
+    expect(claude).toContain('href="https://claude.ai/new?q=')
+
+    const grok = renderMarkup(
+      <ClientRow
+        client={clientOf('chat', 'grok-bot')}
+        copied={null}
+        copy={() => {}}
+      />
+    )
+    expect(grok).toContain('<button')
+    expect(grok).not.toContain('href=')
+  })
+
+  test('the docs footer stays on this site', () => {
+    const docs = renderMarkup(
+      <GroupFooter
+        footer={groupOf('chat').footer}
+        copied={null}
+        copy={() => {}}
+      />
+    )
+    expect(docs).toContain('href="/docs/api/getting-started/mcp"')
+    expect(docs).not.toContain('target="_blank"')
+  })
+
+  test('a logo that fails to load is hidden', () => {
+    const img = { dataset: {} }
+    hideFailedLogo({ currentTarget: img })
+    expect(img.dataset.failed).toBe('true')
+    const chrome = fs.readFileSync(
+      path.join(
+        process.cwd(),
+        'src/components/pages/home/hero/connect-menu-chrome.js'
+      ),
+      'utf8'
+    )
+    expect(chrome).toContain("&[data-failed='true']")
+    expect(chrome).toContain('visibility: hidden')
   })
 
   test('renders a closed disclosure with the trigger logos', () => {

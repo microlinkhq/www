@@ -43,7 +43,7 @@ describe('the typing demo keeps the output in step with the prompt', () => {
     expect(resultPanel).toMatch(/<Veil \$visible=\{stale\}/)
     const veil = resultPanel.slice(
       resultPanel.indexOf('const Veil = styled'),
-      resultPanel.indexOf('const TabsDock = styled')
+      resultPanel.indexOf('const Panel = styled')
     )
     expect(veil).toContain('backdrop-filter: blur(')
     expect(veil).toContain('transition: opacity')

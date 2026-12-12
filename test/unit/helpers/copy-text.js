@@ -1,6 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest'
 
-import { copyText } from '../../../src/helpers/copy-text'
+import { copyText, whenCopied } from '../../../src/helpers/copy-text'
 
 const textareaDocument = copied => {
   const body = { appendChild: vi.fn(), removeChild: vi.fn() }
@@ -40,4 +40,19 @@ test('reports failure when nothing can copy', async () => {
   vi.stubGlobal('navigator', {})
   vi.stubGlobal('document', textareaDocument(false))
   expect(await copyText('hello')).toBe(false)
+})
+
+test('whenCopied runs the action after a successful copy', async () => {
+  vi.stubGlobal('navigator', { clipboard: { writeText: async () => {} } })
+  const onCopied = vi.fn()
+  await whenCopied('hello', onCopied)
+  expect(onCopied).toHaveBeenCalledOnce()
+})
+
+test('whenCopied skips the action when copying fails', async () => {
+  vi.stubGlobal('navigator', {})
+  vi.stubGlobal('document', textareaDocument(false))
+  const onCopied = vi.fn()
+  await whenCopied('hello', onCopied)
+  expect(onCopied).not.toHaveBeenCalled()
 })

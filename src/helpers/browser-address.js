@@ -18,6 +18,11 @@ export const toNavigableUrl = value => {
   return hasDomainLikeHostname(url) ? url : ''
 }
 
+export const reloadTarget = ({ isFocused, fieldValue, currentUrl }) => {
+  const draft = isFocused ? toNavigableUrl(fieldValue) : ''
+  return draft && draft !== currentUrl ? draft : ''
+}
+
 export const stripHttps = url => url.replace(HTTPS_PROTOCOL, '')
 
 export const toAddress = value => ensureProtocol(stripHttps(value.trim()))

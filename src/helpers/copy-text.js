@@ -25,3 +25,7 @@ export const copyText = async text => {
     return copyWithTextarea(text)
   }
 }
+
+export const whenCopied = async (text, onCopied) => {
+  if (await copyText(text)) onCopied()
+}

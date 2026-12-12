@@ -29,12 +29,7 @@ export const useSwapVeil = () => {
     [setVeiled, cancel]
   )
 
-  const clearVeil = useCallback(() => {
-    cancel.current()
-    setVeiled(false)
-  }, [setVeiled, cancel])
-
   useEffect(() => () => cancel.current(), [cancel])
 
-  return { veiled, veilSwap, clearVeil }
+  return { veiled, veilSwap }
 }

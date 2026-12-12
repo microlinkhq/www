@@ -124,6 +124,14 @@ describe('home hero prompts', () => {
     expect(CYCLE[0]).toMatch(/^get markdown of /)
   })
 
+  test('a keyword that is not a typed phrase still picks that product', () => {
+    expect(parseLocal('pdf of example.com').vertical).toBe('pdf')
+  })
+
+  test('text with no product phrase or keyword stays on screenshot', () => {
+    expect(parseLocal('hello there').vertical).toBe('screenshot')
+  })
+
   test('composer renders the URL as an atomic chip in a contenteditable', () => {
     expect(composer).toContain('contentEditable')
     expect(composer).toContain('composerHtml(dSegments')

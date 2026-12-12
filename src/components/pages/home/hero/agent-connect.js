@@ -3,6 +3,7 @@ import Flex from 'components/elements/Flex'
 import { TOOLBAR_PRIMARY_HEIGHTS } from 'components/elements/Toolbar'
 import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 import { MCP_INSTALL_COMMAND, SKILL_INSTALL_COMMAND } from 'helpers/agent-setup'
+import { whenCopied } from 'helpers/copy-text'
 import { trackEvent } from 'helpers/gtag'
 import { INSTALL_COMMAND } from 'helpers/install-command'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
@@ -161,7 +162,7 @@ const Hint = styled.p`
   })};
 `
 
-const firstLine = text => text.split('\n')[0]
+export const firstLine = text => text.split('\n')[0]
 
 const useCopy = () => {
   const [copied, setCopied] = useState(null)
@@ -170,28 +171,24 @@ const useCopy = () => {
   useEffect(() => () => clearTimeout(timer.current), [])
 
   const copy = (key, text, onCopied) => {
-    if (typeof navigator === 'undefined' || !navigator.clipboard) return
-    navigator.clipboard
-      .writeText(text)
-      .then(() => {
-        onCopied()
-        setCopied(key)
-        clearTimeout(timer.current)
-        timer.current = setTimeout(() => setCopied(null), COPIED_FEEDBACK_MS)
-      })
-      .catch(() => {})
+    whenCopied(text, () => {
+      onCopied()
+      setCopied(key)
+      clearTimeout(timer.current)
+      timer.current = setTimeout(() => setCopied(null), COPIED_FEEDBACK_MS)
+    })
   }
 
   return [copied, copy]
 }
 
-const trackCopy = (method, D) =>
+export const trackCopy = (method, D) =>
   method === 'prompt'
     ? trackEvent('hero copy prompt', { product: D.vertical })
     : trackEvent('hero copy agent setup', { method, product: D.vertical })
 
-export const AgentConnect = ({ D }) => {
-  const [method, setMethod] = useState(AGENT_METHODS[0].value)
+export const AgentConnect = ({ D, initialMethod = AGENT_METHODS[0].value }) => {
+  const [method, setMethod] = useState(initialMethod)
   const [copied, copy] = useCopy()
   const active = AGENT_METHODS.find(option => option.value === method)
   const command = active.command(D)

@@ -3,6 +3,7 @@ import Hero from 'components/pages/home/hero'
 import { getFaqQuestions } from 'components/pages/home/faqs'
 import { ORGANIZATION_SCHEMA } from 'components/pages/home/organization-schema'
 import Meta from 'components/elements/Meta/Meta'
+import { useSiteMetadata } from 'components/hook/use-site-meta'
 import Layout from 'components/patterns/Layout'
 import LazyRender from 'components/elements/IntersectionObserver'
 import { CurrencyProvider } from 'components/hook/use-currency'
@@ -101,6 +102,7 @@ const Deferred = ({ minHeight, force, children }) => {
 }
 
 export const Head = () => {
+  const { description } = useSiteMetadata()
   const structuredData = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -110,8 +112,7 @@ export const Head = () => {
     applicationCategory: ['DeveloperApplication', 'WebApplication'],
     url: 'https://microlink.io',
     image: 'https://cdn.microlink.io/logo/logo.png',
-    description:
-      'The web scraping API for AI agents. Any URL, rendered in a real browser, returned as markdown, screenshots, PDFs or JSON, over MCP, a skill or code.',
+    description,
     softwareHelp: 'https://microlink.io/docs',
     offers: {
       '@type': 'Offer',

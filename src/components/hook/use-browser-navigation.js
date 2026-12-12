@@ -4,6 +4,7 @@ import {
   handleProtocolPaste,
   pushToStack,
   stripForDisplay,
+  reloadTarget,
   stripHttps,
   toAddress,
   toNavigableUrl
@@ -199,9 +200,13 @@ export const useBrowserNavigation = ({
   }
 
   const handleReload = () => {
-    const draft = isFocused ? toNavigableUrl(inputRef.current?.value) : null
+    const draft = reloadTarget({
+      isFocused,
+      fieldValue: inputRef.current?.value,
+      currentUrl
+    })
     leaveField()
-    if (draft && draft !== currentUrl) return submitUrl(draft)
+    if (draft) return submitUrl(draft)
     setInputUrl(currentUrl)
     latestLoadRef.current(currentUrl, {
       track: true,
