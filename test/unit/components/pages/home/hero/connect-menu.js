@@ -187,6 +187,11 @@ describe('hero connect menu', () => {
     expect(blurClose({ open: false, target: outside, contains })).toBeNull()
     expect(blurClose({ open: true, target: null, contains })).toBeNull()
     expect(blurClose({ open: true, target: fallback, contains })).toBeNull()
+    expect(
+      blurClose({ open: true, target: {}, contains: () => false })
+    ).toEqual({
+      restore: false
+    })
     expect(focusesPanel(true)).toBe(true)
     expect(focusesPanel(false)).toBe(false)
     const menu = fs.readFileSync(

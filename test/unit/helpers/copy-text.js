@@ -56,6 +56,16 @@ test('a missing focus target still reports the copy', async () => {
   expect(await copyText('hello')).toBe(true)
 })
 
+test('a focus target without focus still reports the copy', async () => {
+  vi.stubGlobal('navigator', {
+    clipboard: { writeText: async () => Promise.reject(new Error('denied')) }
+  })
+  const document = textareaDocument(true)
+  document.activeElement = {}
+  vi.stubGlobal('document', document)
+  expect(await copyText('hello')).toBe(true)
+})
+
 test('reports failure when nothing can copy', async () => {
   vi.stubGlobal('navigator', {})
   vi.stubGlobal('document', textareaDocument(false))
