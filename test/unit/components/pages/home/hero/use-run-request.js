@@ -7,7 +7,7 @@ import {
   bundledSnapshotOutcome,
   cancelInFlight,
   invalidateCyclingRequest
-} from '../../../../../../src/components/pages/home/hero/use-run-request'
+} from '../../../../../../src/components/pages/home/hero/request-gate'
 
 const read = relpath =>
   fs.readFileSync(path.join(process.cwd(), relpath), 'utf8')

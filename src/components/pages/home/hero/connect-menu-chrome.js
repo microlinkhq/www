@@ -116,11 +116,11 @@ export const Popover = styled.div`
 `
 
 export const TabsSlot = styled.div`
-  & [role='tablist'] {
+  & > * > :first-child {
     ${theme({ width: '100%' })};
   }
 
-  & [role='tab'] {
+  & > * > :first-child > * {
     ${theme({ flex: 1, justifyContent: 'center' })};
   }
 `
