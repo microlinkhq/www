@@ -4,7 +4,8 @@ import { SEARCH_EXAMPLE } from '../../../../../../src/components/pages/home/cata
 import {
   requestView,
   resultPanes,
-  showsCopyResult
+  showsCopyResult,
+  withoutProtocol
 } from '../../../../../../src/components/pages/home/hero/result-body'
 
 const view = (status, vertical, fullUrl = 'https://example.com') =>
@@ -54,6 +55,12 @@ describe('hero result view', () => {
     expect(done.isError).toBe(false)
     expect(done.isRateLimited).toBe(false)
     expect(done.hideTabs).toBe(false)
+  })
+
+  test('a data comment drops http and https and leaves a bare host', () => {
+    expect(withoutProtocol('https://example.com/docs')).toBe('example.com/docs')
+    expect(withoutProtocol('http://example.com/docs')).toBe('example.com/docs')
+    expect(withoutProtocol('example.com/docs')).toBe('example.com/docs')
   })
 
   test('search code uses the bundled query, other products use the page URL', () => {

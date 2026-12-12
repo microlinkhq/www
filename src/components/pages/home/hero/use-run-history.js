@@ -15,6 +15,8 @@ export const moveHistory = (history, offset) => {
   return history.entries[index] ? { ...history, index } : history
 }
 
+export const historyDirection = offset => (offset < 0 ? 'back' : 'forward')
+
 export const stepHistory = (history, offset) => {
   const next = moveHistory(history, offset)
   if (next === history) return null

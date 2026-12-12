@@ -28,7 +28,7 @@ const loadingSlide = keyframes`
   100% { transform: translateX(400%) }
 `
 
-const withoutProtocol = url => url.replace(/^https?:\/\//, '')
+export const withoutProtocol = url => url.replace(/^https?:\/\//, '')
 export { TOOLBAR_HEIGHT }
 
 const DOCK_CLEARANCE = '64px'

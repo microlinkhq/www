@@ -40,7 +40,7 @@ import { useAttractCycle } from './use-attract-cycle'
 import { getBrandHostname, useDomainBrand } from './use-domain-brand'
 import { useMenuBehavior } from './use-menu-behavior'
 import { useRunRequest } from './use-run-request'
-import { useRunHistory } from './use-run-history'
+import { historyDirection, useRunHistory } from './use-run-history'
 
 const { shortUrl, canonicalDemoUrl } = heroDemoRequests
 
@@ -225,7 +225,7 @@ const Hero = () => {
     const entry = runHistory.step(offset)
     if (!entry) return
     trackEvent('hero navigate history', {
-      direction: offset < 0 ? 'back' : 'forward'
+      direction: historyDirection(offset)
     })
     stopTyping()
     closeMenu()

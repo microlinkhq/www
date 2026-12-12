@@ -5,6 +5,7 @@ import { describe, expect, test } from 'vitest'
 import {
   moveHistory,
   startHistory,
+  historyDirection,
   stepHistory,
   visitEntry
 } from '../../../../../../src/components/pages/home/hero/use-run-history'
@@ -65,6 +66,12 @@ describe('hero run history', () => {
     const next = stepHistory(history, -1)
     expect(next.entries[next.index]).toBe(screenshot)
   })
+})
+
+test('a negative step is back and zero or a positive step is forward', () => {
+  expect(historyDirection(-1)).toBe('back')
+  expect(historyDirection(0)).toBe('forward')
+  expect(historyDirection(1)).toBe('forward')
 })
 
 test('the hero ignores a step that does not move', () => {
