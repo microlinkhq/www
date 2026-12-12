@@ -165,7 +165,7 @@ const nodejs = {
 const { data } = await fetch(\`https://api.microlink.io?\${params}\`)
   .then(res => res.json())
 
-console.log(data.title)       // 'Microlink | The web, ready for AI'
+console.log(data.title)       // 'Microlink | Web scraping API for AI agents'
 console.log(data.description) // 'A single API for turning any URL into data…'
 console.log(data.image.url)   // absolute URL
 console.log(data.logo.url)    // absolute URL`

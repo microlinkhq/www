@@ -1,6 +1,4 @@
-import Box from 'components/elements/Box'
 import { Button } from 'components/elements/Button/Button'
-import Flex from 'components/elements/Flex'
 import { blink } from 'components/keyframes'
 import { transition, theme, colors } from 'theme'
 import { rgba } from 'polished'
@@ -34,13 +32,16 @@ const Composer = styled.div`
     position: 'relative',
     zIndex: 20,
     width: '100%',
+    display: 'flex',
+    alignItems: 'center',
+    gap: 2,
     maxWidth: '680px',
-    mt: '38px',
+    mt: 4,
     bg: 'white',
     border: 1,
     borderColor: 'gray2',
-    borderRadius: '18px',
-    p: '6px',
+    borderRadius: '16px',
+    p: 2,
     boxShadow: `0 0 6px 0 ${rgba(colors.grape7, 0)}`,
     textAlign: 'left'
   })};
@@ -63,14 +64,14 @@ const ComposerEditor = styled.div`
   cursor: text;
   scrollbar-width: none;
   ${theme({
-    width: '100%',
+    flex: 1,
+    minWidth: 0,
     fontFamily: 'sans',
     fontSize: ['16px', '16px', '18px', '18px'],
     lineHeight: EDITOR_LINE_HEIGHT,
     color: 'black',
-    pt: '18px',
-    px: [2, 2, '18px', '18px'],
-    pb: '10px',
+    py: 1,
+    px: 1,
     whiteSpace: 'pre',
     overflowX: 'auto',
     overflowY: 'hidden'
@@ -252,6 +253,19 @@ const VertChip = styled.button`
   }
 `
 
+const PickerSlot = styled.div`
+  ${theme({ flex: 'none', display: 'flex' })};
+`
+
+const PickerLabel = styled.span`
+  ${theme({
+    display: ['none', 'inline', 'inline', 'inline'],
+    fontSize: 0,
+    fontWeight: 'bold',
+    color: 'black'
+  })};
+`
+
 const RunButton = styled(Button).attrs({ variant: 'featured' })`
   ${theme({
     display: 'inline-flex',
@@ -287,6 +301,57 @@ export const HeroComposer = ({
   pickVertical
 }) => (
   <Composer>
+    <PickerSlot>
+      <VertChip
+        ref={chipRef}
+        type='button'
+        $border={D.vertBorder}
+        aria-haspopup='true'
+        aria-expanded={menuVisible}
+        aria-label={`Product: ${D.label}. Change product`}
+        onClick={e => {
+          e.stopPropagation()
+          stopTyping()
+          toggleMenu()
+        }}
+      >
+        <GlyphBadge css={theme({ width: '24px', height: '24px' })}>
+          <VertGlyph vertical={D.vertical} size={15} />
+        </GlyphBadge>
+        <PickerLabel>{D.label}</PickerLabel>
+        <svg
+          width='14'
+          height='14'
+          viewBox='0 0 24 24'
+          fill='none'
+          stroke={colors.gray5}
+          strokeWidth='2.2'
+          strokeLinecap='round'
+          strokeLinejoin='round'
+          aria-hidden='true'
+        >
+          <g
+            css={theme({
+              transformBox: 'fill-box',
+              transformOrigin: 'center',
+              transition: `transform ${transition.short}`,
+              transform: menuVisible ? 'rotate(180deg)' : 'none'
+            })}
+          >
+            <path d='m6 9 6 6 6-6' />
+          </g>
+        </svg>
+      </VertChip>
+      {menuState && (
+        <VerticalMenu
+          menuRef={menuRef}
+          menuState={menuState}
+          onMenuKeyDown={onMenuKeyDown}
+          pickVertical={pickVertical}
+          D={D}
+        />
+      )}
+    </PickerSlot>
     <ComposerEditor
       ref={editorRef}
       contentEditable
@@ -320,103 +385,26 @@ export const HeroComposer = ({
         })
       }}
     />
-    <Flex
-      css={theme({
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 2,
-        p: 2
-      })}
+    <RunButton
+      type='button'
+      aria-label='Run'
+      loading={req.status === 'loading'}
+      onClick={handleRun}
+      disabled={!canRun}
     >
-      <Flex
-        css={theme({
-          alignItems: 'center',
-          gap: 2,
-          minHeight: '34px',
-          flex: 1,
-          minWidth: 0
-        })}
+      <svg
+        width='20'
+        height='20'
+        viewBox='0 0 24 24'
+        fill='none'
+        stroke='currentColor'
+        strokeWidth='2.4'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+        aria-hidden='true'
       >
-        <VertChip
-          ref={chipRef}
-          type='button'
-          $border={D.vertBorder}
-          aria-haspopup='true'
-          aria-expanded={menuVisible}
-          aria-label={`Product: ${D.label}. Change product`}
-          onClick={e => {
-            e.stopPropagation()
-            stopTyping()
-            toggleMenu()
-          }}
-        >
-          <GlyphBadge css={theme({ width: '24px', height: '24px' })}>
-            <VertGlyph vertical={D.vertical} size={15} />
-          </GlyphBadge>
-          <Box
-            as='span'
-            css={theme({
-              fontSize: 0,
-              fontWeight: 'bold',
-              color: 'black'
-            })}
-          >
-            {D.label}
-          </Box>
-          <svg
-            width='14'
-            height='14'
-            viewBox='0 0 24 24'
-            fill='none'
-            stroke={colors.gray5}
-            strokeWidth='2.2'
-            strokeLinecap='round'
-            strokeLinejoin='round'
-            aria-hidden='true'
-          >
-            <g
-              css={theme({
-                transformBox: 'fill-box',
-                transformOrigin: 'center',
-                transition: `transform ${transition.short}`,
-                transform: menuVisible ? 'rotate(180deg)' : 'none'
-              })}
-            >
-              <path d='m6 9 6 6 6-6' />
-            </g>
-          </svg>
-        </VertChip>
-        {menuState && (
-          <VerticalMenu
-            menuRef={menuRef}
-            menuState={menuState}
-            onMenuKeyDown={onMenuKeyDown}
-            pickVertical={pickVertical}
-            D={D}
-          />
-        )}
-      </Flex>
-      <RunButton
-        type='button'
-        aria-label='Run'
-        loading={req.status === 'loading'}
-        onClick={handleRun}
-        disabled={!canRun}
-      >
-        <svg
-          width='20'
-          height='20'
-          viewBox='0 0 24 24'
-          fill='none'
-          stroke='currentColor'
-          strokeWidth='2.4'
-          strokeLinecap='round'
-          strokeLinejoin='round'
-          aria-hidden='true'
-        >
-          <path d='M5 12h14M13 6l6 6-6 6' />
-        </svg>
-      </RunButton>
-    </Flex>
+        <path d='M5 12h14M13 6l6 6-6 6' />
+      </svg>
+    </RunButton>
   </Composer>
 )

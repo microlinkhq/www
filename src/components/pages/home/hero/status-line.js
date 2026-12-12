@@ -6,6 +6,7 @@ import React from 'react'
 import styled, { keyframes } from 'styled-components'
 
 import { reduceMotion } from './primitives'
+import { requestStatus } from './requests'
 
 const shimmer = keyframes`
   0% { background-position: 100% 0 }
@@ -54,7 +55,6 @@ export const StatusLine = ({ liveStatus }) => (
       display: 'inline-flex',
       alignItems: 'center',
       gap: 2,
-      mt: 4,
       fontFamily: 'mono',
       fontSize: 0,
       color: liveStatus.color
@@ -69,4 +69,19 @@ export const StatusLine = ({ liveStatus }) => (
           liveStatus.text
         )}
   </Caps>
+)
+
+const StatusSlot = styled.div`
+  ${theme({
+    display: ['none', 'flex', 'flex', 'flex'],
+    alignItems: 'center',
+    pr: 2,
+    whiteSpace: 'nowrap'
+  })};
+`
+
+export const PanelStatus = ({ req }) => (
+  <StatusSlot>
+    <StatusLine liveStatus={requestStatus(req)} />
+  </StatusSlot>
 )

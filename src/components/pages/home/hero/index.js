@@ -1,5 +1,6 @@
 import Container from 'components/elements/Container'
 import Caption from 'components/patterns/Caption/Caption'
+import LineBreak from 'components/elements/LineBreak'
 import Overlay from 'components/pages/home/overlay'
 import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { trackEvent } from 'helpers/gtag'
@@ -14,23 +15,15 @@ import React, {
 } from 'react'
 import styled from 'styled-components'
 
-import {
-  CYCLE,
-  DEFAULT_URLS,
-  PROMPTS,
-  agentPrompt,
-  derive,
-  parseLocal
-} from './constants'
-import { HeroBadge } from './badge'
+import { CYCLE, DEFAULT_URLS, PROMPTS, derive, parseLocal } from './constants'
 import {
   HeroComposer,
   getCaretOffset,
   readComposerText,
   setCaretOffset
 } from './composer'
-import { CopyPromptAction } from './copy-prompt'
-import { ExampleChips } from './example-chips'
+import { AgentConnect } from './agent-connect'
+import { HeroActions } from './actions'
 import { HeroHeadline } from './headline'
 import { fadeIn, reduceMotion } from './primitives'
 import { promptSegments } from './prompt-segments'
@@ -39,11 +32,9 @@ import {
   INITIAL_REQ,
   INITIAL_SNAPSHOT,
   readSharedState,
-  requestStatus,
   writeSharedState
 } from './requests'
 import { ResultPanel } from './result-panel'
-import { StatusLine } from './status-line'
 import { useAttractCycle } from './use-attract-cycle'
 import { getBrandHostname, useDomainBrand } from './use-domain-brand'
 import { useMenuBehavior } from './use-menu-behavior'
@@ -128,25 +119,8 @@ const Hero = () => {
   const menuRef = useRef(null)
   const menuTimer = useRef(null)
   const menuRaf = useRef(null)
-  const [promptCopied, setPromptCopied] = useState(false)
   const [isFocused, setIsFocused] = useState(false)
-  const copyTimer = useRef(null)
   const sectionRef = useRef(null)
-
-  useEffect(() => () => clearTimeout(copyTimer.current), [])
-
-  const copyPrompt = () => {
-    if (typeof navigator === 'undefined' || !navigator.clipboard) return
-    navigator.clipboard
-      .writeText(agentPrompt(D))
-      .then(() => {
-        trackEvent('hero copy prompt', { product: D.vertical })
-        setPromptCopied(true)
-        clearTimeout(copyTimer.current)
-        copyTimer.current = setTimeout(() => setPromptCopied(false), 1500)
-      })
-      .catch(() => {})
-  }
 
   const stopTyping = () => {
     anim.current.userTook = true
@@ -199,7 +173,6 @@ const Hero = () => {
   }, [runRequest])
 
   const D = useMemo(() => derive(dText, dVert), [dText, dVert])
-  const liveStatus = requestStatus(req)
   const canRun = dText.trim().length > 0 && req.status !== 'loading'
 
   const dSegments = useMemo(
@@ -270,18 +243,6 @@ const Hero = () => {
     return canonicalDemoUrl(p.url, v) === DEFAULT_URLS[v] ? null : p.raw
   }
 
-  const pickExample = value => () => {
-    const vertical = parseLocal(value).vertical
-    trackEvent('hero run request', { product: vertical, source: 'example' })
-    const url = typedUrl() || shortUrl(DEFAULT_URLS[vertical])
-    const text = `${value} of ${url}`
-    takeOver(text)
-    setDVert(null)
-    closeMenu()
-    writeSharedState(text, null)
-    runRequest(derive(text))
-  }
-
   const pickVertical = k => {
     trackEvent('hero run request', { product: k, source: 'menu' })
     const template = PROMPTS[k] || ''
@@ -320,21 +281,22 @@ const Hero = () => {
     <Section id='hero' ref={sectionRef}>
       <Overlay start='60%' />
       <Content>
-        <HeroBadge />
-
         <HeroHeadline />
 
         <Caption
           forwardedAs='p'
           css={theme({
             pt: 3,
-            maxWidth: layout.small,
+            maxWidth: layout.large,
             mx: 'auto'
           })}
         >
-          A single API for turning any URL into data. Built for apps & agents.
-          Powered by real browsers.
+          Screenshots, PDFs, markdown and data from any link.{' '}
+          <LineBreak breakpoints={[2, 3]} />
+          The web scraping API built for AI agents.
         </Caption>
+
+        <HeroActions />
 
         <HeroComposer
           editorRef={editorRef}
@@ -360,17 +322,9 @@ const Hero = () => {
           pickVertical={pickVertical}
         />
 
-        <ExampleChips D={D} pickExample={pickExample} />
-
-        <StatusLine liveStatus={liveStatus} />
-
         <ResultPanel tab={dTab} setTab={setDTab} req={req} />
 
-        <CopyPromptAction
-          promptCopied={promptCopied}
-          copyPrompt={copyPrompt}
-          D={D}
-        />
+        <AgentConnect D={D} />
       </Content>
     </Section>
   )

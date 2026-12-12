@@ -256,14 +256,6 @@ const CYCLE = [
   'logo'
 ].map(promptFor)
 
-const EXAMPLE_CHIPS = [
-  'screenshot',
-  'technologies',
-  'metadata',
-  'markdown',
-  'logo'
-].map(vertical => ({ text: PROMPTS[vertical], vertical }))
-
 const VERT_BORDER_ACTIVE = rgba(colors.grape7, 0.45)
 
 const derive = (text, override) => {
@@ -292,6 +284,5 @@ export {
   parseLocal,
   DEFAULT_URLS,
   CYCLE,
-  EXAMPLE_CHIPS,
   derive
 }

@@ -198,12 +198,11 @@ describe('hero demo snapshot cache', () => {
     }
   )
 
-  test('pickers fill the vertical demo URL unless the user typed one', () => {
+  test('the product picker fills the vertical demo URL unless the user typed one', () => {
     const pick = heroSlice('const typedUrl', 'const MENU_COLS')
     expect(pick).toContain(
       'canonicalDemoUrl(p.url, v) === DEFAULT_URLS[v] ? null : p.raw'
     )
-    expect(pick).toContain('typedUrl() || shortUrl(DEFAULT_URLS[vertical])')
     expect(pick).toContain(
       "typedUrl() || (k !== 'search' && shortUrl(DEFAULT_URLS[k]))"
     )

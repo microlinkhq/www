@@ -21,7 +21,7 @@ const PAGES = [
     title: 'Pricing - Microlink',
     description: 'Simple, predictable pricing.'
   },
-  { pathname: '/', title: 'Microlink | The web, ready for AI' },
+  { pathname: '/', title: 'Microlink | Web scraping API for AI agents' },
   {
     pathname: '/blog/some-post',
     title: 'Some post - Microlink',
@@ -43,8 +43,8 @@ describe('cleanTitle', () => {
   })
 
   test('leaves a title that does not carry it', () => {
-    expect(cleanTitle('Microlink | The web, ready for AI')).toBe(
-      'Microlink | The web, ready for AI'
+    expect(cleanTitle('Microlink | Web scraping API for AI agents')).toBe(
+      'Microlink | Web scraping API for AI agents'
     )
   })
 })
@@ -170,7 +170,7 @@ describe('buildLlmsTxt', () => {
       '- [Pricing](https://microlink.io/pricing.md): Simple, predictable pricing.'
     )
     expect(content).toContain(
-      '- [Microlink | The web, ready for AI](https://microlink.io/index.md)\n'
+      '- [Microlink | Web scraping API for AI agents](https://microlink.io/index.md)\n'
     )
   })
 

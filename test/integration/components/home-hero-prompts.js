@@ -39,7 +39,6 @@ const derived = name =>
   )
 
 const CYCLE = derived('CYCLE')
-const EXAMPLE_CHIPS = derived('EXAMPLE_CHIPS')
 
 const MAPS = evaluate(
   [
@@ -51,16 +50,6 @@ const MAPS = evaluate(
 )
 
 describe('home hero prompts', () => {
-  test('example chips use the terse naming', () => {
-    expect(EXAMPLE_CHIPS.map(chip => chip.text)).toEqual([
-      'take screenshot',
-      'detect technologies',
-      'extract metadata',
-      'get markdown',
-      'fetch logo'
-    ])
-  })
-
   test('per-vertical maps stay key-synced with PROMPTS', () => {
     const keys = Object.keys(PROMPTS).sort()
     expect(Object.keys(MAPS.REQUEST_OPTS).sort()).toEqual(keys)
@@ -77,19 +66,6 @@ describe('home hero prompts', () => {
         vertical
       })
     }
-  })
-
-  test('every example chip parses to its own vertical', () => {
-    expect(EXAMPLE_CHIPS.map(chip => chip.vertical)).toEqual([
-      'screenshot',
-      'technologies',
-      'metadata',
-      'markdown',
-      'logo'
-    ])
-    EXAMPLE_CHIPS.forEach(({ text, vertical }) => {
-      expect(parseLocal(text).vertical).toBe(vertical)
-    })
   })
 
   test('every typing-cycle sentence parses to the intended vertical', () => {
@@ -185,7 +161,7 @@ describe('home hero prompts', () => {
       'export const readComposerText'
     )
     expect(editor).toContain('[data-url-tag]:hover [data-url-action]')
-    const remove = heroSlice('const removeUrl', 'const pickExample')
+    const remove = heroSlice('const removeUrl', 'const typedUrl')
     expect(remove).toContain('.replace(raw, ')
     expect(remove).toContain('.focus()')
   })
