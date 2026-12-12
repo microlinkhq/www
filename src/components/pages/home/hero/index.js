@@ -298,31 +298,31 @@ const Hero = () => {
 
         <HeroActions />
 
-        <HeroComposer
-          editorRef={editorRef}
-          chipRef={chipRef}
-          menuRef={menuRef}
-          dSegments={dSegments}
-          brand={brand}
-          isFocused={isFocused}
-          dText={dText}
-          D={D}
-          menuState={menuState}
-          menuVisible={menuVisible}
-          req={req}
-          canRun={canRun}
-          onEditorInput={onEditorInput}
-          onEditorFocus={onEditorFocus}
-          setIsFocused={setIsFocused}
-          removeUrl={removeUrl}
-          handleRun={handleRun}
-          stopTyping={stopTyping}
-          toggleMenu={toggleMenu}
-          onMenuKeyDown={onMenuKeyDown}
-          pickVertical={pickVertical}
-        />
-
-        <ResultPanel tab={dTab} setTab={setDTab} req={req} />
+        <ResultPanel tab={dTab} setTab={setDTab} req={req}>
+          <HeroComposer
+            editorRef={editorRef}
+            chipRef={chipRef}
+            menuRef={menuRef}
+            dSegments={dSegments}
+            brand={brand}
+            isFocused={isFocused}
+            dText={dText}
+            D={D}
+            menuState={menuState}
+            menuVisible={menuVisible}
+            req={req}
+            canRun={canRun}
+            onEditorInput={onEditorInput}
+            onEditorFocus={onEditorFocus}
+            setIsFocused={setIsFocused}
+            removeUrl={removeUrl}
+            handleRun={handleRun}
+            stopTyping={stopTyping}
+            toggleMenu={toggleMenu}
+            onMenuKeyDown={onMenuKeyDown}
+            pickVertical={pickVertical}
+          />
+        </ResultPanel>
 
         <AgentConnect D={D} />
       </Content>

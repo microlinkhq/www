@@ -26,17 +26,24 @@ const composerFocus = css`
   })};
 `
 
+const AddressRow = styled.div`
+  ${theme({
+    position: 'relative',
+    zIndex: 20,
+    p: 2,
+    bg: 'white',
+    borderBottom: 1,
+    borderBottomColor: 'black05'
+  })};
+`
+
 const Composer = styled.div`
   transition: border-color ${transition.short}, box-shadow ${transition.short};
   ${theme({
     position: 'relative',
-    zIndex: 20,
-    width: '100%',
     display: 'flex',
     alignItems: 'center',
     gap: 2,
-    maxWidth: '680px',
-    mt: 4,
     bg: 'white',
     border: 1,
     borderColor: 'gray2',
@@ -300,111 +307,113 @@ export const HeroComposer = ({
   onMenuKeyDown,
   pickVertical
 }) => (
-  <Composer>
-    <PickerSlot>
-      <VertChip
-        ref={chipRef}
-        type='button'
-        $border={D.vertBorder}
-        aria-haspopup='true'
-        aria-expanded={menuVisible}
-        aria-label={`Product: ${D.label}. Change product`}
-        onClick={e => {
-          e.stopPropagation()
-          stopTyping()
-          toggleMenu()
+  <AddressRow>
+    <Composer>
+      <PickerSlot>
+        <VertChip
+          ref={chipRef}
+          type='button'
+          $border={D.vertBorder}
+          aria-haspopup='true'
+          aria-expanded={menuVisible}
+          aria-label={`Product: ${D.label}. Change product`}
+          onClick={e => {
+            e.stopPropagation()
+            stopTyping()
+            toggleMenu()
+          }}
+        >
+          <GlyphBadge css={theme({ width: '24px', height: '24px' })}>
+            <VertGlyph vertical={D.vertical} size={15} />
+          </GlyphBadge>
+          <PickerLabel>{D.label}</PickerLabel>
+          <svg
+            width='14'
+            height='14'
+            viewBox='0 0 24 24'
+            fill='none'
+            stroke={colors.gray5}
+            strokeWidth='2.2'
+            strokeLinecap='round'
+            strokeLinejoin='round'
+            aria-hidden='true'
+          >
+            <g
+              css={theme({
+                transformBox: 'fill-box',
+                transformOrigin: 'center',
+                transition: `transform ${transition.short}`,
+                transform: menuVisible ? 'rotate(180deg)' : 'none'
+              })}
+            >
+              <path d='m6 9 6 6 6-6' />
+            </g>
+          </svg>
+        </VertChip>
+        {menuState && (
+          <VerticalMenu
+            menuRef={menuRef}
+            menuState={menuState}
+            onMenuKeyDown={onMenuKeyDown}
+            pickVertical={pickVertical}
+            D={D}
+          />
+        )}
+      </PickerSlot>
+      <ComposerEditor
+        ref={editorRef}
+        contentEditable
+        suppressContentEditableWarning
+        role='textbox'
+        aria-multiline='false'
+        aria-label='Tell Microlink what to do'
+        data-placeholder='Tell Microlink what to do…'
+        spellCheck={false}
+        style={brandVars(brand)}
+        onInput={onEditorInput}
+        onPaste={onEditorPaste}
+        onMouseDown={e => {
+          if (e.target.closest('[data-url-action]')) e.preventDefault()
         }}
+        onClick={e => {
+          if (e.target.closest('[data-url-action]')) removeUrl()
+        }}
+        onFocus={onEditorFocus}
+        onBlur={() => setIsFocused(false)}
+        onKeyDown={e => {
+          if (e.key === 'Enter') {
+            e.preventDefault()
+            e.target.blur()
+            handleRun()
+          }
+        }}
+        dangerouslySetInnerHTML={{
+          __html: composerHtml(dSegments, {
+            caret: !isFocused && !!dText
+          })
+        }}
+      />
+      <RunButton
+        type='button'
+        aria-label='Run'
+        loading={req.status === 'loading'}
+        onClick={handleRun}
+        disabled={!canRun}
       >
-        <GlyphBadge css={theme({ width: '24px', height: '24px' })}>
-          <VertGlyph vertical={D.vertical} size={15} />
-        </GlyphBadge>
-        <PickerLabel>{D.label}</PickerLabel>
         <svg
-          width='14'
-          height='14'
+          width='20'
+          height='20'
           viewBox='0 0 24 24'
           fill='none'
-          stroke={colors.gray5}
-          strokeWidth='2.2'
+          stroke='currentColor'
+          strokeWidth='2.4'
           strokeLinecap='round'
           strokeLinejoin='round'
           aria-hidden='true'
         >
-          <g
-            css={theme({
-              transformBox: 'fill-box',
-              transformOrigin: 'center',
-              transition: `transform ${transition.short}`,
-              transform: menuVisible ? 'rotate(180deg)' : 'none'
-            })}
-          >
-            <path d='m6 9 6 6 6-6' />
-          </g>
+          <path d='M5 12h14M13 6l6 6-6 6' />
         </svg>
-      </VertChip>
-      {menuState && (
-        <VerticalMenu
-          menuRef={menuRef}
-          menuState={menuState}
-          onMenuKeyDown={onMenuKeyDown}
-          pickVertical={pickVertical}
-          D={D}
-        />
-      )}
-    </PickerSlot>
-    <ComposerEditor
-      ref={editorRef}
-      contentEditable
-      suppressContentEditableWarning
-      role='textbox'
-      aria-multiline='false'
-      aria-label='Tell Microlink what to do'
-      data-placeholder='Tell Microlink what to do…'
-      spellCheck={false}
-      style={brandVars(brand)}
-      onInput={onEditorInput}
-      onPaste={onEditorPaste}
-      onMouseDown={e => {
-        if (e.target.closest('[data-url-action]')) e.preventDefault()
-      }}
-      onClick={e => {
-        if (e.target.closest('[data-url-action]')) removeUrl()
-      }}
-      onFocus={onEditorFocus}
-      onBlur={() => setIsFocused(false)}
-      onKeyDown={e => {
-        if (e.key === 'Enter') {
-          e.preventDefault()
-          e.target.blur()
-          handleRun()
-        }
-      }}
-      dangerouslySetInnerHTML={{
-        __html: composerHtml(dSegments, {
-          caret: !isFocused && !!dText
-        })
-      }}
-    />
-    <RunButton
-      type='button'
-      aria-label='Run'
-      loading={req.status === 'loading'}
-      onClick={handleRun}
-      disabled={!canRun}
-    >
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2.4'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-      >
-        <path d='M5 12h14M13 6l6 6-6 6' />
-      </svg>
-    </RunButton>
-  </Composer>
+      </RunButton>
+    </Composer>
+  </AddressRow>
 )
