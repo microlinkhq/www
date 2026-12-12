@@ -1,233 +1,55 @@
-import {
-  AGENT_SETUP_PROMPT,
-  CODEX_INSTALL_COMMAND,
-  MCP_CONFIG_JSON,
-  MCP_INSTALL_COMMAND
-} from 'helpers/agent-setup'
 import { trackEvent } from 'helpers/gtag'
 import { unavatarDomainUrl } from 'helpers/unavatar'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
-import { focusRing } from 'components/elements/field-chrome'
-import { colors, shadows, space, theme, transition } from 'theme'
+import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import {
+  ArrowUpRight,
   Check as CheckIcon,
-  ChevronDown,
   Copy as CopyIcon,
-  CopyPlus
+  MessageCircle,
+  SquareTerminal
 } from 'lucide-react'
-import styled, { keyframes } from 'styled-components'
+
+import {
+  Chevron,
+  Footer,
+  Logo,
+  LogoStack,
+  Popover,
+  Root,
+  Row,
+  RowAction,
+  RowDescription,
+  RowText,
+  TabsSlot,
+  Trigger
+} from './connect-menu-chrome'
+import { CONNECT_GROUPS, TRIGGER_LOGOS, isExternal } from './connect-options'
 
 const COPIED_FEEDBACK_MS = 1500
 const TRIGGER_LOGO_SIZE = 26
-const ITEM_LOGO_SIZE = 32
+const ROW_LOGO_SIZE = 36
 const ICON_SIZE = 16
-const LOGO_OVERLAP = '-6px'
-const MENU_WIDTH = '300px'
-const MENU_OFFSET = space[2]
 
-export const AGENT_CLIENTS = [
-  {
-    id: 'chatgpt',
-    label: 'ChatGPT',
-    domain: 'chatgpt.com',
-    copy: CODEX_INSTALL_COMMAND,
-    copies: 'the Codex install command',
-    hint: 'Codex command'
-  },
-  {
-    id: 'claude',
-    label: 'Claude',
-    domain: 'claude.ai',
-    copy: MCP_INSTALL_COMMAND,
-    copies: 'the Claude Code install command',
-    hint: 'Claude Code command'
-  },
-  {
-    id: 'cursor',
-    label: 'Cursor',
-    domain: 'cursor.com',
-    copy: MCP_CONFIG_JSON,
-    copies: 'the MCP config for .cursor/mcp.json',
-    hint: '.cursor/mcp.json config'
+const POPOVER_ID = 'hero-connect-popover'
+const TAB_ID_PREFIX = 'hero-connect-tab'
+const PANEL_ID = 'hero-connect-panel'
+
+const GROUP_ICONS = { coding: SquareTerminal, chat: MessageCircle }
+
+const TAB_OPTIONS = CONNECT_GROUPS.map(({ value, label }) => {
+  const Icon = GROUP_ICONS[value]
+  return {
+    value,
+    label,
+    icon: <Icon size={ICON_SIZE} aria-hidden='true' />
   }
-]
+})
 
-export const SETUP_FOR_AGENTS = {
-  id: 'agents',
-  label: 'Setup for agents',
-  copy: AGENT_SETUP_PROMPT,
-  copies: 'a setup prompt for any AI agent',
-  hint: 'Prompt for any agent'
+const hideFailedLogo = event => {
+  event.currentTarget.dataset.failed = 'true'
 }
-
-const MENU_ITEMS = [...AGENT_CLIENTS, SETUP_FOR_AGENTS]
-
-const MENU_ID = 'hero-connect-menu'
-
-const popIn = keyframes`
-  from { opacity: 0; transform: translate(-50%, -4px) scale(0.97) }
-  to { opacity: 1; transform: translate(-50%, 0) scale(1) }
-`
-
-const Root = styled.div`
-  ${theme({ position: 'relative', display: 'inline-flex' })};
-`
-
-const Trigger = styled.button`
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: background ${transition.short}, box-shadow ${transition.short};
-  ${theme({
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: 2,
-    py: '11px',
-    pl: '11px',
-    pr: 3,
-    bg: 'black05',
-    color: 'black',
-    border: 0,
-    borderRadius: 3,
-    fontFamily: 'sans',
-    fontSize: 1,
-    fontWeight: 'regular',
-    whiteSpace: 'nowrap'
-  })};
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      ${theme({ bg: 'black10', color: 'black' })};
-    }
-  }
-
-  &[aria-expanded='true'] {
-    ${theme({ bg: 'black10', color: 'black' })};
-  }
-
-  &:focus-visible {
-    outline: none;
-    box-shadow: ${focusRing(colors.link)};
-  }
-`
-
-const LogoStack = styled.span`
-  ${theme({ display: 'inline-flex', alignItems: 'center' })};
-
-  & > img + img {
-    margin-left: ${LOGO_OVERLAP};
-  }
-`
-
-const Logo = styled.img`
-  ${theme({
-    display: 'block',
-    flex: 'none',
-    bg: 'white',
-    borderRadius: '50%'
-  })};
-  object-fit: cover;
-  box-shadow: 0 0 0 2px ${colors.white};
-`
-
-const Chevron = styled(ChevronDown)`
-  ${theme({ color: 'black50' })};
-  transition: transform ${transition.short};
-
-  [aria-expanded='true'] > & {
-    transform: rotate(180deg);
-  }
-`
-
-const Menu = styled.div`
-  ${theme({
-    position: 'absolute',
-    top: '100%',
-    left: '50%',
-    zIndex: 3,
-    width: MENU_WIDTH,
-    mt: MENU_OFFSET,
-    p: 2,
-    bg: 'white',
-    border: 1,
-    borderColor: 'black05',
-    borderRadius: 4,
-    textAlign: 'left'
-  })};
-  box-shadow: ${shadows[4]};
-  transform: translateX(-50%);
-  transform-origin: top center;
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: ${popIn} 160ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-`
-
-const Item = styled.button`
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: background ${transition.short};
-  ${theme({
-    display: 'flex',
-    alignItems: 'center',
-    gap: 3,
-    width: '100%',
-    py: 2,
-    px: 2,
-    bg: 'transparent',
-    color: 'black',
-    border: 0,
-    borderRadius: 3,
-    fontFamily: 'sans',
-    fontSize: 1,
-    fontWeight: 'regular',
-    textAlign: 'left'
-  })};
-
-  &:hover,
-  &:focus-visible {
-    outline: none;
-    ${theme({ bg: 'gray1', color: 'black' })};
-  }
-
-  &[data-copied='true'],
-  &[data-copied='true']:hover,
-  &[data-copied='true']:focus-visible {
-    ${theme({ color: 'green8' })};
-  }
-`
-
-const ItemLabel = styled.span`
-  ${theme({ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 })};
-`
-
-const ItemHint = styled.span`
-  ${theme({ fontSize: 0, color: 'black50', whiteSpace: 'nowrap' })};
-
-  [data-copied='true'] & {
-    ${theme({ color: 'green8' })};
-  }
-`
-
-const ItemAction = styled.span`
-  ${theme({ display: 'inline-flex', color: 'black40' })};
-
-  [data-copied='true'] > & {
-    ${theme({ color: 'green8' })};
-  }
-`
-
-const SetupIcon = styled.span`
-  ${theme({
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 'none',
-    width: `${ITEM_LOGO_SIZE}px`,
-    color: 'black70'
-  })};
-`
 
 const ClientLogo = ({ domain, size }) => (
   <Logo
@@ -236,15 +58,14 @@ const ClientLogo = ({ domain, size }) => (
     height={size}
     decoding='async'
     src={unavatarDomainUrl(domain)}
+    onError={hideFailedLogo}
   />
 )
 
-const MOVES = {
-  ArrowDown: (index, count) => (index + 1) % count,
-  ArrowUp: (index, count) => (index - 1 + count) % count,
-  Home: () => 0,
-  End: (index, count) => count - 1
-}
+const linkProps = href =>
+  isExternal(href)
+    ? { as: 'a', href, target: '_blank', rel: 'noopener noreferrer' }
+    : { as: 'a', href }
 
 const useCopied = () => {
   const [copied, setCopied] = useState(null)
@@ -257,7 +78,7 @@ const useCopied = () => {
     navigator.clipboard
       .writeText(item.copy)
       .then(() => {
-        trackEvent('hero connect agent', { client: item.id })
+        trackEvent('hero connect agent', { client: item.id, action: 'copy' })
         setCopied(item.id)
         clearTimeout(timer.current)
         timer.current = setTimeout(() => setCopied(null), COPIED_FEEDBACK_MS)
@@ -279,15 +100,101 @@ const useDismiss = ({ open, rootRef, close }) => {
   }, [open, rootRef, close])
 }
 
+const trackOpen = item =>
+  trackEvent('hero connect agent', { client: item.id, action: 'open' })
+
+const ClientRow = ({ client, copied, copy }) => {
+  const isCopied = copied === client.id
+  if (client.href) {
+    return (
+      <Row
+        {...linkProps(client.href)}
+        aria-label={`${client.label}: ${client.description}`}
+        onClick={() => trackOpen(client)}
+      >
+        <ClientLogo domain={client.domain} size={ROW_LOGO_SIZE} />
+        <RowText>
+          {client.label}
+          <RowDescription>{client.description}</RowDescription>
+        </RowText>
+        <RowAction aria-hidden='true'>
+          {client.action}
+          <ArrowUpRight size={ICON_SIZE} />
+        </RowAction>
+      </Row>
+    )
+  }
+  return (
+    <Row
+      type='button'
+      data-copied={isCopied}
+      aria-label={`${client.label}: copy ${client.copies}`}
+      onClick={() => copy(client)}
+    >
+      <ClientLogo domain={client.domain} size={ROW_LOGO_SIZE} />
+      <RowText>
+        {client.label}
+        <RowDescription>{client.description}</RowDescription>
+      </RowText>
+      <RowAction aria-hidden='true'>
+        {isCopied ? 'Copied' : 'Copy'}
+        {isCopied
+          ? (
+            <CheckIcon size={ICON_SIZE} />
+            )
+          : (
+            <CopyIcon size={ICON_SIZE} />
+            )}
+      </RowAction>
+    </Row>
+  )
+}
+
+const GroupFooter = ({ footer, copied, copy }) => {
+  if (footer.href) {
+    return (
+      <Footer {...linkProps(footer.href)} onClick={() => trackOpen(footer)}>
+        {footer.label}
+        <ArrowUpRight size={ICON_SIZE} aria-hidden='true' />
+      </Footer>
+    )
+  }
+  const isCopied = copied === footer.id
+  return (
+    <Footer
+      type='button'
+      data-copied={isCopied}
+      aria-label={`${footer.label}: copy ${footer.copies}`}
+      onClick={() => copy(footer)}
+    >
+      {isCopied
+        ? (
+          <CheckIcon size={ICON_SIZE} aria-hidden='true' />
+          )
+        : (
+          <CopyIcon size={ICON_SIZE} aria-hidden='true' />
+          )}
+      {isCopied ? 'Copied' : footer.label}
+    </Footer>
+  )
+}
+
+const copiedLabel = copied => {
+  const items = CONNECT_GROUPS.flatMap(group => [
+    ...group.clients,
+    group.footer
+  ])
+  const item = items.find(entry => entry.id === copied)
+  return item ? `Copied ${item.copies}` : ''
+}
+
 export const ConnectMenu = () => {
   const [open, setOpen] = useState(false)
+  const [groupValue, setGroupValue] = useState(CONNECT_GROUPS[0].value)
   const [copied, copy] = useCopied()
   const rootRef = useRef(null)
   const triggerRef = useRef(null)
-  const menuRef = useRef(null)
-
-  const items = () =>
-    Array.from(menuRef.current?.querySelectorAll('[role="menuitem"]') || [])
+  const popoverRef = useRef(null)
 
   const close = useCallback(
     ({ restore }) => {
@@ -300,108 +207,79 @@ export const ConnectMenu = () => {
   useDismiss({ open, rootRef, close })
 
   useEffect(() => {
-    if (open) items()[0]?.focus()
+    if (open) {
+      popoverRef.current?.querySelector('[aria-selected="true"]')?.focus()
+    }
   }, [open])
 
-  const onMenuKeyDown = event => {
-    if (event.key === 'Escape') {
-      event.preventDefault()
-      close({ restore: true })
-      return
-    }
-    if (event.key === 'Tab') {
-      close({ restore: false })
-      return
-    }
-    const move = MOVES[event.key]
-    if (!move) return
+  const onKeyDown = event => {
+    if (event.key !== 'Escape' || !open) return
     event.preventDefault()
-    const list = items()
-    const index = list.indexOf(document.activeElement)
-    list[move(Math.max(index, 0), list.length)]?.focus()
+    close({ restore: true })
   }
 
-  const onTriggerKeyDown = event => {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault()
-      setOpen(true)
+  const onBlur = event => {
+    if (open && !rootRef.current?.contains(event.relatedTarget)) {
+      close({ restore: false })
     }
   }
 
-  const copiedItem = MENU_ITEMS.find(item => item.id === copied)
+  const group = CONNECT_GROUPS.find(entry => entry.value === groupValue)
 
   return (
-    <Root ref={rootRef}>
+    <Root ref={rootRef} onKeyDown={onKeyDown} onBlur={onBlur}>
       <Trigger
         ref={triggerRef}
         type='button'
-        aria-haspopup='menu'
+        aria-haspopup='dialog'
         aria-expanded={open}
-        aria-controls={open ? MENU_ID : undefined}
+        aria-controls={open ? POPOVER_ID : undefined}
         onClick={() => setOpen(value => !value)}
-        onKeyDown={onTriggerKeyDown}
       >
         <LogoStack aria-hidden='true'>
-          {AGENT_CLIENTS.map(client => (
-            <ClientLogo
-              key={client.id}
-              domain={client.domain}
-              size={TRIGGER_LOGO_SIZE}
-            />
+          {TRIGGER_LOGOS.map(domain => (
+            <ClientLogo key={domain} domain={domain} size={TRIGGER_LOGO_SIZE} />
           ))}
         </LogoStack>
         Connect Microlink
         <Chevron size={ICON_SIZE} aria-hidden='true' />
       </Trigger>
       {open && (
-        <Menu
-          ref={menuRef}
-          id={MENU_ID}
-          role='menu'
+        <Popover
+          ref={popoverRef}
+          id={POPOVER_ID}
+          role='dialog'
           aria-label='Connect Microlink to your agent'
-          onKeyDown={onMenuKeyDown}
         >
-          {MENU_ITEMS.map(item => {
-            const isCopied = copied === item.id
-            return (
-              <Item
-                key={item.id}
-                type='button'
-                role='menuitem'
-                tabIndex={-1}
-                data-copied={isCopied}
-                aria-label={`${item.label}: copy ${item.copies}`}
-                onClick={() => copy(item)}
-              >
-                {item.domain
-                  ? (
-                    <ClientLogo domain={item.domain} size={ITEM_LOGO_SIZE} />
-                    )
-                  : (
-                    <SetupIcon aria-hidden='true'>
-                      <CopyPlus size={ICON_SIZE + 4} />
-                    </SetupIcon>
-                    )}
-                <ItemLabel>
-                  {item.label}
-                  <ItemHint>{isCopied ? 'Copied' : item.hint}</ItemHint>
-                </ItemLabel>
-                <ItemAction aria-hidden='true'>
-                  {isCopied
-                    ? (
-                      <CheckIcon size={ICON_SIZE} />
-                      )
-                    : (
-                      <CopyIcon size={ICON_SIZE} />
-                      )}
-                </ItemAction>
-              </Item>
-            )
-          })}
-        </Menu>
+          <TabsSlot>
+            <SegmentedTabs
+              label='Agent type'
+              options={TAB_OPTIONS}
+              value={groupValue}
+              onChange={setGroupValue}
+              tabId={value => `${TAB_ID_PREFIX}-${value}`}
+              panelId={() => PANEL_ID}
+            />
+          </TabsSlot>
+          <div
+            id={PANEL_ID}
+            role='tabpanel'
+            aria-labelledby={`${TAB_ID_PREFIX}-${groupValue}`}
+          >
+            {group.clients.map(client => (
+              <ClientRow
+                key={client.id}
+                client={client}
+                copied={copied}
+                copy={copy}
+              />
+            ))}
+          </div>
+          <GroupFooter footer={group.footer} copied={copied} copy={copy} />
+        </Popover>
       )}
       <span aria-live='polite' css={visuallyHiddenCss}>
-        {copiedItem ? `Copied ${copiedItem.copies}` : ''}
+        {copiedLabel(copied)}
       </span>
     </Root>
   )

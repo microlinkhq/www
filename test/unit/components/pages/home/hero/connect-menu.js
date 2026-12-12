@@ -1,11 +1,12 @@
 import React from 'react'
 import { describe, expect, test } from 'vitest'
 
+import { ConnectMenu } from '../../../../../../src/components/pages/home/hero/connect-menu'
 import {
-  AGENT_CLIENTS,
-  ConnectMenu,
-  SETUP_FOR_AGENTS
-} from '../../../../../../src/components/pages/home/hero/connect-menu'
+  CONNECT_GROUPS,
+  TRIGGER_LOGOS,
+  isExternal
+} from '../../../../../../src/components/pages/home/hero/connect-options'
 import {
   AGENT_SETUP_PROMPT,
   CODEX_INSTALL_COMMAND,
@@ -14,39 +15,73 @@ import {
 } from '../../../../../../src/helpers/agent-setup'
 import { renderMarkup } from '../../../../../utils/render-markup'
 
-const copyOf = id => AGENT_CLIENTS.find(client => client.id === id).copy
+const groupOf = value => CONNECT_GROUPS.find(group => group.value === value)
+const clientOf = (value, id) =>
+  groupOf(value).clients.find(client => client.id === id)
 
 describe('hero connect menu', () => {
-  test('lists ChatGPT, Claude and Cursor, in that order', () => {
-    expect(AGENT_CLIENTS.map(client => client.label)).toEqual([
-      'ChatGPT',
-      'Claude',
+  test('lists AI chats first, then coding agents', () => {
+    expect(CONNECT_GROUPS.map(group => group.label)).toEqual([
+      'AI Chat',
+      'Coding agents'
+    ])
+    expect(groupOf('coding').clients.map(client => client.label)).toEqual([
+      'Claude Code',
+      'Codex',
       'Cursor'
+    ])
+    expect(groupOf('chat').clients.map(client => client.label)).toEqual([
+      'Claude',
+      'ChatGPT',
+      'Grok Bot',
+      'Muse'
     ])
   })
 
-  test('each client copies its documented MCP setup', () => {
-    expect(copyOf('chatgpt')).toBe(CODEX_INSTALL_COMMAND)
-    expect(copyOf('claude')).toBe(MCP_INSTALL_COMMAND)
-    expect(copyOf('cursor')).toBe(MCP_CONFIG_JSON)
-    expect(JSON.parse(MCP_CONFIG_JSON).mcpServers.microlink).toEqual({
-      command: 'npx',
-      args: ['-y', '@microlink/mcp']
+  test('terminal agents copy their documented MCP setup', () => {
+    expect(clientOf('coding', 'claude-code').copy).toBe(MCP_INSTALL_COMMAND)
+    expect(clientOf('coding', 'codex').copy).toBe(CODEX_INSTALL_COMMAND)
+    expect(clientOf('coding', 'cursor').copy).toBe(MCP_CONFIG_JSON)
+  })
+
+  test('AI chats open a new chat prefilled with the setup prompt', () => {
+    const claude = new URL(clientOf('chat', 'claude').href)
+    const chatgpt = new URL(clientOf('chat', 'chatgpt').href)
+    expect(claude.origin + claude.pathname).toBe('https://claude.ai/new')
+    expect(chatgpt.origin + chatgpt.pathname).toBe('https://chatgpt.com/')
+    expect(claude.searchParams.get('q')).toBe(AGENT_SETUP_PROMPT)
+    expect(chatgpt.searchParams.get('q')).toBe(AGENT_SETUP_PROMPT)
+    const muse = new URL(clientOf('chat', 'muse').href)
+    expect(muse.origin + muse.pathname).toBe('https://muse.ai/')
+    expect(muse.searchParams.get('prompt')).toBe(AGENT_SETUP_PROMPT)
+  })
+
+  test('Grok Bot copies the setup prompt, it has no Microlink listing to open', () => {
+    const grok = clientOf('chat', 'grok-bot')
+    expect(grok.href).toBeUndefined()
+    expect(grok.copy).toBe(AGENT_SETUP_PROMPT)
+  })
+
+  test('footers copy the agent prompt or link to the MCP docs', () => {
+    expect(groupOf('coding').footer.copy).toBe(AGENT_SETUP_PROMPT)
+    expect(AGENT_SETUP_PROMPT).toContain(MCP_CONFIG_JSON)
+    expect(groupOf('chat').footer.href).toBe('/docs/api/getting-started/mcp')
+    expect(isExternal(groupOf('chat').footer.href)).toBe(false)
+  })
+
+  test('every row either copies or links, never both', () => {
+    CONNECT_GROUPS.flatMap(group => group.clients).forEach(client => {
+      expect(Boolean(client.copy) !== Boolean(client.href)).toBe(true)
+      expect(client.description).toBeTruthy()
     })
   })
 
-  test('setup for agents copies a self-contained install prompt', () => {
-    expect(SETUP_FOR_AGENTS.copy).toBe(AGENT_SETUP_PROMPT)
-    expect(AGENT_SETUP_PROMPT).toContain(MCP_CONFIG_JSON)
-    expect(AGENT_SETUP_PROMPT).toContain('dashboard.microlink.io/signup')
-  })
-
-  test('renders a closed menu button with the client logos', () => {
+  test('renders a closed disclosure with the trigger logos', () => {
     const html = renderMarkup(<ConnectMenu />)
-    expect(html).toContain('aria-haspopup="menu"')
+    expect(html).toContain('aria-haspopup="dialog"')
     expect(html).toContain('aria-expanded="false"')
     expect(html).toContain('Connect Microlink')
-    expect(html).not.toContain('role="menu"')
-    expect(html.match(/<img /g)).toHaveLength(AGENT_CLIENTS.length)
+    expect(html).not.toContain('role="dialog"')
+    expect(html.match(/<img /g)).toHaveLength(TRIGGER_LOGOS.length)
   })
 })
