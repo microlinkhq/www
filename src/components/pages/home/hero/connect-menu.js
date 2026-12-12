@@ -52,13 +52,15 @@ export const hideFailedLogo = event => {
   event.currentTarget.dataset.failed = 'true'
 }
 
+export const logoSrc = (logo, domain) => logo || unavatarDomainUrl(domain)
+
 const ClientLogo = ({ domain, logo, size }) => (
   <Logo
     alt=''
     width={size}
     height={size}
     decoding='async'
-    src={logo || unavatarDomainUrl(domain)}
+    src={logoSrc(logo, domain)}
     onError={hideFailedLogo}
   />
 )

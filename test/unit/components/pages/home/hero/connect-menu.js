@@ -14,6 +14,7 @@ import {
   focusesTrigger,
   hideFailedLogo,
   listenWhileOpen,
+  logoSrc,
   outsideClose,
   popoverControl
 } from '../../../../../../src/components/pages/home/hero/connect-menu'
@@ -129,6 +130,12 @@ describe('hero connect menu', () => {
     )
     expect(copied).toContain('Copied')
     expect(other).not.toContain('Copied')
+    expect(grok).toContain('src="/images/agents/grok.svg"')
+    expect(claude).toContain('src="https://unavatar.io/')
+    expect(logoSrc(undefined, 'claude.ai')).toContain('unavatar.io')
+    expect(logoSrc('/images/agents/grok.svg', 'claude.ai')).toBe(
+      '/images/agents/grok.svg'
+    )
   })
 
   test('the docs footer stays on this site', () => {

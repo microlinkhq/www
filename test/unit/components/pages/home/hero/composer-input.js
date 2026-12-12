@@ -5,6 +5,7 @@ import {
   onChipClick,
   onChipMouseDown,
   onComposerKeyDown,
+  runIsBusy,
   showFakeCaret
 } from '../../../../../../src/components/pages/home/hero/composer'
 
@@ -60,6 +61,13 @@ describe('hero composer input', () => {
     expect(other.preventDefault).not.toHaveBeenCalled()
     expect(other.target.blur).not.toHaveBeenCalled()
     expect(handleRun).toHaveBeenCalledOnce()
+  })
+
+  test('the run button is busy only while a request is loading', () => {
+    expect(runIsBusy('loading')).toBe(true)
+    expect(runIsBusy('success')).toBe(false)
+    expect(runIsBusy('error')).toBe(false)
+    expect(runIsBusy('rate-limited')).toBe(false)
   })
 
   test('the fake caret shows only while the field is blurred and has text', () => {

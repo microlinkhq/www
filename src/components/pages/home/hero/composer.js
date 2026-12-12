@@ -229,6 +229,8 @@ export const onComposerKeyDown = (event, handleRun) => {
 
 export const showFakeCaret = ({ isFocused, text }) => !isFocused && !!text
 
+export const runIsBusy = status => status === 'loading'
+
 const VertChip = styled.button`
   cursor: pointer;
   font: inherit;
@@ -376,7 +378,7 @@ export const HeroComposer = ({
         type='button'
         aria-label='Run'
         title='Run'
-        aria-busy={req.status === 'loading'}
+        aria-busy={runIsBusy(req.status)}
         onClick={handleRun}
         disabled={!canRun}
       >

@@ -45,6 +45,7 @@ describe('the typing demo keeps the output in step with the prompt', () => {
       resultPanel.indexOf('const Veil = styled'),
       resultPanel.indexOf('const Panel = styled')
     )
+    expect(veil).toContain('$visible ? 1 : 0')
     expect(veil).toContain('backdrop-filter: blur(')
     expect(veil).toContain('transition: opacity')
     expect(veil).toContain("pointerEvents: 'none'")
