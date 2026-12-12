@@ -11,11 +11,17 @@ import { mqlCode } from 'helpers/mql-code'
 import { BrowserDetails } from './BrowserDetails'
 import { BrowserToolbar } from './BrowserToolbar'
 import { BrowserWindow } from './BrowserWindow'
+import { DOCK_CLEARANCE } from './chrome'
 
 const SNIPPET_OPTIONS = { meta: true }
 
 const PreviewArea = styled(Box)`
-  ${theme({ position: 'relative', width: '100%', minWidth: 0 })};
+  ${theme({
+    position: 'relative',
+    width: '100%',
+    minWidth: 0,
+    pb: DOCK_CLEARANCE
+  })};
 
   & > :first-child {
     transition: opacity ${transition.medium};

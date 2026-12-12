@@ -153,6 +153,11 @@ const ComposerEditor = styled.div`
   }
 `
 
+export const scrollCaretIntoView = el => {
+  if (!el) return
+  el.scrollLeft = el.scrollWidth
+}
+
 export const readComposerText = el =>
   (el.textContent || '').replace(/\u00a0/g, ' ').replace(/[\r\n]+/g, ' ')
 
@@ -262,7 +267,11 @@ const VertChip = styled.button`
 `
 
 const PickerSlot = styled.div`
-  ${theme({ flex: 'none', display: 'flex' })};
+  ${theme({ position: 'relative', flex: 'none', display: 'flex' })};
+`
+
+const HeroNavSlot = styled(NavSlot)`
+  ${theme({ display: ['none', 'flex', 'flex', 'flex'] })};
 `
 
 export const HeroComposer = ({
@@ -293,14 +302,14 @@ export const HeroComposer = ({
   handleForward
 }) => (
   <>
-    <NavSlot>
+    <HeroNavSlot>
       <NavButtons
         navIndex={navIndex}
         navStack={navStack}
         handleBack={handleBack}
         handleForward={handleForward}
       />
-    </NavSlot>
+    </HeroNavSlot>
     <Composer>
       <PickerSlot>
         <VertChip

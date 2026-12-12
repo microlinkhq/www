@@ -8,6 +8,17 @@ import { fetchDemoSnapshot, loadingReq, snapshotReq } from './requests'
 
 const { REQUEST_OPTS, SNAPSHOT_URLS } = heroDemoRequests
 
+export const bundledSnapshotOutcome = ({ id, currentId, cached, apiUrl }) => {
+  if (id !== currentId) return 'stale'
+  if (cached && cached.body && cached.apiUrl === apiUrl) return 'hit'
+  return 'miss'
+}
+
+export const invalidateCyclingRequest = (userTook, reqId) =>
+  userTook ? reqId : reqId + 1
+
+export const cancelInFlight = reqId => reqId + 1
+
 export const useRunRequest = ({ reqId, setReq }) =>
   useCallback(
     async snapshot => {
@@ -47,8 +58,14 @@ export const useRunRequest = ({ reqId, setReq }) =>
         }, 150)
         const cached = await fetchDemoSnapshot(snapshot.vertical)
         window.clearTimeout(loadingTimer)
-        if (id !== reqId.current) return
-        if (cached && cached.body && cached.apiUrl === apiUrl) {
+        const outcome = bundledSnapshotOutcome({
+          id,
+          currentId: reqId.current,
+          cached,
+          apiUrl
+        })
+        if (outcome === 'stale') return
+        if (outcome === 'hit') {
           setReq(
             snapshotReq(
               snapshot,
@@ -56,6 +73,10 @@ export const useRunRequest = ({ reqId, setReq }) =>
               Math.round(window.performance.now() - cachedT0) || undefined
             )
           )
+          return
+        }
+        if (outcome === 'miss') {
+          setReq({ status: 'error', D: snapshot, apiUrl })
           return
         }
       }

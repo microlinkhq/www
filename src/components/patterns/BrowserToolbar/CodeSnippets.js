@@ -5,6 +5,7 @@ import Flex from 'components/elements/Flex'
 import Select from 'components/elements/Select/Select'
 import { Code } from 'components/elements/CodeEditor/CodeEditor'
 import { LANGUAGE_MAP } from 'components/patterns/MultiCodeEditor/interactive/language-map'
+import { DOCK_CLEARANCE } from './chrome'
 import { useSnippetLanguage } from './use-snippet-language'
 
 const LANGUAGE_SELECT_WIDTH = '7rem'
@@ -16,7 +17,7 @@ const Snippets = styled(Flex)`
 const LanguageBar = styled(Flex)`
   ${theme({
     position: 'sticky',
-    bottom: 0,
+    bottom: DOCK_CLEARANCE,
     justifyContent: 'flex-end',
     mt: 'auto',
     pt: 3,

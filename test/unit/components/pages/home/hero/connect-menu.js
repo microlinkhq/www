@@ -234,6 +234,14 @@ describe('hero connect menu', () => {
     )
     expect(chrome).toContain("&[data-failed='true']")
     expect(chrome).toContain('visibility: hidden')
+    expect(chrome).toContain('right: 0')
+    expect(chrome).not.toContain('translateX(-50%)')
+    expect(chrome).not.toContain("left: '50%'")
+    expect(chrome).toContain("[role='tablist']")
+    expect(chrome).not.toContain('& > * > *')
+    expect(
+      chrome.match(/box-shadow: \$\{focusRing\(colors\.link\)\}/g)
+    ).toHaveLength(3)
   })
 
   test('renders a closed disclosure with the trigger logos', () => {

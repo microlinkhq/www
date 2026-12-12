@@ -1,4 +1,7 @@
-import { TOOLBAR_HEIGHT } from 'components/patterns/BrowserToolbar/chrome'
+import {
+  DOCK_CLEARANCE,
+  TOOLBAR_HEIGHT
+} from 'components/patterns/BrowserToolbar/chrome'
 import Box from 'components/elements/Box'
 import Output, { PANEL_HEIGHT } from 'components/pages/home/output'
 import { SEARCH_EXAMPLE } from 'components/pages/home/catalog'
@@ -31,8 +34,6 @@ const loadingSlide = keyframes`
 export const withoutProtocol = url => url.replace(/^https?:\/\//, '')
 export { TOOLBAR_HEIGHT }
 
-const DOCK_CLEARANCE = '64px'
-
 const PANEL_WITH_CHROME_HEIGHT = `calc(${PANEL_HEIGHT} + ${TOOLBAR_HEIGHT})`
 
 const Viewport = styled.div`
@@ -62,7 +63,7 @@ const TabContent = styled.div`
     ${theme({
       p: 0,
       mt: TOOLBAR_HEIGHT,
-      height: PANEL_HEIGHT,
+      height: `calc(${PANEL_HEIGHT} - ${DOCK_CLEARANCE})`,
       maxHeight: 'none'
     })};
   }

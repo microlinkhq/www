@@ -6,6 +6,7 @@ import {
   onChipMouseDown,
   onComposerKeyDown,
   runIsBusy,
+  scrollCaretIntoView,
   showFakeCaret
 } from '../../../../../../src/components/pages/home/hero/composer'
 
@@ -75,5 +76,12 @@ describe('hero composer input', () => {
     expect(showFakeCaret({ isFocused: true, text: 'get markdown' })).toBe(false)
     expect(showFakeCaret({ isFocused: false, text: '' })).toBe(false)
     expect(showFakeCaret({ isFocused: true, text: '' })).toBe(false)
+  })
+
+  test('an unfocused editor scrolls the caret to the end', () => {
+    const el = { scrollWidth: 240, scrollLeft: 0 }
+    scrollCaretIntoView(el)
+    expect(el.scrollLeft).toBe(240)
+    expect(() => scrollCaretIntoView(null)).not.toThrow()
   })
 })

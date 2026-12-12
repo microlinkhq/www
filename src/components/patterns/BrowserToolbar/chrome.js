@@ -43,8 +43,10 @@ export const TOOLBAR_LAYOUT = {
   borderTopRightRadius: 5
 }
 
+export const DOCK_CLEARANCE = '64px'
+
 export const NavSlot = styled.div`
-  ${theme({ display: ['none', 'flex', 'flex', 'flex'], justifySelf: 'start' })};
+  ${theme({ display: 'flex', justifySelf: 'start' })};
 `
 
 export const ActionsSlot = styled.div`

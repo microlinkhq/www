@@ -9,8 +9,8 @@ const POPOVER_WIDTH = '380px'
 const POPOVER_OFFSET = space[2]
 
 const popIn = keyframes`
-  from { opacity: 0; transform: translate(-50%, -4px) scale(0.97) }
-  to { opacity: 1; transform: translate(-50%, 0) scale(1) }
+  from { opacity: 0; transform: translateY(-4px) scale(0.97) }
+  to { opacity: 1; transform: none }
 `
 
 export const Root = styled.div`
@@ -92,7 +92,7 @@ export const Popover = styled.div`
   ${theme({
     position: 'absolute',
     top: '100%',
-    left: '50%',
+    right: 0,
     zIndex: 3,
     display: 'flex',
     flexDirection: 'column',
@@ -108,8 +108,7 @@ export const Popover = styled.div`
     textAlign: 'left'
   })};
   box-shadow: ${shadows[4]};
-  transform: translateX(-50%);
-  transform-origin: top center;
+  transform-origin: top right;
 
   @media (prefers-reduced-motion: no-preference) {
     animation: ${popIn} 160ms cubic-bezier(0.23, 1, 0.32, 1);
@@ -117,11 +116,11 @@ export const Popover = styled.div`
 `
 
 export const TabsSlot = styled.div`
-  & > * > * {
+  & [role='tablist'] {
     ${theme({ width: '100%' })};
   }
 
-  & button {
+  & [role='tab'] {
     ${theme({ flex: 1, justifyContent: 'center' })};
   }
 `
@@ -147,10 +146,13 @@ const rowChrome = css`
     textDecoration: 'none'
   })};
 
-  &:hover,
+  &:hover {
+    ${theme({ bg: 'gray1', color: 'black' })};
+  }
+
   &:focus-visible {
     outline: none;
-    ${theme({ bg: 'gray1', color: 'black' })};
+    box-shadow: ${focusRing(colors.link)};
   }
 `
 
@@ -197,9 +199,13 @@ export const Footer = styled.button`
     fontWeight: 'bold'
   })};
 
-  &:hover,
-  &:focus-visible {
+  &:hover {
     ${theme({ bg: 'gray2', color: 'black' })};
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: ${focusRing(colors.link)};
   }
 
   &[data-copied='true'],

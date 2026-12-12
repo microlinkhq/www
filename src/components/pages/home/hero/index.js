@@ -20,6 +20,7 @@ import {
   HeroComposer,
   getCaretOffset,
   readComposerText,
+  scrollCaretIntoView,
   setCaretOffset
 } from './composer'
 import { AgentConnect } from './agent-connect'
@@ -39,7 +40,11 @@ import { useSwapVeil } from './use-swap-veil'
 import { useAttractCycle } from './use-attract-cycle'
 import { getBrandHostname, useDomainBrand } from './use-domain-brand'
 import { useMenuBehavior } from './use-menu-behavior'
-import { useRunRequest } from './use-run-request'
+import {
+  cancelInFlight,
+  invalidateCyclingRequest,
+  useRunRequest
+} from './use-run-request'
 import { historyDirection, useRunHistory } from './use-run-history'
 
 const { shortUrl, canonicalDemoUrl } = heroDemoRequests
@@ -127,6 +132,10 @@ const Hero = () => {
   const sectionRef = useRef(null)
 
   const stopTyping = () => {
+    reqId.current = invalidateCyclingRequest(
+      anim.current.userTook,
+      reqId.current
+    )
     anim.current.userTook = true
     clearTimeout(anim.current.timer)
   }
@@ -238,6 +247,7 @@ const Hero = () => {
   const onEditorInput = () => {
     const el = editorRef.current
     if (!el) return
+    reqId.current = cancelInFlight(reqId.current)
     const text = readComposerText(el)
     pendingCaret.current = getCaretOffset(el)
     takeOver(text)
@@ -250,6 +260,7 @@ const Hero = () => {
       const target = CYCLE[anim.current.ci]
       if (dText !== target) pendingCaret.current = target.length
       takeOver(target)
+      runRequest(derive(target))
     } else {
       stopTyping()
     }
@@ -262,6 +273,11 @@ const Hero = () => {
     if (document.activeElement === el) setCaretOffset(el, pendingCaret.current)
     pendingCaret.current = null
   })
+
+  useIsomorphicLayoutEffect(() => {
+    if (isFocused) return
+    scrollCaretIntoView(editorRef.current)
+  }, [dText, isFocused])
 
   const removeUrl = () => {
     const { raw } = parseLocal(dText)

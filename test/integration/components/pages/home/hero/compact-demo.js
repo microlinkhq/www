@@ -111,7 +111,7 @@ describe('home hero demo stays compact', () => {
   test('embedded frames like the PDF viewer fill the panel under the top bar', () => {
     expect(resultBody).toContain("display: 'flow-root'")
     expect(resultBody).toMatch(
-      /&& > iframe \{[\s\S]*?p: 0,[\s\S]*?mt: TOOLBAR_HEIGHT,[\s\S]*?height: PANEL_HEIGHT/
+      /&& > iframe \{[\s\S]*?p: 0,[\s\S]*?mt: TOOLBAR_HEIGHT,[\s\S]*?height: `calc\(\$\{PANEL_HEIGHT\} - \$\{DOCK_CLEARANCE\}\)`/
     )
   })
 

@@ -248,6 +248,19 @@ describe('home hero prompts', () => {
     expect(focus).toContain('if (!anim.current.userTook)')
     expect(focus).toContain('CYCLE[anim.current.ci]')
     expect(focus).toContain('pendingCaret.current = target.length')
+    expect(focus).toContain('runRequest(derive(target))')
+    expect(hero).toMatch(
+      /invalidateCyclingRequest\(\s*anim\.current\.userTook,\s*reqId\.current\s*\)/
+    )
+    expect(hero).toContain('cancelInFlight(reqId.current)')
+    expect(hero).toContain('if (isFocused) return')
+    expect(hero).toContain('scrollCaretIntoView(editorRef.current)')
+    const picker = composer.slice(
+      composer.indexOf('const PickerSlot'),
+      composer.indexOf('const HeroNavSlot')
+    )
+    expect(picker).toContain("position: 'relative'")
+    expect(composer).toContain("display: ['none', 'flex', 'flex', 'flex']")
   })
 
   test('caret survives re-renders via offset save and restore', () => {
