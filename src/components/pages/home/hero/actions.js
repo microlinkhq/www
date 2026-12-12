@@ -22,8 +22,8 @@ export const HeroActions = () => (
       justifyContent: 'center'
     })}
   >
-    <SignupLink component={Button} as='a' cta='home:hero'>
-      Get your free API key
+    <SignupLink component={Button} as='a' variant='featured' cta='home:hero'>
+      Start for free
     </SignupLink>
     <ConnectMenu />
   </Flex>
