@@ -9,9 +9,9 @@
     {
       "identifier": "urn:air:microlink.io:mcp:microlink",
       "displayName": "Microlink MCP server",
-      "description": "MCP tools that turn any URL into metadata, screenshots, PDFs, media, Lighthouse insights, and color palettes.",
-      "type": "application/mcp-server-card+json",
-      "url": "https://microlink.io/.well-known/mcp/server-card.json",
+      "description": "The Microlink MCP server (@microlink/mcp) in the official MCP Registry: screenshots, PDFs, Markdown, metadata and structured data from any URL.",
+      "type": "application/json",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.microlink%2Fmcp/versions/latest",
       "representativeQueries": [
         "take a full page screenshot of a website",
         "generate a PDF from a URL",

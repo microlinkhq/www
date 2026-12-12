@@ -35,7 +35,7 @@ curl -G https://pro.microlink.io \
 
 Keep the key out of URLs, logs, and client-side code. A key placed in a query string ends up in browser history and server logs.
 
-For Microlink MCP, set `MICROLINK_API_KEY` in the server environment, or send `x-api-key` (or `Authorization: Bearer <key>`) on requests to `https://mcp.microlink.io/mcp`.
+For the Microlink MCP server (`@microlink/mcp`), set `MICROLINK_API_KEY` in the server environment, or run the `microlink_login` tool, which signs in at the dashboard and saves a key.
 
 ## Errors
 
@@ -45,4 +45,4 @@ An invalid key returns `EAUTH`. Without a key, the anonymous quota returns HTTP 
 
 - [API catalog](https://microlink.io/.well-known/api-catalog)
 - [OpenAPI](https://microlink.io/openapi.json)
-- [MCP server card](https://microlink.io/.well-known/mcp/server-card.json)
+- [MCP server](https://registry.modelcontextprotocol.io/v0.1/servers/io.microlink%2Fmcp/versions/latest)

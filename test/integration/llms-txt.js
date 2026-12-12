@@ -122,7 +122,7 @@ describe('buildLlmsTxt', () => {
       '- [API catalog](https://microlink.io/.well-known/api-catalog): RFC 9727 linkset of Microlink APIs'
     )
     expect(content).toContain(
-      '- [MCP server card](https://microlink.io/.well-known/mcp/server-card.json): Remote Microlink MCP server'
+      '- [MCP server](https://registry.modelcontextprotocol.io/v0.1/servers/io.microlink%2Fmcp/versions/latest): Microlink MCP server in the official MCP Registry'
     )
     expect(content).toContain(
       '- [Agent skills](https://microlink.io/.well-known/agent-skills/index.json): Agent skills discovery index'
