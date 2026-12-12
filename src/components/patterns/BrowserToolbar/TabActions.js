@@ -1,6 +1,6 @@
 import React from 'react'
 import styled from 'styled-components'
-import { Check, Copy, Globe } from 'lucide-react'
+import { Check, Copy, ExternalLink } from 'lucide-react'
 import { borders, colors, radii, theme, touchTargets, transition } from 'theme'
 import Flex from 'components/elements/Flex'
 import { fadeInDown } from 'components/keyframes'
@@ -90,6 +90,10 @@ const CopyAction = ({ activeTab, content }) => {
   )
 }
 
+const OpenAction = styled(Action)`
+  ${theme({ display: ['none', 'inline-flex', 'inline-flex', 'inline-flex'] })};
+`
+
 const openRequest = apiUrl => {
   trackEvent('browser tab open request')
   window.open(apiUrl, '_blank', 'noopener,noreferrer')
@@ -97,15 +101,15 @@ const openRequest = apiUrl => {
 
 export const TabActions = ({ activeTab, apiUrl, content }) => (
   <Actions role='group' aria-label='Request actions'>
-    <Action
+    <OpenAction
       type='button'
       title='Open API request in a new tab'
       aria-label='Open API request in a new tab'
       onMouseDown={keepAddressFocused}
       onClick={() => openRequest(apiUrl)}
     >
-      <Globe size={ACTION_ICON_SIZE} aria-hidden='true' />
-    </Action>
+      <ExternalLink size={ACTION_ICON_SIZE} aria-hidden='true' />
+    </OpenAction>
     <CopyAction
       key={activeTab}
       activeTab={activeTab}

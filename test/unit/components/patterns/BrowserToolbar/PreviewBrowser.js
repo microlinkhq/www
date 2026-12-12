@@ -328,7 +328,7 @@ describe('PreviewBrowser', () => {
     await mount({
       response: { headers: new Headers({ 'x-cache-status': 'HIT' }) }
     })
-    expect(selectedBrowserTab(page)).toBe('Browser')
+    expect(selectedBrowserTab(page)).toBe('Rendered')
     expect(detailsPanel().attributes).toHaveProperty('hidden')
     expect(page.text()).not.toContain('HIT')
   })
@@ -336,7 +336,7 @@ describe('PreviewBrowser', () => {
   test('moving between detail tabs asks the API once', async () => {
     const { onSubmit } = await mount()
     await page.click(browserTab(page, 'Code'))
-    await page.click(browserTab(page, 'Data'))
+    await page.click(browserTab(page, 'JSON'))
     await page.click(browserTab(page, 'Headers'))
     expect(selectedBrowserTab(page)).toBe('Headers')
     expect(onSubmit).toHaveBeenCalledTimes(1)
@@ -446,8 +446,8 @@ describe('PreviewBrowser', () => {
       window: { matchMedia: () => ({ matches: false }) }
     })
     await page.click(browserTab(page, 'Headers'))
-    await page.click(browserTab(page, 'Browser'))
-    await page.click(browserTab(page, 'Data'))
+    await page.click(browserTab(page, 'Rendered'))
+    await page.click(browserTab(page, 'JSON'))
     expect(onSubmit).toHaveBeenCalledTimes(1)
     expect(page.text()).toContain('Loading the response…')
   })
@@ -478,7 +478,7 @@ describe('PreviewBrowser', () => {
     page = await mountInFakeDom(<RequestPage />, {
       window: { matchMedia: () => ({ matches: false }) }
     })
-    await page.click(browserTab(page, 'Data'))
+    await page.click(browserTab(page, 'JSON'))
     expect(page.text()).not.toContain('No response to show yet.')
 
     await typeDraft('example.com/broken')
@@ -521,7 +521,7 @@ describe('PreviewBrowser', () => {
     page = await mountInFakeDom(<RequestPage />, {
       window: { matchMedia: () => ({ matches: false }) }
     })
-    await page.click(browserTab(page, 'Data'))
+    await page.click(browserTab(page, 'JSON'))
     expect(page.text()).not.toContain('No response to show yet.')
     await page.focus(input())
     await page.press(input(), 'Enter')
@@ -585,7 +585,7 @@ describe('PreviewBrowser', () => {
     await page.press(tablist, 'ArrowRight', {
       currentTarget: { querySelectorAll: () => [] }
     })
-    expect(selectedBrowserTab(page)).toBe('Data')
+    expect(selectedBrowserTab(page)).toBe('JSON')
     await page.press(tablist, 'End', {
       currentTarget: { querySelectorAll: () => [] }
     })

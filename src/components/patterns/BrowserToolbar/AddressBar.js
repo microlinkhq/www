@@ -141,7 +141,7 @@ const addressPromptArrowNudge = keyframes`
 
 const AddressPrompt = styled('span')`
   ${theme({
-    display: 'inline-flex',
+    display: ['none', 'none', 'inline-flex', 'inline-flex'],
     alignItems: 'center',
     flexShrink: 0,
     mr: 1,
