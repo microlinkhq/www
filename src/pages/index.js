@@ -111,7 +111,7 @@ export const Head = () => {
     url: 'https://microlink.io',
     image: 'https://cdn.microlink.io/logo/logo.png',
     description:
-      'One API that turns any link into screenshots, PDFs, markdown and data for your AI agents. Connect through MCP, a skill or code.',
+      'Screenshots, PDFs, markdown and data from any link. The web scraping API built for AI agents, through MCP, a skill or code.',
     softwareHelp: 'https://microlink.io/docs',
     offers: {
       '@type': 'Offer',

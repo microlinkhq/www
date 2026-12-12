@@ -166,7 +166,7 @@ uri.query = URI.encode_www_form(url: 'https://microlink.io')
 
 data = JSON.parse(Net::HTTP.get(uri))['data']
 
-puts data['title']        # 'Microlink | The web, ready for agents'
+puts data['title']        # 'Microlink | Web scraping API for AI agents'
 puts data['description']  # 'A single API for turning any URL into data…'
 puts data.dig('image', 'url') # absolute URL
 puts data.dig('logo', 'url')  # absolute URL`

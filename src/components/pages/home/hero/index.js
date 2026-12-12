@@ -307,9 +307,9 @@ const Hero = () => {
             mx: 'auto'
           })}
         >
-          Turn any link into screenshots, PDFs, markdown and data.{' '}
+          Screenshots, PDFs, markdown and data from any link.{' '}
           <LineBreak breakpoints={[2, 3]} />
-          One API, built for your agents.
+          The web scraping API built for AI agents.
         </Caption>
 
         <HeroActions />

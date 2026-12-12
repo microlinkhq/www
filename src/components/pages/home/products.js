@@ -299,7 +299,7 @@ const Gr = styled.span`
 `
 
 const META_FIELDS = [
-  ['title', 'Microlink | The web, ready for agents'],
+  ['title', 'Microlink | Web scraping API for AI agents'],
   ['description', 'Turn any URL into data.'],
   ['url', 'https://microlink.io'],
   ['siteName', 'Microlink'],
@@ -1054,7 +1054,7 @@ const SEARCH_RESULTS = [
     name: 'Microlink',
     domain: 'microlink.io',
     url: 'microlink.io',
-    title: 'Microlink | The web, ready for agents',
+    title: 'Microlink | Web scraping API for AI agents',
     description: 'One API to turn any URL into structured data.',
     tint: colors.gray9
   },

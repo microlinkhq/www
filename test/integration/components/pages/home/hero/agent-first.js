@@ -14,7 +14,9 @@ const headline = read('headline.js')
 
 describe('home hero is agent-first', () => {
   test('the headline names agents', () => {
-    expect(headline).toMatch(/ready for agents<\/GlintHeading>/)
+    expect(headline).toMatch(
+      /Let agents <LineBreak[^>]*\/>\s*<GlintHeading forwardedAs='span'>use the web<\/GlintHeading>/
+    )
   })
 
   test('the hero renders the signup actions and the agent strip', () => {
