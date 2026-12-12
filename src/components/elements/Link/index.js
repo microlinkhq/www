@@ -2,7 +2,7 @@ import React from 'react'
 import { LinkBase } from './base'
 import { LinkSolid } from './solid'
 
-import { UNAVATAR_FALLBACK, UNAVATAR_TOKEN } from 'helpers/unavatar'
+import { unavatarDomainUrl } from 'helpers/unavatar'
 import { radii, space } from 'theme'
 import Flex from '../Flex'
 
@@ -20,7 +20,7 @@ const LogoIcon = ({ domain }) => (
     width={16}
     height={16}
     decoding='async'
-    src={`https://unavatar.io/domain/${domain}?token=${UNAVATAR_TOKEN}&fallback=${UNAVATAR_FALLBACK}`}
+    src={unavatarDomainUrl(domain)}
     style={{
       display: 'inline-block',
       width: 16,

@@ -33,6 +33,10 @@ const { source: run } = sourceHarness(
   'src/components/pages/home/hero/use-run-request.js'
 )
 
+const { source: gate } = sourceHarness(
+  'src/components/pages/home/hero/request-gate.js'
+)
+
 const { slice: heroSlice } = sourceHarness(
   'src/components/pages/home/hero/index.js'
 )
@@ -117,7 +121,7 @@ describe('hero demo snapshot cache', () => {
     expect(run).toContain(
       'snapshot.fullUrl === SNAPSHOT_URLS[snapshot.vertical]'
     )
-    expect(run).toContain('cached.apiUrl === apiUrl')
+    expect(gate).toContain('cached.apiUrl === apiUrl')
     expect(run.indexOf('fetchDemoSnapshot')).toBeGreaterThan(-1)
     expect(run.indexOf('fetchDemoSnapshot')).toBeLessThan(
       run.indexOf('await microlink.request(')
@@ -147,6 +151,9 @@ describe('hero demo snapshot cache', () => {
     expect(cache).toContain('heroDemoPath(vertical)')
     expect(cache).toContain('res.ok ? res.json() : null')
     expect(cache).toContain('.catch(() => null)')
+    expect(cache).toContain(
+      'cacheSnapshotResult(demoSnapshots, vertical, snapshot)'
+    )
   })
 
   test('snapshots load on demand only, never prefetched upfront', () => {
@@ -161,8 +168,11 @@ describe('hero demo snapshot cache', () => {
     expect(output).toContain('const MEDIA_MAX_HEIGHT = 440')
     expect(output).toContain('export const PANEL_HEIGHT = ')
     expect(output).toContain('MEDIA_MAX_HEIGHT + STAGE_PADDING * 2')
+    expect(source).toMatch(
+      /const PANEL_WITH_CHROME_HEIGHT = `calc\(\$\{PANEL_HEIGHT\} \+ \$\{TOOLBAR_HEIGHT\}\)`/
+    )
     expect(source).toContain(
-      'minHeight: [null, null, PANEL_HEIGHT, PANEL_HEIGHT]'
+      'minHeight: [null, null, PANEL_WITH_CHROME_HEIGHT, PANEL_WITH_CHROME_HEIGHT]'
     )
     expect(source).not.toContain("'504px'")
     expect(output).not.toContain("'504px'")
@@ -170,14 +180,15 @@ describe('hero demo snapshot cache', () => {
 
   test('the initial request is seeded from the bundled snapshot', () => {
     expect(source).toContain(
-      "import screenshotSnapshot from '../../../../../static/data/hero-demo/screenshot.json'"
+      "import initialSnapshot from '../../../../../static/data/hero-demo/markdown.json'"
     )
+    expect(INITIAL_VERTICAL).toBe('markdown')
     expect(source).toContain(
-      'demoSnapshots.set(INITIAL_VERTICAL, Promise.resolve(screenshotSnapshot))'
+      'demoSnapshots.set(INITIAL_VERTICAL, Promise.resolve(initialSnapshot))'
     )
     expect(source).toContain('useState(INITIAL_REQ)')
     expect(source).toContain(
-      'screenshotSnapshot.apiUrl === loadingReq(INITIAL_SNAPSHOT).apiUrl'
+      'initialSnapshot.apiUrl === loadingReq(INITIAL_SNAPSHOT).apiUrl'
     )
   })
 
@@ -198,12 +209,11 @@ describe('hero demo snapshot cache', () => {
     }
   )
 
-  test('pickers fill the vertical demo URL unless the user typed one', () => {
+  test('the product picker fills the vertical demo URL unless the user typed one', () => {
     const pick = heroSlice('const typedUrl', 'const MENU_COLS')
     expect(pick).toContain(
       'canonicalDemoUrl(p.url, v) === DEFAULT_URLS[v] ? null : p.raw'
     )
-    expect(pick).toContain('typedUrl() || shortUrl(DEFAULT_URLS[vertical])')
     expect(pick).toContain(
       "typedUrl() || (k !== 'search' && shortUrl(DEFAULT_URLS[k]))"
     )

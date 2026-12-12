@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react'
 import styled from 'styled-components'
-import { colors, theme } from 'theme'
+import { colors, space, theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
@@ -8,6 +8,7 @@ import { Code } from 'components/elements/CodeEditor/CodeEditor'
 import { ResponseHeaders } from 'components/patterns/ResponseHeaders/ResponseHeaders'
 import { headerRows } from 'helpers/response-headers'
 import ServerTiming from 'components/patterns/ServerTiming/ServerTiming'
+import { DOCK_CLEARANCE } from './chrome'
 import { timingBars } from './timing-bars'
 import { CodeSnippets } from './CodeSnippets'
 import {
@@ -25,7 +26,13 @@ const DetailsPanel = styled(Box)`
     bg: 'white',
     overflowY: 'auto',
     overflowX: 'hidden',
-    p: [3, 3, 4, 4]
+    p: [3, 3, 4, 4],
+    pb: [
+      `calc(${space[3]} + ${DOCK_CLEARANCE})`,
+      `calc(${space[3]} + ${DOCK_CLEARANCE})`,
+      `calc(${space[4]} + ${DOCK_CLEARANCE})`,
+      `calc(${space[4]} + ${DOCK_CLEARANCE})`
+    ]
   })};
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;

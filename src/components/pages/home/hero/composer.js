@@ -1,19 +1,22 @@
-import Box from 'components/elements/Box'
-import { Button } from 'components/elements/Button/Button'
-import Flex from 'components/elements/Flex'
 import { blink } from 'components/keyframes'
+import { NavButtons } from 'components/patterns/BrowserToolbar/NavButtons'
+import {
+  ADDRESS_LINE_HEIGHT,
+  NavSlot,
+  ReloadButton,
+  addressField,
+  addressFocus
+} from 'components/patterns/BrowserToolbar/chrome'
+import { RotateCw } from 'lucide-react'
 import { transition, theme, colors } from 'theme'
-import { rgba } from 'polished'
 import React from 'react'
-import styled, { css } from 'styled-components'
+import styled from 'styled-components'
 
 import { brandVars, composerHtml } from './composer-html'
 import { GlyphBadge, VertGlyph, reduceMotion } from './primitives'
 import { VerticalMenu } from './vertical-menu'
 
-const RUN_BUTTON_PADDING = '12px'
-const CONTROL_RADIUS = '10px'
-const EDITOR_LINE_HEIGHT = '30px'
+const PICKER_RADIUS = '8px'
 const CHIP_HEIGHT = '28px'
 const CHIP_ICON_SIZE = '18px'
 
@@ -21,36 +24,11 @@ const GLOBE_ICON = `url("data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${colors.gray6}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`
 )}")`
 
-const composerFocus = css`
-  ${theme({
-    borderColor: rgba(colors.grape7, 0.45),
-    boxShadow: `0 0 6px 3px ${rgba(colors.grape7, 0.14)}`
-  })};
-`
-
 const Composer = styled.div`
-  transition: border-color ${transition.short}, box-shadow ${transition.short};
-  ${theme({
-    position: 'relative',
-    zIndex: 20,
-    width: '100%',
-    maxWidth: '680px',
-    mt: '38px',
-    bg: 'white',
-    border: 1,
-    borderColor: 'gray2',
-    borderRadius: '18px',
-    p: '6px',
-    boxShadow: `0 0 6px 0 ${rgba(colors.grape7, 0)}`,
-    textAlign: 'left'
-  })};
+  ${addressField}
 
   &:has([contenteditable='true']:focus) {
-    ${composerFocus}
-  }
-
-  ${reduceMotion} {
-    transition: none;
+    ${addressFocus}
   }
 `
 
@@ -63,14 +41,14 @@ const ComposerEditor = styled.div`
   cursor: text;
   scrollbar-width: none;
   ${theme({
-    width: '100%',
+    flex: 1,
+    minWidth: 0,
     fontFamily: 'sans',
-    fontSize: ['16px', '16px', '18px', '18px'],
-    lineHeight: EDITOR_LINE_HEIGHT,
+    fontSize: '16px',
+    lineHeight: ADDRESS_LINE_HEIGHT,
     color: 'black',
-    pt: '18px',
-    px: [2, 2, '18px', '18px'],
-    pb: '10px',
+    py: 0,
+    px: 1,
     whiteSpace: 'pre',
     overflowX: 'auto',
     overflowY: 'hidden'
@@ -175,6 +153,11 @@ const ComposerEditor = styled.div`
   }
 `
 
+export const scrollCaretIntoView = el => {
+  if (!el) return
+  el.scrollLeft = el.scrollWidth
+}
+
 export const readComposerText = el =>
   (el.textContent || '').replace(/\u00a0/g, ' ').replace(/[\r\n]+/g, ' ')
 
@@ -228,39 +211,67 @@ export const setCaretOffset = (el, offset) => {
   sel.addRange(range)
 }
 
+const CHIP_ACTION = '[data-url-action]'
+
+export const hitsChipAction = event =>
+  Boolean(event.target.closest(CHIP_ACTION))
+
+export const onChipMouseDown = event => {
+  if (hitsChipAction(event)) event.preventDefault()
+}
+
+export const onChipClick = (event, removeUrl) => {
+  if (hitsChipAction(event)) removeUrl()
+}
+
+export const onComposerKeyDown = (event, handleRun) => {
+  if (event.key === 'Enter') {
+    event.preventDefault()
+    event.target.blur()
+    handleRun()
+  }
+}
+
+export const showFakeCaret = ({ isFocused, text }) => !isFocused && !!text
+
+export const runIsBusy = status => status === 'loading'
+
 const VertChip = styled.button`
   cursor: pointer;
   font: inherit;
   color: inherit;
-  border: 1px solid ${props => props.$border};
-  transition: transform ${transition.short};
+  touch-action: manipulation;
+  transition: background-color ${transition.short};
   ${theme({
     display: 'inline-flex',
     alignItems: 'center',
-    gap: 2,
+    gap: 1,
     flexShrink: 0,
-    textAlign: 'left',
-    bg: 'white',
-    borderRadius: CONTROL_RADIUS,
-    py: '5px',
-    pr: '9px',
-    pl: '6px'
+    border: 0,
+    bg: 'transparent',
+    borderRadius: PICKER_RADIUS,
+    py: '3px',
+    pr: '6px',
+    pl: '4px'
   })};
 
-  &:active {
-    transform: scale(0.98);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      ${theme({ bg: 'black05' })};
+    }
+  }
+
+  &[aria-expanded='true'] {
+    ${theme({ bg: 'black05' })};
   }
 `
 
-const RunButton = styled(Button).attrs({ variant: 'featured' })`
-  ${theme({
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    px: RUN_BUTTON_PADDING,
-    flexShrink: 0
-  })};
-  --button-radius: ${CONTROL_RADIUS};
+const PickerSlot = styled.div`
+  ${theme({ position: 'relative', flex: 'none', display: 'flex' })};
+`
+
+const HeroNavSlot = styled(NavSlot)`
+  ${theme({ display: ['none', 'flex', 'flex', 'flex'] })};
 `
 
 export const HeroComposer = ({
@@ -284,63 +295,26 @@ export const HeroComposer = ({
   stopTyping,
   toggleMenu,
   onMenuKeyDown,
-  pickVertical
+  pickVertical,
+  navIndex,
+  navStack,
+  handleBack,
+  handleForward
 }) => (
-  <Composer>
-    <ComposerEditor
-      ref={editorRef}
-      contentEditable
-      suppressContentEditableWarning
-      role='textbox'
-      aria-multiline='false'
-      aria-label='Tell Microlink what to do'
-      data-placeholder='Tell Microlink what to do…'
-      spellCheck={false}
-      style={brandVars(brand)}
-      onInput={onEditorInput}
-      onPaste={onEditorPaste}
-      onMouseDown={e => {
-        if (e.target.closest('[data-url-action]')) e.preventDefault()
-      }}
-      onClick={e => {
-        if (e.target.closest('[data-url-action]')) removeUrl()
-      }}
-      onFocus={onEditorFocus}
-      onBlur={() => setIsFocused(false)}
-      onKeyDown={e => {
-        if (e.key === 'Enter') {
-          e.preventDefault()
-          e.target.blur()
-          handleRun()
-        }
-      }}
-      dangerouslySetInnerHTML={{
-        __html: composerHtml(dSegments, {
-          caret: !isFocused && !!dText
-        })
-      }}
-    />
-    <Flex
-      css={theme({
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 2,
-        p: 2
-      })}
-    >
-      <Flex
-        css={theme({
-          alignItems: 'center',
-          gap: 2,
-          minHeight: '34px',
-          flex: 1,
-          minWidth: 0
-        })}
-      >
+  <>
+    <HeroNavSlot>
+      <NavButtons
+        navIndex={navIndex}
+        navStack={navStack}
+        handleBack={handleBack}
+        handleForward={handleForward}
+      />
+    </HeroNavSlot>
+    <Composer>
+      <PickerSlot>
         <VertChip
           ref={chipRef}
           type='button'
-          $border={D.vertBorder}
           aria-haspopup='true'
           aria-expanded={menuVisible}
           aria-label={`Product: ${D.label}. Change product`}
@@ -353,16 +327,6 @@ export const HeroComposer = ({
           <GlyphBadge css={theme({ width: '24px', height: '24px' })}>
             <VertGlyph vertical={D.vertical} size={15} />
           </GlyphBadge>
-          <Box
-            as='span'
-            css={theme({
-              fontSize: 0,
-              fontWeight: 'bold',
-              color: 'black'
-            })}
-          >
-            {D.label}
-          </Box>
           <svg
             width='14'
             height='14'
@@ -395,28 +359,40 @@ export const HeroComposer = ({
             D={D}
           />
         )}
-      </Flex>
-      <RunButton
+      </PickerSlot>
+      <ComposerEditor
+        ref={editorRef}
+        contentEditable
+        suppressContentEditableWarning
+        role='textbox'
+        aria-multiline='false'
+        aria-label='Tell Microlink what to do'
+        data-placeholder='Tell Microlink what to do…'
+        spellCheck={false}
+        style={brandVars(brand)}
+        onInput={onEditorInput}
+        onPaste={onEditorPaste}
+        onMouseDown={onChipMouseDown}
+        onClick={e => onChipClick(e, removeUrl)}
+        onFocus={onEditorFocus}
+        onBlur={() => setIsFocused(false)}
+        onKeyDown={e => onComposerKeyDown(e, handleRun)}
+        dangerouslySetInnerHTML={{
+          __html: composerHtml(dSegments, {
+            caret: showFakeCaret({ isFocused, text: dText })
+          })
+        }}
+      />
+      <ReloadButton
         type='button'
         aria-label='Run'
-        loading={req.status === 'loading'}
+        title='Run'
+        aria-busy={runIsBusy(req.status)}
         onClick={handleRun}
         disabled={!canRun}
       >
-        <svg
-          width='20'
-          height='20'
-          viewBox='0 0 24 24'
-          fill='none'
-          stroke='currentColor'
-          strokeWidth='2.4'
-          strokeLinecap='round'
-          strokeLinejoin='round'
-          aria-hidden='true'
-        >
-          <path d='M5 12h14M13 6l6 6-6 6' />
-        </svg>
-      </RunButton>
-    </Flex>
-  </Composer>
+        <RotateCw size={16} strokeWidth={2.2} aria-hidden='true' />
+      </ReloadButton>
+    </Composer>
+  </>
 )

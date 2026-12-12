@@ -4,7 +4,22 @@ import { isRateLimited } from 'helpers/api-error'
 import { useCallback } from 'react'
 import microlink from 'helpers/microlink'
 
+import {
+  bundledSnapshotOutcome,
+  cancelInFlight,
+  invalidateCyclingRequest,
+  settleCancelledRequest,
+  trackRequestUpdate
+} from './request-gate'
 import { fetchDemoSnapshot, loadingReq, snapshotReq } from './requests'
+
+export {
+  bundledSnapshotOutcome,
+  cancelInFlight,
+  invalidateCyclingRequest,
+  settleCancelledRequest,
+  trackRequestUpdate
+}
 
 const { REQUEST_OPTS, SNAPSHOT_URLS } = heroDemoRequests
 
@@ -47,8 +62,14 @@ export const useRunRequest = ({ reqId, setReq }) =>
         }, 150)
         const cached = await fetchDemoSnapshot(snapshot.vertical)
         window.clearTimeout(loadingTimer)
-        if (id !== reqId.current) return
-        if (cached && cached.body && cached.apiUrl === apiUrl) {
+        const outcome = bundledSnapshotOutcome({
+          id,
+          currentId: reqId.current,
+          cached,
+          apiUrl
+        })
+        if (outcome === 'stale') return
+        if (outcome === 'hit') {
           setReq(
             snapshotReq(
               snapshot,
@@ -56,6 +77,10 @@ export const useRunRequest = ({ reqId, setReq }) =>
               Math.round(window.performance.now() - cachedT0) || undefined
             )
           )
+          return
+        }
+        if (outcome === 'miss') {
+          setReq({ status: 'error', D: snapshot, apiUrl })
           return
         }
       }

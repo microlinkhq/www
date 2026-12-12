@@ -4,6 +4,7 @@ import {
   handleProtocolPaste,
   pushToStack,
   stripForDisplay,
+  reloadTarget,
   stripHttps,
   toAddress,
   toNavigableUrl
@@ -198,6 +199,21 @@ export const useBrowserNavigation = ({
     }
   }
 
+  const handleReload = () => {
+    const draft = reloadTarget({
+      isFocused,
+      fieldValue: inputRef.current?.value,
+      currentUrl
+    })
+    leaveField()
+    if (draft) return submitUrl(draft)
+    setInputUrl(currentUrl)
+    latestLoadRef.current(currentUrl, {
+      track: true,
+      needsResponseDetails: showsResponse
+    })
+  }
+
   const handleTabChange = tab => {
     leaveField()
     stopAttract()
@@ -242,6 +258,8 @@ export const useBrowserNavigation = ({
       handleFocus,
       handleBlur,
       handleKeyDown,
+      handleReload,
+      isLoading: detailsPending,
       history,
       activeIndex,
       handleHistoryClick,

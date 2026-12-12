@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 import heroDemoRequests from '../../../src/components/pages/home/hero-demo-requests.js'
 import { sourceHarness } from '../../utils/eval-source.mjs'
@@ -22,7 +24,10 @@ const evaluate = (code, name) => rawEvaluate(code, name, { heroDemoRequests })
 
 const PROMPTS = evaluate(slice('const PROMPTS', 'const PARSE_RULES'), 'PROMPTS')
 const parseLocal = evaluate(
-  slice('const PARSE_RULES', 'const DEFAULT_URLS'),
+  [
+    slice('const PROMPTS', 'const PARSE_RULES'),
+    slice('const PARSE_RULES', 'const DEFAULT_URLS')
+  ].join('\n'),
   'parseLocal'
 )
 
@@ -30,7 +35,7 @@ const derived = name =>
   evaluate(
     [
       "const SEARCH_EXAMPLE = { query: 'query' }",
-      'const { shortUrl } = heroDemoRequests',
+      'const { shortUrl, SNAPSHOT_URLS } = heroDemoRequests',
       slice('const PROMPTS', 'const PARSE_RULES'),
       slice('const DEFAULT_URLS', 'const assertProductParity'),
       slice('const promptFor', 'const VERT_BORDER_ACTIVE')
@@ -39,7 +44,6 @@ const derived = name =>
   )
 
 const CYCLE = derived('CYCLE')
-const EXAMPLE_CHIPS = derived('EXAMPLE_CHIPS')
 
 const MAPS = evaluate(
   [
@@ -51,16 +55,6 @@ const MAPS = evaluate(
 )
 
 describe('home hero prompts', () => {
-  test('example chips use the terse naming', () => {
-    expect(EXAMPLE_CHIPS.map(chip => chip.text)).toEqual([
-      'take screenshot',
-      'detect technologies',
-      'extract metadata',
-      'get markdown',
-      'fetch logo'
-    ])
-  })
-
   test('per-vertical maps stay key-synced with PROMPTS', () => {
     const keys = Object.keys(PROMPTS).sort()
     expect(Object.keys(MAPS.REQUEST_OPTS).sort()).toEqual(keys)
@@ -79,33 +73,81 @@ describe('home hero prompts', () => {
     }
   })
 
-  test('every example chip parses to its own vertical', () => {
-    expect(EXAMPLE_CHIPS.map(chip => chip.vertical)).toEqual([
-      'screenshot',
-      'technologies',
-      'metadata',
-      'markdown',
-      'logo'
-    ])
-    EXAMPLE_CHIPS.forEach(({ text, vertical }) => {
-      expect(parseLocal(text).vertical).toBe(vertical)
-    })
-  })
-
   test('every typing-cycle sentence parses to the intended vertical', () => {
     const want = [
+      'markdown',
       'screenshot',
       'pdf',
-      'lighthouse',
       'technologies',
-      'text',
+      'search',
       'function',
-      'markdown',
       'logo'
     ]
     CYCLE.forEach((text, i) => {
       expect(parseLocal(text).vertical).toBe(want[i])
     })
+  })
+
+  test('every typed prompt has a bundled result, so cycling never calls the API', () => {
+    CYCLE.map(text => parseLocal(text).vertical)
+      .filter(vertical => vertical !== 'search')
+      .forEach(vertical => {
+        expect(heroDemoRequests.SNAPSHOT_URLS[vertical]).toBeTruthy()
+      })
+    expect(CYCLE.map(text => parseLocal(text).vertical)).not.toContain(
+      'lighthouse'
+    )
+  })
+
+  test('a typed product phrase wins over keywords inside the query', () => {
+    expect(
+      parseLocal('search the web for technical seo checklist').vertical
+    ).toBe('search')
+    expect(parseLocal('search the web for open graph tags').vertical).toBe(
+      'search'
+    )
+    expect(parseLocal('seo tags of vercel.com').vertical).toBe('metadata')
+  })
+
+  test('the search prompt types the bundled query, with no URL', () => {
+    const search = CYCLE.find(text => parseLocal(text).vertical === 'search')
+    expect(search).toBe('search the web for query')
+    expect(parseLocal(search).url).toBeFalsy()
+  })
+
+  test('the main example gets markdown', () => {
+    expect(CYCLE[0]).toMatch(/^get markdown of /)
+  })
+
+  test('a product phrase matches its own case and word boundaries', () => {
+    expect(parseLocal('get HTML of example.com').vertical).toBe('html')
+    expect(parseLocal('get html of example.com').vertical).toBe('html')
+    expect(parseLocal('get HTML for a screenshot').vertical).toBe('html')
+    expect(parseLocal('generate PDF of example.com').vertical).toBe('pdf')
+    expect(parseLocal('generate PDF of the screenshot').vertical).toBe('pdf')
+    expect(parseLocal('search the web for a screenshot').vertical).toBe(
+      'search'
+    )
+    expect(parseLocal('screenshot via search the web').vertical).toBe('search')
+    expect(parseLocal('research the web').vertical).toBe('screenshot')
+    expect(parseLocal('research the web for open graph tags').vertical).toBe(
+      'metadata'
+    )
+    expect(
+      parseLocal('research the web for open graph, then search the web')
+        .vertical
+    ).toBe('search')
+    expect(parseLocal('search the webextra for screenshots').vertical).toBe(
+      'screenshot'
+    )
+  })
+
+  test('a keyword that is not a typed phrase still picks that product', () => {
+    expect(parseLocal('pdf of example.com').vertical).toBe('pdf')
+  })
+
+  test('text with no product phrase or keyword stays on screenshot', () => {
+    expect(parseLocal('hello there').vertical).toBe('screenshot')
   })
 
   test('composer renders the URL as an atomic chip in a contenteditable', () => {
@@ -128,10 +170,21 @@ describe('home hero prompts', () => {
     )
     const focusRule = editor.slice(0, editor.indexOf('}') + 1)
     expect(focusRule).toMatch(/&:focus-visible\s*\{\s*outline: none;/)
-    expect(composer).toContain("&:has([contenteditable='true']:focus)")
-    expect(composerSlice('const composerFocus', 'const Composer =')).toContain(
-      'borderColor'
+    expect(composer).toMatch(
+      /&:has\(\[contenteditable='true'\]:focus\) \{\s*\$\{addressFocus\}/
     )
+    const chrome = fs.readFileSync(
+      path.join(
+        process.cwd(),
+        'src/components/patterns/BrowserToolbar/chrome.js'
+      ),
+      'utf8'
+    )
+    const focus = chrome.slice(
+      chrome.indexOf('export const addressFocus'),
+      chrome.indexOf('export const addressField')
+    )
+    expect(focus).toContain('borderColor')
   })
 
   test('url chip draws its icon and tint from the brand', () => {
@@ -185,16 +238,33 @@ describe('home hero prompts', () => {
       'export const readComposerText'
     )
     expect(editor).toContain('[data-url-tag]:hover [data-url-action]')
-    const remove = heroSlice('const removeUrl', 'const pickExample')
+    const remove = heroSlice('const removeUrl', 'const typedUrl')
     expect(remove).toContain('.replace(raw, ')
     expect(remove).toContain('.focus()')
   })
 
   test('focusing mid-animation completes the current example', () => {
     const focus = heroSlice('const onEditorFocus', 'useIsomorphicLayoutEffect(')
-    expect(focus).toContain('anim.current.userTook')
+    expect(focus).toContain('if (!anim.current.userTook)')
     expect(focus).toContain('CYCLE[anim.current.ci]')
     expect(focus).toContain('pendingCaret.current = target.length')
+    expect(focus).toContain('runRequest(derive(target))')
+    expect(hero).toMatch(
+      /invalidateCyclingRequest\(\s*anim\.current\.userTook,\s*reqId\.current\s*\)/
+    )
+    expect(hero).toContain('cancelInFlight(reqId.current)')
+    expect(hero.match(/releaseLoading\(\)/g)).toHaveLength(2)
+    expect(hero).toContain('if (nextId !== reqId.current) releaseLoading()')
+    expect(hero).toContain('trackReq(settleCancelledRequest)')
+    expect(hero).toContain('trackRequestUpdate(current, update)')
+    expect(hero).toContain('if (isFocused) return')
+    expect(hero).toContain('scrollCaretIntoView(editorRef.current)')
+    const picker = composer.slice(
+      composer.indexOf('const PickerSlot'),
+      composer.indexOf('const HeroNavSlot')
+    )
+    expect(picker).toContain("position: 'relative'")
+    expect(composer).toContain("display: ['none', 'flex', 'flex', 'flex']")
   })
 
   test('caret survives re-renders via offset save and restore', () => {

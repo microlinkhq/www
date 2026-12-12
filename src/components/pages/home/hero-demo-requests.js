@@ -47,7 +47,7 @@ const DEMO_URLS = {
   audio: 'https://open.spotify.com/track/1W2919zs8SBCLTrOB1ftQT'
 }
 
-const INITIAL_VERTICAL = 'screenshot'
+const INITIAL_VERTICAL = 'markdown'
 
 const SNAPSHOT_SKIP = ['lighthouse']
 

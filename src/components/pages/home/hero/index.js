@@ -1,5 +1,6 @@
 import Container from 'components/elements/Container'
 import Caption from 'components/patterns/Caption/Caption'
+import LineBreak from 'components/elements/LineBreak'
 import Overlay from 'components/pages/home/overlay'
 import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { trackEvent } from 'helpers/gtag'
@@ -14,23 +15,16 @@ import React, {
 } from 'react'
 import styled from 'styled-components'
 
-import {
-  CYCLE,
-  DEFAULT_URLS,
-  PROMPTS,
-  agentPrompt,
-  derive,
-  parseLocal
-} from './constants'
-import { HeroBadge } from './badge'
+import { CYCLE, DEFAULT_URLS, PROMPTS, derive, parseLocal } from './constants'
 import {
   HeroComposer,
   getCaretOffset,
   readComposerText,
+  scrollCaretIntoView,
   setCaretOffset
 } from './composer'
-import { CopyPromptAction } from './copy-prompt'
-import { ExampleChips } from './example-chips'
+import { AgentConnect } from './agent-connect'
+import { HeroActions } from './actions'
 import { HeroHeadline } from './headline'
 import { fadeIn, reduceMotion } from './primitives'
 import { promptSegments } from './prompt-segments'
@@ -39,17 +33,25 @@ import {
   INITIAL_REQ,
   INITIAL_SNAPSHOT,
   readSharedState,
-  requestStatus,
   writeSharedState
 } from './requests'
 import { ResultPanel } from './result-panel'
-import { StatusLine } from './status-line'
+import { useSwapVeil } from './use-swap-veil'
 import { useAttractCycle } from './use-attract-cycle'
 import { getBrandHostname, useDomainBrand } from './use-domain-brand'
 import { useMenuBehavior } from './use-menu-behavior'
-import { useRunRequest } from './use-run-request'
+import {
+  cancelInFlight,
+  invalidateCyclingRequest,
+  settleCancelledRequest,
+  trackRequestUpdate,
+  useRunRequest
+} from './use-run-request'
+import { historyDirection, useRunHistory } from './use-run-history'
 
 const { shortUrl, canonicalDemoUrl } = heroDemoRequests
+
+const INITIAL_ENTRY = { q: CYCLE[0], product: null }
 
 const useIsomorphicLayoutEffect =
   typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -115,6 +117,10 @@ const Hero = () => {
   const [menuState, setMenuState] = useState(null)
   const [req, setReq] = useState(INITIAL_REQ)
   const reqId = useRef(0)
+  const trackReq = useCallback(update => {
+    setReq(current => trackRequestUpdate(current, update))
+  }, [])
+  const releaseLoading = () => trackReq(settleCancelledRequest)
   const anim = useRef({
     ci: 0,
     phase: 'pause',
@@ -128,27 +134,16 @@ const Hero = () => {
   const menuRef = useRef(null)
   const menuTimer = useRef(null)
   const menuRaf = useRef(null)
-  const [promptCopied, setPromptCopied] = useState(false)
   const [isFocused, setIsFocused] = useState(false)
-  const copyTimer = useRef(null)
   const sectionRef = useRef(null)
 
-  useEffect(() => () => clearTimeout(copyTimer.current), [])
-
-  const copyPrompt = () => {
-    if (typeof navigator === 'undefined' || !navigator.clipboard) return
-    navigator.clipboard
-      .writeText(agentPrompt(D))
-      .then(() => {
-        trackEvent('hero copy prompt', { product: D.vertical })
-        setPromptCopied(true)
-        clearTimeout(copyTimer.current)
-        copyTimer.current = setTimeout(() => setPromptCopied(false), 1500)
-      })
-      .catch(() => {})
-  }
-
   const stopTyping = () => {
+    const nextId = invalidateCyclingRequest(
+      anim.current.userTook,
+      reqId.current
+    )
+    if (nextId !== reqId.current) releaseLoading()
+    reqId.current = nextId
     anim.current.userTook = true
     clearTimeout(anim.current.timer)
   }
@@ -181,9 +176,28 @@ const Hero = () => {
     else openMenu()
   }
 
-  const runRequest = useRunRequest({ reqId, setReq })
+  const runRequest = useRunRequest({ reqId, setReq: trackReq })
+  const runHistory = useRunHistory(INITIAL_ENTRY)
+  const resetHistory = runHistory.reset
 
-  useAttractCycle({ anim, sectionRef, setDText })
+  const { veiled, veilSwap } = useSwapVeil()
+
+  const showTypedPrompt = useCallback(
+    text =>
+      veilSwap(() => {
+        if (!anim.current.userTook) runRequest(derive(text))
+      }),
+    [veilSwap, anim, runRequest]
+  )
+
+  useAttractCycle({
+    anim,
+    sectionRef,
+    setDText,
+    onTyped: showTypedPrompt
+  })
+
+  const outputStale = veiled && !anim.current.userTook
 
   useMenuBehavior({ menuState, chipRef, menuRef, closeMenu })
 
@@ -192,14 +206,14 @@ const Hero = () => {
     if (shared) {
       takeOver(shared.q)
       setDVert(shared.product)
+      resetHistory(shared.q, shared.product)
       runRequest(derive(shared.q, shared.product))
     } else if (INITIAL_REQ.status !== 'success') {
       runRequest(INITIAL_SNAPSHOT)
     }
-  }, [runRequest])
+  }, [runRequest, resetHistory])
 
   const D = useMemo(() => derive(dText, dVert), [dText, dVert])
-  const liveStatus = requestStatus(req)
   const canRun = dText.trim().length > 0 && req.status !== 'loading'
 
   const dSegments = useMemo(
@@ -220,12 +234,29 @@ const Hero = () => {
     stopTyping()
     closeMenu()
     writeSharedState(dText, dVert)
+    runHistory.visit(dText, dVert)
     runRequest(D)
+  }
+
+  const navigate = offset => {
+    const entry = runHistory.step(offset)
+    if (!entry) return
+    trackEvent('hero navigate history', {
+      direction: historyDirection(offset)
+    })
+    stopTyping()
+    closeMenu()
+    takeOver(entry.q)
+    setDVert(entry.product)
+    writeSharedState(entry.q, entry.product)
+    runRequest(derive(entry.q, entry.product))
   }
 
   const onEditorInput = () => {
     const el = editorRef.current
     if (!el) return
+    reqId.current = cancelInFlight(reqId.current)
+    releaseLoading()
     const text = readComposerText(el)
     pendingCaret.current = getCaretOffset(el)
     takeOver(text)
@@ -238,6 +269,7 @@ const Hero = () => {
       const target = CYCLE[anim.current.ci]
       if (dText !== target) pendingCaret.current = target.length
       takeOver(target)
+      runRequest(derive(target))
     } else {
       stopTyping()
     }
@@ -250,6 +282,11 @@ const Hero = () => {
     if (document.activeElement === el) setCaretOffset(el, pendingCaret.current)
     pendingCaret.current = null
   })
+
+  useIsomorphicLayoutEffect(() => {
+    if (isFocused) return
+    scrollCaretIntoView(editorRef.current)
+  }, [dText, isFocused])
 
   const removeUrl = () => {
     const { raw } = parseLocal(dText)
@@ -270,18 +307,6 @@ const Hero = () => {
     return canonicalDemoUrl(p.url, v) === DEFAULT_URLS[v] ? null : p.raw
   }
 
-  const pickExample = value => () => {
-    const vertical = parseLocal(value).vertical
-    trackEvent('hero run request', { product: vertical, source: 'example' })
-    const url = typedUrl() || shortUrl(DEFAULT_URLS[vertical])
-    const text = `${value} of ${url}`
-    takeOver(text)
-    setDVert(null)
-    closeMenu()
-    writeSharedState(text, null)
-    runRequest(derive(text))
-  }
-
   const pickVertical = k => {
     trackEvent('hero run request', { product: k, source: 'menu' })
     const template = PROMPTS[k] || ''
@@ -292,6 +317,7 @@ const Hero = () => {
     closeMenu()
     if (chipRef.current) chipRef.current.focus()
     writeSharedState(prompt, k)
+    runHistory.visit(prompt, k)
     runRequest(derive(prompt, k))
   }
 
@@ -320,57 +346,55 @@ const Hero = () => {
     <Section id='hero' ref={sectionRef}>
       <Overlay start='60%' />
       <Content>
-        <HeroBadge />
-
         <HeroHeadline />
 
         <Caption
           forwardedAs='p'
           css={theme({
             pt: 3,
-            maxWidth: layout.small,
+            maxWidth: layout.large,
             mx: 'auto'
           })}
         >
-          A single API for turning any URL into data. Built for apps & agents.
-          Powered by real browsers.
+          The web scraping API built for AI agents.{' '}
+          <LineBreak breakpoints={[2, 3]} />
+          Any URL, rendered in a real browser, returned as data your agent can
+          use.
         </Caption>
 
-        <HeroComposer
-          editorRef={editorRef}
-          chipRef={chipRef}
-          menuRef={menuRef}
-          dSegments={dSegments}
-          brand={brand}
-          isFocused={isFocused}
-          dText={dText}
-          D={D}
-          menuState={menuState}
-          menuVisible={menuVisible}
-          req={req}
-          canRun={canRun}
-          onEditorInput={onEditorInput}
-          onEditorFocus={onEditorFocus}
-          setIsFocused={setIsFocused}
-          removeUrl={removeUrl}
-          handleRun={handleRun}
-          stopTyping={stopTyping}
-          toggleMenu={toggleMenu}
-          onMenuKeyDown={onMenuKeyDown}
-          pickVertical={pickVertical}
-        />
+        <HeroActions />
 
-        <ExampleChips D={D} pickExample={pickExample} />
+        <ResultPanel tab={dTab} setTab={setDTab} req={req} stale={outputStale}>
+          <HeroComposer
+            editorRef={editorRef}
+            chipRef={chipRef}
+            menuRef={menuRef}
+            dSegments={dSegments}
+            brand={brand}
+            isFocused={isFocused}
+            dText={dText}
+            D={D}
+            menuState={menuState}
+            menuVisible={menuVisible}
+            req={req}
+            canRun={canRun}
+            onEditorInput={onEditorInput}
+            onEditorFocus={onEditorFocus}
+            setIsFocused={setIsFocused}
+            removeUrl={removeUrl}
+            handleRun={handleRun}
+            stopTyping={stopTyping}
+            toggleMenu={toggleMenu}
+            onMenuKeyDown={onMenuKeyDown}
+            pickVertical={pickVertical}
+            navIndex={runHistory.index}
+            navStack={runHistory.entries}
+            handleBack={() => navigate(-1)}
+            handleForward={() => navigate(1)}
+          />
+        </ResultPanel>
 
-        <StatusLine liveStatus={liveStatus} />
-
-        <ResultPanel tab={dTab} setTab={setDTab} req={req} />
-
-        <CopyPromptAction
-          promptCopied={promptCopied}
-          copyPrompt={copyPrompt}
-          D={D}
-        />
+        <AgentConnect D={D} />
       </Content>
     </Section>
   )

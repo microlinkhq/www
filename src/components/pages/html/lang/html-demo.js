@@ -8,8 +8,8 @@ const SAMPLE_RESPONSE = `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Microlink | The web, ready for AI</title>
-    <meta name="description" content="A single API for turning any URL into data." />
+    <title>Microlink | Web scraping API for AI agents</title>
+    <meta name="description" content="The web scraping API for AI agents. Any URL, rendered in a real browser, returned as markdown, screenshots, PDFs or JSON over MCP or code. Free API key." />
     <meta property="og:image" content="https://microlink.io/images/og/home.png" />
   </head>
   <body>

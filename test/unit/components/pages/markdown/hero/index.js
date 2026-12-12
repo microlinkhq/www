@@ -316,7 +316,7 @@ describe('actions that call the API once', () => {
     await page.click(nerd())
     expect(urls()).toEqual([SAVED_EXAMPLE.url])
 
-    await page.click(browserTab(page, 'Browser'))
+    await page.click(browserTab(page, 'Rendered'))
     await page.click(nerd())
     expect(requests).toHaveLength(1)
 
@@ -325,7 +325,7 @@ describe('actions that call the API once', () => {
     expect(page.text()).toContain('Response details')
     expect(page.byLabel('Copy headers')).toBeDefined()
 
-    await page.click(browserTab(page, 'Browser'))
+    await page.click(browserTab(page, 'Rendered'))
     await page.click(nerd())
     expect(requests).toHaveLength(1)
   })
@@ -333,9 +333,9 @@ describe('actions that call the API once', () => {
   test('the browser tab after a request that failed', async () => {
     await page.click(browserTab(page, 'Headers'))
     await settle(() => requests[0].fail())
-    await page.click(browserTab(page, 'Browser'))
+    await page.click(browserTab(page, 'Rendered'))
     expect(requests).toHaveLength(1)
-    expect(selectedBrowserTab(page)).toBe('Browser')
+    expect(selectedBrowserTab(page)).toBe('Rendered')
   })
 
   test.each([
@@ -368,10 +368,10 @@ describe('actions that call the API once', () => {
     await settle(() => requests[0].succeed({ markdown: 'live text' }))
     await page.focus(input())
     await page.type(input(), OTHER_URL)
-    await page.click(browserTab(page, 'Browser'))
+    await page.click(browserTab(page, 'Rendered'))
     await page.wait(BLUR_MS)
     expect(urls()).toEqual([SAVED_EXAMPLE.url, OTHER_URL])
-    expect(selectedBrowserTab(page)).toBe('Browser')
+    expect(selectedBrowserTab(page)).toBe('Rendered')
   })
 
   test.each(['Go back', 'Go forward'])(
@@ -498,7 +498,7 @@ describe('when a request the visitor made fails', () => {
     await page.click(page.byLabel('Dismiss error'))
     expect(selectedBrowserTab(page)).toBe('Headers')
     expect(page.text()).not.toContain('Response details')
-    await page.click(browserTab(page, 'Browser'))
+    await page.click(browserTab(page, 'Rendered'))
     await page.click(browserTab(page, 'Headers'))
     expect(page.text()).not.toContain('Response details')
     expect(urls()).toEqual([SAVED_EXAMPLE.url, OTHER_URL, OTHER_URL])

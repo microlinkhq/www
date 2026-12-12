@@ -9,15 +9,25 @@ import {
 } from '../../../../../../src/components/pages/home/hero/tab-bar'
 import { renderMarkup } from '../../../../../utils/render-markup'
 
-test('selecting a tab index sets the key of that tab', () => {
-  RESULT_TABS.forEach(({ key }, index) => {
+test('selecting a tab sets its key', () => {
+  RESULT_TABS.forEach(({ key }) => {
     const selected = []
     ResultTabs({
       tab: 'output',
       setTab: next => selected.push(next)
-    }).props.onSelect(index)
+    }).props.onChange(key)
     expect(selected).toEqual([key])
   })
+})
+
+test('the tabs read like a browser preview', () => {
+  expect(RESULT_TABS.map(({ label }) => label)).toEqual([
+    'Rendered',
+    'JSON',
+    'Headers',
+    'Timing',
+    'Code'
+  ])
 })
 
 test('the response views are segmented tabs wired to the one result panel', () => {

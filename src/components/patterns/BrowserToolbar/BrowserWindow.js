@@ -1,27 +1,14 @@
 import styled from 'styled-components'
-import { colors, shadows, theme } from 'theme'
+import { theme } from 'theme'
+import { WINDOW_FRAME } from './chrome'
 
 export const BrowserWindow = styled('div')`
   ${theme({
-    borderRadius: 5,
-    bg: 'white',
+    ...WINDOW_FRAME,
     display: 'flex',
     flexDirection: 'column',
     minWidth: 0,
     position: 'relative',
-    overflow: 'hidden',
-    border: 1,
-    borderColor: 'black05'
+    overflow: 'hidden'
   })};
-  box-shadow: ${shadows[3]};
-
-  &:hover .address-bar {
-    background: ${colors.gray1};
-    border-color: ${colors.black10};
-    box-shadow: none;
-
-    input {
-      color: ${colors.gray8};
-    }
-  }
 `

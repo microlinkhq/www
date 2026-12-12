@@ -6,7 +6,7 @@ export const SavedLabel = ({ children = 'Saved example' }) => (
   <Text
     css={theme({
       position: 'absolute',
-      right: 2,
+      left: 2,
       bottom: 2,
       zIndex: 1,
       px: 2,

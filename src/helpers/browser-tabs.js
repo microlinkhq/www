@@ -1,8 +1,8 @@
 export const BROWSER_TAB = 'browser'
 
 export const BROWSER_TABS = [
-  { value: BROWSER_TAB, label: 'Browser' },
-  { value: 'data', label: 'Data', needsResponse: true },
+  { value: BROWSER_TAB, label: 'Rendered' },
+  { value: 'data', label: 'JSON', needsResponse: true },
   { value: 'headers', label: 'Headers', needsResponse: true },
   { value: 'timing', label: 'Timing', needsResponse: true },
   { value: 'code', label: 'Code' }

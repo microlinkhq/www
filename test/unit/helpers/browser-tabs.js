@@ -12,8 +12,8 @@ describe('browser tabs', () => {
   test('the browser tab comes first', () => {
     expect(BROWSER_TABS[0].value).toBe(BROWSER_TAB)
     expect(BROWSER_TABS.map(tab => tab.label)).toEqual([
-      'Browser',
-      'Data',
+      'Rendered',
+      'JSON',
       'Headers',
       'Timing',
       'Code'

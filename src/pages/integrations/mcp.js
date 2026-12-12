@@ -1,4 +1,11 @@
 import { borders, layout, colors, fonts, radii, theme } from 'theme'
+import {
+  CODEX_INSTALL_COMMAND,
+  MCP_CONFIG_JSON,
+  MCP_INSTALL_COMMAND,
+  commandPrompt,
+  configPrompt
+} from 'helpers/agent-setup'
 import React, { useState, useMemo, useCallback, useRef } from 'react'
 
 import Box from 'components/elements/Box'
@@ -23,7 +30,7 @@ import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 import { HeroEditorTabs } from 'components/patterns/MultiCodeEditor/hero-editor-tabs'
 import { FeatureTable, TableScroll } from 'components/elements/Table/Table'
-import { UNAVATAR_FALLBACK, UNAVATAR_TOKEN } from 'helpers/unavatar'
+import { unavatarDomainUrl } from 'helpers/unavatar'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const FEATURES = [
@@ -89,31 +96,11 @@ const FEATURES = [
   }
 ]
 
-const CLAUDE_CODE_INSTALL =
-  'claude mcp add --transport stdio microlink -- npx -y @microlink/mcp'
+const CLAUDE_CODE_INSTALL = MCP_INSTALL_COMMAND
 
-const CHATGPT_INSTALL = 'codex mcp add microlink -- npx -y @microlink/mcp'
+const CHATGPT_INSTALL = CODEX_INSTALL_COMMAND
 
-const MCP_CONFIG_NPX = `{
-  "mcpServers": {
-    "microlink": {
-      "command": "npx",
-      "args": ["-y", "@microlink/mcp"]
-    }
-  }
-}`
-
-const PROMPT_TAIL = `Sign up for a free API key at https://dashboard.microlink.io/signup?cta=mcp:setup (${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests/day, proxy, headers and ttl included). You can read the docs at https://microlink.io/docs/api/getting-started/mcp (source: https://github.com/microlinkhq/microlink/tree/master/packages/mcp). Then use Microlink MCP when you need screenshots, PDFs, markdown, metadata, or scraping from any URL.`
-
-const commandPrompt = command =>
-  `Install the Microlink MCP server. Run \`${command}\`. ${PROMPT_TAIL}`
-
-const configPrompt = where =>
-  `Install the Microlink MCP server. ${where}
-
-${MCP_CONFIG_NPX}
-
-${PROMPT_TAIL}`
+const MCP_CONFIG_NPX = MCP_CONFIG_JSON
 
 const TabLogo = ({ domain }) => (
   <img
@@ -121,7 +108,7 @@ const TabLogo = ({ domain }) => (
     width={16}
     height={16}
     decoding='async'
-    src={`https://unavatar.io/domain/${domain}?token=${UNAVATAR_TOKEN}&fallback=${UNAVATAR_FALLBACK}`}
+    src={unavatarDomainUrl(domain)}
     style={{
       display: 'block',
       objectFit: 'contain',

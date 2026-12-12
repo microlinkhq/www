@@ -1,5 +1,4 @@
 import Heading from 'components/elements/Heading'
-import LineBreak from 'components/elements/LineBreak'
 import { gradient, theme } from 'theme'
 import React from 'react'
 import styled, { keyframes } from 'styled-components'
@@ -10,6 +9,9 @@ const GLINT_DURATION = '4s'
 const GLINT_DELAY = '0.6s'
 const GLINT_WIDTH = '300% 100%'
 const ITALIC_OVERHANG = '0.12em'
+const HERO_HEADLINE_FONT_SIZE = [3, 4, 5, 5]
+const PHONE_HEADLINE_SIZE = '20px'
+const PHONE_HEADLINE_MAX = '22.5em'
 
 const glint = `linear-gradient(
   100deg,
@@ -21,6 +23,14 @@ const glint = `linear-gradient(
 const sweep = keyframes`
   0% { background-position: 100% 0, 0 0 }
   40%, 100% { background-position: 0 0, 0 0 }
+`
+
+const OneLineHeading = styled(Heading)`
+  ${theme({ fontSize: HERO_HEADLINE_FONT_SIZE, whiteSpace: 'nowrap' })};
+
+  @media (max-width: ${PHONE_HEADLINE_MAX}) {
+    font-size: ${PHONE_HEADLINE_SIZE};
+  }
 `
 
 const GlintHeading = styled(Heading)`
@@ -43,8 +53,7 @@ const GlintHeading = styled(Heading)`
 `
 
 export const HeroHeadline = () => (
-  <Heading variant={null}>
-    The web, <LineBreak breakpoints={[0]} />
-    <GlintHeading forwardedAs='span'>ready for AI</GlintHeading>
-  </Heading>
+  <OneLineHeading variant={null}>
+    Let agents <GlintHeading forwardedAs='span'>use the web</GlintHeading>
+  </OneLineHeading>
 )

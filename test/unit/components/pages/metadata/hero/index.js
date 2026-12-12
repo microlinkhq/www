@@ -113,7 +113,7 @@ describe('metadata hero', () => {
     expect(page.text()).toContain("microlink.metadata('https://microlink.io/'")
     expect(page.text()).toContain('palette: true')
 
-    await page.click(browserTab(page, 'Browser'))
+    await page.click(browserTab(page, 'Rendered'))
     await page.click(browserTab(page, 'Headers'))
     expect(requests).toHaveLength(1)
   })

@@ -1,131 +1,84 @@
-import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
-import Output, { PANEL_HEIGHT } from 'components/pages/home/output'
-import { SEARCH_EXAMPLE } from 'components/pages/home/catalog'
-import ServerTiming from 'components/patterns/ServerTiming/ServerTiming'
+import { whenCopied } from 'helpers/copy-text'
 import { trackEvent } from 'helpers/gtag'
-import { touchTargets, transition, theme } from 'theme'
+import { space, transition, theme } from 'theme'
 import React, { useEffect, useRef, useState } from 'react'
-import styled, { keyframes } from 'styled-components'
+import styled from 'styled-components'
+import {
+  HeaderAction,
+  TOOLBAR_LAYOUT,
+  TabsDock,
+  WINDOW_FRAME,
+  frosted
+} from 'components/patterns/BrowserToolbar/chrome'
 
 import {
   Copy as CopyIcon,
   Check as CheckIcon,
-  Globe as GlobeIcon
+  ExternalLink as ExternalLinkIcon
 } from 'lucide-react'
 
-import { CODE_TAB, INSTALL_COMMENT } from './constants'
-import { JsonView } from './json-view'
-import { GRADIENT, fadeIn, reduceMotion } from './primitives'
+import { INSTALL_COMMENT } from './constants'
 import {
-  CodeContent,
-  ErrorContent,
-  HeadersContent,
-  RateLimitedContent
-} from './result-contents'
-import { RESULT_PANEL_ID, ResultTabs, resultTabId } from './tab-bar'
+  ResultBody,
+  TOOLBAR_HEIGHT,
+  requestView,
+  showsCopyResult
+} from './result-body'
+import { ResultTabs } from './tab-bar'
 
-const skeletonPulse = keyframes`
-  0%, 100% { opacity: 1 }
-  50% { opacity: 0.45 }
-`
-
-const loadingSlide = keyframes`
-  0% { transform: translateX(-100%) }
-  100% { transform: translateX(400%) }
-`
-
-const withoutProtocol = url => url.replace(/^https?:\/\//, '')
-
-const HeaderAction = styled.button`
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: color ${transition.short};
+const Toolbar = styled.div`
+  ${frosted}
   ${theme({
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    minWidth: [touchTargets.minHeight, '28px', '28px', '28px'],
-    height: '100%',
-    p: 0,
-    border: 0,
-    bg: 'transparent',
-    color: 'black50',
-    borderRadius: 2
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    left: 0,
+    zIndex: 20,
+    ...TOOLBAR_LAYOUT,
+    height: TOOLBAR_HEIGHT
   })};
+`
 
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      ${theme({ color: 'black' })};
-    }
-  }
+const Stage = styled.div`
+  ${theme({ position: 'relative' })};
+`
+
+const STALE_BLUR = space[1]
+
+const Veil = styled.div`
+  backdrop-filter: blur(${STALE_BLUR});
+  -webkit-backdrop-filter: blur(${STALE_BLUR});
+  transition: opacity ${transition.medium};
+  ${theme({
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    zIndex: 1,
+    bg: 'white30',
+    borderRadius: 5,
+    pointerEvents: 'none'
+  })};
+  opacity: ${({ $visible }) => ($visible ? 1 : 0)};
 `
 
 const Panel = styled.div`
   ${theme({
     position: 'relative',
+    zIndex: 20,
     width: '100%',
     maxWidth: '980px',
-    mt: '14px',
-    border: 1,
-    borderColor: 'gray2',
-    borderRadius: 5,
-    overflow: 'hidden',
-    bg: 'white',
-    textAlign: 'left',
-    boxShadow: '0 24px 60px -40px rgba(40, 10, 60, 0.35)'
+    mt: 4,
+    ...WINDOW_FRAME,
+    textAlign: 'left'
   })};
 `
 
-const TabContent = styled.div`
-  animation: ${fadeIn} ${transition.short};
-  ${theme({ minHeight: [null, null, PANEL_HEIGHT, PANEL_HEIGHT] })};
-
-  ${reduceMotion} {
-    animation: none;
-  }
+const OpenRequestLink = styled(HeaderAction)`
+  ${theme({ display: ['none', 'inline-flex', 'inline-flex', 'inline-flex'] })};
 `
-
-const LoadingBar = styled.span`
-  background: ${GRADIENT};
-  animation: ${loadingSlide} 1s ease-in-out infinite;
-  ${theme({
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    height: '2px',
-    width: '25%'
-  })};
-  ${reduceMotion} {
-    animation: none;
-    width: 100%;
-    opacity: 0.4;
-  }
-`
-
-const SkeletonLine = styled.span`
-  animation: ${skeletonPulse} 1.2s ease-in-out infinite;
-  ${theme({
-    display: 'block',
-    height: '12px',
-    borderRadius: 3,
-    bg: 'gray1'
-  })};
-  ${reduceMotion} {
-    animation: none;
-  }
-`
-
-const Skeleton = () => (
-  <Box css={theme({ p: '22px' })}>
-    {[92, 64, 78, 54, 70, 48, 60].map((w, i) => (
-      <SkeletonLine
-        key={w}
-        css={theme({ mb: 3, width: `${w}%`, animationDelay: `${i * 90}ms` })}
-      />
-    ))}
-  </Box>
-)
 
 const jsValueText = value => {
   if (typeof value === 'string') {
@@ -171,140 +124,85 @@ const copyPayload = (req, tab, snippet, snippetArg) =>
   `// ${req.apiUrl}\n${copyBody(req, tab, snippet, snippetArg)}`
 
 const CopyResultButton = styled(HeaderAction)`
-  &[data-copied='true'] {
+  &[data-copied='true'],
+  &[data-copied='true']:hover {
     ${theme({ color: 'green8' })};
   }
 `
 
-export const ResultPanel = React.memo(({ tab, setTab, req }) => {
-  const { D, status, body, headerRows, bars } = req
-  const isLoading = status === 'loading'
-  const isError = status === 'error'
-  const isRateLimited = status === 'rate-limited'
-  const hideTabs = isError || isRateLimited
+const ResultActions = React.memo(({ tab, req }) => {
+  const { D, body } = req
+  const { isLoading, hideTabs, snippet, snippetArg } = requestView(req)
   const canOpenRequest = !isLoading && D.vertical !== 'search'
-  const snippet = CODE_TAB[D.vertical]
-  const snippetArg = snippet.query ? SEARCH_EXAMPLE.query : D.fullUrl
 
   const [copied, setCopied] = useState(false)
   const copiedTimer = useRef(null)
   useEffect(() => () => clearTimeout(copiedTimer.current), [])
 
   const copyResult = () => {
-    if (typeof navigator === 'undefined' || !navigator.clipboard) return
-    navigator.clipboard
-      .writeText(copyPayload(req, tab, snippet, snippetArg))
-      .then(() => {
-        trackEvent('hero copy result', { tab, product: D.vertical })
-        setCopied(true)
-        clearTimeout(copiedTimer.current)
-        copiedTimer.current = setTimeout(() => setCopied(false), 1500)
-      })
-      .catch(() => {})
+    whenCopied(copyPayload(req, tab, snippet, snippetArg), () => {
+      trackEvent('hero copy result', { tab, product: D.vertical })
+      setCopied(true)
+      clearTimeout(copiedTimer.current)
+      copiedTimer.current = setTimeout(() => setCopied(false), 1500)
+    })
   }
 
   return (
-    <Panel>
-      {isLoading && <LoadingBar />}
-
-      <Flex
-        css={theme({
-          alignItems: 'stretch',
-          minHeight: '36px',
-          bg: 'gray1',
-          borderBottom: 1,
-          borderBottomColor: 'black10'
-        })}
-      >
-        <Box css={theme({ flex: 1, minWidth: 0 })}>
-          <ResultTabs tab={tab} setTab={setTab} />
-        </Box>
-        <Flex
-          role='group'
-          aria-label='Result actions'
-          css={theme({ alignItems: 'stretch', gap: 1, px: 2 })}
+    <Flex
+      role='group'
+      aria-label='Result actions'
+      css={theme({ justifySelf: 'end', alignItems: 'center', gap: 1 })}
+    >
+      {canOpenRequest && (
+        <OpenRequestLink
+          as='a'
+          href={req.apiUrl}
+          target='_blank'
+          rel='noopener noreferrer'
+          title='Open API request in browser'
+          aria-label='Open API request in browser'
         >
-          {canOpenRequest && (
-            <HeaderAction
-              as='a'
-              href={req.apiUrl}
-              target='_blank'
-              rel='noopener noreferrer'
-              title='Open API request in browser'
-              aria-label='Open API request in browser'
-            >
-              <GlobeIcon size={16} aria-hidden='true' />
-            </HeaderAction>
-          )}
-          {!hideTabs && body && (
-            <CopyResultButton
-              type='button'
-              data-copied={copied}
-              title='Copy result'
-              aria-label='Copy result'
-              onClick={copyResult}
-            >
-              {copied
-                ? (
-                  <CheckIcon size={16} aria-hidden='true' />
-                  )
-                : (
-                  <CopyIcon size={16} aria-hidden='true' />
-                  )}
-            </CopyResultButton>
-          )}
-        </Flex>
-      </Flex>
-
-      <TabContent
-        key={isError ? 'error' : isRateLimited ? 'rate-limited' : tab}
-        id={RESULT_PANEL_ID}
-        role='tabpanel'
-        aria-labelledby={resultTabId(tab)}
-        tabIndex={0}
-      >
-        {isError && <ErrorContent req={req} />}
-
-        {isRateLimited && <RateLimitedContent />}
-
-        {!hideTabs &&
-          tab === 'output' &&
-          (isLoading || !body ? <Skeleton /> : <Output req={req} />)}
-
-        {!hideTabs &&
-          tab === 'data' &&
-          (isLoading || !body
+          <ExternalLinkIcon size={16} aria-hidden='true' />
+        </OpenRequestLink>
+      )}
+      {showsCopyResult(hideTabs, body) && (
+        <CopyResultButton
+          type='button'
+          data-copied={copied}
+          title='Copy result'
+          aria-label='Copy result'
+          onClick={copyResult}
+        >
+          {copied
             ? (
-              <Skeleton />
+              <CheckIcon size={16} aria-hidden='true' />
               )
             : (
-              <JsonView src={body} comment={withoutProtocol(req.apiUrl)} />
-              ))}
-
-        {!hideTabs &&
-          tab === 'headers' &&
-          (isLoading || !headerRows
-            ? (
-              <Skeleton />
-              )
-            : (
-              <HeadersContent headerRows={headerRows} />
-              ))}
-
-        {!hideTabs &&
-          tab === 'timing' &&
-          (isLoading || !bars
-            ? (
-              <Skeleton />
-              )
-            : (
-              <ServerTiming bars={bars} maxHeight={PANEL_HEIGHT} />
-              ))}
-
-        {!hideTabs && tab === 'code' && (
-          <CodeContent snippet={snippet} snippetArg={snippetArg} />
-        )}
-      </TabContent>
-    </Panel>
+              <CopyIcon size={16} aria-hidden='true' />
+              )}
+        </CopyResultButton>
+      )}
+    </Flex>
   )
 })
+
+const ResultTabsDock = React.memo(({ tab, setTab }) => (
+  <TabsDock>
+    <ResultTabs tab={tab} setTab={setTab} />
+  </TabsDock>
+))
+
+export const ResultPanel = ({ tab, setTab, req, stale, children }) => (
+  <Panel>
+    <Toolbar>
+      {children}
+      <ResultActions tab={tab} req={req} />
+    </Toolbar>
+    <Stage>
+      <ResultBody tab={tab} req={req} />
+      <Veil $visible={stale} aria-hidden='true' data-stale={stale} />
+      <ResultTabsDock tab={tab} setTab={setTab} />
+    </Stage>
+  </Panel>
+)

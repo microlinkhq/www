@@ -1,0 +1,266 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import React from 'react'
+import { describe, expect, test } from 'vitest'
+
+import {
+  ClientRow,
+  ConnectMenu,
+  GroupFooter,
+  blurClose,
+  copiedAnnouncement,
+  escapeClose,
+  focusesPanel,
+  focusesTrigger,
+  hideFailedLogo,
+  listenWhileOpen,
+  logoSrc,
+  outsideClose,
+  popoverControl
+} from '../../../../../../src/components/pages/home/hero/connect-menu'
+import {
+  CONNECT_GROUPS,
+  TRIGGER_LOGOS,
+  isExternal
+} from '../../../../../../src/components/pages/home/hero/connect-options'
+import {
+  AGENT_SETUP_PROMPT,
+  CODEX_INSTALL_COMMAND,
+  MCP_CONFIG_JSON,
+  MCP_INSTALL_COMMAND
+} from '../../../../../../src/helpers/agent-setup'
+import { renderMarkup } from '../../../../../utils/render-markup'
+
+const groupOf = value => CONNECT_GROUPS.find(group => group.value === value)
+const clientOf = (value, id) =>
+  groupOf(value).clients.find(client => client.id === id)
+
+describe('hero connect menu', () => {
+  test('lists AI chats first, then coding agents', () => {
+    expect(CONNECT_GROUPS.map(group => group.label)).toEqual([
+      'AI Chat',
+      'Coding agents'
+    ])
+    expect(groupOf('coding').clients.map(client => client.label)).toEqual([
+      'Claude Code',
+      'Codex',
+      'Cursor'
+    ])
+    expect(groupOf('chat').clients.map(client => client.label)).toEqual([
+      'Claude',
+      'ChatGPT',
+      'Grok Bot',
+      'Muse'
+    ])
+  })
+
+  test('terminal agents copy their documented MCP setup', () => {
+    expect(clientOf('coding', 'claude-code').copy).toBe(MCP_INSTALL_COMMAND)
+    expect(clientOf('coding', 'codex').copy).toBe(CODEX_INSTALL_COMMAND)
+    expect(clientOf('coding', 'cursor').copy).toBe(MCP_CONFIG_JSON)
+  })
+
+  test('AI chats open a new chat prefilled with the setup prompt', () => {
+    const claude = new URL(clientOf('chat', 'claude').href)
+    const chatgpt = new URL(clientOf('chat', 'chatgpt').href)
+    expect(claude.origin + claude.pathname).toBe('https://claude.ai/new')
+    expect(chatgpt.origin + chatgpt.pathname).toBe('https://chatgpt.com/')
+    expect(claude.searchParams.get('q')).toBe(AGENT_SETUP_PROMPT)
+    expect(chatgpt.searchParams.get('q')).toBe(AGENT_SETUP_PROMPT)
+    const muse = new URL(clientOf('chat', 'muse').href)
+    expect(muse.origin + muse.pathname).toBe('https://muse.ai/')
+    expect(muse.searchParams.get('prompt')).toBe(AGENT_SETUP_PROMPT)
+  })
+
+  test('Grok Bot copies the setup prompt, it has no Microlink listing to open', () => {
+    const grok = clientOf('chat', 'grok-bot')
+    expect(grok.href).toBeUndefined()
+    expect(grok.copy).toBe(AGENT_SETUP_PROMPT)
+  })
+
+  test('footers copy the agent prompt or link to the MCP docs', () => {
+    expect(groupOf('coding').footer.copy).toBe(AGENT_SETUP_PROMPT)
+    expect(AGENT_SETUP_PROMPT).toContain(MCP_CONFIG_JSON)
+    expect(groupOf('chat').footer.href).toBe('/docs/api/getting-started/mcp')
+    expect(isExternal(groupOf('chat').footer.href)).toBe(false)
+  })
+
+  test('every row either copies or links, never both', () => {
+    CONNECT_GROUPS.flatMap(group => group.clients).forEach(client => {
+      expect(Boolean(client.copy) !== Boolean(client.href)).toBe(true)
+      expect(client.description).toBeTruthy()
+    })
+  })
+
+  test('https and http open off-site, a site path does not', () => {
+    expect(isExternal('https://claude.ai/new')).toBe(true)
+    expect(isExternal('http://example.com/setup')).toBe(true)
+    expect(isExternal('/docs/api/getting-started/mcp')).toBe(false)
+  })
+
+  test('a chat row opens off-site and a copy row is a button', () => {
+    const claude = renderMarkup(
+      <ClientRow
+        client={clientOf('chat', 'claude')}
+        copied={null}
+        copy={() => {}}
+      />
+    )
+    expect(claude).toContain('target="_blank"')
+    expect(claude).toContain('rel="noopener noreferrer"')
+    expect(claude).toContain('href="https://claude.ai/new?q=')
+
+    const grokClient = clientOf('chat', 'grok-bot')
+    const grok = renderMarkup(
+      <ClientRow client={grokClient} copied={null} copy={() => {}} />
+    )
+    expect(grok).toContain('<button')
+    expect(grok).not.toContain('href=')
+    expect(grok).toContain('Copy')
+    expect(grok).not.toContain('Copied')
+
+    const copied = renderMarkup(
+      <ClientRow client={grokClient} copied={grokClient.id} copy={() => {}} />
+    )
+    const other = renderMarkup(
+      <ClientRow client={grokClient} copied='claude-code' copy={() => {}} />
+    )
+    expect(copied).toContain('Copied')
+    expect(other).not.toContain('Copied')
+    expect(grok).toContain('src="/images/agents/grok.svg"')
+    expect(claude).toContain('src="https://unavatar.io/')
+    expect(logoSrc(undefined, 'claude.ai')).toContain('unavatar.io')
+    expect(logoSrc('/images/agents/grok.svg', 'claude.ai')).toBe(
+      '/images/agents/grok.svg'
+    )
+  })
+
+  test('the docs footer stays on this site', () => {
+    const docs = renderMarkup(
+      <GroupFooter
+        footer={groupOf('chat').footer}
+        copied={null}
+        copy={() => {}}
+      />
+    )
+    expect(docs).toContain('href="/docs/api/getting-started/mcp"')
+    expect(docs).not.toContain('target="_blank"')
+
+    const footer = groupOf('coding').footer
+    const idle = renderMarkup(
+      <GroupFooter footer={footer} copied={null} copy={() => {}} />
+    )
+    const copied = renderMarkup(
+      <GroupFooter footer={footer} copied={footer.id} copy={() => {}} />
+    )
+    expect(idle).toContain(footer.label)
+    expect(idle).not.toContain('Copied')
+    expect(copied).toContain('Copied')
+  })
+
+  test('a closed menu does not listen, and an outside press closes without restoring focus', () => {
+    expect(listenWhileOpen(false)).toBe(false)
+    expect(listenWhileOpen(true)).toBe(true)
+    expect(outsideClose(true)).toBeNull()
+    expect(outsideClose(false)).toEqual({ restore: false })
+  })
+
+  test('Escape closes an open menu and restores focus, other keys and a closed menu do not', () => {
+    expect(escapeClose('Escape', true)).toEqual({ restore: true })
+    expect(escapeClose('Escape', false)).toBeNull()
+    expect(escapeClose('Enter', true)).toBeNull()
+    expect(focusesTrigger(true)).toBe(true)
+    expect(focusesTrigger(false)).toBe(false)
+  })
+
+  test('leaving an open menu closes it, staying inside or leaving a closed menu does not', () => {
+    const outside = { getAttribute: () => null }
+    const inside = { getAttribute: () => null }
+    const fallback = {
+      getAttribute: name => (name === 'data-copy-fallback' ? '' : null)
+    }
+    const contains = node => node === inside
+    expect(blurClose({ open: true, target: outside, contains })).toEqual({
+      restore: false
+    })
+    expect(blurClose({ open: true, target: inside, contains })).toBeNull()
+    expect(blurClose({ open: false, target: outside, contains })).toBeNull()
+    expect(blurClose({ open: true, target: null, contains })).toBeNull()
+    expect(blurClose({ open: true, target: fallback, contains })).toBeNull()
+    expect(
+      blurClose({ open: true, target: {}, contains: () => false })
+    ).toEqual({
+      restore: false
+    })
+    expect(focusesPanel(true)).toBe(true)
+    expect(focusesPanel(false)).toBe(false)
+    const menu = fs.readFileSync(
+      path.join(
+        process.cwd(),
+        'src/components/pages/home/hero/connect-menu.js'
+      ),
+      'utf8'
+    )
+    expect(menu).toContain('target: event.relatedTarget')
+    expect(menu).toContain("getAttribute('data-copy-fallback')")
+  })
+
+  test('the trigger points at the popover only while it is open', () => {
+    expect(popoverControl(true)).toBe('hero-connect-popover')
+    expect(popoverControl(false)).toBeUndefined()
+  })
+
+  test('the live region names the copied row and is quiet otherwise', () => {
+    expect(copiedAnnouncement('grok-bot')).toBe(
+      'Copied the setup prompt for Grok Bot'
+    )
+    expect(copiedAnnouncement('agents')).toBe(
+      'Copied a setup prompt for any AI agent'
+    )
+    expect(copiedAnnouncement(null)).toBe('')
+    expect(copiedAnnouncement('missing')).toBe('')
+  })
+
+  test('a logo that fails to load is hidden', () => {
+    const img = { dataset: {} }
+    hideFailedLogo({ currentTarget: img })
+    expect(img.dataset.failed).toBe('true')
+    const chrome = fs.readFileSync(
+      path.join(
+        process.cwd(),
+        'src/components/pages/home/hero/connect-menu-chrome.js'
+      ),
+      'utf8'
+    )
+    expect(chrome).toContain("&[data-failed='true']")
+    expect(chrome).toContain('visibility: hidden')
+    expect(chrome).toContain('right: 0')
+    expect(chrome).not.toContain('translateX(-50%)')
+    expect(chrome).not.toContain("left: '50%'")
+    const trackAt = chrome.indexOf('& > * > :first-child {')
+    const tabsAt = chrome.indexOf('& > * > :first-child > * {')
+    const tabsEnd = chrome.indexOf('`', tabsAt)
+    expect(trackAt).toBeGreaterThan(-1)
+    expect(tabsAt).toBeGreaterThan(trackAt)
+    expect(tabsEnd).toBeGreaterThan(tabsAt)
+    expect(chrome.slice(trackAt, tabsAt)).toContain("width: '100%'")
+    const tabRule = chrome.slice(tabsAt, tabsEnd)
+    expect(tabRule).toContain('flex: 1')
+    expect(tabRule).toContain("justifyContent: 'center'")
+    expect(chrome).not.toContain("[role='tablist']")
+    expect(chrome).not.toContain('& > * > *')
+    expect(
+      chrome.match(/box-shadow: \$\{focusRing\(colors\.link\)\}/g)
+    ).toHaveLength(3)
+  })
+
+  test('renders a closed disclosure with the trigger logos', () => {
+    const html = renderMarkup(<ConnectMenu />)
+    expect(html).toContain('aria-haspopup="dialog"')
+    expect(html).toContain('aria-expanded="false"')
+    expect(html).toContain('Connect Microlink')
+    expect(html).not.toContain('role="dialog"')
+    expect(html).not.toContain('aria-controls')
+    expect(html.match(/<img /g)).toHaveLength(TRIGGER_LOGOS.length)
+  })
+})

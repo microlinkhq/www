@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, test, vi } from 'vitest'
 
 import {
@@ -6,6 +8,7 @@ import {
   ensureProtocol,
   handleProtocolPaste,
   pushToStack,
+  reloadTarget,
   stripForDisplay,
   toAddress,
   toNavigableUrl
@@ -134,4 +137,79 @@ test.each([
   ['', '']
 ])('toNavigableUrl(%j) is %j', (input, expected) => {
   expect(toNavigableUrl(input)).toBe(expected)
+})
+
+const CURRENT = 'https://microlink.io/docs'
+
+describe('reloadTarget', () => {
+  test('an unfocused field reloads the current page and ignores a typed draft', () => {
+    expect(
+      reloadTarget({
+        isFocused: false,
+        fieldValue: 'example.com/other',
+        currentUrl: CURRENT
+      })
+    ).toBe('')
+  })
+
+  test('a focused field that still shows the current page reloads it', () => {
+    expect(
+      reloadTarget({
+        isFocused: true,
+        fieldValue: 'microlink.io/docs',
+        currentUrl: CURRENT
+      })
+    ).toBe('')
+    expect(
+      reloadTarget({
+        isFocused: true,
+        fieldValue: CURRENT,
+        currentUrl: CURRENT
+      })
+    ).toBe('')
+  })
+
+  test('a focused field with another url submits that url', () => {
+    expect(
+      reloadTarget({
+        isFocused: true,
+        fieldValue: 'example.com/pricing',
+        currentUrl: CURRENT
+      })
+    ).toBe('https://example.com/pricing')
+    expect(
+      reloadTarget({
+        isFocused: true,
+        fieldValue: 'http://example.com/docs',
+        currentUrl: CURRENT
+      })
+    ).toBe('http://example.com/docs')
+  })
+
+  test('a focused field that is empty or not a url reloads the current page', () => {
+    expect(
+      reloadTarget({ isFocused: true, fieldValue: '', currentUrl: CURRENT })
+    ).toBe('')
+    expect(
+      reloadTarget({
+        isFocused: true,
+        fieldValue: 'not a url',
+        currentUrl: CURRENT
+      })
+    ).toBe('')
+  })
+})
+
+test('reload submits a different draft and otherwise reloads in place', () => {
+  const hook = fs.readFileSync(
+    path.join(process.cwd(), 'src/components/hook/use-browser-navigation.js'),
+    'utf8'
+  )
+  const reload = hook.slice(
+    hook.indexOf('const handleReload'),
+    hook.indexOf('const handleTabChange')
+  )
+  expect(reload).toContain('reloadTarget(')
+  expect(reload).toMatch(/if \(draft\) return submitUrl\(draft\)/)
+  expect(reload).toContain('needsResponseDetails: showsResponse')
 })
