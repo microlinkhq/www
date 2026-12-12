@@ -98,8 +98,10 @@ describe('home output', () => {
     }
   })
 
-  test('search shows the live-query note', () => {
-    expect(render('search', { results: [] })).toContain('Example results')
+  test('search renders its results like any other example, with no banner', () => {
+    const html = render('search', { results: [] })
+    expect(html).not.toContain('Example results')
+    expect(html).not.toContain('free API key')
   })
 
   test('embed renders the card shell rather than the metadata fields', () => {

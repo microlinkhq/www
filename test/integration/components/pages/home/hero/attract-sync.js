@@ -26,15 +26,19 @@ describe('the typing demo keeps the output in step with the prompt', () => {
     expect(pause.indexOf('onTyped(target)')).toBeLessThan(
       pause.indexOf('setTimeout(tick, 2600)')
     )
-    expect(hero).toContain('setShownPrompt(text)')
+    expect(hero).toContain('veilSwap(() => {')
+    expect(hero).toContain(
+      'if (!anim.current.userTook) runRequest(derive(text))'
+    )
     expect(hero).toContain('runRequest(derive(text))')
     expect(hero).toContain('onTyped: showTypedPrompt')
   })
 
-  test('the output blurs while the prompt and the shown result differ', () => {
+  test('the output blurs only while a typed prompt swaps in its result', () => {
     expect(hero).toContain(
-      'const outputStale = !anim.current.userTook && dText !== shownPrompt'
+      'const outputStale = veiled && !anim.current.userTook'
     )
+    expect(hero).not.toContain('dText !== shownPrompt')
     expect(hero).toContain('stale={outputStale}')
     expect(resultPanel).toMatch(/<Veil \$visible=\{stale\}/)
     const veil = resultPanel.slice(

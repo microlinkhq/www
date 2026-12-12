@@ -5,7 +5,6 @@ import Microlink from 'components/patterns/Microlink/Microlink'
 import { Stat, StatRow } from 'components/patterns/Stats/Stats'
 import { HeroCard } from 'components/pages/embed/PreviewCards'
 import { HeroSearchResultCard } from 'components/pages/search/ResultCards'
-import { SignupLink } from 'components/patterns/SignupLink'
 import { lighthouseViewerUrl } from 'helpers/lighthouse'
 import { prefersReducedMotion } from 'helpers/reduced-motion'
 import { theme, fonts, colors, gradient, space } from 'theme'
@@ -278,45 +277,8 @@ const MetadataOutput = ({ data }) => {
   )
 }
 
-const ProBadge = styled.span`
-  display: inline-flex;
-  align-items: center;
-  font-family: ${MONO};
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #fff;
-  background: ${gradient};
-  border-radius: 999px;
-  padding: 3px 10px;
-`
-
 const SearchOutput = ({ data }) => (
   <Box css={theme({ p: 4, maxHeight: PANEL_HEIGHT, overflow: 'auto' })}>
-    <Flex
-      css={theme({
-        alignItems: 'center',
-        gap: 2,
-        mb: 4,
-        pb: 3,
-        borderBottom: 1,
-        borderBottomColor: 'gray1'
-      })}
-    >
-      <ProBadge>Pro</ProBadge>
-      <Box as='span' css={theme({ fontSize: 0, color: 'gray7' })}>
-        Example results. Query live Google data with a{' '}
-        <SignupLink
-          component={Box}
-          forwardedAs='a'
-          cta='home:search-demo'
-          css={theme({ color: 'grape7', textDecoration: 'none' })}
-        >
-          free API key
-        </SignupLink>
-      </Box>
-    </Flex>
     <Flex css={theme({ flexDirection: 'column', gap: 4 })}>
       {(data.results || []).slice(0, 4).map(result => (
         <HeroSearchResultCard key={result.url} data={result} />

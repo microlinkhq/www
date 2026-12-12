@@ -35,6 +35,7 @@ import {
   writeSharedState
 } from './requests'
 import { ResultPanel } from './result-panel'
+import { useSwapVeil } from './use-swap-veil'
 import { useAttractCycle } from './use-attract-cycle'
 import { getBrandHostname, useDomainBrand } from './use-domain-brand'
 import { useMenuBehavior } from './use-menu-behavior'
@@ -162,14 +163,14 @@ const Hero = () => {
   const runHistory = useRunHistory(INITIAL_ENTRY)
   const resetHistory = runHistory.reset
 
-  const [shownPrompt, setShownPrompt] = useState(CYCLE[0])
+  const { veiled, veilSwap } = useSwapVeil()
 
   const showTypedPrompt = useCallback(
-    text => {
-      setShownPrompt(text)
-      runRequest(derive(text))
-    },
-    [setShownPrompt, runRequest]
+    text =>
+      veilSwap(() => {
+        if (!anim.current.userTook) runRequest(derive(text))
+      }),
+    [veilSwap, anim, runRequest]
   )
 
   useAttractCycle({
@@ -179,7 +180,7 @@ const Hero = () => {
     onTyped: showTypedPrompt
   })
 
-  const outputStale = !anim.current.userTook && dText !== shownPrompt
+  const outputStale = veiled && !anim.current.userTook
 
   useMenuBehavior({ menuState, chipRef, menuRef, closeMenu })
 
@@ -330,9 +331,10 @@ const Hero = () => {
             mx: 'auto'
           })}
         >
+          The web scraping API built for AI agents.{' '}
+          <LineBreak breakpoints={[2, 3]} />
           Any URL, rendered in a real browser, returned as data your agent can
-          use. <LineBreak breakpoints={[2, 3]} />
-          The web scraping API built for AI agents.
+          use.
         </Caption>
 
         <HeroActions />
