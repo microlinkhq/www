@@ -2,17 +2,15 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { expect, test } from 'vitest'
 
-import { CONNECT_GROUPS } from '../../../../../../src/components/pages/home/hero/connect-options'
-
-const clients = CONNECT_GROUPS.flatMap(group => group.clients)
+const options = fs.readFileSync(
+  path.join(process.cwd(), 'src/components/pages/home/hero/connect-options.js'),
+  'utf8'
+)
 
 test('every local connect logo is a file in static', () => {
-  const local = clients.filter(client => client.logo)
-  expect(local.map(client => client.id)).toEqual(['grok-bot', 'muse'])
-  local.forEach(client => {
-    expect(client.logo.startsWith('/images/agents/')).toBe(true)
-    expect(fs.existsSync(path.join(process.cwd(), 'static', client.logo))).toBe(
-      true
-    )
+  const logos = [...options.matchAll(/logo: '([^']+)'/g)].map(([, src]) => src)
+  expect(logos).toEqual(['/images/agents/grok.svg', '/images/agents/muse.png'])
+  logos.forEach(src => {
+    expect(fs.existsSync(path.join(process.cwd(), 'static', src))).toBe(true)
   })
 })

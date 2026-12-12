@@ -330,8 +330,8 @@ const Hero = () => {
             mx: 'auto'
           })}
         >
-          Screenshots, PDFs, markdown and data from any link.{' '}
-          <LineBreak breakpoints={[2, 3]} />
+          Any URL, rendered in a real browser, returned as data your agent can
+          use. <LineBreak breakpoints={[2, 3]} />
           The web scraping API built for AI agents.
         </Caption>
 

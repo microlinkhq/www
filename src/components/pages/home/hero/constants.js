@@ -192,6 +192,13 @@ const PARSE_RULES = [
   ['preview', /preview|unfurl|link ?card|rich card/]
 ]
 
+const PROMPT_VERTICALS = Object.keys(PROMPTS).sort(
+  (a, b) => PROMPTS[b].length - PROMPTS[a].length
+)
+
+const keywordVertical = text =>
+  (PARSE_RULES.find(([, rule]) => rule.test(text)) || ['screenshot'])[0]
+
 const parseLocal = text => {
   const src = text || ''
   const m =
@@ -204,13 +211,8 @@ const parseLocal = text => {
     if (!/^https?:\/\//.test(url)) url = 'https://' + url
   }
   const t = (raw ? src.replace(raw, ' ') : src).toLowerCase()
-  let vertical = 'screenshot'
-  for (const [k, re] of PARSE_RULES) {
-    if (re.test(t)) {
-      vertical = k
-      break
-    }
-  }
+  const vertical =
+    PROMPT_VERTICALS.find(key => t.includes(PROMPTS[key])) || keywordVertical(t)
   return { vertical, url, raw, hasUrl: !!url }
 }
 
@@ -243,17 +245,23 @@ assertProductParity('DEFAULT_URLS', DEFAULT_URLS)
 assertProductParity('PARSE_RULES', Object.fromEntries(PARSE_RULES))
 
 const promptFor = vertical =>
-  `${PROMPTS[vertical]} of ${shortUrl(DEFAULT_URLS[vertical])}`
+  vertical === 'search'
+    ? `${PROMPTS.search} for ${SEARCH_EXAMPLE.query}`
+    : `${PROMPTS[vertical]} of ${shortUrl(DEFAULT_URLS[vertical])}`
+
+const hasBundledResult = vertical =>
+  vertical === 'search' || Boolean(SNAPSHOT_URLS[vertical])
 
 const CYCLE = [
   'markdown',
   'screenshot',
   'pdf',
   'technologies',
+  'search',
   'function',
   'logo'
 ]
-  .filter(vertical => SNAPSHOT_URLS[vertical])
+  .filter(hasBundledResult)
   .map(promptFor)
 
 const VERT_BORDER_ACTIVE = rgba(colors.grape7, 0.45)

@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 import heroDemoRequests from '../../../src/components/pages/home/hero-demo-requests.js'
 import { sourceHarness } from '../../utils/eval-source.mjs'
@@ -22,7 +24,10 @@ const evaluate = (code, name) => rawEvaluate(code, name, { heroDemoRequests })
 
 const PROMPTS = evaluate(slice('const PROMPTS', 'const PARSE_RULES'), 'PROMPTS')
 const parseLocal = evaluate(
-  slice('const PARSE_RULES', 'const DEFAULT_URLS'),
+  [
+    slice('const PROMPTS', 'const PARSE_RULES'),
+    slice('const PARSE_RULES', 'const DEFAULT_URLS')
+  ].join('\n'),
   'parseLocal'
 )
 
@@ -30,7 +35,7 @@ const derived = name =>
   evaluate(
     [
       "const SEARCH_EXAMPLE = { query: 'query' }",
-      'const { shortUrl } = heroDemoRequests',
+      'const { shortUrl, SNAPSHOT_URLS } = heroDemoRequests',
       slice('const PROMPTS', 'const PARSE_RULES'),
       slice('const DEFAULT_URLS', 'const assertProductParity'),
       slice('const promptFor', 'const VERT_BORDER_ACTIVE')
@@ -74,12 +79,45 @@ describe('home hero prompts', () => {
       'screenshot',
       'pdf',
       'technologies',
+      'search',
       'function',
       'logo'
     ]
     CYCLE.forEach((text, i) => {
       expect(parseLocal(text).vertical).toBe(want[i])
     })
+  })
+
+  test('every typed prompt has a bundled result, so cycling never calls the API', () => {
+    CYCLE.map(text => parseLocal(text).vertical)
+      .filter(vertical => vertical !== 'search')
+      .forEach(vertical => {
+        expect(heroDemoRequests.SNAPSHOT_URLS[vertical]).toBeTruthy()
+        expect(
+          fs.existsSync(
+            path.join(process.cwd(), `static/data/hero-demo/${vertical}.json`)
+          )
+        ).toBe(true)
+      })
+    expect(CYCLE.map(text => parseLocal(text).vertical)).not.toContain(
+      'lighthouse'
+    )
+  })
+
+  test('a typed product phrase wins over keywords inside the query', () => {
+    expect(
+      parseLocal('search the web for technical seo checklist').vertical
+    ).toBe('search')
+    expect(parseLocal('search the web for open graph tags').vertical).toBe(
+      'search'
+    )
+    expect(parseLocal('seo tags of vercel.com').vertical).toBe('metadata')
+  })
+
+  test('the search prompt types the bundled query, with no URL', () => {
+    const search = CYCLE.find(text => parseLocal(text).vertical === 'search')
+    expect(search).toBe('search the web for query')
+    expect(parseLocal(search).url).toBeFalsy()
   })
 
   test('the main example gets markdown', () => {

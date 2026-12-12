@@ -2,12 +2,6 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
-import heroDemoRequests from '../../../../../../src/components/pages/home/hero-demo-requests'
-import {
-  CYCLE,
-  parseLocal
-} from '../../../../../../src/components/pages/home/hero/constants'
-
 const heroDir = path.join(process.cwd(), 'src/components/pages/home/hero')
 const read = file => fs.readFileSync(path.join(heroDir, file), 'utf8')
 
@@ -16,19 +10,14 @@ const attract = read('use-attract-cycle.js')
 const resultPanel = read('result-panel.js')
 
 describe('the typing demo keeps the output in step with the prompt', () => {
-  test('every typed prompt has a bundled snapshot, so cycling never calls the API', () => {
-    CYCLE.forEach(text => {
-      const { vertical } = parseLocal(text)
-      expect(heroDemoRequests.SNAPSHOT_URLS[vertical]).toBeTruthy()
-      expect(
-        fs.existsSync(
-          path.join(process.cwd(), `static/data/hero-demo/${vertical}.json`)
-        )
-      ).toBe(true)
-    })
-    expect(CYCLE.some(text => parseLocal(text).vertical === 'lighthouse')).toBe(
-      false
+  test('the search demo answers from the bundled example, not the API', () => {
+    const run = read('use-run-request.js')
+    const searchBranch = run.slice(
+      run.indexOf("if (snapshot.vertical === 'search')"),
+      run.indexOf('const opts = ')
     )
+    expect(searchBranch).toContain('SEARCH_EXAMPLE.payload')
+    expect(searchBranch).not.toContain('microlink.request')
   })
 
   test('a fully typed prompt runs its own request', () => {
