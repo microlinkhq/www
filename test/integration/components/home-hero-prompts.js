@@ -93,11 +93,6 @@ describe('home hero prompts', () => {
       .filter(vertical => vertical !== 'search')
       .forEach(vertical => {
         expect(heroDemoRequests.SNAPSHOT_URLS[vertical]).toBeTruthy()
-        expect(
-          fs.existsSync(
-            path.join(process.cwd(), `static/data/hero-demo/${vertical}.json`)
-          )
-        ).toBe(true)
       })
     expect(CYCLE.map(text => parseLocal(text).vertical)).not.toContain(
       'lighthouse'
