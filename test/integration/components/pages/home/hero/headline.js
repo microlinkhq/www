@@ -14,6 +14,16 @@ const glintBlock = () => {
 }
 
 describe('home hero headline glint', () => {
+  test('a narrow phone keeps the title on one line', () => {
+    const block = source.slice(
+      source.indexOf('const OneLineHeading'),
+      source.indexOf('const GlintHeading')
+    )
+    expect(block).toContain("whiteSpace: 'nowrap'")
+    expect(block).toMatch(/max-width: \$\{PHONE_HEADLINE_MAX\}/)
+    expect(block).toMatch(/font-size: \$\{PHONE_HEADLINE_SIZE\}/)
+  })
+
   test('the sweep runs, and reduced motion removes it', () => {
     const block = glintBlock()
     const reduceAt = block.indexOf('$'.concat('{reduceMotion}'))
