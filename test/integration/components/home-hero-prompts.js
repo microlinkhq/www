@@ -227,7 +227,7 @@ describe('home hero prompts', () => {
 
   test('focusing mid-animation completes the current example', () => {
     const focus = heroSlice('const onEditorFocus', 'useIsomorphicLayoutEffect(')
-    expect(focus).toContain('anim.current.userTook')
+    expect(focus).toContain('if (!anim.current.userTook)')
     expect(focus).toContain('CYCLE[anim.current.ci]')
     expect(focus).toContain('pendingCaret.current = target.length')
   })
