@@ -15,8 +15,14 @@ const headline = read('headline.js')
 describe('home hero is agent-first', () => {
   test('the headline names agents', () => {
     expect(headline).toMatch(
-      /Let agents <LineBreak[^>]*\/>\s*<GlintHeading forwardedAs='span'>use the web<\/GlintHeading>/
+      /Let agents <GlintHeading forwardedAs='span'>use the web<\/GlintHeading>/
     )
+  })
+
+  test('the headline stays on one line on phones', () => {
+    expect(headline).not.toContain('LineBreak')
+    expect(headline).toContain('const HERO_HEADLINE_FONT_SIZE = [3, 4, 5, 5]')
+    expect(headline).toContain('<OneLineHeading variant={null}>')
   })
 
   test('the hero renders the signup actions and the agent strip', () => {
