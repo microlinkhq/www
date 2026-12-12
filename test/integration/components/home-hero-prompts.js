@@ -253,9 +253,10 @@ describe('home hero prompts', () => {
       /invalidateCyclingRequest\(\s*anim\.current\.userTook,\s*reqId\.current\s*\)/
     )
     expect(hero).toContain('cancelInFlight(reqId.current)')
-    expect(hero.match(/setReq\(settleCancelledRequest\)/g)).toHaveLength(2)
+    expect(hero.match(/releaseLoading\(\)/g)).toHaveLength(2)
+    expect(hero).toContain('if (nextId !== reqId.current) releaseLoading()')
     expect(hero).toContain(
-      'if (nextId !== reqId.current) setReq(settleCancelledRequest)'
+      'settleCancelledRequest(current, settledReq.current)'
     )
     expect(hero).toContain('if (isFocused) return')
     expect(hero).toContain('scrollCaretIntoView(editorRef.current)')

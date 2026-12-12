@@ -116,6 +116,18 @@ const Hero = () => {
   const [menuState, setMenuState] = useState(null)
   const [req, setReq] = useState(INITIAL_REQ)
   const reqId = useRef(0)
+  const settledReq = useRef(
+    INITIAL_REQ.status === 'loading' ? null : INITIAL_REQ
+  )
+  const trackReq = useCallback(update => {
+    setReq(current => {
+      const next = typeof update === 'function' ? update(current) : update
+      if (next.status !== 'loading') settledReq.current = next
+      return next
+    })
+  }, [])
+  const releaseLoading = () =>
+    trackReq(current => settleCancelledRequest(current, settledReq.current))
   const anim = useRef({
     ci: 0,
     phase: 'pause',
@@ -137,7 +149,7 @@ const Hero = () => {
       anim.current.userTook,
       reqId.current
     )
-    if (nextId !== reqId.current) setReq(settleCancelledRequest)
+    if (nextId !== reqId.current) releaseLoading()
     reqId.current = nextId
     anim.current.userTook = true
     clearTimeout(anim.current.timer)
@@ -171,7 +183,7 @@ const Hero = () => {
     else openMenu()
   }
 
-  const runRequest = useRunRequest({ reqId, setReq })
+  const runRequest = useRunRequest({ reqId, setReq: trackReq })
   const runHistory = useRunHistory(INITIAL_ENTRY)
   const resetHistory = runHistory.reset
 
@@ -251,7 +263,7 @@ const Hero = () => {
     const el = editorRef.current
     if (!el) return
     reqId.current = cancelInFlight(reqId.current)
-    setReq(settleCancelledRequest)
+    releaseLoading()
     const text = readComposerText(el)
     pendingCaret.current = getCaretOffset(el)
     takeOver(text)

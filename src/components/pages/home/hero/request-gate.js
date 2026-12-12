@@ -9,8 +9,11 @@ export const invalidateCyclingRequest = (userTook, reqId) =>
 
 export const cancelInFlight = reqId => reqId + 1
 
-export const settleCancelledRequest = req =>
-  req.status === 'loading' ? { ...req, status: 'idle' } : req
+export const settleCancelledRequest = (req, previous) => {
+  if (req.status !== 'loading') return req
+  if (previous && previous.status !== 'loading') return previous
+  return { ...req, status: 'idle' }
+}
 
 export const cacheSnapshotResult = (cache, vertical, snapshot) => {
   if (!snapshot) cache.delete(vertical)

@@ -22,13 +22,15 @@ describe('hero demo requests', () => {
 
   test('editing cancels the request in flight', () => {
     expect(cancelInFlight(4)).toBe(5)
+    const previous = { status: 'success', body: { ok: true } }
+    const other = { status: 'success', body: { ok: false } }
     const loading = { status: 'loading', D: { vertical: 'pdf' } }
-    expect(settleCancelledRequest(loading)).toEqual({
-      status: 'idle',
-      D: loading.D
-    })
-    const success = { status: 'success', body: { ok: true } }
-    expect(settleCancelledRequest(success)).toBe(success)
+    expect(settleCancelledRequest(loading, previous)).toBe(previous)
+    expect(settleCancelledRequest(loading, { status: 'loading' }).status).toBe(
+      'idle'
+    )
+    expect(settleCancelledRequest(loading, null).status).toBe('idle')
+    expect(settleCancelledRequest(previous, other)).toBe(previous)
   })
 
   test('a failed snapshot fetch is not kept', () => {
