@@ -33,6 +33,10 @@ const { source: run } = sourceHarness(
   'src/components/pages/home/hero/use-run-request.js'
 )
 
+const { source: gate } = sourceHarness(
+  'src/components/pages/home/hero/request-gate.js'
+)
+
 const { slice: heroSlice } = sourceHarness(
   'src/components/pages/home/hero/index.js'
 )
@@ -117,7 +121,7 @@ describe('hero demo snapshot cache', () => {
     expect(run).toContain(
       'snapshot.fullUrl === SNAPSHOT_URLS[snapshot.vertical]'
     )
-    expect(run).toContain('cached.apiUrl === apiUrl')
+    expect(gate).toContain('cached.apiUrl === apiUrl')
     expect(run.indexOf('fetchDemoSnapshot')).toBeGreaterThan(-1)
     expect(run.indexOf('fetchDemoSnapshot')).toBeLessThan(
       run.indexOf('await microlink.request(')
