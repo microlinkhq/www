@@ -74,7 +74,6 @@ describe('home hero prompts', () => {
       'screenshot',
       'pdf',
       'technologies',
-      'text',
       'function',
       'logo'
     ]

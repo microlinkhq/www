@@ -250,7 +250,6 @@ const CYCLE = [
   'screenshot',
   'pdf',
   'technologies',
-  'text',
   'function',
   'logo'
 ]
