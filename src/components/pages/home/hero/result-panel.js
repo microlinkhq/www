@@ -1,8 +1,15 @@
 import Flex from 'components/elements/Flex'
 import { trackEvent } from 'helpers/gtag'
-import { space, touchTargets, transition, theme } from 'theme'
+import { space, transition, theme } from 'theme'
 import React, { useEffect, useRef, useState } from 'react'
-import styled, { css } from 'styled-components'
+import styled from 'styled-components'
+import {
+  HeaderAction,
+  TOOLBAR_LAYOUT,
+  TabsDock,
+  WINDOW_FRAME,
+  frosted
+} from 'components/patterns/BrowserToolbar/chrome'
 
 import {
   Copy as CopyIcon,
@@ -14,38 +21,6 @@ import { INSTALL_COMMENT } from './constants'
 import { ResultBody, TOOLBAR_HEIGHT, requestView } from './result-body'
 import { ResultTabs } from './tab-bar'
 
-const ACTION_SIZE = '32px'
-const ADDRESS_MAX_WIDTH = '640px'
-
-const HeaderAction = styled.button`
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: color ${transition.short};
-  ${theme({
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    minWidth: [touchTargets.minHeight, ACTION_SIZE, ACTION_SIZE, ACTION_SIZE],
-    height: ACTION_SIZE,
-    p: 0,
-    border: 0,
-    bg: 'transparent',
-    color: 'black60',
-    borderRadius: 3
-  })};
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      ${theme({ color: 'black', bg: 'black05' })};
-    }
-  }
-`
-
-const frosted = css`
-  backdrop-filter: saturate(180%) blur(${space[2]});
-  -webkit-backdrop-filter: saturate(180%) blur(${space[2]});
-`
-
 const Toolbar = styled.div`
   ${frosted}
   ${theme({
@@ -54,22 +29,8 @@ const Toolbar = styled.div`
     right: 0,
     left: 0,
     zIndex: 20,
-    height: TOOLBAR_HEIGHT,
-    display: 'grid',
-    gridTemplateColumns: [
-      'minmax(0, 1fr) auto',
-      `1fr minmax(0, ${ADDRESS_MAX_WIDTH}) 1fr`,
-      `1fr minmax(0, ${ADDRESS_MAX_WIDTH}) 1fr`,
-      `1fr minmax(0, ${ADDRESS_MAX_WIDTH}) 1fr`
-    ],
-    alignItems: 'center',
-    columnGap: 2,
-    px: [2, 3, 3, 3],
-    bg: 'white80',
-    borderBottom: 1,
-    borderBottomColor: 'black05',
-    borderTopLeftRadius: 5,
-    borderTopRightRadius: 5
+    ...TOOLBAR_LAYOUT,
+    height: TOOLBAR_HEIGHT
   })};
 `
 
@@ -97,21 +58,6 @@ const Veil = styled.div`
   opacity: ${({ $visible }) => ($visible ? 1 : 0)};
 `
 
-const TabsDock = styled.div`
-  ${frosted}
-  ${theme({
-    position: 'absolute',
-    right: [2, 3, 3, 3],
-    bottom: [2, 3, 3, 3],
-    zIndex: 2,
-    maxWidth: `calc(100% - ${space[3]})`,
-    overflowX: 'auto',
-    bg: 'white80',
-    borderRadius: 3,
-    boxShadow: '0 8px 24px -12px rgba(40, 10, 60, 0.35)'
-  })};
-`
-
 const Panel = styled.div`
   ${theme({
     position: 'relative',
@@ -119,12 +65,8 @@ const Panel = styled.div`
     width: '100%',
     maxWidth: '980px',
     mt: 4,
-    border: 1,
-    borderColor: 'gray2',
-    borderRadius: 5,
-    bg: 'white',
-    textAlign: 'left',
-    boxShadow: '0 24px 60px -40px rgba(40, 10, 60, 0.35)'
+    ...WINDOW_FRAME,
+    textAlign: 'left'
   })};
 `
 

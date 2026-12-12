@@ -198,6 +198,17 @@ export const useBrowserNavigation = ({
     }
   }
 
+  const handleReload = () => {
+    const draft = isFocused ? toNavigableUrl(inputRef.current?.value) : null
+    leaveField()
+    if (draft && draft !== currentUrl) return submitUrl(draft)
+    setInputUrl(currentUrl)
+    latestLoadRef.current(currentUrl, {
+      track: true,
+      needsResponseDetails: showsResponse
+    })
+  }
+
   const handleTabChange = tab => {
     leaveField()
     stopAttract()
@@ -242,6 +253,8 @@ export const useBrowserNavigation = ({
       handleFocus,
       handleBlur,
       handleKeyDown,
+      handleReload,
+      isLoading: detailsPending,
       history,
       activeIndex,
       handleHistoryClick,

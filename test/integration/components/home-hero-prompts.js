@@ -144,10 +144,21 @@ describe('home hero prompts', () => {
     )
     const focusRule = editor.slice(0, editor.indexOf('}') + 1)
     expect(focusRule).toMatch(/&:focus-visible\s*\{\s*outline: none;/)
-    expect(composer).toContain("&:has([contenteditable='true']:focus)")
-    expect(composerSlice('const composerFocus', 'const Composer =')).toContain(
-      'borderColor'
+    expect(composer).toMatch(
+      /&:has\(\[contenteditable='true'\]:focus\) \{\s*\$\{addressFocus\}/
     )
+    const chrome = fs.readFileSync(
+      path.join(
+        process.cwd(),
+        'src/components/patterns/BrowserToolbar/chrome.js'
+      ),
+      'utf8'
+    )
+    const focus = chrome.slice(
+      chrome.indexOf('export const addressFocus'),
+      chrome.indexOf('export const addressField')
+    )
+    expect(focus).toContain('borderColor')
   })
 
   test('url chip draws its icon and tint from the brand', () => {

@@ -1,40 +1,21 @@
 import React from 'react'
 import styled from 'styled-components'
-import { fontSizes, radii, space, theme } from 'theme'
-import Box from 'components/elements/Box'
+import { radii, theme } from 'theme'
 import { AddressBar } from './AddressBar'
 import { NavButtons } from './NavButtons'
 import { BrowserTabs } from './BrowserTabs'
 import { TabActions } from './TabActions'
+import { NavSlot, TOOLBAR_LAYOUT, frosted } from './chrome'
 
-const ADDRESS_MAX_WIDTH = '560px'
-
-const BrowserHeader = styled(Box)`
-  backdrop-filter: saturate(180%) blur(${space[2]});
-  -webkit-backdrop-filter: saturate(180%) blur(${space[2]});
+const BrowserHeader = styled.div`
+  ${frosted}
   ${theme({
-    display: 'grid',
-    gridTemplateColumns: `minmax(max-content, 1fr) minmax(0, ${ADDRESS_MAX_WIDTH}) minmax(max-content, 1fr)`,
-    alignItems: 'center',
-    gap: 2,
-    height: fontSizes[4],
-    px: 2,
+    ...TOOLBAR_LAYOUT,
     flexShrink: 0,
     minWidth: 0,
     position: 'relative',
-    zIndex: 3,
-    bg: 'white80',
-    borderBottom: 1,
-    borderBottomColor: 'black05'
+    zIndex: 3
   })};
-`
-
-const SideSlot = styled(Box)`
-  ${theme({ display: 'flex', alignItems: 'center', minWidth: 0 })};
-`
-
-const EndSlot = styled(SideSlot)`
-  ${theme({ justifyContent: 'flex-end' })};
 `
 
 export const BrowserToolbar = ({
@@ -50,6 +31,8 @@ export const BrowserToolbar = ({
   handleFocus,
   handleBlur,
   handleKeyDown,
+  handleReload,
+  isLoading,
   history,
   activeIndex,
   handleHistoryClick,
@@ -61,7 +44,7 @@ export const BrowserToolbar = ({
 }) => (
   <>
     <BrowserHeader>
-      <SideSlot>
+      <NavSlot>
         <NavButtons
           navIndex={navIndex}
           navStack={navStack}
@@ -69,7 +52,7 @@ export const BrowserToolbar = ({
           handleForward={handleForward}
           outlineOffset={radii[1]}
         />
-      </SideSlot>
+      </NavSlot>
       <AddressBar
         ui={ui}
         inputRef={inputRef}
@@ -79,15 +62,13 @@ export const BrowserToolbar = ({
         handleFocus={handleFocus}
         handleBlur={handleBlur}
         handleKeyDown={handleKeyDown}
+        handleReload={handleReload}
+        isLoading={isLoading}
         history={history}
         activeIndex={activeIndex}
         handleHistoryClick={handleHistoryClick}
       />
-      <EndSlot>
-        {apiUrl && (
-          <TabActions activeTab={activeTab} apiUrl={apiUrl} content={content} />
-        )}
-      </EndSlot>
+      <TabActions activeTab={activeTab} apiUrl={apiUrl} content={content} />
     </BrowserHeader>
     <BrowserTabs
       tabsId={tabsId}

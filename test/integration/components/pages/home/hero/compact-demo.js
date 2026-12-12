@@ -9,6 +9,15 @@ const hero = read('index.js')
 const composer = read('composer.js')
 const resultPanel = read('result-panel.js')
 const resultBody = read('result-body.js')
+const chrome = fs.readFileSync(
+  path.join(process.cwd(), 'src/components/patterns/BrowserToolbar/chrome.js'),
+  'utf8'
+)
+const productBrowser = name =>
+  fs.readFileSync(
+    path.join(process.cwd(), 'src/components/patterns/BrowserToolbar', name),
+    'utf8'
+  )
 
 const composerMarkup = composer.slice(composer.indexOf('<Composer>'))
 
@@ -67,8 +76,8 @@ describe('home hero demo stays compact', () => {
     expect(actions).toBeLessThan(stage)
     expect(stage).toBeLessThan(body)
     expect(body).toBeLessThan(tabs)
-    expect(resultPanel).toMatch(
-      /const TabsDock = styled\.div`[\s\S]*?position: 'absolute',\s*right:[\s\S]*?bottom:/
+    expect(chrome).toMatch(
+      /export const TabsDock = styled\.div`[\s\S]*?position: 'absolute',\s*right:[\s\S]*?bottom:/
     )
   })
 
@@ -86,12 +95,14 @@ describe('home hero demo stays compact', () => {
   test('the output scrolls under the frosted top bar and tab dock', () => {
     const toolbar = resultPanel.slice(
       resultPanel.indexOf('const Toolbar = styled'),
-      resultPanel.indexOf('const TabsDock = styled')
+      resultPanel.indexOf('const Stage = styled')
     )
     expect(toolbar).toMatch(/\$\{frosted\}/)
     expect(toolbar).toMatch(/position: 'absolute',\s*top: 0/)
     expect(toolbar).toContain('height: TOOLBAR_HEIGHT')
-    expect(resultPanel).toMatch(/const TabsDock = styled\.div`\s*\$\{frosted\}/)
+    expect(chrome).toMatch(
+      /export const TabsDock = styled\.div`\s*\$\{frosted\}/
+    )
     expect(resultBody).toMatch(
       /&& > \* \{[\s\S]*?pt: `calc\(\$\{TOOLBAR_HEIGHT\}[\s\S]*?pb: DOCK_CLEARANCE/
     )
@@ -102,5 +113,24 @@ describe('home hero demo stays compact', () => {
     expect(resultBody).toMatch(
       /&& > iframe \{[\s\S]*?p: 0,[\s\S]*?mt: TOOLBAR_HEIGHT,[\s\S]*?height: PANEL_HEIGHT/
     )
+  })
+
+  test('product pages draw the same browser from the shared chrome', () => {
+    expect(resultPanel).toContain(
+      "from 'components/patterns/BrowserToolbar/chrome'"
+    )
+    expect(composer).toContain(
+      "from 'components/patterns/BrowserToolbar/chrome'"
+    )
+    const toolbar = productBrowser('BrowserToolbar.js')
+    expect(toolbar).toMatch(/\.\.\.TOOLBAR_LAYOUT/)
+    expect(toolbar).toContain('<NavSlot>')
+    expect(productBrowser('BrowserTabs.js')).toContain('<TabsDock>')
+    expect(productBrowser('BrowserWindow.js')).toContain('...WINDOW_FRAME')
+    const address = productBrowser('AddressBar.js')
+    expect(address).toMatch(/\$\{addressField\}/)
+    expect(address).toContain('<ReloadButton')
+    expect(address).not.toContain('Type any URL')
+    expect(productBrowser('TabActions.js')).toContain('styled(HeaderAction)')
   })
 })

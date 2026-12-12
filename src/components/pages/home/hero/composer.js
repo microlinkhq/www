@@ -1,19 +1,22 @@
 import { blink } from 'components/keyframes'
 import { NavButtons } from 'components/patterns/BrowserToolbar/NavButtons'
+import {
+  ADDRESS_LINE_HEIGHT,
+  NavSlot,
+  ReloadButton,
+  addressField,
+  addressFocus
+} from 'components/patterns/BrowserToolbar/chrome'
 import { RotateCw } from 'lucide-react'
 import { transition, theme, colors } from 'theme'
-import { rgba } from 'polished'
 import React from 'react'
-import styled, { css, keyframes } from 'styled-components'
+import styled from 'styled-components'
 
 import { brandVars, composerHtml } from './composer-html'
 import { GlyphBadge, VertGlyph, reduceMotion } from './primitives'
 import { VerticalMenu } from './vertical-menu'
 
-const CONTROL_RADIUS = '10px'
 const PICKER_RADIUS = '8px'
-const RELOAD_SIZE = '32px'
-const EDITOR_LINE_HEIGHT = '30px'
 const CHIP_HEIGHT = '28px'
 const CHIP_ICON_SIZE = '18px'
 
@@ -21,44 +24,11 @@ const GLOBE_ICON = `url("data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${colors.gray6}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`
 )}")`
 
-const spin = keyframes`
-  to { transform: rotate(360deg) }
-`
-
-const composerFocus = css`
-  ${theme({
-    bg: 'white',
-    borderColor: rgba(colors.grape7, 0.45),
-    boxShadow: `0 0 6px 3px ${rgba(colors.grape7, 0.14)}`
-  })};
-`
-
 const Composer = styled.div`
-  transition: background-color ${transition.short},
-    border-color ${transition.short}, box-shadow ${transition.short};
-  ${theme({
-    position: 'relative',
-    display: 'flex',
-    alignItems: 'center',
-    gap: 1,
-    width: '100%',
-    minWidth: 0,
-    bg: 'gray1',
-    border: 1,
-    borderColor: 'transparent',
-    borderRadius: CONTROL_RADIUS,
-    px: 1,
-    py: '2px',
-    boxShadow: `0 0 6px 0 ${rgba(colors.grape7, 0)}`,
-    textAlign: 'left'
-  })};
+  ${addressField}
 
   &:has([contenteditable='true']:focus) {
-    ${composerFocus}
-  }
-
-  ${reduceMotion} {
-    transition: none;
+    ${addressFocus}
   }
 `
 
@@ -75,7 +45,7 @@ const ComposerEditor = styled.div`
     minWidth: 0,
     fontFamily: 'sans',
     fontSize: '16px',
-    lineHeight: EDITOR_LINE_HEIGHT,
+    lineHeight: ADDRESS_LINE_HEIGHT,
     color: 'black',
     py: 0,
     px: 1,
@@ -268,54 +238,6 @@ const VertChip = styled.button`
 
 const PickerSlot = styled.div`
   ${theme({ flex: 'none', display: 'flex' })};
-`
-
-const NavSlot = styled.div`
-  ${theme({ display: ['none', 'flex', 'flex', 'flex'], justifySelf: 'start' })};
-`
-
-const ReloadButton = styled.button`
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: color ${transition.short}, background-color ${transition.short};
-  ${theme({
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexShrink: 0,
-    width: ['44px', RELOAD_SIZE, RELOAD_SIZE, RELOAD_SIZE],
-    height: RELOAD_SIZE,
-    p: 0,
-    border: 0,
-    borderRadius: PICKER_RADIUS,
-    bg: 'transparent',
-    color: 'black60'
-  })};
-
-  @media (hover: hover) and (pointer: fine) {
-    &:not(:disabled):hover {
-      ${theme({ bg: 'black05', color: 'black' })};
-    }
-  }
-
-  &:disabled {
-    cursor: default;
-    ${theme({ color: 'black20' })};
-  }
-
-  &[aria-busy='true'] {
-    ${theme({ color: 'secondary' })};
-  }
-
-  &[aria-busy='true'] svg {
-    animation: ${spin} 900ms linear infinite;
-  }
-
-  ${reduceMotion} {
-    &[aria-busy='true'] svg {
-      animation: none;
-    }
-  }
 `
 
 export const HeroComposer = ({

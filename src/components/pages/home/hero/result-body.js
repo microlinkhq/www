@@ -1,3 +1,4 @@
+import { TOOLBAR_HEIGHT } from 'components/patterns/BrowserToolbar/chrome'
 import Box from 'components/elements/Box'
 import Output, { PANEL_HEIGHT } from 'components/pages/home/output'
 import { SEARCH_EXAMPLE } from 'components/pages/home/catalog'
@@ -28,7 +29,7 @@ const loadingSlide = keyframes`
 `
 
 const withoutProtocol = url => url.replace(/^https?:\/\//, '')
-export const TOOLBAR_HEIGHT = '57px'
+export { TOOLBAR_HEIGHT }
 
 const DOCK_CLEARANCE = '64px'
 
