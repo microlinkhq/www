@@ -8,7 +8,8 @@ import {
   cacheSnapshotResult,
   cancelInFlight,
   invalidateCyclingRequest,
-  settleCancelledRequest
+  settleCancelledRequest,
+  trackRequestUpdate
 } from '../../../../../../src/components/pages/home/hero/request-gate'
 
 const read = relpath =>
@@ -23,14 +24,27 @@ describe('hero demo requests', () => {
   test('editing cancels the request in flight', () => {
     expect(cancelInFlight(4)).toBe(5)
     const previous = { status: 'success', body: { ok: true } }
-    const other = { status: 'success', body: { ok: false } }
     const loading = { status: 'loading', D: { vertical: 'pdf' } }
-    expect(settleCancelledRequest(loading, previous)).toBe(previous)
-    expect(settleCancelledRequest(loading, { status: 'loading' }).status).toBe(
-      'idle'
-    )
-    expect(settleCancelledRequest(loading, null).status).toBe('idle')
-    expect(settleCancelledRequest(previous, other)).toBe(previous)
+    const tracked = trackRequestUpdate(previous, loading)
+    expect(tracked.settled).toBe(previous)
+    expect(settleCancelledRequest(tracked)).toBe(previous)
+    const again = trackRequestUpdate(tracked, {
+      status: 'loading',
+      D: { vertical: 'html' }
+    })
+    expect(again.settled).toBe(previous)
+    expect(settleCancelledRequest({ status: 'loading' }).status).toBe('idle')
+    expect(
+      settleCancelledRequest({
+        status: 'loading',
+        settled: { status: 'loading' }
+      }).status
+    ).toBe('idle')
+    expect(settleCancelledRequest(previous)).toBe(previous)
+    expect(
+      trackRequestUpdate(previous, { status: 'success', body: { ok: false } })
+        .settled
+    ).toBeUndefined()
   })
 
   test('a failed snapshot fetch is not kept', () => {

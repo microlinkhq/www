@@ -8,7 +8,8 @@ import {
   bundledSnapshotOutcome,
   cancelInFlight,
   invalidateCyclingRequest,
-  settleCancelledRequest
+  settleCancelledRequest,
+  trackRequestUpdate
 } from './request-gate'
 import { fetchDemoSnapshot, loadingReq, snapshotReq } from './requests'
 
@@ -16,7 +17,8 @@ export {
   bundledSnapshotOutcome,
   cancelInFlight,
   invalidateCyclingRequest,
-  settleCancelledRequest
+  settleCancelledRequest,
+  trackRequestUpdate
 }
 
 const { REQUEST_OPTS, SNAPSHOT_URLS } = heroDemoRequests

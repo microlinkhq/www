@@ -44,6 +44,7 @@ import {
   cancelInFlight,
   invalidateCyclingRequest,
   settleCancelledRequest,
+  trackRequestUpdate,
   useRunRequest
 } from './use-run-request'
 import { historyDirection, useRunHistory } from './use-run-history'
@@ -116,18 +117,10 @@ const Hero = () => {
   const [menuState, setMenuState] = useState(null)
   const [req, setReq] = useState(INITIAL_REQ)
   const reqId = useRef(0)
-  const settledReq = useRef(
-    INITIAL_REQ.status === 'loading' ? null : INITIAL_REQ
-  )
   const trackReq = useCallback(update => {
-    setReq(current => {
-      const next = typeof update === 'function' ? update(current) : update
-      if (next.status !== 'loading') settledReq.current = next
-      return next
-    })
+    setReq(current => trackRequestUpdate(current, update))
   }, [])
-  const releaseLoading = () =>
-    trackReq(current => settleCancelledRequest(current, settledReq.current))
+  const releaseLoading = () => trackReq(settleCancelledRequest)
   const anim = useRef({
     ci: 0,
     phase: 'pause',

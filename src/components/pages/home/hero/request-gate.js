@@ -9,9 +9,17 @@ export const invalidateCyclingRequest = (userTook, reqId) =>
 
 export const cancelInFlight = reqId => reqId + 1
 
-export const settleCancelledRequest = (req, previous) => {
+export const trackRequestUpdate = (current, update) => {
+  const next = typeof update === 'function' ? update(current) : update
+  if (next.status !== 'loading') return next
+  const settled = current.status === 'loading' ? current.settled : current
+  return settled ? { ...next, settled } : next
+}
+
+export const settleCancelledRequest = req => {
   if (req.status !== 'loading') return req
-  if (previous && previous.status !== 'loading') return previous
+  const settled = req.settled
+  if (settled && settled.status !== 'loading') return settled
   return { ...req, status: 'idle' }
 }
 
