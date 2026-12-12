@@ -16,6 +16,7 @@ import {
 
 import { CODE_TAB, INSTALL_COMMENT } from './constants'
 import { JsonView } from './json-view'
+import { PanelStatus } from './status-line'
 import { GRADIENT, fadeIn, reduceMotion } from './primitives'
 import {
   CodeContent,
@@ -224,6 +225,7 @@ export const ResultPanel = React.memo(({ tab, setTab, req }) => {
           aria-label='Result actions'
           css={theme({ alignItems: 'stretch', gap: 1, px: 2 })}
         >
+          <PanelStatus req={req} />
           {canOpenRequest && (
             <HeaderAction
               as='a'

@@ -24,7 +24,6 @@ import {
 } from './composer'
 import { AgentConnect } from './agent-connect'
 import { HeroActions } from './actions'
-import { ExampleChips } from './example-chips'
 import { HeroHeadline } from './headline'
 import { fadeIn, reduceMotion } from './primitives'
 import { promptSegments } from './prompt-segments'
@@ -33,11 +32,9 @@ import {
   INITIAL_REQ,
   INITIAL_SNAPSHOT,
   readSharedState,
-  requestStatus,
   writeSharedState
 } from './requests'
 import { ResultPanel } from './result-panel'
-import { StatusLine } from './status-line'
 import { useAttractCycle } from './use-attract-cycle'
 import { getBrandHostname, useDomainBrand } from './use-domain-brand'
 import { useMenuBehavior } from './use-menu-behavior'
@@ -176,7 +173,6 @@ const Hero = () => {
   }, [runRequest])
 
   const D = useMemo(() => derive(dText, dVert), [dText, dVert])
-  const liveStatus = requestStatus(req)
   const canRun = dText.trim().length > 0 && req.status !== 'loading'
 
   const dSegments = useMemo(
@@ -245,18 +241,6 @@ const Hero = () => {
     if (!p.raw) return null
     const v = dVert || p.vertical
     return canonicalDemoUrl(p.url, v) === DEFAULT_URLS[v] ? null : p.raw
-  }
-
-  const pickExample = value => () => {
-    const vertical = parseLocal(value).vertical
-    trackEvent('hero run request', { product: vertical, source: 'example' })
-    const url = typedUrl() || shortUrl(DEFAULT_URLS[vertical])
-    const text = `${value} of ${url}`
-    takeOver(text)
-    setDVert(null)
-    closeMenu()
-    writeSharedState(text, null)
-    runRequest(derive(text))
   }
 
   const pickVertical = k => {
@@ -337,10 +321,6 @@ const Hero = () => {
           onMenuKeyDown={onMenuKeyDown}
           pickVertical={pickVertical}
         />
-
-        <ExampleChips D={D} pickExample={pickExample} />
-
-        <StatusLine liveStatus={liveStatus} />
 
         <ResultPanel tab={dTab} setTab={setDTab} req={req} />
 
