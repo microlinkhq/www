@@ -206,6 +206,29 @@ export const setCaretOffset = (el, offset) => {
   sel.addRange(range)
 }
 
+const CHIP_ACTION = '[data-url-action]'
+
+export const hitsChipAction = event =>
+  Boolean(event.target.closest(CHIP_ACTION))
+
+export const onChipMouseDown = event => {
+  if (hitsChipAction(event)) event.preventDefault()
+}
+
+export const onChipClick = (event, removeUrl) => {
+  if (hitsChipAction(event)) removeUrl()
+}
+
+export const onComposerKeyDown = (event, handleRun) => {
+  if (event.key === 'Enter') {
+    event.preventDefault()
+    event.target.blur()
+    handleRun()
+  }
+}
+
+export const showFakeCaret = ({ isFocused, text }) => !isFocused && !!text
+
 const VertChip = styled.button`
   cursor: pointer;
   font: inherit;
@@ -338,24 +361,14 @@ export const HeroComposer = ({
         style={brandVars(brand)}
         onInput={onEditorInput}
         onPaste={onEditorPaste}
-        onMouseDown={e => {
-          if (e.target.closest('[data-url-action]')) e.preventDefault()
-        }}
-        onClick={e => {
-          if (e.target.closest('[data-url-action]')) removeUrl()
-        }}
+        onMouseDown={onChipMouseDown}
+        onClick={e => onChipClick(e, removeUrl)}
         onFocus={onEditorFocus}
         onBlur={() => setIsFocused(false)}
-        onKeyDown={e => {
-          if (e.key === 'Enter') {
-            e.preventDefault()
-            e.target.blur()
-            handleRun()
-          }
-        }}
+        onKeyDown={e => onComposerKeyDown(e, handleRun)}
         dangerouslySetInnerHTML={{
           __html: composerHtml(dSegments, {
-            caret: !isFocused && !!dText
+            caret: showFakeCaret({ isFocused, text: dText })
           })
         }}
       />

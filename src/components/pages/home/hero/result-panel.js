@@ -19,7 +19,12 @@ import {
 } from 'lucide-react'
 
 import { INSTALL_COMMENT } from './constants'
-import { ResultBody, TOOLBAR_HEIGHT, requestView } from './result-body'
+import {
+  ResultBody,
+  TOOLBAR_HEIGHT,
+  requestView,
+  showsCopyResult
+} from './result-body'
 import { ResultTabs } from './tab-bar'
 
 const Toolbar = styled.div`
@@ -160,7 +165,7 @@ const ResultActions = React.memo(({ tab, req }) => {
           <ExternalLinkIcon size={16} aria-hidden='true' />
         </OpenRequestLink>
       )}
-      {!hideTabs && body && (
+      {showsCopyResult(hideTabs, body) && (
         <CopyResultButton
           type='button'
           data-copied={copied}

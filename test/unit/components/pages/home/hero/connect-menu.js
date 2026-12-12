@@ -7,7 +7,15 @@ import {
   ClientRow,
   ConnectMenu,
   GroupFooter,
-  hideFailedLogo
+  blurClose,
+  copiedAnnouncement,
+  escapeClose,
+  focusesPanel,
+  focusesTrigger,
+  hideFailedLogo,
+  listenWhileOpen,
+  outsideClose,
+  popoverControl
 } from '../../../../../../src/components/pages/home/hero/connect-menu'
 import {
   CONNECT_GROUPS,
@@ -110,6 +118,17 @@ describe('hero connect menu', () => {
     )
     expect(grok).toContain('<button')
     expect(grok).not.toContain('href=')
+    expect(grok).toContain('Copy')
+    expect(grok).not.toContain('Copied')
+
+    const copied = renderMarkup(
+      <ClientRow client={grok} copied={grok.id} copy={() => {}} />
+    )
+    const other = renderMarkup(
+      <ClientRow client={grok} copied='claude-code' copy={() => {}} />
+    )
+    expect(copied).toContain('Copied')
+    expect(other).not.toContain('Copied')
   })
 
   test('the docs footer stays on this site', () => {
@@ -122,6 +141,56 @@ describe('hero connect menu', () => {
     )
     expect(docs).toContain('href="/docs/api/getting-started/mcp"')
     expect(docs).not.toContain('target="_blank"')
+
+    const footer = groupOf('coding').footer
+    const idle = renderMarkup(
+      <GroupFooter footer={footer} copied={null} copy={() => {}} />
+    )
+    const copied = renderMarkup(
+      <GroupFooter footer={footer} copied={footer.id} copy={() => {}} />
+    )
+    expect(idle).toContain(footer.label)
+    expect(idle).not.toContain('Copied')
+    expect(copied).toContain('Copied')
+  })
+
+  test('a closed menu does not listen, and an outside press closes without restoring focus', () => {
+    expect(listenWhileOpen(false)).toBe(false)
+    expect(listenWhileOpen(true)).toBe(true)
+    expect(outsideClose(true)).toBeNull()
+    expect(outsideClose(false)).toEqual({ restore: false })
+  })
+
+  test('Escape closes an open menu and restores focus, other keys and a closed menu do not', () => {
+    expect(escapeClose('Escape', true)).toEqual({ restore: true })
+    expect(escapeClose('Escape', false)).toBeNull()
+    expect(escapeClose('Enter', true)).toBeNull()
+    expect(focusesTrigger(true)).toBe(true)
+    expect(focusesTrigger(false)).toBe(false)
+  })
+
+  test('leaving an open menu closes it, staying inside or leaving a closed menu does not', () => {
+    expect(blurClose(true, false)).toEqual({ restore: false })
+    expect(blurClose(true, true)).toBeNull()
+    expect(blurClose(false, false)).toBeNull()
+    expect(focusesPanel(true)).toBe(true)
+    expect(focusesPanel(false)).toBe(false)
+  })
+
+  test('the trigger points at the popover only while it is open', () => {
+    expect(popoverControl(true)).toBe('hero-connect-popover')
+    expect(popoverControl(false)).toBeUndefined()
+  })
+
+  test('the live region names the copied row and is quiet otherwise', () => {
+    expect(copiedAnnouncement('grok-bot')).toBe(
+      'Copied the setup prompt for Grok Bot'
+    )
+    expect(copiedAnnouncement('agents')).toBe(
+      'Copied a setup prompt for any AI agent'
+    )
+    expect(copiedAnnouncement(null)).toBe('')
+    expect(copiedAnnouncement('missing')).toBe('')
   })
 
   test('a logo that fails to load is hidden', () => {
@@ -145,6 +214,7 @@ describe('hero connect menu', () => {
     expect(html).toContain('aria-expanded="false"')
     expect(html).toContain('Connect Microlink')
     expect(html).not.toContain('role="dialog"')
+    expect(html).not.toContain('aria-controls')
     expect(html.match(/<img /g)).toHaveLength(TRIGGER_LOGOS.length)
   })
 })

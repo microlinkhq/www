@@ -187,12 +187,19 @@ export const trackCopy = (method, D) =>
     ? trackEvent('hero copy prompt', { product: D.vertical })
     : trackEvent('hero copy agent setup', { method, product: D.vertical })
 
+export const copyMatches = (copied, method) => copied === method
+
+export const copyName = (method, label, product) =>
+  `Copy ${label} ${method === 'prompt' ? `for the ${product} API` : 'command'}`
+
+export const copyLive = (isCopied, label) => (isCopied ? `${label} copied` : '')
+
 export const AgentConnect = ({ D, initialMethod = AGENT_METHODS[0].value }) => {
   const [method, setMethod] = useState(initialMethod)
   const [copied, copy] = useCopy()
   const active = AGENT_METHODS.find(option => option.value === method)
   const command = active.command(D)
-  const isCopied = copied === method
+  const isCopied = copyMatches(copied, method)
 
   return (
     <Card as='section' id='connect-agent' aria-labelledby='hero-agent-title'>
@@ -215,9 +222,7 @@ export const AgentConnect = ({ D, initialMethod = AGENT_METHODS[0].value }) => {
             type='button'
             data-copied={isCopied}
             onClick={() => copy(method, command, () => trackCopy(method, D))}
-            aria-label={`Copy ${active.label} ${
-              method === 'prompt' ? `for the ${D.label} API` : 'command'
-            }`}
+            aria-label={copyName(method, active.label, D.label)}
           >
             {isCopied
               ? (
@@ -231,7 +236,7 @@ export const AgentConnect = ({ D, initialMethod = AGENT_METHODS[0].value }) => {
         <Hint>{active.hint}</Hint>
       </div>
       <span aria-live='polite' css={visuallyHiddenCss}>
-        {isCopied ? `${active.label} copied` : ''}
+        {copyLive(isCopied, active.label)}
       </span>
     </Card>
   )

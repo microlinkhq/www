@@ -4,6 +4,9 @@ import { describe, expect, test, vi } from 'vitest'
 import {
   AGENT_METHODS,
   AgentConnect,
+  copyLive,
+  copyMatches,
+  copyName,
   firstLine,
   trackCopy
 } from '../../../../../../src/components/pages/home/hero/agent-connect'
@@ -83,6 +86,16 @@ describe('hero agent connect', () => {
     expect(prompt).not.toMatch(shellPrompt)
     expect(mcp).toMatch(shellPrompt)
     expect(mcp).toContain(MCP_INSTALL_COMMAND)
+    expect(mcp).toContain(copyName('mcp', 'MCP', D.label))
+    expect(prompt).toContain(copyName('prompt', 'Prompt', D.label))
+  })
+
+  test('the copy button matches only the method that was copied', () => {
+    expect(copyMatches('prompt', 'prompt')).toBe(true)
+    expect(copyMatches('mcp', 'prompt')).toBe(false)
+    expect(copyMatches(null, 'prompt')).toBe(false)
+    expect(copyLive(true, 'Prompt')).toBe('Prompt copied')
+    expect(copyLive(false, 'Prompt')).toBe('')
   })
 
   test('copying the prompt is its own event, other methods share one', () => {

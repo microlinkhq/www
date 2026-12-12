@@ -127,60 +127,98 @@ export const requestView = req => {
   }
 }
 
+export const showsCopyResult = (hideTabs, body) => !hideTabs && Boolean(body)
+
+const paneReady = (isLoading, present) => !isLoading && present
+
+export const resultPanes = ({
+  tab,
+  isLoading,
+  isError,
+  isRateLimited,
+  hideTabs,
+  hasBody,
+  hasHeaders,
+  hasBars
+}) => {
+  const tabs = !hideTabs
+  return {
+    loadingBar: isLoading,
+    contentKey: isError ? 'error' : isRateLimited ? 'rate-limited' : tab,
+    error: isError,
+    rateLimited: isRateLimited,
+    output: tabs && tab === 'output',
+    outputReady: paneReady(isLoading, hasBody),
+    data: tabs && tab === 'data',
+    dataReady: paneReady(isLoading, hasBody),
+    headers: tabs && tab === 'headers',
+    headersReady: paneReady(isLoading, hasHeaders),
+    timing: tabs && tab === 'timing',
+    timingReady: paneReady(isLoading, hasBars),
+    code: tabs && tab === 'code'
+  }
+}
+
 export const ResultBody = React.memo(({ tab, req }) => {
   const { body, headerRows, bars } = req
   const { isLoading, isError, isRateLimited, hideTabs, snippet, snippetArg } =
     requestView(req)
+  const panes = resultPanes({
+    tab,
+    isLoading,
+    isError,
+    isRateLimited,
+    hideTabs,
+    hasBody: Boolean(body),
+    hasHeaders: Boolean(headerRows),
+    hasBars: Boolean(bars)
+  })
 
   return (
     <Viewport>
-      {isLoading && <LoadingBar />}
+      {panes.loadingBar && <LoadingBar />}
       <TabContent
-        key={isError ? 'error' : isRateLimited ? 'rate-limited' : tab}
+        key={panes.contentKey}
         id={RESULT_PANEL_ID}
         role='tabpanel'
         aria-labelledby={resultTabId(tab)}
         tabIndex={0}
       >
-        {isError && <ErrorContent req={req} />}
+        {panes.error && <ErrorContent req={req} />}
 
-        {isRateLimited && <RateLimitedContent />}
+        {panes.rateLimited && <RateLimitedContent />}
 
-        {!hideTabs &&
-          tab === 'output' &&
-          (isLoading || !body ? <Skeleton /> : <Output req={req} />)}
+        {panes.output &&
+          (panes.outputReady ? <Output req={req} /> : <Skeleton />)}
 
-        {!hideTabs &&
-          tab === 'data' &&
-          (isLoading || !body
+        {panes.data &&
+          (panes.dataReady
             ? (
-              <Skeleton />
-              )
-            : (
               <JsonView src={body} comment={withoutProtocol(req.apiUrl)} />
-              ))}
-
-        {!hideTabs &&
-          tab === 'headers' &&
-          (isLoading || !headerRows
-            ? (
-              <Skeleton />
               )
             : (
+              <Skeleton />
+              ))}
+
+        {panes.headers &&
+          (panes.headersReady
+            ? (
               <HeadersContent headerRows={headerRows} />
-              ))}
-
-        {!hideTabs &&
-          tab === 'timing' &&
-          (isLoading || !bars
-            ? (
-              <Skeleton />
               )
             : (
-              <ServerTiming bars={bars} maxHeight={PANEL_HEIGHT} />
+              <Skeleton />
               ))}
 
-        {!hideTabs && tab === 'code' && (
+        {panes.timing &&
+          (panes.timingReady
+            ? (
+              <ServerTiming bars={bars} maxHeight={PANEL_HEIGHT} />
+              )
+            : (
+              <Skeleton />
+              ))}
+
+        {panes.code && (
           <CodeContent snippet={snippet} snippetArg={snippetArg} />
         )}
       </TabContent>

@@ -88,9 +88,10 @@ const useCopied = () => {
 
 const useDismiss = ({ open, rootRef, close }) => {
   useEffect(() => {
-    if (!open) return undefined
+    if (!listenWhileOpen(open)) return undefined
     const onPointerDown = event => {
-      if (!rootRef.current?.contains(event.target)) close({ restore: false })
+      const action = outsideClose(rootRef.current?.contains(event.target))
+      if (action) close(action)
     }
     document.addEventListener('mousedown', onPointerDown)
     return () => document.removeEventListener('mousedown', onPointerDown)
@@ -184,7 +185,23 @@ export const GroupFooter = ({ footer, copied, copy }) => {
   )
 }
 
-const copiedLabel = copied => {
+export const listenWhileOpen = open => Boolean(open)
+
+export const outsideClose = inside => (inside ? null : { restore: false })
+
+export const escapeClose = (key, open) =>
+  key === 'Escape' && open ? { restore: true } : null
+
+export const blurClose = (open, inside) =>
+  open && !inside ? { restore: false } : null
+
+export const focusesTrigger = restore => Boolean(restore)
+
+export const focusesPanel = open => Boolean(open)
+
+export const popoverControl = open => (open ? POPOVER_ID : undefined)
+
+export const copiedAnnouncement = copied => {
   const items = CONNECT_GROUPS.flatMap(group => [
     ...group.clients,
     group.footer
@@ -204,7 +221,7 @@ export const ConnectMenu = () => {
   const close = useCallback(
     ({ restore }) => {
       setOpen(false)
-      if (restore) triggerRef.current?.focus()
+      if (focusesTrigger(restore)) triggerRef.current?.focus()
     },
     [setOpen, triggerRef]
   )
@@ -212,21 +229,24 @@ export const ConnectMenu = () => {
   useDismiss({ open, rootRef, close })
 
   useEffect(() => {
-    if (open) {
+    if (focusesPanel(open)) {
       popoverRef.current?.querySelector('[aria-selected="true"]')?.focus()
     }
   }, [open])
 
   const onKeyDown = event => {
-    if (event.key !== 'Escape' || !open) return
+    const action = escapeClose(event.key, open)
+    if (!action) return
     event.preventDefault()
-    close({ restore: true })
+    close(action)
   }
 
   const onBlur = event => {
-    if (open && !rootRef.current?.contains(event.relatedTarget)) {
-      close({ restore: false })
-    }
+    const action = blurClose(
+      open,
+      rootRef.current?.contains(event.relatedTarget)
+    )
+    if (action) close(action)
   }
 
   const group = CONNECT_GROUPS.find(entry => entry.value === groupValue)
@@ -238,7 +258,7 @@ export const ConnectMenu = () => {
         type='button'
         aria-haspopup='dialog'
         aria-expanded={open}
-        aria-controls={open ? POPOVER_ID : undefined}
+        aria-controls={popoverControl(open)}
         onClick={() => setOpen(value => !value)}
       >
         <LogoStack aria-hidden='true'>
@@ -284,7 +304,7 @@ export const ConnectMenu = () => {
         </Popover>
       )}
       <span aria-live='polite' css={visuallyHiddenCss}>
-        {copiedLabel(copied)}
+        {copiedAnnouncement(copied)}
       </span>
     </Root>
   )
