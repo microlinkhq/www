@@ -2,7 +2,7 @@ import Box from 'components/elements/Box'
 import Output, { PANEL_HEIGHT } from 'components/pages/home/output'
 import { SEARCH_EXAMPLE } from 'components/pages/home/catalog'
 import ServerTiming from 'components/patterns/ServerTiming/ServerTiming'
-import { transition, theme } from 'theme'
+import { space, transition, theme } from 'theme'
 import React from 'react'
 import styled, { keyframes } from 'styled-components'
 
@@ -28,18 +28,33 @@ const loadingSlide = keyframes`
 `
 
 const withoutProtocol = url => url.replace(/^https?:\/\//, '')
+export const TOOLBAR_HEIGHT = '57px'
+
+const DOCK_CLEARANCE = '64px'
+
+const PANEL_WITH_CHROME_HEIGHT = `calc(${PANEL_HEIGHT} + ${TOOLBAR_HEIGHT})`
+
 const Viewport = styled.div`
   ${theme({
     position: 'relative',
     overflow: 'hidden',
-    borderBottomLeftRadius: 5,
-    borderBottomRightRadius: 5
+    borderRadius: 5
   })};
 `
 
 const TabContent = styled.div`
   animation: ${fadeIn} ${transition.short};
-  ${theme({ minHeight: [null, null, PANEL_HEIGHT, PANEL_HEIGHT] })};
+  ${theme({
+    minHeight: [null, null, PANEL_WITH_CHROME_HEIGHT, PANEL_WITH_CHROME_HEIGHT]
+  })};
+
+  && > * {
+    ${theme({
+      pt: `calc(${TOOLBAR_HEIGHT} + ${space[3]})`,
+      pb: DOCK_CLEARANCE,
+      maxHeight: PANEL_WITH_CHROME_HEIGHT
+    })};
+  }
 
   ${reduceMotion} {
     animation: none;
@@ -51,8 +66,9 @@ const LoadingBar = styled.span`
   animation: ${loadingSlide} 1s ease-in-out infinite;
   ${theme({
     position: 'absolute',
-    top: 0,
+    top: TOOLBAR_HEIGHT,
     left: 0,
+    zIndex: 1,
     height: '2px',
     width: '25%'
   })};

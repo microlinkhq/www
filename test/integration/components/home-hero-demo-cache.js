@@ -161,8 +161,11 @@ describe('hero demo snapshot cache', () => {
     expect(output).toContain('const MEDIA_MAX_HEIGHT = 440')
     expect(output).toContain('export const PANEL_HEIGHT = ')
     expect(output).toContain('MEDIA_MAX_HEIGHT + STAGE_PADDING * 2')
+    expect(source).toMatch(
+      /const PANEL_WITH_CHROME_HEIGHT = `calc\(\$\{PANEL_HEIGHT\} \+ \$\{TOOLBAR_HEIGHT\}\)`/
+    )
     expect(source).toContain(
-      'minHeight: [null, null, PANEL_HEIGHT, PANEL_HEIGHT]'
+      'minHeight: [null, null, PANEL_WITH_CHROME_HEIGHT, PANEL_WITH_CHROME_HEIGHT]'
     )
     expect(source).not.toContain("'504px'")
     expect(output).not.toContain("'504px'")
@@ -170,14 +173,15 @@ describe('hero demo snapshot cache', () => {
 
   test('the initial request is seeded from the bundled snapshot', () => {
     expect(source).toContain(
-      "import screenshotSnapshot from '../../../../../static/data/hero-demo/screenshot.json'"
+      "import initialSnapshot from '../../../../../static/data/hero-demo/markdown.json'"
     )
+    expect(INITIAL_VERTICAL).toBe('markdown')
     expect(source).toContain(
-      'demoSnapshots.set(INITIAL_VERTICAL, Promise.resolve(screenshotSnapshot))'
+      'demoSnapshots.set(INITIAL_VERTICAL, Promise.resolve(initialSnapshot))'
     )
     expect(source).toContain('useState(INITIAL_REQ)')
     expect(source).toContain(
-      'screenshotSnapshot.apiUrl === loadingReq(INITIAL_SNAPSHOT).apiUrl'
+      'initialSnapshot.apiUrl === loadingReq(INITIAL_SNAPSHOT).apiUrl'
     )
   })
 

@@ -2,37 +2,13 @@ import { PRODUCTS } from 'components/pages/home/catalog'
 import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { parseServerTiming } from 'helpers/server-timing'
 import { headerRows } from 'helpers/response-headers'
-import { colors } from 'theme'
 import microlink from 'helpers/microlink'
 
-import screenshotSnapshot from '../../../../../static/data/hero-demo/screenshot.json'
+import initialSnapshot from '../../../../../static/data/hero-demo/markdown.json'
 
 import { CYCLE, derive } from './constants'
-import { VIOLET, ERROR, WARN } from './primitives'
 
 const { REQUEST_OPTS, INITIAL_VERTICAL, heroDemoPath } = heroDemoRequests
-
-const SUCCESS = colors.green8
-
-const fmtDuration = ms =>
-  ms >= 1000 ? `${(ms / 1000).toFixed(1)}s` : `${ms}ms`
-
-const requestStatus = req => {
-  if (req.status === 'loading') {
-    return { text: 'running…', color: VIOLET, live: true }
-  }
-  if (req.status === 'rate-limited') {
-    return { text: 'rate limited', color: WARN }
-  }
-  const took = req.elapsedMs != null ? ` in ${fmtDuration(req.elapsedMs)}` : ''
-  if (req.status === 'error') {
-    return { text: `error${took}`, color: ERROR }
-  }
-  return {
-    text: `${req.body?.status || 'success'}${took}`,
-    color: SUCCESS
-  }
-}
 
 const SHARE_QUERY_KEY = 'q'
 const SHARE_PRODUCT_KEY = 'product'
@@ -93,18 +69,17 @@ const snapshotReq = (snapshot, cached, elapsedMs) => ({
   elapsedMs
 })
 
-demoSnapshots.set(INITIAL_VERTICAL, Promise.resolve(screenshotSnapshot))
+demoSnapshots.set(INITIAL_VERTICAL, Promise.resolve(initialSnapshot))
 
 const INITIAL_SNAPSHOT = derive(CYCLE[0])
 
 const INITIAL_REQ =
   INITIAL_SNAPSHOT.vertical === INITIAL_VERTICAL &&
-  screenshotSnapshot.apiUrl === loadingReq(INITIAL_SNAPSHOT).apiUrl
-    ? snapshotReq(INITIAL_SNAPSHOT, screenshotSnapshot)
+  initialSnapshot.apiUrl === loadingReq(INITIAL_SNAPSHOT).apiUrl
+    ? snapshotReq(INITIAL_SNAPSHOT, initialSnapshot)
     : loadingReq(INITIAL_SNAPSHOT)
 
 export {
-  requestStatus,
   readSharedState,
   writeSharedState,
   loadingReq,

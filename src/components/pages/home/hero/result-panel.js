@@ -1,20 +1,21 @@
-import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import { trackEvent } from 'helpers/gtag'
-import { touchTargets, transition, theme } from 'theme'
+import { space, touchTargets, transition, theme } from 'theme'
 import React, { useEffect, useRef, useState } from 'react'
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 import {
   Copy as CopyIcon,
   Check as CheckIcon,
-  Globe as GlobeIcon
+  ExternalLink as ExternalLinkIcon
 } from 'lucide-react'
 
 import { INSTALL_COMMENT } from './constants'
-import { PanelStatus } from './status-line'
-import { ResultBody, requestView } from './result-body'
+import { ResultBody, TOOLBAR_HEIGHT, requestView } from './result-body'
 import { ResultTabs } from './tab-bar'
+
+const ACTION_SIZE = '32px'
+const ADDRESS_MAX_WIDTH = '640px'
 
 const HeaderAction = styled.button`
   cursor: pointer;
@@ -24,20 +25,71 @@ const HeaderAction = styled.button`
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    minWidth: [touchTargets.minHeight, '28px', '28px', '28px'],
-    height: '100%',
+    minWidth: [touchTargets.minHeight, ACTION_SIZE, ACTION_SIZE, ACTION_SIZE],
+    height: ACTION_SIZE,
     p: 0,
     border: 0,
     bg: 'transparent',
-    color: 'black50',
-    borderRadius: 2
+    color: 'black60',
+    borderRadius: 3
   })};
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      ${theme({ color: 'black' })};
+      ${theme({ color: 'black', bg: 'black05' })};
     }
   }
+`
+
+const frosted = css`
+  backdrop-filter: saturate(180%) blur(${space[2]});
+  -webkit-backdrop-filter: saturate(180%) blur(${space[2]});
+`
+
+const Toolbar = styled.div`
+  ${frosted}
+  ${theme({
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    left: 0,
+    zIndex: 20,
+    height: TOOLBAR_HEIGHT,
+    display: 'grid',
+    gridTemplateColumns: [
+      'minmax(0, 1fr) auto',
+      `1fr minmax(0, ${ADDRESS_MAX_WIDTH}) 1fr`,
+      `1fr minmax(0, ${ADDRESS_MAX_WIDTH}) 1fr`,
+      `1fr minmax(0, ${ADDRESS_MAX_WIDTH}) 1fr`
+    ],
+    alignItems: 'center',
+    columnGap: 2,
+    px: [2, 3, 3, 3],
+    bg: 'white80',
+    borderBottom: 1,
+    borderBottomColor: 'black05',
+    borderTopLeftRadius: 5,
+    borderTopRightRadius: 5
+  })};
+`
+
+const Stage = styled.div`
+  ${theme({ position: 'relative' })};
+`
+
+const TabsDock = styled.div`
+  ${frosted}
+  ${theme({
+    position: 'absolute',
+    right: [2, 3, 3, 3],
+    bottom: [2, 3, 3, 3],
+    zIndex: 2,
+    maxWidth: `calc(100% - ${space[3]})`,
+    overflowX: 'auto',
+    bg: 'white80',
+    borderRadius: 3,
+    boxShadow: '0 8px 24px -12px rgba(40, 10, 60, 0.35)'
+  })};
 `
 
 const Panel = styled.div`
@@ -54,6 +106,10 @@ const Panel = styled.div`
     textAlign: 'left',
     boxShadow: '0 24px 60px -40px rgba(40, 10, 60, 0.35)'
   })};
+`
+
+const OpenRequestLink = styled(HeaderAction)`
+  ${theme({ display: ['none', 'inline-flex', 'inline-flex', 'inline-flex'] })};
 `
 
 const jsValueText = value => {
@@ -105,7 +161,7 @@ const CopyResultButton = styled(HeaderAction)`
   }
 `
 
-const ResultHeader = React.memo(({ tab, setTab, req }) => {
+const ResultActions = React.memo(({ tab, req }) => {
   const { D, body } = req
   const { isLoading, hideTabs, snippet, snippetArg } = requestView(req)
   const canOpenRequest = !isLoading && D.vertical !== 'search'
@@ -129,63 +185,58 @@ const ResultHeader = React.memo(({ tab, setTab, req }) => {
 
   return (
     <Flex
-      css={theme({
-        alignItems: 'stretch',
-        minHeight: '36px',
-        bg: 'gray1',
-        borderBottom: 1,
-        borderBottomColor: 'black10',
-        borderTopLeftRadius: 5,
-        borderTopRightRadius: 5
-      })}
+      role='group'
+      aria-label='Result actions'
+      css={theme({ justifySelf: 'end', alignItems: 'center', gap: 1 })}
     >
-      <Box css={theme({ flex: 1, minWidth: 0 })}>
-        <ResultTabs tab={tab} setTab={setTab} />
-      </Box>
-      <Flex
-        role='group'
-        aria-label='Result actions'
-        css={theme({ alignItems: 'stretch', gap: 1, px: 2 })}
-      >
-        <PanelStatus req={req} />
-        {canOpenRequest && (
-          <HeaderAction
-            as='a'
-            href={req.apiUrl}
-            target='_blank'
-            rel='noopener noreferrer'
-            title='Open API request in browser'
-            aria-label='Open API request in browser'
-          >
-            <GlobeIcon size={16} aria-hidden='true' />
-          </HeaderAction>
-        )}
-        {!hideTabs && body && (
-          <CopyResultButton
-            type='button'
-            data-copied={copied}
-            title='Copy result'
-            aria-label='Copy result'
-            onClick={copyResult}
-          >
-            {copied
-              ? (
-                <CheckIcon size={16} aria-hidden='true' />
-                )
-              : (
-                <CopyIcon size={16} aria-hidden='true' />
-                )}
-          </CopyResultButton>
-        )}
-      </Flex>
+      {canOpenRequest && (
+        <OpenRequestLink
+          as='a'
+          href={req.apiUrl}
+          target='_blank'
+          rel='noopener noreferrer'
+          title='Open API request in browser'
+          aria-label='Open API request in browser'
+        >
+          <ExternalLinkIcon size={16} aria-hidden='true' />
+        </OpenRequestLink>
+      )}
+      {!hideTabs && body && (
+        <CopyResultButton
+          type='button'
+          data-copied={copied}
+          title='Copy result'
+          aria-label='Copy result'
+          onClick={copyResult}
+        >
+          {copied
+            ? (
+              <CheckIcon size={16} aria-hidden='true' />
+              )
+            : (
+              <CopyIcon size={16} aria-hidden='true' />
+              )}
+        </CopyResultButton>
+      )}
     </Flex>
   )
 })
 
+const ResultTabsDock = React.memo(({ tab, setTab }) => (
+  <TabsDock>
+    <ResultTabs tab={tab} setTab={setTab} />
+  </TabsDock>
+))
+
 export const ResultPanel = ({ tab, setTab, req, children }) => (
   <Panel>
-    <ResultHeader tab={tab} setTab={setTab} req={req} />
-    {children}
-    <ResultBody tab={tab} req={req} />
+    <Toolbar>
+      {children}
+      <ResultActions tab={tab} req={req} />
+    </Toolbar>
+    <Stage>
+      <ResultBody tab={tab} req={req} />
+      <ResultTabsDock tab={tab} setTab={setTab} />
+    </Stage>
   </Panel>
 )

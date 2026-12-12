@@ -39,8 +39,11 @@ import { useAttractCycle } from './use-attract-cycle'
 import { getBrandHostname, useDomainBrand } from './use-domain-brand'
 import { useMenuBehavior } from './use-menu-behavior'
 import { useRunRequest } from './use-run-request'
+import { useRunHistory } from './use-run-history'
 
 const { shortUrl, canonicalDemoUrl } = heroDemoRequests
+
+const INITIAL_ENTRY = { q: CYCLE[0], product: null }
 
 const useIsomorphicLayoutEffect =
   typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -156,6 +159,8 @@ const Hero = () => {
   }
 
   const runRequest = useRunRequest({ reqId, setReq })
+  const runHistory = useRunHistory(INITIAL_ENTRY)
+  const resetHistory = runHistory.reset
 
   useAttractCycle({ anim, sectionRef, setDText })
 
@@ -166,11 +171,12 @@ const Hero = () => {
     if (shared) {
       takeOver(shared.q)
       setDVert(shared.product)
+      resetHistory(shared.q, shared.product)
       runRequest(derive(shared.q, shared.product))
     } else if (INITIAL_REQ.status !== 'success') {
       runRequest(INITIAL_SNAPSHOT)
     }
-  }, [runRequest])
+  }, [runRequest, resetHistory])
 
   const D = useMemo(() => derive(dText, dVert), [dText, dVert])
   const canRun = dText.trim().length > 0 && req.status !== 'loading'
@@ -193,7 +199,22 @@ const Hero = () => {
     stopTyping()
     closeMenu()
     writeSharedState(dText, dVert)
+    runHistory.visit(dText, dVert)
     runRequest(D)
+  }
+
+  const navigate = offset => {
+    const entry = runHistory.step(offset)
+    if (!entry) return
+    trackEvent('hero navigate history', {
+      direction: offset < 0 ? 'back' : 'forward'
+    })
+    stopTyping()
+    closeMenu()
+    takeOver(entry.q)
+    setDVert(entry.product)
+    writeSharedState(entry.q, entry.product)
+    runRequest(derive(entry.q, entry.product))
   }
 
   const onEditorInput = () => {
@@ -253,6 +274,7 @@ const Hero = () => {
     closeMenu()
     if (chipRef.current) chipRef.current.focus()
     writeSharedState(prompt, k)
+    runHistory.visit(prompt, k)
     runRequest(derive(prompt, k))
   }
 
@@ -321,6 +343,10 @@ const Hero = () => {
             toggleMenu={toggleMenu}
             onMenuKeyDown={onMenuKeyDown}
             pickVertical={pickVertical}
+            navIndex={runHistory.index}
+            navStack={runHistory.entries}
+            handleBack={() => navigate(-1)}
+            handleForward={() => navigate(1)}
           />
         </ResultPanel>
 

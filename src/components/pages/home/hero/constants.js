@@ -246,13 +246,13 @@ const promptFor = vertical =>
   `${PROMPTS[vertical]} of ${shortUrl(DEFAULT_URLS[vertical])}`
 
 const CYCLE = [
+  'markdown',
   'screenshot',
   'pdf',
   'lighthouse',
   'technologies',
   'text',
   'function',
-  'markdown',
   'logo'
 ].map(promptFor)
 

@@ -13,24 +13,31 @@ const resultBody = read('result-body.js')
 const composerMarkup = composer.slice(composer.indexOf('<Composer>'))
 
 describe('home hero demo stays compact', () => {
-  test('picker, editor and run button share one composer row', () => {
+  test('picker, editor and reload share one address field', () => {
     const picker = composerMarkup.indexOf('<PickerSlot>')
     const editor = composerMarkup.indexOf('<ComposerEditor')
-    const run = composerMarkup.indexOf('<RunButton')
+    const reload = composerMarkup.indexOf('<ReloadButton')
     expect(picker).toBeGreaterThan(-1)
     expect(picker).toBeLessThan(editor)
-    expect(editor).toBeLessThan(run)
+    expect(editor).toBeLessThan(reload)
     expect(composerMarkup).not.toContain('<Flex')
   })
 
-  test('there is no example chip row and no standalone status line', () => {
-    expect(hero).not.toContain('ExampleChips')
-    expect(hero).not.toContain('StatusLine')
-    expect(fs.existsSync(path.join(heroDir, 'example-chips.js'))).toBe(false)
+  test('the address bar has back and forward and no featured run button', () => {
+    expect(composer).toContain('<NavButtons')
+    expect(composer.indexOf('<NavButtons')).toBeLessThan(
+      composer.indexOf('<Composer>')
+    )
+    expect(composer).not.toContain("variant: 'featured'")
+    expect(composer).not.toContain('components/elements/Button/Button')
   })
 
-  test('the request status lives in the result panel header', () => {
-    expect(resultPanel).toContain('<PanelStatus req={req} />')
+  test('there is no example chip row and no request status copy', () => {
+    expect(hero).not.toContain('ExampleChips')
+    expect(hero).not.toContain('StatusLine')
+    expect(resultPanel).not.toContain('PanelStatus')
+    expect(fs.existsSync(path.join(heroDir, 'example-chips.js'))).toBe(false)
+    expect(fs.existsSync(path.join(heroDir, 'status-line.js'))).toBe(false)
   })
 
   test('the composer is the address bar of the result browser', () => {
@@ -42,21 +49,27 @@ describe('home hero demo stays compact', () => {
     expect(panel).toBeGreaterThan(-1)
     expect(panel).toBeLessThan(composerAt)
     expect(composerAt).toBeLessThan(panelEnd)
-    expect(composer.indexOf('<AddressRow>')).toBeLessThan(
-      composer.indexOf('<Composer>')
-    )
   })
 
-  test('tabs sit above the address bar and the output below it', () => {
+  test('the toolbar holds the address bar and the tabs float over the output', () => {
     const shell = resultPanel.slice(
       resultPanel.indexOf('export const ResultPanel')
     )
-    const header = shell.indexOf('<ResultHeader')
+    const toolbar = shell.indexOf('<Toolbar>')
     const address = shell.indexOf('{children}')
+    const actions = shell.indexOf('<ResultActions')
+    const stage = shell.indexOf('<Stage>')
     const body = shell.indexOf('<ResultBody')
-    expect(header).toBeGreaterThan(-1)
-    expect(header).toBeLessThan(address)
-    expect(address).toBeLessThan(body)
+    const tabs = shell.indexOf('<ResultTabsDock')
+    expect(toolbar).toBeGreaterThan(-1)
+    expect(toolbar).toBeLessThan(address)
+    expect(address).toBeLessThan(actions)
+    expect(actions).toBeLessThan(stage)
+    expect(stage).toBeLessThan(body)
+    expect(body).toBeLessThan(tabs)
+    expect(resultPanel).toMatch(
+      /const TabsDock = styled\.div`[\s\S]*?position: 'absolute',\s*right:[\s\S]*?bottom:/
+    )
   })
 
   test('the panel lets the product menu overflow and clips only the output', () => {
@@ -67,6 +80,20 @@ describe('home hero demo stays compact', () => {
     expect(panelStyles).not.toContain('overflow')
     expect(resultBody).toMatch(
       /const Viewport = styled\.div`[\s\S]*?overflow: 'hidden'/
+    )
+  })
+
+  test('the output scrolls under the frosted top bar and tab dock', () => {
+    const toolbar = resultPanel.slice(
+      resultPanel.indexOf('const Toolbar = styled'),
+      resultPanel.indexOf('const TabsDock = styled')
+    )
+    expect(toolbar).toMatch(/\$\{frosted\}/)
+    expect(toolbar).toMatch(/position: 'absolute',\s*top: 0/)
+    expect(toolbar).toContain('height: TOOLBAR_HEIGHT')
+    expect(resultPanel).toMatch(/const TabsDock = styled\.div`\s*\$\{frosted\}/)
+    expect(resultBody).toMatch(
+      /&& > \* \{[\s\S]*?pt: `calc\(\$\{TOOLBAR_HEIGHT\}[\s\S]*?pb: DOCK_CLEARANCE/
     )
   })
 })

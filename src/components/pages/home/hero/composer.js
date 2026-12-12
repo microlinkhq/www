@@ -1,16 +1,18 @@
-import { Button } from 'components/elements/Button/Button'
 import { blink } from 'components/keyframes'
+import { NavButtons } from 'components/patterns/BrowserToolbar/NavButtons'
+import { RotateCw } from 'lucide-react'
 import { transition, theme, colors } from 'theme'
 import { rgba } from 'polished'
 import React from 'react'
-import styled, { css } from 'styled-components'
+import styled, { css, keyframes } from 'styled-components'
 
 import { brandVars, composerHtml } from './composer-html'
 import { GlyphBadge, VertGlyph, reduceMotion } from './primitives'
 import { VerticalMenu } from './vertical-menu'
 
-const RUN_BUTTON_PADDING = '12px'
 const CONTROL_RADIUS = '10px'
+const PICKER_RADIUS = '8px'
+const RELOAD_SIZE = '32px'
 const EDITOR_LINE_HEIGHT = '30px'
 const CHIP_HEIGHT = '28px'
 const CHIP_ICON_SIZE = '18px'
@@ -19,36 +21,34 @@ const GLOBE_ICON = `url("data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${colors.gray6}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`
 )}")`
 
+const spin = keyframes`
+  to { transform: rotate(360deg) }
+`
+
 const composerFocus = css`
   ${theme({
+    bg: 'white',
     borderColor: rgba(colors.grape7, 0.45),
     boxShadow: `0 0 6px 3px ${rgba(colors.grape7, 0.14)}`
   })};
 `
 
-const AddressRow = styled.div`
-  ${theme({
-    position: 'relative',
-    zIndex: 20,
-    p: 2,
-    bg: 'white',
-    borderBottom: 1,
-    borderBottomColor: 'black05'
-  })};
-`
-
 const Composer = styled.div`
-  transition: border-color ${transition.short}, box-shadow ${transition.short};
+  transition: background-color ${transition.short},
+    border-color ${transition.short}, box-shadow ${transition.short};
   ${theme({
     position: 'relative',
     display: 'flex',
     alignItems: 'center',
-    gap: 2,
-    bg: 'white',
+    gap: 1,
+    width: '100%',
+    minWidth: 0,
+    bg: 'gray1',
     border: 1,
-    borderColor: 'gray2',
-    borderRadius: '16px',
-    p: 2,
+    borderColor: 'transparent',
+    borderRadius: CONTROL_RADIUS,
+    px: 1,
+    py: '2px',
     boxShadow: `0 0 6px 0 ${rgba(colors.grape7, 0)}`,
     textAlign: 'left'
   })};
@@ -74,10 +74,10 @@ const ComposerEditor = styled.div`
     flex: 1,
     minWidth: 0,
     fontFamily: 'sans',
-    fontSize: ['16px', '16px', '18px', '18px'],
+    fontSize: '16px',
     lineHeight: EDITOR_LINE_HEIGHT,
     color: 'black',
-    py: 1,
+    py: 0,
     px: 1,
     whiteSpace: 'pre',
     overflowX: 'auto',
@@ -240,23 +240,29 @@ const VertChip = styled.button`
   cursor: pointer;
   font: inherit;
   color: inherit;
-  border: 1px solid ${props => props.$border};
-  transition: transform ${transition.short};
+  touch-action: manipulation;
+  transition: background-color ${transition.short};
   ${theme({
     display: 'inline-flex',
     alignItems: 'center',
-    gap: 2,
+    gap: 1,
     flexShrink: 0,
-    textAlign: 'left',
-    bg: 'white',
-    borderRadius: CONTROL_RADIUS,
-    py: '5px',
-    pr: '9px',
-    pl: '6px'
+    border: 0,
+    bg: 'transparent',
+    borderRadius: PICKER_RADIUS,
+    py: '3px',
+    pr: '6px',
+    pl: '4px'
   })};
 
-  &:active {
-    transform: scale(0.98);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      ${theme({ bg: 'black05' })};
+    }
+  }
+
+  &[aria-expanded='true'] {
+    ${theme({ bg: 'black05' })};
   }
 `
 
@@ -264,24 +270,52 @@ const PickerSlot = styled.div`
   ${theme({ flex: 'none', display: 'flex' })};
 `
 
-const PickerLabel = styled.span`
-  ${theme({
-    display: ['none', 'inline', 'inline', 'inline'],
-    fontSize: 0,
-    fontWeight: 'bold',
-    color: 'black'
-  })};
+const NavSlot = styled.div`
+  ${theme({ display: ['none', 'flex', 'flex', 'flex'], justifySelf: 'start' })};
 `
 
-const RunButton = styled(Button).attrs({ variant: 'featured' })`
+const ReloadButton = styled.button`
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color ${transition.short}, background-color ${transition.short};
   ${theme({
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    px: RUN_BUTTON_PADDING,
-    flexShrink: 0
+    flexShrink: 0,
+    width: ['44px', RELOAD_SIZE, RELOAD_SIZE, RELOAD_SIZE],
+    height: RELOAD_SIZE,
+    p: 0,
+    border: 0,
+    borderRadius: PICKER_RADIUS,
+    bg: 'transparent',
+    color: 'black60'
   })};
-  --button-radius: ${CONTROL_RADIUS};
+
+  @media (hover: hover) and (pointer: fine) {
+    &:not(:disabled):hover {
+      ${theme({ bg: 'black05', color: 'black' })};
+    }
+  }
+
+  &:disabled {
+    cursor: default;
+    ${theme({ color: 'black20' })};
+  }
+
+  &[aria-busy='true'] {
+    ${theme({ color: 'secondary' })};
+  }
+
+  &[aria-busy='true'] svg {
+    animation: ${spin} 900ms linear infinite;
+  }
+
+  ${reduceMotion} {
+    &[aria-busy='true'] svg {
+      animation: none;
+    }
+  }
 `
 
 export const HeroComposer = ({
@@ -305,15 +339,26 @@ export const HeroComposer = ({
   stopTyping,
   toggleMenu,
   onMenuKeyDown,
-  pickVertical
+  pickVertical,
+  navIndex,
+  navStack,
+  handleBack,
+  handleForward
 }) => (
-  <AddressRow>
+  <>
+    <NavSlot>
+      <NavButtons
+        navIndex={navIndex}
+        navStack={navStack}
+        handleBack={handleBack}
+        handleForward={handleForward}
+      />
+    </NavSlot>
     <Composer>
       <PickerSlot>
         <VertChip
           ref={chipRef}
           type='button'
-          $border={D.vertBorder}
           aria-haspopup='true'
           aria-expanded={menuVisible}
           aria-label={`Product: ${D.label}. Change product`}
@@ -326,7 +371,6 @@ export const HeroComposer = ({
           <GlyphBadge css={theme({ width: '24px', height: '24px' })}>
             <VertGlyph vertical={D.vertical} size={15} />
           </GlyphBadge>
-          <PickerLabel>{D.label}</PickerLabel>
           <svg
             width='14'
             height='14'
@@ -393,27 +437,16 @@ export const HeroComposer = ({
           })
         }}
       />
-      <RunButton
+      <ReloadButton
         type='button'
         aria-label='Run'
-        loading={req.status === 'loading'}
+        title='Run'
+        aria-busy={req.status === 'loading'}
         onClick={handleRun}
         disabled={!canRun}
       >
-        <svg
-          width='20'
-          height='20'
-          viewBox='0 0 24 24'
-          fill='none'
-          stroke='currentColor'
-          strokeWidth='2.4'
-          strokeLinecap='round'
-          strokeLinejoin='round'
-          aria-hidden='true'
-        >
-          <path d='M5 12h14M13 6l6 6-6 6' />
-        </svg>
-      </RunButton>
+        <RotateCw size={16} strokeWidth={2.2} aria-hidden='true' />
+      </ReloadButton>
     </Composer>
-  </AddressRow>
+  </>
 )

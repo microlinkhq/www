@@ -70,18 +70,22 @@ describe('home hero prompts', () => {
 
   test('every typing-cycle sentence parses to the intended vertical', () => {
     const want = [
+      'markdown',
       'screenshot',
       'pdf',
       'lighthouse',
       'technologies',
       'text',
       'function',
-      'markdown',
       'logo'
     ]
     CYCLE.forEach((text, i) => {
       expect(parseLocal(text).vertical).toBe(want[i])
     })
+  })
+
+  test('the main example gets markdown', () => {
+    expect(CYCLE[0]).toMatch(/^get markdown of /)
   })
 
   test('composer renders the URL as an atomic chip in a contenteditable', () => {
