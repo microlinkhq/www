@@ -1,5 +1,7 @@
 import skills from '../../data/skills.json'
 
+import { productSkillRank } from './product-skills.js'
+
 export const SKILLS_PAGE_URL = 'https://microlink.io/skills'
 export const SKILLS_REPO_URL = 'https://github.com/microlinkhq/skills'
 
@@ -111,7 +113,11 @@ export const enrichedSkills = skills
     summary: getBaseDescription(skill.description) || skill.description,
     bestFor: getBestFor(skill.description)
   }))
-  .sort((left, right) => left.name.localeCompare(right.name))
+  .sort(
+    (left, right) =>
+      productSkillRank(left.name) - productSkillRank(right.name) ||
+      left.name.localeCompare(right.name)
+  )
 
 const tokenize = value =>
   value

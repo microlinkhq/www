@@ -35,13 +35,14 @@
     {
       "identifier": "urn:air:microlink.io:skills:index",
       "displayName": "Microlink agent skills",
-      "description": "Agent skills for Microlink API, Microlink MCP, browserless, metascraper, and related open source tools.",
+      "description": "Agent skills for Microlink products. Start with the microlink skill: screenshots, PDFs, URL to Markdown, metadata, and JavaScript rendering over the SDK, CLI, HTTP, or MCP.",
       "type": "application/json",
       "url": "https://microlink.io/.well-known/agent-skills/index.json",
       "representativeQueries": [
         "agent skill for taking screenshots with Microlink",
         "how should an agent call Microlink API",
-        "skill for headless Chrome automation with browserless"
+        "agent skill to convert a URL to Markdown",
+        "skill for visual regression diffs between two URLs"
       ]
     },
     {
