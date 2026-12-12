@@ -12,6 +12,7 @@ import {
   SKILL_INSTALL_COMMAND
 } from '../../../../../../src/helpers/agent-setup'
 import { INSTALL_COMMAND } from '../../../../../../src/helpers/install-command'
+import { SEARCH_EXAMPLE } from '../../../../../../src/components/pages/home/catalog'
 import { renderMarkup } from '../../../../../utils/render-markup'
 
 const D = {
@@ -37,6 +38,17 @@ describe('hero agent connect', () => {
     const prompt = commandOf('prompt')
     expect(prompt).toContain('capture a screenshot of https://example.com')
     expect(prompt).toContain('Microlink MCP server')
+  })
+
+  test('a search prompt uses the bundled Google query, not the page URL', () => {
+    const prompt = AGENT_METHODS.find(
+      option => option.value === 'prompt'
+    ).command({
+      vertical: 'search',
+      fullUrl: 'https://example.com'
+    })
+    expect(prompt).toContain(`search Google for "${SEARCH_EXAMPLE.query}"`)
+    expect(prompt).not.toContain('https://example.com')
   })
 
   test('setup commands come from the shared helpers', () => {

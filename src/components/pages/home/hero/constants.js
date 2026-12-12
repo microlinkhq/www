@@ -3,7 +3,7 @@ import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { colors } from 'theme'
 import { rgba } from 'polished'
 
-const { FN_SNIPPET, REQUEST_OPTS, SNAPSHOT_URLS, shortUrl, canonicalDemoUrl } =
+const { FN_SNIPPET, REQUEST_OPTS, shortUrl, canonicalDemoUrl } =
   heroDemoRequests
 
 const AGENT_TASK = {
@@ -247,9 +247,6 @@ const promptFor = vertical =>
     ? `${PROMPTS.search} for ${SEARCH_EXAMPLE.query}`
     : `${PROMPTS[vertical]} of ${shortUrl(DEFAULT_URLS[vertical])}`
 
-const hasBundledResult = vertical =>
-  vertical === 'search' || Boolean(SNAPSHOT_URLS[vertical])
-
 const CYCLE = [
   'markdown',
   'screenshot',
@@ -258,9 +255,7 @@ const CYCLE = [
   'search',
   'function',
   'logo'
-]
-  .filter(hasBundledResult)
-  .map(promptFor)
+].map(promptFor)
 
 const VERT_BORDER_ACTIVE = rgba(colors.grape7, 0.45)
 

@@ -88,6 +88,7 @@ test('the hero ignores a step that does not move', () => {
   )
   const step = source.slice(source.indexOf('const step = offset'))
   expect(step).toContain('stepHistory(history, offset)')
+  expect(step).toContain('if (!next) return null')
   expect(step.indexOf('if (!next) return null')).toBeLessThan(
     step.indexOf('setHistory(next)')
   )
