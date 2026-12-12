@@ -110,12 +110,9 @@ describe('hero connect menu', () => {
     expect(claude).toContain('rel="noopener noreferrer"')
     expect(claude).toContain('href="https://claude.ai/new?q=')
 
+    const grokClient = clientOf('chat', 'grok-bot')
     const grok = renderMarkup(
-      <ClientRow
-        client={clientOf('chat', 'grok-bot')}
-        copied={null}
-        copy={() => {}}
-      />
+      <ClientRow client={grokClient} copied={null} copy={() => {}} />
     )
     expect(grok).toContain('<button')
     expect(grok).not.toContain('href=')
@@ -123,10 +120,10 @@ describe('hero connect menu', () => {
     expect(grok).not.toContain('Copied')
 
     const copied = renderMarkup(
-      <ClientRow client={grok} copied={grok.id} copy={() => {}} />
+      <ClientRow client={grokClient} copied={grokClient.id} copy={() => {}} />
     )
     const other = renderMarkup(
-      <ClientRow client={grok} copied='claude-code' copy={() => {}} />
+      <ClientRow client={grokClient} copied='claude-code' copy={() => {}} />
     )
     expect(copied).toContain('Copied')
     expect(other).not.toContain('Copied')
@@ -177,11 +174,30 @@ describe('hero connect menu', () => {
   })
 
   test('leaving an open menu closes it, staying inside or leaving a closed menu does not', () => {
-    expect(blurClose(true, false)).toEqual({ restore: false })
-    expect(blurClose(true, true)).toBeNull()
-    expect(blurClose(false, false)).toBeNull()
+    const outside = { getAttribute: () => null }
+    const inside = { getAttribute: () => null }
+    const fallback = {
+      getAttribute: name => (name === 'data-copy-fallback' ? '' : null)
+    }
+    const contains = node => node === inside
+    expect(blurClose({ open: true, target: outside, contains })).toEqual({
+      restore: false
+    })
+    expect(blurClose({ open: true, target: inside, contains })).toBeNull()
+    expect(blurClose({ open: false, target: outside, contains })).toBeNull()
+    expect(blurClose({ open: true, target: null, contains })).toBeNull()
+    expect(blurClose({ open: true, target: fallback, contains })).toBeNull()
     expect(focusesPanel(true)).toBe(true)
     expect(focusesPanel(false)).toBe(false)
+    const menu = fs.readFileSync(
+      path.join(
+        process.cwd(),
+        'src/components/pages/home/hero/connect-menu.js'
+      ),
+      'utf8'
+    )
+    expect(menu).toContain('target: event.relatedTarget')
+    expect(menu).toContain("getAttribute('data-copy-fallback')")
   })
 
   test('the trigger points at the popover only while it is open', () => {

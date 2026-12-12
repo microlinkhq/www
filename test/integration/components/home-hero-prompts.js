@@ -119,6 +119,29 @@ describe('home hero prompts', () => {
     expect(CYCLE[0]).toMatch(/^get markdown of /)
   })
 
+  test('a product phrase matches its own case and word boundaries', () => {
+    expect(parseLocal('get HTML of example.com').vertical).toBe('html')
+    expect(parseLocal('get html of example.com').vertical).toBe('html')
+    expect(parseLocal('get HTML for a screenshot').vertical).toBe('html')
+    expect(parseLocal('generate PDF of example.com').vertical).toBe('pdf')
+    expect(parseLocal('generate PDF of the screenshot').vertical).toBe('pdf')
+    expect(parseLocal('search the web for a screenshot').vertical).toBe(
+      'search'
+    )
+    expect(parseLocal('screenshot via search the web').vertical).toBe('search')
+    expect(parseLocal('research the web').vertical).toBe('screenshot')
+    expect(parseLocal('research the web for open graph tags').vertical).toBe(
+      'metadata'
+    )
+    expect(
+      parseLocal('research the web for open graph, then search the web')
+        .vertical
+    ).toBe('search')
+    expect(parseLocal('search the webextra for screenshots').vertical).toBe(
+      'screenshot'
+    )
+  })
+
   test('a keyword that is not a typed phrase still picks that product', () => {
     expect(parseLocal('pdf of example.com').vertical).toBe('pdf')
   })

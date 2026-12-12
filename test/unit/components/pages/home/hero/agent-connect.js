@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
@@ -69,6 +71,21 @@ describe('hero agent connect', () => {
     expect(html).toContain('id="hero-agent-panel-prompt"')
     expect(html).toContain('aria-selected="true"')
     expect(html).toContain('aria-label="Copy Prompt for the Screenshot API"')
+  })
+
+  test('the copied color wins over hover', () => {
+    const source = fs.readFileSync(
+      path.join(
+        process.cwd(),
+        'src/components/pages/home/hero/agent-connect.js'
+      ),
+      'utf8'
+    )
+    const hover = source.indexOf('&:hover')
+    const copied = source.indexOf("&[data-copied='true']")
+    expect(source).toContain('&:hover')
+    expect(source).toContain("&[data-copied='true']:hover")
+    expect(copied).toBeGreaterThan(hover)
   })
 
   test('shows only the first line of the prompt, the copy carries all of it', () => {

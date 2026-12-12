@@ -197,6 +197,20 @@ const PROMPT_VERTICALS = Object.keys(PROMPTS)
 const keywordVertical = text =>
   (PARSE_RULES.find(([, rule]) => rule.test(text)) || ['screenshot'])[0]
 
+const hasPhrase = (text, phrase) => {
+  const needle = phrase.toLowerCase()
+  let from = 0
+  while (from <= text.length) {
+    const at = text.indexOf(needle, from)
+    if (at < 0) return false
+    const before = at === 0 || /\W/.test(text[at - 1])
+    const end = at + needle.length
+    const after = end === text.length || /\W/.test(text[end])
+    if (before && after) return true
+    from = at + 1
+  }
+}
+
 const parseLocal = text => {
   const src = text || ''
   const m =
@@ -210,7 +224,8 @@ const parseLocal = text => {
   }
   const t = (raw ? src.replace(raw, ' ') : src).toLowerCase()
   const vertical =
-    PROMPT_VERTICALS.find(key => t.includes(PROMPTS[key])) || keywordVertical(t)
+    PROMPT_VERTICALS.find(key => hasPhrase(t, PROMPTS[key])) ||
+    keywordVertical(t)
   return { vertical, url, raw, hasUrl: !!url }
 }
 

@@ -18,6 +18,7 @@ describe('hero copy result', () => {
     expect(source).toContain("aria-label='Copy result'")
     expect(source).toContain('copyPayload(req, tab, snippet, snippetArg)')
     expect(source).toContain("trackEvent('hero copy result'")
+    expect(source).toContain("&[data-copied='true']:hover")
   })
 
   const API_URL = 'https://api.microlink.io/?url=x'

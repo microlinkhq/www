@@ -124,7 +124,8 @@ const copyPayload = (req, tab, snippet, snippetArg) =>
   `// ${req.apiUrl}\n${copyBody(req, tab, snippet, snippetArg)}`
 
 const CopyResultButton = styled(HeaderAction)`
-  &[data-copied='true'] {
+  &[data-copied='true'],
+  &[data-copied='true']:hover {
     ${theme({ color: 'green8' })};
   }
 `

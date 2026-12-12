@@ -194,8 +194,16 @@ export const outsideClose = inside => (inside ? null : { restore: false })
 export const escapeClose = (key, open) =>
   key === 'Escape' && open ? { restore: true } : null
 
-export const blurClose = (open, inside) =>
-  open && !inside ? { restore: false } : null
+const isCopyFallback = target =>
+  typeof target.getAttribute === 'function' &&
+  target.getAttribute('data-copy-fallback') != null
+
+export const blurClose = ({ open, target, contains }) => {
+  if (!open || target == null) return null
+  if (isCopyFallback(target)) return null
+  if (contains(target)) return null
+  return { restore: false }
+}
 
 export const focusesTrigger = restore => Boolean(restore)
 
@@ -244,10 +252,11 @@ export const ConnectMenu = () => {
   }
 
   const onBlur = event => {
-    const action = blurClose(
+    const action = blurClose({
       open,
-      rootRef.current?.contains(event.relatedTarget)
-    )
+      target: event.relatedTarget,
+      contains: node => Boolean(rootRef.current?.contains(node))
+    })
     if (action) close(action)
   }
 

@@ -3,15 +3,23 @@ import { afterEach, expect, test, vi } from 'vitest'
 import { copyText, whenCopied } from '../../../src/helpers/copy-text'
 
 const textareaDocument = copied => {
+  const previous = { focus: vi.fn() }
+  const textarea = {
+    style: {},
+    attributes: {},
+    setAttribute (name, value) {
+      this.attributes[name] = value
+    },
+    focus: vi.fn(),
+    select () {}
+  }
   const body = { appendChild: vi.fn(), removeChild: vi.fn() }
   return {
     body,
-    createElement: () => ({
-      style: {},
-      setAttribute () {},
-      focus () {},
-      select () {}
-    }),
+    activeElement: previous,
+    previous,
+    textarea,
+    createElement: () => textarea,
     execCommand: vi.fn(() => copied)
   }
 }
@@ -34,6 +42,18 @@ test('falls back to a textarea when the clipboard API rejects', async () => {
   expect(await copyText('hello')).toBe(true)
   expect(document.execCommand).toHaveBeenCalledWith('copy')
   expect(document.body.removeChild).toHaveBeenCalled()
+  expect(document.textarea.attributes['data-copy-fallback']).toBe('')
+  expect(document.previous.focus).toHaveBeenCalled()
+})
+
+test('a missing focus target still reports the copy', async () => {
+  vi.stubGlobal('navigator', {
+    clipboard: { writeText: async () => Promise.reject(new Error('denied')) }
+  })
+  const document = textareaDocument(true)
+  document.activeElement = null
+  vi.stubGlobal('document', document)
+  expect(await copyText('hello')).toBe(true)
 })
 
 test('reports failure when nothing can copy', async () => {

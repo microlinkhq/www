@@ -136,14 +136,15 @@ const CopyButton = styled.button`
     borderRadius: 2
   })};
 
-  &[data-copied='true'] {
-    ${theme({ color: 'green8', borderColor: 'green8' })};
-  }
-
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       ${theme({ color: 'black', borderColor: 'black20' })};
     }
+  }
+
+  &[data-copied='true'],
+  &[data-copied='true']:hover {
+    ${theme({ color: 'green8', borderColor: 'green8' })};
   }
   &:focus-visible {
     outline: none;
