@@ -51,13 +51,13 @@ const hideFailedLogo = event => {
   event.currentTarget.dataset.failed = 'true'
 }
 
-const ClientLogo = ({ domain, size }) => (
+const ClientLogo = ({ domain, logo, size }) => (
   <Logo
     alt=''
     width={size}
     height={size}
     decoding='async'
-    src={unavatarDomainUrl(domain)}
+    src={logo || unavatarDomainUrl(domain)}
     onError={hideFailedLogo}
   />
 )
@@ -112,7 +112,11 @@ const ClientRow = ({ client, copied, copy }) => {
         aria-label={`${client.label}: ${client.description}`}
         onClick={() => trackOpen(client)}
       >
-        <ClientLogo domain={client.domain} size={ROW_LOGO_SIZE} />
+        <ClientLogo
+          domain={client.domain}
+          logo={client.logo}
+          size={ROW_LOGO_SIZE}
+        />
         <RowText>
           {client.label}
           <RowDescription>{client.description}</RowDescription>
@@ -131,7 +135,11 @@ const ClientRow = ({ client, copied, copy }) => {
       aria-label={`${client.label}: copy ${client.copies}`}
       onClick={() => copy(client)}
     >
-      <ClientLogo domain={client.domain} size={ROW_LOGO_SIZE} />
+      <ClientLogo
+        domain={client.domain}
+        logo={client.logo}
+        size={ROW_LOGO_SIZE}
+      />
       <RowText>
         {client.label}
         <RowDescription>{client.description}</RowDescription>

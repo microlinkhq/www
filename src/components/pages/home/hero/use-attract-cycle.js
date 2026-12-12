@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 import { CYCLE } from './constants'
 import { readSharedState } from './requests'
 
-export const useAttractCycle = ({ anim, sectionRef, setDText }) => {
+export const useAttractCycle = ({ anim, sectionRef, setDText, onTyped }) => {
   useEffect(() => {
     if (readSharedState() || prefersReducedMotion()) {
       return undefined
@@ -42,6 +42,7 @@ export const useAttractCycle = ({ anim, sectionRef, setDText }) => {
         return
       }
       a.phase = 'pause'
+      onTyped(target)
       a.timer = setTimeout(tick, 2600)
     }
     const syncActivity = () => {
@@ -68,5 +69,5 @@ export const useAttractCycle = ({ anim, sectionRef, setDText }) => {
       unsubscribeMenu()
       if (observer) observer.disconnect()
     }
-  }, [anim, sectionRef, setDText])
+  }, [anim, sectionRef, setDText, onTyped])
 }

@@ -41,8 +41,8 @@ describe('home hero demo stays compact', () => {
   })
 
   test('the composer is the address bar of the result browser', () => {
-    const panel = hero.indexOf(
-      '<ResultPanel tab={dTab} setTab={setDTab} req={req}>'
+    const panel = hero.search(
+      /<ResultPanel\s+tab=\{dTab\}\s+setTab=\{setDTab\}\s+req=\{req\}/
     )
     const composerAt = hero.indexOf('<HeroComposer')
     const panelEnd = hero.indexOf('</ResultPanel>')
@@ -94,6 +94,13 @@ describe('home hero demo stays compact', () => {
     expect(resultPanel).toMatch(/const TabsDock = styled\.div`\s*\$\{frosted\}/)
     expect(resultBody).toMatch(
       /&& > \* \{[\s\S]*?pt: `calc\(\$\{TOOLBAR_HEIGHT\}[\s\S]*?pb: DOCK_CLEARANCE/
+    )
+  })
+
+  test('embedded frames like the PDF viewer fill the panel under the top bar', () => {
+    expect(resultBody).toContain("display: 'flow-root'")
+    expect(resultBody).toMatch(
+      /&& > iframe \{[\s\S]*?p: 0,[\s\S]*?mt: TOOLBAR_HEIGHT,[\s\S]*?height: PANEL_HEIGHT/
     )
   })
 })

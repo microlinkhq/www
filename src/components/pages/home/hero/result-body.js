@@ -45,6 +45,7 @@ const Viewport = styled.div`
 const TabContent = styled.div`
   animation: ${fadeIn} ${transition.short};
   ${theme({
+    display: 'flow-root',
     minHeight: [null, null, PANEL_WITH_CHROME_HEIGHT, PANEL_WITH_CHROME_HEIGHT]
   })};
 
@@ -53,6 +54,15 @@ const TabContent = styled.div`
       pt: `calc(${TOOLBAR_HEIGHT} + ${space[3]})`,
       pb: DOCK_CLEARANCE,
       maxHeight: PANEL_WITH_CHROME_HEIGHT
+    })};
+  }
+
+  && > iframe {
+    ${theme({
+      p: 0,
+      mt: TOOLBAR_HEIGHT,
+      height: PANEL_HEIGHT,
+      maxHeight: 'none'
     })};
   }
 

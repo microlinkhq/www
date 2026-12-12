@@ -77,6 +77,26 @@ const Stage = styled.div`
   ${theme({ position: 'relative' })};
 `
 
+const STALE_BLUR = space[1]
+
+const Veil = styled.div`
+  backdrop-filter: blur(${STALE_BLUR});
+  -webkit-backdrop-filter: blur(${STALE_BLUR});
+  transition: opacity ${transition.medium};
+  ${theme({
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    zIndex: 1,
+    bg: 'white30',
+    borderRadius: 5,
+    pointerEvents: 'none'
+  })};
+  opacity: ${({ $visible }) => ($visible ? 1 : 0)};
+`
+
 const TabsDock = styled.div`
   ${frosted}
   ${theme({
@@ -228,7 +248,7 @@ const ResultTabsDock = React.memo(({ tab, setTab }) => (
   </TabsDock>
 ))
 
-export const ResultPanel = ({ tab, setTab, req, children }) => (
+export const ResultPanel = ({ tab, setTab, req, stale, children }) => (
   <Panel>
     <Toolbar>
       {children}
@@ -236,6 +256,7 @@ export const ResultPanel = ({ tab, setTab, req, children }) => (
     </Toolbar>
     <Stage>
       <ResultBody tab={tab} req={req} />
+      <Veil $visible={stale} aria-hidden='true' data-stale={stale} />
       <ResultTabsDock tab={tab} setTab={setTab} />
     </Stage>
   </Panel>

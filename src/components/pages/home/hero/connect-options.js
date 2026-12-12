@@ -34,6 +34,7 @@ export const CONNECT_GROUPS = [
         id: 'grok-bot',
         label: 'Grok Bot',
         domain: 'grok.com',
+        logo: '/images/agents/grok.svg',
         description: 'Paste the setup prompt in a chat',
         copy: AGENT_SETUP_PROMPT,
         copies: 'the setup prompt for Grok Bot'
@@ -42,6 +43,7 @@ export const CONNECT_GROUPS = [
         id: 'muse',
         label: 'Muse',
         domain: 'muse.ai',
+        logo: '/images/agents/muse.png',
         description: 'Sets it up with you in a new chat',
         href: chatUrl('https://muse.ai/?prompt='),
         action: 'Open'

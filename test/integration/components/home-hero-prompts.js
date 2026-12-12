@@ -73,7 +73,6 @@ describe('home hero prompts', () => {
       'markdown',
       'screenshot',
       'pdf',
-      'lighthouse',
       'technologies',
       'text',
       'function',

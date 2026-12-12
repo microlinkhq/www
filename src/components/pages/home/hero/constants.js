@@ -3,7 +3,7 @@ import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { colors } from 'theme'
 import { rgba } from 'polished'
 
-const { FN_SNIPPET, REQUEST_OPTS, shortUrl, canonicalDemoUrl } =
+const { FN_SNIPPET, REQUEST_OPTS, SNAPSHOT_URLS, shortUrl, canonicalDemoUrl } =
   heroDemoRequests
 
 const AGENT_TASK = {
@@ -249,12 +249,13 @@ const CYCLE = [
   'markdown',
   'screenshot',
   'pdf',
-  'lighthouse',
   'technologies',
   'text',
   'function',
   'logo'
-].map(promptFor)
+]
+  .filter(vertical => SNAPSHOT_URLS[vertical])
+  .map(promptFor)
 
 const VERT_BORDER_ACTIVE = rgba(colors.grape7, 0.45)
 

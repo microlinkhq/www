@@ -162,7 +162,24 @@ const Hero = () => {
   const runHistory = useRunHistory(INITIAL_ENTRY)
   const resetHistory = runHistory.reset
 
-  useAttractCycle({ anim, sectionRef, setDText })
+  const [shownPrompt, setShownPrompt] = useState(CYCLE[0])
+
+  const showTypedPrompt = useCallback(
+    text => {
+      setShownPrompt(text)
+      runRequest(derive(text))
+    },
+    [setShownPrompt, runRequest]
+  )
+
+  useAttractCycle({
+    anim,
+    sectionRef,
+    setDText,
+    onTyped: showTypedPrompt
+  })
+
+  const outputStale = !anim.current.userTook && dText !== shownPrompt
 
   useMenuBehavior({ menuState, chipRef, menuRef, closeMenu })
 
@@ -320,7 +337,7 @@ const Hero = () => {
 
         <HeroActions />
 
-        <ResultPanel tab={dTab} setTab={setDTab} req={req}>
+        <ResultPanel tab={dTab} setTab={setDTab} req={req} stale={outputStale}>
           <HeroComposer
             editorRef={editorRef}
             chipRef={chipRef}
