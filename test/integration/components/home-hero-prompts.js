@@ -253,6 +253,7 @@ describe('home hero prompts', () => {
       /invalidateCyclingRequest\(\s*anim\.current\.userTook,\s*reqId\.current\s*\)/
     )
     expect(hero).toContain('cancelInFlight(reqId.current)')
+    expect(hero.match(/setReq\(settleCancelledRequest\)/g)).toHaveLength(2)
     expect(hero).toContain('if (isFocused) return')
     expect(hero).toContain('scrollCaretIntoView(editorRef.current)')
     const picker = composer.slice(

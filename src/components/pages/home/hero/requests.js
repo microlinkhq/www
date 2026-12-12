@@ -7,6 +7,7 @@ import microlink from 'helpers/microlink'
 import initialSnapshot from '../../../../../static/data/hero-demo/markdown.json'
 
 import { CYCLE, derive } from './constants'
+import { cacheSnapshotResult } from './request-gate'
 
 const { REQUEST_OPTS, INITIAL_VERTICAL, heroDemoPath } = heroDemoRequests
 
@@ -54,6 +55,7 @@ const fetchDemoSnapshot = vertical => {
       .fetch(heroDemoPath(vertical))
       .then(res => (res.ok ? res.json() : null))
       .catch(() => null)
+      .then(snapshot => cacheSnapshotResult(demoSnapshots, vertical, snapshot))
     demoSnapshots.set(vertical, promise)
   }
   return promise

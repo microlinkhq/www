@@ -43,6 +43,7 @@ import { useMenuBehavior } from './use-menu-behavior'
 import {
   cancelInFlight,
   invalidateCyclingRequest,
+  settleCancelledRequest,
   useRunRequest
 } from './use-run-request'
 import { historyDirection, useRunHistory } from './use-run-history'
@@ -132,10 +133,12 @@ const Hero = () => {
   const sectionRef = useRef(null)
 
   const stopTyping = () => {
-    reqId.current = invalidateCyclingRequest(
+    const nextId = invalidateCyclingRequest(
       anim.current.userTook,
       reqId.current
     )
+    if (nextId !== reqId.current) setReq(settleCancelledRequest)
+    reqId.current = nextId
     anim.current.userTook = true
     clearTimeout(anim.current.timer)
   }
@@ -248,6 +251,7 @@ const Hero = () => {
     const el = editorRef.current
     if (!el) return
     reqId.current = cancelInFlight(reqId.current)
+    setReq(settleCancelledRequest)
     const text = readComposerText(el)
     pendingCaret.current = getCaretOffset(el)
     takeOver(text)

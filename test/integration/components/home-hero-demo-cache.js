@@ -151,6 +151,9 @@ describe('hero demo snapshot cache', () => {
     expect(cache).toContain('heroDemoPath(vertical)')
     expect(cache).toContain('res.ok ? res.json() : null')
     expect(cache).toContain('.catch(() => null)')
+    expect(cache).toContain(
+      'cacheSnapshotResult(demoSnapshots, vertical, snapshot)'
+    )
   })
 
   test('snapshots load on demand only, never prefetched upfront', () => {

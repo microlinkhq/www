@@ -5,8 +5,10 @@ import { describe, expect, test } from 'vitest'
 
 import {
   bundledSnapshotOutcome,
+  cacheSnapshotResult,
   cancelInFlight,
-  invalidateCyclingRequest
+  invalidateCyclingRequest,
+  settleCancelledRequest
 } from '../../../../../../src/components/pages/home/hero/request-gate'
 
 const read = relpath =>
@@ -20,6 +22,24 @@ describe('hero demo requests', () => {
 
   test('editing cancels the request in flight', () => {
     expect(cancelInFlight(4)).toBe(5)
+    const loading = { status: 'loading', D: { vertical: 'pdf' } }
+    expect(settleCancelledRequest(loading)).toEqual({
+      status: 'idle',
+      D: loading.D
+    })
+    const success = { status: 'success', body: { ok: true } }
+    expect(settleCancelledRequest(success)).toBe(success)
+  })
+
+  test('a failed snapshot fetch is not kept', () => {
+    const cache = new Map()
+    cache.set('pdf', 'pending')
+    expect(cacheSnapshotResult(cache, 'pdf', null)).toBeNull()
+    expect(cache.has('pdf')).toBe(false)
+    cache.set('pdf', 'pending')
+    const hit = { body: { status: 'success' } }
+    expect(cacheSnapshotResult(cache, 'pdf', hit)).toBe(hit)
+    expect(cache.get('pdf')).toBe('pending')
   })
 
   test('a bundled snapshot miss stays on the snapshot', () => {
@@ -97,5 +117,13 @@ describe('hero demo requests', () => {
     )
     expect(slot).toContain("display: 'flex'")
     expect(slot).not.toContain("display: ['none'")
+    const layout = nav.slice(
+      nav.indexOf('export const TOOLBAR_LAYOUT'),
+      nav.indexOf('export const DOCK_CLEARANCE')
+    )
+    expect(layout).toContain("'minmax(0, 1fr) auto'")
+    expect(
+      read('src/components/patterns/BrowserToolbar/BrowserToolbar.js')
+    ).toContain('auto minmax(0, 1fr) auto')
   })
 })

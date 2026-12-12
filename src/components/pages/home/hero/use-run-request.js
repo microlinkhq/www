@@ -7,11 +7,17 @@ import microlink from 'helpers/microlink'
 import {
   bundledSnapshotOutcome,
   cancelInFlight,
-  invalidateCyclingRequest
+  invalidateCyclingRequest,
+  settleCancelledRequest
 } from './request-gate'
 import { fetchDemoSnapshot, loadingReq, snapshotReq } from './requests'
 
-export { bundledSnapshotOutcome, cancelInFlight, invalidateCyclingRequest }
+export {
+  bundledSnapshotOutcome,
+  cancelInFlight,
+  invalidateCyclingRequest,
+  settleCancelledRequest
+}
 
 const { REQUEST_OPTS, SNAPSHOT_URLS } = heroDemoRequests
 
