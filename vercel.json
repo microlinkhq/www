@@ -237,6 +237,16 @@
   ],
   "redirects": [
     {
+      "source": "/ai",
+      "destination": "/api",
+      "permanent": true
+    },
+    {
+      "source": "/ai.md",
+      "destination": "/api.md",
+      "permanent": true
+    },
+    {
       "source": "/business",
       "destination": "/enterprise?ref=business",
       "statusCode": 302

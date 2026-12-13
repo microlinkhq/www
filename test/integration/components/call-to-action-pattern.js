@@ -29,7 +29,6 @@ const NAV_PRODUCT_ROUTES = [
 ].map(match => match[1])
 
 const OTHER_PRODUCT_PAGES = [
-  'pages/ai.js',
   'pages/alternative/apiflash.js',
   'pages/alternative/browserbase.js',
   'pages/alternative/clearbit.js',
@@ -228,9 +227,7 @@ describe('call to action pattern', () => {
     const signupCallers = CALLERS.filter(
       file => !/\baction:/.test(ctaConfigFor(file))
     )
-    expect(signupCallers).toEqual(
-      CALLERS.filter(file => file !== 'pages/ai.js')
-    )
+    expect(signupCallers).toEqual(CALLERS)
     const configs = [...new Set(signupCallers.map(ctaConfigFor))]
     const ids = configs.map(config => config.match(CTA_ID)[1])
     expect(new Set(ids).size).toBe(configs.length)

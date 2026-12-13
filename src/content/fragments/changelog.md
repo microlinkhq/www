@@ -44,7 +44,7 @@
 - [Microlink](https://dashboard.microlink.io): The dashboard meets WCAG AA contrast.
 - [Microlink](/): Homepage features are drawn as exploded-view illustrations.
 - [Microlink SDK](/docs/sdk/getting-started/overview): The client exposes `client.request` and `client.apiUrl`.
-- [Microlink Skills](/ai): Added the [difftool](https://github.com/microlinkhq/skills) skill for visual regression diffs.
+- [Microlink Skills](/skills): Added the [difftool](https://github.com/microlinkhq/skills) skill for visual regression diffs.
 - [Microlink Tools](/tools): Signed-in visitors run the [tools](/tools) on their own development key.
 - [Microlink API](/docs/api/getting-started/overview): Reads the full body of X Articles.
 - [Microlink](/security): The [security](/security) page credits researchers with avatars and contact links.
@@ -103,7 +103,7 @@
 - [Browserless v13.12](https://browserless.js.org): Screenshot and PDF retries wait for a full network-idle window.
 - [Microlink Blog](/blog): Published [Why we still run Chrome](/blog/why-we-still-run-chrome).
 - [Microlink](/use-cases): Added [scraping](/use-cases/scraping), [proxy](/use-cases/proxy), and [search](/use-cases/search-api) use cases, plus industry hubs.
-- [Microlink](/ai): Added the [AI](/ai) skill hub.
+- [Microlink](/skills/microlink): Added the AI skill hub.
 - [Microlink](/integrations/mcp): [MCP](/integrations/mcp) install is tabbed for Claude, ChatGPT, and Cursor.
 - [Microlink API](/docs/api/parameters/function): [data](/docs/api/parameters/data) `evaluate` and `page.extract` snippets run in the page.
 - [Microlink API](/docs/api/getting-started/overview): Ignores `path` and `encoding` on screenshot and PDF requests, and accepts comma-separated [insights](/docs/api/parameters/insights) lighthouse lists.

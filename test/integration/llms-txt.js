@@ -67,7 +67,6 @@ describe('sectionFor', () => {
     expect(sectionFor('/features/screenshot')).toBe('Features')
     expect(sectionFor('/blog/some-post')).toBe('Blog')
     expect(sectionFor('/api')).toBe('API overview')
-    expect(sectionFor('/ai')).toBe('AI overview')
   })
 
   test('splits use cases by vertical, industry and customer story', () => {

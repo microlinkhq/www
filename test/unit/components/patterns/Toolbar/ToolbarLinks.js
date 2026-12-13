@@ -72,7 +72,6 @@ describe('toolbar grouped sections', () => {
 
   test('integrations are things you add to your own stack, by audience', () => {
     expect(labelsOf(groupOf('Tools', 'Integrations').items)).toEqual([
-      'AI',
       'MCP',
       'SDK',
       'CLI',

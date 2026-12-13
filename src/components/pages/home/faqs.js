@@ -55,8 +55,8 @@ export const getFaqQuestions = () => {
       answer: (
         <>
           <div>
-            Yes. Open <Link href='/ai'>Microlink AI</Link> and paste the prompt
-            into your agent. It installs the{' '}
+            Yes. Copy the prompt from the <Link href='/api'>Microlink API</Link>{' '}
+            page into your agent. It installs the{' '}
             <Link href='/skills/microlink'>Microlink skill</Link>, the entry
             point for screenshots, PDFs, markdown, and the rest of the API.
           </div>
