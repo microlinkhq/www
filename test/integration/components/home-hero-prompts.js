@@ -79,7 +79,7 @@ describe('home hero prompts', () => {
       'html',
       'screenshot',
       'metadata',
-      'video',
+      'markdown',
       'extract',
       'metadata',
       'pdf',
@@ -106,6 +106,7 @@ describe('home hero prompts', () => {
     expect(new Set(keys).size).toBe(keys.length)
     expect(keys).toContain('instagram')
     expect(keys).toContain('xarticle')
+    expect(keys).toContain('lyrics')
     expect(CYCLE.map(text => parseLocal(text).vertical)).not.toContain(
       'lighthouse'
     )
@@ -116,6 +117,18 @@ describe('home hero prompts', () => {
       data: { markdown: { attr: 'markdown', toc: false } },
       meta: false
     })
+  })
+
+  test('lyrics and transcript prompts parse to markdown, the YouTube transcript', () => {
+    const lyrics = CYCLE.find(text => text.startsWith('get lyrics of '))
+    expect(lyrics).toBe('get lyrics of youtube.com/watch?v=dQw4w9WgXcQ')
+    expect(parseLocal(lyrics)).toMatchObject({
+      vertical: 'markdown',
+      url: 'https://youtube.com/watch?v=dQw4w9WgXcQ'
+    })
+    expect(
+      parseLocal('get the transcript of youtube.com/watch?v=abc').vertical
+    ).toBe('markdown')
   })
 
   test('product data prompts parse to data extraction', () => {

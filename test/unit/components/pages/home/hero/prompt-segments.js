@@ -31,7 +31,9 @@ describe('promptSegments', () => {
     ['take apple.com screenshot', 'screenshot'],
     ['extract the video from apple.com', 'extract the video'],
     ['detect technolog', 'detect technolog'],
-    ['detect technologies', 'detect technologies']
+    ['detect technologies', 'detect technologies'],
+    ['get lyrics of youtube.com/watch?v=dQw4w9WgXcQ', 'get lyrics'],
+    ['get the transcript of youtube.com/watch?v=abc', 'get the transcript']
   ])('in "%s" the action is "%s"', (text, action) => {
     expect(find(text, 'action')).toBe(action)
   })

@@ -205,7 +205,7 @@ const PARSE_RULES = [
   ],
   [
     'markdown',
-    /markdown|\bmd\b|clean text|readable|article text|page content|content of|in markdown/
+    /markdown|\bmd\b|clean text|readable|article text|page content|content of|in markdown|lyrics|transcript|subtitles|captions/
   ],
   ['search', /\bsearch\b|google|serp|results for|look up|find .* (about|on)/],
   ['embed', /\bembed\b|embeddable|\biframe\b|oembed/],
@@ -279,8 +279,8 @@ assertProductParity('PARSE_RULES', Object.fromEntries(PARSE_RULES))
 
 const promptFor = key => {
   if (key === 'search') return `${PROMPTS.search} for ${SEARCH_EXAMPLE.query}`
-  const { vertical, url } = SNAPSHOT_DEMOS[key]
-  return `${PROMPTS[vertical]} of ${demoKey(url)}`
+  const { vertical, url, phrase = PROMPTS[vertical] } = SNAPSHOT_DEMOS[key]
+  return `${phrase} of ${demoKey(url)}`
 }
 
 const CYCLE = [
@@ -288,7 +288,7 @@ const CYCLE = [
   'html',
   'screenshot',
   'metadata',
-  'video',
+  'lyrics',
   'extract',
   'instagram',
   'pdf',

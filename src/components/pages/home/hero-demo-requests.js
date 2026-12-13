@@ -89,6 +89,11 @@ const EXTRA_DEMOS = {
   xarticle: {
     vertical: 'markdown',
     url: 'https://x.com/thedankoe/status/2010751592346030461'
+  },
+  lyrics: {
+    vertical: 'markdown',
+    url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+    phrase: 'get lyrics'
   }
 }
 
