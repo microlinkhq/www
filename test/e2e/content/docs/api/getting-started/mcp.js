@@ -3,6 +3,11 @@ import path from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { expect, test } from 'vitest'
 
+import {
+  mcpToolNames,
+  uniqueMatches
+} from '../../../../../utils/mcp-tool-names'
+
 const PACKAGE_URL = 'https://registry.npmjs.org/@microlink/mcp/latest'
 const PAGE_PATH = path.resolve('src/content/docs/api/getting-started/mcp.md')
 const REQUEST_TIMEOUT = 15_000
@@ -16,24 +21,11 @@ const request = async url => {
   return response
 }
 
-const uniqueMatches = (content, pattern) =>
-  [...new Set(Array.from(content.matchAll(pattern), ([, name]) => name))].sort()
-
-const toolNames = source => uniqueMatches(source, /name: '(microlink_\w+)'/g)
-
 const fetchPublishedTools = async () => {
   const { dist } = await (await request(PACKAGE_URL)).json()
   const tarball = await (await request(dist.tarball)).arrayBuffer()
-  return toolNames(gunzipSync(Buffer.from(tarball)).toString())
+  return mcpToolNames(gunzipSync(Buffer.from(tarball)).toString())
 }
-
-test('tool names come from tool definitions, not from mentions', () => {
-  expect(
-    toolNames(
-      "name: 'microlink_a', description: 'use microlink_b', includes('microlink_c')"
-    )
-  ).toEqual(['microlink_a'])
-})
 
 test(
   'the MCP docs list every tool in the published package and no others',
