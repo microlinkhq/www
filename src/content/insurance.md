@@ -8,14 +8,13 @@ lastEdited: true
 import { Link } from 'components/elements/Link'
 import Email from 'components/elements/Email'
 
-Microlink carries cyber insurance, professional indemnity and general liability cover with Hiscox. The policy covers Microlink Labs, S.L. for the activity written on the certificate: cloud services provided to third parties, which is how the Microlink API is delivered.
+Microlink carries cyber insurance, professional indemnity and general liability cover with Hiscox. The policy covers the activity written on the certificate: cloud services provided to third parties, which is how the Microlink API is delivered.
 
 The insurer pays covered claims against Microlink, and covered costs Microlink itself incurs, up to the limits on this page and after any excess. We send the certificate of insurance on request.
 
 ## At a glance
 
-- **Insured**: Microlink Labs, S.L. (Spain, EU).
-- **Insurer**: Hiscox, S.A., Sucursal en España.
+- **Insurer**: Hiscox.
 - **Activity covered**: cloud services provided to third parties (IaaS, SaaS and PaaS).
 - **Policy period**: 30 October 2026 to 29 October 2027.
 - **Cyber insurance**: €2,000,000 aggregate per policy period.
@@ -60,7 +59,7 @@ General liability covers claims for injury to people and damage to property. It 
 
 ## Certificate of insurance
 
-Your procurement or legal team can get a copy of the certificate issued by Hiscox: it states the insured, the policy period, the covers and the limits. Email <Link href='mailto:hello@microlink.io?subject=Certificate%20of%20insurance%20request&body=Hi%2C%20we%27d%20like%20a%20copy%20of%20the%20Microlink%20certificate%20of%20insurance.%0D%0A%0D%0ACompany%3A%0D%0AAdditional%20insured%20needed%20(yes%20%2F%20no)%3A%0D%0A%0D%0AThanks!%0D%0A'><Email children='hello@microlink.io' /></Link> with the subject “Certificate of insurance request”.
+Your procurement or legal team can get a copy of the certificate issued by Hiscox: it states the policy period, the covers and the limits. Email <Link href='mailto:hello@microlink.io?subject=Certificate%20of%20insurance%20request&body=Hi%2C%20we%27d%20like%20a%20copy%20of%20the%20Microlink%20certificate%20of%20insurance.%0D%0A%0D%0ACompany%3A%0D%0AAdditional%20insured%20needed%20(yes%20%2F%20no)%3A%0D%0A%0D%0AThanks!%0D%0A'><Email children='hello@microlink.io' /></Link> with the subject “Certificate of insurance request”.
 
 When your contract requires your company to be named as an additional insured under the general liability cover, tell us in the same email and we ask Hiscox for the endorsement.
 
