@@ -2,7 +2,7 @@ import { describe, expect, test, vi } from 'vitest'
 
 import { CYCLE } from '../../../../../../src/components/pages/home/hero/constants'
 import {
-  cycleVerticals,
+  cycleSnapshotKeys,
   precacheDemos,
   snapshotMediaUrls
 } from '../../../../../../src/components/pages/home/hero/use-precache-demos'
@@ -11,12 +11,13 @@ const snapshotWith = data => ({ body: { data } })
 
 describe('precaching the typing demo', () => {
   test('covers every typed demo once, except search, which ships inline', () => {
-    const verticals = cycleVerticals(CYCLE)
-    expect(verticals).toContain('markdown')
-    expect(verticals).toContain('extract')
-    expect(verticals).not.toContain('search')
-    expect(new Set(verticals).size).toBe(verticals.length)
-    expect(verticals).toHaveLength(CYCLE.length - 1)
+    const keys = cycleSnapshotKeys(CYCLE)
+    expect(keys).toContain('markdown')
+    expect(keys).toContain('instagram')
+    expect(keys).toContain('xarticle')
+    expect(keys).not.toContain('search')
+    expect(new Set(keys).size).toBe(keys.length)
+    expect(keys).toHaveLength(CYCLE.length - 1)
   })
 
   test('reads the images a result will paint', () => {
@@ -35,12 +36,12 @@ describe('precaching the typing demo', () => {
   })
 
   test('fetches every result and warms its images', async () => {
-    const fetchSnapshot = vi.fn(async vertical =>
-      snapshotWith({ image: { url: `/${vertical}.png` } })
+    const fetchSnapshot = vi.fn(async key =>
+      snapshotWith({ image: { url: `/${key}.png` } })
     )
     const warmImage = vi.fn()
     await precacheDemos({
-      verticals: ['screenshot', 'pdf'],
+      keys: ['screenshot', 'pdf'],
       fetchSnapshot,
       warmImage,
       saveData: false
@@ -58,7 +59,7 @@ describe('precaching the typing demo', () => {
   test('with Save-Data on, fetches the results but skips the images', async () => {
     const warmImage = vi.fn()
     await precacheDemos({
-      verticals: ['screenshot'],
+      keys: ['screenshot'],
       fetchSnapshot: async () => snapshotWith({ image: { url: '/a.png' } }),
       warmImage,
       saveData: true
@@ -69,9 +70,9 @@ describe('precaching the typing demo', () => {
   test('a missing result does not stop the others', async () => {
     const warmImage = vi.fn()
     await precacheDemos({
-      verticals: ['pdf', 'logo'],
-      fetchSnapshot: async vertical =>
-        vertical === 'pdf' ? null : snapshotWith({ logo: { url: '/l.svg' } }),
+      keys: ['pdf', 'logo'],
+      fetchSnapshot: async key =>
+        key === 'pdf' ? null : snapshotWith({ logo: { url: '/l.svg' } }),
       warmImage,
       saveData: false
     })

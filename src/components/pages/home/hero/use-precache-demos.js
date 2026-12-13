@@ -1,17 +1,23 @@
+import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { useEffect } from 'react'
 
 import { CYCLE, derive } from './constants'
 import { fetchDemoSnapshot } from './requests'
 
+const { snapshotKeyFor } = heroDemoRequests
+
 const IDLE_TIMEOUT_MS = 2000
 
 const MEDIA_FIELDS = ['screenshot', 'image', 'logo']
 
-export const cycleVerticals = cycle => [
+export const cycleSnapshotKeys = cycle => [
   ...new Set(
     cycle
-      .map(text => derive(text).vertical)
-      .filter(vertical => vertical !== 'search')
+      .map(text => {
+        const { vertical, fullUrl } = derive(text)
+        return snapshotKeyFor(vertical, fullUrl)
+      })
+      .filter(Boolean)
   )
 ]
 
@@ -20,15 +26,10 @@ export const snapshotMediaUrls = snapshot => {
   return MEDIA_FIELDS.map(field => data[field]?.url).filter(Boolean)
 }
 
-export const precacheDemos = ({
-  verticals,
-  fetchSnapshot,
-  warmImage,
-  saveData
-}) =>
+export const precacheDemos = ({ keys, fetchSnapshot, warmImage, saveData }) =>
   Promise.all(
-    verticals.map(async vertical => {
-      const snapshot = await fetchSnapshot(vertical)
+    keys.map(async key => {
+      const snapshot = await fetchSnapshot(key)
       if (!saveData) snapshotMediaUrls(snapshot).forEach(url => warmImage(url))
     })
   )
@@ -53,7 +54,7 @@ export const usePrecacheDemos = () =>
     () =>
       whenIdle(() =>
         precacheDemos({
-          verticals: cycleVerticals(CYCLE),
+          keys: cycleSnapshotKeys(CYCLE),
           fetchSnapshot: fetchDemoSnapshot,
           warmImage,
           saveData: Boolean(window.navigator.connection?.saveData)

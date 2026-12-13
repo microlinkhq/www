@@ -7,6 +7,7 @@ const {
   AMAZON_PRODUCT_RULES,
   FN_SNIPPET,
   REQUEST_OPTS,
+  SNAPSHOT_DEMOS,
   demoKey,
   canonicalDemoUrl
 } = heroDemoRequests
@@ -276,19 +277,22 @@ assertProductParity('PROMPTS', PROMPTS)
 assertProductParity('DEFAULT_URLS', DEFAULT_URLS)
 assertProductParity('PARSE_RULES', Object.fromEntries(PARSE_RULES))
 
-const promptFor = vertical =>
-  vertical === 'search'
-    ? `${PROMPTS.search} for ${SEARCH_EXAMPLE.query}`
-    : `${PROMPTS[vertical]} of ${demoKey(DEFAULT_URLS[vertical])}`
+const promptFor = key => {
+  if (key === 'search') return `${PROMPTS.search} for ${SEARCH_EXAMPLE.query}`
+  const { vertical, url } = SNAPSHOT_DEMOS[key]
+  return `${PROMPTS[vertical]} of ${demoKey(url)}`
+}
 
 const CYCLE = [
   'markdown',
   'html',
   'screenshot',
-  'pdf',
   'metadata',
   'video',
   'extract',
+  'instagram',
+  'pdf',
+  'xarticle',
   'search',
   'logo'
 ].map(promptFor)

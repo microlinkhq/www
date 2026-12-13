@@ -6,8 +6,7 @@ const { default: pMap } = require('p-map')
 const path = require('path')
 
 const {
-  DEMO_URLS,
-  SNAPSHOT_URLS,
+  SNAPSHOT_DEMOS,
   REQUEST_OPTS
 } = require('../../../src/components/pages/home/hero-demo-requests')
 
@@ -21,8 +20,8 @@ const createFetchClient = (apiKey = process.env.MICROLINK_API_KEY) =>
 
 const concurrencyFor = apiKey => (apiKey ? Infinity : KEYLESS_CONCURRENCY)
 
-const toEntry = async (vertical, client = createFetchClient()) => {
-  const url = DEMO_URLS[vertical]
+const toEntry = async (key, client = createFetchClient()) => {
+  const { url, vertical } = SNAPSHOT_DEMOS[key]
   const opts = REQUEST_OPTS[vertical]
   const apiUrl = keyless.apiUrl(url, opts)
   const { response, ...body } = await client.request(url, opts)
@@ -42,14 +41,11 @@ const fetchHeroDemo = ({
     async () => {
       await mkdir(dist, { recursive: true })
       const entries = await pMap(
-        Object.keys(SNAPSHOT_URLS),
-        async vertical => {
-          const entry = await toEntry(vertical, client)
-          await writeFile(
-            path.join(dist, `${vertical}.json`),
-            JSON.stringify(entry)
-          )
-          return [vertical, entry.apiUrl]
+        Object.keys(SNAPSHOT_DEMOS),
+        async key => {
+          const entry = await toEntry(key, client)
+          await writeFile(path.join(dist, `${key}.json`), JSON.stringify(entry))
+          return [key, entry.apiUrl]
         },
         { concurrency: concurrencyFor(apiKey) }
       )

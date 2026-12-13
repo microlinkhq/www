@@ -58,7 +58,7 @@ const DEMO_URLS = {
   preview: 'https://github.com/',
   embed: 'https://www.ted.com/talks/tim_berners_lee_the_next_web',
   markdown: 'https://react.dev/learn',
-  html: 'https://example.com',
+  html: 'https://news.ycombinator.com',
   text: 'https://en.wikipedia.org',
   metadata: 'https://www.linkedin.com/in/satyanadella/',
   lighthouse: 'https://simonwillison.net',
@@ -81,15 +81,48 @@ const SNAPSHOT_URLS = Object.fromEntries(
   )
 )
 
-const heroDemoPath = vertical => `/data/hero-demo/${vertical}.json`
+const EXTRA_DEMOS = {
+  instagram: {
+    vertical: 'metadata',
+    url: 'https://www.instagram.com/p/DcOX3hWFiey/'
+  },
+  xarticle: {
+    vertical: 'markdown',
+    url: 'https://x.com/thedankoe/status/2010751592346030461'
+  }
+}
+
+const SNAPSHOT_DEMOS = {
+  ...Object.fromEntries(
+    Object.entries(SNAPSHOT_URLS).map(([vertical, url]) => [
+      vertical,
+      { vertical, url }
+    ])
+  ),
+  ...EXTRA_DEMOS
+}
+
+const heroDemoPath = key => `/data/hero-demo/${key}.json`
 
 const shortUrl = url => url.replace(/^https?:\/\//, '').replace(/^www\./, '')
 
 const demoKey = url => shortUrl(url).replace(/\/$/, '')
 
+const demosFor = vertical =>
+  Object.entries(SNAPSHOT_DEMOS).filter(
+    ([, demo]) => demo.vertical === vertical
+  )
+
 const canonicalDemoUrl = (url, vertical) => {
-  const demo = DEMO_URLS[vertical]
-  return demo && demoKey(url) === demoKey(demo) ? demo : url
+  const match = demosFor(vertical).find(
+    ([, demo]) => demoKey(demo.url) === demoKey(url)
+  )
+  return match ? match[1].url : url
+}
+
+const snapshotKeyFor = (vertical, url) => {
+  const match = demosFor(vertical).find(([, demo]) => demo.url === url)
+  return match ? match[0] : null
 }
 
 module.exports = {
@@ -98,6 +131,8 @@ module.exports = {
   REQUEST_OPTS,
   DEMO_URLS,
   SNAPSHOT_URLS,
+  SNAPSHOT_DEMOS,
+  snapshotKeyFor,
   INITIAL_VERTICAL,
   heroDemoPath,
   shortUrl,

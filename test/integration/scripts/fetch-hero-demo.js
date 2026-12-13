@@ -7,7 +7,7 @@ import provider from '../../../scripts/fetch-data/providers/fetch-hero-demo.js'
 import heroDemoRequests from '../../../src/components/pages/home/hero-demo-requests.js'
 import microlink from '../../../src/helpers/microlink.js'
 
-const { DEMO_URLS, SNAPSHOT_URLS, REQUEST_OPTS } = heroDemoRequests
+const { DEMO_URLS, SNAPSHOT_DEMOS, REQUEST_OPTS } = heroDemoRequests
 const { toEntry, dist, createFetchClient } = provider
 
 const createClient = ({ failUrls = [], delayMs = 0 } = {}) => {
@@ -74,10 +74,10 @@ describe('fetch-hero-demo provider', () => {
   })
 
   test('stores the apiUrl the hero recomputes in the browser', async () => {
-    for (const vertical of Object.keys(SNAPSHOT_URLS)) {
-      const entry = await toEntry(vertical, createClient())
+    for (const [key, { url, vertical }] of Object.entries(SNAPSHOT_DEMOS)) {
+      const entry = await toEntry(key, createClient())
       expect(entry.apiUrl).toBe(
-        microlink.apiUrl(SNAPSHOT_URLS[vertical], REQUEST_OPTS[vertical] || {})
+        microlink.apiUrl(url, REQUEST_OPTS[vertical] || {})
       )
     }
   })
@@ -85,14 +85,14 @@ describe('fetch-hero-demo provider', () => {
   test('keeps keyless builds under the free concurrency limit', async () => {
     const client = createClient({ delayMs: 5 })
     await provider({ apiKey: '', client, dist: await tmpDist() })
-    expect(client.calls()).toBe(Object.keys(SNAPSHOT_URLS).length)
+    expect(client.calls()).toBe(Object.keys(SNAPSHOT_DEMOS).length)
     expect(client.maxInFlight()).toBeLessThanOrEqual(2)
   })
 
   test('runs every request at once with an API key', async () => {
     const client = createClient({ delayMs: 5 })
     await provider({ apiKey: 'secret', client, dist: await tmpDist() })
-    expect(client.maxInFlight()).toBe(Object.keys(SNAPSHOT_URLS).length)
+    expect(client.maxInFlight()).toBe(Object.keys(SNAPSHOT_DEMOS).length)
   })
 
   test('demo verticals never include search', () => {
@@ -106,10 +106,10 @@ describe('fetch-hero-demo provider', () => {
     await provider({ client, dist })
     const manifest = JSON.parse(readFileSync(path.join(dist, 'index.json')))
     expect(Object.keys(manifest).sort()).toEqual(
-      Object.keys(SNAPSHOT_URLS).sort()
+      Object.keys(SNAPSHOT_DEMOS).sort()
     )
-    for (const vertical of Object.keys(SNAPSHOT_URLS)) {
-      expect(existsSync(path.join(dist, `${vertical}.json`))).toBe(true)
+    for (const key of Object.keys(SNAPSHOT_DEMOS)) {
+      expect(existsSync(path.join(dist, `${key}.json`))).toBe(true)
     }
     const before = client.calls()
     await provider({ client, dist })

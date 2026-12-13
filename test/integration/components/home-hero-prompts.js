@@ -35,7 +35,7 @@ const derived = name =>
   evaluate(
     [
       "const SEARCH_EXAMPLE = { query: 'query' }",
-      'const { demoKey, SNAPSHOT_URLS } = heroDemoRequests',
+      'const { demoKey, SNAPSHOT_DEMOS } = heroDemoRequests',
       slice('const PROMPTS', 'const PARSE_RULES'),
       slice('const DEFAULT_URLS', 'const assertProductParity'),
       slice('const promptFor', 'const VERT_BORDER_ACTIVE')
@@ -78,10 +78,12 @@ describe('home hero prompts', () => {
       'markdown',
       'html',
       'screenshot',
-      'pdf',
       'metadata',
       'video',
       'extract',
+      'metadata',
+      'pdf',
+      'markdown',
       'search',
       'logo'
     ]
@@ -90,26 +92,23 @@ describe('home hero prompts', () => {
     })
   })
 
-  test('every typed prompt has a bundled result, so cycling never calls the API', () => {
-    CYCLE.map(text => parseLocal(text).vertical)
-      .filter(vertical => vertical !== 'search')
-      .forEach(vertical => {
-        expect(heroDemoRequests.SNAPSHOT_URLS[vertical]).toBeTruthy()
-      })
+  test('every typed prompt resolves to its own bundled result, so cycling never calls the API', () => {
+    const keys = CYCLE.map(text => {
+      expect(text).not.toMatch(/\/$/)
+      const { vertical, url } = parseLocal(text)
+      if (vertical === 'search') return 'search'
+      return heroDemoRequests.snapshotKeyFor(
+        vertical,
+        heroDemoRequests.canonicalDemoUrl(url, vertical)
+      )
+    })
+    expect(keys).not.toContain(null)
+    expect(new Set(keys).size).toBe(keys.length)
+    expect(keys).toContain('instagram')
+    expect(keys).toContain('xarticle')
     expect(CYCLE.map(text => parseLocal(text).vertical)).not.toContain(
       'lighthouse'
     )
-  })
-
-  test('typed prompts show a bare domain and still resolve to their bundled snapshot', () => {
-    CYCLE.forEach(text => {
-      expect(text).not.toMatch(/\/$/)
-      const { vertical, url } = parseLocal(text)
-      if (vertical === 'search') return
-      expect(heroDemoRequests.canonicalDemoUrl(url, vertical)).toBe(
-        heroDemoRequests.SNAPSHOT_URLS[vertical]
-      )
-    })
   })
 
   test('the markdown request skips metadata and the table of contents, so it opens on the page content', () => {

@@ -23,7 +23,7 @@ export const settleCancelledRequest = req => {
   return { ...req, status: 'idle' }
 }
 
-export const cacheSnapshotResult = (cache, vertical, snapshot) => {
-  if (!snapshot) cache.delete(vertical)
+export const cacheSnapshotResult = (cache, key, snapshot) => {
+  if (!snapshot) cache.delete(key)
   return snapshot
 }

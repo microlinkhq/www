@@ -48,15 +48,15 @@ const loadingReq = snapshot => ({
 
 const demoSnapshots = new Map()
 
-const fetchDemoSnapshot = vertical => {
-  let promise = demoSnapshots.get(vertical)
+const fetchDemoSnapshot = key => {
+  let promise = demoSnapshots.get(key)
   if (!promise) {
     promise = window
-      .fetch(heroDemoPath(vertical))
+      .fetch(heroDemoPath(key))
       .then(res => (res.ok ? res.json() : null))
       .catch(() => null)
-      .then(snapshot => cacheSnapshotResult(demoSnapshots, vertical, snapshot))
-    demoSnapshots.set(vertical, promise)
+      .then(snapshot => cacheSnapshotResult(demoSnapshots, key, snapshot))
+    demoSnapshots.set(key, promise)
   }
   return promise
 }

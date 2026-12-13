@@ -21,7 +21,7 @@ export {
   trackRequestUpdate
 }
 
-const { REQUEST_OPTS, SNAPSHOT_URLS } = heroDemoRequests
+const { REQUEST_OPTS, snapshotKeyFor } = heroDemoRequests
 
 export const useRunRequest = ({ reqId, setReq }) =>
   useCallback(
@@ -54,13 +54,14 @@ export const useRunRequest = ({ reqId, setReq }) =>
       const loading = loadingReq(snapshot)
       const { apiUrl } = loading
       const id = ++reqId.current
+      const snapshotKey = snapshotKeyFor(snapshot.vertical, snapshot.fullUrl)
 
-      if (snapshot.fullUrl === SNAPSHOT_URLS[snapshot.vertical]) {
+      if (snapshotKey) {
         const cachedT0 = window.performance.now()
         const loadingTimer = window.setTimeout(() => {
           if (id === reqId.current) setReq(loading)
         }, 150)
-        const cached = await fetchDemoSnapshot(snapshot.vertical)
+        const cached = await fetchDemoSnapshot(snapshotKey)
         window.clearTimeout(loadingTimer)
         const outcome = bundledSnapshotOutcome({
           id,
