@@ -15,7 +15,6 @@ Included volume is sized to your usage. What you pay for is <Annotation variant=
 - Net 30 payment terms. Invoices are due within 30 days of the invoice date.
 - NDA, service agreement and a countersigned DPA, with EU Standard Contractual Clauses, the UK Addendum and the Swiss amendments where your transfers need them. Our standard [DPA](/dpa) is published.
 - Vendor assessments and procurement questionnaires, completed on request.
-- Cyber insurance, professional indemnity and general liability cover with Hiscox. The [certificate of insurance](/insurance) is yours on request. When your contract requires it, we ask Hiscox to name your company as an additional insured under the general liability cover.
 - The same named contact for commercial and technical matters, every time. No ticket queue. Every question gets priority, with a first response within <Annotation variant='underline'>1 business day</Annotation>.
 - Annual billing, with a <Annotation variant='underline'>10% discount</Annotation>.
 

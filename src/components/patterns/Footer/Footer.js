@@ -99,7 +99,6 @@ const FOOTER_COLUMNS = [
         title: 'Legal',
         links: [
           { label: 'DPA', href: '/dpa' },
-          { label: 'Insurance', href: '/insurance' },
           { label: 'Privacy policy', href: '/privacy' },
           { label: 'Terms of service', href: '/terms' }
         ]

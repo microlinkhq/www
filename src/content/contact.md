@@ -25,7 +25,7 @@ Report wrong output, a docs page that does not match the API, friction, or a fea
 
 ## Sales and invoices
 
-For invoices with net 30 terms, an NDA, a countersigned DPA, a [certificate of insurance](/insurance), or a dedicated endpoint and browser pool, see [Enterprise](/enterprise) or email the inbox. Plans and prices are on the [pricing page](/pricing).
+For invoices with net 30 terms, an NDA, a countersigned DPA, or a dedicated endpoint and browser pool, see [Enterprise](/enterprise) or email the inbox. Plans and prices are on the [pricing page](/pricing).
 
 ## Billing and cancellation
 

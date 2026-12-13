@@ -17,7 +17,6 @@ const REQUEST_DPA_HREF = `/enterprise?ref=${DPA_LEAD_REF}`
 const RELATED_LINKS = [
   { href: '/enterprise', label: 'Business & Enterprise' },
   { href: '/subprocessors', label: 'Subprocessors' },
-  { href: '/insurance', label: 'Insurance' },
   { href: '/terms', label: 'Terms of service' }
 ]
 
