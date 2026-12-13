@@ -171,21 +171,49 @@ const EmbedOutput = ({ url, data }) => (
   </PanelContent>
 )
 
-const MetadataOutput = ({ data }) => {
-  const fields = [
-    ['title', data.title],
-    ['description', data.description],
-    ['author', data.author],
-    ['publisher', data.publisher],
-    ['date', data.date],
-    ['lang', data.lang],
-    ['url', data.url]
-  ].filter(([, value]) => value)
-  const media = [
-    ['image', data.image?.url],
-    ['logo', data.logo?.url]
-  ].filter(([, value]) => value)
+const hasValue = ([, value]) =>
+  value !== null && value !== undefined && value !== ''
 
+const MetadataOutput = ({ data }) => (
+  <FieldsOutput
+    fields={[
+      ['title', data.title],
+      ['description', data.description],
+      ['author', data.author],
+      ['publisher', data.publisher],
+      ['date', data.date],
+      ['lang', data.lang],
+      ['url', data.url]
+    ].filter(hasValue)}
+    media={[
+      ['image', data.image?.url],
+      ['logo', data.logo?.url]
+    ].filter(hasValue)}
+  />
+)
+
+const isScalar = value => typeof value === 'string' || typeof value === 'number'
+
+const fieldRank = ([label]) => (label === 'title' ? 0 : label === 'url' ? 2 : 1)
+
+const DataOutput = ({ data }) => {
+  const entries = Object.entries(data).filter(hasValue)
+  const fields = entries
+    .filter(([, value]) => isScalar(value))
+    .sort((a, b) => fieldRank(a) - fieldRank(b))
+  const media = entries
+    .filter(([, value]) => value?.type && mediaUrl(value))
+    .map(([label, value]) => [label, mediaUrl(value)])
+  return fields.length || media.length
+    ? (
+      <FieldsOutput fields={fields} media={media} />
+      )
+    : (
+      <Empty>No data matched these rules.</Empty>
+      )
+}
+
+const FieldsOutput = ({ fields, media }) => {
   return (
     <Box css={theme({ p: 4, maxHeight: PANEL_HEIGHT, overflow: 'auto' })}>
       {fields.map(([label, value]) => (
@@ -822,6 +850,91 @@ const PlayOverlay = styled.button`
   }
 `
 
+const SERVER_BOUND_MEDIA_HOSTS = ['googlevideo.com']
+
+const SIGNED_VIDEO_MAX_WIDTH = '520px'
+
+const isServerBoundMedia = url => {
+  try {
+    const { hostname } = new URL(url)
+    return SERVER_BOUND_MEDIA_HOSTS.some(
+      host => hostname === host || hostname.endsWith(`.${host}`)
+    )
+  } catch (_) {
+    return false
+  }
+}
+
+const mediaFacts = media =>
+  [
+    media.type && media.type.toUpperCase(),
+    media.width && media.height && `${media.width}×${media.height}`,
+    media.duration && fmtTime(media.duration),
+    media.size_pretty
+  ].filter(Boolean)
+
+const SignedVideoOutput = ({ data }) => {
+  const title = [data.title, data.publisher].filter(Boolean).join(' · ')
+  const poster = mediaUrl(data.image)
+  return (
+    <PanelContent css={theme({ p: 4 })}>
+      <Box
+        css={theme({
+          position: 'relative',
+          maxWidth: SIGNED_VIDEO_MAX_WIDTH,
+          mx: 'auto',
+          my: 'auto',
+          width: '100%',
+          borderRadius: 8,
+          overflow: 'hidden',
+          background: '#000',
+          boxShadow: CARD_SHADOW
+        })}
+      >
+        {poster && (
+          <Box
+            as='img'
+            src={poster}
+            alt={data.title || 'video poster'}
+            css={{
+              display: 'block',
+              width: '100%',
+              aspectRatio: '16 / 9',
+              objectFit: 'cover'
+            }}
+          />
+        )}
+        {title && <TitleBar>{title}</TitleBar>}
+        <ControlBar
+          css={{
+            flexWrap: 'wrap',
+            background:
+              'linear-gradient(to top, rgba(0, 0, 0, 0.88), transparent)'
+          }}
+        >
+          <Box
+            as='span'
+            css={{
+              fontFamily: MONO,
+              fontSize: '13px',
+              color: '#fff',
+              whiteSpace: 'nowrap'
+            }}
+          >
+            {mediaFacts(data.video).join(' · ')}
+          </Box>
+          <Box
+            as='span'
+            css={{ fontSize: '13px', color: 'rgba(255,255,255,0.75)' }}
+          >
+            Direct file URL, signed for the server that requested it
+          </Box>
+        </ControlBar>
+      </Box>
+    </PanelContent>
+  )
+}
+
 const VideoOutput = ({ data }) => {
   const src = mediaUrl(data.video)
   const videoRef = useRef(null)
@@ -1194,7 +1307,13 @@ const OUTPUT_RENDERERS = {
   video: data =>
     mediaUrl(data.video)
       ? (
-        <VideoOutput data={data} />
+          isServerBoundMedia(mediaUrl(data.video))
+            ? (
+              <SignedVideoOutput data={data} />
+              )
+            : (
+              <VideoOutput data={data} />
+              )
         )
       : (
         <Empty>No video found on this page.</Empty>
@@ -1212,6 +1331,8 @@ const OUTPUT_RENDERERS = {
   embed: (data, fullUrl) => <EmbedOutput url={fullUrl} data={data} />,
 
   metadata: data => <MetadataOutput data={data} />,
+
+  extract: data => <DataOutput data={data} />,
 
   search: data => <SearchOutput data={data} />
 }

@@ -3,7 +3,13 @@ import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { colors } from 'theme'
 import { rgba } from 'polished'
 
-const { FN_SNIPPET, REQUEST_OPTS, demoKey, canonicalDemoUrl } = heroDemoRequests
+const {
+  AMAZON_PRODUCT_RULES,
+  FN_SNIPPET,
+  REQUEST_OPTS,
+  demoKey,
+  canonicalDemoUrl
+} = heroDemoRequests
 
 const AGENT_TASK = {
   screenshot: 'capture a screenshot of',
@@ -16,6 +22,7 @@ const AGENT_TASK = {
   metadata: 'extract the metadata from',
   lighthouse: 'run a Lighthouse performance audit on',
   technologies: 'detect the technologies used by',
+  extract: 'extract the product title, price, rating and image from',
   function: 'run a custom function against',
   pdf: 'generate a PDF of',
   logo: 'fetch the logo of',
@@ -89,6 +96,13 @@ const CODE_TAB = {
     log: 'technologies',
     comment: "[{ name: 'Vercel', … }]"
   },
+  extract: {
+    binding: 'product',
+    method: 'extract',
+    opts: AMAZON_PRODUCT_RULES,
+    log: 'product.price',
+    comment: '{ title, price, currency, rating, reviews, image }'
+  },
   function: {
     binding: '{ value }',
     method: 'function',
@@ -143,6 +157,7 @@ const PROMPTS = {
   metadata: 'extract metadata',
   lighthouse: 'run lighthouse audit',
   technologies: 'detect technologies',
+  extract: 'extract product data',
   function: 'run function',
   search: 'search the web',
   pdf: 'generate PDF',
@@ -171,6 +186,10 @@ const PARSE_RULES = [
   [
     'function',
     /\bfunction\b|run (a |some )?(code|js|script)|custom (js|code|script)|evaluate|execute|\$\$?eval/
+  ],
+  [
+    'extract',
+    /product data|\bprices?\b|\bamazon\b|structured (data|json)|css selectors?/
   ],
   ['video', /\bvideo\b|\bmp4\b|extract video|video from/],
   ['audio', /\baudio\b|\bmp3\b|\bsound\b|podcast/],
@@ -267,8 +286,9 @@ const CYCLE = [
   'screenshot',
   'pdf',
   'metadata',
+  'video',
+  'extract',
   'search',
-  'function',
   'logo'
 ].map(promptFor)
 

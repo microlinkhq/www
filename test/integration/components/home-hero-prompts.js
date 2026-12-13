@@ -47,7 +47,7 @@ const CYCLE = derived('CYCLE')
 
 const MAPS = evaluate(
   [
-    'const { FN_SNIPPET, REQUEST_OPTS } = heroDemoRequests',
+    'const { AMAZON_PRODUCT_RULES, FN_SNIPPET, REQUEST_OPTS } = heroDemoRequests',
     slice('const AGENT_TASK', 'const agentPrompt'),
     slice('const INSTALL_COMMENT', 'const PROMPTS')
   ].join('\n'),
@@ -80,8 +80,9 @@ describe('home hero prompts', () => {
       'screenshot',
       'pdf',
       'metadata',
+      'video',
+      'extract',
       'search',
-      'function',
       'logo'
     ]
     CYCLE.forEach((text, i) => {
@@ -109,6 +110,21 @@ describe('home hero prompts', () => {
         heroDemoRequests.SNAPSHOT_URLS[vertical]
       )
     })
+  })
+
+  test('product data prompts parse to data extraction', () => {
+    expect(
+      parseLocal('extract product data of amazon.com/dp/0735211299').vertical
+    ).toBe('extract')
+    expect(parseLocal('get the price of amazon.com/dp/B0C').vertical).toBe(
+      'extract'
+    )
+    expect(
+      parseLocal('extract metadata of linkedin.com/in/satyanadella').vertical
+    ).toBe('metadata')
+    expect(
+      parseLocal('extract video of youtube.com/watch?v=dQw4w9WgXcQ').vertical
+    ).toBe('video')
   })
 
   test('a typed product phrase wins over keywords inside the query', () => {

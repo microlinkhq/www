@@ -16,7 +16,8 @@ import {
   Tag as TagIcon,
   Video as VideoIcon,
   Film as FilmIcon,
-  EighthNotes as MusicIcon
+  EighthNotes as MusicIcon,
+  Braces as BracesIcon
 } from 'lucide-react'
 
 // Single source of truth for the product line-up. The hero's product menu and
@@ -87,6 +88,12 @@ export const PRODUCTS = {
     href: '/insights',
     description: 'The tech stack behind any site'
   },
+  extract: {
+    label: 'Data extraction',
+    icon: BracesIcon,
+    href: '/docs/api/parameters/data',
+    description: 'Any page as structured JSON from CSS selectors'
+  },
   function: {
     label: 'Function',
     icon: Terminal,
@@ -150,6 +157,7 @@ export const PRODUCT_TILES = {
   search: { bg: colors.blue0, color: colors.blue7 },
   technologies: { bg: colors.violet0, color: colors.violet7 },
   function: { bg: colors.indigo0, color: colors.indigo8 },
+  extract: { bg: colors.teal0, color: colors.teal7 },
   text: { bg: colors.orange0, color: colors.orange6 },
   lighthouse: { bg: colors.teal0, color: colors.teal7 },
   video: { bg: colors.violet0, color: colors.violet7 },

@@ -2,6 +2,25 @@
 
 const FN_SNIPPET = "({ page }) => page.$$eval('a', els => els.map(a => a.href))"
 
+const AMAZON_PRODUCT_RULES = {
+  title: { selector: '#title', attr: 'text', type: 'title' },
+  price: {
+    selector: "input[name='items[0.base][customerVisiblePrice][amount]']",
+    attr: 'value',
+    type: 'number'
+  },
+  currency: {
+    selector: "input[name='items[0.base][customerVisiblePrice][currencyCode]']",
+    attr: 'value'
+  },
+  rating: {
+    selector: '#acrPopover .a-icon-alt, #acrCustomerReviewLink .a-icon-alt',
+    attr: 'text'
+  },
+  reviews: { selector: '#acrCustomerReviewLink [aria-label]', attr: 'text' },
+  image: { selector: '#landingImage, #main-image', attr: 'src', type: 'image' }
+}
+
 const REQUEST_OPTS = {
   screenshot: { screenshot: true },
   animated: { screenshot: { animated: true } },
@@ -17,6 +36,7 @@ const REQUEST_OPTS = {
     ping: false
   },
   technologies: { insights: { lighthouse: false, technologies: true } },
+  extract: { data: AMAZON_PRODUCT_RULES, meta: false },
   function: {
     function: FN_SNIPPET,
     meta: false,
@@ -37,13 +57,14 @@ const DEMO_URLS = {
   markdown: 'https://microlink.io/docs',
   html: 'https://example.com',
   text: 'https://en.wikipedia.org',
-  metadata: 'https://github.com/',
+  metadata: 'https://www.linkedin.com/in/satyanadella/',
   lighthouse: 'https://simonwillison.net',
   technologies: 'https://vercel.com',
+  extract: 'https://www.amazon.com/dp/0735211299',
   function: 'https://example.com',
   pdf: 'https://www.raycast.com',
   logo: 'https://github.com',
-  video: 'https://www.w3schools.com/html/html5_video.asp',
+  video: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
   audio: 'https://open.spotify.com/track/1W2919zs8SBCLTrOB1ftQT'
 }
 
@@ -69,6 +90,7 @@ const canonicalDemoUrl = (url, vertical) => {
 }
 
 module.exports = {
+  AMAZON_PRODUCT_RULES,
   FN_SNIPPET,
   REQUEST_OPTS,
   DEMO_URLS,

@@ -31,7 +31,8 @@ describe('home output', () => {
     ['text', 'No text in this response.'],
     ['function', 'The function returned no value.'],
     ['video', 'No video found on this page.'],
-    ['audio', 'No audio found on this page.']
+    ['audio', 'No audio found on this page.'],
+    ['extract', 'No data matched these rules.']
   ])('%s explains an empty response', (vertical, message) => {
     expect(render(vertical, {})).toContain(message)
     expect(render(vertical)).toContain(message)
@@ -54,6 +55,52 @@ describe('home output', () => {
     ['audio', { audio: { url: '/song.mp3' } }, '/song.mp3']
   ])('%s shows its result', (vertical, data, expected) => {
     expect(render(vertical, data)).toContain(expected)
+  })
+
+  test('extract lists every scalar field, title first, and shows image fields', () => {
+    const html = render('extract', {
+      price: 18.22,
+      currency: 'USD',
+      url: 'https://www.amazon.com/dp/0735211299',
+      title: 'Atomic Habits',
+      rating: null,
+      image: { url: '/cover.webp', type: 'webp' }
+    })
+    expect(html).toContain('18.22')
+    expect(html).toContain('USD')
+    expect(html).toContain('/cover.webp')
+    expect(html).not.toContain('rating')
+    expect(html.indexOf('Atomic Habits')).toBeLessThan(html.indexOf('18.22'))
+    expect(html.indexOf('18.22')).toBeLessThan(html.indexOf('amazon.com/dp'))
+  })
+
+  test('a YouTube file signed for the API server shows a poster card, not a dead player', () => {
+    const html = render('video', {
+      title: 'Never Gonna Give You Up',
+      publisher: 'YouTube',
+      image: {
+        url: 'https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg'
+      },
+      video: {
+        url: 'https://rr5---sn-ajab55-5a.googlevideo.com/videoplayback?ip=1.2.3.4',
+        type: 'mp4',
+        width: 640,
+        height: 360,
+        duration: 213,
+        size_pretty: '11.8 MB'
+      }
+    })
+    expect(html).not.toContain('<video')
+    expect(html).toContain('maxresdefault.jpg')
+    expect(html).toContain('MP4 · 640×360 · 3:33 · 11.8 MB')
+    expect(html).toContain('signed for the server that requested it')
+  })
+
+  test('a lookalike host still gets the real player', () => {
+    const html = render('video', {
+      video: { url: 'https://evilgooglevideo.com/clip.mp4' }
+    })
+    expect(html).toContain('<video')
   })
 
   test('lighthouse embeds the report for that page', () => {
