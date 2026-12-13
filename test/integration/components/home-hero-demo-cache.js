@@ -156,7 +156,8 @@ describe('hero demo snapshot cache', () => {
   })
 
   test('snapshots are fetched by the run and by the idle precache, through the same memoized fetch', () => {
-    expect(source.match(/fetchDemoSnapshot\(/g)).toHaveLength(1)
+    expect(source.match(/fetchDemoSnapshot\(/g).length).toBeGreaterThan(0)
+    expect(source.match(/\.fetch\(heroDemoPath\(/g)).toHaveLength(1)
     expect(source).toContain('fetchSnapshot: fetchDemoSnapshot')
     expect(source).toContain('usePrecacheDemos()')
   })

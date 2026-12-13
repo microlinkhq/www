@@ -38,16 +38,9 @@ describe('hero providers', () => {
       const { prompt, vertical } = demoPick(demo)
       const D = derive(prompt, vertical)
       expect(D.vertical, key).toBe(vertical)
-      if (vertical === 'search') {
-        expect(
-          searchDemoByUrl(D.fullUrl).example.payload.length,
-          key
-        ).toBeGreaterThan(0)
-      } else {
-        expect(heroDemoRequests.snapshotKeyFor(vertical, D.fullUrl), key).toBe(
-          demo
-        )
-      }
+      expect(heroDemoRequests.snapshotKeyFor(vertical, D.fullUrl), key).toBe(
+        demo
+      )
     })
   })
 
@@ -81,13 +74,22 @@ describe('hero providers', () => {
     expect(keys).toEqual(
       expect.arrayContaining(['facebook', 'tiktok', 'extract', 'metadata'])
     )
-    expect(keys).not.toContain('maps')
+    expect(keys).toContain('maps')
     expect(keys.every(key => SNAPSHOT_DEMOS[key])).toBe(true)
     expect(new Set(keys).size).toBe(keys.length)
   })
 })
 
+test('tiktok and linkedin show page data, not a video file', () => {
+  expect(demoPick('tiktok').vertical).toBe('metadata')
+  expect(demoPick('metadata').vertical).toBe('metadata')
+})
+
 describe('google maps search demo', () => {
+  test('the saved result and the bundled fallback search the same query', () => {
+    expect(SNAPSHOT_DEMOS.maps.search.query).toBe(MAPS_EXAMPLE.query)
+  })
+
   test('types a maps query and answers with the saved places', () => {
     const { prompt, vertical } = demoPick('maps')
     expect(prompt).toBe(`search google maps for ${MAPS_EXAMPLE.query}`)

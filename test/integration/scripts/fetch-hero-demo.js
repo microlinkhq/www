@@ -8,12 +8,40 @@ import heroDemoRequests from '../../../src/components/pages/home/hero-demo-reque
 import microlink from '../../../src/helpers/microlink.js'
 
 const { DEMO_URLS, SNAPSHOT_DEMOS, REQUEST_OPTS } = heroDemoRequests
-const { toEntry, dist, createFetchClient } = provider
+const { toEntry, dist, createFetchClient, snapshotKeys } = provider
+
+const SEARCH_KEYS = Object.keys(SNAPSHOT_DEMOS).filter(
+  key => SNAPSHOT_DEMOS[key].search
+)
+const PAGE_KEYS = Object.keys(SNAPSHOT_DEMOS).filter(
+  key => !SNAPSHOT_DEMOS[key].search
+)
+
+const place = n => ({
+  title: `Place ${n}`,
+  thumbnail: { url: `https://lh3.googleusercontent.com/p/${n}` }
+})
 
 const createClient = ({ failUrls = [], delayMs = 0 } = {}) => {
   let calls = 0
   let inFlight = 0
   let maxInFlight = 0
+  const track = async (fail, value) => {
+    calls++
+    inFlight++
+    maxInFlight = Math.max(maxInFlight, inFlight)
+    await new Promise(resolve => setTimeout(resolve, delayMs))
+    inFlight--
+    if (fail) throw new Error('boom')
+    return value
+  }
+  const search = (query, opts) =>
+    track(failUrls.includes(query), {
+      results: Array.from({ length: 8 }, (_, n) => place(n)),
+      html: '<html>',
+      markdown: '# results',
+      received: { query, opts }
+    })
   const request = async url => {
     calls++
     inFlight++
@@ -31,6 +59,7 @@ const createClient = ({ failUrls = [], delayMs = 0 } = {}) => {
   }
   return {
     request,
+    search,
     calls: () => calls,
     maxInFlight: () => maxInFlight
   }
@@ -74,7 +103,8 @@ describe('fetch-hero-demo provider', () => {
   })
 
   test('stores the apiUrl the hero recomputes in the browser', async () => {
-    for (const [key, { url, vertical }] of Object.entries(SNAPSHOT_DEMOS)) {
+    for (const key of PAGE_KEYS) {
+      const { url, vertical } = SNAPSHOT_DEMOS[key]
       const entry = await toEntry(key, createClient())
       expect(entry.apiUrl).toBe(
         microlink.apiUrl(url, REQUEST_OPTS[vertical] || {})
@@ -85,7 +115,7 @@ describe('fetch-hero-demo provider', () => {
   test('keeps keyless builds under the free concurrency limit', async () => {
     const client = createClient({ delayMs: 5 })
     await provider({ apiKey: '', client, dist: await tmpDist() })
-    expect(client.calls()).toBe(Object.keys(SNAPSHOT_DEMOS).length)
+    expect(client.calls()).toBe(PAGE_KEYS.length)
     expect(client.maxInFlight()).toBeLessThanOrEqual(2)
   })
 
@@ -103,7 +133,7 @@ describe('fetch-hero-demo provider', () => {
   test('writes every snapshot plus a manifest, then reuses them', async () => {
     const dist = await tmpDist()
     const client = createClient()
-    await provider({ client, dist })
+    await provider({ apiKey: 'secret', client, dist })
     const manifest = JSON.parse(readFileSync(path.join(dist, 'index.json')))
     expect(Object.keys(manifest).sort()).toEqual(
       Object.keys(SNAPSHOT_DEMOS).sort()
@@ -112,7 +142,7 @@ describe('fetch-hero-demo provider', () => {
       expect(existsSync(path.join(dist, `${key}.json`))).toBe(true)
     }
     const before = client.calls()
-    await provider({ client, dist })
+    await provider({ apiKey: 'secret', client, dist })
     expect(client.calls()).toBe(before)
   })
 
@@ -120,7 +150,7 @@ describe('fetch-hero-demo provider', () => {
     const dist = await tmpDist()
     await writeFile(path.join(dist, 'lighthouse.json'), '{}')
     await writeFile(path.join(dist, 'retired.json'), '{}')
-    await provider({ client: createClient(), dist })
+    await provider({ apiKey: '', client: createClient(), dist })
     expect(existsSync(path.join(dist, 'lighthouse.json'))).toBe(false)
     expect(existsSync(path.join(dist, 'retired.json'))).toBe(false)
     expect(existsSync(path.join(dist, 'screenshot.json'))).toBe(true)
@@ -129,7 +159,33 @@ describe('fetch-hero-demo provider', () => {
   test('fails the build when any snapshot fetch fails', async () => {
     const dist = await tmpDist()
     const client = createClient({ failUrls: [DEMO_URLS.pdf] })
-    await expect(provider({ client, dist })).rejects.toThrow('boom')
+    await expect(provider({ apiKey: '', client, dist })).rejects.toThrow('boom')
     expect(existsSync(path.join(dist, 'index.json'))).toBe(false)
+  })
+
+  test('search demos save only the query, type and top places', async () => {
+    expect(SEARCH_KEYS).toContain('maps')
+    const { search } = SNAPSHOT_DEMOS.maps
+    const entry = await toEntry('maps', createClient())
+    expect(entry.body.data.query).toBe(search.query)
+    expect(entry.body.data.type).toBe('maps')
+    expect(entry.body.data.results).toHaveLength(search.limit)
+    expect(entry.body.data.results[0]).toEqual(place(0))
+    expect(entry.body.data.html).toBeUndefined()
+    expect(entry.body.data.markdown).toBeUndefined()
+    expect(entry.apiUrl).toBe(
+      `https://pro.microlink.io/?url=${encodeURIComponent(
+        SNAPSHOT_DEMOS.maps.url
+      )}`
+    )
+    expect(entry.headers).toEqual({})
+  })
+
+  test('search demos need a key, so keyless builds skip them', async () => {
+    expect(snapshotKeys('')).toEqual(PAGE_KEYS)
+    expect(snapshotKeys('secret')).toEqual(Object.keys(SNAPSHOT_DEMOS))
+    const dist = await tmpDist()
+    await provider({ apiKey: '', client: createClient(), dist })
+    expect(existsSync(path.join(dist, 'maps.json'))).toBe(false)
   })
 })

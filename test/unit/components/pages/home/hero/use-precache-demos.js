@@ -20,6 +20,19 @@ describe('precaching the typing demo', () => {
     expect(keys).toHaveLength(CYCLE.length - 1)
   })
 
+  test('warms the place thumbnails of a maps result at the size it paints', () => {
+    expect(
+      snapshotMediaUrls(
+        snapshotWith({
+          results: [
+            { thumbnail: { url: 'https://lh3.googleusercontent.com/a' } },
+            { title: 'no photo' }
+          ]
+        })
+      )
+    ).toEqual(['https://lh3.googleusercontent.com/a=w128-h128-k-no'])
+  })
+
   test('reads the images a result will paint', () => {
     expect(
       snapshotMediaUrls(

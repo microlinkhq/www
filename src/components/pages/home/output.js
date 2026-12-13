@@ -12,6 +12,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import styled, { keyframes } from 'styled-components'
 import microlink from 'helpers/microlink'
 import { formatTranscript } from './format-transcript'
+import { PLACE_THUMBNAIL_PX, placeThumbnail } from './place-thumbnail'
 
 const MONO = fonts.mono
 
@@ -326,51 +327,102 @@ const placeFacts = place =>
     place.price?.level
   ].filter(Boolean)
 
+const PlaceThumb = ({ place }) => {
+  const [failed, setFailed] = useState(false)
+  const src = placeThumbnail(place)
+  const tile = {
+    width: `${PLACE_THUMBNAIL_PX}px`,
+    height: `${PLACE_THUMBNAIL_PX}px`,
+    flexShrink: 0,
+    borderRadius: 3,
+    bg: 'gray1'
+  }
+  if (!src || failed) {
+    return (
+      <Flex
+        aria-hidden='true'
+        css={theme({
+          ...tile,
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontSize: 2,
+          fontWeight: 'bold',
+          color: 'gray6'
+        })}
+      >
+        {(place.title || '?').charAt(0)}
+      </Flex>
+    )
+  }
+  return (
+    <Box
+      as='img'
+      src={src}
+      alt=''
+      width={PLACE_THUMBNAIL_PX}
+      height={PLACE_THUMBNAIL_PX}
+      decoding='async'
+      referrerPolicy='no-referrer'
+      onError={() => setFailed(true)}
+      css={theme({ ...tile, objectFit: 'cover', display: 'block' })}
+    />
+  )
+}
+
 const MapsOutput = ({ data }) => (
   <Box css={theme({ p: 4, maxHeight: PANEL_HEIGHT, overflow: 'auto' })}>
     <Flex css={theme({ flexDirection: 'column' })}>
       {(data.results || []).slice(0, 5).map(place => (
-        <Box
+        <Flex
           key={place.cid || place.title}
-          css={theme({ py: 3, borderBottom: 1, borderBottomColor: 'gray1' })}
+          css={theme({
+            gap: 3,
+            alignItems: 'center',
+            py: 3,
+            borderBottom: 1,
+            borderBottomColor: 'gray1'
+          })}
         >
-          <Box
-            as='span'
-            css={theme({
-              display: 'block',
-              fontSize: 1,
-              fontWeight: 'bold',
-              color: 'black'
-            })}
-          >
-            {place.title}
-          </Box>
-          <Box
-            as='span'
-            css={theme({
-              display: 'block',
-              mt: 1,
-              fontSize: 0,
-              color: 'gray8',
-              fontVariantNumeric: 'tabular-nums'
-            })}
-          >
-            {placeFacts(place).join(' · ')}
-          </Box>
-          {place.address && (
+          <PlaceThumb place={place} />
+          <Box css={theme({ minWidth: 0 })}>
+            <Box
+              as='span'
+              css={theme({
+                display: 'block',
+                fontSize: 1,
+                fontWeight: 'bold',
+                color: 'black'
+              })}
+            >
+              {place.title}
+            </Box>
             <Box
               as='span'
               css={theme({
                 display: 'block',
                 mt: 1,
                 fontSize: 0,
-                color: 'gray6'
+                color: 'gray8',
+                fontVariantNumeric: 'tabular-nums'
               })}
             >
-              {place.address}
+              {placeFacts(place).join(' · ')}
             </Box>
-          )}
-        </Box>
+            {place.address && (
+              <Box
+                as='span'
+                css={theme({
+                  display: 'block',
+                  mt: 1,
+                  fontSize: 0,
+                  color: 'gray6'
+                })}
+              >
+                {place.address}
+              </Box>
+            )}
+          </Box>
+        </Flex>
       ))}
     </Flex>
   </Box>

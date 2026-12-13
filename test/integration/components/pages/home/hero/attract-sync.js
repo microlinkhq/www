@@ -16,9 +16,17 @@ describe('the typing demo keeps the output in step with the prompt', () => {
       run.indexOf("if (snapshot.vertical === 'search')"),
       run.indexOf('const opts = ')
     )
-    expect(searchBranch).toContain('searchDemoByUrl(snapshot.fullUrl)')
-    expect(searchBranch).toContain('results: example.payload')
+    expect(searchBranch).toContain("snapshotKeyFor('search', snapshot.fullUrl)")
+    expect(searchBranch).toContain('fetchDemoSnapshot(key)')
+    expect(searchBranch).toContain('inlineSearchReq(snapshot)')
     expect(searchBranch).not.toContain('microlink.request')
+    const inline = run.slice(
+      run.indexOf('const inlineSearchReq'),
+      run.indexOf('export const useRunRequest')
+    )
+    expect(inline).toContain('searchDemoByUrl(snapshot.fullUrl)')
+    expect(inline).toContain('results: example.payload')
+    expect(inline).not.toContain('microlink.request')
   })
 
   test('a fully typed prompt runs its own request', () => {

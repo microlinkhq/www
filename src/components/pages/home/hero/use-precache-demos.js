@@ -2,6 +2,8 @@ import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { useEffect } from 'react'
 
 import { CYCLE, derive } from './constants'
+import { placeThumbnail } from 'components/pages/home/place-thumbnail'
+
 import { PROVIDERS } from './providers'
 import { fetchDemoSnapshot } from './requests'
 
@@ -31,7 +33,10 @@ export const precacheKeys = (cycle, providers) => [
 
 export const snapshotMediaUrls = snapshot => {
   const data = snapshot?.body?.data || {}
-  return MEDIA_FIELDS.map(field => data[field]?.url).filter(Boolean)
+  return [
+    ...MEDIA_FIELDS.map(field => data[field]?.url),
+    ...(data.results || []).map(placeThumbnail)
+  ].filter(Boolean)
 }
 
 export const precacheDemos = ({ keys, fetchSnapshot, warmImage, saveData }) =>

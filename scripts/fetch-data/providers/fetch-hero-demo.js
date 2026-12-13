@@ -20,8 +20,29 @@ const createFetchClient = (apiKey = process.env.MICROLINK_API_KEY) =>
 
 const concurrencyFor = apiKey => (apiKey ? Infinity : KEYLESS_CONCURRENCY)
 
+const snapshotKeys = apiKey =>
+  Object.keys(SNAPSHOT_DEMOS).filter(
+    key => apiKey || !SNAPSHOT_DEMOS[key].search
+  )
+
+const toSearchEntry = async ({ url, search }, client) => {
+  const { query, type, limit } = search
+  const { results } = await client.search(query, { type })
+  return {
+    apiUrl: `https://pro.microlink.io/?url=${encodeURIComponent(url)}`,
+    body: {
+      status: 'success',
+      data: { query, type, results: results.slice(0, limit) },
+      statusCode: 200
+    },
+    headers: {}
+  }
+}
+
 const toEntry = async (key, client = createFetchClient()) => {
-  const { url, vertical } = SNAPSHOT_DEMOS[key]
+  const demo = SNAPSHOT_DEMOS[key]
+  if (demo.search) return toSearchEntry(demo, client)
+  const { url, vertical } = demo
   const opts = REQUEST_OPTS[vertical]
   const apiUrl = keyless.apiUrl(url, opts)
   const { response, ...body } = await client.request(url, opts)
@@ -41,7 +62,7 @@ const fetchHeroDemo = ({
     async () => {
       await mkdir(dist, { recursive: true })
       const entries = await pMap(
-        Object.keys(SNAPSHOT_DEMOS),
+        snapshotKeys(apiKey),
         async key => {
           const entry = await toEntry(key, client)
           await writeFile(path.join(dist, `${key}.json`), JSON.stringify(entry))
@@ -66,4 +87,5 @@ module.exports = fetchHeroDemo
 module.exports.dist = DIST
 module.exports.toEntry = toEntry
 module.exports.concurrencyFor = concurrencyFor
+module.exports.snapshotKeys = snapshotKeys
 module.exports.createFetchClient = createFetchClient

@@ -278,9 +278,7 @@ const SEARCH_DEMOS = {
     example: MAPS_EXAMPLE,
     phrase: 'search google maps',
     surface: 'Google Maps',
-    url: `https://www.google.com/maps/search/${encodeURIComponent(
-      MAPS_EXAMPLE.query
-    )}`,
+    url: heroDemoRequests.SNAPSHOT_DEMOS.maps.url,
     opts: { type: 'maps' },
     comment: '[{ title, address, rating, ratingCount, price }, …]'
   }

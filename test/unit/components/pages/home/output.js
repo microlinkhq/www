@@ -193,6 +193,25 @@ describe('home output', () => {
     expect(html).toContain('Bare place')
   })
 
+  test('each place shows its thumbnail, or its initial when it has none', () => {
+    const html = render('search', {
+      type: 'maps',
+      results: [
+        {
+          title: 'With photo',
+          cid: '1',
+          thumbnail: { url: 'https://lh3.googleusercontent.com/grass-cs/abc' }
+        },
+        { title: 'No photo', cid: '2' }
+      ]
+    })
+    expect(html).toContain(
+      'src="https://lh3.googleusercontent.com/grass-cs/abc=w128-h128-k-no"'
+    )
+    expect(html.match(/<img/g)).toHaveLength(1)
+    expect(html).toMatch(/aria-hidden="true"[^>]*>N</)
+  })
+
   test('web search results keep the result cards', () => {
     const html = render('search', {
       results: [{ title: 'Guide', url: 'https://example.com/guide' }]

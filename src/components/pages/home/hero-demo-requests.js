@@ -81,7 +81,16 @@ const SNAPSHOT_URLS = Object.fromEntries(
   )
 )
 
+const MAPS_QUERY = 'restaurants madrid'
+
+const MAPS_RESULT_LIMIT = 5
+
 const EXTRA_DEMOS = {
+  maps: {
+    vertical: 'search',
+    url: `https://www.google.com/maps/search/${encodeURIComponent(MAPS_QUERY)}`,
+    search: { query: MAPS_QUERY, type: 'maps', limit: MAPS_RESULT_LIMIT }
+  },
   facebook: {
     vertical: 'metadata',
     url: 'https://www.facebook.com/reel/10155278547321729'
@@ -100,7 +109,7 @@ const EXTRA_DEMOS = {
     phrase: 'get lyrics'
   },
   tiktok: {
-    vertical: 'video',
+    vertical: 'metadata',
     url: 'https://www.tiktok.com/@scout2015/video/6718335390845095173'
   }
 }

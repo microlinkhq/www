@@ -140,6 +140,7 @@ const Hero = () => {
   const chipRef = useRef(null)
   const editorRef = useRef(null)
   const pendingCaret = useRef(null)
+  const revealPromptStart = useRef(false)
   const menuRef = useRef(null)
   const menuTimer = useRef(null)
   const menuRaf = useRef(null)
@@ -296,6 +297,11 @@ const Hero = () => {
 
   useIsomorphicLayoutEffect(() => {
     if (isFocused) return
+    if (revealPromptStart.current) {
+      revealPromptStart.current = false
+      if (editorRef.current) editorRef.current.scrollLeft = 0
+      return
+    }
     scrollCaretIntoView(editorRef.current)
   }, [dText, isFocused])
 
@@ -319,6 +325,8 @@ const Hero = () => {
   }
 
   const applyPick = (prompt, vertical) => {
+    if (prompt !== dText) revealPromptStart.current = true
+    else if (editorRef.current) editorRef.current.scrollLeft = 0
     takeOver(prompt)
     setDVert(vertical)
     closeMenu()

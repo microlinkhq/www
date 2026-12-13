@@ -23,32 +23,39 @@ export {
 
 const { REQUEST_OPTS, snapshotKeyFor } = heroDemoRequests
 
+const inlineSearchReq = snapshot => {
+  const { example, opts } = searchDemoByUrl(snapshot.fullUrl)
+  return {
+    status: 'success',
+    D: snapshot,
+    apiUrl: `https://pro.microlink.io/?url=${encodeURIComponent(
+      snapshot.fullUrl
+    )}`,
+    body: {
+      status: 'success',
+      data: {
+        query: example.query,
+        results: example.payload,
+        ...(opts && { type: opts.type })
+      },
+      statusCode: 200
+    },
+    headerRows: [],
+    bars: [],
+    totalMs: null,
+    elapsedMs: 0
+  }
+}
+
 export const useRunRequest = ({ reqId, setReq }) =>
   useCallback(
     async snapshot => {
       if (snapshot.vertical === 'search') {
-        const { example, opts } = searchDemoByUrl(snapshot.fullUrl)
-        reqId.current += 1
-        setReq({
-          status: 'success',
-          D: snapshot,
-          apiUrl: `https://pro.microlink.io/?url=${encodeURIComponent(
-            snapshot.fullUrl
-          )}`,
-          body: {
-            status: 'success',
-            data: {
-              query: example.query,
-              results: example.payload,
-              ...(opts && { type: opts.type })
-            },
-            statusCode: 200
-          },
-          headerRows: [],
-          bars: [],
-          totalMs: null,
-          elapsedMs: 0
-        })
+        const id = ++reqId.current
+        const key = snapshotKeyFor('search', snapshot.fullUrl)
+        const saved = key ? await fetchDemoSnapshot(key) : null
+        if (id !== reqId.current) return
+        setReq(saved ? snapshotReq(snapshot, saved) : inlineSearchReq(snapshot))
         return
       }
 

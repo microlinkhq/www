@@ -291,6 +291,22 @@ describe('home hero prompts', () => {
     expect(remove).toContain('.focus()')
   })
 
+  test('a menu pick shows the start of the prompt, while typing follows the caret', () => {
+    const pick = heroSlice('const applyPick', 'const pickVertical')
+    expect(pick).toContain(
+      'if (prompt !== dText) revealPromptStart.current = true'
+    )
+    expect(pick).toContain('editorRef.current.scrollLeft = 0')
+    const scroll = hero.slice(
+      hero.indexOf('if (revealPromptStart.current)'),
+      hero.indexOf('}, [dText, isFocused])')
+    )
+    expect(scroll).toContain('revealPromptStart.current = false')
+    expect(scroll.indexOf('scrollLeft = 0')).toBeLessThan(
+      scroll.indexOf('scrollCaretIntoView(editorRef.current)')
+    )
+  })
+
   test('focusing mid-animation completes the current example', () => {
     const focus = heroSlice('const onEditorFocus', 'useIsomorphicLayoutEffect(')
     expect(focus).toContain('if (!anim.current.userTook)')
