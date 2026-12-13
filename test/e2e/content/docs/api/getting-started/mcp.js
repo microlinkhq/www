@@ -24,7 +24,7 @@ const fetchPublishedTools = async () => {
   const tarball = await (await request(dist.tarball)).arrayBuffer()
   return uniqueMatches(
     gunzipSync(Buffer.from(tarball)).toString(),
-    /\bregister\(\s*server,\s*'(microlink_\w+)'/g
+    /(?:\bregister\(\s*server,\s*|\bname:\s*)'(microlink_\w+)'/g
   )
 }
 
