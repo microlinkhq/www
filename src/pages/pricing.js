@@ -133,7 +133,7 @@ const FAQ_SCHEMA = {
       name: 'Do you sign NDAs, DPAs or MSAs?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes, on Business and Enterprise: an NDA, a GDPR-compliant DPA and a service agreement, signed by both parties. We also complete vendor assessments and procurement questionnaires on request. Free and Pro run on our standard Terms of Service, and our standard DPA is published at https://microlink.io/dpa.'
+        text: 'Yes, on Business and Enterprise: an NDA, a GDPR-compliant DPA and a service agreement, signed by both parties. We also complete vendor assessments and procurement questionnaires on request. Free and Pro run on our standard Terms of Service, and our standard DPA is published at https://microlink.io/dpa. Our certificate of insurance is available on any plan, on request: https://microlink.io/insurance.'
       }
     },
     {
@@ -1444,7 +1444,9 @@ const Faqs = () => (
             <div>
               Free and Pro run on our standard{' '}
               <Link href='/terms'>Terms of Service</Link>. Our standard{' '}
-              <Link href='/dpa'>DPA</Link> is published.
+              <Link href='/dpa'>DPA</Link> is published, and our{' '}
+              <Link href='/insurance'>certificate of insurance</Link> is
+              available on any plan, on request.
             </div>
           </>
         )

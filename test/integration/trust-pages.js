@@ -5,7 +5,7 @@ import { describe, expect, test } from 'vitest'
 const MIN_TRUST_PAGE_CHARACTERS = 500
 const FRONTMATTER = /^---\n[\s\S]*?\n---\n/
 const IMPORT_LINE = /^import .*$/gm
-const TRUST_PAGES = ['about', 'contact', 'privacy', 'terms']
+const TRUST_PAGES = ['about', 'contact', 'insurance', 'privacy', 'terms']
 const WRAPPED_EMAIL = /<Email children='[^']*' \/>/g
 const MAILTO_HREF = /mailto:[^'")\s]+/g
 const EMAIL_ADDRESS = /[\w.+-]+@[\w-]+\.[\w.]+/
