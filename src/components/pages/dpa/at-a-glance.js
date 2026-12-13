@@ -62,12 +62,7 @@ const AtAGlance = () => (
     aria-labelledby='at-a-glance-title'
     css={theme({
       ...BLOCK_STYLE,
-      mt: 5,
-      p: [3, 3, 4, 4],
-      bg: 'gray0',
-      border: 1,
-      borderColor: 'black10',
-      borderRadius: 4
+      mt: 5
     })}
   >
     <Text
