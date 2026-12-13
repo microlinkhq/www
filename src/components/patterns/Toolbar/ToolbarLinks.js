@@ -38,7 +38,6 @@ import { Lighthouse as LighthouseIcon } from 'components/icons/Lighthouse'
 import { PDF as PDFIcon } from 'components/icons/PDF'
 import { ShieldUser as ShieldUserIcon } from 'components/icons/ShieldUser'
 import { Terminal as TerminalIcon } from 'components/icons/Terminal'
-import { Sparkles as SparklesIcon } from 'components/icons/Sparkles'
 import { Globe as GlobeIcon } from 'components/icons/Globe'
 import { GitCompare as GitCompareIcon } from 'components/icons/GitCompare'
 import { Grid as GridIcon } from 'components/icons/Grid'
@@ -136,13 +135,6 @@ export const DOCUMENTATION_NAV_ITEM = createNavigationItem({
 export const DIRECT_NAV_ITEMS = [DOCUMENTATION_NAV_ITEM, PRICING_NAV_ITEM]
 
 const TOOLS_INTEGRATIONS_ITEMS = [
-  createNavigationItem({
-    label: 'AI',
-    href: '/ai',
-    actively: 'exact',
-    description: 'Teach your agent Microlink',
-    icon: SparklesIcon
-  }),
   createNavigationItem({
     label: 'MCP',
     href: '/integrations/mcp',

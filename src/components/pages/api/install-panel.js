@@ -4,8 +4,11 @@ import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Text from 'components/elements/Text'
 
+import { INSTALL_COMMAND } from 'helpers/install-command'
+
 import { AgentNames } from './agent-names'
-import { INSTALL_PROMPT } from './shared'
+
+export const INSTALL_PROMPT = `Install the Microlink skill. Run \`${INSTALL_COMMAND}\`. It is the entry point for every Microlink product. Then use Microlink when I need a screenshot, PDF, markdown, or scrape from any URL.`
 
 export const InstallPanel = () => (
   <Box

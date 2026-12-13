@@ -5,8 +5,7 @@ import { mqlCode } from 'helpers/mql-code'
 import Box from 'components/elements/Box'
 import Terminal from 'components/elements/Terminal/Terminal'
 import SeoCodeSnippets from 'components/patterns/MultiCodeEditor/interactive/seo-code-snippets'
-import { InstallPanel } from 'components/pages/ai/install-panel'
-import { INSTALL_PROMPT } from 'components/pages/ai/shared'
+import { InstallPanel, INSTALL_PROMPT } from './install-panel'
 
 import { HERO_EXAMPLES } from './shared'
 

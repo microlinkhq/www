@@ -4,18 +4,11 @@ import { unavatarDomainUrl } from 'helpers/unavatar'
 
 import Box from 'components/elements/Box'
 
-export const SKILL_AGENTS = [
+const SKILL_AGENTS = [
   { name: 'Claude', domain: 'claude.ai' },
   { name: 'Cursor', domain: 'cursor.com' },
   { name: 'ChatGPT', domain: 'chatgpt.com' }
 ]
-
-export const FAQ_AGENTS = SKILL_AGENTS.map(agent =>
-  agent.name === 'Claude' ? { ...agent, name: 'Claude Code' } : agent
-)
-
-export const agentLead = (agents = SKILL_AGENTS) =>
-  agents.map(agent => agent.name).join(', ')
 
 const nameCss = theme({
   display: 'inline-flex',
