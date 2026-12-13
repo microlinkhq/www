@@ -253,7 +253,7 @@
     "lint": "standard",
     "postinstall": "npm run transpile",
     "postrelease": "npm run release:tags && npm run release:github",
-    "prebuild": "npm run clean:data && npm run build:data",
+    "prebuild": "npm run clean:data && npm run build:data && node scripts/prune-stale-static.js",
     "prebuild:storybook": "npm run clean:data && npm run build:data",
     "predev": "npm run build:data",
     "pretest": "npm run lint",
