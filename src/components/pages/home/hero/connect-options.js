@@ -1,7 +1,7 @@
 import {
   AGENT_SETUP_PROMPT,
+  CLAUDE_CODE_USER_INSTALL_COMMAND,
   CODEX_INSTALL_COMMAND,
-  MCP_INSTALL_COMMAND,
   commandPrompt,
   configPrompt
 } from 'helpers/agent-setup'
@@ -13,7 +13,7 @@ const prefill = (base, prompt) => `${base}${encodeURIComponent(prompt)}`
 const chatUrl = base => prefill(base, AGENT_SETUP_PROMPT)
 
 export const CODING_AGENT_PROMPTS = {
-  'claude-code': commandPrompt(MCP_INSTALL_COMMAND),
+  'claude-code': commandPrompt(CLAUDE_CODE_USER_INSTALL_COMMAND),
   codex: commandPrompt(CODEX_INSTALL_COMMAND),
   cursor: configPrompt('Add this to `.cursor/mcp.json`:')
 }

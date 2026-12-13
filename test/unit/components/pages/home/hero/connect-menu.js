@@ -26,6 +26,7 @@ import {
 } from '../../../../../../src/components/pages/home/hero/connect-options'
 import {
   AGENT_SETUP_PROMPT,
+  CLAUDE_CODE_USER_INSTALL_COMMAND,
   CODEX_INSTALL_COMMAND,
   MCP_CONFIG_JSON,
   MCP_INSTALL_COMMAND
@@ -75,7 +76,13 @@ describe('hero connect menu', () => {
       base: 'cursor://anysphere.cursor-deeplink/prompt',
       prompt: CODING_AGENT_PROMPTS.cursor
     })
-    expect(CODING_AGENT_PROMPTS['claude-code']).toContain(MCP_INSTALL_COMMAND)
+    expect(CODING_AGENT_PROMPTS['claude-code']).toContain(
+      CLAUDE_CODE_USER_INSTALL_COMMAND
+    )
+    expect(CLAUDE_CODE_USER_INSTALL_COMMAND).toContain('--scope user')
+    expect(CLAUDE_CODE_USER_INSTALL_COMMAND.replace(' --scope user', '')).toBe(
+      MCP_INSTALL_COMMAND
+    )
     expect(CODING_AGENT_PROMPTS.codex).toContain(CODEX_INSTALL_COMMAND)
     expect(CODING_AGENT_PROMPTS.cursor).toContain('.cursor/mcp.json')
     expect(CODING_AGENT_PROMPTS.cursor).toContain(MCP_CONFIG_JSON)

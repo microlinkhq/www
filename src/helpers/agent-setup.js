@@ -3,6 +3,9 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 export const MCP_INSTALL_COMMAND =
   'claude mcp add --transport stdio microlink -- npx -y @microlink/mcp'
 
+export const CLAUDE_CODE_USER_INSTALL_COMMAND =
+  'claude mcp add --scope user --transport stdio microlink -- npx -y @microlink/mcp'
+
 export const CODEX_INSTALL_COMMAND =
   'codex mcp add microlink -- npx -y @microlink/mcp'
 
