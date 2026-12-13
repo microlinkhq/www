@@ -7,7 +7,7 @@ const { source, slice, evaluate } = sourceHarness(
 
 const helpers = [
   "const INSTALL_COMMENT = '// npm install microlink.io'",
-  slice('const jsValueText', 'const CopyResultButton')
+  slice('const jsValueText', 'const CopyResultButton').replace(/^export /gm, '')
 ].join('\n')
 
 const copyPayload = evaluate(helpers, 'copyPayload')
@@ -15,7 +15,8 @@ const snippetText = evaluate(helpers, 'snippetText')
 
 describe('hero copy result', () => {
   test('the result panel hosts a copy result button', () => {
-    expect(source).toContain("aria-label='Copy result'")
+    expect(source).toContain('aria-label={copyLabel(tab)}')
+    expect(source).toContain("tab === 'prompt' ? 'Copy prompt' : 'Copy result'")
     expect(source).toContain('copyPayload(req, tab, snippet, snippetArg)')
     expect(source).toContain("trackEvent('hero copy result'")
     expect(source).toContain("&[data-copied='true']:hover")

@@ -1,7 +1,20 @@
 import React from 'react'
 import { describe, expect, test } from 'vitest'
 
-import { ResultPanel } from '../../../../../../src/components/pages/home/hero/result-panel'
+import {
+  MAPS_EXAMPLE,
+  SEARCH_EXAMPLE
+} from '../../../../../../src/components/pages/home/catalog'
+import {
+  DEFAULT_URLS,
+  demoPick,
+  derive
+} from '../../../../../../src/components/pages/home/hero/constants'
+import {
+  ResultPanel,
+  copyLabel,
+  copyPayload
+} from '../../../../../../src/components/pages/home/hero/result-panel'
 import { renderMarkup } from '../../../../../utils/render-markup'
 
 const FULL_URL = 'https://example.com'
@@ -99,5 +112,49 @@ describe('hero result panel data tab', () => {
     expect(html).toMatch(
       /id="hero-tabpanel" role="tabpanel" aria-labelledby="hero-tab-3"/
     )
+  })
+})
+
+describe('prompt tab', () => {
+  test('shows the agent prompt for the request on screen', () => {
+    const html = render({ tab: 'prompt', status: 'success', body: BODY })
+    expect(html).toContain('// Paste it into any AI agent')
+    expect(html).toContain('Using the Microlink MCP server')
+    expect(html).toContain(`extract the metadata from ${FULL_URL}`)
+    expect(html).toContain('aria-label="Copy prompt"')
+  })
+
+  test('copies the prompt as plain text, without the API URL comment', () => {
+    const req = {
+      D: { vertical: 'metadata', fullUrl: FULL_URL },
+      apiUrl: API_URL,
+      body: BODY
+    }
+    const prompt = copyPayload(req, 'prompt')
+    expect(prompt.startsWith('Using the Microlink MCP server')).toBe(true)
+    expect(prompt).not.toContain(API_URL)
+    expect(copyPayload(req, 'data').startsWith(`// ${API_URL}`)).toBe(true)
+  })
+
+  test('a search prompt names the surface and query, never a URL', () => {
+    const web = copyPayload(
+      { D: { vertical: 'search', fullUrl: DEFAULT_URLS.search } },
+      'prompt'
+    )
+    expect(web).toContain(`search Google for "${SEARCH_EXAMPLE.query}"`)
+    const maps = demoPick('maps')
+    const mapsPrompt = copyPayload(
+      { D: derive(maps.prompt, maps.vertical) },
+      'prompt'
+    )
+    expect(mapsPrompt).toContain(
+      `search Google Maps for "${MAPS_EXAMPLE.query}"`
+    )
+    expect(mapsPrompt).not.toContain('google.com/maps')
+  })
+
+  test('copy labels and analytics follow the tab', () => {
+    expect(copyLabel('prompt')).toBe('Copy prompt')
+    expect(copyLabel('code')).toBe('Copy result')
   })
 })

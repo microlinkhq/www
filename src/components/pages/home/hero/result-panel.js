@@ -18,7 +18,7 @@ import {
   ExternalLink as ExternalLinkIcon
 } from 'lucide-react'
 
-import { INSTALL_COMMENT } from './constants'
+import { INSTALL_COMMENT, agentPrompt } from './constants'
 import {
   ResultBody,
   TOOLBAR_HEIGHT,
@@ -120,8 +120,18 @@ const copyBody = (req, tab, snippet, snippetArg) => {
   return JSON.stringify(req.body, null, 2)
 }
 
-const copyPayload = (req, tab, snippet, snippetArg) =>
-  `// ${req.apiUrl}\n${copyBody(req, tab, snippet, snippetArg)}`
+export const copyPayload = (req, tab, snippet, snippetArg) =>
+  tab === 'prompt'
+    ? agentPrompt(req.D)
+    : `// ${req.apiUrl}\n${copyBody(req, tab, snippet, snippetArg)}`
+
+export const trackResultCopy = (tab, D) =>
+  tab === 'prompt'
+    ? trackEvent('hero copy prompt', { product: D.vertical })
+    : trackEvent('hero copy result', { tab, product: D.vertical })
+
+export const copyLabel = tab =>
+  tab === 'prompt' ? 'Copy prompt' : 'Copy result'
 
 const CopyResultButton = styled(HeaderAction)`
   &[data-copied='true'],
@@ -141,7 +151,7 @@ const ResultActions = React.memo(({ tab, req }) => {
 
   const copyResult = () => {
     whenCopied(copyPayload(req, tab, snippet, snippetArg), () => {
-      trackEvent('hero copy result', { tab, product: D.vertical })
+      trackResultCopy(tab, D)
       setCopied(true)
       clearTimeout(copiedTimer.current)
       copiedTimer.current = setTimeout(() => setCopied(false), 1500)
@@ -170,8 +180,8 @@ const ResultActions = React.memo(({ tab, req }) => {
         <CopyResultButton
           type='button'
           data-copied={copied}
-          title='Copy result'
-          aria-label='Copy result'
+          title={copyLabel(tab)}
+          aria-label={copyLabel(tab)}
           onClick={copyResult}
         >
           {copied

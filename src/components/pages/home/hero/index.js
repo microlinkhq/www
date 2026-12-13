@@ -30,7 +30,6 @@ import {
   scrollCaretIntoView,
   setCaretOffset
 } from './composer'
-import { AgentConnect } from './agent-connect'
 import { HeroActions } from './actions'
 import { HeroHeadline } from './headline'
 import { fadeIn, reduceMotion } from './primitives'
@@ -415,8 +414,6 @@ const Hero = () => {
             handleForward={() => navigate(1)}
           />
         </ResultPanel>
-
-        <AgentConnect D={D} />
       </Content>
     </Section>
   )

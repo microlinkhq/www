@@ -14,6 +14,7 @@ import { JsonView } from './json-view'
 import { GRADIENT, fadeIn, reduceMotion } from './primitives'
 import {
   CodeContent,
+  PromptContent,
   ErrorContent,
   HeadersContent,
   RateLimitedContent
@@ -162,7 +163,8 @@ export const resultPanes = ({
     headersReady: paneReady(isLoading, hasHeaders),
     timing: tabs && tab === 'timing',
     timingReady: paneReady(isLoading, hasBars),
-    code: tabs && tab === 'code'
+    code: tabs && tab === 'code',
+    prompt: tabs && tab === 'prompt'
   }
 }
 
@@ -228,6 +230,8 @@ export const ResultBody = React.memo(({ tab, req }) => {
         {panes.code && (
           <CodeContent snippet={snippet} snippetArg={snippetArg} />
         )}
+
+        {panes.prompt && <PromptContent D={req.D} />}
       </TabContent>
     </Viewport>
   )
