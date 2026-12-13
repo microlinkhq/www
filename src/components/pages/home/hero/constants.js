@@ -237,7 +237,8 @@ const keywordVertical = text => {
   const vertical = (PARSE_RULES.find(([, rule]) => rule.test(text)) || [
     'screenshot'
   ])[0]
-  return vertical === 'video' && TRANSCRIPT_INTENT.test(text)
+  return (vertical === 'video' || vertical === 'audio') &&
+    TRANSCRIPT_INTENT.test(text)
     ? 'markdown'
     : vertical
 }

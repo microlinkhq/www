@@ -177,6 +177,12 @@ describe('google maps search demo', () => {
     expect(parseLocal('screenshot of the lyrics').vertical).toBe('screenshot')
     expect(parseLocal('pdf of the transcript').vertical).toBe('pdf')
     expect(parseLocal('logo of the captions').vertical).toBe('logo')
+    for (const word of ['audio', 'mp3', 'sound', 'podcast']) {
+      expect(parseLocal(`get the transcript of this ${word}`).vertical).toBe(
+        'markdown'
+      )
+    }
+    expect(parseLocal('mp3 from example.com').vertical).toBe('audio')
   })
 
   test('an unknown search URL falls back to web search', () => {
