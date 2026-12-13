@@ -19,14 +19,21 @@ const request = async url => {
 const uniqueMatches = (content, pattern) =>
   [...new Set(Array.from(content.matchAll(pattern), ([, name]) => name))].sort()
 
+const toolNames = source => uniqueMatches(source, /name: '(microlink_\w+)'/g)
+
 const fetchPublishedTools = async () => {
   const { dist } = await (await request(PACKAGE_URL)).json()
   const tarball = await (await request(dist.tarball)).arrayBuffer()
-  return uniqueMatches(
-    gunzipSync(Buffer.from(tarball)).toString(),
-    /(?:\bregister\(\s*server,\s*|\bname:\s*)'(microlink_\w+)'/g
-  )
+  return toolNames(gunzipSync(Buffer.from(tarball)).toString())
 }
+
+test('tool names come from tool definitions, not from mentions', () => {
+  expect(
+    toolNames(
+      "name: 'microlink_a', description: 'use microlink_b', includes('microlink_c')"
+    )
+  ).toEqual(['microlink_a'])
+})
 
 test(
   'the MCP docs list every tool in the published package and no others',
