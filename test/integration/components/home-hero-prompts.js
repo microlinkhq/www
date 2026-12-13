@@ -112,9 +112,9 @@ describe('home hero prompts', () => {
     })
   })
 
-  test('the markdown request skips metadata, so it returns only the markdown', () => {
+  test('the markdown request skips metadata and the table of contents, so it opens on the page content', () => {
     expect(heroDemoRequests.REQUEST_OPTS.markdown).toEqual({
-      data: { markdown: { attr: 'markdown' } },
+      data: { markdown: { attr: 'markdown', toc: false } },
       meta: false
     })
   })

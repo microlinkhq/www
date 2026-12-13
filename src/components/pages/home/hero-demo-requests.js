@@ -26,7 +26,10 @@ const REQUEST_OPTS = {
   animated: { screenshot: { animated: true } },
   preview: {},
   embed: { iframe: true },
-  markdown: { data: { markdown: { attr: 'markdown' } }, meta: false },
+  markdown: {
+    data: { markdown: { attr: 'markdown', toc: false } },
+    meta: false
+  },
   html: { data: { html: { attr: 'html' } }, meta: false, ping: false },
   text: { data: { text: { attr: 'text' } }, meta: false, ping: false },
   metadata: {},
@@ -54,7 +57,7 @@ const DEMO_URLS = {
   animated: 'https://sauron-webgl.vercel.app/',
   preview: 'https://github.com/',
   embed: 'https://www.ted.com/talks/tim_berners_lee_the_next_web',
-  markdown: 'https://microlink.io/docs',
+  markdown: 'https://react.dev/learn',
   html: 'https://example.com',
   text: 'https://en.wikipedia.org',
   metadata: 'https://www.linkedin.com/in/satyanadella/',

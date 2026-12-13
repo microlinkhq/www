@@ -63,6 +63,7 @@ const CODE_TAB = {
   markdown: {
     binding: 'markdown',
     method: 'markdown',
+    opts: { toc: false },
     log: 'markdown',
     comment: 'page content as Markdown'
   },
