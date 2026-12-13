@@ -26,7 +26,7 @@ const REQUEST_OPTS = {
   animated: { screenshot: { animated: true } },
   preview: {},
   embed: { iframe: true },
-  markdown: { data: { markdown: { attr: 'markdown' } } },
+  markdown: { data: { markdown: { attr: 'markdown' } }, meta: false },
   html: { data: { html: { attr: 'html' } }, meta: false, ping: false },
   text: { data: { text: { attr: 'text' } }, meta: false, ping: false },
   metadata: {},

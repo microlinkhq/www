@@ -112,6 +112,13 @@ describe('home hero prompts', () => {
     })
   })
 
+  test('the markdown request skips metadata, so it returns only the markdown', () => {
+    expect(heroDemoRequests.REQUEST_OPTS.markdown).toEqual({
+      data: { markdown: { attr: 'markdown' } },
+      meta: false
+    })
+  })
+
   test('product data prompts parse to data extraction', () => {
     expect(
       parseLocal('extract product data of amazon.com/dp/0735211299').vertical
