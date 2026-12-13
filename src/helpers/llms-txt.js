@@ -12,7 +12,7 @@ const MACHINE_READABLE = `## Machine-readable
 
 - [OpenAPI](https://microlink.io/openapi.json): Microlink API specification
 - [API catalog](https://microlink.io/.well-known/api-catalog): RFC 9727 linkset of Microlink APIs
-- [MCP server card](https://microlink.io/.well-known/mcp/server-card.json): Remote Microlink MCP server
+- [MCP server](https://registry.modelcontextprotocol.io/v0.1/servers/io.microlink%2Fmcp/versions/latest): Microlink MCP server in the official MCP Registry
 - [Agent skills](https://microlink.io/.well-known/agent-skills/index.json): Agent skills discovery index
 - [AI catalog](https://microlink.io/.well-known/ai-catalog.json): Agentic resource discovery manifest
 - [auth.md](https://microlink.io/auth.md): How agents get and use a Microlink API key
