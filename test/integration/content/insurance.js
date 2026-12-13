@@ -12,7 +12,7 @@ const FOOTER = readFileSync(
 const POLICY_PERIOD =
   /\*\*Policy period\*\*: (\d{1,2} \w+ \d{4}) to (\d{1,2} \w+ \d{4})/
 const CERTIFICATE_MAILTO =
-  /<Link href='mailto:hello@microlink\.io\?subject=Certificate%20of%20insurance%20request[^']*'><Email children='hello@microlink\.io' \/><\/Link>/
+  /<Link href=\{INSURANCE_MAILTO\}><Email children='hello@microlink\.io' \/><\/Link>/
 const BARE_EMAIL = /(?<!['=:])\bhello@microlink\.io\b(?![?'])/
 
 const policyPeriod = () => {
@@ -48,6 +48,15 @@ describe('/insurance', () => {
     )
     expect(PAGE).toContain(
       '**Professional indemnity and general liability**: €2,000,000 aggregate per policy period, shared.'
+    )
+  })
+
+  test('renders the certificate request card near the top', () => {
+    expect(PAGE).toContain(
+      "import { RequestCertificateCta } from 'components/pages/insurance/request-cta'"
+    )
+    expect(PAGE.indexOf('<RequestCertificateCta />')).toBeLessThan(
+      PAGE.indexOf('## At a glance')
     )
   })
 
