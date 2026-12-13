@@ -40,6 +40,17 @@ describe('menu arrow keys', () => {
     expect(move('tiktok', 'ArrowDown')).toBe('screenshot')
   })
 
+  test('a few pixels of wrap stays one row, and a step past that opens the next', () => {
+    const a = cell('a', 0, 0)
+    const next = cell('next', 0, 44)
+    const wrapped = cell('wrapped', 120, 3)
+    const stepped = cell('stepped', 120, 5)
+    expect(nextMenuItem([a, wrapped, next], a, 'ArrowDown').name).toBe('next')
+    expect(nextMenuItem([a, stepped, next], a, 'ArrowDown').name).toBe(
+      'stepped'
+    )
+  })
+
   test('down from a short row crosses into the next section by column', () => {
     expect(move('facebook', 'ArrowDown')).toBe('tiktok')
     expect(
