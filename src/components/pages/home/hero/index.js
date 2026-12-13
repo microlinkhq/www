@@ -38,6 +38,7 @@ import {
 import { ResultPanel } from './result-panel'
 import { useSwapVeil } from './use-swap-veil'
 import { useAttractCycle } from './use-attract-cycle'
+import { usePrecacheDemos } from './use-precache-demos'
 import { getBrandHostname, useDomainBrand } from './use-domain-brand'
 import { useMenuBehavior } from './use-menu-behavior'
 import {
@@ -189,6 +190,8 @@ const Hero = () => {
       }),
     [veilSwap, anim, runRequest]
   )
+
+  usePrecacheDemos()
 
   useAttractCycle({
     anim,
