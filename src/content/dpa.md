@@ -6,13 +6,10 @@ lastEdited: true
 ---
 
 import DpaHero from 'components/pages/dpa/hero'
-import AtAGlance from 'components/pages/dpa/at-a-glance'
 import { RequestCta, RequestSignedCta } from 'components/pages/dpa/request-cta'
 import TableOfContents from 'components/pages/dpa/table-of-contents'
 
 <DpaHero />
-
-<AtAGlance />
 
 <RequestCta />
 
