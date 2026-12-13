@@ -23,6 +23,11 @@ describe('formatTranscript', () => {
     )
   })
 
+  test('four notes is a caption and three notes stays prose', () => {
+    expect(formatTranscript('[Music] ♪ a ♪ b ♪ c ♪')).toBe('a ♪ b ♪ c')
+    expect(formatTranscript('[Music] ♪ a ♪ b ♪')).toBe('[Music] ♪ a ♪ b ♪')
+  })
+
   test.each([
     ['regular markdown', '# Title\n\nSome ♪ text ♪ ♪ here ♪ ♪ and ♪'],
     ['a page with a stray note', 'The band ♪ played ♪ all night'],
