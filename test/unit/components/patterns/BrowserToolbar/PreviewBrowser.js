@@ -1,6 +1,10 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import React, { act, useState } from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
+import { AGENT_TASK } from '../../../../../src/helpers/agent-prompt'
 import { PreviewBrowser } from '../../../../../src/components/patterns/BrowserToolbar/PreviewBrowser'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 import {
@@ -11,6 +15,32 @@ import {
 
 const SAVED = { url: 'https://saved.example/', title: 'Saved title' }
 const BLUR_MS = 200
+const PRODUCT_TASK = { 'link-preview': 'preview', embed: 'embed' }
+const PAGES_DIR = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../../../../src/pages'
+)
+
+const previewPageProducts = () => {
+  const products = []
+  const walk = dir => {
+    for (const name of fs.readdirSync(dir)) {
+      const full = path.join(dir, name)
+      if (fs.statSync(full).isDirectory()) {
+        walk(full)
+        continue
+      }
+      if (!name.endsWith('.js')) continue
+      const source = fs.readFileSync(full, 'utf8')
+      if (!source.includes('PreviewBrowser')) continue
+      for (const match of source.matchAll(/product='([^']+)'/g)) {
+        products.push(match[1])
+      }
+    }
+  }
+  walk(PAGES_DIR)
+  return products
+}
 
 let deepLinkQuery = {}
 let page
@@ -55,6 +85,26 @@ afterEach(async () => {
 })
 
 describe('PreviewBrowser', () => {
+  test('the Prompt tab names the task for every preview page product', async () => {
+    const products = previewPageProducts()
+    expect(products.sort()).toEqual(Object.keys(PRODUCT_TASK).sort())
+    for (let index = 0; index < products.length; index++) {
+      if (index > 0) await page.unmount()
+      const product = products[index]
+      await mount({ product })
+      await page.click(browserTab(page, 'Prompt'))
+      const html = page
+        .all(node => node.nodeName === 'CODE')
+        .map(node => page.props(node).dangerouslySetInnerHTML?.__html || '')
+        .join('\n')
+      expect(page.byLabel('Copy prompt')).toBeDefined()
+      expect(html).toContain(
+        `${AGENT_TASK[PRODUCT_TASK[product]]} ${SAVED.url}`
+      )
+      expect(html).not.toContain('undefined')
+    }
+  })
+
   test('starts on the saved URL with no request', async () => {
     const { onSubmit } = await mount()
     expect(`https://${input().value}`).toBe(SAVED.url)

@@ -56,13 +56,13 @@ const warmImage = url => {
   image.src = url
 }
 
-const whenIdle = run => {
-  if (window.requestIdleCallback) {
-    const id = window.requestIdleCallback(run, { timeout: IDLE_TIMEOUT_MS })
-    return () => window.cancelIdleCallback(id)
+export const whenIdle = (run, host = window) => {
+  if (host.requestIdleCallback) {
+    const id = host.requestIdleCallback(run, { timeout: IDLE_TIMEOUT_MS })
+    return () => host.cancelIdleCallback(id)
   }
-  const id = window.setTimeout(run, IDLE_TIMEOUT_MS)
-  return () => window.clearTimeout(id)
+  const id = host.setTimeout(run, IDLE_TIMEOUT_MS)
+  return () => host.clearTimeout(id)
 }
 
 export const usePrecacheDemos = () =>

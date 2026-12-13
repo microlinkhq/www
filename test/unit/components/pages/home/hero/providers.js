@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest'
 import heroDemoRequests from '../../../../../../src/components/pages/home/hero-demo-requests'
 import {
   CYCLE,
+  DEFAULT_URLS,
   demoPick,
   derive,
   isDemoSite,
@@ -113,6 +114,16 @@ describe('google maps search demo', () => {
     const D = derive(`search the web for ${SEARCH_EXAMPLE.query}`)
     expect(searchDemoByUrl(D.fullUrl).example).toBe(SEARCH_EXAMPLE)
     expect(searchDemoByUrl(D.fullUrl).opts).toBeUndefined()
+  })
+
+  test('maps in the query stays a web search, and maps in the command opens Google Maps', () => {
+    expect(derive('search the web for subway maps').fullUrl).toBe(
+      DEFAULT_URLS.search
+    )
+    expect(derive('search google for maps').fullUrl).toBe(DEFAULT_URLS.search)
+    expect(derive('search maps for restaurants madrid').fullUrl).toBe(
+      SNAPSHOT_DEMOS.maps.url
+    )
   })
 
   test('an unknown search URL falls back to web search', () => {

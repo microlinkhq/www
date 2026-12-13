@@ -3,6 +3,8 @@ import Flex from 'components/elements/Flex'
 import { theme } from 'theme'
 import React from 'react'
 
+import { openHref } from './result-list'
+
 const MAX_ROWS = 50
 
 const countFormat = new Intl.NumberFormat('en-US')
@@ -65,49 +67,52 @@ export const sitemapRows = data => {
 
 export const hasSitemapEntries = data => sitemapRows(data).shown.length > 0
 
-const Row = ({ loc, label, date }) => (
-  <Flex
-    css={theme({
-      gap: 3,
-      py: 2,
-      alignItems: 'baseline',
-      justifyContent: 'space-between',
-      borderBottom: 1,
-      borderBottomColor: 'gray1'
-    })}
-  >
-    <Box
-      as='a'
-      href={loc}
-      target='_blank'
-      rel='noopener noreferrer'
+const Row = ({ loc, label, date }) => {
+  const href = openHref(loc)
+  return (
+    <Flex
       css={theme({
-        minWidth: 0,
-        fontSize: 0,
-        fontFamily: 'mono',
-        color: 'grape7',
-        textDecoration: 'none',
-        wordBreak: 'break-all',
-        _hover: { textDecoration: 'underline' }
+        gap: 3,
+        py: 2,
+        alignItems: 'baseline',
+        justifyContent: 'space-between',
+        borderBottom: 1,
+        borderBottomColor: 'gray1'
       })}
     >
-      {label}
-    </Box>
-    {date && (
       <Box
-        as='span'
+        as={href ? 'a' : 'span'}
+        href={href || undefined}
+        target={href ? '_blank' : undefined}
+        rel={href ? 'noopener noreferrer' : undefined}
         css={theme({
-          flexShrink: 0,
+          minWidth: 0,
           fontSize: 0,
-          color: 'gray6',
-          fontVariantNumeric: 'tabular-nums'
+          fontFamily: 'mono',
+          color: 'grape7',
+          textDecoration: 'none',
+          wordBreak: 'break-all',
+          _hover: { textDecoration: 'underline' }
         })}
       >
-        {date}
+        {label}
       </Box>
-    )}
-  </Flex>
-)
+      {date && (
+        <Box
+          as='span'
+          css={theme({
+            flexShrink: 0,
+            fontSize: 0,
+            color: 'gray6',
+            fontVariantNumeric: 'tabular-nums'
+          })}
+        >
+          {date}
+        </Box>
+      )}
+    </Flex>
+  )
+}
 
 export const SitemapOutput = ({ data, maxHeight }) => {
   const { shown, hidden } = sitemapRows(data)

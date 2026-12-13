@@ -4,7 +4,8 @@ import { CYCLE } from '../../../../../../src/components/pages/home/hero/constant
 import {
   cycleSnapshotKeys,
   precacheDemos,
-  snapshotMediaUrls
+  snapshotMediaUrls,
+  whenIdle
 } from '../../../../../../src/components/pages/home/hero/use-precache-demos'
 
 const snapshotWith = data => ({ body: { data } })
@@ -94,6 +95,27 @@ describe('precaching the typing demo', () => {
       saveData: true
     })
     expect(warmImage).not.toHaveBeenCalled()
+  })
+
+  test('schedules during idle when the browser can, and on a timer when it cannot', () => {
+    const run = vi.fn()
+    const idleHost = {
+      requestIdleCallback: vi.fn(() => 7),
+      cancelIdleCallback: vi.fn()
+    }
+    whenIdle(run, idleHost)()
+    expect(idleHost.requestIdleCallback).toHaveBeenCalledWith(run, {
+      timeout: 2000
+    })
+    expect(idleHost.cancelIdleCallback).toHaveBeenCalledWith(7)
+
+    const timerHost = {
+      setTimeout: vi.fn(() => 9),
+      clearTimeout: vi.fn()
+    }
+    whenIdle(run, timerHost)()
+    expect(timerHost.setTimeout).toHaveBeenCalledWith(run, 2000)
+    expect(timerHost.clearTimeout).toHaveBeenCalledWith(9)
   })
 
   test('a missing result does not stop the others', async () => {

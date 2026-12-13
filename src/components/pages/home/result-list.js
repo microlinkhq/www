@@ -89,15 +89,31 @@ export const ResultLine = ({ color = 'gray6', mono = false, children }) =>
       )
     : null
 
+const OPENABLE_PROTOCOLS = new Set(['http:', 'https:', 'tel:'])
+
+export const openHref = href => {
+  try {
+    const { protocol } = new URL(href)
+    return OPENABLE_PROTOCOLS.has(protocol) ? href : null
+  } catch {
+    return null
+  }
+}
+
 const linkTarget = href => (href.startsWith('tel:') ? undefined : '_blank')
 
-export const ResultLinks = ({ links }) =>
-  links.length > 0 && (
+export const ResultLinks = ({ links }) => {
+  const open = links.flatMap(({ label, href }) => {
+    const safe = openHref(href)
+    return safe ? [{ label, href: safe }] : []
+  })
+  if (open.length === 0) return null
+  return (
     <Flex
       as='span'
       css={theme({ flexWrap: 'wrap', columnGap: 3, rowGap: 1, mt: 2 })}
     >
-      {links.map(({ label, href }) => (
+      {open.map(({ label, href }) => (
         <Box
           key={href}
           as='a'
@@ -117,40 +133,44 @@ export const ResultLinks = ({ links }) =>
       ))}
     </Flex>
   )
+}
 
-export const ResultRow = ({ tile, title, href, children, links = [] }) => (
-  <Flex
-    css={theme({
-      gap: 3,
-      alignItems: 'flex-start',
-      py: 3,
-      borderBottom: 1,
-      borderBottomColor: 'gray1'
-    })}
-  >
-    {tile}
-    <Box css={theme({ minWidth: 0 })}>
-      <Box
-        as={href ? 'a' : 'span'}
-        href={href || undefined}
-        target={href ? '_blank' : undefined}
-        rel={href ? 'noopener noreferrer' : undefined}
-        css={theme({
-          display: 'block',
-          fontSize: 1,
-          fontWeight: 'bold',
-          color: 'black',
-          textDecoration: 'none',
-          _hover: { textDecoration: 'underline' }
-        })}
-      >
-        {title}
+export const ResultRow = ({ tile, title, href, children, links = [] }) => {
+  const destination = openHref(href)
+  return (
+    <Flex
+      css={theme({
+        gap: 3,
+        alignItems: 'flex-start',
+        py: 3,
+        borderBottom: 1,
+        borderBottomColor: 'gray1'
+      })}
+    >
+      {tile}
+      <Box css={theme({ minWidth: 0 })}>
+        <Box
+          as={destination ? 'a' : 'span'}
+          href={destination || undefined}
+          target={destination ? linkTarget(destination) : undefined}
+          rel={destination ? 'noopener noreferrer' : undefined}
+          css={theme({
+            display: 'block',
+            fontSize: 1,
+            fontWeight: 'bold',
+            color: 'black',
+            textDecoration: 'none',
+            _hover: { textDecoration: 'underline' }
+          })}
+        >
+          {title}
+        </Box>
+        {children}
+        <ResultLinks links={links} />
       </Box>
-      {children}
-      <ResultLinks links={links} />
-    </Box>
-  </Flex>
-)
+    </Flex>
+  )
+}
 
 export const ResultList = ({ maxHeight, children }) => (
   <Box css={theme({ p: 4, maxHeight, overflow: 'auto' })}>

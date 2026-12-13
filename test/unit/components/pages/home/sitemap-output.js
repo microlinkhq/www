@@ -60,6 +60,14 @@ describe('sitemap output', () => {
     expect(html).not.toContain('page-50"')
   })
 
+  test('a location that is not an http link is text', () => {
+    const html = renderMarkup(
+      <SitemapOutput data={{ urls: [{ loc: 'javascript:alert(1)' }] }} />
+    )
+    expect(html).not.toContain('<a')
+    expect(html).not.toContain('href="javascript:')
+  })
+
   test('a sitemap index lists its nested sitemaps as links', () => {
     const html = renderMarkup(
       <SitemapOutput

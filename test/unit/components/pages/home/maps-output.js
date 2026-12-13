@@ -107,6 +107,24 @@ describe('google maps place data', () => {
     expect(html).not.toContain('<a')
   })
 
+  test('a booking link that is not http or tel is dropped', () => {
+    const html = renderMarkup(
+      <MapsOutput
+        data={{
+          results: [
+            {
+              title: 'Cafe',
+              cid: '1',
+              booking: { links: ['javascript:alert(1)'] }
+            }
+          ]
+        }}
+      />
+    )
+    expect(html).toContain('Google Maps')
+    expect(html).not.toContain('javascript:')
+  })
+
   test('shows at most five places', () => {
     const results = Array.from({ length: 8 }, (_, n) => ({
       title: `Place ${n}`,

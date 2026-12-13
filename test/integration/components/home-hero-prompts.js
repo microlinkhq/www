@@ -85,9 +85,9 @@ describe('home hero prompts', () => {
       'metadata',
       'pdf',
       'markdown',
-      'search',
-      'logo'
+      'search'
     ]
+    expect(want).toHaveLength(CYCLE.length)
     CYCLE.forEach((text, i) => {
       expect(parseLocal(text).vertical).toBe(want[i])
     })

@@ -277,8 +277,10 @@ const SEARCH_DEMOS = {
   }
 }
 
+const searchAction = text => text.split(/\s+for\s+/i)[0]
+
 const searchDemoFor = text =>
-  SEARCH_DEMOS[MAPS_QUERY_PATTERN.test(text) ? 'maps' : 'search']
+  SEARCH_DEMOS[MAPS_QUERY_PATTERN.test(searchAction(text)) ? 'maps' : 'search']
 
 const searchDemoByUrl = url =>
   Object.values(SEARCH_DEMOS).find(demo => demo.url === url) ||

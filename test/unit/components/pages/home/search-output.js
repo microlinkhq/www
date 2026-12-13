@@ -61,6 +61,27 @@ describe('web search output', () => {
     ].forEach(text => expect(html).toContain(text))
   })
 
+  test('shows at most five results', () => {
+    const results = Array.from({ length: 8 }, (_, n) => ({
+      title: `Result ${n}`,
+      url: `https://example.com/${n}`
+    }))
+    const html = renderMarkup(<SearchOutput data={{ results }} />)
+    expect(html).toContain('Result 4')
+    expect(html).not.toContain('Result 5')
+  })
+
+  test('a script URL is not a link', () => {
+    const html = renderMarkup(
+      <SearchOutput
+        data={{ results: [{ title: 'Script', url: 'javascript:alert(1)' }] }}
+      />
+    )
+    expect(html).toContain('Script')
+    expect(html).not.toContain('<a')
+    expect(html).not.toContain('href="javascript:')
+  })
+
   test('a result without a URL keeps its title and shows an initial', () => {
     const html = renderMarkup(
       <SearchOutput data={{ results: [{ title: 'bare' }] }} />

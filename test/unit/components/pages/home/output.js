@@ -99,6 +99,25 @@ describe('home output', () => {
     expect(html).toContain('signed for the server that requested it')
   })
 
+  test('a price of zero stays visible, and a non-http url stays text', () => {
+    const html = render('extract', {
+      title: 'Free sample',
+      price: 0,
+      url: 'javascript:alert(1)'
+    })
+    expect(html).toContain('>0<')
+    expect(html).toContain('javascript:alert(1)')
+    expect(html).not.toContain('href="javascript:')
+  })
+
+  test('the googlevideo.com host itself shows a poster card, not a player', () => {
+    const html = render('video', {
+      video: { url: 'https://googlevideo.com/videoplayback' }
+    })
+    expect(html).not.toContain('<video')
+    expect(html).toContain('signed for the server that requested it')
+  })
+
   test('a lookalike host still gets the real player', () => {
     const html = render('video', {
       video: { url: 'https://evilgooglevideo.com/clip.mp4' }

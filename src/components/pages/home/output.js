@@ -14,6 +14,7 @@ import { domainIconUrl } from 'helpers/unavatar'
 import { formatTranscript } from './format-transcript'
 import { MapsOutput } from './maps-output'
 import { SearchOutput } from './search-output'
+import { openHref } from './result-list'
 import { SitemapOutput, hasSitemapEntries } from './sitemap-output'
 
 const MONO = fonts.mono
@@ -272,55 +273,58 @@ const MediaTile = ({ label, url }) => {
 const FieldsOutput = ({ fields, media }) => {
   return (
     <Box css={theme({ p: 4, maxHeight: PANEL_HEIGHT, overflow: 'auto' })}>
-      {fields.map(([label, value]) => (
-        <Flex
-          key={label}
-          css={theme({
-            gap: 3,
-            py: 2,
-            borderBottom: 1,
-            borderBottomColor: 'gray1'
-          })}
-        >
-          <Box
-            as='span'
+      {fields.map(([label, value]) => {
+        const href = label === 'url' ? openHref(value) : null
+        return (
+          <Flex
+            key={label}
             css={theme({
-              width: '108px',
-              flexShrink: 0,
-              fontFamily: 'mono',
-              fontSize: 0,
-              color: 'gray7'
+              gap: 3,
+              py: 2,
+              borderBottom: 1,
+              borderBottomColor: 'gray1'
             })}
           >
-            {label}
-          </Box>
-          {label === 'url'
-            ? (
-              <Box
-                as='a'
-                href={value}
-                target='_blank'
-                rel='noopener noreferrer'
-                css={theme({
-                  fontSize: 1,
-                  color: 'grape7',
-                  textDecoration: 'none',
-                  wordBreak: 'break-all'
-                })}
-              >
-                {value}
-              </Box>
-              )
-            : (
-              <Box
-                as='span'
-                css={theme({ fontSize: 1, color: 'gray8', lineHeight: 1.5 })}
-              >
-                {value}
-              </Box>
-              )}
-        </Flex>
-      ))}
+            <Box
+              as='span'
+              css={theme({
+                width: '108px',
+                flexShrink: 0,
+                fontFamily: 'mono',
+                fontSize: 0,
+                color: 'gray7'
+              })}
+            >
+              {label}
+            </Box>
+            {href
+              ? (
+                <Box
+                  as='a'
+                  href={href}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  css={theme({
+                    fontSize: 1,
+                    color: 'grape7',
+                    textDecoration: 'none',
+                    wordBreak: 'break-all'
+                  })}
+                >
+                  {value}
+                </Box>
+                )
+              : (
+                <Box
+                  as='span'
+                  css={theme({ fontSize: 1, color: 'gray8', lineHeight: 1.5 })}
+                >
+                  {value}
+                </Box>
+                )}
+          </Flex>
+        )
+      })}
 
       {media.length > 0 && (
         <Flex css={theme({ gap: 4, pt: 4, flexWrap: 'wrap' })}>

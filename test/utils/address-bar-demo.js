@@ -21,7 +21,8 @@ export const describeAddressBarDemo = ({
   scaledUrls,
   abortsOnUnmount,
   assetErrors,
-  optionToggles = []
+  optionToggles = [],
+  promptTask
 }) =>
   describe(name, () => {
     let requests
@@ -214,6 +215,17 @@ export const describeAddressBarDemo = ({
         expect(requests[0].signal.aborted).toBe(true)
       })
     }
+
+    test('the Prompt tab names this product and the URL on screen', async () => {
+      await page.click(browserTab(page, 'Prompt'))
+      const html = page
+        .all(node => node.nodeName === 'CODE')
+        .map(node => page.props(node).dangerouslySetInnerHTML?.__html || '')
+        .join('\n')
+      expect(page.byLabel('Copy prompt')).toBeDefined()
+      expect(html).toContain(`${promptTask} ${savedUrl}`)
+      expect(html).not.toContain('undefined')
+    })
 
     test('the Headers tab lists the response headers and copies them', async () => {
       await page.click(browserTab(page, 'Headers'))

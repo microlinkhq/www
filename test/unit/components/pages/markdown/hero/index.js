@@ -2,6 +2,7 @@ import React, { StrictMode, act } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { Hero } from '../../../../../../src/components/pages/markdown/hero'
+import { AGENT_TASK } from '../../../../../../src/helpers/agent-prompt'
 import { SAVED_EXAMPLE } from '../../../../../../src/components/pages/markdown/saved-example'
 import { stubApiRequests } from '../../../../../utils/api-requests'
 import { mountInFakeDom } from '../../../../../utils/fake-dom'
@@ -25,8 +26,10 @@ vi.mock('components/pages/markdown/hero/intro', () => ({
   HeroIntro: () => null
 }))
 vi.mock('components/patterns/BrowserToolbar/BrowserDetails', () => ({
-  BrowserDetails: ({ activeTab, headers }) =>
-    activeTab !== 'browser' && headers ? 'Response details' : null
+  BrowserDetails: ({ activeTab, headers, prompt }) => {
+    if (activeTab === 'prompt') return prompt
+    return activeTab !== 'browser' && headers ? 'Response details' : null
+  }
 }))
 
 const LABEL = 'Saved excerpt'
@@ -106,6 +109,13 @@ describe('before the visitor does anything', () => {
     await page.wait(LONGEST_OLD_DELAY_MS)
     expect(requests).toEqual([])
     expect(pane().trimEnd()).toBe(SAVED_TEXT)
+  })
+
+  test('the Prompt tab names the markdown task and the URL on screen', async () => {
+    await page.click(browserTab(page, 'Prompt'))
+    expect(page.byLabel('Copy prompt')).toBeDefined()
+    expect(page.text()).toContain(`${AGENT_TASK.markdown} ${SAVED_EXAMPLE.url}`)
+    expect(page.text()).not.toContain('undefined')
   })
 
   test('serves the excerpt without a saved label in the first HTML', () => {

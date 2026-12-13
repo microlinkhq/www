@@ -181,6 +181,22 @@ describe('fetch-hero-demo provider', () => {
     expect(entry.headers).toEqual({})
   })
 
+  test('web search omits type, and maps sends it', async () => {
+    const seen = []
+    const client = createClient()
+    const search = client.search
+    client.search = (query, opts) => {
+      seen.push(opts)
+      return search(query, opts)
+    }
+    const web = await toEntry('search', client)
+    const maps = await toEntry('maps', client)
+    expect(Object.hasOwn(seen[0], 'type')).toBe(false)
+    expect(seen[1]).toEqual({ type: 'maps' })
+    expect(web.body.data).not.toHaveProperty('type')
+    expect(maps.body.data.type).toBe('maps')
+  })
+
   test('search demos need a key, so keyless builds skip them', async () => {
     expect(snapshotKeys('')).toEqual(PAGE_KEYS)
     expect(snapshotKeys('secret')).toEqual(Object.keys(SNAPSHOT_DEMOS))
