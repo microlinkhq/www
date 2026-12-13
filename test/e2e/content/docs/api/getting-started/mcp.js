@@ -3,6 +3,11 @@ import path from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { expect, test } from 'vitest'
 
+import {
+  mcpToolNames,
+  uniqueMatches
+} from '../../../../../utils/mcp-tool-names'
+
 const PACKAGE_URL = 'https://registry.npmjs.org/@microlink/mcp/latest'
 const PAGE_PATH = path.resolve('src/content/docs/api/getting-started/mcp.md')
 const REQUEST_TIMEOUT = 15_000
@@ -16,16 +21,10 @@ const request = async url => {
   return response
 }
 
-const uniqueMatches = (content, pattern) =>
-  [...new Set(Array.from(content.matchAll(pattern), ([, name]) => name))].sort()
-
 const fetchPublishedTools = async () => {
   const { dist } = await (await request(PACKAGE_URL)).json()
   const tarball = await (await request(dist.tarball)).arrayBuffer()
-  return uniqueMatches(
-    gunzipSync(Buffer.from(tarball)).toString(),
-    /\bregister\(\s*server,\s*'(microlink_\w+)'/g
-  )
+  return mcpToolNames(gunzipSync(Buffer.from(tarball)).toString())
 }
 
 test(
