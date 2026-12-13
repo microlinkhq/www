@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { agentUrlPrompt } from 'helpers/agent-prompt'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
@@ -62,6 +63,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
     () => screenshotSnippets(browser.currentUrl),
     [browser.currentUrl]
   )
+  const prompt = agentUrlPrompt('screenshot', browser.currentUrl)
   const apiUrl = `https://api.microlink.io?screenshot&url=${encodeURIComponent(
     browser.currentUrl
   )}`
@@ -83,6 +85,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
           content={{
             headers: nerdStats,
             snippets,
+            prompt,
             response: nerdResponse
           }}
         />
@@ -100,6 +103,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
           details={browser.details}
           nerdStats={nerdStats}
           snippets={snippets}
+          prompt={prompt}
           nerdResponse={nerdResponse}
           error={error}
           setError={setError}

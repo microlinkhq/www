@@ -7,6 +7,8 @@ const API_URL = 'https://api.microlink.io?url=https%3A%2F%2Fexample.com'
 const CONTENT = {
   apiUrl: API_URL,
   code: "await mql('https://example.com')",
+  prompt:
+    'Using the Microlink MCP server, extract the metadata from https://example.com',
   response: '{"status":"success"}',
   headers: {
     'x-response-time': '1.2s',
@@ -16,6 +18,13 @@ const CONTENT = {
 }
 
 describe('tabCopy', () => {
+  test('the prompt tab copies the agent prompt', () => {
+    expect(tabCopy('prompt', CONTENT)).toEqual({
+      label: 'Copy prompt',
+      text: CONTENT.prompt
+    })
+  })
+
   test('the browser tab copies the API URL', () => {
     expect(tabCopy('browser', CONTENT)).toEqual({
       label: 'Copy API URL',

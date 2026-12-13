@@ -3,6 +3,11 @@ import {
   PRODUCTS,
   SEARCH_EXAMPLE
 } from 'components/pages/home/catalog'
+import {
+  AGENT_TASK,
+  agentPromptFor,
+  agentUrlPrompt
+} from 'helpers/agent-prompt'
 import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { colors } from 'theme'
 import { rgba } from 'polished'
@@ -18,33 +23,12 @@ const {
   canonicalDemoUrl
 } = heroDemoRequests
 
-const AGENT_TASK = {
-  screenshot: 'capture a screenshot of',
-  animated: 'record an animated screenshot of',
-  preview: 'generate a link preview for',
-  embed: 'return an embeddable rich card for',
-  markdown: 'extract the content as markdown from',
-  html: 'get the rendered HTML of',
-  text: 'extract the readable text from',
-  metadata: 'extract the metadata from',
-  lighthouse: 'run a Lighthouse performance audit on',
-  technologies: 'detect the technologies used by',
-  extract: 'extract the product title, price, rating and image from',
-  sitemap: 'list every URL, with its last update, in the sitemap at',
-  function: 'run a custom function against',
-  pdf: 'generate a PDF of',
-  logo: 'fetch the logo of',
-  video: 'extract the video from',
-  audio: 'extract the audio from'
-}
-
 const agentPrompt = ({ vertical, fullUrl }) => {
-  const searchDemo = searchDemoByUrl(fullUrl)
-  const task =
-    vertical === 'search'
-      ? `search ${searchDemo.surface} for "${searchDemo.example.query}" and return the structured results`
-      : `${AGENT_TASK[vertical]} ${fullUrl} and return the structured result`
-  return `Using the Microlink MCP server, ${task}.\n\nIf your agent doesn't have it yet, add it first (one config block): https://microlink.io/integrations/mcp`
+  if (vertical !== 'search') return agentUrlPrompt(vertical, fullUrl)
+  const { surface, example } = searchDemoByUrl(fullUrl)
+  return agentPromptFor(
+    `search ${surface} for "${example.query}" and return the structured results`
+  )
 }
 
 const INSTALL_COMMENT = '// npm install microlink.io'

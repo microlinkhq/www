@@ -2,6 +2,7 @@ import React, { act, useState } from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { BrowserDetails } from '../../../../../src/components/patterns/BrowserToolbar/BrowserDetails'
+import { agentUrlPrompt } from '../../../../../src/helpers/agent-prompt'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 
 const HEADERS = { 'x-region': 'iad', 'cf-cache-status': 'HIT' }
@@ -43,6 +44,22 @@ describe('BrowserDetails', () => {
   test('headers are listed raw, one row per header, alphabetically', async () => {
     await mount({ headers: HEADERS })
     expect(page.text()).toBe('cf-cache-statusHITx-regioniad')
+  })
+
+  test('the Prompt tab shows the agent prompt as plain text before any response', async () => {
+    const prompt = agentUrlPrompt('markdown', 'https://example.com/<b>')
+    await mount({ activeTab: 'prompt', prompt, isLoading: true })
+    expect(panel().attributes['aria-labelledby']).toBe('hero-tab-prompt')
+    expect(page.text()).not.toContain('Loading the response…')
+    expect(codeHtml()).toContain(
+      'extract the content as markdown from https://example.com/&lt;b&gt;'
+    )
+    expect(codeHtml()).not.toMatch(/token|class="(?!code-line)/)
+  })
+
+  test('the Prompt tab waits when there is no prompt', async () => {
+    await mount({ activeTab: 'prompt' })
+    expect(page.text()).toBe('No response to show yet.')
   })
 
   test('the Code tab shows its snippet before any response', async () => {

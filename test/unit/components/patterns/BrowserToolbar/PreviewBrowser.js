@@ -589,7 +589,7 @@ describe('PreviewBrowser', () => {
     await page.press(tablist, 'End', {
       currentTarget: { querySelectorAll: () => [] }
     })
-    expect(selectedBrowserTab(page)).toBe('Code')
+    expect(selectedBrowserTab(page)).toBe('Prompt')
   })
 
   test('every tab points at a panel in the page, the Browser tab at the preview', async () => {

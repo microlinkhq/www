@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 import heroDemoRequests from '../../../src/components/pages/home/hero-demo-requests.js'
+import { AGENT_TASK } from '../../../src/helpers/agent-prompt.js'
 import { sourceHarness } from '../../utils/eval-source.mjs'
 
 const { slice, evaluate: rawEvaluate } = sourceHarness(
@@ -49,10 +50,9 @@ const CYCLE = derived('CYCLE')
 const MAPS = evaluate(
   [
     'const { AMAZON_PRODUCT_RULES, FN_SNIPPET, REQUEST_OPTS, SITEMAP_RULES } = heroDemoRequests',
-    slice('const AGENT_TASK', 'const agentPrompt'),
     slice('const INSTALL_COMMENT', 'const PROMPTS')
   ].join('\n'),
-  '({ AGENT_TASK, REQUEST_OPTS, CODE_TAB })'
+  '({ REQUEST_OPTS, CODE_TAB })'
 )
 
 describe('home hero prompts', () => {
@@ -60,7 +60,7 @@ describe('home hero prompts', () => {
     const keys = Object.keys(PROMPTS).sort()
     expect(Object.keys(MAPS.REQUEST_OPTS).sort()).toEqual(keys)
     expect(Object.keys(MAPS.CODE_TAB).sort()).toEqual(keys)
-    expect(Object.keys(MAPS.AGENT_TASK).sort()).toEqual(
+    expect(Object.keys(AGENT_TASK).sort()).toEqual(
       keys.filter(key => key !== 'search')
     )
   })

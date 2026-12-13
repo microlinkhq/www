@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { agentUrlPrompt } from 'helpers/agent-prompt'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -65,6 +66,7 @@ export const Hero = function Hero ({
     () => metadataSnippets(browser.currentUrl, options),
     [browser.currentUrl, options]
   )
+  const prompt = agentUrlPrompt('metadata', browser.currentUrl)
   const apiUrl = `https://api.microlink.io?${metadataQuery(
     browser.currentUrl,
     options
@@ -120,6 +122,7 @@ export const Hero = function Hero ({
                 content={{
                   headers: nerdStats?.stats,
                   snippets,
+                  prompt,
                   response: nerdStats?.response
                 }}
               />
@@ -130,6 +133,7 @@ export const Hero = function Hero ({
                 details={browser.details}
                 nerdStats={nerdStats}
                 snippets={snippets}
+                prompt={prompt}
                 error={error}
                 setError={setError}
               />

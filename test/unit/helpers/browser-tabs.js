@@ -16,13 +16,15 @@ describe('browser tabs', () => {
       'JSON',
       'Headers',
       'Timing',
-      'Code'
+      'Code',
+      'Prompt'
     ])
   })
 
   test.each([
     ['browser', false],
     ['code', false],
+    ['prompt', false],
     ['data', true],
     ['headers', true],
     ['timing', true],
