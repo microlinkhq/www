@@ -351,8 +351,7 @@ const CYCLE = [
   'instagram',
   'pdf',
   'xarticle',
-  'search',
-  'logo'
+  'search'
 ].map(promptFor)
 
 const VERT_BORDER_ACTIVE = rgba(colors.grape7, 0.45)
