@@ -1,13 +1,22 @@
 import {
   AGENT_SETUP_PROMPT,
   CODEX_INSTALL_COMMAND,
-  MCP_CONFIG_JSON,
-  MCP_INSTALL_COMMAND
+  MCP_INSTALL_COMMAND,
+  commandPrompt,
+  configPrompt
 } from 'helpers/agent-setup'
 
 const MCP_DOCS_PATH = '/docs/api/getting-started/mcp'
 
-const chatUrl = base => `${base}${encodeURIComponent(AGENT_SETUP_PROMPT)}`
+const prefill = (base, prompt) => `${base}${encodeURIComponent(prompt)}`
+
+const chatUrl = base => prefill(base, AGENT_SETUP_PROMPT)
+
+export const CODING_AGENT_PROMPTS = {
+  'claude-code': commandPrompt(MCP_INSTALL_COMMAND),
+  codex: commandPrompt(CODEX_INSTALL_COMMAND),
+  cursor: configPrompt('Add this to `.cursor/mcp.json`:')
+}
 
 export const CONNECT_GROUPS = [
   {
@@ -63,25 +72,31 @@ export const CONNECT_GROUPS = [
         id: 'claude-code',
         label: 'Claude Code',
         domain: 'claude.ai',
-        description: 'Runs in your terminal',
-        copy: MCP_INSTALL_COMMAND,
-        copies: 'the Claude Code install command'
+        description: 'Sets it up with you in a new session',
+        href: prefill(
+          'claude-cli://open?q=',
+          CODING_AGENT_PROMPTS['claude-code']
+        ),
+        action: 'Open'
       },
       {
         id: 'codex',
         label: 'Codex',
         domain: 'chatgpt.com',
-        description: 'Runs in your terminal',
-        copy: CODEX_INSTALL_COMMAND,
-        copies: 'the Codex install command'
+        description: 'Sets it up with you in a new thread',
+        href: prefill('codex://new?prompt=', CODING_AGENT_PROMPTS.codex),
+        action: 'Open'
       },
       {
         id: 'cursor',
         label: 'Cursor',
         domain: 'cursor.com',
-        description: 'Goes in .cursor/mcp.json',
-        copy: MCP_CONFIG_JSON,
-        copies: 'the MCP config for .cursor/mcp.json'
+        description: 'Sets it up with you in a new chat',
+        href: prefill(
+          'cursor://anysphere.cursor-deeplink/prompt?text=',
+          CODING_AGENT_PROMPTS.cursor
+        ),
+        action: 'Open'
       }
     ],
     footer: {
