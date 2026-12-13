@@ -90,8 +90,16 @@ describe('hero result view', () => {
     expect(hidden.prompt).toBe(false)
     const prompt = panes({ hideTabs: true, isError: true, tab: 'prompt' })
     expect(prompt.prompt).toBe(true)
-    expect(prompt.error).toBe(false)
+    expect(prompt.error).toBe(true)
     expect(prompt.contentKey).toBe('prompt')
+    const limited = panes({
+      hideTabs: true,
+      isRateLimited: true,
+      tab: 'prompt'
+    })
+    expect(limited.prompt).toBe(true)
+    expect(limited.rateLimited).toBe(true)
+    expect(limited.contentKey).toBe('prompt')
   })
 
   test('the panel key follows the failure, then the selected tab', () => {

@@ -160,8 +160,8 @@ export const resultPanes = ({
         : isRateLimited && !prompt
           ? 'rate-limited'
           : tab,
-    error: isError && !prompt,
-    rateLimited: isRateLimited && !prompt,
+    error: isError,
+    rateLimited: isRateLimited,
     output: tabs && tab === 'output',
     outputReady: paneReady(isLoading, hasBody),
     data: tabs && tab === 'data',

@@ -32,6 +32,14 @@ describe('home output reserves media dimensions', () => {
     'static/data/hero-demo/screenshot.json'
   )
 
+  test('a rejected url wraps, and a media tile is keyed by its url', () => {
+    expect(source).toContain('key={mediaTileKey(label, url)}')
+    const at = source.indexOf('{fieldText(value)}')
+    const value = source.slice(source.lastIndexOf("as='span'", at), at)
+    expect(value).toContain('minWidth: 0')
+    expect(value).toContain("wordBreak: 'break-all'")
+  })
+
   test.skipIf(!fs.existsSync(snapshotFile))(
     'the bundled screenshot snapshot carries intrinsic dimensions',
     () => {

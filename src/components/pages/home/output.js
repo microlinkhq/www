@@ -324,7 +324,13 @@ const FieldsOutput = ({ fields, media }) => {
               : (
                 <Box
                   as='span'
-                  css={theme({ fontSize: 1, color: 'gray8', lineHeight: 1.5 })}
+                  css={theme({
+                    fontSize: 1,
+                    color: 'gray8',
+                    lineHeight: 1.5,
+                    minWidth: 0,
+                    wordBreak: 'break-all'
+                  })}
                 >
                   {fieldText(value)}
                 </Box>

@@ -136,6 +136,12 @@ describe('google maps search demo', () => {
     expect(derive('search google for how google maps works').fullUrl).toBe(
       DEFAULT_URLS.search
     )
+    expect(derive('search the web for tutorials on google maps').fullUrl).toBe(
+      DEFAULT_URLS.search
+    )
+    expect(derive('search google for tutorials on google maps').fullUrl).toBe(
+      DEFAULT_URLS.search
+    )
   })
 
   test('a bundled demo url is not a typed url, and a visitor url is', () => {

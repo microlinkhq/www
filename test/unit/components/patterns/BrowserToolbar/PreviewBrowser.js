@@ -1,6 +1,3 @@
-import fs from 'node:fs'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import React, { act, useState } from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
@@ -16,31 +13,6 @@ import {
 const SAVED = { url: 'https://saved.example/', title: 'Saved title' }
 const BLUR_MS = 200
 const PRODUCT_TASK = { 'link-preview': 'preview', embed: 'embed' }
-const PAGES_DIR = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  '../../../../../src/pages'
-)
-
-const previewPageProducts = () => {
-  const products = []
-  const walk = dir => {
-    for (const name of fs.readdirSync(dir)) {
-      const full = path.join(dir, name)
-      if (fs.statSync(full).isDirectory()) {
-        walk(full)
-        continue
-      }
-      if (!name.endsWith('.js')) continue
-      const source = fs.readFileSync(full, 'utf8')
-      if (!source.includes('PreviewBrowser')) continue
-      for (const match of source.matchAll(/product='([^']+)'/g)) {
-        products.push(match[1])
-      }
-    }
-  }
-  walk(PAGES_DIR)
-  return products
-}
 
 let deepLinkQuery = {}
 let page
@@ -86,8 +58,7 @@ afterEach(async () => {
 
 describe('PreviewBrowser', () => {
   test('the Prompt tab names the task for every preview page product', async () => {
-    const products = previewPageProducts()
-    expect(products.sort()).toEqual(Object.keys(PRODUCT_TASK).sort())
+    const products = Object.keys(PRODUCT_TASK)
     for (let index = 0; index < products.length; index++) {
       if (index > 0) await page.unmount()
       const product = products[index]

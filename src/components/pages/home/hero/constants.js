@@ -282,6 +282,7 @@ const DEFAULT_URLS = {
 
 const MAPS_COMMAND = /\bmaps\b/i
 const MAPS_SURFACE = /\bon google maps\b/i
+const WEB_COMMAND = /\bsearch the web\b|\bsearch google\b/i
 
 const SEARCH_DEMOS = {
   search: {
@@ -302,12 +303,12 @@ const SEARCH_DEMOS = {
 
 const searchAction = text => text.split(/\s+for\s+/i)[0]
 
-const searchDemoFor = text =>
-  SEARCH_DEMOS[
-    MAPS_COMMAND.test(searchAction(text)) || MAPS_SURFACE.test(text)
-      ? 'maps'
-      : 'search'
-  ]
+const searchDemoFor = text => {
+  const action = searchAction(text)
+  if (MAPS_COMMAND.test(action)) return SEARCH_DEMOS.maps
+  if (WEB_COMMAND.test(action)) return SEARCH_DEMOS.search
+  return SEARCH_DEMOS[MAPS_SURFACE.test(text) ? 'maps' : 'search']
+}
 
 const isBundledDemoUrl = (url, vertical) =>
   Object.values(SNAPSHOT_DEMOS).some(

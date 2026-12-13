@@ -1,4 +1,3 @@
-import fs from 'node:fs'
 import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
@@ -126,9 +125,6 @@ describe('home output', () => {
     expect(mediaTileKey('logo', 'https://a.example/1.png')).not.toBe(
       mediaTileKey('image', 'https://a.example/1.png')
     )
-    expect(
-      fs.readFileSync('src/components/pages/home/output.js', 'utf8')
-    ).toContain('key={mediaTileKey(label, url)}')
   })
 
   test('the googlevideo.com host itself shows a poster card, not a player', () => {
