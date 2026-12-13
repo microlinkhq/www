@@ -63,6 +63,7 @@ For more information about our data processing practices, please see our [Data P
 - GDPR compliance with data protection by design.
 - Regular security reviews and policy updates.
 - Comprehensive vendor security management for all subprocessors.
+- €2,000,000 cyber insurance with Hiscox, plus professional indemnity and general liability cover. See [insurance](/insurance).
 
 **Business Continuity**
 
