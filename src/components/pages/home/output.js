@@ -4,16 +4,16 @@ import Flex from 'components/elements/Flex'
 import Microlink from 'components/patterns/Microlink/Microlink'
 import { Stat, StatRow } from 'components/patterns/Stats/Stats'
 import { HeroCard } from 'components/pages/embed/PreviewCards'
-import { HeroResultTitle } from 'components/pages/search'
-import { HeroSearchResultCard } from 'components/pages/search/ResultCards'
 import { lighthouseViewerUrl } from 'helpers/lighthouse'
 import { prefersReducedMotion } from 'helpers/reduced-motion'
 import { theme, fonts, colors, gradient, space } from 'theme'
 import React, { useEffect, useRef, useState } from 'react'
 import styled, { keyframes } from 'styled-components'
 import microlink from 'helpers/microlink'
+import { domainIconUrl } from 'helpers/unavatar'
 import { formatTranscript } from './format-transcript'
 import { MapsOutput } from './maps-output'
+import { SearchOutput } from './search-output'
 import { SitemapOutput, hasSitemapEntries } from './sitemap-output'
 
 const MONO = fonts.mono
@@ -217,6 +217,58 @@ const DataOutput = ({ data }) => {
       )
 }
 
+const hostOf = url => {
+  try {
+    return new URL(url).hostname
+  } catch {
+    return null
+  }
+}
+
+export const mediaSources = (label, url) =>
+  [url, label === 'logo' && hostOf(url) && domainIconUrl(hostOf(url))].filter(
+    Boolean
+  )
+
+const MediaTile = ({ label, url }) => {
+  const sources = mediaSources(label, url)
+  const [attempt, setAttempt] = useState(0)
+  if (attempt >= sources.length) return null
+  return (
+    <Box>
+      <Box
+        as='span'
+        css={theme({
+          display: 'block',
+          fontFamily: 'mono',
+          fontSize: 0,
+          color: 'gray7',
+          mb: 2
+        })}
+      >
+        {label}
+      </Box>
+      <Box
+        as='img'
+        key={sources[attempt]}
+        src={sources[attempt]}
+        alt={label}
+        loading='lazy'
+        onError={() => setAttempt(next => next + 1)}
+        css={theme({
+          height: '72px',
+          maxWidth: '160px',
+          objectFit: 'contain',
+          borderRadius: 6,
+          border: 1,
+          borderColor: 'gray1',
+          background: '#fafafb'
+        })}
+      />
+    </Box>
+  )
+}
+
 const FieldsOutput = ({ fields, media }) => {
   return (
     <Box css={theme({ p: 4, maxHeight: PANEL_HEIGHT, overflow: 'auto' })}>
@@ -273,68 +325,13 @@ const FieldsOutput = ({ fields, media }) => {
       {media.length > 0 && (
         <Flex css={theme({ gap: 4, pt: 4, flexWrap: 'wrap' })}>
           {media.map(([label, url]) => (
-            <Box key={label}>
-              <Box
-                as='span'
-                css={theme({
-                  display: 'block',
-                  fontFamily: 'mono',
-                  fontSize: 0,
-                  color: 'gray7',
-                  mb: 2
-                })}
-              >
-                {label}
-              </Box>
-              <Box
-                as='img'
-                src={url}
-                alt={label}
-                loading='lazy'
-                css={theme({
-                  height: '72px',
-                  maxWidth: '160px',
-                  objectFit: 'contain',
-                  borderRadius: 6,
-                  border: 1,
-                  borderColor: 'gray1',
-                  background: '#fafafb'
-                })}
-              />
-            </Box>
+            <MediaTile key={label} label={label} url={url} />
           ))}
         </Flex>
       )}
     </Box>
   )
 }
-
-const SearchResultLink = styled.a`
-  display: block;
-  color: inherit;
-  text-decoration: none;
-
-  &:hover ${HeroResultTitle} {
-    text-decoration: underline;
-  }
-`
-
-const SearchOutput = ({ data }) => (
-  <Box css={theme({ p: 4, maxHeight: PANEL_HEIGHT, overflow: 'auto' })}>
-    <Flex css={theme({ flexDirection: 'column', gap: 4 })}>
-      {(data.results || []).slice(0, 4).map(result => (
-        <SearchResultLink
-          key={result.url}
-          href={result.url}
-          target='_blank'
-          rel='noopener noreferrer'
-        >
-          <HeroSearchResultCard data={result} />
-        </SearchResultLink>
-      ))}
-    </Flex>
-  </Box>
-)
 
 const RawText = styled(Box)`
   max-height: ${PANEL_HEIGHT};
@@ -1369,7 +1366,7 @@ const OUTPUT_RENDERERS = {
         <MapsOutput data={data} maxHeight={PANEL_HEIGHT} />
         )
       : (
-        <SearchOutput data={data} />
+        <SearchOutput data={data} maxHeight={PANEL_HEIGHT} />
         )
 }
 

@@ -1,7 +1,9 @@
 import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
-import Output from '../../../../../src/components/pages/home/output'
+import Output, {
+  mediaSources
+} from '../../../../../src/components/pages/home/output'
 import { renderMarkup } from '../../../../utils/render-markup'
 
 vi.mock('helpers/template', () => ({ template: value => value }))
@@ -222,5 +224,16 @@ describe('home output', () => {
       /<a[^>]*href="https:\/\/example\.com\/guide"[^>]*target="_blank"/
     )
     expect(html).not.toContain('★')
+  })
+
+  test('a logo that fails to load retries through unavatar, then hides', () => {
+    expect(mediaSources('logo', 'https://www.tiktok.com/favicon.ico')).toEqual([
+      'https://www.tiktok.com/favicon.ico',
+      'https://unavatar.io/domain/www.tiktok.com?fallback=false'
+    ])
+    expect(mediaSources('image', 'https://cdn.example/a.jpg')).toEqual([
+      'https://cdn.example/a.jpg'
+    ])
+    expect(mediaSources('logo', 'not a url')).toEqual(['not a url'])
   })
 })

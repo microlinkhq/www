@@ -1,9 +1,8 @@
 import { brandTint, dominantColor } from 'helpers/brand-color'
-import { UNAVATAR_TOKEN } from 'helpers/unavatar'
+import { domainIconUrl } from 'helpers/unavatar'
 import { getHostname } from 'helpers/url-input'
 import { useEffect, useState } from 'react'
 
-const UNAVATAR_TOKEN_HOSTNAME = 'microlink.io'
 const TYPING_SETTLE_MS = 500
 const SAMPLE_SIZE = 32
 const PUBLIC_HOSTNAME =
@@ -34,14 +33,6 @@ export const getBrandHostname = url => {
     : ''
 }
 
-const brandIconUrl = hostname => {
-  const params = new URLSearchParams({ fallback: 'false' })
-  if (window.location.hostname === UNAVATAR_TOKEN_HOSTNAME) {
-    params.set('token', UNAVATAR_TOKEN)
-  }
-  return `https://unavatar.io/domain/${encodeURIComponent(hostname)}?${params}`
-}
-
 const loadImage = src =>
   new Promise((resolve, reject) => {
     const image = new window.Image()
@@ -67,7 +58,7 @@ const sampleColor = image => {
 }
 
 const fetchBrand = async hostname => {
-  const icon = brandIconUrl(hostname)
+  const icon = domainIconUrl(hostname)
   const image = await loadImage(icon)
   return { icon, tint: brandTint(sampleColor(image)) }
 }

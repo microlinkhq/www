@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 
 import { CYCLE, derive } from './constants'
 import { placeThumbnail } from 'components/pages/home/place-thumbnail'
+import { webResultIcon } from 'components/pages/home/search-output'
 
 import { PROVIDERS } from './providers'
 import { fetchDemoSnapshot } from './requests'
@@ -35,7 +36,9 @@ export const snapshotMediaUrls = snapshot => {
   const data = snapshot?.body?.data || {}
   return [
     ...MEDIA_FIELDS.map(field => data[field]?.url),
-    ...(data.results || []).map(placeThumbnail)
+    ...(data.results || []).map(
+      data.type === 'maps' ? placeThumbnail : result => webResultIcon(result)
+    )
   ].filter(Boolean)
 }
 

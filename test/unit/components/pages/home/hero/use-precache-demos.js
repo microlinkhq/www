@@ -23,13 +23,30 @@ describe('precaching the typing demo', () => {
     expect(
       snapshotMediaUrls(
         snapshotWith({
+          type: 'maps',
           results: [
-            { thumbnail: { url: 'https://lh3.googleusercontent.com/a' } },
+            {
+              thumbnail: { url: 'https://lh3.googleusercontent.com/a' },
+              url: 'https://place.example'
+            },
             { title: 'no photo' }
           ]
         })
       )
     ).toEqual(['https://lh3.googleusercontent.com/a=w128-h128-k-no'])
+  })
+
+  test('warms the site icon of each web search result', () => {
+    expect(
+      snapshotMediaUrls(
+        snapshotWith({
+          results: [
+            { url: 'https://www.semrush.com/blog/x' },
+            { title: 'no url' }
+          ]
+        })
+      )
+    ).toEqual(['https://unavatar.io/domain/semrush.com?fallback=false'])
   })
 
   test('reads the images a result will paint', () => {
