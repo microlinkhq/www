@@ -33,7 +33,9 @@ describe('promptSegments', () => {
     ['detect technolog', 'detect technolog'],
     ['detect technologies', 'detect technologies'],
     ['get lyrics of youtube.com/watch?v=dQw4w9WgXcQ', 'get lyrics'],
-    ['get the transcript of youtube.com/watch?v=abc', 'get the transcript']
+    ['get the transcript of youtube.com/watch?v=abc', 'get the transcript'],
+    ['search google maps for restaurants madrid', 'search google maps'],
+    ['search google for flights', 'search google']
   ])('in "%s" the action is "%s"', (text, action) => {
     expect(find(text, 'action')).toBe(action)
   })

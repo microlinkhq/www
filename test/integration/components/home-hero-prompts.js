@@ -35,6 +35,7 @@ const derived = name =>
   evaluate(
     [
       "const SEARCH_EXAMPLE = { query: 'query' }",
+      "const MAPS_EXAMPLE = { query: 'places' }",
       'const { demoKey, SNAPSHOT_DEMOS } = heroDemoRequests',
       slice('const PROMPTS', 'const PARSE_RULES'),
       slice('const DEFAULT_URLS', 'const assertProductParity'),

@@ -1,4 +1,8 @@
-import { PRODUCTS, SEARCH_EXAMPLE } from 'components/pages/home/catalog'
+import {
+  MAPS_EXAMPLE,
+  PRODUCTS,
+  SEARCH_EXAMPLE
+} from 'components/pages/home/catalog'
 import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { colors } from 'theme'
 import { rgba } from 'polished'
@@ -9,6 +13,7 @@ const {
   REQUEST_OPTS,
   SNAPSHOT_DEMOS,
   demoKey,
+  shortUrl,
   canonicalDemoUrl
 } = heroDemoRequests
 
@@ -32,9 +37,10 @@ const AGENT_TASK = {
 }
 
 const agentPrompt = ({ vertical, fullUrl }) => {
+  const searchDemo = searchDemoByUrl(fullUrl)
   const task =
     vertical === 'search'
-      ? `search Google for "${SEARCH_EXAMPLE.query}" and return the structured results`
+      ? `search ${searchDemo.surface} for "${searchDemo.example.query}" and return the structured results`
       : `${AGENT_TASK[vertical]} ${fullUrl} and return the structured result`
   return `Using the Microlink MCP server, ${task}.\n\nIf your agent doesn't have it yet, add it first (one config block): https://microlink.io/integrations/mcp`
 }
@@ -207,7 +213,10 @@ const PARSE_RULES = [
     'markdown',
     /markdown|\bmd\b|clean text|readable|article text|page content|content of|in markdown|lyrics|transcript|subtitles|captions/
   ],
-  ['search', /\bsearch\b|google|serp|results for|look up|find .* (about|on)/],
+  [
+    'search',
+    /\bsearch\b|google maps|google|serp|results for|look up|find .* (about|on)/
+  ],
   ['embed', /\bembed\b|embeddable|\biframe\b|oembed/],
   ['preview', /preview|unfurl|link ?card|rich card/]
 ]
@@ -256,6 +265,34 @@ const DEFAULT_URLS = {
   )}`
 }
 
+const MAPS_QUERY_PATTERN = /google maps|\bmaps\b/i
+
+const SEARCH_DEMOS = {
+  search: {
+    example: SEARCH_EXAMPLE,
+    phrase: PROMPTS.search,
+    surface: 'Google',
+    url: DEFAULT_URLS.search
+  },
+  maps: {
+    example: MAPS_EXAMPLE,
+    phrase: 'search google maps',
+    surface: 'Google Maps',
+    url: `https://www.google.com/maps/search/${encodeURIComponent(
+      MAPS_EXAMPLE.query
+    )}`,
+    opts: { type: 'maps' },
+    comment: '[{ title, address, rating, ratingCount, price }, …]'
+  }
+}
+
+const searchDemoFor = text =>
+  SEARCH_DEMOS[MAPS_QUERY_PATTERN.test(text) ? 'maps' : 'search']
+
+const searchDemoByUrl = url =>
+  Object.values(SEARCH_DEMOS).find(demo => demo.url === url) ||
+  SEARCH_DEMOS.search
+
 const assertProductParity = (name, map, { except = [] } = {}) => {
   const exceptSet = new Set(except)
   const expected = Object.keys(PRODUCTS).filter(key => !exceptSet.has(key))
@@ -278,9 +315,23 @@ assertProductParity('DEFAULT_URLS', DEFAULT_URLS)
 assertProductParity('PARSE_RULES', Object.fromEntries(PARSE_RULES))
 
 const promptFor = key => {
-  if (key === 'search') return `${PROMPTS.search} for ${SEARCH_EXAMPLE.query}`
+  const searchDemo = SEARCH_DEMOS[key]
+  if (searchDemo) return `${searchDemo.phrase} for ${searchDemo.example.query}`
   const { vertical, url, phrase = PROMPTS[vertical] } = SNAPSHOT_DEMOS[key]
   return `${phrase} of ${demoKey(url)}`
+}
+
+const demoPick = key => ({
+  prompt: promptFor(key),
+  vertical: SEARCH_DEMOS[key] ? 'search' : SNAPSHOT_DEMOS[key].vertical
+})
+
+const siteOf = url => shortUrl(url).split('/')[0]
+
+const isDemoSite = (key, url) => {
+  if (!url) return false
+  if (SEARCH_DEMOS[key]) return url === SEARCH_DEMOS[key].url
+  return siteOf(url) === siteOf(SNAPSHOT_DEMOS[key].url)
 }
 
 const CYCLE = [
@@ -304,7 +355,7 @@ const derive = (text, override) => {
   const v = override || p.vertical
   const fullUrl =
     v === 'search'
-      ? DEFAULT_URLS.search
+      ? searchDemoFor(text).url
       : p.url
         ? canonicalDemoUrl(p.url, v)
         : DEFAULT_URLS[v]
@@ -325,5 +376,8 @@ export {
   parseLocal,
   DEFAULT_URLS,
   CYCLE,
+  demoPick,
+  isDemoSite,
+  searchDemoByUrl,
   derive
 }

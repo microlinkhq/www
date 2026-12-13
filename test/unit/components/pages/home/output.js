@@ -170,4 +170,34 @@ describe('home output', () => {
     expect(render('unknown', data)).toBe(render(undefined, data))
     expect(render('unknown', data)).toContain('Card title')
   })
+
+  test('google maps results list each place with its rating, type, price and address', () => {
+    const html = render('search', {
+      type: 'maps',
+      results: [
+        {
+          title: 'Rosi La Loca',
+          address: 'C. de Cádiz, 4, Madrid',
+          rating: 4.7,
+          ratingCount: 25007,
+          type: 'Restaurant',
+          price: { level: '€20–40' },
+          cid: '1'
+        },
+        { title: 'Bare place', cid: '2' }
+      ]
+    })
+    expect(html).toContain('Rosi La Loca')
+    expect(html).toContain('★ 4.7 · (25,007) · Restaurant · €20–40')
+    expect(html).toContain('C. de Cádiz, 4, Madrid')
+    expect(html).toContain('Bare place')
+  })
+
+  test('web search results keep the result cards', () => {
+    const html = render('search', {
+      results: [{ title: 'Guide', url: 'https://example.com/guide' }]
+    })
+    expect(html).toContain('Guide')
+    expect(html).not.toContain('★')
+  })
 })

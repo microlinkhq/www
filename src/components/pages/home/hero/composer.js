@@ -296,6 +296,7 @@ export const HeroComposer = ({
   toggleMenu,
   onMenuKeyDown,
   pickVertical,
+  pickProvider,
   navIndex,
   navStack,
   handleBack,
@@ -356,6 +357,7 @@ export const HeroComposer = ({
             menuState={menuState}
             onMenuKeyDown={onMenuKeyDown}
             pickVertical={pickVertical}
+            pickProvider={pickProvider}
             D={D}
           />
         )}

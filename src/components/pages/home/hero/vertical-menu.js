@@ -5,6 +5,8 @@ import { transition, theme, colors } from 'theme'
 import React from 'react'
 import styled, { css } from 'styled-components'
 
+import { isDemoSite } from './constants'
+import { PROVIDERS, ProviderGlyph } from './providers'
 import {
   EASE_SMOOTH,
   MenuBadge,
@@ -88,11 +90,73 @@ const MenuItem = styled(Flex)`
   }
 `
 
+const MENU_GRID = {
+  display: 'grid',
+  gridTemplateColumns: 'repeat(3, minmax(0, max-content))',
+  gap: '2px'
+}
+
+const SectionLabel = styled.p`
+  ${theme({
+    m: 0,
+    mt: 2,
+    pt: 3,
+    px: 2,
+    pb: 1,
+    borderTop: 1,
+    borderColor: 'gray2',
+    fontSize: 0,
+    color: 'gray6',
+    textAlign: 'left'
+  })};
+
+  &:first-child {
+    ${theme({ mt: 0, pt: 1, borderTop: 0 })};
+  }
+`
+
+const CheckMark = () => (
+  <svg
+    width='15'
+    height='15'
+    viewBox='0 0 24 24'
+    fill='none'
+    stroke={VIOLET}
+    strokeWidth='3'
+    strokeLinecap='round'
+    strokeLinejoin='round'
+    aria-hidden='true'
+    css={theme({ ml: 'auto' })}
+  >
+    <path d='M20 6 9 17l-5-5' />
+  </svg>
+)
+
+const MenuOption = ({ active, focusable, onPick, glyph, label }) => (
+  <MenuItem
+    as='button'
+    type='button'
+    data-menuitem
+    data-active={active}
+    tabIndex={focusable ? 0 : -1}
+    aria-current={active ? 'true' : undefined}
+    onClick={e => {
+      e.stopPropagation()
+      onPick()
+    }}
+  >
+    <MenuBadge>{glyph}</MenuBadge>
+    <MenuLabel>{label}</MenuLabel>
+    {active && <CheckMark />}
+  </MenuItem>
+)
+
 export const VerticalMenu = ({
   menuRef,
   menuState,
   onMenuKeyDown,
   pickVertical,
+  pickProvider,
   D
 }) => (
   <Box
@@ -110,14 +174,9 @@ export const VerticalMenu = ({
   >
     <VertMenu
       data-state={menuState}
-      role='group'
-      aria-label='Products'
       onKeyDown={onMenuKeyDown}
       css={theme({
-        display: 'grid',
-        gridTemplateColumns: 'repeat(3, minmax(0, max-content))',
         maxWidth: '100%',
-        gap: '2px',
         bg: 'white',
         border: 1,
         borderColor: 'gray2',
@@ -126,45 +185,43 @@ export const VerticalMenu = ({
         p: 2
       })}
     >
-      {VERTICAL_ORDER.map(k => {
-        const active = k === D.vertical
-        return (
-          <MenuItem
-            key={k}
-            as='button'
-            type='button'
-            data-menuitem
-            data-active={active}
-            tabIndex={active ? 0 : -1}
-            aria-current={active ? 'true' : undefined}
-            onClick={e => {
-              e.stopPropagation()
-              pickVertical(k)
-            }}
-          >
-            <MenuBadge>
-              <VertGlyph vertical={k} size={16} />
-            </MenuBadge>
-            <MenuLabel>{PRODUCTS[k].label}</MenuLabel>
-            {active && (
-              <svg
-                width='15'
-                height='15'
-                viewBox='0 0 24 24'
-                fill='none'
-                stroke={VIOLET}
-                strokeWidth='3'
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                aria-hidden='true'
-                css={theme({ ml: 'auto' })}
-              >
-                <path d='M20 6 9 17l-5-5' />
-              </svg>
-            )}
-          </MenuItem>
-        )
-      })}
+      <SectionLabel id='hero-menu-providers'>Providers</SectionLabel>
+      <Box
+        role='group'
+        aria-labelledby='hero-menu-providers'
+        css={theme(MENU_GRID)}
+      >
+        {PROVIDERS.map(provider => (
+          <MenuOption
+            key={provider.key}
+            active={isDemoSite(provider.demo, D.fullUrl)}
+            focusable={false}
+            onPick={() => pickProvider(provider)}
+            glyph={<ProviderGlyph icon={provider.icon} size={16} />}
+            label={provider.label}
+          />
+        ))}
+      </Box>
+      <SectionLabel id='hero-menu-products'>Products</SectionLabel>
+      <Box
+        role='group'
+        aria-labelledby='hero-menu-products'
+        css={theme(MENU_GRID)}
+      >
+        {VERTICAL_ORDER.map(k => {
+          const active = k === D.vertical
+          return (
+            <MenuOption
+              key={k}
+              active={active}
+              focusable={active}
+              onPick={() => pickVertical(k)}
+              glyph={<VertGlyph vertical={k} size={16} />}
+              label={PRODUCTS[k].label}
+            />
+          )
+        })}
+      </Box>
     </VertMenu>
   </Box>
 )

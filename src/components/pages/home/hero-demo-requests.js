@@ -82,18 +82,26 @@ const SNAPSHOT_URLS = Object.fromEntries(
 )
 
 const EXTRA_DEMOS = {
+  facebook: {
+    vertical: 'metadata',
+    url: 'https://www.facebook.com/reel/10155278547321729'
+  },
   instagram: {
     vertical: 'metadata',
     url: 'https://www.instagram.com/p/DcOX3hWFiey/'
   },
   xarticle: {
     vertical: 'markdown',
-    url: 'https://x.com/thedankoe/status/2010751592346030461'
+    url: 'https://x.com/i/status/2010751592346030461'
   },
   lyrics: {
     vertical: 'markdown',
     url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
     phrase: 'get lyrics'
+  },
+  tiktok: {
+    vertical: 'video',
+    url: 'https://www.tiktok.com/@scout2015/video/6718335390845095173'
   }
 }
 

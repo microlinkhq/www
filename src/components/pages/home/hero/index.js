@@ -15,7 +15,14 @@ import React, {
 } from 'react'
 import styled from 'styled-components'
 
-import { CYCLE, DEFAULT_URLS, PROMPTS, derive, parseLocal } from './constants'
+import {
+  CYCLE,
+  DEFAULT_URLS,
+  PROMPTS,
+  demoPick,
+  derive,
+  parseLocal
+} from './constants'
 import {
   HeroComposer,
   getCaretOffset,
@@ -40,6 +47,7 @@ import { useSwapVeil } from './use-swap-veil'
 import { useAttractCycle } from './use-attract-cycle'
 import { usePrecacheDemos } from './use-precache-demos'
 import { getBrandHostname, useDomainBrand } from './use-domain-brand'
+import { nextMenuItem } from './menu-navigation'
 import { useMenuBehavior } from './use-menu-behavior'
 import {
   cancelInFlight,
@@ -310,39 +318,41 @@ const Hero = () => {
     return canonicalDemoUrl(p.url, v) === DEFAULT_URLS[v] ? null : p.raw
   }
 
+  const applyPick = (prompt, vertical) => {
+    takeOver(prompt)
+    setDVert(vertical)
+    closeMenu()
+    if (chipRef.current) chipRef.current.focus()
+    writeSharedState(prompt, vertical)
+    runHistory.visit(prompt, vertical)
+    runRequest(derive(prompt, vertical))
+  }
+
   const pickVertical = k => {
     trackEvent('hero run request', { product: k, source: 'menu' })
     const template = PROMPTS[k] || ''
     const url = typedUrl() || (k !== 'search' && shortUrl(DEFAULT_URLS[k]))
-    const prompt = url ? `${template} of ${url}` : template
-    takeOver(prompt)
-    setDVert(k)
-    closeMenu()
-    if (chipRef.current) chipRef.current.focus()
-    writeSharedState(prompt, k)
-    runHistory.visit(prompt, k)
-    runRequest(derive(prompt, k))
+    applyPick(url ? `${template} of ${url}` : template, k)
   }
 
-  const MENU_COLS = 3
+  const pickProvider = ({ key, demo }) => {
+    const { prompt, vertical } = demoPick(demo)
+    trackEvent('hero run request', {
+      product: vertical,
+      provider: key,
+      source: 'menu'
+    })
+    applyPick(prompt, vertical)
+  }
+
   const onMenuKeyDown = e => {
     const items = menuRef.current
       ? Array.from(menuRef.current.querySelectorAll('[data-menuitem]'))
       : []
-    if (items.length === 0) return
-    const i = items.indexOf(document.activeElement)
-    if (i < 0) return
-    let next = null
-    if (e.key === 'ArrowRight') next = Math.min(items.length - 1, i + 1)
-    else if (e.key === 'ArrowLeft') next = Math.max(0, i - 1)
-    else if (e.key === 'ArrowDown') {
-      next = Math.min(items.length - 1, i + MENU_COLS)
-    } else if (e.key === 'ArrowUp') next = Math.max(0, i - MENU_COLS)
-    else if (e.key === 'Home') next = 0
-    else if (e.key === 'End') next = items.length - 1
-    if (next === null) return
+    const next = nextMenuItem(items, document.activeElement, e.key)
+    if (!next) return
     e.preventDefault()
-    items[next].focus()
+    next.focus()
   }
 
   return (
@@ -390,6 +400,7 @@ const Hero = () => {
             toggleMenu={toggleMenu}
             onMenuKeyDown={onMenuKeyDown}
             pickVertical={pickVertical}
+            pickProvider={pickProvider}
             navIndex={runHistory.index}
             navStack={runHistory.entries}
             handleBack={() => navigate(-1)}

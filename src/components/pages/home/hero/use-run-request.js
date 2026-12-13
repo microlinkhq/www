@@ -1,4 +1,3 @@
-import { SEARCH_EXAMPLE } from 'components/pages/home/catalog'
 import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { isRateLimited } from 'helpers/api-error'
 import { useCallback } from 'react'
@@ -11,6 +10,7 @@ import {
   settleCancelledRequest,
   trackRequestUpdate
 } from './request-gate'
+import { searchDemoByUrl } from './constants'
 import { fetchDemoSnapshot, loadingReq, snapshotReq } from './requests'
 
 export {
@@ -27,6 +27,7 @@ export const useRunRequest = ({ reqId, setReq }) =>
   useCallback(
     async snapshot => {
       if (snapshot.vertical === 'search') {
+        const { example, opts } = searchDemoByUrl(snapshot.fullUrl)
         reqId.current += 1
         setReq({
           status: 'success',
@@ -37,8 +38,9 @@ export const useRunRequest = ({ reqId, setReq }) =>
           body: {
             status: 'success',
             data: {
-              query: SEARCH_EXAMPLE.query,
-              results: SEARCH_EXAMPLE.payload
+              query: example.query,
+              results: example.payload,
+              ...(opts && { type: opts.type })
             },
             statusCode: 200
           },

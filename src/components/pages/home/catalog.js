@@ -140,6 +140,8 @@ export const VERTICAL_ORDER = Object.keys(PRODUCTS).sort((a, b) =>
 
 export const SEARCH_EXAMPLE = GOOGLE_EXAMPLES.search[0]
 
+export const MAPS_EXAMPLE = GOOGLE_EXAMPLES.maps[0]
+
 export const HOME_CONTENT_WIDTH = '1180px'
 
 export const PRODUCT_TILES = {

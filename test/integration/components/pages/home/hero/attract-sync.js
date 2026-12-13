@@ -16,7 +16,8 @@ describe('the typing demo keeps the output in step with the prompt', () => {
       run.indexOf("if (snapshot.vertical === 'search')"),
       run.indexOf('const opts = ')
     )
-    expect(searchBranch).toContain('SEARCH_EXAMPLE.payload')
+    expect(searchBranch).toContain('searchDemoByUrl(snapshot.fullUrl)')
+    expect(searchBranch).toContain('results: example.payload')
     expect(searchBranch).not.toContain('microlink.request')
   })
 

@@ -316,6 +316,66 @@ const SearchOutput = ({ data }) => (
   </Box>
 )
 
+const countFormat = new Intl.NumberFormat('en-US')
+
+const placeFacts = place =>
+  [
+    place.rating && `★ ${place.rating}`,
+    place.ratingCount && `(${countFormat.format(place.ratingCount)})`,
+    place.type,
+    place.price?.level
+  ].filter(Boolean)
+
+const MapsOutput = ({ data }) => (
+  <Box css={theme({ p: 4, maxHeight: PANEL_HEIGHT, overflow: 'auto' })}>
+    <Flex css={theme({ flexDirection: 'column' })}>
+      {(data.results || []).slice(0, 5).map(place => (
+        <Box
+          key={place.cid || place.title}
+          css={theme({ py: 3, borderBottom: 1, borderBottomColor: 'gray1' })}
+        >
+          <Box
+            as='span'
+            css={theme({
+              display: 'block',
+              fontSize: 1,
+              fontWeight: 'bold',
+              color: 'black'
+            })}
+          >
+            {place.title}
+          </Box>
+          <Box
+            as='span'
+            css={theme({
+              display: 'block',
+              mt: 1,
+              fontSize: 0,
+              color: 'gray8',
+              fontVariantNumeric: 'tabular-nums'
+            })}
+          >
+            {placeFacts(place).join(' · ')}
+          </Box>
+          {place.address && (
+            <Box
+              as='span'
+              css={theme({
+                display: 'block',
+                mt: 1,
+                fontSize: 0,
+                color: 'gray6'
+              })}
+            >
+              {place.address}
+            </Box>
+          )}
+        </Box>
+      ))}
+    </Flex>
+  </Box>
+)
+
 const RawText = styled(Box)`
   max-height: ${PANEL_HEIGHT};
   overflow: auto;
@@ -1335,7 +1395,14 @@ const OUTPUT_RENDERERS = {
 
   extract: data => <DataOutput data={data} />,
 
-  search: data => <SearchOutput data={data} />
+  search: data =>
+    data.type === 'maps'
+      ? (
+        <MapsOutput data={data} />
+        )
+      : (
+        <SearchOutput data={data} />
+        )
 }
 
 const renderCard = (data, fullUrl) => <Card data={data} fallbackUrl={fullUrl} />

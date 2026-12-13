@@ -4,13 +4,12 @@ import {
 } from 'components/patterns/BrowserToolbar/chrome'
 import Box from 'components/elements/Box'
 import Output, { PANEL_HEIGHT } from 'components/pages/home/output'
-import { SEARCH_EXAMPLE } from 'components/pages/home/catalog'
 import ServerTiming from 'components/patterns/ServerTiming/ServerTiming'
 import { space, transition, theme } from 'theme'
 import React from 'react'
 import styled, { keyframes } from 'styled-components'
 
-import { CODE_TAB } from './constants'
+import { CODE_TAB, searchDemoByUrl } from './constants'
 import { JsonView } from './json-view'
 import { GRADIENT, fadeIn, reduceMotion } from './primitives'
 import {
@@ -117,14 +116,21 @@ const Skeleton = () => (
 
 export const requestView = req => {
   const { D, status } = req
-  const snippet = CODE_TAB[D.vertical]
+  const searchDemo = D.vertical === 'search' && searchDemoByUrl(D.fullUrl)
+  const snippet = searchDemo?.opts
+    ? {
+        ...CODE_TAB.search,
+        opts: searchDemo.opts,
+        comment: searchDemo.comment
+      }
+    : CODE_TAB[D.vertical]
   return {
     isLoading: status === 'loading',
     isError: status === 'error',
     isRateLimited: status === 'rate-limited',
     hideTabs: status === 'error' || status === 'rate-limited',
     snippet,
-    snippetArg: snippet.query ? SEARCH_EXAMPLE.query : D.fullUrl
+    snippetArg: searchDemo ? searchDemo.example.query : D.fullUrl
   }
 }
 

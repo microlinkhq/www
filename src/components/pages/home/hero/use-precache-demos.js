@@ -2,9 +2,10 @@ import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { useEffect } from 'react'
 
 import { CYCLE, derive } from './constants'
+import { PROVIDERS } from './providers'
 import { fetchDemoSnapshot } from './requests'
 
-const { snapshotKeyFor } = heroDemoRequests
+const { SNAPSHOT_DEMOS, snapshotKeyFor } = heroDemoRequests
 
 const IDLE_TIMEOUT_MS = 2000
 
@@ -19,6 +20,13 @@ export const cycleSnapshotKeys = cycle => [
       })
       .filter(Boolean)
   )
+]
+
+export const precacheKeys = (cycle, providers) => [
+  ...new Set([
+    ...cycleSnapshotKeys(cycle),
+    ...providers.map(({ demo }) => demo).filter(key => SNAPSHOT_DEMOS[key])
+  ])
 ]
 
 export const snapshotMediaUrls = snapshot => {
@@ -54,7 +62,7 @@ export const usePrecacheDemos = () =>
     () =>
       whenIdle(() =>
         precacheDemos({
-          keys: cycleSnapshotKeys(CYCLE),
+          keys: precacheKeys(CYCLE, PROVIDERS),
           fetchSnapshot: fetchDemoSnapshot,
           warmImage,
           saveData: Boolean(window.navigator.connection?.saveData)
