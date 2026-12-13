@@ -73,3 +73,29 @@ describe('skills taxonomy is explicit', () => {
     expect(SKILL_CATEGORY['use-pnpm']).toBe('infrastructure')
   })
 })
+
+describe('skills directory order', () => {
+  test.skipIf(!skills)(
+    'lists product skills first, primary first',
+    async () => {
+      const { enrichedSkills } = await import('../../src/helpers/skills.js')
+      const { PRODUCT_SKILLS } = await import(
+        '../../src/helpers/product-skills.js'
+      )
+      const names = enrichedSkills.map(skill => skill.name)
+      expect(names.slice(0, PRODUCT_SKILLS.length)).toEqual(PRODUCT_SKILLS)
+      const rest = names.slice(PRODUCT_SKILLS.length)
+      expect(rest).toEqual([...rest].sort((a, b) => a.localeCompare(b)))
+    }
+  )
+
+  test.skipIf(!skills)(
+    'every product skill exists in the catalog',
+    async () => {
+      const { PRODUCT_SKILLS } = await import(
+        '../../src/helpers/product-skills.js'
+      )
+      expect(PRODUCT_SKILLS.filter(name => !slugs.includes(name))).toEqual([])
+    }
+  )
+})

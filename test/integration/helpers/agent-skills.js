@@ -12,6 +12,7 @@ import {
   publishAgentSkills,
   writeAgentSkills
 } from '../../../src/helpers/agent-skills.js'
+import { PRODUCT_SKILLS } from '../../../src/helpers/product-skills.js'
 
 const DIGEST = /^sha256:[0-9a-f]{64}$/
 
@@ -286,9 +287,23 @@ describe('publishAgentSkills', () => {
     expect(fs.existsSync(outputDir)).toBe(false)
   })
 
-  test('publishes the skills file it is given', () => {
+  const writeProductSkills = names =>
+    writeFiles(
+      repoDir,
+      Object.fromEntries(
+        names.map(name => [`${name}/SKILL.md`, `---\nname: ${name}\n---\n`])
+      )
+    )
+
+  const catalogEntry = name => ({
+    slug: name,
+    name,
+    description: `${name} description.`
+  })
+
+  const publish = skills => {
     const skillsPath = path.join(tmp, 'skills.json')
-    fs.writeFileSync(skillsPath, JSON.stringify(SKILLS.slice(0, 1)))
+    fs.writeFileSync(skillsPath, JSON.stringify(skills))
     const warn = vi.fn()
     const info = vi.fn()
     const index = publishAgentSkills({
@@ -298,12 +313,37 @@ describe('publishAgentSkills', () => {
       warn,
       info
     })
-    expect(index.skills.map(skill => skill.name)).toEqual(['single'])
+    return { index, warn, info }
+  }
+
+  test('publishes only product skills, primary skill first', () => {
+    const internal = ['use-pnpm', 'keyvhq', 'k8s-hpa-cost-tuning']
+    writeProductSkills([...PRODUCT_SKILLS, ...internal])
+    const alphabetical = [...PRODUCT_SKILLS, ...internal]
+      .sort()
+      .map(catalogEntry)
+    const { index, warn, info } = publish(alphabetical)
+    expect(index.skills.map(skill => skill.name)).toEqual(PRODUCT_SKILLS)
     expect(warn).not.toHaveBeenCalled()
     expect(info).toHaveBeenCalledWith(
-      'Generated agent skills index with 1/1 skills'
+      `Generated agent skills index with ${PRODUCT_SKILLS.length}/${PRODUCT_SKILLS.length} product skills`
     )
-    expect(fs.existsSync(path.join(outputDir, 'index.json'))).toBe(true)
+    for (const name of internal) {
+      expect(fs.existsSync(path.join(outputDir, name))).toBe(false)
+      expect(fs.existsSync(path.join(outputDir, `${name}.tar.gz`))).toBe(false)
+    }
+    const onDisk = JSON.parse(
+      fs.readFileSync(path.join(outputDir, 'index.json'), 'utf8')
+    )
+    expect(onDisk.skills.map(skill => skill.name)).toEqual(PRODUCT_SKILLS)
+  })
+
+  test('fails the build naming every product skill that could not be published', () => {
+    const [primary, ...rest] = PRODUCT_SKILLS
+    writeProductSkills(rest)
+    expect(() =>
+      publish([...PRODUCT_SKILLS, 'use-pnpm'].map(catalogEntry))
+    ).toThrow(`Agent skills index is missing product skills: ${primary}`)
   })
 
   test('the production build publishes through this helper', () => {
@@ -336,17 +376,42 @@ const SKILLS_REPO = path.join(process.cwd(), 'data/skills-repo')
 const hasRealSkills = fs.existsSync(SKILLS_DATA) && fs.existsSync(SKILLS_REPO)
 
 describe('real microlinkhq/skills checkout', () => {
-  test.skipIf(!hasRealSkills)('publishes every skill listed on /skills', () => {
-    const skills = JSON.parse(fs.readFileSync(SKILLS_DATA, 'utf8'))
-    const index = writeAgentSkills({ skills, repoDir: SKILLS_REPO, outputDir })
-    expect(index.skills.map(skill => skill.name)).toEqual(
-      skills.map(skill => skill.name)
-    )
-    for (const skill of index.skills) {
-      expect(skill.digest).toMatch(DIGEST)
-      expect(skill.description.length).toBeGreaterThan(0)
-      expect(skill.description.length).toBeLessThanOrEqual(1024)
-      expect(sha256(artifactPath(outputDir, skill.url))).toBe(skill.digest)
+  test.skipIf(!hasRealSkills)(
+    'publishes exactly the product skills, in order',
+    () => {
+      const skills = JSON.parse(fs.readFileSync(SKILLS_DATA, 'utf8'))
+      const warn = vi.fn()
+      const index = publishAgentSkills({
+        skillsPath: SKILLS_DATA,
+        repoDir: SKILLS_REPO,
+        outputDir,
+        warn,
+        info: vi.fn()
+      })
+      expect(warn).not.toHaveBeenCalled()
+      expect(index.skills.map(skill => skill.name)).toEqual(PRODUCT_SKILLS)
+      expect(skills.length).toBeGreaterThan(PRODUCT_SKILLS.length)
+      for (const skill of index.skills) {
+        expect(skill.digest).toMatch(DIGEST)
+        expect(skill.description.length).toBeGreaterThan(0)
+        expect(skill.description.length).toBeLessThanOrEqual(1024)
+        expect(sha256(artifactPath(outputDir, skill.url))).toBe(skill.digest)
+      }
     }
-  })
+  )
+
+  test.skipIf(!hasRealSkills)(
+    'every listed skill can still be packaged',
+    () => {
+      const skills = JSON.parse(fs.readFileSync(SKILLS_DATA, 'utf8'))
+      const index = writeAgentSkills({
+        skills,
+        repoDir: SKILLS_REPO,
+        outputDir
+      })
+      expect(index.skills.map(skill => skill.name)).toEqual(
+        skills.map(skill => skill.name)
+      )
+    }
+  )
 })

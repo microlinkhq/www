@@ -19,6 +19,8 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { gzipSync } from 'node:zlib'
 
+import { PRODUCT_SKILLS, selectProductSkills } from './product-skills.js'
+
 export const AGENT_SKILLS_SCHEMA =
   'https://schemas.agentskills.io/discovery/0.2.0/schema.json'
 
@@ -283,9 +285,20 @@ export const publishAgentSkills = ({
     return null
   }
   const skills = JSON.parse(readFileSync(skillsPath, 'utf8'))
-  const index = writeAgentSkills({ skills, repoDir, outputDir })
+  const index = writeAgentSkills({
+    skills: selectProductSkills(skills),
+    repoDir,
+    outputDir
+  })
+  const published = new Set(index.skills.map(({ name }) => name))
+  const missing = PRODUCT_SKILLS.filter(name => !published.has(name))
+  if (missing.length > 0) {
+    throw new Error(
+      `Agent skills index is missing product skills: ${missing.join(', ')}`
+    )
+  }
   info(
-    `Generated agent skills index with ${index.skills.length}/${skills.length} skills`
+    `Generated agent skills index with ${index.skills.length}/${PRODUCT_SKILLS.length} product skills`
   )
   return index
 }
