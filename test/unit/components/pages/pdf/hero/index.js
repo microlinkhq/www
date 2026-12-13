@@ -2,6 +2,7 @@ import React from 'react'
 import { vi } from 'vitest'
 
 import { Hero } from '../../../../../../src/components/pages/pdf/hero'
+import { AGENT_TASK } from '../../../../../../src/helpers/agent-prompt'
 import { FIRST_URL } from '../../../../../../src/components/pages/pdf/shared'
 import { describeAddressBarDemo } from '../../../../../utils/address-bar-demo'
 
@@ -25,5 +26,6 @@ describeAddressBarDemo({
   optionToggles: [
     { name: 'landscape', query: ['pdf.landscape', 'true'] },
     { name: 'adblock', query: ['adblock', 'false'] }
-  ]
+  ],
+  promptTask: AGENT_TASK.pdf
 })

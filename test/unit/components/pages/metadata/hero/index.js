@@ -2,6 +2,7 @@ import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { Hero } from '../../../../../../src/components/pages/metadata/hero'
+import { AGENT_TASK } from '../../../../../../src/helpers/agent-prompt'
 import { SAVED_METADATA } from '../../../../../../src/helpers/saved-metadata'
 import { stubApiRequests } from '../../../../../utils/api-requests'
 import { mountInFakeDom } from '../../../../../utils/fake-dom'
@@ -20,10 +21,12 @@ vi.mock('components/pages/metadata/hero/intro', () => ({
   HeroIntro: () => null
 }))
 vi.mock('components/patterns/BrowserToolbar/BrowserDetails', () => ({
-  BrowserDetails: ({ activeTab, headers, snippets }) =>
-    activeTab !== 'browser' && headers
+  BrowserDetails: ({ activeTab, headers, snippets, prompt }) => {
+    if (activeTab === 'prompt') return prompt
+    return activeTab !== 'browser' && headers
       ? `Response details ${snippets?.JavaScript}`
       : null
+  }
 }))
 
 const LABEL = 'Saved example'
@@ -63,6 +66,15 @@ afterEach(async () => {
 })
 
 describe('metadata hero', () => {
+  test('the Prompt tab names the metadata task and the URL on screen', async () => {
+    await page.click(browserTab(page, 'Prompt'))
+    expect(page.byLabel('Copy prompt')).toBeDefined()
+    expect(page.text()).toContain(
+      `${AGENT_TASK.metadata} ${SAVED_METADATA.url}`
+    )
+    expect(page.text()).not.toContain('undefined')
+  })
+
   test('never calls the API, however long the page stays open', async () => {
     await page.wait(LONGEST_OLD_DELAY_MS)
     expect(requests).toEqual([])

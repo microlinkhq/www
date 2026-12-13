@@ -5,7 +5,8 @@ export const BROWSER_TABS = [
   { value: 'data', label: 'JSON', needsResponse: true },
   { value: 'headers', label: 'Headers', needsResponse: true },
   { value: 'timing', label: 'Timing', needsResponse: true },
-  { value: 'code', label: 'Code' }
+  { value: 'code', label: 'Code' },
+  { value: 'prompt', label: 'Prompt' }
 ]
 
 export const tabNeedsResponse = tab =>

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { agentUrlPrompt } from 'helpers/agent-prompt'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -75,6 +76,7 @@ export const Hero = function Hero ({
     () => screenshotSnippets(browser.currentUrl, options),
     [browser.currentUrl, options]
   )
+  const prompt = agentUrlPrompt('screenshot', browser.currentUrl)
   const apiUrl = `https://api.microlink.io?${screenshotQuery(
     browser.currentUrl,
     options
@@ -128,6 +130,7 @@ export const Hero = function Hero ({
                 content={{
                   headers: nerdStats,
                   snippets,
+                  prompt,
                   response: nerdResponse
                 }}
               />
@@ -145,6 +148,7 @@ export const Hero = function Hero ({
                 details={browser.details}
                 nerdStats={nerdStats}
                 snippets={snippets}
+                prompt={prompt}
                 nerdResponse={nerdResponse}
                 error={error}
                 setError={setError}

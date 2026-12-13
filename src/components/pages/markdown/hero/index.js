@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { agentUrlPrompt } from 'helpers/agent-prompt'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -63,6 +64,7 @@ export const Hero = function Hero ({
     () => markdownSnippets(browser.currentUrl, options),
     [browser.currentUrl, options]
   )
+  const prompt = agentUrlPrompt('markdown', browser.currentUrl)
   const apiUrl = `https://api.microlink.io?${markdownQuery(
     browser.currentUrl,
     options
@@ -117,6 +119,7 @@ export const Hero = function Hero ({
                 content={{
                   headers: output.nerdStats,
                   snippets,
+                  prompt,
                   response: output.nerdResponse
                 }}
               />
@@ -126,6 +129,7 @@ export const Hero = function Hero ({
                 details={browser.details}
                 nerdStats={output.nerdStats}
                 snippets={snippets}
+                prompt={prompt}
                 nerdResponse={output.nerdResponse}
                 error={error}
                 setError={setError}

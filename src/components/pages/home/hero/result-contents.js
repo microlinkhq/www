@@ -7,7 +7,7 @@ import { SignupLink } from 'components/patterns/SignupLink'
 import { ResponseHeaders } from 'components/patterns/ResponseHeaders/ResponseHeaders'
 import styled from 'styled-components'
 
-import { INSTALL_COMMENT } from './constants'
+import { INSTALL_COMMENT, agentPrompt } from './constants'
 import { Code, ERROR, Mono, SYNTAX, WARN } from './primitives'
 
 const PILL_TONES = {
@@ -144,6 +144,26 @@ export const HeadersContent = ({ headerRows }) => (
   >
     <ResponseHeaders rows={headerRows} />
   </Box>
+)
+
+export const PROMPT_COMMENT = '// Paste it into any AI agent'
+
+export const PromptContent = ({ D }) => (
+  <Code
+    css={theme({
+      pt: 4,
+      px: 3,
+      pb: 4,
+      fontSize: 0,
+      lineHeight: '2',
+      maxHeight: PANEL_HEIGHT,
+      color: 'black'
+    })}
+  >
+    <Comment>{PROMPT_COMMENT}</Comment>
+    {'\n'}
+    {agentPrompt(D)}
+  </Code>
 )
 
 export const CodeContent = ({ snippet, snippetArg }) => (

@@ -1,6 +1,7 @@
 import React, { act, useState } from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
+import { AGENT_TASK } from '../../../../../src/helpers/agent-prompt'
 import { PreviewBrowser } from '../../../../../src/components/patterns/BrowserToolbar/PreviewBrowser'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 import {
@@ -11,6 +12,7 @@ import {
 
 const SAVED = { url: 'https://saved.example/', title: 'Saved title' }
 const BLUR_MS = 200
+const PRODUCT_TASK = { 'link-preview': 'preview', embed: 'embed' }
 
 let deepLinkQuery = {}
 let page
@@ -55,6 +57,25 @@ afterEach(async () => {
 })
 
 describe('PreviewBrowser', () => {
+  test('the Prompt tab names the task for every preview page product', async () => {
+    const products = Object.keys(PRODUCT_TASK)
+    for (let index = 0; index < products.length; index++) {
+      if (index > 0) await page.unmount()
+      const product = products[index]
+      await mount({ product })
+      await page.click(browserTab(page, 'Prompt'))
+      const html = page
+        .all(node => node.nodeName === 'CODE')
+        .map(node => page.props(node).dangerouslySetInnerHTML?.__html || '')
+        .join('\n')
+      expect(page.byLabel('Copy prompt')).toBeDefined()
+      expect(html).toContain(
+        `${AGENT_TASK[PRODUCT_TASK[product]]} ${SAVED.url}`
+      )
+      expect(html).not.toContain('undefined')
+    }
+  })
+
   test('starts on the saved URL with no request', async () => {
     const { onSubmit } = await mount()
     expect(`https://${input().value}`).toBe(SAVED.url)
@@ -589,7 +610,7 @@ describe('PreviewBrowser', () => {
     await page.press(tablist, 'End', {
       currentTarget: { querySelectorAll: () => [] }
     })
-    expect(selectedBrowserTab(page)).toBe('Code')
+    expect(selectedBrowserTab(page)).toBe('Prompt')
   })
 
   test('every tab points at a panel in the page, the Browser tab at the preview', async () => {

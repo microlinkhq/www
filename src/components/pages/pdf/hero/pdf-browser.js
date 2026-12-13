@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { agentUrlPrompt } from 'helpers/agent-prompt'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { useSavedResult } from 'components/hook/use-saved-result'
 import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
@@ -57,6 +58,7 @@ export const PdfBrowser = ({ onRequestTiming }) => {
     () => pdfSnippets(browser.currentUrl, options),
     [browser.currentUrl, options]
   )
+  const prompt = agentUrlPrompt('pdf', browser.currentUrl)
   const apiUrl = `https://api.microlink.io?${pdfQuery(
     browser.currentUrl,
     options
@@ -71,6 +73,7 @@ export const PdfBrowser = ({ onRequestTiming }) => {
           content={{
             headers: nerdStats?.stats,
             snippets,
+            prompt,
             response: nerdStats?.response
           }}
         />
@@ -84,6 +87,7 @@ export const PdfBrowser = ({ onRequestTiming }) => {
           details={browser.details}
           nerdStats={nerdStats}
           snippets={snippets}
+          prompt={prompt}
           error={error}
           setError={setError}
         />

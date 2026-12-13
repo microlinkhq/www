@@ -25,9 +25,14 @@ describe('home hero is agent-first', () => {
     expect(headline).toContain('<OneLineHeading variant={null}>')
   })
 
-  test('the hero renders the signup actions and the agent strip', () => {
+  test('the hero renders the signup actions, and the agent prompt is a result tab', () => {
     expect(hero).toContain('<HeroActions />')
-    expect(hero).toContain('<AgentConnect D={D} />')
+    expect(hero).not.toContain('AgentConnect')
+    const tabs = fs.readFileSync(
+      path.join(process.cwd(), 'src/components/pages/home/hero/tab-bar.js'),
+      'utf8'
+    )
+    expect(tabs).toContain("{ key: 'prompt', label: 'Prompt' }")
   })
 
   test('the hero opens on the headline, with no badge above it', () => {

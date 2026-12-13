@@ -2,6 +2,7 @@ import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { Hero } from '../../../../../../src/components/pages/screenshot/hero'
+import { AGENT_TASK } from '../../../../../../src/helpers/agent-prompt'
 import { describeAddressBarDemo } from '../../../../../utils/address-bar-demo'
 import { stubApiRequests } from '../../../../../utils/api-requests'
 import { mountInFakeDom } from '../../../../../utils/fake-dom'
@@ -23,6 +24,7 @@ describeAddressBarDemo({
   result: { screenshot: { url: 'https://example.com/result.png' } },
   abortsOnUnmount: true,
   assetErrors: true,
+  promptTask: AGENT_TASK.screenshot,
   optionToggles: [
     { name: 'fullPage', query: ['screenshot.fullPage', 'true'] },
     { name: 'darkMode', query: ['colorScheme', 'dark'] },

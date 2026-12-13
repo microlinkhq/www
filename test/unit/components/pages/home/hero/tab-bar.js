@@ -26,7 +26,8 @@ test('the tabs read like a browser preview', () => {
     'JSON',
     'Headers',
     'Timing',
-    'Code'
+    'Code',
+    'Prompt'
   ])
 })
 

@@ -4,17 +4,17 @@ import {
 } from 'components/patterns/BrowserToolbar/chrome'
 import Box from 'components/elements/Box'
 import Output, { PANEL_HEIGHT } from 'components/pages/home/output'
-import { SEARCH_EXAMPLE } from 'components/pages/home/catalog'
 import ServerTiming from 'components/patterns/ServerTiming/ServerTiming'
 import { space, transition, theme } from 'theme'
 import React from 'react'
 import styled, { keyframes } from 'styled-components'
 
-import { CODE_TAB } from './constants'
+import { CODE_TAB, searchDemoByUrl } from './constants'
 import { JsonView } from './json-view'
 import { GRADIENT, fadeIn, reduceMotion } from './primitives'
 import {
   CodeContent,
+  PromptContent,
   ErrorContent,
   HeadersContent,
   RateLimitedContent
@@ -117,18 +117,26 @@ const Skeleton = () => (
 
 export const requestView = req => {
   const { D, status } = req
-  const snippet = CODE_TAB[D.vertical]
+  const searchDemo = D.vertical === 'search' && searchDemoByUrl(D.fullUrl)
+  const snippet = searchDemo?.opts
+    ? {
+        ...CODE_TAB.search,
+        opts: searchDemo.opts,
+        comment: searchDemo.comment
+      }
+    : CODE_TAB[D.vertical]
   return {
     isLoading: status === 'loading',
     isError: status === 'error',
     isRateLimited: status === 'rate-limited',
     hideTabs: status === 'error' || status === 'rate-limited',
     snippet,
-    snippetArg: snippet.query ? SEARCH_EXAMPLE.query : D.fullUrl
+    snippetArg: searchDemo ? searchDemo.example.query : D.fullUrl
   }
 }
 
-export const showsCopyResult = (hideTabs, body) => !hideTabs && Boolean(body)
+export const showsCopyResult = (hideTabs, body, tab) =>
+  tab === 'prompt' || (!hideTabs && Boolean(body))
 
 const paneReady = (isLoading, present) => !isLoading && present
 
@@ -143,9 +151,15 @@ export const resultPanes = ({
   hasBars
 }) => {
   const tabs = !hideTabs
+  const prompt = tab === 'prompt'
   return {
     loadingBar: isLoading,
-    contentKey: isError ? 'error' : isRateLimited ? 'rate-limited' : tab,
+    contentKey:
+      isError && !prompt
+        ? 'error'
+        : isRateLimited && !prompt
+          ? 'rate-limited'
+          : tab,
     error: isError,
     rateLimited: isRateLimited,
     output: tabs && tab === 'output',
@@ -156,7 +170,8 @@ export const resultPanes = ({
     headersReady: paneReady(isLoading, hasHeaders),
     timing: tabs && tab === 'timing',
     timingReady: paneReady(isLoading, hasBars),
-    code: tabs && tab === 'code'
+    code: tabs && tab === 'code',
+    prompt
   }
 }
 
@@ -222,6 +237,8 @@ export const ResultBody = React.memo(({ tab, req }) => {
         {panes.code && (
           <CodeContent snippet={snippet} snippetArg={snippetArg} />
         )}
+
+        {panes.prompt && <PromptContent D={req.D} />}
       </TabContent>
     </Viewport>
   )

@@ -80,7 +80,14 @@ const Pending = ({ isLoading }) => (
   </Flex>
 )
 
+const PromptView = ({ prompt }) => (
+  <Code language='text' wrap>
+    {prompt}
+  </Code>
+)
+
 const VIEWS = {
+  prompt: { View: PromptView, isReady: ({ prompt }) => Boolean(prompt) },
   code: {
     View: CodeSnippets,
     isReady: ({ snippets }) =>
@@ -156,6 +163,7 @@ export const BrowserDetails = ({
   activeTab,
   headers,
   snippets,
+  prompt,
   response,
   isLoading
 }) => {
@@ -179,6 +187,7 @@ export const BrowserDetails = ({
           isLoading={isLoading}
           headers={headers}
           snippets={snippets}
+          prompt={prompt}
           response={response}
         />
       )}

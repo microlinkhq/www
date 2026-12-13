@@ -1,13 +1,19 @@
 'use strict'
 
-const { mkdir, readdir, rm, writeFile } = require('fs/promises')
+const {
+  access,
+  mkdir,
+  readFile,
+  readdir,
+  rm,
+  writeFile
+} = require('fs/promises')
 const createClient = require('microlink.io')
 const { default: pMap } = require('p-map')
 const path = require('path')
 
 const {
-  DEMO_URLS,
-  SNAPSHOT_URLS,
+  SNAPSHOT_DEMOS,
   REQUEST_OPTS
 } = require('../../../src/components/pages/home/hero-demo-requests')
 
@@ -21,8 +27,29 @@ const createFetchClient = (apiKey = process.env.MICROLINK_API_KEY) =>
 
 const concurrencyFor = apiKey => (apiKey ? Infinity : KEYLESS_CONCURRENCY)
 
-const toEntry = async (vertical, client = createFetchClient()) => {
-  const url = DEMO_URLS[vertical]
+const snapshotKeys = apiKey =>
+  Object.keys(SNAPSHOT_DEMOS).filter(
+    key => apiKey || !SNAPSHOT_DEMOS[key].search
+  )
+
+const toSearchEntry = async ({ url, search }, client) => {
+  const { query, type, limit } = search
+  const { results } = await client.search(query, type ? { type } : {})
+  return {
+    apiUrl: `https://pro.microlink.io/?url=${encodeURIComponent(url)}`,
+    body: {
+      status: 'success',
+      data: { query, ...(type && { type }), results: results.slice(0, limit) },
+      statusCode: 200
+    },
+    headers: {}
+  }
+}
+
+const toEntry = async (key, client = createFetchClient()) => {
+  const demo = SNAPSHOT_DEMOS[key]
+  if (demo.search) return toSearchEntry(demo, client)
+  const { url, vertical } = demo
   const opts = REQUEST_OPTS[vertical]
   const apiUrl = keyless.apiUrl(url, opts)
   const { response, ...body } = await client.request(url, opts)
@@ -33,23 +60,44 @@ const toEntry = async (vertical, client = createFetchClient()) => {
   }
 }
 
-const fetchHeroDemo = ({
+const manifestCovers = async (dist, keys) => {
+  try {
+    const manifest = JSON.parse(
+      await readFile(path.join(dist, 'index.json'), 'utf8')
+    )
+    if (!keys.every(key => Object.hasOwn(manifest, key))) return false
+    const present = await Promise.all(
+      keys.map(key =>
+        access(path.join(dist, `${key}.json`)).then(
+          () => true,
+          () => false
+        )
+      )
+    )
+    return present.every(Boolean)
+  } catch {
+    return false
+  }
+}
+
+const fetchHeroDemo = async ({
   apiKey = process.env.MICROLINK_API_KEY,
   client = createFetchClient(apiKey),
   dist = DIST
-} = {}) =>
-  require('../create-provider').fromCode(
+} = {}) => {
+  const keys = snapshotKeys(apiKey)
+  if (!(await manifestCovers(dist, keys))) {
+    await rm(path.join(dist, 'index.json'), { force: true })
+  }
+  return require('../create-provider').fromCode(
     async () => {
       await mkdir(dist, { recursive: true })
       const entries = await pMap(
-        Object.keys(SNAPSHOT_URLS),
-        async vertical => {
-          const entry = await toEntry(vertical, client)
-          await writeFile(
-            path.join(dist, `${vertical}.json`),
-            JSON.stringify(entry)
-          )
-          return [vertical, entry.apiUrl]
+        snapshotKeys(apiKey),
+        async key => {
+          const entry = await toEntry(key, client)
+          await writeFile(path.join(dist, `${key}.json`), JSON.stringify(entry))
+          return [key, entry.apiUrl]
         },
         { concurrency: concurrencyFor(apiKey) }
       )
@@ -65,9 +113,11 @@ const fetchHeroDemo = ({
     },
     { dist: path.join(dist, 'index.json') }
   )
+}
 
 module.exports = fetchHeroDemo
 module.exports.dist = DIST
 module.exports.toEntry = toEntry
 module.exports.concurrencyFor = concurrencyFor
+module.exports.snapshotKeys = snapshotKeys
 module.exports.createFetchClient = createFetchClient

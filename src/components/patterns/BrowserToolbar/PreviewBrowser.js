@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import { agentUrlPrompt } from 'helpers/agent-prompt'
 import styled from 'styled-components'
 import { theme, transition } from 'theme'
 import Box from 'components/elements/Box'
@@ -31,6 +32,8 @@ const PreviewArea = styled(Box)`
     opacity: 0.4;
   }
 `
+
+const PROMPT_PRODUCT = { 'link-preview': 'preview', embed: 'embed' }
 
 const useDeepLinkUrl = () => {
   const [query] = useQueryState()
@@ -90,6 +93,7 @@ export const PreviewBrowser = ({
   const content = {
     headers: nerdStats,
     snippets,
+    prompt: agentUrlPrompt(PROMPT_PRODUCT[product], browser.currentUrl),
     response: showsBody ? responseJson : null
   }
 

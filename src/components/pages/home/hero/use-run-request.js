@@ -1,16 +1,18 @@
-import { SEARCH_EXAMPLE } from 'components/pages/home/catalog'
 import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { isRateLimited } from 'helpers/api-error'
 import { useCallback } from 'react'
 import microlink from 'helpers/microlink'
 
 import {
+  LOADING_DELAY_MS,
+  armLoading,
   bundledSnapshotOutcome,
   cancelInFlight,
   invalidateCyclingRequest,
   settleCancelledRequest,
   trackRequestUpdate
 } from './request-gate'
+import { searchDemoByUrl } from './constants'
 import { fetchDemoSnapshot, loadingReq, snapshotReq } from './requests'
 
 export {
@@ -21,32 +23,50 @@ export {
   trackRequestUpdate
 }
 
-const { REQUEST_OPTS, SNAPSHOT_URLS } = heroDemoRequests
+const { REQUEST_OPTS, snapshotKeyFor } = heroDemoRequests
+
+const inlineSearchReq = snapshot => {
+  const { example, opts } = searchDemoByUrl(snapshot.fullUrl)
+  return {
+    status: 'success',
+    D: snapshot,
+    apiUrl: `https://pro.microlink.io/?url=${encodeURIComponent(
+      snapshot.fullUrl
+    )}`,
+    body: {
+      status: 'success',
+      data: {
+        query: example.query,
+        results: example.payload,
+        ...(opts && { type: opts.type })
+      },
+      statusCode: 200
+    },
+    headerRows: [],
+    bars: [],
+    totalMs: null,
+    elapsedMs: 0
+  }
+}
 
 export const useRunRequest = ({ reqId, setReq }) =>
   useCallback(
     async snapshot => {
       if (snapshot.vertical === 'search') {
-        reqId.current += 1
-        setReq({
-          status: 'success',
-          D: snapshot,
-          apiUrl: `https://pro.microlink.io/?url=${encodeURIComponent(
-            snapshot.fullUrl
-          )}`,
-          body: {
-            status: 'success',
-            data: {
-              query: SEARCH_EXAMPLE.query,
-              results: SEARCH_EXAMPLE.payload
-            },
-            statusCode: 200
-          },
-          headerRows: [],
-          bars: [],
-          totalMs: null,
-          elapsedMs: 0
-        })
+        const id = ++reqId.current
+        const key = snapshotKeyFor('search', snapshot.fullUrl)
+        const loading = loadingReq(snapshot)
+        const loadingTimer = armLoading(
+          id,
+          () => reqId.current,
+          setReq,
+          loading,
+          run => window.setTimeout(run, LOADING_DELAY_MS)
+        )
+        const saved = key ? await fetchDemoSnapshot(key) : null
+        window.clearTimeout(loadingTimer)
+        if (id !== reqId.current) return
+        setReq(saved ? snapshotReq(snapshot, saved) : inlineSearchReq(snapshot))
         return
       }
 
@@ -54,13 +74,18 @@ export const useRunRequest = ({ reqId, setReq }) =>
       const loading = loadingReq(snapshot)
       const { apiUrl } = loading
       const id = ++reqId.current
+      const snapshotKey = snapshotKeyFor(snapshot.vertical, snapshot.fullUrl)
 
-      if (snapshot.fullUrl === SNAPSHOT_URLS[snapshot.vertical]) {
+      if (snapshotKey) {
         const cachedT0 = window.performance.now()
-        const loadingTimer = window.setTimeout(() => {
-          if (id === reqId.current) setReq(loading)
-        }, 150)
-        const cached = await fetchDemoSnapshot(snapshot.vertical)
+        const loadingTimer = armLoading(
+          id,
+          () => reqId.current,
+          setReq,
+          loading,
+          run => window.setTimeout(run, LOADING_DELAY_MS)
+        )
+        const cached = await fetchDemoSnapshot(snapshotKey)
         window.clearTimeout(loadingTimer)
         const outcome = bundledSnapshotOutcome({
           id,

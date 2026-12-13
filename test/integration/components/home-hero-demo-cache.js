@@ -119,8 +119,9 @@ describe('hero demo url canonicalization', () => {
 describe('hero demo snapshot cache', () => {
   test('runRequest serves snapshot demos before hitting the API', () => {
     expect(run).toContain(
-      'snapshot.fullUrl === SNAPSHOT_URLS[snapshot.vertical]'
+      'const snapshotKey = snapshotKeyFor(snapshot.vertical, snapshot.fullUrl)'
     )
+    expect(run).toContain('if (snapshotKey) {')
     expect(gate).toContain('cached.apiUrl === apiUrl')
     expect(run.indexOf('fetchDemoSnapshot')).toBeGreaterThan(-1)
     expect(run.indexOf('fetchDemoSnapshot')).toBeLessThan(
@@ -130,11 +131,11 @@ describe('hero demo snapshot cache', () => {
 
   test('snapshot runs defer the loading state behind a grace timer', () => {
     const gate = run.slice(
-      run.indexOf('SNAPSHOT_URLS[snapshot.vertical]'),
+      run.indexOf('if (snapshotKey) {'),
       run.indexOf('const t0')
     )
     expect(gate).toContain('window.setTimeout')
-    expect(gate).toContain(', 150)')
+    expect(gate).toContain('LOADING_DELAY_MS')
     expect(gate).toContain('window.clearTimeout(loadingTimer)')
     expect(gate.indexOf('window.setTimeout')).toBeLessThan(
       gate.indexOf('await fetchDemoSnapshot')
@@ -144,20 +145,41 @@ describe('hero demo snapshot cache', () => {
     )
   })
 
-  test('snapshot fetches are memoized per vertical', () => {
+  test('snapshot fetches are memoized per demo', () => {
     const cache = requestsSlice('const demoSnapshots', 'const snapshotReq')
-    expect(cache).toContain('demoSnapshots.get(vertical)')
-    expect(cache).toContain('demoSnapshots.set(vertical, promise)')
-    expect(cache).toContain('heroDemoPath(vertical)')
+    expect(cache).toContain('demoSnapshots.get(key)')
+    expect(cache).toContain('demoSnapshots.set(key, promise)')
+    expect(cache).toContain('heroDemoPath(key)')
     expect(cache).toContain('res.ok ? res.json() : null')
     expect(cache).toContain('.catch(() => null)')
-    expect(cache).toContain(
-      'cacheSnapshotResult(demoSnapshots, vertical, snapshot)'
-    )
+    expect(cache).toContain('cacheSnapshotResult(demoSnapshots, key, snapshot)')
   })
 
-  test('snapshots load on demand only, never prefetched upfront', () => {
-    expect(source.match(/fetchDemoSnapshot\(/g)).toHaveLength(1)
+  test('snapshots are fetched by the run and by the idle precache, through the same memoized fetch', () => {
+    expect(source.match(/fetchDemoSnapshot\(/g).length).toBeGreaterThan(0)
+    expect(source.match(/\.fetch\(heroDemoPath\(/g)).toHaveLength(1)
+    expect(source).toContain('fetchSnapshot: fetchDemoSnapshot')
+    expect(source).toContain('usePrecacheDemos()')
+  })
+
+  test('extra demos share a product with a default demo and keep their own snapshot', () => {
+    const { SNAPSHOT_DEMOS, snapshotKeyFor } = heroDemoRequests
+    expect(SNAPSHOT_DEMOS.instagram.vertical).toBe('metadata')
+    expect(SNAPSHOT_DEMOS.xarticle.vertical).toBe('markdown')
+    expect(snapshotKeyFor('metadata', DEMO_URLS.metadata)).toBe('metadata')
+    expect(snapshotKeyFor('metadata', SNAPSHOT_DEMOS.instagram.url)).toBe(
+      'instagram'
+    )
+    expect(snapshotKeyFor('markdown', SNAPSHOT_DEMOS.xarticle.url)).toBe(
+      'xarticle'
+    )
+    expect(snapshotKeyFor('screenshot', SNAPSHOT_DEMOS.instagram.url)).toBe(
+      null
+    )
+    expect(snapshotKeyFor('metadata', 'https://example.com')).toBe(null)
+    expect(
+      canonicalDemoUrl('https://instagram.com/p/DcOX3hWFiey', 'metadata')
+    ).toBe(SNAPSHOT_DEMOS.instagram.url)
   })
 
   test('the panel height is a single derived constant', () => {
@@ -211,9 +233,7 @@ describe('hero demo snapshot cache', () => {
 
   test('the product picker fills the vertical demo URL unless the user typed one', () => {
     const pick = heroSlice('const typedUrl', 'const MENU_COLS')
-    expect(pick).toContain(
-      'canonicalDemoUrl(p.url, v) === DEFAULT_URLS[v] ? null : p.raw'
-    )
+    expect(pick).toContain('isBundledDemoUrl(p.url, v) ? null : p.raw')
     expect(pick).toContain(
       "typedUrl() || (k !== 'search' && shortUrl(DEFAULT_URLS[k]))"
     )

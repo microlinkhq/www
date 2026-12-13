@@ -1,0 +1,29 @@
+export const AGENT_TASK = {
+  screenshot: 'capture a screenshot of',
+  animated: 'record an animated screenshot of',
+  preview: 'generate a link preview for',
+  embed: 'return an embeddable rich card for',
+  markdown: 'extract the content as markdown from',
+  html: 'get the rendered HTML of',
+  text: 'extract the readable text from',
+  metadata: 'extract the metadata from',
+  lighthouse: 'run a Lighthouse performance audit on',
+  technologies: 'detect the technologies used by',
+  extract: 'extract the product title, price, rating and image from',
+  sitemap: 'list every URL, with its last update, in the sitemap at',
+  function: 'run a custom function against',
+  pdf: 'generate a PDF of',
+  logo: 'fetch the logo of',
+  video: 'extract the video from',
+  audio: 'extract the audio from'
+}
+
+export const MCP_SETUP_URL = 'https://microlink.io/integrations/mcp'
+
+export const agentPromptFor = task =>
+  `Using the Microlink MCP server, ${task}.\n\nIf your agent doesn't have it yet, add it first (one config block): ${MCP_SETUP_URL}`
+
+export const agentUrlPrompt = (product, url) =>
+  agentPromptFor(
+    `${AGENT_TASK[product]} ${url} and return the structured result`
+  )

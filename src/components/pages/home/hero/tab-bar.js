@@ -7,7 +7,8 @@ export const RESULT_TABS = [
   { key: 'data', label: 'JSON' },
   { key: 'headers', label: 'Headers' },
   { key: 'timing', label: 'Timing' },
-  { key: 'code', label: 'Code' }
+  { key: 'code', label: 'Code' },
+  { key: 'prompt', label: 'Prompt' }
 ]
 
 const RESULT_TAB_OPTIONS = RESULT_TABS.map(({ key, label }) => ({

@@ -81,6 +81,7 @@ export const Viewport = ({
   details,
   nerdStats,
   snippets,
+  prompt,
   nerdResponse,
   error,
   setError
@@ -154,6 +155,7 @@ export const Viewport = ({
         {...details}
         headers={nerdStats}
         snippets={snippets}
+        prompt={prompt}
         response={nerdResponse}
       />
       {error && (

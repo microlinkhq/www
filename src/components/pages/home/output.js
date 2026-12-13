@@ -4,13 +4,18 @@ import Flex from 'components/elements/Flex'
 import Microlink from 'components/patterns/Microlink/Microlink'
 import { Stat, StatRow } from 'components/patterns/Stats/Stats'
 import { HeroCard } from 'components/pages/embed/PreviewCards'
-import { HeroSearchResultCard } from 'components/pages/search/ResultCards'
 import { lighthouseViewerUrl } from 'helpers/lighthouse'
 import { prefersReducedMotion } from 'helpers/reduced-motion'
 import { theme, fonts, colors, gradient, space } from 'theme'
 import React, { useEffect, useRef, useState } from 'react'
 import styled, { keyframes } from 'styled-components'
 import microlink from 'helpers/microlink'
+import { domainIconUrl } from 'helpers/unavatar'
+import { formatTranscript } from './format-transcript'
+import { MapsOutput } from './maps-output'
+import { SearchOutput } from './search-output'
+import { openHref } from './result-list'
+import { SitemapOutput, hasSitemapEntries } from './sitemap-output'
 
 const MONO = fonts.mono
 
@@ -171,121 +176,179 @@ const EmbedOutput = ({ url, data }) => (
   </PanelContent>
 )
 
-const MetadataOutput = ({ data }) => {
-  const fields = [
-    ['title', data.title],
-    ['description', data.description],
-    ['author', data.author],
-    ['publisher', data.publisher],
-    ['date', data.date],
-    ['lang', data.lang],
-    ['url', data.url]
-  ].filter(([, value]) => value)
-  const media = [
-    ['image', data.image?.url],
-    ['logo', data.logo?.url]
-  ].filter(([, value]) => value)
+const hasValue = ([, value]) =>
+  value !== null && value !== undefined && value !== ''
 
+const MetadataOutput = ({ data }) => (
+  <FieldsOutput
+    fields={[
+      ['title', data.title],
+      ['description', data.description],
+      ['author', data.author],
+      ['publisher', data.publisher],
+      ['date', data.date],
+      ['lang', data.lang],
+      ['url', data.url]
+    ].filter(hasValue)}
+    media={[
+      ['image', data.image?.url],
+      ['logo', data.logo?.url]
+    ].filter(hasValue)}
+  />
+)
+
+const isScalar = value =>
+  typeof value === 'string' ||
+  typeof value === 'number' ||
+  typeof value === 'boolean'
+
+const fieldText = value => (typeof value === 'boolean' ? String(value) : value)
+
+const fieldRank = ([label]) => (label === 'title' ? 0 : label === 'url' ? 2 : 1)
+
+const DataOutput = ({ data }) => {
+  const entries = Object.entries(data).filter(hasValue)
+  const fields = entries
+    .filter(([, value]) => isScalar(value))
+    .sort((a, b) => fieldRank(a) - fieldRank(b))
+  const media = entries
+    .filter(([, value]) => value?.type && mediaUrl(value))
+    .map(([label, value]) => [label, mediaUrl(value)])
+  return fields.length || media.length
+    ? (
+      <FieldsOutput fields={fields} media={media} />
+      )
+    : (
+      <Empty>No data matched these rules.</Empty>
+      )
+}
+
+const hostOf = url => {
+  try {
+    return new URL(url).hostname
+  } catch {
+    return null
+  }
+}
+
+export const mediaTileKey = (label, url) => `${label}:${url}`
+
+export const mediaSources = (label, url) =>
+  [url, label === 'logo' && hostOf(url) && domainIconUrl(hostOf(url))].filter(
+    Boolean
+  )
+
+const MediaTile = ({ label, url }) => {
+  const sources = mediaSources(label, url)
+  const [attempt, setAttempt] = useState(0)
+  if (attempt >= sources.length) return null
+  return (
+    <Box>
+      <Box
+        as='span'
+        css={theme({
+          display: 'block',
+          fontFamily: 'mono',
+          fontSize: 0,
+          color: 'gray7',
+          mb: 2
+        })}
+      >
+        {label}
+      </Box>
+      <Box
+        as='img'
+        key={sources[attempt]}
+        src={sources[attempt]}
+        alt={label}
+        loading='lazy'
+        onError={() => setAttempt(next => next + 1)}
+        css={theme({
+          height: '72px',
+          maxWidth: '160px',
+          objectFit: 'contain',
+          borderRadius: 6,
+          border: 1,
+          borderColor: 'gray1',
+          background: '#fafafb'
+        })}
+      />
+    </Box>
+  )
+}
+
+const FieldsOutput = ({ fields, media }) => {
   return (
     <Box css={theme({ p: 4, maxHeight: PANEL_HEIGHT, overflow: 'auto' })}>
-      {fields.map(([label, value]) => (
-        <Flex
-          key={label}
-          css={theme({
-            gap: 3,
-            py: 2,
-            borderBottom: 1,
-            borderBottomColor: 'gray1'
-          })}
-        >
-          <Box
-            as='span'
+      {fields.map(([label, value]) => {
+        const href = label === 'url' ? openHref(value) : null
+        return (
+          <Flex
+            key={label}
             css={theme({
-              width: '108px',
-              flexShrink: 0,
-              fontFamily: 'mono',
-              fontSize: 0,
-              color: 'gray7'
+              gap: 3,
+              py: 2,
+              borderBottom: 1,
+              borderBottomColor: 'gray1'
             })}
           >
-            {label}
-          </Box>
-          {label === 'url'
-            ? (
-              <Box
-                as='a'
-                href={value}
-                target='_blank'
-                rel='noopener noreferrer'
-                css={theme({
-                  fontSize: 1,
-                  color: 'grape7',
-                  textDecoration: 'none',
-                  wordBreak: 'break-all'
-                })}
-              >
-                {value}
-              </Box>
-              )
-            : (
-              <Box
-                as='span'
-                css={theme({ fontSize: 1, color: 'gray8', lineHeight: 1.5 })}
-              >
-                {value}
-              </Box>
-              )}
-        </Flex>
-      ))}
+            <Box
+              as='span'
+              css={theme({
+                width: '108px',
+                flexShrink: 0,
+                fontFamily: 'mono',
+                fontSize: 0,
+                color: 'gray7'
+              })}
+            >
+              {label}
+            </Box>
+            {href
+              ? (
+                <Box
+                  as='a'
+                  href={href}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  css={theme({
+                    fontSize: 1,
+                    color: 'grape7',
+                    textDecoration: 'none',
+                    wordBreak: 'break-all'
+                  })}
+                >
+                  {value}
+                </Box>
+                )
+              : (
+                <Box
+                  as='span'
+                  css={theme({
+                    fontSize: 1,
+                    color: 'gray8',
+                    lineHeight: 1.5,
+                    minWidth: 0,
+                    wordBreak: 'break-all'
+                  })}
+                >
+                  {fieldText(value)}
+                </Box>
+                )}
+          </Flex>
+        )
+      })}
 
       {media.length > 0 && (
         <Flex css={theme({ gap: 4, pt: 4, flexWrap: 'wrap' })}>
           {media.map(([label, url]) => (
-            <Box key={label}>
-              <Box
-                as='span'
-                css={theme({
-                  display: 'block',
-                  fontFamily: 'mono',
-                  fontSize: 0,
-                  color: 'gray7',
-                  mb: 2
-                })}
-              >
-                {label}
-              </Box>
-              <Box
-                as='img'
-                src={url}
-                alt={label}
-                loading='lazy'
-                css={theme({
-                  height: '72px',
-                  maxWidth: '160px',
-                  objectFit: 'contain',
-                  borderRadius: 6,
-                  border: 1,
-                  borderColor: 'gray1',
-                  background: '#fafafb'
-                })}
-              />
-            </Box>
+            <MediaTile key={mediaTileKey(label, url)} label={label} url={url} />
           ))}
         </Flex>
       )}
     </Box>
   )
 }
-
-const SearchOutput = ({ data }) => (
-  <Box css={theme({ p: 4, maxHeight: PANEL_HEIGHT, overflow: 'auto' })}>
-    <Flex css={theme({ flexDirection: 'column', gap: 4 })}>
-      {(data.results || []).slice(0, 4).map(result => (
-        <HeroSearchResultCard key={result.url} data={result} />
-      ))}
-    </Flex>
-  </Box>
-)
 
 const RawText = styled(Box)`
   max-height: ${PANEL_HEIGHT};
@@ -822,6 +885,92 @@ const PlayOverlay = styled.button`
   }
 `
 
+const SERVER_BOUND_MEDIA_HOSTS = ['googlevideo.com']
+
+const SIGNED_VIDEO_MAX_WIDTH = '520px'
+
+const isServerBoundMedia = url => {
+  try {
+    const { hostname } = new URL(url)
+    return SERVER_BOUND_MEDIA_HOSTS.some(
+      host => hostname === host || hostname.endsWith(`.${host}`)
+    )
+  } catch (_) {
+    return false
+  }
+}
+
+const mediaFacts = media =>
+  [
+    media.type && media.type.toUpperCase(),
+    media.width && media.height && `${media.width}×${media.height}`,
+    media.duration && fmtTime(media.duration),
+    media.size_pretty
+  ].filter(Boolean)
+
+const SignedVideoOutput = ({ data }) => {
+  const title = [data.title, data.publisher].filter(Boolean).join(' · ')
+  const poster = mediaUrl(data.image)
+  return (
+    <PanelContent css={theme({ p: 4 })}>
+      <Box
+        css={theme({
+          position: 'relative',
+          maxWidth: SIGNED_VIDEO_MAX_WIDTH,
+          mx: 'auto',
+          my: 'auto',
+          width: '100%',
+          borderRadius: 8,
+          overflow: 'hidden',
+          background: '#000',
+          boxShadow: CARD_SHADOW
+        })}
+        style={poster ? undefined : { aspectRatio: '16 / 9' }}
+      >
+        {poster && (
+          <Box
+            as='img'
+            src={poster}
+            alt={data.title || 'video poster'}
+            css={{
+              display: 'block',
+              width: '100%',
+              aspectRatio: '16 / 9',
+              objectFit: 'cover'
+            }}
+          />
+        )}
+        {title && <TitleBar>{title}</TitleBar>}
+        <ControlBar
+          css={{
+            flexWrap: 'wrap',
+            background:
+              'linear-gradient(to top, rgba(0, 0, 0, 0.88), transparent)'
+          }}
+        >
+          <Box
+            as='span'
+            css={{
+              fontFamily: MONO,
+              fontSize: '13px',
+              color: '#fff',
+              whiteSpace: 'nowrap'
+            }}
+          >
+            {mediaFacts(data.video).join(' · ')}
+          </Box>
+          <Box
+            as='span'
+            css={{ fontSize: '13px', color: 'rgba(255,255,255,0.75)' }}
+          >
+            Direct file URL, signed for the server that requested it
+          </Box>
+        </ControlBar>
+      </Box>
+    </PanelContent>
+  )
+}
+
 const VideoOutput = ({ data }) => {
   const src = mediaUrl(data.video)
   const videoRef = useRef(null)
@@ -1152,7 +1301,7 @@ const OUTPUT_RENDERERS = {
   markdown: data =>
     data.markdown
       ? (
-        <MonoTextOutput text={data.markdown} />
+        <MonoTextOutput text={formatTranscript(data.markdown)} />
         )
       : (
         <Empty>No markdown in this response.</Empty>
@@ -1194,7 +1343,13 @@ const OUTPUT_RENDERERS = {
   video: data =>
     mediaUrl(data.video)
       ? (
-        <VideoOutput data={data} />
+          isServerBoundMedia(mediaUrl(data.video))
+            ? (
+              <SignedVideoOutput data={data} />
+              )
+            : (
+              <VideoOutput data={data} />
+              )
         )
       : (
         <Empty>No video found on this page.</Empty>
@@ -1213,7 +1368,24 @@ const OUTPUT_RENDERERS = {
 
   metadata: data => <MetadataOutput data={data} />,
 
-  search: data => <SearchOutput data={data} />
+  extract: data => <DataOutput data={data} />,
+  sitemap: data =>
+    hasSitemapEntries(data)
+      ? (
+        <SitemapOutput data={data} maxHeight={PANEL_HEIGHT} />
+        )
+      : (
+        <Empty>No URLs in this sitemap.</Empty>
+        ),
+
+  search: data =>
+    data.type === 'maps'
+      ? (
+        <MapsOutput data={data} maxHeight={PANEL_HEIGHT} />
+        )
+      : (
+        <SearchOutput data={data} maxHeight={PANEL_HEIGHT} />
+        )
 }
 
 const renderCard = (data, fullUrl) => <Card data={data} fallbackUrl={fullUrl} />

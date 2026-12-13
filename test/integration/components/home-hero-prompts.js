@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 import heroDemoRequests from '../../../src/components/pages/home/hero-demo-requests.js'
+import { AGENT_TASK } from '../../../src/helpers/agent-prompt.js'
 import { sourceHarness } from '../../utils/eval-source.mjs'
 
 const { slice, evaluate: rawEvaluate } = sourceHarness(
@@ -35,7 +36,8 @@ const derived = name =>
   evaluate(
     [
       "const SEARCH_EXAMPLE = { query: 'query' }",
-      'const { shortUrl, SNAPSHOT_URLS } = heroDemoRequests',
+      "const MAPS_EXAMPLE = { query: 'places' }",
+      'const { demoKey, SNAPSHOT_DEMOS } = heroDemoRequests',
       slice('const PROMPTS', 'const PARSE_RULES'),
       slice('const DEFAULT_URLS', 'const assertProductParity'),
       slice('const promptFor', 'const VERT_BORDER_ACTIVE')
@@ -47,11 +49,10 @@ const CYCLE = derived('CYCLE')
 
 const MAPS = evaluate(
   [
-    'const { FN_SNIPPET, REQUEST_OPTS } = heroDemoRequests',
-    slice('const AGENT_TASK', 'const agentPrompt'),
+    'const { AMAZON_PRODUCT_RULES, FN_SNIPPET, REQUEST_OPTS, SITEMAP_RULES } = heroDemoRequests',
     slice('const INSTALL_COMMENT', 'const PROMPTS')
   ].join('\n'),
-  '({ AGENT_TASK, REQUEST_OPTS, CODE_TAB })'
+  '({ REQUEST_OPTS, CODE_TAB })'
 )
 
 describe('home hero prompts', () => {
@@ -59,7 +60,7 @@ describe('home hero prompts', () => {
     const keys = Object.keys(PROMPTS).sort()
     expect(Object.keys(MAPS.REQUEST_OPTS).sort()).toEqual(keys)
     expect(Object.keys(MAPS.CODE_TAB).sort()).toEqual(keys)
-    expect(Object.keys(MAPS.AGENT_TASK).sort()).toEqual(
+    expect(Object.keys(AGENT_TASK).sort()).toEqual(
       keys.filter(key => key !== 'search')
     )
   })
@@ -76,27 +77,74 @@ describe('home hero prompts', () => {
   test('every typing-cycle sentence parses to the intended vertical', () => {
     const want = [
       'markdown',
+      'html',
       'screenshot',
+      'metadata',
+      'markdown',
+      'extract',
+      'metadata',
       'pdf',
-      'technologies',
-      'search',
-      'function',
-      'logo'
+      'markdown',
+      'search'
     ]
+    expect(want).toHaveLength(CYCLE.length)
     CYCLE.forEach((text, i) => {
       expect(parseLocal(text).vertical).toBe(want[i])
     })
   })
 
-  test('every typed prompt has a bundled result, so cycling never calls the API', () => {
-    CYCLE.map(text => parseLocal(text).vertical)
-      .filter(vertical => vertical !== 'search')
-      .forEach(vertical => {
-        expect(heroDemoRequests.SNAPSHOT_URLS[vertical]).toBeTruthy()
-      })
+  test('every typed prompt resolves to its own bundled result, so cycling never calls the API', () => {
+    const keys = CYCLE.map(text => {
+      expect(text).not.toMatch(/\/$/)
+      const { vertical, url } = parseLocal(text)
+      if (vertical === 'search') return 'search'
+      return heroDemoRequests.snapshotKeyFor(
+        vertical,
+        heroDemoRequests.canonicalDemoUrl(url, vertical)
+      )
+    })
+    expect(keys).not.toContain(null)
+    expect(new Set(keys).size).toBe(keys.length)
+    expect(keys).toContain('instagram')
+    expect(keys).toContain('xarticle')
+    expect(keys).toContain('lyrics')
     expect(CYCLE.map(text => parseLocal(text).vertical)).not.toContain(
       'lighthouse'
     )
+  })
+
+  test('the markdown request skips metadata and the table of contents, so it opens on the page content', () => {
+    expect(heroDemoRequests.REQUEST_OPTS.markdown).toEqual({
+      data: { markdown: { attr: 'markdown', toc: false } },
+      meta: false
+    })
+  })
+
+  test('lyrics and transcript prompts parse to markdown, the YouTube transcript', () => {
+    const lyrics = CYCLE.find(text => text.startsWith('get lyrics of '))
+    expect(lyrics).toBe('get lyrics of youtube.com/watch?v=dQw4w9WgXcQ')
+    expect(parseLocal(lyrics)).toMatchObject({
+      vertical: 'markdown',
+      url: 'https://youtube.com/watch?v=dQw4w9WgXcQ'
+    })
+    expect(
+      parseLocal('get the transcript of youtube.com/watch?v=abc').vertical
+    ).toBe('markdown')
+  })
+
+  test('product data prompts parse to data extraction', () => {
+    expect(
+      parseLocal('extract product data of amazon.com/dp/0735211299').vertical
+    ).toBe('extract')
+    expect(parseLocal('get the price of amazon.com/dp/B0C').vertical).toBe(
+      'extract'
+    )
+    expect(
+      parseLocal('extract metadata of linkedin.com/in/satyanadella').vertical
+    ).toBe('metadata')
+    expect(
+      parseLocal('extract video of youtube.com/watch?v=dQw4w9WgXcQ').vertical
+    ).toBe('video')
   })
 
   test('a typed product phrase wins over keywords inside the query', () => {
@@ -241,6 +289,22 @@ describe('home hero prompts', () => {
     const remove = heroSlice('const removeUrl', 'const typedUrl')
     expect(remove).toContain('.replace(raw, ')
     expect(remove).toContain('.focus()')
+  })
+
+  test('a menu pick shows the start of the prompt, while typing follows the caret', () => {
+    const pick = heroSlice('const applyPick', 'const pickVertical')
+    expect(pick).toContain(
+      'if (prompt !== dText) revealPromptStart.current = true'
+    )
+    expect(pick).toContain('editorRef.current.scrollLeft = 0')
+    const scroll = hero.slice(
+      hero.indexOf('if (revealPromptStart.current)'),
+      hero.indexOf('}, [dText, isFocused])')
+    )
+    expect(scroll).toContain('revealPromptStart.current = false')
+    expect(scroll.indexOf('scrollLeft = 0')).toBeLessThan(
+      scroll.indexOf('scrollCaretIntoView(editorRef.current)')
+    )
   })
 
   test('focusing mid-animation completes the current example', () => {

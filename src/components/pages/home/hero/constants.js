@@ -1,35 +1,47 @@
-import { PRODUCTS, SEARCH_EXAMPLE } from 'components/pages/home/catalog'
+import {
+  MAPS_EXAMPLE,
+  PRODUCTS,
+  SEARCH_EXAMPLE
+} from 'components/pages/home/catalog'
+import {
+  AGENT_TASK,
+  agentPromptFor,
+  agentUrlPrompt
+} from 'helpers/agent-prompt'
 import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { colors } from 'theme'
 import { rgba } from 'polished'
 
-const { FN_SNIPPET, REQUEST_OPTS, shortUrl, canonicalDemoUrl } =
-  heroDemoRequests
+const {
+  AMAZON_PRODUCT_RULES,
+  FN_SNIPPET,
+  REQUEST_OPTS,
+  SITEMAP_RULES,
+  SNAPSHOT_DEMOS,
+  demoKey,
+  shortUrl,
+  canonicalDemoUrl
+} = heroDemoRequests
 
-const AGENT_TASK = {
-  screenshot: 'capture a screenshot of',
-  animated: 'record an animated screenshot of',
-  preview: 'generate a link preview for',
-  embed: 'return an embeddable rich card for',
-  markdown: 'extract the content as markdown from',
-  html: 'get the rendered HTML of',
-  text: 'extract the readable text from',
-  metadata: 'extract the metadata from',
-  lighthouse: 'run a Lighthouse performance audit on',
-  technologies: 'detect the technologies used by',
-  function: 'run a custom function against',
-  pdf: 'generate a PDF of',
-  logo: 'fetch the logo of',
-  video: 'extract the video from',
-  audio: 'extract the audio from'
-}
+const phrasedDemo = (vertical, fullUrl) =>
+  Object.values(SNAPSHOT_DEMOS).find(
+    demo => demo.vertical === vertical && demo.url === fullUrl && demo.phrase
+  )
 
 const agentPrompt = ({ vertical, fullUrl }) => {
-  const task =
-    vertical === 'search'
-      ? `search Google for "${SEARCH_EXAMPLE.query}" and return the structured results`
-      : `${AGENT_TASK[vertical]} ${fullUrl} and return the structured result`
-  return `Using the Microlink MCP server, ${task}.\n\nIf your agent doesn't have it yet, add it first (one config block): https://microlink.io/integrations/mcp`
+  if (vertical === 'search') {
+    const { surface, example } = searchDemoByUrl(fullUrl)
+    return agentPromptFor(
+      `search ${surface} for "${example.query}" and return the structured results`
+    )
+  }
+  const demo = phrasedDemo(vertical, fullUrl)
+  if (demo) {
+    return agentPromptFor(
+      `${demo.phrase} of ${fullUrl} and return the structured result`
+    )
+  }
+  return agentUrlPrompt(vertical, fullUrl)
 }
 
 const INSTALL_COMMENT = '// npm install microlink.io'
@@ -57,6 +69,7 @@ const CODE_TAB = {
   markdown: {
     binding: 'markdown',
     method: 'markdown',
+    opts: { toc: false },
     log: 'markdown',
     comment: 'page content as Markdown'
   },
@@ -89,6 +102,20 @@ const CODE_TAB = {
     method: 'technologies',
     log: 'technologies',
     comment: "[{ name: 'Vercel', … }]"
+  },
+  extract: {
+    binding: 'product',
+    method: 'extract',
+    opts: AMAZON_PRODUCT_RULES,
+    log: 'product.price',
+    comment: '{ title, price, currency, rating, reviews, image }'
+  },
+  sitemap: {
+    binding: 'sitemap',
+    method: 'extract',
+    opts: SITEMAP_RULES,
+    log: 'sitemap.urls.length',
+    comment: '[{ loc, lastmod }, …]'
   },
   function: {
     binding: '{ value }',
@@ -144,6 +171,8 @@ const PROMPTS = {
   metadata: 'extract metadata',
   lighthouse: 'run lighthouse audit',
   technologies: 'detect technologies',
+  extract: 'extract product data',
+  sitemap: 'get the sitemap',
   function: 'run function',
   search: 'search the web',
   pdf: 'generate PDF',
@@ -153,6 +182,7 @@ const PROMPTS = {
 }
 
 const PARSE_RULES = [
+  ['sitemap', /sitemap|every url|all (the )?urls|list (the )?pages/],
   ['animated', /\banimated\b|animation|screen ?cast|\bgif\b|\brecord\b/],
   [
     'screenshot',
@@ -173,6 +203,10 @@ const PARSE_RULES = [
     'function',
     /\bfunction\b|run (a |some )?(code|js|script)|custom (js|code|script)|evaluate|execute|\$\$?eval/
   ],
+  [
+    'extract',
+    /product data|\bprices?\b|\bamazon\b|structured (data|json)|css selectors?/
+  ],
   ['video', /\bvideo\b|\bmp4\b|extract video|video from/],
   ['audio', /\baudio\b|\bmp3\b|\bsound\b|podcast/],
   [
@@ -185,17 +219,29 @@ const PARSE_RULES = [
   ],
   [
     'markdown',
-    /markdown|\bmd\b|clean text|readable|article text|page content|content of|in markdown/
+    /markdown|\bmd\b|clean text|readable|article text|page content|content of|in markdown|lyrics|transcript|subtitles|captions/
   ],
-  ['search', /\bsearch\b|google|serp|results for|look up|find .* (about|on)/],
+  [
+    'search',
+    /\bsearch\b|google maps|google|serp|results for|look up|find .* (about|on)/
+  ],
   ['embed', /\bembed\b|embeddable|\biframe\b|oembed/],
   ['preview', /preview|unfurl|link ?card|rich card/]
 ]
 
 const PROMPT_VERTICALS = Object.keys(PROMPTS)
 
-const keywordVertical = text =>
-  (PARSE_RULES.find(([, rule]) => rule.test(text)) || ['screenshot'])[0]
+const TRANSCRIPT_INTENT = /lyrics|transcript|subtitles|captions/
+
+const keywordVertical = text => {
+  const vertical = (PARSE_RULES.find(([, rule]) => rule.test(text)) || [
+    'screenshot'
+  ])[0]
+  return (vertical === 'video' || vertical === 'audio') &&
+    TRANSCRIPT_INTENT.test(text)
+    ? 'markdown'
+    : vertical
+}
 
 const hasPhrase = (text, phrase) => {
   const needle = phrase.toLowerCase()
@@ -231,10 +277,48 @@ const parseLocal = text => {
 
 const DEFAULT_URLS = {
   ...heroDemoRequests.DEMO_URLS,
-  search: `https://www.google.com/search?q=${encodeURIComponent(
-    SEARCH_EXAMPLE.query
-  )}`
+  search: heroDemoRequests.SNAPSHOT_DEMOS.search.url
 }
+
+const MAPS_COMMAND = /\bmaps\b/i
+const MAPS_SURFACE = /\bon google maps\b/i
+const WEB_COMMAND = /\bsearch the web\b|\bsearch google\b/i
+
+const SEARCH_DEMOS = {
+  search: {
+    example: SEARCH_EXAMPLE,
+    phrase: PROMPTS.search,
+    surface: 'Google',
+    url: DEFAULT_URLS.search
+  },
+  maps: {
+    example: MAPS_EXAMPLE,
+    phrase: 'search google maps',
+    surface: 'Google Maps',
+    url: heroDemoRequests.SNAPSHOT_DEMOS.maps.url,
+    opts: { type: 'maps' },
+    comment: '[{ title, address, rating, ratingCount, price }, …]'
+  }
+}
+
+const searchAction = text => text.split(/\s+for\s+/i)[0]
+
+const searchDemoFor = text => {
+  const action = searchAction(text)
+  if (MAPS_COMMAND.test(action)) return SEARCH_DEMOS.maps
+  if (WEB_COMMAND.test(action)) return SEARCH_DEMOS.search
+  return SEARCH_DEMOS[MAPS_SURFACE.test(text) ? 'maps' : 'search']
+}
+
+const isBundledDemoUrl = (url, vertical) =>
+  Object.values(SNAPSHOT_DEMOS).some(
+    demo =>
+      demo.vertical === vertical && demo.url === canonicalDemoUrl(url, vertical)
+  )
+
+const searchDemoByUrl = url =>
+  Object.values(SEARCH_DEMOS).find(demo => demo.url === url) ||
+  SEARCH_DEMOS.search
 
 const assertProductParity = (name, map, { except = [] } = {}) => {
   const exceptSet = new Set(except)
@@ -257,19 +341,37 @@ assertProductParity('PROMPTS', PROMPTS)
 assertProductParity('DEFAULT_URLS', DEFAULT_URLS)
 assertProductParity('PARSE_RULES', Object.fromEntries(PARSE_RULES))
 
-const promptFor = vertical =>
-  vertical === 'search'
-    ? `${PROMPTS.search} for ${SEARCH_EXAMPLE.query}`
-    : `${PROMPTS[vertical]} of ${shortUrl(DEFAULT_URLS[vertical])}`
+const promptFor = key => {
+  const searchDemo = SEARCH_DEMOS[key]
+  if (searchDemo) return `${searchDemo.phrase} for ${searchDemo.example.query}`
+  const { vertical, url, phrase = PROMPTS[vertical] } = SNAPSHOT_DEMOS[key]
+  return `${phrase} of ${demoKey(url)}`
+}
+
+const demoPick = key => ({
+  prompt: promptFor(key),
+  vertical: SEARCH_DEMOS[key] ? 'search' : SNAPSHOT_DEMOS[key].vertical
+})
+
+const siteOf = url => shortUrl(url).split('/')[0]
+
+const isDemoSite = (key, url) => {
+  if (!url) return false
+  if (SEARCH_DEMOS[key]) return url === SEARCH_DEMOS[key].url
+  return siteOf(url) === siteOf(SNAPSHOT_DEMOS[key].url)
+}
 
 const CYCLE = [
   'markdown',
+  'html',
   'screenshot',
+  'metadata',
+  'lyrics',
+  'extract',
+  'instagram',
   'pdf',
-  'technologies',
-  'search',
-  'function',
-  'logo'
+  'xarticle',
+  'search'
 ].map(promptFor)
 
 const VERT_BORDER_ACTIVE = rgba(colors.grape7, 0.45)
@@ -279,7 +381,7 @@ const derive = (text, override) => {
   const v = override || p.vertical
   const fullUrl =
     v === 'search'
-      ? DEFAULT_URLS.search
+      ? searchDemoFor(text).url
       : p.url
         ? canonicalDemoUrl(p.url, v)
         : DEFAULT_URLS[v]
@@ -300,5 +402,9 @@ export {
   parseLocal,
   DEFAULT_URLS,
   CYCLE,
+  demoPick,
+  isBundledDemoUrl,
+  isDemoSite,
+  searchDemoByUrl,
   derive
 }

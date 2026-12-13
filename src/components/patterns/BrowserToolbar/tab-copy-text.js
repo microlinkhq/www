@@ -14,6 +14,7 @@ const timingText = headers =>
 const COPY_SOURCES = {
   browser: { label: 'Copy API URL', text: ({ apiUrl }) => apiUrl },
   code: { label: 'Copy code', text: ({ code }) => code },
+  prompt: { label: 'Copy prompt', text: ({ prompt }) => prompt },
   data: { label: 'Copy data', text: ({ response }) => response },
   headers: {
     label: 'Copy headers',
