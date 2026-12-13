@@ -135,7 +135,8 @@ export const requestView = req => {
   }
 }
 
-export const showsCopyResult = (hideTabs, body) => !hideTabs && Boolean(body)
+export const showsCopyResult = (hideTabs, body, tab) =>
+  tab === 'prompt' || (!hideTabs && Boolean(body))
 
 const paneReady = (isLoading, present) => !isLoading && present
 
@@ -150,11 +151,17 @@ export const resultPanes = ({
   hasBars
 }) => {
   const tabs = !hideTabs
+  const prompt = tab === 'prompt'
   return {
     loadingBar: isLoading,
-    contentKey: isError ? 'error' : isRateLimited ? 'rate-limited' : tab,
-    error: isError,
-    rateLimited: isRateLimited,
+    contentKey:
+      isError && !prompt
+        ? 'error'
+        : isRateLimited && !prompt
+          ? 'rate-limited'
+          : tab,
+    error: isError && !prompt,
+    rateLimited: isRateLimited && !prompt,
     output: tabs && tab === 'output',
     outputReady: paneReady(isLoading, hasBody),
     data: tabs && tab === 'data',
@@ -164,7 +171,7 @@ export const resultPanes = ({
     timing: tabs && tab === 'timing',
     timingReady: paneReady(isLoading, hasBars),
     code: tabs && tab === 'code',
-    prompt: tabs && tab === 'prompt'
+    prompt
   }
 }
 

@@ -56,7 +56,7 @@ describe('sitemap output', () => {
     expect(html).toContain('href="https://nodejs.org/en/page-0"')
     expect(html).toContain('>/en/page-0<')
     expect(html).toContain('Dec 10, 2026')
-    expect(html).toContain('+1,640 more URLs in the JSON tab')
+    expect(html).toContain('+1,640 more entries in the JSON tab')
     expect(html).not.toContain('page-50"')
   })
 
@@ -76,6 +76,16 @@ describe('sitemap output', () => {
     )
     expect(html).toContain('index of 1 sitemap')
     expect(html).toContain('href="https://a.com/s1.xml"')
+    expect(html).not.toContain('more URL')
+  })
+
+  test('hidden sitemap rows are entries, not URLs', () => {
+    const sitemaps = Array.from(
+      { length: 51 },
+      (_, index) => `https://a.com/s${index}.xml`
+    )
+    const html = renderMarkup(<SitemapOutput data={{ urls: [], sitemaps }} />)
+    expect(html).toContain('+1 more entry in the JSON tab')
     expect(html).not.toContain('more URL')
   })
 })

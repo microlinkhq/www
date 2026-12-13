@@ -4,13 +4,16 @@ import heroDemoRequests from '../../../../../../src/components/pages/home/hero-d
 import {
   CYCLE,
   DEFAULT_URLS,
+  agentPrompt,
   demoPick,
   derive,
+  isBundledDemoUrl,
   isDemoSite,
+  parseLocal,
   searchDemoByUrl
 } from '../../../../../../src/components/pages/home/hero/constants'
 import { PROVIDERS } from '../../../../../../src/components/pages/home/hero/providers'
-import { precacheKeys } from '../../../../../../src/components/pages/home/hero/use-precache-demos'
+import { precacheKeys } from '../../../../../../src/components/pages/home/hero/precache-demos'
 import {
   MAPS_EXAMPLE,
   SEARCH_EXAMPLE
@@ -124,6 +127,47 @@ describe('google maps search demo', () => {
     expect(derive('search maps for restaurants madrid').fullUrl).toBe(
       SNAPSHOT_DEMOS.maps.url
     )
+    expect(derive('search for restaurants on google maps').fullUrl).toBe(
+      SNAPSHOT_DEMOS.maps.url
+    )
+  })
+
+  test('a bundled demo url is not a typed url, and a visitor url is', () => {
+    expect(isBundledDemoUrl(SNAPSHOT_DEMOS.instagram.url, 'metadata')).toBe(
+      true
+    )
+    expect(isBundledDemoUrl(SNAPSHOT_DEMOS.xarticle.url, 'markdown')).toBe(true)
+    expect(isBundledDemoUrl(SNAPSHOT_DEMOS.lyrics.url, 'markdown')).toBe(true)
+    expect(isBundledDemoUrl(DEFAULT_URLS.extract, 'extract')).toBe(true)
+    expect(isBundledDemoUrl('https://example.com/mine', 'extract')).toBe(false)
+  })
+
+  test('the lyrics demo keeps its instruction, and markdown stays generic', () => {
+    const lyrics = agentPrompt({
+      vertical: 'markdown',
+      fullUrl: SNAPSHOT_DEMOS.lyrics.url
+    })
+    expect(lyrics).toContain(`get lyrics of ${SNAPSHOT_DEMOS.lyrics.url}`)
+    expect(lyrics).not.toContain('extract the content as markdown')
+    const video = agentPrompt({
+      vertical: 'video',
+      fullUrl: SNAPSHOT_DEMOS.lyrics.url
+    })
+    expect(video).toContain('extract the video from')
+    expect(video).not.toContain('get lyrics')
+    expect(
+      agentPrompt({ vertical: 'markdown', fullUrl: DEFAULT_URLS.markdown })
+    ).toContain(`extract the content as markdown from ${DEFAULT_URLS.markdown}`)
+  })
+
+  test('transcript words beat the video keyword', () => {
+    const youtube = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+    for (const word of ['lyrics', 'transcript', 'subtitles', 'captions']) {
+      expect(
+        parseLocal(`get the ${word} of this video ${youtube}`).vertical
+      ).toBe('markdown')
+    }
+    expect(parseLocal(`video from ${youtube}`).vertical).toBe('video')
   })
 
   test('an unknown search URL falls back to web search', () => {

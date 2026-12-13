@@ -59,6 +59,9 @@ describe('google maps place data', () => {
     expect(hoursToday(PLACE, MONDAY)).toBe('Open Monday 8 AM–12 AM')
     expect(hoursToday(PLACE, new Date('2026-12-15T12:00:00'))).toBeNull()
     expect(hoursToday({}, MONDAY)).toBeNull()
+    expect(
+      hoursToday({ opening: { hours: { Monday: 'Closed' } } }, MONDAY)
+    ).toBeNull()
   })
 
   test('coordinates round to four decimals, about 11 meters', () => {
@@ -97,6 +100,11 @@ describe('google maps place data', () => {
       '>Book a table<'
     ].forEach(text => expect(html).toContain(text))
     expect(html.match(/target="_blank"/g)).toHaveLength(4)
+  })
+
+  test('no places says so', () => {
+    const html = renderMarkup(<MapsOutput data={{ results: [] }} />)
+    expect(html).toContain('No places matched this search.')
   })
 
   test('a place with only a title still renders, with no links', () => {

@@ -1,6 +1,13 @@
 'use strict'
 
-const { mkdir, readdir, rm, writeFile } = require('fs/promises')
+const {
+  access,
+  mkdir,
+  readFile,
+  readdir,
+  rm,
+  writeFile
+} = require('fs/promises')
 const createClient = require('microlink.io')
 const { default: pMap } = require('p-map')
 const path = require('path')
@@ -53,12 +60,36 @@ const toEntry = async (key, client = createFetchClient()) => {
   }
 }
 
-const fetchHeroDemo = ({
+const manifestCovers = async (dist, keys) => {
+  try {
+    const manifest = JSON.parse(
+      await readFile(path.join(dist, 'index.json'), 'utf8')
+    )
+    if (!keys.every(key => Object.hasOwn(manifest, key))) return false
+    const present = await Promise.all(
+      keys.map(key =>
+        access(path.join(dist, `${key}.json`)).then(
+          () => true,
+          () => false
+        )
+      )
+    )
+    return present.every(Boolean)
+  } catch {
+    return false
+  }
+}
+
+const fetchHeroDemo = async ({
   apiKey = process.env.MICROLINK_API_KEY,
   client = createFetchClient(apiKey),
   dist = DIST
-} = {}) =>
-  require('../create-provider').fromCode(
+} = {}) => {
+  const keys = snapshotKeys(apiKey)
+  if (!(await manifestCovers(dist, keys))) {
+    await rm(path.join(dist, 'index.json'), { force: true })
+  }
+  return require('../create-provider').fromCode(
     async () => {
       await mkdir(dist, { recursive: true })
       const entries = await pMap(
@@ -82,6 +113,7 @@ const fetchHeroDemo = ({
     },
     { dist: path.join(dist, 'index.json') }
   )
+}
 
 module.exports = fetchHeroDemo
 module.exports.dist = DIST

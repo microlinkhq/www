@@ -21,6 +21,7 @@ import {
   PROMPTS,
   demoPick,
   derive,
+  isBundledDemoUrl,
   parseLocal
 } from './constants'
 import {
@@ -57,7 +58,7 @@ import {
 } from './use-run-request'
 import { historyDirection, useRunHistory } from './use-run-history'
 
-const { shortUrl, canonicalDemoUrl } = heroDemoRequests
+const { shortUrl } = heroDemoRequests
 
 const INITIAL_ENTRY = { q: CYCLE[0], product: null }
 
@@ -320,7 +321,7 @@ const Hero = () => {
     const p = parseLocal(dText)
     if (!p.raw) return null
     const v = dVert || p.vertical
-    return canonicalDemoUrl(p.url, v) === DEFAULT_URLS[v] ? null : p.raw
+    return isBundledDemoUrl(p.url, v) ? null : p.raw
   }
 
   const applyPick = (prompt, vertical) => {

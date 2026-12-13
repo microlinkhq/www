@@ -23,12 +23,25 @@ const {
   canonicalDemoUrl
 } = heroDemoRequests
 
-const agentPrompt = ({ vertical, fullUrl }) => {
-  if (vertical !== 'search') return agentUrlPrompt(vertical, fullUrl)
-  const { surface, example } = searchDemoByUrl(fullUrl)
-  return agentPromptFor(
-    `search ${surface} for "${example.query}" and return the structured results`
+const phrasedDemo = (vertical, fullUrl) =>
+  Object.values(SNAPSHOT_DEMOS).find(
+    demo => demo.vertical === vertical && demo.url === fullUrl && demo.phrase
   )
+
+const agentPrompt = ({ vertical, fullUrl }) => {
+  if (vertical === 'search') {
+    const { surface, example } = searchDemoByUrl(fullUrl)
+    return agentPromptFor(
+      `search ${surface} for "${example.query}" and return the structured results`
+    )
+  }
+  const demo = phrasedDemo(vertical, fullUrl)
+  if (demo) {
+    return agentPromptFor(
+      `${demo.phrase} of ${fullUrl} and return the structured result`
+    )
+  }
+  return agentUrlPrompt(vertical, fullUrl)
 }
 
 const INSTALL_COMMENT = '// npm install microlink.io'
@@ -218,8 +231,12 @@ const PARSE_RULES = [
 
 const PROMPT_VERTICALS = Object.keys(PROMPTS)
 
-const keywordVertical = text =>
-  (PARSE_RULES.find(([, rule]) => rule.test(text)) || ['screenshot'])[0]
+const TRANSCRIPT_INTENT = /lyrics|transcript|subtitles|captions/
+
+const keywordVertical = text => {
+  if (TRANSCRIPT_INTENT.test(text)) return 'markdown'
+  return (PARSE_RULES.find(([, rule]) => rule.test(text)) || ['screenshot'])[0]
+}
 
 const hasPhrase = (text, phrase) => {
   const needle = phrase.toLowerCase()
@@ -258,7 +275,8 @@ const DEFAULT_URLS = {
   search: heroDemoRequests.SNAPSHOT_DEMOS.search.url
 }
 
-const MAPS_QUERY_PATTERN = /google maps|\bmaps\b/i
+const MAPS_COMMAND = /google maps|\bmaps\b/i
+const MAPS_SURFACE = /google maps/i
 
 const SEARCH_DEMOS = {
   search: {
@@ -280,7 +298,17 @@ const SEARCH_DEMOS = {
 const searchAction = text => text.split(/\s+for\s+/i)[0]
 
 const searchDemoFor = text =>
-  SEARCH_DEMOS[MAPS_QUERY_PATTERN.test(searchAction(text)) ? 'maps' : 'search']
+  SEARCH_DEMOS[
+    MAPS_COMMAND.test(searchAction(text)) || MAPS_SURFACE.test(text)
+      ? 'maps'
+      : 'search'
+  ]
+
+const isBundledDemoUrl = (url, vertical) =>
+  Object.values(SNAPSHOT_DEMOS).some(
+    demo =>
+      demo.vertical === vertical && demo.url === canonicalDemoUrl(url, vertical)
+  )
 
 const searchDemoByUrl = url =>
   Object.values(SEARCH_DEMOS).find(demo => demo.url === url) ||
@@ -369,6 +397,7 @@ export {
   DEFAULT_URLS,
   CYCLE,
   demoPick,
+  isBundledDemoUrl,
   isDemoSite,
   searchDemoByUrl,
   derive

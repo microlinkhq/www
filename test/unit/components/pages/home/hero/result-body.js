@@ -72,6 +72,9 @@ describe('hero result view', () => {
     expect(showsCopyResult(false, { data: {} })).toBe(true)
     expect(showsCopyResult(true, { data: {} })).toBe(false)
     expect(showsCopyResult(false, null)).toBe(false)
+    expect(showsCopyResult(true, null, 'prompt')).toBe(true)
+    expect(showsCopyResult(false, null, 'prompt')).toBe(true)
+    expect(showsCopyResult(true, null, 'output')).toBe(false)
   })
 
   test('each tab opens its own pane, and a hidden tab bar opens none', () => {
@@ -84,6 +87,11 @@ describe('hero result view', () => {
     const hidden = panes({ hideTabs: true, tab: 'output' })
     expect(hidden.output).toBe(false)
     expect(hidden.code).toBe(false)
+    expect(hidden.prompt).toBe(false)
+    const prompt = panes({ hideTabs: true, isError: true, tab: 'prompt' })
+    expect(prompt.prompt).toBe(true)
+    expect(prompt.error).toBe(false)
+    expect(prompt.contentKey).toBe('prompt')
   })
 
   test('the panel key follows the failure, then the selected tab', () => {

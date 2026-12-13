@@ -139,7 +139,9 @@ export const SitemapOutput = ({ data, maxHeight }) => {
           as='span'
           css={theme({ display: 'block', pt: 3, fontSize: 0, color: 'gray6' })}
         >
-          {`+${pluralize(hidden, 'more URL')} in the JSON tab`}
+          {`+${countFormat.format(hidden)} more ${
+            hidden === 1 ? 'entry' : 'entries'
+          } in the JSON tab`}
         </Box>
       )}
     </Box>

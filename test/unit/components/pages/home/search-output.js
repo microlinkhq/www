@@ -23,6 +23,8 @@ describe('web search output', () => {
       'semrush.com › blog › technical-seo-checklist'
     )
     expect(resultBreadcrumb('https://a.com/caf%C3%A9')).toBe('a.com › café')
+    expect(resultBreadcrumb('https://a.com/100%25')).toBe('a.com › 100%')
+    expect(resultBreadcrumb('https://a.com/100%')).toBe('a.com › 100%')
     expect(resultHost('not a url')).toBeNull()
     expect(resultBreadcrumb(undefined)).toBeNull()
   })

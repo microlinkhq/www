@@ -1,8 +1,10 @@
+import fs from 'node:fs'
 import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
 import Output, {
-  mediaSources
+  mediaSources,
+  mediaTileKey
 } from '../../../../../src/components/pages/home/output'
 import { renderMarkup } from '../../../../utils/render-markup'
 
@@ -110,12 +112,32 @@ describe('home output', () => {
     expect(html).not.toContain('href="javascript:')
   })
 
+  test('extract shows false and true instead of an empty panel', () => {
+    const html = render('extract', { available: false, featured: true })
+    expect(html).toContain('>false<')
+    expect(html).toContain('>true<')
+    expect(html).not.toContain('No data matched these rules.')
+  })
+
+  test('a later image does not reuse the previous tile', () => {
+    expect(mediaTileKey('image', 'https://a.example/1.png')).not.toBe(
+      mediaTileKey('image', 'https://b.example/2.png')
+    )
+    expect(mediaTileKey('logo', 'https://a.example/1.png')).not.toBe(
+      mediaTileKey('image', 'https://a.example/1.png')
+    )
+    expect(
+      fs.readFileSync('src/components/pages/home/output.js', 'utf8')
+    ).toContain('key={mediaTileKey(label, url)}')
+  })
+
   test('the googlevideo.com host itself shows a poster card, not a player', () => {
     const html = render('video', {
       video: { url: 'https://googlevideo.com/videoplayback' }
     })
     expect(html).not.toContain('<video')
     expect(html).toContain('signed for the server that requested it')
+    expect(html).toContain('16 / 9')
   })
 
   test('a lookalike host still gets the real player', () => {

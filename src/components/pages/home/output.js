@@ -197,7 +197,12 @@ const MetadataOutput = ({ data }) => (
   />
 )
 
-const isScalar = value => typeof value === 'string' || typeof value === 'number'
+const isScalar = value =>
+  typeof value === 'string' ||
+  typeof value === 'number' ||
+  typeof value === 'boolean'
+
+const fieldText = value => (typeof value === 'boolean' ? String(value) : value)
 
 const fieldRank = ([label]) => (label === 'title' ? 0 : label === 'url' ? 2 : 1)
 
@@ -225,6 +230,8 @@ const hostOf = url => {
     return null
   }
 }
+
+export const mediaTileKey = (label, url) => `${label}:${url}`
 
 export const mediaSources = (label, url) =>
   [url, label === 'logo' && hostOf(url) && domainIconUrl(hostOf(url))].filter(
@@ -319,7 +326,7 @@ const FieldsOutput = ({ fields, media }) => {
                   as='span'
                   css={theme({ fontSize: 1, color: 'gray8', lineHeight: 1.5 })}
                 >
-                  {value}
+                  {fieldText(value)}
                 </Box>
                 )}
           </Flex>
@@ -329,7 +336,7 @@ const FieldsOutput = ({ fields, media }) => {
       {media.length > 0 && (
         <Flex css={theme({ gap: 4, pt: 4, flexWrap: 'wrap' })}>
           {media.map(([label, url]) => (
-            <MediaTile key={label} label={label} url={url} />
+            <MediaTile key={mediaTileKey(label, url)} label={label} url={url} />
           ))}
         </Flex>
       )}
@@ -912,6 +919,7 @@ const SignedVideoOutput = ({ data }) => {
           background: '#000',
           boxShadow: CARD_SHADOW
         })}
+        style={poster ? undefined : { aspectRatio: '16 / 9' }}
       >
         {poster && (
           <Box

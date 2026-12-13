@@ -23,11 +23,19 @@ const parse = url => {
 export const resultHost = url =>
   parse(url)?.hostname.replace(/^www\./, '') || null
 
+const decodeSegment = segment => {
+  try {
+    return decodeURIComponent(segment)
+  } catch {
+    return segment
+  }
+}
+
 export const resultBreadcrumb = url => {
   const parsed = parse(url)
   if (!parsed) return null
   const segments = parsed.pathname.split('/').filter(Boolean)
-  return [resultHost(url), ...segments.map(decodeURIComponent)].join(
+  return [resultHost(url), ...segments.map(decodeSegment)].join(
     BREADCRUMB_SEPARATOR
   )
 }

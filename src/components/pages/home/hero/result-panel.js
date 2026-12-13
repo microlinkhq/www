@@ -176,7 +176,7 @@ const ResultActions = React.memo(({ tab, req }) => {
           <ExternalLinkIcon size={16} aria-hidden='true' />
         </OpenRequestLink>
       )}
-      {showsCopyResult(hideTabs, body) && (
+      {showsCopyResult(hideTabs, body, tab) && (
         <CopyResultButton
           type='button'
           data-copied={copied}

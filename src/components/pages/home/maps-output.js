@@ -35,7 +35,9 @@ export const hoursToday = (place, now = new Date()) => {
   const hours = place.opening?.hours
   if (!hours) return null
   const day = now.toLocaleDateString('en-US', { weekday: 'long' })
-  return hours[day] ? `Open ${day} ${hours[day]}` : null
+  const value = hours[day]
+  if (!value || value === 'Closed') return null
+  return `Open ${day} ${value}`
 }
 
 export const coordinates = place =>
@@ -75,23 +77,33 @@ export const placeLinks = place =>
     }
   ].filter(Boolean)
 
-export const MapsOutput = ({ data, maxHeight }) => (
-  <ResultList maxHeight={maxHeight}>
-    {(data.results || []).slice(0, MAX_PLACES).map(place => (
-      <ResultRow
-        key={place.cid || place.title}
-        tile={<ResultTile src={placeThumbnail(place)} title={place.title} />}
-        title={place.title}
-        href={googleMapsUrl(place)}
-        links={placeLinks(place)}
-      >
-        <ResultLine color='gray8'>{placeFacts(place)}</ResultLine>
-        <ResultLine color='gray8'>{place.description}</ResultLine>
-        <ResultLine>{extraTypes(place)}</ResultLine>
-        <ResultLine>{hoursToday(place)}</ResultLine>
-        <ResultLine>{place.address}</ResultLine>
-        <ResultLine mono>{coordinates(place)}</ResultLine>
-      </ResultRow>
-    ))}
-  </ResultList>
-)
+export const MapsOutput = ({ data, maxHeight }) => {
+  const places = (data.results || []).slice(0, MAX_PLACES)
+  if (places.length === 0) {
+    return (
+      <ResultList maxHeight={maxHeight}>
+        <ResultLine>No places matched this search.</ResultLine>
+      </ResultList>
+    )
+  }
+  return (
+    <ResultList maxHeight={maxHeight}>
+      {places.map(place => (
+        <ResultRow
+          key={place.cid || place.title}
+          tile={<ResultTile src={placeThumbnail(place)} title={place.title} />}
+          title={place.title}
+          href={googleMapsUrl(place)}
+          links={placeLinks(place)}
+        >
+          <ResultLine color='gray8'>{placeFacts(place)}</ResultLine>
+          <ResultLine color='gray8'>{place.description}</ResultLine>
+          <ResultLine>{extraTypes(place)}</ResultLine>
+          <ResultLine>{hoursToday(place)}</ResultLine>
+          <ResultLine>{place.address}</ResultLine>
+          <ResultLine mono>{coordinates(place)}</ResultLine>
+        </ResultRow>
+      ))}
+    </ResultList>
+  )
+}

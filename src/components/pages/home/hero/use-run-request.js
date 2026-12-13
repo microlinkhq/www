@@ -4,6 +4,8 @@ import { useCallback } from 'react'
 import microlink from 'helpers/microlink'
 
 import {
+  LOADING_DELAY_MS,
+  armLoading,
   bundledSnapshotOutcome,
   cancelInFlight,
   invalidateCyclingRequest,
@@ -53,7 +55,16 @@ export const useRunRequest = ({ reqId, setReq }) =>
       if (snapshot.vertical === 'search') {
         const id = ++reqId.current
         const key = snapshotKeyFor('search', snapshot.fullUrl)
+        const loading = loadingReq(snapshot)
+        const loadingTimer = armLoading(
+          id,
+          () => reqId.current,
+          setReq,
+          loading,
+          run => window.setTimeout(run, LOADING_DELAY_MS)
+        )
         const saved = key ? await fetchDemoSnapshot(key) : null
+        window.clearTimeout(loadingTimer)
         if (id !== reqId.current) return
         setReq(saved ? snapshotReq(snapshot, saved) : inlineSearchReq(snapshot))
         return
@@ -67,9 +78,13 @@ export const useRunRequest = ({ reqId, setReq }) =>
 
       if (snapshotKey) {
         const cachedT0 = window.performance.now()
-        const loadingTimer = window.setTimeout(() => {
-          if (id === reqId.current) setReq(loading)
-        }, 150)
+        const loadingTimer = armLoading(
+          id,
+          () => reqId.current,
+          setReq,
+          loading,
+          run => window.setTimeout(run, LOADING_DELAY_MS)
+        )
         const cached = await fetchDemoSnapshot(snapshotKey)
         window.clearTimeout(loadingTimer)
         const outcome = bundledSnapshotOutcome({

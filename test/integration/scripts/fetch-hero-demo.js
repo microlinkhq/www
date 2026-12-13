@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
-import { mkdtemp, writeFile } from 'node:fs/promises'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
@@ -144,6 +144,17 @@ describe('fetch-hero-demo provider', () => {
     const before = client.calls()
     await provider({ apiKey: 'secret', client, dist })
     expect(client.calls()).toBe(before)
+  })
+
+  test('a manifest that is missing a demo file is written again', async () => {
+    const dist = await tmpDist()
+    const client = createClient()
+    await provider({ apiKey: 'secret', client, dist })
+    await rm(path.join(dist, 'lyrics.json'))
+    const before = client.calls()
+    await provider({ apiKey: 'secret', client, dist })
+    expect(client.calls()).toBeGreaterThan(before)
+    expect(existsSync(path.join(dist, 'lyrics.json'))).toBe(true)
   })
 
   test('removes stale snapshots for verticals no longer covered', async () => {

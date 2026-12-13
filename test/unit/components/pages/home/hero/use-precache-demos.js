@@ -6,7 +6,7 @@ import {
   precacheDemos,
   snapshotMediaUrls,
   whenIdle
-} from '../../../../../../src/components/pages/home/hero/use-precache-demos'
+} from '../../../../../../src/components/pages/home/hero/precache-demos'
 
 const snapshotWith = data => ({ body: { data } })
 

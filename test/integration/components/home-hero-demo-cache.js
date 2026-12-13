@@ -135,7 +135,7 @@ describe('hero demo snapshot cache', () => {
       run.indexOf('const t0')
     )
     expect(gate).toContain('window.setTimeout')
-    expect(gate).toContain(', 150)')
+    expect(gate).toContain('LOADING_DELAY_MS')
     expect(gate).toContain('window.clearTimeout(loadingTimer)')
     expect(gate.indexOf('window.setTimeout')).toBeLessThan(
       gate.indexOf('await fetchDemoSnapshot')
@@ -233,9 +233,7 @@ describe('hero demo snapshot cache', () => {
 
   test('the product picker fills the vertical demo URL unless the user typed one', () => {
     const pick = heroSlice('const typedUrl', 'const MENU_COLS')
-    expect(pick).toContain(
-      'canonicalDemoUrl(p.url, v) === DEFAULT_URLS[v] ? null : p.raw'
-    )
+    expect(pick).toContain('isBundledDemoUrl(p.url, v) ? null : p.raw')
     expect(pick).toContain(
       "typedUrl() || (k !== 'search' && shortUrl(DEFAULT_URLS[k]))"
     )

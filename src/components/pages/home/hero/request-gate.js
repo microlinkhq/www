@@ -27,3 +27,10 @@ export const cacheSnapshotResult = (cache, key, snapshot) => {
   if (!snapshot) cache.delete(key)
   return snapshot
 }
+
+export const LOADING_DELAY_MS = 150
+
+export const armLoading = (id, currentId, setReq, loading, schedule) =>
+  schedule(() => {
+    if (id === currentId()) setReq(loading)
+  })

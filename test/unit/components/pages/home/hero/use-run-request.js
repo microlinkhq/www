@@ -4,6 +4,8 @@ import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
 import {
+  LOADING_DELAY_MS,
+  armLoading,
   bundledSnapshotOutcome,
   cacheSnapshotResult,
   cancelInFlight,
@@ -111,6 +113,43 @@ describe('hero demo requests', () => {
     expect(branch).toContain("outcome === 'miss'")
     expect(branch).toContain("status: 'error'")
     expect(branch).toContain('return')
+  })
+
+  test('a pending snapshot publishes loading, and a replaced one does not', () => {
+    expect(LOADING_DELAY_MS).toBe(150)
+    const published = []
+    armLoading(
+      1,
+      () => 1,
+      req => published.push(req),
+      { status: 'loading' },
+      run => run()
+    )
+    expect(published).toEqual([{ status: 'loading' }])
+    published.length = 0
+    let current = 1
+    armLoading(
+      1,
+      () => current,
+      req => published.push(req),
+      { status: 'loading' },
+      run => {
+        current = 2
+        run()
+      }
+    )
+    expect(published).toEqual([])
+    const source = read('src/components/pages/home/hero/use-run-request.js')
+    const search = source.slice(
+      source.indexOf("snapshot.vertical === 'search'"),
+      source.indexOf('const opts = REQUEST_OPTS')
+    )
+    expect(search.indexOf('armLoading(')).toBeGreaterThan(-1)
+    expect(search.indexOf('armLoading(')).toBeLessThan(
+      search.indexOf('await fetchDemoSnapshot')
+    )
+    expect(search).toContain('LOADING_DELAY_MS')
+    expect(search).toContain('clearTimeout(loadingTimer)')
   })
 
   test('viewers and product pages keep the floating dock clear', () => {
