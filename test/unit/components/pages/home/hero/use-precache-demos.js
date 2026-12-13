@@ -10,14 +10,13 @@ import {
 const snapshotWith = data => ({ body: { data } })
 
 describe('precaching the typing demo', () => {
-  test('covers every typed demo once, except search, which ships inline', () => {
+  test('covers every typed demo once, search included', () => {
     const keys = cycleSnapshotKeys(CYCLE)
-    expect(keys).toContain('markdown')
-    expect(keys).toContain('instagram')
-    expect(keys).toContain('xarticle')
-    expect(keys).not.toContain('search')
+    expect(keys).toEqual(
+      expect.arrayContaining(['markdown', 'instagram', 'xarticle', 'search'])
+    )
     expect(new Set(keys).size).toBe(keys.length)
-    expect(keys).toHaveLength(CYCLE.length - 1)
+    expect(keys).toHaveLength(CYCLE.length)
   })
 
   test('warms the place thumbnails of a maps result at the size it paints', () => {

@@ -2,6 +2,17 @@
 
 const FN_SNIPPET = "({ page }) => page.$$eval('a', els => els.map(a => a.href))"
 
+const SITEMAP_RULES = {
+  urls: {
+    selectorAll: 'url',
+    attr: {
+      loc: { selector: 'loc', attr: 'text' },
+      lastmod: { selector: 'lastmod', attr: 'text' }
+    }
+  },
+  sitemaps: { selectorAll: 'sitemap loc', attr: 'text' }
+}
+
 const AMAZON_PRODUCT_RULES = {
   title: { selector: '#title', attr: 'text', type: 'title' },
   price: {
@@ -40,6 +51,7 @@ const REQUEST_OPTS = {
   },
   technologies: { insights: { lighthouse: false, technologies: true } },
   extract: { data: AMAZON_PRODUCT_RULES, meta: false },
+  sitemap: { data: SITEMAP_RULES, meta: false, prerender: false },
   function: {
     function: FN_SNIPPET,
     meta: false,
@@ -64,6 +76,7 @@ const DEMO_URLS = {
   lighthouse: 'https://simonwillison.net',
   technologies: 'https://vercel.com',
   extract: 'https://www.amazon.com/dp/0735211299',
+  sitemap: 'https://nodejs.org/sitemap.xml',
   function: 'https://example.com',
   pdf: 'https://www.raycast.com',
   logo: 'https://github.com',
@@ -81,15 +94,24 @@ const SNAPSHOT_URLS = Object.fromEntries(
   )
 )
 
+const WEB_SEARCH_QUERY = 'technical seo checklist'
+
 const MAPS_QUERY = 'restaurants madrid'
 
-const MAPS_RESULT_LIMIT = 5
+const SEARCH_RESULT_LIMIT = 5
 
 const EXTRA_DEMOS = {
+  search: {
+    vertical: 'search',
+    url: `https://www.google.com/search?q=${encodeURIComponent(
+      WEB_SEARCH_QUERY
+    )}`,
+    search: { query: WEB_SEARCH_QUERY, limit: SEARCH_RESULT_LIMIT }
+  },
   maps: {
     vertical: 'search',
     url: `https://www.google.com/maps/search/${encodeURIComponent(MAPS_QUERY)}`,
-    search: { query: MAPS_QUERY, type: 'maps', limit: MAPS_RESULT_LIMIT }
+    search: { query: MAPS_QUERY, type: 'maps', limit: SEARCH_RESULT_LIMIT }
   },
   facebook: {
     vertical: 'metadata',
@@ -149,6 +171,7 @@ const snapshotKeyFor = (vertical, url) => {
 
 module.exports = {
   AMAZON_PRODUCT_RULES,
+  SITEMAP_RULES,
   FN_SNIPPET,
   REQUEST_OPTS,
   DEMO_URLS,

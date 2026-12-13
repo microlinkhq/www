@@ -24,6 +24,7 @@ describe('hero providers', () => {
       'Amazon',
       'Facebook',
       'Google Maps',
+      'Google Search',
       'Instagram',
       'LinkedIn',
       'TikTok',
@@ -86,8 +87,10 @@ test('tiktok and linkedin show page data, not a video file', () => {
 })
 
 describe('google maps search demo', () => {
-  test('the saved result and the bundled fallback search the same query', () => {
+  test('the saved results and the bundled fallbacks search the same queries', () => {
     expect(SNAPSHOT_DEMOS.maps.search.query).toBe(MAPS_EXAMPLE.query)
+    expect(SNAPSHOT_DEMOS.search.search.query).toBe(SEARCH_EXAMPLE.query)
+    expect(SNAPSHOT_DEMOS.search.search.type).toBeUndefined()
   })
 
   test('types a maps query and answers with the saved places', () => {

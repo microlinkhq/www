@@ -27,12 +27,12 @@ const snapshotKeys = apiKey =>
 
 const toSearchEntry = async ({ url, search }, client) => {
   const { query, type, limit } = search
-  const { results } = await client.search(query, { type })
+  const { results } = await client.search(query, type ? { type } : {})
   return {
     apiUrl: `https://pro.microlink.io/?url=${encodeURIComponent(url)}`,
     body: {
       status: 'success',
-      data: { query, type, results: results.slice(0, limit) },
+      data: { query, ...(type && { type }), results: results.slice(0, limit) },
       statusCode: 200
     },
     headers: {}

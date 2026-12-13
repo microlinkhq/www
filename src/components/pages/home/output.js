@@ -4,6 +4,7 @@ import Flex from 'components/elements/Flex'
 import Microlink from 'components/patterns/Microlink/Microlink'
 import { Stat, StatRow } from 'components/patterns/Stats/Stats'
 import { HeroCard } from 'components/pages/embed/PreviewCards'
+import { HeroResultTitle } from 'components/pages/search'
 import { HeroSearchResultCard } from 'components/pages/search/ResultCards'
 import { lighthouseViewerUrl } from 'helpers/lighthouse'
 import { prefersReducedMotion } from 'helpers/reduced-motion'
@@ -13,6 +14,7 @@ import styled, { keyframes } from 'styled-components'
 import microlink from 'helpers/microlink'
 import { formatTranscript } from './format-transcript'
 import { MapsOutput } from './maps-output'
+import { SitemapOutput, hasSitemapEntries } from './sitemap-output'
 
 const MONO = fonts.mono
 
@@ -307,11 +309,28 @@ const FieldsOutput = ({ fields, media }) => {
   )
 }
 
+const SearchResultLink = styled.a`
+  display: block;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover ${HeroResultTitle} {
+    text-decoration: underline;
+  }
+`
+
 const SearchOutput = ({ data }) => (
   <Box css={theme({ p: 4, maxHeight: PANEL_HEIGHT, overflow: 'auto' })}>
     <Flex css={theme({ flexDirection: 'column', gap: 4 })}>
       {(data.results || []).slice(0, 4).map(result => (
-        <HeroSearchResultCard key={result.url} data={result} />
+        <SearchResultLink
+          key={result.url}
+          href={result.url}
+          target='_blank'
+          rel='noopener noreferrer'
+        >
+          <HeroSearchResultCard data={result} />
+        </SearchResultLink>
       ))}
     </Flex>
   </Box>
@@ -1335,6 +1354,14 @@ const OUTPUT_RENDERERS = {
   metadata: data => <MetadataOutput data={data} />,
 
   extract: data => <DataOutput data={data} />,
+  sitemap: data =>
+    hasSitemapEntries(data)
+      ? (
+        <SitemapOutput data={data} maxHeight={PANEL_HEIGHT} />
+        )
+      : (
+        <Empty>No URLs in this sitemap.</Empty>
+        ),
 
   search: data =>
     data.type === 'maps'

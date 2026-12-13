@@ -1,6 +1,7 @@
 import React from 'react'
 import {
   siFacebook,
+  siGoogle,
   siGooglemaps,
   siInstagram,
   siTiktok,
@@ -22,6 +23,7 @@ export const PROVIDERS = [
   { key: 'amazon', label: 'Amazon', icon: siAmazon, demo: 'extract' },
   { key: 'facebook', label: 'Facebook', icon: siFacebook, demo: 'facebook' },
   { key: 'googlemaps', label: 'Google Maps', icon: siGooglemaps, demo: 'maps' },
+  { key: 'google', label: 'Google Search', icon: siGoogle, demo: 'search' },
   {
     key: 'instagram',
     label: 'Instagram',

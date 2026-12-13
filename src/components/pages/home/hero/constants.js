@@ -11,6 +11,7 @@ const {
   AMAZON_PRODUCT_RULES,
   FN_SNIPPET,
   REQUEST_OPTS,
+  SITEMAP_RULES,
   SNAPSHOT_DEMOS,
   demoKey,
   shortUrl,
@@ -29,6 +30,7 @@ const AGENT_TASK = {
   lighthouse: 'run a Lighthouse performance audit on',
   technologies: 'detect the technologies used by',
   extract: 'extract the product title, price, rating and image from',
+  sitemap: 'list every URL, with its last update, in the sitemap at',
   function: 'run a custom function against',
   pdf: 'generate a PDF of',
   logo: 'fetch the logo of',
@@ -111,6 +113,13 @@ const CODE_TAB = {
     log: 'product.price',
     comment: '{ title, price, currency, rating, reviews, image }'
   },
+  sitemap: {
+    binding: 'sitemap',
+    method: 'extract',
+    opts: SITEMAP_RULES,
+    log: 'sitemap.urls.length',
+    comment: '[{ loc, lastmod }, …]'
+  },
   function: {
     binding: '{ value }',
     method: 'function',
@@ -166,6 +175,7 @@ const PROMPTS = {
   lighthouse: 'run lighthouse audit',
   technologies: 'detect technologies',
   extract: 'extract product data',
+  sitemap: 'get the sitemap',
   function: 'run function',
   search: 'search the web',
   pdf: 'generate PDF',
@@ -175,6 +185,7 @@ const PROMPTS = {
 }
 
 const PARSE_RULES = [
+  ['sitemap', /sitemap|every url|all (the )?urls|list (the )?pages/],
   ['animated', /\banimated\b|animation|screen ?cast|\bgif\b|\brecord\b/],
   [
     'screenshot',
@@ -260,9 +271,7 @@ const parseLocal = text => {
 
 const DEFAULT_URLS = {
   ...heroDemoRequests.DEMO_URLS,
-  search: `https://www.google.com/search?q=${encodeURIComponent(
-    SEARCH_EXAMPLE.query
-  )}`
+  search: heroDemoRequests.SNAPSHOT_DEMOS.search.url
 }
 
 const MAPS_QUERY_PATTERN = /google maps|\bmaps\b/i

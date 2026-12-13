@@ -48,7 +48,7 @@ const CYCLE = derived('CYCLE')
 
 const MAPS = evaluate(
   [
-    'const { AMAZON_PRODUCT_RULES, FN_SNIPPET, REQUEST_OPTS } = heroDemoRequests',
+    'const { AMAZON_PRODUCT_RULES, FN_SNIPPET, REQUEST_OPTS, SITEMAP_RULES } = heroDemoRequests',
     slice('const AGENT_TASK', 'const agentPrompt'),
     slice('const INSTALL_COMMENT', 'const PROMPTS')
   ].join('\n'),

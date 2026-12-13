@@ -32,7 +32,8 @@ describe('home output', () => {
     ['function', 'The function returned no value.'],
     ['video', 'No video found on this page.'],
     ['audio', 'No audio found on this page.'],
-    ['extract', 'No data matched these rules.']
+    ['extract', 'No data matched these rules.'],
+    ['sitemap', 'No URLs in this sitemap.']
   ])('%s explains an empty response', (vertical, message) => {
     expect(render(vertical, {})).toContain(message)
     expect(render(vertical)).toContain(message)
@@ -212,11 +213,14 @@ describe('home output', () => {
     expect(html).toMatch(/aria-hidden="true"[^>]*>N</)
   })
 
-  test('web search results keep the result cards', () => {
+  test('web search results keep the result cards, each linking to its page', () => {
     const html = render('search', {
       results: [{ title: 'Guide', url: 'https://example.com/guide' }]
     })
     expect(html).toContain('Guide')
+    expect(html).toMatch(
+      /<a[^>]*href="https:\/\/example\.com\/guide"[^>]*target="_blank"/
+    )
     expect(html).not.toContain('★')
   })
 })
