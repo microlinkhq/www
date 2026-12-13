@@ -11,6 +11,7 @@ import { theme, fonts, colors, gradient, space } from 'theme'
 import React, { useEffect, useRef, useState } from 'react'
 import styled, { keyframes } from 'styled-components'
 import microlink from 'helpers/microlink'
+import { formatTranscript } from './format-transcript'
 
 const MONO = fonts.mono
 
@@ -1265,7 +1266,7 @@ const OUTPUT_RENDERERS = {
   markdown: data =>
     data.markdown
       ? (
-        <MonoTextOutput text={data.markdown} />
+        <MonoTextOutput text={formatTranscript(data.markdown)} />
         )
       : (
         <Empty>No markdown in this response.</Empty>

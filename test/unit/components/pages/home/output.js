@@ -103,6 +103,14 @@ describe('home output', () => {
     expect(html).toContain('<video')
   })
 
+  test('markdown shows a caption transcript one line per lyric', () => {
+    const html = render('markdown', {
+      markdown: '♪ First line ♪ ♪ Second line ♪ ♪ Third line ♪ ♪ Fourth line ♪'
+    })
+    expect(html).toContain('First line\nSecond line\nThird line\nFourth line')
+    expect(html).not.toContain('♪')
+  })
+
   test('lighthouse embeds the report for that page', () => {
     expect(render('lighthouse', {})).toContain('Lighthouse report')
   })
