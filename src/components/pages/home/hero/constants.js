@@ -234,8 +234,12 @@ const PROMPT_VERTICALS = Object.keys(PROMPTS)
 const TRANSCRIPT_INTENT = /lyrics|transcript|subtitles|captions/
 
 const keywordVertical = text => {
-  if (TRANSCRIPT_INTENT.test(text)) return 'markdown'
-  return (PARSE_RULES.find(([, rule]) => rule.test(text)) || ['screenshot'])[0]
+  const vertical = (PARSE_RULES.find(([, rule]) => rule.test(text)) || [
+    'screenshot'
+  ])[0]
+  return vertical === 'video' && TRANSCRIPT_INTENT.test(text)
+    ? 'markdown'
+    : vertical
 }
 
 const hasPhrase = (text, phrase) => {
@@ -275,8 +279,8 @@ const DEFAULT_URLS = {
   search: heroDemoRequests.SNAPSHOT_DEMOS.search.url
 }
 
-const MAPS_COMMAND = /google maps|\bmaps\b/i
-const MAPS_SURFACE = /google maps/i
+const MAPS_COMMAND = /\bmaps\b/i
+const MAPS_SURFACE = /\bon google maps\b/i
 
 const SEARCH_DEMOS = {
   search: {

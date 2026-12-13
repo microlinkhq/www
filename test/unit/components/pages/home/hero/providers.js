@@ -130,6 +130,12 @@ describe('google maps search demo', () => {
     expect(derive('search for restaurants on google maps').fullUrl).toBe(
       SNAPSHOT_DEMOS.maps.url
     )
+    expect(derive('search the web for google maps').fullUrl).toBe(
+      DEFAULT_URLS.search
+    )
+    expect(derive('search google for how google maps works').fullUrl).toBe(
+      DEFAULT_URLS.search
+    )
   })
 
   test('a bundled demo url is not a typed url, and a visitor url is', () => {
@@ -168,6 +174,9 @@ describe('google maps search demo', () => {
       ).toBe('markdown')
     }
     expect(parseLocal(`video from ${youtube}`).vertical).toBe('video')
+    expect(parseLocal('screenshot of the lyrics').vertical).toBe('screenshot')
+    expect(parseLocal('pdf of the transcript').vertical).toBe('pdf')
+    expect(parseLocal('logo of the captions').vertical).toBe('logo')
   })
 
   test('an unknown search URL falls back to web search', () => {
