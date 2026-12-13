@@ -14,7 +14,7 @@ Microlink respects your privacy regarding any information we may collect from yo
 
 **When you choose a paid plan**: We ask for your email address and payment details, as well as what information you wish to include in your policy. This information is mandatory, as we use it to process the payment.
 
-**When you consume our API**: Similar to data collected for website analytics purposes, we do the same in our API for detecting errors or improve response timing.
+**When you consume our API**: Similar to data collected for website analytics purposes, we do the same in our API for detecting errors or improve response timing. We keep these API request logs for 15 days, then delete them.
 
 ## Cookies and analytics
 
