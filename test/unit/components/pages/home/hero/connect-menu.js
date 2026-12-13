@@ -19,12 +19,14 @@ import {
   popoverControl
 } from '../../../../../../src/components/pages/home/hero/connect-menu'
 import {
+  CODING_AGENT_PROMPTS,
   CONNECT_GROUPS,
   TRIGGER_LOGOS,
   isExternal
 } from '../../../../../../src/components/pages/home/hero/connect-options'
 import {
   AGENT_SETUP_PROMPT,
+  CLAUDE_CODE_USER_INSTALL_COMMAND,
   CODEX_INSTALL_COMMAND,
   MCP_CONFIG_JSON,
   MCP_INSTALL_COMMAND
@@ -54,10 +56,53 @@ describe('hero connect menu', () => {
     ])
   })
 
-  test('terminal agents copy their documented MCP setup', () => {
-    expect(clientOf('coding', 'claude-code').copy).toBe(MCP_INSTALL_COMMAND)
-    expect(clientOf('coding', 'codex').copy).toBe(CODEX_INSTALL_COMMAND)
-    expect(clientOf('coding', 'cursor').copy).toBe(MCP_CONFIG_JSON)
+  test('coding agents open the desktop app prefilled with their MCP setup prompt', () => {
+    const deeplink = (id, param) => {
+      const url = new URL(clientOf('coding', id).href)
+      return {
+        base: url.protocol + '//' + url.host + url.pathname,
+        prompt: url.searchParams.get(param)
+      }
+    }
+    expect(deeplink('claude-code', 'q')).toEqual({
+      base: 'claude-cli://open',
+      prompt: CODING_AGENT_PROMPTS['claude-code']
+    })
+    expect(deeplink('codex', 'prompt')).toEqual({
+      base: 'codex://new',
+      prompt: CODING_AGENT_PROMPTS.codex
+    })
+    expect(deeplink('cursor', 'text')).toEqual({
+      base: 'cursor://anysphere.cursor-deeplink/prompt',
+      prompt: CODING_AGENT_PROMPTS.cursor
+    })
+    expect(CODING_AGENT_PROMPTS['claude-code']).toContain(
+      CLAUDE_CODE_USER_INSTALL_COMMAND
+    )
+    expect(CLAUDE_CODE_USER_INSTALL_COMMAND).toContain('--scope user')
+    expect(CLAUDE_CODE_USER_INSTALL_COMMAND.replace(' --scope user', '')).toBe(
+      MCP_INSTALL_COMMAND
+    )
+    expect(CODING_AGENT_PROMPTS.codex).toContain(CODEX_INSTALL_COMMAND)
+    expect(CODING_AGENT_PROMPTS.cursor).toContain('.cursor/mcp.json')
+    expect(CODING_AGENT_PROMPTS.cursor).toContain(MCP_CONFIG_JSON)
+    groupOf('coding').clients.forEach(client => {
+      expect(client.copy).toBeUndefined()
+      expect(isExternal(client.href)).toBe(false)
+    })
+  })
+
+  test('a coding agent row hands off to the app in place, without a blank tab', () => {
+    const html = renderMarkup(
+      <ClientRow
+        client={clientOf('coding', 'claude-code')}
+        copied={null}
+        copy={() => {}}
+      />
+    )
+    expect(html).toContain('href="claude-cli://open?q=')
+    expect(html).not.toContain('target="_blank"')
+    expect(html).not.toContain('<button')
   })
 
   test('AI chats open a new chat prefilled with the setup prompt', () => {
