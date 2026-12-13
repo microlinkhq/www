@@ -3,8 +3,7 @@ import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { colors } from 'theme'
 import { rgba } from 'polished'
 
-const { FN_SNIPPET, REQUEST_OPTS, shortUrl, canonicalDemoUrl } =
-  heroDemoRequests
+const { FN_SNIPPET, REQUEST_OPTS, demoKey, canonicalDemoUrl } = heroDemoRequests
 
 const AGENT_TASK = {
   screenshot: 'capture a screenshot of',
@@ -260,13 +259,14 @@ assertProductParity('PARSE_RULES', Object.fromEntries(PARSE_RULES))
 const promptFor = vertical =>
   vertical === 'search'
     ? `${PROMPTS.search} for ${SEARCH_EXAMPLE.query}`
-    : `${PROMPTS[vertical]} of ${shortUrl(DEFAULT_URLS[vertical])}`
+    : `${PROMPTS[vertical]} of ${demoKey(DEFAULT_URLS[vertical])}`
 
 const CYCLE = [
   'markdown',
+  'html',
   'screenshot',
   'pdf',
-  'technologies',
+  'metadata',
   'search',
   'function',
   'logo'

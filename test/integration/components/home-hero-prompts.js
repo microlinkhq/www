@@ -35,7 +35,7 @@ const derived = name =>
   evaluate(
     [
       "const SEARCH_EXAMPLE = { query: 'query' }",
-      'const { shortUrl, SNAPSHOT_URLS } = heroDemoRequests',
+      'const { demoKey, SNAPSHOT_URLS } = heroDemoRequests',
       slice('const PROMPTS', 'const PARSE_RULES'),
       slice('const DEFAULT_URLS', 'const assertProductParity'),
       slice('const promptFor', 'const VERT_BORDER_ACTIVE')
@@ -76,9 +76,10 @@ describe('home hero prompts', () => {
   test('every typing-cycle sentence parses to the intended vertical', () => {
     const want = [
       'markdown',
+      'html',
       'screenshot',
       'pdf',
-      'technologies',
+      'metadata',
       'search',
       'function',
       'logo'
@@ -97,6 +98,17 @@ describe('home hero prompts', () => {
     expect(CYCLE.map(text => parseLocal(text).vertical)).not.toContain(
       'lighthouse'
     )
+  })
+
+  test('typed prompts show a bare domain and still resolve to their bundled snapshot', () => {
+    CYCLE.forEach(text => {
+      expect(text).not.toMatch(/\/$/)
+      const { vertical, url } = parseLocal(text)
+      if (vertical === 'search') return
+      expect(heroDemoRequests.canonicalDemoUrl(url, vertical)).toBe(
+        heroDemoRequests.SNAPSHOT_URLS[vertical]
+      )
+    })
   })
 
   test('a typed product phrase wins over keywords inside the query', () => {
