@@ -95,8 +95,8 @@ const useDismiss = ({ open, rootRef, close }) => {
       const action = outsideClose(rootRef.current?.contains(event.target))
       if (action) close(action)
     }
-    document.addEventListener('mousedown', onPointerDown)
-    return () => document.removeEventListener('mousedown', onPointerDown)
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => document.removeEventListener('pointerdown', onPointerDown)
   }, [open, rootRef, close])
 }
 
@@ -209,31 +209,31 @@ export const focusesTrigger = restore => Boolean(restore)
 
 export const keepFocus = event => event.preventDefault()
 
-export const triggerAction = open => (open ? { restore: true } : null)
+export const toggleMenu = (open, { close, setOpen }) =>
+  open ? close({ restore: true }) : setOpen(true)
 
 export const isTouchTap = pointerType =>
   pointerType === 'touch' || pointerType === 'pen'
 
-const useTapToggle = toggle => {
-  const tapped = useRef(false)
-  return {
-    onPointerDown: () => {
-      tapped.current = false
-    },
-    onPointerUp: event => {
-      if (!isTouchTap(event.pointerType)) return
-      tapped.current = true
-      toggle()
-    },
-    onClick: () => {
-      if (tapped.current) {
-        tapped.current = false
-        return
-      }
-      toggle()
-    }
+const isPointerClick = event => event.detail > 0
+
+export const tapToggleHandlers = (tapped, toggle) => ({
+  onPointerDown: () => {
+    tapped.current = false
+  },
+  onPointerUp: event => {
+    if (!isTouchTap(event.pointerType)) return
+    tapped.current = true
+    toggle()
+  },
+  onClick: event => {
+    const followsTap = tapped.current && isPointerClick(event)
+    tapped.current = false
+    if (!followsTap) toggle()
   }
-}
+})
+
+const useTapToggle = toggle => tapToggleHandlers(useRef(false), toggle)
 
 export const focusesPanel = open => Boolean(open)
 
@@ -266,11 +266,7 @@ export const ConnectMenu = () => {
 
   useDismiss({ open, rootRef, close })
 
-  const tapToggle = useTapToggle(() => {
-    const action = triggerAction(open)
-    if (action) close(action)
-    else setOpen(true)
-  })
+  const tapToggle = useTapToggle(() => toggleMenu(open, { close, setOpen }))
 
   useEffect(() => {
     if (focusesPanel(open)) {

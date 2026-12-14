@@ -49,6 +49,7 @@ describe('hero connect popover placement', () => {
     expect(base).toContain('left:50%')
     expect(base).toContain('right:auto')
     expect(base).toContain('translate:-50%0')
+    expect(base).toContain('transform-origin:topcenter')
   })
 
   test('aligns to the trigger right edge from the first breakpoint up', () => {
@@ -56,6 +57,7 @@ describe('hero connect popover placement', () => {
     expect(wide).toContain('left:auto')
     expect(wide).toContain('right:0')
     expect(wide).toContain('translate:none')
+    expect(wide).toContain('transform-origin:topright')
   })
 
   test('never grows wider than the viewport minus a margin', () => {

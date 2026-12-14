@@ -19,7 +19,8 @@ import {
   logoSrc,
   outsideClose,
   popoverControl,
-  triggerAction
+  tapToggleHandlers,
+  toggleMenu
 } from '../../../../../../src/components/pages/home/hero/connect-menu'
 import {
   CODING_AGENT_PROMPTS,
@@ -334,14 +335,70 @@ describe('hero connect menu', () => {
   })
 
   test('clicking the trigger of an open menu closes it and returns focus to the trigger', () => {
-    expect(triggerAction(true)).toEqual({ restore: true })
-    expect(triggerAction(false)).toBe(null)
+    const calls = []
+    const handlers = {
+      close: action => calls.push(['close', action]),
+      setOpen: value => calls.push(['setOpen', value])
+    }
+    toggleMenu(true, handlers)
+    toggleMenu(false, handlers)
+    expect(calls).toEqual([
+      ['close', { restore: true }],
+      ['setOpen', true]
+    ])
   })
 
-  test('a touch toggles on pointerup, so iPhone Safari swallowing the click while the demo animates cannot eat the tap', () => {
-    expect(isTouchTap('touch')).toBe(true)
-    expect(isTouchTap('pen')).toBe(true)
-    expect(isTouchTap('mouse')).toBe(false)
+  const tapSequence = events => {
+    let toggles = 0
+    const handlers = tapToggleHandlers({ current: false }, () => {
+      toggles += 1
+    })
+    return events.map(([type, event]) => {
+      handlers[type](event)
+      return toggles
+    })
+  }
+
+  const touchDown = ['onPointerDown', { pointerType: 'touch' }]
+  const touchUp = ['onPointerUp', { pointerType: 'touch' }]
+  const mouseDown = ['onPointerDown', { pointerType: 'mouse' }]
+  const mouseUp = ['onPointerUp', { pointerType: 'mouse' }]
+  const pointerClick = ['onClick', { detail: 1 }]
+  const keyboardClick = ['onClick', { detail: 0 }]
+
+  test('a touch toggles once on pointerup and ignores the click that follows', () => {
+    expect(tapSequence([touchDown, touchUp, pointerClick])).toEqual([0, 1, 1])
+    expect(
+      tapSequence([
+        ['onPointerDown', { pointerType: 'pen' }],
+        ['onPointerUp', { pointerType: 'pen' }],
+        pointerClick
+      ])
+    ).toEqual([0, 1, 1])
+  })
+
+  test('a mouse toggles on click, not on pointerup', () => {
+    expect(tapSequence([mouseDown, mouseUp, pointerClick])).toEqual([0, 0, 1])
+  })
+
+  test('a tap whose click iPhone Safari dropped still lets the next tap toggle', () => {
+    expect(tapSequence([touchDown, touchUp, touchDown, touchUp])).toEqual([
+      0, 1, 1, 2
+    ])
+  })
+
+  test('a mouse click after a tap whose click was dropped still toggles', () => {
+    expect(
+      tapSequence([touchDown, touchUp, mouseDown, mouseUp, pointerClick])
+    ).toEqual([0, 1, 1, 1, 2])
+  })
+
+  test('the keyboard toggles on its first press even after a tap whose click was dropped', () => {
+    expect(tapSequence([touchDown, touchUp, keyboardClick])).toEqual([0, 1, 2])
+    expect(tapSequence([keyboardClick, keyboardClick])).toEqual([1, 2])
+  })
+
+  test('the trigger wires the tap handlers and outside taps dismiss on pointerdown, which iPhone Safari does not drop', () => {
     const source = fs.readFileSync(
       path.join(
         process.cwd(),
@@ -349,17 +406,16 @@ describe('hero connect menu', () => {
       ),
       'utf8'
     )
-    const hook = source.slice(
-      source.indexOf('const useTapToggle'),
-      source.indexOf('export const ConnectMenu')
-    )
-    expect(hook).toContain('onPointerUp')
-    expect(hook).toContain('tapped.current = true')
-    expect(hook).toMatch(/onClick[\s\S]*if \(tapped\.current\)[\s\S]*return/)
     const trigger = source.slice(
       source.indexOf('<Trigger'),
       source.indexOf('</Trigger>')
     )
     expect(trigger).toContain('{...tapToggle}')
+    expect(isTouchTap('touch')).toBe(true)
+    expect(isTouchTap('pen')).toBe(true)
+    expect(isTouchTap('mouse')).toBe(false)
+    expect(source).toContain("document.addEventListener('pointerdown'")
+    expect(source).toContain("document.removeEventListener('pointerdown'")
+    expect(source).not.toContain("'mousedown'")
   })
 })
