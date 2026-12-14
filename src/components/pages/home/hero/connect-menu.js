@@ -95,8 +95,8 @@ const useDismiss = ({ open, rootRef, close }) => {
       const action = outsideClose(rootRef.current?.contains(event.target))
       if (action) close(action)
     }
-    document.addEventListener('mousedown', onPointerDown)
-    return () => document.removeEventListener('mousedown', onPointerDown)
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => document.removeEventListener('pointerdown', onPointerDown)
   }, [open, rootRef, close])
 }
 
@@ -207,6 +207,48 @@ export const blurClose = ({ open, target, contains }) => {
 
 export const focusesTrigger = restore => Boolean(restore)
 
+export const keepFocus = event => event.preventDefault()
+
+export const toggleMenu = (open, { close, setOpen }) =>
+  open ? close({ restore: true }) : setOpen(true)
+
+const PRIMARY_BUTTON = 0
+
+const isTouchTap = event =>
+  (event.pointerType === 'touch' || event.pointerType === 'pen') &&
+  event.button === PRIMARY_BUTTON
+
+const isPointerClick = event => event.detail > 0
+
+const isInside = (box, event) =>
+  event.clientX >= box.left &&
+  event.clientX <= box.right &&
+  event.clientY >= box.top &&
+  event.clientY <= box.bottom
+
+const releasedOnPressedArea = (gesture, event) =>
+  gesture.pressBox != null && isInside(gesture.pressBox, event)
+
+export const tapToggleHandlers = (gesture, toggle) => ({
+  onPointerDown: event => {
+    gesture.tapped = false
+    gesture.pressBox = event.currentTarget.getBoundingClientRect()
+  },
+  onPointerUp: event => {
+    if (!isTouchTap(event)) return
+    gesture.tapped = true
+    if (releasedOnPressedArea(gesture, event)) toggle()
+  },
+  onClick: event => {
+    const followsTap = gesture.tapped && isPointerClick(event)
+    gesture.tapped = false
+    if (!followsTap) toggle()
+  }
+})
+
+const useTapToggle = toggle =>
+  tapToggleHandlers(useRef({ tapped: false, pressBox: null }).current, toggle)
+
 export const focusesPanel = open => Boolean(open)
 
 export const popoverControl = open => (open ? POPOVER_ID : undefined)
@@ -237,6 +279,8 @@ export const ConnectMenu = () => {
   )
 
   useDismiss({ open, rootRef, close })
+
+  const tapToggle = useTapToggle(() => toggleMenu(open, { close, setOpen }))
 
   useEffect(() => {
     if (focusesPanel(open)) {
@@ -270,7 +314,8 @@ export const ConnectMenu = () => {
         aria-haspopup='dialog'
         aria-expanded={open}
         aria-controls={popoverControl(open)}
-        onClick={() => setOpen(value => !value)}
+        onMouseDown={keepFocus}
+        {...tapToggle}
       >
         <LogoStack aria-hidden='true'>
           {TRIGGER_LOGOS.map(domain => (

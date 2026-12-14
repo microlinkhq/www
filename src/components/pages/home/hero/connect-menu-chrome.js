@@ -1,5 +1,5 @@
 import { focusRing } from 'components/elements/field-chrome'
-import { colors, shadows, space, theme, transition } from 'theme'
+import { breakpoints, colors, shadows, space, theme, transition } from 'theme'
 import { ChevronDown } from 'lucide-react'
 import styled, { css, keyframes } from 'styled-components'
 
@@ -14,7 +14,7 @@ const popIn = keyframes`
 `
 
 export const Root = styled.div`
-  ${theme({ position: 'relative', display: 'inline-flex' })};
+  ${theme({ position: ['static', 'relative'], display: 'inline-flex' })};
 `
 
 export const Trigger = styled.button`
@@ -92,7 +92,8 @@ export const Popover = styled.div`
   ${theme({
     position: 'absolute',
     top: '100%',
-    right: 0,
+    left: ['50%', 'auto'],
+    right: ['auto', 0],
     zIndex: 3,
     display: 'flex',
     flexDirection: 'column',
@@ -108,7 +109,13 @@ export const Popover = styled.div`
     textAlign: 'left'
   })};
   box-shadow: ${shadows[4]};
-  transform-origin: top right;
+  translate: -50% 0;
+  transform-origin: top center;
+
+  @media (min-width: ${breakpoints[0]}) {
+    translate: none;
+    transform-origin: top right;
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     animation: ${popIn} 160ms cubic-bezier(0.23, 1, 0.32, 1);
