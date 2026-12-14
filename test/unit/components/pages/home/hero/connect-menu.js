@@ -336,9 +336,12 @@ describe('hero connect menu', () => {
 
   const tapSequence = events => {
     let toggles = 0
-    const handlers = tapToggleHandlers({ current: false }, () => {
-      toggles += 1
-    })
+    const handlers = tapToggleHandlers(
+      { tapped: false, pressBox: null },
+      () => {
+        toggles += 1
+      }
+    )
     return events.map(([type, event]) => {
       handlers[type](event)
       return toggles
@@ -346,31 +349,32 @@ describe('hero connect menu', () => {
   }
 
   const TRIGGER_BOX = { left: 0, top: 0, right: 100, bottom: 40 }
-  const release = (pointerType, clientX = 50, clientY = 20) => [
-    'onPointerUp',
-    {
-      pointerType,
-      clientX,
-      clientY,
-      currentTarget: { getBoundingClientRect: () => TRIGGER_BOX }
-    }
+  const triggerAt = box => ({ getBoundingClientRect: () => box })
+  const press = (pointerType, box = TRIGGER_BOX) => [
+    'onPointerDown',
+    { pointerType, currentTarget: triggerAt(box) }
   ]
-  const touchDown = ['onPointerDown', { pointerType: 'touch' }]
+  const release = (
+    pointerType,
+    clientX = 50,
+    clientY = 20,
+    box = TRIGGER_BOX
+  ) => [
+    'onPointerUp',
+    { pointerType, clientX, clientY, currentTarget: triggerAt(box) }
+  ]
+  const touchDown = press('touch')
   const touchUp = release('touch')
-  const mouseDown = ['onPointerDown', { pointerType: 'mouse' }]
+  const mouseDown = press('mouse')
   const mouseUp = release('mouse')
   const pointerClick = ['onClick', { detail: 1 }]
   const keyboardClick = ['onClick', { detail: 0 }]
 
   test('a touch toggles once on pointerup and ignores the click that follows', () => {
     expect(tapSequence([touchDown, touchUp, pointerClick])).toEqual([0, 1, 1])
-    expect(
-      tapSequence([
-        ['onPointerDown', { pointerType: 'pen' }],
-        release('pen'),
-        pointerClick
-      ])
-    ).toEqual([0, 1, 1])
+    expect(tapSequence([press('pen'), release('pen'), pointerClick])).toEqual([
+      0, 1, 1
+    ])
   })
 
   test('a mouse toggles on click, not on pointerup', () => {
@@ -422,5 +426,22 @@ describe('hero connect menu', () => {
     edges.forEach(([x, y]) => {
       expect(tapSequence([touchDown, release('touch', x, y)])).toEqual([0, 1])
     })
+  })
+
+  test('a still finger toggles even when the hero entrance moves the trigger out from under it', () => {
+    const risenBox = { left: 0, top: -30, right: 100, bottom: 10 }
+    expect(
+      tapSequence([touchDown, release('touch', 50, 35, risenBox), pointerClick])
+    ).toEqual([0, 1, 1])
+    expect(
+      tapSequence([
+        press('touch', risenBox),
+        release('touch', 50, 35, TRIGGER_BOX)
+      ])
+    ).toEqual([0, 0])
+  })
+
+  test('a touch release with no press on the trigger does not toggle', () => {
+    expect(tapSequence([touchUp, pointerClick])).toEqual([0, 0])
   })
 })

@@ -217,33 +217,34 @@ const isTouchTap = pointerType =>
 
 const isPointerClick = event => event.detail > 0
 
-const releasedOverTarget = event => {
-  const box = event.currentTarget.getBoundingClientRect()
-  return (
-    event.clientX >= box.left &&
-    event.clientX <= box.right &&
-    event.clientY >= box.top &&
-    event.clientY <= box.bottom
-  )
-}
+const isInside = (box, event) =>
+  event.clientX >= box.left &&
+  event.clientX <= box.right &&
+  event.clientY >= box.top &&
+  event.clientY <= box.bottom
 
-export const tapToggleHandlers = (tapped, toggle) => ({
-  onPointerDown: () => {
-    tapped.current = false
+const releasedOnPressedArea = (gesture, event) =>
+  gesture.pressBox != null && isInside(gesture.pressBox, event)
+
+export const tapToggleHandlers = (gesture, toggle) => ({
+  onPointerDown: event => {
+    gesture.tapped = false
+    gesture.pressBox = event.currentTarget.getBoundingClientRect()
   },
   onPointerUp: event => {
     if (!isTouchTap(event.pointerType)) return
-    tapped.current = true
-    if (releasedOverTarget(event)) toggle()
+    gesture.tapped = true
+    if (releasedOnPressedArea(gesture, event)) toggle()
   },
   onClick: event => {
-    const followsTap = tapped.current && isPointerClick(event)
-    tapped.current = false
+    const followsTap = gesture.tapped && isPointerClick(event)
+    gesture.tapped = false
     if (!followsTap) toggle()
   }
 })
 
-const useTapToggle = toggle => tapToggleHandlers(useRef(false), toggle)
+const useTapToggle = toggle =>
+  tapToggleHandlers(useRef({ tapped: false, pressBox: null }).current, toggle)
 
 export const focusesPanel = open => Boolean(open)
 
