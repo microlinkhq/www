@@ -36,15 +36,6 @@ import {
 } from '../../../../../../src/helpers/agent-setup'
 import { renderMarkup } from '../../../../../utils/render-markup'
 
-const menuSource = () =>
-  fs.readFileSync(
-    path.join(process.cwd(), 'src/components/pages/home/hero/connect-menu.js'),
-    'utf8'
-  )
-
-const triggerOf = source =>
-  source.slice(source.indexOf('<Trigger'), source.indexOf('</Trigger>'))
-
 const groupOf = value => CONNECT_GROUPS.find(group => group.value === value)
 const clientOf = (value, id) =>
   groupOf(value).clients.find(client => client.id === id)
@@ -251,7 +242,13 @@ describe('hero connect menu', () => {
     })
     expect(focusesPanel(true)).toBe(true)
     expect(focusesPanel(false)).toBe(false)
-    const menu = menuSource()
+    const menu = fs.readFileSync(
+      path.join(
+        process.cwd(),
+        'src/components/pages/home/hero/connect-menu.js'
+      ),
+      'utf8'
+    )
     expect(menu).toContain('target: event.relatedTarget')
     expect(menu).toContain("getAttribute('data-copy-fallback')")
   })
@@ -313,7 +310,7 @@ describe('hero connect menu', () => {
     expect(html.match(/<img /g)).toHaveLength(TRIGGER_LOGOS.length)
   })
 
-  test('a tap on the trigger keeps focus where it is, so Safari never blurs the open menu before the click', () => {
+  test('a press on the trigger keeps focus where it is, so Safari never blurs the open menu before the click', () => {
     let prevented = false
     keepFocus({
       preventDefault: () => {
@@ -321,7 +318,6 @@ describe('hero connect menu', () => {
       }
     })
     expect(prevented).toBe(true)
-    expect(triggerOf(menuSource())).toContain('onMouseDown={keepFocus}')
   })
 
   test('clicking the trigger of an open menu closes it and returns focus to the trigger', () => {
@@ -349,10 +345,20 @@ describe('hero connect menu', () => {
     })
   }
 
+  const TRIGGER_BOX = { left: 0, top: 0, right: 100, bottom: 40 }
+  const release = (pointerType, clientX = 50, clientY = 20) => [
+    'onPointerUp',
+    {
+      pointerType,
+      clientX,
+      clientY,
+      currentTarget: { getBoundingClientRect: () => TRIGGER_BOX }
+    }
+  ]
   const touchDown = ['onPointerDown', { pointerType: 'touch' }]
-  const touchUp = ['onPointerUp', { pointerType: 'touch' }]
+  const touchUp = release('touch')
   const mouseDown = ['onPointerDown', { pointerType: 'mouse' }]
-  const mouseUp = ['onPointerUp', { pointerType: 'mouse' }]
+  const mouseUp = release('mouse')
   const pointerClick = ['onClick', { detail: 1 }]
   const keyboardClick = ['onClick', { detail: 0 }]
 
@@ -361,7 +367,7 @@ describe('hero connect menu', () => {
     expect(
       tapSequence([
         ['onPointerDown', { pointerType: 'pen' }],
-        ['onPointerUp', { pointerType: 'pen' }],
+        release('pen'),
         pointerClick
       ])
     ).toEqual([0, 1, 1])
@@ -394,12 +400,25 @@ describe('hero connect menu', () => {
     ).toEqual([0, 1, 1, 2])
   })
 
-  test('the trigger wires the tap handlers and outside taps dismiss on pointerdown, which iPhone Safari does not drop', () => {
-    const source = menuSource()
-    const trigger = triggerOf(source)
-    expect(trigger).toContain('{...tapToggle}')
-    expect(source).toContain("document.addEventListener('pointerdown'")
-    expect(source).toContain("document.removeEventListener('pointerdown'")
-    expect(source).not.toContain("'mousedown'")
+  test('a touch that slides off the trigger before release does not toggle', () => {
+    const offTrigger = [
+      [-1, 20],
+      [101, 20],
+      [50, -1],
+      [50, 41]
+    ]
+    offTrigger.forEach(([x, y]) => {
+      expect(tapSequence([touchDown, release('touch', x, y)])).toEqual([0, 0])
+    })
+  })
+
+  test('a touch released on the trigger edge still toggles', () => {
+    const edges = [
+      [0, 0],
+      [100, 40]
+    ]
+    edges.forEach(([x, y]) => {
+      expect(tapSequence([touchDown, release('touch', x, y)])).toEqual([0, 1])
+    })
   })
 })

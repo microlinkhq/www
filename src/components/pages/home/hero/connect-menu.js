@@ -217,12 +217,22 @@ const isTouchTap = pointerType =>
 
 const isPointerClick = event => event.detail > 0
 
+const releasedOverTarget = event => {
+  const box = event.currentTarget.getBoundingClientRect()
+  return (
+    event.clientX >= box.left &&
+    event.clientX <= box.right &&
+    event.clientY >= box.top &&
+    event.clientY <= box.bottom
+  )
+}
+
 export const tapToggleHandlers = (tapped, toggle) => ({
   onPointerDown: () => {
     tapped.current = false
   },
   onPointerUp: event => {
-    if (!isTouchTap(event.pointerType)) return
+    if (!isTouchTap(event.pointerType) || !releasedOverTarget(event)) return
     tapped.current = true
     toggle()
   },
