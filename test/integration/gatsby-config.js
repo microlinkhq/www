@@ -44,9 +44,10 @@ describe('gatsby-config filesystem sources', () => {
     )
   })
 
-  test('the rest of data/ stays sourced', () => {
-    expect(isSourced(path.join(DATA, 'authors.yaml'))).toBe(true)
-    expect(isSourced(path.join(DATA, 'skills.json'))).toBe(true)
+  test('the data/ files read through GraphQL stay sourced', () => {
+    for (const file of ['authors.yaml', 'oss.json', 'healthcheck.json']) {
+      expect(isSourced(path.join(DATA, file))).toBe(true)
+    }
   })
 
   test('every file has one filesystem source, so File node ids never collide', () => {
