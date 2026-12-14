@@ -232,9 +232,9 @@ export const tapToggleHandlers = (tapped, toggle) => ({
     tapped.current = false
   },
   onPointerUp: event => {
-    if (!isTouchTap(event.pointerType) || !releasedOverTarget(event)) return
+    if (!isTouchTap(event.pointerType)) return
     tapped.current = true
-    toggle()
+    if (releasedOverTarget(event)) toggle()
   },
   onClick: event => {
     const followsTap = tapped.current && isPointerClick(event)

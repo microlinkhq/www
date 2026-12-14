@@ -400,7 +400,7 @@ describe('hero connect menu', () => {
     ).toEqual([0, 1, 1, 2])
   })
 
-  test('a touch that slides off the trigger before release does not toggle', () => {
+  test('a touch that slides off the trigger before release does not toggle, even when the click still lands on it', () => {
     const offTrigger = [
       [-1, 20],
       [101, 20],
@@ -408,7 +408,9 @@ describe('hero connect menu', () => {
       [50, 41]
     ]
     offTrigger.forEach(([x, y]) => {
-      expect(tapSequence([touchDown, release('touch', x, y)])).toEqual([0, 0])
+      expect(
+        tapSequence([touchDown, release('touch', x, y), pointerClick])
+      ).toEqual([0, 0, 0])
     })
   })
 
