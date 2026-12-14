@@ -13,10 +13,12 @@ import {
   focusesPanel,
   focusesTrigger,
   hideFailedLogo,
+  keepFocus,
   listenWhileOpen,
   logoSrc,
   outsideClose,
-  popoverControl
+  popoverControl,
+  triggerAction
 } from '../../../../../../src/components/pages/home/hero/connect-menu'
 import {
   CODING_AGENT_PROMPTS,
@@ -305,5 +307,33 @@ describe('hero connect menu', () => {
     expect(html).not.toContain('role="dialog"')
     expect(html).not.toContain('aria-controls')
     expect(html.match(/<img /g)).toHaveLength(TRIGGER_LOGOS.length)
+  })
+
+  test('a tap on the trigger keeps focus where it is, so Safari never blurs the open menu before the click', () => {
+    let prevented = false
+    keepFocus({
+      preventDefault: () => {
+        prevented = true
+      }
+    })
+    expect(prevented).toBe(true)
+    const source = fs.readFileSync(
+      path.join(
+        process.cwd(),
+        'src/components/pages/home/hero/connect-menu.js'
+      ),
+      'utf8'
+    )
+    const trigger = source.slice(
+      source.indexOf('<Trigger'),
+      source.indexOf('</Trigger>')
+    )
+    expect(trigger).toContain('onMouseDown={keepFocus}')
+    expect(trigger).not.toContain('setOpen(value => !value)')
+  })
+
+  test('clicking the trigger of an open menu closes it and returns focus to the trigger', () => {
+    expect(triggerAction(true)).toEqual({ restore: true })
+    expect(triggerAction(false)).toBe(null)
   })
 })

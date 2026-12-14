@@ -207,6 +207,10 @@ export const blurClose = ({ open, target, contains }) => {
 
 export const focusesTrigger = restore => Boolean(restore)
 
+export const keepFocus = event => event.preventDefault()
+
+export const triggerAction = open => (open ? { restore: true } : null)
+
 export const focusesPanel = open => Boolean(open)
 
 export const popoverControl = open => (open ? POPOVER_ID : undefined)
@@ -270,7 +274,12 @@ export const ConnectMenu = () => {
         aria-haspopup='dialog'
         aria-expanded={open}
         aria-controls={popoverControl(open)}
-        onClick={() => setOpen(value => !value)}
+        onMouseDown={keepFocus}
+        onClick={() => {
+          const action = triggerAction(open)
+          if (action) close(action)
+          else setOpen(true)
+        }}
       >
         <LogoStack aria-hidden='true'>
           {TRIGGER_LOGOS.map(domain => (
