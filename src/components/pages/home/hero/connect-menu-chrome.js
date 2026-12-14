@@ -14,7 +14,7 @@ const popIn = keyframes`
 `
 
 export const Root = styled.div`
-  ${theme({ position: 'relative', display: 'inline-flex' })};
+  ${theme({ position: ['static', 'relative'], display: 'inline-flex' })};
 `
 
 export const Trigger = styled.button`

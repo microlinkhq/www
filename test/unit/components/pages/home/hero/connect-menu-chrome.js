@@ -3,16 +3,19 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { ServerStyleSheet, ThemeProvider } from 'styled-components'
 import { describe, expect, test } from 'vitest'
 
-import { Popover } from '../../../../../../src/components/pages/home/hero/connect-menu-chrome'
+import {
+  Popover,
+  Root
+} from '../../../../../../src/components/pages/home/hero/connect-menu-chrome'
 import themeSpec, { breakpoints } from '../../../../../../src/theme'
 
-const popoverCss = () => {
+const cssOf = Component => {
   const sheet = new ServerStyleSheet()
   try {
     renderToStaticMarkup(
       sheet.collectStyles(
         <ThemeProvider theme={themeSpec}>
-          <Popover />
+          <Component />
         </ThemeProvider>
       )
     )
@@ -31,8 +34,16 @@ const mediaBlocks = (css, minWidth) => {
     .join('')
 }
 
+const popoverCss = () => cssOf(Popover)
+
 describe('hero connect popover placement', () => {
-  test('centers under the trigger on phones, so a wrapped trigger never pushes it off the left edge', () => {
+  test('anchors to the whole button row on phones, so it centers on the page whether the buttons wrap or not', () => {
+    const css = cssOf(Root)
+    expect(css.slice(0, css.indexOf('@media'))).toContain('position:static')
+    expect(mediaBlocks(css, breakpoints[0])).toContain('position:relative')
+  })
+
+  test('centers on the button row on phones, so it never runs off either edge', () => {
     const css = popoverCss()
     const base = css.slice(0, css.indexOf('@media'))
     expect(base).toContain('left:50%')
