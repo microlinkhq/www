@@ -13,6 +13,7 @@ import {
   focusesPanel,
   focusesTrigger,
   hideFailedLogo,
+  isTouchTap,
   keepFocus,
   listenWhileOpen,
   logoSrc,
@@ -335,5 +336,30 @@ describe('hero connect menu', () => {
   test('clicking the trigger of an open menu closes it and returns focus to the trigger', () => {
     expect(triggerAction(true)).toEqual({ restore: true })
     expect(triggerAction(false)).toBe(null)
+  })
+
+  test('a touch toggles on pointerup, so iPhone Safari swallowing the click while the demo animates cannot eat the tap', () => {
+    expect(isTouchTap('touch')).toBe(true)
+    expect(isTouchTap('pen')).toBe(true)
+    expect(isTouchTap('mouse')).toBe(false)
+    const source = fs.readFileSync(
+      path.join(
+        process.cwd(),
+        'src/components/pages/home/hero/connect-menu.js'
+      ),
+      'utf8'
+    )
+    const hook = source.slice(
+      source.indexOf('const useTapToggle'),
+      source.indexOf('export const ConnectMenu')
+    )
+    expect(hook).toContain('onPointerUp')
+    expect(hook).toContain('tapped.current = true')
+    expect(hook).toMatch(/onClick[\s\S]*if \(tapped\.current\)[\s\S]*return/)
+    const trigger = source.slice(
+      source.indexOf('<Trigger'),
+      source.indexOf('</Trigger>')
+    )
+    expect(trigger).toContain('{...tapToggle}')
   })
 })

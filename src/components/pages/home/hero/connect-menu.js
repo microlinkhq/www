@@ -211,6 +211,30 @@ export const keepFocus = event => event.preventDefault()
 
 export const triggerAction = open => (open ? { restore: true } : null)
 
+export const isTouchTap = pointerType =>
+  pointerType === 'touch' || pointerType === 'pen'
+
+const useTapToggle = toggle => {
+  const tapped = useRef(false)
+  return {
+    onPointerDown: () => {
+      tapped.current = false
+    },
+    onPointerUp: event => {
+      if (!isTouchTap(event.pointerType)) return
+      tapped.current = true
+      toggle()
+    },
+    onClick: () => {
+      if (tapped.current) {
+        tapped.current = false
+        return
+      }
+      toggle()
+    }
+  }
+}
+
 export const focusesPanel = open => Boolean(open)
 
 export const popoverControl = open => (open ? POPOVER_ID : undefined)
@@ -241,6 +265,12 @@ export const ConnectMenu = () => {
   )
 
   useDismiss({ open, rootRef, close })
+
+  const tapToggle = useTapToggle(() => {
+    const action = triggerAction(open)
+    if (action) close(action)
+    else setOpen(true)
+  })
 
   useEffect(() => {
     if (focusesPanel(open)) {
@@ -275,11 +305,7 @@ export const ConnectMenu = () => {
         aria-expanded={open}
         aria-controls={popoverControl(open)}
         onMouseDown={keepFocus}
-        onClick={() => {
-          const action = triggerAction(open)
-          if (action) close(action)
-          else setOpen(true)
-        }}
+        {...tapToggle}
       >
         <LogoStack aria-hidden='true'>
           {TRIGGER_LOGOS.map(domain => (
