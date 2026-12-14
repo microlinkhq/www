@@ -80,7 +80,8 @@ module.exports = {
       resolve: 'gatsby-source-filesystem',
       options: {
         name: 'data',
-        path: path.join(__dirname, 'data')
+        path: path.join(__dirname, 'data'),
+        ignore: ['**/skills-repo/**', '**/skills-content/**']
       }
     },
     !isDev && {
