@@ -398,6 +398,12 @@ describe('hero connect menu', () => {
     expect(tapSequence([keyboardClick, keyboardClick])).toEqual([1, 2])
   })
 
+  test('a click with no pointerdown before it, as assistive tech sends, toggles after a completed tap', () => {
+    expect(
+      tapSequence([touchDown, touchUp, pointerClick, pointerClick])
+    ).toEqual([0, 1, 1, 2])
+  })
+
   test('the trigger wires the tap handlers and outside taps dismiss on pointerdown, which iPhone Safari does not drop', () => {
     const source = fs.readFileSync(
       path.join(
