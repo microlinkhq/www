@@ -24,8 +24,12 @@ const sourcesFor = file =>
     file.startsWith(options.path + path.sep)
   )
 
-const isSourced = file =>
-  sourcesFor(file).some(({ options }) => !anymatch(options.ignore || [], file))
+const sourcing = file =>
+  sourcesFor(file).filter(
+    ({ options }) => !anymatch(options.ignore || [], file)
+  )
+
+const isSourced = file => sourcing(file).length > 0
 
 describe('gatsby-config filesystem sources', () => {
   test('the skills repo clone is never sourced, so its markdown is not compiled as MDX', () => {
@@ -43,5 +47,14 @@ describe('gatsby-config filesystem sources', () => {
   test('the rest of data/ stays sourced', () => {
     expect(isSourced(path.join(DATA, 'authors.yaml'))).toBe(true)
     expect(isSourced(path.join(DATA, 'skills.json'))).toBe(true)
+  })
+
+  test('every file has one filesystem source, so File node ids never collide', () => {
+    for (const { options } of filesystemSources) {
+      const file = path.join(options.path, 'page.md')
+      expect(sourcing(file).map(source => source.options.name)).toEqual([
+        options.name
+      ])
+    }
   })
 })
