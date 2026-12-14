@@ -321,9 +321,7 @@ describe('hero connect menu', () => {
       }
     })
     expect(prevented).toBe(true)
-    const source = menuSource()
-    const trigger = triggerOf(source)
-    expect(trigger).toContain('onMouseDown={keepFocus}')
+    expect(triggerOf(menuSource())).toContain('onMouseDown={keepFocus}')
   })
 
   test('clicking the trigger of an open menu closes it and returns focus to the trigger', () => {
