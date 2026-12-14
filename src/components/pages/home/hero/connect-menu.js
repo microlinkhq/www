@@ -212,7 +212,7 @@ export const keepFocus = event => event.preventDefault()
 export const toggleMenu = (open, { close, setOpen }) =>
   open ? close({ restore: true }) : setOpen(true)
 
-export const isTouchTap = pointerType =>
+const isTouchTap = pointerType =>
   pointerType === 'touch' || pointerType === 'pen'
 
 const isPointerClick = event => event.detail > 0

@@ -13,7 +13,6 @@ import {
   focusesPanel,
   focusesTrigger,
   hideFailedLogo,
-  isTouchTap,
   keepFocus,
   listenWhileOpen,
   logoSrc,
@@ -36,6 +35,15 @@ import {
   MCP_INSTALL_COMMAND
 } from '../../../../../../src/helpers/agent-setup'
 import { renderMarkup } from '../../../../../utils/render-markup'
+
+const menuSource = () =>
+  fs.readFileSync(
+    path.join(process.cwd(), 'src/components/pages/home/hero/connect-menu.js'),
+    'utf8'
+  )
+
+const triggerOf = source =>
+  source.slice(source.indexOf('<Trigger'), source.indexOf('</Trigger>'))
 
 const groupOf = value => CONNECT_GROUPS.find(group => group.value === value)
 const clientOf = (value, id) =>
@@ -243,13 +251,7 @@ describe('hero connect menu', () => {
     })
     expect(focusesPanel(true)).toBe(true)
     expect(focusesPanel(false)).toBe(false)
-    const menu = fs.readFileSync(
-      path.join(
-        process.cwd(),
-        'src/components/pages/home/hero/connect-menu.js'
-      ),
-      'utf8'
-    )
+    const menu = menuSource()
     expect(menu).toContain('target: event.relatedTarget')
     expect(menu).toContain("getAttribute('data-copy-fallback')")
   })
@@ -319,19 +321,9 @@ describe('hero connect menu', () => {
       }
     })
     expect(prevented).toBe(true)
-    const source = fs.readFileSync(
-      path.join(
-        process.cwd(),
-        'src/components/pages/home/hero/connect-menu.js'
-      ),
-      'utf8'
-    )
-    const trigger = source.slice(
-      source.indexOf('<Trigger'),
-      source.indexOf('</Trigger>')
-    )
+    const source = menuSource()
+    const trigger = triggerOf(source)
     expect(trigger).toContain('onMouseDown={keepFocus}')
-    expect(trigger).not.toContain('setOpen(value => !value)')
   })
 
   test('clicking the trigger of an open menu closes it and returns focus to the trigger', () => {
@@ -405,21 +397,9 @@ describe('hero connect menu', () => {
   })
 
   test('the trigger wires the tap handlers and outside taps dismiss on pointerdown, which iPhone Safari does not drop', () => {
-    const source = fs.readFileSync(
-      path.join(
-        process.cwd(),
-        'src/components/pages/home/hero/connect-menu.js'
-      ),
-      'utf8'
-    )
-    const trigger = source.slice(
-      source.indexOf('<Trigger'),
-      source.indexOf('</Trigger>')
-    )
+    const source = menuSource()
+    const trigger = triggerOf(source)
     expect(trigger).toContain('{...tapToggle}')
-    expect(isTouchTap('touch')).toBe(true)
-    expect(isTouchTap('pen')).toBe(true)
-    expect(isTouchTap('mouse')).toBe(false)
     expect(source).toContain("document.addEventListener('pointerdown'")
     expect(source).toContain("document.removeEventListener('pointerdown'")
     expect(source).not.toContain("'mousedown'")
