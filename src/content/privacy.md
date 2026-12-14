@@ -16,6 +16,8 @@ Microlink respects your privacy regarding any information we may collect from yo
 
 **When you consume our API**: Similar to data collected for website analytics purposes, we do the same in our API to detect errors or improve response timing. We keep these API request logs for 15 days, then delete them.
 
+**When you connect an AI app**: If you connect Microlink to an AI app such as Claude or ChatGPT at `mcp.microlink.io`, we store the connection: your account ID, the app's name and address, when you connected it and when it was last used. The tokens we issue are stored only as hashes, and access tokens expire after one hour. A connection ends after 90 days without use, after one year in any case, or as soon as you disconnect it. Each tool call the app makes is a request to our API, with your account ID, the app, the tool, its status and its duration logged as described above. The app sends us the URLs and options of each call; what it does with the results is covered by that app's own privacy policy. You can see and disconnect every connected app from **Settings → Connected apps** in the dashboard.
+
 ## Cookies and analytics
 
 We use Google Analytics to understand how our website is used: which pages matter, where things break, and what to build next. We use this data for one purpose: iterating on the platform to make it better.
