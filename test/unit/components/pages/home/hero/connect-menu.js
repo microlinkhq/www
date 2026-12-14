@@ -358,10 +358,11 @@ describe('hero connect menu', () => {
     pointerType,
     clientX = 50,
     clientY = 20,
-    box = TRIGGER_BOX
+    box = TRIGGER_BOX,
+    button = 0
   ) => [
     'onPointerUp',
-    { pointerType, clientX, clientY, currentTarget: triggerAt(box) }
+    { pointerType, button, clientX, clientY, currentTarget: triggerAt(box) }
   ]
   const touchDown = press('touch')
   const touchUp = release('touch')
@@ -443,5 +444,15 @@ describe('hero connect menu', () => {
 
   test('a touch release with no press on the trigger does not toggle', () => {
     expect(tapSequence([touchUp, pointerClick])).toEqual([0, 0])
+  })
+
+  test('a hovering pen pressing its barrel button or eraser does not toggle', () => {
+    const PEN_BARREL_BUTTON = 2
+    const PEN_ERASER_BUTTON = 5
+    ;[PEN_BARREL_BUTTON, PEN_ERASER_BUTTON].forEach(button => {
+      expect(
+        tapSequence([press('pen'), release('pen', 50, 20, TRIGGER_BOX, button)])
+      ).toEqual([0, 0])
+    })
   })
 })

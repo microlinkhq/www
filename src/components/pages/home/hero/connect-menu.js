@@ -212,8 +212,11 @@ export const keepFocus = event => event.preventDefault()
 export const toggleMenu = (open, { close, setOpen }) =>
   open ? close({ restore: true }) : setOpen(true)
 
-const isTouchTap = pointerType =>
-  pointerType === 'touch' || pointerType === 'pen'
+const PRIMARY_BUTTON = 0
+
+const isTouchTap = event =>
+  (event.pointerType === 'touch' || event.pointerType === 'pen') &&
+  event.button === PRIMARY_BUTTON
 
 const isPointerClick = event => event.detail > 0
 
@@ -232,7 +235,7 @@ export const tapToggleHandlers = (gesture, toggle) => ({
     gesture.pressBox = event.currentTarget.getBoundingClientRect()
   },
   onPointerUp: event => {
-    if (!isTouchTap(event.pointerType)) return
+    if (!isTouchTap(event)) return
     gesture.tapped = true
     if (releasedOnPressedArea(gesture, event)) toggle()
   },
