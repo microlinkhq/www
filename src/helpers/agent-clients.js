@@ -18,7 +18,7 @@ export const VERIFY_URL = 'https://microlink.io'
 
 export const VERIFY_PROMPT = `Take a screenshot of ${VERIFY_URL}`
 
-const code = text => `\`${text}\``
+const code = text => ({ code: text })
 
 export const AGENT_CLIENTS = [
   {

@@ -1,37 +1,28 @@
 import React from 'react'
 import { describe, expect, test } from 'vitest'
 
-import CodeCopy from '../../../../../src/components/elements/Codecopy'
 import { CopyField } from '../../../../../src/components/pages/integrations/copy-field'
+import { renderMarkup } from '../../../../utils/render-markup'
 
-const elementsOf = element =>
-  React.isValidElement(element)
-    ? [
-        element,
-        ...React.Children.toArray(element.props.children).flatMap(elementsOf)
-      ]
-    : []
-
-describe('agents copy field', () => {
-  test('only a click on the copy button counts as a copy', () => {
-    const onCopy = () => {}
-    const tracked = elementsOf(
-      CopyField({ label: 'server URL', value: 'https://x.io', onCopy })
-    ).filter(element => element.props.onClickCapture)
-    expect(tracked).toHaveLength(1)
-    expect(tracked[0].props.onClickCapture).toBe(onCopy)
-    expect(elementsOf(tracked[0]).map(element => element.type)).toContain(
-      CodeCopy
+describe('integrations copy field', () => {
+  test('the whole field is one button that names what it copies', () => {
+    const html = renderMarkup(
+      <CopyField label='Microlink setup prompt' value='Set up Microlink' />
     )
+    expect(html.match(/<button[\s>]/g)).toHaveLength(1)
+    expect(html).toContain('type="button"')
+    expect(html).toContain('aria-label="Copy Microlink setup prompt"')
+    expect(html).toContain('>Set up Microlink</code>')
+    expect(html).toContain('lucide-copy')
+    expect(html).not.toMatch(/>Copy(ied)?</)
+    expect(html).not.toContain('disabled')
   })
 
-  test('the copy button copies the exact value the field shows', () => {
-    const elements = elementsOf(
-      CopyField({ label: 'server URL', value: 'https://x.io', onCopy () {} })
+  test('the copied announcement lives outside the button, in a polite live region', () => {
+    const html = renderMarkup(<CopyField label='x' value='y' />)
+    expect(html.indexOf('role="status"')).toBeGreaterThan(
+      html.indexOf('</button>')
     )
-    const copy = elements.find(element => element.type === CodeCopy)
-    const shown = elements.find(element => element.props.as === 'code')
-    expect(copy.props.text).toBe('https://x.io')
-    expect(shown.props.children).toBe('https://x.io')
+    expect(html).toContain('aria-live="polite"')
   })
 })

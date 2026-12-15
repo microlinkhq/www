@@ -59,7 +59,11 @@ describe.each(AGENT_CLIENTS)('$label integration page', client => {
     expect(hero).toContain(
       `>Set up Microlink from microlink.io/integrations/${client.id}</code>`
     )
-    expect(hero).not.toMatch(/<a |<button(?![^>]*codecopy)/)
+    expect(hero).not.toMatch(/<a /)
+    expect(hero.match(/<button[\s>]/g)).toHaveLength(1)
+    expect(hero).toContain(
+      `aria-label="Copy Microlink setup prompt for ${client.label}"`
+    )
   })
 
   test('the agent block renders the agent copy for this page inside a terminal', () => {

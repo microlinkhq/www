@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
-import { agentCopy } from '../../../src/helpers/agent-copy'
+import { agentCopy, blockText } from '../../../src/helpers/agent-copy'
 import { AGENT_CLIENTS, clientById } from '../../../src/helpers/agent-clients'
 import {
   BEFORE_CONNECTING,
@@ -13,8 +13,7 @@ import {
 
 const URL_OF = id => `https://microlink.io/integrations/${id}`
 const PARAGRAPH = '\n\n'
-const unbold = text => text.replace(/\*\*/g, '')
-const isCode = block => /^`[^`]+`$/.test(block)
+const isCode = block => Boolean(block.code)
 
 const copyFor = client =>
   agentCopy({ clients: [client], url: URL_OF(client.id) })
@@ -50,9 +49,12 @@ describe('agent copy', () => {
       const copy = copyFor(client)
       const blocks = setupOf(copy).trim().replace(/^1\. /, '').split(PARAGRAPH)
       expect(blocks.slice(0, client.agent.length)).toEqual(
-        client.agent.map(unbold)
+        client.agent.map(blockText)
       )
-      blocks.filter(isCode).forEach(block => expect(block).not.toMatch(/\s{2}/))
+      client.agent.filter(isCode).forEach(({ code }) => {
+        expect(blocks).toContain(code)
+        expect(code).not.toMatch(/`/)
+      })
       expect(copy).not.toContain('**')
       expect(copy).not.toContain('Any other MCP client')
       expect(copy).toContain(
@@ -85,7 +87,7 @@ describe('agent copy', () => {
       '\n- Any other MCP client: add https://mcp.microlink.io'
     )
     expect(copy).toContain(
-      '`codex mcp add microlink --url https://mcp.microlink.io`'
+      'Run: codex mcp add microlink --url https://mcp.microlink.io'
     )
   })
 

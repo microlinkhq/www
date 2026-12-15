@@ -8,13 +8,13 @@ Set it up:
 
 1. If you can run shell commands (you are Claude Code), run
 
-`claude mcp add --scope user --transport http microlink https://mcp.microlink.io`
+claude mcp add --scope user --transport http microlink https://mcp.microlink.io
 
 then ask the person to run `/mcp`, pick microlink and sign in to Microlink. If you are claude.ai, Claude Desktop or a Claude mobile app, you cannot add a connector to yourself.
 
 Reply with this link and ask the person to open it, press Add, then Connect, and sign in to Microlink:
 
-`https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Microlink&connectorUrl=https%3A%2F%2Fmcp.microlink.io`
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Microlink&connectorUrl=https%3A%2F%2Fmcp.microlink.io
 
 Claude Desktop and the Claude mobile apps use the connectors of your Claude account, so one setup covers them too. The Claude Free plan allows one custom connector. Team and Enterprise workspaces need an owner to add it.
 

@@ -1,13 +1,14 @@
 import { describe, expect, test } from 'vitest'
 
 import { AGENT_CLIENTS, clientById } from '../../../src/helpers/agent-clients'
+import { blockText } from '../../../src/helpers/agent-copy'
 import { MCP_SERVER_URL } from '../../../src/helpers/agent-setup'
 
-const agentText = id => clientById(id).agent.join(' ')
+const agentText = id => clientById(id).agent.map(blockText).join(' ')
 
 describe('agent client setup steps', () => {
   test('a Claude agent replies with the Add custom connector link prefilled with the Microlink server', () => {
-    const [link] = agentText('claude').match(/https:\/\/claude\.ai\/[^`\s]+/)
+    const [link] = agentText('claude').match(/https:\/\/claude\.ai\/\S+/)
     const url = new URL(link)
     expect(url.origin + url.pathname).toBe(
       'https://claude.ai/customize/connectors'
@@ -26,13 +27,13 @@ describe('agent client setup steps', () => {
       )
     })
     ;['chatgpt', 'grok'].forEach(id => {
-      expect(agentText(id), id).toContain(`\`${MCP_SERVER_URL}\``)
+      expect(clientById(id).agent, id).toContainEqual({ code: MCP_SERVER_URL })
     })
   })
 
   test('the Claude page also serves Claude Code, which runs the command itself', () => {
     expect(agentText('claude')).toContain(
-      'If you can run shell commands (you are Claude Code), run `claude mcp add --scope user --transport http microlink https://mcp.microlink.io`'
+      'If you can run shell commands (you are Claude Code), run claude mcp add --scope user --transport http microlink https://mcp.microlink.io'
     )
     expect(agentText('claude').indexOf('claude mcp add')).toBeLessThan(
       agentText('claude').indexOf('https://claude.ai/customize/connectors')
@@ -41,16 +42,16 @@ describe('agent client setup steps', () => {
 
   test('coding agents run the one command that adds the remote server', () => {
     expect(agentText('claude-code')).toContain(
-      '`claude mcp add --scope user --transport http microlink https://mcp.microlink.io`'
+      'claude mcp add --scope user --transport http microlink https://mcp.microlink.io'
     )
     expect(agentText('codex')).toContain(
-      '`codex mcp add microlink --url https://mcp.microlink.io`'
+      'codex mcp add microlink --url https://mcp.microlink.io'
     )
     expect(agentText('gemini-cli')).toContain(
-      '`gemini mcp add --scope user --transport http microlink https://mcp.microlink.io`'
+      'gemini mcp add --scope user --transport http microlink https://mcp.microlink.io'
     )
     expect(agentText('vscode')).toContain(
-      `\`code --add-mcp '{"name":"microlink","type":"http","url":"${MCP_SERVER_URL}"}'\``
+      `code --add-mcp '{"name":"microlink","type":"http","url":"${MCP_SERVER_URL}"}'`
     )
   })
 

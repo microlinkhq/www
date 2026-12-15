@@ -63,7 +63,7 @@ describe('integrations hub page', () => {
 
   test('the hero hands out the minimal setup prompt, with no technical detail', () => {
     const markup = pageMarkup()
-    expect(markup).toContain('aria-label="Microlink setup prompt"')
+    expect(markup).toContain('aria-label="Copy Microlink setup prompt"')
     expect(markup).toContain(
       '>Set up Microlink from microlink.io/integrations</code>'
     )

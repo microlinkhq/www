@@ -14,8 +14,10 @@ const PARAGRAPH = '\n\n'
 
 const unbold = text => text.replace(/\*\*/g, '')
 
+export const blockText = block => (block.code ? block.code : unbold(block))
+
 const clientBlocks = client => {
-  const blocks = client.agent.map(unbold)
+  const blocks = client.agent.map(blockText)
   return client.notes.length
     ? [...blocks, client.notes.map(unbold).join(' ')]
     : blocks
