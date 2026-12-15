@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 
 import {
   NAVIGATION_SECTIONS,
+  agentsMatcher,
   getToolbarSectionFromPathname,
   withGroupItems
 } from '../../../../../src/components/patterns/Toolbar/ToolbarLinks'
@@ -72,7 +73,7 @@ describe('toolbar grouped sections', () => {
 
   test('integrations are things you add to your own stack, by audience', () => {
     expect(labelsOf(groupOf('Tools', 'Integrations').items)).toEqual([
-      'MCP',
+      'Agents',
       'SDK',
       'CLI',
       'n8n',
@@ -160,7 +161,7 @@ describe('toolbar grouped sections', () => {
     ['/tools/website-screenshot/bulk', 'Tools'],
     ['/tools/website-screenshot/mobile', 'Tools'],
     ['/editor', 'Tools'],
-    ['/integrations/mcp', 'Tools'],
+    ['/integrations', 'Tools'],
     ['/extensions', 'Tools'],
     ['/tools', 'Tools'],
     ['/screenshot', 'Products'],
@@ -180,5 +181,29 @@ describe('toolbar grouped sections', () => {
     ['https://unavatar.io', '']
   ])('maps %s to the %s section', (pathname, section) => {
     expect(getToolbarSectionFromPathname(pathname)).toBe(section)
+  })
+})
+
+describe('agents nav item', () => {
+  test('uses the agents matcher', () => {
+    const agents = groupOf('Tools', 'Integrations').items.find(
+      ({ label }) => label === 'Agents'
+    )
+    expect(agents.actively).toBe(agentsMatcher)
+  })
+
+  test.each([
+    ['/integrations', true],
+    ['/integrations/', true],
+    ['/integrations/claude', true],
+    ['/integrations/gemini-cli/', true],
+    ['/integrations/sdk', false],
+    ['/integrations/cli', false],
+    ['/integrations/n8n', false],
+    ['/integrations/builder', false],
+    ['/integrations-x', false],
+    ['/', false]
+  ])('%s is active: %s', (pathname, active) => {
+    expect(agentsMatcher({ location: { pathname } })).toBe(active)
   })
 })

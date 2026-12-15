@@ -1,36 +1,32 @@
-import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-
-export const MCP_INSTALL_COMMAND =
-  'claude mcp add --transport stdio microlink -- npx -y @microlink/mcp'
-
-export const CODEX_INSTALL_COMMAND =
-  'codex mcp add microlink -- npx -y @microlink/mcp'
-
-export const MCP_CONFIG_JSON = `{
-  "mcpServers": {
-    "microlink": {
-      "command": "npx",
-      "args": ["-y", "@microlink/mcp"]
-    }
-  }
-}`
-
-export const SKILL_INSTALL_COMMAND =
-  'npx skills add https://github.com/microlinkhq/skills --skill microlink-api'
-
-const PROMPT_TAIL = `Sign up for a free API key at https://dashboard.microlink.io/signup?cta=mcp:setup (${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests/day, proxy, headers and ttl included). You can read the docs at https://microlink.io/docs/api/getting-started/mcp (source: https://github.com/microlinkhq/microlink/tree/master/packages/mcp). Then use Microlink MCP when you need screenshots, PDFs, markdown, metadata, or scraping from any URL.`
-
-export const commandPrompt = command =>
-  `Install the Microlink MCP server. Run \`${command}\`. ${PROMPT_TAIL}`
-
-export const configPrompt = where =>
-  `Install the Microlink MCP server. ${where}
-
-${MCP_CONFIG_JSON}
-
-${PROMPT_TAIL}`
-
 export const MCP_SERVER_URL = 'https://mcp.microlink.io'
+
+export const SITE_HOST = 'microlink.io'
+
+export const SITE_ORIGIN = `https://${SITE_HOST}`
+
+export const INTEGRATIONS_PATH = '/integrations'
+
+export const integrationPath = id => `${INTEGRATIONS_PATH}/${id}`
+
+export const AGENT_CLIENT_IDS = [
+  'claude',
+  'chatgpt',
+  'grok',
+  'claude-code',
+  'codex',
+  'cursor',
+  'vscode',
+  'gemini-cli'
+]
+
+export const AGENT_CLIENT_PATHS = AGENT_CLIENT_IDS.map(integrationPath)
+
+export const setupPrompt = (path = INTEGRATIONS_PATH) =>
+  `Set up Microlink from ${SITE_HOST}${path}`
+
+export const SETUP_PROMPT = setupPrompt()
+
+export const CONNECT_INSTRUCTIONS = `set it up from ${SITE_HOST}${INTEGRATIONS_PATH} first.`
 
 const MCP_SERVER_NAME = 'microlink'
 
@@ -48,8 +44,20 @@ export const CURSOR_INSTALL_URL = `cursor://anysphere.cursor-deeplink/mcp/instal
   btoa(JSON.stringify({ url: MCP_SERVER_URL }))
 )}`
 
+export const CURSOR_CONFIG_JSON = JSON.stringify({
+  mcpServers: { [MCP_SERVER_NAME]: { url: MCP_SERVER_URL } }
+})
+
+const VSCODE_SERVER_JSON = JSON.stringify({
+  name: MCP_SERVER_NAME,
+  type: 'http',
+  url: MCP_SERVER_URL
+})
+
+export const VSCODE_ADD_COMMAND = `code --add-mcp '${VSCODE_SERVER_JSON}'`
+
 const VSCODE_INSTALL_URI = `vscode:mcp/install?${encodeURIComponent(
-  JSON.stringify({ name: MCP_SERVER_NAME, type: 'http', url: MCP_SERVER_URL })
+  VSCODE_SERVER_JSON
 )}`
 
 export const VSCODE_INSTALL_URL = `https://vscode.dev/redirect?url=${encodeURIComponent(
