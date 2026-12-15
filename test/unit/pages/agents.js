@@ -116,7 +116,10 @@ describe('agents page', () => {
     const text = pageMarkup()
       .replace(/<[^>]+>/g, ' ')
       .replace(/&quot;/g, '"')
-    expect(text).not.toMatch(/npx -y|MICROLINK_API_KEY|your-api-key/)
+    expect(text).not.toMatch(
+      /npx -y|MICROLINK_API_KEY|your-api-key|Needs an API key/
+    )
+    expect(text).not.toMatch(/(?<!about )80 ?%/i)
     const faqText = metaProps()
       .structured.find(node => node['@type'] === 'FAQPage')
       .mainEntity.map(entry => entry.acceptedAnswer.text)

@@ -95,7 +95,7 @@ export const EXAMPLES = [
     prompt:
       'Read this research paper and summarise the key findings in bullet points',
     result:
-      'Clean Markdown (80 % fewer tokens than raw HTML) fed straight into the LLM context.'
+      'Clean Markdown (about 80% fewer tokens than raw HTML) fed straight into the LLM context.'
   },
   {
     tool: 'markdown',
@@ -302,14 +302,14 @@ export const EXAMPLES = [
     prompt:
       'Search Google for the top MCP servers and give me structured results',
     result:
-      'Ranked results (title, url, description) plus knowledge graph and related searches. Needs an API key.',
+      'Ranked results (title, url, description) plus knowledge graph and related searches.',
     span: 2
   },
   {
     tool: 'search',
     prompt: 'Get the latest news about Anthropic as structured data',
     result:
-      'News-vertical results with source and date. Google operators like site: work as-is. Needs an API key.',
+      'News-vertical results with source and date. Google operators like site: work as-is.',
     hidden: true
   },
   {

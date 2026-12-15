@@ -1,7 +1,10 @@
 import React from 'react'
 import { describe, expect, test } from 'vitest'
 
-import { ClientCard } from '../../../../../src/components/pages/agents/client-card'
+import {
+  ClientCard,
+  hideLogoThatFailedBeforeHydration
+} from '../../../../../src/components/pages/agents/client-card'
 import { buildLaunchPrompt } from '../../../../../src/components/pages/agents/example-card'
 import { CONNECT_GROUPS } from '../../../../../src/components/pages/home/hero/connect-options'
 import { renderMarkup } from '../../../../utils/render-markup'
@@ -35,6 +38,20 @@ describe('agents client card', () => {
       'codex mcp add microlink --url https://mcp.microlink.io</code>'
     )
     expect(html).not.toContain('href=')
+  })
+
+  test.each([
+    ['failed before hydration', { complete: true, naturalWidth: 0 }, 'true'],
+    ['loaded', { complete: true, naturalWidth: 32 }, undefined],
+    ['still loading', { complete: false, naturalWidth: 0 }, undefined]
+  ])('a logo that %s is hidden: %s', (_, state, failed) => {
+    const img = { ...state, dataset: {} }
+    hideLogoThatFailedBeforeHydration(img)
+    expect(img.dataset.failed).toBe(failed)
+  })
+
+  test('an unmounted logo ref is ignored', () => {
+    expect(() => hideLogoThatFailedBeforeHydration(null)).not.toThrow()
   })
 
   test('every client with a link names its call to action', () => {

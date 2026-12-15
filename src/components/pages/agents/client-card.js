@@ -18,6 +18,12 @@ import { CopyField } from './copy-field'
 
 const LOGO_SIZE = 32
 
+export const hideLogoThatFailedBeforeHydration = img => {
+  if (img?.complete && img.naturalWidth === 0) {
+    hideFailedLogo({ currentTarget: img })
+  }
+}
+
 const track = (client, action) =>
   trackEvent('agents connect', { client: client.id, action })
 
@@ -97,6 +103,7 @@ export const ClientCard = ({ client }) => (
         decoding='async'
         loading='lazy'
         src={logoSrc(client.logo, client.domain)}
+        ref={hideLogoThatFailedBeforeHydration}
         onError={hideFailedLogo}
       />
       <Text as='h4' css={theme({ m: 0, fontWeight: 'bold', color: 'black' })}>

@@ -67,6 +67,13 @@ describe('agents examples', () => {
     expect(promptsIn(dom.text())).toEqual(promptsOf(example => !example.hidden))
   })
 
+  test('no example, hidden ones included, contradicts the page', () => {
+    EXAMPLES.forEach(({ prompt, result }) => {
+      expect(result, prompt).not.toMatch(/API key/)
+      expect(result, prompt).not.toMatch(/(?<!about )80 ?%/i)
+    })
+  })
+
   test('every tool has a pill and every wide example has a grid rule', () => {
     const markup = renderMarkup(<Examples />)
     TOOLS.forEach(({ tool }) =>
