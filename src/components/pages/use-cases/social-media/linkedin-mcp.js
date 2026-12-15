@@ -30,7 +30,7 @@ export const CONTENT = {
   how: {
     title: 'How to connect a LinkedIn MCP server to your agent',
     intro:
-      'The server runs over stdio: your AI client starts it with npx and talks to it through standard input and output. It needs Node.js 24 or newer. The [MCP integration guide](/agents) has the setup for each client.',
+      'The server runs over stdio: your AI client starts it with npx and talks to it through standard input and output. It needs Node.js 24 or newer. The [MCP documentation](/docs/api/getting-started/mcp) has the config block to paste.',
     steps: [
       {
         label: '1 · Add the server with your API key',
@@ -155,7 +155,7 @@ export const CONTENT = {
     {
       question: 'How do I add a LinkedIn MCP server to Claude or Cursor?',
       answer:
-        'Add @microlink/mcp to the MCP config of your client with npx as the command and your Microlink API key in MICROLINK_API_KEY, then restart the client. Paste a LinkedIn URL and ask about it. The [MCP integration guide](/agents) has the exact block for Claude Code, Cursor, VS Code and other clients.'
+        'Add @microlink/mcp to the MCP config of your client with npx as the command and your Microlink API key in MICROLINK_API_KEY, then restart the client. Paste a LinkedIn URL and ask about it. The [MCP documentation](/docs/api/getting-started/mcp) has the exact block.'
     },
     {
       question: 'Does this LinkedIn MCP need my LinkedIn login or cookies?',

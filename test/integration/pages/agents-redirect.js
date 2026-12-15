@@ -46,6 +46,20 @@ describe('/integrations/mcp moved to /agents', () => {
     expect(filesLinkingRetiredPath(path.join(root, 'src'))).toEqual([])
   })
 
+  test('no local npx setup sends readers to /agents for its config block', () => {
+    const stale = /\[(MCP integration guide|integration page)\]\(\/agents\)/
+    const offenders = fs
+      .readdirSync(path.join(root, 'src'), {
+        recursive: true,
+        withFileTypes: true
+      })
+      .filter(entry => entry.isFile())
+      .map(entry => path.join(entry.parentPath, entry.name))
+      .filter(file => stale.test(fs.readFileSync(file, 'utf8')))
+      .map(file => path.relative(root, file))
+    expect(offenders).toEqual([])
+  })
+
   test('the link guard reads every file type, not only .js and .md', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agents-redirect-'))
     const linking = ['a.jsx', 'b.json', 'c.mdx', 'nested/d.scss']

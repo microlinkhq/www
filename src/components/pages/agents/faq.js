@@ -17,7 +17,7 @@ const MCP_CLIENTS = [
   ],
   ['https://code.claude.com/docs/en/mcp', 'Claude Code'],
   ['https://learn.chatgpt.com/docs/extend/mcp', 'Codex'],
-  ['https://docs.grok.com/build/agents-window/mcp', 'Cursor'],
+  ['https://cursor.com/docs/mcp', 'Cursor'],
   [
     'https://code.visualstudio.com/docs/agent-customization/mcp-servers',
     'VS Code'
