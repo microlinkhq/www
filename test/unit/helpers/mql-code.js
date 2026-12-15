@@ -1387,6 +1387,35 @@ const data = await microlink.screenshot('https://github.com')`)
     })
   })
 
+  describe('brand', () => {
+    test.each(['screenshot', 'pdf', 'video', 'audio', 'insights', 'iframe'])(
+      'keeps brand with %s in one metadata call',
+      flag => {
+        const result = mqlCode(testUrl, { brand: true, [flag]: true })
+        expect(result.JavaScript).toContain(
+          `const data = await microlink.metadata('${testUrl}', {`
+        )
+        expect(result.JavaScript).toContain('brand: true')
+        expect(result.JavaScript).toContain(`${flag}: true`)
+      }
+    )
+
+    test('keeps the groups of a brand object', () => {
+      const result = mqlCode(testUrl, {
+        brand: { logo: true, layout: false },
+        screenshot: true
+      })
+      expect(result.JavaScript).toContain('microlink.metadata(')
+      expect(result.JavaScript).toContain('logo: true')
+      expect(result.JavaScript).toContain('layout: false')
+    })
+
+    test('leaves the screenshot call alone when brand is false', () => {
+      const result = mqlCode(testUrl, { brand: false, screenshot: true })
+      expect(result.JavaScript).toContain('microlink.screenshot(')
+    })
+  })
+
   describe('sdkMethod', () => {
     const options = { palette: true, video: true, audio: true, iframe: true }
 
