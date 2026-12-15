@@ -18,7 +18,7 @@ const markdownOf = props =>
       <AgentInstructions {...props} />
     )}</main>`,
     selectors: ['#main-content'],
-    url: URL
+    url: props.url
   })
 
 describe('agent instructions', () => {
