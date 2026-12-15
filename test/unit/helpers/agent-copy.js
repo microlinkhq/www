@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
 import { agentCopy } from '../../../src/helpers/agent-copy'
@@ -10,13 +12,22 @@ import {
 } from '../../../src/helpers/mcp-listing'
 
 const URL_OF = id => `https://microlink.io/integrations/${id}`
+const PARAGRAPH = '\n\n'
+const unbold = text => text.replace(/\*\*/g, '')
+const isCode = block => /^`[^`]+`$/.test(block)
+
+const copyFor = client =>
+  agentCopy({ clients: [client], url: URL_OF(client.id) })
+
+const setupOf = copy =>
+  copy.slice(copy.indexOf('\n\n1. '), copy.indexOf('\n\n2. '))
 
 describe('agent copy', () => {
   test.each(AGENT_CLIENTS)(
     '$label: says where the agent is and carries the directory listing',
     client => {
-      const copy = agentCopy({ clients: [client], url: URL_OF(client.id) })
-      expect(copy.startsWith(`You are reading ${URL_OF(client.id)}.\n`)).toBe(
+      const copy = copyFor(client)
+      expect(copy.startsWith(`You are reading ${URL_OF(client.id)}.\n\n`)).toBe(
         true
       )
       expect(copy).toContain(
@@ -25,8 +36,8 @@ describe('agent copy', () => {
       CAPABILITIES.forEach(({ name, text }) =>
         expect(copy).toContain(`- ${name}: ${text}`)
       )
-      DATA_ACCESS.forEach(sentence => expect(copy).toContain(sentence))
-      expect(copy).toContain(BEFORE_CONNECTING)
+      DATA_ACCESS.forEach(sentence => expect(copy).toContain(`- ${sentence}`))
+      expect(copy).toContain(`What the person needs: ${BEFORE_CONNECTING}`)
       expect(copy).toContain(
         '- MCP endpoint: https://mcp.microlink.io (Streamable HTTP, OAuth)'
       )
@@ -34,21 +45,33 @@ describe('agent copy', () => {
   )
 
   test.each(AGENT_CLIENTS)(
-    '$label: the setup step is that client only, plain text, then verify',
+    '$label: each setup block is its own paragraph, commands on their own line, then verify',
     client => {
-      const copy = agentCopy({ clients: [client], url: URL_OF(client.id) })
-      const [setup] = copy.split('\n').filter(line => line.startsWith('1. '))
-      client.agent.forEach(line =>
-        expect(setup).toContain(line.replace(/\*\*/g, ''))
+      const copy = copyFor(client)
+      const blocks = setupOf(copy).trim().replace(/^1\. /, '').split(PARAGRAPH)
+      expect(blocks.slice(0, client.agent.length)).toEqual(
+        client.agent.map(unbold)
       )
+      blocks.filter(isCode).forEach(block => expect(block).not.toMatch(/\s{2}/))
       expect(copy).not.toContain('**')
       expect(copy).not.toContain('Any other MCP client')
-      expect(copy).toMatch(/^2\. Check it: call `microlink_screenshot`/m)
+      expect(copy).toContain(
+        '\n\n2. Check it: call `microlink_screenshot` on https://microlink.io.'
+      )
+      expect(copy).toContain(
+        '\n\n3. Tell the person Microlink is ready and suggest a first request, such as "Take a screenshot of https://microlink.io".'
+      )
       expect(copy).toContain('Do not carry on as if the tools were there.')
       expect(copy).toContain('never enter their credentials for them')
       expect(copy).not.toMatch(/npx|MICROLINK_API_KEY|your-api-key/)
     }
   )
+
+  test('every client puts its command or URL in a block of its own', () => {
+    AGENT_CLIENTS.forEach(client => {
+      expect(client.agent.some(isCode), client.id).toBe(true)
+    })
+  })
 
   test('the hub copy lists every client and a fallback for any other', () => {
     const copy = agentCopy({
@@ -56,11 +79,23 @@ describe('agent copy', () => {
       url: 'https://microlink.io/integrations'
     })
     AGENT_CLIENTS.forEach(client =>
-      expect(copy).toContain(`   - ${client.label}: `)
+      expect(copy).toContain(`\n- ${client.label}: `)
     )
     expect(copy).toContain(
-      '   - Any other MCP client: add https://mcp.microlink.io'
+      '\n- Any other MCP client: add https://mcp.microlink.io'
     )
-    expect(copy).toContain(clientById('codex').agent[0].replace(/\*\*/g, ''))
+    expect(copy).toContain(
+      '`codex mcp add microlink --url https://mcp.microlink.io`'
+    )
+  })
+
+  test('the Claude copy keeps the agreed layout, word for word', () => {
+    const expected = fs
+      .readFileSync(
+        path.join(__dirname, 'fixtures', 'agent-copy-claude.txt'),
+        'utf8'
+      )
+      .trimEnd()
+    expect(copyFor(clientById('claude'))).toBe(expected)
   })
 })
