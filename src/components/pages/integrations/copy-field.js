@@ -50,48 +50,49 @@ const Action = styled(Text).attrs({ as: 'span' })`
   })};
 `
 
-const useCopiedFlag = () => {
+export const useCopyField = ({ value, onCopy }) => {
   const [copied, setCopied] = useState(false)
   const timer = useRef(null)
   useEffect(() => () => clearTimeout(timer.current), [])
-  const flag = () => {
-    setCopied(true)
-    clearTimeout(timer.current)
-    timer.current = setTimeout(() => setCopied(false), COPIED_FEEDBACK_MS)
-  }
-  return [copied, flag]
-}
-
-export const CopyField = ({ label, value, onCopy }) => {
-  const [copied, flag] = useCopiedFlag()
   const copy = () =>
     whenCopied(value, () => {
-      flag()
+      setCopied(true)
+      clearTimeout(timer.current)
+      timer.current = setTimeout(() => setCopied(false), COPIED_FEEDBACK_MS)
       if (onCopy) onCopy()
     })
+  return [copied, copy]
+}
+
+export const CopyFieldView = ({ label, value, copied, copy }) => (
+  <>
+    <Field type='button' aria-label={`Copy ${label}`} onClick={copy}>
+      <Text
+        as='code'
+        css={theme({
+          flex: 1,
+          minWidth: 0,
+          fontFamily: 'mono',
+          fontSize: [0, 0, 1, 1],
+          color: 'black',
+          overflowWrap: 'anywhere'
+        })}
+      >
+        {value}
+      </Text>
+      <Action aria-hidden='true'>
+        {copied ? <Check size={ICON_SIZE} /> : <Copy size={ICON_SIZE} />}
+      </Action>
+    </Field>
+    <span role='status' aria-live='polite' css={visuallyHiddenCss}>
+      {copied ? `Copied ${label}` : ''}
+    </span>
+  </>
+)
+
+export const CopyField = ({ label, value, onCopy }) => {
+  const [copied, copy] = useCopyField({ value, onCopy })
   return (
-    <>
-      <Field type='button' aria-label={`Copy ${label}`} onClick={copy}>
-        <Text
-          as='code'
-          css={theme({
-            flex: 1,
-            minWidth: 0,
-            fontFamily: 'mono',
-            fontSize: [0, 0, 1, 1],
-            color: 'black',
-            overflowWrap: 'anywhere'
-          })}
-        >
-          {value}
-        </Text>
-        <Action aria-hidden='true'>
-          {copied ? <Check size={ICON_SIZE} /> : <Copy size={ICON_SIZE} />}
-        </Action>
-      </Field>
-      <span role='status' aria-live='polite' css={visuallyHiddenCss}>
-        {copied ? `Copied ${label}` : ''}
-      </span>
-    </>
+    <CopyFieldView label={label} value={value} copied={copied} copy={copy} />
   )
 }

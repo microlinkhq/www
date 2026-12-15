@@ -18,8 +18,19 @@ const isCode = block => Boolean(block.code)
 const copyFor = client =>
   agentCopy({ clients: [client], url: URL_OF(client.id) })
 
-const setupOf = copy =>
-  copy.slice(copy.indexOf('\n\n1. '), copy.indexOf('\n\n2. '))
+const SETUP_START = '\n\n1. '
+const VERIFY_START = '\n\n2. Check it'
+
+const setupBlocksOf = copy =>
+  copy
+    .slice(
+      copy.indexOf(SETUP_START) + SETUP_START.length,
+      copy.indexOf(VERIFY_START)
+    )
+    .split(PARAGRAPH)
+
+const notesBlock = client =>
+  client.notes.length ? [client.notes.join(' ').replace(/\*\*/g, '')] : []
 
 describe('agent copy', () => {
   test.each(AGENT_CLIENTS)(
@@ -47,10 +58,11 @@ describe('agent copy', () => {
     '$label: each setup block is its own paragraph, commands on their own line, then verify',
     client => {
       const copy = copyFor(client)
-      const blocks = setupOf(copy).trim().replace(/^1\. /, '').split(PARAGRAPH)
-      expect(blocks.slice(0, client.agent.length)).toEqual(
-        client.agent.map(blockText)
-      )
+      const blocks = setupBlocksOf(copy)
+      expect(blocks).toEqual([
+        ...client.agent.map(blockText),
+        ...notesBlock(client)
+      ])
       client.agent.filter(isCode).forEach(({ code }) => {
         expect(blocks).toContain(code)
         expect(code).not.toMatch(/`/)
