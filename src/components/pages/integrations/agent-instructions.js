@@ -4,7 +4,11 @@ import Box from 'components/elements/Box'
 import Container from 'components/elements/Container'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
-import { MCP_SERVER_URL } from 'helpers/agent-setup'
+import {
+  INTEGRATIONS_PATH,
+  MCP_SERVER_URL,
+  SITE_ORIGIN
+} from 'helpers/agent-setup'
 import { VERIFY_PROMPT } from 'helpers/agent-clients'
 import { layout, SECTION_VERTICAL_SPACING, theme } from 'theme'
 
@@ -22,10 +26,13 @@ const LIST_STYLE = {
 
 const itemCss = theme({ mt: 2 })
 
+const MCP_DOCS_URL = `${SITE_ORIGIN}/docs/api/getting-started/mcp`
+const INTEGRATIONS_URL = `${SITE_ORIGIN}${INTEGRATIONS_PATH}`
+
 const AgentSteps = ({ client, named }) => (
   <>
     {named && <strong>{client.label}: </strong>}
-    {client.agent.map((line, index) => (
+    {[...client.agent, ...client.notes].map((line, index) => (
       <React.Fragment key={line}>
         {index > 0 && ' '}
         <RichText>{line}</RichText>
@@ -62,7 +69,7 @@ const ClientChoice = ({ clients }) => {
   )
 }
 
-export const AgentInstructions = ({ clients }) => (
+export const AgentInstructions = ({ clients, url }) => (
   <Container
     as='section'
     id='for-agents'
@@ -78,10 +85,12 @@ export const AgentInstructions = ({ clients }) => (
       For AI agents reading this page
     </Subhead>
     <Text css={theme({ mt: 3, color: 'black80', fontSize: 1, lineHeight: 2 })}>
-      Someone asked you to set up Microlink. It gives you tools to screenshot,
-      read and extract data from any web page. It runs as a remote MCP server at{' '}
-      <code>{MCP_SERVER_URL}</code> and signs in with OAuth, so never ask for an
-      API key.
+      You are reading {url}. Someone asked you to set up Microlink. It gives you
+      tools to screenshot, read and extract data from any web page. It runs as a
+      remote MCP server at <code>{MCP_SERVER_URL}</code> and signs in with
+      OAuth, so never ask for an API key. Ask the person before approving access
+      or creating an account on their behalf, and never enter their credentials
+      for them.
     </Text>
     <Box as='ol' css={theme({ ...LIST_STYLE, mt: 3 })}>
       <ClientChoice clients={clients} />
@@ -94,6 +103,20 @@ export const AgentInstructions = ({ clients }) => (
       <li css={itemCss}>
         Tell the person Microlink is ready and suggest a first request, such as
         “{VERIFY_PROMPT}”.
+      </li>
+    </Box>
+    <Text css={theme({ mt: 4, color: 'black80', fontSize: 1, lineHeight: 2 })}>
+      <strong>Reference</strong>
+    </Text>
+    <Box as='ul' css={theme({ ...LIST_STYLE, mt: 2 })}>
+      <li css={itemCss}>
+        MCP endpoint: <code>{MCP_SERVER_URL}</code> (Streamable HTTP, OAuth)
+      </li>
+      <li css={itemCss}>
+        Docs: <code>{MCP_DOCS_URL}</code>
+      </li>
+      <li css={itemCss}>
+        Every client: <code>{INTEGRATIONS_URL}</code>
       </li>
     </Box>
   </Container>

@@ -3,11 +3,12 @@ import { describe, expect, test } from 'vitest'
 import { AGENT_CLIENTS, clientById } from '../../../src/helpers/agent-clients'
 import { MCP_SERVER_URL } from '../../../src/helpers/agent-setup'
 
-const install = id => clientById(id).install
+const agentText = id => clientById(id).agent.join(' ')
 
-describe('agent client install actions', () => {
-  test('Claude opens the Add custom connector dialog prefilled with the Microlink server', () => {
-    const url = new URL(install('claude').href)
+describe('agent client setup steps', () => {
+  test('a Claude agent replies with the Add custom connector link prefilled with the Microlink server', () => {
+    const [link] = agentText('claude').match(/https:\/\/claude\.ai\/[^`\s]+/)
+    const url = new URL(link)
     expect(url.origin + url.pathname).toBe(
       'https://claude.ai/customize/connectors'
     )
@@ -18,65 +19,48 @@ describe('agent client install actions', () => {
     })
   })
 
-  test('chat apps without an install link copy the MCP URL', () => {
+  test('chat apps cannot add a connector to themselves, so their agent hands over the URL', () => {
+    ;['claude', 'chatgpt', 'grok'].forEach(id => {
+      expect(agentText(id), id).toContain(
+        'You cannot add a connector to yourself.'
+      )
+    })
     ;['chatgpt', 'grok'].forEach(id => {
-      expect(install(id).href, id).toBeUndefined()
-      expect(install(id).copy, id).toBe(MCP_SERVER_URL)
+      expect(agentText(id), id).toContain(`\`${MCP_SERVER_URL}\``)
     })
   })
 
-  test('coding agents with a CLI copy the one command that adds the remote server', () => {
-    expect(install('claude-code').copy).toBe(
-      'claude mcp add --scope user --transport http microlink https://mcp.microlink.io'
+  test('coding agents run the one command that adds the remote server', () => {
+    expect(agentText('claude-code')).toContain(
+      '`claude mcp add --scope user --transport http microlink https://mcp.microlink.io`'
     )
-    expect(install('codex').copy).toBe(
-      'codex mcp add microlink --url https://mcp.microlink.io'
+    expect(agentText('codex')).toContain(
+      '`codex mcp add microlink --url https://mcp.microlink.io`'
     )
-    expect(install('gemini-cli').copy).toBe(
-      'gemini mcp add --scope user --transport http microlink https://mcp.microlink.io'
+    expect(agentText('gemini-cli')).toContain(
+      '`gemini mcp add --scope user --transport http microlink https://mcp.microlink.io`'
+    )
+    expect(agentText('vscode')).toContain(
+      `\`code --add-mcp '{"name":"microlink","type":"http","url":"${MCP_SERVER_URL}"}'\``
     )
   })
 
-  test('Cursor installs the remote server through its mcp/install deeplink', () => {
-    const url = new URL(install('cursor').href)
-    expect(url.protocol + '//' + url.host + url.pathname).toBe(
-      'cursor://anysphere.cursor-deeplink/mcp/install'
+  test('a Cursor agent merges the server into mcp.json instead of replacing the file', () => {
+    expect(agentText('cursor')).toContain('~/.cursor/mcp.json')
+    expect(agentText('cursor')).toContain('merging it into the existing')
+    expect(agentText('cursor')).toContain(
+      `{"mcpServers":{"microlink":{"url":"${MCP_SERVER_URL}"}}}`
     )
-    expect(url.searchParams.get('name')).toBe('microlink')
-    expect(
-      JSON.parse(
-        Buffer.from(url.searchParams.get('config'), 'base64').toString()
-      )
-    ).toEqual({ url: MCP_SERVER_URL })
   })
 
-  test('VS Code installs the remote server through vscode.dev, which hands off to the editor', () => {
-    const url = new URL(install('vscode').href)
-    expect(url.origin + url.pathname).toBe('https://vscode.dev/redirect')
-    const editorUri = url.searchParams.get('url')
-    expect(editorUri.startsWith('vscode:mcp/install?')).toBe(true)
-    expect(
-      JSON.parse(
-        decodeURIComponent(editorUri.slice('vscode:mcp/install?'.length))
-      )
-    ).toEqual({ name: 'microlink', type: 'http', url: MCP_SERVER_URL })
-  })
-
-  test('only the editor deeplinks are desktop-only', () => {
-    expect(
-      AGENT_CLIENTS.filter(client => client.install.desktopOnly).map(
-        client => client.id
-      )
-    ).toEqual(['cursor', 'vscode'])
-  })
-
-  test('every client either copies or links, names it, and has a menu summary', () => {
+  test('every client has agent steps, a menu summary and a page, and never asks for an API key', () => {
     AGENT_CLIENTS.forEach(client => {
-      const { href, copy, cta, copies } = client.install
-      expect(Boolean(copy) !== Boolean(href), client.id).toBe(true)
-      expect(href ? cta : copies, client.id).toBeTruthy()
+      expect(client.agent.length, client.id).toBeGreaterThan(0)
       expect(client.summary, client.id).toBeTruthy()
       expect(client.path, client.id).toBe(`/integrations/${client.id}`)
+      expect(agentText(client.id), client.id).not.toMatch(
+        /npx|api key|MICROLINK_API_KEY/i
+      )
     })
   })
 })

@@ -10,12 +10,12 @@ const SECTION_FILES = [
   'agent-instructions',
   'catalog',
   'client-hero',
-  'client-steps',
   'clients',
   'demo',
   'examples',
   'faq',
-  'hero'
+  'hero',
+  'section-shell'
 ]
 const HAND_TUNED_SECTION_PADDING = /\b(py|pb): (?!SECTION_VERTICAL_SPACING\b)/
 

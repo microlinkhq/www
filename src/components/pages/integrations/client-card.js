@@ -7,21 +7,14 @@ import Text from 'components/elements/Text'
 import { Link } from 'components/elements/Link'
 import { useMounted } from 'components/hook/use-mounted'
 import { ArrowLinkLabel } from 'components/patterns/ArrowLink'
-import { Button } from 'components/elements/Button/Button'
 import { Logo } from 'components/pages/home/hero/connect-menu-chrome'
 import {
   hideFailedLogo,
   logoSrc
 } from 'components/pages/home/hero/connect-menu'
-import { trackEvent } from 'helpers/gtag'
 import { colors, theme, transition } from 'theme'
 
-import { CopyField } from './copy-field'
-
 const LOGO_SIZE = 32
-
-const track = (client, action) =>
-  trackEvent('agents connect', { client: client.id, action })
 
 const Card = styled(Link)`
   ${theme({
@@ -73,57 +66,6 @@ export const ClientLogo = ({ client, size = LOGO_SIZE }) => {
       src={logoSrc(client.logo, client.domain)}
       onError={hideFailedLogo}
     />
-  )
-}
-
-const DesktopOnly = styled(Box)`
-  @media (pointer: coarse) {
-    display: none;
-  }
-`
-
-const TouchOnly = styled(Text)`
-  ${theme({ display: 'none', fontSize: 0, color: 'black50' })};
-
-  @media (pointer: coarse) {
-    display: block;
-  }
-`
-
-export const isExternal = href => /^https?:/.test(href)
-
-const linkTarget = href =>
-  isExternal(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {}
-
-const ClientLink = ({ client }) => (
-  <Button
-    as='a'
-    href={client.install.href}
-    {...linkTarget(client.install.href)}
-    onClick={() => track(client, 'open')}
-  >
-    {client.install.cta}
-  </Button>
-)
-
-export const ClientAction = ({ client }) => {
-  if (!client.install.href) {
-    return (
-      <CopyField
-        label={client.install.copies}
-        value={client.install.copy}
-        onCopy={() => track(client, 'copy')}
-      />
-    )
-  }
-  if (!client.install.desktopOnly) return <ClientLink client={client} />
-  return (
-    <>
-      <DesktopOnly>
-        <ClientLink client={client} />
-      </DesktopOnly>
-      <TouchOnly>Open this page on your computer to install it.</TouchOnly>
-    </>
   )
 }
 
