@@ -1,0 +1,37 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { describe, expect, test } from 'vitest'
+
+const SECTIONS_DIR = path.join(process.cwd(), 'src/components/pages/agents')
+const SECTION_FILES = ['hero', 'clients', 'demo', 'examples', 'faq']
+const HAND_TUNED_SECTION_PADDING = /\b(py|pb): \[/
+
+const source = name =>
+  fs.readFileSync(path.join(SECTIONS_DIR, `${name}.js`), 'utf8')
+
+describe('agents page section spacing', () => {
+  test.each(SECTION_FILES)(
+    '%s pads its section with SECTION_VERTICAL_SPACING',
+    name => {
+      expect(source(name)).toContain('SECTION_VERTICAL_SPACING')
+      expect(source(name)).not.toMatch(HAND_TUNED_SECTION_PADDING)
+    }
+  )
+
+  test('features keeps the Features pattern padding', () => {
+    expect(source('features')).not.toMatch(/\b(py|pt|pb):/)
+  })
+
+  test('every section file is checked', () => {
+    const sections = fs
+      .readdirSync(SECTIONS_DIR)
+      .filter(file =>
+        /as='section'|forwardedAs='section'|<Faq|<Features/.test(
+          fs.readFileSync(path.join(SECTIONS_DIR, file), 'utf8')
+        )
+      )
+      .map(file => file.replace(/\.js$/, ''))
+      .sort()
+    expect(sections).toEqual([...SECTION_FILES, 'features'].sort())
+  })
+})

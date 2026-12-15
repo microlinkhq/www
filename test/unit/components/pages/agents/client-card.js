@@ -14,6 +14,7 @@ describe('agents client card', () => {
     const html = renderMarkup(<ClientCard client={client('claude')} />)
     expect(html).toContain('href="https://claude.ai/customize/connectors?')
     expect(html).toContain('target="_blank"')
+    expect(html).toContain('rel="noopener noreferrer"')
     expect(html).toContain('aria-label="Add to Claude"')
   })
 
@@ -23,6 +24,7 @@ describe('agents client card', () => {
       'href="cursor://anysphere.cursor-deeplink/mcp/install?'
     )
     expect(html).not.toContain('target="_blank"')
+    expect(html).not.toContain('rel=')
     expect(html).toContain('Open this page on your computer to install it.')
   })
 

@@ -32,16 +32,20 @@ export const buildLaunchPrompt = (task, tool) =>
 
 const TILT_MAX = 10
 
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
+
+export const canTilt = event =>
+  (!event.pointerType || event.pointerType === 'mouse') &&
+  !window.matchMedia(REDUCED_MOTION).matches
+
 export const ExampleCard = ({ example, delay }) => {
   const wrapRef = useRef(null)
   const cardRef = useRef(null)
 
   const handleMove = useCallback(e => {
-    if (e.pointerType && e.pointerType !== 'mouse') return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!canTilt(e)) return
     const wrap = wrapRef.current
     const card = cardRef.current
-    if (!wrap || !card) return
     const r = wrap.getBoundingClientRect()
     const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))
     const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))
@@ -62,7 +66,6 @@ export const ExampleCard = ({ example, delay }) => {
   const handleLeave = useCallback(() => {
     const wrap = wrapRef.current
     const card = cardRef.current
-    if (!wrap || !card) return
     wrap.classList.remove('is-hover')
     card.classList.remove('is-tilting')
     card.style.setProperty('--tilt-rx', '0deg')
@@ -75,15 +78,10 @@ export const ExampleCard = ({ example, delay }) => {
     <Box
       ref={wrapRef}
       className='ex-tilt'
+      data-span={example.span}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       style={{ animationDelay: `${delay}ms` }}
-      css={{
-        gridColumn: 'span 1',
-        '@media screen and (min-width: 768px)': {
-          gridColumn: example.span ? `span ${example.span}` : 'span 1'
-        }
-      }}
     >
       <Flex
         ref={cardRef}

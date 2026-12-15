@@ -3,6 +3,7 @@ import React from 'react'
 import Meta from 'components/elements/Meta/Meta'
 import Layout from 'components/patterns/Layout'
 import { Clients } from 'components/pages/agents/clients'
+import { DEMO_VIDEO_URL } from 'components/pages/agents/constants'
 import { Demo } from 'components/pages/agents/demo'
 import { Examples } from 'components/pages/agents/examples'
 import { AgentsFaq, FAQ_ITEMS } from 'components/pages/agents/faq'
@@ -66,7 +67,7 @@ export const Head = () => (
         description:
           'See how Claude and other AI agents use Microlink MCP to take screenshots, convert pages to markdown, and scrape structured data through natural language.',
         thumbnailUrl: 'https://cdn.microlink.io/logo/banner.jpeg',
-        contentUrl: 'https://cdn.microlink.io/mcp/claude.mp4',
+        contentUrl: DEMO_VIDEO_URL,
         uploadDate: '2025-02-01',
         publisher: {
           '@type': 'Organization',

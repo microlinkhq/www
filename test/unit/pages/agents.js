@@ -3,6 +3,7 @@ import { describe, expect, test, vi } from 'vitest'
 
 import AgentsPage, { Head } from '../../../src/pages/agents'
 import { Clients } from '../../../src/components/pages/agents/clients'
+import { DEMO_VIDEO_URL } from '../../../src/components/pages/agents/constants'
 import { CONNECT_GROUPS } from '../../../src/components/pages/home/hero/connect-options'
 import { headingsOf } from '../../utils/headings'
 import { renderMarkup } from '../../utils/render-markup'
@@ -35,6 +36,13 @@ describe('agents page', () => {
     expect(ids).toContain(`${PAGE_URL}#faq`)
     expect(JSON.stringify(meta)).not.toContain('/integrations/mcp')
     expect(meta.description).toMatch(/no API key/)
+  })
+
+  test('the video markup describes the video the demo plays', () => {
+    const video = metaProps().structured.find(
+      node => node['@type'] === 'VideoObject'
+    )
+    expect(video.contentUrl).toBe(DEMO_VIDEO_URL)
   })
 
   test('the FAQ markup answers every question the page renders', () => {

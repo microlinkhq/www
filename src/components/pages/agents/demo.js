@@ -7,6 +7,8 @@ import Video from 'components/elements/Video/Video'
 import Block from 'components/patterns/Block/Block'
 import { SECTION_VERTICAL_SPACING, theme } from 'theme'
 
+import { DEMO_VIDEO_URL } from './constants'
+
 export const Demo = () => (
   <Block
     forwardedAs='section'
@@ -71,7 +73,7 @@ export const Demo = () => (
         </Text>
       </Flex>
       <Video
-        src='https://cdn.microlink.io/mcp/claude.mp4'
+        src={DEMO_VIDEO_URL}
         title='Microlink MCP in action'
         controls={false}
         css={theme({

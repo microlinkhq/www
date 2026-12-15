@@ -9,6 +9,11 @@ export const examplesCss = `
     from { opacity: 0; transform: translateY(10px); }
     to   { opacity: 1; transform: translateY(0); }
   }
+  @media screen and (min-width: 768px) {
+    .ex-tilt[data-span='2'] {
+      grid-column: span 2;
+    }
+  }
   .ex-tilt {
     --tilt-return: 1000ms;
     --tilt-return-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -109,7 +114,7 @@ export const examplesCss = `
     border-color: var(--pill-accent, rgba(0,0,0,0.3));
     color: var(--pill-accent, rgba(0,0,0,0.8));
   }
-  .ex-pill.active {
+  .ex-pill[aria-pressed='true'] {
     border-color: var(--pill-accent, rgba(0,0,0,0.5));
     color: var(--pill-accent, rgba(0,0,0,0.8));
     background-color: var(--pill-bg, rgba(0,0,0,0.04));
@@ -123,7 +128,7 @@ export const examplesCss = `
     opacity: 0.4;
     transition: opacity 0.2s ease;
   }
-  .ex-pill.active .ex-pill-dot {
+  .ex-pill[aria-pressed='true'] .ex-pill-dot {
     opacity: 1;
   }
   @media (prefers-reduced-motion: reduce) {

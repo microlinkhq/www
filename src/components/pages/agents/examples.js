@@ -12,10 +12,10 @@ import { examplesCss } from './examples-css'
 
 const ExamplesGrid = () => {
   const [active, setActive] = useState('all')
-  const handlePillClick = useCallback(e => {
-    const tool = e.currentTarget.dataset.tool
-    setActive(curr => (curr === tool ? 'all' : tool))
-  }, [])
+  const toggleTool = useCallback(
+    tool => setActive(curr => (curr === tool ? 'all' : tool)),
+    []
+  )
 
   const visible = useMemo(
     () =>
@@ -45,10 +45,10 @@ const ExamplesGrid = () => {
           <button
             type='button'
             key={tool}
-            data-tool={tool}
-            className={`ex-pill${active === tool ? ' active' : ''}`}
+            aria-pressed={active === tool}
+            className='ex-pill'
             style={{ '--pill-accent': accent, '--pill-bg': `${accent}14` }}
-            onClick={handlePillClick}
+            onClick={() => toggleTool(tool)}
           >
             <span className='ex-pill-dot' />
             {tool}
