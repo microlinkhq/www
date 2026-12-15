@@ -3,9 +3,6 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 export const MCP_INSTALL_COMMAND =
   'claude mcp add --transport stdio microlink -- npx -y @microlink/mcp'
 
-export const CLAUDE_CODE_USER_INSTALL_COMMAND =
-  'claude mcp add --scope user --transport stdio microlink -- npx -y @microlink/mcp'
-
 export const CODEX_INSTALL_COMMAND =
   'codex mcp add microlink -- npx -y @microlink/mcp'
 
@@ -32,10 +29,6 @@ export const configPrompt = where =>
 ${MCP_CONFIG_JSON}
 
 ${PROMPT_TAIL}`
-
-export const AGENT_SETUP_PROMPT = configPrompt(
-  'Add this to your MCP client config.'
-)
 
 export const MCP_SERVER_URL = 'https://mcp.microlink.io'
 
