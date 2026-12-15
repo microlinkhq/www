@@ -158,7 +158,7 @@ When it's enabled, a new `brand` data field will be part of the response payload
 
 The example is trimmed. The full response lists every font, every step of the type scale, and both button variants.
 
-The url can be any page, not only a domain. A company's homepage and its docs often look different, and each one returns its own design. Everything comes from one browser render.
+The url can be any page, not only a domain. A company's homepage and its docs often look different, and each one returns its own design. The colors, typography, layout and components come from one browser render.
 
 ## Groups
 
@@ -184,7 +184,7 @@ The fields share these units:
 
 A group or a field the page does not expose is `null`. The API never guesses a value.
 
-`colorScheme` in the response is the scheme the page was rendered with: `light`, unless the request sends [colorScheme](/docs/api/parameters/colorScheme) as `dark`.
+`colorScheme` in the response is the scheme the page was rendered in: `dark` when the request sends [colorScheme](/docs/api/parameters/colorScheme) as `dark`, and `light` for any other value.
 
 ## Combine it with other parameters
 
@@ -214,7 +214,9 @@ A brand request counts as one request, like a screenshot. Adding [screenshot](/d
 
 ## Errors
 
-The brand is read from the rendered page, with its stylesheets and fonts loaded. For that reason, brand together with [prerender](/docs/api/parameters/prerender) set to `false` fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
+The colors, typography, layout and components are read from the rendered page, with its stylesheets and fonts loaded. For that reason, a brand that reads any of them together with [prerender](/docs/api/parameters/prerender) set to `false` fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery). A brand that reads only the [logo](/docs/api/parameters/brand/logo) opens no browser page, so it accepts `prerender: false`:
+
+<MultiCodeEditorInteractive mqlCode={{ url: 'https://stripe.com', brand: { logo: true, colors: false, typography: false, layout: false, components: false }, prerender: false }} />
 
 A group set to anything other than `true` or `false`, or a group name that does not exist, also fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
 

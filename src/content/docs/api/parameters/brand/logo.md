@@ -54,7 +54,7 @@ Each variant has:
 
 A variant the page does not have is `null`.
 
-The wordmark is taken from the logo the page declares, a logo `<img>` in the header, or the inline `<svg>` of the header link to the home page. An inline SVG comes back as a `data:image/svg+xml;base64,...` URL that keeps the markup of the page. CSS variables inside it are not resolved: the Stripe wordmark above paints its paths with `var(--hds-color-text-solid)`.
+The wordmark is taken from the logo the page declares, a logo `<img>` in the header, or the inline `<svg>` of the header link to the home page. An inline SVG comes back as a `data:image/svg+xml;base64,...` URL with its markup serialized as XML, so an `xlink:href` attribute appears as `href`. Only a self-contained SVG is returned: one with a `<style>`, a script, a link, an animation or an external reference gives a `null` wordmark.
 
 Combine it with [embed](/docs/api/parameters/embed) to get the logo image as the response body:
 
