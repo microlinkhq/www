@@ -93,7 +93,7 @@ export const Examples = () => (
         pt: 0,
         alignItems: 'center',
         maxWidth: [layout.normal, layout.normal, layout.large, layout.large],
-        px: [4, 4, 4, 4]
+        px: 4
       })}
     >
       <Subhead variant='gradient'>Unlock the web for your agents</Subhead>
