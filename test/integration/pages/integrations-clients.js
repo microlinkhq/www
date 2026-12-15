@@ -3,6 +3,7 @@ import path from 'node:path'
 import { expect, test } from 'vitest'
 
 import { AGENT_CLIENTS } from '../../../src/helpers/agent-clients'
+import { AGENT_CLIENT_IDS } from '../../../src/helpers/agent-setup'
 
 const PAGES_DIR = path.join(process.cwd(), 'src/pages/integrations')
 const ROUTE_LINE_LIMIT = 20
@@ -29,4 +30,8 @@ test('every agent client has a thin route file at /integrations/<id>', () => {
 
 test('every client route belongs to an agent client', () => {
   expect(clientRoutes()).toEqual(AGENT_CLIENTS.map(({ id }) => id).sort())
+})
+
+test('the light client id list the toolbar reads matches the clients, in order', () => {
+  expect(AGENT_CLIENT_IDS).toEqual(AGENT_CLIENTS.map(({ id }) => id))
 })

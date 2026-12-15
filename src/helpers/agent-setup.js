@@ -8,6 +8,19 @@ export const INTEGRATIONS_PATH = '/integrations'
 
 export const integrationPath = id => `${INTEGRATIONS_PATH}/${id}`
 
+export const AGENT_CLIENT_IDS = [
+  'claude',
+  'chatgpt',
+  'grok',
+  'claude-code',
+  'codex',
+  'cursor',
+  'vscode',
+  'gemini-cli'
+]
+
+export const AGENT_CLIENT_PATHS = AGENT_CLIENT_IDS.map(integrationPath)
+
 export const setupPrompt = (path = INTEGRATIONS_PATH) =>
   `Set up Microlink from ${SITE_HOST}${path}`
 

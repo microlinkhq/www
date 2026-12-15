@@ -1,6 +1,5 @@
 import { Markdown as MarkdownIcon } from 'components/icons/Markdown'
-import { AGENT_CLIENTS } from 'helpers/agent-clients'
-import { INTEGRATIONS_PATH } from 'helpers/agent-setup'
+import { AGENT_CLIENT_PATHS, INTEGRATIONS_PATH } from 'helpers/agent-setup'
 import { Bot as BotIcon } from 'components/icons/Bot'
 import { Award as AwardIcon } from 'components/icons/Award'
 import { Building2 as Building2Icon } from 'components/icons/Building2'
@@ -102,10 +101,7 @@ const screenshotToolMatcher = ({ location }) =>
     '/tools/website-screenshot/mobile'
   ].some(path => location.pathname === path)
 
-const AGENT_PATHS = new Set([
-  INTEGRATIONS_PATH,
-  ...AGENT_CLIENTS.map(({ path }) => path)
-])
+const AGENT_PATHS = new Set([INTEGRATIONS_PATH, ...AGENT_CLIENT_PATHS])
 export const agentsMatcher = ({ location }) =>
   AGENT_PATHS.has(location.pathname.replace(/(.)\/+$/, '$1'))
 
