@@ -62,9 +62,9 @@ Each role is one color, or `null` when the page does not have it:
 - `textMuted`: the color of secondary text.
 - `border`: the color of borders and dividers.
 
-`palette` lists the colors painted on the page, most used first. Each entry has:
+`palette` lists up to 8 colors painted on the page, most used first. Each entry has:
 
 - `hex`: the color.
 - `usage`: the share of the painted area the color covers, from <Type children='0'/> to <Type children='1'/>.
 
-`variables` holds the CSS custom properties of the page that set a color, a length or a font, by name. Colors are converted to hex. Lengths and fonts keep the value the page declares, such as `2.5rem`.
+`variables` holds up to 100 CSS custom properties of the page that set a color, a length or a font, sorted by name. Variables of CSS frameworks, such as Tailwind's `--tw-*`, are left out. Colors are converted to hex. Lengths and fonts keep the value the page declares, such as `2.5rem`.

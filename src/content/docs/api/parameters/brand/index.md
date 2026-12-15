@@ -218,6 +218,6 @@ The colors, typography, layout and components are read from the rendered page, w
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://stripe.com', brand: { logo: true, colors: false, typography: false, layout: false, components: false }, prerender: false }} />
 
-A group set to anything other than `true` or `false`, or a group name that does not exist, also fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
+A brand set to anything other than `true`, `false` or an object, a group set to anything other than `true` or `false`, or a group name that does not exist, also fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
 
-A url that is not an HTML page, such as a PDF, an image or a video, answers with a <Type children='200'/> status and `brand` set to `null`.
+A url that is not an HTML page, such as a PDF, an image or a video, answers with a <Type children='200'/> status and `brand` set to `null`. A brand that reads only the logo opens no browser page, so it answers with its `logo` instead, with `null` for each variant it does not find.

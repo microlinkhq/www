@@ -80,12 +80,12 @@ It is on whenever brand is. Set it to `false` to skip the components and save th
 }
 ```
 
-These are the computed styles of the components on the page. Sizes are numbers in pixels, colors are uppercase hex, and `padding` is `[top, right, bottom, left]`. A component the page does not have is `null`.
+These are the computed styles of the components on the page. Sizes are numbers in pixels, colors are uppercase hex, and `padding` is `[top, right, bottom, left]`. A `radius` that rounds the component into a pill or a circle is `9999`. A component the page does not have is `null`.
 
 - `button`: the `primary` and `secondary` buttons. Each has `background`, `color`, `radius`, `padding`, font `size`, font `weight` and `border`.
 - `link`: the text links, with their `color` and `decoration`.
-- `input`: the text inputs.
+- `input`: the text inputs, with `background`, `color`, `radius`, `padding`, font `size` and `border`.
 - `card`: the cards, with `background`, `radius`, `padding`, `border` and `shadow`.
 - `nav`: the navigation bar, with its `height`, its `background`, and whether it is `sticky`.
 
-Buttons and links can also have a `hover` and a `focus` state. Each one lists the properties that change from the resting style, such as the `background` of a button on hover or the `outline` of a focused link.
+Buttons, links and inputs can also have a `hover` and a `focus` state. Each one lists the properties that change from the resting style, such as the `background` of a button on hover or the `outline` of a focused link.

@@ -51,7 +51,7 @@ It is on whenever brand is. Set it to `false` to skip the layout and save the wo
 Sizes are numbers in pixels. The fields are:
 
 - `spacing`: the `base` unit of the spacing, and the `scale` of spacing values the page uses.
-- `radius`: the `scale` of corner radius values the page uses. A radius of 999 pixels or more, or of 50%, is not part of the scale: `full` is `true` when the page has one, as for pill buttons or round avatars.
+- `radius`: the `scale` of corner radius values the page uses. A radius set in percent, or one at least half as large as the shorter side of its element, is not part of the scale: `full` is `true` when the page has one, as for pill buttons or round avatars.
 - `shadows`: up to 5 box shadows, most used first.
 - `maxWidth`: the width of the main container.
 - `breakpoints`: the widths of the media queries of the page.
