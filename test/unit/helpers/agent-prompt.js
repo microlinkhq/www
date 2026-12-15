@@ -2,16 +2,15 @@ import { describe, expect, test } from 'vitest'
 
 import {
   AGENT_TASK,
-  MCP_SETUP_URL,
   agentPromptFor,
   agentUrlPrompt
 } from '../../../src/helpers/agent-prompt'
 
 describe('agent prompt', () => {
-  test('a URL prompt names the product task, the URL and the MCP setup link', () => {
+  test('a URL prompt names the product task, the URL, the remote server and the agents page', () => {
     const prompt = agentUrlPrompt('pdf', 'https://raycast.com')
     expect(prompt).toBe(
-      `Using the Microlink MCP server, generate a PDF of https://raycast.com and return the structured result.\n\nIf your agent doesn't have it yet, add it first (one config block): ${MCP_SETUP_URL}`
+      "Using the Microlink MCP server, generate a PDF of https://raycast.com and return the structured result.\n\nIf your agent doesn't have it yet, add the remote MCP server https://mcp.microlink.io and sign in with a free Microlink account. No API key needed. Steps for each client: https://microlink.io/agents"
     )
   })
 

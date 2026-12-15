@@ -99,7 +99,7 @@ export const ClientCard = ({ client }) => (
         src={logoSrc(client.logo, client.domain)}
         onError={hideFailedLogo}
       />
-      <Text as='h3' css={theme({ m: 0, fontWeight: 'bold', color: 'black' })}>
+      <Text as='h4' css={theme({ m: 0, fontWeight: 'bold', color: 'black' })}>
         {client.label}
       </Text>
     </Flex>

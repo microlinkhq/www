@@ -66,7 +66,7 @@ export const Head = () => (
         description:
           'See how Claude and other AI agents use Microlink MCP to take screenshots, convert pages to markdown, and scrape structured data through natural language.',
         thumbnailUrl: 'https://cdn.microlink.io/logo/banner.jpeg',
-        contentUrl: 'https://cdn.microlink.io/mcp/codex.mp4',
+        contentUrl: 'https://cdn.microlink.io/mcp/claude.mp4',
         uploadDate: '2025-02-01',
         publisher: {
           '@type': 'Organization',

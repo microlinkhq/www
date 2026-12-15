@@ -2,6 +2,9 @@ import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
 import AgentsPage, { Head } from '../../../src/pages/agents'
+import { Clients } from '../../../src/components/pages/agents/clients'
+import { CONNECT_GROUPS } from '../../../src/components/pages/home/hero/connect-options'
+import { headingsOf } from '../../utils/headings'
 import { renderMarkup } from '../../utils/render-markup'
 
 vi.mock('components/patterns/Layout', () => ({
@@ -62,6 +65,31 @@ describe('agents page', () => {
     ].forEach(id => {
       expect(markup, id).toContain(`<article id="${id}"`)
     })
+  })
+
+  test('client cards sit one heading level under their group', () => {
+    const headings = headingsOf(renderMarkup(<Clients />))
+    const levelOf = text =>
+      headings.find(heading => heading.text === text)?.level
+    expect(levelOf('Pick your client')).toBe(2)
+    expect(levelOf('AI chat apps')).toBe(3)
+    expect(levelOf('Coding agents')).toBe(3)
+    CONNECT_GROUPS.flatMap(group => group.clients).forEach(client => {
+      expect(levelOf(client.label), client.id).toBe(4)
+    })
+  })
+
+  test('the clients answer renders every client its FAQ text names', () => {
+    const answer = metaProps()
+      .structured.find(node => node['@type'] === 'FAQPage')
+      .mainEntity.find(({ name }) => name === 'Which AI clients are supported?')
+      .acceptedAnswer.text
+    const named = answer.match(/server: (.+) and more\./)[1].split(', ')
+    expect(named).toContain('Gemini CLI')
+    const markup = pageMarkup()
+    named.forEach(client =>
+      expect(markup, client).toContain(`/>${client}</span>`)
+    )
   })
 
   test('no part of the page tells a visitor to install npx or paste an API key', () => {

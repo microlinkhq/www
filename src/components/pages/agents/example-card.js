@@ -5,7 +5,7 @@ import CodeCopy from 'components/elements/Codecopy'
 import Flex from 'components/elements/Flex'
 import InputIcon from 'components/elements/Input/InputIcon'
 import Text from 'components/elements/Text'
-import { AGENTS_PAGE_URL, MCP_SERVER_URL } from 'helpers/agent-setup'
+import { CONNECT_INSTRUCTIONS } from 'helpers/agent-setup'
 import { borders, colors, fonts } from 'theme'
 
 const OPEN_IN = [
@@ -27,7 +27,7 @@ export const buildLaunchPrompt = (task, tool) =>
     '',
     task,
     '',
-    `If Microlink is not connected yet, add the remote MCP server ${MCP_SERVER_URL} and sign in with a free Microlink account. No API key needed. Steps for each client: ${AGENTS_PAGE_URL}`
+    `If Microlink is not connected yet, ${CONNECT_INSTRUCTIONS}`
   ].join('\n')
 
 const TILT_MAX = 10

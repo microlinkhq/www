@@ -8,11 +8,10 @@ const vercel = JSON.parse(
 )
 
 const sourceFiles = dir =>
-  fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
-    const full = path.join(dir, entry.name)
-    if (entry.isDirectory()) return sourceFiles(full)
-    return /\.(js|md)$/.test(entry.name) ? [full] : []
-  })
+  fs
+    .readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter(entry => entry.isFile())
+    .map(entry => path.join(entry.parentPath, entry.name))
 
 describe('/integrations/mcp moved to /agents', () => {
   test('the old page and its markdown copy redirect permanently', () => {

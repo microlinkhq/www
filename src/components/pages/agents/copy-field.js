@@ -10,7 +10,6 @@ export const CopyField = ({ label, value, onCopy }) => (
   <Flex
     role='group'
     aria-label={label}
-    onClickCapture={onCopy}
     css={theme({
       alignItems: 'center',
       gap: 2,
@@ -39,7 +38,7 @@ export const CopyField = ({ label, value, onCopy }) => (
     >
       {value}
     </Text>
-    <Box css={theme({ flex: 'none' })}>
+    <Box onClickCapture={onCopy} css={theme({ flex: 'none' })}>
       <CodeCopy text={value} />
     </Box>
   </Flex>

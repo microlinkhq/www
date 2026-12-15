@@ -50,8 +50,14 @@ export const examplesCss = `
     opacity: 0;
     transition: opacity 0.2s ease;
   }
-  .ex-card:hover .ex-copy {
+  .ex-card:hover .ex-copy,
+  .ex-card:focus-within .ex-copy {
     opacity: 1;
+  }
+  @media (hover: none) {
+    .ex-copy {
+      opacity: 1;
+    }
   }
   .ex-open {
     display: inline-flex;

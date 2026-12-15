@@ -4,6 +4,8 @@ export const AGENTS_PATH = '/agents'
 
 export const AGENTS_PAGE_URL = `https://microlink.io${AGENTS_PATH}`
 
+export const CONNECT_INSTRUCTIONS = `add the remote MCP server ${MCP_SERVER_URL} and sign in with a free Microlink account. No API key needed. Steps for each client: ${AGENTS_PAGE_URL}`
+
 const MCP_SERVER_NAME = 'microlink'
 
 export const CLAUDE_CODE_REMOTE_COMMAND = `claude mcp add --scope user --transport http ${MCP_SERVER_NAME} ${MCP_SERVER_URL}`

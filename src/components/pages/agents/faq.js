@@ -7,7 +7,7 @@ import Faq from 'components/patterns/Faq/Faq'
 import { SignupLink } from 'components/patterns/SignupLink'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { MCP_SERVER_URL } from 'helpers/agent-setup'
-import { theme } from 'theme'
+import { SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 const MCP_CLIENTS = [
   ['https://claude.com/docs/connectors/custom/add-unlisted', 'Claude'],
@@ -21,7 +21,8 @@ const MCP_CLIENTS = [
   [
     'https://code.visualstudio.com/docs/agent-customization/mcp-servers',
     'VS Code'
-  ]
+  ],
+  ['https://geminicli.com/docs/tools/mcp-server/', 'Gemini CLI']
 ]
 
 export const FAQ_ITEMS = [
@@ -225,8 +226,7 @@ export const FAQ_ITEMS = [
 export const AgentsFaq = () => (
   <Faq
     css={theme({
-      pt: [4, 4, 5, 5],
-      pb: [4, 4, 5, 5],
+      py: SECTION_VERTICAL_SPACING,
       borderTop: 1,
       borderTopColor: 'black10',
       borderBottom: 1,

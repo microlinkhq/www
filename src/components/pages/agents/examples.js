@@ -4,7 +4,7 @@ import Box from 'components/elements/Box'
 import Container from 'components/elements/Container'
 import Subhead from 'components/elements/Subhead'
 import Caption from 'components/patterns/Caption/Caption'
-import { layout, theme } from 'theme'
+import { layout, SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 import { ExampleCard } from './example-card'
 import { EXAMPLES, TOOLS } from './examples-data'
@@ -81,7 +81,7 @@ export const Examples = () => (
     id='examples'
     css={theme({
       bg: 'pinky',
-      pb: [5, 5, 6, 6],
+      py: SECTION_VERTICAL_SPACING,
       borderTop: 1,
       borderTopColor: 'black10',
       borderBottom: 1,
@@ -90,7 +90,7 @@ export const Examples = () => (
   >
     <Container
       css={theme({
-        pt: [5, 5, 6, 6],
+        pt: 0,
         alignItems: 'center',
         maxWidth: [layout.normal, layout.normal, layout.large, layout.large],
         px: [4, 4, 4, 4]

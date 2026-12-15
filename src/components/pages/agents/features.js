@@ -70,14 +70,14 @@ const FEATURES = [
 
 export const AgentFeatures = () => (
   <Features
-    css={theme({ px: 4, py: [5, 5, 6, 6] })}
+    css={theme({ px: 4 })}
     title={
       <Subhead css={theme({ width: '100%', textAlign: 'left' })}>
         Twenty product tools.{' '}
         <span
           css={theme({
             display: 'block',
-            color: '#7B61FF',
+            color: 'violet6',
             width: '100%',
             textAlign: 'left'
           })}

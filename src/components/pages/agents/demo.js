@@ -5,7 +5,7 @@ import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import Video from 'components/elements/Video/Video'
 import Block from 'components/patterns/Block/Block'
-import { theme } from 'theme'
+import { SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 export const Demo = () => (
   <Block
@@ -14,7 +14,7 @@ export const Demo = () => (
     flexDirection='column'
     css={theme({
       px: 4,
-      py: [4, 4, 5, 5],
+      py: SECTION_VERTICAL_SPACING,
       width: '100%',
       bg: 'pinky',
       borderTop: 1,
