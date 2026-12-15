@@ -10,25 +10,31 @@ const StyledVideo = styled(Box)`
   }
 `
 
-const Video = ({
-  autoPlay = true,
-  preload = 'metadata',
-  'aria-label': ariaLabel,
-  title,
-  ...props
-}) => (
-  <StyledVideo
-    as='video'
-    controls
-    autoPlay={autoPlay}
-    muted
-    loop
-    playsInline
-    preload={preload}
-    aria-label={ariaLabel || title}
-    title={title}
-    {...props}
-  />
+const Video = React.forwardRef(
+  (
+    {
+      autoPlay = true,
+      preload = 'metadata',
+      'aria-label': ariaLabel,
+      title,
+      ...props
+    },
+    ref
+  ) => (
+    <StyledVideo
+      ref={ref}
+      as='video'
+      controls
+      autoPlay={autoPlay}
+      muted
+      loop
+      playsInline
+      preload={preload}
+      aria-label={ariaLabel || title}
+      title={title}
+      {...props}
+    />
+  )
 )
 
 export default Video

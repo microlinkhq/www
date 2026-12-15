@@ -25,6 +25,10 @@ class FakeNode {
     this.style = { setProperty () {} }
   }
 
+  pause () {
+    this.paused = true
+  }
+
   get firstChild () {
     return this.childNodes[0] ?? null
   }

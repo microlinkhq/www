@@ -9,7 +9,7 @@ const vercel = JSON.parse(
 )
 
 const RETIRED_LINK =
-  /\/integrations\/mcp|(?:["'(]|microlink\.io)\/agents(?:\.md)?(?![\w-])/
+  /\/integrations\/mcp|(?:["'`(]|microlink\.io)\/agents(?:\.md)?(?![\w-])/
 
 const filesLinkingRetiredPaths = dir =>
   fs
@@ -53,7 +53,8 @@ describe('/integrations is the agent setup hub', () => {
       'nested/d.scss': "url('/agents.md')",
       'e.js': "'Set up Microlink from microlink.io/agents first.'",
       'f.md': '[setup](https://microlink.io/agents/)',
-      'g.js': "href: '/agents?ref=hero'"
+      'g.js': "href: '/agents?ref=hero'",
+      'h.jsx': 'href={`/agents#cursor`}'
     }
     const clean = {
       'logo.js': "src: '/images/agents/grok.svg'",

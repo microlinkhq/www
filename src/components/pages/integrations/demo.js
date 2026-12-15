@@ -1,13 +1,42 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 import Flex from 'components/elements/Flex'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import Video from 'components/elements/Video/Video'
 import Block from 'components/patterns/Block/Block'
+import { prefersReducedMotion } from 'helpers/reduced-motion'
 import { SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 import { DEMO_VIDEO_URL } from './constants'
+
+export const DemoVideo = () => {
+  const videoRef = useRef(null)
+  const [reduced, setReduced] = useState(false)
+
+  useEffect(() => {
+    const isReduced = prefersReducedMotion()
+    setReduced(isReduced)
+    if (isReduced) videoRef.current.pause()
+  }, [])
+
+  return (
+    <Video
+      ref={videoRef}
+      src={DEMO_VIDEO_URL}
+      title='Microlink MCP in action'
+      autoPlay={!reduced}
+      controls={reduced}
+      css={theme({
+        width: ['100%', '100%', '100%', '50%'],
+        mt: [3, 3, 4, 0],
+        maxWidth: ['100%', '100%', '750px', '900px'],
+        borderRadius: 3,
+        boxShadow: '0 32px 80px rgba(0,0,0,0.1), 0 8px 24px rgba(0,0,0,0.1)'
+      })}
+    />
+  )
+}
 
 export const Demo = () => (
   <Block
@@ -72,18 +101,7 @@ export const Demo = () => (
           extracts, straight from the live web. Type a request. Get a result.
         </Text>
       </Flex>
-      <Video
-        src={DEMO_VIDEO_URL}
-        title='Microlink MCP in action'
-        controls={false}
-        css={theme({
-          width: ['100%', '100%', '100%', '50%'],
-          mt: [3, 3, 4, 0],
-          maxWidth: ['100%', '100%', '750px', '900px'],
-          borderRadius: 3,
-          boxShadow: '0 32px 80px rgba(0,0,0,0.1), 0 8px 24px rgba(0,0,0,0.1)'
-        })}
-      />
+      <DemoVideo />
     </Flex>
   </Block>
 )

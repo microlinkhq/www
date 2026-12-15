@@ -71,14 +71,23 @@ describe('agents examples', () => {
     EXAMPLES.forEach(({ prompt, result }) => {
       expect(result, prompt).not.toMatch(/API key/)
       expect(result, prompt).not.toMatch(/(?<!about )80 ?%/i)
+      expect(result, prompt).not.toMatch(/rate limit/i)
     })
   })
 
-  test('every tool has a pill and every wide example has a grid rule', () => {
-    const markup = renderMarkup(<Examples />)
-    TOOLS.forEach(({ tool }) =>
-      expect(markup, tool).toContain('aria-pressed="false"')
+  test('every example names a tool that has a pill', () => {
+    const tools = TOOLS.map(({ tool }) => tool)
+    EXAMPLES.forEach(({ prompt, tool }) =>
+      expect(tools, prompt).toContain(tool)
     )
+  })
+
+  test('every tool has its own unpressed pill and every wide example has a grid rule', async () => {
+    const dom = await mountInFakeDom(<Examples />)
+    TOOLS.forEach(({ tool }) =>
+      expect(pill(dom, tool)?.attributes['aria-pressed'], tool).toBe('false')
+    )
+    const markup = renderMarkup(<Examples />)
     const spans = [...new Set(EXAMPLES.flatMap(example => example.span ?? []))]
     spans.forEach(span => {
       expect(markup).toContain(`data-span="${span}"`)

@@ -1,4 +1,6 @@
 import { Markdown as MarkdownIcon } from 'components/icons/Markdown'
+import { AGENT_CLIENTS } from 'helpers/agent-clients'
+import { INTEGRATIONS_PATH } from 'helpers/agent-setup'
 import { Bot as BotIcon } from 'components/icons/Bot'
 import { Award as AwardIcon } from 'components/icons/Award'
 import { Building2 as Building2Icon } from 'components/icons/Building2'
@@ -100,6 +102,13 @@ const screenshotToolMatcher = ({ location }) =>
     '/tools/website-screenshot/mobile'
   ].some(path => location.pathname === path)
 
+const AGENT_PATHS = new Set([
+  INTEGRATIONS_PATH,
+  ...AGENT_CLIENTS.map(({ path }) => path)
+])
+export const agentsMatcher = ({ location }) =>
+  AGENT_PATHS.has(location.pathname.replace(/(.)\/+$/, '$1'))
+
 const createNavigationItem = ({
   label,
   href,
@@ -137,7 +146,8 @@ export const DIRECT_NAV_ITEMS = [DOCUMENTATION_NAV_ITEM, PRICING_NAV_ITEM]
 const TOOLS_INTEGRATIONS_ITEMS = [
   createNavigationItem({
     label: 'Agents',
-    href: '/integrations',
+    href: INTEGRATIONS_PATH,
+    actively: agentsMatcher,
     description: 'Connect Claude, ChatGPT, Cursor',
     icon: BrainIcon
   }),

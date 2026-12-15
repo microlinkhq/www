@@ -191,8 +191,7 @@ export const EXAMPLES = [
     tool: 'video',
     prompt:
       'Get the direct MP4 from this Vimeo embed so I can cache it locally',
-    result:
-      'A direct, playable MP4 source URL. No embed, no JavaScript, no rate limits.',
+    result: 'A direct, playable MP4 source URL. No embed, no JavaScript.',
     hidden: true
   },
   {
@@ -207,8 +206,7 @@ export const EXAMPLES = [
     tool: 'audio',
     prompt:
       'Extract the audio stream from this SoundCloud track so I can embed it',
-    result:
-      'A direct playable audio URL from SoundCloud. No scraping setup, no rate limits.'
+    result: 'A direct playable audio URL from SoundCloud. No scraping setup.'
   },
   {
     tool: 'audio',

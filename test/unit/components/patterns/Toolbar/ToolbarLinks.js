@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 
 import {
   NAVIGATION_SECTIONS,
+  agentsMatcher,
   getToolbarSectionFromPathname,
   withGroupItems
 } from '../../../../../src/components/patterns/Toolbar/ToolbarLinks'
@@ -180,5 +181,29 @@ describe('toolbar grouped sections', () => {
     ['https://unavatar.io', '']
   ])('maps %s to the %s section', (pathname, section) => {
     expect(getToolbarSectionFromPathname(pathname)).toBe(section)
+  })
+})
+
+describe('agents nav item', () => {
+  test('uses the agents matcher', () => {
+    const agents = groupOf('Tools', 'Integrations').items.find(
+      ({ label }) => label === 'Agents'
+    )
+    expect(agents.actively).toBe(agentsMatcher)
+  })
+
+  test.each([
+    ['/integrations', true],
+    ['/integrations/', true],
+    ['/integrations/claude', true],
+    ['/integrations/gemini-cli/', true],
+    ['/integrations/sdk', false],
+    ['/integrations/cli', false],
+    ['/integrations/n8n', false],
+    ['/integrations/builder', false],
+    ['/integrations-x', false],
+    ['/', false]
+  ])('%s is active: %s', (pathname, active) => {
+    expect(agentsMatcher({ location: { pathname } })).toBe(active)
   })
 })

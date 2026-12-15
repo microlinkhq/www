@@ -26,7 +26,7 @@ const AgentSteps = ({ client, named }) => (
   <>
     {named && <strong>{client.label}: </strong>}
     {client.agent.map((line, index) => (
-      <React.Fragment key={index}>
+      <React.Fragment key={line}>
         {index > 0 && ' '}
         <RichText>{line}</RichText>
       </React.Fragment>
