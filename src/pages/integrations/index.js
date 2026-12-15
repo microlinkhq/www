@@ -18,11 +18,11 @@ import { colors, layout, SECTION_VERTICAL_SPACING, shadows, theme } from 'theme'
 
 const INTEGRATIONS = [
   {
-    name: 'MCP',
+    name: 'Agents',
     category: 'AI agents',
     description:
-      'Give Claude, Cursor, Codex, and any MCP client a browser for screenshots, scraping, search, PDFs, and more.',
-    href: '/integrations/mcp',
+      'Connect Claude, ChatGPT, Cursor, Codex, and any MCP client in one step. Sign in once, no API key.',
+    href: '/agents',
     icon: Cpu,
     accent: 'pink7'
   },
@@ -171,7 +171,7 @@ const IntegrationCard = ({
 export const Head = () => (
   <Meta
     title='Integrations'
-    description='Connect Microlink to AI agents, automation platforms, applications, frontend frameworks, and your terminal through MCP, n8n, Zapier, the SDK, CLI, and component builder.'
+    description='Connect Microlink to AI agents, automation platforms, applications, frontend frameworks, and your terminal through the MCP server, n8n, Zapier, the SDK, CLI, and component builder.'
     structured={[
       {
         '@context': 'https://schema.org',

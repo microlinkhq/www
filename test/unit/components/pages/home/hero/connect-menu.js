@@ -161,8 +161,8 @@ describe('hero connect menu', () => {
     expect(html).not.toContain('<button')
   })
 
-  test('footers link to the MCP docs or copy the MCP URL', () => {
-    expect(groupOf('chat').footer.href).toBe('/docs/api/getting-started/mcp')
+  test('footers link to the agents page or copy the MCP URL', () => {
+    expect(groupOf('chat').footer.href).toBe('/agents')
     expect(isExternal(groupOf('chat').footer.href)).toBe(false)
     expect(groupOf('coding').footer.copy).toBe(MCP_SERVER_URL)
   })
@@ -177,7 +177,7 @@ describe('hero connect menu', () => {
   test('https and http open off-site, a site path does not', () => {
     expect(isExternal('https://claude.ai/new')).toBe(true)
     expect(isExternal('http://example.com/setup')).toBe(true)
-    expect(isExternal('/docs/api/getting-started/mcp')).toBe(false)
+    expect(isExternal('/agents')).toBe(false)
   })
 
   test('a link row opens off-site and a copy row is a button', () => {
@@ -217,7 +217,7 @@ describe('hero connect menu', () => {
     )
   })
 
-  test('the docs footer stays on this site', () => {
+  test('the agents footer stays on this site', () => {
     const docs = renderMarkup(
       <GroupFooter
         footer={groupOf('chat').footer}
@@ -225,7 +225,7 @@ describe('hero connect menu', () => {
         copy={() => {}}
       />
     )
-    expect(docs).toContain('href="/docs/api/getting-started/mcp"')
+    expect(docs).toContain('href="/agents"')
     expect(docs).not.toContain('target="_blank"')
 
     const footer = groupOf('coding').footer

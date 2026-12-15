@@ -136,9 +136,9 @@ export const DIRECT_NAV_ITEMS = [DOCUMENTATION_NAV_ITEM, PRICING_NAV_ITEM]
 
 const TOOLS_INTEGRATIONS_ITEMS = [
   createNavigationItem({
-    label: 'MCP',
-    href: '/integrations/mcp',
-    description: 'Microlink for your AI agent',
+    label: 'Agents',
+    href: '/agents',
+    description: 'Connect Claude, ChatGPT, Cursor',
     icon: BrainIcon
   }),
   createNavigationItem({

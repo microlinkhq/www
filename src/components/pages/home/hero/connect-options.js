@@ -1,4 +1,5 @@
 import {
+  AGENTS_PATH,
   CLAUDE_CODE_REMOTE_COMMAND,
   CLAUDE_CONNECTOR_URL,
   CODEX_REMOTE_COMMAND,
@@ -7,8 +8,6 @@ import {
   MCP_SERVER_URL,
   VSCODE_INSTALL_URL
 } from 'helpers/agent-setup'
-
-const MCP_DOCS_PATH = '/docs/api/getting-started/mcp'
 
 export const CONNECT_GROUPS = [
   {
@@ -21,7 +20,8 @@ export const CONNECT_GROUPS = [
         domain: 'claude.ai',
         description: 'Opens the connector form',
         href: CLAUDE_CONNECTOR_URL,
-        action: 'Add'
+        action: 'Add',
+        cta: 'Add to Claude'
       },
       {
         id: 'chatgpt',
@@ -42,9 +42,9 @@ export const CONNECT_GROUPS = [
       }
     ],
     footer: {
-      id: 'other-clients',
-      label: 'Other MCP clients',
-      href: MCP_DOCS_PATH
+      id: 'all-clients',
+      label: 'Every client, step by step',
+      href: AGENTS_PATH
     }
   },
   {
@@ -74,6 +74,7 @@ export const CONNECT_GROUPS = [
         description: 'Installs it in Cursor',
         href: CURSOR_INSTALL_URL,
         action: 'Install',
+        cta: 'Install in Cursor',
         desktopOnly: true
       },
       {
@@ -83,6 +84,7 @@ export const CONNECT_GROUPS = [
         description: 'Installs it for GitHub Copilot',
         href: VSCODE_INSTALL_URL,
         action: 'Install',
+        cta: 'Install in VS Code',
         desktopOnly: true
       },
       {

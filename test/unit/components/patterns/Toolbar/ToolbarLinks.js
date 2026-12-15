@@ -72,7 +72,7 @@ describe('toolbar grouped sections', () => {
 
   test('integrations are things you add to your own stack, by audience', () => {
     expect(labelsOf(groupOf('Tools', 'Integrations').items)).toEqual([
-      'MCP',
+      'Agents',
       'SDK',
       'CLI',
       'n8n',
@@ -160,7 +160,7 @@ describe('toolbar grouped sections', () => {
     ['/tools/website-screenshot/bulk', 'Tools'],
     ['/tools/website-screenshot/mobile', 'Tools'],
     ['/editor', 'Tools'],
-    ['/integrations/mcp', 'Tools'],
+    ['/agents', 'Tools'],
     ['/extensions', 'Tools'],
     ['/tools', 'Tools'],
     ['/screenshot', 'Products'],

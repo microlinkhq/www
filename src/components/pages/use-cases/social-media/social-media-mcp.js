@@ -14,7 +14,7 @@ export const CONTENT = {
     title: 'Read YouTube, Instagram, TikTok and X from one MCP server',
     intro:
       'This YouTube MCP server reads Instagram, TikTok and X too: add @microlink/mcp to your AI client with an API key, paste a link, and the agent gets the transcript, the post text or the video data back. The scope is one public URL per tool call. It does not search a network, read a timeline or list the posts of a profile, so it fits agents that summarize, quote or catalog the links people hand them.',
-    cta: { label: 'Set up the MCP server', href: '/integrations/mcp' }
+    cta: { label: 'Set up the MCP server', href: '/agents' }
   },
   problem: {
     eyebrow: 'The problem',
@@ -22,13 +22,13 @@ export const CONTENT = {
     paragraphs: [
       'Your assistant gets a YouTube link and you want a summary of the talk, or an Instagram post, a tweet or a TikTok and you want what it says. The model cannot open the link: these networks render for logged-in apps and push automated traffic to a sign-in screen.',
       'Wiring each official API into the agent is a project per network. YouTube needs a Cloud project and a quota, X a developer app with prepaid credits, Instagram a Meta app with tokens, and the TikTok Research API is open only to approved researchers. MCP itself does not help with that part: it is the standard way for an agent to call tools, and the data comes from whichever server you connect.',
-      'The Microlink MCP server exposes the [Microlink API](/integrations/mcp) as tools. The agent passes the URL, the server calls the API with your key, and the [built-in proxy](/features/proxy) resolves on its own when a network pushes back. One server, one key, four networks.'
+      'The Microlink MCP server exposes the [Microlink API](/agents) as tools. The agent passes the URL, the server calls the API with your key, and the [built-in proxy](/features/proxy) resolves on its own when a network pushes back. One server, one key, four networks.'
     ]
   },
   how: {
     title: 'How to read social media posts over MCP',
     intro:
-      'The server runs over stdio: your AI client starts it with npx and talks to it through standard input and output. It needs Node.js 24 or newer. The [MCP integration guide](/integrations/mcp) has the setup for each client.',
+      'The server runs over stdio: your AI client starts it with npx and talks to it through standard input and output. It needs Node.js 24 or newer. The [MCP integration guide](/agents) has the setup for each client.',
     steps: [
       {
         label: '1 · Add the server with your API key',
@@ -143,7 +143,7 @@ export const CONTENT = {
       question:
         'How do I add a YouTube MCP server to Claude, Cursor or VS Code?',
       answer:
-        'Add @microlink/mcp to the MCP config of your client with npx as the command and your API key in MICROLINK_API_KEY, then restart the client. The same server reads YouTube, Instagram, TikTok and X. The [MCP integration guide](/integrations/mcp) has the exact block for each client.'
+        'Add @microlink/mcp to the MCP config of your client with npx as the command and your API key in MICROLINK_API_KEY, then restart the client. The same server reads YouTube, Instagram, TikTok and X. The [MCP integration guide](/agents) has the exact block for each client.'
     },
     {
       question: 'Can an MCP server get YouTube transcripts?',
@@ -170,7 +170,7 @@ export const CONTENT = {
     headlinePrefix: 'Ready to give your agent',
     headlineAccent: 'social media access',
     body: 'YouTube transcripts, Instagram posts, X posts and TikTok videos from one MCP server and one API key. Get your free key and connect it today.',
-    href: '/integrations/mcp',
+    href: '/agents',
     label: 'Connect the server'
   },
   howTo: {

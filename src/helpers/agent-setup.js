@@ -32,6 +32,10 @@ ${PROMPT_TAIL}`
 
 export const MCP_SERVER_URL = 'https://mcp.microlink.io'
 
+export const AGENTS_PATH = '/agents'
+
+export const AGENTS_PAGE_URL = `https://microlink.io${AGENTS_PATH}`
+
 const MCP_SERVER_NAME = 'microlink'
 
 export const CLAUDE_CODE_REMOTE_COMMAND = `claude mcp add --scope user --transport http ${MCP_SERVER_NAME} ${MCP_SERVER_URL}`

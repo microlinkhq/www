@@ -18,8 +18,8 @@ describe('MCP source link', () => {
     expect(offenders).toEqual([])
   })
 
-  test('the MCP integration page links to the package in the monorepo', () => {
-    const page = SOURCES['../../../src/pages/integrations/mcp.js']
+  test('the agents page links to the package in the monorepo', () => {
+    const page = SOURCES['../../../src/components/pages/agents/hero.js']
     expect(page).toContain(MCP_SOURCE)
   })
 })

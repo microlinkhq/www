@@ -18,7 +18,7 @@ export const AGENT_TASK = {
   audio: 'extract the audio from'
 }
 
-export const MCP_SETUP_URL = 'https://microlink.io/integrations/mcp'
+export const MCP_SETUP_URL = 'https://microlink.io/agents'
 
 export const agentPromptFor = task =>
   `Using the Microlink MCP server, ${task}.\n\nIf your agent doesn't have it yet, add it first (one config block): ${MCP_SETUP_URL}`

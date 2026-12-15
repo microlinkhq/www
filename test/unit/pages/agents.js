@@ -1,0 +1,81 @@
+import React from 'react'
+import { describe, expect, test, vi } from 'vitest'
+
+import AgentsPage, { Head } from '../../../src/pages/agents'
+import { renderMarkup } from '../../utils/render-markup'
+
+vi.mock('components/patterns/Layout', () => ({
+  default: ({ children }) => children
+}))
+vi.mock('components/elements/Video/Video', () => ({ default: () => null }))
+vi.mock('components/elements/Meta/Meta', () => ({
+  default: props => {
+    globalThis.__metaProps = props
+    return null
+  }
+}))
+
+const PAGE_URL = 'https://microlink.io/agents'
+
+const metaProps = () => {
+  renderMarkup(<Head />, { url: '/agents' })
+  return globalThis.__metaProps
+}
+
+const pageMarkup = () => renderMarkup(<AgentsPage />, { url: '/agents' })
+
+describe('agents page', () => {
+  test('describes itself at /agents, never at the retired /integrations/mcp', () => {
+    const meta = metaProps()
+    const ids = meta.structured.map(node => node['@id']).filter(Boolean)
+    expect(ids).toContain(PAGE_URL)
+    expect(ids).toContain(`${PAGE_URL}#faq`)
+    expect(JSON.stringify(meta)).not.toContain('/integrations/mcp')
+    expect(meta.description).toMatch(/no API key/)
+  })
+
+  test('the FAQ markup answers every question the page renders', () => {
+    const faq = metaProps().structured.find(node => node['@type'] === 'FAQPage')
+    const markup = pageMarkup()
+    faq.mainEntity.forEach(({ name }) => {
+      expect(markup).toContain(name.replace(/'/g, '&#x27;'))
+    })
+  })
+
+  test('the hero hands out the remote server URL to copy', () => {
+    const markup = pageMarkup()
+    expect(markup).toContain('aria-label="Microlink MCP server URL"')
+    expect(markup).toContain('>https://mcp.microlink.io</code>')
+  })
+
+  test('every client has an anchor card, so /agents#cursor lands on it', () => {
+    const markup = pageMarkup()
+    ;[
+      'claude',
+      'chatgpt',
+      'grok-bot',
+      'claude-code',
+      'codex',
+      'cursor',
+      'vscode',
+      'gemini-cli'
+    ].forEach(id => {
+      expect(markup, id).toContain(`<article id="${id}"`)
+    })
+  })
+
+  test('no part of the page tells a visitor to install npx or paste an API key', () => {
+    const text = pageMarkup()
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&quot;/g, '"')
+    expect(text).not.toMatch(/npx -y|MICROLINK_API_KEY|your-api-key/)
+    const faqText = metaProps()
+      .structured.find(node => node['@type'] === 'FAQPage')
+      .mainEntity.map(entry => entry.acceptedAnswer.text)
+      .join(' ')
+    expect(faqText).not.toMatch(/npx -y|MICROLINK_API_KEY|Buy a key/)
+    expect(faqText).toMatch(
+      /Do I need an API key\?|No\. Your client opens a Microlink sign-in/
+    )
+  })
+})

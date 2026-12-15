@@ -16,7 +16,7 @@ export const CONTENT = {
     title: 'Give your AI agent LinkedIn data with an MCP server',
     intro:
       'This LinkedIn MCP setup is one server and one key: add @microlink/mcp to your AI client with a Microlink API key, paste a LinkedIn link, and the agent gets the public profile, company page, job posting or post back as Markdown or JSON. The scope is one public URL per tool call. It does not search for people, it does not read Sales Navigator, it returns no emails or phone numbers and no full post history, and it cannot post, message or connect. The server never signs in to LinkedIn, so your account and its cookies stay out of the agent.',
-    cta: { label: 'Set up the MCP server', href: '/integrations/mcp' }
+    cta: { label: 'Set up the MCP server', href: '/agents' }
   },
   problem: {
     eyebrow: 'The problem',
@@ -24,13 +24,13 @@ export const CONTENT = {
     paragraphs: [
       'You paste a LinkedIn link into your assistant and ask who this person is, what the company does or what the job requires. The model cannot open it: LinkedIn sends automated traffic to its sign-in wall.',
       'The LinkedIn MCP servers that get past the wall usually do it as you. They ask for the session cookie of your account or an OAuth login, and then an agent browses LinkedIn under your name. LinkedIn’s help pages say members who use automation tools risk having their accounts restricted or shut down. The official API is the other route, and its documentation says most permissions and partner programs require explicit approval.',
-      'The Microlink MCP server exposes the [Microlink API](/integrations/mcp) as tools. The agent passes the URL, the server reads the page a visitor without an account gets, and the [built-in proxy](/features/proxy) resolves on its own when LinkedIn pushes back. The only credential is your Microlink API key.'
+      'The Microlink MCP server exposes the [Microlink API](/agents) as tools. The agent passes the URL, the server reads the page a visitor without an account gets, and the [built-in proxy](/features/proxy) resolves on its own when LinkedIn pushes back. The only credential is your Microlink API key.'
     ]
   },
   how: {
     title: 'How to connect a LinkedIn MCP server to your agent',
     intro:
-      'The server runs over stdio: your AI client starts it with npx and talks to it through standard input and output. It needs Node.js 24 or newer. The [MCP integration guide](/integrations/mcp) has the setup for each client.',
+      'The server runs over stdio: your AI client starts it with npx and talks to it through standard input and output. It needs Node.js 24 or newer. The [MCP integration guide](/agents) has the setup for each client.',
     steps: [
       {
         label: '1 · Add the server with your API key',
@@ -155,7 +155,7 @@ export const CONTENT = {
     {
       question: 'How do I add a LinkedIn MCP server to Claude or Cursor?',
       answer:
-        'Add @microlink/mcp to the MCP config of your client with npx as the command and your Microlink API key in MICROLINK_API_KEY, then restart the client. Paste a LinkedIn URL and ask about it. The [MCP integration guide](/integrations/mcp) has the exact block for Claude Code, Cursor, VS Code and other clients.'
+        'Add @microlink/mcp to the MCP config of your client with npx as the command and your Microlink API key in MICROLINK_API_KEY, then restart the client. Paste a LinkedIn URL and ask about it. The [MCP integration guide](/agents) has the exact block for Claude Code, Cursor, VS Code and other clients.'
     },
     {
       question: 'Does this LinkedIn MCP need my LinkedIn login or cookies?',
@@ -184,7 +184,7 @@ export const CONTENT = {
     headlinePrefix: 'Ready to give your agent',
     headlineAccent: 'LinkedIn pages',
     body: 'Public profiles, company pages, job postings and posts through one MCP server and one API key, with no LinkedIn account. Get your free key and connect it today.',
-    href: '/integrations/mcp',
+    href: '/agents',
     label: 'Connect the server'
   },
   howTo: {
