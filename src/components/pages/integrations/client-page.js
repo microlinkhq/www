@@ -24,7 +24,6 @@ const application = client => ({
   description: clientMeta(client).description,
   url: pageUrl(client),
   applicationCategory: 'DeveloperApplication',
-  operatingSystem: client.label,
   featureList: CAPABILITIES.map(({ name }) => name),
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
   provider: { '@type': 'Organization', name: 'Microlink', url: SITE_ORIGIN }

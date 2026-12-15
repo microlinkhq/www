@@ -83,6 +83,7 @@ describe.each(AGENT_CLIENTS)('$label integration page', client => {
     const [app] = globalThis.__metaProps.structured
     expect(app['@type']).toBe('SoftwareApplication')
     expect(app.url).toBe(`https://microlink.io/integrations/${client.id}`)
+    expect(app).not.toHaveProperty('operatingSystem')
     expect(app.featureList).toEqual(CAPABILITIES.map(({ name }) => name))
     app.featureList.forEach(name => expect(inline).toContain(name))
   })

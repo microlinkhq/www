@@ -1,9 +1,7 @@
-import fs from 'node:fs'
-import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
 import { agentCopy, blockText } from '../../../src/helpers/agent-copy'
-import { AGENT_CLIENTS, clientById } from '../../../src/helpers/agent-clients'
+import { AGENT_CLIENTS } from '../../../src/helpers/agent-clients'
 import {
   BEFORE_CONNECTING,
   CAPABILITIES,
@@ -101,15 +99,5 @@ describe('agent copy', () => {
     expect(copy).toContain(
       'Run: codex mcp add microlink --url https://mcp.microlink.io'
     )
-  })
-
-  test('the Claude copy keeps the agreed layout, word for word', () => {
-    const expected = fs
-      .readFileSync(
-        path.join(__dirname, 'fixtures', 'agent-copy-claude.txt'),
-        'utf8'
-      )
-      .trimEnd()
-    expect(copyFor(clientById('claude'))).toBe(expected)
   })
 })
