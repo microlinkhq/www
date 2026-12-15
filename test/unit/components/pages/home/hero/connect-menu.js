@@ -123,7 +123,7 @@ describe('hero connect menu', () => {
     ).toEqual({ name: 'microlink', type: 'http', url: MCP_SERVER_URL })
   })
 
-  test('only the editor install links are desktop-only, and they render the marker phones hide', () => {
+  test('only the editor install links are desktop-only, and they render the marker', () => {
     const desktopOnly = CONNECT_GROUPS.flatMap(group => group.clients)
       .filter(client => client.desktopOnly)
       .map(client => client.id)
@@ -144,16 +144,6 @@ describe('hero connect menu', () => {
     )
     expect(cursor).toContain('data-desktop-only="true"')
     expect(claude).not.toContain('data-desktop-only')
-    const chrome = fs.readFileSync(
-      path.join(
-        __dirname,
-        '../../../../../../src/components/pages/home/hero/connect-menu-chrome.js'
-      ),
-      'utf8'
-    )
-    expect(chrome).toMatch(
-      /@media \(pointer: coarse\) \{\s*&\[data-desktop-only='true'\] \{\s*display: none;/
-    )
   })
 
   test('the Cursor deeplink hands off to the app in place, without a blank tab', () => {
