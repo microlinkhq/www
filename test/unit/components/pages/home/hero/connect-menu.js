@@ -75,7 +75,7 @@ describe('hero connect menu', () => {
       expect(html, client.id).toContain(`href="/integrations/${client.id}"`)
       expect(html, client.id).not.toContain('target="_blank"')
       expect(html, client.id).not.toContain('<button')
-      expect(html, client.id).toContain('Set up')
+      expect(html, client.id).toMatch(/>Set up<svg/)
       expect(html, client.id).toContain(
         `aria-label="Set up Microlink in ${client.label}"`
       )

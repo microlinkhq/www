@@ -66,6 +66,7 @@ describe('integrations client action', () => {
     expect(isExternal('https://claude.ai/new')).toBe(true)
     expect(isExternal('http://example.com/setup')).toBe(true)
     expect(isExternal('/integrations')).toBe(false)
+    expect(isExternal('/go?to=https://claude.ai')).toBe(false)
     expect(isExternal('cursor://anysphere.cursor-deeplink/mcp/install')).toBe(
       false
     )
