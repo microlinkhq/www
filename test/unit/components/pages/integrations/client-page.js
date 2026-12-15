@@ -52,12 +52,12 @@ describe.each(AGENT_CLIENTS)('$label integration page', client => {
   })
 
   test('shows the main action of the client', () => {
-    if (client.menu.href) {
+    if (client.install.href) {
       expect(markup).toContain(
-        `href="${client.menu.href.replace(/&/g, '&amp;')}"`
+        `href="${client.install.href.replace(/&/g, '&amp;')}"`
       )
     } else {
-      expect(markup).toContain(`>${client.menu.copy}</code>`)
+      expect(markup).toContain(`>${client.install.copy}</code>`)
     }
   })
 

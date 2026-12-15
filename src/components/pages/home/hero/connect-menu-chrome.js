@@ -161,12 +161,6 @@ const rowChrome = css`
     outline: none;
     box-shadow: ${focusRing(colors.link)};
   }
-
-  @media (pointer: coarse) {
-    &[data-desktop-only='true'] {
-      display: none;
-    }
-  }
 `
 
 export const Row = styled.button`

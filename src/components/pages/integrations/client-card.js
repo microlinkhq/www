@@ -97,25 +97,25 @@ const linkTarget = href =>
 const ClientLink = ({ client }) => (
   <Button
     as='a'
-    href={client.menu.href}
-    {...linkTarget(client.menu.href)}
+    href={client.install.href}
+    {...linkTarget(client.install.href)}
     onClick={() => track(client, 'open')}
   >
-    {client.menu.cta}
+    {client.install.cta}
   </Button>
 )
 
 export const ClientAction = ({ client }) => {
-  if (!client.menu.href) {
+  if (!client.install.href) {
     return (
       <CopyField
-        label={client.menu.copies}
-        value={client.menu.copy}
+        label={client.install.copies}
+        value={client.install.copy}
         onCopy={() => track(client, 'copy')}
       />
     )
   }
-  if (!client.menu.desktopOnly) return <ClientLink client={client} />
+  if (!client.install.desktopOnly) return <ClientLink client={client} />
   return (
     <>
       <DesktopOnly>

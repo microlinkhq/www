@@ -25,10 +25,9 @@ export const AGENT_CLIENTS = [
     label: 'Claude',
     domain: 'claude.ai',
     covers: 'claude.ai, Claude Desktop and the Claude mobile apps',
-    menu: {
-      description: 'Opens the connector form',
+    summary: 'One click, no API key',
+    install: {
       href: CLAUDE_CONNECTOR_URL,
-      action: 'Add',
       cta: 'Add to Claude'
     },
     steps: [
@@ -52,8 +51,8 @@ export const AGENT_CLIENTS = [
     label: 'ChatGPT',
     domain: 'chatgpt.com',
     covers: 'ChatGPT on the web',
-    menu: {
-      description: 'Paste it in Plugins, on the web',
+    summary: 'Custom MCP server, on the web',
+    install: {
       copy: MCP_SERVER_URL,
       copies: 'the Microlink MCP URL for ChatGPT'
     },
@@ -78,8 +77,8 @@ export const AGENT_CLIENTS = [
     domain: 'grok.com',
     logo: '/images/agents/grok.svg',
     covers: 'Grok on the web',
-    menu: {
-      description: 'Paste it in Connectors',
+    summary: 'Custom connector, on the web',
+    install: {
       copy: MCP_SERVER_URL,
       copies: 'the Microlink MCP URL for Grok'
     },
@@ -101,8 +100,8 @@ export const AGENT_CLIENTS = [
     label: 'Claude Code',
     domain: 'claude.ai',
     covers: 'Claude Code in every project',
-    menu: {
-      description: 'Run it, then /mcp to sign in',
+    summary: 'One command, then sign in',
+    install: {
       copy: CLAUDE_CODE_REMOTE_COMMAND,
       copies: 'the Claude Code command'
     },
@@ -125,8 +124,8 @@ export const AGENT_CLIENTS = [
     label: 'Codex',
     domain: 'chatgpt.com',
     covers: 'the Codex CLI, the Codex app and the IDE extension',
-    menu: {
-      description: 'Run it, then sign in',
+    summary: 'One command, then sign in',
+    install: {
       copy: CODEX_REMOTE_COMMAND,
       copies: 'the Codex command'
     },
@@ -149,10 +148,9 @@ export const AGENT_CLIENTS = [
     label: 'Cursor',
     domain: 'cursor.com',
     covers: 'Cursor',
-    menu: {
-      description: 'Installs it in Cursor',
+    summary: 'One-click install',
+    install: {
       href: CURSOR_INSTALL_URL,
-      action: 'Install',
       cta: 'Install in Cursor',
       desktopOnly: true
     },
@@ -175,10 +173,9 @@ export const AGENT_CLIENTS = [
     label: 'VS Code',
     domain: 'code.visualstudio.com',
     covers: 'GitHub Copilot in VS Code',
-    menu: {
-      description: 'Installs it for GitHub Copilot',
+    summary: 'One-click install for Copilot',
+    install: {
       href: VSCODE_INSTALL_URL,
-      action: 'Install',
       cta: 'Install in VS Code',
       desktopOnly: true
     },
@@ -199,8 +196,8 @@ export const AGENT_CLIENTS = [
     label: 'Gemini CLI',
     domain: 'gemini.google.com',
     covers: 'Gemini CLI in every project',
-    menu: {
-      description: 'Run it, then sign in',
+    summary: 'One command, then sign in',
+    install: {
       copy: GEMINI_CLI_REMOTE_COMMAND,
       copies: 'the Gemini CLI command'
     },

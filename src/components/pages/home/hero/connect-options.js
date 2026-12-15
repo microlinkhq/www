@@ -15,12 +15,13 @@ const GROUP_FOOTERS = {
   }
 }
 
-const menuRow = ({ id, label, domain, logo, menu }) => ({
+const menuRow = ({ id, label, domain, logo, summary, path }) => ({
   id,
   label,
   domain,
   logo,
-  ...menu
+  description: summary,
+  href: path
 })
 
 export const CONNECT_GROUPS = CLIENT_GROUPS.map(({ value, label }) => ({

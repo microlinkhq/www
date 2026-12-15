@@ -62,8 +62,8 @@ describe('integrations client action', () => {
   })
 
   test('every client with a link names its call to action', () => {
-    AGENT_CLIENTS.filter(client => client.menu.href).forEach(client =>
-      expect(client.menu.cta, client.id).toBeTruthy()
+    AGENT_CLIENTS.filter(client => client.install.href).forEach(client =>
+      expect(client.install.cta, client.id).toBeTruthy()
     )
   })
 })
