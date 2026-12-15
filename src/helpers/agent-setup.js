@@ -44,10 +44,8 @@ export const CLAUDE_CONNECTOR_URL = `https://claude.ai/customize/connectors?moda
   MCP_SERVER_URL
 )}`
 
-const base64Json = value => btoa(JSON.stringify(value))
-
 export const CURSOR_INSTALL_URL = `cursor://anysphere.cursor-deeplink/mcp/install?name=${MCP_SERVER_NAME}&config=${encodeURIComponent(
-  base64Json({ url: MCP_SERVER_URL })
+  btoa(JSON.stringify({ url: MCP_SERVER_URL }))
 )}`
 
 const VSCODE_INSTALL_URI = `vscode:mcp/install?${encodeURIComponent(

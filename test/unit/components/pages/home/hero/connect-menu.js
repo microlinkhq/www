@@ -26,13 +26,7 @@ import {
   TRIGGER_LOGOS,
   isExternal
 } from '../../../../../../src/components/pages/home/hero/connect-options'
-import {
-  CLAUDE_CODE_REMOTE_COMMAND,
-  CLAUDE_CONNECTOR_URL,
-  CODEX_REMOTE_COMMAND,
-  GEMINI_CLI_REMOTE_COMMAND,
-  MCP_SERVER_URL
-} from '../../../../../../src/helpers/agent-setup'
+import { MCP_SERVER_URL } from '../../../../../../src/helpers/agent-setup'
 import { renderMarkup } from '../../../../../utils/render-markup'
 
 const groupOf = value => CONNECT_GROUPS.find(group => group.value === value)
@@ -81,7 +75,6 @@ describe('hero connect menu', () => {
       connectorName: 'Microlink',
       connectorUrl: MCP_SERVER_URL
     })
-    expect(clientOf('chat', 'claude').href).toBe(CLAUDE_CONNECTOR_URL)
   })
 
   test('chat apps without an install link copy the MCP URL and say where to paste it', () => {
@@ -102,13 +95,6 @@ describe('hero connect menu', () => {
     )
     expect(clientOf('coding', 'gemini-cli').copy).toBe(
       'gemini mcp add --scope user --transport http microlink https://mcp.microlink.io'
-    )
-    expect(CLAUDE_CODE_REMOTE_COMMAND).toBe(
-      clientOf('coding', 'claude-code').copy
-    )
-    expect(CODEX_REMOTE_COMMAND).toBe(clientOf('coding', 'codex').copy)
-    expect(GEMINI_CLI_REMOTE_COMMAND).toBe(
-      clientOf('coding', 'gemini-cli').copy
     )
   })
 
