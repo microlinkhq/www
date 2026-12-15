@@ -29,7 +29,8 @@ export const AGENT_CLIENTS = [
       'The Claude Free plan allows one custom connector. Team and Enterprise workspaces need an owner to add it.'
     ],
     agent: [
-      'You cannot add a connector to yourself. Reply with this link and ask the person to open it, press **Add**, then **Connect**, and sign in to Microlink:',
+      `If you can run shell commands (you are Claude Code), run \`${CLAUDE_CODE_REMOTE_COMMAND}\`, then ask the person to run \`/mcp\`, pick **microlink** and sign in to Microlink.`,
+      'If you are claude.ai, Claude Desktop or a Claude mobile app, you cannot add a connector to yourself. Reply with this link and ask the person to open it, press **Add**, then **Connect**, and sign in to Microlink:',
       `\`${CLAUDE_CONNECTOR_URL}\``
     ]
   },

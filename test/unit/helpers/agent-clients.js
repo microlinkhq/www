@@ -21,13 +21,22 @@ describe('agent client setup steps', () => {
 
   test('chat apps cannot add a connector to themselves, so their agent hands over the URL', () => {
     ;['claude', 'chatgpt', 'grok'].forEach(id => {
-      expect(agentText(id), id).toContain(
-        'You cannot add a connector to yourself.'
+      expect(agentText(id), id).toMatch(
+        /you cannot add a connector to yourself\./i
       )
     })
     ;['chatgpt', 'grok'].forEach(id => {
       expect(agentText(id), id).toContain(`\`${MCP_SERVER_URL}\``)
     })
+  })
+
+  test('the Claude page also serves Claude Code, which runs the command itself', () => {
+    expect(agentText('claude')).toContain(
+      'If you can run shell commands (you are Claude Code), run `claude mcp add --scope user --transport http microlink https://mcp.microlink.io`'
+    )
+    expect(agentText('claude').indexOf('claude mcp add')).toBeLessThan(
+      agentText('claude').indexOf('https://claude.ai/customize/connectors')
+    )
   })
 
   test('coding agents run the one command that adds the remote server', () => {
