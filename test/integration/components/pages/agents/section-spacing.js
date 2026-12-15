@@ -18,6 +18,11 @@ describe('agents page section spacing', () => {
     }
   )
 
+  test('examples and the FAQ after it share one border, not two', () => {
+    expect(source('examples')).toMatch(/borderBottom: 1/)
+    expect(source('faq')).not.toMatch(/borderTop/)
+  })
+
   test('features keeps the Features pattern padding', () => {
     expect(source('features')).not.toMatch(/\b(py|pt|pb):/)
   })

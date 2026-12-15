@@ -67,6 +67,9 @@ export const examplesCss = `
   .ex-open {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
     opacity: 0.5;
     border-radius: 4px;
     transition: opacity 0.2s ease;

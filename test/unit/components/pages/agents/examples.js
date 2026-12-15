@@ -83,6 +83,12 @@ describe('agents examples', () => {
     })
   })
 
+  test('the open-in links meet the 24px hit target', () => {
+    expect(examplesCss).toMatch(
+      /\.ex-open \{[^}]*min-width: 24px;[^}]*min-height: 24px;/
+    )
+  })
+
   test('a pressed pill has its own look', () => {
     expect(examplesCss).toMatch(/\.ex-pill\[aria-pressed='true'\] \{/)
     expect(examplesCss).not.toMatch(/\.ex-pill\.active/)

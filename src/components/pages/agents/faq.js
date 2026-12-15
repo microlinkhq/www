@@ -225,10 +225,9 @@ export const FAQ_ITEMS = [
 
 export const AgentsFaq = () => (
   <Faq
+    title='Product Information'
     css={theme({
       py: SECTION_VERTICAL_SPACING,
-      borderTop: 1,
-      borderTopColor: 'black10',
       borderBottom: 1,
       borderBottomColor: 'black10'
     })}

@@ -38,6 +38,18 @@ describe('agents page', () => {
     expect(meta.description).toMatch(/no API key/)
   })
 
+  test('the FAQ has a section heading, so its questions do not sit under the examples', () => {
+    const headings = headingsOf(pageMarkup())
+    const faqHeading = headings.findIndex(
+      heading => heading.text === 'Product Information'
+    )
+    expect(headings[faqHeading]?.level).toBe(2)
+    expect(headings[faqHeading + 1]).toEqual({
+      level: 3,
+      text: 'What is Microlink MCP?'
+    })
+  })
+
   test('the video markup describes the video the demo plays', () => {
     const video = metaProps().structured.find(
       node => node['@type'] === 'VideoObject'
