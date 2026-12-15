@@ -22,6 +22,12 @@
 - [adblock](https://microlink.io/docs/api/parameters/adblock.md): Block ads and trackers, and dismiss recognized cookie banners, in screenshots, PDFs, and other browser-rendered requests. Enabled by default.
 - [animations](https://microlink.io/docs/api/parameters/animations.md): Control CSS animations and transitions during website rendering. Ensures consistent snapshots by handling motion effects in the headless browser.
 - [audio](https://microlink.io/docs/api/parameters/audio.md): Detect and extract audio sources from any URL. It returns browser-friendly audio URLs along with metadata enabling integration of media content from platforms.
+- [brand › colors](https://microlink.io/docs/api/parameters/brand/colors.md): Get the colors of any web page by role, such as primary, background and text, plus its palette by area and the CSS variables it declares.
+- [brand › components](https://microlink.io/docs/api/parameters/brand/components.md): Get the computed styles of the buttons, links, inputs, cards and navigation bar of any web page, with their hover and focus states.
+- [brand](https://microlink.io/docs/api/parameters/brand.md): Get the design of any web page in one request: logo, colors, fonts, type scale, spacing, radius, shadows, layout and component styles, ready for an AI agent.
+- [brand › layout](https://microlink.io/docs/api/parameters/brand/layout.md): Get the layout of any web page: spacing scale, corner radius, shadows, container width, breakpoints and motion timing, with sizes in pixels.
+- [brand › logo](https://microlink.io/docs/api/parameters/brand/logo.md): Get the logo of any web page as a square icon, a wide wordmark and a dark variant, each with its URL, format and size in pixels.
+- [brand › typography](https://microlink.io/docs/api/parameters/brand/typography.md): Get the fonts of any web page with their files and source, and its type scale from headings to body and code text, with sizes in pixels.
 - [cacheKey](https://microlink.io/docs/api/parameters/cacheKey.md): Take full control of cache identity to maximize hit rates and avoid redundant processing.
 - [click](https://microlink.io/docs/api/parameters/click.md): Automate browser interactions by clicking specific DOM elements via CSS selectors. Use this parameter to trigger navigation, toggle UI components, or change page state.
 - [colorScheme](https://microlink.io/docs/api/parameters/colorScheme.md): Force the browser to render websites in light or dark mode using the prefers-color-scheme CSS media feature.
