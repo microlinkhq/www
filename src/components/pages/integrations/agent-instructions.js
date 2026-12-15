@@ -29,6 +29,7 @@ export const AgentInstructions = ({ clients, url }) => (
       autoHeight
       blinkCursor={false}
       showFade={false}
+      showAction={false}
       css={theme({ mt: 4, textAlign: 'left' })}
     >
       <Box css={theme({ px: 2 })}>{agentCopy({ clients, url })}</Box>

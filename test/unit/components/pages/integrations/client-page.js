@@ -65,6 +65,7 @@ describe.each(AGENT_CLIENTS)('$label integration page', client => {
   test('the agent block renders the agent copy for this page inside a terminal', () => {
     const agents = markup.slice(markup.indexOf('id="for-agents"'))
     expect(agents).toContain('microlink.io</div>')
+    expect(agents).not.toContain('codecopy')
     expect(inlineText(agents)).toContain(
       agentCopy({
         clients: [client],
