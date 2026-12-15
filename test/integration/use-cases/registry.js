@@ -390,9 +390,9 @@ describe('industry hubs', () => {
     }
   )
 
-  test('the agents page links to the AI agents use case', () => {
+  test('the integrations FAQ links to the AI agents use case', () => {
     const page = read(
-      path.join(ROOT, 'src', 'components', 'pages', 'agents', 'faq.js')
+      path.join(ROOT, 'src', 'components', 'pages', 'integrations', 'faq.js')
     )
     expect(page).toContain(`href='${AI_AGENTS_PATH}'`)
   })

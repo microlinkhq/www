@@ -65,7 +65,7 @@
 - [Microlink API](/docs/api/getting-started/overview): Unfurls Google Maps share links.
 - [Microlink API](/docs/api/parameters/filter): An object [filter](/docs/api/parameters/filter) value returns a 400 instead of failing.
 - [Microlink](/subprocessors): Listed [Clerk](https://clerk.com) and [Google Analytics](https://marketingplatform.google.com/about/analytics/) as subprocessors.
-- [Microlink MCP](/agents): Signup and checkout open straight from the agent.
+- [Microlink MCP](/integrations): Signup and checkout open straight from the agent.
 - [Microlink Tools](/tools): [Sharing debugger](/tools/sharing-debugger) fix snippet suggests a single `twitter:card` type.
 - [unavatar.io](https://unavatar.io): Added [Bitbucket](https://unavatar.io/bitbucket), [Chess.com](https://unavatar.io/chesscom), [Codeforces](https://unavatar.io/codeforces), [Dailymotion](https://unavatar.io/dailymotion), [DEV](https://unavatar.io/devto), [Duolingo](https://unavatar.io/duolingo), [ENS](https://unavatar.io/ens), [Farcaster](https://unavatar.io/farcaster), [Goodreads](https://unavatar.io/goodreads), [Gumroad](https://unavatar.io/gumroad), [Kaggle](https://unavatar.io/kaggle), [Keybase](https://unavatar.io/keybase), [Lemmy](https://unavatar.io/lemmy), [Libravatar](https://unavatar.io/libravatar), [Matrix](https://unavatar.io/matrix), [Minecraft](https://unavatar.io/minecraft), [Mixcloud](https://unavatar.io/mixcloud), [note](https://unavatar.io/note), [Open Collective](https://unavatar.io/opencollective), [osu!](https://unavatar.io/osu), [Roblox](https://unavatar.io/roblox), [Sketchfab](https://unavatar.io/sketchfab), [Speedrun](https://unavatar.io/speedrun), and [Wattpad](https://unavatar.io/wattpad) support.
 - [unavatar.io](https://unavatar.io): Improved [Tieba](https://unavatar.io/tieba) and [Zhihu](https://unavatar.io/zhihu) avatar resolution.
@@ -104,7 +104,7 @@
 - [Microlink Blog](/blog): Published [Why we still run Chrome](/blog/why-we-still-run-chrome).
 - [Microlink](/use-cases): Added [scraping](/use-cases/scraping), [proxy](/use-cases/proxy), and [search](/use-cases/search-api) use cases, plus industry hubs.
 - [Microlink](/skills/microlink): Added the AI skill hub.
-- [Microlink](/agents): [MCP](/agents) install is tabbed for Claude, ChatGPT, and Cursor.
+- [Microlink](/integrations): [MCP](/integrations) install is tabbed for Claude, ChatGPT, and Cursor.
 - [Microlink API](/docs/api/parameters/function): [data](/docs/api/parameters/data) `evaluate` and `page.extract` snippets run in the page.
 - [Microlink API](/docs/api/getting-started/overview): Ignores `path` and `encoding` on screenshot and PDF requests, and accepts comma-separated [insights](/docs/api/parameters/insights) lighthouse lists.
 - [Microlink API](/docs/api/parameters/function): Added `page.metadata` and `page.extract` to [function](/docs/api/parameters/function).
@@ -164,7 +164,7 @@
 - [Microlink](/): New homepage hero with an interactive natural-language API console.
 - [Microlink](/): Added [Chrome extensions](/extensions) landings for website screenshot and PDF.
 - [Browserless v13.6](https://browserless.js.org): Improved cookie consent dismissal across multilingual CMPs.
-- [Microlink](/): Updated [MCP](/agents) integrations page to the full 20-tool surface.
+- [Microlink](/): Updated [MCP](/integrations) integrations page to the full 20-tool surface.
 - [Microlink API](/docs/api/getting-started/overview): Improved YouTube caption and [transcript](/docs/guides/content-conversion/url-to-markdown) resolution.
 
 ### June 2026

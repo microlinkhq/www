@@ -2,14 +2,27 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
-const SECTIONS_DIR = path.join(process.cwd(), 'src/components/pages/agents')
-const SECTION_FILES = ['hero', 'clients', 'demo', 'examples', 'faq']
+const SECTIONS_DIR = path.join(
+  process.cwd(),
+  'src/components/pages/integrations'
+)
+const SECTION_FILES = [
+  'agent-instructions',
+  'catalog',
+  'client-hero',
+  'client-steps',
+  'clients',
+  'demo',
+  'examples',
+  'faq',
+  'hero'
+]
 const HAND_TUNED_SECTION_PADDING = /\b(py|pb): \[/
 
 const source = name =>
   fs.readFileSync(path.join(SECTIONS_DIR, `${name}.js`), 'utf8')
 
-describe('agents page section spacing', () => {
+describe('integrations section spacing', () => {
   test.each(SECTION_FILES)(
     '%s pads its section with SECTION_VERTICAL_SPACING',
     name => {

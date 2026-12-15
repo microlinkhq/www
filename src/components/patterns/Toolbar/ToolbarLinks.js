@@ -137,7 +137,7 @@ export const DIRECT_NAV_ITEMS = [DOCUMENTATION_NAV_ITEM, PRICING_NAV_ITEM]
 const TOOLS_INTEGRATIONS_ITEMS = [
   createNavigationItem({
     label: 'Agents',
-    href: '/agents',
+    href: '/integrations',
     description: 'Connect Claude, ChatGPT, Cursor',
     icon: BrainIcon
   }),

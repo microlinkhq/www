@@ -143,7 +143,7 @@ export const COMPARISON = {
     },
     {
       feature: 'MCP server',
-      href: '/agents',
+      href: '/integrations',
       microlink: true,
       scrapingbee: true
     },

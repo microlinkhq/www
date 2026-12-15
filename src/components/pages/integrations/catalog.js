@@ -1,0 +1,199 @@
+import { GitMerge, Package, PenLine, Terminal, Zap } from 'lucide-react'
+import React from 'react'
+import styled, { css } from 'styled-components'
+
+import Box from 'components/elements/Box'
+import Caps from 'components/elements/Caps'
+import Container from 'components/elements/Container'
+import Flex from 'components/elements/Flex'
+import Subhead from 'components/elements/Subhead'
+import Text from 'components/elements/Text'
+import { Link } from 'components/elements/Link'
+import Caption from 'components/patterns/Caption/Caption'
+import { colors, layout, SECTION_VERTICAL_SPACING, shadows, theme } from 'theme'
+
+export const INTEGRATIONS = [
+  {
+    name: 'Microlink SDK',
+    category: 'Developer tools',
+    description:
+      'Use every Microlink product through one semantic JavaScript API for Node.js, browsers, and Deno.',
+    href: '/integrations/sdk',
+    icon: Package,
+    accent: 'blue7'
+  },
+  {
+    name: 'CLI',
+    category: 'Developer tools',
+    description:
+      'Run metadata, screenshot, Markdown, PDF, search, and the rest of the Microlink API from your terminal.',
+    href: '/integrations/cli',
+    icon: Terminal,
+    accent: 'green7'
+  },
+  {
+    name: 'n8n',
+    category: 'Automation',
+    description:
+      'Take screenshots, PDFs, and Markdown inside n8n workflows with the Microlink node.',
+    href: '/integrations/n8n',
+    icon: GitMerge,
+    accent: 'red7'
+  },
+  {
+    name: 'Zapier',
+    category: 'Automation',
+    description:
+      'Connect Microlink to thousands of apps on Zapier: screenshot, PDF, metadata, and Markdown actions inside any Zap.',
+    href: 'https://zapier.com/apps/microlink/integrations',
+    icon: Zap,
+    accent: 'orange7'
+  },
+  {
+    name: 'Component builder',
+    category: 'Frontend',
+    description:
+      'Design a link preview and copy a zero-dependency component for React, Vue, Angular, Svelte, Astro, or vanilla JavaScript.',
+    href: '/integrations/builder',
+    icon: PenLine,
+    accent: 'violet7'
+  }
+]
+
+const CardTitle = styled(Text).attrs({ as: 'h3' })(
+  theme({ fontWeight: 'bold', color: 'black', mt: 3 })
+)
+
+const Card = styled(Link)(
+  theme({
+    display: 'flex',
+    flexDirection: 'column',
+    minWidth: 0,
+    bg: 'white',
+    color: 'black',
+    border: 1,
+    borderColor: 'black10',
+    borderRadius: 3,
+    boxShadow: shadows[0],
+    textDecoration: 'none',
+    _hover: { color: 'black' },
+    '> a': { p: [3, 3, 4, 4] }
+  }),
+  css`
+    transition: box-shadow 150ms ease;
+
+    > a {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    &:hover {
+      box-shadow: ${shadows[2]};
+    }
+
+    &:focus-within {
+      outline: 2px solid ${colors.link};
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: box-shadow 150ms ease, transform 150ms ease;
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+    }
+  `
+)
+
+const IntegrationCard = ({
+  name,
+  category,
+  description,
+  href,
+  icon: Icon,
+  accent
+}) => (
+  <Card href={href} externalIcon={false}>
+    <Flex
+      css={theme({
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 2
+      })}
+    >
+      <Flex
+        css={theme({
+          alignItems: 'center',
+          justifyContent: 'center',
+          flexShrink: 0,
+          width: 48,
+          height: 48,
+          bg: 'black05',
+          color: accent,
+          borderRadius: 2
+        })}
+      >
+        <Icon size={24} aria-hidden />
+      </Flex>
+      <Caps css={theme({ color: 'black50', fontWeight: 'bold' })}>
+        {category}
+      </Caps>
+    </Flex>
+    <CardTitle>{name}</CardTitle>
+    <Text css={theme({ color: 'black80', lineHeight: 2, mt: 2 })}>
+      {description}
+    </Text>
+    <Text css={theme({ color: accent, fontWeight: 'bold', mt: 'auto', pt: 3 })}>
+      Explore integration →
+    </Text>
+  </Card>
+)
+
+export const Catalog = () => (
+  <Container
+    as='section'
+    id='more-integrations'
+    css={theme({
+      alignItems: 'center',
+      maxWidth: layout.large,
+      py: SECTION_VERTICAL_SPACING,
+      px: [3, 3, 4, 4],
+      borderTop: 1,
+      borderTopColor: 'black05'
+    })}
+  >
+    <Subhead>Build it into your stack</Subhead>
+    <Caption css={theme({ pt: [3, 3, 4, 4], maxWidth: layout.normal })}>
+      The same browser and API, in your code, your workflows and your terminal.
+    </Caption>
+    <Box
+      css={theme({
+        display: 'grid',
+        gridTemplateColumns: ['1fr', '1fr', 'repeat(2, 1fr)', 'repeat(2, 1fr)'],
+        gap: 3,
+        mt: 5,
+        width: '100%'
+      })}
+    >
+      {INTEGRATIONS.map(integration => (
+        <IntegrationCard key={integration.href} {...integration} />
+      ))}
+    </Box>
+    <Text
+      css={theme({
+        color: 'black80',
+        fontSize: [1, 1, 2, 2],
+        mt: 5,
+        textAlign: 'center'
+      })}
+    >
+      Prefer HTTP? Read the{' '}
+      <Link href='/docs/api/getting-started/overview'>API documentation</Link>{' '}
+      and make your first request.
+    </Text>
+  </Container>
+)

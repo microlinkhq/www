@@ -3,15 +3,20 @@ import React from 'react'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
+import Text from 'components/elements/Text'
 import ArrowLink from 'components/patterns/ArrowLink'
 import Caption from 'components/patterns/Caption/Caption'
-import { MCP_SERVER_URL } from 'helpers/agent-setup'
+import { MCP_SERVER_URL, SETUP_PROMPT } from 'helpers/agent-setup'
+import { trackEvent } from 'helpers/gtag'
 import { layout, SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 import { CopyField } from './copy-field'
 
-const MCP_SOURCE_URL =
+export const MCP_SOURCE_URL =
   'https://github.com/microlinkhq/microlink/tree/master/packages/mcp'
+
+const trackPromptCopy = () =>
+  trackEvent('integrations setup prompt', { client: 'any', action: 'copy' })
 
 export const Hero = () => (
   <Flex
@@ -36,14 +41,28 @@ export const Hero = () => (
       forwardedAs='h2'
       css={theme({ pt: [3, 3, 4, 4], maxWidth: layout.small })}
     >
-      Connect Microlink to Claude, ChatGPT, Cursor or any agent. Sign in once,
-      no API key.
+      Paste this into Claude, ChatGPT, Cursor or any agent. It sets itself up.
     </Caption>
     <Box
       css={theme({ mt: [4, 4, 5, 5], width: '100%', maxWidth: layout.small })}
     >
-      <CopyField label='Microlink MCP server URL' value={MCP_SERVER_URL} />
+      <CopyField
+        label='Microlink setup prompt'
+        value={SETUP_PROMPT}
+        onCopy={trackPromptCopy}
+      />
     </Box>
+    <Text
+      css={theme({
+        pt: 3,
+        fontSize: 1,
+        color: 'black60',
+        textAlign: 'center',
+        maxWidth: layout.small
+      })}
+    >
+      Sign in once, no API key. The server is <code>{MCP_SERVER_URL}</code>.
+    </Text>
     <Flex
       css={theme({
         pt: [3, 3, 4, 4],

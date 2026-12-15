@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { TOOLS } from '../../../../../src/components/pages/agents/examples-data'
+import { TOOLS } from '../../../../../src/components/pages/integrations/examples-data'
 import {
   PUBLISHED_TOOLS_TIMEOUT,
   fetchPublishedTools

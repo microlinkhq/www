@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { DEMO_VIDEO_URL } from '../../../../../src/components/pages/agents/constants'
+import { DEMO_VIDEO_URL } from '../../../../../src/components/pages/integrations/constants'
 
 const REQUEST_TIMEOUT = 15_000
 

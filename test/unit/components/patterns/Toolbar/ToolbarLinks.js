@@ -160,7 +160,7 @@ describe('toolbar grouped sections', () => {
     ['/tools/website-screenshot/bulk', 'Tools'],
     ['/tools/website-screenshot/mobile', 'Tools'],
     ['/editor', 'Tools'],
-    ['/agents', 'Tools'],
+    ['/integrations', 'Tools'],
     ['/extensions', 'Tools'],
     ['/tools', 'Tools'],
     ['/screenshot', 'Products'],

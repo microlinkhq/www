@@ -1,10 +1,17 @@
 export const MCP_SERVER_URL = 'https://mcp.microlink.io'
 
-export const AGENTS_PATH = '/agents'
+export const SITE_HOST = 'microlink.io'
 
-export const AGENTS_PAGE_URL = `https://microlink.io${AGENTS_PATH}`
+export const INTEGRATIONS_PATH = '/integrations'
 
-export const CONNECT_INSTRUCTIONS = `add the remote MCP server ${MCP_SERVER_URL} and sign in with a free Microlink account. No API key needed. Steps for each client: ${AGENTS_PAGE_URL}`
+export const integrationPath = id => `${INTEGRATIONS_PATH}/${id}`
+
+export const setupPrompt = (path = INTEGRATIONS_PATH) =>
+  `Set up Microlink from ${SITE_HOST}${path}`
+
+export const SETUP_PROMPT = setupPrompt()
+
+export const CONNECT_INSTRUCTIONS = `set it up from ${SITE_HOST}${INTEGRATIONS_PATH} first.`
 
 const MCP_SERVER_NAME = 'microlink'
 
@@ -22,8 +29,20 @@ export const CURSOR_INSTALL_URL = `cursor://anysphere.cursor-deeplink/mcp/instal
   btoa(JSON.stringify({ url: MCP_SERVER_URL }))
 )}`
 
+export const CURSOR_CONFIG_JSON = JSON.stringify({
+  mcpServers: { [MCP_SERVER_NAME]: { url: MCP_SERVER_URL } }
+})
+
+const VSCODE_SERVER_JSON = JSON.stringify({
+  name: MCP_SERVER_NAME,
+  type: 'http',
+  url: MCP_SERVER_URL
+})
+
+export const VSCODE_ADD_COMMAND = `code --add-mcp '${VSCODE_SERVER_JSON}'`
+
 const VSCODE_INSTALL_URI = `vscode:mcp/install?${encodeURIComponent(
-  JSON.stringify({ name: MCP_SERVER_NAME, type: 'http', url: MCP_SERVER_URL })
+  VSCODE_SERVER_JSON
 )}`
 
 export const VSCODE_INSTALL_URL = `https://vscode.dev/redirect?url=${encodeURIComponent(

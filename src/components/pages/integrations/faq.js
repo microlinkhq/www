@@ -6,7 +6,7 @@ import { FeatureTable, TableScroll } from 'components/elements/Table/Table'
 import Faq from 'components/patterns/Faq/Faq'
 import { SignupLink } from 'components/patterns/SignupLink'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { MCP_SERVER_URL } from 'helpers/agent-setup'
+import { MCP_SERVER_URL, SETUP_PROMPT } from 'helpers/agent-setup'
 import { SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 const MCP_CLIENTS = [
@@ -76,6 +76,24 @@ export const FAQ_ITEMS = [
           Clients that only run local servers use the{' '}
           <Link href='/docs/api/getting-started/mcp'>@microlink/mcp</Link>{' '}
           package instead.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'How does the setup prompt work?',
+    text: `Paste “${SETUP_PROMPT}” into your agent. It reads the integrations page, finds the steps for the client it runs in and follows them. A coding agent runs the setup command itself. A chat app such as Claude or ChatGPT cannot add a connector to itself, so it replies with the link or the steps to add it.`,
+    answer: (
+      <>
+        <div>
+          Paste <code>{SETUP_PROMPT}</code> into your agent. It reads the
+          integrations page, finds the steps for the client it runs in and
+          follows them.
+        </div>
+        <div>
+          A coding agent runs the setup command itself. A chat app such as
+          Claude or ChatGPT cannot add a connector to itself, so it replies with
+          the link or the steps to add it.
         </div>
       </>
     )

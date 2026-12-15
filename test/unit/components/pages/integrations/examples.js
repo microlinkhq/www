@@ -4,13 +4,13 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 import {
   ExampleCard,
   canTilt
-} from '../../../../../src/components/pages/agents/example-card'
-import { examplesCss } from '../../../../../src/components/pages/agents/examples-css'
+} from '../../../../../src/components/pages/integrations/example-card'
+import { examplesCss } from '../../../../../src/components/pages/integrations/examples-css'
 import {
   EXAMPLES,
   TOOLS
-} from '../../../../../src/components/pages/agents/examples-data'
-import { Examples } from '../../../../../src/components/pages/agents/examples'
+} from '../../../../../src/components/pages/integrations/examples-data'
+import { Examples } from '../../../../../src/components/pages/integrations/examples'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../utils/render-markup'
 

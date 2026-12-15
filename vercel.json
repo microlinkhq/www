@@ -341,12 +341,22 @@
     },
     {
       "source": "/integrations/mcp",
-      "destination": "/agents",
+      "destination": "/integrations",
       "permanent": true
     },
     {
       "source": "/integrations/mcp.md",
-      "destination": "/agents.md",
+      "destination": "/integrations.md",
+      "permanent": true
+    },
+    {
+      "source": "/agents",
+      "destination": "/integrations",
+      "permanent": true
+    },
+    {
+      "source": "/agents.md",
+      "destination": "/integrations.md",
       "permanent": true
     },
     {

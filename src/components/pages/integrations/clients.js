@@ -7,13 +7,11 @@ import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import { Link } from 'components/elements/Link'
 import Caption from 'components/patterns/Caption/Caption'
-import { CONNECT_GROUPS } from 'components/pages/home/hero/connect-options'
+import { CLIENT_GROUPS, clientsOf } from 'helpers/agent-clients'
 import { MCP_SERVER_URL } from 'helpers/agent-setup'
 import { layout, SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 import { ClientCard } from './client-card'
-
-const GROUP_TITLES = { chat: 'AI chat apps', coding: 'Coding agents' }
 
 const ClientGroup = ({ group }) => (
   <Box
@@ -26,7 +24,7 @@ const ClientGroup = ({ group }) => (
       id={`clients-${group.value}`}
       css={theme({ m: 0, mb: 3, color: 'black60', textAlign: 'left' })}
     >
-      {GROUP_TITLES[group.value]}
+      {group.title}
     </Caps>
     <Box
       css={theme({
@@ -35,7 +33,7 @@ const ClientGroup = ({ group }) => (
         gap: 3
       })}
     >
-      {group.clients.map(client => (
+      {clientsOf(group.value).map(client => (
         <ClientCard key={client.id} client={client} />
       ))}
     </Box>
@@ -55,9 +53,10 @@ export const Clients = () => (
   >
     <Subhead>Pick your client</Subhead>
     <Caption css={theme({ pt: [3, 3, 4, 4], maxWidth: layout.small })}>
-      Every client connects the same server and asks you to sign in once.
+      Each page has the one-click install or the one command, and a prompt your
+      agent can follow.
     </Caption>
-    {CONNECT_GROUPS.map(group => (
+    {CLIENT_GROUPS.map(group => (
       <ClientGroup key={group.value} group={group} />
     ))}
     <Text

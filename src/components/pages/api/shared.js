@@ -343,7 +343,7 @@ export const INTEGRATIONS = [
   },
   {
     label: 'MCP',
-    href: '/agents',
+    href: '/integrations',
     icon: Brain,
     hue: 'violet',
     description: 'Give an AI agent the same URL-to-data API you use in code.',

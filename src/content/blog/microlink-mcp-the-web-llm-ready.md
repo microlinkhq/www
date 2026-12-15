@@ -78,4 +78,4 @@ Each of these prompts maps to one or more of the tools above, from `microlink_sc
 
 ## Get started
 
-Paste the config block above into your MCP client and replace `your-api-key` with your Microlink API key. Setup details live in the [MCP documentation](/docs/api/getting-started/mcp), and the server’s source is on [GitHub](https://github.com/microlinkhq/microlink/tree/master/packages/mcp). The [agents page](/agents) connects the remote server without an API key.
+Paste the config block above into your MCP client and replace `your-api-key` with your Microlink API key. Setup details live in the [MCP documentation](/docs/api/getting-started/mcp), and the server’s source is on [GitHub](https://github.com/microlinkhq/microlink/tree/master/packages/mcp). The [agents page](/integrations) connects the remote server without an API key.

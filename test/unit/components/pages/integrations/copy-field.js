@@ -2,7 +2,7 @@ import React from 'react'
 import { describe, expect, test } from 'vitest'
 
 import CodeCopy from '../../../../../src/components/elements/Codecopy'
-import { CopyField } from '../../../../../src/components/pages/agents/copy-field'
+import { CopyField } from '../../../../../src/components/pages/integrations/copy-field'
 
 const elementsOf = element =>
   React.isValidElement(element)

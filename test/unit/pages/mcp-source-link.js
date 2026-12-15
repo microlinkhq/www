@@ -19,7 +19,7 @@ describe('MCP source link', () => {
   })
 
   test('the agents page links to the package in the monorepo', () => {
-    const page = SOURCES['../../../src/components/pages/agents/hero.js']
+    const page = SOURCES['../../../src/components/pages/integrations/hero.js']
     expect(page).toContain(MCP_SOURCE)
   })
 })

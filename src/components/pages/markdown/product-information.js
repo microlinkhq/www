@@ -241,7 +241,7 @@ export const getFaqQuestions = () => {
           <div>
             Call the API over HTTP, or use the{' '}
             <Link href='/docs/sdk/getting-started/overview'>Microlink SDK</Link>
-            , the CLI or the <Link href='/agents'>MCP server</Link>. The{' '}
+            , the CLI or the <Link href='/integrations'>MCP server</Link>. The{' '}
             <Link href='/markdown/nodejs'>language guides</Link> cover Node.js,
             Python, Ruby, PHP and Go.
           </div>

@@ -268,8 +268,8 @@ export const INDUSTRIES = [
     },
     h1: 'Web access for AI agents and RAG',
     intro:
-      'An agent that cannot read the web answers from stale training data. Microlink gives an AI agent access to live web pages through three tools: [live Google search](/search), [clean Markdown from any URL](/markdown) and a [managed browser](/function) for pages that need interaction. Call them from your own tool definitions, or connect the [MCP server](/agents) to your AI client.',
-    productHref: '/agents',
+      'An agent that cannot read the web answers from stale training data. Microlink gives an AI agent access to live web pages through three tools: [live Google search](/search), [clean Markdown from any URL](/markdown) and a [managed browser](/function) for pages that need interaction. Call them from your own tool definitions, or connect the [MCP server](/integrations) to your AI client.',
+    productHref: '/integrations',
     productLabel: 'Connect the MCP server',
     pipeline: {
       title: 'From a question to grounded context',
@@ -308,14 +308,14 @@ export const INDUSTRIES = [
       title: 'What you still build',
       paragraphs: [
         'Microlink is the web layer, not the agent. Choosing when to search, ranking sources, chunking Markdown for a vector store and writing the final answer stay in your framework of choice.',
-        'When a request needs a browser, it gets a fresh, isolated one, so there is no session to leak between users. The [MCP server](/agents) exposes search, Markdown, text, metadata, screenshots, PDFs and browser functions to Claude, Cursor and other MCP clients without writing tool code.'
+        'When a request needs a browser, it gets a fresh, isolated one, so there is no session to leak between users. The [MCP server](/integrations) exposes search, Markdown, text, metadata, screenshots, PDFs and browser functions to Claude, Cursor and other MCP clients without writing tool code.'
       ]
     },
     faq: [
       {
         question: 'How do I give an AI agent access to live web pages?',
         answer:
-          'To read a known URL, call the [Markdown API](/markdown) from your own tool or connect the [MCP server](/agents). To click or scroll, run a [browser function](/function). If the agent must log in or keep a session between calls, use a stateful browser instead.'
+          'To read a known URL, call the [Markdown API](/markdown) from your own tool or connect the [MCP server](/integrations). To click or scroll, run a [browser function](/function). If the agent must log in or keep a session between calls, use a stateful browser instead.'
       },
       {
         question: 'How do I give an AI agent access to Google search?',
@@ -335,14 +335,14 @@ export const INDUSTRIES = [
         question:
           'Does Microlink work with MCP clients like Claude and Cursor?',
         answer:
-          'Yes. The [MCP server](/agents) connects to Claude, Codex, Cursor and VS Code, and exposes search, Markdown, text, metadata, screenshots, PDFs and browser functions as tools.'
+          'Yes. The [MCP server](/integrations) connects to Claude, Codex, Cursor and VS Code, and exposes search, Markdown, text, metadata, screenshots, PDFs and browser functions as tools.'
       }
     ],
     ctaSection: {
       headlinePrefix: 'Ready to connect',
       headlineAccent: 'your agent to the web',
       body: 'Search, read and interact with the web through one API key, from your own tools or from any MCP client.',
-      href: '/agents',
+      href: '/integrations',
       label: 'Connect the MCP server'
     }
   }

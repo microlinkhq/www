@@ -26,7 +26,10 @@ import {
   TRIGGER_LOGOS,
   isExternal
 } from '../../../../../../src/components/pages/home/hero/connect-options'
-import { MCP_SERVER_URL } from '../../../../../../src/helpers/agent-setup'
+import {
+  MCP_SERVER_URL,
+  SETUP_PROMPT
+} from '../../../../../../src/helpers/agent-setup'
 import { renderMarkup } from '../../../../../utils/render-markup'
 
 const groupOf = value => CONNECT_GROUPS.find(group => group.value === value)
@@ -42,7 +45,7 @@ describe('hero connect menu', () => {
     expect(groupOf('chat').clients.map(client => client.label)).toEqual([
       'Claude',
       'ChatGPT',
-      'Grok Bot'
+      'Grok'
     ])
     expect(groupOf('coding').clients.map(client => client.label)).toEqual([
       'Claude Code',
@@ -78,7 +81,7 @@ describe('hero connect menu', () => {
   })
 
   test('chat apps without an install link copy the MCP URL and say where to paste it', () => {
-    ;['chatgpt', 'grok-bot'].forEach(id => {
+    ;['chatgpt', 'grok'].forEach(id => {
       const client = clientOf('chat', id)
       expect(client.href, id).toBeUndefined()
       expect(client.copy, id).toBe(MCP_SERVER_URL)
@@ -161,10 +164,13 @@ describe('hero connect menu', () => {
     expect(html).not.toContain('<button')
   })
 
-  test('footers link to the agents page or copy the MCP URL', () => {
-    expect(groupOf('chat').footer.href).toBe('/agents')
+  test('footers link to the integrations hub or copy the minimal setup prompt', () => {
+    expect(groupOf('chat').footer.href).toBe('/integrations')
     expect(isExternal(groupOf('chat').footer.href)).toBe(false)
-    expect(groupOf('coding').footer.copy).toBe(MCP_SERVER_URL)
+    expect(groupOf('coding').footer.copy).toBe(
+      'Set up Microlink from microlink.io/integrations'
+    )
+    expect(groupOf('coding').footer.copy).toBe(SETUP_PROMPT)
   })
 
   test('every row either copies or links, never both', () => {
@@ -177,7 +183,7 @@ describe('hero connect menu', () => {
   test('https and http open off-site, a site path does not', () => {
     expect(isExternal('https://claude.ai/new')).toBe(true)
     expect(isExternal('http://example.com/setup')).toBe(true)
-    expect(isExternal('/agents')).toBe(false)
+    expect(isExternal('/integrations')).toBe(false)
   })
 
   test('a link row opens off-site and a copy row is a button', () => {
@@ -192,7 +198,7 @@ describe('hero connect menu', () => {
     expect(claude).toContain('rel="noopener noreferrer"')
     expect(claude).toContain('href="https://claude.ai/customize/connectors?')
 
-    const grokClient = clientOf('chat', 'grok-bot')
+    const grokClient = clientOf('chat', 'grok')
     const grok = renderMarkup(
       <ClientRow client={grokClient} copied={null} copy={() => {}} />
     )
@@ -217,7 +223,7 @@ describe('hero connect menu', () => {
     )
   })
 
-  test('the agents footer stays on this site', () => {
+  test('the integrations footer stays on this site', () => {
     const docs = renderMarkup(
       <GroupFooter
         footer={groupOf('chat').footer}
@@ -225,7 +231,7 @@ describe('hero connect menu', () => {
         copy={() => {}}
       />
     )
-    expect(docs).toContain('href="/agents"')
+    expect(docs).toContain('href="/integrations"')
     expect(docs).not.toContain('target="_blank"')
 
     const footer = groupOf('coding').footer
@@ -293,11 +299,13 @@ describe('hero connect menu', () => {
   })
 
   test('the live region names the copied row and is quiet otherwise', () => {
-    expect(copiedAnnouncement('grok-bot')).toBe(
+    expect(copiedAnnouncement('grok')).toBe(
       'Copied the Microlink MCP URL for Grok'
     )
     expect(copiedAnnouncement('codex')).toBe('Copied the Codex command')
-    expect(copiedAnnouncement('agents')).toBe('Copied the Microlink MCP URL')
+    expect(copiedAnnouncement('setup-prompt')).toBe(
+      'Copied the Microlink setup prompt'
+    )
     expect(copiedAnnouncement(null)).toBe('')
     expect(copiedAnnouncement('missing')).toBe('')
   })

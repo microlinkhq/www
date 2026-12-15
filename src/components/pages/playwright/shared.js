@@ -227,7 +227,7 @@ export const COMPARISON = {
     },
     {
       feature: 'MCP server for agents',
-      href: '/agents',
+      href: '/integrations',
       microlink: true,
       playwright: true,
       note: 'Playwright MCP drives a browser through accessibility snapshots. Microlink MCP returns screenshots, PDFs, markdown and metadata per URL.'
@@ -434,9 +434,9 @@ export const FAQ_ITEMS = [
         Yes, with a different job.{' '}
         <Link href={PLAYWRIGHT_MCP_REPO}>Playwright MCP</Link> lets an agent
         drive a browser step by step through accessibility snapshots. The{' '}
-        <Link href='/agents'>Microlink MCP server</Link> gives an agent one tool
-        call per URL that returns a screenshot, a PDF, markdown or metadata,
-        with no browser session to manage.
+        <Link href='/integrations'>Microlink MCP server</Link> gives an agent
+        one tool call per URL that returns a screenshot, a PDF, markdown or
+        metadata, with no browser session to manage.
       </div>
     )
   }
