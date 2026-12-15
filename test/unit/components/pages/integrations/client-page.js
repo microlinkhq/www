@@ -71,6 +71,18 @@ describe.each(AGENT_CLIENTS)('$label integration page', client => {
     expect(text).toContain('Do not carry on as if the tools were there')
   })
 
+  test('the agent checks the tools work before it reports Microlink ready', () => {
+    const instructions = text.slice(
+      text.indexOf('For AI agents reading this page')
+    )
+    const verify = instructions.indexOf(
+      'call microlink_screenshot on https://example.com'
+    )
+    const ready = instructions.indexOf('Tell the person Microlink is ready')
+    expect(verify).toBeGreaterThan(-1)
+    expect(ready).toBeGreaterThan(verify)
+  })
+
   test('the HowTo markup lists the steps the page renders', () => {
     renderMarkup(<ClientHead id={client.id} />)
     const [howTo] = globalThis.__metaProps.structured

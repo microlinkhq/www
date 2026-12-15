@@ -33,9 +33,9 @@ const ExamplesGrid = () => {
             'repeat(3, 1fr)',
             'repeat(5, 1fr)'
           ],
-          gap: '8px',
-          mt: '32px',
-          mb: '8px'
+          gap: 2,
+          mt: 4,
+          mb: 2
         })}
       >
         {TOOLS.map(({ tool, accent }) => (
@@ -56,7 +56,7 @@ const ExamplesGrid = () => {
         css={theme({
           display: 'grid',
           gridTemplateColumns: ['1fr', 'repeat(2, 1fr)', 'repeat(3, 1fr)'],
-          gap: ['14px', '16px', '18px'],
+          gap: ['14px', 3, '18px'],
           mt: '12px'
         })}
       >

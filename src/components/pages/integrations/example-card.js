@@ -6,7 +6,7 @@ import Flex from 'components/elements/Flex'
 import InputIcon from 'components/elements/Input/InputIcon'
 import Text from 'components/elements/Text'
 import { CONNECT_INSTRUCTIONS } from 'helpers/agent-setup'
-import { borders, colors, fonts } from 'theme'
+import { theme } from 'theme'
 
 const OPEN_IN = [
   {
@@ -87,40 +87,41 @@ export const ExampleCard = ({ example, delay }) => {
         ref={cardRef}
         className='ex-card'
         style={{ '--card-accent': example.accent }}
-        css={{
+        css={theme({
           flexDirection: 'column',
           height: '100%',
           borderRadius: '12px',
-          padding: '22px 24px',
+          py: '22px',
+          px: '24px',
           backgroundColor: 'white',
-          border: borders[1],
-          borderColor: colors.black10
-        }}
+          border: 1,
+          borderColor: 'black10'
+        })}
       >
-        <Flex css={{ alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
+        <Flex css={theme({ alignItems: 'center', gap: 2, mb: 3 })}>
           <Box
             className='ex-ball'
-            css={{
+            css={theme({
+              backgroundColor: 'var(--card-accent)',
               width: '8px',
               height: '8px',
               borderRadius: '50%',
-              backgroundColor: example.accent,
               flexShrink: 0
-            }}
+            })}
           />
           <Text
             className='ex-tool'
-            css={{
-              fontFamily: fonts.mono,
+            css={theme({
+              fontFamily: 'mono',
               fontSize: '13px',
-              color: colors.black70
-            }}
+              color: 'black70'
+            })}
           >
             {example.tool}
           </Text>
           <Flex
             className='ex-actions'
-            css={{ marginLeft: 'auto', alignItems: 'center', gap: '10px' }}
+            css={theme({ ml: 'auto', alignItems: 'center', gap: '10px' })}
           >
             {OPEN_IN.map(client => (
               <a
@@ -141,27 +142,27 @@ export const ExampleCard = ({ example, delay }) => {
           </Flex>
         </Flex>
         <Text
-          css={{
+          css={theme({
             fontSize: '17px',
-            fontWeight: 500,
-            color: colors.black80,
+            fontWeight: 'regular',
+            color: 'black80',
             lineHeight: 1.5,
-            marginBottom: '16px',
+            mb: 3,
             flex: 1,
             letterSpacing: '-0.01em'
-          }}
+          })}
         >
           &ldquo;{example.prompt}&rdquo;
         </Text>
         <Text
-          css={{
+          css={theme({
             fontSize: '13px',
-            color: colors.black40,
-            lineHeight: 1.45,
-            borderTop: borders[1],
-            borderTopColor: colors.black10,
-            paddingTop: '12px'
-          }}
+            color: 'black40',
+            lineHeight: 1,
+            borderTop: 1,
+            borderTopColor: 'black10',
+            pt: '12px'
+          })}
         >
           {example.result}
         </Text>

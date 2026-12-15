@@ -24,4 +24,14 @@ describe('agents copy field', () => {
       CodeCopy
     )
   })
+
+  test('the copy button copies the exact value the field shows', () => {
+    const elements = elementsOf(
+      CopyField({ label: 'server URL', value: 'https://x.io', onCopy () {} })
+    )
+    const copy = elements.find(element => element.type === CodeCopy)
+    const shown = elements.find(element => element.props.as === 'code')
+    expect(copy.props.text).toBe('https://x.io')
+    expect(shown.props.children).toBe('https://x.io')
+  })
 })
