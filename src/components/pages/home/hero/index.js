@@ -379,8 +379,9 @@ const Hero = () => {
         >
           The web scraping API built for AI agents.{' '}
           <LineBreak breakpoints={[2, 3]} />
-          Any URL, rendered in a real browser, returned as data your agent can
-          use.
+          Any URL, rendered in a real browser,{' '}
+          <LineBreak breakpoints={[2, 3]} />
+          returned as HTML, markdown, screenshots or PDFs.
         </Caption>
 
         <HeroActions />

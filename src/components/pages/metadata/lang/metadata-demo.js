@@ -8,7 +8,7 @@ const SAMPLE_RESPONSE = `{
   "title": "Microlink | Web scraping API for AI agents",
   "author": "Microlink",
   "lang": "en",
-  "description": "The web scraping API for AI agents. Any URL, rendered in a real browser, returned as markdown, screenshots, PDFs or JSON over MCP or code. Free API key.",
+  "description": "The web scraping API for AI agents. Any URL, rendered in a real browser, returned as HTML, markdown, screenshots or PDFs over MCP or code. Free API key.",
   "url": "https://microlink.io/",
   "publisher": "Microlink",
   "date": null,

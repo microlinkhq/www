@@ -45,7 +45,7 @@ module.exports = {
     author: 'Microlink Labs, S.L.',
     headline: 'Microlink | Web scraping API for AI agents',
     description:
-      'The web scraping API for AI agents. Any URL, rendered in a real browser, returned as markdown, screenshots, PDFs or JSON over MCP or code. Free API key.',
+      'The web scraping API for AI agents. Any URL, rendered in a real browser, returned as HTML, markdown, screenshots or PDFs over MCP or code. Free API key.',
     siteUrl: SITE_URL,
     canonicalUrl: CANONICAL_URL,
     ogImageBase: OG_IMAGE_BASE,
