@@ -9,7 +9,7 @@ const options = fs.readFileSync(
 
 test('every local connect logo is a file in static', () => {
   const logos = [...options.matchAll(/logo: '([^']+)'/g)].map(([, src]) => src)
-  expect(logos).toEqual(['/images/agents/grok.svg', '/images/agents/muse.png'])
+  expect(logos).toEqual(['/images/agents/grok.svg'])
   logos.forEach(src => {
     expect(fs.existsSync(path.join(process.cwd(), 'static', src))).toBe(true)
   })

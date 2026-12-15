@@ -36,3 +36,31 @@ ${PROMPT_TAIL}`
 export const AGENT_SETUP_PROMPT = configPrompt(
   'Add this to your MCP client config.'
 )
+
+export const MCP_SERVER_URL = 'https://mcp.microlink.io'
+
+const MCP_SERVER_NAME = 'microlink'
+
+export const CLAUDE_CODE_REMOTE_COMMAND = `claude mcp add --scope user --transport http ${MCP_SERVER_NAME} ${MCP_SERVER_URL}`
+
+export const CODEX_REMOTE_COMMAND = `codex mcp add ${MCP_SERVER_NAME} --url ${MCP_SERVER_URL}`
+
+export const GEMINI_CLI_REMOTE_COMMAND = `gemini mcp add --scope user --transport http ${MCP_SERVER_NAME} ${MCP_SERVER_URL}`
+
+export const CLAUDE_CONNECTOR_URL = `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Microlink&connectorUrl=${encodeURIComponent(
+  MCP_SERVER_URL
+)}`
+
+const base64Json = value => btoa(JSON.stringify(value))
+
+export const CURSOR_INSTALL_URL = `cursor://anysphere.cursor-deeplink/mcp/install?name=${MCP_SERVER_NAME}&config=${encodeURIComponent(
+  base64Json({ url: MCP_SERVER_URL })
+)}`
+
+const VSCODE_INSTALL_URI = `vscode:mcp/install?${encodeURIComponent(
+  JSON.stringify({ name: MCP_SERVER_NAME, type: 'http', url: MCP_SERVER_URL })
+)}`
+
+export const VSCODE_INSTALL_URL = `https://vscode.dev/redirect?url=${encodeURIComponent(
+  VSCODE_INSTALL_URI
+)}`

@@ -1,22 +1,14 @@
 import {
-  AGENT_SETUP_PROMPT,
-  CLAUDE_CODE_USER_INSTALL_COMMAND,
-  CODEX_INSTALL_COMMAND,
-  commandPrompt,
-  configPrompt
+  CLAUDE_CODE_REMOTE_COMMAND,
+  CLAUDE_CONNECTOR_URL,
+  CODEX_REMOTE_COMMAND,
+  CURSOR_INSTALL_URL,
+  GEMINI_CLI_REMOTE_COMMAND,
+  MCP_SERVER_URL,
+  VSCODE_INSTALL_URL
 } from 'helpers/agent-setup'
 
 const MCP_DOCS_PATH = '/docs/api/getting-started/mcp'
-
-const prefill = (base, prompt) => `${base}${encodeURIComponent(prompt)}`
-
-const chatUrl = base => prefill(base, AGENT_SETUP_PROMPT)
-
-export const CODING_AGENT_PROMPTS = {
-  'claude-code': commandPrompt(CLAUDE_CODE_USER_INSTALL_COMMAND),
-  codex: commandPrompt(CODEX_INSTALL_COMMAND),
-  cursor: configPrompt('Add this to `.cursor/mcp.json`:')
-}
 
 export const CONNECT_GROUPS = [
   {
@@ -27,35 +19,26 @@ export const CONNECT_GROUPS = [
         id: 'claude',
         label: 'Claude',
         domain: 'claude.ai',
-        description: 'Sets it up with you in a new chat',
-        href: chatUrl('https://claude.ai/new?q='),
-        action: 'Open'
+        description: 'Opens the connector form',
+        href: CLAUDE_CONNECTOR_URL,
+        action: 'Add'
       },
       {
         id: 'chatgpt',
         label: 'ChatGPT',
         domain: 'chatgpt.com',
-        description: 'Sets it up with you in a new chat',
-        href: chatUrl('https://chatgpt.com/?q='),
-        action: 'Open'
+        description: 'Paste it in Plugins, on the web',
+        copy: MCP_SERVER_URL,
+        copies: 'the Microlink MCP URL for ChatGPT'
       },
       {
         id: 'grok-bot',
         label: 'Grok Bot',
         domain: 'grok.com',
         logo: '/images/agents/grok.svg',
-        description: 'Paste the setup prompt in a chat',
-        copy: AGENT_SETUP_PROMPT,
-        copies: 'the setup prompt for Grok Bot'
-      },
-      {
-        id: 'muse',
-        label: 'Muse',
-        domain: 'muse.ai',
-        logo: '/images/agents/muse.png',
-        description: 'Sets it up with you in a new chat',
-        href: chatUrl('https://muse.ai/?prompt='),
-        action: 'Open'
+        description: 'Paste it in Connectors',
+        copy: MCP_SERVER_URL,
+        copies: 'the Microlink MCP URL for Grok'
       }
     ],
     footer: {
@@ -72,38 +55,50 @@ export const CONNECT_GROUPS = [
         id: 'claude-code',
         label: 'Claude Code',
         domain: 'claude.ai',
-        description: 'Sets it up with you in a new session',
-        href: prefill(
-          'claude-cli://open?q=',
-          CODING_AGENT_PROMPTS['claude-code']
-        ),
-        action: 'Open'
+        description: 'Run it, then /mcp to sign in',
+        copy: CLAUDE_CODE_REMOTE_COMMAND,
+        copies: 'the Claude Code command'
       },
       {
         id: 'codex',
         label: 'Codex',
         domain: 'chatgpt.com',
-        description: 'Sets it up with you in a new thread',
-        href: prefill('codex://new?prompt=', CODING_AGENT_PROMPTS.codex),
-        action: 'Open'
+        description: 'Run it, then sign in',
+        copy: CODEX_REMOTE_COMMAND,
+        copies: 'the Codex command'
       },
       {
         id: 'cursor',
         label: 'Cursor',
         domain: 'cursor.com',
-        description: 'Sets it up with you in a new chat',
-        href: prefill(
-          'cursor://anysphere.cursor-deeplink/prompt?text=',
-          CODING_AGENT_PROMPTS.cursor
-        ),
-        action: 'Open'
+        description: 'Installs it in Cursor',
+        href: CURSOR_INSTALL_URL,
+        action: 'Install',
+        desktopOnly: true
+      },
+      {
+        id: 'vscode',
+        label: 'VS Code',
+        domain: 'code.visualstudio.com',
+        description: 'Installs it for GitHub Copilot',
+        href: VSCODE_INSTALL_URL,
+        action: 'Install',
+        desktopOnly: true
+      },
+      {
+        id: 'gemini-cli',
+        label: 'Gemini CLI',
+        domain: 'gemini.google.com',
+        description: 'Run it, then sign in',
+        copy: GEMINI_CLI_REMOTE_COMMAND,
+        copies: 'the Gemini CLI command'
       }
     ],
     footer: {
       id: 'agents',
-      label: 'Copy prompt for another agent',
-      copy: AGENT_SETUP_PROMPT,
-      copies: 'a setup prompt for any AI agent'
+      label: 'Copy the MCP URL for another agent',
+      copy: MCP_SERVER_URL,
+      copies: 'the Microlink MCP URL'
     }
   }
 ]

@@ -109,6 +109,7 @@ export const ClientRow = ({ client, copied, copy }) => {
     return (
       <Row
         {...linkProps(client.href)}
+        data-desktop-only={client.desktopOnly}
         aria-label={`${client.label}: ${client.description}`}
         onClick={() => trackOpen(client)}
       >

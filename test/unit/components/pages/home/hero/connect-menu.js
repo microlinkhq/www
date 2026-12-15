@@ -22,17 +22,16 @@ import {
   toggleMenu
 } from '../../../../../../src/components/pages/home/hero/connect-menu'
 import {
-  CODING_AGENT_PROMPTS,
   CONNECT_GROUPS,
   TRIGGER_LOGOS,
   isExternal
 } from '../../../../../../src/components/pages/home/hero/connect-options'
 import {
-  AGENT_SETUP_PROMPT,
-  CLAUDE_CODE_USER_INSTALL_COMMAND,
-  CODEX_INSTALL_COMMAND,
-  MCP_CONFIG_JSON,
-  MCP_INSTALL_COMMAND
+  CLAUDE_CODE_REMOTE_COMMAND,
+  CLAUDE_CONNECTOR_URL,
+  CODEX_REMOTE_COMMAND,
+  GEMINI_CLI_REMOTE_COMMAND,
+  MCP_SERVER_URL
 } from '../../../../../../src/helpers/agent-setup'
 import { renderMarkup } from '../../../../../utils/render-markup'
 
@@ -46,91 +45,150 @@ describe('hero connect menu', () => {
       'AI Chat',
       'Coding agents'
     ])
-    expect(groupOf('coding').clients.map(client => client.label)).toEqual([
-      'Claude Code',
-      'Codex',
-      'Cursor'
-    ])
     expect(groupOf('chat').clients.map(client => client.label)).toEqual([
       'Claude',
       'ChatGPT',
-      'Grok Bot',
-      'Muse'
+      'Grok Bot'
+    ])
+    expect(groupOf('coding').clients.map(client => client.label)).toEqual([
+      'Claude Code',
+      'Codex',
+      'Cursor',
+      'VS Code',
+      'Gemini CLI'
     ])
   })
 
-  test('coding agents open the desktop app prefilled with their MCP setup prompt', () => {
-    const deeplink = (id, param) => {
-      const url = new URL(clientOf('coding', id).href)
-      return {
-        base: url.protocol + '//' + url.host + url.pathname,
-        prompt: url.searchParams.get(param)
-      }
-    }
-    expect(deeplink('claude-code', 'q')).toEqual({
-      base: 'claude-cli://open',
-      prompt: CODING_AGENT_PROMPTS['claude-code']
+  test('every row connects the remote server, never a local npx install or an API key', () => {
+    const items = CONNECT_GROUPS.flatMap(group => [
+      ...group.clients,
+      group.footer
+    ])
+    items.forEach(item => {
+      const target = decodeURIComponent(item.copy ?? item.href)
+      expect(target, item.id).not.toMatch(/npx|@microlink\/mcp|api key/i)
     })
-    expect(deeplink('codex', 'prompt')).toEqual({
-      base: 'codex://new',
-      prompt: CODING_AGENT_PROMPTS.codex
-    })
-    expect(deeplink('cursor', 'text')).toEqual({
-      base: 'cursor://anysphere.cursor-deeplink/prompt',
-      prompt: CODING_AGENT_PROMPTS.cursor
-    })
-    expect(CODING_AGENT_PROMPTS['claude-code']).toContain(
-      CLAUDE_CODE_USER_INSTALL_COMMAND
+    expect(MCP_SERVER_URL).toBe('https://mcp.microlink.io')
+  })
+
+  test('Claude opens the Add custom connector dialog prefilled with the Microlink server', () => {
+    const url = new URL(clientOf('chat', 'claude').href)
+    expect(url.origin + url.pathname).toBe(
+      'https://claude.ai/customize/connectors'
     )
-    expect(CLAUDE_CODE_USER_INSTALL_COMMAND).toContain('--scope user')
-    expect(CLAUDE_CODE_USER_INSTALL_COMMAND.replace(' --scope user', '')).toBe(
-      MCP_INSTALL_COMMAND
-    )
-    expect(CODING_AGENT_PROMPTS.codex).toContain(CODEX_INSTALL_COMMAND)
-    expect(CODING_AGENT_PROMPTS.cursor).toContain('.cursor/mcp.json')
-    expect(CODING_AGENT_PROMPTS.cursor).toContain(MCP_CONFIG_JSON)
-    groupOf('coding').clients.forEach(client => {
-      expect(client.copy).toBeUndefined()
-      expect(isExternal(client.href)).toBe(false)
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      modal: 'add-custom-connector',
+      connectorName: 'Microlink',
+      connectorUrl: MCP_SERVER_URL
+    })
+    expect(clientOf('chat', 'claude').href).toBe(CLAUDE_CONNECTOR_URL)
+  })
+
+  test('chat apps without an install link copy the MCP URL and say where to paste it', () => {
+    ;['chatgpt', 'grok-bot'].forEach(id => {
+      const client = clientOf('chat', id)
+      expect(client.href, id).toBeUndefined()
+      expect(client.copy, id).toBe(MCP_SERVER_URL)
+      expect(client.description, id).toMatch(/^Paste it in /)
     })
   })
 
-  test('a coding agent row hands off to the app in place, without a blank tab', () => {
-    const html = renderMarkup(
+  test('coding agents with a CLI copy the one command that adds the remote server', () => {
+    expect(clientOf('coding', 'claude-code').copy).toBe(
+      'claude mcp add --scope user --transport http microlink https://mcp.microlink.io'
+    )
+    expect(clientOf('coding', 'codex').copy).toBe(
+      'codex mcp add microlink --url https://mcp.microlink.io'
+    )
+    expect(clientOf('coding', 'gemini-cli').copy).toBe(
+      'gemini mcp add --scope user --transport http microlink https://mcp.microlink.io'
+    )
+    expect(CLAUDE_CODE_REMOTE_COMMAND).toBe(
+      clientOf('coding', 'claude-code').copy
+    )
+    expect(CODEX_REMOTE_COMMAND).toBe(clientOf('coding', 'codex').copy)
+    expect(GEMINI_CLI_REMOTE_COMMAND).toBe(
+      clientOf('coding', 'gemini-cli').copy
+    )
+  })
+
+  test('Cursor installs the remote server through its mcp/install deeplink', () => {
+    const url = new URL(clientOf('coding', 'cursor').href)
+    expect(url.protocol + '//' + url.host + url.pathname).toBe(
+      'cursor://anysphere.cursor-deeplink/mcp/install'
+    )
+    expect(url.searchParams.get('name')).toBe('microlink')
+    expect(
+      JSON.parse(
+        Buffer.from(url.searchParams.get('config'), 'base64').toString()
+      )
+    ).toEqual({ url: MCP_SERVER_URL })
+  })
+
+  test('VS Code installs the remote server through vscode.dev, which hands off to the editor', () => {
+    const url = new URL(clientOf('coding', 'vscode').href)
+    expect(url.origin + url.pathname).toBe('https://vscode.dev/redirect')
+    const editorUri = url.searchParams.get('url')
+    expect(editorUri.startsWith('vscode:mcp/install?')).toBe(true)
+    expect(
+      JSON.parse(
+        decodeURIComponent(editorUri.slice('vscode:mcp/install?'.length))
+      )
+    ).toEqual({ name: 'microlink', type: 'http', url: MCP_SERVER_URL })
+  })
+
+  test('only the editor install links are desktop-only, and they render the marker phones hide', () => {
+    const desktopOnly = CONNECT_GROUPS.flatMap(group => group.clients)
+      .filter(client => client.desktopOnly)
+      .map(client => client.id)
+    expect(desktopOnly).toEqual(['cursor', 'vscode'])
+    const cursor = renderMarkup(
       <ClientRow
-        client={clientOf('coding', 'claude-code')}
+        client={clientOf('coding', 'cursor')}
         copied={null}
         copy={() => {}}
       />
     )
-    expect(html).toContain('href="claude-cli://open?q=')
+    const claude = renderMarkup(
+      <ClientRow
+        client={clientOf('chat', 'claude')}
+        copied={null}
+        copy={() => {}}
+      />
+    )
+    expect(cursor).toContain('data-desktop-only="true"')
+    expect(claude).not.toContain('data-desktop-only')
+    const chrome = fs.readFileSync(
+      path.join(
+        __dirname,
+        '../../../../../../src/components/pages/home/hero/connect-menu-chrome.js'
+      ),
+      'utf8'
+    )
+    expect(chrome).toMatch(
+      /@media \(pointer: coarse\) \{\s*&\[data-desktop-only='true'\] \{\s*display: none;/
+    )
+  })
+
+  test('the Cursor deeplink hands off to the app in place, without a blank tab', () => {
+    const html = renderMarkup(
+      <ClientRow
+        client={clientOf('coding', 'cursor')}
+        copied={null}
+        copy={() => {}}
+      />
+    )
+    expect(html).toContain(
+      'href="cursor://anysphere.cursor-deeplink/mcp/install?'
+    )
     expect(html).not.toContain('target="_blank"')
     expect(html).not.toContain('<button')
   })
 
-  test('AI chats open a new chat prefilled with the setup prompt', () => {
-    const claude = new URL(clientOf('chat', 'claude').href)
-    const chatgpt = new URL(clientOf('chat', 'chatgpt').href)
-    expect(claude.origin + claude.pathname).toBe('https://claude.ai/new')
-    expect(chatgpt.origin + chatgpt.pathname).toBe('https://chatgpt.com/')
-    expect(claude.searchParams.get('q')).toBe(AGENT_SETUP_PROMPT)
-    expect(chatgpt.searchParams.get('q')).toBe(AGENT_SETUP_PROMPT)
-    const muse = new URL(clientOf('chat', 'muse').href)
-    expect(muse.origin + muse.pathname).toBe('https://muse.ai/')
-    expect(muse.searchParams.get('prompt')).toBe(AGENT_SETUP_PROMPT)
-  })
-
-  test('Grok Bot copies the setup prompt, it has no Microlink listing to open', () => {
-    const grok = clientOf('chat', 'grok-bot')
-    expect(grok.href).toBeUndefined()
-    expect(grok.copy).toBe(AGENT_SETUP_PROMPT)
-  })
-
-  test('footers copy the agent prompt or link to the MCP docs', () => {
-    expect(groupOf('coding').footer.copy).toBe(AGENT_SETUP_PROMPT)
-    expect(AGENT_SETUP_PROMPT).toContain(MCP_CONFIG_JSON)
+  test('footers link to the MCP docs or copy the MCP URL', () => {
     expect(groupOf('chat').footer.href).toBe('/docs/api/getting-started/mcp')
     expect(isExternal(groupOf('chat').footer.href)).toBe(false)
+    expect(groupOf('coding').footer.copy).toBe(MCP_SERVER_URL)
   })
 
   test('every row either copies or links, never both', () => {
@@ -146,7 +204,7 @@ describe('hero connect menu', () => {
     expect(isExternal('/docs/api/getting-started/mcp')).toBe(false)
   })
 
-  test('a chat row opens off-site and a copy row is a button', () => {
+  test('a link row opens off-site and a copy row is a button', () => {
     const claude = renderMarkup(
       <ClientRow
         client={clientOf('chat', 'claude')}
@@ -156,7 +214,7 @@ describe('hero connect menu', () => {
     )
     expect(claude).toContain('target="_blank"')
     expect(claude).toContain('rel="noopener noreferrer"')
-    expect(claude).toContain('href="https://claude.ai/new?q=')
+    expect(claude).toContain('href="https://claude.ai/customize/connectors?')
 
     const grokClient = clientOf('chat', 'grok-bot')
     const grok = renderMarkup(
@@ -260,11 +318,10 @@ describe('hero connect menu', () => {
 
   test('the live region names the copied row and is quiet otherwise', () => {
     expect(copiedAnnouncement('grok-bot')).toBe(
-      'Copied the setup prompt for Grok Bot'
+      'Copied the Microlink MCP URL for Grok'
     )
-    expect(copiedAnnouncement('agents')).toBe(
-      'Copied a setup prompt for any AI agent'
-    )
+    expect(copiedAnnouncement('codex')).toBe('Copied the Codex command')
+    expect(copiedAnnouncement('agents')).toBe('Copied the Microlink MCP URL')
     expect(copiedAnnouncement(null)).toBe('')
     expect(copiedAnnouncement('missing')).toBe('')
   })
