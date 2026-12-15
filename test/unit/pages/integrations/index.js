@@ -63,7 +63,7 @@ describe('integrations hub page', () => {
 
   test('the hero hands out the minimal setup prompt, with no technical detail', () => {
     const markup = pageMarkup()
-    expect(markup).toContain('aria-label="Microlink setup prompt"')
+    expect(markup).toContain('aria-label="Copy Microlink setup prompt"')
     expect(markup).toContain(
       '>Set up Microlink from microlink.io/integrations</code>'
     )
@@ -144,7 +144,7 @@ describe('integrations hub page', () => {
 
   test('the agent instructions cover every client and end in a verify step', () => {
     const text = visibleText(pageMarkup())
-    expect(text).toContain('For AI agents reading this page')
+    expect(text).toContain('For AI agents')
     AGENT_CLIENTS.forEach(client => {
       expect(text, client.id).toContain(`${client.label}:`)
     })

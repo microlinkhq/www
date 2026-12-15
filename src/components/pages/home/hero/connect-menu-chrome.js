@@ -161,12 +161,6 @@ const rowChrome = css`
     outline: none;
     box-shadow: ${focusRing(colors.link)};
   }
-
-  @media (pointer: coarse) {
-    &[data-desktop-only='true'] {
-      display: none;
-    }
-  }
 `
 
 export const Row = styled.button`
@@ -196,10 +190,6 @@ export const RowAction = styled.span`
     fontSize: 0,
     color: 'black50'
   })};
-
-  [data-copied='true'] > & {
-    ${theme({ color: 'green8' })};
-  }
 `
 
 export const Footer = styled.button`

@@ -3,39 +3,37 @@ import React from 'react'
 import Meta from 'components/elements/Meta/Meta'
 import Layout from 'components/patterns/Layout'
 import { clientById } from 'helpers/agent-clients'
-import { MCP_SERVER_URL, SITE_ORIGIN } from 'helpers/agent-setup'
+import { SITE_ORIGIN } from 'helpers/agent-setup'
+import { CAPABILITIES, LISTING_ONE_LINER } from 'helpers/mcp-listing'
 
 import { AgentInstructions } from './agent-instructions'
 import { ClientHero } from './client-hero'
-import { ClientSteps } from './client-steps'
-import { OtherClients } from './other-clients'
-import { plainText } from './rich-text'
 
 const pageUrl = client => `${SITE_ORIGIN}${client.path}`
 
 export const clientMeta = client => ({
   title: `Microlink for ${client.label}: MCP setup, no API key`,
-  description: `Connect Microlink to ${client.label} in one step and sign in once, no API key. Then screenshot, read and extract data from any URL right in ${client.label}.`
+  description: `Let ${client.label} use the web: ${LISTING_ONE_LINER} Sign in, no API key.`
 })
 
-const howTo = client => ({
+const application = client => ({
   '@context': 'https://schema.org',
-  '@type': 'HowTo',
-  '@id': `${pageUrl(client)}#steps`,
-  name: `Set up Microlink in ${client.label}`,
+  '@type': 'SoftwareApplication',
+  '@id': `${pageUrl(client)}#app`,
+  name: `Microlink for ${client.label}`,
+  description: clientMeta(client).description,
   url: pageUrl(client),
-  tool: [{ '@type': 'HowToTool', name: client.label }],
-  supply: [{ '@type': 'HowToSupply', name: MCP_SERVER_URL }],
-  step: client.steps.map((text, index) => ({
-    '@type': 'HowToStep',
-    position: index + 1,
-    text: plainText(text)
-  }))
+  applicationCategory: 'DeveloperApplication',
+  featureList: CAPABILITIES.map(({ name }) => name),
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  provider: { '@type': 'Organization', name: 'Microlink', url: SITE_ORIGIN }
 })
 
 export const ClientHead = ({ id }) => {
   const client = clientById(id)
-  return <Meta {...clientMeta(client)} noSuffix structured={[howTo(client)]} />
+  return (
+    <Meta {...clientMeta(client)} noSuffix structured={[application(client)]} />
+  )
 }
 
 export const ClientPage = ({ id }) => {
@@ -43,9 +41,7 @@ export const ClientPage = ({ id }) => {
   return (
     <Layout>
       <ClientHero client={client} />
-      <ClientSteps client={client} />
-      <AgentInstructions clients={[client]} />
-      <OtherClients client={client} />
+      <AgentInstructions clients={[client]} url={pageUrl(client)} />
     </Layout>
   )
 }

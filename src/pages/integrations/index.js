@@ -135,7 +135,7 @@ const IntegrationsPage = () => (
     <AgentFeatures />
     <Examples />
     <AgentsFaq />
-    <AgentInstructions clients={AGENT_CLIENTS} />
+    <AgentInstructions clients={AGENT_CLIENTS} url={PAGE_URL} />
   </Layout>
 )
 

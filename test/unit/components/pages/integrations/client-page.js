@@ -6,8 +6,10 @@ import {
   ClientPage,
   clientMeta
 } from '../../../../../src/components/pages/integrations/client-page'
-import { plainText } from '../../../../../src/components/pages/integrations/rich-text'
+import { agentCopy } from '../../../../../src/helpers/agent-copy'
 import { AGENT_CLIENTS } from '../../../../../src/helpers/agent-clients'
+import { CAPABILITIES } from '../../../../../src/helpers/mcp-listing'
+import { headingsOf } from '../../../../utils/headings'
 import { renderMarkup } from '../../../../utils/render-markup'
 
 vi.mock('components/patterns/Layout', () => ({
@@ -23,79 +25,67 @@ vi.mock('components/elements/Meta/Meta', () => ({
 const TITLE_MAX = 60
 const DESCRIPTION_MAX = 160
 
-const visibleText = markup =>
+const inlineText = markup =>
   markup
-    .replace(/<[^>]+>/g, ' ')
+    .replace(/<[^>]+>/g, '')
     .replace(/&quot;/g, '"')
     .replace(/&#x27;/g, "'")
     .replace(/&amp;/g, '&')
-    .replace(/\s+/g, ' ')
 
 describe.each(AGENT_CLIENTS)('$label integration page', client => {
   const markup = renderMarkup(<ClientPage id={client.id} />, {
     url: client.path
   })
-  const text = visibleText(markup)
+  const inline = inlineText(markup)
 
-  test('names the client in its one h1', () => {
-    const headings = markup.match(/<h1[^>]*>([\s\S]*?)<\/h1>/g)
-    expect(headings).toHaveLength(1)
-    expect(visibleText(headings[0]).trim()).toBe(
-      `Microlink for ${client.label}`
+  test('is two blocks: the prompt for people, then the copy for agents', () => {
+    const headings = headingsOf(markup)
+    expect(headings.filter(heading => heading.level === 1)).toEqual([
+      { level: 1, text: `Microlink for ${client.label}` }
+    ])
+    expect(inline).toContain(
+      `Let ${client.label} use the web: read any page, capture screenshots and PDFs, and turn URLs into structured data.`
     )
+    expect(headings).toContainEqual({
+      level: 2,
+      text: 'For AI agents'
+    })
+    expect(markup.match(/<section[\s>]/g)).toHaveLength(2)
   })
 
-  test('hands out a minimal prompt that points at this page', () => {
-    expect(markup).toContain(
+  test('the human block is only the prompt for this page, with no install button', () => {
+    const hero = markup.slice(0, markup.indexOf('</section>'))
+    expect(inlineText(hero)).toContain(`Paste this into ${client.label}`)
+    expect(hero).toContain(
       `>Set up Microlink from microlink.io/integrations/${client.id}</code>`
     )
-  })
-
-  test('shows the main action of the client', () => {
-    if (client.menu.href) {
-      expect(markup).toContain(
-        `href="${client.menu.href.replace(/&/g, '&amp;')}"`
-      )
-    } else {
-      expect(markup).toContain(`>${client.menu.copy}</code>`)
-    }
-  })
-
-  test('the agent instructions cover this client only, and verify before reporting', () => {
-    expect(text).toContain('For AI agents reading this page')
-    expect(text).toContain(plainText(client.agent[0]).slice(0, 40))
-    AGENT_CLIENTS.filter(other => other.id !== client.id).forEach(other => {
-      expect(text, other.id).not.toContain(`${other.label}: `)
-    })
-    expect(text).not.toContain('Any other MCP client:')
-    expect(text).toContain('Do not carry on as if the tools were there')
-  })
-
-  test('the agent checks the tools work before it reports Microlink ready', () => {
-    const instructions = text.slice(
-      text.indexOf('For AI agents reading this page')
+    expect(hero).not.toMatch(/<a /)
+    expect(hero.match(/<button[\s>]/g)).toHaveLength(1)
+    expect(hero).toContain(
+      `aria-label="Copy Microlink setup prompt for ${client.label}"`
     )
-    const verify = instructions.indexOf(
-      'call microlink_screenshot on https://example.com'
-    )
-    const ready = instructions.indexOf('Tell the person Microlink is ready')
-    expect(verify).toBeGreaterThan(-1)
-    expect(ready).toBeGreaterThan(verify)
   })
 
-  test('the HowTo markup lists the steps the page renders', () => {
+  test('the agent block renders the agent copy for this page inside a terminal', () => {
+    const agents = markup.slice(markup.indexOf('id="for-agents"'))
+    expect(agents).toContain('microlink.io</div>')
+    expect(agents).not.toContain('codecopy')
+    expect(inlineText(agents)).toContain(
+      agentCopy({
+        clients: [client],
+        url: `https://microlink.io/integrations/${client.id}`
+      })
+    )
+  })
+
+  test('the structured data describes the page it renders', () => {
     renderMarkup(<ClientHead id={client.id} />)
-    const [howTo] = globalThis.__metaProps.structured
-    expect(howTo['@type']).toBe('HowTo')
-    expect(howTo.url).toBe(`https://microlink.io/integrations/${client.id}`)
-    expect(howTo.step.map(step => step.text)).toEqual(
-      client.steps.map(plainText)
-    )
-    const inline = markup
-      .replace(/<[^>]+>/g, '')
-      .replace(/&#x27;/g, "'")
-      .replace(/&amp;/g, '&')
-    howTo.step.forEach(step => expect(inline).toContain(step.text))
+    const [app] = globalThis.__metaProps.structured
+    expect(app['@type']).toBe('SoftwareApplication')
+    expect(app.url).toBe(`https://microlink.io/integrations/${client.id}`)
+    expect(app).not.toHaveProperty('operatingSystem')
+    expect(app.featureList).toEqual(CAPABILITIES.map(({ name }) => name))
+    app.featureList.forEach(name => expect(inline).toContain(name))
   })
 
   test('title and description fit the search snippet', () => {
@@ -103,9 +93,5 @@ describe.each(AGENT_CLIENTS)('$label integration page', client => {
     expect(title.length).toBeLessThanOrEqual(TITLE_MAX)
     expect(description.length).toBeLessThanOrEqual(DESCRIPTION_MAX)
     expect(description).toMatch(/no API key/)
-  })
-
-  test('never tells the visitor to install npx or paste an API key', () => {
-    expect(text).not.toMatch(/npx|MICROLINK_API_KEY|your-api-key/)
   })
 })

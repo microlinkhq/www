@@ -15,12 +15,13 @@ const GROUP_FOOTERS = {
   }
 }
 
-const menuRow = ({ id, label, domain, logo, menu }) => ({
+const menuRow = ({ id, label, domain, logo, summary, path }) => ({
   id,
   label,
   domain,
   logo,
-  ...menu
+  description: summary,
+  href: path
 })
 
 export const CONNECT_GROUPS = CLIENT_GROUPS.map(({ value, label }) => ({
@@ -31,5 +32,3 @@ export const CONNECT_GROUPS = CLIENT_GROUPS.map(({ value, label }) => ({
 }))
 
 export const TRIGGER_LOGOS = ['claude.ai', 'chatgpt.com', 'cursor.com']
-
-export const isExternal = href => /^https?:/.test(href)

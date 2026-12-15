@@ -10,7 +10,6 @@ const SECTION_FILES = [
   'agent-instructions',
   'catalog',
   'client-hero',
-  'client-steps',
   'clients',
   'demo',
   'examples',

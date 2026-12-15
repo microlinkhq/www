@@ -53,8 +53,8 @@ export const Clients = () => (
   >
     <Subhead>Pick your client</Subhead>
     <Caption css={theme({ pt: [3, 3, 4, 4], maxWidth: layout.small })}>
-      Each page has the one-click install or the one command, and a prompt your
-      agent can follow.
+      Each page has the prompt to paste into your client and the steps your
+      agent follows from it.
     </Caption>
     {CLIENT_GROUPS.map(group => (
       <ClientGroup key={group.value} group={group} />

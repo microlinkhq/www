@@ -4,97 +4,35 @@ import Box from 'components/elements/Box'
 import Container from 'components/elements/Container'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
-import { MCP_SERVER_URL } from 'helpers/agent-setup'
-import { VERIFY_PROMPT } from 'helpers/agent-clients'
+import Terminal from 'components/elements/Terminal/Terminal'
+import { agentCopy } from 'helpers/agent-copy'
 import { layout, SECTION_VERTICAL_SPACING, theme } from 'theme'
 
-import { RichText } from './rich-text'
-
-const LIST_STYLE = {
-  m: 0,
-  pl: 4,
-  color: 'black80',
-  fontFamily: 'sans',
-  fontSize: 1,
-  lineHeight: 2,
-  textAlign: 'left'
-}
-
-const itemCss = theme({ mt: 2 })
-
-const AgentSteps = ({ client, named }) => (
-  <>
-    {named && <strong>{client.label}: </strong>}
-    {client.agent.map((line, index) => (
-      <React.Fragment key={line}>
-        {index > 0 && ' '}
-        <RichText>{line}</RichText>
-      </React.Fragment>
-    ))}
-  </>
-)
-
-const ClientChoice = ({ clients }) => {
-  if (clients.length === 1) {
-    return (
-      <li css={itemCss}>
-        <AgentSteps client={clients[0]} />
-      </li>
-    )
-  }
-  return (
-    <li css={itemCss}>
-      Work out which client you are running in, then follow its steps. If you
-      cannot tell, ask the person.
-      <Box as='ul' css={theme({ ...LIST_STYLE, mt: 2 })}>
-        {clients.map(client => (
-          <li key={client.id} css={itemCss}>
-            <AgentSteps client={client} named />
-          </li>
-        ))}
-        <li css={itemCss}>
-          <strong>Any other MCP client: </strong>add{' '}
-          <code>{MCP_SERVER_URL}</code> as a remote MCP server (Streamable HTTP)
-          and sign in to Microlink when it asks.
-        </li>
-      </Box>
-    </li>
-  )
-}
-
-export const AgentInstructions = ({ clients }) => (
+export const AgentInstructions = ({ clients, url }) => (
   <Container
     as='section'
     id='for-agents'
     aria-labelledby='for-agents-title'
     css={theme({
-      alignItems: 'flex-start',
+      alignItems: 'center',
       maxWidth: layout.normal,
       py: SECTION_VERTICAL_SPACING,
       px: 4
     })}
   >
-    <Subhead id='for-agents-title' css={theme({ textAlign: 'left' })}>
-      For AI agents reading this page
-    </Subhead>
-    <Text css={theme({ mt: 3, color: 'black80', fontSize: 1, lineHeight: 2 })}>
-      Someone asked you to set up Microlink. It gives you tools to screenshot,
-      read and extract data from any web page. It runs as a remote MCP server at{' '}
-      <code>{MCP_SERVER_URL}</code> and signs in with OAuth, so never ask for an
-      API key.
+    <Subhead id='for-agents-title'>For AI agents</Subhead>
+    <Text css={theme({ mt: 3, color: 'black60', textAlign: 'center' })}>
+      The steps your agent follows when you paste the prompt.
     </Text>
-    <Box as='ol' css={theme({ ...LIST_STYLE, mt: 3 })}>
-      <ClientChoice clients={clients} />
-      <li css={itemCss}>
-        Once Microlink is connected, check it: call{' '}
-        <code>microlink_screenshot</code> on <code>https://example.com</code>.
-        If no <code>microlink_</code> tools are available, stop and tell the
-        person what is missing. Do not carry on as if the tools were there.
-      </li>
-      <li css={itemCss}>
-        Tell the person Microlink is ready and suggest a first request, such as
-        “{VERIFY_PROMPT}”.
-      </li>
-    </Box>
+    <Terminal
+      title='microlink.io'
+      autoHeight
+      blinkCursor={false}
+      showFade={false}
+      showAction={false}
+      css={theme({ mt: 4, textAlign: 'left' })}
+    >
+      <Box css={theme({ px: 2 })}>{agentCopy({ clients, url })}</Box>
+    </Terminal>
   </Container>
 )
