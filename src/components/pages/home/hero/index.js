@@ -374,8 +374,7 @@ const Hero = () => {
           css={theme({
             pt: 3,
             maxWidth: layout.large,
-            mx: 'auto',
-            textWrap: 'balance'
+            mx: 'auto'
           })}
         >
           The web scraping API built for AI agents.{' '}

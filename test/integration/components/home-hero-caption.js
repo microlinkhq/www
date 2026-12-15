@@ -5,10 +5,13 @@ import { describe, expect, test } from 'vitest'
 const read = file => readFileSync(path.join(process.cwd(), file), 'utf8')
 
 const heroSource = read('src/components/pages/home/hero/index.js')
-const caption = heroSource
-  .slice(heroSource.indexOf('<Caption'), heroSource.indexOf('</Caption>'))
+const [, captionSource] = heroSource.match(
+  /<Caption[^>]*>([\s\S]*?)<\/Caption>/
+)
+const caption = captionSource
   .replace(/\{' '\}|<LineBreak[^>]*\/>/g, ' ')
   .replace(/\s+/g, ' ')
+  .trim()
 
 const siteConfig = read('gatsby-config.js')
 const siteDescription = siteConfig.slice(
@@ -20,7 +23,7 @@ const OUTPUT_FORMATS = ['markdown', 'screenshots', 'PDFs', 'JSON']
 
 describe('home hero caption', () => {
   test('leads with the web scraping API keyword the page title targets', () => {
-    expect(caption).toContain('The web scraping API built for AI agents.')
+    expect(caption).toMatch(/^The web scraping API built for AI agents\. /)
   })
 
   test.each(OUTPUT_FORMATS)(
