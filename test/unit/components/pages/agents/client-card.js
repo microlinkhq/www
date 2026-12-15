@@ -50,6 +50,21 @@ describe('agents client card', () => {
     expect(img.dataset.failed).toBe(failed)
   })
 
+  test('the card logo checks for an error that beat hydration', () => {
+    const elementsOf = element =>
+      React.isValidElement(element)
+        ? [
+            element,
+            ...React.Children.toArray(element.props.children).flatMap(elementsOf)
+          ]
+        : []
+    const logos = elementsOf(ClientCard({ client: client('vscode') })).filter(
+      element => element.props.src
+    )
+    expect(logos).toHaveLength(1)
+    expect(logos[0].ref).toBe(hideLogoThatFailedBeforeHydration)
+  })
+
   test('an unmounted logo ref is ignored', () => {
     expect(() => hideLogoThatFailedBeforeHydration(null)).not.toThrow()
   })
