@@ -13,7 +13,6 @@ import {
   hideFailedLogo,
   logoSrc
 } from 'components/pages/home/hero/connect-menu'
-import { isExternal } from 'components/pages/home/hero/connect-options'
 import { trackEvent } from 'helpers/gtag'
 import { colors, theme, transition } from 'theme'
 
@@ -90,6 +89,8 @@ const TouchOnly = styled(Text)`
     display: block;
   }
 `
+
+export const isExternal = href => /^https?:/.test(href)
 
 const linkTarget = href =>
   isExternal(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {}

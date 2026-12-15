@@ -23,8 +23,7 @@ import {
 } from '../../../../../../src/components/pages/home/hero/connect-menu'
 import {
   CONNECT_GROUPS,
-  TRIGGER_LOGOS,
-  isExternal
+  TRIGGER_LOGOS
 } from '../../../../../../src/components/pages/home/hero/connect-options'
 import {
   MCP_SERVER_URL,
@@ -96,12 +95,6 @@ describe('hero connect menu', () => {
       'Set up Microlink from microlink.io/integrations'
     )
     expect(groupOf('coding').footer.copy).toBe(SETUP_PROMPT)
-  })
-
-  test('https and http open off-site, a site path does not', () => {
-    expect(isExternal('https://claude.ai/new')).toBe(true)
-    expect(isExternal('http://example.com/setup')).toBe(true)
-    expect(isExternal('/integrations')).toBe(false)
   })
 
   test('rows draw the local logo or the unavatar one', () => {
@@ -199,6 +192,7 @@ describe('hero connect menu', () => {
     expect(copiedAnnouncement(null)).toBe('')
     expect(copiedAnnouncement('missing')).toBe('')
     expect(copiedAnnouncement('grok')).toBe('')
+    expect(copiedAnnouncement('all-clients')).toBe('')
   })
 
   test('a logo that fails to load is hidden', () => {

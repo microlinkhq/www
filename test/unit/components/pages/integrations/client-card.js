@@ -3,7 +3,8 @@ import { describe, expect, test } from 'vitest'
 
 import {
   ClientAction,
-  ClientCard
+  ClientCard,
+  isExternal
 } from '../../../../../src/components/pages/integrations/client-card'
 import { hideFailedLogo } from '../../../../../src/components/pages/home/hero/connect-menu'
 import { buildLaunchPrompt } from '../../../../../src/components/pages/integrations/example-card'
@@ -59,6 +60,15 @@ describe('integrations client action', () => {
       'codex mcp add microlink --url https://mcp.microlink.io</code>'
     )
     expect(html).not.toContain('href=')
+  })
+
+  test('https and http open off-site, a site path or an app deeplink does not', () => {
+    expect(isExternal('https://claude.ai/new')).toBe(true)
+    expect(isExternal('http://example.com/setup')).toBe(true)
+    expect(isExternal('/integrations')).toBe(false)
+    expect(isExternal('cursor://anysphere.cursor-deeplink/mcp/install')).toBe(
+      false
+    )
   })
 
   test('every client with a link names its call to action', () => {

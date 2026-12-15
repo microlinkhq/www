@@ -32,5 +32,3 @@ export const CONNECT_GROUPS = CLIENT_GROUPS.map(({ value, label }) => ({
 }))
 
 export const TRIGGER_LOGOS = ['claude.ai', 'chatgpt.com', 'cursor.com']
-
-export const isExternal = href => /^https?:/.test(href)
