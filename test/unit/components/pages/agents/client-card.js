@@ -1,18 +1,21 @@
 import React from 'react'
-import { describe, expect, test } from 'vitest'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 
-import {
-  ClientCard,
-  hideLogoThatFailedBeforeHydration
-} from '../../../../../src/components/pages/agents/client-card'
+import { ClientCard } from '../../../../../src/components/pages/agents/client-card'
+import { hideFailedLogo } from '../../../../../src/components/pages/home/hero/connect-menu'
 import { buildLaunchPrompt } from '../../../../../src/components/pages/agents/example-card'
 import { CONNECT_GROUPS } from '../../../../../src/components/pages/home/hero/connect-options'
+import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../utils/render-markup'
 
 const client = id =>
   CONNECT_GROUPS.flatMap(group => group.clients).find(entry => entry.id === id)
 
 describe('agents client card', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
   test('a web install opens in a new tab under its call to action', () => {
     const html = renderMarkup(<ClientCard client={client('claude')} />)
     expect(html).toContain('href="https://claude.ai/customize/connectors?')
@@ -40,33 +43,14 @@ describe('agents client card', () => {
     expect(html).not.toContain('href=')
   })
 
-  test.each([
-    ['failed before hydration', { complete: true, naturalWidth: 0 }, 'true'],
-    ['loaded', { complete: true, naturalWidth: 32 }, undefined],
-    ['still loading', { complete: false, naturalWidth: 0 }, undefined]
-  ])('a logo that %s is hidden: %s', (_, state, failed) => {
-    const img = { ...state, dataset: {} }
-    hideLogoThatFailedBeforeHydration(img)
-    expect(img.dataset.failed).toBe(failed)
-  })
-
-  test('the card logo checks for an error that beat hydration', () => {
-    const elementsOf = element =>
-      React.isValidElement(element)
-        ? [
-            element,
-            ...React.Children.toArray(element.props.children).flatMap(elementsOf)
-          ]
-        : []
-    const logos = elementsOf(ClientCard({ client: client('vscode') })).filter(
-      element => element.props.src
-    )
-    expect(logos).toHaveLength(1)
-    expect(logos[0].ref).toBe(hideLogoThatFailedBeforeHydration)
-  })
-
-  test('an unmounted logo ref is ignored', () => {
-    expect(() => hideLogoThatFailedBeforeHydration(null)).not.toThrow()
+  test('the logo renders after mount, so its error handler is always attached', async () => {
+    expect(
+      renderMarkup(<ClientCard client={client('vscode')} />)
+    ).not.toContain('<img')
+    const dom = await mountInFakeDom(<ClientCard client={client('vscode')} />)
+    const [logo] = dom.all(node => node.nodeName === 'IMG')
+    expect(logo.attributes.src).toContain('code.visualstudio.com')
+    expect(dom.props(logo).onError).toBe(hideFailedLogo)
   })
 
   test('every client with a link names its call to action', () => {

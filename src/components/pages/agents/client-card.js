@@ -4,6 +4,7 @@ import styled from 'styled-components'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
+import { useMounted } from 'components/hook/use-mounted'
 import { ArrowLinkLabel } from 'components/patterns/ArrowLink'
 import { Logo } from 'components/pages/home/hero/connect-menu-chrome'
 import {
@@ -17,12 +18,6 @@ import { theme } from 'theme'
 import { CopyField } from './copy-field'
 
 const LOGO_SIZE = 32
-
-export const hideLogoThatFailedBeforeHydration = img => {
-  if (img?.complete && img.naturalWidth === 0) {
-    hideFailedLogo({ currentTarget: img })
-  }
-}
 
 const track = (client, action) =>
   trackEvent('agents connect', { client: client.id, action })
@@ -41,6 +36,28 @@ const Card = styled(Flex).attrs({ as: 'article' })`
   })};
   scroll-margin-top: 96px;
 `
+
+const LogoPlaceholder = styled(Box)`
+  ${theme({ flex: 'none' })};
+  width: ${LOGO_SIZE}px;
+  height: ${LOGO_SIZE}px;
+`
+
+const ClientLogo = ({ client }) => {
+  const mounted = useMounted()
+  if (!mounted) return <LogoPlaceholder aria-hidden='true' />
+  return (
+    <Logo
+      alt=''
+      width={LOGO_SIZE}
+      height={LOGO_SIZE}
+      decoding='async'
+      loading='lazy'
+      src={logoSrc(client.logo, client.domain)}
+      onError={hideFailedLogo}
+    />
+  )
+}
 
 const DesktopOnly = styled(Box)`
   @media (pointer: coarse) {
@@ -96,16 +113,7 @@ const ClientAction = ({ client }) => {
 export const ClientCard = ({ client }) => (
   <Card id={client.id}>
     <Flex css={theme({ alignItems: 'center', gap: 3 })}>
-      <Logo
-        alt=''
-        width={LOGO_SIZE}
-        height={LOGO_SIZE}
-        decoding='async'
-        loading='lazy'
-        src={logoSrc(client.logo, client.domain)}
-        ref={hideLogoThatFailedBeforeHydration}
-        onError={hideFailedLogo}
-      />
+      <ClientLogo client={client} />
       <Text as='h4' css={theme({ m: 0, fontWeight: 'bold', color: 'black' })}>
         {client.label}
       </Text>
