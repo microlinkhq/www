@@ -15,6 +15,7 @@ const MCP_CLIENTS = [
     'https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt',
     'ChatGPT'
   ],
+  ['https://docs.grok.com/grok/connectors', 'Grok'],
   ['https://code.claude.com/docs/en/mcp', 'Claude Code'],
   ['https://learn.chatgpt.com/docs/extend/mcp', 'Codex'],
   ['https://cursor.com/docs/mcp', 'Cursor'],
@@ -56,7 +57,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which AI clients are supported?',
-    text: 'Any client that connects to a remote MCP server: Claude, ChatGPT, Claude Code, Codex, Cursor, VS Code, Gemini CLI and more. Each one connects the same address, https://mcp.microlink.io. Clients that only run local servers use the @microlink/mcp package instead.',
+    text: 'Any client that connects to a remote MCP server: Claude, ChatGPT, Grok, Claude Code, Codex, Cursor, VS Code, Gemini CLI and more. Each one connects the same address, https://mcp.microlink.io. Clients that only run local servers use the @microlink/mcp package instead.',
     answer: (
       <>
         <div>

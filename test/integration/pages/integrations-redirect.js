@@ -8,7 +8,8 @@ const vercel = JSON.parse(
   fs.readFileSync(path.join(root, 'vercel.json'), 'utf8')
 )
 
-const RETIRED_LINK = /\/integrations\/mcp|["'(]\/agents(?:\.md)?["')#]/
+const RETIRED_LINK =
+  /\/integrations\/mcp|(?:["'(]|microlink\.io)\/agents(?:\.md)?(?![\w-])/
 
 const filesLinkingRetiredPaths = dir =>
   fs
@@ -49,18 +50,23 @@ describe('/integrations is the agent setup hub', () => {
       'a.jsx': "href: '/integrations/mcp'",
       'b.json': '{"href":"/agents"}',
       'c.mdx': '[setup](/agents#cursor)',
-      'nested/d.scss': "url('/agents.md')"
+      'nested/d.scss': "url('/agents.md')",
+      'e.js': "'Set up Microlink from microlink.io/agents first.'",
+      'f.md': '[setup](https://microlink.io/agents/)',
+      'g.js': "href: '/agents?ref=hero'"
     }
     const clean = {
       'logo.js': "src: '/images/agents/grok.svg'",
-      'ua.js': "href: '/user-agents'"
+      'ua.js': "href: '/user-agents'",
+      'hub.js': "'Set up Microlink from microlink.io/integrations'",
+      'skills.js': "href: '/agents-skills'"
     }
     Object.entries({ ...linking, ...clean }).forEach(([file, body]) => {
       fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true })
       fs.writeFileSync(path.join(dir, file), body)
     })
     try {
-      expect(filesLinkingRetiredPaths(dir)).toEqual(Object.keys(linking))
+      expect(filesLinkingRetiredPaths(dir)).toEqual(Object.keys(linking).sort())
     } finally {
       fs.rmSync(dir, { recursive: true, force: true })
     }

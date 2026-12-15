@@ -15,7 +15,7 @@ import {
 } from 'components/pages/home/hero/connect-menu'
 import { isExternal } from 'components/pages/home/hero/connect-options'
 import { trackEvent } from 'helpers/gtag'
-import { colors, space, theme, transition } from 'theme'
+import { colors, theme, transition } from 'theme'
 
 import { CopyField } from './copy-field'
 
@@ -35,7 +35,8 @@ const Card = styled(Link)`
     minWidth: 0,
     textAlign: 'left',
     textDecoration: 'none',
-    _hover: { color: 'black' }
+    _hover: { color: 'black', borderColor: 'black20' },
+    '> a': { gap: 2, p: 4 }
   })};
   scroll-margin-top: 96px;
   transition: border-color ${transition.short};
@@ -44,14 +45,8 @@ const Card = styled(Link)`
     display: flex;
     flex-direction: column;
     flex: 1;
-    gap: ${space[2]};
-    padding: ${space[4]};
     color: inherit;
     text-decoration: none;
-  }
-
-  &:hover {
-    ${theme({ borderColor: 'black20' })};
   }
 
   &:focus-within {

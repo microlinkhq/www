@@ -22,7 +22,7 @@ const LIST_STYLE = {
 
 const itemCss = theme({ mt: 2 })
 
-const ClientSteps = ({ client, named }) => (
+const AgentSteps = ({ client, named }) => (
   <>
     {named && <strong>{client.label}: </strong>}
     {client.agent.map((line, index) => (
@@ -38,7 +38,7 @@ const ClientChoice = ({ clients }) => {
   if (clients.length === 1) {
     return (
       <li css={itemCss}>
-        <ClientSteps client={clients[0]} />
+        <AgentSteps client={clients[0]} />
       </li>
     )
   }
@@ -49,7 +49,7 @@ const ClientChoice = ({ clients }) => {
       <Box as='ul' css={theme({ ...LIST_STYLE, mt: 2 })}>
         {clients.map(client => (
           <li key={client.id} css={itemCss}>
-            <ClientSteps client={client} named />
+            <AgentSteps client={client} named />
           </li>
         ))}
         <li css={itemCss}>

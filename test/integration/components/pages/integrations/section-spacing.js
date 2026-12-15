@@ -17,7 +17,7 @@ const SECTION_FILES = [
   'faq',
   'hero'
 ]
-const HAND_TUNED_SECTION_PADDING = /\b(py|pb): \[/
+const HAND_TUNED_SECTION_PADDING = /\b(py|pb): (?!SECTION_VERTICAL_SPACING\b)/
 
 const source = name =>
   fs.readFileSync(path.join(SECTIONS_DIR, `${name}.js`), 'utf8')
