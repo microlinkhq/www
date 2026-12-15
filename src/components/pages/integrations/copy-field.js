@@ -32,7 +32,7 @@ const Field = styled.button`
   transition: border-color ${transition.short}, box-shadow ${transition.short};
 
   &:hover {
-    border-color: ${colors.link};
+    ${theme({ borderColor: 'link' })};
   }
 
   &:focus-visible {
