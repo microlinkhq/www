@@ -91,7 +91,7 @@ const TouchOnly = styled(Text)`
   }
 `
 
-export const linkTarget = href =>
+const linkTarget = href =>
   isExternal(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {}
 
 const ClientLink = ({ client }) => (
