@@ -1,4 +1,4 @@
-import { CONNECT_INSTRUCTIONS } from 'helpers/agent-setup'
+import { CONNECT_INSTRUCTIONS } from './agent-setup'
 
 export const AGENT_TASK = {
   screenshot: 'capture a screenshot of',
