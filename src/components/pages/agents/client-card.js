@@ -38,9 +38,7 @@ const Card = styled(Flex).attrs({ as: 'article' })`
 `
 
 const LogoPlaceholder = styled(Box)`
-  ${theme({ flex: 'none' })};
-  width: ${LOGO_SIZE}px;
-  height: ${LOGO_SIZE}px;
+  ${theme({ flex: 'none', width: `${LOGO_SIZE}px`, height: `${LOGO_SIZE}px` })};
 `
 
 const ClientLogo = ({ client }) => {
