@@ -40,27 +40,6 @@ export const CAPABILITIES = [
   { name: 'Search', text: 'Google results as structured data.' }
 ]
 
-export const EXAMPLE_PROMPTS = [
-  {
-    prompt:
-      'Summarize https://modelcontextprotocol.io/docs/getting-started/intro in three bullets.',
-    tool: 'microlink_markdown'
-  },
-  {
-    prompt: 'Take a screenshot of https://news.ycombinator.com.',
-    tool: 'microlink_screenshot'
-  },
-  {
-    prompt: 'What tech stack does https://vercel.com use?',
-    tool: 'microlink_technologies'
-  },
-  {
-    prompt:
-      'What are the title, description and preview image of https://www.anthropic.com/news?',
-    tool: 'microlink_metadata'
-  }
-]
-
 export const DATA_ACCESS = [
   'Calls run on the Microlink account you sign in with, through OAuth.',
   'The connector only reads pages anyone can open on the public internet. It does not sign in, click or type on websites, read your files or conversation history, or change anything in your Microlink account.',

@@ -14,8 +14,7 @@ const SECTION_FILES = [
   'demo',
   'examples',
   'faq',
-  'hero',
-  'section-shell'
+  'hero'
 ]
 const HAND_TUNED_SECTION_PADDING = /\b(py|pb): (?!SECTION_VERTICAL_SPACING\b)/
 

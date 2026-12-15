@@ -7,11 +7,7 @@ import { SITE_ORIGIN } from 'helpers/agent-setup'
 import { CAPABILITIES, LISTING_ONE_LINER } from 'helpers/mcp-listing'
 
 import { AgentInstructions } from './agent-instructions'
-import { ClientAccess } from './client-access'
-import { ClientCapabilities } from './client-capabilities'
-import { ClientExamples } from './client-examples'
 import { ClientHero } from './client-hero'
-import { OtherClients } from './other-clients'
 
 const pageUrl = client => `${SITE_ORIGIN}${client.path}`
 
@@ -46,11 +42,7 @@ export const ClientPage = ({ id }) => {
   return (
     <Layout>
       <ClientHero client={client} />
-      <ClientCapabilities />
-      <ClientExamples client={client} />
-      <ClientAccess />
       <AgentInstructions clients={[client]} url={pageUrl(client)} />
-      <OtherClients client={client} />
     </Layout>
   )
 }
