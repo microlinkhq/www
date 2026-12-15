@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 
 import Box from 'components/elements/Box'
 import Container from 'components/elements/Container'
@@ -12,10 +12,7 @@ import { examplesCss } from './examples-css'
 
 const ExamplesGrid = () => {
   const [active, setActive] = useState('all')
-  const toggleTool = useCallback(
-    tool => setActive(curr => (curr === tool ? 'all' : tool)),
-    []
-  )
+  const toggleTool = tool => setActive(curr => (curr === tool ? 'all' : tool))
 
   const visible = useMemo(
     () =>
