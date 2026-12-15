@@ -1,7 +1,10 @@
 import React from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
-import { canTilt } from '../../../../../src/components/pages/agents/example-card'
+import {
+  ExampleCard,
+  canTilt
+} from '../../../../../src/components/pages/agents/example-card'
 import { examplesCss } from '../../../../../src/components/pages/agents/examples-css'
 import {
   EXAMPLES,
@@ -78,6 +81,38 @@ describe('agents examples', () => {
         )
       )
     })
+  })
+
+  test('a pressed pill has its own look', () => {
+    expect(examplesCss).toMatch(/\.ex-pill\[aria-pressed='true'\] \{/)
+    expect(examplesCss).not.toMatch(/\.ex-pill\.active/)
+  })
+
+  test('only a mouse pointer tilts a card', async () => {
+    const dom = await mountInFakeDom(
+      <ExampleCard example={EXAMPLES[0]} delay={0} />,
+      { window: { matchMedia: () => ({ matches: false }) } }
+    )
+    const [wrap] = dom.all(node => node.attributes.class?.includes('ex-tilt'))
+    const added = []
+    wrap.getBoundingClientRect = () => ({
+      left: 0,
+      top: 0,
+      width: 100,
+      height: 100
+    })
+    wrap.classList = { add: name => added.push(name), remove () {} }
+    dom.all(node => node.attributes.class?.includes('ex-card'))[0].classList = {
+      add: name => added.push(name),
+      remove () {}
+    }
+    const move = pointerType =>
+      dom.props(wrap).onPointerMove({ pointerType, clientX: 50, clientY: 50 })
+
+    move('touch')
+    expect(added).toEqual([])
+    move('mouse')
+    expect(added).toEqual(['is-hover', 'is-tilting'])
   })
 
   test('the copy button shows on keyboard focus and on touch, not only on hover', () => {
