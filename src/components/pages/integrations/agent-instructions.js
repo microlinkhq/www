@@ -32,7 +32,19 @@ export const AgentInstructions = ({ clients, url }) => (
       showAction={false}
       css={theme({ mt: 4, textAlign: 'left' })}
     >
-      <Box css={theme({ px: 2 })}>{agentCopy({ clients, url })}</Box>
+      <Box
+        as='pre'
+        css={theme({
+          m: 0,
+          px: 2,
+          fontFamily: 'inherit',
+          fontSize: 'inherit',
+          lineHeight: 'inherit',
+          whiteSpace: 'pre-wrap'
+        })}
+      >
+        {agentCopy({ clients, url })}
+      </Box>
     </Terminal>
   </Container>
 )
