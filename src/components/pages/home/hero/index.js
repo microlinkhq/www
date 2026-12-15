@@ -381,7 +381,7 @@ const Hero = () => {
           <LineBreak breakpoints={[2, 3]} />
           Any URL, rendered in a real browser,{' '}
           <LineBreak breakpoints={[2, 3]} />
-          returned as markdown, screenshots, PDFs or JSON.
+          returned as HTML, markdown, screenshots or PDFs.
         </Caption>
 
         <HeroActions />

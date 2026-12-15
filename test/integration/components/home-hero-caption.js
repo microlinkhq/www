@@ -19,7 +19,7 @@ const siteDescription = siteConfig.slice(
   siteConfig.indexOf('siteUrl:')
 )
 
-const OUTPUT_FORMATS = ['markdown', 'screenshots', 'PDFs', 'JSON']
+const OUTPUT_FORMATS = ['HTML', 'markdown', 'screenshots', 'PDFs']
 
 describe('home hero caption', () => {
   test('leads with the web scraping API keyword the page title targets', () => {
@@ -36,5 +36,10 @@ describe('home hero caption', () => {
 
   test('does not fall back to a vague "data your agent can use"', () => {
     expect(caption).not.toContain('data your agent can use')
+  })
+
+  test('does not list JSON, the transport every format already comes back in', () => {
+    expect(caption).not.toContain('JSON')
+    expect(siteDescription).not.toContain('JSON')
   })
 })
