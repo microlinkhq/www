@@ -2,6 +2,8 @@ export const MCP_SERVER_URL = 'https://mcp.microlink.io'
 
 export const SITE_HOST = 'microlink.io'
 
+export const SITE_ORIGIN = `https://${SITE_HOST}`
+
 export const INTEGRATIONS_PATH = '/integrations'
 
 export const integrationPath = id => `${INTEGRATIONS_PATH}/${id}`

@@ -92,9 +92,7 @@ const TouchOnly = styled(Text)`
 `
 
 export const linkTarget = href =>
-  isExternal(href)
-    ? { target: '_blank', rel: 'noopener noreferrer' }
-    : { target: undefined, rel: undefined }
+  isExternal(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {}
 
 const ClientLink = ({ client }) => (
   <Button

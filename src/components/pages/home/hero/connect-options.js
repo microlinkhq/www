@@ -1,4 +1,4 @@
-import { AGENT_CLIENTS, CLIENT_GROUPS } from 'helpers/agent-clients'
+import { CLIENT_GROUPS, clientsOf } from 'helpers/agent-clients'
 import { INTEGRATIONS_PATH, SETUP_PROMPT } from 'helpers/agent-setup'
 
 const GROUP_FOOTERS = {
@@ -26,7 +26,7 @@ const menuRow = ({ id, label, domain, logo, menu }) => ({
 export const CONNECT_GROUPS = CLIENT_GROUPS.map(({ value, label }) => ({
   value,
   label,
-  clients: AGENT_CLIENTS.filter(client => client.group === value).map(menuRow),
+  clients: clientsOf(value).map(menuRow),
   footer: GROUP_FOOTERS[value]
 }))
 

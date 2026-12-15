@@ -12,9 +12,8 @@ import { AgentsFaq, FAQ_ITEMS } from 'components/pages/integrations/faq'
 import { AgentFeatures } from 'components/pages/integrations/features'
 import { Hero } from 'components/pages/integrations/hero'
 import { AGENT_CLIENTS } from 'helpers/agent-clients'
-import { INTEGRATIONS_PATH, SITE_HOST } from 'helpers/agent-setup'
+import { INTEGRATIONS_PATH, SITE_ORIGIN } from 'helpers/agent-setup'
 
-const SITE_ORIGIN = `https://${SITE_HOST}`
 const PAGE_URL = `${SITE_ORIGIN}${INTEGRATIONS_PATH}`
 
 const absolute = href =>

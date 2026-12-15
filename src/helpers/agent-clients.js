@@ -16,7 +16,7 @@ export const CLIENT_GROUPS = [
   { value: 'coding', label: 'Coding agents', title: 'Coding agents' }
 ]
 
-const VERIFY_PROMPT = 'Take a screenshot of https://example.com'
+export const VERIFY_PROMPT = 'Take a screenshot of https://example.com'
 
 export const AGENT_CLIENTS = [
   {
@@ -221,5 +221,3 @@ export const clientById = id => AGENT_CLIENTS.find(client => client.id === id)
 
 export const clientsOf = group =>
   AGENT_CLIENTS.filter(client => client.group === group)
-
-export { VERIFY_PROMPT }

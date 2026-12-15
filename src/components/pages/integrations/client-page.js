@@ -3,7 +3,7 @@ import React from 'react'
 import Meta from 'components/elements/Meta/Meta'
 import Layout from 'components/patterns/Layout'
 import { clientById } from 'helpers/agent-clients'
-import { MCP_SERVER_URL, SITE_HOST } from 'helpers/agent-setup'
+import { MCP_SERVER_URL, SITE_ORIGIN } from 'helpers/agent-setup'
 
 import { AgentInstructions } from './agent-instructions'
 import { ClientHero } from './client-hero'
@@ -11,7 +11,7 @@ import { ClientSteps } from './client-steps'
 import { OtherClients } from './other-clients'
 import { plainText } from './rich-text'
 
-const pageUrl = client => `https://${SITE_HOST}${client.path}`
+const pageUrl = client => `${SITE_ORIGIN}${client.path}`
 
 export const clientMeta = client => ({
   title: `Microlink for ${client.label}: MCP setup, no API key`,
