@@ -21,10 +21,25 @@ export const config = {
   matcher: ['/payment/update', '/payment/update.md', '/tools/design-md']
 }
 
-const isLinkPreview = request =>
-  request.method === 'GET' &&
-  isbot(request.headers.get('user-agent')) &&
-  !(request.headers.get('accept') ?? '').includes('text/markdown')
+const HTML_RANGES = new Set(['text/html', 'text/*', '*/*'])
+
+const acceptsHtml = accept =>
+  !accept ||
+  accept.split(',').some(range => {
+    const [type, ...params] = range.split(';').map(part => part.trim())
+    const quality = params.find(param => param.startsWith('q='))
+    return HTML_RANGES.has(type) && (!quality || Number(quality.slice(2)) > 0)
+  })
+
+const isLinkPreview = request => {
+  const accept = request.headers.get('accept') ?? ''
+  return (
+    request.method === 'GET' &&
+    isbot(request.headers.get('user-agent')) &&
+    !accept.includes('text/markdown') &&
+    acceptsHtml(accept)
+  )
+}
 
 const withDesignMdCard = (request, url) => {
   const site = siteOf(url.searchParams.get('url'))

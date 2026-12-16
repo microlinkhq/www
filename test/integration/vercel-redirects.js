@@ -156,7 +156,13 @@ describe('design-md share card', () => {
   test('only a crawler asking for a page with a site gets a new card', () => {
     const fetch = stubPage(STATIC_PAGE)
     expect(config.matcher).toContain(DESIGN_MD_PATH)
-    for (const query of ['', '?url=', '?url=localhost', '?view=json']) {
+    for (const query of [
+      '',
+      '?url=',
+      '?url=localhost',
+      '?url=10.0.0.1',
+      '?view=json'
+    ]) {
       expect(share(query)).toBeUndefined()
     }
     expect(share('?url=penpot.app', { userAgent: CHROME })).toBeUndefined()
@@ -164,6 +170,12 @@ describe('design-md share card', () => {
     expect(
       share('?url=penpot.app', { headers: { accept: 'text/markdown' } })
     ).toBeUndefined()
+    for (const accept of ['application/json', 'text/html;q=0, image/png']) {
+      expect(
+        share('?url=penpot.app', { headers: { accept } }),
+        accept
+      ).toBeUndefined()
+    }
     expect(fetch).not.toHaveBeenCalled()
   })
 

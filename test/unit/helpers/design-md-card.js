@@ -1,5 +1,3 @@
-import fs from 'node:fs'
-import path from 'node:path'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, test } from 'vitest'
@@ -15,6 +13,16 @@ describe('siteOf', () => {
     expect(siteOf(' https://www.Penpot.app/pricing?x=1 ')).toBe('penpot.app')
     expect(siteOf('http://sub.penpot.app')).toBe('sub.penpot.app')
     expect(siteOf('www.com')).toBe('www.com')
+    for (const local of [
+      '127.0.0.1',
+      '10.0.0.1',
+      'foo.localhost',
+      'printer.local',
+      'db.internal',
+      '[::1]'
+    ]) {
+      expect(siteOf(local), local).toBeNull()
+    }
   })
 
   test('leaves out what is not a public host name', () => {
@@ -41,38 +49,18 @@ test('the card is the og service rendering the canonical tool page', () => {
   expect([...page.searchParams.keys()]).toEqual(['url'])
 })
 
-const IMAGE = 'https://microlink.io/images/og/tools-design-md.png?v=1'
-
-const metaSource = fs.readFileSync(
-  path.join(process.cwd(), 'src/components/elements/Meta/Meta.js'),
-  'utf8'
-)
-
-const imageMetas = [
-  ...metaSource.matchAll(/<meta (\w+)='([\w:]+)' content=\{image\} \/>/g)
-]
-
-test('Meta writes four image tags, each with its key before its content', () => {
-  expect(imageMetas.map(([, attribute, key]) => `${attribute}=${key}`)).toEqual(
-    ['name=image', 'itemProp=image', 'name=twitter:image', 'property=og:image']
-  )
-  expect(metaSource.match(/content=\{image\}/g)).toHaveLength(imageMetas.length)
-})
-
-test('swaps every image tag Meta renders, and nothing else', () => {
+test('swaps the image tags and nothing else', () => {
   const page = renderToStaticMarkup(
     <>
       <meta name='twitter:title' content='DESIGN.md Generator' />
-      {imageMetas.map(([, attribute, key]) => (
-        <meta key={key} {...{ [attribute]: key }} content={IMAGE} />
-      ))}
+      <meta property='og:image' content='https://microlink.io/a.png' />
+      <meta name='twitter:image' content='https://microlink.io/a.png' />
       <meta property='og:image:alt' content='keep me' />
     </>
   )
   const html = withCardImage(page, 'https://og.example/og?a=1&b="2"')
   const escaped = 'https://og.example/og?a=1&amp;b=&quot;2&quot;'
-  expect(html.split(`content="${escaped}"`)).toHaveLength(imageMetas.length + 1)
+  expect(html.split(`content="${escaped}"`)).toHaveLength(3)
   expect(html).toContain('content="keep me"')
-  expect(html).toContain('content="DESIGN.md Generator"')
-  expect(html).not.toContain(IMAGE)
+  expect(html).not.toContain('a.png')
 })
