@@ -28,11 +28,7 @@ export const useDesignMdState = () => {
   const fetchSite = useCallback(
     async (
       rawUrl,
-      {
-        syncQuery = true,
-        fillInput = true,
-        colorScheme: scheme = colorScheme
-      } = {}
+      { syncQuery = true, colorScheme: scheme = colorScheme } = {}
     ) => {
       const trimmedValue = rawUrl.trim()
       if (!trimmedValue) {
@@ -51,7 +47,7 @@ export const useDesignMdState = () => {
       setError(null)
       setResult(null)
       setIsLoading(true)
-      if (fillInput) setInputUrl(trimmedValue)
+      setInputUrl(trimmedValue)
       setCurrentUrl(trimmedValue)
       lastSubmittedRef.current = normalizedUrl
 
