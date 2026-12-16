@@ -21,8 +21,6 @@ export const useDesignMdState = () => {
   const requestIdRef = useRef(0)
   const didInitial = useRef(false)
   const colorScheme = colorSchemeOf(query.colorScheme)
-  const colorSchemeRef = useRef(colorScheme)
-  colorSchemeRef.current = colorScheme
 
   useEffect(() => {
     setIsMounted(true)
@@ -39,7 +37,7 @@ export const useDesignMdState = () => {
       {
         syncQuery = true,
         fillInput = true,
-        colorScheme: scheme = colorSchemeRef.current
+        colorScheme: scheme = colorScheme
       } = {}
     ) => {
       const trimmedValue = rawUrl.trim()
@@ -81,7 +79,7 @@ export const useDesignMdState = () => {
         if (requestId === requestIdRef.current) setIsLoading(false)
       }
     },
-    [setQuery]
+    [colorScheme, setQuery]
   )
 
   const loadFromQuery = useCallback(
