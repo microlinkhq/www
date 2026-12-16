@@ -131,7 +131,10 @@ describe('design-md share card', () => {
           ...init,
           headers: {
             'content-type': 'text/html; charset=utf-8',
-            'cache-control': 'public, max-age=0, must-revalidate'
+            'cache-control': 'public, max-age=0, must-revalidate',
+            'content-encoding': 'br',
+            'content-length': '57',
+            etag: '"static-page"'
           }
         })
     )
@@ -178,6 +181,9 @@ describe('design-md share card', () => {
     expect(response.headers.get('cache-control')).toBe(
       'public, max-age=0, must-revalidate'
     )
+    for (const name of ['content-encoding', 'content-length', 'etag']) {
+      expect(response.headers.get(name), name).toBeNull()
+    }
     const card = (await response.text()).match(/og:image" content="([^"]+)"/)[1]
     expect(new URL(card).searchParams.get('url')).toBe(
       'https://microlink.io/tools/design-md?url=penpot.app'

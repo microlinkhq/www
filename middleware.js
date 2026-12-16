@@ -9,6 +9,7 @@ import {
 const BILLING_URL = 'https://dashboard.microlink.io/billing'
 const PAYMENT_PATHS = ['/payment/update', '/payment/update.md']
 const PAGE_FETCH_TIMEOUT = 1500
+const STALE_HEADERS = ['content-length', 'content-encoding', 'etag']
 
 export const config = {
   matcher: [...PAYMENT_PATHS, DESIGN_MD_PATH]
@@ -31,8 +32,7 @@ const withDesignMdCard = (request, url) => {
       if (!page.ok) return
       const html = withCardImage(await page.text(), cardUrl(site))
       const headers = new Headers(page.headers)
-      headers.delete('content-length')
-      headers.delete('content-encoding')
+      for (const name of STALE_HEADERS) headers.delete(name)
       return new Response(html, { status: page.status, headers })
     })
     .catch(() => undefined)
