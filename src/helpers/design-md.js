@@ -30,8 +30,8 @@ const contrastOf = (foreground, background) => {
 }
 
 export const contrastChecksOf = brand => {
-  const { colors = {}, components = {} } = brand
-  const primaryButton = components.button?.primary
+  const colors = brand.colors ?? {}
+  const primaryButton = brand.components?.button?.primary
   const pairs = [
     ['Text on background', colors.text, colors.background],
     ['Muted text on background', colors.textMuted, colors.background],

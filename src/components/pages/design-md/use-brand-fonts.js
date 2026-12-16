@@ -26,7 +26,9 @@ export const FONT_STATUS = {
 }
 
 const quote = family =>
-  GENERIC_FAMILIES.has(family) ? family : `"${family.replace(/"/g, '')}"`
+  GENERIC_FAMILIES.has(family.toLowerCase())
+    ? family
+    : `"${family.replace(/"/g, '')}"`
 
 const previewFamilyOf = family => `${PREVIEW_PREFIX} ${family}`
 

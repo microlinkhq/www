@@ -40,6 +40,15 @@ test.each(CSS_GENERIC_FAMILIES)('keeps the %s keyword unquoted', keyword => {
   expect(stack).not.toContain(`"${keyword}"`)
 })
 
+test('a generic keyword in any case stays unquoted', () => {
+  expect(
+    fontStackOf(
+      [{ family: 'Brand', fallbacks: ['Sans-Serif', 'SYSTEM-UI'] }],
+      'Brand'
+    )
+  ).toBe('"Brand Preview Brand", "Brand", Sans-Serif, SYSTEM-UI, sans-serif')
+})
+
 test('names each family once', () => {
   expect(
     fontStackOf(

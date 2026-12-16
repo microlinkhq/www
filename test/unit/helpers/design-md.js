@@ -149,6 +149,12 @@ describe('brandToDesignMd', () => {
     expect(markdown).toContain('- Breakpoints: 640px, 1024px.')
   })
 
+  test('a max width alone still writes the layout section', () => {
+    expect(
+      brandToDesignMd({ layout: { maxWidth: 1200 } }, 'https://acme.com')
+    ).toContain('- Content max width: 1200px.')
+  })
+
   test('a spacing scale alone still writes the layout section', () => {
     const markdown = brandToDesignMd(
       { layout: { spacing: { base: 8, scale: [8, 16] } } },
