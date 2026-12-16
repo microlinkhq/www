@@ -51,7 +51,7 @@ const Stat = ({ value, label }) => (
   </Text>
 )
 
-const Header = ({ brand, name, hostname, isExample, onCopy, onDownload }) => (
+const Header = ({ brand, name, hostname, onCopy, onDownload }) => (
   <Flex
     css={theme({
       gap: 3,
@@ -86,20 +86,6 @@ const Header = ({ brand, name, hostname, isExample, onCopy, onDownload }) => (
           <Text as='span' css={theme({ fontSize: 0, color: 'black60' })}>
             {hostname}
           </Text>
-          {isExample && (
-            <Text
-              as='span'
-              css={theme({
-                fontSize: 0,
-                color: 'link',
-                px: 2,
-                borderRadius: 4,
-                bg: 'gray1'
-              })}
-            >
-              Example
-            </Text>
-          )}
         </Flex>
       </Box>
     </Flex>
@@ -120,7 +106,7 @@ const Preview = ({ brand, name, fontStatus }) => (
   </>
 )
 
-export const Results = ({ brand, url, isExample }) => {
+export const Results = ({ brand, url }) => {
   const [query, setQuery] = useQueryState()
   const [ClipboardComponent, toClipboard] = useClipboard()
   const view = VIEWS.some(option => option.value === query.view)
@@ -162,7 +148,6 @@ export const Results = ({ brand, url, isExample }) => {
         brand={brand}
         name={name}
         hostname={hostname}
-        isExample={isExample}
         onCopy={() =>
           toClipboard({
             copy: markdown,

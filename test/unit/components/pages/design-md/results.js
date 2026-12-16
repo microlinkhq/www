@@ -56,13 +56,6 @@ describe.each(Object.keys(SITES))('%s', url => {
   })
 })
 
-test('shows the example badge only for the example', () => {
-  expect(textOf(render('https://stripe.com', { isExample: true }))).toContain(
-    'Example'
-  )
-  expect(textOf(render('https://stripe.com'))).not.toContain('Example')
-})
-
 test('names the logo variants the page did not have', () => {
   expect(textOf(render('https://vercel.com'))).toMatch(
     /Not found: [^.]*wordmark/

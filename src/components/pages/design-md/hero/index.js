@@ -274,11 +274,7 @@ export const Hero = () => {
 
       {result && <Results brand={result.brand} url={result.url} />}
       {!result && !error && !isLoading && !currentUrl && (
-        <Results
-          brand={EXAMPLE_BRANDS[colorScheme]}
-          url={EXAMPLE_URL}
-          isExample
-        />
+        <Results brand={EXAMPLE_BRANDS[colorScheme]} url={EXAMPLE_URL} />
       )}
     </Box>
   )
