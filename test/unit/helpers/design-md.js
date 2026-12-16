@@ -5,7 +5,8 @@ import {
   brandNameOf,
   brandToDesignMd,
   contrastChecksOf,
-  hostnameOf
+  hostnameOf,
+  shareOf
 } from 'helpers/design-md'
 import stripe from '../../utils/fixtures/brand/stripe.com.json'
 import linear from '../../utils/fixtures/brand/linear.app.json'
@@ -157,6 +158,78 @@ describe('brandToDesignMd', () => {
     expect(markdown).toContain('- Spacing base: 8px.')
   })
 
+  test('a page with no colors writes no colors section', () => {
+    expect(sectionsOf(brandToDesignMd({}, 'https://acme.com'))).toEqual([
+      'Overview',
+      'Elevation & Depth',
+      "Do's and Don'ts"
+    ])
+  })
+
+  test('fonts alone still write the typography section', () => {
+    const markdown = brandToDesignMd(
+      {
+        typography: {
+          fonts: [{ family: 'Inter', role: 'body', weights: [400, 700] }]
+        }
+      },
+      'https://acme.com'
+    )
+    expect(sectionsOf(markdown)).toContain('Typography')
+    expect(markdown).toContain('- **Inter** (body): weights 400, 700.')
+  })
+
+  test('the overview names the primary color and the main typeface', () => {
+    const markdown = brandToDesignMd(
+      brandOf('stripe.com'),
+      'https://stripe.com'
+    )
+    expect(markdown).toContain(
+      'Stripe renders in a light color scheme with **#533AFD** as its primary color and **sohne-var** as its main typeface.'
+    )
+    expect(
+      brandToDesignMd({ colorScheme: 'dark' }, 'https://acme.com')
+    ).toContain('Acme renders in a dark color scheme.')
+  })
+
+  test('a type style writes its line height and tracking', () => {
+    const markdown = brandToDesignMd(
+      brandOf('stripe.com'),
+      'https://stripe.com'
+    )
+    expect(markdown).toContain(
+      '- **headline-lg:** sohne-var 48px, weight 300, line height 1.15, tracking -0.02em.'
+    )
+    expect(markdown).toContain(
+      '- **body-md:** sohne-var 16px, weight 300, line height 1.4.'
+    )
+  })
+
+  test('the palette lists at most twelve colors', () => {
+    const palette = Array.from({ length: 13 }, (_, index) => ({
+      hex: `#0000${String(index).padStart(2, '0')}`,
+      usage: 0.05
+    }))
+    const markdown = brandToDesignMd(
+      { colors: { primary: '#123456', palette } },
+      'https://acme.com'
+    )
+    expect(markdown).toContain('- #000011: 5%')
+    expect(markdown).not.toContain('#000012')
+  })
+
+  test('elevation lists the shadows, or says there are none', () => {
+    expect(
+      brandToDesignMd(
+        { layout: { shadows: ['0 1px 2px #0000001A'] } },
+        'https://acme.com'
+      )
+    ).toContain('- `0 1px 2px #0000001A`')
+    expect(brandToDesignMd({}, 'https://acme.com')).toContain(
+      'No shadows were found: hierarchy comes from color and borders.'
+    )
+  })
+
   test('the same brand always writes the same file', () => {
     const brand = brandOf('linear.app')
     expect(brandToDesignMd(brand, 'https://linear.app')).toBe(
@@ -165,7 +238,20 @@ describe('brandToDesignMd', () => {
   })
 })
 
+describe('shareOf', () => {
+  test('rounds a share and floors a sliver at <1%', () => {
+    expect(shareOf(0.42)).toBe('42%')
+    expect(shareOf(0.01)).toBe('1%')
+    expect(shareOf(0.004)).toBe('<1%')
+  })
+})
+
 describe('contrastChecksOf', () => {
+  test('skips a pair that is missing one of its colors', () => {
+    expect(contrastChecksOf({ colors: { text: '#000000' } })).toEqual([])
+    expect(contrastChecksOf({ colors: { background: '#FFFFFF' } })).toEqual([])
+  })
+
   test('flags a pair below WCAG AA', () => {
     const checks = contrastChecksOf({
       colors: { text: '#777777', background: '#888888' }

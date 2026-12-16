@@ -18,6 +18,9 @@ export const inkOn = color => {
 
 export const toPx = value => `${value}px`
 
+export const plural = (count, singular, pluralForm = `${singular}s`) =>
+  count === 1 ? singular : pluralForm
+
 const PREVIEW_SURFACE = '#FFFFFF'
 const MIN_GRAPHIC_CONTRAST = 3
 const ACCENT_ROLES = ['primary', 'accent', 'text', 'inverse']

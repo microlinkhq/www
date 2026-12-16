@@ -13,7 +13,7 @@ import { CopyProvider } from './copy'
 import { COMPONENT_NAMES, Components } from './components'
 import { Layout } from './layout'
 import { Logo } from './logo'
-import { LinkButton } from './shared'
+import { LinkButton, plural } from './shared'
 import { AGENT_PROMPT, Sidebar } from './sidebar'
 import { Source } from './source'
 import { Typography } from './typography'
@@ -47,7 +47,7 @@ const Stat = ({ value, label }) => (
     >
       {value}
     </Text>
-    {label}
+    {plural(value, label)}
   </Text>
 )
 
@@ -131,16 +131,16 @@ export const Results = ({ brand, url }) => {
   const fontStatus = useBrandFonts(brand.typography?.fonts ?? EMPTY_FONTS)
 
   const stats = [
-    [Object.keys(colorTokensOf(brand.colors)).length, 'colors'],
+    [Object.keys(colorTokensOf(brand.colors)).length, 'color'],
     [
       Object.keys(typographyTokensOf(brand.typography?.scale)).length,
-      'type styles'
+      'type style'
     ],
     [
       COMPONENT_NAMES.filter(component => brand.components?.[component]).length,
-      'components'
+      'component'
     ],
-    [markdown.split('\n').length, 'lines']
+    [markdown.split('\n').length, 'line']
   ]
 
   return (

@@ -59,3 +59,14 @@ test('lists the breakpoints no tier took', () => {
 test('renders nothing when the page declares no breakpoints or width', () => {
   expect(renderMarkup(<Breakpoints brand={{ layout: {} }} />)).toBe('')
 })
+
+test('says media query for a single one', () => {
+  expect(
+    renderMarkup(<Breakpoints brand={{ layout: { breakpoints: [500] } }} />)
+  ).toContain('1 media query, grouped into tiers')
+  expect(
+    renderMarkup(
+      <Breakpoints brand={{ layout: { breakpoints: [500, 700] } }} />
+    )
+  ).toContain('1 more media query the page uses')
+})

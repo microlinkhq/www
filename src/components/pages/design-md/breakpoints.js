@@ -3,7 +3,7 @@ import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
-import { Missing, Mono, Section } from './shared'
+import { Missing, Mono, plural, Section } from './shared'
 import { CopyButton } from './copy'
 
 export const TIERS = [
@@ -147,7 +147,8 @@ const OtherQueries = ({ values }) =>
   values.length > 0 && (
     <Box css={theme({ pt: 3 })}>
       <Text as='p' css={theme({ fontSize: 0, color: 'black60', pb: 2 })}>
-        {values.length} more media queries the page uses
+        {values.length} more{' '}
+        {plural(values.length, 'media query', 'media queries')} the page uses
       </Text>
       <Flex css={theme({ flexWrap: 'wrap', gap: 1 })}>
         {values.map(value => (
@@ -182,7 +183,11 @@ export const Breakpoints = ({ brand }) => {
   return (
     <Section
       title='Breakpoints'
-      hint={`${breakpoints.length} media queries, grouped into tiers`}
+      hint={`${breakpoints.length} ${plural(
+        breakpoints.length,
+        'media query',
+        'media queries'
+      )}, grouped into tiers`}
     >
       <TierTable tiers={tiers} smallest={smallest} />
       <OtherQueries

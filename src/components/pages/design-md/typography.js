@@ -4,7 +4,7 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { TYPE_LEVELS } from 'helpers/design-md-tokens'
-import { Canvas, Missing, Mono, Section, toPx } from './shared'
+import { Canvas, Missing, Mono, plural, Section, toPx } from './shared'
 import { FONT_STATUS, fontStackOf } from './use-brand-fonts'
 
 const BODY_LEVELS = new Set(['lead', 'body', 'small'])
@@ -156,9 +156,9 @@ export const Typography = ({ brand, name, fontStatus }) => {
   return (
     <Section
       title='Typography'
-      hint={`${fonts.length} ${fonts.length === 1 ? 'font' : 'fonts'} · ${
+      hint={`${fonts.length} ${plural(fonts.length, 'font')} · ${
         levels.length
-      } styles`}
+      } ${plural(levels.length, 'style')}`}
     >
       {fonts.length > 0 && <FontList fonts={fonts} status={fontStatus} />}
       {levels.length === 0

@@ -5,7 +5,7 @@ import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { COLOR_ROLES, colorTokensOf } from 'helpers/design-md-tokens'
 import { shareOf } from 'helpers/design-md'
-import { inkOn, Missing, Mono, Section, LinkButton } from './shared'
+import { inkOn, Missing, Mono, plural, Section, LinkButton } from './shared'
 import { CopyButton } from './copy'
 
 const MIN_BAR_SHARE = 0.01
@@ -142,8 +142,8 @@ const Variables = ({ variables }) => {
         onClick={() => setExpanded(value => !value)}
         css={theme({ pb: 2, fontSize: 0 })}
       >
-        {expanded ? 'Hide' : 'Show'} the {entries.length} color variables
-        declared by the page
+        {expanded ? 'Hide' : 'Show'} the {entries.length}{' '}
+        {plural(entries.length, 'color variable')} declared by the page
       </LinkButton>
       {expanded && (
         <Box
@@ -204,10 +204,11 @@ const Variables = ({ variables }) => {
 
 export const Colors = ({ brand }) => {
   const tokens = colorTokensOf(brand.colors)
+  const roleCount = Object.keys(tokens).length
   const palette = brand.colors?.palette ?? []
   return (
-    <Section title='Colors' hint={`${Object.keys(tokens).length} roles`}>
-      {Object.keys(tokens).length === 0
+    <Section title='Colors' hint={`${roleCount} ${plural(roleCount, 'role')}`}>
+      {roleCount === 0
         ? (
           <Missing>No colors were read from this page.</Missing>
           )

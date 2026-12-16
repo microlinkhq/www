@@ -101,3 +101,25 @@ test('every preview box is a button that copies its value', () => {
     )
   }
 })
+
+test('counts in the singular when there is one of a kind', () => {
+  const text = textOf(
+    renderMarkup(
+      <Results
+        brand={{
+          colors: { primary: '#123456' },
+          typography: {
+            fonts: [{ family: 'Inter' }],
+            scale: { body: { font: 'Inter', size: 16, weight: 400 } }
+          },
+          components: { link: { color: '#123456' } }
+        }}
+        url='https://acme.com'
+      />
+    )
+  )
+  expect(text).toMatch(/1 color /)
+  expect(text).toMatch(/1 type style /)
+  expect(text).toMatch(/1 component /)
+  expect(text).toContain('1 font · 1 style')
+})
