@@ -26,6 +26,7 @@ export const CopyButton = ({ value, label = value, ...props }) => {
           textAlign: 'inherit',
           cursor: 'copy'
         },
+        lineHeight: 'inherit',
         '&:focus-visible': {
           outline: '2px solid',
           outlineColor: 'link',
