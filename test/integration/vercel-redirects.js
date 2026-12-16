@@ -118,6 +118,9 @@ describe('vercel redirects', () => {
 describe('design-md share card', () => {
   const STATIC_PAGE =
     '<head><meta property="og:image" content="https://microlink.io/images/og/tools-design-md.png" data-gatsby-head="true"/></head>'
+  const TELEGRAM = 'TelegramBot (like TwitterBot)'
+  const CHROME =
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 
   afterEach(() => vi.unstubAllGlobals())
 
@@ -136,29 +139,38 @@ describe('design-md share card', () => {
     return fetch
   }
 
-  test('the tool page without a site keeps its static card', () => {
+  const share = (query, { userAgent = TELEGRAM, ...init } = {}) =>
+    middleware(
+      new Request(`https://microlink.io/tools/design-md${query}`, {
+        ...init,
+        headers: { 'user-agent': userAgent, ...init.headers }
+      })
+    )
+
+  test('only a crawler asking for a page with a site gets a new card', () => {
     const fetch = stubPage(STATIC_PAGE)
+    expect(config.matcher).toContain('/tools/design-md')
     for (const query of ['', '?url=', '?url=localhost', '?view=json']) {
-      expect(
-        middleware(new Request(`https://microlink.io/tools/design-md${query}`))
-      ).toBeUndefined()
+      expect(share(query)).toBeUndefined()
     }
+    expect(share('?url=penpot.app', { userAgent: CHROME })).toBeUndefined()
+    expect(share('?url=penpot.app', { method: 'HEAD' })).toBeUndefined()
+    expect(
+      share('?url=penpot.app', { headers: { accept: 'text/markdown' } })
+    ).toBeUndefined()
     expect(fetch).not.toHaveBeenCalled()
   })
 
   test('a shared site gets the og card for that site', async () => {
     const fetch = stubPage(STATIC_PAGE)
-    expect(config.matcher).toEqual(
-      expect.arrayContaining(['/tools/design-md', '/tools/design-md/'])
-    )
-    const response = await middleware(
-      new Request(
-        'https://microlink.io/tools/design-md/?url=https://www.penpot.app&view=json'
-      )
-    )
-    expect(fetch.mock.calls[0][0].href).toBe(
-      'https://microlink.io/tools/design-md/'
-    )
+    const response = await share('?url=https://www.penpot.app&view=json')
+    const [pageUrl, init] = fetch.mock.calls[0]
+    expect(pageUrl.href).toBe('https://microlink.io/tools/design-md')
+    expect(init).toMatchObject({
+      redirect: 'manual',
+      headers: { accept: 'text/html' }
+    })
+    expect(init.signal).toBeInstanceOf(AbortSignal)
     expect(response.status).toBe(200)
     expect(response.headers.get('content-type')).toBe(
       'text/html; charset=utf-8'
@@ -173,24 +185,16 @@ describe('design-md share card', () => {
   })
 
   test('a page it cannot load lets the request through as usual', async () => {
-    for (const status of [401, 404, 500]) {
+    for (const status of [307, 401, 404, 500]) {
       stubPage('denied', { status })
-      expect(
-        await middleware(
-          new Request('https://microlink.io/tools/design-md?url=penpot.app')
-        )
-      ).toBeUndefined()
+      expect(await share('?url=penpot.app')).toBeUndefined()
     }
     vi.stubGlobal(
       'fetch',
       vi.fn(async () => {
-        throw new TypeError('fetch failed')
+        throw new DOMException('timed out', 'TimeoutError')
       })
     )
-    expect(
-      await middleware(
-        new Request('https://microlink.io/tools/design-md?url=penpot.app')
-      )
-    ).toBeUndefined()
+    expect(await share('?url=penpot.app')).toBeUndefined()
   })
 })

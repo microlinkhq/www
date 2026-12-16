@@ -1,22 +1,31 @@
+import { isbot } from 'isbot'
 import {
   cardUrl,
-  DESIGN_MD_PATHS,
+  DESIGN_MD_PATH,
   siteOf,
   withCardImage
 } from './src/helpers/design-md-card.js'
 
 const BILLING_URL = 'https://dashboard.microlink.io/billing'
 const PAYMENT_PATHS = ['/payment/update', '/payment/update.md']
+const PAGE_FETCH_TIMEOUT = 1500
 
 export const config = {
-  matcher: [...PAYMENT_PATHS, ...DESIGN_MD_PATHS]
+  matcher: [...PAYMENT_PATHS, DESIGN_MD_PATH]
 }
+
+const isLinkPreview = request =>
+  request.method === 'GET' &&
+  isbot(request.headers.get('user-agent')) &&
+  !(request.headers.get('accept') ?? '').includes('text/markdown')
 
 const withDesignMdCard = (request, url) => {
   const site = siteOf(url.searchParams.get('url'))
-  if (!site) return
+  if (!site || !isLinkPreview(request)) return
   return fetch(new URL(url.pathname, url), {
-    headers: { accept: request.headers.get('accept') ?? 'text/html' }
+    headers: { accept: 'text/html' },
+    redirect: 'manual',
+    signal: AbortSignal.timeout(PAGE_FETCH_TIMEOUT)
   })
     .then(async page => {
       if (!page.ok) return
@@ -34,7 +43,7 @@ export default function middleware (request) {
   if (PAYMENT_PATHS.includes(url.pathname)) {
     return Response.redirect(BILLING_URL, 302)
   }
-  if (DESIGN_MD_PATHS.includes(url.pathname)) {
+  if (url.pathname === DESIGN_MD_PATH) {
     return withDesignMdCard(request, url)
   }
 }
