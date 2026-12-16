@@ -9,9 +9,19 @@ const mocks = vi.hoisted(() => ({
   fetchBrand: () => {}
 }))
 
-vi.mock('components/hook/use-query-state', () => ({
-  useQueryState: () => [mocks.query, mocks.setQuery]
-}))
+vi.mock('components/hook/use-query-state', async () => {
+  const { useState } = await import('react')
+  return {
+    useQueryState: () => {
+      const [query, setQuery] = useState(mocks.query)
+      const update = next => {
+        mocks.setQuery(next)
+        setQuery(previous => ({ ...previous, ...next }))
+      }
+      return [query, update]
+    }
+  }
+})
 
 vi.mock('components/hook/use-forced-error', () => ({
   useForcedError: error => error
@@ -128,6 +138,14 @@ test('submitting writes the domain to the URL and asks in the chosen scheme', as
   })
   expect(view.inputUrl).toBe('acme.com')
   expect(view.currentUrl).toBe('acme.com')
+})
+
+test('the URL a submit writes does not load the site a second time', async () => {
+  await renderHook()
+  mocks.fetchBrand.mockResolvedValue({})
+  await act(async () => view.fetchSite('acme.com'))
+  await act(async () => view.changeColorScheme('dark'))
+  expect(mocks.fetchBrand).toHaveBeenCalledTimes(2)
 })
 
 test('an empty or malformed domain asks again without a request', async () => {
