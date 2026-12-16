@@ -3,7 +3,7 @@ import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
-import { TYPE_LEVELS } from 'helpers/design-md-tokens'
+import { fontsOf, typeLevelsOf } from 'helpers/design-md-tokens'
 import { Canvas, Missing, Mono, plural, Section, toPx } from './shared'
 import { FONT_STATUS, fontStackOf } from './use-brand-fonts'
 
@@ -32,7 +32,7 @@ const sampleOf = (level, name) => {
 
 const specLinesOf = (level, style) =>
   [
-    `${level} · ${toPx(style.size)} · ${style.weight}`,
+    [level, toPx(style.size), style.weight].filter(Boolean).join(' · '),
     [
       style.lineHeight ? `line ${toPx(style.lineHeight)}` : undefined,
       style.letterSpacing ? `tracking ${toPx(style.letterSpacing)}` : undefined
@@ -150,9 +150,9 @@ const ScaleRow = ({ level, token, style, fonts, name }) => (
 )
 
 export const Typography = ({ brand, name, fontStatus }) => {
-  const fonts = brand.typography?.fonts ?? []
-  const scale = brand.typography?.scale ?? {}
-  const levels = TYPE_LEVELS.filter(([level]) => scale[level])
+  const fonts = fontsOf(brand.typography)
+  const scale = brand.typography?.scale
+  const levels = typeLevelsOf(scale)
   return (
     <Section
       title='Typography'

@@ -7,6 +7,7 @@ import { Canvas, Missing, Mono, Section, toPx } from './shared'
 import { fontStackOf } from './use-brand-fonts'
 
 const FALLBACK_BODY_SIZE = 16
+const NAV_LOGO_MAX_HEIGHT = 28
 
 export const COMPONENT_NAMES = ['button', 'link', 'input', 'card', 'nav']
 
@@ -181,12 +182,15 @@ const NavSample = ({ token, brand }) => (
         background: token.background ?? brand.colors?.background
       }}
     >
-      {brand.logo?.wordmark
+      {brand.logo?.wordmark?.url
         ? (
           <img
             src={brand.logo.wordmark.url}
             alt=''
-            height={Math.min(brand.logo.wordmark.height, 28)}
+            height={Math.min(
+              brand.logo.wordmark.height ?? NAV_LOGO_MAX_HEIGHT,
+              NAV_LOGO_MAX_HEIGHT
+            )}
           />
           )
         : (

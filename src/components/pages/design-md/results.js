@@ -7,7 +7,11 @@ import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedCon
 import { useClipboard } from 'components/hook/use-clipboard'
 import { useQueryState } from 'components/hook/use-query-state'
 import { brandToDesignMd, brandNameOf, hostnameOf } from 'helpers/design-md'
-import { colorTokensOf, typographyTokensOf } from 'helpers/design-md-tokens'
+import {
+  colorTokensOf,
+  fontsOf,
+  typographyTokensOf
+} from 'helpers/design-md-tokens'
 import { Colors } from './colors'
 import { CopyProvider } from './copy'
 import { COMPONENT_NAMES, Components } from './components'
@@ -24,7 +28,6 @@ const VIEWS = [
   { value: 'design-md', label: 'DESIGN.md' },
   { value: 'json', label: 'JSON' }
 ]
-const EMPTY_FONTS = []
 
 const panelId = value => `design-md-panel-${value}`
 const tabId = value => `design-md-tab-${value}`
@@ -61,7 +64,7 @@ const Header = ({ brand, name, hostname, onCopy, onDownload }) => (
     })}
   >
     <Flex css={theme({ gap: 3, alignItems: 'center', minWidth: 0 })}>
-      {brand.logo?.icon && (
+      {brand.logo?.icon?.url && (
         <Box
           as='img'
           src={brand.logo.icon.url}
@@ -128,7 +131,8 @@ export const Results = ({ brand, url }) => {
   const hostname = hostnameOf(url)
   const markdown = useMemo(() => brandToDesignMd(brand, url), [brand, url])
   const json = useMemo(() => JSON.stringify(brand, null, 2), [brand])
-  const fontStatus = useBrandFonts(brand.typography?.fonts ?? EMPTY_FONTS)
+  const fonts = useMemo(() => fontsOf(brand.typography), [brand])
+  const fontStatus = useBrandFonts(fonts)
 
   const stats = [
     [Object.keys(colorTokensOf(brand.colors)).length, 'color'],

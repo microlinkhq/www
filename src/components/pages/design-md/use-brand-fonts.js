@@ -35,8 +35,7 @@ const previewFamilyOf = family => `${PREVIEW_PREFIX} ${family}`
 export const fontStackOf = (fonts, family) => {
   const font = fonts.find(candidate => candidate.family === family)
   const families = [
-    previewFamilyOf(family),
-    family,
+    ...(family ? [previewFamilyOf(family), family] : []),
     ...(font?.fallbacks ?? []),
     'sans-serif'
   ]

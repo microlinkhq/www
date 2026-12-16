@@ -75,8 +75,8 @@ const LogoTile = ({ label, media }) => (
 )
 
 export const Logo = ({ brand }) => {
-  const present = VARIANTS.filter(([variant]) => brand.logo?.[variant])
-  const missing = VARIANTS.filter(([variant]) => !brand.logo?.[variant])
+  const present = VARIANTS.filter(([variant]) => brand.logo?.[variant]?.url)
+  const missing = VARIANTS.filter(([variant]) => !brand.logo?.[variant]?.url)
   return (
     <Section title='Logo' hint={`${present.length} of ${VARIANTS.length}`}>
       {present.length === 0

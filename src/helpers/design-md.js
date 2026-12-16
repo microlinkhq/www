@@ -1,6 +1,6 @@
 import { getContrast } from 'polished'
 import { stringify } from 'yaml'
-import { designTokensOf } from './design-md-tokens'
+import { designTokensOf, fontsOf, paletteOf } from './design-md-tokens'
 
 const AA_TEXT_CONTRAST = 4.5
 const PALETTE_LIMIT = 12
@@ -68,12 +68,15 @@ const fontLine = font =>
     .filter(Boolean)
     .join(', ')}.`
 
-const styleLine = ([token, style]) =>
-  `- **${token}:** ${style.fontFamily} ${style.fontSize}, weight ${
-    style.fontWeight
-  }${style.lineHeight ? `, line height ${style.lineHeight}` : ''}${
-    style.letterSpacing ? `, tracking ${style.letterSpacing}` : ''
-  }.`
+const styleLine = ([token, style]) => {
+  const face = [style.fontFamily, style.fontSize].filter(Boolean).join(' ')
+  const details = [
+    style.fontWeight && `weight ${style.fontWeight}`,
+    style.lineHeight && `line height ${style.lineHeight}`,
+    style.letterSpacing && `tracking ${style.letterSpacing}`
+  ].filter(Boolean)
+  return `- **${token}:** ${[face, ...details].join(', ')}.`
+}
 
 const overviewOf = (brand, { name, url, fonts }) => {
   const primary = brand.colors?.primary
@@ -90,7 +93,7 @@ const overviewOf = (brand, { name, url, fonts }) => {
 }
 
 const colorsOf = (tokens, brand) => {
-  const palette = (brand.colors?.palette ?? []).slice(0, PALETTE_LIMIT)
+  const palette = paletteOf(brand.colors).slice(0, PALETTE_LIMIT)
   return list([
     '## Colors',
     '',
@@ -193,7 +196,7 @@ const dosAndDontsOf = checks =>
 
 export const brandToDesignMd = (brand, url) => {
   const name = brandNameOf(url)
-  const fonts = brand.typography?.fonts ?? []
+  const fonts = fontsOf(brand.typography)
   const tokens = designTokensOf(brand, {
     name,
     description: `Design system of ${hostnameOf(

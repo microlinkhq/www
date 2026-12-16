@@ -3,7 +3,7 @@ import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
-import { COLOR_ROLES, colorTokensOf } from 'helpers/design-md-tokens'
+import { COLOR_ROLES, colorTokensOf, paletteOf } from 'helpers/design-md-tokens'
 import { shareOf } from 'helpers/design-md'
 import { inkOn, Missing, Mono, plural, Section } from './shared'
 import { CopyButton } from './copy'
@@ -201,7 +201,7 @@ const Variables = ({ variables }) => {
 export const Colors = ({ brand }) => {
   const tokens = colorTokensOf(brand.colors)
   const roleCount = Object.keys(tokens).length
-  const palette = brand.colors?.palette ?? []
+  const palette = paletteOf(brand.colors)
   return (
     <Section title='Colors' hint={`${roleCount} ${plural(roleCount, 'role')}`}>
       {roleCount === 0

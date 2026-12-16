@@ -20,6 +20,22 @@ const VIEWS = ['preview', 'design-md', 'json']
 const nullFieldsOf = group =>
   Object.fromEntries(Object.keys(group).map(field => [field, null]))
 
+const isRecord = value =>
+  value !== null && typeof value === 'object' && !Array.isArray(value)
+
+const nullLeavesOf = value => {
+  if (Array.isArray(value) && value.every(isRecord)) {
+    return value.map(nullLeavesOf)
+  }
+  if (!isRecord(value)) return null
+  return Object.fromEntries(
+    Object.entries(value).map(([field, nested]) => [
+      field,
+      nullLeavesOf(nested)
+    ])
+  )
+}
+
 const BRANDS = {
   'every group null': {
     colorScheme: 'light',
@@ -29,6 +45,12 @@ const BRANDS = {
     GROUPS.map(group => [
       `every ${group} field null`,
       { ...stripe, [group]: nullFieldsOf(stripe[group]) }
+    ])
+  ),
+  ...Object.fromEntries(
+    GROUPS.map(group => [
+      `every leaf of ${group} null`,
+      { ...stripe, [group]: nullLeavesOf(stripe[group]) }
     ])
   )
 }

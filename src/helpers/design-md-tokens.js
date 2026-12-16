@@ -15,7 +15,7 @@ export const COLOR_ROLES = [
   ['inverse', 'inverse-surface']
 ]
 
-export const TYPE_LEVELS = [
+const TYPE_LEVELS = [
   ['display', 'headline-display'],
   ['h1', 'headline-lg'],
   ['h2', 'headline-md'],
@@ -67,9 +67,18 @@ const typeTokenOf = style =>
     letterSpacing: letterSpacingOf(style)
   })
 
+export const typeLevelsOf = scale =>
+  TYPE_LEVELS.filter(([level]) => isPresent(scale?.[level]?.size))
+
+export const fontsOf = typography =>
+  (typography?.fonts ?? []).filter(font => font.family)
+
+export const paletteOf = colors =>
+  (colors?.palette ?? []).filter(({ hex, usage }) => hex && isPresent(usage))
+
 export const typographyTokensOf = scale =>
   Object.fromEntries(
-    TYPE_LEVELS.filter(([level]) => scale?.[level]).map(([level, token]) => [
+    typeLevelsOf(scale).map(([level, token]) => [
       token,
       typeTokenOf(scale[level])
     ])
