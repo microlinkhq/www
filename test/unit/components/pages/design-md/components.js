@@ -1,12 +1,10 @@
 import React from 'react'
 import { expect, test } from 'vitest'
 
-import { renderMarkup } from '../../../../utils/render-markup'
+import { renderMarkup, textOf } from '../../../../utils/render-markup'
 import { renderStyles } from '../../../../utils/render-styles'
 import { Components } from '../../../../../src/components/pages/design-md/components'
 import stripe from '../../../../utils/fixtures/brand/stripe.com.json'
-
-const textOf = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 
 test('names the components the page did not have', () => {
   const brand = { ...stripe, components: { ...stripe.components, input: null } }

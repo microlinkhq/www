@@ -1,10 +1,8 @@
 import React from 'react'
 import { expect, test } from 'vitest'
 
-import { renderMarkup } from '../../../../utils/render-markup'
+import { renderMarkup, textOf } from '../../../../utils/render-markup'
 import { Logo } from '../../../../../src/components/pages/design-md/logo'
-
-const textOf = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 
 test('each variant names its type and size when the size is known', () => {
   const text = textOf(

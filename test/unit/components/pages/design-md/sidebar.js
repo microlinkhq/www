@@ -1,11 +1,9 @@
 import React from 'react'
 import { expect, test } from 'vitest'
 
-import { renderMarkup } from '../../../../utils/render-markup'
+import { renderMarkup, textOf } from '../../../../utils/render-markup'
 import { renderStyles } from '../../../../utils/render-styles'
 import { Sidebar } from '../../../../../src/components/pages/design-md/sidebar'
-
-const textOf = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 
 test('each contrast pair says whether it passes AA', () => {
   const text = textOf(

@@ -1,10 +1,8 @@
 import React from 'react'
 import { expect, test } from 'vitest'
 
-import { renderMarkup } from '../../../../utils/render-markup'
+import { renderMarkup, textOf } from '../../../../utils/render-markup'
 import { Colors } from '../../../../../src/components/pages/design-md/colors'
-
-const textOf = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 
 test('counts only the variables that hold a hex color', () => {
   const text = textOf(

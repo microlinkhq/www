@@ -1,11 +1,10 @@
 import React from 'react'
 import { expect, test } from 'vitest'
 
+import { textOf } from '../../../../utils/render-markup'
 import { renderStyles } from '../../../../utils/render-styles'
 import { Layout } from '../../../../../src/components/pages/design-md/layout'
 import stripe from '../../../../utils/fixtures/brand/stripe.com.json'
-
-const textOf = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 
 test('the motion dot only moves when the visitor allows motion', () => {
   const { css } = renderStyles(<Layout brand={stripe} />)

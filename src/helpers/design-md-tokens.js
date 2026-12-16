@@ -45,11 +45,11 @@ const scaleNameOf = (index, value) => SCALE_NAMES[index] ?? `step-${value}`
 const sortedUnique = values => [...new Set(values)].sort((a, b) => a - b)
 
 export const colorTokensOf = colors =>
-  compact({
-    ...Object.fromEntries(
+  compact(
+    Object.fromEntries(
       COLOR_ROLES.map(([field, token]) => [token, colors?.[field]])
     )
-  })
+  )
 
 const letterSpacingOf = ({ letterSpacing, size }) =>
   letterSpacing

@@ -1,7 +1,7 @@
 import React from 'react'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
-import { renderMarkup } from '../../../../utils/render-markup'
+import { renderMarkup, textOf } from '../../../../utils/render-markup'
 import { Results } from '../../../../../src/components/pages/design-md/results'
 import stripe from '../../../../utils/fixtures/brand/stripe.com.json'
 import linear from '../../../../utils/fixtures/brand/linear.app.json'
@@ -28,8 +28,6 @@ const SITES = {
 
 const render = (url, props = {}) =>
   renderMarkup(<Results brand={SITES[url]} url={url} {...props} />)
-
-const textOf = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 
 describe.each(Object.keys(SITES))('%s', url => {
   test('renders every preview section', () => {
