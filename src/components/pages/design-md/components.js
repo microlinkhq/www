@@ -8,6 +8,8 @@ import { fontStackOf } from './use-brand-fonts'
 
 const FALLBACK_BODY_SIZE = 16
 
+export const COMPONENT_NAMES = ['button', 'link', 'input', 'card', 'nav']
+
 const paddingOf = padding =>
   Array.isArray(padding) && padding.length
     ? padding.map(toPx).join(' ')
@@ -210,9 +212,7 @@ const NavSample = ({ token, brand }) => (
 export const Components = ({ brand }) => {
   const components = brand.components ?? {}
   const body = brand.typography?.scale?.body
-  const present = ['button', 'link', 'input', 'card', 'nav'].filter(
-    name => components[name]
-  )
+  const present = COMPONENT_NAMES.filter(name => components[name])
   return (
     <Section title='Components' hint='Rendered from the component tokens'>
       {present.length === 0
@@ -252,14 +252,11 @@ export const Components = ({ brand }) => {
             </Flex>
           </Canvas>
           )}
-      {present.length > 0 && present.length < 5 && (
+      {present.length > 0 && present.length < COMPONENT_NAMES.length && (
         <Box css={theme({ pt: 2 })}>
           <Missing>
             Not read:{' '}
-            {['button', 'link', 'input', 'card', 'nav']
-              .filter(name => !components[name])
-              .join(', ')}
-            .
+            {COMPONENT_NAMES.filter(name => !components[name]).join(', ')}.
           </Missing>
         </Box>
       )}

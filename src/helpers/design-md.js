@@ -6,7 +6,7 @@ const AA_TEXT_CONTRAST = 4.5
 const PALETTE_LIMIT = 12
 const PERCENT = 100
 
-const shareOf = usage => {
+export const shareOf = usage => {
   const percent = usage * PERCENT
   return percent < 1 ? '<1%' : `${Math.round(percent)}%`
 }
@@ -205,7 +205,8 @@ export const brandToDesignMd = (brand, url) => {
     overviewOf(brand, { name, url, fonts }),
     tokens.colors && colorsOf(tokens, brand),
     (tokens.typography || fonts.length) && typographyOf(tokens, fonts),
-    tokens.spacing && layoutOf(tokens, brand),
+    (tokens.spacing || brand.layout?.breakpoints?.length) &&
+      layoutOf(tokens, brand),
     elevationOf(brand),
     tokens.rounded && shapesOf(tokens),
     tokens.motion && motionOf(tokens),
@@ -216,7 +217,3 @@ export const brandToDesignMd = (brand, url) => {
     lineWidth: 0
   })}---\n\n# ${name}\n\n${sections.join('\n\n')}\n`
 }
-
-export const designMdStats = markdown => ({
-  lines: markdown.split('\n').length
-})

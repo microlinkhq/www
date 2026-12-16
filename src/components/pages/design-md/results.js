@@ -10,7 +10,7 @@ import { brandToDesignMd, brandNameOf, hostnameOf } from 'helpers/design-md'
 import { colorTokensOf, typographyTokensOf } from 'helpers/design-md-tokens'
 import { Colors } from './colors'
 import { CopyProvider } from './copy'
-import { Components } from './components'
+import { COMPONENT_NAMES, Components } from './components'
 import { Layout } from './layout'
 import { Logo } from './logo'
 import { LinkButton } from './shared'
@@ -24,7 +24,6 @@ const VIEWS = [
   { value: 'design-md', label: 'DESIGN.md' },
   { value: 'json', label: 'JSON' }
 ]
-const COMPONENT_NAMES = ['button', 'link', 'input', 'card', 'nav']
 const EMPTY_FONTS = []
 
 const panelId = value => `design-md-panel-${value}`

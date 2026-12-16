@@ -9,7 +9,6 @@ import { CopyButton } from './copy'
 import { Breakpoints } from './breakpoints'
 
 const RADIUS_BOX = 48
-const FULL_RADIUS = 9999
 const MAX_SPACING_BAR = 160
 const MOTION_TRACK = 120
 
@@ -47,14 +46,14 @@ const Radius = ({ brand }) => {
                 })}
               >
                 <CopyButton
-                  value={token === 'full' ? toPx(FULL_RADIUS) : value}
+                  value={value}
                   label={`radius ${token}`}
                   css={theme({ border: 2, bg: 'white' })}
                   style={{
                     borderColor: accent,
                     width: toPx(RADIUS_BOX),
                     height: toPx(RADIUS_BOX),
-                    borderRadius: token === 'full' ? toPx(FULL_RADIUS) : value
+                    borderRadius: value
                   }}
                 />
                 <Mono>
@@ -161,14 +160,13 @@ const Shadows = ({ brand }) => {
 
 const MotionDot = styled(Box)`
   transition-property: transform;
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
 `
 
 const MotionTrack = styled(Flex)`
-  &:hover ${MotionDot} {
-    transform: translateX(${MOTION_TRACK}px);
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover ${MotionDot} {
+      transform: translateX(${MOTION_TRACK}px);
+    }
   }
 `
 

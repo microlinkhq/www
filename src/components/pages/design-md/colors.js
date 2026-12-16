@@ -3,29 +3,17 @@ import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
-import { colorTokensOf } from 'helpers/design-md-tokens'
+import { COLOR_ROLES, colorTokensOf } from 'helpers/design-md-tokens'
+import { shareOf } from 'helpers/design-md'
 import { inkOn, Missing, Mono, Section, LinkButton } from './shared'
 import { CopyButton } from './copy'
 
-const PERCENT = 100
 const MIN_BAR_SHARE = 0.01
 const HEX_VALUE = /^#[0-9a-f]{3,8}$/i
 
-const ROLE_FIELDS = {
-  primary: 'primary',
-  secondary: 'accent',
-  background: 'background',
-  surface: 'surface',
-  'on-surface': 'text',
-  'on-surface-variant': 'textMuted',
-  outline: 'border',
-  'inverse-surface': 'inverse'
-}
-
-const shareLabel = usage => {
-  const percent = usage * PERCENT
-  return percent < 1 ? '<1%' : `${Math.round(percent)}%`
-}
+const ROLE_FIELDS = Object.fromEntries(
+  COLOR_ROLES.map(([field, token]) => [token, field])
+)
 
 const RoleSwatch = ({ token, value, wide }) => (
   <CopyButton
@@ -131,7 +119,7 @@ const PaletteBar = ({ palette }) => (
               style={{ background: hex }}
             />
             <Mono>
-              {hex} {shareLabel(usage)}
+              {hex} {shareOf(usage)}
             </Mono>
           </CopyButton>
         </li>

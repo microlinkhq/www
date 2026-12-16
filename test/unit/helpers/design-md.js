@@ -1,5 +1,3 @@
-import { readFileSync } from 'node:fs'
-import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 import { parse } from 'yaml'
 
@@ -9,14 +7,20 @@ import {
   contrastChecksOf,
   hostnameOf
 } from 'helpers/design-md'
+import stripe from '../../utils/fixtures/brand/stripe.com.json'
+import linear from '../../utils/fixtures/brand/linear.app.json'
+import airbnb from '../../utils/fixtures/brand/airbnb.com.json'
+import spotify from '../../utils/fixtures/brand/spotify.com.json'
+import vercel from '../../../src/components/pages/design-md/example/light.json'
 
-const SITES = [
-  'stripe.com',
-  'linear.app',
-  'vercel.com',
-  'airbnb.com',
-  'spotify.com'
-]
+const BRANDS = {
+  'stripe.com': stripe,
+  'linear.app': linear,
+  'vercel.com': vercel,
+  'airbnb.com': airbnb,
+  'spotify.com': spotify
+}
+const SITES = Object.keys(BRANDS)
 const SECTION_ORDER = [
   'Overview',
   'Colors',
@@ -29,10 +33,7 @@ const SECTION_ORDER = [
   "Do's and Don'ts"
 ]
 
-const brandOf = site =>
-  JSON.parse(
-    readFileSync(path.resolve(`test/utils/fixtures/brand/${site}.json`), 'utf8')
-  )
+const brandOf = site => BRANDS[site]
 
 const frontMatterOf = markdown => {
   const [, yaml] = markdown.match(/^---\n([\s\S]*?)\n---\n/)
@@ -136,6 +137,24 @@ describe('brandToDesignMd', () => {
       'Elevation & Depth',
       "Do's and Don'ts"
     ])
+  })
+
+  test('breakpoints are written even when no spacing scale was read', () => {
+    const markdown = brandToDesignMd(
+      { layout: { breakpoints: [640, 1024] } },
+      'https://acme.com'
+    )
+    expect(sectionsOf(markdown)).toContain('Layout')
+    expect(markdown).toContain('- Breakpoints: 640px, 1024px.')
+  })
+
+  test('a spacing scale alone still writes the layout section', () => {
+    const markdown = brandToDesignMd(
+      { layout: { spacing: { base: 8, scale: [8, 16] } } },
+      'https://acme.com'
+    )
+    expect(sectionsOf(markdown)).toContain('Layout')
+    expect(markdown).toContain('- Spacing base: 8px.')
   })
 
   test('the same brand always writes the same file', () => {

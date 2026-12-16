@@ -10,7 +10,12 @@ const GENERIC_FAMILIES = new Set([
   'system-ui',
   'ui-sans-serif',
   'ui-serif',
-  'ui-monospace'
+  'ui-monospace',
+  'ui-rounded',
+  'emoji',
+  'math',
+  'fangsong',
+  '-apple-system'
 ])
 
 export const FONT_STATUS = {

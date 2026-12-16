@@ -5,7 +5,7 @@ import { renderMarkup } from '../../../../utils/render-markup'
 import { Results } from '../../../../../src/components/pages/design-md/results'
 import stripe from '../../../../utils/fixtures/brand/stripe.com.json'
 import linear from '../../../../utils/fixtures/brand/linear.app.json'
-import vercel from '../../../../utils/fixtures/brand/vercel.com.json'
+import vercel from '../../../../../src/components/pages/design-md/example/light.json'
 import airbnb from '../../../../utils/fixtures/brand/airbnb.com.json'
 import spotify from '../../../../utils/fixtures/brand/spotify.com.json'
 

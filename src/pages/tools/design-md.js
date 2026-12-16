@@ -108,8 +108,6 @@ const TOP_FAQ_ITEMS = [
   }
 ]
 
-const FAQ_QUESTIONS = TOP_FAQ_ITEMS
-
 export const Head = () => (
   <Meta
     title='DESIGN.md Generator: Extract Any Website’s Design System'
@@ -171,7 +169,7 @@ const DesignMdTool = () => (
     })}
   >
     <Hero />
-    <Faq css={theme({ pt: 0, px: 0 })} questions={FAQ_QUESTIONS} />
+    <Faq css={theme({ pt: 0, px: 0 })} questions={TOP_FAQ_ITEMS} />
   </Layout>
 )
 

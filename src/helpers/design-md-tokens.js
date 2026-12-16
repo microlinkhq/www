@@ -4,7 +4,7 @@ const FULL_RADIUS = '9999px'
 const LINE_HEIGHT_DECIMALS = 2
 const LETTER_SPACING_DECIMALS = 3
 
-const COLOR_ROLES = [
+export const COLOR_ROLES = [
   ['primary', 'primary'],
   ['accent', 'secondary'],
   ['background', 'background'],

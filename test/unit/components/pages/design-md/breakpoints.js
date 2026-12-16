@@ -7,7 +7,7 @@ import {
   tiersOf
 } from '../../../../../src/components/pages/design-md/breakpoints'
 import stripe from '../../../../utils/fixtures/brand/stripe.com.json'
-import vercel from '../../../../utils/fixtures/brand/vercel.com.json'
+import vercel from '../../../../../src/components/pages/design-md/example/light.json'
 
 const valuesOf = breakpoints =>
   Object.fromEntries(
