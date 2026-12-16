@@ -149,3 +149,22 @@ test('an input renders even when there is no card', () => {
     / input Not read/
   )
 })
+
+test('a wordmark with no url falls back to the name, one with no height to 28px', () => {
+  const withWordmark = wordmark =>
+    renderStyles(
+      <Components
+        brand={{
+          ...BRAND,
+          logo: { wordmark },
+          components: { nav: { height: 60 } }
+        }}
+      />
+    ).html
+  expect(withWordmark({ url: null, height: 40 })).toContain(
+    '<strong>Brand</strong>'
+  )
+  expect(withWordmark({ url: 'mark.svg', height: null })).toMatch(
+    /<img src="mark.svg" alt="" height="28"/
+  )
+})

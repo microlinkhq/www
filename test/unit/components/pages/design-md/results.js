@@ -123,3 +123,14 @@ test('counts in the singular when there is one of a kind', () => {
   expect(text).toMatch(/1 component /)
   expect(text).toContain('1 font · 1 style')
 })
+
+test('the header shows the icon only when it has a url', () => {
+  const withIcon = icon =>
+    renderMarkup(
+      <Results brand={{ ...stripe, logo: { icon } }} url='https://stripe.com' />
+    )
+  expect(withIcon({ url: 'icon.png' })).toContain('src="icon.png"')
+  expect(withIcon({ url: null, type: 'png' })).not.toMatch(
+    /<img[^>]*alt=""[^>]*class/
+  )
+})

@@ -3,6 +3,7 @@ import { expect, test } from 'vitest'
 import {
   componentTokensOf,
   motionTokensOf,
+  paletteOf,
   roundedTokensOf,
   spacingTokensOf
 } from 'helpers/design-md-tokens'
@@ -87,4 +88,20 @@ test('a component color matches a color token whatever its case', () => {
   ).toEqual({
     card: { backgroundColor: '{colors.primary}', textColor: '#FFFFFF' }
   })
+})
+
+test('a palette entry needs both its hex and its share', () => {
+  expect(
+    paletteOf({
+      palette: [
+        { hex: '#111111', usage: 0.5 },
+        { hex: null, usage: 0.3 },
+        { hex: '#222222', usage: null },
+        { hex: '#333333', usage: 0 }
+      ]
+    })
+  ).toEqual([
+    { hex: '#111111', usage: 0.5 },
+    { hex: '#333333', usage: 0 }
+  ])
 })

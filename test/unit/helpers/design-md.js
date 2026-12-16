@@ -211,6 +211,22 @@ describe('brandToDesignMd', () => {
     )
   })
 
+  test('a type style leaves out a family or weight it does not have', () => {
+    const lineFor = style =>
+      brandToDesignMd(
+        { typography: { scale: { body: style } } },
+        'https://acme.com'
+      )
+        .split('\n')
+        .find(line => line.startsWith('- **body-md:**'))
+    expect(lineFor({ font: null, size: 16, weight: 400 })).toBe(
+      '- **body-md:** 16px, weight 400.'
+    )
+    expect(lineFor({ font: 'Inter', size: 16, weight: null })).toBe(
+      '- **body-md:** Inter 16px.'
+    )
+  })
+
   test('the palette lists at most twelve colors', () => {
     const palette = Array.from({ length: 13 }, (_, index) => ({
       hex: `#0000${String(index).padStart(2, '0')}`,

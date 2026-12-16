@@ -29,3 +29,20 @@ test('says so when no logo was read', () => {
     'No logo was read from this page.'
   )
 })
+
+test('a variant with no url counts as not found', () => {
+  const text = textOf(
+    renderMarkup(
+      <Logo
+        brand={{
+          logo: {
+            icon: { url: 'icon.png', type: 'png' },
+            wordmark: { url: null, type: 'svg', width: 60, height: 25 }
+          }
+        }}
+      />
+    )
+  )
+  expect(text).toContain('1 of 3')
+  expect(text).toContain('Not found: wordmark, dark.')
+})

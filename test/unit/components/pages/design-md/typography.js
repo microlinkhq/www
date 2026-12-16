@@ -54,3 +54,13 @@ test('says so when no type scale was read', () => {
   expect(text).toContain('No type scale was read from this page.')
   expect(text).toContain('0 fonts · 0 styles')
 })
+
+test('a spec line leaves out a weight that was not read', () => {
+  const text = render({
+    typography: {
+      fonts: [],
+      scale: { body: { font: 'Inter', size: 16, weight: null } }
+    }
+  })
+  expect(text).toMatch(/body-md body · 16px The quick/)
+})
