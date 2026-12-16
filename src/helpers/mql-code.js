@@ -183,6 +183,8 @@ const getFieldList = (meta, filter) => {
   }
 }
 
+const readsDataWithoutSdkMethod = options => Boolean(options.brand)
+
 const translateToSdkCalls = ({ sdkMethod, ...options }) => {
   const { apiKey, meta, filter, embed, ...rest } = options
   const fieldList = getFieldList(meta, filter)
@@ -191,7 +193,7 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
     rest.headers = toForwardedHeaders(rest.headers)
   }
 
-  if (sdkMethod === 'metadata') {
+  if (sdkMethod === 'metadata' || readsDataWithoutSdkMethod(rest)) {
     return [{ method: 'metadata', binding: 'data', opts: rest }]
   }
 

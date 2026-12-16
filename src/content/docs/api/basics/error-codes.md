@@ -321,6 +321,8 @@ Unknown [proxy.location](/docs/api/parameters/proxy/location) country codes are 
 
 A [pdf.headerTemplate](/docs/api/parameters/pdf/headerTemplate) or [pdf.footerTemplate](/docs/api/parameters/pdf/footerTemplate) that Chromium cannot print, such as one with a `<link rel="stylesheet">` tag, is also rejected. Put its CSS in a `<style>` tag.
 
+[brand](/docs/api/parameters/brand) is rejected when it reads its colors, typography, layout or components with [prerender](/docs/api/parameters/prerender) set to `false`, when it is not `true`, `false` or an object, and when a group is not `true` or `false` or does not exist. A brand that reads only the logo accepts `prerender=false`.
+
 [detach](/docs/api/parameters/detach) is rejected when combined with [force](/docs/api/parameters/force), when the URL and request headers are too large to queue, or on an endpoint that does not support it.
 
 ## EINVALSTTL

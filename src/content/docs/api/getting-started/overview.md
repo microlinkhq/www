@@ -53,10 +53,11 @@ There are some of the most common workflow you can do with Microlink API:
 - Retrieve [meta](/docs/api/parameters/meta) data from any link.
 - Take a [screenshot](/docs/api/parameters/screenshot) or generate a [pdf](/docs/api/parameters/pdf) of the target website.
 - Get a predominant color [palette](/docs/api/parameters/palette) per each image detected.
+- Get the [brand](/docs/api/parameters/brand) of a page: logo, colors, fonts, and the design system behind them.
 - Make easy [embed](/docs/api/parameters/embed) content directly in your HTML markup.
 - Identify [technologies](/docs/api/parameters/insights/technologies) behind a target URL.
 - [prerender](/docs/api/parameters/prerender) mode, useful for getting more information from websites that use client-side frameworks.
 
 The following documentation is going to teach you all these things and more.
 
-Prefer not to compose query strings by hand? The [Microlink SDK](/docs/sdk/getting-started/overview) (the [microlink.io](https://www.npmjs.com/package/microlink.io) package) exposes every workflow above as a method, such as `microlink.screenshot(url)`, for Node.js, browsers, and Deno.
+Prefer not to compose query strings by hand? The [Microlink SDK](/docs/sdk/getting-started/overview) (the [microlink.io](https://www.npmjs.com/package/microlink.io) package) exposes the workflows above as methods, such as `microlink.screenshot(url)`, for Node.js, browsers, and Deno. Any other query parameter, such as `brand`, goes through `microlink.metadata(url, options)`.

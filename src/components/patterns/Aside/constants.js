@@ -273,6 +273,32 @@ const ROUTES_API = [
         href: '/docs/api/parameters/audio'
       },
       {
+        name: 'brand',
+        href: '/docs/api/parameters/brand',
+        posts: [
+          {
+            name: 'colors',
+            href: '/docs/api/parameters/brand/colors'
+          },
+          {
+            name: 'components',
+            href: '/docs/api/parameters/brand/components'
+          },
+          {
+            name: 'layout',
+            href: '/docs/api/parameters/brand/layout'
+          },
+          {
+            name: 'logo',
+            href: '/docs/api/parameters/brand/logo'
+          },
+          {
+            name: 'typography',
+            href: '/docs/api/parameters/brand/typography'
+          }
+        ]
+      },
+      {
         name: 'cacheKey',
         href: '/docs/api/parameters/cacheKey'
       },
