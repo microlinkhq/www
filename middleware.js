@@ -9,7 +9,13 @@ import {
 const BILLING_URL = 'https://dashboard.microlink.io/billing'
 const PAYMENT_PATHS = ['/payment/update', '/payment/update.md']
 const PAGE_FETCH_TIMEOUT = 1500
-const STALE_HEADERS = ['content-length', 'content-encoding', 'etag']
+const STALE_HEADERS = [
+  'content-length',
+  'content-encoding',
+  'transfer-encoding',
+  'connection',
+  'etag'
+]
 
 export const config = {
   matcher: ['/payment/update', '/payment/update.md', '/tools/design-md']

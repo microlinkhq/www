@@ -135,6 +135,8 @@ describe('design-md share card', () => {
             'cache-control': 'public, max-age=0, must-revalidate',
             'content-encoding': 'br',
             'content-length': '57',
+            'transfer-encoding': 'chunked',
+            connection: 'keep-alive',
             etag: '"static-page"'
           }
         })
@@ -182,7 +184,13 @@ describe('design-md share card', () => {
     expect(response.headers.get('cache-control')).toBe(
       'public, max-age=0, must-revalidate'
     )
-    for (const name of ['content-encoding', 'content-length', 'etag']) {
+    for (const name of [
+      'content-encoding',
+      'content-length',
+      'transfer-encoding',
+      'connection',
+      'etag'
+    ]) {
       expect(response.headers.get(name), name).toBeNull()
     }
     const card = (await response.text()).match(/og:image" content="([^"]+)"/)[1]
