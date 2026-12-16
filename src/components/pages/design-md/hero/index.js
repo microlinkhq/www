@@ -26,6 +26,8 @@ const HIGHLIGHTS = [
   { Icon: FileText, label: 'DESIGN.md for your agent' }
 ]
 
+const CONTROL_HEIGHT = '56px'
+
 const COLOR_SCHEMES = [
   { value: 'light', label: 'Light' },
   { value: 'dark', label: 'Dark' }
@@ -178,8 +180,15 @@ export const Hero = () => {
               css={theme({
                 mt: [3, 3, 0, 0],
                 ml: [0, 2, 2, 2],
-                alignItems: 'center',
-                justifyContent: 'center'
+                alignSelf: ['center', 'center', 'stretch', 'stretch'],
+                height: [CONTROL_HEIGHT, CONTROL_HEIGHT, 'auto', 'auto'],
+                justifyContent: 'center',
+                '& > [role=radiogroup]': { height: '100%' },
+                '& [role=radio]': {
+                  height: '100%',
+                  display: 'flex',
+                  alignItems: 'center'
+                }
               })}
             >
               <SegmentedControl
