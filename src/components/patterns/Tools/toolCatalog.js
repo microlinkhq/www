@@ -180,7 +180,7 @@ export const TOOLS = [
       {
         title: 'DESIGN.md Generator',
         description:
-          'Enter a domain to read its colors, fonts, type scale, components, radius and spacing. Preview them and download a DESIGN.md for your coding agent.',
+          'Extract any website’s design system: colors, fonts, type scale, components, radius and spacing. Preview it and download a DESIGN.md for your coding agent.',
         href: '/tools/design-md',
         icon: PaletteIcon,
         preview: DesignMdPreview

@@ -135,8 +135,8 @@ export const Hero = () => {
             px: [4, 0]
           })}
         >
-          Read any site’s colors, type, components and spacing, and save them as
-          a DESIGN.md for <Agent {...AGENTS.claudeCode} />,{' '}
+          Extract any website’s design system from its computed styles and save
+          it as a DESIGN.md file for <Agent {...AGENTS.claudeCode} />,{' '}
           <Agent {...AGENTS.cursor} /> or <Agent {...AGENTS.codex} />.
         </Caption>
 

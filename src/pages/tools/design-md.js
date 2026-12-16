@@ -10,7 +10,9 @@ import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 const PAGE_URL = 'https://microlink.io/tools/design-md'
 const RESULTS_MAX_WIDTH = '1200px'
 
-const BrandApi = () => <Link href='/docs/api/parameters/brand'>Brand API</Link>
+const BRAND_DOCS = '/docs/api/parameters/brand'
+
+const BrandApi = () => <Link href={BRAND_DOCS}>Brand API</Link>
 
 const TOP_FAQ_ITEMS = [
   {
@@ -34,33 +36,40 @@ const TOP_FAQ_ITEMS = [
     )
   },
   {
-    question: 'How does the generator read a website?',
-    text: 'It calls the Microlink Brand API, which opens the page in a real browser and reads the computed styles: the colors a control, a link or a brand variable uses, the fonts and their files, the type scale, spacing, radius, shadows, motion and component states. The DESIGN.md is written from that answer in your browser.',
+    question: 'How do I create a DESIGN.md file?',
+    text: 'Enter a domain, pick the light or dark color scheme, and press Generate. The page previews the colors, fonts, type scale and components it found, then you copy or download the DESIGN.md. Try stripe.com, linear.app or vercel.com to see DESIGN.md examples.',
     answer: (
       <>
         <div>
-          It calls the <BrandApi />, which opens the page in a real browser and
-          reads its <b>computed styles</b>: the colors a control, a link or a
-          brand variable uses, the fonts and their files, the type scale,
-          spacing, radius, shadows, motion and component states.
+          Enter a domain, pick the <b>light</b> or <b>dark</b> color scheme, and
+          press Generate. The page previews the colors, fonts, type scale and
+          components it found, then you copy or download the DESIGN.md.
         </div>
         <div>
-          The DESIGN.md is written from that answer in your browser. The same
-          answer always writes the same file.
+          Try stripe.com, linear.app or vercel.com to see DESIGN.md examples.
         </div>
       </>
     )
   },
   {
-    question: 'Why does a font show as blocked?',
-    text: 'The preview loads each font file the page uses. Some sites only serve their fonts to their own domain, so the browser refuses the file here and the preview falls back to the next font in the stack. The DESIGN.md still names the real family.',
+    question: 'How does the generator extract a design system?',
+    text: 'It calls the Microlink Brand API, which opens the page in a real browser and reads the computed styles: the colors a control, a link or a brand variable uses, the fonts and type scale, spacing, radius, shadows, motion and component states. No language model writes the file: it is built from that answer in your browser, so the same site always gives the same DESIGN.md.',
     answer: (
-      <div>
-        The preview loads each font file the page uses. Some sites only serve
-        their fonts to their own domain, so the browser refuses the file here
-        and the preview falls back to the next font in the stack. The DESIGN.md
-        still names the real family.
-      </div>
+      <>
+        <div>
+          It calls the <BrandApi />, which opens the page in a real browser and
+          reads its <b>computed styles</b>: the{' '}
+          <Link href={`${BRAND_DOCS}/colors`}>colors</Link> a control, a link or
+          a brand variable uses, the{' '}
+          <Link href={`${BRAND_DOCS}/typography`}>fonts and type scale</Link>,
+          spacing, radius, shadows, motion and{' '}
+          <Link href={`${BRAND_DOCS}/components`}>component states</Link>.
+        </div>
+        <div>
+          No language model writes the file: it is built from that answer in
+          your browser, so the same site always gives the same DESIGN.md.
+        </div>
+      </>
     )
   },
   {
@@ -84,6 +93,18 @@ const TOP_FAQ_ITEMS = [
         your code with an API key to read more sites.
       </div>
     )
+  },
+  {
+    question: 'Why does a font show as blocked?',
+    text: 'The preview loads each font file the page uses. Some sites only serve their fonts to their own domain, so the browser refuses the file here and the preview falls back to the next font in the stack. The DESIGN.md still names the real family.',
+    answer: (
+      <div>
+        The preview loads each font file the page uses. Some sites only serve
+        their fonts to their own domain, so the browser refuses the file here
+        and the preview falls back to the next font in the stack. The DESIGN.md
+        still names the real family.
+      </div>
+    )
   }
 ]
 
@@ -91,8 +112,8 @@ const FAQ_QUESTIONS = TOP_FAQ_ITEMS
 
 export const Head = () => (
   <Meta
-    title='DESIGN.md Generator: Copy Any Website’s Design System'
-    description='Enter a domain to read its colors, fonts, type scale, components, radius and spacing, preview them, and download a DESIGN.md for Claude Code, Cursor or Codex.'
+    title='DESIGN.md Generator: Extract Any Website’s Design System'
+    description='Free DESIGN.md generator. Extract any website’s colors, fonts, type scale, components and spacing, and download a DESIGN.md for Claude Code, Cursor or Codex.'
     noSuffix
     schemaType='SoftwareApplication'
     structured={[
@@ -102,12 +123,12 @@ export const Head = () => (
         '@id': PAGE_URL,
         name: 'Microlink DESIGN.md Generator',
         description:
-          'Read a website’s design system and download it as a DESIGN.md file for coding agents.',
+          'Extract a website’s design system from its computed styles and download it as a DESIGN.md file for coding agents.',
         url: PAGE_URL,
         applicationCategory: 'DeveloperApplication',
         operatingSystem: 'Web, Platform-Agnostic',
         keywords:
-          'design.md generator, design system extractor, design tokens, brand colors, website fonts',
+          'design.md generator, design.md file, design extractor, extract design system from website, design tokens, brand colors, website fonts',
         provider: {
           '@type': 'Organization',
           name: 'Microlink',
