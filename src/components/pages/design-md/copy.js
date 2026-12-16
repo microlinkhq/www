@@ -16,14 +16,17 @@ export const CopyButton = ({ value, label = value, ...props }) => {
       aria-label={`Copy ${label}`}
       onClick={() => copy(value, label)}
       css={theme({
-        m: 0,
-        p: 0,
-        border: 0,
-        bg: 'transparent',
-        color: 'inherit',
-        font: 'inherit',
-        textAlign: 'inherit',
-        cursor: 'copy',
+        ':where(&)': {
+          m: 0,
+          p: 0,
+          border: 0,
+          bg: 'transparent',
+          color: 'inherit',
+          font: 'inherit',
+          textAlign: 'inherit',
+          cursor: 'copy'
+        },
+        lineHeight: 'inherit',
         '&:focus-visible': {
           outline: '2px solid',
           outlineColor: 'link',
