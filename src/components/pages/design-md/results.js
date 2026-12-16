@@ -3,10 +3,7 @@ import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
-import {
-  SegmentedControl,
-  SegmentedTabs
-} from 'components/elements/SegmentedControl/SegmentedControl'
+import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 import { useClipboard } from 'components/hook/use-clipboard'
 import { useQueryState } from 'components/hook/use-query-state'
 import { brandToDesignMd, brandNameOf, hostnameOf } from 'helpers/design-md'
@@ -25,10 +22,6 @@ const VIEWS = [
   { value: 'preview', label: 'Preview' },
   { value: 'design-md', label: 'DESIGN.md' },
   { value: 'json', label: 'JSON' }
-]
-const COLOR_SCHEMES = [
-  { value: 'light', label: 'Light' },
-  { value: 'dark', label: 'Dark' }
 ]
 const COMPONENT_NAMES = ['button', 'link', 'input', 'card', 'nav']
 const EMPTY_FONTS = []
@@ -58,16 +51,7 @@ const Stat = ({ value, label }) => (
   </Text>
 )
 
-const Header = ({
-  brand,
-  name,
-  hostname,
-  isExample,
-  colorScheme,
-  onColorScheme,
-  onCopy,
-  onDownload
-}) => (
+const Header = ({ brand, name, hostname, isExample, onCopy, onDownload }) => (
   <Flex
     css={theme({
       gap: 3,
@@ -120,12 +104,6 @@ const Header = ({
       </Box>
     </Flex>
     <Flex css={theme({ gap: 3, flexShrink: 0, alignItems: 'center' })}>
-      <SegmentedControl
-        name='Color scheme'
-        options={COLOR_SCHEMES}
-        value={colorScheme}
-        onChange={onColorScheme}
-      />
       <LinkButton onClick={onCopy}>Copy</LinkButton>
       <LinkButton onClick={onDownload}>Download</LinkButton>
     </Flex>
@@ -142,13 +120,7 @@ const Preview = ({ brand, name, fontStatus }) => (
   </>
 )
 
-export const Results = ({
-  brand,
-  url,
-  isExample,
-  colorScheme = 'light',
-  onColorScheme = () => {}
-}) => {
+export const Results = ({ brand, url, isExample }) => {
   const [query, setQuery] = useQueryState()
   const [ClipboardComponent, toClipboard] = useClipboard()
   const view = VIEWS.some(option => option.value === query.view)
@@ -191,8 +163,6 @@ export const Results = ({
         name={name}
         hostname={hostname}
         isExample={isExample}
-        colorScheme={colorScheme}
-        onColorScheme={onColorScheme}
         onCopy={() =>
           toClipboard({
             copy: markdown,

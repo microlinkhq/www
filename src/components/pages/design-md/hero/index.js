@@ -11,6 +11,7 @@ import Input, { URL_FIELD_WIDTH } from 'components/elements/Input/Input'
 import InputIcon from 'components/elements/Input/InputIcon'
 import Caption from 'components/patterns/Caption/Caption'
 import { trackEvent } from 'helpers/gtag'
+import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 import { Results } from 'components/pages/design-md/results'
 import exampleLight from 'components/pages/design-md/example/light.json'
 import exampleDark from 'components/pages/design-md/example/dark.json'
@@ -23,6 +24,11 @@ const HIGHLIGHTS = [
   { Icon: Palette, label: 'Colors and components' },
   { Icon: Type, label: 'Fonts and type scale' },
   { Icon: FileText, label: 'DESIGN.md for your agent' }
+]
+
+const COLOR_SCHEMES = [
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' }
 ]
 
 const EXAMPLE_URL = 'https://vercel.com'
@@ -168,6 +174,21 @@ export const Hero = () => {
                 }}
               />
             </Box>
+            <Flex
+              css={theme({
+                mt: [3, 3, 0, 0],
+                ml: [0, 2, 2, 2],
+                alignItems: 'center',
+                justifyContent: 'center'
+              })}
+            >
+              <SegmentedControl
+                name='Color scheme'
+                options={COLOR_SCHEMES}
+                value={colorScheme}
+                onChange={changeColorScheme}
+              />
+            </Flex>
             <Button
               type='submit'
               css={theme({
@@ -213,20 +234,11 @@ export const Hero = () => {
         />
       )}
 
-      {result && (
-        <Results
-          brand={result.brand}
-          url={result.url}
-          colorScheme={colorScheme}
-          onColorScheme={changeColorScheme}
-        />
-      )}
+      {result && <Results brand={result.brand} url={result.url} />}
       {!result && !error && !isLoading && !currentUrl && (
         <Results
           brand={EXAMPLE_BRANDS[colorScheme]}
           url={EXAMPLE_URL}
-          colorScheme={colorScheme}
-          onColorScheme={changeColorScheme}
           isExample
         />
       )}

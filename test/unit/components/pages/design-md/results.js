@@ -8,7 +8,6 @@ import linear from '../../../../utils/fixtures/brand/linear.app.json'
 import vercel from '../../../../utils/fixtures/brand/vercel.com.json'
 import airbnb from '../../../../utils/fixtures/brand/airbnb.com.json'
 import spotify from '../../../../utils/fixtures/brand/spotify.com.json'
-import vercelDark from '../../../../utils/fixtures/brand/vercel.com.dark.json'
 
 const query = vi.hoisted(() => ({ current: {} }))
 vi.mock('components/hook/use-query-state', () => ({
@@ -90,13 +89,4 @@ test('opens the view named in the URL', () => {
 test('falls back to the preview for an unknown view', () => {
   query.current = { view: 'nope' }
   expect(render('https://stripe.com')).toContain('id="design-md-panel-preview"')
-})
-
-test('marks the chosen color scheme in the switch', () => {
-  const html = renderMarkup(
-    <Results brand={vercelDark} url='https://vercel.com' colorScheme='dark' />
-  )
-  expect(html).toContain('aria-label="Color scheme"')
-  expect(html).toMatch(/aria-checked="true"[^>]*>(<[^>]+>)*Dark/)
-  expect(html).toMatch(/aria-checked="false"[^>]*>(<[^>]+>)*Light/)
 })
