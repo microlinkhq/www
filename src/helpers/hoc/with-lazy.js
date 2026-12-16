@@ -16,6 +16,17 @@ const computedProps = (attr, compiledAttr, props, { isLoading }) => {
   return { ...props, [attr]: compiledAttr, style: { height, width, ...style } }
 }
 
+export const decodeLatest = (tag, { onLoad, onError }) => {
+  let isCurrent = true
+  tag.decode().then(
+    () => isCurrent && onLoad(),
+    error => isCurrent && onError(error)
+  )
+  return () => {
+    isCurrent = false
+  }
+}
+
 export const withLazy = (Component, { tagName = 'img', attr = 'src' } = {}) => {
   const LazyWrapper = componentProps => {
     const [isLoading, setLoading] = useState(!isDataURI(componentProps[attr]))
@@ -30,15 +41,15 @@ export const withLazy = (Component, { tagName = 'img', attr = 'src' } = {}) => {
     useEffect(() => {
       const tag = document.createElement(tagName)
       tag[attr] = compiledAttr
-      tag
-        .decode()
-        .then(() => setLoading(false))
-        .catch(error => {
+      return decodeLatest(tag, {
+        onLoad: () => setLoading(false),
+        onError: error => {
           console.error('[hook/with-lazy]', error)
           if (typeof onLazyErrorRef.current === 'function') {
             onLazyErrorRef.current(error)
           }
-        })
+        }
+      })
     }, [compiledAttr])
 
     if (!componentProps[attr]) {
