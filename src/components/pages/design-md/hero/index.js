@@ -64,11 +64,10 @@ const COLOR_SCHEMES = [
 const EXAMPLE_URL = 'https://vercel.com'
 const EXAMPLE_BRANDS = { light: exampleLight, dark: exampleDark }
 
-const EXAMPLES = [
-  { label: 'stripe.com', url: 'https://stripe.com' },
-  { label: 'linear.app', url: 'https://linear.app' },
-  { label: 'vercel.com', url: 'https://vercel.com' }
-]
+const EXAMPLES = ['stripe.com', 'linear.app', 'vercel.com'].map(domain => ({
+  label: domain,
+  url: domain
+}))
 
 export const Hero = () => {
   const {

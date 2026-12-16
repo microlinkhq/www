@@ -63,3 +63,11 @@ test('the example follows the chosen scheme', () => {
   state.colorScheme = 'light'
   expect(renderMarkup(<Hero />)).not.toContain('#0A0A0A')
 })
+
+test('examples link to the bare domain', () => {
+  const html = renderMarkup(<Hero />)
+  for (const domain of ['stripe.com', 'linear.app', 'vercel.com']) {
+    expect(html).toContain(`href="/tools/design-md?url=${domain}"`)
+  }
+  expect(html).not.toContain('?url=https')
+})
