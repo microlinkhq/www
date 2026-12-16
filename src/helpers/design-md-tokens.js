@@ -113,7 +113,6 @@ export const motionTokensOf = motion => {
 }
 
 const referenceOf = (value, colors) => {
-  if (!isPresent(value)) return undefined
   const match = Object.entries(colors).find(
     ([, color]) => color.toUpperCase() === String(value).toUpperCase()
   )

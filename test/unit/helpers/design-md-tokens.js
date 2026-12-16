@@ -77,3 +77,14 @@ test('spacing writes the base, the steps and the max width', () => {
     spacingTokensOf({ maxWidth: 1200, spacing: { base: 4, scale: [16, 8, 8] } })
   ).toEqual({ base: '4px', xs: '8px', sm: '16px', 'max-width': '1200px' })
 })
+
+test('a component color matches a color token whatever its case', () => {
+  expect(
+    componentTokensOf(
+      { card: { background: '#533afd', color: '#FFFFFF' } },
+      { primary: '#533AFD' }
+    )
+  ).toEqual({
+    card: { backgroundColor: '{colors.primary}', textColor: '#FFFFFF' }
+  })
+})
