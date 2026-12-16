@@ -146,14 +146,13 @@ const stateTokenOf = (state, colors) =>
     outline: state?.outline
   })
 
-const withStates = (name, component, colors) => {
-  const entries = [[name, surfaceTokenOf(component, colors)]]
-  for (const state of ['hover', 'focus']) {
-    const token = stateTokenOf(component[state], colors)
-    if (Object.keys(token).length > 0) entries.push([`${name}-${state}`, token])
-  }
-  return entries
-}
+const withStates = (name, component, colors) => [
+  [name, surfaceTokenOf(component, colors)],
+  ...['hover', 'focus'].map(state => [
+    `${name}-${state}`,
+    stateTokenOf(component[state], colors)
+  ])
+]
 
 export const componentTokensOf = (components, colors) => {
   const entries = []
