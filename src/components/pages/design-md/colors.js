@@ -4,7 +4,7 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { colorTokensOf } from 'helpers/design-md-tokens'
-import { inkOn, Missing, Mono, Section } from './shared'
+import { inkOn, Missing, Mono, Section, LinkButton } from './shared'
 
 const PERCENT = 100
 const MIN_BAR_SHARE = 0.01
@@ -141,24 +141,14 @@ const Variables = ({ variables }) => {
   if (entries.length === 0) return null
   return (
     <Box css={theme({ pt: 3 })}>
-      <Text
-        as='button'
-        type='button'
+      <LinkButton
         aria-expanded={expanded}
         onClick={() => setExpanded(value => !value)}
-        css={theme({
-          p: 0,
-          pb: 2,
-          border: 0,
-          bg: 'transparent',
-          color: 'link',
-          fontSize: 0,
-          cursor: 'pointer'
-        })}
+        css={theme({ pb: 2, fontSize: 0 })}
       >
         {expanded ? 'Hide' : 'Show'} the {entries.length} color variables
         declared by the page
-      </Text>
+      </LinkButton>
       {expanded && (
         <Box
           as='ul'

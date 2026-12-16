@@ -4,6 +4,7 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { Link } from 'components/elements/Link'
+import { LinkButton } from './shared'
 import { contrastChecksOf } from 'helpers/design-md'
 
 export const AGENT_PROMPT =
@@ -113,22 +114,9 @@ export const Sidebar = ({ brand, onCopyPrompt }) => (
         >
           {AGENT_PROMPT}
         </Text>
-        <Text
-          as='button'
-          type='button'
-          onClick={onCopyPrompt}
-          css={theme({
-            mt: 2,
-            p: 0,
-            border: 0,
-            bg: 'transparent',
-            color: 'link',
-            fontSize: 0,
-            cursor: 'pointer'
-          })}
-        >
+        <LinkButton onClick={onCopyPrompt} css={theme({ mt: 2, fontSize: 0 })}>
           Copy prompt
-        </Text>
+        </LinkButton>
       </Box>
     </Box>
     <Box>

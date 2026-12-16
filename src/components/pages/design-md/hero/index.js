@@ -12,7 +12,8 @@ import InputIcon from 'components/elements/Input/InputIcon'
 import Caption from 'components/patterns/Caption/Caption'
 import { trackEvent } from 'helpers/gtag'
 import { Results } from 'components/pages/design-md/results'
-import exampleBrand from 'components/pages/design-md/example-brand.json'
+import exampleLight from 'components/pages/design-md/example/light.json'
+import exampleDark from 'components/pages/design-md/example/dark.json'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { ToolHighlights } from 'components/patterns/Tools/ToolHighlights'
 import { ToolExamples } from 'components/patterns/Tools/ToolExamples'
@@ -24,7 +25,8 @@ const HIGHLIGHTS = [
   { Icon: FileText, label: 'DESIGN.md for your agent' }
 ]
 
-const EXAMPLE_URL = 'https://stripe.com'
+const EXAMPLE_URL = 'https://vercel.com'
+const EXAMPLE_BRANDS = { light: exampleLight, dark: exampleDark }
 
 const EXAMPLES = [
   { label: 'stripe.com', url: 'https://stripe.com' },
@@ -45,7 +47,9 @@ export const Hero = () => {
     skipBlurRef,
     lastSubmittedRef,
     fetchSite,
-    handleBlur
+    handleBlur,
+    colorScheme,
+    changeColorScheme
   } = useDesignMdState()
 
   const submitUrl = value => {
@@ -171,7 +175,6 @@ export const Hero = () => {
                 ml: [0, 2, 2, 2],
                 width: ['100%', 'auto']
               })}
-              variant='featured'
               loading={isLoading}
             >
               Generate
@@ -210,9 +213,22 @@ export const Hero = () => {
         />
       )}
 
-      {result && <Results brand={result.brand} url={result.url} />}
+      {result && (
+        <Results
+          brand={result.brand}
+          url={result.url}
+          colorScheme={colorScheme}
+          onColorScheme={changeColorScheme}
+        />
+      )}
       {!result && !error && !isLoading && !currentUrl && (
-        <Results brand={exampleBrand} url={EXAMPLE_URL} isExample />
+        <Results
+          brand={EXAMPLE_BRANDS[colorScheme]}
+          url={EXAMPLE_URL}
+          colorScheme={colorScheme}
+          onColorScheme={changeColorScheme}
+          isExample
+        />
       )}
     </Box>
   )

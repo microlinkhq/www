@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import prependHttp from 'prepend-http'
 import { useQueryState } from 'components/hook/use-query-state'
 import { hasDomainLikeHostname } from 'helpers/url-input'
-import { fetchBrand } from 'helpers/get-brand'
+import { colorSchemeOf, fetchBrand } from 'helpers/get-brand'
 import { normalizeApiError } from 'helpers/api-error'
 import { useForcedError } from 'components/hook/use-forced-error'
 
@@ -20,6 +20,9 @@ export const useDesignMdState = () => {
   const lastSubmittedRef = useRef('')
   const requestIdRef = useRef(0)
   const didInitial = useRef(false)
+  const colorScheme = colorSchemeOf(query.colorScheme)
+  const colorSchemeRef = useRef(colorScheme)
+  colorSchemeRef.current = colorScheme
 
   useEffect(() => {
     setIsMounted(true)
@@ -31,7 +34,14 @@ export const useDesignMdState = () => {
   }, [isMounted, query.url])
 
   const fetchSite = useCallback(
-    async (rawUrl, { syncQuery = true, fillInput = true } = {}) => {
+    async (
+      rawUrl,
+      {
+        syncQuery = true,
+        fillInput = true,
+        colorScheme: scheme = colorSchemeRef.current
+      } = {}
+    ) => {
       const trimmedValue = rawUrl.trim()
       if (!trimmedValue) {
         setInputError('Enter a domain to read.')
@@ -58,7 +68,7 @@ export const useDesignMdState = () => {
       }
 
       try {
-        const brand = await fetchBrand(normalizedUrl)
+        const brand = await fetchBrand(normalizedUrl, { colorScheme: scheme })
         if (requestId !== requestIdRef.current) return
         setResult({ brand, url: normalizedUrl })
       } catch (err) {
@@ -75,9 +85,9 @@ export const useDesignMdState = () => {
   )
 
   const loadFromQuery = useCallback(
-    url => {
+    (url, scheme) => {
       if (url) {
-        fetchSite(url, { syncQuery: false })
+        fetchSite(url, { syncQuery: false, colorScheme: scheme })
         return
       }
       requestIdRef.current += 1
@@ -95,12 +105,13 @@ export const useDesignMdState = () => {
   useEffect(() => {
     if (!isMounted || didInitial.current) return
     didInitial.current = true
-    loadFromQuery(query.url)
-  }, [isMounted, query.url, loadFromQuery])
+    loadFromQuery(query.url, colorScheme)
+  }, [isMounted, query.url, colorScheme, loadFromQuery])
 
   useEffect(() => {
     const onPopState = () => {
-      loadFromQuery(new URLSearchParams(window.location.search).get('url'))
+      const params = new URLSearchParams(window.location.search)
+      loadFromQuery(params.get('url'), colorSchemeOf(params.get('colorScheme')))
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
@@ -117,7 +128,19 @@ export const useDesignMdState = () => {
     }
   }, [])
 
+  const changeColorScheme = useCallback(
+    next => {
+      setQuery({ colorScheme: next })
+      if (currentUrl) {
+        fetchSite(currentUrl, { syncQuery: false, colorScheme: next })
+      }
+    },
+    [currentUrl, fetchSite, setQuery]
+  )
+
   return {
+    colorScheme,
+    changeColorScheme,
     inputUrl,
     setInputUrl,
     inputError,

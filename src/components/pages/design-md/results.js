@@ -3,8 +3,10 @@ import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
-import { Button } from 'components/elements/Button/Button'
-import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
+import {
+  SegmentedControl,
+  SegmentedTabs
+} from 'components/elements/SegmentedControl/SegmentedControl'
 import { useClipboard } from 'components/hook/use-clipboard'
 import { useQueryState } from 'components/hook/use-query-state'
 import { brandToDesignMd, brandNameOf, hostnameOf } from 'helpers/design-md'
@@ -13,6 +15,7 @@ import { Colors } from './colors'
 import { Components } from './components'
 import { Layout } from './layout'
 import { Logo } from './logo'
+import { LinkButton } from './shared'
 import { AGENT_PROMPT, Sidebar } from './sidebar'
 import { Source } from './source'
 import { Typography } from './typography'
@@ -22,6 +25,10 @@ const VIEWS = [
   { value: 'preview', label: 'Preview' },
   { value: 'design-md', label: 'DESIGN.md' },
   { value: 'json', label: 'JSON' }
+]
+const COLOR_SCHEMES = [
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' }
 ]
 const COMPONENT_NAMES = ['button', 'link', 'input', 'card', 'nav']
 const EMPTY_FONTS = []
@@ -51,7 +58,16 @@ const Stat = ({ value, label }) => (
   </Text>
 )
 
-const Header = ({ brand, name, hostname, isExample, onCopy, onDownload }) => (
+const Header = ({
+  brand,
+  name,
+  hostname,
+  isExample,
+  colorScheme,
+  onColorScheme,
+  onCopy,
+  onDownload
+}) => (
   <Flex
     css={theme({
       gap: 3,
@@ -101,18 +117,17 @@ const Header = ({ brand, name, hostname, isExample, onCopy, onDownload }) => (
             </Text>
           )}
         </Flex>
-        <Text as='p' css={theme({ fontSize: 0, color: 'black60' })}>
-          Rendered in {brand.colorScheme ?? 'light'} mode
-        </Text>
       </Box>
     </Flex>
-    <Flex css={theme({ gap: 2, flexShrink: 0 })}>
-      <Button type='button' onClick={onCopy}>
-        Copy
-      </Button>
-      <Button type='button' onClick={onDownload}>
-        Download
-      </Button>
+    <Flex css={theme({ gap: 3, flexShrink: 0, alignItems: 'center' })}>
+      <SegmentedControl
+        name='Color scheme'
+        options={COLOR_SCHEMES}
+        value={colorScheme}
+        onChange={onColorScheme}
+      />
+      <LinkButton onClick={onCopy}>Copy</LinkButton>
+      <LinkButton onClick={onDownload}>Download</LinkButton>
     </Flex>
   </Flex>
 )
@@ -127,7 +142,13 @@ const Preview = ({ brand, name, fontStatus }) => (
   </>
 )
 
-export const Results = ({ brand, url, isExample }) => {
+export const Results = ({
+  brand,
+  url,
+  isExample,
+  colorScheme = 'light',
+  onColorScheme = () => {}
+}) => {
   const [query, setQuery] = useQueryState()
   const [ClipboardComponent, toClipboard] = useClipboard()
   const view = VIEWS.some(option => option.value === query.view)
@@ -170,6 +191,8 @@ export const Results = ({ brand, url, isExample }) => {
         name={name}
         hostname={hostname}
         isExample={isExample}
+        colorScheme={colorScheme}
+        onColorScheme={onColorScheme}
         onCopy={() =>
           toClipboard({
             copy: markdown,

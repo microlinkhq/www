@@ -18,6 +18,22 @@ export const inkOn = color => {
 
 export const toPx = value => `${value}px`
 
+export const LinkButton = props => (
+  <Text
+    as='button'
+    type='button'
+    css={theme({
+      p: 0,
+      border: 0,
+      bg: 'transparent',
+      color: 'link',
+      fontSize: 1,
+      cursor: 'pointer'
+    })}
+    {...props}
+  />
+)
+
 export const Section = ({ title, hint, children, ...props }) => (
   <Box as='section' css={theme({ pt: 4, minWidth: 0 })} {...props}>
     <Flex

@@ -1,0 +1,310 @@
+{
+  "colorScheme": "dark",
+  "logo": {
+    "icon": {
+      "url": "https://vercel.com/static/bimi.svg",
+      "type": "svg",
+      "width": 256,
+      "height": 256
+    },
+    "wordmark": null,
+    "dark": null
+  },
+  "colors": {
+    "primary": "#EDEDED",
+    "accent": null,
+    "background": "#000000",
+    "surface": "#0A0A0A",
+    "inverse": "#EDEDED",
+    "text": "#EDEDED",
+    "textMuted": "#A1A1A1",
+    "border": "#FFFFFF66",
+    "palette": [
+      {
+        "hex": "#000000",
+        "usage": 0.99
+      },
+      {
+        "hex": "#0A0A0A",
+        "usage": 0.011
+      },
+      {
+        "hex": "#EDEDED",
+        "usage": 0.0024
+      }
+    ],
+    "variables": {
+      "--accents-1": "#111111",
+      "--accents-2": "#333333",
+      "--accents-3": "#444444",
+      "--accents-4": "#666666",
+      "--accents-5": "#888888",
+      "--accents-6": "#999999",
+      "--accents-7": "#EAEAEA",
+      "--accents-8": "#FAFAFA",
+      "--ai-chat-panel-width": "0px",
+      "--banner-height": "0px",
+      "--banner-min-height": "64px",
+      "--blur-lg": "16px",
+      "--blur-md": "12px",
+      "--blur-sm": "8px",
+      "--blur-xl": "24px",
+      "--blur-xs": "4px",
+      "--breakpoint-md": "601px",
+      "--color-background-100": "#0A0A0A",
+      "--color-gray-1000": "#EDEDED",
+      "--color-gray-200": "#1F1F1F",
+      "--color-gray-300": "#292929",
+      "--color-gray-50": "#F9FAFB",
+      "--color-gray-500": "#454545",
+      "--color-gray-600": "#878787",
+      "--color-gray-700": "#8F8F8F",
+      "--color-gray-800": "#7D7D7D",
+      "--color-gray-900": "#A1A1A1",
+      "--color-gray-950": "#030712",
+      "--color-gray-alpha-400": "#FFFFFF24",
+      "--color-neutral-700": "#404040",
+      "--color-neutral-800": "#262626",
+      "--color-red-50": "#FEF2F2",
+      "--color-slate-300": "#CAD5E2",
+      "--color-yellow-500": "#F0B100",
+      "--color-zinc-100": "#F4F4F5",
+      "--color-zinc-600": "#52525C",
+      "--color-zinc-900": "#18181B",
+      "--container-2xl": "1400px",
+      "--container-3xl": "48rem",
+      "--container-4xl": "56rem",
+      "--container-5xl": "64rem",
+      "--container-lg": "961px",
+      "--container-md": "601px",
+      "--container-sm": "401px",
+      "--container-xl": "1200px",
+      "--container-xs": "20rem",
+      "--develop-end-gradient": "#00DFD8",
+      "--develop-line-end": "#019AE9",
+      "--develop-start-gradient": "#007CF0",
+      "--develop-text": "#0A72EF",
+      "--dropdown-triangle-stroke": "#333333",
+      "--ds-amber-100": "#291800",
+      "--ds-amber-1000": "#FEF3DC",
+      "--ds-amber-200": "#331B00",
+      "--ds-amber-300": "#4D2A00",
+      "--ds-amber-400": "#573300",
+      "--ds-amber-500": "#6B4105",
+      "--ds-amber-600": "#E79D13",
+      "--ds-amber-700": "#FFB224",
+      "--ds-amber-800": "#FF990A",
+      "--ds-amber-900": "#F2A20D",
+      "--ds-background-100": "#0A0A0A",
+      "--ds-background-200": "#000000",
+      "--ds-black": "#000000",
+      "--ds-blue-100": "#0F1C2E",
+      "--ds-blue-1000": "#EBF6FF",
+      "--ds-blue-200": "#10233D",
+      "--ds-blue-300": "#0F2F57",
+      "--ds-blue-400": "#0D3868",
+      "--ds-blue-500": "#0A4380",
+      "--ds-blue-600": "#0090FF",
+      "--ds-blue-700": "#0072F5",
+      "--ds-blue-800": "#0062D1",
+      "--ds-blue-900": "#52A8FF",
+      "--ds-contrast-fg": "#FFFFFF",
+      "--ds-control-decoration-size": "14px",
+      "--ds-focus-color": "#52A8FF",
+      "--ds-gray-100": "#1A1A1A",
+      "--ds-gray-1000": "#EDEDED",
+      "--ds-gray-200": "#1F1F1F",
+      "--ds-gray-300": "#292929",
+      "--ds-gray-400": "#2E2E2E",
+      "--ds-gray-500": "#454545",
+      "--ds-gray-600": "#878787",
+      "--ds-gray-700": "#8F8F8F",
+      "--ds-gray-800": "#7D7D7D",
+      "--ds-gray-900": "#A1A1A1",
+      "--ds-gray-alpha-100": "#FFFFFF0F",
+      "--ds-gray-alpha-1000": "#FFFFFFEB",
+      "--ds-gray-alpha-200": "#FFFFFF17",
+      "--ds-gray-alpha-300": "#FFFFFF21",
+      "--ds-gray-alpha-400": "#FFFFFF24",
+      "--ds-gray-alpha-500": "#FFFFFF3D",
+      "--ds-gray-alpha-600": "#FFFFFF82",
+      "--ds-gray-alpha-700": "#FFFFFF8A",
+      "--ds-gray-alpha-800": "#FFFFFF78",
+      "--ds-gray-alpha-900": "#FFFFFF9C",
+      "--ds-green-100": "#0B2212",
+      "--ds-green-1000": "#E5FBEA",
+      "--ds-green-200": "#0F2E18"
+    }
+  },
+  "typography": {
+    "fonts": [
+      {
+        "family": "GeistSans",
+        "role": "sans",
+        "fallbacks": [],
+        "variable": true,
+        "weights": [
+          100,
+          900
+        ],
+        "source": "self-hosted",
+        "files": [
+          {
+            "url": "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/media/Geist_Variable-s.p.2wz-lhd5-5z0-.woff2",
+            "format": "woff2",
+            "weight": "100 900",
+            "style": "normal"
+          }
+        ]
+      }
+    ],
+    "scale": {
+      "display": null,
+      "h1": {
+        "font": "GeistSans",
+        "size": 64,
+        "weight": 400,
+        "lineHeight": 64,
+        "letterSpacing": -3.84
+      },
+      "h2": {
+        "font": "GeistSans",
+        "size": 56,
+        "weight": 450,
+        "lineHeight": 56,
+        "letterSpacing": -3.36
+      },
+      "h3": null,
+      "h4": null,
+      "lead": null,
+      "body": {
+        "font": "GeistSans",
+        "size": 14,
+        "weight": 400,
+        "lineHeight": 20,
+        "letterSpacing": 0
+      },
+      "small": null,
+      "code": null
+    }
+  },
+  "layout": {
+    "spacing": {
+      "base": null,
+      "scale": [
+        2,
+        4,
+        6,
+        8,
+        12,
+        16,
+        20,
+        40
+      ]
+    },
+    "radius": {
+      "scale": [
+        4,
+        6,
+        7,
+        8,
+        20
+      ],
+      "full": true
+    },
+    "shadows": [
+      "0 0 0 1px #FFFFFF25, 0 1px 2px 0 #00000029, 0 0 0 1px #000000",
+      "0 0 0 1px #2E2E2E",
+      "0 1px 2px 0 inset #0000002E, 0 0 24px 0 inset #00000024",
+      "0 0 0 1px #2E2E2E, 0 1px 2px 0 #FFFFFF0F",
+      "0 0 0 1px #FFFFFF25, 0 0 0 1px #000000"
+    ],
+    "maxWidth": 1448,
+    "breakpoints": [
+      370,
+      375,
+      380,
+      401,
+      440,
+      470,
+      480,
+      500,
+      540,
+      600,
+      601,
+      640,
+      670,
+      768,
+      769,
+      800,
+      880,
+      893,
+      960,
+      961,
+      992,
+      1024,
+      1200,
+      1201,
+      1300,
+      1400,
+      1496,
+      1600,
+      2300
+    ],
+    "motion": {
+      "durations": [
+        100,
+        150,
+        200
+      ],
+      "easings": [
+        "ease",
+        "ease-out",
+        "ease-in-out"
+      ]
+    }
+  },
+  "components": {
+    "button": {
+      "primary": {
+        "background": "#EDEDED",
+        "color": "#0A0A0A",
+        "radius": 9999,
+        "padding": [
+          0,
+          12,
+          0,
+          12
+        ],
+        "size": 16,
+        "weight": 500,
+        "border": null
+      },
+      "secondary": {
+        "background": "#0A0A0A",
+        "color": "#EDEDED",
+        "radius": 9999,
+        "padding": [
+          0,
+          8,
+          0,
+          8
+        ],
+        "size": 14,
+        "weight": 500,
+        "border": null
+      }
+    },
+    "link": {
+      "color": "#A1A1A1",
+      "decoration": "none"
+    },
+    "input": null,
+    "card": null,
+    "nav": {
+      "height": 64,
+      "background": null,
+      "sticky": true
+    }
+  }
+}
