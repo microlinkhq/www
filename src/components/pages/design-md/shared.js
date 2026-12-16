@@ -34,9 +34,8 @@ const isVisibleOnPreview = color => {
 }
 
 export const accentOf = brand =>
-  ACCENT_ROLES.map(role => brand.colors?.[role]).find(
-    color => color && isVisibleOnPreview(color)
-  ) ?? DARK_INK
+  ACCENT_ROLES.map(role => brand.colors?.[role]).find(isVisibleOnPreview) ??
+  DARK_INK
 
 export const LinkButton = props => (
   <Text

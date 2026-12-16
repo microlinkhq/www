@@ -27,6 +27,7 @@ test('names nothing when every component was read', () => {
 
 const BRAND = {
   colors: { background: '#FFFFFF', text: '#000000' },
+  typography: { scale: { body: { font: 'Inter', size: 15, weight: 400 } } },
   logo: { wordmark: { url: 'wordmark.svg', height: 40 } },
   components: {
     button: {
@@ -35,6 +36,7 @@ const BRAND = {
         color: '#FFFFFF',
         radius: null,
         padding: [0, 16, 0, 16],
+        size: 14,
         hover: { color: '#EEEEEE' },
         focus: { outline: '2px solid #0000FF' }
       },
@@ -117,4 +119,33 @@ test('says so when no component was read', () => {
   expect(
     textOf(renderStyles(<Components brand={{ components: {} }} />).html)
   ).toContain('No component tokens were read from this page.')
+})
+
+test('samples take the body font and size, buttons their own size', () => {
+  expect(rendered.html).toContain(
+    'font-family:&quot;Brand Preview Inter&quot;, &quot;Inter&quot;, sans-serif;font-size:15px'
+  )
+  expect(rendered.css).toContain('font-size:14px')
+})
+
+test('a link is underlined unless it says otherwise', () => {
+  expect(rendered.html).toMatch(/color:#0000FF;text-decoration:underline/)
+  const brand = {
+    ...BRAND,
+    components: { link: { color: '#0000FF', decoration: 'none' } }
+  }
+  expect(renderStyles(<Components brand={brand} />).html).toContain(
+    'text-decoration:none'
+  )
+})
+
+test('a nav with no background of its own takes the page background', () => {
+  expect(rendered.html).toContain('height:64px;background:#FFFFFF')
+})
+
+test('an input renders even when there is no card', () => {
+  const brand = { ...BRAND, components: { input: { background: '#FFFFFF' } } }
+  expect(textOf(renderStyles(<Components brand={brand} />).html)).toMatch(
+    / input Not read/
+  )
 })

@@ -49,3 +49,21 @@ test('says so when no colors were read', () => {
     'No colors were read from this page.'
   )
 })
+
+test('a sliver of the palette still shows in the bar', () => {
+  const html = renderMarkup(
+    <Colors
+      brand={{
+        colors: {
+          primary: '#123456',
+          palette: [
+            { hex: '#123456', usage: 0.9 },
+            { hex: '#ABCDEF', usage: 0.001 }
+          ]
+        }
+      }}
+    />
+  )
+  expect(html).toContain('background:#ABCDEF;flex:0.01')
+  expect(html).toContain('background:#123456;flex:0.9')
+})

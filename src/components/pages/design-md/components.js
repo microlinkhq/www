@@ -11,9 +11,7 @@ const FALLBACK_BODY_SIZE = 16
 export const COMPONENT_NAMES = ['button', 'link', 'input', 'card', 'nav']
 
 const paddingOf = padding =>
-  Array.isArray(padding) && padding.length
-    ? padding.map(toPx).join(' ')
-    : undefined
+  Array.isArray(padding) ? padding.map(toPx).join(' ') : undefined
 
 const hasNoVerticalPadding = padding =>
   Array.isArray(padding) && padding[0] === 0 && padding[2] === 0

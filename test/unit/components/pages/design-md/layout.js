@@ -58,3 +58,15 @@ test('says what was not read', () => {
   expect(text).toContain('No transitions were read.')
   expect(text).not.toContain('Spacing base')
 })
+
+test('a shadow sits on the surface, else the background, else white', () => {
+  const shadowOn = colors =>
+    renderStyles(
+      <Layout brand={{ colors, layout: { shadows: ['0 1px 2px #000'] } }} />
+    ).html.match(/box-shadow:0 1px 2px #000;background:(#\w+)/)[1]
+  expect(shadowOn({ surface: '#F8FAFD', background: '#EEEEEE' })).toBe(
+    '#F8FAFD'
+  )
+  expect(shadowOn({ background: '#EEEEEE' })).toBe('#EEEEEE')
+  expect(shadowOn(undefined)).toBe('#FFFFFF')
+})
