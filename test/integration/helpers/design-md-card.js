@@ -26,13 +26,25 @@ test('Meta writes four image tags, each with its key before its content', () => 
 
 test('swaps every image tag Meta renders, and nothing else', () => {
   const page = renderToStaticMarkup(
-    <>
-      <meta name='twitter:title' content='DESIGN.md Generator' />
-      {imageMetas.map(([, attribute, key]) => (
-        <meta key={key} {...{ [attribute]: key }} content={IMAGE} />
-      ))}
-      <meta property='og:image:alt' content='keep me' />
-    </>
+    React.createElement(
+      React.Fragment,
+      null,
+      React.createElement('meta', {
+        name: 'twitter:title',
+        content: 'DESIGN.md Generator'
+      }),
+      ...imageMetas.map(([, attribute, key]) =>
+        React.createElement('meta', {
+          key,
+          [attribute]: key,
+          content: IMAGE
+        })
+      ),
+      React.createElement('meta', {
+        property: 'og:image:alt',
+        content: 'keep me'
+      })
+    )
   )
   const html = withCardImage(page, 'https://og.example/og?a=1&b="2"')
   const escaped = 'https://og.example/og?a=1&amp;b=&quot;2&quot;'
