@@ -41,6 +41,28 @@ const specLinesOf = (level, style) =>
       .join(' · ')
   ].filter(Boolean)
 
+const FontRow = ({ font, status = FONT_STATUS.loading }) => (
+  <Flex
+    as='li'
+    css={theme({ gap: 2, alignItems: 'baseline', flexWrap: 'wrap' })}
+  >
+    <Text
+      as='span'
+      css={theme({ fontSize: 1, fontWeight: 'bold', color: 'black' })}
+    >
+      {font.family}
+    </Text>
+    <Mono>
+      {[font.role, font.source, font.variable ? 'variable' : undefined]
+        .filter(Boolean)
+        .join(' · ')}
+    </Mono>
+    <Text as='span' css={theme({ fontSize: 0, color: STATUS_COLOR[status] })}>
+      {STATUS_LABEL[status]}
+    </Text>
+  </Flex>
+)
+
 const FontList = ({ fonts, status }) => (
   <Flex
     as='ul'
@@ -54,33 +76,7 @@ const FontList = ({ fonts, status }) => (
     })}
   >
     {fonts.map(font => (
-      <Flex
-        as='li'
-        key={font.family}
-        css={theme({ gap: 2, alignItems: 'baseline', flexWrap: 'wrap' })}
-      >
-        <Text
-          as='span'
-          css={theme({ fontSize: 1, fontWeight: 'bold', color: 'black' })}
-        >
-          {font.family}
-        </Text>
-        <Mono>
-          {[font.role, font.source, font.variable ? 'variable' : undefined]
-            .filter(Boolean)
-            .join(' · ')}
-        </Mono>
-        <Text
-          as='span'
-          css={theme({
-            fontSize: 0,
-            color: STATUS_COLOR[status[font.family]] ?? 'black60'
-          })}
-        >
-          {STATUS_LABEL[status[font.family]] ??
-            STATUS_LABEL[FONT_STATUS.loading]}
-        </Text>
-      </Flex>
+      <FontRow key={font.family} font={font} status={status[font.family]} />
     ))}
   </Flex>
 )

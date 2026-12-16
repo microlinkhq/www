@@ -2,6 +2,7 @@ import React from 'react'
 import { expect, test } from 'vitest'
 
 import { renderMarkup } from '../../../../utils/render-markup'
+import { renderStyles } from '../../../../utils/render-styles'
 import {
   Breakpoints,
   tiersOf
@@ -86,4 +87,22 @@ test('xs has no width when no tier was matched', () => {
   )
   expect(html).not.toContain('&lt;')
   expect(html).not.toContain('≥')
+})
+
+test('header cells are bold, body cells regular', () => {
+  const { html, css } = renderStyles(
+    <Breakpoints brand={{ layout: { breakpoints: [640] } }} />
+  )
+  const classesOf = tag =>
+    html.match(new RegExp(`<${tag} class="([^"]+)"`))[1].split(' ')
+  const weightOf = tag =>
+    classesOf(tag)
+      .map(
+        name =>
+          css.match(new RegExp(`\\.${name}\\{[^}]*font-weight:(\\w+)`))?.[1]
+      )
+      .filter(Boolean)
+      .pop()
+  expect(weightOf('th')).toBe('700')
+  expect(weightOf('td')).toBe('400')
 })

@@ -94,7 +94,7 @@ export const Hero = () => {
   }
 
   const handleSubmit = event => {
-    if (event) event.preventDefault()
+    event.preventDefault()
     skipBlurRef.current = true
     submitUrl(inputUrl)
   }
@@ -181,7 +181,7 @@ export const Hero = () => {
                 onBlur={handleBlur}
                 onKeyDown={handleKeyDown}
                 onChange={event => {
-                  if (inputError) setInputError('')
+                  setInputError('')
                   setInputUrl(event.target.value)
                 }}
               />

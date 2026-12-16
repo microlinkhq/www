@@ -1,4 +1,5 @@
 import React from 'react'
+import styled from 'styled-components'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -69,25 +70,23 @@ export const tiersOf = breakpoints =>
 
 const mediaQueryOf = value => `@media (min-width: ${value}px)`
 
-const Cell = ({ as = 'td', children, ...props }) => (
-  <Text
-    as={as}
-    css={theme({
-      py: 2,
-      pr: 3,
-      textAlign: 'left',
-      borderBottom: 1,
-      borderColor: 'black10',
-      fontSize: 1,
-      fontWeight: as === 'th' ? 'bold' : 'normal',
-      color: 'black80',
-      verticalAlign: 'middle'
-    })}
-    {...props}
-  >
-    {children}
-  </Text>
-)
+const Cell = styled(Text).attrs({ as: 'td' })`
+  ${theme({
+    py: 2,
+    pr: 3,
+    textAlign: 'left',
+    borderBottom: 1,
+    borderColor: 'black10',
+    fontSize: 1,
+    fontWeight: 'normal',
+    color: 'black80',
+    verticalAlign: 'middle'
+  })}
+`
+
+const HeaderCell = styled(Cell).attrs({ as: 'th' })`
+  ${theme({ fontWeight: 'bold' })}
+`
 
 const Dimension = ({ value }) =>
   value === undefined
@@ -104,10 +103,10 @@ const TierTable = ({ tiers, smallest }) => (
   <Box as='table' css={theme({ width: '100%', borderCollapse: 'collapse' })}>
     <thead>
       <tr>
-        <Cell as='th'>Breakpoint</Cell>
-        <Cell as='th'>Token</Cell>
-        <Cell as='th'>Device</Cell>
-        <Cell as='th'>Dimensions</Cell>
+        <HeaderCell>Breakpoint</HeaderCell>
+        <HeaderCell>Token</HeaderCell>
+        <HeaderCell>Device</HeaderCell>
+        <HeaderCell>Dimensions</HeaderCell>
       </tr>
     </thead>
     <tbody>

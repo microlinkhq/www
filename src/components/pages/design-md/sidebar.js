@@ -1,4 +1,5 @@
 import React from 'react'
+import styled from 'styled-components'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -34,6 +35,16 @@ const Swatch = ({ color }) => (
   />
 )
 
+const Verdict = styled(Text).attrs({ as: 'span' })`
+  ${({ $passes }) =>
+    theme({
+      fontSize: 0,
+      fontFamily: 'mono',
+      color: $passes ? 'green7' : 'red8',
+      flexShrink: 0
+    })}
+`
+
 const Checks = ({ brand }) => {
   const checks = contrastChecksOf(brand)
   if (checks.length === 0) return null
@@ -67,17 +78,9 @@ const Checks = ({ brand }) => {
                 {label}
               </Text>
             </Flex>
-            <Text
-              as='span'
-              css={theme({
-                fontSize: 0,
-                fontFamily: 'mono',
-                color: passes ? 'green7' : 'red8',
-                flexShrink: 0
-              })}
-            >
+            <Verdict $passes={passes}>
               {ratio.toFixed(1)}:1 {passes ? 'AA' : 'fails AA'}
-            </Text>
+            </Verdict>
           </Flex>
         ))}
       </Flex>
