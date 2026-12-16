@@ -14,6 +14,7 @@ describe('siteOf', () => {
     expect(siteOf('penpot.app')).toBe('penpot.app')
     expect(siteOf(' https://www.Penpot.app/pricing?x=1 ')).toBe('penpot.app')
     expect(siteOf('http://sub.penpot.app')).toBe('sub.penpot.app')
+    expect(siteOf('www.com')).toBe('www.com')
   })
 
   test('leaves out what is not a public host name', () => {

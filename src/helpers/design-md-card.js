@@ -9,11 +9,16 @@ const CARD_META =
 const withProtocol = value =>
   /^https?:\/\//i.test(value) ? value : `https://${value}`
 
+const withoutWww = hostname => {
+  const host = hostname.replace(/^www\./, '')
+  return host.includes('.') ? host : hostname
+}
+
 export const siteOf = value => {
   if (!value) return null
   try {
     const { hostname } = new URL(withProtocol(value.trim()))
-    const site = hostname.replace(/^www\./, '')
+    const site = withoutWww(hostname)
     return HOSTNAME.test(site) ? site : null
   } catch {
     return null
