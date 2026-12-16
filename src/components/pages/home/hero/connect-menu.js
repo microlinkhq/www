@@ -37,6 +37,7 @@ const ICON_SIZE = 16
 const ROW_ACTION = 'Set up'
 
 const POPOVER_ID = 'hero-connect-popover'
+export const FIRST_ITEM_SELECTOR = 'a, button'
 
 export const hideFailedLogo = event => {
   event.currentTarget.dataset.failed = 'true'
@@ -207,6 +208,19 @@ export const focusesPanel = open => Boolean(open)
 
 export const popoverControl = open => (open ? POPOVER_ID : undefined)
 
+export const MenuItems = ({ copied, copy }) => (
+  <>
+    <RowGrid>
+      {CONNECT_CLIENTS.map(client => (
+        <ClientRow key={client.id} client={client} />
+      ))}
+    </RowGrid>
+    {CONNECT_FOOTERS.map(footer => (
+      <MenuFooter key={footer.id} footer={footer} copied={copied} copy={copy} />
+    ))}
+  </>
+)
+
 export const copiedAnnouncement = copied => {
   const item = CONNECT_FOOTERS.find(
     footer => footer.copies && footer.id === copied
@@ -235,7 +249,7 @@ export const ConnectMenu = () => {
 
   useEffect(() => {
     if (focusesPanel(open)) {
-      popoverRef.current?.querySelector('a, button')?.focus()
+      popoverRef.current?.querySelector(FIRST_ITEM_SELECTOR)?.focus()
     }
   }, [open])
 
@@ -281,19 +295,7 @@ export const ConnectMenu = () => {
           role='dialog'
           aria-label='Connect Microlink to your agent'
         >
-          <RowGrid>
-            {CONNECT_CLIENTS.map(client => (
-              <ClientRow key={client.id} client={client} />
-            ))}
-          </RowGrid>
-          {CONNECT_FOOTERS.map(footer => (
-            <MenuFooter
-              key={footer.id}
-              footer={footer}
-              copied={copied}
-              copy={copy}
-            />
-          ))}
+          <MenuItems copied={copied} copy={copy} />
         </Popover>
       )}
       <span aria-live='polite' css={visuallyHiddenCss}>

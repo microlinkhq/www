@@ -6,42 +6,45 @@ const MANIFEST_URL =
   'https://raw.githubusercontent.com/microlinkhq/microlink/master/packages/integrations/integrations.json'
 const MANIFEST_VERSION = 1
 const DIST = path.resolve(__dirname, '../../../data/integrations.json')
+const CLIENT_FIELDS = ['id', 'label', 'path', 'copy']
 
-const isText = value => typeof value === 'string' && value.length > 0
+const isText = value => typeof value === 'string' && value.trim().length > 0
 
 const fail = reason => {
   throw new Error(`integrations.json from ${MANIFEST_URL}: ${reason}`)
 }
 
+const requireText = (value, name) => {
+  if (!isText(value)) fail(`${name} is missing`)
+}
+
+const requireList = (value, name) => {
+  if (!Array.isArray(value) || value.length === 0) fail(`${name} is empty`)
+  return value
+}
+
 const validateClient = (client, index) => {
-  ;['id', 'label', 'path', 'copy'].forEach(field => {
-    if (!isText(client?.[field])) fail(`clients[${index}].${field} is missing`)
-  })
+  CLIENT_FIELDS.forEach(field =>
+    requireText(client?.[field], `clients[${index}].${field}`)
+  )
   if (client.path !== `/integrations/${client.id}`) {
     fail(`clients[${index}].path is ${client.path}`)
   }
 }
 
+const validateCapability = (capability, index) =>
+  requireText(capability?.name, `listing.capabilities[${index}].name`)
+
 const validateManifest = manifest => {
   if (manifest?.version !== MANIFEST_VERSION) {
     fail(`version ${manifest?.version}, this site reads ${MANIFEST_VERSION}`)
   }
-  if (!isText(manifest.mcpServerUrl)) fail('mcpServerUrl is missing')
-  if (!isText(manifest.hub?.copy)) fail('hub.copy is missing')
-  if (!Array.isArray(manifest.clients) || manifest.clients.length === 0) {
-    fail('clients is empty')
-  }
-  manifest.clients.forEach(validateClient)
-  const { listing } = manifest
-  if (
-    !isText(listing?.oneLiner) ||
-    !isText(listing.intro) ||
-    !isText(listing.beforeConnecting) ||
-    !Array.isArray(listing.capabilities) ||
-    !Array.isArray(listing.dataAccess)
-  ) {
-    fail('listing is incomplete')
-  }
+  requireText(manifest.hub?.copy, 'hub.copy')
+  requireText(manifest.listing?.oneLiner, 'listing.oneLiner')
+  requireList(manifest.clients, 'clients').forEach(validateClient)
+  requireList(manifest.listing.capabilities, 'listing.capabilities').forEach(
+    validateCapability
+  )
   return manifest
 }
 
@@ -56,4 +59,5 @@ module.exports = () =>
 
 module.exports.dist = DIST
 module.exports.MANIFEST_URL = MANIFEST_URL
+module.exports.fetchManifest = fetchManifest
 module.exports.validateManifest = validateManifest

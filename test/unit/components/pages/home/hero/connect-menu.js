@@ -6,7 +6,9 @@ import { describe, expect, test } from 'vitest'
 import {
   ClientRow,
   ConnectMenu,
+  FIRST_ITEM_SELECTOR,
   MenuFooter,
+  MenuItems,
   blurClose,
   copiedAnnouncement,
   escapeClose,
@@ -179,6 +181,17 @@ describe('hero connect menu', () => {
     )
     expect(menu).toContain('target: event.relatedTarget')
     expect(menu).toContain("getAttribute('data-copy-fallback')")
+  })
+
+  test('opening the menu focuses the first client row, not a footer', () => {
+    const markup = renderMarkup(<MenuItems copied={null} copy={() => {}} />)
+    const firstAt = FIRST_ITEM_SELECTOR.split(', ')
+      .map(tag => markup.search(new RegExp(`<${tag}[\\s>]`)))
+      .filter(index => index > -1)
+      .reduce((first, index) => Math.min(first, index))
+    expect(markup.slice(firstAt)).toMatch(
+      /^<a [^>]*href="\/integrations\/claude"/
+    )
   })
 
   test('the trigger points at the popover only while it is open', () => {
