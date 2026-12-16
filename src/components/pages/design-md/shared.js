@@ -1,5 +1,6 @@
 import React from 'react'
 import { getContrast, readableColor } from 'polished'
+import { opaqueOver } from 'helpers/design-md'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -7,10 +8,16 @@ import Text from 'components/elements/Text'
 
 export const DARK_INK = '#000000'
 export const LIGHT_INK = '#FFFFFF'
+const PREVIEW_SURFACE = '#FFFFFF'
 
 export const inkOn = color => {
   try {
-    return readableColor(color, DARK_INK, LIGHT_INK, false)
+    return readableColor(
+      opaqueOver(color, PREVIEW_SURFACE),
+      DARK_INK,
+      LIGHT_INK,
+      false
+    )
   } catch {
     return DARK_INK
   }
@@ -21,13 +28,15 @@ export const toPx = value => `${value}px`
 export const plural = (count, singular, pluralForm = `${singular}s`) =>
   count === 1 ? singular : pluralForm
 
-const PREVIEW_SURFACE = '#FFFFFF'
 const MIN_GRAPHIC_CONTRAST = 3
 const ACCENT_ROLES = ['primary', 'accent', 'text', 'inverse']
 
 const isVisibleOnPreview = color => {
   try {
-    return getContrast(color, PREVIEW_SURFACE) >= MIN_GRAPHIC_CONTRAST
+    return (
+      getContrast(opaqueOver(color, PREVIEW_SURFACE), PREVIEW_SURFACE) >=
+      MIN_GRAPHIC_CONTRAST
+    )
   } catch {
     return false
   }

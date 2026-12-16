@@ -1,7 +1,7 @@
 import React from 'react'
 import { beforeEach, expect, test, vi } from 'vitest'
 
-import { renderMarkup } from '../../../../utils/render-markup'
+import { renderMarkup } from '../../../../../utils/render-markup'
 
 const state = vi.hoisted(() => ({ current: {} }))
 
@@ -10,7 +10,7 @@ vi.mock('components/hook/use-forced-error', () => ({
 }))
 
 vi.mock(
-  '../../../../../src/components/pages/design-md/hero/use-design-md-state',
+  '../../../../../../src/components/pages/design-md/hero/use-design-md-state',
   () => ({
     useDesignMdState: () => ({
       inputUrl: '',
@@ -34,7 +34,7 @@ vi.mock(
 )
 
 const { Hero } = await import(
-  '../../../../../src/components/pages/design-md/hero'
+  '../../../../../../src/components/pages/design-md/hero'
 )
 
 beforeEach(() => {

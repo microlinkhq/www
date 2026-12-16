@@ -1,7 +1,7 @@
 import { act, createElement } from 'react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
-import { createHeadlessRoot } from '../../../../utils/headless-root'
+import { createHeadlessRoot } from '../../../../../utils/headless-root'
 
 const mocks = vi.hoisted(() => ({
   query: {},
@@ -14,9 +14,12 @@ vi.mock('components/hook/use-query-state', async () => {
   return {
     useQueryState: () => {
       const [query, setQuery] = useState(mocks.query)
-      const update = next => {
-        mocks.setQuery(next)
-        setQuery(previous => ({ ...previous, ...next }))
+      const update = (...args) => {
+        mocks.setQuery(...args)
+        const [next, options] = args
+        setQuery(previous =>
+          options?.replace ? next : { ...previous, ...next }
+        )
       }
       return [query, update]
     }
@@ -33,7 +36,7 @@ vi.mock('helpers/get-brand', async importOriginal => ({
 }))
 
 const { useDesignMdState } = await import(
-  '../../../../../src/components/pages/design-md/hero/use-design-md-state'
+  '../../../../../../src/components/pages/design-md/hero/use-design-md-state'
 )
 
 const deferred = () => {
@@ -205,6 +208,48 @@ test('going back to a URL with a domain loads it in its scheme', async () => {
   expect(mocks.fetchBrand).toHaveBeenLastCalledWith('https://acme.com', {
     colorScheme: 'dark'
   })
+})
+
+test('going back syncs the query, so the scheme control matches the result', async () => {
+  await renderHook()
+  mocks.fetchBrand.mockResolvedValue({})
+  await act(async () => view.submit('acme.com'))
+  await act(async () => view.changeColorScheme('dark'))
+  expect(view.colorScheme).toBe('dark')
+  vi.stubGlobal('window', { ...window, location: { search: '?url=acme.com' } })
+  await act(async () => popstate())
+  expect(mocks.setQuery).toHaveBeenLastCalledWith(
+    { url: 'acme.com' },
+    { replace: true, navigate: false }
+  )
+  expect(view.colorScheme).toBe('light')
+})
+
+test('going back to a malformed domain drops the pending request', async () => {
+  await renderHook()
+  const pending = deferred()
+  mocks.fetchBrand.mockReturnValueOnce(pending.promise)
+  await act(async () => view.submit('acme.com'))
+  expect(view.isLoading).toBe(true)
+  vi.stubGlobal('window', { ...window, location: { search: '?url=nodot' } })
+  await act(async () => popstate())
+  expect(view.isLoading).toBe(false)
+  expect(view.inputError).toBe('Enter a valid URL format.')
+  await act(async () => pending.resolve({ name: 'acme' }))
+  expect(view.result).toBe(null)
+})
+
+test('re-picking the shown example restores the input and clears its error', async () => {
+  await renderHook()
+  mocks.fetchBrand.mockResolvedValue({})
+  await act(async () => view.pickExample('stripe.com'))
+  await act(async () => view.setInputUrl('nodot'))
+  await act(async () => view.submit('nodot'))
+  expect(view.inputError).toBe('Enter a valid URL format.')
+  await act(async () => view.pickExample('stripe.com'))
+  expect(view.inputUrl).toBe('stripe.com')
+  expect(view.inputError).toBe('')
+  expect(mocks.fetchBrand).toHaveBeenCalledTimes(1)
 })
 
 test('picking the example already shown does not ask again', async () => {

@@ -5,7 +5,8 @@ import {
   motionTokensOf,
   paletteOf,
   roundedTokensOf,
-  spacingTokensOf
+  spacingTokensOf,
+  typographyTokensOf
 } from 'helpers/design-md-tokens'
 
 test('a zero radius is not a step of the scale', () => {
@@ -104,4 +105,21 @@ test('a palette entry needs both its hex and its share', () => {
     { hex: '#111111', usage: 0.5 },
     { hex: '#333333', usage: 0 }
   ])
+})
+
+test('a zero font size is not a type level', () => {
+  expect(
+    typographyTokensOf({
+      body: { size: 0, lineHeight: 20, letterSpacing: 1 },
+      h1: { size: 32, lineHeight: 40 }
+    })
+  ).toEqual({ 'headline-lg': { fontSize: '32px', lineHeight: 1.25 } })
+})
+
+test('a hover or focus state keeps its shadow', () => {
+  const tokens = componentTokensOf(
+    { input: { background: '#FFFFFF', focus: { shadow: '0 0 0 2px blue' } } },
+    {}
+  )
+  expect(tokens['input-focus']).toEqual({ shadow: '0 0 0 2px blue' })
 })

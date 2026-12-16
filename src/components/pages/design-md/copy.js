@@ -14,7 +14,7 @@ export const CopyButton = ({ value, label = value, ...props }) => {
       type='button'
       title={`Copy ${label}`}
       aria-label={`Copy ${label}`}
-      onClick={() => copy(value)}
+      onClick={() => copy(value, label)}
       css={theme({
         m: 0,
         p: 0,

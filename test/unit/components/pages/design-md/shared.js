@@ -56,3 +56,11 @@ test('the canvas paints the brand background and text', () => {
   expect(html).toContain('color:#EDEDED')
   expect(renderMarkup(<Canvas brand={{}} />)).toContain('background:#FFFFFF')
 })
+
+test('a nearly transparent color reads as the white it shows over', () => {
+  expect(inkOn('#00000008')).toBe(DARK_INK)
+  expect(inkOn('#000000')).toBe(LIGHT_INK)
+  expect(
+    accentOf({ colors: { primary: '#00000008', accent: '#635BFF' } })
+  ).toBe('#635BFF')
+})

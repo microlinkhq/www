@@ -42,7 +42,7 @@ export const fontStackOf = (fonts, family) => {
   return [...new Set(families)].map(quote).join(', ')
 }
 
-const loadFace = (family, file) => {
+const loadFace = (family, file, registry) => {
   const face = new window.FontFace(
     previewFamilyOf(family),
     `url("${file.url}")`,
@@ -51,17 +51,14 @@ const loadFace = (family, file) => {
       style: file.style ?? 'normal'
     }
   )
-  return face.load().then(loaded => {
-    document.fonts.add(loaded)
-    return loaded
-  })
+  return face.load().then(registry.add)
 }
 
-const loadFont = async font => {
+const loadFont = async (font, registry) => {
   const files = (font.files ?? []).filter(file => file.url)
   if (files.length === 0) return FONT_STATUS.system
   const results = await Promise.allSettled(
-    files.map(file => loadFace(font.family, file))
+    files.map(file => loadFace(font.family, file, registry))
   )
   return results.some(result => result.status === 'fulfilled')
     ? FONT_STATUS.loaded
@@ -74,17 +71,26 @@ export const useBrandFonts = fonts => {
   useEffect(() => {
     if (typeof window === 'undefined' || !window.FontFace) return undefined
     let cancelled = false
+    const registered = []
+    const registry = {
+      add: face => {
+        if (cancelled) return
+        document.fonts.add(face)
+        registered.push(face)
+      }
+    }
     setStatus(
       Object.fromEntries(fonts.map(font => [font.family, FONT_STATUS.loading]))
     )
     for (const font of fonts) {
-      loadFont(font).then(result => {
+      loadFont(font, registry).then(result => {
         if (cancelled) return
         setStatus(previous => ({ ...previous, [font.family]: result }))
       })
     }
     return () => {
       cancelled = true
+      for (const face of registered) document.fonts.delete(face)
     }
   }, [fonts])
 

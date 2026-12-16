@@ -4,6 +4,7 @@ import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import { Canvas, Missing, Mono, Section, toPx } from './shared'
+import { isPresent } from 'helpers/design-md-tokens'
 import { fontStackOf } from './use-brand-fonts'
 
 const FALLBACK_BODY_SIZE = 16
@@ -178,7 +179,7 @@ const NavSample = ({ token, brand }) => (
         borderBottomColor: 'black10'
       })}
       style={{
-        height: toPx(token.height),
+        height: isPresent(token.height) ? toPx(token.height) : undefined,
         background: token.background ?? brand.colors?.background
       }}
     >
@@ -205,8 +206,13 @@ const NavSample = ({ token, brand }) => (
       </Flex>
     </Flex>
     <Caption>
-      nav · {toPx(token.height)}
-      {token.sticky ? ' · sticky' : ''}
+      {[
+        'nav',
+        isPresent(token.height) && toPx(token.height),
+        token.sticky && 'sticky'
+      ]
+        .filter(Boolean)
+        .join(' · ')}
     </Caption>
   </Box>
 )

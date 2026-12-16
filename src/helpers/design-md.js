@@ -1,4 +1,4 @@
-import { getContrast } from 'polished'
+import { getContrast, parseToRgb, rgb } from 'polished'
 import { stringify } from 'yaml'
 import { designTokensOf, fontsOf, paletteOf } from './design-md-tokens'
 
@@ -21,9 +21,25 @@ export const brandNameOf = url => {
 
 export const hostnameOf = url => new URL(url).hostname.replace(/^www\./, '')
 
+const OPAQUE = 1
+
+export const opaqueOver = (color, backdrop) => {
+  const { red, green, blue, alpha = OPAQUE } = parseToRgb(color)
+  if (alpha === OPAQUE) return color
+  const base = parseToRgb(backdrop)
+  const blend = (channel, baseChannel) =>
+    Math.round(channel * alpha + baseChannel * (OPAQUE - alpha))
+  return rgb(
+    blend(red, base.red),
+    blend(green, base.green),
+    blend(blue, base.blue)
+  )
+}
+
 const contrastOf = (foreground, background) => {
   try {
-    return getContrast(foreground, background)
+    if ((parseToRgb(background).alpha ?? OPAQUE) !== OPAQUE) return undefined
+    return getContrast(opaqueOver(foreground, background), background)
   } catch {
     return undefined
   }
@@ -205,7 +221,8 @@ export const brandToDesignMd = (brand, url) => {
   })
   const sections = [
     overviewOf(brand, { name, url, fonts }),
-    tokens.colors && colorsOf(tokens, brand),
+    (tokens.colors || paletteOf(brand.colors).length) &&
+      colorsOf(tokens, brand),
     (tokens.typography || fonts.length) && typographyOf(tokens, fonts),
     (tokens.spacing || brand.layout?.breakpoints?.length) &&
       layoutOf(tokens, brand),

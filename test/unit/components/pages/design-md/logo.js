@@ -2,6 +2,7 @@ import React from 'react'
 import { expect, test } from 'vitest'
 
 import { renderMarkup, textOf } from '../../../../utils/render-markup'
+import { renderStyles } from '../../../../utils/render-styles'
 import { Logo } from '../../../../../src/components/pages/design-md/logo'
 
 test('each variant names its type and size when the size is known', () => {
@@ -43,4 +44,13 @@ test('a variant with no url counts as not found', () => {
   )
   expect(text).toContain('1 of 3')
   expect(text).toContain('Not found: wordmark, dark.')
+})
+
+test('the light and dark tiles wrap instead of clipping on a narrow screen', () => {
+  const { css } = renderStyles(
+    <Logo brand={{ logo: { icon: { url: 'icon.png', type: 'png' } } }} />
+  )
+  expect(css).toMatch(/flex-wrap:\s*wrap/)
+  expect(css).toMatch(/flex:\s*1 1 120px/)
+  expect(css).not.toMatch(/min-width:\s*120px/)
 })

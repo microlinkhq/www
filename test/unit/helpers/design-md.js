@@ -6,6 +6,7 @@ import {
   brandToDesignMd,
   contrastChecksOf,
   hostnameOf,
+  opaqueOver,
   shareOf
 } from 'helpers/design-md'
 import stripe from '../../utils/fixtures/brand/stripe.com.json'
@@ -296,5 +297,35 @@ describe('brandNameOf', () => {
     expect(brandNameOf('https://www.stripe.com/pricing')).toBe('Stripe')
     expect(brandNameOf('https://linear.app')).toBe('Linear')
     expect(hostnameOf('https://www.stripe.com/pricing')).toBe('stripe.com')
+  })
+})
+
+describe('translucent colors', () => {
+  test('a translucent color blends over its backdrop', () => {
+    expect(opaqueOver('#00000080', '#FFFFFF')).toBe('#808080')
+    expect(opaqueOver('#123456', '#FFFFFF')).toBe('#123456')
+  })
+
+  test('a faint text color fails contrast instead of passing as opaque', () => {
+    const [check] = contrastChecksOf({
+      colors: { text: '#00000010', background: '#FFFFFF' }
+    })
+    expect(check.passes).toBe(false)
+    expect(check.ratio).toBeLessThan(2)
+  })
+
+  test('a translucent background has no known backdrop, so it is not checked', () => {
+    expect(
+      contrastChecksOf({ colors: { text: '#000000', background: '#FFFFFF80' } })
+    ).toEqual([])
+  })
+
+  test('a palette with no semantic roles still gets a Colors section', () => {
+    const markdown = brandToDesignMd(
+      { colors: { palette: [{ hex: '#123456', usage: 1 }] } },
+      'https://acme.com'
+    )
+    expect(markdown).toContain('## Colors')
+    expect(markdown).toContain('- #123456: 100%')
   })
 })

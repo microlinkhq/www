@@ -31,7 +31,7 @@ const round = (value, decimals) => Number(value.toFixed(decimals))
 
 const px = value => `${round(value, LINE_HEIGHT_DECIMALS)}px`
 
-const isPresent = value => value !== null && value !== undefined
+export const isPresent = value => value !== null && value !== undefined
 
 const compact = object =>
   Object.fromEntries(
@@ -68,7 +68,7 @@ const typeTokenOf = style =>
   })
 
 export const typeLevelsOf = scale =>
-  TYPE_LEVELS.filter(([level]) => isPresent(scale?.[level]?.size))
+  TYPE_LEVELS.filter(([level]) => scale?.[level]?.size > 0)
 
 export const fontsOf = typography =>
   (typography?.fonts ?? []).filter(font => font.family)
@@ -151,7 +151,8 @@ const stateTokenOf = (state, colors) =>
     backgroundColor: referenceOf(state?.background, colors),
     textColor: referenceOf(state?.color, colors),
     borderColor: referenceOf(state?.borderColor, colors),
-    outline: state?.outline
+    outline: state?.outline,
+    shadow: state?.shadow
   })
 
 const withStates = (name, component, colors) => [

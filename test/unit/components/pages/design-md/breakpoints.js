@@ -54,7 +54,10 @@ test('lists the breakpoints no tier took', () => {
     value => !tiers.has(value)
   )
   expect(html).toContain(`${others.length} more media queries the page uses`)
-  expect(html).toContain('aria-label="Copy breakpoint 1024px"')
+  expect(others.length).toBeGreaterThan(0)
+  for (const value of others) {
+    expect(html).toContain(`aria-label="Copy breakpoint ${value}px"`)
+  }
 })
 
 test('renders nothing when the page declares no breakpoints or width', () => {

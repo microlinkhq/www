@@ -59,13 +59,15 @@ describe.each(Object.entries(BRANDS))('%s', (_, brand) => {
   test('writes a DESIGN.md with no null in it', () => {
     const markdown = brandToDesignMd(brand, 'https://acme.com')
     expect(markdown).toContain('# Acme')
-    expect(markdown).not.toMatch(/\bnull\b|\bundefined\b|NaN/)
+    expect(markdown).not.toMatch(/null|undefined|NaN|Infinity/)
   })
 
   test.each(VIEWS)('renders the %s view', view => {
     query.current = { view }
     const html = renderMarkup(<Results brand={brand} url='https://acme.com' />)
     expect(html).toContain(`id="design-md-panel-${view}"`)
-    if (view !== 'json') expect(html).not.toMatch(/\bnull\b|undefined|NaN/)
+    if (view !== 'json') {
+      expect(html).not.toMatch(/null|undefined|NaN|Infinity/)
+    }
   })
 })

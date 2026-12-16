@@ -66,6 +66,7 @@ let root
 let status
 const loads = {}
 const added = []
+const deleted = []
 
 class FakeFontFace {
   constructor (family, source, descriptors) {
@@ -90,7 +91,12 @@ const Probe = ({ fonts }) => {
 const mount = async (fonts, window = { FontFace: FakeFontFace }) => {
   root = createHeadlessRoot({
     window,
-    document: { fonts: { add: face => added.push(face) } }
+    document: {
+      fonts: {
+        add: face => added.push(face),
+        delete: face => deleted.push(face)
+      }
+    }
   })
   await act(async () => root.render(createElement(Probe, { fonts })))
 }
@@ -101,6 +107,7 @@ afterEach(async () => {
   root = undefined
   vi.unstubAllGlobals()
   added.length = 0
+  deleted.length = 0
   for (const url of Object.keys(loads)) delete loads[url]
 })
 
@@ -150,4 +157,19 @@ test('a late answer for the previous brand never overwrites the new one', async 
 test('a browser without FontFace reports nothing', async () => {
   await mount([{ family: 'Inter', files: [{ url: 'a.woff2' }] }], {})
   expect(status).toEqual({})
+})
+
+test('a new brand retires the faces of the last one, including late ones', async () => {
+  const old = [
+    { family: 'Inter', files: [{ url: 'early.woff2' }, { url: 'late.woff2' }] }
+  ]
+  await mount(old)
+  await act(async () => loads['early.woff2'].resolve())
+  expect(added).toHaveLength(1)
+  await act(async () =>
+    root.render(createElement(Probe, { fonts: [{ family: 'Arial' }] }))
+  )
+  expect(deleted).toEqual(added)
+  await act(async () => loads['late.woff2'].resolve())
+  expect(added).toHaveLength(1)
 })

@@ -74,17 +74,17 @@ export const useDesignMdState = () => {
 
   const loadFromQuery = useCallback(
     (url, scheme) => {
+      requestIdRef.current += 1
+      setIsLoading(false)
       if (url) {
         fetchSite(url, { syncQuery: false, colorScheme: scheme })
         return
       }
-      requestIdRef.current += 1
       setInputUrl('')
       setCurrentUrl('')
       setResult(null)
       setError(null)
       setInputError('')
-      setIsLoading(false)
       lastSubmittedRef.current = ''
     },
     [fetchSite]
@@ -99,11 +99,12 @@ export const useDesignMdState = () => {
   useEffect(() => {
     const onPopState = () => {
       const params = new URLSearchParams(window.location.search)
+      setQuery(Object.fromEntries(params), { replace: true, navigate: false })
       loadFromQuery(params.get('url'), colorSchemeOf(params.get('colorScheme')))
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
-  }, [loadFromQuery])
+  }, [loadFromQuery, setQuery])
 
   const handleBlur = useCallback(event => {
     if (skipBlurRef.current) {
@@ -118,9 +119,15 @@ export const useDesignMdState = () => {
 
   const submit = useCallback(
     value => {
+      const trimmedValue = value.trim()
       const isShowingIt =
-        result && lastSubmittedRef.current === prependHttp(value.trim())
-      if (!isShowingIt) fetchSite(value)
+        result && lastSubmittedRef.current === prependHttp(trimmedValue)
+      if (!isShowingIt) {
+        fetchSite(value)
+        return
+      }
+      setInputUrl(trimmedValue)
+      setInputError('')
     },
     [fetchSite, result]
   )

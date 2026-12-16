@@ -1,4 +1,5 @@
 import React from 'react'
+import styled from 'styled-components'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -7,6 +8,7 @@ import { CopyButton } from './copy'
 
 const MAX_TILE_HEIGHT = 64
 const MAX_TILE_WIDTH = 200
+const MIN_TILE_WIDTH = 120
 const VARIANTS = [
   ['icon', 'Icon'],
   ['wordmark', 'Wordmark'],
@@ -24,22 +26,25 @@ const sizeLabel = media =>
     .filter(Boolean)
     .join(' · ')
 
+const TileButton = styled(CopyButton)`
+  ${theme({
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    p: 3,
+    border: 1,
+    borderColor: 'black10',
+    flex: `1 1 ${MIN_TILE_WIDTH}px`,
+    height: `${MAX_TILE_HEIGHT + 32}px`
+  })}
+`
+
+const TileRow = styled(Flex)`
+  ${theme({ borderRadius: 3, overflow: 'hidden', flexWrap: 'wrap' })}
+`
+
 const Tile = ({ background, media, label }) => (
-  <CopyButton
-    value={media.url}
-    label={`${label} URL`}
-    css={theme({
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      p: 3,
-      border: 1,
-      borderColor: 'black10',
-      minWidth: '120px',
-      height: `${MAX_TILE_HEIGHT + 32}px`
-    })}
-    style={{ background }}
-  >
+  <TileButton value={media.url} label={`${label} URL`} style={{ background }}>
     <Box
       as='img'
       src={media.url}
@@ -51,12 +56,12 @@ const Tile = ({ background, media, label }) => (
         objectFit: 'contain'
       })}
     />
-  </CopyButton>
+  </TileButton>
 )
 
 const LogoTile = ({ label, media }) => (
   <Flex css={theme({ flexDirection: 'column', gap: 1, minWidth: 0 })}>
-    <Flex css={theme({ borderRadius: 3, overflow: 'hidden' })}>
+    <TileRow>
       <Tile
         background={LIGHT_TILE}
         media={media}
@@ -67,7 +72,7 @@ const LogoTile = ({ label, media }) => (
         media={media}
         label={`${label} logo on dark`}
       />
-    </Flex>
+    </TileRow>
     <Mono>
       {label.toLowerCase()} · {sizeLabel(media)}
     </Mono>

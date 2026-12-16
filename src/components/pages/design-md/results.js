@@ -122,8 +122,8 @@ const Preview = ({ brand, name, fontStatus }) => (
 export const Results = ({ brand, url }) => {
   const [query, setQuery] = useQueryState()
   const [ClipboardComponent, toClipboard] = useClipboard()
-  const copyValue = value =>
-    toClipboard({ copy: value, text: `Copied ${value}` })
+  const copyValue = (value, label) =>
+    toClipboard({ copy: value, text: `Copied ${label}` })
   const view = VIEWS.some(option => option.value === query.view)
     ? query.view
     : 'preview'

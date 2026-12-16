@@ -166,3 +166,12 @@ test('a wordmark with no url falls back to the name, one with no height to 28px'
     /<img src="mark.svg" alt="" height="28"/
   )
 })
+
+test('a nav with no measured height shows no height', () => {
+  const navWith = nav =>
+    renderStyles(<Components brand={{ ...BRAND, components: { nav } }} />).html
+  const unmeasured = navWith({ height: null, sticky: true })
+  expect(textOf(unmeasured)).toContain('nav · sticky')
+  expect(unmeasured).not.toMatch(/nullpx|height:\s*null/)
+  expect(textOf(navWith({ height: 60 }))).toContain('nav · 60px')
+})
