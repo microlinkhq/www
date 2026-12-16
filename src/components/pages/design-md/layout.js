@@ -5,6 +5,7 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import { roundedTokensOf, spacingTokensOf } from 'helpers/design-md-tokens'
 import { accentOf, Missing, Mono, Section, toPx } from './shared'
+import { CopyButton } from './copy'
 
 const RADIUS_BOX = 48
 const FULL_RADIUS = 9999
@@ -44,7 +45,9 @@ const Radius = ({ brand }) => {
                   gap: 1
                 })}
               >
-                <Box
+                <CopyButton
+                  value={token === 'full' ? toPx(FULL_RADIUS) : value}
+                  label={`radius ${token}`}
                   css={theme({ border: 2, bg: 'white' })}
                   style={{
                     borderColor: accent,
@@ -137,9 +140,10 @@ const Shadows = ({ brand }) => {
         : (
           <Flex css={theme({ gap: 3, flexWrap: 'wrap' })}>
             {shadows.map(shadow => (
-              <Box
+              <CopyButton
                 key={shadow}
-                title={shadow}
+                value={`box-shadow: ${shadow};`}
+                label={shadow}
                 css={theme({ width: '96px', height: '64px', borderRadius: 3 })}
                 style={{
                   boxShadow: shadow,

@@ -9,6 +9,7 @@ import { useQueryState } from 'components/hook/use-query-state'
 import { brandToDesignMd, brandNameOf, hostnameOf } from 'helpers/design-md'
 import { colorTokensOf, typographyTokensOf } from 'helpers/design-md-tokens'
 import { Colors } from './colors'
+import { CopyProvider } from './copy'
 import { Components } from './components'
 import { Layout } from './layout'
 import { Logo } from './logo'
@@ -119,6 +120,8 @@ const Preview = ({ brand, name, fontStatus }) => (
 export const Results = ({ brand, url }) => {
   const [query, setQuery] = useQueryState()
   const [ClipboardComponent, toClipboard] = useClipboard()
+  const copyValue = value =>
+    toClipboard({ copy: value, text: `Copied ${value}` })
   const view = VIEWS.some(option => option.value === query.view)
     ? query.view
     : 'preview'
@@ -201,7 +204,9 @@ export const Results = ({ brand, url }) => {
       >
         <Box css={theme({ minWidth: 0 })}>
           {view === 'preview' && (
-            <Preview brand={brand} name={name} fontStatus={fontStatus} />
+            <CopyProvider value={copyValue}>
+              <Preview brand={brand} name={name} fontStatus={fontStatus} />
+            </CopyProvider>
           )}
           {view === 'design-md' && <Source code={markdown} label='DESIGN.md' />}
           {view === 'json' && <Source code={json} label='Brand API response' />}

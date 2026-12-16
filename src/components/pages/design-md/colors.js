@@ -5,6 +5,7 @@ import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { colorTokensOf } from 'helpers/design-md-tokens'
 import { inkOn, Missing, Mono, Section, LinkButton } from './shared'
+import { CopyButton } from './copy'
 
 const PERCENT = 100
 const MIN_BAR_SHARE = 0.01
@@ -27,9 +28,11 @@ const shareLabel = usage => {
 }
 
 const RoleSwatch = ({ token, value, wide }) => (
-  <Flex
-    title={`${token} ${value}`}
+  <CopyButton
+    value={value}
+    label={`${token} ${value}`}
     css={theme({
+      display: 'flex',
       flexDirection: 'column',
       justifyContent: 'flex-end',
       minWidth: 0,
@@ -61,7 +64,7 @@ const RoleSwatch = ({ token, value, wide }) => (
     >
       {ROLE_FIELDS[token]}
     </Text>
-  </Flex>
+  </CopyButton>
 )
 
 const RoleStrip = ({ tokens }) => (
@@ -112,21 +115,26 @@ const PaletteBar = ({ palette }) => (
       })}
     >
       {palette.map(({ hex, usage }) => (
-        <Flex as='li' key={hex} css={theme({ alignItems: 'center', gap: 1 })}>
-          <Box
-            css={theme({
-              width: '12px',
-              height: '12px',
-              borderRadius: 1,
-              border: 1,
-              borderColor: 'black10'
-            })}
-            style={{ background: hex }}
-          />
-          <Mono>
-            {hex} {shareLabel(usage)}
-          </Mono>
-        </Flex>
+        <li key={hex}>
+          <CopyButton
+            value={hex}
+            css={theme({ display: 'flex', alignItems: 'center', gap: 1 })}
+          >
+            <Box
+              css={theme({
+                width: '12px',
+                height: '12px',
+                borderRadius: 1,
+                border: 1,
+                borderColor: 'black10'
+              })}
+              style={{ background: hex }}
+            />
+            <Mono>
+              {hex} {shareLabel(usage)}
+            </Mono>
+          </CopyButton>
+        </li>
       ))}
     </Flex>
   </Box>
@@ -162,36 +170,43 @@ const Variables = ({ variables }) => {
           })}
         >
           {entries.map(([name, value]) => (
-            <Flex
-              as='li'
-              key={name}
-              css={theme({ alignItems: 'center', gap: 2, minWidth: 0 })}
-            >
-              <Box
+            <Box as='li' key={name} css={theme({ minWidth: 0 })}>
+              <CopyButton
+                value={`${name}: ${value}`}
                 css={theme({
-                  width: '12px',
-                  height: '12px',
-                  borderRadius: 1,
-                  border: 1,
-                  borderColor: 'black10',
-                  flexShrink: 0
-                })}
-                style={{ background: value }}
-              />
-              <Mono
-                title={name}
-                css={theme({
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  whiteSpace: 'nowrap',
-                  fontFamily: 'mono',
-                  fontSize: 0,
-                  color: 'black60'
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 2,
+                  minWidth: 0,
+                  maxWidth: '100%'
                 })}
               >
-                {name} {value}
-              </Mono>
-            </Flex>
+                <Box
+                  css={theme({
+                    width: '12px',
+                    height: '12px',
+                    borderRadius: 1,
+                    border: 1,
+                    borderColor: 'black10',
+                    flexShrink: 0
+                  })}
+                  style={{ background: value }}
+                />
+                <Mono
+                  title={name}
+                  css={theme({
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                    fontFamily: 'mono',
+                    fontSize: 0,
+                    color: 'black60'
+                  })}
+                >
+                  {name} {value}
+                </Mono>
+              </CopyButton>
+            </Box>
           ))}
         </Box>
       )}

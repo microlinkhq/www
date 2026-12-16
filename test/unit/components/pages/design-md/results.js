@@ -83,3 +83,21 @@ test('falls back to the preview for an unknown view', () => {
   query.current = { view: 'nope' }
   expect(render('https://stripe.com')).toContain('id="design-md-panel-preview"')
 })
+
+test('every preview box is a button that copies its value', () => {
+  const html = render('https://stripe.com')
+  for (const label of [
+    'Copy primary #533AFD',
+    'Copy #FFFFFF',
+    'Copy Icon logo on light URL',
+    'Copy radius md',
+    'Copy radius full'
+  ]) {
+    expect(html).toMatch(new RegExp(`<button[^>]*aria-label="${label}"`))
+  }
+  for (const shadow of stripe.layout.shadows) {
+    expect(html).toContain(
+      `aria-label="Copy ${shadow.replaceAll('"', '&quot;')}"`
+    )
+  }
+})

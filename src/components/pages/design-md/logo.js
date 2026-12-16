@@ -3,6 +3,7 @@ import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import { Missing, Mono, Section } from './shared'
+import { CopyButton } from './copy'
 
 const MAX_TILE_HEIGHT = 64
 const MAX_TILE_WIDTH = 200
@@ -24,8 +25,11 @@ const sizeLabel = media =>
     .join(' · ')
 
 const Tile = ({ background, media, label }) => (
-  <Flex
+  <CopyButton
+    value={media.url}
+    label={`${label} URL`}
     css={theme({
+      display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
       p: 3,
@@ -47,7 +51,7 @@ const Tile = ({ background, media, label }) => (
         objectFit: 'contain'
       })}
     />
-  </Flex>
+  </CopyButton>
 )
 
 const LogoTile = ({ label, media }) => (
