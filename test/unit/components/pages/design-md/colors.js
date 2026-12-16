@@ -19,7 +19,33 @@ test('counts only the variables that hold a hex color', () => {
       />
     )
   )
-  expect(text).toContain('Show the 1 color variable declared by the page')
+  expect(text).toContain('The 1 color variable declared by the page')
   expect(text).toContain('1 role')
   expect(text).not.toContain('1 roles')
+})
+
+test('the first role swatch spans two columns', () => {
+  const html = renderMarkup(
+    <Colors brand={{ colors: { primary: '#123456', background: '#FFFFFF' } }} />
+  )
+  expect(html.match(/grid-column:span 2/g)).toHaveLength(1)
+})
+
+test('leaves the variables out when none holds a hex color', () => {
+  const text = textOf(
+    renderMarkup(
+      <Colors
+        brand={{
+          colors: { primary: '#123456', variables: { '--gap': '8px' } }
+        }}
+      />
+    )
+  )
+  expect(text).not.toContain('color variable')
+})
+
+test('says so when no colors were read', () => {
+  expect(textOf(renderMarkup(<Colors brand={{}} />))).toContain(
+    'No colors were read from this page.'
+  )
 })

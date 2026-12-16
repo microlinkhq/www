@@ -70,3 +70,20 @@ test('says media query for a single one', () => {
     )
   ).toContain('1 more media query the page uses')
 })
+
+test('each tier copies its media query, and xs runs up to the first tier', () => {
+  const html = renderMarkup(
+    <Breakpoints brand={{ layout: { breakpoints: [500], maxWidth: 1200 } }} />
+  )
+  expect(html).toContain('&lt;500px')
+  expect(html).toContain('≥500px')
+  expect(html).toContain('content stops growing at 1200px')
+})
+
+test('xs has no width when no tier was matched', () => {
+  const html = renderMarkup(
+    <Breakpoints brand={{ layout: { maxWidth: 1200 } }} />
+  )
+  expect(html).not.toContain('&lt;')
+  expect(html).not.toContain('≥')
+})

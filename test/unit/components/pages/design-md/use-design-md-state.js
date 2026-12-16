@@ -140,7 +140,7 @@ test('submitting writes the domain to the URL and asks in the chosen scheme', as
   expect(view.currentUrl).toBe('acme.com')
 })
 
-test('the URL a submit writes does not load the site a second time', async () => {
+test('the URL loads once on mount, not again on every query change', async () => {
   await renderHook()
   mocks.fetchBrand.mockResolvedValue({})
   await act(async () => view.fetchSite('acme.com'))

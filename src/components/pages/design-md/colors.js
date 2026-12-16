@@ -1,11 +1,11 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { COLOR_ROLES, colorTokensOf } from 'helpers/design-md-tokens'
 import { shareOf } from 'helpers/design-md'
-import { inkOn, Missing, Mono, plural, Section, LinkButton } from './shared'
+import { inkOn, Missing, Mono, plural, Section } from './shared'
 import { CopyButton } from './copy'
 
 const MIN_BAR_SHARE = 0.01
@@ -132,72 +132,68 @@ const colorVariablesOf = variables =>
   Object.entries(variables ?? {}).filter(([, value]) => HEX_VALUE.test(value))
 
 const Variables = ({ variables }) => {
-  const [expanded, setExpanded] = useState(false)
   const entries = colorVariablesOf(variables)
   if (entries.length === 0) return null
   return (
-    <Box css={theme({ pt: 3 })}>
-      <LinkButton
-        aria-expanded={expanded}
-        onClick={() => setExpanded(value => !value)}
-        css={theme({ pb: 2, fontSize: 0 })}
+    <Box as='details' css={theme({ pt: 3 })}>
+      <Text
+        as='summary'
+        css={theme({ pb: 2, fontSize: 0, color: 'link', cursor: 'pointer' })}
       >
-        {expanded ? 'Hide' : 'Show'} the {entries.length}{' '}
-        {plural(entries.length, 'color variable')} declared by the page
-      </LinkButton>
-      {expanded && (
-        <Box
-          as='ul'
-          css={theme({
-            display: 'grid',
-            gridTemplateColumns: ['1fr', '1fr 1fr'],
-            gap: 1,
-            m: 0,
-            p: 0,
-            listStyle: 'none'
-          })}
-        >
-          {entries.map(([name, value]) => (
-            <Box as='li' key={name} css={theme({ minWidth: 0 })}>
-              <CopyButton
-                value={`${name}: ${value}`}
+        The {entries.length} {plural(entries.length, 'color variable')} declared
+        by the page
+      </Text>
+      <Box
+        as='ul'
+        css={theme({
+          display: 'grid',
+          gridTemplateColumns: ['1fr', '1fr 1fr'],
+          gap: 1,
+          m: 0,
+          p: 0,
+          listStyle: 'none'
+        })}
+      >
+        {entries.map(([name, value]) => (
+          <Box as='li' key={name} css={theme({ minWidth: 0 })}>
+            <CopyButton
+              value={`${name}: ${value}`}
+              css={theme({
+                display: 'flex',
+                alignItems: 'center',
+                gap: 2,
+                minWidth: 0,
+                maxWidth: '100%'
+              })}
+            >
+              <Box
                 css={theme({
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 2,
-                  minWidth: 0,
-                  maxWidth: '100%'
+                  width: '12px',
+                  height: '12px',
+                  borderRadius: 1,
+                  border: 1,
+                  borderColor: 'black10',
+                  flexShrink: 0
+                })}
+                style={{ background: value }}
+              />
+              <Mono
+                title={name}
+                css={theme({
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                  fontFamily: 'mono',
+                  fontSize: 0,
+                  color: 'black60'
                 })}
               >
-                <Box
-                  css={theme({
-                    width: '12px',
-                    height: '12px',
-                    borderRadius: 1,
-                    border: 1,
-                    borderColor: 'black10',
-                    flexShrink: 0
-                  })}
-                  style={{ background: value }}
-                />
-                <Mono
-                  title={name}
-                  css={theme({
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    whiteSpace: 'nowrap',
-                    fontFamily: 'mono',
-                    fontSize: 0,
-                    color: 'black60'
-                  })}
-                >
-                  {name} {value}
-                </Mono>
-              </CopyButton>
-            </Box>
-          ))}
-        </Box>
-      )}
+                {name} {value}
+              </Mono>
+            </CopyButton>
+          </Box>
+        ))}
+      </Box>
     </Box>
   )
 }
