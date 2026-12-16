@@ -87,8 +87,8 @@ test('a superseded request never replaces the newer result or clears its spinner
     .mockReturnValueOnce(second.promise)
 
   await act(async () => {
-    view.fetchSite('first.com')
-    view.fetchSite('second.com')
+    view.submit('first.com')
+    view.submit('second.com')
   })
   await act(async () => first.resolve({ name: 'first' }))
   expect(view.isLoading).toBe(true)
@@ -110,8 +110,8 @@ test('a superseded failure never shows its error', async () => {
     .mockResolvedValueOnce({ name: 'second' })
 
   await act(async () => {
-    view.fetchSite('first.com')
-    view.fetchSite('second.com')
+    view.submit('first.com')
+    view.submit('second.com')
   })
   await act(async () => first.reject(new Error('boom')))
   expect(view.error).toBe(null)
@@ -121,7 +121,7 @@ test('a superseded failure never shows its error', async () => {
 test('a failed request shows its error and stops loading', async () => {
   await renderHook()
   mocks.fetchBrand.mockRejectedValueOnce(new Error('This page has no HTML'))
-  await act(async () => view.fetchSite('acme.com'))
+  await act(async () => view.submit('acme.com'))
   expect(view.isLoading).toBe(false)
   expect(view.result).toBe(null)
   expect(view.error.message).toBe('This page has no HTML')
@@ -131,7 +131,7 @@ test('submitting writes the domain to the URL and asks in the chosen scheme', as
   mocks.query = { colorScheme: 'dark' }
   await renderHook()
   mocks.fetchBrand.mockResolvedValueOnce({})
-  await act(async () => view.fetchSite('  acme.com  '))
+  await act(async () => view.submit('  acme.com  '))
   expect(mocks.setQuery).toHaveBeenCalledWith({ url: 'acme.com' })
   expect(mocks.fetchBrand).toHaveBeenCalledWith('https://acme.com', {
     colorScheme: 'dark'
@@ -143,16 +143,16 @@ test('submitting writes the domain to the URL and asks in the chosen scheme', as
 test('the URL loads once on mount, not again on every query change', async () => {
   await renderHook()
   mocks.fetchBrand.mockResolvedValue({})
-  await act(async () => view.fetchSite('acme.com'))
+  await act(async () => view.submit('acme.com'))
   await act(async () => view.changeColorScheme('dark'))
   expect(mocks.fetchBrand).toHaveBeenCalledTimes(2)
 })
 
 test('an empty or malformed domain asks again without a request', async () => {
   await renderHook()
-  await act(async () => view.fetchSite('   '))
+  await act(async () => view.submit('   '))
   expect(view.inputError).toBe('Enter a domain to read.')
-  await act(async () => view.fetchSite('nodot'))
+  await act(async () => view.submit('nodot'))
   expect(view.inputError).toBe('Enter a valid URL format.')
   expect(mocks.fetchBrand).not.toHaveBeenCalled()
 })
@@ -176,7 +176,7 @@ test('switching the scheme reloads the shown site in that scheme', async () => {
   expect(view.inputError).toBe('')
 
   mocks.fetchBrand.mockResolvedValue({})
-  await act(async () => view.fetchSite('acme.com'))
+  await act(async () => view.submit('acme.com'))
   await act(async () => view.changeColorScheme('dark'))
   expect(mocks.fetchBrand).toHaveBeenLastCalledWith('https://acme.com', {
     colorScheme: 'dark'
@@ -186,7 +186,7 @@ test('switching the scheme reloads the shown site in that scheme', async () => {
 test('going back to a URL with no domain clears the result', async () => {
   await renderHook()
   mocks.fetchBrand.mockResolvedValueOnce({})
-  await act(async () => view.fetchSite('acme.com'))
+  await act(async () => view.submit('acme.com'))
   vi.stubGlobal('window', { ...window, location: { search: '' } })
   await act(async () => popstate())
   expect(view.result).toBe(null)
@@ -207,6 +207,17 @@ test('going back to a URL with a domain loads it in its scheme', async () => {
   })
 })
 
+test('picking the example already shown does not ask again', async () => {
+  await renderHook()
+  mocks.fetchBrand.mockResolvedValue({})
+  await act(async () => view.pickExample('stripe.com'))
+  expect(view.skipBlurRef.current).toBe(true)
+  await act(async () => view.pickExample('stripe.com'))
+  expect(mocks.fetchBrand).toHaveBeenCalledTimes(1)
+  await act(async () => view.pickExample('linear.app'))
+  expect(mocks.fetchBrand).toHaveBeenCalledTimes(2)
+})
+
 test('blur after Enter or Escape is skipped once', async () => {
   await renderHook()
   view.skipBlurRef.current = true
@@ -217,7 +228,7 @@ test('blur after Enter or Escape is skipped once', async () => {
 test('blur on the last submitted domain clears the input error', async () => {
   await renderHook()
   mocks.fetchBrand.mockResolvedValueOnce({})
-  await act(async () => view.fetchSite('acme.com'))
+  await act(async () => view.submit('acme.com'))
   await act(async () => view.setInputError('stale'))
   await act(async () => view.handleBlur({ target: { value: ' acme.com ' } }))
   expect(view.inputError).toBe('')
@@ -264,7 +275,7 @@ test('an empty submit asks for a domain', async () => {
 test('Escape restores the shown domain and skips the blur', async () => {
   await renderHook()
   mocks.fetchBrand.mockResolvedValueOnce({})
-  await act(async () => view.fetchSite('acme.com'))
+  await act(async () => view.submit('acme.com'))
   await act(async () => view.setInputUrl('typo.co'))
   const blur = vi.fn()
   await act(async () => view.handleKeyDown({ key: 'Escape', target: { blur } }))

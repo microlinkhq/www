@@ -129,6 +129,14 @@ export const useDesignMdState = () => {
     [fetchSite, result]
   )
 
+  const pickExample = useCallback(
+    url => {
+      skipBlurRef.current = true
+      submit(url)
+    },
+    [submit]
+  )
+
   const handleKeyDown = useCallback(
     event => {
       if (event.key !== 'Escape') return
@@ -161,8 +169,8 @@ export const useDesignMdState = () => {
     error: shownError,
     isLoading,
     skipBlurRef,
-    fetchSite,
     submit,
+    pickExample,
     handleBlur,
     handleKeyDown
   }

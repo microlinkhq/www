@@ -80,8 +80,8 @@ export const Hero = () => {
     error,
     isLoading,
     skipBlurRef,
-    fetchSite,
     submit,
+    pickExample,
     handleBlur,
     handleKeyDown,
     colorScheme,
@@ -101,8 +101,7 @@ export const Hero = () => {
 
   const handleExample = url => {
     trackEvent('design-md generate')
-    skipBlurRef.current = true
-    fetchSite(url)
+    pickExample(url)
   }
 
   const trimmedInput = inputUrl.trim()
