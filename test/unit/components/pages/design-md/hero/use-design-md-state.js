@@ -239,6 +239,23 @@ test('going back to a malformed domain drops the pending request', async () => {
   expect(view.result).toBe(null)
 })
 
+test('going back to a malformed domain clears the result it replaced', async () => {
+  await renderHook()
+  mocks.fetchBrand.mockResolvedValue({ name: 'stripe' })
+  await act(async () => view.submit('stripe.com'))
+  expect(view.result).not.toBe(null)
+  vi.stubGlobal('window', { ...window, location: { search: '?url=nodot' } })
+  await act(async () => popstate())
+  expect(view.result).toBe(null)
+  expect(view.currentUrl).toBe('')
+  expect(view.inputUrl).toBe('nodot')
+  expect(view.inputError).toBe('Enter a valid URL format.')
+  await act(async () => view.changeColorScheme('dark'))
+  expect(mocks.fetchBrand).toHaveBeenCalledTimes(1)
+  await act(async () => view.submit('stripe.com'))
+  expect(mocks.fetchBrand).toHaveBeenCalledTimes(2)
+})
+
 test('re-picking the shown example restores the input and clears its error', async () => {
   await renderHook()
   mocks.fetchBrand.mockResolvedValue({})

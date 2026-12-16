@@ -6,6 +6,17 @@ import { colorSchemeOf, fetchBrand } from 'helpers/get-brand'
 import { normalizeApiError } from 'helpers/api-error'
 import { useForcedError } from 'components/hook/use-forced-error'
 
+const EMPTY_DOMAIN_ERROR = 'Enter a domain to read.'
+const INVALID_DOMAIN_ERROR = 'Enter a valid URL format.'
+
+const domainErrorOf = trimmedValue => {
+  if (!trimmedValue) return EMPTY_DOMAIN_ERROR
+  if (!hasDomainLikeHostname(prependHttp(trimmedValue))) {
+    return INVALID_DOMAIN_ERROR
+  }
+  return ''
+}
+
 export const useDesignMdState = () => {
   const [query, setQuery] = useQueryState()
   const [inputUrl, setInputUrl] = useState('')
@@ -31,16 +42,13 @@ export const useDesignMdState = () => {
       { syncQuery = true, colorScheme: scheme = colorScheme } = {}
     ) => {
       const trimmedValue = rawUrl.trim()
-      if (!trimmedValue) {
-        setInputError('Enter a domain to read.')
+      const domainError = domainErrorOf(trimmedValue)
+      if (domainError) {
+        setInputError(domainError)
         return
       }
 
       const normalizedUrl = prependHttp(trimmedValue)
-      if (!hasDomainLikeHostname(normalizedUrl)) {
-        setInputError('Enter a valid URL format.')
-        return
-      }
 
       const requestId = ++requestIdRef.current
       setInputError('')
@@ -76,15 +84,17 @@ export const useDesignMdState = () => {
     (url, scheme) => {
       requestIdRef.current += 1
       setIsLoading(false)
-      if (url) {
-        fetchSite(url, { syncQuery: false, colorScheme: scheme })
+      const trimmedValue = url?.trim() ?? ''
+      const domainError = domainErrorOf(trimmedValue)
+      if (!domainError) {
+        fetchSite(trimmedValue, { syncQuery: false, colorScheme: scheme })
         return
       }
-      setInputUrl('')
+      setInputUrl(trimmedValue)
       setCurrentUrl('')
       setResult(null)
       setError(null)
-      setInputError('')
+      setInputError(trimmedValue ? domainError : '')
       lastSubmittedRef.current = ''
     },
     [fetchSite]
