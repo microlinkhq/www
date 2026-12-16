@@ -19,12 +19,12 @@ const computedProps = (attr, compiledAttr, props, { isLoading }) => {
 export const withLazy = (Component, { tagName = 'img', attr = 'src' } = {}) => {
   const LazyWrapper = componentProps => {
     const [isLoading, setLoading] = useState(!isDataURI(componentProps[attr]))
-    const { [attr]: rawAttribute, ...props } = componentProps
+    const { [attr]: rawAttribute, onLazyError, ...props } = componentProps
     const compiledAttr = template(rawAttribute)
-    const onLazyErrorRef = useRef(componentProps.onLazyError)
+    const onLazyErrorRef = useRef(onLazyError)
 
     useEffect(() => {
-      onLazyErrorRef.current = componentProps.onLazyError
+      onLazyErrorRef.current = onLazyError
     })
 
     useEffect(() => {
@@ -42,7 +42,7 @@ export const withLazy = (Component, { tagName = 'img', attr = 'src' } = {}) => {
     }, [compiledAttr])
 
     if (!componentProps[attr]) {
-      return createElement(Placeholder.Empty, componentProps)
+      return createElement(Placeholder.Empty, props)
     }
 
     return createElement(

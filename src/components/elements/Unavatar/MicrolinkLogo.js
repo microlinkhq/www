@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { Globe } from 'lucide-react'
 import { theme } from 'theme'
-import microlink from 'helpers/microlink'
+import { domainIconUrl } from 'helpers/unavatar'
 import Box from '../Box'
 import LucideIcon from '../../icons/Lucide'
 import { StyledImage } from './styles'
@@ -26,6 +26,14 @@ const FallbackIcon = ({ style }) => (
   </Box>
 )
 
+const iconOfUrl = url => {
+  try {
+    return domainIconUrl(new URL(url).hostname)
+  } catch {
+    return ''
+  }
+}
+
 export const MicrolinkLogo = ({ url, src, style, ...props }) => {
   const [hasError, setHasError] = useState(false)
   const [prevSource, setPrevSource] = useState({ src, url })
@@ -35,16 +43,7 @@ export const MicrolinkLogo = ({ url, src, style, ...props }) => {
     setHasError(false)
   }
 
-  const logoSrc = useMemo(() => {
-    if (src) return src
-    if (!url) return ''
-
-    try {
-      return microlink.apiUrl(url, { embed: 'logo.url' })
-    } catch (error) {
-      return ''
-    }
-  }, [src, url])
+  const logoSrc = useMemo(() => src || iconOfUrl(url), [src, url])
 
   if (!logoSrc || hasError) {
     return <FallbackIcon style={style} />
@@ -55,7 +54,7 @@ export const MicrolinkLogo = ({ url, src, style, ...props }) => {
       alt={`Logo for ${url}`}
       src={logoSrc}
       style={style}
-      onError={() => setHasError(true)}
+      onLazyError={() => setHasError(true)}
       {...props}
     />
   )
