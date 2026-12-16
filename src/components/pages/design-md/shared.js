@@ -1,5 +1,5 @@
 import React from 'react'
-import { readableColor } from 'polished'
+import { getContrast, readableColor } from 'polished'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -17,6 +17,23 @@ export const inkOn = color => {
 }
 
 export const toPx = value => `${value}px`
+
+const PREVIEW_SURFACE = '#FFFFFF'
+const MIN_GRAPHIC_CONTRAST = 3
+const ACCENT_ROLES = ['primary', 'accent', 'text', 'inverse']
+
+const isVisibleOnPreview = color => {
+  try {
+    return getContrast(color, PREVIEW_SURFACE) >= MIN_GRAPHIC_CONTRAST
+  } catch {
+    return false
+  }
+}
+
+export const accentOf = brand =>
+  ACCENT_ROLES.map(role => brand.colors?.[role]).find(
+    color => color && isVisibleOnPreview(color)
+  ) ?? DARK_INK
 
 export const LinkButton = props => (
   <Text

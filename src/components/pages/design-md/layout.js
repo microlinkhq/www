@@ -4,7 +4,7 @@ import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import { roundedTokensOf, spacingTokensOf } from 'helpers/design-md-tokens'
-import { Missing, Mono, Section, toPx } from './shared'
+import { accentOf, Missing, Mono, Section, toPx } from './shared'
 
 const RADIUS_BOX = 48
 const FULL_RADIUS = 9999
@@ -25,6 +25,7 @@ const Columns = ({ children }) => (
 )
 
 const Radius = ({ brand }) => {
+  const accent = accentOf(brand)
   const tokens = Object.entries(roundedTokensOf(brand.layout?.radius))
   return (
     <Section title='Radius'>
@@ -44,8 +45,9 @@ const Radius = ({ brand }) => {
                 })}
               >
                 <Box
-                  css={theme({ border: 2, borderColor: 'black40', bg: 'gray0' })}
+                  css={theme({ border: 2, bg: 'white' })}
                   style={{
+                    borderColor: accent,
                     width: toPx(RADIUS_BOX),
                     height: toPx(RADIUS_BOX),
                     borderRadius: token === 'full' ? toPx(FULL_RADIUS) : value
@@ -63,6 +65,7 @@ const Radius = ({ brand }) => {
 }
 
 const Spacing = ({ brand }) => {
+  const accent = accentOf(brand)
   const tokens = Object.entries(spacingTokensOf(brand.layout)).filter(
     ([token]) => token !== 'max-width' && token !== 'base'
   )
@@ -108,8 +111,9 @@ const Spacing = ({ brand }) => {
                   {token}
                 </Mono>
                 <Box
-                  css={theme({ height: '8px', borderRadius: 1, bg: 'black80' })}
+                  css={theme({ height: '8px', borderRadius: 1 })}
                   style={{
+                    background: accent,
                     width: toPx((parseFloat(value) / largest) * MAX_SPACING_BAR)
                   }}
                 />
@@ -164,6 +168,7 @@ const MotionTrack = styled(Flex)`
 `
 
 const Motion = ({ brand }) => {
+  const accent = accentOf(brand)
   const durations = brand.layout?.motion?.durations ?? []
   const easings = brand.layout?.motion?.easings ?? []
   return (
@@ -201,10 +206,10 @@ const Motion = ({ brand }) => {
                       css={theme({
                         width: '16px',
                         height: '16px',
-                        borderRadius: '50%',
-                        bg: 'black80'
+                        borderRadius: '50%'
                       })}
                       style={{
+                        background: accent,
                         transitionDuration: `${duration}ms`,
                         transitionTimingFunction: easing
                       }}
