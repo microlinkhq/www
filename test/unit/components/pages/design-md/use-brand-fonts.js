@@ -109,6 +109,11 @@ test('a family with no files is a system font', async () => {
   expect(status).toEqual({ Arial: FONT_STATUS.system })
 })
 
+test('a file with no url is not a file to load', async () => {
+  await mount([{ family: 'Arial', files: [{ url: null, weight: 400 }] }])
+  expect(status).toEqual({ Arial: FONT_STATUS.system })
+})
+
 test('a family loads when any of its files loads', async () => {
   await mount([
     {

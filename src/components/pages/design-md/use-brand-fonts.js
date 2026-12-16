@@ -58,7 +58,7 @@ const loadFace = (family, file) => {
 }
 
 const loadFont = async font => {
-  const files = font.files ?? []
+  const files = (font.files ?? []).filter(file => file.url)
   if (files.length === 0) return FONT_STATUS.system
   const results = await Promise.allSettled(
     files.map(file => loadFace(font.family, file))
