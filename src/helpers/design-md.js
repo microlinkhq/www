@@ -39,7 +39,6 @@ export const contrastChecksOf = brand => {
     ['Primary button label', primaryButton?.color, primaryButton?.background]
   ]
   return pairs
-    .filter(([, foreground, background]) => foreground && background)
     .map(([label, foreground, background]) => {
       const ratio = contrastOf(foreground, background)
       return {
