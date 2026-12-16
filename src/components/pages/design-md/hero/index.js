@@ -12,6 +12,7 @@ import InputIcon from 'components/elements/Input/InputIcon'
 import Caption from 'components/patterns/Caption/Caption'
 import { trackEvent } from 'helpers/gtag'
 import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
+import { unavatarDomainUrl } from 'helpers/unavatar'
 import { Results } from 'components/pages/design-md/results'
 import exampleLight from 'components/pages/design-md/example/light.json'
 import exampleDark from 'components/pages/design-md/example/dark.json'
@@ -25,6 +26,33 @@ const HIGHLIGHTS = [
   { Icon: Type, label: 'Fonts and type scale' },
   { Icon: FileText, label: 'DESIGN.md for your agent' }
 ]
+
+const AGENTS = {
+  claudeCode: { name: 'Claude Code', domain: 'claude.ai' },
+  cursor: { name: 'Cursor', domain: 'cursor.com' },
+  codex: { name: 'Codex', domain: 'chatgpt.com' }
+}
+
+const AGENT_LOGO_SIZE = '0.9em'
+
+const Agent = ({ name, domain }) => (
+  <Box as='span' css={theme({ whiteSpace: 'nowrap' })}>
+    <Box
+      as='img'
+      src={unavatarDomainUrl(domain)}
+      alt=''
+      decoding='async'
+      css={theme({
+        width: AGENT_LOGO_SIZE,
+        height: AGENT_LOGO_SIZE,
+        mr: 1,
+        borderRadius: 1,
+        verticalAlign: '-0.1em'
+      })}
+    />
+    {name}
+  </Box>
+)
 
 const CONTROL_HEIGHT = '56px'
 
@@ -109,7 +137,8 @@ export const Hero = () => {
           })}
         >
           Read any site’s colors, type, components and spacing, and save them as
-          a DESIGN.md for Claude Code, Cursor or Codex.
+          a DESIGN.md for <Agent {...AGENTS.claudeCode} />,{' '}
+          <Agent {...AGENTS.cursor} /> or <Agent {...AGENTS.codex} />.
         </Caption>
 
         <ToolHighlights items={HIGHLIGHTS} />
