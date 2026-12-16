@@ -8,7 +8,7 @@ import Text from 'components/elements/Text'
 
 export const DARK_INK = '#000000'
 export const LIGHT_INK = '#FFFFFF'
-const PREVIEW_SURFACE = '#FFFFFF'
+export const PREVIEW_SURFACE = '#FFFFFF'
 
 export const inkOn = color => {
   try {
@@ -28,7 +28,7 @@ export const toPx = value => `${value}px`
 export const plural = (count, singular, pluralForm = `${singular}s`) =>
   count === 1 ? singular : pluralForm
 
-const MIN_GRAPHIC_CONTRAST = 3
+const MIN_GRAPHIC_CONTRAST = 1.5
 const ACCENT_ROLES = ['primary', 'accent', 'text', 'inverse']
 
 const isVisibleOnPreview = color => {

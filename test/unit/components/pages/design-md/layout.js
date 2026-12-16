@@ -69,3 +69,17 @@ test('a shadow sits on the surface, else the background, else white', () => {
   expect(shadowOn({ background: '#EEEEEE' })).toBe('#EEEEEE')
   expect(shadowOn(undefined)).toBe('#FFFFFF')
 })
+
+test('a radius box draws its outline in the accent over the white preview', () => {
+  const { html } = renderStyles(
+    <Layout
+      brand={{
+        colors: { primary: '#14CECA' },
+        layout: { radius: { scale: [8] } }
+      }}
+    />
+  )
+  expect(html).toMatch(
+    /aria-label="Copy radius xs"[^>]*style="border:2px solid #14CECA;background:#FFFFFF/
+  )
+})
