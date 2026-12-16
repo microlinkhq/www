@@ -37,3 +37,14 @@ test('a duration with no easing of its own takes the first easing', () => {
     normal: { duration: '200ms', timingFunction: 'ease-out' }
   })
 })
+
+test('an empty padding is left out, a null border and shadow too', () => {
+  expect(
+    componentTokensOf(
+      {
+        card: { background: '#FFFFFF', padding: [], border: null, shadow: null }
+      },
+      {}
+    )
+  ).toEqual({ card: { backgroundColor: '#FFFFFF' } })
+})

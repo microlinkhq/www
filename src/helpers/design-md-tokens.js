@@ -133,8 +133,8 @@ const surfaceTokenOf = (component, colors) =>
     padding: paddingOf(component.padding),
     fontSize: isPresent(component.size) ? px(component.size) : undefined,
     fontWeight: component.weight,
-    border: component.border ?? undefined,
-    shadow: component.shadow ?? undefined,
+    border: component.border,
+    shadow: component.shadow,
     height: isPresent(component.height) ? px(component.height) : undefined
   })
 
