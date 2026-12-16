@@ -97,13 +97,23 @@ const Header = ({ brand, name, hostname, onCopy, onDownload }) => (
 )
 
 const Preview = ({ brand, name, fontStatus }) => (
-  <>
+  <Box
+    css={theme({
+      mt: 4,
+      p: [3, 4],
+      border: 1,
+      borderColor: 'black10',
+      borderRadius: 3,
+      minWidth: 0,
+      '& > section:first-of-type': { pt: 0 }
+    })}
+  >
     <Logo brand={brand} />
     <Colors brand={brand} />
     <Typography brand={brand} name={name} fontStatus={fontStatus} />
     <Components brand={brand} />
     <Layout brand={brand} />
-  </>
+  </Box>
 )
 
 export const Results = ({ brand, url }) => {
