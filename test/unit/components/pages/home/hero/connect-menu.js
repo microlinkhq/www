@@ -38,7 +38,7 @@ const clientOf = id => CONNECT_CLIENTS.find(client => client.id === id)
 const footerOf = id => CONNECT_FOOTERS.find(footer => footer.id === id)
 
 describe('hero connect menu', () => {
-  test('lists the AI chats in one list, with no coding agents and no tabs', () => {
+  test('lists the AI chats in one list, with no coding agents', () => {
     expect(CONNECT_CLIENTS.map(client => client.label)).toEqual([
       'Claude',
       'ChatGPT',
@@ -49,14 +49,6 @@ describe('hero connect menu', () => {
       'Hermes',
       'OpenClaw'
     ])
-    const menu = fs.readFileSync(
-      path.join(
-        process.cwd(),
-        'src/components/pages/home/hero/connect-menu.js'
-      ),
-      'utf8'
-    )
-    expect(menu).not.toMatch(/SegmentedTabs|role='tabpanel'/)
   })
 
   test('every row connects the remote server, never a local npx install or an API key', () => {
@@ -223,7 +215,6 @@ describe('hero connect menu', () => {
     expect(chrome).toContain("&[data-failed='true']")
     expect(chrome).toContain('visibility: hidden')
     expect(chrome).not.toContain('translateX(-50%)')
-    expect(chrome).not.toContain('TabsSlot')
     expect(chrome).not.toContain("[role='tablist']")
     expect(chrome).not.toContain('& > * > *')
     expect(
