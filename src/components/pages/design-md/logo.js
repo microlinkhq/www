@@ -83,7 +83,7 @@ const LogoTile = ({ label, media }) => (
 const MissingTile = ({ label }) => (
   <Flex
     css={theme({ flexDirection: 'column', gap: 1, minWidth: 0 })}
-    style={{ flex: `1 1 ${MIN_TILE_WIDTH * 2}px` }}
+    style={{ flex: `0 1 ${MIN_TILE_WIDTH * 2}px` }}
   >
     <EmptySlot style={{ flex: 1, minHeight: `${TILE_HEIGHT}px` }}>
       No {label.toLowerCase()} found

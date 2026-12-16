@@ -75,6 +75,6 @@ test('the light and dark tiles wrap instead of clipping on a narrow screen', () 
 
 test('a missing variant shrinks with a narrow screen instead of overflowing', () => {
   const html = renderMarkup(<Logo brand={{}} />)
-  expect(html).toMatch(/flex:\s*1 1 240px/)
+  expect(html).toMatch(/flex:\s*0 1 240px/)
   expect(html).not.toMatch(/min-width:\s*240px/)
 })
