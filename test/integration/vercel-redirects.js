@@ -170,13 +170,25 @@ describe('design-md share card', () => {
     expect(
       share('?url=penpot.app', { headers: { accept: 'text/markdown' } })
     ).toBeUndefined()
-    for (const accept of ['application/json', 'text/html;q=0, image/png']) {
+    for (const accept of [
+      'application/json',
+      'text/html;q=0, image/png',
+      'Text/HTML;Q=0'
+    ]) {
       expect(
         share('?url=penpot.app', { headers: { accept } }),
         accept
       ).toBeUndefined()
     }
     expect(fetch).not.toHaveBeenCalled()
+  })
+
+  test('a media type in any case still counts as HTML', async () => {
+    stubPage(STATIC_PAGE)
+    const response = await share('?url=penpot.app', {
+      headers: { accept: 'Text/HTML, */*;Q=0.8' }
+    })
+    expect(response).toBeInstanceOf(Response)
   })
 
   test('a shared site gets the og card for that site', async () => {

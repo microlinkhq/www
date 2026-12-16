@@ -26,7 +26,10 @@ const HTML_RANGES = new Set(['text/html', 'text/*', '*/*'])
 const acceptsHtml = accept =>
   !accept ||
   accept.split(',').some(range => {
-    const [type, ...params] = range.split(';').map(part => part.trim())
+    const [type, ...params] = range
+      .toLowerCase()
+      .split(';')
+      .map(part => part.trim())
     const quality = params.find(param => param.startsWith('q='))
     return HTML_RANGES.has(type) && (!quality || Number(quality.slice(2)) > 0)
   })
