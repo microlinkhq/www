@@ -1,0 +1,222 @@
+import { getContrast } from 'polished'
+import { stringify } from 'yaml'
+import { designTokensOf } from './design-md-tokens'
+
+const AA_TEXT_CONTRAST = 4.5
+const PALETTE_LIMIT = 12
+const PERCENT = 100
+
+const shareOf = usage => {
+  const percent = usage * PERCENT
+  return percent < 1 ? '<1%' : `${Math.round(percent)}%`
+}
+
+const capitalize = word => word.charAt(0).toUpperCase() + word.slice(1)
+
+export const brandNameOf = url => {
+  const { hostname } = new URL(url)
+  const [label] = hostname.replace(/^www\./, '').split('.')
+  return capitalize(label)
+}
+
+export const hostnameOf = url => new URL(url).hostname.replace(/^www\./, '')
+
+const contrastOf = (foreground, background) => {
+  try {
+    return getContrast(foreground, background)
+  } catch {
+    return undefined
+  }
+}
+
+export const contrastChecksOf = brand => {
+  const { colors = {}, components = {} } = brand
+  const primaryButton = components.button?.primary
+  const pairs = [
+    ['Text on background', colors.text, colors.background],
+    ['Muted text on background', colors.textMuted, colors.background],
+    ['Text on surface', colors.text, colors.surface],
+    ['Primary button label', primaryButton?.color, primaryButton?.background]
+  ]
+  return pairs
+    .filter(([, foreground, background]) => foreground && background)
+    .map(([label, foreground, background]) => {
+      const ratio = contrastOf(foreground, background)
+      return {
+        label,
+        foreground,
+        background,
+        ratio,
+        passes: ratio >= AA_TEXT_CONTRAST
+      }
+    })
+    .filter(check => check.ratio !== undefined)
+}
+
+const isWritten = item => item !== undefined && item !== null && item !== false
+
+const list = items => items.filter(isWritten).join('\n')
+
+const fontLine = font =>
+  `- **${font.family}** (${font.role ?? 'text'}): ${[
+    font.source,
+    font.variable ? 'variable' : undefined,
+    font.weights?.length ? `weights ${font.weights.join(', ')}` : undefined,
+    font.fallbacks?.length
+      ? `fallbacks ${font.fallbacks.join(', ')}`
+      : undefined
+  ]
+    .filter(Boolean)
+    .join(', ')}.`
+
+const styleLine = ([token, style]) =>
+  `- **${token}:** ${style.fontFamily} ${style.fontSize}, weight ${
+    style.fontWeight
+  }${style.lineHeight ? `, line height ${style.lineHeight}` : ''}${
+    style.letterSpacing ? `, tracking ${style.letterSpacing}` : ''
+  }.`
+
+const overviewOf = (brand, { name, url, fonts }) => {
+  const primary = brand.colors?.primary
+  const family = fonts[0]?.family
+  return list([
+    '## Overview',
+    '',
+    `${name} renders in a ${brand.colorScheme ?? 'light'} color scheme${
+      primary ? ` with **${primary}** as its primary color` : ''
+    }${family ? ` and **${family}** as its main typeface` : ''}.`,
+    '',
+    `These tokens were read from ${url} by the Microlink Brand API.`
+  ])
+}
+
+const colorsOf = (tokens, brand) => {
+  const palette = (brand.colors?.palette ?? []).slice(0, PALETTE_LIMIT)
+  return list([
+    '## Colors',
+    '',
+    ...Object.entries(tokens.colors ?? {}).map(
+      ([token, value]) => `- **${token}:** ${value}`
+    ),
+    palette.length
+      ? '\nMeasured palette, by share of painted area:\n'
+      : undefined,
+    ...palette.map(({ hex, usage }) => `- ${hex}: ${shareOf(usage)}`)
+  ])
+}
+
+const typographyOf = (tokens, fonts) =>
+  list([
+    '## Typography',
+    '',
+    ...fonts.map(fontLine),
+    fonts.length ? '' : undefined,
+    ...Object.entries(tokens.typography ?? {}).map(styleLine)
+  ])
+
+const layoutOf = (tokens, brand) => {
+  const spacing = tokens.spacing ?? {}
+  const breakpoints = brand.layout?.breakpoints ?? []
+  return list([
+    '## Layout',
+    '',
+    spacing.base ? `- Spacing base: ${spacing.base}.` : undefined,
+    spacing['max-width']
+      ? `- Content max width: ${spacing['max-width']}.`
+      : undefined,
+    breakpoints.length
+      ? `- Breakpoints: ${breakpoints.map(value => `${value}px`).join(', ')}.`
+      : undefined
+  ])
+}
+
+const elevationOf = brand => {
+  const shadows = brand.layout?.shadows ?? []
+  return list([
+    '## Elevation & Depth',
+    '',
+    shadows.length
+      ? shadows.map(shadow => `- \`${shadow}\``).join('\n')
+      : 'No shadows were found: hierarchy comes from color and borders.'
+  ])
+}
+
+const shapesOf = tokens =>
+  list([
+    '## Shapes',
+    '',
+    ...Object.entries(tokens.rounded ?? {}).map(
+      ([token, value]) => `- **${token}:** ${value}`
+    )
+  ])
+
+const motionOf = tokens =>
+  list([
+    '## Motion & Micro-interaction',
+    '',
+    ...Object.entries(tokens.motion ?? {}).map(
+      ([token, { duration, timingFunction }]) =>
+        `- **${token}:** ${duration}${
+          timingFunction ? ` \`${timingFunction}\`` : ''
+        }`
+    ),
+    '',
+    'Honor `prefers-reduced-motion`.'
+  ])
+
+const componentsOf = tokens =>
+  list([
+    '## Components',
+    '',
+    ...Object.entries(tokens.components ?? {}).map(
+      ([component, values]) =>
+        `- **${component}:** ${Object.entries(values)
+          .map(([key, value]) => `${key} ${value}`)
+          .join(', ')}`
+    )
+  ])
+
+const dosAndDontsOf = checks =>
+  list([
+    "## Do's and Don'ts",
+    '',
+    '- Do use the primary color for the single most important action in a view.',
+    '- Do take every value from the tokens above instead of picking new ones.',
+    ...checks.map(
+      ({ label, foreground, background, ratio, passes }) =>
+        `- ${
+          passes ? 'Do keep' : "Don't use"
+        } ${label.toLowerCase()} (${foreground} on ${background}, ${ratio.toFixed(
+          1
+        )}:1${passes ? '' : ', below WCAG AA'}).`
+    )
+  ])
+
+export const brandToDesignMd = (brand, url) => {
+  const name = brandNameOf(url)
+  const fonts = brand.typography?.fonts ?? []
+  const tokens = designTokensOf(brand, {
+    name,
+    description: `Design system of ${hostnameOf(
+      url
+    )}, read by the Microlink Brand API.`
+  })
+  const sections = [
+    overviewOf(brand, { name, url, fonts }),
+    tokens.colors && colorsOf(tokens, brand),
+    (tokens.typography || fonts.length) && typographyOf(tokens, fonts),
+    tokens.spacing && layoutOf(tokens, brand),
+    elevationOf(brand),
+    tokens.rounded && shapesOf(tokens),
+    tokens.motion && motionOf(tokens),
+    tokens.components && componentsOf(tokens),
+    dosAndDontsOf(contrastChecksOf(brand))
+  ].filter(Boolean)
+  return `---\n${stringify(tokens, {
+    lineWidth: 0
+  })}---\n\n# ${name}\n\n${sections.join('\n\n')}\n`
+}
+
+export const designMdStats = markdown => ({
+  lines: markdown.split('\n').length
+})
