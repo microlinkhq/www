@@ -6,6 +6,7 @@ import Flex from 'components/elements/Flex'
 import { roundedTokensOf, spacingTokensOf } from 'helpers/design-md-tokens'
 import { accentOf, Missing, Mono, Section, toPx } from './shared'
 import { CopyButton } from './copy'
+import { Breakpoints } from './breakpoints'
 
 const RADIUS_BOX = 48
 const FULL_RADIUS = 9999
@@ -227,29 +228,6 @@ const Motion = ({ brand }) => {
             })}
           </Flex>
           )}
-    </Section>
-  )
-}
-
-const Breakpoints = ({ brand }) => {
-  const breakpoints = brand.layout?.breakpoints ?? []
-  const maxWidth = brand.layout?.maxWidth
-  if (breakpoints.length === 0 && !maxWidth) return null
-  return (
-    <Section
-      title='Breakpoints'
-      hint={maxWidth ? `content max width ${maxWidth}px` : undefined}
-    >
-      <Mono
-        css={theme({
-          fontFamily: 'mono',
-          fontSize: 0,
-          color: 'black60',
-          lineHeight: 2
-        })}
-      >
-        {breakpoints.map(toPx).join('  ')}
-      </Mono>
     </Section>
   )
 }
