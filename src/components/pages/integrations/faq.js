@@ -16,26 +16,26 @@ const MCP_CLIENTS = [
     'ChatGPT'
   ],
   ['https://docs.grok.com/grok/connectors', 'Grok'],
-  ['https://code.claude.com/docs/en/mcp', 'Claude Code'],
-  ['https://learn.chatgpt.com/docs/extend/mcp', 'Codex'],
-  ['https://cursor.com/docs/mcp', 'Cursor'],
+  ['https://docs.grok.com/grok-bot/computer-and-apps', 'Grok Bot'],
   [
-    'https://code.visualstudio.com/docs/agent-customization/mcp-servers',
-    'VS Code'
+    'https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors',
+    'Perplexity'
   ],
-  ['https://geminicli.com/docs/tools/mcp-server/', 'Gemini CLI']
+  ['https://manus.im/docs/integrations/connectors', 'Manus'],
+  ['https://hermesagent.com/docs/user-guide/features/mcp', 'Hermes'],
+  ['https://docs.openclaw.ai/cli/mcp/registry', 'OpenClaw']
 ]
 
 export const FAQ_ITEMS = [
   {
     question: 'What is Microlink MCP?',
-    text: 'Microlink MCP is a Model Context Protocol server that connects AI agents to the Microlink API. It lets AI assistants like Claude and Cursor take screenshots, generate PDFs, convert pages to markdown, extract metadata, and scrape structured data from any website.',
+    text: 'Microlink MCP is a Model Context Protocol server that connects AI agents to the Microlink API. It lets AI assistants like Claude and ChatGPT take screenshots, generate PDFs, convert pages to markdown, extract metadata, and scrape structured data from any website.',
     answer: (
       <>
         <div>
           Microlink MCP is a Model Context Protocol server that gives AI
-          assistants direct access to the Microlink API. Claude, Cursor,
-          Windsurf, and any other MCP-compatible client can take screenshots,
+          assistants direct access to the Microlink API. Claude, ChatGPT,
+          Perplexity, and any other MCP-compatible client can take screenshots,
           generate PDFs, scrape structured data, convert pages to markdown, and
           extract metadata through natural language.
         </div>
@@ -57,7 +57,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which AI clients are supported?',
-    text: 'Any client that connects to a remote MCP server: Claude, ChatGPT, Grok, Claude Code, Codex, Cursor, VS Code, Gemini CLI and more. Each one connects the same address, https://mcp.microlink.io. Clients that only run local servers use the @microlink/mcp package instead.',
+    text: 'Any client that connects to a remote MCP server: Claude, ChatGPT, Grok, Grok Bot, Perplexity, Manus, Hermes, OpenClaw and more. Each one connects the same address, https://mcp.microlink.io. Clients that only run local servers use the @microlink/mcp package instead.',
     answer: (
       <>
         <div>
@@ -83,7 +83,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does the setup prompt work?',
-    text: `Paste “${SETUP_PROMPT}” into your agent. It reads the integrations page, finds the steps for the client it runs in and follows them. A coding agent runs the setup command itself. A chat app such as Claude or ChatGPT cannot add a connector to itself, so it replies with the link or the steps to add it.`,
+    text: `Paste “${SETUP_PROMPT}” into your agent. It reads the integrations page, finds the steps for the client it runs in and follows them. An agent that can run commands, such as Hermes or OpenClaw, adds the server itself. A chat app such as Claude or ChatGPT cannot add a connector to itself, so it replies with the link or the steps to add it.`,
     answer: (
       <>
         <div>
@@ -92,9 +92,10 @@ export const FAQ_ITEMS = [
           follows them.
         </div>
         <div>
-          A coding agent runs the setup command itself. A chat app such as
-          Claude or ChatGPT cannot add a connector to itself, so it replies with
-          the link or the steps to add it.
+          An agent that can run commands, such as Hermes or OpenClaw, adds the
+          server itself. A chat app such as Claude or ChatGPT cannot add a
+          connector to itself, so it replies with the link or the steps to add
+          it.
         </div>
       </>
     )

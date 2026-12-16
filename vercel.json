@@ -340,6 +340,46 @@
       "destination": "/integrations/sdk"
     },
     {
+      "source": "/integrations/claude-code",
+      "destination": "/integrations"
+    },
+    {
+      "source": "/integrations/claude-code.md",
+      "destination": "/integrations.md"
+    },
+    {
+      "source": "/integrations/codex",
+      "destination": "/integrations"
+    },
+    {
+      "source": "/integrations/codex.md",
+      "destination": "/integrations.md"
+    },
+    {
+      "source": "/integrations/cursor",
+      "destination": "/integrations"
+    },
+    {
+      "source": "/integrations/cursor.md",
+      "destination": "/integrations.md"
+    },
+    {
+      "source": "/integrations/vscode",
+      "destination": "/integrations"
+    },
+    {
+      "source": "/integrations/vscode.md",
+      "destination": "/integrations.md"
+    },
+    {
+      "source": "/integrations/gemini-cli",
+      "destination": "/integrations"
+    },
+    {
+      "source": "/integrations/gemini-cli.md",
+      "destination": "/integrations.md"
+    },
+    {
       "source": "/integrations/mcp",
       "destination": "/integrations",
       "permanent": true

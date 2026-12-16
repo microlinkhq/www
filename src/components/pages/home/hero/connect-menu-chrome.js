@@ -6,6 +6,7 @@ import styled, { css, keyframes } from 'styled-components'
 const TRIGGER_PADDING_Y = '10px'
 const LOGO_OVERLAP = '-6px'
 const POPOVER_WIDTH = '380px'
+const POPOVER_WIDE_WIDTH = '600px'
 const POPOVER_OFFSET = space[2]
 
 const popIn = keyframes`
@@ -98,7 +99,7 @@ export const Popover = styled.div`
     display: 'flex',
     flexDirection: 'column',
     gap: 2,
-    width: POPOVER_WIDTH,
+    width: [POPOVER_WIDTH, POPOVER_WIDTH, POPOVER_WIDE_WIDTH],
     maxWidth: `calc(100vw - ${space[4]})`,
     mt: POPOVER_OFFSET,
     p: 2,
@@ -119,16 +120,6 @@ export const Popover = styled.div`
 
   @media (prefers-reduced-motion: no-preference) {
     animation: ${popIn} 160ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-`
-
-export const TabsSlot = styled.div`
-  & > * > :first-child {
-    ${theme({ width: '100%' })};
-  }
-
-  & > * > :first-child > * {
-    ${theme({ flex: 1, justifyContent: 'center' })};
   }
 `
 
@@ -167,6 +158,14 @@ export const Row = styled.button`
   ${rowChrome}
 `
 
+export const RowGrid = styled.div`
+  ${theme({
+    display: 'grid',
+    gridTemplateColumns: ['1fr', '1fr', 'repeat(2, minmax(0, 1fr))'],
+    gap: 2
+  })};
+`
+
 export const RowText = styled.span`
   ${theme({ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 })};
 `
@@ -183,7 +182,7 @@ export const RowDescription = styled.span`
 
 export const RowAction = styled.span`
   ${theme({
-    display: 'inline-flex',
+    display: ['inline-flex', 'inline-flex', 'none'],
     alignItems: 'center',
     gap: 1,
     flex: 'none',

@@ -5,7 +5,7 @@ import {
   ClientPage
 } from 'components/pages/integrations/client-page'
 
-const CLIENT_ID = 'vscode'
+const CLIENT_ID = 'manus'
 
 export const Head = () => <ClientHead id={CLIENT_ID} />
 

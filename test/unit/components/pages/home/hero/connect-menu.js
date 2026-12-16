@@ -6,7 +6,7 @@ import { describe, expect, test } from 'vitest'
 import {
   ClientRow,
   ConnectMenu,
-  GroupFooter,
+  MenuFooter,
   blurClose,
   copiedAnnouncement,
   escapeClose,
@@ -22,7 +22,8 @@ import {
   toggleMenu
 } from '../../../../../../src/components/pages/home/hero/connect-menu'
 import {
-  CONNECT_GROUPS,
+  CONNECT_CLIENTS,
+  CONNECT_FOOTERS,
   TRIGGER_LOGOS
 } from '../../../../../../src/components/pages/home/hero/connect-options'
 import {
@@ -31,35 +32,33 @@ import {
 } from '../../../../../../src/helpers/agent-setup'
 import { renderMarkup } from '../../../../../utils/render-markup'
 
-const groupOf = value => CONNECT_GROUPS.find(group => group.value === value)
-const clientOf = (value, id) =>
-  groupOf(value).clients.find(client => client.id === id)
+const clientOf = id => CONNECT_CLIENTS.find(client => client.id === id)
+const footerOf = id => CONNECT_FOOTERS.find(footer => footer.id === id)
 
 describe('hero connect menu', () => {
-  test('lists AI chats first, then coding agents', () => {
-    expect(CONNECT_GROUPS.map(group => group.label)).toEqual([
-      'AI Chat',
-      'Coding agents'
-    ])
-    expect(groupOf('chat').clients.map(client => client.label)).toEqual([
+  test('lists the AI chats in one list, with no coding agents and no tabs', () => {
+    expect(CONNECT_CLIENTS.map(client => client.label)).toEqual([
       'Claude',
       'ChatGPT',
-      'Grok'
+      'Grok',
+      'Grok Bot',
+      'Perplexity',
+      'Manus',
+      'Hermes',
+      'OpenClaw'
     ])
-    expect(groupOf('coding').clients.map(client => client.label)).toEqual([
-      'Claude Code',
-      'Codex',
-      'Cursor',
-      'VS Code',
-      'Gemini CLI'
-    ])
+    const menu = fs.readFileSync(
+      path.join(
+        process.cwd(),
+        'src/components/pages/home/hero/connect-menu.js'
+      ),
+      'utf8'
+    )
+    expect(menu).not.toMatch(/SegmentedTabs|role='tabpanel'/)
   })
 
   test('every row connects the remote server, never a local npx install or an API key', () => {
-    const items = CONNECT_GROUPS.flatMap(group => [
-      ...group.clients,
-      group.footer
-    ])
+    const items = [...CONNECT_CLIENTS, ...CONNECT_FOOTERS]
     items.forEach(item => {
       const target = decodeURIComponent(item.copy ?? item.href)
       expect(target, item.id).not.toMatch(/npx|@microlink\/mcp|api key/i)
@@ -68,7 +67,7 @@ describe('hero connect menu', () => {
   })
 
   test('every row opens its client page on this site, in place', () => {
-    CONNECT_GROUPS.flatMap(group => group.clients).forEach(client => {
+    CONNECT_CLIENTS.forEach(client => {
       expect(client.href, client.id).toBe(`/integrations/${client.id}`)
       expect(client.description, client.id).toBeTruthy()
       const html = renderMarkup(<ClientRow client={client} />)
@@ -83,25 +82,27 @@ describe('hero connect menu', () => {
   })
 
   test('no row copies or installs from the menu, so every client gets its steps first', () => {
-    CONNECT_GROUPS.flatMap(group => group.clients).forEach(client => {
+    CONNECT_CLIENTS.forEach(client => {
       expect(client.copy, client.id).toBeUndefined()
       expect(client.desktopOnly, client.id).toBeUndefined()
     })
   })
 
   test('footers link to the integrations hub or copy the minimal setup prompt', () => {
-    expect(groupOf('chat').footer.href).toBe('/integrations')
-    expect(groupOf('coding').footer.copy).toBe(
+    expect(CONNECT_FOOTERS.map(footer => footer.id)).toEqual([
+      'all-clients',
+      'setup-prompt'
+    ])
+    expect(footerOf('all-clients').href).toBe('/integrations')
+    expect(footerOf('setup-prompt').copy).toBe(
       'Set up Microlink from microlink.io/integrations'
     )
-    expect(groupOf('coding').footer.copy).toBe(SETUP_PROMPT)
+    expect(footerOf('setup-prompt').copy).toBe(SETUP_PROMPT)
   })
 
   test('rows draw the local logo or the unavatar one', () => {
-    const grok = renderMarkup(<ClientRow client={clientOf('chat', 'grok')} />)
-    const claude = renderMarkup(
-      <ClientRow client={clientOf('chat', 'claude')} />
-    )
+    const grok = renderMarkup(<ClientRow client={clientOf('grok')} />)
+    const claude = renderMarkup(<ClientRow client={clientOf('claude')} />)
     expect(grok).toContain('src="/images/agents/grok.svg"')
     expect(claude).toContain('src="https://unavatar.io/')
     expect(logoSrc(undefined, 'claude.ai')).toContain('unavatar.io')
@@ -112,8 +113,8 @@ describe('hero connect menu', () => {
 
   test('the integrations footer stays on this site', () => {
     const docs = renderMarkup(
-      <GroupFooter
-        footer={groupOf('chat').footer}
+      <MenuFooter
+        footer={footerOf('all-clients')}
         copied={null}
         copy={() => {}}
       />
@@ -121,12 +122,12 @@ describe('hero connect menu', () => {
     expect(docs).toContain('href="/integrations"')
     expect(docs).not.toContain('target="_blank"')
 
-    const footer = groupOf('coding').footer
+    const footer = footerOf('setup-prompt')
     const idle = renderMarkup(
-      <GroupFooter footer={footer} copied={null} copy={() => {}} />
+      <MenuFooter footer={footer} copied={null} copy={() => {}} />
     )
     const copied = renderMarkup(
-      <GroupFooter footer={footer} copied={footer.id} copy={() => {}} />
+      <MenuFooter footer={footer} copied={footer.id} copy={() => {}} />
     )
     expect(idle).toContain(footer.label)
     expect(idle).not.toContain('Copied')
@@ -209,16 +210,7 @@ describe('hero connect menu', () => {
     expect(chrome).toContain("&[data-failed='true']")
     expect(chrome).toContain('visibility: hidden')
     expect(chrome).not.toContain('translateX(-50%)')
-    const trackAt = chrome.indexOf('& > * > :first-child {')
-    const tabsAt = chrome.indexOf('& > * > :first-child > * {')
-    const tabsEnd = chrome.indexOf('`', tabsAt)
-    expect(trackAt).toBeGreaterThan(-1)
-    expect(tabsAt).toBeGreaterThan(trackAt)
-    expect(tabsEnd).toBeGreaterThan(tabsAt)
-    expect(chrome.slice(trackAt, tabsAt)).toContain("width: '100%'")
-    const tabRule = chrome.slice(tabsAt, tabsEnd)
-    expect(tabRule).toContain('flex: 1')
-    expect(tabRule).toContain("justifyContent: 'center'")
+    expect(chrome).not.toContain('TabsSlot')
     expect(chrome).not.toContain("[role='tablist']")
     expect(chrome).not.toContain('& > * > *')
     expect(

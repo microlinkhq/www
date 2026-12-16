@@ -5,6 +5,11 @@ import { defineConfig } from 'vite'
 const SRC = path.resolve('src')
 const FIXTURES = path.resolve('test/utils/fixtures')
 
+const INTEGRATIONS_MANIFEST = {
+  find: /^.*\/data\/integrations\.json$/,
+  replacement: `${FIXTURES}/integrations.json`
+}
+
 const project = (name: string) => ({
   extends: true,
   test: { name, include: [`test/${name}/**/*.{js,mjs}`] }
@@ -16,6 +21,7 @@ const unit = {
   resolve: {
     alias: [
       { find: /^(theme|components|data|helpers)(\/|$)/, replacement: `${SRC}/$1$2` },
+      INTEGRATIONS_MANIFEST,
       {
         find: /^.*\/data\/analytics\.json$/,
         replacement: `${FIXTURES}/analytics.json`
@@ -38,6 +44,10 @@ const unit = {
 
 export default defineConfig({
   test: {
-    projects: [unit, project('integration'), project('e2e')]
+    projects: [
+      unit,
+      { ...project('integration'), resolve: { alias: [INTEGRATIONS_MANIFEST] } },
+      project('e2e')
+    ]
   }
 })

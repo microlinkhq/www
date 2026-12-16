@@ -3,10 +3,17 @@ import path from 'node:path'
 import { expect, test } from 'vitest'
 
 import { AGENT_CLIENTS } from '../../../src/helpers/agent-clients'
-import { AGENT_CLIENT_IDS } from '../../../src/helpers/agent-setup'
+import manifest from '../../utils/fixtures/integrations.json'
 
 const PAGES_DIR = path.join(process.cwd(), 'src/pages/integrations')
 const ROUTE_LINE_LIMIT = 20
+const RETIRED_CLIENT_IDS = [
+  'claude-code',
+  'codex',
+  'cursor',
+  'vscode',
+  'gemini-cli'
+]
 
 const routeFor = id => path.join(PAGES_DIR, `${id}.js`)
 
@@ -32,6 +39,27 @@ test('every client route belongs to an agent client', () => {
   expect(clientRoutes()).toEqual(AGENT_CLIENTS.map(({ id }) => id).sort())
 })
 
-test('the light client id list the toolbar reads matches the clients, in order', () => {
-  expect(AGENT_CLIENT_IDS).toEqual(AGENT_CLIENTS.map(({ id }) => id))
+test('the client list matches the manifest the pages render, in order', () => {
+  expect(
+    AGENT_CLIENTS.map(({ id, label, path }) => ({ id, label, path }))
+  ).toEqual(
+    manifest.clients.map(({ id, label, path }) => ({ id, label, path }))
+  )
+})
+
+test('a retired client page and its markdown twin redirect to the hub', () => {
+  const { redirects } = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8')
+  )
+  const live = new Set(AGENT_CLIENTS.map(({ id }) => id))
+  RETIRED_CLIENT_IDS.forEach(id => {
+    expect(live.has(id), id).toBe(false)
+    expect(fs.existsSync(routeFor(id)), id).toBe(false)
+    ;['', '.md'].forEach(ext => {
+      expect(
+        redirects.find(({ source }) => source === `/integrations/${id}${ext}`),
+        id + ext
+      ).toMatchObject({ destination: `/integrations${ext}` })
+    })
+  })
 })

@@ -5,7 +5,7 @@ import {
   ClientPage
 } from 'components/pages/integrations/client-page'
 
-const CLIENT_ID = 'gemini-cli'
+const CLIENT_ID = 'grok-bot'
 
 export const Head = () => <ClientHead id={CLIENT_ID} />
 

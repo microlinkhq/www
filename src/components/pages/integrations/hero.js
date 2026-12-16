@@ -41,7 +41,8 @@ export const Hero = () => (
       forwardedAs='h2'
       css={theme({ pt: [3, 3, 4, 4], maxWidth: layout.small })}
     >
-      Paste this into Claude, ChatGPT, Cursor or any agent. It sets itself up.
+      Paste this into Claude, ChatGPT, Perplexity or any agent. It sets itself
+      up.
     </Caption>
     <Box
       css={theme({ mt: [4, 4, 5, 5], width: '100%', maxWidth: layout.small })}

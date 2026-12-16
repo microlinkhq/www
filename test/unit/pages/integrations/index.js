@@ -95,16 +95,15 @@ describe('integrations hub page', () => {
     expect(meta.description).toMatch(/no API key/)
   })
 
-  test('client cards sit one heading level under their group', () => {
+  test('client cards sit one heading level under the section title', () => {
     const headings = headingsOf(renderMarkup(<Clients />))
     const levelOf = text =>
       headings.find(heading => heading.text === text)?.level
-    expect(levelOf('Pick your client')).toBe(2)
-    expect(levelOf('AI chat apps')).toBe(3)
-    expect(levelOf('Coding agents')).toBe(3)
+    expect(levelOf('Pick your AI chat')).toBe(2)
     AGENT_CLIENTS.forEach(client => {
-      expect(levelOf(client.label), client.id).toBe(4)
+      expect(levelOf(client.label), client.id).toBe(3)
     })
+    expect(headings.some(heading => heading.level > 3)).toBe(false)
   })
 
   test('the FAQ has a section heading, so its questions do not sit under the examples', () => {
@@ -135,7 +134,7 @@ describe('integrations hub page', () => {
       ({ name }) => name === 'Which AI clients are supported?'
     ).acceptedAnswer.text
     const named = answer.match(/server: (.+) and more\./)[1].split(', ')
-    expect(named).toContain('Gemini CLI')
+    expect(named).toEqual(AGENT_CLIENTS.map(client => client.label))
     const markup = pageMarkup()
     named.forEach(client =>
       expect(markup, client).toContain(`/>${client}</span>`)
@@ -149,7 +148,7 @@ describe('integrations hub page', () => {
       expect(text, client.id).toContain(`${client.label}:`)
     })
     expect(text).toContain('Any other MCP client:')
-    expect(text).toMatch(/Do not carry on as if the tools were there/)
+    expect(text).toMatch(/Do not carry on as if the tools worked/)
   })
 
   test('no part of the page tells a visitor to install npx or paste an API key', () => {

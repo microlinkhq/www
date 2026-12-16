@@ -2,15 +2,12 @@ import { whenCopied } from 'helpers/copy-text'
 import { trackEvent } from 'helpers/gtag'
 import { unavatarDomainUrl } from 'helpers/unavatar'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
-import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 import { Link as GatsbyLink } from 'gatsby'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import {
   Check as CheckIcon,
   ChevronRight,
-  Copy as CopyIcon,
-  MessageCircle,
-  SquareTerminal
+  Copy as CopyIcon
 } from 'lucide-react'
 
 import {
@@ -23,11 +20,15 @@ import {
   Row,
   RowAction,
   RowDescription,
+  RowGrid,
   RowText,
-  TabsSlot,
   Trigger
 } from './connect-menu-chrome'
-import { CONNECT_GROUPS, TRIGGER_LOGOS } from './connect-options'
+import {
+  CONNECT_CLIENTS,
+  CONNECT_FOOTERS,
+  TRIGGER_LOGOS
+} from './connect-options'
 
 const COPIED_FEEDBACK_MS = 1500
 const TRIGGER_LOGO_SIZE = 26
@@ -36,19 +37,6 @@ const ICON_SIZE = 16
 const ROW_ACTION = 'Set up'
 
 const POPOVER_ID = 'hero-connect-popover'
-const TAB_ID_PREFIX = 'hero-connect-tab'
-const PANEL_ID = 'hero-connect-panel'
-
-const GROUP_ICONS = { coding: SquareTerminal, chat: MessageCircle }
-
-const TAB_OPTIONS = CONNECT_GROUPS.map(({ value, label }) => {
-  const Icon = GROUP_ICONS[value]
-  return {
-    value,
-    label,
-    icon: <Icon size={ICON_SIZE} aria-hidden='true' />
-  }
-})
 
 export const hideFailedLogo = event => {
   event.currentTarget.dataset.failed = 'true'
@@ -124,7 +112,7 @@ export const ClientRow = ({ client }) => (
   </Row>
 )
 
-export const GroupFooter = ({ footer, copied, copy }) => {
+export const MenuFooter = ({ footer, copied, copy }) => {
   if (footer.href) {
     return (
       <Footer {...linkProps(footer.href)} onClick={() => trackOpen(footer)}>
@@ -220,7 +208,7 @@ export const focusesPanel = open => Boolean(open)
 export const popoverControl = open => (open ? POPOVER_ID : undefined)
 
 export const copiedAnnouncement = copied => {
-  const item = CONNECT_GROUPS.map(group => group.footer).find(
+  const item = CONNECT_FOOTERS.find(
     footer => footer.copies && footer.id === copied
   )
   return item ? `Copied ${item.copies}` : ''
@@ -228,7 +216,6 @@ export const copiedAnnouncement = copied => {
 
 export const ConnectMenu = () => {
   const [open, setOpen] = useState(false)
-  const [groupValue, setGroupValue] = useState(CONNECT_GROUPS[0].value)
   const [copied, copy] = useCopied()
   const rootRef = useRef(null)
   const triggerRef = useRef(null)
@@ -248,7 +235,7 @@ export const ConnectMenu = () => {
 
   useEffect(() => {
     if (focusesPanel(open)) {
-      popoverRef.current?.querySelector('[aria-selected="true"]')?.focus()
+      popoverRef.current?.querySelector('a, button')?.focus()
     }
   }, [open])
 
@@ -267,8 +254,6 @@ export const ConnectMenu = () => {
     })
     if (action) close(action)
   }
-
-  const group = CONNECT_GROUPS.find(entry => entry.value === groupValue)
 
   return (
     <Root ref={rootRef} onKeyDown={onKeyDown} onBlur={onBlur}>
@@ -296,26 +281,19 @@ export const ConnectMenu = () => {
           role='dialog'
           aria-label='Connect Microlink to your agent'
         >
-          <TabsSlot>
-            <SegmentedTabs
-              label='Agent type'
-              options={TAB_OPTIONS}
-              value={groupValue}
-              onChange={setGroupValue}
-              tabId={value => `${TAB_ID_PREFIX}-${value}`}
-              panelId={() => PANEL_ID}
-            />
-          </TabsSlot>
-          <div
-            id={PANEL_ID}
-            role='tabpanel'
-            aria-labelledby={`${TAB_ID_PREFIX}-${groupValue}`}
-          >
-            {group.clients.map(client => (
+          <RowGrid>
+            {CONNECT_CLIENTS.map(client => (
               <ClientRow key={client.id} client={client} />
             ))}
-          </div>
-          <GroupFooter footer={group.footer} copied={copied} copy={copy} />
+          </RowGrid>
+          {CONNECT_FOOTERS.map(footer => (
+            <MenuFooter
+              key={footer.id}
+              footer={footer}
+              copied={copied}
+              copy={copy}
+            />
+          ))}
         </Popover>
       )}
       <span aria-live='polite' css={visuallyHiddenCss}>

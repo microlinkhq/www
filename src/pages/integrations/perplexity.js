@@ -5,7 +5,7 @@ import {
   ClientPage
 } from 'components/pages/integrations/client-page'
 
-const CLIENT_ID = 'claude-code'
+const CLIENT_ID = 'perplexity'
 
 export const Head = () => <ClientHead id={CLIENT_ID} />
 

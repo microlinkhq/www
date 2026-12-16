@@ -5,10 +5,9 @@ import Container from 'components/elements/Container'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import Terminal from 'components/elements/Terminal/Terminal'
-import { agentCopy } from 'helpers/agent-copy'
 import { layout, SECTION_VERTICAL_SPACING, theme } from 'theme'
 
-export const AgentInstructions = ({ clients, url }) => (
+export const AgentInstructions = ({ copy }) => (
   <Container
     as='section'
     id='for-agents'
@@ -43,7 +42,7 @@ export const AgentInstructions = ({ clients, url }) => (
           whiteSpace: 'pre-wrap'
         })}
       >
-        {agentCopy({ clients, url })}
+        {copy}
       </Box>
     </Terminal>
   </Container>
