@@ -97,7 +97,7 @@ export const CONTENT = {
         kicker: 'Cached with the preview',
         title: 'Colors ride along with the metadata you already fetch.',
         body: 'Because palette is part of the metadata response, a link preview and its theme share one request and one cache entry. Responses are cached for 24 hours by default, and cache hits do not count against your quota.',
-        note: 'When not to: a monochrome logo or a photographic hero image produces a palette that is not the brand color. Fall back to your own accent when the pair looks off.'
+        note: 'When not to: a monochrome logo or a photographic hero image produces a palette that is not the brand color. Fall back to your own accent, or to the [colors the page itself uses](/docs/api/parameters/brand/colors), when the pair looks off.'
       }
     ]
   },
