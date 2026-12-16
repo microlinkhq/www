@@ -109,8 +109,8 @@ test('shows a request error and an input error', () => {
 })
 
 test('the input icon follows the typed domain', () => {
-  state.current = { inputUrl: 'acme.com' }
-  expect(renderMarkup(<Hero />)).toContain('acme.com')
-  state.current = { inputUrl: '' }
-  expect(renderMarkup(<Hero />)).not.toContain('acme.com')
+  state.current = { inputUrl: ' acme.com ' }
+  expect(renderMarkup(<Hero />)).toContain('alt="Logo for https://acme.com"')
+  state.current = { inputUrl: '  ' }
+  expect(renderMarkup(<Hero />)).not.toContain('alt="Logo for')
 })
