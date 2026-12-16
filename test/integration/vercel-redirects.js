@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import middleware, { config } from '../../middleware.js'
+import { DESIGN_MD_PATH } from '../../src/helpers/design-md-card.js'
 
 const { redirects } = JSON.parse(
   fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8')
@@ -152,7 +153,7 @@ describe('design-md share card', () => {
 
   test('only a crawler asking for a page with a site gets a new card', () => {
     const fetch = stubPage(STATIC_PAGE)
-    expect(config.matcher).toContain('/tools/design-md')
+    expect(config.matcher).toContain(DESIGN_MD_PATH)
     for (const query of ['', '?url=', '?url=localhost', '?view=json']) {
       expect(share(query)).toBeUndefined()
     }
@@ -203,4 +204,14 @@ describe('design-md share card', () => {
     )
     expect(await share('?url=penpot.app')).toBeUndefined()
   })
+})
+
+test('the middleware matcher is a literal list, as Vercel reads it statically', () => {
+  const source = fs.readFileSync(
+    path.join(process.cwd(), 'middleware.js'),
+    'utf8'
+  )
+  const matcher = source.match(/matcher:\s*(\[[^\]]*\])/)[1]
+  expect(matcher).not.toMatch(/\.\.\.|[A-Z_]{3,}/)
+  expect(JSON.parse(matcher.replace(/'/g, '"'))).toEqual(config.matcher)
 })

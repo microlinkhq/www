@@ -12,7 +12,7 @@ const PAGE_FETCH_TIMEOUT = 1500
 const STALE_HEADERS = ['content-length', 'content-encoding', 'etag']
 
 export const config = {
-  matcher: [...PAYMENT_PATHS, DESIGN_MD_PATH]
+  matcher: ['/payment/update', '/payment/update.md', '/tools/design-md']
 }
 
 const isLinkPreview = request =>
