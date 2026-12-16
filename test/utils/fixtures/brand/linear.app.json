@@ -1,0 +1,360 @@
+{
+  "colorScheme": "light",
+  "logo": {
+    "icon": {
+      "url": "https://static.linear.app/vmc/order_1298632113_logo.svg",
+      "type": "svg",
+      "width": 256,
+      "height": 256
+    },
+    "wordmark": {
+      "url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJvdmVyZmxvdzpoaWRkZW47bWF4LXdpZHRoOjEwMCUiIGhlaWdodD0iMjIiIHZpZXdCb3g9IjAgMCA0MDAgMTAwIiBmaWxsPSJjdXJyZW50Q29sb3IiIGNvbG9yPSJjdXJyZW50Q29sb3IiPjxjbGlwUGF0aCBpZD0id2JmY2FjOTAzZDIzODNlZTFlNGM0MzZlMWIzN2Y4OTE3LWNsaXAiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI0MDAiIGhlaWdodD0iMTAwIj48L3JlY3Q+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjd2JmY2FjOTAzZDIzODNlZTFlNGM0MzZlMWIzN2Y4OTE3LWNsaXApIj48cGF0aCBkPSJNMTIuOTI3IDE2LjM3MWExLjQ3IDEuNDcgMCAwIDAgLjA2MSAyLjAyN2w2OC41OTUgNjguNTk0Yy41NTUuNTU1IDEuNDQ2LjU5IDIuMDI2LjA2MiAxMC4wNTgtOS4xNTIgMTYuMzcyLTIyLjM0OCAxNi4zNzItMzcuMDE4Qzk5Ljk4IDIyLjQwMiA3Ny41NzkgMCA0OS45NDUgMGMtMTQuNjcgMC0yNy44NjYgNi4zMTMtMzcuMDE4IDE2LjM3MU00LjM1MyAyOS4zOWExLjQ3IDEuNDcgMCAwIDAgLjMwOSAxLjY0OEw2OC45NDMgOTUuMzJjLjQzNC40MzQgMS4wOS41NjIgMS42NDguMzA4YTUwIDUwIDAgMCAwIDQuMzM1LTIuMjI3Yy44MzQtLjQ4Mi45NjItMS42Mi4yOC0yLjNMOC44ODIgMjQuNzczYy0uNjgtLjY4LTEuODE4LS41NTMtMi4zLjI4MWE1MCA1MCAwIDAgMC0yLjIyOCA0LjMzNG0tMy45IDE4LjQwN2ExLjQ4IDEuNDggMCAwIDEtLjQzMi0xLjE0cS4yLTIuOTg2Ljc0LTUuODY2Yy4yMTUtMS4xNSAxLjYyLTEuNTUgMi40NDgtLjcyMmw1Ni43MDMgNTYuNzA0Yy44MjguODI3LjQyOSAyLjIzMy0uNzIyIDIuNDQ4YTUwIDUwIDAgMCAxLTUuODY1Ljc0IDEuNDggMS40OCAwIDAgMS0xLjE0LS40MzN6bTMuNDggMTMuOTYzYy0xLjAzMy0xLjAzMy0yLjctLjE0My0yLjMyMiAxLjI2OEM2LjIyMSA4MC4yMiAxOS43NjEgOTMuNzYgMzYuOTU0IDk4LjM3YzEuNDEuMzc5IDIuMy0xLjI4OSAxLjI2OC0yLjMyMnoiPjwvcGF0aD48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTIwMS42MDIgMjcuNTM2YzMuNTg3IDAgNi40OTQtMi45MTggNi40OTQtNi41MThzLTIuOTA3LTYuNTE3LTYuNDk0LTYuNTE3LTYuNDkzIDIuOTE4LTYuNDkzIDYuNTE4IDIuOTA3IDYuNTE3IDYuNDkzIDYuNTE3bS01NS42MjEgNTYuODR2LTY5Ljg3aDExLjU0djU5LjY0OGgzMS4xMTV2MTAuMjIzem04Mi4xMzYtMjguNTExdjI4LjUxaC0xMS4xNjZWMzQuODU3aDExLjAyNnY4LjQ4N2wuMTQtLjA5NHExLjY4Mi0zLjk4NiA1LjQyLTYuNjU5IDMuNzM3LTIuNzIgOS41MzEtMi43MiA1LjEzOSAwIDkuMzQ0IDIuMjk5IDQuMjA0IDIuMjUgNi43MjcgNi42MTEgMi41MjMgNC4zNjIgMi41MjMgMTAuNjkydjMwLjkwM2gtMTEuMTY2VjU1LjAycTAtNS42MjgtMi45OS04LjUzNS0yLjk0My0yLjk1NC03Ljg5Ni0yLjk1NC0zLjE3NyAwLTUuNzkzIDEuMzEzdC00LjE1OCA0LjAzMi0xLjU0MiA2Ljk4OE0zMjkuMjIyIDgzLjUzcTMuODMxIDEuNjQyIDguNzgzIDEuNjQyIDQuMDY1IDAgNi45NjEtMS4wMzIgMi44OTgtMS4wNzggNC43NjYtMi44NiAxLjkxNS0xLjc4MiAzLjAzNy0zLjg5M2guMTg3djYuOTg4aDEwLjY5OVY1MC4yODNxMC0zLjYxLTEuNDAyLTYuNjEyLTEuNDAxLTMtNC4wNjUtNS4yMDUtMi42MTYtMi4yMDUtNi4zNTQtMy4zNzYtMy43MzctMS4yMi04LjQwOS0xLjIyLTYuNCAwLTExLjA3MyAyLjIwNS00LjYyNSAyLjE1Ny03LjI0MiA1LjgxNHQtMi44NSA4LjI1NGgxMC43OTNhNy4xNSA3LjE1IDAgMCAxIDEuNDk1LTMuODQ2cTEuMzA4LTEuNjg3IDMuNTUxLTIuNjI2IDIuMjQyLS45ODQgNS4xODYtLjk4NHQ0Ljk5OS45ODRxMi4xMDIuOTg2IDMuMjIzIDIuNjczIDEuMTIyIDEuNjg5IDEuMTIyIDMuOTR2LjM3NXEwIDEuNjg3LTEuMTY4IDIuNDg1LTEuMTIyLjc5Ny0zLjgzMSAxLjE3Mi0yLjY2NC4zNzUtNy4yODkuODkxYTU5IDU5IDAgMCAwLTcuMjg4IDEuMjY2cS0zLjUwNC44NDQtNi4yNjEgMi40ODZhMTIuMjUgMTIuMjUgMCAwIDAtNC4yOTggNC4zNnEtMS41ODggMi43Mi0xLjU4OCA2Ljk4OCAwIDQuOTIzIDIuMjQyIDguMjUzIDIuMjQzIDMuMjgyIDYuMDc0IDQuOTdtMTguMDgxLTguM3EtMi43MSAxLjQ1NC02LjY4MSAxLjQ1NC00LjAxOSAwLTYuNDAxLTEuNjg4LTIuMzgzLTEuNzM2LTIuMzgzLTQuNzM2IDAtMi4zNDUgMS4zMDgtMy43OTkgMS4zNTYtMS40NTQgMy41NTEtMi4yOTd0NC43NjUtMS4xNzNxMS44NjktLjI4MSAzLjY0NS0uNTYyIDEuNzc1LS4zMjkgMy4zMTctLjYxIDEuNTQyLS4zMjkgMi42MTYtLjY1NyAxLjEyMi0uMzI4IDEuNjM1LS43MDN2NS41MzNxMCAyLjkwOC0xLjM1NSA1LjM0Ni0xLjMwOCAyLjM5Mi00LjAxNyAzLjg5Mm0yNi4wOTQgOS4xNDV2LTQ5LjUyaDEwLjc0NXY4LjE2aC4xNDFxMS4zNTQtNC4yMiA0LjI1MS02LjQyNSAyLjk0My0yLjI1IDcuNzA5LTIuMjUgMS4xNjkgMCAyLjEwMi4wOTMuOTgyLjA0OCAxLjYzNi4wOTRWNDQuNjFhNDEgNDEgMCAwIDAtMi4xNDktLjIzNCAzNiAzNiAwIDAgMC0zLjI3MS0uMTRxLTIuNzU2IDAtNS4wNDYgMS4yNjUtMi4yOSAxLjI2Ny0zLjY0NCAzLjg5Mi0xLjMwOCAyLjU4LTEuMzA4IDYuNTE4djI4LjQ2NXptLTE3Ny40MDEgMHYtNDkuNTJoMTEuMTY2djQ5LjUyem04NC4yMzgtMi4yMDRxNS4zNzMgMy4zMyAxMi43NTUgMy4zMjkgNS43IDAgMTAuMzcyLTIuMDYzIDQuNzE5LTIuMTEgNy44NDktNS43NjggMy4xMy0zLjcwNSA0LjA2NS04LjUzNWgtMTAuNTEyYTEwLjEgMTAuMSAwIDAgMS0yLjI5IDMuODkycS0xLjU0MSAxLjY0Mi0zLjg3NyAyLjU4LTIuMzM3LjkzNy01LjQyLjkzNy00LjE1OCAwLTcuMTQ4LTEuODc1LTIuOTQzLTEuODc2LTQuNDg1LTUuMjA1LTEuNC0zLjA2NS0xLjUyOS02Ljk0aDM1LjkxNVY1OS41MnEwLTUuNzIxLTEuNjgyLTEwLjQxLTEuNjgyLTQuNzM1LTQuNzY2LTguMTYtMy4wODItMy40Ny03LjQyOC01LjM0NS00LjI5OC0xLjg3NS05LjU3OC0xLjg3Ni02Ljg2NyAwLTEyLjE0NyAzLjMzdC04LjI3IDkuMTktMi45OSAxMy40MTJxMCA3LjUwMyAyLjg5NyAxMy4zNjQgMi44OTcgNS44MTUgOC4yNjkgOS4xNDVtMjMuNTAxLTMyLjc3OXEtMS41NDItMy4xODktNC4zOTItNC45MjMtMi44NS0xLjczNi02LjcyOC0xLjczNi0zLjgzMSAwLTYuNjgxIDEuNzM2LTIuODAyIDEuNzM0LTQuMzkxIDQuOTIzLTEuMTM0IDIuMzEtMS40MzQgNS4yNTJoMjUuMDU5cS0uMy0yLjk0Mi0xLjQzMy01LjI1MiI+PC9wYXRoPjwvZz48L3N2Zz4=",
+      "type": "svg",
+      "width": 400,
+      "height": 100
+    },
+    "dark": null
+  },
+  "colors": {
+    "primary": "#E5E5E6",
+    "accent": "#E4F222",
+    "background": "#08090A",
+    "surface": "#131415",
+    "inverse": "#E6EEFF",
+    "text": "#F7F8F8",
+    "textMuted": "#D0D6E0",
+    "border": "#23252A",
+    "palette": [
+      {
+        "hex": "#08090A",
+        "usage": 0.84
+      },
+      {
+        "hex": "#E6EEFF",
+        "usage": 0.044
+      },
+      {
+        "hex": "#F7F8F8",
+        "usage": 0.044
+      },
+      {
+        "hex": "#E4F222",
+        "usage": 0.026
+      },
+      {
+        "hex": "#FFFFFF",
+        "usage": 0.026
+      },
+      {
+        "hex": "#131415",
+        "usage": 0.012
+      },
+      {
+        "hex": "#1A1A1B",
+        "usage": 0.0027
+      },
+      {
+        "hex": "#0F1011",
+        "usage": 0.002
+      }
+    ],
+    "variables": {
+      "--_number-flow-dx": "0px",
+      "--active-tab-height": "0px",
+      "--active-tab-left": "0px",
+      "--active-tab-top": "0px",
+      "--active-tab-width": "0px",
+      "--bg-offset-y": "0px",
+      "--border-hairline": ".5px",
+      "--color-accent": "#7170FF",
+      "--color-accent-hover": "#828FFF",
+      "--color-accent-tint": "#18182F",
+      "--color-bg-level-0": "#08090A",
+      "--color-bg-level-1": "#0F1011",
+      "--color-bg-level-2": "#141516",
+      "--color-bg-level-3": "#191A1B",
+      "--color-bg-marketing": "#010102",
+      "--color-bg-panel": "#0F1011",
+      "--color-bg-primary": "#08090A",
+      "--color-bg-quaternary": "#28282C",
+      "--color-bg-quinary": "#282828",
+      "--color-bg-secondary": "#1C1C1F",
+      "--color-bg-tertiary": "#232326",
+      "--color-bg-tint": "#141516",
+      "--color-bg-translucent": "#FFFFFF0D",
+      "--color-black": "#000000",
+      "--color-blue": "#4EA7FC",
+      "--color-border-primary": "#23252A",
+      "--color-border-secondary": "#34343A",
+      "--color-border-tertiary": "#3E3E44",
+      "--color-border-translucent": "#FFFFFF0D",
+      "--color-border-translucent-strong": "#FFFFFF14",
+      "--color-brand-bg": "#5E6AD2",
+      "--color-brand-text": "#FFFFFF",
+      "--color-button-invert-bg": "#E5E5E6",
+      "--color-button-invert-bg-hover": "#FFFFFF",
+      "--color-fg-primary": "#F7F8F8",
+      "--color-fg-quaternary": "#62666D",
+      "--color-fg-secondary": "#D0D6E0",
+      "--color-fg-tertiary": "#8A8F98",
+      "--color-green": "#27A644",
+      "--color-indigo": "#5E6AD2",
+      "--color-line-primary": "#37393A",
+      "--color-line-quaternary": "#141515",
+      "--color-line-secondary": "#202122",
+      "--color-line-tertiary": "#18191A",
+      "--color-line-tint": "#141516",
+      "--color-linear-build": "#D4B144",
+      "--color-linear-plan": "#68CC58",
+      "--color-linear-security": "#7A7FAD",
+      "--color-link-hover": "#FFFFFF",
+      "--color-link-primary": "#828FFF",
+      "--color-orange": "#FC7840",
+      "--color-overlay-primary": "#000000D9",
+      "--color-red": "#EB5757",
+      "--color-selection-bg": "#555FBB",
+      "--color-selection-dim": "#5E6AD233",
+      "--color-selection-text": "#FFFFFF",
+      "--color-teal": "#00B8CC",
+      "--color-text-primary": "#F7F8F8",
+      "--color-text-quaternary": "#62666D",
+      "--color-text-secondary": "#D0D6E0",
+      "--color-text-tertiary": "#8A8F98",
+      "--color-white": "#FFFFFF",
+      "--color-yellow": "#F0BF00",
+      "--editor-bg-border-thin": "#3D3F44",
+      "--editor-bg-shade": "#222427",
+      "--editor-bg-shade-hover": "#24262A",
+      "--editor-block-menu-offset": "28px",
+      "--editor-block-menu-size": "20px",
+      "--editor-block-radius": "6px",
+      "--editor-block-spacing": "1rem",
+      "--editor-border-solid": "#37393E",
+      "--editor-border-solid-hover": "#424449",
+      "--editor-bullet-disc-offset": ".5em",
+      "--editor-bullet-disc-width": ".5em",
+      "--editor-font-size": ".9375rem",
+      "--editor-hairline": "0.5px",
+      "--editor-image-max-height": "600px",
+      "--editor-last-invisible-paragraph-spacing": "10px",
+      "--editor-letter-spacing": "-.00666667em",
+      "--editor-placeholder-height": "0px",
+      "--editor-surface-background": "#1E2022",
+      "--editor-text-color": "#E4E5E9",
+      "--editor-todolist-checkbox-width": "14px",
+      "--focus-ring-color": "#5E69D1",
+      "--focus-ring-offset": "2px",
+      "--focus-ring-width": "1px",
+      "--font-monospace": "\"Berkeley Mono\", ui-monospace, \"SF Mono\", \"Menlo\", monospace",
+      "--font-regular": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Roboto\", \"Oxygen\", \"Ubuntu\", \"Cantarell\", \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "--font-serif-display": "\"Tiempos Headline\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
+      "--font-size-large": "1.125rem",
+      "--font-size-largePlus": "1.125rem",
+      "--font-size-micro": ".6875rem",
+      "--font-size-microPlus": ".6875rem",
+      "--font-size-mini": ".75rem",
+      "--font-size-miniPlus": ".75rem",
+      "--font-size-regular": ".9375rem",
+      "--font-size-regularPlus": ".9375rem",
+      "--font-size-small": ".8125rem",
+      "--font-size-smallPlus": ".8125rem",
+      "--font-size-title1": "2.25rem"
+    }
+  },
+  "typography": {
+    "fonts": [
+      {
+        "family": "Inter Variable",
+        "role": "sans",
+        "fallbacks": [
+          "SF Pro Display",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Segoe UI",
+          "Roboto",
+          "Oxygen",
+          "Ubuntu",
+          "Cantarell",
+          "Open Sans",
+          "Helvetica Neue",
+          "sans-serif"
+        ],
+        "variable": true,
+        "weights": [
+          100,
+          900
+        ],
+        "source": "self-hosted",
+        "files": [
+          {
+            "url": "https://static.linear.app/fonts/InterVariable.woff2?v=4.1",
+            "format": "woff2",
+            "weight": "100 900",
+            "style": "normal"
+          },
+          {
+            "url": "https://static.linear.app/fonts/InterVariable-Italic.woff2?v=4.1",
+            "format": "woff2",
+            "weight": "100 900",
+            "style": "italic"
+          }
+        ]
+      }
+    ],
+    "scale": {
+      "display": null,
+      "h1": {
+        "font": "Inter Variable",
+        "size": 44,
+        "weight": 590,
+        "lineHeight": 44,
+        "letterSpacing": -0.44
+      },
+      "h2": {
+        "font": "Inter Variable",
+        "size": 32,
+        "weight": 590,
+        "lineHeight": 40,
+        "letterSpacing": -0.16
+      },
+      "h3": {
+        "font": "Inter Variable",
+        "size": 22.11,
+        "weight": 590,
+        "lineHeight": 29.48,
+        "letterSpacing": 0
+      },
+      "h4": {
+        "font": "Inter Variable",
+        "size": 17.5,
+        "weight": 590,
+        "lineHeight": 22.11,
+        "letterSpacing": 0
+      },
+      "lead": null,
+      "body": {
+        "font": "Inter Variable",
+        "size": 18,
+        "weight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0
+      },
+      "small": {
+        "font": "Inter Variable",
+        "size": 13.82,
+        "weight": 400,
+        "lineHeight": 22.11,
+        "letterSpacing": 0
+      },
+      "code": null
+    }
+  },
+  "layout": {
+    "spacing": {
+      "base": null,
+      "scale": [
+        4,
+        5.53,
+        6,
+        7.37,
+        8,
+        12,
+        30,
+        32
+      ]
+    },
+    "radius": {
+      "scale": [
+        4,
+        5.53,
+        7.37,
+        8,
+        11.05,
+        18.42
+      ],
+      "full": true
+    },
+    "shadows": [
+      "0 0 0 0.5px #FFFFFF23, 0 0.5px 1px 1px #0000004D",
+      "0 0 0 1px inset #FFFFFF14",
+      "0 0 0 1.84242px #08090A",
+      "0 5px 2px 0 #00000003, 0 3px 2px 0 #0000000A, 0 1px 1px 0 #00000012, 0 0 1px 0 #00000014",
+      "0 0 0 1px inset #FFFFFF08, 0 1px 0 0 inset #FFFFFF0A, 0 0 0 1px #00000099, 0 4px 4px 0 #0000001A"
+    ],
+    "maxWidth": 1364,
+    "breakpoints": [
+      560,
+      600,
+      641,
+      769,
+      928,
+      1025,
+      1140,
+      1281,
+      1439,
+      1440,
+      1536
+    ],
+    "motion": {
+      "durations": [
+        150,
+        160,
+        200
+      ],
+      "easings": [
+        "ease-out",
+        "ease",
+        "cubic-bezier(.32,.72,0,1)"
+      ]
+    }
+  },
+  "components": {
+    "button": {
+      "primary": {
+        "background": "#E5E5E6",
+        "color": "#08090A",
+        "radius": 9999,
+        "padding": [
+          0,
+          16,
+          0,
+          16
+        ],
+        "size": 15,
+        "weight": 510,
+        "border": "1px solid #E5E5E6",
+        "focus": {
+          "outline": "1px solid #5E69D1"
+        }
+      },
+      "secondary": {
+        "background": "#1B1C1D",
+        "color": "#959597",
+        "radius": 9999,
+        "padding": [
+          0,
+          9.21,
+          0,
+          9.21
+        ],
+        "size": 11.05,
+        "weight": 510,
+        "border": null
+      }
+    },
+    "link": {
+      "color": "#8A8F98",
+      "decoration": "none",
+      "focus": {
+        "outline": "1px solid #5E69D1"
+      }
+    },
+    "input": null,
+    "card": null,
+    "nav": {
+      "height": 73,
+      "background": null,
+      "sticky": false
+    }
+  }
+}

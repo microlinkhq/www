@@ -114,6 +114,7 @@ const FOOTER_COLUMNS = [
         href: '/tools/linkedin-post-inspector'
       },
       { label: 'Sitemap URLs', href: '/tools/sitemap' },
+      { label: 'DESIGN.md Generator', href: '/tools/design-md' },
       { label: 'Website Screenshot', href: '/tools/website-screenshot' },
       { label: 'HTML to Image', href: '/tools/html-to-image' },
       { label: 'Embed URL', href: '/tools/embed-url' },

@@ -9,7 +9,8 @@ import {
   Map as MapIcon,
   Download as DownloadIcon,
   MessageSquareQuote as PostIcon,
-  ScanSearch as InspectIcon
+  ScanSearch as InspectIcon,
+  Palette as PaletteIcon
 } from 'lucide-react'
 
 import { Camera as CameraIcon } from 'components/icons/Camera'
@@ -17,6 +18,7 @@ import { BookImage as BookImageIcon } from 'components/icons/BookImage'
 import { Bug as BugIcon } from 'components/icons/Bug'
 import EmbedToolPreview from 'components/patterns/Tools/EmbedToolPreview'
 import SitemapPreview from 'components/patterns/Tools/SitemapPreview'
+import DesignMdPreview from 'components/patterns/Tools/DesignMdPreview'
 import VideoDownloaderPreview from 'components/patterns/Tools/VideoDownloaderPreview'
 import HtmlToImagePreview from 'components/patterns/Tools/HtmlToImagePreview'
 import TweetScreenshotPreview from 'components/patterns/Tools/TweetScreenshotPreview'
@@ -174,6 +176,14 @@ export const TOOLS = [
         href: '/tools/sitemap',
         icon: MapIcon,
         preview: SitemapPreview
+      },
+      {
+        title: 'DESIGN.md Generator',
+        description:
+          'Extract any website’s design system: colors, fonts, type scale, components, radius and spacing. Preview it and download a DESIGN.md for your coding agent.',
+        href: '/tools/design-md',
+        icon: PaletteIcon,
+        preview: DesignMdPreview
       }
     ]
   },

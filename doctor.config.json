@@ -371,6 +371,14 @@
         "rules": [
           "react-doctor/control-has-associated-label"
         ]
+      },
+      {
+        "files": [
+          "src/helpers/design-md.js"
+        ],
+        "rules": [
+          "react-doctor/no-unguarded-throwing-parse-call"
+        ]
       }
     ]
   }

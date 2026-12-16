@@ -45,7 +45,8 @@ describe('toolbar grouped sections', () => {
       'LinkedIn Post Inspector',
       'Difftool',
       'Geolocation',
-      'Sitemap URLs'
+      'Sitemap URLs',
+      'DESIGN.md Generator'
     ])
     expect(
       groupOf('Tools', 'Inspect').items.find(

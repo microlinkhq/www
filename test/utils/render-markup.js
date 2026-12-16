@@ -10,3 +10,5 @@ export const renderMarkup = (element, { url = '/' } = {}) =>
       <ThemeProvider theme={themeSpec}>{element}</ThemeProvider>
     </ServerLocation>
   )
+
+export const textOf = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')

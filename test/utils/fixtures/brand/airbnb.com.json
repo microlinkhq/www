@@ -1,0 +1,353 @@
+{
+  "colorScheme": "light",
+  "logo": {
+    "icon": {
+      "url": "https://vmc.digicert.com/943602a6-7765-4202-89eb-fa89bead4880.svg",
+      "type": "svg",
+      "width": 150,
+      "height": 150
+    },
+    "wordmark": {
+      "url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJvdmVyZmxvdzpoaWRkZW47bWF4LXdpZHRoOjEwMCUiIHdpZHRoPSIxMDIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzNDkwIDEwODAiIGRpc3BsYXk9ImJsb2NrIj48Y2xpcFBhdGggaWQ9IndmNThlMTdjY2IxMzcwOTM1YjYwZDVkNzMwNmE2YTgyNy1jbGlwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMzQ5MCIgaGVpZ2h0PSIxMDgwIj48L3JlY3Q+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjd2Y1OGUxN2NjYjEzNzA5MzViNjBkNWQ3MzA2YTZhODI3LWNsaXApIj48cGF0aCBkPSJNMTQ5NC43MSA0NTYuOTUzQzE0NTguMjggNDEyLjE3OCAxNDA4LjQ2IDM4OS44OTIgMTM0OS42OCAzODkuODkyQzEyMzMuNTEgMzg5Ljg5MiAxMTQ2LjE4IDQ4MS45MDYgMTE0Ni4xOCA2MDUuODkyQzExNDYuMTggNzI5Ljg3NyAxMjMzLjUxIDgyMS44OTIgMTM0OS42OCA4MjEuODkyQzE0MDguNDYgODIxLjg5MiAxNDU4LjI4IDc5OS42MDUgMTQ5NC43MSA3NTQuODNMMTUwMC45NSA4MTAuMTk1SDE1ODkuODRWNDAxLjU4OEgxNTAwLjk1TDE0OTQuNzEgNDU2Ljk1M1pNMTM2OS4xOCA3MzYuODk1QzEyOTUuMzMgNzM2Ljg5NSAxMjQyLjA4IDY4My40MSAxMjQyLjA4IDYwNS44OTJDMTI0Mi4wOCA1MjguMzczIDEyOTUuMzMgNDc0Ljg4OCAxMzY5LjE4IDQ3NC44ODhDMTQ0My4wMiA0NzQuODg4IDE0OTUuNDkgNTI5LjE1MyAxNDk1LjQ5IDYwNS44OTJDMTQ5NS40OSA2ODIuNjMgMTQ0My44IDczNi44OTUgMTM2OS4xOCA3MzYuODk1Wk0xNjU2LjExIDgxMC4xOTVIMTc1MC40NlY0MDEuNTg4SDE2NTYuMTFWODEwLjE5NVpNOTQ4LjkxMiA2NjYuNzE1Qzg3NS42MTggNTA2Ljg1OSA3OTUuMzA4IDM0NC42NjQgNzEzLjQzOCAxODQuODA5QzY5OC42MjMgMTU1LjE3NyA2NzAuNTU0IDk4LjI1MjcgNjQ1LjYwMyA2Ny44NDEyQzYwOS43MzYgMjQuMTczMyA1NTYuNzE1IDAuNzc5Nzg1IDUwMi45MTUgMC43Nzk3ODVDNDQ5LjExNSAwLjc3OTc4NSAzOTYuMDk0IDI0LjE3MzMgMzYwLjIyNyA2Ny44NDEyQzMzNS4yNzcgOTguMjUyNyAzMDcuMjA3IDE1NS4xNzcgMjkyLjM5MiAxODQuODA5QzIxMC41MjIgMzQ0LjY2NCAxMzAuMjEyIDUwNi44NTkgNTYuOTE4NyA2NjYuNzE1QzQ3LjU2MjEgNjg3Ljc2OSAyNC45NTA0IDczNy42NzUgMTYuMzczNiA3NjAuMjg5QzYuMjM3MyA3ODcuNTgxIDAuNzc5Mjk3IDgxNy4yMTMgMC43NzkyOTcgODQ2Ljg0NUMwLjc3OTI5NyA5NzUuNTA5IDEwMS4zNjIgMTA3OS4yMiAyMzUuNDczIDEwNzkuMjJDMzQ2LjE5MyAxMDc5LjIyIDQzNC4zIDEwMDguMjYgNTAyLjkxNSA5MzQuMThDNTcxLjUzIDEwMDguMjYgNjU5LjYzOCAxMDc5LjIyIDc3MC4zNTcgMTA3OS4yMkM5MDQuNDY4IDEwNzkuMjIgMTAwNS44MyA5NzUuNTA5IDEwMDUuODMgODQ2Ljg0NUMxMDA1LjgzIDgxNy4yMTMgOTk5LjU5MyA3ODcuNTgxIDk4OS40NTcgNzYwLjI4OUM5ODAuODggNzM3LjY3NSA5NTguMjY4IDY4Ny43NjkgOTQ4LjkxMiA2NjYuNzE1Wk01MDIuOTE1IDgxMC4xOTVDNDQ3LjU1NSA3MzguNDU1IDM5Ni4wOTQgNjQ5LjU2IDM5Ni4wOTQgNTc3LjgxOUMzOTYuMDk0IDUwNi4wNzkgNDQ2Ljc3NiA0NzAuMjA5IDUwMi45MTUgNDcwLjIwOUM1NTkuMDU1IDQ3MC4yMDkgNjEwLjUxNiA1MDguNDE5IDYxMC41MTYgNTc3LjgxOUM2MTAuNTE2IDY0Ny4yMiA1NTguMjc1IDczOC40NTUgNTAyLjkxNSA4MTAuMTk1Wk03NzAuMzU3IDk5OC45MDJDNjg4LjM2MiA5OTguOTAyIDYxOC4wMzIgOTQxLjU1NyA1NTUuNzQxIDg3Mi42NTZDNjE5Ljk2NiA3OTIuNTQxIDY5MC44MjYgNjc5LjEyMSA2OTAuODI2IDU3Ny44MTlDNjkwLjgyNiA0NTguNTEzIDU5OC4wNCAzODkuODkyIDUwMi45MTUgMzg5Ljg5MkM0MDcuNzkgMzg5Ljg5MiAzMTUuNzg0IDQ1OC41MTMgMzE1Ljc4NCA1NzcuODE5QzMxNS43ODQgNjc5LjA5OCAzODYuMTQ1IDc5Mi40NzggNDUwLjE0NCA4NzIuNTkzQzM4Ny44NDUgOTQxLjUyNiAzMTcuNDkxIDk5OC45MDIgMjM1LjQ3MyA5OTguOTAyQzE0Ni41ODYgOTk4LjkwMiA4MS4wODk4IDkzMS4wNjEgODEuMDg5OCA4NDYuODQ1QzgxLjA4OTggODI2LjU3IDg0LjIwODcgODA3Ljg1NiA5MS4yMjYxIDc4OC4zNjFDOTguMjQzNiA3NzAuNDI2IDEyMC44NTUgNzIwLjUyIDEzMC4yMTIgNzAxLjAyNUMyMDMuNTA1IDU0MS4xNyAyODIuMjU2IDM4MC41MzQgMzY0LjEyNiAyMjAuNjc5QzM3OC45NDEgMTkxLjA0NyA0MDMuODkxIDE0MS45MjEgNDIyLjYwNSAxMTkuMzA3QzQ0Mi44NzcgOTQuMzUzOCA0NzAuOTQ3IDgxLjA5NzUgNTAyLjkxNSA4MS4wOTc1QzUzNC44ODMgODEuMDk3NSA1NjIuOTUzIDk0LjM1MzggNTgzLjIyNiAxMTkuMzA3QzYwMS45MzkgMTQxLjkyMSA2MjYuODkgMTkxLjA0NyA2NDEuNzA0IDIyMC42NzlDNzIzLjU3NCAzODAuNTM0IDgwMi4zMjUgNTQxLjE3IDg3NS42MTggNzAxLjAyNUM4ODQuOTc1IDcyMC41MiA5MDcuNTg3IDc3MC40MjYgOTE0LjYwNCA3ODguMzYxQzkyMS42MjIgODA3Ljg1NiA5MjUuNTIgODI2LjU3IDkyNS41MiA4NDYuODQ1QzkyNS41MiA5MzEuMDYxIDg1OS4yNDQgOTk4LjkwMiA3NzAuMzU3IDk5OC45MDJaTTMyODUuNzEgMzg5Ljg5MkMzMjI2LjkxIDM4OS44OTIgMzE3NS45NyA0MTMuMDk4IDMxMzkuOTEgNDU2Ljk1M1YyMjYuOTE3SDMwNDUuNTZWODEwLjE5NUgzMTM0LjQ1TDMxNDAuNjkgNzU0LjgzQzMxNzcuMTIgNzk5LjYwNSAzMjI2Ljk0IDgyMS44OTIgMzI4NS43MSA4MjEuODkyQzM0MDEuODkgODIxLjg5MiAzNDg5LjIyIDcyOS44NzcgMzQ4OS4yMiA2MDUuODkyQzM0ODkuMjIgNDgxLjkwNiAzNDAxLjg5IDM4OS44OTIgMzI4NS43MSAzODkuODkyWk0zMjY2LjIyIDczNi44OTVDMzE5MS42IDczNi44OTUgMzEzOS45MSA2ODIuNjMgMzEzOS45MSA2MDUuODkyQzMxMzkuOTEgNTI5LjE1MyAzMTkxLjYgNDc0Ljg4OCAzMjY2LjIyIDQ3NC44ODhDMzM0MC44NSA0NzQuODg4IDMzOTMuMzIgNTI4LjM3MyAzMzkzLjMyIDYwNS44OTJDMzM5My4zMiA2ODMuNDEgMzM0MC4wNyA3MzYuODk1IDMyNjYuMjIgNzM2Ljg5NVpNMjgyNy4yNCAzODkuODkyQzI3NjYuMTUgMzg5Ljg5MiAyNzIzLjU2IDQxOC4xODIgMjY5OS4zNyA0NTYuOTUzTDI2OTMuMTMgNDAxLjU4OEgyNjA0LjI0VjgxMC4xOTVIMjY5OC41OVY1NzMuOTIxQzI2OTguNTkgNTE2LjIxNyAyNzQxLjQ3IDQ3NC44ODggMjgwMC43MyA0NzQuODg4QzI4NTYuODcgNDc0Ljg4OCAyODg4Ljg0IDUxMy4wOTcgMjg4OC44NCA1NzguNTk5VjgxMC4xOTVIMjk4My4xOVY1NjYuOTAzQzI5ODMuMTkgNDU3LjczMyAyOTIzLjE1IDM4OS44OTIgMjgyNy4yNCAzODkuODkyWk0xOTExLjg2IDQ2MC4wNzJMMTkwNS42MiA0MDEuNTg4SDE4MTYuNzNWODEwLjE5NUgxOTExLjA4VjYwNC4zMzJDMTkxMS4wOCA1MzIuNTkyIDE5NTQuNzQgNDg2LjU4NSAyMDI3LjI2IDQ4Ni41ODVDMjA0Mi44NSA0ODYuNTg1IDIwNTguNDQgNDg4LjE0NCAyMDcwLjkyIDQ5Mi4wNDNWNDAxLjU4OEMyMDU5LjIyIDM5Ni45MSAyMDQ0LjQxIDM5NS4zNSAyMDI4LjA0IDM5NS4zNUMxOTc4LjU4IDM5NS4zNSAxOTM2LjY2IDQyMS4xNzcgMTkxMS44NiA0NjAuMDcyWk0yMzUzLjk2IDM4OS44OTJDMjI5NS4xNSAzODkuODkyIDIyNDQuMjEgNDEzLjA5OCAyMjA4LjE1IDQ1Ni45NTNWMjI2LjkxN0gyMTEzLjhWODEwLjE5NUgyMjAyLjY5TDIyMDguOTMgNzU0LjgzQzIyNDUuMzYgNzk5LjYwNSAyMjk1LjE4IDgyMS44OTIgMjM1My45NiA4MjEuODkyQzI0NzAuMTMgODIxLjg5MiAyNTU3LjQ2IDcyOS44NzcgMjU1Ny40NiA2MDUuODkyQzI1NTcuNDYgNDgxLjkwNiAyNDcwLjEzIDM4OS44OTIgMjM1My45NiAzODkuODkyWk0yMzM0LjQ2IDczNi44OTVDMjI1OS44NCA3MzYuODk1IDIyMDguMTUgNjgyLjYzIDIyMDguMTUgNjA1Ljg5MkMyMjA4LjE1IDUyOS4xNTMgMjI1OS44NCA0NzQuODg4IDIzMzQuNDYgNDc0Ljg4OEMyNDA5LjA5IDQ3NC44ODggMjQ2MS41NiA1MjguMzczIDI0NjEuNTYgNjA1Ljg5MkMyNDYxLjU2IDY4My40MSAyNDA4LjMxIDczNi44OTUgMjMzNC40NiA3MzYuODk1Wk0xNzAzLjI4IDIyNi45MTdDMTY2OS40OCAyMjYuOTE3IDE2NDIuMDggMjU0LjMyNiAxNjQyLjA4IDI4OC4xM0MxNjQyLjA4IDMyMS45MzQgMTY2OS40OCAzNDkuMzQzIDE3MDMuMjggMzQ5LjM0M0MxNzM3LjA5IDM0OS4zNDMgMTc2NC40OSAzMjEuOTM0IDE3NjQuNDkgMjg4LjEzQzE3NjQuNDkgMjU0LjMyNiAxNzM3LjA5IDIyNi45MTcgMTcwMy4yOCAyMjYuOTE3WiIgZmlsbD0iY3VycmVudGNvbG9yIj48L3BhdGg+PC9nPjwvc3ZnPg==",
+      "type": "svg",
+      "width": 102,
+      "height": 32
+    },
+    "dark": null
+  },
+  "colors": {
+    "primary": "#DA1249",
+    "accent": null,
+    "background": "#FFFFFF",
+    "surface": "#F7F7F7",
+    "inverse": "#282828",
+    "text": "#222222",
+    "textMuted": "#6C6C6C",
+    "border": "#FFFFFF80",
+    "palette": [
+      {
+        "hex": "#FFFFFF",
+        "usage": 0.55
+      },
+      {
+        "hex": "#F7F7F7",
+        "usage": 0.39
+      },
+      {
+        "hex": "#282828",
+        "usage": 0.052
+      },
+      {
+        "hex": "#FFFFFFCC",
+        "usage": 0.0065
+      },
+      {
+        "hex": "#F2F2F2",
+        "usage": 0.00081
+      },
+      {
+        "hex": "#FFFFFF4D",
+        "usage": 0.00024
+      }
+    ],
+    "variables": {
+      "--corner-radius-large16px-border-radius": "16px",
+      "--corner-radius-medium12px-border-radius": "12px",
+      "--corner-radius-small8px-border-radius": "8px",
+      "--corner-radius-tiny4px-border-radius": "4px",
+      "--corner-radius-xlarge20px-border-radius": "20px",
+      "--corner-radius-xxlarge24px-border-radius": "24px",
+      "--corner-radius-xxlarge28px-border-radius": "28px",
+      "--corner-radius-xxxlarge32px-border-radius": "32px",
+      "--elevation-sharp-edge-background": "#00000014",
+      "--floating-thread-header_avatar-size": "36px",
+      "--material-backgrounds-extra-thick-background-color": "#FFFFFFEC",
+      "--material-backgrounds-extra-thin-background-color": "#DADADA66",
+      "--material-backgrounds-regular-background-color": "#FAFAFAB8",
+      "--material-backgrounds-thick-background-color": "#F0F0F0DB",
+      "--material-backgrounds-thin-background-color": "#F0F0F080",
+      "--palette-always-black": "#000000",
+      "--palette-always-white": "#FFFFFF",
+      "--palette-arches": "#C13515",
+      "--palette-arches12": "#FFF8F6",
+      "--palette-arches2": "#B32505",
+      "--palette-bebe": "#EBEBEB",
+      "--palette-beige100": "#F7F6F2",
+      "--palette-beige1000": "#232221",
+      "--palette-beige200": "#F4F2EC",
+      "--palette-beige300": "#EEEBE5",
+      "--palette-beige400": "#DFDCD6",
+      "--palette-beige500": "#C5C1BB",
+      "--palette-beige600": "#8F8B87",
+      "--palette-beige700": "#6E6A66",
+      "--palette-beige800": "#53514E",
+      "--palette-beige900": "#413F3D",
+      "--palette-bg-ai-badge": "#FBFBFB",
+      "--palette-bg-avatar-scheme-blue": "#DDEDFE",
+      "--palette-bg-avatar-scheme-green": "#DCF1E1",
+      "--palette-bg-avatar-scheme-magenta": "#FAE6F5",
+      "--palette-bg-avatar-scheme-orange": "#FDE8D4",
+      "--palette-bg-avatar-scheme-purple": "#ECE9FE",
+      "--palette-bg-avatar-scheme-rausch": "#FEE5E7",
+      "--palette-bg-beige-disabled": "#F4F2EC",
+      "--palette-bg-beige-primary": "#232221",
+      "--palette-bg-beige-primary-hover": "#413F3D",
+      "--palette-bg-beige-primary-pressed": "#413F3D",
+      "--palette-bg-beige-secondary": "#DFDCD6",
+      "--palette-bg-beige-secondary-hover": "#C1C1C1",
+      "--palette-bg-beige-secondary-loading": "#DFDCD6",
+      "--palette-bg-beige-secondary-pressed": "#C5C1BB",
+      "--palette-bg-brand-secondary": "#FBEFF8",
+      "--palette-bg-chart-brand": "#FAE6F5",
+      "--palette-bg-cursor": "#000000",
+      "--palette-bg-dataviz-progress-green": "#DCF1E1",
+      "--palette-bg-dataviz-progress-red": "#FFE6E2",
+      "--palette-bg-default": "#8C8C8C",
+      "--palette-bg-default-disabled": "#8C8C8C",
+      "--palette-bg-discount": "#E6F6E9",
+      "--palette-bg-divider": "#EBEBEB",
+      "--palette-bg-fill-disabled": "#F4F2EC",
+      "--palette-bg-handle": "#8C8C8C",
+      "--palette-bg-handle-home-indicator": "#000000",
+      "--palette-bg-handle-hover": "#222222",
+      "--palette-bg-info": "#E8F3FE",
+      "--palette-bg-input": "#FFFFFF",
+      "--palette-bg-input-disabled": "#F2F2F2",
+      "--palette-bg-interactive": "#F2F2F2",
+      "--palette-bg-interactive-selected": "#222222",
+      "--palette-bg-invalid-filled": "#D7251C",
+      "--palette-bg-invalid-filled-hover": "#A3150F",
+      "--palette-bg-invalid-tint-secondary": "#FFE6E2",
+      "--palette-bg-link": "#0D4DAA",
+      "--palette-bg-loading": "#EBEBEB",
+      "--palette-bg-loading-tinted": "#00000014",
+      "--palette-bg-material-focused": "#FFFFFF01",
+      "--palette-bg-on-banner-action": "#FFFFFF",
+      "--palette-bg-pagination-dots-on-media": "#FFFFFF99",
+      "--palette-bg-pagination-on-media": "#FFFFFF",
+      "--palette-bg-placeholder": "#F0F8FF",
+      "--palette-bg-primary": "#FFFFFF",
+      "--palette-bg-primary-core": "#FF385C",
+      "--palette-bg-primary-disabled": "#F2F2F2",
+      "--palette-bg-primary-error": "#FFF5F3",
+      "--palette-bg-primary-hover": "#F7F7F7",
+      "--palette-bg-primary-invalid": "#FFF5F3",
+      "--palette-bg-primary-invalid-hover": "#FFEFEC",
+      "--palette-bg-primary-inverse": "#222222",
+      "--palette-bg-primary-inverse-disabled": "#DDDDDD",
+      "--palette-bg-primary-inverse-error": "#C13515",
+      "--palette-bg-primary-inverse-error-hover": "#A3150F",
+      "--palette-bg-primary-inverse-hover": "#3F3F3F",
+      "--palette-bg-primary-inverse-invalid": "#D7251C",
+      "--palette-bg-primary-inverse-invalid-hover": "#772320",
+      "--palette-bg-primary-inverse-screens": "#000000",
+      "--palette-bg-primary-inverse-selected": "#000000",
+      "--palette-bg-primary-luxe": "#222222",
+      "--palette-bg-primary-plus": "#92174D",
+      "--palette-bg-primary-selected": "#F7F7F7",
+      "--palette-bg-progress-active": "#222222",
+      "--palette-bg-progress-inactive": "#DDDDDD",
+      "--palette-bg-purple": "#ECE9FE",
+      "--palette-bg-quaternary": "#F2F2F2",
+      "--palette-bg-quaternary-disabled": "#F7F7F7",
+      "--palette-bg-quaternary-hover": "#EBEBEB"
+    }
+  },
+  "typography": {
+    "fonts": [
+      {
+        "family": "Airbnb Cereal VF",
+        "role": "sans",
+        "fallbacks": [
+          "Circular",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Roboto",
+          "Helvetica Neue",
+          "sans-serif"
+        ],
+        "variable": false,
+        "weights": [
+          400
+        ],
+        "source": "self-hosted",
+        "files": [
+          {
+            "url": "https://a0.muscache.com/airbnb/static/airbnb-dls-web/build/fonts/cereal-variable/AirbnbCerealVF_W_Wght.8816d9e5c3b6a860636193e36b6ac4e4.woff2",
+            "format": "woff2",
+            "weight": "400",
+            "style": "normal"
+          },
+          {
+            "url": "https://a0.muscache.com/airbnb/static/airbnb-dls-web/build/fonts/cereal-variable/AirbnbCerealVF_Italics_W_Wght.bd5e0f97cea11e9264b40656a83357ec.woff2",
+            "format": "woff2",
+            "weight": "400",
+            "style": "italic"
+          }
+        ]
+      }
+    ],
+    "scale": {
+      "display": null,
+      "h1": null,
+      "h2": {
+        "font": "Airbnb Cereal VF",
+        "size": 14,
+        "weight": 400,
+        "lineHeight": 20.02,
+        "letterSpacing": 0
+      },
+      "h3": {
+        "font": "Airbnb Cereal VF",
+        "size": 14,
+        "weight": 500,
+        "lineHeight": 18,
+        "letterSpacing": 0
+      },
+      "h4": null,
+      "lead": null,
+      "body": {
+        "font": "Airbnb Cereal VF",
+        "size": 14,
+        "weight": 400,
+        "lineHeight": 18,
+        "letterSpacing": 0
+      },
+      "small": {
+        "font": "Airbnb Cereal VF",
+        "size": 13,
+        "weight": 500,
+        "lineHeight": 16,
+        "letterSpacing": 0
+      },
+      "code": null
+    }
+  },
+  "layout": {
+    "spacing": {
+      "base": 4,
+      "scale": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        32,
+        40
+      ]
+    },
+    "radius": {
+      "scale": [
+        4,
+        8,
+        12,
+        20,
+        32
+      ],
+      "full": true
+    },
+    "shadows": [
+      "0 0 0 1px #00000005, 0 2px 6px 0 #0000000A, 0 4px 8px 0 #0000001A",
+      "0 0 0 1px #00000005, 0 8px 24px 0 #0000001A",
+      "0 2px 2px 0 #00000029, 1px 1.5px 3px 0 inset #FFFFFF0A, -1px 1.25px 3px 0 inset #FFFFFF0A, 0 -1px 3px 0 inset #FF385C4D, 0 -1px 2px 0 inset #00000029",
+      "0 -6px 15px 0 #00000080, 0 4px 4px 0 #00000014, 0 12px 15px 0 #0000002E",
+      "0 0.5px 1px 0 #DADADA99, 0 -0.502px 1.004px 0 #0000001F, 0 -1.5px 3.5px 0 #0000000A, 0 3px 5px 0 #0000000D, 0 0.75px 1px 0 inset #00000033, 0 -0.5px 5px 1px inset #22222299, 0.502px 0.5px 2px 0 inset #00000029, 0 -3px 7px 0 inset #0000001F, 0.502px 2px 4px 0 inset #0000000D, 1.004px 4px 4px 0 inset #0000000A, 0 -3px 7px 0 inset #B8489B33"
+    ],
+    "maxWidth": 1920,
+    "breakpoints": [
+      200,
+      220,
+      270,
+      300,
+      320,
+      325,
+      330,
+      357,
+      366,
+      370,
+      375,
+      376,
+      395,
+      401,
+      420,
+      431,
+      440,
+      450,
+      480,
+      500,
+      550,
+      640,
+      744,
+      760,
+      768,
+      814,
+      880,
+      940,
+      950,
+      1050,
+      1060,
+      1128,
+      1141,
+      1160,
+      1200,
+      1240,
+      1360,
+      1440,
+      1560,
+      1920
+    ],
+    "motion": {
+      "durations": [
+        150,
+        200,
+        300
+      ],
+      "easings": [
+        "linear",
+        "cubic-bezier(0.4,0,0.2,1)",
+        "ease-in-out"
+      ]
+    }
+  },
+  "components": {
+    "button": {
+      "primary": {
+        "background": "#DA1249",
+        "color": "#222222",
+        "radius": 9999,
+        "padding": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "size": 14,
+        "weight": 400,
+        "border": null
+      },
+      "secondary": {
+        "background": "#F2F2F2",
+        "color": "#222222",
+        "radius": 9999,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "size": 14,
+        "weight": 400,
+        "border": null
+      }
+    },
+    "link": null,
+    "input": null,
+    "card": null,
+    "nav": {
+      "height": 80,
+      "background": null,
+      "sticky": false
+    }
+  }
+}
