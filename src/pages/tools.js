@@ -114,6 +114,12 @@ export const Head = () => (
               position: 14,
               url: 'https://microlink.io/tools/linkedin-post-inspector',
               name: 'LinkedIn Post Inspector'
+            },
+            {
+              '@type': 'ListItem',
+              position: 15,
+              url: 'https://microlink.io/tools/design-md',
+              name: 'DESIGN.md Generator'
             }
           ]
         },

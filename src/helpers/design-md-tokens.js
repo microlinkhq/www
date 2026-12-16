@@ -15,7 +15,7 @@ const COLOR_ROLES = [
   ['inverse', 'inverse-surface']
 ]
 
-const TYPE_LEVELS = [
+export const TYPE_LEVELS = [
   ['display', 'headline-display'],
   ['h1', 'headline-lg'],
   ['h2', 'headline-md'],

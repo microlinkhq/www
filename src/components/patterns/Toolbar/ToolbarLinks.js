@@ -31,7 +31,8 @@ import {
   PanelsTopLeft as LayoutIcon,
   Link as LinkIcon,
   Link2,
-  Download as DownloadIcon
+  Download as DownloadIcon,
+  Palette
 } from 'lucide-react'
 import { Chrome as ChromeIcon } from 'components/icons/Chrome'
 import { Lighthouse as LighthouseIcon } from 'components/icons/Lighthouse'
@@ -448,6 +449,13 @@ export const NAVIGATION_SECTIONS = [
             actively: 'exact',
             description: 'List all URLs in a sitemap',
             icon: Map
+          }),
+          createNavigationItem({
+            label: 'DESIGN.md Generator',
+            href: '/tools/design-md',
+            actively: 'exact',
+            description: 'Copy any site’s design system',
+            icon: Palette
           })
         ]
       },
