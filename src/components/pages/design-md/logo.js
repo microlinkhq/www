@@ -3,12 +3,13 @@ import styled from 'styled-components'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
-import { Missing, Mono, Section } from './shared'
+import { EmptySlot, Mono, Section } from './shared'
 import { CopyButton } from './copy'
 
 const MAX_TILE_HEIGHT = 64
 const MAX_TILE_WIDTH = 200
 const MIN_TILE_WIDTH = 120
+const TILE_HEIGHT = MAX_TILE_HEIGHT + 32
 const VARIANTS = [
   ['icon', 'Icon'],
   ['wordmark', 'Wordmark'],
@@ -35,7 +36,7 @@ const TileButton = styled(CopyButton)`
     border: 1,
     borderColor: 'black10',
     flex: `1 1 ${MIN_TILE_WIDTH}px`,
-    height: `${MAX_TILE_HEIGHT + 32}px`
+    height: `${TILE_HEIGHT}px`
   })}
 `
 
@@ -79,30 +80,34 @@ const LogoTile = ({ label, media }) => (
   </Flex>
 )
 
+const MissingTile = ({ label }) => (
+  <Flex
+    css={theme({ flexDirection: 'column', gap: 1, minWidth: 0 })}
+    style={{ flex: `0 1 ${MIN_TILE_WIDTH * 2}px` }}
+  >
+    <EmptySlot style={{ flex: 1, minHeight: `${TILE_HEIGHT}px` }}>
+      No {label.toLowerCase()} found
+    </EmptySlot>
+    <Mono>{label.toLowerCase()} · not found</Mono>
+  </Flex>
+)
+
 export const Logo = ({ brand }) => {
-  const present = VARIANTS.filter(([variant]) => brand.logo?.[variant]?.url)
-  const missing = VARIANTS.filter(([variant]) => !brand.logo?.[variant]?.url)
+  const isPresent = variant => Boolean(brand.logo?.[variant]?.url)
+  const found = VARIANTS.filter(([variant]) => isPresent(variant)).length
   return (
-    <Section title='Logo' hint={`${present.length} of ${VARIANTS.length}`}>
-      {present.length === 0
-        ? (
-          <Missing>No logo was read from this page.</Missing>
-          )
-        : (
-          <Flex css={theme({ gap: 3, flexWrap: 'wrap' })}>
-            {present.map(([variant, label]) => (
+    <Section title='Logo' hint={`${found} of ${VARIANTS.length} found`}>
+      <Flex css={theme({ gap: 3, flexWrap: 'wrap' })}>
+        {VARIANTS.map(([variant, label]) =>
+          isPresent(variant)
+            ? (
               <LogoTile key={variant} label={label} media={brand.logo[variant]} />
-            ))}
-          </Flex>
-          )}
-      {present.length > 0 && missing.length > 0 && (
-        <Box css={theme({ pt: 2 })}>
-          <Missing>
-            Not found:{' '}
-            {missing.map(([, label]) => label.toLowerCase()).join(', ')}.
-          </Missing>
-        </Box>
-      )}
+              )
+            : (
+              <MissingTile key={variant} label={label} />
+              )
+        )}
+      </Flex>
     </Section>
   )
 }

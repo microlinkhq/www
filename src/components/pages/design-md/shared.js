@@ -1,4 +1,5 @@
 import React from 'react'
+import styled from 'styled-components'
 import { getContrast, readableColor } from 'polished'
 import { opaqueOver } from 'helpers/design-md'
 import { theme } from 'theme'
@@ -92,6 +93,22 @@ export const Mono = ({ children, ...props }) => (
     {children}
   </Text>
 )
+
+export const EmptySlot = styled(Flex)`
+  ${theme({
+    alignItems: 'center',
+    justifyContent: 'center',
+    textAlign: 'center',
+    px: 3,
+    border: '2px dotted',
+    borderColor: 'black20',
+    borderRadius: 3,
+    color: 'black60',
+    fontFamily: 'sans',
+    fontSize: 0,
+    fontStyle: 'italic'
+  })}
+`
 
 export const Missing = ({ children }) => (
   <Text
