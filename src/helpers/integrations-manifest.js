@@ -1,4 +1,20 @@
 import manifest from '../../data/integrations.json'
+import { AGENT_CLIENTS } from './agent-clients'
+
+const clientKeys = clients =>
+  clients.map(({ id, label, path }) => `${id} (${label}, ${path})`).join(', ')
+
+export const assertSameClients = (published, listed) => {
+  if (clientKeys(published) !== clientKeys(listed)) {
+    throw new Error(
+      `data/integrations.json lists ${clientKeys(
+        published
+      )}, the site lists ${clientKeys(listed)}`
+    )
+  }
+}
+
+assertSameClients(manifest.clients, AGENT_CLIENTS)
 
 export const HUB_COPY = manifest.hub.copy
 

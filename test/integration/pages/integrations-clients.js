@@ -3,7 +3,6 @@ import path from 'node:path'
 import { expect, test } from 'vitest'
 
 import { AGENT_CLIENTS } from '../../../src/helpers/agent-clients'
-import manifest from '../../utils/fixtures/integrations.json'
 
 const PAGES_DIR = path.join(process.cwd(), 'src/pages/integrations')
 const ROUTE_LINE_LIMIT = 20
@@ -37,14 +36,6 @@ test('every agent client has a thin route file at /integrations/<id>', () => {
 
 test('every client route belongs to an agent client', () => {
   expect(clientRoutes()).toEqual(AGENT_CLIENTS.map(({ id }) => id).sort())
-})
-
-test('the client list matches the manifest the pages render, in order', () => {
-  expect(
-    AGENT_CLIENTS.map(({ id, label, path }) => ({ id, label, path }))
-  ).toEqual(
-    manifest.clients.map(({ id, label, path }) => ({ id, label, path }))
-  )
 })
 
 test('a retired client page and its markdown twin redirect to the hub', () => {
