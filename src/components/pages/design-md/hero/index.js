@@ -80,40 +80,23 @@ export const Hero = () => {
     error,
     isLoading,
     skipBlurRef,
-    lastSubmittedRef,
     fetchSite,
+    submit,
     handleBlur,
+    handleKeyDown,
     colorScheme,
     changeColorScheme
   } = useDesignMdState()
 
   const submitUrl = value => {
     trackEvent('design-md generate')
-    const trimmedValue = value.trim()
-    const normalizedUrl = trimmedValue ? prependHttp(trimmedValue) : ''
-    if (
-      normalizedUrl &&
-      lastSubmittedRef.current === normalizedUrl &&
-      result &&
-      !error
-    ) {
-      return
-    }
-    fetchSite(value)
+    submit(value)
   }
 
   const handleSubmit = event => {
     if (event) event.preventDefault()
     skipBlurRef.current = true
     submitUrl(inputUrl)
-  }
-
-  const handleKeyDown = event => {
-    if (event.key === 'Escape') {
-      skipBlurRef.current = true
-      setInputUrl(currentUrl)
-      event.target.blur()
-    }
   }
 
   const handleExample = url => {

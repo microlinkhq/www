@@ -22,9 +22,10 @@ vi.mock(
       error: null,
       isLoading: false,
       skipBlurRef: { current: false },
-      lastSubmittedRef: { current: '' },
       fetchSite () {},
+      submit () {},
       handleBlur () {},
+      handleKeyDown () {},
       colorScheme: state.colorScheme,
       changeColorScheme () {}
     })

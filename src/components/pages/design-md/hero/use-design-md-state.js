@@ -126,6 +126,30 @@ export const useDesignMdState = () => {
     }
   }, [])
 
+  const submit = useCallback(
+    value => {
+      const trimmedValue = value.trim()
+      const normalizedUrl = trimmedValue ? prependHttp(trimmedValue) : ''
+      const isShowingIt =
+        normalizedUrl &&
+        lastSubmittedRef.current === normalizedUrl &&
+        result &&
+        !shownError
+      if (!isShowingIt) fetchSite(value)
+    },
+    [fetchSite, result, shownError]
+  )
+
+  const handleKeyDown = useCallback(
+    event => {
+      if (event.key !== 'Escape') return
+      skipBlurRef.current = true
+      setInputUrl(currentUrl)
+      event.target.blur()
+    },
+    [currentUrl]
+  )
+
   const changeColorScheme = useCallback(
     next => {
       setQuery({ colorScheme: next })
@@ -148,8 +172,9 @@ export const useDesignMdState = () => {
     error: shownError,
     isLoading,
     skipBlurRef,
-    lastSubmittedRef,
     fetchSite,
-    handleBlur
+    submit,
+    handleBlur,
+    handleKeyDown
   }
 }
