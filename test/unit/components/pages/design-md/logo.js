@@ -20,13 +20,30 @@ test('each variant names its type and size when the size is known', () => {
   )
   expect(text).toContain('icon · png · 180×180')
   expect(text).toContain('wordmark · svg')
-  expect(text).toContain('Not found: dark.')
+  expect(text).toContain('No dark found')
+  expect(text).toContain('dark · not found')
 })
 
-test('says so when no logo was read', () => {
-  expect(textOf(renderMarkup(<Logo brand={{}} />))).toContain(
-    'No logo was read from this page.'
+test('every variant gets a dotted box when no logo was read', () => {
+  const text = textOf(renderMarkup(<Logo brand={{}} />))
+  expect(text).toContain('0 of 3 found')
+  for (const variant of ['icon', 'wordmark', 'dark']) {
+    expect(text).toContain(`No ${variant} found`)
+  }
+  expect(renderStyles(<Logo brand={{}} />).css).toMatch(/border:\s*2px dotted/)
+})
+
+test('variants keep their order, with the missing ones in place', () => {
+  const text = textOf(
+    renderMarkup(
+      <Logo brand={{ logo: { dark: { url: 'dark.svg', type: 'svg' } } }} />
+    )
   )
+  const order = ['No icon found', 'No wordmark found', 'dark · svg'].map(part =>
+    text.indexOf(part)
+  )
+  expect(order.every(index => index >= 0)).toBe(true)
+  expect([...order].sort((a, b) => a - b)).toEqual(order)
 })
 
 test('a variant with no url counts as not found', () => {
@@ -42,8 +59,9 @@ test('a variant with no url counts as not found', () => {
       />
     )
   )
-  expect(text).toContain('1 of 3')
-  expect(text).toContain('Not found: wordmark, dark.')
+  expect(text).toContain('1 of 3 found')
+  expect(text).toContain('No wordmark found')
+  expect(text).toContain('No dark found')
 })
 
 test('the light and dark tiles wrap instead of clipping on a narrow screen', () => {

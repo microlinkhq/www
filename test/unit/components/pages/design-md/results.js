@@ -55,9 +55,7 @@ describe.each(Object.keys(SITES))('%s', url => {
 })
 
 test('names the logo variants the page did not have', () => {
-  expect(textOf(render('https://vercel.com'))).toMatch(
-    /Not found: [^.]*wordmark/
-  )
+  expect(textOf(render('https://vercel.com'))).toMatch(/No wordmark found/)
 })
 
 test('counts what the DESIGN.md holds', () => {
