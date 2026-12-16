@@ -90,7 +90,6 @@ export const useDesignMdState = () => {
         fetchSite(trimmedValue, { syncQuery: false, colorScheme: scheme })
         return
       }
-      setInputUrl(trimmedValue)
       setCurrentUrl('')
       setResult(null)
       setError(null)
