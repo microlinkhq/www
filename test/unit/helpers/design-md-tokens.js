@@ -3,7 +3,8 @@ import { expect, test } from 'vitest'
 import {
   componentTokensOf,
   motionTokensOf,
-  roundedTokensOf
+  roundedTokensOf,
+  spacingTokensOf
 } from 'helpers/design-md-tokens'
 
 test('a zero radius is not a step of the scale', () => {
@@ -47,4 +48,32 @@ test('an empty padding is left out, a null border and shadow too', () => {
       {}
     )
   ).toEqual({ card: { backgroundColor: '#FFFFFF' } })
+})
+
+test('a component writes its radius, padding, size, weight and height in px', () => {
+  expect(
+    componentTokensOf(
+      {
+        button: {
+          primary: { radius: 0, padding: [8, 16, 8, 16], size: 14, weight: 500 }
+        },
+        nav: { height: 64 }
+      },
+      {}
+    )
+  ).toEqual({
+    'button-primary': {
+      rounded: '0px',
+      padding: '8px 16px 8px 16px',
+      fontSize: '14px',
+      fontWeight: 500
+    },
+    nav: { height: '64px' }
+  })
+})
+
+test('spacing writes the base, the steps and the max width', () => {
+  expect(
+    spacingTokensOf({ maxWidth: 1200, spacing: { base: 4, scale: [16, 8, 8] } })
+  ).toEqual({ base: '4px', xs: '8px', sm: '16px', 'max-width': '1200px' })
 })
