@@ -17,6 +17,12 @@ test('uses the primary color when it shows on the white preview', () => {
   expect(accentOf(stripe)).toBe('#533AFD')
 })
 
+test('a light but saturated primary still shows as a filled mark', () => {
+  expect(accentOf({ colors: { primary: '#14CECA', text: '#1F1F3A' } })).toBe(
+    '#14CECA'
+  )
+})
+
 test('skips roles too pale to see on white', () => {
   expect(accentOf({ colors: { primary: '#E5E5E6', accent: '#0A84FF' } })).toBe(
     '#0A84FF'
