@@ -155,6 +155,7 @@ test('switching the scheme reloads the shown site in that scheme', async () => {
   await act(async () => view.changeColorScheme('dark'))
   expect(mocks.setQuery).toHaveBeenCalledWith({ colorScheme: 'dark' })
   expect(mocks.fetchBrand).not.toHaveBeenCalled()
+  expect(view.inputError).toBe('')
 
   mocks.fetchBrand.mockResolvedValue({})
   await act(async () => view.fetchSite('acme.com'))

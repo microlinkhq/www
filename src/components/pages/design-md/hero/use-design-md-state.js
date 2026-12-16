@@ -8,7 +8,6 @@ import { useForcedError } from 'components/hook/use-forced-error'
 
 export const useDesignMdState = () => {
   const [query, setQuery] = useQueryState()
-  const [isMounted, setIsMounted] = useState(false)
   const [inputUrl, setInputUrl] = useState('')
   const [inputError, setInputError] = useState('')
   const [currentUrl, setCurrentUrl] = useState('')
@@ -23,13 +22,8 @@ export const useDesignMdState = () => {
   const colorScheme = colorSchemeOf(query.colorScheme)
 
   useEffect(() => {
-    setIsMounted(true)
-  }, [])
-
-  useEffect(() => {
-    if (!isMounted) return
     setInputUrl(query.url || '')
-  }, [isMounted, query.url])
+  }, [query.url])
 
   const fetchSite = useCallback(
     async (
@@ -101,10 +95,10 @@ export const useDesignMdState = () => {
   )
 
   useEffect(() => {
-    if (!isMounted || didInitial.current) return
+    if (didInitial.current) return
     didInitial.current = true
     loadFromQuery(query.url, colorScheme)
-  }, [isMounted, query.url, colorScheme, loadFromQuery])
+  }, [query.url, colorScheme, loadFromQuery])
 
   useEffect(() => {
     const onPopState = () => {
@@ -128,16 +122,11 @@ export const useDesignMdState = () => {
 
   const submit = useCallback(
     value => {
-      const trimmedValue = value.trim()
-      const normalizedUrl = trimmedValue ? prependHttp(trimmedValue) : ''
       const isShowingIt =
-        normalizedUrl &&
-        lastSubmittedRef.current === normalizedUrl &&
-        result &&
-        !shownError
+        result && lastSubmittedRef.current === prependHttp(value.trim())
       if (!isShowingIt) fetchSite(value)
     },
-    [fetchSite, result, shownError]
+    [fetchSite, result]
   )
 
   const handleKeyDown = useCallback(

@@ -40,6 +40,15 @@ test.each(CSS_GENERIC_FAMILIES)('keeps the %s keyword unquoted', keyword => {
   expect(stack).not.toContain(`"${keyword}"`)
 })
 
+test('names each family once', () => {
+  expect(
+    fontStackOf(
+      [{ family: 'Inter', fallbacks: ['Inter', 'sans-serif'] }],
+      'Inter'
+    )
+  ).toBe('"Brand Preview Inter", "Inter", sans-serif')
+})
+
 test('strips quotes a family name carries', () => {
   expect(fontStackOf([], 'My "Font"')).toContain('"My Font"')
 })
