@@ -1,0 +1,52 @@
+You are reading https://microlink.io/integrations/claude.
+
+Microlink lets agents use the web. Give it any public URL and your agent gets the page in the shape it needs: readable content, a visual capture, structured data or the media behind it.
+
+It runs as a remote MCP server at https://mcp.microlink.io and signs in with OAuth, so never ask for an API key. Ask the person before approving access or creating an account on their behalf, and never enter their credentials for them.
+
+Set it up:
+
+1. If you can run shell commands (you are Claude Code), run
+
+claude mcp add --scope user --transport http microlink https://mcp.microlink.io
+
+then ask the person to run `/mcp`, pick microlink and sign in to Microlink. If you are claude.ai, Claude Desktop or a Claude mobile app, you cannot add a connector to yourself.
+
+Reply with this link and ask the person to open it, press Add, then Connect, and sign in to Microlink:
+
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Microlink&connectorUrl=https%3A%2F%2Fmcp.microlink.io
+
+Claude Desktop and the Claude mobile apps use the connectors of your Claude account, so one setup covers them too. The Claude Free plan allows one custom connector. Team and Enterprise workspaces need an owner to add it.
+
+2. Check it: call `microlink_screenshot` on https://microlink.io. If no `microlink_` tools are available, stop and tell the person what is missing. Do not carry on as if the tools were there.
+
+3. Tell the person Microlink is ready and suggest a first request, such as "Take a screenshot of https://microlink.io".
+
+What it can do:
+
+- Markdown, text and HTML: The page as clean markdown, plain text or rendered HTML.
+- Metadata: Title, description, author, publisher, date, language, image and logo, unified from Open Graph, Twitter Cards, JSON-LD and the HTML.
+- Logo: The brand logo behind any URL.
+- Screenshot: The page as a hosted image, viewport or full page.
+- PDF: The page as a hosted PDF.
+- Video and audio: The direct playable file behind a page or post.
+- Links, images, videos, audios and emails: Every one found on the page.
+- Extract: Specific fields pulled out with CSS selectors.
+- Embed: oEmbed iframe markup for YouTube, X, Spotify, TikTok and hundreds of other providers.
+- Technologies: The tech stack a site runs on.
+- Lighthouse: A performance, accessibility and SEO audit.
+- Search: Google results as structured data.
+
+What it can access:
+
+- Calls run on the Microlink account you sign in with, through OAuth.
+- The connector only reads pages anyone can open on the public internet. It does not sign in, click or type on websites, read your files or conversation history, or change anything in your Microlink account.
+- Screenshots and PDFs come back as links to files hosted by Microlink.
+
+What the person needs: A Microlink account. A free one works, and paid plans raise the quota.
+
+Reference:
+
+- MCP endpoint: https://mcp.microlink.io (Streamable HTTP, OAuth)
+- Docs: https://microlink.io/docs/api/getting-started/mcp
+- Every client: https://microlink.io/integrations

@@ -241,9 +241,9 @@ export const getFaqQuestions = () => {
           <div>
             Call the API over HTTP, or use the{' '}
             <Link href='/docs/sdk/getting-started/overview'>Microlink SDK</Link>
-            , the CLI or the <Link href='/integrations/mcp'>MCP server</Link>.
-            The <Link href='/markdown/nodejs'>language guides</Link> cover
-            Node.js, Python, Ruby, PHP and Go.
+            , the CLI or the <Link href='/integrations'>MCP server</Link>. The{' '}
+            <Link href='/markdown/nodejs'>language guides</Link> cover Node.js,
+            Python, Ruby, PHP and Go.
           </div>
           <div>
             For a quick test, open markdown.microlink.io/{'{url}'} in a browser

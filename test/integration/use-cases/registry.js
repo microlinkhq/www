@@ -390,8 +390,10 @@ describe('industry hubs', () => {
     }
   )
 
-  test('the MCP page links to the AI agents page', () => {
-    const page = read(path.join(SITE_PAGES_DIR, 'integrations', 'mcp.js'))
+  test('the integrations FAQ links to the AI agents use case', () => {
+    const page = read(
+      path.join(ROOT, 'src', 'components', 'pages', 'integrations', 'faq.js')
+    )
     expect(page).toContain(`href='${AI_AGENTS_PATH}'`)
   })
 

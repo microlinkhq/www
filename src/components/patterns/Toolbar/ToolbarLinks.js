@@ -1,4 +1,5 @@
 import { Markdown as MarkdownIcon } from 'components/icons/Markdown'
+import { AGENT_CLIENT_PATHS, INTEGRATIONS_PATH } from 'helpers/agent-setup'
 import { Bot as BotIcon } from 'components/icons/Bot'
 import { Award as AwardIcon } from 'components/icons/Award'
 import { Building2 as Building2Icon } from 'components/icons/Building2'
@@ -101,6 +102,10 @@ const screenshotToolMatcher = ({ location }) =>
     '/tools/website-screenshot/mobile'
   ].some(path => location.pathname === path)
 
+const AGENT_PATHS = new Set([INTEGRATIONS_PATH, ...AGENT_CLIENT_PATHS])
+export const agentsMatcher = ({ location }) =>
+  AGENT_PATHS.has(location.pathname.replace(/(.)\/+$/, '$1'))
+
 const createNavigationItem = ({
   label,
   href,
@@ -137,9 +142,10 @@ export const DIRECT_NAV_ITEMS = [DOCUMENTATION_NAV_ITEM, PRICING_NAV_ITEM]
 
 const TOOLS_INTEGRATIONS_ITEMS = [
   createNavigationItem({
-    label: 'MCP',
-    href: '/integrations/mcp',
-    description: 'Microlink for your AI agent',
+    label: 'Agents',
+    href: INTEGRATIONS_PATH,
+    actively: agentsMatcher,
+    description: 'Connect Claude, ChatGPT, Cursor',
     icon: BrainIcon
   }),
   createNavigationItem({

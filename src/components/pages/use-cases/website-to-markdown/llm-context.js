@@ -38,7 +38,7 @@ export const CONTENT = {
       {
         label: '3 · Give the agent a tool',
         sdk: "const readPage = {\n  name: 'read_page',\n  description: 'Fetch a URL as Markdown with its links and metadata',\n  execute: async ({ url }) => {\n    const [content, meta] = await Promise.all([\n      microlink.markdown(url, { selector: 'main' }),\n      microlink.metadata(url)\n    ])\n    return { title: meta.title, content }\n  }\n}",
-        note: 'Wrap the calls as a tool so the model decides when to read a page. If your agent speaks the Model Context Protocol, the [Microlink MCP server](/integrations/mcp) exposes Markdown, metadata and scraping as ready-made tools.'
+        note: 'Wrap the calls as a tool so the model decides when to read a page. If your agent speaks the Model Context Protocol, the [Microlink MCP server](/integrations) exposes Markdown, metadata and scraping as ready-made tools.'
       }
     ],
     params: [

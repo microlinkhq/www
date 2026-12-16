@@ -340,6 +340,26 @@
       "destination": "/integrations/sdk"
     },
     {
+      "source": "/integrations/mcp",
+      "destination": "/integrations",
+      "permanent": true
+    },
+    {
+      "source": "/integrations/mcp.md",
+      "destination": "/integrations.md",
+      "permanent": true
+    },
+    {
+      "source": "/agents",
+      "destination": "/integrations",
+      "permanent": true
+    },
+    {
+      "source": "/agents.md",
+      "destination": "/integrations.md",
+      "permanent": true
+    },
+    {
       "source": "/docs/sdk-legacy/:path*",
       "destination": "/link-preview"
     },

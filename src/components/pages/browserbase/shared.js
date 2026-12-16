@@ -105,8 +105,8 @@ export const CAPABILITIES = {
       title: 'Made for AI agents',
       description: (
         <>
-          The <Link href='/integrations/mcp'>Microlink MCP</Link> server gives
-          an agent 20 web tools in natural language (screenshot, PDF, Markdown,
+          The <Link href='/integrations'>Microlink MCP</Link> server gives an
+          agent 20 web tools in natural language (screenshot, PDF, Markdown,
           extract, and more) that return results instead of browser state.
         </>
       )
@@ -315,7 +315,7 @@ export const COMPARISON = {
     },
     {
       feature: 'MCP server',
-      href: '/integrations/mcp',
+      href: '/integrations',
       microlink: '20 product tools',
       browserbase: '6 tools',
       note: 'Microlink tools each return a finished artifact. Browserbase tools drive a session: start, end, navigate, act, observe, extract.'
@@ -518,11 +518,11 @@ export const FAQ_ITEMS = [
           still driving a browser, one step at a time.
         </div>
         <div>
-          <Link href='/integrations/mcp'>Microlink MCP</Link> exposes 20 tools
-          that each return a finished artifact: screenshot, PDF, Markdown,
-          metadata, media, Lighthouse insights, and Google search. A free API
-          key covers every tool, <Link href='/search'>Search</Link> included,
-          with {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day.
+          <Link href='/integrations'>Microlink MCP</Link> exposes 20 tools that
+          each return a finished artifact: screenshot, PDF, Markdown, metadata,
+          media, Lighthouse insights, and Google search. A free API key covers
+          every tool, <Link href='/search'>Search</Link> included, with{' '}
+          {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day.
         </div>
       </>
     )

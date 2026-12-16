@@ -3,10 +3,11 @@ import { trackEvent } from 'helpers/gtag'
 import { unavatarDomainUrl } from 'helpers/unavatar'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
+import { Link as GatsbyLink } from 'gatsby'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import {
-  ArrowUpRight,
   Check as CheckIcon,
+  ChevronRight,
   Copy as CopyIcon,
   MessageCircle,
   SquareTerminal
@@ -26,12 +27,13 @@ import {
   TabsSlot,
   Trigger
 } from './connect-menu-chrome'
-import { CONNECT_GROUPS, TRIGGER_LOGOS, isExternal } from './connect-options'
+import { CONNECT_GROUPS, TRIGGER_LOGOS } from './connect-options'
 
 const COPIED_FEEDBACK_MS = 1500
 const TRIGGER_LOGO_SIZE = 26
 const ROW_LOGO_SIZE = 36
 const ICON_SIZE = 16
+const ROW_ACTION = 'Set up'
 
 const POPOVER_ID = 'hero-connect-popover'
 const TAB_ID_PREFIX = 'hero-connect-tab'
@@ -65,10 +67,7 @@ const ClientLogo = ({ domain, logo, size }) => (
   />
 )
 
-const linkProps = href =>
-  isExternal(href)
-    ? { as: 'a', href, target: '_blank', rel: 'noopener noreferrer' }
-    : { as: 'a', href }
+const linkProps = href => ({ as: GatsbyLink, to: href })
 
 const useCopied = () => {
   const [copied, setCopied] = useState(null)
@@ -103,67 +102,34 @@ const useDismiss = ({ open, rootRef, close }) => {
 const trackOpen = item =>
   trackEvent('hero connect agent', { client: item.id, action: 'open' })
 
-export const ClientRow = ({ client, copied, copy }) => {
-  const isCopied = copied === client.id
-  if (client.href) {
-    return (
-      <Row
-        {...linkProps(client.href)}
-        aria-label={`${client.label}: ${client.description}`}
-        onClick={() => trackOpen(client)}
-      >
-        <ClientLogo
-          domain={client.domain}
-          logo={client.logo}
-          size={ROW_LOGO_SIZE}
-        />
-        <RowText>
-          {client.label}
-          <RowDescription>{client.description}</RowDescription>
-        </RowText>
-        <RowAction aria-hidden='true'>
-          {client.action}
-          <ArrowUpRight size={ICON_SIZE} />
-        </RowAction>
-      </Row>
-    )
-  }
-  return (
-    <Row
-      type='button'
-      data-copied={isCopied}
-      aria-label={`${client.label}: copy ${client.copies}`}
-      onClick={() => copy(client)}
-    >
-      <ClientLogo
-        domain={client.domain}
-        logo={client.logo}
-        size={ROW_LOGO_SIZE}
-      />
-      <RowText>
-        {client.label}
-        <RowDescription>{client.description}</RowDescription>
-      </RowText>
-      <RowAction aria-hidden='true'>
-        {isCopied ? 'Copied' : 'Copy'}
-        {isCopied
-          ? (
-            <CheckIcon size={ICON_SIZE} />
-            )
-          : (
-            <CopyIcon size={ICON_SIZE} />
-            )}
-      </RowAction>
-    </Row>
-  )
-}
+export const ClientRow = ({ client }) => (
+  <Row
+    {...linkProps(client.href)}
+    aria-label={`Set up Microlink in ${client.label}`}
+    onClick={() => trackOpen(client)}
+  >
+    <ClientLogo
+      domain={client.domain}
+      logo={client.logo}
+      size={ROW_LOGO_SIZE}
+    />
+    <RowText>
+      {client.label}
+      <RowDescription>{client.description}</RowDescription>
+    </RowText>
+    <RowAction aria-hidden='true'>
+      {ROW_ACTION}
+      <ChevronRight size={ICON_SIZE} />
+    </RowAction>
+  </Row>
+)
 
 export const GroupFooter = ({ footer, copied, copy }) => {
   if (footer.href) {
     return (
       <Footer {...linkProps(footer.href)} onClick={() => trackOpen(footer)}>
         {footer.label}
-        <ArrowUpRight size={ICON_SIZE} aria-hidden='true' />
+        <ChevronRight size={ICON_SIZE} aria-hidden='true' />
       </Footer>
     )
   }
@@ -254,11 +220,9 @@ export const focusesPanel = open => Boolean(open)
 export const popoverControl = open => (open ? POPOVER_ID : undefined)
 
 export const copiedAnnouncement = copied => {
-  const items = CONNECT_GROUPS.flatMap(group => [
-    ...group.clients,
-    group.footer
-  ])
-  const item = items.find(entry => entry.id === copied)
+  const item = CONNECT_GROUPS.map(group => group.footer).find(
+    footer => footer.copies && footer.id === copied
+  )
   return item ? `Copied ${item.copies}` : ''
 }
 
@@ -348,12 +312,7 @@ export const ConnectMenu = () => {
             aria-labelledby={`${TAB_ID_PREFIX}-${groupValue}`}
           >
             {group.clients.map(client => (
-              <ClientRow
-                key={client.id}
-                client={client}
-                copied={copied}
-                copy={copy}
-              />
+              <ClientRow key={client.id} client={client} />
             ))}
           </div>
           <GroupFooter footer={group.footer} copied={copied} copy={copy} />

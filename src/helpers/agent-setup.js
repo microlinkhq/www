@@ -1,38 +1,53 @@
-import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+export const MCP_SERVER_URL = 'https://mcp.microlink.io'
 
-export const MCP_INSTALL_COMMAND =
-  'claude mcp add --transport stdio microlink -- npx -y @microlink/mcp'
+export const SITE_HOST = 'microlink.io'
 
-export const CLAUDE_CODE_USER_INSTALL_COMMAND =
-  'claude mcp add --scope user --transport stdio microlink -- npx -y @microlink/mcp'
+export const SITE_ORIGIN = `https://${SITE_HOST}`
 
-export const CODEX_INSTALL_COMMAND =
-  'codex mcp add microlink -- npx -y @microlink/mcp'
+export const INTEGRATIONS_PATH = '/integrations'
 
-export const MCP_CONFIG_JSON = `{
-  "mcpServers": {
-    "microlink": {
-      "command": "npx",
-      "args": ["-y", "@microlink/mcp"]
-    }
-  }
-}`
+export const integrationPath = id => `${INTEGRATIONS_PATH}/${id}`
 
-export const SKILL_INSTALL_COMMAND =
-  'npx skills add https://github.com/microlinkhq/skills --skill microlink-api'
+export const AGENT_CLIENT_IDS = [
+  'claude',
+  'chatgpt',
+  'grok',
+  'claude-code',
+  'codex',
+  'cursor',
+  'vscode',
+  'gemini-cli'
+]
 
-const PROMPT_TAIL = `Sign up for a free API key at https://dashboard.microlink.io/signup?cta=mcp:setup (${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests/day, proxy, headers and ttl included). You can read the docs at https://microlink.io/docs/api/getting-started/mcp (source: https://github.com/microlinkhq/microlink/tree/master/packages/mcp). Then use Microlink MCP when you need screenshots, PDFs, markdown, metadata, or scraping from any URL.`
+export const AGENT_CLIENT_PATHS = AGENT_CLIENT_IDS.map(integrationPath)
 
-export const commandPrompt = command =>
-  `Install the Microlink MCP server. Run \`${command}\`. ${PROMPT_TAIL}`
+export const setupPrompt = (path = INTEGRATIONS_PATH) =>
+  `Set up Microlink from ${SITE_HOST}${path}`
 
-export const configPrompt = where =>
-  `Install the Microlink MCP server. ${where}
+export const SETUP_PROMPT = setupPrompt()
 
-${MCP_CONFIG_JSON}
+export const CONNECT_INSTRUCTIONS = `set it up from ${SITE_HOST}${INTEGRATIONS_PATH} first.`
 
-${PROMPT_TAIL}`
+const MCP_SERVER_NAME = 'microlink'
 
-export const AGENT_SETUP_PROMPT = configPrompt(
-  'Add this to your MCP client config.'
-)
+export const CLAUDE_CODE_REMOTE_COMMAND = `claude mcp add --scope user --transport http ${MCP_SERVER_NAME} ${MCP_SERVER_URL}`
+
+export const CODEX_REMOTE_COMMAND = `codex mcp add ${MCP_SERVER_NAME} --url ${MCP_SERVER_URL}`
+
+export const GEMINI_CLI_REMOTE_COMMAND = `gemini mcp add --scope user --transport http ${MCP_SERVER_NAME} ${MCP_SERVER_URL}`
+
+export const CLAUDE_CONNECTOR_URL = `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Microlink&connectorUrl=${encodeURIComponent(
+  MCP_SERVER_URL
+)}`
+
+export const CURSOR_CONFIG_JSON = JSON.stringify({
+  mcpServers: { [MCP_SERVER_NAME]: { url: MCP_SERVER_URL } }
+})
+
+const VSCODE_SERVER_JSON = JSON.stringify({
+  name: MCP_SERVER_NAME,
+  type: 'http',
+  url: MCP_SERVER_URL
+})
+
+export const VSCODE_ADD_COMMAND = `code --add-mcp '${VSCODE_SERVER_JSON}'`

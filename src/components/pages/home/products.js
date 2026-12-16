@@ -88,7 +88,7 @@ const EXTRA = {
     label: 'Microlink MCP',
     description: 'Every product as tools your AI agent can call',
     icon: CpuIcon,
-    href: '/integrations/mcp'
+    href: '/integrations'
   },
   conversion: {
     label: 'File conversion',

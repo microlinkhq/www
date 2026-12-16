@@ -285,7 +285,7 @@ export const FAQ_ITEMS = [
           Yes. The node is marked usable as a tool, so it can be attached to an
           n8n AI Agent and called when the agent needs to read a page. For an
           agent outside n8n, the same capabilities ship as an{' '}
-          <Link href='/integrations/mcp'>MCP server</Link>.
+          <Link href='/integrations'>MCP server</Link>.
         </div>
       </>
     )
