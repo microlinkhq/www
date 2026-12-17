@@ -1,7 +1,5 @@
 import { integrationPath } from './agent-setup'
 
-const GROK_LOGO = '/images/agents/grok.svg'
-
 export const AGENT_CLIENTS = [
   {
     id: 'claude',
@@ -21,17 +19,9 @@ export const AGENT_CLIENTS = [
     id: 'grok',
     label: 'Grok',
     domain: 'grok.com',
-    logo: GROK_LOGO,
-    covers: 'Grok on the web',
-    summary: 'Custom connector, on the web'
-  },
-  {
-    id: 'grok-bot',
-    label: 'Grok Bot',
-    domain: 'grok.com',
-    logo: GROK_LOGO,
-    covers: 'Grok Bot on desktop, phone, Slack and Teams',
-    summary: 'Ask the Bot to add it'
+    logo: '/images/agents/grok.svg',
+    covers: 'Grok on the web and the apps, and Grok Bot',
+    summary: 'Grok Bot adds it, or a custom connector'
   },
   {
     id: 'perplexity',

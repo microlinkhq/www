@@ -8,7 +8,6 @@ describe('agent clients', () => {
       'Claude',
       'ChatGPT',
       'Grok',
-      'Grok Bot',
       'Perplexity',
       'Manus',
       'Hermes',
