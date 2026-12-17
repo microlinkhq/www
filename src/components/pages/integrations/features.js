@@ -73,7 +73,7 @@ export const AgentFeatures = () => (
     css={theme({ px: 4 })}
     title={
       <Subhead css={theme({ width: '100%', textAlign: 'left' })}>
-        Twenty product tools.{' '}
+        Twenty-one product tools.{' '}
         <span
           css={theme({
             display: 'block',
