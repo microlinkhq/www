@@ -55,6 +55,7 @@ Every product is a method on the client. URL-based methods share the `method(url
 - [html](/docs/sdk/methods/html): the page HTML, rendered in a browser after JavaScript runs by default.
 - [text](/docs/sdk/methods/text): readable plain text with the markup stripped out.
 - [logo](/docs/sdk/methods/logo): the brand logo behind any URL.
+- [brand](/docs/sdk/methods/brand): the design of a page, from its logo variants and colors to its fonts, layout and component styles.
 - [embed](/docs/sdk/methods/embed): oEmbed-style iframe HTML for rich cards.
 - [extract](/docs/sdk/methods/extract): typed values pulled with your own CSS selector rules.
 - [function](/docs/sdk/methods/function): your own JavaScript executed against a live page, with full Puppeteer access.

@@ -196,6 +196,7 @@
 - [Overview](https://microlink.io/docs/sdk/getting-started/overview.md): Get started with the Microlink SDK. The microlink.io package exposes every Microlink product as a method for Node.js, browsers, and Deno, custom data extraction rules included.
 - [audio](https://microlink.io/docs/sdk/methods/audio.md): Get the primary audio track of any URL as a direct asset with the Microlink SDK, with duration, size, and format.
 - [audios](https://microlink.io/docs/sdk/methods/audios.md): Get every audio source on a page as an array of absolute URLs with the Microlink SDK.
+- [brand](https://microlink.io/docs/sdk/methods/brand.md): Get the design of any URL with the Microlink SDK: logo variants, colors, fonts and type scale, layout and component styles, read from the rendered page.
 - [emails](https://microlink.io/docs/sdk/methods/emails.md): Get every email address found on a page as an array of bare strings with the Microlink SDK, from mailto links and plain text alike.
 - [embed](https://microlink.io/docs/sdk/methods/embed.md): Get oEmbed-style iframe HTML for any URL with the Microlink SDK: ready-to-render markup and the scripts it needs, for hundreds of providers such as YouTube, X, Spotify, and TikTok.
 - [attr](https://microlink.io/docs/sdk/methods/extract/attr.md): Extract HTML attributes, text, inner HTML, Markdown, or JSON from any URL with the attr primitive of extract in the Microlink SDK, and nest rules under it to build objects.
