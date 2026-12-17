@@ -423,9 +423,13 @@ Send the request with an [API key](/docs/api/basics/authentication). The free on
 
 The URL provided uses antibot protection. Upgrade to a <ProBadge/> plan.
 
+Or, when Microlink's proxy cannot get past it either:
+
+The URL provided uses antibot protection we could not get past. Try again later.
+
 **Solution**
 
-Send the request with an [API key](/docs/api/basics/authentication), the free one included. Microlink can then retry the page's HTML through the [proxy](/docs/api/parameters/proxy). Some sites may still block it.
+Send the request with an [API key](/docs/api/basics/authentication), the free one included. Microlink can then retry the page's HTML through the [proxy](/docs/api/parameters/proxy). Some sites may still block it: then the second message comes back, and a later request can succeed.
 
 ## ERATE
 
