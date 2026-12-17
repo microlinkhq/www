@@ -9,7 +9,9 @@ export const assertSameClients = (published, listed) => {
     throw new Error(
       `data/integrations.json lists ${clientKeys(
         published
-      )}, the site lists ${clientKeys(listed)}`
+      )}, the site lists ${clientKeys(
+        listed
+      )}. Run npm run clean:data so the next start fetches it again.`
     )
   }
 }

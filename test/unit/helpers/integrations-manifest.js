@@ -52,7 +52,7 @@ describe('integrations manifest', () => {
     ]
     variants.forEach(published => {
       expect(() => assertSameClients(published, AGENT_CLIENTS)).toThrow(
-        /^data\/integrations\.json lists .+, the site lists claude \(Claude, \/integrations\/claude\)/
+        /^data\/integrations\.json lists .+, the site lists claude \(Claude, \/integrations\/claude\).+\. Run npm run clean:data so the next start fetches it again\.$/
       )
     })
   })

@@ -6,6 +6,7 @@ import {
   getToolbarSectionFromPathname,
   withGroupItems
 } from '../../../../../src/components/patterns/Toolbar/ToolbarLinks'
+import { AGENT_CLIENTS } from '../../../../../src/helpers/agent-clients'
 
 const sectionOf = name =>
   NAVIGATION_SECTIONS.find(({ label }) => label === name)
@@ -191,6 +192,15 @@ describe('agents nav item', () => {
       ({ label }) => label === 'Agents'
     )
     expect(agents.actively).toBe(agentsMatcher)
+  })
+
+  test('names only clients the hub lists', () => {
+    const agents = groupOf('Tools', 'Integrations').items.find(
+      ({ label }) => label === 'Agents'
+    )
+    const named = agents.description.replace(/^Connect /, '').split(', ')
+    const listed = AGENT_CLIENTS.map(({ label }) => label)
+    named.forEach(name => expect(listed, name).toContain(name))
   })
 
   test.each([

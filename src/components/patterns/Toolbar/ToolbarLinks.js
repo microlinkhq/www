@@ -149,7 +149,7 @@ const TOOLS_INTEGRATIONS_ITEMS = [
     label: 'Agents',
     href: INTEGRATIONS_PATH,
     actively: agentsMatcher,
-    description: 'Connect Claude, ChatGPT, Cursor',
+    description: 'Connect Claude, ChatGPT, Perplexity',
     icon: BrainIcon
   }),
   createNavigationItem({
