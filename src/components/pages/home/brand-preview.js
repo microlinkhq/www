@@ -4,37 +4,29 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { inkOn } from 'components/pages/design-md/shared'
+import { BrandLabel } from './brand-label'
 
-const [, BRAND_PRIMARY] = gradientStops.find(([offset]) => offset === '60%')
+const BRAND_PRIMARY = gradientStops[1][1]
 
-export const PREVIEW_COLORS = [
+const PREVIEW_COLORS = [
   ['primary', BRAND_PRIMARY],
-  ['link', colors.link],
+  ['accent', colors.link],
   ['background', colors.white],
   ['surface', colors.gray1],
   ['text', colors.gray9]
 ]
 
-export const PREVIEW_RADIUS = radii[3]
-
+const PREVIEW_RADIUS = radii[3]
+const PREVIEW_ROW_HEIGHT = '64px'
 const PREVIEW_FONT = 'Inter'
 const FONT_SAMPLE = 'Aa'
-
-const Label = ({ children }) => (
-  <Text
-    as='span'
-    css={theme({ fontSize: 0, fontFamily: 'mono', color: 'black60' })}
-  >
-    {children}
-  </Text>
-)
 
 const Group = ({ title, children, ...props }) => (
   <Flex
     css={theme({ flexDirection: 'column', gap: 2, minWidth: 0 })}
     {...props}
   >
-    <Label>{title}</Label>
+    <BrandLabel>{title}</BrandLabel>
     {children}
   </Flex>
 )
@@ -62,7 +54,7 @@ export const BrandPreview = () => (
             css={theme({
               flexDirection: 'column',
               justifyContent: 'flex-end',
-              height: '64px',
+              height: PREVIEW_ROW_HEIGHT,
               p: 2,
               borderRadius: 2,
               border: 1,
@@ -86,7 +78,13 @@ export const BrandPreview = () => (
       </Box>
     </Group>
     <Group title='typography' style={{ flex: 1 }}>
-      <Flex css={theme({ alignItems: 'center', gap: 3, height: '64px' })}>
+      <Flex
+        css={theme({
+          alignItems: 'center',
+          gap: 3,
+          height: PREVIEW_ROW_HEIGHT
+        })}
+      >
         <Text
           as='span'
           css={theme({ fontSize: 3, fontWeight: 'bold', color: 'black' })}
@@ -99,7 +97,7 @@ export const BrandPreview = () => (
       </Flex>
     </Group>
     <Group title='components' style={{ flex: 1 }}>
-      <Flex css={theme({ alignItems: 'center', height: '64px' })}>
+      <Flex css={theme({ alignItems: 'center', height: PREVIEW_ROW_HEIGHT })}>
         <Box
           as='span'
           css={theme({

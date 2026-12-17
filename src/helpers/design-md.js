@@ -1,6 +1,7 @@
-import { getContrast, parseToRgb, rgb } from 'polished'
+import { getContrast, parseToRgb } from 'polished'
 import { stringify } from 'yaml'
 import { designTokensOf, fontsOf, paletteOf } from './design-md-tokens'
+import { OPAQUE, opaqueOver } from './opaque-over'
 
 const AA_TEXT_CONTRAST = 4.5
 const PALETTE_LIMIT = 12
@@ -20,21 +21,6 @@ export const brandNameOf = url => {
 }
 
 export const hostnameOf = url => new URL(url).hostname.replace(/^www\./, '')
-
-const OPAQUE = 1
-
-export const opaqueOver = (color, backdrop) => {
-  const { red, green, blue, alpha = OPAQUE } = parseToRgb(color)
-  if (alpha === OPAQUE) return color
-  const base = parseToRgb(backdrop)
-  const blend = (channel, baseChannel) =>
-    Math.round(channel * alpha + baseChannel * (OPAQUE - alpha))
-  return rgb(
-    blend(red, base.red),
-    blend(green, base.green),
-    blend(blue, base.blue)
-  )
-}
 
 const contrastOf = (foreground, background) => {
   try {

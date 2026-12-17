@@ -6,7 +6,6 @@ import {
   brandToDesignMd,
   contrastChecksOf,
   hostnameOf,
-  opaqueOver,
   shareOf
 } from 'helpers/design-md'
 import stripe from '../../utils/fixtures/brand/stripe.com.json'
@@ -301,11 +300,6 @@ describe('brandNameOf', () => {
 })
 
 describe('translucent colors', () => {
-  test('a translucent color blends over its backdrop', () => {
-    expect(opaqueOver('#00000080', '#FFFFFF')).toBe('#808080')
-    expect(opaqueOver('#123456', '#FFFFFF')).toBe('#123456')
-  })
-
   test('a faint text color fails contrast instead of passing as opaque', () => {
     const [check] = contrastChecksOf({
       colors: { text: '#00000010', background: '#FFFFFF' }

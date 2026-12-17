@@ -1,7 +1,7 @@
 import React from 'react'
 import styled from 'styled-components'
 import { getContrast, readableColor } from 'polished'
-import { opaqueOver } from 'helpers/design-md'
+import { opaqueOver } from 'helpers/opaque-over'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'

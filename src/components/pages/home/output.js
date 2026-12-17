@@ -1302,7 +1302,7 @@ const OUTPUT_RENDERERS = {
   brand: data =>
     hasBrand(data.brand)
       ? (
-        <BrandOutput brand={data.brand} />
+        <BrandOutput brand={data.brand} maxHeight={PANEL_HEIGHT} />
         )
       : (
         <Empty>No brand in this response.</Empty>

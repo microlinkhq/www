@@ -77,7 +77,6 @@ describe('home hero prompts', () => {
   test('every typing-cycle sentence parses to the intended vertical', () => {
     const want = [
       'markdown',
-      'html',
       'screenshot',
       'metadata',
       'brand',
@@ -94,17 +93,40 @@ describe('home hero prompts', () => {
     })
   })
 
-  test('brand phrasings pick the brand vertical, an explicit logo still picks logo', () => {
-    for (const text of [
-      'get brand of stripe.com',
-      'brand colors of linear.app',
-      'design system of vercel.com',
-      'what fonts does notion.so use'
-    ]) {
-      expect(parseLocal(text).vertical).toBe('brand')
-    }
-    expect(parseLocal('fetch the logo of stripe.com').vertical).toBe('logo')
-    expect(parseLocal('favicon of stripe.com').vertical).toBe('logo')
+  test.each([
+    'get brand of stripe.com',
+    'brand colors of linear.app',
+    'design system of vercel.com',
+    'designsystem of vercel.com',
+    'color palette of github.com',
+    'colour palette of github.com',
+    'what font does notion.so use',
+    'what fonts does notion.so use',
+    'typography of stripe.com',
+    'style guide of stripe.com',
+    'styleguide of stripe.com'
+  ])('"%s" picks the brand vertical', text => {
+    expect(parseLocal(text).vertical).toBe('brand')
+  })
+
+  test.each([
+    'fetch the logo of stripe.com',
+    'brand logo of stripe.com',
+    'favicon of stripe.com',
+    'icon of stripe.com'
+  ])('"%s" still picks the logo vertical', text => {
+    expect(parseLocal(text).vertical).toBe('logo')
+  })
+
+  test('the brand code sample sends the request the demo sends', () => {
+    const { binding, method, opts, log } = MAPS.CODE_TAB.brand
+    expect(opts).toEqual(heroDemoRequests.REQUEST_OPTS.brand)
+    expect(opts).toEqual({ brand: true, meta: false })
+    expect({ binding, method, log }).toEqual({
+      binding: '{ brand }',
+      method: 'metadata',
+      log: 'brand.colors'
+    })
   })
 
   test('every typed prompt resolves to its own bundled result, so cycling never calls the API', () => {

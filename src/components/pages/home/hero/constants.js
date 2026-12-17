@@ -200,7 +200,7 @@ const PARSE_RULES = [
   ['logo', /\blogo\b|favicon|\bicon of\b/],
   [
     'brand',
-    /\bbrand\b|design ?system|colou?r palette|brand colou?rs|\bfonts?\b|typography|style ?guide/
+    /\bbrand\b|design ?system|colou?r palette|\bfonts?\b|typography|style ?guide/
   ],
   [
     'lighthouse',
@@ -375,7 +375,6 @@ const isDemoSite = (key, url) => {
 
 const CYCLE = [
   'markdown',
-  'html',
   'screenshot',
   'metadata',
   'brand',

@@ -3,29 +3,32 @@ import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
-import { fontsOf, paletteOf, typeLevelsOf } from 'helpers/design-md-tokens'
-import { inkOn, PREVIEW_SURFACE } from 'components/pages/design-md/shared'
+import {
+  COLOR_ROLES,
+  fontsOf,
+  paletteOf,
+  typeLevelsOf
+} from 'helpers/design-md-tokens'
+import {
+  Canvas,
+  inkOn,
+  PREVIEW_SURFACE,
+  toPx
+} from 'components/pages/design-md/shared'
 import {
   fontStackOf,
   useBrandFonts
 } from 'components/pages/design-md/use-brand-fonts'
+import { BrandLabel } from './brand-label'
 
-const COLOR_FIELDS = [
-  'primary',
-  'accent',
-  'background',
-  'surface',
-  'text',
-  'textMuted',
-  'border',
-  'inverse'
-]
 const BUTTON_VARIANTS = ['primary', 'secondary']
+const LOGO_VARIANTS = ['icon', 'wordmark']
 const MAX_FONTS = 2
 const MAX_TYPE_LEVELS = 3
 const FONT_SAMPLE = 'Aa'
 const LOGO_HEIGHT = '28px'
 const SWATCH_HEIGHT = '56px'
+const BUTTON_MIN_HEIGHT = '32px'
 
 const SECTION_CSS = theme({
   px: 3,
@@ -34,94 +37,132 @@ const SECTION_CSS = theme({
   borderTopColor: 'black05'
 })
 
-const px = value => `${value}px`
+const presentEntries = (keys, group) =>
+  keys.filter(key => group?.[key]).map(key => [key, group[key]])
 
 export const brandColorsOf = colors =>
-  COLOR_FIELDS.filter(field => colors?.[field]).map(field => [
-    field,
-    colors[field]
-  ])
+  presentEntries(
+    COLOR_ROLES.map(([field]) => field),
+    colors
+  )
 
 export const brandButtonsOf = components =>
-  BUTTON_VARIANTS.filter(variant => components?.button?.[variant]).map(
-    variant => [variant, components.button[variant]]
-  )
+  presentEntries(BUTTON_VARIANTS, components?.button)
+
+export const brandLogosOf = logo =>
+  presentEntries(LOGO_VARIANTS, logo).filter(([, media]) => media.url)
 
 export const buttonStyleOf = (button, fontFamily) => ({
   background: button.background ?? 'transparent',
   color: button.color ?? 'inherit',
   border: button.border ?? 'none',
-  borderRadius: px(button.radius ?? 0),
-  padding: Array.isArray(button.padding)
-    ? button.padding.map(px).join(' ')
-    : undefined,
-  fontSize: button.size ? px(button.size) : undefined,
+  borderRadius: toPx(button.radius ?? 0),
+  padding: button.padding?.map(toPx).join(' '),
+  fontSize: button.size ? toPx(button.size) : undefined,
   fontWeight: button.weight ?? undefined,
   fontFamily
 })
 
 export const hasBrand = brand =>
-  Boolean(
-    brand &&
-      (brand.logo?.icon?.url ||
-        brand.logo?.wordmark?.url ||
-        brandColorsOf(brand.colors).length > 0)
-  )
+  [
+    brandLogosOf(brand?.logo),
+    brandColorsOf(brand?.colors),
+    paletteOf(brand?.colors),
+    fontsOf(brand?.typography),
+    typeLevelsOf(brand?.typography?.scale),
+    brandButtonsOf(brand?.components)
+  ].some(entries => entries.length > 0)
 
 export const weightRangeOf = weights =>
-  Array.isArray(weights) && weights.length > 0
+  weights?.length > 0
     ? [...new Set([weights[0], weights[weights.length - 1]])].join('–')
     : null
-
-const Label = ({ children }) => (
-  <Text
-    as='span'
-    css={theme({ fontSize: 0, fontFamily: 'mono', color: 'black60' })}
-  >
-    {children}
-  </Text>
-)
 
 const Section = ({ title, children }) => (
   <Box css={SECTION_CSS}>
     <Box css={theme({ pb: 2 })}>
-      <Label>{title}</Label>
+      <BrandLabel>{title}</BrandLabel>
     </Box>
     {children}
   </Box>
 )
 
 const Identity = ({ brand }) => {
-  const { icon, wordmark } = brand.logo ?? {}
+  const logos = brandLogosOf(brand.logo)
+  if (logos.length === 0 && !brand.colorScheme) return null
   const background = brand.colors?.background ?? PREVIEW_SURFACE
   return (
     <Flex
       css={theme({ alignItems: 'center', gap: 3, px: 3, py: 2 })}
       style={{ background, color: inkOn(background) }}
     >
-      {[icon, wordmark]
-        .filter(media => media?.url)
-        .map(media => (
-          <Box
-            key={media.url}
-            as='img'
-            src={media.url}
-            alt=''
-            loading='lazy'
-            css={theme({ height: LOGO_HEIGHT, maxWidth: '50%' })}
-          />
-        ))}
+      {logos.map(([variant, media]) => (
+        <Box
+          key={variant}
+          as='img'
+          src={media.url}
+          alt={`Brand ${variant}`}
+          loading='lazy'
+          css={theme({
+            height: LOGO_HEIGHT,
+            maxWidth: '50%',
+            objectFit: 'contain'
+          })}
+        />
+      ))}
       {brand.colorScheme && (
         <Box css={theme({ ml: 'auto' })}>
-          <Label>{brand.colorScheme}</Label>
+          <BrandLabel color='inherit'>{brand.colorScheme}</BrandLabel>
         </Box>
       )}
     </Flex>
   )
 }
 
+const Swatch = ({ field, value }) => (
+  <Flex
+    title={`${field} ${value}`}
+    css={theme({
+      flexDirection: 'column',
+      justifyContent: 'flex-end',
+      height: SWATCH_HEIGHT,
+      px: 2,
+      py: 1,
+      borderRadius: 2,
+      border: 1,
+      borderColor: 'black10'
+    })}
+    style={{ background: value, color: inkOn(value) }}
+  >
+    <Text as='span' css={theme({ fontSize: 0, color: 'inherit' })}>
+      {field}
+    </Text>
+    <BrandLabel color='inherit'>{value}</BrandLabel>
+  </Flex>
+)
+
+const PaletteBar = ({ palette }) => (
+  <Flex
+    aria-hidden
+    css={theme({
+      mt: 2,
+      height: '8px',
+      borderRadius: 1,
+      border: 1,
+      borderColor: 'black10',
+      overflow: 'hidden'
+    })}
+  >
+    {palette.map(({ hex, usage }) => (
+      <Box key={hex} style={{ background: hex, flexGrow: usage }} />
+    ))}
+  </Flex>
+)
+
 const Colors = ({ colors }) => {
+  const swatches = brandColorsOf(colors)
   const palette = paletteOf(colors)
+  if (swatches.length === 0 && palette.length === 0) return null
   return (
     <Section title='colors'>
       <Box
@@ -131,118 +172,89 @@ const Colors = ({ colors }) => {
           gap: 2
         })}
       >
-        {brandColorsOf(colors).map(([field, value]) => (
-          <Flex
-            key={field}
-            title={`${field} ${value}`}
-            css={theme({
-              flexDirection: 'column',
-              justifyContent: 'flex-end',
-              height: SWATCH_HEIGHT,
-              px: 2,
-              py: 1,
-              borderRadius: 2,
-              border: 1,
-              borderColor: 'black10'
-            })}
-            style={{ background: value, color: inkOn(value) }}
-          >
-            <Text as='span' css={theme({ fontSize: 0, color: 'inherit' })}>
-              {field}
-            </Text>
-            <Text
-              as='span'
-              css={theme({ fontSize: 0, fontFamily: 'mono', color: 'inherit' })}
-            >
-              {value}
-            </Text>
-          </Flex>
+        {swatches.map(([field, value]) => (
+          <Swatch key={field} field={field} value={value} />
         ))}
       </Box>
-      {palette.length > 0 && (
-        <Flex
-          aria-hidden
-          css={theme({
-            mt: 2,
-            height: '8px',
-            borderRadius: 1,
-            border: 1,
-            borderColor: 'black10',
-            overflow: 'hidden'
-          })}
-        >
-          {palette.map(({ hex, usage }) => (
-            <Box key={hex} style={{ background: hex, flexGrow: usage }} />
-          ))}
-        </Flex>
-      )}
+      {palette.length > 0 && <PaletteBar palette={palette} />}
     </Section>
   )
 }
 
-const Typography = ({ typography, fonts }) => {
-  const levels = typeLevelsOf(typography?.scale).slice(0, MAX_TYPE_LEVELS)
+const FontSample = ({ font, fontFamily }) => (
+  <Flex css={theme({ alignItems: 'center', gap: 2, minWidth: 0 })}>
+    <Text
+      as='span'
+      css={theme({ fontSize: 3, lineHeight: 0, color: 'black' })}
+      style={{ fontFamily }}
+    >
+      {FONT_SAMPLE}
+    </Text>
+    <Flex css={theme({ flexDirection: 'column', minWidth: 0 })}>
+      <Text as='span' css={theme({ fontSize: 1, color: 'black' })}>
+        {font.family}
+      </Text>
+      <BrandLabel>
+        {[font.role, weightRangeOf(font.weights)].filter(Boolean).join(' · ')}
+      </BrandLabel>
+    </Flex>
+  </Flex>
+)
+
+const Typography = ({ scale, fonts }) => {
+  const levels = typeLevelsOf(scale).slice(0, MAX_TYPE_LEVELS)
+  if (fonts.length === 0 && levels.length === 0) return null
   return (
     <Section title='typography'>
       <Flex css={theme({ gap: 4, flexWrap: 'wrap', alignItems: 'center' })}>
         {fonts.map(font => (
-          <Flex
+          <FontSample
             key={font.family}
-            css={theme({ alignItems: 'center', gap: 2, minWidth: 0 })}
-          >
-            <Text
-              as='span'
-              css={theme({ fontSize: 3, lineHeight: 0, color: 'black' })}
-              style={{ fontFamily: fontStackOf(fonts, font.family) }}
-            >
-              {FONT_SAMPLE}
-            </Text>
-            <Flex css={theme({ flexDirection: 'column', minWidth: 0 })}>
-              <Text as='span' css={theme({ fontSize: 1, color: 'black' })}>
-                {font.family}
-              </Text>
-              <Label>
-                {[font.role, weightRangeOf(font.weights)]
-                  .filter(Boolean)
-                  .join(' · ')}
-              </Label>
-            </Flex>
-          </Flex>
+            font={font}
+            fontFamily={fontStackOf(fonts, font.family)}
+          />
         ))}
         {levels.length > 0 && (
-          <Label>
+          <BrandLabel>
             {levels
-              .map(([level]) => `${level} ${typography.scale[level].size}px`)
+              .map(([level]) => `${level} ${toPx(scale[level].size)}`)
               .join(' · ')}
-          </Label>
+          </BrandLabel>
         )}
       </Flex>
     </Section>
   )
 }
 
-const Components = ({ components, fontFamily }) => {
-  const buttons = brandButtonsOf(components)
+const Components = ({ brand, fontFamily }) => {
+  const buttons = brandButtonsOf(brand.components)
   if (buttons.length === 0) return null
   return (
     <Section title='components'>
-      <Flex css={theme({ gap: 3, flexWrap: 'wrap', alignItems: 'center' })}>
-        {buttons.map(([variant, button]) => (
-          <Box
-            key={variant}
-            as='span'
-            css={theme({ display: 'inline-block', lineHeight: 0 })}
-            style={buttonStyleOf(button, fontFamily)}
-          >
-            {variant} button
-          </Box>
-        ))}
-      </Flex>
+      <Canvas brand={brand}>
+        <Flex css={theme({ gap: 3, flexWrap: 'wrap', alignItems: 'center' })}>
+          {buttons.map(([variant, button]) => (
+            <Flex
+              key={variant}
+              as='span'
+              css={theme({
+                display: 'inline-flex',
+                alignItems: 'center',
+                minHeight: BUTTON_MIN_HEIGHT,
+                lineHeight: 0
+              })}
+              style={buttonStyleOf(button, fontFamily)}
+            >
+              {variant} button
+            </Flex>
+          ))}
+        </Flex>
+      </Canvas>
     </Section>
   )
 }
 
-export const BrandOutput = ({ brand }) => {
+export const BrandOutput = ({ brand, maxHeight }) => {
   const fonts = useMemo(
     () => fontsOf(brand.typography).slice(0, MAX_FONTS),
     [brand.typography]
@@ -250,13 +262,11 @@ export const BrandOutput = ({ brand }) => {
   useBrandFonts(fonts)
   const fontFamily = fonts[0] ? fontStackOf(fonts, fonts[0].family) : undefined
   return (
-    <Box css={theme({ overflow: 'auto' })}>
+    <Box css={theme({ maxHeight, overflow: 'auto' })}>
       <Identity brand={brand} />
       <Colors colors={brand.colors} />
-      {fonts.length > 0 && (
-        <Typography typography={brand.typography} fonts={fonts} />
-      )}
-      <Components components={brand.components} fontFamily={fontFamily} />
+      <Typography scale={brand.typography?.scale} fonts={fonts} />
+      <Components brand={brand} fontFamily={fontFamily} />
     </Box>
   )
 }
