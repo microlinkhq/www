@@ -8,15 +8,27 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 Microlink MCP exposes [Microlink API](/docs/api/getting-started/overview/) as MCP tools for assistants like Claude, Codex, Cursor, and VS Code.
 
-## Install
+## Connect by URL
 
-Microlink MCP requires Node.js 24 or newer. No global install is required. Run with `npx` (or `pnpm dlx` if you use pnpm):
+Most AI apps connect to Microlink MCP by URL, with nothing to install and no API key to copy:
+
+```
+https://mcp.microlink.io
+```
+
+Follow the steps for [Claude](/integrations/claude), [ChatGPT](/integrations/chatgpt), [Gemini](/integrations/gemini) or [any other client](/integrations), then sign in to your Microlink account. Calls use your account's plan. To disconnect an app, open the [Agents page](https://dashboard.microlink.io/agents) in your dashboard.
+
+Over this URL you get every product tool and `microlink_docs`. Your Microlink account already covers sign-in and billing, so `microlink_login` and the plan and checkout tools are only in the local server.
+
+## Run it locally
+
+Use the local server in scripts and CI, where nobody can sign in, and in clients that only run local servers. It requires Node.js 24 or newer. No global install is required. Run with `npx` (or `pnpm dlx` if you use pnpm):
 
 <Terminal>npx -y @microlink/mcp</Terminal>
 
 <Terminal>pnpm dlx @microlink/mcp</Terminal>
 
-## Add it to your MCP client
+### Add it to your MCP client
 
 Use this `mcpServers` entry:
 
