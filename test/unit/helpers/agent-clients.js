@@ -2,6 +2,8 @@ import { describe, expect, test } from 'vitest'
 
 import { AGENT_CLIENTS, clientById } from '../../../src/helpers/agent-clients'
 
+const MENU_ROW_MAX_CHARACTERS = 25
+
 describe('agent clients', () => {
   test('lists AI chat apps only, no coding agents', () => {
     expect(AGENT_CLIENTS.map(({ label }) => label)).toEqual([
@@ -24,6 +26,12 @@ describe('agent clients', () => {
       expect(`${client.summary} ${client.covers}`, client.id).not.toMatch(
         /npx|api key/i
       )
+    })
+  })
+
+  test('every summary fits a connect menu row without being cut', () => {
+    AGENT_CLIENTS.forEach(({ id, summary }) => {
+      expect(summary.length, id).toBeLessThanOrEqual(MENU_ROW_MAX_CHARACTERS)
     })
   })
 

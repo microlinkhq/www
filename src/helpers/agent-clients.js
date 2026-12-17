@@ -13,7 +13,7 @@ export const AGENT_CLIENTS = [
     label: 'ChatGPT',
     domain: 'chatgpt.com',
     covers: 'ChatGPT on the web',
-    summary: 'Custom MCP server, on the web'
+    summary: 'Custom MCP server'
   },
   {
     id: 'grok',
@@ -21,7 +21,7 @@ export const AGENT_CLIENTS = [
     domain: 'grok.com',
     logo: '/images/agents/grok.svg',
     covers: 'Grok on the web and the apps, and Grok Bot',
-    summary: 'Grok Bot adds it, or a custom connector'
+    summary: 'Ask Grok Bot or add a URL'
   },
   {
     id: 'perplexity',
