@@ -1,4 +1,5 @@
 import React from 'react'
+import styled from 'styled-components'
 import { getContrast, readableColor } from 'polished'
 import { opaqueOver } from 'helpers/design-md'
 import { theme } from 'theme'
@@ -8,7 +9,7 @@ import Text from 'components/elements/Text'
 
 export const DARK_INK = '#000000'
 export const LIGHT_INK = '#FFFFFF'
-const PREVIEW_SURFACE = '#FFFFFF'
+export const PREVIEW_SURFACE = '#FFFFFF'
 
 export const inkOn = color => {
   try {
@@ -28,7 +29,7 @@ export const toPx = value => `${value}px`
 export const plural = (count, singular, pluralForm = `${singular}s`) =>
   count === 1 ? singular : pluralForm
 
-const MIN_GRAPHIC_CONTRAST = 3
+const MIN_GRAPHIC_CONTRAST = 1.5
 const ACCENT_ROLES = ['primary', 'accent', 'text', 'inverse']
 
 const isVisibleOnPreview = color => {
@@ -92,6 +93,22 @@ export const Mono = ({ children, ...props }) => (
     {children}
   </Text>
 )
+
+export const EmptySlot = styled(Flex)`
+  ${theme({
+    alignItems: 'center',
+    justifyContent: 'center',
+    textAlign: 'center',
+    px: 3,
+    border: '2px dotted',
+    borderColor: 'black20',
+    borderRadius: 3,
+    color: 'black60',
+    fontFamily: 'sans',
+    fontSize: 0,
+    fontStyle: 'italic'
+  })}
+`
 
 export const Missing = ({ children }) => (
   <Text

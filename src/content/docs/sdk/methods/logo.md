@@ -29,3 +29,5 @@ const { url, palette, background_color, color } = await microlink.logo('https://
 ```
 
 The logo is one of the [data fields](/docs/api/getting-started/data-fields) `metadata` returns, so when you need the title and description too, one [metadata](/docs/sdk/methods/metadata) call covers all of them.
+
+To get the square icon, the wide wordmark and the dark variant of a logo in one request, use [brand logo](/docs/api/parameters/brand/logo).

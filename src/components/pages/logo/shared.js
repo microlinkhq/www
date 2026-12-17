@@ -148,7 +148,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do I get the brand colors?',
-    text: 'Enable the palette parameter and every detected image gains a palette array ordered from most dominant color to least, plus background_color, color and alternative_color: pairs picked for good WCAG contrast, so you can build accessible UI directly on the response.',
+    text: 'Enable the palette parameter and every detected image gains a palette array ordered from most dominant color to least, plus background_color, color and alternative_color: pairs picked for good WCAG contrast, so you can build accessible UI directly on the response. For the colors the page itself uses, by role, see the brand colors.',
     answer: (
       <>
         <div>
@@ -160,6 +160,10 @@ export const FAQ_ITEMS = [
           You also get background_color, color and alternative_color: pairs
           picked for good WCAG contrast, so you can build accessible UI directly
           on the response.
+        </div>
+        <div>
+          For the colors the page itself uses, by role, see the{' '}
+          <Link href='/docs/api/parameters/brand/colors'>brand colors</Link>.
         </div>
       </>
     )

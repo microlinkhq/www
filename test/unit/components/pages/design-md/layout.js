@@ -58,6 +58,15 @@ test('says what was not read', () => {
   expect(text).not.toContain('Spacing base')
 })
 
+test('no shadows is a dotted box, not a line of text', () => {
+  const { css } = renderStyles(<Layout brand={{}} />)
+  expect(css).toMatch(/border:\s*2px dotted/)
+  const withShadow = renderStyles(
+    <Layout brand={{ layout: { shadows: ['0 1px 2px #0003'] } }} />
+  ).css
+  expect(withShadow).not.toMatch(/border:\s*2px dotted/)
+})
+
 test('a shadow sits on the surface, else the background, else white', () => {
   const shadowOn = colors =>
     renderStyles(
@@ -68,4 +77,18 @@ test('a shadow sits on the surface, else the background, else white', () => {
   )
   expect(shadowOn({ background: '#EEEEEE' })).toBe('#EEEEEE')
   expect(shadowOn(undefined)).toBe('#FFFFFF')
+})
+
+test('a radius box draws its outline in the accent over the white preview', () => {
+  const { html } = renderStyles(
+    <Layout
+      brand={{
+        colors: { primary: '#14CECA' },
+        layout: { radius: { scale: [8] } }
+      }}
+    />
+  )
+  expect(html).toMatch(
+    /aria-label="Copy radius xs"[^>]*style="border:2px solid #14CECA;background:#FFFFFF/
+  )
 })

@@ -61,9 +61,11 @@ const TOP_FAQ_ITEMS = [
           reads its <b>computed styles</b>: the{' '}
           <Link href={`${BRAND_DOCS}/colors`}>colors</Link> a control, a link or
           a brand variable uses, the{' '}
-          <Link href={`${BRAND_DOCS}/typography`}>fonts and type scale</Link>,
-          spacing, radius, shadows, motion and{' '}
-          <Link href={`${BRAND_DOCS}/components`}>component states</Link>.
+          <Link href={`${BRAND_DOCS}/typography`}>fonts and type scale</Link>,{' '}
+          <Link href={`${BRAND_DOCS}/layout`}>
+            spacing, radius, shadows, motion
+          </Link>{' '}
+          and <Link href={`${BRAND_DOCS}/components`}>component states</Link>.
         </div>
         <div>
           No language model writes the file: it is built from that answer in

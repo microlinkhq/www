@@ -4,11 +4,21 @@ import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import { roundedTokensOf, spacingTokensOf } from 'helpers/design-md-tokens'
-import { accentOf, Missing, Mono, Section, toPx } from './shared'
+import {
+  accentOf,
+  EmptySlot,
+  Missing,
+  Mono,
+  PREVIEW_SURFACE,
+  Section,
+  toPx
+} from './shared'
 import { CopyButton } from './copy'
 import { Breakpoints } from './breakpoints'
 
 const RADIUS_BOX = 48
+const SHADOW_SWATCH_HEIGHT = 64
+const RADIUS_OUTLINE = '2px'
 const MAX_SPACING_BAR = 160
 const MOTION_TRACK = 120
 
@@ -48,9 +58,9 @@ const Radius = ({ brand }) => {
                 <CopyButton
                   value={value}
                   label={`radius ${token}`}
-                  css={theme({ border: 2, bg: 'white' })}
                   style={{
-                    borderColor: accent,
+                    border: `${RADIUS_OUTLINE} solid ${accent}`,
+                    background: PREVIEW_SURFACE,
                     width: toPx(RADIUS_BOX),
                     height: toPx(RADIUS_BOX),
                     borderRadius: value
@@ -135,7 +145,9 @@ const Shadows = ({ brand }) => {
     <Section title='Shadows' hint={`${shadows.length}`}>
       {shadows.length === 0
         ? (
-          <Missing>No shadows: hierarchy comes from color and borders.</Missing>
+          <EmptySlot style={{ minHeight: `${SHADOW_SWATCH_HEIGHT}px` }}>
+            No shadows: hierarchy comes from color and borders.
+          </EmptySlot>
           )
         : (
           <Flex css={theme({ gap: 3, flexWrap: 'wrap' })}>
@@ -144,7 +156,11 @@ const Shadows = ({ brand }) => {
                 key={shadow}
                 value={`box-shadow: ${shadow};`}
                 label={shadow}
-                css={theme({ width: '96px', height: '64px', borderRadius: 3 })}
+                css={theme({
+                  width: '96px',
+                  height: `${SHADOW_SWATCH_HEIGHT}px`,
+                  borderRadius: 3
+                })}
                 style={{
                   boxShadow: shadow,
                   background:
