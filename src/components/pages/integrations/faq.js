@@ -16,7 +16,6 @@ const MCP_CLIENTS = [
     'ChatGPT'
   ],
   ['https://docs.grok.com/grok/connectors', 'Grok'],
-  ['https://docs.grok.com/grok-bot/computer-and-apps', 'Grok Bot'],
   [
     'https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors',
     'Perplexity'
@@ -57,7 +56,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which AI clients are supported?',
-    text: 'Any client that connects to a remote MCP server: Claude, ChatGPT, Grok, Grok Bot, Perplexity, Manus, Hermes, OpenClaw and more. Each one connects the same address, https://mcp.microlink.io. Clients that only run local servers use the @microlink/mcp package instead.',
+    text: 'Any client that connects to a remote MCP server: Claude, ChatGPT, Grok, Perplexity, Manus, Hermes, OpenClaw and more. Each one connects the same address, https://mcp.microlink.io. Clients that only run local servers use the @microlink/mcp package instead.',
     answer: (
       <>
         <div>

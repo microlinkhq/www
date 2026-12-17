@@ -356,6 +356,14 @@
       "destination": "/integrations.md"
     },
     {
+      "source": "/integrations/grok-bot",
+      "destination": "/integrations/grok"
+    },
+    {
+      "source": "/integrations/grok-bot.md",
+      "destination": "/integrations/grok.md"
+    },
+    {
       "source": "/integrations/cursor",
       "destination": "/integrations"
     },

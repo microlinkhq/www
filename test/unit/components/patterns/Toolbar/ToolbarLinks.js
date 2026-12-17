@@ -206,7 +206,7 @@ describe('agents nav item', () => {
     ['/integrations', true],
     ['/integrations/', true],
     ['/integrations/claude', true],
-    ['/integrations/grok-bot/', true],
+    ['/integrations/grok/', true],
     ['/integrations/gemini-cli', false],
     ['/integrations/sdk', false],
     ['/integrations/cli', false],
