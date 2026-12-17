@@ -9,7 +9,7 @@ import {
 } from '../../../../../utils/mcp-tool-names'
 
 const PAGE_PATH = path.resolve('src/content/docs/api/getting-started/mcp.md')
-const CONNECTOR_URL_LINE = /^(https:\/\/mcp\.microlink\.io\S*)$/m
+const CONNECTOR_URL_LINE = /^(https:\/\/mcp\.microlink\.io)$/m
 const RESOURCE_METADATA = /resource_metadata="([^"]+)"/
 const CONNECTOR_TIMEOUT = 15_000
 const MCP_INITIALIZE = {
