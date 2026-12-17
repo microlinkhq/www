@@ -118,14 +118,21 @@ describe('home hero prompts', () => {
     expect(parseLocal(text).vertical).toBe('logo')
   })
 
+  test('the brand sentence in the typing cycle is get brand of stripe.com', () => {
+    expect(CYCLE.find(text => text.startsWith('get brand of '))).toBe(
+      'get brand of stripe.com'
+    )
+  })
+
   test('the brand code sample sends the request the demo sends', () => {
-    const { binding, method, opts, log } = MAPS.CODE_TAB.brand
+    const { binding, method, opts, log, comment } = MAPS.CODE_TAB.brand
     expect(opts).toEqual(heroDemoRequests.REQUEST_OPTS.brand)
     expect(opts).toEqual({ brand: true, meta: false })
-    expect({ binding, method, log }).toEqual({
+    expect({ binding, method, log, comment }).toEqual({
       binding: '{ brand }',
       method: 'metadata',
-      log: 'brand.colors'
+      log: 'brand.colors',
+      comment: '{ primary, background, text, palette, … }'
     })
   })
 

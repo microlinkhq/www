@@ -14,6 +14,12 @@ describe('agent prompt', () => {
     )
   })
 
+  test('a brand prompt names the design system and the URL', () => {
+    expect(agentUrlPrompt('brand', 'https://stripe.com')).toBe(
+      "Using the Microlink MCP server, get the logo, colors, fonts and design system of https://stripe.com and return the structured result.\n\nIf your agent doesn't have it yet, set it up from microlink.io/integrations first."
+    )
+  })
+
   test('a free-form task keeps the same wrapper', () => {
     expect(agentPromptFor('search Google for "x"')).toMatch(
       /^Using the Microlink MCP server, search Google for "x"\.\n\n/
