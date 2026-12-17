@@ -43,6 +43,7 @@ describe('hero connect menu', () => {
       'Claude',
       'ChatGPT',
       'Gemini',
+      'Muse',
       'Grok',
       'Perplexity',
       'Mistral',

@@ -732,6 +732,7 @@
   "src/pages/integrations/manus.js": "2026-12-17T00:00:00.000Z",
   "src/pages/integrations/mcp.js": "2026-02-26T00:00:00.000Z",
   "src/pages/integrations/mistral.js": "2026-12-17T00:00:00.000Z",
+  "src/pages/integrations/muse.js": "2026-12-17T00:00:00.000Z",
   "src/pages/integrations/n8n.js": "2026-09-21T00:00:00.000Z",
   "src/pages/integrations/openclaw.js": "2026-12-17T00:00:00.000Z",
   "src/pages/integrations/perplexity.js": "2026-12-17T00:00:00.000Z",
