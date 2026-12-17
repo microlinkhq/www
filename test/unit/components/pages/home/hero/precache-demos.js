@@ -11,7 +11,7 @@ import {
 const snapshotWith = data => ({ body: { data } })
 
 describe('precaching the typing demo', () => {
-  test('warms the brand logo icon and wordmark, so the brand demo paints its logo at once', () => {
+  test('warms the brand logo icon, wordmark and dark variant, so the brand demo paints its logo at once', () => {
     expect(
       snapshotMediaUrls(
         snapshotWith({
@@ -19,14 +19,15 @@ describe('precaching the typing demo', () => {
             logo: {
               icon: { url: 'https://stripe.com/icon.png' },
               wordmark: { url: 'https://stripe.com/wordmark.svg' },
-              dark: null
+              dark: { url: 'https://stripe.com/dark.svg' }
             }
           }
         })
       )
     ).toEqual([
       'https://stripe.com/icon.png',
-      'https://stripe.com/wordmark.svg'
+      'https://stripe.com/wordmark.svg',
+      'https://stripe.com/dark.svg'
     ])
     expect(snapshotMediaUrls(snapshotWith({ brand: { logo: null } }))).toEqual(
       []

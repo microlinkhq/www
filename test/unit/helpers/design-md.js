@@ -2,12 +2,11 @@ import { describe, expect, test } from 'vitest'
 import { parse } from 'yaml'
 
 import {
-  brandNameOf,
   brandToDesignMd,
   contrastChecksOf,
-  hostnameOf,
-  shareOf
+  hostnameOf
 } from 'helpers/design-md'
+import { brandNameOf, shareOf } from 'helpers/design-md-tokens'
 import stripe from '../../utils/fixtures/brand/stripe.com.json'
 import linear from '../../utils/fixtures/brand/linear.app.json'
 import airbnb from '../../utils/fixtures/brand/airbnb.com.json'

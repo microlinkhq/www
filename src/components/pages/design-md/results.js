@@ -6,8 +6,12 @@ import Text from 'components/elements/Text'
 import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 import { useClipboard } from 'components/hook/use-clipboard'
 import { useQueryState } from 'components/hook/use-query-state'
-import { brandToDesignMd, brandNameOf, hostnameOf } from 'helpers/design-md'
-import { colorTokensOf, typographyTokensOf } from 'helpers/design-md-tokens'
+import { brandToDesignMd, hostnameOf } from 'helpers/design-md'
+import {
+  brandNameOf,
+  colorTokensOf,
+  typographyTokensOf
+} from 'helpers/design-md-tokens'
 import { copiedToast } from './copy'
 import { BrandSections } from './brand-sections'
 import { COMPONENT_NAMES } from './components'
@@ -189,9 +193,9 @@ export const Results = ({ brand, url }) => {
         })}
       >
         <Box css={theme({ minWidth: 0 })}>
-          {view === 'preview' && (
+          <Box hidden={view !== 'preview'}>
             <Preview brand={brand} name={name} onCopy={copyValue} />
-          )}
+          </Box>
           {view === 'design-md' && <Source code={markdown} label='DESIGN.md' />}
           {view === 'json' && <Source code={json} label='Brand API response' />}
         </Box>

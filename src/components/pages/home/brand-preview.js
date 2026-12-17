@@ -3,8 +3,7 @@ import { colors, gradientStops, radii, theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
-import { inkOn } from 'components/pages/design-md/shared'
-import { BrandLabel } from './brand-label'
+import { inkOn, Mono } from 'components/pages/design-md/shared'
 
 const BRAND_PRIMARY = gradientStops[1][1]
 
@@ -26,7 +25,7 @@ const Group = ({ title, children, ...props }) => (
     css={theme({ flexDirection: 'column', gap: 2, minWidth: 0 })}
     {...props}
   >
-    <BrandLabel>{title}</BrandLabel>
+    <Mono>{title}</Mono>
     {children}
   </Flex>
 )

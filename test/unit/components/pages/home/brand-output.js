@@ -28,7 +28,9 @@ describe('home brand output', () => {
     ['a palette', { colors: { palette: [{ hex: '#FFFFFF', usage: 1 }] } }],
     ['a font', { typography: { fonts: [{ family: 'Inter' }] } }],
     ['a type scale', { typography: { scale: { h1: { size: 48 } } } }],
-    ['a button', { components: { button: { primary: { radius: 4 } } } }]
+    ['a button', { components: { button: { primary: { radius: 4 } } } }],
+    ['a card', { components: { card: { radius: 6 } } }],
+    ['a radius', { layout: { radius: { scale: [4] } } }]
   ])('a brand with only %s renders', (_, brand) => {
     expect(hasBrand(brand)).toBe(true)
     expect(textOf(render(brand)).trim()).not.toBe('')
@@ -37,9 +39,16 @@ describe('home brand output', () => {
   test('a missing or empty brand falls back to the empty state', () => {
     expect(hasBrand(undefined)).toBe(false)
     expect(hasBrand(null)).toBe(false)
-    expect(hasBrand({ logo: { icon: null }, colors: { primary: null } })).toBe(
-      false
-    )
+    expect(hasBrand({ colorScheme: 'light' })).toBe(false)
+    expect(
+      hasBrand({
+        logo: { icon: null },
+        colors: { primary: null, palette: [], variables: {} },
+        typography: null,
+        components: { button: null },
+        layout: { radius: { scale: [], full: false }, shadows: [] }
+      })
+    ).toBe(false)
   })
 
   test('the hero draws the same sections as the DESIGN.md tool', () => {
@@ -66,8 +75,9 @@ describe('home brand output', () => {
   })
 
   test('a dark brand draws on its own background', () => {
+    const { background, text } = linear.colors
     expect(render(linear, 'https://linear.app')).toContain(
-      linear.colors.background
+      `background:${background};color:${text}`
     )
   })
 

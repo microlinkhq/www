@@ -2,28 +2,19 @@ import React from 'react'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import { useClipboard } from 'components/hook/use-clipboard'
-import {
-  brandNameOf,
-  colorTokensOf,
-  fontsOf,
-  paletteOf,
-  typeLevelsOf
-} from 'helpers/design-md-tokens'
+import { brandNameOf, isPresent } from 'helpers/design-md-tokens'
 import { BrandSections } from 'components/pages/design-md/brand-sections'
 import { copiedToast } from 'components/pages/design-md/copy'
 
-const LOGO_VARIANTS = ['icon', 'wordmark', 'dark']
-const BUTTON_VARIANTS = ['primary', 'secondary']
+const BRAND_GROUPS = ['logo', 'colors', 'typography', 'components', 'layout']
+
+const hasValue = value =>
+  typeof value === 'object' && value !== null
+    ? Object.values(value).some(hasValue)
+    : isPresent(value) && value !== false
 
 export const hasBrand = brand =>
-  [
-    LOGO_VARIANTS.filter(variant => brand?.logo?.[variant]?.url),
-    Object.keys(colorTokensOf(brand?.colors)),
-    paletteOf(brand?.colors),
-    fontsOf(brand?.typography),
-    typeLevelsOf(brand?.typography?.scale),
-    BUTTON_VARIANTS.filter(variant => brand?.components?.button?.[variant])
-  ].some(entries => entries.length > 0)
+  BRAND_GROUPS.some(group => hasValue(brand?.[group]))
 
 export const brandNameFor = url => {
   try {

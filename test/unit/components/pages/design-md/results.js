@@ -75,6 +75,18 @@ test('opens the view named in the URL', () => {
   expect(json).toContain('id="design-md-panel-json"')
 })
 
+test('the preview stays mounted under the other views, so its fonts load once', () => {
+  const previewIsHidden = () =>
+    /<div[^>]* hidden=""[^>]*>(?=.*Copy primary #533AFD)/.test(
+      render('https://stripe.com')
+    )
+  expect(previewIsHidden()).toBe(false)
+  for (const view of ['design-md', 'json']) {
+    query.current = { view }
+    expect(previewIsHidden()).toBe(true)
+  }
+})
+
 test('falls back to the preview for an unknown view', () => {
   query.current = { view: 'nope' }
   expect(render('https://stripe.com')).toContain('id="design-md-panel-preview"')
