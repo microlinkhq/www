@@ -16,6 +16,13 @@ export const AGENT_CLIENTS = [
     summary: 'Custom MCP server'
   },
   {
+    id: 'gemini',
+    label: 'Gemini',
+    domain: 'gemini.google.com',
+    covers: 'Gemini on the web and the Gemini mobile apps',
+    summary: 'Custom app, on the web'
+  },
+  {
     id: 'grok',
     label: 'Grok',
     domain: 'grok.com',
@@ -29,6 +36,13 @@ export const AGENT_CLIENTS = [
     domain: 'perplexity.ai',
     covers: 'Perplexity on the web and the Mac app',
     summary: 'Custom remote connector'
+  },
+  {
+    id: 'mistral',
+    label: 'Mistral',
+    domain: 'mistral.ai',
+    covers: 'Mistral Vibe, formerly Le Chat, on the web',
+    summary: 'Custom MCP connector'
   },
   {
     id: 'manus',

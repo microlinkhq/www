@@ -15,10 +15,15 @@ const MCP_CLIENTS = [
     'https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt',
     'ChatGPT'
   ],
+  ['https://support.google.com/gemini/answer/17209137', 'Gemini'],
   ['https://docs.grok.com/grok/connectors', 'Grok'],
   [
     'https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors',
     'Perplexity'
+  ],
+  [
+    'https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors',
+    'Mistral'
   ],
   ['https://manus.im/docs/integrations/connectors', 'Manus'],
   ['https://hermesagent.com/docs/user-guide/features/mcp', 'Hermes'],
@@ -56,7 +61,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which AI clients are supported?',
-    text: 'Any client that connects to a remote MCP server: Claude, ChatGPT, Grok, Perplexity, Manus, Hermes, OpenClaw and more. Each one connects the same address, https://mcp.microlink.io. Clients that only run local servers use the @microlink/mcp package instead.',
+    text: 'Any client that connects to a remote MCP server: Claude, ChatGPT, Gemini, Grok, Perplexity, Mistral, Manus, Hermes, OpenClaw and more. Each one connects the same address, https://mcp.microlink.io. Clients that only run local servers use the @microlink/mcp package instead.',
     answer: (
       <>
         <div>
