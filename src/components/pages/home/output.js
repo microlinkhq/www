@@ -1299,10 +1299,10 @@ const OUTPUT_RENDERERS = {
         <Empty>No logo in this response.</Empty>
         ),
 
-  brand: data =>
+  brand: (data, fullUrl) =>
     hasBrand(data.brand)
       ? (
-        <BrandOutput brand={data.brand} maxHeight={PANEL_HEIGHT} />
+        <BrandOutput brand={data.brand} url={fullUrl} maxHeight={PANEL_HEIGHT} />
         )
       : (
         <Empty>No brand in this response.</Empty>

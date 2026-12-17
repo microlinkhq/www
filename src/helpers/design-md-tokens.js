@@ -3,6 +3,20 @@ const MOTION_NAMES = ['fast', 'normal', 'slow', 'slower']
 const FULL_RADIUS = '9999px'
 const LINE_HEIGHT_DECIMALS = 2
 const LETTER_SPACING_DECIMALS = 3
+const PERCENT = 100
+
+export const shareOf = usage => {
+  const percent = usage * PERCENT
+  return percent < 1 ? '<1%' : `${Math.round(percent)}%`
+}
+
+const capitalize = word => word.charAt(0).toUpperCase() + word.slice(1)
+
+export const brandNameOf = url => {
+  const { hostname } = new URL(url)
+  const [label] = hostname.replace(/^www\./, '').split('.')
+  return capitalize(label)
+}
 
 export const COLOR_ROLES = [
   ['primary', 'primary'],

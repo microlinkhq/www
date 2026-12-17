@@ -100,45 +100,47 @@ const Dimension = ({ value }) =>
       )
 
 const TierTable = ({ tiers, smallest }) => (
-  <Box as='table' css={theme({ width: '100%', borderCollapse: 'collapse' })}>
-    <thead>
-      <tr>
-        <HeaderCell>Breakpoint</HeaderCell>
-        <HeaderCell>Token</HeaderCell>
-        <HeaderCell>Device</HeaderCell>
-        <HeaderCell>Dimensions</HeaderCell>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <Cell>Extra small</Cell>
-        <Cell>
-          <Mono>xs</Mono>
-        </Cell>
-        <Cell>Phone</Cell>
-        <Cell>
-          {smallest === undefined
-            ? (
-              <Missing>None</Missing>
-              )
-            : (
-              <Mono>&lt;{smallest}px</Mono>
-              )}
-        </Cell>
-      </tr>
-      {tiers.map(({ name, token, device, value }) => (
-        <tr key={token}>
-          <Cell>{name}</Cell>
+  <Box css={theme({ overflowX: 'auto', minWidth: 0 })}>
+    <Box as='table' css={theme({ width: '100%', borderCollapse: 'collapse' })}>
+      <thead>
+        <tr>
+          <HeaderCell>Breakpoint</HeaderCell>
+          <HeaderCell>Token</HeaderCell>
+          <HeaderCell>Device</HeaderCell>
+          <HeaderCell>Dimensions</HeaderCell>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <Cell>Extra small</Cell>
           <Cell>
-            <Mono>{token}</Mono>
+            <Mono>xs</Mono>
           </Cell>
-          <Cell>{device}</Cell>
+          <Cell>Phone</Cell>
           <Cell>
-            <Dimension value={value} />
+            {smallest === undefined
+              ? (
+                <Missing>None</Missing>
+                )
+              : (
+                <Mono>&lt;{smallest}px</Mono>
+                )}
           </Cell>
         </tr>
-      ))}
-    </tbody>
+        {tiers.map(({ name, token, device, value }) => (
+          <tr key={token}>
+            <Cell>{name}</Cell>
+            <Cell>
+              <Mono>{token}</Mono>
+            </Cell>
+            <Cell>{device}</Cell>
+            <Cell>
+              <Dimension value={value} />
+            </Cell>
+          </tr>
+        ))}
+      </tbody>
+    </Box>
   </Box>
 )
 

@@ -7,21 +7,13 @@ import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedCon
 import { useClipboard } from 'components/hook/use-clipboard'
 import { useQueryState } from 'components/hook/use-query-state'
 import { brandToDesignMd, brandNameOf, hostnameOf } from 'helpers/design-md'
-import {
-  colorTokensOf,
-  fontsOf,
-  typographyTokensOf
-} from 'helpers/design-md-tokens'
-import { Colors } from './colors'
-import { CopyProvider } from './copy'
-import { COMPONENT_NAMES, Components } from './components'
-import { Layout } from './layout'
-import { Logo } from './logo'
+import { colorTokensOf, typographyTokensOf } from 'helpers/design-md-tokens'
+import { copiedToast } from './copy'
+import { BrandSections } from './brand-sections'
+import { COMPONENT_NAMES } from './components'
 import { LinkButton, plural } from './shared'
 import { AGENT_PROMPT, Sidebar } from './sidebar'
 import { Source } from './source'
-import { Typography } from './typography'
-import { useBrandFonts } from './use-brand-fonts'
 
 const VIEWS = [
   { value: 'preview', label: 'Preview' },
@@ -99,31 +91,24 @@ const Header = ({ brand, name, hostname, onCopy, onDownload }) => (
   </Flex>
 )
 
-const Preview = ({ brand, name, fontStatus }) => (
+const Preview = ({ brand, name, onCopy }) => (
   <Box
     css={theme({
       mt: 4,
       p: [3, 4],
       border: 1,
       borderColor: 'black10',
-      borderRadius: 3,
-      minWidth: 0,
-      '& > section:first-of-type': { pt: 0 }
+      borderRadius: 3
     })}
   >
-    <Logo brand={brand} />
-    <Colors brand={brand} />
-    <Typography brand={brand} name={name} fontStatus={fontStatus} />
-    <Components brand={brand} />
-    <Layout brand={brand} />
+    <BrandSections brand={brand} name={name} onCopy={onCopy} />
   </Box>
 )
 
 export const Results = ({ brand, url }) => {
   const [query, setQuery] = useQueryState()
   const [ClipboardComponent, toClipboard] = useClipboard()
-  const copyValue = (value, label) =>
-    toClipboard({ copy: value, text: `Copied ${label}` })
+  const copyValue = copiedToast(toClipboard)
   const view = VIEWS.some(option => option.value === query.view)
     ? query.view
     : 'preview'
@@ -131,8 +116,6 @@ export const Results = ({ brand, url }) => {
   const hostname = hostnameOf(url)
   const markdown = useMemo(() => brandToDesignMd(brand, url), [brand, url])
   const json = useMemo(() => JSON.stringify(brand, null, 2), [brand])
-  const fonts = useMemo(() => fontsOf(brand.typography), [brand])
-  const fontStatus = useBrandFonts(fonts)
 
   const stats = [
     [Object.keys(colorTokensOf(brand.colors)).length, 'color'],
@@ -207,9 +190,7 @@ export const Results = ({ brand, url }) => {
       >
         <Box css={theme({ minWidth: 0 })}>
           {view === 'preview' && (
-            <CopyProvider value={copyValue}>
-              <Preview brand={brand} name={name} fontStatus={fontStatus} />
-            </CopyProvider>
+            <Preview brand={brand} name={name} onCopy={copyValue} />
           )}
           {view === 'design-md' && <Source code={markdown} label='DESIGN.md' />}
           {view === 'json' && <Source code={json} label='Brand API response' />}

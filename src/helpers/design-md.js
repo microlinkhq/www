@@ -1,24 +1,18 @@
 import { getContrast, parseToRgb } from 'polished'
 import { stringify } from 'yaml'
-import { designTokensOf, fontsOf, paletteOf } from './design-md-tokens'
+import {
+  brandNameOf,
+  designTokensOf,
+  fontsOf,
+  paletteOf,
+  shareOf
+} from './design-md-tokens'
 import { OPAQUE, opaqueOver } from './opaque-over'
 
 const AA_TEXT_CONTRAST = 4.5
 const PALETTE_LIMIT = 12
-const PERCENT = 100
 
-export const shareOf = usage => {
-  const percent = usage * PERCENT
-  return percent < 1 ? '<1%' : `${Math.round(percent)}%`
-}
-
-const capitalize = word => word.charAt(0).toUpperCase() + word.slice(1)
-
-export const brandNameOf = url => {
-  const { hostname } = new URL(url)
-  const [label] = hostname.replace(/^www\./, '').split('.')
-  return capitalize(label)
-}
+export { brandNameOf, shareOf }
 
 export const hostnameOf = url => new URL(url).hostname.replace(/^www\./, '')
 
