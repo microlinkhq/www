@@ -21,19 +21,71 @@ vi.mock('yaml', () => {
 
 describe('home brand output', () => {
   test.each([
-    ['an icon', { logo: { icon: ICON } }],
-    ['a wordmark', { logo: { wordmark: ICON } }],
-    ['a dark logo', { logo: { dark: ICON } }],
-    ['a color', { colors: { primary: '#533AFD' } }],
-    ['a palette', { colors: { palette: [{ hex: '#FFFFFF', usage: 1 }] } }],
-    ['a font', { typography: { fonts: [{ family: 'Inter' }] } }],
-    ['a type scale', { typography: { scale: { h1: { size: 48 } } } }],
-    ['a button', { components: { button: { primary: { radius: 4 } } } }],
-    ['a card', { components: { card: { radius: 6 } } }],
-    ['a radius', { layout: { radius: { scale: [4] } } }]
-  ])('a brand with only %s renders', (_, brand) => {
-    expect(hasBrand(brand)).toBe(true)
-    expect(textOf(render(brand)).trim()).not.toBe('')
+    ['an icon', { logo: { icon: ICON } }, 'Logo'],
+    ['a wordmark', { logo: { wordmark: ICON } }, 'Logo'],
+    ['a dark logo', { logo: { dark: ICON } }, 'Logo'],
+    ['a color', { colors: { primary: '#533AFD' } }, 'Colors'],
+    [
+      'a palette',
+      { colors: { palette: [{ hex: '#FFFFFF', usage: 1 }] } },
+      'Colors'
+    ],
+    ['a font', { typography: { fonts: [{ family: 'Inter' }] } }, 'Typography'],
+    [
+      'a type scale',
+      { typography: { scale: { h1: { size: 48 } } } },
+      'Typography'
+    ],
+    [
+      'a button',
+      { components: { button: { primary: { radius: 4 } } } },
+      'Components'
+    ],
+    ['a card', { components: { card: { radius: 6 } } }, 'Components'],
+    ['a radius', { layout: { radius: { scale: [4] } } }, 'Radius']
+  ])(
+    'a brand with only %s renders that group and omits the others',
+    (_, brand, title) => {
+      expect(hasBrand(brand)).toBe(true)
+      const text = textOf(render(brand))
+      expect(text).toContain(title)
+      for (const other of [
+        'Logo',
+        'Colors',
+        'Typography',
+        'Components',
+        'Radius'
+      ]) {
+        if (other !== title) expect(text).not.toContain(other)
+      }
+    }
+  )
+
+  test('a logo group with only an icon keeps the empty wordmark and dark tiles', () => {
+    const text = textOf(render({ logo: { icon: ICON } }))
+    expect(text).toContain('No wordmark found')
+    expect(text).toContain('No dark found')
+  })
+
+  test('the DESIGN.md tool still shows every group of a partial brand', () => {
+    const text = textOf(
+      renderMarkup(
+        <BrandSections
+          brand={{ colors: { primary: '#533AFD' } }}
+          name='Stripe'
+          onCopy={() => {}}
+        />
+      )
+    )
+    for (const title of [
+      'Logo',
+      'Colors',
+      'Typography',
+      'Components',
+      'Radius'
+    ]) {
+      expect(text).toContain(title)
+    }
   })
 
   test('a missing or empty brand falls back to the empty state', () => {

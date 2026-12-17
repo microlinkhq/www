@@ -1,10 +1,12 @@
 import { expect, test } from 'vitest'
 
 import {
+  brandNameOf,
   componentTokensOf,
   motionTokensOf,
   paletteOf,
   roundedTokensOf,
+  shareOf,
   spacingTokensOf,
   typographyTokensOf
 } from 'helpers/design-md-tokens'
@@ -114,6 +116,17 @@ test('a zero font size is not a type level', () => {
       h1: { size: 32, lineHeight: 40 }
     })
   ).toEqual({ 'headline-lg': { fontSize: '32px', lineHeight: 1.25 } })
+})
+
+test('a share rounds, and a sliver floors at <1%', () => {
+  expect(shareOf(0.42)).toBe('42%')
+  expect(shareOf(0.01)).toBe('1%')
+  expect(shareOf(0.004)).toBe('<1%')
+})
+
+test('the brand name is the first label of the host', () => {
+  expect(brandNameOf('https://www.stripe.com/pricing')).toBe('Stripe')
+  expect(brandNameOf('https://linear.app')).toBe('Linear')
 })
 
 test('a hover or focus state keeps its shadow', () => {

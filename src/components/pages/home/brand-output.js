@@ -39,6 +39,7 @@ export const BrandOutput = ({ brand, url, maxHeight }) => {
         brand={brand}
         name={brandNameFor(url)}
         onCopy={copiedToast(toClipboard)}
+        groups={BRAND_GROUPS.filter(group => hasValue(brand?.[group]))}
       />
       <ClipboardComponent />
     </Box>

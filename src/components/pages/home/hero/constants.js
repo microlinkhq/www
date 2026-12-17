@@ -242,6 +242,7 @@ const PARSE_RULES = [
 ]
 
 const PROMPT_VERTICALS = Object.keys(PROMPTS)
+const LOGO_RULE = PARSE_RULES.find(([name]) => name === 'logo')[1]
 
 const TRANSCRIPT_INTENT = /lyrics|transcript|subtitles|captions/
 
@@ -281,9 +282,11 @@ const parseLocal = text => {
     if (!/^https?:\/\//.test(url)) url = 'https://' + url
   }
   const t = (raw ? src.replace(raw, ' ') : src).toLowerCase()
+  const phrase = PROMPT_VERTICALS.find(key => hasPhrase(t, PROMPTS[key]))
   const vertical =
-    PROMPT_VERTICALS.find(key => hasPhrase(t, PROMPTS[key])) ||
-    keywordVertical(t)
+    phrase === 'brand' && LOGO_RULE.test(t)
+      ? 'logo'
+      : phrase || keywordVertical(t)
   return { vertical, url, raw, hasUrl: !!url }
 }
 

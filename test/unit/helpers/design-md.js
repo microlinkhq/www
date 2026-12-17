@@ -6,7 +6,6 @@ import {
   contrastChecksOf,
   hostnameOf
 } from 'helpers/design-md'
-import { brandNameOf, shareOf } from 'helpers/design-md-tokens'
 import stripe from '../../utils/fixtures/brand/stripe.com.json'
 import linear from '../../utils/fixtures/brand/linear.app.json'
 import airbnb from '../../utils/fixtures/brand/airbnb.com.json'
@@ -259,14 +258,6 @@ describe('brandToDesignMd', () => {
   })
 })
 
-describe('shareOf', () => {
-  test('rounds a share and floors a sliver at <1%', () => {
-    expect(shareOf(0.42)).toBe('42%')
-    expect(shareOf(0.01)).toBe('1%')
-    expect(shareOf(0.004)).toBe('<1%')
-  })
-})
-
 describe('contrastChecksOf', () => {
   test('skips a pair that is missing one of its colors', () => {
     expect(contrastChecksOf({ colors: { text: '#000000' } })).toEqual([])
@@ -290,10 +281,8 @@ describe('contrastChecksOf', () => {
   })
 })
 
-describe('brandNameOf', () => {
-  test('names the brand after the first label of the host', () => {
-    expect(brandNameOf('https://www.stripe.com/pricing')).toBe('Stripe')
-    expect(brandNameOf('https://linear.app')).toBe('Linear')
+describe('hostnameOf', () => {
+  test('strips a leading www', () => {
     expect(hostnameOf('https://www.stripe.com/pricing')).toBe('stripe.com')
   })
 })
