@@ -63,6 +63,16 @@ describe('home output', () => {
     expect(render(vertical, data)).toContain(expected)
   })
 
+  test('the brand panel names the page from the response URL', () => {
+    const html = render('brand', {
+      brand: {
+        logo: { icon: { url: '/icon.png' } },
+        typography: { scale: { h1: { size: 48 } } }
+      }
+    })
+    expect(html).toContain('Example')
+  })
+
   test('extract lists every scalar field, title first, and shows image fields', () => {
     const html = render('extract', {
       price: 18.22,

@@ -15,4 +15,11 @@ describe('brand rendering', () => {
       expect(source).not.toContain('useBrandFonts')
     }
   })
+
+  test('the hero brand panel keeps the page URL and the panel height', () => {
+    const hero = read('src/components/pages/home/output.js')
+    expect(hero).toContain(
+      '<BrandOutput brand={data.brand} url={fullUrl} maxHeight={PANEL_HEIGHT} />'
+    )
+  })
 })
