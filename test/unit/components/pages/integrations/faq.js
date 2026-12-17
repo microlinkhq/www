@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest'
 import { FAQ_ITEMS } from '../../../../../src/components/pages/integrations/faq'
 import { AGENT_CLIENTS } from '../../../../../src/helpers/agent-clients'
 import { copyFor } from '../../../../../src/helpers/integrations-manifest'
-import { renderMarkup } from '../../../../utils/render-markup'
+import { renderMarkup, textOf } from '../../../../utils/render-markup'
 
 const CLIENT_LABELS = AGENT_CLIENTS.map(({ label }) => label)
 
@@ -41,9 +41,7 @@ describe('integrations FAQ', () => {
     const addsItself = AGENT_CLIENTS.filter(
       ({ id }) => !copyFor(id).includes(CANNOT_ADD_ITSELF)
     ).map(({ label }) => label)
-    const answer = renderMarkup(<>{setupPrompt.answer}</>)
-      .replace(/<[^>]+>/g, '')
-      .replace(/\s+/g, ' ')
+    const answer = textOf(renderMarkup(<>{setupPrompt.answer}</>))
     expect(namedAsAddingItself(setupPrompt.text)).toEqual(addsItself)
     expect(namedAsAddingItself(answer)).toEqual(addsItself)
   })
