@@ -144,6 +144,13 @@ const CODE_TAB = {
     log: 'logo.url',
     comment: 'the brand logo URL'
   },
+  brand: {
+    binding: '{ brand }',
+    method: 'metadata',
+    opts: { brand: true, meta: false },
+    log: 'brand.colors',
+    comment: '{ primary, background, text, palette, … }'
+  },
   video: {
     binding: 'video',
     method: 'video',
@@ -177,6 +184,7 @@ const PROMPTS = {
   search: 'search the web',
   pdf: 'generate PDF',
   logo: 'fetch logo',
+  brand: 'get brand',
   video: 'extract video',
   audio: 'extract audio'
 }
@@ -189,7 +197,11 @@ const PARSE_RULES = [
     /screenshot|screen ?shot|capture|snap|take a (pic|photo|picture|shot)|image of|how .* looks?/
   ],
   ['pdf', /\bpdf\b|print|printable|to a doc|as a doc/],
-  ['logo', /\blogo\b|favicon|\bbrand\b|\bicon of\b/],
+  ['logo', /\blogo\b|favicon|\bicon of\b/],
+  [
+    'brand',
+    /\bbrand\b|design ?system|colou?r palette|\bfonts?\b|typography|style ?guide/
+  ],
   [
     'lighthouse',
     /lighthouse|performance|page ?speed|web ?vitals|\binsights?\b|audit|core web/
@@ -230,6 +242,7 @@ const PARSE_RULES = [
 ]
 
 const PROMPT_VERTICALS = Object.keys(PROMPTS)
+const LOGO_RULE = PARSE_RULES.find(([name]) => name === 'logo')[1]
 
 const TRANSCRIPT_INTENT = /lyrics|transcript|subtitles|captions/
 
@@ -269,9 +282,11 @@ const parseLocal = text => {
     if (!/^https?:\/\//.test(url)) url = 'https://' + url
   }
   const t = (raw ? src.replace(raw, ' ') : src).toLowerCase()
+  const phrase = PROMPT_VERTICALS.find(key => hasPhrase(t, PROMPTS[key]))
   const vertical =
-    PROMPT_VERTICALS.find(key => hasPhrase(t, PROMPTS[key])) ||
-    keywordVertical(t)
+    phrase === 'brand' && LOGO_RULE.test(t)
+      ? 'logo'
+      : phrase || keywordVertical(t)
   return { vertical, url, raw, hasUrl: !!url }
 }
 
@@ -363,9 +378,9 @@ const isDemoSite = (key, url) => {
 
 const CYCLE = [
   'markdown',
-  'html',
   'screenshot',
   'metadata',
+  'brand',
   'lyrics',
   'extract',
   'instagram',

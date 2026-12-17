@@ -3,8 +3,12 @@ import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
-import { COLOR_ROLES, colorTokensOf, paletteOf } from 'helpers/design-md-tokens'
-import { shareOf } from 'helpers/design-md'
+import {
+  COLOR_ROLES,
+  colorTokensOf,
+  paletteOf,
+  shareOf
+} from 'helpers/design-md-tokens'
 import { inkOn, Missing, Mono, plural, Section } from './shared'
 import { CopyButton } from './copy'
 

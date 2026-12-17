@@ -11,6 +11,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import styled, { keyframes } from 'styled-components'
 import microlink from 'helpers/microlink'
 import { domainIconUrl } from 'helpers/unavatar'
+import { BrandOutput, hasBrand } from './brand-output'
 import { formatTranscript } from './format-transcript'
 import { MapsOutput } from './maps-output'
 import { SearchOutput } from './search-output'
@@ -1296,6 +1297,15 @@ const OUTPUT_RENDERERS = {
         )
       : (
         <Empty>No logo in this response.</Empty>
+        ),
+
+  brand: (data, fullUrl) =>
+    hasBrand(data.brand)
+      ? (
+        <BrandOutput brand={data.brand} url={fullUrl} maxHeight={PANEL_HEIGHT} />
+        )
+      : (
+        <Empty>No brand in this response.</Empty>
         ),
 
   markdown: data =>

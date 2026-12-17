@@ -77,9 +77,9 @@ describe('home hero prompts', () => {
   test('every typing-cycle sentence parses to the intended vertical', () => {
     const want = [
       'markdown',
-      'html',
       'screenshot',
       'metadata',
+      'brand',
       'markdown',
       'extract',
       'metadata',
@@ -90,6 +90,58 @@ describe('home hero prompts', () => {
     expect(want).toHaveLength(CYCLE.length)
     CYCLE.forEach((text, i) => {
       expect(parseLocal(text).vertical).toBe(want[i])
+    })
+  })
+
+  test.each([
+    'get brand of stripe.com',
+    'brand colors of linear.app',
+    'design system of vercel.com',
+    'designsystem of vercel.com',
+    'color palette of github.com',
+    'colour palette of github.com',
+    'what font does notion.so use',
+    'what fonts does notion.so use',
+    'typography of stripe.com',
+    'style guide of stripe.com',
+    'styleguide of stripe.com'
+  ])('"%s" picks the brand vertical', text => {
+    expect(parseLocal(text).vertical).toBe('brand')
+  })
+
+  test.each([
+    'fetch the logo of stripe.com',
+    'brand logo of stripe.com',
+    'favicon of stripe.com',
+    'icon of stripe.com',
+    'get brand logo of stripe.com',
+    'get brand favicon of stripe.com',
+    'get brand icon of stripe.com'
+  ])('"%s" still picks the logo vertical', text => {
+    expect(parseLocal(text).vertical).toBe('logo')
+  })
+
+  test('a pdf phrase stays pdf when the sentence also says logo', () => {
+    expect(parseLocal('generate PDF of the logo at stripe.com').vertical).toBe(
+      'pdf'
+    )
+  })
+
+  test('the brand sentence in the typing cycle is get brand of stripe.com', () => {
+    expect(CYCLE.find(text => text.startsWith('get brand of '))).toBe(
+      'get brand of stripe.com'
+    )
+  })
+
+  test('the brand code sample sends the request the demo sends', () => {
+    const { binding, method, opts, log, comment } = MAPS.CODE_TAB.brand
+    expect(opts).toEqual(heroDemoRequests.REQUEST_OPTS.brand)
+    expect(opts).toEqual({ brand: true, meta: false })
+    expect({ binding, method, log, comment }).toEqual({
+      binding: '{ brand }',
+      method: 'metadata',
+      log: 'brand.colors',
+      comment: '{ primary, background, text, palette, … }'
     })
   })
 

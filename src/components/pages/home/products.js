@@ -8,6 +8,7 @@ import {
   PRODUCT_TILES as TILE
 } from 'components/pages/home/catalog'
 import { Microlink } from 'components/logos'
+import { BrandPreview } from './brand-preview'
 import { IframePreviewsShowcase } from 'components/pages/embed/IframePreviewsShowcase'
 import { FileType } from 'components/icons/FileType'
 import { trackEvent } from 'helpers/gtag'
@@ -2352,6 +2353,10 @@ const Products = () => (
           <LogoPreview />
         </Feature>
       </Row>
+
+      <Feature vertical='brand'>
+        <BrandPreview />
+      </Feature>
 
       <Row $template='1fr 1fr 1fr'>
         <Feature vertical='video'>

@@ -29,6 +29,7 @@ describe('home output', () => {
     ['animated', 'No animated screenshot in this response.'],
     ['pdf', 'No PDF in this response.'],
     ['logo', 'No logo in this response.'],
+    ['brand', 'No brand in this response.'],
     ['markdown', 'No markdown in this response.'],
     ['html', 'No HTML in this response.'],
     ['text', 'No text in this response.'],
@@ -51,6 +52,7 @@ describe('home output', () => {
     ],
     ['pdf', { pdf: { url: '/page.pdf' } }, '/page.pdf'],
     ['logo', { logo: { url: '/logo.png' } }, '/logo.png'],
+    ['brand', { brand: { logo: { icon: { url: '/icon.png' } } } }, '/icon.png'],
     ['markdown', { markdown: '# Title' }, '# Title'],
     ['html', { html: 'raw html' }, 'raw html'],
     ['text', { text: 'plain text' }, 'plain text'],
@@ -59,6 +61,16 @@ describe('home output', () => {
     ['audio', { audio: { url: '/song.mp3' } }, '/song.mp3']
   ])('%s shows its result', (vertical, data, expected) => {
     expect(render(vertical, data)).toContain(expected)
+  })
+
+  test('the brand panel names the page from the response URL', () => {
+    const html = render('brand', {
+      brand: {
+        logo: { icon: { url: '/icon.png' } },
+        typography: { scale: { h1: { size: 48 } } }
+      }
+    })
+    expect(html).toContain('Example')
   })
 
   test('extract lists every scalar field, title first, and shows image fields', () => {

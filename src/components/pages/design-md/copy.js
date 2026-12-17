@@ -6,6 +6,9 @@ const CopyContext = createContext(() => {})
 
 export const CopyProvider = CopyContext.Provider
 
+export const copiedToast = toClipboard => (value, label) =>
+  toClipboard({ copy: value, text: `Copied ${label}` })
+
 export const CopyButton = ({ value, label = value, ...props }) => {
   const copy = useContext(CopyContext)
   return (

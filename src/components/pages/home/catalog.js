@@ -18,7 +18,8 @@ import {
   Film as FilmIcon,
   EighthNotes as MusicIcon,
   Braces as BracesIcon,
-  Network as NetworkIcon
+  Network as NetworkIcon,
+  Palette as PaletteIcon
 } from 'lucide-react'
 
 // Single source of truth for the product line-up. The hero's product menu and
@@ -125,6 +126,12 @@ export const PRODUCTS = {
     href: '/logo',
     description: 'Logos, favicons & brand palettes for any site'
   },
+  brand: {
+    label: 'Brand',
+    icon: PaletteIcon,
+    href: '/docs/api/parameters/brand',
+    description: 'Logo, colors, fonts & design system of any site'
+  },
   video: {
     label: 'Video',
     icon: VideoIcon,
@@ -163,6 +170,7 @@ export const PRODUCT_TILES = {
   },
   pdf: { bg: colors.red0, color: colors.red6 },
   logo: { bg: colors.yellow0, color: colors.yellow7 },
+  brand: { bg: colors.grape0, color: colors.grape7 },
   search: { bg: colors.blue0, color: colors.blue7 },
   technologies: { bg: colors.violet0, color: colors.violet7 },
   function: { bg: colors.indigo0, color: colors.indigo8 },

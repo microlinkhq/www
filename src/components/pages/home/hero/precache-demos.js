@@ -9,6 +9,7 @@ const { SNAPSHOT_DEMOS, snapshotKeyFor } = heroDemoRequests
 const IDLE_TIMEOUT_MS = 2000
 
 const MEDIA_FIELDS = ['screenshot', 'image', 'logo']
+const BRAND_LOGOS = ['icon', 'wordmark', 'dark']
 
 export const cycleSnapshotKeys = cycle => [
   ...new Set(
@@ -32,6 +33,7 @@ export const snapshotMediaUrls = snapshot => {
   const data = snapshot?.body?.data || {}
   return [
     ...MEDIA_FIELDS.map(field => data[field]?.url),
+    ...BRAND_LOGOS.map(variant => data.brand?.logo?.[variant]?.url),
     ...(data.results || []).map(
       data.type === 'maps' ? placeThumbnail : result => webResultIcon(result)
     )
