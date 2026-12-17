@@ -6,6 +6,7 @@ import {
   hasBrand
 } from '../../../../../src/components/pages/home/brand-output'
 import { BrandSections } from '../../../../../src/components/pages/design-md/brand-sections'
+import { COMPONENT_NAMES } from '../../../../../src/components/pages/design-md/components'
 import { renderMarkup, textOf } from '../../../../utils/render-markup'
 import linear from '../../../../utils/fixtures/brand/linear.app.json'
 import stripe from '../../../../utils/fixtures/brand/stripe.com.json'
@@ -60,6 +61,21 @@ describe('home brand output', () => {
       }
     }
   )
+
+  test('a component token with no set fields still renders', () => {
+    for (const name of COMPONENT_NAMES) {
+      const brand = { components: { [name]: { sticky: false } } }
+      expect(hasBrand(brand)).toBe(true)
+      const text = textOf(render(brand))
+      expect(text).toContain('Components')
+      expect(text).not.toContain('Logo')
+    }
+    const nav = {
+      components: { nav: { height: null, background: null, sticky: false } }
+    }
+    expect(hasBrand(nav)).toBe(true)
+    expect(textOf(render(nav))).toContain('nav')
+  })
 
   test('a logo group with only an icon keeps the empty wordmark and dark tiles', () => {
     const text = textOf(render({ logo: { icon: ICON } }))
