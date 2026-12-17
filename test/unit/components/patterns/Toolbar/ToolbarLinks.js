@@ -6,6 +6,7 @@ import {
   getToolbarSectionFromPathname,
   withGroupItems
 } from '../../../../../src/components/patterns/Toolbar/ToolbarLinks'
+import { AGENT_CLIENTS } from '../../../../../src/helpers/agent-clients'
 
 const sectionOf = name =>
   NAVIGATION_SECTIONS.find(({ label }) => label === name)
@@ -185,19 +186,28 @@ describe('toolbar grouped sections', () => {
   })
 })
 
+const agentsItem = () =>
+  groupOf('Tools', 'Integrations').items.find(({ label }) => label === 'Agents')
+
 describe('agents nav item', () => {
   test('uses the agents matcher', () => {
-    const agents = groupOf('Tools', 'Integrations').items.find(
-      ({ label }) => label === 'Agents'
-    )
-    expect(agents.actively).toBe(agentsMatcher)
+    expect(agentsItem().actively).toBe(agentsMatcher)
+  })
+
+  test('names only clients the hub lists', () => {
+    const named = agentsItem()
+      .description.replace(/^Connect /, '')
+      .split(', ')
+    const listed = AGENT_CLIENTS.map(({ label }) => label)
+    named.forEach(name => expect(listed, name).toContain(name))
   })
 
   test.each([
     ['/integrations', true],
     ['/integrations/', true],
     ['/integrations/claude', true],
-    ['/integrations/gemini-cli/', true],
+    ['/integrations/grok-bot/', true],
+    ['/integrations/gemini-cli', false],
     ['/integrations/sdk', false],
     ['/integrations/cli', false],
     ['/integrations/n8n', false],

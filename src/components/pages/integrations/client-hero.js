@@ -7,7 +7,7 @@ import Text from 'components/elements/Text'
 import Caption from 'components/patterns/Caption/Caption'
 import { setupPrompt } from 'helpers/agent-setup'
 import { trackEvent } from 'helpers/gtag'
-import { LISTING_ONE_LINER } from 'helpers/mcp-listing'
+import { LISTING_ONE_LINER } from 'helpers/integrations-manifest'
 import { layout, SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 import { CopyField } from './copy-field'

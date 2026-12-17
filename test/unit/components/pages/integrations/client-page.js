@@ -6,9 +6,11 @@ import {
   ClientPage,
   clientMeta
 } from '../../../../../src/components/pages/integrations/client-page'
-import { agentCopy } from '../../../../../src/helpers/agent-copy'
 import { AGENT_CLIENTS } from '../../../../../src/helpers/agent-clients'
-import { CAPABILITIES } from '../../../../../src/helpers/mcp-listing'
+import {
+  CAPABILITIES,
+  copyFor
+} from '../../../../../src/helpers/integrations-manifest'
 import { headingsOf } from '../../../../utils/headings'
 import { renderMarkup } from '../../../../utils/render-markup'
 
@@ -70,12 +72,12 @@ describe.each(AGENT_CLIENTS)('$label integration page', client => {
     const agents = markup.slice(markup.indexOf('id="for-agents"'))
     expect(agents).toContain('microlink.io</div>')
     expect(agents).not.toContain('codecopy')
-    expect(inlineText(agents)).toContain(
-      agentCopy({
-        clients: [client],
-        url: `https://microlink.io/integrations/${client.id}`
-      })
+    expect(copyFor(client.id)).toMatch(
+      new RegExp(
+        `^You are reading https://microlink\\.io/integrations/${client.id}\\.`
+      )
     )
+    expect(inlineText(agents)).toContain(copyFor(client.id))
   })
 
   test('the structured data describes the page it renders', () => {

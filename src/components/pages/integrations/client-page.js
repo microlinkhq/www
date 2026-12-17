@@ -4,7 +4,11 @@ import Meta from 'components/elements/Meta/Meta'
 import Layout from 'components/patterns/Layout'
 import { clientById } from 'helpers/agent-clients'
 import { SITE_ORIGIN } from 'helpers/agent-setup'
-import { CAPABILITIES, LISTING_ONE_LINER } from 'helpers/mcp-listing'
+import {
+  CAPABILITIES,
+  LISTING_ONE_LINER,
+  copyFor
+} from 'helpers/integrations-manifest'
 
 import { AgentInstructions } from './agent-instructions'
 import { ClientHero } from './client-hero'
@@ -41,7 +45,7 @@ export const ClientPage = ({ id }) => {
   return (
     <Layout>
       <ClientHero client={client} />
-      <AgentInstructions clients={[client]} url={pageUrl(client)} />
+      <AgentInstructions copy={copyFor(client.id)} />
     </Layout>
   )
 }

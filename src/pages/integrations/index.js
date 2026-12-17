@@ -12,6 +12,7 @@ import { AgentsFaq, FAQ_ITEMS } from 'components/pages/integrations/faq'
 import { AgentFeatures } from 'components/pages/integrations/features'
 import { Hero } from 'components/pages/integrations/hero'
 import { AGENT_CLIENTS } from 'helpers/agent-clients'
+import { HUB_COPY } from 'helpers/integrations-manifest'
 import { INTEGRATIONS_PATH, SITE_ORIGIN } from 'helpers/agent-setup'
 
 const PAGE_URL = `${SITE_ORIGIN}${INTEGRATIONS_PATH}`
@@ -30,8 +31,8 @@ const LISTED = [
 
 export const Head = () => (
   <Meta
-    title='Integrations: connect Microlink to Claude, ChatGPT, Cursor and more'
-    description='Connect Microlink to Claude, ChatGPT, Cursor, Codex and any MCP client with one prompt. Sign in once, no API key. Plus the SDK, CLI, n8n and Zapier.'
+    title='Integrations: connect Microlink to Claude, ChatGPT, Perplexity and more'
+    description='Connect Microlink to Claude, ChatGPT, Grok, Perplexity and any MCP client with one prompt. Sign in once, no API key. Plus the SDK, CLI, n8n and Zapier.'
     noSuffix
     structured={[
       {
@@ -59,7 +60,7 @@ export const Head = () => (
         '@id': PAGE_URL,
         name: 'Microlink MCP',
         description:
-          'An MCP server that gives Claude, Cursor, and any AI client access to screenshots, PDFs, web scraping, markdown conversion, metadata, media extraction, Lighthouse audits, and structured Google search. One server URL, twenty product tools.',
+          'An MCP server that gives Claude, ChatGPT, and any AI client access to screenshots, PDFs, web scraping, markdown conversion, metadata, media extraction, Lighthouse audits, and structured Google search. One server URL, twenty product tools.',
         url: PAGE_URL,
         applicationCategory: ['DeveloperApplication', 'API'],
         keywords: [
@@ -72,7 +73,7 @@ export const Head = () => (
           'metadata extraction',
           'web scraping AI',
           'Claude MCP',
-          'Cursor MCP',
+          'ChatGPT MCP',
           'Microlink MCP'
         ],
         about: [
@@ -135,7 +136,7 @@ const IntegrationsPage = () => (
     <AgentFeatures />
     <Examples />
     <AgentsFaq />
-    <AgentInstructions clients={AGENT_CLIENTS} url={PAGE_URL} />
+    <AgentInstructions copy={HUB_COPY} />
   </Layout>
 )
 

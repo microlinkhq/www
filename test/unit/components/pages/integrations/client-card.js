@@ -22,11 +22,13 @@ describe('integrations client card', () => {
   })
 
   test('the logo renders after mount, so its error handler is always attached', async () => {
-    const vscode = clientById('vscode')
-    expect(renderMarkup(<ClientCard client={vscode} />)).not.toContain('<img')
-    const dom = await mountInFakeDom(<ClientCard client={vscode} />)
+    const perplexity = clientById('perplexity')
+    expect(renderMarkup(<ClientCard client={perplexity} />)).not.toContain(
+      '<img'
+    )
+    const dom = await mountInFakeDom(<ClientCard client={perplexity} />)
     const [logo] = dom.all(node => node.nodeName === 'IMG')
-    expect(logo.attributes.src).toContain('code.visualstudio.com')
+    expect(logo.attributes.src).toContain('perplexity.ai')
     expect(dom.props(logo).onError).toBe(hideFailedLogo)
   })
 })

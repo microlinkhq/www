@@ -73,7 +73,7 @@ export const ClientCard = ({ client }) => (
   <Card id={client.id} href={client.path}>
     <Flex css={theme({ alignItems: 'center', gap: 3 })}>
       <ClientLogo client={client} />
-      <Text as='h4' css={theme({ m: 0, fontWeight: 'bold', color: 'black' })}>
+      <Text as='h3' css={theme({ m: 0, fontWeight: 'bold', color: 'black' })}>
         {client.label}
       </Text>
     </Flex>
