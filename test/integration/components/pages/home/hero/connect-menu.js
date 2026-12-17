@@ -26,4 +26,11 @@ describe('hero connect menu wiring', () => {
     expect(source).not.toMatch(/SegmentedTabs|role='tabpanel'/)
     expect(chrome).not.toContain('TabsSlot')
   })
+
+  test('opening the menu focuses the first item the selector names', () => {
+    expect(source).toContain(
+      'popoverRef.current?.querySelector(FIRST_ITEM_SELECTOR)?.focus()'
+    )
+    expect(source).not.toContain('aria-selected')
+  })
 })
