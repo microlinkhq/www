@@ -88,7 +88,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does the setup prompt work?',
-    text: `Paste “${SETUP_PROMPT}” into your agent. It reads the integrations page, finds the steps for the client it runs in and follows them. An agent that can run commands, such as Hermes or OpenClaw, adds the server itself. A chat app such as Claude or ChatGPT cannot add a connector to itself, so it replies with the link or the steps to add it.`,
+    text: `Paste “${SETUP_PROMPT}” into your agent. It reads the integrations page, finds the steps for the client it runs in and follows them. An agent that can run commands, such as Hermes or OpenClaw, adds the server itself. Muse and Grok Bot add it when you ask in a chat, and you sign in. Any other chat app, such as Claude or ChatGPT, cannot add a connector to itself, so it replies with the link or the steps to add it.`,
     answer: (
       <>
         <div>
@@ -98,8 +98,9 @@ export const FAQ_ITEMS = [
         </div>
         <div>
           An agent that can run commands, such as Hermes or OpenClaw, adds the
-          server itself. A chat app such as Claude or ChatGPT cannot add a
-          connector to itself, so it replies with the link or the steps to add
+          server itself. Muse and Grok Bot add it when you ask in a chat, and
+          you sign in. Any other chat app, such as Claude or ChatGPT, cannot add
+          a connector to itself, so it replies with the link or the steps to add
           it.
         </div>
       </>
