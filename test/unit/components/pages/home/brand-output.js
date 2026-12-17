@@ -6,7 +6,6 @@ import {
   hasBrand
 } from '../../../../../src/components/pages/home/brand-output'
 import { BrandSections } from '../../../../../src/components/pages/design-md/brand-sections'
-import { COMPONENT_NAMES } from '../../../../../src/components/pages/design-md/components'
 import { renderMarkup, textOf } from '../../../../utils/render-markup'
 import linear from '../../../../utils/fixtures/brand/linear.app.json'
 import stripe from '../../../../utils/fixtures/brand/stripe.com.json'
@@ -63,7 +62,7 @@ describe('home brand output', () => {
   )
 
   test('a component token with no set fields still renders', () => {
-    for (const name of COMPONENT_NAMES) {
+    for (const name of ['button', 'link', 'input', 'card', 'nav']) {
       const brand = { components: { [name]: { sticky: false } } }
       expect(hasBrand(brand)).toBe(true)
       const text = textOf(render(brand))
