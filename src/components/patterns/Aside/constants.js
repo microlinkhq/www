@@ -63,6 +63,10 @@ const ROUTES_SDK = [
         href: '/docs/sdk/methods/audios/'
       },
       {
+        name: '.brand',
+        href: '/docs/sdk/methods/brand/'
+      },
+      {
         name: '.emails',
         href: '/docs/sdk/methods/emails/'
       },
