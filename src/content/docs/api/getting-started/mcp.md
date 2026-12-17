@@ -48,6 +48,7 @@ Once you've added the MCP to your favorite LLM client, try asking it to take a s
 - **microlink_markdown**, **microlink_html**, **microlink_text**: Convert a page to Markdown, HTML, or plain text. `microlink_markdown` also takes `exclude`, `toc`, `images` and `links` to trim the output, as the [markdown method](/docs/sdk/methods/markdown) does.
 - **microlink_metadata**: Get a page's normalized metadata, such as its title, description, image, and author.
 - **microlink_logo**: Get the brand logo for a URL.
+- **microlink_brand**: Get a site's design: its logo variants, colors, typography, layout, and components. See the [brand method](/docs/sdk/methods/brand).
 - **microlink_links**, **microlink_images**, **microlink_videos**, **microlink_audios**, **microlink_emails**: Get every matching item on a page.
 - **microlink_extract**: Extract custom data with rules. One call can also return other data, such as metadata or a screenshot.
 
