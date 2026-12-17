@@ -80,6 +80,7 @@ describe('home hero prompts', () => {
       'html',
       'screenshot',
       'metadata',
+      'brand',
       'markdown',
       'extract',
       'metadata',
@@ -91,6 +92,19 @@ describe('home hero prompts', () => {
     CYCLE.forEach((text, i) => {
       expect(parseLocal(text).vertical).toBe(want[i])
     })
+  })
+
+  test('brand phrasings pick the brand vertical, an explicit logo still picks logo', () => {
+    for (const text of [
+      'get brand of stripe.com',
+      'brand colors of linear.app',
+      'design system of vercel.com',
+      'what fonts does notion.so use'
+    ]) {
+      expect(parseLocal(text).vertical).toBe('brand')
+    }
+    expect(parseLocal('fetch the logo of stripe.com').vertical).toBe('logo')
+    expect(parseLocal('favicon of stripe.com').vertical).toBe('logo')
   })
 
   test('every typed prompt resolves to its own bundled result, so cycling never calls the API', () => {

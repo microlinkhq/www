@@ -32,6 +32,8 @@ export const snapshotMediaUrls = snapshot => {
   const data = snapshot?.body?.data || {}
   return [
     ...MEDIA_FIELDS.map(field => data[field]?.url),
+    data.brand?.logo?.icon?.url,
+    data.brand?.logo?.wordmark?.url,
     ...(data.results || []).map(
       data.type === 'maps' ? placeThumbnail : result => webResultIcon(result)
     )
