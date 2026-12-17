@@ -9,8 +9,10 @@ describe('agent clients', () => {
     expect(AGENT_CLIENTS.map(({ label }) => label)).toEqual([
       'Claude',
       'ChatGPT',
+      'Gemini',
       'Grok',
       'Perplexity',
+      'Mistral',
       'Manus',
       'Hermes',
       'OpenClaw'

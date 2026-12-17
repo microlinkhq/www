@@ -42,8 +42,10 @@ describe('hero connect menu', () => {
     expect(CONNECT_CLIENTS.map(client => client.label)).toEqual([
       'Claude',
       'ChatGPT',
+      'Gemini',
       'Grok',
       'Perplexity',
+      'Mistral',
       'Manus',
       'Hermes',
       'OpenClaw'
