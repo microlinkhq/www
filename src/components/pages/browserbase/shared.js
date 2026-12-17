@@ -106,7 +106,7 @@ export const CAPABILITIES = {
       description: (
         <>
           The <Link href='/integrations'>Microlink MCP</Link> server gives an
-          agent 20 web tools in natural language (screenshot, PDF, Markdown,
+          agent 21 web tools in natural language (screenshot, PDF, Markdown,
           extract, and more) that return results instead of browser state.
         </>
       )
@@ -509,7 +509,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Both ship an MCP server. What is the difference?',
-    text: `The Browserbase MCP server exposes six tools that operate a session (start, end, navigate, act, observe, and extract), so the agent is still driving a browser, one step at a time. Microlink MCP exposes 20 tools that each return a finished artifact: screenshot, PDF, Markdown, metadata, media, Lighthouse insights, and Google search. A free API key covers every tool, Search included, with ${FREE_PLAN_REQUESTS_PER_DAY} requests a day.`,
+    text: `The Browserbase MCP server exposes six tools that operate a session (start, end, navigate, act, observe, and extract), so the agent is still driving a browser, one step at a time. Microlink MCP exposes 21 tools that each return a finished artifact: screenshot, PDF, Markdown, metadata, media, Lighthouse insights, and Google search. A free API key covers every tool, Search included, with ${FREE_PLAN_REQUESTS_PER_DAY} requests a day.`,
     answer: (
       <>
         <div>
@@ -518,7 +518,7 @@ export const FAQ_ITEMS = [
           still driving a browser, one step at a time.
         </div>
         <div>
-          <Link href='/integrations'>Microlink MCP</Link> exposes 20 tools that
+          <Link href='/integrations'>Microlink MCP</Link> exposes 21 tools that
           each return a finished artifact: screenshot, PDF, Markdown, metadata,
           media, Lighthouse insights, and Google search. A free API key covers
           every tool, <Link href='/search'>Search</Link> included, with{' '}
