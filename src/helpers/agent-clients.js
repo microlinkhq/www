@@ -23,6 +23,13 @@ export const AGENT_CLIENTS = [
     summary: 'Custom app, on the web'
   },
   {
+    id: 'muse',
+    label: 'Muse',
+    domain: 'muse.ai',
+    covers: 'Meta Muse on the web and the Muse mobile apps',
+    summary: 'Muse adds it in a chat'
+  },
+  {
     id: 'grok',
     label: 'Grok',
     domain: 'grok.com',

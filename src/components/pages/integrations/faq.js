@@ -16,6 +16,7 @@ const MCP_CLIENTS = [
     'ChatGPT'
   ],
   ['https://support.google.com/gemini/answer/17209137', 'Gemini'],
+  ['https://www.meta.com/help/superintelligence/1687253048996149/', 'Muse'],
   ['https://docs.grok.com/grok/connectors', 'Grok'],
   [
     'https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors',
@@ -61,7 +62,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which AI clients are supported?',
-    text: 'Any client that connects to a remote MCP server: Claude, ChatGPT, Gemini, Grok, Perplexity, Mistral, Manus, Hermes, OpenClaw and more. Each one connects the same address, https://mcp.microlink.io. Clients that only run local servers use the @microlink/mcp package instead.',
+    text: 'Any client that connects to a remote MCP server: Claude, ChatGPT, Gemini, Muse, Grok, Perplexity, Mistral, Manus, Hermes, OpenClaw and more. Each one connects the same address, https://mcp.microlink.io. Clients that only run local servers use the @microlink/mcp package instead.',
     answer: (
       <>
         <div>
