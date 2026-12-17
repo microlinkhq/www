@@ -9,7 +9,7 @@ const vercel = JSON.parse(
 )
 
 const RETIRED_LINK =
-  /\/integrations\/mcp|(?:["'`(]|microlink\.io)\/agents(?:\.md)?(?![\w-])/
+  /\/integrations\/mcp|(?:["'`(]|(?<!dashboard\.)microlink\.io)\/agents(?:\.md)?(?![\w-])/
 
 const filesLinkingRetiredPaths = dir =>
   fs
@@ -60,7 +60,8 @@ describe('/integrations is the agent setup hub', () => {
       'logo.js': "src: '/images/agents/grok.svg'",
       'ua.js': "href: '/user-agents'",
       'hub.js': "'Set up Microlink from microlink.io/integrations'",
-      'skills.js': "href: '/agents-skills'"
+      'skills.js': "href: '/agents-skills'",
+      'dashboard.md': '[Agents page](https://dashboard.microlink.io/agents)'
     }
     Object.entries({ ...linking, ...clean }).forEach(([file, body]) => {
       fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true })
