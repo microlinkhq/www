@@ -2,7 +2,7 @@
   "colorScheme": "light",
   "logo": {
     "icon": {
-      "url": "https://vercel.com/static/bimi.svg",
+      "url": "https://cdn.microlink.io/logos/vercel.svg",
       "type": "svg",
       "width": 256,
       "height": 256
@@ -150,7 +150,7 @@
         "source": "self-hosted",
         "files": [
           {
-            "url": "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/media/Geist_Variable-s.p.2wz-lhd5-5z0-.woff2",
+            "url": "https://cdn.microlink.io/www/geist-variable.woff2",
             "format": "woff2",
             "weight": "100 900",
             "style": "normal"
