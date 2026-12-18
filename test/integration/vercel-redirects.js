@@ -25,9 +25,9 @@ describe('vercel redirects', () => {
     expect([301, 302]).toContain(redirect.statusCode)
   })
 
-  test('/rss sends readers to the blog feed', () => {
-    expect(redirectFrom('/rss')).toEqual({
-      source: '/rss',
+  test.each(['/rss', '/rss/'])('%s sends readers to the blog feed', source => {
+    expect(redirectFrom(source)).toEqual({
+      source,
       destination: '/rss.xml',
       permanent: true
     })
