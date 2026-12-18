@@ -188,6 +188,12 @@ describe('silk frame loop', () => {
     const liveQueued = settle(live)
     move(live)
     expect(live.frames.length).toBe(liveQueued + 1)
+    expect(sessions.at(-1).pointer.inside).toBe(true)
+    await live.dom.rerender(<Silk mouseInteraction={false} />)
+    const paused = live.frames.length
+    move(live)
+    expect(live.frames.length).toBe(paused)
+    expect(sessions.at(-1).pointer.inside).toBe(false)
   })
 
   test('a pointer move while a frame is queued does not queue another', async () => {

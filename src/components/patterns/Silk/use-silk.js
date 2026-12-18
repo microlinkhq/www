@@ -48,6 +48,7 @@ export const useSilk = settings => {
       canvas,
       view,
       state,
+      pointer,
       waves,
       settingsRef
     })
@@ -102,7 +103,10 @@ export const useSilk = settings => {
 
     const onPointerMove = event => {
       const s = settingsRef.current
-      if (reduce || !s.mouseInteraction) return
+      if (reduce || !s.mouseInteraction) {
+        pointer.inside = false
+        return
+      }
       const point = locate(event)
       pointer.x = point.x
       pointer.y = point.y
