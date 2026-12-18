@@ -1,5 +1,19 @@
 ### December 2026
 
+- [Microlink API](/docs/api/parameters/screenshot/fullPage): A full page screenshot paints the cross-origin iframes below the viewport instead of leaving them blank.
+- [Microlink API](/docs/api/parameters/function): A [function](/docs/api/parameters/function) error is reported as itself instead of a timeout.
+- [Browserless v17](https://browserless.js.org): The browser overlay can show the page URL in its address bar. Unused public exports are removed.
+- [Microlink MCP](/integrations): Reads product names, SKUs and prices in one call.
+- [Microlink Skills](/skills): The Microlink plugin connects to the hosted MCP server, so it needs no local install or API key.
+- [Microlink](/integrations): Added setup pages for [Meta Muse](/integrations/muse), [Gemini](/integrations/gemini), [Mistral](/integrations/mistral), [Perplexity](/integrations/perplexity), [Manus](/integrations/manus), [Hermes](/integrations/hermes) and [OpenClaw](/integrations/openclaw).
+- [Microlink](https://dashboard.microlink.io): The dashboard has an Agents page listing your connected MCP clients.
+- [Microlink SDK](/docs/sdk/methods/brand): Added the [brand](/docs/sdk/methods/brand) method, also available in the CLI and as a tool in the MCP server.
+- [Microlink API](/docs/api/parameters/markdown): [markdown](/docs/api/parameters/markdown) reads the comment tree of a Reddit post.
+- [Microlink Tools](/tools/design-md): Added the [DESIGN.md generator](/tools/design-md), which turns a website into a design system file for coding agents.
+- [Microlink](https://dashboard.microlink.io): The dashboard has a new Usage page and a one-page overview.
+- [Microlink API](/docs/api/getting-started/overview): Reads Reddit, IMDb, Wikimedia and DPG Media pages more reliably.
+- [Microlink API](/docs/api/parameters/brand): Added the [brand](/docs/api/parameters/brand) parameter to get a site's logo, colors, typography, layout and component styles.
+- [Microlink](/integrations): `npx microlink.io setup` adds the remote MCP server to your agents, and each AI client has its own setup page.
 - [Microlink Tools](/tools/video-downloader): The [video downloader](/tools/video-downloader) names the sites it reads: X, Facebook, TikTok, YouTube and Instagram.
 - [Microlink API](/docs/api/parameters/video): [video](/docs/api/parameters/video) reads YouTube videos behind the bot wall and rate-limited Instagram reels.
 - [Microlink API](/docs/api/parameters/pdf/margin): A PDF [margin](/docs/api/parameters/pdf/margin), [width](/docs/api/parameters/pdf/width) or [height](/docs/api/parameters/pdf/height) that leaves no room to print fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
