@@ -32,9 +32,8 @@ export const HeroIntro = () => (
         textAlign: ['center', 'center', 'center', 'left']
       })}
     >
-      Turn any URL into normalized JSON. A single REST endpoint that executes
-      JavaScript, merges Open Graph, JSON-LD, and HTML tags, and returns
-      structured data instantly.
+      The metadata API for apps and AI agents. Any URL, rendered in a real
+      browser, returned as normalized JSON from Open Graph, JSON-LD and HTML.
     </Caption>
     <Flex
       css={theme({

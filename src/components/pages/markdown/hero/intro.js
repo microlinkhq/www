@@ -32,8 +32,8 @@ export const HeroIntro = ({ heroLayout }) => (
         textAlign: ['center', 'center', 'center', 'left']
       })}
     >
-      Send a URL, get clean Markdown back: web pages, PDFs and Office files.
-      About 80% fewer tokens than raw HTML, and chunks ready for RAG.
+      The Markdown API for apps and AI agents. Web pages, PDFs and Office files,
+      returned as clean Markdown with about 80% fewer tokens than raw HTML.
     </Caption>
     <Flex
       css={theme({

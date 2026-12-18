@@ -20,7 +20,7 @@ export const TIMINGS_ACCENT = progressiveBand('violet')
 export const HERO = {
   title: 'Rendered HTML API for developers',
   description:
-    'Get the HTML a real browser sees, after JavaScript has run. One REST call returns the fully hydrated DOM of any URL, no headless Chrome to operate.',
+    'The rendered HTML API for apps and AI agents. Any URL, rendered in a real browser, returned as the fully hydrated DOM.',
   cta: 'html:hero',
   secondaryHref: '/docs/guides/content-conversion/url-to-html'
 }
