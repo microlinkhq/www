@@ -5,6 +5,7 @@ import { stubApiRequests, stubMicrolinkRequests } from './api-requests'
 import { mountInFakeDom } from './fake-dom'
 import { renderMarkup } from './render-markup'
 import { browserTab } from './browser-tabs'
+import { stripForDisplay } from '../../src/helpers/browser-address'
 
 const LABEL = 'Saved example'
 const LONGEST_OLD_DELAY_MS = 120000
@@ -118,7 +119,7 @@ export const describePreviewBrowserDemo = ({ name, render, pathname, saved }) =>
       await page.wait(1000)
       expect(requestedUrls()).toEqual([OTHER_URL])
       expect(page.text()).toContain(LABEL)
-      expect(`https://${input().value}`).toBe(saved.url)
+      expect(input().value).toBe(stripForDisplay(saved.url))
     })
 
     test('the API query encodes a URL that contains a query string', async () => {
