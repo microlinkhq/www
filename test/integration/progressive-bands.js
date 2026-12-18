@@ -44,7 +44,8 @@ describe('product page bands', () => {
     const files = {
       'page/shared.js': 'export const EDGE = colors.grape7',
       'page/timings.js': `\`radial-gradient(circle at center right, rgb(0, 0, 0) 0%, \${colors.violet9} 48%, \${colors.red} 65%, \${EDGE} 100%)\`
-        \`radial-gradient(circle at center right, \${colors.violet9} 0%, \${colors.violet8} 100%)\``
+        \`radial-gradient(
+          circle at center right, \${colors.violet9} 0%, \${colors.violet8} 100%)\``
     }
 
     const hues = bandHues('page/timings.js', file => files[file])
