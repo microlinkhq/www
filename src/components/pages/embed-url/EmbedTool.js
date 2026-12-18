@@ -1436,7 +1436,7 @@ const LayoutTab = ({ config, set, setHoverTarget }) => {
   )
 }
 
-const FrameTab = ({ config, set, setHoverTarget }) => {
+export const FrameTab = ({ config, set, setHoverTarget }) => {
   const captionId = useId()
   const hover = target => ({
     onMouseEnter: () => setHoverTarget(target),

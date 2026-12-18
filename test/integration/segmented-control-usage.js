@@ -6,7 +6,7 @@ const OWNER = 'src/components/elements/SegmentedControl/'
 const SWITCHER_ROLE =
   /\brole['"]?\s*[:=,]\s*\{?[^}\n]*?['"`](tablist|radiogroup)['"`]/
 
-const ONE_OF_MANY_PRESSED = /aria-pressed=\{[^}\n]*?[!=]==/
+const ONE_OF_MANY_PRESSED = /\baria-pressed['"]?\s*[:=,]\s*\{?\s*[^}\n]*?[!=]==/
 
 const drawsOwnSwitcher = source =>
   SWITCHER_ROLE.test(source) || ONE_OF_MANY_PRESSED.test(source)
@@ -37,6 +37,10 @@ describe('segmented control usage', () => {
     ["role='toolbar'", false],
     ['aria-pressed={value === id}', true],
     ['aria-pressed={config.border === v}', true],
+    ['aria-pressed={value !== id}', true],
+    ['aria-pressed={\n  value === id\n}', true],
+    ["'aria-pressed': value === id", true],
+    ["setAttribute('aria-pressed', value === id)", true],
     ['aria-pressed={active}', false],
     ['aria-pressed={!collapsed}', false]
   ])('%s counts as an own switcher: %s', (snippet, expected) => {

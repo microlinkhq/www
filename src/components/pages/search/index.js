@@ -337,8 +337,8 @@ export const VerticalExampleOptionIcon = styled(Flex)
 
   ${({ $active }) =>
     theme({
-      color: $active ? 'link' : 'black70',
-      borderColor: $active ? 'link' : 'black20'
+      color: $active ? 'secondary' : 'black70',
+      borderColor: $active ? 'secondary' : 'black20'
     })};
 `
 

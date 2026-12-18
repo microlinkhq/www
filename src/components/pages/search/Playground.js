@@ -66,14 +66,14 @@ const SURFACE_ICONS = {
   autocomplete: Type
 }
 
-const SurfaceIcon = ({ icon, size, style }) => {
+const SurfaceIcon = ({ icon, size }) => {
   const Icon = SURFACE_ICONS[icon]
   return Icon
     ? (
       <Icon
         size={size}
         aria-hidden='true'
-        style={{ display: 'block', flexShrink: 0, ...style }}
+        style={{ display: 'block', flexShrink: 0 }}
       />
       )
     : null
@@ -81,6 +81,8 @@ const SurfaceIcon = ({ icon, size, style }) => {
 
 export const verticalTabId = id => `google-vertical-chip-${id}`
 export const VERTICAL_PANEL_ID = 'vertical-example-grid'
+export const exampleTabId = index => `vertical-example-tab-${index}`
+export const EXAMPLE_PANEL_ID = 'vertical-example-output'
 
 export const VERTICAL_OPTIONS = GOOGLE_VERTICALS.map(vertical => {
   const service = SUPPORTED_GOOGLE_SERVICES.find(({ id }) => id === vertical.id)
@@ -102,12 +104,19 @@ const exampleOptions = (examples, activeIndex) =>
         </VerticalExampleOptionIcon>
       ),
       label: (
-        <Box css={theme({ minWidth: 0 })}>
+        <Box
+          as='span'
+          css={theme({
+            display: 'block',
+            minWidth: 0,
+            overflowWrap: 'anywhere'
+          })}
+        >
           <Text
             as='span'
             css={theme({
               display: 'block',
-              color: isActive ? 'link' : 'black70',
+              color: isActive ? 'secondary' : 'black70',
               fontSize: [1, 1, 2, 2],
               fontWeight: 'bold',
               lineHeight: 1
@@ -214,6 +223,8 @@ const PlaygroundExamplesPanel = ({
           )}
           value={activeVerticalExampleIndex}
           onChange={setActiveVerticalExampleIndex}
+          tabId={exampleTabId}
+          panelId={() => EXAMPLE_PANEL_ID}
         />
       </Box>
     </Flex>
@@ -224,12 +235,16 @@ const PlaygroundOutputPanels = ({
   codeExampleLabel,
   jsonOutputLabel,
   activeVerticalExample,
+  activeVerticalExampleIndex,
   activeVerticalPayload,
   activeVerticalPreview,
   activeOutputTab,
   setActiveOutputTab
 }) => (
   <Flex
+    id={EXAMPLE_PANEL_ID}
+    role='tabpanel'
+    aria-labelledby={exampleTabId(activeVerticalExampleIndex)}
     css={theme({
       alignSelf: 'stretch',
       minHeight: 0,
@@ -476,6 +491,7 @@ const Playground = () => {
             codeExampleLabel={codeExampleLabel}
             jsonOutputLabel={jsonOutputLabel}
             activeVerticalExample={activeVerticalExample}
+            activeVerticalExampleIndex={activeVerticalExampleIndex}
             activeVerticalPayload={activeVerticalPayload}
             activeVerticalPreview={activeVerticalPreview}
             activeOutputTab={activeOutputTab}

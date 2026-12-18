@@ -17,12 +17,12 @@ const ToolDot = ({ accent }) => (
   <Box
     as='span'
     aria-hidden='true'
-    css={theme({ width: '7px', height: '7px', borderRadius: '50%', mr: 1 })}
+    css={theme({ width: '7px', height: '7px', borderRadius: '50%' })}
     style={{ background: accent }}
   />
 )
 
-export const TOOL_FILTER_OPTIONS = [
+const TOOL_FILTER_OPTIONS = [
   { value: ALL_TOOLS, label: 'All' },
   ...TOOLS.map(({ tool, accent }) => ({
     value: tool,

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
 import React from 'react'
 
@@ -7,6 +7,7 @@ import {
   CardStyleControl,
   EDITOR_PANEL_ID,
   EDITOR_TAB_OPTIONS,
+  FrameTab,
   PREVIEW_FORMATS,
   THEME_SEGMENTS,
   cardVariantOptions,
@@ -16,8 +17,10 @@ import {
 } from '../../../../../src/components/pages/embed-url/EmbedTool'
 import {
   CARD_VARIANTS,
+  DEFAULT_CONFIG,
   THEME_OPTIONS
 } from '../../../../../src/helpers/link-card'
+import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../utils/render-markup'
 
 describe('EmbedTool switchers', () => {
@@ -49,6 +52,46 @@ describe('EmbedTool switchers', () => {
     expect(previewFormatOf(true)).toBe('card')
     expect(useCardFromFormat('card')).toBe(true)
     expect(useCardFromFormat('iframe')).toBe(false)
+  })
+
+  test('the frame presets set the border and radius they show', async () => {
+    const set = vi.fn()
+    const dom = await mountInFakeDom(
+      <FrameTab
+        config={{ ...DEFAULT_CONFIG, border: 1, radius: 8 }}
+        set={set}
+        setHoverTarget={() => {}}
+      />
+    )
+    const radiosIn = name =>
+      dom
+        .byLabel(name)
+        .childNodes.filter(node => node.attributes.role === 'radio')
+    const checked = radios =>
+      radios
+        .filter(node => node.attributes['aria-checked'] === 'true')
+        .map(node => node.textContent)
+    const border = radiosIn('Border presets, pixels')
+    const radius = radiosIn('Radius presets, pixels')
+
+    expect(border.map(node => node.textContent)).toEqual(['0', '1', '2', '4'])
+    expect(radius.map(node => node.textContent)).toEqual([
+      '0',
+      '4',
+      '8',
+      '16',
+      '24'
+    ])
+    expect(checked(border)).toEqual(['1'])
+    expect(checked(radius)).toEqual(['8'])
+
+    await dom.click(border[2])
+    await dom.click(radius[3])
+    expect(set.mock.calls).toEqual([
+      ['border', 2],
+      ['radius', 16]
+    ])
+    await dom.unmount()
   })
 
   test('theme segments cover every theme option', () => {

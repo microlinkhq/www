@@ -2,13 +2,16 @@ import React from 'react'
 import { describe, expect, test } from 'vitest'
 
 import Playground, {
+  EXAMPLE_PANEL_ID,
   VERTICAL_OPTIONS,
   VERTICAL_OUTPUT_TABS,
   VERTICAL_PANEL_ID,
+  exampleTabId,
   outputPanelId,
   outputTabId,
   verticalTabId
 } from '../../../../../src/components/pages/search/Playground'
+import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../utils/render-markup'
 
 describe('search Playground output tabs', () => {
@@ -81,5 +84,41 @@ describe('search Playground surfaces and examples', () => {
       /role="tablist"[^>]*aria-label="Example queries"|aria-label="Example queries"[^>]*role="tablist"/
     )
     expect(html).not.toContain('aria-pressed')
+  })
+
+  test('the selected example controls and labels the output panel', () => {
+    expect(html).toMatch(
+      new RegExp(
+        `id="${exampleTabId(
+          0
+        )}"[^>]*aria-selected="true"[^>]*aria-controls="${EXAMPLE_PANEL_ID}"`
+      )
+    )
+    expect(html).toMatch(
+      new RegExp(
+        `id="${EXAMPLE_PANEL_ID}"[^>]*role="tabpanel"[^>]*aria-labelledby="${exampleTabId(
+          0
+        )}"`
+      )
+    )
+  })
+
+  test('each panel is relabelled by the surface and the example picked', async () => {
+    const dom = await mountInFakeDom(<Playground />, {
+      window: { matchMedia: () => ({ matches: false }) }
+    })
+    const byId = id => dom.all(node => node.attributes.id === id)[0]
+
+    await dom.click(byId(exampleTabId(1)))
+    expect(byId(EXAMPLE_PANEL_ID).attributes['aria-labelledby']).toBe(
+      exampleTabId(1)
+    )
+
+    const [, second] = VERTICAL_OPTIONS
+    await dom.click(byId(verticalTabId(second.value)))
+    expect(byId(VERTICAL_PANEL_ID).attributes['aria-labelledby']).toBe(
+      verticalTabId(second.value)
+    )
+    await dom.unmount()
   })
 })
