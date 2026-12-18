@@ -3,7 +3,8 @@ import { formatNumber } from 'helpers/format-number'
 
 export const DISPLAY_CHAR_LIMIT = 40000
 const FOLD_MIN_CHARS = 240
-const INLINE_BLOCK = /(<(script|style)\b[^>]*>)([\s\S]*?)(<\/\2\s*>)/gi
+const INLINE_BLOCK =
+  /(<(script|style)(?=[\s/>])[^>]*>)([\s\S]*?)(<\/\2(?=[\s/>])[^>]*>)/gi
 const BETWEEN_TAGS = />\s*</g
 
 const encoder = new TextEncoder()

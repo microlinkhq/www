@@ -259,6 +259,8 @@ export const META = {
     'A developer API that renders any URL in a real browser and returns its design: logo variants, color roles and palette, fonts and type scale, spacing, radius, shadows, motion and component styles with hover and focus states.',
   keywords: [
     'brand api',
+    'website logo api',
+    'company logo api',
     'brand data api',
     'design system extraction api',
     'extract design tokens from website',

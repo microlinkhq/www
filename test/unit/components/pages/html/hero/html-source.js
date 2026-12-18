@@ -29,12 +29,20 @@ describe('foldInlineBlocks', () => {
     expect(foldInlineBlocks(html)).toBe(html)
   })
 
-  test('ends a block at a closing tag that carries whitespace', () => {
-    expect(
-      foldInlineBlocks(
-        `<script>${LONG_SCRIPT}</script\n><p>kept</p><script></script>`
-      )
-    ).toBe('<script>/* 2.0 KB hidden */</script\n><p>kept</p><script></script>')
+  test.each(['</script\n>', '</script/>', '</SCRIPT foo>'])(
+    'ends a block at %j, which closes it in a browser',
+    close => {
+      expect(
+        foldInlineBlocks(
+          `<script>${LONG_SCRIPT}${close}<p>kept</p><script></script>`
+        )
+      ).toBe(`<script>/* 2.0 KB hidden */${close}<p>kept</p><script></script>`)
+    }
+  )
+
+  test('leaves an element whose name only starts with a block name', () => {
+    const html = `<style-guide>${LONG_SCRIPT}</style-guide><style></style>`
+    expect(foldInlineBlocks(html)).toBe(html)
   })
 
   test('is stable on its own output', () => {
