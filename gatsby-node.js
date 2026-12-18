@@ -80,6 +80,7 @@ exports.createSchemaCustomization = ({ actions }) => {
       modified: Date @dateformat
     }
     type ChangelogLatestEntry {
+      tag: String
       product: String
       description: String
       href: String
