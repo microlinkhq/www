@@ -22,13 +22,7 @@ export const HERO = {
   description:
     'Turn any URL into clean, LLM-ready plain text. Navigation, ads, cookie banners and boilerplate stripped out. Just the words that matter.',
   cta: 'text:hero',
-  ctaLabel: 'Get your free API key',
-  editorHeight: 100,
-  mqlCode: {
-    url: 'https://stripe.dev/blog/payment-api-design',
-    text: true,
-    meta: false
-  }
+  secondaryHref: '/docs/api/parameters/text'
 }
 
 export const TIMINGS = {

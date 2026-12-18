@@ -6,13 +6,13 @@ const STREAM_FRAME_MS = 33
 const STREAM_FAST_AFTER_WORDS = 200
 const NOTHING_STREAMED = { text: '', length: 0 }
 
-export const useStreamedContent = markdownContent => {
-  const [initialContent] = useState(markdownContent)
+export const useStreamedContent = content => {
+  const [initialContent] = useState(content)
   const [streamed, setStreamed] = useState(NOTHING_STREAMED)
   const streamRef = useRef(null)
 
   useEffect(() => {
-    if (!markdownContent || markdownContent === initialContent) {
+    if (!content || content === initialContent) {
       setStreamed(NOTHING_STREAMED)
       return
     }
@@ -20,7 +20,7 @@ export const useStreamedContent = markdownContent => {
     if (streamRef.current) clearTimeout(streamRef.current)
 
     let pos = 0
-    const text = markdownContent
+    const text = content
 
     let fastThreshold = text.length
     let wordCount = 0
@@ -53,16 +53,14 @@ export const useStreamedContent = markdownContent => {
     return () => {
       if (streamRef.current) clearTimeout(streamRef.current)
     }
-  }, [markdownContent, initialContent])
+  }, [content, initialContent])
 
-  if (markdownContent === initialContent) {
-    return { displayedContent: markdownContent }
+  if (content === initialContent) {
+    return { displayedContent: content }
   }
 
   return {
     displayedContent:
-      streamed.text === markdownContent
-        ? markdownContent.slice(0, streamed.length)
-        : ''
+      streamed.text === content ? content.slice(0, streamed.length) : ''
   }
 }

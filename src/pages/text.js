@@ -7,7 +7,6 @@ import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 import OpenSource, { getRepoStars } from 'components/patterns/OpenSource'
 import {
-  ProductHero,
   ProductTimings,
   ProductCapabilities,
   ProductPricing,
@@ -18,10 +17,10 @@ import {
 } from 'components/patterns/ProductStory'
 import { CallToAction } from 'components/patterns/CallToAction'
 import { TextCapabilitiesVisual } from 'components/pages/text/capabilities-visual'
+import { Hero } from 'components/pages/text/hero'
 import {
   ACCENT,
   TIMINGS_ACCENT,
-  HERO,
   TIMINGS,
   CAPABILITIES,
   PRICING_CAPTION,
@@ -100,7 +99,7 @@ export const Head = () => (
 
 const TextPage = () => (
   <Layout>
-    <ProductHero {...HERO} />
+    <Hero />
     <ProductTimings accent={TIMINGS_ACCENT} {...TIMINGS} />
     <ProductCapabilities
       {...CAPABILITIES}
