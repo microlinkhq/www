@@ -1,11 +1,11 @@
 import React from 'react'
 
-import Box from 'components/elements/Box'
 import Container from 'components/elements/Container'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
-import Terminal from 'components/elements/Terminal/Terminal'
 import { layout, SECTION_VERTICAL_SPACING, theme } from 'theme'
+
+import { AgentSteps } from './agent-steps'
 
 export const AgentInstructions = ({ copy }) => (
   <Container
@@ -23,27 +23,6 @@ export const AgentInstructions = ({ copy }) => (
     <Text css={theme({ mt: 3, color: 'black60', textAlign: 'center' })}>
       The steps your agent follows when you paste the prompt.
     </Text>
-    <Terminal
-      title='microlink.io'
-      autoHeight
-      blinkCursor={false}
-      showFade={false}
-      showAction={false}
-      css={theme({ mt: 4, textAlign: 'left' })}
-    >
-      <Box
-        as='pre'
-        css={theme({
-          m: 0,
-          px: 2,
-          fontFamily: 'inherit',
-          fontSize: 'inherit',
-          lineHeight: 'inherit',
-          whiteSpace: 'pre-wrap'
-        })}
-      >
-        {copy}
-      </Box>
-    </Terminal>
+    <AgentSteps copy={copy} />
   </Container>
 )

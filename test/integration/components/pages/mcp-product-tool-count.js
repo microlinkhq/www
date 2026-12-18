@@ -35,7 +35,6 @@ test('every product-tool count matches the first three docs groups', () => {
   const word = CARDINALS[count]
 
   expect(word, `spell ${count}`).toBeTruthy()
-  const titled = `${word.charAt(0).toUpperCase()}${word.slice(1)}`
   const browserbase = read('src/components/pages/browserbase/shared.js')
   expect(browserbase).toContain(`${count} web tools`)
   expect(browserbase).toContain(`'${count} product tools'`)
@@ -44,9 +43,6 @@ test('every product-tool count matches the first three docs groups', () => {
   ).toHaveLength(2)
   expect(read('src/components/pages/integrations/faq.js')).toContain(
     `All ${word} product tools`
-  )
-  expect(read('src/components/pages/integrations/features.js')).toContain(
-    `${titled} product tools.`
   )
   expect(read('src/pages/integrations/index.js')).toContain(
     `${word} product tools.`

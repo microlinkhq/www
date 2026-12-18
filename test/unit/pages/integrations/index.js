@@ -3,7 +3,7 @@ import { describe, expect, test, vi } from 'vitest'
 
 import IntegrationsPage, { Head } from '../../../../src/pages/integrations'
 import { Clients } from '../../../../src/components/pages/integrations/clients'
-import { DEMO_VIDEO_URL } from '../../../../src/components/pages/integrations/constants'
+import { DEVELOPER_TOOLS } from '../../../../src/components/pages/integrations/developer-tools'
 import { AGENT_CLIENTS } from '../../../../src/helpers/agent-clients'
 import { headingsOf } from '../../../utils/headings'
 import { renderMarkup } from '../../../utils/render-markup'
@@ -11,7 +11,6 @@ import { renderMarkup } from '../../../utils/render-markup'
 vi.mock('components/patterns/Layout', () => ({
   default: ({ children }) => children
 }))
-vi.mock('components/elements/Video/Video', () => ({ default: () => null }))
 vi.mock('components/elements/Meta/Meta', () => ({
   default: props => {
     globalThis.__metaProps = props
@@ -21,7 +20,7 @@ vi.mock('components/elements/Meta/Meta', () => ({
 
 const SITE_ORIGIN = 'https://microlink.io'
 const PAGE_URL = `${SITE_ORIGIN}/integrations`
-const CARD_MARKERS = /Set it up|Explore integration/
+const CARD_LAYOUT = /<h3[\s>]/
 
 const metaProps = () => {
   renderMarkup(<Head />, { url: '/integrations' })
@@ -42,11 +41,10 @@ const cardHrefs = markup =>
       /<a[^>]*href="([^"]+)"[^>]*>((?:(?!<\/a>)[\s\S])*)<\/a>/g
     )
   ]
-    .filter(([, , body]) => CARD_MARKERS.test(body))
+    .filter(([, , body]) => CARD_LAYOUT.test(body))
     .map(([, href]) => href)
 
-const absolute = href =>
-  href.startsWith('http') ? href : `${SITE_ORIGIN}${href}`
+const absolute = href => `${SITE_ORIGIN}${href}`
 
 const visibleText = markup =>
   markup
@@ -80,10 +78,30 @@ describe('integrations hub page', () => {
     )
   })
 
-  test('links the automation platforms where Microlink is listed', () => {
+  test('lists the developer tools and leaves the automation platforms out', () => {
     const urls = itemList().map(({ url }) => url)
-    expect(urls).toContain('https://zapier.com/apps/microlink/integrations')
-    expect(urls).toContain(`${SITE_ORIGIN}/integrations/n8n`)
+    DEVELOPER_TOOLS.forEach(({ path }) =>
+      expect(urls).toContain(`${SITE_ORIGIN}${path}`)
+    )
+    expect(visibleText(pageMarkup())).not.toMatch(/n8n|Zapier/)
+  })
+
+  test('the title and the h1 carry the MCP connector keyword', () => {
+    expect(metaProps().title).toMatch(/^MCP Connector /)
+    const h1 = headingsOf(pageMarkup()).find(({ level }) => level === 1)
+    expect(h1.text).toMatch(/MCP connector/)
+  })
+
+  test('the sections run from hero to FAQ in order', () => {
+    const titles = headingsOf(pageMarkup()).map(({ text }) => text)
+    const order = [
+      'The MCP connector for the live web',
+      'Pick your favorite AI',
+      'Bring the web to any AI agent',
+      'What you can do with Microlink and AI',
+      'Product Information'
+    ]
+    expect(titles.filter(text => order.includes(text))).toEqual(order)
   })
 
   test('describes itself at /integrations, never at a retired path', () => {
@@ -99,7 +117,7 @@ describe('integrations hub page', () => {
     const headings = headingsOf(renderMarkup(<Clients />))
     const levelOf = text =>
       headings.find(heading => heading.text === text)?.level
-    expect(levelOf('Pick your AI chat')).toBe(2)
+    expect(levelOf('Pick your favorite AI')).toBe(2)
     AGENT_CLIENTS.forEach(client => {
       expect(levelOf(client.label), client.id).toBe(3)
     })
@@ -116,10 +134,6 @@ describe('integrations hub page', () => {
       level: 3,
       text: 'What is Microlink MCP?'
     })
-  })
-
-  test('the video markup describes the video the demo plays', () => {
-    expect(structuredOf('VideoObject').contentUrl).toBe(DEMO_VIDEO_URL)
   })
 
   test('the FAQ markup answers every question the page renders', () => {
@@ -143,7 +157,7 @@ describe('integrations hub page', () => {
 
   test('the agent instructions cover every client and end in a verify step', () => {
     const text = visibleText(pageMarkup())
-    expect(text).toContain('For AI agents')
+    expect(text).toContain('For AI agents:')
     AGENT_CLIENTS.forEach(client => {
       expect(text, client.id).toContain(`${client.label}:`)
     })

@@ -7,14 +7,13 @@ const SECTIONS_DIR = path.join(
   'src/components/pages/integrations'
 )
 const SECTION_FILES = [
+  'agent-access',
   'agent-instructions',
-  'catalog',
   'client-hero',
   'clients',
-  'demo',
-  'examples',
   'faq',
-  'hero'
+  'hero',
+  'tasks'
 ]
 const HAND_TUNED_SECTION_PADDING = /\b(py|pb): (?!SECTION_VERTICAL_SPACING\b)/
 
@@ -30,25 +29,16 @@ describe('integrations section spacing', () => {
     }
   )
 
-  test('examples and the FAQ after it share one border, not two', () => {
-    expect(source('examples')).toMatch(/borderBottom: 1/)
-    expect(source('faq')).not.toMatch(/borderTop/)
-  })
-
-  test('features keeps the Features pattern padding', () => {
-    expect(source('features')).not.toMatch(/\b(py|pt|pb):/)
-  })
-
   test('every section file is checked', () => {
     const sections = fs
       .readdirSync(SECTIONS_DIR)
       .filter(file =>
-        /as='section'|forwardedAs='section'|<Faq|<Features/.test(
+        /as='section'|forwardedAs='section'|<Faq/.test(
           fs.readFileSync(path.join(SECTIONS_DIR, file), 'utf8')
         )
       )
       .map(file => file.replace(/\.js$/, ''))
       .sort()
-    expect(sections).toEqual([...SECTION_FILES, 'features'].sort())
+    expect(sections).toEqual(SECTION_FILES)
   })
 })
