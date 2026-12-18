@@ -38,15 +38,14 @@ export const Hero = () => (
         textAlign: 'center'
       })}
     >
-      The <Accent forwardedAs='span'>MCP</Accent> connector for the{' '}
-      <Accent forwardedAs='span'>live web</Accent>
+      Connect your agent <Accent forwardedAs='span'>to the web</Accent>
     </Heading>
     <Caption
       forwardedAs='h2'
       css={theme({ pt: [2, 2, 3, 3], maxWidth: layout.normal })}
     >
-      Screenshots, Markdown, PDFs and web search for Claude, ChatGPT or any AI
-      agent.
+      The MCP connector for Claude, ChatGPT and any AI agent. Any URL, returned
+      as Markdown, screenshots, PDFs or data.
     </Caption>
     <HeroBackdrop css={theme({ mt: [4, 4, 4, 4] })}>
       <ConnectCard />

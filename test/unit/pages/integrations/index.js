@@ -86,16 +86,17 @@ describe('integrations hub page', () => {
     expect(visibleText(pageMarkup())).not.toMatch(/n8n|Zapier/)
   })
 
-  test('the title and the h1 carry the MCP connector keyword', () => {
+  test('the title and the hero line carry the MCP connector keyword', () => {
     expect(metaProps().title).toMatch(/^MCP Connector /)
-    const h1 = headingsOf(pageMarkup()).find(({ level }) => level === 1)
-    expect(h1.text).toMatch(/MCP connector/)
+    const headings = headingsOf(pageMarkup())
+    const h1 = headings.findIndex(({ level }) => level === 1)
+    expect(headings[h1 + 1].text).toMatch(/MCP connector/)
   })
 
   test('the sections run from hero to FAQ in order', () => {
     const titles = headingsOf(pageMarkup()).map(({ text }) => text)
     const order = [
-      'The MCP connector for the live web',
+      'Connect your agent to the web',
       'MCP connectors for Claude, ChatGPT and other AI apps',
       'Bring the web to any AI agent',
       '100 use cases for the Microlink MCP connector',
