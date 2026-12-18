@@ -16,8 +16,8 @@ const VARIANTS = [
   ['dark', 'Dark']
 ]
 
-const LIGHT_TILE = '#FFFFFF'
-const DARK_TILE = '#111111'
+export const LIGHT_TILE = '#FFFFFF'
+export const DARK_TILE = '#111111'
 
 const sizeLabel = media =>
   [

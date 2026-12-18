@@ -19,7 +19,9 @@ const ROLE_FIELDS = Object.fromEntries(
   COLOR_ROLES.map(([field, token]) => [token, field])
 )
 
-const RoleSwatch = ({ token, value, wide }) => (
+const roleFieldOf = token => ROLE_FIELDS[token]
+
+const RoleSwatch = ({ token, value, caption, wide }) => (
   <CopyButton
     value={value}
     label={`${token} ${value}`}
@@ -54,12 +56,12 @@ const RoleSwatch = ({ token, value, wide }) => (
       as='span'
       css={theme({ fontSize: 0, color: 'inherit', opacity: 0.7 })}
     >
-      {ROLE_FIELDS[token]}
+      {caption}
     </Text>
   </CopyButton>
 )
 
-const RoleStrip = ({ tokens }) => (
+export const RoleStrip = ({ tokens, captionOf = roleFieldOf }) => (
   <Box
     css={theme({
       display: 'grid',
@@ -71,12 +73,22 @@ const RoleStrip = ({ tokens }) => (
     })}
   >
     {Object.entries(tokens).map(([token, value], index) => (
-      <RoleSwatch key={token} token={token} value={value} wide={index === 0} />
+      <RoleSwatch
+        key={token}
+        token={token}
+        value={value}
+        caption={captionOf(token)}
+        wide={index === 0}
+      />
     ))}
   </Box>
 )
 
-const PaletteBar = ({ palette }) => (
+const EVEN_SHARE = 1
+
+const usageLabel = usage => (usage === undefined ? '' : ` ${shareOf(usage)}`)
+
+export const PaletteBar = ({ palette }) => (
   <Box css={theme({ pt: 3 })}>
     <Flex
       aria-hidden
@@ -91,7 +103,10 @@ const PaletteBar = ({ palette }) => (
       {palette.map(({ hex, usage }) => (
         <Box
           key={hex}
-          style={{ background: hex, flex: Math.max(usage, MIN_BAR_SHARE) }}
+          style={{
+            background: hex,
+            flex: Math.max(usage ?? EVEN_SHARE, MIN_BAR_SHARE)
+          }}
         />
       ))}
     </Flex>
@@ -123,7 +138,8 @@ const PaletteBar = ({ palette }) => (
               style={{ background: hex }}
             />
             <Mono>
-              {hex} {shareOf(usage)}
+              {hex}
+              {usageLabel(usage)}
             </Mono>
           </CopyButton>
         </li>

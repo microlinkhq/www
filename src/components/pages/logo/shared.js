@@ -21,13 +21,7 @@ export const HERO = {
   description:
     'Get the logo behind any URL. Microlink walks the page markup, checks the BIMI record in DNS and falls back to the favicon, returning the best asset with its format, dimensions and brand palette.',
   cta: 'logo:hero',
-  ctaLabel: 'Get your free API key',
-  editorHeight: 100,
-  mqlCode: {
-    url: 'https://www.cloudflare.com',
-    palette: true,
-    filter: 'logo'
-  }
+  secondaryHref: '/docs/api/parameters/meta'
 }
 
 export const TIMINGS = {
