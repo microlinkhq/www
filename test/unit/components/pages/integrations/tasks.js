@@ -1,24 +1,14 @@
 import React from 'react'
-import { afterEach, describe, expect, test, vi } from 'vitest'
+import { describe, expect, test } from 'vitest'
 
 import { Tasks } from '../../../../../src/components/pages/integrations/tasks'
 import { CARD_WIDTH } from '../../../../../src/components/pages/integrations/tasks-marquee'
 import { TASK_ROWS } from '../../../../../src/components/pages/integrations/tasks-data'
-import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { renderMarkup, textOf } from '../../../../utils/render-markup'
 
 const TASKS = TASK_ROWS.flat()
 
-const toggle = dom => dom.all(node => node.nodeName === 'BUTTON')[0]
-
-const rowsPaused = dom =>
-  dom.all(node => 'data-paused' in node.attributes)[0].attributes['data-paused']
-
 describe('integrations task marquee', () => {
-  afterEach(() => {
-    vi.unstubAllGlobals()
-  })
-
   test('hides the looping copy from assistive technology', () => {
     const markup = renderMarkup(<Tasks />)
     expect(markup.match(/<li /g)).toHaveLength(TASKS.length * 2)
@@ -38,13 +28,8 @@ describe('integrations task marquee', () => {
     )
   })
 
-  test('a visitor can pause and resume the motion', async () => {
-    const dom = await mountInFakeDom(<Tasks />)
-    expect(rowsPaused(dom)).toBe('false')
-    await dom.click(toggle(dom))
-    expect(rowsPaused(dom)).toBe('true')
-    await dom.click(toggle(dom))
-    expect(rowsPaused(dom)).toBe('false')
+  test('renders no play or pause control', () => {
+    expect(renderMarkup(<Tasks />)).not.toContain('<button')
   })
 
   test('each row is wider than a 2560px screen, so the loop never shows a gap', () => {

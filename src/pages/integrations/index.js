@@ -5,10 +5,12 @@ import Layout from 'components/patterns/Layout'
 import { Clients } from 'components/pages/integrations/clients'
 import { DEVELOPER_TOOLS } from 'components/pages/integrations/developer-tools'
 import { AgentAccess } from 'components/pages/integrations/agent-access'
+import { AgentInstructions } from 'components/pages/integrations/agent-instructions'
 import { AgentsFaq, FAQ_ITEMS } from 'components/pages/integrations/faq'
 import { Hero } from 'components/pages/integrations/hero'
 import { Tasks } from 'components/pages/integrations/tasks'
 import { AGENT_CLIENTS } from 'helpers/agent-clients'
+import { HUB_COPY } from 'helpers/integrations-manifest'
 import { INTEGRATIONS_PATH, SITE_ORIGIN } from 'helpers/agent-setup'
 
 const PAGE_URL = `${SITE_ORIGIN}${INTEGRATIONS_PATH}`
@@ -116,6 +118,7 @@ const IntegrationsPage = () => (
     <AgentAccess />
     <Tasks />
     <AgentsFaq />
+    <AgentInstructions copy={HUB_COPY} />
   </Layout>
 )
 

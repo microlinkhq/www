@@ -4,6 +4,7 @@ import styled from 'styled-components'
 import Box from 'components/elements/Box'
 import Container from 'components/elements/Container'
 import { AGENT_CLIENTS } from 'helpers/agent-clients'
+import { riseInStagger } from 'helpers/rise-in'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { colors, SECTION_VERTICAL_SPACING, theme } from 'theme'
 
@@ -27,6 +28,24 @@ const GRID_MAX_WIDTH = '1200px'
 
 const HiddenTitle = styled.h2(visuallyHiddenCss)
 
+const CARD_COUNT = AGENT_CLIENTS.length + DEVELOPER_TOOLS.length
+const CARD_FIRST_BEAT = 5
+
+const Grid = styled(Box)`
+  ${theme({
+    display: 'grid',
+    gridTemplateColumns: [
+      'repeat(2, minmax(0, 1fr))',
+      'repeat(2, minmax(0, 1fr))',
+      'repeat(2, minmax(0, 1fr))',
+      'repeat(4, minmax(0, 1fr))'
+    ],
+    gap: [2, 2, 3, 3],
+    width: '100%'
+  })};
+  ${riseInStagger({ count: CARD_COUNT, start: CARD_FIRST_BEAT })}
+`
+
 export const Clients = () => (
   <Band as='section' id='clients' aria-labelledby='clients-title'>
     <Container
@@ -37,27 +56,17 @@ export const Clients = () => (
         px: [3, 3, 4, 4]
       })}
     >
-      <HiddenTitle id='clients-title'>Pick your favorite AI</HiddenTitle>
-      <Box
-        css={theme({
-          display: 'grid',
-          gridTemplateColumns: [
-            'repeat(2, minmax(0, 1fr))',
-            'repeat(2, minmax(0, 1fr))',
-            'repeat(2, minmax(0, 1fr))',
-            'repeat(4, minmax(0, 1fr))'
-          ],
-          gap: [2, 2, 3, 3],
-          width: '100%'
-        })}
-      >
+      <HiddenTitle id='clients-title'>
+        MCP connectors for Claude, ChatGPT and other AI apps
+      </HiddenTitle>
+      <Grid>
         {AGENT_CLIENTS.map(client => (
           <ClientCard key={client.id} client={client} />
         ))}
         {DEVELOPER_TOOLS.map(tool => (
           <ToolCard key={tool.id} tool={tool} />
         ))}
-      </Box>
+      </Grid>
     </Container>
   </Band>
 )

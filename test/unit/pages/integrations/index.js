@@ -96,10 +96,11 @@ describe('integrations hub page', () => {
     const titles = headingsOf(pageMarkup()).map(({ text }) => text)
     const order = [
       'The MCP connector for the live web',
-      'Pick your favorite AI',
+      'MCP connectors for Claude, ChatGPT and other AI apps',
       'Bring the web to any AI agent',
       'What you can do with Microlink and AI',
-      'Product Information'
+      'Product Information',
+      'For AI agents'
     ]
     expect(titles.filter(text => order.includes(text))).toEqual(order)
   })
@@ -117,7 +118,9 @@ describe('integrations hub page', () => {
     const headings = headingsOf(renderMarkup(<Clients />))
     const levelOf = text =>
       headings.find(heading => heading.text === text)?.level
-    expect(levelOf('Pick your favorite AI')).toBe(2)
+    expect(
+      levelOf('MCP connectors for Claude, ChatGPT and other AI apps')
+    ).toBe(2)
     AGENT_CLIENTS.forEach(client => {
       expect(levelOf(client.label), client.id).toBe(3)
     })
@@ -157,7 +160,7 @@ describe('integrations hub page', () => {
 
   test('the agent instructions cover every client and end in a verify step', () => {
     const text = visibleText(pageMarkup())
-    expect(text).toContain('For AI agents:')
+    expect(text).toContain('For AI agents')
     AGENT_CLIENTS.forEach(client => {
       expect(text, client.id).toContain(`${client.label}:`)
     })

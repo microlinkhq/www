@@ -1,4 +1,5 @@
 import React from 'react'
+import styled from 'styled-components'
 
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -6,13 +7,20 @@ import Heading from 'components/elements/Heading'
 import Text from 'components/elements/Text'
 import Caption from 'components/patterns/Caption/Caption'
 import { MCP_SERVER_URL, SETUP_PROMPT } from 'helpers/agent-setup'
+import { riseInStagger } from 'helpers/rise-in'
 import { layout, SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 import { CopyField } from './copy-field'
 import { trackSetupPromptCopy } from './shared'
 
+const HERO_BLOCKS = 4
+
+const Content = styled(Flex)`
+  ${riseInStagger({ count: HERO_BLOCKS })}
+`
+
 export const Hero = () => (
-  <Flex
+  <Content
     as='section'
     css={theme({
       flexDirection: 'column',
@@ -57,5 +65,5 @@ export const Hero = () => (
     >
       Sign in once, no API key. The server is <code>{MCP_SERVER_URL}</code>.
     </Text>
-  </Flex>
+  </Content>
 )

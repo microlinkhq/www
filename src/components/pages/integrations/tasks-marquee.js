@@ -1,15 +1,13 @@
-import { Pause, Play } from 'lucide-react'
 import React, { useEffect, useRef, useState } from 'react'
 import styled, { css, keyframes } from 'styled-components'
 
 import Box from 'components/elements/Box'
 import Text from 'components/elements/Text'
 import { REDUCED_MOTION_MEDIA } from 'helpers/reduced-motion'
-import { colors, theme } from 'theme'
+import { theme } from 'theme'
 
 export const CARD_WIDTH = 280
 const SECONDS_PER_CARD = 8
-const ICON_SIZE = 16
 
 const slide = keyframes`
   to {
@@ -44,39 +42,14 @@ const Track = styled(Box)`
 const Rows = styled(Box)`
   ${theme({ width: '100%', minWidth: 0 })};
 
-  &:hover ${Track}, &:focus-within ${Track}, &[data-paused='true'] ${Track} {
+  &:hover ${Track}, &[data-paused='true'] ${Track} {
     animation-play-state: paused;
   }
 
   ${REDUCED_MOTION_MEDIA} {
-    [data-clone='true'],
-    button {
+    [data-clone='true'] {
       display: none;
     }
-  }
-`
-
-const Toggle = styled.button`
-  ${theme({
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: 44,
-    height: 44,
-    mx: 'auto',
-    mt: 3,
-    bg: 'white',
-    color: 'black60',
-    border: 1,
-    borderColor: 'black10',
-    borderRadius: '50%'
-  })};
-  cursor: pointer;
-  touch-action: manipulation;
-
-  &:focus-visible {
-    outline: 2px solid ${colors.link};
-    outline-offset: 2px;
   }
 `
 
@@ -129,12 +102,10 @@ const useOffscreen = () => {
 }
 
 export const TasksMarquee = ({ rows }) => {
-  const [stopped, setStopped] = useState(false)
   const [ref, offscreen] = useOffscreen()
-  const Icon = stopped ? Play : Pause
 
   return (
-    <Rows ref={ref} data-paused={stopped || offscreen}>
+    <Rows ref={ref} data-paused={offscreen}>
       {rows.map((tasks, row) => (
         <Viewport key={tasks[0].title} css={theme({ mt: row ? 3 : 0 })}>
           <Track
@@ -151,13 +122,6 @@ export const TasksMarquee = ({ rows }) => {
           </Track>
         </Viewport>
       ))}
-      <Toggle
-        type='button'
-        aria-label={stopped ? 'Play the examples' : 'Pause the examples'}
-        onClick={() => setStopped(value => !value)}
-      >
-        <Icon size={ICON_SIZE} aria-hidden />
-      </Toggle>
     </Rows>
   )
 }

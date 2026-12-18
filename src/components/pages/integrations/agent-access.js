@@ -8,12 +8,10 @@ import Text from 'components/elements/Text'
 import { Link } from 'components/elements/Link'
 import ArrowLink from 'components/patterns/ArrowLink'
 import { SETUP_PROMPT } from 'helpers/agent-setup'
-import { HUB_COPY } from 'helpers/integrations-manifest'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { layout, SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 import { AgentLogos } from './agent-logos'
-import { AgentSteps } from './agent-steps'
 import { useCopyField } from './copy-field'
 import { McpCard } from './mcp-card'
 import { trackSetupPromptCopy } from './shared'
@@ -60,7 +58,7 @@ export const AgentAccess = () => (
       <McpCard
         tone='light'
         title='Microlink MCP for your agent'
-        description='Give Claude Code, Codex or Cursor the live web, and run it from where you already code.'
+        description='Give Claude Code, Codex or Cursor web search, screenshots and Markdown from any page, right where you already code.'
         actions={
           <>
             <CopyPromptButton />
@@ -86,24 +84,6 @@ export const AgentAccess = () => (
           Developers and platforms
         </Text>
       </McpCard>
-    </Box>
-    <Box
-      as='details'
-      id='for-agents'
-      css={theme({ mt: 4, width: '100%', textAlign: 'center' })}
-    >
-      <Text
-        as='summary'
-        css={theme({
-          fontSize: 1,
-          color: 'black60',
-          cursor: 'pointer',
-          lineHeight: 3
-        })}
-      >
-        For AI agents: the steps your agent follows when you paste the prompt
-      </Text>
-      <AgentSteps copy={HUB_COPY} />
     </Box>
   </Container>
 )

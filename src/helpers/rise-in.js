@@ -24,3 +24,26 @@ export const riseInAnimation = (delay = '0ms') => css`
     animation-name: ${fadeIn};
   }
 `
+
+export const RISE_IN_STEP_MS = 45
+
+export const riseInStagger = ({ count, start = 1 }) => css`
+  & > * {
+    animation: ${riseIn} 440ms ${timings.short} both;
+  }
+
+  ${Array.from(
+    { length: count },
+    (_, index) => css`
+      & > *:nth-child(${index + 1}) {
+        animation-delay: ${(start + index) * RISE_IN_STEP_MS}ms;
+      }
+    `
+  )}
+
+  ${REDUCED_MOTION_MEDIA} {
+    & > * {
+      animation-name: ${fadeIn};
+    }
+  }
+`
