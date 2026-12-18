@@ -25,6 +25,14 @@ describe('vercel redirects', () => {
     expect([301, 302]).toContain(redirect.statusCode)
   })
 
+  test.each(['/rss', '/rss/'])('%s sends readers to the blog feed', source => {
+    expect(redirectFrom(source)).toEqual({
+      source,
+      destination: '/rss.xml',
+      permanent: true
+    })
+  })
+
   test('/payment/update sends old links to billing without the card secret', () => {
     const billingUrl = 'https://dashboard.microlink.io/billing'
     const sources = ['/payment/update', '/payment/update.md']
