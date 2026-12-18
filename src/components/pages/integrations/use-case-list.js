@@ -51,6 +51,7 @@ const Row = styled.button`
     fontWeight: 'bold'
   })};
   min-height: 32px;
+  overflow-wrap: anywhere;
   cursor: pointer;
   touch-action: manipulation;
 

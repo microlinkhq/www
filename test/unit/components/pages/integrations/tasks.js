@@ -16,6 +16,11 @@ describe('integrations use case list', () => {
     expect(textOf(markup)).toContain('100 Microlink use cases')
   })
 
+  test('every use case is a prompt with a target URL or a quoted subject', () => {
+    const target = /[a-z0-9-]+\.(com|org|io|dev|app)\b|“[^”]+”/i
+    expect(USE_CASES.filter(useCase => !target.test(useCase))).toEqual([])
+  })
+
   test('clicking a use case copies its text and says so', async () => {
     const writeText = vi.fn(() => Promise.resolve())
     vi.stubGlobal('navigator', { clipboard: { writeText } })
