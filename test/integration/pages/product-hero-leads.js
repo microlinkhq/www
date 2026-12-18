@@ -6,7 +6,7 @@ const read = file => fs.readFileSync(file, 'utf8').replace(/\s+/g, ' ')
 const LEADS = [
   [
     'src/components/pages/html/shared.js',
-    'The rendered HTML API for apps and AI agents. Any URL, rendered in a real browser, returned as the fully hydrated DOM.'
+    'The rendered HTML API for apps and AI agents. Any URL, returned as HTML. A page that needs JavaScript is rendered in a real browser.'
   ],
   [
     'src/components/pages/markdown/hero/intro.js',
@@ -22,7 +22,7 @@ const LEADS = [
   ],
   [
     'src/components/pages/screenshot/hero/intro.js',
-    'The screenshot API for apps and AI agents. Any URL, rendered in a real browser, returned as an image with ads and known cookie banners removed.'
+    'The screenshot API for apps and AI agents. Any URL, rendered in a real browser, returned as an image with ads and known cookie banners removed by default.'
   ],
   [
     'src/components/pages/text/shared.js',

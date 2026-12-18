@@ -33,7 +33,8 @@ export const HeroIntro = ({ heroLayout }) => (
       })}
     >
       The screenshot API for apps and AI agents. Any URL, rendered in a real
-      browser, returned as an image with ads and known cookie banners removed.
+      browser, returned as an image with ads and known cookie banners removed by
+      default.
     </Caption>
     <Flex
       css={theme({
