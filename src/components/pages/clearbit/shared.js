@@ -469,7 +469,7 @@ export const STRUCTURED = [
         'brand colors api'
       ],
       applicationCategory: ['DeveloperApplication', 'WebAPI'],
-      url: 'https://microlink.io/logo',
+      url: 'https://microlink.io/brand',
       offers: {
         '@type': 'Offer',
         price: '0',

@@ -8,10 +8,7 @@ export const Viewport = ({ result, ...frame }) => (
   <HeroViewport
     {...frame}
     scrollStyle={{ pb: '72px', bg: surfaceOf(result.format) }}
-    scrollProps={{
-      'aria-label': `Converted ${result.format} of ${result.url}`,
-      role: 'region'
-    }}
+    label={`Converted ${result.format} of ${result.url}`}
   >
     <ResultView result={result} />
   </HeroViewport>

@@ -55,7 +55,7 @@ const Source = memo(function Source ({ html, bytes }) {
 
 export const Viewport = ({ result, isLoading, ...frame }) => {
   return (
-    <HeroViewport {...frame} isLoading={isLoading}>
+    <HeroViewport {...frame} isLoading={isLoading} label='Rendered HTML'>
       {result.html
         ? (
           <Source html={result.html} bytes={result.bytes} />

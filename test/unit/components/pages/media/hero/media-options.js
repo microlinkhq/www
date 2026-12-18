@@ -65,6 +65,36 @@ describe('mediaParams', () => {
   })
 })
 
+describe('mediaSnippets', () => {
+  const javascript = values =>
+    mediaSnippets(URL, { ...DEFAULT_VALUES, ...values }).JavaScript
+
+  test.each([{}, { audio: false }, { video: false }])(
+    'keep the metadata the request reads with %o',
+    values => {
+      expect(javascript(values)).toContain('microlink.metadata(')
+      expect(javascript(values)).not.toContain('meta: false')
+    }
+  )
+
+  test('ask for both files in one call without metadata', () => {
+    const code = javascript({ meta: false })
+    expect(code).toContain('microlink.metadata(')
+    for (const flag of ['meta: false', 'video: true', 'audio: true']) {
+      expect(code).toContain(flag)
+    }
+  })
+
+  test.each([
+    ['video', { audio: false }],
+    ['audio', { video: false }]
+  ])('use the %s method for that file alone', (method, values) => {
+    expect(javascript({ ...values, meta: false })).toContain(
+      `microlink.${method}(`
+    )
+  })
+})
+
 describe('selectedKinds', () => {
   test('lists the media kinds that are on', () => {
     expect(selectedKinds(DEFAULT_VALUES)).toEqual(['video', 'audio'])

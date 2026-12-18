@@ -21,8 +21,15 @@ export const savedResultFor = (url, values, { needsResponseDetails } = {}) =>
     ? undefined
     : SAVED_RESULTS.find(saved => saved.url === url)
 
-export const mediaSnippets = (url, options) =>
-  mqlCode(url, mediaParams(options))
+export const mediaSnippets = (url, options) => {
+  const params = mediaParams(options)
+  const readsOneFile =
+    params.meta === false && selectedKinds(options).length === 1
+  return mqlCode(
+    url,
+    readsOneFile ? params : { ...params, sdkMethod: 'metadata' }
+  )
+}
 
 export const useFetchMedia = ({ setResult, options, ...state }) => {
   const request = useHeroRequest(state)

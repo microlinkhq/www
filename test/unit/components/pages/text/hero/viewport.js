@@ -55,6 +55,13 @@ describe('text viewport', () => {
     })
     expect(html).toContain('No readable text matched on this page.')
     expect(html).not.toContain('<article')
+    expect(
+      render({
+        content: '',
+        stats: { ...STATS, items: 0 },
+        isLoading: true
+      })
+    ).not.toContain('No readable text matched')
   })
 
   test('dims while loading and shows the error modal only with an error', () => {

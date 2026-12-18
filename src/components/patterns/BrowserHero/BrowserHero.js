@@ -1,15 +1,14 @@
 import React from 'react'
-import { layout, theme } from 'theme'
+import { SECTION_VERTICAL_SPACING, layout, theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
-import { Link } from 'components/elements/Link'
 import {
   Caption,
   CENTERED_TO_LEFT,
   CENTERED_TO_START,
   Heading
 } from 'components/patterns/ProductStory'
-import { SignupLink } from 'components/patterns/SignupLink'
+import { AlternativeHeroActions } from 'components/patterns/ProductStory/alternative-hero-actions'
 
 const BROWSER_HERO_LAYOUT = {
   maxWidth: ['100%', '100%', '100%', `calc(${layout.large} * 1.7)`],
@@ -54,20 +53,14 @@ const BrowserHeroIntro = ({
     >
       {description}
     </Caption>
-    <Flex
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: [4, 4, 4, 0],
-        width: '100%',
-        fontSize: [2, 2, 3, 3],
-        justifyContent: CENTERED_TO_START,
-        gap: [3, 3, 4, 4],
-        flexDirection: ['column', 'row', 'row', 'row'],
-        alignItems: 'center'
-      })}
-    >
-      <SignupLink cta={cta}>{ctaLabel}</SignupLink>
-      {secondaryHref && <Link href={secondaryHref}>{secondaryLabel}</Link>}
+    <Flex css={theme({ px: [4, 4, 4, 0], width: '100%' })}>
+      <AlternativeHeroActions
+        cta={cta}
+        ctaLabel={ctaLabel}
+        secondaryHref={secondaryHref}
+        secondaryLabel={secondaryLabel}
+        justifyContent={CENTERED_TO_START}
+      />
     </Flex>
   </Flex>
 )
@@ -80,7 +73,7 @@ export const BrowserHero = ({ intro, children }) => (
       flexDirection: 'column',
       alignItems: 'center',
       pt: [3, 3, 1, 0],
-      pb: [4, 4, 5, 5],
+      pb: SECTION_VERTICAL_SPACING,
       px: [2, 3, 4, 5]
     })}
   >

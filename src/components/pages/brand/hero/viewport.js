@@ -25,6 +25,7 @@ export const Viewport = ({ result, groups, isLoading, ...frame }) => {
   return (
     <HeroViewport
       {...frame}
+      label='Brand design'
       isLoading={isLoading}
       scrollStyle={PADDED_SCROLL}
       footer={<ClipboardComponent />}

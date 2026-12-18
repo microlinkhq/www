@@ -34,7 +34,7 @@ export const HeroViewport = ({
   header,
   footer,
   scrollStyle,
-  scrollProps,
+  label,
   isLoading,
   details,
   nerdStats,
@@ -50,14 +50,17 @@ export const HeroViewport = ({
     <Box css={theme({ position: 'relative', zIndex: 1, bg: 'white' })}>
       {header}
       <Box
-        {...scrollProps}
+        role='region'
+        aria-label={label}
         aria-busy={isLoading}
+        tabIndex={0}
         css={theme({
           height: VIEWPORT_HEIGHT,
           overflowY: 'auto',
           opacity: isLoading ? 0.4 : 1,
           transition: 'opacity 200ms ease',
           textAlign: 'left',
+          outlineOffset: '-2px',
           ...scrollStyle
         })}
       >

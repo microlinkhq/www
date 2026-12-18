@@ -50,18 +50,20 @@ const ReadableText = ({ content }) => (
   </Box>
 )
 
-export const Viewport = ({ content, stats, ...frame }) => {
+export const Viewport = ({ content, stats, isLoading, ...frame }) => {
   const isEmpty = stats.items === 0
 
   return (
     <HeroViewport
       {...frame}
+      isLoading={isLoading}
+      label='Readable text'
       header={<StatsLine stats={stats} />}
       scrollStyle={PADDED_SCROLL}
     >
       {isEmpty
         ? (
-          <Notice>{EMPTY_NOTICE}</Notice>
+          <Notice>{isLoading ? '' : EMPTY_NOTICE}</Notice>
           )
         : (
           <ReadableText content={content} />

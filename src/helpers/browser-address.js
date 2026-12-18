@@ -27,7 +27,7 @@ export const stripHttps = url => url.replace(HTTPS_PROTOCOL, '')
 
 export const toAddress = value => ensureProtocol(stripHttps(value.trim()))
 
-const ROOT_SLASH = /^([^/]+)\/$/
+const ROOT_SLASH = /^((?:http:\/\/)?[^/]+)\/$/
 
 export const stripForDisplay = url =>
   stripHttps(url).replace(/\?.*$/, '').replace(ROOT_SLASH, '$1')

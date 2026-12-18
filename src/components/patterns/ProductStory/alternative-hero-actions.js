@@ -11,6 +11,7 @@ export const AlternativeHeroActions = ({
   ctaLabel = 'Get your free API key',
   secondaryHref,
   secondaryLabel,
+  justifyContent = 'center',
   onClick
 }) => (
   <Flex
@@ -21,7 +22,7 @@ export const AlternativeHeroActions = ({
       rowGap: 3,
       flexWrap: 'wrap',
       alignItems: 'center',
-      justifyContent: 'center'
+      justifyContent
     })}
   >
     <SignupLink component={Button} as='a' cta={cta} onClick={onClick}>

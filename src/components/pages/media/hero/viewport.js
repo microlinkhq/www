@@ -38,6 +38,7 @@ export const Viewport = ({ result, kinds, isLoading, ...frame }) => {
   return (
     <HeroViewport
       {...frame}
+      label='Media files'
       isLoading={isLoading}
       scrollStyle={PADDED_SCROLL}
       footer={<ClipboardComponent />}

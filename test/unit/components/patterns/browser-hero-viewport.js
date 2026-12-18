@@ -6,10 +6,10 @@ import { describe, expect, test, vi } from 'vitest'
 import theme from '../../../../src/theme'
 
 vi.mock('components/elements/Box', () => ({
-  default: ({ children, css }) =>
+  default: ({ children, css, ...props }) =>
     createElement(
       'div',
-      { 'data-css': JSON.stringify(css?.({ theme }) ?? css) },
+      { ...props, 'data-css': JSON.stringify(css?.({ theme }) ?? css) },
       children
     )
 }))
@@ -40,6 +40,13 @@ describe('hero viewport', () => {
   test('dims the previous answer while the next one loads', () => {
     expect(render({ isLoading: true })).toContain('&quot;opacity&quot;:0.4')
     expect(render({ isLoading: false })).toContain('&quot;opacity&quot;:1')
+  })
+
+  test('lets the keyboard reach and name the scroll region', () => {
+    const html = render({ label: 'Readable text' })
+    expect(html).toContain('role="region"')
+    expect(html).toContain('aria-label="Readable text"')
+    expect(html).toContain('tabindex="0"')
   })
 
   test('puts the header above the content and the footer below it', () => {
