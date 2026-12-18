@@ -160,6 +160,36 @@ describe('silk frame loop', () => {
     expect(renders()).toBe(1)
   })
 
+  test('a pointer move does not wake the loop when motion is reduced or the pointer is ignored', async () => {
+    const settle = handle => {
+      handle.dom.document.hidden = true
+      handle.frames.at(-1)(1000)
+      handle.dom.document.hidden = false
+      return handle.frames.length
+    }
+    const move = handle =>
+      handle.fire('pointermove', {
+        clientX: 10,
+        clientY: 10,
+        pointerType: 'mouse'
+      })
+
+    const reduced = await mounted({ element: <Silk />, reduced: true })
+    const reducedQueued = settle(reduced)
+    move(reduced)
+    expect(reduced.frames.length).toBe(reducedQueued)
+
+    const still = await mounted({ element: <Silk mouseInteraction={false} /> })
+    const stillQueued = settle(still)
+    move(still)
+    expect(still.frames.length).toBe(stillQueued)
+
+    const live = await mounted({ element: <Silk /> })
+    const liveQueued = settle(live)
+    move(live)
+    expect(live.frames.length).toBe(liveQueued + 1)
+  })
+
   test('a pointer move while a frame is queued does not queue another', async () => {
     const handle = await mounted({ element: <Silk /> })
     expect(handle.frames).toHaveLength(1)

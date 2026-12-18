@@ -101,6 +101,8 @@ export const useSilk = settings => {
     }
 
     const onPointerMove = event => {
+      const s = settingsRef.current
+      if (reduce || !s.mouseInteraction) return
       const point = locate(event)
       pointer.x = point.x
       pointer.y = point.y
