@@ -18,7 +18,7 @@ const VideoPlayer = ({ file, poster, title }) => (
     as='video'
     controls
     playsInline
-    preload='none'
+    preload={poster ? 'none' : 'metadata'}
     src={file.url}
     poster={poster}
     aria-label={title || 'Video file'}
