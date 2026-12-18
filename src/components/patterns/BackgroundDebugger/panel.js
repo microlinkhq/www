@@ -1,5 +1,11 @@
 import { Leva, button, useControls } from 'leva'
-import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react'
+import React, {
+  Suspense,
+  lazy,
+  useEffect,
+  useMemo,
+  useSyncExternalStore
+} from 'react'
 
 import { gradientStops } from 'theme'
 
@@ -17,17 +23,27 @@ const PALETTE = gradientStops.map(([, color]) => color)
 const PANEL_POSITION = { x: 0, y: 72 }
 const DEFAULT_PANEL_COLOR = '#f6edfa'
 
-const readRegistry = () => {
-  if (typeof require !== 'function' || typeof require.context !== 'function') {
+const fetchContext = () =>
+  require.context('../../../../.background-lab', false, /^\.\/registry\.js$/)
+
+export const readRegistry = (load = fetchContext) => {
+  try {
+    const fetched = load()
+    return fetched.keys().flatMap(key => fetched(key).BACKGROUNDS)
+  } catch {
     return []
   }
-  const fetched = require.context(
-    '../../../../.background-lab',
-    false,
-    /^\.\/registry\.js$/
-  )
-  return fetched.keys().flatMap(key => fetched(key).BACKGROUNDS)
 }
+
+const subscribeNone = () => () => {}
+
+export const backgroundFromSearch = search =>
+  new URLSearchParams(search).get('bg')
+
+export const serverBackground = () => null
+
+export const clientBackground = () =>
+  backgroundFromSearch(window.location.search)
 
 const BACKGROUNDS = usableBackgrounds(readRegistry())
 
@@ -62,8 +78,10 @@ const Lab = ({ initial }) => {
     () => Object.fromEntries(BACKGROUNDS.map(({ id, label }) => [label, id])),
     []
   )
-  const [linked] = useState(() =>
-    new URLSearchParams(window.location.search).get('bg')
+  const linked = useSyncExternalStore(
+    subscribeNone,
+    clientBackground,
+    serverBackground
   )
   const { id, panelColor } = useControls({
     id: {

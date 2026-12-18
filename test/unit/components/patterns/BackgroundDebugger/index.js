@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+
 import React, { act } from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
@@ -16,7 +18,11 @@ import {
 } from '../../../../../src/components/patterns/BackgroundDebugger/controls'
 import Panel, {
   Boundary,
-  componentOf
+  backgroundFromSearch,
+  clientBackground,
+  componentOf,
+  readRegistry,
+  serverBackground
 } from '../../../../../src/components/patterns/BackgroundDebugger/panel'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../utils/render-markup'
@@ -143,6 +149,52 @@ describe('BackgroundDebugger', () => {
   test('the production bundle has no debugger panel', () => {
     expect(panelFor('production')).toBeNull()
     expect(panelFor('development')).not.toBeNull()
+  })
+
+  test('a fetched registry lists every file it exports', () => {
+    const silk = { id: 'silk' }
+    const beams = { id: 'beams' }
+    const fetched = key => ({
+      BACKGROUNDS: key === './a.js' ? [silk] : [beams]
+    })
+    fetched.keys = () => ['./a.js', './b.js']
+    expect(readRegistry(() => fetched)).toEqual([silk, beams])
+  })
+
+  test('a registry that cannot be read is empty', () => {
+    expect(
+      readRegistry(() => {
+        throw new Error('require.context is not a function')
+      })
+    ).toEqual([])
+  })
+
+  test('webpack sees the registry call and not a typeof guard', () => {
+    const source = readFileSync(
+      new URL(
+        '../../../../../src/components/patterns/BackgroundDebugger/panel.js',
+        import.meta.url
+      ),
+      'utf8'
+    )
+    expect(source).toContain('require.context(')
+    expect(source).toContain("'../../../../.background-lab'")
+    expect(source).toContain('/^\\.\\/registry\\.js$/')
+    expect(source).not.toContain('typeof require.context')
+  })
+
+  test('the page query picks the background and the server snapshot does not', () => {
+    expect(backgroundFromSearch('?bg=silk')).toBe('silk')
+    expect(backgroundFromSearch('')).toBeNull()
+    const previous = global.window
+    global.window = { location: { search: '?bg=silk' } }
+    try {
+      expect(clientBackground()).toBe('silk')
+      expect(serverBackground()).toBeNull()
+    } finally {
+      if (previous === undefined) delete global.window
+      else global.window = previous
+    }
   })
 
   test('an empty registry leaves the page in place', () => {
