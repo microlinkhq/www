@@ -9,8 +9,12 @@ const CHANGELOG_PAGE = { label: 'Changelog', href: '/changelog' }
 
 const toChangelogLabel = ({ tag, product }) => (
   <>
-    {tag && <ChangelogTag>{tag}</ChangelogTag>}
-    {` ${product}:`}
+    {tag && (
+      <>
+        <ChangelogTag>{tag}</ChangelogTag>{' '}
+      </>
+    )}
+    {`${product}:`}
   </>
 )
 

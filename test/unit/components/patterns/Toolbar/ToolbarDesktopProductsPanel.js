@@ -29,6 +29,22 @@ describe('toolbar products panel', () => {
     expect(html).toContain('Changelog')
   })
 
+  test('starts an untagged banner label at the product name', () => {
+    const html = renderMarkup(
+      <ToolbarDesktopProductsPanel
+        section={products()}
+        latestChangelogEntry={{
+          product: 'unavatar.io',
+          href: '/changelog',
+          description: 'Crossed 1,000 stars.'
+        }}
+        onItemClick={() => {}}
+      />
+    )
+
+    expect(html).toMatch(/>unavatar\.io:</)
+  })
+
   test('omits the changelog row when there is no entry', () => {
     const html = renderMarkup(
       <ToolbarDesktopProductsPanel
