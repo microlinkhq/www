@@ -85,11 +85,13 @@ export const exampleTabId = index => `vertical-example-tab-${index}`
 export const EXAMPLE_PANEL_ID = 'vertical-example-output'
 
 export const VERTICAL_OPTIONS = GOOGLE_VERTICALS.map(vertical => {
-  const service = SUPPORTED_GOOGLE_SERVICES.find(({ id }) => id === vertical.id)
+  const { icon } = SUPPORTED_GOOGLE_SERVICES.find(
+    ({ id }) => id === vertical.id
+  )
   return {
     value: vertical.id,
     label: vertical.name,
-    icon: service && <SurfaceIcon icon={service.icon} size={14} />
+    icon: <SurfaceIcon icon={icon} size={14} />
   }
 })
 

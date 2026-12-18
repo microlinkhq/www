@@ -17,8 +17,12 @@ const ToolDot = ({ accent }) => (
   <Box
     as='span'
     aria-hidden='true'
-    css={theme({ width: '7px', height: '7px', borderRadius: '50%' })}
-    style={{ background: accent }}
+    css={theme({
+      width: '7px',
+      height: '7px',
+      borderRadius: '50%',
+      bg: accent
+    })}
   />
 )
 
