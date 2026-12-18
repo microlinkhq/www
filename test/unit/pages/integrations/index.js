@@ -89,8 +89,10 @@ describe('integrations hub page', () => {
   test('the title and the hero line carry the MCP connector keyword', () => {
     expect(metaProps().title).toMatch(/^MCP Connector /)
     const headings = headingsOf(pageMarkup())
-    const h1 = headings.findIndex(({ level }) => level === 1)
-    expect(headings[h1 + 1].text).toMatch(/MCP connector/)
+    const h1Index = headings.findIndex(({ level }) => level === 1)
+    const heroLine = headings[h1Index + 1]
+    expect(heroLine.level).toBe(2)
+    expect(heroLine.text).toMatch(/\bMCP connector\b/)
   })
 
   test('the sections run from hero to FAQ in order', () => {
