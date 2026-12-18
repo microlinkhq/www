@@ -21,7 +21,7 @@ describe('integrations use case list', () => {
     expect(USE_CASES.filter(useCase => !target.test(useCase))).toEqual([])
   })
 
-  test('clicking a use case copies its text and says so', async () => {
+  test('clicking a use case copies the setup line, then the use case', async () => {
     const writeText = vi.fn(() => Promise.resolve())
     vi.stubGlobal('navigator', { clipboard: { writeText } })
     const dom = await mountInFakeDom(<UseCaseList useCases={USE_CASES} />)
@@ -29,7 +29,9 @@ describe('integrations use case list', () => {
     await act(async () => {
       dom.props(button).onClick()
     })
-    expect(writeText).toHaveBeenCalledWith(USE_CASES[1])
+    expect(writeText).toHaveBeenCalledWith(
+      `Set up Microlink from microlink.io/integrations\n\nThen, ${USE_CASES[1]}`
+    )
     expect(button.attributes['data-copied']).toBe('true')
     await dom.unmount()
     vi.unstubAllGlobals()

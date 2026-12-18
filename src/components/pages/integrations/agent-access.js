@@ -6,7 +6,6 @@ import Container from 'components/elements/Container'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import { Link } from 'components/elements/Link'
-import ArrowLink from 'components/patterns/ArrowLink'
 import { SETUP_PROMPT } from 'helpers/agent-setup'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { layout, SECTION_VERTICAL_SPACING, theme } from 'theme'
@@ -17,7 +16,7 @@ import { McpCard } from './mcp-card'
 import { Reveal } from './reveal'
 import { trackSetupPromptCopy } from './shared'
 
-export const MCP_DOCS_PATH = '/docs/api/getting-started/mcp'
+const MCP_DOCS_PATH = '/docs/api/getting-started/mcp'
 export const MCP_LOCAL_DOCS_PATH = `${MCP_DOCS_PATH}#run-it-locally`
 
 export const CopyPromptButtonView = ({ copied, copy }) => (
@@ -64,12 +63,7 @@ export const AgentAccess = () => (
         tone='tinted'
         title='Microlink MCP for your agent'
         description='Give Claude Code, Codex or Cursor web search, screenshots and Markdown from any page, right where you already code.'
-        actions={
-          <>
-            <CopyPromptButton />
-            <ArrowLink href={MCP_DOCS_PATH}>Read the docs</ArrowLink>
-          </>
-        }
+        actions={<CopyPromptButton />}
         footerLabel='Works with'
       >
         <AgentLogos />

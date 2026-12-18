@@ -8,6 +8,7 @@ import {
   CopyStatusIcon,
   useCopyField
 } from 'components/pages/integrations/copy-field'
+import { SETUP_PROMPT } from 'helpers/agent-setup'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { colors, theme } from 'theme'
 
@@ -48,7 +49,7 @@ const Row = styled.button`
     textAlign: 'left',
     fontFamily: 'sans',
     fontSize: [0, 0, 1, 1],
-    fontWeight: 'bold'
+    fontWeight: 'normal'
   })};
   min-height: 32px;
   overflow-wrap: anywhere;
@@ -76,8 +77,10 @@ const Row = styled.button`
   }
 `
 
+const toPrompt = useCase => `${SETUP_PROMPT}\n\nThen, ${useCase}`
+
 const UseCase = ({ number, text }) => {
-  const [copied, copy] = useCopyField({ value: text })
+  const [copied, copy] = useCopyField({ value: toPrompt(text) })
   return (
     <Box as='li'>
       <Row type='button' data-copied={copied} onClick={copy}>
@@ -87,7 +90,7 @@ const UseCase = ({ number, text }) => {
             flex: 1,
             minWidth: 0,
             fontSize: 'inherit',
-            fontWeight: 'bold',
+            fontWeight: 'normal',
             lineHeight: 1
           })}
         >
