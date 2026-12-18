@@ -5,6 +5,7 @@ import { describe, expect, test } from 'vitest'
 
 import { renderMarkup } from '../../../../utils/render-markup'
 import { CHANGELOG_COMPONENTS } from '../../../../../src/components/pages/changelog'
+import { CHANGELOG_TAGS } from '../../../../../src/components/pages/changelog/tag'
 import { withBrandLogos } from '../../../../../src/components/patterns/BrandName'
 import { CHANGELOG_BRANDS } from '../../../../../src/components/patterns/BrandName/changelog-brands'
 
@@ -79,5 +80,27 @@ describe('changelog brand logos', () => {
         </Item>
       )
     ).toBe(0)
+  })
+})
+
+const MILESTONE_RE = /crossed [\d,]+|special thanks|sponsored \[unavatar/i
+
+describe('changelog tags', () => {
+  const entries = changelog.split('\n').filter(line => line.startsWith('- '))
+
+  test('tags every entry that is not a milestone', () => {
+    const tags = Object.keys(CHANGELOG_TAGS).join('|')
+    const tagged = new RegExp(`^- \\*\\*(${tags})\\*\\* \\[`)
+    const untagged = entries.filter(
+      line => !tagged.test(line) && !MILESTONE_RE.test(line)
+    )
+    expect(untagged).toEqual([])
+  })
+
+  test('draws the tag as text, so color is not the only cue', () => {
+    const { strong: Tag } = CHANGELOG_COMPONENTS
+    for (const tag of Object.keys(CHANGELOG_TAGS)) {
+      expect(renderMarkup(<Tag>{tag}</Tag>)).toContain(tag)
+    }
   })
 })

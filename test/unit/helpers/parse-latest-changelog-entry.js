@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest'
+import { describe, expect, test } from 'vitest'
 import {
   changelogBannerLabel,
   parseLatestChangelogEntry
@@ -42,4 +42,12 @@ test('returns null when no entry is present', () => {
   expect(parseLatestChangelogEntry('### July 2026\n\n')).toBeNull()
   expect(parseLatestChangelogEntry('')).toBeNull()
   expect(parseLatestChangelogEntry(null)).toBeNull()
+})
+
+describe('tagged changelog entries', () => {
+  test('reads the product and description past the tag', () => {
+    expect(
+      parseLatestChangelogEntry('- **Fixed** [Microlink API](/docs): Done.')
+    ).toEqual({ product: 'Microlink API', description: 'Done.', href: '/docs' })
+  })
 })

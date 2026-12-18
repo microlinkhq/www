@@ -1,4 +1,4 @@
-const ENTRY_RE = /^-\s+\[([^\]]+)\]\(([^)]+)\):\s+(.+)$/m
+const ENTRY_RE = /^-\s+(?:\*\*\w+\*\*\s+)?\[([^\]]+)\]\(([^)]+)\):\s+(.+)$/m
 const MARKDOWN_LINK_RE = /\[([^\]]+)\]\(([^)]+)\)/
 
 const stripMarkdownLinks = text =>
