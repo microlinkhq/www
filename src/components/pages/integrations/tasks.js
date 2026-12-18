@@ -1,31 +1,32 @@
 import React from 'react'
 
 import Box from 'components/elements/Box'
-import Flex from 'components/elements/Flex'
+import Container from 'components/elements/Container'
 import Subhead from 'components/elements/Subhead'
 import { SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 import { Reveal } from './reveal'
-import { TASK_ROWS } from './tasks-data'
-import { TasksMarquee } from './tasks-marquee'
+import { UseCaseList } from './use-case-list'
+import { USE_CASES } from './use-cases-data'
+
+const LIST_MAX_WIDTH = '1200px'
 
 export const Tasks = () => (
-  <Flex
+  <Container
     as='section'
     id='tasks'
     css={theme({
-      flexDirection: 'column',
       alignItems: 'center',
-      py: SECTION_VERTICAL_SPACING
+      maxWidth: LIST_MAX_WIDTH,
+      py: SECTION_VERTICAL_SPACING,
+      px: [3, 3, 4, 4]
     })}
   >
     <Reveal>
-      <Subhead css={theme({ px: 4 })}>
-        What you can do with Microlink and AI
-      </Subhead>
+      <Subhead>{USE_CASES.length} Microlink use cases</Subhead>
     </Reveal>
-    <Box css={theme({ mt: 5, width: '100%', minWidth: 0 })}>
-      <TasksMarquee rows={TASK_ROWS} />
+    <Box css={theme({ mt: 5, width: '100%' })}>
+      <UseCaseList useCases={USE_CASES} />
     </Box>
-  </Flex>
+  </Container>
 )

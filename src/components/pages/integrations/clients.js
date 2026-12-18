@@ -6,7 +6,7 @@ import Container from 'components/elements/Container'
 import { AGENT_CLIENTS } from 'helpers/agent-clients'
 import { riseInStagger } from 'helpers/rise-in'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
-import { colors, SECTION_VERTICAL_SPACING, theme } from 'theme'
+import { SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 import { ClientCard, ToolCard } from './client-card'
 import { DEVELOPER_TOOLS } from './developer-tools'
@@ -21,8 +21,6 @@ const Band = styled(Box)`
     borderBottom: 1,
     borderBottomColor: 'black05'
   })};
-  background-image: radial-gradient(${colors.black10} 1px, transparent 0);
-  background-size: 24px 24px;
 `
 
 const GRID_MAX_WIDTH = '1200px'

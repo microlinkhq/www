@@ -61,7 +61,7 @@ export const AgentAccess = () => (
       })}
     >
       <McpCard
-        tone='light'
+        tone='tinted'
         title='Microlink MCP for your agent'
         description='Give Claude Code, Codex or Cursor web search, screenshots and Markdown from any page, right where you already code.'
         actions={
@@ -75,7 +75,7 @@ export const AgentAccess = () => (
         <AgentLogos />
       </McpCard>
       <McpCard
-        tone='dark'
+        tone='plain'
         title='Microlink MCP for your product'
         description='Run the server with your API key to offer the same web tools inside your own agent, script or CI.'
         actions={
@@ -85,9 +85,7 @@ export const AgentAccess = () => (
         }
         footerLabel='Built for'
       >
-        <Text css={theme({ m: 0, mt: 2, color: 'white' })}>
-          Developers and platforms
-        </Text>
+        <Text css={theme({ m: 0, mt: 2 })}>Developers and platforms</Text>
       </McpCard>
     </Box>
   </Container>
