@@ -3,32 +3,43 @@ import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 
 import { gradientStops } from 'theme'
 
-import { controlsOf, toProps } from './controls'
+import {
+  backgroundById,
+  backgroundChoice,
+  controlsOf,
+  presetProps,
+  propValue,
+  toProps,
+  usableBackgrounds
+} from './controls'
 
 const PALETTE = gradientStops.map(([, color]) => color)
 const PANEL_POSITION = { x: 0, y: 72 }
 const DEFAULT_PANEL_COLOR = '#f6edfa'
 
-const fetched = require.context(
-  '../../../../.background-lab',
-  false,
-  /^\.\/registry\.js$/
-)
+const readRegistry = () => {
+  if (typeof require !== 'function' || typeof require.context !== 'function') {
+    return []
+  }
+  const fetched = require.context(
+    '../../../../.background-lab',
+    false,
+    /^\.\/registry\.js$/
+  )
+  return fetched.keys().flatMap(key => fetched(key).BACKGROUNDS)
+}
 
-const BACKGROUNDS = fetched
-  .keys()
-  .flatMap(key => fetched(key).BACKGROUNDS)
-  .filter(({ component }) => component)
+const BACKGROUNDS = usableBackgrounds(readRegistry())
 
 const components = new Map()
-const componentOf = background => {
+export const componentOf = background => {
   if (!components.has(background.id)) {
     components.set(background.id, lazy(background.component))
   }
   return components.get(background.id)
 }
 
-class Boundary extends React.Component {
+export class Boundary extends React.Component {
   state = { error: null }
 
   static getDerivedStateFromError (error) {
@@ -57,13 +68,17 @@ const Lab = ({ initial }) => {
   const { id, panelColor } = useControls({
     id: {
       label: 'background',
-      value: linked || initial?.id || BACKGROUNDS[0].id,
+      value: backgroundChoice({
+        linked,
+        initialId: initial?.id,
+        fallbackId: BACKGROUNDS[0].id
+      }),
       options
     },
     panelColor: { label: 'panel color', value: DEFAULT_PANEL_COLOR }
   })
-  const background = BACKGROUNDS.find(item => item.id === id) || BACKGROUNDS[0]
-  const preset = initial?.id === background.id ? initial.props : {}
+  const background = backgroundById(BACKGROUNDS, id)
+  const preset = presetProps(initial, background.id)
   const [values] = useControls(
     background.id,
     () =>
@@ -71,7 +86,7 @@ const Lab = ({ initial }) => {
         background.props.flatMap(prop =>
           controlsOf({
             prop,
-            value: preset[prop.name] ?? prop.default,
+            value: propValue(preset, prop.name, prop.default),
             palette: PALETTE
           })
         )

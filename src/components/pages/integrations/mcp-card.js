@@ -6,11 +6,26 @@ import Text from 'components/elements/Text'
 import { riseInOnScroll } from 'helpers/rise-in'
 import { theme } from 'theme'
 
+const BACKGROUNDS = { tinted: 'pinky', plain: 'white' }
+
+const cardStyle = tone =>
+  theme({
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    minWidth: 0,
+    bg: BACKGROUNDS[tone],
+    color: 'black',
+    border: 1,
+    borderColor: 'black10',
+    borderRadius: 3,
+    p: 4,
+    textAlign: 'left'
+  })
+
 const Shell = styled(Flex)`
   ${riseInOnScroll}
+  ${props => cardStyle(props.$tone)(props)}
 `
-
-const BACKGROUNDS = { tinted: 'pinky', plain: 'white' }
 
 export const McpCard = ({
   tone,
@@ -20,20 +35,7 @@ export const McpCard = ({
   footerLabel,
   children
 }) => (
-  <Shell
-    css={theme({
-      flexDirection: 'column',
-      alignItems: 'flex-start',
-      minWidth: 0,
-      bg: BACKGROUNDS[tone],
-      color: 'black',
-      border: 1,
-      borderColor: 'black10',
-      borderRadius: 3,
-      p: 4,
-      textAlign: 'left'
-    })}
-  >
+  <Shell $tone={tone}>
     <Text
       as='h3'
       css={theme({ m: 0, color: 'black', fontSize: 2, fontWeight: 'bold' })}

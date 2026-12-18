@@ -28,3 +28,16 @@ export const toProps = values =>
     }
     return props
   }, {})
+
+export const backgroundChoice = ({ linked, initialId, fallbackId }) =>
+  linked || initialId || fallbackId
+
+export const backgroundById = (list, id) =>
+  list.find(item => item.id === id) || list[0]
+
+export const presetProps = (initial, id) =>
+  initial?.id === id ? initial.props : {}
+
+export const propValue = (preset, name, fallback) => preset[name] ?? fallback
+
+export const usableBackgrounds = list => list.filter(item => item.component)

@@ -98,6 +98,16 @@ const fetchBackgrounds = () => {
   console.log(`${kept.size} of ${names.length} backgrounds in ${OUTPUT}`)
 }
 
-module.exports = { librariesOf, withReact, localRegistry }
+const runWhenDirect = (main, current, run) => {
+  if (main === current) run()
+}
 
-if (require.main === module) fetchBackgrounds()
+module.exports = {
+  librariesOf,
+  withReact,
+  localRegistry,
+  copyBackground,
+  runWhenDirect
+}
+
+runWhenDirect(require.main, module, fetchBackgrounds)

@@ -1,7 +1,9 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react'
 
-const Panel =
-  process.env.NODE_ENV === 'production' ? null : lazy(() => import('./panel'))
+export const panelFor = env =>
+  env === 'production' ? null : lazy(() => import('./panel'))
+
+const Panel = panelFor(process.env.NODE_ENV)
 
 export const BackgroundDebugger = ({ enabled = false, initial, children }) => {
   const [mounted, setMounted] = useState(false)

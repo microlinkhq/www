@@ -21,7 +21,7 @@ export const useSilk = settings => {
       depth: false,
       stencil: false
     })
-    if (!container || !canvas || !gl) return undefined
+    if (!container || !gl) return undefined
 
     const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)')
     let reduce = motionQuery?.matches ?? false

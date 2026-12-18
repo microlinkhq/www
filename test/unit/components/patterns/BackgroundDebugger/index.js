@@ -1,12 +1,31 @@
-import React from 'react'
-import { describe, expect, test } from 'vitest'
+import React, { act } from 'react'
+import { describe, expect, test, vi } from 'vitest'
 
-import { BackgroundDebugger } from '../../../../../src/components/patterns/BackgroundDebugger'
 import {
+  BackgroundDebugger,
+  panelFor
+} from '../../../../../src/components/patterns/BackgroundDebugger'
+import {
+  backgroundById,
+  backgroundChoice,
   controlsOf,
-  toProps
+  presetProps,
+  propValue,
+  toProps,
+  usableBackgrounds
 } from '../../../../../src/components/patterns/BackgroundDebugger/controls'
+import Panel, {
+  Boundary,
+  componentOf
+} from '../../../../../src/components/patterns/BackgroundDebugger/panel'
+import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../utils/render-markup'
+
+vi.mock('leva', () => ({
+  Leva: () => null,
+  button: callback => callback,
+  useControls: () => ({ id: 'silk', panelColor: '#fff' })
+}))
 
 describe('BackgroundDebugger', () => {
   test.each([false, true])(
@@ -47,5 +66,147 @@ describe('BackgroundDebugger', () => {
     })
     expect(speed).toMatchObject({ value: 1, min: 0, max: 3, step: 0.1 })
     expect(controlsOf({ prop: { name: 'label', type: 'text' } })).toEqual([])
+  })
+
+  test('a provided color list is kept and an empty one falls back to the palette', () => {
+    const colorsOf = value =>
+      controlsOf({
+        prop: { name: 'colors', type: 'colorArray' },
+        value,
+        palette: ['#111']
+      }).map(([, control]) => control.value)
+    expect(colorsOf(['#abc'])).toEqual(['#abc'])
+    expect(colorsOf([])).toEqual(['#111'])
+  })
+
+  test('a number without a value uses its minimum, then zero', () => {
+    const [[, speed]] = controlsOf({
+      prop: { name: 'speed', type: 'number', min: 0.2, max: 3, step: 0.1 }
+    })
+    const [[, scale]] = controlsOf({
+      prop: { name: 'scale', type: 'number' }
+    })
+    expect(speed.value).toBe(0.2)
+    expect(scale.value).toBe(0)
+  })
+
+  test('a choice keeps its options and a filled text prop keeps its control', () => {
+    expect(
+      controlsOf({
+        prop: {
+          name: 'mode',
+          type: 'select',
+          options: ['a', 'b'],
+          label: 'Mode'
+        },
+        value: 'b'
+      })
+    ).toEqual([['mode', { value: 'b', options: ['a', 'b'], label: 'Mode' }]])
+    expect(
+      controlsOf({ prop: { name: 'label', type: 'text' }, value: 'Hello' })
+    ).toEqual([['label', { value: 'Hello', label: 'label' }]])
+  })
+
+  test('the background pick falls through empty values to the preset id', () => {
+    expect(
+      backgroundChoice({
+        linked: 'aurora',
+        initialId: 'silk',
+        fallbackId: 'beams'
+      })
+    ).toBe('aurora')
+    expect(
+      backgroundChoice({ linked: '', initialId: 'silk', fallbackId: 'beams' })
+    ).toBe('silk')
+    expect(
+      backgroundChoice({ linked: null, initialId: '', fallbackId: 'beams' })
+    ).toBe('beams')
+    expect(backgroundById([{ id: 'a' }, { id: 'b' }], 'b').id).toBe('b')
+    expect(backgroundById([{ id: 'a' }], 'missing').id).toBe('a')
+    expect(presetProps({ id: 'silk', props: { speed: 1 } }, 'silk')).toEqual({
+      speed: 1
+    })
+    expect(presetProps({ id: 'silk', props: { speed: 1 } }, 'beams')).toEqual(
+      {}
+    )
+    expect(presetProps(undefined, 'silk')).toEqual({})
+    expect(propValue({ speed: 0 }, 'speed', 1)).toBe(0)
+    expect(propValue({}, 'speed', 1)).toBe(1)
+    expect(
+      usableBackgrounds([
+        { id: 'silk', component: () => {} },
+        { id: 'css' }
+      ]).map(item => item.id)
+    ).toEqual(['silk'])
+  })
+
+  test('the production bundle has no debugger panel', () => {
+    expect(panelFor('production')).toBeNull()
+    expect(panelFor('development')).not.toBeNull()
+  })
+
+  test('an empty registry leaves the page in place', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    expect(
+      renderMarkup(
+        <Panel>
+          <i>background</i>
+        </Panel>
+      )
+    ).toBe('<i>background</i>')
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining('backgrounds:fetch')
+    )
+    warn.mockRestore()
+  })
+
+  test('each background is loaded once', () => {
+    const load = () => Promise.resolve({ default: () => null })
+    const silk = { id: 'tested-silk', component: load }
+    expect(componentOf(silk)).toBe(componentOf(silk))
+    expect(componentOf({ id: 'tested-beams', component: load })).not.toBe(
+      componentOf(silk)
+    )
+  })
+
+  test('a background that crashes shows its message', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const Boom = () => {
+      throw new Error('bad silk')
+    }
+    const dom = await mountInFakeDom(
+      <Boundary>
+        <Boom />
+      </Boundary>
+    )
+    expect(dom.text()).toContain('bad silk')
+    await dom.unmount()
+    error.mockRestore()
+  })
+
+  test('the panel mounts only after the client enables it', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const off = await mountInFakeDom(
+      <BackgroundDebugger enabled={false}>
+        <i>background</i>
+      </BackgroundDebugger>
+    )
+    expect(off.text()).toBe('background')
+    expect(warn).not.toHaveBeenCalled()
+    await off.unmount()
+
+    warn.mockClear()
+    const on = await mountInFakeDom(
+      <BackgroundDebugger enabled>
+        <i>background</i>
+      </BackgroundDebugger>
+    )
+    await act(async () => {
+      await Promise.resolve()
+    })
+    expect(on.text()).toBe('background')
+    expect(warn).toHaveBeenCalled()
+    await on.unmount()
+    warn.mockRestore()
   })
 })
