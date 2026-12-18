@@ -134,6 +134,24 @@ describe('vercel redirects', () => {
     }
   })
 
+  test('every error code heading has its short link', () => {
+    const markdown = fs.readFileSync(
+      'src/content/docs/api/basics/error-codes.md',
+      'utf8'
+    )
+    const codes = [...markdown.matchAll(/^## ([A-Z0-9]+)$/gm)].map(
+      match => match[1]
+    )
+    expect(codes.length).toBeGreaterThan(0)
+    for (const code of codes) {
+      const source = `/${code.toLowerCase()}`
+      expect(redirectFrom(source)).toEqual({
+        source,
+        destination: `/docs/api/basics/error-codes#${code.toLowerCase()}`
+      })
+    }
+  })
+
   test('/tos and its markdown twin move permanently to /terms', () => {
     expect(redirectFrom('/tos')).toEqual({
       source: '/tos',
