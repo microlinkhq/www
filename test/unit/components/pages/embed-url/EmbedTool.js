@@ -109,6 +109,7 @@ describe('EmbedTool switchers', () => {
         'flex-wrap:wrap'
       )
     }
+    expect(rulesOf(styles, 'role="radio"')).toContain('white-space:nowrap')
   })
 
   test('theme segments cover every theme option', () => {
