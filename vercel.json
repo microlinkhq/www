@@ -297,6 +297,16 @@
       "permanent": true
     },
     {
+      "source": "/logo.md/",
+      "destination": "/brand.md",
+      "permanent": true
+    },
+    {
+      "source": "/logo/:path*.md",
+      "destination": "/brand.md",
+      "permanent": true
+    },
+    {
       "source": "/logo/:path*",
       "destination": "/brand",
       "permanent": true
