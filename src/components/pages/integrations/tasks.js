@@ -3,6 +3,7 @@ import React from 'react'
 import Box from 'components/elements/Box'
 import Container from 'components/elements/Container'
 import Subhead from 'components/elements/Subhead'
+import Text from 'components/elements/Text'
 import { SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 import { Reveal } from './reveal'
@@ -27,6 +28,9 @@ export const Tasks = () => (
         {USE_CASES.length} use cases for the Microlink MCP connector
       </Subhead>
     </Reveal>
+    <Text css={theme({ m: 0, mt: 3, color: 'black60', textAlign: 'center' })}>
+      Click a line to copy it as a prompt.
+    </Text>
     <Box css={theme({ mt: 5, width: '100%' })}>
       <UseCaseList useCases={USE_CASES} />
     </Box>

@@ -10,7 +10,7 @@ import {
 } from 'components/pages/integrations/copy-field'
 import { SETUP_PROMPT } from 'helpers/agent-setup'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
-import { colors, theme } from 'theme'
+import { breakpoints, colors, theme } from 'theme'
 
 const FIRST_OF_SECOND_COLUMN = 51
 
@@ -28,8 +28,10 @@ const List = styled.ol`
     break-inside: avoid;
   }
 
-  > li:nth-child(${FIRST_OF_SECOND_COLUMN}) {
-    break-before: column;
+  @media (min-width: ${breakpoints[1]}) {
+    > li:nth-child(${FIRST_OF_SECOND_COLUMN}) {
+      break-before: column;
+    }
   }
 `
 
@@ -71,6 +73,12 @@ const Row = styled.button`
     opacity: 1;
   }
 
+  @media (hover: none) {
+    > span:last-child {
+      opacity: 1;
+    }
+  }
+
   &:focus-visible {
     outline: none;
     box-shadow: ${focusRing(colors.link)};
@@ -83,7 +91,12 @@ const UseCase = ({ number, text }) => {
   const [copied, copy] = useCopyField({ value: toPrompt(text) })
   return (
     <Box as='li'>
-      <Row type='button' data-copied={copied} onClick={copy}>
+      <Row
+        type='button'
+        aria-label={`${number}. ${text}. Copy prompt`}
+        data-copied={copied}
+        onClick={copy}
+      >
         <Text
           as='span'
           css={theme({

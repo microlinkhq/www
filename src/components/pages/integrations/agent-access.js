@@ -5,7 +5,6 @@ import Button from 'components/elements/Button/Button'
 import Container from 'components/elements/Container'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
-import { Link } from 'components/elements/Link'
 import { SETUP_PROMPT } from 'helpers/agent-setup'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { layout, SECTION_VERTICAL_SPACING, theme } from 'theme'
@@ -73,7 +72,7 @@ export const AgentAccess = () => (
         title='Microlink MCP for your product'
         description='Run the server with your API key to offer the same web tools inside your own agent, script or CI.'
         actions={
-          <Button as={Link} href={MCP_LOCAL_DOCS_PATH}>
+          <Button as='a' href={MCP_LOCAL_DOCS_PATH}>
             Read the docs
           </Button>
         }

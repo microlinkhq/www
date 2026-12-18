@@ -10,7 +10,6 @@ export const useSilk = settings => {
   const canvasRef = useRef(null)
   const wakeRef = useRef(null)
   const settingsRef = useRef(settings)
-  settingsRef.current = settings
 
   useEffect(() => {
     const container = containerRef.current
@@ -24,8 +23,8 @@ export const useSilk = settings => {
     })
     if (!container || !canvas || !gl) return undefined
 
-    const reduce =
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+    const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)')
+    let reduce = motionQuery?.matches ?? false
     const view = { width: 1, height: 1, ratio: 1 }
     const pointer = { x: 0, y: 0, inside: false }
     const waves = []
@@ -128,6 +127,16 @@ export const useSilk = settings => {
       wake()
     }
 
+    const onPointerRelease = event => {
+      if (event.pointerType !== 'mouse') onPointerLeave()
+    }
+
+    const onMotionPreference = () => {
+      reduce = motionQuery.matches
+      pacer.reset()
+      wake()
+    }
+
     const onVisibility = () => {
       pacer.reset()
       wake()
@@ -146,6 +155,11 @@ export const useSilk = settings => {
     window.addEventListener('pointermove', onPointerMove, { passive: true })
     window.addEventListener('pointerdown', onPointerDown, { passive: true })
     document.documentElement.addEventListener('pointerleave', onPointerLeave)
+    window.addEventListener('pointerup', onPointerRelease, { passive: true })
+    window.addEventListener('pointercancel', onPointerRelease, {
+      passive: true
+    })
+    motionQuery?.addEventListener?.('change', onMotionPreference)
     document.addEventListener('visibilitychange', onVisibility)
     resize()
 
@@ -172,6 +186,9 @@ export const useSilk = settings => {
         'pointerleave',
         onPointerLeave
       )
+      window.removeEventListener('pointerup', onPointerRelease)
+      window.removeEventListener('pointercancel', onPointerRelease)
+      motionQuery?.removeEventListener?.('change', onMotionPreference)
       document.removeEventListener('visibilitychange', onVisibility)
       renderer.dispose()
       if (!canvas.isConnected) {
@@ -181,6 +198,7 @@ export const useSilk = settings => {
   }, [])
 
   useEffect(() => {
+    settingsRef.current = settings
     wakeRef.current?.()
   })
 

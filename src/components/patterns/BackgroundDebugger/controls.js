@@ -20,8 +20,11 @@ export const controlsOf = ({ prop, value, palette }) => {
 export const toProps = values =>
   Object.entries(values).reduce((props, [key, value]) => {
     const [name, index] = key.split('__')
-    if (index === undefined) return { ...props, [name]: value }
-    const list = [...(props[name] || [])]
-    list[Number(index)] = value
-    return { ...props, [name]: list }
+    if (index === undefined) {
+      props[name] = value
+    } else {
+      props[name] = props[name] || []
+      props[name][Number(index)] = value
+    }
+    return props
   }, {})

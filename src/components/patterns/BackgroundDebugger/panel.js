@@ -1,5 +1,5 @@
 import { Leva, button, useControls } from 'leva'
-import React, { Suspense, lazy, useEffect, useMemo } from 'react'
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 
 import { gradientStops } from 'theme'
 
@@ -51,7 +51,9 @@ const Lab = ({ initial }) => {
     () => Object.fromEntries(BACKGROUNDS.map(({ id, label }) => [label, id])),
     []
   )
-  const linked = new URLSearchParams(window.location.search).get('bg')
+  const [linked] = useState(() =>
+    new URLSearchParams(window.location.search).get('bg')
+  )
   const { id, panelColor } = useControls({
     id: {
       label: 'background',
