@@ -19,9 +19,7 @@ const ROLE_FIELDS = Object.fromEntries(
   COLOR_ROLES.map(([field, token]) => [token, field])
 )
 
-const roleFieldOf = token => ROLE_FIELDS[token]
-
-const RoleSwatch = ({ token, value, caption, wide }) => (
+const RoleSwatch = ({ token, value, wide }) => (
   <CopyButton
     value={value}
     label={`${token} ${value}`}
@@ -56,12 +54,12 @@ const RoleSwatch = ({ token, value, caption, wide }) => (
       as='span'
       css={theme({ fontSize: 0, color: 'inherit', opacity: 0.7 })}
     >
-      {caption}
+      {ROLE_FIELDS[token]}
     </Text>
   </CopyButton>
 )
 
-export const RoleStrip = ({ tokens, captionOf = roleFieldOf }) => (
+const RoleStrip = ({ tokens }) => (
   <Box
     css={theme({
       display: 'grid',
@@ -73,22 +71,12 @@ export const RoleStrip = ({ tokens, captionOf = roleFieldOf }) => (
     })}
   >
     {Object.entries(tokens).map(([token, value], index) => (
-      <RoleSwatch
-        key={token}
-        token={token}
-        value={value}
-        caption={captionOf(token)}
-        wide={index === 0}
-      />
+      <RoleSwatch key={token} token={token} value={value} wide={index === 0} />
     ))}
   </Box>
 )
 
-const EVEN_SHARE = 1
-
-const usageLabel = usage => (usage === undefined ? '' : ` ${shareOf(usage)}`)
-
-export const PaletteBar = ({ palette }) => (
+const PaletteBar = ({ palette }) => (
   <Box css={theme({ pt: 3 })}>
     <Flex
       aria-hidden
@@ -103,10 +91,7 @@ export const PaletteBar = ({ palette }) => (
       {palette.map(({ hex, usage }) => (
         <Box
           key={hex}
-          style={{
-            background: hex,
-            flex: Math.max(usage ?? EVEN_SHARE, MIN_BAR_SHARE)
-          }}
+          style={{ background: hex, flex: Math.max(usage, MIN_BAR_SHARE) }}
         />
       ))}
     </Flex>
@@ -138,8 +123,7 @@ export const PaletteBar = ({ palette }) => (
               style={{ background: hex }}
             />
             <Mono>
-              {hex}
-              {usageLabel(usage)}
+              {hex} {shareOf(usage)}
             </Mono>
           </CopyButton>
         </li>
