@@ -50,6 +50,13 @@ describe('mediaFiles', () => {
     ])
   })
 
+  test('merges a field into the file it shares, leaving the others alone', () => {
+    const result = { clip: MP4, video: MP3, audio: { ...MP3 } }
+    expect(
+      mediaFiles(result, ['clip', 'video', 'audio']).map(entry => entry.fields)
+    ).toEqual([['clip'], ['video', 'audio']])
+  })
+
   test('keeps different files apart', () => {
     expect(mediaFiles({ video: MP4, audio: MP3 })).toEqual([
       { fields: ['video'], file: MP4, player: 'video' },

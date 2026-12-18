@@ -115,6 +115,9 @@ describe('mediaPrompt', () => {
     expect(mediaPrompt(URL, { ...DEFAULT_VALUES, video: false })).toContain(
       `extract the audio from ${URL}`
     )
+    expect(
+      mediaPrompt(URL, { ...DEFAULT_VALUES, video: false, audio: false })
+    ).toContain(`extract the media from ${URL}`)
   })
 })
 

@@ -37,7 +37,7 @@ const render = intro =>
   )
 
 test('links to the secondary page only when there is one', () => {
-  expect(render({ title: 'T' })).not.toContain('<a ')
+  expect(render({ title: 'T' })).not.toContain('<a')
   expect(render({ title: 'T', secondaryHref: '/docs' })).toContain(
     'href="/docs"'
   )
