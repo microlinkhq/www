@@ -20,61 +20,9 @@ export const TIMINGS_ACCENT = progressiveBand('orange')
 export const HERO = {
   title: 'File conversion API for developers',
   description:
-    'Point the API at a document and get HTML, Markdown or clean text back. PDFs, Word files, spreadsheets and slide decks become content your code can read.',
+    'Point the API at a document and get Markdown, HTML, clean text or a PDF back. PDFs, Word files, spreadsheets and slide decks become content your code can read.',
   cta: 'file-conversion:hero',
-  ctaLabel: 'Get your free API key',
-  editorHeight: 100,
-  examplesLabel: 'Conversion examples',
-  examples: [
-    {
-      label: 'Markdown',
-      mqlCode: {
-        url: 'https://arxiv.org/pdf/1706.03762',
-        data: { markdown: { attr: 'markdown' } },
-        meta: false
-      }
-    },
-    {
-      label: 'HTML',
-      mqlCode: {
-        url: 'https://cdn.microlink.io/file-examples/sample.docx',
-        data: { html: { attr: 'html' } },
-        meta: false
-      }
-    },
-    {
-      label: 'PDF',
-      mqlCode: {
-        url: 'https://cdn.microlink.io/file-examples/sample.xlsx',
-        pdf: true,
-        meta: false
-      }
-    },
-    {
-      label: 'Text',
-      mqlCode: {
-        url: 'https://cdn.microlink.io/file-examples/sample.pptx',
-        data: { text: { attr: 'text' } },
-        meta: false
-      }
-    },
-    {
-      label: 'JSON',
-      mqlCode: {
-        url: 'https://cdn.microlink.io/file-examples/sample.json',
-        data: { json: { attr: 'json' } },
-        meta: false,
-        prerender: false
-      }
-    },
-    {
-      label: 'Screenshot',
-      mqlCode: {
-        url: 'https://cdn.microlink.io/file-examples/sample.pdf',
-        screenshot: true
-      }
-    }
-  ]
+  secondaryHref: '/docs/guides/content-conversion'
 }
 
 export const TIMINGS = {
