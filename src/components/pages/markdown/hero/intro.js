@@ -33,7 +33,8 @@ export const HeroIntro = ({ heroLayout }) => (
       })}
     >
       The Markdown API for apps and AI agents. Web pages, PDFs and Office files,
-      returned as clean Markdown with about 80% fewer tokens than raw HTML.
+      returned as clean Markdown. A page costs about 80% fewer tokens than raw
+      HTML.
     </Caption>
     <Flex
       css={theme({

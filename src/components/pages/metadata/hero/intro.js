@@ -32,8 +32,8 @@ export const HeroIntro = () => (
         textAlign: ['center', 'center', 'center', 'left']
       })}
     >
-      The metadata API for apps and AI agents. Any URL, rendered in a real
-      browser, returned as normalized JSON from Open Graph, JSON-LD and HTML.
+      The metadata API for apps and AI agents. Any URL, returned as normalized
+      JSON from Open Graph, JSON-LD and HTML.
     </Caption>
     <Flex
       css={theme({

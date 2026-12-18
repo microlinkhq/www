@@ -20,7 +20,7 @@ export const TIMINGS_ACCENT = progressiveBand('orange')
 export const HERO = {
   title: 'Readable text API for developers',
   description:
-    'The readable text API for apps and AI agents. Any URL, rendered in a real browser, returned as plain text without navigation, ads or boilerplate.',
+    'The readable text API for apps and AI agents. Any URL, returned as plain text without navigation, ads or boilerplate.',
   cta: 'text:hero',
   secondaryHref: '/docs/api/parameters/text'
 }

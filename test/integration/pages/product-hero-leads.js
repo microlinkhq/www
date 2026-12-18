@@ -10,7 +10,7 @@ const LEADS = [
   ],
   [
     'src/components/pages/markdown/hero/intro.js',
-    'The Markdown API for apps and AI agents. Web pages, PDFs and Office files, returned as clean Markdown with about 80% fewer tokens than raw HTML.'
+    'The Markdown API for apps and AI agents. Web pages, PDFs and Office files, returned as clean Markdown. A page costs about 80% fewer tokens than raw HTML.'
   ],
   [
     'src/components/pages/media/shared.js',
@@ -18,7 +18,7 @@ const LEADS = [
   ],
   [
     'src/components/pages/metadata/hero/intro.js',
-    'The metadata API for apps and AI agents. Any URL, rendered in a real browser, returned as normalized JSON from Open Graph, JSON-LD and HTML.'
+    'The metadata API for apps and AI agents. Any URL, returned as normalized JSON from Open Graph, JSON-LD and HTML.'
   ],
   [
     'src/components/pages/screenshot/hero/intro.js',
@@ -26,7 +26,7 @@ const LEADS = [
   ],
   [
     'src/components/pages/text/shared.js',
-    'The readable text API for apps and AI agents. Any URL, rendered in a real browser, returned as plain text without navigation, ads or boilerplate.'
+    'The readable text API for apps and AI agents. Any URL, returned as plain text without navigation, ads or boilerplate.'
   ],
   [
     'src/pages/link-preview.js',
