@@ -1,13 +1,19 @@
 import React from 'react'
+import { ServerStyleSheet } from 'styled-components'
 import { describe, expect, test, vi } from 'vitest'
 
 import IntegrationsPage, { Head } from '../../../../src/pages/integrations'
+import { Hero } from '../../../../src/components/pages/integrations/hero'
 import { Clients } from '../../../../src/components/pages/integrations/clients'
 import { DEVELOPER_TOOLS } from '../../../../src/components/pages/integrations/developer-tools'
 import { AGENT_CLIENTS } from '../../../../src/helpers/agent-clients'
 import { headingsOf } from '../../../utils/headings'
 import { renderMarkup } from '../../../utils/render-markup'
 
+vi.mock('components/patterns/Caption/Caption', async importOriginal => {
+  const { compileCssProp } = await import('../../../utils/compile-css-prop')
+  return compileCssProp(await importOriginal())
+})
 vi.mock('components/patterns/Layout', () => ({
   default: ({ children }) => children
 }))
@@ -45,6 +51,27 @@ const cardHrefs = markup =>
     .map(([, href]) => href)
 
 const absolute = href => `${SITE_ORIGIN}${href}`
+
+const heroLineRules = () => {
+  const sheet = new ServerStyleSheet()
+  const html = renderMarkup(sheet.collectStyles(<Hero />))
+  const css = sheet.getStyleTags()
+  sheet.seal()
+  const at = html.indexOf('>The MCP connector')
+  const start = html.lastIndexOf('<h2', at)
+  const tag = html.slice(start, html.indexOf('>', start))
+  return tag
+    .match(/class="([^"]+)"/)[1]
+    .split(' ')
+    .flatMap(name =>
+      [
+        ...css.matchAll(
+          new RegExp(`\\.${name}(?![\\w-])([^{]*)\\{([^}]*)\\}`, 'g')
+        )
+      ].map(match => match[2])
+    )
+    .join(' ')
+}
 
 const visibleText = markup =>
   markup
@@ -93,6 +120,7 @@ describe('integrations hub page', () => {
     const heroLine = headings[h1Index + 1]
     expect(heroLine.level).toBe(2)
     expect(heroLine.text).toMatch(/\bMCP connector\b/)
+    expect(heroLineRules()).toMatch(/text-wrap:\s*balance/)
   })
 
   test('the sections run from hero to FAQ in order', () => {
