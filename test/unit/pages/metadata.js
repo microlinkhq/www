@@ -9,6 +9,7 @@ import {
 } from '../../utils/api-requests'
 import { mountInFakeDom } from '../../utils/fake-dom'
 import { renderMarkup } from '../../utils/render-markup'
+import { stripForDisplay } from '../../../src/helpers/browser-address'
 
 vi.mock('components/patterns/Layout', () => ({
   default: ({ children }) => children
@@ -107,7 +108,7 @@ describe('/metadata before the visitor does anything', () => {
   test('never calls the API, however long the page stays open', async () => {
     await page.wait(LONGEST_OLD_DELAY_MS)
     expect(requestedUrls()).toEqual([])
-    expect(`https://${input().value}`).toBe(SAVED.url)
+    expect(input().value).toBe(stripForDisplay(SAVED.url))
     expect(page.text()).toContain(SAVED.title)
     expect(page.text()).toContain(LABEL)
     expect(page.text()).toContain('microlink.io · cached')

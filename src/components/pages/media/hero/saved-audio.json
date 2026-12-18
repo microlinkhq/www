@@ -1,0 +1,25 @@
+{
+  "url": "https://changelog.com/podcast/600",
+  "title": "What even is the modern data stack featuring Benn Stancil (Changelog Interviews #600)",
+  "publisher": "Changelog",
+  "author": null,
+  "image": {
+    "url": "https://snap.fly.dev/podcast/600/img"
+  },
+  "video": {
+    "url": "https://op3.dev/e/https://pscrb.fm/rss/p/https://cdn.changelog.com/uploads/podcast/600/the-changelog-600.mp3",
+    "type": "mp3",
+    "size": 69412908,
+    "duration": 4324,
+    "duration_pretty": "1h",
+    "size_pretty": "69.4 MB"
+  },
+  "audio": {
+    "url": "https://op3.dev/e/https://pscrb.fm/rss/p/https://cdn.changelog.com/uploads/podcast/600/the-changelog-600.mp3",
+    "type": "mp3",
+    "size": 69412908,
+    "duration": 4324,
+    "duration_pretty": "1h",
+    "size_pretty": "69.4 MB"
+  }
+}

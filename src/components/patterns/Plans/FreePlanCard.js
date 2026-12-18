@@ -58,8 +58,8 @@ const FreePlanCard = ({ activePlan, nameAs, tabbed }) => (
         , <Link href='/integrations/sdk'>SDK</Link>
       </PlanCheck>
       <PlanCheck>
-        <Link href='/metadata'>Metadata</Link>, <Link href='/logo'>Logo</Link>,{' '}
-        <Link href='/insights'>Insights</Link>
+        <Link href='/metadata'>Metadata</Link>, <Link href='/brand'>Brand</Link>
+        , <Link href='/insights'>Insights</Link>
       </PlanCheck>
       <PlanCheck>
         <Link href='/markdown'>Markdown</Link>, <Link href='/html'>HTML</Link>,{' '}

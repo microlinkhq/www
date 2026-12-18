@@ -12,6 +12,7 @@ import {
   optionCheckbox,
   setOption
 } from '../../../../../utils/option-toggles'
+import { stripForDisplay } from '../../../../../../src/helpers/browser-address'
 
 vi.mock('helpers/api-fetch', () => ({
   fetchApi: (...args) => globalThis.__fetchApi(...args)
@@ -79,7 +80,7 @@ describe('metadata hero', () => {
     await page.wait(LONGEST_OLD_DELAY_MS)
     expect(requests).toEqual([])
     expect(page.text()).toContain(LABEL)
-    expect(`https://${input().value}`).toBe(SAVED_METADATA.url)
+    expect(input().value).toBe(stripForDisplay(SAVED_METADATA.url))
   })
 
   test('Enter on a new URL asks for the fields the preview shows', async () => {

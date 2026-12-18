@@ -14,7 +14,7 @@ import { OptionToggles } from 'components/patterns/OptionToggles/OptionToggles'
 import { MARKDOWN_TOGGLES, markdownQuery } from './markdown-options'
 import { Viewport } from './viewport'
 import { markdownSnippets, useFetchMarkdown } from './use-fetch-markdown'
-import { useStreamedContent } from './use-streamed-content'
+import { useStreamedContent } from 'components/hook/use-streamed-content'
 
 const DEFAULT_HISTORY = [
   SAVED_EXAMPLE.url,

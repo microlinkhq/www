@@ -1,14 +1,25 @@
 import React from 'react'
 
-import { changelogBannerLabel } from 'helpers/parse-latest-changelog-entry'
+import { ChangelogTag } from 'components/patterns/ChangelogTag'
 
 import ToolbarDesktopGroupedPanel from './ToolbarDesktopGroupedPanel'
 import ToolbarDesktopPanelFooter from './ToolbarDesktopPanelFooter'
 
 const CHANGELOG_PAGE = { label: 'Changelog', href: '/changelog' }
 
-const toChangelogEntry = ({ product, href, description }) => ({
-  label: changelogBannerLabel(product),
+const toChangelogLabel = ({ tag, product }) => (
+  <>
+    {tag && (
+      <>
+        <ChangelogTag>{tag}</ChangelogTag>{' '}
+      </>
+    )}
+    {`${product}:`}
+  </>
+)
+
+const toChangelogEntry = ({ tag, product, href, description }) => ({
+  label: toChangelogLabel({ tag, product }),
   description,
   href,
   eventName: `Changelog: ${product}`

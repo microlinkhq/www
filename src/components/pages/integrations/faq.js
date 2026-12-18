@@ -61,6 +61,23 @@ export const FAQ_ITEMS = [
     )
   },
   {
+    question: 'What is an MCP connector?',
+    text: `An MCP connector links an AI app to an outside service through the Model Context Protocol, an open standard. You add it once by URL, and the AI can then use the tools of that service. The Microlink connector is ${MCP_SERVER_URL}, and its tools read, capture and search the web.`,
+    answer: (
+      <>
+        <div>
+          An MCP connector links an AI app to an outside service through the
+          Model Context Protocol, an open standard. You add it once by URL, and
+          the AI can then use the tools of that service.
+        </div>
+        <div>
+          The Microlink connector is <code>{MCP_SERVER_URL}</code>, and its
+          tools read, capture and search the web.
+        </div>
+      </>
+    )
+  },
+  {
     question: 'Which AI clients are supported?',
     text: 'Any client that connects to a remote MCP server: Claude, ChatGPT, Gemini, Muse, Grok, Perplexity, Mistral, Manus, Hermes, OpenClaw and more. Each one connects the same address, https://mcp.microlink.io. Clients that only run local servers use the @microlink/mcp package instead.',
     answer: (
@@ -254,6 +271,8 @@ export const AgentsFaq = () => (
     title='Product Information'
     css={theme({
       py: SECTION_VERTICAL_SPACING,
+      borderTop: 1,
+      borderTopColor: 'black10',
       borderBottom: 1,
       borderBottomColor: 'black10'
     })}

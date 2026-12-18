@@ -1,59 +1,71 @@
 import React from 'react'
+import styled from 'styled-components'
 
 import Box from 'components/elements/Box'
 import Container from 'components/elements/Container'
-import Subhead from 'components/elements/Subhead'
-import Text from 'components/elements/Text'
-import { Link } from 'components/elements/Link'
-import Caption from 'components/patterns/Caption/Caption'
 import { AGENT_CLIENTS } from 'helpers/agent-clients'
-import { MCP_SERVER_URL, SETUP_PROMPT } from 'helpers/agent-setup'
-import { layout, SECTION_VERTICAL_SPACING, theme } from 'theme'
+import { riseInStagger } from 'helpers/rise-in'
+import { visuallyHiddenCss } from 'helpers/visually-hidden'
+import { SECTION_VERTICAL_SPACING, theme } from 'theme'
 
-import { ClientCard } from './client-card'
+import { ClientCard, ToolCard } from './client-card'
+import { DEVELOPER_TOOLS } from './developer-tools'
+import { HERO_BLOCKS } from './hero'
+
+const Band = styled(Box)`
+  ${theme({
+    bg: 'pinky',
+    py: SECTION_VERTICAL_SPACING,
+    borderTop: 1,
+    borderTopColor: 'black05',
+    borderBottom: 1,
+    borderBottomColor: 'black05'
+  })};
+`
+
+const GRID_MAX_WIDTH = '1200px'
+
+const HiddenTitle = styled.h2(visuallyHiddenCss)
+
+const CARD_COUNT = AGENT_CLIENTS.length + DEVELOPER_TOOLS.length
+const CARD_FIRST_BEAT = HERO_BLOCKS + 1
+
+const Grid = styled(Box)`
+  ${theme({
+    display: 'grid',
+    gridTemplateColumns: [
+      'repeat(2, minmax(0, 1fr))',
+      'repeat(2, minmax(0, 1fr))',
+      'repeat(2, minmax(0, 1fr))',
+      'repeat(4, minmax(0, 1fr))'
+    ],
+    gap: [2, 2, 3, 3],
+    width: '100%'
+  })};
+  ${riseInStagger({ count: CARD_COUNT, start: CARD_FIRST_BEAT })}
+`
 
 export const Clients = () => (
-  <Container
-    as='section'
-    id='clients'
-    css={theme({
-      alignItems: 'center',
-      maxWidth: layout.normal,
-      py: SECTION_VERTICAL_SPACING,
-      px: 4
-    })}
-  >
-    <Subhead>Pick your AI chat</Subhead>
-    <Caption css={theme({ pt: [3, 3, 4, 4], maxWidth: layout.small })}>
-      Each page has the prompt to paste into your AI chat and the steps it
-      follows from there.
-    </Caption>
-    <Box
+  <Band as='section' id='clients' aria-labelledby='clients-title'>
+    <Container
       css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', 'repeat(2, 1fr)'],
-        gap: 3,
-        width: '100%',
-        mt: 5
+        pt: 0,
+        alignItems: 'center',
+        maxWidth: GRID_MAX_WIDTH,
+        px: [3, 3, 4, 4]
       })}
     >
-      {AGENT_CLIENTS.map(client => (
-        <ClientCard key={client.id} client={client} />
-      ))}
-    </Box>
-    <Text
-      css={theme({
-        mt: 5,
-        maxWidth: layout.normal,
-        fontSize: 1,
-        color: 'black60',
-        textAlign: 'center'
-      })}
-    >
-      Another agent? Paste <code>{SETUP_PROMPT}</code> and it works out the
-      rest, or add <code>{MCP_SERVER_URL}</code> as a remote MCP server. Clients
-      that only run local servers use the{' '}
-      <Link href='/docs/api/getting-started/mcp'>@microlink/mcp</Link> package.
-    </Text>
-  </Container>
+      <HiddenTitle id='clients-title'>
+        MCP connectors for Claude, ChatGPT and other AI apps
+      </HiddenTitle>
+      <Grid>
+        {AGENT_CLIENTS.map(client => (
+          <ClientCard key={client.id} client={client} />
+        ))}
+        {DEVELOPER_TOOLS.map(tool => (
+          <ToolCard key={tool.id} tool={tool} />
+        ))}
+      </Grid>
+    </Container>
+  </Band>
 )

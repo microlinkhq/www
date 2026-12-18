@@ -123,13 +123,13 @@ export const PRODUCTS = {
   logo: {
     label: 'Logo',
     icon: Shapes,
-    href: '/logo',
+    href: '/brand',
     description: 'Logos, favicons & brand palettes for any site'
   },
   brand: {
     label: 'Brand',
     icon: PaletteIcon,
-    href: '/docs/api/parameters/brand',
+    href: '/brand',
     description: 'Logo, colors, fonts & design system of any site'
   },
   video: {

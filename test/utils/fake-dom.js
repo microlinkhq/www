@@ -23,6 +23,7 @@ class FakeNode {
     this.parentNode = null
     this.attributes = {}
     this.style = { setProperty () {} }
+    this.listeners = []
   }
 
   pause () {
@@ -105,9 +106,15 @@ class FakeNode {
     delete this.attributes[name]
   }
 
-  addEventListener () {}
+  addEventListener (type, fn) {
+    this.listeners.push([type, fn])
+  }
 
-  removeEventListener () {}
+  removeEventListener (type, fn) {
+    this.listeners = this.listeners.filter(
+      ([name, handler]) => name !== type || handler !== fn
+    )
+  }
 
   querySelector (selector) {
     const matchers = selector.split(',').map(attributeMatcher)
@@ -142,12 +149,21 @@ const createDocument = () => {
   const document = {
     nodeType: 9,
     activeElement: null,
-    addEventListener () {},
-    removeEventListener () {},
+    hidden: false,
+    listeners: [],
+    addEventListener (type, fn) {
+      this.listeners.push([type, fn])
+    },
+    removeEventListener (type, fn) {
+      this.listeners = this.listeners.filter(
+        ([name, handler]) => name !== type || handler !== fn
+      )
+    },
     createElement: name => new FakeNode(name, document),
     createElementNS: (_, name) => new FakeNode(name, document),
     createTextNode: text => new FakeNode('#text', document, text)
   }
+  document.documentElement = new FakeNode('html', document)
   return document
 }
 
@@ -165,8 +181,26 @@ const descendants = node => [
   ...node.childNodes.flatMap(child => descendants(child))
 ]
 
-export const mountInFakeDom = async (element, { window = {} } = {}) => {
+const renderTree = (root, element) =>
+  root.render(
+    createElement(
+      ServerLocation,
+      { url: '/' },
+      createElement(ThemeProvider, { theme }, element)
+    )
+  )
+
+export const mountInFakeDom = async (
+  element,
+  { window = {}, enhance = () => {} } = {}
+) => {
   const document = createDocument()
+  const create = document.createElement
+  document.createElement = name => {
+    const node = create(name)
+    enhance(node)
+    return node
+  }
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
   vi.stubGlobal('document', document)
   vi.stubGlobal('addEventListener', () => {})
@@ -182,20 +216,13 @@ export const mountInFakeDom = async (element, { window = {} } = {}) => {
 
   const container = document.createElement('div')
   const root = createRoot(container)
-  await act(async () =>
-    root.render(
-      createElement(
-        ServerLocation,
-        { url: '/' },
-        createElement(ThemeProvider, { theme }, element)
-      )
-    )
-  )
+  const run = callback => act(async () => callback())
+  const rerender = next => run(() => renderTree(root, next))
+  await rerender(element)
 
   const all = predicate => descendants(container).filter(predicate)
   const byLabel = label =>
     all(node => node.attributes['aria-label'] === label)[0]
-  const run = callback => act(async () => callback())
   const pressMouse = node =>
     run(() => {
       let keepsFocus = false
@@ -239,6 +266,7 @@ export const mountInFakeDom = async (element, { window = {} } = {}) => {
           preventDefault () {}
         })
       ),
+    rerender,
     click: async (node, whileHeld) => {
       if (reactProps(node).disabled) return
       node.clickRuns = (node.clickRuns ?? 0) + 1

@@ -5,6 +5,7 @@ import Caption from 'components/patterns/Caption/Caption'
 import Layout from 'components/patterns/Layout'
 import Flex from 'components/elements/Flex'
 import Markdown from 'components/markdown'
+import { CHANGELOG_COMPONENTS } from 'components/pages/changelog'
 import { layout, theme } from 'theme'
 import React from 'react'
 
@@ -36,9 +37,9 @@ const ChangelogPage = () => {
           We’re constantly improving the platform. See here notable changes in
           our lineup of products & improvements over the time.
         </Caption>
-        <Box css={theme({ pt: [3, null, 4] })}>
+        <Box css={theme({ pt: ['30px', 4, '48px'], pb: 4, width: '100%' })}>
           <Markdown>
-            <Content />
+            <Content components={CHANGELOG_COMPONENTS} />
           </Markdown>
         </Box>
       </Flex>

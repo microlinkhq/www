@@ -30,7 +30,11 @@ describe('dashboard-url', () => {
       expect(productFromPath('/pdf/python')).toBe('pdf')
       expect(productFromPath('/tools/website-to-pdf')).toBe('pdf')
       expect(productFromPath('/metadata')).toBe('metadata')
-      expect(productFromPath('/logo/go')).toBe('metadata')
+      expect(productFromPath('/brand')).toBe('metadata')
+      expect(productFromPath('/tools/design-md')).toBe('metadata')
+      expect(productFromPath('/docs/api/parameters/brand/colors')).toBe(
+        'metadata'
+      )
       expect(productFromPath('/insights')).toBe('metadata')
       expect(productFromPath('/link-preview')).toBe('metadata')
       expect(productFromPath('/embed/providers')).toBe('metadata')

@@ -121,8 +121,16 @@ Product link conventions (for writing entries, not for ordering):
 Each entry follows this format:
 
 ```
-- [Product](link): Description.
+- **Tag** [Product](link): Description.
 ```
+
+Every entry starts with one tag:
+
+- `**New**`: something that did not exist before (feature, parameter, page, integration, release).
+- `**Improved**`: something that existed works better or differently (perf, upgrade, redesign, better resolution).
+- `**Fixed**`: something that was broken now works.
+
+Milestones and thank-you notes carry no tag.
 
 Specific conventions:
 

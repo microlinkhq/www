@@ -5,11 +5,13 @@ import styled from 'styled-components'
 import Text from 'components/elements/Text'
 import { focusRing } from 'components/elements/field-chrome'
 import { whenCopied } from 'helpers/copy-text'
+import { REDUCED_MOTION_MEDIA } from 'helpers/reduced-motion'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { colors, theme, transition } from 'theme'
 
 const COPIED_FEEDBACK_MS = 1500
 const ICON_SIZE = 18
+const ICON_SWAP = '250ms ease-in-out'
 
 const Field = styled.button`
   ${theme({
@@ -21,12 +23,15 @@ const Field = styled.button`
     pl: 3,
     pr: 3,
     py: 3,
-    bg: 'white',
     border: 1,
-    borderColor: 'black20',
     borderRadius: 3,
     textAlign: 'left'
   })};
+  ${({ $highlight }) =>
+    theme({
+      bg: $highlight ? 'pinky' : 'white',
+      borderColor: $highlight ? 'link' : 'black20'
+    })};
   cursor: pointer;
   touch-action: manipulation;
   transition: border-color ${transition.short}, box-shadow ${transition.short};
@@ -41,14 +46,39 @@ const Field = styled.button`
   }
 `
 
-const Action = styled(Text).attrs({ as: 'span' })`
-  ${theme({
-    display: 'inline-flex',
-    alignItems: 'center',
-    flex: 'none',
-    color: 'link'
-  })};
+const IconSwap = styled(Text).attrs({ as: 'span' })`
+  ${theme({ display: 'inline-grid', flex: 'none', color: 'link' })};
+
+  > span {
+    display: flex;
+    grid-area: 1 / 1;
+    transition: opacity ${ICON_SWAP}, filter ${ICON_SWAP},
+      transform ${ICON_SWAP};
+  }
+
+  > [data-active='false'] {
+    opacity: 0;
+    filter: blur(2px);
+    transform: scale(0.25);
+  }
+
+  ${REDUCED_MOTION_MEDIA} {
+    > span {
+      transition: none;
+    }
+  }
 `
+
+export const CopyStatusIcon = ({ copied }) => (
+  <IconSwap aria-hidden='true'>
+    <span data-active={!copied}>
+      <Copy size={ICON_SIZE} />
+    </span>
+    <span data-active={copied}>
+      <Check size={ICON_SIZE} />
+    </span>
+  </IconSwap>
+)
 
 export const useCopyField = ({ value, onCopy }) => {
   const [copied, setCopied] = useState(false)
@@ -64,9 +94,14 @@ export const useCopyField = ({ value, onCopy }) => {
   return [copied, copy]
 }
 
-export const CopyFieldView = ({ label, value, copied, copy }) => (
+export const CopyFieldView = ({ label, value, highlight, copied, copy }) => (
   <>
-    <Field type='button' aria-label={`Copy ${label}`} onClick={copy}>
+    <Field
+      type='button'
+      aria-label={`Copy ${label}`}
+      onClick={copy}
+      $highlight={highlight}
+    >
       <Text
         as='code'
         css={theme({
@@ -80,9 +115,7 @@ export const CopyFieldView = ({ label, value, copied, copy }) => (
       >
         {value}
       </Text>
-      <Action aria-hidden='true'>
-        {copied ? <Check size={ICON_SIZE} /> : <Copy size={ICON_SIZE} />}
-      </Action>
+      <CopyStatusIcon copied={copied} />
     </Field>
     <span role='status' aria-live='polite' css={visuallyHiddenCss}>
       {copied ? `Copied ${label}` : ''}
@@ -90,9 +123,15 @@ export const CopyFieldView = ({ label, value, copied, copy }) => (
   </>
 )
 
-export const CopyField = ({ label, value, onCopy }) => {
+export const CopyField = ({ label, value, highlight, onCopy }) => {
   const [copied, copy] = useCopyField({ value, onCopy })
   return (
-    <CopyFieldView label={label} value={value} copied={copied} copy={copy} />
+    <CopyFieldView
+      label={label}
+      value={value}
+      highlight={highlight}
+      copied={copied}
+      copy={copy}
+    />
   )
 }

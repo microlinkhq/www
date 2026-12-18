@@ -10,36 +10,19 @@ import {
 
 import { Link } from 'components/elements/Link'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { progressiveBand } from 'helpers/progressive-band'
 
 export const ACCENT = colors.violet7
 export const TILE_BG = colors.violet0
 
-export const TIMINGS_ACCENT = `radial-gradient(
-  circle at center right,
-  ${colors.violet9} 0%,
-  ${colors.violet9} 48%,
-  ${colors.violet8} 48%,
-  ${colors.violet8} 52%,
-  ${colors.indigo8} 52%,
-  ${colors.indigo8} 65%,
-  ${colors.violet7} 65%,
-  ${colors.violet7} 79%,
-  ${ACCENT} 79%,
-  ${ACCENT} 100%
-)`
+export const TIMINGS_ACCENT = progressiveBand('violet')
 
 export const HERO = {
   title: 'Rendered HTML API for developers',
   description:
     'Get the HTML a real browser sees, after JavaScript has run. One REST call returns the fully hydrated DOM of any URL, no headless Chrome to operate.',
   cta: 'html:hero',
-  ctaLabel: 'Get your free API key',
-  editorHeight: 100,
-  mqlCode: {
-    url: 'https://vercel.com',
-    data: { html: { attr: 'html' } },
-    meta: false
-  }
+  secondaryHref: '/docs/guides/content-conversion/url-to-html'
 }
 
 export const TIMINGS = {

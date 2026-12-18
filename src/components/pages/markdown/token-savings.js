@@ -3,6 +3,7 @@ import { SECTION_VERTICAL_SPACING, borders, colors, theme } from 'theme'
 import Flex from 'components/elements/Flex'
 import ArrowLink from 'components/patterns/ArrowLink'
 import { Caption, Subhead } from './shared'
+import { progressiveBand } from 'helpers/progressive-band'
 
 export const TokenSavings = () => (
   <section
@@ -12,19 +13,7 @@ export const TokenSavings = () => (
       overflow: 'hidden',
       width: '100%',
       py: SECTION_VERTICAL_SPACING,
-      backgroundImage: `radial-gradient(
-        circle at center right,
-        ${colors.orange9} 0%,
-        ${colors.orange9} 48%,
-        ${colors.orange8} 48%,
-        ${colors.orange8} 52%,
-        ${colors.orange7} 52%,
-        ${colors.orange7} 65%,
-        ${colors.orange6} 65%,
-        ${colors.orange6} 79%,
-        ${colors.orange5} 79%,
-        ${colors.orange5} 100%
-      )`,
+      backgroundImage: progressiveBand('orange'),
       borderTop: `${borders[1]} ${colors.white20}`,
       borderBottom: `${borders[1]} ${colors.white20}`
     })}

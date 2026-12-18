@@ -24,3 +24,36 @@ export const riseInAnimation = (delay = '0ms') => css`
     animation-name: ${fadeIn};
   }
 `
+
+export const RISE_IN_STEP_MS = 45
+
+export const riseInStagger = ({ count, start = 1 }) => css`
+  & > * {
+    animation: ${riseIn} 440ms ${timings.short} backwards;
+  }
+
+  ${Array.from(
+    { length: count },
+    (_, index) => css`
+      & > *:nth-child(${index + 1}) {
+        animation-delay: ${(start + index) * RISE_IN_STEP_MS}ms;
+      }
+    `
+  )}
+
+  ${REDUCED_MOTION_MEDIA} {
+    & > * {
+      animation-name: ${fadeIn};
+    }
+  }
+`
+
+export const riseInOnScroll = css`
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: ${toolbarRiseIn} linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 240px;
+    }
+  }
+`

@@ -132,6 +132,12 @@ describe('OpenAPI document', () => {
     expect(errorCodes).toContain('ERATE')
   })
 
+  test('names a lost browser on the 500 response', () => {
+    expect(spec.paths['/'].get.responses['500'].description).toContain(
+      'EBRWSRFAILED'
+    )
+  })
+
   test('matches the committed file so deploys stay in sync', () => {
     expect(published).toEqual(spec)
   })

@@ -28,6 +28,7 @@ import { TOOLBAR_PRIMARY_HEIGHTS } from 'components/elements/Toolbar'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import styled from 'styled-components'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { progressiveBand } from 'helpers/progressive-band'
 
 export const ACCENT = colors.link
 
@@ -81,19 +82,7 @@ export const HERO_PROOF = [
   `Cached across ${CDN_EDGES} edge locations`
 ]
 
-export const TIMINGS_ACCENT = `radial-gradient(
-  circle at center right,
-  ${colors.blue9} 0%,
-  ${colors.blue9} 48%,
-  ${colors.blue8} 48%,
-  ${colors.blue8} 52%,
-  ${colors.indigo8} 52%,
-  ${colors.indigo8} 65%,
-  ${colors.blue7} 65%,
-  ${colors.blue7} 79%,
-  ${ACCENT} 79%,
-  ${ACCENT} 100%
-)`
+export const TIMINGS_ACCENT = progressiveBand('blue')
 
 export const TIMINGS = {
   title: 'One endpoint,',

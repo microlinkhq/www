@@ -1,0 +1,88 @@
+import React, { useMemo } from 'react'
+import { agentUrlPrompt } from 'helpers/agent-prompt'
+import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
+import { useOptionToggles } from 'components/hook/use-option-toggles'
+import { HeroWindow } from 'components/patterns/BrowserHero/HeroWindow'
+import { BrowserHero } from 'components/patterns/BrowserHero/BrowserHero'
+import { useHeroState } from 'components/patterns/BrowserHero/use-hero-state'
+import { OptionToggles } from 'components/patterns/OptionToggles/OptionToggles'
+import SAVED_BRAND from './saved-brand.json'
+import {
+  BRAND_TOGGLES,
+  DEFAULT_VALUES,
+  brandQuery,
+  selectedGroups
+} from './brand-options'
+import { HERO } from '../shared'
+import { brandSnippets, useFetchBrand } from './use-fetch-brand'
+import { Viewport } from './viewport'
+
+const DEFAULT_HISTORY = [
+  SAVED_BRAND.url,
+  'https://linear.app',
+  'https://vercel.com',
+  'https://www.notion.com'
+]
+
+const SAVED_RESULT = {
+  ...SAVED_BRAND,
+  groups: selectedGroups(DEFAULT_VALUES)
+}
+
+export const Hero = () => {
+  const hero = useHeroState(SAVED_RESULT)
+  const { result, isLoading, nerdStats, request } = hero
+
+  const [options, handleToggle] = useOptionToggles({
+    toggles: BRAND_TOGGLES,
+    product: 'brand',
+    onChange: nextOptions =>
+      fetchBrand(browser.currentUrl, { options: nextOptions })
+  })
+
+  const fetchBrand = useFetchBrand({ ...request, options })
+
+  const browser = useBrowserNavigation({
+    firstUrl: SAVED_BRAND.url,
+    defaultHistory: DEFAULT_HISTORY,
+    load: fetchBrand,
+    hasNerdStats: Boolean(nerdStats?.stats),
+    detailsPending: isLoading
+  })
+
+  const snippets = useMemo(
+    () => brandSnippets(browser.currentUrl, options),
+    [browser.currentUrl, options]
+  )
+  const prompt = agentUrlPrompt('brand', browser.currentUrl)
+  const apiUrl = `https://api.microlink.io?${brandQuery(
+    browser.currentUrl,
+    options
+  )}`
+
+  return (
+    <BrowserHero intro={HERO}>
+      <HeroWindow
+        browser={browser}
+        hero={hero}
+        apiUrl={apiUrl}
+        snippets={snippets}
+        prompt={prompt}
+      >
+        {frame => (
+          <Viewport
+            {...frame}
+            result={result}
+            groups={selectedGroups(options)}
+          />
+        )}
+      </HeroWindow>
+      <OptionToggles
+        label='Brand options'
+        toggles={BRAND_TOGGLES}
+        values={options}
+        onToggle={handleToggle}
+      />
+    </BrowserHero>
+  )
+}

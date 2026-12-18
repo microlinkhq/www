@@ -15,6 +15,7 @@ const MISSING_VALUE_MARK = /(['"`])—\1/g
 
 const TEXT_FROM_OTHER_SITES = new Set([
   'src/components/pages/sharing-debugger/preview/utils.js',
+  'src/components/pages/text/hero/saved-text.json',
   'src/data/google-examples.js'
 ])
 

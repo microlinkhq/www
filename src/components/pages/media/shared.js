@@ -10,44 +10,19 @@ import {
 
 import { Link } from 'components/elements/Link'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { progressiveBand } from 'helpers/progressive-band'
 
 export const ACCENT = colors.grape7
 export const TILE_BG = colors.grape0
 
-export const TIMINGS_ACCENT = `radial-gradient(
-  circle at center right,
-  ${colors.violet9} 0%,
-  ${colors.violet9} 48%,
-  ${colors.grape9} 48%,
-  ${colors.grape9} 52%,
-  ${colors.grape8} 52%,
-  ${colors.grape8} 65%,
-  ${colors.pink7} 65%,
-  ${colors.pink7} 79%,
-  ${ACCENT} 79%,
-  ${ACCENT} 100%
-)`
+export const TIMINGS_ACCENT = progressiveBand('grape')
 
 export const HERO = {
   title: 'Media extraction API for developers',
   description:
     'Find the playable video or audio behind any URL. Microlink resolves the direct file, its dimensions, duration and type, so you can embed, transcribe or process it without scraping player markup.',
   cta: 'media:hero',
-  ctaLabel: 'Get your free API key',
-  editorHeight: 100,
-  examples: [
-    {
-      label: 'Video',
-      mqlCode: {
-        url: 'https://x.com/SpaceX/status/1732824684683784516',
-        video: true
-      }
-    },
-    {
-      label: 'Audio',
-      mqlCode: { url: 'https://changelog.com/podcast/600', audio: true }
-    }
-  ]
+  secondaryHref: '/docs/api/parameters/video'
 }
 
 export const TIMINGS = {
