@@ -87,9 +87,14 @@ describe('brand hero', () => {
     expect(mocks.viewport.groups).toEqual(GROUPS.slice(1))
   })
 
-  test('turning the last group off asks for nothing', async () => {
+  test('turning the last group off hands the empty choice to the fetch', async () => {
     for (const name of GROUPS) await toggle(name, false)
-    expect(mocks.fetchBrand).toHaveBeenCalledTimes(GROUPS.length - 1)
+    expect(mocks.fetchBrand).toHaveBeenCalledTimes(GROUPS.length)
+    expect(mocks.fetchBrand.mock.lastCall[1].options).toEqual(
+      expect.objectContaining(
+        Object.fromEntries(GROUPS.map(name => [name, false]))
+      )
+    )
     expect(mocks.viewport.groups).toEqual([])
   })
 

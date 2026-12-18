@@ -114,10 +114,13 @@ describe('media hero', () => {
     })
   })
 
-  test('turning both kinds off asks for nothing', async () => {
+  test('turning both kinds off hands the empty choice to the fetch', async () => {
     await toggle('video', false)
     await toggle('audio', false)
-    expect(mocks.fetchMedia).toHaveBeenCalledTimes(1)
+    expect(mocks.fetchMedia).toHaveBeenCalledTimes(2)
+    expect(mocks.fetchMedia.mock.lastCall[1].options).toEqual(
+      expect.objectContaining({ video: false, audio: false })
+    )
     expect(mocks.viewport.kinds).toEqual([])
   })
 

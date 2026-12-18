@@ -37,10 +37,8 @@ export const Hero = () => {
   const [options, handleToggle] = useOptionToggles({
     toggles: BRAND_TOGGLES,
     product: 'brand',
-    onChange: nextOptions => {
-      if (selectedGroups(nextOptions).length === 0) return
+    onChange: nextOptions =>
       fetchBrand(browser.currentUrl, { options: nextOptions })
-    }
   })
 
   const fetchBrand = useFetchBrand({ ...request, options })

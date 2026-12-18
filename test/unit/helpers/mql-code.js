@@ -1410,6 +1410,15 @@ const data = await microlink.screenshot('https://github.com')`)
       expect(result.JavaScript).toContain('layout: false')
     })
 
+    test('turns metadata off in the SDK call when asked to', () => {
+      expect(
+        mqlCode(testUrl, { brand: true, meta: false }).JavaScript
+      ).toContain('meta: false')
+      expect(mqlCode(testUrl, { brand: true }).JavaScript).not.toContain(
+        'meta:'
+      )
+    })
+
     test('leaves the screenshot call alone when brand is false', () => {
       const result = mqlCode(testUrl, { brand: false, screenshot: true })
       expect(result.JavaScript).toContain('microlink.screenshot(')

@@ -84,6 +84,29 @@ describe('useFetchBrand', () => {
     expect(state.setIsLoading.mock.calls).toEqual([[true], [false]])
   })
 
+  test('cancels the request in flight when every group is off', async () => {
+    const inFlight = new AbortController()
+    state.abortRef.current = inFlight
+    const noGroups = {
+      ...DEFAULT_VALUES,
+      logo: false,
+      colors: false,
+      typography: false,
+      components: false,
+      layout: false
+    }
+
+    await fetchBrand(URL, { options: noGroups, track: true })
+
+    expect(inFlight.signal.aborted).toBe(true)
+    expect(mocks.fetchApi).not.toHaveBeenCalled()
+    expect(mocks.trackEvent).not.toHaveBeenCalled()
+    expect(state.setIsLoading.mock.calls).toEqual([[false]])
+    expect(state.setError).toHaveBeenLastCalledWith(null)
+    expect(state.setNerdStats).toHaveBeenLastCalledWith(null)
+    expect(state.setResult).not.toHaveBeenCalled()
+  })
+
   test('falls back to the current options', async () => {
     await fetchBrand(URL)
     expect(mocks.fetchApi.mock.calls[0][0]).toBe(

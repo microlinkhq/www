@@ -33,13 +33,11 @@ export const Hero = () => {
   const [options, handleToggle] = useOptionToggles({
     toggles: MEDIA_TOGGLES,
     product: 'media',
-    onChange: nextOptions => {
-      if (selectedKinds(nextOptions).length === 0) return
+    onChange: nextOptions =>
       fetchMedia(browser.currentUrl, {
         options: nextOptions,
         needsResponseDetails: tabNeedsResponse(browser.details.activeTab)
       })
-    }
   })
 
   const fetchMedia = useFetchMedia({ ...request, options })

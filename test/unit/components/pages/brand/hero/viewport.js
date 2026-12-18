@@ -64,6 +64,17 @@ describe('brand viewport', () => {
     )
   })
 
+  test('keeps the read sections and offers a reload for the unread ones', () => {
+    const html = render({ groups: ['logo', 'colors'] })
+    expect(html).toContain('Reload to read the selected groups.')
+    expect(html).toContain('sections:Stripe:colors<')
+
+    expect(render({ groups: ['colors'] })).not.toContain('Reload to read')
+    expect(
+      render({ groups: ['logo', 'colors'], isLoading: true })
+    ).not.toContain('Reload to read')
+  })
+
   test('shows the error modal only with an error', () => {
     expect(render()).not.toContain('modal:')
     expect(render({ error: { message: 'boom' } })).toContain('modal:boom')

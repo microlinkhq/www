@@ -194,7 +194,11 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
   }
 
   if (sdkMethod === 'metadata' || readsDataWithoutSdkMethod(rest)) {
-    return [{ method: 'metadata', binding: 'data', opts: rest }]
+    const opts =
+      meta === false && readsDataWithoutSdkMethod(rest)
+        ? { meta, ...rest }
+        : rest
+    return [{ method: 'metadata', binding: 'data', opts }]
   }
 
   if (rest.screenshot && rest.pdf) {

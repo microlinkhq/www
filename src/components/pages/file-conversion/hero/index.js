@@ -7,6 +7,7 @@ import { tabNeedsResponse } from 'helpers/browser-tabs'
 import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { BrowserHero } from 'components/patterns/BrowserHero/BrowserHero'
+import { cancelRequest } from 'components/patterns/BrowserHero/use-hero-request'
 import { useHeroState } from 'components/patterns/BrowserHero/use-hero-state'
 import {
   CONVERSION_TOGGLES,
@@ -52,11 +53,8 @@ export const Hero = () => {
 
   const showSaved = useCallback(
     url => {
-      abortRef.current?.abort()
+      cancelRequest({ abortRef, setIsLoading, setError, setNerdStats })
       setResult(savedResultOf(url))
-      setError(null)
-      setNerdStats(null)
-      setIsLoading(false)
     },
     [abortRef, setResult, setError, setNerdStats, setIsLoading]
   )

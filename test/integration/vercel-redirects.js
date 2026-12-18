@@ -36,6 +36,7 @@ describe('vercel redirects', () => {
       ['/logo.md', '/brand.md', true],
       ['/logo.md/', '/brand.md', true],
       ['/logo/:path*.md', '/brand.md', true],
+      ['/logo/:path*.md/', '/brand.md', true],
       ['/logo/:path*', '/brand', true],
       ['/logo/:path*/', '/brand', true]
     ])

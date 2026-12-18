@@ -1,10 +1,18 @@
 import { useCallback } from 'react'
 import { mqlCode } from 'helpers/mql-code'
 import { trackEvent } from 'helpers/gtag'
-import { useHeroRequest } from 'components/patterns/BrowserHero/use-hero-request'
+import {
+  cancelRequest,
+  useHeroRequest
+} from 'components/patterns/BrowserHero/use-hero-request'
 import SAVED_VIDEO from './saved-video.json'
 import SAVED_AUDIO from './saved-audio.json'
-import { isDefaultValues, mediaParams, mediaQuery } from './media-options'
+import {
+  isDefaultValues,
+  mediaParams,
+  mediaQuery,
+  selectedKinds
+} from './media-options'
 
 export const SAVED_RESULTS = [SAVED_VIDEO, SAVED_AUDIO]
 
@@ -24,14 +32,15 @@ export const useFetchMedia = ({ setResult, options, ...state }) => {
       url,
       { track, needsResponseDetails, options: requestOptions = options } = {}
     ) => {
+      const cancel = () =>
+        cancelRequest({ abortRef, setIsLoading, setError, setNerdStats })
+      if (selectedKinds(requestOptions).length === 0) return cancel()
+
       const saved = savedResultFor(url, requestOptions, {
         needsResponseDetails
       })
       if (saved) {
-        abortRef.current?.abort()
-        setIsLoading(false)
-        setError(null)
-        setNerdStats(null)
+        cancel()
         setResult(saved)
         return
       }

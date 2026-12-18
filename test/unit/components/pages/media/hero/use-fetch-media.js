@@ -91,6 +91,22 @@ describe('useFetchMedia', () => {
     expect(mocks.trackEvent).not.toHaveBeenCalled()
   })
 
+  test('cancels the request in flight when both kinds are off', async () => {
+    const inFlight = new AbortController()
+    state.abortRef.current = inFlight
+
+    await fetchMedia(URL, {
+      options: { ...DEFAULT_VALUES, video: false, audio: false },
+      track: true
+    })
+
+    expect(inFlight.signal.aborted).toBe(true)
+    expect(mocks.fetchApi).not.toHaveBeenCalled()
+    expect(mocks.trackEvent).not.toHaveBeenCalled()
+    expect(state.setIsLoading.mock.calls).toEqual([[false]])
+    expect(state.setResult).not.toHaveBeenCalled()
+  })
+
   test('a saved url is read live when the response is wanted', async () => {
     await fetchMedia(SAVED.url, { needsResponseDetails: true })
     expect(mocks.fetchApi).toHaveBeenCalledTimes(1)
