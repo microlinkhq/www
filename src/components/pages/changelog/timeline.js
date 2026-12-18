@@ -11,6 +11,8 @@ import { ChangelogTag } from './tag'
 
 const GUTTER_WIDTH = toPx(130)
 const MONTH_HEIGHT = toPx(56)
+const MONTH_MARGIN_TOPS = [0, toPx(33)]
+const MONTH_MARGIN_BOTTOMS = [0, toPx(17)]
 const TAG_TOPS = TOOLBAR_PRIMARY_HEIGHTS.map(
   height => `calc(${height} + ${MONTH_HEIGHT})`
 )
@@ -59,19 +61,24 @@ export const ChangelogMonth = props => (
       top: TOOLBAR_PRIMARY_HEIGHTS,
       zIndex: 1,
       height: MONTH_HEIGHT,
+      mt: MONTH_MARGIN_TOPS,
+      mb: MONTH_MARGIN_BOTTOMS,
       justifyContent: 'center',
       alignItems: ['stretch', 'stretch', 'center'],
       bg: 'white',
       color: 'black'
     }}
-    contentCss={{ '& > h3': { marginTop: 0, marginBottom: 0 } }}
+    contentCss={{
+      flex: ['none', 'none', 1],
+      '& > h3': { marginTop: 0, marginBottom: 0 }
+    }}
   >
     <H3 {...props} />
   </Row>
 )
 
 export const ChangelogList = ({ children }) => (
-  <Box as='ul' css={theme({ m: 0, mb: 4, p: 0, listStyle: 'none' })}>
+  <Box as='ul' css={theme({ m: 0, p: 0, listStyle: 'none' })}>
     {groupByTag(children).map(({ tag, entries }) => (
       <Row
         as='li'
