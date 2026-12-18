@@ -13,6 +13,7 @@ import Caps from 'components/elements/Caps'
 import Flex from 'components/elements/Flex'
 import Input, { URL_FIELD_WIDTH } from 'components/elements/Input/Input'
 import Text from 'components/elements/Text'
+import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 
 import MultiCodeEditor from 'components/patterns/MultiCodeEditor/MultiCodeEditor'
 import { useLocalStorage } from 'components/hook/use-local-storage'
@@ -132,33 +133,6 @@ const Card = styled(Box)`
   border-radius: 12px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
   overflow: hidden;
-`
-
-const Segmented = styled(Flex)`
-  ${theme({ gap: 1, p: 1 })}
-  background: ${colors.black05};
-  border-radius: 10px;
-  width: 100%;
-`
-
-const SegButton = styled(Box).attrs({ as: 'button', type: 'button' })`
-  ${theme({
-    fontFamily: 'sans',
-    fontSize: 0,
-    fontWeight: 'bold',
-    py: 2,
-    borderRadius: '8px',
-    cursor: 'pointer'
-  })}
-  flex: 1 1 0;
-  min-width: 0;
-  border: none;
-  background: ${({ $active }) => ($active ? colors.white : 'transparent')};
-  color: ${({ $active }) => ($active ? colors.black : colors.black60)};
-  box-shadow: ${({ $active }) =>
-    $active ? '0 1px 2px rgba(0, 0, 0, 0.08)' : 'none'};
-  transition: background ${transition.short}, color ${transition.short};
-  touch-action: manipulation;
 `
 
 const SectionHeader = styled(Box).attrs({ as: 'button', type: 'button' })`
@@ -484,21 +458,15 @@ const RangeField = ({ label, value, min, max, step = 1, suffix, onChange }) => {
   )
 }
 
-const SegmentedField = ({ label, options, value, onChange }) => (
+const SegmentedField = ({ label, name = label, options, value, onChange }) => (
   <Box css={theme({ pb: 2 })}>
     {label && <SectionLabel>{label}</SectionLabel>}
-    <Segmented>
-      {options.map(({ id, label }) => (
-        <SegButton
-          key={id}
-          $active={value === id}
-          aria-pressed={value === id}
-          onClick={() => onChange(id)}
-        >
-          {label}
-        </SegButton>
-      ))}
-    </Segmented>
+    <SegmentedControl
+      name={name}
+      options={options.map(({ id, label }) => ({ value: id, label }))}
+      value={value}
+      onChange={onChange}
+    />
   </Box>
 )
 
@@ -700,6 +668,7 @@ const ColorsSection = ({ config, set }) => {
   return (
     <Box>
       <SegmentedField
+        name='Theme'
         options={THEME_OPTIONS}
         value={config.theme}
         onChange={t => set({ theme: t })}

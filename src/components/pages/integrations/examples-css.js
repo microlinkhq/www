@@ -1,5 +1,3 @@
-import { fonts } from 'theme'
-
 export const examplesCss = `
   @keyframes ex-tool-in {
     from { transform: scaleX(1); }
@@ -78,9 +76,8 @@ export const examplesCss = `
   .ex-open:focus-visible {
     opacity: 1;
   }
-  .ex-open:focus-visible,
-  .ex-pill:focus-visible {
-    outline: 2px solid var(--card-accent, var(--pill-accent, rgba(6,125,247,0.9)));
+  .ex-open:focus-visible {
+    outline: 2px solid var(--card-accent, rgba(6,125,247,0.9));
     outline-offset: 2px;
   }
   .ex-ball {
@@ -94,55 +91,13 @@ export const examplesCss = `
     color: var(--card-accent);
     animation: ex-tool-in 0.3s ease forwards;
   }
-  .ex-pill {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 7px 12px;
-    width: 100%;
-    border-radius: 999px;
-    border: 1px solid rgba(0,0,0,0.1);
-    background: white;
-    cursor: pointer;
-    font-family: ${fonts.mono};
-    font-size: 13px;
-    color: rgba(0,0,0,0.55);
-    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
-    user-select: none;
-    appearance: none;
-    outline: none;
-  }
-  .ex-pill:hover {
-    border-color: var(--pill-accent, rgba(0,0,0,0.3));
-    color: var(--pill-accent, rgba(0,0,0,0.8));
-  }
-  .ex-pill[aria-pressed='true'] {
-    border-color: var(--pill-accent, rgba(0,0,0,0.5));
-    color: var(--pill-accent, rgba(0,0,0,0.8));
-    background-color: var(--pill-bg, rgba(0,0,0,0.04));
-  }
-  .ex-pill-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    background-color: var(--pill-accent, rgba(0,0,0,0.3));
-    opacity: 0.4;
-    transition: opacity 0.2s ease;
-  }
-  .ex-pill[aria-pressed='true'] .ex-pill-dot {
-    opacity: 1;
-  }
   @media (prefers-reduced-motion: reduce) {
     .ex-tilt,
     .ex-card,
     .ex-ball,
     .ex-tool,
     .ex-copy,
-    .ex-open,
-    .ex-pill,
-    .ex-pill-dot {
+    .ex-open {
       animation: none !important;
       transition: none !important;
     }

@@ -195,29 +195,6 @@ export const brandMatchFor = host => lookupHost(HOST_BRAND_MAP, host)
 export const monogramOverrideFor = host =>
   lookupHost(HOST_MONOGRAM_OVERRIDES, host)
 
-export const createTablistKeyHandler =
-  ({ items, onSelect, focusTab }) =>
-    (event, index) => {
-      const lastIndex = items.length - 1
-      let nextIndex = null
-
-      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-        nextIndex = index === lastIndex ? 0 : index + 1
-      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-        nextIndex = index === 0 ? lastIndex : index - 1
-      } else if (event.key === 'Home') {
-        nextIndex = 0
-      } else if (event.key === 'End') {
-        nextIndex = lastIndex
-      }
-
-      if (nextIndex === null) return
-      event.preventDefault()
-      const nextId = items[nextIndex].id
-      onSelect(nextId)
-      if (focusTab) focusTab(nextId)
-    }
-
 export const truncateLineCss = {
   whiteSpace: 'nowrap',
   overflow: 'hidden',

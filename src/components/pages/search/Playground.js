@@ -29,7 +29,6 @@ import {
 } from 'helpers/search-landing'
 
 import {
-  createTablistKeyHandler,
   getVerticalExampleOptions,
   getVerticalPreviewResult,
   parseJsonPayload
@@ -38,16 +37,11 @@ import {
 import {
   HeroResultBrand,
   VerticalExampleGrid,
-  VerticalExampleOption,
   VerticalExampleOptionIcon,
   VerticalExamplePanel,
   VerticalPreviewContent,
-  VerticalResultList,
-  VerticalTabButton,
   VerticalExampleShell
 } from './'
-
-import VerticalTablist from './VerticalTablist'
 
 import { HeroResultCard } from './ResultCards'
 
@@ -85,12 +79,58 @@ const SurfaceIcon = ({ icon, size, style }) => {
     : null
 }
 
-const focusElement = id => {
-  const el = typeof document !== 'undefined' && document.getElementById(id)
-  if (!el) return
-  el.focus()
-  el.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-}
+export const verticalTabId = id => `google-vertical-chip-${id}`
+export const VERTICAL_PANEL_ID = 'vertical-example-grid'
+
+export const VERTICAL_OPTIONS = GOOGLE_VERTICALS.map(vertical => {
+  const service = SUPPORTED_GOOGLE_SERVICES.find(({ id }) => id === vertical.id)
+  return {
+    value: vertical.id,
+    label: vertical.name,
+    icon: service && <SurfaceIcon icon={service.icon} size={14} />
+  }
+})
+
+const exampleOptions = (examples, activeIndex) =>
+  examples.map((example, index) => {
+    const isActive = index === activeIndex
+    return {
+      value: index,
+      icon: (
+        <VerticalExampleOptionIcon $active={isActive} aria-hidden='true'>
+          <PenLine />
+        </VerticalExampleOptionIcon>
+      ),
+      label: (
+        <Box css={theme({ minWidth: 0 })}>
+          <Text
+            as='span'
+            css={theme({
+              display: 'block',
+              color: isActive ? 'link' : 'black70',
+              fontSize: [1, 1, 2, 2],
+              fontWeight: 'bold',
+              lineHeight: 1
+            })}
+          >
+            {example.label}
+          </Text>
+          <Text
+            as='span'
+            css={theme({
+              display: 'block',
+              mt: 2,
+              color: 'black70',
+              fontSize: [0, 0, 1, 1],
+              lineHeight: 2
+            })}
+          >
+            {example.description}
+          </Text>
+        </Box>
+      )
+    }
+  })
 
 const PlaygroundExamplesPanel = ({
   activeVerticalService,
@@ -98,8 +138,7 @@ const PlaygroundExamplesPanel = ({
   activeVerticalExample,
   activeVerticalExamples,
   activeVerticalExampleIndex,
-  setActiveVerticalExampleIndex,
-  handleExampleKeyDown
+  setActiveVerticalExampleIndex
 }) => (
   <VerticalExamplePanel
     css={theme({
@@ -165,57 +204,18 @@ const PlaygroundExamplesPanel = ({
         minHeight: 0
       })}
     >
-      <VerticalResultList role='group' aria-label='Example queries'>
-        {activeVerticalExamples.map((example, index) => {
-          const isActive = index === activeVerticalExampleIndex
-
-          return (
-            <Box as='li' key={example.id}>
-              <VerticalExampleOption
-                id={`vertical-example-${example.id}`}
-                type='button'
-                $active={isActive}
-                aria-pressed={isActive}
-                onClick={() => setActiveVerticalExampleIndex(index)}
-                onKeyDown={event => handleExampleKeyDown(event, index)}
-              >
-                <VerticalExampleOptionIcon
-                  $active={isActive}
-                  aria-hidden='true'
-                >
-                  <PenLine />
-                </VerticalExampleOptionIcon>
-                <Box css={theme({ minWidth: 0, pt: 1 })}>
-                  <Text
-                    as='p'
-                    css={theme({
-                      m: 0,
-                      color: isActive ? 'link' : 'black70',
-                      fontSize: [1, 1, 2, 2],
-                      fontWeight: 'bold',
-                      lineHeight: 1
-                    })}
-                  >
-                    {example.label}
-                  </Text>
-                  <Text
-                    as='p'
-                    css={theme({
-                      m: 0,
-                      mt: 2,
-                      color: 'black70',
-                      fontSize: [0, 0, 1, 1],
-                      lineHeight: 2
-                    })}
-                  >
-                    {example.description}
-                  </Text>
-                </Box>
-              </VerticalExampleOption>
-            </Box>
-          )
-        })}
-      </VerticalResultList>
+      <Box css={theme({ py: [3, 3, 4, 4] })}>
+        <SegmentedTabs
+          look='cards'
+          label='Example queries'
+          options={exampleOptions(
+            activeVerticalExamples,
+            activeVerticalExampleIndex
+          )}
+          value={activeVerticalExampleIndex}
+          onChange={setActiveVerticalExampleIndex}
+        />
+      </Box>
     </Flex>
   </VerticalExamplePanel>
 )
@@ -429,31 +429,6 @@ const Playground = () => {
     setActiveVerticalExampleIndex(0)
   }, [activeVerticalId])
 
-  const handleVerticalTabKeyDown = useMemo(
-    () =>
-      createTablistKeyHandler({
-        items: GOOGLE_VERTICALS,
-        onSelect: setActiveVerticalId,
-        focusTab: id => focusElement(`google-vertical-chip-${id}`)
-      }),
-    []
-  )
-
-  const handleExampleKeyDown = useMemo(
-    () =>
-      createTablistKeyHandler({
-        items: activeVerticalExamples,
-        onSelect: id => {
-          const index = activeVerticalExamples.findIndex(
-            example => example.id === id
-          )
-          if (index >= 0) setActiveVerticalExampleIndex(index)
-        },
-        focusTab: id => focusElement(`vertical-example-${id}`)
-      }),
-    [activeVerticalExamples]
-  )
-
   const activeSurfaceLabel = activeVerticalService?.label ?? activeVertical.name
 
   const playgroundStatus = `Showing ${activeSurfaceLabel} example: ${activeVerticalExample.label}`
@@ -473,38 +448,22 @@ const Playground = () => {
         {playgroundStatus}
       </Text>
       <VerticalExampleShell $accentColor={activeVertical.accentColor}>
-        <VerticalTablist aria-label='Supported search surfaces'>
-          {GOOGLE_VERTICALS.map((vertical, index) => {
-            const verticalService = SUPPORTED_GOOGLE_SERVICES.find(
-              service => service.id === vertical.id
-            )
+        <Flex css={theme({ justifyContent: 'center', width: '100%' })}>
+          <SegmentedTabs
+            label='Supported search surfaces'
+            options={VERTICAL_OPTIONS}
+            value={activeVertical.id}
+            onChange={setActiveVerticalId}
+            tabId={verticalTabId}
+            panelId={() => VERTICAL_PANEL_ID}
+          />
+        </Flex>
 
-            return (
-              <VerticalTabButton
-                key={vertical.id}
-                id={`google-vertical-chip-${vertical.id}`}
-                type='button'
-                $active={activeVertical.id === vertical.id}
-                $activeColor={vertical.accentColor}
-                aria-pressed={activeVertical.id === vertical.id}
-                aria-controls='vertical-example-grid'
-                onClick={() => setActiveVerticalId(vertical.id)}
-                onKeyDown={event => handleVerticalTabKeyDown(event, index)}
-              >
-                {verticalService && (
-                  <SurfaceIcon
-                    icon={verticalService.icon}
-                    size={14}
-                    style={{ marginTop: '-1px', marginRight: '2px' }}
-                  />
-                )}
-                {vertical.name}
-              </VerticalTabButton>
-            )
-          })}
-        </VerticalTablist>
-
-        <VerticalExampleGrid id='vertical-example-grid'>
+        <VerticalExampleGrid
+          id={VERTICAL_PANEL_ID}
+          role='tabpanel'
+          aria-labelledby={verticalTabId(activeVertical.id)}
+        >
           <PlaygroundExamplesPanel
             activeVerticalService={activeVerticalService}
             activeSurfaceLabel={activeSurfaceLabel}
@@ -512,7 +471,6 @@ const Playground = () => {
             activeVerticalExamples={activeVerticalExamples}
             activeVerticalExampleIndex={activeVerticalExampleIndex}
             setActiveVerticalExampleIndex={setActiveVerticalExampleIndex}
-            handleExampleKeyDown={handleExampleKeyDown}
           />
           <PlaygroundOutputPanels
             codeExampleLabel={codeExampleLabel}

@@ -2,9 +2,12 @@ import React from 'react'
 import { describe, expect, test } from 'vitest'
 
 import Playground, {
+  VERTICAL_OPTIONS,
   VERTICAL_OUTPUT_TABS,
+  VERTICAL_PANEL_ID,
   outputPanelId,
-  outputTabId
+  outputTabId,
+  verticalTabId
 } from '../../../../../src/components/pages/search/Playground'
 import { renderMarkup } from '../../../../utils/render-markup'
 
@@ -44,5 +47,39 @@ describe('search Playground output tabs', () => {
       )
     )
     expect(html).not.toContain(`id="${outputPanelId('preview')}"`)
+  })
+})
+
+describe('search Playground surfaces and examples', () => {
+  const html = renderMarkup(<Playground />)
+
+  test('pick the search surface through a labelled tablist', () => {
+    expect(html).toMatch(
+      /role="tablist"[^>]*aria-label="Supported search surfaces"|aria-label="Supported search surfaces"[^>]*role="tablist"/
+    )
+    VERTICAL_OPTIONS.forEach(({ value }) => {
+      expect(html).toContain(`id="${verticalTabId(value)}"`)
+    })
+  })
+
+  test('the first surface is selected and labels the examples panel', () => {
+    const [first] = VERTICAL_OPTIONS
+    expect(html).toMatch(
+      new RegExp(`id="${verticalTabId(first.value)}"[^>]*aria-selected="true"`)
+    )
+    expect(html).toMatch(
+      new RegExp(
+        `id="${VERTICAL_PANEL_ID}"[^>]*role="tabpanel"[^>]*aria-labelledby="${verticalTabId(
+          first.value
+        )}"`
+      )
+    )
+  })
+
+  test('pick an example query through a labelled tablist, not pressed buttons', () => {
+    expect(html).toMatch(
+      /role="tablist"[^>]*aria-label="Example queries"|aria-label="Example queries"[^>]*role="tablist"/
+    )
+    expect(html).not.toContain('aria-pressed')
   })
 })

@@ -6,7 +6,10 @@ const OWNER = 'src/components/elements/SegmentedControl/'
 const SWITCHER_ROLE =
   /\brole['"]?\s*[:=,]\s*\{?[^}\n]*?['"`](tablist|radiogroup)['"`]/
 
-const drawsOwnSwitcher = source => SWITCHER_ROLE.test(source)
+const ONE_OF_MANY_PRESSED = /aria-pressed=\{[^}\n]*?[!=]==/
+
+const drawsOwnSwitcher = source =>
+  SWITCHER_ROLE.test(source) || ONE_OF_MANY_PRESSED.test(source)
 
 const filesDrawingOwnSwitcher = () =>
   walk(SRC)
@@ -31,7 +34,11 @@ describe('segmented control usage', () => {
     ["setAttribute('role', 'tablist')", true],
     ["role='tab'", false],
     ["role='radio'", false],
-    ["role='toolbar'", false]
+    ["role='toolbar'", false],
+    ['aria-pressed={value === id}', true],
+    ['aria-pressed={config.border === v}', true],
+    ['aria-pressed={active}', false],
+    ['aria-pressed={!collapsed}', false]
   ])('%s counts as an own switcher: %s', (snippet, expected) => {
     expect(drawsOwnSwitcher(`<Flex ${snippet} />`)).toBe(expected)
   })

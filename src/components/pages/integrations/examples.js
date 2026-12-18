@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react'
 
 import Box from 'components/elements/Box'
+import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 import Container from 'components/elements/Container'
 import Subhead from 'components/elements/Subhead'
 import Caption from 'components/patterns/Caption/Caption'
@@ -10,13 +11,32 @@ import { ExampleCard } from './example-card'
 import { EXAMPLES, TOOLS } from './examples-data'
 import { examplesCss } from './examples-css'
 
+const ALL_TOOLS = 'all'
+
+const ToolDot = ({ accent }) => (
+  <Box
+    as='span'
+    aria-hidden='true'
+    css={theme({ width: '7px', height: '7px', borderRadius: '50%', mr: 1 })}
+    style={{ background: accent }}
+  />
+)
+
+export const TOOL_FILTER_OPTIONS = [
+  { value: ALL_TOOLS, label: 'All' },
+  ...TOOLS.map(({ tool, accent }) => ({
+    value: tool,
+    label: tool,
+    icon: <ToolDot accent={accent} />
+  }))
+]
+
 const ExamplesGrid = () => {
-  const [active, setActive] = useState('all')
-  const toggleTool = tool => setActive(curr => (curr === tool ? 'all' : tool))
+  const [active, setActive] = useState(ALL_TOOLS)
 
   const visible = useMemo(
     () =>
-      active === 'all'
+      active === ALL_TOOLS
         ? EXAMPLES.filter(e => !e.hidden)
         : EXAMPLES.filter(e => e.tool === active),
     [active]
@@ -25,32 +45,14 @@ const ExamplesGrid = () => {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: examplesCss }} />
-      <Box
-        css={theme({
-          display: 'grid',
-          gridTemplateColumns: [
-            'repeat(2, 1fr)',
-            'repeat(3, 1fr)',
-            'repeat(5, 1fr)'
-          ],
-          gap: 2,
-          mt: 4,
-          mb: 2
-        })}
-      >
-        {TOOLS.map(({ tool, accent }) => (
-          <button
-            type='button'
-            key={tool}
-            aria-pressed={active === tool}
-            className='ex-pill'
-            style={{ '--pill-accent': accent, '--pill-bg': `${accent}14` }}
-            onClick={() => toggleTool(tool)}
-          >
-            <span className='ex-pill-dot' />
-            {tool}
-          </button>
-        ))}
+      <Box css={theme({ mt: 4, mb: 2, maxWidth: '100%' })}>
+        <SegmentedControl
+          scrollable
+          name='Filter examples by tool'
+          options={TOOL_FILTER_OPTIONS}
+          value={active}
+          onChange={setActive}
+        />
       </Box>
       <Box
         css={theme({

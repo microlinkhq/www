@@ -1,9 +1,15 @@
 import React, { useState } from 'react'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
+import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 import { theme, shadows } from 'theme'
 
 const LABELS = ['ring', 'hairline', 'small', 'medium', 'large']
+
+const LEVEL_OPTIONS = shadows.map((shadow, index) => ({
+  value: index,
+  label: `${index} · ${LABELS[index]}`
+}))
 
 const ShadowsStory = () => {
   const [level, setLevel] = useState(3)
@@ -18,32 +24,12 @@ const ShadowsStory = () => {
         fontFamily: 'sans'
       })}
     >
-      <Flex css={theme({ gap: 2, flexWrap: 'wrap', justifyContent: 'center' })}>
-        {shadows.map((shadow, index) => (
-          <Box
-            as='button'
-            type='button'
-            key={shadow}
-            aria-pressed={level === index}
-            onClick={() => setLevel(index)}
-            css={theme({
-              cursor: 'pointer',
-              px: 3,
-              py: 2,
-              borderRadius: 4,
-              border: 1,
-              borderColor: level === index ? 'black' : 'gray3',
-              bg: level === index ? 'black' : 'white',
-              color: level === index ? 'white' : 'gray7',
-              fontFamily: 'sans',
-              fontSize: 0,
-              fontWeight: 'bold'
-            })}
-          >
-            {index} · {LABELS[index]}
-          </Box>
-        ))}
-      </Flex>
+      <SegmentedControl
+        name='Shadow level'
+        options={LEVEL_OPTIONS}
+        value={level}
+        onChange={setLevel}
+      />
 
       <Flex
         css={theme({

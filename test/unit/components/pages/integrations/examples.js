@@ -17,6 +17,8 @@ import { renderMarkup } from '../../../../utils/render-markup'
 vi.mock('components/elements/Codecopy', () => ({ default: () => null }))
 vi.mock('components/elements/Input/InputIcon', () => ({ default: () => null }))
 
+const NO_MOTION = { window: { matchMedia: () => ({ matches: false }) } }
+
 const promptsIn = markup => {
   const text = markup.replace(/&#x27;/g, "'")
   return EXAMPLES.filter(example => text.includes(`“${example.prompt}”`)).map(
@@ -27,12 +29,14 @@ const promptsIn = markup => {
 const promptsOf = predicate =>
   EXAMPLES.filter(predicate).map(example => example.prompt)
 
-const pill = (dom, tool) =>
-  dom.all(node => node.nodeName === 'BUTTON' && node.textContent === tool)[0]
+const option = (dom, label) =>
+  dom.all(
+    node => node.attributes.role === 'radio' && node.textContent === label
+  )[0]
 
-const pressedTools = dom =>
+const checkedOptions = dom =>
   dom
-    .all(node => node.attributes['aria-pressed'] === 'true')
+    .all(node => node.attributes['aria-checked'] === 'true')
     .map(node => node.textContent)
 
 describe('agents examples', () => {
@@ -46,12 +50,18 @@ describe('agents examples', () => {
     )
   })
 
-  test('a tool pill filters to that tool, hidden examples included, and toggles back', async () => {
-    const dom = await mountInFakeDom(<Examples />)
-    expect(pressedTools(dom)).toEqual([])
+  test('the tool filter is a labelled radio group that starts on All', () => {
+    expect(renderMarkup(<Examples />)).toMatch(
+      /role="radiogroup"[^>]*aria-label="Filter examples by tool"|aria-label="Filter examples by tool"[^>]*role="radiogroup"/
+    )
+  })
 
-    await dom.click(pill(dom, 'screenshot'))
-    expect(pressedTools(dom)).toEqual(['screenshot'])
+  test('a tool filters to that tool, hidden examples included, and All goes back', async () => {
+    const dom = await mountInFakeDom(<Examples />, NO_MOTION)
+    expect(checkedOptions(dom)).toEqual(['All'])
+
+    await dom.click(option(dom, 'screenshot'))
+    expect(checkedOptions(dom)).toEqual(['screenshot'])
     expect(promptsIn(dom.text())).toEqual(
       promptsOf(example => example.tool === 'screenshot')
     )
@@ -59,11 +69,11 @@ describe('agents examples', () => {
       EXAMPLES.some(example => example.tool === 'screenshot' && example.hidden)
     ).toBe(true)
 
-    await dom.click(pill(dom, 'pdf'))
-    expect(pressedTools(dom)).toEqual(['pdf'])
+    await dom.click(option(dom, 'pdf'))
+    expect(checkedOptions(dom)).toEqual(['pdf'])
 
-    await dom.click(pill(dom, 'pdf'))
-    expect(pressedTools(dom)).toEqual([])
+    await dom.click(option(dom, 'All'))
+    expect(checkedOptions(dom)).toEqual(['All'])
     expect(promptsIn(dom.text())).toEqual(promptsOf(example => !example.hidden))
   })
 
@@ -75,17 +85,17 @@ describe('agents examples', () => {
     })
   })
 
-  test('every example names a tool that has a pill', () => {
+  test('every example names a tool that has a filter option', () => {
     const tools = TOOLS.map(({ tool }) => tool)
     EXAMPLES.forEach(({ prompt, tool }) =>
       expect(tools, prompt).toContain(tool)
     )
   })
 
-  test('every tool has its own unpressed pill and every wide example has a grid rule', async () => {
-    const dom = await mountInFakeDom(<Examples />)
+  test('every tool has its own unchecked option and every wide example has a grid rule', async () => {
+    const dom = await mountInFakeDom(<Examples />, NO_MOTION)
     TOOLS.forEach(({ tool }) =>
-      expect(pill(dom, tool)?.attributes['aria-pressed'], tool).toBe('false')
+      expect(option(dom, tool)?.attributes['aria-checked'], tool).toBe('false')
     )
     const markup = renderMarkup(<Examples />)
     const spans = [...new Set(EXAMPLES.flatMap(example => example.span ?? []))]
@@ -103,11 +113,6 @@ describe('agents examples', () => {
     expect(examplesCss).toMatch(
       /\.ex-open \{[^}]*min-width: 24px;[^}]*min-height: 24px;/
     )
-  })
-
-  test('a pressed pill has its own look', () => {
-    expect(examplesCss).toMatch(/\.ex-pill\[aria-pressed='true'\] \{/)
-    expect(examplesCss).not.toMatch(/\.ex-pill\.active/)
   })
 
   test('only a mouse pointer tilts a card', async () => {
