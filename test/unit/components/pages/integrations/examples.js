@@ -13,6 +13,7 @@ import {
 import { Examples } from '../../../../../src/components/pages/integrations/examples'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../utils/render-markup'
+import { renderStyles } from '../../../../utils/render-styles'
 
 vi.mock('components/elements/Codecopy', () => ({ default: () => null }))
 vi.mock('components/elements/Input/InputIcon', () => ({ default: () => null }))
@@ -54,6 +55,21 @@ describe('agents examples', () => {
     expect(renderMarkup(<Examples />)).toMatch(
       /role="radiogroup"[^>]*aria-label="Filter examples by tool"|aria-label="Filter examples by tool"[^>]*role="radiogroup"/
     )
+  })
+
+  test('the tool filter wraps so every tool is on screen', () => {
+    const { html, css } = renderStyles(<Examples />)
+    const rulesOf = role => {
+      const [element] = html.match(new RegExp(`<\\w+[^>]*role="${role}"[^>]*>`))
+      const [, classNames] = element.match(/class="([^"]*)"/)
+      return classNames
+        .split(' ')
+        .map(name => css.match(new RegExp(`\\.${name}\\{[^}]*\\}`))?.[0])
+        .join('')
+    }
+
+    expect(rulesOf('radiogroup')).toContain('flex-wrap:wrap')
+    expect(rulesOf('radio')).toContain('white-space:nowrap')
   })
 
   test('a tool filters to that tool, hidden examples included, and All goes back', async () => {

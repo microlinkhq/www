@@ -45,9 +45,9 @@ const ExamplesGrid = () => {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: examplesCss }} />
-      <Box css={theme({ mt: 4, mb: 2, maxWidth: '100%' })}>
+      <Box css={theme({ mt: 4, mb: 2 })}>
         <SegmentedControl
-          scrollable
+          wrap
           name='Filter examples by tool'
           options={TOOL_FILTER_OPTIONS}
           value={active}
