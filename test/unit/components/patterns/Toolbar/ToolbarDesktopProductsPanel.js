@@ -14,7 +14,8 @@ describe('toolbar products panel', () => {
       <ToolbarDesktopProductsPanel
         section={products()}
         latestChangelogEntry={{
-          product: 'screenshot',
+          tag: 'Fixed',
+          product: 'Microlink API',
           href: '/changelog/screenshot',
           description: 'Faster captures'
         }}
@@ -22,7 +23,8 @@ describe('toolbar products panel', () => {
       />
     )
 
-    expect(html).toContain('New(screenshot):')
+    expect(html).toMatch(/<strong[^>]*>Fixed<\/strong> api:/)
+    expect(html).not.toContain('New')
     expect(html).toContain('Faster captures')
     expect(html).toContain('Changelog')
   })

@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { ChangelogTag } from './tag'
+import { ChangelogTag } from 'components/patterns/ChangelogTag'
 
 const splitTag = entry => {
   const [first, ...rest] = React.Children.toArray(entry.props.children)

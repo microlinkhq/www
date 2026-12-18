@@ -8,6 +8,7 @@ export const useChangelogLatest = () => {
         mdx(fields: { slug: { eq: "/fragments/changelog/" } }) {
           fields {
             latestEntry {
+              tag
               product
               description
               href

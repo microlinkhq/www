@@ -5,7 +5,7 @@ import { describe, expect, test } from 'vitest'
 
 import { renderMarkup } from '../../../../utils/render-markup'
 import { CHANGELOG_COMPONENTS } from '../../../../../src/components/pages/changelog'
-import { CHANGELOG_TAGS } from '../../../../../src/components/pages/changelog/tag'
+import { CHANGELOG_TAGS } from '../../../../../src/components/patterns/ChangelogTag'
 import { groupByTag } from '../../../../../src/components/pages/changelog/group-by-tag'
 import { withBrandLogos } from '../../../../../src/components/patterns/BrandName'
 import { CHANGELOG_BRANDS } from '../../../../../src/components/patterns/BrandName/changelog-brands'

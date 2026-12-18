@@ -7,7 +7,7 @@ import { TOOLBAR_PRIMARY_HEIGHTS } from 'components/elements/Toolbar'
 import { H3, Ul } from 'components/markdown'
 
 import { groupByTag } from './group-by-tag'
-import { ChangelogTag } from './tag'
+import { ChangelogTag } from 'components/patterns/ChangelogTag'
 
 const GUTTER_WIDTH = toPx(130)
 const MONTH_HEIGHT = toPx(56)

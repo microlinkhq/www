@@ -5,7 +5,7 @@ import { MarkdownLink } from 'components/markdown/MarkdownLink'
 import { withBrandLogos } from 'components/patterns/BrandName'
 import { CHANGELOG_BRANDS } from 'components/patterns/BrandName/changelog-brands'
 
-import { ChangelogTag } from './tag'
+import { ChangelogTag } from 'components/patterns/ChangelogTag'
 import { ChangelogList, ChangelogMonth } from './timeline'
 
 const withLogos = children =>

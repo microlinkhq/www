@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import {
-  changelogBannerLabel,
+  changelogBannerScope,
   parseLatestChangelogEntry
 } from '../../../src/helpers/parse-latest-changelog-entry'
 
@@ -29,13 +29,13 @@ test('falls back to the product href when the description has no link', () => {
   })
 })
 
-test('formats the toolbar banner label with a short scope', () => {
-  expect(changelogBannerLabel('Microlink')).toBe('New:')
-  expect(changelogBannerLabel('Microlink Blog')).toBe('New(blog):')
-  expect(changelogBannerLabel('Microlink API')).toBe('New(api):')
-  expect(changelogBannerLabel('Browserless v13.9')).toBe('New(browserless):')
-  expect(changelogBannerLabel('Metascraper v5.57')).toBe('New(metascraper):')
-  expect(changelogBannerLabel('unavatar.io')).toBe('New(unavatar):')
+test('scopes the banner by product', () => {
+  expect(changelogBannerScope('Microlink')).toBeNull()
+  expect(changelogBannerScope('Microlink Blog')).toBe('blog')
+  expect(changelogBannerScope('Microlink API')).toBe('api')
+  expect(changelogBannerScope('Browserless v13.9')).toBe('browserless')
+  expect(changelogBannerScope('Metascraper v5.57')).toBe('metascraper')
+  expect(changelogBannerScope('unavatar.io')).toBe('unavatar')
 })
 
 test('returns null when no entry is present', () => {
@@ -48,6 +48,11 @@ describe('tagged changelog entries', () => {
   test('reads the product and description past the tag', () => {
     expect(
       parseLatestChangelogEntry('- **Fixed** [Microlink API](/docs): Done.')
-    ).toEqual({ product: 'Microlink API', description: 'Done.', href: '/docs' })
+    ).toEqual({
+      tag: 'Fixed',
+      product: 'Microlink API',
+      description: 'Done.',
+      href: '/docs'
+    })
   })
 })
