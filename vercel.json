@@ -780,6 +780,11 @@
       "destination": "/link-preview"
     },
     {
+      "source": "/rss",
+      "destination": "/rss.xml",
+      "permanent": true
+    },
+    {
       "source": "/scraping",
       "destination": "/docs/sdk/methods/extract"
     },
