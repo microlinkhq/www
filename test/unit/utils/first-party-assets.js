@@ -12,6 +12,16 @@ test('collects every asset url of a brand, wherever it is nested', () => {
   expect(brandAssetUrls(brand)).toEqual(['icon', 'font', 'favicon'])
 })
 
+test('collects the urls a css value loads', () => {
+  const brand = {
+    components: {
+      button: { background: 'url("double"), URL( \'single\' )', radius: 4 },
+      card: { background: 'linear-gradient(red, blue), url(bare)' }
+    }
+  }
+  expect(brandAssetUrls(brand)).toEqual(['double', 'single', 'bare'])
+})
+
 test('reports the urls served by someone else', () => {
   const thirdParty = [
     'https://vercel.com/static/bimi.svg',

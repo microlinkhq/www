@@ -1,15 +1,19 @@
 const OWN_ASSET_ORIGIN = 'https://cdn.microlink.io/'
 const INLINE_ASSET = 'data:'
+const CSS_URL_REFERENCE = /url\(\s*["']?([^"')]+)/gi
 
 const isFirstParty = url =>
   url.startsWith(OWN_ASSET_ORIGIN) || url.startsWith(INLINE_ASSET)
 
+const cssUrls = value =>
+  Array.from(value.matchAll(CSS_URL_REFERENCE), ([, url]) => url)
+
 export const brandAssetUrls = node => {
-  if (!node || typeof node !== 'object') return []
-  return Object.entries(node).flatMap(([key, value]) => {
-    if (key !== 'url') return brandAssetUrls(value)
-    return value ? [value] : []
-  })
+  if (typeof node === 'string') return cssUrls(node)
+  if (!node) return []
+  return Object.entries(node).flatMap(([key, value]) =>
+    key === 'url' && value ? [value] : brandAssetUrls(value)
+  )
 }
 
 export const thirdPartyUrls = urls => urls.filter(url => !isFirstParty(url))
