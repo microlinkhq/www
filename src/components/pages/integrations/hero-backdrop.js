@@ -2,10 +2,12 @@ import React from 'react'
 import styled from 'styled-components'
 
 import Box from 'components/elements/Box'
-import { Aurora } from 'components/patterns/Aurora'
-import { gradientStops, layout, theme } from 'theme'
+import { BackgroundDebugger } from 'components/patterns/BackgroundDebugger'
+import { Silk } from 'components/patterns/Silk'
+import { layout, theme } from 'theme'
 
-const BRAND_STOPS = gradientStops.map(([, color]) => color)
+const SILK_PURPLE = '#5227ff'
+const DEBUG_BACKGROUND = false
 
 const Panel = styled(Box)`
   ${theme({
@@ -23,7 +25,7 @@ const Panel = styled(Box)`
   isolation: isolate;
 `
 
-const Backdrop = styled(Aurora)`
+const Backdrop = styled(Silk)`
   ${theme({ position: 'absolute', width: '100%', height: '100%' })};
   top: 0;
   left: 0;
@@ -32,16 +34,12 @@ const Backdrop = styled(Aurora)`
 
 export const HeroBackdrop = ({ children, ...props }) => (
   <Panel {...props}>
-    <Backdrop
-      lightMode
-      colorStops={BRAND_STOPS}
-      direction='bottom'
-      layers={3}
-      height={0.55}
-      blend={0.6}
-      speed={0.6}
-      dpr={1}
-    />
+    <BackgroundDebugger
+      enabled={DEBUG_BACKGROUND}
+      initial={{ id: 'silk', props: { color: SILK_PURPLE } }}
+    >
+      <Backdrop color={SILK_PURPLE} dpr={1} />
+    </BackgroundDebugger>
     {children}
   </Panel>
 )

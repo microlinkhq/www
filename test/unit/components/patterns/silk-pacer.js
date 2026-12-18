@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'vitest'
 
-import { createPacer } from '../../../../src/components/patterns/Aurora/pacer'
+import { createPacer } from '../../../../src/components/patterns/Silk/pacer'
 
 const drawnFrames = (pacer, hz) =>
   Array.from({ length: hz }, (_, index) =>
     pacer.step(1000 + (index * 1000) / hz)
   ).filter(step => step !== null).length
 
-describe('aurora frame pacing', () => {
+describe('silk frame pacing', () => {
   test.each([60, 120])('draws about 30 frames a second at %s Hz', hz => {
     expect(drawnFrames(createPacer(), hz)).toBe(30)
   })

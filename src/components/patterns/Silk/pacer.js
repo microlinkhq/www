@@ -1,4 +1,4 @@
-import { clamp } from './color'
+import { clamp } from './math'
 
 const FRAME_MS = 1000 / 31
 const FIRST_STEP_SECONDS = 1 / 60

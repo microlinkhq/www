@@ -21,3 +21,5 @@ static/logo.svg
 src/components/pages/editor/monaco-dts.js
 static/user-agents.json
 pnpm-lock.yaml
+.background-lab/*
+!.background-lab/.gitkeep

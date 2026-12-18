@@ -1,4 +1,4 @@
-import { FRAGMENT, VERTEX } from './shaders'
+import { VERTEX } from './shaders'
 
 const compile = (gl, type, source) => {
   const shader = gl.createShader(type)
@@ -10,9 +10,9 @@ const compile = (gl, type, source) => {
   return null
 }
 
-export const link = gl => {
+export const link = (gl, fragmentSource) => {
   const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX)
-  const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT)
+  const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource)
   const program = gl.createProgram()
   if (!vertex || !fragment || !program) return null
   gl.attachShader(program, vertex)
@@ -30,7 +30,7 @@ export const link = gl => {
   for (let i = 0; i < count; i++) {
     const info = gl.getActiveUniform(program, i)
     if (info) {
-      uniforms[info.name.replace('[0]', '')] = gl.getUniformLocation(
+      uniforms[info.name.replace(/\[0\]$/, '')] = gl.getUniformLocation(
         program,
         info.name
       )

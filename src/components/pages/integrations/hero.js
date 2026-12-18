@@ -16,6 +16,10 @@ const Content = styled(Flex)`
   ${riseInStagger({ count: HERO_BLOCKS })}
 `
 
+const Accent = styled(Heading)`
+  ${theme({ fontSize: 'inherit' })}
+`
+
 export const Hero = () => (
   <Content
     as='section'
@@ -27,13 +31,14 @@ export const Hero = () => (
     })}
   >
     <Heading
+      variant={null}
       css={theme({
         mt: [3, 3, 0, 0],
         maxWidth: layout.normal,
         textAlign: 'center'
       })}
     >
-      The MCP connector for the live web
+      The MCP connector for <Accent forwardedAs='span'>the live web</Accent>
     </Heading>
     <Caption
       forwardedAs='h2'
