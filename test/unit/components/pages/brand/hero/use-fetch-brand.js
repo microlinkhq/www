@@ -144,14 +144,17 @@ describe('useFetchBrand', () => {
     expect(state.setResult).not.toHaveBeenCalled()
   })
 
-  test('an unreadable body is not blamed on the page', async () => {
-    mocks.fetchApi = async () => answer(null)
-    await fetchBrand(URL)
-    expect(state.setError.mock.lastCall[0].message).toBe(
-      'The response could not be read. Try again.'
-    )
-    expect(state.setResult).not.toHaveBeenCalled()
-  })
+  test.each([null, {}])(
+    'an unreadable body %o is not blamed on the page',
+    async json => {
+      mocks.fetchApi = async () => answer(json)
+      await fetchBrand(URL)
+      expect(state.setError.mock.lastCall[0].message).toBe(
+        'The response could not be read. Try again.'
+      )
+      expect(state.setResult).not.toHaveBeenCalled()
+    }
+  )
 
   test('a network failure is shown', async () => {
     mocks.fetchApi = async () => {

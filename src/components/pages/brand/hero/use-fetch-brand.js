@@ -46,9 +46,9 @@ export const useFetchBrand = ({
           return
         }
 
-        if (!json) throw new Error(UNREADABLE_MESSAGE)
+        if (!json?.data) throw new Error(UNREADABLE_MESSAGE)
 
-        const brand = json.data?.brand
+        const { brand } = json.data
         if (!brand) {
           setError(normalizeApiError(NO_BRAND_ERROR, res))
           return

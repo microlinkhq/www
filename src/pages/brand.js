@@ -56,7 +56,7 @@ const FEATURES = [
   {
     title: 'CSS Variables',
     description:
-      'Custom properties that set a color, a length or a font come back by name, with colors in hex, so your tokens map across.'
+      'Up to 100 custom properties that set a color, a length or a font come back by name, with colors in hex, so your tokens map across.'
   },
   {
     title: 'Never Guessed',

@@ -55,6 +55,15 @@ describe('brand viewport', () => {
     expect(html).not.toContain('sections:')
   })
 
+  test('offers a reload when no selected group was read', () => {
+    const html = render({ groups: ['logo'] })
+    expect(html).toContain('Reload to read the selected groups.')
+    expect(html).not.toContain('sections:')
+    expect(render({ groups: ['logo'], isLoading: true })).toContain(
+      'sections:Stripe:<'
+    )
+  })
+
   test('shows the error modal only with an error', () => {
     expect(render()).not.toContain('modal:')
     expect(render({ error: { message: 'boom' } })).toContain('modal:boom')

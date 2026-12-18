@@ -13,7 +13,10 @@ import { brandNameOf } from 'helpers/design-md-tokens'
 
 const VIEWPORT_HEIGHT = ['440px', '480px', '520px', '560px']
 
-const EmptyGroups = () => (
+const NO_GROUP_NOTICE = 'Turn on at least one group to read the design.'
+const UNREAD_NOTICE = 'Reload to read the selected groups.'
+
+const Notice = ({ children }) => (
   <Flex
     css={theme({
       height: '100%',
@@ -23,9 +26,7 @@ const EmptyGroups = () => (
       px: 4
     })}
   >
-    <Text css={theme({ color: 'black60' })}>
-      Turn on at least one group to read the design.
-    </Text>
+    <Text css={theme({ color: 'black60' })}>{children}</Text>
   </Flex>
 )
 
@@ -43,6 +44,10 @@ export const Viewport = ({
   const errorModalRef = useRef(null)
   const [ClipboardComponent, toClipboard] = useClipboard()
   useErrorModalFocus({ error, setError, errorModalRef })
+  const readGroups = groups.filter(group => result.groups.includes(group))
+  const notice =
+    (groups.length === 0 && NO_GROUP_NOTICE) ||
+    (readGroups.length === 0 && !isLoading && UNREAD_NOTICE)
 
   return (
     <Box css={theme({ position: 'relative', zIndex: 1, bg: 'white' })}>
@@ -59,15 +64,15 @@ export const Viewport = ({
           textAlign: 'left'
         })}
       >
-        {groups.length === 0
+        {notice
           ? (
-            <EmptyGroups />
+            <Notice>{notice}</Notice>
             )
           : (
             <BrandSections
               brand={result.brand}
               name={brandNameOf(result.url)}
-              groups={groups.filter(group => result.groups.includes(group))}
+              groups={readGroups}
               onCopy={copiedToast(toClipboard)}
             />
             )}
