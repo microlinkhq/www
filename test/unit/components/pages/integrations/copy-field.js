@@ -7,9 +7,24 @@ import {
   useCopyField
 } from '../../../../../src/components/pages/integrations/copy-field'
 import { createHeadlessRoot } from '../../../../utils/headless-root'
+import { ServerStyleSheet } from 'styled-components'
+
 import { renderMarkup } from '../../../../utils/render-markup'
 
+const cssOf = element => {
+  const sheet = new ServerStyleSheet()
+  renderMarkup(sheet.collectStyles(element))
+  const css = sheet.getStyleTags()
+  sheet.seal()
+  return css
+}
+
 const COPIED_FEEDBACK_MS = 1500
+
+const shownIcon = html =>
+  [...html.matchAll(/data-active="true"><svg[^>]*?lucide-(copy|check)/g)]
+    .map(([, name]) => name)
+    .join()
 
 describe('integrations copy field', () => {
   test('the whole field is one button that names what it copies', () => {
@@ -20,8 +35,7 @@ describe('integrations copy field', () => {
     expect(html).toContain('type="button"')
     expect(html).toContain('aria-label="Copy Microlink setup prompt"')
     expect(html).toContain('>Set up Microlink</code>')
-    expect(html).toContain('lucide-copy')
-    expect(html).not.toContain('lucide-check')
+    expect(shownIcon(html)).toBe('copy')
     expect(html).not.toMatch(/>Copy(ied)?</)
     expect(html).not.toContain('disabled')
   })
@@ -39,9 +53,20 @@ describe('integrations copy field', () => {
     const html = renderMarkup(
       <CopyFieldView label='the prompt' value='y' copied copy={() => {}} />
     )
-    expect(html).toContain('lucide-check')
-    expect(html).not.toContain('lucide-copy')
+    expect(shownIcon(html)).toBe('check')
     expect(html).toMatch(/aria-live="polite"[^>]*>Copied the prompt<\/span>/)
+  })
+
+  test('the idle icon is the one the stylesheet hides', () => {
+    const css = cssOf(
+      <CopyField label='Microlink setup prompt' value='Set up Microlink' />
+    )
+    expect(css).toMatch(/\[data-active='false'\]\{[^}]*opacity:\s*0/)
+    expect(css).not.toMatch(/\[data-active='true'\]\{[^}]*opacity:\s*0/)
+    const reduced = css.match(
+      /@media \(prefers-reduced-motion:\s*reduce\)\{([^}]*)\}/
+    )
+    expect(reduced[1]).toMatch(/transition:\s*none/)
   })
 })
 

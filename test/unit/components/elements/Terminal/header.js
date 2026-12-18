@@ -1,7 +1,11 @@
 import React from 'react'
+import { ServerStyleSheet } from 'styled-components'
 import { describe, expect, test } from 'vitest'
 
-import Terminal from '../../../../../src/components/elements/Terminal/Terminal'
+import Terminal, {
+  actionPlacement
+} from '../../../../../src/components/elements/Terminal/Terminal'
+import { space } from '../../../../../src/theme'
 import { renderMarkup } from '../../../../utils/render-markup'
 
 const Action = ({ text }) => <button data-action={text}>copy</button>
@@ -16,6 +20,27 @@ const render = props =>
 const SPACER = '<div aria-hidden="true"'
 
 const actionsIn = html => html.split('data-action="npm install"').length - 1
+
+const reservedForIcon = new RegExp(`padding-right:\\s*${space[5]}`)
+
+const compactStyles = props => {
+  const sheet = new ServerStyleSheet()
+  renderMarkup(
+    sheet.collectStyles(
+      <Terminal
+        ActionComponent={Action}
+        showFade={false}
+        compactAction
+        {...props}
+      >
+        npm install
+      </Terminal>
+    )
+  )
+  const css = sheet.getStyleTags()
+  sheet.seal()
+  return css
+}
 
 describe('Terminal header', () => {
   test('shows a title or a spacer before the action', () => {
@@ -46,6 +71,21 @@ describe('Terminal header', () => {
     const html = render({ compactAction: true })
     expect(html).not.toContain(SPACER)
     expect(actionsIn(html)).toBe(1)
+  })
+
+  test('a centered compact action sits in the row and reserves its padding', () => {
+    expect(actionPlacement(true)).toMatchObject({
+      alignItems: 'center',
+      top: 0,
+      bottom: 0
+    })
+    expect(compactStyles({ centerAction: true })).toMatch(reservedForIcon)
+  })
+
+  test('a compact action stays in the corner without that padding', () => {
+    expect(actionPlacement(false)).toMatchObject({ top: 2, right: 2 })
+    expect(actionPlacement(false).alignItems).toBeUndefined()
+    expect(compactStyles({ centerAction: false })).not.toMatch(reservedForIcon)
   })
 
   test.each([

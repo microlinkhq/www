@@ -210,6 +210,7 @@
     "github-generate-release": "latest",
     "hast-util-heading-rank": "^3.0.0",
     "hast-util-to-string": "^3.0.1",
+    "leva": "~0.10.1",
     "mime": "~4.1.2",
     "nano-staged": "latest",
     "optimo": "latest",
@@ -238,6 +239,7 @@
     "static"
   ],
   "scripts": {
+    "backgrounds:fetch": "node scripts/fetch-backgrounds.js",
     "build": "NODE_ENV=production gatsby build",
     "build:data": "DEBUG=data:providers* node scripts/fetch-data",
     "build:feature-icons": "node scripts/build-feature-icons",
