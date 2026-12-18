@@ -5,17 +5,18 @@ import { fetchApi } from 'helpers/api-fetch'
 
 const UNREADABLE_MESSAGE = 'The response could not be read. Try again.'
 
-export const cancelRequest = ({
+export const useCancelRequest = ({
   abortRef,
   setIsLoading,
   setError,
   setNerdStats
-}) => {
-  abortRef.current?.abort()
-  setIsLoading(false)
-  setError(null)
-  setNerdStats(null)
-}
+}) =>
+  useCallback(() => {
+    abortRef.current?.abort()
+    setIsLoading(false)
+    setError(null)
+    setNerdStats(null)
+  }, [abortRef, setIsLoading, setError, setNerdStats])
 
 export const useHeroRequest = ({
   abortRef,

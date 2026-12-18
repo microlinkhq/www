@@ -7,7 +7,7 @@ import { tabNeedsResponse } from 'helpers/browser-tabs'
 import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { BrowserHero } from 'components/patterns/BrowserHero/BrowserHero'
-import { cancelRequest } from 'components/patterns/BrowserHero/use-hero-request'
+import { useCancelRequest } from 'components/patterns/BrowserHero/use-hero-request'
 import { useHeroState } from 'components/patterns/BrowserHero/use-hero-state'
 import {
   CONVERSION_TOGGLES,
@@ -49,14 +49,15 @@ export const Hero = () => {
 
   const fetchConversion = useFetchConversion(request)
 
-  const { abortRef, setResult, setError, setNerdStats, setIsLoading } = request
+  const { setResult } = request
+  const cancel = useCancelRequest(request)
 
   const showSaved = useCallback(
     url => {
-      cancelRequest({ abortRef, setIsLoading, setError, setNerdStats })
+      cancel()
       setResult(savedResultOf(url))
     },
-    [abortRef, setResult, setError, setNerdStats, setIsLoading]
+    [cancel, setResult]
   )
 
   const load = useCallback(
