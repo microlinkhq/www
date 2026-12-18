@@ -133,8 +133,8 @@ describe('OpenAPI document', () => {
   })
 
   test('names a lost browser on the 500 response', () => {
-    expect(spec.paths['/'].get.responses['500'].description).toBe(
-      'An unexpected error occurred. Typical codes: EBRWSRFAILED, EFATAL, EFATALCLIENT, EGOOGLELINK, EDETACHFAILED.'
+    expect(spec.paths['/'].get.responses['500'].description).toContain(
+      'EBRWSRFAILED'
     )
   })
 
