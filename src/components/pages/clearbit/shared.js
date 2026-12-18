@@ -208,7 +208,7 @@ export const COMPARISON = {
   rows: [
     {
       feature: 'Lookup input',
-      href: '/logo',
+      href: '/brand',
       microlink: 'Any URL',
       logodev: 'Domain, name, ticker, crypto, ISIN',
       note: 'Microlink renders the URL you pass, so a product page, a subdomain or a personal site resolves to the logo it publishes. Logo.dev looks brands up by domain or by identifier.'
@@ -285,7 +285,7 @@ export const COMPARISON = {
 export const PRICING_CAPTION = (
   <Text>
     One price per 1,000 requests on every tier, and one quota behind every
-    product. A request returns the <Link href='/logo'>logo</Link>, its palette
+    product. A request returns the <Link href='/brand'>logo</Link>, its palette
     and the page <Link href='/metadata'>metadata</Link> together, and a cached
     response costs nothing.
   </Text>
@@ -296,7 +296,7 @@ export const CTA = {
     'Paste the domain your logo.clearbit.com tag used to point at and see what comes back.',
   cta: 'alternative-clearbit:footer-cta',
   links: [
-    { href: '/logo', label: 'See the logo API' },
+    { href: '/brand', label: 'See the brand API' },
     { href: '/docs/api/parameters/embed', label: 'Read the embed docs' }
   ]
 }
@@ -469,7 +469,7 @@ export const STRUCTURED = [
         'brand colors api'
       ],
       applicationCategory: ['DeveloperApplication', 'WebAPI'],
-      url: 'https://microlink.io/logo',
+      url: 'https://microlink.io/brand',
       offers: {
         '@type': 'Offer',
         price: '0',

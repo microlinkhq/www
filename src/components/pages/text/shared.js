@@ -10,36 +10,19 @@ import {
 
 import { Link } from 'components/elements/Link'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { progressiveBand } from 'helpers/progressive-band'
 
 export const ACCENT = colors.orange6
 export const TILE_BG = colors.orange0
 
-export const TIMINGS_ACCENT = `radial-gradient(
-  circle at center right,
-  ${colors.orange9} 0%,
-  ${colors.orange9} 48%,
-  ${colors.orange8} 48%,
-  ${colors.orange8} 52%,
-  ${colors.orange7} 52%,
-  ${colors.orange7} 65%,
-  ${colors.yellow7} 65%,
-  ${colors.yellow7} 79%,
-  ${ACCENT} 79%,
-  ${ACCENT} 100%
-)`
+export const TIMINGS_ACCENT = progressiveBand('orange')
 
 export const HERO = {
   title: 'Readable text API for developers',
   description:
     'Turn any URL into clean, LLM-ready plain text. Navigation, ads, cookie banners and boilerplate stripped out. Just the words that matter.',
   cta: 'text:hero',
-  ctaLabel: 'Get your free API key',
-  editorHeight: 100,
-  mqlCode: {
-    url: 'https://stripe.dev/blog/payment-api-design',
-    text: true,
-    meta: false
-  }
+  secondaryHref: '/docs/api/parameters/text'
 }
 
 export const TIMINGS = {

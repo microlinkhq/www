@@ -282,6 +282,46 @@
       "statusCode": 302
     },
     {
+      "source": "/logo",
+      "destination": "/brand",
+      "permanent": true
+    },
+    {
+      "source": "/logo/",
+      "destination": "/brand",
+      "permanent": true
+    },
+    {
+      "source": "/logo.md",
+      "destination": "/brand.md",
+      "permanent": true
+    },
+    {
+      "source": "/logo.md/",
+      "destination": "/brand.md",
+      "permanent": true
+    },
+    {
+      "source": "/logo/:path*.md",
+      "destination": "/brand.md",
+      "permanent": true
+    },
+    {
+      "source": "/logo/:path*.md/",
+      "destination": "/brand.md",
+      "permanent": true
+    },
+    {
+      "source": "/logo/:path*",
+      "destination": "/brand",
+      "permanent": true
+    },
+    {
+      "source": "/logo/:path*/",
+      "destination": "/brand",
+      "permanent": true
+    },
+    {
       "source": "/payment",
       "destination": "https://dashboard.microlink.io/",
       "statusCode": 302

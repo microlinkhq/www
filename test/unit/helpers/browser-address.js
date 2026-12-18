@@ -31,6 +31,16 @@ test('stripForDisplay drops https and the query string', () => {
   expect(stripForDisplay('https://example.com/a?b=1')).toBe('example.com/a')
 })
 
+test('stripForDisplay drops the slash of a bare origin', () => {
+  expect(stripForDisplay('https://microlink.io/')).toBe('microlink.io')
+  expect(stripForDisplay('https://microlink.io/?ref=a')).toBe('microlink.io')
+  expect(stripForDisplay('http://microlink.io/')).toBe('http://microlink.io')
+  expect(stripForDisplay('HTTP://microlink.io/')).toBe('HTTP://microlink.io')
+  expect(stripForDisplay('https://microlink.io/docs/')).toBe(
+    'microlink.io/docs/'
+  )
+})
+
 test('stripForDisplay keeps an http scheme visible', () => {
   expect(stripForDisplay('http://example.com/a')).toBe('http://example.com/a')
 })

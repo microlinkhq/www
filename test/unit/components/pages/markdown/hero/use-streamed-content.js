@@ -2,7 +2,7 @@ import { act, createElement, useRef, useState } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { useFetchMarkdown } from '../../../../../../src/components/pages/markdown/hero/use-fetch-markdown'
-import { useStreamedContent } from '../../../../../../src/components/pages/markdown/hero/use-streamed-content'
+import { useStreamedContent } from '../../../../../../src/components/hook/use-streamed-content'
 import { createHeadlessRoot } from '../../../../../utils/headless-root'
 
 const MARKDOWN = 'word '.repeat(150)

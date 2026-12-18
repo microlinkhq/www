@@ -208,8 +208,8 @@ export const FAQ_ITEMS = [
         <div>
           Yes. The standard response for any URL includes normalized{' '}
           <Link href='/metadata'>metadata</Link>: title, description, publisher,{' '}
-          <Link href='/logo'>logo</Link>, brand image, and color palette, at the
-          price of one&nbsp;request.
+          <Link href='/brand'>logo</Link>, brand image, and color palette, at
+          the price of one&nbsp;request.
         </div>
         <div>
           Add markdown or a screenshot to the same request and it still costs
@@ -265,7 +265,7 @@ export const FAQ_ITEMS = [
             Metascraper
           </Link>
           , has been extracting logos, brand images, and publisher data in the
-          open for years, and the <Link href='/logo'>logo&nbsp;API</Link> adds
+          open for years, and the <Link href='/brand'>brand&nbsp;API</Link> adds
           detection with color palettes and sizing&nbsp;information.
         </div>
         <div>
@@ -479,7 +479,7 @@ const WHY_SWITCH_ITEMS = [
           Metascraper, has been extracting logos, brand images, and publisher
           data in the open for years
         </b>
-        , and the <Link href='/logo'>logo&nbsp;API</Link> adds detection with
+        , and the <Link href='/brand'>brand&nbsp;API</Link> adds detection with
         color palettes and sizing. Normalized brand fields come in the default
         response on every&nbsp;plan.
       </>

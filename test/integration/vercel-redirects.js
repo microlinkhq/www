@@ -19,6 +19,29 @@ const RECIPE_REDIRECTS = [
 ]
 
 describe('vercel redirects', () => {
+  test('the retired logo pages redirect to brand, markdown to markdown', () => {
+    const logoRedirects = redirects.filter(({ source }) =>
+      /^\/logo(\W|$)/.test(source)
+    )
+
+    expect(
+      logoRedirects.map(({ source, destination, permanent }) => [
+        source,
+        destination,
+        permanent
+      ])
+    ).toEqual([
+      ['/logo', '/brand', true],
+      ['/logo/', '/brand', true],
+      ['/logo.md', '/brand.md', true],
+      ['/logo.md/', '/brand.md', true],
+      ['/logo/:path*.md', '/brand.md', true],
+      ['/logo/:path*.md/', '/brand.md', true],
+      ['/logo/:path*', '/brand', true],
+      ['/logo/:path*/', '/brand', true]
+    ])
+  })
+
   test('/business redirects to /enterprise with an explicit 301 or 302 and a lead ref', () => {
     const redirect = redirectFrom('/business')
     expect(redirect).toMatchObject({ destination: '/enterprise?ref=business' })

@@ -9,6 +9,7 @@ import {
   openedRequest,
   selectedBrowserTab
 } from '../../../../utils/browser-tabs'
+import { stripForDisplay } from '../../../../../src/helpers/browser-address'
 
 const SAVED = { url: 'https://saved.example/', title: 'Saved title' }
 const BLUR_MS = 200
@@ -78,7 +79,7 @@ describe('PreviewBrowser', () => {
 
   test('starts on the saved URL with no request', async () => {
     const { onSubmit } = await mount()
-    expect(`https://${input().value}`).toBe(SAVED.url)
+    expect(input().value).toBe(stripForDisplay(SAVED.url))
     expect(await openedRequest(page)).toBe(
       `https://api.microlink.io?url=${encodeURIComponent(SAVED.url)}`
     )
@@ -149,7 +150,7 @@ describe('PreviewBrowser', () => {
     await page.press(input(), 'Escape')
     await page.wait(BLUR_MS)
     expect(onSubmit).not.toHaveBeenCalled()
-    expect(`https://${input().value}`).toBe(SAVED.url)
+    expect(input().value).toBe(stripForDisplay(SAVED.url))
   })
 
   test.each(['foo', 'not a url', 'https://'])(
@@ -161,7 +162,7 @@ describe('PreviewBrowser', () => {
       await page.press(input(), 'Enter')
       await page.wait(BLUR_MS)
       expect(onSubmit).not.toHaveBeenCalled()
-      expect(`https://${input().value}`).toBe(SAVED.url)
+      expect(input().value).toBe(stripForDisplay(SAVED.url))
       expect(page.byLabel('Go back').attributes.disabled).toBeDefined()
     }
   )
@@ -173,7 +174,7 @@ describe('PreviewBrowser', () => {
     await page.press(input(), 'Enter')
     await page.wait(BLUR_MS)
     await page.click(page.byLabel('Go back'))
-    expect(`https://${input().value}`).toBe(SAVED.url)
+    expect(input().value).toBe(stripForDisplay(SAVED.url))
     await page.click(page.byLabel('Go forward'))
     expect(input().value).toBe('example.com')
     expect(submitted(onSubmit)).toEqual([
@@ -677,12 +678,12 @@ describe('PreviewBrowser', () => {
   test('a deep link with several URLs leaves the saved URL in place', async () => {
     deepLinkQuery = { url: ['github.com', 'vercel.com'] }
     await mount()
-    expect(`https://${input().value}`).toBe(SAVED.url)
+    expect(input().value).toBe(stripForDisplay(SAVED.url))
   })
 
   test('a deep link that is not a URL leaves the saved URL in place', async () => {
     deepLinkQuery = { url: 'foo' }
     await mount()
-    expect(`https://${input().value}`).toBe(SAVED.url)
+    expect(input().value).toBe(stripForDisplay(SAVED.url))
   })
 })

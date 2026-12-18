@@ -7,7 +7,6 @@ import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 import OpenSource, { getRepoStars } from 'components/patterns/OpenSource'
 import {
-  ProductHero,
   ProductTimings,
   ProductCapabilities,
   ProductPricing,
@@ -17,11 +16,11 @@ import {
   toFaqQuestions
 } from 'components/patterns/ProductStory'
 import { CallToAction } from 'components/patterns/CallToAction'
+import { Hero } from 'components/pages/file-conversion/hero'
 import { ConversionCapabilitiesVisual } from 'components/pages/file-conversion/capabilities-visual'
 import {
   ACCENT,
   TIMINGS_ACCENT,
-  HERO,
   TIMINGS,
   CAPABILITIES,
   PRICING_CAPTION,
@@ -100,7 +99,7 @@ export const Head = () => (
 
 const FileConversionPage = () => (
   <Layout>
-    <ProductHero {...HERO} accent={ACCENT} />
+    <Hero />
     <ProductTimings accent={TIMINGS_ACCENT} {...TIMINGS} />
     <ProductCapabilities
       {...CAPABILITIES}

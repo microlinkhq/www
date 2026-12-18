@@ -27,7 +27,10 @@ export const stripHttps = url => url.replace(HTTPS_PROTOCOL, '')
 
 export const toAddress = value => ensureProtocol(stripHttps(value.trim()))
 
-export const stripForDisplay = url => stripHttps(url).replace(/\?.*$/, '')
+const ROOT_SLASH = /^((?:http:\/\/)?[^/]+)\/$/i
+
+export const stripForDisplay = url =>
+  stripHttps(url).replace(/\?.*$/, '').replace(ROOT_SLASH, '$1')
 
 export const addToHistory = (history, url) =>
   [url, ...history.filter(entry => entry !== url)].slice(0, MAX_HISTORY)

@@ -1,5 +1,5 @@
 import React from 'react'
-import { colors, layout, theme } from 'theme'
+import { layout, theme } from 'theme'
 import Box from 'components/elements/Box'
 import Caps from 'components/elements/Caps'
 import Flex from 'components/elements/Flex'
@@ -9,6 +9,7 @@ import { LiveTiming } from 'components/patterns/LiveTiming/LiveTiming'
 import { useHealthcheck } from 'components/hook/use-healthcheck'
 import { trimMs } from 'helpers/trim-ms'
 import { Caption, Subhead } from './shared'
+import { progressiveBand } from 'helpers/progressive-band'
 
 const STAT_VALUE_FONT_SIZE = ['20px', '26px', '32px', '32px']
 
@@ -131,19 +132,7 @@ export const Timings = ({ timingMs, timingUrl, timingHistory }) => {
 
   return (
     <TimingsBand
-      accent={`radial-gradient(
-          circle at center right,
-          ${colors.grape9} 0%,
-          ${colors.grape9} 48%,
-          ${colors.grape8} 48%,
-          ${colors.grape8} 52%,
-          ${colors.pink8} 52%,
-          ${colors.pink8} 65%,
-          ${colors.pink7} 65%,
-          ${colors.pink7} 79%,
-          ${colors.red6} 79%,
-          ${colors.red6} 100%
-        )`}
+      accent={progressiveBand('red')}
       title={blockOne}
       stats={blockTwo}
     />

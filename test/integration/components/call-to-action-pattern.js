@@ -175,7 +175,7 @@ describe('call to action pattern', () => {
     }
   )
 
-  test.each([...PAGE_CTAS, 'pages/html.js', 'pages/logo.js'])(
+  test.each([...PAGE_CTAS, 'pages/html.js'])(
     '%s keeps language guide links in the default link color',
     file => {
       expect(langNavAccents(read(file))).toEqual([])

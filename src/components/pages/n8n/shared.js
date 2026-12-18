@@ -163,7 +163,7 @@ export const OPERATIONS = [
     detail: (
       <>
         The brand mark behind a domain, plus its dominant colors. See the{' '}
-        <Link href='/logo'>logo API</Link>.
+        <Link href='/brand'>brand API</Link>.
       </>
     )
   }

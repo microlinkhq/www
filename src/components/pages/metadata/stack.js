@@ -96,7 +96,7 @@ const STACK_UTILITIES = [
     title: 'Brand-aware UI without manual art direction',
     description:
       'Add palette=true to extract dominant colors from the og:image or logo, and get the logo / favicon URLs in the same response. Theme link cards, chat unfurls, and notification UI to match the source, pixel by pixel, brand by brand.',
-    href: '/logo',
+    href: '/brand',
     cta: 'Read palette docs',
     accentColor: colors.cyan7,
     accentSoft: colors.cyan0,

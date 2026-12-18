@@ -12,7 +12,7 @@ Match keywords from the user's description (case-insensitive). First match wins,
 | `pdf`                                                                 | `/pdf`        | Start generating PDFs            |
 | `metadata`, `unfurl`, `link preview`, `og`, `open graph`, `oembed`    | `/metadata`   | Start extracting metadata        |
 | `markdown`, `scrape content`, `article extraction`, `readability`    | `/markdown`   | Start scraping to markdown       |
-| `logo`, `brand asset`, `favicon at scale`                             | `/logo`       | Start fetching brand logos       |
+| `logo`, `brand asset`, `favicon at scale`                             | `/brand`      | Start fetching brand logos       |
 | `insights`, `lighthouse`, `performance audit`, `web vitals`           | `/insights`   | Start auditing performance       |
 | `enterprise`, `dedicated infra`, `private cluster`                    | `/enterprise` | Talk to enterprise               |
 | multi-product, generic, "everything", or no clear keyword             | `/pricing`    | Start your integration           |
@@ -33,7 +33,7 @@ Match keywords from the user's description (case-insensitive). First match wins,
   - `/metadata` → Hero "See how to integrate metadata" / Bottom "Start extracting metadata"
   - `/pdf` → Hero "See how to integrate PDFs" / Bottom "Start generating PDFs"
   - `/markdown` → Hero "See how to integrate markdown" / Bottom "Start scraping to markdown"
-  - `/logo` → Hero "See how to integrate brand logos" / Bottom "Start fetching brand logos"
+  - `/brand` → Hero "See how to integrate brand logos" / Bottom "Start fetching brand logos"
   - `/insights` → Hero "See how to integrate performance audits" / Bottom "Start auditing performance"
 - Both labels are sentence case, no terminal period, no emoji.
 - Keep labels under 6 words.

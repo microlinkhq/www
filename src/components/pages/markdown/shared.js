@@ -312,19 +312,7 @@ export const ErrorDismissButton = styled('button')`
   }
 `
 
-export const countWords = text => {
-  if (!text) return 0
-  return text.split(/\s+/).filter(Boolean).length
-}
-
-export const estimateTokens = text => {
-  if (!text) return 0
-
-  const chunks = text.match(/\b\w+\b|[^\w\s]/g)
-  if (!chunks) return 0
-
-  return Math.ceil(chunks.length * 1.15)
-}
+export { countWords, estimateTokens } from 'helpers/text-stats'
 
 export const formatCompactNumber = n => {
   if (n >= 1000) return `${(n / 1000).toFixed(1)}k`
