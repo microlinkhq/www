@@ -32,6 +32,27 @@ The promise only rejects when the API call itself fails (an invalid URL, an expi
 
 Non-Error throws (like `throw 'oh no'`) are normalized into a `NonError` whose message names the thrown value (`Non-error value: oh no`).
 
+## Page errors
+
+A protocol or page error in a function run is the function's result, not a failed request. The API answers `200` with `isFulfilled: false`:
+
+| Error                   | Trigger                                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------------------- |
+| `ProtocolError`         | The browser rejected a call your code made, such as an unknown CDP method or an invalid cookie |
+| `ContextDestroyedError` | The page navigated, closed or detached while the function was using it                      |
+
+```json
+{
+  "isFulfilled": false,
+  "value": {
+    "name": "ContextDestroyedError",
+    "message": "The page navigated, closed or detached while the function was using it."
+  }
+}
+```
+
+A site can navigate on its own, so the same code may succeed on the next run. These results are cached for a short time and count as a request. When the browser itself fails, the whole request fails with [EBRWSRFAILED](/docs/api/basics/error-codes#ebrwsrfailed) instead.
+
 ## Resource errors
 
 When a function exceeds its plan limits, the API returns a descriptive error instead of failing the entire request:
