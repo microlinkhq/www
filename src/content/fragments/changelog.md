@@ -498,7 +498,7 @@
 - [Microlink](/): Added Reddit recipe.
 - [Microlink OSS](/open-source) Released [keyv](https://github.com/microlinkhq/keyvhq).
 - [Metascraper v5.22.0](https://metascraper.js.org): Added more heuristic cases for logo detection.
-- [Microlink Proxy](/blog/microlink-proxy-how-it-works): Added Wallmart URLs support.
+- [Microlink Proxy](/blog/microlink-proxy-how-it-works): Added Walmart URLs support.
 
 ### June 2021
 

@@ -1,0 +1,83 @@
+import fs from 'fs'
+import path from 'path'
+import React from 'react'
+import { describe, expect, test } from 'vitest'
+
+import { renderMarkup } from '../../../../utils/render-markup'
+import { CHANGELOG_COMPONENTS } from '../../../../../src/components/pages/changelog'
+import { withBrandLogos } from '../../../../../src/components/patterns/BrandName'
+import { CHANGELOG_BRANDS } from '../../../../../src/components/patterns/BrandName/changelog-brands'
+
+const WITHOUT_LOGO = new Set([
+  'kaggle',
+  'minecraft',
+  'mixcloud',
+  'venmo',
+  'bimi',
+  'clearbit',
+  'cults3d',
+  'ens',
+  'libravatar',
+  'note',
+  'primal',
+  'speedrun',
+  'tieba'
+])
+
+const changelog = fs.readFileSync(
+  path.join(process.cwd(), 'src/content/fragments/changelog.md'),
+  'utf8'
+)
+
+const brandsIn = text => {
+  const result = withBrandLogos(text, CHANGELOG_BRANDS)
+  if (typeof result === 'string') return []
+  return result.props.children
+    .filter(node => typeof node !== 'string')
+    .map(node => node.props.brand)
+}
+
+const logosIn = element => (renderMarkup(element).match(/<svg/g) || []).length
+
+describe('changelog brand logos', () => {
+  test('marks every brand in the registry, whole names first', () => {
+    for (const brand of Object.keys(CHANGELOG_BRANDS)) {
+      expect(brandsIn(`Read it on ${brand} today`), brand).toEqual([brand])
+    }
+  })
+
+  test('every brand has a drawable logo', () => {
+    for (const [brand, icon] of Object.entries(CHANGELOG_BRANDS)) {
+      expect(icon.hex, brand).toMatch(/^[0-9A-F]{6}$/i)
+      expect(icon.path || icon.paths.join(''), brand).toMatch(/^[Mm]/)
+    }
+  })
+
+  test('every unavatar provider in the changelog has a logo or is listed', () => {
+    const providers = [
+      ...changelog.matchAll(/\[([^\]]+)\]\(https:\/\/unavatar\.io\/[\w-]+\)/g)
+    ].map(match => match[1])
+    expect(providers.length).toBeGreaterThan(50)
+    const unmarked = providers.filter(
+      name => !WITHOUT_LOGO.has(name.toLowerCase()) && !brandsIn(name).length
+    )
+    expect(unmarked).toEqual([])
+  })
+
+  test('draws the logo inside list text and link labels', () => {
+    const { a: A, li: Item } = CHANGELOG_COMPONENTS
+    expect(logosIn(<Item>Reads Reddit and IMDb pages.</Item>)).toBe(2)
+    expect(logosIn(<A href='/oss'>X/Twitter</A>)).toBe(1)
+  })
+
+  test('leaves code and hostnames alone', () => {
+    const { li: Item } = CHANGELOG_COMPONENTS
+    expect(
+      logosIn(
+        <Item>
+          <code>Reddit</code> on markdown.google.com
+        </Item>
+      )
+    ).toBe(0)
+  })
+})
