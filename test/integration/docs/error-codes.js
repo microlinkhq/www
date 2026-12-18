@@ -74,3 +74,30 @@ test('a google link offers a retry, since Google releases a held link after the 
     showRetry: true
   })
 })
+
+test('a lost browser is a 500, and a function page error is not', () => {
+  const section = read('src/content/docs/api/basics/error-codes.md')
+    .split('## EBRWSRFAILED')[1]
+    .split('\n## ')[0]
+  expect(section).toContain('HTTP status `500`')
+  expect(section).toContain('not a timeout')
+  expect(section).toContain(
+    'The browser could not complete the request for `<url>`. Send it again.'
+  )
+  expect(section).toContain('/docs/guides/function/troubleshooting#page-errors')
+  expect(getErrorMeta('EBRWSRFAILED').showRetry).toBe(true)
+
+  const pageErrors = read(
+    'src/content/docs/guides/function/troubleshooting.md'
+  ).split('## Page errors')[1]
+  expect(pageErrors).toBeDefined()
+  const pageSection = pageErrors.split('\n## ')[0]
+  expect(pageSection).toContain('`200`')
+  expect(pageSection).toContain('isFulfilled: false')
+  expect(pageSection).toContain('`ProtocolError`')
+  expect(pageSection).toContain('`ContextDestroyedError`')
+  expect(pageSection).toContain(
+    'The page navigated, closed or detached while the function was using it.'
+  )
+  expect(pageSection).toContain('/docs/api/basics/error-codes#ebrwsrfailed')
+})
