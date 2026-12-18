@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useMemo } from 'react'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { useOptionToggles } from 'components/hook/use-option-toggles'
 import { tabNeedsResponse } from 'helpers/browser-tabs'
@@ -6,6 +6,7 @@ import { useReferrerPolicy } from 'components/hook/use-referrer-policy'
 import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { BrowserHero } from 'components/patterns/BrowserHero/BrowserHero'
+import { useHeroState } from 'components/patterns/BrowserHero/use-hero-state'
 import { OptionToggles } from 'components/patterns/OptionToggles/OptionToggles'
 import {
   MEDIA_TOGGLES,
@@ -26,11 +27,8 @@ const DEFAULT_HISTORY = [
 
 export const Hero = () => {
   useReferrerPolicy('no-referrer')
-  const [result, setResult] = useState(SAVED_VIDEO)
-  const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState(null)
-  const [nerdStats, setNerdStats] = useState(null)
-  const abortRef = useRef(null)
+  const { result, isLoading, error, nerdStats, request } =
+    useHeroState(SAVED_VIDEO)
 
   const [options, handleToggle] = useOptionToggles({
     toggles: MEDIA_TOGGLES,
@@ -44,16 +42,7 @@ export const Hero = () => {
     }
   })
 
-  const fetchMedia = useFetchMedia({
-    abortRef,
-    setIsLoading,
-    setError,
-    setResult,
-    setNerdStats,
-    options
-  })
-
-  useEffect(() => () => abortRef.current?.abort(), [])
+  const fetchMedia = useFetchMedia({ ...request, options })
 
   const browser = useBrowserNavigation({
     firstUrl: SAVED_VIDEO.url,
@@ -95,7 +84,7 @@ export const Hero = () => {
           snippets={snippets}
           prompt={prompt}
           error={error}
-          setError={setError}
+          setError={request.setError}
         />
       </BrowserWindow>
       <OptionToggles

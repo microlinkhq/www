@@ -1,9 +1,19 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { theme } from 'theme'
+import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
+import { ErrorModal } from 'components/patterns/ApiError/ErrorModal'
+import { BrowserDetails } from 'components/patterns/BrowserToolbar/BrowserDetails'
+import { useErrorModalFocus } from 'components/hook/use-error-modal-focus'
 
-export const VIEWPORT_HEIGHT = ['440px', '480px', '520px', '560px']
+const VIEWPORT_HEIGHT = ['440px', '480px', '520px', '560px']
+
+export const PADDED_SCROLL = {
+  px: [3, 3, 4, 4],
+  pt: [3, 3, 4, 4],
+  pb: '72px'
+}
 
 export const Notice = ({ children }) => (
   <Flex
@@ -18,3 +28,56 @@ export const Notice = ({ children }) => (
     <Text css={theme({ color: 'black60' })}>{children}</Text>
   </Flex>
 )
+
+export const HeroViewport = ({
+  children,
+  header,
+  footer,
+  scrollStyle,
+  scrollProps,
+  isLoading,
+  details,
+  nerdStats,
+  snippets,
+  prompt,
+  error,
+  setError
+}) => {
+  const errorModalRef = useRef(null)
+  useErrorModalFocus({ error, setError, errorModalRef })
+
+  return (
+    <Box css={theme({ position: 'relative', zIndex: 1, bg: 'white' })}>
+      {header}
+      <Box
+        {...scrollProps}
+        aria-busy={isLoading}
+        css={theme({
+          height: VIEWPORT_HEIGHT,
+          overflowY: 'auto',
+          opacity: isLoading ? 0.4 : 1,
+          transition: 'opacity 200ms ease',
+          textAlign: 'left',
+          ...scrollStyle
+        })}
+      >
+        {children}
+      </Box>
+      <BrowserDetails
+        {...details}
+        headers={nerdStats?.stats}
+        snippets={snippets}
+        prompt={prompt}
+        response={nerdStats?.response}
+      />
+      {error && (
+        <ErrorModal
+          error={error}
+          setError={setError}
+          errorModalRef={errorModalRef}
+        />
+      )}
+      {footer}
+    </Box>
+  )
+}

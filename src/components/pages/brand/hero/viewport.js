@@ -1,83 +1,43 @@
-import React, { useRef } from 'react'
-import { theme } from 'theme'
-import Box from 'components/elements/Box'
-import { ErrorModal } from 'components/patterns/ApiError/ErrorModal'
-import { BrowserDetails } from 'components/patterns/BrowserToolbar/BrowserDetails'
-import { useErrorModalFocus } from 'components/hook/use-error-modal-focus'
-import {
-  Notice,
-  VIEWPORT_HEIGHT
-} from 'components/patterns/BrowserHero/viewport'
+import React from 'react'
 import { useClipboard } from 'components/hook/use-clipboard'
 import { BrandSections } from 'components/pages/design-md/brand-sections'
 import { copiedToast } from 'components/pages/design-md/copy'
 import { brandNameOf } from 'helpers/design-md-tokens'
+import {
+  HeroViewport,
+  Notice,
+  PADDED_SCROLL
+} from 'components/patterns/BrowserHero/viewport'
 
 const NO_GROUP_NOTICE = 'Turn on at least one group to read the design.'
 const UNREAD_NOTICE = 'Reload to read the selected groups.'
 
-export const Viewport = ({
-  result,
-  groups,
-  isLoading,
-  details,
-  nerdStats,
-  snippets,
-  prompt,
-  error,
-  setError
-}) => {
-  const errorModalRef = useRef(null)
+export const Viewport = ({ result, groups, isLoading, ...frame }) => {
   const [ClipboardComponent, toClipboard] = useClipboard()
-  useErrorModalFocus({ error, setError, errorModalRef })
   const readGroups = groups.filter(group => result.groups.includes(group))
   const notice =
     (groups.length === 0 && NO_GROUP_NOTICE) ||
     (readGroups.length === 0 && !isLoading && UNREAD_NOTICE)
 
   return (
-    <Box css={theme({ position: 'relative', zIndex: 1, bg: 'white' })}>
-      <Box
-        aria-busy={isLoading}
-        css={theme({
-          height: VIEWPORT_HEIGHT,
-          overflowY: 'auto',
-          px: [3, 3, 4, 4],
-          pt: [3, 3, 4, 4],
-          pb: '72px',
-          opacity: isLoading ? 0.4 : 1,
-          transition: 'opacity 200ms ease',
-          textAlign: 'left'
-        })}
-      >
-        {notice
-          ? (
-            <Notice>{notice}</Notice>
-            )
-          : (
-            <BrandSections
-              brand={result.brand}
-              name={brandNameOf(result.url)}
-              groups={readGroups}
-              onCopy={copiedToast(toClipboard)}
-            />
-            )}
-      </Box>
-      <BrowserDetails
-        {...details}
-        headers={nerdStats?.stats}
-        snippets={snippets}
-        prompt={prompt}
-        response={nerdStats?.response}
-      />
-      {error && (
-        <ErrorModal
-          error={error}
-          setError={setError}
-          errorModalRef={errorModalRef}
-        />
-      )}
-      <ClipboardComponent />
-    </Box>
+    <HeroViewport
+      {...frame}
+      isLoading={isLoading}
+      scrollStyle={PADDED_SCROLL}
+      footer={<ClipboardComponent />}
+    >
+      {notice
+        ? (
+          <Notice>{notice}</Notice>
+          )
+        : (
+          <BrandSections
+            brand={result.brand}
+            name={brandNameOf(result.url)}
+            groups={readGroups}
+            onCopy={copiedToast(toClipboard)}
+          />
+          )}
+    </HeroViewport>
   )
 }

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 import { agentUrlPrompt } from 'helpers/agent-prompt'
 import { trackEvent } from 'helpers/gtag'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
@@ -7,6 +7,7 @@ import { tabNeedsResponse } from 'helpers/browser-tabs'
 import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { BrowserHero } from 'components/patterns/BrowserHero/BrowserHero'
+import { useHeroState } from 'components/patterns/BrowserHero/use-hero-state'
 import {
   CONVERSION_TOGGLES,
   DEFAULT_FORMAT,
@@ -31,11 +32,9 @@ const DEFAULT_HISTORY = SAMPLES.map(({ url }) => url)
 
 export const Hero = () => {
   const [format, setFormat] = useState(DEFAULT_FORMAT)
-  const [result, setResult] = useState(() => savedResultOf(FIRST_URL))
-  const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState(null)
-  const [nerdStats, setNerdStats] = useState(null)
-  const abortRef = useRef(null)
+  const { result, isLoading, error, nerdStats, request } = useHeroState(() =>
+    savedResultOf(FIRST_URL)
+  )
 
   const [options, handleToggle] = useOptionToggles({
     toggles: CONVERSION_TOGGLES,
@@ -47,21 +46,20 @@ export const Hero = () => {
       })
   })
 
-  const fetchConversion = useFetchConversion({
-    abortRef,
-    setIsLoading,
-    setError,
-    setResult,
-    setNerdStats
-  })
+  const fetchConversion = useFetchConversion(request)
 
-  const showSaved = useCallback(url => {
-    abortRef.current?.abort()
-    setResult(savedResultOf(url))
-    setError(null)
-    setNerdStats(null)
-    setIsLoading(false)
-  }, [])
+  const { abortRef, setResult, setError, setNerdStats, setIsLoading } = request
+
+  const showSaved = useCallback(
+    url => {
+      abortRef.current?.abort()
+      setResult(savedResultOf(url))
+      setError(null)
+      setNerdStats(null)
+      setIsLoading(false)
+    },
+    [abortRef, setResult, setError, setNerdStats, setIsLoading]
+  )
 
   const load = useCallback(
     (
@@ -89,8 +87,6 @@ export const Hero = () => {
     },
     [format, options, showSaved, fetchConversion]
   )
-
-  useEffect(() => () => abortRef.current?.abort(), [])
 
   const browser = useBrowserNavigation({
     firstUrl: FIRST_URL,
@@ -146,7 +142,7 @@ export const Hero = () => {
           snippets={snippets}
           prompt={prompt}
           error={error}
-          setError={setError}
+          setError={request.setError}
         />
       </BrowserWindow>
       <ConversionControls

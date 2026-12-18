@@ -1,10 +1,11 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useMemo } from 'react'
 import { agentUrlPrompt } from 'helpers/agent-prompt'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { useOptionToggles } from 'components/hook/use-option-toggles'
 import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { BrowserHero } from 'components/patterns/BrowserHero/BrowserHero'
+import { useHeroState } from 'components/patterns/BrowserHero/use-hero-state'
 import { OptionToggles } from 'components/patterns/OptionToggles/OptionToggles'
 import SAVED_HTML from './saved-html.json'
 import { HTML_TOGGLES, htmlQuery } from './html-options'
@@ -20,11 +21,8 @@ const DEFAULT_HISTORY = [
 ]
 
 export const Hero = () => {
-  const [result, setResult] = useState(SAVED_HTML)
-  const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState(null)
-  const [nerdStats, setNerdStats] = useState(null)
-  const abortRef = useRef(null)
+  const { result, isLoading, error, nerdStats, request } =
+    useHeroState(SAVED_HTML)
 
   const [options, handleToggle] = useOptionToggles({
     toggles: HTML_TOGGLES,
@@ -33,16 +31,7 @@ export const Hero = () => {
       fetchHtml(browser.currentUrl, { options: nextOptions })
   })
 
-  const fetchHtml = useFetchHtml({
-    abortRef,
-    setIsLoading,
-    setError,
-    setResult,
-    setNerdStats,
-    options
-  })
-
-  useEffect(() => () => abortRef.current?.abort(), [])
+  const fetchHtml = useFetchHtml({ ...request, options })
 
   const browser = useBrowserNavigation({
     firstUrl: SAVED_HTML.url,
@@ -83,7 +72,7 @@ export const Hero = () => {
           snippets={snippets}
           prompt={prompt}
           error={error}
-          setError={setError}
+          setError={request.setError}
         />
       </BrowserWindow>
       <OptionToggles

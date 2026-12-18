@@ -1,15 +1,13 @@
-import React, { useRef } from 'react'
+import React from 'react'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Text from 'components/elements/Text'
-import { ErrorModal } from 'components/patterns/ApiError/ErrorModal'
-import { BrowserDetails } from 'components/patterns/BrowserToolbar/BrowserDetails'
-import { useErrorModalFocus } from 'components/hook/use-error-modal-focus'
-import {
-  Notice,
-  VIEWPORT_HEIGHT
-} from 'components/patterns/BrowserHero/viewport'
 import { splitParagraphs, statsLabel } from './text-body'
+import {
+  HeroViewport,
+  Notice,
+  PADDED_SCROLL
+} from 'components/patterns/BrowserHero/viewport'
 
 const READING_WIDTH = '68ch'
 
@@ -52,59 +50,22 @@ const ReadableText = ({ content }) => (
   </Box>
 )
 
-export const Viewport = ({
-  content,
-  stats,
-  isLoading,
-  details,
-  nerdStats,
-  snippets,
-  prompt,
-  error,
-  setError
-}) => {
-  const errorModalRef = useRef(null)
-  useErrorModalFocus({ error, setError, errorModalRef })
+export const Viewport = ({ content, stats, ...frame }) => {
   const isEmpty = stats.items === 0
 
   return (
-    <Box css={theme({ position: 'relative', zIndex: 1, bg: 'white' })}>
-      <StatsLine stats={stats} />
-      <Box
-        aria-busy={isLoading}
-        css={theme({
-          height: VIEWPORT_HEIGHT,
-          overflowY: 'auto',
-          px: [3, 3, 4, 4],
-          pt: [3, 3, 4, 4],
-          pb: '72px',
-          opacity: isLoading ? 0.4 : 1,
-          transition: 'opacity 200ms ease',
-          textAlign: 'left'
-        })}
-      >
-        {isEmpty
-          ? (
-            <Notice>{EMPTY_NOTICE}</Notice>
-            )
-          : (
-            <ReadableText content={content} />
-            )}
-      </Box>
-      <BrowserDetails
-        {...details}
-        headers={nerdStats?.stats}
-        snippets={snippets}
-        prompt={prompt}
-        response={nerdStats?.response}
-      />
-      {error && (
-        <ErrorModal
-          error={error}
-          setError={setError}
-          errorModalRef={errorModalRef}
-        />
-      )}
-    </Box>
+    <HeroViewport
+      {...frame}
+      header={<StatsLine stats={stats} />}
+      scrollStyle={PADDED_SCROLL}
+    >
+      {isEmpty
+        ? (
+          <Notice>{EMPTY_NOTICE}</Notice>
+          )
+        : (
+          <ReadableText content={content} />
+          )}
+    </HeroViewport>
   )
 }

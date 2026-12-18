@@ -1,17 +1,11 @@
-import React, { memo, useMemo, useRef } from 'react'
+import React, { memo, useMemo } from 'react'
 import styled from 'styled-components'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import { Code } from 'components/elements/CodeEditor/CodeEditor'
-import { ErrorModal } from 'components/patterns/ApiError/ErrorModal'
-import { BrowserDetails } from 'components/patterns/BrowserToolbar/BrowserDetails'
-import { useErrorModalFocus } from 'components/hook/use-error-modal-focus'
-import {
-  Notice,
-  VIEWPORT_HEIGHT
-} from 'components/patterns/BrowserHero/viewport'
 import { htmlSourceView, shownLabel, sizeLabel } from './html-source'
+import { HeroViewport, Notice } from 'components/patterns/BrowserHero/viewport'
 
 const EMPTY_NOTICE = 'This page returned no HTML for these options.'
 
@@ -59,53 +53,16 @@ const Source = memo(function Source ({ html, bytes }) {
   )
 })
 
-export const Viewport = ({
-  result,
-  isLoading,
-  details,
-  nerdStats,
-  snippets,
-  prompt,
-  error,
-  setError
-}) => {
-  const errorModalRef = useRef(null)
-  useErrorModalFocus({ error, setError, errorModalRef })
-
+export const Viewport = ({ result, isLoading, ...frame }) => {
   return (
-    <Box css={theme({ position: 'relative', zIndex: 1, bg: 'white' })}>
-      <Box
-        aria-busy={isLoading}
-        css={theme({
-          height: VIEWPORT_HEIGHT,
-          overflowY: 'auto',
-          opacity: isLoading ? 0.4 : 1,
-          transition: 'opacity 200ms ease',
-          textAlign: 'left'
-        })}
-      >
-        {result.html
-          ? (
-            <Source html={result.html} bytes={result.bytes} />
-            )
-          : (
-            <Notice>{isLoading ? '' : EMPTY_NOTICE}</Notice>
-            )}
-      </Box>
-      <BrowserDetails
-        {...details}
-        headers={nerdStats?.stats}
-        snippets={snippets}
-        prompt={prompt}
-        response={nerdStats?.response}
-      />
-      {error && (
-        <ErrorModal
-          error={error}
-          setError={setError}
-          errorModalRef={errorModalRef}
-        />
-      )}
-    </Box>
+    <HeroViewport {...frame} isLoading={isLoading}>
+      {result.html
+        ? (
+          <Source html={result.html} bytes={result.bytes} />
+          )
+        : (
+          <Notice>{isLoading ? '' : EMPTY_NOTICE}</Notice>
+          )}
+    </HeroViewport>
   )
 }
