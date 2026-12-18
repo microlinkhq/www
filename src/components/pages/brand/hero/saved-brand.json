@@ -4,7 +4,7 @@
     "colorScheme": "light",
     "logo": {
       "icon": {
-        "url": "https://images.stripeassets.com/fzn2n1nzq965/4vVgZi0ZMoEzOhkcv7EVwK/8cce6fdcf2733b2ec8e99548908847ed/favicon.png?w=180&h=180",
+        "url": "https://cdn.microlink.io/logos/stripe.png",
         "type": "png",
         "width": 180,
         "height": 180
@@ -178,14 +178,7 @@
             1000
           ],
           "source": "self-hosted",
-          "files": [
-            {
-              "url": "https://b.stripecdn.com/mkt-ssr-statics/assets/Sohne-lxja1gkt.woff2",
-              "format": "woff2-variations",
-              "weight": "1 1000",
-              "style": "normal"
-            }
-          ]
+          "files": []
         }
       ],
       "scale": {
