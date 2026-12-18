@@ -129,7 +129,7 @@ export const PRODUCTS = {
   brand: {
     label: 'Brand',
     icon: PaletteIcon,
-    href: '/docs/api/parameters/brand',
+    href: '/brand',
     description: 'Logo, colors, fonts & design system of any site'
   },
   video: {

@@ -248,6 +248,12 @@ export const NAVIGATION_SECTIONS = [
             icon: Image
           }),
           createNavigationItem({
+            label: 'Brand',
+            href: '/brand',
+            description: 'Design system of any website',
+            icon: Palette
+          }),
+          createNavigationItem({
             label: 'Media',
             href: '/media',
             description: 'Direct video and audio files',

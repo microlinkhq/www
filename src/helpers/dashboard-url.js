@@ -64,6 +64,9 @@ export const PATH_PRODUCTS = {
   metadata: [
     '/metadata',
     '/logo',
+    '/brand',
+    '/tools/design-md',
+    '/docs/api/parameters/brand',
     '/insights',
     '/link-preview',
     '/embed',

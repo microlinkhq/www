@@ -11,7 +11,7 @@ Default: <Type children='false'/>
 
 It returns what an AI agent needs to rebuild the design of the target [url](/docs/api/parameters/url): the identity of the page (logo, colors, fonts) and the design system behind it (type scale, spacing, radius, shadows, components, layout).
 
-To see the answer for any site without writing code, the [DESIGN.md generator](/tools/design-md) reads it and writes a DESIGN.md file for coding agents.
+To see the answer for any site without writing code, the [DESIGN.md generator](/tools/design-md) reads it and writes a DESIGN.md file for coding agents. The [brand API](/brand) page shows what it returns for a live site.
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://stripe.com', brand: true }} />
 
