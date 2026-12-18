@@ -65,6 +65,20 @@ describe('silk motion', () => {
     expect(running.state.intro).toBeGreaterThan(0)
     expect(running.state.intro).toBeLessThan(1)
     expect(running.moving).toBe(true)
+    expect(scene({ s: { paused: false, speed: 5 } }).moving).toBe(true)
+    const held = scene({
+      state: { touch: 0 },
+      pointer: { inside: true },
+      s: { mouseInteraction: true },
+      dt: 0.2
+    })
+    const letGo = scene({
+      state: { touch: 1 },
+      s: { mouseInteraction: true },
+      dt: 0.2
+    })
+    expect(held.state.touch).toBeGreaterThan(0.4)
+    expect(letGo.state.touch).toBeGreaterThan(0.7)
     expect(
       scene({ state: { intro: 0 }, s: { intro: false } }).state.intro
     ).toBe(1)

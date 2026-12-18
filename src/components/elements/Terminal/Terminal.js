@@ -209,6 +209,9 @@ const CENTERED_ACTION = {
 
 const CORNER_ACTION = { ...COMPACT_ACTION_POSITION, top: 2, right: 2 }
 
+export const actionPlacement = centered =>
+  centered ? CENTERED_ACTION : CORNER_ACTION
+
 const TerminalProvider = ({
   ActionComponent = CodeCopy,
   text,
@@ -270,7 +273,7 @@ const TerminalProvider = ({
         )}
 
         {useCompactAction && ActionComponent && (
-          <Box css={theme(centerAction ? CENTERED_ACTION : CORNER_ACTION)}>
+          <Box css={theme(actionPlacement(centerAction))}>
             <ActionComponent text={text} />
           </Box>
         )}

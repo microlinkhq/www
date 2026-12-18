@@ -29,16 +29,20 @@ describe('integrations use case list', () => {
     const writeText = vi.fn(() => Promise.resolve())
     vi.stubGlobal('navigator', { clipboard: { writeText } })
     const dom = await mountInFakeDom(<UseCaseList useCases={USE_CASES} />)
-    const [, button] = dom.all(node => node.nodeName === 'BUTTON')
-    await act(async () => {
-      dom.props(button).onClick()
-    })
-    expect(writeText).toHaveBeenCalledWith(
-      `Set up Microlink from microlink.io/integrations\n\nThen, ${USE_CASES[1]}`
-    )
-    expect(button.attributes['data-copied']).toBe('true')
-    await dom.unmount()
-    vi.unstubAllGlobals()
+    try {
+      const [, button] = dom.all(node => node.nodeName === 'BUTTON')
+      await act(async () => {
+        dom.props(button).onClick()
+      })
+      expect(writeText).toHaveBeenCalledWith(
+        `Set up Microlink from microlink.io/integrations\n\nThen, ${USE_CASES[1]}`
+      )
+      expect(button.attributes['data-copied']).toBe('true')
+      expect(dom.text()).toContain(`Copied: ${USE_CASES[1]}`)
+    } finally {
+      await dom.unmount()
+      vi.unstubAllGlobals()
+    }
   })
 
   test('the second column starts at the midpoint, and a touch screen shows the icon', () => {
