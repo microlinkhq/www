@@ -29,7 +29,7 @@ export const RISE_IN_STEP_MS = 45
 
 export const riseInStagger = ({ count, start = 1 }) => css`
   & > * {
-    animation: ${riseIn} 440ms ${timings.short} both;
+    animation: ${riseIn} 440ms ${timings.short} backwards;
   }
 
   ${Array.from(
@@ -44,6 +44,16 @@ export const riseInStagger = ({ count, start = 1 }) => css`
   ${REDUCED_MOTION_MEDIA} {
     & > * {
       animation-name: ${fadeIn};
+    }
+  }
+`
+
+export const riseInOnScroll = css`
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: ${toolbarRiseIn} linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 240px;
     }
   }
 `

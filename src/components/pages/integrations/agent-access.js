@@ -14,6 +14,7 @@ import { layout, SECTION_VERTICAL_SPACING, theme } from 'theme'
 import { AgentLogos } from './agent-logos'
 import { useCopyField } from './copy-field'
 import { McpCard } from './mcp-card'
+import { Reveal } from './reveal'
 import { trackSetupPromptCopy } from './shared'
 
 export const MCP_DOCS_PATH = '/docs/api/getting-started/mcp'
@@ -45,7 +46,9 @@ export const AgentAccess = () => (
       px: [3, 3, 4, 4]
     })}
   >
-    <Subhead>Bring the web to any AI agent</Subhead>
+    <Reveal>
+      <Subhead>Bring the web to any AI agent</Subhead>
+    </Reveal>
     <Box
       css={theme({
         display: 'grid',

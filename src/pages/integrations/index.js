@@ -8,6 +8,7 @@ import { AgentAccess } from 'components/pages/integrations/agent-access'
 import { AgentInstructions } from 'components/pages/integrations/agent-instructions'
 import { AgentsFaq, FAQ_ITEMS } from 'components/pages/integrations/faq'
 import { Hero } from 'components/pages/integrations/hero'
+import { Reveal } from 'components/pages/integrations/reveal'
 import { Tasks } from 'components/pages/integrations/tasks'
 import { AGENT_CLIENTS } from 'helpers/agent-clients'
 import { HUB_COPY } from 'helpers/integrations-manifest'
@@ -118,7 +119,9 @@ const IntegrationsPage = () => (
     <AgentAccess />
     <Tasks />
     <AgentsFaq />
-    <AgentInstructions copy={HUB_COPY} />
+    <Reveal>
+      <AgentInstructions copy={HUB_COPY} />
+    </Reveal>
   </Layout>
 )
 

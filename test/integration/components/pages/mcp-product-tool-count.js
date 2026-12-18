@@ -47,4 +47,7 @@ test('every product-tool count matches the first three docs groups', () => {
   expect(read('src/pages/integrations/index.js')).toContain(
     `${word} product tools.`
   )
+  expect(
+    read('src/components/pages/integrations/connect-card.js').toLowerCase()
+  ).toContain(`${word} product tools`)
 })

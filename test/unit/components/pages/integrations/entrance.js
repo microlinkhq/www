@@ -21,7 +21,7 @@ describe('integrations entrance', () => {
     const delays = [...css.matchAll(/animation-delay:\s*(\d+)ms/g)].map(
       ([, delay]) => Number(delay)
     )
-    expect(delays).toHaveLength(16)
+    expect(delays).toHaveLength(15)
     delays.forEach((delay, index) =>
       expect(delay).toBe((index + 1) * RISE_IN_STEP_MS)
     )

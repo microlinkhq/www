@@ -10,6 +10,7 @@ import { colors, SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 import { ClientCard, ToolCard } from './client-card'
 import { DEVELOPER_TOOLS } from './developer-tools'
+import { HERO_BLOCKS } from './hero'
 
 const Band = styled(Box)`
   ${theme({
@@ -29,7 +30,7 @@ const GRID_MAX_WIDTH = '1200px'
 const HiddenTitle = styled.h2(visuallyHiddenCss)
 
 const CARD_COUNT = AGENT_CLIENTS.length + DEVELOPER_TOOLS.length
-const CARD_FIRST_BEAT = 5
+const CARD_FIRST_BEAT = HERO_BLOCKS + 1
 
 const Grid = styled(Box)`
   ${theme({

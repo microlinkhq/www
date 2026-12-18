@@ -47,6 +47,22 @@ const Card = styled(Link)`
     outline: 2px solid ${colors.link};
     outline-offset: 2px;
   }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    transition: border-color ${transition.short}, transform ${transition.short};
+
+    [data-arrow] {
+      transition: transform ${transition.short};
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    &:hover [data-arrow] {
+      transform: translate(2px, -2px);
+    }
+  }
 `
 
 const LogoPlaceholder = styled(Box)`
@@ -83,7 +99,10 @@ const HubCard = ({ id, href, title, action, media }) => (
       </Text>
       <Text css={theme({ m: 0, fontSize: 0, color: 'black60' })}>{action}</Text>
     </Box>
-    <Box css={theme({ flex: 'none', display: ['none', 'none', 'flex'] })}>
+    <Box
+      data-arrow
+      css={theme({ flex: 'none', display: ['none', 'none', 'flex'] })}
+    >
       <ArrowUpRight size={ARROW_SIZE} color={colors.black30} aria-hidden />
     </Box>
   </Card>

@@ -1,8 +1,14 @@
 import React from 'react'
+import styled from 'styled-components'
 
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
+import { riseInOnScroll } from 'helpers/rise-in'
 import { theme } from 'theme'
+
+const Shell = styled(Flex)`
+  ${riseInOnScroll}
+`
 
 const TONES = {
   light: { bg: 'pinky', color: 'black', muted: 'black60', border: 'black10' },
@@ -19,7 +25,7 @@ export const McpCard = ({
 }) => {
   const { bg, color, muted, border } = TONES[tone]
   return (
-    <Flex
+    <Shell
       css={theme({
         flexDirection: 'column',
         alignItems: 'flex-start',
@@ -56,6 +62,6 @@ export const McpCard = ({
         </Text>
         {children}
       </Flex>
-    </Flex>
+    </Shell>
   )
 }
