@@ -22,6 +22,7 @@ import {
 } from '../../../../../src/helpers/link-card'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../utils/render-markup'
+import { renderStyles, rulesOf } from '../../../../utils/render-styles'
 
 describe('EmbedTool switchers', () => {
   test('one card style option per variant, its thumbnail marked when active', () => {
@@ -92,6 +93,22 @@ describe('EmbedTool switchers', () => {
       ['radius', 16]
     ])
     await dom.unmount()
+    vi.unstubAllGlobals()
+  })
+
+  test('the frame presets wrap on a narrow row', () => {
+    const styles = renderStyles(
+      <FrameTab
+        config={DEFAULT_CONFIG}
+        set={() => {}}
+        setHoverTarget={() => {}}
+      />
+    )
+    for (const name of ['Border presets, pixels', 'Radius presets, pixels']) {
+      expect(rulesOf(styles, `aria-label="${name}"`), name).toContain(
+        'flex-wrap:wrap'
+      )
+    }
   })
 
   test('theme segments cover every theme option', () => {

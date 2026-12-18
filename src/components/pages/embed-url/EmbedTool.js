@@ -1484,6 +1484,7 @@ export const FrameTab = ({ config, set, setHoverTarget }) => {
               />
             </Flex>
             <SegmentedControl
+              wrap
               name='Border presets, pixels'
               options={BORDER_PRESETS}
               value={config.border}
@@ -1528,6 +1529,7 @@ export const FrameTab = ({ config, set, setHoverTarget }) => {
               />
             </Flex>
             <SegmentedControl
+              wrap
               name='Radius presets, pixels'
               options={RADIUS_PRESETS}
               value={config.radius}
