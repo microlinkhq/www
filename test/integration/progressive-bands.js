@@ -7,18 +7,17 @@ const BAND = /radial-gradient\(\s*circle at center right,[^`]*/g
 const INTERPOLATED_NAME = /\$\{(\w+)\}/g
 const THEME_COLOR = /colors\.([a-z]+)\d*/g
 
+const huesOf = band =>
+  new Set(Array.from(band.matchAll(THEME_COLOR), ([, hue]) => hue))
+
 const bandHues = (file, read) => {
   const source = read(file)
   const scope = source + read(path.join(path.dirname(file), 'shared.js'))
   const resolve = (_, name) =>
     scope.match(new RegExp(`\\b${name} = (colors\\.\\w+)`))?.[1]
 
-  return [...source.matchAll(BAND)].map(([band]) => [
-    ...new Set(
-      [...band.replace(INTERPOLATED_NAME, resolve).matchAll(THEME_COLOR)].map(
-        ([, hue]) => hue
-      )
-    )
+  return Array.from(source.matchAll(BAND), ([band]) => [
+    ...huesOf(band.replace(INTERPOLATED_NAME, resolve))
   ])
 }
 
