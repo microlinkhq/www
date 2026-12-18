@@ -50,11 +50,21 @@ const count = (html, text) => html.split(text).length - 1
 describe('media viewport', () => {
   test('plays a video with its artwork, url and details', () => {
     const html = render()
-    expect(html).toMatch(/<video[^>]*poster="https:\/\/pbs\.twimg\.com/)
+    expect(html).toMatch(/<video[^>]*poster="https:\/\/cdn\.microlink\.io\//)
     expect(html).toContain(SAVED_VIDEO.video.url)
     expect(html).toContain('video.url')
     expect(html).toContain('21.2 MB')
     expect(html).not.toContain('<audio')
+  })
+
+  test('the saved video reaches no third party before the visitor presses play', () => {
+    const html = render()
+    expect(html).toMatch(/<video[^>]*preload="none"/)
+    expect(html).toMatch(/<video[^>]*poster="https:\/\/cdn\.microlink\.io\//)
+  })
+
+  test('an audio file waits for play before it loads', () => {
+    expect(render({ result: SAVED_AUDIO })).toMatch(/<audio[^>]*preload="none"/)
   })
 
   test('plays one audio file once, naming both fields', () => {
