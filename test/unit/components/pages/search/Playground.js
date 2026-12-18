@@ -63,8 +63,15 @@ describe('search Playground surfaces and examples', () => {
     expect(html).toMatch(
       /role="tablist"[^>]*aria-label="Supported search surfaces"|aria-label="Supported search surfaces"[^>]*role="tablist"/
     )
-    VERTICAL_OPTIONS.forEach(({ value }) => {
-      expect(html).toContain(`id="${verticalTabId(value)}"`)
+    VERTICAL_OPTIONS.forEach(({ value, icon }) => {
+      expect(html).toMatch(
+        new RegExp(
+          `id="${verticalTabId(
+            value
+          )}"[^>]*aria-controls="${VERTICAL_PANEL_ID}"`
+        )
+      )
+      expect(icon, value).toBeTruthy()
     })
   })
 

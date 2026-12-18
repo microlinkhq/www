@@ -17,6 +17,10 @@ describe('Builder option groups', () => {
       dom
         .all(node => node.attributes.role === 'radiogroup')
         .map(node => node.attributes['aria-label'])
+    const checked = () =>
+      dom
+        .all(node => node.attributes['aria-checked'] === 'true')
+        .map(node => node.textContent)
     const [colors] = dom.all(
       node => node.nodeName === 'BUTTON' && node.textContent === 'Colors'
     )
@@ -24,6 +28,7 @@ describe('Builder option groups', () => {
     await dom.click(colors)
 
     expect(groupNames()).toEqual(['Size', 'Image position', 'Theme'])
+    expect(checked().slice(0, 2)).toEqual(['Medium', 'Top'])
     await dom.unmount()
   })
 })
