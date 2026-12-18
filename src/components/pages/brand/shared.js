@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 
 import { Link } from 'components/elements/Link'
+import { progressiveBand } from 'helpers/progressive-band'
 import {
   FREE_PLAN_REQUESTS_PER_DAY,
   KEYLESS_REQUESTS_PER_DAY
@@ -15,19 +16,7 @@ import {
 
 export const ACCENT = colors.grape7
 
-export const TIMINGS_ACCENT = `radial-gradient(
-  circle at center right,
-  ${colors.grape9} 0%,
-  ${colors.grape9} 48%,
-  ${colors.grape8} 48%,
-  ${colors.grape8} 52%,
-  ${colors.grape7} 52%,
-  ${colors.grape7} 65%,
-  ${colors.grape6} 65%,
-  ${colors.grape6} 79%,
-  ${colors.grape5} 79%,
-  ${colors.grape5} 100%
-)`
+export const TIMINGS_ACCENT = progressiveBand('grape')
 
 export const HERO = {
   title: 'Brand API for any website',
