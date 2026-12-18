@@ -177,9 +177,9 @@ describe('BackgroundDebugger', () => {
       ),
       'utf8'
     )
-    expect(source).toContain('require.context(')
-    expect(source).toContain("'../../../../.background-lab'")
-    expect(source).toContain('/^\\.\\/registry\\.js$/')
+    expect(source).toContain(
+      "require.context('../../../../.background-lab', false, /^\\.\\/registry\\.js$/)"
+    )
     expect(source).not.toContain('typeof require.context')
   })
 
