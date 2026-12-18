@@ -16,10 +16,12 @@ test('collects the urls a css value loads', () => {
   const brand = {
     components: {
       button: { background: 'url("double"), URL( \'single\' )', radius: 4 },
-      card: { background: 'linear-gradient(red, blue), url( bare )' }
+      card: {
+        background: 'linear-gradient(red, blue), url( bare ), url(tight)'
+      }
     }
   }
-  expect(brandAssetUrls(brand)).toEqual(['double', 'single', 'bare'])
+  expect(brandAssetUrls(brand)).toEqual(['double', 'single', 'bare', 'tight'])
 })
 
 test('collects the remote addresses a css value loads without url()', () => {
