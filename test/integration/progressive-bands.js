@@ -7,8 +7,9 @@ const BAND = /radial-gradient\(\s*circle at center right,[^`]*/g
 const INTERPOLATED_NAME = /\$\{(\w+)\}/g
 const THEME_COLOR = /colors\.([a-z]+)\d*/g
 
-const huesOf = band =>
-  new Set(Array.from(band.matchAll(THEME_COLOR), ([, hue]) => hue))
+const huesOf = band => [
+  ...new Set(Array.from(band.matchAll(THEME_COLOR), ([, hue]) => hue))
+]
 
 const bandHues = (file, read) => {
   const source = read(file)
@@ -16,9 +17,9 @@ const bandHues = (file, read) => {
   const resolve = (_, name) =>
     scope.match(new RegExp(`\\b${name} = (colors\\.\\w+)`))?.[1]
 
-  return Array.from(source.matchAll(BAND), ([band]) => [
-    ...huesOf(band.replace(INTERPOLATED_NAME, resolve))
-  ])
+  return Array.from(source.matchAll(BAND), ([band]) =>
+    huesOf(band.replace(INTERPOLATED_NAME, resolve))
+  )
 }
 
 const isMixed = hues => hues.length > 1
