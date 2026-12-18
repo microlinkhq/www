@@ -45,7 +45,10 @@ describe('segmented control usage', () => {
     ["'aria-pressed': value === id", true],
     ["setAttribute('aria-pressed', value === id)", true],
     ['aria-pressed={active}', false],
-    ['aria-pressed={!collapsed}', false]
+    ['aria-pressed={!collapsed}', false],
+    ['aria-pressed={active} disabled={a === b}', false],
+    ["setAttribute('aria-pressed', on)\nif (a === b) return", false],
+    ['aria-pressed={selected != null}', false]
   ])('%s counts as an own switcher: %s', (snippet, expected) => {
     expect(drawsOwnSwitcher(`<Flex ${snippet} />`)).toBe(expected)
   })
