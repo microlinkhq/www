@@ -1,11 +1,13 @@
 import React from 'react'
-import { describe, expect, test } from 'vitest'
+import themeSpec, { colors } from '../../../../../src/theme'
+import { describe, expect, test, vi } from 'vitest'
 
 import Playground, {
   EXAMPLE_PANEL_ID,
   VERTICAL_OPTIONS,
   VERTICAL_OUTPUT_TABS,
   VERTICAL_PANEL_ID,
+  exampleOptions,
   exampleTabId,
   outputPanelId,
   outputTabId,
@@ -13,6 +15,7 @@ import Playground, {
 } from '../../../../../src/components/pages/search/Playground'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../utils/render-markup'
+import { renderStyles } from '../../../../utils/render-styles'
 
 describe('search Playground output tabs', () => {
   const html = renderMarkup(<Playground />)
@@ -120,5 +123,23 @@ describe('search Playground surfaces and examples', () => {
       verticalTabId(second.value)
     )
     await dom.unmount()
+    vi.unstubAllGlobals()
+  })
+
+  test('only the selected example takes the card accent, on icon and title', () => {
+    const examples = [
+      { label: 'one', description: 'first' },
+      { label: 'two', description: 'second' }
+    ]
+    const titleColor = ({ label }) =>
+      label.props.children[0].props.css({ theme: themeSpec }).color
+    const [active, idle] = exampleOptions(examples, 0)
+
+    expect(active.icon.props.$active).toBe(true)
+    expect(idle.icon.props.$active).toBe(false)
+    expect(titleColor(active)).toBe(colors.secondary)
+    expect(titleColor(idle)).toBe(colors.black70)
+    expect(renderStyles(active.icon).css).toContain(colors.secondary)
+    expect(renderStyles(idle.icon).css).not.toContain(colors.secondary)
   })
 })

@@ -93,7 +93,7 @@ export const VERTICAL_OPTIONS = GOOGLE_VERTICALS.map(vertical => {
   }
 })
 
-const exampleOptions = (examples, activeIndex) =>
+export const exampleOptions = (examples, activeIndex) =>
   examples.map((example, index) => {
     const isActive = index === activeIndex
     return {
