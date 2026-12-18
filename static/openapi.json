@@ -1335,7 +1335,7 @@
             }
           },
           "500": {
-            "description": "An unexpected error occurred. Typical codes: EFATAL, EFATALCLIENT, EGOOGLELINK, EDETACHFAILED.",
+            "description": "An unexpected error occurred. Typical codes: EBRWSRFAILED, EFATAL, EFATALCLIENT, EGOOGLELINK, EDETACHFAILED.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1573,6 +1573,7 @@
               "EANIMATEDSCREENSHOT",
               "EAUTH",
               "ECACHEKEY",
+              "EBRWSRFAILED",
               "EBRWSRTIMEOUT",
               "ECONCURRENCY",
               "EDETACHFAILED",

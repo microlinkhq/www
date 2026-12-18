@@ -628,6 +628,10 @@
       "destination": "/docs/api/getting-started/overview"
     },
     {
+      "source": "/ebrwsrfailed",
+      "destination": "/docs/api/basics/error-codes#ebrwsrfailed"
+    },
+    {
       "source": "/ebrwsrtimeout",
       "destination": "/docs/api/basics/error-codes#ebrwsrtimeout"
     },
