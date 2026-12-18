@@ -22,21 +22,7 @@ export const HERO = {
   description:
     'Find the playable video or audio behind any URL. Microlink resolves the direct file, its dimensions, duration and type, so you can embed, transcribe or process it without scraping player markup.',
   cta: 'media:hero',
-  ctaLabel: 'Get your free API key',
-  editorHeight: 100,
-  examples: [
-    {
-      label: 'Video',
-      mqlCode: {
-        url: 'https://x.com/SpaceX/status/1732824684683784516',
-        video: true
-      }
-    },
-    {
-      label: 'Audio',
-      mqlCode: { url: 'https://changelog.com/podcast/600', audio: true }
-    }
-  ]
+  secondaryHref: '/docs/api/parameters/video'
 }
 
 export const TIMINGS = {

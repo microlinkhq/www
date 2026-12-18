@@ -1,0 +1,20 @@
+{
+  "url": "https://x.com/SpaceX/status/1732824684683784516",
+  "title": "SpaceX (@SpaceX) on X",
+  "publisher": "X",
+  "author": "SpaceX",
+  "image": {
+    "url": "https://pbs.twimg.com/ext_tw_video_thumb/1732820284301058052/pu/img/A-6jgWgxmMJ43_YO.jpg"
+  },
+  "video": {
+    "url": "https://video.twimg.com/ext_tw_video/1732820284301058052/pu/vid/avc1/1920x1080/K2NITCly19drRgED.mp4?tag=14",
+    "type": "mp4",
+    "size": 21193311,
+    "duration": 114,
+    "height": 1080,
+    "width": 1920,
+    "duration_pretty": "2m",
+    "size_pretty": "21.2 MB"
+  },
+  "audio": null
+}
