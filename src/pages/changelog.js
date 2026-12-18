@@ -37,7 +37,7 @@ const ChangelogPage = () => {
           We’re constantly improving the platform. See here notable changes in
           our lineup of products & improvements over the time.
         </Caption>
-        <Box css={theme({ pt: [3, null, 4] })}>
+        <Box css={theme({ pt: [3, null, 4], width: '100%' })}>
           <Markdown>
             <Content components={CHANGELOG_COMPONENTS} />
           </Markdown>
