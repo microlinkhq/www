@@ -5,6 +5,17 @@ import { describe, expect, test, vi } from 'vitest'
 
 import theme from '../../../../../../src/theme'
 
+vi.mock('components/elements/Box', () => ({
+  default: ({ children, css, ...props }) =>
+    createElement(
+      'div',
+      {
+        'aria-label': props['aria-label'],
+        'data-css': JSON.stringify(css?.({ theme }) ?? css)
+      },
+      children
+    )
+}))
 vi.mock('components/patterns/ApiError/ErrorModal', () => ({
   ErrorModal: ({ error }) => `modal:${error.message}`
 }))
@@ -44,6 +55,11 @@ const render = (format, content, props) =>
   )
 
 describe('file conversion viewport', () => {
+  test('puts a PDF on a grey surface', () => {
+    expect(render('pdf', 'x')).toContain(theme.colors.gray0)
+    expect(render('text', 'x')).not.toContain(theme.colors.gray0)
+  })
+
   test('lays each format out with its own view', () => {
     expect(render('markdown', '# Hi')).toContain('highlighted:# Hi')
     expect(render('text', '\n\n  Hi')).toContain('<article>Hi</article>')

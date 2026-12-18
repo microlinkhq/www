@@ -24,6 +24,13 @@ describe('textParagraphs', () => {
     ])
   })
 
+  test('skips list items that are not text', () => {
+    expect(textParagraphs(['One', null, 7, { a: 1 }, 'Two'])).toEqual([
+      'One',
+      'Two'
+    ])
+  })
+
   test('reads a selector that matched nothing as no text', () => {
     expect(textParagraphs(null)).toEqual([])
     expect(textParagraphs(undefined)).toEqual([])

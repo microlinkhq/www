@@ -24,6 +24,10 @@ const { Viewport } = await import(
   '../../../../../../src/components/pages/media/hero/viewport'
 )
 
+const { MediaHeading } = await import(
+  '../../../../../../src/components/pages/media/hero/media-card'
+)
+
 const render = props =>
   renderToStaticMarkup(
     createElement(
@@ -37,6 +41,9 @@ const render = props =>
       })
     )
   )
+
+const heading = result =>
+  renderToStaticMarkup(createElement(MediaHeading, { result }))
 
 const count = (html, text) => html.split(text).length - 1
 
@@ -70,6 +77,14 @@ describe('media viewport', () => {
     expect(render({ result: { video: SAVED_VIDEO.video } })).not.toContain(
       '<h3'
     )
+  })
+
+  test('shows a heading only for what the page has', () => {
+    const { video, title, publisher } = SAVED_VIDEO
+    expect(render()).toMatch(/<h3[^>]*>SpaceX \(@SpaceX\) on X<\/h3>/)
+    expect(render({ result: { video, publisher } })).not.toContain('<h3')
+    expect(render({ result: { video, title } })).not.toContain('<p')
+    expect(heading({ video })).toBe('')
   })
 
   test('asks for a kind when both are off', () => {

@@ -116,6 +116,7 @@ describe('file conversion hero', () => {
   })
 
   test('the current format asks for nothing', async () => {
+    await mount({ url: OTHER_URL })
     await act(async () => mocks.controls.onFormat('markdown'))
     expect(mocks.historyClick).not.toHaveBeenCalled()
     expect(mocks.fetchConversion).not.toHaveBeenCalled()
