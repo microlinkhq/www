@@ -4,9 +4,8 @@ import Box from 'components/elements/Box'
 import { ErrorModal } from 'components/patterns/ApiError/ErrorModal'
 import { BrowserDetails } from 'components/patterns/BrowserToolbar/BrowserDetails'
 import { useErrorModalFocus } from 'components/hook/use-error-modal-focus'
+import { VIEWPORT_HEIGHT } from 'components/patterns/BrowserHero/viewport'
 import { ResultView } from './result-view'
-
-const VIEWPORT_HEIGHT = ['440px', '480px', '520px', '560px']
 
 const surfaceOf = format => (format === 'pdf' ? 'gray0' : 'white')
 

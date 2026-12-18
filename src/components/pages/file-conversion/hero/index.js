@@ -3,6 +3,7 @@ import { agentUrlPrompt } from 'helpers/agent-prompt'
 import { trackEvent } from 'helpers/gtag'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { useOptionToggles } from 'components/hook/use-option-toggles'
+import { tabNeedsResponse } from 'helpers/browser-tabs'
 import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { BrowserHero } from 'components/patterns/BrowserHero/BrowserHero'
@@ -39,7 +40,11 @@ export const Hero = () => {
   const [options, handleToggle] = useOptionToggles({
     toggles: CONVERSION_TOGGLES,
     product: PRODUCT,
-    onChange: nextOptions => load(browser.currentUrl, { options: nextOptions })
+    onChange: nextOptions =>
+      load(browser.currentUrl, {
+        options: nextOptions,
+        needsResponseDetails: tabNeedsResponse(browser.details.activeTab)
+      })
   })
 
   const fetchConversion = useFetchConversion({

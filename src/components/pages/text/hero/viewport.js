@@ -1,31 +1,19 @@
 import React, { useRef } from 'react'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
-import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { ErrorModal } from 'components/patterns/ApiError/ErrorModal'
 import { BrowserDetails } from 'components/patterns/BrowserToolbar/BrowserDetails'
 import { useErrorModalFocus } from 'components/hook/use-error-modal-focus'
+import {
+  Notice,
+  VIEWPORT_HEIGHT
+} from 'components/patterns/BrowserHero/viewport'
 import { splitParagraphs, statsLabel } from './text-body'
 
-const VIEWPORT_HEIGHT = ['440px', '480px', '520px', '560px']
 const READING_WIDTH = '68ch'
 
 const EMPTY_NOTICE = 'No readable text matched on this page.'
-
-const Notice = ({ children }) => (
-  <Flex
-    css={theme({
-      height: '100%',
-      alignItems: 'center',
-      justifyContent: 'center',
-      textAlign: 'center',
-      px: 4
-    })}
-  >
-    <Text css={theme({ color: 'black60' })}>{children}</Text>
-  </Flex>
-)
 
 const StatsLine = ({ stats }) => (
   <Box

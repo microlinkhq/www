@@ -3,14 +3,15 @@ import styled from 'styled-components'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
-import Text from 'components/elements/Text'
 import { Code } from 'components/elements/CodeEditor/CodeEditor'
 import { ErrorModal } from 'components/patterns/ApiError/ErrorModal'
 import { BrowserDetails } from 'components/patterns/BrowserToolbar/BrowserDetails'
 import { useErrorModalFocus } from 'components/hook/use-error-modal-focus'
+import {
+  Notice,
+  VIEWPORT_HEIGHT
+} from 'components/patterns/BrowserHero/viewport'
 import { htmlSourceView, shownLabel, sizeLabel } from './html-source'
-
-const VIEWPORT_HEIGHT = ['440px', '480px', '520px', '560px']
 
 const EMPTY_NOTICE = 'This page returned no HTML for these options.'
 
@@ -40,20 +41,6 @@ const SourceBody = styled(Box)`
     overflow-wrap: anywhere;
   }
 `
-
-const Notice = ({ children }) => (
-  <Flex
-    css={theme({
-      height: '100%',
-      alignItems: 'center',
-      justifyContent: 'center',
-      textAlign: 'center',
-      px: 4
-    })}
-  >
-    <Text css={theme({ color: 'black60' })}>{children}</Text>
-  </Flex>
-)
 
 const Source = memo(function Source ({ html, bytes }) {
   const { text, isTruncated } = useMemo(() => htmlSourceView(html), [html])

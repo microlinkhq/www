@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { useOptionToggles } from 'components/hook/use-option-toggles'
+import { tabNeedsResponse } from 'helpers/browser-tabs'
 import { useReferrerPolicy } from 'components/hook/use-referrer-policy'
 import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
@@ -36,7 +37,10 @@ export const Hero = () => {
     product: 'media',
     onChange: nextOptions => {
       if (selectedKinds(nextOptions).length === 0) return
-      fetchMedia(browser.currentUrl, { options: nextOptions })
+      fetchMedia(browser.currentUrl, {
+        options: nextOptions,
+        needsResponseDetails: tabNeedsResponse(browser.details.activeTab)
+      })
     }
   })
 
