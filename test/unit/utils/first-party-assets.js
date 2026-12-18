@@ -22,6 +22,24 @@ test('collects the urls a css value loads', () => {
   expect(brandAssetUrls(brand)).toEqual(['double', 'single', 'bare'])
 })
 
+test('collects the remote addresses a css value loads without url()', () => {
+  const background = [
+    'image-set("https://a.test/1" 1x, \'HTTP://a.test/2\' 2x)',
+    '-webkit-image-set("//a.test/3" type("image/avif"))'
+  ].join(', ')
+  expect(brandAssetUrls({ background })).toEqual([
+    'https://a.test/1',
+    'HTTP://a.test/2',
+    '//a.test/3'
+  ])
+})
+
+test('reads a quoted css url whole', () => {
+  const inline = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>"
+  const background = `url("${inline}"), url('a)"b'), url("")`
+  expect(brandAssetUrls({ background })).toEqual([inline, 'a)"b'])
+})
+
 test('reports the urls served by someone else', () => {
   const thirdParty = [
     'https://vercel.com/static/bimi.svg',
