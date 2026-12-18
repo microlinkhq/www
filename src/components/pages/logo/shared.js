@@ -9,23 +9,12 @@ import {
 
 import { Link } from 'components/elements/Link'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { progressiveBand } from 'helpers/progressive-band'
 
 export const ACCENT = colors.yellow7
 export const TILE_BG = colors.yellow0
 
-export const TIMINGS_ACCENT = `radial-gradient(
-  circle at center right,
-  ${colors.orange9} 0%,
-  ${colors.orange9} 48%,
-  ${colors.yellow9} 48%,
-  ${colors.yellow9} 52%,
-  ${colors.orange8} 52%,
-  ${colors.orange8} 65%,
-  ${colors.yellow8} 65%,
-  ${colors.yellow8} 79%,
-  ${ACCENT} 79%,
-  ${ACCENT} 100%
-)`
+export const TIMINGS_ACCENT = progressiveBand('yellow')
 
 export const HERO = {
   title: 'Brand logo API for developers',

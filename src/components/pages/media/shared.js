@@ -10,23 +10,12 @@ import {
 
 import { Link } from 'components/elements/Link'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { progressiveBand } from 'helpers/progressive-band'
 
 export const ACCENT = colors.grape7
 export const TILE_BG = colors.grape0
 
-export const TIMINGS_ACCENT = `radial-gradient(
-  circle at center right,
-  ${colors.violet9} 0%,
-  ${colors.violet9} 48%,
-  ${colors.grape9} 48%,
-  ${colors.grape9} 52%,
-  ${colors.grape8} 52%,
-  ${colors.grape8} 65%,
-  ${colors.pink7} 65%,
-  ${colors.pink7} 79%,
-  ${ACCENT} 79%,
-  ${ACCENT} 100%
-)`
+export const TIMINGS_ACCENT = progressiveBand('grape')
 
 export const HERO = {
   title: 'Media extraction API for developers',
