@@ -22,13 +22,7 @@ export const HERO = {
   description:
     'Get the HTML a real browser sees, after JavaScript has run. One REST call returns the fully hydrated DOM of any URL, no headless Chrome to operate.',
   cta: 'html:hero',
-  ctaLabel: 'Get your free API key',
-  editorHeight: 100,
-  mqlCode: {
-    url: 'https://vercel.com',
-    data: { html: { attr: 'html' } },
-    meta: false
-  }
+  secondaryHref: '/docs/guides/content-conversion/url-to-html'
 }
 
 export const TIMINGS = {
