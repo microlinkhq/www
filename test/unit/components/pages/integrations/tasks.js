@@ -13,7 +13,9 @@ describe('integrations use case list', () => {
     expect(new Set(USE_CASES).size).toBe(100)
     expect(markup.match(/<ol[ >]/g)).toHaveLength(1)
     expect(markup.match(/<li[ >]/g)).toHaveLength(100)
-    expect(textOf(markup)).toContain('100 Microlink use cases')
+    expect(textOf(markup)).toContain(
+      '100 use cases for the Microlink MCP connector'
+    )
   })
 
   test('every use case is a prompt with a target URL or a quoted subject', () => {

@@ -98,7 +98,7 @@ describe('integrations hub page', () => {
       'The MCP connector for the live web',
       'MCP connectors for Claude, ChatGPT and other AI apps',
       'Bring the web to any AI agent',
-      '100 Microlink use cases',
+      '100 use cases for the Microlink MCP connector',
       'Product Information',
       'For AI agents'
     ]

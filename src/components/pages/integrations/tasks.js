@@ -23,7 +23,9 @@ export const Tasks = () => (
     })}
   >
     <Reveal>
-      <Subhead>{USE_CASES.length} Microlink use cases</Subhead>
+      <Subhead>
+        {USE_CASES.length} use cases for the Microlink MCP connector
+      </Subhead>
     </Reveal>
     <Box css={theme({ mt: 5, width: '100%' })}>
       <UseCaseList useCases={USE_CASES} />
