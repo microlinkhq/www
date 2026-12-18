@@ -67,7 +67,7 @@ export const Viewport = ({
             <BrandSections
               brand={result.brand}
               name={brandNameOf(result.url)}
-              groups={groups}
+              groups={groups.filter(group => result.groups.includes(group))}
               onCopy={copiedToast(toClipboard)}
             />
             )}

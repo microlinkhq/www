@@ -43,6 +43,4 @@ export const brandParams = (values = DEFAULT_VALUES) =>
   collapseBrand(toggleParams({ meta: false }, BRAND_TOGGLES, values))
 
 export const brandQuery = (url, values) =>
-  [`url=${encodeURIComponent(url)}`, paramsQuery(brandParams(values))]
-    .filter(Boolean)
-    .join('&')
+  `url=${encodeURIComponent(url)}&${paramsQuery(brandParams(values))}`

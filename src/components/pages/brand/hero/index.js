@@ -7,7 +7,12 @@ import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
 import { BrowserHero } from 'components/patterns/BrowserHero/BrowserHero'
 import { OptionToggles } from 'components/patterns/OptionToggles/OptionToggles'
 import SAVED_BRAND from './saved-brand.json'
-import { BRAND_TOGGLES, brandQuery, selectedGroups } from './brand-options'
+import {
+  BRAND_TOGGLES,
+  DEFAULT_VALUES,
+  brandQuery,
+  selectedGroups
+} from './brand-options'
 import { HERO } from '../shared'
 import { brandSnippets, useFetchBrand } from './use-fetch-brand'
 import { Viewport } from './viewport'
@@ -19,8 +24,13 @@ const DEFAULT_HISTORY = [
   'https://www.notion.com'
 ]
 
+const SAVED_RESULT = {
+  ...SAVED_BRAND,
+  groups: selectedGroups(DEFAULT_VALUES)
+}
+
 export const Hero = () => {
-  const [result, setResult] = useState(SAVED_BRAND)
+  const [result, setResult] = useState(SAVED_RESULT)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)
   const [nerdStats, setNerdStats] = useState(null)

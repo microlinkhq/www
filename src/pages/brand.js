@@ -56,7 +56,7 @@ const FEATURES = [
   {
     title: 'CSS Variables',
     description:
-      'The custom properties the page defines are returned as they are, so a token system maps across without reverse engineering.'
+      'Custom properties that set a color, a length or a font come back by name, with colors in hex, so your tokens map across.'
   },
   {
     title: 'Never Guessed',

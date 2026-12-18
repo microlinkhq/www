@@ -29,8 +29,6 @@ export const TIMINGS_ACCENT = `radial-gradient(
   ${colors.grape5} 100%
 )`
 
-export const DEMO_URL = 'https://stripe.com'
-
 export const HERO = {
   title: 'Brand API for any website',
   description:
@@ -156,13 +154,14 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I extract design tokens from a website?',
-    text: 'Yes. Colors come back by role with the CSS variables the page defines, typography as a scale from display to small, and layout as spacing, radius, shadow, breakpoint and motion scales. Map them to your own tokens, or turn them into a DESIGN.md file with the DESIGN.md generator.',
+    text: 'Yes. Colors come back by role next to the CSS variables that set colors, lengths and fonts, typography as a scale from display to small, and layout as spacing, radius, shadow, breakpoint and motion scales. Map them to your own tokens, or turn them into a DESIGN.md file with the DESIGN.md generator.',
     answer: (
       <>
         <div>
-          Yes. Colors come back by role with the CSS variables the page defines,
-          typography as a scale from display to small, and layout as spacing,
-          radius, shadow, breakpoint and motion scales.
+          Yes. Colors come back by role next to the CSS variables that set
+          colors, lengths and fonts, typography as a scale from display to
+          small, and layout as spacing, radius, shadow, breakpoint and motion
+          scales.
         </div>
         <div>
           Map them to your own tokens, or turn them into a DESIGN.md file with
