@@ -16,7 +16,7 @@ test('collects the urls a css value loads', () => {
   const brand = {
     components: {
       button: { background: 'url("double"), URL( \'single\' )', radius: 4 },
-      card: { background: 'linear-gradient(red, blue), url(bare)' }
+      card: { background: 'linear-gradient(red, blue), url( bare )' }
     }
   }
   expect(brandAssetUrls(brand)).toEqual(['double', 'single', 'bare'])
