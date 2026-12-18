@@ -354,7 +354,7 @@
 
 - **Improved** [Microlink API](/docs/api/getting-started/overview): Upgraded to use the [new Chrome Headless engine](https://developer.chrome.com/articles/new-headless/).
 - **New** [Microlink Geolocation](https://geolocation.microlink.io): Added [asn](https://geolocation.microlink.io/?asn) support.
-- **New** [Browserless v10](https://browserless.js.org): new headless by default & better error handling.
+- **Improved** [Browserless v10](https://browserless.js.org): new headless by default & better error handling.
 
 ### June 2023
 
@@ -497,7 +497,7 @@
 - **New** [Microlink](/): Added Telegram recipe.
 - **New** [Microlink](/): Added Reddit recipe.
 - **New** [Microlink OSS](/open-source) Released [keyv](https://github.com/microlinkhq/keyvhq).
-- **New** [Metascraper v5.22.0](https://metascraper.js.org): Added more heuristic cases for logo detection.
+- **Improved** [Metascraper v5.22.0](https://metascraper.js.org): Added more heuristic cases for logo detection.
 - **New** [Microlink Proxy](/blog/microlink-proxy-how-it-works): Added Walmart URLs support.
 
 ### June 2021
