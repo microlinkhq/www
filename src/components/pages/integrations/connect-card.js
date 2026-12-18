@@ -50,8 +50,10 @@ export const ConnectCard = () => (
       bg: 'white',
       border: 1,
       borderColor: 'black10',
-      borderRadius: 4,
-      boxShadow: 1
+      borderBottom: 0,
+      borderTopLeftRadius: 4,
+      borderTopRightRadius: 4,
+      boxShadow: 2
     })}
   >
     <Label>Paste this into your agent</Label>

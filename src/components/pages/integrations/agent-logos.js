@@ -45,13 +45,14 @@ export const liftFor = (index, active) =>
         scale: index === active ? ACTIVE_SCALE : 1
       }
 
+export const easeFor = active => (active === null ? EASE_RETURN : EASE_UP)
+
 const useGroupLift = () => {
   const ref = useRef(null)
   const lift = active => {
     Array.from(ref.current.children).forEach((node, index) => {
       const { shift, scale } = liftFor(index, active)
-      node.style.transitionTimingFunction =
-        active === null ? EASE_RETURN : EASE_UP
+      node.style.transitionTimingFunction = easeFor(active)
       node.style.setProperty('--shift', `${shift}px`)
       node.style.setProperty('--scale-active', scale)
     })

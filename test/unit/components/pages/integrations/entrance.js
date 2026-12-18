@@ -26,4 +26,17 @@ describe('integrations entrance', () => {
       expect(delay).toBe((index + 1) * RISE_IN_STEP_MS)
     )
   })
+
+  test('reduced motion fades the hero and the cards instead of lifting them', () => {
+    const css = stylesOf(<Hero />) + stylesOf(<Clients />)
+    const fade = [
+      ...css.matchAll(/@keyframes\s+([\w-]+)\s*\{([\s\S]*?)\}/g)
+    ].find(([, , body]) => /opacity:\s*0/.test(body) && !/transform/.test(body))
+    expect(fade).toBeTruthy()
+    expect(css).toMatch(
+      new RegExp(
+        `@media \\(prefers-reduced-motion:\\s*reduce\\)[^{]*\\{[^}]*animation-name:\\s*${fade[1]}`
+      )
+    )
+  })
 })

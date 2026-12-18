@@ -92,8 +92,8 @@ const useOffscreen = () => {
   useEffect(() => {
     const Observer = globalThis.IntersectionObserver
     if (!Observer) return undefined
-    const observer = new Observer(([entry]) =>
-      setOffscreen(!entry.isIntersecting)
+    const observer = new Observer(entries =>
+      setOffscreen(!entries.at(-1).isIntersecting)
     )
     observer.observe(ref.current)
     return () => observer.disconnect()

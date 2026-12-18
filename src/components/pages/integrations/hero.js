@@ -1,7 +1,6 @@
 import React from 'react'
 import styled from 'styled-components'
 
-import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import Caption from 'components/patterns/Caption/Caption'
@@ -9,6 +8,7 @@ import { riseInStagger } from 'helpers/rise-in'
 import { layout, SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 import { ConnectCard } from './connect-card'
+import { HeroBackdrop } from './hero-backdrop'
 
 export const HERO_BLOCKS = 3
 
@@ -42,15 +42,8 @@ export const Hero = () => (
       Screenshots, Markdown, PDFs and web search for Claude, ChatGPT or any AI
       agent.
     </Caption>
-    <Box
-      css={theme({
-        display: 'flex',
-        justifyContent: 'center',
-        mt: [4, 4, 4, 4],
-        width: '100%'
-      })}
-    >
+    <HeroBackdrop css={theme({ mt: [4, 4, 4, 4] })}>
       <ConnectCard />
-    </Box>
+    </HeroBackdrop>
   </Content>
 )

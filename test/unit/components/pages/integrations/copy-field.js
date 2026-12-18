@@ -7,7 +7,17 @@ import {
   useCopyField
 } from '../../../../../src/components/pages/integrations/copy-field'
 import { createHeadlessRoot } from '../../../../utils/headless-root'
+import { ServerStyleSheet } from 'styled-components'
+
 import { renderMarkup } from '../../../../utils/render-markup'
+
+const cssOf = element => {
+  const sheet = new ServerStyleSheet()
+  renderMarkup(sheet.collectStyles(element))
+  const css = sheet.getStyleTags()
+  sheet.seal()
+  return css
+}
 
 const COPIED_FEEDBACK_MS = 1500
 
@@ -45,6 +55,18 @@ describe('integrations copy field', () => {
     )
     expect(shownIcon(html)).toBe('check')
     expect(html).toMatch(/aria-live="polite"[^>]*>Copied the prompt<\/span>/)
+  })
+
+  test('the idle icon is the one the stylesheet hides', () => {
+    const css = cssOf(
+      <CopyField label='Microlink setup prompt' value='Set up Microlink' />
+    )
+    expect(css).toMatch(/\[data-active='false'\]\{[^}]*opacity:\s*0/)
+    expect(css).not.toMatch(/\[data-active='true'\]\{[^}]*opacity:\s*0/)
+    const reduced = css.match(
+      /@media \(prefers-reduced-motion:\s*reduce\)\{([^}]*)\}/
+    )
+    expect(reduced[1]).toMatch(/transition:\s*none/)
   })
 })
 

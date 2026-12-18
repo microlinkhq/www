@@ -20,19 +20,21 @@ import { trackSetupPromptCopy } from './shared'
 export const MCP_DOCS_PATH = '/docs/api/getting-started/mcp'
 export const MCP_LOCAL_DOCS_PATH = `${MCP_DOCS_PATH}#run-it-locally`
 
+export const CopyPromptButtonView = ({ copied, copy }) => (
+  <>
+    <Button onClick={copy}>{copied ? 'Copied' : 'Copy agent prompt'}</Button>
+    <span role='status' aria-live='polite' css={visuallyHiddenCss}>
+      {copied ? 'Copied the setup prompt' : ''}
+    </span>
+  </>
+)
+
 const CopyPromptButton = () => {
   const [copied, copy] = useCopyField({
     value: SETUP_PROMPT,
     onCopy: trackSetupPromptCopy
   })
-  return (
-    <>
-      <Button onClick={copy}>{copied ? 'Copied' : 'Copy agent prompt'}</Button>
-      <span role='status' aria-live='polite' css={visuallyHiddenCss}>
-        {copied ? 'Copied the setup prompt' : ''}
-      </span>
-    </>
-  )
+  return <CopyPromptButtonView copied={copied} copy={copy} />
 }
 
 export const AgentAccess = () => (
