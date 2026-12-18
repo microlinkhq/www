@@ -358,7 +358,7 @@
 
 ### December 2022
 
-- [Microlink](/): Added [logo](/logo) page.
+- [Microlink](/): Added logo page.
 - [Metascraper v5.33](https://metascraper.js.org): Improved Twitter integration.
 - [Metascraper v5.32.4](https://metascraper.js.org): Improved Spotify integration.
 

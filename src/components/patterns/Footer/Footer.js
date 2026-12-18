@@ -36,7 +36,6 @@ const FOOTER_COLUMNS = [
       { label: 'Embed', href: '/embed' },
       { label: 'Search', href: '/search' },
       { label: 'PDF', href: '/pdf' },
-      { label: 'Logo', href: '/logo' },
       { label: 'Brand', href: '/brand' },
       { label: 'HTML', href: '/html' },
       { label: 'Function', href: '/function' },

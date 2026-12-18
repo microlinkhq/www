@@ -158,14 +158,15 @@ export const FAQ_ITEMS = [
     )
   },
   {
-    question: 'I only need the logo. Which API should I use?',
-    text: 'The logo API. It returns the logo of any URL from the page markup, the DNS BIMI record or the favicon, with its palette, in a lighter request.',
+    question: 'Can I ask for the logo only?',
+    text: 'Yes. Ask for the logo group alone and the response carries only the logo: the icon, the wordmark and the dark variant, each with its URL, format and size.',
     answer: (
       <>
         <div>
-          The <Link href='/logo'>logo API</Link>. It returns the logo of any URL
-          from the page markup, the DNS BIMI record or the favicon, with its
-          palette, in a lighter request.
+          Yes. Ask for the{' '}
+          <Link href='/docs/api/parameters/brand/logo'>logo group</Link> alone
+          and the response carries only the logo: the icon, the wordmark and the
+          dark variant, each with its URL, format and size.
         </div>
       </>
     )

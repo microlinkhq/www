@@ -242,12 +242,6 @@ export const NAVIGATION_SECTIONS = [
             icon: TagIcon
           }),
           createNavigationItem({
-            label: 'Logo',
-            href: '/logo',
-            description: 'Favicons and website logos',
-            icon: Image
-          }),
-          createNavigationItem({
             label: 'Brand',
             href: '/brand',
             description: 'Design system of any website',
