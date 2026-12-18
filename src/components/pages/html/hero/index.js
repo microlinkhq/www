@@ -2,8 +2,7 @@ import React, { useMemo } from 'react'
 import { agentUrlPrompt } from 'helpers/agent-prompt'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { useOptionToggles } from 'components/hook/use-option-toggles'
-import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
-import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
+import { HeroWindow } from 'components/patterns/BrowserHero/HeroWindow'
 import { BrowserHero } from 'components/patterns/BrowserHero/BrowserHero'
 import { useHeroState } from 'components/patterns/BrowserHero/use-hero-state'
 import { OptionToggles } from 'components/patterns/OptionToggles/OptionToggles'
@@ -21,8 +20,8 @@ const DEFAULT_HISTORY = [
 ]
 
 export const Hero = () => {
-  const { result, isLoading, error, nerdStats, request } =
-    useHeroState(SAVED_HTML)
+  const hero = useHeroState(SAVED_HTML)
+  const { result, isLoading, nerdStats, request } = hero
 
   const [options, handleToggle] = useOptionToggles({
     toggles: HTML_TOGGLES,
@@ -53,28 +52,15 @@ export const Hero = () => {
 
   return (
     <BrowserHero intro={HERO}>
-      <BrowserWindow onClick={browser.handleWindowClick}>
-        <BrowserToolbar
-          {...browser.toolbar}
-          apiUrl={apiUrl}
-          content={{
-            headers: nerdStats?.stats,
-            snippets,
-            prompt,
-            response: nerdStats?.response
-          }}
-        />
-        <Viewport
-          result={result}
-          isLoading={isLoading}
-          details={browser.details}
-          nerdStats={nerdStats}
-          snippets={snippets}
-          prompt={prompt}
-          error={error}
-          setError={request.setError}
-        />
-      </BrowserWindow>
+      <HeroWindow
+        browser={browser}
+        hero={hero}
+        apiUrl={apiUrl}
+        snippets={snippets}
+        prompt={prompt}
+      >
+        {frame => <Viewport {...frame} result={result} />}
+      </HeroWindow>
       <OptionToggles
         label='HTML options'
         toggles={HTML_TOGGLES}

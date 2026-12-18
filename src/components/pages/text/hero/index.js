@@ -3,8 +3,7 @@ import { agentUrlPrompt } from 'helpers/agent-prompt'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { useOptionToggles } from 'components/hook/use-option-toggles'
 import { useStreamedContent } from 'components/hook/use-streamed-content'
-import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
-import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
+import { HeroWindow } from 'components/patterns/BrowserHero/HeroWindow'
 import { BrowserHero } from 'components/patterns/BrowserHero/BrowserHero'
 import { useHeroState } from 'components/patterns/BrowserHero/use-hero-state'
 import { OptionToggles } from 'components/patterns/OptionToggles/OptionToggles'
@@ -29,8 +28,8 @@ const SAVED_RESULT = {
 }
 
 export const Hero = () => {
-  const { result, isLoading, error, nerdStats, request } =
-    useHeroState(SAVED_RESULT)
+  const hero = useHeroState(SAVED_RESULT)
+  const { result, isLoading, nerdStats, request } = hero
 
   const content = useMemo(
     () => joinParagraphs(result.paragraphs),
@@ -71,29 +70,17 @@ export const Hero = () => {
 
   return (
     <BrowserHero intro={HERO}>
-      <BrowserWindow onClick={browser.handleWindowClick}>
-        <BrowserToolbar
-          {...browser.toolbar}
-          apiUrl={apiUrl}
-          content={{
-            headers: nerdStats?.stats,
-            snippets,
-            prompt,
-            response: nerdStats?.response
-          }}
-        />
-        <Viewport
-          content={displayedContent}
-          stats={stats}
-          isLoading={isLoading}
-          details={browser.details}
-          nerdStats={nerdStats}
-          snippets={snippets}
-          prompt={prompt}
-          error={error}
-          setError={request.setError}
-        />
-      </BrowserWindow>
+      <HeroWindow
+        browser={browser}
+        hero={hero}
+        apiUrl={apiUrl}
+        snippets={snippets}
+        prompt={prompt}
+      >
+        {frame => (
+          <Viewport {...frame} content={displayedContent} stats={stats} />
+        )}
+      </HeroWindow>
       <OptionToggles
         label='Text options'
         toggles={TEXT_TOGGLES}

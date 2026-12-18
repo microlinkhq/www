@@ -4,8 +4,7 @@ import { trackEvent } from 'helpers/gtag'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { useOptionToggles } from 'components/hook/use-option-toggles'
 import { tabNeedsResponse } from 'helpers/browser-tabs'
-import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
-import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
+import { HeroWindow } from 'components/patterns/BrowserHero/HeroWindow'
 import { BrowserHero } from 'components/patterns/BrowserHero/BrowserHero'
 import { useCancelRequest } from 'components/patterns/BrowserHero/use-hero-request'
 import { useHeroState } from 'components/patterns/BrowserHero/use-hero-state'
@@ -33,9 +32,8 @@ const DEFAULT_HISTORY = SAMPLES.map(({ url }) => url)
 
 export const Hero = () => {
   const [format, setFormat] = useState(DEFAULT_FORMAT)
-  const { result, isLoading, error, nerdStats, request } = useHeroState(() =>
-    savedResultOf(FIRST_URL)
-  )
+  const hero = useHeroState(() => savedResultOf(FIRST_URL))
+  const { result, isLoading, nerdStats, request } = hero
 
   const [options, handleToggle] = useOptionToggles({
     toggles: CONVERSION_TOGGLES,
@@ -122,28 +120,15 @@ export const Hero = () => {
 
   return (
     <BrowserHero intro={HERO}>
-      <BrowserWindow onClick={browser.handleWindowClick}>
-        <BrowserToolbar
-          {...browser.toolbar}
-          apiUrl={apiUrl}
-          content={{
-            headers: nerdStats?.stats,
-            snippets,
-            prompt,
-            response: nerdStats?.response
-          }}
-        />
-        <Viewport
-          result={result}
-          isLoading={isLoading}
-          details={browser.details}
-          nerdStats={nerdStats}
-          snippets={snippets}
-          prompt={prompt}
-          error={error}
-          setError={request.setError}
-        />
-      </BrowserWindow>
+      <HeroWindow
+        browser={browser}
+        hero={hero}
+        apiUrl={apiUrl}
+        snippets={snippets}
+        prompt={prompt}
+      >
+        {frame => <Viewport {...frame} result={result} />}
+      </HeroWindow>
       <ConversionControls
         format={format}
         onFormat={handleFormat}
