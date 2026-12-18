@@ -6,6 +6,9 @@ import { getErrorMeta } from '../../../src/helpers/api-error'
 const read = path =>
   readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8')
 
+const sectionOf = (path, heading) =>
+  read(path).split(`## ${heading}`)[1].split('\n## ')[0]
+
 const documentedCodes = read('src/content/docs/api/basics/error-codes.md')
   .split('\n')
   .filter(line => line.startsWith('## '))
@@ -37,9 +40,10 @@ test('an animated screenshot that needs more time is documented', () => {
 })
 
 test('an animated screenshot past the free plan limit is raised on Pro', () => {
-  const section = read('src/content/docs/api/basics/error-codes.md')
-    .split('## EANIMATEDSCREENSHOT')[1]
-    .split('\n## ')[0]
+  const section = sectionOf(
+    'src/content/docs/api/basics/error-codes.md',
+    'EANIMATEDSCREENSHOT'
+  )
   expect(section).toContain('free plan')
   expect(section).toContain('<ProBadge/>')
   expect(section).toContain('Pro plan')
@@ -76,9 +80,10 @@ test('a google link offers a retry, since Google releases a held link after the 
 })
 
 test('a lost browser is a 500, and a function page error is not', () => {
-  const section = read('src/content/docs/api/basics/error-codes.md')
-    .split('## EBRWSRFAILED')[1]
-    .split('\n## ')[0]
+  const section = sectionOf(
+    'src/content/docs/api/basics/error-codes.md',
+    'EBRWSRFAILED'
+  )
   expect(section).toContain('HTTP status `500`')
   expect(section).toContain('not a timeout')
   expect(section).toContain(
@@ -87,11 +92,10 @@ test('a lost browser is a 500, and a function page error is not', () => {
   expect(section).toContain('/docs/guides/function/troubleshooting#page-errors')
   expect(getErrorMeta('EBRWSRFAILED').showRetry).toBe(true)
 
-  const pageErrors = read(
-    'src/content/docs/guides/function/troubleshooting.md'
-  ).split('## Page errors')[1]
-  expect(pageErrors).toBeDefined()
-  const pageSection = pageErrors.split('\n## ')[0]
+  const pageSection = sectionOf(
+    'src/content/docs/guides/function/troubleshooting.md',
+    'Page errors'
+  )
   expect(pageSection).toContain('`200`')
   expect(pageSection).toContain('isFulfilled: false')
   expect(pageSection).toContain('`ProtocolError`')
