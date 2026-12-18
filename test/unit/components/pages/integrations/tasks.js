@@ -56,8 +56,30 @@ describe('integrations task marquee', () => {
     )
   })
 
-  test('renders no play or pause control', () => {
-    expect(renderMarkup(<Tasks />)).not.toContain('<button')
+  test('the only buttons copy a prompt, so there is no play or pause control', () => {
+    const buttons = renderMarkup(<Tasks />).match(/<button [^>]*>/g)
+    expect(buttons).toHaveLength(TASKS.length * 2)
+    buttons.forEach(tag => expect(tag).toContain('aria-label="Copy prompt: '))
+  })
+
+  test('only the first copy of each card takes keyboard focus', () => {
+    const buttons = renderMarkup(<Tasks />).match(/<button [^>]*>/g)
+    const skipped = buttons.filter(tag => tag.includes('tabindex="-1"'))
+    expect(skipped).toHaveLength(TASKS.length)
+  })
+
+  test('clicking a card copies its prompt and says so', async () => {
+    const writeText = vi.fn(() => Promise.resolve())
+    vi.stubGlobal('navigator', { clipboard: { writeText } })
+    const dom = await mountInFakeDom(<TasksMarquee rows={TASK_ROWS} />)
+    const [button] = dom.all(node => node.nodeName === 'BUTTON')
+    await act(async () => {
+      dom.props(button).onClick()
+    })
+    expect(writeText).toHaveBeenCalledWith(TASKS[0].prompt)
+    expect(button.attributes['data-copied']).toBe('true')
+    await dom.unmount()
+    vi.unstubAllGlobals()
   })
 
   test('each row is wider than a 2560px screen, so the loop never shows a gap', () => {

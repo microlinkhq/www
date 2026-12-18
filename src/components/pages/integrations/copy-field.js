@@ -69,6 +69,17 @@ const IconSwap = styled(Text).attrs({ as: 'span' })`
   }
 `
 
+export const CopyStatusIcon = ({ copied }) => (
+  <IconSwap aria-hidden='true'>
+    <span data-active={!copied}>
+      <Copy size={ICON_SIZE} />
+    </span>
+    <span data-active={copied}>
+      <Check size={ICON_SIZE} />
+    </span>
+  </IconSwap>
+)
+
 export const useCopyField = ({ value, onCopy }) => {
   const [copied, setCopied] = useState(false)
   const timer = useRef(null)
@@ -104,14 +115,7 @@ export const CopyFieldView = ({ label, value, highlight, copied, copy }) => (
       >
         {value}
       </Text>
-      <IconSwap aria-hidden='true'>
-        <span data-active={!copied}>
-          <Copy size={ICON_SIZE} />
-        </span>
-        <span data-active={copied}>
-          <Check size={ICON_SIZE} />
-        </span>
-      </IconSwap>
+      <CopyStatusIcon copied={copied} />
     </Field>
     <span role='status' aria-live='polite' css={visuallyHiddenCss}>
       {copied ? `Copied ${label}` : ''}

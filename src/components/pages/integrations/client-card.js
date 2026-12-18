@@ -19,6 +19,7 @@ const ARROW_SIZE = 18
 
 const Card = styled(Link)`
   ${theme({
+    position: 'relative',
     display: 'flex',
     bg: 'white',
     color: 'black',
@@ -43,6 +44,21 @@ const Card = styled(Link)`
     text-decoration: none;
   }
 
+  [data-arrow] {
+    ${theme({
+      position: 'absolute',
+      top: 2,
+      right: 2,
+      color: 'black30'
+    })};
+    transition: color ${transition.short};
+  }
+
+  &:hover [data-arrow],
+  &:focus-within [data-arrow] {
+    ${theme({ color: 'link' })};
+  }
+
   &:focus-within {
     outline: 2px solid ${colors.link};
     outline-offset: 2px;
@@ -52,7 +68,7 @@ const Card = styled(Link)`
     transition: border-color ${transition.short}, transform ${transition.short};
 
     [data-arrow] {
-      transition: transform ${transition.short};
+      transition: color ${transition.short}, transform ${transition.short};
     }
 
     &:hover {
@@ -99,11 +115,8 @@ const HubCard = ({ id, href, title, action, media }) => (
       </Text>
       <Text css={theme({ m: 0, fontSize: 0, color: 'black60' })}>{action}</Text>
     </Box>
-    <Box
-      data-arrow
-      css={theme({ flex: 'none', display: ['none', 'none', 'flex'] })}
-    >
-      <ArrowUpRight size={ARROW_SIZE} color={colors.black30} aria-hidden />
+    <Box data-arrow css={theme({ display: ['none', 'none', 'flex'] })}>
+      <ArrowUpRight size={ARROW_SIZE} aria-hidden />
     </Box>
   </Card>
 )

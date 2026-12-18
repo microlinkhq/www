@@ -237,6 +237,8 @@ const CodeEditor = ({
           : { width: TERMINAL_WIDTH }
       )}
       blinkCursor={false}
+      compactAction={showBlinkCursor}
+      centerAction={showBlinkCursor}
       {...props}
     >
       <TerminalTextWrapper $blinkCursor={showBlinkCursor} $wrap={wrapText}>

@@ -107,6 +107,7 @@ export const TerminalText = styled('div')`
     props.$compactAction || props.$autoHeight || props.$flushHeader
       ? space[3]
       : 0};
+  padding-right: ${props => (props.$centeredAction ? space[5] : '8px')};
   overflow: visible;
   font-size: 13px;
   line-height: 20px;
@@ -195,6 +196,19 @@ const TerminalHeaderAction = ({ ActionComponent, text, hasHeaderContent }) =>
       <ActionComponent text={text} />
       )
 
+const COMPACT_ACTION_POSITION = { position: 'absolute', zIndex: 2 }
+
+const CENTERED_ACTION = {
+  ...COMPACT_ACTION_POSITION,
+  display: 'flex',
+  alignItems: 'center',
+  top: 0,
+  bottom: 0,
+  right: 3
+}
+
+const CORNER_ACTION = { ...COMPACT_ACTION_POSITION, top: 2, right: 2 }
+
 const TerminalProvider = ({
   ActionComponent = CodeCopy,
   text,
@@ -210,6 +224,7 @@ const TerminalProvider = ({
   showTitle = true,
   showAction = true,
   compactAction = false,
+  centerAction = false,
   autoHeight = false,
   ...props
 }) => {
@@ -255,14 +270,7 @@ const TerminalProvider = ({
         )}
 
         {useCompactAction && ActionComponent && (
-          <Box
-            css={theme({
-              position: 'absolute',
-              top: 2,
-              right: 2,
-              zIndex: 2
-            })}
-          >
+          <Box css={theme(centerAction ? CENTERED_ACTION : CORNER_ACTION)}>
             <ActionComponent text={text} />
           </Box>
         )}
@@ -277,6 +285,7 @@ const TerminalProvider = ({
           $compactAction={useCompactAction}
           $flushHeader={hasHeaderContent}
           $autoHeight={autoHeight}
+          $centeredAction={useCompactAction && centerAction}
         >
           {children}
         </TerminalText>

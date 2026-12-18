@@ -38,7 +38,8 @@ export const Hero = () => (
         textAlign: 'center'
       })}
     >
-      The MCP connector for <Accent forwardedAs='span'>the live web</Accent>
+      The <Accent forwardedAs='span'>MCP</Accent> connector for the{' '}
+      <Accent forwardedAs='span'>live web</Accent>
     </Heading>
     <Caption
       forwardedAs='h2'

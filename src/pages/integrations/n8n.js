@@ -2,6 +2,7 @@ import React from 'react'
 
 import Box from 'components/elements/Box'
 import Meta from 'components/elements/Meta/Meta'
+import { DashedGridOverlay } from 'components/patterns/DashedGridOverlay'
 import Faq from 'components/patterns/Faq/Faq'
 import Layout from 'components/patterns/Layout'
 import OpenSource, { getRepoStars } from 'components/patterns/OpenSource'
@@ -98,8 +99,9 @@ export const Head = () => (
 )
 
 const N8nPage = () => (
-  <Layout>
-    <Box css={theme({ bg: 'white' })}>
+  <Layout css={theme({ position: 'relative' })}>
+    <DashedGridOverlay aria-hidden='true' />
+    <Box css={theme({ position: 'relative', zIndex: 1 })}>
       <Hero />
       <Operations />
       <Workflow />

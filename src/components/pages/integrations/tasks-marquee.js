@@ -3,8 +3,14 @@ import styled, { css, keyframes } from 'styled-components'
 
 import Box from 'components/elements/Box'
 import Text from 'components/elements/Text'
+import { focusRing } from 'components/elements/field-chrome'
+import {
+  CopyStatusIcon,
+  useCopyField
+} from 'components/pages/integrations/copy-field'
 import { REDUCED_MOTION_MEDIA } from 'helpers/reduced-motion'
-import { theme } from 'theme'
+import { visuallyHiddenCss } from 'helpers/visually-hidden'
+import { colors, theme, transition } from 'theme'
 
 export const CARD_WIDTH = 280
 const SECONDS_PER_CARD = 8
@@ -42,7 +48,7 @@ const Track = styled(Box)`
 const Rows = styled(Box)`
   ${theme({ width: '100%', minWidth: 0 })};
 
-  &:hover ${Track}, &[data-paused='true'] ${Track} {
+  &:hover ${Track}, &:focus-within ${Track}, &[data-paused='true'] ${Track} {
     animation-play-state: paused;
   }
 
@@ -53,8 +59,83 @@ const Rows = styled(Box)`
   }
 `
 
+const CopyOverlay = styled.button`
+  ${theme({
+    position: 'absolute',
+    display: 'flex',
+    alignItems: 'flex-start',
+    justifyContent: 'flex-end',
+    width: '100%',
+    height: '100%',
+    p: 3,
+    m: 0,
+    border: 0,
+    borderRadius: 3,
+    bg: 'transparent'
+  })};
+  top: 0;
+  left: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  > span {
+    opacity: 0;
+    transition: opacity ${transition.short};
+  }
+
+  &:hover > span,
+  &:focus-visible > span,
+  &[data-copied='true'] > span {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: ${focusRing(colors.link)};
+  }
+
+  @media (hover: none) {
+    > span {
+      opacity: 1;
+    }
+  }
+`
+
+const CopyPrompt = ({ title, prompt, clone }) => {
+  const [copied, copy] = useCopyField({ value: prompt })
+  return (
+    <>
+      <CopyOverlay
+        type='button'
+        aria-label={`Copy prompt: ${title}`}
+        tabIndex={clone ? -1 : undefined}
+        data-copied={copied}
+        onClick={copy}
+      >
+        <CopyStatusIcon copied={copied} />
+      </CopyOverlay>
+      <span role='status' aria-live='polite' css={visuallyHiddenCss}>
+        {copied ? `Copied prompt: ${title}` : ''}
+      </span>
+    </>
+  )
+}
+
+const TaskCard = styled(Box)`
+  ${theme({ position: 'relative' })};
+  transition: border-color ${transition.short};
+
+  &:hover {
+    ${theme({ borderColor: 'link' })};
+  }
+`
+
+const resetScroll = ({ currentTarget, relatedTarget }) => {
+  if (!currentTarget.contains(relatedTarget)) currentTarget.scrollLeft = 0
+}
+
 const Task = ({ title, prompt, clone }) => (
-  <Box
+  <TaskCard
     as='li'
     data-clone={clone}
     aria-hidden={clone || undefined}
@@ -63,8 +144,10 @@ const Task = ({ title, prompt, clone }) => (
       width: CARD_WIDTH,
       mr: 3,
       p: 4,
-      bg: 'black05',
+      bg: 'white',
       color: 'black',
+      border: 1,
+      borderColor: 'black10',
       borderRadius: 3,
       textAlign: 'left'
     })}
@@ -83,7 +166,8 @@ const Task = ({ title, prompt, clone }) => (
     >
       {prompt}
     </Text>
-  </Box>
+    <CopyPrompt title={title} prompt={prompt} clone={clone} />
+  </TaskCard>
 )
 
 const useOffscreen = () => {
@@ -107,7 +191,11 @@ export const TasksMarquee = ({ rows }) => {
   return (
     <Rows ref={ref} data-paused={offscreen}>
       {rows.map((tasks, row) => (
-        <Viewport key={tasks[0].title} css={theme({ mt: row ? 3 : 0 })}>
+        <Viewport
+          key={tasks[0].title}
+          css={theme({ mt: row ? 3 : 0 })}
+          onBlur={resetScroll}
+        >
           <Track
             as='ul'
             $duration={tasks.length * SECONDS_PER_CARD}
