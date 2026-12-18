@@ -6,6 +6,7 @@ import { describe, expect, test } from 'vitest'
 import { renderMarkup } from '../../../../utils/render-markup'
 import { CHANGELOG_COMPONENTS } from '../../../../../src/components/pages/changelog'
 import { CHANGELOG_TAGS } from '../../../../../src/components/pages/changelog/tag'
+import { groupByTag } from '../../../../../src/components/pages/changelog/group-by-tag'
 import { withBrandLogos } from '../../../../../src/components/patterns/BrandName'
 import { CHANGELOG_BRANDS } from '../../../../../src/components/patterns/BrandName/changelog-brands'
 
@@ -102,5 +103,43 @@ describe('changelog tags', () => {
     for (const tag of Object.keys(CHANGELOG_TAGS)) {
       expect(renderMarkup(<Tag>{tag}</Tag>)).toContain(tag)
     }
+  })
+})
+
+describe('changelog timeline', () => {
+  const { li: Item, strong: Tag, ul: List } = CHANGELOG_COMPONENTS
+  const entry = (tag, text) => (
+    <Item key={text}>
+      <Tag>{tag}</Tag> {text}
+    </Item>
+  )
+  const entries = [
+    entry('Fixed', 'one'),
+    '\n',
+    entry('Fixed', 'two'),
+    entry('New', 'three'),
+    <Item key='milestone'>four</Item>,
+    entry('Fixed', 'five')
+  ]
+
+  test('groups back-to-back entries of one tag without reordering', () => {
+    expect(
+      groupByTag(entries).map(run => [run.tag, run.entries.length])
+    ).toEqual([
+      ['Fixed', 2],
+      ['New', 1],
+      [null, 1],
+      ['Fixed', 1]
+    ])
+  })
+
+  test('takes the tag out of the entry text', () => {
+    const [{ entries: fixed }] = groupByTag(entries)
+    expect(fixed[0].props.children).toEqual(['', 'one'])
+  })
+
+  test('draws one tag per run', () => {
+    const markup = renderMarkup(<List>{entries}</List>)
+    expect(markup.match(/<strong/g)).toHaveLength(3)
   })
 })

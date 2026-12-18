@@ -9,19 +9,19 @@ export const CHANGELOG_TAGS = {
   Fixed: { bg: 'orange0', color: 'orange9' }
 }
 
-const TAG_WIDTH = '6.5em'
+const TAG_FONT_SIZE = '12px'
 
 export const ChangelogTag = ({ children }) => (
   <Box
     as='strong'
     css={theme({
       display: 'inline-block',
-      width: TAG_WIDTH,
-      mr: 2,
+      px: 2,
       borderRadius: 3,
-      textAlign: 'center',
       textTransform: 'uppercase',
-      fontSize: 0,
+      fontFamily: 'sans',
+      fontSize: TAG_FONT_SIZE,
+      lineHeight: 2,
       fontWeight: 'bold',
       letterSpacing: 1,
       ...CHANGELOG_TAGS[children]

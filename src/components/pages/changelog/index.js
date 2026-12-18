@@ -6,6 +6,7 @@ import { withBrandLogos } from 'components/patterns/BrandName'
 import { CHANGELOG_BRANDS } from 'components/patterns/BrandName/changelog-brands'
 
 import { ChangelogTag } from './tag'
+import { ChangelogList, ChangelogMonth } from './timeline'
 
 const withLogos = children =>
   React.Children.map(children, child => withBrandLogos(child, CHANGELOG_BRANDS))
@@ -20,6 +21,8 @@ const ChangelogLink = ({ children, ...props }) => (
 
 export const CHANGELOG_COMPONENTS = {
   a: ChangelogLink,
+  h3: ChangelogMonth,
   li: ChangelogItem,
-  strong: ChangelogTag
+  strong: ChangelogTag,
+  ul: ChangelogList
 }
