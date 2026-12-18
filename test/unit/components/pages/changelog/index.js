@@ -84,7 +84,8 @@ describe('changelog brand logos', () => {
   })
 })
 
-const MILESTONE_RE = /crossed [\d,]+|special thanks|sponsored \[unavatar/i
+const MILESTONE_RE =
+  /^- \[[^\]]+\]\([^)]*\):? (crossed [\d,]+|special thanks|sponsored \[unavatar)/i
 
 describe('changelog tags', () => {
   const entries = changelog.split('\n').filter(line => line.startsWith('- '))
@@ -141,5 +142,28 @@ describe('changelog timeline', () => {
   test('draws one tag per run', () => {
     const markup = renderMarkup(<List>{entries}</List>)
     expect(markup.match(/<strong/g)).toHaveLength(3)
+  })
+})
+
+describe('changelog bold text', () => {
+  const { li: Item, strong: Tag } = CHANGELOG_COMPONENTS
+
+  test('leaves bold words that are not tags as plain bold', () => {
+    expect(renderMarkup(<Tag>this</Tag>)).toBe('<strong>this</strong>')
+    const [run] = groupByTag([
+      <Item key='a'>
+        <Tag>this</Tag> option
+      </Item>
+    ])
+    expect(run.tag).toBeNull()
+  })
+
+  test('exempts only entries that open as a milestone', () => {
+    expect(MILESTONE_RE.test('- [unavatar.io](/a) Crossed 1,000 stars.')).toBe(
+      true
+    )
+    expect(
+      MILESTONE_RE.test('- [Microlink](/a): Added a page, special thanks.')
+    ).toBe(false)
   })
 })

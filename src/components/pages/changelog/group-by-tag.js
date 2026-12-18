@@ -1,10 +1,12 @@
 import React from 'react'
 
-import { ChangelogTag } from 'components/patterns/ChangelogTag'
+import { ChangelogTag, isChangelogTag } from 'components/patterns/ChangelogTag'
 
 const splitTag = entry => {
   const [first, ...rest] = React.Children.toArray(entry.props.children)
-  if (first?.type !== ChangelogTag) return { tag: null, entry }
+  if (first?.type !== ChangelogTag || !isChangelogTag(first.props.children)) {
+    return { tag: null, entry }
+  }
   const [lead, ...tail] = rest
   const content = typeof lead === 'string' ? [lead.trimStart(), ...tail] : rest
   return {

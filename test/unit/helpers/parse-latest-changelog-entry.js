@@ -1,8 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import {
-  changelogBannerScope,
-  parseLatestChangelogEntry
-} from '../../../src/helpers/parse-latest-changelog-entry'
+import { parseLatestChangelogEntry } from '../../../src/helpers/parse-latest-changelog-entry'
 
 test('returns the first changelog bullet with its entry href', () => {
   const markdown = `### July 2026
@@ -27,15 +24,6 @@ test('falls back to the product href when the description has no link', () => {
     description: 'Fixed screenshots.',
     href: 'https://browserless.js.org'
   })
-})
-
-test('scopes the banner by product', () => {
-  expect(changelogBannerScope('Microlink')).toBeNull()
-  expect(changelogBannerScope('Microlink Blog')).toBe('blog')
-  expect(changelogBannerScope('Microlink API')).toBe('api')
-  expect(changelogBannerScope('Browserless v13.9')).toBe('browserless')
-  expect(changelogBannerScope('Metascraper v5.57')).toBe('metascraper')
-  expect(changelogBannerScope('unavatar.io')).toBe('unavatar')
 })
 
 test('returns null when no entry is present', () => {

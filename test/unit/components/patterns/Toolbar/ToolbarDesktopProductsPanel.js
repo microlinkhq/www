@@ -23,7 +23,7 @@ describe('toolbar products panel', () => {
       />
     )
 
-    expect(html).toMatch(/<strong[^>]*>Fixed<\/strong> api:/)
+    expect(html).toMatch(/<strong[^>]*>Fixed<\/strong> Microlink API:/)
     expect(html).not.toContain('New')
     expect(html).toContain('Faster captures')
     expect(html).toContain('Changelog')
