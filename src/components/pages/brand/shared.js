@@ -34,9 +34,7 @@ export const HERO = {
   description:
     'Send a URL, get its design back: logo, colors, fonts, type scale, spacing, shadows and component styles, read from a live browser render of the page.',
   cta: 'brand:hero',
-  ctaLabel: 'Get your free API key',
-  secondaryHref: '/docs/api/parameters/brand',
-  secondaryLabel: 'Read the docs'
+  secondaryHref: '/docs/api/parameters/brand'
 }
 
 export const TIMINGS = {

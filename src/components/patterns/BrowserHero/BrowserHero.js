@@ -11,14 +11,14 @@ import {
 } from 'components/patterns/ProductStory'
 import { SignupLink } from 'components/patterns/SignupLink'
 
-export const BROWSER_HERO_LAYOUT = {
+const BROWSER_HERO_LAYOUT = {
   maxWidth: ['100%', '100%', '100%', `calc(${layout.large} * 1.7)`],
   mainWidth: '55%',
   secondaryWidth: '45%',
   gap: [1, 1, 1, 5]
 }
 
-export const BrowserHeroIntro = ({
+const BrowserHeroIntro = ({
   title,
   description,
   cta,
