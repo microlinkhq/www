@@ -10,23 +10,12 @@ import {
 
 import { Link } from 'components/elements/Link'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { progressiveBand } from 'helpers/progressive-band'
 
 export const ACCENT = colors.orange8
 export const TILE_BG = colors.orange0
 
-export const TIMINGS_ACCENT = `radial-gradient(
-  circle at center right,
-  ${colors.red9} 0%,
-  ${colors.red9} 48%,
-  ${colors.orange9} 48%,
-  ${colors.orange9} 52%,
-  ${colors.orange8} 52%,
-  ${colors.orange8} 65%,
-  ${colors.orange7} 65%,
-  ${colors.orange7} 79%,
-  ${colors.yellow7} 79%,
-  ${colors.yellow7} 100%
-)`
+export const TIMINGS_ACCENT = progressiveBand('orange')
 
 export const HERO = {
   title: 'File conversion API for developers',
