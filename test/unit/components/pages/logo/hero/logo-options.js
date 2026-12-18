@@ -22,20 +22,11 @@ describe('logoQuery', () => {
       `${ENCODED}&filter=logo`
     )
   })
-
-  test('the dark theme adds colorScheme', () => {
-    expect(logoQuery(URL, { ...DEFAULT_VALUES, dark: true })).toBe(
-      `${ENCODED}&palette&colorScheme=dark&filter=logo`
-    )
-  })
 })
 
 describe('logoParams', () => {
   test('feeds the snippets the same options as the request', () => {
     expect(logoParams()).toEqual({ palette: true, filter: 'logo' })
-    expect(logoParams({ palette: false, dark: true })).toEqual({
-      colorScheme: 'dark',
-      filter: 'logo'
-    })
+    expect(logoParams({ palette: false })).toEqual({ filter: 'logo' })
   })
 })

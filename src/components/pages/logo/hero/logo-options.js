@@ -12,12 +12,6 @@ export const LOGO_TOGGLES = [
     label: 'Palette',
     defaultValue: true,
     params: on => (on ? { palette: true } : {})
-  },
-  {
-    name: 'dark',
-    label: 'Dark theme',
-    defaultValue: false,
-    params: on => (on ? { colorScheme: 'dark' } : {})
   }
 ]
 
