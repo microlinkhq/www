@@ -14,7 +14,8 @@ describe('toolbar products panel', () => {
       <ToolbarDesktopProductsPanel
         section={products()}
         latestChangelogEntry={{
-          product: 'screenshot',
+          tag: 'Fixed',
+          product: 'Microlink API',
           href: '/changelog/screenshot',
           description: 'Faster captures'
         }}
@@ -22,9 +23,26 @@ describe('toolbar products panel', () => {
       />
     )
 
-    expect(html).toContain('New(screenshot):')
+    expect(html).toMatch(/<strong[^>]*>Fixed<\/strong> Microlink API:/)
+    expect(html).not.toContain('New')
     expect(html).toContain('Faster captures')
     expect(html).toContain('Changelog')
+  })
+
+  test('starts an untagged banner label at the product name', () => {
+    const html = renderMarkup(
+      <ToolbarDesktopProductsPanel
+        section={products()}
+        latestChangelogEntry={{
+          product: 'unavatar.io',
+          href: '/changelog',
+          description: 'Crossed 1,000 stars.'
+        }}
+        onItemClick={() => {}}
+      />
+    )
+
+    expect(html).toMatch(/>unavatar\.io:</)
   })
 
   test('omits the changelog row when there is no entry', () => {

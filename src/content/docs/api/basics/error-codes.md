@@ -58,6 +58,20 @@ You need a <ProBadge/> plan for using [cacheKey](/docs/api/parameters/cacheKey) 
 
 Send the request with an [API key](/docs/api/basics/authentication). The free one works.
 
+## EBRWSRFAILED
+
+**Message**
+
+The browser could not complete the request for `<url>`. Send it again.
+
+**Solution**
+
+The browser was lost or failed while working on the target [url](/docs/api/parameters/url). The request fails with HTTP status `500`, and it is not a timeout: a longer [timeout](/docs/api/parameters/timeout) does not prevent it.
+
+Send the same request again. If it keeps happening, use the `report` link of the response to send us the request.
+
+A [function](/docs/api/parameters/function) whose own code hits a protocol error, or loses its page, does not end in this error: the request answers `200` with a [failed function result](/docs/guides/function/troubleshooting#page-errors).
+
 ## EBRWSRTIMEOUT
 
 **Message**

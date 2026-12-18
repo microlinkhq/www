@@ -190,7 +190,7 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
             'The daily or monthly rate limit has been reached. Code: ERATE.'
           ),
           500: errorResponse(
-            'An unexpected error occurred. Typical codes: EFATAL, EFATALCLIENT, EGOOGLELINK, EDETACHFAILED.'
+            'An unexpected error occurred. Typical codes: EBRWSRFAILED, EFATAL, EFATALCLIENT, EGOOGLELINK, EDETACHFAILED.'
           ),
           503: errorResponse(
             'Google is holding the Google result link given as url before it redirects (EGOOGLELINK), or a `detach` request could not be queued (EDETACHQUEUE). The `Retry-After` header says when to try again.',
