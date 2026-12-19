@@ -1,9 +1,22 @@
 import fs from 'node:fs'
+import path from 'node:path'
 import { expect, test } from 'vitest'
 
 const read = file => fs.readFileSync(file, 'utf8').replace(/\s+/g, ' ')
 
 const templateSlot = name => `\${${name}}`
+
+const FEATURES_PAGES_DIR = 'src/pages/features'
+
+const featureSharedFiles = () =>
+  fs
+    .readdirSync(FEATURES_PAGES_DIR)
+    .filter(file => file.endsWith('.js'))
+    .map(file => {
+      const slug = file === 'index.js' ? 'features' : path.basename(file, '.js')
+      return `src/components/pages/${slug}/shared.js`
+    })
+    .sort()
 
 const LEADS = [
   [
@@ -49,6 +62,10 @@ const LEADS = [
     'Serve repeat requests from cache, free and instant. Set ttl with a humanized duration such as 1d on any request, and staleTtl keeps responses fast while a fresh copy is fetched.'
   ]
 ]
+
+test('every feature page is in the hero lead list', () => {
+  expect(featureSharedFiles()).toEqual(LEADS.map(([file]) => file).sort())
+})
 
 test.each(LEADS)('%s leads with what the reader does or gets', (file, lead) => {
   expect(read(file)).toContain(lead)

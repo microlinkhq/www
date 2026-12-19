@@ -7,11 +7,12 @@ const read = file =>
     .replace(/\s*<br \/>\s*/g, ' ')
     .replace(/\s+/g, ' ')
 
-const LEADS = [
-  [
-    'src/pages/tools.js',
-    'Free tools for screenshots, PDFs, Markdown, embeds, videos and more. Each runs on the Microlink API, built for apps and AI agents.'
-  ],
+const INDEX_LEAD = [
+  'src/pages/tools.js',
+  'Free tools for screenshots, PDFs, Markdown, embeds, videos and more. Each runs on the Microlink API, built for apps and AI agents.'
+]
+
+const TOOL_LEADS = [
   [
     'src/components/pages/sharing-debugger/hero/index.js',
     'Paste a URL. Preview how it appears on X, Facebook, LinkedIn, and every major network. Validate its Open Graph, Twitter Cards, JSON-LD, microdata, and RDFa.'
@@ -30,13 +31,18 @@ const LEADS = [
   ]
 ]
 
-test.each(LEADS)('%s opens with what a pasted URL returns', (file, lead) => {
+test('src/pages/tools.js opens with what the tools offer', () => {
+  const [file, lead] = INDEX_LEAD
   expect(read(file)).toContain(lead)
 })
 
-test.each(LEADS.filter(([file]) => file !== 'src/pages/tools.js'))(
-  '%s lead starts with pasting a URL',
-  (_, lead) => {
-    expect(lead).toMatch(/^Paste (a URL|up to \d+ URLs)/)
+test.each(TOOL_LEADS)(
+  '%s opens with what a pasted URL returns',
+  (file, lead) => {
+    expect(read(file)).toContain(lead)
   }
 )
+
+test.each(TOOL_LEADS)('%s lead starts with pasting a URL', (_, lead) => {
+  expect(lead).toMatch(/^Paste (a URL|up to \d+ URLs)/)
+})

@@ -2,10 +2,9 @@ import fs from 'node:fs'
 import { expect, test } from 'vitest'
 
 const JSX_ENTITIES = [
-  [/\{' '\}/g, ' '],
+  [/\}\r?\n\s*/g, '}'],
   [/&nbsp;/g, ' '],
-  [/&times;/g, '×'],
-  [/&#8209;/g, '-']
+  [/&times;/g, '×']
 ]
 
 const read = file =>

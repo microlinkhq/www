@@ -1,6 +1,9 @@
 import fs from 'node:fs'
 import { expect, test } from 'vitest'
 
+import { INDUSTRIES } from '../../../src/components/patterns/UseCaseStory/registry/industries.js'
+import { VERTICALS } from '../../../src/components/patterns/UseCaseStory/registry/verticals.js'
+
 const read = file => fs.readFileSync(file, 'utf8').replace(/\s+/g, ' ')
 
 const LEADS = [
@@ -22,7 +25,7 @@ const LEADS = [
   ],
   [
     'src/components/pages/use-cases/proxy/rotating-proxy-alternative.js',
-    'Your app or agent asks for a page and gets the page.'
+    'A rotating proxy API sells you exits; you still have to run the browser, notice the block, choose the next IP and decide when a site deserves a residential one. A scraping API with built-in proxies moves those decisions to the other side of the request. With any API key, the free one included, Microlink routes blocked requests through its proxy tiers automatically and learns per domain which route works. Your app or agent asks for a page and gets the page.'
   ],
   [
     'src/components/pages/use-cases/proxy/scrape-cloudflare-protected-sites.js',
@@ -258,6 +261,10 @@ const LEADS = [
   ],
   [
     'src/components/patterns/UseCaseStory/registry/verticals.js',
+    'Capture websites as screenshots: mobile and dark mode captures, single elements, pages behind a login, bot-protected sites, Open Graph images and bursty traffic. One problem per page, with the exact options that solve it, code you can paste, and a note on when it is not the right tool.'
+  ],
+  [
+    'src/components/patterns/UseCaseStory/registry/verticals.js',
     'Feed LLMs, RAG pipelines and AI agents clean Markdown from web pages, documents and videos: boilerplate-free articles, metadata frontmatter, JavaScript-rendered apps, PDFs and office files, YouTube transcripts and crawl-scale conversion. One problem per page, with the code to run and what the conversion does not cover.'
   ],
   [
@@ -285,6 +292,20 @@ const LEADS = [
     'Get the main image of a URL with its dimensions from Microlink, and let Magnific upscale it with AI when it is too small for where it is going. Both steps run on hosted URLs, so nothing gets downloaded or re-uploaded in between.'
   ]
 ]
+
+test('every industry and vertical hub intro is in the hero lead list', () => {
+  const leadsFor = target =>
+    LEADS.filter(([file]) => file === target)
+      .map(([, lead]) => lead)
+      .sort()
+
+  expect(
+    leadsFor('src/components/patterns/UseCaseStory/registry/industries.js')
+  ).toEqual(INDUSTRIES.map(({ intro }) => intro).sort())
+  expect(
+    leadsFor('src/components/patterns/UseCaseStory/registry/verticals.js')
+  ).toEqual(VERTICALS.map(({ hub }) => hub.intro).sort())
+})
 
 test.each(LEADS)('%s opens with what the reader does', (file, lead) => {
   expect(read(file)).toContain(lead)

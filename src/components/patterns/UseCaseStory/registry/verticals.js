@@ -16,7 +16,7 @@ export const VERTICALS = [
         'Screenshot API recipes with code: mobile and dark mode captures, single elements, pages behind a login, blocked sites and Open Graph images.',
       h1: 'Website screenshot use cases',
       intro:
-        'Recipes for the jobs a website screenshot API gets hired for: mobile and dark mode captures, single elements, pages behind a login, bot-protected sites, Open Graph images and bursty traffic. One problem per page, with the exact options that solve it, code you can paste, and a note on when it is not the right tool.',
+        'Capture websites as screenshots: mobile and dark mode captures, single elements, pages behind a login, bot-protected sites, Open Graph images and bursty traffic. One problem per page, with the exact options that solve it, code you can paste, and a note on when it is not the right tool.',
       cta: {
         headlinePrefix: 'Ready to capture',
         headlineAccent: 'any website',
