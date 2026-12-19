@@ -488,6 +488,67 @@ describe('upsertSkillsRepository', () => {
     }
   )
 
+  test('replaces a partial clone whose promisor config was removed', async () => {
+    const origin = createOrigin()
+    git(origin, ['config', 'uploadpack.allowFilter', 'true'])
+    addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
+    renameSkill(origin, 'oldname', 'optimo', SECOND, `${SIMILAR_BODY}edited\n`)
+    const repoDir = remember(
+      mkdtempSync(path.join(tmpdir(), 'skills-blobless-'))
+    )
+    execFileSync('git', [
+      'clone',
+      '-q',
+      '--filter=blob:none',
+      '--no-checkout',
+      fileUrl(origin),
+      repoDir
+    ])
+    git(repoDir, ['config', '--unset', 'remote.origin.promisor'])
+    git(repoDir, ['config', '--unset', 'remote.origin.partialclonefilter'])
+    git(repoDir, ['config', 'review.marker', 'keep'])
+    goOffline(repoDir)
+    await expect(getSkillDates('optimo', repoDir)).rejects.toThrow()
+    git(repoDir, ['remote', 'set-url', 'origin', fileUrl(origin)])
+
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+    goOffline(repoDir)
+
+    expect(() => git(repoDir, ['config', '--get', 'review.marker'])).toThrow()
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: SECOND_ISO
+    })
+  })
+
+  test('lets two overlapping upserts finish on the same clone', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
+    renameSkill(origin, 'oldname', 'optimo', SECOND, `${SIMILAR_BODY}edited\n`)
+    const repoDir = remember(
+      mkdtempSync(path.join(tmpdir(), 'skills-blobless-'))
+    )
+    execFileSync('git', [
+      'clone',
+      '-q',
+      '--filter=blob:none',
+      '--no-checkout',
+      fileUrl(origin),
+      repoDir
+    ])
+
+    await Promise.all([
+      upsertSkillsRepository(repoDir, fileUrl(origin)),
+      upsertSkillsRepository(repoDir, fileUrl(origin))
+    ])
+    goOffline(repoDir)
+
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: SECOND_ISO
+    })
+  })
+
   test('replaces a cached clone that still has a partial clone filter', async () => {
     const origin = createOrigin()
     git(origin, ['config', 'uploadpack.allowFilter', 'true'])

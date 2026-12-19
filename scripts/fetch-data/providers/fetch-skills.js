@@ -4,6 +4,7 @@ const { execFile } = require('node:child_process')
 const { existsSync, statSync } = require('node:fs')
 const { mkdir, readdir, readFile, rm, writeFile } = require('node:fs/promises')
 const path = require('node:path')
+const { setTimeout: delay } = require('node:timers/promises')
 const { promisify } = require('node:util')
 const jsonFuture = require('json-future')
 const YAML = require('yaml')
@@ -132,6 +133,10 @@ const isShallowRepository = async repoDir => {
 }
 
 const GIT_CONFIG_KEY_UNSET = 1
+const PROMISOR_PACK_SUFFIX = '.promisor'
+const UPSERT_LOCK_SUFFIX = '.upsert-lock'
+const UPSERT_LOCK_RETRY_MS = 25
+const UPSERT_LOCK_TIMEOUT_MS = 30000
 
 const readGitConfig = async (repoDir, key, flags = []) => {
   try {
@@ -143,7 +148,15 @@ const readGitConfig = async (repoDir, key, flags = []) => {
   }
 }
 
+const hasPromisorPack = async repoDir => {
+  const packDir = path.join(repoDir, '.git', 'objects', 'pack')
+  if (!existsSync(packDir)) return false
+  const names = await readdir(packDir)
+  return names.some(name => name.endsWith(PROMISOR_PACK_SUFFIX))
+}
+
 const isPartialClone = async repoDir => {
+  if (await hasPromisorPack(repoDir)) return true
   const promisor = await readGitConfig(repoDir, 'remote.origin.promisor', [
     '--bool'
   ])
@@ -163,21 +176,42 @@ const hasGitDirectory = repoDir => {
 const hasReusableClone = async repoDir =>
   hasGitDirectory(repoDir) && !(await isPartialClone(repoDir))
 
+const acquireUpsertLock = async repoDir => {
+  const lockDir = `${repoDir}${UPSERT_LOCK_SUFFIX}`
+  await mkdir(path.dirname(repoDir), { recursive: true })
+  const started = Date.now()
+  for (;;) {
+    try {
+      await mkdir(lockDir)
+      return lockDir
+    } catch (error) {
+      if (error.code !== 'EEXIST') throw error
+      if (Date.now() - started > UPSERT_LOCK_TIMEOUT_MS) throw error
+      await delay(UPSERT_LOCK_RETRY_MS)
+    }
+  }
+}
+
 const upsertSkillsRepository = async (
   repoDir = SKILLS_REPO_DIR,
   repoUrl = SKILLS_REPO_URL
 ) => {
-  if (await hasReusableClone(repoDir)) {
-    if (await isShallowRepository(repoDir)) {
-      await gitIn(repoDir, 'fetch', '--unshallow')
+  const lockDir = await acquireUpsertLock(repoDir)
+  try {
+    if (await hasReusableClone(repoDir)) {
+      if (await isShallowRepository(repoDir)) {
+        await gitIn(repoDir, 'fetch', '--unshallow')
+      }
+      await gitIn(repoDir, 'pull', '--ff-only')
+      return
     }
-    await gitIn(repoDir, 'pull', '--ff-only')
-    return
-  }
 
-  await rm(repoDir, { recursive: true, force: true })
-  await mkdir(path.dirname(repoDir), { recursive: true })
-  await run('git', ['clone', repoUrl, repoDir])
+    await rm(repoDir, { recursive: true, force: true })
+    await mkdir(path.dirname(repoDir), { recursive: true })
+    await run('git', ['clone', repoUrl, repoDir])
+  } finally {
+    await rm(lockDir, { recursive: true, force: true })
+  }
 }
 
 const toIsoDate = value => new Date(value).toISOString()
