@@ -12,7 +12,7 @@ import { renderMarkup, textOf } from '../../../../utils/render-markup'
 describe('integrations use case list', () => {
   test('lists a hundred different use cases in one ordered list', () => {
     const markup = renderMarkup(<Tasks />)
-    expect(new Set(USE_CASES).size).toBe(100)
+    expect(new Set(USE_CASES.map(({ text }) => text)).size).toBe(100)
     expect(markup.match(/<ol[ >]/g)).toHaveLength(1)
     expect(markup.match(/<li[ >]/g)).toHaveLength(100)
     expect(textOf(markup)).toContain(
@@ -22,7 +22,18 @@ describe('integrations use case list', () => {
 
   test('every use case is a prompt with a target URL or a quoted subject', () => {
     const target = /[a-z0-9-]+\.(com|org|io|dev|app)\b|“[^”]+”/i
-    expect(USE_CASES.filter(useCase => !target.test(useCase))).toEqual([])
+    expect(USE_CASES.filter(({ text }) => !target.test(text))).toEqual([])
+  })
+
+  test('each use case links to its guide, named after the task', () => {
+    const markup = renderMarkup(<UseCaseList useCases={USE_CASES} />)
+    const hrefs = Array.from(
+      markup.matchAll(/<a[^>]*href="([^"]+)"/g),
+      ([, href]) => href
+    )
+    expect(hrefs).toEqual(USE_CASES.map(({ href }) => href))
+    expect(textOf(markup)).toContain(`Guide: ${USE_CASES[0].text}`)
+    expect(markup).not.toContain('target="_blank"')
   })
 
   test('clicking a use case copies the setup line, then the use case', async () => {
@@ -35,10 +46,10 @@ describe('integrations use case list', () => {
         dom.props(button).onClick()
       })
       expect(writeText).toHaveBeenCalledWith(
-        `Set up Microlink from microlink.io/integrations\n\nThen, ${USE_CASES[1]}`
+        `Set up Microlink from microlink.io/integrations\n\nThen, ${USE_CASES[1].text}`
       )
       expect(button.attributes['data-copied']).toBe('true')
-      expect(dom.text()).toContain(`Copied: ${USE_CASES[1]}`)
+      expect(dom.text()).toContain(`Copied: ${USE_CASES[1].text}`)
     } finally {
       await dom.unmount()
       vi.unstubAllGlobals()
@@ -47,7 +58,11 @@ describe('integrations use case list', () => {
 
   test('the second column starts at the midpoint, and a touch screen shows the icon', () => {
     const sheet = new ServerStyleSheet()
-    renderMarkup(sheet.collectStyles(<UseCaseList useCases={['One case']} />))
+    renderMarkup(
+      sheet.collectStyles(
+        <UseCaseList useCases={[{ text: 'One case', href: '/pdf' }]} />
+      )
+    )
     const css = sheet.getStyleTags().replace(/\s/g, '')
     sheet.seal()
     const marker = `nth-child(${USE_CASES.length / 2 + 1})`
