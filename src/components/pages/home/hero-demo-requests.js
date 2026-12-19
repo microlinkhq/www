@@ -59,7 +59,6 @@ const REQUEST_OPTS = {
   },
   search: {},
   pdf: { pdf: true },
-  logo: { palette: true },
   brand: { brand: true, meta: false },
   video: { video: true },
   audio: { audio: true }
@@ -80,7 +79,6 @@ const DEMO_URLS = {
   sitemap: 'https://nodejs.org/sitemap.xml',
   function: 'https://example.com',
   pdf: 'https://www.raycast.com',
-  logo: 'https://github.com',
   brand: 'https://stripe.com',
   video: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
   audio: 'https://open.spotify.com/track/1W2919zs8SBCLTrOB1ftQT'

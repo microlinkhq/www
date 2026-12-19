@@ -110,15 +110,13 @@ describe('home hero prompts', () => {
   })
 
   test.each([
+    'fetch logo of stripe.com',
     'fetch the logo of stripe.com',
     'brand logo of stripe.com',
     'favicon of stripe.com',
-    'icon of stripe.com',
-    'get brand logo of stripe.com',
-    'get brand favicon of stripe.com',
-    'get brand icon of stripe.com'
-  ])('"%s" still picks the logo vertical', text => {
-    expect(parseLocal(text).vertical).toBe('logo')
+    'icon of stripe.com'
+  ])('"%s" picks the brand vertical, which carries the logo', text => {
+    expect(parseLocal(text).vertical).toBe('brand')
   })
 
   test('a pdf phrase stays pdf when the sentence also says logo', () => {

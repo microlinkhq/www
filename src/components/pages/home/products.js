@@ -985,71 +985,6 @@ const PdfPreview = () => (
   </Box>
 )
 
-const LOGO_WIDTHS = ['56%', '38%', '20%']
-const LOGO_PALETTE = [
-  '#EC427C',
-  '#780C31',
-  '#F286AB',
-  '#644CA4',
-  '#8B0D38',
-  '#3D0618',
-  '#3A0618'
-]
-
-const LogoTile = styled(Flex)(
-  theme({ borderRadius: 5, bg: 'white' }),
-  css`
-    aspect-ratio: 1;
-    border: 1px solid ${tone.border};
-    align-items: center;
-    justify-content: center;
-  `
-)
-
-const LogoImg = styled.img`
-  display: block;
-  height: auto;
-`
-
-const Swatch = styled.span`
-  flex: 1;
-  height: 34px;
-`
-
-const LogoPreview = () => (
-  <Box css={theme({ mt: 3 })}>
-    <Box
-      css={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(3,1fr)',
-        gap: '10px'
-      }}
-    >
-      {LOGO_WIDTHS.map(width => (
-        <LogoTile key={width}>
-          <LogoImg
-            src={Microlink.logoUri}
-            alt='Microlink logo'
-            css={{ width }}
-          />
-        </LogoTile>
-      ))}
-    </Box>
-    <Flex
-      css={{
-        marginTop: '12px',
-        borderRadius: radius.sm,
-        overflow: 'hidden',
-        boxShadow: shadows[2]
-      }}
-    >
-      {LOGO_PALETTE.map(c => (
-        <Swatch key={c} css={{ background: c }} />
-      ))}
-    </Flex>
-  </Box>
-)
-
 const SEARCH_RESULTS = [
   {
     name: 'Microlink',
@@ -2345,14 +2280,9 @@ const Products = () => (
         </Feature>
       </Row>
 
-      <Row $template='8fr 4fr'>
-        <Feature vertical='automation'>
-          <AutomationPreview />
-        </Feature>
-        <Feature vertical='logo'>
-          <LogoPreview />
-        </Feature>
-      </Row>
+      <Feature vertical='automation'>
+        <AutomationPreview />
+      </Feature>
 
       <Feature vertical='brand'>
         <BrandPreview />

@@ -5,7 +5,6 @@ import { Markdown } from 'components/icons/Markdown'
 import { PDF } from 'components/icons/PDF'
 import { Lighthouse } from 'components/icons/Lighthouse'
 import { Terminal } from 'components/icons/Terminal'
-import { Shapes } from 'components/icons/Shapes'
 import {
   Link as LinkIcon,
   Code as CodeIcon,
@@ -120,12 +119,6 @@ export const PRODUCTS = {
     href: '/pdf',
     description: 'Print-ready documents from any page'
   },
-  logo: {
-    label: 'Logo',
-    icon: Shapes,
-    href: '/brand',
-    description: 'Logos, favicons & brand palettes for any site'
-  },
   brand: {
     label: 'Brand',
     icon: PaletteIcon,
@@ -169,7 +162,6 @@ export const PRODUCT_TILES = {
     color: colors.violet7
   },
   pdf: { bg: colors.red0, color: colors.red6 },
-  logo: { bg: colors.yellow0, color: colors.yellow7 },
   brand: { bg: colors.grape0, color: colors.grape7 },
   search: { bg: colors.blue0, color: colors.blue7 },
   technologies: { bg: colors.violet0, color: colors.violet7 },

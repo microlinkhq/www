@@ -92,19 +92,15 @@ console.log(text)
 // → 'Wikipedia is a free online encyclopedia…'`)
   },
   {
-    id: 'logo',
-    title: 'Fetch a logo',
-    description: 'Get the brand logo and optional palette.',
-    snippet: sdkExample(`const { url, palette } = await microlink.logo(
-  '${DEMO_URLS.logo}',
-  { palette: true }
+    id: 'brand',
+    title: 'Extract a brand',
+    description: 'Get the logo, colors and fonts of any site.',
+    snippet:
+      sdkExample(`const { logo, colors, typography } = await microlink.brand(
+  '${DEMO_URLS.brand}'
 )
 
-console.log({ url, palette })
-// → {
-//   url: 'https://cdn.microlink.io/….png',
-//   palette: ['#24292f', '#ffffff', …]
-// }`)
+console.log({ logo, colors, typography })`)
   },
   {
     id: 'technologies',

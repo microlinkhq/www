@@ -137,13 +137,6 @@ const CODE_TAB = {
     log: 'pdf.url',
     comment: 'hosted PDF URL'
   },
-  logo: {
-    binding: 'logo',
-    method: 'logo',
-    opts: { palette: true },
-    log: 'logo.url',
-    comment: 'the brand logo URL'
-  },
   brand: {
     binding: '{ brand }',
     method: 'metadata',
@@ -183,7 +176,6 @@ const PROMPTS = {
   function: 'run function',
   search: 'search the web',
   pdf: 'generate PDF',
-  logo: 'fetch logo',
   brand: 'get brand',
   video: 'extract video',
   audio: 'extract audio'
@@ -197,10 +189,9 @@ const PARSE_RULES = [
     /screenshot|screen ?shot|capture|snap|take a (pic|photo|picture|shot)|image of|how .* looks?/
   ],
   ['pdf', /\bpdf\b|print|printable|to a doc|as a doc/],
-  ['logo', /\blogo\b|favicon|\bicon of\b/],
   [
     'brand',
-    /\bbrand\b|design ?system|colou?r palette|\bfonts?\b|typography|style ?guide/
+    /\bbrand\b|\blogo\b|favicon|\bicon of\b|design ?system|colou?r palette|\bfonts?\b|typography|style ?guide/
   ],
   [
     'lighthouse',
@@ -242,7 +233,6 @@ const PARSE_RULES = [
 ]
 
 const PROMPT_VERTICALS = Object.keys(PROMPTS)
-const LOGO_RULE = PARSE_RULES.find(([name]) => name === 'logo')[1]
 
 const TRANSCRIPT_INTENT = /lyrics|transcript|subtitles|captions/
 
@@ -283,10 +273,7 @@ const parseLocal = text => {
   }
   const t = (raw ? src.replace(raw, ' ') : src).toLowerCase()
   const phrase = PROMPT_VERTICALS.find(key => hasPhrase(t, PROMPTS[key]))
-  const vertical =
-    phrase === 'brand' && LOGO_RULE.test(t)
-      ? 'logo'
-      : phrase || keywordVertical(t)
+  const vertical = phrase || keywordVertical(t)
   return { vertical, url, raw, hasUrl: !!url }
 }
 
