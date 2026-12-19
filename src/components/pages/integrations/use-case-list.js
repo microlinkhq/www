@@ -45,7 +45,7 @@ const Row = styled.button`
     display: 'flex',
     alignItems: 'center',
     gap: 2,
-    width: '100%',
+    flex: 1,
     m: 0,
     px: 2,
     py: 1,
@@ -59,6 +59,7 @@ const Row = styled.button`
     fontWeight: 'normal'
   })};
   min-height: 32px;
+  min-width: 0;
   overflow-wrap: anywhere;
   cursor: pointer;
   touch-action: manipulation;
