@@ -132,8 +132,9 @@ describe('integrations hub page', () => {
   })
 
   test('the hero title uses the large layout width and balanced wrapping', () => {
-    expect(heroTitleRules()).toMatch(/max-width:\s*960px/)
-    expect(heroTitleRules()).toMatch(/text-wrap:\s*balance/)
+    const rules = heroTitleRules()
+    expect(rules).toMatch(/max-width:\s*960px/)
+    expect(rules).toMatch(/text-wrap:\s*balance/)
   })
 
   test('the sections run from hero to FAQ in order', () => {
