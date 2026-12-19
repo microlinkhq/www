@@ -1,6 +1,3 @@
-import React from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
-import { ServerLocation } from '@gatsbyjs/reach-router'
 import { describe, expect, test } from 'vitest'
 
 import {
@@ -14,15 +11,14 @@ import {
   WHY_SWITCH,
   formatPlanCost
 } from '../../../../../src/components/pages/context-dev/shared'
-
-const textOf = node =>
-  typeof node === 'string'
-    ? node
-    : renderToStaticMarkup(
-      <ServerLocation url='/'>{node}</ServerLocation>
-    ).replace(/<[^>]+>/g, '')
+import { renderMarkup } from '../../../../utils/render-markup'
 
 const normalize = text => text.replace(/\u00a0/g, ' ')
+const plainText = node =>
+  renderMarkup(node)
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
 
 describe('Context.dev pricing and plan claims', () => {
   test('formatPlanCost discloses overage only when cost exceeds plan price', () => {
@@ -93,8 +89,10 @@ describe('Context.dev pricing and plan claims', () => {
     )
 
     const allCopy = [
-      ...FAQ_ITEMS.map(item => item.text),
-      ...WHY_SWITCH.items.map(item => textOf(item.description)),
+      ...FAQ_ITEMS.flatMap(item =>
+        item.answer ? [item.text, plainText(item.answer)] : [item.text]
+      ),
+      ...WHY_SWITCH.items.map(item => plainText(item.description)),
       ...HONESTY.items.map(item => item.description)
     ].join('\n')
 
