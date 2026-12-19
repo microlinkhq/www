@@ -228,7 +228,6 @@ test('mobile stacks Start for free above Sign In', () => {
     .split(' ')
     .pop()
   expect(css).toContain(`.${signUpClass}{display:block;margin-top:16px;}`)
-  expect(css).toContain('margin-top:8px')
   expect(css).toMatch(new RegExp(`\\.${signInClass}\\{[^}]*margin-top:8px`))
 })
 
