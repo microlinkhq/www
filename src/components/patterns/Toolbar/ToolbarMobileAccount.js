@@ -24,6 +24,7 @@ import {
   SIGN_OUT_ACTION,
   UPGRADE_LINK
 } from './ToolbarAccountLinks'
+import ToolbarSignUp from './ToolbarSignUp'
 import { TOOLBAR_LIST_RESET_STYLES } from './ToolbarStyles'
 
 const ACTION_STYLES = {
@@ -88,12 +89,19 @@ const ToolbarMobileAccount = ({ ctaLocation, onNavigate }) => {
 
   if (mode === 'sign-in') {
     return (
-      <ToolbarAccountAction
-        link={SIGN_IN_LINK}
-        ctaLocation={ctaLocation}
-        onClick={onNavigate}
-        css={theme({ ...ACTION_STYLES, mt: 3 })}
-      />
+      <>
+        <ToolbarSignUp
+          ctaLocation={ctaLocation}
+          onClick={onNavigate}
+          css={theme({ display: 'block', mt: 3 })}
+        />
+        <ToolbarAccountAction
+          link={SIGN_IN_LINK}
+          ctaLocation={ctaLocation}
+          onClick={onNavigate}
+          css={theme({ ...ACTION_STYLES, mt: 2 })}
+        />
+      </>
     )
   }
 
