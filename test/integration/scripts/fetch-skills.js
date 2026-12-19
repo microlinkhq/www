@@ -103,6 +103,34 @@ const isShallow = repoDir =>
 const cloneDestination = () =>
   path.join(remember(mkdtempSync(path.join(tmpdir(), 'skills-clone-'))), 'repo')
 
+const createRenamedOrigin = () => {
+  const origin = createOrigin()
+  addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
+  renameSkill(origin, 'oldname', 'optimo', SECOND, `${SIMILAR_BODY}edited\n`)
+  return origin
+}
+
+const cloneBlobless = origin => {
+  const repoDir = cloneDestination()
+  execFileSync('git', [
+    'clone',
+    '-q',
+    '--filter=blob:none',
+    '--no-checkout',
+    fileUrl(origin),
+    repoDir
+  ])
+  return repoDir
+}
+
+const upsertLockDir = repoDir => `${repoDir}.upsert-lock`
+
+const writeUpsertLock = (repoDir, pid) => {
+  const lockDir = upsertLockDir(repoDir)
+  mkdirSync(lockDir)
+  if (pid !== undefined) writeFileSync(path.join(lockDir, 'pid'), String(pid))
+}
+
 describe('getSkillDates', () => {
   const repoDir = createSkillsRepo([
     { slug: 'optimo', body: 'v1', date: FIRST },
@@ -348,9 +376,7 @@ describe('getSkills', () => {
 
 describe('upsertSkillsRepository', () => {
   test('clones a full history that answers renames offline', async () => {
-    const origin = createOrigin()
-    addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
-    renameSkill(origin, 'oldname', 'optimo', SECOND, `${SIMILAR_BODY}edited\n`)
+    const origin = createRenamedOrigin()
     const repoDir = cloneDestination()
 
     await upsertSkillsRepository(repoDir, fileUrl(origin))
@@ -423,20 +449,8 @@ describe('upsertSkillsRepository', () => {
   })
 
   test('replaces a cached blobless clone so history reads stay offline', async () => {
-    const origin = createOrigin()
-    addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
-    renameSkill(origin, 'oldname', 'optimo', SECOND, `${SIMILAR_BODY}edited\n`)
-    const repoDir = remember(
-      mkdtempSync(path.join(tmpdir(), 'skills-blobless-'))
-    )
-    execFileSync('git', [
-      'clone',
-      '-q',
-      '--filter=blob:none',
-      '--no-checkout',
-      fileUrl(origin),
-      repoDir
-    ])
+    const origin = createRenamedOrigin()
+    const repoDir = cloneBlobless(origin)
     goOffline(repoDir)
     await expect(getSkillDates('optimo', repoDir)).rejects.toThrow()
     git(repoDir, ['remote', 'set-url', 'origin', fileUrl(origin)])
@@ -453,26 +467,8 @@ describe('upsertSkillsRepository', () => {
   test.each(['yes', 'on', '1', 'TRUE'])(
     'replaces a cached blobless clone whose promisor flag is %s',
     async spelling => {
-      const origin = createOrigin()
-      addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
-      renameSkill(
-        origin,
-        'oldname',
-        'optimo',
-        SECOND,
-        `${SIMILAR_BODY}edited\n`
-      )
-      const repoDir = remember(
-        mkdtempSync(path.join(tmpdir(), 'skills-blobless-'))
-      )
-      execFileSync('git', [
-        'clone',
-        '-q',
-        '--filter=blob:none',
-        '--no-checkout',
-        fileUrl(origin),
-        repoDir
-      ])
+      const origin = createRenamedOrigin()
+      const repoDir = cloneBlobless(origin)
       git(repoDir, ['config', 'remote.origin.promisor', spelling])
       git(repoDir, ['config', 'review.marker', 'keep'])
 
@@ -488,20 +484,8 @@ describe('upsertSkillsRepository', () => {
   )
 
   test('replaces a partial clone whose promisor config was removed', async () => {
-    const origin = createOrigin()
-    addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
-    renameSkill(origin, 'oldname', 'optimo', SECOND, `${SIMILAR_BODY}edited\n`)
-    const repoDir = remember(
-      mkdtempSync(path.join(tmpdir(), 'skills-blobless-'))
-    )
-    execFileSync('git', [
-      'clone',
-      '-q',
-      '--filter=blob:none',
-      '--no-checkout',
-      fileUrl(origin),
-      repoDir
-    ])
+    const origin = createRenamedOrigin()
+    const repoDir = cloneBlobless(origin)
     git(repoDir, ['config', '--unset', 'remote.origin.promisor'])
     git(repoDir, ['config', '--unset', 'remote.origin.partialclonefilter'])
     git(repoDir, ['config', 'review.marker', 'keep'])
@@ -533,8 +517,7 @@ describe('upsertSkillsRepository', () => {
     const origin = createOrigin()
     addSkill(origin, 'optimo', 'v1', FIRST)
     const repoDir = cloneDestination()
-    mkdirSync(`${repoDir}.upsert-lock`)
-    writeFileSync(path.join(`${repoDir}.upsert-lock`, 'pid'), '999999')
+    writeUpsertLock(repoDir, 999999)
 
     await upsertSkillsRepository(repoDir, fileUrl(origin))
 
@@ -545,20 +528,8 @@ describe('upsertSkillsRepository', () => {
   })
 
   test('lets two overlapping upserts finish on the same clone', async () => {
-    const origin = createOrigin()
-    addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
-    renameSkill(origin, 'oldname', 'optimo', SECOND, `${SIMILAR_BODY}edited\n`)
-    const repoDir = remember(
-      mkdtempSync(path.join(tmpdir(), 'skills-blobless-'))
-    )
-    execFileSync('git', [
-      'clone',
-      '-q',
-      '--filter=blob:none',
-      '--no-checkout',
-      fileUrl(origin),
-      repoDir
-    ])
+    const origin = createRenamedOrigin()
+    const repoDir = cloneBlobless(origin)
 
     await Promise.all([
       upsertSkillsRepository(repoDir, fileUrl(origin)),
@@ -611,8 +582,7 @@ describe('upsertSkillsRepository', () => {
     const origin = createOrigin()
     addSkill(origin, 'optimo', 'v1', FIRST)
     const repoDir = cloneDestination()
-    mkdirSync(`${repoDir}.upsert-lock`)
-    writeFileSync(path.join(`${repoDir}.upsert-lock`, 'pid'), '0')
+    writeUpsertLock(repoDir, 0)
 
     await upsertSkillsRepository(repoDir, fileUrl(origin))
 
@@ -626,11 +596,7 @@ describe('upsertSkillsRepository', () => {
     const origin = createOrigin()
     addSkill(origin, 'optimo', 'v1', FIRST)
     const repoDir = cloneDestination()
-    mkdirSync(`${repoDir}.upsert-lock`)
-    writeFileSync(
-      path.join(`${repoDir}.upsert-lock`, 'pid'),
-      String(process.pid)
-    )
+    writeUpsertLock(repoDir, process.pid)
 
     await expect(
       upsertSkillsRepository(repoDir, fileUrl(origin))
@@ -641,8 +607,7 @@ describe('upsertSkillsRepository', () => {
     const origin = createOrigin()
     addSkill(origin, 'optimo', 'v1', FIRST)
     const repoDir = cloneDestination()
-    mkdirSync(`${repoDir}.upsert-lock`)
-    writeFileSync(path.join(`${repoDir}.upsert-lock`, 'pid'), 'nope')
+    writeUpsertLock(repoDir, 'nope')
 
     await upsertSkillsRepository(repoDir, fileUrl(origin))
 
@@ -656,15 +621,14 @@ describe('upsertSkillsRepository', () => {
     const origin = createOrigin()
     addSkill(origin, 'optimo', 'v1', FIRST)
     const repoDir = cloneDestination()
-    mkdirSync(`${repoDir}.upsert-lock`)
-    writeFileSync(path.join(`${repoDir}.upsert-lock`, 'pid'), '1')
+    writeUpsertLock(repoDir, 1)
 
     const pending = upsertSkillsRepository(repoDir, fileUrl(origin))
     await new Promise(resolve => setTimeout(resolve, 200))
     expect(
       statSync(path.join(repoDir, '.git'), { throwIfNoEntry: false })
     ).toBe(undefined)
-    rmSync(`${repoDir}.upsert-lock`, { recursive: true, force: true })
+    rmSync(upsertLockDir(repoDir), { recursive: true, force: true })
     await pending
 
     expect(await getSkillDates('optimo', repoDir)).toEqual({
@@ -677,14 +641,14 @@ describe('upsertSkillsRepository', () => {
     const origin = createOrigin()
     addSkill(origin, 'optimo', 'v1', FIRST)
     const repoDir = cloneDestination()
-    mkdirSync(`${repoDir}.upsert-lock`)
+    writeUpsertLock(repoDir)
 
     const pending = upsertSkillsRepository(repoDir, fileUrl(origin))
     await new Promise(resolve => setTimeout(resolve, 200))
     expect(
       statSync(path.join(repoDir, '.git'), { throwIfNoEntry: false })
     ).toBe(undefined)
-    rmSync(`${repoDir}.upsert-lock`, { recursive: true, force: true })
+    rmSync(upsertLockDir(repoDir), { recursive: true, force: true })
     await pending
 
     expect(await getSkillDates('optimo', repoDir)).toEqual({
@@ -697,7 +661,7 @@ describe('upsertSkillsRepository', () => {
     const origin = createOrigin()
     addSkill(origin, 'optimo', 'v1', FIRST)
     const repoDir = cloneDestination()
-    mkdirSync(`${repoDir}.upsert-lock`)
+    writeUpsertLock(repoDir)
 
     await upsertSkillsRepository(repoDir, fileUrl(origin))
 
@@ -714,26 +678,14 @@ describe('upsertSkillsRepository', () => {
 
     await upsertSkillsRepository(repoDir, fileUrl(origin))
 
-    expect(statSync(`${repoDir}.upsert-lock`, { throwIfNoEntry: false })).toBe(
+    expect(statSync(upsertLockDir(repoDir), { throwIfNoEntry: false })).toBe(
       undefined
     )
   })
 
   test('replaces a cached clone that still has a partial clone filter', async () => {
-    const origin = createOrigin()
-    addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
-    renameSkill(origin, 'oldname', 'optimo', SECOND, `${SIMILAR_BODY}edited\n`)
-    const repoDir = remember(
-      mkdtempSync(path.join(tmpdir(), 'skills-blobless-'))
-    )
-    execFileSync('git', [
-      'clone',
-      '-q',
-      '--filter=blob:none',
-      '--no-checkout',
-      fileUrl(origin),
-      repoDir
-    ])
+    const origin = createRenamedOrigin()
+    const repoDir = cloneBlobless(origin)
     git(repoDir, ['config', '--unset', 'remote.origin.promisor'])
     git(repoDir, ['config', 'review.marker', 'keep'])
 
@@ -794,9 +746,7 @@ describe('upsertSkillsRepository', () => {
   })
 
   test('replaces a worktree checkout with a full clone', async () => {
-    const origin = createOrigin()
-    addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
-    renameSkill(origin, 'oldname', 'optimo', SECOND, `${SIMILAR_BODY}edited\n`)
+    const origin = createRenamedOrigin()
     const source = cloneDestination()
     await upsertSkillsRepository(source, fileUrl(origin))
     const repoDir = cloneDestination()
@@ -817,9 +767,7 @@ describe('upsertSkillsRepository', () => {
     const origin = createOrigin()
     addSkill(origin, 'optimo', 'v1', FIRST)
     addSkill(origin, 'optimo', 'v2', SECOND)
-    const repoDir = remember(
-      mkdtempSync(path.join(tmpdir(), 'skills-shallow-'))
-    )
+    const repoDir = cloneDestination()
     execFileSync('git', [
       'clone',
       '-q',
