@@ -30,6 +30,9 @@ const git = (repoDir, args, env = {}) =>
 
 const fileUrl = dir => `file://${dir}`
 
+const goOffline = repoDir =>
+  git(repoDir, ['remote', 'set-url', 'origin', fileUrl('/nonexistent')])
+
 const commitAll = (repoDir, message, date) => {
   git(repoDir, ['add', '-A'])
   git(
@@ -73,11 +76,16 @@ const createSkillsRepo = commits => {
   return repoDir
 }
 
-const renameSkill = (repoDir, from, to, date) => {
+const renameSkill = (repoDir, from, to, date, body) => {
   mkdirSync(path.join(repoDir, to))
   git(repoDir, ['mv', path.join(from, 'SKILL.md'), path.join(to, 'SKILL.md')])
+  if (body !== undefined) { writeFileSync(path.join(repoDir, to, 'SKILL.md'), body) }
   commitAll(repoDir, 'rename', date)
 }
+
+const SIMILAR_BODY = Array.from({ length: 20 }, (_, i) => `line ${i}\n`).join(
+  ''
+)
 
 const isShallow = repoDir =>
   git(repoDir, ['rev-parse', '--is-shallow-repository']).toString().trim() ===
@@ -330,19 +338,16 @@ describe('getSkills', () => {
 })
 
 describe('upsertSkillsRepository', () => {
-  test('clones a full blobless history, including renames', async () => {
+  test('clones a full history that answers renames offline', async () => {
     const origin = createOrigin()
-    addSkill(origin, 'oldname', 'same body\n', FIRST)
-    renameSkill(origin, 'oldname', 'optimo', SECOND)
+    git(origin, ['config', 'uploadpack.allowFilter', 'true'])
+    addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
+    renameSkill(origin, 'oldname', 'optimo', SECOND, `${SIMILAR_BODY}edited\n`)
     const repoDir = cloneDestination()
 
     await upsertSkillsRepository(repoDir, fileUrl(origin))
+    goOffline(repoDir)
 
-    expect(
-      git(repoDir, ['config', '--get', 'remote.origin.partialclonefilter'])
-        .toString()
-        .trim()
-    ).toBe('blob:none')
     expect(isShallow(repoDir)).toBe(false)
     expect(await getSkillDates('optimo', repoDir)).toEqual({
       date: FIRST_ISO,
@@ -358,6 +363,35 @@ describe('upsertSkillsRepository', () => {
     addSkill(origin, 'optimo', 'v2', SECOND)
 
     await upsertSkillsRepository(repoDir, fileUrl(origin))
+
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: SECOND_ISO
+    })
+  })
+
+  test('replaces a cached blobless clone so history reads stay offline', async () => {
+    const origin = createOrigin()
+    git(origin, ['config', 'uploadpack.allowFilter', 'true'])
+    addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
+    renameSkill(origin, 'oldname', 'optimo', SECOND, `${SIMILAR_BODY}edited\n`)
+    const repoDir = remember(
+      mkdtempSync(path.join(tmpdir(), 'skills-blobless-'))
+    )
+    execFileSync('git', [
+      'clone',
+      '-q',
+      '--filter=blob:none',
+      '--no-checkout',
+      fileUrl(origin),
+      repoDir
+    ])
+    goOffline(repoDir)
+    await expect(getSkillDates('optimo', repoDir)).rejects.toThrow()
+    git(repoDir, ['remote', 'set-url', 'origin', fileUrl(origin)])
+
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+    goOffline(repoDir)
 
     expect(await getSkillDates('optimo', repoDir)).toEqual({
       date: FIRST_ISO,

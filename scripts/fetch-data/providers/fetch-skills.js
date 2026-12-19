@@ -131,11 +131,31 @@ const isShallowRepository = async repoDir => {
   return stdout.trim() === 'true'
 }
 
+const GIT_CONFIG_KEY_UNSET = 1
+
+const isPartialClone = async repoDir => {
+  try {
+    const { stdout } = await gitIn(
+      repoDir,
+      'config',
+      '--get',
+      'remote.origin.promisor'
+    )
+    return stdout.trim() === 'true'
+  } catch (error) {
+    if (error.code === GIT_CONFIG_KEY_UNSET) return false
+    throw error
+  }
+}
+
+const hasReusableClone = async repoDir =>
+  existsSync(path.join(repoDir, '.git')) && !(await isPartialClone(repoDir))
+
 const upsertSkillsRepository = async (
   repoDir = SKILLS_REPO_DIR,
   repoUrl = SKILLS_REPO_URL
 ) => {
-  if (existsSync(path.join(repoDir, '.git'))) {
+  if (await hasReusableClone(repoDir)) {
     if (await isShallowRepository(repoDir)) {
       await gitIn(repoDir, 'fetch', '--unshallow')
     }
@@ -143,8 +163,9 @@ const upsertSkillsRepository = async (
     return
   }
 
+  await rm(repoDir, { recursive: true, force: true })
   await mkdir(path.dirname(repoDir), { recursive: true })
-  await run('git', ['clone', '--filter=blob:none', repoUrl, repoDir])
+  await run('git', ['clone', repoUrl, repoDir])
 }
 
 const toIsoDate = value => new Date(value).toISOString()
