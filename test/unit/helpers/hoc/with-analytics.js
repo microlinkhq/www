@@ -1,10 +1,13 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest'
-import React, { forwardRef } from 'react'
-import styled from 'styled-components'
+import React, { createRef, forwardRef, memo } from 'react'
+import styled, { isStyledComponent } from 'styled-components'
 
 import { withAnalytics } from '../../../../src/helpers/hoc/with-analytics'
 import { Button } from '../../../../src/components/elements/Button/Button'
 import { LinkBase } from '../../../../src/components/elements/Link/base'
+import { LinkSolid } from '../../../../src/components/elements/Link/solid'
+import AsideNavLink from '../../../../src/components/patterns/Aside/NavLink'
+import ToolbarNavLink from '../../../../src/components/patterns/Toolbar/NavLink'
 import {
   AccountItemButton,
   AccountItemLink,
@@ -21,14 +24,35 @@ const EVENT = {
   'data-event-location': 'Toolbar'
 }
 
-const innerProps = (Component, props) => Component.render(props, null).props
+const innerElement = (Component, props, ref = null) =>
+  Component.render(props, ref)
+
+const innerProps = (Component, props) => innerElement(Component, props).props
+
+const named = (Component, displayName) => {
+  Component.displayName = displayName
+  return Component
+}
 
 beforeEach(() => track.mockClear())
 
 describe.each([
-  ['a plain function', () => null],
-  ['a forwardRef component', forwardRef(() => null)],
-  ['a styled component', styled.a``]
+  ['a plain function', named(props => <button {...props} />, 'PlainButton')],
+  [
+    'a forwardRef component',
+    named(
+      forwardRef((props, ref) => <button ref={ref} {...props} />),
+      'ForwardButton'
+    )
+  ],
+  [
+    'a memo component',
+    named(
+      memo(props => <button {...props} />),
+      'MemoButton'
+    )
+  ],
+  ['a styled component', named(styled.a``, 'StyledAnchor')]
 ])('withAnalytics over %s', (_kind, Component) => {
   const Wrapped = withAnalytics(Component)
 
@@ -42,27 +66,74 @@ describe.each([
     expect(onClick).toHaveBeenCalledExactlyOnceWith(click)
   })
 
-  test('a click without an event name sends nothing', () => {
+  test.each([
+    ['neither attribute', {}],
+    ['only data-event-name', { 'data-event-name': EVENT['data-event-name'] }],
+    [
+      'only data-event-location',
+      { 'data-event-location': EVENT['data-event-location'] }
+    ]
+  ])('a click with %s sends nothing', (_case, eventProps) => {
     const onClick = vi.fn()
-    innerProps(Wrapped, { onClick }).onClick({})
+    const click = {}
+    innerProps(Wrapped, { ...eventProps, onClick }).onClick(click)
     expect(track).not.toHaveBeenCalled()
-    expect(onClick).toHaveBeenCalledOnce()
+    expect(onClick).toHaveBeenCalledExactlyOnceWith(click)
   })
+
+  test('forwards refs, keeps its own displayName, and does not inherit styled statics', () => {
+    const ref = createRef()
+    expect(innerElement(Wrapped, EVENT, ref).ref).toBe(ref)
+    expect(Wrapped.displayName).toBe(`withAnalytics(${Component.displayName})`)
+    expect(isStyledComponent(Wrapped)).toBe(false)
+    expect(renderMarkup(<Wrapped {...EVENT}>Go</Wrapped>)).not.toContain(
+      'data-event'
+    )
+  })
+})
+
+test('derives displayName from displayName, function name, or fallback', () => {
+  function NamedButton () {
+    return null
+  }
+  expect(withAnalytics(NamedButton).displayName).toBe(
+    'withAnalytics(NamedButton)'
+  )
+  expect(withAnalytics(forwardRef(() => null)).displayName).toBe(
+    'withAnalytics(Component)'
+  )
 })
 
 test.each([
   ['Button', Button],
   ['LinkBase', LinkBase],
+  ['LinkSolid', LinkSolid],
+  ['AsideNavLink', AsideNavLink],
+  ['ToolbarNavLink', ToolbarNavLink],
   ['AccountItemLink', AccountItemLink],
   ['AccountItemButton', AccountItemButton],
   ['UpgradeItemLink', UpgradeItemLink]
 ])('%s tracks its clicks', (_name, Component) => {
   innerProps(Component, EVENT).onClick({})
-  expect(track).toHaveBeenCalledOnce()
+  expect(track).toHaveBeenCalledExactlyOnceWith('Start for free', {
+    location: 'Toolbar'
+  })
 })
 
-test('a button keeps the event attributes out of the page', () => {
-  const html = renderMarkup(<Button {...EVENT}>Start for free</Button>)
-  expect(html).toContain('Start for free</button>')
-  expect(html).not.toContain('data-event')
-})
+test.each([
+  ['Button', Button, {}, '</button>'],
+  ['AccountItemLink', AccountItemLink, { href: '/dashboard' }, '</a>'],
+  ['AccountItemButton', AccountItemButton, { type: 'button' }, '</button>'],
+  ['UpgradeItemLink', UpgradeItemLink, { href: '/pricing' }, '</a>']
+])(
+  '%s keeps the event attributes out of the page',
+  (_name, Component, props, tag) => {
+    const html = renderMarkup(
+      <Component {...EVENT} {...props}>
+        Start for free
+      </Component>
+    )
+    expect(html).toContain(`Start for free${tag}`)
+    expect(html).not.toContain('data-event')
+  }
+)
