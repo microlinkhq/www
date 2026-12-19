@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import {
   Award,
   BookOpen,
@@ -441,10 +441,12 @@ const Playground = () => {
     [activeVertical.id, activeVerticalPayload]
   )
 
-  useEffect(() => {
-    setActiveOutputTab('json')
+  const selectVertical = id => {
+    if (id === activeVerticalId) return
+    setActiveVerticalId(id)
     setActiveVerticalExampleIndex(0)
-  }, [activeVerticalId])
+    setActiveOutputTab('json')
+  }
 
   const activeSurfaceLabel = activeVerticalService?.label ?? activeVertical.name
 
@@ -470,7 +472,7 @@ const Playground = () => {
             label='Supported search surfaces'
             options={VERTICAL_OPTIONS}
             value={activeVertical.id}
-            onChange={setActiveVerticalId}
+            onChange={selectVertical}
             tabId={verticalTabId}
             panelId={() => VERTICAL_PANEL_ID}
           />

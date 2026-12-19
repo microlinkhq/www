@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { Profiler } from 'react'
 import themeSpec, { colors } from '../../../../../src/theme'
 import { describe, expect, test, vi } from 'vitest'
 
@@ -129,6 +129,35 @@ describe('search Playground surfaces and examples', () => {
     expect(byId(VERTICAL_PANEL_ID).attributes['aria-labelledby']).toBe(
       verticalTabId(second.value)
     )
+    await dom.unmount()
+    vi.unstubAllGlobals()
+  })
+
+  test('switching surface starts on its first example in the same render', async () => {
+    const labels = []
+    let record = () => {}
+    const dom = await mountInFakeDom(
+      <Profiler id='playground' onRender={() => record()}>
+        <Playground />
+      </Profiler>,
+      { window: { matchMedia: () => ({ matches: false }) } }
+    )
+    const byId = id => dom.all(node => node.attributes.id === id)[0]
+    const panelLabel = () =>
+      byId(EXAMPLE_PANEL_ID).attributes['aria-labelledby']
+    const [first, second] = VERTICAL_OPTIONS
+
+    await dom.click(byId(exampleTabId(2)))
+    await dom.click(byId(outputTabId('preview')))
+    await dom.click(byId(verticalTabId(first.value)))
+    expect(panelLabel()).toBe(exampleTabId(2))
+    expect(byId(outputPanelId('preview'))).toBeTruthy()
+
+    record = () => labels.push(panelLabel())
+    await dom.click(byId(verticalTabId(second.value)))
+    expect(new Set(labels)).toEqual(new Set([exampleTabId(0)]))
+    expect(byId(outputPanelId('json'))).toBeTruthy()
+    expect(byId(outputPanelId('preview'))).toBeFalsy()
     await dom.unmount()
     vi.unstubAllGlobals()
   })
