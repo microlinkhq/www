@@ -132,7 +132,7 @@ const go = {
       </>
     ),
     subtitle:
-      'The Markdown API for Go apps and AI agents. Any URL, returned as clean Markdown with one HTTP request. No headless browser, no readability pipeline, no servers to maintain.',
+      'The Markdown API for Go apps and AI agents. Web pages, PDFs and Office files, returned as clean Markdown with one HTTP request. No headless browser, no readability pipeline, no servers to maintain.',
     demoAlt: 'Go URL to markdown API example',
     primaryCta: { label: 'Get your free API key', cta: 'markdown-go:primary' },
     secondaryCta: {

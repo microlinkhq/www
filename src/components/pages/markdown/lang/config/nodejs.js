@@ -132,7 +132,7 @@ const nodejs = {
       </>
     ),
     subtitle:
-      'The Markdown API for Node.js apps and AI agents. Any URL, returned as clean Markdown with one HTTP request. No Puppeteer, no readability pipeline, no browser to maintain.',
+      'The Markdown API for Node.js apps and AI agents. Web pages, PDFs and Office files, returned as clean Markdown with one HTTP request. No Puppeteer, no readability pipeline, no browser to maintain.',
     demoAlt: 'Node.js URL to markdown API example',
     primaryCta: {
       label: 'Get your free API key',

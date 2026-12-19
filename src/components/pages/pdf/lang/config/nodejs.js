@@ -134,7 +134,7 @@ const nodejs = {
       </>
     ),
     subtitle:
-      'The PDF API for Node.js apps and AI agents. Any URL, returned as a PDF with one HTTP request. No Puppeteer, no Chromium, no servers to maintain.',
+      'The PDF API for Node.js apps and AI agents. Any public URL, returned as a PDF with one HTTP request. No Puppeteer, no Chromium, no servers to maintain.',
     primaryCta: { label: 'Get your free API key', cta: 'pdf-nodejs:primary' },
     secondaryCta: {
       label: 'Read the docs',
