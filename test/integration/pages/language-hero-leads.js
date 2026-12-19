@@ -150,13 +150,16 @@ const PDF_LANG_CONFIGS = LEADS.map(([file]) => file).filter(file =>
 
 const ANY_URL = /any\s+URL/i
 
+const ANY_URL_WHITESPACE = Array.from({ length: 0x3000 }, (_, code) =>
+  String.fromCharCode(code)
+).filter(char => /\s/.test(char))
+
 const ANY_URL_CASES = [
   'any URL',
   'Any URL',
   'ANY URL',
-  'any  URL',
-  'any\tURL',
-  'any\nURL'
+  ...ANY_URL_WHITESPACE.map(char => `any${char}URL`),
+  ...ANY_URL_WHITESPACE.map(char => `any${char}${char}URL`)
 ]
 
 const PDF_META_DESCRIPTIONS = [
@@ -214,13 +217,13 @@ test('the meta description bounds accept 70 and 160 and reject 69 and 161', () =
 })
 
 test('the public URL check names every shape it rejects', () => {
+  expect(ANY_URL_WHITESPACE.length).toBe(23)
   expect(ANY_URL_CASES).toEqual([
     'any URL',
     'Any URL',
     'ANY URL',
-    'any  URL',
-    'any\tURL',
-    'any\nURL'
+    ...ANY_URL_WHITESPACE.map(char => `any${char}URL`),
+    ...ANY_URL_WHITESPACE.map(char => `any${char}${char}URL`)
   ])
 })
 
