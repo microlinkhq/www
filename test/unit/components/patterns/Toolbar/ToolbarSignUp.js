@@ -64,17 +64,24 @@ const HIDDEN_MODES = [
   ['paid', true, PAID_ACCOUNT]
 ]
 
+beforeEach(() => {
+  session.signedIn = false
+  session.account = undefined
+})
+
 const hrefsOf = html =>
   [...html.matchAll(/href="([^"]+)"/g)].map(
     ([, href]) => new URL(href.replaceAll('&amp;', '&'))
   )
 
-const signUpAnchor = html => {
-  const match = html.match(
-    /<a\b[^>]*href="[^"]*\/signup[^"]*"[^>]*>Start for free<\/a>/
-  )
-  return match ? match[0] : undefined
-}
+const signUpAnchor = html =>
+  html.match(/<a\b[^>]*href="[^"]*\/signup[^"]*"[^>]*>Start for free<\/a>/)?.[0]
+
+const lastClassOf = tag =>
+  tag
+    .match(/class="([^"]+)"/)[1]
+    .split(' ')
+    .pop()
 
 const enclosingDiv = (html, index) => {
   let depth = 0
@@ -94,11 +101,6 @@ const PLACEMENTS = [
 
 describe.each(PLACEMENTS)('%s sign-up', (ctaLocation, Account) => {
   const render = () => renderMarkup(<Account ctaLocation={ctaLocation} />)
-
-  beforeEach(() => {
-    session.signedIn = false
-    session.account = undefined
-  })
 
   test('a signed-out visitor can go straight to the sign-up page', () => {
     const html = render()
@@ -125,15 +127,11 @@ describe.each(PLACEMENTS)('%s sign-up', (ctaLocation, Account) => {
 })
 
 test('desktop puts Sign In before Start for free', () => {
-  session.signedIn = false
-  session.account = undefined
   const html = renderMarkup(<ToolbarDesktopAccount ctaLocation='toolbar' />)
   expect(html.indexOf('Sign In')).toBeLessThan(html.indexOf('Start for free'))
 })
 
 test('mobile puts Start for free above Sign In', () => {
-  session.signedIn = false
-  session.account = undefined
   const html = renderMarkup(
     <ToolbarMobileAccount ctaLocation='toolbar-mobile' />
   )
@@ -141,8 +139,6 @@ test('mobile puts Start for free above Sign In', () => {
 })
 
 test('a signed-out desktop visit shows the sign-up layer', () => {
-  session.signedIn = false
-  session.account = undefined
   const html = renderMarkup(<ToolbarDesktopAccount ctaLocation='toolbar' />)
   const layer = enclosingDiv(html, html.indexOf('Start for free'))
   expect(layer).not.toContain('aria-hidden="true"')
@@ -172,42 +168,28 @@ test.each(HIDDEN_MODES)(
   }
 )
 
-test('mobile stacks Start for free above Sign In', () => {
-  session.signedIn = false
-  session.account = undefined
+test('mobile spaces the two stacked actions', () => {
   const { html, css } = renderStyles(
     <ToolbarMobileAccount ctaLocation='toolbar-mobile' />
   )
-  const signUpClass = signUpAnchor(html)
-    .match(/class="([^"]+)"/)[1]
-    .split(' ')
-    .pop()
+  const signUpClass = lastClassOf(signUpAnchor(html))
   const signInAt = html.indexOf('Sign In')
   const signInOpen = html.lastIndexOf('<div', signInAt)
-  const signInClass = html
-    .slice(signInOpen, html.indexOf('>', signInOpen))
-    .match(/class="([^"]+)"/)[1]
-    .split(' ')
-    .pop()
+  const signInClass = lastClassOf(
+    html.slice(signInOpen, html.indexOf('>', signInOpen))
+  )
   expect(css).toContain(`.${signUpClass}{display:block;margin-top:16px;}`)
   expect(css).toMatch(new RegExp(`\\.${signInClass}\\{[^}]*margin-top:8px`))
 })
 
 test('desktop hides Start for free below 900px', () => {
-  session.signedIn = false
-  session.account = undefined
   const { html, css } = renderStyles(
     <ToolbarDesktopAccount ctaLocation='toolbar' />
   )
-  const anchor = signUpAnchor(html)
-  const className = anchor
-    .match(/class="([^"]+)"/)[1]
-    .split(' ')
-    .pop()
+  const className = lastClassOf(signUpAnchor(html))
   expect(css).toContain(
     `.${className}{display:inline-flex;align-items:center;font-size:14px;padding-left:12px;padding-right:12px;padding-top:0px;padding-bottom:0px;height:36px;min-height:36px;}`
   )
-  expect(css).toContain('@media (max-width: 899.98px)')
   expect(css).toMatch(
     new RegExp(
       `@media \\(max-width: 899\\.98px\\)\\{\\.${className}\\{display:none;\\}\\}`
@@ -216,8 +198,6 @@ test('desktop hides Start for free below 900px', () => {
 })
 
 test('using the desktop sign-up closes the open panel', () => {
-  session.signedIn = false
-  session.account = undefined
   const onClosePanel = vi.fn()
   renderMarkup(
     <ToolbarDesktopAccount ctaLocation='toolbar' onClosePanel={onClosePanel} />
@@ -228,8 +208,6 @@ test('using the desktop sign-up closes the open panel', () => {
 })
 
 test('clicking the mobile sign-up closes the menu', () => {
-  session.signedIn = false
-  session.account = undefined
   const onNavigate = vi.fn()
   renderMarkup(
     <ToolbarMobileAccount
