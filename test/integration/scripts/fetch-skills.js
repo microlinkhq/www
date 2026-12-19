@@ -79,7 +79,9 @@ const createSkillsRepo = commits => {
 const renameSkill = (repoDir, from, to, date, body) => {
   mkdirSync(path.join(repoDir, to))
   git(repoDir, ['mv', path.join(from, 'SKILL.md'), path.join(to, 'SKILL.md')])
-  if (body !== undefined) { writeFileSync(path.join(repoDir, to, 'SKILL.md'), body) }
+  if (body !== undefined) {
+    writeFileSync(path.join(repoDir, to, 'SKILL.md'), body)
+  }
   commitAll(repoDir, 'rename', date)
 }
 
@@ -340,7 +342,6 @@ describe('getSkills', () => {
 describe('upsertSkillsRepository', () => {
   test('clones a full history that answers renames offline', async () => {
     const origin = createOrigin()
-    git(origin, ['config', 'uploadpack.allowFilter', 'true'])
     addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
     renameSkill(origin, 'oldname', 'optimo', SECOND, `${SIMILAR_BODY}edited\n`)
     const repoDir = cloneDestination()
@@ -360,14 +361,52 @@ describe('upsertSkillsRepository', () => {
     addSkill(origin, 'optimo', 'v1', FIRST)
     const repoDir = cloneDestination()
     await upsertSkillsRepository(repoDir, fileUrl(origin))
+    git(repoDir, ['config', 'review.marker', 'keep'])
     addSkill(origin, 'optimo', 'v2', SECOND)
 
     await upsertSkillsRepository(repoDir, fileUrl(origin))
 
+    expect(
+      git(repoDir, ['config', '--get', 'review.marker']).toString().trim()
+    ).toBe('keep')
     expect(await getSkillDates('optimo', repoDir)).toEqual({
       date: FIRST_ISO,
       modified: SECOND_ISO
     })
+  })
+
+  test('keeps a full clone whose promisor flag is false', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+    git(repoDir, ['config', 'remote.origin.promisor', 'false'])
+    git(repoDir, ['config', 'review.marker', 'keep'])
+    addSkill(origin, 'optimo', 'v2', SECOND)
+
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+
+    expect(
+      git(repoDir, ['config', '--get', 'review.marker']).toString().trim()
+    ).toBe('keep')
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: SECOND_ISO
+    })
+  })
+
+  test('refuses to merge a diverged cached clone', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+    writeFileSync(path.join(repoDir, 'optimo', 'SKILL.md'), 'local\n')
+    commitAll(repoDir, 'local', SECOND)
+    addSkill(origin, 'optimo', 'v2', SECOND)
+
+    await expect(
+      upsertSkillsRepository(repoDir, fileUrl(origin))
+    ).rejects.toThrow()
   })
 
   test('replaces a cached blobless clone so history reads stay offline', async () => {
@@ -397,6 +436,85 @@ describe('upsertSkillsRepository', () => {
       date: FIRST_ISO,
       modified: SECOND_ISO
     })
+  })
+
+  test.each(['yes', 'on', '1', 'TRUE'])(
+    'replaces a cached blobless clone whose promisor flag is %s',
+    async spelling => {
+      const origin = createOrigin()
+      git(origin, ['config', 'uploadpack.allowFilter', 'true'])
+      addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
+      renameSkill(
+        origin,
+        'oldname',
+        'optimo',
+        SECOND,
+        `${SIMILAR_BODY}edited\n`
+      )
+      const repoDir = remember(
+        mkdtempSync(path.join(tmpdir(), 'skills-blobless-'))
+      )
+      execFileSync('git', [
+        'clone',
+        '-q',
+        '--filter=blob:none',
+        '--no-checkout',
+        fileUrl(origin),
+        repoDir
+      ])
+      git(repoDir, ['config', 'remote.origin.promisor', spelling])
+      git(repoDir, ['config', 'review.marker', 'keep'])
+
+      await upsertSkillsRepository(repoDir, fileUrl(origin))
+      goOffline(repoDir)
+
+      expect(() => git(repoDir, ['config', '--get', 'review.marker'])).toThrow()
+      expect(await getSkillDates('optimo', repoDir)).toEqual({
+        date: FIRST_ISO,
+        modified: SECOND_ISO
+      })
+    }
+  )
+
+  test('replaces a cached clone that still has a partial clone filter', async () => {
+    const origin = createOrigin()
+    git(origin, ['config', 'uploadpack.allowFilter', 'true'])
+    addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
+    renameSkill(origin, 'oldname', 'optimo', SECOND, `${SIMILAR_BODY}edited\n`)
+    const repoDir = remember(
+      mkdtempSync(path.join(tmpdir(), 'skills-blobless-'))
+    )
+    execFileSync('git', [
+      'clone',
+      '-q',
+      '--filter=blob:none',
+      '--no-checkout',
+      fileUrl(origin),
+      repoDir
+    ])
+    git(repoDir, ['config', '--unset', 'remote.origin.promisor'])
+    git(repoDir, ['config', 'review.marker', 'keep'])
+
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+    goOffline(repoDir)
+
+    expect(() => git(repoDir, ['config', '--get', 'review.marker'])).toThrow()
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: SECOND_ISO
+    })
+  })
+
+  test('fails the upsert when git config cannot be read', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+    git(repoDir, ['config', 'remote.origin.promisor', 'maybe'])
+
+    await expect(
+      upsertSkillsRepository(repoDir, fileUrl(origin))
+    ).rejects.toThrow(/bad boolean config value/)
   })
 
   test('unshallows a cached shallow clone before reading history', async () => {

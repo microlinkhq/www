@@ -133,19 +133,26 @@ const isShallowRepository = async repoDir => {
 
 const GIT_CONFIG_KEY_UNSET = 1
 
-const isPartialClone = async repoDir => {
+const readGitConfig = async (repoDir, key, flags = []) => {
   try {
-    const { stdout } = await gitIn(
-      repoDir,
-      'config',
-      '--get',
-      'remote.origin.promisor'
-    )
-    return stdout.trim() === 'true'
+    const { stdout } = await gitIn(repoDir, 'config', ...flags, '--get', key)
+    return stdout.trim()
   } catch (error) {
-    if (error.code === GIT_CONFIG_KEY_UNSET) return false
+    if (error.code === GIT_CONFIG_KEY_UNSET) return
     throw error
   }
+}
+
+const isPartialClone = async repoDir => {
+  const promisor = await readGitConfig(repoDir, 'remote.origin.promisor', [
+    '--bool'
+  ])
+  if (promisor === 'true') return true
+  const filter = await readGitConfig(
+    repoDir,
+    'remote.origin.partialclonefilter'
+  )
+  return filter !== undefined
 }
 
 const hasReusableClone = async repoDir =>
