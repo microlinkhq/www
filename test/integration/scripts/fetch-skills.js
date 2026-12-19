@@ -610,6 +610,36 @@ describe('upsertSkillsRepository', () => {
     ).toBe('keep')
   })
 
+  test('steals an upsert lock whose pid is zero', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    mkdirSync(`${repoDir}.upsert-lock`)
+    writeFileSync(path.join(`${repoDir}.upsert-lock`, 'pid'), '0')
+
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: FIRST_ISO
+    })
+  })
+
+  test('fails when a live process holds the upsert lock past the timeout', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    mkdirSync(`${repoDir}.upsert-lock`)
+    writeFileSync(
+      path.join(`${repoDir}.upsert-lock`, 'pid'),
+      String(process.pid)
+    )
+
+    await expect(
+      upsertSkillsRepository(repoDir, fileUrl(origin))
+    ).rejects.toMatchObject({ code: 'EEXIST' })
+  }, 40000)
+
   test('steals an upsert lock whose pid is not a live process id', async () => {
     const origin = createOrigin()
     addSkill(origin, 'optimo', 'v1', FIRST)
