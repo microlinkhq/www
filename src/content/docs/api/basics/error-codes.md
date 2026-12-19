@@ -363,6 +363,8 @@ Send one of the values that [overlay.background](/docs/api/parameters/screenshot
 - A gradient with a single color (e.g., `linear-gradient(90deg, red)` instead of `linear-gradient(90deg, red, blue)`)
 - A color stop position that is not a percentage (e.g., `10px`)
 - An `oklch()` or `hwb()` color
+- Percentage `rgb()` channels, a percentage or slash alpha, or a hue with a unit (e.g., `hsl(120deg, 100%, 50%)`)
+- A `data:` URI instead of an `http` or `https` image URL
 
 ## EINTEGRATION
 
