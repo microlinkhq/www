@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
+import fs from 'node:fs'
+import path from 'node:path'
 
 import { PRODUCTS } from '../../../../../../src/components/pages/home/catalog'
 import { derive } from '../../../../../../src/components/pages/home/hero/constants'
@@ -6,6 +8,12 @@ import {
   readSharedState,
   writeSharedState
 } from '../../../../../../src/components/pages/home/hero/share-state'
+
+const heroFile = name =>
+  fs.readFileSync(
+    path.join(process.cwd(), 'src/components/pages/home/hero', name),
+    'utf8'
+  )
 
 const withSearch = search => {
   window.location.search = search
@@ -95,5 +103,26 @@ describe('hero share links', () => {
     window.location.search = '?q=old&product=logo'
     writeSharedState('https://github.com', null)
     expect(replaced.url).toBe('/?q=https%3A%2F%2Fgithub.com')
+  })
+
+  test('share links stay idle when there is no window', () => {
+    delete globalThis.window
+    expect(readSharedState()).toBe(null)
+    expect(() => writeSharedState('https://github.com', 'brand')).not.toThrow()
+  })
+
+  test('the hero reads and writes share links from the share-state module', () => {
+    const hero = heroFile('index.js')
+    const attract = heroFile('use-attract-cycle.js')
+    const requests = heroFile('requests.js')
+    expect(hero).toContain(
+      "import { readSharedState, writeSharedState } from './share-state'"
+    )
+    expect(attract).toContain("import { readSharedState } from './share-state'")
+    expect(requests).not.toContain('readSharedState')
+    expect(requests).not.toContain('writeSharedState')
+    expect(requests).toContain(
+      "import initialSnapshot from '../../../../../static/data/hero-demo/markdown.json'"
+    )
   })
 })
