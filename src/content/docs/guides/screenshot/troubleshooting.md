@@ -50,7 +50,7 @@ Valid examples:
 { background: 'linear-gradient(0deg, #330867 0%, #30CFD0 100%)' }
 ```
 
-The most common problems are a gradient other than `linear-gradient`, a gradient with a single color, a stop position that is not a percentage, or malformed CSS syntax.
+The most common problems are a gradient other than `linear-gradient`, a gradient with a single color, a nonzero stop position that is not a percentage, or malformed CSS syntax.
 
 ## Still stuck
 
