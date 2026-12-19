@@ -94,6 +94,22 @@ export const FAQ_ITEMS = [
     )
   },
   {
+    question: 'Which URL to Markdown API is the best for an LLM?',
+    text: 'It depends on whether you convert pages you already know or crawl whole sites. Our comparison of the best URL to Markdown APIs in 2026 puts five hosted APIs and one open-source crawler side by side on price, free plans and features, and says which one fits crawling, scanned PDFs, embeddings or self-hosting.',
+    answer: (
+      <div>
+        It depends on whether you convert pages you already know or crawl whole
+        sites.{' '}
+        <Link href='/blog/best-url-to-markdown-apis-for-llms'>
+          Best URL to Markdown APIs in 2026
+        </Link>{' '}
+        puts five hosted APIs and one open-source crawler side by side on price,
+        free plans and features, and says which one fits crawling, scanned PDFs,
+        embeddings or self-hosting.
+      </div>
+    )
+  },
+  {
     question: 'Can I test it against my own URLs before paying?',
     text: `Yes. A free API key gives ${FREE_PLAN_REQUESTS_PER_DAY} requests a day with proxy, headers and ttl, no credit card, and ${KEYLESS_REQUESTS_PER_DAY} requests a day work with no key at all.`
   },

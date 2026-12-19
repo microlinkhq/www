@@ -28,7 +28,7 @@ export const FREE_CREDITS_PER_MONTH = 1000
 export const FREE_CONCURRENT_REQUESTS = 2
 export const MAX_BATCH_URLS = 100000
 
-const EXTRA_CREDITS_PRICE = 2
+export const EXTRA_CREDITS_PRICE = 2
 
 const STARTER_PLAN = {
   name: 'Starter',
@@ -36,7 +36,7 @@ const STARTER_PLAN = {
   credits: 20000,
   concurrency: 60
 }
-const PRO_PLAN = {
+export const PRO_PLAN = {
   name: 'Pro',
   price: 90,
   credits: 100000,
@@ -81,7 +81,7 @@ export const formatPlanCost = ({ plan, cost }) =>
 
 const MICROLINK_VOLUME = DEFAULT_PLAN.reqsPerMonthTotal
 const VOLUME_LABEL = formatNumber(MICROLINK_VOLUME)
-const SCRAPE_ONLY = cheapestPlanFor(MICROLINK_VOLUME * SCRAPE_CREDITS)
+export const SCRAPE_ONLY = cheapestPlanFor(MICROLINK_VOLUME * SCRAPE_CREDITS)
 const BUNDLE_VOLUME = MICROLINK_VOLUME * BUNDLE_CREDITS
 const BUNDLE = cheapestPlanFor(BUNDLE_VOLUME)
 export const MICROLINK_PER_THOUSAND = (
@@ -105,7 +105,7 @@ export const PLAN_CONCURRENCY = {
 export const FREE_CREDITS_LABEL = formatNumber(FREE_CREDITS_PER_MONTH)
 export const MAX_BATCH_URLS_LABEL = formatNumber(MAX_BATCH_URLS)
 
-const CHECKED_AT = '2026-12-19'
+export const CHECKED_AT = '2026-12-19'
 
 export const MICROLINK_CARD_FACTS = [
   'Metadata, logo, brand image, and palette in the standard\u00a0response',

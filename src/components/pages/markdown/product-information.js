@@ -69,6 +69,13 @@ export const getFaqQuestions = () => {
             </Link>{' '}
             for the full recipe.
           </div>
+          <div>
+            Our{' '}
+            <Link href='/blog/best-url-to-markdown-apis-for-llms'>
+              comparison of URL to Markdown APIs
+            </Link>{' '}
+            sets price, free plans and features side by side.
+          </div>
         </>
       )
     },
