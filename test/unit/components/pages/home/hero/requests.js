@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 
+import { PRODUCTS } from '../../../../../../src/components/pages/home/catalog'
 import { derive } from '../../../../../../src/components/pages/home/hero/constants'
 import { readSharedState } from '../../../../../../src/components/pages/home/hero/requests'
 
@@ -37,14 +38,11 @@ describe('hero share links', () => {
     )
   })
 
-  test('a current product key is kept', () => {
-    withSearch('?q=https://github.com&product=brand')
-    expect(readSharedState()).toEqual({
-      q: 'https://github.com',
-      product: 'brand'
-    })
-    withSearch('?q=take screenshot of apple.com&product=screenshot')
-    expect(readSharedState().product).toBe('screenshot')
+  test('every catalog product key is kept', () => {
+    for (const key of Object.keys(PRODUCTS)) {
+      withSearch(`?q=https://github.com&product=${key}`)
+      expect(readSharedState().product, key).toBe(key)
+    }
   })
 
   test('an unknown product key is dropped', () => {
