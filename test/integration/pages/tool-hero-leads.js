@@ -1,11 +1,14 @@
 import fs from 'node:fs'
 import { expect, test } from 'vitest'
 
-const read = file =>
-  fs
-    .readFileSync(file, 'utf8')
+const heroCaption = file => {
+  const source = fs.readFileSync(file, 'utf8')
+  const match = source.match(/<Caption\b[\s\S]*?>([\s\S]*?)<\/Caption>/)
+  return match[1]
     .replace(/\s*<br \/>\s*/g, ' ')
     .replace(/\s+/g, ' ')
+    .trim()
+}
 
 const INDEX_LEAD = [
   'src/pages/tools.js',
@@ -33,16 +36,16 @@ const TOOL_LEADS = [
 
 test('src/pages/tools.js opens with what the tools offer', () => {
   const [file, lead] = INDEX_LEAD
-  expect(read(file)).toContain(lead)
+  expect(heroCaption(file)).toBe(lead)
 })
 
 test.each(TOOL_LEADS)(
   '%s opens with what a pasted URL returns',
   (file, lead) => {
-    expect(read(file)).toContain(lead)
+    expect(heroCaption(file)).toBe(lead)
   }
 )
 
-test.each(TOOL_LEADS)('%s lead starts with pasting a URL', (_, lead) => {
-  expect(lead).toMatch(/^Paste (a URL|up to \d+ URLs)/)
+test.each(TOOL_LEADS)('%s hero caption starts with pasting a URL', file => {
+  expect(heroCaption(file)).toMatch(/^Paste (a URL|up to \d+ URLs)/)
 })

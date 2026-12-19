@@ -2,7 +2,6 @@ import fs from 'node:fs'
 import { expect, test } from 'vitest'
 
 const JSX_ENTITIES = [
-  [/\}\n\s*/g, '}'],
   [/&nbsp;/g, ' '],
   [/&times;/g, '×']
 ]
@@ -24,7 +23,7 @@ const LEADS = [
   ],
   [
     'src/components/pages/screenshotone/hero.js',
-    'Screenshots, PDFs, and metadata from one API, {SPEED.averageRatio}× faster on average than ScreenshotOne in our benchmark.'
+    'Screenshots {SPEED.averageRatio}× faster on average than ScreenshotOne in our benchmark, plus PDFs and metadata from one API.'
   ],
   [
     'src/components/pages/serpapi/shared.js',

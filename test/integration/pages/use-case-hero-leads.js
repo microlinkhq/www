@@ -25,7 +25,7 @@ const LEADS = [
   ],
   [
     'src/components/pages/use-cases/proxy/rotating-proxy-alternative.js',
-    'A rotating proxy API sells you exits; you still have to run the browser, notice the block, choose the next IP and decide when a site deserves a residential one. A scraping API with built-in proxies moves those decisions to the other side of the request. With any API key, the free one included, Microlink routes blocked requests through its proxy tiers automatically and learns per domain which route works. Your app or agent asks for a page and gets the page.'
+    'Ask for a page and get the page, with built-in proxy routing that picks the exit automatically. A rotating proxy API only sells you exits; you still have to run the browser, notice the block, choose the next IP and decide when a site deserves a residential one. With any API key, the free one included, Microlink routes blocked requests through its proxy tiers and learns per domain which route works for your app or AI agent.'
   ],
   [
     'src/components/pages/use-cases/proxy/scrape-cloudflare-protected-sites.js',

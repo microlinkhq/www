@@ -24,7 +24,7 @@ const LEADS = [
   ],
   [
     'src/components/pages/adblock/shared.js',
-    'Capture pages without ads or trackers, with common cookie banners dismissed. On by default, on every plan, so a plain request already comes back clean.'
+    'Capture pages without ads or trackers, with common cookie banners dismissed. On by default whenever a browser renders, on every plan, so rendered requests already come back clean.'
   ],
   [
     'src/components/pages/antibot/shared.js',

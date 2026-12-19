@@ -73,8 +73,9 @@ export const Hero = () => (
           color: 'black'
         })}
       >
-        Screenshots, PDFs, and metadata from one API, {SPEED.averageRatio}
-        &times; faster on average than ScreenshotOne in our&nbsp;benchmark.
+        Screenshots {SPEED.averageRatio}&times; faster on average than
+        ScreenshotOne in our benchmark, plus PDFs and metadata from
+        one&nbsp;API.
       </Caption>
 
       <AlternativeHeroActions

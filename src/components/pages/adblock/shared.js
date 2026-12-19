@@ -13,7 +13,7 @@ export const HERO = {
   title: 'Adblock & Cookie Banners',
   tag: null,
   description:
-    'Capture pages without ads or trackers, with common cookie banners dismissed. On by default, on every plan, so a plain request already comes back clean.'
+    'Capture pages without ads or trackers, with common cookie banners dismissed. On by default whenever a browser renders, on every plan, so rendered requests already come back clean.'
 }
 
 export const OVERVIEW = {
