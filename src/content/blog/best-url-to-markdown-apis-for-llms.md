@@ -19,9 +19,9 @@ We make [Microlink](/markdown), so read this as a vendor's comparison. We did no
 **TL;DR**
 
 - **To crawl whole sites**, look at Firecrawl, Context.dev, Cloudflare or Crawl4AI. Microlink and Jina Reader convert one URL per call.
-- **To convert pages you already have the URLs for**, Microlink bills one request per page, and that request can also return metadata and a screenshot.
-- **The lowest price per 1,000 pages** in the table below is Context.dev Pro at {PER_THOUSAND.contextdevPro}, then Firecrawl Standard at {PER_THOUSAND.firecrawl} and Microlink Pro at {PER_THOUSAND.microlink}. Those two plans are for 100,000 pages a month.
-- **The lowest monthly bill at {SAME_VOLUME.pages} pages** is Microlink at {SAME_VOLUME.microlink}, against {SAME_VOLUME.contextdev} on Context.dev and {SAME_VOLUME.firecrawl} on Firecrawl.
+- **To convert pages you already have the URLs for**, Microlink bills one request per page, and that request can also return metadata and a screenshot. It is not the cheapest option here.
+- **The lowest price per 1,000 pages** in the table below is Crawl4AI Cloud, at {PER_THOUSAND.crawl4aiPlain} for a plain page and {PER_THOUSAND.crawl4aiBrowser} for one that needs a browser. Context.dev Pro is {PER_THOUSAND.contextdevPro}, Firecrawl Standard {PER_THOUSAND.firecrawl} and Microlink Pro {PER_THOUSAND.microlink}.
+- **At {SAME_VOLUME.pages} pages a month**, Crawl4AI Cloud costs {SAME_VOLUME.crawl4aiPlain} if every page is plain and about {SAME_VOLUME.crawl4aiBrowser} if every page needs a browser. Microlink costs {SAME_VOLUME.microlink}, Context.dev {SAME_VOLUME.contextdev} and Firecrawl {SAME_VOLUME.firecrawl}.
 - **To run it yourself for free**, Crawl4AI is Apache-2.0 and runs from Python or Docker.
 
 ## How we compared
@@ -36,11 +36,12 @@ We picked the hosted APIs that take a URL and return Markdown, plus Crawl4AI, an
 
 <PriceTable />
 
-A plain Markdown page costs one unit in every row. Extras change that:
+One page costs one request on Microlink and one credit on Firecrawl and Context.dev. The details differ:
 
 - **Microlink** bills one request per page, whatever it returns. A failed request counts too. Cache hits are free.
 - **Firecrawl** adds 4 credits per page for its JSON, question and highlights formats, and 1 credit per PDF page. Pages blocked with a 401, 403 or 429 cost nothing. See its [billing docs](https://docs.firecrawl.dev/billing).
 - **Context.dev** adds 4 credits when JSON extraction succeeds and 1 for browser actions, highlights or each scanned PDF page. Most failed requests are free, but a 404 is billed. See its [pricing](https://www.context.dev/pricing).
+- **Crawl4AI Cloud** charges 0.1 credit for a plain page, 0.8 for one that needs a browser and 3 for a site that blocks bots. Failed calls are free. See its [pricing](https://crawl4ai.com/pricing).
 
 Two hosted APIs bill something other than pages:
 
@@ -56,17 +57,17 @@ Two hosted APIs bill something other than pages:
 | Context.dev | {CONTEXT_DEV_FREE} credits a month, no credit card |
 | Jina Reader | 20 requests a minute without a key, and 10 million tokens with a new key |
 | Cloudflare | {FREE_BROWSER_MINUTES_PER_DAY} minutes of browser time a day |
-| Crawl4AI | Free to run yourself |
+| Crawl4AI | Free to run yourself. The hosted version gives 1,000 credits a month, up to 10,000 plain pages, no credit card |
 
-Firecrawl and Context.dev both give more free pages a month than Microlink.
+Firecrawl, Context.dev and Crawl4AI Cloud all give more free pages a month than Microlink.
 
 ## The six options
 
 ### Microlink
 
-Add `markdown=true` to a request and the page comes back as Markdown, after its JavaScript runs. The same parameter works on a PDF or a `.docx`, `.xlsx` or `.pptx` URL, and a YouTube URL returns the transcript. Ads and recognized cookie banners are blocked by default. `selector` and `exclude` choose which part of the page to convert, and `chunk` splits the result for embeddings with a token count for each chunk. The free plan gives {FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card.
+Add `markdown=true` to a request and the page comes back as Markdown, rendered in a browser when it needs one. The same parameter works on a PDF or a `.docx`, `.xlsx` or `.pptx` URL, and a YouTube URL returns the transcript if you send an API key (the free one works). Pages rendered in a browser have ads and recognized cookie banners blocked by default. `selector` and `exclude` choose which part of the page to convert, and `chunk` splits the result for embeddings with a token count for each chunk. The free plan gives {FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card.
 
-Where it falls short: it converts the whole page by default, so a site with a large menu or footer needs a `selector` such as `main`. It does not crawl, and it takes a URL, not raw HTML or an uploaded file. The [URL to Markdown guide](/docs/guides/content-conversion/url-to-markdown) covers the options.
+Where it falls short: it converts the whole page by default, so a site with a large menu or footer needs a `selector` such as `main`. It does not crawl or read scanned PDFs, and it takes a URL, not raw HTML or an uploaded file. The [URL to Markdown guide](/docs/guides/content-conversion/url-to-markdown) covers the options.
 
 ### Firecrawl
 
@@ -78,7 +79,7 @@ It returns Markdown, HTML, a screenshot and JSON from one scrape call, with a `m
 
 ### Jina Reader
 
-The quickest to try: put `https://r.jina.ai/` in front of any URL, with no key. It reads web pages, PDFs and Office files, and describes images with a vision model. `x-target-selector` limits the output to one part of the page. An optional OCR model reads scanned pages at 40 times the tokens. A separate endpoint searches the web and needs a key. The repository has a Docker image for running it yourself. See [Jina Reader alternative](/alternative/jina-reader).
+The quickest to try: put `https://r.jina.ai/` in front of any URL, with no key. It reads web pages, PDFs and Office files, and can caption images with a vision model. `x-target-selector` limits the output to one part of the page. An optional OCR model reads scanned pages at 40 times the tokens. A separate endpoint searches the web and needs a key. The repository has a Docker image for running it yourself. See [Jina Reader alternative](/alternative/jina-reader).
 
 ### Cloudflare Browser Run
 
@@ -86,24 +87,24 @@ The [`/markdown` endpoint](https://developers.cloudflare.com/browser-run/quick-a
 
 ### Crawl4AI
 
-An [open-source crawler](https://github.com/unclecode/crawl4ai) with an Apache-2.0 license. You run it from Python, the command line or a Docker server. It produces Markdown with headings, tables and code, and crawls whole sites. You run the browsers, and you bring your own proxies for sites that block bots. There is also a hosted version, Crawl4AI Cloud, with 1,000 free credits a month and plans from $10.
+An [open-source crawler](https://github.com/unclecode/crawl4ai) with an Apache-2.0 license. You run it from Python, the command line or a Docker server. It produces Markdown with headings, tables and code, and crawls whole sites. You run the browsers, and you bring your own proxies for sites that block bots. The hosted version, [Crawl4AI Cloud](https://crawl4ai.com/pricing), runs the browsers for you, adds web search, and starts at $10 a month for 10,000 credits.
 
 ## How to choose
 
 | If you need | Look at |
 |---|---|
 | A whole site, not a list of URLs | Firecrawl, Context.dev, Cloudflare, Crawl4AI |
-| The lowest price per page at 100,000 pages a month | Context.dev, Firecrawl |
-| The lowest bill at {SAME_VOLUME.pages} pages a month | Microlink |
-| One fixed price per page, whatever it returns | Microlink |
+| The lowest price per page | Crawl4AI Cloud, then Context.dev |
+| JavaScript pages, files and a screenshot at one request per page | Microlink |
+| A bill for browser time instead of pages | Cloudflare |
 | Only the main content, with no setup | Firecrawl, Jina Reader |
 | Scanned PDFs | Firecrawl, Context.dev, Jina Reader |
-| PDF and Word files by URL | Microlink, Firecrawl, Context.dev, Jina Reader |
+| Word files by URL | Microlink, Firecrawl, Context.dev, Jina Reader |
 | Chunks with token counts for embeddings | Microlink |
-| Markdown, metadata and a screenshot from one request | Microlink, Firecrawl, Context.dev |
-| Web search from the same provider | Microlink, Firecrawl, Context.dev, Jina Reader, Crawl4AI Cloud |
+| Markdown and a screenshot from one request | Microlink, Firecrawl, Context.dev, Cloudflare, Crawl4AI |
+| Web search from the same provider | Firecrawl, Context.dev, Jina Reader, Crawl4AI Cloud, Microlink (Pro plan) |
 | To run it on your own servers | Crawl4AI, Firecrawl, Jina Reader |
-| A quick test with no signup | Jina Reader, Microlink |
+| A quick test with no signup | Jina Reader, Firecrawl, Context.dev, Crawl4AI Cloud, Microlink |
 
 ## Try it
 

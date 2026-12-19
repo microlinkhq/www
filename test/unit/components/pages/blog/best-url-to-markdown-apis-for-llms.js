@@ -23,6 +23,8 @@ describe('best URL to Markdown APIs post', () => {
     expect(
       PRICE_ROWS.map(({ key, perThousand }) => [key, perThousand])
     ).toEqual([
+      ['crawl4aiPlain', '$0.10'],
+      ['crawl4aiBrowser', '$0.80'],
       ['contextdevPro', '$0.90'],
       ['firecrawl', '$0.99'],
       ['microlink', '$1.07'],
@@ -30,20 +32,20 @@ describe('best URL to Markdown APIs post', () => {
     ])
   })
 
-  test('backs the TL;DR: Microlink is not the cheapest per page', () => {
+  test('says Microlink is not the cheapest, and names who is', () => {
+    expect(POST).toContain('It is not the cheapest option here.')
     expect(POST).toContain(
-      'is Context.dev Pro at {PER_THOUSAND.contextdevPro}, then Firecrawl Standard at {PER_THOUSAND.firecrawl} and Microlink Pro at {PER_THOUSAND.microlink}'
+      'is Crawl4AI Cloud, at {PER_THOUSAND.crawl4aiPlain} for a plain page'
     )
-    expect(Object.values(PER_THOUSAND).slice(0, 3)).toEqual([
-      PER_THOUSAND.contextdevPro,
-      PER_THOUSAND.firecrawl,
-      PER_THOUSAND.microlink
-    ])
+    expect(Object.keys(PER_THOUSAND)[0]).toBe('crawl4aiPlain')
+    expect(POST).not.toMatch(/lowest[^.]*Microlink/)
   })
 
-  test('backs the TL;DR: Microlink has the lowest bill at its own volume', () => {
+  test('computes what each plan costs at the Microlink Pro volume', () => {
     expect(SAME_VOLUME).toEqual({
       pages: '46,000',
+      crawl4aiPlain: '$10',
+      crawl4aiBrowser: '$37',
       microlink: '$49',
       contextdev: '$82',
       firecrawl: '$99'
@@ -66,7 +68,7 @@ describe('best URL to Markdown APIs post', () => {
 
   test('says where Microlink falls short', () => {
     expect(POST).toContain('it converts the whole page by default')
-    expect(POST).toContain('It does not crawl')
+    expect(POST).toContain('It does not crawl or read scanned PDFs')
   })
 
   test('uses the exact free plan phrase', () => {

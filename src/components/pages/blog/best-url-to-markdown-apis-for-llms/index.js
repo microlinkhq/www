@@ -17,7 +17,45 @@ import { DEFAULT_PLAN } from 'helpers/pro-plans'
 
 const CONTEXT_DEV_HREF = '/alternative/context-dev'
 
+const CRAWL4AI_STARTER = {
+  price: 10,
+  credits: 10000,
+  extraThousandCredits: 1,
+  creditsPerPlainPage: 0.1,
+  creditsPerBrowserPage: 0.8,
+  checkedAt: '2026-12-19',
+  href: 'https://crawl4ai.com/pricing'
+}
+
+const crawl4aiPlan = (name, creditsPerPage) => ({
+  name: `Crawl4AI Cloud Starter, ${name}`,
+  price: CRAWL4AI_STARTER.price,
+  quota: CRAWL4AI_STARTER.credits / creditsPerPage,
+  unit: name,
+  checkedAt: CRAWL4AI_STARTER.checkedAt,
+  href: CRAWL4AI_STARTER.href
+})
+
+const crawl4aiCost = (pages, creditsPerPage) => {
+  const extraCredits = Math.max(
+    0,
+    pages * creditsPerPage - CRAWL4AI_STARTER.credits
+  )
+  return Math.round(
+    CRAWL4AI_STARTER.price +
+      (extraCredits / 1000) * CRAWL4AI_STARTER.extraThousandCredits
+  )
+}
+
 const COMPETITOR_PLANS = {
+  crawl4aiPlain: crawl4aiPlan(
+    'plain pages',
+    CRAWL4AI_STARTER.creditsPerPlainPage
+  ),
+  crawl4aiBrowser: crawl4aiPlan(
+    'browser pages',
+    CRAWL4AI_STARTER.creditsPerBrowserPage
+  ),
   firecrawl: { ...FIRECRAWL.competitor, href: '/alternative/firecrawl' },
   contextdev: { ...CONTEXT_DEV.competitor, href: CONTEXT_DEV_HREF },
   contextdevPro: {
@@ -49,6 +87,18 @@ export const PER_THOUSAND = Object.fromEntries(
 
 export const SAME_VOLUME = {
   pages: formatNumber(DEFAULT_PLAN.reqsPerMonthTotal),
+  crawl4aiPlain: formatPrice(
+    crawl4aiCost(
+      DEFAULT_PLAN.reqsPerMonthTotal,
+      CRAWL4AI_STARTER.creditsPerPlainPage
+    )
+  ),
+  crawl4aiBrowser: formatPrice(
+    crawl4aiCost(
+      DEFAULT_PLAN.reqsPerMonthTotal,
+      CRAWL4AI_STARTER.creditsPerBrowserPage
+    )
+  ),
   microlink: formatPrice(DEFAULT_PLAN.monthlyPrice.USD),
   contextdev: formatPrice(CONTEXT_DEV_SAME_VOLUME.cost),
   firecrawl: formatPrice(FIRECRAWL.competitor.price)
