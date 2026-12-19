@@ -15,7 +15,7 @@ export const commonHeadingStyles = {
 const StyledHeading = styled(Text)(
   theme({
     ...commonHeadingStyles,
-    textWrap: 'pretty',
+    textWrap: 'balance',
     fontSize: ['36px', 4, 5, 5]
   })
 )
