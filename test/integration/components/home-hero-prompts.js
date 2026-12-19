@@ -110,6 +110,7 @@ describe('home hero prompts', () => {
   })
 
   test.each([
+    'fetch logo of stripe.com',
     'fetch the logo of stripe.com',
     'brand logo of stripe.com',
     'favicon of stripe.com',
@@ -117,13 +118,23 @@ describe('home hero prompts', () => {
     'get brand logo of stripe.com',
     'get brand favicon of stripe.com',
     'get brand icon of stripe.com'
-  ])('"%s" still picks the logo vertical', text => {
-    expect(parseLocal(text).vertical).toBe('logo')
+  ])('"%s" picks the brand vertical, which carries the logo', text => {
+    expect(parseLocal(text).vertical).toBe('brand')
   })
 
   test('a pdf phrase stays pdf when the sentence also says logo', () => {
     expect(parseLocal('generate PDF of the logo at stripe.com').vertical).toBe(
       'pdf'
+    )
+  })
+
+  test('a pdf keyword stays pdf when the sentence also says logo', () => {
+    expect(parseLocal('pdf of the logo at stripe.com').vertical).toBe('pdf')
+  })
+
+  test('a screenshot keyword stays screenshot when the sentence also says logo', () => {
+    expect(parseLocal('screenshot of the logo at stripe.com').vertical).toBe(
+      'screenshot'
     )
   })
 

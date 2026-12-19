@@ -21,6 +21,13 @@ describe('home products grid', () => {
     expect(textOf(html)).toContain('primary button')
   })
 
+  test('brand is the only card that sells logos', () => {
+    const cards = renderMarkup(<Products />).match(/<h3[^>]*>[^<]*<\/h3>/g)
+    const titles = cards.map(card => textOf(card).trim())
+    expect(titles).toContain('Brand')
+    expect(titles).not.toContain('Logo')
+  })
+
   test('the brand preview names only color roles the API returns', () => {
     const roles = COLOR_ROLES.map(([field]) => field)
     const shown = [

@@ -28,6 +28,7 @@ describe('promptSegments', () => {
     ['apple.com screenshots', 'screenshots'],
     ['generate stripe.com PDF', 'PDF'],
     ['fetch apple.com logo', 'logo'],
+    ['fetch the logo of apple.com', 'fetch the logo'],
     ['take apple.com screenshot', 'screenshot'],
     ['extract the video from apple.com', 'extract the video'],
     ['detect technolog', 'detect technolog'],
