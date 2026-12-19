@@ -36,4 +36,4 @@ Additionally, you can set a `background`, which can be:
 
 Other values fail with [EINVALOVERLAYBG](/docs/api/basics/error-codes#einvaloverlaybg). That includes `radial-gradient`, `conic-gradient`, repeating gradients, `oklch()`, `hwb()` and `data:` URIs.
 
-Some spellings of `rgb()` and `hsl()` also fail: percentage `rgb()` channels, a percentage or slash alpha, such as `rgb(0 0 0 / 50%)`, and a hue with a unit or a minus sign, such as `120deg`. Write `rgb()` channels from 0 to 255, alpha from 0 to 1 after a comma, as in `rgba(247, 102, 152, 0.5)`, and the hue as degrees from 0 to 360 with no unit.
+Some spellings of `rgb()` and `hsl()` also fail: percentage `rgb()` channels, a percentage or slash alpha, such as `rgb(0 0 0 / 50%)`, and a hue with a unit or a minus sign, such as `120deg`. Convert them: channels go from 0 to 255 (`100%` is `255`), alpha goes from 0 to 1 after a comma (`50%` is `0.5`), and the hue goes from 0 to 360 degrees with no unit (`-120` is `240`).
