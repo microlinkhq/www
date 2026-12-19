@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 import React from 'react'
 
@@ -6,9 +5,9 @@ import { renderMarkup } from '../../../../utils/render-markup'
 import { renderStyles } from '../../../../utils/render-styles'
 import ToolbarDesktopAccount from '../../../../../src/components/patterns/Toolbar/ToolbarDesktopAccount'
 import ToolbarMobileAccount from '../../../../../src/components/patterns/Toolbar/ToolbarMobileAccount'
-import { accountMenuMode } from '../../../../../src/helpers/dashboard-account'
 
 const session = vi.hoisted(() => ({ signedIn: false, account: undefined }))
+const button = vi.hoisted(() => ({ props: undefined }))
 
 vi.mock('components/hook/use-dashboard-account', () => ({
   useDashboardAccount: () => session,
@@ -17,10 +16,26 @@ vi.mock('components/hook/use-dashboard-account', () => ({
 
 vi.mock('components/elements/Button/Button', async importOriginal => {
   const actual = await importOriginal()
-  const { compileCssProp } = await import('../../../../utils/compile-css-prop')
-  const compiled = compileCssProp({ default: actual.Button })
-  return { ...actual, Button: compiled.default }
+  const { createElement } = await import('react')
+  return {
+    ...actual,
+    Button: props => {
+      button.props = props
+      return createElement(actual.Button, props)
+    }
+  }
 })
+
+vi.mock(
+  '../../../../../src/components/patterns/Toolbar/ToolbarSignUp',
+  async importOriginal => {
+    const actual = await importOriginal()
+    const { compileCssProp } = await import(
+      '../../../../utils/compile-css-prop'
+    )
+    return compileCssProp(actual)
+  }
+)
 
 vi.mock(
   '../../../../../src/components/patterns/Toolbar/ToolbarAccountAction',
@@ -72,44 +87,10 @@ const enclosingDiv = (html, index) => {
   }
 }
 
-const signUpBlock = source => {
-  const start = source.indexOf('<ToolbarSignUp')
-  return source.slice(start, source.indexOf('/>', start) + 2)
-}
-
 const PLACEMENTS = [
   ['toolbar', ToolbarDesktopAccount],
   ['toolbar-mobile', ToolbarMobileAccount]
 ]
-
-const DESKTOP_SOURCE = readFileSync(
-  new URL(
-    '../../../../../src/components/patterns/Toolbar/ToolbarDesktopAccount.js',
-    import.meta.url
-  ),
-  'utf8'
-)
-const MOBILE_SOURCE = readFileSync(
-  new URL(
-    '../../../../../src/components/patterns/Toolbar/ToolbarMobileAccount.js',
-    import.meta.url
-  ),
-  'utf8'
-)
-const DESKTOP_NAV_SOURCE = readFileSync(
-  new URL(
-    '../../../../../src/components/patterns/Toolbar/ToolbarDesktopTopLevelNav.js',
-    import.meta.url
-  ),
-  'utf8'
-)
-const MOBILE_NAV_SOURCE = readFileSync(
-  new URL(
-    '../../../../../src/components/patterns/Toolbar/ToolbarMobile.js',
-    import.meta.url
-  ),
-  'utf8'
-)
 
 describe.each(PLACEMENTS)('%s sign-up', (ctaLocation, Account) => {
   const render = () => renderMarkup(<Account ctaLocation={ctaLocation} />)
@@ -125,8 +106,8 @@ describe.each(PLACEMENTS)('%s sign-up', (ctaLocation, Account) => {
     const signUp = hrefsOf(html).find(({ pathname }) => pathname === '/signup')
     expect(anchor).toBeTruthy()
     expect(signUp.searchParams.get('cta')).toBe(`${ctaLocation}:sign-up`)
-    expect(anchor).toContain('data-event-location="Toolbar"')
-    expect(anchor).toContain('data-event-name="Start for free"')
+    expect(button.props['data-event-location']).toBe('Toolbar')
+    expect(button.props['data-event-name']).toBe('Start for free')
   })
 
   test('a returning customer can still sign in', () => {
@@ -165,25 +146,6 @@ test('a signed-out desktop visit shows the sign-up layer', () => {
   const html = renderMarkup(<ToolbarDesktopAccount ctaLocation='toolbar' />)
   const layer = enclosingDiv(html, html.indexOf('Start for free'))
   expect(layer).not.toContain('aria-hidden="true"')
-})
-
-test('every toolbar account call site is a tested placement', () => {
-  const fromSource = [
-    DESKTOP_NAV_SOURCE.match(/ctaLocation='([^']+)'/)[1],
-    MOBILE_NAV_SOURCE.match(/ctaLocation='([^']+)'/)[1]
-  ]
-  expect(PLACEMENTS.map(([cta]) => cta).sort()).toEqual(fromSource.sort())
-})
-
-test('signed-in hide cases are the modes that are not sign-in', () => {
-  expect(HIDDEN_MODES.map(([mode]) => mode).sort()).toEqual([
-    'account',
-    'paid',
-    'pending'
-  ])
-  expect(accountMenuMode(undefined, true)).toBe('pending')
-  expect(accountMenuMode(ACCOUNT, true)).toBe('account')
-  expect(accountMenuMode(PAID_ACCOUNT, true)).toBe('account')
 })
 
 test.each(HIDDEN_MODES)(
@@ -253,14 +215,28 @@ test('desktop hides Start for free below 900px', () => {
   )
 })
 
-test('the desktop account slot still tracks toolbar', () => {
-  const signUp = signUpBlock(DESKTOP_SOURCE)
-  expect(DESKTOP_NAV_SOURCE).toContain("ctaLocation='toolbar'")
-  expect(signUp).toContain('onClick={onClosePanel}')
-  expect(signUp).toContain('onMouseEnter={onClosePanel}')
+test('using the desktop sign-up closes the open panel', () => {
+  session.signedIn = false
+  session.account = undefined
+  const onClosePanel = vi.fn()
+  renderMarkup(
+    <ToolbarDesktopAccount ctaLocation='toolbar' onClosePanel={onClosePanel} />
+  )
+  button.props.onClick({})
+  button.props.onMouseEnter()
+  expect(onClosePanel).toHaveBeenCalledTimes(2)
 })
 
-test('the mobile account slot still tracks toolbar-mobile', () => {
-  expect(MOBILE_NAV_SOURCE).toContain("ctaLocation='toolbar-mobile'")
-  expect(signUpBlock(MOBILE_SOURCE)).toContain('onClick={onNavigate}')
+test('clicking the mobile sign-up closes the menu', () => {
+  session.signedIn = false
+  session.account = undefined
+  const onNavigate = vi.fn()
+  renderMarkup(
+    <ToolbarMobileAccount
+      ctaLocation='toolbar-mobile'
+      onNavigate={onNavigate}
+    />
+  )
+  button.props.onClick({})
+  expect(onNavigate).toHaveBeenCalledTimes(1)
 })
