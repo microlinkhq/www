@@ -15,7 +15,6 @@ export const AGENT_TASK = {
   sitemap: 'list every URL, with its last update, in the sitemap at',
   function: 'run a custom function against',
   pdf: 'generate a PDF of',
-  logo: 'fetch the logo of',
   brand: 'get the logo, colors, fonts and design system of',
   video: 'extract the video from',
   audio: 'extract the audio from'

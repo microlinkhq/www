@@ -277,10 +277,10 @@ const BUILD_ITEMS = [
       'Ready-to-paste iframes for 300+ providers like YouTube and Spotify.'
   },
   {
-    key: 'logo',
-    label: 'Logo API',
-    cta: 'Fetch brand logos',
-    description: 'Logos, favicons, and brand color palettes for any website.'
+    key: 'brand',
+    label: 'Brand API',
+    cta: 'Extract a brand',
+    description: 'Logo, colors, fonts, and components of any website.'
   },
   {
     key: 'conversion',

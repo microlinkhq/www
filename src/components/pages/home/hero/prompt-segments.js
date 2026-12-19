@@ -1,7 +1,12 @@
 import { PARSE_RULES, PROMPTS, parseLocal } from './constants'
 
+const EXTRA_ACTION_VERBS = ['fetch']
+
 const ACTION_VERBS = [
-  ...new Set(Object.values(PROMPTS).map(prompt => prompt.split(' ')[0]))
+  ...new Set([
+    ...Object.values(PROMPTS).map(prompt => prompt.split(' ')[0]),
+    ...EXTRA_ACTION_VERBS
+  ])
 ].join('|')
 
 const ACTION_PATTERNS = Object.fromEntries(

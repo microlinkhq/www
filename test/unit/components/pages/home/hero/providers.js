@@ -182,7 +182,7 @@ describe('google maps search demo', () => {
     expect(parseLocal(`video from ${youtube}`).vertical).toBe('video')
     expect(parseLocal('screenshot of the lyrics').vertical).toBe('screenshot')
     expect(parseLocal('pdf of the transcript').vertical).toBe('pdf')
-    expect(parseLocal('logo of the captions').vertical).toBe('logo')
+    expect(parseLocal('logo of the captions').vertical).toBe('brand')
     for (const word of ['audio', 'mp3', 'sound', 'podcast']) {
       expect(parseLocal(`get the transcript of this ${word}`).vertical).toBe(
         'markdown'

@@ -97,56 +97,6 @@ const AnimatedOutput = ({ url, width, height }) => {
   )
 }
 
-const Swatch = styled.span`
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
-`
-
-const LogoOutput = ({ logo, palette }) => (
-  <PanelContent css={theme({ justifyContent: 'center' })}>
-    <Stage css={theme({ p: 5, minHeight: '220px' })}>
-      <Box
-        as='img'
-        src={logo}
-        alt='logo'
-        loading='lazy'
-        css={theme({
-          maxWidth: '160px',
-          maxHeight: '160px',
-          objectFit: 'contain'
-        })}
-      />
-    </Stage>
-    {Array.isArray(palette) && palette.length > 0 && (
-      <Flex
-        css={theme({
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 2,
-          flexWrap: 'wrap',
-          p: 3,
-          borderTop: 1,
-          borderTopColor: 'gray1'
-        })}
-      >
-        {palette.map(color => (
-          <Flex key={color} css={theme({ alignItems: 'center', gap: 2 })}>
-            <Swatch css={{ background: color }} />
-            <Box
-              as='span'
-              css={theme({ fontFamily: 'mono', fontSize: 0, color: 'gray7' })}
-            >
-              {color}
-            </Box>
-          </Flex>
-        ))}
-      </Flex>
-    )}
-  </PanelContent>
-)
-
 const PdfOutput = ({ url }) => (
   <Box
     as='iframe'
@@ -1285,18 +1235,6 @@ const OUTPUT_RENDERERS = {
         )
       : (
         <Empty>No PDF in this response.</Empty>
-        ),
-
-  logo: data =>
-    data.logo?.url
-      ? (
-        <LogoOutput
-          logo={data.logo.url}
-          palette={data.logo.palette || data.palette || data.image?.palette}
-        />
-        )
-      : (
-        <Empty>No logo in this response.</Empty>
         ),
 
   brand: (data, fullUrl) =>

@@ -28,7 +28,6 @@ describe('home output', () => {
     ['screenshot', 'No screenshot in this response.'],
     ['animated', 'No animated screenshot in this response.'],
     ['pdf', 'No PDF in this response.'],
-    ['logo', 'No logo in this response.'],
     ['brand', 'No brand in this response.'],
     ['markdown', 'No markdown in this response.'],
     ['html', 'No HTML in this response.'],
@@ -51,7 +50,6 @@ describe('home output', () => {
       '/shot.mp4'
     ],
     ['pdf', { pdf: { url: '/page.pdf' } }, '/page.pdf'],
-    ['logo', { logo: { url: '/logo.png' } }, '/logo.png'],
     ['brand', { brand: { logo: { icon: { url: '/icon.png' } } } }, '/icon.png'],
     ['markdown', { markdown: '# Title' }, '# Title'],
     ['html', { html: 'raw html' }, 'raw html'],
