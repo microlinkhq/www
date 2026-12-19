@@ -90,6 +90,11 @@ describe('hero share links', () => {
     })
   })
 
+  test('a link without a query is ignored', () => {
+    withSearch('?product=brand')
+    expect(readSharedState()).toBe(null)
+  })
+
   test('a blank query is ignored', () => {
     withSearch('?q=   &product=brand')
     expect(readSharedState()).toBe(null)
