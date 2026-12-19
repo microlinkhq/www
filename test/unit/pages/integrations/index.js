@@ -10,6 +10,11 @@ import { AGENT_CLIENTS } from '../../../../src/helpers/agent-clients'
 import { headingsOf } from '../../../utils/headings'
 import { renderMarkup } from '../../../utils/render-markup'
 
+vi.mock('components/elements/Heading', async importOriginal => {
+  const actual = await importOriginal()
+  const { compileCssProp } = await import('../../../utils/compile-css-prop')
+  return { ...actual, ...compileCssProp(actual) }
+})
 vi.mock('components/patterns/Caption/Caption', async importOriginal => {
   const { compileCssProp } = await import('../../../utils/compile-css-prop')
   return compileCssProp(await importOriginal())
@@ -52,13 +57,13 @@ const cardHrefs = markup =>
 
 const absolute = href => `${SITE_ORIGIN}${href}`
 
-const heroLineRules = () => {
+const heroRules = (needle, tagName) => {
   const sheet = new ServerStyleSheet()
   const html = renderMarkup(sheet.collectStyles(<Hero />))
   const css = sheet.getStyleTags()
   sheet.seal()
-  const at = html.indexOf('>The MCP connector')
-  const start = html.lastIndexOf('<h2', at)
+  const at = html.indexOf(needle)
+  const start = html.lastIndexOf(`<${tagName}`, at)
   const tag = html.slice(start, html.indexOf('>', start))
   return tag
     .match(/class="([^"]+)"/)[1]
@@ -72,6 +77,9 @@ const heroLineRules = () => {
     )
     .join(' ')
 }
+
+const heroTitleRules = () => heroRules('Connect your agent', 'h1')
+const heroLineRules = () => heroRules('>The MCP connector', 'h2')
 
 const visibleText = markup =>
   markup
@@ -121,6 +129,12 @@ describe('integrations hub page', () => {
     expect(heroLine.level).toBe(2)
     expect(heroLine.text).toMatch(/\bMCP connector\b/)
     expect(heroLineRules()).toMatch(/text-wrap:\s*balance/)
+  })
+
+  test('the hero title uses the large layout width and balanced wrapping', () => {
+    const rules = heroTitleRules()
+    expect(rules).toMatch(/max-width:\s*960px/)
+    expect(rules).toMatch(/text-wrap:\s*balance/)
   })
 
   test('the sections run from hero to FAQ in order', () => {

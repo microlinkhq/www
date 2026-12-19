@@ -34,7 +34,7 @@ export const Hero = () => (
       variant={null}
       css={theme({
         mt: [3, 3, 0, 0],
-        maxWidth: layout.normal,
+        maxWidth: layout.large,
         textAlign: 'center'
       })}
     >
