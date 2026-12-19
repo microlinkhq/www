@@ -6,6 +6,7 @@ import { renderMarkup } from '../../../../utils/render-markup'
 import { renderStyles } from '../../../../utils/render-styles'
 import ToolbarDesktopAccount from '../../../../../src/components/patterns/Toolbar/ToolbarDesktopAccount'
 import ToolbarMobileAccount from '../../../../../src/components/patterns/Toolbar/ToolbarMobileAccount'
+import { accountMenuMode } from '../../../../../src/helpers/dashboard-account'
 
 const session = vi.hoisted(() => ({ signedIn: false, account: undefined }))
 
@@ -36,6 +37,17 @@ const ACCOUNT = {
   profile: { name: 'Ada', email: 'ada@microlink.io', imageUrl: '' },
   apiKeys: ['dev']
 }
+
+const PAID_ACCOUNT = {
+  ...ACCOUNT,
+  apiKeys: ['dev', 'paid']
+}
+
+const HIDDEN_MODES = [
+  ['pending', true, undefined],
+  ['account', true, ACCOUNT],
+  ['paid', true, PAID_ACCOUNT]
+]
 
 const hrefsOf = html =>
   [...html.matchAll(/href="([^"]+)"/g)].map(
@@ -155,10 +167,26 @@ test('a signed-out desktop visit shows the sign-up layer', () => {
   expect(layer).not.toContain('aria-hidden="true"')
 })
 
-test.each([
-  ['pending', true, undefined],
-  ['account', true, ACCOUNT]
-])(
+test('every toolbar account call site is a tested placement', () => {
+  const fromSource = [
+    DESKTOP_NAV_SOURCE.match(/ctaLocation='([^']+)'/)[1],
+    MOBILE_NAV_SOURCE.match(/ctaLocation='([^']+)'/)[1]
+  ]
+  expect(PLACEMENTS.map(([cta]) => cta).sort()).toEqual(fromSource.sort())
+})
+
+test('signed-in hide cases are the modes that are not sign-in', () => {
+  expect(HIDDEN_MODES.map(([mode]) => mode).sort()).toEqual([
+    'account',
+    'paid',
+    'pending'
+  ])
+  expect(accountMenuMode(undefined, true)).toBe('pending')
+  expect(accountMenuMode(ACCOUNT, true)).toBe('account')
+  expect(accountMenuMode(PAID_ACCOUNT, true)).toBe('account')
+})
+
+test.each(HIDDEN_MODES)(
   'a signed-in desktop %s visit hides the sign-up layer',
   (_mode, signedIn, account) => {
     session.signedIn = signedIn
@@ -170,10 +198,7 @@ test.each([
   }
 )
 
-test.each([
-  ['pending', true, undefined],
-  ['account', true, ACCOUNT]
-])(
+test.each(HIDDEN_MODES)(
   'a signed-in mobile %s visit does not see the sign-up button',
   (_mode, signedIn, account) => {
     session.signedIn = signedIn
