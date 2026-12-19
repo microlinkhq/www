@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { borders, colors, layout, theme, transition } from 'theme'
+import { colors, layout, theme, transition } from 'theme'
 
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -313,20 +313,6 @@ export const VerticalPreviewContent = styled(Box)`
   }
 `
 
-export const VerticalResultList = styled(Box).attrs({ as: 'ol' })`
-  ${theme({
-    m: 0,
-    px: 0,
-    py: [3, 3, 4, 4],
-    display: 'grid',
-    gap: [3, 3, 4, 4],
-    flex: 'none',
-    minHeight: 0,
-    alignContent: 'flex-start',
-    listStyle: 'none'
-  })};
-`
-
 export const VerticalExampleOptionIcon = styled(Flex)
   .attrs({ as: 'span' })
   .withConfig({
@@ -351,112 +337,9 @@ export const VerticalExampleOptionIcon = styled(Flex)
 
   ${({ $active }) =>
     theme({
-      color: $active ? 'link' : 'black70',
-      borderColor: $active ? 'link' : 'black20'
+      color: $active ? 'secondary' : 'black70',
+      borderColor: $active ? 'secondary' : 'black20'
     })};
-`
-
-export const VerticalExampleOption = styled('button').withConfig({
-  shouldForwardProp: prop => prop !== '$active'
-})`
-  ${theme({
-    appearance: 'none',
-    width: '100%',
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: 3,
-    p: [3, 3, 4, 4],
-    bg: 'transparent',
-    border: 1,
-    borderColor: 'transparent',
-    borderRadius: 3,
-    color: 'black',
-    textAlign: 'left',
-    cursor: 'pointer',
-    position: 'relative'
-  })};
-  background-color: ${({ $active }) => ($active ? colors.blue0 : colors.white)};
-  border-color: ${({ $active }) => ($active ? colors.link : colors.black10)};
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color ${transition.short}, color ${transition.short},
-    border-color ${transition.short};
-
-  &:hover {
-    background-color: ${({ $active }) =>
-      $active ? colors.blue0 : colors.gray0};
-    border-color: ${({ $active }) => ($active ? colors.link : colors.black20)};
-  }
-
-  &:focus-visible {
-    outline: ${borders[2]} ${colors.link};
-    outline-offset: -2px;
-  }
-`
-
-export const VerticalTabButton = styled('button').withConfig({
-  shouldForwardProp: prop => !['$active', '$activeColor'].includes(prop)
-})`
-  ${theme({
-    appearance: 'none',
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: 1,
-    position: 'relative',
-    border: 1,
-    borderColor: 'black10',
-    borderRadius: 3,
-    bg: 'transparent',
-    py: 2,
-    px: 3,
-    minHeight: '40px',
-    color: 'black80',
-    fontFamily: 'sans',
-    fontWeight: 'normal',
-    fontSize: [0, 0, 1, 1],
-    lineHeight: 1,
-    letterSpacing: 0,
-    whiteSpace: 'nowrap',
-    textAlign: 'left',
-    cursor: 'pointer',
-    flexShrink: 0
-  })};
-  ${({ $active }) =>
-    theme({
-      borderColor: $active ? 'black' : 'black10',
-      bg: $active ? 'black' : 'transparent',
-      color: $active ? 'white' : 'black80',
-      fontWeight: $active ? 'bold' : 'normal'
-    })};
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: color ${transition.short}, border-color ${transition.short},
-    background-color ${transition.short};
-
-  &:hover {
-    border-color: ${colors.black20};
-    background-color: ${colors.gray0};
-    color: ${colors.black};
-  }
-  ${({ $active }) =>
-    $active
-      ? `
-    &:hover {
-      border-color: ${colors.black};
-      background-color: ${colors.black};
-      color: ${colors.white};
-    }
-  `
-      : ''};
-
-  &:focus-visible {
-    outline: 2px solid ${colors.link};
-    outline-offset: 2px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
 `
 
 export const TutorialTimeline = styled(Box)`

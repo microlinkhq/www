@@ -19,3 +19,12 @@ export const renderStyles = (element, { url = '/' } = {}) => {
     sheet.seal()
   }
 }
+
+export const rulesOf = ({ html, css }, attribute) => {
+  const [element] = html.match(new RegExp(`<\\w+[^>]*${attribute}[^>]*>`))
+  const [, classNames] = element.match(/class="([^"]*)"/)
+  return classNames
+    .split(' ')
+    .map(name => css.match(new RegExp(`\\.${name}\\{[^}]*\\}`))?.[0])
+    .join('')
+}

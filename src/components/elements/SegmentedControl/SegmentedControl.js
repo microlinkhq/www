@@ -145,8 +145,12 @@ const ScrollingTrack = styled(SegmentedTrack)`
   }
 `
 
-const ScrollingOption = styled(SegmentedOption)`
+const ContentSizedOption = styled(SegmentedOption)`
   ${theme({ flex: 'none', whiteSpace: 'nowrap' })}
+`
+
+const WrappingTrack = styled(SegmentedTrack)`
+  ${theme({ flexWrap: 'wrap', justifyContent: 'center' })}
 `
 
 const SCROLL_AXES = {
@@ -384,7 +388,11 @@ const WindowStrip = props => (
 )
 
 const TAB_LOOKS = {
-  segmented: { Strip: SegmentedStrip, Tab: ScrollingOption, moves: TAB_MOVES },
+  segmented: {
+    Strip: SegmentedStrip,
+    Tab: ContentSizedOption,
+    moves: TAB_MOVES
+  },
   window: { Strip: WindowStrip, Tab: WindowTab, moves: TAB_MOVES },
   cards: { Strip: CardStrip, Tab: CardTab, moves: RADIO_MOVES }
 }
@@ -394,10 +402,12 @@ export const SegmentedControl = ({
   value,
   onChange,
   name,
-  scrollable = false
+  scrollable = false,
+  wrap = false
 }) => {
   const tabStop = tabStopOf(options, value)
-  const Option = scrollable ? ScrollingOption : SegmentedOption
+  const Option = scrollable || wrap ? ContentSizedOption : SegmentedOption
+  const Track = wrap ? WrappingTrack : SegmentedTrack
   const track = {
     role: 'radiogroup',
     'aria-label': name,
@@ -433,7 +443,7 @@ export const SegmentedControl = ({
       </ScrollingStrip>
       )
     : (
-      <SegmentedTrack {...track}>{radios}</SegmentedTrack>
+      <Track {...track}>{radios}</Track>
       )
 }
 

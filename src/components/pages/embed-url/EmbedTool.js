@@ -58,6 +58,12 @@ import { useEditHint } from './use-edit-hint'
 
 /* ─── Constants ────────────────────────────────────────── */
 
+const presetOptions = values =>
+  values.map(value => ({ value, label: String(value) }))
+
+const BORDER_PRESETS = presetOptions([0, 1, 2, 4])
+const RADIUS_PRESETS = presetOptions([0, 4, 8, 16, 24])
+
 const PREVIEW_HEIGHT = '450px'
 const PREVIEW_HEIGHT_MOBILE = '400px'
 
@@ -573,39 +579,6 @@ const RangeInput = styled.input.attrs({ type: 'range' })`
     outline: 2px solid ${colors.link};
     outline-offset: 4px;
     border-radius: 2px;
-  }
-`
-
-const ChipButton = styled(Box)
-  .attrs({ as: 'button', type: 'button' })
-  .withConfig({
-    shouldForwardProp: prop => prop !== '$active'
-  })`
-  ${theme({
-    fontFamily: 'mono',
-    fontSize: 0,
-    px: '8px',
-    py: '2px',
-    borderRadius: '999px',
-    cursor: 'pointer'
-  })}
-  border: 1px solid
-    ${({ $active }) => ($active ? colors.link : colors.black10)};
-  background: ${({ $active }) => ($active ? colors.link : 'white')};
-  color: ${({ $active }) => ($active ? 'white' : colors.black60)};
-  line-height: 1.4;
-  transition: background ${transition.short}, color ${transition.short},
-    border-color ${transition.short};
-  touch-action: manipulation;
-
-  &:hover {
-    border-color: ${({ $active }) => ($active ? colors.link : colors.black40)};
-    color: ${({ $active }) => ($active ? 'white' : colors.black)};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${colors.link};
-    outline-offset: 2px;
   }
 `
 
@@ -1463,7 +1436,7 @@ const LayoutTab = ({ config, set, setHoverTarget }) => {
   )
 }
 
-const FrameTab = ({ config, set, setHoverTarget }) => {
+export const FrameTab = ({ config, set, setHoverTarget }) => {
   const captionId = useId()
   const hover = target => ({
     onMouseEnter: () => setHoverTarget(target),
@@ -1510,19 +1483,13 @@ const FrameTab = ({ config, set, setHoverTarget }) => {
                 labelCss={PIXELS_FIELD_SHELL}
               />
             </Flex>
-            <Flex css={{ gap: 4, flexWrap: 'wrap' }}>
-              {[0, 1, 2, 4].map(v => (
-                <ChipButton
-                  key={v}
-                  $active={config.border === v}
-                  onClick={() => set('border', v)}
-                  aria-label={`Border ${v} pixels`}
-                  aria-pressed={config.border === v}
-                >
-                  {v}
-                </ChipButton>
-              ))}
-            </Flex>
+            <SegmentedControl
+              wrap
+              name='Border presets, pixels'
+              options={BORDER_PRESETS}
+              value={config.border}
+              onChange={v => set('border', v)}
+            />
           </Flex>
         </FormRow>
         <FormRow css={{ alignItems: 'flex-start' }} {...hover('frame')}>
@@ -1561,19 +1528,13 @@ const FrameTab = ({ config, set, setHoverTarget }) => {
                 labelCss={PIXELS_FIELD_SHELL}
               />
             </Flex>
-            <Flex css={{ gap: 4, flexWrap: 'wrap' }}>
-              {[0, 4, 8, 16, 24].map(v => (
-                <ChipButton
-                  key={v}
-                  $active={config.radius === v}
-                  onClick={() => set('radius', v)}
-                  aria-label={`Radius ${v} pixels`}
-                  aria-pressed={config.radius === v}
-                >
-                  {v}
-                </ChipButton>
-              ))}
-            </Flex>
+            <SegmentedControl
+              wrap
+              name='Radius presets, pixels'
+              options={RADIUS_PRESETS}
+              value={config.radius}
+              onChange={v => set('radius', v)}
+            />
           </Flex>
         </FormRow>
         <FormRow {...hover('frame')}>
