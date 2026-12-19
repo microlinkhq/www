@@ -406,13 +406,19 @@ describe('upsertSkillsRepository', () => {
     addSkill(origin, 'optimo', 'v1', FIRST)
     const repoDir = cloneDestination()
     await upsertSkillsRepository(repoDir, fileUrl(origin))
-    writeFileSync(path.join(repoDir, 'optimo', 'SKILL.md'), 'local\n')
+    git(repoDir, ['config', 'pull.rebase', 'false'])
+    git(repoDir, ['config', 'pull.ff', 'true'])
+    writeFileSync(path.join(repoDir, 'local.txt'), 'local\n')
     commitAll(repoDir, 'local', SECOND)
+    const localHead = git(repoDir, ['rev-parse', 'HEAD']).toString().trim()
     addSkill(origin, 'optimo', 'v2', SECOND)
 
     await expect(
       upsertSkillsRepository(repoDir, fileUrl(origin))
     ).rejects.toThrow()
+    expect(git(repoDir, ['rev-parse', 'HEAD']).toString().trim()).toBe(
+      localHead
+    )
   })
 
   test('replaces a cached blobless clone so history reads stay offline', async () => {
