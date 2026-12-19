@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process'
+import { execFile, execFileSync } from 'node:child_process'
 import {
   mkdirSync,
   mkdtempSync,
@@ -8,6 +8,7 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
+import { promisify } from 'node:util'
 import { afterAll, describe, expect, test } from 'vitest'
 import provider from '../../../scripts/fetch-data/providers/fetch-skills.js'
 
@@ -34,7 +35,23 @@ const git = (repoDir, args, env = {}) =>
     env: { ...process.env, ...env }
   })
 
+const execFileAsync = promisify(execFile)
+
 const fileUrl = dir => `file://${dir}`
+
+const skillsProviderPath = path.resolve(
+  'scripts/fetch-data/providers/fetch-skills.js'
+)
+
+const upsertInChild = (repoDir, origin) =>
+  execFileAsync(process.execPath, [
+    '-e',
+    `require(${JSON.stringify(
+      skillsProviderPath
+    )}).upsertSkillsRepository(process.argv[1], process.argv[2])`,
+    repoDir,
+    fileUrl(origin)
+  ])
 
 const goOffline = repoDir =>
   git(repoDir, ['remote', 'set-url', 'origin', fileUrl('/nonexistent')])
@@ -511,6 +528,13 @@ describe('upsertSkillsRepository', () => {
         'data/skills-repo.upsert-lock'
       ])
     ).not.toThrow()
+    expect(() =>
+      execFileSync('git', [
+        'check-ignore',
+        '-q',
+        'data/skills-repo.upsert-lock.stale-1'
+      ])
+    ).not.toThrow()
   })
 
   test('replaces a stale upsert lock left by a dead process', async () => {
@@ -526,6 +550,51 @@ describe('upsertSkillsRepository', () => {
       modified: FIRST_ISO
     })
   })
+
+  test('lets separate processes finish after an empty upsert lock', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    writeUpsertLock(repoDir)
+
+    await Promise.all([
+      upsertInChild(repoDir, origin),
+      upsertInChild(repoDir, origin),
+      upsertInChild(repoDir, origin),
+      upsertInChild(repoDir, origin)
+    ])
+
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: FIRST_ISO
+    })
+    expect(statSync(upsertLockDir(repoDir), { throwIfNoEntry: false })).toBe(
+      undefined
+    )
+  }, 40000)
+
+  test('lets separate processes finish after a stale upsert lock', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+
+    for (let round = 0; round < 8; round++) {
+      const repoDir = cloneDestination()
+      writeUpsertLock(repoDir, 999999)
+      await Promise.all([
+        upsertInChild(repoDir, origin),
+        upsertInChild(repoDir, origin),
+        upsertInChild(repoDir, origin),
+        upsertInChild(repoDir, origin)
+      ])
+      expect(await getSkillDates('optimo', repoDir)).toEqual({
+        date: FIRST_ISO,
+        modified: FIRST_ISO
+      })
+      expect(statSync(upsertLockDir(repoDir), { throwIfNoEntry: false })).toBe(
+        undefined
+      )
+    }
+  }, 60000)
 
   test('lets two overlapping upserts finish on the same clone', async () => {
     const origin = createRenamedOrigin()
@@ -622,6 +691,26 @@ describe('upsertSkillsRepository', () => {
     addSkill(origin, 'optimo', 'v1', FIRST)
     const repoDir = cloneDestination()
     writeUpsertLock(repoDir, 1)
+
+    const pending = upsertSkillsRepository(repoDir, fileUrl(origin))
+    await new Promise(resolve => setTimeout(resolve, 200))
+    expect(
+      statSync(path.join(repoDir, '.git'), { throwIfNoEntry: false })
+    ).toBe(undefined)
+    rmSync(upsertLockDir(repoDir), { recursive: true, force: true })
+    await pending
+
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: FIRST_ISO
+    })
+  })
+
+  test('waits while an upsert lock pid file is empty', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    writeUpsertLock(repoDir, '')
 
     const pending = upsertSkillsRepository(repoDir, fileUrl(origin))
     await new Promise(resolve => setTimeout(resolve, 200))
