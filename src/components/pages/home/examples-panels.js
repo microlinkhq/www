@@ -100,7 +100,12 @@ console.log(text)
   '${DEMO_URLS.brand}'
 )
 
-console.log({ logo, colors, typography })`)
+console.log({ logo, colors, typography })
+// → {
+//   logo: { icon: { url: 'https://…' }, … },
+//   colors: { primary: '#635bff', … },
+//   typography: { fonts: [{ name: 'Söhne', … }], … }
+// }`)
   },
   {
     id: 'technologies',
