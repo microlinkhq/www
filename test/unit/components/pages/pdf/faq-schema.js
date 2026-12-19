@@ -46,6 +46,16 @@ describe('pdf page FAQ', () => {
   test('opens with a definition of the product', () => {
     expect(visibleFaq[0].question).toBe('What is a URL to PDF API?')
     expect(visibleFaq[0].text).toMatch(/^A URL to PDF API is a web service/)
+    expect(visibleFaq[0].text).toContain(
+      'https://api.microlink.io?url=https://example.com&pdf=true'
+    )
+    expect(visibleFaq[0].text).toContain('embed=pdf.url')
+  })
+
+  test('names the free plan in the words people search for', () => {
+    expect(visibleFaq.map(({ question }) => question)).toContain(
+      'Is there a free URL to PDF API?'
+    )
   })
 
   test('builds the questions once', () => {
@@ -67,5 +77,8 @@ describe('pdf page FAQ', () => {
       'SoftwareApplication',
       'FAQPage'
     ])
+    expect(graph.find(node => node['@type'] === 'FAQPage')['@id']).toBe(
+      'https://microlink.io/pdf#faq'
+    )
   })
 })

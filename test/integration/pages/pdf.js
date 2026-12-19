@@ -32,6 +32,15 @@ describe('pdf page', () => {
     expect(page).not.toMatch(/HTML or|or HTML/)
   })
 
+  test('the features caption ends the capacity sentence before the next one', () => {
+    expect(page).toContain(
+      'you don’t use. Spend more time building, less time configuring, with'
+    )
+    expect(page).not.toContain(
+      'you don’t use our HTML to PDF service API lets you spend more'
+    )
+  })
+
   test('the features do not promise complete Puppeteer or Playwright control', () => {
     expect(page).toContain(
       "'Configure custom viewports, JavaScript execution, CSS injection, and page interaction natively before PDF generation.'"

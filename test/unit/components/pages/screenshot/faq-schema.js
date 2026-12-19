@@ -49,6 +49,16 @@ describe('screenshot page FAQ', () => {
   test('opens with a definition of the product', () => {
     expect(visibleFaq[0].question).toBe('What is a screenshot API?')
     expect(visibleFaq[0].text).toMatch(/^A screenshot API is a web service/)
+    expect(visibleFaq[0].text).toContain(
+      'https://api.microlink.io?url=https://example.com&screenshot=true'
+    )
+    expect(visibleFaq[0].text).toContain('embed=screenshot.url')
+  })
+
+  test('names the free plan in the words people search for', () => {
+    expect(visibleFaq.map(({ question }) => question)).toContain(
+      'Is there a free screenshot API?'
+    )
   })
 
   test('builds the questions once', () => {
@@ -77,5 +87,8 @@ describe('screenshot page FAQ', () => {
       'SoftwareApplication',
       'FAQPage'
     ])
+    expect(graph.find(node => node['@type'] === 'FAQPage')['@id']).toBe(
+      'https://microlink.io/screenshot#faq'
+    )
   })
 })
