@@ -95,7 +95,11 @@ describe('segmented control usage', () => {
     ['<Flex aria-pressed={selected != null} />', false],
     ["<Flex data-hint='aria-pressed={a === b}' />", false],
     ['<Flex aria-pressed={on} onClick={() => set(id, a === b)} />', false],
-    ["console.log('aria-pressed', value === id)", false]
+    ["console.log('aria-pressed', value === id)", false],
+    [
+      "setAttribute('data-on', a === b); setAttribute('aria-pressed', on)",
+      false
+    ]
   ])('%s presses one of many: %s', (source, expected) => {
     expect(drawsOwnSwitcher(source)).toBe(expected)
   })
