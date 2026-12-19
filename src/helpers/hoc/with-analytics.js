@@ -29,9 +29,5 @@ export const withAnalytics = Component => {
     Component.displayName || Component.name || 'Component'
   })`
 
-  Object.keys(Component).forEach(
-    key => (AnalyticsWrapper[key] = Component[key])
-  )
-
   return AnalyticsWrapper
 }
