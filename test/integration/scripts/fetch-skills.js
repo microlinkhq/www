@@ -424,7 +424,6 @@ describe('upsertSkillsRepository', () => {
 
   test('replaces a cached blobless clone so history reads stay offline', async () => {
     const origin = createOrigin()
-    git(origin, ['config', 'uploadpack.allowFilter', 'true'])
     addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
     renameSkill(origin, 'oldname', 'optimo', SECOND, `${SIMILAR_BODY}edited\n`)
     const repoDir = remember(
@@ -455,7 +454,6 @@ describe('upsertSkillsRepository', () => {
     'replaces a cached blobless clone whose promisor flag is %s',
     async spelling => {
       const origin = createOrigin()
-      git(origin, ['config', 'uploadpack.allowFilter', 'true'])
       addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
       renameSkill(
         origin,
@@ -491,7 +489,6 @@ describe('upsertSkillsRepository', () => {
 
   test('replaces a partial clone whose promisor config was removed', async () => {
     const origin = createOrigin()
-    git(origin, ['config', 'uploadpack.allowFilter', 'true'])
     addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
     renameSkill(origin, 'oldname', 'optimo', SECOND, `${SIMILAR_BODY}edited\n`)
     const repoDir = remember(
@@ -724,7 +721,6 @@ describe('upsertSkillsRepository', () => {
 
   test('replaces a cached clone that still has a partial clone filter', async () => {
     const origin = createOrigin()
-    git(origin, ['config', 'uploadpack.allowFilter', 'true'])
     addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
     renameSkill(origin, 'oldname', 'optimo', SECOND, `${SIMILAR_BODY}edited\n`)
     const repoDir = remember(

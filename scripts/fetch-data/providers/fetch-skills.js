@@ -177,24 +177,20 @@ const hasGitDirectory = repoDir => {
 const hasReusableClone = async repoDir =>
   hasGitDirectory(repoDir) && !(await isPartialClone(repoDir))
 
-const lockHasPid = async lockDir => {
+const readLockPid = async lockDir => {
   try {
-    await readFile(path.join(lockDir, UPSERT_LOCK_PID_FILE), 'utf8')
-    return true
+    return await readFile(path.join(lockDir, UPSERT_LOCK_PID_FILE), 'utf8')
   } catch (error) {
-    if (error.code === 'ENOENT') return false
+    if (error.code === 'ENOENT') return
     throw error
   }
 }
 
+const lockHasPid = async lockDir => (await readLockPid(lockDir)) !== undefined
+
 const lockOwnerIsAlive = async lockDir => {
-  let pidText
-  try {
-    pidText = await readFile(path.join(lockDir, UPSERT_LOCK_PID_FILE), 'utf8')
-  } catch (error) {
-    if (error.code === 'ENOENT') return true
-    throw error
-  }
+  const pidText = await readLockPid(lockDir)
+  if (pidText === undefined) return true
   const pid = Number(pidText.trim())
   if (!Number.isInteger(pid) || pid <= 0) return false
   try {
