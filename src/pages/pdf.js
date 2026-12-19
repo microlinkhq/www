@@ -14,7 +14,11 @@ import { CallToAction } from 'components/pages/pdf/cta'
 import { Hero } from 'components/pages/pdf/hero'
 import { Playground } from 'components/pages/pdf/playground'
 import { ProductPricing } from 'components/patterns/ProductStory/pricing'
-import { ProductInformation } from 'components/pages/pdf/product-information'
+import {
+  ProductInformation,
+  getFaqQuestions
+} from 'components/pages/pdf/product-information'
+import toPlainText from 'components/patterns/Faq/to-plain-text'
 import { UseCases } from 'components/pages/pdf/use-cases'
 import { Timings } from 'components/pages/pdf/timings'
 import { ACCENT, Subhead, FIRST_URL } from 'components/pages/pdf/shared'
@@ -75,68 +79,84 @@ export const Head = () => (
     description={`Convert any public webpage URL to PDF with a single REST API call. Features custom margins, headless control, and edge caching. Free API key, ${FREE_PLAN_REQUESTS_PER_DAY} requests/day.`}
     structured={{
       '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      '@id': 'https://microlink.io/pdf',
-      name: 'Microlink PDF API',
-      description:
-        'A developer-first API to convert any public webpage URL to a professional PDF document. Custom paper sizes, margins, orientation, and browser control across a global edge network.',
-      url: 'https://microlink.io/pdf',
-      applicationCategory: ['DeveloperApplication', 'WebAPI'],
-      operatingSystem: 'Web, Platform-Agnostic',
-      provider: {
-        '@type': 'Organization',
-        '@id': 'https://microlink.io/about',
-        name: 'Microlink',
-        url: 'https://microlink.io'
-      },
-      isPartOf: {
-        '@type': 'WebSite',
-        '@id': 'https://microlink.io',
-        url: 'https://microlink.io',
-        name: 'Microlink'
-      },
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR',
-        description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day. Pro plans start at €39/month for production workloads.`,
-        url: 'https://microlink.io/pricing'
-      },
-      keywords: [
-        'html to pdf api',
-        'url to pdf api',
-        'webpage to pdf api',
-        'rest api pdf download',
-        'PDF generation',
-        'document automation'
-      ],
-      interactionStatistic: {
-        '@type': 'InteractionCounter',
-        interactionType: {
-          '@type': 'https://schema.org/LikeAction'
-        },
-        userInteractionCount: getRepoStars(REPOS[0]),
-        interactionService: {
-          '@type': 'WebSite',
-          name: 'GitHub',
-          url: 'https://github.com/microlinkhq/browserless'
-        }
-      },
-      about: [
+      '@graph': [
         {
-          '@type': 'Thing',
-          name: 'Application Programming Interface',
-          sameAs: 'https://en.wikipedia.org/wiki/API'
+          '@type': 'SoftwareApplication',
+          '@id': 'https://microlink.io/pdf',
+          name: 'Microlink PDF API',
+          description:
+            'A developer-first API to convert any public webpage URL to a professional PDF document. Custom paper sizes, margins, orientation, and browser control across a global edge network.',
+          url: 'https://microlink.io/pdf',
+          applicationCategory: ['DeveloperApplication', 'WebAPI'],
+          operatingSystem: 'Web, Platform-Agnostic',
+          provider: {
+            '@type': 'Organization',
+            '@id': 'https://microlink.io/about',
+            name: 'Microlink',
+            url: 'https://microlink.io'
+          },
+          isPartOf: {
+            '@type': 'WebSite',
+            '@id': 'https://microlink.io',
+            url: 'https://microlink.io',
+            name: 'Microlink'
+          },
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'EUR',
+            description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day. Pro plans start at €39/month for production workloads.`,
+            url: 'https://microlink.io/pricing'
+          },
+          keywords: [
+            'html to pdf api',
+            'url to pdf api',
+            'webpage to pdf api',
+            'rest api pdf download',
+            'PDF generation',
+            'document automation'
+          ],
+          interactionStatistic: {
+            '@type': 'InteractionCounter',
+            interactionType: {
+              '@type': 'https://schema.org/LikeAction'
+            },
+            userInteractionCount: getRepoStars(REPOS[0]),
+            interactionService: {
+              '@type': 'WebSite',
+              name: 'GitHub',
+              url: 'https://github.com/microlinkhq/browserless'
+            }
+          },
+          about: [
+            {
+              '@type': 'Thing',
+              name: 'Application Programming Interface',
+              sameAs: 'https://en.wikipedia.org/wiki/API'
+            },
+            {
+              '@type': 'Thing',
+              name: 'PDF',
+              sameAs: 'https://en.wikipedia.org/wiki/PDF'
+            },
+            {
+              '@type': 'Thing',
+              name: 'Headless browser',
+              sameAs: 'https://en.wikipedia.org/wiki/Headless_browser'
+            }
+          ]
         },
         {
-          '@type': 'Thing',
-          name: 'PDF',
-          sameAs: 'https://en.wikipedia.org/wiki/PDF'
-        },
-        {
-          '@type': 'Thing',
-          name: 'Headless browser',
-          sameAs: 'https://en.wikipedia.org/wiki/Headless_browser'
+          '@type': 'FAQPage',
+          '@id': 'https://microlink.io/pdf#faq',
+          mainEntity: getFaqQuestions().map(({ question, answer }) => ({
+            '@type': 'Question',
+            name: question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: toPlainText(answer)
+            }
+          }))
         }
       ]
     }}
@@ -217,9 +237,9 @@ const PdfPage = () => {
         caption={
           <>
             No more servers to maintain, load balancers, or paying for capacity
-            you don&apos;t use our HTML to PDF service API lets you spend more
-            time building, less time configuring, with easy integration via{' '}
-            <Link href='/docs/guides/pdf'>web to PDF API</Link>.
+            you don’t use. Spend more time building, less time configuring, with
+            easy integration via{' '}
+            <Link href='/docs/guides/pdf'>the web to PDF API</Link>.
           </>
         }
         features={FEATURES}
