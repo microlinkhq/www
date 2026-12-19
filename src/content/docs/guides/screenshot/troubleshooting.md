@@ -40,7 +40,7 @@ If the capture is technically correct but cluttered, clean it first with `adbloc
 
 ## Overlay errors
 
-If you use `screenshot.overlay.background` and the request fails with `EINVALOVERLAYBG`, the background value is malformed.
+If you use `screenshot.overlay.background` and the request fails with `EINVALOVERLAYBG`, the API cannot draw the background value. See the [accepted values](/docs/api/parameters/screenshot/overlay).
 
 Valid examples:
 
@@ -50,7 +50,7 @@ Valid examples:
 { background: 'linear-gradient(0deg, #330867 0%, #30CFD0 100%)' }
 ```
 
-The most common problems are missing gradient color stops, invalid color values, or malformed CSS syntax.
+The most common problems are a gradient other than `linear-gradient`, a gradient with a single color, a stop position that is not a percentage, or malformed CSS syntax.
 
 ## Still stuck
 

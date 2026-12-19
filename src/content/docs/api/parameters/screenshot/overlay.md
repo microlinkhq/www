@@ -28,8 +28,10 @@ An overlay is specified as `browser` theme, being <Type children="'light'"/>` an
 
 <H5 forwardedAs='h2'>background</H5>
 
-Additionally, you can setup a `background` color, where the color can be defined as:
- 
-- An hexadecimal/rgb/rgba color code (e.g., `'#F76698'`).
-- A [CSS gradient](https://developer.mozilla.org/en-US/docs/Web/CSS/gradient) (e.g., `'linear-gradient(0deg, #330867 0%, #30CFD0 100%)'`).
-- An image url (e.g., `'https://picsum.photos/1920/1080'`).
+Additionally, you can set a `background`, which can be:
+
+- A hex, `rgb()`, `rgba()`, `hsl()`, `hsla()` or named color (e.g., `'#F76698'`).
+- A single `linear-gradient` with at least two colors (e.g., `'linear-gradient(0deg, #330867 0%, #30CFD0 100%)'`). Color stop positions are optional. When you set them, use percentages.
+- An image URL (e.g., `'https://picsum.photos/1920/1080'`).
+
+Other values fail with [EINVALOVERLAYBG](/docs/api/basics/error-codes#einvaloverlaybg). That includes `radial-gradient`, `conic-gradient`, repeating gradients, `oklch()`, `hwb()` and the slash alpha syntax, such as `rgb(0 0 0 / 50%)`.

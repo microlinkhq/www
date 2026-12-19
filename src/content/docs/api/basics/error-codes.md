@@ -353,17 +353,16 @@ The [staleTtl](/docs/api/parameters/staleTtl) value should be a value less than 
 
 **Message**
 
-The gradient is not valid. Ensure it follows CSS gradient syntax.
+The background `<value>` is not valid. Use a hex, rgb, hsl or named color, an image URL or a single `linear-gradient` with at least two colors and percentage stops.
 
 **Solution**
 
-The [overlay.background](/docs/api/parameters/screenshot/overlay) value must be a valid CSS gradient or color. Common issues include:
+Send one of the values that [overlay.background](/docs/api/parameters/screenshot/overlay) accepts. Common issues include:
 
-- Missing color stops (e.g., `linear-gradient(90deg,)` instead of `linear-gradient(90deg, red, blue)`)
-- Invalid color values
-- Malformed gradient syntax
-
-Ensure your gradient follows the [CSS gradient syntax](https://developer.mozilla.org/en-US/docs/Web/CSS/gradient).
+- A `radial-gradient`, `conic-gradient` or repeating gradient
+- A gradient with a single color (e.g., `linear-gradient(90deg, red)` instead of `linear-gradient(90deg, red, blue)`)
+- A color stop position that is not a percentage (e.g., `10px`)
+- An `oklch()` or `hwb()` color
 
 ## EINTEGRATION
 

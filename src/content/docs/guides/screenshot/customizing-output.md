@@ -97,7 +97,7 @@ The `screenshot.overlay` parameter wraps your screenshot in a realistic browser 
 The `overlay` object accepts two properties:
 
 - **`browser`**: the window chrome theme: `'light'` or `'dark'`.
-- **`background`**: supports hex/rgb/rgba colors, CSS gradients, or image URLs.
+- **`background`**: supports hex, rgb, hsl or named colors, a single `linear-gradient`, or image URLs.
 
 Use it when the screenshot itself is not enough and you want a presentation-ready asset for docs, social cards, announcements, or landing pages.
 
