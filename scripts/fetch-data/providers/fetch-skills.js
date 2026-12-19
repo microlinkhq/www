@@ -241,8 +241,13 @@ const acquireUpsertLock = async repoDir => {
       return lockDir
     } catch (error) {
       if (error.code !== 'EEXIST') throw error
-      if (await lockIsStale(lockDir)) {
-        await rm(lockDir, { recursive: true, force: true })
+      try {
+        if (await lockIsStale(lockDir)) {
+          await rm(lockDir, { recursive: true, force: true })
+          continue
+        }
+      } catch (staleError) {
+        if (staleError.code !== 'ENOENT') throw staleError
         continue
       }
       if (Date.now() - started > UPSERT_LOCK_TIMEOUT_MS) throw error

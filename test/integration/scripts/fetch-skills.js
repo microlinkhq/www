@@ -729,6 +729,23 @@ describe('upsertSkillsRepository', () => {
     ).rejects.toMatchObject({ code: 'EEXIST' })
   }, 40000)
 
+  test('retries the upsert when the lock disappears while waiting', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    writeUpsertLock(repoDir, process.pid)
+
+    const pending = upsertSkillsRepository(repoDir, fileUrl(origin))
+    await new Promise(resolve => setTimeout(resolve, 80))
+    rmSync(upsertLockDir(repoDir), { recursive: true, force: true })
+    await pending
+
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: FIRST_ISO
+    })
+  })
+
   test('releases the upsert lock after a successful clone', async () => {
     const origin = createOrigin()
     addSkill(origin, 'optimo', 'v1', FIRST)
