@@ -1,7 +1,7 @@
 'use strict'
 
 const { execFile } = require('node:child_process')
-const { existsSync } = require('node:fs')
+const { existsSync, statSync } = require('node:fs')
 const { mkdir, readdir, readFile, rm, writeFile } = require('node:fs/promises')
 const path = require('node:path')
 const { promisify } = require('node:util')
@@ -131,11 +131,80 @@ const isShallowRepository = async repoDir => {
   return stdout.trim() === 'true'
 }
 
+const GIT_CONFIG_KEY_UNSET = 1
+const PROMISOR_PACK_SUFFIX = '.promisor'
+const REMOTE_PROMISOR_PATTERN = '^remote\\..*\\.promisor$'
+const REMOTE_FILTER_PATTERN = '^remote\\..*\\.partialclonefilter$'
+const MISSING_OBJECT_PREFIX = '?'
+
+const readLocalGitConfigValues = async (repoDir, pattern, flags = []) => {
+  try {
+    const { stdout } = await gitIn(
+      repoDir,
+      'config',
+      '--local',
+      ...flags,
+      '--get-regexp',
+      pattern
+    )
+    return stdout
+      .trim()
+      .split('\n')
+      .filter(Boolean)
+      .map(line => {
+        const separator = line.indexOf(' ')
+        return separator === -1 ? '' : line.slice(separator + 1)
+      })
+  } catch (error) {
+    if (error.code === GIT_CONFIG_KEY_UNSET) return []
+    throw error
+  }
+}
+
+const hasPromisorPack = async repoDir => {
+  const packDir = path.join(repoDir, '.git', 'objects', 'pack')
+  if (!existsSync(packDir)) return false
+  const names = await readdir(packDir)
+  return names.some(name => name.endsWith(PROMISOR_PACK_SUFFIX))
+}
+
+const hasMissingObjects = async repoDir => {
+  const { stdout } = await gitIn(
+    repoDir,
+    'rev-list',
+    '--objects',
+    '--all',
+    '--missing=print'
+  )
+  return stdout.split('\n').some(line => line.startsWith(MISSING_OBJECT_PREFIX))
+}
+
+const isPartialClone = async repoDir => {
+  if (await hasPromisorPack(repoDir)) return true
+  const promisors = await readLocalGitConfigValues(
+    repoDir,
+    REMOTE_PROMISOR_PATTERN,
+    ['--bool']
+  )
+  if (promisors.includes('true')) return true
+  const filters = await readLocalGitConfigValues(repoDir, REMOTE_FILTER_PATTERN)
+  if (filters.length > 0) return true
+  return hasMissingObjects(repoDir)
+}
+
+const hasGitDirectory = repoDir => {
+  const gitPath = path.join(repoDir, '.git')
+  return existsSync(gitPath) && statSync(gitPath).isDirectory()
+}
+
+const hasReusableClone = async repoDir =>
+  hasGitDirectory(repoDir) && !(await isPartialClone(repoDir))
+
 const upsertSkillsRepository = async (
   repoDir = SKILLS_REPO_DIR,
   repoUrl = SKILLS_REPO_URL
 ) => {
-  if (existsSync(path.join(repoDir, '.git'))) {
+  if (await hasReusableClone(repoDir)) {
     if (await isShallowRepository(repoDir)) {
       await gitIn(repoDir, 'fetch', '--unshallow')
     }
@@ -143,8 +212,9 @@ const upsertSkillsRepository = async (
     return
   }
 
+  await rm(repoDir, { recursive: true, force: true })
   await mkdir(path.dirname(repoDir), { recursive: true })
-  await run('git', ['clone', '--filter=blob:none', repoUrl, repoDir])
+  await run('git', ['clone', repoUrl, repoDir])
 }
 
 const toIsoDate = value => new Date(value).toISOString()
