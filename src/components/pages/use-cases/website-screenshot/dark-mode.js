@@ -10,7 +10,7 @@ export const CONTENT = {
   hero: {
     title: 'Take a dark mode screenshot of any website',
     intro:
-      'A dark mode screenshot used to mean toggling a system setting and capturing by hand. Design reviews, documentation, app store listings and marketing pages now need both themes of every page, kept in sync. Tell the browser which color scheme to prefer and the Screenshot API captures the dark or the light variant directly, with every other option unchanged.',
+      'Capture a dark mode screenshot without toggling a system setting by hand. Design reviews, documentation, app store listings and marketing pages now need both themes of every page, kept in sync. Tell the browser which color scheme to prefer and the Screenshot API captures the dark or the light variant directly, with every other option unchanged.',
     cta: { label: 'Start with the Screenshot API', href: '/screenshot' }
   },
   problem: {

@@ -11,7 +11,7 @@ export const CONTENT = {
     title:
       'Get full-size image URLs and dimensions from a Google image search API',
     intro:
-      'A Google image search API is what you need when the answer to a query is a picture: each result comes back with the full-resolution image URL, its width and height, a thumbnail, the page it came from, and the creator or credit when Google shows one. Content teams source visuals, catalogs find product shots and dataset builders collect examples by keyword. The [Search API](/search) returns them as JSON.',
+      'When the answer to a query is a picture, a Google image search API returns it: each result comes back with the full-resolution image URL, its width and height, a thumbnail, the page it came from, and the creator or credit when Google shows one. Content teams source visuals, catalogs find product shots and dataset builders collect examples by keyword. The [Search API](/search) returns them as JSON.',
     cta: {
       label: 'Start with the Search API',
       href: '/search'

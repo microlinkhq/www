@@ -16,7 +16,7 @@ export const META = {
 export const HERO = {
   title: 'Request Isolation',
   description:
-    'One browser context per call. Then gone. No shared cookies, no leaked state, and private targets never leave the gate.'
+    'Fetch the URLs your users or AI agents send, in isolation. Every call that renders gets its own browser context, destroyed after the response, and private or link-local targets are refused before navigation.'
 }
 
 export const OVERVIEW = {

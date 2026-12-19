@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Take a website screenshot without cookie banners, popups or ads',
     intro:
-      'A screenshot without a cookie banner is what every thumbnail, archive and monitoring job wants, and what a headless browser rarely delivers. Consent dialogs, newsletter popups and ad slots cover the content a human would reach in one click. The Screenshot API blocks the third-party noise by default with its built-in [adblock](/features/adblock) and gives you two options for anything that remains.',
+      'Take a screenshot without a cookie banner, which every thumbnail, archive and monitoring job wants and a headless browser rarely delivers. Consent dialogs, newsletter popups and ad slots cover the content a human would reach in one click. The Screenshot API blocks the third-party noise by default with its built-in [adblock](/features/adblock) and gives you two options for anything that remains.',
     cta: { label: 'Start with the Screenshot API', href: '/screenshot' }
   },
   problem: {

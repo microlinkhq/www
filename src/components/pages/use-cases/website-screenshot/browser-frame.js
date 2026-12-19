@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Wrap a website screenshot in a browser frame, ready to share',
     intro:
-      'A screenshot with a browser frame reads as a finished asset: window chrome, breathing room and a background in your brand color. Designers build that browser window mockup by hand for every launch post, changelog entry, pitch deck and docs page. The screenshot.overlay option does the composition inside the Screenshot API, so the framed image comes straight from a URL.',
+      'Take a screenshot with a browser frame and it reads as a finished asset: window chrome, breathing room and a background in your brand color. Designers build that browser window mockup by hand for every launch post, changelog entry, pitch deck and docs page. The screenshot.overlay option does the composition inside the Screenshot API, so the framed image comes straight from a URL.',
     cta: { label: 'Start with the Screenshot API', href: '/screenshot' }
   },
   problem: {

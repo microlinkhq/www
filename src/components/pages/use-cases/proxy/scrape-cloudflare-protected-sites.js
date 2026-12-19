@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Scrape Cloudflare-protected websites and get the real page back',
     intro:
-      'To scrape a Cloudflare-protected website, your request first has to reach the page instead of the “Just a moment” interstitial. Price trackers, lead enrichment, research crawlers and RAG pipelines all run into it sooner or later. With an API key (the free one works), the [Scraping API](/features/scraping) handles the wall for you: no proxy option, no challenge solver, just the extraction rules you already wrote.',
+      'Scrape a Cloudflare-protected website by getting past the “Just a moment” interstitial to the page itself. Price trackers, lead enrichment, research crawlers and RAG pipelines all run into it sooner or later. With an API key (the free one works), the [Scraping API](/features/scraping) handles the wall for you: no proxy option, no challenge solver, just the extraction rules you already wrote.',
     cta: { label: 'See how the proxy works', href: '/features/proxy' }
   },
   problem: {

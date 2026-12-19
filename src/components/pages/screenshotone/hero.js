@@ -73,9 +73,9 @@ export const Hero = () => (
           color: 'black'
         })}
       >
-        In our benchmark, Microlink is {SPEED.averageRatio}&times; faster on
-        average than ScreenshotOne, covering screenshots, PDFs, and metadata
-        from one&nbsp;API.
+        Screenshots {SPEED.averageRatio}&times; faster on average than
+        ScreenshotOne in our benchmark, plus PDFs and metadata from
+        one&nbsp;API.
       </Caption>
 
       <AlternativeHeroActions

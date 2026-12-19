@@ -15,7 +15,7 @@ export const CONTENT = {
   hero: {
     title: 'Give your AI agent LinkedIn data with an MCP server',
     intro:
-      'This LinkedIn MCP setup is one server and one key: add @microlink/mcp to your AI client with a Microlink API key, paste a LinkedIn link, and the agent gets the public profile, company page, job posting or post back as Markdown or JSON. The scope is one public URL per tool call. It does not search for people, it does not read Sales Navigator, it returns no emails or phone numbers and no full post history, and it cannot post, message or connect. The server never signs in to LinkedIn, so your account and its cookies stay out of the agent.',
+      'Set up a LinkedIn MCP with one server and one key: add @microlink/mcp to your AI client with a Microlink API key, paste a LinkedIn link, and the agent gets the public profile, company page, job posting or post back as Markdown or JSON. The scope is one public URL per tool call. It does not search for people, it does not read Sales Navigator, it returns no emails or phone numbers and no full post history, and it cannot post, message or connect. The server never signs in to LinkedIn, so your account and its cookies stay out of the agent.',
     cta: { label: 'Set up the MCP server', href: '/integrations' }
   },
   problem: {

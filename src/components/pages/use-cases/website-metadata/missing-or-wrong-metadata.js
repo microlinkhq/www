@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Fix missing or wrong og:image, title and description',
     intro:
-      'When og:image is missing and there is no fallback, the link preview renders as a gray box. Some pages have no Open Graph image at all. Others put the site name where the title should be, or a tracking pixel where the image should be. The Metadata API lets you override any normalized field with a rule and chain fallbacks until one yields a valid value.',
+      'Fix a missing og:image with a fallback, so the link preview does not render as a gray box. Some pages have no Open Graph image at all. Others put the site name where the title should be, or a tracking pixel where the image should be. The Metadata API lets you override any normalized field with a rule and chain fallbacks until one yields a valid value.',
     cta: { label: 'Start with the Metadata API', href: '/metadata' }
   },
   problem: {

@@ -10,7 +10,7 @@ export const CONTENT = {
   hero: {
     title: 'Compare prices across merchants with a Google Shopping API',
     intro:
-      'A Google Shopping API gives price comparison its data without a scraper per retailer: one query returns the listings Google Shopping shows for a product, each with the merchant, a numeric price and the rating. Ecommerce teams watch competitors, marketplaces benchmark their sellers and deal sites look for the lowest offer. The [Search API](/search) returns those listings as parsed JSON, one country at a time.',
+      'Compare prices with a Google Shopping API instead of a scraper per retailer: one query returns the listings Google Shopping shows for a product, each with the merchant, a numeric price and the rating. Ecommerce teams watch competitors, marketplaces benchmark their sellers and deal sites look for the lowest offer. The [Search API](/search) returns those listings as parsed JSON, one country at a time.',
     cta: {
       label: 'Start with the Search API',
       href: '/search'

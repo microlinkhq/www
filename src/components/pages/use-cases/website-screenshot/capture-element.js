@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Screenshot a single element of a page by its CSS selector',
     intro:
-      'To screenshot an element by CSS selector, you name the node and the API returns an image of exactly that box. No full-page capture, no cropping math. It fits a chart headed for a weekly report, a pricing table in a competitor comparison, a component in your documentation or a widget in a changelog. The screenshot.element option crops the capture to the matching node and waits until it is visible.',
+      'Screenshot an element by CSS selector: name the node and the API returns an image of exactly that box. No full-page capture, no cropping math. It fits a chart headed for a weekly report, a pricing table in a competitor comparison, a component in your documentation or a widget in a changelog. The screenshot.element option crops the capture to the matching node and waits until it is visible.',
     cta: { label: 'Start with the Screenshot API', href: '/screenshot' }
   },
   problem: {

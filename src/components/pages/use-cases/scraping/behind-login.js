@@ -9,7 +9,7 @@ export const CONTENT = {
     title:
       'Scrape data from pages behind a login without scripting the sign-in',
     intro:
-      'To scrape a website behind a login, the request has to arrive with a session the site already trusts. Account balances, order histories, analytics dashboards, supplier portals and internal tools all sit behind authentication. The [Scraping API](/features/scraping) forwards your cookie or token as a real request header, so the rules run on the page your user sees.',
+      'Scrape a website behind a login by sending the session the site already trusts. Account balances, order histories, analytics dashboards, supplier portals and internal tools all sit behind authentication. The [Scraping API](/features/scraping) forwards your cookie or token as a real request header, so the rules run on the page your user sees.',
     cta: { label: 'Start with the Scraping API', href: '/features/scraping' }
   },
   problem: {

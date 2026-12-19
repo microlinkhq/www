@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Get clean Markdown from a URL, without navigation or boilerplate',
     intro:
-      'Clean Markdown from a URL starts with converting the right element, not with cleaning up afterwards. Whole-page Markdown carries the menu, the footer, the cookie notice and three related-post widgets, and every one of them costs tokens and confuses retrieval. The Markdown API lets a RAG pipeline, a read-it-later app or a docs importer convert exactly the element that holds the content, so only the article body turns into Markdown.',
+      'Get clean Markdown from a URL by converting the right element, not by cleaning up afterwards. Whole-page Markdown carries the menu, the footer, the cookie notice and three related-post widgets, and every one of them costs tokens and confuses retrieval. The Markdown API lets a RAG pipeline, a read-it-later app or a docs importer convert exactly the element that holds the content, so only the article body turns into Markdown.',
     cta: { label: 'Start with the Markdown API', href: '/markdown' }
   },
   problem: {

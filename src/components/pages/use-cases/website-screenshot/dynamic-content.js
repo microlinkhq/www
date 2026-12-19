@@ -12,7 +12,7 @@ export const CONTENT = {
   hero: {
     title: 'Screenshot JavaScript-rendered pages once the content is ready',
     intro:
-      'To screenshot JavaScript-rendered pages you have to capture after the framework has done its work, not when the HTML arrives. React, Vue and Angular apps paint an empty shell first and fill it in later, and charts, maps and infinite lists arrive later still, so a capture taken at page load shows spinners and placeholders. The wait options of the [Screenshot API](/screenshot) fire the capture when the content you care about exists.',
+      'Screenshot JavaScript-rendered pages after the framework has done its work, not when the HTML arrives. React, Vue and Angular apps paint an empty shell first and fill it in later, and charts, maps and infinite lists arrive later still, so a capture taken at page load shows spinners and placeholders. The wait options of the [Screenshot API](/screenshot) fire the capture when the content you care about exists.',
     cta: { label: 'Start with the Screenshot API', href: '/screenshot' }
   },
   problem: {

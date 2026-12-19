@@ -130,9 +130,9 @@ export const Hero = () => {
                   px: [4, 0]
                 })}
               >
-                Validate Open Graph, Twitter Cards, JSON-LD, microdata, and
-                RDFa. Preview how your URL appears on X, Facebook, LinkedIn, and
-                every major network.
+                Paste a URL. Preview how it appears on X, Facebook, LinkedIn,
+                and every major network. Validate its Open Graph, Twitter Cards,
+                JSON-LD, microdata, and RDFa.
               </Caption>
 
               <Flex css={{ justifyContent: 'center', alignItems: 'center' }}>

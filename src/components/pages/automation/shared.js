@@ -13,7 +13,7 @@ export const META = {
 export const HERO = {
   title: 'Browser Automation',
   description:
-    'Shape the page first. Set the device, wait for the right state, click, and run scripts: declarative options on the same request, applied before capture.'
+    'Get the page into the right state, then capture it. Set the device, wait, click and run scripts as declarative options on the same request.'
 }
 
 export const OVERVIEW = {

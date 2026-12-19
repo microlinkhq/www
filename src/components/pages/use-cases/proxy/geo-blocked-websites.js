@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Fetch geo-restricted pages from the country they are meant for',
     intro:
-      'To fetch a website from another country, the request has to leave from an IP in that country; a header or a VPN on your laptop does not help a server-side job. Streaming catalogs, regional news, government portals, local marketplaces and country-only launches all answer foreign traffic with a block page, a redirect or a trimmed version. One request option moves the exit to the country you name, on every Microlink product.',
+      'Fetch a website from another country with a request that leaves from an IP there; a header or a VPN on your laptop does not help a server-side job. Streaming catalogs, regional news, government portals, local marketplaces and country-only launches all answer foreign traffic with a block page, a redirect or a trimmed version. One request option moves the exit to the country you name, on every Microlink product.',
     cta: { label: 'See how the proxy works', href: '/features/proxy' }
   },
   problem: {

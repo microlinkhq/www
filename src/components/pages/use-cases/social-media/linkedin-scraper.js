@@ -10,7 +10,7 @@ export const CONTENT = {
   hero: {
     title: 'Scrape LinkedIn company pages, profiles and posts from a URL',
     intro:
-      'This LinkedIn scraper is one API call: send the URL of a public company page, profile or post and get the page back as Markdown, with its main fields as JSON. The scope is one public URL per request. It does not search for people, it does not read Sales Navigator, it returns no emails or phone numbers, and it sees only the posts the public page shows, not the full history. The request never signs in, so no LinkedIn account and no cookie is involved.',
+      'Send the URL of a public company page, profile or post to this LinkedIn scraper and get the page back as Markdown, with its main fields as JSON, in one API call. The scope is one public URL per request. It does not search for people, it does not read Sales Navigator, it returns no emails or phone numbers, and it sees only the posts the public page shows, not the full history. The request never signs in, so no LinkedIn account and no cookie is involved.',
     cta: { label: 'Start with the Markdown API', href: '/markdown' }
   },
   problem: {

@@ -10,7 +10,7 @@ export const CONTENT = {
   hero: {
     title: 'Take a mobile website screenshot at any device viewport',
     intro:
-      'A mobile website screenshot has to show what a phone actually renders: the mobile layout, the mobile user agent and the phone’s pixel density. The Screenshot API emulates the device before it captures, so responsive website screenshots for QA runs, client reports, app store assets and social previews all come from one request. You can try a capture in the browser first with the [mobile screenshot tool](/tools/website-screenshot/mobile).',
+      'Take a mobile website screenshot that shows what a phone actually renders: the mobile layout, the mobile user agent and the phone’s pixel density. The Screenshot API emulates the device before it captures, so responsive website screenshots for QA runs, client reports, app store assets and social previews all come from one request. You can try a capture in the browser first with the [mobile screenshot tool](/tools/website-screenshot/mobile).',
     cta: { label: 'Start with the Screenshot API', href: '/screenshot' }
   },
   problem: {

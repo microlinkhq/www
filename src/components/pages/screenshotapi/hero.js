@@ -73,9 +73,9 @@ export const Hero = () => (
           color: 'black'
         })}
       >
-        Microlink is {SPEED.averageRatio}&times; faster on average than
-        ScreenshotAPI in our benchmark, and adds metadata, link previews, and
-        remote JS under the same&nbsp;key.
+        Screenshots {SPEED.averageRatio}&times; faster on average than
+        ScreenshotAPI in our benchmark, plus metadata, link previews, and remote
+        JS under the same&nbsp;key.
       </Caption>
 
       <AlternativeHeroActions

@@ -16,7 +16,7 @@ export const VERTICALS = [
         'Screenshot API recipes with code: mobile and dark mode captures, single elements, pages behind a login, blocked sites and Open Graph images.',
       h1: 'Website screenshot use cases',
       intro:
-        'Recipes for the jobs a website screenshot API gets hired for: mobile and dark mode captures, single elements, pages behind a login, bot-protected sites, Open Graph images and bursty traffic. One problem per page, with the exact options that solve it, code you can paste, and a note on when it is not the right tool.',
+        'Capture websites as screenshots: mobile and dark mode captures, single elements, pages behind a login, bot-protected sites, Open Graph images and bursty traffic. One problem per page, with the exact options that solve it, code you can paste, and a note on when it is not the right tool.',
       cta: {
         headlinePrefix: 'Ready to capture',
         headlineAccent: 'any website',
@@ -42,7 +42,7 @@ export const VERTICALS = [
         'Website to PDF recipes with code: invoices behind a login, clean layouts without ads, paper size and margins, download links and bulk generation.',
       h1: 'Website to PDF use cases',
       intro:
-        'Recipes for turning any URL into a PDF: invoices and receipts behind a login, clean print layouts without ads, paper size and margins, direct download links, article archives and bulk generation. One problem per page, with the PDF API options that produce the document, code you can paste, and the limits to plan for.',
+        'Turn a URL into a PDF: invoices and receipts behind a login, clean print layouts without ads, paper size and margins, direct download links, article archives and bulk generation. One problem per page, with the PDF API options that produce the document, code you can paste, and the limits to plan for.',
       cta: {
         headlinePrefix: 'Ready to print',
         headlineAccent: 'any URL to PDF',
@@ -68,7 +68,7 @@ export const VERTICALS = [
         'URL to Markdown recipes for LLM and RAG pipelines: clean article bodies, metadata frontmatter, JavaScript apps, PDFs, office files and YouTube.',
       h1: 'Website to Markdown use cases',
       intro:
-        'Recipes for converting web pages, documents and videos into clean Markdown for LLMs and RAG pipelines: boilerplate-free articles, metadata frontmatter, JavaScript-rendered apps, PDFs and office files, YouTube transcripts and crawl-scale conversion. One problem per page, with the code to run and what the conversion does not cover.',
+        'Feed LLMs, RAG pipelines and AI agents clean Markdown from web pages, documents and videos: boilerplate-free articles, metadata frontmatter, JavaScript-rendered apps, PDFs and office files, YouTube transcripts and crawl-scale conversion. One problem per page, with the code to run and what the conversion does not cover.',
       cta: {
         headlinePrefix: 'Ready to convert',
         headlineAccent: 'any URL to Markdown',
@@ -94,7 +94,7 @@ export const VERTICALS = [
         'Link preview and metadata extraction recipes: custom fields, missing og:image fixes, single-page apps, brand colors and unfurling at scale.',
       h1: 'Website metadata use cases',
       intro:
-        'Recipes for link previews and website metadata extraction: custom fields next to Open Graph data, fixes for a missing og:image, single-page apps, brand colors, localized pages, bot-protected sites and unfurling at scale. One problem per page, with the code to run and a note on when a custom extraction rule is the better tool.',
+        'Build link previews and extract website metadata: custom fields next to Open Graph data, fixes for a missing og:image, single-page apps, brand colors, localized pages, bot-protected sites and unfurling at scale. One problem per page, with the code to run and a note on when a custom extraction rule is the better tool.',
       cta: {
         headlinePrefix: 'Ready to extract',
         headlineAccent: 'metadata from any URL',
@@ -118,7 +118,7 @@ export const VERTICALS = [
         'Web scraping recipes with code: any page to JSON, product prices, tables, JavaScript apps, pages behind a login and Puppeteer without hosting Chrome.',
       h1: 'Web scraping use cases',
       intro:
-        'Recipes for turning web pages into structured data: CSS selector rules to JSON, product prices, tables and repeated lists, JavaScript-rendered apps, pages behind a login, links and emails, Load more buttons and your own Puppeteer code running on a managed browser. One problem per page, with the rules or function that solve it, code you can paste, and the limits to plan for.',
+        'Turn web pages into structured data: CSS selector rules to JSON, product prices, tables and repeated lists, JavaScript-rendered apps, pages behind a login, links and emails, Load more buttons and your own Puppeteer code running on a managed browser. One problem per page, with the rules or function that solve it, code you can paste, and the limits to plan for.',
       cta: {
         headlinePrefix: 'Ready to scrape',
         headlineAccent: 'any website to JSON',
@@ -142,7 +142,7 @@ export const VERTICALS = [
         'Proxy recipes with code: scrape Cloudflare-protected sites, fix 403 and 429 errors, geo-blocked pages, prices by country and your own proxy.',
       h1: 'Proxy use cases',
       intro:
-        'Recipes for reaching the pages that refuse a headless browser: Cloudflare-protected sites, 403 and 429 errors, geo-blocked content, prices by country, antibot detection and bring-your-own proxy. With any API key the proxy is automatic, so most recipes are about what to expect and how to confirm the route. One problem per page, with code you can paste and the limits to plan for.',
+        'Reach the pages that refuse a headless browser: Cloudflare-protected sites, 403 and 429 errors, geo-blocked content, prices by country, antibot detection and bring-your-own proxy. With any API key the proxy is automatic, so most recipes are about what to expect and how to confirm the route. One problem per page, with code you can paste and the limits to plan for.',
       cta: {
         headlinePrefix: 'Ready to reach',
         headlineAccent: 'the pages that block you',
@@ -166,7 +166,7 @@ export const VERTICALS = [
         'Search API recipes with code: news monitoring, Google Shopping prices, Maps leads, rank tracking, Scholar, patents and live search for LLMs.',
       h1: 'Search API use cases',
       intro:
-        'Recipes for turning Google results into structured data: news and brand monitoring, Shopping price comparison, local business leads from Maps, rank tracking by country, keyword research, Scholar citations, patent search, image search and live search to ground LLM answers. One job per page, with the query options that solve it, code you can paste, and what the results do not include.',
+        'Turn Google results into structured data for apps and AI agents: news and brand monitoring, Shopping price comparison, local business leads from Maps, rank tracking by country, keyword research, Scholar citations, patent search, image search and live search to ground LLM answers. One job per page, with the query options that solve it, code you can paste, and what the results do not include.',
       cta: {
         headlinePrefix: 'Ready to query',
         headlineAccent: 'Google as structured data',
@@ -193,7 +193,7 @@ export const VERTICALS = [
         'Recipes with code to read public YouTube, X, Instagram, TikTok and LinkedIn pages from their URL: text, author, date, counts, media and screenshots.',
       h1: 'Social media use cases',
       intro:
-        'Recipes for reading public social media content from code: Instagram posts and Reels, tweets, TikTok videos, YouTube videos, and LinkedIn profiles, company pages, posts and jobs. Every recipe starts from the URL of one public page, such as a post, a video, a profile, a company page or a LinkedIn job search, and returns its data as JSON or Markdown, with no login and no app review on the network. One job per page, with code you can paste and a plain list of what each network does not return.',
+        'Read public social media content from code or from an AI agent: Instagram posts and Reels, tweets, TikTok videos, YouTube videos, and LinkedIn profiles, company pages, posts and jobs. Every recipe starts from the URL of one public page, such as a post, a video, a profile, a company page or a LinkedIn job search, and returns its data as JSON or Markdown, with no login and no app review on the network. One job per page, with code you can paste and a plain list of what each network does not return.',
       cta: {
         headlinePrefix: 'Ready to read',
         headlineAccent: 'social posts from a URL',

@@ -13,7 +13,7 @@ export const CONTENT = {
   hero: {
     title: 'Scrape LinkedIn posts and articles from a URL',
     intro:
-      'This LinkedIn post scraper takes the URL of one public post and returns the author, the text, the exact date and the comment count as JSON, and the post with its first comments as Markdown. An article URL (/pulse/) returns the whole article. The scope is one public URL per request. It returns the 10 or so comments the public page shows and not the rest, it has no list of who reacted and no video file, and it cannot search posts or walk through the full history of an author. The request never signs in, so no LinkedIn account is involved.',
+      'Send the URL of one public post to this LinkedIn post scraper and get the author, the text, the exact date and the comment count as JSON, and the post with its first comments as Markdown. An article URL (/pulse/) returns the whole article. The scope is one public URL per request. It returns the 10 or so comments the public page shows and not the rest, it has no list of who reacted and no video file, and it cannot search posts or walk through the full history of an author. The request never signs in, so no LinkedIn account is involved.',
     cta: { label: 'Start with the Metadata API', href: '/metadata' }
   },
   problem: {

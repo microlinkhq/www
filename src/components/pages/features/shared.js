@@ -8,5 +8,5 @@ export const HERO = {
   lead: 'One platform. Shared',
   unlock: 'capabilities',
   caption:
-    "Every Microlink product is built on the same foundation. The capabilities below aren't tied to individual products. They're part of the platform every product inherits."
+    "Whichever Microlink API your app or AI agent calls, the capabilities below come with it. They aren't tied to one product: every product inherits them from the platform."
 }

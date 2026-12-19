@@ -12,7 +12,7 @@ export const CONTENT = {
   hero: {
     title: 'Convert a JavaScript-rendered page or SPA to Markdown',
     intro:
-      'Getting an SPA to Markdown means converting the DOM after JavaScript runs, not the HTML the server sent. A plain HTTP fetch of a React, Vue or Angular app returns an empty shell and a script tag, which is why docs portals, dashboards and storefronts come back blank. The Markdown API can render the page in a real browser first, wait for the content and convert what the user actually sees.',
+      'Turn an SPA into Markdown by converting the DOM after JavaScript runs, not the HTML the server sent. A plain HTTP fetch of a React, Vue or Angular app returns an empty shell and a script tag, which is why docs portals, dashboards and storefronts come back blank. The Markdown API can render the page in a real browser first, wait for the content and convert what the user actually sees.',
     cta: { label: 'Start with the Markdown API', href: '/markdown' }
   },
   problem: {

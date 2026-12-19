@@ -14,7 +14,7 @@ export const HERO = {
   title: 'Configurable Caching',
   tag: 'PRO',
   description:
-    'Hits are free. Set ttl with a humanized duration on any request. Cache hits return instantly and cost nothing, and staleTtl keeps responses fast while refreshing.'
+    'Serve repeat requests from cache, free and instant. Set ttl with a humanized duration such as 1d on any request, and staleTtl keeps responses fast while a fresh copy is fetched.'
 }
 
 export const OVERVIEW = {

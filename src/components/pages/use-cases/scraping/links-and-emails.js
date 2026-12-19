@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Extract every link and email address from a web page',
     intro:
-      'To extract all links from a website page you need absolute URLs, not a mix of relative paths, anchors and javascript: handlers. Lead enrichment, link audits, partner directories, crawl seeds and contact pages all start with the same two lists. The [Scraping API](/features/scraping) returns them with one method each, already cleaned.',
+      'Extract all links from a website page as absolute URLs, not a mix of relative paths, anchors and javascript: handlers. Lead enrichment, link audits, partner directories, crawl seeds and contact pages all start with the same two lists: links and emails. The [Scraping API](/features/scraping) returns them with one method each, already cleaned.',
     cta: { label: 'Start with the Scraping API', href: '/features/scraping' }
   },
   problem: {

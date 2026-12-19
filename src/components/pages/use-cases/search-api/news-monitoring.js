@@ -10,7 +10,7 @@ export const CONTENT = {
   hero: {
     title: 'Monitor brand mentions with a Google News API',
     intro:
-      'A Google News API turns brand and media monitoring into a query: ask for the last hour of coverage of a name and get back the headline, publisher, ISO 8601 date and URL of each article. PR teams, investor relations, trust and safety and competitive intelligence all need that feed, usually for several countries at once. The [Search API](/search) returns it as structured JSON, so your code decides what counts as a mention.',
+      'Monitor brands and media with a Google News API: ask for the last hour of coverage of a name and get back the headline, publisher, ISO 8601 date and URL of each article. PR teams, investor relations, trust and safety and competitive intelligence all need that feed, usually for several countries at once. The [Search API](/search) returns it as structured JSON, so your code decides what counts as a mention.',
     cta: {
       label: 'Start with the Search API',
       href: '/search'

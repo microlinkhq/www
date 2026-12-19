@@ -15,7 +15,7 @@ export const CONTENT = {
   hero: {
     title: 'Screenshot tweets automatically from your code',
     intro:
-      'This tweet screenshot API is one call: point it at the embed page of a public X post and you get back a hosted PNG of the real post, cropped to the card, in light or dark mode. The scope is one public post per request. A video post comes back as its still frame, and long posts are cut where X adds its “Show more” link.',
+      'Point the tweet screenshot API at the embed page of a public X post and get back a hosted PNG of the real post, cropped to the card, in light or dark mode. The scope is one public post per request. A video post comes back as its still frame, and long posts are cut where X adds its “Show more” link.',
     cta: { label: 'Start with the Screenshot API', href: '/screenshot' }
   },
   problem: {

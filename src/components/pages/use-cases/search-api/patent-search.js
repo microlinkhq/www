@@ -10,7 +10,7 @@ export const CONTENT = {
   hero: {
     title: 'Run prior art searches with a Google Patents API',
     intro:
-      'A Google Patents API makes a prior art search repeatable: each query returns filings with inventor, assignee, priority, filing and grant dates, the publication number and a PDF link. Patent attorneys screen for novelty, R&D teams check what is already filed before they build, and competitive intelligence watches what rivals publish. The [Search API](/search) returns those filings as JSON with ISO 8601 dates.',
+      'Run a repeatable prior art search with a Google Patents API: each query returns filings with inventor, assignee, priority, filing and grant dates, the publication number and a PDF link. Patent attorneys screen for novelty, R&D teams check what is already filed before they build, and competitive intelligence watches what rivals publish. The [Search API](/search) returns those filings as JSON with ISO 8601 dates.',
     cta: {
       label: 'Start with the Search API',
       href: '/search'

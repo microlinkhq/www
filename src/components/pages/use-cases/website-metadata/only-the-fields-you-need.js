@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Fetch only the metadata fields you need',
     intro:
-      'A metadata API should let you select fields, because the default payload detects every field, resolves every image and checks every URL. A search indexer that only needs the title, or a text pipeline that never shows a logo, waits for all of it. The meta object turns detection into a menu, and filter trims the JSON to the keys you read.',
+      'Select only the fields you need from a metadata API, because the default payload detects every field, resolves every image and checks every URL. A search indexer that only needs the title, or a text pipeline that never shows a logo, waits for all of it. The meta object turns detection into a menu, and filter trims the JSON to the keys you read.',
     cta: { label: 'Start with the Metadata API', href: '/metadata' }
   },
   problem: {

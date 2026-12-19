@@ -13,7 +13,7 @@ export const CONTENT = {
   hero: {
     title: 'Get YouTube video metadata from a URL',
     intro:
-      'YouTube video metadata takes one API call: send the URL of a video or a Short and get its title, description, channel, publish date and thumbnail back as JSON. The scope is one video per URL. It does not list the videos of a channel, read a playlist or search, and it does not return view, like or comment counts, so it fits link previews, video catalogs and agents that already hold the link.',
+      'Get YouTube video metadata with one API call: send the URL of a video or a Short and get its title, description, channel, publish date and thumbnail back as JSON. The scope is one video per URL. It does not list the videos of a channel, read a playlist or search, and it does not return view, like or comment counts, so it fits link previews, video catalogs and agents that already hold the link.',
     cta: { label: 'Start with the Metadata API', href: '/metadata' }
   },
   problem: {

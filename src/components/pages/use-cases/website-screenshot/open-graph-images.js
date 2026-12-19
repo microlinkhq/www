@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Generate dynamic Open Graph images from a screenshot of the page',
     intro:
-      'A dynamic Open Graph image does not need a template engine when the page already looks the way you want it shared. With the embed option the Screenshot API URL behaves like an image file, so og:image can point straight at a live capture. Blogs, docs sites, changelogs, directories and user-generated pages get a unique social card per URL without designing a single one.',
+      'Generate a dynamic Open Graph image without a template engine when the page already looks the way you want it shared. With the embed option the Screenshot API URL behaves like an image file, so og:image can point straight at a live capture. Blogs, docs sites, changelogs, directories and user-generated pages get a unique social card per URL without designing a single one.',
     cta: { label: 'Start with the Screenshot API', href: '/screenshot' }
   },
   problem: {

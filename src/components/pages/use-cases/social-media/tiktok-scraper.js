@@ -10,7 +10,7 @@ export const CONTENT = {
   hero: {
     title: 'Scrape TikTok video data from a URL',
     intro:
-      'This TikTok scraper is one API call: send the URL of a public video and get its author, date, caption, cover image and embed player back as JSON. The scope is one video per request, starting from its URL. It does not return the video file, reliable like, view or comment counts, profile data or search results, so it fits link previews, content catalogs and agents that already hold the link.',
+      'Point this TikTok scraper at a public video and get its author, date, caption, cover image and embed player back as JSON, in one API call. The scope is one video per request, starting from its URL. It does not return the video file, reliable like, view or comment counts, profile data or search results, so it fits link previews, content catalogs and agents that already hold the link.',
     cta: { label: 'Start with the Metadata API', href: '/metadata' }
   },
   problem: {

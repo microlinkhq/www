@@ -13,7 +13,7 @@ export const CONTENT = {
   hero: {
     title: 'Read YouTube, Instagram, TikTok and X from one MCP server',
     intro:
-      'This YouTube MCP server reads Instagram, TikTok and X too: add @microlink/mcp to your AI client with an API key, paste a link, and the agent gets the transcript, the post text or the video data back. The scope is one public URL per tool call. It does not search a network, read a timeline or list the posts of a profile, so it fits agents that summarize, quote or catalog the links people hand them.',
+      'Connect a YouTube MCP server that reads Instagram, TikTok and X too: add @microlink/mcp to your AI client with an API key, paste a link, and the agent gets the transcript, the post text or the video data back. The scope is one public URL per tool call. It does not search a network, read a timeline or list the posts of a profile, so it fits agents that summarize, quote or catalog the links people hand them.',
     cta: { label: 'Set up the MCP server', href: '/integrations' }
   },
   problem: {

@@ -18,7 +18,7 @@ export const META = {
 export const HERO = {
   title: 'Web Scraping',
   description:
-    'Turn any URL into structured JSON. Point CSS selectors at the fields you need. Microlink fetches the page, runs a browser when the content is client-rendered, and returns typed data.'
+    'Turn any URL into structured JSON for your app or AI agent. Point CSS selectors at the fields you need. Microlink fetches the page, runs a browser when the content is client-rendered, and returns typed data.'
 }
 
 export const OVERVIEW = {

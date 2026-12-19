@@ -10,7 +10,7 @@ export const CONTENT = {
   hero: {
     title: 'Scrape tweets from a URL: text, author, date and media',
     intro:
-      'To scrape tweets with Microlink, send the URL of a public X post and get its text, author, date, image and MP4 video back as JSON. The scope is one post per request, starting from its URL. It does not search, read a timeline, list replies or return like, repost and view counts, so it fits link previews, archives, content pipelines and agents that already hold the link.',
+      'Scrape tweets with one API call: send the URL of a public X post and get its text, author, date, image and MP4 video back as JSON. The scope is one post per request, starting from its URL. It does not search, read a timeline, list replies or return like, repost and view counts, so it fits link previews, archives, content pipelines and agents that already hold the link.',
     cta: { label: 'Start with the Metadata API', href: '/metadata' }
   },
   problem: {
