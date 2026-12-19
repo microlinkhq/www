@@ -44,16 +44,13 @@ describe('pdf page', () => {
     expect(read(`${SECTIONS}/capabilities.js`)).toContain(
       "title: 'Browser control', description: 'Inject CSS, execute JavaScript, click elements, scroll, and wait for selectors before PDF generation.'"
     )
-    expect(read(`${SECTIONS}/hero/intro.js`)).toContain(
-      'Convert web pages to PDF with browser control, custom formatting, and enterprise-grade reliability.'
-    )
     expect(filesSaying(/full (headless )?browser control/i)).toEqual([])
     expect(filesSaying(/any interaction/i)).toEqual([])
   })
 
   test('no section promises to convert any URL', () => {
     expect(read(`${SECTIONS}/hero/intro.js`)).toContain(
-      'The HTML to PDF service that turns any public URL into a professional PDF document.'
+      'The PDF API for apps and AI agents. Any public URL, rendered in a real browser, returned as a print-ready PDF.'
     )
     expect(read(`${SECTIONS}/playground.js`)).toContain(
       'Our interactive website to PDF tool lets you test the PDF API instantly paste any public URL, configure options, and download the result in real time.'
