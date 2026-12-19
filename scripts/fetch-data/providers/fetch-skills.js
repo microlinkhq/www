@@ -135,6 +135,7 @@ const GIT_CONFIG_KEY_UNSET = 1
 const PROMISOR_PACK_SUFFIX = '.promisor'
 const REMOTE_PROMISOR_PATTERN = '^remote\\..*\\.promisor$'
 const REMOTE_FILTER_PATTERN = '^remote\\..*\\.partialclonefilter$'
+const MISSING_OBJECT_PREFIX = '?'
 
 const readLocalGitConfigValues = async (repoDir, pattern, flags = []) => {
   try {
@@ -167,6 +168,17 @@ const hasPromisorPack = async repoDir => {
   return names.some(name => name.endsWith(PROMISOR_PACK_SUFFIX))
 }
 
+const hasMissingObjects = async repoDir => {
+  const { stdout } = await gitIn(
+    repoDir,
+    'rev-list',
+    '--objects',
+    '--all',
+    '--missing=print'
+  )
+  return stdout.split('\n').some(line => line.startsWith(MISSING_OBJECT_PREFIX))
+}
+
 const isPartialClone = async repoDir => {
   if (await hasPromisorPack(repoDir)) return true
   const promisors = await readLocalGitConfigValues(
@@ -176,7 +188,8 @@ const isPartialClone = async repoDir => {
   )
   if (promisors.includes('true')) return true
   const filters = await readLocalGitConfigValues(repoDir, REMOTE_FILTER_PATTERN)
-  return filters.length > 0
+  if (filters.length > 0) return true
+  return hasMissingObjects(repoDir)
 }
 
 const hasGitDirectory = repoDir => {

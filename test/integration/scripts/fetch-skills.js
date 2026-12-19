@@ -492,6 +492,30 @@ describe('upsertSkillsRepository', () => {
     }
   )
 
+  test('replaces a partial clone whose promisor markers were removed', async () => {
+    const origin = createRenamedOrigin()
+    const repoDir = cloneBlobless(origin)
+    git(repoDir, ['config', '--unset', 'remote.origin.promisor'])
+    git(repoDir, ['config', '--unset', 'remote.origin.partialclonefilter'])
+    const packDir = path.join(repoDir, '.git', 'objects', 'pack')
+    for (const name of readdirSync(packDir)) {
+      if (name.endsWith('.promisor')) rmSync(path.join(packDir, name))
+    }
+    git(repoDir, ['config', 'review.marker', 'keep'])
+    goOffline(repoDir)
+    await expect(getSkillDates('optimo', repoDir)).rejects.toThrow()
+    git(repoDir, ['remote', 'set-url', 'origin', fileUrl(origin)])
+
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+    goOffline(repoDir)
+
+    expect(() => git(repoDir, ['config', '--get', 'review.marker'])).toThrow()
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: SECOND_ISO
+    })
+  })
+
   test('replaces a partial clone whose promisor config was removed', async () => {
     const origin = createRenamedOrigin()
     const repoDir = cloneBlobless(origin)
@@ -529,7 +553,7 @@ describe('upsertSkillsRepository', () => {
     })
   })
 
-  test('keeps a full clone whose pack directory is missing', async () => {
+  test('replaces a clone whose pack directory is missing', async () => {
     const origin = createOrigin()
     addSkill(origin, 'optimo', 'v1', FIRST)
     const repoDir = cloneDestination()
@@ -542,9 +566,11 @@ describe('upsertSkillsRepository', () => {
 
     await upsertSkillsRepository(repoDir, fileUrl(origin))
 
-    expect(
-      git(repoDir, ['config', '--get', 'review.marker']).toString().trim()
-    ).toBe('keep')
+    expect(() => git(repoDir, ['config', '--get', 'review.marker'])).toThrow()
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: FIRST_ISO
+    })
   })
 
   test('replaces a cached clone that still has a partial clone filter', async () => {
