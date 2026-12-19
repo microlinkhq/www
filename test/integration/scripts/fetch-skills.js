@@ -1,5 +1,11 @@
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  statSync,
+  writeFileSync
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterAll, describe, expect, test } from 'vitest'
@@ -514,7 +520,61 @@ describe('upsertSkillsRepository', () => {
 
     await expect(
       upsertSkillsRepository(repoDir, fileUrl(origin))
-    ).rejects.toThrow(/bad boolean config value/)
+    ).rejects.toThrow(/config --bool --get remote\.origin\.promisor/)
+  })
+
+  test('replaces a clone marked promisor even without a partial clone filter', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+    git(repoDir, ['config', 'remote.origin.promisor', 'true'])
+    git(repoDir, ['config', 'review.marker', 'keep'])
+
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+
+    expect(() => git(repoDir, ['config', '--get', 'review.marker'])).toThrow()
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: FIRST_ISO
+    })
+  })
+
+  test('replaces a clone whose promisor flag is yes even without a partial clone filter', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+    git(repoDir, ['config', 'remote.origin.promisor', 'yes'])
+    git(repoDir, ['config', 'review.marker', 'keep'])
+
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+
+    expect(() => git(repoDir, ['config', '--get', 'review.marker'])).toThrow()
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: FIRST_ISO
+    })
+  })
+
+  test('replaces a worktree checkout with a full clone', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)
+    renameSkill(origin, 'oldname', 'optimo', SECOND, `${SIMILAR_BODY}edited\n`)
+    const source = cloneDestination()
+    await upsertSkillsRepository(source, fileUrl(origin))
+    const repoDir = cloneDestination()
+    git(source, ['worktree', 'add', '-q', repoDir, 'HEAD'])
+    expect(statSync(path.join(repoDir, '.git')).isDirectory()).toBe(false)
+
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+    goOffline(repoDir)
+
+    expect(statSync(path.join(repoDir, '.git')).isDirectory()).toBe(true)
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: SECOND_ISO
+    })
   })
 
   test('unshallows a cached shallow clone before reading history', async () => {

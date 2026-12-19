@@ -1,7 +1,7 @@
 'use strict'
 
 const { execFile } = require('node:child_process')
-const { existsSync } = require('node:fs')
+const { existsSync, statSync } = require('node:fs')
 const { mkdir, readdir, readFile, rm, writeFile } = require('node:fs/promises')
 const path = require('node:path')
 const { promisify } = require('node:util')
@@ -155,8 +155,13 @@ const isPartialClone = async repoDir => {
   return filter !== undefined
 }
 
+const hasGitDirectory = repoDir => {
+  const gitPath = path.join(repoDir, '.git')
+  return existsSync(gitPath) && statSync(gitPath).isDirectory()
+}
+
 const hasReusableClone = async repoDir =>
-  existsSync(path.join(repoDir, '.git')) && !(await isPartialClone(repoDir))
+  hasGitDirectory(repoDir) && !(await isPartialClone(repoDir))
 
 const upsertSkillsRepository = async (
   repoDir = SKILLS_REPO_DIR,
