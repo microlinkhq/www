@@ -13,7 +13,6 @@ static/data/
 data/*.json
 data/skills-content/
 data/skills-repo/
-data/skills-repo.upsert-lock*
 !data/healthcheck.json
 !data/git-timestamps-modified.json
 !data/git-timestamps-created.json
