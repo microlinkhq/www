@@ -4,7 +4,6 @@ const { execFile } = require('node:child_process')
 const { existsSync, statSync } = require('node:fs')
 const { mkdir, readdir, readFile, rm, writeFile } = require('node:fs/promises')
 const path = require('node:path')
-const { setTimeout: delay } = require('node:timers/promises')
 const { promisify } = require('node:util')
 const jsonFuture = require('json-future')
 const YAML = require('yaml')
@@ -136,10 +135,6 @@ const GIT_CONFIG_KEY_UNSET = 1
 const PROMISOR_PACK_SUFFIX = '.promisor'
 const REMOTE_PROMISOR_PATTERN = '^remote\\..*\\.promisor$'
 const REMOTE_FILTER_PATTERN = '^remote\\..*\\.partialclonefilter$'
-const UPSERT_LOCK_SUFFIX = '.upsert-lock'
-const UPSERT_LOCK_PID_FILE = 'pid'
-const UPSERT_LOCK_RETRY_MS = 25
-const UPSERT_LOCK_TIMEOUT_MS = 30000
 
 const readLocalGitConfigValues = async (repoDir, pattern, flags = []) => {
   try {
@@ -192,77 +187,10 @@ const hasGitDirectory = repoDir => {
 const hasReusableClone = async repoDir =>
   hasGitDirectory(repoDir) && !(await isPartialClone(repoDir))
 
-const upsertLockDir = repoDir => `${repoDir}${UPSERT_LOCK_SUFFIX}`
-
-const readLockPid = async lockDir => {
-  try {
-    return await readFile(path.join(lockDir, UPSERT_LOCK_PID_FILE), 'utf8')
-  } catch (error) {
-    if (error.code === 'ENOENT') return
-    throw error
-  }
-}
-
-const lockPidIsBlank = pidText => pidText === undefined || pidText.trim() === ''
-
-const lockOwnerIsAlive = async lockDir => {
-  const pidText = await readLockPid(lockDir)
-  if (lockPidIsBlank(pidText)) return true
-  const pid = Number(pidText.trim())
-  if (!Number.isInteger(pid) || pid <= 0) return false
-  try {
-    process.kill(pid, 0)
-    return true
-  } catch (error) {
-    if (error.code === 'ESRCH') return false
-    if (error.code === 'EPERM') return true
-    throw error
-  }
-}
-
-const lockIsStale = async lockDir => {
-  if (!(await lockOwnerIsAlive(lockDir))) return true
-  if (!lockPidIsBlank(await readLockPid(lockDir))) return false
-  const ageMs = Date.now() - statSync(lockDir).mtimeMs
-  return ageMs > UPSERT_LOCK_TIMEOUT_MS
-}
-
-const acquireUpsertLock = async repoDir => {
-  const lockDir = upsertLockDir(repoDir)
-  const started = Date.now()
-  await mkdir(path.dirname(repoDir), { recursive: true })
-  while (true) {
-    try {
-      await mkdir(lockDir)
-      await writeFile(
-        path.join(lockDir, UPSERT_LOCK_PID_FILE),
-        String(process.pid)
-      )
-      return lockDir
-    } catch (error) {
-      if (error.code !== 'EEXIST') throw error
-      try {
-        if (await lockIsStale(lockDir)) {
-          await rm(lockDir, { recursive: true, force: true })
-          continue
-        }
-      } catch (staleError) {
-        if (staleError.code !== 'ENOENT') throw staleError
-        continue
-      }
-      if (Date.now() - started > UPSERT_LOCK_TIMEOUT_MS) throw error
-      await delay(UPSERT_LOCK_RETRY_MS)
-    }
-  }
-}
-
-const releaseUpsertLock = async lockDir => {
-  const pidText = await readLockPid(lockDir)
-  if (lockPidIsBlank(pidText) || pidText.trim() !== String(process.pid)) return
-  await rm(lockDir, { recursive: true, force: true })
-}
-
-const upsertSkillsRepositoryUnlocked = async (repoDir, repoUrl) => {
+const upsertSkillsRepository = async (
+  repoDir = SKILLS_REPO_DIR,
+  repoUrl = SKILLS_REPO_URL
+) => {
   if (await hasReusableClone(repoDir)) {
     if (await isShallowRepository(repoDir)) {
       await gitIn(repoDir, 'fetch', '--unshallow')
@@ -274,18 +202,6 @@ const upsertSkillsRepositoryUnlocked = async (repoDir, repoUrl) => {
   await rm(repoDir, { recursive: true, force: true })
   await mkdir(path.dirname(repoDir), { recursive: true })
   await run('git', ['clone', repoUrl, repoDir])
-}
-
-const upsertSkillsRepository = async (
-  repoDir = SKILLS_REPO_DIR,
-  repoUrl = SKILLS_REPO_URL
-) => {
-  const lockDir = await acquireUpsertLock(repoDir)
-  try {
-    await upsertSkillsRepositoryUnlocked(repoDir, repoUrl)
-  } finally {
-    await releaseUpsertLock(lockDir)
-  }
 }
 
 const toIsoDate = value => new Date(value).toISOString()
