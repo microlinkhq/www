@@ -72,6 +72,13 @@ const pricePerThousandPages = plan =>
 
 const formatDollars = amount => `$${formatNumber(Math.round(amount))}`
 
+export const formatPlanCost = ({ plan, cost }) =>
+  cost > plan.price
+    ? `${plan.name} at ${formatDollars(
+      plan.price
+    )} plus overage, ${formatDollars(cost)}/month`
+    : `${plan.name} at ${formatDollars(cost)}/month`
+
 const MICROLINK_VOLUME = DEFAULT_PLAN.reqsPerMonthTotal
 const VOLUME_LABEL = formatNumber(MICROLINK_VOLUME)
 const SCRAPE_ONLY = cheapestPlanFor(MICROLINK_VOLUME * SCRAPE_CREDITS)
@@ -155,9 +162,7 @@ export const PRICE_COMPARISON = {
       `Brand ${BRAND_CREDITS}, JSON ${JSON_EXTRACTION_CREDITS}, Enrich Person ${ENRICH_PERSON_CREDITS}\u00a0credits`,
       `${VOLUME_LABEL} URLs with brand data need ${formatNumber(
         BUNDLE_VOLUME
-      )} credits: ${BUNDLE.plan.name} at $${
-        BUNDLE.plan.price
-      } plus overage, ${formatDollars(BUNDLE.cost)}/month`
+      )} credits: ${formatPlanCost(BUNDLE)}`
     ],
     source: 'https://www.context.dev/pricing',
     checkedAt: CHECKED_AT
@@ -218,17 +223,15 @@ export const FAQ_ITEMS = [
       PRO_PLAN.name
     } is $${PRO_PER_THOUSAND} per 1,000 pages at ${formatNumber(
       PRO_PLAN.credits
-    )} pages a month. At ${VOLUME_LABEL} scrape-only pages, the cheapest Context.dev plan is ${
-      SCRAPE_ONLY.plan.name
-    } at ${formatDollars(SCRAPE_ONLY.cost)}/month against Microlink’s $${
+    )} pages a month. At ${VOLUME_LABEL} scrape-only pages, the cheapest Context.dev plan is ${formatPlanCost(
+      SCRAPE_ONLY
+    )} against Microlink’s $${
       MICROLINK_PLAN.price
     }. Once brand data joins each URL, each one costs ${BUNDLE_CREDITS} credits across two calls, ${formatNumber(
       BUNDLE_VOLUME
-    )} credits per month, and the ${
-      BUNDLE.plan.name
-    } plan plus overage comes to about ${formatDollars(
-      BUNDLE.cost
-    )}/month against Microlink’s\u00a0$${MICROLINK_PLAN.price}.`
+    )} credits per month: ${formatPlanCost(BUNDLE)} against Microlink’s\u00a0$${
+      MICROLINK_PLAN.price
+    }.`
   },
   {
     question: 'Can Microlink extract logos and brand assets like Context.dev?',
