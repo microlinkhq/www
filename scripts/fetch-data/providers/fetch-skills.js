@@ -251,7 +251,6 @@ const renameLockAside = async (lockDir, kind) => {
 }
 
 const stealUpsertLock = async (lockDir, observedPid) => {
-  if ((await readLockPid(lockDir)) !== observedPid) return
   const tomb = await renameLockAside(lockDir, 'stale')
   if (tomb === undefined) return
   const stolenPid = await readLockPid(tomb)
@@ -328,13 +327,7 @@ const acquireUpsertLock = async repoDir => {
       try {
         await writeUpsertLockOwner(lockDir, token)
       } catch (error) {
-        if (
-          error.code === 'ENOENT' ||
-          error.code === 'EINVAL' ||
-          error.code === 'EEXIST'
-        ) {
-          continue
-        }
+        if (error.code === 'ENOENT') continue
         throw error
       }
       if (await reclaimUpsertLock(lockDir, token)) return { lockDir, token }

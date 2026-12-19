@@ -2,6 +2,7 @@ import { execFile, execFileSync } from 'node:child_process'
 import {
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   rmSync,
   statSync,
   writeFileSync
@@ -758,6 +759,34 @@ describe('upsertSkillsRepository', () => {
       date: FIRST_ISO,
       modified: FIRST_ISO
     })
+  }, 40000)
+
+  test('leaves a replaced upsert lock in place when the clone finishes', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    writeFileSync(path.join(origin, 'payload.bin'), 'x'.repeat(8 * 1024 * 1024))
+    commitAll(origin, 'payload', FIRST)
+    const repoDir = cloneDestination()
+    const pending = upsertInChild(repoDir, origin)
+    const lockDir = upsertLockDir(repoDir)
+    const started = Date.now()
+    while (!statSync(repoDir, { throwIfNoEntry: false })) {
+      if (Date.now() - started > 5000) throw new Error('skills clone missing')
+      await new Promise(resolve => setTimeout(resolve, 10))
+    }
+    if (!statSync(path.join(lockDir, 'pid'), { throwIfNoEntry: false })) {
+      throw new Error('upsert lock released before the clone finished')
+    }
+    rmSync(lockDir, { recursive: true, force: true })
+    mkdirSync(lockDir)
+    writeFileSync(path.join(lockDir, 'pid'), String(process.pid))
+    writeFileSync(path.join(lockDir, 'token'), 'foreign')
+
+    await pending
+
+    expect(statSync(lockDir).isDirectory()).toBe(true)
+    expect(readFileSync(path.join(lockDir, 'token'), 'utf8')).toBe('foreign')
+    rmSync(lockDir, { recursive: true, force: true })
   }, 40000)
 
   test('releases the upsert lock after a successful clone', async () => {
