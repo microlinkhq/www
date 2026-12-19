@@ -140,15 +140,18 @@ const PDF_LANG_CONFIGS = LEADS.map(([file]) => file).filter(file =>
 
 const ANY_URL = /any URL/i
 
+const ANY_URL_CASES = ['any URL', 'Any URL', 'ANY URL']
+
 test.each(PDF_LANG_CONFIGS)('%s promises a public URL, not any URL', file => {
   const source = read(file)
   expect(source).toMatch(/public URL/)
   expect(source).not.toMatch(ANY_URL)
 })
 
-test.each(['any URL', 'Any URL', 'ANY URL'])(
-  'the public URL check rejects %s',
-  phrase => {
-    expect(phrase).toMatch(ANY_URL)
-  }
-)
+test('the public URL check names every casing it rejects', () => {
+  expect(ANY_URL_CASES).toEqual(['any URL', 'Any URL', 'ANY URL'])
+})
+
+test.each(ANY_URL_CASES)('the public URL check rejects %s', phrase => {
+  expect(phrase).toMatch(ANY_URL)
+})
