@@ -36,12 +36,8 @@ import { HeroHeadline } from './headline'
 import { fadeIn, reduceMotion } from './primitives'
 import { promptSegments } from './prompt-segments'
 import { riseIn } from 'helpers/rise-in'
-import {
-  INITIAL_REQ,
-  INITIAL_SNAPSHOT,
-  readSharedState,
-  writeSharedState
-} from './requests'
+import { INITIAL_REQ, INITIAL_SNAPSHOT } from './requests'
+import { readSharedState, writeSharedState } from './share-state'
 import { ResultPanel } from './result-panel'
 import { useSwapVeil } from './use-swap-veil'
 import { useAttractCycle } from './use-attract-cycle'

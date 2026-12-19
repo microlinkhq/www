@@ -3,7 +3,7 @@ import { prefersReducedMotion } from 'helpers/reduced-motion'
 import { useEffect } from 'react'
 
 import { CYCLE } from './constants'
-import { readSharedState } from './requests'
+import { readSharedState } from './share-state'
 
 export const useAttractCycle = ({ anim, sectionRef, setDText, onTyped }) => {
   useEffect(() => {

@@ -1,4 +1,3 @@
-import { PRODUCTS } from 'components/pages/home/catalog'
 import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { parseServerTiming } from 'helpers/server-timing'
 import { headerRows } from 'helpers/response-headers'
@@ -10,33 +9,6 @@ import { CYCLE, derive } from './constants'
 import { cacheSnapshotResult } from './request-gate'
 
 const { REQUEST_OPTS, INITIAL_VERTICAL, heroDemoPath } = heroDemoRequests
-
-const SHARE_QUERY_KEY = 'q'
-const SHARE_PRODUCT_KEY = 'product'
-
-const readSharedState = () => {
-  if (typeof window === 'undefined') return null
-  const params = new URLSearchParams(window.location.search)
-  const q = params.get(SHARE_QUERY_KEY)
-  if (!q || !q.trim()) return null
-  const product = params.get(SHARE_PRODUCT_KEY)
-  const key = product === 'logo' ? 'brand' : product
-  return { q, product: key && PRODUCTS[key] ? key : null }
-}
-
-const writeSharedState = (text, vertical) => {
-  if (typeof window === 'undefined') return
-  const params = new URLSearchParams(window.location.search)
-  params.set(SHARE_QUERY_KEY, text)
-  if (vertical) params.set(SHARE_PRODUCT_KEY, vertical)
-  else params.delete(SHARE_PRODUCT_KEY)
-  const { pathname, hash } = window.location
-  window.history.replaceState(
-    window.history.state,
-    '',
-    `${pathname}?${params.toString()}${hash}`
-  )
-}
 
 const loadingReq = snapshot => ({
   status: 'loading',
@@ -83,8 +55,6 @@ const INITIAL_REQ =
     : loadingReq(INITIAL_SNAPSHOT)
 
 export {
-  readSharedState,
-  writeSharedState,
   loadingReq,
   fetchDemoSnapshot,
   snapshotReq,

@@ -2,7 +2,10 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 
 import { PRODUCTS } from '../../../../../../src/components/pages/home/catalog'
 import { derive } from '../../../../../../src/components/pages/home/hero/constants'
-import { readSharedState } from '../../../../../../src/components/pages/home/hero/requests'
+import {
+  readSharedState,
+  writeSharedState
+} from '../../../../../../src/components/pages/home/hero/share-state'
 
 const withSearch = search => {
   window.location.search = search
@@ -11,9 +14,19 @@ const withSearch = search => {
 describe('hero share links', () => {
   const hadWindow = 'window' in globalThis
   const previousWindow = globalThis.window
+  let replaced
 
   beforeEach(() => {
-    globalThis.window = { location: { search: '' } }
+    replaced = null
+    globalThis.window = {
+      location: { search: '', pathname: '/', hash: '' },
+      history: {
+        state: { keep: true },
+        replaceState: (state, title, url) => {
+          replaced = { state, title, url }
+        }
+      }
+    }
   })
 
   afterEach(() => {
@@ -59,5 +72,28 @@ describe('hero share links', () => {
       q: 'https://github.com',
       product: null
     })
+  })
+
+  test('a blank query is ignored', () => {
+    withSearch('?q=   &product=brand')
+    expect(readSharedState()).toBe(null)
+  })
+
+  test('writing a share link keeps the catalog product and the current path', () => {
+    window.location.pathname = '/brand'
+    window.location.hash = '#demo'
+    window.location.search = '?utm=1'
+    writeSharedState('get brand of stripe.com', 'brand')
+    expect(replaced).toEqual({
+      state: { keep: true },
+      title: '',
+      url: '/brand?utm=1&q=get+brand+of+stripe.com&product=brand#demo'
+    })
+  })
+
+  test('writing a share link without a product drops the product key', () => {
+    window.location.search = '?q=old&product=logo'
+    writeSharedState('https://github.com', null)
+    expect(replaced.url).toBe('/?q=https%3A%2F%2Fgithub.com')
   })
 })
