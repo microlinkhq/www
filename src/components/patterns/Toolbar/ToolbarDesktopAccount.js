@@ -10,6 +10,7 @@ import { AVATAR_SIZE } from './ToolbarAccountAvatar'
 import { DASHBOARD_LINK, SIGN_IN_LINK } from './ToolbarAccountLinks'
 import ToolbarAccountMenu from './ToolbarAccountMenu'
 import { SwapLayer, SwapStack, useSwap } from './ToolbarAccountSwap'
+import ToolbarSignUp from './ToolbarSignUp'
 
 const ACTION_HEIGHT = '36px'
 const AVATAR_SLOT_SIZE = `${AVATAR_SIZE + 4}px`
@@ -46,6 +47,20 @@ const AvatarPlaceholder = styled.span`
 
 const ACTION_STYLES = theme({ display: 'inline-flex', height: ACTION_HEIGHT })
 
+const SIGN_UP_FONT_SIZE = 0
+const SIGN_UP_OVERFLOWS_BELOW = '899.98px'
+
+const SIGN_UP_STYLES = theme({
+  display: 'inline-flex',
+  alignItems: 'center',
+  fontSize: SIGN_UP_FONT_SIZE,
+  px: '12px',
+  py: 0,
+  height: ACTION_HEIGHT,
+  minHeight: ACTION_HEIGHT,
+  [`@media (max-width: ${SIGN_UP_OVERFLOWS_BELOW})`]: { display: 'none' }
+})
+
 const useFocusSignInAfterSignOut = (layer, signInRef) => {
   const signingOutRef = useRef(false)
   useEffect(() => {
@@ -75,6 +90,12 @@ const ToolbarDesktopAccount = ({ ctaLocation, onClosePanel, ...props }) => {
           onClick={onClosePanel}
           onMouseEnter={onClosePanel}
           css={ACTION_STYLES}
+        />
+        <ToolbarSignUp
+          ctaLocation={ctaLocation}
+          onClick={onClosePanel}
+          onMouseEnter={onClosePanel}
+          css={SIGN_UP_STYLES}
         />
       </SwapLayer>
       <SwapLayer layer='dashboard' swap={swap}>
