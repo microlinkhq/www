@@ -22,6 +22,20 @@ describe('hero connect menu wiring', () => {
     expect(source).not.toContain("'mousedown'")
   })
 
+  test('dismiss listens only while the menu is open and closes only an outside press', () => {
+    expect(source).toContain('if (!listenWhileOpen(open)) return undefined')
+    expect(source).toContain(
+      'outsideClose(rootRef.current?.contains(event.target))'
+    )
+  })
+
+  test('blur closes through the root contains check, and both close paths honor the action', () => {
+    expect(source).toContain(
+      'contains: node => Boolean(rootRef.current?.contains(node))'
+    )
+    expect(source.match(/if \(action\) close\(action\)/g)).toHaveLength(2)
+  })
+
   test('the menu is one list with no tabs, and their chrome is gone', () => {
     expect(source).not.toMatch(/SegmentedTabs|role='tabpanel'/)
     expect(chrome).not.toContain('TabsSlot')
