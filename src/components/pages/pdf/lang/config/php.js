@@ -134,7 +134,7 @@ const php = {
       </>
     ),
     subtitle:
-      'Convert any URL into a pixel-perfect PDF with one HTTP request in PHP. No dompdf, no headless Chrome, no servers to maintain.',
+      'The PDF API for PHP apps and AI agents. Any URL, returned as a PDF with one HTTP request. No dompdf, no headless Chrome, no servers to maintain.',
     primaryCta: { label: 'Get your free API key', cta: 'pdf-php:primary' },
     secondaryCta: {
       label: 'Read the docs',

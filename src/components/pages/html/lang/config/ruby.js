@@ -129,7 +129,7 @@ const ruby = {
       </>
     ),
     subtitle:
-      'Get the fully rendered HTML of any URL with one HTTP request in Ruby. Real Chromium under the hood, none to maintain.',
+      'The rendered HTML API for Ruby apps and AI agents. Any URL, returned as HTML with one HTTP request. Real Chromium under the hood, none to maintain.',
     demoAlt: 'Ruby HTML API example',
     primaryCta: { label: 'Get your free API key', cta: 'html-ruby:primary' },
     secondaryCta: {

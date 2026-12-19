@@ -134,7 +134,7 @@ const nodejs = {
       </>
     ),
     subtitle:
-      'Convert any URL into a pixel-perfect PDF document in three lines of Node.js. No Puppeteer, no Chromium, no servers to maintain.',
+      'The PDF API for Node.js apps and AI agents. Any URL, returned as a PDF with one HTTP request. No Puppeteer, no Chromium, no servers to maintain.',
     primaryCta: { label: 'Get your free API key', cta: 'pdf-nodejs:primary' },
     secondaryCta: {
       label: 'Read the docs',

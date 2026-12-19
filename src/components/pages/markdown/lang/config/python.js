@@ -132,7 +132,7 @@ const python = {
       </>
     ),
     subtitle:
-      'Convert any URL to clean, LLM-ready markdown with one HTTP request in Python. No Playwright, no readability pipeline, no browser to maintain.',
+      'The Markdown API for Python apps and AI agents. Any URL, returned as clean Markdown with one HTTP request. No Playwright, no readability pipeline, no browser to maintain.',
     demoAlt: 'Python URL to markdown API example',
     primaryCta: {
       label: 'Get your free API key',

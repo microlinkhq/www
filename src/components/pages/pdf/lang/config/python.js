@@ -134,7 +134,7 @@ const python = {
       </>
     ),
     subtitle:
-      'Convert any URL into a pixel-perfect PDF with one HTTP request in Python. No wkhtmltopdf, no headless Chrome, no servers to maintain.',
+      'The PDF API for Python apps and AI agents. Any URL, returned as a PDF with one HTTP request. No wkhtmltopdf, no headless Chrome, no servers to maintain.',
     primaryCta: { label: 'Get your free API key', cta: 'pdf-python:primary' },
     secondaryCta: {
       label: 'Read the docs',

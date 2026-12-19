@@ -180,7 +180,7 @@ const go = {
       </>
     ),
     subtitle:
-      'Capture pixel-perfect screenshots of any URL with one HTTP request in Go. No chromedp, no Chrome binary next to your binary, no servers to maintain.',
+      'The screenshot API for Go apps and AI agents. Any URL, captured with one HTTP request. No chromedp, no Chrome binary next to your binary, no servers to maintain.',
     demoAlt: 'Go website screenshot API example',
     primaryCta: {
       label: 'Get your free API key',

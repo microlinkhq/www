@@ -132,7 +132,7 @@ const python = {
       </>
     ),
     subtitle:
-      'Extract title, description, image and logo from any URL with one HTTP request in Python. No HTML parsing, no tag soup, no browser to maintain.',
+      'The metadata API for Python apps and AI agents. Any URL, returned as title, description, image and logo with one HTTP request. No HTML parsing, no tag soup, no browser to maintain.',
     demoAlt: 'Python website metadata API example',
     primaryCta: {
       label: 'Get your free API key',

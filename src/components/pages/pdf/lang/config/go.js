@@ -205,7 +205,7 @@ const go = {
       </>
     ),
     subtitle:
-      'Convert any URL into a pixel-perfect PDF with one HTTP request in Go. No chromedp, no Chrome binary in your image, no servers to maintain.',
+      'The PDF API for Go apps and AI agents. Any URL, returned as a PDF with one HTTP request. No chromedp, no Chrome binary in your image, no servers to maintain.',
     primaryCta: { label: 'Get your free API key', cta: 'pdf-go:primary' },
     secondaryCta: {
       label: 'Read the docs',
