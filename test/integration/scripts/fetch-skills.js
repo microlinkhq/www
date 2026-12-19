@@ -1,13 +1,15 @@
-import { execFileSync } from 'node:child_process'
+import { execFile, execFileSync } from 'node:child_process'
 import {
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   rmSync,
   statSync,
   writeFileSync
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
+import { promisify } from 'node:util'
 import { afterAll, describe, expect, test } from 'vitest'
 import provider from '../../../scripts/fetch-data/providers/fetch-skills.js'
 
@@ -29,12 +31,52 @@ afterAll(() => {
   for (const root of roots) rmSync(root, { recursive: true, force: true })
 })
 
+const execFileAsync = promisify(execFile)
+const skillsProviderPath = path.resolve(
+  __dirname,
+  '../../../scripts/fetch-data/providers/fetch-skills.js'
+)
+
 const git = (repoDir, args, env = {}) =>
   execFileSync('git', ['-C', repoDir, ...args], {
     env: { ...process.env, ...env }
   })
 
 const fileUrl = dir => `file://${dir}`
+
+const upsertInChild = (repoDir, origin) =>
+  execFileAsync(process.execPath, [
+    '-e',
+    `require(${JSON.stringify(
+      skillsProviderPath
+    )}).upsertSkillsRepository(process.argv[1], process.argv[2])`,
+    repoDir,
+    fileUrl(origin)
+  ])
+
+const upsertLockDir = repoDir => `${repoDir}.upsert-lock`
+
+const writeUpsertLock = (repoDir, pid) => {
+  const lockDir = upsertLockDir(repoDir)
+  mkdirSync(lockDir)
+  if (pid !== undefined) writeFileSync(path.join(lockDir, 'pid'), String(pid))
+}
+
+const withGlobalGitConfig = async (contents, run) => {
+  const configDir = remember(
+    mkdtempSync(path.join(tmpdir(), 'skills-gitconfig-'))
+  )
+  const configPath = path.join(configDir, 'gitconfig')
+  writeFileSync(configPath, contents)
+  const previous = process.env.GIT_CONFIG_GLOBAL
+  process.env.GIT_CONFIG_GLOBAL = configPath
+  try {
+    await run()
+  } finally {
+    if (previous === undefined) delete process.env.GIT_CONFIG_GLOBAL
+    else process.env.GIT_CONFIG_GLOBAL = previous
+  }
+}
 
 const goOffline = repoDir =>
   git(repoDir, ['remote', 'set-url', 'origin', fileUrl('/nonexistent')])
@@ -555,7 +597,158 @@ describe('upsertSkillsRepository', () => {
 
     await expect(
       upsertSkillsRepository(repoDir, fileUrl(origin))
-    ).rejects.toThrow(/config --bool --get remote\.origin\.promisor/)
+    ).rejects.toThrow(/config --local --bool --get-regexp/)
+  })
+
+  test('keeps a full clone when global gitconfig marks origin as promisor', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+    git(repoDir, ['config', 'review.marker', 'keep'])
+    addSkill(origin, 'optimo', 'v2', SECOND)
+
+    await withGlobalGitConfig('[remote "origin"]\n\tpromisor = true\n', () =>
+      upsertSkillsRepository(repoDir, fileUrl(origin))
+    )
+
+    expect(
+      git(repoDir, ['config', '--get', 'review.marker']).toString().trim()
+    ).toBe('keep')
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: SECOND_ISO
+    })
+  })
+
+  test('keeps a full clone when global gitconfig sets a partial clone filter', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+    git(repoDir, ['config', 'review.marker', 'keep'])
+    addSkill(origin, 'optimo', 'v2', SECOND)
+
+    await withGlobalGitConfig(
+      '[remote "origin"]\n\tpartialclonefilter = blob:none\n',
+      () => upsertSkillsRepository(repoDir, fileUrl(origin))
+    )
+
+    expect(
+      git(repoDir, ['config', '--get', 'review.marker']).toString().trim()
+    ).toBe('keep')
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: SECOND_ISO
+    })
+  })
+
+  test('replaces a partial clone whose remote is not named origin', async () => {
+    const origin = createRenamedOrigin()
+    const repoDir = cloneBlobless(origin)
+    git(repoDir, ['remote', 'rename', 'origin', 'upstream'])
+    const packDir = path.join(repoDir, '.git', 'objects', 'pack')
+    for (const name of readdirSync(packDir)) {
+      if (name.endsWith('.promisor')) rmSync(path.join(packDir, name))
+    }
+    git(repoDir, ['config', 'review.marker', 'keep'])
+    git(repoDir, ['remote', 'set-url', 'upstream', fileUrl('/nonexistent')])
+    await expect(getSkillDates('optimo', repoDir)).rejects.toThrow()
+    git(repoDir, ['remote', 'set-url', 'upstream', fileUrl(origin)])
+
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+    goOffline(repoDir)
+
+    expect(() => git(repoDir, ['config', '--get', 'review.marker'])).toThrow()
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: SECOND_ISO
+    })
+  })
+
+  test('lets two overlapping upserts finish on the same clone', async () => {
+    const origin = createRenamedOrigin()
+    const repoDir = cloneBlobless(origin)
+
+    await Promise.all([
+      upsertSkillsRepository(repoDir, fileUrl(origin)),
+      upsertSkillsRepository(repoDir, fileUrl(origin))
+    ])
+    goOffline(repoDir)
+
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: SECOND_ISO
+    })
+  })
+
+  test('lets two processes finish upserting the same clone', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+
+    await Promise.all([
+      upsertInChild(repoDir, origin),
+      upsertInChild(repoDir, origin)
+    ])
+
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: FIRST_ISO
+    })
+    expect(statSync(upsertLockDir(repoDir), { throwIfNoEntry: false })).toBe(
+      undefined
+    )
+  })
+
+  test('replaces a stale upsert lock left by a dead process', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    writeUpsertLock(repoDir, 999999)
+
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: FIRST_ISO
+    })
+    expect(statSync(upsertLockDir(repoDir), { throwIfNoEntry: false })).toBe(
+      undefined
+    )
+  })
+
+  test('fails when a live process holds the upsert lock past the timeout', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    writeUpsertLock(repoDir, process.pid)
+
+    await expect(
+      upsertSkillsRepository(repoDir, fileUrl(origin))
+    ).rejects.toMatchObject({ code: 'EEXIST' })
+  }, 40000)
+
+  test('releases the upsert lock after a successful clone', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+
+    expect(statSync(upsertLockDir(repoDir), { throwIfNoEntry: false })).toBe(
+      undefined
+    )
+  })
+
+  test('ignores the upsert lock directory', () => {
+    expect(() =>
+      execFileSync('git', [
+        'check-ignore',
+        '-q',
+        'data/skills-repo.upsert-lock'
+      ])
+    ).not.toThrow()
   })
 
   test.each(['true', 'yes'])(
