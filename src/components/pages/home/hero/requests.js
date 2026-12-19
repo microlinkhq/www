@@ -20,7 +20,8 @@ const readSharedState = () => {
   const q = params.get(SHARE_QUERY_KEY)
   if (!q || !q.trim()) return null
   const product = params.get(SHARE_PRODUCT_KEY)
-  return { q, product: product && PRODUCTS[product] ? product : null }
+  const key = product === 'logo' ? 'brand' : product
+  return { q, product: key && PRODUCTS[key] ? key : null }
 }
 
 const writeSharedState = (text, vertical) => {
