@@ -11,11 +11,9 @@ const PRESSED = 'aria-pressed'
 const COMPARISONS = ['===', '!==']
 
 const nodesOf = node =>
-  typeof node?.type === 'string'
+  node && typeof node === 'object'
     ? [node, ...Object.values(node).flat().flatMap(nodesOf)]
-    : Object.values(node ?? {})
-      .filter(child => typeof child?.type === 'string')
-      .flatMap(nodesOf)
+    : []
 
 const pressedValueOf = node => {
   if (node.type === 'JSXAttribute' && node.name.name === PRESSED) {
@@ -91,7 +89,8 @@ describe('segmented control usage', () => {
     ["({ 'aria-pressed': active, disabled: a === b })", false],
     ["setAttribute('aria-pressed', on)\nif (a === b) stop()", false],
     ['<Flex aria-pressed={selected != null} />', false],
-    ["<Flex data-hint='aria-pressed={a === b}' />", false]
+    ["<Flex data-hint='aria-pressed={a === b}' />", false],
+    ['<Flex aria-pressed={on} onClick={() => set(id, a === b)} />', false]
   ])('%s presses one of many: %s', (source, expected) => {
     expect(drawsOwnSwitcher(source)).toBe(expected)
   })
