@@ -1499,8 +1499,8 @@ const Hero = () => (
         maxWidth: layout.large
       })}
     >
-      Turn any URL into clean, structured markdown with metadata.
-      <br /> Ready for LLMs, RAG pipelines, and content workflows.
+      Paste a URL, get clean Markdown with its metadata.
+      <br /> Ready for LLMs, RAG pipelines and AI agents.
     </Caption>
   </Flex>
 )

@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Fix link previews blocked by Cloudflare and other bot protection',
     intro:
-      'A link preview blocked by Cloudflare, DataDome or Akamai shows a challenge page where the title, description and image should be. Chat apps, bookmark managers, CRMs and newsletter editors hit this on the links their users share most. With any API key the Metadata API resolves its [built-in proxy](/features/proxy) automatically, so the link unfurls into the real card.',
+      'Fix a link preview blocked by Cloudflare, DataDome or Akamai, where a challenge page stands in for the title, description and image. Chat apps, bookmark managers, CRMs and newsletter editors hit this on the links their users share most. With any API key the Metadata API resolves its [built-in proxy](/features/proxy) automatically, so the link unfurls into the real card.',
     cta: { label: 'Start with the Metadata API', href: '/metadata' }
   },
   problem: {

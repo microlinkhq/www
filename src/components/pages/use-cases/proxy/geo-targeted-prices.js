@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Scrape the price each country sees, as structured data',
     intro:
-      'To scrape prices by country, every request has to look local to the market you are measuring, because stores set currency, tax display, discounts and availability from the visitor’s IP. Pricing teams, marketplace sellers, travel aggregators and analysts comparing regional pricing all need the same thing: one row per country, with numbers they can compare. Extraction rules plus a country pin turn each storefront into that row.',
+      'Scrape prices by country with requests that look local to each market, because stores set currency, tax display, discounts and availability from the visitor’s IP. Pricing teams, marketplace sellers, travel aggregators and analysts comparing regional pricing all need the same thing: one row per country, with numbers they can compare. Extraction rules plus a country pin turn each storefront into that row.',
     cta: { label: 'See how the proxy works', href: '/features/proxy' }
   },
   problem: {

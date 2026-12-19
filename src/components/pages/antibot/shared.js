@@ -13,7 +13,7 @@ export const META = {
 export const HERO = {
   title: 'Antibot Detection',
   tag: 'PRO',
-  description: `Know exactly who blocked your request and why. Microlink detects antibot and CAPTCHA challenges from ${PROVIDERS_COVERED} providers using response signals. Then you can decide what to do next.`
+  description: `Know who blocked a request and why, so your app or AI agent can pick the next step. Microlink detects antibot and CAPTCHA challenges from ${PROVIDERS_COVERED} providers using response signals.`
 }
 
 export const HOW = {

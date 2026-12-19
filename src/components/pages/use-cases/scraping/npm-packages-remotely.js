@@ -14,7 +14,7 @@ export const CONTENT = {
   hero: {
     title: 'Run JavaScript remotely with any npm package and no deploy step',
     intro:
-      'A run JavaScript remotely API is useful when the code is small and the setup around it is not. Parsing HTML with cheerio, normalizing data with lodash or computing a value next to the target site all need a runtime, dependencies and somewhere to host them. With [Browser Functions](/function) you send the function, require what you need, and get the return value back.',
+      'Run JavaScript remotely through an API when the code is small and the setup around it is not. Parsing HTML with cheerio, normalizing data with lodash or computing a value next to the target site all need a runtime, dependencies and somewhere to host them. With [Browser Functions](/function) you send the function, require what you need, and get the return value back.',
     cta: { label: 'Start with Browser Functions', href: '/function' }
   },
   problem: {

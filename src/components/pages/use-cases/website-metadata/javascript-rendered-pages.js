@@ -12,7 +12,7 @@ export const CONTENT = {
   hero: {
     title: 'Extract metadata from single-page apps and client-rendered pages',
     intro:
-      'To extract metadata from single-page apps, the page has to run first. Frameworks that set document.title and the meta tags at runtime leave the initial HTML empty, so crawlers that only fetch see the app name and no image. The Metadata API can render the page in a headless browser and read the tags the app actually produces.',
+      'Extract metadata from single-page apps by letting the page run first. Frameworks that set document.title and the meta tags at runtime leave the initial HTML empty, so crawlers that only fetch see the app name and no image. The Metadata API can render the page in a headless browser and read the tags the app actually produces.',
     cta: { label: 'Start with the Metadata API', href: '/metadata' }
   },
   problem: {

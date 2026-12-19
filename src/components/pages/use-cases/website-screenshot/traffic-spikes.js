@@ -10,7 +10,7 @@ export const CONTENT = {
   hero: {
     title: 'Serve high-volume screenshots through traffic spikes',
     intro:
-      'High-volume screenshots rarely arrive at a steady rate. A product launch, a viral post or a Monday morning batch job multiplies demand in minutes, and a self-hosted browser pool has to be sized, and paid for, at that peak. The [Screenshot API](/screenshot) applies no throttling, serves repeats from a cache whose hits do not count against your quota, and spends your plan only on fresh captures.',
+      'High-volume screenshots arrive in bursts, not at a steady rate. A product launch, a viral post or a Monday morning batch job multiplies demand in minutes, and a self-hosted browser pool has to be sized, and paid for, at that peak. The [Screenshot API](/screenshot) applies no throttling, serves repeats from a cache whose hits do not count against your quota, and spends your plan only on fresh captures.',
     cta: { label: 'Start with the Screenshot API', href: '/screenshot' }
   },
   problem: {

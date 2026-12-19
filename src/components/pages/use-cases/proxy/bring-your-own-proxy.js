@@ -12,7 +12,7 @@ export const CONTENT = {
   hero: {
     title: 'Run a headless browser through your own proxy server',
     intro:
-      'A headless browser with a custom proxy is what you need when the exit IP is not yours to choose: a residential provider you already pay for, an address a partner has allow-listed, or a compliance rule about where traffic leaves from. Instead of launching and authenticating Chrome per proxy, pass the proxy URL with the request and the managed browser runs the page through it, credentials included.',
+      'Run a headless browser with a custom proxy when the exit IP is not yours to choose: a residential provider you already pay for, an address a partner has allow-listed, or a compliance rule about where traffic leaves from. Pass the proxy URL with the request, credentials included, and the managed browser runs the page through it. No Chrome to launch and authenticate per proxy.',
     cta: { label: 'See how the proxy works', href: '/features/proxy' }
   },
   problem: {

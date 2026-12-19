@@ -9,7 +9,7 @@ export const CONTENT = {
   hero: {
     title: 'Print bot-protected pages to PDF, not the challenge screen',
     intro:
-      'Making a PDF of a Cloudflare-protected page fails in the quietest possible way: the file is generated, it opens, and it contains a one-page “Just a moment” screen. Compliance archives, legal evidence, competitor research and report generators all need the actual page on paper. With any API key, the free one included, the [PDF API](/pdf) reaches the page through its built-in proxy before it prints, with nothing extra in the request.',
+      'Make a PDF of a Cloudflare-protected page, not of its one-page “Just a moment” screen. That failure is quiet: the file is generated, it opens, and the page is missing. Compliance archives, legal evidence, competitor research and report generators all need the actual page on paper. With any API key, the free one included, the [PDF API](/pdf) reaches the page through its built-in proxy before it prints, with nothing extra in the request.',
     cta: { label: 'Start with the PDF API', href: '/pdf' }
   },
   problem: {

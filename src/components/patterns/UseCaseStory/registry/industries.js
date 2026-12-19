@@ -14,7 +14,7 @@ export const INDUSTRIES = [
     },
     h1: 'Web data for e-commerce teams',
     intro:
-      'Price monitoring, assortment tracking and marketplace research all start with the same three questions: what does this product cost, where, and is it in stock. Microlink answers them with [extraction rules](/docs/guides/data-extraction) on product pages, the [Search API](/search) on Google Shopping and a [country-pinned proxy](/features/proxy) for localized prices, all behind one API key.',
+      'Track what a product costs, where, and whether it is in stock: the three questions behind price monitoring, assortment tracking and marketplace research. Microlink answers them with [extraction rules](/docs/guides/data-extraction) on product pages, the [Search API](/search) on Google Shopping and a [country-pinned proxy](/features/proxy) for localized prices, all behind one API key.',
     productHref: '/features/scraping',
     productLabel: 'Start with the Scraping API',
     pipeline: {
@@ -101,7 +101,7 @@ export const INDUSTRIES = [
     },
     h1: 'Web data for SEO and marketing teams',
     intro:
-      'SEO and content teams spend their week on three datasets: where a page ranks, what people search for and how every page looks when it is shared. Microlink covers all three with the [Search API](/search) for Google results and the [Metadata API](/metadata) for titles, descriptions and Open Graph images, behind one API key.',
+      'Track where a page ranks, what people search for and how every page looks when it is shared: the three datasets SEO and content teams spend their week on. Microlink covers all three with the [Search API](/search) for Google results and the [Metadata API](/metadata) for titles, descriptions and Open Graph images, behind one API key.',
     productHref: '/search',
     productLabel: 'Start with the Search API',
     pipeline: {
@@ -187,7 +187,7 @@ export const INDUSTRIES = [
     },
     h1: 'Web data for sales and lead enrichment',
     intro:
-      'A lead is only as useful as what you know about it. Microlink turns a category and a country into a list of businesses with the [Search API](/search), then fills in each company from its own website: links, emails, logo and brand colors through the [Metadata API](/metadata) and [extraction rules](/docs/guides/data-extraction).',
+      'A lead is only as useful as what you know about it. Turn a category and a country into a list of businesses, then fill in each company from its own website. The [Search API](/search) builds the list, and the [Metadata API](/metadata) and [extraction rules](/docs/guides/data-extraction) add links, emails, logo and brand colors.',
     productHref: '/search',
     productLabel: 'Start with the Search API',
     pipeline: {
@@ -268,7 +268,7 @@ export const INDUSTRIES = [
     },
     h1: 'Web access for AI agents and RAG',
     intro:
-      'An agent that cannot read the web answers from stale training data. Microlink gives an AI agent access to live web pages through three tools: [live Google search](/search), [clean Markdown from any URL](/markdown) and a [managed browser](/function) for pages that need interaction. Call them from your own tool definitions, or connect the [MCP server](/integrations) to your AI client.',
+      'Give an AI agent live web pages instead of stale training data. Microlink provides three tools: [live Google search](/search), [clean Markdown from any URL](/markdown) and a [managed browser](/function) for pages that need interaction. Call them from your own tool definitions, or connect the [MCP server](/integrations) to your AI client.',
     productHref: '/integrations',
     productLabel: 'Connect the MCP server',
     pipeline: {

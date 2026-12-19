@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Screenshot a website from another country, as locals see it',
     intro:
-      'To screenshot a website from another country, the request has to come from there. Prices, availability, legal notices and even the language change with the visitor’s location, so ad verification, price monitoring, localization QA and compliance checks all need the regional version of a page. [proxy.location](/docs/api/parameters/proxy/location) routes the capture through a proxy in the country you pick with a two-letter code.',
+      'Screenshot a website from another country as visitors there see it. Prices, availability, legal notices and even the language change with the visitor’s location, so ad verification, price monitoring, localization QA and compliance checks all need the regional version of a page. [proxy.location](/docs/api/parameters/proxy/location) routes the capture through a proxy in the country you pick with a two-letter code.',
     cta: { label: 'Start with the Screenshot API', href: '/screenshot' }
   },
   problem: {

@@ -27,7 +27,7 @@ export const HERO = {
   competitor: 'SerpApi',
   tagline: 'without an hourly ceiling',
   description:
-    'Microlink Search turns a Google query into JSON across ten surfaces, from web to patents. Each search is one request against a monthly quota, with no hourly tier.',
+    'Microlink Search gives apps and AI agents Google results as JSON across ten surfaces, from web to patents. Each search is one request against a monthly quota, with no hourly tier.',
   cta: 'alternative-serpapi:hero',
   ctaLabel: 'Get your free API key',
   secondaryHref: '/docs/guides/search',

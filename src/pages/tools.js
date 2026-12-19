@@ -158,7 +158,8 @@ const ToolsPage = () => (
             maxWidth: layout.large
           })}
         >
-          Explore a handful of things Microlink's API can do for you.
+          Free tools for screenshots, PDFs, Markdown, embeds, videos and more.
+          Each runs on the Microlink API, built for apps and AI agents.
         </Caption>
         <Text
           as='p'

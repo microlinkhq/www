@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Get faster screenshot API responses and smaller files at volume',
     intro:
-      'A fast screenshot API call is mostly a matter of not doing work you will throw away. When you capture thousands of pages for thumbnails, link previews, monitoring or a search index, seconds and kilobytes add up, and most of the cost hides in defaults: metadata you do not read, retina density you do not display, timers that wait longer than needed. Each one is a single [Screenshot API](/screenshot) option away from being switched off.',
+      'Make each screenshot API call fast by not doing work you will throw away. When you capture thousands of pages for thumbnails, link previews, monitoring or a search index, seconds and kilobytes add up, and most of the cost hides in defaults: metadata you do not read, retina density you do not display, timers that wait longer than needed. Each one is a single [Screenshot API](/screenshot) option away from being switched off.',
     cta: { label: 'Start with the Screenshot API', href: '/screenshot' }
   },
   problem: {

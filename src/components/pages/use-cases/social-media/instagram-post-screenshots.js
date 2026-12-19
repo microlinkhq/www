@@ -14,7 +14,7 @@ export const CONTENT = {
   hero: {
     title: 'How to screenshot an Instagram post as an image',
     intro:
-      'To take an Instagram post screenshot from code, add embed/captioned/ to the post URL and send it to the Screenshot API: you get back a hosted PNG with the photo, the like count and the caption, and no login wall. The scope is one public post or Reel per request. Stories, profiles and private posts are out of reach, and a Reel comes back as its cover frame, not as video.',
+      'Take an Instagram post screenshot from code: add embed/captioned/ to the post URL, send it to the Screenshot API, and get back a hosted PNG with the photo, the like count and the caption, and no login wall. The scope is one public post or Reel per request. Stories, profiles and private posts are out of reach, and a Reel comes back as its cover frame, not as video.',
     cta: { label: 'Start with the Screenshot API', href: '/screenshot' }
   },
   problem: {

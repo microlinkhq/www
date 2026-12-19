@@ -137,10 +137,10 @@ const Hero = () => (
         Extract images from any URL and upscale them with AI
       </Heading>
       <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
-        Microlink returns the main image of any URL, along with its dimensions.
-        When that image is too small for where it's going, Magnific upscales it
-        with AI. Both steps run on hosted URLs, so nothing gets downloaded or
-        re-uploaded in between.
+        Get the main image of a URL with its dimensions from Microlink, and let
+        Magnific upscale it with AI when it is too small for where it is going.
+        Both steps run on hosted URLs, so nothing gets downloaded or re-uploaded
+        in between.
       </Text>
       <Box css={theme({ pt: [3, 3, 4, 4] })}>
         <ArrowLink

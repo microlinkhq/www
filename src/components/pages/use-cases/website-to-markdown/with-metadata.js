@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Convert a URL to Markdown with metadata frontmatter',
     intro:
-      'URL to Markdown with metadata means every converted page arrives with its title, author and date attached, not just its text. A Markdown body without them is hard to index and harder to cite, which hurts RAG loaders, static site importers, note apps and research archives alike. The Markdown API can prepend the page’s normalized metadata as YAML frontmatter, so each document describes itself.',
+      'Convert a URL to Markdown with metadata, so every page arrives with its title, author and date attached, not just its text. A Markdown body without them is hard to index and harder to cite, which hurts RAG loaders, static site importers, note apps and research archives alike. The Markdown API can prepend the page’s normalized metadata as YAML frontmatter, so each document describes itself.',
     cta: { label: 'Start with the Markdown API', href: '/markdown' }
   },
   problem: {

@@ -19,7 +19,7 @@ export const CONTENT = {
   hero: {
     title: 'Run Puppeteer as a service, with no Chrome to install or scale',
     intro:
-      'Puppeteer as a service means you keep writing Puppeteer and stop running Chrome. Scrapers that need clicks, QA checks, data pulls from interactive pages and one-off automations all need a browser only for the seconds the script runs. With [Browser Functions](/function) you send the function with a URL and get its return value back.',
+      'Keep writing Puppeteer and stop running Chrome: that is Puppeteer as a service. Scrapers that need clicks, QA checks, data pulls from interactive pages and one-off automations all need a browser only for the seconds the script runs. With [Browser Functions](/function) you send the function with a URL and get its return value back.',
     cta: { label: 'Start with Browser Functions', href: '/function' }
   },
   problem: {

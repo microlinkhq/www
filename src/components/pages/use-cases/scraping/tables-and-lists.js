@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Scrape an HTML table to JSON, one object per row',
     intro:
-      'To scrape an HTML table to JSON you want rows as objects and columns as named keys, not a flat list of cell strings. Rankings, pricing tables, sports results, directories and search result pages all repeat the same block over and over. With the [Scraping API](/features/scraping) you describe one row once and get the whole table back as an array.',
+      'Scrape an HTML table to JSON with rows as objects and columns as named keys, not a flat list of cell strings. Rankings, pricing tables, sports results, directories and search result pages all repeat the same block over and over. With the [Scraping API](/features/scraping) you describe one row once and get the whole table back as an array.',
     cta: { label: 'Start with the Scraping API', href: '/features/scraping' }
   },
   problem: {

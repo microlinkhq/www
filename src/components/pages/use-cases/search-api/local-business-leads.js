@@ -10,7 +10,7 @@ export const CONTENT = {
   hero: {
     title: 'Build local business lead lists with a Google Maps scraper API',
     intro:
-      'A Google Maps scraper API turns a category and a city into a lead list: “dentists in lyon” returns the businesses Google Maps shows, with address, phone, website, rating, opening hours and a Google Place ID. Sales teams, agencies and local marketplaces all need that list fresh and structured. The [Search API](/search) returns it as JSON, and the same SDK finds the contact emails on each website.',
+      'Turn a category and a city into a lead list with a Google Maps scraper API: “dentists in lyon” returns the businesses Google Maps shows, with address, phone, website, rating, opening hours and a Google Place ID. Sales teams, agencies and local marketplaces all need that list fresh and structured. The [Search API](/search) returns it as JSON, and the same SDK finds the contact emails on each website.',
     cta: {
       label: 'Start with the Search API',
       href: '/search'

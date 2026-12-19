@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Screenshot pages behind a login without scripting the sign-in',
     intro:
-      'To screenshot pages behind a login, the browser has to carry a session, and that session has to stay out of any URL. Dashboards for client reports, invoices for billing emails, admin panels for audits and staging sites behind basic auth all live behind authentication. The [Screenshot API](/screenshot) forwards headers on the request itself, so the page loads as your logged-in user.',
+      'Screenshot pages behind a login with a browser that carries your session, and keep that session out of any URL. Dashboards for client reports, invoices for billing emails, admin panels for audits and staging sites behind basic auth all live behind authentication. The [Screenshot API](/screenshot) forwards headers on the request itself, so the page loads as your logged-in user.',
     cta: { label: 'Start with the Screenshot API', href: '/screenshot' }
   },
   problem: {

@@ -13,7 +13,7 @@ export const CONTENT = {
   hero: {
     title: 'Scrape LinkedIn profile data: experience, education and activity',
     intro:
-      'This LinkedIn profile scraper takes the URL of one public profile and returns the name, headline, location and follower count as JSON, and the experience, education, articles and recent activity as Markdown. It reads what LinkedIn shows to a visitor who is not signed in, one profile per request. It does not search for people, it returns no email or phone number, it cannot list connections, and private profiles stay out of reach.',
+      'Send the URL of one public profile to this LinkedIn profile scraper and get the name, headline, location and follower count as JSON, and the experience, education, articles and recent activity as Markdown. It reads what LinkedIn shows to a visitor who is not signed in, one profile per request. It does not search for people, it returns no email or phone number, it cannot list connections, and private profiles stay out of reach.',
     cta: { label: 'Start with the Metadata API', href: '/metadata' }
   },
   problem: {

@@ -1140,8 +1140,8 @@ const Hero = () => (
         maxWidth: layout.large
       })}
     >
-      Use our free online tool to turn any URL into a high-fidelity PDF
-      document.
+      Paste a URL and get the page as a PDF, rendered in a real browser. Free,
+      no login, on the same PDF API apps and AI agents call.
     </Caption>
   </Flex>
 )

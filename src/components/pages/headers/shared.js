@@ -14,7 +14,7 @@ export const HERO = {
   title: 'Custom HTTP Headers',
   tag: 'PRO',
   description:
-    'Secrets stay out of URLs. Pass headers on the HTTP layer, and any x-api-header-* is forwarded to the target fetch. Cookies and tokens never touch the query string.'
+    'Reach pages behind a login without putting secrets in the URL. Pass cookies and tokens as x-api-header-* headers, and Microlink forwards them to the target fetch.'
 }
 
 export const OVERVIEW = {

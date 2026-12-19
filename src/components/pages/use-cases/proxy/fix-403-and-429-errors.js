@@ -10,7 +10,7 @@ export const CONTENT = {
   hero: {
     title: 'Fix 403 Forbidden and 429 Too Many Requests in your scraper',
     intro:
-      'Scraping 403 Forbidden and 429 Too Many Requests errors look like the same problem, but they rarely have the same cause or the same fix. One is an antibot wall judging your IP and fingerprint, one is a site throttling repeat traffic, and one can be your own scraping quota. This page sorts them by where they come from, so you stop retrying the wrong way and your scraper only waits when waiting actually helps.',
+      'Fix scraping 403 Forbidden and 429 Too Many Requests errors by finding where each one comes from. They look like the same problem, but they rarely have the same cause or the same fix: one is an antibot wall judging your IP and fingerprint, one is a site throttling repeat traffic, and one can be your own scraping quota. Sort them first, so you stop retrying the wrong way and your scraper only waits when waiting actually helps.',
     cta: { label: 'See how the proxy works', href: '/features/proxy' }
   },
   problem: {

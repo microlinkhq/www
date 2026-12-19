@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Fetch localized metadata as a visitor in another country sees it',
     intro:
-      'Localized metadata is what a visitor in a given country actually sees: the translated title, the local currency, the regional availability. A preview generated from a US datacenter shows the US version to everyone. Pin the Metadata API request to the visitor’s country and language and the response matches their view, which is what price monitors, travel and retail aggregators and international newsletters need.',
+      'Get localized metadata that matches what a visitor in a given country sees: the translated title, the local currency, the regional availability. A preview generated from a US datacenter shows the US version to everyone. Pin the Metadata API request to the visitor’s country and language and the response matches their view, which is what price monitors, travel and retail aggregators and international newsletters need.',
     cta: { label: 'Start with the Metadata API', href: '/metadata' }
   },
   problem: {

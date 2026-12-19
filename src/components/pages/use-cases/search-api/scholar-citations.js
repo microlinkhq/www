@@ -10,7 +10,7 @@ export const CONTENT = {
   hero: {
     title: 'Automate literature reviews with a Google Scholar API',
     intro:
-      'A Google Scholar API turns a literature search into data: each paper comes back with its title, publication year, citation count and a direct PDF link when one exists. Research teams, R&D groups, grant writers and research agents all start a review the same way, and all lose hours copying results by hand. The [Search API](/search) returns Scholar results as JSON you can sort, filter and read.',
+      'Turn a literature search into data with a Google Scholar API: each paper comes back with its title, publication year, citation count and a direct PDF link when one exists. Research teams, R&D groups, grant writers and research agents all start a review the same way, and all lose hours copying results by hand. The [Search API](/search) returns Scholar results as JSON you can sort, filter and read.',
     cta: {
       label: 'Start with the Search API',
       href: '/search'

@@ -14,7 +14,7 @@ export const HERO = {
   title: 'Proxy Resolution',
   tag: 'PRO',
   description:
-    'No proxy list to manage. With any API key, the free one included, Microlink can retry blocked page HTML requests through proxy tiers up to residential IPs.'
+    "When a site blocks a page's HTML, Microlink can retry the request through proxy tiers up to residential IPs. Any API key works, the free one included. No proxy list to manage."
 }
 
 export const OVERVIEW = {

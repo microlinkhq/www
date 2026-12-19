@@ -1048,9 +1048,8 @@ const Hero = () => (
         maxWidth: '100%'
       })}
     >
-      Paste a URL list to batch convert up to 25 web pages into PDF documents.
-      <br />
-      Download your results instantly as a ZIP file.
+      Paste up to 25 URLs to batch convert them to PDF, and download every file
+      in one ZIP.
     </Caption>
   </Flex>
 )

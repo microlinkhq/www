@@ -13,7 +13,7 @@ export const CONTENT = {
   hero: {
     title: 'Scrape Instagram posts and Reels from a URL',
     intro:
-      'This Instagram scraper is one API call: send the URL of a public post or Reel and get its author, date, caption, like count, comment count and image back as JSON. The scope is one post per request, starting from its URL. It does not search, list a profile grid or read comment threads, so it fits link previews, content pipelines and agents that already hold the link.',
+      'Point this Instagram scraper at a public post or Reel and get its author, date, caption, like count, comment count and image back as JSON, in one API call. The scope is one post per request, starting from its URL. It does not search, list a profile grid or read comment threads, so it fits link previews, content pipelines and agents that already hold the link.',
     cta: { label: 'Start with the Metadata API', href: '/metadata' }
   },
   problem: {

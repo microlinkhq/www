@@ -15,7 +15,7 @@ export const CONTENT = {
   hero: {
     title: 'Scrape Instagram profile data: followers, posts and avatar',
     intro:
-      'This Instagram profile scraper is one API call: send the URL of a public profile and get its name, follower count, following count, post count and avatar back as JSON. The scope is one public profile per request, read from its URL. It does not list the posts of the profile, the bio or the followers themselves, so it fits dashboards, lead enrichment and agents that need the headline numbers of an account they already know.',
+      'Send a public profile URL to this Instagram profile scraper and get its name, follower count, following count, post count and avatar back as JSON, in one API call. The scope is one public profile per request, read from its URL. It does not list the posts of the profile, the bio or the followers themselves, so it fits dashboards, lead enrichment and agents that need the headline numbers of an account they already know.',
     cta: { label: 'Start with the Metadata API', href: '/metadata' }
   },
   problem: {

@@ -8,7 +8,7 @@ export const CONTENT = {
   hero: {
     title: 'Get YouTube video transcripts as Markdown',
     intro:
-      'A YouTube transcript API call is the same Markdown request you use for web pages: point it at a video URL and the caption transcript comes back as Markdown. Talks, tutorials, podcasts and interviews carry knowledge that never reaches a search index because it is spoken, not written. As text, it is ready for summaries, embeddings, show notes and study guides.',
+      'Get a YouTube transcript with the same Markdown request you use for web pages: point it at a video URL and the caption transcript comes back as Markdown. Talks, tutorials, podcasts and interviews carry knowledge that never reaches a search index because it is spoken, not written. As text, it is ready for summaries, embeddings, show notes and study guides.',
     cta: { label: 'Start with the Markdown API', href: '/markdown' }
   },
   problem: {
