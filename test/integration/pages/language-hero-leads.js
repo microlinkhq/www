@@ -2,7 +2,14 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { expect, test } from 'vitest'
 
-const read = file => fs.readFileSync(file, 'utf8').replace(/\s+/g, ' ')
+import { MAX_LENGTH, MIN_LENGTH } from '../../utils/meta-description'
+
+const read = file => fs.readFileSync(file, 'utf8')
+
+const metaDescription = file => {
+  const match = read(file).match(/description:\s*'([^']+)'/)
+  return match ? match[1] : ''
+}
 
 const LANG_CONFIG_ROOT = 'src/components/pages'
 
@@ -147,6 +154,15 @@ test.each(PDF_LANG_CONFIGS)('%s promises a public URL, not any URL', file => {
   expect(source).toMatch(/public URL/)
   expect(source).not.toMatch(ANY_URL)
 })
+
+test.each(PDF_LANG_CONFIGS)(
+  '%s meta description stays within 70 to 160 characters',
+  file => {
+    const description = metaDescription(file)
+    expect(description.length).toBeGreaterThanOrEqual(MIN_LENGTH)
+    expect(description.length).toBeLessThanOrEqual(MAX_LENGTH)
+  }
+)
 
 test('the public URL check names every casing it rejects', () => {
   expect(ANY_URL_CASES).toEqual(['any URL', 'Any URL', 'ANY URL'])
