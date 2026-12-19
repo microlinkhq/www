@@ -1,13 +1,19 @@
 import React from 'react'
+import { ServerStyleSheet } from 'styled-components'
 import { describe, expect, test, vi } from 'vitest'
 
 import IntegrationsPage, { Head } from '../../../../src/pages/integrations'
+import { Hero } from '../../../../src/components/pages/integrations/hero'
 import { Clients } from '../../../../src/components/pages/integrations/clients'
 import { DEVELOPER_TOOLS } from '../../../../src/components/pages/integrations/developer-tools'
 import { AGENT_CLIENTS } from '../../../../src/helpers/agent-clients'
 import { headingsOf } from '../../../utils/headings'
 import { renderMarkup } from '../../../utils/render-markup'
 
+vi.mock('components/patterns/Caption/Caption', async importOriginal => {
+  const { compileCssProp } = await import('../../../utils/compile-css-prop')
+  return compileCssProp(await importOriginal())
+})
 vi.mock('components/patterns/Layout', () => ({
   default: ({ children }) => children
 }))
@@ -45,6 +51,27 @@ const cardHrefs = markup =>
     .map(([, href]) => href)
 
 const absolute = href => `${SITE_ORIGIN}${href}`
+
+const heroLineRules = () => {
+  const sheet = new ServerStyleSheet()
+  const html = renderMarkup(sheet.collectStyles(<Hero />))
+  const css = sheet.getStyleTags()
+  sheet.seal()
+  const at = html.indexOf('>The MCP connector')
+  const start = html.lastIndexOf('<h2', at)
+  const tag = html.slice(start, html.indexOf('>', start))
+  return tag
+    .match(/class="([^"]+)"/)[1]
+    .split(' ')
+    .flatMap(name =>
+      [
+        ...css.matchAll(
+          new RegExp(`\\.${name}(?![\\w-])([^{]*)\\{([^}]*)\\}`, 'g')
+        )
+      ].map(match => match[2])
+    )
+    .join(' ')
+}
 
 const visibleText = markup =>
   markup
@@ -86,16 +113,20 @@ describe('integrations hub page', () => {
     expect(visibleText(pageMarkup())).not.toMatch(/n8n|Zapier/)
   })
 
-  test('the title and the h1 carry the MCP connector keyword', () => {
+  test('the title and the hero line carry the MCP connector keyword', () => {
     expect(metaProps().title).toMatch(/^MCP Connector /)
-    const h1 = headingsOf(pageMarkup()).find(({ level }) => level === 1)
-    expect(h1.text).toMatch(/MCP connector/)
+    const headings = headingsOf(pageMarkup())
+    const h1Index = headings.findIndex(({ level }) => level === 1)
+    const heroLine = headings[h1Index + 1]
+    expect(heroLine.level).toBe(2)
+    expect(heroLine.text).toMatch(/\bMCP connector\b/)
+    expect(heroLineRules()).toMatch(/text-wrap:\s*balance/)
   })
 
   test('the sections run from hero to FAQ in order', () => {
     const titles = headingsOf(pageMarkup()).map(({ text }) => text)
     const order = [
-      'The MCP connector for the live web',
+      'Connect your agent to the web',
       'MCP connectors for Claude, ChatGPT and other AI apps',
       'Bring the web to any AI agent',
       '100 use cases for the Microlink MCP connector',

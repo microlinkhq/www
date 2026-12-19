@@ -18,7 +18,7 @@ const VideoPlayer = ({ file, poster, title }) => (
     as='video'
     controls
     playsInline
-    preload='metadata'
+    preload={poster ? 'none' : 'metadata'}
     src={file.url}
     poster={poster}
     aria-label={title || 'Video file'}
@@ -63,7 +63,7 @@ const AudioPlayer = ({ file, artwork, title }) => (
     <Box
       as='audio'
       controls
-      preload='metadata'
+      preload='none'
       src={file.url}
       aria-label={title || 'Audio file'}
       css={theme({

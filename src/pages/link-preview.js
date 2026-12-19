@@ -180,10 +180,9 @@ const Hero = function Hero ({
               textAlign: ['center', 'center', 'center', 'left']
             })}
           >
-            One HTTPS call returns normalized metadata for any URL: title,
-            description, image, logo, brand palette. Build Slack-style unfurls,
-            Discord previews, iMessage cards, or your own custom layout,
-            entirely in your own markup.
+            The link preview API for apps and AI agents. Any URL returned as
+            title, description, image, logo and brand palette, for your own
+            markup.
           </Caption>
 
           <Flex

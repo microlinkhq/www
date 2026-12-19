@@ -20,7 +20,7 @@ export const TIMINGS_ACCENT = progressiveBand('grape')
 export const HERO = {
   title: 'Media extraction API for developers',
   description:
-    'Find the playable video or audio behind any URL. Microlink resolves the direct file, its dimensions, duration and type, so you can embed, transcribe or process it without scraping player markup.',
+    'The media extraction API for apps and AI agents. Find the playable video or audio behind a URL, returned with its dimensions, duration and type.',
   cta: 'media:hero',
   secondaryHref: '/docs/api/parameters/video'
 }
