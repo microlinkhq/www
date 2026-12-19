@@ -13,7 +13,11 @@ import { CallToAction } from 'components/pages/screenshot/cta'
 import { Hero } from 'components/pages/screenshot/hero'
 import { Playground } from 'components/pages/screenshot/playground'
 import { ProductPricing } from 'components/patterns/ProductStory/pricing'
-import { ProductInformation } from 'components/pages/screenshot/product-information'
+import {
+  ProductInformation,
+  getFaqQuestions
+} from 'components/pages/screenshot/product-information'
+import toPlainText from 'components/patterns/Faq/to-plain-text'
 import { UseCases } from 'components/pages/screenshot/use-cases'
 import { HERO_LAYOUT, Subhead } from 'components/pages/screenshot/shared'
 import { Timings } from 'components/pages/screenshot/timings'
@@ -75,56 +79,72 @@ export const Head = () => (
     description='Capture pixel-perfect website screenshots with one API call. Free to start. Sub-second responses, full headless browser control, device emulation & ad-blocking.'
     structured={{
       '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      '@id': 'https://microlink.io/screenshot',
-      name: 'Microlink Screenshot API',
-      description:
-        'A developer-first API to capture pixel-perfect website screenshots programmatically. Sub-second cached responses, full Headless Chrome control, device emulation, and ad-blocking across a global edge network.',
-      url: 'https://microlink.io/screenshot',
-      applicationCategory: ['DeveloperApplication', 'WebAPI'],
-      operatingSystem: 'Web, Platform-Agnostic',
-      provider: {
-        '@type': 'Organization',
-        '@id': 'https://microlink.io/about',
-        name: 'Microlink',
-        url: 'https://microlink.io'
-      },
-      isPartOf: {
-        '@type': 'WebSite',
-        '@id': 'https://microlink.io',
-        url: 'https://microlink.io',
-        name: 'Microlink'
-      },
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-        description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day and proxy, headers and ttl. Pro plans scale for high concurrency.`
-      },
-      keywords:
-        'screenshot API, website screenshot, URL to image, headless chrome, website capture, web screenshot, puppeteer API',
-      interactionStatistic: {
-        '@type': 'InteractionCounter',
-        interactionType: {
-          '@type': 'https://schema.org/LikeAction'
-        },
-        userInteractionCount: getRepoStars(REPOS[0]),
-        interactionService: {
-          '@type': 'WebSite',
-          name: 'GitHub',
-          url: 'https://github.com/microlinkhq/browserless'
-        }
-      },
-      about: [
+      '@graph': [
         {
-          '@type': 'Thing',
-          name: 'Application Programming Interface',
-          sameAs: 'https://en.wikipedia.org/wiki/API'
+          '@type': 'SoftwareApplication',
+          '@id': 'https://microlink.io/screenshot',
+          name: 'Microlink Screenshot API',
+          description:
+            'A developer-first API to capture pixel-perfect website screenshots programmatically. Sub-second cached responses, full Headless Chrome control, device emulation, and ad-blocking across a global edge network.',
+          url: 'https://microlink.io/screenshot',
+          applicationCategory: ['DeveloperApplication', 'WebAPI'],
+          operatingSystem: 'Web, Platform-Agnostic',
+          provider: {
+            '@type': 'Organization',
+            '@id': 'https://microlink.io/about',
+            name: 'Microlink',
+            url: 'https://microlink.io'
+          },
+          isPartOf: {
+            '@type': 'WebSite',
+            '@id': 'https://microlink.io',
+            url: 'https://microlink.io',
+            name: 'Microlink'
+          },
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'USD',
+            description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day and proxy, headers and ttl. Pro plans scale for high concurrency.`
+          },
+          keywords:
+            'screenshot API, website screenshot, URL to image, headless chrome, website capture, web screenshot, puppeteer API',
+          interactionStatistic: {
+            '@type': 'InteractionCounter',
+            interactionType: {
+              '@type': 'https://schema.org/LikeAction'
+            },
+            userInteractionCount: getRepoStars(REPOS[0]),
+            interactionService: {
+              '@type': 'WebSite',
+              name: 'GitHub',
+              url: 'https://github.com/microlinkhq/browserless'
+            }
+          },
+          about: [
+            {
+              '@type': 'Thing',
+              name: 'Application Programming Interface',
+              sameAs: 'https://en.wikipedia.org/wiki/API'
+            },
+            {
+              '@type': 'Thing',
+              name: 'Headless browser',
+              sameAs: 'https://en.wikipedia.org/wiki/Headless_browser'
+            }
+          ]
         },
         {
-          '@type': 'Thing',
-          name: 'Headless browser',
-          sameAs: 'https://en.wikipedia.org/wiki/Headless_browser'
+          '@type': 'FAQPage',
+          '@id': 'https://microlink.io/screenshot#faq',
+          mainEntity: getFaqQuestions().map(({ question, answer }) => ({
+            '@type': 'Question',
+            name: question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: toPlainText(answer)
+            }
+          }))
         }
       ]
     }}
