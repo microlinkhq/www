@@ -1,0 +1,25 @@
+# Project dependencies
+# https://www.npmjs.org/doc/misc/npm-faq.html#should-i-check-my-node_modules-folder-into-git
+node_modules
+.cache/
+# Build directory
+public/
+.DS_Store
+yarn-error.log
+*.log
+.env
+.envrc
+static/data/
+data/*.json
+data/skills-content/
+data/skills-repo/
+!data/healthcheck.json
+!data/git-timestamps-modified.json
+!data/git-timestamps-created.json
+static/logo.svg
+.vercel
+src/components/pages/editor/monaco-dts.js
+static/user-agents.json
+pnpm-lock.yaml
+.background-lab/*
+!.background-lab/.gitkeep
