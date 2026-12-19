@@ -5,6 +5,7 @@ import {
   readdirSync,
   rmSync,
   statSync,
+  utimesSync,
   writeFileSync
 } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -718,6 +719,76 @@ describe('upsertSkillsRepository', () => {
     )
   })
 
+  test('steals an upsert lock whose pid is zero', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    writeUpsertLock(repoDir, 0)
+
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: FIRST_ISO
+    })
+  })
+
+  test('waits while an upsert lock is owned by pid 1', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    writeUpsertLock(repoDir, 1)
+
+    const pending = upsertSkillsRepository(repoDir, fileUrl(origin))
+    await new Promise(resolve => setTimeout(resolve, 200))
+    expect(
+      statSync(path.join(repoDir, '.git'), { throwIfNoEntry: false })
+    ).toBe(undefined)
+    rmSync(upsertLockDir(repoDir), { recursive: true, force: true })
+    await pending
+
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: FIRST_ISO
+    })
+  })
+
+  test('waits while an upsert lock has no pid yet', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    writeUpsertLock(repoDir)
+
+    const pending = upsertSkillsRepository(repoDir, fileUrl(origin))
+    await new Promise(resolve => setTimeout(resolve, 200))
+    expect(
+      statSync(path.join(repoDir, '.git'), { throwIfNoEntry: false })
+    ).toBe(undefined)
+    rmSync(upsertLockDir(repoDir), { recursive: true, force: true })
+    await pending
+
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: FIRST_ISO
+    })
+  })
+
+  test('steals an upsert lock with no pid after the timeout', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    writeUpsertLock(repoDir)
+    const stale = new Date(Date.now() - 31000)
+    utimesSync(upsertLockDir(repoDir), stale, stale)
+
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: FIRST_ISO
+    })
+  })
+
   test('fails when a live process holds the upsert lock past the timeout', async () => {
     const origin = createOrigin()
     addSkill(origin, 'optimo', 'v1', FIRST)
@@ -744,6 +815,30 @@ describe('upsertSkillsRepository', () => {
       date: FIRST_ISO,
       modified: FIRST_ISO
     })
+  })
+
+  test('finishes the upsert when the lock pid file disappears', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    writeFileSync(path.join(origin, 'payload.bin'), 'x'.repeat(8 * 1024 * 1024))
+    commitAll(origin, 'payload', FIRST)
+    const repoDir = cloneDestination()
+    const pending = upsertSkillsRepository(repoDir, fileUrl(origin))
+    const pidPath = path.join(upsertLockDir(repoDir), 'pid')
+    const started = Date.now()
+    while (!statSync(pidPath, { throwIfNoEntry: false })) {
+      if (Date.now() - started > 5000) { throw new Error('upsert lock pid missing') }
+      await new Promise(resolve => setTimeout(resolve, 10))
+    }
+    rmSync(pidPath)
+
+    await pending
+
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: FIRST_ISO
+    })
+    rmSync(upsertLockDir(repoDir), { recursive: true, force: true })
   })
 
   test('releases the upsert lock after a successful clone', async () => {
