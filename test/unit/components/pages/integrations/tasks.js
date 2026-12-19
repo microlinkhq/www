@@ -87,10 +87,17 @@ describe('integrations use case list', () => {
     expect(css).toContain('min-width:0')
     const guide = css.slice(css.indexOf('display:flex;flex:none'))
     expect(guide).toContain('width:32px;height:32px;opacity:0')
-    expect(guide).toContain('li:hover>')
+    const guideLink = guide.match(
+      /\.([A-Za-z0-9_-]+)\{[^}]*width:32px;height:32px;opacity:0/
+    )
+    expect(guide).toContain(`li:hover>.${guideLink[1]},`)
     expect(guide).toContain(':focus-visible{opacity:1;}')
     expect(guide).toContain(':focus-visible{outline:none;box-shadow:0003px')
-    expect(guide).toContain('width:44px;height:44px;opacity:1')
+    const touch = guide.indexOf('@media(hover:none)')
+    expect(touch).toBeGreaterThan(-1)
+    expect(guide.slice(touch, touch + 90)).toContain(
+      'width:44px;height:44px;opacity:1'
+    )
     const hover = css.indexOf('@media(hover:none)')
     expect(css.slice(hover, hover + 80)).toContain('opacity:1')
   })
