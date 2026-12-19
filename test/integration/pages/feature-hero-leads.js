@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { expect, test } from 'vitest'
 
-const read = file => fs.readFileSync(file, 'utf8').replace(/\s+/g, ' ')
+const read = file => fs.readFileSync(file, 'utf8')
 
 const templateSlot = name => `\${${name}}`
 
@@ -10,8 +10,7 @@ const FEATURES_PAGES_DIR = 'src/pages/features'
 
 const featureSharedFiles = () =>
   fs
-    .readdirSync(FEATURES_PAGES_DIR)
-    .filter(file => file.endsWith('.js'))
+    .globSync('*.js', { cwd: FEATURES_PAGES_DIR })
     .map(file => {
       const slug = file === 'index.js' ? 'features' : path.basename(file, '.js')
       return `src/components/pages/${slug}/shared.js`

@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import { expect, test } from 'vitest'
 
 const JSX_ENTITIES = [
-  [/\}\r?\n\s*/g, '}'],
+  [/\}\n\s*/g, '}'],
   [/&nbsp;/g, ' '],
   [/&times;/g, '×']
 ]
