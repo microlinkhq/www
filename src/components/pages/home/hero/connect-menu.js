@@ -294,6 +294,7 @@ export const ConnectMenu = () => {
           id={POPOVER_ID}
           role='dialog'
           aria-label='Connect Microlink to your agent'
+          onMouseDown={keepFocus}
         >
           <MenuItems copied={copied} copy={copy} />
         </Popover>

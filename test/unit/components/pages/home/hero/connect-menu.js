@@ -244,6 +244,18 @@ describe('hero connect menu', () => {
     expect(prevented).toBe(true)
   })
 
+  test('a press inside the open menu keeps focus too, so an iPhone tap reaches the link before the menu closes', () => {
+    const menu = fs.readFileSync(
+      path.join(
+        process.cwd(),
+        'src/components/pages/home/hero/connect-menu.js'
+      ),
+      'utf8'
+    )
+    const popover = menu.match(/<Popover\s[^>]*>/)[0]
+    expect(popover).toContain('onMouseDown={keepFocus}')
+  })
+
   test('clicking the trigger of an open menu closes it and returns focus to the trigger', () => {
     const calls = []
     const handlers = {
