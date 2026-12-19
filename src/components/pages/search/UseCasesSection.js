@@ -10,7 +10,8 @@ const UseCasesSection = () => (
     vertical='search-api'
     title={
       <Subhead css={theme({ width: '100%', textAlign: 'left' })}>
-        One search job, one recipe.
+        One search job, <br />
+        one recipe.
       </Subhead>
     }
     caption='News monitoring, Google Shopping prices, Maps leads, rank tracking, Scholar and live search for LLMs. Each use case shows the query options and the code to run.'
