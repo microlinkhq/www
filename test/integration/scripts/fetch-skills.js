@@ -521,6 +521,31 @@ describe('upsertSkillsRepository', () => {
     })
   })
 
+  test('ignores the upsert lock directory', () => {
+    expect(() =>
+      execFileSync('git', [
+        'check-ignore',
+        '-q',
+        'data/skills-repo.upsert-lock'
+      ])
+    ).not.toThrow()
+  })
+
+  test('replaces a stale upsert lock left by a dead process', async () => {
+    const origin = createOrigin()
+    addSkill(origin, 'optimo', 'v1', FIRST)
+    const repoDir = cloneDestination()
+    mkdirSync(`${repoDir}.upsert-lock`)
+    writeFileSync(path.join(`${repoDir}.upsert-lock`, 'pid'), '999999')
+
+    await upsertSkillsRepository(repoDir, fileUrl(origin))
+
+    expect(await getSkillDates('optimo', repoDir)).toEqual({
+      date: FIRST_ISO,
+      modified: FIRST_ISO
+    })
+  })
+
   test('lets two overlapping upserts finish on the same clone', async () => {
     const origin = createOrigin()
     addSkill(origin, 'oldname', SIMILAR_BODY, FIRST)

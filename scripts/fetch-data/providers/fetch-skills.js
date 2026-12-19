@@ -137,6 +137,7 @@ const PROMISOR_PACK_SUFFIX = '.promisor'
 const UPSERT_LOCK_SUFFIX = '.upsert-lock'
 const UPSERT_LOCK_RETRY_MS = 25
 const UPSERT_LOCK_TIMEOUT_MS = 30000
+const UPSERT_LOCK_PID_FILE = 'pid'
 
 const readGitConfig = async (repoDir, key, flags = []) => {
   try {
@@ -176,6 +177,36 @@ const hasGitDirectory = repoDir => {
 const hasReusableClone = async repoDir =>
   hasGitDirectory(repoDir) && !(await isPartialClone(repoDir))
 
+const lockHasPid = async lockDir => {
+  try {
+    await readFile(path.join(lockDir, UPSERT_LOCK_PID_FILE), 'utf8')
+    return true
+  } catch (error) {
+    if (error.code === 'ENOENT') return false
+    throw error
+  }
+}
+
+const lockOwnerIsAlive = async lockDir => {
+  let pidText
+  try {
+    pidText = await readFile(path.join(lockDir, UPSERT_LOCK_PID_FILE), 'utf8')
+  } catch (error) {
+    if (error.code === 'ENOENT') return true
+    throw error
+  }
+  const pid = Number(pidText.trim())
+  if (!Number.isInteger(pid) || pid <= 0) return false
+  try {
+    process.kill(pid, 0)
+    return true
+  } catch (error) {
+    if (error.code === 'ESRCH') return false
+    if (error.code === 'EPERM') return true
+    throw error
+  }
+}
+
 const acquireUpsertLock = async repoDir => {
   const lockDir = `${repoDir}${UPSERT_LOCK_SUFFIX}`
   await mkdir(path.dirname(repoDir), { recursive: true })
@@ -183,10 +214,24 @@ const acquireUpsertLock = async repoDir => {
   for (;;) {
     try {
       await mkdir(lockDir)
+      await writeFile(
+        path.join(lockDir, UPSERT_LOCK_PID_FILE),
+        String(process.pid)
+      )
       return lockDir
     } catch (error) {
       if (error.code !== 'EEXIST') throw error
-      if (Date.now() - started > UPSERT_LOCK_TIMEOUT_MS) throw error
+      if (!(await lockOwnerIsAlive(lockDir))) {
+        await rm(lockDir, { recursive: true, force: true })
+        continue
+      }
+      if (Date.now() - started > UPSERT_LOCK_TIMEOUT_MS) {
+        if (!(await lockHasPid(lockDir))) {
+          await rm(lockDir, { recursive: true, force: true })
+          continue
+        }
+        throw error
+      }
       await delay(UPSERT_LOCK_RETRY_MS)
     }
   }
