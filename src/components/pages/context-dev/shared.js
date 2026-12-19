@@ -20,64 +20,47 @@ const PAGES_PER_PRICE_UNIT = 1000
 
 export const SCRAPE_CREDITS = 1
 export const BRAND_CREDITS = 10
-export const STYLEGUIDE_CREDITS = 10
 export const JSON_EXTRACTION_CREDITS = 5
 export const ENRICH_PERSON_CREDITS = 20
 export const BUNDLE_CREDITS = SCRAPE_CREDITS + BRAND_CREDITS
 
 export const FREE_CREDITS_PER_MONTH = 1000
 export const FREE_CONCURRENT_REQUESTS = 2
-export const FREE_REQUESTS_PER_MINUTE = 10
 export const MAX_BATCH_URLS = 100000
 
-const DEVELOPER_PLAN = {
-  name: 'Developer',
-  price: 20,
-  credits: 10000,
-  overagePerBlock: 3,
-  concurrency: 10
+const EXTRA_CREDITS_PRICE = 2
+
+const STARTER_PLAN = {
+  name: 'Starter',
+  price: 30,
+  credits: 20000,
+  concurrency: 60
 }
 const PRO_PLAN = {
   name: 'Pro',
   price: 90,
   credits: 100000,
-  overagePerBlock: 2,
   concurrency: 100
 }
 const GROWTH_PLAN = {
   name: 'Growth',
-  price: 300,
+  price: 350,
   credits: 500000,
-  overagePerBlock: 1.5,
   concurrency: 250
 }
 const SCALE_PLAN = {
   name: 'Scale',
-  price: 500,
+  price: 650,
   credits: 1000000,
-  overagePerBlock: 1,
-  concurrency: 500
-}
-const SCALE_2_5M_PLAN = {
-  name: 'Scale 2.5M',
-  price: 950,
-  credits: 2500000,
-  overagePerBlock: 0.75,
-  concurrency: 500
+  concurrency: 400
 }
 
-const PAID_PLANS = [
-  DEVELOPER_PLAN,
-  PRO_PLAN,
-  GROWTH_PLAN,
-  SCALE_PLAN,
-  SCALE_2_5M_PLAN
-]
+const PAID_PLANS = [STARTER_PLAN, PRO_PLAN, GROWTH_PLAN, SCALE_PLAN]
 
 const monthlyCost = (plan, credits) =>
   plan.price +
   Math.ceil(Math.max(0, credits - plan.credits) / CREDITS_PER_OVERAGE_BLOCK) *
-    plan.overagePerBlock
+    EXTRA_CREDITS_PRICE
 
 const cheapestPlanFor = credits =>
   PAID_PLANS.map(plan => ({ plan, cost: monthlyCost(plan, credits) })).reduce(
@@ -89,8 +72,12 @@ const pricePerThousandPages = plan =>
 
 const formatDollars = amount => `$${formatNumber(Math.round(amount))}`
 
-const formatPrice = amount =>
-  Number.isInteger(amount) ? `$${amount}` : `$${amount.toFixed(2)}`
+export const formatPlanCost = ({ plan, cost }) =>
+  cost > plan.price
+    ? `${plan.name} at ${formatDollars(
+      plan.price
+    )} plus overage, ${formatDollars(cost)}/month`
+    : `${plan.name} at ${formatDollars(cost)}/month`
 
 const MICROLINK_VOLUME = DEFAULT_PLAN.reqsPerMonthTotal
 const VOLUME_LABEL = formatNumber(MICROLINK_VOLUME)
@@ -109,16 +96,16 @@ const FREE_REQUESTS_PER_YEAR = formatNumber(
 )
 
 export const PRO_PER_THOUSAND = pricePerThousandPages(PRO_PLAN)
-export const LOWEST_PER_THOUSAND = pricePerThousandPages(SCALE_2_5M_PLAN)
+export const LOWEST_PER_THOUSAND = pricePerThousandPages(SCALE_PLAN)
 export const PLAN_CONCURRENCY = {
-  developer: DEVELOPER_PLAN.concurrency,
+  starter: STARTER_PLAN.concurrency,
   pro: PRO_PLAN.concurrency,
   scale: SCALE_PLAN.concurrency
 }
 export const FREE_CREDITS_LABEL = formatNumber(FREE_CREDITS_PER_MONTH)
 export const MAX_BATCH_URLS_LABEL = formatNumber(MAX_BATCH_URLS)
 
-const CHECKED_AT = '2026-11-18'
+const CHECKED_AT = '2026-12-19'
 
 export const MICROLINK_CARD_FACTS = [
   'Metadata, logo, brand image, and palette in the standard\u00a0response',
@@ -134,7 +121,7 @@ export const CONTEXT_DEV_CARD_FACTS = [
   missing('Two API calls per\u00a0URL')
 ]
 
-export const CONTEXT_DEV_CARD_FOOTNOTE = `Free: ${FREE_CREDITS_LABEL}\u00a0credits/month, ${FREE_REQUESTS_PER_MINUTE}\u00a0requests/minute.`
+export const CONTEXT_DEV_CARD_FOOTNOTE = `Free: ${FREE_CREDITS_LABEL}\u00a0credits/month, ${FREE_CONCURRENT_REQUESTS}\u00a0concurrent requests.`
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 
 export const PRICE_COMPARISON = {
@@ -147,9 +134,9 @@ export const PRICE_COMPARISON = {
   caption: `Microlink bills requests: ${VOLUME_LABEL} for $${
     MICROLINK_PLAN.price
   }\u00a0per\u00a0month. Context.dev\u00a0${
-    DEVELOPER_PLAN.name
-  } bills credits: ${formatNumber(DEVELOPER_PLAN.credits)} for $${
-    DEVELOPER_PLAN.price
+    STARTER_PLAN.name
+  } bills credits: ${formatNumber(STARTER_PLAN.credits)} for $${
+    STARTER_PLAN.price
   }\u00a0per\u00a0month, and each endpoint has its own credit\u00a0price.`,
   microlink: {
     cta: 'alternative-context-dev:pricing',
@@ -161,23 +148,21 @@ export const PRICE_COMPARISON = {
     ]
   },
   competitor: {
-    name: `Context.dev ${DEVELOPER_PLAN.name}`,
-    price: DEVELOPER_PLAN.price,
-    quota: DEVELOPER_PLAN.credits,
+    name: `Context.dev ${STARTER_PLAN.name}`,
+    price: STARTER_PLAN.price,
+    quota: STARTER_PLAN.credits,
     unit: 'credits',
     items: [
       `Free plan: ${FREE_CREDITS_LABEL}\u00a0credits/month`,
-      `${formatPrice(DEVELOPER_PLAN.overagePerBlock)} per ${formatNumber(
+      `$${EXTRA_CREDITS_PRICE} per ${formatNumber(
         CREDITS_PER_OVERAGE_BLOCK
       )} extra\u00a0credits`,
-      `${DEVELOPER_PLAN.concurrency} concurrent requests on this\u00a0tier`,
+      `${STARTER_PLAN.concurrency} concurrent requests on this\u00a0tier`,
       `Scrape: ${SCRAPE_CREDITS}\u00a0credit for markdown, metadata, and\u00a0screenshot`,
-      `Brand ${BRAND_CREDITS}, Styleguide ${STYLEGUIDE_CREDITS}, JSON ${JSON_EXTRACTION_CREDITS}, Enrich Person ${ENRICH_PERSON_CREDITS}\u00a0credits`,
+      `Brand ${BRAND_CREDITS}, JSON ${JSON_EXTRACTION_CREDITS}, Enrich Person ${ENRICH_PERSON_CREDITS}\u00a0credits`,
       `${VOLUME_LABEL} URLs with brand data need ${formatNumber(
         BUNDLE_VOLUME
-      )} credits: ${BUNDLE.plan.name} at $${
-        BUNDLE.plan.price
-      } plus overage, ${formatDollars(BUNDLE.cost)}/month`
+      )} credits: ${formatPlanCost(BUNDLE)}`
     ],
     source: 'https://www.context.dev/pricing',
     checkedAt: CHECKED_AT
@@ -222,19 +207,15 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does Microlink pricing compare to Context.dev credits?',
-    text: `Context.dev prices a menu: a scrape is ${SCRAPE_CREDITS} credit (markdown, metadata, and a screenshot can share that call), JSON extraction is ${JSON_EXTRACTION_CREDITS}, Retrieve Brand ${BRAND_CREDITS}, Extract Styleguide ${STYLEGUIDE_CREDITS}, Enrich Person ${ENRICH_PERSON_CREDITS}. Plans run from $${
-      DEVELOPER_PLAN.price
-    }/month for ${formatNumber(DEVELOPER_PLAN.credits)} credits to $${
-      SCALE_2_5M_PLAN.price
+    text: `Context.dev prices a menu: a scrape is ${SCRAPE_CREDITS} credit (markdown, metadata, and a screenshot can share that call), JSON extraction is ${JSON_EXTRACTION_CREDITS}, Retrieve Brand ${BRAND_CREDITS}, Enrich Person ${ENRICH_PERSON_CREDITS}. Plans run from $${
+      STARTER_PLAN.price
+    }/month for ${formatNumber(STARTER_PLAN.credits)} credits to $${
+      SCALE_PLAN.price
     }/month for ${formatNumber(
-      SCALE_2_5M_PLAN.credits
-    )}, with overage from ${formatPrice(
-      DEVELOPER_PLAN.overagePerBlock
-    )} down to ${formatPrice(
-      SCALE_2_5M_PLAN.overagePerBlock
-    )} per ${formatNumber(CREDITS_PER_OVERAGE_BLOCK)} credits and ${
-      DEVELOPER_PLAN.concurrency
-    } to ${
+      SCALE_PLAN.credits
+    )}, with extra credits at $${EXTRA_CREDITS_PRICE} per ${formatNumber(
+      CREDITS_PER_OVERAGE_BLOCK
+    )} and ${STARTER_PLAN.concurrency} to ${
       SCALE_PLAN.concurrency
     } concurrent requests depending on plan. Microlink prices requests: $${
       MICROLINK_PLAN.price
@@ -242,17 +223,15 @@ export const FAQ_ITEMS = [
       PRO_PLAN.name
     } is $${PRO_PER_THOUSAND} per 1,000 pages at ${formatNumber(
       PRO_PLAN.credits
-    )} pages a month. At ${VOLUME_LABEL} scrape-only pages, the cheapest Context.dev plan is ${
-      SCRAPE_ONLY.plan.name
-    } at ${formatDollars(SCRAPE_ONLY.cost)}/month against Microlink’s $${
+    )} pages a month. At ${VOLUME_LABEL} scrape-only pages, the cheapest Context.dev plan is ${formatPlanCost(
+      SCRAPE_ONLY
+    )} against Microlink’s $${
       MICROLINK_PLAN.price
     }. Once brand data joins each URL, each one costs ${BUNDLE_CREDITS} credits across two calls, ${formatNumber(
       BUNDLE_VOLUME
-    )} credits per month, and the ${
-      BUNDLE.plan.name
-    } plan plus overage comes to about ${formatDollars(
-      BUNDLE.cost
-    )}/month against Microlink’s\u00a0$${MICROLINK_PLAN.price}.`
+    )} credits per month: ${formatPlanCost(BUNDLE)} against Microlink’s\u00a0$${
+      MICROLINK_PLAN.price
+    }.`
   },
   {
     question: 'Can Microlink extract logos and brand assets like Context.dev?',
@@ -305,7 +284,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Do free credits expire on Context.dev and Microlink?',
-    text: `Neither free tier is one-time. Context.dev grants ${FREE_CREDITS_LABEL} credits every month, with ${FREE_CONCURRENT_REQUESTS} concurrent requests and a cap of ${FREE_REQUESTS_PER_MINUTE} requests per minute. Microlink’s free plan is ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card: about ${FREE_REQUESTS_PER_MONTH} per month, ${FREE_REQUESTS_PER_YEAR} per year, proxy included. Context.dev’s monthly grant is larger. Microlink’s daily reset means a busy afternoon never locks you out until next\u00a0month.`
+    text: `Neither free tier is one-time. Context.dev grants ${FREE_CREDITS_LABEL} credits every month, with ${FREE_CONCURRENT_REQUESTS} concurrent requests. Microlink’s free plan is ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card: about ${FREE_REQUESTS_PER_MONTH} per month, ${FREE_REQUESTS_PER_YEAR} per year, proxy included. Context.dev’s monthly grant is larger. Microlink’s daily reset means a busy afternoon never locks you out until next\u00a0month.`
   },
   {
     question: 'How do I migrate from Context.dev to Microlink?',
@@ -387,13 +366,13 @@ const COMPARISON_DATA = [
     feature: 'Free tier that\u00a0renews',
     microlink: true,
     contextdev: true,
-    note: `Microlink’s free plan is ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card. Context.dev renews ${FREE_CREDITS_LABEL} credits every month, capped at ${FREE_REQUESTS_PER_MINUTE}\u00a0requests/minute.`
+    note: `Microlink’s free plan is ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card. Context.dev renews ${FREE_CREDITS_LABEL} credits every month, with ${FREE_CONCURRENT_REQUESTS}\u00a0concurrent requests.`
   },
   {
     feature: 'Rate\u00a0limit',
     microlink: 'No rate limit on paid\u00a0plans',
-    contextdev: `${PLAN_CONCURRENCY.developer} to ${PLAN_CONCURRENCY.scale}\u00a0concurrent`,
-    note: `Context.dev caps concurrent requests by plan: ${PLAN_CONCURRENCY.developer} on Developer, ${PLAN_CONCURRENCY.pro} on Pro, up to ${PLAN_CONCURRENCY.scale} on\u00a0Scale.`
+    contextdev: `${PLAN_CONCURRENCY.starter} to ${PLAN_CONCURRENCY.scale}\u00a0concurrent`,
+    note: `Context.dev caps concurrent requests by plan: ${PLAN_CONCURRENCY.starter} on Starter, ${PLAN_CONCURRENCY.pro} on Pro, up to ${PLAN_CONCURRENCY.scale} on\u00a0Scale.`
   },
   {
     feature: 'PDF generation (URL →\u00a0PDF)',
@@ -459,8 +438,7 @@ const WHY_SWITCH_ITEMS = [
         On Context.dev, each answer has a price tag: a scrape{' '}
         <b>{SCRAPE_CREDITS}</b> credit, JSON extraction{' '}
         <b>{JSON_EXTRACTION_CREDITS}</b>, Retrieve Brand <b>{BRAND_CREDITS}</b>,
-        Extract Styleguide {STYLEGUIDE_CREDITS}, Enrich Person{' '}
-        {ENRICH_PERSON_CREDITS}. Microlink returns{' '}
+        Enrich Person {ENRICH_PERSON_CREDITS}. Microlink returns{' '}
         <b>
           metadata, logo, brand image, markdown, and a screenshot from the same
           request
@@ -491,9 +469,8 @@ const WHY_SWITCH_ITEMS = [
     description: (
       <>
         Context.dev grants <b>{FREE_CREDITS_LABEL} free credits per month</b>,
-        capped at {FREE_CONCURRENT_REQUESTS} concurrent and{' '}
-        {FREE_REQUESTS_PER_MINUTE}&nbsp;requests/minute: spend them early and
-        you wait for next month. Microlink’s free plan is{' '}
+        capped at {FREE_CONCURRENT_REQUESTS} concurrent&nbsp;requests: spend
+        them early and you wait for next month. Microlink’s free plan is{' '}
         <b>{FREE_PLAN_REQUESTS_PER_DAY} requests/day</b>, renews daily, no
         credit card, with proxy, headers and&nbsp;ttl.
       </>
@@ -519,8 +496,8 @@ const WHY_SWITCH_ITEMS = [
       <>
         Context.dev caps concurrent requests by the plan you pay for:{' '}
         <b>
-          {PLAN_CONCURRENCY.developer} on Developer, {PLAN_CONCURRENCY.pro} on
-          Pro, up to {PLAN_CONCURRENCY.scale} on Scale
+          {PLAN_CONCURRENCY.starter} on Starter, {PLAN_CONCURRENCY.pro} on Pro,
+          up to {PLAN_CONCURRENCY.scale} on Scale
         </b>
         . Microlink has <b>no rate limit on paid plans</b>: your monthly quota
         spends at whatever rate your pipeline&nbsp;needs.

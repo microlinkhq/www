@@ -22,7 +22,7 @@ const LLM_FORMAT_SURCHARGE = 4
 const LLM_FORMAT_CREDITS = 1 + LLM_FORMAT_SURCHARGE
 const LLM_FORMAT_SHARE = 0.3
 const DAYS_PER_MONTH = 30
-const CHECKED_AT = '2026-11-18'
+const CHECKED_AT = '2026-12-19'
 
 export const MICROLINK_CARD_FACTS = [
   'Markdown, metadata, logo, and screenshot from the same\u00a0call',
@@ -104,7 +104,7 @@ export const PRICE_COMPARISON = {
       )} pages, ${LLM_FORMAT_PERCENT}% as JSON: ${formatNumber(
         MIXED_CREDITS
       )}\u00a0credits, the\u00a0$${GROWTH_PRICE}\u00a0tier`,
-      missing('Credits don’t roll over; 403 and 404 pages still\u00a0bill')
+      missing('Unused credits don’t roll\u00a0over')
     ],
     source: 'https://www.firecrawl.dev/pricing',
     checkedAt: CHECKED_AT
@@ -382,9 +382,8 @@ const WHY_SWITCH_ITEMS = [
         Firecrawl’s credit menu multiplies: JSON, question, and highlights
         formats add <b>4 credits per page</b>, PDFs add 1 per PDF page, search
         costs 2 per 10 results, and interaction 2 to 7 per browser&#8209;minute.
-        A page that answers 403 or 404 <b>still bills a credit</b>, and below
-        Scale unused credits expire monthly. On Microlink, a request is a
-        request: one flat price, whatever it&nbsp;returns.
+        Below Scale, <b>unused credits expire monthly</b>. On Microlink, a
+        request is a request: one flat price, whatever it&nbsp;returns.
       </>
     )
   },
