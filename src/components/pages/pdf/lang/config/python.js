@@ -18,7 +18,7 @@ const python = {
   meta: {
     title: 'Python HTML to PDF API without wkhtmltopdf',
     description:
-      'Convert any URL to a pixel-perfect PDF in Python with one HTTP request. No wkhtmltopdf, no headless Chrome. Works with Django, Flask and FastAPI.',
+      'Convert any public URL to a pixel-perfect PDF in Python with one HTTP request. No wkhtmltopdf, no headless Chrome. Works with Django, Flask and FastAPI.',
     image: OG_IMAGE,
     structured: [
       {
@@ -95,7 +95,7 @@ const python = {
         '@id': `${PAGE_URL}#howto`,
         name: 'How to convert a URL to PDF in Python',
         description:
-          'Convert any URL into a PDF document in Python with one HTTP request to the Microlink API in three steps.',
+          'Convert any public URL into a PDF document in Python with one HTTP request to the Microlink API in three steps.',
         tool: [
           { '@type': 'HowToTool', name: 'Python' },
           { '@type': 'HowToTool', name: 'requests' }
@@ -149,7 +149,7 @@ const python = {
       </>
     ),
     caption:
-      'No SDK and no browser binaries. The Microlink REST API turns any URL into a hosted PDF with a single HTTP GET. Here it is with the popular requests package; the standard library works too.',
+      'No SDK and no browser binaries. The Microlink REST API turns any public URL into a hosted PDF with a single HTTP GET. Here it is with the popular requests package; the standard library works too.',
     steps: [
       {
         title: 'Install requests',
@@ -158,7 +158,7 @@ const python = {
         code: { language: 'bash', source: 'pip install requests' }
       },
       {
-        title: 'Convert any URL',
+        title: 'Convert any public URL',
         description:
           'Point it at a page, ask for a PDF, and read the hosted document URL back from the JSON response.',
         code: {

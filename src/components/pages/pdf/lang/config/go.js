@@ -89,7 +89,7 @@ const go = {
   meta: {
     title: 'Golang HTML to PDF API without chromedp',
     description:
-      'Convert any URL to a pixel-perfect PDF in Go with one HTTP request. No chromedp, no Chrome binary to install. Works with net/http, Gin, Echo and Chi.',
+      'Convert any public URL to a pixel-perfect PDF in Go with one HTTP request. No chromedp, no Chrome binary to install. Works with net/http, Gin, Echo and Chi.',
     image: OG_IMAGE,
     structured: [
       {
@@ -166,7 +166,7 @@ const go = {
         '@id': `${PAGE_URL}#howto`,
         name: 'How to convert a URL to PDF in Go',
         description:
-          'Convert any URL into a PDF document in Go with one HTTP request to the Microlink API in three steps.',
+          'Convert any public URL into a PDF document in Go with one HTTP request to the Microlink API in three steps.',
         tool: [
           { '@type': 'HowToTool', name: 'Go' },
           { '@type': 'HowToTool', name: 'net/http' }
@@ -220,7 +220,7 @@ const go = {
       </>
     ),
     caption:
-      'No SDK and no browser binaries. The Microlink REST API turns any URL into a hosted PDF with a single HTTP GET. Everything below is standard library, built on net/http, net/url and encoding/json.',
+      'No SDK and no browser binaries. The Microlink REST API turns any public URL into a hosted PDF with a single HTTP GET. Everything below is standard library, built on net/http, net/url and encoding/json.',
     steps: [
       {
         title: 'Start a module',
@@ -229,7 +229,7 @@ const go = {
         code: { language: 'bash', source: 'go mod init example.com/pdf' }
       },
       {
-        title: 'Convert any URL',
+        title: 'Convert any public URL',
         description:
           'Point it at a page, ask for a PDF, and decode the hosted document URL from the JSON response. A shared http.Client carries the timeout and the context cancels the wait with the caller. This helper is reused everywhere below.',
         code: {

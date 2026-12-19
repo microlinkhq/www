@@ -133,3 +133,13 @@ test.each(LEADS)(
     expect(read(file)).toContain(lead)
   }
 )
+
+const PDF_LANG_CONFIGS = LEADS.map(([file]) => file).filter(file =>
+  file.includes('/pdf/lang/config/')
+)
+
+test.each(PDF_LANG_CONFIGS)('%s promises a public URL, not any URL', file => {
+  const source = read(file)
+  expect(source).toMatch(/public URL/)
+  expect(source).not.toMatch(/any URL/i)
+})

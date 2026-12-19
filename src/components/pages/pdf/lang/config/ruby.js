@@ -60,7 +60,7 @@ const ruby = {
   meta: {
     title: 'Ruby HTML to PDF API without wkhtmltopdf',
     description:
-      'Convert any URL to a pixel-perfect PDF in Ruby with one HTTP request. No wkhtmltopdf, no wicked_pdf. Works with Rails, Sinatra and Sidekiq.',
+      'Convert any public URL to a pixel-perfect PDF in Ruby with one HTTP request. No wkhtmltopdf, no wicked_pdf. Works with Rails, Sinatra and Sidekiq.',
     image: OG_IMAGE,
     structured: [
       {
@@ -137,7 +137,7 @@ const ruby = {
         '@id': `${PAGE_URL}#howto`,
         name: 'How to convert a URL to PDF in Ruby',
         description:
-          'Convert any URL into a PDF document in Ruby with one HTTP request to the Microlink API in three steps.',
+          'Convert any public URL into a PDF document in Ruby with one HTTP request to the Microlink API in three steps.',
         tool: [
           { '@type': 'HowToTool', name: 'Ruby' },
           { '@type': 'HowToTool', name: 'net/http' }
@@ -191,7 +191,7 @@ const ruby = {
       </>
     ),
     caption:
-      'No gem and no browser binaries. The Microlink REST API turns any URL into a hosted PDF with a single HTTP GET. Everything below is standard library, built on net/http, uri and json.',
+      'No gem and no browser binaries. The Microlink REST API turns any public URL into a hosted PDF with a single HTTP GET. Everything below is standard library, built on net/http, uri and json.',
     steps: [
       {
         title: 'Skip the Gemfile',
@@ -205,7 +205,7 @@ const ruby = {
         }
       },
       {
-        title: 'Convert any URL',
+        title: 'Convert any public URL',
         description:
           'Point it at a page, ask for a PDF, and read the hosted document URL out of the JSON response. Net::HTTP.start carries the timeouts and keeps the connection open for the request. This module is reused everywhere below.',
         code: {

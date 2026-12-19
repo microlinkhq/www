@@ -18,7 +18,7 @@ const php = {
   meta: {
     title: 'PHP HTML to PDF API without dompdf or mPDF',
     description:
-      'Convert any URL to a pixel-perfect PDF in PHP with one HTTP request. No dompdf, no wkhtmltopdf. Works with Laravel, Symfony and WordPress.',
+      'Convert any public URL to a pixel-perfect PDF in PHP with one HTTP request. No dompdf, no wkhtmltopdf. Works with Laravel, Symfony and WordPress.',
     image: OG_IMAGE,
     structured: [
       {
@@ -95,7 +95,7 @@ const php = {
         '@id': `${PAGE_URL}#howto`,
         name: 'How to convert a URL to PDF in PHP',
         description:
-          'Convert any URL into a PDF document in PHP with one HTTP request to the Microlink API in three steps.',
+          'Convert any public URL into a PDF document in PHP with one HTTP request to the Microlink API in three steps.',
         tool: [
           { '@type': 'HowToTool', name: 'PHP' },
           { '@type': 'HowToTool', name: 'cURL' }
@@ -149,10 +149,10 @@ const php = {
       </>
     ),
     caption:
-      'No Composer package and no rendering library. The Microlink REST API turns any URL into a hosted PDF with a single HTTP GET. Here it is with file_get_contents and the cURL extension that ship with PHP.',
+      'No Composer package and no rendering library. The Microlink REST API turns any public URL into a hosted PDF with a single HTTP GET. Here it is with file_get_contents and the cURL extension that ship with PHP.',
     steps: [
       {
-        title: 'Convert any URL',
+        title: 'Convert any public URL',
         description:
           'A one-liner with file_get_contents. No Composer package to add. Point it at a page and read the hosted document URL from the JSON response.',
         code: {
