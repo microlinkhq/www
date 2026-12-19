@@ -10,7 +10,7 @@ export const readSharedState = () => {
   if (!q || !q.trim()) return null
   const product = params.get(SHARE_PRODUCT_KEY)
   const key = product === 'logo' ? 'brand' : product
-  return { q, product: key && PRODUCTS[key] ? key : null }
+  return { q, product: Object.hasOwn(PRODUCTS, key) ? key : null }
 }
 
 export const writeSharedState = (text, vertical) => {

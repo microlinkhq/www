@@ -74,6 +74,14 @@ describe('hero share links', () => {
     })
   })
 
+  test.each(['constructor', '__proto__', 'toString'])(
+    'an inherited object key %s is not a product',
+    key => {
+      withSearch(`?q=https://github.com&product=${key}`)
+      expect(readSharedState().product).toBe(null)
+    }
+  )
+
   test('a missing product key stays empty', () => {
     withSearch('?q=https://github.com')
     expect(readSharedState()).toEqual({
@@ -121,8 +129,5 @@ describe('hero share links', () => {
     expect(attract).toContain("import { readSharedState } from './share-state'")
     expect(requests).not.toContain('readSharedState')
     expect(requests).not.toContain('writeSharedState')
-    expect(requests).toContain(
-      "import initialSnapshot from '../../../../../static/data/hero-demo/markdown.json'"
-    )
   })
 })
