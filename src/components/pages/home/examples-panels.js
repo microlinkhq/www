@@ -103,8 +103,8 @@ console.log(text)
 console.log({ logo, colors, typography })
 // → {
 //   logo: { icon: { url: 'https://…' }, … },
-//   colors: { primary: '#635bff', … },
-//   typography: { fonts: [{ name: 'Söhne', … }], … }
+//   colors: { primary: '#533AFD', … },
+//   typography: { fonts: [{ family: 'sohne-var', … }], … }
 // }`)
   },
   {
