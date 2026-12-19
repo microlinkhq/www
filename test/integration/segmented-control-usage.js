@@ -15,12 +15,16 @@ const nodesOf = node =>
     ? [node, ...Object.values(node).flat().flatMap(nodesOf)]
     : []
 
+const isSetAttribute = node =>
+  node.type === 'CallExpression' &&
+  (node.callee.property ?? node.callee).name === 'setAttribute'
+
 const pressedValueOf = node => {
   if (node.type === 'JSXAttribute' && node.name.name === PRESSED) {
     return node.value
   }
   if (node.type === 'Property' && node.key.value === PRESSED) return node.value
-  if (node.type === 'CallExpression' && node.arguments[0]?.value === PRESSED) {
+  if (isSetAttribute(node) && node.arguments[0]?.value === PRESSED) {
     return node.arguments[1]
   }
 }
@@ -90,7 +94,8 @@ describe('segmented control usage', () => {
     ["setAttribute('aria-pressed', on)\nif (a === b) stop()", false],
     ['<Flex aria-pressed={selected != null} />', false],
     ["<Flex data-hint='aria-pressed={a === b}' />", false],
-    ['<Flex aria-pressed={on} onClick={() => set(id, a === b)} />', false]
+    ['<Flex aria-pressed={on} onClick={() => set(id, a === b)} />', false],
+    ["console.log('aria-pressed', value === id)", false]
   ])('%s presses one of many: %s', (source, expected) => {
     expect(drawsOwnSwitcher(source)).toBe(expected)
   })
