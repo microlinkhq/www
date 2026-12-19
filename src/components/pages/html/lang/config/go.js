@@ -129,7 +129,7 @@ const go = {
       </>
     ),
     subtitle:
-      'Get the fully rendered HTML of any URL with one HTTP request in Go. Real Chromium under the hood, none to maintain.',
+      'The rendered HTML API for Go apps and AI agents. Any URL, returned as HTML with one HTTP request. Real Chromium under the hood, none to maintain.',
     demoAlt: 'Go HTML API example',
     primaryCta: { label: 'Get your free API key', cta: 'html-go:primary' },
     secondaryCta: {

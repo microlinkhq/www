@@ -18,7 +18,7 @@ const nodejs = {
   meta: {
     title: 'Node.js HTML to PDF API with microlink.io',
     description:
-      'Convert any URL to a pixel-perfect PDF in Node.js with microlink.io: three lines, no Puppeteer, no Chromium. Works on serverless and edge.',
+      'Convert any public URL to a pixel-perfect PDF in Node.js with microlink.io: three lines, no Puppeteer, no Chromium. Works on serverless and edge.',
     image: OG_IMAGE,
     structured: [
       {
@@ -95,7 +95,7 @@ const nodejs = {
         '@id': `${PAGE_URL}#howto`,
         name: 'How to convert a URL to PDF in Node.js',
         description:
-          'Convert any URL into a PDF document in Node.js with the microlink.io SDK in three steps.',
+          'Convert any public URL into a PDF document in Node.js with the microlink.io SDK in three steps.',
         tool: [
           { '@type': 'HowToTool', name: 'Node.js' },
           { '@type': 'HowToTool', name: 'microlink.io' }
@@ -134,7 +134,7 @@ const nodejs = {
       </>
     ),
     subtitle:
-      'Convert any URL into a pixel-perfect PDF document in three lines of Node.js. No Puppeteer, no Chromium, no servers to maintain.',
+      'The PDF API for Node.js apps and AI agents. Any public URL, returned as a PDF with one HTTP request. No Puppeteer, no Chromium, no servers to maintain.',
     primaryCta: { label: 'Get your free API key', cta: 'pdf-nodejs:primary' },
     secondaryCta: {
       label: 'Read the docs',
@@ -158,7 +158,7 @@ const nodejs = {
         code: { language: 'bash', source: 'npm install microlink.io' }
       },
       {
-        title: 'Convert any URL',
+        title: 'Convert any public URL',
         description:
           'Create the client once and call the pdf method. It resolves to the document itself (url, type and size) with no envelope to unwrap. Both CommonJS (require) and ESM (import) are supported.',
         code: {

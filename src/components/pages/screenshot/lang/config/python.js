@@ -137,7 +137,7 @@ const python = {
       </>
     ),
     subtitle:
-      'Capture pixel-perfect screenshots of any URL with one HTTP request in Python. No Selenium, no headless Chrome, no servers to maintain.',
+      'The screenshot API for Python apps and AI agents. Any URL, captured with one HTTP request. No Selenium, no headless Chrome, no servers to maintain.',
     demoAlt: 'Python website screenshot API example',
     primaryCta: {
       label: 'Get your free API key',

@@ -132,7 +132,7 @@ const php = {
       </>
     ),
     subtitle:
-      'Convert any URL to clean, LLM-ready markdown with one HTTP request in PHP. No headless browser, no readability pipeline, no servers to maintain.',
+      'The Markdown API for PHP apps and AI agents. Web pages, PDFs and Office files, returned as clean Markdown with one HTTP request. No headless browser, no readability pipeline, no servers to maintain.',
     demoAlt: 'PHP URL to markdown API example',
     primaryCta: { label: 'Get your free API key', cta: 'markdown-php:primary' },
     secondaryCta: {

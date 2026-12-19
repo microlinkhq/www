@@ -129,7 +129,7 @@ const go = {
       </>
     ),
     subtitle:
-      'Extract title, description, image and logo from any URL with one HTTP request in Go. No HTML parsing, no tag soup, no browser to maintain.',
+      'The metadata API for Go apps and AI agents. Any URL, returned as title, description, image and logo with one HTTP request. No HTML parsing, no tag soup, no browser to maintain.',
     demoAlt: 'Go website metadata API example',
     primaryCta: { label: 'Get your free API key', cta: 'metadata-go:primary' },
     secondaryCta: {
