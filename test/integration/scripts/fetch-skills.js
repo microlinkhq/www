@@ -711,39 +711,25 @@ describe('upsertSkillsRepository', () => {
     ).rejects.toThrow(/config --bool --get remote\.origin\.promisor/)
   })
 
-  test('replaces a clone marked promisor even without a partial clone filter', async () => {
-    const origin = createOrigin()
-    addSkill(origin, 'optimo', 'v1', FIRST)
-    const repoDir = cloneDestination()
-    await upsertSkillsRepository(repoDir, fileUrl(origin))
-    git(repoDir, ['config', 'remote.origin.promisor', 'true'])
-    git(repoDir, ['config', 'review.marker', 'keep'])
+  test.each(['true', 'yes'])(
+    'replaces a clone whose promisor flag is %s even without a partial clone filter',
+    async spelling => {
+      const origin = createOrigin()
+      addSkill(origin, 'optimo', 'v1', FIRST)
+      const repoDir = cloneDestination()
+      await upsertSkillsRepository(repoDir, fileUrl(origin))
+      git(repoDir, ['config', 'remote.origin.promisor', spelling])
+      git(repoDir, ['config', 'review.marker', 'keep'])
 
-    await upsertSkillsRepository(repoDir, fileUrl(origin))
+      await upsertSkillsRepository(repoDir, fileUrl(origin))
 
-    expect(() => git(repoDir, ['config', '--get', 'review.marker'])).toThrow()
-    expect(await getSkillDates('optimo', repoDir)).toEqual({
-      date: FIRST_ISO,
-      modified: FIRST_ISO
-    })
-  })
-
-  test('replaces a clone whose promisor flag is yes even without a partial clone filter', async () => {
-    const origin = createOrigin()
-    addSkill(origin, 'optimo', 'v1', FIRST)
-    const repoDir = cloneDestination()
-    await upsertSkillsRepository(repoDir, fileUrl(origin))
-    git(repoDir, ['config', 'remote.origin.promisor', 'yes'])
-    git(repoDir, ['config', 'review.marker', 'keep'])
-
-    await upsertSkillsRepository(repoDir, fileUrl(origin))
-
-    expect(() => git(repoDir, ['config', '--get', 'review.marker'])).toThrow()
-    expect(await getSkillDates('optimo', repoDir)).toEqual({
-      date: FIRST_ISO,
-      modified: FIRST_ISO
-    })
-  })
+      expect(() => git(repoDir, ['config', '--get', 'review.marker'])).toThrow()
+      expect(await getSkillDates('optimo', repoDir)).toEqual({
+        date: FIRST_ISO,
+        modified: FIRST_ISO
+      })
+    }
+  )
 
   test('replaces a worktree checkout with a full clone', async () => {
     const origin = createRenamedOrigin()
