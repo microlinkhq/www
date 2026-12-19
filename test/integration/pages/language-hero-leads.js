@@ -7,9 +7,12 @@ import { MAX_LENGTH, MIN_LENGTH } from '../../utils/meta-description'
 const read = file => fs.readFileSync(file, 'utf8')
 
 const metaDescription = file => {
-  const match = read(file).match(/description:\s*'([^']+)'/)
+  const match = read(file).match(/meta:\s*\{[\s\S]*?description:\s*'([^']+)'/)
   return match ? match[1] : ''
 }
+
+const descriptionLengthOk = length =>
+  length >= MIN_LENGTH && length <= MAX_LENGTH
 
 const LANG_CONFIG_ROOT = 'src/components/pages'
 
@@ -145,9 +148,39 @@ const PDF_LANG_CONFIGS = LEADS.map(([file]) => file).filter(file =>
   file.includes('/pdf/lang/config/')
 )
 
-const ANY_URL = /any URL/i
+const ANY_URL = /any\s+URL/i
 
-const ANY_URL_CASES = ['any URL', 'Any URL', 'ANY URL']
+const ANY_URL_CASES = [
+  'any URL',
+  'Any URL',
+  'ANY URL',
+  'any  URL',
+  'any\tURL',
+  'any\nURL'
+]
+
+const PDF_META_DESCRIPTIONS = [
+  [
+    'src/components/pages/pdf/lang/config/go.js',
+    'Convert any public URL to a pixel-perfect PDF in Go with one HTTP request. No chromedp, no Chrome binary to install. Works with net/http, Gin, Echo and Chi.'
+  ],
+  [
+    'src/components/pages/pdf/lang/config/nodejs.js',
+    'Convert any public URL to a pixel-perfect PDF in Node.js with microlink.io: three lines, no Puppeteer, no Chromium. Works on serverless and edge.'
+  ],
+  [
+    'src/components/pages/pdf/lang/config/php.js',
+    'Convert any public URL to a pixel-perfect PDF in PHP with one HTTP request. No dompdf, no wkhtmltopdf. Works with Laravel, Symfony and WordPress.'
+  ],
+  [
+    'src/components/pages/pdf/lang/config/python.js',
+    'Convert any public URL to a pixel-perfect PDF in Python with one HTTP request. No wkhtmltopdf, no headless Chrome. Works with Django, Flask and FastAPI.'
+  ],
+  [
+    'src/components/pages/pdf/lang/config/ruby.js',
+    'Convert any public URL to a pixel-perfect PDF in Ruby with one HTTP request. No wkhtmltopdf, no wicked_pdf. Works with Rails, Sinatra and Sidekiq.'
+  ]
+]
 
 test.each(PDF_LANG_CONFIGS)('%s promises a public URL, not any URL', file => {
   const source = read(file)
@@ -155,17 +188,40 @@ test.each(PDF_LANG_CONFIGS)('%s promises a public URL, not any URL', file => {
   expect(source).not.toMatch(ANY_URL)
 })
 
-test.each(PDF_LANG_CONFIGS)(
-  '%s meta description stays within 70 to 160 characters',
-  file => {
-    const description = metaDescription(file)
-    expect(description.length).toBeGreaterThanOrEqual(MIN_LENGTH)
-    expect(description.length).toBeLessThanOrEqual(MAX_LENGTH)
+test('every PDF language config has a locked meta description', () => {
+  expect(PDF_META_DESCRIPTIONS.map(([file]) => file)).toEqual(PDF_LANG_CONFIGS)
+})
+
+test.each(PDF_META_DESCRIPTIONS)(
+  '%s meta description stays the public URL copy',
+  (file, description) => {
+    expect(metaDescription(file)).toBe(description)
   }
 )
 
-test('the public URL check names every casing it rejects', () => {
-  expect(ANY_URL_CASES).toEqual(['any URL', 'Any URL', 'ANY URL'])
+test.each(PDF_LANG_CONFIGS)(
+  '%s meta description stays within 70 to 160 characters',
+  file => {
+    expect(descriptionLengthOk(metaDescription(file).length)).toBe(true)
+  }
+)
+
+test('the meta description bounds accept 70 and 160 and reject 69 and 161', () => {
+  expect(descriptionLengthOk(MIN_LENGTH)).toBe(true)
+  expect(descriptionLengthOk(MAX_LENGTH)).toBe(true)
+  expect(descriptionLengthOk(MIN_LENGTH - 1)).toBe(false)
+  expect(descriptionLengthOk(MAX_LENGTH + 1)).toBe(false)
+})
+
+test('the public URL check names every shape it rejects', () => {
+  expect(ANY_URL_CASES).toEqual([
+    'any URL',
+    'Any URL',
+    'ANY URL',
+    'any  URL',
+    'any\tURL',
+    'any\nURL'
+  ])
 })
 
 test.each(ANY_URL_CASES)('the public URL check rejects %s', phrase => {
