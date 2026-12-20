@@ -55,7 +55,7 @@ Wording that must stay identical on every page: "No rate limit on paid plans"; a
 - **Speed tables:** neutral. The Microlink time carries its change against the fastest other provider in parentheses, e.g. `6,361 (-50%)`, via `percentDifference`. No pink, no gray for winners or losers.
 - **Text color:** black. Gray (`black60`) only in a block that also sets `fontSize: 0` (14px notes, sources, footnotes). No pink text.
 - **Hero:** "The <competitor> <GradientText>alternative</GradientText>", gradient on "alternative" only. Primary action is `Button` (`as='a'`), secondary is an `ArrowLink`.
-- **Pricing cards:** the Microlink card ends with a single `variant='featured'` button. The product link ("Explore the … API") sits centered under the section caption, never in the card.
+- **Pricing cards:** the Microlink card ends with a single default `Button` (no `variant`; `featured` is for Buy and Generate). The product link ("Explore the … API") sits centered under the section caption, never in the card.
 - **No gradient text inside tables.** No em dashes in copy.
 
 ## Guards

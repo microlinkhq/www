@@ -92,7 +92,7 @@ The typography components own their size. Compose pages from them; do not restyl
 - MUST: Show a pending request with the `loading` prop. It stacks the spinner over the label so the button keeps its size. A button that reports progress in words ("Capturing 3 of 10…") renders that as its label with `disabled`, and does not pass `loading`.
 - NEVER: Override the label's `fontSize`, `fontWeight`, `letterSpacing` or `textTransform` at the call site. A deliberate exception is a named `UPPER_SNAKE_CASE` constant (e.g. the code editor's `COMPACT_BUTTON_FONT_SIZE`).
 - SHOULD: Change a button's corner with `--button-radius`, never `borderRadius`, so the featured shimmer ring follows it.
-- ENFORCED: `test/integration/button-usage.js` fails the build on an unknown variant (also in `styled(Button).attrs`), a `Caps` label, an icon beside a label, or a label typography override. Run `npm test`; fix the call site, do not weaken the test.
+- ENFORCED: `test/integration/button-usage.js` fails the build on an unknown variant (also in `styled(Button).attrs`), a `variant` on a free sign-up button, a `Caps` label, an icon beside a label, or a label typography override. Run `npm test`; fix the call site, do not weaken the test.
 
 ## Interactions
 
