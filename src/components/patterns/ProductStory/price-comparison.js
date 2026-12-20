@@ -268,7 +268,7 @@ const Plan = ({
 
 const MicrolinkAction = ({ cta }) => (
   <Flex css={theme({ width: '100%', flexDirection: 'column' })}>
-    <SignupLink component={Button} as='a' variant='featured' cta={cta}>
+    <SignupLink component={Button} as='a' cta={cta}>
       Get your free API key
     </SignupLink>
   </Flex>

@@ -159,6 +159,14 @@ const typeViolations = sourceMap =>
     )
     .map(({ where }) => where)
 
+const signupVariantViolations = sourceMap =>
+  elementsIn(sourceMap)
+    .filter(
+      ({ name, openingTag }) =>
+        name === 'SignupLink' && /\bvariant\s*=/.test(openingTag)
+    )
+    .map(({ where }) => where)
+
 const report = (violations, fix) =>
   violations.length ? `\n\n${fix}\n  ${violations.join('\n  ')}\n` : undefined
 
@@ -176,6 +184,17 @@ describe('buttons follow the design system', () => {
       report(
         violations,
         `Buttons only come in ${VARIANTS.join(' and ')} (AGENTS.md › Buttons):`
+      )
+    ).toEqual([])
+  })
+
+  test('every free sign-up button looks the same', () => {
+    const violations = signupVariantViolations(sources)
+    expect(
+      violations,
+      report(
+        violations,
+        'A free sign-up button takes no variant; featured is for Buy and Generate (AGENTS.md › Buttons):'
       )
     ).toEqual([])
   })
@@ -256,6 +275,24 @@ describe('button rules accept the real variants and reject the others', () => {
         )
       )
     ).toHaveLength(1)
+  })
+
+  test('a variant is rejected on a sign-up button and allowed on Checkout', () => {
+    expect(
+      signupVariantViolations(
+        fixture(
+          "<SignupLink component={Button} variant='featured'>Go</SignupLink>"
+        )
+      )
+    ).toHaveLength(1)
+    expect(
+      signupVariantViolations(
+        fixture('<SignupLink component={Button}>Go</SignupLink>')
+      )
+    ).toEqual([])
+    expect(
+      signupVariantViolations(fixture("<Checkout variant='featured' />"))
+    ).toEqual([])
   })
 
   test('a Caps label is rejected and a plain label is not', () => {

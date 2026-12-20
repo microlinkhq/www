@@ -83,7 +83,7 @@ The typography components own their size. Compose pages from them; do not restyl
 | Variant | Look | Use |
 | --- | --- | --- |
 | `default` (no prop) | blue fill | every normal action |
-| `featured` | brand pink fill + shimmer on hover | the one conversion action of a view (Buy, Generate). At most one per view |
+| `featured` | brand pink fill + shimmer on hover | paying or a tool's main action (Buy, Generate). At most one per view. Never a free sign-up, which is always `default` |
 
 - MUST: Pass only `variant='featured'` or no variant. There is no outline, black, white or gradient button; those were folded into these two.
 - MUST: A secondary action next to a button is an `ArrowLink` ("Read the docs ›"), not a second button.
