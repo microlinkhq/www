@@ -6,7 +6,13 @@ import { SRC, elementsOf, lineAt, relative, walk } from '../utils/jsx-source'
 const SKIP = /\.stories\.|[\\/]story\.jsx$/
 const VARIANTS = Object.keys(variants.buttons)
 const ALWAYS_BUTTONS = ['Button', 'Checkout', 'SignupButton']
-const SIGNUP_BUTTON_OWNERS = ['SignupButton/index.js', 'Checkout.js']
+const LINK_BUTTON_HOSTS = ['SignupLink', 'DashboardLink']
+const SIGNUP_BUTTON_OWNERS = [
+  'src/components/patterns/SignupButton/index.js',
+  'src/components/patterns/Checkout.js'
+]
+const SIGNUP_DASHBOARD_PATH =
+  /\bdashboardPath\s*=\s*(?:\{\s*(?:SIGNUP_PATH|['"`]\/signup(?:[?#][^'"`]*)?['"`])\s*\}|['"]\/signup(?:[?#][^'"]*)?['"])/
 const TYPO_ASSIGN = () =>
   /(fontSize|fontWeight|letterSpacing|textTransform)\s*[:=]\s*([^,}\n]+)/g
 const NAMED_VALUE = /^\s*\{?\s*[A-Z][A-Z0-9_]+\b/
@@ -66,14 +72,19 @@ const buttonNames = sourceMap => {
 
 const elementsIn = sourceMap => {
   const names = buttonNames(sourceMap)
+  const buttonComponent = new RegExp(
+    `\\bcomponent\\s*=\\s*\\{\\s*(?:${names.join('|')})\\s*\\}`
+  )
   return [...sourceMap].flatMap(([file, src]) => {
     const fromButtons = names.flatMap(name =>
       elementsOf(src, name).map(element => ({ ...element, name }))
     )
-    const fromSignupLinks = elementsOf(src, 'SignupLink')
-      .filter(({ openingTag }) => /component=\{Button\}/.test(openingTag))
-      .map(element => ({ ...element, name: 'SignupLink' }))
-    return [...fromButtons, ...fromSignupLinks].map(element => ({
+    const fromLinkButtons = LINK_BUTTON_HOSTS.flatMap(name =>
+      elementsOf(src, name)
+        .filter(({ openingTag }) => buttonComponent.test(openingTag))
+        .map(element => ({ ...element, name }))
+    )
+    return [...fromButtons, ...fromLinkButtons].map(element => ({
       ...element,
       file,
       src,
@@ -160,12 +171,15 @@ const typeViolations = sourceMap =>
     )
     .map(({ where }) => where)
 
+const isSignupButtonOwner = file =>
+  SIGNUP_BUTTON_OWNERS.includes(relative(file).replaceAll('\\', '/'))
+
 const signupButtonViolations = sourceMap =>
   elementsIn(sourceMap)
     .filter(
-      ({ name, file }) =>
-        name === 'SignupLink' &&
-        !SIGNUP_BUTTON_OWNERS.some(owner => file.endsWith(`/patterns/${owner}`))
+      ({ name, file, openingTag }) =>
+        (name === 'SignupLink' && !isSignupButtonOwner(file)) ||
+        (name === 'DashboardLink' && SIGNUP_DASHBOARD_PATH.test(openingTag))
     )
     .map(({ where }) => where)
 
@@ -264,6 +278,11 @@ describe('button rules accept the real variants and reject the others', () => {
     ).toHaveLength(1)
     expect(
       variantViolations(
+        fixture('<SignupButton variant="nope">Go</SignupButton>')
+      )
+    ).toHaveLength(1)
+    expect(
+      variantViolations(
         fixture('<SignupLink component={Button} variant="nope">Go</SignupLink>')
       )
     ).toHaveLength(1)
@@ -285,6 +304,54 @@ describe('button rules accept the real variants and reject the others', () => {
         fixture('<SignupLink component={Button}>Go</SignupLink>')
       )
     ).toHaveLength(1)
+    expect(
+      signupButtonViolations(
+        fixture('<SignupLink component = { Button }>Go</SignupLink>')
+      )
+    ).toHaveLength(1)
+    expect(
+      signupButtonViolations(
+        fixture(
+          'const CustomButton = styled(Button)``\n<SignupLink component={CustomButton}>Go</SignupLink>'
+        )
+      )
+    ).toHaveLength(1)
+    expect(
+      signupButtonViolations(
+        fixture(
+          '<DashboardLink component={Button} dashboardPath={SIGNUP_PATH}>Go</DashboardLink>'
+        )
+      )
+    ).toHaveLength(1)
+    expect(
+      signupButtonViolations(
+        fixture(
+          "<DashboardLink component={Button} dashboardPath='/signup?plan=free'>Go</DashboardLink>"
+        )
+      )
+    ).toHaveLength(1)
+    expect(
+      signupButtonViolations(
+        new Map([
+          [
+            'src/components/pages/foo/patterns/Checkout.js',
+            '<SignupLink component={Button}>Go</SignupLink>'
+          ]
+        ])
+      )
+    ).toHaveLength(1)
+    expect(
+      signupButtonViolations(
+        fixture(
+          '<DashboardLink component={Button} dashboardPath={PLAYGROUND_PATH}>Go</DashboardLink>'
+        )
+      )
+    ).toEqual([])
+    expect(
+      signupButtonViolations(
+        fixture('<DashboardLink dashboardPath={SIGNUP_PATH}>Go</DashboardLink>')
+      )
+    ).toEqual([])
     expect(
       signupButtonViolations(fixture('<SignupLink>Go</SignupLink>'))
     ).toEqual([])

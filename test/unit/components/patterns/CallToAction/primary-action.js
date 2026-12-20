@@ -1,13 +1,22 @@
 import React from 'react'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { CallToAction } from '../../../../../src/components/patterns/CallToAction'
+import { colors, radii } from '../../../../../src/theme'
 import { renderMarkup } from '../../../../utils/render-markup'
+import { renderStyles } from '../../../../utils/render-styles'
 
 const accountState = vi.hoisted(() => ({ signedIn: false, account: null }))
 
 vi.mock('../../../../../src/components/hook/use-dashboard-account', () => ({
   useDashboardAccount: () => accountState
 }))
+
+vi.mock('components/patterns/SignupButton', async importOriginal => {
+  const actual = await importOriginal()
+  const { compileCssProp } = await import('../../../../utils/compile-css-prop')
+  const { default: SignupButton } = compileCssProp(actual)
+  return { ...actual, SignupButton, default: SignupButton }
+})
 
 const render = props =>
   renderMarkup(<CallToAction cta='home:footer-cta' {...props} />, {
@@ -71,9 +80,15 @@ describe('CallToAction for a signed-in visitor', () => {
   })
 
   test('a signed-out visitor still gets the signup button and facts', () => {
-    const markup = render({ outcome: 'x' })
-    expect(markup).toContain('Get your free API key')
-    expect(markup).toContain('No credit card')
-    expect(markup).not.toContain('Open the playground')
+    const { html, css } = renderStyles(
+      <CallToAction cta='home:footer-cta' outcome='x' />,
+      { url: '/screenshot' }
+    )
+    expect(html).toContain('Get your free API key')
+    expect(html).toContain('No credit card')
+    expect(html).not.toContain('Open the playground')
+    expect(css).toContain(`background:${colors.secondary}`)
+    expect(css).toContain(`--button-radius:${radii[3]}`)
+    expect(css).not.toContain(`border-radius:${radii[3]}`)
   })
 })

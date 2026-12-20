@@ -3,7 +3,7 @@ import { Button } from 'components/elements/Button/Button'
 import { SignupButton } from 'components/patterns/SignupButton'
 import { DashboardLink } from 'components/patterns/SignupLink'
 import { PLAYGROUND_PATH } from 'helpers/dashboard-account'
-import { theme } from 'theme'
+import { radii, theme } from 'theme'
 import { ACTION_LABEL } from './free-key'
 
 const BUTTON_MIN_WIDTH = ['100%', '320px', '320px', '320px']
@@ -14,7 +14,7 @@ const actionCss = theme({
   px: [3, 3, 5, 5],
   py: 3,
   fontSize: [1, 1, 2, 2],
-  borderRadius: 3,
+  '--button-radius': radii[3],
   boxShadow: 2,
   whiteSpace: 'normal'
 })
