@@ -9,6 +9,7 @@ export const SignupButton = props => (
     component={Button}
     as='a'
     forwardedAs={undefined}
+    style={undefined}
     variant='featured'
   />
 )

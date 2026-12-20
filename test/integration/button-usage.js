@@ -11,8 +11,10 @@ const SIGNUP_BUTTON_OWNERS = [
   'src/components/patterns/SignupButton/index.js',
   'src/components/patterns/Checkout.js'
 ]
-const SIGNUP_DASHBOARD_PATH =
-  /\bdashboardPath\s*=\s*\{?\s*(?:SIGNUP_PATH|['"`]\/signup(?:[?#][^'"`]*)?['"`])\s*\}?/
+const SIGNUP_LITERAL = /['"`]\/signup(?:[?#][^'"`]*)?['"`]/.source
+const SIGNUP_DASHBOARD_PATH = new RegExp(
+  `\\bdashboardPath\\s*=\\s*(?:\\{\\s*(?:SIGNUP_PATH|${SIGNUP_LITERAL})\\s*\\}|${SIGNUP_LITERAL})`
+)
 const TYPO_ASSIGN = () =>
   /(fontSize|fontWeight|letterSpacing|textTransform)\s*[:=]\s*([^,}\n]+)/g
 const NAMED_VALUE = /^\s*\{?\s*[A-Z][A-Z0-9_]+\b/
@@ -348,6 +350,20 @@ describe('button rules accept the real variants and reject the others', () => {
       signupButtonViolations(
         fixture(
           "<DashboardLink component={Button} dashboardPath='/signup-pro'>Go</DashboardLink>"
+        )
+      )
+    ).toEqual([])
+    expect(
+      signupButtonViolations(
+        fixture(
+          "<DashboardLink component={Button} dashboardPath={SIGNUP_PATH + '-pro'}>Go</DashboardLink>"
+        )
+      )
+    ).toEqual([])
+    expect(
+      signupButtonViolations(
+        fixture(
+          "<DashboardLink component={Button} dashboardPath={'/signup' + '-pro'}>Go</DashboardLink>"
         )
       )
     ).toEqual([])

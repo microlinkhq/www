@@ -35,4 +35,7 @@ test('a call site cannot override variant, tag, or component', () => {
   expect(withComponent.html).toMatch(/^<a\b/)
   expect(withComponent.html).not.toContain('<span')
   expect(withComponent.css).toContain(`background:${colors.secondary}`)
+
+  const withStyle = render({ style: { background: 'blue' } })
+  expect(withStyle.html).not.toContain('style=')
 })
