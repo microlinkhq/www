@@ -44,9 +44,9 @@ describe('home hero is agent-first', () => {
     ).toBe(false)
   })
 
-  test('the primary CTA is a navigating Start for free Button', () => {
+  test('the primary CTA is the shared Start for free sign-up button', () => {
     expect(actions).toMatch(
-      /<SignupLink\s+component=\{Button\}\s+as='a'\s+cta='home:hero'\s*>\s*Start for free/
+      /<SignupButton\s+cta='home:hero'\s*>\s*Start for free/
     )
   })
 

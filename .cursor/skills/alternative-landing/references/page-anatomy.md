@@ -116,4 +116,4 @@ Do not restyle these at the call site; the shared components and the guard tests
 - Text: black; `black60` only with `fontSize: 0`. No pink text.
 - Hero: "The <competitor> <GradientText>alternative</GradientText>", Button plus ArrowLink.
 - Speed tables: Microlink times carry `(-N%)` against the fastest other provider.
-- Pricing: the Microlink card holds only the default signup button.
+- Pricing: the Microlink card holds only the featured signup button.

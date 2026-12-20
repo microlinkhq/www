@@ -4,13 +4,12 @@ import { Check as CheckIcon, Minus as MinusIcon } from 'lucide-react'
 import { breakpoints, colors, gradient, layout, theme } from 'theme'
 
 import Box from 'components/elements/Box'
-import { Button } from 'components/elements/Button/Button'
 import Flex from 'components/elements/Flex'
 import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 import LucideIcon from 'components/icons/Lucide'
 import ArrowLink from 'components/patterns/ArrowLink'
-import { SignupLink } from 'components/patterns/SignupLink'
+import { SignupButton } from 'components/patterns/SignupButton'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { formatNumber } from 'helpers/format-number'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
@@ -268,9 +267,7 @@ const Plan = ({
 
 const MicrolinkAction = ({ cta }) => (
   <Flex css={theme({ width: '100%', flexDirection: 'column' })}>
-    <SignupLink component={Button} as='a' cta={cta}>
-      Get your free API key
-    </SignupLink>
+    <SignupButton cta={cta}>Get your free API key</SignupButton>
   </Flex>
 )
 

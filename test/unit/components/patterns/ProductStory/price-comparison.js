@@ -189,8 +189,7 @@ describe('ProductPriceComparison', () => {
       /<a[^>]*href="[^"]*signup[^"]*cta=alternative-acme:pricing[^"]*"[^>]*>Get your free API key<\/a>/
     )
     expect(html).not.toMatch(/<button/)
-    expect(css).toContain(`background:${colors.link}`)
-    expect(css).not.toContain(colors.secondary)
+    expect(css).toContain(colors.secondary)
     const [beforeCards, cards] = html.split(/<article/, 2)
     expect(beforeCards).toContain('Explore the Screenshot API')
     expect(cards).not.toContain('Explore the Screenshot API')

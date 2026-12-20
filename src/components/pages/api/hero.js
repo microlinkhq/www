@@ -2,12 +2,11 @@ import React, { useState } from 'react'
 import styled from 'styled-components'
 import { SECTION_VERTICAL_SPACING, layout, theme, shadows } from 'theme'
 
-import { Button } from 'components/elements/Button/Button'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import ArrowLink from 'components/patterns/ArrowLink'
 import List from 'components/patterns/List/List'
-import { SignupLink } from 'components/patterns/SignupLink'
+import { SignupButton } from 'components/patterns/SignupButton'
 import { Eyebrow } from 'components/patterns/FeatureStory'
 import { HeroEditorTabs } from 'components/patterns/MultiCodeEditor/hero-editor-tabs'
 import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
@@ -158,9 +157,7 @@ export const Hero = () => {
                 justifyContent: 'center'
               })}
             >
-              <SignupLink component={Button} as='a' cta={HERO.cta}>
-                {HERO.ctaLabel}
-              </SignupLink>
+              <SignupButton cta={HERO.cta}>{HERO.ctaLabel}</SignupButton>
               <ArrowLink
                 href={HERO.docsHref}
                 css={theme({ fontSize: 1 })}

@@ -144,7 +144,7 @@ import ProBadge from 'components/patterns/ProBadge/ProBadge'
 
 ## Guardrails
 
-- A `<Button>` in a guide follows `AGENTS.md` › Buttons: plain label, no `Caps`, no icon, no variant for normal actions or free sign-ups (`featured` is only for paying or a tool's main action).
+- A `<Button>` in a guide follows `AGENTS.md` › Buttons: plain label, no `Caps`, no icon, no variant unless it is the single conversion action (`featured`).
 - Never wrap markdown link text in code spans: write `[function](…)` with plain link text.
 - Do not mirror the API reference page-for-page.
 - Do not add pages just for symmetry.

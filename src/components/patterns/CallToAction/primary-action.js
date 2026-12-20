@@ -1,6 +1,7 @@
 import React from 'react'
 import { Button } from 'components/elements/Button/Button'
-import { DashboardLink, SignupLink } from 'components/patterns/SignupLink'
+import { SignupButton } from 'components/patterns/SignupButton'
+import { DashboardLink } from 'components/patterns/SignupLink'
 import { PLAYGROUND_PATH } from 'helpers/dashboard-account'
 import { theme } from 'theme'
 import { ACTION_LABEL } from './free-key'
@@ -62,8 +63,8 @@ export const PrimaryAction = ({ action, cta, signedIn }) => {
   }
 
   return (
-    <SignupLink component={Button} forwardedAs='a' cta={cta} css={actionCss}>
+    <SignupButton cta={cta} css={actionCss}>
       {ACTION_LABEL}
-    </SignupLink>
+    </SignupButton>
   )
 }

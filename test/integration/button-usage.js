@@ -5,8 +5,8 @@ import { SRC, elementsOf, lineAt, relative, walk } from '../utils/jsx-source'
 
 const SKIP = /\.stories\.|[\\/]story\.jsx$/
 const VARIANTS = Object.keys(variants.buttons)
-const ALWAYS_BUTTONS = ['Button', 'Checkout', 'ToolbarSignUp']
-const SIGNUP_BUTTONS = new Set(['SignupLink', 'ToolbarSignUp'])
+const ALWAYS_BUTTONS = ['Button', 'Checkout', 'SignupButton']
+const SIGNUP_BUTTON_OWNERS = ['SignupButton/index.js', 'Checkout.js']
 const TYPO_ASSIGN = () =>
   /(fontSize|fontWeight|letterSpacing|textTransform)\s*[:=]\s*([^,}\n]+)/g
 const NAMED_VALUE = /^\s*\{?\s*[A-Z][A-Z0-9_]+\b/
@@ -71,9 +71,7 @@ const elementsIn = sourceMap => {
       elementsOf(src, name).map(element => ({ ...element, name }))
     )
     const fromSignupLinks = elementsOf(src, 'SignupLink')
-      .filter(({ openingTag }) =>
-        /\bcomponent\s*=\s*\{\s*Button\s*\}/.test(openingTag)
-      )
+      .filter(({ openingTag }) => /component=\{Button\}/.test(openingTag))
       .map(element => ({ ...element, name: 'SignupLink' }))
     return [...fromButtons, ...fromSignupLinks].map(element => ({
       ...element,
@@ -162,54 +160,12 @@ const typeViolations = sourceMap =>
     )
     .map(({ where }) => where)
 
-const propNamesOf = openingTag => {
-  const names = []
-  let depth = 0
-  let i = openingTag.search(/[\s/>]/)
-  for (; i < openingTag.length; i++) {
-    const c = openingTag[i]
-    if (c === '/' && openingTag[i + 1] === '/') {
-      const nl = openingTag.indexOf('\n', i + 2)
-      i = nl === -1 ? openingTag.length : nl
-      continue
-    }
-    if (c === '/' && openingTag[i + 1] === '*') {
-      const end = openingTag.indexOf('*/', i + 2)
-      i = end === -1 ? openingTag.length : end + 1
-      continue
-    }
-    if (c === "'" || c === '"' || c === '`') {
-      i++
-      while (i < openingTag.length && openingTag[i] !== c) {
-        if (openingTag[i] === '\\') i++
-        i++
-      }
-      continue
-    }
-    if (c === '{') {
-      depth++
-    } else if (c === '}') {
-      depth--
-    } else if (depth === 0 && /[A-Za-z_$]/.test(c)) {
-      let end = i + 1
-      while (
-        end < openingTag.length &&
-        /[A-Za-z0-9_$-]/.test(openingTag[end])
-      ) {
-        end++
-      }
-      names.push(openingTag.slice(i, end))
-      i = end - 1
-    }
-  }
-  return names
-}
-
-const signupVariantViolations = sourceMap =>
+const signupButtonViolations = sourceMap =>
   elementsIn(sourceMap)
     .filter(
-      ({ name, openingTag }) =>
-        SIGNUP_BUTTONS.has(name) && propNamesOf(openingTag).includes('variant')
+      ({ name, file }) =>
+        name === 'SignupLink' &&
+        !SIGNUP_BUTTON_OWNERS.some(owner => file.endsWith(`/patterns/${owner}`))
     )
     .map(({ where }) => where)
 
@@ -234,13 +190,13 @@ describe('buttons follow the design system', () => {
     ).toEqual([])
   })
 
-  test('every free sign-up button looks the same', () => {
-    const violations = signupVariantViolations(sources)
+  test('every free sign-up button is the shared SignupButton', () => {
+    const violations = signupButtonViolations(sources)
     expect(
       violations,
       report(
         violations,
-        'A free sign-up button takes no variant; featured is for Buy and Generate (AGENTS.md › Buttons):'
+        'Use <SignupButton> so every sign-up button looks the same (AGENTS.md › Buttons):'
       )
     ).toEqual([])
   })
@@ -323,106 +279,17 @@ describe('button rules accept the real variants and reject the others', () => {
     ).toHaveLength(1)
   })
 
-  test('a variant is rejected on a sign-up button and allowed on Button and Checkout', () => {
+  test('a hand-built sign-up button is rejected, a text link is not', () => {
     expect(
-      signupVariantViolations(
-        fixture(
-          "<SignupLink component={Button} variant='featured'>Go</SignupLink>"
-        )
-      )
-    ).toHaveLength(1)
-    expect(
-      signupVariantViolations(
-        fixture(
-          '<SignupLink component={Button} variant="default">Go</SignupLink>'
-        )
-      )
-    ).toHaveLength(1)
-    expect(
-      signupVariantViolations(
-        fixture(
-          "<SignupLink component={Button} variant={'featured'}>Go</SignupLink>"
-        )
-      )
-    ).toHaveLength(1)
-    expect(
-      signupVariantViolations(
-        fixture('<SignupLink component={ Button } variant={v}>Go</SignupLink>')
-      )
-    ).toHaveLength(1)
-    expect(
-      signupVariantViolations(
-        fixture("<ToolbarSignUp ctaLocation='nav' variant='featured' />")
-      )
-    ).toHaveLength(1)
-    expect(
-      signupVariantViolations(
+      signupButtonViolations(
         fixture('<SignupLink component={Button}>Go</SignupLink>')
       )
+    ).toHaveLength(1)
+    expect(
+      signupButtonViolations(fixture('<SignupLink>Go</SignupLink>'))
     ).toEqual([])
     expect(
-      signupVariantViolations(fixture("<ToolbarSignUp ctaLocation='nav' />"))
-    ).toEqual([])
-    expect(
-      signupVariantViolations(
-        fixture("<SignupLink variant='featured'>Go</SignupLink>")
-      )
-    ).toEqual([])
-    expect(
-      signupVariantViolations(
-        fixture("<Button variant='featured'>Buy</Button>")
-      )
-    ).toEqual([])
-    expect(
-      signupVariantViolations(fixture("<Checkout variant='featured' />"))
-    ).toEqual([])
-    expect(
-      signupVariantViolations(
-        fixture(
-          "<SignupLink component={Button} data-variant='a'>Go</SignupLink>"
-        )
-      )
-    ).toEqual([])
-    expect(
-      signupVariantViolations(
-        fixture(
-          '<SignupLink component={Button} cta="home:variant=a">Go</SignupLink>'
-        )
-      )
-    ).toEqual([])
-    expect(
-      signupVariantViolations(
-        fixture(
-          "<SignupLink component={Button} cta='don\\'t variant=a'>Go</SignupLink>"
-        )
-      )
-    ).toEqual([])
-    expect(
-      signupVariantViolations(
-        fixture(
-          "<SignupLink component={Button} cta={`} variant='featured'`}>Go</SignupLink>"
-        )
-      )
-    ).toEqual([])
-    expect(
-      signupVariantViolations(
-        fixture(
-          "<SignupLink component={Button} css={{ variant: 'featured' }}>Go</SignupLink>"
-        )
-      )
-    ).toEqual([])
-    expect(
-      signupVariantViolations(
-        fixture(
-          "<SignupLink component={Button} /* variant='featured' */>Go</SignupLink>"
-        )
-      )
-    ).toEqual([])
-    expect(
-      signupVariantViolations(
-        fixture(`<SignupLink component={Button} // variant='featured'
->Go</SignupLink>`)
-      )
+      signupButtonViolations(fixture('<SignupButton>Go</SignupButton>'))
     ).toEqual([])
   })
 
