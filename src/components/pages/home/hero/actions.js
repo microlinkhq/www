@@ -1,6 +1,5 @@
-import { Button } from 'components/elements/Button/Button'
 import Flex from 'components/elements/Flex'
-import { SignupLink } from 'components/patterns/SignupLink'
+import { SignupButton } from 'components/patterns/SignupButton'
 import { theme } from 'theme'
 import React from 'react'
 
@@ -22,9 +21,7 @@ export const HeroActions = () => (
       justifyContent: 'center'
     })}
   >
-    <SignupLink component={Button} as='a' variant='featured' cta='home:hero'>
-      Start for free
-    </SignupLink>
+    <SignupButton cta='home:hero'>Start for free</SignupButton>
     <ConnectMenu />
   </Flex>
 )

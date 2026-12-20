@@ -3,12 +3,11 @@ import React from 'react'
 import { layout, theme } from 'theme'
 
 import Box from 'components/elements/Box'
-import { Button } from 'components/elements/Button/Button'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import List from 'components/patterns/List/List'
-import { SignupLink } from 'components/patterns/SignupLink'
+import { SignupButton } from 'components/patterns/SignupButton'
 
 import { SEARCH_LAYOUT_WIDE_MAX_WIDTH } from './'
 
@@ -94,9 +93,7 @@ const HeroSection = () => (
           for tools, prompts, and RAG pipelines.
         </Text>
         <Flex id='cta' css={theme({ justifyContent: 'center', pt: 4 })}>
-          <SignupLink component={Button} as='a' cta='search:hero'>
-            Get your free API key
-          </SignupLink>
+          <SignupButton cta='search:hero'>Get your free API key</SignupButton>
         </Flex>
       </Box>
 

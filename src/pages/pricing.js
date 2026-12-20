@@ -9,7 +9,6 @@ import {
 } from 'lucide-react'
 
 import Box from 'components/elements/Box'
-import { Button } from 'components/elements/Button/Button'
 import Caps from 'components/elements/Caps'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
@@ -22,6 +21,7 @@ import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import LucideIcon from 'components/icons/Lucide'
 import ArrowLink from 'components/patterns/ArrowLink'
+import { SignupButton } from 'components/patterns/SignupButton'
 import { SignupLink } from 'components/patterns/SignupLink'
 import Caption from 'components/patterns/Caption/Caption'
 import Faq from 'components/patterns/Faq/Faq'
@@ -1629,16 +1629,14 @@ const Cta = () => {
             justifyContent: 'center'
           })}
         >
-          <SignupLink
-            component={Button}
-            as='a'
+          <SignupButton
             cta='pricing:final-cta'
             data-event-location='Pricing'
             data-event-name='Final CTA · Get started free'
             onClick={() => trackEvent('pricing cta')}
           >
             Get your free API key
-          </SignupLink>
+          </SignupButton>
         </Flex>
         <Box css={theme({ pt: [3, 3, 4, 4] })}>
           <Text css={theme({ fontSize: 0, color: 'black60' })}>

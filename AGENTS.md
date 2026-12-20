@@ -83,9 +83,10 @@ The typography components own their size. Compose pages from them; do not restyl
 | Variant | Look | Use |
 | --- | --- | --- |
 | `default` (no prop) | blue fill | every normal action |
-| `featured` | brand pink fill + shimmer on hover | the one conversion action of a view (Buy, Generate). At most one per view |
+| `featured` | brand pink fill + shimmer on hover | free sign-up (through `SignupButton`), and the one conversion action of a view (Buy, Generate), at most one per view |
 
 - MUST: Pass only `variant='featured'` or no variant. There is no outline, black, white or gradient button; those were folded into these two.
+- MUST: Render every free sign-up button with `SignupButton` (`components/patterns/SignupButton`), which owns its look. Never `<SignupLink component={Button}>`. `SignupLink` stays for text links.
 - MUST: A secondary action next to a button is an `ArrowLink` ("Read the docs ›"), not a second button.
 - NEVER: Wrap the label in `Caps` or `Text`. `Button` uppercases and tracks the label itself; `Caps` resets it to regular weight and its own size.
 - NEVER: Put an icon next to a text label. Icon-only buttons keep their icon and need an `aria-label`.

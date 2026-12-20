@@ -5,7 +5,16 @@ import { SRC, elementsOf, lineAt, relative, walk } from '../utils/jsx-source'
 
 const SKIP = /\.stories\.|[\\/]story\.jsx$/
 const VARIANTS = Object.keys(variants.buttons)
-const ALWAYS_BUTTONS = ['Button', 'Checkout']
+const ALWAYS_BUTTONS = ['Button', 'Checkout', 'SignupButton']
+const LINK_BUTTON_HOSTS = ['SignupLink', 'DashboardLink']
+const SIGNUP_BUTTON_OWNERS = [
+  'src/components/patterns/SignupButton/index.js',
+  'src/components/patterns/Checkout.js'
+]
+const SIGNUP_LITERAL = /['"`]\/signup(?:[?#][^'"`]*)?['"`]/.source
+const SIGNUP_DASHBOARD_PATH = new RegExp(
+  `\\bdashboardPath\\s*=\\s*(?:\\{\\s*(?:SIGNUP_PATH|${SIGNUP_LITERAL})\\s*\\}|${SIGNUP_LITERAL})`
+)
 const TYPO_ASSIGN = () =>
   /(fontSize|fontWeight|letterSpacing|textTransform)\s*[:=]\s*([^,}\n]+)/g
 const NAMED_VALUE = /^\s*\{?\s*[A-Z][A-Z0-9_]+\b/
@@ -65,14 +74,19 @@ const buttonNames = sourceMap => {
 
 const elementsIn = sourceMap => {
   const names = buttonNames(sourceMap)
+  const buttonComponent = new RegExp(
+    `\\bcomponent\\s*=\\s*\\{\\s*(?:${names.join('|')})\\s*\\}`
+  )
   return [...sourceMap].flatMap(([file, src]) => {
     const fromButtons = names.flatMap(name =>
       elementsOf(src, name).map(element => ({ ...element, name }))
     )
-    const fromSignupLinks = elementsOf(src, 'SignupLink')
-      .filter(({ openingTag }) => /component=\{Button\}/.test(openingTag))
-      .map(element => ({ ...element, name: 'SignupLink' }))
-    return [...fromButtons, ...fromSignupLinks].map(element => ({
+    const fromLinkButtons = LINK_BUTTON_HOSTS.flatMap(name =>
+      elementsOf(src, name)
+        .filter(({ openingTag }) => buttonComponent.test(openingTag))
+        .map(element => ({ ...element, name }))
+    )
+    return [...fromButtons, ...fromLinkButtons].map(element => ({
       ...element,
       file,
       src,
@@ -159,6 +173,18 @@ const typeViolations = sourceMap =>
     )
     .map(({ where }) => where)
 
+const isSignupButtonOwner = file =>
+  SIGNUP_BUTTON_OWNERS.includes(relative(file).replaceAll('\\', '/'))
+
+const signupButtonViolations = sourceMap =>
+  elementsIn(sourceMap)
+    .filter(
+      ({ name, file, openingTag }) =>
+        (name === 'SignupLink' && !isSignupButtonOwner(file)) ||
+        (name === 'DashboardLink' && SIGNUP_DASHBOARD_PATH.test(openingTag))
+    )
+    .map(({ where }) => where)
+
 const report = (violations, fix) =>
   violations.length ? `\n\n${fix}\n  ${violations.join('\n  ')}\n` : undefined
 
@@ -176,6 +202,17 @@ describe('buttons follow the design system', () => {
       report(
         violations,
         `Buttons only come in ${VARIANTS.join(' and ')} (AGENTS.md › Buttons):`
+      )
+    ).toEqual([])
+  })
+
+  test('every free sign-up button is the shared SignupButton', () => {
+    const violations = signupButtonViolations(sources)
+    expect(
+      violations,
+      report(
+        violations,
+        'Use <SignupButton> so every sign-up button looks the same (AGENTS.md › Buttons):'
       )
     ).toEqual([])
   })
@@ -243,6 +280,11 @@ describe('button rules accept the real variants and reject the others', () => {
     ).toHaveLength(1)
     expect(
       variantViolations(
+        fixture('<SignupButton variant="nope">Go</SignupButton>')
+      )
+    ).toHaveLength(1)
+    expect(
+      variantViolations(
         fixture('<SignupLink component={Button} variant="nope">Go</SignupLink>')
       )
     ).toHaveLength(1)
@@ -256,6 +298,103 @@ describe('button rules accept the real variants and reject the others', () => {
         )
       )
     ).toHaveLength(1)
+  })
+
+  test('a hand-built sign-up button is rejected, a text link is not', () => {
+    expect(
+      signupButtonViolations(
+        fixture('<SignupLink component={Button}>Go</SignupLink>')
+      )
+    ).toHaveLength(1)
+    expect(
+      signupButtonViolations(
+        fixture('<SignupLink component = { Button }>Go</SignupLink>')
+      )
+    ).toHaveLength(1)
+    expect(
+      signupButtonViolations(
+        fixture(
+          'const CustomButton = styled(Button)``\n<SignupLink component={CustomButton}>Go</SignupLink>'
+        )
+      )
+    ).toHaveLength(1)
+    expect(
+      signupButtonViolations(
+        fixture(
+          '<DashboardLink component={Button} dashboardPath={SIGNUP_PATH}>Go</DashboardLink>'
+        )
+      )
+    ).toHaveLength(1)
+    expect(
+      signupButtonViolations(
+        fixture(
+          "<DashboardLink component={Button} dashboardPath='/signup?plan=free'>Go</DashboardLink>"
+        )
+      )
+    ).toHaveLength(1)
+    expect(
+      signupButtonViolations(
+        fixture(
+          "<DashboardLink component={Button} dashboardPath='/signup#email=a@b.com'>Go</DashboardLink>"
+        )
+      )
+    ).toHaveLength(1)
+    expect(
+      signupButtonViolations(
+        fixture(
+          "<DashboardLink component={Button} dashboardPath={'/signup'}>Go</DashboardLink>"
+        )
+      )
+    ).toHaveLength(1)
+    expect(
+      signupButtonViolations(
+        fixture(
+          "<DashboardLink component={Button} dashboardPath='/signup-pro'>Go</DashboardLink>"
+        )
+      )
+    ).toEqual([])
+    expect(
+      signupButtonViolations(
+        fixture(
+          "<DashboardLink component={Button} dashboardPath={SIGNUP_PATH + '-pro'}>Go</DashboardLink>"
+        )
+      )
+    ).toEqual([])
+    expect(
+      signupButtonViolations(
+        fixture(
+          "<DashboardLink component={Button} dashboardPath={'/signup' + '-pro'}>Go</DashboardLink>"
+        )
+      )
+    ).toEqual([])
+    expect(
+      signupButtonViolations(
+        new Map([
+          [
+            'src/components/pages/foo/patterns/Checkout.js',
+            '<SignupLink component={Button}>Go</SignupLink>'
+          ]
+        ])
+      )
+    ).toHaveLength(1)
+    expect(
+      signupButtonViolations(
+        fixture(
+          '<DashboardLink component={Button} dashboardPath={PLAYGROUND_PATH}>Go</DashboardLink>'
+        )
+      )
+    ).toEqual([])
+    expect(
+      signupButtonViolations(
+        fixture('<DashboardLink dashboardPath={SIGNUP_PATH}>Go</DashboardLink>')
+      )
+    ).toEqual([])
+    expect(
+      signupButtonViolations(fixture('<SignupLink>Go</SignupLink>'))
+    ).toEqual([])
+    expect(
+      signupButtonViolations(fixture('<SignupButton>Go</SignupButton>'))
+    ).toEqual([])
   })
 
   test('a Caps label is rejected and a plain label is not', () => {

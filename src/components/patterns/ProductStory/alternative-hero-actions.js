@@ -2,9 +2,8 @@ import React from 'react'
 import { theme } from 'theme'
 
 import Flex from 'components/elements/Flex'
-import { Button } from 'components/elements/Button/Button'
 import ArrowLink from 'components/patterns/ArrowLink'
-import { SignupLink } from 'components/patterns/SignupLink'
+import { SignupButton } from 'components/patterns/SignupButton'
 
 export const AlternativeHeroActions = ({
   cta,
@@ -25,9 +24,9 @@ export const AlternativeHeroActions = ({
       justifyContent
     })}
   >
-    <SignupLink component={Button} as='a' cta={cta} onClick={onClick}>
+    <SignupButton cta={cta} onClick={onClick}>
       {ctaLabel}
-    </SignupLink>
+    </SignupButton>
     {secondaryHref && (
       <ArrowLink
         href={secondaryHref}
