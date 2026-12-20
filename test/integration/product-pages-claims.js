@@ -75,6 +75,14 @@ const UNBACKED_CLAIMS = {
     /\b20,000[- ](?:HTML )?tokens?\b/i,
     /\b5x more content\b/i
   ],
+  'Markdown without navigation by default': [
+    /\bMarkdown output strips navigation\b/i,
+    /\bnavigation chrome\b[^.]{0,40}\bdropped\b/i,
+    /\bconversion already drops\b[^.]{0,40}\bnavigation\b/i,
+    /\bkeeps headings, lists and links while dropping navigation\b/i,
+    /\bstrips? (?:ads and )?(?:navigation|navbars)\b[^.]{0,60}\b(?:automatically|elements)\b/i,
+    /\bAutomatically strip ads and navbars\b/i
+  ],
   'a Vue embed SDK or a 10KB bundle': [
     /@microlink\/vue\b/i,
     /\bReact\s*(?:,|\/|or)\s*Vue,?\s*(?:\/|and|or)\s*vanilla\b/i,
@@ -157,6 +165,12 @@ describe('the unbacked claim check', () => {
     'Microlink launches a fresh browser for every call.',
     'Every request runs in a real Chromium instance, so client-rendered apps return complete markup.',
     "Microlink{' '}<Link href='/markdown'>renders every request</Link> in a real browser",
+    'The Markdown output strips navigation, ads, and boilerplate.',
+    'Code blocks are preserved; navigation chrome, scripts, and styles are dropped.',
+    'Microlink’s conversion already drops scripts, styles and navigation chrome, and adblock removes ads.',
+    'Markdown keeps headings, lists and links while dropping navigation and ads, and uses fewer tokens than HTML.',
+    'It strips navigation, scripts, and non-content elements automatically.',
+    'Automatically strip ads and navbars. Copy, edit, or download instantly.',
     'Use waitUntil and waitFor to block.',
     'Click, scroll, wait, type, set device and more.',
     'Integrate in minutes using official SDKs for Node.js, Python, Ruby, and Go.',

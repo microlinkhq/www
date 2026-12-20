@@ -16,7 +16,7 @@ Every [Microlink documentation](/docs/api/getting-started/overview) page can now
 - Add `.md` to any Microlink docs URL, or send `Accept: text/markdown`, and you get the same page as clean Markdown.
 - The Markdown comes from one MQL data rule with `attr: 'markdown'`: **14 lines** of code.
 - A Vercel rewrite serves the `.md` version on the original URL when the `accept` header matches `text/markdown`.
-- Before converting, the Microlink API removes headers, footers, navigation, and hidden elements, so the Markdown holds only the page content.
+- The Microlink API puts the page content first and the site's footer links after it, so an agent can read the page and then find the rest of the site.
 - The same conversion works on any page through `markdown.microlink.io`.
 
 ```shell
@@ -97,21 +97,21 @@ The `.md` files cover explicit requests. To serve them from the original URL too
 
 When a request to `/docs/(.*)` carries an `accept` header that matches `.*text/markdown.*`, Vercel serves `/docs/$1.md` instead of the HTML page. Consumers request the same URL and choose the format through headers.
 
-## The API cleans the page before converting it
+## The API puts the page content first
 
-Serving a `.md` file is easy. The hard part is a reliable HTML to Markdown conversion: one whose output holds only the content of the page, without the site header, footer, or navigation.
+Serving a `.md` file is easy. The hard part is a reliable HTML to Markdown conversion: one whose output starts with the content of the page, not with the site's menus.
 
 ![The Microlink API docs overview served as Markdown in a browser](/images/fbPV4iG.png)
 
-When the [Microlink API](/docs/api/getting-started/overview) is asked for Markdown, it runs a content-cleaning pipeline before serializing anything. That pipeline:
+When the [Microlink API](/docs/api/getting-started/overview) is asked for Markdown, it prepares the page before serializing anything. That pipeline:
 
-- Removes headers, footers, and navigation chrome.
-- Removes hidden and non-content elements.
-- Keeps the primary textual content and its structure.
+- Removes scripts, styles, and elements marked as decorative.
+- Keeps the primary textual content and its structure, and puts it first.
+- Keeps the site's footer links after the content, so an agent can discover the pricing, support, or reference pages.
 - Normalizes links and formatting for consistent Markdown output.
 - Returns a clean result ready for copy and paste or agent consumption.
 
-On top of those steps sit many smaller rules that we tested against a large set of documentation sites. Only after the cleanup does the API serialize the page into Markdown that represents the main content of the target URL.
+On top of those steps sit many smaller rules that we tested against a large set of documentation sites. Only then does the API serialize the page into Markdown. When you want the content and nothing else, scope the conversion with [markdown.selector](/docs/api/parameters/markdown/selector) or drop elements with [markdown.exclude](/docs/api/parameters/markdown/exclude).
 
 ## Try it on your own docs
 
