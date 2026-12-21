@@ -1,6 +1,10 @@
 'use strict'
 
 const path = require('path')
+const { readFile } = require('fs/promises')
+const jsonFuture = require('json-future')
+
+const { SITE_ORIGIN, pageExists } = require('../page-exists')
 
 const MANIFEST_URL =
   'https://raw.githubusercontent.com/microlinkhq/microlink/master/packages/integrations/integrations.json'
@@ -35,6 +39,24 @@ const validateClient = (client, index) => {
 const validateCapability = (capability, index) =>
   requireText(capability?.name, `listing.capabilities[${index}].name`)
 
+const isSitePath = href => {
+  if (!URL.canParse(href, SITE_ORIGIN)) return false
+  const { pathname, search, hash } = new URL(href, SITE_ORIGIN)
+  return href === `${pathname}${search}${hash}`
+}
+
+const validateUseCase = (useCase, index, useCases) => {
+  requireText(useCase?.text, `useCases[${index}].text`)
+  requireText(useCase?.href, `useCases[${index}].href`)
+  if (!isSitePath(useCase.href)) {
+    fail(`useCases[${index}].href is ${useCase.href}`)
+  }
+  const first = useCases.findIndex(({ text }) => text === useCase.text)
+  if (first !== index) {
+    fail(`useCases[${index}].text repeats useCases[${first}]`)
+  }
+}
+
 const validateManifest = manifest => {
   if (manifest?.version !== MANIFEST_VERSION) {
     fail(`version ${manifest?.version}, this site reads ${MANIFEST_VERSION}`)
@@ -45,6 +67,7 @@ const validateManifest = manifest => {
   requireList(manifest.listing.capabilities, 'listing.capabilities').forEach(
     validateCapability
   )
+  requireList(manifest.useCases, 'useCases').forEach(validateUseCase)
   return manifest
 }
 
@@ -54,10 +77,29 @@ const fetchManifest = async () => {
   return validateManifest(await response.json())
 }
 
-module.exports = () =>
-  require('../create-provider').fromCode(fetchManifest, { dist: DIST })
+const requirePages = manifest => {
+  manifest.useCases.forEach(({ href }, index) => {
+    if (!pageExists(href)) fail(`useCases[${index}].href ${href} has no page`)
+  })
+  return manifest
+}
+
+const isCurrent = async dist => {
+  try {
+    requirePages(validateManifest(JSON.parse(await readFile(dist, 'utf8'))))
+    return true
+  } catch (_) {
+    return false
+  }
+}
+
+module.exports = async ({ dist = DIST } = {}) => {
+  if (await isCurrent(dist)) return
+  return jsonFuture.saveAsync(dist, requirePages(await fetchManifest()))
+}
 
 module.exports.dist = DIST
+module.exports.after = ['fetch-skills.js']
 module.exports.MANIFEST_URL = MANIFEST_URL
 module.exports.fetchManifest = fetchManifest
 module.exports.validateManifest = validateManifest

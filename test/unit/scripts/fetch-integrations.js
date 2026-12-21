@@ -72,13 +72,62 @@ describe('integrations manifest validation', () => {
     [
       'listing.capabilities',
       manifest => (manifest.listing.capabilities = { name: 'PDF' })
-    ]
+    ],
+    ['useCases', manifest => (manifest.useCases = [])],
+    ['useCases', manifest => delete manifest.useCases],
+    ['useCases', manifest => (manifest.useCases = { text: 'x', href: '/x' })]
   ])(
     'refuses a manifest whose %s is not a list with entries',
     (name, mutate) => {
       expect(broken(mutate)).toThrow(`${name} is empty`)
     }
   )
+
+  test.each(['text', 'href'])(
+    'refuses a use case without its %s, or with a blank one',
+    field => {
+      expect(broken(manifest => delete manifest.useCases[0][field])).toThrow(
+        new RegExp(`useCases\\[0\\]\\.${field} is missing`)
+      )
+      expect(broken(manifest => (manifest.useCases[4][field] = ' '))).toThrow(
+        new RegExp(`useCases\\[4\\]\\.${field} is missing`)
+      )
+    }
+  )
+
+  test.each([
+    'https://x.com/a',
+    'metadata',
+    '//x.com/a',
+    '/\\x.com/a',
+    '/\t/x.com/a',
+    '//[',
+    '//microlink.io/metadata',
+    'https://microlink.io/metadata',
+    '/metadata/../tools',
+    '/meta data'
+  ])('refuses a use case whose href %j is not a site path', href => {
+    expect(broken(manifest => (manifest.useCases[2].href = href))).toThrow(
+      `useCases[2].href is ${href}`
+    )
+  })
+
+  test.each(['/metadata', '/metadata?source=mcp#top', '/%6Detadata', '/'])(
+    'accepts a use case whose href %j is a site path',
+    href => {
+      const manifest = clone()
+      manifest.useCases[2].href = href
+      expect(validateManifest(manifest).useCases[2].href).toBe(href)
+    }
+  )
+
+  test('refuses a use case whose text repeats an earlier one', () => {
+    expect(
+      broken(
+        manifest => (manifest.useCases[7].text = manifest.useCases[3].text)
+      )
+    ).toThrow(/useCases\[7\]\.text repeats useCases\[3\]/)
+  })
 
   test('accepts a manifest without the fields this site does not read', () => {
     const manifest = clone()

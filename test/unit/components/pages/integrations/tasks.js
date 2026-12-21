@@ -4,7 +4,7 @@ import { describe, expect, test, vi } from 'vitest'
 
 import { Tasks } from '../../../../../src/components/pages/integrations/tasks'
 import { UseCaseList } from '../../../../../src/components/pages/integrations/use-case-list'
-import { USE_CASES } from '../../../../../src/components/pages/integrations/use-cases-data'
+import { USE_CASES } from '../../../../../src/helpers/integrations-manifest'
 import { breakpoints } from 'theme'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { renderMarkup, textOf } from '../../../../utils/render-markup'

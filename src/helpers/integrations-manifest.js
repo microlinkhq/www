@@ -28,3 +28,5 @@ export const copyFor = id => {
 
 export const { oneLiner: LISTING_ONE_LINER, capabilities: CAPABILITIES } =
   manifest.listing
+
+export const USE_CASES = manifest.useCases
