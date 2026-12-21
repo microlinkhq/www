@@ -26,9 +26,32 @@ const TOOL_CATALOG_PAGES = ['src/pages/free-tools.js', 'src/pages/tools.js']
 const SITEMAP_TOOL_IN_NO_ACCOUNT_LIST = /sitemap extractor[^.]*\.\s*No account/i
 
 const EVERY_TOOL_NEEDS_NO_ACCOUNT =
-  /every tool[^.]*(?:requires|needs?)\s*(?:<b>)?no (?:account|sign up)/i
+  /every tool(?:(?!\ball but\b)[^.])*\bno (?:account|sign up|login)\b/i
 
-const NO_ACCOUNT_CLAIM = /\bno login\b|\bneeds no (?:account|login|key)\b/i
+const NO_ACCOUNT_CLAIM = /\bno login\b|\bneeds no (?:account|key)\b/i
+
+const GUARDED_PHRASES = [
+  [KEYLESS_FUNCTION_CLAIMS[0], 'On the free plan, with or without an API key,'],
+  [KEYLESS_FUNCTION_CLAIMS[0], 'with or without the free key'],
+  [KEYLESS_FUNCTION_CLAIMS[1], 'the free endpoint and the free API key alike'],
+  [KEYLESS_FUNCTION_CLAIMS[2], 'without a key or with the free key'],
+  [NO_ACCOUNT_CLAIM, 'This page needs no login and no credit card.'],
+  [NO_ACCOUNT_CLAIM, 'The tool needs no account.'],
+  [NO_ACCOUNT_CLAIM, 'The tool needs no key.'],
+  [
+    SITEMAP_TOOL_IN_NO_ACCOUNT_LIST,
+    'metadata debugger, sitemap extractor and more. No account'
+  ],
+  [
+    EVERY_TOOL_NEEDS_NO_ACCOUNT,
+    'Every tool below is free to use with <b>no sign up</b> and <b>no credit card</b>.'
+  ],
+  [
+    EVERY_TOOL_NEEDS_NO_ACCOUNT,
+    'Every tool on this page is completely <b>free</b>, and requires <b>no account</b>.'
+  ],
+  [EVERY_TOOL_NEEDS_NO_ACCOUNT, 'Every tool here needs no login.']
+]
 
 const trackedFiles = (...paths) =>
   execFileSync('git', ['ls-files', '-z', '--', ...paths], { encoding: 'utf8' })
@@ -146,6 +169,18 @@ describe('a function needs an API key', () => {
       )
     })
     expect(promising).toEqual([])
+  })
+
+  test.each(GUARDED_PHRASES)('%s catches "%s"', (pattern, phrase) => {
+    expect(pattern.test(phrase)).toBe(true)
+  })
+
+  test('a catalog may say every tool but the sitemap tool needs no sign up', () => {
+    expect(
+      EVERY_TOOL_NEEDS_NO_ACCOUNT.test(
+        'Every tool below is free to use with <b>no credit card</b>, and all but the sitemap tool need <b>no sign up</b>.'
+      )
+    ).toBe(false)
   })
 
   test('the scanner reads a block past the braces of a template literal', () => {
