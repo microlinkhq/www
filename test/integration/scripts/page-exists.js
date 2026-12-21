@@ -1,29 +1,48 @@
 import fs from 'node:fs'
+import { createRequire } from 'node:module'
 import os from 'node:os'
 import path from 'node:path'
 import { afterAll, describe, expect, test } from 'vitest'
 
 import {
+  CONTENT_EXTENSIONS,
   SKILLS_CONTENT_DIR,
   pageExists
 } from '../../../scripts/fetch-data/page-exists'
 
-const SKILL_NAME = 'fetched-skill'
-const FETCHED_ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'page-exists-'))
+const require = createRequire(import.meta.url)
 
-fs.mkdirSync(path.join(FETCHED_ROOT, SKILLS_CONTENT_DIR), { recursive: true })
-fs.writeFileSync(
-  path.join(FETCHED_ROOT, SKILLS_CONTENT_DIR, `${SKILL_NAME}.md`),
-  '# skill\n'
-)
+const SOURCE_FILES = [
+  'src/pages/jsx-page.jsx',
+  'src/pages/ts-page.ts',
+  'src/pages/tsx-page.tsx',
+  'src/pages/tsx-index/index.tsx',
+  'src/pages/declared.d.js',
+  'src/pages/_underscore/index.js',
+  'src/pages/_partial.js',
+  'src/pages/.hidden.js',
+  'src/pages/template-card.js',
+  'src/pages/card.test.js',
+  'src/pages/card.spec.tsx',
+  'src/pages/types.d.ts',
+  'src/pages/__tests__/case.js',
+  'src/pages/__tests__/index.js',
+  'src/content/mdx-doc.mdx',
+  'src/content/mdx-index/index.mdx',
+  `${SKILLS_CONTENT_DIR}/fetched-skill.md`,
+  `${SKILLS_CONTENT_DIR}/mdx-skill.mdx`,
+  `${SKILLS_CONTENT_DIR}/nested/fetched-skill.md`
+]
 
-fs.mkdirSync(path.join(FETCHED_ROOT, SKILLS_CONTENT_DIR, 'nested'))
-fs.writeFileSync(
-  path.join(FETCHED_ROOT, SKILLS_CONTENT_DIR, 'nested', `${SKILL_NAME}.md`),
-  '# skill\n'
-)
+const SOURCES_ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'page-exists-'))
 
-afterAll(() => fs.rmSync(FETCHED_ROOT, { recursive: true, force: true }))
+SOURCE_FILES.forEach(file => {
+  const target = path.join(SOURCES_ROOT, file)
+  fs.mkdirSync(path.dirname(target), { recursive: true })
+  fs.writeFileSync(target, '')
+})
+
+afterAll(() => fs.rmSync(SOURCES_ROOT, { recursive: true, force: true }))
 
 describe('page exists', () => {
   test.each([
@@ -41,22 +60,6 @@ describe('page exists', () => {
     expect(pageExists(href)).toBe(true)
   })
 
-  test.each([`/skills/${SKILL_NAME}`, `/skills/${SKILL_NAME}/`])(
-    'finds the fetched skill page %j is served from',
-    href => {
-      expect(pageExists(href, FETCHED_ROOT)).toBe(true)
-    }
-  )
-
-  test.each([
-    '/skills/no-such-skill',
-    `/${SKILL_NAME}`,
-    `/docs/${SKILL_NAME}`,
-    `/skills/nested/${SKILL_NAME}`
-  ])('reports %j as missing next to a fetched skill', href => {
-    expect(pageExists(href, FETCHED_ROOT)).toBe(false)
-  })
-
   test.each([
     '/no-such-use-case-page',
     '/docs/api/getting-started/no-such-doc',
@@ -69,5 +72,46 @@ describe('page exists', () => {
     '/%zz'
   ])('reports %j as missing', href => {
     expect(pageExists(href)).toBe(false)
+  })
+
+  test.each([
+    '/jsx-page',
+    '/ts-page',
+    '/tsx-page',
+    '/tsx-index',
+    '/declared.d',
+    '/_underscore',
+    '/mdx-doc',
+    '/mdx-index',
+    '/skills/fetched-skill',
+    '/skills/fetched-skill/',
+    '/skills/mdx-skill'
+  ])('finds the page %j is built from a source file', href => {
+    expect(pageExists(href, SOURCES_ROOT)).toBe(true)
+  })
+
+  test.each([
+    '/_partial',
+    '/.hidden',
+    '/template-card',
+    '/card.test',
+    '/card.spec',
+    '/types.d',
+    '/__tests__/case',
+    '/__tests__',
+    '/skills/no-such-skill',
+    '/fetched-skill',
+    '/docs/fetched-skill',
+    '/skills/nested/fetched-skill'
+  ])('reports %j as missing when gatsby builds no page from its file', href => {
+    expect(pageExists(href, SOURCES_ROOT)).toBe(false)
+  })
+
+  test('reads content with the extensions gatsby-plugin-mdx compiles', () => {
+    const { plugins } = require('../../../gatsby-config')
+    const mdx = plugins.find(plugin => plugin.resolve === 'gatsby-plugin-mdx')
+    expect([...CONTENT_EXTENSIONS].sort()).toEqual(
+      [...mdx.options.extensions].sort()
+    )
   })
 })
