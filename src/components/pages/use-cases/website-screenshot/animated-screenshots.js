@@ -41,7 +41,7 @@ export const CONTENT = {
       {
         label: '1 · Record with the defaults',
         sdk: "const { animated } = await microlink.screenshot('https://example.com', {\n  animated: true\n})\n\nconsole.log(animated.url, animated.type)",
-        note: 'Five seconds at 30 fps, encoded as H.264 MP4. The response still carries the regular image, so one request gives you both a poster frame and the video.'
+        note: 'Five seconds at 30 fps (15 on the free plan), encoded as H.264 MP4. The response still carries the regular image, so one request gives you both a poster frame and the video.'
       },
       {
         label: '2 · Set length and frame rate',
@@ -70,7 +70,7 @@ export const CONTENT = {
       {
         name: 'screenshot.animated',
         href: '/docs/api/parameters/screenshot/animated',
-        note: 'Records the page instead of capturing it. Takes true, or an object with duration (default 5000, max 10000) and fps (default 30, max 60).'
+        note: 'Records the page instead of capturing it. Takes true, or an object with duration (default 5000, max 10000) and fps (default 30, 15 on the free plan, max 60).'
       },
       {
         name: 'animations',
@@ -125,7 +125,7 @@ export const CONTENT = {
     {
       question: 'How do I record a website as a video with an API?',
       answer:
-        'Send a screenshot request with animated set to true. The page is opened in a real browser, recorded for five seconds at 30 fps by default, and the response carries a hosted MP4 URL in the animated object.'
+        'Send a screenshot request with animated set to true. The page is opened in a real browser, recorded for five seconds at 30 fps by default (15 on the free plan), and the response carries a hosted MP4 URL in the animated object.'
     },
     {
       question: 'How long can an animated screenshot recording be?',
@@ -160,7 +160,7 @@ export const CONTENT = {
       {
         title: 'Record with the defaults',
         description:
-          'Send a screenshot request with animated set to true to record five seconds of the page at 30 fps as an MP4.'
+          'Send a screenshot request with animated set to true to record five seconds of the page as an MP4, at 30 fps (15 on the free plan).'
       },
       {
         title: 'Tune the recording',

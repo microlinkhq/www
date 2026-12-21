@@ -53,7 +53,7 @@ test('an animated screenshot past the free plan limit is raised on Pro', () => {
     'src/content/docs/api/parameters/screenshot/animated.md'
   )
   expect(animated).toContain(
-    'On the free plan, a video that does not finish within {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds returns [EANIMATEDSCREENSHOT]'
+    'A video that does not finish within {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds returns [EANIMATEDSCREENSHOT]'
   )
   expect(animated).not.toContain('free endpoint')
 })
