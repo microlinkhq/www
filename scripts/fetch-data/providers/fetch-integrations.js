@@ -1,6 +1,7 @@
 'use strict'
 
 const path = require('path')
+const { readFile, rm } = require('fs/promises')
 
 const MANIFEST_URL =
   'https://raw.githubusercontent.com/microlinkhq/microlink/master/packages/integrations/integrations.json'
@@ -73,8 +74,19 @@ const fetchManifest = async () => {
   return validateManifest(await response.json())
 }
 
-module.exports = () =>
-  require('../create-provider').fromCode(fetchManifest, { dist: DIST })
+const isCurrent = async dist => {
+  try {
+    validateManifest(JSON.parse(await readFile(dist, 'utf8')))
+    return true
+  } catch (_) {
+    return false
+  }
+}
+
+module.exports = async ({ dist = DIST } = {}) => {
+  if (!(await isCurrent(dist))) await rm(dist, { force: true })
+  return require('../create-provider').fromCode(fetchManifest, { dist })
+}
 
 module.exports.dist = DIST
 module.exports.MANIFEST_URL = MANIFEST_URL
