@@ -160,7 +160,7 @@ For LLM and indexing workflows, setting [meta](/docs/api/parameters/meta) to `tr
 
 ## YouTube videos
 
-With an API key (the free one works), point [url](/docs/api/parameters/url) at a YouTube video URL (`watch`, `youtu.be`, `shorts`, or `embed`) and Microlink returns the video's caption transcript as the Markdown body, with `title`, `author`, `image`, and `date` resolved from the video metadata. Without one, the free endpoint answers [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded).
+With an API key (the free one works), point [url](/docs/api/parameters/url) at a YouTube video URL (`watch`, `youtu.be`, `shorts`, or `embed`) and Microlink returns the video's caption transcript as the Markdown body, with `title`, `author`, `image`, and `date` resolved from the video metadata. Without a key, the free endpoint answers [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded).
 
 <MultiCodeEditorInteractive
   height={300}

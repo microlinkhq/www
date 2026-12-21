@@ -33,7 +33,7 @@ export const OVERVIEW = {
     'Blocked page HTML requests can escalate through managed proxy tiers',
     'proxy.location pins the exit to a two-letter country code',
     'Detects Cloudflare, DataDome, Akamai and similar defenses',
-    'EPROXYNEEDED: a blocked page or walled video, without an API key',
+    'EPROXYNEEDED: a blocked page or video, without an API key',
     'Automatic for metadata, markdown, text, HTML and extraction',
     'Screenshots and PDFs: set proxy.location or proxy.url'
   ]
@@ -65,7 +65,7 @@ export const PARAMS = {
       name: 'EPROXYNEEDED',
       type: 'error code',
       description:
-        'An antibot block on page HTML, or walled video, audio or a YouTube transcript, on a request without an API key.',
+        'An antibot block on page HTML, or a blocked video, audio file or YouTube transcript, on a request without an API key.',
       href: '/docs/api/parameters/proxy'
     },
     {
