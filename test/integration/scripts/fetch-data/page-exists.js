@@ -34,6 +34,7 @@ const SOURCE_FILES = [
   `${SKILLS_CONTENT_DIR}/fetched-skill.md`,
   `${SKILLS_CONTENT_DIR}/mdx-skill.mdx`,
   `${SKILLS_CONTENT_DIR}/index.md`,
+  `${SKILLS_CONTENT_DIR}/null.md`,
   'src/pages/index/index.js',
   `${SKILLS_CONTENT_DIR}/nested/fetched-skill.md`
 ]
@@ -94,6 +95,7 @@ describe('page exists', () => {
     '/skills/fetched-skill/',
     '/skills/mdx-skill',
     '/skills/index',
+    '/skills/null',
     '/index'
   ])('finds the page %j is built from a source file', href => {
     expect(pageExists(href, SOURCES_ROOT)).toBe(true)

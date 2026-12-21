@@ -79,10 +79,7 @@ const pageExists = (href, root = ROOT) => {
   )
 }
 
-const isFetchedPage = href => {
-  const route = routeOf(href)
-  return !hasDotSegment(route) && skillNameOf(route) !== null
-}
+const isFetchedPage = href => skillNameOf(routeOf(href)) !== null
 
 const missingCheckedInPages = links =>
   links.filter(({ href }) => !isFetchedPage(href) && !pageExists(href))
