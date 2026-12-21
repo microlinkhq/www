@@ -5,12 +5,12 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
-import { SKILLS_CONTENT_DIR } from '../../../scripts/fetch-data/page-exists'
+import { SKILLS_CONTENT_DIR } from '../../../../../scripts/fetch-data/page-exists'
 import fetchIntegrations, {
   MANIFEST_URL,
   after
-} from '../../../scripts/fetch-data/providers/fetch-integrations'
-import fixture from '../../utils/fixtures/integrations.json'
+} from '../../../../../scripts/fetch-data/providers/fetch-integrations'
+import fixture from '../../../../utils/fixtures/integrations.json'
 
 const clone = () => structuredClone(fixture)
 

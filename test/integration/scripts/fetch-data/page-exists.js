@@ -8,7 +8,7 @@ import {
   CONTENT_EXTENSIONS,
   SKILLS_CONTENT_DIR,
   pageExists
-} from '../../../scripts/fetch-data/page-exists'
+} from '../../../../scripts/fetch-data/page-exists'
 
 const require = createRequire(import.meta.url)
 
@@ -31,6 +31,8 @@ const SOURCE_FILES = [
   'src/content/mdx-index/index.mdx',
   `${SKILLS_CONTENT_DIR}/fetched-skill.md`,
   `${SKILLS_CONTENT_DIR}/mdx-skill.mdx`,
+  `${SKILLS_CONTENT_DIR}/index.md`,
+  'src/pages/index/index.js',
   `${SKILLS_CONTENT_DIR}/nested/fetched-skill.md`
 ]
 
@@ -69,6 +71,9 @@ describe('page exists', () => {
     '/integrations/%2E%2E%2Fmetadata',
     '/%2E%2Fmetadata',
     '/docs/%2E%2Fguides',
+    '/docs/guides/index',
+    '/blog/index',
+    '/index',
     '/%zz'
   ])('reports %j as missing', href => {
     expect(pageExists(href)).toBe(false)
@@ -85,7 +90,9 @@ describe('page exists', () => {
     '/mdx-index',
     '/skills/fetched-skill',
     '/skills/fetched-skill/',
-    '/skills/mdx-skill'
+    '/skills/mdx-skill',
+    '/skills/index',
+    '/index'
   ])('finds the page %j is built from a source file', href => {
     expect(pageExists(href, SOURCES_ROOT)).toBe(true)
   })
@@ -102,13 +109,15 @@ describe('page exists', () => {
     '/skills/no-such-skill',
     '/fetched-skill',
     '/docs/fetched-skill',
-    '/skills/nested/fetched-skill'
+    '/skills/nested/fetched-skill',
+    '/tsx-index/index',
+    '/mdx-index/index'
   ])('reports %j as missing when gatsby builds no page from its file', href => {
     expect(pageExists(href, SOURCES_ROOT)).toBe(false)
   })
 
   test('reads content with the extensions gatsby-plugin-mdx compiles', () => {
-    const { plugins } = require('../../../gatsby-config')
+    const { plugins } = require('../../../../gatsby-config')
     const mdx = plugins.find(plugin => plugin.resolve === 'gatsby-plugin-mdx')
     expect([...CONTENT_EXTENSIONS].sort()).toEqual(
       [...mdx.options.extensions].sort()

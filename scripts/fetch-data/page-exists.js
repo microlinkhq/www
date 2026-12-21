@@ -28,21 +28,23 @@ const isPageFile = file =>
   !file.split('/').includes(IGNORED_PAGE_DIR) &&
   !IGNORED_PAGE_FILE.test(path.posix.basename(file))
 
-const pageFilesOf = route =>
-  PAGE_EXTENSIONS.flatMap(extension => [
-    `${route}${extension}`,
+const isIndexRoute = route => path.posix.basename(route) === 'index'
+
+const candidatesOf = (route, extensions) =>
+  extensions.flatMap(extension => [
+    ...(isIndexRoute(route) ? [] : [`${route}${extension}`]),
     `${route}/index${extension}`
   ])
+
+const pageFilesOf = route =>
+  candidatesOf(route, PAGE_EXTENSIONS)
     .filter(isPageFile)
     .map(file => `src/pages${file}`)
 
 const contentFilesOf = route =>
   route.startsWith(CONTENT_WITHOUT_PAGES)
     ? []
-    : CONTENT_EXTENSIONS.flatMap(extension => [
-      `src/content${route}${extension}`,
-      `src/content${route}/index${extension}`
-    ])
+    : candidatesOf(route, CONTENT_EXTENSIONS).map(file => `src/content${file}`)
 
 const skillFilesOf = route => {
   if (!route.startsWith(SKILLS_ROUTE)) return []
