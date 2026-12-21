@@ -11,6 +11,8 @@ const MQL_OBJECT_OPENERS = [
 
 const CARRIES_KEY = /\bapiKey:|\bpro: true\b/
 
+const FUNCTION_KEY = /(?:^|[{,])\s*function:/m
+
 const KEYLESS_FUNCTION_CLAIMS = [
   /\bwith or without (?:an?|the) (?:free )?(?:API )?key\b/i,
   /\bthe free endpoint and the free API key alike\b/i,
@@ -88,9 +90,7 @@ const firstLine = block => block.trim().split('\n')[0]
 const keylessFunctionExamples = () =>
   SOURCES.flatMap(file =>
     mqlObjects(read(file))
-      .filter(
-        block => /^\s*function:/m.test(block) || /[{,]\s*function:/.test(block)
-      )
+      .filter(block => FUNCTION_KEY.test(block))
       .filter(block => !CARRIES_KEY.test(block))
       .map(block => `${file} → ${firstLine(block)}`)
   )
@@ -153,6 +153,12 @@ describe('a function needs an API key', () => {
   test('the scanner reads a block past the braces of a template literal', () => {
     const body = " url: 'u', function: `() => $" + '{1}` '
     expect(mqlObjects(`<X mqlCode={{${body}}} />`)).toEqual([body])
+  })
+
+  test('the scanner spots a function key first or after another key', () => {
+    expect(FUNCTION_KEY.test(" function: '() => 1'")).toBe(true)
+    expect(FUNCTION_KEY.test("url: 'u', function: '() => 1'")).toBe(true)
+    expect(FUNCTION_KEY.test("url: 'u', note: 'a function: here'")).toBe(false)
   })
 
   test('the scanner reads mqlCode and mql objects in page sources', () => {
