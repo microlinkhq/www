@@ -481,7 +481,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I try it without a credit card?',
-    text: `Yes. The free API key renews ${FREE_PLAN_REQUESTS_PER_DAY} requests every day with no card, and function, screenshot, PDF, metadata and markdown are all included on it. Without a key, ${KEYLESS_REQUESTS_PER_DAY} requests a day still work for everything except functions.`
+    text: `Yes. The free API key renews ${FREE_PLAN_REQUESTS_PER_DAY} requests every day with no card, and function, screenshot, PDF, metadata and markdown are all included on it. Without a key, ${KEYLESS_REQUESTS_PER_DAY} screenshot, PDF, metadata or markdown requests a day still work; functions need the key.`
   }
 ]
 

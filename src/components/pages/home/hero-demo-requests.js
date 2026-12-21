@@ -164,6 +164,8 @@ const canonicalDemoUrl = (url, vertical) => {
   return match ? match[1].url : url
 }
 
+const runsFunction = vertical => Boolean(REQUEST_OPTS[vertical]?.function)
+
 const snapshotKeyFor = (vertical, url) => {
   const match = demosFor(vertical).find(([, demo]) => demo.url === url)
   return match ? match[0] : null
@@ -178,6 +180,7 @@ module.exports = {
   SNAPSHOT_URLS,
   SNAPSHOT_DEMOS,
   snapshotKeyFor,
+  runsFunction,
   INITIAL_VERTICAL,
   heroDemoPath,
   shortUrl,

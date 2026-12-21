@@ -265,7 +265,7 @@ export const COMPARISON = {
       href: '/pricing',
       microlink: `${FREE_PLAN_REQUESTS_PER_DAY}/day`,
       playwright: 'Open source',
-      note: `Signing up for a Microlink key, with no card, gives ${FREE_PLAN_REQUESTS_PER_DAY} requests per day, functions included; without a key, ${KEYLESS_REQUESTS_PER_DAY} per day still go through for everything except functions. Playwright ships under Apache-2.0; the hosting bill is yours.`
+      note: `Signing up for a Microlink key, with no card, gives ${FREE_PLAN_REQUESTS_PER_DAY} requests per day, functions included; without a key, ${KEYLESS_REQUESTS_PER_DAY} screenshots, PDFs or metadata calls per day still go through, but no functions. Playwright ships under Apache-2.0; the hosting bill is yours.`
     }
   ],
   note: LAST_VERIFIED
@@ -415,15 +415,15 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What are the rate limits?',
-    text: `Paid plans apply no throttling: run as many parallel requests as the monthly quota allows. The free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} requests at a time against ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, and ${KEYLESS_REQUESTS_PER_DAY} a day work with no key at all, except functions, which need one.`,
+    text: `Paid plans apply no throttling: run as many parallel requests as the monthly quota allows. The free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} requests at a time against ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, and ${KEYLESS_REQUESTS_PER_DAY} screenshot, PDF or metadata requests a day work with no key at all. Functions need the key.`,
     answer: (
       <div>
         Paid plans apply no throttling: run as many parallel requests as the
         monthly <Link href='/docs/api/basics/rate-limit'>quota</Link> allows.
         The free API key runs {FREE_PLAN_CONCURRENT_REQUESTS}&nbsp;requests at a
         time against {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day, and{' '}
-        {KEYLESS_REQUESTS_PER_DAY}&nbsp;a day work with no key at all, except
-        functions, which need one.
+        {KEYLESS_REQUESTS_PER_DAY}&nbsp;screenshot, PDF or metadata requests a
+        day work with no key at all. Functions need the key.
       </div>
     )
   },

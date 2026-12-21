@@ -48,6 +48,16 @@ describe('hero result panel actions', () => {
     expect(link).toContain('rel="noopener noreferrer"')
   })
 
+  test('a function has no link: a browser cannot send the key it needs', () => {
+    const html = render({
+      status: 'success',
+      body: BODY,
+      D: { vertical: 'function', fullUrl: FULL_URL }
+    })
+    expect(browserLink(html)).toBeUndefined()
+    expect(html).toContain('aria-label="Copy result"')
+  })
+
   test('search has no link: its API URL is a placeholder, not the search', () => {
     const html = render({
       status: 'success',

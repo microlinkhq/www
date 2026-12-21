@@ -16,7 +16,8 @@ const FUNCTION_KEY = /(?:^|[{,])\s*function:/
 const KEYLESS_FUNCTION_CLAIMS = [
   /\bwith or without (?:an?|the) (?:free )?(?:API )?key\b/i,
   /\bthe free endpoint and the free API key alike\b/i,
-  /\bwithout a key or with the free key\b/i
+  /\bwithout a key or with the free key\b/i,
+  /\bexcept (?:for )?functions\b/i
 ]
 
 const FUNCTION_REQUESTERS_BY_TOOL_PAGE = {
@@ -56,6 +57,7 @@ const GUARDED_PHRASES = [
   [KEYLESS_FUNCTION_CLAIMS[0], 'with or without the free key'],
   [KEYLESS_FUNCTION_CLAIMS[1], 'the free endpoint and the free API key alike'],
   [KEYLESS_FUNCTION_CLAIMS[2], 'without a key or with the free key'],
+  [KEYLESS_FUNCTION_CLAIMS[3], 'still work for everything except functions'],
   [NO_ACCOUNT_CLAIM, 'This page needs no login and no credit card.'],
   [NO_ACCOUNT_CLAIM, 'The tool needs no account.'],
   [NO_ACCOUNT_CLAIM, 'The tool needs no key.']
