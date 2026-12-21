@@ -44,6 +44,8 @@ describe('page exists', () => {
     '/../../gatsby-node',
     '/%2E%2E%2F%2E%2E%2Fgatsby-node',
     '/integrations/%2E%2E%2Fmetadata',
+    '/%2E%2Fmetadata',
+    '/docs/%2E%2Fguides',
     '/%zz'
   ])('reports %j as missing', href => {
     expect(pageExists(href)).toBe(false)
