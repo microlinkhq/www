@@ -15,8 +15,12 @@ const FREE_PLAN_CLAIMS = [
     'On the free plan, a video records at 15 frames per second unless you set `fps` or [detach](/docs/api/parameters/detach) the request',
     1
   ],
-  [SDK_PAGE, '(default: `30`, `15` on the free plan, max `60`)', 1],
-  [USE_CASE, '15 on the free plan', 4]
+  [
+    SDK_PAGE,
+    '(default: `30`, `15` on the free plan unless detached, max `60`)',
+    1
+  ],
+  [USE_CASE, '15 on the free plan unless detached', 4]
 ]
 
 const read = file => readFileSync(path.join(SRC, file), 'utf8')
