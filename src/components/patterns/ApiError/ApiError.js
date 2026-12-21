@@ -9,10 +9,6 @@ const PricingLink = ({ children, ...props }) => (
   </Link>
 )
 
-const FreeKeyLink = ({ children }) => (
-  <Link href={signupUrl({ cta: 'efunction' })}>{children}</Link>
-)
-
 const FRAGMENTS = {
   ERATE: LinkComponent => (
     <>
@@ -50,7 +46,8 @@ const TOOL_FRAGMENTS = {
   EFUNCTION: () => (
     <>
       Functions run only with an API key.{' '}
-      <FreeKeyLink>Get a free one</FreeKeyLink>, no credit card asked.
+      <Link href={signupUrl({ cta: 'efunction' })}>Get a free one</Link>, no
+      credit card asked.
     </>
   ),
   ERATE: () =>
