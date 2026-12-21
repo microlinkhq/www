@@ -42,14 +42,18 @@ const FRAGMENTS = {
   )
 }
 
+const FreeKeyPrompt = ({ subject, cta }) => (
+  <>
+    {subject} only with an API key.{' '}
+    <Link href={signupUrl({ cta })}>Get a free one</Link>, no credit card asked.
+  </>
+)
+
 const TOOL_FRAGMENTS = {
-  EFUNCTION: () => (
-    <>
-      Functions run only with an API key.{' '}
-      <Link href={signupUrl({ cta: 'efunction' })}>Get a free one</Link>, no
-      credit card asked.
-    </>
-  ),
+  EFUNCTION: () => <FreeKeyPrompt subject='Functions run' cta='efunction' />,
+  EEVALUATE: () => <FreeKeyPrompt subject='Evaluate runs' cta='eevaluate' />,
+  ESCRIPTS: () => <FreeKeyPrompt subject='Scripts run' cta='escripts' />,
+  EMODULES: () => <FreeKeyPrompt subject='Modules run' cta='emodules' />,
   ERATE: () =>
     'You\u2019ve reached your request limit. Try again once it resets.',
   ETIMEOUT: () => 'The page took too long to respond. Try again in a moment.',

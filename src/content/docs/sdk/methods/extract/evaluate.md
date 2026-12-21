@@ -12,10 +12,12 @@ It evaluates the JavaScript provided inside the browser context over the target 
 
 It's quite similar to [selector](/docs/sdk/methods/extract/selector), but designed to specify the value to be obtained in a JavaScript-like way.
 
+A rule with `evaluate` needs a client created with an `apiKey`, and the free one works. Without one, the request fails with [EEVALUATE](/docs/api/basics/error-codes#eevaluate) before anything runs.
+
 ```js
 import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const getNextVersion = url =>
   microlink.extract(url, {

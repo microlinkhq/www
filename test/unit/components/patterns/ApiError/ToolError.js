@@ -39,6 +39,24 @@ describe('ToolError', () => {
     expect(markup).not.toMatch(/>Try again</)
   })
 
+  test.each([
+    ['EEVALUATE', 'Evaluate needs an API key', 'Evaluate runs only with'],
+    ['ESCRIPTS', 'Scripts need an API key', 'Scripts run only with'],
+    ['EMODULES', 'Modules need an API key', 'Modules run only with']
+  ])('%s points to a free key, with no retry', (code, title, sentence) => {
+    const markup = render({ error: { code, message: 'raw api message' } })
+    expect(markup).toContain(title)
+    expect(markup).toContain(sentence)
+    expect(markup).toContain('Get a free one')
+    expect(markup).toContain(', no credit card asked.')
+    expect(markup).toContain(
+      `dashboard.microlink.io/signup?from=/&amp;cta=${code.toLowerCase()}`
+    )
+    expect(markup).not.toContain('raw api message')
+    expect(markup).not.toContain('Get Pro for')
+    expect(markup).not.toMatch(/>Try again</)
+  })
+
   test('a numeric 429 code is the rate-limit upgrade', () => {
     const markup = render({ error: { code: 429 } })
     expect(markup).toContain('Daily limit reached')

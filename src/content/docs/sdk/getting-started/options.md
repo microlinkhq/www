@@ -59,9 +59,9 @@ const { url } = await microlink.screenshot('https://example.com', {
 - [waitUntil](/docs/api/parameters/waitUntil) `<string> | <string[]>`: the browser lifecycle events to wait for (default: `'auto'`).
 - [click](/docs/api/parameters/click) `<string> | <string[]>`: clicks the elements matching the CSS selectors.
 - [scroll](/docs/api/parameters/scroll) `<string>`: scrolls to the element matching the CSS selector.
-- [scripts](/docs/api/parameters/scripts) `<string> | <string[]>`: injects scripts into the page, as code or URLs.
+- [scripts](/docs/api/parameters/scripts) `<string> | <string[]>`: injects scripts into the page, as code or URLs. It needs an `apiKey`.
 - [styles](/docs/api/parameters/styles) `<string> | <string[]>`: injects styles into the page, as CSS rules or URLs.
-- [modules](/docs/api/parameters/modules) `<string> | <string[]>`: injects ES modules into the page.
+- [modules](/docs/api/parameters/modules) `<string> | <string[]>`: injects ES modules into the page. It needs an `apiKey`.
 
 Dismiss a consent dialog, hide the promo banner, and wait for the chart to render before capturing:
 
