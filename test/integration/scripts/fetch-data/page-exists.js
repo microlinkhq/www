@@ -7,6 +7,8 @@ import { afterAll, describe, expect, test } from 'vitest'
 import {
   CONTENT_EXTENSIONS,
   SKILLS_CONTENT_DIR,
+  isFetchedPage,
+  missingCheckedInPages,
   pageExists
 } from '../../../../scripts/fetch-data/page-exists'
 
@@ -122,5 +124,34 @@ describe('page exists', () => {
     expect([...CONTENT_EXTENSIONS].sort()).toEqual(
       [...mdx.options.extensions].sort()
     )
+  })
+})
+
+describe('fetched page', () => {
+  test.each([
+    '/skills/fetched-skill',
+    '/skills/fetched-skill/',
+    '/skills/%6Detascraper'
+  ])('knows %j is built from data fetched at build time', href => {
+    expect(isFetchedPage(href)).toBe(true)
+  })
+
+  test.each(['/metadata', '/skills', '/docs/skills/x', '/integrations'])(
+    'knows %j is built from checked-in source',
+    href => {
+      expect(isFetchedPage(href)).toBe(false)
+    }
+  )
+})
+
+describe('missing checked-in pages', () => {
+  test('lists links to checked-in routes with no page, and skips fetched pages', () => {
+    const links = [
+      { text: 'metadata', href: '/metadata' },
+      { text: 'gone', href: '/no-such-use-case-page' },
+      { text: 'skill', href: '/skills/not-fetched-here' },
+      { text: 'index alias', href: '/blog/index' }
+    ]
+    expect(missingCheckedInPages(links)).toEqual([links[1], links[3]])
   })
 })

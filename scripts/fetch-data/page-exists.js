@@ -46,8 +46,10 @@ const contentFilesOf = route =>
     ? []
     : candidatesOf(route, CONTENT_EXTENSIONS).map(file => `src/content${file}`)
 
+const isSkillRoute = route => route.startsWith(SKILLS_ROUTE)
+
 const skillFilesOf = route => {
-  if (!route.startsWith(SKILLS_ROUTE)) return []
+  if (!isSkillRoute(route)) return []
   const name = route.slice(SKILLS_ROUTE.length)
   if (name.includes('/')) return []
   return CONTENT_EXTENSIONS.map(
@@ -74,9 +76,16 @@ const pageExists = (href, root = ROOT) => {
   )
 }
 
+const isFetchedPage = href => isSkillRoute(routeOf(href))
+
+const missingCheckedInPages = links =>
+  links.filter(({ href }) => !isFetchedPage(href) && !pageExists(href))
+
 module.exports = {
   CONTENT_EXTENSIONS,
   SITE_ORIGIN,
   SKILLS_CONTENT_DIR,
+  isFetchedPage,
+  missingCheckedInPages,
   pageExists
 }

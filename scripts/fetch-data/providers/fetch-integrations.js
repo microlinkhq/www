@@ -102,4 +102,3 @@ module.exports.after = ['fetch-skills.js']
 module.exports.MANIFEST_URL = MANIFEST_URL
 module.exports.fetchManifest = fetchManifest
 module.exports.validateManifest = validateManifest
-module.exports.requirePages = requirePages
