@@ -23,15 +23,21 @@ const readsMissingElement = selector =>
     tag => !ELEMENTS_ON_EXAMPLE_COM.has(tag.toLowerCase())
   )
 
+const QUOTED_SELECTOR = String.raw`\\?(?<quote>['"])(?<selector>(?:\\[\s\S]|(?!\k<quote>)[^\\])+?)\\?\k<quote>`
+
+const SELECTOR_PREFIXES = [
+  String.raw`selector(?:All)?:\s*`,
+  String.raw`\$\$?eval\(\s*`,
+  String.raw`waitForSelector[:(]\s*`,
+  String.raw`querySelector(?:All)?\(\s*`,
+  String.raw`page\.\$\$?\(\s*`,
+  String.raw`page\.(?:click|hover|focus|type)\(\s*`,
+  String.raw`\b(?:click|element|hide|remove|scroll):\s*\[?\s*`
+]
+
 const SELECTOR_PATTERNS = [
-  /selector(?:All)?:\s*\\?['"]([^'"\\]+)/g,
-  /\$\$?eval\(\s*\\?['"]([^'"\\]+)/g,
-  /waitForSelector[:(]\s*\\?['"]([^'"\\]+)/g,
-  /querySelector(?:All)?\(\s*\\?['"]([^'"\\]+)/g,
-  /\.selector(?:All)?=([^&\s\\'"]+)/g,
-  /page\.\$\$?\(\s*\\?['"]([^'"\\]+)/g,
-  /page\.(?:click|hover|focus|type)\(\s*\\?['"]([^'"\\]+)/g,
-  /\b(?:click|element|hide|remove|scroll):\s*\[?\s*\\?['"]([^'"\\]+)/g
+  ...SELECTOR_PREFIXES.map(prefix => new RegExp(prefix + QUOTED_SELECTOR, 'g')),
+  /\.selector(?:All)?=(?<selector>[^&\s\\'"]+)/g
 ]
 
 const URL_PATTERN = /https?:\/\/[^\s'"`\\)]+/g
@@ -67,21 +73,25 @@ const nearestTarget = (lines, index) => {
   return null
 }
 
-const selectorsOn = line =>
+const lineIndexOf = (text, offset) =>
+  text.slice(0, offset).split('\n').length - 1
+
+const selectorsIn = text =>
   SELECTOR_PATTERNS.flatMap(pattern =>
-    [...line.matchAll(pattern)]
-      .filter(({ index }) => line[index - 1] !== '`')
-      .map(([, selector]) => decodeURIComponent(selector).trim())
+    [...text.matchAll(pattern)]
+      .filter(({ index }) => text[index - 1] !== '`')
+      .map(({ index, groups }) => ({
+        selector: decodeURIComponent(groups.selector).trim(),
+        line: lineIndexOf(text, index)
+      }))
   )
 
 const findBrokenExampleComSelectors = (file, text) => {
   const lines = text.split('\n')
-  return lines.flatMap((line, index) =>
-    selectorsOn(line)
-      .filter(readsMissingElement)
-      .filter(() => nearestTarget(lines, index) === EXAMPLE_COM)
-      .map(selector => `${file}:${index + 1} reads '${selector}'`)
-  )
+  return selectorsIn(text)
+    .filter(({ selector }) => readsMissingElement(selector))
+    .filter(({ line }) => nearestTarget(lines, line) === EXAMPLE_COM)
+    .map(({ selector, line }) => `${file}:${line + 1} reads '${selector}'`)
 }
 
 const sourceFiles = () =>
@@ -145,6 +155,25 @@ describe('examples that run against example.com', () => {
       expect(stale).toEqual([])
     }
   )
+
+  test.each([
+    [
+      "  url: 'https://example.com',\n  data: { a: { selector: 'p[title=\"x\"] > a' } }",
+      'reads \'p[title="x"] > a\''
+    ],
+    [
+      "  url: 'https://example.com',\n  data: { a: { selector: \"p[title='x'] > h2\" } }",
+      "reads 'p[title='x'] > h2'"
+    ],
+    [
+      "microlink.function('https://example.com', ({ page }) =>\n  page.$$eval(\n    'a[href],button',\n    els => els.length\n  ))",
+      "reads 'a[href],button'"
+    ]
+  ])('catches %j', (snippet, finding) => {
+    expect(findBrokenExampleComSelectors('snippet', snippet)).toEqual([
+      expect.stringContaining(finding)
+    ])
+  })
 
   test.each([
     ["page.$('h1')", 'h1'],

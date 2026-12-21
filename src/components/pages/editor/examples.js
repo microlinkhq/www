@@ -194,7 +194,7 @@ export const EXAMPLES = [
     label: 'Get agent-ready page state',
     files: filesFromEntry(
       toSdkSnippet({
-        url: 'https://example.com',
+        url: 'https://news.ycombinator.com',
         fn: `({ page }) => page.$$eval(
   'a[href],button,input:not([type=hidden]),select,textarea,[role=button],[role=link]',
   elements => {
