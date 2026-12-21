@@ -23,7 +23,15 @@ const readsMissingElement = selector =>
     tag => !ELEMENTS_ON_EXAMPLE_COM.has(tag.toLowerCase())
   )
 
-const QUOTED_SELECTOR = String.raw`\\?(?<quote>['"])(?<selector>(?:\\[\s\S]|(?!\k<quote>)[^\\])+?)\\?\k<quote>`
+const QUOTED_SELECTOR = String.raw`(?<escape>\\?)(?<quote>['"])(?<selector>(?:\\[\s\S]|(?!\k<quote>)[^\\])+?)\k<escape>\k<quote>`
+
+const decodeOrKeep = selector => {
+  try {
+    return decodeURIComponent(selector)
+  } catch {
+    return selector
+  }
+}
 
 const SELECTOR_PREFIXES = [
   String.raw`selector(?:All)?:\s*`,
@@ -81,7 +89,7 @@ const selectorsIn = text =>
     [...text.matchAll(pattern)]
       .filter(({ index }) => text[index - 1] !== '`')
       .map(({ index, groups }) => ({
-        selector: decodeURIComponent(groups.selector).trim(),
+        selector: decodeOrKeep(groups.selector).trim(),
         line: lineIndexOf(text, index)
       }))
   )
@@ -164,6 +172,14 @@ describe('examples that run against example.com', () => {
     [
       "  url: 'https://example.com',\n  data: { a: { selector: \"p[title='x'] > h2\" } }",
       "reads 'p[title='x'] > h2'"
+    ],
+    [
+      "  url: 'https://example.com',\n  data: { a: { selector: 'p[title=\\'x\\'] > h2' } }",
+      "reads 'p[title=\\'x\\'] > h2'"
+    ],
+    [
+      "  url: 'https://example.com',\n  data: { a: { selector: 'p[title=\"100%\"] > h2' } }",
+      'reads \'p[title="100%"] > h2\''
     ],
     [
       "microlink.function('https://example.com', ({ page }) =>\n  page.$$eval(\n    'a[href],button',\n    els => els.length\n  ))",
