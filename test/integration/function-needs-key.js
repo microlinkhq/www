@@ -5,8 +5,11 @@ import { describe, expect, test } from 'vitest'
 const MQL_OBJECT_OPENERS = [
   { opener: 'mqlCode={{', depth: 2 },
   { opener: 'mqlCode: {', depth: 1 },
-  { opener: 'mql: {', depth: 1 }
+  { opener: 'mql: {', depth: 1 },
+  { opener: 'request: {', depth: 1 }
 ]
+
+const CARRIES_KEY = /\bapiKey:|\bpro: true\b/
 
 const KEYLESS_FUNCTION_CLAIMS = [
   /\bwith or without (?:an?|the) (?:free )?(?:API )?key\b/i,
@@ -88,7 +91,7 @@ const keylessFunctionExamples = () =>
       .filter(
         block => /^\s*function:/m.test(block) || /[{,]\s*function:/.test(block)
       )
-      .filter(block => !/\bapiKey:/.test(block))
+      .filter(block => !CARRIES_KEY.test(block))
       .map(block => `${file} → ${firstLine(block)}`)
   )
 
