@@ -1,0 +1,93 @@
+import { describe, expect, test } from 'vitest'
+
+import {
+  CARRIES_KEY,
+  DOCS,
+  SOURCES,
+  codeFences,
+  firstLine,
+  mqlObjects,
+  optionKey,
+  read
+} from '../utils/mql-examples'
+
+const KEY_GATED_OPTIONS = ['scripts', 'modules', 'evaluate']
+
+const CREATES_CLIENT = /\bcreateClient\(/
+
+const KEY_REQUIREMENT_STATEMENTS = {
+  'src/content/docs/api/parameters/scripts.md':
+    'Scripts need an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [ESCRIPTS](/docs/api/basics/error-codes#escripts)',
+  'src/content/docs/api/parameters/modules.md':
+    'Modules need an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EMODULES](/docs/api/basics/error-codes#emodules)',
+  'src/content/docs/api/parameters/data.md':
+    'A rule with `evaluate` needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EEVALUATE](/docs/api/basics/error-codes#eevaluate)',
+  'src/content/docs/sdk/methods/extract/evaluate.md':
+    'A rule with `evaluate` needs a client created with an `apiKey`, and the free one works',
+  'src/content/docs/sdk/getting-started/overview.md':
+    'So do the [scripts](/docs/api/parameters/scripts) and [modules](/docs/api/parameters/modules) options and the [evaluate](/docs/sdk/methods/extract/evaluate) rule property.'
+}
+
+const keylessExamples = option =>
+  SOURCES.flatMap(file =>
+    mqlObjects(read(file))
+      .filter(block => optionKey(option).test(block))
+      .filter(block => !CARRIES_KEY.test(block))
+      .map(block => `${file} → ${firstLine(block)}`)
+  )
+
+const keylessClientSnippets = option =>
+  DOCS.flatMap(file =>
+    codeFences(read(file))
+      .filter(
+        code =>
+          CREATES_CLIENT.test(code) &&
+          optionKey(option).test(code) &&
+          !/\bapiKey\b/.test(code)
+      )
+      .map(code => `${file} → ${firstLine(code)}`)
+  )
+
+describe.each(KEY_GATED_OPTIONS)('%s needs an API key', option => {
+  test('every example object carries an apiKey', () => {
+    expect(keylessExamples(option)).toEqual([])
+  })
+
+  test('no client snippet sends it without an apiKey', () => {
+    expect(keylessClientSnippets(option)).toEqual([])
+  })
+})
+
+describe('key requirement statements', () => {
+  test.each(Object.entries(KEY_REQUIREMENT_STATEMENTS))(
+    '%s says the option needs a key',
+    (file, statement) => {
+      expect(read(file)).toContain(statement)
+    }
+  )
+})
+
+describe('the scanner', () => {
+  test.each(KEY_GATED_OPTIONS)(
+    'spots %s first or after another key',
+    option => {
+      expect(optionKey(option).test(` ${option}: 'x'`)).toBe(true)
+      expect(optionKey(option).test(`url: 'u', ${option}: 'x'`)).toBe(true)
+      expect(
+        optionKey(option).test(`url: 'u', note: 'a ${option}: here'`)
+      ).toBe(false)
+    }
+  )
+
+  test('spots an option nested in another option', () => {
+    const body = " url: 'u', screenshot: { scripts: 'x' } "
+    expect(mqlObjects(`<X mqlCode={{${body}}} />`)).toEqual([body])
+    expect(optionKey('scripts').test(body)).toBe(true)
+  })
+
+  test('reads a key from apiKey or pro', () => {
+    expect(CARRIES_KEY.test("url: 'u', apiKey: 'k'")).toBe(true)
+    expect(CARRIES_KEY.test("url: 'u', pro: true")).toBe(true)
+    expect(CARRIES_KEY.test("url: 'u'")).toBe(false)
+  })
+})
