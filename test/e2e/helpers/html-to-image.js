@@ -2,10 +2,13 @@ import { describe, expect, test } from 'vitest'
 
 import {
   MAX_REQUEST_URL_LENGTH,
+  RENDER_URL,
   buildRender
 } from '../../../src/helpers/html-to-image'
 
 const API_KEY = process.env.MICROLINK_API_KEY
+const RENDER_PAGE_ORIGIN = process.env.RENDER_PAGE_ORIGIN
+const FREE_ENDPOINT = process.env.HTML_TO_IMAGE_FREE === '1'
 const API_ORIGIN = 'https://api.microlink.io'
 const PRO_ORIGIN = 'https://pro.microlink.io'
 const TEST_TIMEOUT = 60_000
@@ -22,10 +25,24 @@ const STACKED_HTML = `${STANDARDS_MODE}<body style="margin:0">${block(
   'top'
 )}${block('bottom')}</body>`
 
-const fetchImage = async url => {
-  const response = await fetch(url.replace(API_ORIGIN, PRO_ORIGIN), {
-    headers: { 'x-api-key': API_KEY }
-  })
+const onRenderPage = url => {
+  if (!RENDER_PAGE_ORIGIN) return url
+  const api = new URL(url)
+  const target = new URL(api.searchParams.get('url'))
+  const page = new URL(RENDER_URL)
+  target.protocol = new URL(RENDER_PAGE_ORIGIN).protocol
+  target.host = new URL(RENDER_PAGE_ORIGIN).host
+  target.pathname = page.pathname
+  api.searchParams.set('url', target.toString())
+  return api.toString()
+}
+
+const fetchImage = async (url, { keyless = false } = {}) => {
+  const response = keyless
+    ? await fetch(onRenderPage(url))
+    : await fetch(onRenderPage(url).replace(API_ORIGIN, PRO_ORIGIN), {
+      headers: { 'x-api-key': API_KEY }
+    })
   expect(response.status).toBe(200)
   return Buffer.from(await response.arrayBuffer())
 }
@@ -162,6 +179,20 @@ describe.skipIf(!API_KEY)('html to image URL', () => {
       expect(url.length).toBeLessThanOrEqual(MAX_REQUEST_URL_LENGTH)
       const bytes = await fetchImage(url)
       expect(bytes.subarray(0, 8).toString('hex')).toBe(PNG_SIGNATURE)
+    },
+    TEST_TIMEOUT
+  )
+})
+
+describe.skipIf(!FREE_ENDPOINT)('html to image URL without an API key', () => {
+  test(
+    'the free endpoint renders the HTML and runs its inline scripts',
+    async () => {
+      const { url } = await buildRender(SCRIPTED_HTML, FIT)
+      expect(new URL(url).searchParams.has('scripts')).toBe(false)
+      const bytes = await fetchImage(url, { keyless: true })
+      expect(bytes.subarray(0, 8).toString('hex')).toBe(PNG_SIGNATURE)
+      expect(pngSize(bytes).height).toBe(150)
     },
     TEST_TIMEOUT
   )

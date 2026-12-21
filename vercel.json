@@ -233,6 +233,23 @@
           "value": "cross-origin"
         }
       ]
+    },
+    {
+      "source": "/render.html",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src * data: blob: 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; worker-src 'none'; form-action 'none'; sandbox allow-scripts"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
     }
   ],
   "redirects": [

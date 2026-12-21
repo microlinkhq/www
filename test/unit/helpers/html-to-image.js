@@ -28,11 +28,16 @@ import {
   findVariables,
   imageFilename,
   renderHtml,
-  renderScript,
   renderTarget,
   toQuery,
   toRenderOptions
 } from '../../../src/helpers/html-to-image'
+import {
+  FIT_PARAM,
+  NETWORK_NOT_BLOCKED,
+  PAYLOAD_PARAM,
+  RENDER_SCRIPT
+} from '../../../src/helpers/html-render-page'
 
 const HTML = '<h1 style="font-family: Georgia">Ünïcode ✓ card</h1>'
 const CARD = '<p>{{tag}}</p><h1>{{ title }}</h1><footer>{{site}}</footer>'
@@ -51,9 +56,20 @@ const incompressible = length =>
     String.fromCharCode(0x4e00 + ((index * 7919) % 20000))
   ).join('')
 
+const pageSearch = ({ payload, fullPage }, search) => {
+  const query = new URLSearchParams(search)
+  if (fullPage) query.set(FIT_PARAM, '1')
+  query.set(PAYLOAD_PARAM, payload)
+  return `?${query}`
+}
+
+const BLOCKED_FETCH = () => Promise.reject(new TypeError('Failed to fetch'))
+
+const OPEN_FETCH = () => Promise.resolve({ ok: true })
+
 const runInPage = async (
-  script,
-  { search = '', measured = 180, images = [] } = {}
+  target,
+  { search = '', measured = 180, images = [], fetch = BLOCKED_FETCH } = {}
 ) => {
   const page = {
     written: '',
@@ -104,7 +120,8 @@ const runInPage = async (
       page.resize = this.callback
     }
   }
-  await runInNewContext(script, {
+  await runInNewContext(RENDER_SCRIPT, {
+    fetch,
     ResizeObserver,
     atob,
     Blob,
@@ -118,7 +135,7 @@ const runInPage = async (
     Array,
     Promise,
     Math,
-    location: { search },
+    location: { search: pageSearch(target, search) },
     document,
     window: { scrollY: 0 },
     getComputedStyle: () => ({
@@ -130,8 +147,10 @@ const runInPage = async (
   return page
 }
 
-const scriptFor = async (html, values, options = {}) =>
-  renderScript(await compressPayload(html, values), options)
+const scriptFor = async (html, values, { fullPage = false } = {}) => ({
+  payload: await compressPayload(html, values),
+  fullPage
+})
 
 const measure = ({ body, scrollY = 0, styleOf }) =>
   runInNewContext(`(${MEASURE_CONTENT_HEIGHT})()`, {
@@ -390,20 +409,37 @@ describe('variables', () => {
     )
   })
 
-  test('the target URL carries the values as query parameters', () => {
-    expect(renderTarget({})).toBe(RENDER_URL)
-    expect(renderTarget({ title: 'A & B', tag: 'café' })).toBe(
-      `${RENDER_URL}?title=A+%26+B&tag=caf%C3%A9`
+  test('the target URL carries the values, then the fit flag, then the payload', () => {
+    expect(renderTarget('abc')).toBe(`${RENDER_URL}?html.gz=abc`)
+    expect(renderTarget('abc', { title: 'A & B', tag: 'café' })).toBe(
+      `${RENDER_URL}?title=A+%26+B&tag=caf%C3%A9&html.gz=abc`
     )
+    expect(renderTarget('abc', {}, { fullPage: true })).toBe(
+      `${RENDER_URL}?html.fit=1&html.gz=abc`
+    )
+  })
+
+  test('no placeholder can be named like the payload or the fit flag', () => {
+    for (const name of [PAYLOAD_PARAM, FIT_PARAM]) {
+      expect(findVariables(`{{${name}}}`)).toEqual([])
+    }
   })
 })
 
 describe('the page script', () => {
-  test('parses as JavaScript, with and without fit height', async () => {
-    for (const fullPage of [false, true]) {
-      const script = await scriptFor(CARD, {}, { fullPage })
-      expect(() => runInNewContext(`() => ${script}`)).not.toThrow()
-    }
+  test('parses as JavaScript', () => {
+    expect(() => runInNewContext(`() => ${RENDER_SCRIPT}`)).not.toThrow()
+  })
+
+  test('renders nothing when the page can reach the network, so a lifted CSP never runs caller code with it', async () => {
+    const page = await runInPage(await scriptFor(CARD, {}), {
+      fetch: OPEN_FETCH
+    })
+    expect(page.opened).toBeUndefined()
+    expect(page.written).toBe('')
+    expect(page.textContent).toBe(
+      `${RENDER_FAILED_IN_PAGE}${NETWORK_NOT_BLOCKED}`
+    )
   })
 
   test('writes the whole document, so doctype, body attributes and scripts survive', async () => {
@@ -497,15 +533,11 @@ describe('the page script', () => {
     )
     expect(image.loading).toBe('eager')
     expect(page.height.value).toBe('180px')
-    expect(renderScript('x', { fullPage: true })).not.toMatch(
-      /fonts\.ready|\.decode\(/
-    )
+    expect(RENDER_SCRIPT).not.toMatch(/fonts\.ready|\.decode\(/)
   })
 
   test('a payload that cannot be read renders a visible error instead of the blank page', async () => {
-    const page = await runInPage(
-      renderScript('bm90LWd6aXA', { fullPage: false })
-    )
+    const page = await runInPage({ payload: 'bm90LWd6aXA', fullPage: false })
     expect(page.written).toBe('')
     expect(page.textContent).toMatch(new RegExp(`^${RENDER_FAILED_IN_PAGE}`))
   })
@@ -561,7 +593,7 @@ describe('MEASURE_CONTENT_HEIGHT', () => {
 
 describe('toQuery', () => {
   test('sets the viewport, density and format, with adblock off so no element is hidden', () => {
-    const query = toQuery('abc', { width: 640, height: 400, scale: 1 })
+    const query = toQuery({ width: 640, height: 400, scale: 1 })
     expect(query).toMatchObject({
       meta: false,
       adblock: false,
@@ -570,21 +602,23 @@ describe('toQuery', () => {
     })
     expect(query).not.toHaveProperty('html')
     expect(query).not.toHaveProperty('function')
+    expect(query).not.toHaveProperty('scripts')
+    expect(query).not.toHaveProperty('modules')
   })
 
   test('fit height captures the root element instead of the viewport', () => {
-    expect(toQuery('abc', { fullPage: true }).screenshot).toEqual({
+    expect(toQuery({ fullPage: true }).screenshot).toEqual({
       type: 'png',
       element: 'html'
     })
-    expect(toQuery('abc', { fullPage: false }).screenshot).toEqual({
+    expect(toQuery({ fullPage: false }).screenshot).toEqual({
       type: 'png'
     })
   })
 
-  test('the script never contains a raw script tag, which the API firewall blocks', async () => {
-    const query = toQuery(await compressHtml('<script>x()</script>'), {})
-    expect(query.scripts).not.toMatch(/<script/i)
+  test('the target never contains a raw script tag, which the API firewall blocks', async () => {
+    const { target } = await buildRender('<script>x()</script>', {})
+    expect(target).not.toMatch(/<script/i)
   })
 })
 
@@ -593,7 +627,9 @@ describe('buildRender', () => {
     const { url, target } = await buildRender(CARD, {}, { title: 'Hi' })
     const api = new URL(url)
     expect(api.origin).toBe('https://api.microlink.io')
-    expect(api.searchParams.get('url')).toBe(`${RENDER_URL}?title=Hi`)
+    expect(target).toMatch(
+      new RegExp(`^${RENDER_URL}\\?title=Hi&html\\.gz=[\\w-]+$`)
+    )
     expect(api.searchParams.get('url')).toBe(target)
     expect(api.searchParams.get('embed')).toBe('screenshot.url')
     expect(api.searchParams.has('apiKey')).toBe(false)
@@ -605,9 +641,13 @@ describe('buildRender', () => {
       {},
       { title: 'Hi', removed: 'x', empty: '' }
     )
-    expect(target).toBe(`${RENDER_URL}?title=Hi`)
-    const payload = query.scripts.match(/atob\('([\w-]+)'/)[1]
-    expect(JSON.parse(decompress(payload))[1]).toEqual({ title: 'Hi' })
+    const search = new URL(target).searchParams
+    expect([...search.keys()]).toEqual(['title', PAYLOAD_PARAM])
+    expect(search.get('title')).toBe('Hi')
+    expect(JSON.parse(decompress(search.get(PAYLOAD_PARAM)))[1]).toEqual({
+      title: 'Hi'
+    })
+    expect(query).not.toHaveProperty('scripts')
   })
 })
 
@@ -623,7 +663,8 @@ describe('renderHtml', () => {
       height: SCREENSHOT.height
     })
     const [target, query] = request.mock.calls[0]
-    expect(target).toBe(`${RENDER_URL}?title=Hi`)
+    expect(new URL(target).searchParams.get('title')).toBe('Hi')
+    expect(target.startsWith(`${RENDER_URL}?`)).toBe(true)
     expect(query).not.toHaveProperty('embed')
     expect(fetch.mock.calls[0][0]).toBe(SCREENSHOT.url)
   })
