@@ -28,7 +28,10 @@ const SELECTOR_PATTERNS = [
   /\$\$?eval\(\s*\\?['"]([^'"\\]+)/g,
   /waitForSelector[:(]\s*\\?['"]([^'"\\]+)/g,
   /querySelector(?:All)?\(\s*\\?['"]([^'"\\]+)/g,
-  /\.selector(?:All)?=([^&\s\\'"]+)/g
+  /\.selector(?:All)?=([^&\s\\'"]+)/g,
+  /page\.\$\$?\(\s*\\?['"]([^'"\\]+)/g,
+  /page\.(?:click|hover|focus|type)\(\s*\\?['"]([^'"\\]+)/g,
+  /\b(?:click|element|hide|remove|scroll):\s*\[?\s*\\?['"]([^'"\\]+)/g
 ]
 
 const URL_PATTERN = /https?:\/\/[^\s'"`\\)]+/g
@@ -130,6 +133,33 @@ describe('examples that run against example.com', () => {
   ])('catches %j', (snippet, finding) => {
     expect(findBrokenExampleComSelectors('snippet', snippet)).toEqual([
       expect.stringContaining(finding)
+    ])
+  })
+
+  test.each([
+    ["page.$('h1')", 'h1'],
+    ["page.$$('li')", 'li'],
+    ["page.click('button')", 'button'],
+    ["page.hover('nav')", 'nav'],
+    ["page.focus('input')", 'input'],
+    ["page.type('input', 'text')", 'input']
+  ])('catches the puppeteer call %s', (call, selector) => {
+    const snippet = `microlink.function('https://example.com', ({ page }) => ${call})`
+    expect(findBrokenExampleComSelectors('snippet', snippet)).toEqual([
+      expect.stringContaining(`reads '${selector}'`)
+    ])
+  })
+
+  test.each([
+    ['click', 'h1'],
+    ['element', 'section'],
+    ['hide', 'aside'],
+    ['remove', 'header'],
+    ['scroll', 'footer']
+  ])('catches the %s parameter', (parameter, selector) => {
+    const snippet = `  url: 'https://example.com',\n  ${parameter}: '${selector}'`
+    expect(findBrokenExampleComSelectors('snippet', snippet)).toEqual([
+      expect.stringContaining(`reads '${selector}'`)
     ])
   })
 
