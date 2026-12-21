@@ -466,9 +466,9 @@ The media case happens on the free endpoint when a request asks for:
 
 - the [video](/docs/api/parameters/video) or [audio](/docs/api/parameters/audio) of a YouTube or Instagram page that blocks datacenter traffic.
 - the [video](/docs/api/parameters/video) of a TikTok video.
-- the transcript of a YouTube video, with [markdown](/docs/api/parameters/markdown) or [text](/docs/api/parameters/text) on a `youtube.com/watch` or `youtu.be` URL.
+- the transcript of a YouTube video, with [markdown](/docs/api/parameters/markdown) or [text](/docs/api/parameters/text) on a `watch`, `youtu.be`, `shorts`, or `embed` URL.
 
-Any API key, the free one included, on `pro.microlink.io` reads them through the residential exit. A request that does not ask for video or audio is not affected.
+Any API key, the free one included, on `pro.microlink.io` goes through the residential exit for them. A request that asks for none of these is not affected.
 
 ## ERATE
 

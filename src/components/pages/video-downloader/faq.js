@@ -26,9 +26,8 @@ export const FAQ_ITEMS = [
         <div>
           It works with <b>X (Twitter)</b> posts, <b>Facebook</b> videos,{' '}
           <b>Instagram</b> videos, <b>TikTok</b> videos, <b>YouTube</b> videos,{' '}
-          <b>Streamable</b> clips,
-          and any web page that plays its own video file, such as a news article
-          or a product page.
+          <b>Streamable</b> clips, and any web page that plays its own video
+          file, such as a news article or a product page.
         </div>
         <div>
           Some platforms keep the file behind a login or a private player. When
@@ -42,7 +41,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is the video downloader free?',
-    text: `Yes. It needs no app and no browser extension. Each search is one Microlink API request: ${KEYLESS_REQUESTS_PER_DAY} per day without an account, ${FREE_PLAN_REQUESTS_PER_DAY} per day with a free one. The download itself is not counted.`,
+    text: `Yes. It needs no app and no browser extension. Each search is one Microlink API request: ${KEYLESS_REQUESTS_PER_DAY} per day without an account, ${FREE_PLAN_REQUESTS_PER_DAY} per day with a free one. The download itself is not counted. Some YouTube and Instagram videos need that free account: signed out, the downloader answers EPROXYNEEDED for them.`,
     answer: (
       <>
         <div>
@@ -50,6 +49,14 @@ export const FAQ_ITEMS = [
           Microlink API request: <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;per day</b>{' '}
           without an account, <b>{FREE_PLAN_REQUESTS_PER_DAY}&nbsp;per day</b>{' '}
           with a free one. The download itself is not counted.
+        </div>
+        <div>
+          Some YouTube and Instagram videos need that free account: signed out,
+          the downloader answers{' '}
+          <Link href='/docs/api/basics/error-codes#eproxyneeded'>
+            EPROXYNEEDED
+          </Link>{' '}
+          for them.
         </div>
         <div>
           Need more? Sign in or pick a <Link href='/pricing'>plan</Link> and the

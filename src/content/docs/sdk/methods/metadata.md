@@ -58,6 +58,8 @@ const { title, video } = await microlink.metadata('https://www.youtube.com/watch
 console.log(video.url, video.duration_pretty)
 ```
 
+A YouTube video that blocks datacenter traffic needs an [API key](/docs/api/basics/authentication), the free one included. Without one, the call fails with [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded).
+
 ## Extending the result
 
 Combine `metadata` with your own [extraction rules](/docs/sdk/methods/extract) when the normalized fields are not enough. [extract](/docs/sdk/methods/extract) returns only your fields; to get both at once, pass the rules as `data` and the normalized fields ride along:
