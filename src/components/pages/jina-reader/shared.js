@@ -238,7 +238,7 @@ export const COMPARISON = {
       href: '/pricing',
       microlink: `${FREE_PLAN_REQUESTS_PER_DAY}/day`,
       jina: '10M tokens, 20 RPM keyless',
-      note: `The free Microlink API key renews ${FREE_PLAN_REQUESTS_PER_DAY} requests every day with no card, proxy, headers and ttl included, and ${KEYLESS_REQUESTS_PER_DAY} a day need no key at all. Every new Reader key comes with 10M free tokens once, and Reader answers without a key at 20 RPM.`
+      note: `The free Microlink API key renews ${FREE_PLAN_REQUESTS_PER_DAY} requests every day with no card, proxy, headers and ttl included, and the same ${KEYLESS_REQUESTS_PER_DAY} a day work with no key at all. Every new Reader key comes with 10M free tokens once, and Reader answers without a key at 20 RPM.`
     },
     {
       feature: 'Token trimming and chunking',
@@ -294,7 +294,7 @@ export const HONESTY = {
   items: [
     {
       title: 'Nothing to sign up for',
-      description: `Reader answers a prefixed URL with no API key at 20 requests a minute, and every new key comes with 10M free tokens. Microlink answers ${KEYLESS_REQUESTS_PER_DAY} requests a day without a key; past that it needs a signup, and the free key renews ${FREE_PLAN_REQUESTS_PER_DAY} requests a day.`
+      description: `Reader answers a prefixed URL with no API key at 20 requests a minute, and every new key comes with 10M free tokens. Microlink answers ${KEYLESS_REQUESTS_PER_DAY} requests a day without a key, and a free key renews the same ${FREE_PLAN_REQUESTS_PER_DAY} a day with the proxy included.`
     },
     {
       title: 'Markdown sized for a context window',

@@ -2,7 +2,7 @@ import React from 'react'
 import { theme } from 'theme'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
-import { PLANS } from 'helpers/pro-plans'
+import { INDIA_PLAN, entryPlanFor } from 'helpers/pro-plans'
 import { Facts } from 'components/patterns/CallToAction/free-key'
 import Checkout from 'components/patterns/Checkout'
 import { CURRENCIES, formatPrice } from 'components/patterns/Plans/shared'
@@ -17,30 +17,32 @@ import {
   PRO_PLAN_REQUEST_TIMEOUT_SECONDS
 } from 'helpers/plan-timeouts'
 
-export const ENTRY_PLAN = PLANS.reduce((cheapest, plan) =>
-  plan.monthlyPrice.USD < cheapest.monthlyPrice.USD ? plan : cheapest
-)
+export const ENTRY_PLAN = entryPlanFor()
 
 const PROMPTS = {
   EANIMATEDSCREENSHOT: {
     slug: 'animated-screenshot',
     title: 'This animated screenshot needs more time',
-    body: `It didn’t finish within ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds. On Pro, a request can take up to ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds.`
+    body: () =>
+      `It didn’t finish within ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds. On Pro, a request can take up to ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds.`
   },
   EPROXYNEEDED: {
     slug: 'antibot',
     title: 'This site blocks bots',
-    body: 'Anonymous requests can’t get past its antibot protection. On Pro, the request goes through our proxy and the page resolves.'
+    body: () =>
+      'Anonymous requests can’t get past its antibot protection. On Pro, the request goes through our proxy and the page resolves.'
   },
   ERATE: {
     slug: 'rate-limit',
     title: 'Daily limit reached',
-    body: `You’ve used today’s ${KEYLESS_REQUESTS_PER_DAY} anonymous requests. Pro gives you ${ENTRY_PLAN.reqsPerMonth} requests a month.`
+    body: plan =>
+      `You’ve used today’s ${KEYLESS_REQUESTS_PER_DAY} anonymous requests. Pro gives you ${plan.reqsPerMonth} requests a month.`
   }
 }
 
-const ENTRY_PLAN_FACTS = [
-  `${ENTRY_PLAN.reqsPerMonth} requests/month`,
+const entryPlanFacts = plan => [
+  `${plan.reqsPerMonth} requests/month`,
+  ...(plan === INDIA_PLAN ? ['No daily cap'] : []),
   'Proxy included',
   'Cancel anytime'
 ]
@@ -54,14 +56,15 @@ export const upgradeCodeFor = error => {
   return hasUpgradePrompt(error?.code) ? error.code : null
 }
 
-const EntryPlanCheckout = ({ cta }) => {
+const EntryPlanCheckout = ({ cta, plan }) => {
   const [currency] = useCurrencyContext()
-  const price = formatPrice(ENTRY_PLAN.monthlyPrice, currency)
+  const price = formatPrice(plan.monthlyPrice, currency)
   const { symbol } = CURRENCIES[currency]
 
   return (
     <Checkout
       cta={cta}
+      requests={plan === INDIA_PLAN ? plan.reqsPerMonthTotal : undefined}
       css={theme({
         mt: 4,
         px: 4,
@@ -77,7 +80,9 @@ const EntryPlanCheckout = ({ cta }) => {
   )
 }
 
-export const UpgradePrompt = ({ code, source }) => {
+const UpgradePromptContent = ({ code, source }) => {
+  const [, region] = useCurrencyContext()
+  const plan = entryPlanFor(region)
   const { slug, title, body } = PROMPTS[code]
 
   return (
@@ -100,12 +105,16 @@ export const UpgradePrompt = ({ code, source }) => {
           textWrap: 'balance'
         })}
       >
-        {body}
+        {body(plan)}
       </Text>
-      <CurrencyProvider>
-        <EntryPlanCheckout cta={`${source}:${slug}`} />
-      </CurrencyProvider>
-      <Facts facts={ENTRY_PLAN_FACTS} />
+      <EntryPlanCheckout cta={`${source}:${slug}`} plan={plan} />
+      <Facts facts={entryPlanFacts(plan)} />
     </Flex>
   )
 }
+
+export const UpgradePrompt = props => (
+  <CurrencyProvider>
+    <UpgradePromptContent {...props} />
+  </CurrencyProvider>
+)

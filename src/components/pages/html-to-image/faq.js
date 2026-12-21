@@ -1,10 +1,7 @@
 import React from 'react'
 import Faq from 'components/patterns/Faq/Faq'
 import { Link } from 'components/elements/Link'
-import {
-  FREE_PLAN_REQUESTS_PER_DAY,
-  KEYLESS_REQUESTS_PER_DAY
-} from 'helpers/free-tier'
+import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { SIZE_PRESETS } from './shared'
 
 const SIZE_NAMES = SIZE_PRESETS.map(({ label }) => label)
@@ -27,14 +24,13 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is the HTML to image converter free?',
-    text: `Yes. Each image is one Microlink API request: ${KEYLESS_REQUESTS_PER_DAY} per day without an account, ${FREE_PLAN_REQUESTS_PER_DAY} per day with a free one. No login and no watermark.`,
+    text: `Yes. Each image is one Microlink API request, ${FREE_PLAN_REQUESTS_PER_DAY} per day with or without a free account. No login and no watermark.`,
     answer: (
       <>
         <div>
-          Yes. Each image is one Microlink API request:{' '}
-          <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;per day</b> without an account,{' '}
-          <b>{FREE_PLAN_REQUESTS_PER_DAY}&nbsp;per day</b> with a free one. No
-          login and no watermark.
+          Yes. Each image is one Microlink API request,{' '}
+          <b>{FREE_PLAN_REQUESTS_PER_DAY}&nbsp;per day</b> with or without a
+          free account. No login and no watermark.
         </div>
         <div>
           Need more? Sign in or pick a <Link href='/pricing'>plan</Link> and the

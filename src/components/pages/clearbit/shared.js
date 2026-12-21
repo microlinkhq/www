@@ -403,7 +403,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Do I need an API key?',
-    text: `Not to try it: ${KEYLESS_REQUESTS_PER_DAY} requests a day need no key. The free API key covers ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, ${FREE_PLAN_CONCURRENT_REQUESTS} at a time, with no card. Keys go in the x-api-key header, so for a public page, resolve the logo on your server and store the image file, or put the key behind a proxy.`,
+    text: `Not to try it: ${KEYLESS_REQUESTS_PER_DAY} requests a day need no key. The free API key covers the same ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, ${FREE_PLAN_CONCURRENT_REQUESTS} at a time, with no card. Keys go in the x-api-key header, so for a public page, resolve the logo on your server and store the image file, or put the key behind a proxy.`,
     answer: (
       <div>
         Not to try it: {KEYLESS_REQUESTS_PER_DAY}&nbsp;requests a day need no

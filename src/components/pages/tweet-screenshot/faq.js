@@ -1,10 +1,7 @@
 import React from 'react'
 import Faq from 'components/patterns/Faq/Faq'
 import { Link } from 'components/elements/Link'
-import {
-  FREE_PLAN_REQUESTS_PER_DAY,
-  KEYLESS_REQUESTS_PER_DAY
-} from 'helpers/free-tier'
+import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { USE_CASE_PATH } from './shared'
 
 export const FAQ_ITEMS = [
@@ -84,14 +81,14 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is the tweet screenshot tool free?',
-    text: `Yes. It needs no app, no browser extension and no X account. Each capture is one Microlink API request: ${KEYLESS_REQUESTS_PER_DAY} per day without an account, ${FREE_PLAN_REQUESTS_PER_DAY} per day with a free one.`,
+    text: `Yes. It needs no app, no browser extension and no X account. Each capture is one Microlink API request, ${FREE_PLAN_REQUESTS_PER_DAY} per day with or without a free account.`,
     answer: (
       <>
         <div>
           Yes. It needs no app, no browser extension and no X account. Each
-          capture is one Microlink API request:{' '}
-          <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;per day</b> without an account,{' '}
-          <b>{FREE_PLAN_REQUESTS_PER_DAY}&nbsp;per day</b> with a free one.
+          capture is one Microlink API request,{' '}
+          <b>{FREE_PLAN_REQUESTS_PER_DAY}&nbsp;per day</b> with or without a
+          free account.
         </div>
         <div>
           Need more? Sign in or pick a <Link href='/pricing'>plan</Link> and the

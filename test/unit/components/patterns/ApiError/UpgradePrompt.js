@@ -1,6 +1,6 @@
 import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
-import { PLANS } from '../../../../../src/helpers/pro-plans'
+import { INDIA_PLAN, PLANS } from '../../../../../src/helpers/pro-plans'
 import {
   ENTRY_PLAN,
   UpgradePrompt,
@@ -16,10 +16,31 @@ vi.mock('components/hook/use-site-meta', () => ({
   })
 }))
 
+const visitor = vi.hoisted(() => ({ currency: 'USD', region: undefined }))
+
+vi.mock('components/hook/use-currency', async importOriginal => {
+  const actual = await importOriginal()
+  const SeededProvider = ({ children }) => (
+    <actual.CurrencyContext.Provider value={[visitor.currency, visitor.region]}>
+      {children}
+    </actual.CurrencyContext.Provider>
+  )
+  return { ...actual, CurrencyProvider: SeededProvider }
+})
+
 const render = code =>
   renderMarkup(<UpgradePrompt code={code} source='embed-url' />, {
     url: '/tools/embed-url'
   })
+
+const renderFor = (code, { currency, region }) => {
+  Object.assign(visitor, { currency, region })
+  try {
+    return render(code)
+  } finally {
+    Object.assign(visitor, { currency: 'USD', region: undefined })
+  }
+}
 
 describe('UpgradePrompt', () => {
   test('covers the errors a Pro plan fixes, nothing else', () => {
@@ -94,6 +115,59 @@ describe('UpgradePrompt', () => {
     expect(markup).toContain(`${ENTRY_PLAN.reqsPerMonth} requests/month`)
     expect(markup).toContain('Proxy included')
     expect(markup).toContain('Cancel anytime')
+  })
+
+  describe('for a visitor in India', () => {
+    test('sells 1,000 requests a month for $4', () => {
+      const markup = renderFor('ERATE', { currency: 'USD', region: 'IN' })
+      expect(markup).toMatch(/<a[^>]*>Get Pro for \$4\/month<\/a>/)
+      expect(markup).toContain('Pro gives you 1,000 requests a month.')
+      expect(markup).not.toContain('$49')
+      expect(markup).not.toContain('46,000')
+    })
+
+    test('prices in euros when the page shows EUR', () => {
+      const markup = renderFor('EPROXYNEEDED', {
+        currency: 'EUR',
+        region: 'IN'
+      })
+      expect(markup).toMatch(/<a[^>]*>Get Pro for €4\/month<\/a>/)
+      expect(markup).not.toContain('€39')
+    })
+
+    test('hands the dashboard requests=1000 on the buy link', () => {
+      const markup = renderFor('EPROXYNEEDED', {
+        currency: 'USD',
+        region: 'IN'
+      })
+      expect(markup).toContain('redirect=/plans/create')
+      expect(markup).toContain('requests=1000')
+      expect(markup).toContain('cta=embed-url:antibot')
+    })
+
+    test('lists facts that match the plan', () => {
+      const markup = renderFor('EPROXYNEEDED', {
+        currency: 'USD',
+        region: 'IN'
+      })
+      expect(markup).toContain(`${INDIA_PLAN.reqsPerMonth} requests/month`)
+      expect(markup).toContain('No daily cap')
+      expect(markup).toContain('Proxy included')
+      expect(markup).not.toContain('46,000')
+    })
+  })
+
+  describe('for everyone else', () => {
+    test.each([
+      ['US', 'USD', undefined, '$49'],
+      ['Spain', 'EUR', undefined, '€39']
+    ])('%s sees the unchanged entry plan', (_, currency, region, price) => {
+      const markup = renderFor('ERATE', { currency, region })
+      expect(markup).toContain(`Get Pro for ${price}/month`)
+      expect(markup).toContain(`${ENTRY_PLAN.reqsPerMonth} requests a month`)
+      expect(markup).not.toContain('requests=')
+      expect(markup).not.toContain('No daily cap')
+    })
   })
 
   test('copy has no em dashes', () => {

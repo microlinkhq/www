@@ -4,10 +4,13 @@ import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 import { useBreakpoint } from 'components/hook/use-breakpoint'
+import { useCurrencyContext } from 'components/hook/use-currency'
+import { INDIA_REGION } from 'helpers/region'
 import { theme } from 'theme'
 
 import EnterprisePlanCard from './EnterprisePlanCard'
 import FreePlanCard from './FreePlanCard'
+import IndiaPlanCard, { INDIA_PLAN_TAB } from './IndiaPlanCard'
 import PlansFooter from './PlansFooter'
 import ProPlanCard from './ProPlanCard'
 import { planPanelId, planTabId } from './shared'
@@ -18,6 +21,13 @@ const PLAN_TABS = [
   { value: 'enterprise', label: 'Business & Enterprise' }
 ]
 
+const INDIA_TAB = { value: INDIA_PLAN_TAB, label: 'Starter' }
+
+const planTabsFor = region =>
+  region === INDIA_REGION
+    ? [PLAN_TABS[0], INDIA_TAB, ...PLAN_TABS.slice(1)]
+    : PLAN_TABS
+
 const DEFAULT_PLAN_TAB = 'pro'
 
 const PLAN_TABS_DISPLAY = ['flex', 'flex', 'none', 'none']
@@ -25,6 +35,8 @@ const PLAN_TABS_DISPLAY = ['flex', 'flex', 'none', 'none']
 const Plans = ({ footer = 'none', nameAs = 'h3' }) => {
   const [activePlan, setActivePlan] = useState(DEFAULT_PLAN_TAB)
   const tabbed = PLAN_TABS_DISPLAY[useBreakpoint()] !== 'none'
+  const [, region] = useCurrencyContext()
+  const isIndia = region === INDIA_REGION
 
   return (
     <Container
@@ -47,7 +59,7 @@ const Plans = ({ footer = 'none', nameAs = 'h3' }) => {
       >
         <SegmentedTabs
           label='Pricing plans'
-          options={PLAN_TABS}
+          options={planTabsFor(region)}
           value={activePlan}
           onChange={setActivePlan}
           tabId={planTabId}
@@ -64,6 +76,13 @@ const Plans = ({ footer = 'none', nameAs = 'h3' }) => {
         })}
       >
         <FreePlanCard activePlan={activePlan} nameAs={nameAs} tabbed={tabbed} />
+        {isIndia && (
+          <IndiaPlanCard
+            activePlan={activePlan}
+            nameAs={nameAs}
+            tabbed={tabbed}
+          />
+        )}
         <ProPlanCard activePlan={activePlan} nameAs={nameAs} tabbed={tabbed} />
         <EnterprisePlanCard
           activePlan={activePlan}

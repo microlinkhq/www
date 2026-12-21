@@ -191,8 +191,10 @@ const monthlyFreeRenewalClaims = () =>
   )
 
 describe('free tier quota', () => {
-  test('keyless allowance is below the free plan allowance', () => {
-    expect(KEYLESS_REQUESTS_PER_DAY).toBeLessThan(FREE_PLAN_REQUESTS_PER_DAY)
+  test('keyless allowance does not exceed the free plan allowance', () => {
+    expect(KEYLESS_REQUESTS_PER_DAY).toBeLessThanOrEqual(
+      FREE_PLAN_REQUESTS_PER_DAY
+    )
   })
 
   test('copy reads the quota from helpers/free-tier instead of hardcoding it', () => {

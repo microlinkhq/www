@@ -5,6 +5,7 @@ import {
   CUSTOMERS,
   customerPath
 } from '../../../../../src/components/patterns/CustomerStory/customers'
+import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../../src/helpers/free-tier'
 import { renderMarkup } from '../../../../utils/render-markup'
 
 const SEPARATOR = ' · '
@@ -52,7 +53,7 @@ describe('CallToAction', () => {
   test('states the free plan facts once, separated between items only', () => {
     const markup = render({ outcome: 'x' })
     for (const fact of [
-      '25 requests/day',
+      `${FREE_PLAN_REQUESTS_PER_DAY} requests/day`,
       'Proxy, headers and ttl',
       'No credit card'
     ]) {

@@ -23,7 +23,7 @@ These patterns apply once you move from prototyping to a production integration.
 | Staging / CI | `pro.microlink.io` | `x-api-key` header |
 | Production | `pro.microlink.io` | `x-api-key` header |
 
-The free endpoint has a soft limit of **{KEYLESS_REQUESTS_PER_DAY} requests per day**. With an API key the quota is your plan's, **{FREE_PLAN_REQUESTS_PER_DAY} requests per day** on the free key. Both run up to **{FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests**: per IP address without a key, per key with one. Sending `x-api-key` to the free endpoint fails with `EPRO`.
+The free endpoint has a soft limit of **{KEYLESS_REQUESTS_PER_DAY} requests per day**. With an API key the quota is your plan's, and the free key has the same **{FREE_PLAN_REQUESTS_PER_DAY} requests per day**. Both run up to **{FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests**: per IP address without a key, per key with one. Sending `x-api-key` to the free endpoint fails with `EPRO`.
 
 See the <Link href='/docs/api/basics/endpoint' children='endpoint docs' /> and <Link href='/docs/api/basics/authentication' children='authentication docs' />.
 

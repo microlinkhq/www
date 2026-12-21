@@ -1,6 +1,6 @@
 export const KEYLESS_REQUESTS_PER_DAY = 5
 
-export const FREE_PLAN_REQUESTS_PER_DAY = 25
+export const FREE_PLAN_REQUESTS_PER_DAY = 5
 
 export const FREE_PLAN_CONCURRENT_REQUESTS = 2
 

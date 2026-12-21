@@ -13,7 +13,7 @@ Microlink API authenticates with an API key. There is no OAuth flow.
 | Method | Endpoint | Limit | Registration |
 | --- | --- | --- | --- |
 | Anonymous | `https://api.microlink.io` | 5 requests per day | None |
-| Free API key | `https://pro.microlink.io` | 25 requests per day | [dashboard.microlink.io/signup](https://dashboard.microlink.io/signup) |
+| Free API key | `https://pro.microlink.io` | 5 requests per day | [dashboard.microlink.io/signup](https://dashboard.microlink.io/signup) |
 | Paid API key | `https://pro.microlink.io` | Plan quota | [microlink.io/pricing](https://microlink.io/pricing) |
 
 ## Registration

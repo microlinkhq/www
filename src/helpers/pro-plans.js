@@ -1,4 +1,5 @@
 import { formatNumber } from './format-number'
+import { INDIA_REGION } from './region'
 
 const BASE_PLAN_PRICE = { EUR: 24, USD: 30 }
 
@@ -28,6 +29,21 @@ export const PLANS = [
 ]
 
 export const DEFAULT_PLAN = PLANS[0]
+
+export const INDIA_PLAN = {
+  id: 'india-1k',
+  reqsPerMonth: '1,000',
+  reqsPerMonthTotal: 1000,
+  reqsPerMonthPretty: '1K',
+  monthlyPrice: { USD: 4, EUR: 4 }
+}
+
+const CHEAPEST_PLAN = PLANS.reduce((cheapest, plan) =>
+  plan.monthlyPrice.USD < cheapest.monthlyPrice.USD ? plan : cheapest
+)
+
+export const entryPlanFor = region =>
+  region === INDIA_REGION ? INDIA_PLAN : CHEAPEST_PLAN
 
 const THOUSAND = 1000
 
