@@ -61,7 +61,7 @@ const scrapeAfterClick = ({ page }) =>
       items.map(el => el.textContent.trim())
     ))
 
-const result = await microlink.function('https://example.com', scrapeAfterClick)
+const result = await microlink.function('https://example.com/catalog', scrapeAfterClick)
 ```
 
 Replace fixed waits like `page.waitForTimeout(3000)` with [page.waitForSelector](https://pptr.dev/api/puppeteer.page.waitforselector) or [page.waitForNavigation](https://pptr.dev/api/puppeteer.page.waitfornavigation) whenever possible. They are faster and more reliable.

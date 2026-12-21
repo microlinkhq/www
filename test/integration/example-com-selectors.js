@@ -4,11 +4,24 @@ import { describe, expect, test } from 'vitest'
 
 const EXAMPLE_COM = 'https://example.com'
 
-const REMOVED_FROM_EXAMPLE_COM = ['h1', 'a', 'div']
+const ELEMENTS_ON_EXAMPLE_COM = new Set([
+  'html',
+  'head',
+  'meta',
+  'link',
+  'title',
+  'style',
+  'body',
+  'p',
+  'script'
+])
 
-const READS_A_REMOVED_ELEMENT = new RegExp(
-  `^(?:${REMOVED_FROM_EXAMPLE_COM.join('|')})(?![\\w-])`
-)
+const NOT_A_TAG_NAME = /\[[^\]]*(?:\]|$)|[.#:][\w-]+/g
+
+const readsMissingElement = selector =>
+  (selector.replace(NOT_A_TAG_NAME, ' ').match(/[a-z][\w-]*/gi) ?? []).some(
+    tag => !ELEMENTS_ON_EXAMPLE_COM.has(tag.toLowerCase())
+  )
 
 const SELECTOR_PATTERNS = [
   /selector(?:All)?:\s*\\?['"]([^'"\\]+)/g,
@@ -31,10 +44,15 @@ const targetOf = url => {
   return target.replace(/[.,;]+$/, '')
 }
 
-const targetsOnLine = line =>
-  [...line.matchAll(URL_PATTERN)]
+const DECLARED_TARGET = /\burl(?:=|:\s*['"])(https?:\/\/[^\s'"`\\&)]+)/
+
+const targetsOnLine = line => {
+  const declared = line.match(DECLARED_TARGET)
+  if (declared) return [targetOf(declared[1])]
+  return [...line.matchAll(URL_PATTERN)]
     .map(([url]) => targetOf(url))
     .filter(url => !NOT_A_TARGET.test(url))
+}
 
 const nearestTarget = (lines, index) => {
   for (let distance = 0; distance <= SEARCH_RADIUS; distance++) {
@@ -48,16 +66,16 @@ const nearestTarget = (lines, index) => {
 
 const selectorsOn = line =>
   SELECTOR_PATTERNS.flatMap(pattern =>
-    [...line.matchAll(pattern)].map(([, selector]) =>
-      decodeURIComponent(selector).trim()
-    )
+    [...line.matchAll(pattern)]
+      .filter(({ index }) => line[index - 1] !== '`')
+      .map(([, selector]) => decodeURIComponent(selector).trim())
   )
 
 const findBrokenExampleComSelectors = (file, text) => {
   const lines = text.split('\n')
   return lines.flatMap((line, index) =>
     selectorsOn(line)
-      .filter(selector => READS_A_REMOVED_ELEMENT.test(selector))
+      .filter(readsMissingElement)
       .filter(() => nearestTarget(lines, index) === EXAMPLE_COM)
       .map(selector => `${file}:${index + 1} reads '${selector}'`)
   )
@@ -94,6 +112,18 @@ describe('examples that run against example.com', () => {
       "reads 'h1'"
     ],
     [
+      "  url: 'https://example.com',\n  data: { links: { selectorAll: 'nav a' } }",
+      "reads 'nav a'"
+    ],
+    [
+      "  url: 'https://example.com',\n  data: { body: { selector: 'main' } }",
+      "reads 'main'"
+    ],
+    [
+      "  url: 'https://example.com',\n  data: { more: { selector: 'p > a' } }",
+      "reads 'p > a'"
+    ],
+    [
       "await page.waitForSelector('h1')\n\nconst result = await microlink.function('https://example.com', scrape)",
       "reads 'h1'"
     ]
@@ -108,7 +138,11 @@ describe('examples that run against example.com', () => {
     "  url: 'https://news.ycombinator.com',\n  data: { link: { selector: '.titleline > a', attr: 'href' } }",
     "  url: 'https://example.com/blog/post',\n  data: { title: { selector: 'h1', attr: 'text' } }",
     "  url: 'https://shop.example.com/product/42',\n  data: { title: { selector: 'h1' } }",
-    "  url: 'https://example.com',\n  data: { heading: { selector: 'h1p' } }"
+    "  url: 'https://example.com',\n  data: { description: { selector: 'body > p' } }",
+    "Override the default rule of `selectorAll: 'img'` on https://example.com",
+    "https://api.microlink.io?url=https://example.com&meta=false\n\n  url: 'https://microlink.io/docs/overview',\n  data: { html: { selector: 'main' } }",
+    "  url: 'https://example.com',\n  data: { heading: { selector: '.h1, [data-h1]' } }",
+    "  url: 'https://example.com',\n  data: { name: { selector: 'meta[property=\"og:title\"]', attr: 'content' } }"
   ])('leaves %j alone', snippet => {
     expect(findBrokenExampleComSelectors('snippet', snippet)).toEqual([])
   })

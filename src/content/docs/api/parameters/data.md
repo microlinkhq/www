@@ -122,12 +122,12 @@ Define [fallback rules](/docs/sdk/methods/extract#fallback-rules) to ensure data
 
 <MultiCodeEditorInteractive 
   mqlCode={{
-    url: 'https://example.com',
+    url: 'https://microlink.io',
     data: {
     title: [
       { selector: 'meta[property="og:title"]', attr: 'content' },
       { selector: 'title', attr: 'text' },
-      { selector: 'p', attr: 'text' }
+      { selector: 'h1', attr: 'text' }
     ]
   }
   }} 

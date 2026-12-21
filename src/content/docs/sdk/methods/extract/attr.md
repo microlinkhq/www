@@ -61,7 +61,7 @@ The [markdown](/docs/sdk/methods/markdown), [html](/docs/sdk/methods/html), and 
 You can also scope the conversion to a specific element by combining `selector` with `attr`:
 
 ```js
-const { article } = await microlink.extract('https://example.com', {
+const { article } = await microlink.extract('https://example.com/blog/post', {
   article: {
     selector: 'article',
     attr: 'markdown'
@@ -75,7 +75,7 @@ console.log(article)
 A `markdown` rule also takes `exclude`, `toc`, `images` and `links` to trim the output. See <Link href='/docs/guides/content-conversion/url-to-markdown#trim-the-markdown' children='URL to Markdown' /> for what each one does:
 
 ```js
-const { article } = await microlink.extract('https://example.com', {
+const { article } = await microlink.extract('https://example.com/blog/post', {
   article: {
     selector: 'article',
     attr: 'markdown',

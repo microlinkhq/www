@@ -19,12 +19,12 @@ Start by tightening the rule and adding fallbacks:
 <MultiCodeEditorInteractive
   height={300}
   mqlCode={{
-    url: 'https://example.com',
+    url: 'https://microlink.io',
     data: {
       title: [
         { selector: 'meta[property=\"og:title\"]', attr: 'content' },
         { selector: 'title', attr: 'text' },
-        { selector: 'p', attr: 'text' }
+        { selector: 'h1', attr: 'text' }
       ]
     },
     meta: false

@@ -77,7 +77,7 @@ const DEMO_URLS = {
   technologies: 'https://vercel.com',
   extract: 'https://www.amazon.com/dp/0735211299',
   sitemap: 'https://nodejs.org/sitemap.xml',
-  function: 'https://example.com',
+  function: 'https://news.ycombinator.com',
   pdf: 'https://www.raycast.com',
   brand: 'https://stripe.com',
   video: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',

@@ -6,7 +6,7 @@ description: 'Get every audio source on a page as an array of absolute URLs with
 Sweeps `audio` elements and their `source` children, returning each `src` as an absolute, deduped URL:
 
 ```js
-const audios = await microlink.audios('https://example.com')
+const audios = await microlink.audios('https://example.com/podcast')
 ```
 
 ## Options

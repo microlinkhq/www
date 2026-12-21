@@ -49,7 +49,7 @@ export const CONTENT = {
       {
         label: '2 · Wait for a selector, not a timer',
         sdk: "const { url } = await microlink.screenshot('https://example.com', {\n  meta: false,\n  waitUntil: 'domcontentloaded',\n  waitForSelector: 'p'\n})",
-        note: 'The capture fires as soon as the page text is in the page instead of waiting for every image and third-party script. [Screenshots of JavaScript-rendered pages](/use-cases/website-screenshot/dynamic-content) covers the full set of wait options.'
+        note: 'The capture fires as soon as the first paragraph is in the page instead of waiting for every image and third-party script. [Screenshots of JavaScript-rendered pages](/use-cases/website-screenshot/dynamic-content) covers the full set of wait options.'
       },
       {
         label: '3 · Skip JavaScript on static pages',

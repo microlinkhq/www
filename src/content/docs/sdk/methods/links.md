@@ -20,7 +20,7 @@ Override the default rule of `selectorAll: 'a'`, `attr: 'href'`, and `type: 'url
 Only the navigation links:
 
 ```js
-const links = await microlink.links('https://example.com', {
+const links = await microlink.links('https://microlink.io', {
   selectorAll: 'nav a'
 })
 ```
@@ -37,8 +37,8 @@ const links = await microlink.links('https://app.example.com', {
 External links only, filtered on your side:
 
 ```js
-const { hostname } = new URL('https://example.com')
-const links = await microlink.links('https://example.com')
+const { hostname } = new URL('https://microlink.io')
+const links = await microlink.links('https://microlink.io')
 const external = links.filter(link => new URL(link).hostname !== hostname)
 ```
 

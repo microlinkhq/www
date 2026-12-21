@@ -26,7 +26,7 @@ Any [shared option](/docs/sdk/getting-started/options) applies too.
 Only the main content region:
 
 ```js
-const html = await microlink.html('https://example.com', {
+const html = await microlink.html('https://microlink.io', {
   selector: 'main'
 })
 ```
