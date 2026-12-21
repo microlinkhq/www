@@ -76,7 +76,7 @@ const UNBACKED_CLAIMS = {
     /\b5x more content\b/i
   ],
   'Markdown without navigation by default': [
-    /\bMarkdown output strips navigation, ads, and boilerplate\b(?!,? when markdown\.(?:exclude|selector)\b)/i,
+    /\bMarkdown output strips navigation, ads, and boilerplate\b/i,
     /\bnavigation chrome, scripts, and styles are dropped\b/i,
     /\bconversion already drops scripts, styles and navigation chrome\b/i,
     /\bkeeps headings, lists and links while dropping navigation\b/i,
@@ -247,7 +247,6 @@ describe('the unbacked claim check', () => {
     'Markdown drops markup, scripts and styles, so the same page costs about 80% fewer tokens than raw HTML.',
     'The Markdown output strips navigation when markdown.exclude is set to nav.',
     'Set markdown.exclude to nav and the Markdown output strips navigation elements.',
-    'The Markdown output strips navigation, ads, and boilerplate when markdown.exclude is set to nav, .ad, .boilerplate.',
     'Navigation chrome is preserved; scripts are dropped.',
     'When markdown.exclude is set to nav, the Markdown output strips navigation.',
     'Markdown keeps the site footer links by default.',
