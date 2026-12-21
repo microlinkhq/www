@@ -136,6 +136,16 @@ describe('examples that run against example.com', () => {
     ])
   })
 
+  test.each(['# Example Domain', 'illustrative examples', 'More information…'])(
+    'shows no output example.com stopped producing: %s',
+    staleOutput => {
+      const stale = sourceFiles().filter(file =>
+        fs.readFileSync(file, 'utf8').includes(staleOutput)
+      )
+      expect(stale).toEqual([])
+    }
+  )
+
   test.each([
     ["page.$('h1')", 'h1'],
     ["page.$$('li')", 'li'],

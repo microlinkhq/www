@@ -52,7 +52,7 @@ Rename `content` to whatever your app expects, and switch `attr` to change the o
 {
   "status": "success",
   "data": {
-    "content": "# Example Domain\n\nThis domain is for use..."
+    "content": "This domain is for use in documentation examples..."
   }
 }
 ```
