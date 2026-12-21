@@ -10,9 +10,12 @@ Type: <TypeContainer><Type children='<string>'/> | <Type children='<string[]>'/>
 
 It injects [&lt;script&gt;](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script) into the browser page over the target [url](/docs/api/parameters/url).
 
+Scripts need an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [ESCRIPTS](/docs/api/basics/error-codes#escripts) before anything runs, also when `scripts` is nested in options such as `screenshot` or `pdf`.
+
 ![](/images/scripts.png)
 
 <MultiCodeEditorInteractive mqlCode={{
+    apiKey: 'YOUR_API_TOKEN',
     url: 'https://microlink.io',
     screenshot: true, 
   scripts: [

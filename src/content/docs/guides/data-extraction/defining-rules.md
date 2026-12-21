@@ -192,11 +192,12 @@ For delivery options (`embed`, `filter`, caching, and private endpoint handling)
 
 ## Use evaluate for custom values
 
-If selectors are still not enough, `evaluate` can compute a field directly in the browser context:
+If selectors are still not enough, `evaluate` can compute a field directly in the browser context. It needs an [API key](/docs/api/basics/authentication), and the free one works:
 
 <MultiCodeEditorInteractive
   height={250}
   mqlCode={{
+    apiKey: 'YOUR_API_TOKEN',
     url: 'https://example.com',
     data: {
       summary: {

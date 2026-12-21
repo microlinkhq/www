@@ -10,8 +10,10 @@ Type: <TypeContainer><Type children='<string>'/> | <Type children='<string[]>'/>
 
 Injects [&lt;script type="module"&gt;](https://v8.dev/features/modules) into the browser page over the target [url](/docs/api/parameters/url).
 
+Modules need an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EMODULES](/docs/api/basics/error-codes#emodules) before anything runs.
 
 <MultiCodeEditorInteractive mqlCode={{
+    apiKey: 'YOUR_API_TOKEN',
     url: 'https://microlink.io',
     screenshot: true,
   modules: [

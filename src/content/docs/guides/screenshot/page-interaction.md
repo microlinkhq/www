@@ -126,9 +126,10 @@ Common use cases:
 
 ## Injecting JavaScript
 
-Use `scripts` to inject `<script>` tags or `modules` for ES module syntax:
+Use `scripts` to inject `<script>` tags or `modules` for ES module syntax. Both need an [API key](/docs/api/basics/authentication), and the free one works:
 
 <MultiCodeEditorInteractive height={230} mqlCode={{
+  apiKey: 'YOUR_API_TOKEN',
   url: 'https://microlink.io',
   screenshot: true,
   modules: ["document.querySelector('header')?.remove()"],

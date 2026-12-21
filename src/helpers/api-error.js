@@ -26,6 +26,9 @@ const ERROR_META = {
   EIMAGESIZE: { title: 'Screenshot too large for WebP', showRetry: false },
   EPROXYNEEDED: { title: 'Antibot detected', showRetry: false },
   EFUNCTION: { title: 'Functions need an API key', showRetry: false },
+  EEVALUATE: { title: 'Evaluate needs an API key', showRetry: false },
+  ESCRIPTS: { title: 'Scripts need an API key', showRetry: false },
+  EMODULES: { title: 'Modules need an API key', showRetry: false },
   EUNREACHABLE: { title: 'URL did not respond', showRetry: false },
   EMPTY_MARKDOWN: {
     title: 'This URL couldn\u2019t be analyzed',
