@@ -95,7 +95,7 @@ const keylessFunctionExamples = () =>
       .map(block => `${file} → ${firstLine(block)}`)
   )
 
-const keylessClientsRunningFunctions = () =>
+const keylessSnippetsRunningFunctions = () =>
   DOCS.flatMap(file =>
     [...read(file).matchAll(/```[a-z]*\n([\s\S]*?)```/g)]
       .map(([, code]) => code)
@@ -103,9 +103,7 @@ const keylessClientsRunningFunctions = () =>
         code =>
           (/microlink\.function\(/.test(code) &&
             /createClient\(\)/.test(code)) ||
-          (/\bmql\(/.test(code) &&
-            /\bfunction:/.test(code) &&
-            !/\bapiKey\b/.test(code))
+          (/\bfunction:/.test(code) && !/\bapiKey\b/.test(code))
       )
       .map(code => `${file} → ${firstLine(code)}`)
   )
@@ -124,8 +122,8 @@ describe('a function needs an API key', () => {
     expect(keylessFunctionExamples()).toEqual([])
   })
 
-  test('no snippet runs a function from a client or mql call without an apiKey', () => {
-    expect(keylessClientsRunningFunctions()).toEqual([])
+  test('no snippet runs a function without an apiKey', () => {
+    expect(keylessSnippetsRunningFunctions()).toEqual([])
   })
 
   test('no copy says a function runs with or without a key', () => {
