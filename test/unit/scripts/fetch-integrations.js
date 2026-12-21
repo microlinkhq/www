@@ -101,12 +101,25 @@ describe('integrations manifest validation', () => {
     '//x.com/a',
     '/\\x.com/a',
     '/\t/x.com/a',
-    '//['
-  ])('refuses a use case whose href %j is not a site route', href => {
+    '//[',
+    '//microlink.io/metadata',
+    'https://microlink.io/metadata',
+    '/metadata/../tools',
+    '/meta data'
+  ])('refuses a use case whose href %j is not a site path', href => {
     expect(broken(manifest => (manifest.useCases[2].href = href))).toThrow(
       `useCases[2].href is ${href}`
     )
   })
+
+  test.each(['/metadata', '/metadata?source=mcp#top', '/%6Detadata', '/'])(
+    'accepts a use case whose href %j is a site path',
+    href => {
+      const manifest = clone()
+      manifest.useCases[2].href = href
+      expect(validateManifest(manifest).useCases[2].href).toBe(href)
+    }
+  )
 
   test('refuses a use case whose text repeats an earlier one', () => {
     expect(

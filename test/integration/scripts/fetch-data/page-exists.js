@@ -146,6 +146,8 @@ describe('fetched page', () => {
     '/skills/a/b',
     '/skills/%2E%2E',
     '/skills/%2E',
+    '/skills/%2E%2F',
+    '/skills/%2E%2E%2F',
     '/skills/x/%2E%2E%2Fy'
   ])('knows %j is built from checked-in source', href => {
     expect(isFetchedPage(href)).toBe(false)
@@ -160,13 +162,17 @@ describe('missing checked-in pages', () => {
       { text: 'skill', href: '/skills/not-fetched-here' },
       { text: 'index alias', href: '/blog/index' },
       { text: 'nested skill', href: '/skills/a/b' },
-      { text: 'skill dot segment', href: '/skills/x/%2E%2E%2Fy' }
+      { text: 'skill dot segment', href: '/skills/x/%2E%2E%2Fy' },
+      { text: 'skill dot name', href: '/skills/%2E%2F' },
+      { text: 'skill double dot name', href: '/skills/%2E%2E%2F' }
     ]
     expect(missingCheckedInPages(links)).toEqual([
       links[1],
       links[3],
       links[4],
-      links[5]
+      links[5],
+      links[6],
+      links[7]
     ])
   })
 })

@@ -39,15 +39,16 @@ const validateClient = (client, index) => {
 const validateCapability = (capability, index) =>
   requireText(capability?.name, `listing.capabilities[${index}].name`)
 
-const isSiteRoute = href =>
-  href.startsWith('/') &&
-  URL.canParse(href, SITE_ORIGIN) &&
-  new URL(href, SITE_ORIGIN).origin === SITE_ORIGIN
+const isSitePath = href => {
+  if (!URL.canParse(href, SITE_ORIGIN)) return false
+  const { pathname, search, hash } = new URL(href, SITE_ORIGIN)
+  return href === `${pathname}${search}${hash}`
+}
 
 const validateUseCase = (useCase, index, useCases) => {
   requireText(useCase?.text, `useCases[${index}].text`)
   requireText(useCase?.href, `useCases[${index}].href`)
-  if (!isSiteRoute(useCase.href)) {
+  if (!isSitePath(useCase.href)) {
     fail(`useCases[${index}].href is ${useCase.href}`)
   }
   const first = useCases.findIndex(({ text }) => text === useCase.text)
