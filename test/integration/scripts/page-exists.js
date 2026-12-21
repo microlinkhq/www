@@ -1,21 +1,23 @@
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
-import { afterAll, beforeAll, describe, expect, test } from 'vitest'
+import { afterAll, describe, expect, test } from 'vitest'
 
 import {
   SKILLS_CONTENT_DIR,
   pageExists
 } from '../../../scripts/fetch-data/page-exists'
 
-const SKILL_NAME = `page-exists-test-${process.pid}`
-const SKILL_FILE = path.resolve(SKILLS_CONTENT_DIR, `${SKILL_NAME}.md`)
+const SKILL_NAME = 'fetched-skill'
+const FETCHED_ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'page-exists-'))
 
-beforeAll(() => {
-  fs.mkdirSync(path.dirname(SKILL_FILE), { recursive: true })
-  fs.writeFileSync(SKILL_FILE, '# skill\n')
-})
+fs.mkdirSync(path.join(FETCHED_ROOT, SKILLS_CONTENT_DIR), { recursive: true })
+fs.writeFileSync(
+  path.join(FETCHED_ROOT, SKILLS_CONTENT_DIR, `${SKILL_NAME}.md`),
+  '# skill\n'
+)
 
-afterAll(() => fs.rmSync(SKILL_FILE, { force: true }))
+afterAll(() => fs.rmSync(FETCHED_ROOT, { recursive: true, force: true }))
 
 describe('page exists', () => {
   test.each([
@@ -28,19 +30,29 @@ describe('page exists', () => {
     '/docs/guides',
     '/docs/api/getting-started/mcp',
     '/blog/automate-open-graph-audit',
-    '/about',
-    `/skills/${SKILL_NAME}`,
-    `/skills/${SKILL_NAME}/`
+    '/about'
   ])('finds the page %j is served from', href => {
     expect(pageExists(href)).toBe(true)
   })
+
+  test.each([`/skills/${SKILL_NAME}`, `/skills/${SKILL_NAME}/`])(
+    'finds the fetched skill page %j is served from',
+    href => {
+      expect(pageExists(href, FETCHED_ROOT)).toBe(true)
+    }
+  )
+
+  test.each(['/skills/no-such-skill', `/${SKILL_NAME}`, `/docs/${SKILL_NAME}`])(
+    'reports %j as missing next to a fetched skill',
+    href => {
+      expect(pageExists(href, FETCHED_ROOT)).toBe(false)
+    }
+  )
 
   test.each([
     '/no-such-use-case-page',
     '/docs/api/getting-started/no-such-doc',
     '/fragments/changelog',
-    '/skills/no-such-skill',
-    `/${SKILL_NAME}`,
     '/../../gatsby-node',
     '/%2E%2E%2F%2E%2E%2Fgatsby-node',
     '/integrations/%2E%2E%2Fmetadata',

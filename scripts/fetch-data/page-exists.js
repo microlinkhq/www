@@ -42,11 +42,11 @@ const DOT_SEGMENTS = ['.', '..']
 const hasDotSegment = route =>
   route.split('/').some(segment => DOT_SEGMENTS.includes(segment))
 
-const pageExists = href => {
+const pageExists = (href, root = ROOT) => {
   const route = routeOf(href)
   return (
     !hasDotSegment(route) &&
-    pageFilesOf(route).some(file => fs.existsSync(path.join(ROOT, file)))
+    pageFilesOf(route).some(file => fs.existsSync(path.join(root, file)))
   )
 }
 
