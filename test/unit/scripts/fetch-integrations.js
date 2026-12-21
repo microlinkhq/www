@@ -72,13 +72,34 @@ describe('integrations manifest validation', () => {
     [
       'listing.capabilities',
       manifest => (manifest.listing.capabilities = { name: 'PDF' })
-    ]
+    ],
+    ['useCases', manifest => (manifest.useCases = [])],
+    ['useCases', manifest => delete manifest.useCases],
+    ['useCases', manifest => (manifest.useCases = { text: 'x', href: '/x' })]
   ])(
     'refuses a manifest whose %s is not a list with entries',
     (name, mutate) => {
       expect(broken(mutate)).toThrow(`${name} is empty`)
     }
   )
+
+  test.each(['text', 'href'])(
+    'refuses a use case without its %s, or with a blank one',
+    field => {
+      expect(broken(manifest => delete manifest.useCases[0][field])).toThrow(
+        new RegExp(`useCases\\[0\\]\\.${field} is missing`)
+      )
+      expect(broken(manifest => (manifest.useCases[4][field] = ' '))).toThrow(
+        new RegExp(`useCases\\[4\\]\\.${field} is missing`)
+      )
+    }
+  )
+
+  test('refuses a use case whose href is not a site route', () => {
+    expect(
+      broken(manifest => (manifest.useCases[2].href = 'https://x.com/a'))
+    ).toThrow(/useCases\[2\]\.href is https:\/\/x\.com\/a/)
+  })
 
   test('accepts a manifest without the fields this site does not read', () => {
     const manifest = clone()

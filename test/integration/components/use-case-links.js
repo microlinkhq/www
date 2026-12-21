@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import { describe, expect, test } from 'vitest'
 
-import { USE_CASES } from '../../../src/components/pages/integrations/use-cases-data'
+import { USE_CASES } from '../../../src/helpers/integrations-manifest'
 
 const pageFilesOf = route =>
   route.startsWith('/docs/')

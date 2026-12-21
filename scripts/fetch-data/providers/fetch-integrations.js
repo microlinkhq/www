@@ -35,6 +35,14 @@ const validateClient = (client, index) => {
 const validateCapability = (capability, index) =>
   requireText(capability?.name, `listing.capabilities[${index}].name`)
 
+const validateUseCase = (useCase, index) => {
+  requireText(useCase?.text, `useCases[${index}].text`)
+  requireText(useCase?.href, `useCases[${index}].href`)
+  if (!useCase.href.startsWith('/')) {
+    fail(`useCases[${index}].href is ${useCase.href}`)
+  }
+}
+
 const validateManifest = manifest => {
   if (manifest?.version !== MANIFEST_VERSION) {
     fail(`version ${manifest?.version}, this site reads ${MANIFEST_VERSION}`)
@@ -45,6 +53,7 @@ const validateManifest = manifest => {
   requireList(manifest.listing.capabilities, 'listing.capabilities').forEach(
     validateCapability
   )
+  requireList(manifest.useCases, 'useCases').forEach(validateUseCase)
   return manifest
 }
 

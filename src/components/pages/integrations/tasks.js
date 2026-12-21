@@ -8,7 +8,7 @@ import { SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 import { Reveal } from './reveal'
 import { UseCaseList } from './use-case-list'
-import { USE_CASES } from './use-cases-data'
+import { USE_CASES } from '../../../helpers/integrations-manifest'
 
 const LIST_MAX_WIDTH = '1200px'
 
