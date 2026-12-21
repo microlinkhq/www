@@ -61,6 +61,17 @@ const GUARDED_PHRASES = [
   [NO_ACCOUNT_CLAIM, 'The tool needs no key.']
 ]
 
+const KEY_REQUIREMENT_STATEMENTS = {
+  'src/content/docs/api/parameters/function.md':
+    'A function needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EFUNCTION](/docs/api/basics/error-codes#efunction)',
+  'src/content/docs/guides/function/index.md':
+    'Functions need an [API key](/docs/api/basics/authentication).',
+  'src/content/docs/sdk/methods/function.md':
+    'It needs a client created with an `apiKey`, and the free one works',
+  'src/content/docs/sdk/getting-started/overview.md':
+    '[search](/docs/sdk/methods/search) and [function](/docs/sdk/methods/function) are the exceptions: they require an `apiKey`'
+}
+
 const trackedFiles = (...paths) =>
   execFileSync('git', ['ls-files', '-z', '--', ...paths], { encoding: 'utf8' })
     .split('\0')
@@ -175,6 +186,13 @@ describe('a function needs an API key', () => {
   test('no snippet runs a function without an apiKey', () => {
     expect(keylessSnippetsRunningFunctions()).toEqual([])
   })
+
+  test.each(Object.entries(KEY_REQUIREMENT_STATEMENTS))(
+    '%s says a function needs a key',
+    (file, statement) => {
+      expect(read(file)).toContain(statement)
+    }
+  )
 
   test('no copy says a function runs with or without a key', () => {
     expect(keylessFunctionClaims()).toEqual([])
