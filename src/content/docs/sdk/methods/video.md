@@ -19,9 +19,9 @@ console.log(video.duration_pretty) // '9m'
 console.log(video.width, video.height) // 1280 720
 ```
 
-A YouTube or Instagram video that blocks datacenter traffic needs an [API key](/docs/api/basics/authentication), the free one included. Without one, the call fails with [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded).
-
 It has no method-specific options; the [shared options](/docs/sdk/getting-started/options) apply. See the [video parameter](/docs/api/parameters/video) for the detection details.
+
+A YouTube or Instagram video that blocks datacenter traffic needs an [API key](/docs/api/basics/authentication), the free one included. Without one, the call fails with [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded).
 
 ## Examples
 
