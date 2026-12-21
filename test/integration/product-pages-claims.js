@@ -76,8 +76,8 @@ const UNBACKED_CLAIMS = {
     /\b5x more content\b/i
   ],
   'Markdown without navigation by default': [
-    /\bMarkdown output strips navigation\b(?![^.]{0,60}\b(?:when|if|with|using)\b)/i,
-    /\bnavigation chrome\b[^.;]{0,40}\bdropped\b/i,
+    /(?<!\b(?:markdown\.)?(?:exclude|selector)\b[^.]{0,80})\bMarkdown output strips navigation\b(?![^.]{0,80}\b(?:markdown\.)?(?:exclude|selector)\b)/i,
+    /\bnavigation chrome\b(?![^.;]{0,40}\b(?:preserved|kept|retained)\b)[^.;]{0,40}\bdropped\b/i,
     /\bconversion already drops\b[^.]{0,40}\bnavigation\b/i,
     /\bkeeps headings, lists and links while dropping navigation\b/i,
     /\bstrips? (?:ads and )?(?:navigation|navbars)\b[^.]{0,60}\b(?:automatically|elements)\b/i,
@@ -172,6 +172,7 @@ describe('the unbacked claim check', () => {
     'Markdown keeps headings, lists and links while dropping navigation and ads, and uses fewer tokens than HTML.',
     'It strips navigation, scripts, and non-content elements automatically.',
     'Automatically strip ads and navbars. Copy, edit, or download instantly.',
+    'The Markdown output strips navigation, ads, and boilerplate with no configuration.',
     'Markdown removes navigation by default.',
     'Markdown strips navigation and footers by default.',
     'Use waitUntil and waitFor to block.',
@@ -247,6 +248,9 @@ describe('the unbacked claim check', () => {
     'Markdown drops markup, scripts and styles, so the same page costs about 80% fewer tokens than raw HTML.',
     'The Markdown output strips navigation when markdown.exclude is set to nav.',
     'Navigation chrome is preserved; scripts are dropped.',
+    'Navigation chrome is preserved, scripts are dropped.',
+    'When markdown.exclude is set to nav, the Markdown output strips navigation.',
+    'The Markdown output strips navigation once you set the selector option.',
     'Markdown keeps the site footer links by default.',
     'The conversion drops scripts and styles and puts the page content first, then the site footer links.',
     'The navigation, sidebars, and footer around it are left out, so the Markdown is shorter.',
