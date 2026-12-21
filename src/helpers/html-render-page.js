@@ -121,7 +121,7 @@ export const RENDER_SCRIPT = `(() => {
   const query = new URLSearchParams(location.search)
   const fit = query.get('${FIT_PARAM}') === '1'
   return (${REQUIRE_BLOCKED_NETWORK})()
-    .then(() => (${DECOMPRESS})(query.get('${PAYLOAD_PARAM}') || ''))
+    .then(() => (${DECOMPRESS})(query.get('${PAYLOAD_PARAM}')))
     .then(text => (${FILL_IN_PAGE})(JSON.parse(text)))
     .then(${WRITE_DOCUMENT})
     .then(${LOAD_EAGERLY})
@@ -139,7 +139,6 @@ export const RENDER_PAGE_CSP = [
 
 export const RENDER_PAGE_HTML = `<!doctype html>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <title>Microlink HTML render</title>
 <script>
 ${RENDER_SCRIPT}

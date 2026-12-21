@@ -616,6 +616,15 @@ describe('toQuery', () => {
     })
   })
 
+  test('fit height reaches the render page through the target', async () => {
+    const fitOf = async fullPage => {
+      const { target } = await buildRender(CARD, { fullPage })
+      return new URL(target).searchParams.get(FIT_PARAM)
+    }
+    expect(await fitOf(true)).toBe('1')
+    expect(await fitOf(false)).toBeNull()
+  })
+
   test('the target never contains a raw script tag, which the API firewall blocks', async () => {
     const { target } = await buildRender('<script>x()</script>', {})
     expect(target).not.toMatch(/<script/i)

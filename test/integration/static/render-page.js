@@ -55,7 +55,7 @@ describe('the render page in Chromium', () => {
   let browser
   let server
   let origin
-  let servedCsp
+  let servedCsp = RENDER_PAGE_CSP
   const hits = []
 
   beforeAll(async () => {
@@ -114,6 +114,21 @@ describe('the render page in Chromium', () => {
     await new Promise(resolve => setTimeout(resolve, 500))
     return page
   }
+
+  test(
+    'opened without a payload, shows an error instead of a blank page',
+    async () => {
+      const page = await browser.newPage()
+      await page.goto(`${origin}${RENDER_PATH}`)
+      await page.waitForFunction(
+        message => document.documentElement.textContent.startsWith(message),
+        { timeout: 5000 },
+        RENDER_FAILED_IN_PAGE
+      )
+      await page.close()
+    },
+    TEST_TIMEOUT
+  )
 
   const bodyText = page => page.evaluate(() => document.body?.innerText ?? '')
 

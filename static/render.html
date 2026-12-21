@@ -1,6 +1,5 @@
 <!doctype html>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <title>Microlink HTML render</title>
 <script>
 (() => {
@@ -10,7 +9,7 @@
   () => { throw new Error('network access is not blocked') },
   () => undefined
 ))()
-    .then(() => (payload => new Response(new Blob([Uint8Array.from(atob(payload.replace(/-/g, '+').replace(/_/g, '/')), char => char.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text())(query.get('html.gz') || ''))
+    .then(() => (payload => new Response(new Blob([Uint8Array.from(atob(payload.replace(/-/g, '+').replace(/_/g, '/')), char => char.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text())(query.get('html.gz')))
     .then(text => (([html, defaults]) => {
   const query = new URLSearchParams(location.search)
   const valueOf = name => query.has(name) ? query.get(name) : Object.hasOwn(defaults, name) ? defaults[name] : null
