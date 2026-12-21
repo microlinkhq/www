@@ -17,6 +17,12 @@ fs.writeFileSync(
   '# skill\n'
 )
 
+fs.mkdirSync(path.join(FETCHED_ROOT, SKILLS_CONTENT_DIR, 'nested'))
+fs.writeFileSync(
+  path.join(FETCHED_ROOT, SKILLS_CONTENT_DIR, 'nested', `${SKILL_NAME}.md`),
+  '# skill\n'
+)
+
 afterAll(() => fs.rmSync(FETCHED_ROOT, { recursive: true, force: true }))
 
 describe('page exists', () => {
