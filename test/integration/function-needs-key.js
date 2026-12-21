@@ -2,7 +2,11 @@ import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import { describe, expect, test } from 'vitest'
 
-const MQL_CODE_OPENER = 'mqlCode={{'
+const MQL_OBJECT_OPENERS = [
+  { opener: 'mqlCode={{', depth: 2 },
+  { opener: 'mqlCode: {', depth: 1 },
+  { opener: 'mql: {', depth: 1 }
+]
 
 const KEYLESS_FUNCTION_CLAIMS = [
   /\bwith or without (?:an?|the) (?:free )?(?:API )?key\b/i,
@@ -33,9 +37,9 @@ const SOURCES = trackedFiles('src').filter(file =>
 
 const read = file => fs.readFileSync(file, 'utf8')
 
-const closingBraceOf = (text, start) => {
+const closingBraceOf = (text, start, openDepth) => {
   const templateDepths = []
-  let depth = 2
+  let depth = openDepth
   let quote = null
   for (let index = start; index < text.length; index++) {
     const char = text[index]
@@ -58,27 +62,29 @@ const closingBraceOf = (text, start) => {
       } else if (depth === 0) return index
     }
   }
-  throw new Error(`unbalanced ${MQL_CODE_OPENER} block`)
+  throw new Error(`unbalanced block at ${start}`)
 }
 
-const mqlCodeBlocks = text => {
-  const blocks = []
-  for (
-    let from = text.indexOf(MQL_CODE_OPENER);
-    from !== -1;
-    from = text.indexOf(MQL_CODE_OPENER, from + 1)
-  ) {
-    const start = from + MQL_CODE_OPENER.length
-    blocks.push(text.slice(start, closingBraceOf(text, start) - 1))
-  }
-  return blocks
-}
+const mqlObjects = text =>
+  MQL_OBJECT_OPENERS.flatMap(({ opener, depth }) => {
+    const blocks = []
+    for (
+      let from = text.indexOf(opener);
+      from !== -1;
+      from = text.indexOf(opener, from + 1)
+    ) {
+      const start = from + opener.length
+      const end = closingBraceOf(text, start, depth) - depth + 1
+      blocks.push(text.slice(start, end))
+    }
+    return blocks
+  })
 
 const firstLine = block => block.trim().split('\n')[0]
 
 const keylessFunctionExamples = () =>
-  DOCS.flatMap(file =>
-    mqlCodeBlocks(read(file))
+  SOURCES.flatMap(file =>
+    mqlObjects(read(file))
       .filter(
         block => /^\s*function:/m.test(block) || /[{,]\s*function:/.test(block)
       )
@@ -92,7 +98,11 @@ const keylessClientsRunningFunctions = () =>
       .map(([, code]) => code)
       .filter(
         code =>
-          /microlink\.function\(/.test(code) && /createClient\(\)/.test(code)
+          (/microlink\.function\(/.test(code) &&
+            /createClient\(\)/.test(code)) ||
+          (/\bmql\(/.test(code) &&
+            /\bfunction:/.test(code) &&
+            !/\bapiKey\b/.test(code))
       )
       .map(code => `${file} → ${firstLine(code)}`)
   )
@@ -107,11 +117,11 @@ const keylessFunctionClaims = () =>
   })
 
 describe('a function needs an API key', () => {
-  test('every interactive function example carries an apiKey', () => {
+  test('every function example object carries an apiKey', () => {
     expect(keylessFunctionExamples()).toEqual([])
   })
 
-  test('no SDK snippet runs a function from a client without an apiKey', () => {
+  test('no snippet runs a function from a client or mql call without an apiKey', () => {
     expect(keylessClientsRunningFunctions()).toEqual([])
   })
 
@@ -139,6 +149,14 @@ describe('a function needs an API key', () => {
 
   test('the scanner reads a block past the braces of a template literal', () => {
     const body = " url: 'u', function: `() => $" + '{1}` '
-    expect(mqlCodeBlocks(`<X mqlCode={{${body}}} />`)).toEqual([body])
+    expect(mqlObjects(`<X mqlCode={{${body}}} />`)).toEqual([body])
+  })
+
+  test('the scanner reads mqlCode and mql objects in page sources', () => {
+    const body = " url: 'u', function: '() => 1' "
+    expect(mqlObjects(`{ mqlCode: {${body}}, mql: {${body}} }`)).toEqual([
+      body,
+      body
+    ])
   })
 })

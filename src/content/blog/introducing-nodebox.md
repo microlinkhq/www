@@ -125,7 +125,7 @@ It works in plain HTML or any docs platform that accepts an iframe. In React, pa
 
 Every run is a Microlink API call, so the [function plan limits](/docs/api/parameters/function#plan-limits) apply, and a [function needs an API key](/docs/api/parameters/function). A reader who presses run in an embed is asked to open the snippet in Nodebox and sign in to Microlink; the free account runs it with:
 
-- 25 runs per day.
+- 25 runs per day, up to 2 at a time.
 - {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 64 MB of memory and 5 KB of code per run.
 - No requests to other websites.
 

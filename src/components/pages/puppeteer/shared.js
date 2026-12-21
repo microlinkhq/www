@@ -55,6 +55,7 @@ export const HERO = {
     {
       label: 'Your code',
       mqlCode: {
+        apiKey: 'YOUR_API_TOKEN',
         url: 'https://news.ycombinator.com',
         function: HN_TOP_STORIES,
         meta: false
