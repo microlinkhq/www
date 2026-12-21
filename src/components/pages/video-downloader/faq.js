@@ -21,23 +21,25 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which sites does the video downloader work with?',
-    text: 'It works with X (Twitter) posts, Facebook videos, Instagram videos, YouTube videos, Streamable clips, and any web page that plays its own video file. TikTok videos need an API key: sign in to your free account and they work, signed out the downloader answers EPROXYNEEDED. If a page hides the file, you get a clear no video result instead of a broken download.',
+    text: 'It works with X (Twitter) posts, Facebook videos, Instagram videos, Streamable clips, and any web page that plays its own video file. TikTok videos need an API key, and so do most YouTube videos and any Instagram video that Instagram blocks: sign in to your free account and the downloader reads them. Signed out, it says the site blocks bots. If a page hides the file, you get a clear no video result instead of a broken download.',
     answer: (
       <>
         <div>
           It works with <b>X (Twitter)</b> posts, <b>Facebook</b> videos,{' '}
-          <b>Instagram</b> videos, <b>YouTube</b> videos, <b>Streamable</b>{' '}
-          clips, and any web page that plays its own video file, such as a news
-          article or a product page.
+          <b>Instagram</b> videos, <b>Streamable</b> clips, and any web page
+          that plays its own video file, such as a news article or a product
+          page.
         </div>
         <div>
-          <b>TikTok</b> videos need an API key. Sign in to your free account and
-          the downloader reads them with your key. Signed out, it answers{' '}
+          <b>TikTok</b> videos need an API key, and so do most <b>YouTube</b>{' '}
+          videos and any Instagram video that Instagram blocks. Sign in to your
+          free account and the downloader reads them with your key. Signed out,
+          it says the site blocks bots (
           <Link href='/docs/api/basics/error-codes#eproxyneeded'>
             EPROXYNEEDED
           </Link>
-          .{' '}
-          <Link href={signupUrl({ cta: 'video-downloader-tiktok' })}>
+          ).{' '}
+          <Link href={signupUrl({ cta: 'video-downloader-faq' })}>
             Get a free key
           </Link>
           .

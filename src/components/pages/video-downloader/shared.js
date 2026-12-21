@@ -15,9 +15,5 @@ export const EXAMPLES = [
     label: 'Instagram video',
     url: 'https://www.instagram.com/reels/Cop84x6u7CP/'
   },
-  {
-    label: 'YouTube video',
-    url: 'https://www.youtube.com/watch?v=jNQXAC9IVRw'
-  },
   { label: 'Streamable clip', url: 'https://streamable.com/moo' }
 ]
