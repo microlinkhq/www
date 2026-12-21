@@ -752,6 +752,18 @@
             }
           },
           {
+            "name": "pdf.printBackground",
+            "in": "query",
+            "required": false,
+            "description": "Keep or drop the background colors and images of the target URL in its PDF, for a print-friendly document.",
+            "schema": {
+              "type": "boolean"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/pdf/printBackground"
+            }
+          },
+          {
             "name": "pdf.scale",
             "in": "query",
             "required": false,
