@@ -194,11 +194,10 @@ describe('a function needs an API key', () => {
     expect(FUNCTION_KEY.test("url: 'u', note: 'a function: here'")).toBe(false)
   })
 
-  test('the scanner reads mqlCode and mql objects in page sources', () => {
+  test('the scanner reads mqlCode, mql and request objects in page sources', () => {
     const body = " url: 'u', function: '() => 1' "
-    expect(mqlObjects(`{ mqlCode: {${body}}, mql: {${body}} }`)).toEqual([
-      body,
-      body
-    ])
+    expect(
+      mqlObjects(`{ mqlCode: {${body}}, mql: {${body}}, request: {${body}} }`)
+    ).toEqual([body, body, body])
   })
 })
