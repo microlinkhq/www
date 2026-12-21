@@ -95,10 +95,24 @@ describe('integrations manifest validation', () => {
     }
   )
 
-  test('refuses a use case whose href is not a site route', () => {
+  test.each([
+    'https://x.com/a',
+    'metadata',
+    '//x.com/a',
+    '/\\x.com/a',
+    '/\t/x.com/a'
+  ])('refuses a use case whose href %j is not a site route', href => {
+    expect(broken(manifest => (manifest.useCases[2].href = href))).toThrow(
+      `useCases[2].href is ${href}`
+    )
+  })
+
+  test('refuses a use case whose text repeats an earlier one', () => {
     expect(
-      broken(manifest => (manifest.useCases[2].href = 'https://x.com/a'))
-    ).toThrow(/useCases\[2\]\.href is https:\/\/x\.com\/a/)
+      broken(
+        manifest => (manifest.useCases[7].text = manifest.useCases[3].text)
+      )
+    ).toThrow(/useCases\[7\]\.text repeats useCases\[3\]/)
   })
 
   test('accepts a manifest without the fields this site does not read', () => {

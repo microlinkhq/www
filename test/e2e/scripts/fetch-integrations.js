@@ -6,6 +6,7 @@ import {
 } from '../../../scripts/fetch-data/providers/fetch-integrations'
 import { AGENT_CLIENTS } from '../../../src/helpers/agent-clients'
 import { MCP_SERVER_URL, SITE_ORIGIN } from '../../../src/helpers/agent-setup'
+import { pageExists } from '../../utils/page-exists'
 
 describe('published integrations manifest', () => {
   test('the microlink repo publishes a manifest this site reads, with a page for every client', async () => {
@@ -30,5 +31,8 @@ describe('published integrations manifest', () => {
       expect(copy, id).toContain('never ask for an API key')
       expect(copy, id).not.toMatch(/npx|MICROLINK_API_KEY/)
     })
+    expect(manifest.useCases.filter(({ href }) => !pageExists(href))).toEqual(
+      []
+    )
   })
 })

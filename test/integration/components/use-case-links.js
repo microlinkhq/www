@@ -1,14 +1,7 @@
-import fs from 'node:fs'
 import { describe, expect, test } from 'vitest'
 
 import { USE_CASES } from '../../../src/helpers/integrations-manifest'
-
-const pageFilesOf = route =>
-  route.startsWith('/docs/')
-    ? [`src/content${route}.md`, `src/content${route}/index.md`]
-    : [`src/pages${route}.js`, `src/pages${route}/index.js`]
-
-const pageExists = href => pageFilesOf(href).some(file => fs.existsSync(file))
+import { pageExists } from '../../utils/page-exists'
 
 describe('use case guide links', () => {
   test('every use case points at a page that exists', () => {

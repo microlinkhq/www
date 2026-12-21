@@ -7,6 +7,7 @@ const MANIFEST_URL =
 const MANIFEST_VERSION = 1
 const DIST = path.resolve(__dirname, '../../../data/integrations.json')
 const CLIENT_FIELDS = ['id', 'label', 'path', 'copy']
+const SITE_ORIGIN = 'https://microlink.io'
 
 const isText = value => typeof value === 'string' && value.trim().length > 0
 
@@ -35,11 +36,18 @@ const validateClient = (client, index) => {
 const validateCapability = (capability, index) =>
   requireText(capability?.name, `listing.capabilities[${index}].name`)
 
-const validateUseCase = (useCase, index) => {
+const isSiteRoute = href =>
+  href.startsWith('/') && new URL(href, SITE_ORIGIN).origin === SITE_ORIGIN
+
+const validateUseCase = (useCase, index, useCases) => {
   requireText(useCase?.text, `useCases[${index}].text`)
   requireText(useCase?.href, `useCases[${index}].href`)
-  if (!useCase.href.startsWith('/')) {
+  if (!isSiteRoute(useCase.href)) {
     fail(`useCases[${index}].href is ${useCase.href}`)
+  }
+  const first = useCases.findIndex(({ text }) => text === useCase.text)
+  if (first !== index) {
+    fail(`useCases[${index}].text repeats useCases[${first}]`)
   }
 }
 
