@@ -71,15 +71,20 @@ const inlineBlocks = text =>
 
 const IDENTIFIER_MQL_CODE = /\bmqlCode=\{([A-Za-z_$][\w$]*)\}/g
 
-const identifierBlocks = text =>
-  [...text.matchAll(IDENTIFIER_MQL_CODE)].flatMap(([, name]) => {
-    const declaration = text.match(
-      new RegExp(`\\b(?:const|let) ${name.replace(/\$/g, '\\$')} = \\{`)
+const declarationsOf = (text, name) =>
+  text.matchAll(
+    new RegExp(
+      `\\b(?:const|let)\\s+${name.replace(/\$/g, '\\$')}\\s*=\\s*\\{`,
+      'g'
     )
-    return declaration
-      ? [blockFrom(text, declaration.index + declaration[0].length, 1)]
-      : []
-  })
+  )
+
+const identifierBlocks = text =>
+  [...text.matchAll(IDENTIFIER_MQL_CODE)].flatMap(([, name]) =>
+    [...declarationsOf(text, name)].map(declaration =>
+      blockFrom(text, declaration.index + declaration[0].length, 1)
+    )
+  )
 
 export const mqlObjects = text => [
   ...inlineBlocks(text),

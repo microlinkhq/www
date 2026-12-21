@@ -85,6 +85,13 @@ describe('the scanner', () => {
     expect(mqlObjects('<X mqlCode={elsewhere} />')).toEqual([])
   })
 
+  test('reads every declaration of the identifier, and a line break before the brace', () => {
+    const keyed = " apiKey: 'k', scripts: 'x' "
+    const keyless = " scripts: 'y' "
+    const text = `const A = {${keyed}}\nconst A =\n{${keyless}}\n<X mqlCode={A} />`
+    expect(mqlObjects(text)).toEqual([keyed, keyless])
+  })
+
   test('reads a key from apiKey or pro', () => {
     expect(CARRIES_KEY.test("url: 'u', apiKey: 'k'")).toBe(true)
     expect(CARRIES_KEY.test("url: 'u', pro: true")).toBe(true)
