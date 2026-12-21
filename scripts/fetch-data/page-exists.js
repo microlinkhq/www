@@ -46,12 +46,15 @@ const contentFilesOf = route =>
     ? []
     : candidatesOf(route, CONTENT_EXTENSIONS).map(file => `src/content${file}`)
 
-const isSkillRoute = route => route.startsWith(SKILLS_ROUTE)
+const skillNameOf = route => {
+  if (!route.startsWith(SKILLS_ROUTE)) return null
+  const name = route.slice(SKILLS_ROUTE.length)
+  return name.includes('/') ? null : name
+}
 
 const skillFilesOf = route => {
-  if (!isSkillRoute(route)) return []
-  const name = route.slice(SKILLS_ROUTE.length)
-  if (name.includes('/')) return []
+  const name = skillNameOf(route)
+  if (name === null) return []
   return CONTENT_EXTENSIONS.map(
     extension => `${SKILLS_CONTENT_DIR}/${name}${extension}`
   )
@@ -76,7 +79,10 @@ const pageExists = (href, root = ROOT) => {
   )
 }
 
-const isFetchedPage = href => isSkillRoute(routeOf(href))
+const isFetchedPage = href => {
+  const route = routeOf(href)
+  return !hasDotSegment(route) && skillNameOf(route) !== null
+}
 
 const missingCheckedInPages = links =>
   links.filter(({ href }) => !isFetchedPage(href) && !pageExists(href))

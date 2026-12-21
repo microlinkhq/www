@@ -136,12 +136,18 @@ describe('fetched page', () => {
     expect(isFetchedPage(href)).toBe(true)
   })
 
-  test.each(['/metadata', '/skills', '/docs/skills/x', '/integrations'])(
-    'knows %j is built from checked-in source',
-    href => {
-      expect(isFetchedPage(href)).toBe(false)
-    }
-  )
+  test.each([
+    '/metadata',
+    '/skills',
+    '/docs/skills/x',
+    '/integrations',
+    '/skills/a/b',
+    '/skills/%2E%2E',
+    '/skills/%2E',
+    '/skills/x/%2E%2E%2Fy'
+  ])('knows %j is built from checked-in source', href => {
+    expect(isFetchedPage(href)).toBe(false)
+  })
 })
 
 describe('missing checked-in pages', () => {
@@ -150,8 +156,15 @@ describe('missing checked-in pages', () => {
       { text: 'metadata', href: '/metadata' },
       { text: 'gone', href: '/no-such-use-case-page' },
       { text: 'skill', href: '/skills/not-fetched-here' },
-      { text: 'index alias', href: '/blog/index' }
+      { text: 'index alias', href: '/blog/index' },
+      { text: 'nested skill', href: '/skills/a/b' },
+      { text: 'skill dot segment', href: '/skills/x/%2E%2E%2Fy' }
     ]
-    expect(missingCheckedInPages(links)).toEqual([links[1], links[3]])
+    expect(missingCheckedInPages(links)).toEqual([
+      links[1],
+      links[3],
+      links[4],
+      links[5]
+    ])
   })
 })
