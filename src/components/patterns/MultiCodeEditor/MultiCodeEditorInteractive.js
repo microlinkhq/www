@@ -131,6 +131,8 @@ function MultiCodeEditorInteractive ({
     [activeView, isExpanded]
   )
 
+  const opensInBrowser = !mqlOpts.apiKey
+
   const handleOpenInBrowser = useCallback(() => {
     const apiUrl = `https://api.microlink.io?${getApiQuery({ url, mqlOpts })}`
     window.open(apiUrl, '_blank')
@@ -153,11 +155,11 @@ function MultiCodeEditorInteractive ({
         ? null
         : (
           <TerminalActions
-            handleOpenInBrowser={handleOpenInBrowser}
+            handleOpenInBrowser={opensInBrowser ? handleOpenInBrowser : undefined}
             getCurrentViewText={getCurrentViewText}
           />
           ),
-    [bodyPreviewOnly, handleOpenInBrowser, getCurrentViewText]
+    [bodyPreviewOnly, opensInBrowser, handleOpenInBrowser, getCurrentViewText]
   )
 
   if (!url && !responseData) {

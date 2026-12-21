@@ -32,10 +32,22 @@ const PASSES_FUNCTION_OPTION = /^\s+function: [A-Za-z_$][\w$]*,?$/m
 
 const TOOL_CATALOG_PAGES = ['src/pages/free-tools.js', 'src/pages/tools.js']
 
-const SITEMAP_TOOL_IN_NO_ACCOUNT_LIST = /sitemap extractor[^.]*\.\s*No account/i
+const NO_ACCOUNT_PROMISE = /\bno (?:account|sign up|login)\b/i
 
-const EVERY_TOOL_NEEDS_NO_ACCOUNT =
-  /every tool(?:(?!\ball but\b)[^.])*\bno (?:account|sign up|login)\b/i
+const SITEMAP_CARVE_OUT = /\bexcept\b|\ball but\b/i
+
+const BLANKET_NO_ACCOUNT_PHRASES = [
+  'Free Tools for Developers: No Sign Up Required',
+  'metadata debugger, sitemap extractor and more. No account required.',
+  'Screenshot generators, metadata debuggers, and more. No login required.',
+  'Every tool below is free to use with <b>no sign up</b> and <b>no credit card</b>.',
+  "Every tool on this page is completely{' '} <b>free</b>, and requires <b>no account</b>."
+]
+
+const CARVED_OUT_PHRASES = [
+  "Every tool below is free to use with <b>no credit card</b>, and all but the sitemap tool need{' '}\n <b>no sign up</b>.",
+  'No credit card, and no account except for the sitemap tool.'
+]
 
 const NO_ACCOUNT_CLAIM = /\bno login\b|\bneeds no (?:account|key)\b/i
 
@@ -46,20 +58,7 @@ const GUARDED_PHRASES = [
   [KEYLESS_FUNCTION_CLAIMS[2], 'without a key or with the free key'],
   [NO_ACCOUNT_CLAIM, 'This page needs no login and no credit card.'],
   [NO_ACCOUNT_CLAIM, 'The tool needs no account.'],
-  [NO_ACCOUNT_CLAIM, 'The tool needs no key.'],
-  [
-    SITEMAP_TOOL_IN_NO_ACCOUNT_LIST,
-    'metadata debugger, sitemap extractor and more. No account'
-  ],
-  [
-    EVERY_TOOL_NEEDS_NO_ACCOUNT,
-    'Every tool below is free to use with <b>no sign up</b> and <b>no credit card</b>.'
-  ],
-  [
-    EVERY_TOOL_NEEDS_NO_ACCOUNT,
-    'Every tool on this page is completely <b>free</b>, and requires <b>no account</b>.'
-  ],
-  [EVERY_TOOL_NEEDS_NO_ACCOUNT, 'Every tool here needs no login.']
+  [NO_ACCOUNT_CLAIM, 'The tool needs no key.']
 ]
 
 const trackedFiles = (...paths) =>
@@ -133,9 +132,10 @@ const keylessSnippetsRunningFunctions = () =>
       .map(([, code]) => code)
       .filter(
         code =>
-          (/microlink\.function\(/.test(code) &&
-            /createClient\(\)/.test(code)) ||
-          (/\bfunction:/.test(code) && !/\bapiKey\b/.test(code))
+          ((/microlink\.function\(/.test(code) &&
+            /\bcreateClient\(/.test(code)) ||
+            /\bfunction:/.test(code)) &&
+          !/\bapiKey\b/.test(code)
       )
       .map(code => `${file} → ${firstLine(code)}`)
   )
@@ -147,6 +147,16 @@ const functionRequesters = () =>
       IMPORTS_REQUEST_CLIENT.test(text) && PASSES_FUNCTION_OPTION.test(text)
     )
   })
+
+const blanketNoAccountSentences = source =>
+  source
+    .replace(/\{' '\}/g, ' ')
+    .replace(/\s+/g, ' ')
+    .split(/[.:'"`]/)
+    .filter(
+      sentence =>
+        NO_ACCOUNT_PROMISE.test(sentence) && !SITEMAP_CARVE_OUT.test(sentence)
+    )
 
 const keylessFunctionClaims = () =>
   SOURCES.flatMap(file => {
@@ -183,27 +193,31 @@ describe('a function needs an API key', () => {
     expect(promising).toEqual([])
   })
 
-  test('a tool catalog listing the sitemap tool does not say every tool needs no account', () => {
-    const promising = TOOL_CATALOG_PAGES.filter(file => {
-      const source = read(file).replace(/\s+/g, ' ')
-      return (
-        SITEMAP_TOOL_IN_NO_ACCOUNT_LIST.test(source) ||
-        EVERY_TOOL_NEEDS_NO_ACCOUNT.test(source)
+  test('a tool catalog listing the sitemap tool carves it out of every no account promise', () => {
+    const promising = TOOL_CATALOG_PAGES.flatMap(file =>
+      blanketNoAccountSentences(read(file)).map(
+        sentence => `${file} → ${sentence.trim()}`
       )
-    })
+    )
     expect(promising).toEqual([])
   })
 
+  test.each(BLANKET_NO_ACCOUNT_PHRASES)(
+    'a blanket no account promise is caught: %s',
+    phrase => {
+      expect(blanketNoAccountSentences(phrase)).not.toEqual([])
+    }
+  )
+
+  test.each(CARVED_OUT_PHRASES)(
+    'a promise that carves out the sitemap tool passes: %s',
+    phrase => {
+      expect(blanketNoAccountSentences(phrase)).toEqual([])
+    }
+  )
+
   test.each(GUARDED_PHRASES)('%s catches "%s"', (pattern, phrase) => {
     expect(pattern.test(phrase)).toBe(true)
-  })
-
-  test('a catalog may say every tool but the sitemap tool needs no sign up', () => {
-    expect(
-      EVERY_TOOL_NEEDS_NO_ACCOUNT.test(
-        'Every tool below is free to use with <b>no credit card</b>, and all but the sitemap tool need <b>no sign up</b>.'
-      )
-    ).toBe(false)
   })
 
   test('the scanner reads a block past the braces of a template literal', () => {

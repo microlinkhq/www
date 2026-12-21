@@ -17,7 +17,7 @@ import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 export const Head = () => (
   <Meta
     title='Free Online Tools for Developers'
-    description='A curated collection of free developer tools by Microlink. Screenshot generators, metadata debuggers, and more. No login required.'
+    description='A curated collection of free developer tools by Microlink. Screenshot generators, metadata debuggers, and more. No login required, except for the sitemap tool.'
     schemaType='SoftwareApplication'
     structured={[
       {

@@ -57,3 +57,30 @@ test.each([
   expect(html).not.toMatch(/role="tab(list|panel)?"/)
   expect(html).not.toContain('aria-labelledby')
 })
+
+const OPEN_IN_BROWSER = 'aria-label="Open API request in browser"'
+
+test.each([
+  [
+    'a keyless example opens in the browser',
+    { url: 'https://example.com' },
+    true
+  ],
+  [
+    'a keyed example does not, since a browser cannot send x-api-key',
+    {
+      apiKey: 'YOUR_API_TOKEN',
+      url: 'https://example.com',
+      function: '() => 1'
+    },
+    false
+  ]
+])('%s', (_, mqlCode, opens) => {
+  const html = renderMarkup(
+    <MultiCodeEditorInteractive
+      mqlCode={mqlCode}
+      defaultResponseData={RESPONSE}
+    />
+  )
+  expect(html.includes(OPEN_IN_BROWSER)).toBe(opens)
+})
