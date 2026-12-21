@@ -53,7 +53,10 @@ const closingBraceOf = (text, start, openDepth) => {
   throw new Error(`unbalanced block at ${start}`)
 }
 
-export const mqlObjects = text =>
+const blockFrom = (text, start, depth) =>
+  text.slice(start, closingBraceOf(text, start, depth) - depth + 1)
+
+const inlineBlocks = text =>
   MQL_OBJECT_OPENERS.flatMap(({ opener, depth }) => {
     const blocks = []
     for (
@@ -61,12 +64,27 @@ export const mqlObjects = text =>
       from !== -1;
       from = text.indexOf(opener, from + 1)
     ) {
-      const start = from + opener.length
-      const end = closingBraceOf(text, start, depth) - depth + 1
-      blocks.push(text.slice(start, end))
+      blocks.push(blockFrom(text, from + opener.length, depth))
     }
     return blocks
   })
+
+const IDENTIFIER_MQL_CODE = /\bmqlCode=\{([A-Za-z_$][\w$]*)\}/g
+
+const identifierBlocks = text =>
+  [...text.matchAll(IDENTIFIER_MQL_CODE)].flatMap(([, name]) => {
+    const declaration = text.match(
+      new RegExp(`\\b(?:const|let) ${name.replace(/\$/g, '\\$')} = \\{`)
+    )
+    return declaration
+      ? [blockFrom(text, declaration.index + declaration[0].length, 1)]
+      : []
+  })
+
+export const mqlObjects = text => [
+  ...inlineBlocks(text),
+  ...identifierBlocks(text)
+]
 
 export const firstLine = block => block.trim().split('\n')[0]
 

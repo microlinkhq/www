@@ -77,6 +77,14 @@ describe('the scanner', () => {
     expect(optionKey('scripts').test(body)).toBe(true)
   })
 
+  test('reads an object that mqlCode names by identifier', () => {
+    const body = " url: 'u', scripts: 'x' "
+    expect(
+      mqlObjects(`const EXAMPLE = {${body}}\n<X mqlCode={EXAMPLE} />`)
+    ).toEqual([body])
+    expect(mqlObjects('<X mqlCode={elsewhere} />')).toEqual([])
+  })
+
   test('reads a key from apiKey or pro', () => {
     expect(CARRIES_KEY.test("url: 'u', apiKey: 'k'")).toBe(true)
     expect(CARRIES_KEY.test("url: 'u', pro: true")).toBe(true)
