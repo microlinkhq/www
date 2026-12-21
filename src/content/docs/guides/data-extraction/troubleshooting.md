@@ -24,7 +24,7 @@ Start by tightening the rule and adding fallbacks:
       title: [
         { selector: 'meta[property=\"og:title\"]', attr: 'content' },
         { selector: 'title', attr: 'text' },
-        { selector: 'h1', attr: 'text' }
+        { selector: 'p', attr: 'text' }
       ]
     },
     meta: false

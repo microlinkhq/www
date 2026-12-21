@@ -60,7 +60,7 @@ export const CONTENT = {
         request: {
           url: 'https://example.com',
           params: {
-            data: { title: { selector: 'h1', attr: 'text' } },
+            data: { title: { selector: 'title', attr: 'text' } },
             meta: false
           }
         },

@@ -20,7 +20,7 @@ The biggest rendering decision is `prerender`:
     url: 'https://example.com',
     data: {
       title: {
-        selector: 'h1',
+        selector: 'title',
         attr: 'text'
       }
     },

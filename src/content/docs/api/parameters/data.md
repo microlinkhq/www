@@ -127,7 +127,7 @@ Define [fallback rules](/docs/sdk/methods/extract#fallback-rules) to ensure data
     title: [
       { selector: 'meta[property="og:title"]', attr: 'content' },
       { selector: 'title', attr: 'text' },
-      { selector: 'h1', attr: 'text' }
+      { selector: 'p', attr: 'text' }
     ]
   }
   }} 

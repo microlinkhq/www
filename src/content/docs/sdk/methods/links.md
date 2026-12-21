@@ -6,7 +6,7 @@ description: 'Get every link on a page as an array of absolute, deduplicated URL
 Sweeps every `a` element and returns each `href` as an absolute, deduped URL:
 
 ```js
-const links = await microlink.links('https://example.com')
+const links = await microlink.links('https://microlink.io')
 ```
 
 Relative hrefs are resolved against the page URL, and values that don't parse as a URL (`mailto:`, `javascript:`, empty anchors) are dropped by the `'url'` [type](/docs/sdk/methods/extract/type).

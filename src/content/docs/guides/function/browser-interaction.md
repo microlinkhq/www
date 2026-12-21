@@ -17,7 +17,7 @@ import createClient from 'microlink.io'
 const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const scrape = ({ page }) =>
-  page.$eval('h1', el => el.textContent.trim())
+  page.$eval('title', el => el.textContent.trim())
 
 const result = await microlink.function('https://example.com', scrape)
 
