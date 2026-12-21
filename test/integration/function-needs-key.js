@@ -11,7 +11,7 @@ const MQL_OBJECT_OPENERS = [
 
 const CARRIES_KEY = /\bapiKey:|\bpro: true\b/
 
-const FUNCTION_KEY = /(?:^|[{,])\s*function:/m
+const FUNCTION_KEY = /(?:^|[{,])\s*function:/
 
 const KEYLESS_FUNCTION_CLAIMS = [
   /\bwith or without (?:an?|the) (?:free )?(?:API )?key\b/i,
