@@ -51,6 +51,8 @@ console.log(image.palette, image.background_color, image.color)
 Get the primary video along with the rest of the metadata, instead of a separate [video](/docs/sdk/methods/video) call:
 
 ```js
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
+
 const { title, video } = await microlink.metadata('https://www.youtube.com/watch?v=9P6rdqiybaw', {
   video: true
 })

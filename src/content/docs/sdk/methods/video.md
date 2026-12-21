@@ -12,6 +12,8 @@ const { url, type } = await microlink.video('https://vimeo.com/76979871')
 It resolves to an asset object with `url`, `type`, `duration`, `duration_pretty`, `width`, `height`, `size`, and `size_pretty`, or `null` when no video is detected. The URL is in a browser-friendly format, so it can be embedded directly:
 
 ```js
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
+
 const video = await microlink.video('https://www.youtube.com/watch?v=9P6rdqiybaw')
 
 console.log(video.type) // 'mp4'
