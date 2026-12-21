@@ -171,8 +171,9 @@ const ToolsPage = () => (
           })}
         >
           Every tool on this page is fully <b>functional</b>, completely{' '}
-          <b>free</b>, and requires <b>no account</b>. Try them out and see
-          firsthand how fast <b>Microlink</b> performs in real-world scenarios.
+          <b>free</b>, and all but the sitemap tool require <b>no account</b>.
+          Try them out and see firsthand how fast <b>Microlink</b> performs in
+          real-world scenarios.
         </Text>
       </Flex>
 

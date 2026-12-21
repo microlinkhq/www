@@ -16,6 +16,9 @@ const SEARCH_KEYS = Object.keys(SNAPSHOT_DEMOS).filter(
 const PAGE_KEYS = Object.keys(SNAPSHOT_DEMOS).filter(
   key => !SNAPSHOT_DEMOS[key].search
 )
+const NO_KEY_PAGE_KEYS = PAGE_KEYS.filter(
+  key => !REQUEST_OPTS[SNAPSHOT_DEMOS[key].vertical].function
+)
 
 const place = n => ({
   title: `Place ${n}`,
@@ -115,7 +118,7 @@ describe('fetch-hero-demo provider', () => {
   test('keeps keyless builds under the free concurrency limit', async () => {
     const client = createClient({ delayMs: 5 })
     await provider({ apiKey: '', client, dist: await tmpDist() })
-    expect(client.calls()).toBe(PAGE_KEYS.length)
+    expect(client.calls()).toBe(NO_KEY_PAGE_KEYS.length)
     expect(client.maxInFlight()).toBeLessThanOrEqual(2)
   })
 
@@ -208,8 +211,15 @@ describe('fetch-hero-demo provider', () => {
     expect(maps.body.data.type).toBe('maps')
   })
 
+  test('function demos need a key, so keyless builds skip them', () => {
+    expect(PAGE_KEYS).toContain('function')
+    expect(NO_KEY_PAGE_KEYS).not.toContain('function')
+    expect(snapshotKeys('')).not.toContain('function')
+    expect(snapshotKeys('secret')).toContain('function')
+  })
+
   test('search demos need a key, so keyless builds skip them', async () => {
-    expect(snapshotKeys('')).toEqual(PAGE_KEYS)
+    expect(snapshotKeys('')).toEqual(NO_KEY_PAGE_KEYS)
     expect(snapshotKeys('secret')).toEqual(Object.keys(SNAPSHOT_DEMOS))
     const dist = await tmpDist()
     await provider({ apiKey: '', client: createClient(), dist })

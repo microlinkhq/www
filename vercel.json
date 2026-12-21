@@ -648,6 +648,10 @@
       "destination": "/docs/api/basics/error-codes#efilename"
     },
     {
+      "source": "/efunction",
+      "destination": "/docs/api/basics/error-codes#efunction"
+    },
+    {
       "source": "/efatal",
       "destination": "/docs/api/basics/error-codes#efatal"
     },

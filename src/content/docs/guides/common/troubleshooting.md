@@ -54,6 +54,7 @@ These errors point directly to setup issues and apply to all workflows:
 | `EHEADERS` | `headers` used without an API key | Send an API key, the free one included |
 | `EPROXY` | `proxy` used without an API key | Send an API key, the free one included |
 | `EFILENAME` | `filename` used without an API key | Send an API key, the free one included |
+| `EFUNCTION` | `function` used without an API key | Send an API key, the free one included |
 | `ETTL` | `ttl` used without an API key | Send an API key, the free one included |
 | `ESTTL` | `staleTtl` used without an API key | Send an API key, the free one included |
 | `ERATE` | Rate limit reached | Wait for reset or upgrade |

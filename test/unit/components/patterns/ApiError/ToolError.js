@@ -24,6 +24,21 @@ describe('ToolError', () => {
     expect(markup).not.toMatch(/>Try again</)
   })
 
+  test('a function without an API key points to a free key, with no retry', () => {
+    const markup = render({
+      error: { code: 'EFUNCTION', message: 'raw api message' }
+    })
+    expect(markup).toContain('Functions need an API key')
+    expect(markup).toContain('Get a free one')
+    expect(markup).toContain(', no credit card asked.')
+    expect(markup).toContain(
+      'dashboard.microlink.io/signup?from=/&amp;cta=efunction'
+    )
+    expect(markup).not.toContain('raw api message')
+    expect(markup).not.toContain('Get Pro for')
+    expect(markup).not.toMatch(/>Try again</)
+  })
+
   test('a numeric 429 code is the rate-limit upgrade', () => {
     const markup = render({ error: { code: 429 } })
     expect(markup).toContain('Daily limit reached')

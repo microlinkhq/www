@@ -53,7 +53,8 @@ export const CONTENT = {
           params: {
             function: '({ page }) => page.title()',
             meta: false
-          }
+          },
+          pro: true
         },
         note: 'Without the SDK, send the function as a string in the function parameter. The result is under data.function with isFulfilled, value, profiling and logging.'
       }
@@ -85,7 +86,7 @@ export const CONTENT = {
         note: `The request ceiling: ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on a paid plan.`
       }
     ],
-    outro: `Limits are explicit: on the free plan, the free endpoint and the free API key alike, a function gets ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 64 MB of heap, ${FREE_PLAN_FUNCTION_CODE_SIZE} bytes of code, ${FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests and same-origin requests only. Paid plans raise that to ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 128 MB, unlimited code size and unrestricted outgoing requests. The [profiling guide](/docs/guides/function/profiling-and-performance) shows where each run spends its time.`
+    outro: `Limits are explicit: a function needs an API key, and with the free one it gets ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 64 MB of heap, ${FREE_PLAN_FUNCTION_CODE_SIZE} bytes of code, ${FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests and same-origin requests only. Paid plans raise that to ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 128 MB, unlimited code size and unrestricted outgoing requests. The [profiling guide](/docs/guides/function/profiling-and-performance) shows where each run spends its time.`
   },
   why: {
     title: 'Why hosted headless Chrome beats a browser you maintain',

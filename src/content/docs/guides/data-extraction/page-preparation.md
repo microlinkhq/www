@@ -141,6 +141,7 @@ If CSS and the basic interaction parameters are still not enough, you can inject
 <MultiCodeEditorInteractive
   height={280}
   mqlCode={{
+    apiKey: 'YOUR_API_TOKEN',
     url: 'https://microlink.io',
     data: {
       content: {

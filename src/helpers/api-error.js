@@ -25,6 +25,7 @@ const ERROR_META = {
   EPAGERANGE: { title: 'Page range not found', showRetry: false },
   EIMAGESIZE: { title: 'Screenshot too large for WebP', showRetry: false },
   EPROXYNEEDED: { title: 'Antibot detected', showRetry: false },
+  EFUNCTION: { title: 'Functions need an API key', showRetry: false },
   EUNREACHABLE: { title: 'URL did not respond', showRetry: false },
   EMPTY_MARKDOWN: {
     title: 'This URL couldn\u2019t be analyzed',

@@ -92,7 +92,7 @@ Too many concurrent requests (limit: 2). Wait for one to finish or upgrade to a 
 
 **Solution**
 
-Without an API key, each IP address runs up to 2 requests at the same time. Without a key or with the free key, up to 2 copies of the same function run at once per URL. The free API key answers with the same code when it goes over its limit. Wait a second and retry, or upgrade to a [paid plan](/pricing). See [rate limit](/docs/api/basics/rate-limit/).
+Without an API key, each IP address runs up to 2 requests at the same time. With the free key, up to 2 copies of the same function run at once per URL. The free API key answers with the same code when it goes over its limit. Wait a second and retry, or upgrade to a [paid plan](/pricing). See [rate limit](/docs/api/basics/rate-limit/).
 
 ## EDETACHFAILED
 
@@ -135,6 +135,16 @@ You need a <ProBadge/> plan for using [filename](/docs/api/parameters/filename) 
 **Solution**
 
 Send the request with an [API key](/docs/api/basics/authentication). The free one works.
+
+## EFUNCTION
+
+**Message**
+
+You need an API key for using `function` query parameter. The free one works: https://dashboard.microlink.io/signup
+
+**Solution**
+
+Send the request with an [API key](/docs/api/basics/authentication) to [pro.microlink.io](/docs/api/basics/endpoint). The [free one](https://dashboard.microlink.io/signup) works, with no card.
 
 ## EFATALCLIENT
 

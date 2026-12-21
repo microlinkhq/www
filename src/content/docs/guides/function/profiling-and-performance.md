@@ -22,7 +22,7 @@ Every function response includes profiling data with phase-level timing and reso
 ```js
 import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const { profiling } = await microlink.function('https://example.com', ({ page }) => page.title())
 
@@ -102,7 +102,7 @@ function, or call [page.metadata](/docs/api/parameters/function#pagemetadata) in
 ```js
 import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const { value } = await microlink.function(
   'https://example.com',

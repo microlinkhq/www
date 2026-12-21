@@ -1580,6 +1580,7 @@
               "EDETACHQUEUE",
               "EFATAL",
               "EFILENAME",
+              "EFUNCTION",
               "EFATALCLIENT",
               "EFORBIDDENURL",
               "EGOOGLELINK",

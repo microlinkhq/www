@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'components/elements/Link'
 import { getErrorMeta } from 'helpers/api-error'
+import { signupUrl } from 'helpers/dashboard-url'
 
 const PricingLink = ({ children, ...props }) => (
   <Link href='/pricing' {...props}>
@@ -8,7 +9,19 @@ const PricingLink = ({ children, ...props }) => (
   </Link>
 )
 
+const FreeKeyLink = ({ children }) => (
+  <Link href={signupUrl({ cta: 'efunction' })}>{children}</Link>
+)
+
+const FUNCTION_NEEDS_KEY = () => (
+  <>
+    Functions run only with an API key.{' '}
+    <FreeKeyLink>Get a free one</FreeKeyLink>, no credit card asked.
+  </>
+)
+
 const FRAGMENTS = {
+  EFUNCTION: FUNCTION_NEEDS_KEY,
   ERATE: LinkComponent => (
     <>
       You&#8217;ve reached your daily request limit. Wait for the quota to reset
@@ -42,6 +55,7 @@ const FRAGMENTS = {
 }
 
 const TOOL_FRAGMENTS = {
+  EFUNCTION: FUNCTION_NEEDS_KEY,
   ERATE: () =>
     'You\u2019ve reached your request limit. Try again once it resets.',
   ETIMEOUT: () => 'The page took too long to respond. Try again in a moment.',

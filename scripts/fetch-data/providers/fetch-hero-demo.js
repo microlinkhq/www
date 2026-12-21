@@ -27,9 +27,12 @@ const createFetchClient = (apiKey = process.env.MICROLINK_API_KEY) =>
 
 const concurrencyFor = apiKey => (apiKey ? Infinity : KEYLESS_CONCURRENCY)
 
+const needsKey = ({ search, vertical }) =>
+  Boolean(search || REQUEST_OPTS[vertical]?.function)
+
 const snapshotKeys = apiKey =>
   Object.keys(SNAPSHOT_DEMOS).filter(
-    key => apiKey || !SNAPSHOT_DEMOS[key].search
+    key => apiKey || !needsKey(SNAPSHOT_DEMOS[key])
   )
 
 const toSearchEntry = async ({ url, search }, client) => {

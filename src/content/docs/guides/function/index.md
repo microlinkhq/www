@@ -11,6 +11,8 @@ The [function](/docs/api/parameters/function) parameter lets you run any JavaScr
 
 Send a function, get the result back. No Lambda bundle, no browser fleet, no server. Microlink handles the headless browser, installs dependencies on-the-fly, and executes your code in a sandboxed runtime.
 
+Functions need an [API key](/docs/api/basics/authentication). The [free one](https://dashboard.microlink.io/signup) works, with no card.
+
 ## Install
 
 The [Microlink SDK](/docs/sdk/getting-started/overview) lets you write normal JavaScript functions and run them remotely through [function](/docs/sdk/methods/function). It handles serialization, compression, and the API call for you:
@@ -26,7 +28,7 @@ Pass a target URL and a JavaScript function. The SDK sends it to the Microlink A
 ```js
 import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const result = await microlink.function('https://example.com', () => 40 + 2)
 
@@ -39,6 +41,7 @@ console.log(result.value)       // 42
 `page` is a Puppeteer Page for the URL you asked for. The [page API](/docs/api/parameters/function#page) is supported, including [page.extract](/docs/api/parameters/function#pageextract) and [page.metadata](/docs/api/parameters/function#pagemetadata):
 
 <MultiCodeEditorInteractive mqlCode={{
+  apiKey: 'YOUR_API_TOKEN',
   url: 'https://developer.mozilla.org/en-US/docs/Web/API/Document/title',
   function: '({ page }) => page.title()'
 }} />

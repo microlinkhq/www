@@ -282,7 +282,7 @@ export const COMPARISON = {
       href: '/pricing',
       microlink: `${FREE_PLAN_REQUESTS_PER_DAY}/day`,
       puppeteer: 'Free, Apache-2.0',
-      note: `Without signing up you get ${KEYLESS_REQUESTS_PER_DAY} calls daily; a free key raises that to ${FREE_PLAN_REQUESTS_PER_DAY}, no card asked. Puppeteer costs nothing to install, while the machine behind it bills by the hour.`
+      note: `A free key, no card asked, gives ${FREE_PLAN_REQUESTS_PER_DAY} calls daily, and functions need one. Puppeteer costs nothing to install, while the machine behind it bills by the hour.`
     },
     {
       feature: 'Session length',
@@ -480,7 +480,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I try it without a credit card?',
-    text: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests a day need no key at all, and the free API key renews ${FREE_PLAN_REQUESTS_PER_DAY} requests every day with no card. Function, screenshot, PDF, metadata and markdown are all included on it.`
+    text: `Yes. The free API key renews ${FREE_PLAN_REQUESTS_PER_DAY} requests every day with no card, and function, screenshot, PDF, metadata and markdown are all included on it. Without a key, ${KEYLESS_REQUESTS_PER_DAY} requests a day still work for everything except functions.`
   }
 ]
 

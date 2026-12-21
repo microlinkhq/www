@@ -25,6 +25,7 @@ The `function` parameter runs your code at request time, with access to a remote
 
 <MultiCodeEditorInteractive
   mqlCode={{
+    apiKey: 'YOUR_API_TOKEN',
     url: 'https://microlink.io',
     function: '({ page }) => page.evaluate("jQuery.fn.jquery")',
     meta: false,

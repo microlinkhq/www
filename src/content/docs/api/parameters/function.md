@@ -19,8 +19,11 @@ Type: <Type children='<string>'/>
 
 It runs JavaScript code with runtime access to a headless browser.
 
+A function needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EFUNCTION](/docs/api/basics/error-codes#efunction) before anything runs.
+
 <MultiCodeEditorInteractive
   mqlCode={{
+    apiKey: 'YOUR_API_TOKEN',
     url: 'https://microlink.io',
     function: '({ page }) => page.evaluate("jQuery.fn.jquery")',
     scripts: ['https://code.jquery.com/jquery-3.5.0.min.js']
@@ -30,6 +33,7 @@ It runs JavaScript code with runtime access to a headless browser.
 The function runtime supports `require()` for any npm package:
 
 <MultiCodeEditorInteractive height={200} mqlCode={{
+  apiKey: 'YOUR_API_TOKEN',
   url: 'https://example.com',
   function: `() => {
   const cheerio = require('cheerio')
@@ -51,6 +55,7 @@ The function will receive the parameters explained below as part of the user's r
 The URL you asked for. Available whether or not the function uses `page`, so you do not need a browser just to know which origin you are running against:
 
 <MultiCodeEditorInteractive mqlCode={{
+  apiKey: 'YOUR_API_TOKEN',
   url: 'https://example.com',
   function: '({ url }) => new URL("/robots.txt", url).href'
 }} />
@@ -72,6 +77,7 @@ Asking for `ping` explicitly settles `data.url` without changing the argument.
 A [Puppeteer Page](https://pptr.dev/api/puppeteer.page) for the URL you asked for.:
 
 <MultiCodeEditorInteractive mqlCode={{
+  apiKey: 'YOUR_API_TOKEN',
   url: 'https://example.com',
   function: '({ page }) => page.title()'
 }} />
@@ -85,6 +91,7 @@ Additionally, we provide methods that extend the page:
 It takes the same rules as [data](/docs/api/parameters/data) and returns one value per rule:
 
 <MultiCodeEditorInteractive height={250} mqlCode={{
+  apiKey: 'YOUR_API_TOKEN',
   url: 'https://news.ycombinator.com',
   function: `({ page }) => page.extract({
   stories: {
@@ -102,6 +109,7 @@ It takes the same rules as [data](/docs/api/parameters/data) and returns one val
 It returns the same normalized metadata as [meta](/docs/api/parameters/meta) for the target URL:
 
 <MultiCodeEditorInteractive mqlCode={{
+  apiKey: 'YOUR_API_TOKEN',
   url: 'https://example.com',
   function: 'async ({ page }) => (await page.metadata()).title'
 }} />
@@ -111,6 +119,7 @@ It returns the same normalized metadata as [meta](/docs/api/parameters/meta) for
 The [puppeteer#response](https://pptr.dev/api/puppeteer.httpresponse) as result of the implicit [page.goto](https://pptr.dev/api/puppeteer.page.goto). Only available when the function loads the page in a browser:
 
 <MultiCodeEditorInteractive mqlCode={{
+  apiKey: 'YOUR_API_TOKEN',
   url: 'https://edge-ping.vercel.app',
   function: '({ page, response }) => response.status()'
 }} />
@@ -120,6 +129,7 @@ The [puppeteer#response](https://pptr.dev/api/puppeteer.httpresponse) as result 
 The request headers used to fetch the target URL:
 
 <MultiCodeEditorInteractive mqlCode={{
+  apiKey: 'YOUR_API_TOKEN',
   url: 'https://example.com',
   function: '({ headers }) => headers["user-agent"]'
 }} />
@@ -129,6 +139,7 @@ The request headers used to fetch the target URL:
 Any extra query parameter is forwarded to the function:
 
 <MultiCodeEditorInteractive height={200} mqlCode={{
+  apiKey: 'YOUR_API_TOKEN',
   url: 'https://example.com',
   function: '({ greetings }) => greetings',
   greetings: 'hello world'
@@ -176,7 +187,7 @@ The profiling phases are:
 
 ## Plan limits
 
-The function parameter is available on both free and pro plans with different resource limits:
+The function parameter needs an API key. The free plan and the paid plans run it with different resource limits:
 
 |                   | Free plan                                      | Paid plan    |
 | ----------------- | ---------------------------------------------- | ------------ |
@@ -216,7 +227,7 @@ The resource error types are:
 
 Each error message is plan-aware and tells you the exact limit that was hit.
 
-Concurrency is the exception: on the free plan (with or without the free key), a third copy of the same function running at once against the same URL fails the whole request with [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) (HTTP 429).
+Concurrency is the exception: with the free key, a third copy of the same function running at once against the same URL fails the whole request with [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) (HTTP 429).
 
 ## Compression
 
