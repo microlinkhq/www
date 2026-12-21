@@ -172,7 +172,7 @@ const { title, description } = await microlink.metadata('https://example.com', {
 
 | Error | Cause | Fix |
 |-------|-------|-----|
-| `EPROXYNEEDED` | An antibot block on a page's HTML, on a request without an API key | Send an API key, the free one included, so Microlink can retry through the proxy |
+| `EPROXYNEEDED` | An antibot block on a page's HTML, or a request for the video or audio of a walled YouTube or Instagram page, the video of a TikTok video, or a YouTube transcript, on a request without an API key | Send an API key, the free one included, so Microlink can retry through the proxy |
 | `EPROXY` | `proxy` parameter used without an API key | Send an API key, the free one included |
 | `EAUTH` | API key missing or invalid | Check your `x-api-key` header |
 | `EPRO` | Sent `x-api-key` to `api.microlink.io` | Use `pro.microlink.io` instead |

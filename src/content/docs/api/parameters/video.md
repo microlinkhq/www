@@ -12,6 +12,8 @@ Default: <Type children='false'/>
 
 Enables video source detection over the target [url](/docs/api/parameters/url).
 
+A video that is only reachable through a residential proxy, such as a YouTube or Instagram video that blocks datacenter traffic, needs an [API key](/docs/api/basics/authentication), the free one included. Without one, the free endpoint answers [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded).
+
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://www.youtube.com/watch?v=9P6rdqiybaw', video: true }} />
 
 <Figcaption children="Some websites can be different output based on User Agent." />

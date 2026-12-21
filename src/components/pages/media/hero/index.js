@@ -20,7 +20,6 @@ import { Viewport } from './viewport'
 
 const DEFAULT_HISTORY = [
   ...SAVED_RESULTS.map(saved => saved.url),
-  'https://www.youtube.com/watch?v=9P6rdqiybaw',
   'https://open.spotify.com/track/1W2919zs8SBCLTrOB1ftQT'
 ]
 
