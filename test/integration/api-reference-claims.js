@@ -54,7 +54,7 @@ const CLAIMS = [
       /Without an API key, each IP address runs up to 2 requests at the same time, and up to 2 copies of the same function/
     ],
     right: [
-      'Without a key or with the free key, up to 2 copies of the same function run at once per URL.'
+      'With the free key, up to 2 copies of the same function run at once per URL.'
     ]
   },
   {

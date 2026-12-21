@@ -14,7 +14,7 @@ It ensures that any URL present on the response payload is publicly reachable.
 
 When a function is all you ask for, the response carries no extracted URLs to verify, so the check is skipped along with [meta](/docs/api/parameters/meta). One consequence is worth knowing: `data.url` is then the URL you requested rather than the one a redirect settles on, which is the same URL your function receives as its `url` argument. Ask for `ping` explicitly to resolve it:
 
-<MultiCodeEditorInteractive mqlCode={{ url: 'https://example.com', function: '() => 420', ping: true }} />
+<MultiCodeEditorInteractive mqlCode={{ apiKey: 'YOUR_API_TOKEN', url: 'https://example.com', function: '() => 420', ping: true }} />
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io', ping: true }} />
 

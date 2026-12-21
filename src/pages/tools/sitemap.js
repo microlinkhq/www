@@ -8,7 +8,7 @@ import { Link } from 'components/elements/Link'
 import { editorTemplateHref } from 'components/pages/editor/shared'
 import { FunctionExampleCard } from 'components/pages/function/examples-grid'
 import { sitemapCardCode } from 'helpers/get-sitemap-urls'
-import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const RobotsTxt = () => <Link href='/robots.txt'>robots.txt</Link>
 const SitemapXml = () => <Link href='/sitemap.xml'>sitemap.xml</Link>
@@ -236,17 +236,16 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Is this sitemap tool free?',
-    text: `Yes. This page needs no login and no credit card. The same helper from your code runs as a Microlink Function on the free plan: ${KEYLESS_REQUESTS_PER_DAY} requests per day. Building a crawler or an AI agent? Call the same Microlink Function from your code with a developer API key.`,
+    text: `Yes, with a free Microlink account and no credit card. Microlink Functions need an API key, so this page runs the helper on your account's free plan: ${FREE_PLAN_REQUESTS_PER_DAY} requests per day. Building a crawler or an AI agent? Call the same Microlink Function from your code with a developer API key.`,
     answer: (
       <>
         <div>
-          Yes. This page needs no login and no credit card. The same helper from
-          your code runs as a{' '}
+          Yes, with a free Microlink account and no credit card.{' '}
           <Link href='/function' logoIcon>
-            Microlink Function
+            Microlink Functions
           </Link>{' '}
-          on the free plan:{' '}
-          <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;requests per day</b>.
+          need an API key, so this page runs the helper on your account’s free
+          plan: <b>{FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day</b>.
         </div>
         <div>
           Building a crawler or an AI agent? Call the same{' '}
@@ -301,7 +300,7 @@ export const Head = () => (
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'USD',
-          description: 'Free online tool with no login required.',
+          description: 'Free online tool with a free Microlink account.',
           priceValidUntil: '2028-12-31'
         }
       },

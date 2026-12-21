@@ -15,42 +15,44 @@ const TerminalActions = React.memo(
         gap: '0.5rem'
       }}
     >
-      <button
-        type='button'
-        onClick={handleOpenInBrowser}
-        title='Open API request in browser'
-        aria-label='Open API request in browser'
-        style={{
-          padding: 0,
-          background: 'none',
-          border: 'none',
-          cursor: 'pointer',
-          position: 'relative',
-          top: '-1px'
-        }}
-        onMouseEnter={e => {
-          const icon = e.currentTarget.querySelector('svg')
-          if (icon) icon.style.stroke = colors.black
-        }}
-        onMouseLeave={e => {
-          const icon = e.currentTarget.querySelector('svg')
-          if (icon) icon.style.stroke = colors.black20
-        }}
-        onKeyDown={e => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault()
-            handleOpenInBrowser()
-          }
-        }}
-      >
-        <LucideIcon
-          icon={Globe}
-          color={colors.black20}
-          size={[1, 1, 1, 1]}
-          animations={false}
-          aria-hidden='true'
-        />
-      </button>
+      {handleOpenInBrowser && (
+        <button
+          type='button'
+          onClick={handleOpenInBrowser}
+          title='Open API request in browser'
+          aria-label='Open API request in browser'
+          style={{
+            padding: 0,
+            background: 'none',
+            border: 'none',
+            cursor: 'pointer',
+            position: 'relative',
+            top: '-1px'
+          }}
+          onMouseEnter={e => {
+            const icon = e.currentTarget.querySelector('svg')
+            if (icon) icon.style.stroke = colors.black
+          }}
+          onMouseLeave={e => {
+            const icon = e.currentTarget.querySelector('svg')
+            if (icon) icon.style.stroke = colors.black20
+          }}
+          onKeyDown={e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              handleOpenInBrowser()
+            }
+          }}
+        >
+          <LucideIcon
+            icon={Globe}
+            color={colors.black20}
+            size={[1, 1, 1, 1]}
+            animations={false}
+            aria-hidden='true'
+          />
+        </button>
+      )}
       <CodeCopy text={getCurrentViewText()} />
     </div>
   )

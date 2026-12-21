@@ -25,6 +25,7 @@ The `function` parameter runs your code at request time, with access to a remote
 
 <MultiCodeEditorInteractive
   mqlCode={{
+    apiKey: 'YOUR_API_TOKEN',
     url: 'https://microlink.io',
     function: '({ page }) => page.evaluate("jQuery.fn.jquery")',
     meta: false,
@@ -53,6 +54,7 @@ const toBrotli = async code => {
 const code = '({ page }) => page.evaluate("jQuery.fn.jquery")'
 
 const { status, data } = await mql('https://microlink.io', {
+  apiKey: process.env.MICROLINK_API_KEY,
   function: `br#${await toBrotli(code)}`,
   meta: false,
   scripts: 'https://code.jquery.com/jquery-3.5.0.min.js'
@@ -74,6 +76,7 @@ const mql = require('@microlink/mql')
 const code = compressToURI('({ page }) => page.evaluate("jQuery.fn.jquery")')
 
 const { status, data } = await mql('https://microlink.io', {
+  apiKey: process.env.MICROLINK_API_KEY,
   function: `lz#${code}`,
   meta: false,
   scripts: 'https://code.jquery.com/jquery-3.5.0.min.js'
@@ -103,6 +106,7 @@ const toGzip = async code => {
 const code = '({ page }) => page.evaluate("jQuery.fn.jquery")'
 
 const { status, data } = await mql('https://microlink.io', {
+  apiKey: process.env.MICROLINK_API_KEY,
   function: `gz#${await toGzip(code)}`,
   meta: false,
   scripts: 'https://code.jquery.com/jquery-3.5.0.min.js'

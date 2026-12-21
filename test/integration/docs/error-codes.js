@@ -105,3 +105,19 @@ test('a lost browser is a 500, and a function page error is not', () => {
   )
   expect(pageSection).toContain('/docs/api/basics/error-codes#ebrwsrfailed')
 })
+
+test('a function without an API key is documented with the message the API sends', () => {
+  expect(documentedCodes).toContain('EFUNCTION')
+  expect(
+    sectionOf('src/content/docs/api/basics/error-codes.md', 'EFUNCTION')
+  ).toContain(
+    'You need an API key for using `function` query parameter. The free one works: https://dashboard.microlink.io/signup'
+  )
+  expect(read('src/content/docs/guides/common/troubleshooting.md')).toContain(
+    '| `EFUNCTION` | `function` used without an API key |'
+  )
+  expect(getErrorMeta('EFUNCTION')).toEqual({
+    title: 'Functions need an API key',
+    showRetry: false
+  })
+})

@@ -22,8 +22,8 @@ const ITEM_LIST = TOOLS.flatMap(section =>
 
 export const Head = () => (
   <Meta
-    title='Free Tools for Developers: No Sign Up Required'
-    description='Free tools for developers: website screenshot generator, URL to PDF converter, URL to markdown, metadata debugger, sitemap extractor and more. No account, no credit card. Paste a URL and go.'
+    title='Free Tools for Developers: No Credit Card Required'
+    description='Free tools for developers: website screenshot generator, URL to PDF converter, URL to markdown, metadata debugger and more. No credit card, and no account except for the sitemap tool. Paste a URL and go.'
     schemaType='SoftwareApplication'
     structured={[
       {
@@ -32,7 +32,7 @@ export const Head = () => (
         '@id': 'https://microlink.io/free-tools',
         name: 'Free Tools for Developers',
         description:
-          'A collection of free tools for developers: website screenshot generator, URL to PDF converter, URL to markdown, metadata debugger, sitemap extractor and more. No account required.',
+          'A collection of free tools for developers: website screenshot generator, URL to PDF converter, URL to markdown, metadata debugger and more. No account required, except for the sitemap tool.',
         url: 'https://microlink.io/free-tools',
         mainEntity: {
           '@type': 'ItemList',
@@ -47,7 +47,7 @@ export const Head = () => (
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'USD',
-          description: 'Free tools, no account required'
+          description: 'Free tools, no credit card required'
         }
       }
     ]}
@@ -90,10 +90,10 @@ const FreeToolsPage = () => (
           })}
         >
           Every tool below runs on the <b>Microlink API</b> and is free to use
-          with <b>no sign up</b> and <b>no credit card</b>. Paste a URL and get
-          the result. They are the same primitives developers use
-          programmatically: screenshots, PDFs, Markdown extraction, metadata and
-          embeds.
+          with <b>no credit card</b>, and all but the sitemap tool need{' '}
+          <b>no sign up</b>. Paste a URL and get the result. They are the same
+          primitives developers use programmatically: screenshots, PDFs,
+          Markdown extraction, metadata and embeds.
         </Text>
       </Flex>
 

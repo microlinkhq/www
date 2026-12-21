@@ -24,9 +24,12 @@ const embedSources = () =>
   [...post.matchAll(/<Iframe\s+src='([^']+)'/g)].map(([, src]) => src)
 
 describe('introducing nodebox', () => {
-  test('states the keyless run quota readers get in an embed', () => {
+  test('states the free account quota a reader runs an embed on', () => {
     expect(post).toContain(
-      `${KEYLESS_REQUESTS_PER_DAY} runs per day per IP address, up to ${FREE_PLAN_CONCURRENT_REQUESTS} at a time.`
+      `${FREE_PLAN_REQUESTS_PER_DAY} runs per day, up to ${FREE_PLAN_CONCURRENT_REQUESTS} at a time.`
+    )
+    expect(post).not.toContain(
+      `${KEYLESS_REQUESTS_PER_DAY} runs per day per IP address`
     )
   })
 

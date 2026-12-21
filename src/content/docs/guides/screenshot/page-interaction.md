@@ -144,6 +144,7 @@ Reach for `styles` first when CSS alone can solve the problem. Use `modules` or 
 The `function` parameter gives you full Puppeteer access to a page and returns whatever your code returns under `data.function`:
 
 <MultiCodeEditorInteractive height={220} mqlCode={{
+  apiKey: 'YOUR_API_TOKEN',
   url: 'https://microlink.io',
   function: "({ page }) => page.evaluate(() => document.querySelectorAll('header').length)",
   meta: false

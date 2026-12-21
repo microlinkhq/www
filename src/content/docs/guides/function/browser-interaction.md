@@ -14,7 +14,7 @@ Microlink functions can interact with a browser.
 ```js
 import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const scrape = ({ page }) =>
   page.$eval('h1', el => el.textContent.trim())
@@ -79,6 +79,7 @@ const { value } = await microlink.function(
 ```
 
 <MultiCodeEditorInteractive height={250} mqlCode={{
+  apiKey: 'YOUR_API_TOKEN',
   url: 'https://microlink.io',
   function: '({ page }) => page.evaluate("jQuery.fn.jquery")',
   scripts: ['https://code.jquery.com/jquery-3.5.0.min.js']

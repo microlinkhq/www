@@ -50,15 +50,15 @@ Normalized data fields are enabled by default, so explicit setting to `true` is 
 When [function](/docs/api/parameters/function) is the only thing you ask for, the function is the
 answer to the request, so metadata is off by default and nothing is fetched on your behalf.
 
-<MultiCodeEditorInteractive mqlCode={{ url: 'https://example.com', function: '() => 420' }} />
+<MultiCodeEditorInteractive mqlCode={{ apiKey: 'YOUR_API_TOKEN', url: 'https://example.com', function: '() => 420' }} />
 
 Ask for it explicitly to get both:
 
-<MultiCodeEditorInteractive mqlCode={{ url: 'https://example.com', function: '() => 420', meta: true }} />
+<MultiCodeEditorInteractive mqlCode={{ apiKey: 'YOUR_API_TOKEN', url: 'https://example.com', function: '() => 420', meta: true }} />
 
 Or read it inside the function, which costs one page load rather than two:
 
-<MultiCodeEditorInteractive mqlCode={{ url: 'https://example.com', function: 'async ({ page }) => (await page.metadata()).title' }} />
+<MultiCodeEditorInteractive mqlCode={{ apiKey: 'YOUR_API_TOKEN', url: 'https://example.com', function: 'async ({ page }) => (await page.metadata()).title' }} />
 
 Asking for anything else at the same time ([screenshot](/docs/api/parameters/screenshot),
 [pdf](/docs/api/parameters/pdf), [insights](/docs/api/parameters/insights),

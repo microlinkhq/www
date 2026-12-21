@@ -13,7 +13,7 @@ import {
 } from 'helpers/free-tier'
 import FunctionCompression from 'content/fragments/function-compression.md'
 
-Execute your own JavaScript remotely and get the value back. The function runs in a sandboxed Node.js runtime on Microlink's side; code that never touches `page` runs faster and cheaper:
+Execute your own JavaScript remotely and get the value back. The function runs in a sandboxed Node.js runtime on Microlink's side; code that never touches `page` runs faster and cheaper. It needs a client created with an `apiKey`, and the free one works:
 
 ```js
 const { value } = await microlink.function('https://example.com', () => 40 + 2)

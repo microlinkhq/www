@@ -68,6 +68,7 @@ export const SHOWCASE = {
       href: '/docs/guides/function',
       cta: 'Your first function',
       mql: {
+        apiKey: 'YOUR_API_TOKEN',
         url: 'https://example.com',
         function: '({ page }) => page.title()'
       }
@@ -79,6 +80,7 @@ export const SHOWCASE = {
       href: '/docs/guides/function/writing-functions',
       cta: 'Writing functions',
       mql: {
+        apiKey: 'YOUR_API_TOKEN',
         url: 'https://example.com',
         function: '() => 40 + 2'
       }
@@ -90,6 +92,7 @@ export const SHOWCASE = {
       href: '/docs/guides/function/profiling-and-performance',
       cta: 'Errors and timings',
       mql: {
+        apiKey: 'YOUR_API_TOKEN',
         url: 'https://example.com',
         function: '() => { throw new Error("boom") }'
       }
@@ -118,6 +121,7 @@ export const SHOWCASE = {
       href: '/docs/guides/function/browser-interaction',
       cta: 'Browser interaction',
       mql: {
+        apiKey: 'YOUR_API_TOKEN',
         url: 'https://microlink.io',
         function: `({ page }) => page.evaluate(() => ({
   title: document.title,
@@ -133,6 +137,7 @@ export const SHOWCASE = {
       href: '/docs/guides/function/browser-interaction',
       cta: 'Drive the page',
       mql: {
+        apiKey: 'YOUR_API_TOKEN',
         url: 'https://news.ycombinator.com',
         function: `async ({ page }) => {
   await page.click('a.morelink')
@@ -150,6 +155,7 @@ export const SHOWCASE = {
       href: '/docs/guides/function/writing-functions',
       cta: 'npm packages',
       mql: {
+        apiKey: 'YOUR_API_TOKEN',
         url: 'https://microlink.io/blog',
         function: `async ({ page }) => {
   const cheerio = require('cheerio')
@@ -168,6 +174,7 @@ export const SHOWCASE = {
       href: '/docs/guides/function/browser-interaction',
       cta: 'Scripts and modules',
       mql: {
+        apiKey: 'YOUR_API_TOKEN',
         url: 'https://microlink.io',
         function: `({ page }) => page.evaluate(() =>
   $('a[href^="/docs"]').map((i, el) => el.href).get()
@@ -182,6 +189,7 @@ export const SHOWCASE = {
       href: '/docs/api/parameters/proxy',
       cta: 'Proxy parameter',
       mql: {
+        apiKey: 'YOUR_API_TOKEN',
         url: 'https://github.com/microlinkhq/mql',
         function: `async ({ page }) => {
   await page.waitForSelector('#repo-stars-counter-star')
@@ -197,6 +205,7 @@ export const SHOWCASE = {
       href: '/docs/api/parameters/ttl',
       cta: 'TTL parameter',
       mql: {
+        apiKey: 'YOUR_API_TOKEN',
         url: 'https://example.com',
         function: "({ page }) => page.$eval('h1', el => el.textContent)",
         ttl: '1h'
@@ -384,7 +393,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is Function available on the free plan?',
-    text: `Yes. On the free plan, with or without an API key, a function runs for up to ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds with 64 MB of memory, ${FREE_PLAN_FUNCTION_CODE_SIZE} bytes of code, same-origin requests only and up to ${FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests. The free API key adds ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests a day. Paid plans raise the limits to ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 128 MB, unlimited code size and unrestricted outgoing requests.`
+    text: `Yes. A function needs an API key, and the free one works: with it, a function runs for up to ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds with 64 MB of memory, ${FREE_PLAN_FUNCTION_CODE_SIZE} bytes of code, same-origin requests only and up to ${FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests, within ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests a day. Paid plans raise the limits to ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 128 MB, unlimited code size and unrestricted outgoing requests.`
   },
   {
     question: 'Does every call execute the function again?',

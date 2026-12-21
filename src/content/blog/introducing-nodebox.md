@@ -36,7 +36,7 @@ It runs on the Microlink API, the same AI-ready infrastructure behind everything
 - **Any npm package.** Installed on the fly. Pin a version with `require('cheerio@1.0.0')`.
 - **Ephemeral.** A fresh sandbox on every run, thrown away afterwards.
 - **REPL-style output.** The last line is the result.
-- **Embeddable anywhere.** One iframe makes a code sample runnable. Free, with no account and no API key.
+- **Embeddable anywhere.** One iframe makes a code sample runnable. Free to embed; running code needs a free Microlink account.
 
 ## Why
 
@@ -119,13 +119,13 @@ Open the [playground](https://nodebox.microlink.io/p?template=showcase&title=Nod
 ></iframe>
 ```
 
-It works in plain HTML or any docs platform that accepts an iframe. In React, pass `style` as an object: `style={{ border: 0, background: 'transparent' }}`. Six themes, any color, any Google Fonts monospace family. Free to embed: no account, no API key.
+It works in plain HTML or any docs platform that accepts an iframe. In React, pass `style` as an object: `style={{ border: 0, background: 'transparent' }}`. Six themes, any color, any Google Fonts monospace family. Free to embed, with no account needed to show the code.
 
 ## Limits
 
-Every run is a Microlink API call, so the [function plan limits](/docs/api/parameters/function#plan-limits) apply. Embeds always run on the free plan:
+Every run is a Microlink API call, so the [function plan limits](/docs/api/parameters/function#plan-limits) apply, and a [function needs an API key](/docs/api/parameters/function). A reader who presses run in an embed is asked to open the snippet in Nodebox and sign in to Microlink; the free account runs it with:
 
-- 5 runs per day per IP address, up to 2 at a time. Readers on one office network share them.
+- 25 runs per day, up to 2 at a time.
 - {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 64 MB of memory and 5 KB of code per run.
 - No requests to other websites.
 

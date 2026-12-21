@@ -18,6 +18,8 @@ import {
   ExternalLink as ExternalLinkIcon
 } from 'lucide-react'
 
+import heroDemoRequests from 'components/pages/home/hero-demo-requests'
+
 import { INSTALL_COMMENT, agentPrompt } from './constants'
 import {
   ResultBody,
@@ -26,6 +28,8 @@ import {
   showsCopyResult
 } from './result-body'
 import { ResultTabs } from './tab-bar'
+
+const { runsFunction } = heroDemoRequests
 
 const Toolbar = styled.div`
   ${frosted}
@@ -143,7 +147,8 @@ const CopyResultButton = styled(HeaderAction)`
 const ResultActions = React.memo(({ tab, req }) => {
   const { D, body } = req
   const { isLoading, hideTabs, snippet, snippetArg } = requestView(req)
-  const canOpenRequest = !isLoading && D.vertical !== 'search'
+  const canOpenRequest =
+    !isLoading && D.vertical !== 'search' && !runsFunction(D.vertical)
 
   const [copied, setCopied] = useState(false)
   const copiedTimer = useRef(null)

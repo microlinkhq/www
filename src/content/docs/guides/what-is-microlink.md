@@ -97,6 +97,7 @@ Turn any page into a printable document:
 When built-in parameters are not enough, run your own JavaScript inside the headless browser:
 
 <MultiCodeEditorInteractive height={240} mqlCode={{
+  apiKey: 'YOUR_API_TOKEN',
   url: 'https://news.ycombinator.com',
   function: '({ page }) => page.evaluate(() => `There are ${document.querySelectorAll("a[href]").length} links`)',
   meta: false

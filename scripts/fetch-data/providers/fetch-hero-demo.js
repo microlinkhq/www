@@ -14,7 +14,8 @@ const path = require('path')
 
 const {
   SNAPSHOT_DEMOS,
-  REQUEST_OPTS
+  REQUEST_OPTS,
+  runsFunction
 } = require('../../../src/components/pages/home/hero-demo-requests')
 
 const DIST = path.resolve(__dirname, '../../../static/data/hero-demo')
@@ -27,9 +28,12 @@ const createFetchClient = (apiKey = process.env.MICROLINK_API_KEY) =>
 
 const concurrencyFor = apiKey => (apiKey ? Infinity : KEYLESS_CONCURRENCY)
 
+const needsKey = ({ search, vertical }) =>
+  Boolean(search) || runsFunction(vertical)
+
 const snapshotKeys = apiKey =>
   Object.keys(SNAPSHOT_DEMOS).filter(
-    key => apiKey || !SNAPSHOT_DEMOS[key].search
+    key => apiKey || !needsKey(SNAPSHOT_DEMOS[key])
   )
 
 const toSearchEntry = async ({ url, search }, client) => {

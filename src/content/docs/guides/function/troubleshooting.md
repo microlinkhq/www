@@ -17,7 +17,7 @@ When a function throws, the result comes back with `isFulfilled: false` and the 
 ```js
 import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const failing = ({ name }) => name()
 
@@ -65,7 +65,7 @@ When a function exceeds its plan limits, the API returns a descriptive error ins
 | `CodeSizeError`        | Function code exceeds the {FREE_PLAN_FUNCTION_CODE_SIZE} bytes free plan limit                 |
 | `OutgoingRequestError` | Function made a cross-origin network request on the free plan        |
 
-Running the same function against the same URL more than twice at once, without a key or with the free key, is not one of them: the whole request fails with [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) (HTTP 429).
+Running the same function against the same URL more than twice at once with the free key is not one of them: the whole request fails with [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) (HTTP 429).
 
 Each error message is plan-aware:
 

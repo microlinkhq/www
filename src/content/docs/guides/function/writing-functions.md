@@ -12,7 +12,7 @@ Your function runs remotely in a Node.js sandbox. The simplest function is just 
 ```js
 import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const result = await microlink.function('https://example.com', () => 40 + 2)
 
@@ -59,6 +59,7 @@ console.log(result.value) // 'Hello, Kiko!'
 <Figcaption>This is the simplest way to make one function reusable across different requests without changing the function code.</Figcaption>
 
 <MultiCodeEditorInteractive height={200} mqlCode={{
+  apiKey: 'YOUR_API_TOKEN',
   url: 'https://example.com',
   function: '({ greetings }) => greetings',
   greetings: 'hello world'
