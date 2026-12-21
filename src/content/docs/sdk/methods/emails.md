@@ -21,7 +21,7 @@ Override the default rule of `selector: 'html'`, `attr: 'html'`, and `type: 'ema
 Only the addresses in the footer:
 
 ```js
-const emails = await microlink.emails('https://example.com', {
+const emails = await microlink.emails('https://microlink.io', {
   selector: 'footer'
 })
 ```

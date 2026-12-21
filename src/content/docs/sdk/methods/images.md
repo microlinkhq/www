@@ -6,7 +6,7 @@ description: 'Get every image on a page as an array of absolute URLs with the Mi
 Sweeps every `img` element and returns each `src` as an absolute, deduped URL:
 
 ```js
-const images = await microlink.images('https://example.com')
+const images = await microlink.images('https://microlink.io')
 ```
 
 ## Options

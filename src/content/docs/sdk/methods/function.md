@@ -27,8 +27,8 @@ console.log(value) // 42
 
 ```js
 const { value } = await microlink.function('https://example.com', async ({ page }) => {
-  await page.waitForSelector('h1')
-  return page.$eval('h1', el => el.textContent)
+  await page.waitForSelector('title')
+  return page.$eval('title', el => el.textContent)
 })
 ```
 
@@ -78,7 +78,7 @@ Any option that isn't an API parameter is forwarded to the function as a named a
 const { value } = await microlink.function(
   'https://example.com',
   ({ page, selector }) => page.$eval(selector, el => el.textContent),
-  { selector: 'h1' }
+  { selector: 'title' }
 )
 ```
 

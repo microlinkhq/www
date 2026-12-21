@@ -48,7 +48,7 @@ export const CONTENT = {
       },
       {
         label: '2 · Dismiss a remaining banner',
-        sdk: "const { url } = await microlink.screenshot('https://example.com', {\n  click: ['#cookie-accept', '.newsletter-close'],\n  waitForSelector: 'main'\n})",
+        sdk: "const { url } = await microlink.screenshot('https://microlink.io', {\n  click: ['#cookie-accept', '.newsletter-close'],\n  waitForSelector: 'main'\n})",
         note: 'Selectors are clicked in array order, so you can close one layer before the next. [waitForSelector](/docs/api/parameters/waitForSelector) then holds the capture until the content you care about is visible.'
       },
       {

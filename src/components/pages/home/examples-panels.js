@@ -139,7 +139,7 @@ console.log(page.results)
 )
 
 console.log(value)
-// → ['https://example.com/', 'https://iana.org/…', …]`)
+// → ['https://news.ycombinator.com/', 'https://news.ycombinator.com/news', …]`)
   },
   {
     id: 'extract',

@@ -207,7 +207,7 @@ export const SHOWCASE = {
       mql: {
         apiKey: 'YOUR_API_TOKEN',
         url: 'https://example.com',
-        function: "({ page }) => page.$eval('h1', el => el.textContent)",
+        function: "({ page }) => page.$eval('title', el => el.textContent)",
         ttl: '1h'
       }
     }

@@ -160,6 +160,23 @@ describe('fetch-hero-demo provider', () => {
     expect(existsSync(path.join(dist, 'lyrics.json'))).toBe(true)
   })
 
+  test('a snapshot saved for another URL is fetched again', async () => {
+    const dist = await tmpDist()
+    const client = createClient()
+    await provider({ apiKey: 'secret', client, dist })
+    const manifestPath = path.join(dist, 'index.json')
+    const manifest = JSON.parse(readFileSync(manifestPath))
+    const currentApiUrl = manifest.function
+    manifest.function =
+      'https://api.microlink.io/?url=https%3A%2F%2Fexample.com'
+    await writeFile(manifestPath, JSON.stringify(manifest))
+    const before = client.calls()
+    await provider({ apiKey: 'secret', client, dist })
+    expect(client.calls()).toBeGreaterThan(before)
+    const refreshed = JSON.parse(readFileSync(manifestPath))
+    expect(refreshed.function).toBe(currentApiUrl)
+  })
+
   test('removes stale snapshots for verticals no longer covered', async () => {
     const dist = await tmpDist()
     await writeFile(path.join(dist, 'lighthouse.json'), '{}')

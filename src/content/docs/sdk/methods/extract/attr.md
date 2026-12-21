@@ -53,7 +53,7 @@ const { content } = await microlink.extract('https://example.com', {
 })
 
 console.log(content)
-// => '# Example Domain\n\nThis domain is for use in illustrative examples…'
+// => 'This domain is for use in documentation examples without needing permission…'
 ```
 
 The [markdown](/docs/sdk/methods/markdown), [html](/docs/sdk/methods/html), and [text](/docs/sdk/methods/text) methods are shortcuts over exactly this rule.
@@ -61,7 +61,7 @@ The [markdown](/docs/sdk/methods/markdown), [html](/docs/sdk/methods/html), and 
 You can also scope the conversion to a specific element by combining `selector` with `attr`:
 
 ```js
-const { article } = await microlink.extract('https://example.com', {
+const { article } = await microlink.extract('https://example.com/blog/post', {
   article: {
     selector: 'article',
     attr: 'markdown'
@@ -75,7 +75,7 @@ console.log(article)
 A `markdown` rule also takes `exclude`, `toc`, `images` and `links` to trim the output. See <Link href='/docs/guides/content-conversion/url-to-markdown#trim-the-markdown' children='URL to Markdown' /> for what each one does:
 
 ```js
-const { article } = await microlink.extract('https://example.com', {
+const { article } = await microlink.extract('https://example.com/blog/post', {
   article: {
     selector: 'article',
     attr: 'markdown',

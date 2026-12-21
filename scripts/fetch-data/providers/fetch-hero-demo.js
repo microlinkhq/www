@@ -36,11 +36,16 @@ const snapshotKeys = apiKey =>
     key => apiKey || !needsKey(SNAPSHOT_DEMOS[key])
   )
 
-const toSearchEntry = async ({ url, search }, client) => {
-  const { query, type, limit } = search
+const apiUrlFor = ({ url, search, vertical }) =>
+  search
+    ? `https://pro.microlink.io/?url=${encodeURIComponent(url)}`
+    : keyless.apiUrl(url, REQUEST_OPTS[vertical])
+
+const toSearchEntry = async (demo, client) => {
+  const { query, type, limit } = demo.search
   const { results } = await client.search(query, type ? { type } : {})
   return {
-    apiUrl: `https://pro.microlink.io/?url=${encodeURIComponent(url)}`,
+    apiUrl: apiUrlFor(demo),
     body: {
       status: 'success',
       data: { query, ...(type && { type }), results: results.slice(0, limit) },
@@ -54,11 +59,12 @@ const toEntry = async (key, client = createFetchClient()) => {
   const demo = SNAPSHOT_DEMOS[key]
   if (demo.search) return toSearchEntry(demo, client)
   const { url, vertical } = demo
-  const opts = REQUEST_OPTS[vertical]
-  const apiUrl = keyless.apiUrl(url, opts)
-  const { response, ...body } = await client.request(url, opts)
+  const { response, ...body } = await client.request(
+    url,
+    REQUEST_OPTS[vertical]
+  )
   return {
-    apiUrl,
+    apiUrl: apiUrlFor(demo),
     body,
     headers: Object.fromEntries(response.headers.entries())
   }
@@ -69,7 +75,8 @@ const manifestCovers = async (dist, keys) => {
     const manifest = JSON.parse(
       await readFile(path.join(dist, 'index.json'), 'utf8')
     )
-    if (!keys.every(key => Object.hasOwn(manifest, key))) return false
+    const isCurrent = key => manifest[key] === apiUrlFor(SNAPSHOT_DEMOS[key])
+    if (!keys.every(isCurrent)) return false
     const present = await Promise.all(
       keys.map(key =>
         access(path.join(dist, `${key}.json`)).then(

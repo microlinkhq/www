@@ -6,7 +6,7 @@ description: 'Get every video source on a page as an array of absolute URLs with
 Sweeps `video` elements and their `source` children, returning each `src` as an absolute, deduped URL:
 
 ```js
-const videos = await microlink.videos('https://example.com')
+const videos = await microlink.videos('https://example.com/post')
 ```
 
 ## Options
@@ -26,7 +26,7 @@ const videos = await microlink.videos('https://example.com/post', {
 Poster images instead of the sources:
 
 ```js
-const posters = await microlink.videos('https://example.com', {
+const posters = await microlink.videos('https://example.com/post', {
   selectorAll: 'video[poster]',
   attr: 'poster'
 })

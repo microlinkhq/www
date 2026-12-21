@@ -343,10 +343,9 @@ const ContentMarkdown = ({ accent }) => (
       await microlink.markdown(url, {"{ selector: 'article' }"})
     </CodeStrip>
     <ListBox css={theme({ mt: 2 })}>
-      <MonoLine># Example Domain</MonoLine>
-      <MonoLine>This domain is for use in illustrative</MonoLine>
-      <MonoLine>examples in documents.</MonoLine>
-      <MonoLine>- [More information…](https://iana.org)</MonoLine>
+      <MonoLine>This domain is for use in</MonoLine>
+      <MonoLine>documentation examples without</MonoLine>
+      <MonoLine>needing permission.</MonoLine>
     </ListBox>
     <FooterRow>
       <Hint>Clean Markdown, ready for LLM context windows</Hint>

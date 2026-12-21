@@ -27,7 +27,7 @@ export const CONTENT = {
     steps: [
       {
         label: '1 · Gather the facets in parallel',
-        sdk: "const url = 'https://example.com'\n\nconst [markdown, links, emails, meta, technologies] = await Promise.all([\n  microlink.markdown(url, { selector: 'main' }),\n  microlink.links(url),\n  microlink.emails(url),\n  microlink.metadata(url),\n  microlink.technologies(url)\n])",
+        sdk: "const url = 'https://microlink.io'\n\nconst [markdown, links, emails, meta, technologies] = await Promise.all([\n  microlink.markdown(url, { selector: 'main' }),\n  microlink.links(url),\n  microlink.emails(url),\n  microlink.metadata(url),\n  microlink.technologies(url)\n])",
         note: 'Five methods, one URL. markdown() resolves to a string, links() and emails() to arrays of strings, metadata() to the normalized fields and technologies() to an array of detections with a confidence score.'
       },
       {
