@@ -9,7 +9,7 @@ The page as clean Markdown, ready for LLM context windows. It resolves to a stri
 const markdown = await microlink.markdown('https://example.com')
 ```
 
-Headings, links, lists, tables, and code blocks are preserved; navigation chrome, scripts, and styles are dropped. Documents work too: point it at a PDF with a text layer or an office file (`docx`, `xlsx`, `pptx`, `odt`, `rtf`, `epub`) and the content is converted the same way.
+Headings, links, lists, tables, and code blocks are preserved; scripts and styles are dropped. The page content comes first and the site's footer links come after it, so an agent can discover the rest of the site. To get only the content, use `selector` or `exclude`. Documents work too: point it at a PDF with a text layer or an office file (`docx`, `xlsx`, `pptx`, `odt`, `rtf`, `epub`) and the content is converted the same way.
 
 ## Options
 

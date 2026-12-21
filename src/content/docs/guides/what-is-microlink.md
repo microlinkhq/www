@@ -204,7 +204,7 @@ Feeding raw HTML to an LLM is expensive and noisy: most of a typical page is mar
   meta: false
 }} />
 
-<Figcaption>The Markdown output strips navigation, ads, and boilerplate. A page that would cost thousands of tokens as HTML fits in a fraction of that as Markdown.</Figcaption>
+<Figcaption>The Markdown output strips markup, scripts, and styles, and puts the page content first. A page that would cost thousands of tokens as HTML fits in a fraction of that as Markdown.</Figcaption>
 
 ### Give the model eyes
 

@@ -44,7 +44,7 @@ Microlink MCP requests route through Microlink’s [headless browser](/blog/what
 
 ## Markdown uses 80% fewer tokens than raw HTML
 
-Ask your agent to fetch a page via [microlink_markdown](/markdown) and it gets clean Markdown: body content, structured headings, and relevant links. Headers, footers, cookie banners, and ads are stripped out, which leaves 80% fewer tokens than raw HTML.
+Ask your agent to fetch a page via [microlink_markdown](/markdown) and it gets clean Markdown: the body content first, with structured headings, then the site's footer links, so it can find the next page to read. Markup, scripts, and ads are stripped out, which leaves about 80% fewer tokens than raw HTML.
 
 `microlink_text` goes further and returns plain text only. It is the lightest option when you just need the words.
 

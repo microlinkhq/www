@@ -285,7 +285,7 @@ export const INDUSTRIES = [
         {
           kicker: 'Read',
           title: 'Turn the best results into Markdown.',
-          body: 'Markdown keeps headings, lists and links while dropping navigation and ads, and uses fewer tokens than HTML. Each expansion is one extra request, so read only the results you need.',
+          body: 'Markdown keeps headings, lists and links while dropping markup, scripts and ads, and uses fewer tokens than HTML. Each expansion is one extra request, so read only the results you need.',
           note: 'The [LLM context recipe](/use-cases/website-to-markdown/llm-context) covers conversion quality and what to strip.'
         },
         {

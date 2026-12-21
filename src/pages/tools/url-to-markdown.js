@@ -1717,8 +1717,8 @@ const ProductInformation = () => (
             <div>
               The tool converts any web page to clean markdown, preserving
               headings, paragraphs, lists, links, images, code blocks, tables,
-              and emphasis. It strips navigation, scripts, and non-content
-              elements automatically.
+              and emphasis. It strips scripts and styles automatically, and puts
+              the page content first, followed by the site’s footer links.
             </div>
             <div>
               By default, page metadata (title, description, URL, logo, and
@@ -1898,7 +1898,7 @@ export const Head = () => (
   <Meta
     title='Free URL to Markdown Converter: Extract Clean Web Content'
     noSuffix
-    description='Free and no login required online tool to convert any URL into structured Markdown. Automatically strip ads and navbars. Copy, edit, or download instantly.'
+    description='Free and no login required online tool to convert any URL into structured Markdown. Page content first, scripts and styles removed. Copy, edit, or download instantly.'
     structured={[
       {
         '@context': 'https://schema.org',

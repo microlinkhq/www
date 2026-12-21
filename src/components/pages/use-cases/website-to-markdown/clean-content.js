@@ -17,7 +17,7 @@ export const CONTENT = {
     paragraphs: [
       'On a typical article page the readable text is a minority of the markup. Navigation, sidebars, comment forms and legal footers repeat on every URL of the site, so an index built from whole pages is dominated by identical noise. Ask it a question and the closest match is often a menu.',
       'Cleaning after the conversion means heuristics: a readability API or library, regular expressions over Markdown, per-site blocklists of phrases. They work until a layout changes, and they fail silently, either by leaving the newsletter form in or by cutting the last paragraph of the article out.',
-      'Microlink’s conversion already drops scripts, styles and navigation chrome, and [adblock](/features/adblock) removes third-party ads, trackers and consent services at the network level before the page renders. For everything else, a [selector](/docs/sdk/methods/extract/selector) scopes the conversion to main or article, and a small injected script removes site-specific widgets inside that scope before the conversion runs.'
+      'Microlink’s conversion already drops scripts and styles and puts the page content first, and [adblock](/features/adblock) removes third-party ads, trackers and consent services at the network level before the page renders. It keeps the site’s footer links so agents can discover other pages. When you index content, you want only the content: a [selector](/docs/sdk/methods/extract/selector) scopes the conversion to main or article, and a small injected script removes site-specific widgets inside that scope before the conversion runs.'
     ],
     live: {
       label: 'Open the live Markdown of the main element',
