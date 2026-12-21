@@ -16,10 +16,6 @@ export const EXAMPLES = [
     url: 'https://www.instagram.com/reels/Cop84x6u7CP/'
   },
   {
-    label: 'TikTok video',
-    url: 'https://www.tiktok.com/@scout2015/video/6718335390845095173'
-  },
-  {
     label: 'YouTube video',
     url: 'https://www.youtube.com/watch?v=jNQXAC9IVRw'
   },
