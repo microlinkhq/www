@@ -48,12 +48,14 @@ describe('page exists', () => {
     }
   )
 
-  test.each(['/skills/no-such-skill', `/${SKILL_NAME}`, `/docs/${SKILL_NAME}`])(
-    'reports %j as missing next to a fetched skill',
-    href => {
-      expect(pageExists(href, FETCHED_ROOT)).toBe(false)
-    }
-  )
+  test.each([
+    '/skills/no-such-skill',
+    `/${SKILL_NAME}`,
+    `/docs/${SKILL_NAME}`,
+    `/skills/nested/${SKILL_NAME}`
+  ])('reports %j as missing next to a fetched skill', href => {
+    expect(pageExists(href, FETCHED_ROOT)).toBe(false)
+  })
 
   test.each([
     '/no-such-use-case-page',

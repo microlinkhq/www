@@ -25,12 +25,10 @@ const contentFilesOf = route =>
     ? []
     : [`src/content${route}.md`, `src/content${route}/index.md`]
 
-const skillNameOf = route =>
-  route.startsWith(SKILLS_ROUTE) ? route.slice(SKILLS_ROUTE.length) : ''
-
 const skillFilesOf = route => {
-  const name = skillNameOf(route)
-  return name && !name.includes('/') ? [`${SKILLS_CONTENT_DIR}/${name}.md`] : []
+  if (!route.startsWith(SKILLS_ROUTE)) return []
+  const name = route.slice(SKILLS_ROUTE.length)
+  return name.includes('/') ? [] : [`${SKILLS_CONTENT_DIR}/${name}.md`]
 }
 
 const pageFilesOf = route => [
