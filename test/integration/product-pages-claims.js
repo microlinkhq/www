@@ -76,12 +76,13 @@ const UNBACKED_CLAIMS = {
     /\b5x more content\b/i
   ],
   'Markdown without navigation by default': [
-    /\bMarkdown output strips navigation\b/i,
-    /\bnavigation chrome\b[^.]{0,40}\bdropped\b/i,
+    /\bMarkdown output strips navigation\b(?![^.]{0,60}\b(?:when|if|with|using)\b)/i,
+    /\bnavigation chrome\b[^.;]{0,40}\bdropped\b/i,
     /\bconversion already drops\b[^.]{0,40}\bnavigation\b/i,
     /\bkeeps headings, lists and links while dropping navigation\b/i,
     /\bstrips? (?:ads and )?(?:navigation|navbars)\b[^.]{0,60}\b(?:automatically|elements)\b/i,
-    /\bAutomatically strip ads and navbars\b/i
+    /\bAutomatically strip ads and navbars\b/i,
+    /\b(?:removes?|strips?|drops?) (?:the )?(?:navigation|navbars?|nav|headers?)\b[^.;]{0,40}\bby default\b/i
   ],
   'a Vue embed SDK or a 10KB bundle': [
     /@microlink\/vue\b/i,
@@ -171,6 +172,8 @@ describe('the unbacked claim check', () => {
     'Markdown keeps headings, lists and links while dropping navigation and ads, and uses fewer tokens than HTML.',
     'It strips navigation, scripts, and non-content elements automatically.',
     'Automatically strip ads and navbars. Copy, edit, or download instantly.',
+    'Markdown removes navigation by default.',
+    'Markdown strips navigation and footers by default.',
     'Use waitUntil and waitFor to block.',
     'Click, scroll, wait, type, set device and more.',
     'Integrate in minutes using official SDKs for Node.js, Python, Ruby, and Go.',
@@ -242,6 +245,9 @@ describe('the unbacked claim check', () => {
     'Images return dimensions, plus a dominant color palette with palette=true.',
     'Images return dimensions and a dominant color palette with palette=true.',
     'Markdown drops markup, scripts and styles, so the same page costs about 80% fewer tokens than raw HTML.',
+    'The Markdown output strips navigation when markdown.exclude is set to nav.',
+    'Navigation chrome is preserved; scripts are dropped.',
+    'Markdown keeps the site footer links by default.',
     'The conversion drops scripts and styles and puts the page content first, then the site footer links.',
     'The navigation, sidebars, and footer around it are left out, so the Markdown is shorter.',
     'Remove cookie banners, navigation, footers, or any element you name before converting a page into Markdown.',
