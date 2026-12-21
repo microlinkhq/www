@@ -19,7 +19,16 @@ const KEYLESS_FUNCTION_CLAIMS = [
   /\bwithout a key or with the free key\b/i
 ]
 
-const FUNCTION_TOOL_PAGES = ['src/pages/tools/sitemap.js']
+const FUNCTION_REQUESTERS_BY_TOOL_PAGE = {
+  'src/pages/tools/sitemap.js': 'src/helpers/get-sitemap-urls.js'
+}
+
+const FUNCTION_TOOL_PAGES = Object.keys(FUNCTION_REQUESTERS_BY_TOOL_PAGE)
+
+const IMPORTS_REQUEST_CLIENT =
+  /from '(?:helpers\/|\.\/|(?:\.\.\/)+(?:src\/)?helpers\/)(?:microlink|api-fetch|session-request)'/
+
+const PASSES_FUNCTION_OPTION = /^\s+function: [A-Za-z_$][\w$]*,?$/m
 
 const TOOL_CATALOG_PAGES = ['src/pages/free-tools.js', 'src/pages/tools.js']
 
@@ -131,6 +140,14 @@ const keylessSnippetsRunningFunctions = () =>
       .map(code => `${file} → ${firstLine(code)}`)
   )
 
+const functionRequesters = () =>
+  SOURCES.filter(file => {
+    const text = read(file)
+    return (
+      IMPORTS_REQUEST_CLIENT.test(text) && PASSES_FUNCTION_OPTION.test(text)
+    )
+  })
+
 const keylessFunctionClaims = () =>
   SOURCES.flatMap(file => {
     const text = read(file)
@@ -151,6 +168,12 @@ describe('a function needs an API key', () => {
 
   test('no copy says a function runs with or without a key', () => {
     expect(keylessFunctionClaims()).toEqual([])
+  })
+
+  test('every module that sends a function request belongs to a listed tool page', () => {
+    expect(functionRequesters()).toEqual(
+      Object.values(FUNCTION_REQUESTERS_BY_TOOL_PAGE)
+    )
   })
 
   test('a tool page that runs a function does not promise it needs no login', () => {
