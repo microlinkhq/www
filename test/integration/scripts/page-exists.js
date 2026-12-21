@@ -9,6 +9,7 @@ describe('page exists', () => {
     '/metadata/',
     '/metadata?source=integrations#top',
     '/%6Detadata',
+    '/docs%2Fguides',
     '/docs/guides',
     '/docs/api/getting-started/mcp',
     '/blog/automate-open-graph-audit',
@@ -22,6 +23,8 @@ describe('page exists', () => {
     '/docs/api/getting-started/no-such-doc',
     '/fragments/changelog',
     '/../../gatsby-node',
+    '/%2E%2E%2F%2E%2E%2Fgatsby-node',
+    '/integrations/%2E%2E%2Fmetadata',
     '/%zz'
   ])('reports %j as missing', href => {
     expect(pageExists(href)).toBe(false)

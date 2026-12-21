@@ -26,7 +26,17 @@ const pageFilesOf = route => [
     : [`src/content${route}.md`, `src/content${route}/index.md`])
 ]
 
-const pageExists = href =>
-  pageFilesOf(routeOf(href)).some(file => fs.existsSync(path.join(ROOT, file)))
+const DOT_SEGMENTS = ['.', '..']
+
+const hasDotSegment = route =>
+  route.split('/').some(segment => DOT_SEGMENTS.includes(segment))
+
+const pageExists = href => {
+  const route = routeOf(href)
+  return (
+    !hasDotSegment(route) &&
+    pageFilesOf(route).some(file => fs.existsSync(path.join(ROOT, file)))
+  )
+}
 
 module.exports = { SITE_ORIGIN, pageExists }
