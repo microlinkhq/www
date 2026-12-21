@@ -469,6 +469,10 @@ const ROUTES_API = [
             href: '/docs/api/parameters/pdf/preferCSSPageSize'
           },
           {
+            name: 'printBackground',
+            href: '/docs/api/parameters/pdf/printBackground'
+          },
+          {
             name: 'scale',
             href: '/docs/api/parameters/pdf/scale'
           },
