@@ -13,4 +13,4 @@ It prints the background colors and images of the target [url](/docs/api/paramet
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://rauchg.com/2014/7-principles-of-rich-web-applications', pdf: { printBackground: false }, meta: false }} />
 
-The default is `true`, so the PDF looks like the page on screen. Set it to `false` for a print-friendly document: text and images stay, and the backgrounds behind them are dropped.
+The default is `true`, so the backgrounds the page declares are printed. Set it to `false` for a print-friendly document: the backgrounds are dropped and the content on top of them stays. The page is printed with the [print media type](/docs/api/parameters/pdf), so its print CSS can still change the layout.
