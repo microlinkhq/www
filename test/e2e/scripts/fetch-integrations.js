@@ -9,7 +9,7 @@ import { MCP_SERVER_URL, SITE_ORIGIN } from '../../../src/helpers/agent-setup'
 import { pageExists } from '../../utils/page-exists'
 
 describe('published integrations manifest', () => {
-  test('the microlink repo publishes a manifest this site reads, with a page for every client', async () => {
+  test('the microlink repo publishes a manifest this site reads, with a page for every client and use case', async () => {
     const response = await fetch(MANIFEST_URL)
     expect(response.status).toBe(200)
     const manifest = validateManifest(await response.json())

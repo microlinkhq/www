@@ -37,7 +37,9 @@ const validateCapability = (capability, index) =>
   requireText(capability?.name, `listing.capabilities[${index}].name`)
 
 const isSiteRoute = href =>
-  href.startsWith('/') && new URL(href, SITE_ORIGIN).origin === SITE_ORIGIN
+  href.startsWith('/') &&
+  URL.canParse(href, SITE_ORIGIN) &&
+  new URL(href, SITE_ORIGIN).origin === SITE_ORIGIN
 
 const validateUseCase = (useCase, index, useCases) => {
   requireText(useCase?.text, `useCases[${index}].text`)

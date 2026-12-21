@@ -100,7 +100,8 @@ describe('integrations manifest validation', () => {
     'metadata',
     '//x.com/a',
     '/\\x.com/a',
-    '/\t/x.com/a'
+    '/\t/x.com/a',
+    '//['
   ])('refuses a use case whose href %j is not a site route', href => {
     expect(broken(manifest => (manifest.useCases[2].href = href))).toThrow(
       `useCases[2].href is ${href}`
