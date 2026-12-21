@@ -105,9 +105,9 @@ Serving a `.md` file is easy. The hard part is a reliable HTML to Markdown conve
 
 When the [Microlink API](/docs/api/getting-started/overview) is asked for Markdown, it prepares the page before serializing anything. That pipeline:
 
-- Removes scripts, styles, and elements marked as decorative.
+- Removes scripts and styles, and shortens very long tag and filter lists.
 - Keeps the primary textual content and its structure, and puts it first.
-- Keeps the site's footer links after the content, so an agent can discover the pricing, support, or reference pages.
+- Keeps the site's footer links after the content, under "More from this site", so an agent can discover the pricing, support, or reference pages.
 - Normalizes links and formatting for consistent Markdown output.
 - Returns a clean result ready for copy and paste or agent consumption.
 
