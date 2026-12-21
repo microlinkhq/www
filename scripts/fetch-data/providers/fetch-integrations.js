@@ -1,14 +1,16 @@
 'use strict'
 
 const path = require('path')
-const { readFile, rm } = require('fs/promises')
+const { readFile } = require('fs/promises')
+const jsonFuture = require('json-future')
+
+const { SITE_ORIGIN, pageExists } = require('../page-exists')
 
 const MANIFEST_URL =
   'https://raw.githubusercontent.com/microlinkhq/microlink/master/packages/integrations/integrations.json'
 const MANIFEST_VERSION = 1
 const DIST = path.resolve(__dirname, '../../../data/integrations.json')
 const CLIENT_FIELDS = ['id', 'label', 'path', 'copy']
-const SITE_ORIGIN = 'https://microlink.io'
 
 const isText = value => typeof value === 'string' && value.trim().length > 0
 
@@ -74,9 +76,16 @@ const fetchManifest = async () => {
   return validateManifest(await response.json())
 }
 
+const requirePages = manifest => {
+  manifest.useCases.forEach(({ href }, index) => {
+    if (!pageExists(href)) fail(`useCases[${index}].href ${href} has no page`)
+  })
+  return manifest
+}
+
 const isCurrent = async dist => {
   try {
-    validateManifest(JSON.parse(await readFile(dist, 'utf8')))
+    requirePages(validateManifest(JSON.parse(await readFile(dist, 'utf8'))))
     return true
   } catch (_) {
     return false
@@ -84,11 +93,12 @@ const isCurrent = async dist => {
 }
 
 module.exports = async ({ dist = DIST } = {}) => {
-  if (!(await isCurrent(dist))) await rm(dist, { force: true })
-  return require('../create-provider').fromCode(fetchManifest, { dist })
+  if (await isCurrent(dist)) return
+  return jsonFuture.saveAsync(dist, requirePages(await fetchManifest()))
 }
 
 module.exports.dist = DIST
 module.exports.MANIFEST_URL = MANIFEST_URL
 module.exports.fetchManifest = fetchManifest
 module.exports.validateManifest = validateManifest
+module.exports.requirePages = requirePages

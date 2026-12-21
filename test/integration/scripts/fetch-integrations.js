@@ -1,0 +1,75 @@
+import fs from 'node:fs/promises'
+import os from 'node:os'
+import path from 'node:path'
+import { afterEach, describe, expect, test, vi } from 'vitest'
+
+import fetchIntegrations, {
+  MANIFEST_URL
+} from '../../../scripts/fetch-data/providers/fetch-integrations'
+import fixture from '../../utils/fixtures/integrations.json'
+
+const clone = () => structuredClone(fixture)
+
+const withMissingPage = () => {
+  const manifest = clone()
+  manifest.useCases[5].href = '/no-such-use-case-page'
+  return manifest
+}
+
+const withoutUseCases = () => {
+  const { useCases, ...manifest } = clone()
+  return manifest
+}
+
+const publish = manifest =>
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => ({ ok: true, status: 200, json: async () => manifest }))
+  )
+
+const cachedAt = async contents => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'integrations-'))
+  const dist = path.join(dir, 'integrations.json')
+  if (contents !== undefined) await fs.writeFile(dist, contents)
+  return dist
+}
+
+const readCache = async dist => JSON.parse(await fs.readFile(dist, 'utf8'))
+
+afterEach(() => vi.unstubAllGlobals())
+
+describe('integrations manifest cache', () => {
+  test('keeps a cached manifest this site still reads, without fetching', async () => {
+    publish(clone())
+    const dist = await cachedAt(JSON.stringify(fixture))
+    await fetchIntegrations({ dist })
+    expect(fetch).not.toHaveBeenCalled()
+    expect(await readCache(dist)).toEqual(fixture)
+  })
+
+  test.each([
+    ['fetched before useCases existed', JSON.stringify(withoutUseCases())],
+    [
+      'linking a page this site no longer has',
+      JSON.stringify(withMissingPage())
+    ],
+    ['not JSON', '{"version": 1,'],
+    ['missing', undefined]
+  ])('fetches again over a cached manifest %s', async (_, contents) => {
+    publish(clone())
+    const dist = await cachedAt(contents)
+    await fetchIntegrations({ dist })
+    expect(fetch).toHaveBeenCalledWith(MANIFEST_URL)
+    expect(await readCache(dist)).toEqual(fixture)
+  })
+
+  test('refuses a published use case whose page this site does not have, and keeps the cache', async () => {
+    publish(withMissingPage())
+    const stale = JSON.stringify(withoutUseCases())
+    const dist = await cachedAt(stale)
+    await expect(fetchIntegrations({ dist })).rejects.toThrow(
+      'useCases[5].href /no-such-use-case-page has no page'
+    )
+    expect(await fs.readFile(dist, 'utf8')).toBe(stale)
+  })
+})

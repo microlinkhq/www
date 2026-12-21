@@ -1,9 +1,6 @@
-import fs from 'node:fs/promises'
-import os from 'node:os'
-import path from 'node:path'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
-import fetchIntegrations, {
+import {
   MANIFEST_URL,
   fetchManifest,
   validateManifest
@@ -142,42 +139,5 @@ describe('integrations manifest fetch', () => {
     respondWith({ ok: false, status: 404, json })
     await expect(fetchManifest()).rejects.toThrow(/HTTP 404/)
     expect(json).not.toHaveBeenCalled()
-  })
-})
-
-describe('integrations manifest cache', () => {
-  const cachedAt = async contents => {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'integrations-'))
-    const dist = path.join(dir, 'integrations.json')
-    if (contents !== undefined) await fs.writeFile(dist, contents)
-    return dist
-  }
-
-  const readCache = async dist => JSON.parse(await fs.readFile(dist, 'utf8'))
-
-  test('keeps a cached manifest this site still reads, without fetching', async () => {
-    respondWith({ ok: true, status: 200, json: async () => clone() })
-    const dist = await cachedAt(JSON.stringify(fixture))
-    await fetchIntegrations({ dist })
-    expect(fetch).not.toHaveBeenCalled()
-    expect(await readCache(dist)).toEqual(fixture)
-  })
-
-  test.each([
-    [
-      'fetched before useCases existed',
-      () => {
-        const { useCases, ...manifest } = clone()
-        return JSON.stringify(manifest)
-      }
-    ],
-    ['not JSON', () => '{"version": 1,'],
-    ['missing', () => undefined]
-  ])('fetches again over a cached manifest %s', async (_, contents) => {
-    respondWith({ ok: true, status: 200, json: async () => clone() })
-    const dist = await cachedAt(contents())
-    await fetchIntegrations({ dist })
-    expect(fetch).toHaveBeenCalledWith(MANIFEST_URL)
-    expect(await readCache(dist)).toEqual(fixture)
   })
 })
