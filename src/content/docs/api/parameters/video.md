@@ -65,20 +65,28 @@ The video detection introduce some human readable fields as part of the payload:
 
 The `video.url` is the file as the source serves it, not a copy hosted by Microlink. Some sources sign that URL, so it stops working after a while: TikTok URLs expire about 48 hours after they are read, and Microlink caches the response for at most half of that, so a cached answer always leaves you time to use it.
 
+TikTok video needs an [API key](/docs/api/basics/authentication), the free one included. Without one, the free endpoint answers [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded). Sign in to run the example below on this page, or copy it and send your own key.
+
+<MultiCodeEditorInteractive
+  mqlCode={{
+    url: 'https://www.tiktok.com/@scout2015/video/6718335390845095173',
+    video: true,
+    apiKey: 'YOUR_API_TOKEN'
+  }}
+/>
+
 The same sources usually refuse requests that carry another site's `Referer`, the hot-linking protection that also applies to images. A TikTok URL plays when it is opened directly or downloaded from a server, and answers `403` inside a `<video>` on your page. A `<video>` element ignores the `referrerpolicy` attribute, so set the policy for the whole page:
 
 ```html
 <meta name="referrer" content="no-referrer">
 <video id="player" controls></video>
 <script type="module">
-  const { data } = await fetch(
-    'https://api.microlink.io/?url=https://www.tiktok.com/@scout2015/video/6718335390845095173&video'
-  ).then(res => res.json())
+  const { data } = await fetch('/tiktok-video').then(res => res.json())
   document.getElementById('player').src = data.video.url
 </script>
 ```
 
-<Figcaption children="Without the page referrer policy, TikTok answers 403 to the browser." />
+<Figcaption children="Without the page referrer policy, TikTok answers 403 to the browser. The /tiktok-video route is yours: it calls pro.microlink.io with the API key and returns the response, so the key never reaches the browser." />
 
 The policy applies to every request the page makes, images and scripts included. If other requests on the page need their `Referer`, play the video from a page of its own.
 
