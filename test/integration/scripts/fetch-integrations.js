@@ -1,10 +1,14 @@
 import fs from 'node:fs/promises'
+import { readdirSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
+import { SKILLS_CONTENT_DIR } from '../../../scripts/fetch-data/page-exists'
 import fetchIntegrations, {
-  MANIFEST_URL
+  MANIFEST_URL,
+  after
 } from '../../../scripts/fetch-data/providers/fetch-integrations'
 import fixture from '../../utils/fixtures/integrations.json'
 
@@ -71,5 +75,28 @@ describe('integrations manifest cache', () => {
       'useCases[5].href /no-such-use-case-page has no page'
     )
     expect(await fs.readFile(dist, 'utf8')).toBe(stale)
+  })
+})
+
+const require = createRequire(import.meta.url)
+const PROVIDERS_DIR = path.resolve('scripts/fetch-data/providers')
+const PAGE_SOURCE_DIRS = ['src/pages', 'src/content', SKILLS_CONTENT_DIR].map(
+  dir => path.resolve(dir)
+)
+
+const writesPageSource = providerPath =>
+  [require(path.join(PROVIDERS_DIR, providerPath)).dist]
+    .flat()
+    .some(dist =>
+      PAGE_SOURCE_DIRS.some(
+        dir => dist === dir || dist.startsWith(`${dir}${path.sep}`)
+      )
+    )
+
+describe('integrations provider order', () => {
+  test('waits for every provider that writes the pages its use cases link', () => {
+    const writers = readdirSync(PROVIDERS_DIR).filter(writesPageSource)
+    expect(writers).not.toEqual([])
+    expect([...after].sort()).toEqual(writers.sort())
   })
 })

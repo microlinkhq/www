@@ -1,6 +1,21 @@
-import { describe, expect, test } from 'vitest'
+import fs from 'node:fs'
+import path from 'node:path'
+import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
-import { pageExists } from '../../../scripts/fetch-data/page-exists'
+import {
+  SKILLS_CONTENT_DIR,
+  pageExists
+} from '../../../scripts/fetch-data/page-exists'
+
+const SKILL_NAME = `page-exists-test-${process.pid}`
+const SKILL_FILE = path.resolve(SKILLS_CONTENT_DIR, `${SKILL_NAME}.md`)
+
+beforeAll(() => {
+  fs.mkdirSync(path.dirname(SKILL_FILE), { recursive: true })
+  fs.writeFileSync(SKILL_FILE, '# skill\n')
+})
+
+afterAll(() => fs.rmSync(SKILL_FILE, { force: true }))
 
 describe('page exists', () => {
   test.each([
@@ -13,7 +28,9 @@ describe('page exists', () => {
     '/docs/guides',
     '/docs/api/getting-started/mcp',
     '/blog/automate-open-graph-audit',
-    '/about'
+    '/about',
+    `/skills/${SKILL_NAME}`,
+    `/skills/${SKILL_NAME}/`
   ])('finds the page %j is served from', href => {
     expect(pageExists(href)).toBe(true)
   })
@@ -22,6 +39,8 @@ describe('page exists', () => {
     '/no-such-use-case-page',
     '/docs/api/getting-started/no-such-doc',
     '/fragments/changelog',
+    '/skills/no-such-skill',
+    `/${SKILL_NAME}`,
     '/../../gatsby-node',
     '/%2E%2E%2F%2E%2E%2Fgatsby-node',
     '/integrations/%2E%2E%2Fmetadata',
