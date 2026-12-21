@@ -130,7 +130,7 @@ export const RENDER_SCRIPT = `(() => {
 })()`
 
 export const RENDER_PAGE_CSP = [
-  "default-src * data: blob: 'unsafe-inline' 'unsafe-eval'",
+  'upgrade-insecure-requests',
   "connect-src 'none'",
   "worker-src 'none'",
   "form-action 'none'",

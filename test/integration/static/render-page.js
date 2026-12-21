@@ -18,22 +18,36 @@ const VERCEL_FILE = new URL('../../../vercel.json', import.meta.url)
 const RENDER_PATH = '/render.html'
 const TEST_TIMEOUT = 30_000
 
-const renderPageHeaders = () =>
-  JSON.parse(readFileSync(VERCEL_FILE, 'utf8')).headers.find(
-    rule => rule.source === RENDER_PATH
-  )?.headers ?? []
+const CSP_HEADER = 'content-security-policy'
 
-const cspOf = headers =>
-  headers.find(({ key }) => key.toLowerCase() === 'content-security-policy')
-    ?.value
+const lastRuleWins = rules =>
+  Object.fromEntries(
+    rules.flatMap(rule =>
+      rule.headers.map(({ key, value }) => [key.toLowerCase(), value])
+    )
+  )
+
+const renderPageHeaders = () =>
+  lastRuleWins(
+    JSON.parse(readFileSync(VERCEL_FILE, 'utf8')).headers.filter(({ source }) =>
+      new RegExp(`^${source}$`).test(RENDER_PATH)
+    )
+  )
 
 describe('the render page file', () => {
   test('is the page the helper builds', () => {
     expect(readFileSync(PAGE_FILE, 'utf8')).toBe(RENDER_PAGE_HTML)
   })
 
-  test('is served with the render page CSP', () => {
-    expect(cspOf(renderPageHeaders())).toBe(RENDER_PAGE_CSP)
+  test('is served with the render page CSP, not the site-wide one', () => {
+    expect(renderPageHeaders()[CSP_HEADER]).toBe(RENDER_PAGE_CSP)
+  })
+
+  test('is never indexed nor cached past a deploy', () => {
+    expect(renderPageHeaders()).toMatchObject({
+      'x-robots-tag': 'noindex',
+      'cache-control': 'public, max-age=0, must-revalidate'
+    })
   })
 })
 
@@ -41,6 +55,7 @@ describe('the render page in Chromium', () => {
   let browser
   let server
   let origin
+  let servedCsp
   const hits = []
 
   beforeAll(async () => {
@@ -49,7 +64,10 @@ describe('the render page in Chromium', () => {
     server = http.createServer((req, res) => {
       const { pathname } = new URL(req.url, 'http://localhost')
       if (pathname === RENDER_PATH) {
-        for (const { key, value } of headers) res.setHeader(key, value)
+        for (const [key, value] of Object.entries(headers)) {
+          res.setHeader(key, value)
+        }
+        res.setHeader(CSP_HEADER, servedCsp)
         res.setHeader('content-type', 'text/html; charset=utf-8')
         return res.end(page)
       }
@@ -77,9 +95,14 @@ describe('the render page in Chromium', () => {
     server?.close()
   })
 
-  const open = async (html, { bypassCSP = false } = {}) => {
+  const open = async (
+    html,
+    { bypassCSP = false, csp = renderPageHeaders()[CSP_HEADER], onRequest } = {}
+  ) => {
     hits.length = 0
+    servedCsp = csp
     const page = await browser.newPage()
+    if (onRequest) page.on('request', onRequest)
     await page.setBypassCSP(bypassCSP)
     const url = new URL(RENDER_PATH, origin)
     url.searchParams.set(PAYLOAD_PARAM, await compressPayload(html, {}))
@@ -169,6 +192,53 @@ Promise.allSettled([
         ])
       )
       expect(hits).toEqual([])
+      await page.close()
+    },
+    TEST_TIMEOUT
+  )
+
+  test(
+    'forms stay blocked even if the sandbox ever allows them',
+    async () => {
+      const page = await open(
+        `<form id="f" method="post" action="${origin}/form"></form><script>document.getElementById('f').submit()</script>`,
+        {
+          csp: RENDER_PAGE_CSP.replace(
+            'sandbox allow-scripts',
+            'sandbox allow-scripts allow-forms'
+          )
+        }
+      )
+      expect(hits).toEqual([])
+      await page.close()
+    },
+    TEST_TIMEOUT
+  )
+
+  test(
+    'caller scripts cannot start a worker',
+    async () => {
+      const page = await open(`<pre id="out">waiting</pre><script>
+const worker = new Worker(URL.createObjectURL(new Blob(['postMessage(1)'])))
+const report = outcome => () => { document.getElementById('out').textContent = outcome }
+worker.onmessage = report('started')
+worker.onerror = report('blocked')
+</script>`)
+      expect(await bodyText(page)).toBe('blocked')
+      await page.close()
+    },
+    TEST_TIMEOUT
+  )
+
+  test(
+    'assets linked over http load over https, as in the live preview',
+    async () => {
+      const requested = []
+      const page = await open(
+        '<link rel="stylesheet" href="http://assets.invalid/card.css">',
+        { onRequest: request => requested.push(request.url()) }
+      )
+      expect(requested).toContain('https://assets.invalid/card.css')
       await page.close()
     },
     TEST_TIMEOUT

@@ -96,11 +96,13 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does JavaScript in my HTML run?',
-    text: 'Yes. The HTML is loaded in a real Chrome browser, so inline scripts run before the image is taken, the same as in the live preview.',
+    text: 'Yes. The HTML is loaded in a real Chrome browser, so inline scripts run before the image is taken. Scripts cannot call other servers there, so a fetch that works in the live preview fails in the image: write the data in your HTML or pass it as a variable.',
     answer: (
       <div>
         Yes. The HTML is loaded in a real Chrome browser, so inline scripts run
-        before the image is taken, the same as in the live preview.
+        before the image is taken. Scripts cannot call other servers there, so a
+        fetch that works in the live preview fails in the image: write the data
+        in your HTML or pass it as a variable.
       </div>
     )
   },
