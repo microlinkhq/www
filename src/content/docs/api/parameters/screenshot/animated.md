@@ -54,13 +54,13 @@ Pass an object to tune the recording:
 | Field      | Type       | Default | Description                                                           |
 | ---------- | ---------- | ------- | -------------------------------------------------------------------- |
 | `duration` | `<number>` | `5000`  | Recording length in milliseconds (also accepts `'5s'`). Max `10000`. |
-| `fps`      | `<number>` | `30`    | Frames per second. Max `60`.                                         |
+| `fps`      | `<number>` | `30`    | Frames per second. Max `60`. `15` on the free plan, unless detached. |
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://threejs.org/examples/webgl_animation_skinning_blending', screenshot: { animated: { duration: '8s', fps: 30 } } }} />
 
 The recording starts after the page loads and is no longer completely white, or when that wait reaches its limit. The screenshot image is the video's first frame.
 
-On the free plan, a video that does not finish within {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds returns [EANIMATEDSCREENSHOT](/docs/api/basics/error-codes#eanimatedscreenshot). A shorter `duration` or a lower `fps` takes less time.
+On the free plan, a video records at 15 frames per second unless you set `fps` or [detach](/docs/api/parameters/detach) the request, so it fits the time limit: each frame costs the same at any frame rate, and half the frames take half the time. A video that does not finish within {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds returns [EANIMATEDSCREENSHOT](/docs/api/basics/error-codes#eanimatedscreenshot). A shorter `duration` or a lower `fps` takes less time.
 
 The video is always an H.264 MP4, so it plays in every browser and device; `codec` names the exact H.264 profile and level it was encoded with.
 
