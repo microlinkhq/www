@@ -108,7 +108,8 @@ describe('the render page in Chromium', () => {
     url.searchParams.set(PAYLOAD_PARAM, await compressPayload(html, {}))
     await page.goto(url.toString(), { waitUntil: 'load' })
     await page.waitForFunction(
-      () => document.readyState === 'complete' && document.body,
+      () =>
+        document.readyState === 'complete' && !document.querySelector('title'),
       { timeout: 5000 }
     )
     await new Promise(resolve => setTimeout(resolve, 500))
