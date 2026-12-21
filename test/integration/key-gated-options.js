@@ -3,9 +3,9 @@ import { describe, expect, test } from 'vitest'
 import {
   CARRIES_KEY,
   DOCS,
-  SOURCES,
   codeFences,
   firstLine,
+  keylessExamples,
   mqlObjects,
   optionKey,
   read
@@ -27,14 +27,6 @@ const KEY_REQUIREMENT_STATEMENTS = {
   'src/content/docs/sdk/getting-started/overview.md':
     'So do the [scripts](/docs/api/parameters/scripts) and [modules](/docs/api/parameters/modules) options and the [evaluate](/docs/sdk/methods/extract/evaluate) rule property.'
 }
-
-const keylessExamples = option =>
-  SOURCES.flatMap(file =>
-    mqlObjects(read(file))
-      .filter(block => optionKey(option).test(block))
-      .filter(block => !CARRIES_KEY.test(block))
-      .map(block => `${file} → ${firstLine(block)}`)
-  )
 
 const keylessClientSnippets = option =>
   DOCS.flatMap(file =>

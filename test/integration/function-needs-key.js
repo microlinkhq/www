@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'vitest'
 
 import {
-  CARRIES_KEY,
   DOCS,
   SOURCES,
   codeFences,
   firstLine,
+  keylessExamples,
   mqlObjects,
   optionKey,
   read
@@ -74,14 +74,6 @@ const KEY_REQUIREMENT_STATEMENTS = {
     '[search](/docs/sdk/methods/search) and [function](/docs/sdk/methods/function) are the exceptions: they require an `apiKey`'
 }
 
-const keylessFunctionExamples = () =>
-  SOURCES.flatMap(file =>
-    mqlObjects(read(file))
-      .filter(block => FUNCTION_KEY.test(block))
-      .filter(block => !CARRIES_KEY.test(block))
-      .map(block => `${file} → ${firstLine(block)}`)
-  )
-
 const keylessSnippetsRunningFunctions = () =>
   DOCS.flatMap(file =>
     codeFences(read(file))
@@ -124,7 +116,7 @@ const keylessFunctionClaims = () =>
 
 describe('a function needs an API key', () => {
   test('every function example object carries an apiKey', () => {
-    expect(keylessFunctionExamples()).toEqual([])
+    expect(keylessExamples('function')).toEqual([])
   })
 
   test('no snippet runs a function without an apiKey', () => {
