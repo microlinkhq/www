@@ -65,7 +65,7 @@ The video detection introduce some human readable fields as part of the payload:
 
 The `video.url` is the file as the source serves it, not a copy hosted by Microlink. Some sources sign that URL, so it stops working after a while: TikTok URLs expire about 48 hours after they are read, and Microlink caches the response for at most half of that, so a cached answer always leaves you time to use it.
 
-TikTok video needs an [API key](/docs/api/basics/authentication), the free one included. Without one, the free endpoint answers [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded).
+TikTok video needs an [API key](/docs/api/basics/authentication), the free one included. Without one, the free endpoint answers [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded). Sign in to run the example below on this page, or copy it and send your own key.
 
 <MultiCodeEditorInteractive
   mqlCode={{

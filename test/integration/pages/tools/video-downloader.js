@@ -8,7 +8,7 @@ const read = file => fs.readFileSync(path.join(process.cwd(), file), 'utf8')
 const PAGE = read('src/pages/tools/video-downloader.js')
 const HERO = read('src/components/pages/video-downloader/hero/index.js')
 const TOOL_PATH = '/tools/video-downloader'
-const KEY_ONLY_HOSTS = /(^|\.)(tiktok\.com|youtube\.com|youtu\.be)$/
+const KEY_ONLY_HOSTS = /(^|\.)(tiktok\.com|youtube\.com|youtu\.be)\.?$/
 
 describe('video downloader page', () => {
   test('offers only examples a signed-out visitor can run', () => {
