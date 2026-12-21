@@ -7,7 +7,7 @@ import { describe, expect, test, vi } from 'vitest'
 
 import { ErrorModal } from '../../../../../../src/components/patterns/ApiError/ErrorModal'
 import themeSpec from '../../../../../../src/theme'
-import { MEASURE_CONTENT_HEIGHT } from '../../../../../../src/helpers/html-to-image'
+import { MEASURE_CONTENT_HEIGHT } from '../../../../../../src/helpers/html-render-page'
 
 import {
   describeImage,

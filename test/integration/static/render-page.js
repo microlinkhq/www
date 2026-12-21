@@ -115,6 +115,8 @@ describe('the render page in Chromium', () => {
     return page
   }
 
+  const bodyText = page => page.evaluate(() => document.body?.innerText ?? '')
+
   test(
     'opened without a payload, shows an error instead of a blank page',
     async () => {
@@ -129,8 +131,6 @@ describe('the render page in Chromium', () => {
     },
     TEST_TIMEOUT
   )
-
-  const bodyText = page => page.evaluate(() => document.body?.innerText ?? '')
 
   test(
     'writes the HTML and runs its inline scripts',
@@ -165,6 +165,7 @@ describe('the render page in Chromium', () => {
         await open(`<form id="f" method="post" action="${origin}/form"><input name="a" value="1"></form>
 <pre id="out"></pre>
 <script>
+navigator.sendBeacon('${origin}/beacon', 'x')
 const out = []
 const report = () => { document.getElementById('out').textContent = out.join(',') }
 Promise.allSettled([
@@ -174,10 +175,6 @@ Promise.allSettled([
     xhr.onload = () => { out.push('xhr:reached'); resolve() }
     xhr.onerror = () => { out.push('xhr:blocked'); resolve() }
     try { xhr.open('POST', '${origin}/xhr'); xhr.send('x') } catch { out.push('xhr:blocked'); resolve() }
-  }),
-  new Promise(resolve => {
-    try { out.push(navigator.sendBeacon('${origin}/beacon', 'x') ? 'beacon:queued' : 'beacon:blocked') } catch { out.push('beacon:blocked') }
-    resolve()
   }),
   new Promise(resolve => {
     try {

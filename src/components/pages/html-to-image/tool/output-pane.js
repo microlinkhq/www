@@ -10,11 +10,10 @@ import { useErrorModalFocus } from 'components/hook/use-error-modal-focus'
 import { ErrorModal } from 'components/patterns/ApiError/ErrorModal'
 import { getErrorMeta } from 'helpers/api-error'
 import {
-  imageFilename,
   MAX_FIT_HEIGHT,
-  MEASURE_CONTENT_HEIGHT,
-  toRenderOptions
-} from 'helpers/html-to-image'
+  MEASURE_CONTENT_HEIGHT
+} from 'helpers/html-render-page'
+import { imageFilename, toRenderOptions } from 'helpers/html-to-image'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 
 import { OutputBar } from './output-bar'

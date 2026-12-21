@@ -7,14 +7,6 @@ import {
   VARIABLE_PATTERN
 } from './html-render-page'
 
-export {
-  FILL_IN_PAGE,
-  MAX_FIT_HEIGHT,
-  MEASURE_CONTENT_HEIGHT,
-  RENDER_FAILED_IN_PAGE,
-  VARIABLE_PATTERN
-} from './html-render-page'
-
 export const RENDER_URL = 'https://microlink.io/render.html'
 
 export const MAX_REQUEST_URL_LENGTH = 8000

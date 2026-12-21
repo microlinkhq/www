@@ -10,11 +10,8 @@ import microlink from '../../../src/helpers/microlink'
 import {
   DEFAULT_OPTIONS,
   FORMATS,
-  MAX_FIT_HEIGHT,
   MAX_REQUEST_URL_LENGTH,
-  MEASURE_CONTENT_HEIGHT,
   RENDER_FAILED_CODE,
-  RENDER_FAILED_IN_PAGE,
   RENDER_URL,
   SCALES,
   SIZE_LIMITS,
@@ -34,8 +31,11 @@ import {
 } from '../../../src/helpers/html-to-image'
 import {
   FIT_PARAM,
+  MAX_FIT_HEIGHT,
+  MEASURE_CONTENT_HEIGHT,
   NETWORK_NOT_BLOCKED,
   PAYLOAD_PARAM,
+  RENDER_FAILED_IN_PAGE,
   RENDER_SCRIPT
 } from '../../../src/helpers/html-render-page'
 

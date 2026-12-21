@@ -2,7 +2,6 @@ import { describe, expect, test } from 'vitest'
 
 import {
   MAX_REQUEST_URL_LENGTH,
-  RENDER_URL,
   buildRender
 } from '../../../src/helpers/html-to-image'
 
@@ -29,11 +28,8 @@ const onRenderPage = url => {
   if (!RENDER_PAGE_ORIGIN) return url
   const api = new URL(url)
   const target = new URL(api.searchParams.get('url'))
-  const page = new URL(RENDER_URL)
-  target.protocol = new URL(RENDER_PAGE_ORIGIN).protocol
-  target.host = new URL(RENDER_PAGE_ORIGIN).host
-  target.pathname = page.pathname
-  api.searchParams.set('url', target.toString())
+  const deployed = new URL(target.pathname + target.search, RENDER_PAGE_ORIGIN)
+  api.searchParams.set('url', deployed.toString())
   return api.toString()
 }
 
