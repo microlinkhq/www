@@ -1,5 +1,5 @@
-import { breakpoints, colors, space, theme } from 'theme'
-import React, { useRef, useState, useSyncExternalStore } from 'react'
+import { colors, space, theme } from 'theme'
+import React, { useRef, useState } from 'react'
 import styled, { css } from 'styled-components'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 
@@ -12,30 +12,14 @@ import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedCon
 import { EXAMPLE_DESCRIPTION_STYLE, EXAMPLE_TITLE_STYLE } from './styles'
 import useScrollCues from './use-scroll-cues'
 import useTabsHeight from './use-tabs-height'
+import { useIsDesktop } from 'components/hook/use-is-desktop'
 import ExamplesSelect from './examples-select'
 
 const PANEL_HEIGHT = CodeEditor.height.map(value =>
   value === '100%' ? '360px' : value
 )
 const DESKTOP_FROM = 2
-const DESKTOP_MQ = `(min-width: ${breakpoints[1]})`
 const BASE_ID = 'examples-switcher'
-
-const subscribeDesktop = onStoreChange => {
-  const media = window.matchMedia(DESKTOP_MQ)
-  media.addEventListener('change', onStoreChange)
-  return () => media.removeEventListener('change', onStoreChange)
-}
-
-const getDesktopSnapshot = () => window.matchMedia(DESKTOP_MQ).matches
-const getDesktopServerSnapshot = () => false
-
-const useIsDesktop = () =>
-  useSyncExternalStore(
-    subscribeDesktop,
-    getDesktopSnapshot,
-    getDesktopServerSnapshot
-  )
 
 const ScrollCue = styled(Flex).attrs({
   'aria-hidden': true

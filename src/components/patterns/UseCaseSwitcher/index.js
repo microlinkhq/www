@@ -1,8 +1,9 @@
-import { breakpoints, colors, theme, touchTargets, transition } from 'theme'
-import React, { useState, useSyncExternalStore } from 'react'
+import { colors, theme, touchTargets, transition } from 'theme'
+import React, { useState } from 'react'
 import styled, { css } from 'styled-components'
 import { ChevronDown } from 'lucide-react'
 
+import { useIsDesktop } from 'components/hook/use-is-desktop'
 import Box from 'components/elements/Box'
 import CodeEditor from 'components/elements/CodeEditor/CodeEditor'
 import Flex from 'components/elements/Flex'
@@ -14,24 +15,7 @@ import {
   SECONDARY_FOCUS_RING
 } from 'components/patterns/ExamplesSwitcher/styles'
 
-const DESKTOP_MQ = `(min-width: ${breakpoints[1]})`
 const DESCRIPTION_LINES = 2
-
-const subscribeDesktop = onStoreChange => {
-  const media = window.matchMedia(DESKTOP_MQ)
-  media.addEventListener('change', onStoreChange)
-  return () => media.removeEventListener('change', onStoreChange)
-}
-
-const getDesktopSnapshot = () => window.matchMedia(DESKTOP_MQ).matches
-const getDesktopServerSnapshot = () => false
-
-const useIsDesktop = () =>
-  useSyncExternalStore(
-    subscribeDesktop,
-    getDesktopSnapshot,
-    getDesktopServerSnapshot
-  )
 
 const TabIcon = styled(Flex)
   .withConfig({
