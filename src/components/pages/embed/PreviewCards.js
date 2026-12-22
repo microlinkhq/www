@@ -1,3 +1,4 @@
+import { extractDomain } from 'helpers/extract-domain'
 import React, { useState } from 'react'
 import { colors, fonts, shadows } from 'theme'
 import {
@@ -19,14 +20,6 @@ export const STRIPE_DEMO_DATA = {
   },
   logo: {
     url: 'https://api.microlink.io/?url=https%3A%2F%2Fstripe.com&embed=logo.url'
-  }
-}
-
-const getHostname = url => {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '')
-  } catch {
-    return ''
   }
 }
 
@@ -259,7 +252,7 @@ export const OneLineCard = ({ data = STRIPE_DEMO_DATA }) => (
         flexShrink: 0
       }}
     >
-      {getHostname(data.url) || 'stripe.com'}
+      {extractDomain(data.url, '') || 'stripe.com'}
     </span>
   </div>
 )
@@ -381,7 +374,7 @@ export const TwitterCard = ({ data = STRIPE_DEMO_DATA }) => (
           fontFamily: fonts.mono
         }}
       >
-        {getHostname(data.url) || 'stripe.com'}
+        {extractDomain(data.url, '') || 'stripe.com'}
       </span>
       <div
         style={{
@@ -550,7 +543,7 @@ export const ChatBubbleCard = ({ data = STRIPE_DEMO_DATA }) => {
         >
           Check this webpage!{' '}
           <span style={{ color: '#027eb5', textDecoration: 'underline' }}>
-            {getHostname(data.url) || 'stripe.com'}
+            {extractDomain(data.url, '') || 'stripe.com'}
           </span>
         </div>
         <div
@@ -612,7 +605,7 @@ export const TweetCard = ({ data = STRIPE_DEMO_DATA }) => {
       <div style={{ fontSize: 14, color: colors.black, lineHeight: 1.4 }}>
         Embed any URL with rich previews. Try it with{' '}
         <span style={{ color: accent }}>
-          {getHostname(data.url) || 'stripe.com'}
+          {extractDomain(data.url, '') || 'stripe.com'}
         </span>
       </div>
       <div
@@ -629,7 +622,7 @@ export const TweetCard = ({ data = STRIPE_DEMO_DATA }) => {
         />
         <div style={{ padding: '10px 12px', background: '#fff' }}>
           <div style={{ fontSize: 12, color: colors.black50, marginBottom: 2 }}>
-            {getHostname(data.url) || 'stripe.com'}
+            {extractDomain(data.url, '') || 'stripe.com'}
           </div>
           <div style={TWEET_LINK_TITLE_STYLE}>{data.title}</div>
           <div
