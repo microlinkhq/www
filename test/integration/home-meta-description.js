@@ -17,6 +17,14 @@ const QUOTED = [
 ]
 
 describe('homepage description', () => {
+  test('names the outputs the hero names, and not JSON', () => {
+    const { siteMetadata } = require(path.join(process.cwd(), 'gatsby-config'))
+    for (const format of ['HTML', 'markdown', 'screenshots', 'PDFs']) {
+      expect(siteMetadata.description).toContain(format)
+    }
+    expect(siteMetadata.description).not.toContain('JSON')
+  })
+
   test('schema and samples quote the site meta description', () => {
     const { siteMetadata } = require(path.join(process.cwd(), 'gatsby-config'))
     const description = siteMetadata.description

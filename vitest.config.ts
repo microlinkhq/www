@@ -1,6 +1,7 @@
 /// <reference types="vitest" />
 import path from 'node:path'
 import { defineConfig } from 'vite'
+import { cssPropPlugin } from './test/utils/css-prop-plugin.mjs'
 
 const SRC = path.resolve('src')
 const FIXTURES = path.resolve('test/utils/fixtures')
@@ -17,7 +18,8 @@ const project = (name: string) => ({
 
 const unit = {
   ...project('unit'),
-  oxc: { lang: 'jsx' as const, include: /\.js$/, exclude: /node_modules/ },
+  plugins: [cssPropPlugin()],
+  oxc: { lang: 'jsx' as const, include: /\.js(\?css-prop)?$/, exclude: /node_modules/ },
   resolve: {
     alias: [
       { find: /^(theme|components|data|helpers)(\/|$)/, replacement: `${SRC}/$1$2` },
@@ -37,6 +39,10 @@ const unit = {
       {
         find: /^.*\/static\/user-agents\.json$/,
         replacement: `${FIXTURES}/user-agents.js`
+      },
+      {
+        find: /^.*\/static\/data\/hero-demo\/markdown\.json$/,
+        replacement: `${FIXTURES}/hero-demo-markdown.js`
       }
     ]
   }
