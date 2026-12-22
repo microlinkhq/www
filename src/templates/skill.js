@@ -19,12 +19,15 @@ import {
 import { splitSummary } from 'helpers/split-summary'
 import { getSkillPageDescription } from 'helpers/skill-page-description'
 import { INSTALL_COMMAND } from 'helpers/install-command'
-import { toDate } from 'helpers/to-date'
 import { extractDomain } from 'helpers/extract-domain'
 
 const SITE_URL = 'https://microlink.io'
 
-const toIsoDate = value => toDate(value)?.toISOString()
+const toIsoDate = value => {
+  if (!value) return undefined
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString()
+}
 
 const getInstallCommand = value =>
   value === 'microlink'
