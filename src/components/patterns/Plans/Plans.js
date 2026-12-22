@@ -13,7 +13,7 @@ import FreePlanCard from './FreePlanCard'
 import IndiaPlanCard, { INDIA_PLAN_TAB } from './IndiaPlanCard'
 import PlansFooter from './PlansFooter'
 import ProPlanCard from './ProPlanCard'
-import { planPanelId, planTabId } from './shared'
+import { PLAN_CARD_MAX_WIDTH, planPanelId, planTabId } from './shared'
 
 const PLAN_TABS = [
   { value: 'free', label: 'Free' },
@@ -31,6 +31,19 @@ const planTabsFor = region =>
 const DEFAULT_PLAN_TAB = 'pro'
 
 const PLAN_TABS_DISPLAY = ['flex', 'flex', 'none', 'none']
+
+export const cardRowFor = isIndia => ({
+  flexDirection: ['column', 'column', isIndia ? 'column' : 'row', 'row'],
+  alignItems: [
+    'stretch',
+    'stretch',
+    isIndia ? 'stretch' : 'flex-start',
+    'flex-start'
+  ],
+  justifyContent: 'center',
+  gap: [4, 4, 3, 4],
+  width: ['100%', '100%', isIndia ? PLAN_CARD_MAX_WIDTH : '100%', '100%']
+})
 
 const Plans = ({ footer = 'none', nameAs = 'h3' }) => {
   const [activePlan, setActivePlan] = useState(DEFAULT_PLAN_TAB)
@@ -66,20 +79,7 @@ const Plans = ({ footer = 'none', nameAs = 'h3' }) => {
           panelId={planPanelId}
         />
       </Flex>
-      <Flex
-        css={theme({
-          flexDirection: [
-            'column',
-            'column',
-            isIndia ? 'column' : 'row',
-            'row'
-          ],
-          alignItems: ['stretch', 'stretch', 'flex-start', 'flex-start'],
-          justifyContent: 'center',
-          gap: [4, 4, 3, 4],
-          width: '100%'
-        })}
-      >
+      <Flex css={theme(cardRowFor(isIndia))}>
         <FreePlanCard activePlan={activePlan} nameAs={nameAs} tabbed={tabbed} />
         {isIndia && (
           <IndiaPlanCard

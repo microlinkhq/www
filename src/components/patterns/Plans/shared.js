@@ -23,6 +23,8 @@ export const formatPrice = (prices, currencyCode) => {
 export const planDisplay = (activePlan, id) =>
   activePlan === id ? 'flex' : ['none', 'none', 'flex', 'flex']
 
+export const PLAN_CARD_MAX_WIDTH = '380px'
+
 export const PricingCard = styled(Flex)`
   ${theme({
     flexDirection: 'column',
@@ -32,7 +34,7 @@ export const PricingCard = styled(Flex)`
     py: [3, 3, 4, 4],
     flex: 1,
     minWidth: 0,
-    maxWidth: ['100%', '100%', '380px', '380px']
+    maxWidth: ['100%', '100%', PLAN_CARD_MAX_WIDTH, PLAN_CARD_MAX_WIDTH]
   })}
   border: solid 1px ${colors.gray4};
 `

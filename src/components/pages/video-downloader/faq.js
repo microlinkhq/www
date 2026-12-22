@@ -63,7 +63,7 @@ export const FAQ_ITEMS = [
           free account. The download itself is not counted.
         </div>
         <div>
-          Need more? Sign in or pick a <Link href='/pricing'>plan</Link> and the
+          Need more? Pick a <Link href='/pricing'>plan</Link>, sign in, and the
           same page runs on your account.
         </div>
       </>

@@ -439,7 +439,7 @@ http
         description: `Repeat captures are served sub-second from ${CDN_EDGES} edge locations, with configurable TTL to keep them fresh.`
       },
       {
-        title: 'Generous Free Tier',
+        title: 'Free Tier',
         description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]

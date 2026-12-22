@@ -34,6 +34,13 @@ const MISSTATED_FREE_RATE = [
   /don't apply any throttling/gi
 ]
 const GAP = String.raw`(?:[ \t\n\u00a0]|&nbsp;|\\u00a0)+`
+const OVERSTATED_FREE_PLAN = [
+  /(?<!more )generous free (?:tier|plan)/gi,
+  /free (?:api )?key is enough to (?:prototype|build|ship)/gi,
+  /enough for small projects/gi,
+  /usable in production from day one/gi,
+  /one-off batch of up to \d+ URLs/gi
+]
 const MONTHLY = String.raw`(?:monthly|(?:every|each|a)${GAP}month)\b`
 const FREE_OFFER = String.raw`[Ff]ree${GAP}(?:API${GAP}key|api${GAP}key|[Tt]ier|[Pp]lan|requests?)\b`
 const RENEWAL_VERB = String.raw`(?:renew|reset|refill)\w*`
@@ -177,6 +184,19 @@ const misstatedFreeRateClaims = () =>
       )
   )
 
+const overstatedFreePlanClaims = () =>
+  SOURCES.filter(({ file }) => !isDatedRecord(file)).flatMap(
+    ({ file, source }) =>
+      OVERSTATED_FREE_PLAN.flatMap(pattern =>
+        [...source.matchAll(pattern)].map(
+          match =>
+            `${location(file, source, match.index)} → "${
+              match[0]
+            }" overstates a ${FREE_PLAN_REQUESTS_PER_DAY} requests a day plan`
+        )
+      )
+  )
+
 const monthlyFreeRenewalClaims = () =>
   SOURCES.filter(({ file }) => !isDatedRecord(file)).flatMap(
     ({ file, source }) =>
@@ -195,6 +215,10 @@ describe('free tier quota', () => {
     expect(KEYLESS_REQUESTS_PER_DAY).toBeLessThanOrEqual(
       FREE_PLAN_REQUESTS_PER_DAY
     )
+  })
+
+  test('no copy calls the free plan generous or enough to ship on', () => {
+    expect(overstatedFreePlanClaims()).toEqual([])
   })
 
   test('copy reads the quota from helpers/free-tier instead of hardcoding it', () => {

@@ -73,7 +73,7 @@ const FEATURES = [
       'Production-ready infrastructure with a 99.9% uptime SLA on paid plans for business-critical content pipelines.'
   },
   {
-    title: 'Generous Free Tier',
+    title: 'Free Tier',
     description: `Start with a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card, and pay-as-you-grow pricing that scales with your usage.`
   }
 ]

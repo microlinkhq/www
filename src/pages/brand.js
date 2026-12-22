@@ -74,7 +74,7 @@ const FEATURES = [
       'Paid plans come with a 99.9% uptime SLA, so a design read in production is there when your app asks for it.'
   },
   {
-    title: 'Generous Free Tier',
+    title: 'Free Tier',
     description: `Start with a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day, no credit card.`
   }
 ]

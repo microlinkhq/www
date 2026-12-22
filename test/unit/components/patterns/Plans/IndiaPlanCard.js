@@ -2,7 +2,9 @@ import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
 import { CurrencyContext } from '../../../../../src/components/hook/use-currency'
-import Plans from '../../../../../src/components/patterns/Plans/Plans'
+import Plans, {
+  cardRowFor
+} from '../../../../../src/components/patterns/Plans/Plans'
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../../src/helpers/free-tier'
 import { headingsOf } from '../../../../utils/headings'
 import { renderMarkup, textOf } from '../../../../utils/render-markup'
@@ -40,6 +42,24 @@ describe('pricing page plans', () => {
     )
     expect(card).toContain('Automatic proxy resolution')
     expect(card).toContain('90 second requests, not 30')
+  })
+
+  test('four cards stack in one centered column on tablets', () => {
+    const { flexDirection, alignItems, width } = cardRowFor(true)
+    expect([flexDirection[2], alignItems[2], width[2]]).toEqual([
+      'column',
+      'stretch',
+      '380px'
+    ])
+  })
+
+  test('three cards keep their row on tablets', () => {
+    const { flexDirection, alignItems, width } = cardRowFor(false)
+    expect([flexDirection[2], alignItems[2], width[2]]).toEqual([
+      'row',
+      'flex-start',
+      '100%'
+    ])
   })
 
   test('the Starter price follows the chosen currency', () => {

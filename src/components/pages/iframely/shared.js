@@ -365,7 +365,7 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '05',
-    title: 'A free tier you can run in\u00a0production',
+    title: 'A free tier allowed in\u00a0production',
     description: (
       <>
         Iframely Starter includes <b>{IFRAMELY_FREE_HITS} hits/month</b>, more
@@ -377,8 +377,7 @@ const WHY_SWITCH_ITEMS = [
           card
         </b>
         , with proxy, headers and ttl on the same edge network as paid plans,
-        usable in production from day one for
-        low&#8209;volume&nbsp;integrations.
+        and no rule against running it in&nbsp;production.
       </>
     )
   },

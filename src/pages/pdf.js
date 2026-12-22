@@ -31,7 +31,7 @@ const FEATURES = [
       'Production-ready HTML to PDF service at scale. Handle millions of documents with a 99.9% uptime SLA on paid plans for business-critical workflows.'
   },
   {
-    title: 'Generous Free Tier',
+    title: 'Free Tier',
     description:
       'Start converting URLs to PDF immediately. No setup fees, no credit card required, and pay-as-you-grow pricing that scales with your document generation needs.'
   },

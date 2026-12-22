@@ -33,7 +33,7 @@ export const FAQ_ITEMS = [
           free account. No login and no watermark.
         </div>
         <div>
-          Need more? Sign in or pick a <Link href='/pricing'>plan</Link> and the
+          Need more? Pick a <Link href='/pricing'>plan</Link>, sign in, and the
           same page runs on your account.
         </div>
       </>
