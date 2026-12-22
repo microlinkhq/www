@@ -32,7 +32,9 @@ describe('patched dependencies', () => {
       '@scope/any-version': 'e.patch',
       'ranged@^4.0.0': 'f.patch',
       'wildcard@5.x': 'g.patch',
-      'either@6.0.0 || 7.0.0': 'h.patch',
+      'partial@11.0': 'k.patch',
+      'either@6.0.0||7.0.0': 'h.patch',
+      'between@9.0.0 - 10.0.0': 'j.patch',
       'transitive@8.0.0': 'i.patch'
     }
 
@@ -43,7 +45,9 @@ describe('patched dependencies', () => {
         '@scope/any-version': '~1.0.0',
         ranged: '^4.0.0',
         wildcard: '~5.0.0',
-        either: '~6.0.0'
+        partial: '~11.0.0',
+        either: '~6.0.0',
+        between: '~9.0.0'
       },
       devDependencies: { dev: '2.0.0-beta.1' },
       optionalDependencies: { optional: '3.0.0' }
