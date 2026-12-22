@@ -256,7 +256,7 @@ describe('og card generation', () => {
   test('fails the build when generation crashes', async () => {
     generate.mockRejectedValueOnce(new Error('no fonts'))
     await build()
-    expect(ogPanics()).toEqual(['OG images: generation failed — no fonts'])
+    expect(ogPanics()).toEqual(['OG images: generation failed: no fonts'])
   })
 
   test('fails the build when the pages cannot be queried', async () => {
