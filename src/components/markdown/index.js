@@ -97,120 +97,36 @@ export const H1Base = props => {
 
 export const H1 = withSlug(H1Base)
 
-const StyledH2 = styled(Heading)`
-  ${theme({
-    maxWidth: layout.small,
-    ...getHeadingStyle(2),
-    lineHeight: 0,
-    textAlign: 'left'
-  })}
-`
+const createHeading = level => {
+  const StyledHeading = styled(Heading)`
+    ${theme({
+      maxWidth: layout.small,
+      ...getHeadingStyle(level),
+      lineHeight: 0,
+      textAlign: 'left'
+    })}
+  `
 
-const H2Base = props => {
-  const { isBlogPage } = useContext(MarkdownContext)
-  return (
-    <StyledH2
-      forwardedAs='h2'
-      variant={null}
-      css={theme({ mx: isBlogPage ? 'auto' : undefined })}
-      {...props}
-    />
-  )
+  const HeadingBase = props => {
+    const { isBlogPage } = useContext(MarkdownContext)
+    return (
+      <StyledHeading
+        forwardedAs={`h${level}`}
+        variant={null}
+        css={theme({ mx: isBlogPage ? 'auto' : undefined })}
+        {...props}
+      />
+    )
+  }
+
+  return withSlug(HeadingBase)
 }
 
-export const H2 = withSlug(H2Base)
-
-const StyledH3 = styled(Heading)`
-  ${theme({
-    maxWidth: layout.small,
-    ...getHeadingStyle(3),
-    lineHeight: 0,
-    textAlign: 'left'
-  })}
-`
-
-const H3Base = props => {
-  const { isBlogPage } = useContext(MarkdownContext)
-  return (
-    <StyledH3
-      forwardedAs='h3'
-      variant={null}
-      css={theme({ mx: isBlogPage ? 'auto' : undefined })}
-      {...props}
-    />
-  )
-}
-
-export const H3 = withSlug(H3Base)
-
-const StyledH4 = styled(Heading)`
-  ${theme({
-    maxWidth: layout.small,
-    ...getHeadingStyle(4),
-    lineHeight: 0,
-    textAlign: 'left'
-  })}
-`
-
-const H4Base = props => {
-  const { isBlogPage } = useContext(MarkdownContext)
-  return (
-    <StyledH4
-      forwardedAs='h4'
-      variant={null}
-      css={theme({ mx: isBlogPage ? 'auto' : undefined })}
-      {...props}
-    />
-  )
-}
-
-export const H4 = withSlug(H4Base)
-
-const StyledH5 = styled(Heading)`
-  ${theme({
-    maxWidth: layout.small,
-    ...getHeadingStyle(5),
-    lineHeight: 0,
-    textAlign: 'left'
-  })}
-`
-
-const H5Base = props => {
-  const { isBlogPage } = useContext(MarkdownContext)
-  return (
-    <StyledH5
-      forwardedAs='h5'
-      variant={null}
-      css={theme({ mx: isBlogPage ? 'auto' : undefined })}
-      {...props}
-    />
-  )
-}
-
-export const H5 = withSlug(H5Base)
-
-const StyledH6 = styled(Heading)`
-  ${theme({
-    maxWidth: layout.small,
-    ...getHeadingStyle(6),
-    lineHeight: 0,
-    textAlign: 'left'
-  })}
-`
-
-const H6Base = props => {
-  const { isBlogPage } = useContext(MarkdownContext)
-  return (
-    <StyledH6
-      forwardedAs='h6'
-      variant={null}
-      css={theme({ mx: isBlogPage ? 'auto' : undefined })}
-      {...props}
-    />
-  )
-}
-
-export const H6 = withSlug(H6Base)
+export const H2 = createHeading(2)
+export const H3 = createHeading(3)
+export const H4 = createHeading(4)
+export const H5 = createHeading(5)
+export const H6 = createHeading(6)
 
 export const Paraph = props => {
   const { isBlogPage } = useContext(MarkdownContext)
