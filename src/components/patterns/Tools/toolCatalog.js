@@ -287,3 +287,7 @@ export const TOOLS = [
     ]
   }
 ]
+
+const ALL_TOOLS = TOOLS.flatMap(section => section.tools)
+
+export const findTool = href => ALL_TOOLS.find(tool => tool.href === href)
