@@ -13,7 +13,8 @@ import Text from 'components/elements/Text'
 import {
   enrichedSkills,
   getBaseDescription,
-  SKILLS_PAGE_URL
+  SKILLS_PAGE_URL,
+  SKILLS_REPO_URL
 } from 'helpers/skills'
 
 import CategoryNav from 'components/pages/skills/CategoryNav'
@@ -23,8 +24,7 @@ import { groupedSkills } from 'components/pages/skills/catalog'
 const REQUEST_SKILL_URL = 'https://github.com/microlinkhq/skills/issues/new'
 const SKILLS_PAGE_DESCRIPTION =
   'Browse reusable AI agent automation skills with installation commands, usage triggers, and implementation guides.'
-const INSTALL_COMMAND_EXAMPLE =
-  'npx skills add https://github.com/microlinkhq/skills --skill <skill-slug>'
+const INSTALL_COMMAND_EXAMPLE = `npx skills add ${SKILLS_REPO_URL} --skill <skill-slug>`
 
 const skillsStructuredData = [
   {
