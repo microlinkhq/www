@@ -10,6 +10,19 @@ test('mcpToolNames reads tool definitions, not mentions', () => {
   ).toEqual(['microlink_a'])
 })
 
+test('mcpToolNames reads the tools a README bullet lists', () => {
+  expect(
+    mcpToolNames(
+      [
+        "name: 'microlink_a'",
+        '- `microlink_c`, `microlink_b`: one tool per site',
+        '- `microlink_a` / `microlink_d`: two tools',
+        '- Call `microlink_e` first'
+      ].join('\n')
+    )
+  ).toEqual(['microlink_a', 'microlink_b', 'microlink_c', 'microlink_d'])
+})
+
 test('uniqueMatches returns each captured name once, sorted', () => {
   expect(uniqueMatches('b a b', /(\w)/g)).toEqual(['a', 'b'])
 })

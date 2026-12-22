@@ -2,11 +2,20 @@ import { gunzipSync } from 'node:zlib'
 import { expect } from 'vitest'
 
 const TOOL_DEFINITION = /name: '(microlink_\w+)'/g
+const README_TOOL_BULLET = /^- `microlink_\w+`[^:\n]*:/gm
 
 export const uniqueMatches = (content, pattern) =>
   [...new Set(Array.from(content.matchAll(pattern), ([, name]) => name))].sort()
 
-export const mcpToolNames = source => uniqueMatches(source, TOOL_DEFINITION)
+export const mcpToolNames = source => {
+  const bullets = source.match(README_TOOL_BULLET) ?? []
+  return [
+    ...new Set([
+      ...uniqueMatches(source, TOOL_DEFINITION),
+      ...uniqueMatches(bullets.join('\n'), /(microlink_\w+)/g)
+    ])
+  ].sort()
+}
 
 const PACKAGE_URL = 'https://registry.npmjs.org/@microlink/mcp/latest'
 const REQUEST_TIMEOUT = 15_000
