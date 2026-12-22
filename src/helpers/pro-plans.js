@@ -38,12 +38,8 @@ export const INDIA_PLAN = {
   monthlyPrice: { USD: 4, EUR: 4 }
 }
 
-const CHEAPEST_PLAN = PLANS.reduce((cheapest, plan) =>
-  plan.monthlyPrice.USD < cheapest.monthlyPrice.USD ? plan : cheapest
-)
-
 export const entryPlanFor = region =>
-  region === INDIA_REGION ? INDIA_PLAN : CHEAPEST_PLAN
+  region === INDIA_REGION ? INDIA_PLAN : DEFAULT_PLAN
 
 const THOUSAND = 1000
 
