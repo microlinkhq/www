@@ -94,15 +94,11 @@ const FetchProvider = ({ fromCache = defaultFromCache, mqlOpts, children }) => {
         setError(null)
         setStatus('fetching')
 
-        const doFetch = url =>
-          fetchFromApi(url, skipCache ? skipDemoCache : fromCache, {
-            ...mqlOpts,
-            ...fetchOpts
-          })
-
-        const { data, response } = Array.isArray(url)
-          ? await Promise.all(url.map(doFetch))
-          : await doFetch(url)
+        const { data, response } = await fetchFromApi(
+          url,
+          skipCache ? skipDemoCache : fromCache,
+          { ...mqlOpts, ...fetchOpts }
+        )
 
         finishFetch(generation, fetchGeneration.current, () => {
           setStatus('fetched')
