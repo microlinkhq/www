@@ -1,16 +1,14 @@
 import { isValidElement } from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
+import { LANGUAGES } from '../../../src/components/patterns/LangLandings'
 import toPlainText from '../../../src/components/patterns/Faq/to-plain-text'
 
 vi.mock('components/patterns/Layout', () => ({
   default: ({ children }) => children
 }))
 
-const REGISTRIES = import.meta.glob(
-  '../../../src/components/pages/*/lang/registry.js',
-  { eager: true, import: 'LANG_LANDINGS' }
-)
+const PRODUCTS = ['screenshot', 'markdown', 'html', 'metadata', 'pdf']
 const CONFIGS = import.meta.glob(
   '../../../src/components/pages/*/lang/config/*.js'
 )
@@ -20,7 +18,13 @@ const PAGES = import.meta.glob(
 
 const SITE_URL = 'https://microlink.io'
 
-const LANDINGS = Object.values(REGISTRIES).flat()
+const LANDINGS = PRODUCTS.flatMap(product =>
+  LANGUAGES.map(({ lang, label }) => ({
+    lang,
+    label,
+    href: `/${product}/${lang}`
+  }))
+)
 
 const SECTIONS = {
   meta: ['title', 'description', 'structured'],
@@ -55,7 +59,6 @@ const isBlank = text => text === '' || /undefined|\[object/.test(text)
 describe('language landings', () => {
   test('every registry entry has a page and a config, and none is unlisted', () => {
     const hrefs = LANDINGS.map(({ href }) => href).sort()
-    expect(hrefs).toHaveLength(25)
     expect(
       Object.keys(PAGES).map(file => file.match(/src\/pages(.+)\.js$/)[1])
     ).toEqual(hrefs)

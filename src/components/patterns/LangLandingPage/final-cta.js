@@ -14,7 +14,7 @@ import { LangLandingsNav } from 'components/patterns/LangLandings'
 
 import { SectionContainer } from './shared'
 
-export const FinalCta = ({ cta, langs, current, accent }) => (
+export const FinalCta = ({ cta, path, current, accent }) => (
   <SectionContainer id='get-started'>
     <Flex
       css={theme({
@@ -82,7 +82,7 @@ export const FinalCta = ({ cta, langs, current, accent }) => (
       </Flex>
       <Box css={theme({ pt: [4, 4, 5, 5] })}>
         <LangLandingsNav
-          langs={langs}
+          path={path}
           current={current}
           label='Also available for'
           accent={accent}

@@ -17,7 +17,7 @@ import { Quickstart } from './quickstart'
 
 export const LangLandingPage = ({
   config,
-  langs,
+  path,
   accent,
   comparisonAccent = accent,
   demo,
@@ -64,7 +64,7 @@ export const LangLandingPage = ({
       />
       <FinalCta
         cta={config.cta}
-        langs={langs}
+        path={path}
         current={config.lang}
         accent={accent}
       />

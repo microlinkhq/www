@@ -1,1 +1,2 @@
-export { LangLandingsNav, default } from './LangLandings'
+export { LangLandingsNav } from './LangLandings'
+export { LANGUAGES } from './languages'
