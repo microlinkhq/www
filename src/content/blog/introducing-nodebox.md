@@ -131,7 +131,7 @@ Every run is a Microlink API call, so the [function plan limits](/docs/api/param
 
 Loading a page costs nothing. A run counts only when a reader presses run, so on a page with many snippets, make the key examples runnable and show the rest as plain code.
 
-For your agent, use a Microlink API key: 5 runs per day on the free key, and on a [paid plan](/pricing) from $49 per month, 46,000 runs per month, {PRO_PLAN_FUNCTION_TIMEOUT_SECONDS}-second runs and network access to any website. Signed in to your [Microlink account](https://dashboard.microlink.io/login), the playground runs on those same keys. There is no key to paste, and an embed on someone else’s site can never spend yours.
+For your agent, use a Microlink API key: 5 runs per day on the free key, and on a [Pro plan](/pricing) from $49 per month, 46,000 runs per month, {PRO_PLAN_FUNCTION_TIMEOUT_SECONDS}-second runs and network access to any website. Signed in to your [Microlink account](https://dashboard.microlink.io/login), the playground runs on those same keys. There is no key to paste, and an embed on someone else’s site can never spend yours.
 
 Treat the code as public. It travels in the request URL, so keep tokens and passwords out of it.
 

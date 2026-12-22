@@ -30,7 +30,7 @@ const IndiaPlanCard = ({ activePlan, nameAs, tabbed }) => (
     {...planPanelProps(INDIA_PLAN_TAB, tabbed)}
     css={theme({ display: planDisplay(activePlan, INDIA_PLAN_TAB) })}
   >
-    <PlanName as={nameAs}>Starter</PlanName>
+    <PlanName as={nameAs}>{INDIA_PLAN.name}</PlanName>
     <PlanTagline>For small production workloads.</PlanTagline>
     <Box css={theme({ pt: [3, 3, 4, 4] })}>
       <PriceTag prices={INDIA_PLAN.monthlyPrice} />

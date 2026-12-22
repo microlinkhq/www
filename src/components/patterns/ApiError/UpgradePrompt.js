@@ -23,20 +23,20 @@ const PROMPTS = {
   EANIMATEDSCREENSHOT: {
     slug: 'animated-screenshot',
     title: 'This animated screenshot needs more time',
-    body: () =>
-      `It didn’t finish within ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds. On Pro, a request can take up to ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds.`
+    body: ({ name }) =>
+      `It didn’t finish within ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds. On ${name}, a request can take up to ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds.`
   },
   EPROXYNEEDED: {
     slug: 'antibot',
     title: 'This site blocks bots',
-    body: () =>
-      'Anonymous requests can’t get past its antibot protection. On Pro, the request goes through our proxy and the page resolves.'
+    body: ({ name }) =>
+      `Anonymous requests can’t get past its antibot protection. On ${name}, the request goes through our proxy and the page resolves.`
   },
   ERATE: {
     slug: 'rate-limit',
     title: 'Daily limit reached',
     body: plan =>
-      `You’ve used today’s ${KEYLESS_REQUESTS_PER_DAY} anonymous requests. Pro gives you ${plan.reqsPerMonth} requests a month.`
+      `You’ve used today’s ${KEYLESS_REQUESTS_PER_DAY} anonymous requests. ${plan.name} gives you ${plan.reqsPerMonth} requests a month.`
   }
 }
 
@@ -74,7 +74,7 @@ const EntryPlanCheckout = ({ cta, plan }) => {
         whiteSpace: 'normal'
       })}
     >
-      Get Pro for {symbol}
+      Get {plan.name} for {symbol}
       {price}/month
     </Checkout>
   )

@@ -140,7 +140,7 @@ export const COMPARISON = {
       href: '/pricing',
       microlink: '$1.07',
       serpapi: '$1.96 to $25',
-      note: 'Arithmetic on published monthly plans. Microlink is $1.07 on every self-serve plan, from $49 for 46,000 to $450 for 420,000. SerpApi falls with volume: $15.00 on Developer, $9.17 on Big Data, $3.75 at a million a month, $1.96 at 54 million.'
+      note: 'Arithmetic on published monthly plans. Microlink is $1.07 on every self-serve Pro plan, from $49 for 46,000 to $450 for 420,000. SerpApi falls with volume: $15.00 on Developer, $9.17 on Big Data, $3.75 at a million a month, $1.96 at 54 million.'
     },
     {
       feature: 'Billing unit',

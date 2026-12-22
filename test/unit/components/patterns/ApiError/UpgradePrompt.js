@@ -120,8 +120,8 @@ describe('UpgradePrompt', () => {
   describe('for a visitor in India', () => {
     test('sells 1,000 requests a month for $4', () => {
       const markup = renderFor('ERATE', { currency: 'USD', region: 'IN' })
-      expect(markup).toMatch(/<a[^>]*>Get Pro for \$4\/month<\/a>/)
-      expect(markup).toContain('Pro gives you 1,000 requests a month.')
+      expect(markup).toMatch(/<a[^>]*>Get Starter for \$4\/month<\/a>/)
+      expect(markup).toContain('Starter gives you 1,000 requests a month.')
       expect(markup).not.toContain('$49')
       expect(markup).not.toContain('46,000')
     })
@@ -131,7 +131,8 @@ describe('UpgradePrompt', () => {
         currency: 'EUR',
         region: 'IN'
       })
-      expect(markup).toMatch(/<a[^>]*>Get Pro for €4\/month<\/a>/)
+      expect(markup).toMatch(/<a[^>]*>Get Starter for €4\/month<\/a>/)
+      expect(markup).toContain('On Starter, the request goes through our proxy')
       expect(markup).not.toContain('€39')
     })
 
@@ -158,6 +159,15 @@ describe('UpgradePrompt', () => {
   })
 
   describe('for everyone else', () => {
+    test('names Pro in every prompt', () => {
+      for (const code of ['EPROXYNEEDED', 'EANIMATEDSCREENSHOT']) {
+        expect(render(code)).toContain('On Pro,')
+      }
+      expect(render('ERATE')).toContain(
+        'Pro gives you 46,000 requests a month.'
+      )
+    })
+
     test.each([
       ['US', 'USD', undefined, '$49'],
       ['Spain', 'EUR', undefined, '€39']

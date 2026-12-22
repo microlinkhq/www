@@ -5,6 +5,7 @@ import Flex from 'components/elements/Flex'
 import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 import { useBreakpoint } from 'components/hook/use-breakpoint'
 import { useCurrencyContext } from 'components/hook/use-currency'
+import { INDIA_PLAN } from 'helpers/pro-plans'
 import { INDIA_REGION } from 'helpers/region'
 import { theme } from 'theme'
 
@@ -21,7 +22,7 @@ const PLAN_TABS = [
   { value: 'enterprise', label: 'Business & Enterprise' }
 ]
 
-const INDIA_TAB = { value: INDIA_PLAN_TAB, label: 'Starter' }
+const INDIA_TAB = { value: INDIA_PLAN_TAB, label: INDIA_PLAN.name }
 
 const planTabsFor = region =>
   region === INDIA_REGION
