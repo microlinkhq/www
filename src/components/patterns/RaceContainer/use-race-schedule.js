@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef } from 'react'
 
 const INTRO_DELAY_PER_LANE = 800
+const ANNOUNCE_MS = 1800
+const PLAYBACK_PACE = { sumDelay: 1500, reorderHold: 2000 }
+const JUMP_PACE = { sumDelay: 2300, reorderHold: 2600 }
 
 export const useRaceSchedule = ({
   benchmarkData,
@@ -42,7 +45,67 @@ export const useRaceSchedule = ({
     pendingTimers.current = []
   }, [])
 
-  const scheduleNextBars = useCallback(() => {
+  const announce = useCallback(
+    (step, onAnnounced) => {
+      setActiveStep(step)
+      setAnnouncingUrl(benchmarkData.testUrls[step]?.url)
+      setIsAnnouncing(true)
+
+      schedule(() => {
+        setIsAnnouncing(false)
+        setAnnouncingUrl(null)
+        setStep(step)
+        onAnnounced()
+      }, ANNOUNCE_MS)
+    },
+    [schedule]
+  )
+
+  const sumAndRank = useCallback(
+    (currentStep, totals, { sumDelay, reorderHold }) => {
+      cumulativeTimesRef.current = totals
+
+      const advance = () => {
+        setIsReordering(false)
+        const nextStep = currentStep + 1
+        if (nextStep >= benchmarkData.testUrls.length) {
+          setPhase('finished')
+        } else {
+          stepRef.current = nextStep
+          announce(nextStep, playNextStep)
+        }
+      }
+
+      schedule(() => {
+        setIsSumming(true)
+        setDisplayedCumulative(totals)
+
+        schedule(() => {
+          setIsSumming(false)
+          const newOrder = getRankedOrder(totals)
+          const orderChanged = newOrder.some(
+            (k, i) => k !== rankedOrderRef.current[i]
+          )
+
+          if (orderChanged) {
+            schedule(() => {
+              setIsReordering(true)
+              setRankedOrder(newOrder)
+              rankedOrderRef.current = newOrder
+              schedule(advance, reorderHold)
+            }, 1000)
+          } else {
+            setRankedOrder(newOrder)
+            rankedOrderRef.current = newOrder
+            schedule(advance, 500)
+          }
+        }, 1000)
+      }, sumDelay)
+    },
+    [schedule, announce]
+  )
+
+  const playNextStep = useCallback(() => {
     const currentStep = stepRef.current
     const url = benchmarkData.testUrls[currentStep]?.url
 
@@ -51,71 +114,9 @@ export const useRaceSchedule = ({
     ALPHABETICAL_SERVICES.forEach(key => {
       next[key] = prev[key] + getColdDuration(key, url)
     })
-    cumulativeTimesRef.current = next
 
-    schedule(() => {
-      setIsSumming(true)
-      setDisplayedCumulative(next)
-
-      schedule(() => {
-        setIsSumming(false)
-        const newOrder = getRankedOrder(next)
-        const orderChanged = newOrder.some(
-          (k, i) => k !== rankedOrderRef.current[i]
-        )
-
-        const advance = () => {
-          setIsReordering(false)
-          const nextStep = currentStep + 1
-          if (nextStep >= benchmarkData.testUrls.length) {
-            setPhase('finished')
-          } else {
-            stepRef.current = nextStep
-            setActiveStep(nextStep)
-            setAnnouncingUrl(benchmarkData.testUrls[nextStep]?.url)
-            setIsAnnouncing(true)
-            schedule(() => {
-              schedule(() => {
-                setIsAnnouncing(false)
-                setAnnouncingUrl(null)
-                setStep(nextStep)
-                scheduleNextBars()
-              }, 300)
-            }, 1500)
-          }
-        }
-
-        if (orderChanged) {
-          schedule(() => {
-            setIsReordering(true)
-            setRankedOrder(newOrder)
-            rankedOrderRef.current = newOrder
-            schedule(advance, 2000)
-          }, 1000)
-        } else {
-          setRankedOrder(newOrder)
-          rankedOrderRef.current = newOrder
-          schedule(advance, 500)
-        }
-      }, 1000)
-    }, 1500)
-  }, [schedule])
-
-  const scheduleNext = useCallback(() => {
-    const url = benchmarkData.testUrls[stepRef.current]?.url
-    setActiveStep(stepRef.current)
-    setAnnouncingUrl(url)
-    setIsAnnouncing(true)
-
-    schedule(() => {
-      schedule(() => {
-        setIsAnnouncing(false)
-        setAnnouncingUrl(null)
-        setStep(stepRef.current)
-        scheduleNextBars()
-      }, 300)
-    }, 1500)
-  }, [schedule, scheduleNextBars])
+    sumAndRank(currentStep, next, PLAYBACK_PACE)
+  }, [sumAndRank])
 
   const jumpToStep = useCallback(
     targetStep => {
@@ -131,73 +132,16 @@ export const useRaceSchedule = ({
         targetStep > 0 ? getRankedOrder(prevCum) : ALPHABETICAL_SERVICES
 
       stepRef.current = targetStep
-      setActiveStep(targetStep)
       cumulativeTimesRef.current = prevCum
       setDisplayedCumulative(prevCum)
       setRankedOrder(order)
       rankedOrderRef.current = order
-      setAnnouncingUrl(benchmarkData.testUrls[targetStep]?.url)
-      setIsAnnouncing(true)
 
-      schedule(() => {
-        schedule(() => {
-          setIsAnnouncing(false)
-          setAnnouncingUrl(null)
-          setStep(targetStep)
-          const cum = getCumulativeAtStep(targetStep)
-
-          cumulativeTimesRef.current = cum
-
-          schedule(() => {
-            setIsSumming(true)
-            setDisplayedCumulative(cum)
-
-            schedule(() => {
-              setIsSumming(false)
-              const newOrder = getRankedOrder(cum)
-              const orderChanged = newOrder.some(
-                (k, i) => k !== rankedOrderRef.current[i]
-              )
-
-              const advance = () => {
-                setIsReordering(false)
-                const nextStep = targetStep + 1
-                if (nextStep >= benchmarkData.testUrls.length) {
-                  setPhase('finished')
-                } else {
-                  stepRef.current = nextStep
-                  setActiveStep(nextStep)
-                  setAnnouncingUrl(benchmarkData.testUrls[nextStep]?.url)
-                  setIsAnnouncing(true)
-                  schedule(() => {
-                    schedule(() => {
-                      setIsAnnouncing(false)
-                      setAnnouncingUrl(null)
-                      setStep(nextStep)
-                      scheduleNextBars()
-                    }, 300)
-                  }, 1500)
-                }
-              }
-
-              if (orderChanged) {
-                schedule(() => {
-                  setIsReordering(true)
-                  setRankedOrder(newOrder)
-                  rankedOrderRef.current = newOrder
-                  schedule(advance, 2600)
-                }, 1000)
-              } else {
-                setRankedOrder(newOrder)
-                rankedOrderRef.current = newOrder
-                schedule(advance, 500)
-              }
-            }, 1000)
-          }, 2300)
-        }, 300)
-      }, 1500)
+      announce(targetStep, () =>
+        sumAndRank(targetStep, getCumulativeAtStep(targetStep), JUMP_PACE)
+      )
     },
-    [schedule, clearPending, scheduleNext]
+    [clearPending, announce, sumAndRank]
   )
 
   const startRace = useCallback(() => {
@@ -221,8 +165,8 @@ export const useRaceSchedule = ({
       clearTimeout(modeTimerRef.current)
       modeTimerRef.current = null
     }
-    setTimeout(() => scheduleNext(), 0)
-  }, [scheduleNext])
+    setTimeout(() => announce(stepRef.current, playNextStep), 0)
+  }, [announce, playNextStep])
 
   const startIntro = useCallback(() => {
     if (hasAutoStarted.current) return
