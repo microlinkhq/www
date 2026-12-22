@@ -29,7 +29,7 @@ const FRAGMENTS = {
       Microlink detected anti-bot protection on this URL.
       <br />
       With <LinkComponent>an API key</LinkComponent>, the free one included,
-      Microlink can retry blocked page HTML through the proxy.
+      Microlink can retry through the proxy.
     </>
   ),
   EMPTY_MARKDOWN: LinkComponent => (
