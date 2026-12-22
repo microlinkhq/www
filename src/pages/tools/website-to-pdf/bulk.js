@@ -1426,7 +1426,7 @@ export const Head = () => (
   <Meta
     title='Bulk Download PDF from URL List: Batch Webpage Converter'
     noSuffix
-    description='Free online tool to bulk convert multiple URLs to PDF. Paste your URL list, batch process up to 25 web pages, and download them all as a single ZIP file.'
+    description={`Free online tool to bulk convert URLs to PDF: ${KEYLESS_REQUESTS_PER_DAY} a day with no login, batches of up to 25 pages on a paid plan, all in a single ZIP file.`}
     schemaType='SoftwareApplication'
     structured={[
       {
@@ -1434,8 +1434,7 @@ export const Head = () => (
         '@type': 'SoftwareApplication',
         '@id': 'https://microlink.io/tools/website-to-pdf/bulk',
         name: 'Microlink Bulk URL to PDF Converter',
-        description:
-          'Free bulk URL to PDF converter. Paste up to 25 URLs, batch convert every page to PDF, and download them all as a ZIP file. Built on Microlink PDF API.',
+        description: `Free bulk URL to PDF converter: ${KEYLESS_REQUESTS_PER_DAY} a day with no login, batches of up to 25 URLs on a paid plan, all downloaded as one ZIP file.`,
         url: 'https://microlink.io/tools/website-to-pdf/bulk',
         applicationCategory: ['DeveloperApplication', 'UtilitiesApplication'],
         operatingSystem: 'WebApplication',

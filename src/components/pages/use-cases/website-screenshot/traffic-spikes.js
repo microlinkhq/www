@@ -100,7 +100,7 @@ export const CONTENT = {
         title:
           '99.9% uptime SLA on every paid plan, one browser context per request.',
         body: 'Every request runs in its own isolated browser context, so a slow or broken target never affects another capture. Every paid plan commits to 99.9% uptime, a figure you can plan a launch around.',
-        note: `When not to: a steady trickle of a few captures a week fits the free API key of ${FREE_PLAN_REQUESTS_PER_DAY} requests per day, and a one-off batch is quicker with the [bulk screenshot tool](/tools/website-screenshot/bulk), which takes up to 25 URLs at a time. The API pays off when demand moves faster than you can provision.`
+        note: `When not to: a steady trickle of a few captures a week fits the free API key of ${FREE_PLAN_REQUESTS_PER_DAY} requests per day. A one-off batch larger than that needs a paid plan, and the [bulk screenshot tool](/tools/website-screenshot/bulk) takes up to 25 URLs at a time. The API pays off when demand moves faster than you can provision.`
       }
     ]
   },

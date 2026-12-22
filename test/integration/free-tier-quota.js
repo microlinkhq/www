@@ -39,7 +39,9 @@ const OVERSTATED_FREE_PLAN = [
   /free (?:api )?key is enough to (?:prototype|build|ship)/gi,
   /enough for small projects/gi,
   /usable in production from day one/gi,
-  /one-off batch of up to \d+ URLs/gi
+  /one-off batch of up to \d+ URLs/gi,
+  /Paste up to \d+ URLs, (?:capture|generate|batch convert)/gi,
+  /batch process up to \d+ web pages/gi
 ]
 const MONTHLY = String.raw`(?:monthly|(?:every|each|a)${GAP}month)\b`
 const FREE_OFFER = String.raw`[Ff]ree${GAP}(?:API${GAP}key|api${GAP}key|[Tt]ier|[Pp]lan|requests?)\b`
@@ -228,7 +230,9 @@ describe('free tier quota', () => {
         'A free API key is enough to prototype workflows',
         'Enough for small projects and low-volume usage.',
         'usable in production from day one',
-        'a one-off batch of up to 25 URLs'
+        'a one-off batch of up to 25 URLs',
+        'Paste up to 25 URLs, capture every page at once',
+        'batch process up to 25 web pages'
       ].filter(text => !flagged(text))
     ).toEqual([])
     expect(flagged('a more generous free plan than ApiFlash?')).toBe(false)
