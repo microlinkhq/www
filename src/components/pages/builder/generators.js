@@ -15,7 +15,7 @@
  * dependency-free, ES2019-safe port of the `helpers/link-card` builders. It is
  * authored with string concatenation (no template literals / no optional
  * chaining) so it embeds cleanly into every framework and runs in older
- * browsers. A vitest test (`test/builder-generators.test.js`) asserts it stays
+ * browsers. `test/unit/components/pages/builder/generators.js` asserts it stays
  * byte-identical to `buildCardHtml`, so the two never drift.
  */
 

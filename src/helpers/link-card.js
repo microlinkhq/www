@@ -7,7 +7,8 @@
  *   - the `/tools/embed-url` tool (live preview + copyable HTML)
  *   - the `/integrations/builder` tool (live preview)
  *   - the per-framework code generators (via a runtime port — see
- *     components/pages/builder/generators.js, kept in sync by a vitest test)
+ *     components/pages/builder/generators.js, kept in sync by
+ *     test/unit/components/pages/builder/generators.js)
  *
  * The builders honor three optional layout fields (`width`, `height`,
  * `imagePosition`). When absent they fall back to the original literals, so the
