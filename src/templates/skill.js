@@ -11,6 +11,7 @@ import { Link } from 'components/elements/Link'
 import React from 'react'
 import {
   SKILLS_PAGE_URL,
+  SKILLS_REPO_URL,
   getBaseDescription,
   getRelatedSkills,
   getTriggerPhrases,
@@ -19,6 +20,7 @@ import {
 import { splitSummary } from 'helpers/split-summary'
 import { getSkillPageDescription } from 'helpers/skill-page-description'
 import { INSTALL_COMMAND } from 'helpers/install-command'
+import { toIsoDate } from 'helpers/to-date'
 
 const SITE_URL = 'https://microlink.io'
 
@@ -32,16 +34,10 @@ const getDomainLabel = value => {
   }
 }
 
-const toIsoDate = value => {
-  if (!value) return undefined
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? undefined : date.toISOString()
-}
-
 const getInstallCommand = value =>
   value === 'microlink'
     ? INSTALL_COMMAND
-    : `npx skills add https://github.com/microlinkhq/skills --skill ${value}`
+    : `npx skills add ${SKILLS_REPO_URL} --skill ${value}`
 
 export const Head = ({ pageContext }) => {
   const { frontmatter = {}, skillSlug, lastEdited } = pageContext

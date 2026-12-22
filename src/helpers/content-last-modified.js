@@ -1,8 +1,4 @@
-const toIsoDate = value => {
-  if (!value) return undefined
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? undefined : date.toISOString()
-}
+import { toIsoDate } from './to-date.js'
 
 export const contentLastModified = (node, lastModifiedDate) => {
   const modified = toIsoDate(node.frontmatter?.modified)
