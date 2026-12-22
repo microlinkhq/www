@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react'
+import React from 'react'
 import { colors } from 'theme'
 import Meta from 'components/elements/Meta/Meta'
 import Layout from 'components/patterns/Layout'
@@ -18,10 +18,10 @@ import {
 } from 'components/pages/markdown/product-information'
 import toPlainText from 'components/patterns/Faq/to-plain-text'
 import { UseCases } from 'components/pages/markdown/use-cases'
-import { HERO_LAYOUT } from 'components/pages/markdown/shared'
 import { Sources } from 'components/pages/markdown/sources'
 import { Timings } from 'components/pages/markdown/timings'
 import { TokenSavings } from 'components/pages/markdown/token-savings'
+import { useRequestTimings } from 'components/hook/use-request-timings'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const REPOS = ['browserless', 'html-get', 'metascraper']
@@ -115,44 +115,13 @@ export const Head = () => (
   />
 )
 
-const INITIAL_TIMING_MS = 14
-
-const randomTimingMs = () => Math.floor(Math.random() * (25 - 14 + 1)) + 14
-
 const MarkdownPage = () => {
-  const [timingMs, setTimingMs] = useState(INITIAL_TIMING_MS)
-  const [timingUrl, setTimingUrl] = useState('https://stripe.com')
-  const [timingHistory, setTimingHistory] = useState([
-    { ms: INITIAL_TIMING_MS, url: 'https://stripe.com' }
-  ])
-
-  useEffect(() => {
-    const ms = randomTimingMs()
-    setTimingMs(prev => (prev === INITIAL_TIMING_MS ? ms : prev))
-    setTimingHistory(prev =>
-      prev.map(entry =>
-        entry.ms === INITIAL_TIMING_MS ? { ...entry, ms } : entry
-      )
-    )
-  }, [])
-
-  const handleRequestTiming = useCallback((ms, url) => {
-    setTimingMs(ms)
-    setTimingUrl(url)
-    setTimingHistory(prev => {
-      const filtered = prev.filter(e => e.url !== url)
-      return [{ ms, url }, ...filtered].slice(0, 20)
-    })
-  }, [])
+  const [timings, onRequestTiming] = useRequestTimings('https://stripe.com')
 
   return (
     <Layout>
-      <Hero onRequestTiming={handleRequestTiming} heroLayout={HERO_LAYOUT} />
-      <Timings
-        timingMs={timingMs}
-        timingUrl={timingUrl}
-        timingHistory={timingHistory}
-      />
+      <Hero onRequestTiming={onRequestTiming} />
+      <Timings {...timings} />
       <Capabilities />
       <Sources />
       <Chunks />
