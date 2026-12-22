@@ -23,7 +23,7 @@ const productToolCount = () => {
   const page = read('src/content/docs/api/getting-started/mcp.md')
   const groups = page.slice(
     page.indexOf('## Tools'),
-    page.indexOf('### Sign in')
+    page.indexOf('### Read a site')
   )
   return new Set(
     [...groups.matchAll(/\*\*(microlink_\w+)\*\*/g)].map(([, name]) => name)
@@ -39,7 +39,7 @@ test('every product-tool count matches the first three docs groups', () => {
   expect(browserbase).toContain(`${count} web tools`)
   expect(browserbase).toContain(`'${count} product tools'`)
   expect(
-    browserbase.match(new RegExp(`exposes ${count} tools`, 'g'))
+    browserbase.match(new RegExp(`exposes ${count} product tools`, 'g'))
   ).toHaveLength(2)
   expect(read('src/components/pages/integrations/faq.js')).toContain(
     `All ${word} product tools`
