@@ -17,7 +17,7 @@ const SERPAPI_LEGAL_SHIELD = 'https://serpapi.com/us-legal-shield'
 export const META = {
   title: 'SerpApi Alternative Without Hourly Caps',
   description:
-    'Compare SerpApi with Microlink Search: 10 Google surfaces as JSON, $1.07 per 1,000 requests on every plan, and no hourly throughput limit to plan around.'
+    'Compare SerpApi with Microlink Search: 10 Google surfaces as JSON, $1.07 per 1,000 requests on every Pro plan, and no hourly throughput limit to plan around.'
 }
 
 const FAIR_USE_NOTE =
@@ -49,7 +49,7 @@ export const THROUGHPUT = {
     </>
   ),
   caption:
-    'Every SerpApi plan carries two numbers: searches per month, and successful searches per hour. Their pricing page calls the second one guaranteed throughput, their FAQ calls it the hourly throughput limit, and below a million searches it is 20% of the monthly volume. A queue of workers has to be sized against it. Microlink publishes one number, it is monthly, and the price per 1,000 does not move with the plan.',
+    'Every SerpApi plan carries two numbers: searches per month, and successful searches per hour. Their pricing page calls the second one guaranteed throughput, their FAQ calls it the hourly throughput limit, and below a million searches it is 20% of the monthly volume. A queue of workers has to be sized against it. Microlink publishes one number, it is monthly, and the price per 1,000 is the same on every Pro tier.',
   columns: ['Plan', 'Per month', 'Per hour', 'Per 1,000'],
   rows: [
     {
@@ -140,7 +140,7 @@ export const COMPARISON = {
       href: '/pricing',
       microlink: '$1.07',
       serpapi: '$1.96 to $25',
-      note: 'Arithmetic on published monthly plans. Microlink is $1.07 on every self-serve plan, from $49 for 46,000 to $450 for 420,000. SerpApi falls with volume: $15.00 on Developer, $9.17 on Big Data, $3.75 at a million a month, $1.96 at 54 million.'
+      note: 'Arithmetic on published monthly plans. Microlink is $1.07 on every self-serve Pro plan, from $49 for 46,000 to $450 for 420,000. SerpApi falls with volume: $15.00 on Developer, $9.17 on Big Data, $3.75 at a million a month, $1.96 at 54 million.'
     },
     {
       feature: 'Billing unit',

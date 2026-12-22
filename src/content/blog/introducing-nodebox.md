@@ -125,13 +125,13 @@ It works in plain HTML or any docs platform that accepts an iframe. In React, pa
 
 Every run is a Microlink API call, so the [function plan limits](/docs/api/parameters/function#plan-limits) apply, and a [function needs an API key](/docs/api/parameters/function). A reader who presses run in an embed is asked to open the snippet in Nodebox and sign in to Microlink; the free account runs it with:
 
-- 25 runs per day, up to 2 at a time.
+- 5 runs per day, up to 2 at a time.
 - {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 64 MB of memory and 5 KB of code per run.
 - No requests to other websites.
 
 Loading a page costs nothing. A run counts only when a reader presses run, so on a page with many snippets, make the key examples runnable and show the rest as plain code.
 
-For your agent, use a Microlink API key: 25 runs per day on the free key, and on a [paid plan](/pricing) from $49 per month, 46,000 runs per month, {PRO_PLAN_FUNCTION_TIMEOUT_SECONDS}-second runs and network access to any website. Signed in to your [Microlink account](https://dashboard.microlink.io/login), the playground runs on those same keys. There is no key to paste, and an embed on someone else’s site can never spend yours.
+For your agent, use a Microlink API key: 5 runs per day on the free key, and on a [Pro plan](/pricing) from $49 per month, 46,000 runs per month, {PRO_PLAN_FUNCTION_TIMEOUT_SECONDS}-second runs and network access to any website. Signed in to your [Microlink account](https://dashboard.microlink.io/login), the playground runs on those same keys. There is no key to paste, and an embed on someone else’s site can never spend yours.
 
 Treat the code as public. It travels in the request URL, so keep tokens and passwords out of it.
 

@@ -46,9 +46,12 @@ describe('checkout buy event', () => {
     expect(read('src/components/patterns/Plans/ProPlanCard.js')).toContain(
       'requests={plan === DEFAULT_PLAN ? undefined : reqsPerMonthTotal}'
     )
-    expect(
-      read('src/components/patterns/ApiError/UpgradePrompt.js')
-    ).not.toContain('requests=')
+    expect(read('src/components/patterns/ApiError/UpgradePrompt.js')).toContain(
+      'requests={plan === INDIA_PLAN ? plan.reqsPerMonthTotal : undefined}'
+    )
+    expect(read('src/components/patterns/Plans/IndiaPlanCard.js')).toContain(
+      'requests={INDIA_PLAN.reqsPerMonthTotal}'
+    )
   })
 
   test('no caller still threads Stripe checkout props', () => {

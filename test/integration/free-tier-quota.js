@@ -34,6 +34,15 @@ const MISSTATED_FREE_RATE = [
   /don't apply any throttling/gi
 ]
 const GAP = String.raw`(?:[ \t\n\u00a0]|&nbsp;|\\u00a0)+`
+const OVERSTATED_FREE_PLAN = [
+  /(?<!more )generous free (?:tier|plan)/gi,
+  /free (?:api )?key is enough to (?:prototype|build|ship)/gi,
+  /enough for small projects/gi,
+  /usable in production from day one/gi,
+  /one-off batch of up to \d+ URLs/gi,
+  /Paste up to \d+ URLs, (?:capture|generate|batch convert)/gi,
+  /batch process up to \d+ web pages/gi
+]
 const MONTHLY = String.raw`(?:monthly|(?:every|each|a)${GAP}month)\b`
 const FREE_OFFER = String.raw`[Ff]ree${GAP}(?:API${GAP}key|api${GAP}key|[Tt]ier|[Pp]lan|requests?)\b`
 const RENEWAL_VERB = String.raw`(?:renew|reset|refill)\w*`
@@ -177,6 +186,19 @@ const misstatedFreeRateClaims = () =>
       )
   )
 
+const overstatedFreePlanClaims = () =>
+  SOURCES.filter(({ file }) => !isDatedRecord(file)).flatMap(
+    ({ file, source }) =>
+      OVERSTATED_FREE_PLAN.flatMap(pattern =>
+        [...source.matchAll(pattern)].map(
+          match =>
+            `${location(file, source, match.index)} → "${
+              match[0]
+            }" overstates a ${FREE_PLAN_REQUESTS_PER_DAY} requests a day plan`
+        )
+      )
+  )
+
 const monthlyFreeRenewalClaims = () =>
   SOURCES.filter(({ file }) => !isDatedRecord(file)).flatMap(
     ({ file, source }) =>
@@ -191,8 +213,29 @@ const monthlyFreeRenewalClaims = () =>
   )
 
 describe('free tier quota', () => {
-  test('keyless allowance is below the free plan allowance', () => {
-    expect(KEYLESS_REQUESTS_PER_DAY).toBeLessThan(FREE_PLAN_REQUESTS_PER_DAY)
+  test('keyless and free key allowances match, as the copy calls them the same', () => {
+    expect(KEYLESS_REQUESTS_PER_DAY).toBe(FREE_PLAN_REQUESTS_PER_DAY)
+  })
+
+  test('no copy calls the free plan generous or enough to ship on', () => {
+    expect(overstatedFreePlanClaims()).toEqual([])
+  })
+
+  test('the overstatement guard reads each claim it was written for', () => {
+    const flagged = text =>
+      OVERSTATED_FREE_PLAN.some(pattern => text.match(pattern))
+    expect(
+      [
+        'Generous Free Tier',
+        'A free API key is enough to prototype workflows',
+        'Enough for small projects and low-volume usage.',
+        'usable in production from day one',
+        'a one-off batch of up to 25 URLs',
+        'Paste up to 25 URLs, capture every page at once',
+        'batch process up to 25 web pages'
+      ].filter(text => !flagged(text))
+    ).toEqual([])
+    expect(flagged('a more generous free plan than ApiFlash?')).toBe(false)
   })
 
   test('copy reads the quota from helpers/free-tier instead of hardcoding it', () => {

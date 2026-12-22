@@ -441,7 +441,7 @@ echo json_encode($res['data'], JSON_PRETTY_PRINT);`
           'Managed Headless Chrome, autoscaled and load-balanced. No browser pool, no servers, no patching to maintain.'
       },
       {
-        title: 'Generous Free Tier',
+        title: 'Free Tier',
         description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]

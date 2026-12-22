@@ -265,7 +265,7 @@ export const COMPARISON = {
       href: '/pricing',
       microlink: `${FREE_PLAN_REQUESTS_PER_DAY}/day`,
       playwright: 'Open source',
-      note: `Signing up for a Microlink key, with no card, gives ${FREE_PLAN_REQUESTS_PER_DAY} requests per day, functions included; without a key, ${KEYLESS_REQUESTS_PER_DAY} screenshots, PDFs or metadata calls per day still go through, but no functions. Playwright ships under Apache-2.0; the hosting bill is yours.`
+      note: `Signing up for a Microlink key, with no card, gives ${FREE_PLAN_REQUESTS_PER_DAY} requests per day, functions included; without a key, the same ${KEYLESS_REQUESTS_PER_DAY} screenshots, PDFs or metadata calls per day still go through, but no functions. Playwright ships under Apache-2.0; the hosting bill is yours.`
     }
   ],
   note: LAST_VERIFIED
@@ -273,8 +273,8 @@ export const COMPARISON = {
 
 export const PRICING_CAPTION = (
   <Text>
-    One price per 1,000 requests on every tier, with the browser, the proxy and
-    the cache included. Spend the quota on{' '}
+    One price per 1,000 requests on every Pro tier, with the browser, the proxy
+    and the cache included. Spend the quota on{' '}
     <Link href='/screenshot'>screenshots</Link>, <Link href='/pdf'>PDFs</Link>{' '}
     or scraping in whatever mix the month needs, and stop sizing workers for the
     busiest hour.
@@ -415,7 +415,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What are the rate limits?',
-    text: `Paid plans apply no throttling: run as many parallel requests as the monthly quota allows. The free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} requests at a time against ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, and ${KEYLESS_REQUESTS_PER_DAY} screenshot, PDF or metadata requests a day work with no key at all. Functions need the key.`,
+    text: `Paid plans apply no throttling: run as many parallel requests as the monthly quota allows. The free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} requests at a time against ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, and the same ${KEYLESS_REQUESTS_PER_DAY} screenshot, PDF or metadata requests a day work with no key at all. Functions need the key.`,
     answer: (
       <div>
         Paid plans apply no throttling: run as many parallel requests as the

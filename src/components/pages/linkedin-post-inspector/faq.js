@@ -1,10 +1,7 @@
 import React from 'react'
 import Faq from 'components/patterns/Faq/Faq'
 import { Link } from 'components/elements/Link'
-import {
-  FREE_PLAN_REQUESTS_PER_DAY,
-  KEYLESS_REQUESTS_PER_DAY
-} from 'helpers/free-tier'
+import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { LINKEDIN_HELP_URL, SHARING_DEBUGGER_PATH } from './shared'
 
 export const FAQ_ITEMS = [
@@ -83,12 +80,12 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is the LinkedIn Post Inspector free?',
-    text: `Yes. Each inspection is one Microlink API request: ${KEYLESS_REQUESTS_PER_DAY} per day without an account, ${FREE_PLAN_REQUESTS_PER_DAY} per day with a free one.`,
+    text: `Yes. Each inspection is one Microlink API request, ${FREE_PLAN_REQUESTS_PER_DAY} per day with or without a free account.`,
     answer: (
       <div>
-        Yes. Each inspection is one Microlink API request:{' '}
-        <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;per day</b> without an account,{' '}
-        <b>{FREE_PLAN_REQUESTS_PER_DAY}&nbsp;per day</b> with a free one.
+        Yes. Each inspection is one Microlink API request,{' '}
+        <b>{FREE_PLAN_REQUESTS_PER_DAY}&nbsp;per day</b> with or without a free
+        account.
       </div>
     )
   },

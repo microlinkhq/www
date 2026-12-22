@@ -1,4 +1,5 @@
 import { formatNumber } from './format-number'
+import { INDIA_REGION } from './region'
 
 const BASE_PLAN_PRICE = { EUR: 24, USD: 30 }
 
@@ -19,15 +20,29 @@ const createPlanFromMonthly = reqsPerMonthTotal => ({
 const createPlanFromDaily = reqsPerDay =>
   createPlanFromMonthly(reqsPerDay * MONTH_DAYS)
 
+const proPlan = (id, plan) => ({ id, name: 'Pro', ...plan })
+
 export const PLANS = [
-  { id: 'pro-1_625k-v4', ...createPlanFromMonthly(46000) },
-  { id: 'pro-3k-v4', ...createPlanFromDaily(3000) },
-  { id: 'pro-5k-v4', ...createPlanFromDaily(5000) },
-  { id: 'pro-10k-v4', ...createPlanFromDaily(10000) },
-  { id: 'pro-15k-v4', ...createPlanFromDaily(15000) }
+  proPlan('pro-1_625k-v4', createPlanFromMonthly(46000)),
+  proPlan('pro-3k-v4', createPlanFromDaily(3000)),
+  proPlan('pro-5k-v4', createPlanFromDaily(5000)),
+  proPlan('pro-10k-v4', createPlanFromDaily(10000)),
+  proPlan('pro-15k-v4', createPlanFromDaily(15000))
 ]
 
 export const DEFAULT_PLAN = PLANS[0]
+
+export const INDIA_PLAN = {
+  id: 'india-1k',
+  name: 'Starter',
+  reqsPerMonth: '1,000',
+  reqsPerMonthTotal: 1000,
+  reqsPerMonthPretty: '1K',
+  monthlyPrice: { USD: 4, EUR: 4 }
+}
+
+export const entryPlanFor = region =>
+  region === INDIA_REGION ? INDIA_PLAN : DEFAULT_PLAN
 
 const THOUSAND = 1000
 

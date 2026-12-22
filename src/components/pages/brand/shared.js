@@ -233,7 +233,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How much does a brand request cost?',
-    text: `A brand request counts as one request, like a screenshot, and adding a screenshot to it still counts as one. It works on every plan: the free endpoint answers ${KEYLESS_REQUESTS_PER_DAY} requests per day without a key, and a free API key gives ${FREE_PLAN_REQUESTS_PER_DAY} per day.`,
+    text: `A brand request counts as one request, like a screenshot, and adding a screenshot to it still counts as one. It works on every plan, and the free API key allows the same ${FREE_PLAN_REQUESTS_PER_DAY} requests per day as the free endpoint.`,
     answer: (
       <>
         <div>
@@ -241,10 +241,9 @@ export const FAQ_ITEMS = [
           screenshot to it still counts as one.
         </div>
         <div>
-          It works on every plan: the free endpoint answers{' '}
-          {KEYLESS_REQUESTS_PER_DAY} requests per day without a key, and a free
-          API key gives {FREE_PLAN_REQUESTS_PER_DAY} per day. See{' '}
-          <Link href='/pricing'>pricing</Link>.
+          It works on every plan, and the free API key allows the same{' '}
+          {FREE_PLAN_REQUESTS_PER_DAY} requests per day as the free endpoint.
+          See <Link href='/pricing'>pricing</Link>.
         </div>
       </>
     )

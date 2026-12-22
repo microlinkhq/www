@@ -253,7 +253,7 @@ export const COMPARISON = {
       href: '/pricing',
       microlink: `${FREE_PLAN_REQUESTS_PER_DAY}/day`,
       scraperapi: '1,000/month',
-      note: `The free Microlink API key renews ${FREE_PLAN_REQUESTS_PER_DAY} requests every day with no card and no expiry, and ${KEYLESS_REQUESTS_PER_DAY} a day need no key at all. ScraperAPI starts with a 7-day trial of 5,000 credits, then a free plan of 1,000 credits a month.`
+      note: `The free Microlink API key renews ${FREE_PLAN_REQUESTS_PER_DAY} requests every day with no card and no expiry, and the same ${KEYLESS_REQUESTS_PER_DAY} a day need no key at all. ScraperAPI starts with a 7-day trial of 5,000 credits, then a free plan of 1,000 credits a month.`
     },
     {
       feature: 'Asynchronous jobs',
@@ -433,7 +433,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What does the free tier include?',
-    text: `A free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day, no credit card. Screenshot, PDF, metadata, markdown, search, insights and the SDK are included, along with the edge cache, proxy and adblock. Unauthenticated calls get ${KEYLESS_REQUESTS_PER_DAY} a day with no signup at all. ScraperAPI starts with a 7-day trial of 5,000 credits, then a free plan of 1,000 credits a month.`
+    text: `A free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day, no credit card. Screenshot, PDF, metadata, markdown, search, insights and the SDK are included, along with the edge cache, proxy and adblock. Unauthenticated calls get the same ${KEYLESS_REQUESTS_PER_DAY} a day with no signup at all. ScraperAPI starts with a 7-day trial of 5,000 credits, then a free plan of 1,000 credits a month.`
   }
 ]
 

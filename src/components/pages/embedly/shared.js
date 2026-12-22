@@ -416,7 +416,7 @@ const HONESTY_ITEMS = [
   },
   {
     title: `Cards plan at $${CARDS_PRICE}/mo for low\u2011volume\u00a0sites`,
-    description: `If you only need the JS card widget on a publisher site and do not call the API server\u2011side, Embedly Cards at $${CARDS_PRICE}/month is a real entry point that Microlink does not match dollar\u2011for\u2011dollar. Microlink’s free tier (${FREE_PLAN_REQUESTS_PER_DAY} requests/day) covers most equivalent low-volume cases without a credit card, but the paid tier starts\u00a0at\u00a0$${MICROLINK_PLAN.price}.`
+    description: `If you only need the JS card widget on a publisher site and do not call the API server\u2011side, Embedly Cards at $${CARDS_PRICE}/month is a real entry point that Microlink does not match dollar\u2011for\u2011dollar. Microlink’s free tier (${FREE_PLAN_REQUESTS_PER_DAY} requests/day) covers a small test without a credit card, but the standard paid tier starts\u00a0at\u00a0$${MICROLINK_PLAN.price}.`
   },
   {
     title: 'Display API for on\u2011the\u2011fly image\u00a0optimization',

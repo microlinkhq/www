@@ -15,7 +15,8 @@ import Flex from 'components/elements/Flex'
 import { Link } from 'components/elements/Link'
 import LineBreak from 'components/elements/LineBreak'
 import Meta from 'components/elements/Meta/Meta'
-import { DEFAULT_PLAN, PLANS } from 'helpers/pro-plans'
+import { PLANS, entryPlanFor } from 'helpers/pro-plans'
+import { INDIA_REGION } from 'helpers/region'
 import Heading from 'components/elements/Heading'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
@@ -69,7 +70,7 @@ const FAQ_SCHEMA = {
       name: 'Is there really a free plan?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `Yes. The free plan is forever free, no credit card required. Sign up and you get an API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day and the same screenshot, PDF, metadata, markdown, search, insights and SDK capabilities used on Pro. It runs up to ${FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests, so it\u2019s ideal for prototypes, side-projects and evaluation. When you outgrow it, upgrade in a click.`
+        text: `Yes. The free plan is forever free, no credit card required. Sign up and you get an API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day and the same screenshot, PDF, metadata, markdown, search, insights and SDK capabilities used on Pro. It runs up to ${FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests, so it\u2019s for trying the API, prototypes and evaluation. When you outgrow it, upgrade in a click.`
       }
     },
     {
@@ -1316,8 +1317,8 @@ const Faqs = () => (
             </div>
             <div>
               It runs up to {FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests,
-              so it&apos;s ideal for prototypes, side-projects and evaluation.
-              When you outgrow it, upgrade in a click.
+              so it&apos;s for trying the API, prototypes and evaluation. When
+              you outgrow it, upgrade in a click.
             </div>
           </>
         )
@@ -1581,9 +1582,10 @@ const CtaNow = styled('span')`
 `
 
 const Cta = () => {
-  const [currency] = useCurrencyContext()
+  const [currency, region] = useCurrencyContext()
   const { symbol } = CURRENCIES[currency]
-  const startingPrice = formatPrice(DEFAULT_PLAN.monthlyPrice, currency)
+  const planLabel = region === INDIA_REGION ? 'Paid' : 'Pro'
+  const startingPrice = formatPrice(entryPlanFor(region).monthlyPrice, currency)
   return (
     <Container
       as='section'
@@ -1617,7 +1619,7 @@ const Cta = () => {
           <CtaNow>now</CtaNow>.
         </Subhead>
         <Caption forwardedAs='div' css={theme({ pt: [3, 3, 4, 4] })}>
-          Free forever plan, no credit card. Pro plans start at {symbol}
+          Free forever plan, no credit card. {planLabel} plans start at {symbol}
           {startingPrice}/month. Cancel anytime.
         </Caption>
         <Flex

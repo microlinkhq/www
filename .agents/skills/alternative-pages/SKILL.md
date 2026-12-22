@@ -37,7 +37,7 @@ Microlink numbers come from helpers. If you find a Microlink price, quota or cou
 | Edge node count | `src/helpers/cdn-edges.js` (`CDN_EDGES`) |
 | Benchmark ratios and durations | `benchmarkClaims` / `formatDuration` / `relativeSpeed` / `percentDifference` in `SpeedSection/claims.js` |
 
-Wording that must stay identical on every page: "No rate limit on paid plans"; a built-in rotating proxy on by default; free plan "25 requests/day, renews daily, no credit card" (from `FREE_PLAN_REQUESTS_PER_DAY`). Never claim volume discounts (only 10% annual), and never publish an enterprise price.
+Wording that must stay identical on every page: "No rate limit on paid plans"; a built-in rotating proxy on by default; free plan "5 requests/day, renews daily, no credit card" (from `FREE_PLAN_REQUESTS_PER_DAY`). Never claim volume discounts (only 10% annual), and never publish an enterprise price.
 
 ## Workflow: re-verify pricing
 

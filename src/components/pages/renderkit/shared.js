@@ -148,7 +148,7 @@ const WHY_SWITCH_ITEMS = [
           {FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit
           card
         </b>
-        , so a side project keeps working after the first&nbsp;fortnight.
+        , so your key keeps working after the first&nbsp;fortnight.
       </>
     )
   },

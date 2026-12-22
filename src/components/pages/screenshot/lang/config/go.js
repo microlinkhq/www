@@ -600,7 +600,7 @@ func main() {
           'Captures arrive clean: GDPR cookie banners, newsletter popups, and injected ads are removed before the shot.'
       },
       {
-        title: 'Generous Free Tier',
+        title: 'Free Tier',
         description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]

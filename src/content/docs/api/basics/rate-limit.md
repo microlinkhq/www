@@ -14,7 +14,7 @@ The API quota is the number of requests you can perform during a quantity of tim
 
 Your API quota depends on your plan:
 
-- **free**: unauthenticated {KEYLESS_REQUESTS_PER_DAY} <Label display='inline' children='reqs' suffix='/day' />, authenticated {FREE_PLAN_REQUESTS_PER_DAY} <Label display='inline' children='reqs' suffix='/day' />.
+- **free**: {FREE_PLAN_REQUESTS_PER_DAY} <Label display='inline' children='reqs' suffix='/day' />, authenticated or not.
 - **pro**: It's based on the plan associated with your [API Key](/docs/api/basics/authentication), starting from 46,000 <Label display='inline' children='reqs' suffix='/month' />.
 
 You can perform HTTP calls as long as you are under your API quota limit.

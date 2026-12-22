@@ -31,7 +31,7 @@ const FEATURES = [
     description: `Production-ready and built for scale, with a 99.9% uptime SLA on paid plans. Our record for a single customer is ${CAPACITY_REQUESTS_PER_MONTH} requests in one month.`
   },
   {
-    title: 'Generous Free Tier',
+    title: 'Free Tier',
     description:
       'Start capturing immediately. No setup fees, no credit card required, and pay-as-you-grow pricing that scales seamlessly as your infrastructure needs increase.'
   },

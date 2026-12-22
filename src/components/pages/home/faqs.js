@@ -45,7 +45,7 @@ export const getFaqQuestions = () => {
           </div>
           <div>
             It has limits to prevent abuse: burst rate, concurrency, and the
-            daily quota. Enough for small projects and low-volume usage.
+            daily quota. Enough to try the API before you pick a plan.
           </div>
         </>
       )

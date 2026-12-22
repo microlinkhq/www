@@ -444,7 +444,7 @@ run app`
           'Print stylesheets apply by default. Set mediaType to screen in the same query to keep the on-screen layout instead.'
       },
       {
-        title: 'Generous Free Tier',
+        title: 'Free Tier',
         description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]

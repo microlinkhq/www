@@ -1248,7 +1248,7 @@ const ProductInformation = () => (
 export const Head = () => (
   <Meta
     title='Bulk Website Screenshots'
-    description='Free bulk website screenshot tool. Paste up to 25 URLs, capture every page at once, and download all screenshots as a ZIP. No login required. Powered by Microlink screenshot API.'
+    description={`Free bulk website screenshot tool: ${KEYLESS_REQUESTS_PER_DAY} captures a day with no login, batches of up to 25 URLs on a paid plan, all downloaded as one ZIP.`}
     schemaType='SoftwareApplication'
     structured={[
       {
@@ -1256,8 +1256,7 @@ export const Head = () => (
         '@type': 'SoftwareApplication',
         '@id': 'https://microlink.io/tools/website-screenshot/bulk',
         name: 'Microlink Bulk Website Screenshot Tool',
-        description:
-          'Free bulk website screenshot tool. Paste up to 25 URLs, generate screenshots for every page at once, and download them all as a ZIP file. Built on Microlink screenshot API.',
+        description: `Free bulk website screenshot tool: ${KEYLESS_REQUESTS_PER_DAY} captures a day with no login, batches of up to 25 URLs on a paid plan, all downloaded as one ZIP file.`,
         url: 'https://microlink.io/tools/website-screenshot/bulk',
         applicationCategory: ['DeveloperApplication', 'DesignApplication'],
         keywords: [

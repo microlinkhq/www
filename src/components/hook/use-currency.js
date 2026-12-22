@@ -6,24 +6,34 @@ import React, {
   useState
 } from 'react'
 
-const detectCurrency = () => {
+import { regionFromTimeZone } from 'helpers/region'
+
+const browserTimeZone = () => {
   try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''
-    return tz.startsWith('Europe/') ? 'EUR' : 'USD'
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || ''
   } catch (_) {
-    return 'USD'
+    return ''
   }
 }
 
+const detectCurrency = () =>
+  browserTimeZone().startsWith('Europe/') ? 'EUR' : 'USD'
+
+export const detectRegion = () => regionFromTimeZone(browserTimeZone())
+
 const SSR_SAFE_DEFAULT = 'USD'
 
-const CurrencyContext = createContext([SSR_SAFE_DEFAULT])
+export const CurrencyContext = createContext([SSR_SAFE_DEFAULT])
 export const useCurrencyContext = () => useContext(CurrencyContext)
 
 export const CurrencyProvider = ({ children }) => {
   const [currency, setCurrency] = useState(SSR_SAFE_DEFAULT)
-  useEffect(() => setCurrency(detectCurrency()), [])
-  const value = useMemo(() => [currency], [currency])
+  const [region, setRegion] = useState(undefined)
+  useEffect(() => {
+    setCurrency(detectCurrency())
+    setRegion(detectRegion())
+  }, [])
+  const value = useMemo(() => [currency, region], [currency, region])
 
   return (
     <CurrencyContext.Provider value={value}>

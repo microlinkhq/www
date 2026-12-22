@@ -456,7 +456,7 @@ puts res.dig('data', 'markdown')`
           'embed=markdown returns the page as text/markdown. Pipe it straight into a file, a queue, or a prompt.'
       },
       {
-        title: 'Generous Free Tier',
+        title: 'Free Tier',
         description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]

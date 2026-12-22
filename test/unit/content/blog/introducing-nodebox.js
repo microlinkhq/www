@@ -25,8 +25,10 @@ const embedSources = () =>
 
 describe('introducing nodebox', () => {
   test('states the free account quota a reader runs an embed on', () => {
-    expect(post).toContain(
-      `${FREE_PLAN_REQUESTS_PER_DAY} runs per day, up to ${FREE_PLAN_CONCURRENT_REQUESTS} at a time.`
+    expect(post).toMatch(
+      new RegExp(
+        `(?<!\\d)${FREE_PLAN_REQUESTS_PER_DAY} runs per day, up to ${FREE_PLAN_CONCURRENT_REQUESTS} at a time\\.`
+      )
     )
     expect(post).not.toContain(
       `${KEYLESS_REQUESTS_PER_DAY} runs per day per IP address`
@@ -57,8 +59,10 @@ describe('introducing nodebox', () => {
   })
 
   test('states the free key quota and the entry paid plan', () => {
-    expect(post).toContain(
-      `${FREE_PLAN_REQUESTS_PER_DAY} runs per day on the free key`
+    expect(post).toMatch(
+      new RegExp(
+        `(?<!\\d)${FREE_PLAN_REQUESTS_PER_DAY} runs per day on the free key`
+      )
     )
     expect(post).toContain(
       `from $${DEFAULT_PLAN.monthlyPrice.USD} per month, ${DEFAULT_PLAN.reqsPerMonth} runs per month, {PRO_PLAN_FUNCTION_TIMEOUT_SECONDS}-second runs`
