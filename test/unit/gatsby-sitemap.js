@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest'
+import { describe, expect, test } from 'vitest'
 
 import config from '../../gatsby-config.js'
 
@@ -19,5 +19,104 @@ test('a sitemap url keeps the lastmod it was given', () => {
   expect(serialize({ path: '/pricing', lastmod })).toEqual({
     url: '/pricing',
     lastmod
+  })
+})
+
+const resolve = ({ pages = [], mdx = [], files = [] }) =>
+  sitemap.options.resolvePages({
+    allSitePage: { nodes: pages.map(path => ({ path })) },
+    allMdx: { edges: mdx.map(node => ({ node })) },
+    allFile: { nodes: files }
+  })
+
+const pageFile = ({
+  relativeDirectory = '',
+  name,
+  lastmod,
+  mtime = '2020-01-01'
+}) => ({
+  relativeDirectory,
+  name,
+  mtime,
+  fields: { lastmod }
+})
+
+describe('sitemap pages', () => {
+  test('dates a content page from its lastmod before its frontmatter date', () => {
+    const pages = resolve({
+      pages: ['/blog/a', '/blog/b', '/'],
+      mdx: [
+        {
+          fields: { slug: '/blog/a/', lastmod: '2026-01-02' },
+          frontmatter: { date: '2025-01-01' }
+        },
+        {
+          fields: { slug: '/blog/b/' },
+          frontmatter: { date: '2025-02-02' }
+        },
+        { fields: { slug: '/', lastmod: '2026-03-03' }, frontmatter: {} }
+      ]
+    })
+    expect(pages).toEqual([
+      { path: '/blog/a', lastmod: '2026-01-02' },
+      { path: '/blog/b', lastmod: '2025-02-02' },
+      { path: '/', lastmod: '2026-03-03' }
+    ])
+  })
+
+  test('dates a page from the file that declares it', () => {
+    const pages = resolve({
+      pages: ['/', '/pricing', '/tools', '/tools/embed', '/tools/embed/x'],
+      files: [
+        pageFile({ name: 'index', lastmod: 'root' }),
+        pageFile({ name: 'pricing', lastmod: 'pricing' }),
+        pageFile({ relativeDirectory: 'tools', name: 'index', lastmod: 'hub' }),
+        pageFile({ relativeDirectory: 'tools', name: 'embed', mtime: 'mtime' }),
+        pageFile({
+          relativeDirectory: 'tools\\embed',
+          name: 'x',
+          lastmod: 'windows'
+        })
+      ]
+    })
+    expect(pages.map(page => page.lastmod)).toEqual([
+      'root',
+      'pricing',
+      'hub',
+      'mtime',
+      'windows'
+    ])
+  })
+
+  test('prefers the content date over the page file date', () => {
+    const pages = resolve({
+      pages: ['/api'],
+      mdx: [{ fields: { slug: '/api/', lastmod: 'content' } }],
+      files: [pageFile({ name: 'api', lastmod: 'file' })]
+    })
+    expect(pages).toEqual([{ path: '/api', lastmod: 'content' }])
+  })
+
+  test('leaves a page nothing dates without lastmod', () => {
+    expect(resolve({ pages: ['/nowhere'] })).toEqual([
+      { path: '/nowhere', lastmod: null }
+    ])
+  })
+
+  test('leaves out embed provider pages that are not indexable', () => {
+    const pages = resolve({
+      pages: [
+        '/tools/embed-url',
+        '/tools/embed-url/youtube',
+        '/tools/embed-url/youtube/',
+        '/tools/embed-url/nope',
+        '/tools/embed-url/nope/'
+      ]
+    })
+    expect(pages.map(page => page.path)).toEqual([
+      '/tools/embed-url',
+      '/tools/embed-url/youtube',
+      '/tools/embed-url/youtube/'
+    ])
   })
 })
