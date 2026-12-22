@@ -482,9 +482,23 @@ Or, when Microlink's proxy cannot get past it either:
 
 The URL provided uses antibot protection we could not get past. Try again later.
 
+Or, when the request asks for media that only a residential proxy can read:
+
+The video of `https://www.youtube.com/watch?v=9P6rdqiybaw` can only be read through a residential proxy. Upgrade to a <ProBadge/> plan.
+
+The message says "audio" for an [audio](/docs/api/parameters/audio) request and "transcript" for a YouTube transcript.
+
 **Solution**
 
 Send the request with an [API key](/docs/api/basics/authentication), the free one included. Microlink can then retry the page's HTML through the [proxy](/docs/api/parameters/proxy). Some sites may still block it: then the second message comes back, and a later request can succeed.
+
+The media case happens on the free endpoint when a request asks for:
+
+- the [video](/docs/api/parameters/video) or [audio](/docs/api/parameters/audio) of a YouTube or Instagram page that blocks datacenter traffic.
+- the [video](/docs/api/parameters/video) of a TikTok video.
+- the transcript of a YouTube video, with [markdown](/docs/api/parameters/markdown) or [text](/docs/api/parameters/text) on a `watch`, `youtu.be`, `shorts`, or `embed` URL.
+
+Any API key, the free one included, on `pro.microlink.io` goes through the residential exit for them. A request that asks for none of these is not affected.
 
 ## ERATE
 

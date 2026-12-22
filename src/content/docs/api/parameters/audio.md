@@ -12,6 +12,8 @@ Default: <Type children='false'/>
 
 It enables audio source detection over the target [url](/docs/api/parameters/url).
 
+Audio that is only reachable through a residential proxy, such as a YouTube or Instagram page that blocks datacenter traffic, needs an [API key](/docs/api/basics/authentication), the free one included. Without one, the free endpoint answers [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded).
+
 <MultiCodeEditorInteractive 
   mqlCode={{ url: 'https://open.spotify.com/track/1W2919zs8SBCLTrOB1ftQT', audio: true }} 
 />
