@@ -19,7 +19,7 @@ The fastest successful extraction is a focused rule with no extra metadata and n
     url: 'https://example.com',
     data: {
       title: {
-        selector: 'h1',
+        selector: 'title',
         attr: 'text'
       }
     },
@@ -51,7 +51,7 @@ A recommended production setup for repeated extractions:
     url: 'https://example.com',
     data: {
       title: {
-        selector: 'h1',
+        selector: 'title',
         attr: 'text'
       }
     },

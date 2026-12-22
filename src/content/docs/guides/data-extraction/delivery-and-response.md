@@ -31,7 +31,7 @@ This is the most flexible response shape for applications:
     url: 'https://example.com',
     data: {
       title: {
-        selector: 'h1',
+        selector: 'title',
         attr: 'text'
       },
       description: {
@@ -55,13 +55,12 @@ If the response is still bigger than necessary, use `filter`:
     url: 'https://example.com',
     data: {
       title: {
-        selector: 'h1',
+        selector: 'title',
         attr: 'text'
       },
-      link: {
-        selector: 'a',
-        attr: 'href',
-        type: 'url'
+      description: {
+        selector: 'p',
+        attr: 'text'
       }
     },
     meta: false,
@@ -85,7 +84,7 @@ If one field already is your final response body, use `embed`:
     url: 'https://example.com',
     data: {
       title: {
-        selector: 'h1',
+        selector: 'title',
         attr: 'text'
       }
     },
@@ -105,7 +104,7 @@ Use dot notation when the field lives inside a nested object, such as `embed: 's
 You can call the API directly from a browser or HTTP client:
 
 ```bash
-https://api.microlink.io?url=https://example.com&data.title.selector=h1&data.title.attr=text&meta=false&embed=title
+https://api.microlink.io?url=https://example.com&data.title.selector=title&data.title.attr=text&meta=false&embed=title
 ```
 
 Use raw URLs when you want a shareable endpoint or need to plug Microlink directly into another service.

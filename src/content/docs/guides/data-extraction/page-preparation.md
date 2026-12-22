@@ -20,7 +20,7 @@ The biggest rendering decision is `prerender`:
     url: 'https://example.com',
     data: {
       title: {
-        selector: 'h1',
+        selector: 'title',
         attr: 'text'
       }
     },
@@ -136,7 +136,7 @@ Reach for these tools from simplest to most powerful:
 
 ## Use scripts, modules, and function only when needed
 
-If CSS and the basic interaction parameters are still not enough, you can inject JavaScript or run a full browser function:
+If CSS and the basic interaction parameters are still not enough, you can inject JavaScript or run a full browser function. `scripts`, `modules` and `function` need an [API key](/docs/api/basics/authentication), and the free one works:
 
 <MultiCodeEditorInteractive
   height={280}

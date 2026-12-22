@@ -19,7 +19,7 @@ The simplest rule targets one element and extracts one value:
     url: 'https://example.com',
     data: {
       title: {
-        selector: 'h1',
+        selector: 'title',
         attr: 'text'
       }
     },
@@ -85,7 +85,7 @@ When the page structure is not consistent, provide more than one rule in priorit
 <MultiCodeEditorInteractive
   height={280}
   mqlCode={{
-    url: 'https://example.com',
+    url: 'https://microlink.io',
     data: {
       title: [
         { selector: 'meta[property=\"og:title\"]', attr: 'content' },
@@ -115,10 +115,10 @@ For example, a link field usually needs both:
 <MultiCodeEditorInteractive
   height={230}
   mqlCode={{
-    url: 'https://example.com',
+    url: 'https://news.ycombinator.com',
     data: {
       link: {
-        selector: 'a',
+        selector: '.titleline > a',
         attr: 'href',
         type: 'url'
       }
@@ -192,15 +192,16 @@ For delivery options (`embed`, `filter`, caching, and private endpoint handling)
 
 ## Use evaluate for custom values
 
-If selectors are still not enough, `evaluate` can compute a field directly in the browser context:
+If selectors are still not enough, `evaluate` can compute a field directly in the browser context. It needs an [API key](/docs/api/basics/authentication), and the free one works:
 
 <MultiCodeEditorInteractive
   height={250}
   mqlCode={{
+    apiKey: 'YOUR_API_TOKEN',
     url: 'https://example.com',
     data: {
       summary: {
-        evaluate: "`${document.querySelector('h1')?.textContent.trim()}: ${document.querySelector('p')?.textContent.trim()}`",
+        evaluate: "`${document.title}: ${document.querySelector('p')?.textContent.trim()}`",
         type: 'string'
       }
     },

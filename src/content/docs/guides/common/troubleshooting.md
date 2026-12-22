@@ -55,6 +55,9 @@ These errors point directly to setup issues and apply to all workflows:
 | `EPROXY` | `proxy` used without an API key | Send an API key, the free one included |
 | `EFILENAME` | `filename` used without an API key | Send an API key, the free one included |
 | `EFUNCTION` | `function` used without an API key | Send an API key, the free one included |
+| `EEVALUATE` | `evaluate` in a `data` rule used without an API key | Send an API key, the free one included |
+| `ESCRIPTS` | `scripts` used without an API key | Send an API key, the free one included |
+| `EMODULES` | `modules` used without an API key | Send an API key, the free one included |
 | `ETTL` | `ttl` used without an API key | Send an API key, the free one included |
 | `ESTTL` | `staleTtl` used without an API key | Send an API key, the free one included |
 | `ERATE` | Rate limit reached | Wait for reset or upgrade |

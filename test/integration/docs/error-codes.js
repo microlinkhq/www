@@ -52,8 +52,11 @@ test('an animated screenshot past the free plan limit is raised on Pro', () => {
   const animated = read(
     'src/content/docs/api/parameters/screenshot/animated.md'
   )
-  expect(animated).toContain(
-    'On the free plan, a video that does not finish within {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds returns [EANIMATEDSCREENSHOT]'
+  const freePlanParagraph = animated
+    .split('\n\n')
+    .find(paragraph => paragraph.startsWith('On the free plan'))
+  expect(freePlanParagraph).toContain(
+    'A video that does not finish within {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds returns [EANIMATEDSCREENSHOT]'
   )
   expect(animated).not.toContain('free endpoint')
 })
@@ -119,5 +122,53 @@ test('a function without an API key is documented with the message the API sends
   expect(getErrorMeta('EFUNCTION')).toEqual({
     title: 'Functions need an API key',
     showRetry: false
+  })
+})
+
+const KEY_REQUIRED_CODES = [
+  {
+    code: 'EEVALUATE',
+    path: 'data.<name>.evaluate',
+    troubleshootingRow:
+      '| `EEVALUATE` | `evaluate` in a `data` rule used without an API key |',
+    title: 'Evaluate needs an API key'
+  },
+  {
+    code: 'ESCRIPTS',
+    path: 'scripts',
+    troubleshootingRow: '| `ESCRIPTS` | `scripts` used without an API key |',
+    title: 'Scripts need an API key'
+  },
+  {
+    code: 'EMODULES',
+    path: 'modules',
+    troubleshootingRow: '| `EMODULES` | `modules` used without an API key |',
+    title: 'Modules need an API key'
+  }
+]
+
+const openApiCodes = JSON.parse(read('static/openapi.json')).components.schemas
+  .Error.properties.code.enum
+
+KEY_REQUIRED_CODES.forEach(({ code, path, troubleshootingRow, title }) => {
+  test(`${code} is documented with the message the API sends`, () => {
+    const section = sectionOf(
+      'src/content/docs/api/basics/error-codes.md',
+      code
+    )
+    expect(documentedCodes).toContain(code)
+    expect(section).toContain(
+      `You need an API key for using \`${path}\` query parameter. The free one works: https://dashboard.microlink.io/signup`
+    )
+    expect(section).toContain('/docs/api/basics/authentication')
+    expect(
+      redirects.find(redirect => redirect.source === `/${code.toLowerCase()}`)
+        ?.destination
+    ).toBe(`/docs/api/basics/error-codes#${code.toLowerCase()}`)
+    expect(read('src/content/docs/guides/common/troubleshooting.md')).toContain(
+      troubleshootingRow
+    )
+    expect(openApiCodes).toContain(code)
+    expect(getErrorMeta(code)).toEqual({ title, showRetry: false })
   })
 })

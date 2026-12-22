@@ -42,12 +42,12 @@ export const CONTENT = {
       },
       {
         label: '2 · Scope to a part of the page',
-        sdk: "const nav = await microlink.links('https://example.com', {\n  selectorAll: 'nav a'\n})\n\nconst footer = await microlink.emails('https://example.com', {\n  selector: 'footer'\n})\n\nconst { hostname } = new URL('https://example.com')\nconst external = nav.filter(link => new URL(link).hostname !== hostname)",
+        sdk: "const nav = await microlink.links('https://microlink.io', {\n  selectorAll: 'nav a'\n})\n\nconst footer = await microlink.emails('https://microlink.io', {\n  selector: 'footer'\n})\n\nconst { hostname } = new URL('https://microlink.io')\nconst external = nav.filter(link => new URL(link).hostname !== hostname)",
         note: 'selectorAll narrows links to the navigation and selector narrows emails to the footer. Filtering by hostname on your side splits internal from external links.'
       },
       {
         label: '3 · Link text next to each URL',
-        sdk: "const { anchors } = await microlink.extract('https://example.com', {\n  anchors: {\n    selectorAll: 'main a',\n    attr: {\n      text: { selector: ':scope', attr: 'text' },\n      href: { selector: ':scope', attr: 'href', type: 'url' }\n    }\n  }\n})",
+        sdk: "const { anchors } = await microlink.extract('https://microlink.io', {\n  anchors: {\n    selectorAll: 'main a',\n    attr: {\n      text: { selector: ':scope', attr: 'text' },\n      href: { selector: ':scope', attr: 'href', type: 'url' }\n    }\n  }\n})",
         note: 'links returns URLs only. A nested [extract](/docs/sdk/methods/extract) rule turns each anchor into { text, href }; the :scope selector points both child rules at the anchor itself. That is what a link audit or a sitemap check usually needs.'
       }
     ],

@@ -104,7 +104,7 @@ export const EXAMPLES = {
       description: 'Reference page and a headless browser is navigated first.',
       snippet: sdkExample(`const { value } = await microlink.function(
   'https://example.com',
-  ({ page }) => page.$eval('h1', el => el.textContent)
+  ({ page }) => page.$eval('title', el => el.textContent)
 )
 // → 'Example Domain'`)
     },

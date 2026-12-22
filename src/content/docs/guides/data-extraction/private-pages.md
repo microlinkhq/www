@@ -20,7 +20,7 @@ This page shows the data-extraction-specific setup.
     url: 'https://example.com',
     data: {
       title: {
-        selector: 'h1',
+        selector: 'title',
         attr: 'text'
       }
     },

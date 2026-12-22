@@ -652,6 +652,18 @@
       "destination": "/docs/api/basics/error-codes#efunction"
     },
     {
+      "source": "/eevaluate",
+      "destination": "/docs/api/basics/error-codes#eevaluate"
+    },
+    {
+      "source": "/escripts",
+      "destination": "/docs/api/basics/error-codes#escripts"
+    },
+    {
+      "source": "/emodules",
+      "destination": "/docs/api/basics/error-codes#emodules"
+    },
+    {
       "source": "/efatal",
       "destination": "/docs/api/basics/error-codes#efatal"
     },

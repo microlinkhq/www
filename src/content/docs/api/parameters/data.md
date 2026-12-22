@@ -58,6 +58,8 @@ Each data rule accepts the following properties:
 | [type](/docs/sdk/methods/extract/type) | `string` | Data type for validation (`string`, `number`, `date`, `image`, `url`, etc.) |
 | [evaluate](/docs/sdk/methods/extract/evaluate) | `function` | JavaScript function to transform the extracted value |
 
+A rule with `evaluate` needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EEVALUATE](/docs/api/basics/error-codes#eevaluate) before anything runs.
+
 ## Extracting multiple fields
 
 You can extract multiple data fields in a single request:
@@ -120,7 +122,7 @@ Define [fallback rules](/docs/sdk/methods/extract#fallback-rules) to ensure data
 
 <MultiCodeEditorInteractive 
   mqlCode={{
-    url: 'https://example.com',
+    url: 'https://microlink.io',
     data: {
     title: [
       { selector: 'meta[property="og:title"]', attr: 'content' },

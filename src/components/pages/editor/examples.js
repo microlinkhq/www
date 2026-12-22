@@ -109,7 +109,7 @@ export const EXAMPLES = [
     files: filesFromEntry(
       toSdkSnippet({
         url: 'https://example.com',
-        fn: "({ page }) => page.$eval('h1', el => el.textContent)"
+        fn: "({ page }) => page.$eval('title', el => el.textContent)"
       })
     )
   },
@@ -194,7 +194,7 @@ export const EXAMPLES = [
     label: 'Get agent-ready page state',
     files: filesFromEntry(
       toSdkSnippet({
-        url: 'https://example.com',
+        url: 'https://news.ycombinator.com',
         fn: `({ page }) => page.$$eval(
   'a[href],button,input:not([type=hidden]),select,textarea,[role=button],[role=link]',
   elements => {
@@ -379,8 +379,8 @@ export default microlink.function('https://example.com', scrape)
 
 export const scrape = async ({ page }: FunctionArgs) => {
   const title = await page.title()
-  const heading = await page.$eval('h1', el => el.textContent)
-  return { title, heading }
+  const paragraph = await page.$eval('p', el => el.textContent)
+  return { title, paragraph }
 }
 `
     }

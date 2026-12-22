@@ -113,7 +113,7 @@ By default, the API also extracts normalized metadata. If you only need your cus
     url: 'https://example.com',
     data: {
       title: {
-        selector: 'h1',
+        selector: 'title',
         attr: 'text'
       }
     },
@@ -130,7 +130,7 @@ If you still need a few metadata fields, `meta` also accepts an object for selec
 You can call the API directly from your browser address bar or any HTTP client:
 
 ```bash
-https://api.microlink.io?url=https://example.com&data.title.selector=h1&data.title.attr=text&meta=false
+https://api.microlink.io?url=https://example.com&data.title.selector=title&data.title.attr=text&meta=false
 ```
 
 That returns JSON. To make the API URL return a single extracted field directly instead, use `embed=title` in [delivery and response shaping](/docs/guides/data-extraction/delivery-and-response).
@@ -149,7 +149,7 @@ To authenticate, pass your API key as the `x-api-key` header:
     url: 'https://example.com',
     data: {
       title: {
-        selector: 'h1',
+        selector: 'title',
         attr: 'text'
       }
     },

@@ -1,17 +1,17 @@
-import { execFileSync } from 'node:child_process'
-import fs from 'node:fs'
 import { describe, expect, test } from 'vitest'
 
-const MQL_OBJECT_OPENERS = [
-  { opener: 'mqlCode={{', depth: 2 },
-  { opener: 'mqlCode: {', depth: 1 },
-  { opener: 'mql: {', depth: 1 },
-  { opener: 'request: {', depth: 1 }
-]
+import {
+  DOCS,
+  SOURCES,
+  codeFences,
+  firstLine,
+  keylessExamples,
+  mqlObjects,
+  optionKey,
+  read
+} from '../utils/mql-examples'
 
-const CARRIES_KEY = /\bapiKey:|\bpro: true\b/
-
-const FUNCTION_KEY = /(?:^|[{,])\s*function:/
+const FUNCTION_KEY = optionKey('function')
 
 const KEYLESS_FUNCTION_CLAIMS = [
   /\bwith or without (?:an?|the) (?:free )?(?:API )?key\b/i,
@@ -74,75 +74,9 @@ const KEY_REQUIREMENT_STATEMENTS = {
     '[search](/docs/sdk/methods/search) and [function](/docs/sdk/methods/function) are the exceptions: they require an `apiKey`'
 }
 
-const trackedFiles = (...paths) =>
-  execFileSync('git', ['ls-files', '-z', '--', ...paths], { encoding: 'utf8' })
-    .split('\0')
-    .filter(Boolean)
-
-const DOCS = trackedFiles('src/content').filter(file => file.endsWith('.md'))
-const SOURCES = trackedFiles('src').filter(file =>
-  /\.(?:md|js|jsx)$/.test(file)
-)
-
-const read = file => fs.readFileSync(file, 'utf8')
-
-const closingBraceOf = (text, start, openDepth) => {
-  const templateDepths = []
-  let depth = openDepth
-  let quote = null
-  for (let index = start; index < text.length; index++) {
-    const char = text[index]
-    if (quote) {
-      if (char === '\\') index++
-      else if (quote === '`' && char === '$' && text[index + 1] === '{') {
-        templateDepths.push(depth++)
-        quote = null
-        index++
-      } else if (char === quote) quote = null
-      continue
-    }
-    if (char === '"' || char === "'" || char === '`') quote = char
-    else if (char === '{') depth++
-    else if (char === '}') {
-      depth--
-      if (depth === templateDepths.at(-1)) {
-        templateDepths.pop()
-        quote = '`'
-      } else if (depth === 0) return index
-    }
-  }
-  throw new Error(`unbalanced block at ${start}`)
-}
-
-const mqlObjects = text =>
-  MQL_OBJECT_OPENERS.flatMap(({ opener, depth }) => {
-    const blocks = []
-    for (
-      let from = text.indexOf(opener);
-      from !== -1;
-      from = text.indexOf(opener, from + 1)
-    ) {
-      const start = from + opener.length
-      const end = closingBraceOf(text, start, depth) - depth + 1
-      blocks.push(text.slice(start, end))
-    }
-    return blocks
-  })
-
-const firstLine = block => block.trim().split('\n')[0]
-
-const keylessFunctionExamples = () =>
-  SOURCES.flatMap(file =>
-    mqlObjects(read(file))
-      .filter(block => FUNCTION_KEY.test(block))
-      .filter(block => !CARRIES_KEY.test(block))
-      .map(block => `${file} → ${firstLine(block)}`)
-  )
-
 const keylessSnippetsRunningFunctions = () =>
   DOCS.flatMap(file =>
-    [...read(file).matchAll(/```[a-z]*\n([\s\S]*?)```/g)]
-      .map(([, code]) => code)
+    codeFences(read(file))
       .filter(
         code =>
           ((/microlink\.function\(/.test(code) &&
@@ -182,7 +116,7 @@ const keylessFunctionClaims = () =>
 
 describe('a function needs an API key', () => {
   test('every function example object carries an apiKey', () => {
-    expect(keylessFunctionExamples()).toEqual([])
+    expect(keylessExamples('function')).toEqual([])
   })
 
   test('no snippet runs a function without an apiKey', () => {

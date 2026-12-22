@@ -56,9 +56,10 @@ export const CONTENT = {
             embed: 'markdown',
             modules:
               "document.querySelectorAll('.share, .newsletter, .related').forEach(node => node.remove())"
-          }
+          },
+          pro: true
         },
-        note: 'modules runs JavaScript in the page before the conversion, so the removed nodes never reach the Markdown, and embed=markdown returns the result directly as text/markdown. The [page preparation guide](/docs/guides/data-extraction/page-preparation) covers click, scroll and styles for pages that need more.'
+        note: 'modules runs JavaScript in the page before the conversion, so the removed nodes never reach the Markdown, and embed=markdown returns the result directly as text/markdown. It needs an API key, and the free one works. The [page preparation guide](/docs/guides/data-extraction/page-preparation) covers click, scroll and styles for pages that need more.'
       }
     ],
     params: [
@@ -141,7 +142,7 @@ export const CONTENT = {
     {
       question: 'Can I remove elements inside the scoped Markdown content?',
       answer:
-        'Yes. Inject a small script with modules that removes the nodes, for example share buttons or newsletter forms, before the conversion runs. If the content itself is rendered by JavaScript, combine it with the waits described in [Markdown from JavaScript-rendered pages](/use-cases/website-to-markdown/javascript-rendered-pages).'
+        'Yes. Inject a small script with modules that removes the nodes, for example share buttons or newsletter forms, before the conversion runs. It needs an API key, and the free one works. If the content itself is rendered by JavaScript, combine it with the waits described in [Markdown from JavaScript-rendered pages](/use-cases/website-to-markdown/javascript-rendered-pages).'
     }
   ],
   cta: {

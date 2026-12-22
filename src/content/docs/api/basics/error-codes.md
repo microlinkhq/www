@@ -146,6 +146,36 @@ You need an API key for using `function` query parameter. The free one works: ht
 
 Send the request with an [API key](/docs/api/basics/authentication) to [pro.microlink.io](/docs/api/basics/endpoint). The [free one](https://dashboard.microlink.io/signup) works, with no card.
 
+## EEVALUATE
+
+**Message**
+
+You need an API key for using `data.<name>.evaluate` query parameter. The free one works: https://dashboard.microlink.io/signup
+
+**Solution**
+
+Send the request with an [API key](/docs/api/basics/authentication) to [pro.microlink.io](/docs/api/basics/endpoint). The [free one](https://dashboard.microlink.io/signup) works, with no card.
+
+## ESCRIPTS
+
+**Message**
+
+You need an API key for using `scripts` query parameter. The free one works: https://dashboard.microlink.io/signup
+
+**Solution**
+
+Send the request with an [API key](/docs/api/basics/authentication) to [pro.microlink.io](/docs/api/basics/endpoint). The [free one](https://dashboard.microlink.io/signup) works, with no card. The same applies to `scripts` nested in `screenshot`, `pdf` and the other options.
+
+## EMODULES
+
+**Message**
+
+You need an API key for using `modules` query parameter. The free one works: https://dashboard.microlink.io/signup
+
+**Solution**
+
+Send the request with an [API key](/docs/api/basics/authentication) to [pro.microlink.io](/docs/api/basics/endpoint). The [free one](https://dashboard.microlink.io/signup) works, with no card.
+
 ## EFATALCLIENT
 
 **Message**

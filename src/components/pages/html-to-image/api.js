@@ -8,6 +8,7 @@ import ArrowLink from 'components/patterns/ArrowLink'
 import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
 
 export const API_EXAMPLE = {
+  apiKey: 'YOUR_API_TOKEN',
   url: 'https://example.com/?title=Hello%20from%20the%20URL',
   scripts:
     "document.body.innerHTML = '<h1 style=\"font: 72px system-ui\"></h1>'; document.querySelector('h1').textContent = new URLSearchParams(location.search).get('title')",
