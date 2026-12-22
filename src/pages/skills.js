@@ -21,7 +21,7 @@ import CategoryNav from 'components/pages/skills/CategoryNav'
 import CategorySection from 'components/pages/skills/CategorySection'
 import { groupedSkills } from 'components/pages/skills/catalog'
 
-const REQUEST_SKILL_URL = 'https://github.com/microlinkhq/skills/issues/new'
+const REQUEST_SKILL_URL = `${SKILLS_REPO_URL}/issues/new`
 const SKILLS_PAGE_DESCRIPTION =
   'Browse reusable AI agent automation skills with installation commands, usage triggers, and implementation guides.'
 const INSTALL_COMMAND_EXAMPLE = `npx skills add ${SKILLS_REPO_URL} --skill <skill-slug>`
