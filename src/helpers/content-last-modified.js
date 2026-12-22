@@ -1,7 +1,7 @@
-import { toIsoDate } from './to-date.js'
+import { toDate } from './to-date.js'
 
 export const contentLastModified = (node, lastModifiedDate) => {
-  const modified = toIsoDate(node.frontmatter?.modified)
+  const modified = toDate(node.frontmatter?.modified)?.toISOString()
   if (modified) return modified
   return lastModifiedDate(node.internal.contentFilePath)
 }

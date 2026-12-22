@@ -133,7 +133,7 @@ exports.onPostBuild = async ({ graphql, reporter }) => {
 exports.onCreateNode = async ({ node, getNode, actions }) => {
   const { createNodeField } = actions
   if (node.internal.type === 'File') {
-    const lastmod = (await getStampedDate(node.absolutePath)) || node.mtime
+    const lastmod = getStampedDate(node.absolutePath) || node.mtime
 
     if (lastmod) {
       createNodeField({

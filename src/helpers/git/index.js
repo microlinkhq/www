@@ -1,21 +1,21 @@
 /* global process */
 
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+
 const TIMESTAMPS_FILENAME = 'git-timestamps-modified.json'
 
 let cachedTimestamps = null
 let didLoadTimestamps = false
 
-const loadTimestamps = async () => {
+const loadTimestamps = () => {
   if (didLoadTimestamps) {
     return cachedTimestamps
   }
 
   try {
-    const { readFile } = await import('node:fs/promises')
-    const path = await import('node:path')
     const timestampsPath = path.join(process.cwd(), 'data', TIMESTAMPS_FILENAME)
-    const contents = await readFile(timestampsPath, 'utf8')
-    cachedTimestamps = JSON.parse(contents)
+    cachedTimestamps = JSON.parse(readFileSync(timestampsPath, 'utf8'))
   } catch (error) {
     if (error.code !== 'ENOENT') {
       throw error
@@ -39,28 +39,19 @@ const parseGitTimestamp = (value, filepath) => {
   return parsedDate.toISOString()
 }
 
-const toRepositoryPath = async filepath => {
-  const path = await import('node:path')
-  return path.isAbsolute(filepath)
-    ? path.relative(process.cwd(), filepath)
-    : filepath
-}
+const toRepositoryPath = filepath =>
+  path.isAbsolute(filepath) ? path.relative(process.cwd(), filepath) : filepath
 
-export const getStampedDate = async filepath => {
-  const [timestamps, repositoryPath] = await Promise.all([
-    loadTimestamps(),
-    toRepositoryPath(filepath)
-  ])
-  return timestamps?.[repositoryPath]
-}
+export const getStampedDate = filepath =>
+  loadTimestamps()?.[toRepositoryPath(filepath)]
 
 export const getLastModifiedDate = async filepath => {
-  const stamped = await getStampedDate(filepath)
+  const stamped = getStampedDate(filepath)
   if (stamped) return parseGitTimestamp(stamped, filepath)
 
   const { default: $ } = await import('tinyspawn')
   const { stdout: value } = await $(
-    `git log --max-count=1 --format=%cI -- ${await toRepositoryPath(filepath)}`
+    `git log --max-count=1 --format=%cI -- ${toRepositoryPath(filepath)}`
   )
 
   if (!value) {
