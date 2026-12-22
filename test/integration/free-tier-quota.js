@@ -221,6 +221,21 @@ describe('free tier quota', () => {
     expect(overstatedFreePlanClaims()).toEqual([])
   })
 
+  test('the overstatement guard reads each claim it was written for', () => {
+    const flagged = text =>
+      OVERSTATED_FREE_PLAN.some(pattern => text.match(pattern))
+    expect(
+      [
+        'Generous Free Tier',
+        'A free API key is enough to prototype workflows',
+        'Enough for small projects and low-volume usage.',
+        'usable in production from day one',
+        'a one-off batch of up to 25 URLs'
+      ].filter(text => !flagged(text))
+    ).toEqual([])
+    expect(flagged('a more generous free plan than ApiFlash?')).toBe(false)
+  })
+
   test('copy reads the quota from helpers/free-tier instead of hardcoding it', () => {
     expect(hardcodedQuotas()).toEqual([])
   })

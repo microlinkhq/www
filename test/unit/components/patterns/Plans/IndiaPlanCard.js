@@ -33,6 +33,7 @@ describe('pricing page plans', () => {
       'Pro',
       'Business &amp; Enterprise'
     ])
+    expect(markup).toContain('id="plan-tab-india"')
     const card = textOf(starterCard(markup))
     expect(card).toContain('$ 4 /month')
     expect(card).toContain('1,000 requests per month')

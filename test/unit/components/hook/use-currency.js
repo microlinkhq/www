@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { act } from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import {
@@ -6,6 +6,7 @@ import {
   detectRegion,
   useCurrencyContext
 } from '../../../../src/components/hook/use-currency'
+import { createHeadlessRoot } from '../../../utils/headless-root'
 import { renderMarkup } from '../../../utils/render-markup'
 
 const inTimeZone = timeZone =>
@@ -18,7 +19,29 @@ const Probe = () => {
   return <span>{`${currency}:${region ?? 'none'}`}</span>
 }
 
-afterEach(() => vi.restoreAllMocks())
+const valueAfterMount = async timeZone => {
+  inTimeZone(timeZone)
+  const seen = []
+  const Record = () => {
+    seen.push(useCurrencyContext().join(':'))
+    return null
+  }
+  const root = createHeadlessRoot()
+  await act(async () =>
+    root.render(
+      <CurrencyProvider>
+        <Record />
+      </CurrencyProvider>
+    )
+  )
+  await act(async () => root.unmount())
+  return seen.at(-1)
+}
+
+afterEach(() => {
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
 
 describe('detectRegion', () => {
   test.each([
@@ -52,5 +75,15 @@ describe('CurrencyProvider on the server', () => {
 
   test('the context default has no region either', () => {
     expect(renderMarkup(<Probe />)).toBe('<span>USD:none</span>')
+  })
+})
+
+describe('CurrencyProvider in the browser', () => {
+  test.each([
+    ['Asia/Kolkata', 'USD:IN'],
+    ['Europe/Madrid', 'EUR:'],
+    ['America/New_York', 'USD:']
+  ])('%s reads %s', async (timeZone, value) => {
+    expect(await valueAfterMount(timeZone)).toBe(value)
   })
 })
