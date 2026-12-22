@@ -97,11 +97,11 @@ import {
   downloadFile
 } from 'components/pages/screenshot'
 import { SettingsSection } from 'components/pages/screenshot/tool/settings'
-import { AdvancedOptions } from 'components/pages/pdf/tool/bulk/advanced-options'
+import { AdvancedOptions } from 'components/pages/pdf/tool/advanced-options'
 import { createHistoryEntry } from 'components/pages/pdf/tool/bulk/history-entry'
-import { OptionsGroup } from 'components/pages/pdf/tool/bulk/options-group'
+import { OptionsGroup } from 'components/pages/pdf/tool/options-group'
 import { PdfPreview } from 'components/pages/pdf/tool/bulk/pdf-preview'
-import { getRequestOptions } from 'components/pages/pdf/tool/bulk/request-options'
+import { getRequestOptions } from 'components/pages/pdf/tool/request-options'
 import { usePdfBatch } from 'components/pages/pdf/tool/bulk/use-pdf-batch'
 import { ExtensionPricing } from 'components/pages/pdf/tool/extension-pricing'
 import { PdfHowItWorks } from 'components/pages/pdf/tool/how-it-works'
@@ -428,7 +428,11 @@ const OptionsPanel = ({
           isExpanded={showAdvanced}
           onToggle={() => setShowAdvanced(prev => !prev)}
         >
-          <AdvancedOptions options={options} setOptions={setOptions} />
+          <AdvancedOptions
+            id='pdf-batch-advanced-options'
+            options={options}
+            setOptions={setOptions}
+          />
         </OptionsGroup>
       </PanelRibbonLayout>
 

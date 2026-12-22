@@ -24,6 +24,9 @@ vi.mock('components/hook/use-local-storage', async importOriginal => {
   const { importLocalStorageHook } = await import('../../../utils/tool-page')
   return importLocalStorageHook(importOriginal)
 })
+vi.mock('components/hook/use-query-state', () => ({
+  useQueryState: () => [globalThis.__query, () => {}]
+}))
 vi.mock('helpers/gtag', () => ({
   trackEvent: (...args) => globalThis.__trackEvent(...args)
 }))
@@ -377,6 +380,10 @@ describe.each(TOOLS)('$name', tool => {
     await typeUrl(value)
     await generate()
   }
+  const expectRequest = (url, options) =>
+    expect(JSON.stringify(globalThis.__request.mock.calls)).toBe(
+      JSON.stringify([[url, options]])
+    )
   const paintPreview = async () => {
     const [loading] = page.all(
       node => page.props(node).onLoad || page.props(node).onLoadedData
@@ -391,6 +398,7 @@ describe.each(TOOLS)('$name', tool => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'], now: NOW })
     storage.clear()
+    vi.stubGlobal('__query', {})
     vi.stubGlobal('__trackEvent', vi.fn())
     vi.stubGlobal(
       '__request',
@@ -407,9 +415,7 @@ describe.each(TOOLS)('$name', tool => {
   test('asks for the typed page with the default options', async () => {
     await mount()
     await submit(' example.com ')
-    expect(globalThis.__request.mock.calls).toEqual([
-      ['https://example.com', tool.request]
-    ])
+    expectRequest('https://example.com', tool.request)
     expect(globalThis.__trackEvent.mock.calls).toEqual([tool.event])
     expect(urlField()).toBe('https://example.com')
   })
@@ -488,9 +494,7 @@ describe.each(TOOLS)('$name', tool => {
     expect(globalThis.__request).not.toHaveBeenCalled()
 
     await generate()
-    expect(globalThis.__request.mock.calls).toEqual([
-      ['https://old.example', tool.savedRequest]
-    ])
+    expectRequest('https://old.example', tool.savedRequest)
     expect(history()[0].settings).toEqual({
       url: 'https://old.example',
       ...tool.saved
@@ -523,9 +527,7 @@ describe.each(TOOLS)('$name', tool => {
     await mount()
     await page.click(thumbnailOf('old'))
     await generate()
-    expect(globalThis.__request.mock.calls).toEqual([
-      ['https://old.example', tool.legacyRequest]
-    ])
+    expectRequest('https://old.example', tool.legacyRequest)
     expect(history()[0].settings).toEqual({
       url: 'https://old.example',
       ...tool.legacySettings
@@ -562,6 +564,13 @@ describe.each(TOOLS)('$name', tool => {
     ])
     expect(page.text()).not.toContain(tool.failure)
     expect(history()).toHaveLength(1)
+  })
+
+  test('?state= shows its error before any request', async () => {
+    vi.stubGlobal('__query', { state: 'ETIMEOUT' })
+    await mount()
+    expect(page.text()).toContain('Request timed out')
+    expect(globalThis.__request).not.toHaveBeenCalled()
   })
 
   test('a response without the asset is not saved', async () => {

@@ -9,9 +9,9 @@ import Tooltip from 'components/patterns/Tooltip/Tooltip'
 
 import { OptionLabel } from 'components/pages/screenshot'
 
-export const AdvancedOptions = ({ options, setOptions }) => (
+export const AdvancedOptions = ({ id, options, setOptions }) => (
   <Box
-    id='pdf-batch-advanced-options'
+    id={id}
     css={theme({
       pt: 1,
       display: 'grid',

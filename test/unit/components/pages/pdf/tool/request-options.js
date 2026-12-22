@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { getRequestOptions } from '../../../../../../../src/components/pages/pdf/tool/bulk/request-options'
+import { getRequestOptions } from '../../../../../../src/components/pages/pdf/tool/request-options'
 
 const OPTIONS = {
   format: 'A4',

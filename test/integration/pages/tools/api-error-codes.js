@@ -2,7 +2,13 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
-const TOOLS = path.join(process.cwd(), 'src/pages/tools')
+const SRC = path.join(process.cwd(), 'src')
+const TOOL_FOLDERS = [
+  'pages/tools',
+  'components/patterns/Tools',
+  'components/pages/screenshot',
+  'components/pages/pdf/tool'
+]
 const OVERRIDES_API_STATUS = /\berr(or)?\.(statusCode|code)\s*=(?!=)/
 
 const toolFiles = dir =>
@@ -12,12 +18,13 @@ const toolFiles = dir =>
     return entry.name.endsWith('.js') ? [full] : []
   })
 
-describe('tool pages', () => {
-  test.each(toolFiles(TOOLS).map(file => path.relative(TOOLS, file)))(
-    '%s reports the error code the API returned',
-    file => {
-      const source = fs.readFileSync(path.join(TOOLS, file), 'utf8')
-      expect(source).not.toMatch(OVERRIDES_API_STATUS)
-    }
-  )
+const TOOL_FILES = TOOL_FOLDERS.flatMap(folder =>
+  toolFiles(path.join(SRC, folder))
+).map(file => path.relative(SRC, file))
+
+describe('tools', () => {
+  test.each(TOOL_FILES)('%s reports the error code the API returned', file => {
+    const source = fs.readFileSync(path.join(SRC, file), 'utf8')
+    expect(source).not.toMatch(OVERRIDES_API_STATUS)
+  })
 })

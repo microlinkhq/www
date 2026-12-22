@@ -6,12 +6,7 @@ const read = path =>
 
 const REQUEST_ERROR_TOOLS = [
   'src/components/pages/embed-url/EmbedTool.js',
-  'src/pages/tools/url-to-markdown.js',
-  'src/pages/tools/website-screenshot/animated.js',
-  'src/pages/tools/website-screenshot/full-page.js',
-  'src/pages/tools/website-screenshot/index.js',
-  'src/pages/tools/website-screenshot/mobile.js',
-  'src/pages/tools/website-to-pdf/index.js'
+  'src/pages/tools/url-to-markdown.js'
 ]
 
 const BULK_TOOLS = [

@@ -1,6 +1,5 @@
-import { trackEvent } from 'helpers/gtag'
 import { borders, colors, layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
-import React, { useState, useCallback, useEffect } from 'react'
+import React, { useCallback, useState } from 'react'
 import {
   Camera,
   Crosshair,
@@ -11,10 +10,7 @@ import {
   SquareX,
   Zap
 } from 'lucide-react'
-import isUrl from 'is-url-http/lightweight'
-import prependHttp from 'prepend-http'
 import styled from 'styled-components'
-import microlink from 'helpers/microlink'
 
 import Box from 'components/elements/Box'
 import Caps from 'components/elements/Caps'
@@ -37,36 +33,30 @@ import Faq from 'components/patterns/Faq/Faq'
 import toPlainText from 'components/patterns/Faq/to-plain-text'
 import Layout from 'components/patterns/Layout'
 
-import { useLocalStorage } from 'components/hook/use-local-storage'
-import { normalizeApiError } from 'helpers/api-error'
 import { CDN_EDGES } from 'helpers/cdn-edges'
-import {
-  extractNerdStats,
-  buildSdkQuery
-} from 'components/patterns/NerdStats/NerdStats'
 
 import {
   PanelSection,
   OptionLabel,
-  GenerateButton,
   IconCircle,
   UseCaseCard,
-  ToolLayout,
   OptionsPanelOuter,
   PreviewOuter,
-  PanelRibbonLayout,
-  StickyGenerateWrapper,
   LAYOUT_PIVOT,
-  MAX_HISTORY_ITEMS,
-  HISTORY_MAX_AGE_MS,
   FORMAT_OPTIONS,
-  DEFAULT_THUMB_SIZE,
-  DEFAULT_THUMB_QUALITY,
   ScreenshotHistory,
   PreviewDisplay,
-  createThumbnail,
   ApiDocsCard
 } from 'components/pages/screenshot'
+import { GeneratePanel } from 'components/patterns/Tools/capture/GeneratePanel'
+import { ToolSection } from 'components/patterns/Tools/capture/ToolSection'
+import { useCaptureTool } from 'components/patterns/Tools/capture/use-capture-tool'
+import { FULL_PAGE_CAPTURE } from 'components/pages/screenshot/tool/captures/full-page'
+import {
+  DEVICES,
+  DEVICE_OPTIONS,
+  getViewportWidth
+} from 'components/pages/screenshot/tool/viewport/devices'
 import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
 import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
@@ -81,24 +71,10 @@ import {
   SCREENSHOT_CACHING_ANSWER
 } from 'components/pages/screenshot/tool/faq-answers'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { useForcedError } from 'components/hook/use-forced-error'
 
 /* ─── Page-specific Constants ────────────────────────────── */
 
-const DEVICES = {
-  desktop: { width: 1920, height: 1080 },
-  tablet: { width: 768, height: 1024 },
-  mobile: { width: 393, height: 852 }
-}
-
-const SCREENSHOT_HISTORY_KEY = 'screenshot-history/full-page'
 const MAX_SCREENSHOT_PREVIEW_HEIGHT = 542
-
-const DEVICE_OPTIONS = [
-  { value: 'desktop', label: 'Desktop' },
-  { value: 'tablet', label: 'Tablet' },
-  { value: 'mobile', label: 'Mobile' }
-]
 
 const FEATURES_LIST = [
   {
@@ -228,37 +204,9 @@ const FullPagePreviewOuter = styled(PreviewOuter)`
 
 /* ─── Options Panel ────────────────────────────────────── */
 
-const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
-  const [urlError, setUrlError] = useState('')
+const OptionsPanel = props => {
+  const { options, setOptions } = props
   const [viewportError, setViewportError] = useState('')
-
-  const handleUrlChange = useCallback(
-    e => {
-      const val = e.target.value
-      setOptions(prev => ({ ...prev, url: val }))
-      if (urlError) setUrlError('')
-    },
-    [setOptions, urlError]
-  )
-
-  const normalizeUrl = useCallback(rawUrl => {
-    const trimmed = rawUrl.trim()
-    if (!trimmed) return ''
-    return prependHttp(trimmed)
-  }, [])
-
-  const handleSubmit = useCallback(() => {
-    const url = normalizeUrl(options.url)
-    if (!url || !isUrl(url)) {
-      setUrlError('Please enter a valid URL (e.g., example.com)')
-      return
-    }
-
-    setOptions(prev => ({ ...prev, url }))
-    setUrlError('')
-    setViewportError('')
-    onSubmit(url)
-  }, [options.url, onSubmit, normalizeUrl, setOptions])
 
   const handleDeviceChange = useCallback(
     val => {
@@ -275,367 +223,101 @@ const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
   )
 
   return (
-    <Box
-      css={theme({
-        p: [3, 4],
-        border: 1,
-        borderColor: 'black10',
-        borderRadius: 3
-      })}
+    <GeneratePanel
+      {...props}
+      id='ws-url'
+      example='metascraper.js.org'
+      generateLabel='Generate screenshot'
     >
-      {/* ── Primary Input ───────────────────── */}
       <PanelSection>
-        <Input
-          label='Website URL'
-          id='ws-url'
-          autoFocus
-          type='url'
-          inputMode='url'
-          autoComplete='url'
-          example='metascraper.js.org'
-          value={options.url}
-          onChange={handleUrlChange}
-          onKeyDown={e => {
-            if (e.key === 'Enter') {
-              if (isLoading) {
-                e.preventDefault()
-                return
-              }
+        <Box css={theme({ pb: '12px' })}>
+          <OptionLabel as='span'>Device</OptionLabel>
+          <SegmentedControl
+            name='Device'
+            options={DEVICE_OPTIONS}
+            value={options.device}
+            onChange={handleDeviceChange}
+          />
+        </Box>
 
-              e.preventDefault()
-              handleSubmit()
-            }
-          }}
-          css={theme({ width: '100%', fontSize: '18px' })}
-          aria-describedby={urlError ? 'ws-url-error' : undefined}
-          aria-invalid={!!urlError}
-        />
-        {urlError && (
-          <Text
-            id='ws-url-error'
-            role='alert'
-            css={theme({ color: 'fullscreen', fontSize: 0, pt: 1 })}
-          >
-            {urlError}
-          </Text>
-        )}
+        <Box css={theme({ pb: '12px' })}>
+          <Flex css={theme({ alignItems: 'center', pt: 2 })}>
+            <Box css={{ flex: 1, maxWidth: '140px' }}>
+              <Input
+                label='Width (px)'
+                id='ws-width'
+                type='number'
+                inputMode='numeric'
+                example='1920'
+                value={options.customWidth}
+                onChange={e => {
+                  setOptions(prev => ({
+                    ...prev,
+                    customWidth: e.target.value,
+                    device: 'custom'
+                  }))
+                  if (viewportError) setViewportError('')
+                }}
+                css={theme({ width: '100%', fontSize: 1 })}
+              />
+            </Box>
+          </Flex>
+          {viewportError && (
+            <Text
+              role='alert'
+              css={theme({ color: 'fullscreen', fontSize: 0, pt: 1 })}
+            >
+              {viewportError}
+            </Text>
+          )}
+        </Box>
       </PanelSection>
-
-      {/* ── Settings Groups (Ribbon on tablet) ── */}
-      <PanelRibbonLayout>
-        {/* ── Display Settings ────────────────── */}
-        <PanelSection>
-          <Box css={theme({ pb: '12px' })}>
-            <OptionLabel as='span'>Device</OptionLabel>
-            <SegmentedControl
-              name='Device'
-              options={DEVICE_OPTIONS}
-              value={options.device}
-              onChange={handleDeviceChange}
-            />
-          </Box>
-
-          <Box css={theme({ pb: '12px' })}>
-            <Flex css={theme({ alignItems: 'center', pt: 2 })}>
-              <Box css={{ flex: 1, maxWidth: '140px' }}>
-                <Input
-                  label='Width (px)'
-                  id='ws-width'
-                  type='number'
-                  inputMode='numeric'
-                  example='1920'
-                  value={options.customWidth}
-                  onChange={e => {
-                    setOptions(prev => ({
-                      ...prev,
-                      customWidth: e.target.value,
-                      device: 'custom'
-                    }))
-                    if (viewportError) setViewportError('')
-                  }}
-                  css={theme({ width: '100%', fontSize: 1 })}
-                />
-              </Box>
-            </Flex>
-            {viewportError && (
-              <Text
-                role='alert'
-                css={theme({ color: 'fullscreen', fontSize: 0, pt: 1 })}
-              >
-                {viewportError}
-              </Text>
-            )}
-          </Box>
-        </PanelSection>
-
-        {/* ── Output Settings ─────────────────── */}
-        <PanelSection>
-          <Box>
-            <OptionLabel as='span'>Format</OptionLabel>
-            <SegmentedControl
-              name='Format'
-              options={FORMAT_OPTIONS}
-              value={options.type}
-              onChange={val => setOptions(prev => ({ ...prev, type: val }))}
-            />
-          </Box>
-        </PanelSection>
-
-        {/* ── Advanced ────────────────────────── */}
-        <SettingsSection
-          title='Advanced'
-          settings={SCREENSHOT_SETTINGS}
-          options={options}
-          setOptions={setOptions}
-        />
-      </PanelRibbonLayout>
-
-      {/* ── Generate ────────────────────────── */}
-      <StickyGenerateWrapper css={{ textAlign: 'center', marginTop: '10px' }}>
-        <GenerateButton
-          type='button'
-          onClick={handleSubmit}
-          loading={isLoading}
-        >
-          Generate screenshot
-        </GenerateButton>
-      </StickyGenerateWrapper>
-    </Box>
+      <PanelSection>
+        <Box>
+          <OptionLabel as='span'>Format</OptionLabel>
+          <SegmentedControl
+            name='Format'
+            options={FORMAT_OPTIONS}
+            value={options.type}
+            onChange={val => setOptions(prev => ({ ...prev, type: val }))}
+          />
+        </Box>
+      </PanelSection>
+      <SettingsSection
+        title='Advanced'
+        settings={SCREENSHOT_SETTINGS}
+        options={options}
+        setOptions={setOptions}
+      />
+    </GeneratePanel>
   )
 }
 
 /* ─── Main Tool Section ────────────────────────────────── */
 
 const ScreenshotTool = () => {
-  const [options, setOptions] = useState({
-    url: '',
-    type: 'png',
-    fullPage: false,
-    adblock: true,
-    cache: true,
-    device: 'desktop',
-    customWidth: '1920'
-  })
-
-  const [isLoading, setIsLoading] = useState(false)
-  const [data, setData] = useState(null)
-  const [requestError, setError] = useState(null)
-  const error = useForcedError(requestError)
-  const [lastUrl, setLastUrl] = useState('')
-  const [nerdStats, setNerdStats] = useState(null)
-  const [mqlQuery, setMqlQuery] = useState(null)
-  const [responseData, setResponseData] = useState(null)
-  const [showNerdStats, setShowNerdStats] = useState(false)
-  const [requestedViewport, setRequestedViewport] = useState({
-    width: 1920,
-    height: 1080
-  })
-
-  const [history, setHistory] = useLocalStorage(SCREENSHOT_HISTORY_KEY, [])
-  const [activeHistoryId, setActiveHistoryId] = useState(null)
-  const [historyReady, setHistoryReady] = useState(false)
-
-  useEffect(() => {
-    setHistory(prev => {
-      if (!Array.isArray(prev)) return []
-      const now = Date.now()
-      const cleaned = prev.filter(
-        entry => now - entry.createdAt < HISTORY_MAX_AGE_MS
-      )
-      return cleaned.length !== prev.length ? cleaned : prev
-    })
-    setHistoryReady(true)
-  }, [setHistory])
-
-  const handleSubmit = useCallback(
-    async url => {
-      trackEvent('screenshot generate', { variant: 'full-page' })
-      const viewport = {
-        width: Number(options.customWidth) || 1920
-      }
-
-      setRequestedViewport(viewport)
-      setIsLoading(true)
-      setError(null)
-      setData(null)
-      setShowNerdStats(false)
-      setLastUrl(url)
-
-      try {
-        const mqlOpts = {
-          meta: false,
-          screenshot: {
-            type: options.type,
-            fullPage: true
-          },
-          viewport,
-          adblock: options.adblock,
-          force: !options.cache
-        }
-
-        const queryStr = buildSdkQuery(url, mqlOpts)
-        setMqlQuery(queryStr)
-
-        let response = null
-        let headerStats = null
-        try {
-          response = await microlink.request(url, mqlOpts)
-          setData(response.data)
-          headerStats = extractNerdStats(response.response?.headers)
-          setNerdStats(headerStats)
-          setResponseData(
-            JSON.stringify(
-              { status: response.status, data: response.data },
-              null,
-              2
-            )
-          )
-        } catch (err) {
-          setError(
-            normalizeApiError.fromMql(err, 'Failed to capture screenshot.')
-          )
-        }
-
-        if (response?.data?.screenshot) {
-          const entryId = String(Date.now())
-          const thumbnail = await createThumbnail(
-            response.data.screenshot.url,
-            DEFAULT_THUMB_SIZE,
-            DEFAULT_THUMB_QUALITY
-          )
-          setHistory(prev => {
-            const items = Array.isArray(prev) ? prev : []
-            return [
-              {
-                id: entryId,
-                createdAt: Date.now(),
-                screenshot: response.data.screenshot,
-                thumbnail,
-                nerdStats: headerStats,
-                mqlQuery: queryStr,
-                responseData: JSON.stringify(
-                  { status: response.status, data: response.data },
-                  null,
-                  2
-                ),
-                settings: {
-                  url,
-                  type: options.type,
-                  fullPage: options.fullPage,
-                  device: options.device,
-                  customWidth: options.customWidth,
-                  adblock: options.adblock,
-                  cache: options.cache
-                }
-              },
-              ...items
-            ].slice(0, MAX_HISTORY_ITEMS)
-          })
-          setActiveHistoryId(entryId)
-        }
-      } catch (err) {
-        setError(
-          normalizeApiError.fromMql(err, 'Failed to capture screenshot.')
-        )
-      } finally {
-        setIsLoading(false)
-      }
-    },
-    [options, setHistory]
-  )
-
-  const handleHistorySelect = useCallback(entry => {
-    const { settings, screenshot } = entry
-    setOptions({
-      url: settings.url,
-      type: settings.type,
-      fullPage: settings.fullPage,
-      device: settings.device,
-      customWidth: settings.customWidth,
-      adblock: settings.adblock !== undefined ? settings.adblock : true,
-      cache: settings.cache !== undefined ? settings.cache : true
-    })
-    setData({ screenshot })
-    setLastUrl(settings.url)
-    setNerdStats(entry.nerdStats || null)
-    setMqlQuery(entry.mqlQuery || null)
-    setResponseData(entry.responseData || null)
-    setRequestedViewport({
-      width: Number(settings.customWidth) || 1920
-    })
-    setError(null)
-    setActiveHistoryId(entry.id)
-  }, [])
-
-  const handleHistoryDelete = useCallback(
-    id => {
-      setHistory(prev => {
-        const items = Array.isArray(prev) ? prev : []
-        return items.filter(entry => entry.id !== id)
-      })
-      setActiveHistoryId(prev => (prev === id ? null : prev))
-    },
-    [setHistory]
-  )
-
-  const handleRetry = useCallback(() => {
-    if (lastUrl) handleSubmit(lastUrl)
-  }, [lastUrl, handleSubmit])
+  const { panel, requested, preview, history } =
+    useCaptureTool(FULL_PAGE_CAPTURE)
 
   return (
-    <Container
-      as='section'
-      id='tool'
-      css={theme({
-        px: ['16px', '25px'],
-        maxWidth: ['100%', layout.normal, '1460px', '1460px'],
-        py: SECTION_VERTICAL_SPACING
-      })}
-    >
-      <ToolLayout>
-        <FullPageOptionsPanelOuter>
-          <OptionsPanel
-            options={options}
-            setOptions={setOptions}
-            onSubmit={handleSubmit}
-            isLoading={isLoading}
-          />
-        </FullPageOptionsPanelOuter>
+    <ToolSection history={<ScreenshotHistory {...history} />}>
+      <FullPageOptionsPanelOuter>
+        <OptionsPanel {...panel} />
+      </FullPageOptionsPanelOuter>
 
-        <FullPagePreviewOuter>
-          <PreviewDisplay
-            signupSource='website-screenshot-full-page'
-            data={data}
-            isLoading={isLoading}
-            error={error}
-            onRetry={handleRetry}
-            url={lastUrl}
-            viewportWidth={requestedViewport.width}
-            viewportHeight={requestedViewport.height}
-            nerdStats={nerdStats}
-            mqlQuery={mqlQuery}
-            responseData={responseData}
-            showNerdStats={showNerdStats}
-            onToggleNerdStats={() => setShowNerdStats(prev => !prev)}
-            trackingVariant='full-page'
-            maxPreviewHeight={MAX_SCREENSHOT_PREVIEW_HEIGHT}
-            loadingText='Capturing full webpage screenshot'
-            emptyText='Enter a URL and click Generate Screenshot'
-            emptySubtext='Your full page screenshot will appear here'
-          />
-        </FullPagePreviewOuter>
-      </ToolLayout>
-
-      {historyReady && (
-        <ScreenshotHistory
-          entries={Array.isArray(history) ? history : []}
-          activeId={activeHistoryId}
-          onSelect={handleHistorySelect}
-          onDelete={handleHistoryDelete}
-          disabled={isLoading}
+      <FullPagePreviewOuter>
+        <PreviewDisplay
+          {...preview}
+          signupSource='website-screenshot-full-page'
+          viewportWidth={getViewportWidth(requested)}
+          trackingVariant='full-page'
+          maxPreviewHeight={MAX_SCREENSHOT_PREVIEW_HEIGHT}
+          loadingText='Capturing full webpage screenshot'
+          emptyText='Enter a URL and click Generate Screenshot'
+          emptySubtext='Your full page screenshot will appear here'
         />
-      )}
-    </Container>
+      </FullPagePreviewOuter>
+    </ToolSection>
   )
 }
 

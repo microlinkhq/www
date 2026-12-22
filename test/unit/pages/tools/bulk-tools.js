@@ -182,8 +182,8 @@ describe.each(TOOLS)('$name', tool => {
   test('requests every URL in order, then downloads them as one ZIP', async () => {
     await mount()
     await submit(URLS)
-    expect(globalThis.__request.mock.calls).toEqual(
-      URLS.map(url => [url, tool.request])
+    expect(JSON.stringify(globalThis.__request.mock.calls)).toBe(
+      JSON.stringify(URLS.map(url => [url, tool.request]))
     )
     expect(globalThis.__trackEvent.mock.calls).toEqual([tool.event])
     expect(globalThis.__downloadZip.mock.calls).toEqual([
@@ -316,4 +316,99 @@ test('?error=rate-limit shows a sample of rate limited results in the PDF tool',
   expect(page.button('Generate more PDFs')).toBeUndefined()
   await page.unmount()
   vi.unstubAllGlobals()
+})
+
+describe('reopened entries', () => {
+  let page
+
+  const seed = (key, entries) => storage.setItem(key, JSON.stringify(entries))
+  const open = (entity, id) =>
+    page.click(page.byLabel(`Load ${entity} of https://${id}.example`))
+
+  beforeEach(() => {
+    storage.clear()
+    vi.stubGlobal('__trackEvent', vi.fn())
+    vi.stubGlobal(
+      '__request',
+      vi.fn(async () => ({ status: 'success', data: { title: 'x' } }))
+    )
+  })
+
+  afterEach(async () => {
+    await page.unmount()
+    vi.unstubAllGlobals()
+  })
+
+  test('a screenshot shows its saved stats, and the panel stays open for the next one', async () => {
+    const entry = (id, nerdStats) => ({
+      id,
+      createdAt: Date.now(),
+      screenshot: { url: `https://cdn.example/${id}.png` },
+      nerdStats,
+      settings: { url: `https://${id}.example` }
+    })
+    seed('screenshot-history/bulk', [
+      entry('a', { 'x-cache-status': 'HIT' }),
+      entry('b', { 'x-cache-status': 'BYPASS' })
+    ])
+    page = await mountToolPage(BulkScreenshotPage)
+    const paint = () =>
+      page.fire(page.all(node => page.props(node).onLoad)[0], 'onLoad')
+    await open('screenshot', 'a')
+    await paint()
+    await page.click(page.byLabel('Show stats for nerds'))
+    expect(page.text()).toContain('HIT')
+    await open('screenshot', 'b')
+    await paint()
+    expect(page.text()).toContain('BYPASS')
+
+    await page.type(page.byId('ws-urls'), 'https://a.example')
+    await page.click(page.button('Generate'))
+    expect(page.text()).toContain('No screenshot returned')
+    await open('screenshot', 'a')
+    await paint()
+    expect(page.text()).not.toContain('HIT')
+  })
+
+  test('a PDF brings back its options for the next batch', async () => {
+    seed('pdf-history/bulk', [
+      {
+        id: 'a',
+        createdAt: Date.now(),
+        pdf: { url: 'https://cdn.example/a.pdf' },
+        settings: {
+          url: 'https://a.example',
+          format: 'Letter',
+          landscape: true,
+          pageFrom: '2',
+          cache: false
+        }
+      }
+    ])
+    page = await mountToolPage(BulkPdfPage)
+    await page.type(page.byId('pdf-urls'), 'https://b.example')
+    await open('PDF', 'a')
+    expect(page.text()).toContain('PDF preview of https://cdn.example/a.pdf')
+    await page.click(page.button('Generate'))
+    expect(globalThis.__request.mock.calls).toEqual([
+      [
+        'https://b.example',
+        {
+          meta: false,
+          pdf: {
+            format: 'Letter',
+            landscape: true,
+            scale: 0.6,
+            margin: '10px',
+            pageRanges: '2-'
+          },
+          screenshot: true,
+          adblock: true,
+          force: true,
+          mediaType: 'screen'
+        }
+      ]
+    ])
+    expect(page.text()).toContain('No PDF returned')
+  })
 })

@@ -1,6 +1,5 @@
 /* global ResizeObserver */
 
-import { trackEvent } from 'helpers/gtag'
 import {
   borders,
   colors,
@@ -11,15 +10,11 @@ import {
 } from 'theme'
 import React, { useState, useCallback, useEffect, useRef } from 'react'
 import { Download, Globe, Settings, Film } from 'lucide-react'
-import isUrl from 'is-url-http/lightweight'
-import prependHttp from 'prepend-http'
 import styled from 'styled-components'
 import get from 'dlv'
-import microlink from 'helpers/microlink'
 
 import Box from 'components/elements/Box'
 import Choose from 'components/elements/Choose'
-import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Input from 'components/elements/Input/Input'
 import { Link } from 'components/elements/Link'
@@ -32,32 +27,31 @@ import Faq from 'components/patterns/Faq/Faq'
 import Layout from 'components/patterns/Layout'
 
 import { useClipboard } from 'components/hook/use-clipboard'
-import { useLocalStorage } from 'components/hook/use-local-storage'
-import { normalizeApiError } from 'helpers/api-error'
-import {
-  extractNerdStats,
-  buildSdkQuery
-} from 'components/patterns/NerdStats/NerdStats'
 
 import {
   PanelSection,
   OptionLabel,
-  GenerateButton,
   PreviewCanvas,
   FadeIn,
-  ToolLayout,
   OptionsPanelOuter,
   PreviewOuter,
-  PanelRibbonLayout,
-  StickyGenerateWrapper,
   ApiDocsCard,
   PreviewEmptyState,
   ScreenshotHistory,
-  createThumbnail,
-  LAYOUT_PIVOT,
-  MAX_HISTORY_ITEMS,
-  HISTORY_MAX_AGE_MS
+  LAYOUT_PIVOT
 } from 'components/pages/screenshot'
+import { GeneratePanel } from 'components/patterns/Tools/capture/GeneratePanel'
+import { ToolSection } from 'components/patterns/Tools/capture/ToolSection'
+import { useCaptureTool } from 'components/patterns/Tools/capture/use-capture-tool'
+import {
+  ANIMATED_CAPTURE,
+  ANIMATED_DEVICES,
+  DEFAULT_DURATION_S,
+  MAX_DURATION_S,
+  MIN_DURATION_S,
+  getAnimatedDevice
+} from 'components/pages/screenshot/tool/captures/animated'
+import { DEVICE_OPTIONS } from 'components/pages/screenshot/tool/viewport/devices'
 import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 import { PreviewErrorState } from 'components/pages/screenshot/preview-display-states'
 import { LoadingPreview } from 'components/pages/screenshot/tool/animated/loading-preview'
@@ -69,7 +63,6 @@ import { ReasonsToUse } from 'components/pages/screenshot/tool/reasons-to-use'
 import { SettingsSection } from 'components/pages/screenshot/tool/settings'
 import { UseCases } from 'components/pages/screenshot/tool/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { useForcedError } from 'components/hook/use-forced-error'
 
 /* ─── Animated-specific layout extensions (min-height 550px) ─── */
 
@@ -87,24 +80,7 @@ const AnimatedPreviewOuter = styled(PreviewOuter)`
 
 /* ─── Constants ────────────────────────────────────────── */
 
-const DEVICES = {
-  desktop: { apiName: 'Macbook Pro 13', width: 1440, height: 900 },
-  tablet: { apiName: 'iPad', width: 768, height: 1024 },
-  mobile: { apiName: 'iPhone 13 Pro Max', width: 428, height: 926 }
-}
-
-const SCREENSHOT_HISTORY_KEY = 'screenshot-history/animated'
 const MAX_SCREENSHOT_PREVIEW_HEIGHT = 750
-
-const MIN_DURATION_S = 2
-const MAX_DURATION_S = 10
-const DEFAULT_DURATION_S = 5
-
-const DEVICE_OPTIONS = [
-  { value: 'desktop', label: 'Desktop' },
-  { value: 'tablet', label: 'Tablet' },
-  { value: 'mobile', label: 'Mobile' }
-]
 
 const ANIMATED_SETTINGS = [
   {
@@ -230,39 +206,12 @@ const REASON_TO_USE = [
 
 /* ─── Options Panel ────────────────────────────────────── */
 
-const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
-  const [urlError, setUrlError] = useState('')
-
-  const handleUrlChange = useCallback(
-    e => {
-      const val = e.target.value
-      setOptions(prev => ({ ...prev, url: val }))
-      if (urlError) setUrlError('')
-    },
-    [setOptions, urlError]
-  )
-
-  const normalizeUrl = useCallback(rawUrl => {
-    const trimmed = rawUrl.trim()
-    if (!trimmed) return ''
-    return prependHttp(trimmed)
-  }, [])
-
-  const handleSubmit = useCallback(() => {
-    const url = normalizeUrl(options.url)
-    if (!url || !isUrl(url)) {
-      setUrlError('Please enter a valid URL (e.g., example.com)')
-      return
-    }
-
-    setOptions(prev => ({ ...prev, url }))
-    setUrlError('')
-    onSubmit(url)
-  }, [options.url, onSubmit, normalizeUrl, setOptions])
+const OptionsPanel = props => {
+  const { options, setOptions } = props
 
   const handleDeviceChange = useCallback(
     val => {
-      if (DEVICES[val]) {
+      if (ANIMATED_DEVICES[val]) {
         setOptions(prev => ({ ...prev, device: val }))
       }
     },
@@ -270,138 +219,80 @@ const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
   )
 
   return (
-    <Box
-      css={theme({
-        p: [3, 4],
-        border: 1,
-        borderColor: 'black10',
-        borderRadius: 3
-      })}
+    <GeneratePanel
+      {...props}
+      id='ws-url'
+      example='unavatar.io'
+      generateLabel='Generate video'
     >
-      {/* ── Primary Input ───────────────────── */}
       <PanelSection>
-        <Input
-          label='Website URL'
-          id='ws-url'
-          autoFocus
-          type='url'
-          inputMode='url'
-          autoComplete='url'
-          example='unavatar.io'
-          value={options.url}
-          onChange={handleUrlChange}
-          onKeyDown={e => {
-            if (e.key === 'Enter') {
-              if (isLoading) {
-                e.preventDefault()
-                return
-              }
-              e.preventDefault()
-              handleSubmit()
-            }
-          }}
-          css={theme({ width: '100%', fontSize: '18px' })}
-          aria-describedby={urlError ? 'ws-url-error' : undefined}
-          aria-invalid={!!urlError}
+        <OptionLabel as='span'>Device</OptionLabel>
+        <SegmentedControl
+          name='Device'
+          options={DEVICE_OPTIONS}
+          value={options.device}
+          onChange={handleDeviceChange}
         />
-        {urlError && (
-          <Text
-            id='ws-url-error'
-            role='alert'
-            css={theme({ color: 'fullscreen', fontSize: 0, pt: 1 })}
-          >
-            {urlError}
-          </Text>
-        )}
       </PanelSection>
-
-      {/* ── Settings Groups (Ribbon on tablet) ── */}
-      <PanelRibbonLayout>
-        {/* ── Display Settings ────────────────── */}
-        <PanelSection>
-          <OptionLabel as='span'>Device</OptionLabel>
-          <SegmentedControl
-            name='Device'
-            options={DEVICE_OPTIONS}
-            value={options.device}
-            onChange={handleDeviceChange}
-          />
-        </PanelSection>
-
-        {/* ── Duration ────────────────────────── */}
-        <PanelSection>
-          <OptionLabel as='span'>Animation duration</OptionLabel>
-          <Flex
-            css={{ alignItems: 'center', gap: space[2], marginTop: space[2] }}
-          >
-            <Box css={{ flex: 1 }}>
-              <input
-                id='ws-duration'
-                type='range'
-                min={MIN_DURATION_S}
-                max={MAX_DURATION_S}
-                step={1}
-                value={Number(options.duration) || DEFAULT_DURATION_S}
-                onChange={e =>
-                  setOptions(prev => ({ ...prev, duration: e.target.value }))}
-                aria-label='Animation duration in seconds'
-                style={{ width: '100%', accentColor: colors.link }}
-              />
-            </Box>
-            <Input
-              label='Seconds'
-              id='ws-duration-input'
-              type='number'
-              inputMode='numeric'
+      <PanelSection>
+        <OptionLabel as='span'>Animation duration</OptionLabel>
+        <Flex
+          css={{ alignItems: 'center', gap: space[2], marginTop: space[2] }}
+        >
+          <Box css={{ flex: 1 }}>
+            <input
+              id='ws-duration'
+              type='range'
               min={MIN_DURATION_S}
               max={MAX_DURATION_S}
               step={1}
-              example={String(DEFAULT_DURATION_S)}
-              value={options.duration}
-              onChange={e => {
-                const raw = e.target.value
-                setOptions(prev => ({ ...prev, duration: raw }))
-              }}
-              onBlur={() => {
-                const n = Number(options.duration)
-                if (!n || n < MIN_DURATION_S) {
-                  setOptions(prev => ({
-                    ...prev,
-                    duration: String(MIN_DURATION_S)
-                  }))
-                } else if (n > MAX_DURATION_S) {
-                  setOptions(prev => ({
-                    ...prev,
-                    duration: String(MAX_DURATION_S)
-                  }))
-                }
-              }}
-              labelCss={{ width: '76px', flexShrink: 0 }}
-              css={theme({ width: '100%', fontSize: 1 })}
+              value={Number(options.duration) || DEFAULT_DURATION_S}
+              onChange={e =>
+                setOptions(prev => ({ ...prev, duration: e.target.value }))}
+              aria-label='Animation duration in seconds'
+              style={{ width: '100%', accentColor: colors.link }}
             />
-          </Flex>
-        </PanelSection>
-
-        {/* ── Advanced ────────────────────────── */}
-        <SettingsSection
-          title='Advanced'
-          settings={ANIMATED_SETTINGS}
-          options={options}
-          setOptions={setOptions}
-        />
-      </PanelRibbonLayout>
-
-      {/* ── Generate ────────────────────────── */}
-      <StickyGenerateWrapper css={{ textAlign: 'center', marginTop: '10px' }}>
-        <GenerateButton
-          type='button'
-          onClick={handleSubmit}
-          loading={isLoading}
-        >
-          Generate video
-        </GenerateButton>
-      </StickyGenerateWrapper>
-    </Box>
+          </Box>
+          <Input
+            label='Seconds'
+            id='ws-duration-input'
+            type='number'
+            inputMode='numeric'
+            min={MIN_DURATION_S}
+            max={MAX_DURATION_S}
+            step={1}
+            example={String(DEFAULT_DURATION_S)}
+            value={options.duration}
+            onChange={e => {
+              const raw = e.target.value
+              setOptions(prev => ({ ...prev, duration: raw }))
+            }}
+            onBlur={() => {
+              const n = Number(options.duration)
+              if (!n || n < MIN_DURATION_S) {
+                setOptions(prev => ({
+                  ...prev,
+                  duration: String(MIN_DURATION_S)
+                }))
+              } else if (n > MAX_DURATION_S) {
+                setOptions(prev => ({
+                  ...prev,
+                  duration: String(MAX_DURATION_S)
+                }))
+              }
+            }}
+            labelCss={{ width: '76px', flexShrink: 0 }}
+            css={theme({ width: '100%', fontSize: 1 })}
+          />
+        </Flex>
+      </PanelSection>
+      <SettingsSection
+        title='Advanced'
+        settings={ANIMATED_SETTINGS}
+        options={options}
+        setOptions={setOptions}
+      />
+    </GeneratePanel>
   )
 }
 
@@ -554,239 +445,35 @@ const PreviewDisplay = ({
 
 /* ─── Main Tool Section ────────────────────────────────── */
 
+const getRecordingThumbnail = entry => entry.thumbnail || entry.previewImage
+
 const AnimatedScreenshotTool = () => {
-  const [options, setOptions] = useState({
-    url: '',
-    adblock: true,
-    cache: true,
-    device: 'desktop',
-    duration: String(DEFAULT_DURATION_S)
-  })
-
-  const [isLoading, setIsLoading] = useState(false)
-  const [data, setData] = useState(null)
-  const [requestError, setError] = useState(null)
-  const error = useForcedError(requestError)
-  const [lastUrl, setLastUrl] = useState('')
-  const [nerdStats, setNerdStats] = useState(null)
-  const [mqlQuery, setMqlQuery] = useState(null)
-  const [responseData, setResponseData] = useState(null)
-  const [showNerdStats, setShowNerdStats] = useState(false)
-  const [requestedViewport, setRequestedViewport] = useState({
-    width: DEVICES.desktop.width,
-    height: DEVICES.desktop.height
-  })
-
-  const [history, setHistory] = useLocalStorage(SCREENSHOT_HISTORY_KEY, [])
-  const [activeHistoryId, setActiveHistoryId] = useState(null)
-  const [historyReady, setHistoryReady] = useState(false)
-
-  useEffect(() => {
-    setHistory(prev => {
-      if (!Array.isArray(prev)) return []
-      const now = Date.now()
-      const cleaned = prev.filter(
-        entry => now - entry.createdAt < HISTORY_MAX_AGE_MS
-      )
-      return cleaned.length !== prev.length ? cleaned : prev
-    })
-    setHistoryReady(true)
-  }, [setHistory])
-
-  const handleSubmit = useCallback(
-    async url => {
-      trackEvent('screenshot generate', { variant: 'animated' })
-      const deviceDef = DEVICES[options.device] || DEVICES.desktop
-      setRequestedViewport({ width: deviceDef.width, height: deviceDef.height })
-      setIsLoading(true)
-      setError(null)
-      setData(null)
-      setShowNerdStats(false)
-      setLastUrl(url)
-
-      try {
-        const durationS = Math.min(
-          Math.max(
-            Number(options.duration) || DEFAULT_DURATION_S,
-            MIN_DURATION_S
-          ),
-          MAX_DURATION_S
-        )
-
-        const mqlOpts = {
-          meta: false,
-          screenshot: {
-            animated: {
-              duration: durationS * 1000
-            }
-          },
-          device: deviceDef.apiName,
-          adblock: options.adblock,
-          force: !options.cache
-        }
-
-        const queryStr = buildSdkQuery(url, mqlOpts)
-        setMqlQuery(queryStr)
-
-        let response = null
-        let headerStats = null
-        try {
-          response = await microlink.request(url, mqlOpts)
-          setData(response.data)
-          headerStats = extractNerdStats(response.response?.headers)
-          setNerdStats(headerStats)
-          setResponseData(
-            JSON.stringify(
-              { status: response.status, data: response.data },
-              null,
-              2
-            )
-          )
-        } catch (err) {
-          setError(
-            normalizeApiError.fromMql(
-              err,
-              'Failed to capture animated screenshot.'
-            )
-          )
-        }
-
-        if (response?.data?.screenshot) {
-          const entryId = String(Date.now())
-          const previewImage = response.data.screenshot.url
-          const thumbnail = await createThumbnail(previewImage)
-          setHistory(prev => {
-            const items = Array.isArray(prev) ? prev : []
-            return [
-              {
-                id: entryId,
-                createdAt: Date.now(),
-                screenshot: response.data.screenshot,
-                previewImage,
-                thumbnail,
-                nerdStats: headerStats,
-                mqlQuery: queryStr,
-                responseData: JSON.stringify(
-                  { status: response.status, data: response.data },
-                  null,
-                  2
-                ),
-                settings: {
-                  url,
-                  device: options.device,
-                  duration: options.duration,
-                  adblock: options.adblock,
-                  cache: options.cache
-                }
-              },
-              ...items
-            ].slice(0, MAX_HISTORY_ITEMS)
-          })
-          setActiveHistoryId(entryId)
-        }
-      } catch (err) {
-        setError(
-          normalizeApiError.fromMql(
-            err,
-            'Failed to capture animated screenshot.'
-          )
-        )
-      } finally {
-        setIsLoading(false)
-      }
-    },
-    [options, setHistory]
-  )
-
-  const handleHistorySelect = useCallback(entry => {
-    const { settings, screenshot } = entry
-    const deviceKey = settings.device || 'desktop'
-    const deviceDef = DEVICES[deviceKey] || DEVICES.desktop
-    setOptions({
-      url: settings.url,
-      adblock: settings.adblock !== undefined ? settings.adblock : true,
-      cache: settings.cache !== undefined ? settings.cache : true,
-      device: deviceKey,
-      duration: settings.duration || String(DEFAULT_DURATION_S)
-    })
-    setData({ screenshot })
-    setLastUrl(settings.url)
-    setNerdStats(entry.nerdStats || null)
-    setMqlQuery(entry.mqlQuery || null)
-    setResponseData(entry.responseData || null)
-    setRequestedViewport({
-      width: deviceDef.width,
-      height: deviceDef.height
-    })
-    setError(null)
-    setActiveHistoryId(entry.id)
-  }, [])
-
-  const handleHistoryDelete = useCallback(
-    id => {
-      setHistory(prev => {
-        const items = Array.isArray(prev) ? prev : []
-        return items.filter(entry => entry.id !== id)
-      })
-      setActiveHistoryId(prev => (prev === id ? null : prev))
-    },
-    [setHistory]
-  )
-
-  const handleRetry = useCallback(() => {
-    if (lastUrl) handleSubmit(lastUrl)
-  }, [lastUrl, handleSubmit])
+  const { panel, requested, preview, history } =
+    useCaptureTool(ANIMATED_CAPTURE)
+  const device = getAnimatedDevice(requested)
 
   return (
-    <Container
-      as='section'
-      id='tool'
-      css={theme({
-        px: ['16px', '25px'],
-        maxWidth: ['100%', layout.normal, '1460px', '1460px'],
-        py: SECTION_VERTICAL_SPACING
-      })}
-    >
-      <ToolLayout>
-        <AnimatedOptionsPanelOuter>
-          <OptionsPanel
-            options={options}
-            setOptions={setOptions}
-            onSubmit={handleSubmit}
-            isLoading={isLoading}
-          />
-        </AnimatedOptionsPanelOuter>
-
-        <AnimatedPreviewOuter>
-          <PreviewDisplay
-            data={data}
-            isLoading={isLoading}
-            error={error}
-            onRetry={handleRetry}
-            url={lastUrl}
-            viewportWidth={requestedViewport.width}
-            viewportHeight={requestedViewport.height}
-            nerdStats={nerdStats}
-            mqlQuery={mqlQuery}
-            responseData={responseData}
-            showNerdStats={showNerdStats}
-            onToggleNerdStats={() => setShowNerdStats(prev => !prev)}
-          />
-        </AnimatedPreviewOuter>
-      </ToolLayout>
-
-      {historyReady && (
+    <ToolSection
+      history={
         <ScreenshotHistory
-          entries={Array.isArray(history) ? history : []}
-          activeId={activeHistoryId}
-          onSelect={handleHistorySelect}
-          onDelete={handleHistoryDelete}
-          disabled={isLoading}
+          {...history}
           entityLabel='recording'
-          getThumbnailSrc={entry => entry.thumbnail || entry.previewImage}
+          getThumbnailSrc={getRecordingThumbnail}
         />
-      )}
-    </Container>
+      }
+    >
+      <AnimatedOptionsPanelOuter>
+        <OptionsPanel {...panel} />
+      </AnimatedOptionsPanelOuter>
+
+      <AnimatedPreviewOuter>
+        <PreviewDisplay
+          {...preview}
+          viewportWidth={device.width}
+          viewportHeight={device.height}
+        />
+      </AnimatedPreviewOuter>
+    </ToolSection>
   )
 }
 
