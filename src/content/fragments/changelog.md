@@ -8,7 +8,7 @@
 - **Improved** [Microlink API](/docs/api/parameters/meta): Metadata for a large PDF no longer draws every page.
 - **New** [Microlink API](/docs/api/basics/error-codes#eproxyneeded): Video and audio that need a residential proxy require an API key, the free one included, and answer [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded) without it.
 - **Improved** [Microlink API](/docs/api/parameters/function): [function](/docs/api/parameters/function), `evaluate`, `scripts` and `modules` require an API key. The free one works.
-- **Improved** [Microlink API](/docs/api/parameters/screenshot): Animated screenshots on the free plan record at 15fps by default.
+- **Improved** [Microlink API](/docs/api/parameters/screenshot): Animated screenshots on the free plan record at 15fps by default, unless the request is [detached](/docs/api/parameters/detach).
 - **New** [Microlink API](/docs/api/parameters/function): [function](/docs/api/parameters/function) code can read a response body while the page is still receiving it, with `response.stream()`.
 - **Improved** [Microlink](https://dashboard.microlink.io): The dashboard get started page sets up your agent with one prompt.
 - **Fixed** [Microlink](https://dashboard.microlink.io): An X screenshot shows a tweet's single photo whole.
