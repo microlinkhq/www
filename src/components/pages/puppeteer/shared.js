@@ -185,8 +185,8 @@ export const PRICING_CAPTION = (
     <Link href='/function'>function</Link>, takes a{' '}
     <Link href='/screenshot'>screenshot</Link> or prints a{' '}
     <Link href='/pdf'>PDF</Link>. The rate holds at $1.07 per thousand calls
-    whichever tier you pick, and a <Link href='/features/ttl'>cache hit</Link>{' '}
-    costs nothing.
+    whichever Pro tier you pick, and a{' '}
+    <Link href='/features/ttl'>cache hit</Link> costs nothing.
   </Text>
 )
 
@@ -466,7 +466,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does pricing compare to running my own servers?',
-    text: 'Every self-serve tier works out to $1.07 per thousand calls: $49 buys 46,000 a month and $450 buys 420,000, with cache hits billed at zero. A server bills a fixed amount each month, and on top of it come the hours spent upgrading Chrome, fixing fonts and reaping processes. Low or spiky traffic usually favors the API; very high, steady traffic can favor your own box, once those hours are counted.',
+    text: 'Every Pro tier works out to $1.07 per thousand calls: $49 buys 46,000 a month and $450 buys 420,000, with cache hits billed at zero. A server bills a fixed amount each month, and on top of it come the hours spent upgrading Chrome, fixing fonts and reaping processes. Low or spiky traffic usually favors the API; very high, steady traffic can favor your own box, once those hours are counted.',
     answer: (
       <div>
         Every self-serve <Link href='/pricing'>tier</Link> works out to $1.07

@@ -16,6 +16,7 @@ import { Link } from 'components/elements/Link'
 import LineBreak from 'components/elements/LineBreak'
 import Meta from 'components/elements/Meta/Meta'
 import { PLANS, entryPlanFor } from 'helpers/pro-plans'
+import { INDIA_REGION } from 'helpers/region'
 import Heading from 'components/elements/Heading'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
@@ -1583,6 +1584,7 @@ const CtaNow = styled('span')`
 const Cta = () => {
   const [currency, region] = useCurrencyContext()
   const { symbol } = CURRENCIES[currency]
+  const planLabel = region === INDIA_REGION ? 'Paid' : 'Pro'
   const startingPrice = formatPrice(entryPlanFor(region).monthlyPrice, currency)
   return (
     <Container
@@ -1617,7 +1619,7 @@ const Cta = () => {
           <CtaNow>now</CtaNow>.
         </Subhead>
         <Caption forwardedAs='div' css={theme({ pt: [3, 3, 4, 4] })}>
-          Free forever plan, no credit card. Pro plans start at {symbol}
+          Free forever plan, no credit card. {planLabel} plans start at {symbol}
           {startingPrice}/month. Cancel anytime.
         </Caption>
         <Flex

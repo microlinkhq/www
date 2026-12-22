@@ -68,7 +68,12 @@ const Plans = ({ footer = 'none', nameAs = 'h3' }) => {
       </Flex>
       <Flex
         css={theme({
-          flexDirection: ['column', 'column', 'row', 'row'],
+          flexDirection: [
+            'column',
+            'column',
+            isIndia ? 'column' : 'row',
+            'row'
+          ],
           alignItems: ['stretch', 'stretch', 'flex-start', 'flex-start'],
           justifyContent: 'center',
           gap: [4, 4, 3, 4],
