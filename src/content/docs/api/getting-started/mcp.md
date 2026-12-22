@@ -18,7 +18,7 @@ https://mcp.microlink.io
 
 Follow the steps for [Claude](/integrations/claude), [ChatGPT](/integrations/chatgpt), [Gemini](/integrations/gemini) or [any other client](/integrations), then sign in to your Microlink account. Calls use your account's plan. To disconnect an app, open the [Agents page](https://dashboard.microlink.io/agents) in your dashboard.
 
-Over this URL you get every product tool and `microlink_docs`. Your Microlink account already covers sign-in and billing, so `microlink_login` and the plan and checkout tools are only in the local server.
+Over this URL you get every product and site tool, plus `microlink_docs`. Your Microlink account already covers sign-in and billing, so `microlink_login` and the plan and checkout tools are only in the local server.
 
 ## Run it locally
 
@@ -75,7 +75,24 @@ Once you've added the MCP to your favorite LLM client, try asking it to take a s
 
 - **microlink_lighthouse**: Run a Lighthouse audit.
 - **microlink_technologies**: Detect the technologies that a site uses.
-- **microlink_function**: Run a JavaScript function in a remote browser.
+- **microlink_load_metrics**: Measure how a page loads in a real browser: requests, bytes, TTFB, FCP and load time. It needs an API key, and the free one works.
+- **microlink_function**: Run a JavaScript function in a remote browser. It needs an API key, and the free one works.
+
+### Read a site or check its SEO
+
+Each of these tools takes a `url` and an `action`.
+
+- **microlink_seo**: Audit the pages in a site's sitemaps, check one page, read the sitemaps, see which crawlers `robots.txt` allows, or find broken links. It needs a paid plan.
+- **microlink_x**: Read an X post, a profile, its latest posts or an article, or take a screenshot of a post. Reading a post, a profile or a list of posts needs a paid plan.
+- **microlink_instagram**: Get an Instagram post, its embed or screenshot, or a profile.
+- **microlink_youtube**: Get a YouTube video's transcript, metadata, video or audio file URL, or player.
+- **microlink_tiktok**: Get a TikTok video's metadata, embed or screenshot, or a profile.
+- **microlink_facebook**: Get a public Facebook post, its player or screenshot, or a public page.
+- **microlink_amazon**: Get an Amazon product's title, price, rating and image, or a screenshot.
+- **microlink_linkedin**: Get a public LinkedIn profile, company page or post, or a screenshot of a post.
+- **microlink_substack**: Get a Substack post as Markdown, its metadata or a screenshot.
+- **microlink_spotify**: Get the metadata, 30-second preview or player of a track, album, playlist or episode.
+- **microlink_github**: Get a repository's details, README or screenshot, or a user or organization profile.
 
 ### Sign in, get help and buy a plan
 
