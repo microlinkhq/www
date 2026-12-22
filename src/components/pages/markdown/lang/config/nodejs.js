@@ -1,57 +1,27 @@
 import React from 'react'
 
 import { Link } from 'components/elements/Link'
-import { freeKeyQuestion } from 'components/patterns/LangLandingPage/free-key'
 
 import { markdownLanding } from '../landing'
 
 export default markdownLanding({
   lang: 'nodejs',
-  meta: {
-    title: 'Node.js URL to Markdown API: Convert Any Website in Code',
-    description:
-      'Convert any URL to clean markdown in Node.js with a single HTTP request. No Puppeteer, no Turndown pipeline to maintain. Built for LLM ingestion, RAG and agents. Free to start.'
+  replaces: {
+    browser: 'Puppeteer',
+    search: 'No Puppeteer, no Turndown pipeline to maintain.',
+    hero: 'No Puppeteer, no readability pipeline, no browser to maintain.'
   },
-  article: {
-    description:
-      'A developer guide to converting web pages to clean markdown programmatically in Node.js over the Microlink REST API: request, convert, framework integration, and LLM pipelines without running Puppeteer or a readability pipeline.',
-    dependencies: 'Node.js 18+, global fetch only',
-    keywords:
-      'nodejs url to markdown, url to markdown api, html to markdown nodejs, turndown alternative, llm ingestion nodejs, rag pipeline web data'
-  },
-  howTo: {
-    description:
-      'Convert any URL to clean markdown in Node.js with one HTTP request to the Microlink API in three steps.',
-    client: 'fetch',
-    steps: [
-      {
-        name: 'Send the request',
-        text: 'Make an HTTP GET to api.microlink.io with the url and markdown parameters.'
-      },
-      {
-        name: 'Read the markdown',
-        text: 'Decode the JSON response and read the markdown string from data.markdown.'
-      },
-      {
-        name: 'Use the markdown',
-        text: 'Feed it to your LLM, RAG index, or save it as a .md file.'
-      }
-    ]
-  },
-  subtitle:
-    'The Markdown API for Node.js apps and AI agents. Web pages, PDFs and Office files, returned as clean Markdown with one HTTP request. No Puppeteer, no readability pipeline, no browser to maintain.',
+  client: 'fetch',
+  dependencies: 'Node.js 18+, global fetch only',
+  keywords:
+    'nodejs url to markdown, url to markdown api, html to markdown nodejs, turndown alternative, llm ingestion nodejs, rag pipeline web data',
   quickstart: {
-    caption:
-      'No package and no browser. The Microlink REST API turns any URL into clean markdown with a single HTTP GET. Here it is with the global fetch that ships with Node.js 18+.',
-    steps: [
-      {
-        title: 'Convert any URL',
-        description:
-          'A few lines with global fetch: no npm package to add. Point it at a page and read the markdown string from the JSON response.',
-        code: {
-          language: 'js',
-          title: 'convert.mjs',
-          source: `const params = new URLSearchParams({
+    builtWith: 'the global fetch that ships with Node.js 18+',
+    firstCall: 'A few lines with global fetch: no npm package to add.',
+    convert: {
+      language: 'js',
+      title: 'convert.mjs',
+      source: `const params = new URLSearchParams({
   url: 'https://example.com',
   'markdown': 'true',
   meta: 'false' // skip metadata extraction for a faster response
@@ -61,16 +31,11 @@ const res = await fetch(\`https://api.microlink.io?\${params}\`)
   .then(res => res.json())
 
 console.log(res.data.markdown)`
-        }
-      },
-      {
-        title: 'Scope the extraction',
-        description:
-          'Pass a CSS selector to keep just the article body and drop headers, footers, and sidebars: fewer tokens, better embeddings.',
-        code: {
-          language: 'js',
-          title: 'scoped.mjs',
-          source: `const params = new URLSearchParams({
+    },
+    scope: {
+      language: 'js',
+      title: 'scoped.mjs',
+      source: `const params = new URLSearchParams({
   url: 'https://example.com/blog/post',
   'markdown': 'true',
   'markdown.selector': 'article', // keep just the article body
@@ -81,16 +46,11 @@ const res = await fetch(\`https://api.microlink.io?\${params}\`)
   .then(res => res.json())
 
 console.log(res.data.markdown)`
-        }
-      },
-      {
-        title: 'Render JavaScript pages',
-        description:
-          'Client-side rendered content only exists after JavaScript runs. Prerender with a real browser and wait for the content, still one request.',
-        code: {
-          language: 'js',
-          title: 'spa.mjs',
-          source: `const params = new URLSearchParams({
+    },
+    render: {
+      language: 'js',
+      title: 'spa.mjs',
+      source: `const params = new URLSearchParams({
   url: 'https://app.example.com/docs',
   'markdown': 'true',
   'markdown.selector': 'main',
@@ -103,16 +63,11 @@ const res = await fetch(\`https://api.microlink.io?\${params}\`)
   .then(res => res.json())
 
 console.log(res.data.markdown)`
-        }
-      },
-      {
-        title: 'Get markdown back directly',
-        description:
-          'Skip the JSON envelope entirely: embed=markdown returns the page as text/markdown, ready to pipe into a file or a prompt.',
-        code: {
-          language: 'js',
-          title: 'embed.mjs',
-          source: `import { writeFile } from 'node:fs/promises'
+    },
+    embed: {
+      language: 'js',
+      title: 'embed.mjs',
+      source: `import { writeFile } from 'node:fs/promises'
 
 const params = new URLSearchParams({
   url: 'https://example.com',
@@ -125,13 +80,15 @@ const markdown = await fetch(\`https://api.microlink.io?\${params}\`)
   .then(res => res.text())
 
 await writeFile('page.md', markdown)`
-        }
-      }
-    ]
+    }
+  },
+  embed: {
+    readyTo: 'pipe into a file or a prompt',
+    send: 'Pipe',
+    handyFor: 'piping into files, queues, or prompts'
   },
   framework: {
-    caption:
-      'A route handler, an Express endpoint, or a LangChain loader: the same request becomes your own URL-to-markdown primitive for agents and RAG pipelines.',
+    uses: 'A route handler, an Express endpoint, or a LangChain loader',
     examples: [
       {
         id: 'nextjs',
@@ -234,157 +191,52 @@ process.stdout.write(data.markdown)`
     ]
   },
   comparison: {
-    caption:
-      'Rolling your own means fetching HTML, running a readability extractor, converting with Turndown, and adding Playwright when a page needs JavaScript. The API gives you clean markdown from any page without any of the moving parts.',
-    selfHosted: {
-      heading: 'DIY extraction pipeline',
-      points: [
-        'Fetch HTML, then chain readability + Turndown yourself',
-        'Every site breaks your selectors in its own special way',
-        'JavaScript-rendered pages need Playwright, a 300 MB browser',
-        'Each browser eats hundreds of MB of RAM per worker',
-        'You build the queueing, retries, caching and autoscaling',
-        'Output quality drifts as sites change; you own the fixes'
-      ]
-    },
-    microlink: [
-      'One HTTP request: global fetch, no npm package to add',
-      'Runs anywhere: Vercel, AWS Lambda, containers, your laptop',
-      'Real browser rendering built in with prerender=true',
-      'CSS selector scoping keeps tokens focused on the content',
-      'Cached responses from a global edge network',
-      'Autoscaled fleet with a 99.9% uptime SLA on paid plans'
-    ]
+    diy: 'Rolling your own means fetching HTML, running a readability extractor, converting with Turndown, and adding Playwright when a page needs JavaScript.',
+    pipeline: 'Fetch HTML, then chain readability + Turndown yourself',
+    browser: 'JavaScript-rendered pages need Playwright, a 300 MB browser',
+    memory: 'Each browser eats hundreds of MB of RAM per worker',
+    request: 'One HTTP request: global fetch, no npm package to add',
+    runsOn: 'Runs anywhere: Vercel, AWS Lambda, containers, your laptop'
   },
   features: {
-    caption: (
-      <>
-        A REST API that feels native in Node.js: one fetch, JSON back, and at
-        home in anything from a script to a serverless function. Read the{' '}
-        <Link href='/docs/guides/content-conversion/url-to-markdown'>
-          URL to Markdown guide
-        </Link>{' '}
-        to go deeper.
-      </>
-    ),
-    items: [
-      {
-        title: 'No Browser to Install',
-        description:
-          'No Puppeteer or Playwright to install or keep patched. JavaScript rendering runs on Microlink’s side with prerender=true.'
-      },
-      {
-        title: 'Zero Dependencies',
-        description:
-          'Node.js 18+ ships global fetch, so the examples work with no npm install and nothing to vendor.'
-      },
-      {
-        title: 'LLM-Ready Output',
-        description:
-          'Clean markdown instead of HTML noise: about 80% fewer tokens, so agents spend context on meaning, not markup.'
-      },
-      {
-        title: 'CSS Selector Scoping',
-        description:
-          'Extract the whole page or narrow to article, main, or any selector: precise content targeting for better embeddings.'
-      },
-      {
-        title: 'JavaScript Rendering',
-        description:
-          'SPAs and client-rendered docs are rendered in a real browser first, with waitForSelector to catch late content.'
-      },
-      {
-        title: 'Documents Too',
-        description:
-          'Point it at a PDF or an office file (docx, xlsx, pptx) and the content is converted to markdown the same way.'
-      },
-      {
-        title: 'Framework Friendly',
-        description:
-          'Drop it into Next.js, Express, or a LangChain loader as a route or a few-line function.'
-      },
-      {
-        title: 'text/markdown Responses',
-        description:
-          'embed=markdown returns the page as text/markdown. Pipe it straight into a file, a queue, or a prompt.'
-      }
-    ]
+    summary:
+      'one fetch, JSON back, and at home in anything from a script to a serverless function',
+    noBrowser: 'No Puppeteer or Playwright to install or keep patched.',
+    dependencies: {
+      title: 'Zero Dependencies',
+      description:
+        'Node.js 18+ ships global fetch, so the examples work with no npm install and nothing to vendor.'
+    },
+    frameworks:
+      'Drop it into Next.js, Express, or a LangChain loader as a route or a few-line function.'
   },
   faq: {
-    questions: [
-      {
-        question: 'Do I need Puppeteer or Playwright?',
-        answer: (
-          <>
-            <div>
-              No. JavaScript rendering runs on Microlink’s managed browser
-              fleet. Pass <code>prerender=true</code> and the page is rendered
-              before conversion. Your Node.js process stays browser-free.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Do I need to install a package?',
-        answer: (
-          <>
-            <div>
-              No. The examples use the global <code>fetch</code> that ships with
-              Node.js 18+. If you prefer the official SDK,{' '}
-              <Link href='/docs/sdk/getting-started/overview'>
-                microlink SDK
-              </Link>{' '}
-              wraps the same API with conveniences like{' '}
-              <code>microlink.markdown(url)</code>.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'How do I convert only the article body?',
-        answer: (
-          <>
-            <div>
-              Pass a CSS selector with <code>markdown.selector=article</code>{' '}
-              and the extraction is scoped to that element: headers, footers,
-              and sidebars are dropped before conversion, which keeps token
-              counts down.
-            </div>
-            <div>
-              See the{' '}
-              <Link href='/docs/guides/content-conversion/url-to-markdown'>
-                URL to Markdown guide
-              </Link>{' '}
-              for scoping strategies.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Does it work on serverless platforms?',
-        answer: (
-          <>
-            <div>
-              Yes. Because there is no browser binary to ship, it works on
-              Vercel, AWS Lambda, Cloudflare Workers, and containers alike: a
-              plain HTTPS call with no cold-start penalty.
-            </div>
-          </>
-        )
-      },
-      freeKeyQuestion('converting'),
-      {
-        question: 'Can I get the response as markdown instead of JSON?',
-        answer: (
-          <>
-            <div>
-              Yes. Add <code>embed=markdown</code> and the API responds with{' '}
-              <code>text/markdown</code> directly, handy for piping into files,
-              queues, or prompts without parsing an envelope.
-            </div>
-          </>
-        )
-      }
-    ]
+    browser: 'Do I need Puppeteer or Playwright?',
+    install: {
+      question: 'Do I need to install a package?',
+      answer: (
+        <>
+          <div>
+            No. The examples use the global <code>fetch</code> that ships with
+            Node.js 18+. If you prefer the official SDK,{' '}
+            <Link href='/docs/sdk/getting-started/overview'>microlink SDK</Link>{' '}
+            wraps the same API with conveniences like{' '}
+            <code>microlink.markdown(url)</code>.
+          </div>
+        </>
+      )
+    },
+    hosting: {
+      question: 'Does it work on serverless platforms?',
+      answer: (
+        <>
+          <div>
+            Yes. Because there is no browser binary to ship, it works on Vercel,
+            AWS Lambda, Cloudflare Workers, and containers alike: a plain HTTPS
+            call with no cold-start penalty.
+          </div>
+        </>
+      )
+    }
   }
 })

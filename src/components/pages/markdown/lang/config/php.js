@@ -1,57 +1,26 @@
 import React from 'react'
 
-import { Link } from 'components/elements/Link'
-import { freeKeyQuestion } from 'components/patterns/LangLandingPage/free-key'
-
 import { markdownLanding } from '../landing'
 
 export default markdownLanding({
   lang: 'php',
-  meta: {
-    title: 'PHP URL to Markdown API: Convert Any Website in Code',
-    description:
-      'Convert any URL to clean markdown in PHP with a single HTTP request. No headless browser, no readability pipeline to maintain. Built for LLM ingestion, RAG and agents. Free to start.'
+  replaces: {
+    browser: 'a headless browser',
+    search: 'No headless browser, no readability pipeline to maintain.',
+    hero: 'No headless browser, no readability pipeline, no servers to maintain.'
   },
-  article: {
-    description:
-      'A developer guide to converting web pages to clean markdown programmatically in PHP over the Microlink REST API: request, convert, framework integration, and LLM pipelines without running a headless browser or a readability pipeline.',
-    dependencies: 'PHP 8.0+, cURL extension or file_get_contents',
-    keywords:
-      'php url to markdown, url to markdown api, html to markdown php, llm ingestion php, rag pipeline web data, convert webpage to markdown php'
-  },
-  howTo: {
-    description:
-      'Convert any URL to clean markdown in PHP with one HTTP request to the Microlink API in three steps.',
-    client: 'cURL',
-    steps: [
-      {
-        name: 'Send the request',
-        text: 'Make an HTTP GET to api.microlink.io with the url and markdown parameters.'
-      },
-      {
-        name: 'Read the markdown',
-        text: 'Decode the JSON response and read the markdown string from data.markdown.'
-      },
-      {
-        name: 'Use the markdown',
-        text: 'Feed it to your LLM, RAG index, or save it as a .md file.'
-      }
-    ]
-  },
-  subtitle:
-    'The Markdown API for PHP apps and AI agents. Web pages, PDFs and Office files, returned as clean Markdown with one HTTP request. No headless browser, no readability pipeline, no servers to maintain.',
+  client: 'cURL',
+  dependencies: 'PHP 8.0+, cURL extension or file_get_contents',
+  keywords:
+    'php url to markdown, url to markdown api, html to markdown php, llm ingestion php, rag pipeline web data, convert webpage to markdown php',
   quickstart: {
-    caption:
-      'No package and no browser. The Microlink REST API turns any URL into clean markdown with a single HTTP GET. Here it is with file_get_contents and the cURL extension that ship with PHP.',
-    steps: [
-      {
-        title: 'Convert any URL',
-        description:
-          'A one-liner with file_get_contents: no Composer package to add. Point it at a page and read the markdown string from the JSON response.',
-        code: {
-          language: 'php',
-          title: 'convert.php',
-          source: `<?php
+    builtWith: 'file_get_contents and the cURL extension that ship with PHP',
+    firstCall:
+      'A one-liner with file_get_contents: no Composer package to add.',
+    convert: {
+      language: 'php',
+      title: 'convert.php',
+      source: `<?php
 $query = http_build_query([
   'url' => 'https://example.com',
   'markdown' => 'true',
@@ -61,16 +30,11 @@ $query = http_build_query([
 $res = json_decode(file_get_contents("https://api.microlink.io?$query"), true);
 
 echo $res['data']['markdown'];`
-        }
-      },
-      {
-        title: 'Scope the extraction',
-        description:
-          'Pass a CSS selector to keep just the article body and drop headers, footers, and sidebars: fewer tokens, better embeddings.',
-        code: {
-          language: 'php',
-          title: 'scoped.php',
-          source: `<?php
+    },
+    scope: {
+      language: 'php',
+      title: 'scoped.php',
+      source: `<?php
 $query = http_build_query([
   'url' => 'https://example.com/blog/post',
   'markdown' => 'true',
@@ -81,16 +45,11 @@ $query = http_build_query([
 $res = json_decode(file_get_contents("https://api.microlink.io?$query"), true);
 
 echo $res['data']['markdown'];`
-        }
-      },
-      {
-        title: 'Render JavaScript pages',
-        description:
-          'Client-side rendered content only exists after JavaScript runs. Prerender with a real browser and wait for the content, still one request.',
-        code: {
-          language: 'php',
-          title: 'spa.php',
-          source: `<?php
+    },
+    render: {
+      language: 'php',
+      title: 'spa.php',
+      source: `<?php
 $query = http_build_query([
   'url' => 'https://app.example.com/docs',
   'markdown' => 'true',
@@ -103,16 +62,11 @@ $query = http_build_query([
 $res = json_decode(file_get_contents("https://api.microlink.io?$query"), true);
 
 echo $res['data']['markdown'];`
-        }
-      },
-      {
-        title: 'Get markdown back directly',
-        description:
-          'Skip the JSON envelope entirely: embed=markdown returns the page as text/markdown, ready to write into a file or a prompt.',
-        code: {
-          language: 'php',
-          title: 'embed.php',
-          source: `<?php
+    },
+    embed: {
+      language: 'php',
+      title: 'embed.php',
+      source: `<?php
 $query = http_build_query([
   'url' => 'https://example.com',
   'markdown' => 'true',
@@ -123,13 +77,15 @@ $query = http_build_query([
 $markdown = file_get_contents("https://api.microlink.io?$query");
 
 file_put_contents('page.md', $markdown);`
-        }
-      }
-    ]
+    }
+  },
+  embed: {
+    readyTo: 'write into a file or a prompt',
+    send: 'Pipe',
+    handyFor: 'piping into files, queues, or prompts'
   },
   framework: {
-    caption:
-      'A Laravel route, a Symfony controller, or a WordPress shortcode: the same request becomes your own URL-to-markdown primitive for agents and RAG pipelines.',
+    uses: 'A Laravel route, a Symfony controller, or a WordPress shortcode',
     examples: [
       {
         id: 'laravel',
@@ -235,153 +191,52 @@ echo $res['data']['markdown'];`
     ]
   },
   comparison: {
-    caption:
-      'Rolling your own means fetching HTML, running a readability extractor, converting to markdown, and adding a headless browser when a page needs JavaScript. The API gives you clean markdown from any page without any of the moving parts.',
-    selfHosted: {
-      heading: 'DIY extraction pipeline',
-      points: [
-        'Fetch HTML, then chain a readability + markdown converter yourself',
-        'Every site breaks your selectors in its own special way',
-        'JavaScript-rendered pages need Panther or a Node sidecar with Playwright',
-        'Each browser eats hundreds of MB of RAM per worker',
-        'You build the queueing, retries, caching and autoscaling',
-        'Output quality drifts as sites change; you own the fixes'
-      ]
-    },
-    microlink: [
-      'One HTTP request: cURL or file_get_contents, no extension to add',
-      'Runs anywhere: shared hosting, serverless, containers, your laptop',
-      'Real browser rendering built in with prerender=true',
-      'CSS selector scoping keeps tokens focused on the content',
-      'Cached responses from a global edge network',
-      'Autoscaled fleet with a 99.9% uptime SLA on paid plans'
-    ]
+    diy: 'Rolling your own means fetching HTML, running a readability extractor, converting to markdown, and adding a headless browser when a page needs JavaScript.',
+    pipeline:
+      'Fetch HTML, then chain a readability + markdown converter yourself',
+    browser:
+      'JavaScript-rendered pages need Panther or a Node sidecar with Playwright',
+    memory: 'Each browser eats hundreds of MB of RAM per worker',
+    request: 'One HTTP request: cURL or file_get_contents, no extension to add',
+    runsOn: 'Runs anywhere: shared hosting, serverless, containers, your laptop'
   },
   features: {
-    caption: (
-      <>
-        A REST API that feels native in PHP: one call, JSON back, and at home in
-        anything from a script to a Laravel app. Read the{' '}
-        <Link href='/docs/guides/content-conversion/url-to-markdown'>
-          URL to Markdown guide
-        </Link>{' '}
-        to go deeper.
-      </>
-    ),
-    items: [
-      {
-        title: 'No Browser to Install',
-        description:
-          'No headless browser to install or keep patched. JavaScript rendering runs on Microlink’s side with prerender=true.'
-      },
-      {
-        title: 'cURL or file_get_contents',
-        description:
-          'Use the bundled cURL extension or a one-line file_get_contents: it is a plain HTTP GET, with no Composer package required.'
-      },
-      {
-        title: 'LLM-Ready Output',
-        description:
-          'Clean markdown instead of HTML noise: about 80% fewer tokens, so agents spend context on meaning, not markup.'
-      },
-      {
-        title: 'CSS Selector Scoping',
-        description:
-          'Extract the whole page or narrow to article, main, or any selector: precise content targeting for better embeddings.'
-      },
-      {
-        title: 'JavaScript Rendering',
-        description:
-          'SPAs and client-rendered docs are rendered in a real browser first, with waitForSelector to catch late content.'
-      },
-      {
-        title: 'Documents Too',
-        description:
-          'Point it at a PDF or an office file (docx, xlsx, pptx) and the content is converted to markdown the same way.'
-      },
-      {
-        title: 'Framework Friendly',
-        description:
-          'Drop it into Laravel, Symfony, or WordPress as a route, controller, or shortcode in a few lines.'
-      },
-      {
-        title: 'text/markdown Responses',
-        description:
-          'embed=markdown returns the page as text/markdown. Pipe it straight into a file, a queue, or a prompt.'
-      }
-    ]
+    summary:
+      'one call, JSON back, and at home in anything from a script to a Laravel app',
+    noBrowser: 'No headless browser to install or keep patched.',
+    dependencies: {
+      title: 'cURL or file_get_contents',
+      description:
+        'Use the bundled cURL extension or a one-line file_get_contents: it is a plain HTTP GET, with no Composer package required.'
+    },
+    frameworks:
+      'Drop it into Laravel, Symfony, or WordPress as a route, controller, or shortcode in a few lines.'
   },
   faq: {
-    questions: [
-      {
-        question: 'Do I need a headless browser?',
-        answer: (
-          <>
-            <div>
-              No. JavaScript rendering runs on Microlink’s managed browser
-              fleet. Pass <code>prerender=true</code> and the page is rendered
-              before conversion. Your PHP process stays browser-free.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Do I need to install a Composer package?',
-        answer: (
-          <>
-            <div>
-              No. The examples use file_get_contents and the cURL extension that
-              ship with PHP. If you already use Guzzle or Laravel’s HTTP client,
-              the same request translates directly.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'How do I convert only the article body?',
-        answer: (
-          <>
-            <div>
-              Pass a CSS selector with <code>markdown.selector=article</code>{' '}
-              and the extraction is scoped to that element: headers, footers,
-              and sidebars are dropped before conversion, which keeps token
-              counts down.
-            </div>
-            <div>
-              See the{' '}
-              <Link href='/docs/guides/content-conversion/url-to-markdown'>
-                URL to Markdown guide
-              </Link>{' '}
-              for scoping strategies.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Does it run on shared hosting or serverless?',
-        answer: (
-          <>
-            <div>
-              Yes. Because there is no browser binary to ship, it works on
-              shared hosting, serverless functions, and containers alike: a
-              plain HTTPS call with nothing to compile.
-            </div>
-          </>
-        )
-      },
-      freeKeyQuestion('converting'),
-      {
-        question: 'Can I get the response as markdown instead of JSON?',
-        answer: (
-          <>
-            <div>
-              Yes. Add <code>embed=markdown</code> and the API responds with{' '}
-              <code>text/markdown</code> directly, handy for piping into files,
-              queues, or prompts without parsing an envelope.
-            </div>
-          </>
-        )
-      }
-    ]
+    browser: 'Do I need a headless browser?',
+    install: {
+      question: 'Do I need to install a Composer package?',
+      answer: (
+        <>
+          <div>
+            No. The examples use file_get_contents and the cURL extension that
+            ship with PHP. If you already use Guzzle or Laravel’s HTTP client,
+            the same request translates directly.
+          </div>
+        </>
+      )
+    },
+    hosting: {
+      question: 'Does it run on shared hosting or serverless?',
+      answer: (
+        <>
+          <div>
+            Yes. Because there is no browser binary to ship, it works on shared
+            hosting, serverless functions, and containers alike: a plain HTTPS
+            call with nothing to compile.
+          </div>
+        </>
+      )
+    }
   }
 })
