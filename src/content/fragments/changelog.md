@@ -1,7 +1,6 @@
 ### December 2026
 
 - **New** [Microlink MCP](/docs/api/getting-started/mcp): Added a tool for each site, such as Amazon, YouTube, X and GitHub, plus SEO checks and load metrics.
-- **New** [Microlink SDK](/docs/sdk/getting-started/overview): `runRecipe` from `microlink.io/recipes` runs a ready-made call for a popular site from a link, handle or id.
 - **New** [Microlink](/pricing): Visitors in India get a $4 Starter plan with 1,000 requests a month.
 - **Improved** [Microlink](/pricing): The free API key includes 5 requests a day instead of 25.
 - **Improved** [Microlink API](/docs/api/getting-started/overview): A blocked or slow SAGE, AOM or Elsevier journal article is answered from its Crossref record, and an Oxford University Press book page from Open Library.
