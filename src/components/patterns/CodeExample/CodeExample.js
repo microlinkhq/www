@@ -55,7 +55,8 @@ export const CodeExample = ({
           })}
         >
           {`${title} `}
-          <LineBreak /> in <TypedLanguages accent={accent} />
+          <LineBreak />
+          {' in'} <TypedLanguages accent={accent} />
         </Subhead>
         <Caption
           forwardedAs='div'

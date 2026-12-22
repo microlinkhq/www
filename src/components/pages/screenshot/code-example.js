@@ -17,7 +17,7 @@ export const CodeExample = () => (
     mqlCode={MQL_CODE}
   >
     One GET request returns JSON. Add{' '}
-    <span css={theme({ fontFamily: 'mono' })}>embed=screenshot.url</span> and
-    the same URL returns the image, ready for an &lt;img&gt; tag or og:image.
+    <span css={theme({ fontFamily: 'mono' })}>embed=screenshot.url</span>{' '}
+    {'and the same URL returns the image, ready for an <img> tag or og:image.'}
   </ProductCodeExample>
 )
