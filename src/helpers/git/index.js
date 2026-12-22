@@ -39,22 +39,28 @@ const parseGitTimestamp = (value, filepath) => {
   return parsedDate.toISOString()
 }
 
-export const getLastModifiedDate = async filepath => {
-  const [timestamps, path] = await Promise.all([
-    loadTimestamps(),
-    import('node:path')
-  ])
-  const normalizedPath = path.isAbsolute(filepath)
+const toRepositoryPath = async filepath => {
+  const path = await import('node:path')
+  return path.isAbsolute(filepath)
     ? path.relative(process.cwd(), filepath)
     : filepath
+}
 
-  if (timestamps?.[normalizedPath]) {
-    return parseGitTimestamp(timestamps[normalizedPath], filepath)
-  }
+export const getStampedDate = async filepath => {
+  const [timestamps, repositoryPath] = await Promise.all([
+    loadTimestamps(),
+    toRepositoryPath(filepath)
+  ])
+  return timestamps?.[repositoryPath]
+}
+
+export const getLastModifiedDate = async filepath => {
+  const stamped = await getStampedDate(filepath)
+  if (stamped) return parseGitTimestamp(stamped, filepath)
 
   const { default: $ } = await import('tinyspawn')
   const { stdout: value } = await $(
-    `git log --max-count=1 --format=%cI -- ${normalizedPath}`
+    `git log --max-count=1 --format=%cI -- ${await toRepositoryPath(filepath)}`
   )
 
   if (!value) {

@@ -12,7 +12,11 @@ const { createFilePath } = require('gatsby-source-filesystem')
 const { uniqBy } = require('lodash')
 const path = require('node:path')
 
-const { getLastModifiedDate, branchName } = require('./src/helpers/git')
+const {
+  getLastModifiedDate,
+  getStampedDate,
+  branchName
+} = require('./src/helpers/git')
 const {
   SITE_URL,
   contentSelectors,
@@ -43,21 +47,6 @@ const { contentLastModified } = require('./src/helpers/content-last-modified')
 const {
   embedProviderSlug
 } = require('./src/components/pages/embed-url/indexable')
-
-const GIT_TIMESTAMPS = JSON.parse(
-  readFileSync(
-    path.join(process.cwd(), 'data', 'git-timestamps-modified.json'),
-    'utf8'
-  )
-)
-
-const getTimestampForFile = fileNode => {
-  const relativePath = path
-    .relative(process.cwd(), fileNode.absolutePath)
-    .replace(/\\/g, '/')
-
-  return GIT_TIMESTAMPS[relativePath]
-}
 
 const githubUrl = (() => {
   let cachedBranch
@@ -318,7 +307,7 @@ const generateOgImages = async ({ graphql, reporter }) => {
 exports.onCreateNode = async ({ node, getNode, actions }) => {
   const { createNodeField } = actions
   if (node.internal.type === 'File') {
-    const lastmod = getTimestampForFile(node) || node.mtime
+    const lastmod = (await getStampedDate(node.absolutePath)) || node.mtime
 
     if (lastmod) {
       createNodeField({

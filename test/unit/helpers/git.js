@@ -46,6 +46,21 @@ describe('git helpers', () => {
     expect(result).toBe('2024-01-01T00:00:00.000Z')
   })
 
+  it('getStampedDate reads the raw stamp of an absolute path without git', async () => {
+    vi.resetModules()
+    readFile.mockResolvedValueOnce(
+      JSON.stringify({ 'src/pages/api.js': '2024-01-01T01:00:00+01:00' })
+    )
+
+    const { getStampedDate } = await loadGitHelpers()
+
+    expect(await getStampedDate(`${process.cwd()}/src/pages/api.js`)).toBe(
+      '2024-01-01T01:00:00+01:00'
+    )
+    expect(await getStampedDate('src/pages/unknown.js')).toBeUndefined()
+    expect(tinyspawn).not.toHaveBeenCalled()
+  })
+
   it('branchName returns current branch', async () => {
     vi.resetModules()
     readFile.mockResolvedValueOnce(JSON.stringify({}))
