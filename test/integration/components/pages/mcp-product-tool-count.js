@@ -39,7 +39,7 @@ test('every product-tool count matches the first three docs groups', () => {
   expect(browserbase).toContain(`${count} web tools`)
   expect(browserbase).toContain(`'${count} product tools'`)
   expect(
-    browserbase.match(new RegExp(`exposes ${count} product tools`, 'g'))
+    browserbase.match(new RegExp(`exposes ${count} product\\s+tools`, 'g'))
   ).toHaveLength(2)
   expect(read('src/components/pages/integrations/faq.js')).toContain(
     `All ${word} product tools`
