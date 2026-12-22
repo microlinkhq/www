@@ -1,5 +1,5 @@
 import { borders, colors, gradient, layout, theme, transition } from 'theme'
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback } from 'react'
 import { Check, Copy } from 'lucide-react'
 import styled from 'styled-components'
 
@@ -18,6 +18,7 @@ import Faq from 'components/patterns/Faq/Faq'
 import Layout from 'components/patterns/Layout'
 
 import { useClipboard } from 'components/hook/use-clipboard'
+import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import { Builder } from 'components/pages/builder'
 
 const FRAMEWORKS = [
@@ -451,24 +452,13 @@ const CopyButton = styled(Box).attrs({ as: 'button', type: 'button' })`
 
 const PromptSection = () => {
   const [ClipboardComponent, toClipboard] = useClipboard()
-  const [copied, setCopied] = useState(false)
-  const timerRef = useRef(null)
-
-  useEffect(
-    () => () => {
-      if (timerRef.current) clearTimeout(timerRef.current)
-    },
-    []
-  )
-
+  const [copied, markCopied] = useCopiedFlag()
   const handleCopy = useCallback(() => {
     if (!toClipboard({ copy: AI_PROMPT, text: 'Prompt copied to clipboard' })) {
       return
     }
-    setCopied(true)
-    if (timerRef.current) clearTimeout(timerRef.current)
-    timerRef.current = setTimeout(() => setCopied(false), 1500)
-  }, [toClipboard])
+    markCopied()
+  }, [toClipboard, markCopied])
 
   return (
     <Container
