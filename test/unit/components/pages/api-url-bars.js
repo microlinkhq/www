@@ -1,0 +1,125 @@
+import React, { act } from 'react'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+
+import { AdblockCompare } from '../../../../src/components/pages/adblock/compare'
+import { Capabilities as MetadataCapabilities } from '../../../../src/components/pages/metadata/capabilities'
+import { Capabilities as PdfCapabilities } from '../../../../src/components/pages/pdf/capabilities'
+import { Capabilities as ScreenshotCapabilities } from '../../../../src/components/pages/screenshot/capabilities'
+import { mountInFakeDom } from '../../../utils/fake-dom'
+
+vi.mock('react-compare-slider', () => ({
+  ReactCompareSlider: ({ onPositionChange }) => (
+    <input aria-label='slider' onChange={e => onPositionChange(e.value)} />
+  ),
+  ReactCompareSliderImage: () => null
+}))
+vi.mock('components/pages/metadata/capabilities/intro', () => ({
+  CapabilitiesIntro: () => null
+}))
+vi.mock('components/patterns/CapabilityList', () => ({
+  CapabilityList: () => null
+}))
+vi.mock('components/patterns/Microlink/Microlink', () => ({
+  default: () => null
+}))
+
+const COPIED_MS = 1500
+const API = 'https://api.microlink.io'
+
+const BARS = [
+  {
+    name: 'screenshot',
+    element: <ScreenshotCapabilities />,
+    shown: `${API}?screenshot&url=https://ft.com&adblock=true`,
+    copied: `${API}?screenshot&url=https://ft.com&adblock=true`,
+    slid: `${API}?screenshot&url=https://ft.com&adblock=false`
+  },
+  {
+    name: 'adblock',
+    element: <AdblockCompare />,
+    shown: `${API}?screenshot&url=https://ft.com&adblock=true`,
+    copied: `${API}?screenshot&url=https://ft.com&adblock=true`,
+    slid: `${API}?screenshot&url=https://ft.com&adblock=false`
+  },
+  {
+    name: 'pdf',
+    element: <PdfCapabilities />,
+    shown: `${API}?pdf&url=https://developer.mozilla.org&mediaType=screen`,
+    copied: `${API}?pdf&url=https://developer.mozilla.org/Printing&mediaType=screen`
+  },
+  {
+    name: 'metadata',
+    element: <MetadataCapabilities currentUrl='https://example.com' />,
+    shown: `${API}?palette&url=https://example.com`,
+    copied: `${API}?meta&palette&url=https://example.com`
+  },
+  {
+    name: 'metadata before the visitor picks a URL',
+    element: <MetadataCapabilities />,
+    shown: `${API}?palette&url=https://stripe.com`,
+    copied: `${API}?meta&palette&url=https://stripe.com`
+  }
+]
+
+describe('API URL bars', () => {
+  let page
+  let writeText
+
+  beforeEach(() => {
+    vi.useFakeTimers()
+    writeText = vi.fn(() => Promise.resolve())
+    vi.stubGlobal('navigator', { clipboard: { writeText } })
+  })
+
+  afterEach(async () => {
+    await page.unmount()
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
+
+  test.each(BARS)(
+    '$name shows its URL and copies it',
+    async ({ element, shown, copied }) => {
+      page = await mountInFakeDom(element)
+      expect(page.text()).toContain(shown)
+
+      await page.click(page.byLabel('Copy API URL'))
+      expect(writeText.mock.calls).toEqual([[copied]])
+      expect(page.byLabel('Copied!')).toBeDefined()
+
+      await page.wait(COPIED_MS)
+      expect(page.byLabel('Copied!')).toBeUndefined()
+      expect(page.byLabel('Copy API URL')).toBeDefined()
+    }
+  )
+
+  test('a refused copy never claims success', async () => {
+    writeText.mockRejectedValue(new Error('denied'))
+    page = await mountInFakeDom(<PdfCapabilities />)
+    await page.click(page.byLabel('Copy API URL'))
+    expect(page.byLabel('Copied!')).toBeUndefined()
+  })
+
+  test.each(BARS.filter(({ slid }) => slid))(
+    '$name follows the slider',
+    async ({ element, slid }) => {
+      page = await mountInFakeDom(element)
+      const slider = page.byLabel('slider')
+      await act(async () => page.props(slider).onChange({ value: 80 }))
+      expect(page.text()).toContain(slid)
+      await page.click(page.byLabel('Copy API URL'))
+      expect(writeText.mock.calls).toEqual([[slid]])
+    }
+  )
+
+  test('pdf copies the print URL when the slider shows print', async () => {
+    page = await mountInFakeDom(<PdfCapabilities />)
+    const slider = page.byLabel('slider')
+    await act(async () => page.props(slider).onChange({ value: 20 }))
+    expect(page.text()).toContain('&mediaType=print')
+    await page.click(page.byLabel('Copy API URL'))
+    expect(writeText.mock.calls).toEqual([
+      [`${API}?pdf&url=https://developer.mozilla.org/Printing&mediaType=print`]
+    ])
+  })
+})
