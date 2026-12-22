@@ -1,149 +1,46 @@
 import React from 'react'
+
 import { Link } from 'components/elements/Link'
-import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { freeKeyQuestion } from 'components/patterns/LangLandingPage/free-key'
 
-const Accent = ({ children }) => (
-  <span style={{ color: '#7048e8' }}>{children}</span>
-)
+import { htmlLanding } from '../landing'
 
-const PAGE_URL = 'https://microlink.io/html/go'
-
-const go = {
+export default htmlLanding({
   lang: 'go',
-  label: 'Go',
-
   meta: {
     title: 'Go HTML API: Get Rendered HTML from Any URL',
     description:
-      'Get the fully rendered HTML of any URL in Go with a single HTTP request: real browser rendering, selector scoping, no headless browser to run. Free to start.',
-    structured: [
+      'Get the fully rendered HTML of any URL in Go with a single HTTP request: real browser rendering, selector scoping, no headless browser to run. Free to start.'
+  },
+  article: {
+    description:
+      'A developer guide to getting the rendered HTML of any URL programmatically in Go over the Microlink REST API: request, selector scoping, JavaScript rendering, and framework integration without running a headless browser.',
+    dependencies: 'Go 1.21+, standard library only',
+    keywords:
+      'go html api, golang html api, get html from url golang, render html api, scrape html golang, website to html go'
+  },
+  howTo: {
+    description:
+      'Get the fully rendered HTML of any URL in Go with one HTTP request to the Microlink API in three steps.',
+    client: 'net/http',
+    steps: [
       {
-        '@context': 'https://schema.org',
-        '@type': 'TechArticle',
-        '@id': `${PAGE_URL}#article`,
-        headline: 'HTML Extraction API for Go',
-        name: 'HTML Extraction API for Go',
-        description:
-          'A developer guide to getting the rendered HTML of any URL programmatically in Go over the Microlink REST API: request, selector scoping, JavaScript rendering, and framework integration without running a headless browser.',
-        url: PAGE_URL,
-        inLanguage: 'en',
-        proficiencyLevel: 'Beginner',
-        dependencies: 'Go 1.21+, standard library only',
-        keywords:
-          'go html api, golang html api, get html from url golang, render html api, scrape html golang, website to html go',
-        author: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io'
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io',
-          logo: {
-            '@type': 'ImageObject',
-            url: 'https://cdn.microlink.io/logo/logo.png'
-          }
-        },
-        isPartOf: {
-          '@type': 'WebSite',
-          '@id': 'https://microlink.io',
-          url: 'https://microlink.io',
-          name: 'Microlink'
-        },
-        about: {
-          '@type': 'SoftwareApplication',
-          name: 'Microlink HTML API',
-          url: 'https://microlink.io/html',
-          applicationCategory: ['DeveloperApplication', 'WebAPI']
-        },
-        mainEntityOfPage: PAGE_URL
+        name: 'Send the request',
+        text: 'Make an HTTP GET to api.microlink.io with the url and data.html.attr=html parameters.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Microlink',
-            item: 'https://microlink.io'
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'HTML API',
-            item: 'https://microlink.io/html'
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: 'Go',
-            item: PAGE_URL
-          }
-        ]
+        name: 'Read the HTML',
+        text: 'Decode the JSON response and read the rendered markup from data.html.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'HowTo',
-        '@id': `${PAGE_URL}#howto`,
-        name: 'How to get the rendered HTML of any URL in Go',
-        description:
-          'Get the fully rendered HTML of any URL in Go with one HTTP request to the Microlink API in three steps.',
-        tool: [
-          { '@type': 'HowToTool', name: 'Go' },
-          { '@type': 'HowToTool', name: 'net/http' }
-        ],
-        step: [
-          {
-            '@type': 'HowToStep',
-            position: 1,
-            name: 'Send the request',
-            text: 'Make an HTTP GET to api.microlink.io with the url and data.html.attr=html parameters.',
-            url: `${PAGE_URL}#quickstart`
-          },
-          {
-            '@type': 'HowToStep',
-            position: 2,
-            name: 'Read the HTML',
-            text: 'Decode the JSON response and read the rendered markup from data.html.'
-          },
-          {
-            '@type': 'HowToStep',
-            position: 3,
-            name: 'Use the HTML',
-            text: 'Archive the page, serve it, or feed it to your parser of choice.'
-          }
-        ]
+        name: 'Use the HTML',
+        text: 'Archive the page, serve it, or feed it to your parser of choice.'
       }
     ]
   },
-
-  breadcrumb: [{ label: 'HTML API', href: '/html' }, { label: 'Go' }],
-
-  hero: {
-    title: (
-      <>
-        <Accent>Go</Accent> HTML API
-      </>
-    ),
-    subtitle:
-      'The rendered HTML API for Go apps and AI agents. Any URL, returned as HTML with one HTTP request. Real Chromium under the hood, none to maintain.',
-    demoAlt: 'Go HTML API example',
-    primaryCta: { label: 'Get your free API key', cta: 'html-go:primary' },
-    secondaryCta: {
-      label: 'Read the docs',
-      href: '/docs/api/getting-started/overview'
-    }
-  },
-
+  subtitle:
+    'The rendered HTML API for Go apps and AI agents. Any URL, returned as HTML with one HTTP request. Real Chromium under the hood, none to maintain.',
   quickstart: {
-    title: (
-      <>
-        Get <Accent>HTML</Accent> in Go
-      </>
-    ),
     caption:
       'No module and no browser. The Microlink REST API renders any URL and returns the HTML with a single HTTP GET. Here it is with net/http and encoding/json from the Go standard library.',
     steps: [
@@ -304,13 +201,7 @@ func main() {
       }
     ]
   },
-
   framework: {
-    title: (
-      <>
-        Drop it into your <Accent>framework</Accent>
-      </>
-    ),
     caption:
       'A Gin handler, an Echo endpoint, or an archive worker: the same request becomes your own rendering endpoint.',
     examples: [
@@ -490,49 +381,30 @@ func main() {
       }
     ]
   },
-
   comparison: {
-    title: (
-      <>
-        Skip the <Accent>browser-farm</Accent> ops
-      </>
-    ),
     caption:
       'Rolling your own means driving chromedp against your own Chromium fleet, writing per-site wait logic, and fighting antibot walls. The API returns the rendered HTML of any page without any of the moving parts.',
-    columns: [
-      {
-        tone: 'negative',
-        heading: 'DIY rendering stack',
-        points: [
-          'Run and patch your own headless Chromium fleet',
-          'Write per-site wait logic for JavaScript-rendered pages',
-          'Fight antibot walls and CAPTCHAs with your own proxy pool',
-          'Each browser eats hundreds of MB of RAM per worker',
-          'You build the caching, retries and autoscaling',
-          'Every Chromium upgrade breaks a selector somewhere'
-        ]
-      },
-      {
-        tone: 'positive',
-        heading: 'Microlink for Go',
-        points: [
-          'One HTTP request, no rendering infrastructure to run',
-          'Fully rendered HTML from managed Chromium, JS included',
-          'Selector scoping to return only the subtree you need',
-          'Antibot and CAPTCHA resolution handled for you',
-          'Cached responses from a global edge network',
-          'Autoscaled fleet with a 99.9% uptime SLA on paid plans'
-        ]
-      }
+    selfHosted: {
+      heading: 'DIY rendering stack',
+      points: [
+        'Run and patch your own headless Chromium fleet',
+        'Write per-site wait logic for JavaScript-rendered pages',
+        'Fight antibot walls and CAPTCHAs with your own proxy pool',
+        'Each browser eats hundreds of MB of RAM per worker',
+        'You build the caching, retries and autoscaling',
+        'Every Chromium upgrade breaks a selector somewhere'
+      ]
+    },
+    microlink: [
+      'One HTTP request, no rendering infrastructure to run',
+      'Fully rendered HTML from managed Chromium, JS included',
+      'Selector scoping to return only the subtree you need',
+      'Antibot and CAPTCHA resolution handled for you',
+      'Cached responses from a global edge network',
+      'Autoscaled fleet with a 99.9% uptime SLA on paid plans'
     ]
   },
-
   features: {
-    title: (
-      <>
-        Built for the way you write <Accent>Go</Accent>.
-      </>
-    ),
     caption: (
       <>
         A REST API that feels native in Go: one call, JSON back, and at home in
@@ -581,35 +453,10 @@ func main() {
         title: 'Zero Infrastructure',
         description:
           'Managed Headless Chrome, autoscaled and load-balanced. No browser pool, no servers, no patching to maintain.'
-      },
-      {
-        title: 'Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
-
-  tool: {
-    title: (
-      <>
-        Try it live in the <Accent>playground</Accent>
-      </>
-    ),
-    caption:
-      'Paste a URL and see the rendered output before you write a line of Go.',
-    cta: {
-      label: 'Open the live demo',
-      href: '/html'
-    }
-  },
-
   faq: {
-    title: 'Go HTML API FAQ',
-    caption: (
-      <>
-        Everything Go developers ask before integrating the Microlink HTML API.
-      </>
-    ),
     questions: [
       {
         question: 'Do I get the source HTML or the rendered DOM?',
@@ -661,23 +508,7 @@ func main() {
           </>
         )
       },
-      {
-        question: 'Is there a free tier or do I need an API key?',
-        answer: (
-          <>
-            <div>
-              Yes, and it is free: sign up for an API key and you get{' '}
-              {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day with proxy,
-              headers and ttl, no credit card. Add it as x-api-key and start
-              extracting.
-            </div>
-            <div>
-              When you need more volume, pick a paid plan: same key, bigger
-              quota. See <Link href='/pricing'>pricing</Link> for the limits.
-            </div>
-          </>
-        )
-      },
+      freeKeyQuestion('extracting'),
       {
         question: 'How fresh is the HTML?',
         answer: (
@@ -694,29 +525,5 @@ func main() {
         )
       }
     ]
-  },
-
-  cta: {
-    title: (
-      <>
-        Start <Accent>extracting</Accent> in Go
-      </>
-    ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Send your first request and get HTML back in minutes.`,
-    primary: {
-      label: 'Get your free API key',
-      cta: 'html-go:footer-cta'
-    },
-    secondary: {
-      label: 'Read the API docs',
-      href: '/docs/api/getting-started/overview'
-    },
-    badges: [
-      'Free API key',
-      `${FREE_PLAN_REQUESTS_PER_DAY} requests/day`,
-      'No credit card'
-    ]
   }
-}
-
-export default go
+})

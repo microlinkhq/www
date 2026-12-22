@@ -7,7 +7,7 @@ const DATED_RECORDS = [
   'src/content/fragments/changelog.md'
 ]
 
-const METADATA_LANGUAGE_PAGES = 'src/components/pages/metadata/lang/config/'
+const METADATA_LANGUAGE_PAGES = 'src/components/pages/metadata/lang/'
 
 const LINK_PREVIEW_PAGE = 'src/pages/link-preview.js'
 

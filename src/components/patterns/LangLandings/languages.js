@@ -5,3 +5,5 @@ export const LANGUAGES = [
   { lang: 'ruby', label: 'Ruby', shortLabel: 'Ruby' },
   { lang: 'go', label: 'Go', shortLabel: 'Go' }
 ]
+
+export const findLanguage = lang => LANGUAGES.find(item => item.lang === lang)

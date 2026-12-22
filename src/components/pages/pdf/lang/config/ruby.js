@@ -1,16 +1,9 @@
 import React from 'react'
-import { CDN_EDGES } from 'helpers/cdn-edges'
+
 import { Link } from 'components/elements/Link'
-import { authenticationAnswer } from 'components/pages/pdf/lang/authentication-answer'
-import { ACCENT } from 'components/pages/pdf/shared'
-import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
-const Accent = ({ children }) => (
-  <span style={{ color: ACCENT }}>{children}</span>
-)
-
-const PAGE_URL = 'https://microlink.io/pdf/ruby'
-const OG_IMAGE = 'https://cdn.microlink.io/banner/pdf.jpeg'
+import { authenticationAnswer } from '../authentication-answer'
+import { Accent, pdfLanding } from '../landing'
 
 const HELPER_SOURCE = `require 'json'
 require 'net/http'
@@ -53,143 +46,42 @@ module Microlink
   end
 end`
 
-const ruby = {
+export default pdfLanding({
   lang: 'ruby',
-  label: 'Ruby',
-
   meta: {
     title: 'Ruby HTML to PDF API without wkhtmltopdf',
     description:
-      'Convert any public URL to a pixel-perfect PDF in Ruby with one HTTP request. No wkhtmltopdf, no wicked_pdf. Works with Rails, Sinatra and Sidekiq.',
-    image: OG_IMAGE,
-    structured: [
+      'Convert any public URL to a pixel-perfect PDF in Ruby with one HTTP request. No wkhtmltopdf, no wicked_pdf. Works with Rails, Sinatra and Sidekiq.'
+  },
+  article: {
+    description:
+      'A developer guide to converting web pages to PDF programmatically in Ruby over the Microlink REST API: request, convert, framework integration, and background jobs without running wkhtmltopdf or a headless browser.',
+    dependencies: 'Ruby 3.0+, standard library only',
+    keywords:
+      'ruby html to pdf api, url to pdf ruby, convert webpage to pdf ruby, wicked_pdf alternative, wkhtmltopdf alternative, generate pdf from html rails'
+  },
+  howTo: {
+    description:
+      'Convert any public URL into a PDF document in Ruby with one HTTP request to the Microlink API in three steps.',
+    client: 'net/http',
+    steps: [
       {
-        '@context': 'https://schema.org',
-        '@type': 'TechArticle',
-        '@id': `${PAGE_URL}#article`,
-        headline: 'HTML to PDF API for Ruby',
-        name: 'HTML to PDF API for Ruby',
-        description:
-          'A developer guide to converting web pages to PDF programmatically in Ruby over the Microlink REST API: request, convert, framework integration, and background jobs without running wkhtmltopdf or a headless browser.',
-        url: PAGE_URL,
-        image: OG_IMAGE,
-        inLanguage: 'en',
-        proficiencyLevel: 'Beginner',
-        dependencies: 'Ruby 3.0+, standard library only',
-        keywords:
-          'ruby html to pdf api, url to pdf ruby, convert webpage to pdf ruby, wicked_pdf alternative, wkhtmltopdf alternative, generate pdf from html rails',
-        author: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io'
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io',
-          logo: {
-            '@type': 'ImageObject',
-            url: 'https://cdn.microlink.io/logo/logo.png'
-          }
-        },
-        isPartOf: {
-          '@type': 'WebSite',
-          '@id': 'https://microlink.io',
-          url: 'https://microlink.io',
-          name: 'Microlink'
-        },
-        about: {
-          '@type': 'SoftwareApplication',
-          name: 'Microlink PDF API',
-          url: 'https://microlink.io/pdf',
-          applicationCategory: ['DeveloperApplication', 'WebAPI']
-        },
-        mainEntityOfPage: PAGE_URL
+        name: 'Send the request',
+        text: 'Make an HTTP GET to api.microlink.io with the url and pdf parameters.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Microlink',
-            item: 'https://microlink.io'
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'PDF API',
-            item: 'https://microlink.io/pdf'
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: 'Ruby',
-            item: PAGE_URL
-          }
-        ]
+        name: 'Read the PDF URL',
+        text: 'Parse the JSON response and read the hosted document from data.pdf.url.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'HowTo',
-        '@id': `${PAGE_URL}#howto`,
-        name: 'How to convert a URL to PDF in Ruby',
-        description:
-          'Convert any public URL into a PDF document in Ruby with one HTTP request to the Microlink API in three steps.',
-        tool: [
-          { '@type': 'HowToTool', name: 'Ruby' },
-          { '@type': 'HowToTool', name: 'net/http' }
-        ],
-        step: [
-          {
-            '@type': 'HowToStep',
-            position: 1,
-            name: 'Send the request',
-            text: 'Make an HTTP GET to api.microlink.io with the url and pdf parameters.',
-            url: `${PAGE_URL}#quickstart`
-          },
-          {
-            '@type': 'HowToStep',
-            position: 2,
-            name: 'Read the PDF URL',
-            text: 'Parse the JSON response and read the hosted document from data.pdf.url.'
-          },
-          {
-            '@type': 'HowToStep',
-            position: 3,
-            name: 'Use the PDF URL',
-            text: 'Serve the hosted document to your users or stream it to disk.'
-          }
-        ]
+        name: 'Use the PDF URL',
+        text: 'Serve the hosted document to your users or stream it to disk.'
       }
     ]
   },
-
-  breadcrumb: [{ label: 'PDF API', href: '/pdf' }, { label: 'Ruby' }],
-
-  hero: {
-    title: (
-      <>
-        <Accent>Ruby</Accent> HTML to PDF API
-      </>
-    ),
-    subtitle:
-      'The PDF API for Ruby apps and AI agents. Any public URL, returned as a PDF with one HTTP request. No wkhtmltopdf binary, no Chrome in your slug, no servers to maintain.',
-    primaryCta: { label: 'Get your free API key', cta: 'pdf-ruby:primary' },
-    secondaryCta: {
-      label: 'Read the docs',
-      href: '/docs/guides/pdf'
-    }
-  },
-
+  replaces:
+    'No wkhtmltopdf binary, no Chrome in your slug, no servers to maintain.',
   quickstart: {
-    title: (
-      <>
-        Convert a URL to <Accent>PDF</Accent> in Ruby
-      </>
-    ),
     caption:
       'No gem and no browser binaries. The Microlink REST API turns any public URL into a hosted PDF with a single HTTP GET. Everything below is standard library, built on net/http, uri and json.',
     steps: [
@@ -262,13 +154,8 @@ end`
       }
     ]
   },
-
   framework: {
-    title: (
-      <>
-        Drop it into your <Accent>app</Accent>
-      </>
-    ),
+    target: 'app',
     caption:
       'A controller, a route, or a background job: the same request becomes ' +
       'your own PDF endpoint, perfect for invoice downloads, nightly reports, ' +
@@ -352,7 +239,6 @@ run app`
       code: 'Microlink.pdf_url(target)'
     }
   },
-
   comparison: {
     title: (
       <>
@@ -361,40 +247,26 @@ run app`
     ),
     caption:
       'Rendering a web page to PDF from Ruby means shelling out to a binary, running a headless browser beside Puma, or drawing the document by hand. The API gives you a real browser rendering engine without any of the infrastructure.',
-    columns: [
-      {
-        tone: 'negative',
-        heading: 'Self-hosted PDF tooling',
-        points: [
-          'wicked_pdf and pdfkit shell out to wkhtmltopdf, archived upstream',
-          'Grover needs Node and Puppeteer installed beside Ruby',
-          'Ferrum and Cuprite drive a Chrome you install, pool and restart',
-          'Prawn draws documents from primitives, never from a URL',
-          'Each browser eats hundreds of MB of RAM; workers crash under load',
-          'Fonts, emoji, and modern CSS break differently on every host'
-        ]
-      },
-      {
-        tone: 'positive',
-        heading: 'Microlink for Ruby',
-        points: [
-          'One HTTP request: net/http and json, nothing to add to the Gemfile',
-          'Runs anywhere: a Rails app, a Sidekiq worker, a rake task, your laptop',
-          'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
-          `Sub-second cached responses from ${CDN_EDGES} edge locations`,
-          'A0-A6, Letter, Legal & Tabloid (set as plain query params)',
-          'Print stylesheets, custom CSS & DOM interaction, no extra deps'
-        ]
-      }
-    ]
+    selfHosted: {
+      heading: 'Self-hosted PDF tooling',
+      points: [
+        'wicked_pdf and pdfkit shell out to wkhtmltopdf, archived upstream',
+        'Grover needs Node and Puppeteer installed beside Ruby',
+        'Ferrum and Cuprite drive a Chrome you install, pool and restart',
+        'Prawn draws documents from primitives, never from a URL',
+        'Each browser eats hundreds of MB of RAM; workers crash under load',
+        'Fonts, emoji, and modern CSS break differently on every host'
+      ]
+    },
+    request:
+      'One HTTP request: net/http and json, nothing to add to the Gemfile',
+    runsOn:
+      'Runs anywhere: a Rails app, a Sidekiq worker, a rake task, your laptop',
+    paperSizes: 'A0-A6, Letter, Legal & Tabloid (set as plain query params)',
+    printStyles:
+      'Print stylesheets, custom CSS & DOM interaction, no extra deps'
   },
-
   features: {
-    title: (
-      <>
-        Built for the way you write <Accent>Ruby</Accent>.
-      </>
-    ),
     caption: (
       <>
         A REST API that feels native in Ruby: one HTTP call, JSON back, and at
@@ -442,36 +314,10 @@ run app`
         title: 'Screen & Print Media',
         description:
           'Print stylesheets apply by default. Set mediaType to screen in the same query to keep the on-screen layout instead.'
-      },
-      {
-        title: 'Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
-
-  tool: {
-    title: (
-      <>
-        Try it live in the <Accent>playground</Accent>
-      </>
-    ),
-    caption:
-      'Paste a URL and see the exact API request before you write a line of Ruby.',
-    cta: {
-      label: 'Open the PDF tool',
-      href: '/tools/website-to-pdf'
-    }
-  },
-
   faq: {
-    title: 'Ruby PDF FAQ',
-    caption: (
-      <>
-        What Ruby developers ask before integrating. For formats, limits, and
-        SLA, see the <Link href='/pdf'>PDF API overview</Link>.
-      </>
-    ),
     questions: [
       {
         question: 'Do I need wkhtmltopdf or a Chrome binary?',
@@ -573,28 +419,11 @@ run app`
       }
     ]
   },
-
   cta: {
-    title: (
-      <>
-        Start <Accent>converting</Accent> in Ruby
-      </>
-    ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Paste the module into a controller and ship a PDF today.`,
-    primary: {
-      label: 'Get your free API key',
-      cta: 'pdf-ruby:footer-cta'
-    },
-    secondary: {
+    nextStep: 'Paste the module into a controller and ship a PDF today.',
+    docs: {
       label: 'Read the API docs',
       href: '/docs/api/getting-started/overview'
-    },
-    badges: [
-      'Free API key',
-      `${FREE_PLAN_REQUESTS_PER_DAY} requests/day`,
-      'No credit card'
-    ]
+    }
   }
-}
-
-export default ruby
+})

@@ -1,160 +1,46 @@
 import React from 'react'
-import { colors } from 'theme'
-import { CDN_EDGES } from 'helpers/cdn-edges'
+
 import { Link } from 'components/elements/Link'
-import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { freeKeyQuestion } from 'components/patterns/LangLandingPage/free-key'
 
-const Accent = ({ children }) => (
-  <span style={{ color: colors.red6 }}>{children}</span>
-)
+import { screenshotLanding } from '../landing'
 
-const PAGE_URL = 'https://microlink.io/screenshot/php'
-const OG_IMAGE = 'https://cdn.microlink.io/banner/screenshot.jpeg'
-
-const php = {
+export default screenshotLanding({
   lang: 'php',
-  label: 'PHP',
-
   meta: {
     title: 'PHP Screenshot API: Capture Any Website in Code',
     description:
-      'Take pixel-perfect website screenshots in PHP with a single HTTP request. No headless Chrome to install. Works with cURL, file_get_contents, Laravel, Symfony & WordPress. Free to start.',
-    image: OG_IMAGE,
-    structured: [
+      'Take pixel-perfect website screenshots in PHP with a single HTTP request. No headless Chrome to install. Works with cURL, file_get_contents, Laravel, Symfony & WordPress. Free to start.'
+  },
+  article: {
+    description:
+      'A developer guide to capturing website screenshots programmatically in PHP over the Microlink REST API: request, capture, framework integration, and deployment without running a headless browser.',
+    dependencies: 'PHP 7.4+, cURL or allow_url_fopen',
+    keywords:
+      'php screenshot api, take screenshot php, website screenshot php, headless chrome php, capture url php, laravel screenshot'
+  },
+  howTo: {
+    description:
+      'Capture a screenshot of any URL in PHP with one HTTP request to the Microlink API in three steps.',
+    client: 'cURL',
+    steps: [
       {
-        '@context': 'https://schema.org',
-        '@type': 'TechArticle',
-        '@id': `${PAGE_URL}#article`,
-        headline: 'Website Screenshot API for PHP',
-        name: 'Website Screenshot API for PHP',
-        description:
-          'A developer guide to capturing website screenshots programmatically in PHP over the Microlink REST API: request, capture, framework integration, and deployment without running a headless browser.',
-        url: PAGE_URL,
-        image: OG_IMAGE,
-        inLanguage: 'en',
-        proficiencyLevel: 'Beginner',
-        dependencies: 'PHP 7.4+, cURL or allow_url_fopen',
-        keywords:
-          'php screenshot api, take screenshot php, website screenshot php, headless chrome php, capture url php, laravel screenshot',
-        author: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io'
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io',
-          logo: {
-            '@type': 'ImageObject',
-            url: 'https://cdn.microlink.io/logo/logo.png'
-          }
-        },
-        isPartOf: {
-          '@type': 'WebSite',
-          '@id': 'https://microlink.io',
-          url: 'https://microlink.io',
-          name: 'Microlink'
-        },
-        about: {
-          '@type': 'SoftwareApplication',
-          name: 'Microlink Screenshot API',
-          url: 'https://microlink.io/screenshot',
-          applicationCategory: ['DeveloperApplication', 'WebAPI']
-        },
-        mainEntityOfPage: PAGE_URL
+        name: 'Send the request',
+        text: 'Make an HTTP GET to api.microlink.io with the url and screenshot parameters.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Microlink',
-            item: 'https://microlink.io'
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Screenshot API',
-            item: 'https://microlink.io/screenshot'
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: 'PHP',
-            item: PAGE_URL
-          }
-        ]
+        name: 'Read the screenshot URL',
+        text: 'Decode the JSON response and read the hosted image from data.screenshot.url.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'HowTo',
-        '@id': `${PAGE_URL}#howto`,
-        name: 'How to take a website screenshot in PHP',
-        description:
-          'Capture a screenshot of any URL in PHP with one HTTP request to the Microlink API in three steps.',
-        tool: [
-          { '@type': 'HowToTool', name: 'PHP' },
-          { '@type': 'HowToTool', name: 'cURL' }
-        ],
-        step: [
-          {
-            '@type': 'HowToStep',
-            position: 1,
-            name: 'Send the request',
-            text: 'Make an HTTP GET to api.microlink.io with the url and screenshot parameters.',
-            url: `${PAGE_URL}#quickstart`
-          },
-          {
-            '@type': 'HowToStep',
-            position: 2,
-            name: 'Read the screenshot URL',
-            text: 'Decode the JSON response and read the hosted image from data.screenshot.url.'
-          },
-          {
-            '@type': 'HowToStep',
-            position: 3,
-            name: 'Use the image URL',
-            text: 'Serve the hosted screenshot to your users or save it to disk.'
-          }
-        ]
+        name: 'Use the image URL',
+        text: 'Serve the hosted screenshot to your users or save it to disk.'
       }
     ]
   },
-
-  breadcrumb: [
-    { label: 'Screenshot API', href: '/screenshot' },
-    { label: 'PHP' }
-  ],
-
-  hero: {
-    title: (
-      <>
-        <Accent>PHP</Accent> Screenshot API
-      </>
-    ),
-    subtitle:
-      'The screenshot API for PHP apps and AI agents. Any URL, captured with one HTTP request. No headless Chrome, no extensions to compile, no servers to maintain.',
-    demoAlt: 'PHP website screenshot API example',
-    primaryCta: {
-      label: 'Get your free API key',
-      cta: 'screenshot-php:primary'
-    },
-    secondaryCta: {
-      label: 'Read the docs',
-      href: '/docs/guides/screenshot'
-    }
-  },
-
+  replaces:
+    'No headless Chrome, no extensions to compile, no servers to maintain.',
   quickstart: {
-    title: (
-      <>
-        Take a <Accent>screenshot</Accent> in PHP
-      </>
-    ),
     caption:
       'No SDK and no headless browser. The Microlink REST API turns any URL into a hosted screenshot with a single HTTP GET. Here it is with file_get_contents and the cURL extension that ship with PHP.',
     steps: [
@@ -243,13 +129,8 @@ file_put_contents('screenshot.png', file_get_contents($image));`
       }
     ]
   },
-
   framework: {
-    title: (
-      <>
-        Drop it into your <Accent>framework</Accent>
-      </>
-    ),
+    target: 'framework',
     caption:
       'A route, a controller, or a shortcode: the same request becomes your ' +
       'own screenshot endpoint, perfect for dynamic Open Graph images on any ' +
@@ -354,49 +235,22 @@ header('Location: ' . $res['data']['screenshot']['url']);`
       }
     ]
   },
-
   comparison: {
-    title: (
-      <>
-        Skip the <Accent>headless Chrome</Accent> maintenance
-      </>
-    ),
+    tool: 'headless Chrome',
     caption:
       'PHP cannot drive a browser on its own. Capturing pages yourself means running Panther or a Node sidecar, shipping a 300 MB browser, and fighting cold starts. The API gives you the same control without any of the infrastructure.',
-    columns: [
-      {
-        tone: 'negative',
-        heading: 'Self-hosted headless Chrome',
-        points: [
-          "PHP can't drive a browser: you run Panther, ChromeDriver or a Node sidecar",
-          'Install & maintain Chromium (~300 MB) plus system libraries',
-          'Each browser eats hundreds of MB of RAM; PHP-FPM workers stall',
-          'Launching Chromium adds seconds of latency per request',
-          'You build the process pool, queueing, retries and autoscaling',
-          'Write your own cookie-banner & ad dismissal scripts'
-        ]
-      },
-      {
-        tone: 'positive',
-        heading: 'Microlink for PHP',
-        points: [
-          'One HTTP request: cURL or file_get_contents, no extension to add',
-          'Runs anywhere: shared hosting, serverless, containers, your laptop',
-          'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
-          `Sub-second cached responses from ${CDN_EDGES} edge locations`,
-          'Built-in adblock removes ads & cookie banners automatically',
-          'Full-page, device emulation, overlays & DOM interaction included'
-        ]
-      }
-    ]
+    selfHosted: [
+      "PHP can't drive a browser: you run Panther, ChromeDriver or a Node sidecar",
+      'Install & maintain Chromium (~300 MB) plus system libraries',
+      'Each browser eats hundreds of MB of RAM; PHP-FPM workers stall',
+      'Launching Chromium adds seconds of latency per request',
+      'You build the process pool, queueing, retries and autoscaling',
+      'Write your own cookie-banner & ad dismissal scripts'
+    ],
+    request: 'One HTTP request: cURL or file_get_contents, no extension to add',
+    runsOn: 'Runs anywhere: shared hosting, serverless, containers, your laptop'
   },
-
   features: {
-    title: (
-      <>
-        Built for the way you write <Accent>PHP</Accent>.
-      </>
-    ),
     caption: (
       <>
         A REST API that feels native in PHP: one HTTP call, JSON back, and at
@@ -445,36 +299,10 @@ header('Location: ' . $res['data']['screenshot']['url']);`
         title: 'Full Browser Control',
         description:
           'Full-page captures, viewport and device emulation, click and wait, plus custom CSS and JavaScript injection.'
-      },
-      {
-        title: 'Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
-
-  tool: {
-    title: (
-      <>
-        Try it live in the <Accent>playground</Accent>
-      </>
-    ),
-    caption:
-      'Paste a URL and see the exact API request before you write a line of PHP.',
-    cta: {
-      label: 'Open the screenshot tool',
-      href: '/tools/website-screenshot'
-    }
-  },
-
   faq: {
-    title: 'PHP Screenshot FAQ',
-    caption: (
-      <>
-        Everything PHP developers ask before integrating the Microlink
-        screenshot API.
-      </>
-    ),
     questions: [
       {
         question: 'Do I need a headless browser or Chrome?',
@@ -536,23 +364,7 @@ header('Location: ' . $res['data']['screenshot']['url']);`
           </>
         )
       },
-      {
-        question: 'Is there a free tier or do I need an API key?',
-        answer: (
-          <>
-            <div>
-              Yes, and it is free: sign up for an API key and you get{' '}
-              {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day with proxy,
-              headers and ttl, no credit card. Add it as x-api-key and start
-              capturing.
-            </div>
-            <div>
-              When you need more volume, pick a paid plan: same key, bigger
-              quota. See <Link href='/pricing'>pricing</Link> for the limits.
-            </div>
-          </>
-        )
-      },
+      freeKeyQuestion('capturing'),
       {
         question: 'How fast is it and how does it scale?',
         answer: (
@@ -574,28 +386,11 @@ header('Location: ' . $res['data']['screenshot']['url']);`
       }
     ]
   },
-
   cta: {
-    title: (
-      <>
-        Start <Accent>capturing</Accent> in PHP
-      </>
-    ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Send your first request and ship a screenshot in minutes.`,
-    primary: {
-      label: 'Get your free API key',
-      cta: 'screenshot-php:footer-cta'
-    },
-    secondary: {
+    nextStep: 'Send your first request and ship a screenshot in minutes.',
+    docs: {
       label: 'Read the API docs',
       href: '/docs/api/getting-started/overview'
-    },
-    badges: [
-      'Free API key',
-      `${FREE_PLAN_REQUESTS_PER_DAY} requests/day`,
-      'No credit card'
-    ]
+    }
   }
-}
-
-export default php
+})

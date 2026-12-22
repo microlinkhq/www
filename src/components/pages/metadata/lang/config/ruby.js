@@ -1,152 +1,46 @@
 import React from 'react'
+
 import { Link } from 'components/elements/Link'
-import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { freeKeyQuestion } from 'components/patterns/LangLandingPage/free-key'
 
-const Accent = ({ children }) => (
-  <span style={{ color: '#3e55ff' }}>{children}</span>
-)
+import { metadataLanding } from '../landing'
 
-const PAGE_URL = 'https://microlink.io/metadata/ruby'
-
-const ruby = {
+export default metadataLanding({
   lang: 'ruby',
-  label: 'Ruby',
-
   meta: {
     title: 'Ruby Metadata API: Extract Metadata from Any URL',
     description:
-      'Extract title, description, image and logo from any URL in Ruby with a single HTTP request. No HTML parsing, no headless browser. Open Graph, Twitter Cards and JSON-LD merged. Free to start.',
-    structured: [
+      'Extract title, description, image and logo from any URL in Ruby with a single HTTP request. No HTML parsing, no headless browser. Open Graph, Twitter Cards and JSON-LD merged. Free to start.'
+  },
+  article: {
+    description:
+      'A developer guide to extracting website metadata programmatically in Ruby over the Microlink REST API: request, extract, framework integration, and link previews without parsing HTML or running a headless browser.',
+    dependencies: 'Ruby 3.0+, standard library only',
+    keywords:
+      'ruby metadata api, website metadata api, url metadata ruby, open graph parser ruby, link preview api, url preview rails'
+  },
+  howTo: {
+    description:
+      'Extract title, description, image and logo from any URL in Ruby with one HTTP request to the Microlink API in three steps.',
+    client: 'Net::HTTP',
+    steps: [
       {
-        '@context': 'https://schema.org',
-        '@type': 'TechArticle',
-        '@id': `${PAGE_URL}#article`,
-        headline: 'Website Metadata API for Ruby',
-        name: 'Website Metadata API for Ruby',
-        description:
-          'A developer guide to extracting website metadata programmatically in Ruby over the Microlink REST API: request, extract, framework integration, and link previews without parsing HTML or running a headless browser.',
-        url: PAGE_URL,
-        inLanguage: 'en',
-        proficiencyLevel: 'Beginner',
-        dependencies: 'Ruby 3.0+, standard library only',
-        keywords:
-          'ruby metadata api, website metadata api, url metadata ruby, open graph parser ruby, link preview api, url preview rails',
-        author: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io'
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io',
-          logo: {
-            '@type': 'ImageObject',
-            url: 'https://cdn.microlink.io/logo/logo.png'
-          }
-        },
-        isPartOf: {
-          '@type': 'WebSite',
-          '@id': 'https://microlink.io',
-          url: 'https://microlink.io',
-          name: 'Microlink'
-        },
-        about: {
-          '@type': 'SoftwareApplication',
-          name: 'Microlink Metadata API',
-          url: 'https://microlink.io/metadata',
-          applicationCategory: ['DeveloperApplication', 'WebAPI']
-        },
-        mainEntityOfPage: PAGE_URL
+        name: 'Send the request',
+        text: 'Make an HTTP GET to api.microlink.io with the url parameter.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Microlink',
-            item: 'https://microlink.io'
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Metadata API',
-            item: 'https://microlink.io/metadata'
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: 'Ruby',
-            item: PAGE_URL
-          }
-        ]
+        name: 'Read the metadata',
+        text: 'Decode the JSON response and read title, description, image and logo from data.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'HowTo',
-        '@id': `${PAGE_URL}#howto`,
-        name: 'How to extract website metadata in Ruby',
-        description:
-          'Extract title, description, image and logo from any URL in Ruby with one HTTP request to the Microlink API in three steps.',
-        tool: [
-          { '@type': 'HowToTool', name: 'Ruby' },
-          { '@type': 'HowToTool', name: 'Net::HTTP' }
-        ],
-        step: [
-          {
-            '@type': 'HowToStep',
-            position: 1,
-            name: 'Send the request',
-            text: 'Make an HTTP GET to api.microlink.io with the url parameter.',
-            url: `${PAGE_URL}#quickstart`
-          },
-          {
-            '@type': 'HowToStep',
-            position: 2,
-            name: 'Read the metadata',
-            text: 'Decode the JSON response and read title, description, image and logo from data.'
-          },
-          {
-            '@type': 'HowToStep',
-            position: 3,
-            name: 'Use the metadata',
-            text: 'Render a link preview, enrich a record, or store the fields.'
-          }
-        ]
+        name: 'Use the metadata',
+        text: 'Render a link preview, enrich a record, or store the fields.'
       }
     ]
   },
-
-  breadcrumb: [{ label: 'Metadata API', href: '/metadata' }, { label: 'Ruby' }],
-
-  hero: {
-    title: (
-      <>
-        <Accent>Ruby</Accent> Metadata API
-      </>
-    ),
-    subtitle:
-      'The metadata API for Ruby apps and AI agents. Any URL, returned as title, description, image and logo with one HTTP request. No HTML parsing, no tag soup, no browser to maintain.',
-    demoAlt: 'Ruby website metadata API example',
-    primaryCta: {
-      label: 'Get your free API key',
-      cta: 'metadata-ruby:primary'
-    },
-    secondaryCta: {
-      label: 'Read the docs',
-      href: '/docs/api/getting-started/overview'
-    }
-  },
-
+  subtitle:
+    'The metadata API for Ruby apps and AI agents. Any URL, returned as title, description, image and logo with one HTTP request. No HTML parsing, no tag soup, no browser to maintain.',
   quickstart: {
-    title: (
-      <>
-        Extract <Accent>metadata</Accent> in Ruby
-      </>
-    ),
     caption:
       'No gem and no parser. The Microlink REST API turns any URL into normalized metadata with a single HTTP GET. Here it is with Net::HTTP and JSON from the Ruby standard library.',
     steps: [
@@ -251,13 +145,7 @@ HTML`
       }
     ]
   },
-
   framework: {
-    title: (
-      <>
-        Drop it into your <Accent>framework</Accent>
-      </>
-    ),
     caption:
       'A Rails controller, a Sinatra route, or a Sidekiq job: the same request becomes your own metadata endpoint for link previews and enrichment.',
     examples: [
@@ -358,49 +246,30 @@ puts JSON.pretty_generate(data)`
       }
     ]
   },
-
   comparison: {
-    title: (
-      <>
-        Skip the <Accent>tag-parsing</Accent> maintenance
-      </>
-    ),
     caption:
       'Rolling your own means fetching HTML, parsing Open Graph and Twitter Cards with Nokogiri, merging JSON-LD and oEmbed, and wiring Selenium or Ferrum for JavaScript-injected tags. The API gives you normalized metadata from any page without any of the moving parts.',
-    columns: [
-      {
-        tone: 'negative',
-        heading: 'DIY tag parsing',
-        points: [
-          'Fetch the HTML and parse og, twitter and meta tags yourself',
-          'Merge JSON-LD, oEmbed and microdata by hand: every site differs',
-          'Resolve relative image and logo URLs against redirects yourself',
-          'JavaScript-injected tags need a headless browser: a 300 MB binary',
-          'Each browser eats hundreds of MB of RAM per worker',
-          'You build the caching, retries and autoscaling'
-        ]
-      },
-      {
-        tone: 'positive',
-        heading: 'Microlink for Ruby',
-        points: [
-          'One HTTP request: Net::HTTP from the standard library, no gem to add',
-          'Open Graph, Twitter Cards, JSON-LD and oEmbed merged for you',
-          'Image and logo as absolute URLs, relative paths resolved',
-          'JavaScript-injected tags captured with prerender=true',
-          'Cached responses from a global edge network',
-          'Autoscaled fleet with a 99.9% uptime SLA on paid plans'
-        ]
-      }
+    selfHosted: {
+      heading: 'DIY tag parsing',
+      points: [
+        'Fetch the HTML and parse og, twitter and meta tags yourself',
+        'Merge JSON-LD, oEmbed and microdata by hand: every site differs',
+        'Resolve relative image and logo URLs against redirects yourself',
+        'JavaScript-injected tags need a headless browser: a 300 MB binary',
+        'Each browser eats hundreds of MB of RAM per worker',
+        'You build the caching, retries and autoscaling'
+      ]
+    },
+    microlink: [
+      'One HTTP request: Net::HTTP from the standard library, no gem to add',
+      'Open Graph, Twitter Cards, JSON-LD and oEmbed merged for you',
+      'Image and logo as absolute URLs, relative paths resolved',
+      'JavaScript-injected tags captured with prerender=true',
+      'Cached responses from a global edge network',
+      'Autoscaled fleet with a 99.9% uptime SLA on paid plans'
     ]
   },
-
   features: {
-    title: (
-      <>
-        Built for the way you write <Accent>Ruby</Accent>.
-      </>
-    ),
     caption: (
       <>
         A REST API that feels native in Ruby: one call, JSON back, and at home
@@ -449,36 +318,10 @@ puts JSON.pretty_generate(data)`
         title: 'Zero Infrastructure',
         description:
           'Managed Headless Chrome, autoscaled and load-balanced. No browser pool, no servers, no patching to maintain.'
-      },
-      {
-        title: 'Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
-
-  tool: {
-    title: (
-      <>
-        Try it live in the <Accent>playground</Accent>
-      </>
-    ),
-    caption:
-      'Paste a URL and see the exact metadata response before you write a line of Ruby.',
-    cta: {
-      label: 'Open the sharing debugger',
-      href: '/tools/sharing-debugger'
-    }
-  },
-
   faq: {
-    title: 'Ruby Metadata API FAQ',
-    caption: (
-      <>
-        Everything Ruby developers ask before integrating the Microlink metadata
-        API.
-      </>
-    ),
     questions: [
       {
         question: 'Which metadata sources are covered?',
@@ -530,23 +373,7 @@ puts JSON.pretty_generate(data)`
           </>
         )
       },
-      {
-        question: 'Is there a free tier or do I need an API key?',
-        answer: (
-          <>
-            <div>
-              Yes, and it is free: sign up for an API key and you get{' '}
-              {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day with proxy,
-              headers and ttl, no credit card. Add it as x-api-key and start
-              extracting.
-            </div>
-            <div>
-              When you need more volume, pick a paid plan: same key, bigger
-              quota. See <Link href='/pricing'>pricing</Link> for the limits.
-            </div>
-          </>
-        )
-      },
+      freeKeyQuestion('extracting'),
       {
         question: 'How fresh is the metadata?',
         answer: (
@@ -563,29 +390,5 @@ puts JSON.pretty_generate(data)`
         )
       }
     ]
-  },
-
-  cta: {
-    title: (
-      <>
-        Start <Accent>extracting</Accent> in Ruby
-      </>
-    ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Send your first request and ship metadata in minutes.`,
-    primary: {
-      label: 'Get your free API key',
-      cta: 'metadata-ruby:footer-cta'
-    },
-    secondary: {
-      label: 'Read the API docs',
-      href: '/docs/api/getting-started/overview'
-    },
-    badges: [
-      'Free API key',
-      `${FREE_PLAN_REQUESTS_PER_DAY} requests/day`,
-      'No credit card'
-    ]
   }
-}
-
-export default ruby
+})

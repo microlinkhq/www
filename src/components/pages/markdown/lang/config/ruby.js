@@ -1,155 +1,46 @@
 import React from 'react'
+
 import { Link } from 'components/elements/Link'
-import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { freeKeyQuestion } from 'components/patterns/LangLandingPage/free-key'
 
-const Accent = ({ children }) => (
-  <span style={{ color: 'rgb(224, 0, 172)' }}>{children}</span>
-)
+import { markdownLanding } from '../landing'
 
-const PAGE_URL = 'https://microlink.io/markdown/ruby'
-
-const ruby = {
+export default markdownLanding({
   lang: 'ruby',
-  label: 'Ruby',
-
   meta: {
     title: 'Ruby URL to Markdown API: Convert Any Website in Code',
     description:
-      'Convert any URL to clean markdown in Ruby with a single HTTP request. No headless browser, no readability pipeline to maintain. Built for LLM ingestion, RAG and agents. Free to start.',
-    structured: [
+      'Convert any URL to clean markdown in Ruby with a single HTTP request. No headless browser, no readability pipeline to maintain. Built for LLM ingestion, RAG and agents. Free to start.'
+  },
+  article: {
+    description:
+      'A developer guide to converting web pages to clean markdown programmatically in Ruby over the Microlink REST API: request, convert, framework integration, and LLM pipelines without running a headless browser or a readability pipeline.',
+    dependencies: 'Ruby 3.0+, standard library only',
+    keywords:
+      'ruby url to markdown, url to markdown api, html to markdown ruby, llm ingestion ruby, rag pipeline web data, convert webpage to markdown rails'
+  },
+  howTo: {
+    description:
+      'Convert any URL to clean markdown in Ruby with one HTTP request to the Microlink API in three steps.',
+    client: 'Net::HTTP',
+    steps: [
       {
-        '@context': 'https://schema.org',
-        '@type': 'TechArticle',
-        '@id': `${PAGE_URL}#article`,
-        headline: 'URL to Markdown API for Ruby',
-        name: 'URL to Markdown API for Ruby',
-        description:
-          'A developer guide to converting web pages to clean markdown programmatically in Ruby over the Microlink REST API: request, convert, framework integration, and LLM pipelines without running a headless browser or a readability pipeline.',
-        url: PAGE_URL,
-        inLanguage: 'en',
-        proficiencyLevel: 'Beginner',
-        dependencies: 'Ruby 3.0+, standard library only',
-        keywords:
-          'ruby url to markdown, url to markdown api, html to markdown ruby, llm ingestion ruby, rag pipeline web data, convert webpage to markdown rails',
-        author: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io'
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io',
-          logo: {
-            '@type': 'ImageObject',
-            url: 'https://cdn.microlink.io/logo/logo.png'
-          }
-        },
-        isPartOf: {
-          '@type': 'WebSite',
-          '@id': 'https://microlink.io',
-          url: 'https://microlink.io',
-          name: 'Microlink'
-        },
-        about: {
-          '@type': 'SoftwareApplication',
-          name: 'Microlink URL to Markdown API',
-          url: 'https://microlink.io/markdown',
-          applicationCategory: ['DeveloperApplication', 'WebAPI']
-        },
-        mainEntityOfPage: PAGE_URL
+        name: 'Send the request',
+        text: 'Make an HTTP GET to api.microlink.io with the url and markdown parameters.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Microlink',
-            item: 'https://microlink.io'
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'URL to Markdown API',
-            item: 'https://microlink.io/markdown'
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: 'Ruby',
-            item: PAGE_URL
-          }
-        ]
+        name: 'Read the markdown',
+        text: 'Decode the JSON response and read the markdown string from data.markdown.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'HowTo',
-        '@id': `${PAGE_URL}#howto`,
-        name: 'How to convert a URL to markdown in Ruby',
-        description:
-          'Convert any URL to clean markdown in Ruby with one HTTP request to the Microlink API in three steps.',
-        tool: [
-          { '@type': 'HowToTool', name: 'Ruby' },
-          { '@type': 'HowToTool', name: 'Net::HTTP' }
-        ],
-        step: [
-          {
-            '@type': 'HowToStep',
-            position: 1,
-            name: 'Send the request',
-            text: 'Make an HTTP GET to api.microlink.io with the url and markdown parameters.',
-            url: `${PAGE_URL}#quickstart`
-          },
-          {
-            '@type': 'HowToStep',
-            position: 2,
-            name: 'Read the markdown',
-            text: 'Decode the JSON response and read the markdown string from data.markdown.'
-          },
-          {
-            '@type': 'HowToStep',
-            position: 3,
-            name: 'Use the markdown',
-            text: 'Feed it to your LLM, RAG index, or save it as a .md file.'
-          }
-        ]
+        name: 'Use the markdown',
+        text: 'Feed it to your LLM, RAG index, or save it as a .md file.'
       }
     ]
   },
-
-  breadcrumb: [
-    { label: 'URL to Markdown API', href: '/markdown' },
-    { label: 'Ruby' }
-  ],
-
-  hero: {
-    title: (
-      <>
-        <Accent>Ruby</Accent> URL to Markdown API
-      </>
-    ),
-    subtitle:
-      'The Markdown API for Ruby apps and AI agents. Web pages, PDFs and Office files, returned as clean Markdown with one HTTP request. No headless browser, no readability pipeline, no servers to maintain.',
-    demoAlt: 'Ruby URL to markdown API example',
-    primaryCta: {
-      label: 'Get your free API key',
-      cta: 'markdown-ruby:primary'
-    },
-    secondaryCta: {
-      label: 'Read the docs',
-      href: '/docs/guides/content-conversion/url-to-markdown'
-    }
-  },
-
+  subtitle:
+    'The Markdown API for Ruby apps and AI agents. Web pages, PDFs and Office files, returned as clean Markdown with one HTTP request. No headless browser, no readability pipeline, no servers to maintain.',
   quickstart: {
-    title: (
-      <>
-        Convert a URL to <Accent>markdown</Accent> in Ruby
-      </>
-    ),
     caption:
       'No gem and no browser. The Microlink REST API turns any URL into clean markdown with a single HTTP GET. Here it is with Net::HTTP and JSON from the Ruby standard library.',
     steps: [
@@ -249,13 +140,7 @@ File.write('page.md', Net::HTTP.get(uri))`
       }
     ]
   },
-
   framework: {
-    title: (
-      <>
-        Drop it into your <Accent>framework</Accent>
-      </>
-    ),
     caption:
       'A Rails controller, a Sinatra route, or a Sidekiq job: the same request becomes your own URL-to-markdown primitive for agents and RAG pipelines.',
     examples: [
@@ -361,49 +246,30 @@ puts res.dig('data', 'markdown')`
       }
     ]
   },
-
   comparison: {
-    title: (
-      <>
-        Skip the <Accent>readability pipeline</Accent> maintenance
-      </>
-    ),
     caption:
       'Rolling your own means fetching HTML, running a readability extractor, converting to markdown, and wiring Selenium or Ferrum when a page needs JavaScript. The API gives you clean markdown from any page without any of the moving parts.',
-    columns: [
-      {
-        tone: 'negative',
-        heading: 'DIY extraction pipeline',
-        points: [
-          'Fetch HTML, then chain a readability + markdown converter yourself',
-          'Every site breaks your selectors in its own special way',
-          'JavaScript-rendered pages need Selenium, Ferrum or Cuprite plus Chrome',
-          'Each browser eats hundreds of MB of RAM; Puma workers stall',
-          'You build the queueing, retries, caching and autoscaling',
-          'Output quality drifts as sites change; you own the fixes'
-        ]
-      },
-      {
-        tone: 'positive',
-        heading: 'Microlink for Ruby',
-        points: [
-          'One HTTP request: Net::HTTP from the standard library, no gem to add',
-          'Runs anywhere: Heroku, Rails, serverless, containers, your laptop',
-          'Real browser rendering built in with prerender=true',
-          'CSS selector scoping keeps tokens focused on the content',
-          'Cached responses from a global edge network',
-          'Autoscaled fleet with a 99.9% uptime SLA on paid plans'
-        ]
-      }
+    selfHosted: {
+      heading: 'DIY extraction pipeline',
+      points: [
+        'Fetch HTML, then chain a readability + markdown converter yourself',
+        'Every site breaks your selectors in its own special way',
+        'JavaScript-rendered pages need Selenium, Ferrum or Cuprite plus Chrome',
+        'Each browser eats hundreds of MB of RAM; Puma workers stall',
+        'You build the queueing, retries, caching and autoscaling',
+        'Output quality drifts as sites change; you own the fixes'
+      ]
+    },
+    microlink: [
+      'One HTTP request: Net::HTTP from the standard library, no gem to add',
+      'Runs anywhere: Heroku, Rails, serverless, containers, your laptop',
+      'Real browser rendering built in with prerender=true',
+      'CSS selector scoping keeps tokens focused on the content',
+      'Cached responses from a global edge network',
+      'Autoscaled fleet with a 99.9% uptime SLA on paid plans'
     ]
   },
-
   features: {
-    title: (
-      <>
-        Built for the way you write <Accent>Ruby</Accent>.
-      </>
-    ),
     caption: (
       <>
         A REST API that feels native in Ruby: one call, JSON back, and at home
@@ -454,36 +320,10 @@ puts res.dig('data', 'markdown')`
         title: 'text/markdown Responses',
         description:
           'embed=markdown returns the page as text/markdown. Pipe it straight into a file, a queue, or a prompt.'
-      },
-      {
-        title: 'Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
-
-  tool: {
-    title: (
-      <>
-        Try it live in the <Accent>playground</Accent>
-      </>
-    ),
-    caption:
-      'Paste a URL and see the exact markdown output before you write a line of Ruby.',
-    cta: {
-      label: 'Open the URL to Markdown tool',
-      href: '/tools/url-to-markdown'
-    }
-  },
-
   faq: {
-    title: 'Ruby URL to Markdown FAQ',
-    caption: (
-      <>
-        Everything Ruby developers ask before integrating the Microlink URL to
-        Markdown API.
-      </>
-    ),
     questions: [
       {
         question: 'Do I need a headless browser?',
@@ -541,23 +381,7 @@ puts res.dig('data', 'markdown')`
           </>
         )
       },
-      {
-        question: 'Is there a free tier or do I need an API key?',
-        answer: (
-          <>
-            <div>
-              Yes, and it is free: sign up for an API key and you get{' '}
-              {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day with proxy,
-              headers and ttl, no credit card. Add it as x-api-key and start
-              converting.
-            </div>
-            <div>
-              When you need more volume, pick a paid plan: same key, bigger
-              quota. See <Link href='/pricing'>pricing</Link> for the limits.
-            </div>
-          </>
-        )
-      },
+      freeKeyQuestion('converting'),
       {
         question: 'Can I get the response as markdown instead of JSON?',
         answer: (
@@ -571,29 +395,5 @@ puts res.dig('data', 'markdown')`
         )
       }
     ]
-  },
-
-  cta: {
-    title: (
-      <>
-        Start <Accent>converting</Accent> in Ruby
-      </>
-    ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Send your first request and ship markdown in minutes.`,
-    primary: {
-      label: 'Get your free API key',
-      cta: 'markdown-ruby:footer-cta'
-    },
-    secondary: {
-      label: 'Read the API docs',
-      href: '/docs/guides/content-conversion/url-to-markdown'
-    },
-    badges: [
-      'Free API key',
-      `${FREE_PLAN_REQUESTS_PER_DAY} requests/day`,
-      'No credit card'
-    ]
   }
-}
-
-export default ruby
+})
