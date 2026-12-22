@@ -242,6 +242,14 @@
       },
       {
         "files": [
+          "static/render.html"
+        ],
+        "rules": [
+          "react-doctor/no-document-write"
+        ]
+      },
+      {
+        "files": [
           "src/components/pages/editor/with-script.js",
           "src/helpers/html-to-image.js"
         ],

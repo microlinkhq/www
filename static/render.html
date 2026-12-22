@@ -1,0 +1,70 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Microlink HTML render</title>
+<script>
+(() => {
+  const query = new URLSearchParams(location.search)
+  const fit = query.get('html.fit') === '1'
+  return (() => fetch('data:,').then(
+  () => { throw new Error('network access is not blocked') },
+  () => undefined
+))()
+    .then(() => (payload => new Response(new Blob([Uint8Array.from(atob(payload.replace(/-/g, '+').replace(/_/g, '/')), char => char.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text())(query.get('html.gz')))
+    .then(text => (([html, defaults]) => {
+  const query = new URLSearchParams(location.search)
+  const valueOf = name => query.has(name) ? query.get(name) : Object.hasOwn(defaults, name) ? defaults[name] : null
+  const escapeHtml = value => value.replace(/[&<>"']/g, char => '&#' + char.charCodeAt(0) + ';')
+  const asIs = value => value
+  const fill = (text, encode) => text.replace(/{{\s*([A-Za-z_][\w-]*)\s*}}/g, (placeholder, name) => {
+    const value = valueOf(name)
+    return value === null ? placeholder : encode(value)
+  })
+  return html.replace(/(<!--[\s\S]*?(?:-->|$))|(<(script|style|xmp|iframe|noembed|noframes|noscript|plaintext)(?=[\s/>])(?:"[^"]*"|'[^']*'|[^'">])*>)([\s\S]*?)(?=<\/\3\s*>|$)|<(textarea|title)(?=[\s/>])(?:"[^"]*"|'[^']*'|[^'">])*>[\s\S]*?(?=<\/\5\s*>|$)|<[A-Za-z](?:"[^"]*"|'[^']*'|[^'">])*>|{{\s*([A-Za-z_][\w-]*)\s*}}/gi, (match, comment, rawTextTag, rawTextName, rawText) => {
+    if (comment !== undefined) return fill(comment, asIs)
+    if (rawTextTag !== undefined) return fill(rawTextTag, escapeHtml) + fill(rawText, asIs)
+    return fill(match, escapeHtml)
+  })
+})(JSON.parse(text)))
+    .then(html => {
+  document.open()
+  document.write(html)
+  document.close()
+})
+    .then(() => {
+  for (const image of document.images) image.loading = 'eager'
+})
+    .then(() => fit && (() => {
+  const pin = () => document.documentElement.style.setProperty('height', (() => {
+  const clipBottom = node => {
+    let limit = Infinity
+    let parent = node.parentElement
+    while (parent) {
+      const style = getComputedStyle(parent)
+      const overflow = style.overflow + ' ' + style.overflowY
+      if (/hidden|scroll|auto|clip/.test(overflow)) {
+        limit = Math.min(limit, parent.getBoundingClientRect().bottom + window.scrollY)
+      }
+      parent = parent.parentElement
+    }
+    return limit
+  }
+  const nodes = [document.body, ...document.body.querySelectorAll('*')]
+    .filter(node => node.tagName !== 'SCRIPT' && node.tagName !== 'STYLE')
+  const bottom = nodes.reduce((tallest, node) => {
+    const rect = node.getBoundingClientRect()
+    const margin = parseFloat(getComputedStyle(node).marginBottom) || 0
+    const edge = rect.bottom + window.scrollY + margin
+    return Math.max(tallest, Math.min(edge, clipBottom(node)))
+  }, 0)
+  return Math.min(20000, Math.max(1, Math.ceil(bottom) || 1))
+})() + 'px', 'important')
+  pin()
+  new ResizeObserver(pin).observe(document.body)
+  document.addEventListener('load', pin, true)
+  document.fonts.addEventListener('loadingdone', pin)
+})())
+    .catch(error => {
+  document.documentElement.textContent = 'The HTML could not be rendered: ' + error.message
+})
+})()
+</script>

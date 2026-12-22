@@ -1,7 +1,13 @@
 import microlink from './microlink'
 import { HTML_RENDER_FAILED_CODE, HTML_TOO_LARGE_CODE } from './api-error'
+import {
+  FILL_PATTERN,
+  FIT_PARAM,
+  PAYLOAD_PARAM,
+  VARIABLE_PATTERN
+} from './html-render-page'
 
-export const RENDER_URL = 'https://example.com/'
+export const RENDER_URL = 'https://microlink.io/render.html'
 
 export const MAX_REQUEST_URL_LENGTH = 8000
 
@@ -21,33 +27,6 @@ export const DEFAULT_OPTIONS = {
   format: 'png',
   fullPage: false
 }
-
-export const MAX_FIT_HEIGHT = 20000
-
-export const MEASURE_CONTENT_HEIGHT = `() => {
-  const clipBottom = node => {
-    let limit = Infinity
-    let parent = node.parentElement
-    while (parent) {
-      const style = getComputedStyle(parent)
-      const overflow = style.overflow + ' ' + style.overflowY
-      if (/hidden|scroll|auto|clip/.test(overflow)) {
-        limit = Math.min(limit, parent.getBoundingClientRect().bottom + window.scrollY)
-      }
-      parent = parent.parentElement
-    }
-    return limit
-  }
-  const nodes = [document.body, ...document.body.querySelectorAll('*')]
-    .filter(node => node.tagName !== 'SCRIPT' && node.tagName !== 'STYLE')
-  const bottom = nodes.reduce((tallest, node) => {
-    const rect = node.getBoundingClientRect()
-    const margin = parseFloat(getComputedStyle(node).marginBottom) || 0
-    const edge = rect.bottom + window.scrollY + margin
-    return Math.max(tallest, Math.min(edge, clipBottom(node)))
-  }, 0)
-  return Math.min(${MAX_FIT_HEIGHT}, Math.max(1, Math.ceil(bottom) || 1))
-}`
 
 const BASE64_CHUNK = 0x8000
 
@@ -87,8 +66,6 @@ export const toRenderOptions = (options = {}) => {
   }
 }
 
-export const VARIABLE_PATTERN = /{{\s*([A-Za-z_][\w-]*)\s*}}/g
-
 export const findVariables = html => [
   ...new Set(Array.from(html.matchAll(VARIABLE_PATTERN), match => match[1]))
 ]
@@ -99,42 +76,6 @@ export const activeValues = (html, values = {}) =>
       .filter(name => Object.hasOwn(values, name))
       .map(name => [name, String(values[name])])
   )
-
-const RAW_TEXT_ELEMENTS = [
-  'script',
-  'style',
-  'xmp',
-  'iframe',
-  'noembed',
-  'noframes',
-  'noscript',
-  'plaintext'
-]
-
-const RAW_TEXT_NAMES = RAW_TEXT_ELEMENTS.join('|')
-
-const ESCAPABLE_RAW_TEXT_NAMES = 'textarea|title'
-
-const TAG_BODY = '(?:"[^"]*"|\'[^\']*\'|[^\'">])*>'
-
-const COMMENT_SOURCE = '(<!--[\\s\\S]*?(?:-->|$))'
-
-const RAW_TEXT_SOURCE = `(<(${RAW_TEXT_NAMES})(?=[\\s/>])${TAG_BODY})([\\s\\S]*?)(?=<\\/\\3\\s*>|$)`
-
-const ESCAPABLE_RAW_TEXT_SOURCE = `<(${ESCAPABLE_RAW_TEXT_NAMES})(?=[\\s/>])${TAG_BODY}[\\s\\S]*?(?=<\\/\\5\\s*>|$)`
-
-const TAG_SOURCE = `<[A-Za-z]${TAG_BODY}`
-
-const FILL_PATTERN = new RegExp(
-  [
-    COMMENT_SOURCE,
-    RAW_TEXT_SOURCE,
-    ESCAPABLE_RAW_TEXT_SOURCE,
-    TAG_SOURCE,
-    VARIABLE_PATTERN.source
-  ].join('|'),
-  'gi'
-)
 
 const escapeHtml = value =>
   value.replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`)
@@ -160,82 +101,32 @@ export const fillVariables = (html, values = {}) => {
   )
 }
 
-export const FILL_IN_PAGE = `([html, defaults]) => {
-  const query = new URLSearchParams(location.search)
-  const valueOf = name => query.has(name) ? query.get(name) : Object.hasOwn(defaults, name) ? defaults[name] : null
-  const escapeHtml = value => value.replace(/[&<>"']/g, char => '&#' + char.charCodeAt(0) + ';')
-  const asIs = value => value
-  const fill = (text, encode) => text.replace(/${VARIABLE_PATTERN.source}/g, (placeholder, name) => {
-    const value = valueOf(name)
-    return value === null ? placeholder : encode(value)
-  })
-  return html.replace(/${FILL_PATTERN.source}/gi, (match, comment, rawTextTag, rawTextName, rawText) => {
-    if (comment !== undefined) return fill(comment, asIs)
-    if (rawTextTag !== undefined) return fill(rawTextTag, escapeHtml) + fill(rawText, asIs)
-    return fill(match, escapeHtml)
-  })
-}`
-
-const decompressInPage = payload =>
-  `new Response(new Blob([Uint8Array.from(atob('${payload}'.replace(/-/g, '+').replace(/_/g, '/')), char => char.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text()`
-
-const WRITE_DOCUMENT = `html => {
-  document.open()
-  document.write(html)
-  document.close()
-}`
-
-const LOAD_EAGERLY = `() => {
-  for (const image of document.images) image.loading = 'eager'
-}`
-
-const PIN_TO_CONTENT = `() => {
-  const pin = () => document.documentElement.style.setProperty('height', (${MEASURE_CONTENT_HEIGHT})() + 'px', 'important')
-  pin()
-  new ResizeObserver(pin).observe(document.body)
-  document.addEventListener('load', pin, true)
-  document.fonts.addEventListener('loadingdone', pin)
-}`
-
-export const RENDER_FAILED_IN_PAGE = 'The HTML could not be rendered: '
-
-const SHOW_FAILURE = `error => {
-  document.documentElement.textContent = '${RENDER_FAILED_IN_PAGE}' + error.message
-}`
-
-export const renderScript = (payload, { fullPage }) =>
-  [
-    decompressInPage(payload),
-    `.then(text => (${FILL_IN_PAGE})(JSON.parse(text)))`,
-    `.then(${WRITE_DOCUMENT})`,
-    `.then(${LOAD_EAGERLY})`,
-    ...(fullPage ? [`.then(${PIN_TO_CONTENT})`] : []),
-    `.catch(${SHOW_FAILURE})`
-  ].join('\n')
-
 export const compressPayload = (html, values) =>
   compressHtml(JSON.stringify([html, values]))
 
-export const renderTarget = values => {
-  const search = new URLSearchParams(values).toString()
-  return search ? `${RENDER_URL}?${search}` : RENDER_URL
+export const renderTarget = (payload, values = {}, { fullPage } = {}) => {
+  const search = new URLSearchParams(values)
+  if (fullPage) search.set(FIT_PARAM, '1')
+  search.set(PAYLOAD_PARAM, payload)
+  return `${RENDER_URL}?${search}`
 }
 
-export const toQuery = (payload, options) => {
+export const toQuery = options => {
   const { width, height, scale, format, fullPage } = toRenderOptions(options)
   return {
     meta: false,
     adblock: false,
     viewport: { width, height, deviceScaleFactor: scale },
-    screenshot: fullPage ? { type: format, element: 'html' } : { type: format },
-    scripts: renderScript(payload, { fullPage })
+    screenshot: fullPage ? { type: format, element: 'html' } : { type: format }
   }
 }
 
 export const buildRender = async (html, options, values = {}) => {
   const active = activeValues(html, values)
-  const target = renderTarget(active)
-  const query = toQuery(await compressPayload(html, active), options)
+  const { fullPage } = toRenderOptions(options)
+  const payload = await compressPayload(html, active)
+  const target = renderTarget(payload, active, { fullPage })
+  const query = toQuery(options)
   const url = microlink.apiUrl(target, { ...query, embed: 'screenshot.url' })
   return { target, query, url }
 }

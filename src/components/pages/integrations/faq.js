@@ -125,19 +125,19 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What can my AI agent do with it?',
-    text: "Screenshot any URL, generate a PDF, convert a webpage to clean Markdown or HTML, pull normalized metadata and brand logos, scrape custom fields with CSS selectors, extract video and audio sources, collect every link, image, and email, run a Lighthouse audit, detect a site's tech stack, search Google as structured data, and run custom JavaScript in a browser sandbox, all through natural language.",
+    text: "Screenshot any URL, generate a PDF, convert a webpage to clean Markdown or HTML, pull normalized metadata and brand logos, scrape custom fields with CSS selectors, extract video and audio sources, collect every link, image, and email, run a Lighthouse audit, measure how a page loads, detect a site's tech stack, search Google as structured data, and run custom JavaScript in a browser sandbox, all through natural language.",
     answer: (
       <>
         <div>
           Screenshot any URL, generate a PDF, convert a webpage to clean
           Markdown or HTML, pull normalized metadata and brand logos, scrape
           custom fields with CSS selectors, extract video and audio sources,
-          collect every link, image, and email, run a Lighthouse audit, detect a
-          site&apos;s tech stack, search Google as structured data, and run
-          custom JavaScript in a browser sandbox.
+          collect every link, image, and email, run a Lighthouse audit, measure
+          how a page loads, detect a site&apos;s tech stack, search Google as
+          structured data, and run custom JavaScript in a browser sandbox.
         </div>
         <div>
-          All twenty-one product tools are available through natural language:
+          All twenty-two product tools are available through natural language:
           no code, no API calls, no configuration beyond the initial setup.
         </div>
       </>
