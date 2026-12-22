@@ -158,7 +158,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How hard is it to migrate from Iframely to Microlink?',
-    text: 'For the data shape, it is short. Iframely returns title, description, thumbnail, oEmbed-style media, and links. Microlink returns the same normalized fields plus image palettes, logos, and color metadata. For the iframe.ly/api/iframely endpoint, swap to api.microlink.io with the same url parameter and add an API key if you need higher\u00a0limits.',
+    text: 'For the data shape, it is short. Iframely returns title, description, thumbnail, oEmbed-style media, and links. Microlink returns the same normalized fields plus image palettes, logos, and color metadata. For the iframe.ly/api/iframely endpoint, swap to api.microlink.io with the same url parameter and add a paid plan API key if you need higher\u00a0limits.',
     answer: (
       <>
         <div>
@@ -170,7 +170,7 @@ export const FAQ_ITEMS = [
         <div>
           For the iframe.ly/api/iframely endpoint, swap to{' '}
           <Link href='https://api.microlink.io'>api.microlink.io</Link> with the
-          same <b>url</b> parameter and add a Microlink API key if you need
+          same <b>url</b> parameter and add a paid plan API key if you need
           higher limits. The{' '}
           <Link href='/docs/guides/embed'>embed&nbsp;guide</Link> walks through
           the full&nbsp;mapping.

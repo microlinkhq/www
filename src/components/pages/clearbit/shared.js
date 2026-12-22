@@ -284,7 +284,7 @@ export const COMPARISON = {
 
 export const PRICING_CAPTION = (
   <Text>
-    One price per 1,000 requests on every tier, and one quota behind every
+    One price per 1,000 requests on every Pro tier, and one quota behind every
     product. A request returns the <Link href='/brand'>logo</Link>, its palette
     and the page <Link href='/metadata'>metadata</Link> together, and a cached
     response costs nothing.

@@ -264,7 +264,7 @@ export const COMPARISON = {
 
 export const PRICING_CAPTION = (
   <Text>
-    One price per 1,000 requests on every tier, and one quota behind every
+    One price per 1,000 requests on every Pro tier, and one quota behind every
     product. Spend it on <Link href='/markdown'>Markdown</Link>, screenshots,
     PDFs or <Link href='/search'>Search</Link> in whatever mix the month needs.
     A page that returns 200 words and a page that returns 20,000 cost the same.

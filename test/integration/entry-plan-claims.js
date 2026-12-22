@@ -9,7 +9,9 @@ const PRO_ONLY_FACTS_STATED_FOR_EVERY_PAID_PLAN = [
   /\[paid plan\]\(\/pricing\) from \$/i,
   /whichever tier/i,
   /every self-serve (?:plan|tier|<Link[^>]*>tier)/i,
-  /every paid plan prices/i
+  /every paid plan prices/i,
+  /per 1,000 requests on every (?:tier|plan)/i,
+  /price per 1,000 does not move with the plan/i
 ]
 
 const flagged = text =>
@@ -32,7 +34,9 @@ describe('entry plan claims', () => {
         'Every self-serve tier works out',
         "Every self-serve <Link href='/pricing'>tier</Link> works out",
         '$1.07 on every self-serve plan',
-        'every paid plan prices Search the same'
+        'every paid plan prices Search the same',
+        'One price per 1,000 requests on every tier',
+        'and the price per 1,000 does not move with the plan'
       ].filter(text => !flagged(text))
     ).toEqual([])
     expect(flagged('Pro plans start at 46,000 a month')).toBe(false)

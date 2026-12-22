@@ -273,8 +273,8 @@ export const COMPARISON = {
 
 export const PRICING_CAPTION = (
   <Text>
-    One price per 1,000 requests on every tier, with the browser, the proxy and
-    the cache included. Spend the quota on{' '}
+    One price per 1,000 requests on every Pro tier, with the browser, the proxy
+    and the cache included. Spend the quota on{' '}
     <Link href='/screenshot'>screenshots</Link>, <Link href='/pdf'>PDFs</Link>{' '}
     or scraping in whatever mix the month needs, and stop sizing workers for the
     busiest hour.
