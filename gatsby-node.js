@@ -40,6 +40,9 @@ const {
 const { cardKey, reuseRenderedCards } = require('./src/helpers/og-card-cache')
 const { OG_IMAGE_VERSION } = require('./src/helpers/og-image-version')
 const { contentLastModified } = require('./src/helpers/content-last-modified')
+const {
+  embedProviderSlug
+} = require('./src/components/pages/embed-url/indexable')
 
 const GIT_TIMESTAMPS = JSON.parse(
   readFileSync(
@@ -389,14 +392,12 @@ const DEV_PROVIDER_ALLOWLIST = new Set([
   'facebook',
   'canva'
 ])
-const EMBED_PROVIDER_PATH = /^\/tools\/embed-url\/([^/]+)\/?$/
 
 exports.onCreatePage = ({ page, actions }) => {
   if (process.env.NODE_ENV !== 'development') return
 
-  const match = page.path.match(EMBED_PROVIDER_PATH)
-  if (!match) return // not a provider subtool page (keeps the tool index)
-  if (DEV_PROVIDER_ALLOWLIST.has(match[1])) return
+  const provider = embedProviderSlug(page.path)
+  if (!provider || DEV_PROVIDER_ALLOWLIST.has(provider)) return
 
   actions.deletePage(page)
 }
