@@ -1,57 +1,20 @@
 import React from 'react'
 
-import { Link } from 'components/elements/Link'
-import { freeKeyQuestion } from 'components/patterns/LangLandingPage/free-key'
-
 import { metadataLanding } from '../landing'
 
 export default metadataLanding({
   lang: 'go',
-  meta: {
-    title: 'Go Metadata API: Extract Metadata from Any URL',
-    description:
-      'Extract title, description, image and logo from any URL in Go with a single HTTP request. No HTML parsing, no headless browser. Open Graph, Twitter Cards and JSON-LD merged. Free to start.'
-  },
-  article: {
-    description:
-      'A developer guide to extracting website metadata programmatically in Go over the Microlink REST API: request, extract, framework integration, and link previews without parsing HTML or running a headless browser.',
-    dependencies: 'Go 1.21+, standard library only',
-    keywords:
-      'go metadata api, website metadata api, url metadata golang, open graph parser go, link preview api, url preview golang'
-  },
-  howTo: {
-    description:
-      'Extract title, description, image and logo from any URL in Go with one HTTP request to the Microlink API in three steps.',
-    client: 'net/http',
-    steps: [
-      {
-        name: 'Send the request',
-        text: 'Make an HTTP GET to api.microlink.io with the url parameter.'
-      },
-      {
-        name: 'Read the metadata',
-        text: 'Decode the JSON response and read title, description, image and logo from data.'
-      },
-      {
-        name: 'Use the metadata',
-        text: 'Render a link preview, enrich a record, or store the fields.'
-      }
-    ]
-  },
-  subtitle:
-    'The metadata API for Go apps and AI agents. Any URL, returned as title, description, image and logo with one HTTP request. No HTML parsing, no tag soup, no browser to maintain.',
+  client: 'net/http',
+  dependencies: 'Go 1.21+, standard library only',
+  keywords:
+    'go metadata api, website metadata api, url metadata golang, open graph parser go, link preview api, url preview golang',
   quickstart: {
-    caption:
-      'No module and no parser. The Microlink REST API turns any URL into normalized metadata with a single HTTP GET. Here it is with net/http from the Go standard library.',
-    steps: [
-      {
-        title: 'Extract any URL',
-        description:
-          'A few lines with the standard library, no module to add. Point it at a page and read the metadata from the JSON response.',
-        code: {
-          language: 'go',
-          title: 'extract.go',
-          source: `package main
+    builtWith: 'net/http from the Go standard library',
+    firstCall: 'A few lines with the standard library, no module to add.',
+    extract: {
+      language: 'go',
+      title: 'extract.go',
+      source: `package main
 
 import (
   "encoding/json"
@@ -85,16 +48,11 @@ func main() {
   fmt.Println(payload.Data.Title)
   fmt.Println(payload.Data.Description)
 }`
-        }
-      },
-      {
-        title: 'Pick the fields you need',
-        description:
-          'Title, description, publisher, author, date, lang, image and logo all come back in one call. Build exactly the object your product needs.',
-        code: {
-          language: 'go',
-          title: 'fields.go',
-          source: `package main
+    },
+    fields: {
+      language: 'go',
+      title: 'fields.go',
+      source: `package main
 
 import (
   "encoding/json"
@@ -131,16 +89,11 @@ func main() {
 
   fmt.Printf("%+v\n", payload.Data)
 }`
-        }
-      },
-      {
-        title: 'Render JavaScript pages',
-        description:
-          'Tags injected by client-side JavaScript only exist after the page renders. Prerender with a real browser and wait for them, still one request.',
-        code: {
-          language: 'go',
-          title: 'spa.go',
-          source: `package main
+    },
+    render: {
+      language: 'go',
+      title: 'spa.go',
+      source: `package main
 
 import (
   "encoding/json"
@@ -168,16 +121,11 @@ func main() {
 
   fmt.Println(payload.Data.Title)
 }`
-        }
-      },
-      {
-        title: 'Build a link preview',
-        description:
-          'Image and logo come back as absolute URLs to the original files. Drop them straight into an img tag and you have a link preview.',
-        code: {
-          language: 'go',
-          title: 'link_preview.go',
-          source: `package main
+    },
+    linkPreview: {
+      language: 'go',
+      title: 'link_preview.go',
+      source: `package main
 
 import (
   "encoding/json"
@@ -223,13 +171,11 @@ func main() {
   <p>%s</p>
 </a>\`, data.URL, image, data.Title, data.Description)
 }`
-        }
-      }
-    ]
+    }
   },
   framework: {
-    caption:
-      'A Gin handler, an Echo route, or an enrichment worker: the same request becomes your own metadata endpoint for link previews and data pipelines.',
+    uses: 'A Gin handler, an Echo route, or an enrichment worker',
+    purpose: 'link previews and data pipelines',
     examples: [
       {
         id: 'gin',
@@ -399,147 +345,32 @@ func main() {
     ]
   },
   comparison: {
-    caption:
-      'Rolling your own means fetching HTML, parsing Open Graph and Twitter Cards with goquery, merging JSON-LD and oEmbed, and adding chromedp for JavaScript-injected tags. The API gives you normalized metadata from any page without any of the moving parts.',
-    selfHosted: {
-      heading: 'DIY tag parsing',
-      points: [
-        'Fetch the HTML and parse og, twitter and meta tags yourself',
-        'Merge JSON-LD, oEmbed and microdata by hand: every site differs',
-        'Resolve relative image and logo URLs against redirects yourself',
-        'JavaScript-injected tags need a headless browser: a 300 MB binary',
-        'Each browser eats hundreds of MB of RAM per worker',
-        'You build the caching, retries and autoscaling'
-      ]
-    },
-    microlink: [
-      'One HTTP request: net/http from the standard library, no module to add',
-      'Open Graph, Twitter Cards, JSON-LD and oEmbed merged for you',
-      'Image and logo as absolute URLs, relative paths resolved',
-      'JavaScript-injected tags captured with prerender=true',
-      'Cached responses from a global edge network',
-      'Autoscaled fleet with a 99.9% uptime SLA on paid plans'
-    ]
+    diy: 'Rolling your own means fetching HTML, parsing Open Graph and Twitter Cards with goquery, merging JSON-LD and oEmbed, and adding chromedp for JavaScript-injected tags.',
+    request:
+      'One HTTP request: net/http from the standard library, no module to add'
   },
   features: {
-    caption: (
-      <>
-        A REST API that feels native in Go: one call, JSON back, and at home in
-        anything from a CLI tool to a worker fleet. Read the{' '}
-        <Link href='/docs/api/getting-started/overview'>API overview</Link> to
-        go deeper.
-      </>
-    ),
-    items: [
-      {
-        title: 'No HTML Parsing',
-        description:
-          'No tag soup, no regex, no DOM library to install. One HTTP GET returns a normalized JSON object.'
-      },
-      {
-        title: 'Standard Library Only',
-        description:
-          'net/http and encoding/json ship with Go, so the examples compile with zero external modules.'
-      },
-      {
-        title: 'Every Source Merged',
-        description:
-          'Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata and plain HTML tags are merged into a single normalized response.'
-      },
-      {
-        title: 'Absolute Asset URLs',
-        description:
-          'Image and logo come back as absolute URLs to the original files, with relative paths already resolved.'
-      },
-      {
-        title: 'JavaScript Rendering',
-        description:
-          'Tags injected by client-side JavaScript are captured too, with prerender=true and waitForSelector.'
-      },
-      {
-        title: 'Link Preview Ready',
-        description:
-          'Title, description, image, logo and publisher are exactly the fields a link preview card needs. One call, one card.'
-      },
-      {
-        title: 'Framework Friendly',
-        description:
-          'Drop it into Gin, Echo, or an enrichment worker as a handler in a few lines.'
-      },
-      {
-        title: 'Zero Infrastructure',
-        description:
-          'Managed Headless Chrome, autoscaled and load-balanced. No browser pool, no servers, no patching to maintain.'
-      }
-    ]
+    summary:
+      'one call, JSON back, and at home in anything from a CLI tool to a worker fleet',
+    dependencies: {
+      title: 'Standard Library Only',
+      description:
+        'net/http and encoding/json ship with Go, so the examples compile with zero external modules.'
+    },
+    frameworks:
+      'Drop it into Gin, Echo, or an enrichment worker as a handler in a few lines.'
   },
   faq: {
-    questions: [
-      {
-        question: 'Which metadata sources are covered?',
-        answer: (
-          <>
-            <div>
-              Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa and
-              plain HTML tags, all merged and normalized into a single JSON
-              response, so you never parse tag soup yourself.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Do I need to install a module?',
-        answer: (
-          <>
-            <div>
-              No. The examples use net/http and encoding/json from the Go
-              standard library, so they compile with zero external dependencies.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'What about tags rendered by JavaScript?',
-        answer: (
-          <>
-            <div>
-              Pass <code>prerender=true</code> and the page is rendered in a
-              real browser before extraction, so tags injected by React, Vue or
-              any client-side framework are captured too. Combine it with{' '}
-              <code>waitForSelector</code> to wait for specific content.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Are image and logo URLs ready to use?',
-        answer: (
-          <>
-            <div>
-              Yes. They come back as absolute URLs with relative paths already
-              resolved, so you can put them straight in an <code>img</code> tag
-              or store them as-is. They point to the original files, wherever
-              the page hosts them.
-            </div>
-          </>
-        )
-      },
-      freeKeyQuestion('extracting'),
-      {
-        question: 'How fresh is the metadata?',
-        answer: (
-          <>
-            <div>
-              Responses are cached at the edge with a sane default TTL, and you
-              control freshness per request. See the{' '}
-              <Link href='/docs/api/getting-started/overview'>
-                API overview
-              </Link>{' '}
-              for cache parameters.
-            </div>
-          </>
-        )
-      }
-    ]
+    install: {
+      question: 'Do I need to install a module?',
+      answer: (
+        <>
+          <div>
+            No. The examples use net/http and encoding/json from the Go standard
+            library, so they compile with zero external dependencies.
+          </div>
+        </>
+      )
+    }
   }
 })

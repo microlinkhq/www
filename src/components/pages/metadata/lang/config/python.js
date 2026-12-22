@@ -1,57 +1,20 @@
 import React from 'react'
 
-import { Link } from 'components/elements/Link'
-import { freeKeyQuestion } from 'components/patterns/LangLandingPage/free-key'
-
 import { metadataLanding } from '../landing'
 
 export default metadataLanding({
   lang: 'python',
-  meta: {
-    title: 'Python Metadata API: Extract Metadata from Any URL',
-    description:
-      'Extract title, description, image and logo from any URL in Python with a single HTTP request. No HTML parsing, no headless browser. Open Graph, Twitter Cards and JSON-LD merged. Free to start.'
-  },
-  article: {
-    description:
-      'A developer guide to extracting website metadata programmatically in Python over the Microlink REST API: request, extract, framework integration, and link previews without parsing HTML or running a headless browser.',
-    dependencies: 'Python 3.8+, standard library only',
-    keywords:
-      'python metadata api, website metadata api, url metadata python, open graph parser python, link preview api, url preview python'
-  },
-  howTo: {
-    description:
-      'Extract title, description, image and logo from any URL in Python with one HTTP request to the Microlink API in three steps.',
-    client: 'urllib',
-    steps: [
-      {
-        name: 'Send the request',
-        text: 'Make an HTTP GET to api.microlink.io with the url parameter.'
-      },
-      {
-        name: 'Read the metadata',
-        text: 'Decode the JSON response and read title, description, image and logo from data.'
-      },
-      {
-        name: 'Use the metadata',
-        text: 'Render a link preview, enrich a record, or store the fields.'
-      }
-    ]
-  },
-  subtitle:
-    'The metadata API for Python apps and AI agents. Any URL, returned as title, description, image and logo with one HTTP request. No HTML parsing, no tag soup, no browser to maintain.',
+  client: 'urllib',
+  dependencies: 'Python 3.8+, standard library only',
+  keywords:
+    'python metadata api, website metadata api, url metadata python, open graph parser python, link preview api, url preview python',
   quickstart: {
-    caption:
-      'No package and no parser. The Microlink REST API turns any URL into normalized metadata with a single HTTP GET. Here it is with urllib and json from the Python standard library.',
-    steps: [
-      {
-        title: 'Extract any URL',
-        description:
-          'A few lines with the standard library, no pip install to run. Point it at a page and read the metadata from the JSON response.',
-        code: {
-          language: 'python',
-          title: 'extract.py',
-          source: `import json
+    builtWith: 'urllib and json from the Python standard library',
+    firstCall: 'A few lines with the standard library, no pip install to run.',
+    extract: {
+      language: 'python',
+      title: 'extract.py',
+      source: `import json
 import urllib.parse
 import urllib.request
 
@@ -64,16 +27,11 @@ print(data['title'])        # 'Microlink | Web scraping API for AI agents'
 print(data['description'])  # 'The web scraping API for AI agents. Any URL, rendered in a real browser, returned as HTML, markdown, screenshots or PDFs over MCP or code. Free API key.'
 print(data['image']['url']) # absolute URL
 print(data['logo']['url'])  # absolute URL`
-        }
-      },
-      {
-        title: 'Pick the fields you need',
-        description:
-          'Title, description, publisher, author, date, lang, image and logo all come back in one call. Build exactly the object your product needs.',
-        code: {
-          language: 'python',
-          title: 'fields.py',
-          source: `import json
+    },
+    fields: {
+      language: 'python',
+      title: 'fields.py',
+      source: `import json
 import urllib.parse
 import urllib.request
 
@@ -92,16 +50,11 @@ preview = {
     'image': (data.get('image') or {}).get('url'),
     'logo': (data.get('logo') or {}).get('url'),
 }`
-        }
-      },
-      {
-        title: 'Render JavaScript pages',
-        description:
-          'Tags injected by client-side JavaScript only exist after the page renders. Prerender with a real browser and wait for them, still one request.',
-        code: {
-          language: 'python',
-          title: 'spa.py',
-          source: `import json
+    },
+    render: {
+      language: 'python',
+      title: 'spa.py',
+      source: `import json
 import urllib.parse
 import urllib.request
 
@@ -115,16 +68,11 @@ with urllib.request.urlopen(f'https://api.microlink.io?{params}') as res:
     data = json.load(res)['data']
 
 print(data['title'])`
-        }
-      },
-      {
-        title: 'Build a link preview',
-        description:
-          'Image and logo come back as absolute URLs to the original files. Drop them straight into an img tag and you have a link preview.',
-        code: {
-          language: 'python',
-          title: 'link_preview.py',
-          source: `import json
+    },
+    linkPreview: {
+      language: 'python',
+      title: 'link_preview.py',
+      source: `import json
 import urllib.parse
 import urllib.request
 
@@ -141,13 +89,11 @@ html = f'''
     <strong>{data['title']}</strong>
     <p>{data['description']}</p>
   </a>'''`
-        }
-      }
-    ]
+    }
   },
   framework: {
-    caption:
-      'A FastAPI route, a Flask endpoint, or an enrichment worker: the same request becomes your own metadata endpoint for link previews and CRM enrichment.',
+    uses: 'A FastAPI route, a Flask endpoint, or an enrichment worker',
+    purpose: 'link previews and CRM enrichment',
     examples: [
       {
         id: 'fastapi',
@@ -261,148 +207,33 @@ print(json.dumps(data, indent=2))`
     ]
   },
   comparison: {
-    caption:
-      'Rolling your own means fetching HTML, parsing Open Graph and Twitter Cards with BeautifulSoup, merging JSON-LD and oEmbed, and adding Playwright for JavaScript-injected tags. The API gives you normalized metadata from any page without any of the moving parts.',
-    selfHosted: {
-      heading: 'DIY tag parsing',
-      points: [
-        'Fetch the HTML and parse og, twitter and meta tags yourself',
-        'Merge JSON-LD, oEmbed and microdata by hand: every site differs',
-        'Resolve relative image and logo URLs against redirects yourself',
-        'JavaScript-injected tags need a headless browser: a 300 MB binary',
-        'Each browser eats hundreds of MB of RAM per worker',
-        'You build the caching, retries and autoscaling'
-      ]
-    },
-    microlink: [
-      'One HTTP request: urllib from the standard library, no pip install',
-      'Open Graph, Twitter Cards, JSON-LD and oEmbed merged for you',
-      'Image and logo as absolute URLs, relative paths resolved',
-      'JavaScript-injected tags captured with prerender=true',
-      'Cached responses from a global edge network',
-      'Autoscaled fleet with a 99.9% uptime SLA on paid plans'
-    ]
+    diy: 'Rolling your own means fetching HTML, parsing Open Graph and Twitter Cards with BeautifulSoup, merging JSON-LD and oEmbed, and adding Playwright for JavaScript-injected tags.',
+    request:
+      'One HTTP request: urllib from the standard library, no pip install'
   },
   features: {
-    caption: (
-      <>
-        A REST API that feels native in Python: one call, JSON back, and at home
-        in anything from a notebook to a worker fleet. Read the{' '}
-        <Link href='/docs/api/getting-started/overview'>API overview</Link> to
-        go deeper.
-      </>
-    ),
-    items: [
-      {
-        title: 'No HTML Parsing',
-        description:
-          'No tag soup, no regex, no DOM library to install. One HTTP GET returns a normalized JSON object.'
-      },
-      {
-        title: 'Standard Library Only',
-        description:
-          'urllib and json ship with Python, so the examples run with zero pip installs and nothing to vendor.'
-      },
-      {
-        title: 'Every Source Merged',
-        description:
-          'Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata and plain HTML tags are merged into a single normalized response.'
-      },
-      {
-        title: 'Absolute Asset URLs',
-        description:
-          'Image and logo come back as absolute URLs to the original files, with relative paths already resolved.'
-      },
-      {
-        title: 'JavaScript Rendering',
-        description:
-          'Tags injected by client-side JavaScript are captured too, with prerender=true and waitForSelector.'
-      },
-      {
-        title: 'Link Preview Ready',
-        description:
-          'Title, description, image, logo and publisher are exactly the fields a link preview card needs. One call, one card.'
-      },
-      {
-        title: 'Framework Friendly',
-        description:
-          'Drop it into FastAPI, Flask, or an enrichment worker as a route or a few-line function.'
-      },
-      {
-        title: 'Zero Infrastructure',
-        description:
-          'Managed Headless Chrome, autoscaled and load-balanced. No browser pool, no servers, no patching to maintain.'
-      }
-    ]
+    summary:
+      'one call, JSON back, and at home in anything from a notebook to a worker fleet',
+    dependencies: {
+      title: 'Standard Library Only',
+      description:
+        'urllib and json ship with Python, so the examples run with zero pip installs and nothing to vendor.'
+    },
+    frameworks:
+      'Drop it into FastAPI, Flask, or an enrichment worker as a route or a few-line function.'
   },
   faq: {
-    questions: [
-      {
-        question: 'Which metadata sources are covered?',
-        answer: (
-          <>
-            <div>
-              Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa and
-              plain HTML tags, all merged and normalized into a single JSON
-              response, so you never parse tag soup yourself.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Do I need to install a package?',
-        answer: (
-          <>
-            <div>
-              No. The examples use urllib and json from the Python standard
-              library. If you already use requests or httpx, the same call is
-              one line shorter. See the FastAPI tab above.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'What about tags rendered by JavaScript?',
-        answer: (
-          <>
-            <div>
-              Pass <code>prerender=true</code> and the page is rendered in a
-              real browser before extraction, so tags injected by React, Vue or
-              any client-side framework are captured too. Combine it with{' '}
-              <code>waitForSelector</code> to wait for specific content.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Are image and logo URLs ready to use?',
-        answer: (
-          <>
-            <div>
-              Yes. They come back as absolute URLs with relative paths already
-              resolved, so you can put them straight in an <code>img</code> tag
-              or store them as-is. They point to the original files, wherever
-              the page hosts them.
-            </div>
-          </>
-        )
-      },
-      freeKeyQuestion('extracting'),
-      {
-        question: 'How fresh is the metadata?',
-        answer: (
-          <>
-            <div>
-              Responses are cached at the edge with a sane default TTL, and you
-              control freshness per request. See the{' '}
-              <Link href='/docs/api/getting-started/overview'>
-                API overview
-              </Link>{' '}
-              for cache parameters.
-            </div>
-          </>
-        )
-      }
-    ]
+    install: {
+      question: 'Do I need to install a package?',
+      answer: (
+        <>
+          <div>
+            No. The examples use urllib and json from the Python standard
+            library. If you already use requests or httpx, the same call is one
+            line shorter. See the FastAPI tab above.
+          </div>
+        </>
+      )
+    }
   }
 })
