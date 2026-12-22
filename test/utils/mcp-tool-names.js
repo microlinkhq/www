@@ -4,16 +4,15 @@ import { expect } from 'vitest'
 const TOOL_DEFINITION = /name: '(microlink_\w+)'/g
 const README_ACTION_ROW = /^\| `(microlink_\w+)` `\w+` \|/gm
 
-export const uniqueMatches = (content, pattern) =>
-  [...new Set(Array.from(content.matchAll(pattern), ([, name]) => name))].sort()
+export const uniqueMatches = (content, ...patterns) => {
+  const names = patterns.flatMap(pattern =>
+    Array.from(content.matchAll(pattern), ([, name]) => name)
+  )
+  return [...new Set(names)].sort()
+}
 
 export const mcpToolNames = source =>
-  [
-    ...new Set([
-      ...uniqueMatches(source, TOOL_DEFINITION),
-      ...uniqueMatches(source, README_ACTION_ROW)
-    ])
-  ].sort()
+  uniqueMatches(source, TOOL_DEFINITION, README_ACTION_ROW)
 
 const PACKAGE_URL = 'https://registry.npmjs.org/@microlink/mcp/latest'
 const REQUEST_TIMEOUT = 15_000
