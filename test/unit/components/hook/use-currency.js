@@ -82,7 +82,8 @@ describe('CurrencyProvider in the browser', () => {
   test.each([
     ['Asia/Kolkata', 'USD:IN'],
     ['Europe/Madrid', 'EUR:'],
-    ['America/New_York', 'USD:']
+    ['America/New_York', 'USD:'],
+    [undefined, 'USD:']
   ])('%s reads %s', async (timeZone, value) => {
     expect(await valueAfterMount(timeZone)).toBe(value)
   })
