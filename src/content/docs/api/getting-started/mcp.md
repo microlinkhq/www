@@ -75,6 +75,7 @@ Once you've added the MCP to your favorite LLM client, try asking it to take a s
 
 - **microlink_lighthouse**: Run a Lighthouse audit.
 - **microlink_technologies**: Detect the technologies that a site uses.
+- **microlink_load_metrics**: Measure how a page loads in a real browser: requests, bytes, TTFB, FCP and load time. It needs an API key, and the free one works.
 - **microlink_function**: Run a JavaScript function in a remote browser.
 
 ### Sign in, get help and buy a plan
