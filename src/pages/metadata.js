@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react'
+import React, { useState } from 'react'
 import { SECTION_VERTICAL_SPACING, theme } from 'theme'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { Link } from 'components/elements/Link'
@@ -19,9 +19,11 @@ import {
   TOP_FAQ_ITEMS
 } from 'components/pages/metadata/product-information'
 import { UseCases } from 'components/pages/metadata/use-cases'
-import { ACCENT, Subhead } from 'components/pages/metadata/shared'
+import Subhead from 'components/elements/Subhead'
+import { ACCENT } from 'components/pages/metadata/shared'
 import { Stack } from 'components/pages/metadata/stack'
 import { Timings } from 'components/pages/metadata/timings'
+import { useRequestTimings } from 'components/hook/use-request-timings'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { SAVED_METADATA } from 'helpers/saved-metadata'
 
@@ -185,58 +187,19 @@ export const Head = () => (
   />
 )
 
-const INITIAL_TIMING_MS = 14
-
-const randomTimingMs = () => Math.floor(Math.random() * (25 - 14 + 1)) + 14
-
 const MetaPage = () => {
-  const [timingMs, setTimingMs] = useState(INITIAL_TIMING_MS)
-  const [timingUrl, setTimingUrl] = useState(SAVED_METADATA.url)
-  const [timingHistory, setTimingHistory] = useState([
-    { ms: INITIAL_TIMING_MS, url: SAVED_METADATA.url }
-  ])
+  const [timings, onRequestTiming] = useRequestTimings(SAVED_METADATA.url)
   const [currentUrl, setCurrentUrl] = useState(SAVED_METADATA.url)
   const [currentData, setCurrentData] = useState(SAVED_METADATA)
-
-  useEffect(() => {
-    const ms = randomTimingMs()
-    setTimingMs(prev => (prev === INITIAL_TIMING_MS ? ms : prev))
-    setTimingHistory(prev =>
-      prev.map(entry =>
-        entry.ms === INITIAL_TIMING_MS ? { ...entry, ms } : entry
-      )
-    )
-  }, [])
-
-  const handleRequestTiming = useCallback((ms, url) => {
-    setTimingMs(ms)
-    setTimingUrl(url)
-    setTimingHistory(prev => {
-      const filtered = prev.filter(e => e.url !== url)
-      return [{ ms, url }, ...filtered].slice(0, 20)
-    })
-  }, [])
-
-  const handleUrlChange = useCallback(url => {
-    setCurrentUrl(url)
-  }, [])
-
-  const handleDataChange = useCallback(data => {
-    setCurrentData(data)
-  }, [])
 
   return (
     <Layout>
       <Hero
-        onRequestTiming={handleRequestTiming}
-        onUrlChange={handleUrlChange}
-        onDataChange={handleDataChange}
+        onRequestTiming={onRequestTiming}
+        onUrlChange={setCurrentUrl}
+        onDataChange={setCurrentData}
       />
-      <Timings
-        timingMs={timingMs}
-        timingUrl={timingUrl}
-        timingHistory={timingHistory}
-      />
+      <Timings {...timings} />
       <Capabilities currentUrl={currentUrl} currentData={currentData} />
       <CodeExample currentUrl={currentUrl} />
       <Clients />

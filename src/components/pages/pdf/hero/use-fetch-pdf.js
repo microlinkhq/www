@@ -1,9 +1,11 @@
 import { useCallback } from 'react'
-import { responseHeaders } from 'helpers/response-headers'
 import { mqlCode } from 'helpers/mql-code'
-import { normalizeApiError } from 'helpers/api-error'
-import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
+import {
+  AWAITING_ASSET,
+  nerdStatsOf,
+  useApiRequest
+} from 'components/patterns/BrowserHero/use-hero-request'
 import { pdfParams, pdfQuery } from './pdf-options'
 
 export const pdfSnippets = (url, options) =>
@@ -11,81 +13,44 @@ export const pdfSnippets = (url, options) =>
 
 export const useFetchPdf = ({
   onRequestTiming,
-  abortRef,
-  hasPdfRef,
   imgKeyRef,
   awaitingSrcRef,
-  setIsLoading,
-  setError,
   setPdfSrc,
-  setNerdStats,
-  options
-}) =>
-  useCallback(
-    async (url, { track, options: requestOptions = options } = {}) => {
+  options,
+  ...state
+}) => {
+  const { setNerdStats } = state
+  const request = useApiRequest(state)
+
+  return useCallback(
+    (url, { track, options: requestOptions = options } = {}) => {
       if (track) trackEvent('demo submit', { product: 'pdf' })
-      if (abortRef.current) abortRef.current.abort()
-      const controller = new window.AbortController()
-      abortRef.current = controller
-
       awaitingSrcRef.current = null
-      setIsLoading(true)
-      setError(null)
-      setNerdStats(null)
+      return request(
+        pdfQuery(url, requestOptions),
+        ({ res, json, elapsedMs }) => {
+          onRequestTiming?.(elapsedMs, url)
 
-      const t0 = Date.now()
+          const data = json?.data
+          if (data) setNerdStats(nerdStatsOf(res, data))
 
-      let waitForPdfRender = false
-      try {
-        const { res, json } = await fetchApi(pdfQuery(url, requestOptions), {
-          signal: controller.signal
-        })
-        if (controller.signal.aborted) return
-        const elapsedMs = Date.now() - t0
-
-        if (!res.ok) {
-          setError(normalizeApiError(json, res))
-          return
-        }
-
-        onRequestTiming?.(elapsedMs, url)
-
-        const data = json?.data
-        if (data) {
-          setNerdStats({
-            stats: responseHeaders(res.headers),
-            response: JSON.stringify(data, null, 2)
-          })
-        }
-
-        const src = data?.pdf?.url
-        if (src) {
+          const src = data?.pdf?.url
+          if (!src) return
           awaitingSrcRef.current = src
-          hasPdfRef.current = true
           imgKeyRef.current += 1
           setPdfSrc(src)
-          waitForPdfRender = true
+          return AWAITING_ASSET
         }
-      } catch (err) {
-        if (err.name !== 'AbortError' && !controller.signal.aborted) {
-          setError(normalizeApiError.fromNetwork(err))
-        }
-      } finally {
-        if (!waitForPdfRender && !controller.signal.aborted) {
-          setIsLoading(false)
-        }
-      }
+      )
     },
     [
+      request,
       onRequestTiming,
-      abortRef,
-      hasPdfRef,
       imgKeyRef,
       awaitingSrcRef,
-      setIsLoading,
-      setError,
       setPdfSrc,
       setNerdStats,
       options
     ]
   )
+}

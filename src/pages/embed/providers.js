@@ -72,7 +72,7 @@ import Layout from 'components/patterns/Layout'
 import { UNAVATAR_TOKEN } from 'helpers/unavatar'
 
 import { FeaturedToolCard } from 'components/patterns/Tools/ToolCards'
-import { TOOLS } from 'components/patterns/Tools/toolCatalog'
+import { findTool } from 'components/patterns/Tools/toolCatalog'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const UNAVATAR = 'https://unavatar.io'
@@ -2046,12 +2046,7 @@ const CatchAll = () => (
         mx: 'auto'
       })}
     >
-      {(() => {
-        const embedTool = TOOLS.flatMap(c => c.tools).find(
-          t => t.href === '/tools/embed-url'
-        )
-        return embedTool ? <FeaturedToolCard {...embedTool} /> : null
-      })()}
+      <FeaturedToolCard {...findTool('/tools/embed-url')} />
     </Box>
   </Container>
 )

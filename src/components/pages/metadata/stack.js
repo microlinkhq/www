@@ -15,7 +15,10 @@ import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { Focus as FocusIcon } from 'components/icons/Focus'
-import { ACCENT, Caption, FIRST_URL, HERO_LAYOUT, Subhead } from './shared'
+import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
+import Caption from 'components/patterns/Caption/Caption'
+import Subhead from 'components/elements/Subhead'
+import { ACCENT, FIRST_URL } from './shared'
 
 const CARD_TITLE_FONT_SIZE = [2, 2, 3, 3]
 
@@ -318,7 +321,7 @@ export const Stack = ({ currentUrl }) => {
       <Flex
         css={theme({
           width: '100%',
-          maxWidth: HERO_LAYOUT.maxWidth,
+          maxWidth: STORY_LAYOUT.maxWidth,
           mx: 'auto',
           flexDirection: 'column',
           alignItems: 'center',

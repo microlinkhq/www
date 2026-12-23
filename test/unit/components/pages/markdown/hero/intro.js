@@ -13,10 +13,7 @@ vi.mock('components/patterns/Caption/Caption', async importOriginal => {
 })
 
 test('the title is the only heading of the markdown hero intro', () => {
-  const markup = renderMarkup(
-    <HeroIntro heroLayout={{ secondaryWidth: '100%' }} />,
-    { url: '/markdown' }
-  )
+  const markup = renderMarkup(<HeroIntro />, { url: '/markdown' })
   expect(headingsOf(markup)).toEqual([
     { level: 1, text: 'URL to Markdown API' }
   ])

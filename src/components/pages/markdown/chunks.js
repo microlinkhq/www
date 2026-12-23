@@ -10,14 +10,10 @@ import ArrowLink from 'components/patterns/ArrowLink'
 import { stripForDisplay } from 'helpers/browser-address'
 import { CHUNK_EXAMPLE } from './chunk-example'
 import { CHUNK_FACTS } from './content'
-import {
-  Caption,
-  DocumentHeader,
-  DocumentViewer,
-  HERO_LAYOUT,
-  Subhead,
-  WordCountBadge
-} from './shared'
+import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
+import Caption from 'components/patterns/Caption/Caption'
+import Subhead from 'components/elements/Subhead'
+import { DocumentHeader, DocumentViewer, WordCountBadge } from './shared'
 
 const CHUNK_PREVIEW_LINES = 4
 
@@ -135,7 +131,7 @@ export const Chunks = () => (
     <Flex
       css={theme({
         width: '100%',
-        maxWidth: HERO_LAYOUT.maxWidth,
+        maxWidth: STORY_LAYOUT.maxWidth,
         mx: 'auto',
         flexDirection: ['column', 'column', 'column', 'row'],
         alignItems: 'center',
@@ -145,7 +141,7 @@ export const Chunks = () => (
       <Flex
         css={theme({
           flexDirection: 'column',
-          width: ['100%', '100%', '100%', HERO_LAYOUT.secondaryWidth],
+          width: ['100%', '100%', '100%', STORY_LAYOUT.secondaryWidth],
           alignItems: ['center', 'center', 'center', 'flex-start'],
           gap: [3, 3, 4, 4]
         })}
@@ -203,7 +199,7 @@ export const Chunks = () => (
       </Flex>
       <Flex
         css={theme({
-          width: ['100%', '100%', '85%', HERO_LAYOUT.mainWidth]
+          width: ['100%', '100%', '85%', STORY_LAYOUT.mainWidth]
         })}
       >
         <ChunkViewer />

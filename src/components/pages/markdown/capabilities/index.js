@@ -4,13 +4,13 @@ import Box from 'components/elements/Box'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import LineBreak from 'components/elements/LineBreak'
+import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
+import Subhead from 'components/elements/Subhead'
 import {
-  Subhead,
   DocumentViewer,
   countWords,
   estimateTokens,
-  formatCompactNumber,
-  HERO_LAYOUT
+  formatCompactNumber
 } from '../shared'
 import {
   ensureProtocol,
@@ -99,7 +99,7 @@ export const Capabilities = () => {
       <Flex
         css={theme({
           width: '100%',
-          maxWidth: HERO_LAYOUT.maxWidth,
+          maxWidth: STORY_LAYOUT.maxWidth,
           mx: 'auto',
           flexDirection: 'column',
           alignItems: 'center',

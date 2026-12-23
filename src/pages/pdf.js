@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react'
+import React from 'react'
 import { SECTION_VERTICAL_SPACING, theme } from 'theme'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
@@ -21,7 +21,9 @@ import {
 import toPlainText from 'components/patterns/Faq/to-plain-text'
 import { UseCases } from 'components/pages/pdf/use-cases'
 import { Timings } from 'components/pages/pdf/timings'
-import { ACCENT, Subhead, FIRST_URL } from 'components/pages/pdf/shared'
+import Subhead from 'components/elements/Subhead'
+import { ACCENT, FIRST_URL } from 'components/pages/pdf/shared'
+import { useRequestTimings } from 'components/hook/use-request-timings'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const FEATURES = [
@@ -163,44 +165,13 @@ export const Head = () => (
   />
 )
 
-const INITIAL_TIMING_MS = 14
-
-const randomTimingMs = () => Math.floor(Math.random() * (25 - 14 + 1)) + 14
-
 const PdfPage = () => {
-  const [timingMs, setTimingMs] = useState(INITIAL_TIMING_MS)
-  const [timingUrl, setTimingUrl] = useState(FIRST_URL)
-  const [timingHistory, setTimingHistory] = useState([
-    { ms: INITIAL_TIMING_MS, url: FIRST_URL }
-  ])
-
-  useEffect(() => {
-    const ms = randomTimingMs()
-    setTimingMs(prev => (prev === INITIAL_TIMING_MS ? ms : prev))
-    setTimingHistory(prev =>
-      prev.map(entry =>
-        entry.ms === INITIAL_TIMING_MS ? { ...entry, ms } : entry
-      )
-    )
-  }, [])
-
-  const handleRequestTiming = useCallback((ms, url) => {
-    setTimingMs(ms)
-    setTimingUrl(url)
-    setTimingHistory(prev => {
-      const filtered = prev.filter(e => e.url !== url)
-      return [{ ms, url }, ...filtered].slice(0, 20)
-    })
-  }, [])
+  const [timings, onRequestTiming] = useRequestTimings(FIRST_URL)
 
   return (
     <Layout>
-      <Hero onRequestTiming={handleRequestTiming} />
-      <Timings
-        timingMs={timingMs}
-        timingUrl={timingUrl}
-        timingHistory={timingHistory}
-      />
+      <Hero onRequestTiming={onRequestTiming} />
+      <Timings {...timings} />
       <Capabilities />
       <CodeExample />
       <Clients />

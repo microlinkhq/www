@@ -9,7 +9,8 @@ import Text from 'components/elements/Text'
 import ArrowLink from 'components/patterns/ArrowLink'
 import { OPTIONS } from './content'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
-import { Caption, Subhead } from './shared'
+import Caption from 'components/patterns/Caption/Caption'
+import Subhead from 'components/elements/Subhead'
 
 const OptionsTable = styled('table')`
   ${theme({
