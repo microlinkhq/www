@@ -20,6 +20,7 @@ import {
 import CategoryNav from 'components/pages/skills/CategoryNav'
 import CategorySection from 'components/pages/skills/CategorySection'
 import { groupedSkills } from 'components/pages/skills/catalog'
+import { WEBSITE } from 'helpers/schema-org'
 
 const REQUEST_SKILL_URL = `${SKILLS_REPO_URL}/issues/new`
 const SKILLS_PAGE_DESCRIPTION =
@@ -34,12 +35,7 @@ const skillsStructuredData = [
     url: SKILLS_PAGE_URL,
     name: 'Microlink Skills',
     description: SKILLS_PAGE_DESCRIPTION,
-    isPartOf: {
-      '@type': 'WebSite',
-      '@id': 'https://microlink.io',
-      url: 'https://microlink.io',
-      name: 'Microlink'
-    },
+    isPartOf: WEBSITE,
     mainEntity: {
       '@id': `${SKILLS_PAGE_URL}#itemlist`
     }

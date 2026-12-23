@@ -1,21 +1,8 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../helpers/free-tier'
 import { STARTING_PRICE_EUR } from '../../../helpers/pro-plans'
+import { ORGANIZATION, WEBSITE } from '../../../helpers/schema-org'
 
 const SITE_URL = 'https://microlink.io'
-
-const PROVIDER = {
-  '@type': 'Organization',
-  '@id': `${SITE_URL}/about`,
-  name: 'Microlink',
-  url: SITE_URL
-}
-
-const IS_PART_OF = {
-  '@type': 'WebSite',
-  '@id': SITE_URL,
-  url: SITE_URL,
-  name: 'Microlink'
-}
 
 const OFFERS = {
   '@type': 'Offer',
@@ -118,8 +105,8 @@ export const productStructured = ({
     url,
     applicationCategory: ['DeveloperApplication', 'WebAPI'],
     operatingSystem: 'Web, Platform-Agnostic',
-    provider: PROVIDER,
-    isPartOf: IS_PART_OF,
+    provider: ORGANIZATION,
+    isPartOf: WEBSITE,
     offers: OFFERS,
     keywords,
     about: about.map(({ name: thingName, sameAs }) => ({

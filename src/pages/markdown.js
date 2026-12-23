@@ -23,6 +23,7 @@ import { Timings } from 'components/pages/markdown/timings'
 import { TokenSavings } from 'components/pages/markdown/token-savings'
 import { useRequestTimings } from 'components/hook/use-request-timings'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { ORGANIZATION, WEBSITE } from 'helpers/schema-org'
 
 const REPOS = ['browserless', 'html-get', 'metascraper']
 
@@ -53,18 +54,8 @@ export const Head = () => (
           applicationCategory: ['DeveloperApplication', 'WebAPI'],
           featureList: FEATURE_LIST,
           operatingSystem: 'Web, Platform-Agnostic',
-          provider: {
-            '@type': 'Organization',
-            '@id': 'https://microlink.io/about',
-            name: 'Microlink',
-            url: 'https://microlink.io'
-          },
-          isPartOf: {
-            '@type': 'WebSite',
-            '@id': 'https://microlink.io',
-            url: 'https://microlink.io',
-            name: 'Microlink'
-          },
+          provider: ORGANIZATION,
+          isPartOf: WEBSITE,
           offers: {
             '@type': 'Offer',
             price: '0',

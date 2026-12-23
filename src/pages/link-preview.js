@@ -43,6 +43,7 @@ import { useHealthcheck } from 'components/hook/use-healthcheck'
 
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { STARTING_PRICE_EUR, UPTIME_SLA } from 'helpers/pro-plans'
+import { ORGANIZATION, WEBSITE } from 'helpers/schema-org'
 
 const ACCENT = '#3e55ff'
 
@@ -1016,12 +1017,7 @@ export const Head = () => (
           url: 'https://microlink.io/link-preview',
           applicationCategory: ['DeveloperApplication', 'WebAPI'],
           operatingSystem: 'Web, Platform-Agnostic',
-          provider: {
-            '@type': 'Organization',
-            '@id': 'https://microlink.io/about',
-            name: 'Microlink',
-            url: 'https://microlink.io'
-          },
+          provider: ORGANIZATION,
           audience: {
             '@type': 'Audience',
             audienceType: 'Developers, Software Engineers, Product Teams'
@@ -1036,12 +1032,7 @@ export const Head = () => (
             'AI-friendly: pair with Cursor or Claude Code to generate previews',
             `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day`
           ],
-          isPartOf: {
-            '@type': 'WebSite',
-            '@id': 'https://microlink.io',
-            url: 'https://microlink.io',
-            name: 'Microlink'
-          },
+          isPartOf: WEBSITE,
           offers: {
             '@type': 'Offer',
             price: '0',

@@ -64,6 +64,7 @@ import {
   ApiBannerImage,
   ApiBannerPicture
 } from 'components/patterns/Tools/marketing/api-banner'
+import { ORGANIZATION } from 'helpers/schema-org'
 
 const FEATURES_LIST = [
   {
@@ -767,10 +768,8 @@ export const Head = () => (
         applicationCategory: ['DeveloperApplication', 'UtilitiesApplication'],
         operatingSystem: 'WebApplication',
         provider: {
-          '@type': 'Organization',
-          '@id': 'https://microlink.io/#organization',
-          name: 'Microlink',
-          url: 'https://microlink.io'
+          ...ORGANIZATION,
+          '@id': 'https://microlink.io/#organization'
         },
         offers: {
           '@type': 'Offer',

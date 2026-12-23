@@ -20,6 +20,7 @@ import Layout from 'components/patterns/Layout'
 import { useClipboard } from 'components/hook/use-clipboard'
 import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import { Builder } from 'components/pages/builder'
+import { ORGANIZATION } from 'helpers/schema-org'
 
 const FRAMEWORKS = [
   'React',
@@ -576,12 +577,7 @@ export const Head = () => (
           'unfurl url',
           'microlink'
         ],
-        provider: {
-          '@type': 'Organization',
-          '@id': 'https://microlink.io/about',
-          name: 'Microlink',
-          url: 'https://microlink.io'
-        }
+        provider: ORGANIZATION
       }
     ]}
   />
