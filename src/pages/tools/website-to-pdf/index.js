@@ -1,39 +1,25 @@
-import {
-  borders,
-  colors,
-  layout,
-  theme,
-  space,
-  SECTION_VERTICAL_SPACING
-} from 'theme'
-import React, { useState, useCallback, useEffect, useRef } from 'react'
+import { borders, colors, layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
+import React, { useState, useEffect, useRef } from 'react'
 import {
   FileText,
   Globe,
-  CircleQuestionMark,
   Settings,
   Download,
   Clipboard,
   Check,
-  ChevronDown,
   ExternalLink,
   Loader,
   Zap
 } from 'lucide-react'
-import isUrl from 'is-url-http/lightweight'
-import { normalizeUrl } from 'helpers/url-input'
 import styled, { keyframes } from 'styled-components'
-import microlink from 'helpers/microlink'
 import get from 'dlv'
 
 import Box from 'components/elements/Box'
 import Caps from 'components/elements/Caps'
 import Choose from 'components/elements/Choose'
-import Container from 'components/elements/Container'
 import DotSpinner from 'components/elements/DotSpinner'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
-import Input from 'components/elements/Input/Input'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Spinner from 'components/elements/Spinner'
@@ -41,7 +27,6 @@ import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import PdfViewer from 'components/elements/PdfViewer/PdfViewer'
 
-import Block from 'components/patterns/Block/Block'
 import Caption from 'components/patterns/Caption/Caption'
 import ChromeExtensionBanner, {
   PDF_EXTENSION_URL
@@ -53,53 +38,50 @@ import Tooltip from 'components/patterns/Tooltip/Tooltip'
 import ArrowLink from 'components/patterns/ArrowLink'
 
 import NerdStatsOverlay, {
-  extractNerdStats,
-  buildSdkQuery,
   NerdStatsToggle
 } from 'components/patterns/NerdStats/NerdStats'
 import { useClipboard } from 'components/hook/use-clipboard'
-import { useLocalStorage } from 'components/hook/use-local-storage'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
-import { normalizeApiError } from 'helpers/api-error'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { trackEvent } from 'helpers/gtag'
 
+import { PreviewEmptyState } from 'components/patterns/Tools/PreviewEmptyState'
+import { ScreenshotHistory } from 'components/patterns/Tools/history/ScreenshotHistory'
 import {
-  ApiDocsCard,
   PanelSection,
-  OptionLabel,
-  GenerateButton,
-  UseCaseCard,
-  ToolLayout,
   OptionsPanelOuter,
   PreviewOuter,
-  PanelRibbonLayout,
-  StickyGenerateWrapper,
+  PreviewCanvas
+} from 'components/patterns/Tools/layout'
+import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
+import {
   ActionButton,
-  PreviewCanvas,
   SkeletonPulse,
   FadeIn,
-  PreviewEmptyState,
   ViewportCard,
-  ScreenshotHistory,
-  createThumbnail,
-  downloadFile,
-  MAX_HISTORY_ITEMS,
-  HISTORY_MAX_AGE_MS
-} from 'components/pages/screenshot'
-import { SettingsSection } from 'components/pages/screenshot/tool/settings'
+  downloadFile
+} from 'components/patterns/Tools/preview-display-states'
+import { SettingsSection } from 'components/patterns/Tools/settings'
+import { GeneratePanel } from 'components/patterns/Tools/capture/GeneratePanel'
+import { ToolSection } from 'components/patterns/Tools/capture/ToolSection'
+import { useCaptureTool } from 'components/patterns/Tools/capture/use-capture-tool'
+import { AdvancedOptions } from 'components/pages/pdf/tool/advanced-options'
+import { PDF_CAPTURE } from 'components/pages/pdf/tool/capture'
+import { OptionsGroup } from 'components/pages/pdf/tool/options-group'
 import { ExtensionPricing } from 'components/pages/pdf/tool/extension-pricing'
 import { PdfHowItWorks } from 'components/pages/pdf/tool/how-it-works'
 import { PageSetup } from 'components/pages/pdf/tool/page-setup'
 import { PDF_SETTINGS } from 'components/pages/pdf/tool/settings'
 import { SettingsCompareSlider } from 'components/pages/pdf/tool/settings-compare-slider'
-import { UseCases } from 'components/pages/screenshot/tool/use-cases'
+import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { useForcedError } from 'components/hook/use-forced-error'
-
-/* ─── Constants ────────────────────────────────────────── */
-
-const PDF_HISTORY_KEY = 'pdf-history'
+import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
+import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
+import {
+  ApiBanner,
+  ApiBannerImage,
+  ApiBannerPicture
+} from 'components/patterns/Tools/marketing/api-banner'
 
 const FEATURES_LIST = [
   {
@@ -281,8 +263,6 @@ const USE_CASES = [
   }
 ]
 
-/* ─── Helpers ──────────────────────────────────────────── */
-
 const buildPdfFilename = sourceUrl => {
   try {
     const parsed = new URL(sourceUrl)
@@ -301,8 +281,6 @@ const buildPdfFilename = sourceUrl => {
   }
 }
 
-/* ─── Animations ───────────────────────────────────────── */
-
 const spinAnimation = keyframes`
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -316,284 +294,43 @@ const SpinningLoader = styled(Loader)`
   }
 `
 
-const AdvancedToggle = styled(Flex).attrs({ as: 'button', type: 'button' })`
-  ${theme({
-    alignItems: 'center',
-    gap: '6px',
-    py: 2,
-    px: 0,
-    fontSize: 0,
-    fontWeight: 'bold',
-    fontFamily: 'sans',
-    color: 'black60',
-    cursor: 'pointer'
-  })}
-  background: none;
-  border: none;
-  width: 100%;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-
-  &:hover {
-    color: ${colors.black80};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${colors.link};
-    outline-offset: 2px;
-  }
-
-  svg {
-    transition: transform 200ms ease;
-  }
-`
-
-/* ─── Options Panel ────────────────────────────────────── */
-
-const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
-  const [urlError, setUrlError] = useState('')
+const OptionsPanel = props => {
+  const { options, setOptions } = props
   const [showAdvanced, setShowAdvanced] = useState(false)
 
-  const handleUrlChange = useCallback(
-    e => {
-      const val = e.target.value
-      setOptions(prev => ({ ...prev, url: val }))
-      if (urlError) setUrlError('')
-    },
-    [setOptions, urlError]
-  )
-
-  const handleSubmit = useCallback(() => {
-    const url = normalizeUrl(options.url)
-    if (!url || !isUrl(url)) {
-      setUrlError('Please enter a valid URL (e.g., example.com)')
-      return
-    }
-
-    setOptions(prev => ({ ...prev, url }))
-    setUrlError('')
-    onSubmit(url)
-  }, [options.url, onSubmit, setOptions])
-
   return (
-    <Box
-      css={theme({
-        p: [3, 4],
-        border: 1,
-        borderColor: 'black10',
-        borderRadius: 3
-      })}
+    <GeneratePanel
+      {...props}
+      id='pdf-url'
+      example='browserless.js.org'
+      generateLabel='Generate PDF'
     >
-      {/* ── Primary Input ───────────────────── */}
       <PanelSection>
-        <Input
-          label='Website URL'
-          id='pdf-url'
-          autoFocus
-          type='url'
-          inputMode='url'
-          autoComplete='url'
-          example='browserless.js.org'
-          value={options.url}
-          onChange={handleUrlChange}
-          onKeyDown={e => {
-            if (e.key === 'Enter') {
-              if (isLoading) {
-                e.preventDefault()
-                return
-              }
-              e.preventDefault()
-              handleSubmit()
-            }
-          }}
-          css={theme({ width: '100%', fontSize: '18px' })}
-          aria-describedby={urlError ? 'pdf-url-error' : undefined}
-          aria-invalid={!!urlError}
-        />
-        {urlError && (
-          <Text
-            id='pdf-url-error'
-            role='alert'
-            css={theme({ color: 'fullscreen', fontSize: 0, pt: 1 })}
-          >
-            {urlError}
-          </Text>
-        )}
+        <PageSetup options={options} setOptions={setOptions} />
       </PanelSection>
 
-      {/* ── Settings Groups (Ribbon on tablet) ── */}
-      <PanelRibbonLayout>
-        {/* ── Page Setup ─────────────────────── */}
-        <PanelSection>
-          <PageSetup options={options} setOptions={setOptions} />
-        </PanelSection>
+      <SettingsSection
+        title='Preferences'
+        settings={PDF_SETTINGS}
+        options={options}
+        setOptions={setOptions}
+      />
 
-        {/* ── Preferences ────────────────────── */}
-        <SettingsSection
-          title='Preferences'
-          settings={PDF_SETTINGS}
+      <OptionsGroup
+        title='Advanced'
+        contentId='pdf-advanced-options'
+        isExpanded={showAdvanced}
+        onToggle={() => setShowAdvanced(prev => !prev)}
+      >
+        <AdvancedOptions
+          id='pdf-advanced-options'
           options={options}
           setOptions={setOptions}
         />
-
-        {/* ── Advanced (collapsible) ─────────── */}
-        <PanelSection>
-          <AdvancedToggle
-            onClick={() => setShowAdvanced(prev => !prev)}
-            aria-expanded={showAdvanced}
-            aria-controls='pdf-advanced-options'
-          >
-            <ChevronDown
-              size={16}
-              style={{
-                transform: showAdvanced ? 'rotate(180deg)' : 'rotate(0deg)'
-              }}
-            />
-            Advanced
-          </AdvancedToggle>
-
-          {showAdvanced && (
-            <Box
-              id='pdf-advanced-options'
-              css={theme({
-                pt: 1,
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
-                rowGap: 3,
-                columnGap: '12px'
-              })}
-            >
-              <Box css={{ gridColumn: '1 / -1' }}>
-                <Box css={{ display: 'flex', alignItems: 'center' }}>
-                  <OptionLabel as='span' css={{ marginBottom: 0 }}>
-                    Page Range
-                  </OptionLabel>
-                  <Tooltip
-                    content={
-                      <Tooltip.Content>
-                        Export only a subset of pages. Leave empty to include
-                        all pages.
-                      </Tooltip.Content>
-                    }
-                  >
-                    <CircleQuestionMark
-                      size={14}
-                      color={colors.black40}
-                      style={{ marginLeft: '4px' }}
-                    />
-                  </Tooltip>
-                </Box>
-                <Box
-                  css={{
-                    display: 'grid',
-                    gridTemplateColumns: '1fr 1fr',
-                    gap: '12px',
-                    alignItems: 'center',
-                    paddingTop: space[2]
-                  }}
-                >
-                  <Input
-                    label='Start page'
-                    id='pdf-page-from'
-                    type='number'
-                    inputMode='numeric'
-                    min='1'
-                    step='1'
-                    placeholder='e.g., 1'
-                    value={options.pageFrom}
-                    onChange={e =>
-                      setOptions(prev => ({
-                        ...prev,
-                        pageFrom: e.target.value
-                      }))}
-                    css={theme({ width: '100%', fontSize: 1 })}
-                  />
-                  <Input
-                    label='End page'
-                    id='pdf-page-to'
-                    type='number'
-                    inputMode='numeric'
-                    min='1'
-                    step='1'
-                    placeholder='e.g., 3'
-                    value={options.pageTo}
-                    onChange={e =>
-                      setOptions(prev => ({
-                        ...prev,
-                        pageTo: e.target.value
-                      }))}
-                    css={theme({ width: '100%', fontSize: 1 })}
-                  />
-                </Box>
-              </Box>
-
-              <Box>
-                <Input
-                  label='Margin'
-                  hint='px, in, cm or mm'
-                  id='pdf-margin'
-                  type='text'
-                  placeholder='e.g., 10px'
-                  value={options.margin}
-                  onChange={e =>
-                    setOptions(prev => ({ ...prev, margin: e.target.value }))}
-                  spellCheck={false}
-                  autoComplete='off'
-                  css={theme({ width: '100%', fontSize: 1 })}
-                />
-              </Box>
-
-              <Box>
-                <Input
-                  label='Paper width'
-                  hint='px, in, cm or mm'
-                  id='pdf-width'
-                  type='text'
-                  placeholder='e.g., 640px'
-                  value={options.width}
-                  onChange={e =>
-                    setOptions(prev => ({ ...prev, width: e.target.value }))}
-                  spellCheck={false}
-                  autoComplete='off'
-                  css={theme({ width: '100%', fontSize: 1 })}
-                />
-              </Box>
-
-              <Box>
-                <Input
-                  label='Paper height'
-                  hint='px, in, cm or mm'
-                  id='pdf-height'
-                  type='text'
-                  placeholder='e.g., 480px'
-                  value={options.height}
-                  onChange={e =>
-                    setOptions(prev => ({ ...prev, height: e.target.value }))}
-                  spellCheck={false}
-                  autoComplete='off'
-                  css={theme({ width: '100%', fontSize: 1 })}
-                />
-              </Box>
-            </Box>
-          )}
-        </PanelSection>
-      </PanelRibbonLayout>
-
-      {/* ── Generate ────────────────────────── */}
-      <StickyGenerateWrapper css={{ textAlign: 'center', marginTop: '10px' }}>
-        <GenerateButton
-          type='button'
-          onClick={handleSubmit}
-          loading={isLoading}
-        >
-          Generate PDF
-        </GenerateButton>
-      </StickyGenerateWrapper>
-    </Box>
+      </OptionsGroup>
+    </GeneratePanel>
   )
 }
-
-/* ─── PDF Preview Display ──────────────────────────────── */
 
 const PdfPreviewDisplay = ({
   data,
@@ -852,260 +589,21 @@ const PdfPreviewDisplay = ({
   )
 }
 
-/* ─── Main Tool Section ────────────────────────────────── */
-
 const PdfTool = () => {
-  const [options, setOptions] = useState({
-    url: '',
-    format: 'A4',
-    landscape: false,
-    mediaType: 'screen',
-    scale: '0.6',
-    margin: '10px',
-    width: '',
-    height: '',
-    pageFrom: '',
-    pageTo: '',
-    adblock: true,
-    cache: true,
-    waitForLoad: false
-  })
-
-  const [isLoading, setIsLoading] = useState(false)
-  const [data, setData] = useState(null)
-  const [requestError, setError] = useState(null)
-  const error = useForcedError(requestError)
-  const [lastUrl, setLastUrl] = useState('')
-  const [nerdStats, setNerdStats] = useState(null)
-  const [mqlQuery, setMqlQuery] = useState(null)
-  const [responseData, setResponseData] = useState(null)
-  const [showNerdStats, setShowNerdStats] = useState(false)
-
-  const [history, setHistory] = useLocalStorage(PDF_HISTORY_KEY, [])
-  const [activeHistoryId, setActiveHistoryId] = useState(null)
-  const [historyReady, setHistoryReady] = useState(false)
-
-  useEffect(() => {
-    setHistory(prev => {
-      if (!Array.isArray(prev)) return []
-      const now = Date.now()
-      const cleaned = prev.filter(
-        entry => now - entry.createdAt < HISTORY_MAX_AGE_MS
-      )
-      return cleaned.length !== prev.length ? cleaned : prev
-    })
-    setHistoryReady(true)
-  }, [setHistory])
-
-  const handleSubmit = useCallback(
-    async url => {
-      trackEvent('pdf generate')
-      setIsLoading(true)
-      setError(null)
-      setData(null)
-      setShowNerdStats(false)
-      setLastUrl(url)
-
-      try {
-        const pdfOpts = {
-          format: options.format,
-          landscape: options.landscape,
-          scale: Number(options.scale) || 0.6
-        }
-
-        if (options.margin.trim()) {
-          pdfOpts.margin = options.margin.trim()
-        }
-        if (options.width.trim()) {
-          pdfOpts.width = options.width.trim()
-        }
-        if (options.height.trim()) {
-          pdfOpts.height = options.height.trim()
-        }
-
-        const rawFrom = parseInt(options.pageFrom, 10)
-        const rawTo = parseInt(options.pageTo, 10)
-        const to = rawTo >= 1 ? rawTo : NaN
-        const from = to >= 1 && !(rawFrom >= 1) ? 1 : rawFrom
-        if (from >= 1 && to >= 1) {
-          pdfOpts.pageRanges = `${Math.min(from, to)}-${Math.max(from, to)}`
-        } else if (from >= 1) {
-          pdfOpts.pageRanges = `${from}-`
-        }
-
-        const mqlOpts = {
-          meta: false,
-          pdf: pdfOpts,
-          screenshot: true,
-          adblock: options.adblock,
-          force: !options.cache,
-          prerender: true,
-          mediaType: options.mediaType,
-          ...(options.waitForLoad && { waitForTimeout: 4000 })
-        }
-
-        const queryStr = buildSdkQuery(url, mqlOpts)
-        setMqlQuery(queryStr)
-
-        let response = null
-        let headerStats = null
-        try {
-          response = await microlink.request(url, mqlOpts)
-          setData(response.data)
-          headerStats = extractNerdStats(response.response?.headers)
-          setNerdStats(headerStats)
-          setResponseData(
-            JSON.stringify(
-              { status: response.status, data: response.data },
-              null,
-              2
-            )
-          )
-        } catch (err) {
-          setError(normalizeApiError.fromMql(err, 'Failed to generate PDF.'))
-        }
-
-        if (response?.data?.pdf) {
-          const entryId = String(Date.now())
-          const thumbnail = response.data.screenshot
-            ? await createThumbnail(response.data.screenshot.url)
-            : null
-          setHistory(prev => {
-            const items = Array.isArray(prev) ? prev : []
-            return [
-              {
-                id: entryId,
-                createdAt: Date.now(),
-                pdf: response.data.pdf,
-                screenshot: response.data.screenshot,
-                thumbnail,
-                nerdStats: headerStats,
-                mqlQuery: queryStr,
-                responseData: JSON.stringify(
-                  { status: response.status, data: response.data },
-                  null,
-                  2
-                ),
-                settings: {
-                  url,
-                  format: options.format,
-                  landscape: options.landscape,
-                  mediaType: options.mediaType,
-                  scale: options.scale,
-                  margin: options.margin,
-                  width: options.width,
-                  height: options.height,
-                  adblock: options.adblock,
-                  cache: options.cache,
-                  waitForLoad: options.waitForLoad
-                }
-              },
-              ...items
-            ].slice(0, MAX_HISTORY_ITEMS)
-          })
-          setActiveHistoryId(entryId)
-        }
-      } catch (err) {
-        setError(normalizeApiError.fromMql(err, 'Failed to generate PDF.'))
-      } finally {
-        setIsLoading(false)
-      }
-    },
-    [options, setHistory]
-  )
-
-  const handleHistorySelect = useCallback(entry => {
-    const { settings, pdf, screenshot } = entry
-    setOptions({
-      url: settings.url,
-      format: settings.format || 'A4',
-      landscape: settings.landscape || false,
-      mediaType: settings.mediaType || 'screen',
-      scale: settings.scale || '0.6',
-      margin: settings.margin || '10px',
-      width: settings.width || '',
-      height: settings.height || '',
-      pageFrom: settings.pageFrom || '',
-      pageTo: settings.pageTo || '',
-      adblock: settings.adblock !== undefined ? settings.adblock : true,
-      cache: settings.cache !== undefined ? settings.cache : true,
-      waitForLoad: settings.waitForLoad || false
-    })
-    setData({ pdf, screenshot })
-    setLastUrl(settings.url)
-    setNerdStats(entry.nerdStats || null)
-    setMqlQuery(entry.mqlQuery || null)
-    setResponseData(entry.responseData || null)
-    setError(null)
-    setActiveHistoryId(entry.id)
-  }, [])
-
-  const handleHistoryDelete = useCallback(
-    id => {
-      setHistory(prev => {
-        const items = Array.isArray(prev) ? prev : []
-        return items.filter(entry => entry.id !== id)
-      })
-      setActiveHistoryId(prev => (prev === id ? null : prev))
-    },
-    [setHistory]
-  )
-
-  const handleRetry = useCallback(() => {
-    if (lastUrl) handleSubmit(lastUrl)
-  }, [lastUrl, handleSubmit])
+  const { panel, preview, history } = useCaptureTool(PDF_CAPTURE)
 
   return (
-    <Container
-      as='section'
-      id='tool'
-      css={theme({
-        px: ['16px', '25px'],
-        maxWidth: ['100%', layout.normal, '1460px', '1460px'],
-        py: SECTION_VERTICAL_SPACING
-      })}
-    >
-      <ToolLayout>
-        <OptionsPanelOuter>
-          <OptionsPanel
-            options={options}
-            setOptions={setOptions}
-            onSubmit={handleSubmit}
-            isLoading={isLoading}
-          />
-        </OptionsPanelOuter>
+    <ToolSection history={<ScreenshotHistory {...history} entityLabel='PDF' />}>
+      <OptionsPanelOuter>
+        <OptionsPanel {...panel} />
+      </OptionsPanelOuter>
 
-        <PreviewOuter>
-          <PdfPreviewDisplay
-            data={data}
-            isLoading={isLoading}
-            error={error}
-            onRetry={handleRetry}
-            url={lastUrl}
-            nerdStats={nerdStats}
-            mqlQuery={mqlQuery}
-            responseData={responseData}
-            showNerdStats={showNerdStats}
-            onToggleNerdStats={() => setShowNerdStats(prev => !prev)}
-          />
-        </PreviewOuter>
-      </ToolLayout>
-
-      {historyReady && (
-        <ScreenshotHistory
-          entries={Array.isArray(history) ? history : []}
-          activeId={activeHistoryId}
-          onSelect={handleHistorySelect}
-          onDelete={handleHistoryDelete}
-          disabled={isLoading}
-          entityLabel='PDF'
-        />
-      )}
-    </Container>
+      <PreviewOuter>
+        <PdfPreviewDisplay {...preview} />
+      </PreviewOuter>
+    </ToolSection>
   )
 }
-
-/* ─── Hero Section ─────────────────────────────────────── */
 
 const Hero = () => (
   <Flex
@@ -1139,8 +637,6 @@ const Hero = () => (
     </Caption>
   </Flex>
 )
-
-/* ─── How It Works ─────────────────────────────────────── */
 
 const HowItWorks = () => (
   <PdfHowItWorks
@@ -1246,130 +742,33 @@ const HowItWorks = () => (
   </PdfHowItWorks>
 )
 
-/* ─── Explanation ────────────────────────────────────── */
-
 const Explanation = () => (
-  <Container
-    as='section'
-    id='why-choose'
-    css={theme({
-      alignItems: 'center',
-      py: SECTION_VERTICAL_SPACING,
-      bg: 'pinky'
-    })}
+  <ReasonsToUse
+    title='Why use our URL to PDF converter?'
+    reasons={REASON_TO_USE}
   >
-    <Subhead variant='gradient'>Why use our URL to PDF converter?</Subhead>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [4, 4, 5, 5],
-        maxWidth: [layout.normal, layout.normal, layout.large, layout.large]
-      })}
-    >
-      {REASON_TO_USE.map(({ title, description }) => (
-        <UseCaseCard key={title}>
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 2, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </UseCaseCard>
-      ))}
-    </Box>
-    <Caption
-      css={theme({
-        pt: [4, 4, 5, 5],
-        px: [1, 1, 3, 3],
-        maxWidth: layout.large
-      })}
-    >
-      <Text css={theme({ fontSize: 3, color: 'black' })}>
-        How is this HTML to PDF converter free?
-      </Text>
-      <Text
-        css={theme({ fontSize: 2, color: 'black80', lineHeight: 2, mt: 2 })}
-      >
-        This online tool runs on <b>Microlink's</b>{' '}
-        <Link href='/pdf'>PDF API</Link>, the same infrastructure that converts
-        millions of web pages to PDF every week for paying customers. You get
-        enterprise-grade webpage to PDF conversion at no cost.
-      </Text>
-    </Caption>
-  </Container>
+    <FreeToolNote
+      question='How is this HTML to PDF converter free?'
+      spacing='roomy'
+      answer={
+        <>
+          This online tool runs on <b>Microlink's</b>{' '}
+          <Link href='/pdf'>PDF API</Link>, the same infrastructure that
+          converts millions of web pages to PDF every week for paying customers.
+          You get enterprise-grade webpage to PDF conversion at no cost.
+        </>
+      }
+    />
+  </ReasonsToUse>
 )
-
-/* ─── Banner ─────────────────────────────────────────── */
 
 const Banner = () => (
-  <Block
-    forwardedAs='section'
-    id='pricing'
-    flexDirection='column'
-    css={theme({
-      px: 4,
-      maxHeight: '800px',
-      py: SECTION_VERTICAL_SPACING,
-      width: '100%',
-      overflow: 'hidden',
-      backgroundImage: `radial-gradient(
-        circle at center right,
-        #850ba7 0%,
-        #850ba7 48%,
-        #a31b91 48%,
-        #a31b91 52%,
-        #c12a78 52%,
-        #c12a78 65%,
-        #df3a61 65%,
-        #df3a61 79%,
-        #fd494a 79%,
-        #fd494a 100%
-      )`,
-      borderTop: `${borders[1]} ${colors.white20}`,
-      borderBottom: `${borders[1]} ${colors.white20}`
-    })}
-    blockOne={
-      <Flex
-        css={{
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center'
-        }}
-      >
-        <Subhead css={theme({ color: 'white' })}>
-          PDF API{' '}
-          <span css={theme({ display: 'block', color: 'white60' })}>
-            for developers
-          </span>
-        </Subhead>
-      </Flex>
-    }
-    blockTwo={
-      <Flex
-        css={theme({
-          pt: [4, 4, 5, 5],
-          justifyContent: 'center',
-          alignItems: 'flex-start',
-          maxHeight: ['200px', '300px', '400px', '650px'],
-          overflow: 'hidden'
-        })}
-        style={{ fontVariantNumeric: 'tabular-nums' }}
-      >
-        <img
-          css={theme({
-            width: ['300px', '500px', '700px', '900px']
-          })}
-          src='/images/screenshot-tool-landing.png'
-          alt='Code snippet demonstrating how to convert HTML to PDF using the Microlink Node.js API'
-        />
-      </Flex>
-    }
-  />
+  <ApiBanner title='PDF API'>
+    <ApiBannerPicture>
+      <ApiBannerImage alt='Code snippet demonstrating how to convert HTML to PDF using the Microlink Node.js API' />
+    </ApiBannerPicture>
+  </ApiBanner>
 )
-
-/* ─── Product Information (FAQ) ────────────────────────── */
 
 const ProductInformation = () => (
   <Faq
@@ -1555,8 +954,6 @@ const ProductInformation = () => (
   />
 )
 
-/* ─── Page Head (SEO) ──────────────────────────────────── */
-
 export const Head = () => (
   <Meta
     title='Link to PDF Converter: Save a Webpage as PDF for Free'
@@ -1687,8 +1084,6 @@ export const Head = () => (
     ]}
   />
 )
-
-/* ─── Page Component ───────────────────────────────────── */
 
 const WebsiteToPdfPage = () => (
   <Layout>

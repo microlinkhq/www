@@ -13,12 +13,12 @@ import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
 
+import { Section } from 'components/pages/integrations/section'
 import {
   ACCENT,
   ACCENT_CHIP,
   PACKAGE_NAME,
-  REPOSITORY_URL,
-  Section
+  REPOSITORY_URL
 } from 'components/pages/n8n/shared'
 
 import { colors, layout, space, theme } from 'theme'

@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'components/elements/Link'
 import {
-  EmbedApi,
+  ToolApi,
   EmbedSnippets,
   ProviderSubtool,
   providerHead
@@ -159,7 +159,7 @@ const YouTubeShortsPage = () => (
       }
       snippets={SHORTS_SNIPPETS}
     />
-    <EmbedApi
+    <ToolApi
       title='Embed YouTube Shorts from your code'
       caption={
         <>

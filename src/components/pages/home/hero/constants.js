@@ -1,8 +1,5 @@
-import {
-  MAPS_EXAMPLE,
-  PRODUCTS,
-  SEARCH_EXAMPLE
-} from 'components/pages/home/catalog'
+import { MAPS_EXAMPLE, SEARCH_EXAMPLE } from 'data/google-examples'
+import { PRODUCTS } from 'data/products'
 import {
   AGENT_TASK,
   agentPromptFor,

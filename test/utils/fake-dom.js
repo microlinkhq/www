@@ -340,6 +340,7 @@ export const mountInFakeDom = async (
           preventDefault () {}
         })
       ),
+    run,
     rerender,
     fireError: node => run(() => reactProps(node).onError({ target: node })),
     input: node => run(() => reactProps(node).onInput({ target: node })),

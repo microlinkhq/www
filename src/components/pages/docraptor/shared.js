@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import { LONG_DOCUMENT_FAQ } from 'components/pages/pdf/long-document-faq'
 import {
   GradientText,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { formatPrice } from 'components/patterns/ProductStory/price-comparison'
@@ -400,8 +400,6 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
-
 export const CTA = {
   caption:
     'Print a live URL or office document to PDF in Chromium, and add screenshots, metadata or markdown when you need\u00a0them.',
@@ -417,20 +415,10 @@ export const META = {
   description: `DocRaptor prints with Prince, JavaScript opt-in. Microlink renders the live page in Chromium with scripts on: ${MICROLINK_PDF_OFFER} a month.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'DocRaptor Alternative That Renders the Page a Browser Sees |\u00a0Microlink',
-    description: META.description,
-    url: 'https://microlink.io/alternative/docraptor',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'docraptor',
+  name: 'DocRaptor Alternative That Renders the Page a Browser Sees |\u00a0Microlink',
+  description: META.description,
+  currency: 'USD',
+  faqItems: FAQ_ITEMS
+})

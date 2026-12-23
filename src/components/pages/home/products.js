@@ -2,11 +2,8 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { Link } from 'components/elements/Link'
-import {
-  HOME_CONTENT_WIDTH,
-  PRODUCTS,
-  PRODUCT_TILES as TILE
-} from 'components/pages/home/catalog'
+import { HOME_CONTENT_WIDTH } from 'helpers/content-width'
+import { PRODUCTS, PRODUCT_TILES as TILE } from 'data/products'
 import { Microlink } from 'components/logos'
 import { BrandPreview } from './brand-preview'
 import { IframePreviewsShowcase } from 'components/pages/embed/IframePreviewsShowcase'

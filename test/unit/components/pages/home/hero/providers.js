@@ -17,7 +17,7 @@ import { precacheKeys } from '../../../../../../src/components/pages/home/hero/p
 import {
   MAPS_EXAMPLE,
   SEARCH_EXAMPLE
-} from '../../../../../../src/components/pages/home/catalog'
+} from '../../../../../../src/data/google-examples'
 
 const { SNAPSHOT_DEMOS } = heroDemoRequests
 

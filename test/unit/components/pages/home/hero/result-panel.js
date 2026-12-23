@@ -4,7 +4,7 @@ import { describe, expect, test, vi } from 'vitest'
 import {
   MAPS_EXAMPLE,
   SEARCH_EXAMPLE
-} from '../../../../../../src/components/pages/home/catalog'
+} from '../../../../../../src/data/google-examples'
 import {
   DEFAULT_URLS,
   demoPick,

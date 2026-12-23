@@ -1,7 +1,7 @@
 import React, { useRef } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
-import { SEARCH_EXAMPLE } from '../../../../../../src/components/pages/home/catalog'
+import { SEARCH_EXAMPLE } from '../../../../../../src/data/google-examples'
 import heroDemoRequests from '../../../../../../src/components/pages/home/hero-demo-requests'
 import { derive } from '../../../../../../src/components/pages/home/hero/constants'
 import { snapshotReq } from '../../../../../../src/components/pages/home/hero/requests'

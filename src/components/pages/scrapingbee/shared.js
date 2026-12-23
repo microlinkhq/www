@@ -3,10 +3,11 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 
-import { GradientText } from 'components/patterns/ProductStory'
+import {
+  GradientText,
+  alternativeStructured
+} from 'components/patterns/ProductStory'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-
-const PAGE_URL = 'https://microlink.io/alternative/scrapingbee'
 
 export const META = {
   title: 'ScrapingBee Alternative You Can Forecast',
@@ -395,36 +396,12 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: META.title,
-    description: META.description,
-    url: PAGE_URL,
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebAPI'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR',
-        url: 'https://microlink.io/pricing'
-      }
-    }
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ_ITEMS.map(({ question, text }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text
-      }
-    }))
-  }
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'scrapingbee',
+  name: META.title,
+  description: META.description,
+  currency: 'EUR',
+  webApi: {},
+  faqItems: FAQ_ITEMS,
+  keepFaqSpacing: true
+})

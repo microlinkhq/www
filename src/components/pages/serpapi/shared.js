@@ -3,11 +3,22 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 
-import { GradientText } from 'components/patterns/ProductStory'
+import {
+  GradientText,
+  alternativeStructured
+} from 'components/patterns/ProductStory'
 import { sdkExample } from 'components/patterns/ExamplesSwitcher/sdk-example'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-
-const PAGE_URL = 'https://microlink.io/alternative/serpapi'
+import {
+  DEFAULT_PLAN,
+  ENTRY_VOLUME,
+  PLANS,
+  RATE_USD,
+  STARTING_PRICE_USD,
+  TOP_PLAN,
+  TOP_PRICE_USD,
+  TOP_VOLUME
+} from 'helpers/pro-plans'
 
 const SERPAPI_PRICING = 'https://serpapi.com/pricing'
 const SERPAPI_MARKDOWN = 'https://serpapi.com/markdown-output'
@@ -16,8 +27,7 @@ const SERPAPI_LEGAL_SHIELD = 'https://serpapi.com/us-legal-shield'
 
 export const META = {
   title: 'SerpApi Alternative Without Hourly Caps',
-  description:
-    'Compare SerpApi with Microlink Search: 10 Google surfaces as JSON, $1.07 per 1,000 requests on every Pro plan, and no hourly throughput limit to plan around.'
+  description: `Compare SerpApi with Microlink Search: 10 Google surfaces as JSON, ${RATE_USD} per 1,000 requests on every Pro plan, and no hourly throughput limit to plan around.`
 }
 
 const FAIR_USE_NOTE =
@@ -76,18 +86,10 @@ export const THROUGHPUT = {
       plan: 'SerpApi Searcher, $725',
       cells: ['100,000 searches', '20,000', '$7.25']
     },
-    {
-      plan: 'Microlink Pro, $49',
-      cells: ['46,000 requests', 'No limit*', '$1.07']
-    },
-    {
-      plan: 'Microlink Pro, $150',
-      cells: ['140,000 requests', 'No limit*', '$1.07']
-    },
-    {
-      plan: 'Microlink Pro, $450',
-      cells: ['420,000 requests', 'No limit*', '$1.07']
-    }
+    ...[PLANS[0], PLANS[2], TOP_PLAN].map(plan => ({
+      plan: `Microlink Pro, $${plan.monthlyPrice.USD}`,
+      cells: [`${plan.reqsPerMonth} requests`, 'No limit*', RATE_USD]
+    }))
   ],
   footnote: (
     <>
@@ -138,9 +140,9 @@ export const COMPARISON = {
     {
       feature: 'Cost per 1,000',
       href: '/pricing',
-      microlink: '$1.07',
+      microlink: RATE_USD,
       serpapi: '$1.96 to $25',
-      note: 'Arithmetic on published monthly plans. Microlink is $1.07 on every self-serve Pro plan, from $49 for 46,000 to $450 for 420,000. SerpApi falls with volume: $15.00 on Developer, $9.17 on Big Data, $3.75 at a million a month, $1.96 at 54 million.'
+      note: `Arithmetic on published monthly plans. Microlink is ${RATE_USD} on every self-serve Pro plan, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} to ${TOP_PRICE_USD} for ${TOP_VOLUME}. SerpApi falls with volume: $15.00 on Developer, $9.17 on Big Data, $3.75 at a million a month, $1.96 at 54 million.`
     },
     {
       feature: 'Billing unit',
@@ -426,16 +428,12 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is Microlink Search cheaper than SerpApi?',
-    text: 'Per unit, yes on every published paid plan. Microlink costs $1.07 per 1,000 requests on every self-serve Pro plan, from $49 for 46,000 to $450 for 420,000. SerpApi costs $25.00 per 1,000 on Starter, $9.17 on Big Data and $3.75 at a million searches a month. The units are not identical: a Microlink request also pays for screenshots, PDFs and page expansions, while SerpApi does not charge for errored searches or one-hour cache hits.',
+    text: `Per unit, yes on every published paid plan. Microlink costs ${RATE_USD} per 1,000 requests on every self-serve Pro plan, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} to ${TOP_PRICE_USD} for ${TOP_VOLUME}. SerpApi costs $25.00 per 1,000 on Starter, $9.17 on Big Data and $3.75 at a million searches a month. The units are not identical: a Microlink request also pays for screenshots, PDFs and page expansions, while SerpApi does not charge for errored searches or one-hour cache hits.`,
     answer: (
       <div>
-        Per unit, yes on every published paid plan. Microlink costs $1.07 per
-        1,000 requests on every self-serve Pro <Link href='/pricing'>plan</Link>
-        , from $49 for 46,000 to $450 for 420,000. SerpApi costs $25.00 per
-        1,000 on Starter, $9.17 on Big Data and $3.75 at a million searches a
-        month. The units are not identical: a Microlink request also pays for
-        screenshots, PDFs and page expansions, while SerpApi does not charge for
-        errored searches or one-hour cache hits. The{' '}
+        {`Per unit, yes on every published paid plan. Microlink costs ${RATE_USD} per 1,000 requests on every self-serve Pro `}
+        <Link href='/pricing'>plan</Link>
+        {`, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} to ${TOP_PRICE_USD} for ${TOP_VOLUME}. SerpApi costs $25.00 per 1,000 on Starter, $9.17 on Big Data and $3.75 at a million searches a month. The units are not identical: a Microlink request also pays for screenshots, PDFs and page expansions, while SerpApi does not charge for errored searches or one-hour cache hits. The`}{' '}
         <Link href='#throughput'>plan table</Link> has the arithmetic.
       </div>
     )
@@ -533,50 +531,30 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: META.title,
-    description: META.description,
-    url: PAGE_URL,
-    about: {
-      '@type': 'Thing',
-      name: 'SerpApi',
-      sameAs: 'https://serpapi.com'
-    },
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink Search',
-      keywords: [
-        'serpapi alternative',
-        'google search api',
-        'serp api',
-        'search api for ai agents'
-      ],
-      applicationCategory: ['DeveloperApplication', 'WebAPI'],
-      url: 'https://microlink.io/search',
-      offers: {
-        '@type': 'Offer',
-        price: '39',
-        priceCurrency: 'EUR',
-        url: 'https://microlink.io/pricing'
-      }
-    }
+export const STRUCTURED = alternativeStructured({
+  slug: 'serpapi',
+  name: META.title,
+  description: META.description,
+  currency: 'EUR',
+  about: {
+    '@type': 'Thing',
+    name: 'SerpApi',
+    sameAs: 'https://serpapi.com'
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ_ITEMS.map(({ question, text }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text
-      }
-    }))
-  }
-]
+  webApi: {
+    name: 'Microlink Search',
+    path: '/search',
+    keywords: [
+      'serpapi alternative',
+      'google search api',
+      'serp api',
+      'search api for ai agents'
+    ],
+    price: String(DEFAULT_PLAN.monthlyPrice.EUR)
+  },
+  faqItems: FAQ_ITEMS,
+  keepFaqSpacing: true
+})
 
 export const TRADEMARKS =
   'SerpApi and Google are trademarks of their respective owners. Microlink is not affiliated with or endorsed by either company. Competitor details come from their public pages and may have changed since they were checked.'

@@ -1,23 +1,18 @@
-import { trackEvent } from 'helpers/gtag'
 import { borders, colors, layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
-import React, { useState, useCallback, useEffect } from 'react'
+import React from 'react'
 import { Camera, Download, Settings, Smartphone } from 'lucide-react'
-import isUrl from 'is-url-http/lightweight'
-import { normalizeUrl } from 'helpers/url-input'
 import styled from 'styled-components'
-import microlink from 'helpers/microlink'
 
 import Box from 'components/elements/Box'
 import Caps from 'components/elements/Caps'
 import Container from 'components/elements/Container'
-import Input from 'components/elements/Input/Input'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
-import { ToolHero } from 'components/pages/screenshot/tool/hero'
+import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import {
   ScreenshotExtensionBanner,
   ScreenshotExtensionPitch
@@ -25,118 +20,39 @@ import {
 import Faq from 'components/patterns/Faq/Faq'
 import Layout from 'components/patterns/Layout'
 
-import { useLocalStorage } from 'components/hook/use-local-storage'
-import { normalizeApiError } from 'helpers/api-error'
 import { CDN_EDGES } from 'helpers/cdn-edges'
-import {
-  extractNerdStats,
-  buildSdkQuery
-} from 'components/patterns/NerdStats/NerdStats'
 
+import { PreviewDisplay } from 'components/pages/screenshot/tool/PreviewDisplay'
+import { FORMAT_OPTIONS } from 'components/pages/screenshot/tool/format-options'
+import { ScreenshotHistory } from 'components/patterns/Tools/history/ScreenshotHistory'
 import {
   PanelSection,
   OptionLabel,
-  GenerateButton,
-  ToolLayout,
   OptionsPanelOuter,
   PreviewOuter,
-  PanelRibbonLayout,
-  StickyGenerateWrapper,
-  UseCaseCard,
-  PreviewDisplay,
-  ScreenshotHistory,
-  createThumbnail,
-  ApiDocsCard,
-  FORMAT_OPTIONS,
-  MAX_HISTORY_ITEMS,
-  HISTORY_MAX_AGE_MS,
   MOBILE_BP
-} from 'components/pages/screenshot'
+} from 'components/patterns/Tools/layout'
+import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
+import { GeneratePanel } from 'components/patterns/Tools/capture/GeneratePanel'
+import { ToolSection } from 'components/patterns/Tools/capture/ToolSection'
+import { useCaptureTool } from 'components/patterns/Tools/capture/use-capture-tool'
+import {
+  MOBILE_CAPTURE,
+  PHONE_DEVICES,
+  getPhoneViewport
+} from 'components/pages/screenshot/tool/captures/mobile'
 import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
-import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
-import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
-import { ApiBanner } from 'components/pages/screenshot/tool/api-banner'
+import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
+import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
+import { ApiBanner } from 'components/patterns/Tools/marketing/api-banner'
 import { ApiFeatures } from 'components/pages/screenshot/tool/api-features'
 import {
   SCREENSHOT_SETTINGS,
   SettingCheckbox,
   SettingsSection
-} from 'components/pages/screenshot/tool/settings'
+} from 'components/patterns/Tools/settings'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { useForcedError } from 'components/hook/use-forced-error'
-
-/* ─── Constants ────────────────────────────────────────── */
-
-const PHONE_DEVICES = [
-  {
-    id: 'iphone-17',
-    label: 'iPhone 17',
-    width: 393,
-    height: 852
-  },
-  {
-    id: 'iphone-17-pro-max',
-    label: 'iPhone 17 Pro Max',
-    width: 440,
-    height: 956
-  },
-  {
-    id: 'iphone-17-pro',
-    label: 'iPhone 17 Pro',
-    width: 402,
-    height: 874
-  },
-  {
-    id: 'iphone-17-air',
-    label: 'iPhone 17 Air',
-    width: 414,
-    height: 896
-  },
-  {
-    id: 'galaxy-s26-ultra',
-    label: 'Samsung Galaxy S26 Ultra',
-    width: 412,
-    height: 915
-  },
-  {
-    id: 'galaxy-s26',
-    label: 'Samsung Galaxy S26',
-    width: 360,
-    height: 800
-  },
-  {
-    id: 'galaxy-a16',
-    label: 'Samsung Galaxy A16',
-    width: 360,
-    height: 780
-  },
-  {
-    id: 'galaxy-a06',
-    label: 'Samsung Galaxy A06',
-    width: 360,
-    height: 800
-  },
-  {
-    id: 'pixel-10-pro',
-    label: 'Google Pixel 10 Pro',
-    width: 412,
-    height: 892
-  },
-  {
-    id: 'pixel-10-pro-xl',
-    label: 'Google Pixel 10 Pro XL',
-    width: 448,
-    height: 968
-  },
-  {
-    id: 'pixel-10',
-    label: 'Google Pixel 10',
-    width: 412,
-    height: 892
-  }
-]
-
-const SCREENSHOT_HISTORY_KEY = 'screenshot-history/mobile'
+import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
 
 const PortraitIcon = () => <Smartphone size={14} aria-hidden='true' />
 
@@ -268,8 +184,6 @@ const REASON_TO_USE = [
   }
 ]
 
-/* ─── Styled (mobile-specific) ──────────────────────────── */
-
 const StyledSelect = styled.select`
   ${theme({
     width: '100%',
@@ -305,407 +219,98 @@ const StyledSelect = styled.select`
   }
 `
 
-/* ─── Options Panel ────────────────────────────────────── */
-
-const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
-  const [urlError, setUrlError] = useState('')
-
-  const handleUrlChange = useCallback(
-    e => {
-      const val = e.target.value
-      setOptions(prev => ({ ...prev, url: val }))
-      if (urlError) setUrlError('')
-    },
-    [setOptions, urlError]
-  )
-
-  const handleSubmit = useCallback(() => {
-    const url = normalizeUrl(options.url)
-    if (!url || !isUrl(url)) {
-      setUrlError('Please enter a valid URL (e.g., example.com)')
-      return
-    }
-
-    setOptions(prev => ({ ...prev, url }))
-    setUrlError('')
-    onSubmit(url)
-  }, [options.url, onSubmit, setOptions])
+const OptionsPanel = props => {
+  const { options, setOptions } = props
 
   return (
-    <Box
-      css={theme({
-        p: [3, 4],
-        border: 1,
-        borderColor: 'black10',
-        borderRadius: 3
-      })}
+    <GeneratePanel
+      {...props}
+      id='ws-url'
+      example='browserless.js.org'
+      generateLabel='Generate screenshot'
     >
-      {/* ── Primary Input ───────────────────── */}
       <PanelSection>
-        <Input
-          label='Website URL'
-          id='ws-url'
-          autoFocus
-          type='url'
-          inputMode='url'
-          autoComplete='url'
-          example='browserless.js.org'
-          value={options.url}
-          onChange={handleUrlChange}
-          onKeyDown={e => {
-            if (e.key === 'Enter') {
-              // Avoid triggering a new request while a screenshot is already being generated.
-              if (isLoading) {
-                e.preventDefault()
-                return
-              }
-
-              e.preventDefault()
-              handleSubmit()
-            }
-          }}
-          css={theme({ width: '100%', fontSize: '18px' })}
-          aria-describedby={urlError ? 'ws-url-error' : undefined}
-          aria-invalid={!!urlError}
-        />
-        {urlError && (
-          <Text
-            id='ws-url-error'
-            role='alert'
-            css={theme({ color: 'fullscreen', fontSize: 0, pt: 1 })}
+        <Box css={theme({ pb: '12px' })}>
+          <OptionLabel as='span'>Phone</OptionLabel>
+          <StyledSelect
+            id='ws-phone'
+            value={options.phoneId}
+            onChange={e =>
+              setOptions(prev => ({ ...prev, phoneId: e.target.value }))}
+            aria-label='Select phone model'
           >
-            {urlError}
-          </Text>
-        )}
-      </PanelSection>
+            {PHONE_DEVICES.map(phone => (
+              <option key={phone.id} value={phone.id}>
+                {phone.label} ({phone.width}&times;{phone.height})
+              </option>
+            ))}
+          </StyledSelect>
+        </Box>
 
-      {/* ── Settings Groups (Ribbon on tablet) ── */}
-      <PanelRibbonLayout>
-        {/* ── Device & Orientation ────────────── */}
-        <PanelSection>
-          <Box css={theme({ pb: '12px' })}>
-            <OptionLabel as='span'>Phone</OptionLabel>
-            <StyledSelect
-              id='ws-phone'
-              value={options.phoneId}
-              onChange={e =>
-                setOptions(prev => ({ ...prev, phoneId: e.target.value }))}
-              aria-label='Select phone model'
-            >
-              {PHONE_DEVICES.map(phone => (
-                <option key={phone.id} value={phone.id}>
-                  {phone.label} ({phone.width}&times;{phone.height})
-                </option>
-              ))}
-            </StyledSelect>
-          </Box>
-
-          <Box css={theme({ pb: '12px' })}>
-            <OptionLabel as='span'>Orientation</OptionLabel>
-            <SegmentedControl
-              name='Orientation'
-              options={ORIENTATION_OPTIONS}
-              value={options.landscape ? 'landscape' : 'portrait'}
-              onChange={val =>
-                setOptions(prev => ({
-                  ...prev,
-                  landscape: val === 'landscape'
-                }))}
-            />
-          </Box>
-
-          <SettingCheckbox
-            name='fullPage'
-            label='Full page screenshot'
-            options={options}
-            setOptions={setOptions}
+        <Box css={theme({ pb: '12px' })}>
+          <OptionLabel as='span'>Orientation</OptionLabel>
+          <SegmentedControl
+            name='Orientation'
+            options={ORIENTATION_OPTIONS}
+            value={options.landscape ? 'landscape' : 'portrait'}
+            onChange={val =>
+              setOptions(prev => ({
+                ...prev,
+                landscape: val === 'landscape'
+              }))}
           />
-        </PanelSection>
+        </Box>
 
-        {/* ── Output Settings ─────────────────── */}
-        <PanelSection>
-          <Box>
-            <OptionLabel as='span'>Format</OptionLabel>
-            <SegmentedControl
-              name='Format'
-              options={FORMAT_OPTIONS}
-              value={options.type}
-              onChange={val => setOptions(prev => ({ ...prev, type: val }))}
-            />
-          </Box>
-        </PanelSection>
-
-        {/* ── Advanced ────────────────────────── */}
-        <SettingsSection
-          title='Advanced'
-          settings={SCREENSHOT_SETTINGS}
+        <SettingCheckbox
+          name='fullPage'
+          label='Full page screenshot'
           options={options}
           setOptions={setOptions}
         />
-      </PanelRibbonLayout>
-
-      {/* ── Generate ────────────────────────── */}
-      <StickyGenerateWrapper css={{ textAlign: 'center', marginTop: '10px' }}>
-        <GenerateButton
-          type='button'
-          onClick={handleSubmit}
-          loading={isLoading}
-        >
-          Generate screenshot
-        </GenerateButton>
-      </StickyGenerateWrapper>
-    </Box>
+      </PanelSection>
+      <PanelSection>
+        <Box>
+          <OptionLabel as='span'>Format</OptionLabel>
+          <SegmentedControl
+            name='Format'
+            options={FORMAT_OPTIONS}
+            value={options.type}
+            onChange={val => setOptions(prev => ({ ...prev, type: val }))}
+          />
+        </Box>
+      </PanelSection>
+      <SettingsSection
+        title='Advanced'
+        settings={SCREENSHOT_SETTINGS}
+        options={options}
+        setOptions={setOptions}
+      />
+    </GeneratePanel>
   )
 }
-
-/* ─── Main Tool Section ────────────────────────────────── */
 
 const ScreenshotTool = () => {
-  const [options, setOptions] = useState({
-    url: '',
-    type: 'png',
-    fullPage: false,
-    adblock: true,
-    cache: true,
-    phoneId: PHONE_DEVICES[0].id,
-    landscape: false
-  })
-
-  const [isLoading, setIsLoading] = useState(false)
-  const [data, setData] = useState(null)
-  const [requestError, setError] = useState(null)
-  const error = useForcedError(requestError)
-  const [lastUrl, setLastUrl] = useState('')
-  const [nerdStats, setNerdStats] = useState(null)
-  const [mqlQuery, setMqlQuery] = useState(null)
-  const [responseData, setResponseData] = useState(null)
-  const [showNerdStats, setShowNerdStats] = useState(false)
-  const [requestedViewport, setRequestedViewport] = useState({
-    width: PHONE_DEVICES[0].width,
-    height: PHONE_DEVICES[0].height
-  })
-
-  const [history, setHistory] = useLocalStorage(SCREENSHOT_HISTORY_KEY, [])
-  const [activeHistoryId, setActiveHistoryId] = useState(null)
-  const [historyReady, setHistoryReady] = useState(false)
-
-  /* Clean expired entries (>24 h) on mount, then allow rendering */
-  useEffect(() => {
-    setHistory(prev => {
-      if (!Array.isArray(prev)) return []
-      const now = Date.now()
-      const cleaned = prev.filter(
-        entry => now - entry.createdAt < HISTORY_MAX_AGE_MS
-      )
-      return cleaned.length !== prev.length ? cleaned : prev
-    })
-    setHistoryReady(true)
-  }, [setHistory])
-
-  const handleSubmit = useCallback(
-    async url => {
-      trackEvent('screenshot generate', { variant: 'mobile' })
-      const phone =
-        PHONE_DEVICES.find(p => p.id === options.phoneId) || PHONE_DEVICES[0]
-      const viewport = options.landscape
-        ? {
-            width: phone.height,
-            height: phone.width,
-            isMobile: true,
-            isLandscape: true
-          }
-        : {
-            width: phone.width,
-            height: phone.height,
-            isMobile: true,
-            isLandscape: false
-          }
-
-      setRequestedViewport(viewport)
-      setIsLoading(true)
-      setError(null)
-      setData(null)
-      setShowNerdStats(false)
-      setLastUrl(url)
-
-      try {
-        const mqlOpts = {
-          meta: false,
-          screenshot: {
-            type: options.type,
-            fullPage: options.fullPage
-          },
-          viewport,
-          adblock: options.adblock,
-          force: !options.cache
-        }
-
-        const queryStr = buildSdkQuery(url, mqlOpts)
-        setMqlQuery(queryStr)
-
-        let response = null
-        let headerStats = null
-        try {
-          response = await microlink.request(url, mqlOpts)
-          setData(response.data)
-          headerStats = extractNerdStats(response.response?.headers)
-          setNerdStats(headerStats)
-          setResponseData(
-            JSON.stringify(
-              { status: response.status, data: response.data },
-              null,
-              2
-            )
-          )
-        } catch (err) {
-          setError(
-            normalizeApiError.fromMql(err, 'Failed to capture screenshot.')
-          )
-        }
-
-        if (response?.data?.screenshot) {
-          const entryId = String(Date.now())
-          const thumbnail = await createThumbnail(response.data.screenshot.url)
-          setHistory(prev => {
-            const items = Array.isArray(prev) ? prev : []
-            return [
-              {
-                id: entryId,
-                createdAt: Date.now(),
-                screenshot: response.data.screenshot,
-                thumbnail,
-                nerdStats: headerStats,
-                mqlQuery: queryStr,
-                responseData: JSON.stringify(
-                  { status: response.status, data: response.data },
-                  null,
-                  2
-                ),
-                settings: {
-                  url,
-                  type: options.type,
-                  fullPage: options.fullPage,
-                  phoneId: options.phoneId,
-                  landscape: options.landscape,
-                  adblock: options.adblock,
-                  cache: options.cache
-                }
-              },
-              ...items
-            ].slice(0, MAX_HISTORY_ITEMS)
-          })
-          setActiveHistoryId(entryId)
-        }
-      } catch (err) {
-        setError(
-          normalizeApiError.fromMql(err, 'Failed to capture screenshot.')
-        )
-      } finally {
-        setIsLoading(false)
-      }
-    },
-    [options, setHistory]
-  )
-
-  const handleHistorySelect = useCallback(entry => {
-    const { settings, screenshot } = entry
-    const phoneId = settings.phoneId || PHONE_DEVICES[0].id
-    const phone = PHONE_DEVICES.find(p => p.id === phoneId) || PHONE_DEVICES[0]
-    const landscape = settings.landscape || false
-    setOptions({
-      url: settings.url,
-      type: settings.type,
-      fullPage: settings.fullPage,
-      phoneId,
-      landscape,
-      adblock: settings.adblock !== undefined ? settings.adblock : true,
-      cache: settings.cache !== undefined ? settings.cache : true
-    })
-    setData({ screenshot })
-    setLastUrl(settings.url)
-    setNerdStats(entry.nerdStats || null)
-    setMqlQuery(entry.mqlQuery || null)
-    setResponseData(entry.responseData || null)
-    setRequestedViewport(
-      landscape
-        ? { width: phone.height, height: phone.width }
-        : { width: phone.width, height: phone.height }
-    )
-    setError(null)
-    setActiveHistoryId(entry.id)
-  }, [])
-
-  const handleHistoryDelete = useCallback(
-    id => {
-      setHistory(prev => {
-        const items = Array.isArray(prev) ? prev : []
-        return items.filter(entry => entry.id !== id)
-      })
-      setActiveHistoryId(prev => (prev === id ? null : prev))
-    },
-    [setHistory]
-  )
-
-  const handleRetry = useCallback(() => {
-    if (lastUrl) handleSubmit(lastUrl)
-  }, [lastUrl, handleSubmit])
+  const { panel, requested, preview, history } = useCaptureTool(MOBILE_CAPTURE)
+  const viewport = getPhoneViewport(requested)
 
   return (
-    <Container
-      as='section'
-      id='tool'
-      css={theme({
-        px: ['16px', '25px'],
-        maxWidth: ['100%', layout.normal, '1460px', '1460px'],
-        py: SECTION_VERTICAL_SPACING
-      })}
-    >
-      <ToolLayout>
-        {/* Options Panel */}
-        <OptionsPanelOuter>
-          <OptionsPanel
-            options={options}
-            setOptions={setOptions}
-            onSubmit={handleSubmit}
-            isLoading={isLoading}
-          />
-        </OptionsPanelOuter>
+    <ToolSection history={<ScreenshotHistory {...history} />}>
+      <OptionsPanelOuter>
+        <OptionsPanel {...panel} />
+      </OptionsPanelOuter>
 
-        {/* Preview Canvas */}
-        <PreviewOuter>
-          <PreviewDisplay
-            signupSource='website-screenshot-mobile'
-            data={data}
-            isLoading={isLoading}
-            error={error}
-            onRetry={handleRetry}
-            url={lastUrl}
-            viewportWidth={requestedViewport.width}
-            viewportHeight={requestedViewport.height}
-            nerdStats={nerdStats}
-            mqlQuery={mqlQuery}
-            responseData={responseData}
-            showNerdStats={showNerdStats}
-            onToggleNerdStats={() => setShowNerdStats(prev => !prev)}
-            trackingVariant='mobile'
-          />
-        </PreviewOuter>
-      </ToolLayout>
-
-      {historyReady && (
-        <ScreenshotHistory
-          entries={Array.isArray(history) ? history : []}
-          activeId={activeHistoryId}
-          onSelect={handleHistorySelect}
-          onDelete={handleHistoryDelete}
-          disabled={isLoading}
+      <PreviewOuter>
+        <PreviewDisplay
+          {...preview}
+          signupSource='website-screenshot-mobile'
+          viewportWidth={viewport.width}
+          viewportHeight={viewport.height}
+          trackingVariant='mobile'
         />
-      )}
-    </Container>
+      </PreviewOuter>
+    </ToolSection>
   )
 }
-
-/* ─── Hero Section ─────────────────────────────────────── */
 
 const Hero = () => (
   <ToolHero
@@ -713,8 +318,6 @@ const Hero = () => (
     caption='See any website on an iPhone, Pixel or Galaxy, in portrait or landscape.'
   />
 )
-
-/* ─── How It Works ─────────────────────────────────────── */
 
 const HowItWorksSection = () => (
   <HowItWorks
@@ -733,54 +336,13 @@ const HowItWorksSection = () => (
   </HowItWorks>
 )
 
-/* ─── Explanation ────────────────────────────────────── */
-
 const Explanation = () => (
-  <Container
-    as='section'
-    id='why-choose'
-    css={theme({
-      alignItems: 'center',
-      py: SECTION_VERTICAL_SPACING,
-      bg: 'pinky'
-    })}
-  >
-    <Subhead variant='gradient'>Why choose our mobile screenshot tool?</Subhead>
-    <Caption
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: [1, 1, 3, 3],
-        maxWidth: layout.large
-      })}
-    >
-      Responsive design testing shouldn't require a drawer full of phones. Our
-      tool lets you screenshot responsive website layouts across multiple device
-      sizes in a single session.
-    </Caption>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [3, 3, 4, 4],
-        maxWidth: [layout.normal, layout.normal, layout.large, layout.large]
-      })}
-    >
-      {REASON_TO_USE.map(({ title, description }) => (
-        <UseCaseCard key={title}>
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 2, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </UseCaseCard>
-      ))}
-    </Box>
-  </Container>
+  <ReasonsToUse
+    title='Why choose our mobile screenshot tool?'
+    intro="Responsive design testing shouldn't require a drawer full of phones. Our tool lets you screenshot responsive website layouts across multiple device sizes in a single session."
+    reasons={REASON_TO_USE}
+  />
 )
-
-/* ─── Use Cases ───────────────────────────────────────── */
 
 const USE_CASES = [
   {
@@ -894,8 +456,6 @@ const UseCases = () => (
     </Box>
   </Container>
 )
-
-/* ─── Product Information (FAQ) ────────────────────────── */
 
 const ProductInformation = () => (
   <Faq
@@ -1042,8 +602,6 @@ const ProductInformation = () => (
   />
 )
 
-/* ─── Page Head (SEO) ──────────────────────────────────── */
-
 export const Head = () => (
   <Meta
     title='Mobile Website Screenshot'
@@ -1115,8 +673,6 @@ export const Head = () => (
     ]}
   />
 )
-
-/* ─── Page Component ───────────────────────────────────── */
 
 const WebsiteScreenshotPage = () => (
   <Layout>

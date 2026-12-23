@@ -10,7 +10,7 @@ import Select from 'components/elements/Select/Select'
 import Tooltip from 'components/patterns/Tooltip/Tooltip'
 
 import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
-import { OptionLabel } from 'components/pages/screenshot'
+import { OptionLabel } from 'components/patterns/Tools/layout'
 
 const FORMAT_OPTIONS = [
   { value: 'A4', label: 'A4 (210 × 297 mm)' },

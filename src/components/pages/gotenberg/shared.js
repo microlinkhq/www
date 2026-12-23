@@ -9,7 +9,7 @@ import {
 import Text from 'components/elements/Text'
 import {
   GradientText,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
@@ -34,8 +34,6 @@ const COMPETITOR_TIMEOUT_SECONDS = 30
 const DENY_PRIVATE_IPS_FLAG = '--chromium-deny-private-ips'
 const SITE_URL = 'https://gotenberg.dev'
 const REPOSITORY_URL = 'https://github.com/gotenberg/gotenberg'
-const PAGE_URL = 'https://microlink.io/alternative/gotenberg'
-
 const CHECKED_AT = '2026-12-03'
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 
@@ -365,8 +363,6 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
-
 export const CTA = {
   caption:
     'Turn a web page or office file URL into a PDF with one request, and leave the containers, browser health and private-IP hardening to\u00a0us.',
@@ -383,28 +379,18 @@ export const META = {
     'Gotenberg is free, but you size, monitor and harden the containers. Microlink turns a web page or office file URL into a PDF.'
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: `${META.title} |\u00a0Microlink`,
-    description: META.description,
-    url: PAGE_URL,
-    about: {
-      '@type': 'Thing',
-      name: 'Gotenberg',
-      sameAs: SITE_URL
-    },
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
-    }
+export const STRUCTURED = alternativeStructured({
+  slug: 'gotenberg',
+  name: `${META.title} |\u00a0Microlink`,
+  description: META.description,
+  currency: 'USD',
+  about: {
+    '@type': 'Thing',
+    name: 'Gotenberg',
+    sameAs: SITE_URL
   },
-  FAQ_STRUCTURED
-]
+  faqItems: FAQ_ITEMS
+})
 
 export const TRADEMARKS =
   'Gotenberg is a trademark of its owner. Microlink is not affiliated with or endorsed by the Gotenberg project. Details about Gotenberg come from its public documentation and repository and may have changed since they were checked.'

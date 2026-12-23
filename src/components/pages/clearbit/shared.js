@@ -4,13 +4,13 @@ import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 
 import { GradientText } from 'components/patterns/ProductStory/section'
+import { alternativeStructured } from 'components/patterns/ProductStory/structured'
 import {
   FREE_PLAN_CONCURRENT_REQUESTS,
   FREE_PLAN_REQUESTS_PER_DAY,
   KEYLESS_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
-
-const PAGE_URL = 'https://microlink.io/alternative/clearbit'
+import { ENTRY_VOLUME, RATE_USD, STARTING_PRICE_USD } from 'helpers/pro-plans'
 
 export const CLEARBIT_SHUTDOWN_DATE = 'December 8, 2025'
 
@@ -274,9 +274,9 @@ export const COMPARISON = {
     {
       feature: 'First paid plan',
       href: '/pricing',
-      microlink: '$49 for 46,000',
+      microlink: `${STARTING_PRICE_USD} for ${ENTRY_VOLUME}`,
       logodev: '$33 for 1,000,000',
-      note: 'Microlink bills one request per call at $1.07 per 1,000, and a cache hit is free. Logo.dev Startup is $33 a month for 1,000,000 logo CDN requests.'
+      note: `Microlink bills one request per call at ${RATE_USD} per 1,000, and a cache hit is free. Logo.dev Startup is $33 a month for 1,000,000 logo CDN requests.`
     }
   ],
   note: 'Last verified: November 2026. Check each product’s docs for the latest.'
@@ -326,8 +326,7 @@ export const HONESTY = {
     },
     {
       title: 'Millions of impressions a month',
-      description:
-        'Logo.dev Startup is $33 a month for 1,000,000 images, and Brandfetch publishes a fair use limit of 1,000,000 requests a month on its free plan, for logos hotlinked from an img tag. Microlink starts at $49 for 46,000 requests, priced for work that reads the page.'
+      description: `Logo.dev Startup is $33 a month for 1,000,000 images, and Brandfetch publishes a fair use limit of 1,000,000 requests a month on its free plan, for logos hotlinked from an img tag. Microlink starts at ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} requests, priced for work that reads the page.`
     }
   ]
 }
@@ -446,51 +445,28 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: META.title,
-    description: META.description,
-    url: PAGE_URL,
-    about: {
-      '@type': 'Thing',
-      name: 'Clearbit Logo API',
-      sameAs: 'https://clearbit.com'
-    },
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      keywords: [
-        'clearbit logo api alternative',
-        'logo.clearbit.com replacement',
-        'clearbit logo api shutdown',
-        'company logo api',
-        'brand colors api'
-      ],
-      applicationCategory: ['DeveloperApplication', 'WebAPI'],
-      url: 'https://microlink.io/brand',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR',
-        url: 'https://microlink.io/pricing'
-      }
-    }
+export const STRUCTURED = alternativeStructured({
+  slug: 'clearbit',
+  name: META.title,
+  description: META.description,
+  currency: 'EUR',
+  about: {
+    '@type': 'Thing',
+    name: 'Clearbit Logo API',
+    sameAs: 'https://clearbit.com'
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ_ITEMS.map(({ question, text }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text
-      }
-    }))
-  }
-]
+  webApi: {
+    path: '/brand',
+    keywords: [
+      'clearbit logo api alternative',
+      'logo.clearbit.com replacement',
+      'clearbit logo api shutdown',
+      'company logo api',
+      'brand colors api'
+    ]
+  },
+  faqItems: FAQ_ITEMS
+})
 
 export const TRADEMARKS =
   'Clearbit, HubSpot, Logo.dev and Brandfetch are trademarks of their respective owners. Microlink is not affiliated with or endorsed by them. Competitor details come from their public pages and may have changed since they were checked.'

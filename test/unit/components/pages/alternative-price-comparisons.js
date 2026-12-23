@@ -110,15 +110,14 @@ describe('alternative price comparisons', () => {
         expect(typeof text).toBe('string')
         expect(text.length).toBeGreaterThan(0)
       })
-      expect(page.FAQ_STRUCTURED['@type']).toBe('FAQPage')
-      expect(page.FAQ_STRUCTURED.mainEntity.map(({ name }) => name)).toEqual(
+      const [, faq] = page.STRUCTURED
+      expect(faq['@type']).toBe('FAQPage')
+      expect(faq.mainEntity.map(({ name }) => name)).toEqual(
         page.FAQ_ITEMS.map(({ question }) =>
           question.replace(/\u00a0/g, ' ').replace(/\u2011/g, '-')
         )
       )
-      expect(JSON.stringify(page.FAQ_STRUCTURED)).not.toMatch(
-        /[\u00a0\u2011]|\\u00a0|\\u2011/
-      )
+      expect(JSON.stringify(faq)).not.toMatch(/[\u00a0\u2011]|\\u00a0|\\u2011/)
     }
   )
 })

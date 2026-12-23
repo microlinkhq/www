@@ -5,7 +5,7 @@ import Analytics from '../../../../../src/components/pages/home/analytics?css-pr
 import Pricing from '../../../../../src/components/pages/home/pricing?css-prop'
 import Production from '../../../../../src/components/pages/home/production?css-prop'
 import Products from '../../../../../src/components/pages/home/products?css-prop'
-import { HOME_CONTENT_WIDTH } from '../../../../../src/components/pages/home/catalog'
+import { HOME_CONTENT_WIDTH } from '../../../../../src/helpers/content-width'
 import { CurrencyProvider } from '../../../../../src/components/hook/use-currency'
 import { SECTION_VERTICAL_SPACING, space } from '../../../../../src/theme'
 import { styledTree } from '../../../../utils/styled-tree'

@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import { LONG_DOCUMENT_FAQ } from 'components/pages/pdf/long-document-faq'
 import {
   GradientText,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { formatPrice } from 'components/patterns/ProductStory/price-comparison'
@@ -345,8 +345,6 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
-
 export const CTA = {
   caption:
     'Turn web pages and office documents into PDFs from a URL, one request each, with no rate limit on paid\u00a0plans.',
@@ -362,20 +360,10 @@ export const META = {
   description: `ConvertAPI ${COMPETITOR_PLAN} costs $${COMPETITOR_PER_THOUSAND} per 1,000 conversions. Microlink turns web pages and office files into PDFs at $${MICROLINK_PDF_PER_THOUSAND} per 1,000.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'ConvertAPI Alternative at a Fraction of the Price per PDF |\u00a0Microlink',
-    description: META.description,
-    url: 'https://microlink.io/alternative/convertapi',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'convertapi',
+  name: 'ConvertAPI Alternative at a Fraction of the Price per PDF |\u00a0Microlink',
+  description: META.description,
+  currency: 'USD',
+  faqItems: FAQ_ITEMS
+})

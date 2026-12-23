@@ -17,8 +17,11 @@ import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 
-import { StepCard, SectionIcon } from 'components/pages/screenshot'
-import { EmbedTool } from 'components/pages/embed-url'
+import {
+  StepCard,
+  SectionIcon
+} from 'components/patterns/Tools/marketing/cards'
+import { EmbedTool } from './EmbedTool'
 import WhyChoose from './WhyChoose'
 import { embedRobots } from './indexable'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
@@ -125,8 +128,6 @@ export const FaqSection = ({ questions }) => (
   />
 )
 
-// Breadcrumb trail (Home › Tools › Embed URL › Provider) shared by every
-// embed-url subtool page so the BreadcrumbList schema stays consistent.
 export const faqStructured = questions => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',

@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import { LONG_DOCUMENT_FAQ } from 'components/pages/pdf/long-document-faq'
 import {
   GradientText,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { formatPrice } from 'components/patterns/ProductStory/price-comparison'
@@ -403,8 +403,6 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
-
 export const CTA = {
   caption:
     'Turn web pages and office documents into PDFs, one request each, at one flat\u00a0price.',
@@ -420,20 +418,10 @@ export const META = {
   description: `PDFCrowd bills a credit per ${COMPETITOR_MB_PER_CREDIT} MB, so ${SAMPLE_PDF_MB} MB PDFs cost $${SAMPLE_PER_THOUSAND} per 1,000 on ${COMPETITOR_PLAN}. Microlink is $${MICROLINK_PDF_PER_THOUSAND} per 1,000 PDFs.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'PDFCrowd Alternative Billed per PDF, Not by Output Size |\u00a0Microlink',
-    description: META.description,
-    url: 'https://microlink.io/alternative/pdfcrowd',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'pdfcrowd',
+  name: 'PDFCrowd Alternative Billed per PDF, Not by Output Size |\u00a0Microlink',
+  description: META.description,
+  currency: 'USD',
+  faqItems: FAQ_ITEMS
+})

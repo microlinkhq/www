@@ -70,8 +70,6 @@ const Col = styled(Box)`
   gap: 6px;
 `
 
-/* ─── YouTube ─── */
-
 const YTThumb = styled(Box)`
   position: relative;
   width: 100%;
@@ -173,8 +171,6 @@ const YouTubePreview = () => (
   </CardShell>
 )
 
-/* ─── Spotify ─── */
-
 const SpotifyShell = styled(CardShell)`
   background: #121212;
   border: none;
@@ -272,8 +268,6 @@ const SpotifyPreview = () => (
     </Box>
   </SpotifyShell>
 )
-
-/* ─── Instagram ─── */
 
 const IGAvatar = styled(Box)`
   width: 32px;
@@ -401,8 +395,6 @@ const InstagramPreview = () => (
   </CardShell>
 )
 
-/* ─── X (Twitter) ─── */
-
 const XAvatar = styled(Box)`
   width: 38px;
   height: 38px;
@@ -481,8 +473,6 @@ const XPreview = () => (
     </Box>
   </CardShell>
 )
-
-/* ─── Showcase ─── */
 
 const PREVIEWS = [
   { id: 'youtube', component: YouTubePreview, name: 'YouTube iframe embed' },

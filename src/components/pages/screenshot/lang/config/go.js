@@ -1,19 +1,13 @@
 import React from 'react'
-import { colors } from 'theme'
-import { CDN_EDGES } from 'helpers/cdn-edges'
+
 import { Link } from 'components/elements/Link'
-import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { freeKeyQuestion } from 'components/patterns/LangLandingPage/free-key'
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
   PRO_PLAN_REQUEST_TIMEOUT_SECONDS
 } from 'helpers/plan-timeouts'
 
-const Accent = ({ children }) => (
-  <span style={{ color: colors.red6 }}>{children}</span>
-)
-
-const PAGE_URL = 'https://microlink.io/screenshot/go'
-const OG_IMAGE = 'https://cdn.microlink.io/banner/screenshot.jpeg'
+import { screenshotLanding } from '../landing'
 
 const RESPONSE_TYPE = `type response struct {
     Data struct {
@@ -54,150 +48,42 @@ const SCREENSHOT_URL_FUNC = `func screenshotURL(target string) (string, error) {
     return body.Data.Screenshot.URL, nil
 }`
 
-const go = {
+export default screenshotLanding({
   lang: 'go',
-  label: 'Go',
-
   meta: {
     title: 'Golang Screenshot API: Capture Any Website',
     description:
-      'Golang screenshot API: capture any URL with one HTTP request. No chromedp, no Chrome binary. Works with net/http, Gin, Echo and Fiber. Free to start.',
-    image: OG_IMAGE,
-    structured: [
+      'Golang screenshot API: capture any URL with one HTTP request. No chromedp, no Chrome binary. Works with net/http, Gin, Echo and Fiber. Free to start.'
+  },
+  article: {
+    description:
+      'A developer guide to capturing website screenshots programmatically in Go over the Microlink REST API: request, capture, framework integration, and serverless deployment without running chromedp or Headless Chrome.',
+    dependencies: 'Go 1.21+, standard library only',
+    keywords:
+      'go screenshot api, golang screenshot api, take screenshot go, website screenshot golang, chromedp alternative, capture url go, net/http screenshot'
+  },
+  howTo: {
+    description:
+      'Capture a screenshot of any URL in Go with one HTTP request to the Microlink API in three steps.',
+    client: 'net/http',
+    steps: [
       {
-        '@context': 'https://schema.org',
-        '@type': 'TechArticle',
-        '@id': `${PAGE_URL}#article`,
-        headline: 'Website Screenshot API for Go',
-        name: 'Website Screenshot API for Go',
-        description:
-          'A developer guide to capturing website screenshots programmatically in Go over the Microlink REST API: request, capture, framework integration, and serverless deployment without running chromedp or Headless Chrome.',
-        url: PAGE_URL,
-        image: OG_IMAGE,
-        inLanguage: 'en',
-        proficiencyLevel: 'Beginner',
-        dependencies: 'Go 1.21+, standard library only',
-        keywords:
-          'go screenshot api, golang screenshot api, take screenshot go, website screenshot golang, chromedp alternative, capture url go, net/http screenshot',
-        author: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io'
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io',
-          logo: {
-            '@type': 'ImageObject',
-            url: 'https://cdn.microlink.io/logo/logo.png'
-          }
-        },
-        isPartOf: {
-          '@type': 'WebSite',
-          '@id': 'https://microlink.io',
-          url: 'https://microlink.io',
-          name: 'Microlink'
-        },
-        about: {
-          '@type': 'SoftwareApplication',
-          name: 'Microlink Screenshot API',
-          url: 'https://microlink.io/screenshot',
-          applicationCategory: ['DeveloperApplication', 'WebAPI']
-        },
-        mainEntityOfPage: PAGE_URL
+        name: 'Send the request',
+        text: 'Make an HTTP GET to api.microlink.io with the url and screenshot parameters.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Microlink',
-            item: 'https://microlink.io'
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Screenshot API',
-            item: 'https://microlink.io/screenshot'
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: 'Go',
-            item: PAGE_URL
-          }
-        ]
+        name: 'Read the screenshot URL',
+        text: 'Decode the JSON response and read the hosted image from data.screenshot.url.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'HowTo',
-        '@id': `${PAGE_URL}#howto`,
-        name: 'How to take a website screenshot in Go',
-        description:
-          'Capture a screenshot of any URL in Go with one HTTP request to the Microlink API in three steps.',
-        tool: [
-          { '@type': 'HowToTool', name: 'Go' },
-          { '@type': 'HowToTool', name: 'net/http' }
-        ],
-        step: [
-          {
-            '@type': 'HowToStep',
-            position: 1,
-            name: 'Send the request',
-            text: 'Make an HTTP GET to api.microlink.io with the url and screenshot parameters.',
-            url: `${PAGE_URL}#quickstart`
-          },
-          {
-            '@type': 'HowToStep',
-            position: 2,
-            name: 'Read the screenshot URL',
-            text: 'Decode the JSON response and read the hosted image from data.screenshot.url.'
-          },
-          {
-            '@type': 'HowToStep',
-            position: 3,
-            name: 'Use the image URL',
-            text: 'Serve the hosted screenshot to your users or write it to disk.'
-          }
-        ]
+        name: 'Use the image URL',
+        text: 'Serve the hosted screenshot to your users or write it to disk.'
       }
     ]
   },
-
-  breadcrumb: [
-    { label: 'Screenshot API', href: '/screenshot' },
-    { label: 'Go' }
-  ],
-
-  hero: {
-    title: (
-      <>
-        <Accent>Go</Accent> Screenshot API
-      </>
-    ),
-    subtitle:
-      'The screenshot API for Go apps and AI agents. Any URL, captured with one HTTP request. No chromedp, no Chrome binary next to your binary, no servers to maintain.',
-    demoAlt: 'Go website screenshot API example',
-    primaryCta: {
-      label: 'Get your free API key',
-      cta: 'screenshot-go:primary'
-    },
-    secondaryCta: {
-      label: 'Read the docs',
-      href: '/docs/guides/screenshot'
-    }
-  },
-
+  replaces:
+    'No chromedp, no Chrome binary next to your binary, no servers to maintain.',
   quickstart: {
-    title: (
-      <>
-        Take a <Accent>screenshot</Accent> in Go
-      </>
-    ),
     caption:
       'No SDK and no chromedp. The Microlink REST API turns any URL into a hosted screenshot with a single HTTP GET. Everything below is standard library: net/http, net/url and encoding/json.',
     steps: [
@@ -337,13 +223,8 @@ func main() {
       }
     ]
   },
-
   framework: {
-    title: (
-      <>
-        Drop it into your <Accent>router</Accent>
-      </>
-    ),
+    target: 'router',
     caption:
       'A handler, a route, or a standalone binary: the same request becomes your own screenshot endpoint, perfect for dynamic Open Graph images on any runtime.',
     examples: [
@@ -507,49 +388,22 @@ func main() {
       }
     ]
   },
-
   comparison: {
-    title: (
-      <>
-        Skip the <Accent>chromedp</Accent> maintenance
-      </>
-    ),
+    tool: 'chromedp',
     caption:
       'Driving Headless Chrome from Go means shipping a browser next to a statically linked binary, keeping it pinned to a Chrome release, and owning the pool. The API gives you the same control without any of the infrastructure.',
-    columns: [
-      {
-        tone: 'negative',
-        heading: 'Self-hosted chromedp',
-        points: [
-          'Install Chrome or Chromium on every host that runs your binary',
-          'Ship headless Chrome (~300 MB) beside a Go binary built for scratch',
-          'Each browser eats hundreds of MB of RAM; workers crash under load',
-          'Launching Chrome adds seconds of cold-start latency',
-          'You build the pooling, queueing, retries and autoscaling',
-          'Write your own cookie-banner & ad dismissal scripts'
-        ]
-      },
-      {
-        tone: 'positive',
-        heading: 'Microlink for Go',
-        points: [
-          'One HTTP request: net/http and encoding/json, nothing to go get',
-          'Runs anywhere: scratch containers, Cloud Run, Lambda, your laptop',
-          'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
-          `Sub-second cached responses from ${CDN_EDGES} edge locations`,
-          'Built-in adblock removes ads & cookie banners automatically',
-          'Full-page, device emulation, overlays & DOM interaction included'
-        ]
-      }
-    ]
+    selfHosted: [
+      'Install Chrome or Chromium on every host that runs your binary',
+      'Ship headless Chrome (~300 MB) beside a Go binary built for scratch',
+      'Each browser eats hundreds of MB of RAM; workers crash under load',
+      'Launching Chrome adds seconds of cold-start latency',
+      'You build the pooling, queueing, retries and autoscaling',
+      'Write your own cookie-banner & ad dismissal scripts'
+    ],
+    request: 'One HTTP request: net/http and encoding/json, nothing to go get',
+    runsOn: 'Runs anywhere: scratch containers, Cloud Run, Lambda, your laptop'
   },
-
   features: {
-    title: (
-      <>
-        Built for the way you write <Accent>Go</Accent>.
-      </>
-    ),
     caption: (
       <>
         A REST API that feels native in Go: one HTTP call, JSON back, and at
@@ -598,36 +452,10 @@ func main() {
         title: 'Built-in Adblock',
         description:
           'Captures arrive clean: GDPR cookie banners, newsletter popups, and injected ads are removed before the shot.'
-      },
-      {
-        title: 'Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
-
-  tool: {
-    title: (
-      <>
-        Try it live in the <Accent>playground</Accent>
-      </>
-    ),
-    caption:
-      'Paste a URL and see the exact API request before you write a line of Go.',
-    cta: {
-      label: 'Open the screenshot tool',
-      href: '/tools/website-screenshot'
-    }
-  },
-
   faq: {
-    title: 'Go Screenshot FAQ',
-    caption: (
-      <>
-        Everything Go developers ask before integrating the Microlink screenshot
-        API.
-      </>
-    ),
     questions: [
       {
         question: 'Do I need chromedp or a headless browser?',
@@ -715,23 +543,7 @@ func main() {
           </>
         )
       },
-      {
-        question: 'Is there a free tier or do I need an API key?',
-        answer: (
-          <>
-            <div>
-              Yes, and it is free: sign up for an API key and you get{' '}
-              {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day with proxy,
-              headers and ttl, no credit card. Add it as x-api-key and start
-              capturing.
-            </div>
-            <div>
-              When you need more volume, pick a paid plan: same key, bigger
-              quota. See <Link href='/pricing'>pricing</Link> for the limits.
-            </div>
-          </>
-        )
-      },
+      freeKeyQuestion('capturing'),
       {
         question: 'How fast is it and how does it scale?',
         answer: (
@@ -753,28 +565,11 @@ func main() {
       }
     ]
   },
-
   cta: {
-    title: (
-      <>
-        Start <Accent>capturing</Accent> in Go
-      </>
-    ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Send your first request and ship a screenshot in minutes.`,
-    primary: {
-      label: 'Get your free API key',
-      cta: 'screenshot-go:footer-cta'
-    },
-    secondary: {
+    nextStep: 'Send your first request and ship a screenshot in minutes.',
+    docs: {
       label: 'Read the API docs',
       href: '/docs/api/getting-started/overview'
-    },
-    badges: [
-      'Free API key',
-      `${FREE_PLAN_REQUESTS_PER_DAY} requests/day`,
-      'No credit card'
-    ]
+    }
   }
-}
-
-export default go
+})

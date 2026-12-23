@@ -1,87 +1,30 @@
 import { layout, theme } from 'theme'
 import React from 'react'
-import { StoryCallToAction } from 'components/patterns/CallToAction/story'
-import { useCaseSignupCta } from 'components/patterns/UseCaseStory/use-cases'
 import styled from 'styled-components'
 
 import Box from 'components/elements/Box'
-import Flex from 'components/elements/Flex'
 import Meta from 'components/elements/Meta/Meta'
-import Heading from 'components/elements/Heading'
-import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
-import ArrowLink from 'components/patterns/ArrowLink'
 import {
   ACCENT,
-  DashedGridOverlay,
-  Eyebrow,
+  getCustomer
+} from 'components/patterns/CustomerStory/customers'
+import { CustomerAbout } from 'components/patterns/CustomerStory/CustomerAbout'
+import { CustomerHero } from 'components/patterns/CustomerStory/CustomerHero'
+import { CustomerLanding } from 'components/patterns/CustomerStory/CustomerLanding'
+import { CustomerReasons } from 'components/patterns/CustomerStory/CustomerReasons'
+import { CustomerThanks } from 'components/patterns/CustomerStory/CustomerThanks'
+import { CustomerUsage } from 'components/patterns/CustomerStory/CustomerUsage'
+import { FlowDiagram } from 'components/patterns/CustomerStory/FlowDiagram'
+import {
   Figure,
-  FigureImage,
-  FlowDiagram,
-  MoreCustomers,
-  Section,
-  SectionInner,
-  Testimonial,
-  WhyCard
-} from 'components/patterns/CustomerStory'
-import Layout from 'components/patterns/Layout'
+  FigureImage
+} from 'components/patterns/CustomerStory/primitives'
 
-const Hero = () => (
-  <Section as='header' css={theme({ pt: [3, 3, 4, 4], pb: [3, 3, 4, 4] })}>
-    <SectionInner>
-      <Flex css={theme({ alignItems: 'center', gap: 2, pb: [3, 3, 4, 4] })}>
-        <img
-          src='/images/clients/r-advertising.com.png'
-          alt=''
-          width='40'
-          height='40'
-          css={theme({
-            display: 'block',
-            borderRadius: 2,
-            width: '40px',
-            height: '40px'
-          })}
-          style={{ objectFit: 'cover' }}
-          decoding='async'
-        />
-        <Text
-          css={theme({
-            color: 'black',
-            fontSize: 2,
-            fontWeight: 'bold',
-            lineHeight: 1
-          })}
-        >
-          R-Advertising
-        </Text>
-      </Flex>
-      <Heading
-        variant={null}
-        css={theme({ textAlign: 'left', scrollMarginTop: 4 })}
-      >
-        Sales prospecting as a Tinder-style swipe deck
-      </Heading>
-      <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
-        How a performance-marketing agency built an internal tool that turns
-        every prospect into a swipeable card, with Microlink generating the
-        website screenshot behind every "right" or "left" decision.
-      </Text>
-      <Box css={theme({ pt: [3, 3, 4, 4] })}>
-        <ArrowLink
-          href='/screenshot'
-          css={theme({
-            color: 'link',
-            fontWeight: 'bold',
-            fontSize: [2, 2, 3, 3]
-          })}
-        >
-          See how to integrate screenshots
-        </ArrowLink>
-      </Box>
-    </SectionInner>
-  </Section>
-)
+const CUSTOMER = getCustomer('r-advertising')
+
+const WEBSITE = 'https://r-advertising.com'
 
 const PreviewWrapper = styled(Box)`
   ${theme({
@@ -131,27 +74,73 @@ const PreviewCarousel = () => {
   )
 }
 
-const AboutCustomer = () => (
-  <Section css={theme({ pt: [3, 3, 4, 4], pb: 0 })}>
-    <SectionInner>
-      <Figure css={theme({ pt: 0, pb: 5 })}>
-        <FigureImage
-          src='/images/clients/r-advertising-web.png'
-          alt='R-Advertising platform'
-          width='2816'
-          height='1920'
-          loading='eager'
-          decoding='async'
-          css={theme({ maxWidth: layout.normal })}
-        />
-      </Figure>
-      <Eyebrow accent={ACCENT} css={theme({ pb: 3, pt: 3, display: 'block' })}>
-        About R-Advertising
-      </Eyebrow>
-      <Subhead css={theme({ pb: [3, 3, 4, 4], textAlign: 'left' })}>
-        Performance marketing across email, programmatic, data, outdoor, and
-        influence. Since 2006.
-      </Subhead>
+const REASONS = [
+  {
+    kicker: 'Speed to ship',
+    title: 'From idea to swipe deck without a rendering pipeline.',
+    body: "The prospecting tool exists because the screenshot work didn't have to be built from scratch. A single API call returns a website's screenshot in a format the swipe deck can drop straight onto a card. No headless browsers to operate, no queue, no infrastructure for the team to maintain."
+  },
+  {
+    kicker: 'Visual fidelity',
+    title: 'What the salesperson sees is what a customer sees.',
+    body: 'The whole premise of the swipe deck is judging a prospect at a glance, so the screenshot has to look like a real visit to the site. Microlink renders the page with the layout, fonts, and imagery a normal browser would, which is what makes "right or left" a meaningful decision instead of a guess from a URL.'
+  },
+  {
+    kicker: 'Internal-tool fit',
+    title: 'Right-sized for an internal use case.',
+    body: "This isn't a customer-facing product. It's a tool the sales team uses every day. Microlink's hosted API and simple integration mean the agency can run it as a small line in their internal stack without operating any rendering infrastructure of their own."
+  }
+]
+
+const CustomerStoryPage = () => (
+  <CustomerLanding
+    customer={CUSTOMER}
+    callToAction={{
+      headlinePrefix: 'Ready to ship',
+      headlineAccent: 'screenshots',
+      body: 'Capture pixel-accurate screenshots of any URL with a single API call. Drop them straight into an internal tool, the way R-Advertising does.',
+      href: '/screenshot',
+      label: 'Start capturing screenshots'
+    }}
+    thanks={
+      <CustomerThanks
+        customer={CUSTOMER}
+        website={WEBSITE}
+        logo={{
+          src: '/images/clients/r-advertising.com.png',
+          width: '300',
+          height: '300',
+          displayHeight: '96px'
+        }}
+        purpose='power the screenshots in their internal sales prospecting tool'
+      />
+    }
+  >
+    <CustomerHero
+      customer={CUSTOMER}
+      title='Sales prospecting as a Tinder-style swipe deck'
+      href='/screenshot'
+      linkLabel='See how to integrate screenshots'
+    >
+      How a performance-marketing agency built an internal tool that turns every
+      prospect into a swipeable card, with Microlink generating the website
+      screenshot behind every "right" or "left" decision.
+    </CustomerHero>
+    <CustomerAbout
+      customer={CUSTOMER}
+      website={WEBSITE}
+      image={{
+        src: '/images/clients/r-advertising-web.png',
+        alt: 'R-Advertising platform',
+        width: '2816',
+        height: '1920',
+        maxWidth: layout.normal
+      }}
+      title='Performance marketing across email, programmatic, data, outdoor, and influence. Since 2006.'
+      quote="Microlink's screenshot API allowed us to create an engaging, swipe-based interface for our sales team to qualify prospects at a glance. It's transformed our internal workflow."
+      quoteMaxWidth={layout.small}
+      eyebrowSpacing={{ pb: 3, pt: 3 }}
+    >
       <Text as='p' css={theme({ pb: [3, 3, 4, 4] })}>
         R-Advertising is a performance-driven digital marketing agency that has
         been activating multi-channel campaigns for brands since 2006. Their
@@ -167,44 +156,11 @@ const AboutCustomer = () => (
         database of more than 20 million qualified profiles that feeds the
         targeting layer of every campaign.
       </Text>
-      <Box css={theme({ pt: 2, pb: [3, 3, 4, 4] })}>
-        <Text
-          as='a'
-          href='https://r-advertising.com'
-          target='_blank'
-          rel='noopener'
-          css={theme({
-            color: ACCENT.text,
-            fontWeight: 'bold',
-            fontSize: [1, 2, 2, 2],
-            textDecoration: 'underline'
-          })}
-        >
-          Visit r-advertising.com
-        </Text>
-      </Box>
-      <Testimonial
-        accent={ACCENT}
-        quote="Microlink's screenshot API allowed us to create an engaging, swipe-based interface for our sales team to qualify prospects at a glance. It's transformed our internal workflow."
-        author='François Pacot'
-        role='CEO'
-        company='R-Advertising'
-        avatar='/images/clients/francois-pacot.jpeg'
-        initials='FP'
-      />
-    </SectionInner>
-  </Section>
-)
-
-const HowTheyUseIt = () => (
-  <Section css={theme({ pb: 5 })}>
-    <SectionInner>
-      <Eyebrow accent={ACCENT} css={theme({ pb: 2, display: 'block' })}>
-        How they use Microlink
-      </Eyebrow>
-      <Subhead css={theme({ textAlign: 'left' })}>
-        A Tinder-style swipe deck for sales prospecting
-      </Subhead>
+    </CustomerAbout>
+    <CustomerUsage
+      title='A Tinder-style swipe deck for sales prospecting'
+      spacing={{ pb: 5 }}
+    >
       <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
         R-Advertising's sales team works through long lists of candidate
         prospects every week. To make that work feel less like a spreadsheet and
@@ -232,126 +188,16 @@ const HowTheyUseIt = () => (
       <Figure css={theme({ pb: 0 })}>
         <PreviewCarousel />
       </Figure>
-    </SectionInner>
-  </Section>
-)
-
-const WhyMicrolink = () => (
-  <Section>
-    <SectionInner>
-      <Box css={theme({ pb: [4, 4, 5, 5], maxWidth: layout.large })}>
-        <Eyebrow accent={ACCENT} css={theme({ pb: 2, display: 'block' })}>
-          Why Microlink
-        </Eyebrow>
-        <Subhead css={theme({ textAlign: 'left' })}>
-          A screenshot API that fits behind an internal tool
-        </Subhead>
-        <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
-          Building an internal tool isn't where R-Advertising's engineering time
-          should go on rendering pipelines and browser pools. They reached for
-          Microlink for three reasons.
-        </Text>
-      </Box>
-
-      <Flex
-        css={theme({
-          gap: 3,
-          flexDirection: 'column',
-          alignItems: 'stretch'
-        })}
-      >
-        <WhyCard
-          accent={ACCENT}
-          number={1}
-          kicker='Speed to ship'
-          title='From idea to swipe deck without a rendering pipeline.'
-          body="The prospecting tool exists because the screenshot work didn't have to be built from scratch. A single API call returns a website's screenshot in a format the swipe deck can drop straight onto a card. No headless browsers to operate, no queue, no infrastructure for the team to maintain."
-        />
-        <WhyCard
-          accent={ACCENT}
-          number={2}
-          kicker='Visual fidelity'
-          title='What the salesperson sees is what a customer sees.'
-          body='The whole premise of the swipe deck is judging a prospect at a glance, so the screenshot has to look like a real visit to the site. Microlink renders the page with the layout, fonts, and imagery a normal browser would, which is what makes "right or left" a meaningful decision instead of a guess from a URL.'
-        />
-        <WhyCard
-          accent={ACCENT}
-          number={3}
-          kicker='Internal-tool fit'
-          title='Right-sized for an internal use case.'
-          body="This isn't a customer-facing product. It's a tool the sales team uses every day. Microlink's hosted API and simple integration mean the agency can run it as a small line in their internal stack without operating any rendering infrastructure of their own."
-        />
-      </Flex>
-    </SectionInner>
-  </Section>
-)
-
-const ThanksLogo = styled('img')`
-  ${theme({
-    display: 'block',
-    width: 'auto',
-    height: '96px',
-    mx: 'auto'
-  })}
-`
-
-const ThanksSection = () => (
-  <Section css={theme({ pt: 0, pb: [3, 3, 4, 4] })}>
-    <SectionInner css={theme({ textAlign: 'center', maxWidth: layout.small })}>
-      <Box css={theme({ pt: [3, 3, 4, 4], pb: [2, 2, 3, 3] })}>
-        <Text
-          as='a'
-          href='https://r-advertising.com'
-          target='_blank'
-          rel='noopener'
-        >
-          <ThanksLogo
-            src='/images/clients/r-advertising.com.png'
-            alt='R-Advertising'
-            width='300'
-            height='300'
-            loading='lazy'
-            decoding='async'
-          />
-        </Text>
-      </Box>
-      <Text
-        as='p'
-        css={theme({
-          color: 'black70',
-          textAlign: 'center',
-          maxWidth: layout.small,
-          mx: 'auto'
-        })}
-      >
-        <b>Thank you to the R-Advertising team</b> for letting us share their
-        use case, and for choosing Microlink to power the screenshots in their
-        internal sales prospecting tool.
-      </Text>
-    </SectionInner>
-  </Section>
-)
-
-const CustomerStoryPage = () => (
-  <Layout css={theme({ position: 'relative' })}>
-    <DashedGridOverlay aria-hidden='true' />
-    <Box css={theme({ position: 'relative', zIndex: 1 })}>
-      <Hero />
-      <AboutCustomer />
-      <HowTheyUseIt />
-      <WhyMicrolink />
-      <StoryCallToAction
-        cta={useCaseSignupCta('customers/r-advertising')}
-        headlinePrefix='Ready to ship'
-        headlineAccent='screenshots'
-        body='Capture pixel-accurate screenshots of any URL with a single API call. Drop them straight into an internal tool, the way R-Advertising does.'
-        href='/screenshot'
-        label='Start capturing screenshots'
-      />
-      <MoreCustomers accent={ACCENT} currentSlug='r-advertising' />
-      <ThanksSection />
-    </Box>
-  </Layout>
+    </CustomerUsage>
+    <CustomerReasons
+      title='A screenshot API that fits behind an internal tool'
+      reasons={REASONS}
+    >
+      Building an internal tool isn't where R-Advertising's engineering time
+      should go on rendering pipelines and browser pools. They reached for
+      Microlink for three reasons.
+    </CustomerReasons>
+  </CustomerLanding>
 )
 
 export const Head = () => (

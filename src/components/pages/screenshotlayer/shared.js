@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import {
   GradientText,
   MICROLINK_PLAN,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import {
@@ -386,8 +386,6 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
-
 export const SERVICE_COLORS = {
   microlink: colors.red6,
   screenshotlayer: colors.gray5
@@ -618,27 +616,13 @@ export const META = {
   description: `Microlink vs Screenshotlayer: ${MICROLINK_VOLUME_LABEL} requests for ${MICROLINK_PRICE_LABEL} against ${COMPETITOR_VOLUME_LABEL} snapshots for ${COMPETITOR_PRICE_LABEL}, and ${SPEED.averageRatio}× faster on average in our benchmark.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'Screenshotlayer Alternative for More Throughput |\u00a0Microlink',
-    description: `Compare Microlink and Screenshotlayer when bursty screenshot workloads start running into plan caps, overages, and slower cold starts. Microlink gives you ${PRICING_SUMMARY}, no rate limit on paid plans, and ${SPEED.averageRatio}× faster on average on the ${SPEED.urls} shared benchmark\u00a0URLs.`,
-    url: 'https://microlink.io/alternative/screenshotlayer',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR'
-      }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'screenshotlayer',
+  name: 'Screenshotlayer Alternative for More Throughput |\u00a0Microlink',
+  description: `Compare Microlink and Screenshotlayer when bursty screenshot workloads start running into plan caps, overages, and slower cold starts. Microlink gives you ${PRICING_SUMMARY}, no rate limit on paid plans, and ${SPEED.averageRatio}× faster on average on the ${SPEED.urls} shared benchmark\u00a0URLs.`,
+  currency: 'EUR',
+  faqItems: FAQ_ITEMS
+})
 
 export const WHY_SWITCH = {
   caption: <>The usual reasons teams move from Screenshotlayer to Microlink.</>,

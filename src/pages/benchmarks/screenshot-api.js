@@ -37,6 +37,7 @@ import {
   ordinal,
   percentFaster
 } from 'components/patterns/SpeedSection/claims'
+import { ENTRY_VOLUME, STARTING_PRICE_EUR } from 'helpers/pro-plans'
 
 const FIELD = fieldClaims(BENCHMARK_DATA)
 
@@ -1457,13 +1458,13 @@ const FAQ_ITEMS = [
         </div>
         <div>
           For production workloads, the <Link href='/pricing'>Pro plan</Link>{' '}
-          starts at €39/month for 46,000 requests with automatic{' '}
+          {`starts at ${STARTING_PRICE_EUR}/month for ${ENTRY_VOLUME} requests with automatic`}{' '}
           <Link href='/docs/api/parameters/proxy'>proxy resolution</Link> and
           antibot&nbsp;protection.
         </div>
       </>
     ),
-    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY} screenshot requests per day, no credit card. It includes adblock, cookie banner removal, metadata extraction, automatic proxy resolution, and full browser control. For production workloads, the Pro plan starts at €39/month for 46,000 requests with automatic proxy resolution and antibot protection.`
+    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY} screenshot requests per day, no credit card. It includes adblock, cookie banner removal, metadata extraction, automatic proxy resolution, and full browser control. For production workloads, the Pro plan starts at ${STARTING_PRICE_EUR}/month for ${ENTRY_VOLUME} requests with automatic proxy resolution and antibot protection.`
   },
   {
     question: 'What is a screenshot API?',

@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import {
   GradientText,
   MICROLINK_PLAN,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import {
@@ -291,8 +291,6 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
-
 export const UNAVATAR_SCREENSHOT_URL =
   'https://api.microlink.io?url=https%3A%2F%2Funavatar.io&screenshot&embed=screenshot.url'
 
@@ -522,27 +520,13 @@ export const META = {
   description: `URL2PNG still covers simple screenshots, but Microlink gives you a free plan or ${MICROLINK_OFFER} against URL2PNG’s ${COMPETITOR_VOLUME_LABEL} for $${COMPETITOR_PRICE}.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'URL2PNG Alternative for a More Modern Screenshot API |\u00a0Microlink',
-    description: `Compare Microlink and URL2PNG on documented browser capabilities and pricing. Microlink adds PDF, metadata, previews, and harder-page tooling while giving you ${MICROLINK_OFFER} against URL2PNG’s\u00a0${COMPETITOR_OFFER}.`,
-    url: 'https://microlink.io/alternative/url2png',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR'
-      }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'url2png',
+  name: 'URL2PNG Alternative for a More Modern Screenshot API |\u00a0Microlink',
+  description: `Compare Microlink and URL2PNG on documented browser capabilities and pricing. Microlink adds PDF, metadata, previews, and harder-page tooling while giving you ${MICROLINK_OFFER} against URL2PNG’s\u00a0${COMPETITOR_OFFER}.`,
+  currency: 'EUR',
+  faqItems: FAQ_ITEMS
+})
 
 export const WHY_SWITCH = {
   caption: <>The usual reasons teams move from URL2PNG to Microlink.</>,

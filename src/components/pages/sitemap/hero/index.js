@@ -2,7 +2,6 @@ import React from 'react'
 import { theme } from 'theme'
 import { FileText, Shield, Zap } from 'lucide-react'
 import prependHttp from 'prepend-http'
-import { normalizeUrl } from 'helpers/url-input'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
@@ -11,7 +10,6 @@ import { Button } from 'components/elements/Button/Button'
 import Input, { URL_FIELD_WIDTH } from 'components/elements/Input/Input'
 import InputIcon from 'components/elements/Input/InputIcon'
 import Caption from 'components/patterns/Caption/Caption'
-import { trackEvent } from 'helpers/gtag'
 import { Results } from 'components/pages/sitemap/results'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { ToolHighlights } from 'components/patterns/Tools/ToolHighlights'
@@ -33,52 +31,17 @@ const EXAMPLES = [
 export const Hero = () => {
   const {
     inputUrl,
-    setInputUrl,
     inputError,
-    setInputError,
-    currentUrl,
     urls,
     error,
     isLoading,
-    skipBlurRef,
-    lastSubmittedRef,
-    fetchSite,
-    handleBlur
+    handleChange,
+    handleKeyDown,
+    handleBlur,
+    handleSubmit,
+    handleExample,
+    retry
   } = useSitemapState()
-
-  const submitUrl = value => {
-    trackEvent('sitemap inspect')
-    const normalizedUrl = normalizeUrl(value)
-    if (
-      normalizedUrl &&
-      lastSubmittedRef.current === normalizedUrl &&
-      urls &&
-      !error
-    ) {
-      return
-    }
-    fetchSite(value)
-  }
-
-  const handleSubmit = event => {
-    if (event) event.preventDefault()
-    skipBlurRef.current = true
-    submitUrl(inputUrl)
-  }
-
-  const handleKeyDown = event => {
-    if (event.key === 'Escape') {
-      skipBlurRef.current = true
-      setInputUrl(currentUrl)
-      event.target.blur()
-    }
-  }
-
-  const handleExample = url => {
-    trackEvent('sitemap inspect')
-    skipBlurRef.current = true
-    fetchSite(url)
-  }
 
   const trimmedInput = inputUrl.trim()
 
@@ -155,10 +118,7 @@ export const Hero = () => {
                 value={inputUrl}
                 onBlur={handleBlur}
                 onKeyDown={handleKeyDown}
-                onChange={event => {
-                  if (inputError) setInputError('')
-                  setInputUrl(event.target.value)
-                }}
+                onChange={handleChange}
               />
             </Box>
             <Button
@@ -200,7 +160,7 @@ export const Hero = () => {
         <ToolError
           framed
           error={error}
-          onRetry={() => submitUrl(inputUrl || currentUrl)}
+          onRetry={retry}
           fallback={error.message || "We couldn't read this site's sitemap."}
           source='sitemap'
         />

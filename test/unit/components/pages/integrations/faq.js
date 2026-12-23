@@ -26,6 +26,13 @@ const clientLinkLabels = markup =>
   ].map(([, body]) => body.replace(/<[^>]+>/g, '').trim())
 
 describe('integrations FAQ', () => {
+  test('the MCP answer links the AI agents use case', () => {
+    const { answer } = itemFor('What is Microlink MCP?')
+    expect(renderMarkup(<>{answer}</>)).toContain(
+      'href="/use-cases/industries/ai-agents"'
+    )
+  })
+
   test('the supported clients text names every agent client, in order', () => {
     expect(supportedClients.text).toContain(
       `remote MCP server: ${CLIENT_LABELS.join(', ')} and more.`

@@ -1,8 +1,7 @@
 import React from 'react'
 import { theme } from 'theme'
-import Box from 'components/elements/Box'
-import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
+import { PreviewCard } from './PreviewCard'
 
 const ROWS = [
   '/use-cases/scraping',
@@ -13,59 +12,38 @@ const ROWS = [
 ]
 
 const SitemapPreview = () => (
-  <Flex
-    css={theme({
-      width: '100%',
-      height: '100%',
-      alignItems: 'center',
-      justifyContent: 'center',
-      px: 3
-    })}
-  >
-    <Box
+  <PreviewCard>
+    <Text
       css={theme({
-        width: '100%',
-        maxWidth: '260px',
-        bg: 'white',
-        border: 1,
-        borderColor: 'black10',
-        borderRadius: 2,
-        overflow: 'hidden',
-        boxShadow: 2
+        fontSize: 0,
+        fontWeight: 'bold',
+        color: 'black70',
+        px: 2,
+        py: 1,
+        borderBottom: 1,
+        borderBottomColor: 'black05'
       })}
     >
+      5 URLs
+    </Text>
+    {ROWS.map(path => (
       <Text
+        key={path}
         css={theme({
           fontSize: 0,
-          fontWeight: 'bold',
-          color: 'black70',
+          fontFamily: 'mono',
+          color: 'black60',
           px: 2,
           py: 1,
-          borderBottom: 1,
-          borderBottomColor: 'black05'
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap'
         })}
       >
-        5 URLs
+        {path}
       </Text>
-      {ROWS.map(path => (
-        <Text
-          key={path}
-          css={theme({
-            fontSize: 0,
-            fontFamily: 'mono',
-            color: 'black60',
-            px: 2,
-            py: 1,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap'
-          })}
-        >
-          {path}
-        </Text>
-      ))}
-    </Box>
-  </Flex>
+    ))}
+  </PreviewCard>
 )
 
 export default SitemapPreview

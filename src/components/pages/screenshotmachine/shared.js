@@ -3,7 +3,7 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import {
   GradientText,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import {
@@ -200,8 +200,6 @@ export const FAQ_ITEMS = [
     text: `Microlink commits to 99.9% uptime on paid plans. Requests are served from ${CDN_EDGES} Cloudflare edge nodes worldwide. Screenshot\u00a0Machine advertises 99.99% uptime on its SLA page, which is a strong availability\u00a0commitment.`
   }
 ]
-
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
 
 export const SERVICE_COLORS = {
   microlink: colors.red6,
@@ -418,27 +416,13 @@ export const META = {
   description: `Microlink vs Screenshot Machine: ${MICROLINK_VOLUME_LABEL} requests for €${MICROLINK_PRICE_EUR}, metadata and link previews beyond screenshots, and ${SPEED.averageRatio}× faster on average in our benchmark.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'Screenshot Machine Alternative for Broader Browser Workflows |\u00a0Microlink',
-    description: `Compare Microlink and Screenshot Machine when your screenshot workflow grows beyond basic captures and PDFs. Microlink is ${SPEED.averageRatio}× faster on average in our benchmark and adds metadata extraction, link previews, and remote JS in one API.`,
-    url: 'https://microlink.io/alternative/screenshotmachine',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR'
-      }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'screenshotmachine',
+  name: 'Screenshot Machine Alternative for Broader Browser Workflows |\u00a0Microlink',
+  description: `Compare Microlink and Screenshot Machine when your screenshot workflow grows beyond basic captures and PDFs. Microlink is ${SPEED.averageRatio}× faster on average in our benchmark and adds metadata extraction, link previews, and remote JS in one API.`,
+  currency: 'EUR',
+  faqItems: FAQ_ITEMS
+})
 
 export const WHY_SWITCH = {
   caption: (

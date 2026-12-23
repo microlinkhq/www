@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import {
   GradientText,
   MICROLINK_PLAN,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { missing } from 'components/patterns/ProductStory/price-comparison'
@@ -315,8 +315,6 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
-
 const LIVE_METADATA_TARGET = 'context.dev'
 
 export const LIVE_METADATA_URL = `https://api.microlink.io/?url=${encodeURIComponent(
@@ -543,27 +541,13 @@ export const META = {
   description: `Context.dev bills ${SCRAPE_CREDITS} credit per scrape and ${BRAND_CREDITS} for brand data. Microlink returns metadata, logo, palette, markdown, and screenshots in one flat-priced request.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'Context.dev Alternative: Brand & Web Data in One\u00a0Request',
-    description: `Compare Microlink and Context.dev for brand and web data. Microlink returns metadata, logo, brand image, color palette, markdown, and screenshots from a single flat-priced request: no credit menu, a free plan of ${FREE_PLAN_REQUESTS_PER_DAY} requests/day that renews daily, and an MIT-licensed extraction\u00a0engine.`,
-    url: 'https://microlink.io/alternative/context-dev',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR'
-      }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'context-dev',
+  name: 'Context.dev Alternative: Brand & Web Data in One\u00a0Request',
+  description: `Compare Microlink and Context.dev for brand and web data. Microlink returns metadata, logo, brand image, color palette, markdown, and screenshots from a single flat-priced request: no credit menu, a free plan of ${FREE_PLAN_REQUESTS_PER_DAY} requests/day that renews daily, and an MIT-licensed extraction\u00a0engine.`,
+  currency: 'EUR',
+  faqItems: FAQ_ITEMS
+})
 
 export const WHY_SWITCH = {
   caption: <>The usual reasons teams move from Context.dev to Microlink.</>,

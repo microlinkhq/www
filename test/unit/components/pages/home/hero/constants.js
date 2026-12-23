@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { SEARCH_EXAMPLE } from '../../../../../../src/components/pages/home/catalog'
+import { SEARCH_EXAMPLE } from '../../../../../../src/data/google-examples'
 import heroDemoRequests from '../../../../../../src/components/pages/home/hero-demo-requests'
 import {
   CODE_TAB,
