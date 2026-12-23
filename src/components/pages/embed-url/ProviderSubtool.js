@@ -2,7 +2,6 @@ import { layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
 import React from 'react'
 import { Globe, Code, Clipboard } from 'lucide-react'
 
-import Caps from 'components/elements/Caps'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
@@ -18,10 +17,6 @@ import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
 
-import {
-  StepCard,
-  SectionIcon
-} from 'components/patterns/Tools/marketing/cards'
 import { EmbedTool } from './EmbedTool'
 import WhyChoose from './WhyChoose'
 import { embedRobots } from './indexable'
@@ -65,60 +60,40 @@ const Hero = ({ title, subtitle }) => (
   </Flex>
 )
 
-const HowItWorksSection = ({ heading, steps }) => (
-  <Container
-    as='section'
-    id='how-it-works'
+const StepsCaption = ({ children }) => (
+  <Caption
+    forwardedAs='h2'
     css={theme({
-      alignItems: 'center',
-      width: '100%',
-      py: SECTION_VERTICAL_SPACING
+      pt: [3, 3, 4, 4],
+      px: 3,
+      maxWidth: layout.large
     })}
   >
-    <Caption
-      forwardedAs='h2'
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      {heading}
-    </Caption>
-    <Flex
-      css={theme({
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        gap: [2, 2, 3, 4],
-        pt: [2, 2, 3, 3]
-      })}
-    >
-      {steps.map(({ title, description }, i) => {
-        const Icon = howItWorksIcon(i)
-        return (
-          <StepCard key={title} css={theme({ px: 1, py: [3, 3, 4, 4] })}>
-            <SectionIcon icon={Icon} />
-            <Caps
-              as='h3'
-              css={theme({ fontWeight: 'regular', pb: 2, fontSize: 1 })}
-            >
-              {title}
-            </Caps>
-            <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-              {withBrandLogosTree(description)}
-            </Text>
-          </StepCard>
-        )
-      })}
-    </Flex>
-  </Container>
+    {children}
+  </Caption>
+)
+
+const withDefaultIcons = steps =>
+  steps.map((step, index) => ({ icon: howItWorksIcon(index), ...step }))
+
+const withBrandLogos = steps =>
+  steps.map(step => ({
+    ...step,
+    description: withBrandLogosTree(step.description)
+  }))
+
+const HowItWorksSection = ({ heading, steps }) => (
+  <HowItWorks
+    heading={<StepsCaption>{heading}</StepsCaption>}
+    steps={withBrandLogos(withDefaultIcons(steps))}
+    variant='compact'
+  />
 )
 
 const SubheadHowItWorksSection = ({ heading, steps }) => (
   <HowItWorks
     title={heading}
-    steps={steps.map((step, i) => ({ icon: howItWorksIcon(i), ...step }))}
+    steps={withDefaultIcons(steps)}
     variant='compact'
   />
 )
