@@ -309,6 +309,7 @@ describe('the hero before anyone touches it', () => {
     await showJson()
     await until(() => live.length > 0)
     expect(live.map(({ url }) => url)).toEqual(['https://github.com'])
+    expect(productChip().attributes['aria-label']).toContain('Brand')
     await page.wait(10000)
     expect(prompt()).toBe('https://github.com')
   })

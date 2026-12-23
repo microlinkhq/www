@@ -51,6 +51,10 @@ describe('OpenSource pattern', () => {
     ).toBeGreaterThanOrEqual(3)
   })
 
+  test('the home section names its repos where the scan can read them', () => {
+    expect(repoSlugs(read(HOME_SECTION)).length).toBeGreaterThanOrEqual(3)
+  })
+
   test.skipIf(!ossData)('every repo slug exists in data/oss.json', () => {
     const slugs = new Set(
       PAGES.flatMap(page => repoSlugs(read(page))).concat(

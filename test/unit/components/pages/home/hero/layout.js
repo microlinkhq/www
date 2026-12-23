@@ -1,7 +1,7 @@
 import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
-import Hero from '../../../../../../src/components/pages/home/hero/index'
+import Hero from '../../../../../../src/components/pages/home/hero/index?css-prop'
 import { INITIAL_REQ } from '../../../../../../src/components/pages/home/hero/requests'
 import { ResultPanel } from '../../../../../../src/components/pages/home/hero/result-panel'
 import { PANEL_HEIGHT } from '../../../../../../src/components/pages/home/output'
@@ -14,6 +14,12 @@ import { ancestorsOf, styledTree } from '../../../../../utils/styled-tree'
 
 vi.mock('components/pages/home/overlay', () =>
   import('components/pages/home/overlay?css-prop')
+)
+vi.mock('components/pages/home/hero/composer', () =>
+  import('components/pages/home/hero/composer?css-prop')
+)
+vi.mock('components/pages/home/hero/result-panel', () =>
+  import('components/pages/home/hero/result-panel?css-prop')
 )
 
 const PHONE = 'max-width'
@@ -118,7 +124,9 @@ describe('the demo is one browser window', () => {
   test('only the output is clipped, so the product menu can leave the window', () => {
     const aboveMenu = ancestorsOf(picker)
     expect(
-      aboveMenu.filter(node => DECLARES_OVERFLOW.test(hero.styleOf(node)))
+      aboveMenu.filter(node =>
+        DECLARES_OVERFLOW.test(hero.mediaStyleOf(node, ''))
+      )
     ).toEqual([])
     expect(hero.styleOf(output.parentNode)).toContain('overflow:hidden')
     expect(hero.styleOf(picker.parentNode)).toContain('position:relative')

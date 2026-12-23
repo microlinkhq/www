@@ -8,7 +8,7 @@ const STATIC = path.join(process.cwd(), 'static')
 const SCREENSHOT_SNAPSHOT = path.join(STATIC, 'data/hero-demo/screenshot.json')
 
 const imagesOf = file =>
-  fs.readFileSync(file, 'utf8').match(/(?<=['"`])\/images\/[\w./-]+/g) ?? []
+  fs.readFileSync(file, 'utf8').match(/(?<=['"`])\/images\/[^'"`]*/g) ?? []
 
 const images = walk(path.join(SRC, 'components/pages/home')).flatMap(imagesOf)
 
@@ -16,8 +16,9 @@ test('the home page names at least one image', () => {
   expect(images).not.toHaveLength(0)
 })
 
-test.each(images)('%s, which the home page shows, exists', image => {
-  expect(fs.existsSync(path.join(STATIC, image))).toBe(true)
+test.each(images)('%s, which the home page shows, is a file', image => {
+  const stats = fs.statSync(path.join(STATIC, image), { throwIfNoEntry: false })
+  expect(stats?.isFile()).toBe(true)
 })
 
 test.skipIf(!fs.existsSync(SCREENSHOT_SNAPSHOT))(
