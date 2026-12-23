@@ -8,7 +8,7 @@ import {
 } from 'theme'
 import React, { useMemo } from 'react'
 import { useMounted } from 'components/hook/use-mounted'
-import TimingsBand from 'components/patterns/Timings'
+import TimingsBand, { Stat } from 'components/patterns/Timings'
 import { useUrlInput } from 'components/hook/use-url-input'
 import microlink from 'helpers/microlink'
 import { normalizeUrl } from 'helpers/url-input'
@@ -504,46 +504,12 @@ const Timings = () => {
       })}
       style={{ fontVariantNumeric: 'tabular-nums' }}
     >
-      <Flex
-        css={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          flexDirection: 'column'
-        }}
-      >
-        <Subhead
-          forwardedAs='div'
-          css={theme({
-            fontSize: [3, 4, 4, 4],
-            color: 'white',
-            fontWeight: 'bold'
-          })}
-        >
-          {trimMs(healthcheck.insights.p95_pretty)}
-          <Caption
-            forwardedAs='div'
-            css={theme({
-              ml: 2,
-              color: 'white',
-              display: 'inline',
-              fontWeight: 'bold'
-            })}
-          >
-            secs
-          </Caption>
-        </Subhead>
-        <Caption forwardedAs='div' css={theme({ color: 'white60', pt: 2 })}>
-          {['P95', 'response time'].map(children => (
-            <Caps
-              key={children}
-              css={theme({ fontWeight: 'bold', fontSize: [0, 2, 2, 2] })}
-            >
-              {children}
-            </Caps>
-          ))}
-        </Caption>
-      </Flex>
+      <Stat
+        size='large'
+        value={trimMs(healthcheck.insights.p95_pretty)}
+        unit='secs'
+        label={['P95', 'response time']}
+      />
       <Hide breakpoints={[1, 2, 3]}>
         <Box css={theme({ px: 3 })} />
       </Hide>
@@ -575,46 +541,12 @@ const Timings = () => {
           </Caption>
         </Flex>
       </Hide>
-      <Flex
-        css={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          flexDirection: 'column'
-        }}
-      >
-        <Subhead
-          forwardedAs='div'
-          css={theme({
-            fontSize: [3, 4, 4, 4],
-            color: 'white',
-            fontWeight: 'bold'
-          })}
-        >
-          99.9
-          <Caption
-            forwardedAs='div'
-            css={theme({
-              ml: 2,
-              color: 'white',
-              display: 'inline',
-              fontWeight: 'bold'
-            })}
-          >
-            %
-          </Caption>
-        </Subhead>
-        <Caption forwardedAs='div' css={theme({ color: 'white60', pt: 2 })}>
-          {['SLA on', 'paid plans'].map(children => (
-            <Caps
-              key={children}
-              css={theme({ fontWeight: 'bold', fontSize: [0, 2, 2, 2] })}
-            >
-              {children}
-            </Caps>
-          ))}
-        </Caption>
-      </Flex>
+      <Stat
+        size='large'
+        value='99.9'
+        unit='%'
+        label={['SLA on', 'paid plans']}
+      />
     </Flex>
   )
 
