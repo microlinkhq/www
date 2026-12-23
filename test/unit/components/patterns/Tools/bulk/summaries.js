@@ -1,9 +1,18 @@
 import React from 'react'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
 import { PartialDownload } from '../../../../../../src/components/patterns/Tools/bulk/FailureSummary'
 import { SuccessSummary } from '../../../../../../src/components/patterns/Tools/bulk/SuccessSummary'
 import { renderMarkup } from '../../../../../utils/render-markup'
+import { renderStyles, rulesOf } from '../../../../../utils/render-styles'
+import { colors } from '../../../../../../src/theme'
+
+vi.mock('components/elements/Text', async importOriginal => {
+  const { compileCssProp } = await import(
+    '../../../../../utils/compile-css-prop'
+  )
+  return compileCssProp(await importOriginal())
+})
 
 describe('SuccessSummary', () => {
   const render = props =>
@@ -22,6 +31,19 @@ describe('SuccessSummary', () => {
     const ready = render({ isZipping: false, zipError: '' })
     expect(ready).toContain('role="status"')
     expect(ready).toContain('Your ZIP file is downloading.')
+  })
+
+  test('paints only a failed ZIP red', () => {
+    const rules = (zipError, role) =>
+      rulesOf(
+        renderStyles(
+          <SuccessSummary title='Ready' totals={[]} zipError={zipError} />
+        ),
+        `role="${role}"`
+      )
+
+    expect(rules('ZIP failed', 'alert')).toContain(`color:${colors.red9}`)
+    expect(rules('', 'status')).toContain(`color:${colors.black50}`)
   })
 
   test('joins the totals it has', () => {

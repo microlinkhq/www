@@ -9,33 +9,10 @@ const REQUEST_ERROR_TOOLS = [
   'src/pages/tools/url-to-markdown.js'
 ]
 
-const BULK_PARTS = 'src/components/patterns/Tools/bulk'
-
 describe('tool error panel', () => {
   test('single-result tools show the forced error ahead of the request', () => {
     REQUEST_ERROR_TOOLS.forEach(file => {
       expect(read(file), file).toContain('useForcedError(requestError)')
-    })
-  })
-
-  test('bulk tools announce a ZIP that is building, failing, or ready', () => {
-    const success = read(`${BULK_PARTS}/SuccessSummary.js`)
-    const failure = read(`${BULK_PARTS}/FailureSummary.js`)
-    const history = read(`${BULK_PARTS}/HistoryPanel.js`)
-
-    expect(success).toContain('{isZipping')
-    expect(success).toContain("? 'Creating your ZIP file…'")
-    expect(success).toContain(': zipError ||')
-    expect(success).toContain(
-      "'Your ZIP file is downloading. Check your downloads folder.'"
-    )
-    expect(success).toContain("role={zipError ? 'alert' : 'status'}")
-    expect(success).toContain("color: zipError ? 'red9' : 'black50'")
-    expect(failure).toContain("{zipError && (\n      <Text role='alert'")
-    expect(history).toContain("{zipError && (\n      <Text role='alert'")
-    ;[success, failure, history].forEach(source => {
-      expect(source).not.toContain('{!isZipping')
-      expect(source).not.toContain('{!zipError')
     })
   })
 
