@@ -8,7 +8,10 @@ import styled, { keyframes } from 'styled-components'
 import Caps from 'components/elements/Caps'
 import Flex from 'components/elements/Flex'
 import Tooltip from 'components/patterns/Tooltip/Tooltip'
-import { ActionButton } from 'components/patterns/Tools/ActionButton'
+import {
+  ActionButton,
+  ActionLink
+} from 'components/patterns/Tools/ActionButton'
 
 const FEEDBACK_MS = 1500
 
@@ -24,11 +27,6 @@ const SpinningLoader = styled(Loader)`
     animation: none;
   }
 `
-
-const DownloadButton = styled(ActionButton).attrs({
-  as: 'button',
-  type: 'button'
-})``
 
 const SECONDARY_ACTION = {
   bg: 'white',
@@ -102,15 +100,11 @@ export const ResultActions = ({
         flexWrap: 'wrap'
       })}
     >
-      <DownloadButton
+      <ActionButton
         onClick={download}
         css={theme({
           bg: 'black',
           color: 'white',
-          border: 0,
-          m: 0,
-          fontFamily: 'inherit',
-          lineHeight: 'inherit',
           _hover: { bg: 'black80' }
         })}
       >
@@ -118,10 +112,9 @@ export const ResultActions = ({
         <Caps css={theme({ fontSize: 0 })}>
           {isSaving ? 'Saving' : 'Download'}
         </Caps>
-      </DownloadButton>
+      </ActionButton>
 
       <ActionButton
-        type='button'
         onClick={copy}
         css={theme({ ...SECONDARY_ACTION, width: '100%' })}
       >
@@ -131,7 +124,7 @@ export const ResultActions = ({
         </Caps>
       </ActionButton>
 
-      <ActionButton
+      <ActionLink
         href={fileUrl}
         target='_blank'
         rel='noopener noreferrer'
@@ -140,7 +133,7 @@ export const ResultActions = ({
       >
         <ExternalLink size={15} />
         <Caps css={theme({ fontSize: 0 })}>Open</Caps>
-      </ActionButton>
+      </ActionLink>
 
       {children}
     </Flex>

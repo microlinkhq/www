@@ -1,9 +1,9 @@
 import { colors, theme, transition } from 'theme'
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 import Flex from 'components/elements/Flex'
 
-export const ActionButton = styled(Flex).attrs({ as: 'a' })`
+const actionStyle = css`
   ${theme({
     alignItems: 'center',
     justifyContent: 'center',
@@ -13,6 +13,10 @@ export const ActionButton = styled(Flex).attrs({ as: 'a' })`
     borderRadius: 2,
     fontSize: 1,
     fontWeight: 'bold',
+    fontFamily: 'inherit',
+    lineHeight: 'inherit',
+    m: 0,
+    border: 0,
     cursor: 'pointer',
     flex: 1,
     textAlign: 'center'
@@ -41,4 +45,15 @@ export const ActionButton = styled(Flex).attrs({ as: 'a' })`
     outline: 2px solid ${colors.link};
     outline-offset: 2px;
   }
+`
+
+export const ActionButton = styled(Flex).attrs({
+  as: 'button',
+  type: 'button'
+})`
+  ${actionStyle}
+`
+
+export const ActionLink = styled(Flex).attrs({ as: 'a' })`
+  ${actionStyle}
 `

@@ -35,8 +35,6 @@ export const MarkdownActions = ({
     }}
   >
     <ActionButton
-      as='button'
-      type='button'
       onClick={handleCopy}
       css={theme({
         bg: 'black',
@@ -49,8 +47,6 @@ export const MarkdownActions = ({
     </ActionButton>
 
     <ActionButton
-      as='button'
-      type='button'
       onClick={handleDownload}
       css={theme({
         bg: 'white',
@@ -67,8 +63,6 @@ export const MarkdownActions = ({
     </ActionButton>
 
     <ActionButton
-      as='button'
-      type='button'
       onClick={onToggleEdit}
       css={theme({
         bg: isEditing ? 'black' : 'white',
