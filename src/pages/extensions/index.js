@@ -34,6 +34,10 @@ import {
   SectionInner,
   StoryTag
 } from 'components/patterns/ExtensionStory'
+import {
+  CardText,
+  CardTitle
+} from 'components/patterns/ExtensionStory/FeatureGrid'
 import Layout from 'components/patterns/Layout'
 
 import { trackEvent } from 'helpers/gtag'
@@ -42,8 +46,6 @@ import analyticsData from '../../../data/analytics.json'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const [{ reqs_pretty: reqsPretty }] = analyticsData
-
-/* ─── Hero ───────────────────────────────────────────────────────────────── */
 
 const HeroGrid = styled(Box)`
   display: grid;
@@ -196,8 +198,6 @@ const Hero = () => (
   </Section>
 )
 
-/* ─── Extension cards ────────────────────────────────────────────────────── */
-
 const CardsGrid = styled(Box)`
   display: grid;
   grid-template-columns: 1fr;
@@ -302,22 +302,9 @@ const ExtensionCard = ({ extension }) => {
           <IconCircle css={theme({ bg: accent.bgSoft })}>
             <Icon size={20} color={colors[accent.text]} />
           </IconCircle>
-          <Text
-            as='h3'
-            css={theme({
-              color: 'black',
-              fontSize: 2,
-              fontWeight: 'bold',
-              lineHeight: 1,
-              m: 0
-            })}
-          >
-            {name}
-          </Text>
+          <CardTitle>{name}</CardTitle>
         </Flex>
-        <Text css={theme({ color: 'black70', fontSize: 1, lineHeight: 2 })}>
-          {blurb}
-        </Text>
+        <CardText>{blurb}</CardText>
         <Box
           css={theme({
             display: 'grid',
@@ -428,8 +415,6 @@ const ExtensionsGrid = () => (
     </SectionInner>
   </Section>
 )
-
-/* ─── One API underneath ─────────────────────────────────────────────────── */
 
 const BAND_ACCENT = { text: 'pink5' }
 
@@ -552,8 +537,6 @@ const ApiBand = () => (
   </Section>
 )
 
-/* ─── Closing CTA ────────────────────────────────────────────────────────── */
-
 const STORE_READY_EXTENSIONS = EXTENSIONS.filter(
   extension => extension.storeUrl
 )
@@ -629,8 +612,6 @@ const ClosingCta = () => (
     </SectionInner>
   </Section>
 )
-
-/* ─── Page ───────────────────────────────────────────────────────────────── */
 
 const ExtensionsIndexPage = () => (
   <Layout css={theme({ position: 'relative' })}>
