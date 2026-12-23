@@ -1,268 +1,124 @@
-import { layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
 import React from 'react'
-import { Globe, Code, Clipboard } from 'lucide-react'
-
-import Flex from 'components/elements/Flex'
-import Heading from 'components/elements/Heading'
 import { Link } from 'components/elements/Link'
-import Meta from 'components/elements/Meta/Meta'
-import Subhead from 'components/elements/Subhead'
-
-import Caption from 'components/patterns/Caption/Caption'
-import Features from 'components/patterns/Features/Features'
-import Layout from 'components/patterns/Layout'
-
-import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
-import {
-  EmbedTool,
-  FaqSection,
-  WhyChoose,
-  embedBreadcrumb,
-  embedRobots
-} from 'components/pages/embed-url'
+import { ProviderSubtool, providerHead } from 'components/pages/embed-url'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const EXAMPLE_URL = 'https://www.instagram.com/reel/Cz37V8Qu__Y/'
 
-const FEATURES_LIST = [
-  {
-    title: 'Native Instagram embed',
+const data = {
+  name: 'Instagram',
+  slug: 'instagram',
+  color: '#E4405F',
+  exampleUrl: EXAMPLE_URL,
+  metaTitle: 'Instagram Embed Code Generator: Embed Posts & Reels',
+  metaDescription:
+    'Free Instagram embed code generator. Paste any Instagram URL. Get a ready-to-paste embed for posts, reels, and stories. No API setup, no signup.',
+  generatedCard: true,
+  software: {
     description:
-      'Get the real Instagram embed with photo, caption, and interaction buttons, not a static screenshot.'
+      'Free Instagram embed code generator. Paste any Instagram URL and get a ready-to-paste embed for posts, reels, and stories.'
   },
-  {
-    title: 'Posts, Reels & Stories',
-    description:
-      'Paste any Instagram post, reel, or story URL. The tool detects the content type and returns the right embed.'
-  },
-  {
-    title: 'Preview card fallback',
-    description:
-      'If the post is private or embedding is restricted, the tool generates a styled preview card with the available metadata.'
-  }
-]
-
-const HOW_IT_WORKS = [
-  {
-    icon: Globe,
-    title: 'Paste an Instagram link',
-    description:
-      'Copy any instagram.com URL: posts, reels, stories, or profiles.'
-  },
-  {
-    icon: Code,
-    title: 'Get the embed code',
-    description:
-      'The tool resolves the Instagram oEmbed endpoint and returns the real embed HTML.'
-  },
-  {
-    icon: Clipboard,
-    title: 'Copy & paste',
-    description:
-      'Click Copy code, then paste the HTML into your blog, newsletter, docs, or any HTML editor.'
-  }
-]
-
-const REASON_TO_USE = [
-  {
-    title: 'No Instagram API setup',
-    description:
-      'Skip the Facebook Developer portal and oEmbed token dance. Paste a URL, get embed HTML. Done.'
-  },
-  {
-    title: 'Works with any public post',
-    description:
-      'Regular posts, carousels, reels, and IGTV. The tool handles all Instagram content types.'
-  },
-  {
-    title: 'Customizable preview card',
-    description: (
-      <>
-        Switch to Card mode to get a styled preview with image, caption, and
-        author. Customize the look or use the{' '}
-        <Link href='/tools/embed-url'>full embed tool</Link> for more options.
-      </>
-    )
-  },
-  {
-    title: 'Free, no signup',
-    description: `Generate up to ${KEYLESS_REQUESTS_PER_DAY} Instagram embeds per day for free. No login, no API key, no watermarks.`
-  }
-]
-
-const FAQ_QUESTIONS = [
-  {
-    question: 'How do I embed an Instagram post on my website?',
-    answer:
-      "Paste any Instagram post URL into the tool above and click Generate. You'll get a ready-to-paste HTML snippet with the real Instagram embed. Copy it and add it to your site."
-  },
-  {
-    question: 'Can I embed Instagram Reels?',
-    answer:
-      'Yes. Paste any Instagram Reel URL and the tool generates the correct embed code. The reel plays inline with full Instagram controls.'
-  },
-  {
-    question: 'Why does the embed show a preview card instead of the post?',
-    answer:
-      'If the Instagram account is private or the post restricts embedding, the tool falls back to a rich preview card with the available metadata. You can customize the card before copying.'
-  },
-  {
-    question: 'Is the Instagram embed generator free?',
-    answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Cached responses don't count against your limit.`
-  }
-]
-
-const Hero = () => (
-  <Flex
-    as='section'
-    id='hero'
-    css={theme({
-      flexDirection: 'column',
-      alignItems: 'center',
-      pt: [1],
-      pb: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Heading
-      css={theme({
-        px: [3, 3],
-        maxWidth: layout.large
-      })}
-    >
-      Instagram embed code generator
-    </Heading>
-    <Caption
-      forwardedAs='h2'
-      css={theme({
-        pt: [2, 2, 3, 3],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      Paste any Instagram URL. Get a ready-to-paste embed or custom preview card
-      for posts, reels, and stories.
-    </Caption>
-  </Flex>
-)
-
-export const Head = () => (
-  <Meta
-    title='Instagram Embed Code Generator: Embed Posts & Reels'
-    noSuffix
-    description='Free Instagram embed code generator. Paste any Instagram URL. Get a ready-to-paste embed for posts, reels, and stories. No API setup, no signup.'
-    robots={embedRobots('instagram')}
-    structured={[
-      {
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        '@id': 'https://microlink.io/tools/embed-url/instagram',
-        name: 'Instagram Embed Code Generator',
-        description:
-          'Free Instagram embed code generator. Paste any Instagram URL and get a ready-to-paste embed for posts, reels, and stories.',
-        url: 'https://microlink.io/tools/embed-url/instagram',
-        image: 'https://cdn.microlink.io/logo/banner.jpeg',
-        applicationCategory: ['DeveloperApplication', 'UtilitiesApplication'],
-        keywords: [
-          'embed instagram post',
-          'instagram embed code',
-          'instagram embed code generator',
-          'embed instagram reel',
-          'instagram post embed html',
-          'embed instagram on website',
-          'instagram embed generator',
-          'instagram iframe code'
-        ],
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD',
-          description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} requests per day`
-        }
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'How do I embed an Instagram post on my website?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: "Paste any Instagram post URL into the tool above and click Generate. You'll get a ready-to-paste HTML snippet with the real Instagram embed. Copy it and add it to your site."
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I embed Instagram Reels?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. Paste any Instagram Reel URL and the tool generates the correct embed code. The reel plays inline with full Instagram controls.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Why does the embed show a preview card instead of the post?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'If the Instagram account is private or the post restricts embedding, the tool falls back to a rich preview card with the available metadata. You can customize the card before copying.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Is the Instagram embed generator free?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Cached responses don't count against your limit.`
-            }
-          }
-        ]
-      },
-      embedBreadcrumb({ name: 'Instagram', slug: 'instagram' })
-    ]}
-  />
-)
-
-const InstagramEmbedPage = () => (
-  <Layout>
-    <Hero />
-    <EmbedTool initialUrl={EXAMPLE_URL} provider='instagram' />
-    <HowItWorks
-      title='How to embed an Instagram post'
-      steps={HOW_IT_WORKS}
-      variant='compact'
-    />
-    <WhyChoose
-      heading='Why use our Instagram embed code generator'
-      reasons={REASON_TO_USE}
-      accentColor='#E4405F'
-    />
-    <Features
-      css={theme({ px: 4, py: SECTION_VERTICAL_SPACING })}
-      title={
-        <Subhead css={{ width: '100%', textAlign: 'left' }}>
-          Instagram Embed{' '}
-          <span
-            css={{
-              display: 'block',
-              color: '#E4405F',
-              width: '100%',
-              textAlign: 'left'
-            }}
-          >
-            with one click.
-          </span>
-        </Subhead>
-      }
-      caption={
+  keywords: [
+    'embed instagram post',
+    'instagram embed code',
+    'instagram embed code generator',
+    'embed instagram reel',
+    'instagram post embed html',
+    'embed instagram on website',
+    'instagram embed generator',
+    'instagram iframe code'
+  ],
+  heroTitle: 'Instagram embed code generator',
+  heroSubtitle:
+    'Paste any Instagram URL. Get a ready-to-paste embed or custom preview card for posts, reels, and stories.',
+  howItWorksHeading: 'How to embed an Instagram post',
+  subheadSteps: true,
+  howItWorksSteps: [
+    {
+      title: 'Paste an Instagram link',
+      description:
+        'Copy any instagram.com URL: posts, reels, stories, or profiles.'
+    },
+    {
+      title: 'Get the embed code',
+      description:
+        'The tool resolves the Instagram oEmbed endpoint and returns the real embed HTML.'
+    },
+    {
+      title: 'Copy & paste',
+      description:
+        'Click Copy code, then paste the HTML into your blog, newsletter, docs, or any HTML editor.'
+    }
+  ],
+  explanationHeading: 'Why use our Instagram embed code generator',
+  reasons: [
+    {
+      title: 'No Instagram API setup',
+      description:
+        'Skip the Facebook Developer portal and oEmbed token dance. Paste a URL, get embed HTML. Done.'
+    },
+    {
+      title: 'Works with any public post',
+      description:
+        'Regular posts, carousels, reels, and IGTV. The tool handles all Instagram content types.'
+    },
+    {
+      title: 'Customizable preview card',
+      description: (
         <>
-          Powered by the <Link href='/embed'>Microlink Embed API</Link>, the
-          same infrastructure handling embeds at scale.
+          Switch to Card mode to get a styled preview with image, caption, and
+          author. Customize the look or use the{' '}
+          <Link href='/tools/embed-url'>full embed tool</Link> for more options.
         </>
-      }
-      features={FEATURES_LIST}
-    />
-    <FaqSection questions={FAQ_QUESTIONS} />
-  </Layout>
-)
+      )
+    },
+    {
+      title: 'Free, no signup',
+      description: `Generate up to ${KEYLESS_REQUESTS_PER_DAY} Instagram embeds per day for free. No login, no API key, no watermarks.`
+    }
+  ],
+  features: [
+    {
+      title: 'Native Instagram embed',
+      description:
+        'Get the real Instagram embed with photo, caption, and interaction buttons, not a static screenshot.'
+    },
+    {
+      title: 'Posts, Reels & Stories',
+      description:
+        'Paste any Instagram post, reel, or story URL. The tool detects the content type and returns the right embed.'
+    },
+    {
+      title: 'Preview card fallback',
+      description:
+        'If the post is private or embedding is restricted, the tool generates a styled preview card with the available metadata.'
+    }
+  ],
+  faq: [
+    {
+      question: 'How do I embed an Instagram post on my website?',
+      answer:
+        "Paste any Instagram post URL into the tool above and click Generate. You'll get a ready-to-paste HTML snippet with the real Instagram embed. Copy it and add it to your site."
+    },
+    {
+      question: 'Can I embed Instagram Reels?',
+      answer:
+        'Yes. Paste any Instagram Reel URL and the tool generates the correct embed code. The reel plays inline with full Instagram controls.'
+    },
+    {
+      question: 'Why does the embed show a preview card instead of the post?',
+      answer:
+        'If the Instagram account is private or the post restricts embedding, the tool falls back to a rich preview card with the available metadata. You can customize the card before copying.'
+    },
+    {
+      question: 'Is the Instagram embed generator free?',
+      answer: `Yes. ${KEYLESS_REQUESTS_PER_DAY} requests per day, no login, no credit card. Cached responses don't count against your limit.`
+    }
+  ]
+}
+
+export const Head = () => providerHead(data)
+
+const InstagramEmbedPage = () => <ProviderSubtool {...data} />
 
 export default InstagramEmbedPage
