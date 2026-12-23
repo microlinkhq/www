@@ -31,6 +31,7 @@ describe('code example', () => {
 
   afterEach(async () => {
     await page.unmount()
+    expect(vi.getTimerCount()).toBe(0)
     vi.useRealTimers()
     vi.unstubAllGlobals()
   })
@@ -60,7 +61,9 @@ describe('code example', () => {
       await page.wait(HOLD_MS - 1)
       expect(typed()).toBe('JavaScript|')
       await page.wait(1)
-      await page.wait(DELETE_MS)
+      await page.wait(DELETE_MS - 1)
+      expect(typed()).toBe('JavaScript|')
+      await page.wait(1)
       expect(typed()).toBe('JavaScrip|')
       await steps('JavaScrip'.length, DELETE_MS)
       expect(typed()).toBe('|')
