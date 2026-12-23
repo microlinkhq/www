@@ -4,7 +4,7 @@ import { borders, colors, radii, theme, transition } from 'theme'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { fadeInDown } from 'components/keyframes'
-import { useCopiedFlag } from 'components/patterns/BrowserToolbar/use-copied-flag'
+import { useCopiedFlag } from 'components/hook/use-copied-flag'
 
 const Bar = styled(Flex)`
   background: white;
