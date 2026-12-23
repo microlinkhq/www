@@ -185,6 +185,20 @@ describe('sitemap hero', () => {
     expect(requested()).toEqual(['https://example.com', 'https://example.org'])
   })
 
+  test('trying again with an emptied field asks for the submitted site', async () => {
+    await mount()
+    await submit('example.com')
+    await settle(0, 'reject', {})
+    await page.type(field(), '')
+    await page.click(
+      page.all(
+        node =>
+          node.nodeName === 'BUTTON' && node.textContent.includes('Try again')
+      )[0]
+    )
+    expect(requested()).toEqual(['https://example.com', 'https://example.com'])
+  })
+
   test('a superseded request never touches the newer one', async () => {
     await mount()
     await submit('example.com')

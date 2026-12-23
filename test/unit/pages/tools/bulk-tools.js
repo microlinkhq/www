@@ -456,6 +456,16 @@ describe('reopened entries', () => {
     }
   )
 
+  test('a viewport too big for a batch asks for nothing', async () => {
+    page = await mountToolPage(BulkScreenshotPage)
+    await page.type(page.byId('ws-urls'), 'https://a.example')
+    await page.type(page.byId('ws-width'), '6000')
+    await page.type(page.byId('ws-height'), '2001')
+    await page.click(page.button('Generate'))
+    expect(globalThis.__request).not.toHaveBeenCalled()
+    expect(page.text()).toContain('Please use 8000px or less.')
+  })
+
   test('a PDF brings back its options for the next batch', async () => {
     seed('pdf-history/bulk', [
       {

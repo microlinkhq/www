@@ -33,7 +33,7 @@ export const useUrlRequest = config => {
 
   const run = useCallback(
     async (rawUrl, { option, syncQuery = true } = {}) => {
-      const url = String(rawUrl ?? '').trim()
+      const url = String(rawUrl).trim()
       const target = url && config.resolve(url)
       if (!target) {
         setInputError(url ? config.invalidMessage : config.emptyMessage)

@@ -370,8 +370,7 @@ const PdfEntry = ({ entry, ...row }) => (
 const SUCCESS_BACKGROUND = `linear-gradient(225deg, ${colors.green6}22 0%, ${colors.green8}22 100%)`
 const FAILURE_BACKGROUND = `linear-gradient(225deg, ${colors.yellow7}22 0%, ${colors.yellow9}22 100%)`
 
-const formatTotalTime = ms =>
-  ms != null && `Total time: ${formatPdfDuration(ms)}`
+const formatTotalTime = ms => `Total time: ${formatPdfDuration(ms)}`
 
 const FailureSummary = ({
   bulkResults,

@@ -48,7 +48,6 @@ import { ToolSection } from 'components/patterns/Tools/capture/ToolSection'
 import { useCaptureTool } from 'components/patterns/Tools/capture/use-capture-tool'
 import {
   ANIMATED_CAPTURE,
-  ANIMATED_DEVICES,
   DEFAULT_DURATION_S,
   MAX_DURATION_S,
   MIN_DURATION_S,
@@ -207,9 +206,7 @@ const OptionsPanel = props => {
 
   const handleDeviceChange = useCallback(
     val => {
-      if (ANIMATED_DEVICES[val]) {
-        setOptions(prev => ({ ...prev, device: val }))
-      }
+      setOptions(prev => ({ ...prev, device: val }))
     },
     [setOptions]
   )

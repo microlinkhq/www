@@ -693,6 +693,28 @@ describe('per tool limits and fallbacks', () => {
     })
   })
 
+  test('a recording with an unreadable length lasts the default one', async () => {
+    await reopen(animated, { ...animated.saved, duration: 'soon' })
+    expect(requestedOptions().screenshot.animated.duration).toBe(5000)
+  })
+
+  test('a saved recording without its own thumbnail shows the preview image', async () => {
+    storage.setItem(
+      animated.historyKey,
+      JSON.stringify([
+        savedEntry(animated, 'old', animated.saved, {
+          thumbnail: null,
+          previewImage: 'https://cdn.example/preview.png'
+        })
+      ])
+    )
+    page = await mountToolPage(animated.Page)
+    const [image] = page
+      .byLabel(`Load ${animated.entity} of https://old.example`)
+      .childNodes.filter(node => node.nodeName === 'IMG')
+    expect(page.props(image).src).toBe('https://cdn.example/preview.png')
+  })
+
   test('a PDF without a screenshot is saved without a thumbnail', async () => {
     globalThis.__request.mockResolvedValueOnce(responseWith({ pdf: PDF }))
     page = await mountToolPage(pdf.Page)

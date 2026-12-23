@@ -350,7 +350,7 @@ const SUCCESS_BACKGROUND =
 const FAILURE_BACKGROUND =
   'linear-gradient(225deg, #f59e0b22 0%, #d9770622 100%)'
 
-const formatTotalTime = ms => ms != null && `Total time: ${formatDuration(ms)}`
+const formatTotalTime = ms => `Total time: ${formatDuration(ms)}`
 
 const FailureSummary = ({
   bulkResults,
