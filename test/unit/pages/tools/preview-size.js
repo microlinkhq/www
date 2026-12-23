@@ -3,7 +3,11 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import AnimatedPage from '../../../../src/pages/tools/website-screenshot/animated'
 import FullPagePage from '../../../../src/pages/tools/website-screenshot/full-page'
 import ScreenshotPage from '../../../../src/pages/tools/website-screenshot'
-import { mountToolPage, storage } from '../../../utils/tool-page'
+import {
+  mountToolPage,
+  resizeObservers,
+  storage
+} from '../../../utils/tool-page'
 
 vi.mock('@tippyjs/react', () => ({ default: ({ children }) => children }))
 vi.mock('components/patterns/Layout', () => ({
@@ -27,6 +31,7 @@ vi.mock('helpers/microlink', () => ({
 }))
 
 const CARD_WIDTH = 1000
+const NARROW_CARD_WIDTH = 600
 
 const TOOLS = [
   ['website screenshot', ScreenshotPage, '968px', '544.5px'],
@@ -95,9 +100,21 @@ describe.each(TOOLS)('%s preview', (_, Page, maxWidth, maxHeight) => {
     await mount()
     await generate()
     expect(stylesWith('maxWidth')).toContain(maxWidth)
-    if (maxHeight) expect(stylesWith('maxHeight')).toContain(maxHeight)
+    expect(stylesWith('maxHeight')).toContain(maxHeight)
     await paint()
     expect(stylesWith('maxWidth')).toContain(maxWidth)
+  })
+
+  test('follows the card when it is resized', async () => {
+    await mount()
+    await generate()
+    await page.run(() =>
+      resizeObservers.forEach(({ node, resize }) => {
+        node.offsetWidth = NARROW_CARD_WIDTH
+        resize()
+      })
+    )
+    expect(stylesWith('maxWidth')).toContain('568px')
   })
 
   test('goes back to the top when the stats open', async () => {

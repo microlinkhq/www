@@ -201,6 +201,49 @@ describe.each(TOOLS)('$name result actions', tool => {
     expect(action('Copy URL')).toBeDefined()
   })
 
+  test.each([
+    ['refuses it', async () => ({ ok: false, statusText: 'Forbidden' })],
+    [
+      'cannot be reached',
+      async () => {
+        throw new TypeError('Failed to fetch')
+      }
+    ]
+  ])(
+    'opens the file in a new tab when the server %s on download',
+    async (_, response) => {
+      await show()
+      globalThis.window.open = vi.fn()
+      globalThis.fetch.mockImplementation(response)
+      await page.fire(action('Download'), 'onClick')
+      expect(globalThis.window.open).toHaveBeenCalledWith(
+        tool.url,
+        '_blank',
+        'noopener,noreferrer'
+      )
+      expect(downloads).toEqual([])
+    }
+  )
+
+  test.each(
+    [
+      ['Download', 'Saving', tool.saves],
+      ['Copy URL', 'Copied', tool.confirmsCopy]
+    ].filter(([, , confirms]) => confirms)
+  )(
+    'keeps the %s feedback up after a second click',
+    async (label, feedback) => {
+      await show()
+      await page.fire(action(label), 'onClick')
+      await page.wait(FEEDBACK_MS - 500)
+      await page.fire(action(feedback), 'onClick')
+      await page.wait(FEEDBACK_MS - 500)
+      expect(action(feedback)).toBeDefined()
+      await page.wait(500)
+      expect(action(label)).toBeDefined()
+    }
+  )
+
   test('opens the file in a new tab', async () => {
     await show()
     expect(page.byLabel(tool.openLabel).nodeName).toBe('A')

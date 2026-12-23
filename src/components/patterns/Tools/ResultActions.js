@@ -1,10 +1,11 @@
 /* global fetch */
 
-import React, { useState } from 'react'
+import React from 'react'
 import { theme } from 'theme'
 import { Check, Clipboard, Download, ExternalLink, Loader } from 'lucide-react'
 import styled, { keyframes } from 'styled-components'
 
+import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import Caps from 'components/elements/Caps'
 import Flex from 'components/elements/Flex'
 import Tooltip from 'components/patterns/Tooltip/Tooltip'
@@ -12,8 +13,6 @@ import {
   ActionButton,
   ActionLink
 } from 'components/patterns/Tools/ActionButton'
-
-const FEEDBACK_MS = 1500
 
 const spinAnimation = keyframes`
   from { transform: rotate(0deg); }
@@ -54,15 +53,6 @@ const downloadFile = async (fileUrl, filename) => {
   }
 }
 
-const useFlash = () => {
-  const [isOn, setIsOn] = useState(false)
-  const flash = () => {
-    setIsOn(true)
-    setTimeout(() => setIsOn(false), FEEDBACK_MS)
-  }
-  return [isOn, flash]
-}
-
 export const ResultActions = ({
   fileUrl,
   getFileName,
@@ -74,19 +64,19 @@ export const ResultActions = ({
   confirmsCopy = true,
   children
 }) => {
-  const [isSaving, flashSaving] = useFlash()
-  const [isCopied, flashCopied] = useFlash()
+  const [isSaving, markSaving] = useCopiedFlag()
+  const [isCopied, markCopied] = useCopiedFlag()
 
   const download = () => {
     onDownload?.()
     downloadFile(fileUrl, getFileName())
-    if (SavingIcon) flashSaving()
+    if (SavingIcon) markSaving()
   }
 
   const copy = () => {
     onCopy?.()
     toClipboard({ copy: fileUrl, text: Tooltip.TEXT.COPIED('URL') })
-    if (confirmsCopy) flashCopied()
+    if (confirmsCopy) markCopied()
   }
 
   return (

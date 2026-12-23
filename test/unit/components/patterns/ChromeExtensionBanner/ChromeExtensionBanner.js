@@ -15,12 +15,12 @@ const { clicks, trackEvent } = vi.hoisted(() => ({
 
 vi.mock('helpers/gtag', () => ({ trackEvent }))
 vi.mock('components/elements/Button/Button', () => ({
-  Button: ({ href, target, rel, onClick, children }) => {
+  Button: ({ as: Tag = 'button', href, target, rel, onClick, children }) => {
     clicks.push(onClick)
     return (
-      <a data-install href={href} target={target} rel={rel}>
+      <Tag data-install href={href} target={target} rel={rel}>
         {children}
-      </a>
+      </Tag>
     )
   }
 }))
