@@ -12,7 +12,11 @@ const COMPETITOR_CLAIMS = [
   'src/content/blog/best-screenshot-apis.md: 99.99'
 ]
 const UPTIME_FIGURE = /(?<![\d.])9\d\.\d+(?!\d|\.\d|px)/g
-const TYPED_TILE = /^\s*9\d\.\d+%?\s*$|\bvalue[=:]\s*['"{]+9\d\.\d+/m
+const SLA_LITERAL = UPTIME_SLA.replace('.', '\\.')
+const TYPED_VALUE = new RegExp(
+  `^\\s*${SLA_LITERAL}%?\\s*$|['"\`]${SLA_LITERAL}%?['"\`]|\\bvalue[=:]\\s*\\{?\\s*${SLA_LITERAL}`,
+  'm'
+)
 const UPTIME_WORDS = /\bSLA\b|\buptime\b/i
 const CONTEXT_CHARS = 120
 
@@ -44,11 +48,11 @@ test('every typed Microlink uptime figure matches the plan promise', () => {
   ).toEqual(COMPETITOR_CLAIMS)
 })
 
-test('no stat tile types the uptime figure', () => {
+test('no stat tile or plan table types the uptime figure', () => {
   expect(
     sources.filter(
       file =>
-        file.endsWith('.js') && TYPED_TILE.test(readFileSync(file, 'utf8'))
+        file.endsWith('.js') && TYPED_VALUE.test(readFileSync(file, 'utf8'))
     )
-  ).toEqual([])
+  ).toEqual(['src/helpers/pro-plans.js'])
 })

@@ -4,7 +4,7 @@ import { expect, test } from 'vitest'
 import { PROXY_LOCATION_COUNTRIES } from '../../src/helpers/proxy-locations'
 
 const TYPED_COUNT =
-  /(?<![\w.])(\d{2,3})(?=\+?(?:\s|\\u00a0|&nbsp;)+(?:ISO(?:\s|\\u00a0|&nbsp;)+)?(?:country|countries|markets|codes)\b|\. proxy\.location)|(?<=\bone of )(\d{3})(?=,)|PROXY_COUNTRIES = (\d+)/g
+  /(?<![\w.])(\d{2,3})(?=\+?(?:\s|\\u00a0|&nbsp;|\{' '\})+(?:ISO(?:\s|\\u00a0|&nbsp;|\{' '\})+)?(?:country|countries|markets|codes)\b|\. proxy\.location)|(?<=\bone of )(\d{3})(?=,)|PROXY_COUNTRIES = (\d+)/g
 
 const EDGE_NETWORK_COUNTRIES = 'src/content/blog/edge-cdn.md'
 

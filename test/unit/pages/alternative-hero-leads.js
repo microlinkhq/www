@@ -93,9 +93,17 @@ const LIVE_DEMOS = [
   [
     'cloudflare',
     ['LIVE_SCREENSHOT_URL', '&embed=screenshot.url'],
-    ['Microlink', 'Cloudflare Browser Run']
+    [
+      'Cloudflare Browser Run',
+      'cookie banners already',
+      'Storing, caching, and serving it'
+    ]
   ],
-  ['url2png', ['UNAVATAR_SCREENSHOT_URL'], ['Microlink']],
+  [
+    'url2png',
+    ['UNAVATAR_SCREENSHOT_URL'],
+    ['One response: metadata, a screenshot URL, and a PDF URL']
+  ],
   ['firecrawl', ['LIVE_MARKDOWN_URL'], []],
   ['context-dev', ['LIVE_METADATA_URL'], []]
 ]
