@@ -1,16 +1,9 @@
 import React from 'react'
-import { CDN_EDGES } from 'helpers/cdn-edges'
+
 import { Link } from 'components/elements/Link'
-import { authenticationAnswer } from 'components/pages/pdf/lang/authentication-answer'
-import { ACCENT } from 'components/pages/pdf/shared'
-import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
-const Accent = ({ children }) => (
-  <span style={{ color: ACCENT }}>{children}</span>
-)
-
-const PAGE_URL = 'https://microlink.io/pdf/go'
-const OG_IMAGE = 'https://cdn.microlink.io/banner/pdf.jpeg'
+import { authenticationAnswer } from '../authentication-answer'
+import { Accent, pdfLanding } from '../landing'
 
 const HELPER_SOURCE = `package main
 
@@ -82,143 +75,42 @@ func main() {
     fmt.Println(link)
 }`
 
-const go = {
+export default pdfLanding({
   lang: 'go',
-  label: 'Go',
-
   meta: {
     title: 'Golang HTML to PDF API without chromedp',
     description:
-      'Convert any public URL to a pixel-perfect PDF in Go with one HTTP request. No chromedp, no Chrome binary to install. Works with net/http, Gin, Echo and Chi.',
-    image: OG_IMAGE,
-    structured: [
+      'Convert any public URL to a pixel-perfect PDF in Go with one HTTP request. No chromedp, no Chrome binary to install. Works with net/http, Gin, Echo and Chi.'
+  },
+  article: {
+    description:
+      'A developer guide to converting web pages to PDF programmatically in Go over the Microlink REST API: request, convert, framework integration, and serverless deployment without shipping a Chrome binary.',
+    dependencies: 'Go 1.21+, standard library only',
+    keywords:
+      'golang html to pdf api, url to pdf go, convert webpage to pdf golang, chromedp alternative, generate pdf from html go, net/http pdf'
+  },
+  howTo: {
+    description:
+      'Convert any public URL into a PDF document in Go with one HTTP request to the Microlink API in three steps.',
+    client: 'net/http',
+    steps: [
       {
-        '@context': 'https://schema.org',
-        '@type': 'TechArticle',
-        '@id': `${PAGE_URL}#article`,
-        headline: 'HTML to PDF API for Go',
-        name: 'HTML to PDF API for Go',
-        description:
-          'A developer guide to converting web pages to PDF programmatically in Go over the Microlink REST API: request, convert, framework integration, and serverless deployment without shipping a Chrome binary.',
-        url: PAGE_URL,
-        image: OG_IMAGE,
-        inLanguage: 'en',
-        proficiencyLevel: 'Beginner',
-        dependencies: 'Go 1.21+, standard library only',
-        keywords:
-          'golang html to pdf api, url to pdf go, convert webpage to pdf golang, chromedp alternative, generate pdf from html go, net/http pdf',
-        author: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io'
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io',
-          logo: {
-            '@type': 'ImageObject',
-            url: 'https://cdn.microlink.io/logo/logo.png'
-          }
-        },
-        isPartOf: {
-          '@type': 'WebSite',
-          '@id': 'https://microlink.io',
-          url: 'https://microlink.io',
-          name: 'Microlink'
-        },
-        about: {
-          '@type': 'SoftwareApplication',
-          name: 'Microlink PDF API',
-          url: 'https://microlink.io/pdf',
-          applicationCategory: ['DeveloperApplication', 'WebAPI']
-        },
-        mainEntityOfPage: PAGE_URL
+        name: 'Send the request',
+        text: 'Make an HTTP GET to api.microlink.io with the url and pdf parameters.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Microlink',
-            item: 'https://microlink.io'
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'PDF API',
-            item: 'https://microlink.io/pdf'
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: 'Go',
-            item: PAGE_URL
-          }
-        ]
+        name: 'Read the PDF URL',
+        text: 'Decode the JSON response and read the hosted document from data.pdf.url.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'HowTo',
-        '@id': `${PAGE_URL}#howto`,
-        name: 'How to convert a URL to PDF in Go',
-        description:
-          'Convert any public URL into a PDF document in Go with one HTTP request to the Microlink API in three steps.',
-        tool: [
-          { '@type': 'HowToTool', name: 'Go' },
-          { '@type': 'HowToTool', name: 'net/http' }
-        ],
-        step: [
-          {
-            '@type': 'HowToStep',
-            position: 1,
-            name: 'Send the request',
-            text: 'Make an HTTP GET to api.microlink.io with the url and pdf parameters.',
-            url: `${PAGE_URL}#quickstart`
-          },
-          {
-            '@type': 'HowToStep',
-            position: 2,
-            name: 'Read the PDF URL',
-            text: 'Decode the JSON response and read the hosted document from data.pdf.url.'
-          },
-          {
-            '@type': 'HowToStep',
-            position: 3,
-            name: 'Use the PDF URL',
-            text: 'Serve the hosted document to your users or stream it to disk.'
-          }
-        ]
+        name: 'Use the PDF URL',
+        text: 'Serve the hosted document to your users or stream it to disk.'
       }
     ]
   },
-
-  breadcrumb: [{ label: 'PDF API', href: '/pdf' }, { label: 'Go' }],
-
-  hero: {
-    title: (
-      <>
-        <Accent>Go</Accent> HTML to PDF API
-      </>
-    ),
-    subtitle:
-      'The PDF API for Go apps and AI agents. Any public URL, returned as a PDF with one HTTP request. No chromedp, no Chrome binary in your image, no servers to maintain.',
-    primaryCta: { label: 'Get your free API key', cta: 'pdf-go:primary' },
-    secondaryCta: {
-      label: 'Read the docs',
-      href: '/docs/guides/pdf'
-    }
-  },
-
+  replaces:
+    'No chromedp, no Chrome binary in your image, no servers to maintain.',
   quickstart: {
-    title: (
-      <>
-        Convert a URL to <Accent>PDF</Accent> in Go
-      </>
-    ),
     caption:
       'No SDK and no browser binaries. The Microlink REST API turns any public URL into a hosted PDF with a single HTTP GET. Everything below is standard library, built on net/http, net/url and encoding/json.',
     steps: [
@@ -297,13 +189,8 @@ const go = {
       }
     ]
   },
-
   framework: {
-    title: (
-      <>
-        Drop it into your <Accent>router</Accent>
-      </>
-    ),
+    target: 'router',
     caption:
       'A handler, a route, or a standalone binary: the same request becomes ' +
       'your own PDF endpoint, perfect for invoice downloads, nightly reports, ' +
@@ -440,7 +327,6 @@ func main() {
       code: 'func pdfURL(ctx context.Context, target string) (string, error)'
     }
   },
-
   comparison: {
     title: (
       <>
@@ -449,40 +335,24 @@ func main() {
     ),
     caption:
       'Rendering a web page to PDF from Go means driving headless Chrome yourself, shelling out to a binary, or drawing the document by hand. The API gives you a real browser rendering engine without any of the infrastructure.',
-    columns: [
-      {
-        tone: 'negative',
-        heading: 'Self-hosted PDF tooling',
-        points: [
-          'chromedp and rod need a Chrome install on every host that runs them',
-          'wkhtmltopdf wrappers shell out to a binary archived upstream',
-          'gofpdf and maroto draw documents from primitives, never from a URL',
-          'Each browser eats hundreds of MB of RAM; workers crash under load',
-          'You build the pooling, queueing, retries and autoscaling',
-          'Fonts, emoji, and modern CSS break differently on every host'
-        ]
-      },
-      {
-        tone: 'positive',
-        heading: 'Microlink for Go',
-        points: [
-          'One HTTP request: net/http and encoding/json, nothing to go get',
-          'Runs anywhere: serverless, containers, a cron job, your laptop',
-          'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
-          `Sub-second cached responses from ${CDN_EDGES} edge locations`,
-          'A0-A6, Letter, Legal & Tabloid (set as plain query params)',
-          'Print stylesheets, custom CSS & DOM interaction, no extra deps'
-        ]
-      }
-    ]
+    selfHosted: {
+      heading: 'Self-hosted PDF tooling',
+      points: [
+        'chromedp and rod need a Chrome install on every host that runs them',
+        'wkhtmltopdf wrappers shell out to a binary archived upstream',
+        'gofpdf and maroto draw documents from primitives, never from a URL',
+        'Each browser eats hundreds of MB of RAM; workers crash under load',
+        'You build the pooling, queueing, retries and autoscaling',
+        'Fonts, emoji, and modern CSS break differently on every host'
+      ]
+    },
+    request: 'One HTTP request: net/http and encoding/json, nothing to go get',
+    runsOn: 'Runs anywhere: serverless, containers, a cron job, your laptop',
+    paperSizes: 'A0-A6, Letter, Legal & Tabloid (set as plain query params)',
+    printStyles:
+      'Print stylesheets, custom CSS & DOM interaction, no extra deps'
   },
-
   features: {
-    title: (
-      <>
-        Built for the way you write <Accent>Go</Accent>.
-      </>
-    ),
     caption: (
       <>
         A REST API that feels native in Go: one HTTP call, JSON back, and at
@@ -530,36 +400,10 @@ func main() {
         title: 'Screen & Print Media',
         description:
           'Set mediaType to print in the same query to apply print stylesheets, or keep the default screen layout.'
-      },
-      {
-        title: 'Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
-
-  tool: {
-    title: (
-      <>
-        Try it live in the <Accent>playground</Accent>
-      </>
-    ),
-    caption:
-      'Paste a URL and see the exact API request before you write a line of Go.',
-    cta: {
-      label: 'Open the PDF tool',
-      href: '/tools/website-to-pdf'
-    }
-  },
-
   faq: {
-    title: 'Go PDF FAQ',
-    caption: (
-      <>
-        What Go developers ask before integrating. For formats, limits, and SLA,
-        see the <Link href='/pdf'>PDF API overview</Link>.
-      </>
-    ),
     questions: [
       {
         question: 'Do I need chromedp or a Chrome binary?',
@@ -650,28 +494,11 @@ func main() {
       }
     ]
   },
-
   cta: {
-    title: (
-      <>
-        Start <Accent>converting</Accent> in Go
-      </>
-    ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Paste the helper into a handler and ship a PDF today.`,
-    primary: {
-      label: 'Get your free API key',
-      cta: 'pdf-go:footer-cta'
-    },
-    secondary: {
+    nextStep: 'Paste the helper into a handler and ship a PDF today.',
+    docs: {
       label: 'Read the API docs',
       href: '/docs/api/getting-started/overview'
-    },
-    badges: [
-      'Free API key',
-      `${FREE_PLAN_REQUESTS_PER_DAY} requests/day`,
-      'No credit card'
-    ]
+    }
   }
-}
-
-export default go
+})

@@ -184,10 +184,10 @@ describe('call to action pattern', () => {
 
   test('only an accent prop on the language guide links is rejected', () => {
     const allowed =
-      "<LangLandingsNav langs={LANGS} current='nodejs' label='Language guides' />"
+      "<LangLandingsNav path='/pdf' current='nodejs' label='Language guides' />"
     expect(langNavAccents(allowed)).toEqual([])
     expect(
-      langNavAccents('<LangLandingsNav langs={LANGS} accent={colors.red7} />')
+      langNavAccents("<LangLandingsNav path='/pdf' accent={colors.red7} />")
     ).toHaveLength(1)
   })
 

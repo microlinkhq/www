@@ -7,7 +7,8 @@ const DATED_RECORDS = [
   'src/content/fragments/changelog.md'
 ]
 
-const METADATA_LANGUAGE_PAGES = 'src/components/pages/metadata/lang/config/'
+const METADATA_LANGUAGE_PAGES = 'src/components/pages/metadata/lang/'
+const LANGUAGE_PAGE_PATTERNS = 'src/components/patterns/LangLandingPage/'
 
 const LINK_PREVIEW_PAGE = 'src/pages/link-preview.js'
 
@@ -134,9 +135,20 @@ test('no page repeats a product claim the API does not back', () => {
 })
 
 test('metadata images and logos are not described as CDN-hosted', () => {
-  const found = SOURCES.filter(({ file }) =>
-    file.startsWith(METADATA_LANGUAGE_PAGES)
-  ).flatMap(({ file, source }) =>
+  const pages = SOURCES.filter(({ file }) =>
+    [METADATA_LANGUAGE_PAGES, LANGUAGE_PAGE_PATTERNS].some(folder =>
+      file.startsWith(folder)
+    )
+  )
+  expect(pages.map(({ file }) => file)).toEqual(
+    expect.arrayContaining([
+      `${METADATA_LANGUAGE_PAGES}config/go.js`,
+      `${METADATA_LANGUAGE_PAGES}landing.js`,
+      `${LANGUAGE_PAGE_PATTERNS}lang-landing.js`,
+      `${LANGUAGE_PAGE_PATTERNS}zero-infrastructure.js`
+    ])
+  )
+  const found = pages.flatMap(({ file, source }) =>
     CDN_HOSTED_ASSETS.test(source) ? [file] : []
   )
   expect(found).toEqual([])

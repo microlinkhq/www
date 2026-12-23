@@ -1,160 +1,46 @@
 import React from 'react'
-import { colors } from 'theme'
-import { CDN_EDGES } from 'helpers/cdn-edges'
+
 import { Link } from 'components/elements/Link'
-import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { freeKeyAnswer } from 'components/patterns/LangLandingPage/free-key'
+import { CDN_EDGES } from 'helpers/cdn-edges'
 
-const Accent = ({ children }) => (
-  <span style={{ color: colors.red6 }}>{children}</span>
-)
+import { screenshotLanding } from '../landing'
 
-const PAGE_URL = 'https://microlink.io/screenshot/nodejs'
-const OG_IMAGE = 'https://cdn.microlink.io/banner/screenshot.jpeg'
-
-const nodejs = {
+export default screenshotLanding({
   lang: 'nodejs',
-  label: 'Node.js',
-
   meta: {
     title: 'Node.js Screenshot API: Capture Any Website in Code',
     description:
-      'Take pixel-perfect website screenshots in Node.js with microlink.io. Three lines of code, no Puppeteer or Chromium to install, works on serverless & edge. Free to start.',
-    image: OG_IMAGE,
-    structured: [
+      'Take pixel-perfect website screenshots in Node.js with microlink.io. Three lines of code, no Puppeteer or Chromium to install, works on serverless & edge. Free to start.'
+  },
+  article: {
+    description:
+      'A developer guide to capturing website screenshots programmatically in Node.js using the microlink.io SDK: install, capture, framework integration, and serverless deployment without managing Headless Chrome.',
+    dependencies: 'Node.js 24+, microlink.io',
+    keywords:
+      'nodejs screenshot api, take screenshot node.js, website screenshot node, puppeteer alternative node, capture url node.js, microlink.io'
+  },
+  howTo: {
+    description:
+      'Capture a screenshot of any URL in Node.js with the microlink.io SDK in three steps.',
+    client: 'microlink.io',
+    steps: [
       {
-        '@context': 'https://schema.org',
-        '@type': 'TechArticle',
-        '@id': `${PAGE_URL}#article`,
-        headline: 'Website Screenshot API for Node.js',
-        name: 'Website Screenshot API for Node.js',
-        description:
-          'A developer guide to capturing website screenshots programmatically in Node.js using the microlink.io SDK: install, capture, framework integration, and serverless deployment without managing Headless Chrome.',
-        url: PAGE_URL,
-        image: OG_IMAGE,
-        inLanguage: 'en',
-        proficiencyLevel: 'Beginner',
-        dependencies: 'Node.js 24+, microlink.io',
-        keywords:
-          'nodejs screenshot api, take screenshot node.js, website screenshot node, puppeteer alternative node, capture url node.js, microlink.io',
-        author: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io'
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io',
-          logo: {
-            '@type': 'ImageObject',
-            url: 'https://cdn.microlink.io/logo/logo.png'
-          }
-        },
-        isPartOf: {
-          '@type': 'WebSite',
-          '@id': 'https://microlink.io',
-          url: 'https://microlink.io',
-          name: 'Microlink'
-        },
-        about: {
-          '@type': 'SoftwareApplication',
-          name: 'Microlink Screenshot API',
-          url: 'https://microlink.io/screenshot',
-          applicationCategory: ['DeveloperApplication', 'WebAPI']
-        },
-        mainEntityOfPage: PAGE_URL
+        name: 'Install the SDK',
+        text: 'Run npm install microlink.io in your Node.js project.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Microlink',
-            item: 'https://microlink.io'
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Screenshot API',
-            item: 'https://microlink.io/screenshot'
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: 'Node.js',
-            item: PAGE_URL
-          }
-        ]
+        name: 'Capture the screenshot',
+        text: 'Call microlink.screenshot(url) with the URL you want to capture.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'HowTo',
-        '@id': `${PAGE_URL}#howto`,
-        name: 'How to take a website screenshot in Node.js',
-        description:
-          'Capture a screenshot of any URL in Node.js with the microlink.io SDK in three steps.',
-        tool: [
-          { '@type': 'HowToTool', name: 'Node.js' },
-          { '@type': 'HowToTool', name: 'microlink.io' }
-        ],
-        step: [
-          {
-            '@type': 'HowToStep',
-            position: 1,
-            name: 'Install the SDK',
-            text: 'Run npm install microlink.io in your Node.js project.',
-            url: `${PAGE_URL}#quickstart`
-          },
-          {
-            '@type': 'HowToStep',
-            position: 2,
-            name: 'Capture the screenshot',
-            text: 'Call microlink.screenshot(url) with the URL you want to capture.'
-          },
-          {
-            '@type': 'HowToStep',
-            position: 3,
-            name: 'Use the image URL',
-            text: 'Read the hosted screenshot from the returned url and serve it to your users.'
-          }
-        ]
+        name: 'Use the image URL',
+        text: 'Read the hosted screenshot from the returned url and serve it to your users.'
       }
     ]
   },
-
-  breadcrumb: [
-    { label: 'Screenshot API', href: '/screenshot' },
-    { label: 'Node.js' }
-  ],
-
-  hero: {
-    title: (
-      <>
-        <Accent>Node.js</Accent> Screenshot API
-      </>
-    ),
-    subtitle:
-      'The screenshot API for Node.js apps and AI agents. Any URL, captured with one HTTP request. No Puppeteer, no Chromium, no servers to maintain.',
-    demoAlt: 'Node.js website screenshot API example',
-    primaryCta: {
-      label: 'Get your free API key',
-      cta: 'screenshot-nodejs:primary'
-    },
-    secondaryCta: {
-      label: 'Read the docs',
-      href: '/docs/guides/screenshot'
-    }
-  },
-
+  replaces: 'No Puppeteer, no Chromium, no servers to maintain.',
   quickstart: {
-    title: (
-      <>
-        Take a <Accent>screenshot</Accent> in Node.js
-      </>
-    ),
     caption:
       'microlink.io is the official SDK: a tiny Promise-based client where every product is a method. Point it at a URL and you get back a hosted screenshot URL, ready to embed or store.',
     steps: [
@@ -219,13 +105,8 @@ await writeFile('screenshot.png', buffer)`
       }
     ]
   },
-
   framework: {
-    title: (
-      <>
-        Drop it into your <Accent>framework</Accent>
-      </>
-    ),
+    target: 'framework',
     caption:
       'A route handler, a controller, or a plain HTTP server: the same ' +
       'three-line call becomes your own screenshot endpoint, perfect for ' +
@@ -346,49 +227,22 @@ http
       }
     ]
   },
-
   comparison: {
-    title: (
-      <>
-        Skip the <Accent>Puppeteer</Accent> maintenance
-      </>
-    ),
+    tool: 'Puppeteer',
     caption:
       'Running Headless Chrome yourself means shipping a 300 MB browser, tuning memory, and fighting cold starts. The API gives you the same control without any of the infrastructure.',
-    columns: [
-      {
-        tone: 'negative',
-        heading: 'Self-hosted Puppeteer',
-        points: [
-          'Bundle & maintain Chromium (~300 MB) plus system libraries',
-          'Exceeds the AWS Lambda 50 MB limit and needs chrome-aws-lambda hacks',
-          'Each browser eats hundreds of MB of RAM; OOM crashes under load',
-          'Launching Chromium adds seconds of cold-start latency',
-          'You build the browser pool, queueing, retries and autoscaling',
-          'Write your own cookie-banner & ad dismissal scripts'
-        ]
-      },
-      {
-        tone: 'positive',
-        heading: 'Microlink for Node.js',
-        points: [
-          'npm install microlink.io: pure JavaScript, zero binaries',
-          'Runs anywhere: serverless, edge, containers, your laptop',
-          'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
-          `Sub-second cached responses from ${CDN_EDGES} edge locations`,
-          'Built-in adblock removes ads & cookie banners automatically',
-          'Full-page, device emulation, overlays & DOM interaction included'
-        ]
-      }
-    ]
+    selfHosted: [
+      'Bundle & maintain Chromium (~300 MB) plus system libraries',
+      'Exceeds the AWS Lambda 50 MB limit and needs chrome-aws-lambda hacks',
+      'Each browser eats hundreds of MB of RAM; OOM crashes under load',
+      'Launching Chromium adds seconds of cold-start latency',
+      'You build the browser pool, queueing, retries and autoscaling',
+      'Write your own cookie-banner & ad dismissal scripts'
+    ],
+    request: 'npm install microlink.io: pure JavaScript, zero binaries',
+    runsOn: 'Runs anywhere: serverless, edge, containers, your laptop'
   },
-
   features: {
-    title: (
-      <>
-        Built for the way you write <Accent>Node</Accent>.
-      </>
-    ),
     caption: (
       <>
         A REST API designed to feel native in JavaScript: typed, Promise-based,
@@ -437,36 +291,10 @@ http
       {
         title: 'Global Edge Caching',
         description: `Repeat captures are served sub-second from ${CDN_EDGES} edge locations, with configurable TTL to keep them fresh.`
-      },
-      {
-        title: 'Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
-
-  tool: {
-    title: (
-      <>
-        Try it live in the <Accent>playground</Accent>
-      </>
-    ),
-    caption:
-      'Paste a URL and see the exact API request before you write a line of Node.',
-    cta: {
-      label: 'Open the screenshot tool',
-      href: '/tools/website-screenshot'
-    }
-  },
-
   faq: {
-    title: 'Node.js Screenshot FAQ',
-    caption: (
-      <>
-        Everything Node developers ask before integrating the Microlink
-        screenshot API.
-      </>
-    ),
     questions: [
       {
         question: 'Do I need Puppeteer or Chromium installed?',
@@ -536,12 +364,7 @@ http
         question: 'Is there a free tier or do I need an API key?',
         answer: (
           <>
-            <div>
-              Yes, and it is free: sign up for an API key and you get{' '}
-              {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day with proxy,
-              headers and ttl, no credit card. Add it as x-api-key and start
-              capturing.
-            </div>
+            {freeKeyAnswer('capturing')}
             <div>
               Pass <code>apiKey</code> to <code>createClient()</code> and the
               key travels on every request. When you need more volume, pick a
@@ -572,30 +395,11 @@ http
       }
     ]
   },
-
   cta: {
-    title: (
-      <>
-        Start <Accent>capturing</Accent> in Node.js
-      </>
-    ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Install the SDK and ship your first screenshot in minutes.`,
-    primary: {
-      label: 'Get your free API key',
-      cta: 'screenshot-nodejs:footer-cta'
-    },
-    secondary: {
+    nextStep: 'Install the SDK and ship your first screenshot in minutes.',
+    docs: {
       label: 'Read the Node.js docs',
       href: '/docs/sdk/getting-started/overview'
-    },
-    badges: [
-      'Free API key',
-      `${FREE_PLAN_REQUESTS_PER_DAY} requests/day`,
-      'No credit card'
-    ]
-  },
-
-  siblings: []
-}
-
-export default nodejs
+    }
+  }
+})

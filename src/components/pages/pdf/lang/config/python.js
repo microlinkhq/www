@@ -1,153 +1,44 @@
 import React from 'react'
-import { CDN_EDGES } from 'helpers/cdn-edges'
+
 import { Link } from 'components/elements/Link'
-import { ACCENT } from 'components/pages/pdf/shared'
-import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
-const Accent = ({ children }) => (
-  <span style={{ color: ACCENT }}>{children}</span>
-)
+import { Accent, pdfLanding } from '../landing'
 
-const PAGE_URL = 'https://microlink.io/pdf/python'
-const OG_IMAGE = 'https://cdn.microlink.io/banner/pdf.jpeg'
-
-const python = {
+export default pdfLanding({
   lang: 'python',
-  label: 'Python',
-
   meta: {
     title: 'Python HTML to PDF API without wkhtmltopdf',
     description:
-      'Convert any public URL to a pixel-perfect PDF in Python with one HTTP request. No wkhtmltopdf, no headless Chrome. Works with Django, Flask and FastAPI.',
-    image: OG_IMAGE,
-    structured: [
+      'Convert any public URL to a pixel-perfect PDF in Python with one HTTP request. No wkhtmltopdf, no headless Chrome. Works with Django, Flask and FastAPI.'
+  },
+  article: {
+    description:
+      'A developer guide to converting web pages to PDF programmatically in Python over the Microlink REST API: request, convert, framework integration, and serverless deployment without running wkhtmltopdf or Headless Chrome.',
+    dependencies: 'Python 3.8+, requests (optional)',
+    keywords:
+      'python html to pdf api, url to pdf python, convert webpage to pdf python, wkhtmltopdf alternative python, generate pdf from html python, requests pdf'
+  },
+  howTo: {
+    description:
+      'Convert any public URL into a PDF document in Python with one HTTP request to the Microlink API in three steps.',
+    client: 'requests',
+    steps: [
       {
-        '@context': 'https://schema.org',
-        '@type': 'TechArticle',
-        '@id': `${PAGE_URL}#article`,
-        headline: 'HTML to PDF API for Python',
-        name: 'HTML to PDF API for Python',
-        description:
-          'A developer guide to converting web pages to PDF programmatically in Python over the Microlink REST API: request, convert, framework integration, and serverless deployment without running wkhtmltopdf or Headless Chrome.',
-        url: PAGE_URL,
-        image: OG_IMAGE,
-        inLanguage: 'en',
-        proficiencyLevel: 'Beginner',
-        dependencies: 'Python 3.8+, requests (optional)',
-        keywords:
-          'python html to pdf api, url to pdf python, convert webpage to pdf python, wkhtmltopdf alternative python, generate pdf from html python, requests pdf',
-        author: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io'
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io',
-          logo: {
-            '@type': 'ImageObject',
-            url: 'https://cdn.microlink.io/logo/logo.png'
-          }
-        },
-        isPartOf: {
-          '@type': 'WebSite',
-          '@id': 'https://microlink.io',
-          url: 'https://microlink.io',
-          name: 'Microlink'
-        },
-        about: {
-          '@type': 'SoftwareApplication',
-          name: 'Microlink PDF API',
-          url: 'https://microlink.io/pdf',
-          applicationCategory: ['DeveloperApplication', 'WebAPI']
-        },
-        mainEntityOfPage: PAGE_URL
+        name: 'Send the request',
+        text: 'Make an HTTP GET to api.microlink.io with the url and pdf parameters.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Microlink',
-            item: 'https://microlink.io'
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'PDF API',
-            item: 'https://microlink.io/pdf'
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: 'Python',
-            item: PAGE_URL
-          }
-        ]
+        name: 'Read the PDF URL',
+        text: 'Parse the JSON response and read the hosted document from data.pdf.url.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'HowTo',
-        '@id': `${PAGE_URL}#howto`,
-        name: 'How to convert a URL to PDF in Python',
-        description:
-          'Convert any public URL into a PDF document in Python with one HTTP request to the Microlink API in three steps.',
-        tool: [
-          { '@type': 'HowToTool', name: 'Python' },
-          { '@type': 'HowToTool', name: 'requests' }
-        ],
-        step: [
-          {
-            '@type': 'HowToStep',
-            position: 1,
-            name: 'Send the request',
-            text: 'Make an HTTP GET to api.microlink.io with the url and pdf parameters.',
-            url: `${PAGE_URL}#quickstart`
-          },
-          {
-            '@type': 'HowToStep',
-            position: 2,
-            name: 'Read the PDF URL',
-            text: 'Parse the JSON response and read the hosted document from data.pdf.url.'
-          },
-          {
-            '@type': 'HowToStep',
-            position: 3,
-            name: 'Use the PDF URL',
-            text: 'Serve the hosted document to your users or save it to disk.'
-          }
-        ]
+        name: 'Use the PDF URL',
+        text: 'Serve the hosted document to your users or save it to disk.'
       }
     ]
   },
-
-  breadcrumb: [{ label: 'PDF API', href: '/pdf' }, { label: 'Python' }],
-
-  hero: {
-    title: (
-      <>
-        <Accent>Python</Accent> HTML to PDF API
-      </>
-    ),
-    subtitle:
-      'The PDF API for Python apps and AI agents. Any public URL, returned as a PDF with one HTTP request. No wkhtmltopdf, no headless Chrome, no servers to maintain.',
-    primaryCta: { label: 'Get your free API key', cta: 'pdf-python:primary' },
-    secondaryCta: {
-      label: 'Read the docs',
-      href: '/docs/guides/pdf'
-    }
-  },
-
+  replaces: 'No wkhtmltopdf, no headless Chrome, no servers to maintain.',
   quickstart: {
-    title: (
-      <>
-        Convert a URL to <Accent>PDF</Accent> in Python
-      </>
-    ),
     caption:
       'No SDK and no browser binaries. The Microlink REST API turns any public URL into a hosted PDF with a single HTTP GET. Here it is with the popular requests package; the standard library works too.',
     steps: [
@@ -217,13 +108,8 @@ with open('document.pdf', 'wb') as file:
       }
     ]
   },
-
   framework: {
-    title: (
-      <>
-        Drop it into your <Accent>framework</Accent>
-      </>
-    ),
+    target: 'framework',
     caption:
       'A view, a route, or a standalone script: the same request becomes your ' +
       'own PDF endpoint, perfect for invoice downloads, nightly reports, and ' +
@@ -318,7 +204,6 @@ print(data['pdf']['url'])`
       }
     ]
   },
-
   comparison: {
     title: (
       <>
@@ -327,40 +212,24 @@ print(data['pdf']['url'])`
     ),
     caption:
       'Generating PDFs from Python means wrestling with wkhtmltopdf binaries, WeasyPrint CSS limits, or driving headless Chrome yourself. The API gives you a real browser rendering engine without any of the infrastructure.',
-    columns: [
-      {
-        tone: 'negative',
-        heading: 'Self-hosted PDF tooling',
-        points: [
-          'wkhtmltopdf is archived upstream, an outdated engine frozen in time',
-          'WeasyPrint & xhtml2pdf never execute JavaScript, so SPAs render blank',
-          'Driving headless Chrome means pinning drivers and a ~300 MB binary',
-          'Each browser eats hundreds of MB of RAM; workers crash under load',
-          'You build the pooling, queueing, retries and autoscaling',
-          'Fonts, emoji, and modern CSS break differently on every host'
-        ]
-      },
-      {
-        tone: 'positive',
-        heading: 'Microlink for Python',
-        points: [
-          'One HTTP request: works with requests or the standard library',
-          'Runs anywhere: serverless, containers, a cron job, your laptop',
-          'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
-          `Sub-second cached responses from ${CDN_EDGES} edge locations`,
-          'A0-A6, Letter, Legal & Tabloid (set as plain query params)',
-          'Print stylesheets, custom CSS & DOM interaction, no extra deps'
-        ]
-      }
-    ]
+    selfHosted: {
+      heading: 'Self-hosted PDF tooling',
+      points: [
+        'wkhtmltopdf is archived upstream, an outdated engine frozen in time',
+        'WeasyPrint & xhtml2pdf never execute JavaScript, so SPAs render blank',
+        'Driving headless Chrome means pinning drivers and a ~300 MB binary',
+        'Each browser eats hundreds of MB of RAM; workers crash under load',
+        'You build the pooling, queueing, retries and autoscaling',
+        'Fonts, emoji, and modern CSS break differently on every host'
+      ]
+    },
+    request: 'One HTTP request: works with requests or the standard library',
+    runsOn: 'Runs anywhere: serverless, containers, a cron job, your laptop',
+    paperSizes: 'A0-A6, Letter, Legal & Tabloid (set as plain query params)',
+    printStyles:
+      'Print stylesheets, custom CSS & DOM interaction, no extra deps'
   },
-
   features: {
-    title: (
-      <>
-        Built for the way you write <Accent>Python</Accent>.
-      </>
-    ),
     caption: (
       <>
         A REST API that feels native in Python: one HTTP call, JSON back, and at
@@ -408,36 +277,10 @@ print(data['pdf']['url'])`
         title: 'Screen & Print Media',
         description:
           'Pass mediaType="print" in the same params dict to apply print stylesheets, or keep the default screen layout.'
-      },
-      {
-        title: 'Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
-
-  tool: {
-    title: (
-      <>
-        Try it live in the <Accent>playground</Accent>
-      </>
-    ),
-    caption:
-      'Paste a URL and see the exact API request before you write a line of Python.',
-    cta: {
-      label: 'Open the PDF tool',
-      href: '/tools/website-to-pdf'
-    }
-  },
-
   faq: {
-    title: 'Python PDF FAQ',
-    caption: (
-      <>
-        What Python developers ask before integrating. For formats, limits, and
-        SLA, see the <Link href='/pdf'>PDF API overview</Link>.
-      </>
-    ),
     questions: [
       {
         question: 'Do I need wkhtmltopdf or a headless browser?',
@@ -545,28 +388,11 @@ print(data['pdf']['url'])`
       }
     ]
   },
-
   cta: {
-    title: (
-      <>
-        Start <Accent>converting</Accent> in Python
-      </>
-    ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Paste the snippet into a view and ship a PDF today.`,
-    primary: {
-      label: 'Get your free API key',
-      cta: 'pdf-python:footer-cta'
-    },
-    secondary: {
+    nextStep: 'Paste the snippet into a view and ship a PDF today.',
+    docs: {
       label: 'Read the API docs',
       href: '/docs/api/getting-started/overview'
-    },
-    badges: [
-      'Free API key',
-      `${FREE_PLAN_REQUESTS_PER_DAY} requests/day`,
-      'No credit card'
-    ]
+    }
   }
-}
-
-export default python
+})
