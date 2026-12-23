@@ -24,7 +24,7 @@ import Layout from 'components/patterns/Layout'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 
 import { PreviewDisplay } from 'components/pages/screenshot/tool/PreviewDisplay'
-import { FORMAT_OPTIONS } from 'components/pages/screenshot/tool/format-options'
+import { FormatField } from 'components/pages/screenshot/tool/format-field'
 import { ScreenshotHistory } from 'components/patterns/Tools/history/ScreenshotHistory'
 import {
   PanelSection,
@@ -474,17 +474,7 @@ const OptionsPanel = props => {
           />
         </CheckboxField>
       </PanelSection>
-      <PanelSection>
-        <Box>
-          <OptionLabel as='span'>Format</OptionLabel>
-          <SegmentedControl
-            name='Format'
-            options={FORMAT_OPTIONS}
-            value={options.type}
-            onChange={val => setOptions(prev => ({ ...prev, type: val }))}
-          />
-        </Box>
-      </PanelSection>
+      <FormatField options={options} setOptions={setOptions} />
       <SettingsSection
         title='Advanced'
         settings={SCREENSHOT_SETTINGS}
