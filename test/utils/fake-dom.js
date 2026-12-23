@@ -225,6 +225,12 @@ const createDocument = () => {
   return document
 }
 
+export const DECODES_IMAGES = {
+  enhance: node => {
+    node.decode = async () => {}
+  }
+}
+
 export const parseHtml = html => {
   const root = createDocument().createElement('body')
   appendHtml(root, html)

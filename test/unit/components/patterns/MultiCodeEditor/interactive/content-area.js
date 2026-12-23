@@ -2,7 +2,7 @@ import React from 'react'
 import { expect, test, vi } from 'vitest'
 
 import ContentArea from '../../../../../../src/components/patterns/MultiCodeEditor/interactive/content-area'
-import { mountInFakeDom } from '../../../../../utils/fake-dom'
+import { DECODES_IMAGES, mountInFakeDom } from '../../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../../utils/render-markup'
 
 const JSON_RESPONSE = {
@@ -64,12 +64,6 @@ test.each(VIEW_CASES)(
 const IMAGE_RESPONSE = {
   body: new Uint8Array([1, 2, 3]),
   headers: { 'content-type': 'image/png' }
-}
-
-const DECODES_IMAGES = {
-  enhance: node => {
-    node.decode = async () => {}
-  }
 }
 
 test('an image shows in its panel once it has a URL, and frees it on unmount', async () => {

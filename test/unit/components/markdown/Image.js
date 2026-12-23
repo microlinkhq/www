@@ -2,14 +2,8 @@ import React, { act } from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { Image } from '../../../../src/components/markdown/Image'
-import { mountInFakeDom } from '../../../utils/fake-dom'
+import { DECODES_IMAGES, mountInFakeDom } from '../../../utils/fake-dom'
 import { styledTree } from '../../../utils/styled-tree'
-
-const DECODES_IMAGES = {
-  enhance: node => {
-    node.decode = async () => {}
-  }
-}
 
 let page
 
