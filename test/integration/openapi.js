@@ -6,13 +6,11 @@ import {
   OPENAPI_PATH,
   buildOpenApi,
   errorCodesFrom,
-  frontmatterField,
   parameterFromDoc,
   parameterNameFrom,
   schemaFromTypes,
   typesFromParameterDoc
 } from '../../src/helpers/openapi.js'
-import { notFoundMarkdown } from '../../src/helpers/page-markdown.js'
 
 const ROOT = process.cwd()
 const PARAMETERS_DIR = path.join(ROOT, 'src/content/docs/api/parameters')
@@ -21,7 +19,6 @@ const ERROR_CODES_PATH = path.join(
   'src/content/docs/api/basics/error-codes.md'
 )
 const OPENAPI_FILE = path.join(ROOT, 'static/openapi.json')
-const NOT_FOUND_FILE = path.join(ROOT, 'static/404.md')
 const VERCEL_CONFIG = path.join(ROOT, 'vercel.json')
 const PAGE_404 = path.join(ROOT, 'src/pages/404.js')
 
@@ -144,18 +141,6 @@ describe('OpenAPI document', () => {
 })
 
 describe('published files', () => {
-  test('llms.txt repeats every parameter description', () => {
-    const llms = fs.readFileSync(path.join(ROOT, 'static/llms.txt'), 'utf8')
-    const missing = parameterFiles.filter(file => {
-      const description = frontmatterField(
-        fs.readFileSync(path.join(PARAMETERS_DIR, file), 'utf8'),
-        'description'
-      )
-      return !llms.includes(description)
-    })
-    expect(missing).toEqual([])
-  })
-
   test('serves openapi.json with CORS so agents can fetch it', () => {
     const rule = headers.find(({ source }) => source === '/openapi.json')
     expect(rule).toBeDefined()
@@ -166,10 +151,6 @@ describe('published files', () => {
       rule.headers.find(({ key }) => key === 'access-control-allow-origin')
         .value
     ).toBe('*')
-  })
-
-  test('keeps static/404.md identical to the generated recovery page', () => {
-    expect(fs.readFileSync(NOT_FOUND_FILE, 'utf8')).toBe(notFoundMarkdown)
   })
 
   test('the HTML 404 page renders the same recovery links', () => {

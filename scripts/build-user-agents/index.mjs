@@ -68,13 +68,6 @@ export const parseWellKnownBots = text => {
 }
 
 const SOURCES = [
-  // [
-  //   'aiRobotsTxt',
-  //   'https://raw.githubusercontent.com/ai-robots-txt/ai.robots.txt/refs/heads/main/haproxy-block-ai-bots.txt',
-  //   text => {
-  //     return { ai: text.split('\n') }
-  //   }
-  // ],
   [
     'wellKnownBots',
     'https://raw.githubusercontent.com/arcjet/well-known-bots/main/well-known-bots.json',
@@ -130,16 +123,12 @@ const buildAI = async () => {
 
 const isValidCrawler = crawler => {
   if (!crawler) return false
-  // Exclude crawlers starting with a number
   if (/^[0-9]/.test(crawler)) return false
-  // Exclude crawlers containing "(" or ")"
   if (crawler.includes('(') || crawler.includes(')')) return false
-  // Anything else is allowed
   return true
 }
 
 const buildCrawler = async ai => {
-  /* wellKnownBots as crawlers tagged */
   const result = (
     await SOURCES.wellKnownBots().then(({ crawler }) => crawler)
   ).reduce((acc, crawlerAgent) => {

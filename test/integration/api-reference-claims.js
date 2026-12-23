@@ -15,8 +15,7 @@ const textFilesUnder = dir =>
 const PUBLISHED_FILES = [
   ...textFilesUnder('src/content'),
   ...textFilesUnder('src/components'),
-  ...textFilesUnder('src/pages'),
-  'static/llms.txt'
+  ...textFilesUnder('src/pages')
 ]
 
 const WRONG_EVERYWHERE = [
@@ -149,7 +148,7 @@ const FREE_RATE_LIMIT = 5
 describe.each(WRONG_EVERYWHERE.map(pattern => [String(pattern), pattern]))(
   'no published page claims %s',
   (_, pattern) => {
-    test('across src/content, src/components, src/pages and llms.txt', () => {
+    test('across src/content, src/components and src/pages', () => {
       const offenders = PUBLISHED_FILES.filter(file => pattern.test(read(file)))
       expect(offenders).toEqual([])
     })

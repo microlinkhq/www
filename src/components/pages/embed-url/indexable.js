@@ -97,9 +97,18 @@ const EMBED_INDEXABLE = [
 
 const EMBED_INDEXABLE_SET = new Set(EMBED_INDEXABLE)
 
+const EMBED_PROVIDER_PATH = /^\/tools\/embed-url\/([^/]+)\/?$/
+
+const embedProviderSlug = pathname => pathname.match(EMBED_PROVIDER_PATH)?.[1]
+
 const isEmbedIndexable = slug => EMBED_INDEXABLE_SET.has(slug)
 
 const embedRobots = slug =>
   isEmbedIndexable(slug) ? 'index, follow' : 'noindex, follow'
 
-module.exports = { EMBED_INDEXABLE, isEmbedIndexable, embedRobots }
+module.exports = {
+  EMBED_INDEXABLE,
+  embedProviderSlug,
+  isEmbedIndexable,
+  embedRobots
+}
