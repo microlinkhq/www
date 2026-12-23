@@ -123,7 +123,8 @@ const dropsCaretWhenRewritten = node => {
 const mountHero = async ({
   search = '',
   Component = Hero,
-  fetch = answer
+  fetch = answer,
+  window
 } = {}) => {
   location = { search, pathname: '/', hash: '' }
   page = await mountInFakeDom(<Component />, {
@@ -147,7 +148,8 @@ const mountHero = async ({
       Image: FakeImage,
       NodeFilter: { SHOW_TEXT: 4 },
       getSelection: () => selection,
-      fetch
+      fetch,
+      ...window
     }
   })
   page.document.createRange = createRange
@@ -191,19 +193,19 @@ const typeAndRun = async text => {
   await page.press(editor(), 'Enter')
 }
 
+const productChip = () =>
+  page.all(node => node.attributes['aria-label']?.endsWith('Change product'))[0]
+
+const menuOptions = () => page.all(node => 'data-menuitem' in node.attributes)
+
 const openMenu = async () => {
-  const chip = page.all(node =>
-    node.attributes['aria-label']?.endsWith('Change product')
-  )[0]
-  await page.click(chip, () => {}, { stopPropagation () {} })
+  await page.click(productChip(), () => {}, { stopPropagation () {} })
   await page.wait(FRAME_MS * 2)
 }
 
 const pick = async label => {
   await openMenu()
-  const item = page.all(
-    node => 'data-menuitem' in node.attributes && node.textContent === label
-  )[0]
+  const item = menuOptions().find(node => node.textContent === label)
   await page.click(item, () => {}, { stopPropagation () {} })
   await page.wait(MENU_CLOSE_MS)
 }
@@ -309,6 +311,101 @@ describe('the hero before anyone touches it', () => {
     expect(live.map(({ url }) => url)).toEqual(['https://github.com'])
     await page.wait(10000)
     expect(prompt()).toBe('https://github.com')
+  })
+})
+
+describe('the typing animation stays out of the way', () => {
+  const LONGER_THAN_A_CYCLE_MS = 20000
+
+  test('never starts for a visitor who prefers reduced motion', async () => {
+    await mountHero({ window: { matchMedia: () => ({ matches: true }) } })
+    await page.wait(LONGER_THAN_A_CYCLE_MS)
+    expect(prompt()).toBe(CYCLE[0])
+  })
+
+  test('stops in a hidden tab and goes on when the tab is back', async () => {
+    await mountHero()
+    page.document.hidden = true
+    await page.fireOnDocument('visibilitychange')
+    await page.wait(LONGER_THAN_A_CYCLE_MS)
+    expect(prompt()).toBe(CYCLE[0])
+    page.document.hidden = false
+    await page.fireOnDocument('visibilitychange')
+    await until(() => prompt() === CYCLE[1])
+  })
+
+  test('stops off screen, goes on when back, and lets go of the page', async () => {
+    const watching = new Set()
+    class IntersectionObserver {
+      constructor (onChange) {
+        this.onChange = onChange
+      }
+
+      observe () {
+        watching.add(this)
+      }
+
+      disconnect () {
+        watching.delete(this)
+      }
+    }
+    const scrollTo = async isIntersecting => {
+      watching.forEach(({ onChange }) => onChange([{ isIntersecting }]))
+      await page.wait(0)
+    }
+    await mountHero({ window: { IntersectionObserver } })
+    await scrollTo(false)
+    await page.wait(LONGER_THAN_A_CYCLE_MS)
+    expect(prompt()).toBe(CYCLE[0])
+    await scrollTo(true)
+    await until(() => prompt() === CYCLE[1])
+    expect(watching.size).toBeGreaterThan(0)
+    await page.rerender(null)
+    expect(watching.size).toBe(0)
+  })
+})
+
+describe('the product menu', () => {
+  test('opens on the current product and marks it', async () => {
+    await mountHero()
+    await openMenu()
+    const current = menuOptions().filter(
+      node => node.attributes['aria-current'] === 'true'
+    )
+    expect(current.map(node => node.textContent)).toEqual(['Markdown'])
+    expect(page.document.activeElement).toBe(current[0])
+  })
+
+  test('Escape closes it and returns the focus to the chip', async () => {
+    await mountHero()
+    await openMenu()
+    await page.fireOnDocument('keydown', { key: 'Escape' })
+    await page.wait(MENU_CLOSE_MS)
+    expect(menuOptions()).toEqual([])
+    expect(page.document.activeElement).toBe(productChip())
+  })
+
+  test('a press outside closes it, a press inside does not', async () => {
+    await mountHero()
+    await openMenu()
+    await page.fireOnDocument('mousedown', { target: menuOptions()[0] })
+    await page.wait(MENU_CLOSE_MS)
+    expect(menuOptions()).not.toEqual([])
+    await page.fireOnDocument('mousedown', { target: editor() })
+    await page.wait(MENU_CLOSE_MS)
+    expect(menuOptions()).toEqual([])
+  })
+
+  test('is hidden from screen readers while it closes', async () => {
+    const hiddenAncestor = node =>
+      node &&
+      (node.attributes?.['aria-hidden'] === 'true' ||
+        hiddenAncestor(node.parentNode))
+    await mountHero()
+    await openMenu()
+    expect(hiddenAncestor(menuOptions()[0])).toBeFalsy()
+    await page.fireOnDocument('keydown', { key: 'Escape' })
+    expect(hiddenAncestor(menuOptions()[0])).toBe(true)
   })
 })
 
