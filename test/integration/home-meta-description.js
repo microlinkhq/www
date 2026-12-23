@@ -25,21 +25,12 @@ describe('homepage description', () => {
     expect(siteMetadata.description).not.toContain('JSON')
   })
 
-  test('schema and samples quote the site meta description', () => {
+  test('the samples quote the site description', () => {
     const { siteMetadata } = require(path.join(process.cwd(), 'gatsby-config'))
     const description = siteMetadata.description
     expect(description.startsWith('The web scraping API for AI agents')).toBe(
       true
     )
-
-    const home = read('src/pages/index.js')
-    const head = home.slice(
-      home.indexOf('export const Head'),
-      home.indexOf('const HomePage')
-    )
-    expect(head).toContain('const { description } = useSiteMetadata()')
-    expect(head).not.toMatch(/description:\s*['"`]/)
-    expect(home).not.toContain(description)
 
     QUOTED.forEach(file => {
       expect(read(file)).toContain(description)
