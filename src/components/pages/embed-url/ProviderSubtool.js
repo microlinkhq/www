@@ -18,7 +18,7 @@ import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 
 import { StepCard, SectionIcon } from 'components/pages/screenshot'
-import { EmbedTool } from 'components/pages/embed-url'
+import { EmbedTool } from './EmbedTool'
 import WhyChoose from './WhyChoose'
 import { embedRobots } from './indexable'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'

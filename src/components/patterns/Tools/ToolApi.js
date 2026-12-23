@@ -7,7 +7,7 @@ import Caption from 'components/patterns/Caption/Caption'
 import ArrowLink from 'components/patterns/ArrowLink'
 import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
 
-const EmbedApi = ({
+export const ToolApi = ({
   title,
   caption,
   mqlCode,
@@ -44,5 +44,3 @@ const EmbedApi = ({
     </Flex>
   </Box>
 )
-
-export default EmbedApi

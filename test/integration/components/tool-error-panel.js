@@ -48,7 +48,7 @@ describe('tool error panel', () => {
   })
 
   test('the nytimes iframe cap is in both preview paths', () => {
-    const source = read('src/components/pages/embed-url/EmbedTool.js')
+    const source = read('src/components/pages/embed-url/tool/preview-pane.js')
     expect(source).toContain("src: 'https://www.nytimes.com/svc/oembed/'")
     expect(source).toContain("maxWidth: '440px'")
     expect(source.split('PROVIDER_FRAME_WIDTH_CSS').length - 1).toBe(3)

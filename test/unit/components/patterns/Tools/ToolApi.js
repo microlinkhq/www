@@ -2,7 +2,7 @@ import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
 import { renderMarkup } from '../../../../utils/render-markup'
-import EmbedApi from '../../../../../src/components/pages/embed-url/EmbedApi'
+import { ToolApi } from '../../../../../src/components/patterns/Tools/ToolApi'
 
 vi.mock(
   'components/patterns/MultiCodeEditor/MultiCodeEditorInteractive',
@@ -15,10 +15,10 @@ vi.mock(
 
 const MQL = { url: 'https://x.com/NASA/status/20', iframe: true }
 
-describe('EmbedApi', () => {
+describe('ToolApi', () => {
   test('links to the docs and sizes the editor by default', () => {
     const html = renderMarkup(
-      <EmbedApi
+      <ToolApi
         title='Embed tweets from your code'
         caption='One API call.'
         mqlCode={MQL}
@@ -34,7 +34,7 @@ describe('EmbedApi', () => {
 
   test('takes a custom link label and editor height', () => {
     const html = renderMarkup(
-      <EmbedApi
+      <ToolApi
         title='T'
         caption='C'
         mqlCode={MQL}

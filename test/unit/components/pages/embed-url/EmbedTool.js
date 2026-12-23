@@ -5,16 +5,20 @@ import React from 'react'
 import {
   CARD_STYLE_SCROLLABLE,
   CardStyleControl,
+  cardVariantOptions
+} from '../../../../../src/components/pages/embed-url/tool/card-style'
+import { THEME_SEGMENTS } from '../../../../../src/components/pages/embed-url/tool/colors-tab'
+import {
   EDITOR_PANEL_ID,
   EDITOR_TAB_OPTIONS,
-  FrameTab,
+  editorTabId
+} from '../../../../../src/components/pages/embed-url/tool/config-editor'
+import { FrameTab } from '../../../../../src/components/pages/embed-url/tool/frame-tab'
+import {
   PREVIEW_FORMATS,
-  THEME_SEGMENTS,
-  cardVariantOptions,
-  editorTabId,
   previewFormatOf,
   useCardFromFormat
-} from '../../../../../src/components/pages/embed-url/EmbedTool'
+} from '../../../../../src/components/pages/embed-url/tool/result-area'
 import {
   CARD_VARIANTS,
   DEFAULT_CONFIG,
