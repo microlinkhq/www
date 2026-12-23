@@ -41,15 +41,14 @@ export const usePreviewSize = ({
   }, [])
 
   const maxWidthScaled = (viewportWidth * 2) / 3
-  const maxWidth = maxWidthScaled > actualWidth ? actualWidth : maxWidthScaled
+  const maxWidth = Math.min(maxWidthScaled, actualWidth)
 
   const fractionLost = (viewportWidth - maxWidth) / viewportWidth
   const maxHeightScaled =
     viewportHeight != null
       ? viewportHeight - viewportHeight * fractionLost
       : maxPreviewHeight
-  const maxHeight =
-    maxHeightScaled > maxPreviewHeight ? maxPreviewHeight : maxHeightScaled
+  const maxHeight = Math.min(maxHeightScaled, maxPreviewHeight)
 
   return {
     viewportCardRef,

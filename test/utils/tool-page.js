@@ -68,10 +68,10 @@ export const mountToolPage = async (Page, window = {}, enhance = () => {}) => {
       }
 
       disconnect () {
-        const own = resizeObservers.filter(
+        const remaining = resizeObservers.filter(
           ({ resize }) => resize !== this.callback
         )
-        resizeObservers.splice(0, resizeObservers.length, ...own)
+        resizeObservers.splice(0, resizeObservers.length, ...remaining)
       }
     }
   )
