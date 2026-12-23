@@ -1,45 +1,44 @@
 import React from 'react'
 
-import Meta from 'components/elements/Meta/Meta'
-
+import { OverviewSection } from 'components/patterns/FeatureStory'
 import {
-  FeaturePageShell,
-  faqPageStructured
-} from 'components/patterns/FeatureStory'
-import Layout from 'components/patterns/Layout'
+  FeatureHead,
+  FeatureLanding
+} from 'components/patterns/FeatureStory/FeatureLanding'
+import { RelatedUseCasesSection } from 'components/patterns/UseCaseStory/hub/related-use-cases'
 
+import { AdblockCompare } from 'components/pages/adblock/compare'
 import { Examples } from 'components/pages/adblock/examples'
-import { FAQ_ITEMS, FaqSection } from 'components/pages/adblock/faq'
-import { Hero } from 'components/pages/adblock/hero'
-import { How } from 'components/pages/adblock/how'
-import { Overview } from 'components/pages/adblock/overview'
-import { Parameters } from 'components/pages/adblock/parameters'
-import { Related } from 'components/pages/adblock/related'
-import { RelatedUseCases } from 'components/pages/adblock/related-use-cases'
-import { META, TOC } from 'components/pages/adblock/shared'
+import { AdblockHowVisual } from 'components/pages/adblock/how-visual'
+import {
+  EXAMPLES,
+  FAQ_ITEMS,
+  HERO,
+  HOW,
+  META,
+  OVERVIEW,
+  PARAMS,
+  RELATED,
+  RELATED_USE_CASES,
+  TOC
+} from 'components/pages/adblock/shared'
 
 const AdblockFeaturePage = () => (
-  <Layout>
-    <FeaturePageShell toc={TOC}>
-      <Hero />
-      <Overview />
-      <How />
-      <Parameters />
-      <Examples />
-      <Related />
-      <RelatedUseCases />
-    </FeaturePageShell>
-    <FaqSection />
-  </Layout>
+  <FeatureLanding
+    toc={TOC}
+    hero={HERO}
+    parameters={PARAMS}
+    examples={EXAMPLES}
+    Examples={Examples}
+    related={RELATED}
+    relatedUseCases={<RelatedUseCasesSection {...RELATED_USE_CASES} />}
+    faq={FAQ_ITEMS}
+  >
+    <OverviewSection {...OVERVIEW} media={<AdblockCompare />} />
+    <OverviewSection {...HOW} media={<AdblockHowVisual />} />
+  </FeatureLanding>
 )
 
-export const Head = () => (
-  <Meta
-    title={META.title}
-    description={META.description}
-    schemaType='WebPage'
-    structured={[faqPageStructured(FAQ_ITEMS)]}
-  />
-)
+export const Head = () => <FeatureHead meta={META} faq={FAQ_ITEMS} />
 
 export default AdblockFeaturePage

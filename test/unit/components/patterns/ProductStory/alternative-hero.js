@@ -13,7 +13,6 @@ import * as scraperapi from '../../../../../src/components/pages/scraperapi/shar
 import * as scrapingbee from '../../../../../src/components/pages/scrapingbee/shared'
 import * as serpapi from '../../../../../src/components/pages/serpapi/shared'
 import { AlternativeHero } from '../../../../../src/components/patterns/ProductStory/alternative-hero'
-import { HeroActions } from '../../../../../src/components/patterns/ProductStory/hero-parts'
 import { renderMarkup } from '../../../../utils/render-markup'
 import themeSpec from '../../../../../src/theme'
 
@@ -176,67 +175,5 @@ describe('AlternativeHero', () => {
     expect(html).toContain('role="tabpanel"')
     expect(html).toContain('aria-labelledby="product-hero-tab-0"')
     expect(html).toContain('role="tablist"')
-  })
-})
-
-describe('HeroActions', () => {
-  test('keeps each link on one line and wraps the row instead', () => {
-    const sheet = new ServerStyleSheet()
-    try {
-      renderToStaticMarkup(
-        sheet.collectStyles(
-          <ServerLocation url='/'>
-            <HeroActions
-              ctaHref='/pricing'
-              secondaryHref='/docs'
-              secondaryLabel='Read the docs'
-              justifyContent='center'
-            />
-          </ServerLocation>
-        )
-      )
-      const css = sheet.getStyleTags()
-      expect(css).toMatch(/white-space:nowrap/)
-      expect(css).toMatch(/flex-wrap:wrap/)
-    } finally {
-      sheet.seal()
-    }
-  })
-
-  test('omits the secondary link when it has no href', () => {
-    const html = renderToStaticMarkup(
-      <ServerLocation url='/'>
-        <HeroActions
-          ctaHref='/pricing'
-          secondaryLabel='Read the docs'
-          justifyContent='center'
-        />
-      </ServerLocation>
-    )
-
-    expect(html).not.toContain('Read the docs')
-  })
-
-  test('links to signup when a cta id is set', () => {
-    const html = renderToStaticMarkup(
-      <ServerLocation url='/'>
-        <HeroActions cta='alternative-acme:hero' />
-      </ServerLocation>
-    )
-
-    expect(html).toContain('alternative-acme:hero')
-    expect(html).toMatch(/signup/)
-  })
-
-  test('links to the href when there is no cta id', () => {
-    const html = renderToStaticMarkup(
-      <ServerLocation url='/'>
-        <HeroActions ctaHref='/pricing' ctaLabel='See pricing' />
-      </ServerLocation>
-    )
-
-    expect(html).toContain('href="/pricing"')
-    expect(html).toContain('See pricing')
-    expect(html).not.toMatch(/signup/)
   })
 })

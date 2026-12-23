@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { ProductUseCases } from 'components/patterns/UseCaseStory'
+import { ProductUseCases } from 'components/patterns/UseCaseStory/hub/product-use-cases'
 import { Subhead } from 'components/patterns/ProductStory'
 
 const FUNCTION_USE_CASES = [
