@@ -4,7 +4,10 @@ import React from 'react'
 import Meta from 'components/elements/Meta/Meta'
 import Text from 'components/elements/Text'
 
-import { ACCENT } from 'components/patterns/CustomerStory/customers'
+import {
+  ACCENT,
+  getCustomer
+} from 'components/patterns/CustomerStory/customers'
 import { CustomerAbout } from 'components/patterns/CustomerStory/CustomerAbout'
 import { CustomerHero } from 'components/patterns/CustomerStory/CustomerHero'
 import { CustomerLanding } from 'components/patterns/CustomerStory/CustomerLanding'
@@ -12,7 +15,6 @@ import { CustomerReasons } from 'components/patterns/CustomerStory/CustomerReaso
 import { CustomerThanks } from 'components/patterns/CustomerStory/CustomerThanks'
 import { CustomerUsage } from 'components/patterns/CustomerStory/CustomerUsage'
 import { FlowDiagram } from 'components/patterns/CustomerStory/FlowDiagram'
-import { getCustomer } from 'components/patterns/CustomerStory/get-customer'
 
 const CUSTOMER = getCustomer('techtailors')
 
