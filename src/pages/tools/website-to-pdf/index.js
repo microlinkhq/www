@@ -5,11 +5,9 @@ import get from 'dlv'
 
 import Box from 'components/elements/Box'
 import Choose from 'components/elements/Choose'
-import DotSpinner from 'components/elements/DotSpinner'
 import Flex from 'components/elements/Flex'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
-import Spinner from 'components/elements/Spinner'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import PdfViewer from 'components/elements/PdfViewer/PdfViewer'
@@ -30,6 +28,7 @@ import { useClipboard } from 'components/hook/use-clipboard'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { trackEvent } from 'helpers/gtag'
 
+import { ToolLoadingState } from 'components/patterns/Tools/ToolLoadingState'
 import { ScreenshotHistory } from 'components/patterns/Tools/history/ScreenshotHistory'
 import {
   PanelSection,
@@ -42,11 +41,7 @@ import {
   PreviewEmptyScreen,
   PreviewErrorState
 } from 'components/patterns/Tools/preview-display-states'
-import {
-  SkeletonPulse,
-  FadeIn,
-  ViewportCard
-} from 'components/patterns/Tools/preview-primitives'
+import { FadeIn } from 'components/patterns/Tools/preview-primitives'
 import { SettingsSection } from 'components/patterns/Tools/settings'
 import { GeneratePanel } from 'components/patterns/Tools/capture/GeneratePanel'
 import { ToolSection } from 'components/patterns/Tools/capture/ToolSection'
@@ -332,57 +327,11 @@ const PdfPreviewDisplay = ({
     <PreviewCanvas>
       <Choose>
         <Choose.When condition={isLoading}>
-          <FadeIn
-            key='loading'
-            css={theme({
-              display: 'flex',
-              flexDirection: 'column',
-              height: '100%'
-            })}
-          >
-            <Box
-              css={theme({
-                p: [3],
-                flex: 1,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center'
-              })}
-            >
-              <ViewportCard style={{ maxWidth: '600px', maxHeight: '500px' }}>
-                <SkeletonPulse
-                  role='progressbar'
-                  aria-label='Generating PDF'
-                  style={{ width: '100%', height: '500px' }}
-                />
-              </ViewportCard>
-            </Box>
-            <Flex
-              css={theme({
-                p: 3,
-                gap: 2,
-                borderTop: 1,
-                borderColor: 'black05',
-                bg: 'white',
-                justifyContent: 'center',
-                alignItems: 'center'
-              })}
-              aria-live='polite'
-              aria-label='Generating PDF'
-            >
-              <Spinner width='20px' height='14px' />
-              <Text
-                css={theme({
-                  color: 'black50',
-                  fontSize: 1,
-                  fontFamily: 'sans'
-                })}
-              >
-                Generating PDF
-                <DotSpinner />
-              </Text>
-            </Flex>
-          </FadeIn>
+          <ToolLoadingState
+            label='Generating PDF'
+            maxWidth={600}
+            maxHeight={500}
+          />
         </Choose.When>
 
         <Choose.When condition={!!error}>
