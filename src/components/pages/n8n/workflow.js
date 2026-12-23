@@ -8,7 +8,7 @@ import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 import ArrowLink from 'components/patterns/ArrowLink'
 import { SignupLink } from 'components/patterns/SignupLink'
-import { HOME_CONTENT_WIDTH } from 'components/pages/home/catalog'
+import { HOME_CONTENT_WIDTH } from 'helpers/content-width'
 
 import {
   ACCENT_CHIP,
