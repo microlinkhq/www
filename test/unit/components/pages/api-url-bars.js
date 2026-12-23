@@ -98,6 +98,9 @@ describe('API URL bars', () => {
       await page.click(page.byLabel('Copy API URL'))
       expect(writeText.mock.calls).toEqual([[copied]])
       expect(page.byLabel('Copied!')).toBeDefined()
+      expect(
+        page.all(node => node.attributes.class === 'icon-check')
+      ).toHaveLength(1)
 
       await page.wait(COPIED_MS)
       expect(page.byLabel('Copied!')).toBeUndefined()
