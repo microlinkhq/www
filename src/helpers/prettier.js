@@ -49,16 +49,6 @@ const getFormatterOpts = {
   ts: tsFormatterOpts
 }
 
-/**
- * It turns an JS object:
- *
- * { foo: 'bar', apiKey: true }
- *
- * into fmt representation:
- *
- * `foo='bar' apiKey`
- *
- */
 export const serializeFmt = props => {
   return Object.keys(props).reduce((acc, rawKey) => {
     const rawValue = props[rawKey]
@@ -97,7 +87,6 @@ const serializeObject = (props, { quotes = true } = {}) => {
 const formatHeaders = content => {
   const lines = content.split('\n')
 
-  // Find the longest key to align properly
   const maxKeyLength = Math.max(
     ...lines.flatMap(line => {
       const colonIndex = line.indexOf(':')
@@ -123,7 +112,6 @@ const formatHeaders = content => {
 const withoutLeadingSemicolon = code => (code[0] === ';' ? code.slice(1) : code)
 
 export const prettier = async (code, language = 'js') => {
-  // Handle headers formatting (no prettier needed)
   if (language === 'headers') {
     return formatHeaders(code)
   }

@@ -5,7 +5,6 @@ export default function HTML (props) {
   return (
     <html lang='en' {...props.htmlAttributes}>
       <head>
-        {/* <!-- Basic --> */}
         <meta charSet='utf-8' />
         <meta
           name='viewport'
@@ -37,8 +36,6 @@ export default function HTML (props) {
         <meta property='mobile-web-app-capable' content='yes' />
         <meta name='apple-mobile-web-app-title' content='Microlink' />
         <meta name='apple-mobile-web-app-status-bar-style' content='default' />
-
-        {/* <!-- Favicon --> */}
 
         <link
           rel='icon'

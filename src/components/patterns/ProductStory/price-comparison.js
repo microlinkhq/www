@@ -14,7 +14,7 @@ import { CDN_EDGES } from 'helpers/cdn-edges'
 import { formatNumber } from 'helpers/format-number'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
-import { hostnameOf } from 'components/patterns/SpeedSection/claims'
+import { hostnameOf } from 'helpers/extract-domain'
 
 import { Section, SectionHeader, SectionNote } from './section'
 

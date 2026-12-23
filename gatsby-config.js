@@ -3,21 +3,8 @@
 const { URL } = require('url')
 const path = require('path')
 
-const {
-  isEmbedIndexable
-} = require('./src/components/pages/embed-url/indexable')
-
 const { serializeBlogFeed } = require('./src/helpers/feed')
-
-// Drop embed-url provider pages we deliberately keep out of the index
-// (noindex, follow) so the sitemap never sends Google a conflicting signal.
-// The hub (/tools/embed-url) and any non-provider page pass through untouched.
-const EMBED_PROVIDER_PATH = /^\/tools\/embed-url\/([^/]+)\/?$/
-const isSitemapAllowed = pagePath => {
-  const match = pagePath.match(EMBED_PROVIDER_PATH)
-  if (!match) return true
-  return isEmbedIndexable(match[1])
-}
+const { sitemapPages } = require('./src/helpers/sitemap-pages')
 
 const isDev = (process.env.NODE_ENV || 'development') === 'development'
 
@@ -40,7 +27,6 @@ module.exports = {
     PRESERVE_FILE_DOWNLOAD_CACHE: true
   },
   siteMetadata: {
-    // Basic
     name: 'Microlink',
     author: 'Microlink Labs, S.L.',
     headline: 'Microlink | Web scraping API for AI agents',
@@ -53,13 +39,11 @@ module.exports = {
     twitter: '@microlinkhq',
     image: new URL('logo/banner.jpeg', CDN_URL).toString(),
     logo: new URL('logo/logo.png', CDN_URL).toString(),
-    // Slack previsualization
     dataLabel1: 'API',
     dataLabel2: 'Documentation',
     dataValue1: 'api.microlink.io',
     dataValue2: 'microlink.io/docs',
 
-    // additional
     cdnUrl: CDN_URL
   },
   plugins: [
@@ -121,7 +105,6 @@ module.exports = {
     'gatsby-transformer-yaml',
     {
       resolve: 'gatsby-plugin-sitemap',
-      /* activate fields { slug, lastmod } once we find a workaround for Vercel git history */
       options: {
         excludes: [
           '/404',
@@ -169,65 +152,7 @@ module.exports = {
           }
         }
       `,
-        resolvePages: ({
-          allSitePage: { nodes: allPages },
-          allMdx: { edges: mdxPages },
-          allFile: { nodes: pageFiles }
-        }) => {
-          const mdxMap = {}
-          if (mdxPages && Array.isArray(mdxPages)) {
-            mdxPages.forEach(({ node }) => {
-              const slug = node.fields?.slug
-              const lastmod = node.fields?.lastmod || node.frontmatter?.date
-
-              if (slug && lastmod) {
-                const normalizedSlug =
-                  slug.endsWith('/') && slug.length > 1
-                    ? slug.slice(0, -1)
-                    : slug
-                mdxMap[normalizedSlug] = lastmod
-              }
-            })
-          }
-
-          const pagesMap = {}
-          if (pageFiles && Array.isArray(pageFiles)) {
-            pageFiles.forEach(file => {
-              let pagePath = null
-              if (file.relativeDirectory === '') {
-                if (file.name === 'index') {
-                  pagePath = '/'
-                } else {
-                  pagePath = `/${file.name}`
-                }
-              } else {
-                const dirPath = file.relativeDirectory.replace(/\\/g, '/')
-                if (file.name === 'index') {
-                  pagePath = `/${dirPath}`
-                } else {
-                  pagePath = `/${dirPath}/${file.name}`
-                }
-              }
-
-              if (pagePath) {
-                const lastmod = file.fields?.lastmod || file.mtime
-                if (lastmod) {
-                  pagesMap[pagePath] = lastmod
-                }
-              }
-            })
-          }
-
-          if (!allPages || !Array.isArray(allPages)) {
-            return []
-          }
-
-          return allPages.flatMap(page => {
-            if (!isSitemapAllowed(page.path)) return []
-            const lastmod = mdxMap[page.path] || pagesMap[page.path] || null
-            return { ...page, lastmod }
-          })
-        },
+        resolvePages: sitemapPages,
         serialize: ({ path: url, lastmod }) => {
           if (!lastmod) {
             log('not lastmod found', { url, lastmod })

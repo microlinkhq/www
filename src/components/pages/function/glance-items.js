@@ -1,5 +1,6 @@
 import { EXAMPLES } from '../editor/examples'
-import { ENTRY_FILE, editorTemplateHref } from '../editor/shared'
+import { editorTemplateHref } from '../../../helpers/editor-template-href'
+import { ENTRY_FILE } from '../editor/shared'
 
 const toCardCode = source => {
   const text = source

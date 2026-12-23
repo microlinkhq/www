@@ -1,4 +1,5 @@
-import { researcherAvatarUrl, websiteLabel } from 'helpers/researcher'
+import { hostnameOf } from 'helpers/extract-domain'
+import { researcherAvatarUrl } from 'helpers/researcher'
 import { Container } from 'helpers/hoc/with-container'
 import { Link } from 'components/elements/Link'
 import Image from 'components/elements/Image/Image'
@@ -26,7 +27,7 @@ const Researcher = ({ name, email, website }) => (
         <Link href={`mailto:${email}`}>{email}</Link>
         {website && (
           <Link href={website} externalIcon>
-            {websiteLabel(website)}
+            {hostnameOf(website)}
           </Link>
         )}
       </Flex>

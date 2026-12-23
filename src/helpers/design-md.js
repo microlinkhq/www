@@ -7,12 +7,11 @@ import {
   paletteOf,
   shareOf
 } from './design-md-tokens'
+import { hostnameOf } from './extract-domain'
 import { OPAQUE, opaqueOver } from './opaque-over'
 
 const AA_TEXT_CONTRAST = 4.5
 const PALETTE_LIMIT = 12
-
-export const hostnameOf = url => new URL(url).hostname.replace(/^www\./, '')
 
 const contrastOf = (foreground, background) => {
   try {

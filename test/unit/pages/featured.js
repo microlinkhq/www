@@ -5,10 +5,8 @@ import { ServerStyleSheet, ThemeProvider } from 'styled-components'
 import { describe, expect, test, vi } from 'vitest'
 
 import themeSpec from '../../../src/theme'
-import {
-  LISTINGS,
-  hostnameOf
-} from '../../../src/components/pages/featured/listings'
+import { LISTINGS } from '../../../src/components/pages/featured/listings'
+import { hostnameOf } from '../../../src/helpers/extract-domain'
 
 import FeaturedPage, { Head } from '../../../src/pages/featured'
 

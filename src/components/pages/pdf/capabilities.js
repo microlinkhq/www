@@ -1,4 +1,5 @@
-import React, { useState, useCallback, useRef } from 'react'
+import React, { useState, useCallback } from 'react'
+import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import { SECTION_VERTICAL_SPACING, theme, shadows } from 'theme'
 import Box from 'components/elements/Box'
 import Container from 'components/elements/Container'
@@ -153,8 +154,7 @@ const CAP_API_URLS = {
 
 export const Capabilities = () => {
   const [mediaType, setMediaType] = useState('screen')
-  const [capCopied, setCapCopied] = useState(false)
-  const capCopyTimerRef = useRef(null)
+  const [capCopied, markCopied] = useCopiedFlag()
 
   const capApiUrl = CAP_API_URLS[mediaType]
 
@@ -163,11 +163,6 @@ export const Capabilities = () => {
   }, [])
 
   const handleCapCopy = () => {
-    const markCopied = () => {
-      setCapCopied(true)
-      if (capCopyTimerRef.current) clearTimeout(capCopyTimerRef.current)
-      capCopyTimerRef.current = setTimeout(() => setCapCopied(false), 1500)
-    }
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard
         .writeText(capApiUrl)

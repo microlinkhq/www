@@ -182,19 +182,16 @@ function Meta ({ structured, ...props }) {
 
   return (
     <>
-      {/* <!-- Search Engine --> */}
       <title>{fullTitle}</title>
       <meta name='description' content={description} />
       <meta name='image' content={image} />
       <meta name='author' content={author} />
       <meta name='robots' content={robots} />
       <meta name='googlebot' content={robots} />
-      {/* <!-- Schema.org for Google --> */}
       <meta itemProp='name' content={fullTitle} />
       <meta itemProp='description' content={description} />
       <meta itemProp='image' content={image} />
       <meta itemProp='author' content={author} />
-      {/* <!-- Twitter --> */}
       <meta name='twitter:card' content='summary_large_image' />
       <meta name='twitter:title' content={fullTitle} />
       <meta name='twitter:description' content={description} />
@@ -207,7 +204,6 @@ function Meta ({ structured, ...props }) {
       <meta name='twitter:data1' content={dataValue1} />
       <meta name='twitter:label2' content={dataLabel2} />
       <meta name='twitter:data2' content={dataValue2} />
-      {/* <!-- Open Graph general (Facebook, Pinterest & Google+) --> */}
       <meta property='og:url' content={url} />
       <meta property='og:title' content={fullTitle} />
       <meta property='og:description' content={description} />
@@ -229,7 +225,6 @@ function Meta ({ structured, ...props }) {
           content={toDate(modifiedDate).toISOString()}
         />
       )}
-      {/* <!-- JSON-LD Structured Data --> */}
       {allStructuredData.map(schema => (
         <script key={JSON.stringify(schema)} type='application/ld+json'>
           {JSON.stringify(schema)}
