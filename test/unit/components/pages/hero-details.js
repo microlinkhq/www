@@ -20,6 +20,9 @@ vi.mock('helpers/gtag', () => ({ trackEvent: () => {} }))
 vi.mock('components/elements/CodeEditor/CodeEditor', () => ({
   Code: ({ children }) => <pre>{children}</pre>
 }))
+vi.mock('components/hook/use-error-modal-focus', () => ({
+  useErrorModalFocus: () => {}
+}))
 vi.mock('components/patterns/SignupLink', () => ({ SignupLink: () => null }))
 vi.mock('components/elements/PdfViewer/PdfViewer', () => ({
   default: () => null
