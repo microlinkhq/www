@@ -10,7 +10,6 @@ import {
   transition
 } from 'theme'
 import Flex from 'components/elements/Flex'
-import { dash, rotate } from 'components/keyframes'
 
 export const DocumentViewer = styled('div')`
   ${theme({
@@ -219,28 +218,6 @@ export const MarkdownContentArea = styled('pre')`
   .md-meta-value {
     color: ${colors.blue7};
   }
-`
-
-export const MarkdownOverlay = styled('div')`
-  ${theme({
-    position: 'absolute',
-    inset: 0,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center'
-  })};
-  background: ${colors.black60};
-  pointer-events: none;
-`
-
-export const Spinner = styled('svg')`
-  animation: ${rotate} 1.4s linear infinite;
-`
-
-export const SpinnerCircle = styled('circle')`
-  animation: ${dash} 1.4s ease-in-out infinite;
-  stroke: ${colors.white90};
-  stroke-linecap: round;
 `
 
 export const ErrorInline = styled('div')`
