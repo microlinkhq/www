@@ -509,6 +509,13 @@ describe('the address chip', () => {
     expect(editor().childNodes[0]).toBe(text)
   })
 
+  test('a private address is never looked up', async () => {
+    await mountHero()
+    await typeInEditor('take screenshot of wiki.internal')
+    await page.wait(BRAND_SETTLE_MS)
+    expect(icons.filter(url => url.includes('wiki.internal'))).toEqual([])
+  })
+
   test('a search never looks up a domain', async () => {
     await mountHero()
     await typeInEditor('search the web for searched.example.com')
