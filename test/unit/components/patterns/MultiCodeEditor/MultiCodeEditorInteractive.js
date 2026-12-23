@@ -41,18 +41,9 @@ test('each editor on a page wires its view tabs to its own panel', () => {
   )
 })
 
-test.each([
-  ['before the first response', {}],
-  [
-    'in body preview mode',
-    { bodyPreviewOnly: true, defaultResponseData: RESPONSE }
-  ]
-])('shows no tabs and no tabpanel %s', (_, props) => {
+test('shows no tabs and no tabpanel before the first response', () => {
   const html = renderMarkup(
-    <MultiCodeEditorInteractive
-      mqlCode={{ url: 'https://example.com' }}
-      {...props}
-    />
+    <MultiCodeEditorInteractive mqlCode={{ url: 'https://example.com' }} />
   )
   expect(html).not.toMatch(/role="tab(list|panel)?"/)
   expect(html).not.toContain('aria-labelledby')

@@ -9,10 +9,9 @@ const URL = 'https://example.com'
 describe('useSnippetCode', () => {
   let root
   let code
-  let setCode
 
   const Probe = props => {
-    ;[code, setCode] = useSnippetCode(props)
+    code = useSnippetCode(props)
     return null
   }
 
@@ -28,11 +27,9 @@ describe('useSnippetCode', () => {
     vi.unstubAllGlobals()
   })
 
-  test('keeps edits until the snippet changes', async () => {
+  test('follows the snippet', async () => {
     await render({ url: URL, snippet: 'first' })
-    await act(async () => setCode('edited'))
-    await render({ url: URL, snippet: 'first' })
-    expect(code).toBe('edited')
+    expect(code).toBe('first')
     await render({ url: URL, snippet: 'second' })
     expect(code).toBe('second')
   })

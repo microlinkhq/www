@@ -36,16 +36,7 @@ const IMAGE_OVERLAY_STYLE = {
 }
 
 const ContentArea = React.memo(
-  ({
-    viewsId,
-    activeView,
-    code,
-    setCode,
-    editable,
-    responseData,
-    language,
-    codeSnippets
-  }) => {
+  ({ viewsId, activeView, code, responseData, language }) => {
     const [imageUrl, setImageUrl] = useState(null)
 
     useEffect(() => {
@@ -71,11 +62,8 @@ const ContentArea = React.memo(
           render={() => (
             <InteractiveCodeEditor
               viewsId={viewsId}
-              codeSnippets={codeSnippets}
               activeLanguage={language}
-              editable={editable}
               code={code}
-              setCode={setCode}
             />
           )}
         />

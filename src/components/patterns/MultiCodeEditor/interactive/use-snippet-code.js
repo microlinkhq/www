@@ -9,5 +9,5 @@ export const useSnippetCode = ({ url, snippet }) => {
     setCode(snippet)
   }
 
-  return [code, setCode]
+  return code
 }
