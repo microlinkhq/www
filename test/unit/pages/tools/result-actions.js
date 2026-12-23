@@ -135,8 +135,8 @@ describe.each(TOOLS)('$name result actions', tool => {
     page.document.body = {
       appendChild: link => {
         link.click = () => downloads.push([link.href, link.download])
-      },
-      removeChild () {}
+        link.remove = () => {}
+      }
     }
     await tool.show(page)
     globalThis.__trackEvent.mockClear()

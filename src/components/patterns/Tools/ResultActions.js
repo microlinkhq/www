@@ -5,6 +5,7 @@ import { theme } from 'theme'
 import { Check, Clipboard, Download, ExternalLink } from 'lucide-react'
 
 import { useCopiedFlag } from 'components/hook/use-copied-flag'
+import { saveBlob } from 'helpers/save-blob'
 import Caps from 'components/elements/Caps'
 import Flex from 'components/elements/Flex'
 import Tooltip from 'components/patterns/Tooltip/Tooltip'
@@ -26,15 +27,7 @@ const downloadFile = async (fileUrl, filename) => {
   try {
     const response = await fetch(fileUrl)
     if (!response.ok) throw new Error(response.statusText)
-    const blob = await response.blob()
-    const blobUrl = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = blobUrl
-    a.download = filename
-    document.body.appendChild(a)
-    a.click()
-    document.body.removeChild(a)
-    URL.revokeObjectURL(blobUrl)
+    saveBlob(await response.blob(), filename)
   } catch {
     window.open(fileUrl, '_blank', 'noopener,noreferrer')
   }

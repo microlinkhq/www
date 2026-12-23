@@ -8,6 +8,7 @@ import { useClipboard } from 'components/hook/use-clipboard'
 import { useQueryState } from 'components/hook/use-query-state'
 import { brandToDesignMd } from 'helpers/design-md'
 import { hostnameOf } from 'helpers/extract-domain'
+import { saveBlob } from 'helpers/save-blob'
 import {
   brandNameOf,
   colorTokensOf,
@@ -31,12 +32,7 @@ const tabId = value => `design-md-tab-${value}`
 
 const download = (markdown, hostname) => {
   const blob = new Blob([markdown], { type: 'text/markdown' })
-  const href = URL.createObjectURL(blob)
-  const anchor = document.createElement('a')
-  anchor.href = href
-  anchor.download = `${hostname}.DESIGN.md`
-  anchor.click()
-  URL.revokeObjectURL(href)
+  saveBlob(blob, `${hostname}.DESIGN.md`)
 }
 
 const Stat = ({ value, label }) => (
