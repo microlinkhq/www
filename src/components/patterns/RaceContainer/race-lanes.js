@@ -1,13 +1,9 @@
+import { extractDomain } from 'helpers/extract-domain'
 import React from 'react'
 import { colors } from 'theme'
 
 import { AnimatedCounter } from './animated-counter'
-import {
-  formatMs,
-  formatCaptureTags,
-  extractDomain,
-  getVisualIndex
-} from './utils'
+import { formatMs, formatCaptureTags, getVisualIndex } from './utils'
 import {
   AnnounceBackdrop,
   AnnounceMeta,

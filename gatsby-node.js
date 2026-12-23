@@ -1,70 +1,22 @@
 'use strict'
 
-const {
-  existsSync,
-  readFileSync,
-  mkdirSync,
-  readdirSync,
-  rmSync,
-  writeFileSync
-} = require('node:fs')
+const { readFileSync } = require('node:fs')
 const { createFilePath } = require('gatsby-source-filesystem')
-const { uniqBy } = require('lodash')
 const path = require('node:path')
 
-const { getLastModifiedDate, branchName } = require('./src/helpers/git')
-const {
-  SITE_URL,
-  contentSelectors,
-  isMarkdownPage,
-  toMarkdownPath,
-  notFoundMarkdown
-} = require('./src/helpers/page-markdown')
-const { htmlToMarkdown } = require('./src/helpers/html-to-markdown')
-const { prependTitle } = require('./src/helpers/markdown-title')
-const { buildLlmsTxt, pageLabel } = require('./src/helpers/llms-txt')
+const { getLastModifiedDate, getStampedDate } = require('./src/helpers/git')
 const { publishAgentSkills } = require('./src/helpers/agent-skills')
 const { writeSitemapUrlset } = require('./src/helpers/sitemap-urlset')
 const {
   parseLatestChangelogEntry
 } = require('./src/helpers/parse-latest-changelog-entry')
-const { generate: generateOgCards, slug, imagePath } = require('@microlink/og')
-const {
-  authorsByPathname,
-  cardMetadata,
-  customerByPathname,
-  inlineAvatars,
-  pageMetadata,
-  withoutTrailingSlash
-} = require('./src/helpers/og-card-metadata')
-const { cardKey, reuseRenderedCards } = require('./src/helpers/og-card-cache')
-const { OG_IMAGE_VERSION } = require('./src/helpers/og-image-version')
 const { contentLastModified } = require('./src/helpers/content-last-modified')
-
-const GIT_TIMESTAMPS = JSON.parse(
-  readFileSync(
-    path.join(process.cwd(), 'data', 'git-timestamps-modified.json'),
-    'utf8'
-  )
-)
-
-const getTimestampForFile = fileNode => {
-  const relativePath = path
-    .relative(process.cwd(), fileNode.absolutePath)
-    .replace(/\\/g, '/')
-
-  return GIT_TIMESTAMPS[relativePath]
-}
-
-const githubUrl = (() => {
-  let cachedBranch
-  return async filepath => {
-    if (!cachedBranch) cachedBranch = branchName()
-    const base = `https://github.com/microlinkhq/www/blob/${await cachedBranch}`
-    const relative = filepath.replace(process.cwd(), '')
-    return base + relative
-  }
-})()
+const {
+  embedProviderSlug
+} = require('./src/components/pages/embed-url/indexable')
+const { createMarkdownPages } = require('./src/build/mdx-pages')
+const { createPageMarkdownFiles } = require('./src/build/page-markdown-files')
+const { generateOgImages } = require('./src/build/og-cards')
 
 exports.createSchemaCustomization = ({ actions }) => {
   const { createTypes } = actions
@@ -178,144 +130,10 @@ exports.onPostBuild = async ({ graphql, reporter }) => {
   await generateOgImages({ graphql, reporter })
 }
 
-const readPageHtml = pathname => {
-  const relativePath = pathname.replace(/^\//, '')
-  const file = path.join(process.cwd(), 'public', relativePath, 'index.html')
-  try {
-    return readFileSync(file, 'utf8')
-  } catch {
-    return undefined
-  }
-}
-
-const builtPageMetadata = pathname => pageMetadata(readPageHtml(pathname) || '')
-
-const OG_CARD_HOST = 'microlink.io'
-
-const OG_CARD_MANIFEST = path.join(
-  process.cwd(),
-  'node_modules',
-  '.cache',
-  'og-cards.json'
-)
-
-const OG_CARD_QUERY = `{
-  allSitePage { nodes { path } }
-  allMdx { nodes { fields { slug } frontmatter { authors } } }
-  allAuthorsYaml { nodes { key name avatar } }
-}`
-
-// Render an OG card for every page into `public/images/og/<slug>.png` so the
-// images ship as plain static files (served at /images/og/<slug>.png, like any
-// other /images asset); `Meta.js` points `og:image` at them.
-//
-// The build fails only on a total failure (the page query fails, generation
-// crashes, or every card fails). A single failed card just warns rather than
-// blocking the deploy — render failures are rare and isolated.
-const generateOgImages = async ({ graphql, reporter }) => {
-  const result = await graphql(OG_CARD_QUERY)
-  if (result.errors) {
-    return reporter.panicOnBuild(
-      'OG images: failed to query pages',
-      result.errors
-    )
-  }
-
-  const postAuthors = authorsByPathname({
-    posts: result.data.allMdx.nodes.map(node => ({
-      slug: node.fields?.slug,
-      authorKeys: node.frontmatter?.authors
-    })),
-    authors: await inlineAvatars(result.data.allAuthorsYaml.nodes, {
-      onError: (author, error) =>
-        reporter.warn(
-          `OG avatar for ${author.name} dropped: ${author.avatar} ${error.message}`
-        )
-    })
-  })
-
-  const customers = customerByPathname({
-    readImage: icon => readFileSync(path.join(process.cwd(), 'public', icon)),
-    onError: (icon, error) =>
-      reporter.warn(`OG customer logo ${icon} dropped: ${error.message}`)
-  })
-
-  const ogCardMetadata = pathname => {
-    const html = readPageHtml(pathname)
-    if (html === undefined) return undefined
-    const page = withoutTrailingSlash(pathname)
-    return {
-      ...cardMetadata({ html, authors: postAuthors.get(page) }),
-      customer: customers.get(page)
-    }
-  }
-
-  const outDir = path.join(process.cwd(), 'public', 'images', 'og')
-  const cards = uniqBy(
-    result.data.allSitePage.nodes.flatMap(
-      node =>
-        imagePath(node.path)
-          ? { pathname: node.path, slug: slug(node.path) }
-          : [] // drop Gatsby internals (/404, app shell, …)
-    ),
-    'slug'
-  ).map(card => ({
-    ...card,
-    key: cardKey([
-      OG_IMAGE_VERSION,
-      OG_CARD_HOST,
-      card.pathname,
-      ogCardMetadata(card.pathname)
-    ])
-  }))
-
-  let generated
-  try {
-    generated = await reuseRenderedCards({
-      cards,
-      outDir,
-      manifestPath: OG_CARD_MANIFEST,
-      render: staleCards =>
-        generateOgCards({
-          pathnames: staleCards.map(card => card.pathname),
-          outDir,
-          host: OG_CARD_HOST,
-          metadata: ogCardMetadata,
-          onError: (pathname, error) =>
-            reporter.warn(`OG ${pathname}: ${error.message}`)
-        })
-    })
-  } catch (error) {
-    return reporter.panicOnBuild(
-      `OG images: generation failed — ${error.message}`
-    )
-  }
-
-  // Each failure was already logged via `onError`; only a *total* failure
-  // fails the build.
-  const expected = cards.length
-  const ready = generated.reused + generated.rendered
-
-  if (ready === 0 && expected > 0) {
-    return reporter.panicOnBuild('OG images: every card failed to generate')
-  }
-
-  if (ready < expected) {
-    reporter.warn(
-      `OG images: ${expected - ready}/${expected} cards did not ` +
-        'generate (see the warnings above).'
-    )
-  }
-
-  reporter.info(
-    `OG images: rendered ${generated.rendered}, reused ${generated.reused}`
-  )
-}
-
 exports.onCreateNode = async ({ node, getNode, actions }) => {
   const { createNodeField } = actions
   if (node.internal.type === 'File') {
-    const lastmod = getTimestampForFile(node) || node.mtime
+    const lastmod = getStampedDate(node.absolutePath) || node.mtime
 
     if (lastmod) {
       createNodeField({
@@ -389,14 +207,12 @@ const DEV_PROVIDER_ALLOWLIST = new Set([
   'facebook',
   'canva'
 ])
-const EMBED_PROVIDER_PATH = /^\/tools\/embed-url\/([^/]+)\/?$/
 
 exports.onCreatePage = ({ page, actions }) => {
   if (process.env.NODE_ENV !== 'development') return
 
-  const match = page.path.match(EMBED_PROVIDER_PATH)
-  if (!match) return // not a provider subtool page (keeps the tool index)
-  if (DEV_PROVIDER_ALLOWLIST.has(match[1])) return
+  const provider = embedProviderSlug(page.path)
+  if (!provider || DEV_PROVIDER_ALLOWLIST.has(provider)) return
 
   actions.deletePage(page)
 }
@@ -404,224 +220,4 @@ exports.onCreatePage = ({ page, actions }) => {
 exports.createPages = ({ graphql, actions }) => {
   const { createPage } = actions
   return createMarkdownPages({ graphql, createPage })
-}
-
-const createMarkdownPages = async ({ graphql, createPage }) => {
-  const PAGE_SOURCES = new Set(['content', 'skills-content'])
-  const query = `
-  {
-    allMdx {
-      edges {
-        node {
-          id
-          internal {
-            contentFilePath
-          }
-          fields {
-            slug
-          }
-          parent {
-            ... on File {
-              sourceInstanceName
-            }
-          }
-          description: excerpt(pruneLength: 240)
-          frontmatter {
-            title
-            metaTitle
-            subtitle
-            description
-            metaDescription
-            date
-            lastEdited
-            modified
-            isPro
-            authors
-            website
-            githubUrl
-            skillUrl
-          }
-        }
-      }
-    }
-  }
-  `
-  const result = await graphql(query)
-
-  if (result.errors) {
-    console.log(result.errors)
-    throw result.errors
-  }
-
-  const createMdxPage = async node => {
-    const slug = node.fields.slug.replace(/\/+$/, '')
-    const contentFilePath = node.internal.contentFilePath
-    const lastEdited = await contentLastModified(node, getLastModifiedDate)
-    const isSkillPage = node.fields.slug.startsWith('/skills/')
-    const skillSlug = isSkillPage
-      ? node.fields.slug.split('/').filter(Boolean).pop()
-      : null
-    const templatePath = isSkillPage
-      ? path.resolve('./src/templates/skill.js')
-      : path.resolve('./src/templates/index.js')
-    const skillSourcePath =
-      skillSlug &&
-      path.resolve(process.cwd(), 'data', 'skills-repo', skillSlug, 'SKILL.md')
-    const rawContent = isSkillPage
-      ? existsSync(skillSourcePath)
-        ? readFileSync(skillSourcePath, 'utf8')
-        : readFileSync(contentFilePath, 'utf8')
-      : undefined
-
-    const component = isSkillPage
-      ? templatePath
-      : `${templatePath}?__contentFilePath=${contentFilePath}`
-
-    return createPage({
-      path: slug,
-      component,
-      context: {
-        id: node.id,
-        description: node.frontmatter.description || node.description,
-        frontmatter: node.frontmatter,
-        githubUrl: await githubUrl(contentFilePath),
-        lastEdited,
-        isBlogPage: node.fields.slug.startsWith('/blog/'),
-        isDocPage: node.fields.slug.startsWith('/docs/'),
-        isSkillPage,
-        skillSlug,
-        rawContent,
-        slug: node.fields.slug
-      }
-    })
-  }
-
-  const pages = result.data.allMdx.edges.flatMap(({ node }) => {
-    const source = node.parent?.sourceInstanceName
-    const slug = node.fields?.slug || ''
-    return PAGE_SOURCES.has(source) && !slug.startsWith('/fragments/')
-      ? createMdxPage(node)
-      : []
-  })
-
-  return Promise.all(pages)
-}
-
-const markdownPathnames = nodes =>
-  nodes.flatMap(node => {
-    const pathname = node.path.replace(/\/+$/, '') || '/'
-    return isMarkdownPage(pathname) ? pathname : []
-  })
-
-const builtPageMarkdown = pathname =>
-  htmlToMarkdown({
-    html: readPageHtml(pathname) || '',
-    selectors: contentSelectors(pathname),
-    url: new URL(pathname, SITE_URL).href
-  })
-
-const isHiddenPath = relativePath =>
-  relativePath.split(path.sep).some(segment => segment.startsWith('.'))
-
-const removeStaleMarkdownFiles = () => {
-  const publicDir = path.join(process.cwd(), 'public')
-  const staticDir = path.join(process.cwd(), 'static')
-  const staleFiles = readdirSync(publicDir, {
-    recursive: true,
-    withFileTypes: true
-  })
-    .filter(entry => entry.isFile() && entry.name.endsWith('.md'))
-    .map(entry =>
-      path.relative(publicDir, path.join(entry.parentPath, entry.name))
-    )
-    .filter(
-      relativePath =>
-        !isHiddenPath(relativePath) &&
-        !existsSync(path.join(staticDir, relativePath))
-    )
-  staleFiles.forEach(relativePath => rmSync(path.join(publicDir, relativePath)))
-  return staleFiles.length
-}
-
-const createPageMarkdownFiles = async ({ graphql, reporter }) => {
-  const removedCount = removeStaleMarkdownFiles()
-  reporter.info(`Removed ${removedCount} markdown files before writing pages`)
-  writeFileSync(path.join(process.cwd(), 'public', '404.md'), notFoundMarkdown)
-
-  const query = `
-  {
-    allSitePage {
-      nodes {
-        path
-      }
-    }
-    allMdx(filter: { fields: { slug: { regex: "//docs//" } } }) {
-      edges {
-        node {
-          fields {
-            slug
-          }
-          frontmatter {
-            title
-          }
-        }
-      }
-    }
-  }
-  `
-
-  const result = await graphql(query)
-
-  if (result.errors) {
-    reporter.panicOnBuild(
-      'Error while generating page markdown files',
-      result.errors
-    )
-    return
-  }
-
-  const docsTitles = new Map(
-    result.data.allMdx.edges.map(({ node }) => [
-      node.fields.slug.replace(/\/+$/, ''),
-      node.frontmatter?.title
-    ])
-  )
-
-  const startTime = Date.now()
-  const writtenPathnames = markdownPathnames(
-    result.data.allSitePage.nodes
-  ).filter(pathname => {
-    const markdown = builtPageMarkdown(pathname)
-
-    if (!markdown) {
-      reporter.panicOnBuild(`No content to convert to markdown for ${pathname}`)
-      return false
-    }
-
-    const outputPath = path.join(
-      process.cwd(),
-      'public',
-      toMarkdownPath(pathname)
-    )
-    const title =
-      docsTitles.get(pathname) ||
-      pageLabel({ pathname, ...builtPageMetadata(pathname) })
-    mkdirSync(path.dirname(outputPath), { recursive: true })
-    writeFileSync(outputPath, prependTitle(title, markdown))
-    return true
-  })
-  const duration = Date.now() - startTime
-  reporter.info(
-    `Generated ${writtenPathnames.length} page markdown files in ${duration}ms`
-  )
-
-  const pages = writtenPathnames.map(pathname => ({
-    pathname,
-    ...builtPageMetadata(pathname)
-  }))
-  writeFileSync(
-    path.join(process.cwd(), 'public', 'llms.txt'),
-    buildLlmsTxt(pages)
-  )
-  reporter.info(`Generated llms.txt with ${pages.length} pages`)
 }

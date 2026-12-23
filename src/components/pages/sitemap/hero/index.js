@@ -2,6 +2,7 @@ import React from 'react'
 import { theme } from 'theme'
 import { FileText, Shield, Zap } from 'lucide-react'
 import prependHttp from 'prepend-http'
+import { normalizeUrl } from 'helpers/url-input'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
@@ -47,8 +48,7 @@ export const Hero = () => {
 
   const submitUrl = value => {
     trackEvent('sitemap inspect')
-    const trimmedValue = value.trim()
-    const normalizedUrl = trimmedValue ? prependHttp(trimmedValue) : ''
+    const normalizedUrl = normalizeUrl(value)
     if (
       normalizedUrl &&
       lastSubmittedRef.current === normalizedUrl &&

@@ -1,7 +1,7 @@
+import { hostnameOf } from '../../../../helpers/extract-domain'
+
 const MAX_MARKDOWN_HISTORY = 20
 const MAX_RESPONSE_MARKDOWN_LENGTH = 300
-
-const RE_WWW_PREFIX = /^www\./
 
 const RE_UNESCAPED_EDGE_SEPARATORS = /^[\s,]+|(?<=(?:^|[^\\])(?:\\\\)*)[\s,]+$/g
 
@@ -149,11 +149,7 @@ export const getHistoryOptions = settings => ({
 
 export const getHistoryFilename = entry => {
   try {
-    const hostname = new URL(entry.settings.url).hostname.replace(
-      RE_WWW_PREFIX,
-      ''
-    )
-    return `${hostname}.md`
+    return `${hostnameOf(entry.settings.url)}.md`
   } catch {
     return 'markdown.md'
   }

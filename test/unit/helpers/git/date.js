@@ -1,0 +1,31 @@
+import { describe, expect, test, vi } from 'vitest'
+
+import {
+  getCreatedFromPathname,
+  getLastModifiedFromPathname
+} from '../../../../src/helpers/git/date'
+
+vi.mock('../../../../data/git-timestamps-modified.json', () => ({
+  default: {
+    'src/pages/pricing.js': '2024-03-02T00:00:00.000Z',
+    'src/content/docs/api.md': 'soon'
+  }
+}))
+vi.mock('../../../../data/git-timestamps-created.json', () => ({
+  default: { 'src/pages/index.js': '2020-01-01T00:00:00.000Z' }
+}))
+
+describe('git dates by pathname', () => {
+  test('reads the date of the file behind a page', () => {
+    expect(getLastModifiedFromPathname('/pricing/').toISOString()).toBe(
+      '2024-03-02T00:00:00.000Z'
+    )
+    expect(getCreatedFromPathname('/').toISOString()).toBe(
+      '2020-01-01T00:00:00.000Z'
+    )
+  })
+
+  test.each(['/missing', '/docs/api'])('%s has no date', pathname => {
+    expect(getLastModifiedFromPathname(pathname)).toBeUndefined()
+  })
+})

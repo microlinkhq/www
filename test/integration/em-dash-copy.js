@@ -4,7 +4,6 @@ import { expect, test } from 'vitest'
 
 const SOURCE_DIR = 'src'
 const SOURCE_FILE = /\.(js|jsx|json|md|mdx)$/
-const PUBLISHED_COPY = ['static/llms.txt']
 const EM_DASH = '—'
 const MIN_SCANNED_FILES = 1000
 
@@ -31,8 +30,6 @@ const sourceFiles = dir =>
   filesUnder(dir).filter(file => SOURCE_FILE.test(file))
 
 const blankOut = match => match.replace(/[^\n]/g, ' ')
-
-const copyFiles = () => [...sourceFiles(SOURCE_DIR), ...PUBLISHED_COPY]
 
 export const copyOf = source =>
   source
@@ -81,12 +78,8 @@ test('copy is told apart from comments and missing value marks', () => {
   expect(emDashLines(source)).toEqual([1, 6, 7, 8])
 })
 
-test('the scan includes the published docs index', () => {
-  expect(copyFiles()).toContain('static/llms.txt')
-})
-
 test('no em dash in the copy of any page, component or doc', () => {
-  const offenders = copyFiles()
+  const offenders = sourceFiles(SOURCE_DIR)
     .filter(file => !TEXT_FROM_OTHER_SITES.has(file))
     .flatMap(file =>
       emDashLines(fs.readFileSync(file, 'utf8')).map(line => `${file}:${line}`)

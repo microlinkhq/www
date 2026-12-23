@@ -3,12 +3,12 @@ import styled from 'styled-components'
 import { Check, Copy, ExternalLink } from 'lucide-react'
 import { theme } from 'theme'
 import { fadeInDown } from 'components/keyframes'
+import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import { copyText } from 'helpers/copy-text'
 import { trackEvent } from 'helpers/gtag'
 import { ActionsSlot, HeaderAction } from './chrome'
 import { keepAddressFocused } from './keep-input-focused'
 import { tabCopy } from './tab-copy-text'
-import { useCopiedFlag } from './use-copied-flag'
 import { useSnippetLanguage } from './use-snippet-language'
 
 const ACTION_ICON_SIZE = 16

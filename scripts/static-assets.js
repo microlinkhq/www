@@ -31,13 +31,12 @@ const optimo = require('optimo')
 const path = require('path')
 
 const git = require('../src/helpers/git')
+const { parseFrontmatter } = require('./frontmatter')
 
 const red = str => styleText('red', str)
 
-// Track all downloaded assets for git staging
 const downloadedAssets = new Set()
 
-// Cache URL -> local path mappings for deduplication
 const urlToLocalPath = new Map()
 
 const isHttpUrl = input => /^https?:\/\//.test(input)
@@ -132,7 +131,6 @@ const processFrontmatterImage = async (data, imagesFolder) => {
   if (data.image && isHttpUrl(data.image)) {
     const url = data.image
 
-    // Check if this URL was already processed (deduplication)
     if (urlToLocalPath.has(url)) {
       console.log(`Reusing cached image for frontmatter: ${url}`)
       data.image = urlToLocalPath.get(url)
@@ -265,38 +263,8 @@ const countExternalImageCandidates = content => {
   return markdownImageUrls(prose).length + jsxImageUrls(prose).length
 }
 
-const parseFrontmatter = fileContent => {
-  const frontmatterRegex = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/
-  const match = fileContent.match(frontmatterRegex)
-
-  if (!match) {
-    return { data: {}, content: fileContent }
-  }
-
-  const frontmatter = match[1]
-  const content = match[2]
-  const data = {}
-
-  // Simple YAML parsing for common fields
-  const lines = frontmatter.split('\n')
-  for (const line of lines) {
-    const keyValue = line.match(/^(\w+):\s*['"]?([^'"]+)['"]?$/)
-    if (keyValue) {
-      data[keyValue[1]] = keyValue[2].replace(/^['"]|['"]$/g, '')
-    }
-  }
-
-  return { data, content, frontmatter }
-}
-
 const stringifyFrontmatter = (data, content) => {
-  const lines = Object.entries(data).map(([key, value]) => {
-    // Keep quotes for values that had them or contain special chars
-    if (value.includes(':') || value.includes('#') || value.startsWith('/')) {
-      return `${key}: '${value}'`
-    }
-    return `${key}: '${value}'`
-  })
+  const lines = Object.entries(data).map(([key, value]) => `${key}: '${value}'`)
 
   return `---\n${lines.join('\n')}\n---\n${content}`
 }
@@ -371,7 +339,6 @@ const main = async () => {
     }
   }
 
-  // Stage all downloaded assets with git
   await gitAddAssets()
 
   console.log('\n✓ Migration complete!')

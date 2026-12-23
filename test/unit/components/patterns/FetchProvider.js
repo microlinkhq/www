@@ -134,6 +134,16 @@ describe('FetchProvider requests', () => {
     expect(globalThis.__request).toHaveBeenCalledTimes(1)
     expect(globalThis.__request.mock.calls[0][0]).toBe('https://stripe.com')
   })
+
+  test.each([
+    ['a list', ['stripe.com', 'vercel.com']],
+    ['an object', { a: 'stripe.com' }],
+    ['a word', 'stripe']
+  ])('does not fetch when the query url is %s', async (_, url) => {
+    globalThis.__query.value = { url }
+    await mount()
+    expect(globalThis.__request).not.toHaveBeenCalled()
+  })
 })
 
 describe('FetchProvider cache', () => {
@@ -161,6 +171,13 @@ describe('FetchProvider cache', () => {
     await page.unmount()
     vi.unstubAllGlobals()
     delete globalThis.__query
+  })
+
+  test('refuses to submit a list of urls', async () => {
+    const { network, state } = await mountProvider()
+    await act(async () => state().doFetch(['https://stripe.com']))
+    expect(network).not.toHaveBeenCalled()
+    expect(state().status).toBe('initial')
   })
 
   test('a known URL is served from the cache', async () => {

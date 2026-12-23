@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React from 'react'
 import { Check as CheckIcon, Copy as CopyIcon } from 'lucide-react'
 import styled from 'styled-components'
 
@@ -11,6 +11,7 @@ import ArrowLink from 'components/patterns/ArrowLink'
 import { HOME_CONTENT_WIDTH } from 'components/pages/home/catalog'
 import { INSTALL_SNIPPET } from 'components/pages/cli/shared'
 import { trackEvent } from 'helpers/gtag'
+import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import {
   colors,
   theme,
@@ -137,10 +138,7 @@ const DeviceWell = styled(Box)`
 `
 
 const CliBanner = () => {
-  const [copied, setCopied] = useState(false)
-  const copiedTimer = useRef(null)
-
-  useEffect(() => () => clearTimeout(copiedTimer.current), [])
+  const [copied, markCopied] = useCopiedFlag()
 
   const copyInstall = () => {
     if (typeof navigator === 'undefined' || !navigator.clipboard) return
@@ -148,9 +146,7 @@ const CliBanner = () => {
       .writeText(INSTALL_SNIPPET)
       .then(() => {
         trackEvent('Home CLI Banner', { action: 'copy' })
-        setCopied(true)
-        clearTimeout(copiedTimer.current)
-        copiedTimer.current = setTimeout(() => setCopied(false), 1500)
+        markCopied()
       })
       .catch(() => {})
   }

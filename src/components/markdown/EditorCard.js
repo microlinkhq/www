@@ -1,6 +1,6 @@
 import React from 'react'
-import { editorTemplateHref } from 'components/pages/editor/shared'
-import { FunctionExampleCard } from 'components/pages/function/examples-grid'
+import { editorTemplateHref } from 'helpers/editor-template-href'
+import { FunctionExampleCard } from 'components/patterns/FunctionExampleCard'
 import { withContainer } from 'helpers/hoc/with-container'
 
 export const EditorCard = withContainer(({ template, title, code }) => (

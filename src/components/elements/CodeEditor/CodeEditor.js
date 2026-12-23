@@ -140,14 +140,13 @@ export const wrapLinesWithHighlight = (highlightedHtml, highlightLines) => {
   const lines = highlightedHtml.split('\n')
 
   if (!highlightLines) {
-    // No highlighting, but still wrap each line for consistent spacing
     return lines
       .map((line, index) => `<span class="code-line">${line}</span>`)
       .join('\n')
   }
 
   const [start, end] = highlightLines
-  const highlightStart = start - 1 // Convert to 0-based index
+  const highlightStart = start - 1
   const highlightEnd = end ? end - 1 : highlightStart
 
   return lines
