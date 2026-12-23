@@ -15,8 +15,6 @@
  * embed-url tool renders byte-identical output.
  */
 
-/* ─── Constants ────────────────────────────────────────── */
-
 export const FONT_FAMILIES = {
   sans: "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif",
   serif: "'Georgia','Times New Roman',serif",
@@ -482,11 +480,6 @@ export const isSameConfig = (a, b) => {
   }
 }
 
-/**
- * Derive the card `variant` from the builder's two-axis layout model
- * (size preset + image position). Used by the builder UI; embed-url sets
- * `variant` directly.
- */
 export const deriveVariant = ({ size, imagePosition }) => {
   if (size === 'small') return 'small'
   if (imagePosition === 'top') return 'large'

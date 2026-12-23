@@ -29,7 +29,6 @@ import { Table, Thead, Tbody, Tr, Th, Td } from './Table'
 
 const { Container, CONTAINER_SPACE } = withContainer
 
-// Utility to calculate responsive heading style based on level
 const getHeadingStyle = (level = 1) => {
   const scale = 0.75
   const baseDesktop = toRaw(fontSizes[4]) * scale
@@ -46,12 +45,11 @@ const getHeadingStyle = (level = 1) => {
 
   let fontSizeArr
   if (level === 6) {
-    fontSizeArr = headingSizes[4] // h5
+    fontSizeArr = headingSizes[4]
   } else {
     fontSizeArr = headingSizes[level - 1]
   }
 
-  // Ensure font size is not less than fontSizes[1]
   const minPx = toRaw(fontSizes[1])
   fontSizeArr = fontSizeArr.map(size => {
     let px = toRaw(size)
