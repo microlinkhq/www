@@ -9,8 +9,18 @@ const read = file => fs.readFileSync(path.join(SOURCE_DIRECTORY, file), 'utf8')
 const hrefsIn = source =>
   Array.from(source.matchAll(/'(\/tools\/[^']+)'/g), ([, href]) => href)
 
-const NAMED_TOOLS =
-  /TOOL_HREFS = \[[^\]]*\]|findTool\('[^']+'\)|<ToolCard href='[^']+'/g
+const NAMED_TOOLS = new RegExp(
+  [
+    /TOOL_HREFS = \[[^\]]*\]/,
+    /toolHrefs=\{\[[^\]]*\]/,
+    /findTool\('[^']+'\)/,
+    /<ToolCard href='[^']+'/,
+    /cta: \{[^{}]*href: '[^']+'/
+  ]
+    .map(({ source }) => source)
+    .join('|'),
+  'g'
+)
 
 const requested = fs
   .readdirSync(SOURCE_DIRECTORY, { recursive: true })
@@ -25,6 +35,11 @@ const catalog = read('components/patterns/Tools/toolCatalog.js')
 
 test('pages name tools to feature', () => {
   expect(requested.length).toBeGreaterThan(0)
+})
+
+test('language pages name the tool they feature', () => {
+  const files = requested.map(([, file]) => file)
+  expect(files.filter(file => file.includes('lang/config/'))).not.toEqual([])
 })
 
 test.each(requested)('%s, featured by %s, is in the catalog', href => {
