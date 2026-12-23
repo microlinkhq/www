@@ -21,6 +21,11 @@ const MARKDOWN = 'A paragraph only the answer has.'
 describe('URL to markdown tool', () => {
   let page
 
+  const resultPanes = () =>
+    page
+      .all(node => node.nodeName === 'PRE' && node.textContent === MARKDOWN)
+      .map(node => node.textContent)
+
   beforeEach(() => {
     storage.clear()
     vi.stubGlobal(
@@ -39,9 +44,9 @@ describe('URL to markdown tool', () => {
 
   test('shows the markdown of the converted page', async () => {
     page = await mountToolPage(MarkdownPage)
-    expect(page.text()).not.toContain(MARKDOWN)
+    expect(resultPanes()).toEqual([])
     await page.type(page.byId('md-url'), 'https://example.com')
     await page.click(page.button('Convert'))
-    expect(page.text()).toContain(MARKDOWN)
+    expect(resultPanes()).toEqual([MARKDOWN])
   })
 })
