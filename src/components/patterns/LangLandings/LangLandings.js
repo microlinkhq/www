@@ -5,9 +5,10 @@ import Flex from 'components/elements/Flex'
 import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 
-export const LangLandingsNav = ({ langs, current, label, accent }) => {
-  const siblings = langs.filter(item => item.lang !== current)
-  if (siblings.length === 0) return null
+import { LANGUAGES } from './languages'
+
+export const LangLandingsNav = ({ path, current, label, accent }) => {
+  const siblings = LANGUAGES.filter(({ lang }) => lang !== current)
 
   return (
     <Flex
@@ -26,7 +27,7 @@ export const LangLandingsNav = ({ langs, current, label, accent }) => {
       <Text as='span' css={theme({ fontSize: 'inherit' })}>
         {`${label}:`}
       </Text>
-      {siblings.map(({ lang, label: langLabel, href }, index) => (
+      {siblings.map(({ lang, label: langLabel }, index) => (
         <Flex key={lang} css={theme({ alignItems: 'center', gap: 2 })}>
           {index > 0 && (
             <Text
@@ -41,7 +42,7 @@ export const LangLandingsNav = ({ langs, current, label, accent }) => {
               ·
             </Text>
           )}
-          <Link href={href} style={{ color: accent }}>
+          <Link href={`${path}/${lang}`} style={{ color: accent }}>
             {langLabel}
           </Link>
         </Flex>
@@ -49,5 +50,3 @@ export const LangLandingsNav = ({ langs, current, label, accent }) => {
     </Flex>
   )
 }
-
-export default LangLandingsNav

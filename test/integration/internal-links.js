@@ -25,7 +25,7 @@ const MARKDOWN_LINK = new RegExp(
   'gm'
 )
 const JSX_LINK = new RegExp(
-  String.raw`\bhref(?:=|: )'${SITE_ORIGIN}(\/(?!\/)[^']*)'|\[[^\]\n]*\]\(${SITE_ORIGIN}(\/(?!\/)[^)\s]*)\)`,
+  String.raw`\b(?:href(?:=|: )|docsHref: |DOCS_HREF = )'${SITE_ORIGIN}(\/(?!\/)[^']*)'|\[[^\]\n]*\]\(${SITE_ORIGIN}(\/(?!\/)[^)\s]*)\)`,
   'g'
 )
 const PATH_SUFFIX = /[?#].*$/
@@ -270,6 +270,14 @@ test('protocol-relative URLs are not site links', () => {
       ].join('\n')
     )
   ).toEqual(['/pricing', '/pricing'])
+  expect(
+    linksOf(
+      JSX_LINK,
+      ["docsHref: '/docs/guides/pdf'", "const DOCS_HREF = '/docs/api'"].join(
+        '\n'
+      )
+    )
+  ).toEqual(['/docs/guides/pdf', '/docs/api'])
 })
 
 test('conditional redirects stay off the unconditional list', () => {
