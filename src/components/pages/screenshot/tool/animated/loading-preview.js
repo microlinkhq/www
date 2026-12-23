@@ -11,7 +11,7 @@ import {
   FadeIn,
   SkeletonPulse,
   ViewportCard
-} from 'components/patterns/Tools/preview-display-states'
+} from 'components/patterns/Tools/preview-primitives'
 
 export const LoadingPreview = ({
   videoUrl,

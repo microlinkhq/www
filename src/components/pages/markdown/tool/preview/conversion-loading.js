@@ -8,7 +8,7 @@ import Text from 'components/elements/Text'
 
 import { Pencil } from 'components/icons/PencilLine'
 
-import { FadeIn } from 'components/patterns/Tools/preview-display-states'
+import { FadeIn } from 'components/patterns/Tools/preview-primitives'
 
 const pencilSpin = keyframes`
   0% { transform: rotate(0deg); }

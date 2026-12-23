@@ -5,7 +5,12 @@ import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import Caption from 'components/patterns/Caption/Caption'
 
-export const ToolHero = ({ title, caption }) => (
+export const ToolHero = ({
+  title,
+  caption,
+  titleMaxWidth = layout.large,
+  captionMaxWidth = layout.large
+}) => (
   <Flex
     as='section'
     id='hero'
@@ -16,10 +21,14 @@ export const ToolHero = ({ title, caption }) => (
       pb: SECTION_VERTICAL_SPACING
     })}
   >
-    <Heading css={theme({ px: 3, maxWidth: layout.large })}>{title}</Heading>
+    <Heading css={theme({ px: 3, maxWidth: titleMaxWidth })}>{title}</Heading>
     <Caption
       forwardedAs='h2'
-      css={theme({ pt: [2, 2, 3, 3], px: 3, maxWidth: layout.large })}
+      css={theme({
+        pt: [2, 2, 3, 3],
+        px: 3,
+        maxWidth: captionMaxWidth
+      })}
     >
       {caption}
     </Caption>

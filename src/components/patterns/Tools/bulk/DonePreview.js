@@ -4,7 +4,7 @@ import React from 'react'
 import { Button } from 'components/elements/Button/Button'
 import Flex from 'components/elements/Flex'
 
-import { FadeIn } from 'components/patterns/Tools/preview-display-states'
+import { FadeIn } from 'components/patterns/Tools/preview-primitives'
 
 export const DonePreview = ({
   overflowY,

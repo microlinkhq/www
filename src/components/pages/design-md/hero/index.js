@@ -5,9 +5,6 @@ import prependHttp from 'prepend-http'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
-import Text from 'components/elements/Text'
-import { Button } from 'components/elements/Button/Button'
-import Input, { URL_FIELD_WIDTH } from 'components/elements/Input/Input'
 import InputIcon from 'components/elements/Input/InputIcon'
 import Caption from 'components/patterns/Caption/Caption'
 import { trackEvent } from 'helpers/gtag'
@@ -16,6 +13,7 @@ import { unavatarDomainUrl } from 'helpers/unavatar'
 import { Results } from 'components/pages/design-md/results'
 import exampleLight from 'components/pages/design-md/example/light.json'
 import exampleDark from 'components/pages/design-md/example/dark.json'
+import { UrlForm } from 'components/patterns/Tools/UrlForm'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { ToolHighlights } from 'components/patterns/Tools/ToolHighlights'
 import { ToolExamples } from 'components/patterns/Tools/ToolExamples'
@@ -124,117 +122,50 @@ export const Hero = () => {
 
         <ToolHighlights items={HIGHLIGHTS} />
 
-        <Flex
-          css={theme({
-            justifyContent: 'center',
-            alignItems: 'center',
-            width: '100%',
-            minWidth: 0
-          })}
+        <UrlForm
+          id='design-md-url'
+          label='Domain'
+          example='stripe.com'
+          icon={
+            <InputIcon.Microlink
+              url={trimmedInput ? prependHttp(trimmedInput) : undefined}
+            />
+          }
+          buttonLabel='Generate'
+          isLoading={isLoading}
+          error={inputError}
+          onSubmit={handleSubmit}
+          value={inputUrl}
+          onBlur={handleBlur}
+          onKeyDown={handleKeyDown}
+          onChange={event => {
+            setInputError('')
+            setInputUrl(event.target.value)
+          }}
         >
           <Flex
-            as='form'
             css={theme({
-              mt: [2, 2, 3, 3],
-              pt: [3, 3, 4, 4],
-              pb: 2,
-              mx: [0, 0, 'auto', 'auto'],
-              width: ['100%', 'auto'],
-              maxWidth: '100%',
+              mt: [3, 3, 0, 0],
+              ml: [0, 2, 2, 2],
+              alignSelf: ['center', 'center', 'stretch', 'stretch'],
+              height: [CONTROL_HEIGHT, CONTROL_HEIGHT, 'auto', 'auto'],
               justifyContent: 'center',
-              flexDirection: ['column', 'column', 'row', 'row']
+              '& > [role=radiogroup]': { height: '100%' },
+              '& [role=radio]': {
+                height: '100%',
+                display: 'flex',
+                alignItems: 'center'
+              }
             })}
-            onSubmit={handleSubmit}
           >
-            <Box css={theme({ width: ['100%', 'auto'] })}>
-              <Input
-                id='design-md-url'
-                autoFocus
-                labelCss={{
-                  width: [
-                    '100%',
-                    URL_FIELD_WIDTH,
-                    URL_FIELD_WIDTH,
-                    URL_FIELD_WIDTH
-                  ]
-                }}
-                css={theme({
-                  fontSize: 2,
-                  width: '100%'
-                })}
-                iconComponent={
-                  <InputIcon.Microlink
-                    url={trimmedInput ? prependHttp(trimmedInput) : undefined}
-                  />
-                }
-                aria-invalid={Boolean(inputError)}
-                label='Domain'
-                autoCapitalize='none'
-                autoComplete='url'
-                autoCorrect='off'
-                inputMode='url'
-                name='url'
-                example='stripe.com'
-                spellCheck={false}
-                type='text'
-                value={inputUrl}
-                onBlur={handleBlur}
-                onKeyDown={handleKeyDown}
-                onChange={event => {
-                  setInputError('')
-                  setInputUrl(event.target.value)
-                }}
-              />
-            </Box>
-            <Flex
-              css={theme({
-                mt: [3, 3, 0, 0],
-                ml: [0, 2, 2, 2],
-                alignSelf: ['center', 'center', 'stretch', 'stretch'],
-                height: [CONTROL_HEIGHT, CONTROL_HEIGHT, 'auto', 'auto'],
-                justifyContent: 'center',
-                '& > [role=radiogroup]': { height: '100%' },
-                '& [role=radio]': {
-                  height: '100%',
-                  display: 'flex',
-                  alignItems: 'center'
-                }
-              })}
-            >
-              <SegmentedControl
-                name='Color scheme'
-                options={COLOR_SCHEMES}
-                value={colorScheme}
-                onChange={changeColorScheme}
-              />
-            </Flex>
-            <Button
-              type='submit'
-              css={theme({
-                mt: [3, 3, 0, 0],
-                ml: [0, 2, 2, 2],
-                width: ['100%', 'auto']
-              })}
-              loading={isLoading}
-            >
-              Generate
-            </Button>
+            <SegmentedControl
+              name='Color scheme'
+              options={COLOR_SCHEMES}
+              value={colorScheme}
+              onChange={changeColorScheme}
+            />
           </Flex>
-        </Flex>
-
-        {inputError && (
-          <Text
-            as='p'
-            css={theme({
-              mt: 1,
-              color: 'red8',
-              fontSize: 1,
-              textAlign: 'center'
-            })}
-          >
-            {inputError}
-          </Text>
-        )}
+        </UrlForm>
 
         <ToolExamples
           examples={EXAMPLES}

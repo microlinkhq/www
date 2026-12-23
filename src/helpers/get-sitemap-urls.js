@@ -1,5 +1,5 @@
 import microlink from './microlink'
-import { mqlCode, sdkCall } from './mql-code'
+import { sdkCall } from './mql-code'
 
 export const FREE_FUNCTION_CODE_LIMIT = 1024
 
@@ -31,11 +31,6 @@ export const fetchSitemapUrls = async siteUrl => {
 
   return Array.isArray(value) ? value : []
 }
-
-export const sitemapSdkSnippet = siteUrl =>
-  mqlCode(siteUrl, {
-    function: getSitemapUrls
-  }).JavaScript
 
 export const sitemapCardCode = siteUrl =>
   sdkCall(siteUrl, {

@@ -11,14 +11,7 @@ import Meta from 'components/elements/Meta/Meta'
 import Caption from 'components/patterns/Caption/Caption'
 import Layout from 'components/patterns/Layout'
 import CategorySection from 'components/patterns/Tools/CategorySection'
-import { TOOLS } from 'components/patterns/Tools/toolCatalog'
-
-const ITEM_LIST = TOOLS.flatMap(section =>
-  section.tools.map(tool => ({
-    url: `https://microlink.io${tool.href}`,
-    name: tool.title
-  }))
-)
+import { TOOLS, toolListItems } from 'components/patterns/Tools/toolCatalog'
 
 export const Head = () => (
   <Meta
@@ -36,12 +29,7 @@ export const Head = () => (
         url: 'https://microlink.io/free-tools',
         mainEntity: {
           '@type': 'ItemList',
-          itemListElement: ITEM_LIST.map((item, index) => ({
-            '@type': 'ListItem',
-            position: index + 1,
-            url: item.url,
-            name: item.name
-          }))
+          itemListElement: toolListItems()
         },
         offers: {
           '@type': 'Offer',

@@ -4,14 +4,10 @@ import { Camera, Download, Settings, Smartphone } from 'lucide-react'
 import styled from 'styled-components'
 
 import Box from 'components/elements/Box'
-import Caps from 'components/elements/Caps'
-import Container from 'components/elements/Container'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
-import Subhead from 'components/elements/Subhead'
-import Text from 'components/elements/Text'
 
-import Caption from 'components/patterns/Caption/Caption'
+import { UseCases as MarketingUseCases } from 'components/patterns/Tools/marketing/use-cases'
 import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import {
   ScreenshotExtensionBanner,
@@ -397,64 +393,13 @@ const USE_CASES = [
 ]
 
 const UseCases = () => (
-  <Container
-    as='section'
-    id='use-cases'
-    css={theme({
-      alignItems: 'center',
-      maxWidth: [layout.normal, layout.normal, layout.large, layout.large],
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead variant='gradient'>
-      Who uses a mobile website screenshot generator?
-    </Subhead>
-    <Caption
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: [1, 1, 3, 3],
-        maxWidth: layout.large
-      })}
-    >
-      From design reviews to automated testing, website screenshots power
-      workflows across every team.
-    </Caption>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [4, 4, 5, 5],
-        width: '100%'
-      })}
-    >
-      {USE_CASES.map(({ title, content }) => (
-        <Box
-          key={title}
-          css={theme({
-            p: 4,
-            border: 1,
-            borderColor: 'black10',
-            borderRadius: 3,
-            bg: 'white'
-          })}
-        >
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 3, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Text
-            css={theme({
-              fontSize: 1,
-              color: 'black60',
-              lineHeight: 2
-            })}
-          >
-            {content}
-          </Text>
-        </Box>
-      ))}
-    </Box>
-  </Container>
+  <MarketingUseCases
+    title='Who uses a mobile website screenshot generator?'
+    caption='From design reviews to automated testing, website screenshots power workflows across every team.'
+    captionMaxWidth={layout.large}
+    captionPx={[1, 1, 3, 3]}
+    useCases={USE_CASES}
+  />
 )
 
 const ProductInformation = () => (

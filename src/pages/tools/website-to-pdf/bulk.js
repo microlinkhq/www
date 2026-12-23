@@ -12,20 +12,17 @@ import styled from 'styled-components'
 
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
-import Heading from 'components/elements/Heading'
 import { useFocusOnMount } from 'components/hook/use-focus-on-mount'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Subhead from 'components/elements/Subhead'
 
-import Caption from 'components/patterns/Caption/Caption'
-import ChromeExtensionBanner, {
-  PDF_EXTENSION_URL
-} from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
+import { ToolHero } from 'components/patterns/Tools/marketing/hero'
+import ChromeExtensionBanner from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
+import { PDF_EXTENSION } from 'components/patterns/ExtensionStory/store-listings'
 import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
-import Tooltip from 'components/patterns/Tooltip/Tooltip'
 
 import { useClipboard } from 'components/hook/use-clipboard'
 import { useForcedError } from 'components/hook/use-forced-error'
@@ -66,7 +63,6 @@ import {
   PanelRibbonLayout
 } from 'components/patterns/Tools/layout'
 import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
-import { downloadFile } from 'components/patterns/Tools/preview-display-states'
 import { SettingsSection } from 'components/patterns/Tools/settings'
 import { AdvancedOptions } from 'components/pages/pdf/tool/advanced-options'
 import { OptionsGroup } from 'components/pages/pdf/tool/options-group'
@@ -449,41 +445,19 @@ const BulkPreview = ({
 }) => {
   const forcedError = useForcedError(null)
   const [ClipboardComponent, toClipboard] = useClipboard()
-  const [copied, setCopied] = useState(false)
-  const [downloaded, setDownloaded] = useState(false)
 
   const successCount = bulkResults.filter(r => r.success).length
   const failedResults = bulkResults.filter(r => !r.success)
   const hasRateLimit = failedResults.some(r => isRateLimited(r.error?.code))
-
-  const handleDownload = e => {
-    e.preventDefault()
-    downloadFile(
-      previewPdf.url,
-      `${PDF_BULK_CAPTURE.getFileName(previewPdf.sourceUrl)}.pdf`
-    )
-    setDownloaded(true)
-    setTimeout(() => setDownloaded(false), 1500)
-  }
-
-  const handleCopy = () => {
-    toClipboard({
-      copy: previewPdf.url,
-      text: Tooltip.TEXT.COPIED('URL')
-    })
-    setCopied(true)
-    setTimeout(() => setCopied(false), 1500)
-  }
 
   if (previewPdf) {
     return (
       <PreviewCanvas>
         <PdfPreview
           previewPdf={previewPdf}
-          copied={copied}
-          downloaded={downloaded}
-          handleCopy={handleCopy}
-          handleDownload={handleDownload}
+          getFileName={() =>
+            `${PDF_BULK_CAPTURE.getFileName(previewPdf.sourceUrl)}.pdf`}
+          toClipboard={toClipboard}
           ClipboardComponent={ClipboardComponent}
         />
       </PreviewCanvas>
@@ -611,36 +585,12 @@ const PdfBatchTool = () => {
 }
 
 const Hero = () => (
-  <Flex
-    as='section'
-    id='hero'
-    css={theme({
-      flexDirection: 'column',
-      alignItems: 'center',
-      pt: [1],
-      pb: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Heading
-      css={theme({
-        px: [3, 3],
-        maxWidth: [layout.large, layout.large, '100%', '100%']
-      })}
-    >
-      Bulk convert multiple URLs to PDF
-    </Heading>
-    <Caption
-      forwardedAs='h2'
-      css={theme({
-        pt: [2, 2, 3, 3],
-        px: 3,
-        maxWidth: '100%'
-      })}
-    >
-      Paste up to 25 URLs to batch convert them to PDF, and download every file
-      in one ZIP.
-    </Caption>
-  </Flex>
+  <ToolHero
+    title='Bulk convert multiple URLs to PDF'
+    caption='Paste up to 25 URLs to batch convert them to PDF, and download every file in one ZIP.'
+    titleMaxWidth={[layout.large, layout.large, '100%', '100%']}
+    captionMaxWidth='100%'
+  />
 )
 
 const HowItWorks = () => (
@@ -786,7 +736,7 @@ const ProductInformation = () => (
           <>
             <div>
               Yes. The{' '}
-              <Link rel='nofollow' href={PDF_EXTENSION_URL}>
+              <Link rel='nofollow' href={PDF_EXTENSION.storeUrl}>
                 Microlink Website to PDF
               </Link>{' '}
               Chrome extension runs this bulk converter from your browser&apos;s
