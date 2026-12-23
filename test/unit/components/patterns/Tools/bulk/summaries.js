@@ -2,6 +2,7 @@ import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
 import { PartialDownload } from '../../../../../../src/components/patterns/Tools/bulk/FailureSummary'
+import { HistoryPanel } from '../../../../../../src/components/patterns/Tools/bulk/HistoryPanel'
 import { SuccessSummary } from '../../../../../../src/components/patterns/Tools/bulk/SuccessSummary'
 import { renderMarkup } from '../../../../../utils/render-markup'
 import { renderStyles, rulesOf } from '../../../../../utils/render-styles'
@@ -85,5 +86,24 @@ describe('PartialDownload', () => {
     const markup = render({ zipError: 'ZIP failed' })
     expect(markup).toContain('role="alert"')
     expect(markup).toContain('ZIP failed')
+    expect(markup).toContain('Download ZIP (2 PDFs)')
+  })
+
+  test('keeps the failure announced while the ZIP is retried', () => {
+    expect(render({ zipError: 'ZIP failed', isZipping: true })).toContain(
+      'role="alert"'
+    )
+  })
+})
+
+describe('HistoryPanel', () => {
+  test('keeps the entries under a failed ZIP', () => {
+    const markup = renderMarkup(
+      <HistoryPanel title='History' entriesCount={1} zipError='ZIP failed'>
+        <span>saved entry</span>
+      </HistoryPanel>
+    )
+    expect(markup).toContain('role="alert"')
+    expect(markup).toContain('saved entry')
   })
 })
