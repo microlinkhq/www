@@ -13,7 +13,7 @@ import { EXAMPLE_DESCRIPTION_STYLE, EXAMPLE_TITLE_STYLE } from './styles'
 import useScrollCues from './use-scroll-cues'
 import useTabsHeight from './use-tabs-height'
 import { useIsDesktop } from 'components/hook/use-is-desktop'
-import ExampleSelect from './examples-select'
+import ExamplesSelect from './examples-select'
 
 const PANEL_HEIGHT = CodeEditor.height.map(value =>
   value === '100%' ? '360px' : value
@@ -129,7 +129,7 @@ const ExamplesSwitcher = ({
         alignItems: ['start', 'start', 'stretch', 'stretch']
       })}
     >
-      <ExampleSelect
+      <ExamplesSelect
         label='Choose an example'
         withDescription
         panels={panels}

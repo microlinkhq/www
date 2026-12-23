@@ -11,6 +11,7 @@ import { useHealthcheck } from 'components/hook/use-healthcheck'
 import { trimMs } from 'helpers/trim-ms'
 
 import Timings from './Timings'
+import { UPTIME_SLA } from 'helpers/pro-plans'
 
 const STAT_VALUE_FONT_SIZE = ['20px', '26px', '32px', '32px']
 
@@ -103,7 +104,7 @@ export const LiveTimings = ({
         timingUrl={timingUrl}
         timingHistory={timingHistory}
       />
-      <Stat value='99.9' unit='%' label='SLA on paid plans' />
+      <Stat value={UPTIME_SLA} unit='%' label='SLA on paid plans' />
     </Flex>
   )
 

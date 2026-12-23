@@ -10,6 +10,7 @@ import { useHealthcheck } from 'components/hook/use-healthcheck'
 import { trimMs } from 'helpers/trim-ms'
 import { Caption, Subhead } from './shared'
 import { progressiveBand } from 'helpers/progressive-band'
+import { UPTIME_SLA } from 'helpers/pro-plans'
 
 const STAT_VALUE_FONT_SIZE = ['20px', '26px', '32px', '32px']
 
@@ -106,7 +107,7 @@ export const Timings = ({ timingMs, timingUrl, timingHistory }) => {
             fontWeight: 'bold'
           })}
         >
-          99.9
+          {UPTIME_SLA}
           <Caption
             forwardedAs='div'
             css={theme({

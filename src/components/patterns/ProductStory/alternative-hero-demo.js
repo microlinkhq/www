@@ -7,12 +7,13 @@ import Terminal from 'components/elements/Terminal/Terminal'
 import Text from 'components/elements/Text'
 
 const HeroCodeLink = styled('a')`
-  ${theme({
-    color: 'link',
-    fontFamily: 'mono',
-    whiteSpace: 'nowrap'
-  })}
-  ${({ $fontSize }) => theme({ fontSize: $fontSize })}
+  ${({ $fontSize }) =>
+    theme({
+      color: 'link',
+      fontFamily: 'mono',
+      whiteSpace: 'nowrap',
+      fontSize: $fontSize
+    })}
   text-decoration: underline;
   text-underline-offset: 2px;
 

@@ -64,5 +64,6 @@ describe('UseCaseSwitcher', () => {
     const [select] = html.match(/<select\b.*?<\/select>/)
     expect(select).toContain('aria-label="Choose a use case"')
     expect(select.match(/<option\b/g)).toHaveLength(PANELS.length)
+    expect(html).not.toContain('aria-live="polite"')
   })
 })

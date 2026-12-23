@@ -3,8 +3,16 @@ import { expect, test } from 'vitest'
 
 import { UPTIME_SLA } from '../../src/helpers/pro-plans'
 
-const COMPETITOR_UPTIMES = ['99.95', '99.99']
-const UPTIME_FIGURE = /(?<![\d.])9\d\.\d+(?![\d.]|px)/g
+const COMPETITOR_CLAIMS = [
+  'src/components/pages/docraptor/shared.js: 99.99',
+  'src/components/pages/screenshotmachine/shared.js: 99.99',
+  'src/components/pages/screenshotmachine/shared.js: 99.99',
+  'src/components/pages/serpapi/shared.js: 99.95',
+  'src/components/pages/serpapi/shared.js: 99.95',
+  'src/content/blog/best-screenshot-apis.md: 99.99'
+]
+const UPTIME_FIGURE = /(?<![\d.])9\d\.\d+(?!\d|\.\d|px)/g
+const TYPED_TILE = /^\s*9\d\.\d+%?\s*$|\bvalue[=:]\s*['"{]+9\d\.\d+/m
 const UPTIME_WORDS = /\bSLA\b|\buptime\b/i
 const CONTEXT_CHARS = 120
 
@@ -17,15 +25,14 @@ const uptimeFiguresOf = file => {
       Math.max(0, index - CONTEXT_CHARS),
       index + CONTEXT_CHARS
     )
-  })).filter(
-    ({ figure, context }) =>
-      UPTIME_WORDS.test(context) && !COMPETITOR_UPTIMES.includes(figure)
-  )
+  })).filter(({ context }) => UPTIME_WORDS.test(context))
 }
 
-const claims = globSync('src/**/*.{js,json,md}', {
+const sources = globSync('src/**/*.{js,json,md}', {
   exclude: ['src/components/pages/editor/monaco-dts.js']
-}).flatMap(uptimeFiguresOf)
+})
+
+const claims = sources.flatMap(uptimeFiguresOf)
 
 test('every typed Microlink uptime figure matches the plan promise', () => {
   expect(claims.length).toBeGreaterThan(0)
@@ -33,5 +40,15 @@ test('every typed Microlink uptime figure matches the plan promise', () => {
     claims
       .filter(({ figure }) => figure !== UPTIME_SLA)
       .map(({ file, figure }) => `${file}: ${figure}`)
+      .sort()
+  ).toEqual(COMPETITOR_CLAIMS)
+})
+
+test('no stat tile types the uptime figure', () => {
+  expect(
+    sources.filter(
+      file =>
+        file.endsWith('.js') && TYPED_TILE.test(readFileSync(file, 'utf8'))
+    )
   ).toEqual([])
 })

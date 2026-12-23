@@ -8,10 +8,36 @@ import {
   HeroFeatures,
   HeroQuickStart
 } from '../../../../../src/components/pages/cli/hero-aside'
+import { QuickStart } from '../../../../../src/components/pages/integrations/quick-start'
+import { colors } from '../../../../../src/theme'
 import { headingsOf } from '../../../../utils/headings'
 import { renderMarkup, textOf } from '../../../../utils/render-markup'
+import { renderStyles, styleOf } from '../../../../utils/render-styles'
 
 vi.mock('helpers/gtag', () => ({ trackEvent: vi.fn() }))
+
+vi.mock('components/elements/Box', async importOriginal => {
+  const { compileCssProp } = await import('../../../../utils/compile-css-prop')
+  return compileCssProp(await importOriginal())
+})
+
+const installBoxStyles = props => {
+  const rendered = renderStyles(
+    <QuickStart label='Install' ariaLabel='Install it' {...props}>
+      npm install
+    </QuickStart>
+  )
+  const [box] = rendered.html.match(/<div id="install"[^>]*>/)
+  const [editor] = rendered.html.match(/<div[^>]*aria-label="Install it"[^>]*>/)
+  const [label] = rendered.html.match(/<\w+[^>]*>(?=Install<)/)
+  return {
+    maxWidth: styleOf(box, rendered.css, 'max-width'),
+    paddingTop: styleOf(box, rendered.css, 'padding-top'),
+    paddingBottom: styleOf(box, rendered.css, 'padding-bottom'),
+    textAlign: styleOf(editor, rendered.css, 'text-align'),
+    labelColor: styleOf(label, rendered.css, 'color')
+  }
+}
 
 const titlesAt = (html, level) =>
   headingsOf(html)
@@ -37,11 +63,11 @@ describe('integration feature rows', () => {
 
   test.each([
     ['SDK', SdkHero, 'One import'],
-    ['CLI', HeroFeatures]
+    ['CLI', HeroFeatures, 'Every product']
   ])('%s features are h2 rows', (_, Component, first) => {
     const titles = titlesAt(renderMarkup(<Component />), 2)
     expect(titles).toHaveLength(4)
-    if (first) expect(titles[0]).toBe(first)
+    expect(titles[0]).toBe(first)
   })
 })
 
@@ -59,4 +85,24 @@ test.each([
   expect(html).toContain('id="install"')
   expect(textOf(html)).toContain(label)
   expect(html).toContain(`aria-label="${ariaLabel}"`)
+})
+
+test('a standalone install box is a narrow, spaced, left aligned column', () => {
+  expect(installBoxStyles({ standalone: true })).toEqual({
+    maxWidth: '480px',
+    paddingTop: '32px',
+    paddingBottom: '16px',
+    textAlign: 'left',
+    labelColor: colors.black50
+  })
+})
+
+test('an inline install box takes the width and spacing of its column', () => {
+  expect(installBoxStyles({ labelColor: 'black80' })).toEqual({
+    maxWidth: undefined,
+    paddingTop: undefined,
+    paddingBottom: undefined,
+    textAlign: undefined,
+    labelColor: colors.black80
+  })
 })

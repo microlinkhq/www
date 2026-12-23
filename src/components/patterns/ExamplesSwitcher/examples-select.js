@@ -65,7 +65,7 @@ const CHEVRON_STYLE = theme({
   pointerEvents: 'none'
 })
 
-const ExampleSelect = ({
+const ExamplesSelect = ({
   label,
   panels,
   activeIndex,
@@ -102,4 +102,4 @@ const ExampleSelect = ({
   </Box>
 )
 
-export default ExampleSelect
+export default ExamplesSelect

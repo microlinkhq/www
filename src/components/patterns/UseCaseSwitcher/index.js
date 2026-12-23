@@ -9,7 +9,7 @@ import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 
-import ExampleSelect from 'components/patterns/ExamplesSwitcher/examples-select'
+import ExamplesSelect from 'components/patterns/ExamplesSwitcher/examples-select'
 import { EXAMPLE_TITLE_STYLE } from 'components/patterns/ExamplesSwitcher/styles'
 
 const DESCRIPTION_LINES = 2
@@ -104,7 +104,7 @@ const UseCaseSwitcher = ({
         gap: [3, 3, 4, 4]
       })}
     >
-      <ExampleSelect
+      <ExamplesSelect
         label={selectLabel}
         panels={panels}
         activeIndex={activeIndex}
