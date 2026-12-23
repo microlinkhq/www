@@ -70,8 +70,6 @@ import {
 import { ViewportField } from 'components/pages/screenshot/tool/viewport/viewport-field'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
-/* ─── Constants ────────────────────────────────────────── */
-
 const SOLID_COLORS = [
   '#000000',
   '#FFFFFF',
@@ -196,8 +194,6 @@ const REASON_TO_USE = [
   }
 ]
 
-/* ─── Page-specific Styled Components ──────────────────── */
-
 const ColorSwatch = styled(Box).withConfig({
   shouldForwardProp: prop => !['isActive'].includes(prop)
 })`
@@ -272,8 +268,6 @@ const NativeColorPicker = styled.input.attrs({ type: 'color' })`
     min-width: 44px;
   }
 `
-
-/* ─── Color Picker Component ──────────────────────────── */
 
 const ColorPicker = ({ value, onChange, customHex, onCustomHexChange }) => {
   const hasCustomHex = customHex && customHex.length > 0
@@ -374,8 +368,6 @@ const ColorPicker = ({ value, onChange, customHex, onCustomHexChange }) => {
     </Box>
   )
 }
-
-/* ─── Options Panel ────────────────────────────────────── */
 
 const OptionsPanel = props => {
   const { options, setOptions } = props
@@ -536,8 +528,6 @@ const OptionsPanel = props => {
   )
 }
 
-/* ─── Main Tool Section ────────────────────────────────── */
-
 const ScreenshotTool = () => {
   const { panel, requested, preview, history } =
     useCaptureTool(STANDARD_CAPTURE)
@@ -560,16 +550,12 @@ const ScreenshotTool = () => {
   )
 }
 
-/* ─── Hero Section ─────────────────────────────────────── */
-
 const Hero = () => (
   <ToolHero
     title='Website screenshot generator'
     caption='Paste a URL and get a PNG or JPEG of the page, on desktop, tablet or mobile.'
   />
 )
-
-/* ─── How It Works ─────────────────────────────────────── */
 
 const HowItWorksSection = () => (
   <HowItWorks
@@ -581,8 +567,6 @@ const HowItWorksSection = () => (
     <ScreenshotExtensionBanner />
   </HowItWorks>
 )
-
-/* ─── Use Cases ───────────────────────────────────────── */
 
 const USE_CASES = [
   {
@@ -628,8 +612,6 @@ const USE_CASES = [
     }
   }
 ]
-
-/* ─── Product Information (FAQ) ────────────────────────── */
 
 const ProductInformation = () => (
   <Faq
@@ -723,8 +705,6 @@ const ProductInformation = () => (
   />
 )
 
-/* ─── Page Head (SEO) ──────────────────────────────────── */
-
 export const Head = () => (
   <Meta
     title='Website Screenshot Generator'
@@ -797,8 +777,6 @@ export const Head = () => (
     ]}
   />
 )
-
-/* ─── Page Component ───────────────────────────────────── */
 
 const WebsiteScreenshotPage = () => (
   <Layout>

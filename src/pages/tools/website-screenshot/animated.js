@@ -64,8 +64,6 @@ import { SettingsSection } from 'components/pages/screenshot/tool/settings'
 import { UseCases } from 'components/pages/screenshot/tool/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
-/* ─── Animated-specific layout extensions (min-height 550px) ─── */
-
 const AnimatedOptionsPanelOuter = styled(OptionsPanelOuter)`
   @media (min-width: ${LAYOUT_PIVOT}px) {
     min-height: 550px;
@@ -77,8 +75,6 @@ const AnimatedPreviewOuter = styled(PreviewOuter)`
     min-height: 550px;
   }
 `
-
-/* ─── Constants ────────────────────────────────────────── */
 
 const MAX_SCREENSHOT_PREVIEW_HEIGHT = 750
 
@@ -204,8 +200,6 @@ const REASON_TO_USE = [
   }
 ]
 
-/* ─── Options Panel ────────────────────────────────────── */
-
 const OptionsPanel = props => {
   const { options, setOptions } = props
 
@@ -296,8 +290,6 @@ const OptionsPanel = props => {
   )
 }
 
-/* ─── Preview Panel (video-based, differs from shared image PreviewDisplay) ─ */
-
 const PreviewDisplay = ({
   data,
   isLoading,
@@ -376,7 +368,6 @@ const PreviewDisplay = ({
   return (
     <PreviewCanvas ref={viewportCardRef}>
       <Choose>
-        {/* ── Loading / waiting for video ─── */}
         <Choose.When condition={showSkeleton}>
           <LoadingPreview
             key='loading'
@@ -389,7 +380,6 @@ const PreviewDisplay = ({
           />
         </Choose.When>
 
-        {/* ── Error state ────────────────────── */}
         <Choose.When condition={!!error}>
           <PreviewErrorState
             error={error}
@@ -398,7 +388,6 @@ const PreviewDisplay = ({
           />
         </Choose.When>
 
-        {/* ── Video result ──────────────── */}
         <Choose.When condition={!!videoUrl && videoPainted}>
           <ResultPreview
             key='result'
@@ -417,7 +406,6 @@ const PreviewDisplay = ({
           <ClipboardComponent />
         </Choose.When>
 
-        {/* ── Empty state ────────────────────── */}
         <Choose.Otherwise>
           <FadeIn
             key='empty'
@@ -442,8 +430,6 @@ const PreviewDisplay = ({
     </PreviewCanvas>
   )
 }
-
-/* ─── Main Tool Section ────────────────────────────────── */
 
 const getRecordingThumbnail = entry => entry.thumbnail || entry.previewImage
 
@@ -477,16 +463,12 @@ const AnimatedScreenshotTool = () => {
   )
 }
 
-/* ─── Hero Section ─────────────────────────────────────── */
-
 const Hero = () => (
   <ToolHero
     title='Animated screenshot'
     caption={`Record any web page as an MP4 video of up to ${MAX_DURATION_S} seconds.`}
   />
 )
-
-/* ─── Explanation ────────────────────────────────────── */
 
 const Explanation = () => (
   <ReasonsToUse
@@ -514,8 +496,6 @@ const Explanation = () => (
     </Caption>
   </ReasonsToUse>
 )
-
-/* ─── Use Cases ───────────────────────────────────────── */
 
 const USE_CASES = [
   {
@@ -561,8 +541,6 @@ const USE_CASES = [
     }
   }
 ]
-
-/* ─── Product Information (FAQ) ────────────────────────── */
 
 const ProductInformation = () => (
   <Faq
@@ -727,8 +705,6 @@ const ProductInformation = () => (
   />
 )
 
-/* ─── Page Head (SEO) ──────────────────────────────────── */
-
 export const Head = () => (
   <Meta
     title='Animated Screenshot'
@@ -808,8 +784,6 @@ export const Head = () => (
     ]}
   />
 )
-
-/* ─── Page Component ───────────────────────────────────── */
 
 const AnimatedWebsiteScreenshotPage = () => (
   <Layout>

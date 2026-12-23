@@ -163,8 +163,6 @@ const USE_CASES = [
   }
 ]
 
-/* ─── Hero Section ─────────────────────────────────────── */
-
 const Hero = () => (
   <Flex
     as='section'
@@ -198,8 +196,6 @@ const Hero = () => (
   </Flex>
 )
 
-/* ─── Explanation ────────────────────────────────────── */
-
 const Explanation = () => (
   <ReasonsToUse
     title='Why this is the best embed code generator for any URL'
@@ -216,8 +212,6 @@ const Explanation = () => (
     </FreeToolNote>
   </ReasonsToUse>
 )
-
-/* ─── Banner ─────────────────────────────────────────── */
 
 const Banner = () => (
   <ApiBanner title='Embed API' background='blue'>
@@ -242,8 +236,6 @@ const Banner = () => (
     </Flex>
   </ApiBanner>
 )
-
-/* ─── API Docs Card ───────────────────────────────────── */
 
 const EmbedApiDocsCard = () => (
   <Container
@@ -292,8 +284,6 @@ const EmbedApiDocsCard = () => (
     </Box>
   </Container>
 )
-
-/* ─── Product Information (FAQ) ────────────────────────── */
 
 const ProductInformation = () => (
   <Faq
@@ -533,8 +523,6 @@ const ProductInformation = () => (
   />
 )
 
-/* ─── Page Head (SEO) ──────────────────────────────────── */
-
 export const Head = () => (
   <Meta
     title='Embed Code Generator: Embed any URL as an Iframe or Card'
@@ -651,8 +639,6 @@ export const Head = () => (
     ]}
   />
 )
-
-/* ─── Page Composition ─────────────────────────────────── */
 
 const EmbedUrlPage = () => (
   <Layout>

@@ -296,9 +296,7 @@ const OptionsPanel = ({
         handleSubmit={handleSubmit}
       />
 
-      {/* ── Settings Groups (Ribbon on tablet) ── */}
       <PanelRibbonLayout>
-        {/* ── Format Options (collapsible) ──── */}
         <OptionsGroup
           title='Format Options'
           contentId='pdf-format-options'
@@ -310,7 +308,6 @@ const OptionsPanel = ({
           </Box>
         </OptionsGroup>
 
-        {/* ── Preferences ────────────────────── */}
         <SettingsSection
           title='Preferences'
           settings={PDF_SETTINGS}
@@ -318,7 +315,6 @@ const OptionsPanel = ({
           setOptions={setOptions}
         />
 
-        {/* ── Advanced (collapsible) ─────────── */}
         <OptionsGroup
           title='Advanced'
           contentId='pdf-batch-advanced-options'
@@ -752,8 +748,6 @@ const USE_CASES = [
     }
   }
 ]
-
-/* ─── Product Information (FAQ) ────────────────────────── */
 
 const ProductInformation = () => (
   <Faq

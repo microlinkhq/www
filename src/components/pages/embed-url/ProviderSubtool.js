@@ -125,8 +125,6 @@ export const FaqSection = ({ questions }) => (
   />
 )
 
-// Breadcrumb trail (Home › Tools › Embed URL › Provider) shared by every
-// embed-url subtool page so the BreadcrumbList schema stays consistent.
 export const faqStructured = questions => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',

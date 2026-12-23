@@ -72,8 +72,6 @@ import {
 } from 'components/pages/screenshot/tool/faq-answers'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
-/* ─── Page-specific Constants ────────────────────────────── */
-
 const MAX_SCREENSHOT_PREVIEW_HEIGHT = 542
 
 const FEATURES_LIST = [
@@ -188,8 +186,6 @@ const REASON_TO_USE = [
   }
 ]
 
-/* ─── Local Layout Overrides ────────────────────────────── */
-
 const FullPageOptionsPanelOuter = styled(OptionsPanelOuter)`
   @media (min-width: ${LAYOUT_PIVOT}px) {
     min-height: 550px;
@@ -201,8 +197,6 @@ const FullPagePreviewOuter = styled(PreviewOuter)`
     min-height: 542px;
   }
 `
-
-/* ─── Options Panel ────────────────────────────────────── */
 
 const OptionsPanel = props => {
   const { options, setOptions } = props
@@ -293,8 +287,6 @@ const OptionsPanel = props => {
   )
 }
 
-/* ─── Main Tool Section ────────────────────────────────── */
-
 const ScreenshotTool = () => {
   const { panel, requested, preview, history } =
     useCaptureTool(FULL_PAGE_CAPTURE)
@@ -321,16 +313,12 @@ const ScreenshotTool = () => {
   )
 }
 
-/* ─── Hero Section ─────────────────────────────────────── */
-
 const Hero = () => (
   <ToolHero
     title='Full page screenshot'
     caption='Paste a URL and get the whole page in one image, from header to footer.'
   />
 )
-
-/* ─── How It Works ─────────────────────────────────────── */
 
 const HowItWorksSection = () => (
   <HowItWorks
@@ -346,8 +334,6 @@ const HowItWorksSection = () => (
     />
   </HowItWorks>
 )
-
-/* ─── Explanation ────────────────────────────────────── */
 
 const Explanation = () => (
   <Container
@@ -373,7 +359,6 @@ const Explanation = () => (
     >
       {REASON_TO_USE.map(({ icon: Icon, title, description }) => (
         <UseCaseCard key={title}>
-          {/* Mobile: inline icon as bullet */}
           <Flex
             css={theme({
               display: ['flex', 'flex', 'none', 'none'],
@@ -387,7 +372,6 @@ const Explanation = () => (
               {title}
             </Caps>
           </Flex>
-          {/* Desktop: centered icon above title */}
           <Flex
             css={theme({
               display: ['none', 'none', 'flex', 'flex'],
@@ -419,8 +403,6 @@ const Explanation = () => (
     </Box>
   </Container>
 )
-
-/* ─── Use Cases ───────────────────────────────────────── */
 
 const USE_CASES = [
   {
@@ -528,8 +510,6 @@ const UseCases = () => (
     </Box>
   </Container>
 )
-
-/* ─── Product Information (FAQ) ────────────────────────── */
 
 const FAQ_QUESTIONS = [
   {
@@ -640,8 +620,6 @@ const ProductInformation = () => (
   />
 )
 
-/* ─── Page Head (SEO) ──────────────────────────────────── */
-
 export const Head = () => (
   <Meta
     title='Full Page Screenshot'
@@ -689,8 +667,6 @@ export const Head = () => (
     ]}
   />
 )
-
-/* ─── Page Component ───────────────────────────────────── */
 
 const WebsiteScreenshotPage = () => (
   <Layout>

@@ -80,8 +80,6 @@ import {
 import { UseCases } from 'components/pages/screenshot/tool/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
-/* ─── Constants ────────────────────────────────────────── */
-
 const FEATURES_LIST = [
   {
     title: 'Batch Processing',
@@ -198,8 +196,6 @@ const REASON_TO_USE = [
   }
 ]
 
-/* ─── Options Panel ────────────────────────────────────── */
-
 const OptionsPanel = ({
   options,
   setOptions,
@@ -266,9 +262,7 @@ const OptionsPanel = ({
         handleSubmit={handleSubmit}
       />
 
-      {/* ── Settings Groups (Ribbon on tablet) ── */}
       <PanelRibbonLayout>
-        {/* ── Display Settings ────────────────── */}
         <PanelSection>
           <Box css={theme({ pb: '12px' })}>
             <OptionLabel as='span'>Device</OptionLabel>
@@ -295,7 +289,6 @@ const OptionsPanel = ({
           />
         </PanelSection>
 
-        {/* ── Output Settings ─────────────────── */}
         <PanelSection>
           <Box>
             <OptionLabel as='span'>Format</OptionLabel>
@@ -308,7 +301,6 @@ const OptionsPanel = ({
           </Box>
         </PanelSection>
 
-        {/* ── Advanced ────────────────────────── */}
         <SettingsSection
           title='Advanced'
           settings={SCREENSHOT_SETTINGS}
@@ -334,8 +326,6 @@ const OptionsPanel = ({
   )
 }
 
-/* ─── Screenshot History ──────────────────────────────── */
-
 const CONFIRMING_STYLE = {
   color: '#dc2626',
   borderColor: '#dc2626',
@@ -357,8 +347,6 @@ const ScreenshotEntry = ({ entry, disabled, ...row }) => (
     {entry.settings.fullPage ? ' · Full page' : ''}
   </HistoryEntry>
 )
-
-/* ─── Bulk Preview Panel ──────────────────────────────── */
 
 const SUCCESS_BACKGROUND =
   'linear-gradient(225deg, #22c55e22 0%, #16a34a22 100%)'
@@ -526,8 +514,6 @@ const HistoryPreview = ({ entry, ...stats }) => {
   )
 }
 
-/* ─── Main Tool Section ────────────────────────────────── */
-
 const ScreenshotTool = () => {
   const { panel, preview, previewEntry, history } = useBulkCapture(
     BULK_CAPTURE,
@@ -569,16 +555,12 @@ const ScreenshotTool = () => {
   )
 }
 
-/* ─── Hero Section ─────────────────────────────────────── */
-
 const Hero = () => (
   <ToolHero
     title='Bulk website screenshots'
     caption='Paste up to 25 URLs and download every screenshot in one ZIP.'
   />
 )
-
-/* ─── How It Works ─────────────────────────────────────── */
 
 const HowItWorksSection = () => (
   <HowItWorks title='How to take bulk website screenshots' steps={HOW_IT_WORKS}>
@@ -602,8 +584,6 @@ const HowItWorksSection = () => (
     />
   </HowItWorks>
 )
-
-/* ─── Use Cases ───────────────────────────────────────── */
 
 const USE_CASES = [
   {
@@ -649,8 +629,6 @@ const USE_CASES = [
     }
   }
 ]
-
-/* ─── Product Information (FAQ) ────────────────────────── */
 
 const ProductInformation = () => (
   <Faq
@@ -832,8 +810,6 @@ const ProductInformation = () => (
   />
 )
 
-/* ─── Page Head (SEO) ──────────────────────────────────── */
-
 export const Head = () => (
   <Meta
     title='Bulk Website Screenshots'
@@ -905,8 +881,6 @@ export const Head = () => (
     ]}
   />
 )
-
-/* ─── Page Component ───────────────────────────────────── */
 
 const WebsiteScreenshotPage = () => (
   <Layout>

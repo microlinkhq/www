@@ -91,8 +91,6 @@ import {
   ApiBannerPicture
 } from 'components/pages/screenshot/tool/api-banner'
 
-/* ─── Constants ────────────────────────────────────────── */
-
 const normalizeUrl = rawUrl => {
   const trimmed = rawUrl.trim()
   if (!trimmed) return ''
@@ -244,8 +242,6 @@ const USE_CASES = [
     }
   }
 ]
-
-/* ─── Page-specific Styled Components ──────────────────── */
 
 const ModalBackdrop = styled.div`
   position: fixed;
@@ -402,8 +398,6 @@ const AdvancedToggle = styled(Flex).attrs({ as: 'button', type: 'button' })`
     }
   }
 `
-
-/* ─── Omnibox + Settings Popover ──────────────────────── */
 
 const SettingsIconButton = styled(Box).attrs({ as: 'button', type: 'button' })`
   ${theme({
@@ -626,8 +620,6 @@ const SettingsPopover = ({
   </PopoverPanel>
 )
 
-/* ─── Animated Results Wrapper ────────────────────────── */
-
 const ResultsExpandWrapper = styled(Box).withConfig({
   shouldForwardProp: prop => !['$expanded'].includes(prop)
 })`
@@ -811,8 +803,6 @@ const HistoryCardAction = styled(Box).attrs({
   }
 `
 
-/* ─── Markdown History ─────────────────────────────────── */
-
 const MarkdownHistory = ({
   entries,
   activeId,
@@ -951,8 +941,6 @@ const MarkdownHistory = ({
     </Box>
   )
 }
-
-/* ─── Markdown Preview Display ─────────────────────────── */
 
 const MarkdownPreviewDisplay = ({
   url,
@@ -1102,8 +1090,6 @@ const MarkdownPreviewDisplay = ({
   )
 }
 
-/* ─── Omnibar (replaces sidebar OptionsPanel) ─────────── */
-
 const Omnibar = ({ options, setOptions, onSubmit, isLoading }) => {
   const [urlError, setUrlError] = useState('')
   const [showPopover, setShowPopover] = useState(false)
@@ -1219,8 +1205,6 @@ const Omnibar = ({ options, setOptions, onSubmit, isLoading }) => {
     </Box>
   )
 }
-
-/* ─── Main Tool Section ────────────────────────────────── */
 
 const MarkdownTool = () => {
   const [options, setOptions] = useState({
@@ -1474,8 +1458,6 @@ const MarkdownTool = () => {
   )
 }
 
-/* ─── Hero Section ─────────────────────────────────────── */
-
 const Hero = () => (
   <Flex
     as='section'
@@ -1509,8 +1491,6 @@ const Hero = () => (
   </Flex>
 )
 
-/* ─── Explanation ────────────────────────────────────── */
-
 const Explanation = () => (
   <ReasonsToUse
     title='Why use this free URL to markdown tool?'
@@ -1528,8 +1508,6 @@ const Explanation = () => (
   </ReasonsToUse>
 )
 
-/* ─── Banner ─────────────────────────────────────────── */
-
 const Banner = () => (
   <ApiBanner title='Markdown API'>
     <ApiBannerPicture>
@@ -1537,8 +1515,6 @@ const Banner = () => (
     </ApiBannerPicture>
   </ApiBanner>
 )
-
-/* ─── API Docs Card ───────────────────────────────────── */
 
 const MarkdownApiDocsCard = () => (
   <Container
@@ -1588,8 +1564,6 @@ const MarkdownApiDocsCard = () => (
     </Box>
   </Container>
 )
-
-/* ─── Product Information (FAQ) ────────────────────────── */
 
 const ProductInformation = () => (
   <Faq
@@ -1802,8 +1776,6 @@ const ProductInformation = () => (
   />
 )
 
-/* ─── Page Head (SEO) ──────────────────────────────────── */
-
 export const Head = () => (
   <Meta
     title='Free URL to Markdown Converter: Extract Clean Web Content'
@@ -1919,8 +1891,6 @@ export const Head = () => (
     ]}
   />
 )
-
-/* ─── Page Component ───────────────────────────────────── */
 
 const UrlToMarkdownPage = () => (
   <Layout>

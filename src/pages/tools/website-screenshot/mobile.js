@@ -54,8 +54,6 @@ import {
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { ReasonsToUse } from 'components/pages/screenshot/tool/reasons-to-use'
 
-/* ─── Constants ────────────────────────────────────────── */
-
 const PortraitIcon = () => <Smartphone size={14} aria-hidden='true' />
 
 const LandscapeIcon = () => (
@@ -186,8 +184,6 @@ const REASON_TO_USE = [
   }
 ]
 
-/* ─── Styled (mobile-specific) ──────────────────────────── */
-
 const StyledSelect = styled.select`
   ${theme({
     width: '100%',
@@ -222,8 +218,6 @@ const StyledSelect = styled.select`
     min-height: 44px;
   }
 `
-
-/* ─── Options Panel ────────────────────────────────────── */
 
 const OptionsPanel = props => {
   const { options, setOptions } = props
@@ -295,8 +289,6 @@ const OptionsPanel = props => {
   )
 }
 
-/* ─── Main Tool Section ────────────────────────────────── */
-
 const ScreenshotTool = () => {
   const { panel, requested, preview, history } = useCaptureTool(MOBILE_CAPTURE)
   const viewport = getPhoneViewport(requested)
@@ -320,16 +312,12 @@ const ScreenshotTool = () => {
   )
 }
 
-/* ─── Hero Section ─────────────────────────────────────── */
-
 const Hero = () => (
   <ToolHero
     title='Mobile website screenshot'
     caption='See any website on an iPhone, Pixel or Galaxy, in portrait or landscape.'
   />
 )
-
-/* ─── How It Works ─────────────────────────────────────── */
 
 const HowItWorksSection = () => (
   <HowItWorks
@@ -348,8 +336,6 @@ const HowItWorksSection = () => (
   </HowItWorks>
 )
 
-/* ─── Explanation ────────────────────────────────────── */
-
 const Explanation = () => (
   <ReasonsToUse
     title='Why choose our mobile screenshot tool?'
@@ -357,8 +343,6 @@ const Explanation = () => (
     reasons={REASON_TO_USE}
   />
 )
-
-/* ─── Use Cases ───────────────────────────────────────── */
 
 const USE_CASES = [
   {
@@ -472,8 +456,6 @@ const UseCases = () => (
     </Box>
   </Container>
 )
-
-/* ─── Product Information (FAQ) ────────────────────────── */
 
 const ProductInformation = () => (
   <Faq
@@ -620,8 +602,6 @@ const ProductInformation = () => (
   />
 )
 
-/* ─── Page Head (SEO) ──────────────────────────────────── */
-
 export const Head = () => (
   <Meta
     title='Mobile Website Screenshot'
@@ -693,8 +673,6 @@ export const Head = () => (
     ]}
   />
 )
-
-/* ─── Page Component ───────────────────────────────────── */
 
 const WebsiteScreenshotPage = () => (
   <Layout>

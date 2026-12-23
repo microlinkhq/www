@@ -81,8 +81,6 @@ import {
   ApiBannerPicture
 } from 'components/pages/screenshot/tool/api-banner'
 
-/* ─── Constants ────────────────────────────────────────── */
-
 const FEATURES_LIST = [
   {
     title: 'Global CDN Delivery',
@@ -263,8 +261,6 @@ const USE_CASES = [
   }
 ]
 
-/* ─── Helpers ──────────────────────────────────────────── */
-
 const buildPdfFilename = sourceUrl => {
   try {
     const parsed = new URL(sourceUrl)
@@ -283,8 +279,6 @@ const buildPdfFilename = sourceUrl => {
   }
 }
 
-/* ─── Animations ───────────────────────────────────────── */
-
 const spinAnimation = keyframes`
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -297,8 +291,6 @@ const SpinningLoader = styled(Loader)`
     animation: none;
   }
 `
-
-/* ─── Options Panel ────────────────────────────────────── */
 
 const OptionsPanel = props => {
   const { options, setOptions } = props
@@ -337,8 +329,6 @@ const OptionsPanel = props => {
     </GeneratePanel>
   )
 }
-
-/* ─── PDF Preview Display ──────────────────────────────── */
 
 const PdfPreviewDisplay = ({
   data,
@@ -597,8 +587,6 @@ const PdfPreviewDisplay = ({
   )
 }
 
-/* ─── Main Tool Section ────────────────────────────────── */
-
 const PdfTool = () => {
   const { panel, preview, history } = useCaptureTool(PDF_CAPTURE)
 
@@ -614,8 +602,6 @@ const PdfTool = () => {
     </ToolSection>
   )
 }
-
-/* ─── Hero Section ─────────────────────────────────────── */
 
 const Hero = () => (
   <Flex
@@ -649,8 +635,6 @@ const Hero = () => (
     </Caption>
   </Flex>
 )
-
-/* ─── How It Works ─────────────────────────────────────── */
 
 const HowItWorks = () => (
   <PdfHowItWorks
@@ -756,8 +740,6 @@ const HowItWorks = () => (
   </PdfHowItWorks>
 )
 
-/* ─── Explanation ────────────────────────────────────── */
-
 const Explanation = () => (
   <ReasonsToUse
     title='Why use our URL to PDF converter?'
@@ -775,8 +757,6 @@ const Explanation = () => (
   </ReasonsToUse>
 )
 
-/* ─── Banner ─────────────────────────────────────────── */
-
 const Banner = () => (
   <ApiBanner title='PDF API'>
     <ApiBannerPicture>
@@ -784,8 +764,6 @@ const Banner = () => (
     </ApiBannerPicture>
   </ApiBanner>
 )
-
-/* ─── Product Information (FAQ) ────────────────────────── */
 
 const ProductInformation = () => (
   <Faq
@@ -971,8 +949,6 @@ const ProductInformation = () => (
   />
 )
 
-/* ─── Page Head (SEO) ──────────────────────────────────── */
-
 export const Head = () => (
   <Meta
     title='Link to PDF Converter: Save a Webpage as PDF for Free'
@@ -1103,8 +1079,6 @@ export const Head = () => (
     ]}
   />
 )
-
-/* ─── Page Component ───────────────────────────────────── */
 
 const WebsiteToPdfPage = () => (
   <Layout>

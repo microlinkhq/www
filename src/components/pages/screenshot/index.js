@@ -46,8 +46,6 @@ export {
   shimmer
 } from './preview-display-states'
 
-/* ─── Shared Constants ─────────────────────────────────── */
-
 export const LAYOUT_PIVOT = 1200
 export const MOBILE_BP = 768
 const DEFAULT_THUMB_SIZE = 244
@@ -57,8 +55,6 @@ export const FORMAT_OPTIONS = [
   { value: 'png', label: 'PNG' },
   { value: 'jpeg', label: 'JPG' }
 ]
-
-/* ─── Styled Components ────────────────────────────────── */
 
 export const PanelSection = styled(Box)`
   ${theme({ pb: 3, mb: 3 })}
@@ -113,11 +109,7 @@ export const CheckboxLabel = styled(Flex).attrs({ as: 'label' })`
   }
 `
 
-/* ─── Preview Styled Components ────────────────────────── */
-
 export const PreviewCanvas = ToolSurface
-
-/* ─── Marketing Section Styled Components ──────────────── */
 
 export const StepCard = styled(Flex)`
   ${theme({
@@ -248,8 +240,6 @@ export const UseCaseCard = styled(Box)`
   }
 `
 
-/* ─── Layout Components ────────────────────────────────── */
-
 export const ToolLayout = styled(Box)`
   display: grid;
   grid-template-columns: 1fr;
@@ -316,8 +306,6 @@ export const StickyGenerateWrapper = styled(Box)`
     background: linear-gradient(to top, #f8fafc 80%, transparent);
   }
 `
-
-/* ─── History Styled Components ────────────────────────── */
 
 export const HistoryScrollContainer = styled(Flex)`
   overflow-x: auto;
@@ -424,8 +412,6 @@ const ThumbnailDeleteButton = styled(Box).attrs({
   }
 `
 
-/* ─── Thumbnail Generator ──────────────────────────────── */
-
 export const createThumbnail = (
   imageUrl,
   size = DEFAULT_THUMB_SIZE,
@@ -451,8 +437,6 @@ export const createThumbnail = (
     img.onerror = () => resolve(null)
     img.src = imageUrl
   })
-
-/* ─── Screenshot History ───────────────────────────────── */
 
 const defaultGetThumbnailSrc = entry => entry.thumbnail || entry.screenshot?.url
 
@@ -551,8 +535,6 @@ export const ScreenshotHistory = ({
     </Box>
   )
 }
-
-/* ─── Preview Display (for image-based screenshot tools) ─ */
 
 export const PreviewDisplay = ({
   data,
