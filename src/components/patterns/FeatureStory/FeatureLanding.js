@@ -2,7 +2,6 @@ import React from 'react'
 
 import Meta from 'components/elements/Meta/Meta'
 import Layout from 'components/patterns/Layout'
-import { RelatedUseCasesSection } from 'components/patterns/UseCaseStory/hub/related-use-cases'
 
 import { faqPageStructured } from './landing/helpers'
 import { FeatureHero } from './landing/hero'
@@ -32,7 +31,7 @@ export const FeatureLanding = ({
       {parameters && <ParamsSection {...parameters} />}
       <Examples {...examples} />
       <RelatedFeaturesSection {...related} />
-      {relatedUseCases && <RelatedUseCasesSection {...relatedUseCases} />}
+      {relatedUseCases}
     </FeaturePageShell>
     <FeatureFaqSection questions={faq} />
   </Layout>

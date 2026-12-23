@@ -5,6 +5,7 @@ import {
   FeatureHead,
   FeatureLanding
 } from 'components/patterns/FeatureStory/FeatureLanding'
+import { RelatedUseCasesSection } from 'components/patterns/UseCaseStory/hub/related-use-cases'
 
 import { ProxyPrimerVisual } from 'components/pages/proxy/primer-visual'
 import {
@@ -26,7 +27,7 @@ const ProxyFeaturePage = () => (
     parameters={PARAMS}
     examples={EXAMPLES}
     related={RELATED}
-    relatedUseCases={RELATED_USE_CASES}
+    relatedUseCases={<RelatedUseCasesSection {...RELATED_USE_CASES} />}
     faq={FAQ_ITEMS}
   >
     <OverviewSection {...OVERVIEW} media={<ProxyPrimerVisual />} />

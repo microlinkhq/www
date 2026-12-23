@@ -3,7 +3,7 @@ import React from 'react'
 
 import Subhead from 'components/elements/Subhead'
 
-import { ProductUseCases } from 'components/patterns/UseCaseStory'
+import { ProductUseCases } from 'components/patterns/UseCaseStory/hub/product-use-cases'
 
 const UseCasesSection = () => (
   <ProductUseCases

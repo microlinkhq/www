@@ -1,7 +1,7 @@
 import { theme } from 'theme'
 import React from 'react'
 
-import { ProductUseCases } from 'components/patterns/UseCaseStory'
+import { ProductUseCases } from 'components/patterns/UseCaseStory/hub/product-use-cases'
 
 import Subhead from 'components/elements/Subhead'
 import { ACCENT } from './shared'

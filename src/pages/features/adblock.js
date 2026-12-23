@@ -5,6 +5,7 @@ import {
   FeatureHead,
   FeatureLanding
 } from 'components/patterns/FeatureStory/FeatureLanding'
+import { RelatedUseCasesSection } from 'components/patterns/UseCaseStory/hub/related-use-cases'
 
 import { AdblockCompare } from 'components/pages/adblock/compare'
 import { Examples } from 'components/pages/adblock/examples'
@@ -30,7 +31,7 @@ const AdblockFeaturePage = () => (
     examples={EXAMPLES}
     Examples={Examples}
     related={RELATED}
-    relatedUseCases={RELATED_USE_CASES}
+    relatedUseCases={<RelatedUseCasesSection {...RELATED_USE_CASES} />}
     faq={FAQ_ITEMS}
   >
     <OverviewSection {...OVERVIEW} media={<AdblockCompare />} />
