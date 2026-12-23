@@ -4,7 +4,7 @@ import { describe, expect, test, vi } from 'vitest'
 import { Stat } from '../../../../../src/components/patterns/Timings'
 import { renderMarkup, textOf } from '../../../../utils/render-markup'
 
-vi.mock('components/elements/Subhead', async () => {
+const styledDiv = vi.hoisted(() => async () => {
   const { styleOf } = await import('../../../../utils/style-of')
   return {
     default: ({ css, children }) => (
@@ -12,6 +12,9 @@ vi.mock('components/elements/Subhead', async () => {
     )
   }
 })
+
+vi.mock('components/elements/Subhead', styledDiv)
+vi.mock('components/elements/Flex', styledDiv)
 
 const render = props =>
   renderMarkup(<Stat value='99.9' unit='%' label='SLA' {...props} />)
@@ -24,8 +27,14 @@ describe('Stat', () => {
 
   test.each([
     [undefined, '20px', '32px'],
-    ['medium', '28px', '42px']
+    ['medium', '28px', '42px'],
+    ['large', '28px', '52px']
   ])('size %s goes from %s on a phone to %s on a desktop', (size, ...sizes) => {
     sizes.forEach(fontSize => expect(render({ size })).toContain(fontSize))
+  })
+
+  test('pads its sides only when asked', () => {
+    expect(render({})).not.toContain('paddingLeft')
+    expect(render({ px: '13px' })).toContain('paddingLeft&quot;:&quot;13px')
   })
 })

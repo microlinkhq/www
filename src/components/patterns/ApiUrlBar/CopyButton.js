@@ -5,7 +5,7 @@ import { fadeInDown } from 'components/keyframes'
 import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import { whenCopied } from 'helpers/copy-text'
 
-const Button = styled('button')`
+const CopyTrigger = styled('button')`
   ${theme({
     bg: 'transparent',
     p: 1,
@@ -49,7 +49,7 @@ export const CopyButton = ({ text, label = 'Copy API URL' }) => {
   const [isCopied, markCopied] = useCopiedFlag()
 
   return (
-    <Button
+    <CopyTrigger
       type='button'
       onClick={() => whenCopied(text, markCopied)}
       aria-label={isCopied ? 'Copied!' : label}
@@ -87,6 +87,6 @@ export const CopyButton = ({ text, label = 'Copy API URL' }) => {
             />
           </svg>
           )}
-    </Button>
+    </CopyTrigger>
   )
 }

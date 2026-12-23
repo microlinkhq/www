@@ -19,12 +19,10 @@ function InteractiveCodeEditor ({ viewsId, activeLanguage, code }) {
       }}
       aria-label='Code editor'
       {...viewPanelProps(viewsId, 'code')}
-      aria-describedby='code-editor-help'
     >
       <Content
         as='pre'
         role='presentation'
-        aria-hidden={false}
         style={{
           position: 'absolute',
           top: 0,
@@ -32,7 +30,6 @@ function InteractiveCodeEditor ({ viewsId, activeLanguage, code }) {
           right: 0,
           bottom: 0,
           margin: 0,
-          pointerEvents: 'auto',
           overflow: 'auto'
         }}
       >
