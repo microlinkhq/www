@@ -10,10 +10,12 @@ const { builtinPlugins } = require(path.join(
   gatsbyDir,
   'dist/utils/webpack-plugins'
 ))
-const { onCreatePage, onCreateWebpackConfig } = require(path.join(
-  process.cwd(),
-  'gatsby-node'
-))
+const {
+  createPages,
+  onCreateNode,
+  onCreatePage,
+  onCreateWebpackConfig
+} = require(path.join(process.cwd(), 'gatsby-node'))
 
 const BASE_CONFIG = {
   devtool: 'cheap-module-source-map',
@@ -215,6 +217,73 @@ describe('dev webpack cache stays in memory', () => {
   )
 })
 
+describe('source maps', () => {
+  test.each(['build-javascript', 'build-html'])('%s drops them', stage => {
+    expect(runStage(stage).replaced.devtool).toBe(false)
+  })
+
+  test.each(['develop', 'develop-html'])('%s keeps them cheap', stage => {
+    expect(runStage(stage).replaced.devtool).toBe('eval')
+  })
+})
+
+describe('mdx pages are dated from frontmatter.modified before git', () => {
+  const node = {
+    id: 'mdx',
+    parent: 'file',
+    internal: {
+      type: 'Mdx',
+      contentFilePath: path.join(process.cwd(), 'src/content/untracked.md')
+    },
+    fields: { slug: '/blog/dated/' },
+    frontmatter: { modified: '2020-05-04' }
+  }
+
+  test('on the node field', async () => {
+    const fields = {}
+    await onCreateNode({
+      node,
+      getNode: () => ({ sourceInstanceName: 'skills-content', name: 'dated' }),
+      actions: {
+        createNodeField: ({ name, value }) => {
+          fields[name] = value
+        }
+      }
+    })
+    expect(fields).toEqual({
+      slug: '/skills/dated/',
+      lastmod: '2020-05-04T00:00:00.000Z'
+    })
+  })
+
+  test('on the page context', async () => {
+    const pages = []
+    await createPages({
+      graphql: async () => ({
+        data: {
+          allMdx: {
+            edges: [
+              { node: { ...node, parent: { sourceInstanceName: 'content' } } }
+            ]
+          }
+        }
+      }),
+      actions: { createPage: page => pages.push(page) }
+    })
+    expect(pages.map(({ path }) => path)).toEqual(['/blog/dated'])
+    expect(pages[0].context).toMatchObject({
+      lastEdited: '2020-05-04T00:00:00.000Z',
+      isBlogPage: true,
+      isDocPage: false,
+      isSkillPage: false,
+      slug: '/blog/dated/'
+    })
+    expect(pages[0].component).toContain(
+      'templates/index.js?__contentFilePath=' + node.internal.contentFilePath
+    )
+  })
+})
+
 describe('embed provider pages in develop', () => {
   const developPage = pagePath => {
     vi.stubEnv('NODE_ENV', 'development')
@@ -233,5 +302,42 @@ describe('embed provider pages in develop', () => {
 
   test('drops a templated provider page', () => {
     expect(developPage('/tools/embed-url/23hq/')).toHaveBeenCalledOnce()
+  })
+
+  test.each(['/tools/embed-url/', '/pricing/'])('keeps %s', pagePath => {
+    expect(developPage(pagePath)).not.toHaveBeenCalled()
+  })
+})
+
+describe('the date of a file node', () => {
+  const [[stampedFile, stamp]] = Object.entries(
+    require(path.join(process.cwd(), 'data/git-timestamps-modified.json'))
+  )
+
+  const lastmodOf = async (file, mtime) => {
+    const createNodeField = vi.fn()
+    await onCreateNode({
+      node: {
+        internal: { type: 'File' },
+        absolutePath: path.join(process.cwd(), file),
+        mtime
+      },
+      actions: { createNodeField }
+    })
+    return createNodeField.mock.calls.map(([{ name, value }]) => [name, value])
+  }
+
+  test('is its git stamp', async () => {
+    expect(await lastmodOf(stampedFile, 'mtime')).toEqual([['lastmod', stamp]])
+  })
+
+  test('is its mtime without a stamp', async () => {
+    expect(await lastmodOf('src/untracked.js', 'mtime')).toEqual([
+      ['lastmod', 'mtime']
+    ])
+  })
+
+  test('is left unset without a stamp or an mtime', async () => {
+    expect(await lastmodOf('src/untracked.js')).toEqual([])
   })
 })

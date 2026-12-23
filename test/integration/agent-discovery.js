@@ -27,7 +27,10 @@ const headersFor = source => {
   )
 }
 
-const BUILD_GENERATED = new Set(['/.well-known/agent-skills/index.json'])
+const BUILD_GENERATED = new Set([
+  '/.well-known/agent-skills/index.json',
+  '/llms.txt'
+])
 
 const isServedPath = pathname => {
   if (BUILD_GENERATED.has(pathname)) return true
