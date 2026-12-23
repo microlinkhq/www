@@ -13,11 +13,8 @@ import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
 
-import {
-  INSTALL_SNIPPET,
-  REPOSITORY_URL,
-  Section
-} from 'components/pages/sdk/shared'
+import { Section } from 'components/pages/integrations/section'
+import { INSTALL_SNIPPET, REPOSITORY_URL } from 'components/pages/sdk/shared'
 
 import { colors, layout, space, theme } from 'theme'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'

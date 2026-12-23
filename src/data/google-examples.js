@@ -1148,4 +1148,8 @@ const GOOGLE_EXAMPLES = {
   ]
 }
 
+export const SEARCH_EXAMPLE = GOOGLE_EXAMPLES.search[0]
+
+export const MAPS_EXAMPLE = GOOGLE_EXAMPLES.maps[0]
+
 export default GOOGLE_EXAMPLES

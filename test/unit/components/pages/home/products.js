@@ -1,7 +1,7 @@
 import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
-import { PRODUCTS } from '../../../../../src/components/pages/home/catalog'
+import { PRODUCTS } from '../../../../../src/data/products'
 import Products from '../../../../../src/components/pages/home/products'
 import { COLOR_ROLES } from '../../../../../src/helpers/design-md-tokens'
 import { BrandPreview } from '../../../../../src/components/pages/home/brand-preview'
