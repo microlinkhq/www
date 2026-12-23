@@ -4,7 +4,7 @@ The hero link (`CustomerHero`) and the bottom link (`callToAction`) point to the
 
 ## Use-case → target table
 
-Match keywords from the user's description (case-insensitive, whole words and their plurals only, so `og` does not match inside `Google`). The keyword that appears first in the description wins. When two rows match at the same word, the upper row wins.
+Pick the row for the Microlink product the customer actually uses. The keywords are hints: a word alone does not select a row, so "Google Docs screenshots" is `/screenshot`, not `/search`. With two products, take the one the customer described first.
 
 | Keyword(s) in use case                                                | CTA href      | Suggested label                  |
 | --------------------------------------------------------------------- | ------------- | -------------------------------- |

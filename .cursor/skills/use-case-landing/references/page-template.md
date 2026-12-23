@@ -12,7 +12,7 @@ Tokens:
 - `{{PARTNER_LOGO}}` — logo filename in `static/images/use-cases/` (e.g. `magnific.svg`).
 - `{{SCREENSHOT}}` / `{{SCREENSHOT_W}}` / `{{SCREENSHOT_H}}` — screenshot filename + real pixel size.
 - `{{COMPONENT}}` — PascalCase page component name, topic-based (e.g. `UseCaseUpscaleImagesPage`).
-- `{{MICROLINK_PRODUCT_HREF}}` — `/metadata`, `/screenshot`, `/pdf`, or `/embed` (see CTA routing).
+- `{{MICROLINK_PRODUCT_HREF}}` — the page of the Microlink product the recipe uses (see CTA routing in `SKILL.md`).
 - `{{H1}}`, `{{HERO_INTRO}}`, etc. — copy. Keep it plain and dev-honest; no marketing fluff.
 
 ```jsx
