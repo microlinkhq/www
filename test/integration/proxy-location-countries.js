@@ -4,14 +4,17 @@ import { expect, test } from 'vitest'
 import { PROXY_LOCATION_COUNTRIES } from '../../src/helpers/proxy-locations'
 
 const TYPED_COUNT =
-  /(?<![\w.])(\d{2,3})(?= (?:ISO )?(?:country|countries|markets)\b|\. proxy\.location)|PROXY_COUNTRIES = (\d+)/g
+  /(?<![\w.])(\d{2,3})(?= (?:ISO )?(?:country|countries|markets|codes)\b|\. proxy\.location)|(?<=\bone of )(\d{3})(?=,)|PROXY_COUNTRIES = (\d+)/g
 
 const counts = globSync('src/{components,helpers,pages}/**/*.js', {
   exclude: ['src/components/pages/editor/monaco-dts.js']
 }).flatMap(file =>
   Array.from(
     readFileSync(file, 'utf8').matchAll(TYPED_COUNT),
-    ([, inline, constant]) => ({ file, count: Number(inline ?? constant) })
+    ([, inline, listed, constant]) => ({
+      file,
+      count: Number(inline ?? listed ?? constant)
+    })
   )
 )
 

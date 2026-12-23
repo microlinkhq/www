@@ -19,6 +19,7 @@ import {
   TOP_VOLUME
 } from 'helpers/pro-plans'
 import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
+import { PROXY_LOCATION_COUNTRIES } from 'helpers/proxy-locations'
 
 const SCRAPERAPI_PRICING = 'https://www.scraperapi.com/pricing/'
 const SCRAPERAPI_CREDITS =
@@ -178,9 +179,9 @@ export const COMPARISON = {
     {
       feature: 'Pick the exit country',
       href: '/docs/api/parameters/proxy/location',
-      microlink: '181 countries',
+      microlink: `${PROXY_LOCATION_COUNTRIES} countries`,
       scraperapi: 'US and EU until $299',
-      note: 'Microlink proxy.location takes any of 181 ISO country codes with any API key, the free one included. ScraperAPI limits Hobby and Startup to the US and EU regions, with individual country codes from the Business plan up.'
+      note: `Microlink proxy.location takes any of ${PROXY_LOCATION_COUNTRIES} ISO country codes with any API key, the free one included. ScraperAPI limits Hobby and Startup to the US and EU regions, with individual country codes from the Business plan up.`
     },
     {
       feature: 'Concurrency',
@@ -382,13 +383,13 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I pick the country a request comes from?',
-    text: 'Yes. proxy.location takes any of 181 ISO country codes and works with any API key, the free one included, and proxy.url routes through a proxy server you supply instead. ScraperAPI limits Hobby and Startup to the US and EU regions, with individual country codes from the Business plan at $299 up.',
+    text: `Yes. proxy.location takes any of ${PROXY_LOCATION_COUNTRIES} ISO country codes and works with any API key, the free one included, and proxy.url routes through a proxy server you supply instead. ScraperAPI limits Hobby and Startup to the US and EU regions, with individual country codes from the Business plan at $299 up.`,
     answer: (
       <div>
         Yes.{' '}
         <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
-        takes any of 181 ISO country codes and works with any API key, the free
-        one included, and{' '}
+        takes any of {PROXY_LOCATION_COUNTRIES} ISO country codes and works with
+        any API key, the free one included, and{' '}
         <Link href='/docs/api/parameters/proxy/url'>proxy.url</Link> routes
         through a proxy server you supply instead. ScraperAPI limits Hobby and
         Startup to the US and EU regions, with individual country codes from{' '}

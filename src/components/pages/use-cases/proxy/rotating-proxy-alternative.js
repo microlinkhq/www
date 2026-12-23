@@ -1,3 +1,4 @@
+import { PROXY_LOCATION_COUNTRIES } from '../../../../helpers/proxy-locations'
 import { ENTRY_VOLUME, STARTING_PRICE_EUR } from '../../../../helpers/pro-plans'
 
 export const CONTENT = {
@@ -132,8 +133,7 @@ for (const url of urls) {
     },
     {
       question: 'Can I still choose the exit country without a proxy pool?',
-      answer:
-        'Yes. Pass [proxy.location](/docs/api/parameters/proxy/location) with a two-letter ISO country code; 181 countries are supported and the default is us. The rest of the routing stays automatic.'
+      answer: `Yes. Pass [proxy.location](/docs/api/parameters/proxy/location) with a two-letter ISO country code; ${PROXY_LOCATION_COUNTRIES} countries are supported and the default is us. The rest of the routing stays automatic.`
     },
     {
       question: 'Do I need to enable the proxy on every scraping request?',
