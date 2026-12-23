@@ -66,7 +66,38 @@ const DEMO_HEROES = [
     '/screenshot'
   ],
   ['embedly', 'The Embedly alternative for a lower price per URL', '/embed'],
-  ['iframely', 'The Iframely alternative for pricing by the request', '/embed']
+  ['iframely', 'The Iframely alternative for pricing by the request', '/embed'],
+  [
+    'cloudflare',
+    'The Cloudflare alternative for screenshots with no setup',
+    '/screenshot'
+  ],
+  [
+    'url2png',
+    'The URL2PNG alternative for screenshots, PDF, and metadata',
+    '/screenshot'
+  ],
+  [
+    'firecrawl',
+    'The Firecrawl alternative for one flat price per request',
+    '/markdown'
+  ],
+  [
+    'context-dev',
+    'The Context.dev alternative for brand data in one request',
+    '/metadata'
+  ]
+]
+
+const LIVE_DEMOS = [
+  [
+    'cloudflare',
+    ['LIVE_SCREENSHOT_URL', '&embed=screenshot.url'],
+    ['Microlink', 'Cloudflare Browser Run']
+  ],
+  ['url2png', ['UNAVATAR_SCREENSHOT_URL'], ['Microlink']],
+  ['firecrawl', ['LIVE_MARKDOWN_URL'], []],
+  ['context-dev', ['LIVE_METADATA_URL'], []]
 ]
 
 const HEROES = import.meta.glob('../../../src/components/pages/*/hero.js')
@@ -117,3 +148,23 @@ describe.each(DEMO_HEROES)('%s hero', (slug, title, productHref) => {
     })
   })
 })
+
+test.each(LIVE_DEMOS)(
+  '%s hero links to its live request in a new tab',
+  async (slug, [name, suffix = ''], terminals) => {
+    const shared = await import(
+      `../../../src/components/pages/${slug}/shared.js`
+    )
+    const html = await renderHero(slug)
+    const href = `${shared[name]}${suffix}`.replaceAll('&', '&amp;')
+    expect(html).toMatch(
+      new RegExp(
+        `href="${href.replace(
+          /[.*+?^${}()|[\]\\]/g,
+          '\\$&'
+        )}"[^>]*target="_blank"[^>]*aria-label="[^"]+"`
+      )
+    )
+    for (const terminal of terminals) expect(plain(html)).toContain(terminal)
+  }
+)
