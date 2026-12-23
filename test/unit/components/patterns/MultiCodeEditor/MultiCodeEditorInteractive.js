@@ -84,3 +84,16 @@ test.each([
   )
   expect(html.includes(OPEN_IN_BROWSER)).toBe(opens)
 })
+
+test.each([
+  ['no content type', {}],
+  ['no headers', undefined]
+])('renders a response with %s', (_, headers) => {
+  const html = renderMarkup(
+    <MultiCodeEditorInteractive
+      mqlCode={{ url: 'https://example.com' }}
+      defaultResponseData={{ ...RESPONSE, headers }}
+    />
+  )
+  expect(html).toContain('role="tabpanel"')
+})

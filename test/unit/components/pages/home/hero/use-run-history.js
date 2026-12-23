@@ -1,14 +1,15 @@
-import fs from 'node:fs'
-import path from 'node:path'
-import { describe, expect, test } from 'vitest'
+import React, { act } from 'react'
+import { describe, expect, test, vi } from 'vitest'
 
 import {
   moveHistory,
   startHistory,
   historyDirection,
   stepHistory,
+  useRunHistory,
   visitEntry
 } from '../../../../../../src/components/pages/home/hero/use-run-history'
+import { mountInFakeDom } from '../../../../../utils/fake-dom'
 
 const screenshot = { q: 'take screenshot of apple.com', product: null }
 const pdf = { q: 'generate PDF of raycast.com', product: 'pdf' }
@@ -74,29 +75,22 @@ test('a negative step is back and zero or a positive step is forward', () => {
   expect(historyDirection(1)).toBe('forward')
 })
 
-test('the hero ignores a step that does not move', () => {
-  const hero = fs.readFileSync(
-    path.join(process.cwd(), 'src/components/pages/home/hero/index.js'),
-    'utf8'
-  )
-  const navigate = hero.slice(
-    hero.indexOf('const navigate'),
-    hero.indexOf('const onEditorInput')
-  )
-  expect(navigate).toContain('const entry = runHistory.step(offset)')
-  expect(navigate).toMatch(/if \(!entry\) return/)
+test('stepping past either end leaves the history as it was', async () => {
+  let history
+  const Probe = () => {
+    history = useRunHistory(screenshot)
+    return null
+  }
+  const step = offset => act(async () => history.step(offset))
 
-  const source = fs.readFileSync(
-    path.join(
-      process.cwd(),
-      'src/components/pages/home/hero/use-run-history.js'
-    ),
-    'utf8'
-  )
-  const step = source.slice(source.indexOf('const step = offset'))
-  expect(step).toContain('stepHistory(history, offset)')
-  expect(step).toContain('if (!next) return null')
-  expect(step.indexOf('if (!next) return null')).toBeLessThan(
-    step.indexOf('setHistory(next)')
-  )
+  const page = await mountInFakeDom(<Probe />)
+  expect(await step(-1)).toBeNull()
+  expect(await step(1)).toBeNull()
+  expect(history).toMatchObject({ entries: [screenshot], index: 0 })
+
+  await act(async () => history.visit(pdf.q, pdf.product))
+  expect(await step(-1)).toEqual(screenshot)
+  expect(history.index).toBe(0)
+  await page.unmount()
+  vi.unstubAllGlobals()
 })

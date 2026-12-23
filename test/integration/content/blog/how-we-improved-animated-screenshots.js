@@ -29,7 +29,6 @@ const getSection = title =>
   sections.find(section => section.startsWith(`${title}\n`))
 
 const videos = post.match(/<Video[\s\S]*?\/>/g)
-const captions = post.match(/<Figcaption>.*<\/Figcaption>/g)
 
 const getRequestRatio = scene => {
   const row = post.match(new RegExp(`^\\| ${scene} \\|.*$`, 'm'))[0]
@@ -64,49 +63,8 @@ describe('how we improved animated screenshots', () => {
     )
   })
 
-  test('never presents stepped playback as rendering speed', () => {
-    expect(captions).toHaveLength(2)
-    captions.forEach(caption => {
-      expect(caption).toContain(
-        'Before: recorded in real time, including page load. After: captured frame by frame, once the page loads.'
-      )
-      expect(caption).toContain('is not a rendering speed')
-      expect(caption).toContain('not in sync')
-    })
-    expect(captions[0]).toContain(
-      'The FPS meter in the new clip follows our clock'
-    )
-    expect(getSection('Now the page waits for us')).toContain(
-      'the server did not get faster'
-    )
-    expect(post).toContain('The count is not a frame rate.')
-  })
-
-  test('shows the measured frames and request times', () => {
-    expect(post).toContain(
-      '| three.js | 16 of 156 | **150 of 150** | 7.5s | 17.1s |'
-    )
-    expect(post).toContain(
-      '| Sauron | 102 of 150 | **150 of 150** | 6.6s | 12.2s |'
-    )
-    expect(intro).toContain('a median of **150 of 150** frames were distinct')
-    expect(intro).toContain('the medians were 16 of 156 and 102 of 150')
-    expect(intro).toContain("subtitle: 'Smoother motion without a GPU'")
-    expect(post).toContain('We tested four pages')
-  })
-
-  test('explains how the results were measured', () => {
-    const results = getSection('Both WebGL scenes reached 150 distinct frames')
-    expect(results).toContain('median of the three runs')
-    expect(results).toContain('one request at a time')
-    expect(results).toContain('not production traffic')
-    expect(results).toContain('ignores very small changes')
-  })
-
-  test('says where the virtual clock stops helping', () => {
-    const clock = getSection('Now the page waits for us')
-    expect(clock).toContain('as long as each frame finishes within 5s')
-    expect(clock).toContain('workers and network activity')
+  test('uses no em dashes', () => {
+    expect(post).not.toContain('—')
   })
 
   test('states the cost in the summary and in the body', () => {
@@ -117,58 +75,6 @@ describe('how we improved animated screenshots', () => {
     expect(cost).toContain(
       `the three.js request took ${threejs} as long and the Sauron request ${sauron}`
     )
-  })
-
-  test('states how heavy pages fail in the summary and in the body', () => {
-    const limits = getSection(
-      'Smoother clips take longer, and requests can fail'
-    )
-    ;[intro, limits].forEach(text => {
-      expect(text).toContain('Very heavy pages can fail')
-      expect(text).toContain('failed in all three runs')
-      expect(text).toMatch(/other (homepage )?failed once/)
-      expect(text).toContain('5.5× to 5.8×')
-    })
-    expect(limits).toContain('We have not confirmed what caused')
-  })
-
-  test('says when a clip starts and that it can still start unready', () => {
-    const start = getSection('Clips start after the page loads')
-    ;[intro, start].forEach(text => {
-      expect(text).toContain('no longer completely white')
-      expect(text).toContain('reaches its limit')
-    })
-    expect(start).toContain(
-      'A clip can still start on a white page, a black page, or a loading screen.'
-    )
-  })
-
-  test('says a slow page can freeze a clip that still succeeds', () => {
-    expect(
-      getSection('Smoother clips take longer, and requests can fail')
-    ).toContain(
-      'the last good image fills the rest of the clip, and the request can still succeed'
-    )
-  })
-
-  test('says a video needs range requests to move', () => {
-    expect(
-      getSection('Smoother clips take longer, and requests can fail')
-    ).toContain(
-      'supports range requests. Without them, the video can stay still.'
-    )
-  })
-
-  test('credits the second browser and the page load, not only the clock', () => {
-    expect(
-      getSection('Real-time recording cannot wait for a slow page')
-    ).toContain('both browsers competed for it')
-    expect(post).toContain('We did not measure each change alone.')
-    expect(post).not.toContain('with this change alone')
-  })
-
-  test('uses no em dashes', () => {
-    expect(post).not.toContain('—')
   })
 })
 

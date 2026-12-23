@@ -7,6 +7,40 @@ import theme from '../../src/theme'
 
 const HTML_NAMESPACE = 'http://www.w3.org/1999/xhtml'
 
+const HTML_TOKEN = /<(\/?)([\w-]+)([^>]*?)(\/?)>|[^<]+/g
+const HTML_ATTRIBUTE = /([\w-]+)(?:="([^"]*)")?/g
+const HTML_ENTITIES = {
+  '&lt;': '<',
+  '&gt;': '>',
+  '&quot;': '"',
+  '&#x27;': "'",
+  '&amp;': '&'
+}
+
+const decodeEntities = text =>
+  text.replace(/&(lt|gt|quot|#x27|amp);/g, entity => HTML_ENTITIES[entity])
+
+const appendHtml = (root, html) => {
+  let parent = root
+  for (const [token, closes, name, attributes, isVoid] of html.matchAll(
+    HTML_TOKEN
+  )) {
+    if (closes) parent = parent.parentNode
+    else if (name) {
+      const node = new FakeNode(name, root.ownerDocument)
+      for (const [, key, value = ''] of attributes.matchAll(HTML_ATTRIBUTE)) {
+        node.setAttribute(key, decodeEntities(value))
+      }
+      parent.appendChild(node)
+      if (!isVoid) parent = node
+    } else {
+      parent.appendChild(
+        new FakeNode('#text', root.ownerDocument, decodeEntities(token))
+      )
+    }
+  }
+}
+
 const reactProps = node => {
   const key = Object.keys(node).find(name => name.startsWith('__reactProps$'))
   return key ? node[key] : {}
@@ -54,6 +88,24 @@ class FakeNode {
       : []
   }
 
+  get innerHTML () {
+    return this.html ?? ''
+  }
+
+  set innerHTML (html) {
+    this.html = html
+    this.childNodes = []
+    appendHtml(this, html)
+  }
+
+  get parentElement () {
+    return this.parentNode
+  }
+
+  contains (node) {
+    return descendants(this).includes(node)
+  }
+
   get previousElementSibling () {
     const elements = (this.parentNode?.childNodes ?? []).filter(
       node => node.nodeType === 1
@@ -87,6 +139,8 @@ class FakeNode {
           .split(' ')
           .includes(simple.slice(1))
       }
+      const present = simple.match(/^\[([\w-]+)\]$/)
+      if (present) return present[1] in this.attributes
       const attribute = simple.match(/^\[([\w-]+)="([^"]*)"\]$/)
       if (attribute) return this.attributes[attribute[1]] === attribute[2]
       return this.nodeName === simple.toUpperCase()
@@ -117,7 +171,7 @@ class FakeNode {
   }
 
   querySelector (selector) {
-    const matchers = selector.split(',').map(attributeMatcher)
+    const matchers = selector.split(',').map(selectorMatcher)
     return (
       descendants(this)
         .slice(1)
@@ -163,20 +217,40 @@ const createDocument = () => {
     createElementNS: (_, name) => new FakeNode(name, document),
     createTextNode: text => new FakeNode('#text', document, text)
   }
+  document.createTreeWalker = root => {
+    const texts = descendants(root).filter(node => node.nodeType === 3)
+    return { nextNode: () => texts.shift() ?? null }
+  }
   document.documentElement = new FakeNode('html', document)
   return document
 }
 
+export const DECODES_IMAGES = {
+  enhance: node => {
+    node.decode = async () => {}
+  }
+}
+
+export const parseHtml = html => {
+  const root = createDocument().createElement('body')
+  appendHtml(root, html)
+  return root
+}
+
 const ATTRIBUTE_SELECTOR = /^\s*\[([\w-]+)="([^"]*)"\]\s*$/
 
-const attributeMatcher = selector => {
+const TAG_SELECTOR = /^\s*([a-z][a-z0-9]*)\s*$/
+
+const selectorMatcher = selector => {
+  const tag = selector.match(TAG_SELECTOR)?.[1].toUpperCase()
+  if (tag) return node => node.nodeName === tag
   const match = selector.match(ATTRIBUTE_SELECTOR)
   if (!match) throw new Error(`fake DOM cannot match the selector ${selector}`)
   const [, name, value] = match
   return node => node.attributes?.[name] === value
 }
 
-const descendants = node => [
+export const descendants = node => [
   node,
   ...node.childNodes.flatMap(child => descendants(child))
 ]
@@ -223,10 +297,10 @@ export const mountInFakeDom = async (
   const all = predicate => descendants(container).filter(predicate)
   const byLabel = label =>
     all(node => node.attributes['aria-label'] === label)[0]
-  const pressMouse = node =>
+  const pressMouse = (node, handledBy) =>
     run(() => {
       let keepsFocus = false
-      reactProps(node).onMouseDown?.({
+      reactProps(handledBy).onMouseDown?.({
         target: node,
         preventDefault: () => {
           keepsFocus = true
@@ -268,13 +342,21 @@ export const mountInFakeDom = async (
       ),
     run,
     rerender,
-    click: async (node, whileHeld) => {
+    fireError: node => run(() => reactProps(node).onError({ target: node })),
+    input: node => run(() => reactProps(node).onInput({ target: node })),
+    click: async (node, whileHeld, { bubblesTo = node, ...event } = {}) => {
       if (reactProps(node).disabled) return
       node.clickRuns = (node.clickRuns ?? 0) + 1
-      await pressMouse(node)
+      await pressMouse(node, bubblesTo)
       await whileHeld?.()
-      await run(() => reactProps(node).onClick({ target: node }))
+      await run(() => reactProps(bubblesTo).onClick({ target: node, ...event }))
     },
+    fireOnDocument: (type, event) =>
+      run(() =>
+        document.listeners
+          .filter(([name]) => name === type)
+          .forEach(([, listener]) => listener({ type, ...event }))
+      ),
     unmount: () => run(() => root.unmount())
   }
 }

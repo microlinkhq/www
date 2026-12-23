@@ -1,10 +1,15 @@
 import React from 'react'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import Checkout, {
   BUY_REDIRECT,
   buyCta
 } from '../../../../src/components/patterns/Checkout'
+import { mountInFakeDom } from '../../../utils/fake-dom'
 import { renderMarkup } from '../../../utils/render-markup'
+
+vi.mock('helpers/gtag', () => ({
+  trackEvent: (...args) => globalThis.__trackEvent?.(...args)
+}))
 
 const hrefOf = markup => {
   const [, href] = markup.match(/href="([^"]+)"/)
@@ -65,5 +70,25 @@ describe('Checkout', () => {
       })
     )
     expect(url.searchParams.get('cta')).toBe('embed-url:antibot')
+  })
+
+  test('Buy records the purchase with a beacon, which survives the navigation', async () => {
+    const track = vi.fn()
+    vi.stubGlobal('__trackEvent', track)
+    const page = await mountInFakeDom(
+      <Checkout cta='pricing:buy' requests={140000} />,
+      { window: { location: { search: '' } } }
+    )
+    const [link] = page.all(node => node.nodeName === 'A')
+    await page.click(link)
+    const [event, details] = track.mock.calls.find(([name]) => name === 'buy')
+    expect(event).toBe('buy')
+    expect(details).toMatchObject({
+      cta: 'pricing:buy',
+      requests: 140000,
+      transport_type: 'beacon'
+    })
+    await page.unmount()
+    vi.unstubAllGlobals()
   })
 })

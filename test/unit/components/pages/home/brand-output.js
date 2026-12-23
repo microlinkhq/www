@@ -6,6 +6,7 @@ import {
   hasBrand
 } from '../../../../../src/components/pages/home/brand-output'
 import { BrandSections } from '../../../../../src/components/pages/design-md/brand-sections'
+import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { renderMarkup, textOf } from '../../../../utils/render-markup'
 import linear from '../../../../utils/fixtures/brand/linear.app.json'
 import stripe from '../../../../utils/fixtures/brand/stripe.com.json'
@@ -153,4 +154,24 @@ describe('home brand output', () => {
     expect(brandNameFor('not a url')).toBe('')
     expect(brandNameFor(undefined)).toBe('')
   })
+})
+
+test('a click on a color copies it', async () => {
+  const writeText = vi.fn()
+  vi.stubGlobal('navigator', { clipboard: { writeText } })
+  const page = await mountInFakeDom(
+    <BrandOutput
+      brand={{ colors: { primary: '#533AFD' } }}
+      url='https://stripe.com'
+    />
+  )
+  const [swatch] = page.all(node =>
+    node.attributes['aria-label']?.startsWith('Copy ')
+  )
+
+  await page.click(swatch)
+
+  expect(writeText).toHaveBeenCalledWith('#533AFD')
+  await page.unmount()
+  vi.unstubAllGlobals()
 })
