@@ -2,8 +2,7 @@
 
 import React from 'react'
 import { theme } from 'theme'
-import { Check, Clipboard, Download, ExternalLink, Loader } from 'lucide-react'
-import styled, { keyframes } from 'styled-components'
+import { Check, Clipboard, Download, ExternalLink } from 'lucide-react'
 
 import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import Caps from 'components/elements/Caps'
@@ -13,19 +12,7 @@ import {
   ActionButton,
   ActionLink
 } from 'components/patterns/Tools/ActionButton'
-
-const spinAnimation = keyframes`
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-`
-
-const SpinningLoader = styled(Loader)`
-  animation: ${spinAnimation} 1s linear infinite;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-`
+import { SpinningLoader } from 'components/patterns/Tools/SpinningLoader'
 
 const SECONDARY_ACTION = {
   bg: 'white',

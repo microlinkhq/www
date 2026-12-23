@@ -74,7 +74,7 @@ import {
 import { ConversionLoading } from 'components/pages/markdown/tool/preview/conversion-loading'
 import { MarkdownActions } from 'components/pages/markdown/tool/preview/markdown-actions'
 import { MarkdownContent } from 'components/pages/markdown/tool/preview/markdown-content'
-import { SpinningLoader } from 'components/pages/markdown/tool/spinning-loader'
+import { SpinningLoader } from 'components/patterns/Tools/SpinningLoader'
 import { useMarkdownEditor } from 'components/pages/markdown/tool/use-markdown-editor'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { useForcedError } from 'components/hook/use-forced-error'
@@ -351,14 +351,6 @@ const UnsavedChangesModal = ({ onSave, onDiscard, onClose }) => (
   </ModalBackdrop>
 )
 
-const MotionSafeAdvancedToggle = styled(AdvancedToggle)`
-  @media (prefers-reduced-motion: reduce) {
-    svg {
-      transition: none;
-    }
-  }
-`
-
 const SettingsIconButton = styled(Box).attrs({ as: 'button', type: 'button' })`
   ${theme({
     borderRadius: '50%',
@@ -505,7 +497,7 @@ const SettingsPopover = ({
     ))}
 
     <Box css={theme({ pt: 2, borderTop: 1, borderColor: 'black05', mt: 2 })}>
-      <MotionSafeAdvancedToggle
+      <AdvancedToggle
         onClick={() => setShowAdvanced(prev => !prev)}
         aria-expanded={showAdvanced}
         aria-controls='md-advanced-options'
@@ -517,7 +509,7 @@ const SettingsPopover = ({
           }}
         />
         Advanced options
-      </MotionSafeAdvancedToggle>
+      </AdvancedToggle>
 
       {showAdvanced
         ? (

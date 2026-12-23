@@ -9,7 +9,7 @@ import { NerdStatsToggle } from 'components/patterns/NerdStats/NerdStats'
 
 import { ActionButton } from 'components/patterns/Tools/ActionButton'
 
-import { SpinningLoader } from '../spinning-loader'
+import { SpinningLoader } from 'components/patterns/Tools/SpinningLoader'
 
 export const MarkdownActions = ({
   handleCopy,

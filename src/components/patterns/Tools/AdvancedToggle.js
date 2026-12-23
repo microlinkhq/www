@@ -36,4 +36,10 @@ export const AdvancedToggle = styled(Flex).attrs({
   svg {
     transition: transform 200ms ease;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    svg {
+      transition: none;
+    }
+  }
 `

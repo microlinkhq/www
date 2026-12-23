@@ -123,13 +123,13 @@ const CenteredState = props => (
 )
 
 export const PreviewEmptyScreen = props => (
-  <CenteredState key='empty'>
+  <CenteredState>
     <PreviewEmptyState {...props} />
   </CenteredState>
 )
 
 export const PreviewErrorState = ({ error, onRetry, signupSource }) => (
-  <CenteredState key='error'>
+  <CenteredState>
     <ToolError error={error} onRetry={onRetry} source={signupSource} />
   </CenteredState>
 )

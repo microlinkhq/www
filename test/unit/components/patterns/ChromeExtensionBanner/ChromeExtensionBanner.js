@@ -155,3 +155,12 @@ test('the compact banner takes the layout its page gives it', () => {
     renderMarkup(<ChromeExtensionBannerCompact data-placement='playground' />)
   ).toContain('data-placement="playground"')
 })
+
+test('a page can replace the highlights of the PDF banner', () => {
+  const text = textOf(
+    renderMarkup(<ChromeExtensionBanner highlights={['Only this one']} />)
+  )
+
+  expect(text).toContain('Only this one')
+  expect(text).not.toContain('PDFs bundled in one ZIP')
+})
