@@ -15,6 +15,7 @@ const SITE_NAVIGATION = 'Site navigation'
 const DOCS_SIDEBAR = 'Docs sidebar'
 
 const PAGES = {
+  '/': undefined,
   '/pricing/': 'Pricing - Microlink',
   '/blog/google-goto/': 'Google Goto URLs, explained - Microlink Blog',
   '/link-preview/': 'Link Preview API: URL Unfurling &amp; Open Graph Metadata',
@@ -256,6 +257,7 @@ describe.each(['production', 'preview'])(
         'blog/google-goto.md',
         'link-preview.md',
         'about.md',
+        'index.md',
         'docs/api/parameters/meta.md',
         'docs/guides/metadata.md',
         'docs/sdk.md',
@@ -267,6 +269,15 @@ describe.each(['production', 'preview'])(
 
     test('names a docs page with an empty frontmatter title after its metadata', () => {
       expect(readPublic('docs/sdk.md')).toBe(`# SDK\n\n${CONTENT}\n`)
+    })
+
+    test('lists the home page under its own route', () => {
+      expect(readPublic('llms.txt')).toContain(
+        `[${readPublic('index.md')
+          .split('\n')[0]
+          .slice(2)}](https://microlink.io/index.md)`
+      )
+      expect(readPublic('index.md')).toMatch(/^# Home\n/)
     })
 
     test('keeps the frontmatter title of a docs page', () => {
@@ -282,3 +293,34 @@ describe.each(['production', 'preview'])(
     })
   }
 )
+
+describe('page markdown files when the pages cannot be queried', () => {
+  let root
+
+  afterAll(() => {
+    vi.restoreAllMocks()
+    delete require.cache[require.resolve(GATSBY_NODE)]
+    fs.rmSync(root, { recursive: true, force: true })
+  })
+
+  test('fails the build and writes no index', async () => {
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'page-markdown-'))
+    writeFixture(root, 'public/sitemap-index.xml', SITEMAP_INDEX)
+    writeFixture(root, 'public/sitemap-0.xml', SITEMAP_CHUNK)
+    const panics = []
+    vi.spyOn(process, 'cwd').mockReturnValue(root)
+    delete require.cache[require.resolve(GATSBY_NODE)]
+
+    await require(GATSBY_NODE).onPostBuild({
+      graphql: async () => ({ errors: ['broken'] }),
+      reporter: {
+        info: () => {},
+        warn: () => {},
+        panicOnBuild: message => panics.push(message)
+      }
+    })
+
+    expect(panics).toContain('Error while generating page markdown files')
+    expect(fs.existsSync(path.join(root, 'public', 'llms.txt'))).toBe(false)
+  })
+})

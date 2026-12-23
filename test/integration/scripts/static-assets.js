@@ -1,7 +1,9 @@
+import { execFile } from 'node:child_process'
 import fs from 'node:fs'
 import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
+import { promisify } from 'node:util'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
 import { downloadImage } from '../../../scripts/static-assets'
@@ -50,6 +52,40 @@ afterAll(() => new Promise(resolve => server.close(resolve)))
 
 beforeEach(() => {
   imagesFolder = fs.mkdtempSync(path.join(os.tmpdir(), 'static-assets-'))
+})
+
+describe('the script', () => {
+  it('moves the frontmatter image of a post next to the site', async () => {
+    const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'static-assets-repo-'))
+    for (const file of [
+      'scripts/static-assets.js',
+      'scripts/frontmatter.js',
+      'src/helpers/git/index.js'
+    ]) {
+      fs.mkdirSync(path.join(repo, path.dirname(file)), { recursive: true })
+      fs.copyFileSync(file, path.join(repo, file))
+    }
+    fs.symlinkSync(
+      path.join(process.cwd(), 'node_modules'),
+      path.join(repo, 'node_modules')
+    )
+    fs.writeFileSync(
+      path.join(repo, 'post.md'),
+      `---\ntitle: 'A post'\nimage: '${origin}/450x300'\n---\nBody\n`
+    )
+    const run = promisify(execFile)
+    await run('git', ['init', '--quiet'], { cwd: repo })
+
+    await run(process.execPath, ['scripts/static-assets.js', 'post.md'], {
+      cwd: repo
+    })
+
+    const [image] = fs.readdirSync(path.join(repo, 'static/images'))
+    expect(image).toMatch(hashedName('450x300', '.svg'))
+    expect(fs.readFileSync(path.join(repo, 'post.md'), 'utf8')).toBe(
+      `---\ntitle: 'A post'\nimage: '/images/${image}'\n---\nBody\n`
+    )
+  })
 })
 
 describe('downloadImage', () => {

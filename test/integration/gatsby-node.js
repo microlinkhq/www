@@ -303,4 +303,41 @@ describe('embed provider pages in develop', () => {
   test('drops a templated provider page', () => {
     expect(developPage('/tools/embed-url/23hq/')).toHaveBeenCalledOnce()
   })
+
+  test.each(['/tools/embed-url/', '/pricing/'])('keeps %s', pagePath => {
+    expect(developPage(pagePath)).not.toHaveBeenCalled()
+  })
+})
+
+describe('the date of a file node', () => {
+  const [[stampedFile, stamp]] = Object.entries(
+    require(path.join(process.cwd(), 'data/git-timestamps-modified.json'))
+  )
+
+  const lastmodOf = async (file, mtime) => {
+    const createNodeField = vi.fn()
+    await onCreateNode({
+      node: {
+        internal: { type: 'File' },
+        absolutePath: path.join(process.cwd(), file),
+        mtime
+      },
+      actions: { createNodeField }
+    })
+    return createNodeField.mock.calls.map(([{ name, value }]) => [name, value])
+  }
+
+  test('is its git stamp', async () => {
+    expect(await lastmodOf(stampedFile, 'mtime')).toEqual([['lastmod', stamp]])
+  })
+
+  test('is its mtime without a stamp', async () => {
+    expect(await lastmodOf('src/untracked.js', 'mtime')).toEqual([
+      ['lastmod', 'mtime']
+    ])
+  })
+
+  test('is left unset without a stamp or an mtime', async () => {
+    expect(await lastmodOf('src/untracked.js')).toEqual([])
+  })
 })

@@ -41,6 +41,7 @@ let calls
 let failing
 let logs
 let graphqlErrors
+let pagePaths
 
 const write = (relativePath, content) => {
   const file = path.join(root, relativePath)
@@ -75,7 +76,7 @@ const graphql = async query => {
   return {
     data: {
       allSitePage: {
-        nodes: [...Object.keys(PAGE_HTML), '/404/'].map(path => ({ path }))
+        nodes: pagePaths.map(path => ({ path }))
       },
       allMdx: {
         nodes: [
@@ -122,6 +123,7 @@ beforeEach(() => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), 'og-cards-'))
   failing = []
   graphqlErrors = undefined
+  pagePaths = [...Object.keys(PAGE_HTML), '/404/']
   write('data/git-timestamps-modified.json', '{}')
   write('public/sitemap-index.xml', SITEMAP_INDEX)
   write(
@@ -249,6 +251,12 @@ describe('og card generation', () => {
     await build()
     writePage(PRICING, '<meta property="og:title" content="New price"/>')
     failing = [PRICING]
+    await build()
+    expect(ogPanics()).toEqual([])
+  })
+
+  test('passes a build that has no page to render', async () => {
+    pagePaths = []
     await build()
     expect(ogPanics()).toEqual([])
   })

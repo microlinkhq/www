@@ -97,6 +97,29 @@ describe('sitemap pages', () => {
     expect(pages).toEqual([{ path: '/api', lastmod: 'content' }])
   })
 
+  test('keeps the date of a route that a later entry does not date', () => {
+    const pages = resolve({
+      pages: ['/a', '/b'],
+      mdx: [
+        { fields: { slug: '/a', lastmod: 'content' } },
+        { fields: { slug: '/a/' }, frontmatter: {} }
+      ],
+      files: [
+        pageFile({ name: 'b', lastmod: 'file' }),
+        pageFile({ relativeDirectory: 'b', name: 'index', mtime: null })
+      ]
+    })
+    expect(pages.map(page => page.lastmod)).toEqual(['content', 'file'])
+  })
+
+  test('ignores a content entry without a slug', () => {
+    const pages = resolve({
+      pages: ['/a'],
+      mdx: [{ frontmatter: { date: '2025-01-01' } }]
+    })
+    expect(pages).toEqual([{ path: '/a', lastmod: null }])
+  })
+
   test('leaves a page nothing dates without lastmod', () => {
     expect(resolve({ pages: ['/nowhere'] })).toEqual([
       { path: '/nowhere', lastmod: null }
