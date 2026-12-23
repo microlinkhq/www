@@ -28,7 +28,7 @@ export const ToolLoadingState = ({ label, maxWidth, maxHeight, children }) => (
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        position: children === undefined ? undefined : 'relative'
+        position: 'relative'
       })}
     >
       {children}
