@@ -14,9 +14,6 @@ import {
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../utils/render-markup'
 
-vi.mock('helpers/copy-text', () => ({
-  copyText: (...args) => globalThis.__copyText(...args)
-}))
 vi.mock('components/patterns/Microlink/Microlink', () => ({
   default: () => null
 }))
@@ -124,18 +121,18 @@ describe('InteractiveExample copy', () => {
   })
 
   test('copies the iframe API URL and confirms it', async () => {
-    const copyText = vi.fn(async () => true)
-    vi.stubGlobal('__copyText', copyText)
+    const writeText = vi.fn(async () => {})
+    vi.stubGlobal('navigator', { clipboard: { writeText } })
     page = await mount()
     await copy()
-    expect(copyText.mock.calls[0][0]).toMatch(
+    expect(writeText.mock.calls[0][0]).toMatch(
       /^https:\/\/api\.microlink\.io\?iframe&url=/
     )
     expect(page.byLabel('Copied!')).toBeDefined()
   })
 
   test('a copy that fails does not claim it copied', async () => {
-    vi.stubGlobal('__copyText', async () => false)
+    vi.stubGlobal('navigator', {})
     page = await mount()
     await copy()
     expect(page.byLabel('Copied!')).toBeUndefined()
