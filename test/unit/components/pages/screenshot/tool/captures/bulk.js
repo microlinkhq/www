@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'vitest'
 
-import { getRequestOptions } from '../../../../../../../src/components/pages/screenshot/tool/bulk/request-options'
+import { BULK_CAPTURE } from '../../../../../../../src/components/pages/screenshot/tool/captures/bulk'
+
+const { getRequestOptions } = BULK_CAPTURE
 
 describe('screenshot batch request options', () => {
   const options = {

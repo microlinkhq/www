@@ -12,3 +12,17 @@ export const formatFileSize = bytes => {
   const kb = bytes / 1000
   return kb >= 1000 ? `${(kb / 1000).toFixed(2)} MB` : `${kb.toFixed(0)} KB`
 }
+
+export const formatDuration = (ms, { hasMilliseconds = false } = {}) => {
+  if (ms == null) return null
+  const totalSeconds = ms / 1000
+  if (totalSeconds >= 60) {
+    const mins = Math.floor(totalSeconds / 60)
+    const secs = Math.round(totalSeconds % 60)
+    return `${mins}m ${secs}s`
+  }
+  if (hasMilliseconds && totalSeconds < 1) {
+    return `${Math.round(ms)} milliseconds`
+  }
+  return `${totalSeconds.toFixed(3)} seconds`
+}

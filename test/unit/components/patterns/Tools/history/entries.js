@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import {
-  MAX_HISTORY_ITEMS,
   addHistoryEntry,
-  dropExpiredEntries
-} from '../../../../../../../src/components/pages/screenshot/tool/bulk-tool/history-entries'
+  dropExpiredEntries,
+  removeHistoryEntries
+} from '../../../../../../src/components/patterns/Tools/history/entries'
 
 const NOW = 1_800_000_000_000
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -34,16 +34,17 @@ describe('dropExpiredEntries', () => {
 
 describe('addHistoryEntry', () => {
   test('puts the new entry first and keeps the newest ones', () => {
-    const full = Array.from({ length: MAX_HISTORY_ITEMS }, (_, id) => ({ id }))
-    const history = addHistoryEntry(full, { id: 'new' })
-    expect(history).toHaveLength(MAX_HISTORY_ITEMS)
-    expect(history[0]).toEqual({ id: 'new' })
-    expect(history.at(-1)).toEqual({ id: MAX_HISTORY_ITEMS - 2 })
+    const history = addHistoryEntry([{ id: 'b' }, { id: 'a' }], { id: 'c' }, 2)
+    expect(history).toEqual([{ id: 'c' }, { id: 'b' }])
   })
+})
 
-  test('replaces a broken history', () => {
-    expect(addHistoryEntry({ broken: true }, { id: 'new' })).toEqual([
-      { id: 'new' }
+describe('removeHistoryEntries', () => {
+  test('removes every listed id and keeps the order of the rest', () => {
+    const history = [{ id: 'c' }, { id: 'b' }, { id: 'a' }]
+    expect(removeHistoryEntries(history, ['b', 'missing'])).toEqual([
+      { id: 'c' },
+      { id: 'a' }
     ])
   })
 })

@@ -1,5 +1,3 @@
-import { extractNerdStats } from 'components/patterns/NerdStats/NerdStats'
-
 export const createSkippedResult = url => ({
   url,
   success: false,
@@ -8,15 +6,6 @@ export const createSkippedResult = url => ({
     code: 'ERATE',
     message: 'Skipped: daily limit reached'
   }
-})
-
-export const getResponseDetails = response => ({
-  nerdStats: extractNerdStats(response?.response?.headers),
-  responseData: JSON.stringify(
-    { status: response.status, data: response.data },
-    null,
-    2
-  )
 })
 
 export const getBatchTotals = results => ({

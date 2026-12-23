@@ -50,10 +50,8 @@ export {
 
 export const LAYOUT_PIVOT = 1200
 export const MOBILE_BP = 768
-export const DEFAULT_THUMB_SIZE = 244
-export const DEFAULT_THUMB_QUALITY = 0.85
-export const MAX_HISTORY_ITEMS = 12
-export const HISTORY_MAX_AGE_MS = 24 * 60 * 60 * 1000
+const DEFAULT_THUMB_SIZE = 244
+const DEFAULT_THUMB_QUALITY = 0.85
 
 export const FORMAT_OPTIONS = [
   { value: 'png', label: 'PNG' },

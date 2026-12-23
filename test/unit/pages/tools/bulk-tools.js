@@ -22,11 +22,13 @@ vi.mock('components/hook/use-local-storage', async importOriginal => {
 })
 vi.mock('components/hook/use-zip-download', () => ({
   useZipDownload: archiveName => ({
-    isZipping: false,
-    zipError: '',
+    ...globalThis.__zipStatus,
     downloadZip: files => globalThis.__downloadZip(archiveName, files),
     clearZipStatus: () => {}
   })
+}))
+vi.mock('components/hook/use-query-state', () => ({
+  useQueryState: () => [globalThis.__query ?? {}, () => {}]
 }))
 vi.mock('helpers/gtag', () => ({
   trackEvent: (...args) => globalThis.__trackEvent(...args)
@@ -168,6 +170,8 @@ describe.each(TOOLS)('$name', tool => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'], now: NOW })
     storage.clear()
+    vi.stubGlobal('__query', {})
+    vi.stubGlobal('__zipStatus', { isZipping: false, zipError: '' })
     vi.stubGlobal('__trackEvent', vi.fn())
     vi.stubGlobal('__downloadZip', vi.fn())
     vi.stubGlobal('__request', vi.fn(respond(tool.data)))
@@ -296,6 +300,45 @@ describe.each(TOOLS)('$name', tool => {
     expect(globalThis.__request).not.toHaveBeenCalled()
   })
 
+  test('?state= shows its error while no batch has run', async () => {
+    vi.stubGlobal('__query', { state: 'ETIMEOUT' })
+    await mount()
+    expect(page.text()).toContain('Request timed out')
+    await submit(URLS)
+    expect(page.text()).toContain(tool.done)
+    expect(page.text()).not.toContain('Request timed out')
+  })
+
+  test.each([
+    ['every file worked', 0],
+    ['a file failed', 1]
+  ])(
+    'announces the ZIP in the summary and the history when %s',
+    async (_, failures) => {
+      if (failures) globalThis.__request.mockImplementationOnce(respond({}))
+      const announced = text =>
+        page
+          .all(node => ['alert', 'status'].includes(node.attributes.role))
+          .filter(node => node.textContent.includes(text)).length
+
+      vi.stubGlobal('__zipStatus', { isZipping: false, zipError: 'ZIP broke' })
+      await mount()
+      await submit(URLS)
+      expect(announced('ZIP broke')).toBe(2)
+      await page.unmount()
+
+      storage.clear()
+      vi.stubGlobal('__zipStatus', { isZipping: true, zipError: '' })
+      if (failures) globalThis.__request.mockImplementationOnce(respond({}))
+      await mount()
+      await submit(URLS)
+      expect(page.text()).toContain(
+        failures ? 'Creating ZIP…' : 'Creating your ZIP file…'
+      )
+      expect(announced('ZIP broke')).toBe(0)
+    }
+  )
+
   test('deletes the selected entries only', async () => {
     seed([savedEntry('old')])
     await mount()
@@ -327,6 +370,8 @@ describe('reopened entries', () => {
 
   beforeEach(() => {
     storage.clear()
+    vi.stubGlobal('__query', {})
+    vi.stubGlobal('__zipStatus', { isZipping: false, zipError: '' })
     vi.stubGlobal('__trackEvent', vi.fn())
     vi.stubGlobal(
       '__request',

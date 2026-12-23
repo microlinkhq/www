@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
 import { useForcedError } from 'components/hook/use-forced-error'
-import { createThumbnail } from 'components/pages/screenshot'
 import { buildSdkQuery } from 'components/patterns/NerdStats/NerdStats'
+import { createHistoryEntry } from 'components/patterns/Tools/history/create-entry'
 import { useToolHistory } from 'components/patterns/Tools/history/use-tool-history'
 import { getResponseDetails } from 'components/patterns/Tools/response-details'
 import { normalizeApiError } from 'helpers/api-error'
@@ -33,19 +33,13 @@ export const useCaptureTool = ({
   const saveResult = async (url, { data, ...details }) => {
     const assets = getAssets(data ?? {})
     if (!assets) return
-    const id = String(Date.now())
-    const thumbnail = data.screenshot
-      ? await createThumbnail(data.screenshot.url)
-      : null
-    addEntry({
-      id,
-      createdAt: Date.now(),
-      ...assets,
-      thumbnail,
-      ...details,
+    const entry = await createHistoryEntry({
+      assets,
+      details,
       settings: { url, ...toSettings(options) }
     })
-    setActiveId(id)
+    addEntry(entry)
+    setActiveId(entry.id)
   }
 
   const generate = async url => {

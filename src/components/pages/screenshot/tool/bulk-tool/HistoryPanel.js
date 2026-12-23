@@ -8,7 +8,7 @@ import Text from 'components/elements/Text'
 
 import { LAYOUT_PIVOT, MOBILE_BP } from 'components/pages/screenshot'
 
-import { MAX_HISTORY_ITEMS } from './history-entries'
+import { MAX_HISTORY_ITEMS } from './use-bulk-history'
 
 const HISTORY_ROW_H = 61
 const HISTORY_VISIBLE_ROWS = 4
