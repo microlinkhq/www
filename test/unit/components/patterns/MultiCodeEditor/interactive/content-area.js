@@ -1,7 +1,8 @@
 import React from 'react'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 
 import ContentArea from '../../../../../../src/components/patterns/MultiCodeEditor/interactive/content-area'
+import { mountInFakeDom } from '../../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../../utils/render-markup'
 
 const JSON_RESPONSE = {
@@ -59,3 +60,54 @@ test.each(VIEW_CASES)(
     expect(html).not.toMatch(/tabpanel|aria-labelledby|view-button/)
   }
 )
+
+const IMAGE_RESPONSE = {
+  body: new Uint8Array([1, 2, 3]),
+  headers: { 'content-type': 'image/png' }
+}
+
+const DECODES_IMAGES = {
+  enhance: node => {
+    node.decode = async () => {}
+  }
+}
+
+test('an image shows in its panel once it has a URL, and frees it on unmount', async () => {
+  expect(renderView('body', IMAGE_RESPONSE, 'editor')).toBe('')
+
+  const revoke = vi.fn()
+  vi.stubGlobal(
+    'URL',
+    Object.assign(class extends URL {}, {
+      createObjectURL: () => 'blob:image',
+      revokeObjectURL: revoke
+    })
+  )
+  const page = await mountInFakeDom(
+    <ContentArea
+      viewsId='editor'
+      activeView='body'
+      code=''
+      setCode={() => {}}
+      responseData={IMAGE_RESPONSE}
+      language='Node.js'
+      codeSnippets={{}}
+    />,
+    DECODES_IMAGES
+  )
+  const [panel] = page.all(node => node.attributes.role === 'tabpanel')
+  const [image] = page.all(node => node.nodeName === 'IMG')
+  expect(image.attributes.src).toBe('blob:image')
+  expect(panel.contains(image)).toBe(true)
+  await page.unmount()
+  expect(revoke).toHaveBeenCalledWith('blob:image')
+  vi.unstubAllGlobals()
+})
+
+test.each([
+  ['no content type', {}],
+  ['no headers', undefined]
+])('a response with %s reports its size instead of failing', (_, headers) => {
+  const html = renderView('body', { ...IMAGE_RESPONSE, headers }, 'editor')
+  expect(html).toContain('Size: 3 bytes')
+})

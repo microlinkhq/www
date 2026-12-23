@@ -33,6 +33,10 @@ const unit = {
         replacement: `${FIXTURES}/formats.js`
       },
       {
+        find: /^.*\/data\/oss\.json$/,
+        replacement: `${FIXTURES}/oss.js`
+      },
+      {
         find: /^.*\/data\/demo-links$/,
         replacement: `${FIXTURES}/demo-links.js`
       },
