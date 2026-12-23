@@ -6,15 +6,28 @@ const path = require('node:path')
 const { getLastModifiedDate, branchName } = require('../helpers/git')
 const { contentLastModified } = require('../helpers/content-last-modified')
 
-const githubUrl = (() => {
-  let cachedBranch
-  return async filepath => {
-    if (!cachedBranch) cachedBranch = branchName()
-    const base = `https://github.com/microlinkhq/www/blob/${await cachedBranch}`
-    const relative = filepath.replace(process.cwd(), '')
-    return base + relative
-  }
-})()
+let cachedBranch
+
+const githubUrl = async filepath => {
+  cachedBranch ??= branchName()
+  const base = `https://github.com/microlinkhq/www/blob/${await cachedBranch}`
+  const relative = filepath.replace(process.cwd(), '')
+  return base + relative
+}
+
+const readSkillSource = (skillSlug, contentFilePath) => {
+  const skillSourcePath = path.resolve(
+    process.cwd(),
+    'data',
+    'skills-repo',
+    skillSlug,
+    'SKILL.md'
+  )
+  return readFileSync(
+    existsSync(skillSourcePath) ? skillSourcePath : contentFilePath,
+    'utf8'
+  )
+}
 
 const createMarkdownPages = async ({ graphql, createPage }) => {
   const PAGE_SOURCES = new Set(['content', 'skills-content'])
@@ -74,13 +87,8 @@ const createMarkdownPages = async ({ graphql, createPage }) => {
     const templatePath = isSkillPage
       ? path.resolve('./src/templates/skill.js')
       : path.resolve('./src/templates/index.js')
-    const skillSourcePath =
-      skillSlug &&
-      path.resolve(process.cwd(), 'data', 'skills-repo', skillSlug, 'SKILL.md')
     const rawContent = isSkillPage
-      ? existsSync(skillSourcePath)
-        ? readFileSync(skillSourcePath, 'utf8')
-        : readFileSync(contentFilePath, 'utf8')
+      ? readSkillSource(skillSlug, contentFilePath)
       : undefined
 
     const component = isSkillPage

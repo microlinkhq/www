@@ -105,37 +105,34 @@ const createPageMarkdownFiles = async ({ graphql, reporter }) => {
   )
 
   const startTime = Date.now()
-  const writtenPathnames = markdownPathnames(
-    result.data.allSitePage.nodes
-  ).filter(pathname => {
-    const markdown = builtPageMarkdown(pathname)
+  const pages = markdownPathnames(result.data.allSitePage.nodes).flatMap(
+    pathname => {
+      const markdown = builtPageMarkdown(pathname)
 
-    if (!markdown) {
-      reporter.panicOnBuild(`No content to convert to markdown for ${pathname}`)
-      return false
+      if (!markdown) {
+        reporter.panicOnBuild(
+          `No content to convert to markdown for ${pathname}`
+        )
+        return []
+      }
+
+      const page = { pathname, ...builtPageMetadata(pathname) }
+      const outputPath = path.join(
+        process.cwd(),
+        'public',
+        toMarkdownPath(pathname)
+      )
+      const title = docsTitles.get(pathname) || pageLabel(page)
+      mkdirSync(path.dirname(outputPath), { recursive: true })
+      writeFileSync(outputPath, prependTitle(title, markdown))
+      return page
     }
-
-    const outputPath = path.join(
-      process.cwd(),
-      'public',
-      toMarkdownPath(pathname)
-    )
-    const title =
-      docsTitles.get(pathname) ||
-      pageLabel({ pathname, ...builtPageMetadata(pathname) })
-    mkdirSync(path.dirname(outputPath), { recursive: true })
-    writeFileSync(outputPath, prependTitle(title, markdown))
-    return true
-  })
+  )
   const duration = Date.now() - startTime
   reporter.info(
-    `Generated ${writtenPathnames.length} page markdown files in ${duration}ms`
+    `Generated ${pages.length} page markdown files in ${duration}ms`
   )
 
-  const pages = writtenPathnames.map(pathname => ({
-    pathname,
-    ...builtPageMetadata(pathname)
-  }))
   writeFileSync(
     path.join(process.cwd(), 'public', 'llms.txt'),
     buildLlmsTxt(pages)

@@ -35,11 +35,14 @@ const mdx = ({ slug, source = 'content', frontmatter = {}, file }) => ({
   frontmatter
 })
 
+const loadMdxPages = () => {
+  delete require.cache[MDX_PAGES]
+  return require(MDX_PAGES)
+}
+
 const build = async nodes => {
   const pages = []
-  delete require.cache[MDX_PAGES]
-  const { createMarkdownPages } = require(MDX_PAGES)
-  await createMarkdownPages({
+  await loadMdxPages().createMarkdownPages({
     graphql: async () => ({
       data: { allMdx: { edges: nodes.map(node => ({ node })) } }
     }),
@@ -143,8 +146,7 @@ describe('createMarkdownPages', () => {
   })
 
   test('fails when the MDX nodes cannot be queried', async () => {
-    delete require.cache[MDX_PAGES]
-    const { createMarkdownPages } = require(MDX_PAGES)
+    const { createMarkdownPages } = loadMdxPages()
     vi.spyOn(console, 'log').mockImplementation(() => {})
     const errors = ['broken']
 
