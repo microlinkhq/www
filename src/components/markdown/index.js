@@ -103,16 +103,13 @@ const createHeading = level => {
       lineHeight: 0,
       textAlign: 'left'
     })}
-  `
-
-  const CenteredOnBlog = styled(StyledHeading)`
     ${({ $center }) => $center && theme({ mx: 'auto' })}
   `
 
   const HeadingBase = props => {
     const { isBlogPage } = useContext(MarkdownContext)
     return (
-      <CenteredOnBlog
+      <StyledHeading
         forwardedAs={`h${level}`}
         variant={null}
         $center={isBlogPage}

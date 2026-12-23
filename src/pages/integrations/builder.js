@@ -1,5 +1,5 @@
 import { borders, colors, gradient, layout, theme, transition } from 'theme'
-import React, { useCallback } from 'react'
+import React from 'react'
 import { Check, Copy } from 'lucide-react'
 import styled from 'styled-components'
 
@@ -453,12 +453,12 @@ const CopyButton = styled(Box).attrs({ as: 'button', type: 'button' })`
 const PromptSection = () => {
   const [ClipboardComponent, toClipboard] = useClipboard()
   const [copied, markCopied] = useCopiedFlag()
-  const handleCopy = useCallback(() => {
+  const handleCopy = () => {
     if (!toClipboard({ copy: AI_PROMPT, text: 'Prompt copied to clipboard' })) {
       return
     }
     markCopied()
-  }, [toClipboard, markCopied])
+  }
 
   return (
     <Container
