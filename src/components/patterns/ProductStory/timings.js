@@ -5,7 +5,7 @@ import Caps from 'components/elements/Caps'
 import Flex from 'components/elements/Flex'
 import TimingsBand from 'components/patterns/Timings'
 import { useHealthcheck } from 'components/hook/use-healthcheck'
-import { trimMs } from 'helpers/trim-ms'
+import { formatTimingStat } from 'helpers/trim-ms'
 
 import { Subhead, Caption } from './shared'
 
@@ -87,17 +87,12 @@ const Stats = ({ stats }) => (
   </Flex>
 )
 
-const fromHealthcheck = pretty => ({
-  value: trimMs(pretty),
-  unit: pretty.endsWith('ms') ? 'ms' : 'secs'
-})
-
 export const ProductTimings = ({ accent, title, subtitle, stats }) => {
   const healthcheck = useHealthcheck()
 
   const resolvedStats = stats.map(({ healthcheckKey, ...stat }) =>
     healthcheckKey
-      ? { ...stat, ...fromHealthcheck(healthcheck[healthcheckKey].p95_pretty) }
+      ? { ...stat, ...formatTimingStat(healthcheck[healthcheckKey].p95_pretty) }
       : stat
   )
 
