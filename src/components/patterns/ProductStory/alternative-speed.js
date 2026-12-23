@@ -2,13 +2,14 @@ import React from 'react'
 
 import { Link } from 'components/elements/Link'
 import SpeedSection from 'components/patterns/SpeedSection'
+import { SCREENSHOT_API_BENCHMARK } from 'components/patterns/SpeedSection/screenshot-api-benchmark'
 
 import { GradientText } from './section'
 
 const BENCHMARK_PAGE = {
-  timestamp: '2026-03',
-  providers: 6,
-  urls: 7
+  timestamp: SCREENSHOT_API_BENCHMARK.timestamp,
+  providers: Object.keys(SCREENSHOT_API_BENCHMARK.results).length,
+  urls: SCREENSHOT_API_BENCHMARK.testUrls.length
 }
 
 const MONTH_YEAR = new Intl.DateTimeFormat('en-US', {
