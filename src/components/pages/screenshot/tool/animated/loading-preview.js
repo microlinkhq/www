@@ -1,6 +1,9 @@
 import React from 'react'
 
-import { ToolLoadingState } from 'components/patterns/Tools/ToolLoadingState'
+import {
+  HIDDEN_PRELOAD_STYLE,
+  ToolLoadingState
+} from 'components/patterns/Tools/ToolLoadingState'
 
 export const LoadingPreview = ({
   videoUrl,
@@ -20,13 +23,7 @@ export const LoadingPreview = ({
         src={videoUrl}
         poster={previewImageUrl}
         onLoadedData={() => setVideoPainted(true)}
-        style={{
-          position: 'absolute',
-          opacity: 0,
-          pointerEvents: 'none',
-          width: 0,
-          height: 0
-        }}
+        style={HIDDEN_PRELOAD_STYLE}
       />
     )}
   </ToolLoadingState>

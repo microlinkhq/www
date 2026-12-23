@@ -13,6 +13,14 @@ import {
   ViewportCard
 } from 'components/patterns/Tools/preview-primitives'
 
+export const HIDDEN_PRELOAD_STYLE = {
+  position: 'absolute',
+  opacity: 0,
+  pointerEvents: 'none',
+  width: 0,
+  height: 0
+}
+
 export const ToolLoadingState = ({ label, maxWidth, maxHeight, children }) => (
   <FadeIn
     css={theme({

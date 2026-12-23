@@ -14,6 +14,7 @@ vi.mock('components/patterns/BrowserToolbar/BrowserDetails', () => ({
 }))
 
 const DIMMED = `background:${colors.black60}`
+const SPINNER_STROKE = `stroke:${colors.white90};`
 const OVERLAY_LABELS = /aria-label="(Loading [^"]+)" role="status"/g
 
 const overlaysOf = element => {
@@ -31,6 +32,7 @@ describe('markdown loading overlays', () => {
     )
     expect(labels).toEqual(['Loading markdown'])
     expect(css).toContain(DIMMED)
+    expect(css).toContain(SPINNER_STROKE)
   })
 
   test.each([

@@ -25,13 +25,11 @@ vi.mock(
 
 const render = element => {
   const { html, css } = renderStyles(element)
-  const rules = attribute => rulesOf({ html, css }, attribute)
-  const [, titleClasses = ''] = html.match(/<h2[^>]*class="([^"]*)"/) ?? []
-  const title = titleClasses
-    .split(' ')
-    .map(name => css.match(new RegExp(`\\.${name}\\{[^}]*\\}`))?.[0])
-    .join('')
-  return { section: rules('id="api"'), title }
+  const title = html.slice(html.indexOf('<h2'))
+  return {
+    section: rulesOf({ html, css }, 'id="api"'),
+    title: rulesOf({ html: title, css }, 'class=')
+  }
 }
 
 const TITLE_GUTTER = `padding-left:${space[3]}`

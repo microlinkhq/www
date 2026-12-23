@@ -1,7 +1,7 @@
 import React from 'react'
 import styled from 'styled-components'
 import { colors, theme } from 'theme'
-import { rotate, dash } from 'components/keyframes'
+import { ArcSpinner } from 'components/patterns/ArcSpinner'
 
 const Overlay = styled('div')`
   ${theme({
@@ -15,20 +15,8 @@ const Overlay = styled('div')`
   pointer-events: none;
 `
 
-const Spinner = styled('svg')`
-  animation: ${rotate} 1.4s linear infinite;
-`
-
-const SpinnerCircle = styled('circle')`
-  animation: ${dash} 1.4s ease-in-out infinite;
-  stroke: ${colors.white90};
-  stroke-linecap: round;
-`
-
 export const LoadingOverlay = ({ dim, label }) => (
   <Overlay $dim={dim} aria-label={label} role='status'>
-    <Spinner width='36' height='36' viewBox='0 0 50 50' aria-hidden='true'>
-      <SpinnerCircle cx='25' cy='25' r='20' fill='none' strokeWidth='4' />
-    </Spinner>
+    <ArcSpinner stroke={colors.white90} />
   </Overlay>
 )

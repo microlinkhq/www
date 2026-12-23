@@ -9,7 +9,10 @@ import {
   PreviewResultState
 } from 'components/patterns/Tools/preview-display-states'
 import { usePreviewSize } from 'components/patterns/Tools/use-preview-size'
-import { ToolLoadingState } from 'components/patterns/Tools/ToolLoadingState'
+import {
+  HIDDEN_PRELOAD_STYLE,
+  ToolLoadingState
+} from 'components/patterns/Tools/ToolLoadingState'
 import { PreviewCanvas } from 'components/patterns/Tools/layout'
 
 export const PreviewDisplay = ({
@@ -82,13 +85,7 @@ export const PreviewDisplay = ({
                 alt=''
                 aria-hidden
                 onLoad={() => setImagePainted(true)}
-                style={{
-                  position: 'absolute',
-                  opacity: 0,
-                  pointerEvents: 'none',
-                  width: 0,
-                  height: 0
-                }}
+                style={HIDDEN_PRELOAD_STYLE}
               />
             )}
           </ToolLoadingState>
