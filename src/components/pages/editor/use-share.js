@@ -1,5 +1,5 @@
 import { EXAMPLES, exampleIdForFiles } from './examples'
-import { ENTRY_FILE, filesFromEntry } from './shared'
+import { filesFromEntry } from './shared'
 
 export const SHARE_QUERY_KEY = 'q'
 export const TEMPLATE_QUERY_KEY = 'template'
@@ -106,7 +106,6 @@ export const applyEditorParams = (url, { templateId, encoded } = {}) => {
 }
 
 export const writeShareQuery = async (files, isCurrent) => {
-  if (typeof window === 'undefined') return window.location.href
   const url = new URL(window.location.href)
   const templateId = exampleIdForFiles(files)
   const encoded = templateId === 'custom' ? await encodeShareCode(files) : ''
@@ -117,5 +116,3 @@ export const writeShareQuery = async (files, isCurrent) => {
   window.history.replaceState(null, '', next)
   return new URL(next, url.origin).href
 }
-
-export const hasEntry = files => files && typeof files[ENTRY_FILE] === 'string'

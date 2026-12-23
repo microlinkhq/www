@@ -147,8 +147,7 @@ const Hero = function Hero ({
   isLoading,
   hasFailed,
   onSubmit,
-  response,
-  heroLayout = HERO_LAYOUT
+  response
 }) {
   const isMounted = useMounted()
 
@@ -166,17 +165,17 @@ const Hero = function Hero ({
       <Flex
         css={theme({
           width: '100%',
-          maxWidth: heroLayout.maxWidth,
+          maxWidth: HERO_LAYOUT.maxWidth,
           mx: 'auto',
           flexDirection: ['column', 'column', 'column', 'row'],
           alignItems: ['center', 'center', 'center', 'stretch'],
-          gap: [4, 4, 5, heroLayout.gap[3]]
+          gap: [4, 4, 5, HERO_LAYOUT.gap[3]]
         })}
       >
         <Flex
           css={theme({
             flexDirection: 'column',
-            width: ['100%', '100%', '100%', heroLayout.secondaryWidth],
+            width: ['100%', '100%', '100%', HERO_LAYOUT.secondaryWidth],
             justifyContent: 'center',
             alignItems: ['center', 'center', 'center', 'flex-start']
           })}
@@ -223,7 +222,7 @@ const Hero = function Hero ({
 
         <Flex
           css={theme({
-            width: ['100%', '100%', '100%', heroLayout.mainWidth],
+            width: ['100%', '100%', '100%', HERO_LAYOUT.mainWidth],
             minWidth: 0,
             pt: [4, 4, 5, 0],
             flexDirection: 'column',

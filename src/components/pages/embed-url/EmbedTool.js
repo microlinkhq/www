@@ -34,12 +34,7 @@ const ResultsExpandInner = styled(Box)`
   min-height: 0;
 `
 
-export const EmbedTool = ({
-  initialUrl = '',
-  exampleUrls,
-  placeholder,
-  provider = 'main'
-} = {}) => {
+export const EmbedTool = ({ initialUrl = '', provider = 'main' } = {}) => {
   const [url, setUrl] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [data, setData] = useState(null)
@@ -152,7 +147,7 @@ export const EmbedTool = ({
           setUrl={setUrl}
           onSubmit={handleSubmit}
           isLoading={isLoading}
-          exampleUrls={initialUrl ? [] : exampleUrls}
+          exampleUrls={initialUrl ? [] : undefined}
           example={initialUrl || undefined}
         />
 

@@ -27,7 +27,6 @@ export const PreviewDisplay = ({
   onToggleNerdStats,
   maxPreviewHeight = 750,
   loadingText = 'Capturing screenshot',
-  emptyIcon: EmptyIcon = Camera,
   emptyText = 'Enter a URL and click Generate',
   emptySubtext = 'Your screenshot will appear here',
   trackingVariant = 'standard',
@@ -125,7 +124,7 @@ export const PreviewDisplay = ({
 
         <Choose.Otherwise>
           <PreviewEmptyScreen
-            icon={EmptyIcon}
+            icon={Camera}
             text={emptyText}
             subtext={emptySubtext}
           />
