@@ -76,6 +76,12 @@ const LinkInList = ({ items, link }) => (
   </UseCaseList>
 )
 
+const CardText = ({ content }) => (
+  <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
+    {content}
+  </Text>
+)
+
 const CARD_CONTENTS = {
   'after-list': LinkAfterList,
   'in-list': LinkInList
@@ -85,6 +91,7 @@ export const UseCases = ({
   title,
   caption,
   captionMaxWidth = layout.small,
+  captionPx,
   linkPlacement = 'after-list',
   useCases
 }) => {
@@ -101,7 +108,13 @@ export const UseCases = ({
       })}
     >
       <Subhead variant='gradient'>{title}</Subhead>
-      <Caption css={theme({ pt: [3, 3, 4, 4], maxWidth: captionMaxWidth })}>
+      <Caption
+        css={theme({
+          pt: [3, 3, 4, 4],
+          px: captionPx,
+          maxWidth: captionMaxWidth
+        })}
+      >
         {caption}
       </Caption>
       <Box
@@ -113,7 +126,7 @@ export const UseCases = ({
           width: '100%'
         })}
       >
-        {useCases.map(({ title, items, link }) => (
+        {useCases.map(({ title, items, link, content }) => (
           <Box
             key={title}
             css={theme({
@@ -130,7 +143,13 @@ export const UseCases = ({
             >
               {title}
             </Caps>
-            <CardContent items={items} link={link} />
+            {content
+              ? (
+                <CardText content={content} />
+                )
+              : (
+                <CardContent items={items} link={link} />
+                )}
           </Box>
         ))}
       </Box>

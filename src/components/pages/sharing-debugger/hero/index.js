@@ -6,8 +6,6 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import Text from 'components/elements/Text'
-import { Button } from 'components/elements/Button/Button'
-import Input, { URL_FIELD_WIDTH } from 'components/elements/Input/Input'
 import InputIcon from 'components/elements/Input/InputIcon'
 import { Metatags } from 'components/pages/sharing-debugger/metatags'
 import FetchProvider from 'components/patterns/FetchProvider'
@@ -19,6 +17,7 @@ import {
   buildSharingDebuggerDisplayUrl
 } from 'helpers/share-debugger-url'
 import { Link } from 'components/elements/Link'
+import { UrlForm } from 'components/patterns/Tools/UrlForm'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { PlatformTabs } from './platform-tabs'
 import { PreviewGrid } from './preview-grid'
@@ -135,73 +134,22 @@ export const Hero = () => {
                 JSON-LD, microdata, and RDFa.
               </Caption>
 
-              <Flex css={{ justifyContent: 'center', alignItems: 'center' }}>
-                <Flex
-                  as='form'
-                  css={theme({
-                    mt: [2, 2, 3, 3],
-                    pt: [3, 3, 4, 4],
-                    pb: 2,
-                    mx: [0, 0, 'auto', 'auto'],
-                    justifyContent: 'center',
-                    flexDirection: ['column', 'column', 'row', 'row']
-                  })}
-                  onSubmit={handleSubmit}
-                >
-                  <Box>
-                    <Input
-                      id='sharing-debugger-url'
-                      autoFocus
-                      css={theme({ fontSize: 2, width: '100%' })}
-                      labelCss={{
-                        width: [
-                          '100%',
-                          URL_FIELD_WIDTH,
-                          URL_FIELD_WIDTH,
-                          URL_FIELD_WIDTH
-                        ]
-                      }}
-                      iconComponent={<InputIcon.Microlink {...resultIcon} />}
-                      aria-invalid={Boolean(inputError)}
-                      label='URL'
-                      autoCapitalize='none'
-                      autoComplete='url'
-                      autoCorrect='off'
-                      inputMode='url'
-                      name='url'
-                      example='github.com/microlinkhq/browserless'
-                      spellCheck={false}
-                      type='text'
-                      value={inputUrl}
-                      onChange={event => {
-                        if (inputError) setInputError('')
-                        setInputUrl(event.target.value)
-                      }}
-                    />
-                  </Box>
-                  <Button
-                    type='submit'
-                    css={theme({ mt: [3, 3, 0, 0], ml: [0, 2, 2, 2] })}
-                    loading={isLoading}
-                  >
-                    Preview
-                  </Button>
-                </Flex>
-              </Flex>
-
-              {inputError && (
-                <Text
-                  as='p'
-                  css={theme({
-                    mt: 1,
-                    color: 'red8',
-                    fontSize: 1,
-                    textAlign: 'center'
-                  })}
-                >
-                  {inputError}
-                </Text>
-              )}
+              <UrlForm
+                id='sharing-debugger-url'
+                label='URL'
+                example='github.com/microlinkhq/browserless'
+                icon={<InputIcon.Microlink {...resultIcon} />}
+                buttonLabel='Preview'
+                isLoading={isLoading}
+                error={inputError}
+                onSubmit={handleSubmit}
+                stretch={false}
+                value={inputUrl}
+                onChange={event => {
+                  if (inputError) setInputError('')
+                  setInputUrl(event.target.value)
+                }}
+              />
             </Box>
 
             {shouldShowInlineError && (

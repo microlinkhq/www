@@ -44,6 +44,8 @@ const drawableCanvas = node => {
     `${type};${node.width}x${node.height};q=${quality}`
 }
 
+export const resizeObservers = []
+
 export const deferred = () => {
   const settle = {}
   const promise = new Promise((resolve, reject) =>
@@ -52,12 +54,25 @@ export const deferred = () => {
   return { promise, ...settle }
 }
 
-export const mountToolPage = async (Page, window = {}) => {
+export const mountToolPage = async (Page, window = {}, enhance = () => {}) => {
+  resizeObservers.length = 0
   vi.stubGlobal(
     'ResizeObserver',
     class {
-      observe () {}
-      disconnect () {}
+      constructor (callback) {
+        this.callback = callback
+      }
+
+      observe (node) {
+        resizeObservers.push({ node, resize: this.callback })
+      }
+
+      disconnect () {
+        const remaining = resizeObservers.filter(
+          ({ resize }) => resize !== this.callback
+        )
+        resizeObservers.splice(0, resizeObservers.length, ...remaining)
+      }
     }
   )
   const page = await mountInFakeDom(createElement(Page), {
@@ -68,7 +83,10 @@ export const mountToolPage = async (Page, window = {}) => {
       localStorage: storage,
       ...window
     },
-    enhance: drawableCanvas
+    enhance: node => {
+      drawableCanvas(node)
+      enhance(node)
+    }
   })
   const button = text =>
     page.all(

@@ -11,7 +11,7 @@ import Meta from 'components/elements/Meta/Meta'
 import Caption from 'components/patterns/Caption/Caption'
 import Layout from 'components/patterns/Layout'
 import CategorySection from 'components/patterns/Tools/CategorySection'
-import { TOOLS } from 'components/patterns/Tools/toolCatalog'
+import { TOOLS, toolListItems } from 'components/patterns/Tools/toolCatalog'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 export const Head = () => (
@@ -30,98 +30,7 @@ export const Head = () => (
         url: 'https://microlink.io/tools',
         mainEntity: {
           '@type': 'ItemList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              url: 'https://microlink.io/tools/website-screenshot',
-              name: 'Website Screenshot Generator'
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              url: 'https://microlink.io/tools/website-screenshot/full-page',
-              name: 'Full Page Screenshot'
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              url: 'https://microlink.io/tools/website-screenshot/bulk',
-              name: 'Bulk Screenshots'
-            },
-            {
-              '@type': 'ListItem',
-              position: 4,
-              url: 'https://microlink.io/tools/website-screenshot/mobile',
-              name: 'Mobile Screenshot'
-            },
-            {
-              '@type': 'ListItem',
-              position: 5,
-              url: 'https://microlink.io/tools/sharing-debugger',
-              name: 'Sharing Debugger'
-            },
-            {
-              '@type': 'ListItem',
-              position: 6,
-              url: 'https://microlink.io/tools/sitemap',
-              name: 'Sitemap URLs'
-            },
-            {
-              '@type': 'ListItem',
-              position: 7,
-              url: 'https://microlink.io/tools/website-to-pdf',
-              name: 'Website to PDF'
-            },
-            {
-              '@type': 'ListItem',
-              position: 8,
-              url: 'https://microlink.io/tools/website-to-pdf/bulk',
-              name: 'Bulk PDF'
-            },
-            {
-              '@type': 'ListItem',
-              position: 9,
-              url: 'https://microlink.io/tools/url-to-markdown',
-              name: 'URL to Markdown'
-            },
-            {
-              '@type': 'ListItem',
-              position: 10,
-              url: 'https://microlink.io/tools/embed-url',
-              name: 'Embed URL'
-            },
-            {
-              '@type': 'ListItem',
-              position: 11,
-              url: 'https://microlink.io/tools/video-downloader',
-              name: 'Video Downloader'
-            },
-            {
-              '@type': 'ListItem',
-              position: 12,
-              url: 'https://microlink.io/tools/html-to-image',
-              name: 'HTML to Image'
-            },
-            {
-              '@type': 'ListItem',
-              position: 13,
-              url: 'https://microlink.io/tools/tweet-screenshot',
-              name: 'Tweet Screenshot'
-            },
-            {
-              '@type': 'ListItem',
-              position: 14,
-              url: 'https://microlink.io/tools/linkedin-post-inspector',
-              name: 'LinkedIn Post Inspector'
-            },
-            {
-              '@type': 'ListItem',
-              position: 15,
-              url: 'https://microlink.io/tools/design-md',
-              name: 'DESIGN.md Generator'
-            }
-          ]
+          itemListElement: toolListItems()
         },
         offers: {
           '@type': 'Offer',

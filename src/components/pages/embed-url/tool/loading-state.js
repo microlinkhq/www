@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react'
 import styled, { css, keyframes } from 'styled-components'
 import Box from 'components/elements/Box'
 import Text from 'components/elements/Text'
-import { FadeIn } from 'components/patterns/Tools/preview-display-states'
+import { FadeIn } from 'components/patterns/Tools/preview-primitives'
 
 const LOADING_MESSAGES = [
   'Fetching the link.',

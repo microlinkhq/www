@@ -37,4 +37,17 @@ describe('UseCases', () => {
     expect(markup).toContain('Automate')
     expect(markup).not.toContain('<a ')
   })
+
+  test('writes a use case given as text in a paragraph', () => {
+    const markup = renderMarkup(
+      <UseCases
+        title='Use cases'
+        caption='For every team'
+        useCases={[{ title: 'QA', content: 'Catch regressions' }]}
+      />
+    )
+
+    expect(markup).toContain('Catch regressions')
+    expect(markup).not.toContain('<ul')
+  })
 })
