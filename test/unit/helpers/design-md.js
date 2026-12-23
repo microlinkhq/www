@@ -1,11 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { parse } from 'yaml'
 
-import {
-  brandToDesignMd,
-  contrastChecksOf,
-  hostnameOf
-} from 'helpers/design-md'
+import { brandToDesignMd, contrastChecksOf } from 'helpers/design-md'
 import stripe from '../../utils/fixtures/brand/stripe.com.json'
 import linear from '../../utils/fixtures/brand/linear.app.json'
 import airbnb from '../../utils/fixtures/brand/airbnb.com.json'
@@ -278,12 +274,6 @@ describe('contrastChecksOf', () => {
         colors: { text: 'currentColor', background: '#FFFFFF' }
       })
     ).toEqual([])
-  })
-})
-
-describe('hostnameOf', () => {
-  test('strips a leading www', () => {
-    expect(hostnameOf('https://www.stripe.com/pricing')).toBe('stripe.com')
   })
 })
 

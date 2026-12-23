@@ -2,8 +2,6 @@ export const DOCS_HREF = '/docs/guides/function'
 
 export const ENTRY_FILE = 'main.mjs'
 
-export const editorTemplateHref = id => `/editor?template=${id}`
-
 export const META = {
   title: 'Editor',
   description:

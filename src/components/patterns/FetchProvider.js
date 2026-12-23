@@ -56,12 +56,8 @@ const fetchFromApi = (url, fromCache, opts) => {
 
 const defaultFromCache = variations => findDemoLinkByVariations(variations)
 const skipDemoCache = () => null
-const withProtocol = url =>
-  Array.isArray(url) ? url.map(prependHttp) : prependHttp(url)
-const isValidQueryUrl = url => {
-  const urls = Array.isArray(url) ? url : [url]
-  return urls.every(value => hasDomainLikeHostname(normalizeUrl(value)))
-}
+const isValidQueryUrl = url =>
+  typeof url === 'string' && hasDomainLikeHostname(normalizeUrl(url))
 const INVALID_URL_WARNING = 'The URL value is not valid'
 
 const FetchProvider = ({ fromCache = defaultFromCache, mqlOpts, children }) => {
@@ -94,15 +90,11 @@ const FetchProvider = ({ fromCache = defaultFromCache, mqlOpts, children }) => {
         setError(null)
         setStatus('fetching')
 
-        const doFetch = url =>
-          fetchFromApi(url, skipCache ? skipDemoCache : fromCache, {
-            ...mqlOpts,
-            ...fetchOpts
-          })
-
-        const { data, response } = Array.isArray(url)
-          ? await Promise.all(url.map(doFetch))
-          : await doFetch(url)
+        const { data, response } = await fetchFromApi(
+          url,
+          skipCache ? skipDemoCache : fromCache,
+          { ...mqlOpts, ...fetchOpts }
+        )
 
         finishFetch(generation, fetchGeneration.current, () => {
           setStatus('fetched')
@@ -138,7 +130,7 @@ const FetchProvider = ({ fromCache = defaultFromCache, mqlOpts, children }) => {
 
     didInitialFetch.current = true
     if (isValidQueryUrl(url)) {
-      fetchData(withProtocol(url), { ...opts, queryUrl: url, syncQuery: false })
+      fetchData(prependHttp(url), { ...opts, queryUrl: url, syncQuery: false })
     }
   }, [query?.url, fetchData])
 

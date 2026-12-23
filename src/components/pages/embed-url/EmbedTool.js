@@ -16,7 +16,7 @@ import React, {
 } from 'react'
 import { Clipboard, Check, RotateCcw, CircleQuestionMark } from 'lucide-react'
 import isUrl from 'is-url-http/lightweight'
-import prependHttp from 'prepend-http'
+import { normalizeUrl } from 'helpers/url-input'
 import styled, { css, keyframes } from 'styled-components'
 import microlink from 'helpers/microlink'
 
@@ -886,12 +886,6 @@ const EXAMPLE_URLS = [
   { url: 'spotify.com', hideOnMobile: true },
   { url: 'facebook.com', hideOnMobile: true }
 ]
-
-const normalizeUrl = rawUrl => {
-  const trimmed = rawUrl.trim()
-  if (!trimmed) return ''
-  return prependHttp(trimmed)
-}
 
 const Omnibar = ({
   url,

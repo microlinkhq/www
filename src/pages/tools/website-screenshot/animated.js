@@ -12,7 +12,7 @@ import {
 import React, { useState, useCallback, useEffect, useRef } from 'react'
 import { Download, Globe, Settings, Film } from 'lucide-react'
 import isUrl from 'is-url-http/lightweight'
-import prependHttp from 'prepend-http'
+import { normalizeUrl } from 'helpers/url-input'
 import styled from 'styled-components'
 import get from 'dlv'
 import microlink from 'helpers/microlink'
@@ -242,12 +242,6 @@ const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
     [setOptions, urlError]
   )
 
-  const normalizeUrl = useCallback(rawUrl => {
-    const trimmed = rawUrl.trim()
-    if (!trimmed) return ''
-    return prependHttp(trimmed)
-  }, [])
-
   const handleSubmit = useCallback(() => {
     const url = normalizeUrl(options.url)
     if (!url || !isUrl(url)) {
@@ -258,7 +252,7 @@ const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
     setOptions(prev => ({ ...prev, url }))
     setUrlError('')
     onSubmit(url)
-  }, [options.url, onSubmit, normalizeUrl, setOptions])
+  }, [options.url, onSubmit, setOptions])
 
   const handleDeviceChange = useCallback(
     val => {

@@ -1,7 +1,10 @@
 import { useCallback } from 'react'
 import { useLocation } from '@gatsbyjs/reach-router'
 
-import { trackSignupClick, useSignupHref } from 'components/patterns/SignupLink'
+import {
+  trackSignupClick,
+  useSignupHref
+} from 'components/hook/use-dashboard-href'
 import { withEmailHandoff } from 'helpers/dashboard-url'
 
 export const useSignupForm = ({ cta } = {}) => {

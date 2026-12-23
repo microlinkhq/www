@@ -1,7 +1,7 @@
+import { hostnameOf } from 'helpers/extract-domain'
+
 const PERCENT = 100
 const NBSP = '\u00a0'
-
-export const hostnameOf = url => new URL(url).hostname.replace(/^www\./, '')
 
 export const breakableName = name => name.replaceAll(NBSP, ' ')
 

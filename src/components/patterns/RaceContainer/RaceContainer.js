@@ -1,3 +1,4 @@
+import { extractDomain } from 'helpers/extract-domain'
 import React, { useState, useRef, useCallback, useMemo } from 'react'
 import { theme } from 'theme'
 
@@ -8,7 +9,6 @@ import { useRaceSchedule } from './use-race-schedule'
 import { useAutoStart } from './use-auto-start'
 import { useFinishedMode } from './use-finished-mode'
 import { useHeightTransition } from './use-height-transition'
-import { extractDomain } from './utils'
 import {
   RaceContainerWrapper,
   RaceInner,

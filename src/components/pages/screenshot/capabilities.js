@@ -1,4 +1,5 @@
-import React, { useState, useCallback, useRef } from 'react'
+import React, { useState, useCallback } from 'react'
+import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import { SECTION_VERTICAL_SPACING, colors, shadows, theme } from 'theme'
 import {
   ReactCompareSlider,
@@ -140,8 +141,7 @@ const CAPABILITIES = [
 
 export const Capabilities = () => {
   const [adblock, setAdblock] = useState(true)
-  const [capCopied, setCapCopied] = useState(false)
-  const capCopyTimerRef = useRef(null)
+  const [capCopied, markCopied] = useCopiedFlag()
 
   const handlePositionChange = useCallback(position => {
     setAdblock(position < 51)
@@ -150,11 +150,6 @@ export const Capabilities = () => {
   const capApiUrl = `https://api.microlink.io?screenshot&url=https://ft.com&adblock=${adblock}`
 
   const handleCapCopy = () => {
-    const markCopied = () => {
-      setCapCopied(true)
-      if (capCopyTimerRef.current) clearTimeout(capCopyTimerRef.current)
-      capCopyTimerRef.current = setTimeout(() => setCapCopied(false), 1500)
-    }
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard
         .writeText(capApiUrl)

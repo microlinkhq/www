@@ -1,4 +1,5 @@
-import React, { useState, useRef } from 'react'
+import React from 'react'
+import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import { SECTION_VERTICAL_SPACING, theme } from 'theme'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
@@ -8,19 +9,13 @@ import { CapabilitiesIntro } from './intro'
 import { CapabilitiesPreview } from './preview'
 
 export const Capabilities = ({ currentUrl, currentData }) => {
-  const [capCopied, setCapCopied] = useState(false)
-  const capCopyTimerRef = useRef(null)
+  const [capCopied, markCopied] = useCopiedFlag()
 
   const capApiUrl = `https://api.microlink.io?meta&palette&url=${
     currentUrl || FIRST_URL
   }`
 
   const handleCapCopy = () => {
-    const markCopied = () => {
-      setCapCopied(true)
-      if (capCopyTimerRef.current) clearTimeout(capCopyTimerRef.current)
-      capCopyTimerRef.current = setTimeout(() => setCapCopied(false), 1500)
-    }
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard
         .writeText(capApiUrl)

@@ -156,5 +156,3 @@ export const LISTINGS = [
     description: 'Directory of tools with user reviews.'
   }
 ]
-
-export const hostnameOf = url => new URL(url).hostname.replace(/^www\./, '')

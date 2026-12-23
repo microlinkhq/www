@@ -20,18 +20,9 @@ import {
 import { splitSummary } from 'helpers/split-summary'
 import { getSkillPageDescription } from 'helpers/skill-page-description'
 import { INSTALL_COMMAND } from 'helpers/install-command'
+import { extractDomain } from 'helpers/extract-domain'
 
 const SITE_URL = 'https://microlink.io'
-
-const getDomainLabel = value => {
-  if (!value) return ''
-
-  try {
-    return new URL(value).hostname.replace(/^www\./, '')
-  } catch (_) {
-    return value
-  }
-}
 
 const toIsoDate = value => {
   if (!value) return undefined
@@ -206,7 +197,7 @@ const SkillTemplate = ({ pageContext }) => {
   const relatedSkills = getRelatedSkills({ skillSlug, description })
   const installCommand = getInstallCommand(skillSlug || title)
   const sourceLinks = [
-    { href: websiteUrl, label: getDomainLabel(websiteUrl) },
+    { href: websiteUrl, label: extractDomain(websiteUrl) },
     { href: frontmatter.githubUrl, label: 'Project on GitHub' },
     { href: frontmatter.skillUrl, label: 'Edit this skill' }
   ].filter(({ href }) => href)
