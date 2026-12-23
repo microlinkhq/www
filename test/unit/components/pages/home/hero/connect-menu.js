@@ -34,6 +34,8 @@ import { mountInFakeDom } from '../../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../../utils/render-markup'
 import { renderStyles } from '../../../../../utils/render-styles'
 import { styledTree } from '../../../../../utils/styled-tree'
+import { focusRing } from '../../../../../../src/components/elements/field-chrome'
+import { colors } from '../../../../../../src/theme'
 
 const clientOf = id => CONNECT_CLIENTS.find(client => client.id === id)
 const footerOf = id => CONNECT_FOOTERS.find(footer => footer.id === id)
@@ -218,8 +220,9 @@ describe('hero connect menu', () => {
     expect(controls).toHaveLength(
       1 + CONNECT_CLIENTS.length + CONNECT_FOOTERS.length
     )
+    const ring = `box-shadow:${focusRing(colors.link)}`
     controls.forEach(node => {
-      expect(menu.styleOf(node, ':focus-visible')).toContain('box-shadow:')
+      expect(menu.styleOf(node, ':focus-visible')).toContain(ring)
     })
   })
 

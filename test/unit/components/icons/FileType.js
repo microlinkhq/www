@@ -16,6 +16,7 @@ describe('FileType', () => {
     const html = render(type)
     expect(labelOf(html)).toBe(`${type.toUpperCase()} file`)
     expect(tintOf(html)).toMatch(/^#[0-9A-F]{6}$/)
+    expect(glyphOf(html)).toMatch(/\d/)
     const glyphs = TYPES.map(name => glyphOf(render(name)))
     expect(new Set(glyphs).size).toBe(TYPES.length)
   })

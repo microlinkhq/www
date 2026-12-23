@@ -20,7 +20,8 @@ const leave = () => act(async () => page.props(swap()).onMouseLeave())
 const shown = () => swap().attributes['data-state']
 
 afterEach(async () => {
-  await page.unmount()
+  await page?.unmount()
+  page = undefined
   vi.unstubAllGlobals()
 })
 

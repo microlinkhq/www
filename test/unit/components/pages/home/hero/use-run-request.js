@@ -194,11 +194,11 @@ describe('running the search demo', () => {
   test('answers from the saved file when there is one', async () => {
     const maps = derive('search google maps')
     run(maps)
-    files[0].resolve(savedFor(demoOf('text')))
+    files[0].resolve(savedFor(maps))
     await page.wait(A_LONG_TIME_MS)
     expect(files.map(({ path }) => path)).toEqual([heroDemoPath('maps')])
     expect(statuses()).toEqual(['success'])
-    expect(published[0].body.data.title).toBe('saved text')
+    expect(published[0].body).toEqual(savedFor(maps).body)
     expect(live).toEqual([])
   })
 })

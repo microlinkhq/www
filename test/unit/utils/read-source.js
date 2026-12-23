@@ -1,8 +1,16 @@
-import { expect, test } from 'vitest'
+import fs from 'node:fs'
+import path from 'node:path'
+import { expect, test, vi } from 'vitest'
 import { between, read } from '../../utils/read-source'
 
-test('reads a file of the repo', () => {
-  expect(JSON.parse(read('package.json')).name).toBeTruthy()
+test('reads a file from the root of the repo, as text', () => {
+  const readFileSync = vi.spyOn(fs, 'readFileSync').mockReturnValue('source')
+  expect(read('src/html.js')).toBe('source')
+  expect(readFileSync).toHaveBeenCalledWith(
+    path.join(process.cwd(), 'src/html.js'),
+    'utf8'
+  )
+  readFileSync.mockRestore()
 })
 
 test('cuts from the start anchor up to the end anchor after it', () => {
