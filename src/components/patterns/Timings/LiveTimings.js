@@ -8,7 +8,7 @@ import Subhead from 'components/elements/Subhead'
 import Caption from 'components/patterns/Caption/Caption'
 import { LiveTiming } from 'components/patterns/LiveTiming/LiveTiming'
 import { useHealthcheck } from 'components/hook/use-healthcheck'
-import { trimMs } from 'helpers/trim-ms'
+import { formatTimingStat } from 'helpers/trim-ms'
 
 import Timings from './Timings'
 
@@ -91,8 +91,7 @@ export const LiveTimings = ({
       })}
     >
       <Stat
-        value={trimMs(healthcheck.meta.p95_pretty)}
-        unit='secs'
+        {...formatTimingStat(healthcheck.meta.p95_pretty)}
         label='P95 cold response'
       />
       <Hide breakpoints={[1, 2, 3]}>
