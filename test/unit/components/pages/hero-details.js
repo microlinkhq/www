@@ -72,6 +72,32 @@ describe('product hero response details', () => {
   )
 })
 
+describe('screenshot answers without a body', () => {
+  let page
+
+  afterEach(async () => {
+    await page.unmount()
+    vi.unstubAllGlobals()
+  })
+
+  test.each(HEROES.slice(0, 2))(
+    'the %s reports the error and still lists the headers',
+    async (_, Hero) => {
+      const requests = stubApiRequests()
+      page = await mountInFakeDom(<Hero />, {
+        window: { matchMedia: () => ({ matches: false }) }
+      })
+      await page.click(browserTab(page, 'Headers'))
+      await act(async () => requests[0].succeedWithoutBody())
+
+      expect(page.all(node => node.attributes.role === 'dialog')).toHaveLength(
+        1
+      )
+      expect(page.text()).toContain('x-cache-status')
+    }
+  )
+})
+
 describe('screenshot loading overlay', () => {
   test('dims what is under it only when asked', () => {
     expect(renderStyles(<LoadingOverlay dim />).css).toContain(
