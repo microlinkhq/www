@@ -4,7 +4,7 @@ import {
   formatDuration,
   formatFileSize,
   formatHistoryUrl
-} from '../../../../../../../src/components/pages/screenshot/tool/bulk-tool/format'
+} from '../../../../../../src/components/patterns/Tools/bulk/format'
 
 describe('formatHistoryUrl', () => {
   test('keeps the path and drops a bare slash', () => {

@@ -1,13 +1,13 @@
 import { act, createElement } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
-import { useBulkHistory } from '../../../../../../../src/components/pages/screenshot/tool/bulk-tool/use-bulk-history'
-import { createHeadlessRoot } from '../../../../../../utils/headless-root'
-import { storage } from '../../../../../../utils/tool-page'
+import { useBulkHistory } from '../../../../../../src/components/patterns/Tools/bulk/use-bulk-history'
+import { createHeadlessRoot } from '../../../../../utils/headless-root'
+import { storage } from '../../../../../utils/tool-page'
 
 vi.mock('components/hook/use-local-storage', async importOriginal => {
   const { importLocalStorageHook } = await import(
-    '../../../../../../utils/tool-page'
+    '../../../../../utils/tool-page'
   )
   return importLocalStorageHook(importOriginal)
 })

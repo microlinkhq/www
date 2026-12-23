@@ -7,7 +7,7 @@ import Input from 'components/elements/Input/Input'
 
 import Tooltip from 'components/patterns/Tooltip/Tooltip'
 
-import { OptionLabel } from 'components/pages/screenshot'
+import { OptionLabel } from 'components/patterns/Tools/layout'
 
 export const AdvancedOptions = ({ id, options, setOptions }) => (
   <Box

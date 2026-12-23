@@ -4,7 +4,7 @@ import React from 'react'
 import Input from 'components/elements/Input/Input'
 import Text from 'components/elements/Text'
 
-import { PanelSection } from 'components/pages/screenshot'
+import { PanelSection } from 'components/patterns/Tools/layout'
 
 export const UrlField = ({
   id,

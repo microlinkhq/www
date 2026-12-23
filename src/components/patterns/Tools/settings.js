@@ -7,7 +7,7 @@ import Text from 'components/elements/Text'
 
 import Tooltip from 'components/patterns/Tooltip/Tooltip'
 
-import { CheckboxLabel, SectionLabel } from 'components/pages/screenshot'
+import { CheckboxLabel, SectionLabel } from 'components/patterns/Tools/layout'
 
 export const SCREENSHOT_SETTINGS = [
   {

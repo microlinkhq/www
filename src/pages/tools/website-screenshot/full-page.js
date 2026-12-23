@@ -23,7 +23,7 @@ import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
-import { ToolHero } from 'components/pages/screenshot/tool/hero'
+import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import {
   SCREENSHOT_EXTENSION_URL,
   ScreenshotExtensionBanner,
@@ -35,19 +35,21 @@ import Layout from 'components/patterns/Layout'
 
 import { CDN_EDGES } from 'helpers/cdn-edges'
 
+import { PreviewDisplay } from 'components/pages/screenshot/tool/PreviewDisplay'
+import { FORMAT_OPTIONS } from 'components/pages/screenshot/tool/format-options'
+import { ScreenshotHistory } from 'components/patterns/Tools/history/ScreenshotHistory'
 import {
   PanelSection,
   OptionLabel,
-  IconCircle,
-  UseCaseCard,
   OptionsPanelOuter,
   PreviewOuter,
-  LAYOUT_PIVOT,
-  FORMAT_OPTIONS,
-  ScreenshotHistory,
-  PreviewDisplay,
-  ApiDocsCard
-} from 'components/pages/screenshot'
+  LAYOUT_PIVOT
+} from 'components/patterns/Tools/layout'
+import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
+import {
+  IconCircle,
+  UseCaseCard
+} from 'components/patterns/Tools/marketing/cards'
 import { GeneratePanel } from 'components/patterns/Tools/capture/GeneratePanel'
 import { ToolSection } from 'components/patterns/Tools/capture/ToolSection'
 import { useCaptureTool } from 'components/patterns/Tools/capture/use-capture-tool'
@@ -58,14 +60,14 @@ import {
   getViewportWidth
 } from 'components/pages/screenshot/tool/viewport/devices'
 import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
-import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
-import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
-import { ApiBanner } from 'components/pages/screenshot/tool/api-banner'
+import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
+import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
+import { ApiBanner } from 'components/patterns/Tools/marketing/api-banner'
 import { ApiFeatures } from 'components/pages/screenshot/tool/api-features'
 import {
   SCREENSHOT_SETTINGS,
   SettingsSection
-} from 'components/pages/screenshot/tool/settings'
+} from 'components/patterns/Tools/settings'
 import {
   SCREENSHOT_API_ANSWER,
   SCREENSHOT_CACHING_ANSWER

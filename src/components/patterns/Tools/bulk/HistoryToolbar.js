@@ -6,7 +6,7 @@ import styled from 'styled-components'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 
-import { CheckboxField } from 'components/pages/screenshot/tool/settings'
+import { CheckboxField } from 'components/patterns/Tools/settings'
 
 import { DownloadZipButton } from './DownloadZipButton'
 

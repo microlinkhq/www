@@ -3,7 +3,8 @@ import React from 'react'
 
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 
-import { FadeIn, PreviewEmptyState } from 'components/pages/screenshot'
+import { PreviewEmptyState } from 'components/patterns/Tools/PreviewEmptyState'
+import { FadeIn } from 'components/patterns/Tools/preview-display-states'
 
 export const IdlePreview = ({ forcedError, source, icon, subtext }) => (
   <FadeIn

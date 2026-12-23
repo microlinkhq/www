@@ -1,9 +1,9 @@
 import React from 'react'
 import { describe, expect, test } from 'vitest'
 
-import { PartialDownload } from '../../../../../../../src/components/pages/screenshot/tool/bulk-tool/FailureSummary'
-import { SuccessSummary } from '../../../../../../../src/components/pages/screenshot/tool/bulk-tool/SuccessSummary'
-import { renderMarkup } from '../../../../../../utils/render-markup'
+import { PartialDownload } from '../../../../../../src/components/patterns/Tools/bulk/FailureSummary'
+import { SuccessSummary } from '../../../../../../src/components/patterns/Tools/bulk/SuccessSummary'
+import { renderMarkup } from '../../../../../utils/render-markup'
 
 describe('SuccessSummary', () => {
   const render = props =>

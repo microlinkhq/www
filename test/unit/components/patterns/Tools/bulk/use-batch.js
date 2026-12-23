@@ -1,9 +1,9 @@
 import { act, createElement } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
-import { useBatch } from '../../../../../../../src/components/pages/screenshot/tool/bulk-tool/use-batch'
-import { usePdfBatch } from '../../../../../../../src/components/pages/pdf/tool/bulk/use-pdf-batch'
-import { createHeadlessRoot } from '../../../../../../utils/headless-root'
+import { useBatch } from '../../../../../../src/components/patterns/Tools/bulk/use-batch'
+import { usePdfBatch } from '../../../../../../src/components/pages/pdf/tool/bulk/use-pdf-batch'
+import { createHeadlessRoot } from '../../../../../utils/headless-root'
 
 const IDLE = {
   bulkState: 'idle',

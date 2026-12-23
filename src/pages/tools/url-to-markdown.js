@@ -54,15 +54,13 @@ import { useLocalStorage } from 'components/hook/use-local-storage'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { normalizeApiError } from 'helpers/api-error'
 
-import {
-  SectionIcon,
-  FadeIn,
-  HistoryScrollContainer,
-  MOBILE_BP
-} from 'components/pages/screenshot'
-import { SettingCheckbox } from 'components/pages/screenshot/tool/settings'
-import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
-import { UseCases } from 'components/pages/screenshot/tool/use-cases'
+import { HistoryScrollContainer } from 'components/patterns/Tools/history/ScreenshotHistory'
+import { MOBILE_BP } from 'components/patterns/Tools/layout'
+import { SectionIcon } from 'components/patterns/Tools/marketing/cards'
+import { FadeIn } from 'components/patterns/Tools/preview-display-states'
+import { SettingCheckbox } from 'components/patterns/Tools/settings'
+import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
+import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 import {
   DEFAULT_MARKDOWN_OPTIONS,
   editHistoryEntry,
@@ -83,13 +81,13 @@ import { useMarkdownEditor } from 'components/pages/markdown/tool/use-markdown-e
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { useForcedError } from 'components/hook/use-forced-error'
 import { ToolSheet } from 'components/patterns/Tools/ToolSurface'
-import { ReasonsToUse } from 'components/pages/screenshot/tool/reasons-to-use'
-import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
+import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
+import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
 import {
   ApiBanner,
   ApiBannerImage,
   ApiBannerPicture
-} from 'components/pages/screenshot/tool/api-banner'
+} from 'components/patterns/Tools/marketing/api-banner'
 
 const normalizeUrl = rawUrl => {
   const trimmed = rawUrl.trim()

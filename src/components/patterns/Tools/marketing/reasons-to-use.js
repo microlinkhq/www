@@ -9,7 +9,7 @@ import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
 
-import { UseCaseCard } from 'components/pages/screenshot'
+import { UseCaseCard } from 'components/patterns/Tools/marketing/cards'
 
 export const ReasonsToUse = ({
   title,

@@ -5,7 +5,7 @@ import styled from 'styled-components'
 
 import Flex from 'components/elements/Flex'
 
-import { PanelSection } from 'components/pages/screenshot'
+import { PanelSection } from 'components/patterns/Tools/layout'
 
 const AdvancedToggle = styled(Flex).attrs({ as: 'button', type: 'button' })`
   ${theme({

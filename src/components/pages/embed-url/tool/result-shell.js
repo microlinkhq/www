@@ -2,7 +2,7 @@ import { colors, theme, transition } from 'theme'
 import styled from 'styled-components'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
-import { MOBILE_BP } from 'components/pages/screenshot'
+import { MOBILE_BP } from 'components/patterns/Tools/layout'
 import { ToolSheet } from 'components/patterns/Tools/ToolSurface'
 
 export const PREVIEW_HEIGHT = '450px'

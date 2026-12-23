@@ -4,10 +4,8 @@ import React from 'react'
 import Flex from 'components/elements/Flex'
 import Spinner from 'components/elements/Spinner'
 
-import {
-  GenerateButton,
-  StickyGenerateWrapper
-} from 'components/pages/screenshot'
+import { GenerateButton } from 'components/patterns/Tools/generate-button'
+import { StickyGenerateWrapper } from 'components/patterns/Tools/layout'
 
 export const GenerateBar = ({
   handleSubmit,

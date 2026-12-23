@@ -9,7 +9,7 @@ import {
   MOBILE_BP,
   OptionLabel,
   PanelSection
-} from 'components/pages/screenshot'
+} from 'components/patterns/Tools/layout'
 
 import { MAX_URLS } from './url-list'
 

@@ -18,15 +18,15 @@ import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 
-import { SectionIcon } from 'components/pages/screenshot'
-import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
-import { UseCases } from 'components/pages/screenshot/tool/use-cases'
+import { SectionIcon } from 'components/patterns/Tools/marketing/cards'
+import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
+import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 
 import { EmbedTool } from 'components/pages/embed-url'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { ReasonsToUse } from 'components/pages/screenshot/tool/reasons-to-use'
-import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
-import { ApiBanner } from 'components/pages/screenshot/tool/api-banner'
+import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
+import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
+import { ApiBanner } from 'components/patterns/Tools/marketing/api-banner'
 
 const FEATURES_LIST = [
   {

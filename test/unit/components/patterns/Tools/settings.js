@@ -5,8 +5,8 @@ import {
   SCREENSHOT_SETTINGS,
   SettingCheckbox,
   SettingsSection
-} from '../../../../../../src/components/pages/screenshot/tool/settings'
-import { renderMarkup } from '../../../../../utils/render-markup'
+} from '../../../../../src/components/patterns/Tools/settings'
+import { renderMarkup } from '../../../../utils/render-markup'
 
 const noop = () => {}
 

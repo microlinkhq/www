@@ -3,11 +3,11 @@ import React from 'react'
 
 import Box from 'components/elements/Box'
 
+import { GenerateButton } from 'components/patterns/Tools/generate-button'
 import {
-  GenerateButton,
   PanelRibbonLayout,
   StickyGenerateWrapper
-} from 'components/pages/screenshot'
+} from 'components/patterns/Tools/layout'
 
 import { UrlField } from './UrlField'
 import { useUrlField } from './use-url-field'

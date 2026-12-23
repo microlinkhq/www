@@ -22,24 +22,27 @@ import Meta from 'components/elements/Meta/Meta'
 import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
-import { ToolHero } from 'components/pages/screenshot/tool/hero'
+import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import Faq from 'components/patterns/Faq/Faq'
 import Layout from 'components/patterns/Layout'
 
 import { useClipboard } from 'components/hook/use-clipboard'
 
+import { PreviewEmptyState } from 'components/patterns/Tools/PreviewEmptyState'
+import { ScreenshotHistory } from 'components/patterns/Tools/history/ScreenshotHistory'
 import {
   PanelSection,
   OptionLabel,
   PreviewCanvas,
-  FadeIn,
   OptionsPanelOuter,
   PreviewOuter,
-  ApiDocsCard,
-  PreviewEmptyState,
-  ScreenshotHistory,
   LAYOUT_PIVOT
-} from 'components/pages/screenshot'
+} from 'components/patterns/Tools/layout'
+import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
+import {
+  FadeIn,
+  PreviewErrorState
+} from 'components/patterns/Tools/preview-display-states'
 import { GeneratePanel } from 'components/patterns/Tools/capture/GeneratePanel'
 import { ToolSection } from 'components/patterns/Tools/capture/ToolSection'
 import { useCaptureTool } from 'components/patterns/Tools/capture/use-capture-tool'
@@ -53,15 +56,14 @@ import {
 } from 'components/pages/screenshot/tool/captures/animated'
 import { DEVICE_OPTIONS } from 'components/pages/screenshot/tool/viewport/devices'
 import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
-import { PreviewErrorState } from 'components/pages/screenshot/preview-display-states'
 import { LoadingPreview } from 'components/pages/screenshot/tool/animated/loading-preview'
 import { ResultPreview } from 'components/pages/screenshot/tool/animated/result-preview'
-import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
-import { ApiBanner } from 'components/pages/screenshot/tool/api-banner'
+import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
+import { ApiBanner } from 'components/patterns/Tools/marketing/api-banner'
 import { ApiFeatures } from 'components/pages/screenshot/tool/api-features'
-import { ReasonsToUse } from 'components/pages/screenshot/tool/reasons-to-use'
-import { SettingsSection } from 'components/pages/screenshot/tool/settings'
-import { UseCases } from 'components/pages/screenshot/tool/use-cases'
+import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
+import { SettingsSection } from 'components/patterns/Tools/settings'
+import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const AnimatedOptionsPanelOuter = styled(OptionsPanelOuter)`

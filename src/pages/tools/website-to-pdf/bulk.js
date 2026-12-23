@@ -29,48 +29,45 @@ import Tooltip from 'components/patterns/Tooltip/Tooltip'
 
 import { useClipboard } from 'components/hook/use-clipboard'
 import { useForcedError } from 'components/hook/use-forced-error'
-import { BatchTotals } from 'components/pages/screenshot/tool/bulk-tool/BatchSummary'
-import { BulkToolSection } from 'components/pages/screenshot/tool/bulk-tool/BulkToolSection'
-import { DonePreview } from 'components/pages/screenshot/tool/bulk-tool/DonePreview'
+import { BatchTotals } from 'components/patterns/Tools/bulk/BatchSummary'
+import { BulkToolSection } from 'components/patterns/Tools/bulk/BulkToolSection'
+import { DonePreview } from 'components/patterns/Tools/bulk/DonePreview'
 import {
   FailedRequest,
   FailedRequests
-} from 'components/pages/screenshot/tool/bulk-tool/FailedRequests'
+} from 'components/patterns/Tools/bulk/FailedRequests'
 import {
   BatchUpgradePrompt,
   FailureHeading,
   PartialDownload
-} from 'components/pages/screenshot/tool/bulk-tool/FailureSummary'
-import { GenerateBar } from 'components/pages/screenshot/tool/bulk-tool/GenerateBar'
-import { HistoryEntry } from 'components/pages/screenshot/tool/bulk-tool/HistoryEntry'
-import { IdlePreview } from 'components/pages/screenshot/tool/bulk-tool/IdlePreview'
-import { ProcessingPreview } from 'components/pages/screenshot/tool/bulk-tool/ProcessingPreview'
-import { SuccessSummary } from 'components/pages/screenshot/tool/bulk-tool/SuccessSummary'
-import { AnimatedResultsList } from 'components/pages/screenshot/tool/bulk-tool/AnimatedResultsList'
-import { BulkHistory } from 'components/pages/screenshot/tool/bulk-tool/BulkHistory'
-import { useBulkCapture } from 'components/pages/screenshot/tool/bulk-tool/use-bulk-capture'
+} from 'components/patterns/Tools/bulk/FailureSummary'
+import { GenerateBar } from 'components/patterns/Tools/bulk/GenerateBar'
+import { HistoryEntry } from 'components/patterns/Tools/bulk/HistoryEntry'
+import { IdlePreview } from 'components/patterns/Tools/bulk/IdlePreview'
+import { ProcessingPreview } from 'components/patterns/Tools/bulk/ProcessingPreview'
+import { SuccessSummary } from 'components/patterns/Tools/bulk/SuccessSummary'
+import { AnimatedResultsList } from 'components/patterns/Tools/bulk/AnimatedResultsList'
+import { BulkHistory } from 'components/patterns/Tools/bulk/BulkHistory'
+import { useBulkCapture } from 'components/patterns/Tools/bulk/use-bulk-capture'
 import { PDF_BULK_CAPTURE } from 'components/pages/pdf/tool/bulk/capture'
 import { fromSettings } from 'components/pages/pdf/tool/options'
-import { UrlListField } from 'components/pages/screenshot/tool/bulk-tool/UrlListField'
+import { UrlListField } from 'components/patterns/Tools/bulk/UrlListField'
 import {
   formatDuration,
   formatFileSize
-} from 'components/pages/screenshot/tool/bulk-tool/format'
-import {
-  MAX_URLS,
-  validateUrls
-} from 'components/pages/screenshot/tool/bulk-tool/url-list'
-import { useUrlList } from 'components/pages/screenshot/tool/bulk-tool/use-url-list'
+} from 'components/patterns/Tools/bulk/format'
+import { MAX_URLS, validateUrls } from 'components/patterns/Tools/bulk/url-list'
+import { useUrlList } from 'components/patterns/Tools/bulk/use-url-list'
 import { isRateLimited, upgradeErrorFor } from 'helpers/api-error'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 
 import {
-  ApiDocsCard,
   PreviewCanvas,
-  PanelRibbonLayout,
-  downloadFile
-} from 'components/pages/screenshot'
-import { SettingsSection } from 'components/pages/screenshot/tool/settings'
+  PanelRibbonLayout
+} from 'components/patterns/Tools/layout'
+import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
+import { downloadFile } from 'components/patterns/Tools/preview-display-states'
+import { SettingsSection } from 'components/patterns/Tools/settings'
 import { AdvancedOptions } from 'components/pages/pdf/tool/advanced-options'
 import { OptionsGroup } from 'components/pages/pdf/tool/options-group'
 import { PdfPreview } from 'components/pages/pdf/tool/bulk/pdf-preview'
@@ -80,14 +77,14 @@ import { PdfHowItWorks } from 'components/pages/pdf/tool/how-it-works'
 import { PageSetup } from 'components/pages/pdf/tool/page-setup'
 import { PDF_SETTINGS } from 'components/pages/pdf/tool/settings'
 import { SettingsCompareSlider } from 'components/pages/pdf/tool/settings-compare-slider'
-import { UseCases } from 'components/pages/screenshot/tool/use-cases'
+import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { ReasonsToUse } from 'components/pages/screenshot/tool/reasons-to-use'
-import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
+import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
+import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
 import {
   ApiBanner,
   ApiBannerImage
-} from 'components/pages/screenshot/tool/api-banner'
+} from 'components/patterns/Tools/marketing/api-banner'
 
 const FEATURES_LIST = [
   {

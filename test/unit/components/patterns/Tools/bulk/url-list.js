@@ -4,7 +4,7 @@ import {
   MAX_URLS,
   parseUrls,
   validateUrls
-} from '../../../../../../../src/components/pages/screenshot/tool/bulk-tool/url-list'
+} from '../../../../../../src/components/patterns/Tools/bulk/url-list'
 
 describe('parseUrls', () => {
   test.each([undefined, '', ' \n '])('returns no URLs for %j', text => {

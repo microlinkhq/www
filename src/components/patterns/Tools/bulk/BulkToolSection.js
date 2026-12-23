@@ -1,7 +1,10 @@
 import { theme } from 'theme'
 import React from 'react'
 
-import { OptionsPanelOuter, PreviewOuter } from 'components/pages/screenshot'
+import {
+  OptionsPanelOuter,
+  PreviewOuter
+} from 'components/patterns/Tools/layout'
 import { ToolSection } from 'components/patterns/Tools/capture/ToolSection'
 
 export const BulkToolSection = ({ optionsPanel, preview, children }) => (

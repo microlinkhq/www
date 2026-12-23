@@ -16,24 +16,24 @@ import Input from 'components/elements/Input/Input'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 
-import { ToolHero } from 'components/pages/screenshot/tool/hero'
+import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import { ScreenshotExtensionBanner } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import Faq from 'components/patterns/Faq/Faq'
 import Layout from 'components/patterns/Layout'
 
 import { CDN_EDGES } from 'helpers/cdn-edges'
 
+import { PreviewDisplay } from 'components/pages/screenshot/tool/PreviewDisplay'
+import { FORMAT_OPTIONS } from 'components/pages/screenshot/tool/format-options'
+import { ScreenshotHistory } from 'components/patterns/Tools/history/ScreenshotHistory'
 import {
   PanelSection,
   OptionLabel,
   OptionsPanelOuter,
   PreviewOuter,
-  PreviewDisplay,
-  ApiDocsCard,
-  ScreenshotHistory,
-  FORMAT_OPTIONS,
   MOBILE_BP
-} from 'components/pages/screenshot'
+} from 'components/patterns/Tools/layout'
+import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
 import { GeneratePanel } from 'components/patterns/Tools/capture/GeneratePanel'
 import { ToolSection } from 'components/patterns/Tools/capture/ToolSection'
 import { useCaptureTool } from 'components/patterns/Tools/capture/use-capture-tool'
@@ -46,21 +46,21 @@ import {
   isViewportTooBig
 } from 'components/pages/screenshot/tool/viewport/devices'
 import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
-import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
-import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
-import { ApiBanner } from 'components/pages/screenshot/tool/api-banner'
+import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
+import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
+import { ApiBanner } from 'components/patterns/Tools/marketing/api-banner'
 import { ApiFeatures } from 'components/pages/screenshot/tool/api-features'
-import { ReasonsToUse } from 'components/pages/screenshot/tool/reasons-to-use'
+import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
 import {
   CheckboxField,
   SCREENSHOT_SETTINGS,
   SettingsSection
-} from 'components/pages/screenshot/tool/settings'
+} from 'components/patterns/Tools/settings'
 import {
   SCREENSHOT_API_ANSWER,
   SCREENSHOT_CACHING_ANSWER
 } from 'components/pages/screenshot/tool/faq-answers'
-import { UseCases } from 'components/pages/screenshot/tool/use-cases'
+import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 import {
   getClosestAspectRatioOption,
   getHeightFromWidth,

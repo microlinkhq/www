@@ -1,8 +1,8 @@
 import { act, createElement } from 'react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
-import { useConfirmationTimeout } from '../../../../../../../src/components/pages/screenshot/tool/bulk-tool/use-confirmation-timeout'
-import { createHeadlessRoot } from '../../../../../../utils/headless-root'
+import { useConfirmationTimeout } from '../../../../../../src/components/patterns/Tools/bulk/use-confirmation-timeout'
+import { createHeadlessRoot } from '../../../../../utils/headless-root'
 
 let root
 let setConfirmingDelete

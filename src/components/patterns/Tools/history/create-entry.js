@@ -1,4 +1,4 @@
-import { createThumbnail } from 'components/pages/screenshot'
+import { createThumbnail } from 'components/patterns/Tools/history/thumbnail'
 
 export const createHistoryEntry = async ({
   assets,

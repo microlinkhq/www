@@ -6,7 +6,7 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 
-import { LAYOUT_PIVOT, MOBILE_BP } from 'components/pages/screenshot'
+import { LAYOUT_PIVOT, MOBILE_BP } from 'components/patterns/Tools/layout'
 
 import { MAX_HISTORY_ITEMS } from './use-bulk-history'
 

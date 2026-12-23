@@ -3,7 +3,7 @@ import React from 'react'
 
 import Container from 'components/elements/Container'
 
-import { ToolLayout } from 'components/pages/screenshot'
+import { ToolLayout } from 'components/patterns/Tools/layout'
 
 export const ToolSection = ({ history, children }) => (
   <Container

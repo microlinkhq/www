@@ -7,7 +7,10 @@ import Flex from 'components/elements/Flex'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
-import { SectionIcon, StepCard } from 'components/pages/screenshot'
+import {
+  SectionIcon,
+  StepCard
+} from 'components/patterns/Tools/marketing/cards'
 
 const VARIANTS = {
   compact: {

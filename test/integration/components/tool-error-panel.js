@@ -9,7 +9,7 @@ const REQUEST_ERROR_TOOLS = [
   'src/pages/tools/url-to-markdown.js'
 ]
 
-const BULK_PARTS = 'src/components/pages/screenshot/tool/bulk-tool'
+const BULK_PARTS = 'src/components/patterns/Tools/bulk'
 
 describe('tool error panel', () => {
   test('single-result tools show the forced error ahead of the request', () => {

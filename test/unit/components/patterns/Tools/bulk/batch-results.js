@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest'
 import {
   createSkippedResult,
   getBatchTotals
-} from '../../../../../../../src/components/pages/screenshot/tool/bulk-tool/batch-results'
+} from '../../../../../../src/components/patterns/Tools/bulk/batch-results'
 
 describe('batch results', () => {
   test('marks a skipped URL as rate limited, with no duration', () => {

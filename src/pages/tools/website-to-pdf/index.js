@@ -45,21 +45,23 @@ import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { trackEvent } from 'helpers/gtag'
 
+import { PreviewEmptyState } from 'components/patterns/Tools/PreviewEmptyState'
+import { ScreenshotHistory } from 'components/patterns/Tools/history/ScreenshotHistory'
 import {
-  ApiDocsCard,
   PanelSection,
   OptionsPanelOuter,
   PreviewOuter,
+  PreviewCanvas
+} from 'components/patterns/Tools/layout'
+import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
+import {
   ActionButton,
-  PreviewCanvas,
   SkeletonPulse,
   FadeIn,
-  PreviewEmptyState,
   ViewportCard,
-  ScreenshotHistory,
   downloadFile
-} from 'components/pages/screenshot'
-import { SettingsSection } from 'components/pages/screenshot/tool/settings'
+} from 'components/patterns/Tools/preview-display-states'
+import { SettingsSection } from 'components/patterns/Tools/settings'
 import { GeneratePanel } from 'components/patterns/Tools/capture/GeneratePanel'
 import { ToolSection } from 'components/patterns/Tools/capture/ToolSection'
 import { useCaptureTool } from 'components/patterns/Tools/capture/use-capture-tool'
@@ -71,15 +73,15 @@ import { PdfHowItWorks } from 'components/pages/pdf/tool/how-it-works'
 import { PageSetup } from 'components/pages/pdf/tool/page-setup'
 import { PDF_SETTINGS } from 'components/pages/pdf/tool/settings'
 import { SettingsCompareSlider } from 'components/pages/pdf/tool/settings-compare-slider'
-import { UseCases } from 'components/pages/screenshot/tool/use-cases'
+import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { ReasonsToUse } from 'components/pages/screenshot/tool/reasons-to-use'
-import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
+import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
+import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
 import {
   ApiBanner,
   ApiBannerImage,
   ApiBannerPicture
-} from 'components/pages/screenshot/tool/api-banner'
+} from 'components/patterns/Tools/marketing/api-banner'
 
 const FEATURES_LIST = [
   {

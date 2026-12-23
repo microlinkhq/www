@@ -7,32 +7,32 @@ import { useFocusOnMount } from 'components/hook/use-focus-on-mount'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 
-import { ToolHero } from 'components/pages/screenshot/tool/hero'
+import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import { ScreenshotExtensionBanner } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import Faq from 'components/patterns/Faq/Faq'
 import Layout from 'components/patterns/Layout'
 
 import { useForcedError } from 'components/hook/use-forced-error'
-import { BatchTotals } from 'components/pages/screenshot/tool/bulk-tool/BatchSummary'
-import { BulkToolSection } from 'components/pages/screenshot/tool/bulk-tool/BulkToolSection'
-import { DonePreview } from 'components/pages/screenshot/tool/bulk-tool/DonePreview'
+import { BatchTotals } from 'components/patterns/Tools/bulk/BatchSummary'
+import { BulkToolSection } from 'components/patterns/Tools/bulk/BulkToolSection'
+import { DonePreview } from 'components/patterns/Tools/bulk/DonePreview'
 import {
   FailedRequest,
   FailedRequests
-} from 'components/pages/screenshot/tool/bulk-tool/FailedRequests'
+} from 'components/patterns/Tools/bulk/FailedRequests'
 import {
   BatchUpgradePrompt,
   FailureHeading,
   PartialDownload
-} from 'components/pages/screenshot/tool/bulk-tool/FailureSummary'
-import { GenerateBar } from 'components/pages/screenshot/tool/bulk-tool/GenerateBar'
-import { HistoryEntry } from 'components/pages/screenshot/tool/bulk-tool/HistoryEntry'
-import { IdlePreview } from 'components/pages/screenshot/tool/bulk-tool/IdlePreview'
-import { ProcessingPreview } from 'components/pages/screenshot/tool/bulk-tool/ProcessingPreview'
-import { SuccessSummary } from 'components/pages/screenshot/tool/bulk-tool/SuccessSummary'
-import { AnimatedResultsList } from 'components/pages/screenshot/tool/bulk-tool/AnimatedResultsList'
-import { BulkHistory } from 'components/pages/screenshot/tool/bulk-tool/BulkHistory'
-import { useBulkCapture } from 'components/pages/screenshot/tool/bulk-tool/use-bulk-capture'
+} from 'components/patterns/Tools/bulk/FailureSummary'
+import { GenerateBar } from 'components/patterns/Tools/bulk/GenerateBar'
+import { HistoryEntry } from 'components/patterns/Tools/bulk/HistoryEntry'
+import { IdlePreview } from 'components/patterns/Tools/bulk/IdlePreview'
+import { ProcessingPreview } from 'components/patterns/Tools/bulk/ProcessingPreview'
+import { SuccessSummary } from 'components/patterns/Tools/bulk/SuccessSummary'
+import { AnimatedResultsList } from 'components/patterns/Tools/bulk/AnimatedResultsList'
+import { BulkHistory } from 'components/patterns/Tools/bulk/BulkHistory'
+import { useBulkCapture } from 'components/patterns/Tools/bulk/use-bulk-capture'
 import { BULK_CAPTURE } from 'components/pages/screenshot/tool/captures/bulk'
 import {
   DEVICES,
@@ -42,42 +42,39 @@ import {
   isViewportTooBig
 } from 'components/pages/screenshot/tool/viewport/devices'
 import { noop } from 'helpers/noop'
-import { UrlListField } from 'components/pages/screenshot/tool/bulk-tool/UrlListField'
+import { UrlListField } from 'components/patterns/Tools/bulk/UrlListField'
 import {
   formatDuration,
   formatFileSize
-} from 'components/pages/screenshot/tool/bulk-tool/format'
-import {
-  MAX_URLS,
-  validateUrls
-} from 'components/pages/screenshot/tool/bulk-tool/url-list'
-import { useBatch } from 'components/pages/screenshot/tool/bulk-tool/use-batch'
-import { useUrlList } from 'components/pages/screenshot/tool/bulk-tool/use-url-list'
+} from 'components/patterns/Tools/bulk/format'
+import { MAX_URLS, validateUrls } from 'components/patterns/Tools/bulk/url-list'
+import { useBatch } from 'components/patterns/Tools/bulk/use-batch'
+import { useUrlList } from 'components/patterns/Tools/bulk/use-url-list'
 import { isRateLimited, upgradeErrorFor } from 'helpers/api-error'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 
+import { PreviewDisplay } from 'components/pages/screenshot/tool/PreviewDisplay'
+import { FORMAT_OPTIONS } from 'components/pages/screenshot/tool/format-options'
 import {
   PanelSection,
   OptionLabel,
   PreviewCanvas,
-  PanelRibbonLayout,
-  ApiDocsCard,
-  PreviewDisplay,
-  FORMAT_OPTIONS
-} from 'components/pages/screenshot'
+  PanelRibbonLayout
+} from 'components/patterns/Tools/layout'
+import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
 import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 import { ViewportField } from 'components/pages/screenshot/tool/bulk/viewport-field'
-import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
-import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
-import { ApiBanner } from 'components/pages/screenshot/tool/api-banner'
+import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
+import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
+import { ApiBanner } from 'components/patterns/Tools/marketing/api-banner'
 import { ApiFeatures } from 'components/pages/screenshot/tool/api-features'
-import { ReasonsToUse } from 'components/pages/screenshot/tool/reasons-to-use'
+import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
 import {
   SCREENSHOT_SETTINGS,
   SettingCheckbox,
   SettingsSection
-} from 'components/pages/screenshot/tool/settings'
-import { UseCases } from 'components/pages/screenshot/tool/use-cases'
+} from 'components/patterns/Tools/settings'
+import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const FEATURES_LIST = [

@@ -1,7 +1,7 @@
 import React from 'react'
 import { describe, expect, test } from 'vitest'
 
-import { UseCases } from '../../../../../../src/components/pages/screenshot/tool/use-cases'
+import { UseCases } from '../../../../../../src/components/patterns/Tools/marketing/use-cases'
 import { renderMarkup } from '../../../../../utils/render-markup'
 
 const LINK = { href: '/screenshot', alt: 'Screenshot API', text: 'Read more' }
