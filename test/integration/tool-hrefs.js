@@ -37,10 +37,13 @@ test('pages name tools to feature', () => {
   expect(requested.length).toBeGreaterThan(0)
 })
 
-test('language pages name the tool they feature', () => {
-  const files = requested.map(([, file]) => file)
-  expect(files.filter(file => file.includes('lang/config/'))).not.toEqual([])
-})
+test.each(['markdown', 'metadata', 'pdf', 'screenshot'])(
+  'the %s language pages name the tool they feature',
+  product => {
+    const files = requested.map(([, file]) => file)
+    expect(files).toContain(`components/pages/${product}/lang/landing.js`)
+  }
+)
 
 test.each(requested)('%s, featured by %s, is in the catalog', href => {
   expect(catalog).toContain(`href: '${href}'`)
