@@ -2,7 +2,6 @@ export { css as theme } from '@techstack/styled-system'
 
 export const toPx = n => `${n}px`
 export const toEm = n => `${n}em`
-export const toMs = n => `${n}ms`
 export const toRaw = n => Number(n.replace(/px|em/, ''))
 
 export const breakpoints = [600, 768, 1200, 1200].map(toPx)
@@ -250,16 +249,6 @@ export const shadows = [
   `0 2px 6px rgba(${shadowInk}, 0.05), 0 8px 24px rgba(${shadowInk}, 0.08)`,
   `0 8px 16px rgba(${shadowInk}, 0.06), 0 24px 56px rgba(${shadowInk}, 0.12)`
 ]
-
-// Alternative: the Untitled UI ladder for #101828 (same slots — swap the
-// array above for this one to compare).
-// export const shadows = [
-//   `0 0 0 1px rgba(${shadowInk}, 0.1)`,
-//   `0px 1px 2px rgba(${shadowInk}, 0.05)`,
-//   `0px 1px 3px rgba(${shadowInk}, 0.1), 0px 1px 2px rgba(${shadowInk}, 0.06)`,
-//   `0px 4px 8px -2px rgba(${shadowInk}, 0.1), 0px 2px 4px -2px rgba(${shadowInk}, 0.06)`,
-//   `0px 24px 48px -12px rgba(${shadowInk}, 0.18)`
-// ]
 
 export const lineHeights = [1.2, 1.45, 1.6, 1.75, 1.8]
 

@@ -1,6 +1,5 @@
 import React, { lazy, Suspense } from 'react'
 
-// Lazy load react-twitter-widgets to reduce initial bundle
 const TweetBase = lazy(() =>
   import('react-twitter-widgets').then(module => ({ default: module.Tweet }))
 )

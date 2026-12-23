@@ -1,15 +1,15 @@
 import { Check, Copy } from 'lucide-react'
-import React, { useEffect, useRef, useState } from 'react'
+import React from 'react'
 import styled from 'styled-components'
 
 import Text from 'components/elements/Text'
+import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import { focusRing } from 'components/elements/field-chrome'
 import { whenCopied } from 'helpers/copy-text'
 import { REDUCED_MOTION_MEDIA } from 'helpers/reduced-motion'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { colors, theme, transition } from 'theme'
 
-const COPIED_FEEDBACK_MS = 1500
 const ICON_SIZE = 18
 const ICON_SWAP = '250ms ease-in-out'
 
@@ -81,14 +81,10 @@ export const CopyStatusIcon = ({ copied }) => (
 )
 
 export const useCopyField = ({ value, onCopy }) => {
-  const [copied, setCopied] = useState(false)
-  const timer = useRef(null)
-  useEffect(() => () => clearTimeout(timer.current), [])
+  const [copied, markCopied] = useCopiedFlag()
   const copy = () =>
     whenCopied(value, () => {
-      setCopied(true)
-      clearTimeout(timer.current)
-      timer.current = setTimeout(() => setCopied(false), COPIED_FEEDBACK_MS)
+      markCopied()
       if (onCopy) onCopy()
     })
   return [copied, copy]

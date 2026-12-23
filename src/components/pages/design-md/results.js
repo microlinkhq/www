@@ -6,7 +6,8 @@ import Text from 'components/elements/Text'
 import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 import { useClipboard } from 'components/hook/use-clipboard'
 import { useQueryState } from 'components/hook/use-query-state'
-import { brandToDesignMd, hostnameOf } from 'helpers/design-md'
+import { brandToDesignMd } from 'helpers/design-md'
+import { hostnameOf } from 'helpers/extract-domain'
 import {
   brandNameOf,
   colorTokensOf,

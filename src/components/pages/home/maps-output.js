@@ -1,3 +1,4 @@
+import { extractDomain } from 'helpers/extract-domain'
 import React from 'react'
 
 import { placeThumbnail } from './place-thumbnail'
@@ -47,14 +48,6 @@ export const coordinates = place =>
     )}`
     : null
 
-const hostnameOf = url => {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '')
-  } catch {
-    return null
-  }
-}
-
 const telHref = number => `tel:${number.replace(/[^\d+]/g, '')}`
 
 export const googleMapsUrl = place =>
@@ -66,7 +59,10 @@ export const placeLinks = place =>
       label: 'Google Maps',
       href: googleMapsUrl(place)
     },
-    hostnameOf(place.url) && { label: hostnameOf(place.url), href: place.url },
+    extractDomain(place.url, null) && {
+      label: extractDomain(place.url, null),
+      href: place.url
+    },
     place.phone?.number && {
       label: place.phone.number,
       href: telHref(place.phone.number)

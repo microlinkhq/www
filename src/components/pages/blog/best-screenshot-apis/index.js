@@ -14,11 +14,11 @@ import {
 } from 'components/pages/blog/price-table'
 import {
   fieldClaims,
-  formatDuration,
-  hostnameOf
+  formatDuration
 } from 'components/patterns/SpeedSection/claims'
 import { SCREENSHOT_API_BENCHMARK } from 'components/patterns/SpeedSection/screenshot-api-benchmark'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import { hostnameOf } from 'helpers/extract-domain'
 
 const COMPETITOR_PLANS = {
   apiflash: { ...APIFLASH.competitor, href: '/alternative/apiflash' },

@@ -1,28 +1,16 @@
 /* global process */
 
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+
 const TIMESTAMPS_FILENAME = 'git-timestamps-modified.json'
 
-let cachedTimestamps = null
-let didLoadTimestamps = false
+let cachedTimestamps
 
-const loadTimestamps = async () => {
-  if (didLoadTimestamps) {
-    return cachedTimestamps
-  }
-
-  try {
-    const { readFile } = await import('node:fs/promises')
-    const path = await import('node:path')
-    const timestampsPath = path.join(process.cwd(), 'data', TIMESTAMPS_FILENAME)
-    const contents = await readFile(timestampsPath, 'utf8')
-    cachedTimestamps = JSON.parse(contents)
-  } catch (error) {
-    if (error.code !== 'ENOENT') {
-      throw error
-    }
-  }
-
-  didLoadTimestamps = true
+const loadTimestamps = () => {
+  cachedTimestamps ??= JSON.parse(
+    readFileSync(path.join(process.cwd(), 'data', TIMESTAMPS_FILENAME), 'utf8')
+  )
   return cachedTimestamps
 }
 
@@ -39,22 +27,23 @@ const parseGitTimestamp = (value, filepath) => {
   return parsedDate.toISOString()
 }
 
-export const getLastModifiedDate = async filepath => {
-  const [timestamps, path] = await Promise.all([
-    loadTimestamps(),
-    import('node:path')
-  ])
-  const normalizedPath = path.isAbsolute(filepath)
+const toRepositoryPath = filepath => {
+  const relativePath = path.isAbsolute(filepath)
     ? path.relative(process.cwd(), filepath)
     : filepath
+  return relativePath.replace(/\\/g, '/')
+}
 
-  if (timestamps?.[normalizedPath]) {
-    return parseGitTimestamp(timestamps[normalizedPath], filepath)
-  }
+export const getStampedDate = filepath =>
+  loadTimestamps()[toRepositoryPath(filepath)]
+
+export const getLastModifiedDate = async filepath => {
+  const stamped = getStampedDate(filepath)
+  if (stamped) return parseGitTimestamp(stamped, filepath)
 
   const { default: $ } = await import('tinyspawn')
   const { stdout: value } = await $(
-    `git log --max-count=1 --format=%cI -- ${normalizedPath}`
+    `git log --max-count=1 --format=%cI -- ${toRepositoryPath(filepath)}`
   )
 
   if (!value) {

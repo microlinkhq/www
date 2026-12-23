@@ -7,14 +7,13 @@
  *   - the `/tools/embed-url` tool (live preview + copyable HTML)
  *   - the `/integrations/builder` tool (live preview)
  *   - the per-framework code generators (via a runtime port — see
- *     components/pages/builder/generators.js, kept in sync by a vitest test)
+ *     components/pages/builder/generators.js, kept in sync by
+ *     test/unit/components/pages/builder/generators.js)
  *
  * The builders honor three optional layout fields (`width`, `height`,
  * `imagePosition`). When absent they fall back to the original literals, so the
  * embed-url tool renders byte-identical output.
  */
-
-/* ─── Constants ────────────────────────────────────────── */
 
 export const FONT_FAMILIES = {
   sans: "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif",
@@ -481,11 +480,6 @@ export const isSameConfig = (a, b) => {
   }
 }
 
-/**
- * Derive the card `variant` from the builder's two-axis layout model
- * (size preset + image position). Used by the builder UI; embed-url sets
- * `variant` directly.
- */
 export const deriveVariant = ({ size, imagePosition }) => {
   if (size === 'small') return 'small'
   if (imagePosition === 'top') return 'large'

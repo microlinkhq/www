@@ -1,7 +1,7 @@
 import { colors, theme } from 'theme'
 import React, { useState, useCallback } from 'react'
 import isUrl from 'is-url-http/lightweight'
-import prependHttp from 'prepend-http'
+import { normalizeUrl } from 'helpers/url-input'
 import styled from 'styled-components'
 import Box from 'components/elements/Box'
 import { Button } from 'components/elements/Button/Button'
@@ -29,12 +29,6 @@ export const EXAMPLE_URLS = [
   { url: 'spotify.com', hideOnMobile: true },
   { url: 'facebook.com', hideOnMobile: true }
 ]
-
-const normalizeUrl = rawUrl => {
-  const trimmed = rawUrl.trim()
-  if (!trimmed) return ''
-  return prependHttp(trimmed)
-}
 
 export const Omnibar = ({
   url,

@@ -22,7 +22,7 @@ import {
   X
 } from 'lucide-react'
 import isUrl from 'is-url-http/lightweight'
-import prependHttp from 'prepend-http'
+import { normalizeUrl } from 'helpers/url-input'
 import styled, { keyframes } from 'styled-components'
 import microlink from 'helpers/microlink'
 
@@ -88,12 +88,6 @@ import {
   ApiBannerImage,
   ApiBannerPicture
 } from 'components/patterns/Tools/marketing/api-banner'
-
-const normalizeUrl = rawUrl => {
-  const trimmed = rawUrl.trim()
-  if (!trimmed) return ''
-  return prependHttp(trimmed)
-}
 
 const PREVIEW_HEIGHT = '450px'
 const PREVIEW_HEIGHT_MOBILE = '400px'

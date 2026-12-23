@@ -1,7 +1,5 @@
 import { VERTICALS } from '../components/patterns/UseCaseStory/registry/verticals.js'
-import { toMarkdownPath } from './page-markdown.js'
-
-const SITE_URL = 'https://microlink.io'
+import { SITE_URL, toMarkdownPath } from './page-markdown.js'
 
 const HEADING = '# Microlink'
 

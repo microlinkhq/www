@@ -7,7 +7,7 @@ import Text from 'components/elements/Text'
 import { Link } from 'components/elements/Link'
 import React from 'react'
 
-import { hostnameOf } from './listings'
+import { hostnameOf } from 'helpers/extract-domain'
 
 const LOGO_SIZE = 32
 

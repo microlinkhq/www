@@ -341,7 +341,7 @@
       },
       {
         "files": [
-          "src/components/pages/function/examples-tiles.js"
+          "src/components/patterns/FunctionExampleCard/code-tile.js"
         ],
         "rules": [
           "react-doctor/no-array-index-as-key"
