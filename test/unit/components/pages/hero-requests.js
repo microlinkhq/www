@@ -208,6 +208,22 @@ describe('product hero requests', () => {
     }
   )
 
+  test('metadata hero: an answer without a body keeps the shown metadata', async () => {
+    const onUrlChange = vi.fn()
+    const onDataChange = vi.fn()
+    page = await mountInFakeDom(
+      <MetadataHero onUrlChange={onUrlChange} onDataChange={onDataChange} />,
+      { window: { matchMedia: () => ({ matches: false }) } }
+    )
+    await enter(FIRST)
+    await act(async () => requests[0].succeedWithoutBody())
+
+    expect(onUrlChange).not.toHaveBeenCalled()
+    expect(onDataChange).not.toHaveBeenCalled()
+    expect(isLoading()).toBe(false)
+    expect(hasError()).toBe(false)
+  })
+
   test.each(HEROES)(
     '$name: reports how long an answered request took',
     async ({ Hero }) => {
