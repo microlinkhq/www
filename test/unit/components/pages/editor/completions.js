@@ -61,7 +61,7 @@ const editorSetup = () => {
 
 const { compilerOptions, libraries } = editorSetup()
 
-const suggestionsFor = snippet => {
+const languageServiceAt = snippet => {
   const position = snippet.indexOf(CURSOR)
   const sources = new Map([
     ...libraries,
@@ -85,12 +85,23 @@ const suggestionsFor = snippet => {
     fileExists: name => sourceOf(name) !== undefined,
     readFile: sourceOf
   })
+  return { service, position }
+}
+
+const suggestionsFor = snippet => {
+  const { service, position } = languageServiceAt(snippet)
   const completions = service.getCompletionsAtPosition(
     SNIPPET_FILE,
     position,
     {}
   )
   return (completions?.entries ?? []).map(({ name }) => name)
+}
+
+const hoverOf = snippet => {
+  const { service, position } = languageServiceAt(snippet)
+  const info = service.getQuickInfoAtPosition(SNIPPET_FILE, position)
+  return ts.displayPartsToString(info?.displayParts)
 }
 
 const withClient = code => `import createClient from 'microlink.io'
@@ -128,6 +139,23 @@ test('suggests the results of a search page', () => {
       withClient("const page = await microlink.search('microlink')\npage.|")
     )
   ).toContain('results')
+})
+
+test('types the result page of every search surface', () => {
+  const [, surfaces] = readFileSync(
+    join(googleDir, 'index.d.ts'),
+    'utf8'
+  ).match(/interface TypeToPage \{([\s\S]*?)\}/)
+  const pages = [...surfaces.matchAll(/(\w+): (\w+)/g)]
+  expect(pages.length).toBeGreaterThan(1)
+  for (const [, type, pageName] of pages) {
+    const hover = hoverOf(
+      withClient(
+        `const pa|ge = await microlink.search('microlink', { type: '${type}' })`
+      )
+    )
+    expect(hover, type).toBe(`const page: ${pageName}`)
+  }
 })
 
 test('suggests Puppeteer page methods inside a function', () => {

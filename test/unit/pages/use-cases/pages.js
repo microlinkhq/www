@@ -122,3 +122,17 @@ describe.each(ROUTES)(
     })
   }
 )
+
+test('/use-cases/upscale-extracted-images opens with what the reader does', async () => {
+  const { default: Page } = await load(
+    pages,
+    'pages',
+    'upscale-extracted-images'
+  )
+  const markup = renderMarkup(<Page />, {
+    url: '/use-cases/upscale-extracted-images'
+  })
+  expect(visibleText(markup)).toContain(
+    'Get the main image of a URL with its dimensions from Microlink, and let Magnific upscale it with AI when it is too small for where it is going. Both steps run on hosted URLs, so nothing gets downloaded or re-uploaded in between.'
+  )
+})
