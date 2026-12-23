@@ -1,7 +1,7 @@
 import React from 'react'
 import Layout from 'components/patterns/Layout'
 import Meta from 'components/elements/Meta/Meta'
-import { ToolHero } from 'components/pages/screenshot/tool/hero'
+import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import { HtmlToImageTool } from 'components/pages/html-to-image/tool'
 import { HowItWorks } from 'components/pages/html-to-image/how-it-works'
 import { HtmlToImageApi } from 'components/pages/html-to-image/api'

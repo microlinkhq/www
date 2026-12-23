@@ -1,117 +1,81 @@
-import { trackEvent } from 'helpers/gtag'
-import { uniqueNames } from 'helpers/zip-files'
-import { useZipDownload } from 'components/hook/use-zip-download'
 import { borders, colors, theme, SECTION_VERTICAL_SPACING } from 'theme'
-import React, { useState, useCallback, useEffect, useRef } from 'react'
+import React, { useState, useCallback } from 'react'
 import { Camera, Download, Globe, Settings } from 'lucide-react'
-import microlink from 'helpers/microlink'
 
 import Box from 'components/elements/Box'
 import { useFocusOnMount } from 'components/hook/use-focus-on-mount'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 
-import { ToolHero } from 'components/pages/screenshot/tool/hero'
+import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import { ScreenshotExtensionBanner } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import Faq from 'components/patterns/Faq/Faq'
 import Layout from 'components/patterns/Layout'
 
 import { useForcedError } from 'components/hook/use-forced-error'
-import { BatchTotals } from 'components/pages/screenshot/tool/bulk-tool/BatchSummary'
-import { BulkToolSection } from 'components/pages/screenshot/tool/bulk-tool/BulkToolSection'
-import { DonePreview } from 'components/pages/screenshot/tool/bulk-tool/DonePreview'
+import { BatchTotals } from 'components/patterns/Tools/bulk/BatchSummary'
+import { BulkToolSection } from 'components/patterns/Tools/bulk/BulkToolSection'
+import { DonePreview } from 'components/patterns/Tools/bulk/DonePreview'
 import {
   FailedRequest,
   FailedRequests
-} from 'components/pages/screenshot/tool/bulk-tool/FailedRequests'
+} from 'components/patterns/Tools/bulk/FailedRequests'
 import {
   BatchUpgradePrompt,
   FailureHeading,
   PartialDownload
-} from 'components/pages/screenshot/tool/bulk-tool/FailureSummary'
-import { GenerateBar } from 'components/pages/screenshot/tool/bulk-tool/GenerateBar'
-import { HistoryEntry } from 'components/pages/screenshot/tool/bulk-tool/HistoryEntry'
-import { HistoryPanel } from 'components/pages/screenshot/tool/bulk-tool/HistoryPanel'
-import { HistoryToolbar } from 'components/pages/screenshot/tool/bulk-tool/HistoryToolbar'
-import { IdlePreview } from 'components/pages/screenshot/tool/bulk-tool/IdlePreview'
-import { ProcessingPreview } from 'components/pages/screenshot/tool/bulk-tool/ProcessingPreview'
+} from 'components/patterns/Tools/bulk/FailureSummary'
+import { GenerateBar } from 'components/patterns/Tools/bulk/GenerateBar'
+import { HistoryEntry } from 'components/patterns/Tools/bulk/HistoryEntry'
+import { IdlePreview } from 'components/patterns/Tools/bulk/IdlePreview'
+import { ProcessingPreview } from 'components/patterns/Tools/bulk/ProcessingPreview'
+import { SuccessSummary } from 'components/patterns/Tools/bulk/SuccessSummary'
+import { AnimatedResultsList } from 'components/patterns/Tools/bulk/AnimatedResultsList'
+import { BulkHistory } from 'components/patterns/Tools/bulk/BulkHistory'
+import { useBulkCapture } from 'components/patterns/Tools/bulk/use-bulk-capture'
+import { BULK_CAPTURE } from 'components/pages/screenshot/tool/captures/bulk'
 import {
-  RESULT_ANIM_MS,
-  ResultsList,
-  VISIBLE_RESULTS
-} from 'components/pages/screenshot/tool/bulk-tool/ResultsList'
-import { SuccessSummary } from 'components/pages/screenshot/tool/bulk-tool/SuccessSummary'
-import { UrlListField } from 'components/pages/screenshot/tool/bulk-tool/UrlListField'
+  DEVICES,
+  DEVICE_OPTIONS,
+  VIEWPORT_TOO_BIG,
+  getViewport,
+  isViewportTooBig
+} from 'components/pages/screenshot/tool/viewport/devices'
+import { noop } from 'helpers/noop'
+import { UrlListField } from 'components/patterns/Tools/bulk/UrlListField'
 import {
-  createSkippedResult,
-  getResponseDetails
-} from 'components/pages/screenshot/tool/bulk-tool/batch-results'
-import { formatFileSize } from 'components/pages/screenshot/tool/bulk-tool/format'
-import {
-  addHistoryEntry,
-  dropExpiredEntries
-} from 'components/pages/screenshot/tool/bulk-tool/history-entries'
-import {
-  MAX_URLS,
-  validateUrls
-} from 'components/pages/screenshot/tool/bulk-tool/url-list'
-import { useBatch } from 'components/pages/screenshot/tool/bulk-tool/use-batch'
-import { useHistoryPreview } from 'components/pages/screenshot/tool/bulk/use-history-preview'
-import { useHistorySelection } from 'components/pages/screenshot/tool/bulk-tool/use-history-selection'
-import { useLocalStorage } from 'components/hook/use-local-storage'
-import { useConfirmationTimeout } from 'components/pages/screenshot/tool/bulk-tool/use-confirmation-timeout'
-import { useScrollToNewest } from 'components/pages/screenshot/tool/bulk-tool/use-scroll-to-newest'
-import { useUrlList } from 'components/pages/screenshot/tool/bulk-tool/use-url-list'
-import {
-  isRateLimited,
-  normalizeApiError,
-  upgradeErrorFor
-} from 'helpers/api-error'
+  formatDuration,
+  formatFileSize
+} from 'components/patterns/Tools/bulk/format'
+import { MAX_URLS, validateUrls } from 'components/patterns/Tools/bulk/url-list'
+import { useBatch } from 'components/patterns/Tools/bulk/use-batch'
+import { useUrlList } from 'components/patterns/Tools/bulk/use-url-list'
+import { isRateLimited, upgradeErrorFor } from 'helpers/api-error'
 import { CDN_EDGES } from 'helpers/cdn-edges'
-import { buildSdkQuery } from 'components/patterns/NerdStats/NerdStats'
 
+import { PreviewDisplay } from 'components/pages/screenshot/tool/PreviewDisplay'
+import { FORMAT_OPTIONS } from 'components/pages/screenshot/tool/format-options'
 import {
   PanelSection,
   OptionLabel,
   PreviewCanvas,
-  PanelRibbonLayout,
-  ApiDocsCard,
-  createThumbnail,
-  PreviewDisplay,
-  FORMAT_OPTIONS
-} from 'components/pages/screenshot'
+  PanelRibbonLayout
+} from 'components/patterns/Tools/layout'
+import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
 import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
-import { createHistoryEntry } from 'components/pages/screenshot/tool/bulk/history-entry'
-import { getRequestOptions } from 'components/pages/screenshot/tool/bulk/request-options'
 import { ViewportField } from 'components/pages/screenshot/tool/bulk/viewport-field'
-import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
-import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
-import { ApiBanner } from 'components/pages/screenshot/tool/api-banner'
+import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
+import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
+import { ApiBanner } from 'components/patterns/Tools/marketing/api-banner'
 import { ApiFeatures } from 'components/pages/screenshot/tool/api-features'
-import { ReasonsToUse } from 'components/pages/screenshot/tool/reasons-to-use'
+import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
 import {
   SCREENSHOT_SETTINGS,
   SettingCheckbox,
   SettingsSection
-} from 'components/pages/screenshot/tool/settings'
-import { UseCases } from 'components/pages/screenshot/tool/use-cases'
+} from 'components/patterns/Tools/settings'
+import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
-
-/* ─── Constants ────────────────────────────────────────── */
-
-const DEVICES = {
-  desktop: { width: 1920, height: 1080 },
-  tablet: { width: 768, height: 1024 },
-  mobile: { width: 393, height: 852 }
-}
-
-const SCREENSHOT_HISTORY_KEY = 'screenshot-history/bulk'
-
-const DEVICE_OPTIONS = [
-  { value: 'desktop', label: 'Desktop' },
-  { value: 'tablet', label: 'Tablet' },
-  { value: 'mobile', label: 'Mobile' }
-]
 
 const FEATURES_LIST = [
   {
@@ -229,64 +193,6 @@ const REASON_TO_USE = [
   }
 ]
 
-const AnimatedResultsList = ({ results }) => {
-  const [displayItems, setDisplayItems] = useState([])
-  const processedRef = useRef(0)
-
-  useEffect(() => {
-    if (results.length === 0) {
-      setDisplayItems([])
-      processedRef.current = 0
-      return
-    }
-
-    const count = results.length
-    const prev = processedRef.current
-    if (count <= prev) return
-
-    setDisplayItems(current => {
-      const active = current.filter(it => !it.exiting)
-      const additions = results.slice(prev, count).map((r, i) => ({
-        data: r,
-        id: prev + i,
-        entering: true,
-        exiting: false
-      }))
-
-      const all = [...active, ...additions]
-      const overflow = all.length - VISIBLE_RESULTS
-      if (overflow > 0) {
-        for (let i = 0; i < overflow; i++) {
-          all[i] = { ...all[i], exiting: true, entering: false }
-        }
-      }
-
-      return all
-    })
-
-    processedRef.current = count
-
-    const timer = setTimeout(() => {
-      setDisplayItems(prev =>
-        prev.filter(it => !it.exiting).map(it => ({ ...it, entering: false }))
-      )
-    }, RESULT_ANIM_MS)
-
-    return () => clearTimeout(timer)
-  }, [results.length])
-
-  return (
-    <ResultsList
-      displayItems={displayItems}
-      successColor='#22c55e'
-      failureColor='#ef4444'
-      formatDuration={formatDuration}
-    />
-  )
-}
-
-/* ─── Options Panel ────────────────────────────────────── */
-
 const OptionsPanel = ({
   options,
   setOptions,
@@ -306,27 +212,15 @@ const OptionsPanel = ({
       return
     }
 
-    const width = Number(options.customWidth) || 1920
-    const height = Number(options.customHeight) || 1080
-    const perimeter = width + height
-
-    if (perimeter > 8000) {
-      setViewportError(
-        'Viewport perimeter (width + height) is too big. Please use 8000px or less.'
-      )
+    if (isViewportTooBig(options)) {
+      setViewportError(VIEWPORT_TOO_BIG)
       return
     }
 
     setUrlError('')
     setViewportError('')
     onSubmit(normalized)
-  }, [
-    detectedUrls,
-    options.customWidth,
-    options.customHeight,
-    onSubmit,
-    setUrlError
-  ])
+  }, [detectedUrls, options, onSubmit, setUrlError])
 
   const handleDeviceChange = useCallback(
     val => {
@@ -365,9 +259,7 @@ const OptionsPanel = ({
         handleSubmit={handleSubmit}
       />
 
-      {/* ── Settings Groups (Ribbon on tablet) ── */}
       <PanelRibbonLayout>
-        {/* ── Display Settings ────────────────── */}
         <PanelSection>
           <Box css={theme({ pb: '12px' })}>
             <OptionLabel as='span'>Device</OptionLabel>
@@ -394,7 +286,6 @@ const OptionsPanel = ({
           />
         </PanelSection>
 
-        {/* ── Output Settings ─────────────────── */}
         <PanelSection>
           <Box>
             <OptionLabel as='span'>Format</OptionLabel>
@@ -407,7 +298,6 @@ const OptionsPanel = ({
           </Box>
         </PanelSection>
 
-        {/* ── Advanced ────────────────────────── */}
         <SettingsSection
           title='Advanced'
           settings={SCREENSHOT_SETTINGS}
@@ -433,114 +323,34 @@ const OptionsPanel = ({
   )
 }
 
-/* ─── Screenshot History ──────────────────────────────── */
-
-const formatDuration = (ms, { forceSeconds = false } = {}) => {
-  if (ms == null) return null
-  const totalSeconds = ms / 1000
-  if (!forceSeconds && totalSeconds >= 60) {
-    const mins = Math.floor(totalSeconds / 60)
-    const secs = Math.round(totalSeconds % 60)
-    return `${mins}m ${secs}s`
-  }
-  return `${totalSeconds.toFixed(3)} seconds`
-}
-
-const getScreenshotName = sourceUrl => {
-  try {
-    return new URL(sourceUrl).hostname.replace(/\./g, '-')
-  } catch {
-    return 'screenshot'
-  }
-}
-
 const CONFIRMING_STYLE = {
   color: '#dc2626',
   borderColor: '#dc2626',
   background: '#fef2f2'
 }
 
-const ScreenshotHistory = ({
-  entries,
-  activeId,
-  onSelect,
-  onDelete,
-  disabled,
-  selectedIds,
-  onToggleSelect,
-  onSelectAll,
-  onDeselectAll,
-  onDownloadZip,
-  onDeleteSelected,
-  isZipping,
-  zipError
-}) => {
-  const scrollRef = useScrollToNewest(entries)
-  const [confirmingDelete, setConfirmingDelete] = useState(false)
-  useConfirmationTimeout({ confirmingDelete, setConfirmingDelete })
-
-  useEffect(() => {
-    setConfirmingDelete(false)
-  }, [selectedIds])
-
-  if (!entries || entries.length === 0) return null
-
-  return (
-    <HistoryPanel
-      title='Recent screenshots'
-      listLabel='Screenshot history'
-      entriesCount={entries.length}
-      zipError={zipError}
-      scrollRef={scrollRef}
-      toolbar={
-        <HistoryToolbar
-          itemsName='screenshots'
-          entriesCount={entries.length}
-          selectedCount={selectedIds.length}
-          confirmingDelete={confirmingDelete}
-          setConfirmingDelete={setConfirmingDelete}
-          confirmingStyle={CONFIRMING_STYLE}
-          disabled={disabled}
-          onSelectAll={onSelectAll}
-          onDeselectAll={onDeselectAll}
-          onDownloadZip={onDownloadZip}
-          onDeleteSelected={onDeleteSelected}
-          isZipping={isZipping}
-        />
-      }
-    >
-      {entries.map(entry => (
-        <HistoryEntry
-          key={entry.id}
-          entry={entry}
-          itemName='screenshot'
-          previewName='Screenshot'
-          thumbnail={entry.thumbnail || entry.screenshot.url}
-          isActive={entry.id === activeId}
-          isSelected={selectedIds.includes(entry.id)}
-          disabled={disabled}
-          onSelect={onSelect}
-          onDelete={onDelete}
-          onToggleSelect={onToggleSelect}
-          style={disabled ? { opacity: 0.5, cursor: 'not-allowed' } : undefined}
-        >
-          {entry.settings.customWidth}&times;
-          {entry.settings.customHeight}
-          {entry.settings.fullPage ? ' · Full page' : ''}
-        </HistoryEntry>
-      ))}
-    </HistoryPanel>
-  )
-}
-
-/* ─── Bulk Preview Panel ──────────────────────────────── */
+const ScreenshotEntry = ({ entry, disabled, ...row }) => (
+  <HistoryEntry
+    {...row}
+    entry={entry}
+    itemName='screenshot'
+    previewName='Screenshot'
+    thumbnail={entry.thumbnail || entry.screenshot.url}
+    disabled={disabled}
+    style={disabled ? { opacity: 0.5, cursor: 'not-allowed' } : undefined}
+  >
+    {entry.settings.customWidth}&times;
+    {entry.settings.customHeight}
+    {entry.settings.fullPage ? ' · Full page' : ''}
+  </HistoryEntry>
+)
 
 const SUCCESS_BACKGROUND =
   'linear-gradient(225deg, #22c55e22 0%, #16a34a22 100%)'
 const FAILURE_BACKGROUND =
   'linear-gradient(225deg, #f59e0b22 0%, #d9770622 100%)'
 
-const formatTotalTime = ms => ms != null && `Total time: ${formatDuration(ms)}`
+const formatTotalTime = ms => `Total time: ${formatDuration(ms)}`
 
 const FailureSummary = ({
   bulkResults,
@@ -627,7 +437,12 @@ const BulkPreview = ({
           bulkProgress={bulkProgress}
           completedCount={bulkResults.length}
         >
-          <AnimatedResultsList results={bulkResults} />
+          <AnimatedResultsList
+            results={bulkResults}
+            successColor='#22c55e'
+            failureColor='#ef4444'
+            formatDuration={formatDuration}
+          />
         </ProcessingPreview>
       </PreviewCanvas>
     )
@@ -676,311 +491,66 @@ const BulkPreview = ({
   )
 }
 
-/* ─── Main Tool Section ────────────────────────────────── */
+const HistoryPreview = ({ entry, ...stats }) => {
+  const viewport = getViewport(entry.settings)
 
-const INITIAL_OPTIONS = {
-  urlsText: '',
-  type: 'png',
-  fullPage: false,
-  adblock: true,
-  cache: true,
-  device: 'desktop',
-  customWidth: '1920',
-  customHeight: '1080'
+  return (
+    <PreviewDisplay
+      {...stats}
+      data={entry}
+      isLoading={false}
+      error={null}
+      onRetry={noop}
+      url={entry.settings.url}
+      viewportWidth={viewport.width}
+      viewportHeight={viewport.height}
+      nerdStats={entry.nerdStats}
+      mqlQuery={entry.mqlQuery}
+      responseData={entry.responseData}
+    />
+  )
 }
 
 const ScreenshotTool = () => {
-  const [options, setOptions] = useState(INITIAL_OPTIONS)
-
-  const {
-    bulkState,
-    setBulkState,
-    bulkProgress,
-    setBulkProgress,
-    bulkResults,
-    setBulkResults,
-    bulkTotalMs,
-    bulkTotalBytes,
-    startBatch,
-    resetBatch,
-    finishBatch
-  } = useBatch()
-
-  const [history, setHistory] = useLocalStorage(SCREENSHOT_HISTORY_KEY, [])
-  const [historyReady, setHistoryReady] = useState(false)
-  const {
-    activeHistoryId,
-    setActiveHistoryId,
-    selectedIds,
-    setSelectedIds,
-    handleHistoryDelete,
-    handleToggleSelect,
-    handleSelectAll,
-    handleDeselectAll
-  } = useHistorySelection(history, setHistory)
-  const { isZipping, zipError, downloadZip, clearZipStatus } = useZipDownload(
-    'microlink-screenshots.zip'
+  const { panel, preview, previewEntry, history } = useBulkCapture(
+    BULK_CAPTURE,
+    useBatch()
   )
+  const [showNerdStats, setShowNerdStats] = useState(false)
 
-  const {
-    previewData,
-    previewUrl,
-    previewViewport,
-    previewNerdStats,
-    previewMqlQuery,
-    previewResponseData,
-    showNerdStats,
-    setShowNerdStats,
-    openPreview,
-    clearPreview
-  } = useHistoryPreview()
-
-  useEffect(() => {
-    setHistory(dropExpiredEntries)
-    setHistoryReady(true)
-  }, [setHistory])
-
-  const downloadZipFromEntries = useCallback(
-    selected => {
-      const names = uniqueNames(
-        selected.map(entry => getScreenshotName(entry.settings.url))
-      )
-      return downloadZip(
-        selected.map((entry, index) => ({
-          url: entry.screenshot?.url,
-          filename: `${names[index]}.${entry.settings.type || 'png'}`
-        }))
-      )
-    },
-    [downloadZip]
-  )
-
-  const handleBulkSubmit = useCallback(
-    async urls => {
-      trackEvent('screenshot generate', { variant: 'bulk' })
-      startBatch(urls.length)
-      clearZipStatus()
-      clearPreview()
-      setShowNerdStats(false)
-
-      const results = []
-      const newEntryIds = []
-      let hitRateLimit = false
-
-      for (let i = 0; i < urls.length; i++) {
-        const url = urls[i]
-        setBulkProgress({
-          current: i + 1,
-          total: urls.length,
-          currentUrl: url
-        })
-
-        if (hitRateLimit) {
-          results.push(createSkippedResult(url))
-          setBulkResults([...results])
-          continue
-        }
-
-        const reqStart = Date.now()
-        try {
-          const mqlOpts = getRequestOptions(options)
-          const mqlQuery = buildSdkQuery(url, mqlOpts)
-          const response = await microlink.request(url, mqlOpts)
-          const duration = Date.now() - reqStart
-          const details = { ...getResponseDetails(response), mqlQuery }
-
-          if (response?.data?.screenshot) {
-            const { size_pretty: sizePretty, size: sizeBytes } =
-              response.data.screenshot
-            results.push({
-              url,
-              success: true,
-              duration,
-              sizePretty,
-              sizeBytes,
-              data: response.data,
-              ...details
-            })
-            setBulkResults([...results])
-
-            const entryId = `${Date.now()}-${i}`
-            const thumbnail = await createThumbnail(
-              response.data.screenshot.url,
-              80,
-              0.8
-            )
-            setHistory(prev =>
-              addHistoryEntry(
-                prev,
-                createHistoryEntry({
-                  id: entryId,
-                  url,
-                  data: response.data,
-                  thumbnail,
-                  details,
-                  options
-                })
-              )
-            )
-            newEntryIds.push(entryId)
-          } else {
-            results.push({
-              url,
-              success: false,
-              duration,
-              error: { message: 'No screenshot returned' }
-            })
-            setBulkResults([...results])
-          }
-        } catch (err) {
-          const duration = Date.now() - reqStart
-          const apiErr = normalizeApiError.fromMql(
-            err,
-            'Failed to capture screenshot'
-          )
-          if (isRateLimited(apiErr.code)) hitRateLimit = true
-          results.push({
-            url,
-            success: false,
-            duration,
-            error: apiErr
-          })
-          setBulkResults([...results])
-        }
-      }
-
-      finishBatch(results)
-      setSelectedIds(newEntryIds)
-
-      const allSucceeded = results.every(r => r.success)
-      if (allSucceeded && results.length > 0) {
-        const successEntries = results
-          .filter(r => r.success)
-          .map((r, idx) => ({
-            screenshot: r.data.screenshot,
-            settings: {
-              url: r.url,
-              type: options.type
-            },
-            id: newEntryIds[idx]
-          }))
-        await downloadZipFromEntries(successEntries)
-      }
-    },
-    [
-      options,
-      setBulkProgress,
-      setBulkResults,
-      startBatch,
-      finishBatch,
-      setHistory,
-      setSelectedIds,
-      downloadZipFromEntries,
-      clearZipStatus,
-      clearPreview,
-      setShowNerdStats
-    ]
-  )
-
-  const handleHistorySelect = useCallback(
-    entry => {
-      openPreview(entry)
-      setActiveHistoryId(entry.id)
-      setBulkState('history-preview')
-    },
-    [openPreview, setActiveHistoryId, setBulkState]
-  )
-
-  const handleDeleteSelected = useCallback(() => {
-    if (selectedIds.length === 0) return
-    setHistory(prev => {
-      const items = Array.isArray(prev) ? prev : []
-      return items.filter(entry => !selectedIds.includes(entry.id))
-    })
-    setActiveHistoryId(prev => (selectedIds.includes(prev) ? null : prev))
-    setSelectedIds([])
-  }, [selectedIds, setHistory, setActiveHistoryId, setSelectedIds])
-
-  const handleDownloadZip = useCallback(async () => {
-    const entries = Array.isArray(history) ? history : []
-    const selected = entries.filter(e => selectedIds.includes(e.id))
-    await downloadZipFromEntries(selected)
-  }, [history, selectedIds, downloadZipFromEntries])
-
-  const handleReset = useCallback(() => {
-    resetBatch()
-    clearZipStatus()
-    clearPreview()
-  }, [resetBatch, clearZipStatus, clearPreview])
-
-  const isProcessing = bulkState === 'processing'
+  const handleSubmit = urls => {
+    setShowNerdStats(false)
+    return panel.onSubmit(urls)
+  }
 
   return (
     <BulkToolSection
-      optionsPanel={
-        <OptionsPanel
-          options={options}
-          setOptions={setOptions}
-          onSubmit={handleBulkSubmit}
-          isLoading={isProcessing}
-          bulkProgress={bulkProgress}
-        />
-      }
+      optionsPanel={<OptionsPanel {...panel} onSubmit={handleSubmit} />}
       preview={
-        bulkState === 'history-preview' && previewData
+        previewEntry
           ? (
-            <PreviewDisplay
-              data={previewData}
-              isLoading={false}
-              error={null}
-              onRetry={() => {}}
-              url={previewUrl}
-              viewportWidth={previewViewport.width}
-              viewportHeight={previewViewport.height}
-              nerdStats={previewNerdStats}
-              mqlQuery={previewMqlQuery}
-              responseData={previewResponseData}
+            <HistoryPreview
+              entry={previewEntry}
               showNerdStats={showNerdStats}
               onToggleNerdStats={() => setShowNerdStats(prev => !prev)}
             />
             )
           : (
-            <BulkPreview
-              bulkState={bulkState}
-              bulkProgress={bulkProgress}
-              bulkResults={bulkResults}
-              bulkTotalMs={bulkTotalMs}
-              bulkTotalBytes={bulkTotalBytes}
-              onDownloadZip={handleDownloadZip}
-              isZipping={isZipping}
-              zipError={zipError}
-              onReset={handleReset}
-            />
+            <BulkPreview {...preview} />
             )
       }
     >
-      {historyReady && (
-        <ScreenshotHistory
-          entries={Array.isArray(history) ? history : []}
-          activeId={activeHistoryId}
-          onSelect={handleHistorySelect}
-          onDelete={handleHistoryDelete}
-          disabled={isProcessing}
-          selectedIds={selectedIds}
-          onToggleSelect={handleToggleSelect}
-          onSelectAll={handleSelectAll}
-          onDeselectAll={handleDeselectAll}
-          onDownloadZip={handleDownloadZip}
-          onDeleteSelected={handleDeleteSelected}
-          isZipping={isZipping}
-          zipError={zipError}
-        />
-      )}
+      <BulkHistory
+        {...history}
+        title='Recent screenshots'
+        listLabel='Screenshot history'
+        itemsName='screenshots'
+        confirmingStyle={CONFIRMING_STYLE}
+        Entry={ScreenshotEntry}
+      />
     </BulkToolSection>
   )
 }
-
-/* ─── Hero Section ─────────────────────────────────────── */
 
 const Hero = () => (
   <ToolHero
@@ -989,16 +559,20 @@ const Hero = () => (
   />
 )
 
-/* ─── How It Works ─────────────────────────────────────── */
-
 const HowItWorksSection = () => (
   <HowItWorks title='How to take bulk website screenshots' steps={HOW_IT_WORKS}>
-    <FreeToolNote question='How can a bulk screenshot tool be free?'>
-      This tool is built on <b>Microlink's</b>{' '}
-      <Link href='/screenshot'>screenshot API</Link>, the same infrastructure
-      that processes millions of screenshots per week for paying customers. You
-      get the same speed, quality, and reliability at no cost.
-    </FreeToolNote>
+    <FreeToolNote
+      question='How can a bulk screenshot tool be free?'
+      answer={
+        <>
+          This tool is built on <b>Microlink's</b>{' '}
+          <Link href='/screenshot'>screenshot API</Link>, the same
+          infrastructure that processes millions of screenshots per week for
+          paying customers. You get the same speed, quality, and reliability at
+          no cost.
+        </>
+      }
+    />
     <ScreenshotExtensionBanner
       title='Need bigger batches? The Chrome extension captures 50 URLs'
       description={
@@ -1013,8 +587,6 @@ const HowItWorksSection = () => (
     />
   </HowItWorks>
 )
-
-/* ─── Use Cases ───────────────────────────────────────── */
 
 const USE_CASES = [
   {
@@ -1060,8 +632,6 @@ const USE_CASES = [
     }
   }
 ]
-
-/* ─── Product Information (FAQ) ────────────────────────── */
 
 const ProductInformation = () => (
   <Faq
@@ -1243,8 +813,6 @@ const ProductInformation = () => (
   />
 )
 
-/* ─── Page Head (SEO) ──────────────────────────────────── */
-
 export const Head = () => (
   <Meta
     title='Bulk Website Screenshots'
@@ -1316,8 +884,6 @@ export const Head = () => (
     ]}
   />
 )
-
-/* ─── Page Component ───────────────────────────────────── */
 
 const WebsiteScreenshotPage = () => (
   <Layout>
