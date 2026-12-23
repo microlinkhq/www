@@ -7,7 +7,7 @@ import { renderMarkup } from '../../../../utils/render-markup'
 const render = props =>
   renderMarkup(
     <AddressBar
-      ui={{ isFocused: true }}
+      isFocused
       inputRef={createRef()}
       displayValue='example.com'
       handleChange={() => {}}
@@ -49,7 +49,7 @@ describe('AddressBar', () => {
     expect(html).not.toContain('aria-selected="true"')
   })
 
-  test.each([{ ui: {} }, { history: [] }])(
+  test.each([{ isFocused: false }, { history: [] }])(
     'hides the history with %o',
     props => {
       expect(render(props)).not.toContain('role="listbox"')

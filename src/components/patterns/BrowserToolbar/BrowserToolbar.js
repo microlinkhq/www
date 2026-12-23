@@ -29,7 +29,7 @@ export const BrowserToolbar = ({
   navStack,
   handleBack,
   handleForward,
-  ui,
+  isFocused,
   inputRef,
   displayValue,
   handleChange,
@@ -60,7 +60,7 @@ export const BrowserToolbar = ({
         />
       </NavSlot>
       <AddressBar
-        ui={ui}
+        isFocused={isFocused}
         inputRef={inputRef}
         displayValue={displayValue}
         handleChange={handleChange}

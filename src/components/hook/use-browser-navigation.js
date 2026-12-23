@@ -10,8 +10,6 @@ import {
   toNavigableUrl
 } from 'helpers/browser-address'
 import { BROWSER_TAB, tabNeedsResponse } from 'helpers/browser-tabs'
-import { useAttractPulse } from './use-attract-pulse'
-import { useDemoUi } from './use-demo-ui'
 
 const BLUR_SUBMIT_DELAY_MS = 150
 
@@ -36,18 +34,7 @@ export const useBrowserNavigation = ({
   const inputRef = useRef(null)
   const skipBlurRef = useRef(false)
   const blurTimerRef = useRef(null)
-  const {
-    isGlowing,
-    isAttractMode,
-    isPulsing,
-    isFocused,
-    hasInteracted,
-    setIsGlowing,
-    setIsAttractMode,
-    setIsPulsing,
-    setIsFocused,
-    setHasInteracted
-  } = useDemoUi()
+  const [isFocused, setIsFocused] = useState(false)
 
   const followTarget = followUrl ? toNavigableUrl(followUrl) : ''
   if (followTarget && followTarget !== followedUrl) {
@@ -57,8 +44,6 @@ export const useBrowserNavigation = ({
     setNavIndex(0)
     setHistory(entries => addToHistory(entries, followTarget))
   }
-
-  useAttractPulse({ hasInteracted, setIsGlowing, setIsPulsing })
 
   useEffect(() => () => clearTimeout(blurTimerRef.current), [])
 
@@ -72,13 +57,6 @@ export const useBrowserNavigation = ({
     latestLoadRef.current = load
   }, [load])
   const showsResponse = tabNeedsResponse(activeTab)
-
-  const stopAttract = () => {
-    setIsGlowing(false)
-    setIsAttractMode(false)
-    setIsPulsing(false)
-    setHasInteracted(true)
-  }
 
   const leaveField = () => {
     skipBlurRef.current = true
@@ -109,7 +87,6 @@ export const useBrowserNavigation = ({
 
   const goTo = nextIndex => {
     leaveField()
-    stopAttract()
     const url = navStack[nextIndex]
     setNavIndex(nextIndex)
     setInputUrl(url)
@@ -129,14 +106,12 @@ export const useBrowserNavigation = ({
   const handleChange = e => {
     setInputUrl(toAddress(e.target.value))
     setActiveIndex(-1)
-    stopAttract()
   }
 
   const handlePaste = e =>
     handleProtocolPaste(e, value => {
       setInputUrl(value)
       setActiveIndex(-1)
-      stopAttract()
     })
 
   const handleFocus = () => {
@@ -144,7 +119,6 @@ export const useBrowserNavigation = ({
     skipBlurRef.current = false
     setIsFocused(true)
     setActiveIndex(-1)
-    stopAttract()
   }
 
   const handleBlur = e => {
@@ -168,7 +142,6 @@ export const useBrowserNavigation = ({
 
   const handleHistoryClick = url => {
     leaveField()
-    stopAttract()
     submitUrl(url)
   }
 
@@ -216,7 +189,6 @@ export const useBrowserNavigation = ({
 
   const handleTabChange = tab => {
     leaveField()
-    stopAttract()
 
     const needsResponseDetails = tabNeedsResponse(tab)
     const draft = toNavigableUrl(inputUrl)
@@ -248,7 +220,7 @@ export const useBrowserNavigation = ({
       navStack,
       handleBack,
       handleForward,
-      ui: { isGlowing, isAttractMode, isPulsing, isFocused, hasInteracted },
+      isFocused,
       inputRef,
       displayValue: isFocused
         ? stripHttps(inputUrl)
