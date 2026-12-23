@@ -482,6 +482,14 @@ describe('picking a product', () => {
     expect(editor().scrollLeft).toBe(EDITOR_WIDTH)
   })
 
+  test('shows the start again when the pick changes nothing', async () => {
+    await mountHero()
+    await pick('PDF')
+    editor().scrollLeft = EDITOR_WIDTH
+    await pick('PDF')
+    expect(editor().scrollLeft).toBe(0)
+  })
+
   test('keeps a URL the visitor typed', async () => {
     await mountHero()
     await typeInEditor(TYPED_PROMPT)
