@@ -33,18 +33,38 @@ const COPY_PASTE_PATHS = [
   '../../../src/components/pages/use-cases/website-to-markdown/blocked-sites.js'
 ]
 
+const SHARED_COPY_PATHS = Object.keys(SOURCES).filter(path =>
+  /\/(pages\/markdown\/lang\/landing|patterns\/LangLandingPage\/[^/]+)\.js$/.test(
+    path
+  )
+)
+
 const GUIDE =
   '../../../src/content/docs/guides/content-conversion/url-to-markdown.md'
 
 describe('markdown and text query shorthands', () => {
-  test.each(COPY_PASTE_PATHS)(
-    '%s sends the shorthand, not the data rule',
+  test.each([...COPY_PASTE_PATHS, ...SHARED_COPY_PATHS])(
+    '%s never shows the data rule',
     path => {
       expect(SOURCES[path]).toBeDefined()
       expect(SOURCES[path]).not.toMatch(LONG_FORM_RULE)
-      expect(SOURCES[path]).toMatch(/markdown['"]?\s*(:|=>)\s*\{?['"]?true/)
     }
   )
+
+  test('the shared copy of the markdown language pages is scanned', () => {
+    expect(SHARED_COPY_PATHS).toEqual(
+      expect.arrayContaining([
+        '../../../src/components/pages/markdown/lang/landing.js',
+        '../../../src/components/patterns/LangLandingPage/lang-landing.js',
+        '../../../src/components/patterns/LangLandingPage/lang-structured.js',
+        '../../../src/components/patterns/LangLandingPage/free-key.js'
+      ])
+    )
+  })
+
+  test.each(COPY_PASTE_PATHS)('%s sends the shorthand', path => {
+    expect(SOURCES[path]).toMatch(/markdown['"]?\s*(:|=>)\s*\{?['"]?true/)
+  })
 
   test('the guide raw URLs use the shorthand', () => {
     const rawUrls = SOURCES[GUIDE].match(/^https:\/\/api\.microlink\.io\?.*$/gm)

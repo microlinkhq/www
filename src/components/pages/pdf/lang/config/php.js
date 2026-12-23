@@ -1,153 +1,44 @@
 import React from 'react'
-import { CDN_EDGES } from 'helpers/cdn-edges'
+
 import { Link } from 'components/elements/Link'
-import { ACCENT } from 'components/pages/pdf/shared'
-import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
-const Accent = ({ children }) => (
-  <span style={{ color: ACCENT }}>{children}</span>
-)
+import { Accent, pdfLanding } from '../landing'
 
-const PAGE_URL = 'https://microlink.io/pdf/php'
-const OG_IMAGE = 'https://cdn.microlink.io/banner/pdf.jpeg'
-
-const php = {
+export default pdfLanding({
   lang: 'php',
-  label: 'PHP',
-
   meta: {
     title: 'PHP HTML to PDF API without dompdf or mPDF',
     description:
-      'Convert any public URL to a pixel-perfect PDF in PHP with one HTTP request. No dompdf, no wkhtmltopdf. Works with Laravel, Symfony and WordPress.',
-    image: OG_IMAGE,
-    structured: [
+      'Convert any public URL to a pixel-perfect PDF in PHP with one HTTP request. No dompdf, no wkhtmltopdf. Works with Laravel, Symfony and WordPress.'
+  },
+  article: {
+    description:
+      'A developer guide to converting web pages to PDF programmatically in PHP over the Microlink REST API: request, convert, framework integration, and deployment without running dompdf, wkhtmltopdf, or a headless browser.',
+    dependencies: 'PHP 8.0+, cURL or allow_url_fopen',
+    keywords:
+      'php html to pdf api, url to pdf php, convert webpage to pdf php, dompdf alternative, generate pdf from html php, laravel pdf'
+  },
+  howTo: {
+    description:
+      'Convert any public URL into a PDF document in PHP with one HTTP request to the Microlink API in three steps.',
+    client: 'cURL',
+    steps: [
       {
-        '@context': 'https://schema.org',
-        '@type': 'TechArticle',
-        '@id': `${PAGE_URL}#article`,
-        headline: 'HTML to PDF API for PHP',
-        name: 'HTML to PDF API for PHP',
-        description:
-          'A developer guide to converting web pages to PDF programmatically in PHP over the Microlink REST API: request, convert, framework integration, and deployment without running dompdf, wkhtmltopdf, or a headless browser.',
-        url: PAGE_URL,
-        image: OG_IMAGE,
-        inLanguage: 'en',
-        proficiencyLevel: 'Beginner',
-        dependencies: 'PHP 8.0+, cURL or allow_url_fopen',
-        keywords:
-          'php html to pdf api, url to pdf php, convert webpage to pdf php, dompdf alternative, generate pdf from html php, laravel pdf',
-        author: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io'
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'Microlink',
-          url: 'https://microlink.io',
-          logo: {
-            '@type': 'ImageObject',
-            url: 'https://cdn.microlink.io/logo/logo.png'
-          }
-        },
-        isPartOf: {
-          '@type': 'WebSite',
-          '@id': 'https://microlink.io',
-          url: 'https://microlink.io',
-          name: 'Microlink'
-        },
-        about: {
-          '@type': 'SoftwareApplication',
-          name: 'Microlink PDF API',
-          url: 'https://microlink.io/pdf',
-          applicationCategory: ['DeveloperApplication', 'WebAPI']
-        },
-        mainEntityOfPage: PAGE_URL
+        name: 'Send the request',
+        text: 'Make an HTTP GET to api.microlink.io with the url and pdf parameters.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        '@id': `${PAGE_URL}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Microlink',
-            item: 'https://microlink.io'
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'PDF API',
-            item: 'https://microlink.io/pdf'
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: 'PHP',
-            item: PAGE_URL
-          }
-        ]
+        name: 'Read the PDF URL',
+        text: 'Decode the JSON response and read the hosted document from data.pdf.url.'
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'HowTo',
-        '@id': `${PAGE_URL}#howto`,
-        name: 'How to convert a URL to PDF in PHP',
-        description:
-          'Convert any public URL into a PDF document in PHP with one HTTP request to the Microlink API in three steps.',
-        tool: [
-          { '@type': 'HowToTool', name: 'PHP' },
-          { '@type': 'HowToTool', name: 'cURL' }
-        ],
-        step: [
-          {
-            '@type': 'HowToStep',
-            position: 1,
-            name: 'Send the request',
-            text: 'Make an HTTP GET to api.microlink.io with the url and pdf parameters.',
-            url: `${PAGE_URL}#quickstart`
-          },
-          {
-            '@type': 'HowToStep',
-            position: 2,
-            name: 'Read the PDF URL',
-            text: 'Decode the JSON response and read the hosted document from data.pdf.url.'
-          },
-          {
-            '@type': 'HowToStep',
-            position: 3,
-            name: 'Use the PDF URL',
-            text: 'Serve the hosted document to your users or save it to disk.'
-          }
-        ]
+        name: 'Use the PDF URL',
+        text: 'Serve the hosted document to your users or save it to disk.'
       }
     ]
   },
-
-  breadcrumb: [{ label: 'PDF API', href: '/pdf' }, { label: 'PHP' }],
-
-  hero: {
-    title: (
-      <>
-        <Accent>PHP</Accent> HTML to PDF API
-      </>
-    ),
-    subtitle:
-      'The PDF API for PHP apps and AI agents. Any public URL, returned as a PDF with one HTTP request. No dompdf, no headless Chrome, no servers to maintain.',
-    primaryCta: { label: 'Get your free API key', cta: 'pdf-php:primary' },
-    secondaryCta: {
-      label: 'Read the docs',
-      href: '/docs/guides/pdf'
-    }
-  },
-
+  replaces: 'No dompdf, no headless Chrome, no servers to maintain.',
   quickstart: {
-    title: (
-      <>
-        Convert a URL to <Accent>PDF</Accent> in PHP
-      </>
-    ),
     caption:
       'No Composer package and no rendering library. The Microlink REST API turns any public URL into a hosted PDF with a single HTTP GET. Here it is with file_get_contents and the cURL extension that ship with PHP.',
     steps: [
@@ -252,13 +143,8 @@ file_put_contents('document.pdf', file_get_contents($pdf));`
       }
     ]
   },
-
   framework: {
-    title: (
-      <>
-        Drop it into your <Accent>framework</Accent>
-      </>
-    ),
+    target: 'framework',
     caption:
       'A route, a controller, or a shortcode: the same request becomes your ' +
       'own PDF endpoint, perfect for invoice downloads, packing slips, and ' +
@@ -363,7 +249,6 @@ header('Location: ' . $res['data']['pdf']['url']);`
       }
     ]
   },
-
   comparison: {
     title: (
       <>
@@ -372,40 +257,24 @@ header('Location: ' . $res['data']['pdf']['url']);`
     ),
     caption:
       'Generating PDFs in PHP means fighting dompdf and mPDF CSS limits, wrapping an archived wkhtmltopdf binary, or running a headless browser next to PHP-FPM. The API gives you a real browser rendering engine without any of the infrastructure.',
-    columns: [
-      {
-        tone: 'negative',
-        heading: 'Self-hosted PDF tooling',
-        points: [
-          'dompdf & mPDF never execute JavaScript, so dynamic pages render blank',
-          'Limited modern CSS: flexbox and grid layouts break or misalign',
-          'Snappy wraps wkhtmltopdf, which is archived upstream',
-          'Running headless Chrome next to PHP-FPM stalls workers under load',
-          'You build the process pool, queueing, retries and autoscaling',
-          'Fonts, emoji, and page breaks behave differently on every host'
-        ]
-      },
-      {
-        tone: 'positive',
-        heading: 'Microlink for PHP',
-        points: [
-          'One HTTP request: cURL or file_get_contents, no extension to add',
-          'Runs anywhere: shared hosting, serverless, containers, your laptop',
-          'Autoscaled managed browser fleet with a 99.9% uptime SLA on paid plans',
-          `Sub-second cached responses from ${CDN_EDGES} edge locations`,
-          'A0-A6, Letter, Legal & Tabloid (set with http_build_query)',
-          'Print stylesheets, custom CSS & DOM interaction on any host'
-        ]
-      }
-    ]
+    selfHosted: {
+      heading: 'Self-hosted PDF tooling',
+      points: [
+        'dompdf & mPDF never execute JavaScript, so dynamic pages render blank',
+        'Limited modern CSS: flexbox and grid layouts break or misalign',
+        'Snappy wraps wkhtmltopdf, which is archived upstream',
+        'Running headless Chrome next to PHP-FPM stalls workers under load',
+        'You build the process pool, queueing, retries and autoscaling',
+        'Fonts, emoji, and page breaks behave differently on every host'
+      ]
+    },
+    request: 'One HTTP request: cURL or file_get_contents, no extension to add',
+    runsOn:
+      'Runs anywhere: shared hosting, serverless, containers, your laptop',
+    paperSizes: 'A0-A6, Letter, Legal & Tabloid (set with http_build_query)',
+    printStyles: 'Print stylesheets, custom CSS & DOM interaction on any host'
   },
-
   features: {
-    title: (
-      <>
-        Built for the way you write <Accent>PHP</Accent>.
-      </>
-    ),
     caption: (
       <>
         A REST API that feels native in PHP: one HTTP call, JSON back, and at
@@ -453,36 +322,10 @@ header('Location: ' . $res['data']['pdf']['url']);`
         title: 'Screen & Print Media',
         description:
           'Add mediaType => print to the same query array when you want print stylesheets instead of the on-screen layout.'
-      },
-      {
-        title: 'Free Tier',
-        description: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card.`
       }
     ]
   },
-
-  tool: {
-    title: (
-      <>
-        Try it live in the <Accent>playground</Accent>
-      </>
-    ),
-    caption:
-      'Paste a URL and see the exact API request before you write a line of PHP.',
-    cta: {
-      label: 'Open the PDF tool',
-      href: '/tools/website-to-pdf'
-    }
-  },
-
   faq: {
-    title: 'PHP PDF FAQ',
-    caption: (
-      <>
-        What PHP developers ask before integrating. For formats, limits, and
-        SLA, see the <Link href='/pdf'>PDF API overview</Link>.
-      </>
-    ),
     questions: [
       {
         question: 'Do I need dompdf, mPDF, or a headless browser?',
@@ -588,28 +431,11 @@ header('Location: ' . $res['data']['pdf']['url']);`
       }
     ]
   },
-
   cta: {
-    title: (
-      <>
-        Start <Accent>converting</Accent> in PHP
-      </>
-    ),
-    caption: `Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Drop the snippet into a route and ship a PDF today.`,
-    primary: {
-      label: 'Get your free API key',
-      cta: 'pdf-php:footer-cta'
-    },
-    secondary: {
+    nextStep: 'Drop the snippet into a route and ship a PDF today.',
+    docs: {
       label: 'Read the API docs',
       href: '/docs/api/getting-started/overview'
-    },
-    badges: [
-      'Free API key',
-      `${FREE_PLAN_REQUESTS_PER_DAY} requests/day`,
-      'No credit card'
-    ]
+    }
   }
-}
-
-export default php
+})
