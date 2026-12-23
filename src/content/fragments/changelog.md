@@ -1,5 +1,24 @@
 ### December 2026
 
+- **New** [Microlink MCP](/docs/api/getting-started/mcp): Added a tool for each site, such as Amazon, YouTube, X and GitHub, plus SEO checks and load metrics.
+- **New** [Microlink](/pricing): Visitors in India get a $4 Starter plan with 1,000 requests a month.
+- **Improved** [Microlink](/pricing): The free API key includes 5 requests a day instead of 25.
+- **Improved** [Microlink API](/docs/api/getting-started/overview): A blocked or slow SAGE, AOM or Elsevier journal article is answered from its Crossref record, and an Oxford University Press book page from Open Library.
+- **Improved** [Microlink API](/docs/api/parameters/meta): Metadata for a large PDF no longer draws every page.
+- **New** [Microlink API](/docs/api/basics/error-codes#eproxyneeded): Video and audio that need a residential proxy require an API key, the free one included, and answer [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded) without it.
+- **Improved** [Microlink API](/docs/api/parameters/function): [function](/docs/api/parameters/function), `evaluate`, `scripts` and `modules` require an API key. The free one works.
+- **Improved** [Microlink API](/docs/api/parameters/screenshot): Animated screenshots on the free plan record at 15fps by default, unless the request is [detached](/docs/api/parameters/detach).
+- **New** [Microlink API](/docs/api/parameters/function): [function](/docs/api/parameters/function) code can read a response body while the page is still receiving it, with `response.stream()`.
+- **Improved** [Microlink](https://dashboard.microlink.io): The dashboard get started page sets up your agent with one prompt.
+- **Fixed** [Microlink](https://dashboard.microlink.io): An X screenshot shows a tweet's single photo whole.
+- **Improved** [Microlink API](/docs/api/parameters/markdown): [markdown](/docs/api/parameters/markdown) prints the page content first and the site links after it.
+- **Improved** [Microlink API](/docs/api/getting-started/overview): Detects the SiteGround captcha and the Cloudflare IP ban page.
+- **Fixed** [Microlink API](/docs/api/parameters/screenshot): A screenshot of a raw source file keeps its theme and line indentation.
+- **Fixed** [Microlink API](/docs/api/getting-started/overview): TikTok Shop share links and `share.google` links return the page they lead to.
+- **Fixed** [Microlink API](/docs/api/parameters/brand): [brand](/docs/api/parameters/brand) reads headings from the text the page paints.
+- **Improved** [Microlink](/integrations): The [integrations](/integrations) hub is built around the MCP connector, and each use case links to its guide.
+- **Fixed** [unavatar.io](https://unavatar.io): [Snapchat](https://unavatar.io/snapchat) returns the profile picture instead of the share preview.
+- **Fixed** [Metascraper v6](https://metascraper.js.org): A literal `undefined` or `null` is no longer read as a URL.
 - **Fixed** [Microlink API](/docs/api/parameters/screenshot/fullPage): A full page screenshot paints the cross-origin iframes below the viewport instead of leaving them blank.
 - **Fixed** [Microlink API](/docs/api/parameters/function): A [function](/docs/api/parameters/function) error is reported as itself instead of a timeout.
 - **New** [Browserless v17](https://browserless.js.org): The browser overlay can show the page URL in its address bar. Unused public exports are removed.
