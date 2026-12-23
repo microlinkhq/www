@@ -15,25 +15,6 @@ const Bar = styled(Flex)`
       overflow: hidden;
       border-radius: 0 0 ${radii[5]} ${radii[5]};
     `}
-
-  .codecopy__button {
-    top: 0;
-    opacity: 0.85;
-    transition: opacity ${transition.short};
-
-    &:hover {
-      opacity: 1;
-    }
-
-    &::before,
-    &::after {
-      display: none !important;
-    }
-  }
-
-  .codecopy__icon {
-    fill: ${colors.black80} !important;
-  }
 `
 
 const CopyButton = styled('button')`
