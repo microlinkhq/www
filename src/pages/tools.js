@@ -11,7 +11,7 @@ import Meta from 'components/elements/Meta/Meta'
 import Caption from 'components/patterns/Caption/Caption'
 import Layout from 'components/patterns/Layout'
 import CategorySection from 'components/patterns/Tools/CategorySection'
-import { TOOL_LIST_ITEMS, TOOLS } from 'components/patterns/Tools/toolCatalog'
+import { TOOLS, toolListItems } from 'components/patterns/Tools/toolCatalog'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 export const Head = () => (
@@ -30,7 +30,7 @@ export const Head = () => (
         url: 'https://microlink.io/tools',
         mainEntity: {
           '@type': 'ItemList',
-          itemListElement: TOOL_LIST_ITEMS
+          itemListElement: toolListItems()
         },
         offers: {
           '@type': 'Offer',
