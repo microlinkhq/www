@@ -25,9 +25,6 @@ const renderPage = async slug => {
 const loadContent = slug =>
   import(`../../../src/components/pages/${slug}/shared.js`)
 
-const textOfPage = html =>
-  plain(html.replaceAll('&#x27;', "'").replaceAll('&amp;', '&'))
-
 const bespokeModules = import.meta.glob(
   '../../../src/components/pages/*/{*-visual,compare,examples,overview,providers}.js'
 )
@@ -42,6 +39,8 @@ const matches = (html, pattern) =>
   Array.from(html.matchAll(pattern), ([, match]) => match)
 
 const plain = text => textOf(text.replaceAll('\u00a0', ' ')).trim()
+const textOfPage = html =>
+  plain(html.replaceAll('&#x27;', "'").replaceAll('&amp;', '&'))
 
 describe.each(FEATURES.map(({ slug }) => slug))('/features/%s', slug => {
   test('shows every section its content defines', async () => {
