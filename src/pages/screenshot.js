@@ -19,7 +19,7 @@ import {
 } from 'components/pages/screenshot/product-information'
 import toPlainText from 'components/patterns/Faq/to-plain-text'
 import { UseCases } from 'components/pages/screenshot/use-cases'
-import { Subhead } from 'components/pages/screenshot/shared'
+import Subhead from 'components/elements/Subhead'
 import { Timings } from 'components/pages/screenshot/timings'
 import { CAPACITY_REQUESTS_PER_MONTH } from 'helpers/capacity'
 import { CDN_EDGES } from 'helpers/cdn-edges'

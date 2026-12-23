@@ -1,54 +1,17 @@
 import React from 'react'
-import { layout, theme } from 'theme'
-import Flex from 'components/elements/Flex'
-import Heading from 'components/elements/Heading'
-import { SignupLink } from 'components/patterns/SignupLink'
-import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
-import { Caption } from '../shared'
+import { SignupHeroCopy } from 'components/patterns/BrowserHero/HeroCopy'
+
+const ACTIONS_STYLE = {
+  gap: [3, 3, 4, 4],
+  flexDirection: ['column', 'row', 'row', 'row'],
+  alignItems: ['flex-start', 'center', 'center', 'center']
+}
 
 export const HeroIntro = () => (
-  <Flex
-    css={theme({
-      flexDirection: 'column',
-      width: ['100%', '100%', '100%', STORY_LAYOUT.secondaryWidth],
-      justifyContent: 'center',
-      alignItems: ['center', 'center', 'center', 'flex-start']
-    })}
-  >
-    <Heading
-      css={theme({
-        px: [2, 3, 4, 0],
-        maxWidth: ['100%', '100%', '100%', '640px'],
-        textAlign: ['center', 'center', 'center', 'left']
-      })}
-    >
-      Website metadata API for developers
-    </Heading>
-    <Caption
-      forwardedAs='h2'
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: [1, 2, 4, 0],
-        maxWidth: ['100%', layout.small, layout.small, '640px'],
-        textAlign: ['center', 'center', 'center', 'left']
-      })}
-    >
-      The metadata API for apps and AI agents. Any URL, returned as normalized
-      JSON from Open Graph, JSON-LD and HTML.
-    </Caption>
-    <Flex
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: [4, 4, 4, 0],
-        width: '100%',
-        fontSize: [2, 2, 3, 3],
-        justifyContent: ['center', 'center', 'center', 'flex-start'],
-        gap: [3, 3, 4, 4],
-        flexDirection: ['column', 'row', 'row', 'row'],
-        alignItems: ['flex-start', 'center', 'center', 'center']
-      })}
-    >
-      <SignupLink cta='metadata:hero'>Get your free API key</SignupLink>
-    </Flex>
-  </Flex>
+  <SignupHeroCopy
+    title='Website metadata API for developers'
+    description='The metadata API for apps and AI agents. Any URL, returned as normalized JSON from Open Graph, JSON-LD and HTML.'
+    cta='metadata:hero'
+    actionsStyle={ACTIONS_STYLE}
+  />
 )

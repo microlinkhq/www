@@ -21,7 +21,8 @@ import {
 import toPlainText from 'components/patterns/Faq/to-plain-text'
 import { UseCases } from 'components/pages/pdf/use-cases'
 import { Timings } from 'components/pages/pdf/timings'
-import { ACCENT, Subhead, FIRST_URL } from 'components/pages/pdf/shared'
+import Subhead from 'components/elements/Subhead'
+import { ACCENT, FIRST_URL } from 'components/pages/pdf/shared'
 import { useRequestTimings } from 'components/hook/use-request-timings'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 

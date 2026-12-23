@@ -11,7 +11,7 @@ import LineBreak from 'components/elements/LineBreak'
 import { ApiUrlBar } from 'components/patterns/ApiUrlBar'
 import { CapabilityList } from 'components/patterns/CapabilityList'
 import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
-import { Subhead } from './shared'
+import Subhead from 'components/elements/Subhead'
 
 const CAPABILITIES = [
   {

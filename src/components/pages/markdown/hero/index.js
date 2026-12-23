@@ -1,12 +1,10 @@
 import React, { useMemo } from 'react'
 import { agentUrlPrompt } from 'helpers/agent-prompt'
-import { theme } from 'theme'
-import Box from 'components/elements/Box'
-import Flex from 'components/elements/Flex'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { HeroWindow } from 'components/patterns/BrowserHero/HeroWindow'
 import { useHeroState } from 'components/patterns/BrowserHero/use-hero-state'
-import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
+import { DemoBox } from 'components/patterns/BrowserHero/DemoBox'
+import { HeroFrame } from 'components/patterns/BrowserHero/HeroFrame'
 import { SAVED_EXAMPLE } from '../saved-example'
 import { HeroIntro } from './intro'
 import { useOptionToggles } from 'components/hook/use-option-toggles'
@@ -23,10 +21,7 @@ const DEFAULT_HISTORY = [
   'https://stripe.com'
 ]
 
-export const Hero = function Hero ({
-  onRequestTiming,
-  heroLayout = STORY_LAYOUT
-}) {
+export const Hero = function Hero ({ onRequestTiming }) {
   const hero = useHeroState(SAVED_EXAMPLE)
   const { result: output, isLoading, request } = hero
 
@@ -67,67 +62,24 @@ export const Hero = function Hero ({
   )}`
 
   return (
-    <Flex
-      id='hero'
-      as='section'
-      css={theme({
-        flexDirection: 'column',
-        alignItems: 'center',
-        pt: [3, 3, 1, 0],
-        pb: [4, 4, 5, 5],
-        px: [2, 3, 4, 5]
-      })}
-    >
-      <Flex
-        css={theme({
-          width: '100%',
-          maxWidth: heroLayout.maxWidth,
-          mx: 'auto',
-          flexDirection: ['column', 'column', 'column', 'row'],
-          alignItems: ['center', 'center', 'center', 'stretch'],
-          gap: heroLayout.gap
-        })}
-      >
-        <HeroIntro heroLayout={heroLayout} />
-        <Flex
-          css={theme({
-            width: ['100%', '100%', '100%', heroLayout.mainWidth],
-            minWidth: '0',
-            pt: [4, 4, 5, 0],
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: 'center'
-          })}
+    <HeroFrame intro={<HeroIntro />} demoMinWidth='0'>
+      <DemoBox inline>
+        <HeroWindow
+          browser={browser}
+          hero={{ ...hero, nerdStats: output.nerdStats }}
+          apiUrl={apiUrl}
+          snippets={snippets}
+          prompt={prompt}
         >
-          <Box
-            css={theme({
-              display: 'inline-flex',
-              flexDirection: 'column',
-              maxWidth: ['100%', '95%', '85%', '100%'],
-              width: ['100%', '95%', '85%', '100%'],
-              position: 'relative'
-            })}
-          >
-            <HeroWindow
-              browser={browser}
-              hero={{ ...hero, nerdStats: output.nerdStats }}
-              apiUrl={apiUrl}
-              snippets={snippets}
-              prompt={prompt}
-            >
-              {frame => (
-                <Viewport {...frame} displayedContent={displayedContent} />
-              )}
-            </HeroWindow>
-            <OptionToggles
-              label='Markdown options'
-              toggles={MARKDOWN_TOGGLES}
-              values={options}
-              onToggle={handleToggle}
-            />
-          </Box>
-        </Flex>
-      </Flex>
-    </Flex>
+          {frame => <Viewport {...frame} displayedContent={displayedContent} />}
+        </HeroWindow>
+        <OptionToggles
+          label='Markdown options'
+          toggles={MARKDOWN_TOGGLES}
+          values={options}
+          onToggle={handleToggle}
+        />
+      </DemoBox>
+    </HeroFrame>
   )
 }

@@ -1,12 +1,10 @@
 import React, { useMemo } from 'react'
 import { agentUrlPrompt } from 'helpers/agent-prompt'
-import { theme } from 'theme'
-import Box from 'components/elements/Box'
-import Flex from 'components/elements/Flex'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { HeroWindow } from 'components/patterns/BrowserHero/HeroWindow'
 import { useHeroState } from 'components/patterns/BrowserHero/use-hero-state'
-import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
+import { DemoBox } from 'components/patterns/BrowserHero/DemoBox'
+import { HeroFrame } from 'components/patterns/BrowserHero/HeroFrame'
 import { FIRST_URL } from '../shared'
 import { SAVED_METADATA } from 'helpers/saved-metadata'
 import { HeroIntro } from './intro'
@@ -65,72 +63,30 @@ export const Hero = function Hero ({
   )}`
 
   return (
-    <Flex
-      id='hero'
-      as='section'
-      css={theme({
-        flexDirection: 'column',
-        alignItems: 'center',
-        pt: [3, 3, 1, 0],
-        pb: [4, 4, 5, 5],
-        px: [2, 3, 4, 5]
-      })}
-    >
-      <Flex
-        css={theme({
-          width: '100%',
-          maxWidth: STORY_LAYOUT.maxWidth,
-          mx: 'auto',
-          flexDirection: ['column', 'column', 'column', 'row'],
-          alignItems: ['center', 'center', 'center', 'stretch'],
-          gap: STORY_LAYOUT.gap
-        })}
-      >
-        <HeroIntro />
-        <Flex
-          css={theme({
-            width: ['100%', '100%', '100%', STORY_LAYOUT.mainWidth],
-            minWidth: 0,
-            pt: [4, 4, 5, 0],
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: 'center'
-          })}
+    <HeroFrame intro={<HeroIntro />}>
+      <DemoBox>
+        <HeroWindow
+          browser={browser}
+          hero={hero}
+          apiUrl={apiUrl}
+          snippets={snippets}
+          prompt={prompt}
         >
-          <Box
-            css={theme({
-              display: 'flex',
-              flexDirection: 'column',
-              maxWidth: ['100%', '95%', '85%', '100%'],
-              width: ['100%', '95%', '85%', '100%'],
-              minWidth: 0,
-              position: 'relative'
-            })}
-          >
-            <HeroWindow
-              browser={browser}
-              hero={hero}
-              apiUrl={apiUrl}
-              snippets={snippets}
-              prompt={prompt}
-            >
-              {frame => (
-                <Viewport
-                  {...frame}
-                  metaData={result}
-                  isSaved={result === SAVED_METADATA}
-                />
-              )}
-            </HeroWindow>
-            <OptionToggles
-              label='Metadata options'
-              toggles={METADATA_TOGGLES}
-              values={options}
-              onToggle={handleToggle}
+          {frame => (
+            <Viewport
+              {...frame}
+              metaData={result}
+              isSaved={result === SAVED_METADATA}
             />
-          </Box>
-        </Flex>
-      </Flex>
-    </Flex>
+          )}
+        </HeroWindow>
+        <OptionToggles
+          label='Metadata options'
+          toggles={METADATA_TOGGLES}
+          values={options}
+          onToggle={handleToggle}
+        />
+      </DemoBox>
+    </HeroFrame>
   )
 }

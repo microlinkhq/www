@@ -1,8 +1,7 @@
 import React, { useCallback, useMemo } from 'react'
 import { agentUrlPrompt } from 'helpers/agent-prompt'
 import { mqlCode } from 'helpers/mql-code'
-import { theme } from 'theme'
-import Box from 'components/elements/Box'
+import { DemoBox } from 'components/patterns/BrowserHero/DemoBox'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { HeroWindow } from 'components/patterns/BrowserHero/HeroWindow'
 import { DEFAULT_HISTORY, FIRST_URL, useCapture } from '../../use-capture'
@@ -35,15 +34,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
   )}`
 
   return (
-    <Box
-      css={theme({
-        display: 'inline-flex',
-        flexDirection: 'column',
-        maxWidth: ['100%', '95%', '85%', '100%'],
-        width: ['100%', '95%', '85%', '100%'],
-        position: 'relative'
-      })}
-    >
+    <DemoBox inline>
       <HeroWindow
         browser={browser}
         hero={hero}
@@ -53,7 +44,7 @@ const ScreenshotDemo = ({ onRequestTiming, alt = 'Website screenshot' }) => {
       >
         {frame => <Viewport {...frame} {...image} alt={alt} />}
       </HeroWindow>
-    </Box>
+    </DemoBox>
   )
 }
 

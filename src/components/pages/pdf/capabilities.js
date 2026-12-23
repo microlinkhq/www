@@ -11,7 +11,8 @@ import {
 import { ApiUrlBar } from 'components/patterns/ApiUrlBar'
 import { CapabilityList } from 'components/patterns/CapabilityList'
 import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
-import { ACCENT, Subhead } from './shared'
+import Subhead from 'components/elements/Subhead'
+import { ACCENT } from './shared'
 
 const CAPABILITIES = [
   {
