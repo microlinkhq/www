@@ -1,4 +1,4 @@
-import { CircleCheckBig, X, TriangleExclamationPoint } from 'lucide-react' // TODO: XCircle is probably X
+import { CircleCheckBig, X, TriangleExclamationPoint } from 'lucide-react'
 import React, { createElement, useState } from 'react'
 import LucideIcon from 'components/icons/Lucide'
 import { theme, transition, touchTargets, speed } from 'theme'

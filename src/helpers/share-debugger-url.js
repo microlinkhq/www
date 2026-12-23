@@ -1,17 +1,9 @@
-import prependHttp from 'prepend-http'
+import { normalizeUrl } from './url-input'
 
 const SHARING_DEBUGGER_BASE_URL = 'https://microlink.io/tools/sharing-debugger'
 
-const normalizeValue = value => {
-  const trimmedValue = value?.trim()
-
-  if (!trimmedValue) return ''
-
-  return prependHttp(trimmedValue)
-}
-
 export const buildSharingDebuggerUrl = value => {
-  const normalizedValue = normalizeValue(value)
+  const normalizedValue = normalizeUrl(value)
 
   if (!normalizedValue) return ''
 
@@ -21,7 +13,7 @@ export const buildSharingDebuggerUrl = value => {
 }
 
 export const buildSharingDebuggerDisplayUrl = value => {
-  const normalizedValue = normalizeValue(value)
+  const normalizedValue = normalizeUrl(value)
 
   if (!normalizedValue) return ''
 

@@ -1,6 +1,6 @@
 import createdTimestamps from '../../../data/git-timestamps-created.json'
 import modifiedTimestamps from '../../../data/git-timestamps-modified.json'
-import { toValidDate } from '../to-valid-date'
+import { toDate } from '../to-date'
 
 const normalizePathname = pathname => {
   if (!pathname) return '/'
@@ -28,7 +28,7 @@ const toPathCandidates = pathname => {
 const getDateFromPathname = (pathname, timestamps) => {
   for (const candidate of toPathCandidates(pathname)) {
     const value = timestamps[candidate]
-    const validDate = toValidDate(value)
+    const validDate = toDate(value)
     if (validDate) return validDate
   }
 }

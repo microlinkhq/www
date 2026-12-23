@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useState } from 'react'
 import styled from 'styled-components'
 import { borders, colors, radii, theme, transition, shadows } from 'theme'
 
@@ -21,6 +21,7 @@ import {
 } from 'simple-icons'
 
 import { HeroCard } from './PreviewCards'
+import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import { copyText as copyToClipboard } from 'helpers/copy-text'
 
 const YOUTUBE_DEMO_DATA = {
@@ -436,15 +437,7 @@ export const InteractiveExample = ({
 } = {}) => {
   const [source, setSource] = useState('iframe')
   const [activeDemo, setActiveDemo] = useState(HERO_DEMOS[0])
-  const [isCopied, setIsCopied] = useState(false)
-  const copyTimerRef = useRef(null)
-
-  useEffect(
-    () => () => {
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
-    },
-    []
-  )
+  const [isCopied, markCopied] = useCopiedFlag()
 
   const demoUrl = activeDemo.url
   const iframeHtml = activeDemo.data?.iframe?.html || ''
@@ -460,9 +453,7 @@ export const InteractiveExample = ({
 
   const handleCopy = async () => {
     if (!(await copyToClipboard(copyText))) return
-    setIsCopied(true)
-    clearTimeout(copyTimerRef.current)
-    copyTimerRef.current = setTimeout(() => setIsCopied(false), 1500)
+    markCopied()
   }
 
   return (

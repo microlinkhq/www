@@ -1,9 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
-import {
-  LISTINGS,
-  hostnameOf
-} from '../../../../../src/components/pages/featured/listings'
+import { LISTINGS } from '../../../../../src/components/pages/featured/listings'
+import { hostnameOf } from '../../../../../src/helpers/extract-domain'
 
 const COMPETITOR_HOSTS = [
   'blog.gcrawlai.com',
@@ -39,12 +37,5 @@ describe('featured listings', () => {
   test('a listing appears once', () => {
     const urls = LISTINGS.map(({ url }) => url)
     expect(new Set(urls).size).toBe(urls.length)
-  })
-
-  test('hostnameOf drops the www prefix', () => {
-    expect(hostnameOf('https://www.saashub.com/microlink')).toBe('saashub.com')
-    expect(hostnameOf('https://toolsgrid.ai/tool/microlink')).toBe(
-      'toolsgrid.ai'
-    )
   })
 })

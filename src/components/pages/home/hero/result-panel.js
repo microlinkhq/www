@@ -1,8 +1,9 @@
 import Flex from 'components/elements/Flex'
+import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import { whenCopied } from 'helpers/copy-text'
 import { trackEvent } from 'helpers/gtag'
 import { space, transition, theme } from 'theme'
-import React, { useEffect, useRef, useState } from 'react'
+import React from 'react'
 import styled from 'styled-components'
 import {
   HeaderAction,
@@ -150,16 +151,12 @@ const ResultActions = React.memo(({ tab, req }) => {
   const canOpenRequest =
     !isLoading && D.vertical !== 'search' && !runsFunction(D.vertical)
 
-  const [copied, setCopied] = useState(false)
-  const copiedTimer = useRef(null)
-  useEffect(() => () => clearTimeout(copiedTimer.current), [])
+  const [copied, markCopied] = useCopiedFlag()
 
   const copyResult = () => {
     whenCopied(copyPayload(req, tab, snippet, snippetArg), () => {
       trackResultCopy(tab, D)
-      setCopied(true)
-      clearTimeout(copiedTimer.current)
-      copiedTimer.current = setTimeout(() => setCopied(false), 1500)
+      markCopied()
     })
   }
 

@@ -1,3 +1,4 @@
+import { extractDomain } from 'helpers/extract-domain'
 import { domainIconUrl } from 'helpers/unavatar'
 import React from 'react'
 
@@ -20,8 +21,7 @@ const parse = url => {
   }
 }
 
-export const resultHost = url =>
-  parse(url)?.hostname.replace(/^www\./, '') || null
+export const resultHost = url => extractDomain(url, null) || null
 
 const decodeSegment = segment => {
   try {

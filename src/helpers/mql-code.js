@@ -4,12 +4,6 @@ const MICROLINK_PRO_API_URL = 'https://pro.microlink.io'
 const getApiUrl = apiKey =>
   apiKey ? MICROLINK_PRO_API_URL : MICROLINK_FREE_API_URL
 
-/**
- * Generate code snippets for different languages and tools to call Microlink API
- * @param {string} url - The target URL to analyze
- * @param {Object} options - Additional query parameters for the API
- * @returns {Object} Object containing code snippets for different languages
- */
 export const mqlCode = (url, options = {}) => {
   if (!url || typeof url !== 'string') {
     throw new Error('URL parameter is required and must be a string')
@@ -19,15 +13,18 @@ export const mqlCode = (url, options = {}) => {
   const { binding, sdkMethod, ...publicOptions } = sdkOptions
 
   const cliCommand = generateCliCommand(url, publicOptions)
+  const { apiKey, ...query } = publicOptions
+  const params = { url, ...flattenObject(query) }
+  const request = { apiKey, params }
 
   const codeSnippets = {
     ...(cliCommand && { CLI: cliCommand }),
-    cURL: generateCurlCommand(url, publicOptions),
+    cURL: generateCurlCommand(request),
     JavaScript: generateJavaScriptCode(url, sdkOptions),
-    Python: generatePythonCode(url, publicOptions),
-    Ruby: generateRubyCode(url, publicOptions),
-    PHP: generatePhpCode(url, publicOptions),
-    Golang: generateGolangCode(url, publicOptions)
+    Python: generatePythonCode(request),
+    Ruby: generateRubyCode(request),
+    PHP: generatePhpCode(request),
+    Golang: generateGolangCode(request)
   }
 
   return codeSnippets
@@ -399,26 +396,16 @@ const generateJavaScriptCode = (url, options = {}) =>
 
 const NEEDS_JSON_ESCAPE = /[\\\n\r]/
 
-/**
- * Format JavaScript object literal with proper indentation and unquoted keys
- * @param {*} obj - Object to format
- * @param {number} indent - Current indentation level
- * @returns {string} Formatted JavaScript object string
- */
 const formatJavaScriptObject = (obj, indent = 0) => {
   if (obj === null) return 'null'
   if (obj === undefined) return 'undefined'
   if (typeof obj === 'string') {
     if (NEEDS_JSON_ESCAPE.test(obj)) return JSON.stringify(obj)
-    // Choose appropriate quote style to avoid conflicts
     if (obj.includes('"') && !obj.includes("'")) {
-      // String contains double quotes but not single quotes - use single quotes
       return `'${obj}'`
     } else if (obj.includes('"')) {
-      // String contains double quotes (and possibly single quotes) - escape double quotes
       return `"${obj.replace(/"/g, '\\"')}"`
     } else {
-      // String doesn't contain double quotes - use double quotes
       return `"${obj}"`
     }
   }
@@ -436,7 +423,6 @@ const formatJavaScriptObject = (obj, indent = 0) => {
     if (entries.length === 0) return '{}'
 
     const formattedEntries = entries.map(([key, value]) => {
-      // Check if key needs quotes (contains special characters or starts with number)
       const needsQuotes = !/^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key)
       const formattedKey = needsQuotes ? `"${key}"` : key
       const formattedValue = formatJavaScriptObject(value, indent + 2)
@@ -449,33 +435,14 @@ const formatJavaScriptObject = (obj, indent = 0) => {
   return String(obj)
 }
 
-/**
- * Generate Python code using requests library
- * @param {string} url - Target URL
- * @param {Object} options - Additional options (non-flattened)
- * @returns {string} Python code string
- */
-const generatePythonCode = (url, options = {}) => {
-  // Extract apiKey for special handling
-  const { apiKey, ...restOptions } = options
-
-  // Flatten nested objects
-  const flattenedOptions = flattenObject(restOptions)
-
-  // Build querystring dictionary
-  const queryParams = {
-    url,
-    ...flattenedOptions
-  }
-
-  const querystringEntries = Object.entries(queryParams)
+const generatePythonCode = ({ apiKey, params }) => {
+  const querystringEntries = Object.entries(params)
     .map(([key, value]) => {
       const formattedValue = toPythonString(value)
       return `    ${toPythonString(key)}: ${formattedValue}`
     })
     .join(',\n')
 
-  // Build the Python code
   let pythonCode = `import requests
 
 url = "${getApiUrl(apiKey)}/"
@@ -484,7 +451,6 @@ querystring = {
 ${querystringEntries}
 }`
 
-  // Add headers if apiKey is present
   if (apiKey) {
     pythonCode += `
 
@@ -501,38 +467,19 @@ response = requests.get(url, params=querystring)`
 
   pythonCode += `
 
-print(response.${pythonResponseBody(restOptions.embed)})`
+print(response.${pythonResponseBody(params.embed)})`
 
   return pythonCode
 }
 
-/**
- * Generate Ruby code using net/http library
- * @param {string} url - Target URL
- * @param {Object} options - Additional options (non-flattened)
- * @returns {string} Ruby code string
- */
-const generateRubyCode = (url, options = {}) => {
-  // Extract apiKey for special handling
-  const { apiKey, ...restOptions } = options
-
-  // Flatten nested objects
-  const flattenedOptions = flattenObject(restOptions)
-
-  // Build all query parameters
-  const allParams = {
-    url,
-    ...flattenedOptions
-  }
-
-  const paramsEntries = Object.entries(allParams)
+const generateRubyCode = ({ apiKey, params }) => {
+  const paramsEntries = Object.entries(params)
     .map(([key, value]) => {
       const name = IDENTIFIER.test(key) ? key : toRubyString(key)
       return `  ${name}: ${toRubyString(value)}`
     })
     .join(',\n')
 
-  // Build the Ruby code
   let rubyCode = `require 'uri'
 require 'net/http'
 
@@ -550,7 +497,6 @@ http.use_ssl = true
 
 request = Net::HTTP::Get.new(uri)`
 
-  // Add API key header if present
   if (apiKey) {
     rubyCode += `
 request['x-api-key'] = "${apiKey}"`
@@ -564,32 +510,13 @@ puts response.body`
   return rubyCode
 }
 
-/**
- * Generate PHP code using cURL
- * @param {string} url - Target URL
- * @param {Object} options - Additional options (non-flattened)
- * @returns {string} PHP code string
- */
-const generatePhpCode = (url, options = {}) => {
-  // Extract apiKey for special handling
-  const { apiKey, ...restOptions } = options
-
-  // Flatten nested objects
-  const flattenedOptions = flattenObject(restOptions)
-
-  // Build all query parameters
-  const allParams = {
-    url,
-    ...flattenedOptions
-  }
-
-  const paramsEntries = Object.entries(allParams)
+const generatePhpCode = ({ apiKey, params }) => {
+  const paramsEntries = Object.entries(params)
     .map(([key, value]) => {
       return `    ${toQuotedString(key)} => ${toQuotedString(value)}`
     })
     .join(',\n')
 
-  // Build the PHP code
   let phpCode = `<?php
 
 $baseUrl = "${getApiUrl(apiKey)}/";
@@ -612,7 +539,6 @@ curl_setopt_array($curl, [
     CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
     CURLOPT_CUSTOMREQUEST => "GET"`
 
-  // Add API key header if present
   if (apiKey) {
     phpCode += `,
     CURLOPT_HTTPHEADER => [
@@ -637,27 +563,9 @@ if ($err) {
   return phpCode
 }
 
-/**
- * Generate Golang code with individual query parameters
- * @param {string} url - Target URL
- * @param {Object} options - Additional options (non-flattened)
- * @returns {string} Golang code string
- */
-const generateGolangCode = (url, options = {}) => {
-  // Extract apiKey for special handling
-  const { apiKey, ...restOptions } = options
-
-  // Flatten nested objects
-  const flattenedOptions = flattenObject(restOptions)
-
-  // Build all query parameters
-  const allParams = {
-    url,
-    ...flattenedOptions
-  }
-
+const generateGolangCode = ({ apiKey, params }) => {
   const variables = []
-  const paramLines = Object.entries(allParams).map(([key, value]) => {
+  const paramLines = Object.entries(params).map(([key, value]) => {
     const goString = toGoString(value)
     if (!goString.startsWith('`') || !IDENTIFIER.test(key)) {
       return `    q.Set(${toGoString(key)}, ${goString})`
@@ -955,45 +863,18 @@ const generateCliCommand = (url, { apiKey, ...options }) => {
   return ['microlink', ...args.map(toShellArgument)].join(' ')
 }
 
-/**
- * Generate curl command
- * @param {string} url - Target URL
- * @param {Object} options - Additional options
- * @returns {string} Curl command string
- */
-const generateCurlCommand = (url, options = {}) => {
-  // Extract apiKey for special handling
-  const { apiKey, ...restOptions } = options
-
-  // Flatten nested objects
-  const flattenedOptions = flattenObject(restOptions)
-
-  // Build all query parameters
-  const allParams = {
-    url,
-    ...flattenedOptions
-  }
-
-  // Build the curl command with proper formatting
+const generateCurlCommand = ({ apiKey, params }) => {
   const parts = [`curl -G "${getApiUrl(apiKey)}"`]
 
-  // Add API key header if present
   if (apiKey) {
     parts.push(`  -H "x-api-key: ${apiKey}"`)
   }
 
-  // Add each parameter as separate -d option
-  Object.entries(allParams).forEach(([key, value]) => {
+  Object.entries(params).forEach(([key, value]) => {
     parts.push(`  -d "${encodeQueryPart(key)}=${toCurlValue(value)}"`)
   })
 
-  // Join with line continuation if we have multiple parts
-  if (parts.length > 1) {
-    return parts.join(' \\\n')
-  } else {
-    // Simple case - just the URL with no params
-    return `curl "${getApiUrl(apiKey)}?url=${encodeURIComponent(url)}"`
-  }
+  return parts.join(' \\\n')
 }
 
 export default mqlCode

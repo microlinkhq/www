@@ -1,5 +1,3 @@
-import fs from 'node:fs'
-import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
 import {
@@ -184,21 +182,5 @@ describe('buildLlmsTxt', () => {
 
   test('omits a section with no pages', () => {
     expect(content).not.toContain('## SDK')
-  })
-})
-
-describe('the build', () => {
-  const gatsbyNode = fs.readFileSync(
-    path.join(process.cwd(), 'gatsby-node.js'),
-    'utf8'
-  )
-
-  const bodyOf = name =>
-    gatsbyNode.slice(gatsbyNode.indexOf(`const ${name} = `)).split('\n}\n')[0]
-
-  test('indexes the same pages it writes markdown for', () => {
-    const body = bodyOf('createPageMarkdownFiles')
-    expect(body).toContain('markdownPathnames(')
-    expect(body).toContain('buildLlmsTxt(')
   })
 })

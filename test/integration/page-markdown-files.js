@@ -2,7 +2,15 @@ import { createRequire } from 'node:module'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  describe,
+  expect,
+  test,
+  vi
+} from 'vitest'
 
 const require = createRequire(import.meta.url)
 
@@ -15,6 +23,7 @@ const SITE_NAVIGATION = 'Site navigation'
 const DOCS_SIDEBAR = 'Docs sidebar'
 
 const PAGES = {
+  '/': undefined,
   '/pricing/': 'Pricing - Microlink',
   '/blog/google-goto/': 'Google Goto URLs, explained - Microlink Blog',
   '/link-preview/': 'Link Preview API: URL Unfurling &amp; Open Graph Metadata',
@@ -256,6 +265,7 @@ describe.each(['production', 'preview'])(
         'blog/google-goto.md',
         'link-preview.md',
         'about.md',
+        'index.md',
         'docs/api/parameters/meta.md',
         'docs/guides/metadata.md',
         'docs/sdk.md',
@@ -267,6 +277,15 @@ describe.each(['production', 'preview'])(
 
     test('names a docs page with an empty frontmatter title after its metadata', () => {
       expect(readPublic('docs/sdk.md')).toBe(`# SDK\n\n${CONTENT}\n`)
+    })
+
+    test('lists the home page under its own route', () => {
+      expect(readPublic('llms.txt')).toContain(
+        `[${readPublic('index.md')
+          .split('\n')[0]
+          .slice(2)}](https://microlink.io/index.md)`
+      )
+      expect(readPublic('index.md')).toMatch(/^# Home\n/)
     })
 
     test('keeps the frontmatter title of a docs page', () => {
@@ -282,3 +301,54 @@ describe.each(['production', 'preview'])(
     })
   }
 )
+
+describe('page markdown files of a broken build', () => {
+  let root
+  let panics
+
+  const build = async graphql => {
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'page-markdown-'))
+    writeFixture(root, 'public/sitemap-index.xml', SITEMAP_INDEX)
+    writeFixture(root, 'public/sitemap-0.xml', SITEMAP_CHUNK)
+    panics = []
+    vi.spyOn(process, 'cwd').mockReturnValue(root)
+    delete require.cache[require.resolve(GATSBY_NODE)]
+
+    await require(GATSBY_NODE).onPostBuild({
+      graphql,
+      reporter: {
+        info: () => {},
+        warn: () => {},
+        panicOnBuild: message => panics.push(message)
+      }
+    })
+  }
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+    delete require.cache[require.resolve(GATSBY_NODE)]
+    fs.rmSync(root, { recursive: true, force: true })
+  })
+
+  test('writes no index when the pages cannot be queried', async () => {
+    await build(async () => ({ errors: ['broken'] }))
+
+    expect(panics).toContain('Error while generating page markdown files')
+    expect(fs.existsSync(path.join(root, 'public', 'llms.txt'))).toBe(false)
+  })
+
+  test('names the home page when it has no content', async () => {
+    await build(async query =>
+      query.includes('allAuthorsYaml')
+        ? { errors: [] }
+        : {
+            data: {
+              allSitePage: { nodes: [{ path: '/' }] },
+              allMdx: { edges: [] }
+            }
+          }
+    )
+
+    expect(panics).toContain('No content to convert to markdown for /')
+  })
+})
