@@ -16,7 +16,9 @@ import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { Focus as FocusIcon } from 'components/icons/Focus'
 import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
-import { ACCENT, Caption, FIRST_URL, Subhead } from './shared'
+import Caption from 'components/patterns/Caption/Caption'
+import Subhead from 'components/elements/Subhead'
+import { ACCENT, FIRST_URL } from './shared'
 
 const CARD_TITLE_FONT_SIZE = [2, 2, 3, 3]
 

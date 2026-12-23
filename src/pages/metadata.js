@@ -19,7 +19,8 @@ import {
   TOP_FAQ_ITEMS
 } from 'components/pages/metadata/product-information'
 import { UseCases } from 'components/pages/metadata/use-cases'
-import { ACCENT, Subhead } from 'components/pages/metadata/shared'
+import Subhead from 'components/elements/Subhead'
+import { ACCENT } from 'components/pages/metadata/shared'
 import { Stack } from 'components/pages/metadata/stack'
 import { Timings } from 'components/pages/metadata/timings'
 import { useRequestTimings } from 'components/hook/use-request-timings'

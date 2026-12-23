@@ -10,8 +10,6 @@ import {
   transition
 } from 'theme'
 import Flex from 'components/elements/Flex'
-import Subhead from 'components/elements/Subhead'
-import Caption from 'components/patterns/Caption/Caption'
 import { dash, rotate } from 'components/keyframes'
 
 export const DocumentViewer = styled('div')`
@@ -369,5 +367,3 @@ export const highlightMarkdown = text => {
     )
   })
 }
-
-export { Subhead, Caption }

@@ -11,13 +11,9 @@ import { stripForDisplay } from 'helpers/browser-address'
 import { CHUNK_EXAMPLE } from './chunk-example'
 import { CHUNK_FACTS } from './content'
 import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
-import {
-  Caption,
-  DocumentHeader,
-  DocumentViewer,
-  Subhead,
-  WordCountBadge
-} from './shared'
+import Caption from 'components/patterns/Caption/Caption'
+import Subhead from 'components/elements/Subhead'
+import { DocumentHeader, DocumentViewer, WordCountBadge } from './shared'
 
 const CHUNK_PREVIEW_LINES = 4
 

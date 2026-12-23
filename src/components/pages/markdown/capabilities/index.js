@@ -5,8 +5,8 @@ import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import LineBreak from 'components/elements/LineBreak'
 import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
+import Subhead from 'components/elements/Subhead'
 import {
-  Subhead,
   DocumentViewer,
   countWords,
   estimateTokens,

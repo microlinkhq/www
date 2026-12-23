@@ -62,7 +62,7 @@ export const Hero = function Hero ({ onRequestTiming }) {
   )}`
 
   return (
-    <HeroFrame intro={<HeroIntro />} demoMinWidth='0'>
+    <HeroFrame intro={<HeroIntro />}>
       <DemoBox inline>
         <HeroWindow
           browser={browser}

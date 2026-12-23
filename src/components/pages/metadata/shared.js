@@ -1,6 +1,4 @@
 import { colors } from 'theme'
-import Subhead from 'components/elements/Subhead'
-import Caption from 'components/patterns/Caption/Caption'
 
 export const ACCENT = '#3e55ff'
 
@@ -19,5 +17,3 @@ export const METADATA_BAND = `radial-gradient(
 )`
 
 export const FIRST_URL = 'https://stripe.com'
-
-export { Subhead, Caption }

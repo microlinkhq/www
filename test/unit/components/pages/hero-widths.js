@@ -25,15 +25,12 @@ const demoColumnOf = Hero => {
   )
 }
 
-test('a long URL cannot widen the demo of the markdown hero', () => {
-  expect(demoColumnOf(MarkdownHero)).toContain('"minWidth":"0"')
-})
-
 test.each([
+  ['markdown', MarkdownHero],
   ['metadata', MetadataHero],
   ['pdf', PdfHero]
-])('the %s demo can shrink below its content', (_, Hero) => {
-  expect(demoColumnOf(Hero)).toContain('"minWidth":"1em"')
+])('a long URL cannot widen the demo of the %s hero', (_, Hero) => {
+  expect(demoColumnOf(Hero)).toContain(`"minWidth":"${theme.sizes[0]}"`)
 })
 
 test('the screenshot demo keeps the default minimum width', () => {

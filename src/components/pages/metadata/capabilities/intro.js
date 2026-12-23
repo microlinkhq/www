@@ -3,7 +3,9 @@ import { layout, theme } from 'theme'
 import Flex from 'components/elements/Flex'
 import LineBreak from 'components/elements/LineBreak'
 import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
-import { ACCENT, Caption, Subhead } from '../shared'
+import Caption from 'components/patterns/Caption/Caption'
+import Subhead from 'components/elements/Subhead'
+import { ACCENT } from '../shared'
 import { CapabilityList } from './items'
 
 export const CapabilitiesIntro = () => (
