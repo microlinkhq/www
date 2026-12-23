@@ -3,15 +3,25 @@ import { expect, test } from 'vitest'
 
 import { UPTIME_SLA } from '../../src/helpers/pro-plans'
 
-const COMPETITOR_CLAIMS = [
-  'src/components/pages/docraptor/shared.js: 99.99',
-  'src/components/pages/screenshotmachine/shared.js: 99.99',
-  'src/components/pages/screenshotmachine/shared.js: 99.99',
-  'src/components/pages/serpapi/shared.js: 99.95',
-  'src/components/pages/serpapi/shared.js: 99.95',
-  'src/content/blog/best-screenshot-apis.md: 99.99'
-]
-const UPTIME_FIGURE = /(?<![\d.])9\d\.\d+(?!\d|\.\d|px)/g
+const SCREENSHOTMACHINE = 'src/components/pages/screenshotmachine/shared.js'
+const SERPAPI = 'src/components/pages/serpapi/shared.js'
+
+const COMPETITOR_CLAIMS = {
+  'src/components/pages/docraptor/shared.js': ['99.99% uptime\\u00a0guarantee'],
+  [SCREENSHOTMACHINE]: [
+    "'99.99% uptime SLA'",
+    'Screenshot\\u00a0Machine advertises 99.99% uptime'
+  ],
+  [SERPAPI]: [
+    "serpapi: '99.95%'",
+    'ISO 27001 certification, a 99.95% uptime SLA'
+  ],
+  'src/content/blog/best-screenshot-apis.md': [
+    'the Pro plan includes a 99.99% uptime SLA'
+  ]
+}
+const UPTIME_FIGURE =
+  /(?<![\d.])(?:9\d\.\d+(?!\d|\.\d|px)|(?:100|9\d)(?=%|\s?percent\b))/g
 const SLA_LITERAL = UPTIME_SLA.replace('.', '\\.')
 const TYPED_VALUE = new RegExp(
   `^\\s*${SLA_LITERAL}%?\\s*$|['"\`]${SLA_LITERAL}%?['"\`]|\\bvalue[=:]\\s*\\{?\\s*${SLA_LITERAL}`,
@@ -20,32 +30,58 @@ const TYPED_VALUE = new RegExp(
 const UPTIME_WORDS = /\bSLA\b|\buptime\b/i
 const CONTEXT_CHARS = 120
 
-const uptimeFiguresOf = file => {
-  const source = readFileSync(file, 'utf8')
-  return Array.from(source.matchAll(UPTIME_FIGURE), ({ 0: figure, index }) => ({
-    file,
+const withoutCompetitorClaims = (file, source) =>
+  (COMPETITOR_CLAIMS[file] ?? []).reduce(
+    (rest, claim) => rest.replace(claim, ''),
+    source
+  )
+
+const offFiguresOf = (file, source) => {
+  const own = withoutCompetitorClaims(file, source)
+  return Array.from(own.matchAll(UPTIME_FIGURE), ({ 0: figure, index }) => ({
     figure,
-    context: source.slice(
+    context: own.slice(
       Math.max(0, index - CONTEXT_CHARS),
       index + CONTEXT_CHARS
     )
-  })).filter(({ context }) => UPTIME_WORDS.test(context))
+  }))
+    .filter(
+      ({ figure, context }) =>
+        figure !== UPTIME_SLA && UPTIME_WORDS.test(context)
+    )
+    .map(({ figure }) => `${file}: ${figure}`)
 }
 
 const sources = globSync('src/**/*.{js,json,md}', {
   exclude: ['src/components/pages/editor/monaco-dts.js']
 })
 
-const claims = sources.flatMap(uptimeFiguresOf)
-
 test('every typed Microlink uptime figure matches the plan promise', () => {
-  expect(claims.length).toBeGreaterThan(0)
   expect(
-    claims
-      .filter(({ figure }) => figure !== UPTIME_SLA)
-      .map(({ file, figure }) => `${file}: ${figure}`)
-      .sort()
-  ).toEqual(COMPETITOR_CLAIMS)
+    sources.flatMap(file => offFiguresOf(file, readFileSync(file, 'utf8')))
+  ).toEqual([])
+})
+
+test.each(Object.entries(COMPETITOR_CLAIMS))(
+  '%s still makes the competitor claims it is excused for',
+  (file, claims) => {
+    const source = readFileSync(file, 'utf8')
+    for (const claim of claims) expect(source).toContain(claim)
+  }
+)
+
+test.each([
+  ['a whole percentage', SERPAPI, 'Microlink has a 99% uptime SLA', '99'],
+  ['a total promise', SERPAPI, 'Microlink: 100% uptime', '100'],
+  ['a spelled out unit', SERPAPI, 'uptime of 99 percent', '99'],
+  [
+    'figures swapped between Microlink and a competitor',
+    SCREENSHOTMACHINE,
+    'Microlink commits to 99.99% uptime. Screenshot\\u00a0Machine advertises 99.9% uptime',
+    '99.99'
+  ]
+])('rejects %s', (_, file, source, figure) => {
+  expect(offFiguresOf(file, source)).toEqual([`${file}: ${figure}`])
 })
 
 test('no stat tile or plan table types the uptime figure', () => {
