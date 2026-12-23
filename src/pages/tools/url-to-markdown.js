@@ -1500,11 +1500,15 @@ const Explanation = () => (
     <FreeToolNote
       question='How can a web to markdown converter be free?'
       spacing='roomy'
-    >
-      This tool runs on the <Link href='/markdown'>Microlink Markdown API</Link>
-      , the same infrastructure powering AI pipelines and content workflows at
-      scale. You get enterprise-grade URL to markdown conversion at no cost.
-    </FreeToolNote>
+      answer={
+        <>
+          This tool runs on the{' '}
+          <Link href='/markdown'>Microlink Markdown API</Link>, the same
+          infrastructure powering AI pipelines and content workflows at scale.
+          You get enterprise-grade URL to markdown conversion at no cost.
+        </>
+      }
+    />
   </ReasonsToUse>
 )
 

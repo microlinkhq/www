@@ -205,11 +205,14 @@ const Explanation = () => (
     <FreeToolNote
       question='How can an embed code generator be free?'
       spacing='roomy'
-    >
-      This tool runs on the <Link href='/embed'>Microlink Embed API</Link>, the
-      same infrastructure powering rich previews and iframe embeds at scale.
-      Free for everyday use, no credit card.
-    </FreeToolNote>
+      answer={
+        <>
+          This tool runs on the <Link href='/embed'>Microlink Embed API</Link>,
+          the same infrastructure powering rich previews and iframe embeds at
+          scale. Free for everyday use, no credit card.
+        </>
+      }
+    />
   </ReasonsToUse>
 )
 

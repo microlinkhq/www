@@ -22,8 +22,8 @@ const SPACING = {
 
 export const FreeToolNote = ({
   question = 'Wondering how we deliver this quality for free?',
-  spacing = 'compact',
-  children = DEFAULT_ANSWER
+  answer = DEFAULT_ANSWER,
+  spacing = 'compact'
 }) => (
   <Caption
     css={theme({
@@ -33,7 +33,7 @@ export const FreeToolNote = ({
   >
     <Text css={theme({ fontSize: 3, color: 'black' })}>{question}</Text>
     <Text css={theme({ fontSize: 2, color: 'black80', lineHeight: 2, mt: 2 })}>
-      {children}
+      {answer}
     </Text>
   </Caption>
 )

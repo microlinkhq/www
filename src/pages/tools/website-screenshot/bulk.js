@@ -564,12 +564,18 @@ const Hero = () => (
 
 const HowItWorksSection = () => (
   <HowItWorks title='How to take bulk website screenshots' steps={HOW_IT_WORKS}>
-    <FreeToolNote question='How can a bulk screenshot tool be free?'>
-      This tool is built on <b>Microlink's</b>{' '}
-      <Link href='/screenshot'>screenshot API</Link>, the same infrastructure
-      that processes millions of screenshots per week for paying customers. You
-      get the same speed, quality, and reliability at no cost.
-    </FreeToolNote>
+    <FreeToolNote
+      question='How can a bulk screenshot tool be free?'
+      answer={
+        <>
+          This tool is built on <b>Microlink's</b>{' '}
+          <Link href='/screenshot'>screenshot API</Link>, the same
+          infrastructure that processes millions of screenshots per week for
+          paying customers. You get the same speed, quality, and reliability at
+          no cost.
+        </>
+      }
+    />
     <ScreenshotExtensionBanner
       title='Need bigger batches? The Chrome extension captures 50 URLs'
       description={

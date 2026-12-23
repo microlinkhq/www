@@ -678,12 +678,16 @@ const Explanation = () => (
     <FreeToolNote
       question='How can a bulk URL to PDF tool be free?'
       spacing='roomy'
-    >
-      This <b>batch PDF converter</b> is built on{' '}
-      <Link href='/pdf'>Microlink's PDF API</Link>, the same infrastructure that
-      processes millions of requests per week for paying customers. You get the
-      same speed, quality, and reliability at no cost for bulk downloads.
-    </FreeToolNote>
+      answer={
+        <>
+          This <b>batch PDF converter</b> is built on{' '}
+          <Link href='/pdf'>Microlink's PDF API</Link>, the same infrastructure
+          that processes millions of requests per week for paying customers. You
+          get the same speed, quality, and reliability at no cost for bulk
+          downloads.
+        </>
+      }
+    />
   </ReasonsToUse>
 )
 

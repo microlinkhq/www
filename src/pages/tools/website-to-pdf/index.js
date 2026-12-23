@@ -748,12 +748,15 @@ const Explanation = () => (
     <FreeToolNote
       question='How is this HTML to PDF converter free?'
       spacing='roomy'
-    >
-      This online tool runs on <b>Microlink's</b>{' '}
-      <Link href='/pdf'>PDF API</Link>, the same infrastructure that converts
-      millions of web pages to PDF every week for paying customers. You get
-      enterprise-grade webpage to PDF conversion at no cost.
-    </FreeToolNote>
+      answer={
+        <>
+          This online tool runs on <b>Microlink's</b>{' '}
+          <Link href='/pdf'>PDF API</Link>, the same infrastructure that
+          converts millions of web pages to PDF every week for paying customers.
+          You get enterprise-grade webpage to PDF conversion at no cost.
+        </>
+      }
+    />
   </ReasonsToUse>
 )
 
