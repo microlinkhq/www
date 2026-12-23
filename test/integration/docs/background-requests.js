@@ -5,13 +5,9 @@ import path from 'node:path'
 import vm from 'node:vm'
 import { expect, test } from 'vitest'
 
-const guide = fs.readFileSync(
-  new URL(
-    '../../../src/content/docs/guides/common/background-requests.md',
-    import.meta.url
-  ),
-  'utf8'
-)
+import { between, read } from '../../utils/read-source'
+
+const guide = read('src/content/docs/guides/common/background-requests.md')
 
 const script = guide.match(/```bash\n([\s\S]*?)```/)[1]
 
@@ -140,10 +136,7 @@ test('a Retry-After above 30 seconds waits 30', () => {
   expect(result.sleeps).toEqual(['30'])
 })
 
-const jsBody = guide.slice(
-  guide.indexOf('const MAX_WAIT_MS'),
-  guide.indexOf('const { data }')
-)
+const jsBody = between(guide, 'const MAX_WAIT_MS', 'const { data }')
 
 const pending = retryAfter => ({
   result: {

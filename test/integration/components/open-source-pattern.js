@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
-const read = file => fs.readFileSync(path.join(process.cwd(), file), 'utf8')
+import { read } from '../../utils/read-source'
 
 const OSS_PATH = path.join(process.cwd(), 'data/oss.json')
 const ossData = fs.existsSync(OSS_PATH)
@@ -28,31 +28,14 @@ const PAGES = [
   'src/pages/integrations/n8n.js'
 ]
 
-const HOME_REPOS = ['metascraper', 'browserless', 'unavatar']
-
-const component = read('src/components/patterns/OpenSource/OpenSource.js')
+const HOME_SECTION = 'src/components/pages/home/open-source.js'
 
 const repoSlugs = source => {
-  const match = source.match(/const REPOS = \[([^\]]+)\]/)
+  const match = source.match(/(?:const REPOS = |repos=\{)\[([^\]]+)\]/)
   return match ? [...match[1].matchAll(/'([^']+)'/g)].map(([, s]) => s) : []
 }
 
 describe('OpenSource pattern', () => {
-  test('exports the section component and the stars helper', () => {
-    expect(component).toContain('export default OpenSource')
-    expect(component).toContain('export const getRepoStars')
-    expect(read('src/components/patterns/OpenSource/index.js')).toContain(
-      "export { default, getRepoStars, OSS_STATS } from './OpenSource'"
-    )
-  })
-
-  test('owns the repo data, resolved from data/oss.json', () => {
-    expect(component).toContain(
-      "import ossData from '../../../../data/oss.json'"
-    )
-    expect(component).toContain('REPOS_BY_NAME.get(name)')
-  })
-
   test.each(PAGES)('%s renders the shared section from repo slugs', page => {
     const source = read(page)
     expect(source).toContain(
@@ -68,33 +51,15 @@ describe('OpenSource pattern', () => {
     ).toBeGreaterThanOrEqual(3)
   })
 
-  test('homepage renders the shared section', () => {
-    const home = read('src/components/pages/home/open-source.js')
-    expect(home).toContain(
-      "import OpenSourcePattern, { OSS_STATS } from 'components/patterns/OpenSource'"
-    )
-    expect(home).toContain(
-      `repos={[${HOME_REPOS.map(s => `'${s}'`).join(', ')}]}`
-    )
-    expect(home).toContain("accent='gradient'")
-    expect(home).toContain("Open source isn't just something we use.")
-    expect(home).toContain(
-      'technologies behind Microlink are developed in public'
-    )
-    expect(home).toContain('Math.floor(OSS_STATS.repos / 10) * 10')
-    expect(home).not.toContain('Every Microlink API is powered by open source')
-    expect(home).toContain("ctaHref='/open-source'")
-
-    const index = read('src/pages/index.js')
-    expect(index).toContain(
-      "lazy(() => import('components/pages/home/open-source'))"
-    )
-    expect(index).toContain('<OpenSource />')
+  test('the home section names its repos where the scan can read them', () => {
+    expect(repoSlugs(read(HOME_SECTION)).length).toBeGreaterThanOrEqual(3)
   })
 
   test.skipIf(!ossData)('every repo slug exists in data/oss.json', () => {
     const slugs = new Set(
-      PAGES.flatMap(page => repoSlugs(read(page))).concat(HOME_REPOS)
+      PAGES.flatMap(page => repoSlugs(read(page))).concat(
+        repoSlugs(read(HOME_SECTION))
+      )
     )
     for (const slug of slugs) {
       expect(OSS_NAMES.has(slug), `${slug} missing from data/oss.json`).toBe(

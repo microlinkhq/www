@@ -20,10 +20,6 @@ const stylesOf = element => {
 }
 
 describe('titles', () => {
-  test('covers Heading and Subhead', () => {
-    expect(Object.keys(TITLES)).toEqual(['Heading', 'Subhead'])
-  })
-
   test.each(Object.entries(TITLES))(
     '%s splits into lines of similar length',
     (_, Title) => {

@@ -143,6 +143,36 @@ describe('PreviewBrowser', () => {
     expect(submitted(onSubmit)).toEqual(['https://example.com'])
   })
 
+  const requestOf = (url, skipCache) => [
+    url,
+    { queryUrl: url, syncQuery: false, skipCache }
+  ]
+  const reload = () => page.click(page.byLabel('Reload'))
+
+  test('Reload submits the draft of a focused field', async () => {
+    const { onSubmit } = await mount()
+    await typeDraft('example.com')
+    await reload()
+    expect(onSubmit.mock.calls).toEqual([
+      requestOf('https://example.com', false)
+    ])
+  })
+
+  test('Reload without a draft asks for the current URL again', async () => {
+    const { onSubmit } = await mount()
+    await reload()
+    expect(onSubmit.mock.calls).toEqual([requestOf(SAVED.url, false)])
+  })
+
+  test('Reload on a detail tab skips the cache to refresh its details', async () => {
+    const { onSubmit } = await mount({
+      response: { headers: new Headers({ 'x-cache-status': 'HIT' }) }
+    })
+    await page.click(browserTab(page, 'Headers'))
+    await reload()
+    expect(onSubmit.mock.calls).toEqual([requestOf(SAVED.url, true)])
+  })
+
   test('Escape drops the draft and keeps the URL that ran', async () => {
     vi.useFakeTimers()
     const { onSubmit } = await mount()

@@ -1,5 +1,3 @@
-import fs from 'node:fs'
-import path from 'node:path'
 import { describe, expect, test, vi } from 'vitest'
 
 import {
@@ -208,18 +206,4 @@ describe('reloadTarget', () => {
       })
     ).toBe('')
   })
-})
-
-test('reload submits a different draft and otherwise reloads in place', () => {
-  const hook = fs.readFileSync(
-    path.join(process.cwd(), 'src/components/hook/use-browser-navigation.js'),
-    'utf8'
-  )
-  const reload = hook.slice(
-    hook.indexOf('const handleReload'),
-    hook.indexOf('const handleTabChange')
-  )
-  expect(reload).toContain('reloadTarget(')
-  expect(reload).toMatch(/if \(draft\) return submitUrl\(draft\)/)
-  expect(reload).toContain('needsResponseDetails: showsResponse')
 })

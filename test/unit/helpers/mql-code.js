@@ -130,7 +130,6 @@ const data = await microlink.screenshot('https://github.com', {
   test('should generate different code snippets', () => {
     const result = mqlCode(testUrl)
 
-    // Verify that different language snippets are actually different
     expect(result.JavaScript).not.toBe(result.Python)
     expect(result.Python).not.toBe(result.Ruby)
     expect(result.CLI).not.toBe(result.cURL)
@@ -139,16 +138,13 @@ const data = await microlink.screenshot('https://github.com', {
   test('should generate valid code snippets for all languages', () => {
     const result = mqlCode(testUrl)
 
-    // Each snippet should be a non-empty string and contain the URL (either encoded or not)
     Object.entries(result).forEach(([language, code]) => {
       expect(typeof code).toBe('string')
       expect(code.length).toBeGreaterThan(0)
 
-      // For JavaScript, URL is passed as parameter to mql(), for others it's in query string
       if (language === 'JavaScript') {
         expect(code).toContain("'https://github.com'")
       } else {
-        // URL might be encoded in some formats (like curl)
         const containsUrl =
           code.includes('https://github.com') ||
           code.includes('https%3A%2F%2Fgithub.com')
@@ -993,7 +989,6 @@ const data = await microlink.screenshot('https://github.com')`)
     test('should handle apiKey in Python with header', () => {
       const result = mqlCode(testUrl, { apiKey: testApiKey })
 
-      // Python requests should include the x-api-key header
       expect(result.Python).toContain('x-api-key')
       expect(result.Python).toContain(testApiKey)
     })
@@ -1001,7 +996,6 @@ const data = await microlink.screenshot('https://github.com')`)
     test('should handle apiKey in Ruby with header', () => {
       const result = mqlCode(testUrl, { apiKey: testApiKey })
 
-      // Ruby should include the x-api-key header
       expect(result.Ruby).toContain('x-api-key')
       expect(result.Ruby).toContain(testApiKey)
       expect(result.Ruby).toContain("request['x-api-key'] = ")
@@ -1010,7 +1004,6 @@ const data = await microlink.screenshot('https://github.com')`)
     test('should handle apiKey in PHP with header', () => {
       const result = mqlCode(testUrl, { apiKey: testApiKey })
 
-      // PHP should include the x-api-key header
       expect(result.PHP).toContain('x-api-key')
       expect(result.PHP).toContain(testApiKey)
       expect(result.PHP).toContain('CURLOPT_HTTPHEADER')
@@ -1019,11 +1012,9 @@ const data = await microlink.screenshot('https://github.com')`)
     test('should not include apiKey in query parameters for non-JavaScript languages', () => {
       const result = mqlCode(testUrl, { apiKey: testApiKey, screenshot: true })
 
-      // apiKey should not appear in the -d parameters for curl
       expect(result.cURL).not.toContain('-d "apiKey=')
       expect(result.cURL).not.toContain('-d "api-key=')
 
-      // But should contain the header
       expect(result.cURL).toContain('-H "x-api-key:')
     })
   })
@@ -1034,7 +1025,6 @@ const data = await microlink.screenshot('https://github.com')`)
         function: '({ page }) => page.evaluate("jQuery.fn.jquery")'
       })
 
-      // Python should have the function parameter with triple quotes for complex strings
       expect(result.Python).toContain('jQuery.fn.jquery')
       expect(result.Python).toContain('querystring = {')
       expect(result.Python).toContain('import requests')
@@ -1042,7 +1032,6 @@ const data = await microlink.screenshot('https://github.com')`)
         'response = requests.get(url, params=querystring)'
       )
       expect(result.Python).toContain('print(response.json())')
-      // Check that triple quotes are used for strings with quotes
       expect(result.Python).toContain(
         "'''({ page }) => page.evaluate(\"jQuery.fn.jquery\")'''"
       )
@@ -1055,7 +1044,6 @@ const data = await microlink.screenshot('https://github.com')`)
         fullPage: true
       })
 
-      // Ruby should have individual parameters in the params hash
       expect(result.Ruby).toContain('params = {')
       expect(result.Ruby).toContain('url: "https://microlink.io"')
       expect(result.Ruby).toContain('screenshot: "true"')
@@ -1076,7 +1064,6 @@ const data = await microlink.screenshot('https://github.com')`)
         fullPage: true
       })
 
-      // PHP should have individual parameters in the params array
       expect(result.PHP).toContain('$params = [')
       expect(result.PHP).toContain('"url" => "https://microlink.io"')
       expect(result.PHP).toContain('"screenshot" => "true"')
@@ -1095,7 +1082,6 @@ const data = await microlink.screenshot('https://github.com')`)
         function: '({ page }) => page.evaluate("jQuery.fn.jquery")'
       })
 
-      // Ruby should have individual parameters with proper quote handling
       expect(result.Ruby).toContain(
         'function: \'({ page }) => page.evaluate("jQuery.fn.jquery")\''
       )
@@ -1112,7 +1098,6 @@ const data = await microlink.screenshot('https://github.com')`)
         function: '({ page }) => page.evaluate("jQuery.fn.jquery")'
       })
 
-      // Golang should use backticks for function parameter containing quotes
       expect(result.Golang).toContain(
         'fn := `({ page }) => page.evaluate("jQuery.fn.jquery")`'
       )
@@ -1128,23 +1113,19 @@ const data = await microlink.screenshot('https://github.com')`)
         fullPage: true
       })
 
-      // Should use individual q.Set() calls
       expect(result.Golang).toContain('q.Set("url", "https://microlink.io")')
       expect(result.Golang).toContain('q.Set("screenshot", "true")')
       expect(result.Golang).toContain('q.Set("device", "iPhone")')
       expect(result.Golang).toContain('q.Set("fullPage", "true")')
 
-      // Should use net/url package
       expect(result.Golang).toContain(
         'import (\n    "fmt"\n    "net/http"\n    "net/url"\n    "io"\n)'
       )
       expect(result.Golang).toContain('q := u.Query()')
       expect(result.Golang).toContain('u.RawQuery = q.Encode()')
 
-      // Should NOT have long encoded URL string
       expect(result.Golang).not.toContain('url := "https://api.microlink.io/?')
 
-      // Should NOT use backticks for simple parameters (no quotes)
       expect(result.Golang).not.toContain('`true`')
       expect(result.Golang).not.toContain('`iPhone`')
       expect(result.Golang).not.toContain('`https://microlink.io`')
@@ -1157,7 +1138,6 @@ const data = await microlink.screenshot('https://github.com')`)
         device: 'iPhone'
       })
 
-      // Should use backticks for parameters containing quotes
       expect(result.Golang).toContain(
         'fn := `({ page }) => page.evaluate("document.title")`'
       )
@@ -1165,11 +1145,9 @@ const data = await microlink.screenshot('https://github.com')`)
         'selectorParam := `h1[title="main heading"]`'
       )
 
-      // Should reference the variables in q.Set calls
       expect(result.Golang).toContain('q.Set("function", fn)')
       expect(result.Golang).toContain('q.Set("selector", selectorParam)')
 
-      // Simple parameter should remain inline
       expect(result.Golang).toContain('q.Set("device", "iPhone")')
     })
 
@@ -1178,7 +1156,6 @@ const data = await microlink.screenshot('https://github.com')`)
         function: '({ page }) => page.evaluate("jQuery.fn.jquery")'
       })
 
-      // PHP should have individual parameters with proper quote handling
       expect(result.PHP).toContain(
         '"function" => \'({ page }) => page.evaluate("jQuery.fn.jquery")\''
       )
