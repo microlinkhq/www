@@ -21,15 +21,13 @@ vi.mock('components/elements/Box', async importOriginal => {
   return compileCssProp(await importOriginal())
 })
 
-const installBoxStyles = props => {
-  const rendered = renderStyles(
-    <QuickStart label='Install' ariaLabel='Install it' {...props}>
-      npm install
-    </QuickStart>
-  )
+const installBoxStyles = (element, labelText) => {
+  const rendered = renderStyles(element)
   const [box] = rendered.html.match(/<div id="install"[^>]*>/)
-  const [editor] = rendered.html.match(/<div[^>]*aria-label="Install it"[^>]*>/)
-  const [label] = rendered.html.match(/<\w+[^>]*>(?=Install<)/)
+  const [editor] = rendered.html.match(/<div[^>]*aria-label="Install[^>]*>/)
+  const [label] = rendered.html.match(
+    new RegExp(`<\\w+[^>]*>(?=${labelText}<)`)
+  )
   return {
     maxWidth: styleOf(box, rendered.css, 'max-width'),
     paddingTop: styleOf(box, rendered.css, 'padding-top'),
@@ -87,22 +85,37 @@ test.each([
   expect(html).toContain(`aria-label="${ariaLabel}"`)
 })
 
-test('a standalone install box is a narrow, spaced, left aligned column', () => {
-  expect(installBoxStyles({ standalone: true })).toEqual({
-    maxWidth: '480px',
-    paddingTop: '32px',
-    paddingBottom: '16px',
-    textAlign: 'left',
-    labelColor: colors.black50
-  })
+const STANDALONE_BOX = {
+  maxWidth: '480px',
+  paddingTop: '32px',
+  paddingBottom: '16px',
+  textAlign: 'left',
+  labelColor: colors.black50
+}
+
+const INLINE_BOX = {
+  maxWidth: undefined,
+  paddingTop: undefined,
+  paddingBottom: undefined,
+  textAlign: undefined,
+  labelColor: colors.black80
+}
+
+test.each([
+  ['n8n', <N8nHero key='n8n' />, 'Settings › Community Nodes › Install', true],
+  ['SDK', <SdkHero key='sdk' />, 'Quick start', true],
+  ['CLI', <HeroQuickStart key='cli' />, 'Quick start', false]
+])('%s install box is spaced for its layout', (_, element, label, alone) => {
+  expect(installBoxStyles(element, label)).toEqual(
+    alone ? STANDALONE_BOX : INLINE_BOX
+  )
 })
 
-test('an inline install box takes the width and spacing of its column', () => {
-  expect(installBoxStyles({ labelColor: 'black80' })).toEqual({
-    maxWidth: undefined,
-    paddingTop: undefined,
-    paddingBottom: undefined,
-    textAlign: undefined,
-    labelColor: colors.black80
-  })
+test('an install box is inline unless it stands alone', () => {
+  const box = (
+    <QuickStart label='Install' labelColor='black80' ariaLabel='Install it'>
+      npm install
+    </QuickStart>
+  )
+  expect(installBoxStyles(box, 'Install')).toEqual(INLINE_BOX)
 })

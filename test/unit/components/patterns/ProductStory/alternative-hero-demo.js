@@ -5,7 +5,7 @@ import { HeroLiveDemo } from '../../../../../src/components/patterns/ProductStor
 import { fontSizes } from '../../../../../src/theme'
 import { renderStyles, rulesOf, styleOf } from '../../../../utils/render-styles'
 
-vi.mock('components/elements/Box', async importOriginal => {
+vi.mock('components/elements/Text', async importOriginal => {
   const { compileCssProp } = await import('../../../../utils/compile-css-prop')
   return compileCssProp(await importOriginal())
 })
