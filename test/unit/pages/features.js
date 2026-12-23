@@ -1,7 +1,10 @@
 import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
-import { FEATURES } from '../../../src/components/patterns/FeatureStory/features'
+import {
+  FEATURES,
+  FEATURE_TOC
+} from '../../../src/components/patterns/FeatureStory/features'
 import { renderMarkup, textOf } from '../../utils/render-markup'
 
 vi.mock('components/patterns/Layout', () => ({
@@ -18,6 +21,19 @@ const loadPage = slug => pages[`../../../src/pages/features/${slug}.js`]()
 const loadContent = slug =>
   import(`../../../src/components/pages/${slug}/shared.js`)
 
+const textOfPage = html =>
+  plain(html.replaceAll('&#x27;', "'").replaceAll('&amp;', '&'))
+
+const bespokeModules = import.meta.glob(
+  '../../../src/components/pages/*/{*-visual,compare,examples,overview,providers}.js'
+)
+const loadBespoke = slug =>
+  Promise.all(
+    Object.entries(bespokeModules)
+      .filter(([file]) => file.includes(`/pages/${slug}/`))
+      .map(([, load]) => load())
+  )
+
 const matches = (html, pattern) =>
   Array.from(html.matchAll(pattern), ([, match]) => match)
 
@@ -28,7 +44,7 @@ describe.each(FEATURES.map(({ slug }) => slug))('/features/%s', slug => {
     const { default: Page } = await loadPage(slug)
     const content = await loadContent(slug)
     const html = renderMarkup(<Page />)
-    const text = plain(html.replaceAll('&#x27;', "'").replaceAll('&amp;', '&'))
+    const text = textOfPage(html)
 
     const titles = [
       content.HERO,
@@ -49,11 +65,33 @@ describe.each(FEATURES.map(({ slug }) => slug))('/features/%s', slug => {
 
   test('links its table of contents to sections on the page', async () => {
     const { default: Page } = await loadPage(slug)
+    const { TOC = FEATURE_TOC } = await loadContent(slug)
     const html = renderMarkup(<Page />)
     const toc = matches(html, /href="#([^"]+)" data-active/g)
 
-    expect(toc.length).toBeGreaterThan(0)
+    expect(toc).toEqual(TOC.map(({ id }) => id))
     expect(toc.filter(id => !html.includes(`id="${id}"`))).toEqual([])
+  })
+
+  test('renders the components only its folder has', async () => {
+    const { default: Page } = await loadPage(slug)
+    const { EXAMPLES } = await loadContent(slug)
+    const html = renderMarkup(<Page />)
+    const modules = await loadBespoke(slug)
+
+    for (const Component of modules.flatMap(Object.values)) {
+      expect(html).toContain(renderMarkup(<Component {...EXAMPLES} />))
+    }
+  })
+
+  test('answers every question on the page', async () => {
+    const { default: Page } = await loadPage(slug)
+    const { FAQ_ITEMS } = await loadContent(slug)
+    const text = textOfPage(renderMarkup(<Page />))
+
+    expect(
+      FAQ_ITEMS.filter(({ question }) => !text.includes(plain(question)))
+    ).toEqual([])
   })
 
   test('describes itself and its questions to search engines', async () => {
