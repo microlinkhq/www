@@ -4,6 +4,8 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 
+import { isolatedGitEnv } from '../../utils/isolated-git-env'
+
 const SCRIPT = path.join(process.cwd(), 'scripts', 'blog-slugger.js')
 const BLOG_DIR = 'src/content/blog'
 const DRAFT = `${BLOG_DIR}/draft.md`
@@ -11,7 +13,12 @@ const DRAFT = `${BLOG_DIR}/draft.md`
 let repo
 
 const run = (command, args) =>
-  execFileSync(command, args, { cwd: repo, encoding: 'utf8', stdio: 'pipe' })
+  execFileSync(command, args, {
+    cwd: repo,
+    env: isolatedGitEnv(),
+    encoding: 'utf8',
+    stdio: 'pipe'
+  })
 
 const git = (...args) => run('git', args)
 
@@ -53,17 +60,7 @@ describe('blog slugger', () => {
   test('keeps the name of a post already committed', () => {
     write(DRAFT, "---\ntitle: 'Hello World'\n---\nBody\n")
     git('add', DRAFT)
-    git(
-      '-c',
-      'user.name=test',
-      '-c',
-      'user.email=test@example.com',
-      'commit',
-      '--quiet',
-      '--no-verify',
-      '-m',
-      'post'
-    )
+    git('commit', '--quiet', '-m', 'post')
 
     slugify(DRAFT)
 

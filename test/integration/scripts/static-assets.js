@@ -4,9 +4,18 @@ import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
 import { promisify } from 'node:util'
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished
+} from 'vitest'
 
 import { downloadImage } from '../../../scripts/static-assets'
+import { isolatedGitEnv } from '../../utils/isolated-git-env'
 
 const SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="450" height="300"><rect width="100%" height="100%" fill="#ddd"/></svg>'
@@ -57,6 +66,7 @@ beforeEach(() => {
 describe('the script', () => {
   it('moves the frontmatter image of a post next to the site', async () => {
     const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'static-assets-repo-'))
+    onTestFinished(() => fs.rmSync(repo, { recursive: true, force: true }))
     for (const file of [
       'scripts/static-assets.js',
       'scripts/frontmatter.js',
@@ -74,11 +84,14 @@ describe('the script', () => {
       `---\ntitle: 'A post'\nimage: '${origin}/450x300'\n---\nBody\n`
     )
     const run = promisify(execFile)
-    await run('git', ['init', '--quiet'], { cwd: repo })
+    const options = { cwd: repo, env: isolatedGitEnv() }
+    await run('git', ['init', '--quiet'], options)
 
-    await run(process.execPath, ['scripts/static-assets.js', 'post.md'], {
-      cwd: repo
-    })
+    await run(
+      process.execPath,
+      ['scripts/static-assets.js', 'post.md'],
+      options
+    )
 
     const [image] = fs.readdirSync(path.join(repo, 'static/images'))
     expect(image).toMatch(hashedName('450x300', '.svg'))
