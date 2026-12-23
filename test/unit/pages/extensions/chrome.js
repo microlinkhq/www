@@ -153,6 +153,13 @@ describe.each(PAGES)(
   }
 )
 
+test('only the sharing debugger states its version under the install button', () => {
+  const stating = PAGES.filter(({ page: { default: Page }, extension }) =>
+    renderMarkup(<Page />, { url: extension.href }).includes('Version 1.0.0')
+  )
+  expect(stating.map(({ slug }) => slug)).toEqual(['chrome/sharing-debugger'])
+})
+
 test('only the sharing debugger publishes its version and permissions', () => {
   const published = PAGES.filter(({ page: { Head }, extension }) => {
     renderMarkup(<Head />, { url: extension.href })
