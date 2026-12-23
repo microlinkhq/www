@@ -4,8 +4,8 @@ import { describe, expect, test, vi } from 'vitest'
 import {
   FEATURES,
   FEATURE_TOC
-} from '../../../src/components/patterns/FeatureStory/features'
-import { renderMarkup, textOf } from '../../utils/render-markup'
+} from '../../../../src/components/patterns/FeatureStory/features'
+import { renderMarkup, textOf } from '../../../utils/render-markup'
 
 vi.mock('components/patterns/Layout', () => ({
   default: ({ children }) => <main>{children}</main>
@@ -16,17 +16,17 @@ vi.mock('components/elements/Meta/Meta', () => ({
   )
 }))
 
-const pages = import.meta.glob('../../../src/pages/features/*.js')
-const loadPage = slug => pages[`../../../src/pages/features/${slug}.js`]()
+const pages = import.meta.glob('../../../../src/pages/features/*.js')
+const loadPage = slug => pages[`../../../../src/pages/features/${slug}.js`]()
 const renderPage = async slug => {
   const { default: Page } = await loadPage(slug)
   return renderMarkup(<Page />)
 }
 const loadContent = slug =>
-  import(`../../../src/components/pages/${slug}/shared.js`)
+  import(`../../../../src/components/pages/${slug}/shared.js`)
 
 const bespokeModules = import.meta.glob(
-  '../../../src/components/pages/*/{*-visual,compare,examples,overview,providers}.js'
+  '../../../../src/components/pages/*/{*-visual,compare,examples,overview,providers}.js'
 )
 const loadBespoke = slug =>
   Promise.all(
