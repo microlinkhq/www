@@ -17,7 +17,6 @@ import {
   Download,
   Clipboard,
   Check,
-  Code,
   ChevronDown,
   X
 } from 'lucide-react'
@@ -31,7 +30,6 @@ import { Button } from 'components/elements/Button/Button'
 import Choose from 'components/elements/Choose'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
-import Heading from 'components/elements/Heading'
 import Input, { URL_FIELD_WIDTH } from 'components/elements/Input/Input'
 import LineBreak from 'components/elements/LineBreak'
 import { Link } from 'components/elements/Link'
@@ -39,8 +37,9 @@ import Meta from 'components/elements/Meta/Meta'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
-import ArrowLink from 'components/patterns/ArrowLink'
-import Caption from 'components/patterns/Caption/Caption'
+import { AdvancedToggle } from 'components/patterns/Tools/AdvancedToggle'
+import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
+import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
@@ -56,7 +55,6 @@ import { normalizeApiError } from 'helpers/api-error'
 
 import { HistoryScrollContainer } from 'components/patterns/Tools/history/ScreenshotHistory'
 import { MOBILE_BP } from 'components/patterns/Tools/layout'
-import { SectionIcon } from 'components/patterns/Tools/marketing/cards'
 import { FadeIn } from 'components/patterns/Tools/preview-display-states'
 import { SettingCheckbox } from 'components/patterns/Tools/settings'
 import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
@@ -353,37 +351,7 @@ const UnsavedChangesModal = ({ onSave, onDiscard, onClose }) => (
   </ModalBackdrop>
 )
 
-const AdvancedToggle = styled(Flex).attrs({ as: 'button', type: 'button' })`
-  ${theme({
-    alignItems: 'center',
-    gap: '6px',
-    py: 2,
-    px: 0,
-    fontSize: 0,
-    fontWeight: 'bold',
-    fontFamily: 'sans',
-    color: 'black60',
-    cursor: 'pointer'
-  })}
-  background: none;
-  border: none;
-  width: 100%;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-
-  &:hover {
-    color: ${colors.black80};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${colors.link};
-    outline-offset: 2px;
-  }
-
-  svg {
-    transition: transform 200ms ease;
-  }
-
+const MotionSafeAdvancedToggle = styled(AdvancedToggle)`
   @media (prefers-reduced-motion: reduce) {
     svg {
       transition: none;
@@ -537,7 +505,7 @@ const SettingsPopover = ({
     ))}
 
     <Box css={theme({ pt: 2, borderTop: 1, borderColor: 'black05', mt: 2 })}>
-      <AdvancedToggle
+      <MotionSafeAdvancedToggle
         onClick={() => setShowAdvanced(prev => !prev)}
         aria-expanded={showAdvanced}
         aria-controls='md-advanced-options'
@@ -549,7 +517,7 @@ const SettingsPopover = ({
           }}
         />
         Advanced options
-      </AdvancedToggle>
+      </MotionSafeAdvancedToggle>
 
       {showAdvanced
         ? (
@@ -1451,36 +1419,20 @@ const MarkdownTool = () => {
 }
 
 const Hero = () => (
-  <Flex
-    as='section'
-    id='hero'
-    css={theme({
-      flexDirection: 'column',
-      alignItems: 'center',
-      pt: [1],
-      pb: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Heading
-      css={theme({
-        px: [3, 3],
-        maxWidth: [layout.large, layout.large, '100%', '100%']
-      })}
-    >
-      Website to Markdown <LineBreak breakpoints={[0, 1]} /> Converter
-    </Heading>
-    <Caption
-      forwardedAs='h2'
-      css={theme({
-        pt: [2, 2, 3, 3],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      Paste a URL, get clean Markdown with its metadata.
-      <br /> Ready for LLMs, RAG pipelines and AI agents.
-    </Caption>
-  </Flex>
+  <ToolHero
+    title={
+      <>
+        Website to Markdown <LineBreak breakpoints={[0, 1]} /> Converter
+      </>
+    }
+    caption={
+      <>
+        Paste a URL, get clean Markdown with its metadata.
+        <br /> Ready for LLMs, RAG pipelines and AI agents.
+      </>
+    }
+    titleMaxWidth={[layout.large, layout.large, '100%', '100%']}
+  />
 )
 
 const Explanation = () => (
@@ -1513,52 +1465,12 @@ const Banner = () => (
 )
 
 const MarkdownApiDocsCard = () => (
-  <Container
-    as='section'
-    id='api-docs'
-    css={theme({
-      alignItems: 'center',
-      maxWidth: [layout.normal, layout.normal, layout.large, layout.large],
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Box
-      css={theme({
-        width: '100%',
-        p: [3, 4],
-        borderRadius: 3,
-        textAlign: 'center'
-      })}
-    >
-      <Flex css={theme({ justifyContent: 'center', pb: 4 })}>
-        <SectionIcon icon={Code} />
-      </Flex>
-      <Subhead>URL to Markdown API documentation</Subhead>
-      <Caption
-        css={theme({
-          pt: 3,
-          maxWidth: layout.normal,
-          mx: 'auto'
-        })}
-      >
-        Explore the URL to Markdown guide with interactive examples, HTML
-        selectors, caching strategies, and ready-to-use code snippets.
-      </Caption>
-      <Flex
-        css={theme({
-          pt: [3, 3, 4, 4],
-          justifyContent: 'center',
-          gap: 3,
-          flexWrap: 'wrap',
-          fontSize: [2, 2, 3, 3]
-        })}
-      >
-        <ArrowLink href='/docs/guides/content-conversion/url-to-markdown'>
-          Getting started
-        </ArrowLink>
-      </Flex>
-    </Box>
-  </Container>
+  <ApiDocsCard
+    title='URL to Markdown API documentation'
+    description='Explore the URL to Markdown guide with interactive examples, HTML selectors, caching strategies, and ready-to-use code snippets.'
+    guideHref='/docs/guides/content-conversion/url-to-markdown'
+    linkFontSize={[2, 2, 3, 3]}
+  />
 )
 
 const ProductInformation = () => (

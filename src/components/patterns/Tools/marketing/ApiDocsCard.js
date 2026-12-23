@@ -13,7 +13,9 @@ export const ApiDocsCard = ({
   icon = Code,
   title,
   description,
-  guideHref = '/docs/guides/screenshot'
+  guideHref = '/docs/guides/screenshot',
+  linkLabel = 'Getting started',
+  linkFontSize
 }) => (
   <Container
     as='section'
@@ -49,10 +51,11 @@ export const ApiDocsCard = ({
           pt: [3, 3, 4, 4],
           justifyContent: 'center',
           gap: 3,
-          flexWrap: 'wrap'
+          flexWrap: 'wrap',
+          fontSize: linkFontSize
         })}
       >
-        <ArrowLink href={guideHref}>Getting started</ArrowLink>
+        <ArrowLink href={guideHref}>{linkLabel}</ArrowLink>
       </Flex>
     </Box>
   </Container>

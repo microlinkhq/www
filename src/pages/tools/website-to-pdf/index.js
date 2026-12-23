@@ -7,7 +7,6 @@ import Box from 'components/elements/Box'
 import Choose from 'components/elements/Choose'
 import DotSpinner from 'components/elements/DotSpinner'
 import Flex from 'components/elements/Flex'
-import Heading from 'components/elements/Heading'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Spinner from 'components/elements/Spinner'
@@ -15,7 +14,7 @@ import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import PdfViewer from 'components/elements/PdfViewer/PdfViewer'
 
-import Caption from 'components/patterns/Caption/Caption'
+import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import ChromeExtensionBanner, {
   PDF_EXTENSION_URL
 } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
@@ -477,36 +476,10 @@ const PdfTool = () => {
 }
 
 const Hero = () => (
-  <Flex
-    as='section'
-    id='hero'
-    css={theme({
-      flexDirection: 'column',
-      alignItems: 'center',
-      pt: [1],
-      pb: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Heading
-      css={theme({
-        px: [3, 3],
-        maxWidth: layout.large
-      })}
-    >
-      Save HTML webpage as PDF
-    </Heading>
-    <Caption
-      forwardedAs='h2'
-      css={theme({
-        pt: [2, 2, 3, 3],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      Paste a URL and get the page as a PDF, rendered in a real browser. Free,
-      no login, on the same PDF API apps and AI agents call.
-    </Caption>
-  </Flex>
+  <ToolHero
+    title='Save HTML webpage as PDF'
+    caption='Paste a URL and get the page as a PDF, rendered in a real browser. Free, no login, on the same PDF API apps and AI agents call.'
+  />
 )
 
 const HowItWorks = () => (

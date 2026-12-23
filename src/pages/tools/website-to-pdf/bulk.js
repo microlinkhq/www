@@ -12,13 +12,12 @@ import styled from 'styled-components'
 
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
-import Heading from 'components/elements/Heading'
 import { useFocusOnMount } from 'components/hook/use-focus-on-mount'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Subhead from 'components/elements/Subhead'
 
-import Caption from 'components/patterns/Caption/Caption'
+import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import ChromeExtensionBanner, {
   PDF_EXTENSION_URL
 } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
@@ -587,36 +586,12 @@ const PdfBatchTool = () => {
 }
 
 const Hero = () => (
-  <Flex
-    as='section'
-    id='hero'
-    css={theme({
-      flexDirection: 'column',
-      alignItems: 'center',
-      pt: [1],
-      pb: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Heading
-      css={theme({
-        px: [3, 3],
-        maxWidth: [layout.large, layout.large, '100%', '100%']
-      })}
-    >
-      Bulk convert multiple URLs to PDF
-    </Heading>
-    <Caption
-      forwardedAs='h2'
-      css={theme({
-        pt: [2, 2, 3, 3],
-        px: 3,
-        maxWidth: '100%'
-      })}
-    >
-      Paste up to 25 URLs to batch convert them to PDF, and download every file
-      in one ZIP.
-    </Caption>
-  </Flex>
+  <ToolHero
+    title='Bulk convert multiple URLs to PDF'
+    caption='Paste up to 25 URLs to batch convert them to PDF, and download every file in one ZIP.'
+    titleMaxWidth={[layout.large, layout.large, '100%', '100%']}
+    captionMaxWidth='100%'
+  />
 )
 
 const HowItWorks = () => (

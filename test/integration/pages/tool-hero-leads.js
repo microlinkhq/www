@@ -3,8 +3,12 @@ import { expect, test } from 'vitest'
 
 const heroCaption = file => {
   const source = fs.readFileSync(file, 'utf8')
-  const match = source.match(/<Caption\b[\s\S]*?>([\s\S]*?)<\/Caption>/)
-  return match[1]
+  const [, ...leads] =
+    source.match(
+      /<ToolHero\b[\s\S]*?caption=(?:'([^']*)'|\{\s*<>([\s\S]*?)<\/>)/
+    ) ?? source.match(/<Caption\b[\s\S]*?>([\s\S]*?)<\/Caption>/)
+  return leads
+    .find(Boolean)
     .replace(/\s*<br \/>\s*/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
