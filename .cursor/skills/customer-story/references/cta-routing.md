@@ -4,7 +4,7 @@ The hero link (`CustomerHero`) and the bottom link (`callToAction`) point to the
 
 ## Use-case → target table
 
-Match keywords from the user's description (case-insensitive). First match wins, top to bottom.
+Match keywords from the user's description (case-insensitive, whole words and their plurals only, so `og` does not match inside `Google`). First match wins, top to bottom.
 
 | Keyword(s) in use case                                                | CTA href      | Suggested label                  |
 | --------------------------------------------------------------------- | ------------- | -------------------------------- |
@@ -32,7 +32,7 @@ Match keywords from the user's description (case-insensitive). First match wins,
   - Hero: "See how to integrate screenshots"
   - Bottom: "Start capturing screenshots"
 - Both labels are sentence case, no terminal period, no emoji.
-- Keep labels under 6 words.
+- Keep `callToAction.label` under 6 words. In the hero `linkLabel`, keep the product noun to two words.
 - The bottom button ("Get your free API key") is added by `StoryCallToAction`. Do not repeat it in a label.
 
 ## Output shape

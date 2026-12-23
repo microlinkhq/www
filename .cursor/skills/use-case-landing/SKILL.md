@@ -47,8 +47,8 @@ recipe (no testimonial). A customer story is a testimonial-led page built with t
   logo bar (from `CUSTOMERS`), then `UseCaseGroups`: tabs for all use cases, customer
   stories, each vertical, industries and partner recipes. Adding a use case = one registry
   entry + one page file. **You do not edit `index.js`.**
-- **`MoreUseCases`** shows the `slugs` you pass, else same-vertical entries, else the first
-  six entries.
+- **`MoreUseCases`** shows the `slugs` you pass, else same-vertical entries when there are at
+  least two, else the first six entries.
 
 ## Read First
 
