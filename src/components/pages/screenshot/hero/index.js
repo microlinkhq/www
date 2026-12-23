@@ -7,7 +7,7 @@ import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { useSavedResult } from 'components/hook/use-saved-result'
 import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
-import { HERO_LAYOUT } from '../shared'
+import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
 import { HeroIntro } from './intro'
 import { Viewport } from './viewport'
 import { screenshotSnippets, useFetchScreenshot } from './use-fetch-screenshot'
@@ -26,7 +26,7 @@ const DEFAULT_HISTORY = [
 
 export const Hero = function Hero ({
   onRequestTiming,
-  heroLayout = HERO_LAYOUT
+  heroLayout = STORY_LAYOUT
 }) {
   const [screenshotSrc, setScreenshotSrc] = useState(FIRST_IMAGE_URL)
   const [imgKey, setImgKey] = useState(0)

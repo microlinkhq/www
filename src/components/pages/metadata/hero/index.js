@@ -6,7 +6,8 @@ import Flex from 'components/elements/Flex'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
-import { FIRST_URL, HERO_LAYOUT } from '../shared'
+import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
+import { FIRST_URL } from '../shared'
 import { SAVED_METADATA } from 'helpers/saved-metadata'
 import { HeroIntro } from './intro'
 import { Viewport } from './viewport'
@@ -87,17 +88,17 @@ export const Hero = function Hero ({
       <Flex
         css={theme({
           width: '100%',
-          maxWidth: HERO_LAYOUT.maxWidth,
+          maxWidth: STORY_LAYOUT.maxWidth,
           mx: 'auto',
           flexDirection: ['column', 'column', 'column', 'row'],
           alignItems: ['center', 'center', 'center', 'stretch'],
-          gap: HERO_LAYOUT.gap
+          gap: STORY_LAYOUT.gap
         })}
       >
         <HeroIntro />
         <Flex
           css={theme({
-            width: ['100%', '100%', '100%', HERO_LAYOUT.mainWidth],
+            width: ['100%', '100%', '100%', STORY_LAYOUT.mainWidth],
             minWidth: 0,
             pt: [4, 4, 5, 0],
             flexDirection: 'column',

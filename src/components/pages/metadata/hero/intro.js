@@ -3,13 +3,14 @@ import { layout, theme } from 'theme'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import { SignupLink } from 'components/patterns/SignupLink'
-import { Caption, HERO_LAYOUT } from '../shared'
+import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
+import { Caption } from '../shared'
 
 export const HeroIntro = () => (
   <Flex
     css={theme({
       flexDirection: 'column',
-      width: ['100%', '100%', '100%', HERO_LAYOUT.secondaryWidth],
+      width: ['100%', '100%', '100%', STORY_LAYOUT.secondaryWidth],
       justifyContent: 'center',
       alignItems: ['center', 'center', 'center', 'flex-start']
     })}

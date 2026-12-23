@@ -3,7 +3,6 @@ import styled, { css, keyframes } from 'styled-components'
 import {
   borders,
   colors,
-  layout,
   radii,
   shadows,
   space,
@@ -317,13 +316,6 @@ export { countWords, estimateTokens } from 'helpers/text-stats'
 export const formatCompactNumber = n => {
   if (n >= 1000) return `${(n / 1000).toFixed(1)}k`
   return `${n}`
-}
-
-export const HERO_LAYOUT = {
-  maxWidth: ['100%', '100%', '100%', `calc(${layout.large} * 1.7)`],
-  mainWidth: '55%',
-  secondaryWidth: '45%',
-  gap: [1, 1, 1, 5]
 }
 
 export const highlightMarkdown = text => {

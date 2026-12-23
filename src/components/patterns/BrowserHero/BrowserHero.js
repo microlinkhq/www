@@ -6,16 +6,10 @@ import {
   Caption,
   CENTERED_TO_LEFT,
   CENTERED_TO_START,
-  Heading
+  Heading,
+  STORY_LAYOUT
 } from 'components/patterns/ProductStory'
 import { AlternativeHeroActions } from 'components/patterns/ProductStory/alternative-hero-actions'
-
-const BROWSER_HERO_LAYOUT = {
-  maxWidth: ['100%', '100%', '100%', `calc(${layout.large} * 1.7)`],
-  mainWidth: '55%',
-  secondaryWidth: '45%',
-  gap: [1, 1, 1, 5]
-}
 
 const BrowserHeroIntro = ({
   title,
@@ -28,7 +22,7 @@ const BrowserHeroIntro = ({
   <Flex
     css={theme({
       flexDirection: 'column',
-      width: ['100%', '100%', '100%', BROWSER_HERO_LAYOUT.secondaryWidth],
+      width: ['100%', '100%', '100%', STORY_LAYOUT.secondaryWidth],
       justifyContent: 'center',
       alignItems: CENTERED_TO_START
     })}
@@ -80,17 +74,17 @@ export const BrowserHero = ({ intro, children }) => (
     <Flex
       css={theme({
         width: '100%',
-        maxWidth: BROWSER_HERO_LAYOUT.maxWidth,
+        maxWidth: STORY_LAYOUT.maxWidth,
         mx: 'auto',
         flexDirection: ['column', 'column', 'column', 'row'],
         alignItems: ['center', 'center', 'center', 'stretch'],
-        gap: BROWSER_HERO_LAYOUT.gap
+        gap: STORY_LAYOUT.gap
       })}
     >
       <BrowserHeroIntro {...intro} />
       <Flex
         css={theme({
-          width: ['100%', '100%', '100%', BROWSER_HERO_LAYOUT.mainWidth],
+          width: ['100%', '100%', '100%', STORY_LAYOUT.mainWidth],
           minWidth: 0,
           pt: [4, 4, 5, 0],
           flexDirection: 'column',

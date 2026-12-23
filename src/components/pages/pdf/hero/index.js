@@ -2,7 +2,7 @@ import React from 'react'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
-import { HERO_LAYOUT } from '../shared'
+import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
 import { HeroIntro } from './intro'
 import { PdfBrowser } from './pdf-browser'
 
@@ -22,17 +22,17 @@ export const Hero = function Hero ({ onRequestTiming }) {
       <Flex
         css={theme({
           width: '100%',
-          maxWidth: HERO_LAYOUT.maxWidth,
+          maxWidth: STORY_LAYOUT.maxWidth,
           mx: 'auto',
           flexDirection: ['column', 'column', 'column', 'row'],
           alignItems: ['center', 'center', 'center', 'stretch'],
-          gap: HERO_LAYOUT.gap
+          gap: STORY_LAYOUT.gap
         })}
       >
         <HeroIntro />
         <Flex
           css={theme({
-            width: ['100%', '100%', '100%', HERO_LAYOUT.mainWidth],
+            width: ['100%', '100%', '100%', STORY_LAYOUT.mainWidth],
             minWidth: 0,
             pt: [4, 4, 5, 0],
             flexDirection: 'column',

@@ -14,7 +14,7 @@ export const PricePerDocument = () => (
   >
     A one-page receipt and a photo-heavy report cost the same.
     <br />
-    {MICROLINK_PDF_OFFER} a month on Pro, about ${MICROLINK_PDF_PER_THOUSAND}{' '}
-    per 1,000, with no rate limit on paid plans.
+    {MICROLINK_PDF_OFFER} a month on Pro, about ${MICROLINK_PDF_PER_THOUSAND}
+    {' per 1,000, with no rate limit on paid plans.'}
   </SpeedBand>
 )

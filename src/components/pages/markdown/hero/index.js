@@ -6,7 +6,7 @@ import Flex from 'components/elements/Flex'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
 import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
 import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
-import { HERO_LAYOUT } from '../shared'
+import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
 import { SAVED_EXAMPLE } from '../saved-example'
 import { HeroIntro } from './intro'
 import { useOptionToggles } from 'components/hook/use-option-toggles'
@@ -25,7 +25,7 @@ const DEFAULT_HISTORY = [
 
 export const Hero = function Hero ({
   onRequestTiming,
-  heroLayout = HERO_LAYOUT
+  heroLayout = STORY_LAYOUT
 }) {
   const [output, setOutput] = useState(SAVED_EXAMPLE)
   const [isLoading, setIsLoading] = useState(false)
