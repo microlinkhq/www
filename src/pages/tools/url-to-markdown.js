@@ -28,7 +28,6 @@ import microlink from 'helpers/microlink'
 
 import Box from 'components/elements/Box'
 import { Button } from 'components/elements/Button/Button'
-import Caps from 'components/elements/Caps'
 import Choose from 'components/elements/Choose'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
@@ -41,7 +40,6 @@ import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
 import ArrowLink from 'components/patterns/ArrowLink'
-import Block from 'components/patterns/Block/Block'
 import Caption from 'components/patterns/Caption/Caption'
 import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
@@ -58,7 +56,6 @@ import { normalizeApiError } from 'helpers/api-error'
 
 import {
   SectionIcon,
-  UseCaseCard,
   FadeIn,
   HistoryScrollContainer,
   MOBILE_BP
@@ -86,6 +83,13 @@ import { useMarkdownEditor } from 'components/pages/markdown/tool/use-markdown-e
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { useForcedError } from 'components/hook/use-forced-error'
 import { ToolSheet } from 'components/patterns/Tools/ToolSurface'
+import { ReasonsToUse } from 'components/pages/screenshot/tool/reasons-to-use'
+import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
+import {
+  ApiBanner,
+  ApiBannerImage,
+  ApiBannerPicture
+} from 'components/pages/screenshot/tool/api-banner'
 
 /* ─── Constants ────────────────────────────────────────── */
 
@@ -1508,124 +1512,30 @@ const Hero = () => (
 /* ─── Explanation ────────────────────────────────────── */
 
 const Explanation = () => (
-  <Container
-    as='section'
-    id='why-choose'
-    css={theme({
-      alignItems: 'center',
-      py: SECTION_VERTICAL_SPACING,
-      bg: 'pinky'
-    })}
+  <ReasonsToUse
+    title='Why use this free URL to markdown tool?'
+    titleVariant={null}
+    reasons={REASON_TO_USE}
   >
-    <Subhead>Why use this free URL to markdown tool?</Subhead>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [4, 4, 5, 5],
-        maxWidth: [layout.normal, layout.normal, layout.large, layout.large]
-      })}
+    <FreeToolNote
+      question='How can a web to markdown converter be free?'
+      spacing='roomy'
     >
-      {REASON_TO_USE.map(({ title, description }) => (
-        <UseCaseCard key={title}>
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 2, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </UseCaseCard>
-      ))}
-    </Box>
-    <Caption
-      css={theme({
-        pt: [4, 4, 5, 5],
-        px: [1, 1, 3, 3],
-        maxWidth: layout.large
-      })}
-    >
-      <Text css={theme({ fontSize: 3, color: 'black' })}>
-        How can a web to markdown converter be free?
-      </Text>
-      <Text
-        css={theme({ fontSize: 2, color: 'black80', lineHeight: 2, mt: 2 })}
-      >
-        This tool runs on the{' '}
-        <Link href='/markdown'>Microlink Markdown API</Link>, the same
-        infrastructure powering AI pipelines and content workflows at scale. You
-        get enterprise-grade URL to markdown conversion at no cost.
-      </Text>
-    </Caption>
-  </Container>
+      This tool runs on the <Link href='/markdown'>Microlink Markdown API</Link>
+      , the same infrastructure powering AI pipelines and content workflows at
+      scale. You get enterprise-grade URL to markdown conversion at no cost.
+    </FreeToolNote>
+  </ReasonsToUse>
 )
 
 /* ─── Banner ─────────────────────────────────────────── */
 
 const Banner = () => (
-  <Block
-    forwardedAs='section'
-    id='pricing'
-    flexDirection='column'
-    css={theme({
-      px: 4,
-      maxHeight: '800px',
-      py: SECTION_VERTICAL_SPACING,
-      width: '100%',
-      overflow: 'hidden',
-      backgroundImage: `radial-gradient(
-        circle at center right,
-        #850ba7 0%,
-        #850ba7 48%,
-        #a31b91 48%,
-        #a31b91 52%,
-        #c12a78 52%,
-        #c12a78 65%,
-        #df3a61 65%,
-        #df3a61 79%,
-        #fd494a 79%,
-        #fd494a 100%
-      )`,
-      borderTop: `${borders[1]} ${colors.white20}`,
-      borderBottom: `${borders[1]} ${colors.white20}`
-    })}
-    blockOne={
-      <Flex
-        css={{
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center'
-        }}
-      >
-        <Subhead css={theme({ color: 'white' })}>
-          Markdown API{' '}
-          <span css={theme({ display: 'block', color: 'white60' })}>
-            for developers
-          </span>
-        </Subhead>
-      </Flex>
-    }
-    blockTwo={
-      <Flex
-        css={theme({
-          pt: [4, 4, 5, 5],
-          justifyContent: 'center',
-          alignItems: 'flex-start',
-          maxHeight: ['200px', '300px', '400px', '650px'],
-          overflow: 'hidden'
-        })}
-        style={{ fontVariantNumeric: 'tabular-nums' }}
-      >
-        <img
-          css={theme({
-            width: ['300px', '500px', '700px', '900px']
-          })}
-          src='/images/screenshot-tool-landing.png' // TODO: add the definitive landing image
-          alt='Microlink landing API'
-        />
-      </Flex>
-    }
-  />
+  <ApiBanner title='Markdown API'>
+    <ApiBannerPicture>
+      <ApiBannerImage alt='Microlink landing API' />
+    </ApiBannerPicture>
+  </ApiBanner>
 )
 
 /* ─── API Docs Card ───────────────────────────────────── */

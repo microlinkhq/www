@@ -27,7 +27,6 @@ import {
   OptionLabel,
   OptionsPanelOuter,
   PreviewOuter,
-  UseCaseCard,
   PreviewDisplay,
   ScreenshotHistory,
   ApiDocsCard,
@@ -53,6 +52,7 @@ import {
   SettingsSection
 } from 'components/pages/screenshot/tool/settings'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { ReasonsToUse } from 'components/pages/screenshot/tool/reasons-to-use'
 
 /* ─── Constants ────────────────────────────────────────── */
 
@@ -351,48 +351,11 @@ const HowItWorksSection = () => (
 /* ─── Explanation ────────────────────────────────────── */
 
 const Explanation = () => (
-  <Container
-    as='section'
-    id='why-choose'
-    css={theme({
-      alignItems: 'center',
-      py: SECTION_VERTICAL_SPACING,
-      bg: 'pinky'
-    })}
-  >
-    <Subhead variant='gradient'>Why choose our mobile screenshot tool?</Subhead>
-    <Caption
-      css={theme({
-        pt: [3, 3, 4, 4],
-        px: [1, 1, 3, 3],
-        maxWidth: layout.large
-      })}
-    >
-      Responsive design testing shouldn't require a drawer full of phones. Our
-      tool lets you screenshot responsive website layouts across multiple device
-      sizes in a single session.
-    </Caption>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [3, 3, 4, 4],
-        maxWidth: [layout.normal, layout.normal, layout.large, layout.large]
-      })}
-    >
-      {REASON_TO_USE.map(({ title, description }) => (
-        <UseCaseCard key={title}>
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 2, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </UseCaseCard>
-      ))}
-    </Box>
-  </Container>
+  <ReasonsToUse
+    title='Why choose our mobile screenshot tool?'
+    intro="Responsive design testing shouldn't require a drawer full of phones. Our tool lets you screenshot responsive website layouts across multiple device sizes in a single session."
+    reasons={REASON_TO_USE}
+  />
 )
 
 /* ─── Use Cases ───────────────────────────────────────── */

@@ -15,15 +15,19 @@ const DEFAULT_ANSWER = (
   </>
 )
 
+const SPACING = {
+  compact: { pt: [3, 3, 4, 4], px: [1, 1, 3, 3], pb: [3, 3, 4, 4] },
+  roomy: { pt: [4, 4, 5, 5], px: [1, 1, 3, 3] }
+}
+
 export const FreeToolNote = ({
   question = 'Wondering how we deliver this quality for free?',
+  spacing = 'compact',
   children = DEFAULT_ANSWER
 }) => (
   <Caption
     css={theme({
-      pt: [3, 3, 4, 4],
-      px: [1, 1, 3, 3],
-      pb: [3, 3, 4, 4],
+      ...SPACING[spacing],
       maxWidth: layout.large
     })}
   >

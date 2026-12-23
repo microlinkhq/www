@@ -7,9 +7,17 @@ import Container from 'components/elements/Container'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
+import Caption from 'components/patterns/Caption/Caption'
+
 import { UseCaseCard } from 'components/pages/screenshot'
 
-export const ReasonsToUse = ({ title, reasons, children }) => (
+export const ReasonsToUse = ({
+  title,
+  titleVariant = 'gradient',
+  intro,
+  reasons,
+  children
+}) => (
   <Container
     as='section'
     id='why-choose'
@@ -19,13 +27,24 @@ export const ReasonsToUse = ({ title, reasons, children }) => (
       bg: 'pinky'
     })}
   >
-    <Subhead variant='gradient'>{title}</Subhead>
+    <Subhead variant={titleVariant}>{title}</Subhead>
+    {intro && (
+      <Caption
+        css={theme({
+          pt: [3, 3, 4, 4],
+          px: [1, 1, 3, 3],
+          maxWidth: layout.large
+        })}
+      >
+        {intro}
+      </Caption>
+    )}
     <Box
       css={theme({
         display: 'grid',
         gridTemplateColumns: ['1fr', '1fr', '1fr 1fr', '1fr 1fr 1fr'],
         gap: 3,
-        pt: [4, 4, 5, 5],
+        pt: intro ? [3, 3, 4, 4] : [4, 4, 5, 5],
         maxWidth: [layout.normal, layout.normal, layout.large, layout.large]
       })}
     >

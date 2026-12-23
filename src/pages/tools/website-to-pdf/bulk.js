@@ -11,17 +11,13 @@ import { FileText, Download, Globe, Settings } from 'lucide-react'
 import styled from 'styled-components'
 
 import Box from 'components/elements/Box'
-import Caps from 'components/elements/Caps'
-import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import { useFocusOnMount } from 'components/hook/use-focus-on-mount'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Subhead from 'components/elements/Subhead'
-import Text from 'components/elements/Text'
 
-import Block from 'components/patterns/Block/Block'
 import Caption from 'components/patterns/Caption/Caption'
 import ChromeExtensionBanner, {
   PDF_EXTENSION_URL
@@ -71,7 +67,6 @@ import { CDN_EDGES } from 'helpers/cdn-edges'
 import {
   ApiDocsCard,
   PreviewCanvas,
-  UseCaseCard,
   PanelRibbonLayout,
   downloadFile
 } from 'components/pages/screenshot'
@@ -87,6 +82,12 @@ import { PDF_SETTINGS } from 'components/pages/pdf/tool/settings'
 import { SettingsCompareSlider } from 'components/pages/pdf/tool/settings-compare-slider'
 import { UseCases } from 'components/pages/screenshot/tool/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { ReasonsToUse } from 'components/pages/screenshot/tool/reasons-to-use'
+import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
+import {
+  ApiBanner,
+  ApiBannerImage
+} from 'components/pages/screenshot/tool/api-banner'
 
 const FEATURES_LIST = [
   {
@@ -677,123 +678,34 @@ const HowItWorks = () => (
 )
 
 const Explanation = () => (
-  <Container
-    as='section'
-    id='why-choose'
-    css={theme({
-      alignItems: 'center',
-      py: SECTION_VERTICAL_SPACING,
-      bg: 'pinky'
-    })}
-  >
-    <Subhead variant='gradient'>Why bulk convert URLs to PDF?</Subhead>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [4, 4, 5, 5],
-        maxWidth: [layout.normal, layout.normal, layout.large, layout.large]
-      })}
+  <ReasonsToUse title='Why bulk convert URLs to PDF?' reasons={REASON_TO_USE}>
+    <FreeToolNote
+      question='How can a bulk URL to PDF tool be free?'
+      spacing='roomy'
     >
-      {REASON_TO_USE.map(({ title, description }) => (
-        <UseCaseCard key={title}>
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 2, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </UseCaseCard>
-      ))}
-    </Box>
-    <Caption
-      css={theme({
-        pt: [4, 4, 5, 5],
-        px: [1, 1, 3, 3],
-        maxWidth: layout.large
-      })}
-    >
-      <Text css={theme({ fontSize: 3, color: 'black' })}>
-        How can a bulk URL to PDF tool be free?
-      </Text>
-      <Text
-        css={theme({ fontSize: 2, color: 'black80', lineHeight: 2, mt: 2 })}
-      >
-        This <b>batch PDF converter</b> is built on{' '}
-        <Link href='/pdf'>Microlink's PDF API</Link>, the same infrastructure
-        that processes millions of requests per week for paying customers. You
-        get the same speed, quality, and reliability at no cost for bulk
-        downloads.
-      </Text>
-    </Caption>
-  </Container>
+      This <b>batch PDF converter</b> is built on{' '}
+      <Link href='/pdf'>Microlink's PDF API</Link>, the same infrastructure that
+      processes millions of requests per week for paying customers. You get the
+      same speed, quality, and reliability at no cost for bulk downloads.
+    </FreeToolNote>
+  </ReasonsToUse>
 )
 
 const Banner = () => (
-  <Block
-    forwardedAs='section'
-    id='pricing'
-    flexDirection='column'
-    css={theme({
-      px: 4,
-      maxHeight: '800px',
-      py: SECTION_VERTICAL_SPACING,
-      width: '100%',
-      overflow: 'hidden',
-      backgroundImage: `radial-gradient(
-        circle at center right,
-        #850ba7 0%,
-        #850ba7 48%,
-        #a31b91 48%,
-        #a31b91 52%,
-        #c12a78 52%,
-        #c12a78 65%,
-        #df3a61 65%,
-        #df3a61 79%,
-        #fd494a 79%,
-        #fd494a 100%
-      )`,
-      borderTop: `${borders[1]} ${colors.white20}`,
-      borderBottom: `${borders[1]} ${colors.white20}`
-    })}
-    blockOne={
-      <Flex
-        css={{
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center'
-        }}
-      >
-        <Subhead css={theme({ color: 'white' })}>
-          PDF API{' '}
-          <span css={theme({ display: 'block', color: 'white60' })}>
-            for developers
-          </span>
-        </Subhead>
-      </Flex>
-    }
-    blockTwo={
-      <Flex
-        css={theme({
-          pt: [4, 4, 5, 5],
-          justifyContent: 'center',
-          alignItems: 'flex-start',
-          maxHeight: ['200px', '300px', '400px', '650px'],
-          overflow: 'hidden',
-          fontVariantNumeric: 'tabular-nums'
-        })}
-      >
-        <img
-          css={theme({
-            width: ['300px', '500px', '700px', '900px']
-          })}
-          src='/images/screenshot-tool-landing.png'
-          alt='Code snippet demonstrating how to bulk convert URLs to PDF using the Microlink Node.js API'
-        />
-      </Flex>
-    }
-  />
+  <ApiBanner title='PDF API'>
+    <Flex
+      css={theme({
+        pt: [4, 4, 5, 5],
+        justifyContent: 'center',
+        alignItems: 'flex-start',
+        maxHeight: ['200px', '300px', '400px', '650px'],
+        overflow: 'hidden',
+        fontVariantNumeric: 'tabular-nums'
+      })}
+    >
+      <ApiBannerImage alt='Code snippet demonstrating how to bulk convert URLs to PDF using the Microlink Node.js API' />
+    </Flex>
+  </ApiBanner>
 )
 
 const USE_CASES = [
