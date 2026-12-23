@@ -389,8 +389,6 @@ const PreviewDisplay = ({
   )
 }
 
-const getRecordingThumbnail = entry => entry.thumbnail || entry.previewImage
-
 const AnimatedScreenshotTool = () => {
   const { panel, requested, preview, history } =
     useCaptureTool(ANIMATED_CAPTURE)
@@ -398,13 +396,7 @@ const AnimatedScreenshotTool = () => {
 
   return (
     <ToolSection
-      history={
-        <ScreenshotHistory
-          {...history}
-          entityLabel='recording'
-          getThumbnailSrc={getRecordingThumbnail}
-        />
-      }
+      history={<ScreenshotHistory {...history} entityLabel='recording' />}
     >
       <AnimatedOptionsPanelOuter>
         <OptionsPanel {...panel} />
