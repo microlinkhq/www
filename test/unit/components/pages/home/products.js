@@ -54,6 +54,7 @@ const card = title => cards.find(node => titleOf(node) === title)
 const inside = (title, predicate) =>
   grid.all(node => ancestorsOf(node).includes(card(title)) && predicate(node))
 const withText = text => node => node.textContent === text
+const linkless = node => node.nodeName === 'SVG' && node.parentNode !== null
 
 describe('a product card', () => {
   test('keeps its text color on hover, so the preview keeps its own', () => {
@@ -67,6 +68,20 @@ describe('a product card', () => {
     expect(hoverIn('hover:hover')).toMatch(/border-color:[^;]+;box-shadow:/)
     expect(hoverIn('no-preference')).toBe('transform:translateY(-1px);')
     expect(grid.styleOf(card('PDF'), ':hover')).not.toContain('transform')
+  })
+
+  test('tints its arrow on hover, and nudges it when motion is allowed', () => {
+    const [arrow] = inside(
+      'PDF',
+      node => node.attributes['aria-hidden'] === 'true' && linkless(node)
+    )
+    const hoverIn = query =>
+      arrow.attributes.class
+        .split(' ')
+        .map(name => grid.mediaStyleOf(card('PDF'), query, `:hover .${name}`))
+        .join('')
+    expect(hoverIn('hover:hover')).toMatch(/(^|;)color:/)
+    expect(hoverIn('no-preference')).toBe('transform:translate(2px,-2px);')
   })
 
   test('has an icon, a title and one arrow', () => {

@@ -6,7 +6,22 @@ import themeSpec, { theme } from '../../../src/theme'
 import { SRC, walk } from '../../utils/jsx-source'
 import { read } from '../../utils/read-source'
 
-const KNOWN_LOST_COLORS = 15
+const KNOWN_LOST_COLORS = {
+  'src/components/elements/PdfViewer/PdfViewerToolbar.js': 1,
+  'src/components/pages/antibot/providers.js': 1,
+  'src/components/pages/editor/index.js': 1,
+  'src/components/pages/html-to-image/tool/source-pane.js': 1,
+  'src/components/pages/linkedin-post-inspector/result/checks.js': 1,
+  'src/components/pages/markdown/capabilities/split-pane.js': 2,
+  'src/components/pages/metadata/stack.js': 1,
+  'src/components/pages/pricing/shared.js': 1,
+  'src/components/patterns/BrowserToolbar/chrome.js': 1,
+  'src/components/patterns/CookieConsent/CookieConsent.js': 1,
+  'src/components/patterns/FeatureStory/landing/params-section.js': 1,
+  'src/components/patterns/Tools/LinkedInPostInspectorPreview.js': 1,
+  'src/components/patterns/Tools/ToolCards.js': 1,
+  'src/pages/benchmarks/screenshot-api.js': 1
+}
 
 const objectsPassedToTheme = node => {
   if (!node || typeof node !== 'object') return []
@@ -62,8 +77,14 @@ describe('theme bg auto-contrast', () => {
     expect(colorsLostUnder('components/pages/home')).toEqual([])
   })
 
-  test('no more components lose their color than the ones we know', () => {
+  test('no file loses more colors than the ones we know', () => {
     const lost = colorsLostUnder('.')
-    expect(lost.length, lost.join('\n')).toBeLessThanOrEqual(KNOWN_LOST_COLORS)
+    const fileOf = location => location.split(':')[0]
+    const lostIn = file => lost.filter(other => fileOf(other) === file).length
+    const overQuota = lost.filter(
+      location =>
+        lostIn(fileOf(location)) > (KNOWN_LOST_COLORS[fileOf(location)] ?? 0)
+    )
+    expect(overQuota).toEqual([])
   })
 })

@@ -63,6 +63,10 @@ describe('how we improved animated screenshots', () => {
     )
   })
 
+  test('uses no em dashes', () => {
+    expect(post).not.toContain('—')
+  })
+
   test('states the cost in the summary and in the body', () => {
     const threejs = getRequestRatio('three.js')
     const sauron = getRequestRatio('Sauron')

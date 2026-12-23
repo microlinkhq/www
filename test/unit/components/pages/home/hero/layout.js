@@ -59,6 +59,7 @@ describe('the hero opens on its message', () => {
     const glint = hero.find(named('H1')).childNodes.at(-1)
     expect(glint.textContent).toBe('use the web')
     expect(hero.styleOf(glint)).toMatch(/animation:\w+ [^;]*infinite/)
+    expect(hero.styleOf(glint)).toContain('background-clip:text')
     expect(hero.mediaStyleOf(glint, REDUCED_MOTION)).toContain('animation:none')
   })
 
