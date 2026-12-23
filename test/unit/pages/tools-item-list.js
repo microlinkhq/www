@@ -3,6 +3,7 @@ import { describe, expect, test, vi } from 'vitest'
 
 import { Head as FreeToolsHead } from '../../../src/pages/free-tools'
 import { Head as ToolsHead } from '../../../src/pages/tools'
+import { TOOLS } from '../../../src/components/patterns/Tools/toolCatalog'
 import { renderMarkup } from '../../utils/render-markup'
 
 vi.mock('components/patterns/Layout', () => ({
@@ -11,6 +12,8 @@ vi.mock('components/patterns/Layout', () => ({
 vi.mock('components/elements/Meta/Meta', () => ({
   default: ({ structured }) => <pre>{JSON.stringify(structured)}</pre>
 }))
+
+const CATALOG = TOOLS.flatMap(section => section.tools)
 
 const itemsOf = Head => {
   const json = renderMarkup(<Head />)
@@ -21,10 +24,14 @@ const itemsOf = Head => {
 }
 
 describe('tool lists for search engines', () => {
-  test('/tools names the tools a visitor can open', () => {
-    const urls = itemsOf(ToolsHead).map(item => item.url)
-    expect(urls).toContain('https://microlink.io/tools/website-screenshot')
-    expect(urls).toContain('https://microlink.io/tools/design-md')
+  test('/tools names every tool in the catalog', () => {
+    expect(itemsOf(ToolsHead).map(({ url, name }) => [url, name])).toEqual(
+      CATALOG.map(tool => [`https://microlink.io${tool.href}`, tool.title])
+    )
+  })
+
+  test('/free-tools lists the same tools', () => {
+    expect(itemsOf(FreeToolsHead)).toEqual(itemsOf(ToolsHead))
   })
 
   test('/free-tools numbers each tool once', () => {

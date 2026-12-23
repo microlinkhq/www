@@ -287,3 +287,12 @@ export const TOOLS = [
     ]
   }
 ]
+
+export const TOOL_LIST_ITEMS = TOOLS.flatMap(section => section.tools).map(
+  (tool, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    url: `https://microlink.io${tool.href}`,
+    name: tool.title
+  })
+)
