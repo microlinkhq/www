@@ -6,6 +6,12 @@ import CodeEditor from 'components/elements/CodeEditor/CodeEditor'
 
 import { theme } from 'theme'
 
+const STANDALONE_BOX = {
+  pt: [4, 4, 5, 5],
+  pb: [3, 3, 4, 4],
+  maxWidth: '480px'
+}
+
 export const QuickStart = ({
   label,
   labelColor = 'black50',
@@ -16,11 +22,9 @@ export const QuickStart = ({
   <Box
     id='install'
     css={theme({
-      pt: standalone ? [4, 4, 5, 5] : undefined,
-      pb: standalone ? [3, 3, 4, 4] : undefined,
       width: '100%',
-      maxWidth: standalone ? '480px' : undefined,
-      minWidth: 0
+      minWidth: 0,
+      ...(standalone && STANDALONE_BOX)
     })}
   >
     <Caps
