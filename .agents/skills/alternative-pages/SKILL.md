@@ -1,11 +1,11 @@
 ---
 name: alternative-pages
-description: Audit or change all 21 /alternative/* competitor pages together in microlink/www. Use when re-verifying competitor pricing, Microlink plan facts or benchmark claims, or when applying one design or copy change across every alternative page.
+description: Audit or change all /alternative/* competitor pages together in microlink/www. Use when re-verifying competitor pricing, Microlink plan facts or benchmark claims, or when applying one design or copy change across every alternative page.
 ---
 
 # Alternative pages
 
-The 21 pages under `/alternative/*` share one structure and one set of rules. Touch them as a set: the inventory, the guards and the visual check below cover all 21, not just the page you started from.
+The pages under `/alternative/*` share one structure and one set of rules. Touch them as a set: the inventory, the guards and the visual check below cover all of them, not just the page you started from.
 
 To create a new page or rework one page's angle, use `.cursor/skills/alternative-landing/SKILL.md` (research, anti-cannibalization, `references/page-anatomy.md`). This skill owns the rules every page shares; that one points back here for them.
 
@@ -18,13 +18,13 @@ To create a new page or rework one page's angle, use `.cursor/skills/alternative
 | Hero | `src/components/pages/<slug>/hero.js`, or the shared `ProductStory/alternative-hero.js`. A hero with its own demo wraps `ProductStory/alternative-demo-hero.js` and draws terminals and live links with `alternative-hero-demo.js` |
 | Extra sections (reference pages) | `src/components/pages/<slug>/*.js` (billing, credits, throughput, ownership, paths…) |
 | Shared sections | `src/components/patterns/ProductStory/`: `alternative-*.js`, `price-comparison.js`, `comparison.js`, `section.js`, `strengths.js`, `story-card.js` |
-| Speed section (7 benchmark pages) | `src/components/patterns/SpeedSection/` (`claims.js` holds the math) |
+| Speed section (benchmark pages) | `src/components/patterns/SpeedSection/` (`claims.js` holds the math) |
 | Tables | `src/components/elements/Table/Table.js` |
 
-Two families. Run `.agents/skills/alternative-pages/inventory.sh` to see which page is which, with its check date and pricing sources:
+Two families. Run `.agents/skills/alternative-pages/inventory.sh` for the current list of pages, with the family, check date and pricing sources of each one:
 
-- **price-card (13):** apiflash, cloudflare, context-dev, embedly, firecrawl, iframely, screenshotapi, screenshotlayer, screenshotmachine, screenshotone, thumio, url2png, urlbox. Competitor pricing lives in `PRICE_COMPARISON` in `shared.js`, dated by `CHECKED_AT` (rendered as "Price checked <Month Year>" and "Last verified").
-- **reference (8):** browserbase, clearbit, jina-reader, playwright, puppeteer, scraperapi, scrapingbee, serpapi. Pricing lives in per-page tables (`CREDITS`, `BILLING`, `THROUGHPUT`, …) and prose, dated by a written "Month Year".
+- **price-card:** competitor pricing lives in `PRICE_COMPARISON` in `shared.js`, dated by `CHECKED_AT` (rendered as "Price checked <Month Year>" and "Last verified").
+- **reference:** pricing lives in per-page tables (`CREDITS`, `BILLING`, `THROUGHPUT`, …) and prose, dated by a written "Month Year".
 
 ## Facts that are never typed by hand
 
@@ -82,7 +82,7 @@ Then `npm run test:unit` and `npm run test:integration`. `test/integration/skill
 
 ## Visual check
 
-Use the `verify` skill. For each of the 21 pages at 1440, 820 and 390 px: no document or table overflow, and spot the section you changed. A scan that walks text nodes and reports any non-black color outside 14px notes catches color regressions faster than screenshots.
+Use the `verify` skill. For each page in the inventory at 1440, 820 and 390 px: no document or table overflow, and spot the section you changed. A scan that walks text nodes and reports any non-black color outside 14px notes catches color regressions faster than screenshots.
 
 ## Gotchas
 
