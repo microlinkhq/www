@@ -7,21 +7,24 @@ const SCREENSHOTMACHINE = 'src/components/pages/screenshotmachine/shared.js'
 const SERPAPI = 'src/components/pages/serpapi/shared.js'
 
 const COMPETITOR_CLAIMS = {
-  'src/components/pages/docraptor/shared.js': ['99.99% uptime\\u00a0guarantee'],
+  'src/components/pages/docraptor/shared.js': [
+    'DocRaptor lists SOC\\u00a02, HIPAA and GDPR compliance and a 99.99% uptime\\u00a0guarantee'
+  ],
   [SCREENSHOTMACHINE]: [
-    "'99.99% uptime SLA'",
+    "'Cookies plus language and user\\u2011agent controls',\n      '99.99% uptime SLA'",
     'Screenshot\\u00a0Machine advertises 99.99% uptime'
   ],
   [SERPAPI]: [
     "serpapi: '99.95%'",
-    'ISO 27001 certification, a 99.95% uptime SLA'
+    'SerpApi publishes SOC 2 Type II, SOC 3 and ISO 27001 certification, a 99.95% uptime SLA'
   ],
   'src/content/blog/best-screenshot-apis.md': [
-    'the Pro plan includes a 99.99% uptime SLA'
+    'served from its 14-day cache are not billed, and the Pro plan includes a 99.99% uptime SLA'
   ]
 }
 const UPTIME_FIGURE =
-  /(?<![\d.])(?:9\d\.\d+(?!\d|\.\d|px)|(?:100|9\d)(?=%|\s?percent\b))/g
+  /(?<![\d.])(?:9\d\.\d+(?!\d|\.\d|px)|(?:100|\d{1,2}(?:\.\d+)?)(?=%|\s?percent\b))/g
+const ESCAPED_SPACE = /\\u00a0|&nbsp;/g
 const SLA_LITERAL = UPTIME_SLA.replace('.', '\\.')
 const TYPED_VALUE = new RegExp(
   `^\\s*${SLA_LITERAL}%?\\s*$|['"\`]${SLA_LITERAL}%?['"\`]|\\bvalue[=:]\\s*\\{?\\s*${SLA_LITERAL}`,
@@ -37,7 +40,7 @@ const withoutCompetitorClaims = (file, source) =>
   )
 
 const offFiguresOf = (file, source) => {
-  const own = withoutCompetitorClaims(file, source)
+  const own = withoutCompetitorClaims(file, source).replace(ESCAPED_SPACE, ' ')
   return Array.from(own.matchAll(UPTIME_FIGURE), ({ 0: figure, index }) => ({
     figure,
     context: own.slice(
@@ -74,6 +77,19 @@ test.each([
   ['a whole percentage', SERPAPI, 'Microlink has a 99% uptime SLA', '99'],
   ['a total promise', SERPAPI, 'Microlink: 100% uptime', '100'],
   ['a spelled out unit', SERPAPI, 'uptime of 99 percent', '99'],
+  ['a promise below ninety', SERPAPI, 'Microlink has an 85% uptime SLA', '85'],
+  [
+    'a word glued to an escaped space',
+    SERPAPI,
+    'Microlink commits to 99.99%\\u00a0uptime',
+    '99.99'
+  ],
+  [
+    'a competitor card fact moved onto a Microlink card',
+    SCREENSHOTMACHINE,
+    "'No rate limit on paid plans',\n      '99.99% uptime SLA'",
+    '99.99'
+  ],
   [
     'figures swapped between Microlink and a competitor',
     SCREENSHOTMACHINE,
