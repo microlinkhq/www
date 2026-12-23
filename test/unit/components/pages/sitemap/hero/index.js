@@ -148,6 +148,15 @@ describe('sitemap hero', () => {
     expect(requests).toHaveLength(1)
   })
 
+  test('fetches the shown site again while an error is on screen', async () => {
+    globalThis.__query.value = { state: 'ETIMEOUT' }
+    await mount()
+    await submit('example.com')
+    await settle(0, 'resolve', FOUND)
+    await submit('example.com')
+    expect(requests).toHaveLength(2)
+  })
+
   test('shows a failure and tries again', async () => {
     await mount()
     await submit('example.com')

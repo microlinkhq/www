@@ -203,15 +203,24 @@ describe.each(TOOLS)('$name', tool => {
     globalThis.__request.mockImplementation(
       () => new Promise(resolve => settle.push(resolve))
     )
+    seed([savedEntry('old')])
     await mount()
+    const row = () => page.byLabel(`Load ${tool.entity} of https://old.example`)
     await submit(URLS)
     expect(globalThis.__request).toHaveBeenCalledTimes(1)
+    expect(row().attributes.tabindex).toBe('-1')
     const next = await respond(tool.data)()
     await page.run(() => settle[0](next))
     expect(globalThis.__request).toHaveBeenCalledTimes(2)
     expect(page.text()).toContain(tool.requestTime)
     await page.run(() => settle[1](next))
     expect(page.text()).toContain(tool.done)
+    expect(row().attributes.tabindex).toBe('0')
+  })
+
+  test('shows no history before the first batch', async () => {
+    await mount()
+    expect(page.text()).not.toMatch(/Recent (screenshots|PDFs)/)
   })
 
   test('saves each result under its key with the exact stored shape', async () => {
@@ -414,6 +423,37 @@ describe('reopened entries', () => {
     await paint()
     expect(page.text()).not.toContain('HIT')
   })
+
+  test.each([
+    [
+      'screenshot',
+      BulkScreenshotPage,
+      'screenshot-history/bulk',
+      'screenshot',
+      'screenshot.png'
+    ],
+    ['PDF', BulkPdfPage, 'pdf-history/bulk', 'pdf', 'document.pdf']
+  ])(
+    'a %s saved without a usable address is still named in the ZIP',
+    async (entity, Page, historyKey, assetKey, filename) => {
+      vi.stubGlobal('__downloadZip', vi.fn())
+      const url = 'https://cdn.example/file'
+      seed(historyKey, [
+        {
+          id: 'a',
+          createdAt: Date.now(),
+          [assetKey]: { url },
+          settings: { url: 'nope' }
+        }
+      ])
+      page = await mountToolPage(Page)
+      await page.fire(page.byLabel(`Select ${entity} of nope`), 'onChange')
+      await page.click(page.button('ZIP'))
+      expect(globalThis.__downloadZip.mock.calls[0][1]).toEqual([
+        { url, filename }
+      ])
+    }
+  )
 
   test('a PDF brings back its options for the next batch', async () => {
     seed('pdf-history/bulk', [

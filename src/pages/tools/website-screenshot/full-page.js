@@ -1,5 +1,5 @@
 import { borders, colors, layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
-import React, { useCallback, useState } from 'react'
+import React, { useCallback } from 'react'
 import {
   Camera,
   Crosshair,
@@ -202,7 +202,6 @@ const FullPagePreviewOuter = styled(PreviewOuter)`
 
 const OptionsPanel = props => {
   const { options, setOptions } = props
-  const [viewportError, setViewportError] = useState('')
 
   const handleDeviceChange = useCallback(
     val => {
@@ -246,26 +245,16 @@ const OptionsPanel = props => {
                 inputMode='numeric'
                 example='1920'
                 value={options.customWidth}
-                onChange={e => {
+                onChange={e =>
                   setOptions(prev => ({
                     ...prev,
                     customWidth: e.target.value,
                     device: 'custom'
-                  }))
-                  if (viewportError) setViewportError('')
-                }}
+                  }))}
                 css={theme({ width: '100%', fontSize: 1 })}
               />
             </Box>
           </Flex>
-          {viewportError && (
-            <Text
-              role='alert'
-              css={theme({ color: 'fullscreen', fontSize: 0, pt: 1 })}
-            >
-              {viewportError}
-            </Text>
-          )}
         </Box>
       </PanelSection>
       <PanelSection>

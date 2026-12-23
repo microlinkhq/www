@@ -578,6 +578,14 @@ describe.each(TOOLS)('$name', tool => {
     await mount()
     await submit('https://example.com')
     expect(history()).toEqual([])
+    expect(page.text()).not.toContain(tool.failure)
+  })
+
+  test('retrying before any request asks for nothing', async () => {
+    vi.stubGlobal('__query', { state: 'ETIMEOUT' })
+    await mount()
+    await page.click(page.button('Try again'))
+    expect(globalThis.__request).not.toHaveBeenCalled()
   })
 
   test('refuses text that is not a URL until it is edited', async () => {
@@ -602,10 +610,93 @@ describe.each(TOOLS)('$name', tool => {
     await mount()
     await typeUrl('https://example.com')
     await page.press(page.byId(tool.field), 'a')
+    expect(globalThis.__request).not.toHaveBeenCalled()
     await page.press(page.byId(tool.field), 'Enter')
     await page.press(page.byId(tool.field), 'Enter')
     expect(globalThis.__request).toHaveBeenCalledTimes(1)
     await act(async () => pending.resolve(responseWith(tool.data)))
     expect(history()).toHaveLength(1)
+  })
+})
+
+describe('per tool limits and fallbacks', () => {
+  const [standard, , mobile, animated, pdf] = TOOLS
+  let page
+
+  const reopen = async (tool, settings) => {
+    storage.setItem(
+      tool.historyKey,
+      JSON.stringify([savedEntry(tool, 'old', settings)])
+    )
+    page = await mountToolPage(tool.Page)
+    await page.click(page.byLabel(`Load ${tool.entity} of https://old.example`))
+    await page.click(page.button('Generate'))
+  }
+  const requestedOptions = () => globalThis.__request.mock.calls[0]?.[1]
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'], now: NOW })
+    storage.clear()
+    vi.stubGlobal('__query', {})
+    vi.stubGlobal('__trackEvent', vi.fn())
+    vi.stubGlobal(
+      '__request',
+      vi.fn(async () => responseWith(pdf.data))
+    )
+  })
+
+  afterEach(async () => {
+    await page.unmount()
+    vi.unstubAllGlobals()
+    vi.useRealTimers()
+  })
+
+  test('a viewport of exactly 8000px of perimeter is requested', async () => {
+    await reopen(standard, {
+      ...standard.saved,
+      customWidth: '6000',
+      customHeight: '2000'
+    })
+    expect(requestedOptions().viewport).toEqual({ width: 6000, height: 2000 })
+  })
+
+  test('a bigger viewport is refused with its limit', async () => {
+    await reopen(standard, {
+      ...standard.saved,
+      customWidth: '6000',
+      customHeight: '2001'
+    })
+    expect(globalThis.__request).not.toHaveBeenCalled()
+    expect(page.text()).toContain('Please use 8000px or less.')
+  })
+
+  test('a recording shorter than the minimum is stretched to it', async () => {
+    await reopen(animated, { ...animated.saved, duration: '1' })
+    expect(requestedOptions().screenshot.animated.duration).toBe(2000)
+  })
+
+  test('a recording of an unknown device uses the desktop one', async () => {
+    await reopen(animated, { ...animated.saved, device: 'watch' })
+    expect(requestedOptions().device).toBe('Macbook Pro 13')
+  })
+
+  test('an unknown phone uses the default one', async () => {
+    await reopen(mobile, {
+      ...mobile.saved,
+      phoneId: 'gone',
+      landscape: false
+    })
+    expect(requestedOptions().viewport).toMatchObject({
+      width: 393,
+      height: 852
+    })
+  })
+
+  test('a PDF without a screenshot is saved without a thumbnail', async () => {
+    globalThis.__request.mockResolvedValueOnce(responseWith({ pdf: PDF }))
+    page = await mountToolPage(pdf.Page)
+    await page.type(page.byId(pdf.field), 'https://example.com')
+    await page.click(page.button('Generate'))
+    expect(storage.read(pdf.historyKey)).toMatchObject([{ thumbnail: null }])
   })
 })
