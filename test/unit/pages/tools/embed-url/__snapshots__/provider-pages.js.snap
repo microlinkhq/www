@@ -1,0 +1,680 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`head of the provider pages with their own social card > keeps the title, description and JSON-LD of facebook 1`] = `
+{
+  "description": "Free Facebook embed code generator. Paste any Facebook URL. Get a ready-to-paste embed for posts, videos, and pages. No signup, no API key.",
+  "noSuffix": true,
+  "robots": "index, follow",
+  "structured": [
+    {
+      "@context": "https://schema.org",
+      "@id": "https://microlink.io/tools/embed-url/facebook",
+      "@type": "SoftwareApplication",
+      "applicationCategory": [
+        "DeveloperApplication",
+        "UtilitiesApplication",
+      ],
+      "description": "Free Facebook embed code generator. Paste any Facebook URL and get a ready-to-paste embed for posts, videos, and pages.",
+      "image": "https://cdn.microlink.io/logo/banner.jpeg",
+      "keywords": [
+        "embed facebook post",
+        "facebook embed code",
+        "facebook embed code generator",
+        "embed facebook video",
+        "facebook post embed html",
+        "facebook embed generator",
+        "facebook iframe code",
+        "embed facebook on website",
+      ],
+      "name": "Facebook Embed Code Generator",
+      "offers": {
+        "@type": "Offer",
+        "description": "Free tier with KEYLESS requests per day",
+        "price": "0",
+        "priceCurrency": "USD",
+      },
+      "url": "https://microlink.io/tools/embed-url/facebook",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste any Facebook post URL into the tool and click Generate. You'll get a ready-to-paste embed HTML snippet. Copy it and add it to your HTML, blog, CMS, or MDX file.",
+          },
+          "name": "How do I embed a Facebook post on my website?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Paste any Facebook video URL and the tool will generate the correct embed code. The video player will include playback controls and fullscreen support.",
+          },
+          "name": "Can I embed Facebook videos?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Only public Facebook posts can be embedded. If a post is set to Friends Only or has restricted visibility, the embed will not load. The tool will fall back to a preview card when possible.",
+          },
+          "name": "Does the post need to be public?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. KEYLESS requests per day, no login, no credit card. Facebook embeds are resolved instantly from cache after the first request.",
+          },
+          "name": "Is this free?",
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io",
+          "name": "Home",
+          "position": 1,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools",
+          "name": "Tools",
+          "position": 2,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools/embed-url",
+          "name": "Embed URL",
+          "position": 3,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools/embed-url/facebook",
+          "name": "Facebook",
+          "position": 4,
+        },
+      ],
+    },
+  ],
+  "title": "Facebook Embed Code Generator: Embed Posts & Videos",
+}
+`;
+
+exports[`head of the provider pages with their own social card > keeps the title, description and JSON-LD of figma 1`] = `
+{
+  "description": "Free Figma embed code generator. Paste any Figma URL. Get a ready-to-paste iframe for designs, prototypes, and FigJam boards. No signup.",
+  "noSuffix": true,
+  "robots": "index, follow",
+  "structured": [
+    {
+      "@context": "https://schema.org",
+      "@id": "https://microlink.io/tools/embed-url/figma",
+      "@type": "SoftwareApplication",
+      "applicationCategory": [
+        "DeveloperApplication",
+        "UtilitiesApplication",
+      ],
+      "description": "Free Figma embed code generator. Paste any Figma URL and get a ready-to-paste iframe for designs, prototypes, and FigJam boards.",
+      "image": "https://cdn.microlink.io/logo/banner.jpeg",
+      "keywords": [
+        "embed figma",
+        "figma embed code",
+        "figma embed code generator",
+        "figma iframe embed",
+        "embed figma design",
+        "figma prototype embed",
+        "embed figma in website",
+        "figma embed html",
+      ],
+      "name": "Figma Embed Code Generator",
+      "offers": {
+        "@type": "Offer",
+        "description": "Free tier with KEYLESS requests per day",
+        "price": "0",
+        "priceCurrency": "USD",
+      },
+      "url": "https://microlink.io/tools/embed-url/figma",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste any Figma URL into the tool and click Generate. You'll get a ready-to-paste iframe HTML snippet. Copy it and add it to your HTML, blog, CMS, or MDX file.",
+          },
+          "name": "How do I embed a Figma design on my website?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Figma prototypes are fully interactive inside the iframe. Users can click through flows, navigate frames, and interact with the design just like in Figma.",
+          },
+          "name": "Does the prototype work in the embed?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Paste a FigJam URL and the tool generates the correct embed code. Viewers can see the board contents directly in the iframe.",
+          },
+          "name": "Can I embed FigJam boards?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. KEYLESS requests per day, no login, no credit card. Figma embeds are resolved instantly from cache after the first request.",
+          },
+          "name": "Is this free?",
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io",
+          "name": "Home",
+          "position": 1,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools",
+          "name": "Tools",
+          "position": 2,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools/embed-url",
+          "name": "Embed URL",
+          "position": 3,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools/embed-url/figma",
+          "name": "Figma",
+          "position": 4,
+        },
+      ],
+    },
+  ],
+  "title": "Figma Embed Code Generator: Embed Designs & Prototypes",
+}
+`;
+
+exports[`head of the provider pages with their own social card > keeps the title, description and JSON-LD of instagram 1`] = `
+{
+  "description": "Free Instagram embed code generator. Paste any Instagram URL. Get a ready-to-paste embed for posts, reels, and stories. No API setup, no signup.",
+  "noSuffix": true,
+  "robots": "index, follow",
+  "structured": [
+    {
+      "@context": "https://schema.org",
+      "@id": "https://microlink.io/tools/embed-url/instagram",
+      "@type": "SoftwareApplication",
+      "applicationCategory": [
+        "DeveloperApplication",
+        "UtilitiesApplication",
+      ],
+      "description": "Free Instagram embed code generator. Paste any Instagram URL and get a ready-to-paste embed for posts, reels, and stories.",
+      "image": "https://cdn.microlink.io/logo/banner.jpeg",
+      "keywords": [
+        "embed instagram post",
+        "instagram embed code",
+        "instagram embed code generator",
+        "embed instagram reel",
+        "instagram post embed html",
+        "embed instagram on website",
+        "instagram embed generator",
+        "instagram iframe code",
+      ],
+      "name": "Instagram Embed Code Generator",
+      "offers": {
+        "@type": "Offer",
+        "description": "Free tier with KEYLESS requests per day",
+        "price": "0",
+        "priceCurrency": "USD",
+      },
+      "url": "https://microlink.io/tools/embed-url/instagram",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste any Instagram post URL into the tool above and click Generate. You'll get a ready-to-paste HTML snippet with the real Instagram embed. Copy it and add it to your site.",
+          },
+          "name": "How do I embed an Instagram post on my website?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Paste any Instagram Reel URL and the tool generates the correct embed code. The reel plays inline with full Instagram controls.",
+          },
+          "name": "Can I embed Instagram Reels?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If the Instagram account is private or the post restricts embedding, the tool falls back to a rich preview card with the available metadata. You can customize the card before copying.",
+          },
+          "name": "Why does the embed show a preview card instead of the post?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. KEYLESS requests per day, no login, no credit card. Cached responses don't count against your limit.",
+          },
+          "name": "Is the Instagram embed generator free?",
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io",
+          "name": "Home",
+          "position": 1,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools",
+          "name": "Tools",
+          "position": 2,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools/embed-url",
+          "name": "Embed URL",
+          "position": 3,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools/embed-url/instagram",
+          "name": "Instagram",
+          "position": 4,
+        },
+      ],
+    },
+  ],
+  "title": "Instagram Embed Code Generator: Embed Posts & Reels",
+}
+`;
+
+exports[`head of the provider pages with their own social card > keeps the title, description and JSON-LD of tiktok 1`] = `
+{
+  "description": "Free TikTok embed code generator. Paste any TikTok URL and get the official player embed for videos and profiles, or call the same embed API from your code. No signup.",
+  "noSuffix": true,
+  "robots": "index, follow",
+  "structured": [
+    {
+      "@context": "https://schema.org",
+      "@id": "https://microlink.io/tools/embed-url/tiktok",
+      "@type": "SoftwareApplication",
+      "applicationCategory": [
+        "DeveloperApplication",
+        "UtilitiesApplication",
+      ],
+      "description": "Free TikTok embed code generator. Paste any TikTok URL and get a ready-to-paste embed for videos and profiles.",
+      "image": "https://cdn.microlink.io/logo/banner.jpeg",
+      "keywords": [
+        "embed tiktok video",
+        "tiktok embed code",
+        "tiktok embed code generator",
+        "tiktok embed html",
+        "embed tiktok on website",
+        "tiktok video embed generator",
+        "tiktok iframe code",
+        "tiktok embed for blog",
+      ],
+      "name": "TikTok Embed Code Generator",
+      "offers": {
+        "@type": "Offer",
+        "description": "Free tier with KEYLESS requests per day",
+        "price": "0",
+        "priceCurrency": "USD",
+      },
+      "url": "https://microlink.io/tools/embed-url/tiktok",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste any TikTok video URL into the tool above and click Generate. You'll get a ready-to-paste HTML snippet with the native TikTok player. Copy it and add it to your HTML, blog, CMS, or MDX file.",
+          },
+          "name": "How do I embed a TikTok video on my website?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Copy the generated embed code and paste it into a Custom HTML block in WordPress. The TikTok player will render directly in your post or page.",
+          },
+          "name": "Can I embed TikTok videos in WordPress?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, muted. The code is TikTok's own player iframe with autoplay and mute switched on, because browsers block autoplay with sound. Visitors tap the player to turn the sound on.",
+          },
+          "name": "Does the embed play automatically?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Video links return TikTok's Embed Player, a 325×578 iframe served from tiktok.com that needs no extra script. Profile links return TikTok's blockquote embed, which loads TikTok's embed.js to draw the profile.",
+          },
+          "name": "Is this the official TikTok embed?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. KEYLESS requests per day, no login, no credit card. TikTok embeds are resolved instantly from cache after the first request.",
+          },
+          "name": "Is the TikTok embed generator free?",
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io",
+          "name": "Home",
+          "position": 1,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools",
+          "name": "Tools",
+          "position": 2,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools/embed-url",
+          "name": "Embed URL",
+          "position": 3,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools/embed-url/tiktok",
+          "name": "TikTok",
+          "position": 4,
+        },
+      ],
+    },
+  ],
+  "title": "TikTok Embed Code Generator & API: Embed Any TikTok Video",
+}
+`;
+
+exports[`head of the provider pages with their own social card > keeps the title, description and JSON-LD of twitter-or-x 1`] = `
+{
+  "description": "Free Twitter embed code generator. Paste any tweet or X post URL. Get a ready-to-paste embed. Works with tweets, threads, and quoted posts. No signup.",
+  "noSuffix": true,
+  "robots": "index, follow",
+  "structured": [
+    {
+      "@context": "https://schema.org",
+      "@id": "https://microlink.io/tools/embed-url/twitter-or-x",
+      "@type": "SoftwareApplication",
+      "applicationCategory": [
+        "DeveloperApplication",
+        "UtilitiesApplication",
+      ],
+      "description": "Free Twitter embed code generator. Paste any tweet or X post URL and get a ready-to-paste embed or custom preview card.",
+      "image": "https://cdn.microlink.io/logo/banner.jpeg",
+      "keywords": [
+        "embed tweet",
+        "twitter embed code",
+        "twitter embed code generator",
+        "embed x post",
+        "tweet embed html",
+        "x post embed code",
+        "embed twitter post",
+        "twitter iframe code",
+      ],
+      "name": "Twitter Embed Code Generator",
+      "offers": {
+        "@type": "Offer",
+        "description": "Free tier with KEYLESS requests per day",
+        "price": "0",
+        "priceCurrency": "USD",
+      },
+      "url": "https://microlink.io/tools/embed-url/twitter-or-x",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste any tweet URL into the tool and click Generate. You'll get a ready-to-paste HTML snippet with the interactive tweet embed. Copy it and add it to your HTML, blog, CMS, or MDX file.",
+          },
+          "name": "How do I embed a tweet on my website?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The tool accepts both x.com and twitter.com URLs. You don't need to convert between the old and new domain. Paste either format and get the embed code.",
+          },
+          "name": "Does this work with X.com URLs?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Paste the URL of any tweet in a thread and the tool will generate the embed code. The embedded tweet links back to the full thread on Twitter/X.",
+          },
+          "name": "Can I embed a Twitter thread?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. KEYLESS requests per day, no login, no credit card. Tweet embeds are resolved instantly from cache after the first request.",
+          },
+          "name": "Is the Twitter embed generator free?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If the tweet has been deleted or the account is suspended, the tool falls back to a preview card with whatever metadata is still available. The embed will show a notice that the tweet is no longer available.",
+          },
+          "name": "What if the tweet is deleted?",
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io",
+          "name": "Home",
+          "position": 1,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools",
+          "name": "Tools",
+          "position": 2,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools/embed-url",
+          "name": "Embed URL",
+          "position": 3,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools/embed-url/twitter-or-x",
+          "name": "Twitter / X",
+          "position": 4,
+        },
+      ],
+    },
+  ],
+  "title": "Twitter Embed Code Generator: Embed Tweets & X Posts",
+}
+`;
+
+exports[`head of the provider pages with their own social card > keeps the title, description and JSON-LD of youtube 1`] = `
+{
+  "description": "Free YouTube embed code generator. Paste any YouTube URL. Get a ready-to-paste iframe or custom preview card. Works with videos, shorts, playlists, and live streams. No signup.",
+  "noSuffix": true,
+  "robots": "index, follow",
+  "structured": [
+    {
+      "@context": "https://schema.org",
+      "@id": "https://microlink.io/tools/embed-url/youtube",
+      "@type": "SoftwareApplication",
+      "applicationCategory": [
+        "DeveloperApplication",
+        "UtilitiesApplication",
+      ],
+      "description": "Free YouTube embed code generator. Paste any YouTube URL and get a ready-to-paste iframe player or custom preview card.",
+      "image": "https://cdn.microlink.io/logo/banner.jpeg",
+      "keywords": [
+        "embed youtube video",
+        "youtube embed code generator",
+        "youtube embed code",
+        "embed youtube video in website",
+        "youtube iframe code",
+        "youtube embed html",
+        "youtube player embed",
+      ],
+      "name": "YouTube Embed Code Generator",
+      "offers": {
+        "@type": "Offer",
+        "description": "Free tier with KEYLESS requests per day",
+        "price": "0",
+        "priceCurrency": "USD",
+      },
+      "url": "https://microlink.io/tools/embed-url/youtube",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste any YouTube URL into the tool above and click Generate. You'll get a ready-to-paste iframe HTML snippet. Copy it and add it to your HTML, blog, CMS, or MDX file.",
+          },
+          "name": "How do I embed a YouTube video on my website?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Paste any YouTube Shorts URL and the tool extracts the video ID and generates a vertical 9:16 player, capped at 360px wide so it does not fill a desktop column.",
+          },
+          "name": "Does this work with YouTube Shorts?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Give the iframe width: 100% and aspect-ratio: 16 / 9, and drop the fixed width and height attributes. The player then scales with its container on every screen. The code this tool generates is already responsive.",
+          },
+          "name": "How do I make a YouTube embed responsive?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Paste a playlist URL and the tool generates an embed player that loads the full playlist. Viewers can navigate between videos directly in the player.",
+          },
+          "name": "Can I embed a YouTube playlist?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. KEYLESS requests per day, no login, no credit card. YouTube embeds are resolved instantly from cache after the first request.",
+          },
+          "name": "Is the YouTube embed generator free?",
+        },
+        {
+          "@type": "Question",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If the video owner has disabled embedding, the tool falls back to a rich preview card showing the thumbnail, title, and channel. You can customize the card's style before copying.",
+          },
+          "name": "What if the video blocks embedding?",
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io",
+          "name": "Home",
+          "position": 1,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools",
+          "name": "Tools",
+          "position": 2,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools/embed-url",
+          "name": "Embed URL",
+          "position": 3,
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://microlink.io/tools/embed-url/youtube",
+          "name": "YouTube",
+          "position": 4,
+        },
+      ],
+    },
+  ],
+  "title": "YouTube Embed Code Generator: Embed Any YouTube Video",
+}
+`;

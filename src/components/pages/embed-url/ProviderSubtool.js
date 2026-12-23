@@ -16,6 +16,7 @@ import { withBrandLogosTree } from 'components/patterns/BrandName/tree'
 import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
+import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
 
 import {
   StepCard,
@@ -27,6 +28,10 @@ import { embedRobots } from './indexable'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const DEFAULT_HOW_IT_WORKS_ICONS = [Globe, Code, Clipboard]
+
+const howItWorksIcon = index => DEFAULT_HOW_IT_WORKS_ICONS[index] || Code
+
+const SOCIAL_BANNER = 'https://cdn.microlink.io/logo/banner.jpeg'
 
 const Hero = ({ title, subtitle }) => (
   <Flex
@@ -90,7 +95,7 @@ const HowItWorksSection = ({ heading, steps }) => (
       })}
     >
       {steps.map(({ title, description }, i) => {
-        const Icon = DEFAULT_HOW_IT_WORKS_ICONS[i] || Code
+        const Icon = howItWorksIcon(i)
         return (
           <StepCard key={title} css={theme({ px: 1, py: [3, 3, 4, 4] })}>
             <SectionIcon icon={Icon} />
@@ -110,7 +115,15 @@ const HowItWorksSection = ({ heading, steps }) => (
   </Container>
 )
 
-export const FaqSection = ({ questions }) => (
+const SubheadHowItWorksSection = ({ heading, steps }) => (
+  <HowItWorks
+    title={heading}
+    steps={steps.map((step, i) => ({ icon: howItWorksIcon(i), ...step }))}
+    variant='compact'
+  />
+)
+
+const FaqSection = ({ questions }) => (
   <Faq
     title='FAQ'
     css={theme({
@@ -131,14 +144,16 @@ export const FaqSection = ({ questions }) => (
 export const faqStructured = questions => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: questions.map(({ question, answer }) => ({
-    '@type': 'Question',
-    name: question,
-    acceptedAnswer: { '@type': 'Answer', text: answer }
-  }))
+  mainEntity: questions.map(
+    ({ question, answer, structuredAnswer = answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: structuredAnswer }
+    })
+  )
 })
 
-export const embedBreadcrumb = ({ name, slug }) => ({
+const embedBreadcrumb = ({ name, slug }) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
@@ -207,13 +222,15 @@ export const providerHead = ({
   metaTitle,
   metaDescription,
   keywords,
-  faq
+  faq,
+  generatedCard,
+  software
 }) => (
   <Meta
     title={metaTitle}
     noSuffix
     description={metaDescription}
-    image='https://cdn.microlink.io/logo/banner.jpeg'
+    image={generatedCard ? undefined : SOCIAL_BANNER}
     robots={embedRobots(slug)}
     structured={[
       {
@@ -223,7 +240,7 @@ export const providerHead = ({
         name: metaTitle.split(': ')[0],
         description: metaDescription,
         url: `https://microlink.io/tools/embed-url/${slug}`,
-        image: 'https://cdn.microlink.io/logo/banner.jpeg',
+        image: SOCIAL_BANNER,
         applicationCategory: ['DeveloperApplication', 'UtilitiesApplication'],
         keywords,
         offers: {
@@ -231,7 +248,8 @@ export const providerHead = ({
           price: '0',
           priceCurrency: 'USD',
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} requests per day`
-        }
+        },
+        ...software
       },
       faqStructured(faq),
       embedBreadcrumb({ name: name || metaTitle.split(': ')[0], slug })
@@ -248,49 +266,56 @@ export const ProviderSubtool = ({
   heroSubtitle,
   howItWorksHeading,
   howItWorksSteps,
+  subheadSteps,
   explanationHeading,
   reasons,
   features,
   faq,
   relatedLinks,
   children
-}) => (
-  <Layout>
-    <Hero title={heroTitle} subtitle={heroSubtitle} />
-    <EmbedTool initialUrl={exampleUrl} provider={slug} />
-    <HowItWorksSection heading={howItWorksHeading} steps={howItWorksSteps} />
-    <WhyChoose
-      heading={explanationHeading}
-      reasons={reasons}
-      accentColor={color}
-    />
-    <Features
-      css={theme({ px: 4, py: SECTION_VERTICAL_SPACING })}
-      title={
-        <Subhead css={{ width: '100%', textAlign: 'left' }}>
-          {name} Embed{' '}
-          <span
-            css={{
-              display: 'block',
-              color,
-              width: '100%',
-              textAlign: 'left'
-            }}
-          >
-            with one click.
-          </span>
-        </Subhead>
-      }
-      caption={
-        <>
-          Powered by the <Link href='/embed'>Microlink Embed API</Link>, the
-          same infrastructure handling embeds at scale.
-        </>
-      }
-      features={features}
-    />
-    {children}
-    <FaqSection questions={faq} />
-    <RelatedLinks links={relatedLinks} />
-  </Layout>
-)
+}) => {
+  const StepsSection = subheadSteps
+    ? SubheadHowItWorksSection
+    : HowItWorksSection
+
+  return (
+    <Layout>
+      <Hero title={heroTitle} subtitle={heroSubtitle} />
+      <EmbedTool initialUrl={exampleUrl} provider={slug} />
+      <StepsSection heading={howItWorksHeading} steps={howItWorksSteps} />
+      <WhyChoose
+        heading={explanationHeading}
+        reasons={reasons}
+        accentColor={color}
+      />
+      <Features
+        css={theme({ px: 4, py: SECTION_VERTICAL_SPACING })}
+        title={
+          <Subhead css={{ width: '100%', textAlign: 'left' }}>
+            {name} Embed{' '}
+            <span
+              css={{
+                display: 'block',
+                color,
+                width: '100%',
+                textAlign: 'left'
+              }}
+            >
+              with one click.
+            </span>
+          </Subhead>
+        }
+        caption={
+          <>
+            Powered by the <Link href='/embed'>Microlink Embed API</Link>, the
+            same infrastructure handling embeds at scale.
+          </>
+        }
+        features={features}
+      />
+      {children}
+      <FaqSection questions={faq} />
+      <RelatedLinks links={relatedLinks} />
+    </Layout>
+  )
+}
