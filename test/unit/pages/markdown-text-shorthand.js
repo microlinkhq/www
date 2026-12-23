@@ -55,7 +55,9 @@ describe('markdown and text query shorthands', () => {
     expect(SHARED_COPY_PATHS).toEqual(
       expect.arrayContaining([
         '../../../src/components/pages/markdown/lang/landing.js',
-        '../../../src/components/patterns/LangLandingPage/lang-landing.js'
+        '../../../src/components/patterns/LangLandingPage/lang-landing.js',
+        '../../../src/components/patterns/LangLandingPage/lang-structured.js',
+        '../../../src/components/patterns/LangLandingPage/free-key.js'
       ])
     )
   })

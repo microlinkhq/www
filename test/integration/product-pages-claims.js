@@ -134,9 +134,16 @@ test('no page repeats a product claim the API does not back', () => {
 })
 
 test('metadata images and logos are not described as CDN-hosted', () => {
-  const found = SOURCES.filter(({ file }) =>
+  const pages = SOURCES.filter(({ file }) =>
     file.startsWith(METADATA_LANGUAGE_PAGES)
-  ).flatMap(({ file, source }) =>
+  )
+  expect(pages.map(({ file }) => file)).toEqual(
+    expect.arrayContaining([
+      `${METADATA_LANGUAGE_PAGES}config/go.js`,
+      `${METADATA_LANGUAGE_PAGES}landing.js`
+    ])
+  )
+  const found = pages.flatMap(({ file, source }) =>
     CDN_HOSTED_ASSETS.test(source) ? [file] : []
   )
   expect(found).toEqual([])
