@@ -5,8 +5,8 @@ description: Create or improve use-case landing pages under src/pages/use-cases/
 
 # Use Case Landing Pages
 
-Build an individual use-case page at `src/pages/use-cases/<slug>.js` and register it so it
-shows up on the `/use-cases` listing.
+Build a use-case page under `src/pages/use-cases/` and register it so it shows up on the
+`/use-cases` listing.
 
 A use case is **not** a testimonial and **not** a competitor comparison. It is a practical,
 copy-pasteable recipe for getting more out of Microlink — usually **paired with another API**
@@ -29,40 +29,39 @@ The goal is a repo-native page that:
 - **Intent landing**: a data-driven page under a vertical hub
   (`/use-cases/website-screenshot/<intent>`) that solves one search intent with one
   Microlink product. Author those from `references/intent-landing.md`; they share the
-  registry, the hub grid and the `MoreUseCases` carousel with partner recipes.
+  registry, the hub grid and the `MoreUseCases` grid with partner recipes.
 
-## Architecture — read this first
+## Architecture: read this first
 
-Customer stories and use cases now share the `/use-cases` route and folder. A use case is still a
-recipe (no testimonial); a customer story is a testimonial-led page built with the separate
-`customer-story` skill. They render together on the one listing — a "Customer stories" grid
-followed by a "Use cases" grid. The old `/customers` URLs 301-redirect to `/use-cases`.
+Customer stories and use cases share the `/use-cases` route and folder. A use case is a
+recipe (no testimonial). A customer story is a testimonial-led page built with the separate
+`customer-story` skill. The old `/customers` URLs redirect to `/use-cases/customers`.
 
-- **Shared module:** `src/components/patterns/UseCaseStory/` is a barrel that re-exports the
+- **Shared module:** `src/components/patterns/UseCaseStory/` is a barrel. It re-exports the
   accent-agnostic primitives from `CustomerStory` (`Section`, `SectionInner`, `Caption`,
-  `Figure`, `FigureImage`, `DashedGridOverlay`, `Eyebrow`, `StoryTag`, `CtaSection`, `WhyCard`)
-  plus the use-case-only pieces (`ACCENT`, `USE_CASES`, `MoreUseCases`). **Import everything
-  from `components/patterns/UseCaseStory`. Never redefine these locally. Never edit the
-  `CustomerStory` files.**
-- **The listing is data-driven.** `src/pages/use-cases/index.js` renders the customer hero +
-  logo bar + "Customer stories" grid (from `CUSTOMERS`), then maps over the `USE_CASES` registry
-  for the "Use cases" grid. Adding a use case = appending one registry entry + creating one page
-  file. **You do not edit `index.js` per use case.**
-- **`MoreUseCases`** self-omits when there are fewer than 2 entries, so it renders nothing
-  until a second use case exists. That is expected.
+  `Figure`, `FigureImage`, `Eyebrow`, `StoryTag`, `WhyCard`), `DashedGridOverlay`, and the
+  use-case parts (`ACCENT`, `USE_CASES`, `MoreUseCases` and more). **Never redefine these
+  locally. Never edit the `CustomerStory` files.**
+- **The bottom CTA is `StoryCallToAction`** from `components/patterns/CallToAction/story`.
+- **The listing is data-driven.** `src/pages/use-cases/index.js` renders a customer hero and
+  logo bar (from `CUSTOMERS`), then `UseCaseGroups`: tabs for all use cases, customer
+  stories, each vertical, industries and partner recipes. Adding a use case = one registry
+  entry + one page file. **You do not edit `index.js`.**
+- **`MoreUseCases`** shows the `slugs` you pass, else same-vertical entries, else the first
+  six entries.
 
 ## Read First
 
 Before planning or editing, read in order:
 
-1. `src/components/patterns/UseCaseStory/index.js` — barrel exports (what you may import).
-2. `src/pages/use-cases/upscale-extracted-images.js` — the canonical reference page. Mirror it.
-3. `src/pages/use-cases/index.js` — the unified listing (customer-stories grid + use-cases grid) to see which `USE_CASES` fields the use-case grid consumes.
-4. `.cursor/skills/use-case-landing/references/page-template.md` — the page template with `{{TOKEN}}` placeholders.
-5. `.cursor/skills/use-case-landing/references/module-and-registry.md` — the `UseCaseStory` module map + the `USE_CASES` registry shape.
-6. `.cursor/skills/use-case-landing/references/partner-api-verification.md` — how to verify a partner API before writing any code block.
-7. `.cursor/skills/use-case-landing/references/intent-landing.md` — the data-driven intent landings (registry per vertical, content schema, tests).
-7. `AGENTS.md` — repo conventions (`theme({...})`, import style).
+1. `src/components/patterns/UseCaseStory/index.js`: barrel exports.
+2. `src/pages/use-cases/upscale-extracted-images.js`: the reference partner recipe. Mirror it.
+3. `src/components/patterns/UseCaseStory/use-cases.js`: the registry and its helpers.
+4. `.cursor/skills/use-case-landing/references/page-template.md`: the page template with `{{TOKEN}}` placeholders.
+5. `.cursor/skills/use-case-landing/references/module-and-registry.md`: the module map and the registry shape.
+6. `.cursor/skills/use-case-landing/references/partner-api-verification.md`: how to verify a partner API before writing any code block.
+7. `.cursor/skills/use-case-landing/references/intent-landing.md`: the data-driven intent landings.
+8. `AGENTS.md`: repo conventions.
 
 ## Naming — topic, not brand
 
@@ -81,10 +80,9 @@ Compute the slug from the topic, then verify no collision in `src/pages/use-case
 
 Non-negotiable:
 
-- Buttons follow `AGENTS.md` › Buttons: no variant for normal actions, `variant='featured'` for the single conversion CTA, `ArrowLink` for a secondary action, plain uppercase labels with no `Caps` and no icon. `test/integration/button-usage.js` enforces it.
+- Buttons follow `AGENTS.md` › Buttons. `StoryCallToAction` renders the only button. Use `ArrowLink` for every other action. `test/integration/button-usage.js` enforces it.
 - **Accent is always blue.** Import `ACCENT` from the module; never define it locally, never pass
-  a different accent. `CtaSection` hardcodes `colors.link` for its background, so a different
-  accent would look broken.
+  a different accent.
 - **No testimonial, no quote, no person.** Use cases are recipes, not endorsements. There is no
   `Testimonial` on these pages.
 - **Code blocks, not a flow diagram.** Replace the customer-story `FlowDiagram` with
@@ -124,16 +122,16 @@ WhatItDoes  (FigureImage screenshot, Eyebrow "What it does", h2, paragraphs WITH
 WhyItWorks  (Eyebrow "Why it works", h2, lead paragraph, then 3× WhyCard each followed by a prose UseCaseItem — box/text/box/text/box/text)
 HowItWorks  (Eyebrow "How it works", h2, intro, Figure with 1–2 CodeBlock components)
 LearnMore   (Eyebrow "Learn more", h2 "Docs and resources", ResourceLink list: Microlink links first, partner links after)
-CtaSection  (shared; headlinePrefix, headlineAccent, body, href to a Microlink product, label)
+StoryCallToAction (shared; cta, headlinePrefix, headlineAccent, body, href to a Microlink product, label)
 MoreUseCases (shared; accent + currentSlug === this page's slug)
 ```
 
-There is **no** `ThanksSection` (that is customer-story only). The individual page hero is
-left-aligned (logo + name). The **listing** hero is centered text — do not confuse the two.
+There is **no** `CustomerThanks` (that is customer-story only). The individual page hero is
+left-aligned (logo + name).
 
 ## CTA routing
 
-The hero CTA, the bottom `CtaSection`, and the first "Learn more" link should point at the
+The hero CTA, the `StoryCallToAction` link, and the first "Learn more" link should point at the
 Microlink product the use case actually uses:
 
 - extracts the page's image / metadata → `/metadata`
@@ -144,40 +142,32 @@ Microlink product the use case actually uses:
 The Magnific reference page uses `/metadata` because it extracts the main image. Pick the
 product that matches the recipe and confirm with the user.
 
-## USE_CASES registry
+## Registry
 
-Append one entry to `src/components/patterns/UseCaseStory/use-cases.js`:
+A partner recipe is one entry in `PARTNER_RECIPES` in
+`src/components/patterns/UseCaseStory/use-cases.js`:
 
 ```js
 {
   slug: '<topic-slug>',                 // NOT the brand. Matches the page filename.
-  name: 'Microlink + <Partner>',        // combo name shown in cards + page hero
-  partner: '<Partner>',                 // partner tool name, shown in the (hidden) logo bar
-  partnerUrl: 'https://<partner>.com',  // optional, handy reference
+  name: 'Microlink + <Partner>',        // combo name shown in cards
+  cta: '<card link label>',             // unique across all use cases and industries
+  partner: '<Partner>',
+  partnerUrl: 'https://<partner>.com',
   blurb: '<one sentence, what the dev gets>',
   icon: '/images/use-cases/<partner>.svg',
-  category: '<Microlink product> + <partner capability>'  // e.g. 'Metadata + AI Upscaling'
+  category: '<Microlink product> + <partner capability>'
 }
 ```
 
-Fields consumed today: the use-cases grid uses `slug, name, blurb, icon, category`;
-`MoreUseCases` uses `slug, name, blurb, icon`. `partner`/`partnerUrl` are reference-only now —
-the partner brand still appears in the page content (combo name, logo, inline link), but the
-"Pairs well with…" logo bar that rendered `partner` was removed during unification.
+A partner recipe has no `vertical`. Intent landings live in
+`registry/<vertical>.js` instead (see `references/intent-landing.md`). The cards read
+`name`, `blurb` and `cta`.
 
-## Listing layout
-
-The unified listing leads with the customer-story hero and the "Trusted by innovative companies"
-logo bar (both driven by `CUSTOMERS`), then the "Customer stories" grid, then the "Use cases"
-grid (driven by `USE_CASES`). The old use-case-only "Pairs well with the tools you already use"
-logo bar and its `SHOW_LOGO_BAR` flag were removed during unification — there is no logo bar to
-toggle anymore. Appending a `USE_CASES` entry surfaces it in the use-cases grid automatically.
-
-## Footer & nav
+## Footer and nav
 
 `/use-cases` is already linked from the footer's **Resources** column and the top-nav
-**Resources** menu (one-time, global). The old "Customers" footer link was removed in the
-unification. Individual use-case pages do **not** get their own footer or nav entries.
+**Resources** menu. Use-case pages do **not** get their own footer or nav entries.
 
 ## Workflow
 
@@ -194,20 +184,21 @@ Ask one question at a time, like the customer-story skill:
 5. **Content** — hero copy, "What it does" (with the inline partner link + an honest *when it
    makes sense / when it doesn't* angle woven through "Why it works"), the 1–2 code blocks, and
    the "Learn more" links.
-6. **Registry** — append the entry to `use-cases.js`.
+6. **Registry** — append the entry to `PARTNER_RECIPES` in `use-cases.js`.
 7. **Summary** — show every value and wait for explicit confirmation before writing.
 8. **Write** — generate the page from `references/page-template.md`, replacing all `{{TOKENS}}`.
 
 ## Verification
 
-1. `npx standard src/pages/use-cases/<slug>.js src/components/patterns/UseCaseStory/use-cases.js` — fix until clean.
-2. Grep for `{{` — no placeholders left.
-3. `node --check` the code snippets (write them to a temp `.mjs`) — confirm valid JS.
-4. Confirm the section order matches the canonical list.
-5. Confirm `MoreUseCases currentSlug` equals the page slug, and the registry slug matches the filename.
-6. Confirm the partner logo file exists at `static/images/use-cases/<partner>.svg` and the
+1. `npx standard src/pages/use-cases/<slug>.js src/components/patterns/UseCaseStory/use-cases.js`: fix until clean.
+2. `npx vitest --no-watch --project integration use-cases typography-overrides button-usage em-dash-copy no-titleize`.
+3. Grep for `{{` — no placeholders left.
+4. `node --check` the code snippets (write them to a temp `.mjs`) — confirm valid JS.
+5. Confirm the section order matches the canonical list.
+6. Confirm `MoreUseCases currentSlug` equals the page slug, and the registry slug matches the filename.
+7. Confirm the partner logo file exists at `static/images/use-cases/<partner>.svg` and the
    screenshot exists with matching `width`/`height`.
-7. Confirm the slug/route/component name/`Head` title contain **no** partner brand.
+8. Confirm the slug/route/component name/`Head` title contain **no** partner brand.
 
 ## Lint style notes
 

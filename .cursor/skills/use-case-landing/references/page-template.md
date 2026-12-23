@@ -23,13 +23,16 @@ import styled from 'styled-components'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Meta from 'components/elements/Meta/Meta'
+import Heading from 'components/elements/Heading'
+import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import CodeEditor from 'components/elements/CodeEditor/CodeEditor'
 
 import ArrowLink from 'components/patterns/ArrowLink'
+import { StoryCallToAction } from 'components/patterns/CallToAction/story'
+import { useCaseSignupCta } from 'components/patterns/UseCaseStory/use-cases'
 import {
   ACCENT,
-  CtaSection,
   DashedGridOverlay,
   Eyebrow,
   Figure,
@@ -40,8 +43,6 @@ import {
   WhyCard
 } from 'components/patterns/UseCaseStory'
 import Layout from 'components/patterns/Layout'
-
-import { cdnUrl } from 'helpers/cdn-url'
 
 /* ─── Inline link to the partner ─────────────────────────────────────────── */
 
@@ -115,21 +116,12 @@ const Hero = () => (
           Microlink + {{PARTNER}}
         </Text>
       </Flex>
-      <Text
-        as='h1'
-        css={theme({
-          color: 'black',
-          fontWeight: 'bold',
-          fontSize: ['32px', '40px', '52px', '60px'],
-          textAlign: 'left',
-          letterSpacing: '-0.01em',
-          lineHeight: 0,
-          m: 0,
-          scrollMarginTop: 4
-        })}
+      <Heading
+        variant={null}
+        css={theme({ textAlign: 'left', scrollMarginTop: 4 })}
       >
         {{H1}}
-      </Text>
+      </Heading>
       <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
         {{HERO_INTRO}}
       </Text>
@@ -168,9 +160,9 @@ const WhatItDoes = () => (
       <Eyebrow accent={ACCENT} css={theme({ pb: 3, display: 'block' })}>
         What it does
       </Eyebrow>
-      <Text as='h2' css={theme({ pb: [3, 3, 4, 4] })}>
+      <Subhead css={theme({ pb: [3, 3, 4, 4], textAlign: 'left' })}>
         {{WHAT_H2}}
-      </Text>
+      </Subhead>
       <Text as='p' css={theme({ pb: 4 })}>
         {{WHAT_P1_BEFORE_LINK}}{' '}
         <InlineLink href='{{PARTNER_URL}}' target='_blank' rel='noopener'>
@@ -198,7 +190,7 @@ const WhyItWorks = () => (
         <Eyebrow accent={ACCENT} css={theme({ pb: 2, display: 'block' })}>
           Why it works
         </Eyebrow>
-        <Text as='h2'>{{WHY_H2}}</Text>
+        <Subhead css={theme({ textAlign: 'left' })}>{{WHY_H2}}</Subhead>
         <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
           {{WHY_LEAD}}
         </Text>
@@ -250,7 +242,7 @@ const HowItWorks = () => (
       <Eyebrow accent={ACCENT} css={theme({ pb: 2, display: 'block' })}>
         How it works
       </Eyebrow>
-      <Text as='h2'>{{HOW_H2}}</Text>
+      <Subhead css={theme({ textAlign: 'left' })}>{{HOW_H2}}</Subhead>
       <Text as='p' css={theme({ pt: [3, 3, 4, 4] })}>
         {{HOW_INTRO}}
       </Text>
@@ -292,13 +284,15 @@ const LearnMore = () => (
       <Eyebrow accent={ACCENT} css={theme({ pb: 2, display: 'block' })}>
         Learn more
       </Eyebrow>
-      <Text as='h2' css={theme({ pb: [3, 3, 4, 4] })}>
+      <Subhead css={theme({ pb: [3, 3, 4, 4], textAlign: 'left' })}>
         Docs and resources
-      </Text>
+      </Subhead>
       <Flex css={theme({ flexDirection: 'column', gap: 3 })}>
         {/* Microlink links first (internal, stay in-tab) */}
         <ResourceLink href='{{MICROLINK_PRODUCT_HREF}}'>{{MICROLINK_PRODUCT_LABEL}}</ResourceLink>
-        <ResourceLink href='/docs'>Microlink docs</ResourceLink>
+        <ResourceLink href='/docs/api/getting-started/overview'>
+          Microlink docs
+        </ResourceLink>
         {/* Partner links after (external, open in new tab) */}
         <ResourceLink href='{{PARTNER_API_URL}}'>{{PARTNER}} API</ResourceLink>
         <ResourceLink href='{{PARTNER_DOCS_URL}}'>{{PARTNER}} docs</ResourceLink>
@@ -316,8 +310,8 @@ const {{COMPONENT}} = () => (
       <WhyItWorks />
       <HowItWorks />
       <LearnMore />
-      <CtaSection
-        accent={ACCENT}
+      <StoryCallToAction
+        cta={useCaseSignupCta('{{SLUG}}')}
         headlinePrefix='{{CTA_PREFIX}}'
         headlineAccent='{{CTA_ACCENT}}'
         body='{{CTA_BODY}}'
@@ -335,7 +329,6 @@ export const Head = () => (
   <Meta
     title='{{HEAD_TITLE}}'
     description='{{HEAD_DESCRIPTION}}'
-    image={cdnUrl('banner/screenshot.jpeg')}
     schemaType='WebPage'
   />
 )
@@ -345,6 +338,8 @@ export default {{COMPONENT}}
 
 ## Copy guidance
 
+- **The heading of the bottom CTA ends with `?`.** `StoryCallToAction` adds it, so write `{{CTA_PREFIX}} {{CTA_ACCENT}}` as a question. The sign-up button is added for you.
+- **No `image` in `Head`.** The share card is generated at build time.
 - **Hero CTA label ≠ bottom CTA label.** Both route to `{{MICROLINK_PRODUCT_HREF}}` but read differently.
 - **`Head` title is topic-based, no brand suffix** — `Meta` appends ` — Microlink` automatically.
 - **Why it works = box/text/box/text/box/text.** Each `WhyCard` (box) is followed by a prose

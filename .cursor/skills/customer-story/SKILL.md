@@ -7,71 +7,43 @@ description: Scaffold a customer story page under src/pages/use-cases/customers/
 
 Build a customer page at `src/pages/use-cases/customers/<slug>.js` (route `/use-cases/customers/<slug>`).
 
-> **Unified route.** Customer stories live under `src/pages/use-cases/customers/`, next to the
-> use-case recipes in `src/pages/use-cases/`. Customer pages still use the **CustomerStory**
-> module (testimonial, flow diagram, thanks section) — this skill — while use-case recipes use
-> the **UseCaseStory** module (see the `use-case-landing` skill). On the shared `/use-cases`
-> listing, "Customer stories" is the first (default) tab, followed by one tab per product. The
-> full list lives on the `/use-cases/customers` hub. The old `/customers`, `/customers/<slug>`
-> and `/use-cases/<slug>` URLs redirect to the new ones via `vercel.json`; build links with
-> `customerPath(slug)` from `customers.js`, never by hand.
+> Customer stories live under `src/pages/use-cases/customers/`. They use the
+> **CustomerStory** parts (testimonial, flow diagram, thanks section). Use-case recipes use
+> the **UseCaseStory** module (see the `use-case-landing` skill). `/use-cases` shows a
+> "Customer stories" tab after the "All" tab, and `/use-cases/customers` lists them all. Build
+> links with `customerPath(slug)` from `customers.js`, never by hand.
 
 ## Read first
 
-1. `src/components/patterns/CustomerStory/index.js` — barrel exports.
-2. `src/pages/use-cases/customers/luckynote.js` — reference page. Mirror its structure.
-3. `.cursor/skills/customer-story/references/template.md` — template with `{{TOKEN}}` placeholders.
-4. `.cursor/skills/customer-story/references/cta-routing.md` — use-case → CTA href mapping.
+1. `src/pages/use-cases/customers/handinger.js`: the page to copy.
+2. `.cursor/skills/customer-story/references/template.md`: what to change in the copy.
+3. `.cursor/skills/customer-story/references/cta-routing.md`: use case to CTA href.
 
-## Shared module
+## Shared parts
 
-All primitives live in `src/components/patterns/CustomerStory/`. Import by name. Never re-declare locally.
+All of them live in `src/components/patterns/CustomerStory/`. Import each one from its own
+file, as `handinger.js` does. Never redefine them in a page.
 
-| Export | Notes |
-|---|---|
-| `ACCENT` | Shared accent object (`text: 'link'`). Imported, never defined locally. |
-| `CUSTOMERS` | Registry of all customer metadata (slug, name, blurb, icon, quote, author, role, avatar, initials). |
-| `Section`, `SectionInner`, `Caption`, `Figure`, `FigureImage` | Layout primitives. |
-| `DashedGridOverlay` | Decorative background. |
-| `Eyebrow` | Accent-aware label. Pass `accent={ACCENT}`. |
-| `Testimonial` | Props: `accent`, `quote`, `author`, `role`, `company`, `initials`, optional `avatar`, `maxWidth`. |
-| `MoreCustomers` | Filters out `currentSlug`. Self-omits when < 2 siblings. |
-| `CtaSection` | CTA panel. Uses `colors.link` for background tint internally. Props: `accent`, `headlinePrefix`, `headlineAccent`, `body`, `href`, `label`, optional `mt`. |
-| `WhyCard` | Props: `accent`, `number`, `kicker`, `title`, `body`. |
-| `FlowDiagram` | Props: `accent`, `nodes` array (`{ label, sub, active? }`). |
+| Import | From | Props and notes |
+|---|---|---|
+| `ACCENT`, `getCustomer` | `customers` | `ACCENT` is the only accent. `getCustomer(slug)` returns the registry entry. |
+| `CustomerLanding` | `CustomerLanding` | `customer`, `callToAction`, `thanks`, `children`. Renders the layout, the grid background, the bottom CTA and `MoreCustomers`. |
+| `CustomerHero` | `CustomerHero` | `customer`, `title` (the `h1`), `href`, `linkLabel`, `children` (intro). Shows the logo and name. |
+| `CustomerAbout` | `CustomerAbout` | `customer`, `website`, `image` (`src`, `alt`, `width`, `height`, `maxWidth`), `title`, `quote`, `children`. Optional `quoteMaxWidth`, `eyebrowSpacing`, `visitSpacing`. Renders the image, the site link and the testimonial. |
+| `CustomerUsage` | `CustomerUsage` | `title`, `children`. Optional `spacing`. |
+| `FlowDiagram` | `FlowDiagram` | `accent`, `nodes` (`{ label, sub, active }`). |
+| `Figure`, `FigureImage` | `primitives` | Screenshots inside `CustomerUsage`. |
+| `CustomerReasons` | `CustomerReasons` | `title`, `reasons` (`{ kicker, title, body }`), `children` (lead). Optional `spacing`. |
+| `CustomerThanks` | `CustomerThanks` | `customer`, `website`, `logo` (`src`, `width`, `height`, optional `displayHeight`), `purpose`. Optional `textStyle`. |
+
+`callToAction` takes `headlinePrefix`, `headlineAccent`, `body`, `href` and `label`. The
+heading reads `<headlinePrefix> <headlineAccent>?`, so write it as a question. The primary
+button is the sign-up button and is added for you. `href` and `label` render as a link under it.
 
 ## Typography
 
-- Paragraphs: `<Text as='p'>` — uses `Text` defaults (fontSize: [1,1,2,2], lineHeight: 3).
-- Section headings: `<Text as='h2'>` — same base component.
-- No `BodyText`, no `SubheadBase`. Just `Text` with the appropriate `as` prop.
-
-## Hero structure
-
-The hero shows logo + company name (not a "Customer story" tag):
-
-```jsx
-<Flex css={theme({ alignItems: 'center', gap: 2, pb: [3, 3, 4, 4] })}>
-  <img src='/images/clients/{{ICON}}' alt='' width='40' height='40'
-    css={theme({ display: 'block', borderRadius: 2, width: '40px', height: '40px' })}
-    style={{ objectFit: 'cover' }} decoding='async' />
-  <Text css={theme({ color: 'black', fontSize: 2, fontWeight: 'bold', lineHeight: 1 })}>
-    {{CUSTOMER_NAME}}
-  </Text>
-</Flex>
-```
-
-## Section order
-
-```
-Hero (logo + name, h1, intro paragraph, ArrowLink CTA)
-AboutCustomer (Eyebrow, h2, paragraphs, external link, Testimonial)
-HowTheyUseIt (Eyebrow, h2, paragraphs, FlowDiagram or image)
-WhyMicrolink (Eyebrow, h2, lead paragraph, 3× WhyCard)
-CtaSection (shared)
-MoreCustomers (shared)
-ThanksSection (logo + acknowledgement)
-```
+- The `h1` and section titles come from the shared parts. Do not restyle their size.
+- Paragraphs: `<Text as='p'>` with no size override.
 
 ## CUSTOMERS registry
 
@@ -92,7 +64,17 @@ When adding a customer, append to `src/components/patterns/CustomerStory/custome
 }
 ```
 
-The unified `/use-cases` listing (`src/pages/use-cases/index.js`) is data-driven over
+`icon` must be a PNG or SVG file. The share card embeds it, and
+`test/integration/use-cases/og-image.js` checks it.
+
+Also add this redirect to `vercel.json`. `test/integration/use-cases/registry.js` requires
+one for every customer:
+
+```json
+{ "source": "/use-cases/<slug>", "destination": "/use-cases/customers/<slug>" }
+```
+
+The `/use-cases` listing (`src/pages/use-cases/index.js`) is data-driven over
 `CUSTOMERS` — the rotating hero, the "Trusted by innovative companies" logo bar, the
 "Customer stories" tab and the `/use-cases/customers` hub all map over it. Appending here is
 enough; **you do not edit `index.js` per customer.** The cards link to
@@ -100,37 +82,35 @@ enough; **you do not edit `index.js` per customer.** The cards link to
 
 ## Hard rules
 
-- Buttons follow `AGENTS.md` › Buttons, using the default variant only: `featured` is the pink accent this skill reserves for feature pages. Plain uppercase labels, no `Caps`, no icon; `test/integration/button-usage.js` enforces it.
+- Buttons follow `AGENTS.md` › Buttons. The shared parts render the only button.
 - Never invent customer claims, metrics, or features. If the website doesn't say it, ask.
-- Never use `pink`/`secondary`/`pinky`/`pinkest` accent — reserved for feature pages.
-- External links to customer sites: use `<Text as='a' target='_blank' rel='noopener'>`, NOT the repo `Link` component (which adds `noreferrer`, killing SEO backlink value).
-- Hero CTA label format: `See how to integrate <product>`. Must differ from bottom CTA label.
-- `<h1>` must include `scrollMarginTop: 4`.
-- Head title format: `<name>: <use case>` (no brand suffix — `Meta` appends ` — Microlink`).
-- Head image must be absolute URL: `cdnUrl('banner/screenshot.jpeg')`.
+- Never use `pink`/`secondary`/`pinky`/`pinkest` accent. It is reserved for feature pages.
+- No em dash in page copy.
+- External links to customer sites: use `<Text as='a' target='_blank' rel='noopener'>`, NOT the repo `Link` component (it adds `noreferrer`, which removes the backlink value). `CustomerAbout` and `CustomerThanks` already do this.
+- Hero `linkLabel` format: `See how to integrate <product>`. It must differ from `callToAction.label`.
+- Head title format: `<name>: <use case>`. No brand suffix, `Meta` appends ` — Microlink`.
+- Head has no `image` prop. The share card is generated at build time.
 - Never run prettier. Lint with `npx standard src/pages/use-cases/customers/<slug>.js`.
 
 ## Workflow
 
 Ask one question at a time:
 
-1. **Customer name** — compute slug, verify no collision in `src/pages/use-cases/customers/` or with a use-case route (`test/integration/use-cases/registry.js` enforces it).
-2. **Website URL** — WebFetch homepage + key pages. Build factual notes.
-3. **How they use Microlink** — which products, where in stack. Feeds How/Why sections + CTA routing.
-4. **Testimonial** — real quote (author + role + avatar), placeholder, or none.
-5. **Screenshots** — primary screenshot, diagram style (flow/image/placeholder), optional hero image.
-6. **Customer logo** — SVG for ThanksSection, or text-only fallback.
-7. **CTA routing** — infer from use case per `references/cta-routing.md`. Propose and confirm.
-8. **Registry** — append entry to `customers.js`.
-9. **Summary** — show all values, wait for explicit confirmation before writing.
+1. **Customer name**: compute the slug, check it does not collide with a file in `src/pages/use-cases/customers/` or with a use-case route.
+2. **Website URL**: WebFetch the homepage and key pages. Build factual notes.
+3. **How they use Microlink**: which products, where in the stack. Feeds the usage and reasons sections and CTA routing.
+4. **Testimonial**: a real quote with author, role and avatar. `CustomerAbout` always renders it, so do not publish without one.
+5. **Screenshots**: one hero image for `CustomerAbout` (required), and an optional one for `CustomerUsage`.
+6. **Customer logo**: a file in `static/images/clients/` for `CustomerThanks`.
+7. **CTA routing**: infer from the use case per `references/cta-routing.md`. Propose and confirm.
+8. **Summary**: show all values, wait for explicit confirmation before writing.
+9. **Write**: the page, the `customers.js` entry and the `vercel.json` redirect.
 
 ## Verification
 
-1. `npx standard src/pages/use-cases/customers/<slug>.js` — fix until clean.
-2. Grep for `{{` — no placeholders remaining.
-3. Verify section order matches canonical list.
-4. Verify Hero CTA ≠ Bottom CTA label.
-5. Verify entry added to `customers.js`.
+1. `npx standard src/pages/use-cases/customers/<slug>.js`: fix until clean.
+2. `npx vitest --no-watch --project integration use-cases typography-overrides button-usage em-dash-copy no-titleize`.
+3. Check that no Handinger text or asset is left in the new page.
 
 ## Updating existing pages
 
