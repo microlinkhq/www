@@ -2,7 +2,15 @@ import { createRequire } from 'node:module'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  describe,
+  expect,
+  test,
+  vi
+} from 'vitest'
 
 const require = createRequire(import.meta.url)
 
@@ -294,33 +302,53 @@ describe.each(['production', 'preview'])(
   }
 )
 
-describe('page markdown files when the pages cannot be queried', () => {
+describe('page markdown files of a broken build', () => {
   let root
+  let panics
 
-  afterAll(() => {
-    vi.restoreAllMocks()
-    delete require.cache[require.resolve(GATSBY_NODE)]
-    fs.rmSync(root, { recursive: true, force: true })
-  })
-
-  test('fails the build and writes no index', async () => {
+  const build = async graphql => {
     root = fs.mkdtempSync(path.join(os.tmpdir(), 'page-markdown-'))
     writeFixture(root, 'public/sitemap-index.xml', SITEMAP_INDEX)
     writeFixture(root, 'public/sitemap-0.xml', SITEMAP_CHUNK)
-    const panics = []
+    panics = []
     vi.spyOn(process, 'cwd').mockReturnValue(root)
     delete require.cache[require.resolve(GATSBY_NODE)]
 
     await require(GATSBY_NODE).onPostBuild({
-      graphql: async () => ({ errors: ['broken'] }),
+      graphql,
       reporter: {
         info: () => {},
         warn: () => {},
         panicOnBuild: message => panics.push(message)
       }
     })
+  }
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+    delete require.cache[require.resolve(GATSBY_NODE)]
+    fs.rmSync(root, { recursive: true, force: true })
+  })
+
+  test('writes no index when the pages cannot be queried', async () => {
+    await build(async () => ({ errors: ['broken'] }))
 
     expect(panics).toContain('Error while generating page markdown files')
     expect(fs.existsSync(path.join(root, 'public', 'llms.txt'))).toBe(false)
+  })
+
+  test('names the home page when it has no content', async () => {
+    await build(async query =>
+      query.includes('allAuthorsYaml')
+        ? { errors: [] }
+        : {
+            data: {
+              allSitePage: { nodes: [{ path: '/' }] },
+              allMdx: { edges: [] }
+            }
+          }
+    )
+
+    expect(panics).toContain('No content to convert to markdown for /')
   })
 })
