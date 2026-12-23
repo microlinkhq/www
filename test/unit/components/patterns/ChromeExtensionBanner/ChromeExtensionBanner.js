@@ -6,9 +6,24 @@ import ChromeExtensionBanner, {
   ScreenshotExtensionBanner,
   SharingDebuggerExtensionBanner
 } from '../../../../../src/components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
-import { renderMarkup } from '../../../../utils/render-markup'
+import { textOf, renderMarkup } from '../../../../utils/render-markup'
 
-vi.mock('helpers/gtag', () => ({ trackEvent: () => {} }))
+const { clicks, trackEvent } = vi.hoisted(() => ({
+  clicks: [],
+  trackEvent: vi.fn()
+}))
+
+vi.mock('helpers/gtag', () => ({ trackEvent }))
+vi.mock('components/elements/Button/Button', () => ({
+  Button: ({ href, target, rel, onClick, children }) => {
+    clicks.push(onClick)
+    return (
+      <a data-install href={href} target={target} rel={rel}>
+        {children}
+      </a>
+    )
+  }
+}))
 
 const EM_DASH = '—'
 
@@ -27,5 +42,67 @@ describe('Chrome extension banners', () => {
       expect(markup.length).toBeGreaterThan(0)
       expect(markup).not.toContain(EM_DASH)
     }
+  )
+})
+
+const STORE = 'https://chromewebstore.google.com/detail'
+
+const INSTALLS = [
+  [
+    'ChromeExtensionBanner',
+    `${STORE}/microlink-website-to-pdf/ljffiabcijcclcicihhjmoibjjnlkdon`,
+    '/extensions/chrome/website-pdf',
+    'pdf extension install'
+  ],
+  [
+    'ChromeExtensionBannerCompact',
+    `${STORE}/microlink-website-to-pdf/ljffiabcijcclcicihhjmoibjjnlkdon`,
+    '/extensions/chrome/website-pdf',
+    'pdf extension install'
+  ],
+  [
+    'ScreenshotExtensionBanner',
+    `${STORE}/microlink-web-page-screen/lcoeiekhoinlbhknghmmjfoaklkfpjhc`,
+    '/extensions/chrome/website-screenshot',
+    'screenshot extension install'
+  ],
+  [
+    'SharingDebuggerExtensionBanner',
+    `${STORE}/microlink-sharing-debugge/dbdnofdiilddkpnplkfififcmiincnln`,
+    '/extensions/chrome/sharing-debugger',
+    'sharing debugger extension install'
+  ]
+]
+
+test.each(INSTALLS)(
+  '%s installs its own extension and links to its page',
+  (name, storeUrl, landingPath, eventName) => {
+    clicks.length = 0
+    const Banner = BANNERS[name]
+    const markup = renderMarkup(<Banner />)
+
+    expect(markup).toContain(
+      `<a data-install="true" href="${storeUrl}" target="_blank" rel="nofollow noopener noreferrer">`
+    )
+    expect(markup).toContain(`href="${landingPath}"`)
+    clicks[0]()
+    expect(trackEvent).toHaveBeenLastCalledWith(eventName)
+  }
+)
+
+test.each([
+  ['ChromeExtensionBanner', '/pdf', 'conversions'],
+  ['ScreenshotExtensionBanner', '/screenshot', 'screenshots'],
+  ['SharingDebuggerExtensionBanner', '/metadata', 'checks']
+])('%s sells its own API', (name, apiPath, unit) => {
+  const Banner = BANNERS[name]
+  const markup = renderMarkup(<Banner />)
+
+  expect(markup).toContain(`href="${apiPath}#pricing"`)
+  expect(textOf(markup)).toMatch(
+    new RegExp(`\\d+ ${unit}/day included\\. Need serious volume\\?`)
+  )
+  expect(textOf(markup)).toMatch(
+    new RegExp(`Upgrade for up to [\\d,]+ ${unit} per month`)
   )
 })

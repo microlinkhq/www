@@ -1,7 +1,7 @@
 import React from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
-import { SCREENSHOT_EXTENSION_URL } from '../../../../../src/components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
+import { SCREENSHOT_EXTENSION } from '../../../../../src/components/patterns/ExtensionStory/store-listings'
 import FullPagePage, {
   Head
 } from '../../../../../src/pages/tools/website-screenshot/full-page'
@@ -83,7 +83,7 @@ describe('full page screenshot tool', () => {
   test('FAQ links to the Chrome Web Store without passing ranking', () => {
     const storeLinks = [
       ...faqSection(pageMarkup()).matchAll(/<a [^>]*>/g)
-    ].filter(([tag]) => tag.includes(SCREENSHOT_EXTENSION_URL))
+    ].filter(([tag]) => tag.includes(SCREENSHOT_EXTENSION.storeUrl))
     expect(storeLinks).toHaveLength(1)
     expect(storeLinks[0][0]).toMatch(/rel="[^"]*\bnofollow\b/)
   })

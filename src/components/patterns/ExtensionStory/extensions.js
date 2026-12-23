@@ -2,19 +2,15 @@ import { Camera, FileText, Share2 } from 'lucide-react'
 import { Chrome } from 'components/icons/Chrome'
 
 import {
-  PDF_EXTENSION_URL,
-  PDF_LANDING_PATH,
-  SCREENSHOT_EXTENSION_URL,
-  SCREENSHOT_LANDING_PATH,
-  SHARING_DEBUGGER_EXTENSION_URL,
-  SHARING_DEBUGGER_LANDING_PATH
-} from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
-
-import {
   PdfExtensionMockup,
   ScreenshotExtensionMockup,
   SharingDebuggerExtensionMockup
 } from './mockups'
+import {
+  PDF_EXTENSION,
+  SCREENSHOT_EXTENSION,
+  SHARING_DEBUGGER_EXTENSION
+} from './store-listings'
 
 // Violet ties the extension pages to the install-button gradient
 // used by ChromeExtensionBanner (#ec4899 → #8b5cf6).
@@ -39,6 +35,7 @@ export const PLATFORMS = [
 
 export const EXTENSIONS = [
   {
+    ...SCREENSHOT_EXTENSION,
     slug: 'chrome/website-screenshot',
     platform: 'chrome',
     name: 'Web Page Screenshots',
@@ -60,14 +57,10 @@ export const EXTENSIONS = [
       '24-hour capture history'
     ],
     mockup: ScreenshotExtensionMockup,
-    href: SCREENSHOT_LANDING_PATH,
-    storeUrl: SCREENSHOT_EXTENSION_URL,
-    apiHref: '/screenshot',
-    glow: 'pink2',
-    unit: 'screenshots',
-    eventName: 'screenshot extension install'
+    glow: 'pink2'
   },
   {
+    ...PDF_EXTENSION,
     slug: 'chrome/website-pdf',
     platform: 'chrome',
     name: 'Website to PDF',
@@ -84,14 +77,10 @@ export const EXTENSIONS = [
       '24-hour PDF history'
     ],
     mockup: PdfExtensionMockup,
-    href: PDF_LANDING_PATH,
-    storeUrl: PDF_EXTENSION_URL,
-    apiHref: '/pdf',
-    glow: 'violet2',
-    unit: 'conversions',
-    eventName: 'pdf extension install'
+    glow: 'violet2'
   },
   {
+    ...SHARING_DEBUGGER_EXTENSION,
     slug: 'chrome/sharing-debugger',
     platform: 'chrome',
     name: 'Sharing Debugger',
@@ -113,12 +102,7 @@ export const EXTENSIONS = [
       'LLM fix prompt included'
     ],
     mockup: SharingDebuggerExtensionMockup,
-    href: SHARING_DEBUGGER_LANDING_PATH,
-    storeUrl: SHARING_DEBUGGER_EXTENSION_URL,
-    apiHref: '/metadata',
-    glow: 'grape2',
-    unit: 'checks',
-    eventName: 'sharing debugger extension install'
+    glow: 'grape2'
   }
 ]
 
