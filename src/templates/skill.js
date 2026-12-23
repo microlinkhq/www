@@ -20,7 +20,6 @@ import {
 import { splitSummary } from 'helpers/split-summary'
 import { getSkillPageDescription } from 'helpers/skill-page-description'
 import { INSTALL_COMMAND } from 'helpers/install-command'
-import { toDate } from 'helpers/to-date'
 
 const SITE_URL = 'https://microlink.io'
 
@@ -32,6 +31,12 @@ const getDomainLabel = value => {
   } catch (_) {
     return value
   }
+}
+
+const toIsoDate = value => {
+  if (!value) return undefined
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString()
 }
 
 const getInstallCommand = value =>
@@ -51,8 +56,8 @@ export const Head = ({ pageContext }) => {
     baseDescription,
     title
   })
-  const publishedDate = toDate(frontmatter.date || lastEdited)?.toISOString()
-  const modifiedDate = toDate(lastEdited)?.toISOString() || publishedDate
+  const publishedDate = toIsoDate(frontmatter.date || lastEdited)
+  const modifiedDate = toIsoDate(lastEdited) || publishedDate
   const installTarget = skillSlug || title
   const installCommand = getInstallCommand(installTarget)
   const pageUrl = skillSlug
