@@ -1,4 +1,5 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../helpers/free-tier'
+import { ENTRY_VOLUME, STARTING_PRICE_EUR } from '../../../../helpers/pro-plans'
 
 export const CONTENT = {
   slug: 'search-api/keyword-research',
@@ -116,7 +117,7 @@ export const CONTENT = {
     },
     {
       question: 'How many requests does autocomplete keyword research use?',
-      answer: `One per query. A seed plus 26 letter variants is 27 requests, and each web search for questions is one more. A free API key covers ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, Search included; [Pro plans](/pricing) from €39/month for 46,000 requests.`
+      answer: `One per query. A seed plus 26 letter variants is 27 requests, and each web search for questions is one more. A free API key covers ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, Search included; [Pro plans](/pricing) from ${STARTING_PRICE_EUR}/month for ${ENTRY_VOLUME} requests.`
     },
     {
       question: 'Is this Google Suggest API an official Google product?',

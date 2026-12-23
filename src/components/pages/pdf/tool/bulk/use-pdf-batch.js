@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-import { useBatch } from 'components/pages/screenshot/tool/bulk-tool/use-batch'
+import { useBatch } from 'components/patterns/Tools/bulk/use-batch'
 
 export const usePdfBatch = () => {
   const batch = useBatch()

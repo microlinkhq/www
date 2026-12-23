@@ -1,6 +1,6 @@
 import Box from 'components/elements/Box'
 import Text from 'components/elements/Text'
-import { PRODUCTS } from 'components/pages/home/catalog'
+import { PRODUCTS } from 'data/products'
 import { PANEL_HEIGHT } from 'components/pages/home/output'
 import { REDUCED_MOTION_MEDIA } from 'helpers/reduced-motion'
 import { timings, theme, colors, gradient } from 'theme'

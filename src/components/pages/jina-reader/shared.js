@@ -4,13 +4,19 @@ import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 
 import { GradientText } from 'components/patterns/ProductStory/section'
+import { alternativeStructured } from 'components/patterns/ProductStory/structured'
 import {
   FREE_PLAN_CONCURRENT_REQUESTS,
   FREE_PLAN_REQUESTS_PER_DAY,
   KEYLESS_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
-
-const PAGE_URL = 'https://microlink.io/alternative/jina-reader'
+import {
+  ENTRY_VOLUME,
+  RATE_USD,
+  STARTING_PRICE_USD,
+  TOP_PRICE_USD,
+  TOP_VOLUME
+} from 'helpers/pro-plans'
 
 const JINA_READER = 'https://jina.ai/reader'
 const JINA_READER_REPO = 'https://github.com/jina-ai/reader'
@@ -142,7 +148,7 @@ export const COMPARISON = {
       href: '/pricing',
       microlink: '1 request',
       jina: 'Output tokens',
-      note: 'Microlink is $1.07 per 1,000 requests on every self-serve Pro plan, from $49 for 46,000 to $450 for 420,000. Reader charges for the tokens in the response, so the same page costs more when it is longer, and its jina-ocr-v1 option costs 40× more tokens.'
+      note: `Microlink is ${RATE_USD} per 1,000 requests on every self-serve Pro plan, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} to ${TOP_PRICE_USD} for ${TOP_VOLUME}. Reader charges for the tokens in the response, so the same page costs more when it is longer, and its jina-ocr-v1 option costs 40× more tokens.`
     },
     {
       feature: 'Formats in one response',
@@ -337,13 +343,12 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink charge by tokens?',
-    text: 'No. Microlink bills one request per API call, at $1.07 per 1,000 requests on every self-serve Pro plan, from $49 for 46,000 to $450 for 420,000. A 200-word page and a 20,000-word page cost the same one request, and a cache hit costs nothing at all. Reader bills the tokens its response contains, so page length decides the invoice.',
+    text: `No. Microlink bills one request per API call, at ${RATE_USD} per 1,000 requests on every self-serve Pro plan, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} to ${TOP_PRICE_USD} for ${TOP_VOLUME}. A 200-word page and a 20,000-word page cost the same one request, and a cache hit costs nothing at all. Reader bills the tokens its response contains, so page length decides the invoice.`,
     answer: (
       <div>
-        No. Microlink bills one request per API call, at $1.07 per 1,000
-        requests on every self-serve <Link href='/pricing'>Pro plan</Link>, from
-        $49 for 46,000 to $450 for 420,000. A 200-word page and a 20,000-word
-        page cost the same one request, and a{' '}
+        {`No. Microlink bills one request per API call, at ${RATE_USD} per 1,000 requests on every self-serve `}
+        <Link href='/pricing'>Pro plan</Link>
+        {`, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} to ${TOP_PRICE_USD} for ${TOP_VOLUME}. A 200-word page and a 20,000-word page cost the same one request, and a`}{' '}
         <Link href='/features/ttl'>cache hit</Link> costs nothing at all. Reader
         bills the tokens its response contains, so page length decides the
         invoice.
@@ -409,50 +414,27 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: META.title,
-    description: META.description,
-    url: PAGE_URL,
-    about: {
-      '@type': 'Thing',
-      name: 'Jina Reader',
-      sameAs: JINA_READER
-    },
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      keywords: [
-        'jina reader alternative',
-        'r.jina.ai alternative',
-        'url to markdown api',
-        'markdown api for llm'
-      ],
-      applicationCategory: ['DeveloperApplication', 'WebAPI'],
-      url: 'https://microlink.io/markdown',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR',
-        url: 'https://microlink.io/pricing'
-      }
-    }
+export const STRUCTURED = alternativeStructured({
+  slug: 'jina-reader',
+  name: META.title,
+  description: META.description,
+  currency: 'EUR',
+  about: {
+    '@type': 'Thing',
+    name: 'Jina Reader',
+    sameAs: JINA_READER
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ_ITEMS.map(({ question, text }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text
-      }
-    }))
-  }
-]
+  webApi: {
+    path: '/markdown',
+    keywords: [
+      'jina reader alternative',
+      'r.jina.ai alternative',
+      'url to markdown api',
+      'markdown api for llm'
+    ]
+  },
+  faqItems: FAQ_ITEMS
+})
 
 export const TRADEMARKS =
   'Jina, Jina AI and Jina Reader are trademarks of their respective owners. Microlink is not affiliated with or endorsed by them. Competitor details come from their public pages and may have changed since they were checked.'

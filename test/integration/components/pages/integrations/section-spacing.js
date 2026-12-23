@@ -13,6 +13,7 @@ const SECTION_FILES = [
   'clients',
   'faq',
   'hero',
+  'section',
   'tasks'
 ]
 const HAND_TUNED_SECTION_PADDING = /\b(py|pb): (?!SECTION_VERTICAL_SPACING\b)/

@@ -51,3 +51,12 @@ export const perThousand = (price, volume) =>
 
 export const pricePerThousand = (plan, currency) =>
   (plan.monthlyPrice[currency] / (plan.reqsPerMonthTotal / 1000)).toFixed(2)
+
+export const TOP_PLAN = PLANS[PLANS.length - 1]
+
+export const STARTING_PRICE_EUR = `€${DEFAULT_PLAN.monthlyPrice.EUR}`
+export const STARTING_PRICE_USD = `$${DEFAULT_PLAN.monthlyPrice.USD}`
+export const TOP_PRICE_USD = `$${TOP_PLAN.monthlyPrice.USD}`
+export const RATE_USD = `$${pricePerThousand(DEFAULT_PLAN, 'USD')}`
+export const ENTRY_VOLUME = DEFAULT_PLAN.reqsPerMonth
+export const TOP_VOLUME = TOP_PLAN.reqsPerMonth

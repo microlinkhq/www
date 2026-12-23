@@ -4,6 +4,7 @@ import {
   DEFAULT_PLAN,
   INDIA_PLAN,
   PLANS,
+  TOP_PLAN,
   entryPlanFor
 } from '../../../src/helpers/pro-plans'
 
@@ -38,4 +39,12 @@ describe('entryPlanFor', () => {
       )
     }
   )
+})
+
+describe('TOP_PLAN', () => {
+  test('is the listed plan with the most requests', () => {
+    expect(TOP_PLAN.reqsPerMonthTotal).toBe(
+      Math.max(...PLANS.map(plan => plan.reqsPerMonthTotal))
+    )
+  })
 })

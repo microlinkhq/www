@@ -3,14 +3,21 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 
-import { GradientText } from 'components/patterns/ProductStory'
+import {
+  GradientText,
+  alternativeStructured
+} from 'components/patterns/ProductStory'
 import {
   FREE_PLAN_CONCURRENT_REQUESTS,
   FREE_PLAN_REQUESTS_PER_DAY,
   KEYLESS_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
-
-const PAGE_URL = 'https://microlink.io/alternative/scraperapi'
+import {
+  ENTRY_VOLUME,
+  RATE_USD,
+  STARTING_PRICE_USD,
+  TOP_VOLUME
+} from 'helpers/pro-plans'
 
 const SCRAPERAPI_PRICING = 'https://www.scraperapi.com/pricing/'
 const SCRAPERAPI_CREDITS =
@@ -110,7 +117,7 @@ export const CREDITS = {
     {
       config: 'Microlink, any of the above',
       credits: '1 request',
-      pages: '46,000 pages'
+      pages: `${ENTRY_VOLUME} pages`
     }
   ],
   footnote: (
@@ -118,17 +125,12 @@ export const CREDITS = {
       Credit costs are ScraperAPI&#39;s own, published in{' '}
       <Link href={SCRAPERAPI_CREDITS}>credits and requests costs</Link>; the $49
       Hobby plan and its 100,000 credits come from their{' '}
-      <Link href={SCRAPERAPI_PRICING}>pricing page</Link>, which runs on to
-      21,500,000 credits at $1,975. The third column is that arithmetic, rounded
-      down. The Microlink row is the $49 Pro plan on{' '}
-      <Link href='/pricing'>pricing</Link>: 46,000 requests, $1.07 per 1,000 on
-      every tier, and a <Link href='/features/ttl'>cache hit</Link> not counted
-      at all. Read the crossover plainly: while a ScraperAPI request stays under
-      2.17 credits it buys more pages than Microlink does for the same $49. At 5
-      credits, and at every published step above that, Microlink buys more.
-      Ultra premium is paid plans only, and ScraperAPI bills successful
-      requests, 404s included, plus any request the client cancels before 70
-      seconds.
+      <Link href={SCRAPERAPI_PRICING}>pricing page</Link>
+      {`, which runs on to 21,500,000 credits at $1,975. The third column is that arithmetic, rounded down. The Microlink row is the ${STARTING_PRICE_USD} Pro plan on`}{' '}
+      <Link href='/pricing'>pricing</Link>
+      {`: ${ENTRY_VOLUME} requests, ${RATE_USD} per 1,000 on every tier, and a`}{' '}
+      <Link href='/features/ttl'>cache hit</Link>
+      {` not counted at all. Read the crossover plainly: while a ScraperAPI request stays under 2.17 credits it buys more pages than Microlink does for the same ${STARTING_PRICE_USD}. At 5 credits, and at every published step above that, Microlink buys more. Ultra premium is paid plans only, and ScraperAPI bills successful requests, 404s included, plus any request the client cancels before 70 seconds.`}
     </>
   )
 }
@@ -303,13 +305,11 @@ export const HONESTY = {
     },
     {
       title: 'Static HTML at the lowest price',
-      description:
-        'A flat request with no flags is 1 credit, so the $49 plan works out at $0.49 per 1,000 pages against $1.07 on Microlink. If the targets are static, nothing needs a browser and metadata is not the point, ScraperAPI is cheaper per page.'
+      description: `A flat request with no flags is 1 credit, so the $49 plan works out at $0.49 per 1,000 pages against ${RATE_USD} on Microlink. If the targets are static, nothing needs a browser and metadata is not the point, ScraperAPI is cheaper per page.`
     },
     {
       title: 'Volume past the self-serve ceiling',
-      description:
-        'Published plans run to 21,500,000 credits a month at $1,975, with Enterprise above that. Microlink self-serve Pro tops out at 420,000 requests a month, so anything larger is a conversation rather than a checkout.'
+      description: `Published plans run to 21,500,000 credits a month at $1,975, with Enterprise above that. Microlink self-serve Pro tops out at ${TOP_VOLUME} requests a month, so anything larger is a conversation rather than a checkout.`
     }
   ]
 }
@@ -437,36 +437,11 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: META.title,
-    description: META.description,
-    url: PAGE_URL,
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebAPI'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR',
-        url: 'https://microlink.io/pricing'
-      }
-    }
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ_ITEMS.map(({ question, text }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text
-      }
-    }))
-  }
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'scraperapi',
+  name: META.title,
+  description: META.description,
+  currency: 'EUR',
+  webApi: {},
+  faqItems: FAQ_ITEMS
+})

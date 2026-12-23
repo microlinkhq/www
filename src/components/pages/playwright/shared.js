@@ -4,13 +4,19 @@ import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 
 import { GradientText } from 'components/patterns/ProductStory/section'
+import { alternativeStructured } from 'components/patterns/ProductStory/structured'
 import {
   FREE_PLAN_CONCURRENT_REQUESTS,
   FREE_PLAN_REQUESTS_PER_DAY,
   KEYLESS_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
-
-const PAGE_URL = 'https://microlink.io/alternative/playwright'
+import {
+  ENTRY_VOLUME,
+  RATE_USD,
+  STARTING_PRICE_USD,
+  TOP_PRICE_USD,
+  TOP_VOLUME
+} from 'helpers/pro-plans'
 
 export const PLAYWRIGHT = 'https://playwright.dev'
 export const PLAYWRIGHT_REPO = 'https://github.com/microsoft/playwright'
@@ -161,7 +167,7 @@ export const COMPARISON = {
       href: '/pricing',
       microlink: '1 request',
       playwright: 'Your servers',
-      note: 'Microlink is $1.07 per 1,000 requests on every self-serve Pro plan, from $49 for 46,000 to $450 for 420,000. Playwright is free and open source; the cost is the compute, memory and time to keep it running.'
+      note: `Microlink is ${RATE_USD} per 1,000 requests on every self-serve Pro plan, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} to ${TOP_PRICE_USD} for ${TOP_VOLUME}. Playwright is free and open source; the cost is the compute, memory and time to keep it running.`
     },
     {
       feature: 'Screenshot',
@@ -327,8 +333,7 @@ export const HONESTY = {
     },
     {
       title: 'Millions of captures on a flat curve',
-      description:
-        'At $1.07 per 1,000 requests, the API bill grows with every capture. A machine you already own and keep busy around the clock can undercut that per screenshot, as long as the hours spent on browser upgrades, crashes and Docker pins go on the same ledger.'
+      description: `At ${RATE_USD} per 1,000 requests, the API bill grows with every capture. A machine you already own and keep busy around the clock can undercut that per screenshot, as long as the hours spent on browser upgrades, crashes and Docker pins go on the same ledger.`
     }
   ]
 }
@@ -400,16 +405,11 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What does it cost compared with hosting Playwright?',
-    text: 'Pro starts at $49 for 46,000 requests a month and tops out self-serve at $450 for 420,000, the same $1.07 per 1,000 at every step, with the browser, proxy resolution and edge cache included. Playwright costs nothing to download; what you pay for is the machines, the memory each browser holds, the proxies, and the engineering time spent keeping browser builds and the Docker tag in step.',
+    text: `Pro starts at ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} requests a month and tops out self-serve at ${TOP_PRICE_USD} for ${TOP_VOLUME}, the same ${RATE_USD} per 1,000 at every step, with the browser, proxy resolution and edge cache included. Playwright costs nothing to download; what you pay for is the machines, the memory each browser holds, the proxies, and the engineering time spent keeping browser builds and the Docker tag in step.`,
     answer: (
       <div>
-        <Link href='/pricing'>Pro</Link> starts at $49 for 46,000 requests a
-        month and tops out self-serve at $450 for 420,000, the same $1.07 per
-        1,000 at every step, with the browser, proxy resolution and edge cache
-        included. Playwright costs nothing to download; what you pay for is the
-        machines, the memory each browser holds, the proxies, and the
-        engineering time spent keeping browser builds and the Docker tag in
-        step.
+        <Link href='/pricing'>Pro</Link>
+        {` starts at ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} requests a month and tops out self-serve at ${TOP_PRICE_USD} for ${TOP_VOLUME}, the same ${RATE_USD} per 1,000 at every step, with the browser, proxy resolution and edge cache included. Playwright costs nothing to download; what you pay for is the machines, the memory each browser holds, the proxies, and the engineering time spent keeping browser builds and the Docker tag in step.`}
       </div>
     )
   },
@@ -443,50 +443,27 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: META.title,
-    description: META.description,
-    url: PAGE_URL,
-    about: {
-      '@type': 'SoftwareApplication',
-      name: 'Playwright',
-      sameAs: PLAYWRIGHT
-    },
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      keywords: [
-        'playwright alternative',
-        'playwright screenshot api',
-        'playwright pdf api',
-        'playwright scraping in production'
-      ],
-      applicationCategory: ['DeveloperApplication', 'WebAPI'],
-      url: 'https://microlink.io/screenshot',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR',
-        url: 'https://microlink.io/pricing'
-      }
-    }
+export const STRUCTURED = alternativeStructured({
+  slug: 'playwright',
+  name: META.title,
+  description: META.description,
+  currency: 'EUR',
+  about: {
+    '@type': 'SoftwareApplication',
+    name: 'Playwright',
+    sameAs: PLAYWRIGHT
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ_ITEMS.map(({ question, text }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text
-      }
-    }))
-  }
-]
+  webApi: {
+    path: '/screenshot',
+    keywords: [
+      'playwright alternative',
+      'playwright screenshot api',
+      'playwright pdf api',
+      'playwright scraping in production'
+    ]
+  },
+  faqItems: FAQ_ITEMS
+})
 
 export const TRADEMARKS =
   'Playwright and Microsoft are trademarks of their respective owners. Microlink is not affiliated with or endorsed by them. Competitor details come from their public pages and may have changed since they were checked.'

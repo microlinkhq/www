@@ -1,75 +1,66 @@
 import {
   borders,
   colors,
-  layout,
   theme,
   transition,
   space,
   SECTION_VERTICAL_SPACING
 } from 'theme'
-import React, { useState, useCallback, useEffect } from 'react'
+import React, { useState, useCallback } from 'react'
 import { Camera, Globe, Settings, Download } from 'lucide-react'
-import isUrl from 'is-url-http/lightweight'
-import { normalizeUrl } from 'helpers/url-input'
 import styled from 'styled-components'
-import microlink from 'helpers/microlink'
 
 import Box from 'components/elements/Box'
-import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Input from 'components/elements/Input/Input'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
-import Text from 'components/elements/Text'
 
-import { ToolHero } from 'components/pages/screenshot/tool/hero'
+import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import { ScreenshotExtensionBanner } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import Faq from 'components/patterns/Faq/Faq'
 import Layout from 'components/patterns/Layout'
 
-import {
-  extractNerdStats,
-  buildSdkQuery
-} from 'components/patterns/NerdStats/NerdStats'
-import { useLocalStorage } from 'components/hook/use-local-storage'
-import { normalizeApiError } from 'helpers/api-error'
 import { CDN_EDGES } from 'helpers/cdn-edges'
-import { trackEvent } from 'helpers/gtag'
 
+import { PreviewDisplay } from 'components/pages/screenshot/tool/PreviewDisplay'
+import { FORMAT_OPTIONS } from 'components/pages/screenshot/tool/format-options'
+import { ScreenshotHistory } from 'components/patterns/Tools/history/ScreenshotHistory'
 import {
   PanelSection,
   OptionLabel,
-  GenerateButton,
-  ToolLayout,
   OptionsPanelOuter,
   PreviewOuter,
-  PanelRibbonLayout,
-  StickyGenerateWrapper,
-  PreviewDisplay,
-  ApiDocsCard,
-  ScreenshotHistory,
-  createThumbnail,
-  MAX_HISTORY_ITEMS,
-  HISTORY_MAX_AGE_MS,
-  FORMAT_OPTIONS,
   MOBILE_BP
-} from 'components/pages/screenshot'
+} from 'components/patterns/Tools/layout'
+import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
+import { GeneratePanel } from 'components/patterns/Tools/capture/GeneratePanel'
+import { ToolSection } from 'components/patterns/Tools/capture/ToolSection'
+import { useCaptureTool } from 'components/patterns/Tools/capture/use-capture-tool'
+import { STANDARD_CAPTURE } from 'components/pages/screenshot/tool/captures/standard'
+import {
+  DEVICES,
+  DEVICE_OPTIONS,
+  VIEWPORT_TOO_BIG,
+  getViewport,
+  isViewportTooBig
+} from 'components/pages/screenshot/tool/viewport/devices'
 import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
-import { FreeToolNote } from 'components/pages/screenshot/tool/free-tool-note'
-import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
-import { ApiBanner } from 'components/pages/screenshot/tool/api-banner'
+import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
+import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
+import { ApiBanner } from 'components/patterns/Tools/marketing/api-banner'
 import { ApiFeatures } from 'components/pages/screenshot/tool/api-features'
-import { ReasonsToUse } from 'components/pages/screenshot/tool/reasons-to-use'
+import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
 import {
   CheckboxField,
   SCREENSHOT_SETTINGS,
   SettingsSection
-} from 'components/pages/screenshot/tool/settings'
+} from 'components/patterns/Tools/settings'
 import {
   SCREENSHOT_API_ANSWER,
   SCREENSHOT_CACHING_ANSWER
 } from 'components/pages/screenshot/tool/faq-answers'
-import { UseCases } from 'components/pages/screenshot/tool/use-cases'
+import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 import {
   getClosestAspectRatioOption,
   getHeightFromWidth,
@@ -78,9 +69,6 @@ import {
 } from 'components/pages/screenshot/tool/viewport/aspect-ratio'
 import { ViewportField } from 'components/pages/screenshot/tool/viewport/viewport-field'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { useForcedError } from 'components/hook/use-forced-error'
-
-/* ─── Constants ────────────────────────────────────────── */
 
 const SOLID_COLORS = [
   '#000000',
@@ -110,23 +98,6 @@ const GRADIENT_PRESETS = [
   'linear-gradient(225deg, #321575 0%, #4facfe 100%)',
   'linear-gradient(180deg, #667eea 0%, #f093fb 100%)',
   'linear-gradient(135deg, #764ba2 0%, #C850C0 50%, #FF057C 100%)'
-]
-
-const DEFAULT_OVERLAY_BG =
-  'linear-gradient(225deg, #FF057C 0%, #8D0B93 50%, #321575 100%)'
-
-const DEVICES = {
-  desktop: { width: 1920, height: 1080 },
-  tablet: { width: 768, height: 1024 },
-  mobile: { width: 393, height: 852 }
-}
-
-const SCREENSHOT_HISTORY_KEY = 'screenshot-history'
-
-const DEVICE_OPTIONS = [
-  { value: 'desktop', label: 'Desktop' },
-  { value: 'tablet', label: 'Tablet' },
-  { value: 'mobile', label: 'Mobile' }
 ]
 
 const FEATURES_LIST = [
@@ -223,8 +194,6 @@ const REASON_TO_USE = [
   }
 ]
 
-/* ─── Page-specific Styled Components ──────────────────── */
-
 const ColorSwatch = styled(Box).withConfig({
   shouldForwardProp: prop => !['isActive'].includes(prop)
 })`
@@ -299,8 +268,6 @@ const NativeColorPicker = styled.input.attrs({ type: 'color' })`
     min-width: 44px;
   }
 `
-
-/* ─── Color Picker Component ──────────────────────────── */
 
 const ColorPicker = ({ value, onChange, customHex, onCustomHexChange }) => {
   const hasCustomHex = customHex && customHex.length > 0
@@ -402,50 +369,15 @@ const ColorPicker = ({ value, onChange, customHex, onCustomHexChange }) => {
   )
 }
 
-/* ─── Options Panel ────────────────────────────────────── */
-
-const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
-  const [urlError, setUrlError] = useState('')
+const OptionsPanel = props => {
+  const { options, setOptions } = props
   const [viewportError, setViewportError] = useState('')
 
-  const handleUrlChange = useCallback(
-    e => {
-      const val = e.target.value
-      setOptions(prev => ({ ...prev, url: val }))
-      if (urlError) setUrlError('')
-    },
-    [setOptions, urlError]
-  )
-
-  const handleSubmit = useCallback(() => {
-    const url = normalizeUrl(options.url)
-    if (!url || !isUrl(url)) {
-      setUrlError('Please enter a valid URL (e.g., example.com)')
-      return
-    }
-
-    const width = Number(options.customWidth) || 1920
-    const height = Number(options.customHeight) || 1080
-    const perimeter = width + height
-
-    if (perimeter > 8000) {
-      setViewportError(
-        'Viewport perimeter (width + height) is too big. Please use 8000px or less.'
-      )
-      return
-    }
-
-    setOptions(prev => ({ ...prev, url }))
-    setUrlError('')
-    setViewportError('')
-    onSubmit(url)
-  }, [
-    options.url,
-    options.customWidth,
-    options.customHeight,
-    onSubmit,
-    setOptions
-  ])
+  const checkViewport = () => {
+    const isTooBig = isViewportTooBig(options)
+    setViewportError(isTooBig ? VIEWPORT_TOO_BIG : '')
+    return !isTooBig
+  }
 
   const handleDeviceChange = useCallback(
     val => {
@@ -500,424 +432,123 @@ const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
   )
 
   return (
-    <Box
-      css={theme({
-        p: [3, 4],
-        border: 1,
-        borderColor: 'black10',
-        borderRadius: 3
-      })}
+    <GeneratePanel
+      {...props}
+      id='ws-url'
+      example='unavatar.io'
+      generateLabel='Generate screenshot'
+      canSubmit={checkViewport}
     >
-      {/* ── Primary Input ───────────────────── */}
       <PanelSection>
-        <Input
-          label='Website URL'
-          id='ws-url'
-          autoFocus
-          type='url'
-          inputMode='url'
-          autoComplete='url'
-          example='unavatar.io'
-          value={options.url}
-          onChange={handleUrlChange}
-          onKeyDown={e => {
-            if (e.key === 'Enter') {
-              // Avoid triggering a new request while a screenshot is already being generated.
-              if (isLoading) {
-                e.preventDefault()
-                return
-              }
-
-              e.preventDefault()
-              handleSubmit()
-            }
-          }}
-          css={theme({ width: '100%', fontSize: '18px' })}
-          aria-describedby={urlError ? 'ws-url-error' : undefined}
-          aria-invalid={!!urlError}
-        />
-        {urlError && (
-          <Text
-            id='ws-url-error'
-            role='alert'
-            css={theme({ color: 'fullscreen', fontSize: 0, pt: 1 })}
-          >
-            {urlError}
-          </Text>
-        )}
-      </PanelSection>
-
-      {/* ── Settings Groups (Ribbon on tablet) ── */}
-      <PanelRibbonLayout>
-        {/* ── Display Settings ────────────────── */}
-        <PanelSection>
-          <Box css={theme({ pb: '12px' })}>
-            <OptionLabel as='span'>Device</OptionLabel>
-            <SegmentedControl
-              name='Device'
-              options={DEVICE_OPTIONS}
-              value={options.device}
-              onChange={handleDeviceChange}
-            />
-          </Box>
-
-          <ViewportField
-            options={options}
-            setOptions={setOptions}
-            viewportError={viewportError}
-            setViewportError={setViewportError}
-            handleAspectRatioChange={handleAspectRatioChange}
+        <Box css={theme({ pb: '12px' })}>
+          <OptionLabel as='span'>Device</OptionLabel>
+          <SegmentedControl
+            name='Device'
+            options={DEVICE_OPTIONS}
+            value={options.device}
+            onChange={handleDeviceChange}
           />
+        </Box>
 
-          <CheckboxField label='Capture entire page'>
+        <ViewportField
+          options={options}
+          setOptions={setOptions}
+          viewportError={viewportError}
+          setViewportError={setViewportError}
+          handleAspectRatioChange={handleAspectRatioChange}
+        />
+
+        <CheckboxField label='Capture entire page'>
+          <input
+            type='checkbox'
+            checked={options.fullPage}
+            disabled={options.overlayEnabled}
+            onChange={e => {
+              const checked = e.target.checked
+              setOptions(prev => ({
+                ...prev,
+                fullPage: checked,
+                overlayEnabled: checked ? false : prev.overlayEnabled
+              }))
+            }}
+          />
+        </CheckboxField>
+      </PanelSection>
+      <PanelSection>
+        <Box>
+          <OptionLabel as='span'>Format</OptionLabel>
+          <SegmentedControl
+            name='Format'
+            options={FORMAT_OPTIONS}
+            value={options.type}
+            onChange={val => setOptions(prev => ({ ...prev, type: val }))}
+          />
+        </Box>
+      </PanelSection>
+      <SettingsSection
+        title='Advanced'
+        settings={SCREENSHOT_SETTINGS}
+        options={options}
+        setOptions={setOptions}
+      >
+        <Box>
+          <CheckboxField label='Add background color'>
             <input
               type='checkbox'
-              checked={options.fullPage}
-              disabled={options.overlayEnabled}
+              checked={options.overlayEnabled}
+              disabled={options.fullPage}
               onChange={e => {
                 const checked = e.target.checked
                 setOptions(prev => ({
                   ...prev,
-                  fullPage: checked,
-                  overlayEnabled: checked ? false : prev.overlayEnabled
+                  overlayEnabled: checked,
+                  fullPage: checked ? false : prev.fullPage
                 }))
               }}
             />
           </CheckboxField>
-        </PanelSection>
 
-        {/* ── Output Settings ─────────────────── */}
-        <PanelSection>
-          <Box>
-            <OptionLabel as='span'>Format</OptionLabel>
-            <SegmentedControl
-              name='Format'
-              options={FORMAT_OPTIONS}
-              value={options.type}
-              onChange={val => setOptions(prev => ({ ...prev, type: val }))}
-            />
-          </Box>
-        </PanelSection>
-
-        {/* ── Advanced ────────────────────────── */}
-        <SettingsSection
-          title='Advanced'
-          settings={SCREENSHOT_SETTINGS}
-          options={options}
-          setOptions={setOptions}
-        >
-          <Box>
-            <CheckboxField label='Add background color'>
-              <input
-                type='checkbox'
-                checked={options.overlayEnabled}
-                disabled={options.fullPage}
-                onChange={e => {
-                  const checked = e.target.checked
-                  setOptions(prev => ({
-                    ...prev,
-                    overlayEnabled: checked,
-                    fullPage: checked ? false : prev.fullPage
-                  }))
+          {options.overlayEnabled && (
+            <Box css={theme({ pt: 1, pl: 0 })}>
+              <ColorPicker
+                value={options.overlayBackground}
+                onChange={val => {
+                  setOptions(prev => ({ ...prev, overlayBackground: val }))
+                }}
+                customHex={options.overlayCustomHex}
+                onCustomHexChange={val => {
+                  setOptions(prev => ({ ...prev, overlayCustomHex: val }))
                 }}
               />
-            </CheckboxField>
-
-            {options.overlayEnabled && (
-              <Box css={theme({ pt: 1, pl: 0 })}>
-                <ColorPicker
-                  value={options.overlayBackground}
-                  onChange={val => {
-                    setOptions(prev => ({ ...prev, overlayBackground: val }))
-                  }}
-                  customHex={options.overlayCustomHex}
-                  onCustomHexChange={val => {
-                    setOptions(prev => ({ ...prev, overlayCustomHex: val }))
-                  }}
-                />
-              </Box>
-            )}
-          </Box>
-        </SettingsSection>
-      </PanelRibbonLayout>
-
-      {/* ── Generate ────────────────────────── */}
-      <StickyGenerateWrapper css={{ textAlign: 'center', marginTop: '10px' }}>
-        <GenerateButton
-          type='button'
-          onClick={handleSubmit}
-          loading={isLoading}
-        >
-          Generate screenshot
-        </GenerateButton>
-      </StickyGenerateWrapper>
-    </Box>
+            </Box>
+          )}
+        </Box>
+      </SettingsSection>
+    </GeneratePanel>
   )
 }
-
-/* ─── Main Tool Section ────────────────────────────────── */
 
 const ScreenshotTool = () => {
-  const [options, setOptions] = useState({
-    url: '',
-    type: 'png',
-    fullPage: false,
-    adblock: true,
-    cache: true,
-    device: 'desktop',
-    aspectRatio: '16:9',
-    customWidth: '1920',
-    customHeight: '1080',
-    overlayEnabled: false,
-    overlayBackground: DEFAULT_OVERLAY_BG,
-    overlayCustomHex: ''
-  })
-
-  const [isLoading, setIsLoading] = useState(false)
-  const [data, setData] = useState(null)
-  const [requestError, setError] = useState(null)
-  const error = useForcedError(requestError)
-  const [lastUrl, setLastUrl] = useState('')
-  const [nerdStats, setNerdStats] = useState(null)
-  const [mqlQuery, setMqlQuery] = useState(null)
-  const [responseData, setResponseData] = useState(null)
-  const [showNerdStats, setShowNerdStats] = useState(false)
-  const [requestedViewport, setRequestedViewport] = useState({
-    width: 1920,
-    height: 1080
-  })
-
-  const [history, setHistory] = useLocalStorage(SCREENSHOT_HISTORY_KEY, [])
-  const [activeHistoryId, setActiveHistoryId] = useState(null)
-  const [historyReady, setHistoryReady] = useState(false)
-
-  /* Clean expired entries (>24 h) on mount, then allow rendering */
-  useEffect(() => {
-    setHistory(prev => {
-      if (!Array.isArray(prev)) return []
-      const now = Date.now()
-      const cleaned = prev.filter(
-        entry => now - entry.createdAt < HISTORY_MAX_AGE_MS
-      )
-      return cleaned.length !== prev.length ? cleaned : prev
-    })
-    setHistoryReady(true)
-  }, [setHistory])
-
-  const handleSubmit = useCallback(
-    async url => {
-      trackEvent('screenshot generate', { variant: 'standard' })
-      const viewport = {
-        width: Number(options.customWidth) || 1920,
-        height: Number(options.customHeight) || 1080
-      }
-
-      setRequestedViewport(viewport)
-      setIsLoading(true)
-      setError(null)
-      setData(null)
-      setShowNerdStats(false)
-      setLastUrl(url)
-
-      try {
-        const mqlOpts = {
-          meta: false,
-          screenshot: {
-            type: options.type,
-            fullPage: options.fullPage
-          },
-          viewport,
-          adblock: options.adblock,
-          force: !options.cache
-        }
-
-        if (options.overlayEnabled) {
-          const customHex = options.overlayCustomHex
-            ? options.overlayCustomHex.startsWith('#')
-              ? options.overlayCustomHex
-              : `#${options.overlayCustomHex}`
-            : ''
-
-          mqlOpts.screenshot.overlay = {
-            background: customHex || options.overlayBackground
-          }
-        }
-
-        const queryStr = buildSdkQuery(url, mqlOpts)
-        setMqlQuery(queryStr)
-
-        let response = null
-        let headerStats = null
-        try {
-          response = await microlink.request(url, mqlOpts)
-          setData(response.data)
-          headerStats = extractNerdStats(response.response?.headers)
-          setNerdStats(headerStats)
-          setResponseData(
-            JSON.stringify(
-              { status: response.status, data: response.data },
-              null,
-              2
-            )
-          )
-        } catch (err) {
-          setError(
-            normalizeApiError.fromMql(err, 'Failed to capture screenshot.')
-          )
-        }
-
-        if (response?.data?.screenshot) {
-          const entryId = String(Date.now())
-          const thumbnail = await createThumbnail(response.data.screenshot.url)
-          setHistory(prev => {
-            const items = Array.isArray(prev) ? prev : []
-            return [
-              {
-                id: entryId,
-                createdAt: Date.now(),
-                screenshot: response.data.screenshot,
-                thumbnail,
-                nerdStats: headerStats,
-                mqlQuery: queryStr,
-                responseData: JSON.stringify(
-                  { status: response.status, data: response.data },
-                  null,
-                  2
-                ),
-                settings: {
-                  url,
-                  type: options.type,
-                  fullPage: options.fullPage,
-                  device: options.device,
-                  aspectRatio: options.aspectRatio,
-                  customWidth: options.customWidth,
-                  customHeight: options.customHeight,
-                  overlayEnabled: options.overlayEnabled,
-                  overlayBackground: options.overlayBackground,
-                  overlayCustomHex: options.overlayCustomHex,
-                  adblock: options.adblock,
-                  cache: options.cache
-                }
-              },
-              ...items
-            ].slice(0, MAX_HISTORY_ITEMS)
-          })
-          setActiveHistoryId(entryId)
-        }
-      } catch (err) {
-        setError(
-          normalizeApiError.fromMql(err, 'Failed to capture screenshot.')
-        )
-      } finally {
-        setIsLoading(false)
-      }
-    },
-    [options, setHistory]
-  )
-
-  const handleHistorySelect = useCallback(entry => {
-    const { settings, screenshot } = entry
-    setOptions({
-      url: settings.url,
-      type: settings.type,
-      fullPage: settings.fullPage,
-      device: settings.device,
-      aspectRatio:
-        settings.aspectRatio ||
-        getClosestAspectRatioOption(
-          Number(settings.customWidth) || 1920,
-          Number(settings.customHeight) || 1080
-        ),
-      customWidth: settings.customWidth,
-      customHeight: settings.customHeight,
-      overlayEnabled: settings.overlayEnabled,
-      overlayBackground: settings.overlayBackground || DEFAULT_OVERLAY_BG,
-      overlayCustomHex: settings.overlayCustomHex || '',
-      adblock: settings.adblock !== undefined ? settings.adblock : true,
-      cache: settings.cache !== undefined ? settings.cache : true
-    })
-    setData({ screenshot })
-    setLastUrl(settings.url)
-    setNerdStats(entry.nerdStats || null)
-    setMqlQuery(entry.mqlQuery || null)
-    setResponseData(entry.responseData || null)
-    setRequestedViewport({
-      width: Number(settings.customWidth) || 1920,
-      height: Number(settings.customHeight) || 1080
-    })
-    setError(null)
-    setActiveHistoryId(entry.id)
-  }, [])
-
-  const handleHistoryDelete = useCallback(
-    id => {
-      setHistory(prev => {
-        const items = Array.isArray(prev) ? prev : []
-        return items.filter(entry => entry.id !== id)
-      })
-      setActiveHistoryId(prev => (prev === id ? null : prev))
-    },
-    [setHistory]
-  )
-
-  const handleRetry = useCallback(() => {
-    if (lastUrl) handleSubmit(lastUrl)
-  }, [lastUrl, handleSubmit])
+  const { panel, requested, preview, history } =
+    useCaptureTool(STANDARD_CAPTURE)
+  const viewport = getViewport(requested)
 
   return (
-    <Container
-      as='section'
-      id='tool'
-      css={theme({
-        px: ['16px', '25px'],
-        maxWidth: ['100%', layout.normal, '1460px', '1460px'],
-        py: SECTION_VERTICAL_SPACING
-      })}
-    >
-      <ToolLayout>
-        {/* Options Panel */}
-        <OptionsPanelOuter>
-          <OptionsPanel
-            options={options}
-            setOptions={setOptions}
-            onSubmit={handleSubmit}
-            isLoading={isLoading}
-          />
-        </OptionsPanelOuter>
+    <ToolSection history={<ScreenshotHistory {...history} />}>
+      <OptionsPanelOuter>
+        <OptionsPanel {...panel} />
+      </OptionsPanelOuter>
 
-        {/* Preview Canvas */}
-        <PreviewOuter>
-          <PreviewDisplay
-            data={data}
-            isLoading={isLoading}
-            error={error}
-            onRetry={handleRetry}
-            url={lastUrl}
-            viewportWidth={requestedViewport.width}
-            viewportHeight={requestedViewport.height}
-            nerdStats={nerdStats}
-            mqlQuery={mqlQuery}
-            responseData={responseData}
-            showNerdStats={showNerdStats}
-            onToggleNerdStats={() => setShowNerdStats(prev => !prev)}
-          />
-        </PreviewOuter>
-      </ToolLayout>
-
-      {historyReady && (
-        <ScreenshotHistory
-          entries={Array.isArray(history) ? history : []}
-          activeId={activeHistoryId}
-          onSelect={handleHistorySelect}
-          onDelete={handleHistoryDelete}
-          disabled={isLoading}
+      <PreviewOuter>
+        <PreviewDisplay
+          {...preview}
+          viewportWidth={viewport.width}
+          viewportHeight={viewport.height}
         />
-      )}
-    </Container>
+      </PreviewOuter>
+    </ToolSection>
   )
 }
-
-/* ─── Hero Section ─────────────────────────────────────── */
 
 const Hero = () => (
   <ToolHero
@@ -925,8 +556,6 @@ const Hero = () => (
     caption='Paste a URL and get a PNG or JPEG of the page, on desktop, tablet or mobile.'
   />
 )
-
-/* ─── How It Works ─────────────────────────────────────── */
 
 const HowItWorksSection = () => (
   <HowItWorks
@@ -938,8 +567,6 @@ const HowItWorksSection = () => (
     <ScreenshotExtensionBanner />
   </HowItWorks>
 )
-
-/* ─── Use Cases ───────────────────────────────────────── */
 
 const USE_CASES = [
   {
@@ -985,8 +612,6 @@ const USE_CASES = [
     }
   }
 ]
-
-/* ─── Product Information (FAQ) ────────────────────────── */
 
 const ProductInformation = () => (
   <Faq
@@ -1080,8 +705,6 @@ const ProductInformation = () => (
   />
 )
 
-/* ─── Page Head (SEO) ──────────────────────────────────── */
-
 export const Head = () => (
   <Meta
     title='Website Screenshot Generator'
@@ -1154,8 +777,6 @@ export const Head = () => (
     ]}
   />
 )
-
-/* ─── Page Component ───────────────────────────────────── */
 
 const WebsiteScreenshotPage = () => (
   <Layout>

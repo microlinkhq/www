@@ -1,13 +1,13 @@
 import React from 'react'
 import { Link } from 'components/elements/Link'
-import { EmbedApi } from 'components/pages/embed-url'
+import { ToolApi } from 'components/patterns/Tools/ToolApi'
 import { embedUrlOf } from 'helpers/tweet-screenshot'
 import { USE_CASE_PATH } from './shared'
 
 const EXAMPLE_POST_ID = '2113776971603689874'
 
 export const ScreenshotApi = () => (
-  <EmbedApi
+  <ToolApi
     title='Tweet screenshots from your code'
     caption={
       <>

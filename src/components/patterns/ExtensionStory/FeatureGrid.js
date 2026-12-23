@@ -46,25 +46,26 @@ const IconCircle = styled(Flex)`
   })}
 `
 
+export const CardTitle = styled(Text).attrs({ as: 'h3' })`
+  ${theme({
+    color: 'black',
+    fontSize: 2,
+    fontWeight: 'bold',
+    lineHeight: 1,
+    m: 0
+  })}
+`
+
+export const CardText = styled(Text)`
+  ${theme({ color: 'black70', fontSize: 1, lineHeight: 2 })}
+`
+
 export const FeatureCard = ({ accent, icon: Icon, title, body }) => (
   <Card>
     <IconCircle css={theme({ bg: accent.bgSoft })}>
       <Icon size={20} color={colors[accent.text]} />
     </IconCircle>
-    <Text
-      as='h3'
-      css={theme({
-        color: 'black',
-        fontSize: 2,
-        fontWeight: 'bold',
-        lineHeight: 1,
-        m: 0
-      })}
-    >
-      {title}
-    </Text>
-    <Text css={theme({ color: 'black70', fontSize: 1, lineHeight: 2 })}>
-      {body}
-    </Text>
+    <CardTitle>{title}</CardTitle>
+    <CardText>{body}</CardText>
   </Card>
 )

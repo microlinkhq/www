@@ -10,8 +10,13 @@ import {
 
 import { FeatureCard, FeatureGrid } from './FeatureGrid'
 
-export const ExtensionFeatures = ({ accent, title, features }) => (
-  <Section css={theme({ pt: 0 })}>
+export const ExtensionFeatures = ({
+  extension: { accent },
+  title,
+  features,
+  spacing = { pt: 0 }
+}) => (
+  <Section css={theme(spacing)}>
     <SectionInner>
       <Eyebrow accent={accent} css={theme({ pb: 2, display: 'block' })}>
         Features

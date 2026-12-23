@@ -266,6 +266,7 @@ export const mountInFakeDom = async (
           preventDefault () {}
         })
       ),
+    run,
     rerender,
     click: async (node, whileHeld) => {
       if (reactProps(node).disabled) return

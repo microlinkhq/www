@@ -108,25 +108,33 @@ const renderToolImage = ({ image, title, styles, transform }) => {
       )
 }
 
-export const FeaturedToolCard = ({
-  title,
-  description,
+const TOOL_CARD_VARIANTS = {
+  featured: {
+    card: { borderColor: 'black10' },
+    preview: { height: ['180px', '200px', '260px', '260px'] }
+  },
+  default: {
+    card: { height: '100%' },
+    preview: { height: ['120px', '140px', '150px', '150px'] }
+  }
+}
+
+const ToolCardShell = ({
+  variant = 'default',
   href,
-  icon: Icon,
+  title,
   image,
   preview: Preview,
-  tags,
   styles = {},
   animation = [],
   linkCss = {},
   cardCss = {},
   previewCss = {},
-  titleCss = {},
-  descriptionCss = {},
-  arrowCss = {}
+  children
 }) => {
   const [isHover, setIsHover] = React.useState(false)
   const transform = isHover ? animation[0] : animation[1]
+  const { card, preview } = TOOL_CARD_VARIANTS[variant]
 
   return (
     <Link
@@ -149,7 +157,7 @@ export const FeaturedToolCard = ({
         onTouchEnd={() => setIsHover(false)}
         onTouchCancel={() => setIsHover(false)}
         css={theme({
-          borderColor: 'black10',
+          ...card,
           display: 'flex',
           flexDirection: 'column',
           ...cardCss
@@ -157,7 +165,7 @@ export const FeaturedToolCard = ({
       >
         <ImagePreview
           css={theme({
-            height: ['180px', '200px', '260px', '260px'],
+            ...preview,
             borderBottom: 1,
             borderColor: 'black05',
             ...previewCss
@@ -171,163 +179,126 @@ export const FeaturedToolCard = ({
                 renderToolImage({ image, title, styles, transform })
               )}
         </ImagePreview>
-
-        <Flex
-          css={theme({
-            p: [3, 3, 4, 4],
-            flexDirection: 'column',
-            gap: 3,
-            flex: 1
-          })}
-        >
-          <Flex
-            css={theme({
-              alignItems: 'flex-start',
-              justifyContent: 'space-between',
-              gap: 3,
-              flex: 1
-            })}
-          >
-            <Box css={theme({ flex: 1, minWidth: 0 })}>
-              <Flex css={theme({ alignItems: 'center', gap: 2, mb: 2 })}>
-                <ToolIconChip icon={Icon} variant='featured' />
-                <Text
-                  css={theme({
-                    fontSize: [2, 2, 3, 3],
-                    fontWeight: 'bold',
-                    color: 'black',
-                    ...titleCss
-                  })}
-                >
-                  {title}
-                </Text>
-              </Flex>
-              <Text
-                css={theme({
-                  fontSize: [0, 0, 1, 1],
-                  color: 'black80',
-                  lineHeight: 2,
-                  ...descriptionCss
-                })}
-              >
-                {description}
-              </Text>
-              {tags && (
-                <Flex css={theme({ gap: 2, mt: 3, flexWrap: 'wrap' })}>
-                  {tags.map(tag => (
-                    <Tag key={tag}>{tag}</Tag>
-                  ))}
-                </Flex>
-              )}
-            </Box>
-            <ArrowIndicator isHover={isHover} containerCss={arrowCss} />
-          </Flex>
-        </Flex>
+        {children(isHover)}
       </CardBase>
     </Link>
   )
 }
 
-export const ToolCard = ({
+export const FeaturedToolCard = ({
   title,
   description,
-  href,
   icon: Icon,
-  image,
-  preview: Preview,
-  animation = ['scale(1.05)', 'scale(1)'],
-  styles = {},
-  linkCss = {},
-  cardCss = {},
-  previewCss = {}
-}) => {
-  const [isHover, setIsHover] = React.useState(false)
-
-  const transform = isHover ? animation[0] : animation[1]
-
-  return (
-    <Link
-      href={href}
-      css={theme({
-        textDecoration: 'none',
-        color: 'inherit',
-        _hover: { color: 'inherit' },
-        display: 'block',
-        height: '100%',
-        WebkitTapHighlightColor: 'transparent',
-        touchAction: 'manipulation',
-        ...linkCss
-      })}
-    >
-      <CardBase
-        onMouseEnter={() => setIsHover(true)}
-        onMouseLeave={() => setIsHover(false)}
-        onTouchStart={() => setIsHover(true)}
-        onTouchEnd={() => setIsHover(false)}
-        onTouchCancel={() => setIsHover(false)}
+  tags,
+  titleCss = {},
+  descriptionCss = {},
+  arrowCss = {},
+  ...props
+}) => (
+  <ToolCardShell {...props} variant='featured' title={title}>
+    {isHover => (
+      <Flex
         css={theme({
-          height: '100%',
-          display: 'flex',
+          p: [3, 3, 4, 4],
           flexDirection: 'column',
-          ...cardCss
+          gap: 3,
+          flex: 1
         })}
       >
-        <ImagePreview
-          css={theme({
-            height: ['120px', '140px', '150px', '150px'],
-            borderBottom: 1,
-            borderColor: 'black05',
-            ...previewCss
-          })}
-        >
-          {Preview
-            ? (
-              <Preview />
-              )
-            : (
-                renderToolImage({ image, title, styles, transform })
-              )}
-        </ImagePreview>
-
         <Flex
           css={theme({
-            p: 3,
-            flexDirection: 'column',
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+            gap: 3,
             flex: 1
           })}
         >
-          <Flex
-            css={theme({
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              mb: 2
-            })}
-          >
-            <Flex css={theme({ alignItems: 'center', gap: 2 })}>
-              <ToolIconChip icon={Icon} />
+          <Box css={theme({ flex: 1, minWidth: 0 })}>
+            <Flex css={theme({ alignItems: 'center', gap: 2, mb: 2 })}>
+              <ToolIconChip icon={Icon} variant='featured' />
               <Text
                 css={theme({
-                  fontSize: 1,
+                  fontSize: [2, 2, 3, 3],
                   fontWeight: 'bold',
-                  color: 'black'
+                  color: 'black',
+                  ...titleCss
                 })}
               >
                 {title}
               </Text>
             </Flex>
-            <ArrowIndicator isHover={isHover} size={14} />
-          </Flex>
-          <Text
-            css={theme({
-              fontSize: 0,
-              color: 'black80',
-              lineHeight: 2
-            })}
-          >
-            {description}
-          </Text>
+            <Text
+              css={theme({
+                fontSize: [0, 0, 1, 1],
+                color: 'black80',
+                lineHeight: 2,
+                ...descriptionCss
+              })}
+            >
+              {description}
+            </Text>
+            {tags && (
+              <Flex css={theme({ gap: 2, mt: 3, flexWrap: 'wrap' })}>
+                {tags.map(tag => (
+                  <Tag key={tag}>{tag}</Tag>
+                ))}
+              </Flex>
+            )}
+          </Box>
+          <ArrowIndicator isHover={isHover} containerCss={arrowCss} />
         </Flex>
-      </CardBase>
-    </Link>
-  )
-}
+      </Flex>
+    )}
+  </ToolCardShell>
+)
+
+export const ToolCard = ({
+  title,
+  description,
+  icon: Icon,
+  animation = ['scale(1.05)', 'scale(1)'],
+  ...props
+}) => (
+  <ToolCardShell {...props} title={title} animation={animation}>
+    {isHover => (
+      <Flex
+        css={theme({
+          p: 3,
+          flexDirection: 'column',
+          flex: 1
+        })}
+      >
+        <Flex
+          css={theme({
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            mb: 2
+          })}
+        >
+          <Flex css={theme({ alignItems: 'center', gap: 2 })}>
+            <ToolIconChip icon={Icon} />
+            <Text
+              css={theme({
+                fontSize: 1,
+                fontWeight: 'bold',
+                color: 'black'
+              })}
+            >
+              {title}
+            </Text>
+          </Flex>
+          <ArrowIndicator isHover={isHover} size={14} />
+        </Flex>
+        <Text
+          css={theme({
+            fontSize: 0,
+            color: 'black80',
+            lineHeight: 2
+          })}
+        >
+          {description}
+        </Text>
+      </Flex>
+    )}
+  </ToolCardShell>
+)

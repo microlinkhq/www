@@ -30,7 +30,7 @@ import {
 } from 'helpers/link-card'
 import { FILENAMES, GENERATORS, HIGHLIGHT_ALIASES } from './generators'
 import { inputModeForStep } from './input-mode'
-import { MOBILE_BP } from 'components/pages/screenshot'
+import { MOBILE_BP } from 'components/patterns/Tools/layout'
 
 /* ─── Config ───────────────────────────────────────────── */
 

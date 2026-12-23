@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import { LONG_DOCUMENT_FAQ } from 'components/pages/pdf/long-document-faq'
 import {
   GradientText,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { formatPrice } from 'components/patterns/ProductStory/price-comparison'
@@ -388,8 +388,6 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
-
 export const CTA = {
   caption:
     'Turn a web page or office file URL into a PDF, one request each, and add screenshots, metadata or markdown when you need\u00a0them.',
@@ -405,20 +403,10 @@ export const META = {
   description: `PDFShift bills a credit per ${COMPETITOR_MB_PER_CREDIT} MB of output. Microlink bills one request per PDF: ${MICROLINK_PDF_OFFER} a month, office documents included.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'PDFShift Alternative With One Flat Price per PDF |\u00a0Microlink',
-    description: META.description,
-    url: 'https://microlink.io/alternative/pdfshift',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'pdfshift',
+  name: 'PDFShift Alternative With One Flat Price per PDF |\u00a0Microlink',
+  description: META.description,
+  currency: 'USD',
+  faqItems: FAQ_ITEMS
+})

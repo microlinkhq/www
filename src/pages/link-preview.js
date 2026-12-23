@@ -54,6 +54,7 @@ import Plans from 'components/patterns/Plans/Plans'
 import { useHealthcheck } from 'components/hook/use-healthcheck'
 
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { STARTING_PRICE_EUR } from 'helpers/pro-plans'
 
 const ACCENT = '#3e55ff'
 
@@ -1044,7 +1045,7 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Is there a free link preview API?',
-    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY} requests per day with proxy, headers and ttl, no credit card. Cached responses served from ${CDN_EDGES} Cloudflare edge locations do not count against your monthly limit. For production workloads, Pro plans start at €39 per month with higher rate limits and priority response.`,
+    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY} requests per day with proxy, headers and ttl, no credit card. Cached responses served from ${CDN_EDGES} Cloudflare edge locations do not count against your monthly limit. For production workloads, Pro plans start at ${STARTING_PRICE_EUR} per month with higher rate limits and priority response.`,
     answer: (
       <>
         <div>
@@ -1055,8 +1056,8 @@ const TOP_FAQ_ITEMS = [
           monthly limit.
         </div>
         <div>
-          For production workloads, <Link href='/pricing'>Pro plans</Link> start
-          at €39 per month with higher rate limits and priority response.
+          For production workloads, <Link href='/pricing'>Pro plans</Link>
+          {` start at ${STARTING_PRICE_EUR} per month with higher rate limits and priority response.`}
         </div>
       </>
     )
@@ -1341,7 +1342,7 @@ export const Head = () => (
             '@type': 'Offer',
             price: '0',
             priceCurrency: 'EUR',
-            description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day. Pro plans start at €39/month for production workloads.`,
+            description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day. Pro plans start at ${STARTING_PRICE_EUR}/month for production workloads.`,
             url: 'https://microlink.io/pricing'
           },
           keywords: [

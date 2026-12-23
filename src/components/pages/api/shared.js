@@ -16,11 +16,8 @@ import Text from 'components/elements/Text'
 import { Link } from 'components/elements/Link'
 import { Brain } from 'components/icons/Brain'
 import { Terminal } from 'components/icons/Terminal'
-import {
-  PRODUCTS,
-  PRODUCT_TILES,
-  HOME_CONTENT_WIDTH
-} from 'components/pages/home/catalog'
+import { PRODUCTS, PRODUCT_TILES } from 'data/products'
+import { HOME_CONTENT_WIDTH } from 'helpers/content-width'
 import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import ArrowLink from 'components/patterns/ArrowLink'
 import { Caption, Subhead } from 'components/patterns/ProductStory'

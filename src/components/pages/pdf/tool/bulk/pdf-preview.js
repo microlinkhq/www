@@ -7,7 +7,10 @@ import Caps from 'components/elements/Caps'
 import Flex from 'components/elements/Flex'
 import PdfViewer from 'components/elements/PdfViewer/PdfViewer'
 
-import { ActionButton, FadeIn } from 'components/pages/screenshot'
+import {
+  ActionButton,
+  FadeIn
+} from 'components/patterns/Tools/preview-display-states'
 
 export const PdfPreview = ({
   previewPdf,

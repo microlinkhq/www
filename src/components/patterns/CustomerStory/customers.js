@@ -93,3 +93,5 @@ export const CUSTOMERS = [
     initials: 'MG'
   }
 ]
+
+export const getCustomer = slug => CUSTOMERS.find(entry => entry.slug === slug)

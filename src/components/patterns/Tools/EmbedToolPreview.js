@@ -39,7 +39,6 @@ const Layer = styled(Box).withConfig({
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.07));
 `
 
-/* Back: large YouTube-style poster, centered, slightly tilted. */
 const BackLayer = styled(Layer)`
   top: 7%;
   left: 50%;
@@ -54,7 +53,6 @@ const BackLayer = styled(Layer)`
   }
 `
 
-/* Mid: wide Spotify-style card, bottom-right, in front of the poster. */
 const MidLayer = styled(Layer)`
   bottom: 6%;
   right: 4%;
@@ -68,7 +66,6 @@ const MidLayer = styled(Layer)`
   }
 `
 
-/* Front: small X-style card, bottom-left, on top of everything. */
 const FrontLayer = styled(Layer)`
   bottom: 30%;
   left: 6%;
@@ -114,8 +111,6 @@ const Col = styled(Box)`
   flex-direction: column;
   gap: 6px;
 `
-
-/* ── YouTube card ── */
 
 const YTBadge = styled(Box)`
   width: 20px;
@@ -187,8 +182,6 @@ const YouTubeCard = () => (
   </CardShell>
 )
 
-/* ── Spotify card ── */
-
 const SPBadge = styled(Box)`
   width: 14px;
   height: 14px;
@@ -243,8 +236,6 @@ const SpotifyCard = () => (
     </Box>
   </CardShell>
 )
-
-/* ── X (Twitter) card ── */
 
 const XBadge = styled(Box)`
   width: 24px;

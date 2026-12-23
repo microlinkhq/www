@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import {
   GradientText,
   MICROLINK_PLAN,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { missing } from 'components/patterns/ProductStory/price-comparison'
@@ -227,8 +227,6 @@ export const FAQ_ITEMS = [
     text: `Microlink commits to 99.9% uptime on paid plans. Requests are served from ${CDN_EDGES} Cloudflare edge nodes worldwide, so latency and availability stay consistent regardless of where the caller is\u00a0located.`
   }
 ]
-
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
 
 const MONTHLY_SCREENSHOTS = 100000
 
@@ -456,27 +454,13 @@ export const META = {
   description: `Microlink vs Urlbox on cost per render: for ${PRICE_POINT}, ${MICROLINK_REQUESTS} requests against ${COMPETITOR_RENDERS} renders on Urlbox Hi-Fi, and ${SPEED.averageRatio}× faster on average in our benchmark.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'Urlbox Alternative for Better Cost Per Render |\u00a0Microlink',
-    description: `Compare Microlink and Urlbox when cost per render and broader browser workflows matter. Microlink is ${SPEED.averageRatio}× faster on average in our benchmark, includes ${MICROLINK_REQUESTS} requests at $${MICROLINK_PLAN.price}, and adds screenshots, PDF generation, metadata extraction, and more in one\u00a0API.`,
-    url: 'https://microlink.io/alternative/urlbox',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR'
-      }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'urlbox',
+  name: 'Urlbox Alternative for Better Cost Per Render |\u00a0Microlink',
+  description: `Compare Microlink and Urlbox when cost per render and broader browser workflows matter. Microlink is ${SPEED.averageRatio}× faster on average in our benchmark, includes ${MICROLINK_REQUESTS} requests at $${MICROLINK_PLAN.price}, and adds screenshots, PDF generation, metadata extraction, and more in one\u00a0API.`,
+  currency: 'EUR',
+  faqItems: FAQ_ITEMS
+})
 
 export const WHY_SWITCH = {
   caption: <>The usual reasons teams move from Urlbox to Microlink.</>,

@@ -3,10 +3,7 @@ import { describe, expect, test } from 'vitest'
 
 import { Products } from '../../../../../src/components/pages/api/products'
 import { BUILD } from '../../../../../src/components/pages/api/shared'
-import {
-  PRODUCTS,
-  PRODUCT_TILES
-} from '../../../../../src/components/pages/home/catalog'
+import { PRODUCTS, PRODUCT_TILES } from '../../../../../src/data/products'
 import { renderMarkup, textOf } from '../../../../utils/render-markup'
 
 describe('api products grid', () => {

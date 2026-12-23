@@ -1,4 +1,4 @@
-import { PRODUCTS } from 'components/pages/home/catalog'
+import { PRODUCTS } from 'data/products'
 
 const SHARE_QUERY_KEY = 'q'
 const SHARE_PRODUCT_KEY = 'product'

@@ -1,8 +1,8 @@
 import React from 'react'
-import { EmbedApi } from 'components/pages/embed-url'
+import { ToolApi } from 'components/patterns/Tools/ToolApi'
 
 export const ApiSection = () => (
-  <EmbedApi
+  <ToolApi
     title='Check og tags from your code'
     caption={
       <>

@@ -5,28 +5,28 @@ import { Globe, Code, Clipboard } from 'lucide-react'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 
 import Box from 'components/elements/Box'
-import Caps from 'components/elements/Caps'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Subhead from 'components/elements/Subhead'
-import Text from 'components/elements/Text'
 
 import ArrowLink from 'components/patterns/ArrowLink'
-import Block from 'components/patterns/Block/Block'
 import Caption from 'components/patterns/Caption/Caption'
 import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 
-import { SectionIcon, UseCaseCard } from 'components/pages/screenshot'
-import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
-import { UseCases } from 'components/pages/screenshot/tool/use-cases'
+import { SectionIcon } from 'components/patterns/Tools/marketing/cards'
+import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
+import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 
 import { EmbedTool } from 'components/pages/embed-url'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
+import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
+import { ApiBanner } from 'components/patterns/Tools/marketing/api-banner'
 
 const FEATURES_LIST = [
   {
@@ -163,8 +163,6 @@ const USE_CASES = [
   }
 ]
 
-/* ─── Hero Section ─────────────────────────────────────── */
-
 const Hero = () => (
   <Flex
     as='section'
@@ -198,130 +196,49 @@ const Hero = () => (
   </Flex>
 )
 
-/* ─── Explanation ────────────────────────────────────── */
-
 const Explanation = () => (
-  <Container
-    as='section'
-    id='why-choose'
-    css={theme({
-      alignItems: 'center',
-      py: SECTION_VERTICAL_SPACING,
-      bg: 'pinky'
-    })}
+  <ReasonsToUse
+    title='Why this is the best embed code generator for any URL'
+    titleVariant={null}
+    reasons={REASON_TO_USE}
   >
-    <Subhead>Why this is the best embed code generator for any URL</Subhead>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [4, 4, 5, 5],
-        maxWidth: [layout.normal, layout.normal, layout.large, layout.large]
-      })}
-    >
-      {REASON_TO_USE.map(({ title, description }) => (
-        <UseCaseCard key={title}>
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 2, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </UseCaseCard>
-      ))}
-    </Box>
-    <Caption
-      css={theme({
-        pt: [4, 4, 5, 5],
-        px: [1, 1, 3, 3],
-        maxWidth: layout.large
-      })}
-    >
-      <Text css={theme({ fontSize: 3, color: 'black' })}>
-        How can an embed code generator be free?
-      </Text>
-      <Text
-        css={theme({ fontSize: 2, color: 'black80', lineHeight: 2, mt: 2 })}
-      >
-        This tool runs on the <Link href='/embed'>Microlink Embed API</Link>,
-        the same infrastructure powering rich previews and iframe embeds at
-        scale. Free for everyday use, no credit card.
-      </Text>
-    </Caption>
-  </Container>
+    <FreeToolNote
+      question='How can an embed code generator be free?'
+      spacing='roomy'
+      answer={
+        <>
+          This tool runs on the <Link href='/embed'>Microlink Embed API</Link>,
+          the same infrastructure powering rich previews and iframe embeds at
+          scale. Free for everyday use, no credit card.
+        </>
+      }
+    />
+  </ReasonsToUse>
 )
-
-/* ─── Banner ─────────────────────────────────────────── */
 
 const Banner = () => (
-  <Block
-    forwardedAs='section'
-    id='pricing'
-    flexDirection='column'
-    css={theme({
-      px: 4,
-      maxHeight: '800px',
-      py: SECTION_VERTICAL_SPACING,
-      width: '100%',
-      overflow: 'hidden',
-      backgroundImage: `radial-gradient(
-        circle at center right,
-        #1d1f4f 0%,
-        #1d1f4f 48%,
-        #272a73 48%,
-        #272a73 52%,
-        #303597 52%,
-        #303597 65%,
-        #3940bb 65%,
-        #3940bb 79%,
-        #3e55ff 79%,
-        #3e55ff 100%
-      )`,
-      borderTop: `${borders[1]} ${colors.white20}`,
-      borderBottom: `${borders[1]} ${colors.white20}`
-    })}
-    blockOne={
-      <Flex
-        css={{
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center'
-        }}
-      >
-        <Subhead css={theme({ color: 'white' })}>
-          Embed API{' '}
-          <span css={theme({ display: 'block', color: 'white60' })}>
-            for developers
-          </span>
-        </Subhead>
-      </Flex>
-    }
-    blockTwo={
-      <Flex
+  <ApiBanner title='Embed API' background='blue'>
+    <Flex
+      css={theme({
+        py: [4, 4, 5, 5],
+        justifyContent: 'center',
+        alignItems: 'flex-start',
+        maxHeight: ['200px', '300px', '400px', '650px'],
+        overflow: 'hidden'
+      })}
+    >
+      <ArrowLink
+        href='/embed'
         css={theme({
-          py: [4, 4, 5, 5],
-          justifyContent: 'center',
-          alignItems: 'flex-start',
-          maxHeight: ['200px', '300px', '400px', '650px'],
-          overflow: 'hidden'
+          color: 'white',
+          fontSize: [2, 2, 3, 3]
         })}
       >
-        <ArrowLink
-          href='/embed'
-          css={theme({
-            color: 'white',
-            fontSize: [2, 2, 3, 3]
-          })}
-        >
-          Explore the Embed API
-        </ArrowLink>
-      </Flex>
-    }
-  />
+        Explore the Embed API
+      </ArrowLink>
+    </Flex>
+  </ApiBanner>
 )
-
-/* ─── API Docs Card ───────────────────────────────────── */
 
 const EmbedApiDocsCard = () => (
   <Container
@@ -370,8 +287,6 @@ const EmbedApiDocsCard = () => (
     </Box>
   </Container>
 )
-
-/* ─── Product Information (FAQ) ────────────────────────── */
 
 const ProductInformation = () => (
   <Faq
@@ -611,8 +526,6 @@ const ProductInformation = () => (
   />
 )
 
-/* ─── Page Head (SEO) ──────────────────────────────────── */
-
 export const Head = () => (
   <Meta
     title='Embed Code Generator: Embed any URL as an Iframe or Card'
@@ -729,8 +642,6 @@ export const Head = () => (
     ]}
   />
 )
-
-/* ─── Page Composition ─────────────────────────────────── */
 
 const EmbedUrlPage = () => (
   <Layout>

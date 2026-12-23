@@ -7,7 +7,7 @@ import Flex from 'components/elements/Flex'
 
 import { NerdStatsToggle } from 'components/patterns/NerdStats/NerdStats'
 
-import { ActionButton } from 'components/pages/screenshot/preview-display-states'
+import { ActionButton } from 'components/patterns/Tools/preview-display-states'
 
 import { SpinningLoader } from '../spinning-loader'
 

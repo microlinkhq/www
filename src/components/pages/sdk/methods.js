@@ -5,7 +5,7 @@ import Box from 'components/elements/Box'
 import Caps from 'components/elements/Caps'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
-import { HOME_CONTENT_WIDTH } from 'components/pages/home/catalog'
+import { HOME_CONTENT_WIDTH } from 'helpers/content-width'
 
 import {
   ContentMockup,
@@ -13,11 +13,8 @@ import {
   SpecializedMockup
 } from 'components/pages/sdk/mockups'
 
-import {
-  METHOD_GROUPS,
-  Section,
-  SectionHeader
-} from 'components/pages/sdk/shared'
+import { Section, SectionHeader } from 'components/pages/integrations/section'
+import { METHOD_GROUPS } from 'components/pages/sdk/shared'
 
 import { colors, space, theme, transition } from 'theme'
 

@@ -4,6 +4,7 @@ import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 
 import { GradientText } from 'components/patterns/ProductStory/section'
+import { alternativeStructured } from 'components/patterns/ProductStory/structured'
 import {
   FREE_PLAN_CONCURRENT_REQUESTS,
   FREE_PLAN_FUNCTION_CODE_SIZE,
@@ -14,8 +15,13 @@ import {
   FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
   PRO_PLAN_FUNCTION_TIMEOUT_SECONDS
 } from 'helpers/plan-timeouts'
-
-const PAGE_URL = 'https://microlink.io/alternative/puppeteer'
+import {
+  ENTRY_VOLUME,
+  RATE_USD,
+  STARTING_PRICE_USD,
+  TOP_PRICE_USD,
+  TOP_VOLUME
+} from 'helpers/pro-plans'
 
 export const SOURCES = {
   installation: 'https://pptr.dev/guides/installation',
@@ -184,8 +190,8 @@ export const PRICING_CAPTION = (
     One request per call, whether it runs your{' '}
     <Link href='/function'>function</Link>, takes a{' '}
     <Link href='/screenshot'>screenshot</Link> or prints a{' '}
-    <Link href='/pdf'>PDF</Link>. The rate holds at $1.07 per thousand calls
-    whichever Pro tier you pick, and a{' '}
+    <Link href='/pdf'>PDF</Link>
+    {`. The rate holds at ${RATE_USD} per thousand calls whichever Pro tier you pick, and a`}{' '}
     <Link href='/features/ttl'>cache hit</Link> costs nothing.
   </Text>
 )
@@ -339,8 +345,7 @@ export const HONESTY = {
     },
     {
       title: 'Very high, steady volume',
-      description:
-        'At millions of pages a month on a flat, predictable load, a dedicated box can cost less per page than $1.07 per 1,000 requests. Count the hours spent keeping it up before you decide: self-hosting is cheaper only if it still wins with them included.'
+      description: `At millions of pages a month on a flat, predictable load, a dedicated box can cost less per page than ${RATE_USD} per 1,000 requests. Count the hours spent keeping it up before you decide: self-hosting is cheaper only if it still wins with them included.`
     },
     {
       title: 'Latency-critical paths with a warm pool',
@@ -466,11 +471,11 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does pricing compare to running my own servers?',
-    text: 'Every Pro tier works out to $1.07 per thousand calls: $49 buys 46,000 a month and $450 buys 420,000, with cache hits billed at zero. A server bills a fixed amount each month, and on top of it come the hours spent upgrading Chrome, fixing fonts and reaping processes. Low or spiky traffic usually favors the API; very high, steady traffic can favor your own box, once those hours are counted.',
+    text: `Every Pro tier works out to ${RATE_USD} per thousand calls: ${STARTING_PRICE_USD} buys ${ENTRY_VOLUME} a month and ${TOP_PRICE_USD} buys ${TOP_VOLUME}, with cache hits billed at zero. A server bills a fixed amount each month, and on top of it come the hours spent upgrading Chrome, fixing fonts and reaping processes. Low or spiky traffic usually favors the API; very high, steady traffic can favor your own box, once those hours are counted.`,
     answer: (
       <div>
-        Every <Link href='/pricing'>Pro tier</Link> works out to $1.07 per
-        thousand calls: $49 buys 46,000 a month and $450 buys 420,000, with{' '}
+        Every <Link href='/pricing'>Pro tier</Link>
+        {` works out to ${RATE_USD} per thousand calls: ${STARTING_PRICE_USD} buys ${ENTRY_VOLUME} a month and ${TOP_PRICE_USD} buys ${TOP_VOLUME}, with`}{' '}
         <Link href='/features/ttl'>cache hits</Link> billed at zero. A server
         bills a fixed amount each month, and on top of it come the hours spent
         upgrading Chrome, fixing fonts and reaping processes. Low or spiky
@@ -485,50 +490,27 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: META.title,
-    description: META.description,
-    url: PAGE_URL,
-    about: {
-      '@type': 'Thing',
-      name: 'Puppeteer',
-      sameAs: 'https://pptr.dev'
-    },
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      keywords: [
-        'puppeteer alternative',
-        'puppeteer in production',
-        'puppeteer screenshot api',
-        'headless chrome api'
-      ],
-      applicationCategory: ['DeveloperApplication', 'WebAPI'],
-      url: 'https://microlink.io/function',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR',
-        url: 'https://microlink.io/pricing'
-      }
-    }
+export const STRUCTURED = alternativeStructured({
+  slug: 'puppeteer',
+  name: META.title,
+  description: META.description,
+  currency: 'EUR',
+  about: {
+    '@type': 'Thing',
+    name: 'Puppeteer',
+    sameAs: 'https://pptr.dev'
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ_ITEMS.map(({ question, text }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text
-      }
-    }))
-  }
-]
+  webApi: {
+    path: '/function',
+    keywords: [
+      'puppeteer alternative',
+      'puppeteer in production',
+      'puppeteer screenshot api',
+      'headless chrome api'
+    ]
+  },
+  faqItems: FAQ_ITEMS
+})
 
 export const TRADEMARKS =
   'Puppeteer, Chrome and Chromium are trademarks of Google LLC. Microlink is not affiliated with or endorsed by Google. Details about Puppeteer, Chrome and AWS Lambda come from their public documentation and may have changed since they were checked.'

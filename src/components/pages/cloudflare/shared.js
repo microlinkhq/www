@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import {
   GradientText,
   MICROLINK_PLAN,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { missing } from 'components/patterns/ProductStory/price-comparison'
@@ -229,8 +229,6 @@ export const FAQ_ITEMS = [
     )
   }
 ]
-
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
 
 export const CLOUDFLARE_CURL = `URL=https://api.cloudflare.com\\
 /client/v4/accounts/$ACCOUNT_ID\\
@@ -492,27 +490,13 @@ export const META = {
   description: `Microlink vs Cloudflare for screenshots: cookie banners removed, proxies in ${PROXY_LOCATION_COUNTRIES} countries on request, and a CDN-hosted image URL from one GET request.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'Cloudflare Screenshot Alternative with Batteries\u00a0Included',
-    description: `Compare Microlink and Cloudflare Browser Run (formerly Browser Rendering) for screenshots. Microlink removes cookie banners and ads by default, routes captures through a proxy in ${PROXY_LOCATION_COUNTRIES} countries on request, and returns CDN-hosted capture URLs you can embed without a backend.`,
-    url: 'https://microlink.io/alternative/cloudflare',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR'
-      }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'cloudflare',
+  name: 'Cloudflare Screenshot Alternative with Batteries\u00a0Included',
+  description: `Compare Microlink and Cloudflare Browser Run (formerly Browser Rendering) for screenshots. Microlink removes cookie banners and ads by default, routes captures through a proxy in ${PROXY_LOCATION_COUNTRIES} countries on request, and returns CDN-hosted capture URLs you can embed without a backend.`,
+  currency: 'EUR',
+  faqItems: FAQ_ITEMS
+})
 
 export const WHY_SWITCH = {
   caption: <>The usual reasons teams move from Cloudflare to Microlink.</>,

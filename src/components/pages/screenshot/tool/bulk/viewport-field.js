@@ -7,7 +7,7 @@ import Flex from 'components/elements/Flex'
 import Input from 'components/elements/Input/Input'
 import Text from 'components/elements/Text'
 
-import { OptionLabel } from 'components/pages/screenshot'
+import { OptionLabel } from 'components/patterns/Tools/layout'
 
 export const ViewportField = ({
   options,
