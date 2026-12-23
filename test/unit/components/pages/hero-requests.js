@@ -188,7 +188,7 @@ describe('product hero requests', () => {
   )
 
   test.each(SCREENSHOT_HEROES)(
-    '$name: traps focus inside its error',
+    '$name: hands its error dialog to the focus trap',
     async ({ Hero }) => {
       await mount(Hero)
       await enter(FIRST)
