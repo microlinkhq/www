@@ -17,6 +17,9 @@ vi.mock('helpers/api-fetch', () => ({
   fetchApi: (...args) => globalThis.__fetchApi(...args)
 }))
 vi.mock('helpers/gtag', () => ({ trackEvent: () => {} }))
+vi.mock('components/elements/CodeEditor/CodeEditor', () => ({
+  Code: ({ children }) => <pre>{children}</pre>
+}))
 vi.mock('components/patterns/SignupLink', () => ({ SignupLink: () => null }))
 vi.mock('components/elements/PdfViewer/PdfViewer', () => ({
   default: () => null
@@ -61,6 +64,7 @@ describe('product hero response details', () => {
       expect(page.text()).toContain('x-cache-status')
 
       await page.click(browserTab(page, 'JSON'))
+      expect(page.text()).toContain('"title": "Answered body"')
       await page.click(page.byLabel('Copy data'))
       expect(writeText.mock.lastCall[0]).toContain('"title": "Answered body"')
       expect(requests).toHaveLength(1)
