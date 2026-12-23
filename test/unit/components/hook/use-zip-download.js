@@ -41,11 +41,12 @@ describe('useZipDownload', () => {
     vi.spyOn(URL, 'revokeObjectURL').mockReturnValue()
     root = createHeadlessRoot({
       document: {
-        body: { appendChild () {}, removeChild () {} },
+        body: { appendChild () {} },
         createElement: () => ({
           click () {
             saved.push(this.download)
-          }
+          },
+          remove () {}
         })
       }
     })

@@ -35,10 +35,8 @@ const renderView = (view, responseData, viewsId) =>
       viewsId={viewsId}
       activeView={view}
       code=''
-      setCode={() => {}}
       responseData={responseData}
       language='Node.js'
-      codeSnippets={{}}
     />
   )
 
@@ -82,10 +80,8 @@ test('an image shows in its panel once it has a URL, and frees it on unmount', a
       viewsId='editor'
       activeView='body'
       code=''
-      setCode={() => {}}
       responseData={IMAGE_RESPONSE}
       language='Node.js'
-      codeSnippets={{}}
     />,
     DECODES_IMAGES
   )

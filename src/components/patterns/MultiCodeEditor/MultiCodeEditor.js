@@ -3,6 +3,7 @@ import CodeCopy from 'components/elements/Codecopy'
 import Flex from 'components/elements/Flex'
 import Box from 'components/elements/Box'
 import { useCodeLanguage } from 'components/hook/use-code-language'
+import { saveBlob } from 'helpers/save-blob'
 import React, { createContext, useContext, useMemo } from 'react'
 import { Download } from 'lucide-react'
 import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
@@ -46,14 +47,7 @@ const DownloadButton = styled('button')`
 
 const downloadFile = (filename, text) => {
   const blob = new Blob([text], { type: 'text/plain;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const anchor = document.createElement('a')
-  anchor.href = url
-  anchor.download = filename
-  document.body.appendChild(anchor)
-  anchor.click()
-  document.body.removeChild(anchor)
-  URL.revokeObjectURL(url)
+  saveBlob(blob, filename)
 }
 
 const ActionComponent = ({

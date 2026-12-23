@@ -11,10 +11,8 @@ export const ACCENT = {
 }
 ```
 
-Pages import it: `import { ACCENT } from 'components/patterns/CustomerStory'`. Never define locally.
-
-The `CtaSection` background tint uses `${colors.link}0F` (hex alpha) directly — no RGB lookup map needed.
+Pages import it: `import { ACCENT } from 'components/patterns/CustomerStory/customers'`. Never define locally.
 
 ## Forbidden
 
-- `pink` / `secondary` / `pinky` / `pinkest` — reserved for `src/pages/features/*.js`.
+- `pink` / `secondary` / `pinky` / `pinkest`: reserved for `src/pages/features/*.js`.

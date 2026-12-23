@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { trackEvent } from 'helpers/gtag'
-import { bufferVideo, canBuffer, saveBlob } from 'helpers/video-downloader'
+import { saveBlob } from 'helpers/save-blob'
+import { bufferVideo, canBuffer } from 'helpers/video-downloader'
 
 export const DOWNLOAD_MODE = {
   checking: 'checking',

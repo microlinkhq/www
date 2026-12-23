@@ -64,7 +64,7 @@ const getComboboxProps = ({ isFocused, history, activeIndex }) =>
       }
 
 export const AddressBar = ({
-  ui: { isFocused },
+  isFocused,
   inputRef,
   displayValue,
   handleChange,

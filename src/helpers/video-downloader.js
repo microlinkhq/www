@@ -7,7 +7,6 @@ export const MAX_FILENAME_LENGTH = 80
 const DEFAULT_FILENAME = 'video'
 const DEFAULT_EXTENSION = 'mp4'
 export const DEFAULT_CONTENT_TYPE = 'video/mp4'
-export const REVOKE_DELAY_MS = 40 * 1000
 
 const VIDEO_REQUEST = { referrerPolicy: 'no-referrer' }
 
@@ -123,15 +122,4 @@ export const bufferVideo = async (
     throw new VideoTooBigError()
   }
   return readBody(response, { total: size, onProgress })
-}
-
-export const saveBlob = (blob, filename) => {
-  const href = URL.createObjectURL(blob)
-  const anchor = document.createElement('a')
-  anchor.href = href
-  anchor.download = filename
-  document.body.appendChild(anchor)
-  anchor.click()
-  anchor.remove()
-  setTimeout(() => URL.revokeObjectURL(href), REVOKE_DELAY_MS)
 }

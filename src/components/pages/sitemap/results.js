@@ -8,6 +8,7 @@ import Text from 'components/elements/Text'
 import { Button } from 'components/elements/Button/Button'
 import { Link } from 'components/elements/Link'
 import { useClipboard } from 'components/hook/use-clipboard'
+import { saveBlob } from 'helpers/save-blob'
 
 const ROW_HEIGHT = 44
 const VIEWPORT_ROWS = 12
@@ -107,12 +108,7 @@ const UrlRow = ({ url }) => (
 
 const downloadTxt = urls => {
   const blob = new Blob([urls.join('\n')], { type: 'text/plain' })
-  const href = URL.createObjectURL(blob)
-  const anchor = document.createElement('a')
-  anchor.href = href
-  anchor.download = 'sitemap-urls.txt'
-  anchor.click()
-  URL.revokeObjectURL(href)
+  saveBlob(blob, 'sitemap-urls.txt')
 }
 
 const ActionButton = props => <Button type='button' {...props} />

@@ -11,7 +11,6 @@ export const useExecuteRequest = ({
   url,
   mqlOpts,
   requestKey,
-  onLoadingChange,
   setIsLoading,
   setResponseData
 }) => {
@@ -24,7 +23,6 @@ export const useExecuteRequest = ({
   return useCallback(async () => {
     const startedKey = requestKey
     setIsLoading(true)
-    onLoadingChange?.(true)
     let applied = false
     try {
       const result = await (async () => {
@@ -58,9 +56,8 @@ export const useExecuteRequest = ({
     } finally {
       if (latestKeyRef.current === startedKey) {
         setIsLoading(false)
-        onLoadingChange?.(false)
       }
     }
     return applied
-  }, [url, mqlOpts, requestKey, onLoadingChange, setIsLoading, setResponseData])
+  }, [url, mqlOpts, requestKey, setIsLoading, setResponseData])
 }

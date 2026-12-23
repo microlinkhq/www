@@ -11,7 +11,10 @@ vi.mock('helpers/gtag', () => ({ trackEvent: vi.fn() }))
 
 vi.mock('helpers/video-downloader', () => ({
   canBuffer: (url, options) => globalThis.__video.canBuffer(url, options),
-  bufferVideo: (url, options) => globalThis.__video.bufferVideo(url, options),
+  bufferVideo: (url, options) => globalThis.__video.bufferVideo(url, options)
+}))
+
+vi.mock('helpers/save-blob', () => ({
   saveBlob: (blob, filename) => globalThis.__video.saved.push([blob, filename])
 }))
 

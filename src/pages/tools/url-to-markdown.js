@@ -24,6 +24,7 @@ import isUrl from 'is-url-http/lightweight'
 import { normalizeUrl } from 'helpers/url-input'
 import styled, { keyframes } from 'styled-components'
 import microlink from 'helpers/microlink'
+import { saveBlob } from 'helpers/save-blob'
 
 import Box from 'components/elements/Box'
 import { Button } from 'components/elements/Button/Button'
@@ -948,14 +949,7 @@ const MarkdownPreviewDisplay = ({
     ensureSavedThen(text => {
       if (!text) return
       const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' })
-      const url = URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      a.download = `markdown-${Date.now()}.md`
-      document.body.appendChild(a)
-      a.click()
-      document.body.removeChild(a)
-      URL.revokeObjectURL(url)
+      saveBlob(blob, `markdown-${Date.now()}.md`)
       setDownloaded(true)
       setTimeout(() => setDownloaded(false), 1500)
     })
@@ -1318,12 +1312,7 @@ const MarkdownTool = () => {
   const handleHistoryDownload = useCallback(entry => {
     if (!entry.markdown) return
     const blob = new Blob([entry.markdown], { type: 'text/markdown' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = getHistoryFilename(entry)
-    a.click()
-    URL.revokeObjectURL(url)
+    saveBlob(blob, getHistoryFilename(entry))
   }, [])
 
   const handleRetry = useCallback(() => {

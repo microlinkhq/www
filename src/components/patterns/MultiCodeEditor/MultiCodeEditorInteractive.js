@@ -20,20 +20,14 @@ import {
 } from './interactive/editor-state'
 import { useExecuteRequest } from './interactive/use-execute-request'
 import { useSnippetCode } from './interactive/use-snippet-code'
-import {
-  showResponseFade,
-  useAutoExecute,
-  useCurrentViewText
-} from './interactive/hooks'
+import { showResponseFade, useCurrentViewText } from './interactive/hooks'
+
+const DEFAULT_VIEW = 'code'
 
 function MultiCodeEditorInteractive ({
   mqlCode: mqlCodeProps,
   height = 180,
-  editable = false,
-  autoExecute = false,
-  bodyPreviewOnly = false,
   defaultResponseData,
-  onLoadingChange,
   headerContent,
   showAction = true,
   contentId,
@@ -59,27 +53,20 @@ function MultiCodeEditorInteractive ({
   )
 
   const snippet = codeSnippets[language] || ''
-  const [code, setCode] = useSnippetCode({ url, snippet })
+  const code = useSnippetCode({ url, snippet })
   const initialResponseData = defaultResponseData ?? null
   const [responseData, setResponseData] = useState(initialResponseData)
   const [isLoading, setIsLoading] = useState(false)
-  const normalizedDefaultView = bodyPreviewOnly ? 'body' : 'code'
-  const [activeView, setActiveView] = useState(normalizedDefaultView)
+  const [activeView, setActiveView] = useState(DEFAULT_VIEW)
   const [isExpanded, setIsExpanded] = useState(false)
   const viewsId = useId()
-  const navigationId = !bodyPreviewOnly && responseData ? viewsId : null
+  const navigationId = responseData ? viewsId : null
 
   const requestKey = JSON.stringify(mqlCodeProps ?? null)
-  const [previousDefaults, setPreviousDefaults] = useState({
-    normalizedDefaultView,
-    requestKey
-  })
-  if (
-    previousDefaults.normalizedDefaultView !== normalizedDefaultView ||
-    previousDefaults.requestKey !== requestKey
-  ) {
-    setPreviousDefaults({ normalizedDefaultView, requestKey })
-    setActiveView(normalizedDefaultView)
+  const [previousRequestKey, setPreviousRequestKey] = useState(requestKey)
+  if (requestKey !== previousRequestKey) {
+    setPreviousRequestKey(requestKey)
+    setActiveView(DEFAULT_VIEW)
     setResponseData(initialResponseData)
     setIsLoading(false)
     setIsExpanded(false)
@@ -88,14 +75,13 @@ function MultiCodeEditorInteractive ({
   const [previousLanguage, setPreviousLanguage] = useState(language)
   if (language !== previousLanguage) {
     setPreviousLanguage(language)
-    setActiveView(normalizedDefaultView)
+    setActiveView(DEFAULT_VIEW)
   }
 
   const parseCodeAndExecute = useExecuteRequest({
     url,
     mqlOpts,
     requestKey,
-    onLoadingChange,
     setIsLoading,
     setResponseData
   })
@@ -109,14 +95,6 @@ function MultiCodeEditorInteractive ({
       })
     }
   }, [isLoading, parseCodeAndExecute])
-
-  useAutoExecute({
-    autoExecute,
-    url,
-    mqlOpts,
-    normalizedDefaultView,
-    executeRequest
-  })
 
   const handleViewClick = useCallback(
     view => {
@@ -150,16 +128,13 @@ function MultiCodeEditorInteractive ({
   })
 
   const MemoizedActionComponent = useCallback(
-    () =>
-      bodyPreviewOnly
-        ? null
-        : (
-          <TerminalActions
-            handleOpenInBrowser={opensInBrowser ? handleOpenInBrowser : undefined}
-            getCurrentViewText={getCurrentViewText}
-          />
-          ),
-    [bodyPreviewOnly, opensInBrowser, handleOpenInBrowser, getCurrentViewText]
+    () => (
+      <TerminalActions
+        handleOpenInBrowser={opensInBrowser ? handleOpenInBrowser : undefined}
+        getCurrentViewText={getCurrentViewText}
+      />
+    ),
+    [opensInBrowser, handleOpenInBrowser, getCurrentViewText]
   )
 
   if (!url && !responseData) {
@@ -203,11 +178,8 @@ function MultiCodeEditorInteractive ({
               viewsId={navigationId}
               activeView={activeView}
               code={code}
-              setCode={setCode}
-              editable={editable}
               responseData={responseData}
               language={language}
-              codeSnippets={codeSnippets}
             />
 
             <If
@@ -218,7 +190,7 @@ function MultiCodeEditorInteractive ({
             />
           </div>
 
-          {!bodyPreviewOnly && activeView === 'code' && (
+          {activeView === 'code' && (
             <Toolbar
               currentLanguage={language}
               onLanguageChange={handleLanguageChange}

@@ -98,6 +98,9 @@ describe('API URL bars', () => {
       await page.click(page.byLabel('Copy API URL'))
       expect(writeText.mock.calls).toEqual([[copied]])
       expect(page.byLabel('Copied!')).toBeDefined()
+      expect(
+        page.all(node => node.attributes.class === 'icon-check')
+      ).toHaveLength(1)
 
       await page.wait(COPIED_MS)
       expect(page.byLabel('Copied!')).toBeUndefined()
@@ -129,7 +132,21 @@ describe('API URL bars', () => {
     page = await mountInFakeDom(<ApiUrlBar url={API} />)
   })
 
-  test('a browser without a clipboard ignores the copy', async () => {
+  test('a browser without a clipboard copies through the selection', async () => {
+    vi.stubGlobal('navigator', {})
+    page = await mountInFakeDom(<PdfCapabilities />)
+    page.document.body = page.document.createElement('body')
+    page.document.execCommand = vi.fn(() => true)
+    const createElement = page.document.createElement
+    page.document.createElement = name =>
+      Object.assign(createElement(name), { select () {} })
+
+    await page.click(page.byLabel('Copy API URL'))
+    expect(page.document.execCommand.mock.calls).toEqual([['copy']])
+    expect(page.byLabel('Copied!')).toBeDefined()
+  })
+
+  test('a browser that cannot copy at all ignores the click', async () => {
     vi.stubGlobal('navigator', {})
     page = await mountInFakeDom(<PdfCapabilities />)
     const button = page.byLabel('Copy API URL')

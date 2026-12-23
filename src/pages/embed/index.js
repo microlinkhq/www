@@ -4,8 +4,6 @@ import {
   layout,
   colors,
   theme,
-  transition,
-  radii,
   shadows
 } from 'theme'
 import React from 'react'
@@ -36,7 +34,7 @@ import { PreviewBrowser } from 'components/patterns/BrowserToolbar/PreviewBrowse
 import Caption from 'components/patterns/Caption/Caption'
 import { CapabilityList } from 'components/patterns/CapabilityList'
 import { Clients } from 'components/patterns/Clients'
-import { CUSTOMERS, customerPath } from 'components/patterns/CustomerStory'
+import { CustomerStories } from 'components/patterns/CustomerStory/CustomerStories'
 import { CONTACT_QUESTION } from 'components/patterns/Faq/contact-question'
 import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
@@ -45,14 +43,13 @@ import Layout from 'components/patterns/Layout'
 import Block from 'components/patterns/Block/Block'
 import { ToolPlayground } from 'components/patterns/ToolPlayground'
 import { ProductFaq } from 'components/patterns/ProductStory/faq'
+import { ProductPricing } from 'components/patterns/ProductStory/pricing'
 import OpenSource, { getRepoStars } from 'components/patterns/OpenSource'
 import MicrolinkCard from 'components/patterns/Microlink/Microlink'
 import {
   IframePreviewsShowcase,
   InteractiveExample
 } from 'components/pages/embed'
-import { CurrencyProvider } from 'components/hook/use-currency'
-import Plans from 'components/patterns/Plans/Plans'
 
 import {
   siBandcamp,
@@ -704,40 +701,6 @@ const CopyPasteEmbed = () => (
   </Container>
 )
 
-const Pricing = () => {
-  return (
-    <CurrencyProvider>
-      <Box
-        as='section'
-        id='pricing'
-        css={theme({ bg: 'pinky', py: SECTION_VERTICAL_SPACING })}
-      >
-        <Container
-          css={theme({
-            alignItems: 'center',
-            maxWidth: '100%'
-          })}
-        >
-          <Subhead variant='gradient'>Start free, scale when ready</Subhead>
-          <Caption
-            forwardedAs='div'
-            css={theme({
-              pt: [3, 3, 4, 4],
-              px: [4, 4, 4, 0],
-              maxWidth: layout.normal
-            })}
-          >
-            Free API key, no credit card. Embed any URL with{' '}
-            {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day and upgrade when
-            production traffic kicks in.
-          </Caption>
-        </Container>
-        <Plans footer='compare' />
-      </Box>
-    </CurrencyProvider>
-  )
-}
-
 const REPOS = ['sdk', 'cards', 'metascraper']
 
 const SDK_CODE_SNIPPET = `
@@ -898,153 +861,6 @@ const EMBED_FEATURES = [
       'Step-by-step embed guide covering the API, the iframe parameter, custom HTML/CSS, and AI-generated previews, with runnable examples for every workflow.'
   }
 ]
-
-const CUSTOMER_STORY_SLUGS = ['mymahi', 'luckynote']
-
-const CustomerStoryCard = styled('a')`
-  ${theme({
-    bg: 'white',
-    border: 1,
-    borderColor: 'black10',
-    borderRadius: 3,
-    p: [3, 3, 4, 4],
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 3,
-    textDecoration: 'none',
-    color: 'inherit'
-  })}
-  box-shadow: ${shadows[1]};
-  transition: border-color ${transition.short};
-
-  @media (prefers-reduced-motion: no-preference) {
-    @media (hover: hover) and (pointer: fine) {
-      transition: transform ${transition.short},
-        border-color ${transition.short};
-
-      &:hover {
-        transform: translateY(-1px);
-        border-color: ${colors.black20};
-      }
-    }
-  }
-
-  &:focus-visible {
-    outline: ${borders[2]} ${colors.link};
-    outline-offset: ${radii[1]};
-  }
-`
-
-const CustomerStoryGrid = styled(Box)`
-  display: grid;
-  grid-template-columns: 1fr;
-  ${theme({ gap: [3, 3, 4, 4], width: '100%', maxWidth: layout.normal })}
-
-  @media (min-width: 768px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-`
-
-const CustomerStoryLogo = styled('img')`
-  ${theme({
-    display: 'block',
-    width: '40px',
-    height: '40px',
-    borderRadius: 2
-  })}
-  object-fit: cover;
-`
-
-const CustomerStories = () => {
-  const stories = CUSTOMER_STORY_SLUGS.flatMap(slug => {
-    const story = CUSTOMERS.find(c => c.slug === slug)
-    return story ? [story] : []
-  })
-
-  if (stories.length === 0) return null
-
-  return (
-    <Container
-      id='customer-stories'
-      as='section'
-      css={theme({
-        alignItems: 'center',
-        maxWidth: layout.large,
-        py: SECTION_VERTICAL_SPACING
-      })}
-    >
-      <Subhead
-        css={theme({
-          textAlign: 'center',
-          px: [4, 4, 4, 0]
-        })}
-      >
-        Already shipping in <span css={{ color: ACCENT }}>real products</span>
-      </Subhead>
-      <Caption
-        css={theme({
-          pt: [2, 2, 3, 3],
-          px: [4, 4, 4, 0],
-          maxWidth: layout.normal,
-          textAlign: 'center'
-        })}
-      >
-        How MyMahi powers its newsfeed and Luckynote unfurls links inside notes:
-        two short reads on the embed API in production.
-      </Caption>
-      <CustomerStoryGrid css={theme({ pt: [3, 3, 4, 4], px: [3, 4, 0, 0] })}>
-        {stories.map(({ slug, name, blurb, icon }) => (
-          <CustomerStoryCard
-            key={slug}
-            href={customerPath(slug)}
-            data-event-location='Embed'
-            data-event-name={`Customer Story ${name}`}
-          >
-            <Flex css={theme({ alignItems: 'center', gap: 2 })}>
-              <CustomerStoryLogo
-                src={icon}
-                alt=''
-                width='40'
-                height='40'
-                loading='lazy'
-                decoding='async'
-              />
-              <Text
-                css={theme({
-                  color: 'black',
-                  fontSize: 2,
-                  fontWeight: 'bold',
-                  lineHeight: 1
-                })}
-              >
-                {name}
-              </Text>
-            </Flex>
-            <Text
-              css={theme({
-                color: 'black70',
-                fontSize: 1,
-                lineHeight: 2
-              })}
-            >
-              {blurb}
-            </Text>
-            <Text
-              css={theme({
-                mt: 'auto',
-                fontSize: [0, 1, 1, 1],
-                fontWeight: 'bold',
-                color: ACCENT
-              })}
-            >
-              Read story →
-            </Text>
-          </CustomerStoryCard>
-        ))}
-      </CustomerStoryGrid>
-    </Container>
-  )
-}
 
 const CTA_LINKS = [
   { href: '/docs/guides/embed', label: 'Read the embed guide' },
@@ -1481,7 +1297,9 @@ const EmbedPage = () => {
               <Capabilities />
               <CopyPasteEmbed />
               <Clients />
-              <Pricing />
+              <ProductPricing
+                caption={`Free API key, no credit card. Embed any URL with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests a day and upgrade when production traffic kicks in.`}
+              />
               <SdkSection />
               <OpenSource
                 repos={REPOS}
@@ -1525,7 +1343,14 @@ const EmbedPage = () => {
                 }
                 features={EMBED_FEATURES}
               />
-              <CustomerStories />
+              <CustomerStories
+                slugs={['mymahi', 'luckynote']}
+                accent={ACCENT}
+                eventLocation='Embed'
+              >
+                How MyMahi powers its newsfeed and Luckynote unfurls links
+                inside notes: two short reads on the embed API in production.
+              </CustomerStories>
               <ProductInformation />
               <CallToAction />
             </>

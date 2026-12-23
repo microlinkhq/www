@@ -24,6 +24,7 @@ Product use cases live under a vertical hub and are rendered by the shared
   vertical: 'website-screenshot',
   name: 'Mobile screenshot at any viewport',
   blurb: 'One sentence, what the developer gets.',
+  cta: 'Capture mobile screenshots',
   category: 'Screenshot API',
   keywords: ['mobile website screenshot api', 'screenshot viewport'],
   related: [
@@ -147,9 +148,12 @@ export default UseCaseMobileScreenshotPage
   cases. Descriptive anchors only.
 - Cache hits do not count against the quota. Never write that cached responses count or
   cost less.
-- Only documented claims: 25 req/day free, 99.9% SLA on every paid plan, no throttling,
-  24 h default cache, `ttl` 1 min to 31 d (Pro), automatic proxy resolution (Pro),
-  `proxy.location` ISO country codes. Never say autoscaling.
+- Only documented claims. The free plan limits are in `src/helpers/free-tier.js` (5 requests
+  a day, 2 at a time). Paid plans have a 99.9% SLA and no throttling. The cache lasts 24 h by
+  default and `ttl` goes from 1 min to 31 d. `ttl`, `proxy` and `headers` need an API key, and
+  the free one works. Automatic proxy resolution comes with any API key, but only for
+  requests that fetch HTML: screenshots and PDFs use a proxy only when you set one.
+  `proxy.location` takes ISO country codes. Never say autoscaling.
 - Task-shaped, verb-first titles that name the output and the constraint. Never
   "Free", "Tool", "Generator" (owned by `/tools`) nor the "<X> API:" prefix (owned by `/features`).
 - Cross-vertical intents (spikes, proxy, geolocation) must differ in h1, parameters,
@@ -196,4 +200,5 @@ Rules learned from the first run (social media vertical, 2026-12-04):
 
 ## Verification
 
-`npm test` runs `standard` and the two use-case suites (`test/integration/use-cases/*.js`).
+`npx vitest --no-watch --project integration use-cases` runs the two use-case suites
+(`test/integration/use-cases/*.js`). `npm test` runs `standard` and every test project.

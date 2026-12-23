@@ -1,6 +1,6 @@
 import prependHttp from 'prepend-http'
 import microlink from './microlink'
-import { saveBlob } from './video-downloader'
+import { saveBlob } from './save-blob'
 
 export const THEMES = ['light', 'dark']
 export const DEFAULT_THEME = 'light'

@@ -75,6 +75,7 @@ import { PDF_SETTINGS } from 'components/pages/pdf/tool/settings'
 import { SettingsCompareSlider } from 'components/pages/pdf/tool/settings-compare-slider'
 import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { ENTRY_VOLUME } from 'helpers/pro-plans'
 import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
 import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
 import {
@@ -952,7 +953,7 @@ export const Head = () => (
             name: 'Can I bulk convert URLs to PDF from a Chrome extension?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Yes. The Microlink Website to PDF Chrome extension runs this bulk converter from Chrome’s side panel and raises the batch size to 100 URLs, with the same PDF options and automatic ZIP download. It is free to install with ${KEYLESS_REQUESTS_PER_DAY} conversions per day, and a Microlink PDF API subscription unlocks up to 46,000 conversions per month.`
+              text: `Yes. The Microlink Website to PDF Chrome extension runs this bulk converter from Chrome’s side panel and raises the batch size to 100 URLs, with the same PDF options and automatic ZIP download. It is free to install with ${KEYLESS_REQUESTS_PER_DAY} conversions per day, and a Microlink PDF API subscription unlocks up to ${ENTRY_VOLUME} conversions per month.`
             }
           }
         ]

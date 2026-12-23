@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback } from 'react'
 
 const isTextContentType = contentType => contentType.startsWith('text/')
 
@@ -35,26 +35,6 @@ export const responseBodyText = ({ body, headers }) => {
 
 export const showResponseFade = responseData =>
   !contentTypeOf(responseData?.headers).includes('image/')
-
-export const useAutoExecute = ({
-  autoExecute,
-  url,
-  mqlOpts,
-  normalizedDefaultView,
-  executeRequest
-}) => {
-  const autoExecutedRef = useRef('')
-
-  useEffect(() => {
-    if (!autoExecute || !url) return
-
-    const key = `${url}:${JSON.stringify(mqlOpts)}:${normalizedDefaultView}`
-    if (autoExecutedRef.current === key) return
-
-    autoExecutedRef.current = key
-    executeRequest()
-  }, [autoExecute, executeRequest, mqlOpts, normalizedDefaultView, url])
-}
 
 export const currentViewText = ({ activeView, code, responseData }) => {
   switch (activeView) {

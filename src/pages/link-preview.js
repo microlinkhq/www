@@ -1,14 +1,4 @@
-import {
-  SECTION_VERTICAL_SPACING,
-  borders,
-  breakpoints,
-  layout,
-  colors,
-  theme,
-  transition,
-  radii,
-  shadows
-} from 'theme'
+import { SECTION_VERTICAL_SPACING, layout, colors, theme } from 'theme'
 import React, { useState } from 'react'
 import styled, { keyframes } from 'styled-components'
 
@@ -17,8 +7,7 @@ import { trimMs } from 'helpers/trim-ms'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 
 import Box from 'components/elements/Box'
-import TimingsBand from 'components/patterns/Timings'
-import Caps from 'components/elements/Caps'
+import TimingsBand, { Stat } from 'components/patterns/Timings'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
@@ -36,7 +25,7 @@ import { PreviewBrowser } from 'components/patterns/BrowserToolbar/PreviewBrowse
 import Caption from 'components/patterns/Caption/Caption'
 import { CapabilityList } from 'components/patterns/CapabilityList'
 import { Clients } from 'components/patterns/Clients'
-import { CUSTOMERS, customerPath } from 'components/patterns/CustomerStory'
+import { CustomerStories } from 'components/patterns/CustomerStory/CustomerStories'
 import { CONTACT_QUESTION } from 'components/patterns/Faq/contact-question'
 import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
@@ -44,12 +33,11 @@ import FetchProvider from 'components/patterns/FetchProvider'
 import Layout from 'components/patterns/Layout'
 import { ToolPlayground } from 'components/patterns/ToolPlayground'
 import { ProductFaq } from 'components/patterns/ProductStory/faq'
+import { ProductPricing } from 'components/patterns/ProductStory/pricing'
 import OpenSource, { getRepoStars } from 'components/patterns/OpenSource'
 import { PREVIEW_VARIANTS } from 'components/pages/embed'
 import { CopyPastePreview } from 'components/pages/link-preview/copy-paste-preview'
 import { HERO_LAYOUT } from 'components/pages/link-preview/shared'
-import { CurrencyProvider } from 'components/hook/use-currency'
-import Plans from 'components/patterns/Plans/Plans'
 
 import { useHealthcheck } from 'components/hook/use-healthcheck'
 
@@ -265,129 +253,27 @@ const Timings = () => {
         fontVariantNumeric: 'tabular-nums'
       })}
     >
-      <Flex
-        css={theme({
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          flexDirection: 'column'
-        })}
-      >
-        <Subhead
-          forwardedAs='div'
-          css={theme({
-            fontSize: ['28px', '34px', '42px', '42px'],
-            color: 'white',
-            fontWeight: 'bold'
-          })}
-        >
-          {trimMs(healthcheck.meta.p95_pretty)}
-          <Caption
-            forwardedAs='div'
-            css={theme({
-              ml: 1,
-              color: 'white',
-              display: 'inline',
-              fontWeight: 'bold'
-            })}
-          >
-            secs
-          </Caption>
-        </Subhead>
-        <Caption forwardedAs='div' css={theme({ color: 'white60', pt: 2 })}>
-          {['P95', 'response time'].map(children => (
-            <Caps
-              key={children}
-              css={theme({ fontWeight: 'bold', fontSize: [0, 2, 2, 2] })}
-            >
-              {children}
-            </Caps>
-          ))}
-        </Caption>
-      </Flex>
+      <Stat
+        size='medium'
+        value={trimMs(healthcheck.meta.p95_pretty)}
+        unit='secs'
+        label={['P95', 'response time']}
+      />
       <Hide breakpoints={[0]}>
-        <Flex
-          css={theme({
-            display: 'inline-flex',
-            px: [2, 2, 2, 5],
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexDirection: 'column'
-          })}
-        >
-          <Subhead
-            forwardedAs='div'
-            css={theme({
-              fontSize: ['28px', '34px', '42px', '42px'],
-              color: 'white',
-              fontWeight: 'bold'
-            })}
-          >
-            {trimMs(healthcheck.meta.avg_pretty)}
-            <Caption
-              forwardedAs='div'
-              css={theme({
-                ml: 1,
-                color: 'white',
-                display: 'inline',
-                fontWeight: 'bold'
-              })}
-            >
-              secs
-            </Caption>
-          </Subhead>
-          <Caption forwardedAs='div' css={theme({ color: 'white60', pt: 2 })}>
-            {['average', 'response time'].map(children => (
-              <Caps
-                key={children}
-                css={theme({ fontWeight: 'bold', fontSize: [0, 2, 2, 2] })}
-              >
-                {children}
-              </Caps>
-            ))}
-          </Caption>
-        </Flex>
+        <Stat
+          size='medium'
+          px={[2, 2, 2, 5]}
+          value={trimMs(healthcheck.meta.avg_pretty)}
+          unit='secs'
+          label={['average', 'response time']}
+        />
       </Hide>
-      <Flex
-        css={theme({
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          flexDirection: 'column'
-        })}
-      >
-        <Subhead
-          forwardedAs='div'
-          css={theme({
-            fontSize: ['28px', '34px', '42px', '42px'],
-            color: 'white',
-            fontWeight: 'bold'
-          })}
-        >
-          {UPTIME_SLA}
-          <Caption
-            forwardedAs='div'
-            css={theme({
-              ml: 1,
-              color: 'white',
-              display: 'inline',
-              fontWeight: 'bold'
-            })}
-          >
-            %
-          </Caption>
-        </Subhead>
-        <Caption forwardedAs='div' css={theme({ color: 'white60', pt: 2 })}>
-          {['SLA on', 'paid plans'].map(children => (
-            <Caps
-              key={children}
-              css={theme({ fontWeight: 'bold', fontSize: [0, 2, 2, 2] })}
-            >
-              {children}
-            </Caps>
-          ))}
-        </Caption>
-      </Flex>
+      <Stat
+        size='medium'
+        value={UPTIME_SLA}
+        unit='%'
+        label={['SLA on', 'paid plans']}
+      />
     </Flex>
   )
 
@@ -734,189 +620,7 @@ const Capabilities = ({ data }) => (
 
 // ─── Customer Stories ─────────────────────────────────────────────────────────
 
-const CUSTOMER_STORY_SLUGS = ['mymahi', 'luckynote', 'techtailors']
-
-const CustomerStoryCard = styled('a')`
-  ${theme({
-    bg: 'white',
-    border: 1,
-    borderColor: 'black10',
-    borderRadius: 3,
-    p: [3, 3, 4, 4],
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 3,
-    textDecoration: 'none',
-    color: 'inherit'
-  })}
-  box-shadow: ${shadows[1]};
-  transition: border-color ${transition.short};
-
-  @media (prefers-reduced-motion: no-preference) {
-    @media (hover: hover) and (pointer: fine) {
-      transition: transform ${transition.short},
-        border-color ${transition.short};
-
-      &:hover {
-        transform: translateY(-1px);
-        border-color: ${colors.black20};
-      }
-    }
-  }
-
-  &:focus-visible {
-    outline: ${borders[2]} ${colors.link};
-    outline-offset: ${radii[1]};
-  }
-`
-
-const CustomerStoryGrid = styled(Box)`
-  display: grid;
-  grid-template-columns: 1fr;
-  ${theme({ gap: [3, 3, 4, 4], width: '100%', maxWidth: layout.large })}
-
-  @media (min-width: ${breakpoints[1]}) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-`
-
-const CustomerStoryLogo = styled('img')`
-  ${theme({
-    display: 'block',
-    width: '40px',
-    height: '40px',
-    borderRadius: 2
-  })}
-  object-fit: cover;
-`
-
-const CustomerStories = () => {
-  const stories = CUSTOMER_STORY_SLUGS.flatMap(slug => {
-    const story = CUSTOMERS.find(c => c.slug === slug)
-    return story ? [story] : []
-  })
-
-  if (stories.length === 0) return null
-
-  return (
-    <Container
-      id='customer-stories'
-      as='section'
-      css={theme({
-        alignItems: 'center',
-        maxWidth: layout.large,
-        py: SECTION_VERTICAL_SPACING
-      })}
-    >
-      <Subhead
-        css={theme({
-          textAlign: 'center',
-          px: [4, 4, 4, 0]
-        })}
-      >
-        Already shipping in <span css={{ color: ACCENT }}>real products</span>
-      </Subhead>
-      <Caption
-        css={theme({
-          pt: [2, 2, 3, 3],
-          px: [4, 4, 4, 0],
-          maxWidth: layout.normal,
-          textAlign: 'center'
-        })}
-      >
-        How MyMahi powers its newsfeed, Luckynote unfurls links inside notes,
-        and TechTailors adds previews to the client sites it builds: three short
-        reads on the link preview API in production.
-      </Caption>
-      <CustomerStoryGrid css={theme({ pt: [3, 3, 4, 4], px: [3, 4, 0, 0] })}>
-        {stories.map(({ slug, name, blurb, icon }) => (
-          <CustomerStoryCard
-            key={slug}
-            href={customerPath(slug)}
-            data-event-location='LinkPreview'
-            data-event-name={`Customer Story ${name}`}
-          >
-            <Flex css={theme({ alignItems: 'center', gap: 2 })}>
-              <CustomerStoryLogo
-                src={icon}
-                alt=''
-                width='40'
-                height='40'
-                loading='lazy'
-                decoding='async'
-              />
-              <Text
-                css={theme({
-                  color: 'black',
-                  fontSize: 2,
-                  fontWeight: 'bold',
-                  lineHeight: 1
-                })}
-              >
-                {name}
-              </Text>
-            </Flex>
-            <Text
-              css={theme({
-                color: 'black70',
-                fontSize: 1,
-                lineHeight: 2
-              })}
-            >
-              {blurb}
-            </Text>
-            <Text
-              css={theme({
-                mt: 'auto',
-                fontSize: [0, 1, 1, 1],
-                fontWeight: 'bold',
-                color: ACCENT
-              })}
-            >
-              Read story →
-            </Text>
-          </CustomerStoryCard>
-        ))}
-      </CustomerStoryGrid>
-    </Container>
-  )
-}
-
 // ─── Pricing ──────────────────────────────────────────────────────────────────
-
-const Pricing = () => {
-  return (
-    <CurrencyProvider>
-      <Box
-        as='section'
-        id='pricing'
-        css={theme({ bg: 'pinky', py: SECTION_VERTICAL_SPACING })}
-      >
-        <Container
-          css={theme({
-            alignItems: 'center',
-            maxWidth: '100%'
-          })}
-        >
-          <Subhead variant='gradient'>Start free, scale when ready</Subhead>
-          <Caption
-            forwardedAs='div'
-            css={theme({
-              pt: [3, 3, 4, 4],
-              px: [4, 4, 4, 0],
-              maxWidth: layout.normal
-            })}
-          >
-            Free API key, no credit card. Preview any URL with proxy rotation,
-            headers and ttl included, and upgrade when production traffic kicks
-            in.
-          </Caption>
-        </Container>
-        <Plans footer='compare' />
-      </Box>
-    </CurrencyProvider>
-  )
-}
 
 // ─── Open Source ──────────────────────────────────────────────────────────────
 
@@ -1438,7 +1142,7 @@ const LinkPreviewBody = ({ status, doFetch, data, response }) => {
       <Capabilities data={unifiedData} />
       <CopyPastePreview data={unifiedData} />
       <Clients />
-      <Pricing />
+      <ProductPricing caption='Free API key, no credit card. Preview any URL with proxy rotation, headers and ttl included, and upgrade when production traffic kicks in.' />
       <OpenSource
         repos={REPOS}
         accent={ACCENT}
@@ -1496,7 +1200,15 @@ const LinkPreviewBody = ({ status, doFetch, data, response }) => {
         }
         features={LINK_PREVIEW_FEATURES}
       />
-      <CustomerStories />
+      <CustomerStories
+        slugs={['mymahi', 'luckynote', 'techtailors']}
+        accent={ACCENT}
+        eventLocation='LinkPreview'
+      >
+        How MyMahi powers its newsfeed, Luckynote unfurls links inside notes,
+        and TechTailors adds previews to the client sites it builds: three short
+        reads on the link preview API in production.
+      </CustomerStories>
       <ProductInformation />
       <CallToAction />
     </>

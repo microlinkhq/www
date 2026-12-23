@@ -37,17 +37,6 @@ export const DocumentHeader = styled(Flex)`
   border-bottom: ${borders[1]} ${colors.black05};
 `
 
-const caretPulse = keyframes`
-  0%, 100% {
-    border-color: ${colors.black10};
-    background: ${colors.white};
-  }
-  50% {
-    border-color: ${colors.black20};
-    background: ${colors.gray0};
-  }
-`
-
 export const SourceBar = styled(Flex)`
   ${theme({
     flex: 1,
@@ -70,12 +59,6 @@ export const SourceBar = styled(Flex)`
       background: ${colors.gray0};
     `}
 
-  ${({ $isPulsing }) =>
-    $isPulsing &&
-    css`
-      animation: ${caretPulse} 2s ease-in-out 2;
-    `}
-
   &:focus-within {
     border-color: ${colors.black20};
     background: ${colors.gray0};
@@ -83,7 +66,6 @@ export const SourceBar = styled(Flex)`
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
-    animation: none;
   }
 `
 

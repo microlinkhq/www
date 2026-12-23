@@ -1,17 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 
+import { saveBlob } from 'helpers/save-blob'
 import { ZIP_FAILED, getZipError, zipFiles } from 'helpers/zip-files'
-
-const saveBlob = (blob, filename) => {
-  const blobUrl = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = blobUrl
-  a.download = filename
-  document.body.appendChild(a)
-  a.click()
-  document.body.removeChild(a)
-  URL.revokeObjectURL(blobUrl)
-}
 
 export const useZipDownload = archiveName => {
   const [isZipping, setIsZipping] = useState(false)

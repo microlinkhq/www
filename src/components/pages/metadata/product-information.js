@@ -5,6 +5,7 @@ import { Link } from 'components/elements/Link'
 import Faq from 'components/patterns/Faq/Faq'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { STARTING_PRICE_EUR } from 'helpers/pro-plans'
 
 export const TOP_FAQ_ITEMS = [
   {
@@ -133,7 +134,7 @@ export const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Is there a free tier for the metadata API?',
-    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day, no credit card. Call the endpoint with the key and get normalized metadata back. Automatic proxy rotation, custom headers and configurable TTL are included; for higher volume and priority support, see our Pro plans starting at €39/month.`,
+    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day, no credit card. Call the endpoint with the key and get normalized metadata back. Automatic proxy rotation, custom headers and configurable TTL are included; for higher volume and priority support, see our Pro plans starting at ${STARTING_PRICE_EUR}/month.`,
     answer: (
       <>
         <div>
@@ -146,7 +147,8 @@ export const TOP_FAQ_ITEMS = [
           , <Link href='/docs/api/parameters/headers'>custom headers</Link> and{' '}
           <Link href='/docs/api/parameters/ttl'>configurable TTL</Link> are
           included. For higher volume and priority support, see our{' '}
-          <Link href='/pricing'>Pro plans</Link> starting at €39/month.
+          <Link href='/pricing'>Pro plans</Link> starting at{' '}
+          {STARTING_PRICE_EUR}/month.
         </div>
       </>
     )
