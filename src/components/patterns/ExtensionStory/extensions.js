@@ -63,6 +63,8 @@ export const EXTENSIONS = [
     href: SCREENSHOT_LANDING_PATH,
     storeUrl: SCREENSHOT_EXTENSION_URL,
     apiHref: '/screenshot',
+    glow: 'pink2',
+    unit: 'screenshots',
     eventName: 'screenshot extension install'
   },
   {
@@ -72,12 +74,7 @@ export const EXTENSIONS = [
     fullName: 'Microlink: Website to PDF',
     icon: FileText,
     category: 'PDF API',
-    accent: {
-      text: 'violet7',
-      bgSoft: 'violet0',
-      bgEdge: 'violet1',
-      highlight: 'violet5'
-    },
+    accent: ACCENT,
     blurb:
       'Convert websites to PDF in bulk: paste up to 100 links, pick paper format and margins, and download every document as a single ZIP.',
     highlights: [
@@ -90,6 +87,8 @@ export const EXTENSIONS = [
     href: PDF_LANDING_PATH,
     storeUrl: PDF_EXTENSION_URL,
     apiHref: '/pdf',
+    glow: 'violet2',
+    unit: 'conversions',
     eventName: 'pdf extension install'
   },
   {
@@ -117,6 +116,11 @@ export const EXTENSIONS = [
     href: SHARING_DEBUGGER_LANDING_PATH,
     storeUrl: SHARING_DEBUGGER_EXTENSION_URL,
     apiHref: '/metadata',
+    glow: 'grape2',
+    unit: 'checks',
     eventName: 'sharing debugger extension install'
   }
 ]
+
+export const getExtension = slug =>
+  EXTENSIONS.find(extension => extension.slug === slug)
