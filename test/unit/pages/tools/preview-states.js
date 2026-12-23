@@ -32,10 +32,9 @@ vi.mock('components/patterns/ApiError/ToolError', () => ({
 describe('tool preview states', () => {
   let page
 
-  const textOfPage = () => page.all(node => node.nodeName === 'SECTION')
+  const sections = () => page.all(node => node.nodeName === 'SECTION')
 
-  const shows = text =>
-    textOfPage().some(node => node.textContent.includes(text))
+  const shows = text => sections().some(node => node.textContent.includes(text))
 
   beforeEach(() => {
     storage.clear()

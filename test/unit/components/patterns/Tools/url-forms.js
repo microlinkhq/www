@@ -1,5 +1,5 @@
 import { createElement } from 'react'
-import { afterEach, describe, expect, test, vi } from 'vitest'
+import { afterEach, describe, expect, onTestFinished, test, vi } from 'vitest'
 
 import { Hero as DesignMd } from '../../../../../src/components/pages/design-md/hero'
 import { Hero as LinkedIn } from '../../../../../src/components/pages/linkedin-post-inspector/hero'
@@ -150,11 +150,13 @@ test('the DESIGN.md form offers a color scheme before its button', async () => {
   const page = await mountInFakeDom(createElement(DesignMd), {
     window: { location: { search: '' } }
   })
+  onTestFinished(async () => {
+    await page.unmount()
+    vi.unstubAllGlobals()
+  })
   const [form] = page.all(node => node.nodeName === 'FORM')
   const labels = form.childNodes.map(node => node.textContent)
 
   expect(labels.findIndex(text => /light.*dark/i.test(text))).toBe(1)
   expect(labels.at(-1)).toContain('Generate')
-  await page.unmount()
-  vi.unstubAllGlobals()
 })

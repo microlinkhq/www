@@ -52,7 +52,8 @@ describe('usePreviewSize', () => {
   })
 
   afterEach(async () => {
-    await page.unmount()
+    await page?.unmount()
+    page = undefined
     vi.unstubAllGlobals()
   })
 
@@ -82,8 +83,8 @@ describe('usePreviewSize', () => {
     await mount()
     expect(observed.size).toBe(1)
     await page.unmount()
+    page = undefined
     expect(observed.size).toBe(0)
-    await mount()
   })
 
   test('scrolls to the top only when the stats open', async () => {
