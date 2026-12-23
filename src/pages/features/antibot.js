@@ -1,45 +1,40 @@
 import React from 'react'
 
-import Meta from 'components/elements/Meta/Meta'
-
+import { OverviewSection } from 'components/patterns/FeatureStory'
 import {
-  FeaturePageShell,
-  faqPageStructured
-} from 'components/patterns/FeatureStory'
-import Layout from 'components/patterns/Layout'
+  FeatureHead,
+  FeatureLanding
+} from 'components/patterns/FeatureStory/FeatureLanding'
 
-import { Examples } from 'components/pages/antibot/examples'
-import { FAQ_ITEMS, FaqSection } from 'components/pages/antibot/faq'
-import { Hero } from 'components/pages/antibot/hero'
-import { How } from 'components/pages/antibot/how'
+import { AntibotHowVisual } from 'components/pages/antibot/how-visual'
 import { Overview } from 'components/pages/antibot/overview'
 import { Providers } from 'components/pages/antibot/providers'
-import { Related } from 'components/pages/antibot/related'
-import { RelatedUseCases } from 'components/pages/antibot/related-use-cases'
-import { META, TOC } from 'components/pages/antibot/shared'
+import {
+  EXAMPLES,
+  FAQ_ITEMS,
+  HERO,
+  HOW,
+  META,
+  RELATED,
+  RELATED_USE_CASES,
+  TOC
+} from 'components/pages/antibot/shared'
 
 const AntibotFeaturePage = () => (
-  <Layout>
-    <FeaturePageShell toc={TOC}>
-      <Hero />
-      <Overview />
-      <How />
-      <Providers />
-      <Examples />
-      <Related />
-      <RelatedUseCases />
-    </FeaturePageShell>
-    <FaqSection />
-  </Layout>
+  <FeatureLanding
+    toc={TOC}
+    hero={HERO}
+    examples={EXAMPLES}
+    related={RELATED}
+    relatedUseCases={RELATED_USE_CASES}
+    faq={FAQ_ITEMS}
+  >
+    <Overview />
+    <OverviewSection {...HOW} media={<AntibotHowVisual />} />
+    <Providers />
+  </FeatureLanding>
 )
 
-export const Head = () => (
-  <Meta
-    title={META.title}
-    description={META.description}
-    schemaType='WebPage'
-    structured={[faqPageStructured(FAQ_ITEMS)]}
-  />
-)
+export const Head = () => <FeatureHead meta={META} faq={FAQ_ITEMS} />
 
 export default AntibotFeaturePage
