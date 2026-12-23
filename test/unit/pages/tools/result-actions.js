@@ -169,6 +169,12 @@ describe.each(TOOLS)('$name result actions', tool => {
     vi.unstubAllGlobals()
   })
 
+  test('offers Download as a native button, so Enter and Space work', async () => {
+    await show()
+    expect(action('Download').nodeName).toBe('BUTTON')
+    expect(page.props(action('Download')).type).toBe('button')
+  })
+
   test('downloads the file under its own name', async () => {
     await show()
     await page.fire(action('Download'), 'onClick')

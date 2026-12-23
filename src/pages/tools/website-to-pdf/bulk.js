@@ -25,7 +25,6 @@ import ChromeExtensionBanner, {
 import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
-import Tooltip from 'components/patterns/Tooltip/Tooltip'
 
 import { useClipboard } from 'components/hook/use-clipboard'
 import { useForcedError } from 'components/hook/use-forced-error'
@@ -66,7 +65,6 @@ import {
   PanelRibbonLayout
 } from 'components/patterns/Tools/layout'
 import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
-import { downloadFile } from 'components/patterns/Tools/preview-display-states'
 import { SettingsSection } from 'components/patterns/Tools/settings'
 import { AdvancedOptions } from 'components/pages/pdf/tool/advanced-options'
 import { OptionsGroup } from 'components/pages/pdf/tool/options-group'
@@ -449,41 +447,19 @@ const BulkPreview = ({
 }) => {
   const forcedError = useForcedError(null)
   const [ClipboardComponent, toClipboard] = useClipboard()
-  const [copied, setCopied] = useState(false)
-  const [downloaded, setDownloaded] = useState(false)
 
   const successCount = bulkResults.filter(r => r.success).length
   const failedResults = bulkResults.filter(r => !r.success)
   const hasRateLimit = failedResults.some(r => isRateLimited(r.error?.code))
-
-  const handleDownload = e => {
-    e.preventDefault()
-    downloadFile(
-      previewPdf.url,
-      `${PDF_BULK_CAPTURE.getFileName(previewPdf.sourceUrl)}.pdf`
-    )
-    setDownloaded(true)
-    setTimeout(() => setDownloaded(false), 1500)
-  }
-
-  const handleCopy = () => {
-    toClipboard({
-      copy: previewPdf.url,
-      text: Tooltip.TEXT.COPIED('URL')
-    })
-    setCopied(true)
-    setTimeout(() => setCopied(false), 1500)
-  }
 
   if (previewPdf) {
     return (
       <PreviewCanvas>
         <PdfPreview
           previewPdf={previewPdf}
-          copied={copied}
-          downloaded={downloaded}
-          handleCopy={handleCopy}
-          handleDownload={handleDownload}
+          getFileName={() =>
+            `${PDF_BULK_CAPTURE.getFileName(previewPdf.sourceUrl)}.pdf`}
+          toClipboard={toClipboard}
           ClipboardComponent={ClipboardComponent}
         />
       </PreviewCanvas>
