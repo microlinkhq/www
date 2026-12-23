@@ -3,7 +3,9 @@ import { colors } from 'theme'
 
 import { Link } from 'components/elements/Link'
 import { createAccent } from 'components/patterns/LangLandingPage/accent'
+import { ZERO_INFRASTRUCTURE } from 'components/patterns/LangLandingPage/zero-infrastructure'
 import { freeKeyQuestion } from 'components/patterns/LangLandingPage/free-key'
+import { freshnessQuestion } from 'components/patterns/LangLandingPage/freshness'
 import { langLanding } from 'components/patterns/LangLandingPage/lang-landing'
 import { findLanguage } from 'components/patterns/LangLandings/languages'
 
@@ -174,11 +176,7 @@ export const htmlLanding = ({
             'Request HTML together with markdown, text, metadata, screenshots or PDFs and pay for a single render instead of several.'
         },
         { title: 'Framework Friendly', description: features.frameworks },
-        {
-          title: 'Zero Infrastructure',
-          description:
-            'Managed Headless Chrome, autoscaled and load-balanced. No browser pool, no servers, no patching to maintain.'
-        }
+        ZERO_INFRASTRUCTURE
       ]
     },
     tool: {
@@ -230,21 +228,7 @@ export const htmlLanding = ({
           )
         },
         freeKeyQuestion('extracting'),
-        {
-          question: 'How fresh is the HTML?',
-          answer: (
-            <>
-              <div>
-                Responses are cached at the edge with a sane default TTL, and
-                you control freshness per request. See the{' '}
-                <Link href='/docs/api/getting-started/overview'>
-                  API overview
-                </Link>{' '}
-                for cache parameters.
-              </div>
-            </>
-          )
-        }
+        freshnessQuestion('HTML')
       ]
     },
     cta: {

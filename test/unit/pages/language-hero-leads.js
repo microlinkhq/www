@@ -1,8 +1,7 @@
-import { isValidElement } from 'react'
 import { expect, test } from 'vitest'
 
 import { MAX_LENGTH, MIN_LENGTH } from '../../utils/meta-description'
-import toPlainText from '../../../src/components/patterns/Faq/to-plain-text'
+import { configLeaves } from '../../utils/config-leaves'
 
 const CONFIGS = Object.fromEntries(
   Object.entries(
@@ -16,10 +15,10 @@ const CONFIGS = Object.fromEntries(
   ])
 )
 
-const allText = node =>
-  isValidElement(node) || typeof node !== 'object'
-    ? toPlainText(node)
-    : Object.values(node).map(allText).join('\n')
+const allText = config =>
+  configLeaves(config)
+    .map(([, text]) => text)
+    .join('\n')
 
 const LEADS = [
   [

@@ -1,11 +1,9 @@
 import { createElement, isValidElement } from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
-import {
-  LANGUAGES,
-  LangLandingsNav
-} from '../../../src/components/patterns/LangLandings'
-import toPlainText from '../../../src/components/patterns/Faq/to-plain-text'
+import { LangLandingsNav } from '../../../src/components/patterns/LangLandings'
+import { LANGUAGES } from '../../../src/components/patterns/LangLandings/languages'
+import { configLeaves } from '../../utils/config-leaves'
 import { renderMarkup } from '../../utils/render-markup'
 
 vi.mock('components/patterns/Layout', () => ({
@@ -62,28 +60,20 @@ const findElement = (node, type) => {
   return node.type === type ? node : findElement(node.props.children, type)
 }
 
-const PRODUCT_NAVS = {
-  screenshot: () =>
-    import('../../../src/components/pages/screenshot/cta.js').then(
-      module => module.CallToAction
-    ),
-  markdown: () =>
-    import('../../../src/components/pages/markdown/cta.js').then(
-      module => module.CallToAction
-    ),
-  html: () =>
-    import('../../../src/pages/html.js').then(module => {
-      const nav = findElement(module.default(), LangLandingsNav)
-      return () => nav
-    }),
-  metadata: () =>
-    import('../../../src/components/pages/metadata/cta.js').then(
-      module => module.CallToAction
-    ),
-  pdf: () =>
-    import('../../../src/components/pages/pdf/cta.js').then(
-      module => module.CallToAction
-    )
+const CTAS = import.meta.glob(
+  '../../../src/components/pages/{screenshot,markdown,metadata,pdf}/cta.js'
+)
+
+const loadProductNav = async product => {
+  if (product === 'html') {
+    const { default: HtmlPage } = await import('../../../src/pages/html.js')
+    const nav = findElement(HtmlPage(), LangLandingsNav)
+    return () => nav
+  }
+  const { CallToAction } = await CTAS[
+    `../../../src/components/pages/${product}/cta.js`
+  ]()
+  return CallToAction
 }
 
 const LANGUAGE_PAGE_LINK = new RegExp(
@@ -102,13 +92,6 @@ const languageLinks = (component, url) =>
   )
 
 const loadPage = href => PAGES[`../../../src/pages${href}.js`]()
-
-const leaves = (node, path = '') =>
-  isValidElement(node) || node === null || typeof node !== 'object'
-    ? [[path, toPlainText(node)]]
-    : Object.entries(node).flatMap(([key, value]) =>
-      leaves(value, `${path}.${key}`)
-    )
 
 const isBlank = text => text === '' || /undefined|\[object/.test(text)
 
@@ -150,7 +133,7 @@ describe('language landings', () => {
   )
 
   test.each(PRODUCTS)('/%s links to every one of its languages', async name => {
-    const component = await PRODUCT_NAVS[name]()
+    const component = await loadProductNav(name)
     expect(languageLinks(component, `/${name}`)).toEqual(
       LANGUAGES.map(({ lang }) => `/${name}/${lang}`)
     )
@@ -170,7 +153,7 @@ describe('language landings', () => {
         expect.arrayContaining(fields)
       )
     }
-    expect(leaves(config).filter(([, text]) => isBlank(text))).toEqual([])
+    expect(configLeaves(config).filter(([, text]) => isBlank(text))).toEqual([])
     expect(config.quickstart.steps).toHaveLength(4)
     expect(config.framework.examples.length).toBeGreaterThanOrEqual(4)
     expect(config.comparison.columns.map(({ tone }) => tone)).toEqual([

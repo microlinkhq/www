@@ -2,7 +2,9 @@ import React from 'react'
 
 import { Link } from 'components/elements/Link'
 import { createAccent } from 'components/patterns/LangLandingPage/accent'
+import { ZERO_INFRASTRUCTURE } from 'components/patterns/LangLandingPage/zero-infrastructure'
 import { freeKeyQuestion } from 'components/patterns/LangLandingPage/free-key'
+import { freshnessQuestion } from 'components/patterns/LangLandingPage/freshness'
 import { langLanding } from 'components/patterns/LangLandingPage/lang-landing'
 import { findLanguage } from 'components/patterns/LangLandings/languages'
 
@@ -173,11 +175,7 @@ export const metadataLanding = ({
             'Title, description, image, logo and publisher are exactly the fields a link preview card needs. One call, one card.'
         },
         { title: 'Framework Friendly', description: features.frameworks },
-        {
-          title: 'Zero Infrastructure',
-          description:
-            'Managed Headless Chrome, autoscaled and load-balanced. No browser pool, no servers, no patching to maintain.'
-        }
+        ZERO_INFRASTRUCTURE
       ]
     },
     tool: {
@@ -232,21 +230,7 @@ export const metadataLanding = ({
           )
         },
         freeKeyQuestion('extracting'),
-        {
-          question: 'How fresh is the metadata?',
-          answer: (
-            <>
-              <div>
-                Responses are cached at the edge with a sane default TTL, and
-                you control freshness per request. See the{' '}
-                <Link href='/docs/api/getting-started/overview'>
-                  API overview
-                </Link>{' '}
-                for cache parameters.
-              </div>
-            </>
-          )
-        }
+        freshnessQuestion('metadata')
       ]
     },
     cta: {
