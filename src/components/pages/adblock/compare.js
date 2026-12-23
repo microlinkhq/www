@@ -1,5 +1,6 @@
 import { theme } from 'theme'
-import React, { useCallback, useRef, useState } from 'react'
+import React, { useCallback, useState } from 'react'
+import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import {
   ReactCompareSlider,
   ReactCompareSliderImage
@@ -15,8 +16,7 @@ import {
 
 export const AdblockCompare = () => {
   const [adblock, setAdblock] = useState(true)
-  const [copied, setCopied] = useState(false)
-  const copyTimerRef = useRef(null)
+  const [copied, markCopied] = useCopiedFlag()
 
   const handlePositionChange = useCallback(position => {
     setAdblock(position < 51)
@@ -25,11 +25,6 @@ export const AdblockCompare = () => {
   const apiUrl = `https://api.microlink.io?screenshot&url=https://ft.com&adblock=${adblock}`
 
   const handleCopy = () => {
-    const markCopied = () => {
-      setCopied(true)
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
-      copyTimerRef.current = setTimeout(() => setCopied(false), 1500)
-    }
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard
         .writeText(apiUrl)

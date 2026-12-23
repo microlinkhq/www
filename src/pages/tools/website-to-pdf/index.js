@@ -21,7 +21,7 @@ import {
   Zap
 } from 'lucide-react'
 import isUrl from 'is-url-http/lightweight'
-import prependHttp from 'prepend-http'
+import { normalizeUrl } from 'helpers/url-input'
 import styled, { keyframes } from 'styled-components'
 import microlink from 'helpers/microlink'
 import get from 'dlv'
@@ -363,12 +363,6 @@ const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
     [setOptions, urlError]
   )
 
-  const normalizeUrl = useCallback(rawUrl => {
-    const trimmed = rawUrl.trim()
-    if (!trimmed) return ''
-    return prependHttp(trimmed)
-  }, [])
-
   const handleSubmit = useCallback(() => {
     const url = normalizeUrl(options.url)
     if (!url || !isUrl(url)) {
@@ -379,7 +373,7 @@ const OptionsPanel = ({ options, setOptions, onSubmit, isLoading }) => {
     setOptions(prev => ({ ...prev, url }))
     setUrlError('')
     onSubmit(url)
-  }, [options.url, onSubmit, normalizeUrl, setOptions])
+  }, [options.url, onSubmit, setOptions])
 
   return (
     <Box
