@@ -28,3 +28,19 @@ export const rulesOf = ({ html, css }, attribute) => {
     .map(name => css.match(new RegExp(`\\.${name}\\{[^}]*\\}`))?.[0])
     .join('')
 }
+
+const declarationsOf = (tag, css) => {
+  const [, classNames = ''] = tag.match(/class="([^"]*)"/) ?? []
+  return classNames
+    .split(' ')
+    .map(name => css.match(new RegExp(`\\.${name}\\{([^}]*)\\}`))?.[1] ?? '')
+    .join(';')
+}
+
+const lastValue = (declarations, property) =>
+  [...declarations.matchAll(new RegExp(`(?:^|;)${property}:([^;]*)`, 'g'))].at(
+    -1
+  )?.[1]
+
+export const styleOf = (tag, css, property) =>
+  lastValue(declarationsOf(tag, css), property)

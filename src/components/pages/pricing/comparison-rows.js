@@ -1,0 +1,84 @@
+import { DEFAULT_PLAN, TOP_PLAN } from 'helpers/pro-plans'
+import {
+  FREE_PLAN_CONCURRENT_REQUESTS,
+  FREE_PLAN_REQUESTS_PER_DAY
+} from 'helpers/free-tier'
+import {
+  FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
+  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+} from 'helpers/plan-timeouts'
+
+export const PLAN_NAMES = ['Free', 'Pro', 'Business', 'Enterprise']
+
+export const COMPARISON_ROWS = [
+  {
+    label: 'Daily quota',
+    values: [
+      `${FREE_PLAN_REQUESTS_PER_DAY} req/day`,
+      'Unlimited',
+      'Unlimited',
+      'Unlimited'
+    ]
+  },
+  {
+    label: 'Monthly quota',
+    values: [
+      'Daily only',
+      `${DEFAULT_PLAN.reqsPerMonthPretty} – ${TOP_PLAN.reqsPerMonthPretty} req/month`,
+      'Aligned to your usage',
+      'Custom'
+    ]
+  },
+  { label: 'Custom cache key', values: [true, true, true, true] },
+  { label: 'Configurable TTL', values: [true, true, true, true] },
+  { label: 'Custom HTTP headers', values: [true, true, true, true] },
+  { label: 'Automatic proxy resolution', values: [true, true, true, true] },
+  { label: 'Adblock & cookie banners', values: [true, true, true, true] },
+  {
+    label: 'Global CDN edge cache',
+    values: ['Shared', 'Shared', 'Shared', 'Dedicated']
+  },
+  {
+    label: 'Concurrency',
+    values: [String(FREE_PLAN_CONCURRENT_REQUESTS), '∞', '∞', '∞']
+  },
+  {
+    label: 'Request timeout',
+    values: [
+      `${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds`,
+      `${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds`,
+      `${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds`,
+      `${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds`
+    ]
+  },
+  { label: 'SLA', values: ['Best effort', '99.9%', '99.9%', '99.9%'] },
+  { label: 'Dedicated endpoint', values: [false, false, false, true] },
+  {
+    label: 'Payment method',
+    values: ['No card needed', 'Card', 'Card or invoice', 'Card or invoice']
+  },
+  { label: 'PO number on invoice', values: [false, false, true, true] },
+  {
+    label: 'Payment terms',
+    values: [false, 'Monthly, by card', 'Net 30', 'Net 30']
+  },
+  { label: 'Signed NDA, DPA & MSA', values: [false, false, true, true] },
+  { label: 'Vendor assessments', values: [false, false, true, true] },
+  {
+    label: 'Named contacts',
+    values: [false, false, 'Commercial & technical', 'Commercial & technical']
+  },
+  {
+    label: 'Support',
+    values: [
+      'Community',
+      'Priority email',
+      'Email, no ticket queue',
+      'Dedicated Slack channel'
+    ]
+  },
+  {
+    label: 'First response',
+    values: ['Community', 'Best effort', '1 business day', '12 hours']
+  }
+]

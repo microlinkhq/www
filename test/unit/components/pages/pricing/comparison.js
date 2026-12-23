@@ -1,0 +1,79 @@
+import React from 'react'
+import { describe, expect, test, vi } from 'vitest'
+
+import Comparison from '../../../../../src/components/pages/pricing/comparison'
+import { colors } from '../../../../../src/theme'
+import { renderStyles, styleOf } from '../../../../utils/render-styles'
+
+vi.mock('components/elements/Text', async importOriginal => {
+  const { compileCssProp } = await import('../../../../utils/compile-css-prop')
+  return compileCssProp(await importOriginal())
+})
+vi.mock('components/icons/Lucide', async importOriginal => {
+  const { compileCssProp } = await import('../../../../utils/compile-css-prop')
+  return compileCssProp(await importOriginal())
+})
+
+const PLAN_NAMES = ['Free', 'Pro', 'Business', 'Enterprise']
+const PRO_COLUMN = [false, true, false, false]
+
+describe('pricing comparison', () => {
+  const { html, css } = renderStyles(<Comparison />, { url: '/pricing' })
+  const tagsWithRole = role =>
+    html.match(new RegExp(`<\\w+[^>]*role="${role}"[^>]*>`, 'g'))
+
+  const cellsOfRow = label => {
+    const row = html
+      .split('role="row"')
+      .find(chunk => chunk.includes(`>${label}<`))
+    return row.split('role="cell"').slice(1)
+  }
+
+  const marksOfRow = label =>
+    cellsOfRow(label).map(
+      cell => cell.match(/aria-label="(Included|Not included)"/)?.[1]
+    )
+
+  test('marks what each plan includes and what it does not', () => {
+    expect(marksOfRow('Dedicated endpoint')).toEqual([
+      'Not included',
+      'Not included',
+      'Not included',
+      'Included'
+    ])
+    expect(marksOfRow('Custom cache key')).toEqual(
+      PLAN_NAMES.map(() => 'Included')
+    )
+    expect(marksOfRow('SLA')).toEqual(PLAN_NAMES.map(() => undefined))
+  })
+
+  test('highlights the Pro column of the table', () => {
+    const [, ...planHeaders] = tagsWithRole('columnheader')
+    expect(
+      planHeaders.map(tag => styleOf(tag, css, 'color') === colors.secondary)
+    ).toEqual(PRO_COLUMN)
+
+    const cells = tagsWithRole('cell')
+    const highlighted = cells.map(
+      tag => styleOf(tag, css, 'background-color') === colors.pink0
+    )
+    expect(highlighted).toEqual(cells.map((_, i) => PRO_COLUMN[i % 4]))
+  })
+
+  test('highlights the Pro card on small screens', () => {
+    const titles = PLAN_NAMES.map(name => {
+      const [match] = [
+        ...html.matchAll(
+          new RegExp(`<div[^>]*class="[^"]*"[^>]*>${name}<`, 'g')
+        )
+      ].at(-1)
+      return match
+    })
+    expect(titles.map(tag => styleOf(tag, css, 'color'))).toEqual(
+      PRO_COLUMN.map(isPro => (isPro ? colors.secondary : colors.black))
+    )
+    expect(titles.map(tag => styleOf(tag, css, 'background-color'))).toEqual(
+      PRO_COLUMN.map(isPro => (isPro ? colors.pink0 : colors.white))
+    )
+  })
+})

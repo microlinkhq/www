@@ -1,5 +1,4 @@
 import { colors } from 'theme'
-import GOOGLE_EXAMPLES from 'data/google-examples'
 import { Focus } from 'components/icons/Focus'
 import { Markdown } from 'components/icons/Markdown'
 import { PDF } from 'components/icons/PDF'
@@ -21,13 +20,6 @@ import {
   Palette as PaletteIcon
 } from 'lucide-react'
 
-// Single source of truth for the product line-up. The hero's product menu and
-// the homepage products grid both render from this, so they never drift.
-//
-// - label:       short name shown in the menu + grid title
-// - icon:        glyph shown in the menu + example chips
-// - href:        product page (marketing page where one exists, API doc else)
-// - description: one-line subtitle shown in the grid
 export const PRODUCTS = {
   screenshot: {
     label: 'Screenshot',
@@ -139,17 +131,9 @@ export const PRODUCTS = {
   }
 }
 
-// menu + grid order: products sorted alphabetically by their visible label, so
-// adding a product to PRODUCTS keeps both surfaces sorted automatically
 export const VERTICAL_ORDER = Object.keys(PRODUCTS).sort((a, b) =>
   PRODUCTS[a].label.localeCompare(PRODUCTS[b].label)
 )
-
-export const SEARCH_EXAMPLE = GOOGLE_EXAMPLES.search[0]
-
-export const MAPS_EXAMPLE = GOOGLE_EXAMPLES.maps[0]
-
-export const HOME_CONTENT_WIDTH = '1180px'
 
 export const PRODUCT_TILES = {
   metadata: { bg: colors.violet0, color: colors.violet7 },

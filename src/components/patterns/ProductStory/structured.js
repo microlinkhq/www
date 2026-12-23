@@ -1,4 +1,5 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../helpers/free-tier'
+import { STARTING_PRICE_EUR } from '../../../helpers/pro-plans'
 
 const SITE_URL = 'https://microlink.io'
 
@@ -20,7 +21,7 @@ const OFFERS = {
   '@type': 'Offer',
   price: '0',
   priceCurrency: 'EUR',
-  description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day. Pro plans start at €39/month for production workloads.`,
+  description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day. Pro plans start at ${STARTING_PRICE_EUR}/month for production workloads.`,
   url: `${SITE_URL}/pricing`
 }
 
@@ -33,18 +34,68 @@ export const toFaqQuestions = items =>
 const toPlainText = value =>
   value.replace(/\u00a0/g, ' ').replace(/\u2011/g, '-')
 
-const faqEntities = items =>
+const verbatim = value => value
+
+const faqEntities = (items, format = toPlainText) =>
   items.map(({ question, text }) => ({
     '@type': 'Question',
-    name: toPlainText(question),
-    acceptedAnswer: { '@type': 'Answer', text: toPlainText(text) }
+    name: format(question),
+    acceptedAnswer: { '@type': 'Answer', text: format(text) }
   }))
 
-export const faqPageStructured = items => ({
+export const faqPageStructured = (items, format) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: faqEntities(items)
+  mainEntity: faqEntities(items, format)
 })
+
+const microlinkApplication = ({
+  name = 'Microlink',
+  keywords,
+  category,
+  path = '',
+  price = '0',
+  currency,
+  offerUrl
+}) => ({
+  '@type': 'SoftwareApplication',
+  name,
+  keywords,
+  applicationCategory: ['DeveloperApplication', category],
+  url: `${SITE_URL}${path}`,
+  offers: { '@type': 'Offer', price, priceCurrency: currency, url: offerUrl }
+})
+
+export const alternativeStructured = ({
+  slug,
+  name,
+  description,
+  currency,
+  about,
+  webApi,
+  faqItems,
+  keepFaqSpacing = false
+}) => [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name,
+    description,
+    url: `${SITE_URL}/alternative/${slug}`,
+    about,
+    mainEntity: microlinkApplication(
+      webApi
+        ? {
+            ...webApi,
+            category: 'WebAPI',
+            currency,
+            offerUrl: `${SITE_URL}/pricing`
+          }
+        : { category: 'WebApplication', currency }
+    )
+  },
+  faqPageStructured(faqItems, keepFaqSpacing ? verbatim : toPlainText)
+]
 
 export const productStructured = ({
   path,

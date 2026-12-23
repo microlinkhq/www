@@ -8,7 +8,7 @@ import Text from 'components/elements/Text'
 import { useActiveSection } from 'components/hook/use-active-section'
 import { TOOLBAR_PRIMARY_HEIGHTS } from 'components/elements/Toolbar'
 import { hideScrollbar } from 'helpers/style'
-import { HOME_CONTENT_WIDTH } from 'components/pages/home/catalog'
+import { HOME_CONTENT_WIDTH } from 'helpers/content-width'
 
 import { PAGE_NAV_HEIGHT, TOC } from './shared'
 import { useRevealActiveLink } from './use-reveal-active-link'

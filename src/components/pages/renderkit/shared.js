@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import {
   GradientText,
   MICROLINK_PLAN,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { missing } from 'components/patterns/ProductStory/price-comparison'
@@ -306,8 +306,6 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
-
 export const WHY_SWITCH = {
   caption: <>Where Microlink and RenderKit differ for link&nbsp;previews.</>,
   items: WHY_SWITCH_ITEMS
@@ -353,24 +351,10 @@ export const META = {
   description: `Microlink vs RenderKit: logo, oEmbed and color palette in every link preview, $${MICROLINK_PRICE_PER_1000} per 1,000 requests with or without a screenshot.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'RenderKit Alternative for Complete Link Previews |\u00a0Microlink',
-    description: META.description,
-    url: 'https://microlink.io/alternative/renderkit',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD'
-      }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'renderkit',
+  name: 'RenderKit Alternative for Complete Link Previews |\u00a0Microlink',
+  description: META.description,
+  currency: 'USD',
+  faqItems: FAQ_ITEMS
+})

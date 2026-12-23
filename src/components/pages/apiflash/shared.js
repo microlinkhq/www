@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import {
   GradientText,
   MICROLINK_PLAN,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
@@ -189,8 +189,6 @@ export const FAQ_ITEMS = [
     text: `ApiFlash gives you ${COMPETITOR_FREE_SCREENSHOTS} free screenshots per month. Microlink gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, so you test the browser API with proxy, headers and ttl. If you are evaluating an ApiFlash replacement gradually, the same request also returns metadata, PDF or markdown, so one call tests the whole\u00a0migration.`
   }
 ]
-
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
 
 export const SERVICE_COLORS = {
   microlink: colors.red6,
@@ -388,27 +386,13 @@ export const META = {
   description: `Microlink vs ApiFlash: ${PRICING_FACTS.microlinkVolume} requests for $${PRICING_FACTS.microlinkPrice} against ${PRICING_FACTS.competitorVolume} screenshots for $${PRICING_FACTS.competitorPrice}, and ${SPEED.averageRatio}× faster on average in our benchmark.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: META_TITLE,
-    description: `Compare Microlink and ApiFlash for production screenshot workloads. ${META_FACTS}, and covers screenshots, PDF, metadata, previews, and remote JS from one\u00a0API.`,
-    url: 'https://microlink.io/alternative/apiflash',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR'
-      }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'apiflash',
+  name: META_TITLE,
+  description: `Compare Microlink and ApiFlash for production screenshot workloads. ${META_FACTS}, and covers screenshots, PDF, metadata, previews, and remote JS from one\u00a0API.`,
+  currency: 'EUR',
+  faqItems: FAQ_ITEMS
+})
 
 export const WHY_SWITCH = {
   caption: <>The usual reasons teams move from ApiFlash to Microlink.</>,

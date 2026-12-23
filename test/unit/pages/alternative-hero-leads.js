@@ -1,0 +1,119 @@
+import React from 'react'
+import { beforeEach, describe, expect, test, vi } from 'vitest'
+
+import { trackEvent } from '../../../src/helpers/gtag'
+import { headingsOf } from '../../utils/headings'
+import { renderMarkup, textOf } from '../../utils/render-markup'
+
+const clicks = vi.hoisted(() => [])
+
+vi.mock('helpers/gtag', () => ({ trackEvent: vi.fn() }))
+vi.mock('components/patterns/RaceContainer/RaceContainer', () => ({
+  default: () => null
+}))
+vi.mock('components/pages/embed', () => ({ InteractiveExample: () => null }))
+vi.mock(
+  '../../../src/components/patterns/ProductStory/alternative-hero-actions',
+  () => ({
+    AlternativeHeroActions: ({ cta, secondaryHref, onClick }) => {
+      clicks.push(onClick)
+      return <a href={secondaryHref}>{cta}</a>
+    }
+  })
+)
+
+const LEADS = [
+  [
+    'screenshotapi',
+    /Screenshots [\d.]+× faster on average than ScreenshotAPI in our benchmark, plus metadata, link previews, and remote JS under the same key\./
+  ],
+  [
+    'screenshotmachine',
+    /One API for apps and AI agents: screenshots [\d.]+× faster on average than Screenshot Machine, plus metadata, link previews, and remote JS\./
+  ],
+  [
+    'screenshotone',
+    /Screenshots [\d.]+× faster on average than ScreenshotOne in our benchmark, plus PDFs and metadata from one API\./
+  ]
+]
+
+const DEMO_HEROES = [
+  ['apiflash', 'The ApiFlash alternative for production use', '/screenshot'],
+  [
+    'screenshotapi',
+    'The ScreenshotAPI alternative for link previews and metadata',
+    '/screenshot'
+  ],
+  [
+    'screenshotlayer',
+    'The Screenshotlayer alternative for more volume',
+    '/screenshot'
+  ],
+  [
+    'screenshotmachine',
+    'The Screenshot Machine alternative for the whole browser API',
+    '/screenshot'
+  ],
+  [
+    'screenshotone',
+    'The ScreenshotOne alternative for faster cold starts',
+    '/screenshot'
+  ],
+  ['thumio', 'The Thum.io alternative for fully loaded pages', '/screenshot'],
+  [
+    'urlbox',
+    'The Urlbox alternative for better cost per render',
+    '/screenshot'
+  ],
+  ['embedly', 'The Embedly alternative for a lower price per URL', '/embed'],
+  ['iframely', 'The Iframely alternative for pricing by the request', '/embed']
+]
+
+const HEROES = import.meta.glob('../../../src/components/pages/*/hero.js')
+
+const renderHero = async slug => {
+  const { Hero } = await HEROES[
+    `../../../src/components/pages/${slug}/hero.js`
+  ]()
+  return renderMarkup(<Hero />)
+}
+
+const plain = html =>
+  textOf(html.replace(/&nbsp;|\u00a0/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim()
+
+beforeEach(() => {
+  clicks.length = 0
+  trackEvent.mockClear()
+})
+
+test.each(LEADS)(
+  '%s leads with what the reader gets and keeps the competitor fact',
+  async (slug, lead) => {
+    expect(plain(await renderHero(slug))).toMatch(lead)
+  }
+)
+
+test('serpapi leads with what the reader gets', async () => {
+  const { HERO } = await import('../../../src/components/pages/serpapi/shared')
+  expect(plain(renderMarkup(<>{HERO.description}</>))).toBe(
+    'Microlink Search gives apps and AI agents Google results as JSON across ten surfaces, from web to patents. Each search is one request against a monthly quota, with no hourly tier.'
+  )
+})
+
+describe.each(DEMO_HEROES)('%s hero', (slug, title, productHref) => {
+  test('names the competitor and links to the product', async () => {
+    const html = await renderHero(slug)
+    expect(plain(headingsOf(html)[0].text)).toBe(title)
+    expect(html).toContain(`<a href="${productHref}">alternative-${slug}:hero`)
+  })
+
+  test('tracks a click with its competitor', async () => {
+    await renderHero(slug)
+    clicks[0]()
+    expect(trackEvent).toHaveBeenCalledWith('alternative cta', {
+      competitor: slug
+    })
+  })
+})

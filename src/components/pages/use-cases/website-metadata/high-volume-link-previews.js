@@ -1,4 +1,5 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../helpers/free-tier'
+import { ENTRY_VOLUME } from '../../../../helpers/pro-plans'
 
 export const CONTENT = {
   slug: 'website-metadata/high-volume-link-previews',
@@ -114,7 +115,7 @@ export const CONTENT = {
   faq: [
     {
       question: 'Is there a per-second rate limit on metadata API requests?',
-      answer: `No. Microlink applies no throttling: you can run as many parallel requests as your quota allows. The free API key has a quota of ${FREE_PLAN_REQUESTS_PER_DAY} requests per day, and Pro plans start at 46,000 requests a month.`
+      answer: `No. Microlink applies no throttling: you can run as many parallel requests as your quota allows. The free API key has a quota of ${FREE_PLAN_REQUESTS_PER_DAY} requests per day, and Pro plans start at ${ENTRY_VOLUME} requests a month.`
     },
     {
       question:

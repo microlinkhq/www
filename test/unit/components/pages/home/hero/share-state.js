@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 
-import { PRODUCTS } from '../../../../../../src/components/pages/home/catalog'
+import { PRODUCTS } from '../../../../../../src/data/products'
 import { derive } from '../../../../../../src/components/pages/home/hero/constants'
 import {
   readSharedState,

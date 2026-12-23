@@ -12,6 +12,7 @@ import { PricingCard, SEARCH_LAYOUT_WIDE_MAX_WIDTH } from './'
 import { PricingCheck } from './Sections'
 import { MOBILE_SECTION_BLEED, SECTION_HEADING_FONT_SIZE } from './constants'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { ENTRY_VOLUME, STARTING_PRICE_EUR } from 'helpers/pro-plans'
 
 const PRICE_DISPLAY_FONT_SIZE = ['36px', '42px', 5, 5]
 
@@ -107,7 +108,7 @@ const PricingSection = () => (
                 mb: 2
               })}
             >
-              €39
+              {STARTING_PRICE_EUR}
             </Text>
             <Text
               css={theme({
@@ -128,7 +129,7 @@ const PricingSection = () => (
               lineHeight: 1
             })}
           >
-            46,000 requests/month
+            {`${ENTRY_VOLUME} requests/month`}
           </Text>
 
           <Box css={theme({ py: 4 })}>

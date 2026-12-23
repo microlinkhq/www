@@ -3,7 +3,7 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import {
   GradientText,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { formatNumber } from 'helpers/format-number'
@@ -432,8 +432,6 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
-
 export const SERVICE_COLORS = {
   microlink: colors.red6,
   thumio: colors.gray5
@@ -636,27 +634,13 @@ export const META = {
   description: `Microlink vs Thum.io for fully loaded screenshots: ${SPEED.averageRatio}× faster on average in our ${SPEED.run} benchmark, with selector capture, PDFs, and metadata in one API.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'Thum.io Alternative for Fully Loaded Screenshots |\u00a0Microlink',
-    description: `Compare Microlink and Thum.io when simple website thumbnails are no longer enough. Microlink delivers fully loaded screenshots, PDF generation, metadata extraction, and broader browser control ${SPEED.averageRatio}× faster on average in our ${SPEED.run} benchmark.`,
-    url: 'https://microlink.io/alternative/thumio',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR'
-      }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'thumio',
+  name: 'Thum.io Alternative for Fully Loaded Screenshots |\u00a0Microlink',
+  description: `Compare Microlink and Thum.io when simple website thumbnails are no longer enough. Microlink delivers fully loaded screenshots, PDF generation, metadata extraction, and broader browser control ${SPEED.averageRatio}× faster on average in our ${SPEED.run} benchmark.`,
+  currency: 'EUR',
+  faqItems: FAQ_ITEMS
+})
 
 export const WHY_SWITCH = {
   caption: <>The usual reasons teams move from Thum.io to Microlink.</>,

@@ -1,5 +1,6 @@
 import { sdkExample } from 'components/patterns/ExamplesSwitcher/sdk-example'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { DEFAULT_PLAN } from 'helpers/pro-plans'
 
 const PAGE_URL = 'https://microlink.io/search'
 const GUIDE_URL = '/docs/guides/search'
@@ -377,7 +378,7 @@ const buildSchemas = () => {
     offers: {
       '@type': 'AggregateOffer',
       priceCurrency: 'EUR',
-      lowPrice: '39',
+      lowPrice: String(DEFAULT_PLAN.monthlyPrice.EUR),
       offerCount: 6,
       url: 'https://microlink.io/pricing'
     },

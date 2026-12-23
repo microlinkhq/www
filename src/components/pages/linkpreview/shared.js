@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import {
   GradientText,
   MICROLINK_PLAN,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { missing } from 'components/patterns/ProductStory/price-comparison'
@@ -311,8 +311,6 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
-
 export const WHY_SWITCH = {
   caption: (
     <>Where Microlink and LinkPreview.net differ for link&nbsp;previews.</>
@@ -359,24 +357,10 @@ export const META = {
   description: `Microlink vs LinkPreview.net: ${MICROLINK_VOLUME} requests a month for $${MICROLINK_PLAN.price}, no rate limit on paid plans, plus logo, oEmbed and JavaScript rendering.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'LinkPreview.net Alternative With No Hourly Cap |\u00a0Microlink',
-    description: META.description,
-    url: 'https://microlink.io/alternative/linkpreview',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD'
-      }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'linkpreview',
+  name: 'LinkPreview.net Alternative With No Hourly Cap |\u00a0Microlink',
+  description: META.description,
+  currency: 'USD',
+  faqItems: FAQ_ITEMS
+})

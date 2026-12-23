@@ -3,15 +3,8 @@ import { colors } from 'theme'
 import { CircleCheckBig, Code, Globe } from 'lucide-react'
 
 import { Link } from 'components/elements/Link'
-import {
-  FREE_PLAN_CONCURRENT_REQUESTS,
-  FREE_PLAN_FUNCTION_CODE_SIZE,
-  FREE_PLAN_REQUESTS_PER_DAY
-} from 'helpers/free-tier'
-import {
-  FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
-  PRO_PLAN_FUNCTION_TIMEOUT_SECONDS
-} from 'helpers/plan-timeouts'
+import { FREE_PLAN_LIMITS_ANSWER } from 'components/pages/function/free-plan-limits'
+import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 export const ACCENT = colors.indigo8
 export const ACCENT_NAME = 'indigo'
@@ -393,7 +386,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is Function available on the free plan?',
-    text: `Yes. A function needs an API key, and the free one works: with it, a function runs for up to ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds with 64 MB of memory, ${FREE_PLAN_FUNCTION_CODE_SIZE} bytes of code, same-origin requests only and up to ${FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests, within ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests a day. Paid plans raise the limits to ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 128 MB, unlimited code size and unrestricted outgoing requests.`
+    text: FREE_PLAN_LIMITS_ANSWER
   },
   {
     question: 'Does every call execute the function again?',

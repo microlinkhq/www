@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import {
   GradientText,
   MICROLINK_PLAN,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { missing } from 'components/patterns/ProductStory/price-comparison'
@@ -217,8 +217,6 @@ export const FAQ_ITEMS = [
     )
   }
 ]
-
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
 
 const PROXY_COUNTRIES = 181
 
@@ -435,27 +433,13 @@ export const META = {
   description: `Microlink gives you ${MICROLINK_VOLUME} requests for $${MICROLINK_PLAN.price} against Embedly’s ${EMBEDLY_VOLUME} Embed URLs for $${COMPETITOR_PRICE}: roughly ${PER_URL_MULTIPLIER}× cheaper per Embed URL, with a built-in proxy.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'Embedly Alternative with Lower Per-URL Pricing |\u00a0Microlink',
-    description: `Embedly’s API plan starts at $${COMPETITOR_PRICE}/month for ${EMBEDLY_VOLUME} Embed URLs, with ${EXTRACT_VOLUME_LABEL} Extract URLs and ${DISPLAY_VOLUME_LABEL} Display images bundled, and caps every plan at ${RATE_LIMIT_PER_SECOND} URLs/second. Microlink gives you ${MICROLINK_VOLUME} requests for $${MICROLINK_PLAN.price} across every endpoint, no rate limit on paid plans, plus a built-in built-in proxy on the same\u00a0plan.`,
-    url: 'https://microlink.io/alternative/embedly',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR'
-      }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'embedly',
+  name: 'Embedly Alternative with Lower Per-URL Pricing |\u00a0Microlink',
+  description: `Embedly’s API plan starts at $${COMPETITOR_PRICE}/month for ${EMBEDLY_VOLUME} Embed URLs, with ${EXTRACT_VOLUME_LABEL} Extract URLs and ${DISPLAY_VOLUME_LABEL} Display images bundled, and caps every plan at ${RATE_LIMIT_PER_SECOND} URLs/second. Microlink gives you ${MICROLINK_VOLUME} requests for $${MICROLINK_PLAN.price} across every endpoint, no rate limit on paid plans, plus a built-in proxy on the same\u00a0plan.`,
+  currency: 'EUR',
+  faqItems: FAQ_ITEMS
+})
 
 export const WHY_SWITCH = {
   caption: <>The usual reasons teams move from Embedly to Microlink.</>,

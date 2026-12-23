@@ -1,6 +1,6 @@
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
-import { PRODUCTS, VERTICAL_ORDER } from 'components/pages/home/catalog'
+import { PRODUCTS, VERTICAL_ORDER } from 'data/products'
 import { transition, theme, colors } from 'theme'
 import React from 'react'
 import styled, { css } from 'styled-components'

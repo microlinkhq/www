@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import {
   GradientText,
   MICROLINK_PLAN,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { missing } from 'components/patterns/ProductStory/price-comparison'
@@ -205,8 +205,6 @@ export const FAQ_ITEMS = [
     )
   }
 ]
-
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
 
 const PROXY_COUNTRIES = 181
 
@@ -425,27 +423,13 @@ export const META = {
   description: `Microlink vs Iframely: ${MICROLINK_VOLUME} requests for $${MICROLINK_PLAN.price}/month against ${IFRAMELY_VOLUME} hits for $${COMPETITOR_PRICE}, plus screenshots, PDF, and metadata from one API.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'Iframely Alternative for a Developer-First Embed API |\u00a0Microlink',
-    description: `Iframely bills in hits and caps all plans at ${RATE_LIMIT_PER_SECOND} requests/second. For $${MICROLINK_PLAN.price}/month, Microlink gives you ${MICROLINK_VOLUME} requests against Iframely’s ${IFRAMELY_VOLUME} hits for $${COMPETITOR_PRICE}, transparent per-request pricing, no rate limit on paid plans, plus screenshots, PDF, and metadata from one\u00a0API.`,
-    url: 'https://microlink.io/alternative/iframely',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR'
-      }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'iframely',
+  name: 'Iframely Alternative for a Developer-First Embed API |\u00a0Microlink',
+  description: `Iframely bills in hits and caps all plans at ${RATE_LIMIT_PER_SECOND} requests/second. For $${MICROLINK_PLAN.price}/month, Microlink gives you ${MICROLINK_VOLUME} requests against Iframely’s ${IFRAMELY_VOLUME} hits for $${COMPETITOR_PRICE}, transparent per-request pricing, no rate limit on paid plans, plus screenshots, PDF, and metadata from one\u00a0API.`,
+  currency: 'EUR',
+  faqItems: FAQ_ITEMS
+})
 
 export const WHY_SWITCH = {
   caption: <>The usual reasons teams move from Iframely to Microlink.</>,

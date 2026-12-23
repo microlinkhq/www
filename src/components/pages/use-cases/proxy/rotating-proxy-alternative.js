@@ -1,3 +1,5 @@
+import { ENTRY_VOLUME, STARTING_PRICE_EUR } from '../../../../helpers/pro-plans'
+
 export const CONTENT = {
   slug: 'proxy/rotating-proxy-alternative',
   head: {
@@ -106,7 +108,7 @@ for (const url of urls) {
       {
         kicker: 'Priced by request',
         title: 'No bandwidth meter, no separate proxy bill.',
-        body: 'Plans are sold as requests per month, starting with Pro at €39 for 46,000, and automatic proxy resolution comes with every API key, the free one included. There are no gigabytes to track per pool.',
+        body: `Plans are sold as requests per month, starting with Pro at ${STARTING_PRICE_EUR} for ${ENTRY_VOLUME}, and automatic proxy resolution comes with every API key, the free one included. There are no gigabytes to track per pool.`,
         note: 'When not to: if a contract requires a specific proxy provider, or you only need raw HTTP through many IPs with no browser at all, a proxy service fits better. For the first case, [route through your own proxy](/use-cases/proxy/bring-your-own-proxy). Plans are on the [pricing page](/pricing).'
       }
     ]

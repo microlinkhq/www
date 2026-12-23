@@ -1,5 +1,5 @@
 import { sdkExample } from 'components/patterns/ExamplesSwitcher'
-import { SEARCH_EXAMPLE } from 'components/pages/home/catalog'
+import { SEARCH_EXAMPLE } from 'data/google-examples'
 import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 
 const { DEMO_URLS, FN_SNIPPET } = heroDemoRequests

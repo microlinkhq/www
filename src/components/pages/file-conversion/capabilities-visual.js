@@ -8,7 +8,7 @@ import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { FileType } from 'components/icons/FileType'
 import { Microlink } from 'components/logos'
-import { PRODUCTS } from 'components/pages/home/catalog'
+import { PRODUCTS } from 'data/products'
 import { DemoCard } from 'components/patterns/ProductStory/demo-card'
 
 const INPUTS = [
