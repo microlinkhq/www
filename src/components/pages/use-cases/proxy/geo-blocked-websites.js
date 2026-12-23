@@ -1,9 +1,10 @@
+import { PROXY_LOCATION_COUNTRIES } from '../../../../helpers/proxy-locations'
+
 export const CONTENT = {
   slug: 'proxy/geo-blocked-websites',
   head: {
     title: 'Fetch geo-blocked websites from another country',
-    description:
-      'Fetch geo-restricted content through a proxy in one of 181 countries: set proxy.location, verify the exit IP and get the page as HTML, Markdown or data.'
+    description: `Fetch geo-restricted content through a proxy in one of ${PROXY_LOCATION_COUNTRIES} countries: set proxy.location, verify the exit IP and get the page as HTML, Markdown or data.`
   },
   hero: {
     title: 'Fetch geo-restricted pages from the country they are meant for',
@@ -18,7 +19,7 @@ export const CONTENT = {
     paragraphs: [
       'Geo-restrictions read the IP, not your intent. A crawler in a US datacenter asking for a page reserved for Japan gets “not available in your region”, a redirect to the international homepage, or the same URL with half the content missing. The request succeeds, so a pipeline that only checks the status code stores the wrong page.',
       'The workarounds cost more than the fetch. A VPN covers one country at a time and does not belong in a server fleet. Buying a proxy per market means one contract, one credential and one integration per country, plus a way to prove each exit actually sits where the vendor says. Setting Accept-Language changes the language you ask for, not the country you appear to come from.',
-      '[proxy.location](/docs/api/parameters/proxy/location) takes a two-letter ISO country code and routes the request through a proxy IP in that country. 181 codes are supported, the default is us, and it works the same for HTML, Markdown, screenshots, PDFs and data extraction. geolocation.microlink.io shows which IP and country the target sees, so you can check the route before trusting the content.'
+      `[proxy.location](/docs/api/parameters/proxy/location) takes a two-letter ISO country code and routes the request through a proxy IP in that country. ${PROXY_LOCATION_COUNTRIES} codes are supported, the default is us, and it works the same for HTML, Markdown, screenshots, PDFs and data extraction. geolocation.microlink.io shows which IP and country the target sees, so you can check the route before trusting the content.`
     ]
   },
   how: {
@@ -59,7 +60,7 @@ export const CONTENT = {
       {
         name: 'proxy.location',
         href: '/docs/api/parameters/proxy/location',
-        note: 'ISO 3166-1 alpha-2 code, case-insensitive, 181 countries. Default us. Any API key.'
+        note: `ISO 3166-1 alpha-2 code, case-insensitive, ${PROXY_LOCATION_COUNTRIES} countries. Default us. Any API key.`
       },
       {
         name: 'proxy.url',
@@ -86,7 +87,7 @@ export const CONTENT = {
       'Geo-restricted content is a routing problem with a verification problem attached. Keeping both in one API means one integration covers every market.',
     cards: [
       {
-        kicker: '181 countries, one option',
+        kicker: `${PROXY_LOCATION_COUNTRIES} countries, one option`,
         title: 'Change the market by changing two letters.',
         body: 'The exit country is a request option, so a job that covers five markets is five calls with five codes. There is no contract, credential or client per country to maintain.',
         note: 'For prices specifically, [scraping prices by country](/use-cases/proxy/geo-targeted-prices) turns the same option into a comparison table.'
@@ -113,8 +114,7 @@ export const CONTENT = {
     },
     {
       question: 'Which countries can a geo-restricted request come from?',
-      answer:
-        '181 countries, each identified by its ISO 3166-1 alpha-2 code. The value is case-insensitive and defaults to us; unknown codes are rejected with EINVALQUERY. The full list is in the [proxy.location reference](/docs/api/parameters/proxy/location).'
+      answer: `${PROXY_LOCATION_COUNTRIES} countries, each identified by its ISO 3166-1 alpha-2 code. The value is case-insensitive and defaults to us; unknown codes are rejected with EINVALQUERY. The full list is in the [proxy.location reference](/docs/api/parameters/proxy/location).`
     },
     {
       question: 'How do I check which country a proxied request exits from?',
@@ -136,7 +136,7 @@ export const CONTENT = {
   cta: {
     headlinePrefix: 'Ready to fetch',
     headlineAccent: 'from any market',
-    body: 'Two letters per request, 181 countries, one integration. Verify the exit, then fetch the page as locals see it.',
+    body: `Two letters per request, ${PROXY_LOCATION_COUNTRIES} countries, one integration. Verify the exit, then fetch the page as locals see it.`,
     href: '/features/proxy',
     label: 'Reach geo-blocked pages'
   },

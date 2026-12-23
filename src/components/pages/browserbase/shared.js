@@ -13,6 +13,7 @@ import Text from 'components/elements/Text'
 
 import { GradientText } from 'components/patterns/ProductStory'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 
 export const BROWSERBASE_URL = 'https://www.browserbase.com'
 export const BROWSERBASE_PRICING_URL = 'https://www.browserbase.com/pricing'
@@ -44,7 +45,7 @@ export const TIMINGS = {
   stats: [
     { healthcheckKey: 'screenshot', label: 'P95 screenshot' },
     { healthcheckKey: 'meta', label: 'P95 metadata' },
-    { value: '99.9', unit: '%', label: 'SLA on paid plans' }
+    SLA_STAT
   ]
 }
 

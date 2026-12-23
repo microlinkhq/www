@@ -1,3 +1,5 @@
+import { PROXY_LOCATION_COUNTRIES } from '../../../../helpers/proxy-locations'
+
 const vertical = 'proxy'
 const category = 'Proxy'
 
@@ -93,8 +95,7 @@ export const PROXY = [
     category,
     name: 'Fetch geo-blocked websites',
     cta: 'Reach geo-blocked pages',
-    blurb:
-      'Route any request through one of 181 countries with a two-letter code, and verify the exit before you trust the page.',
+    blurb: `Route any request through one of ${PROXY_LOCATION_COUNTRIES} countries with a two-letter code, and verify the exit before you trust the page.`,
     keywords: [
       'fetch website from another country',
       'geo-restricted content api',

@@ -38,7 +38,7 @@ These are the confirmed Microlink capabilities. Use these capabilities when buil
 - Built-in response cache
 - Custom proxy support
 - Built-in proxy (auto-rotating residential, on by default for HTML fetches only; screenshots and PDFs use a proxy only when the caller sets one, per `src/extract/session-options.js` in the API and `docs/guides/what-is-microlink.md`)
-- Proxy geolocation: pick the exit country (181 countries; pages keep it as a `PROXY_COUNTRIES` constant)
+- Proxy geolocation: pick the exit country (`PROXY_LOCATION_COUNTRIES` from `helpers/proxy-locations`; never type the number)
 - Antibot detection (30+ providers: Cloudflare, DataDome, Akamai, etc.)
 
 ### Data extraction & enrichment

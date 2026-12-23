@@ -29,7 +29,7 @@ import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/Mult
 import { extractDomain } from 'helpers/extract-domain'
 import { useBreakpoint } from 'components/hook/use-breakpoint'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { PROXY_LOCATION_COUNTRIES } from 'helpers/screenshot-proxy'
+import { PROXY_LOCATION_COUNTRIES } from 'helpers/proxy-locations'
 import { SCREENSHOT_API_BENCHMARK as BENCHMARK_DATA } from 'components/patterns/SpeedSection/screenshot-api-benchmark'
 import {
   averageWithoutUrl,

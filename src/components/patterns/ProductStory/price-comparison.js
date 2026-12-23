@@ -13,7 +13,7 @@ import { SignupButton } from 'components/patterns/SignupButton'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { formatNumber } from 'helpers/format-number'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import { DEFAULT_PLAN, UPTIME_SLA } from 'helpers/pro-plans'
 import { hostnameOf } from 'helpers/extract-domain'
 
 import { Section, SectionHeader, SectionNote } from './section'
@@ -75,7 +75,7 @@ export const microlinkFacts = (currency = DEFAULT_CURRENCY) => ({
   ),
   freeTier: `Free plan: ${FREE_PLAN_REQUESTS_PER_DAY}${NBSP}requests/day, renews daily, no${NBSP}credit${NBSP}card`,
   noRateCap: 'No rate limit on paid plans',
-  edge: `${CDN_EDGES} edge nodes, 99.9%${NBSP}SLA on paid${NBSP}plans`,
+  edge: `${CDN_EDGES} edge nodes, ${UPTIME_SLA}%${NBSP}SLA on paid${NBSP}plans`,
   openSource: 'Open-source core (MIT)'
 })
 

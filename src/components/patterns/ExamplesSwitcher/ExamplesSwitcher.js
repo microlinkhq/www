@@ -130,6 +130,8 @@ const ExamplesSwitcher = ({
       })}
     >
       <ExamplesSelect
+        label='Choose an example'
+        withDescription
         panels={panels}
         activeIndex={activeIndex}
         onSelect={setSelectedIndex}

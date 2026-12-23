@@ -11,6 +11,7 @@ import {
 import { Link } from 'components/elements/Link'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { progressiveBand } from 'helpers/progressive-band'
+import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 
 export const ACCENT = colors.violet7
 export const TILE_BG = colors.violet0
@@ -28,10 +29,7 @@ export const HERO = {
 export const TIMINGS = {
   title: 'Send the URL',
   subtitle: 'Get the rendered HTML back',
-  stats: [
-    { healthcheckKey: 'meta', label: 'P95 cold response' },
-    { value: '99.9', unit: '%', label: 'SLA on paid plans' }
-  ]
+  stats: [{ healthcheckKey: 'meta', label: 'P95 cold response' }, SLA_STAT]
 }
 
 export const CAPABILITIES = {

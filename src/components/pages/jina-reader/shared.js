@@ -17,6 +17,7 @@ import {
   TOP_PRICE_USD,
   TOP_VOLUME
 } from 'helpers/pro-plans'
+import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 
 const JINA_READER = 'https://jina.ai/reader'
 const JINA_READER_REPO = 'https://github.com/jina-ai/reader'
@@ -49,7 +50,7 @@ export const TIMINGS = {
   stats: [
     { healthcheckKey: 'meta', label: 'P95 metadata' },
     { healthcheckKey: 'screenshot', label: 'P95 screenshot' },
-    { value: '99.9', unit: '%', label: 'SLA on paid plans' }
+    SLA_STAT
   ]
 }
 

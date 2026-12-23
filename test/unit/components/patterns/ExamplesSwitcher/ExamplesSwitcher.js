@@ -64,6 +64,16 @@ describe('ExamplesSwitcher', () => {
     expect(renderMarkup(option.label)).toContain('Screenshot')
   })
 
+  test('phones pick an example from a select followed by its description', () => {
+    const html = renderMarkup(<ExamplesSwitcher panels={PANELS} />)
+    const [select] = html.match(/<select\b.*?<\/select>/)
+    expect(select).toContain('aria-label="Choose an example"')
+    expect(select.match(/<option\b/g)).toHaveLength(PANELS.length)
+    expect(html.slice(html.indexOf('</select>'))).toMatch(
+      /aria-live="polite"[^>]*>Read the card</
+    )
+  })
+
   test('renders nothing without examples', () => {
     expect(renderMarkup(<ExamplesSwitcher panels={[]} />)).toBe('')
   })

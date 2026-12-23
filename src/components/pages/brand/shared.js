@@ -13,6 +13,7 @@ import {
   FREE_PLAN_REQUESTS_PER_DAY,
   KEYLESS_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
+import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 
 export const ACCENT = colors.grape7
 
@@ -35,7 +36,7 @@ export const TIMINGS = {
       value: String(KEYLESS_REQUESTS_PER_DAY),
       label: 'Free requests a day, no key'
     },
-    { value: '99.9', unit: '%', label: 'SLA on paid plans' }
+    SLA_STAT
   ]
 }
 

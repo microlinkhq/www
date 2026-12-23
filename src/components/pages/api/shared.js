@@ -26,6 +26,7 @@ import { CDN_EDGES } from 'helpers/cdn-edges'
 import styled from 'styled-components'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { progressiveBand } from 'helpers/progressive-band'
+import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 
 export const ACCENT = colors.link
 
@@ -87,7 +88,7 @@ export const TIMINGS = {
   stats: [
     { healthcheckKey: 'screenshot', label: 'Screenshot P95' },
     { healthcheckKey: 'meta', label: 'Metadata P95' },
-    { value: '99.9', unit: '%', label: 'SLA on paid plans' }
+    SLA_STAT
   ]
 }
 

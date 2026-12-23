@@ -54,7 +54,7 @@ import Plans from 'components/patterns/Plans/Plans'
 import { useHealthcheck } from 'components/hook/use-healthcheck'
 
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { STARTING_PRICE_EUR } from 'helpers/pro-plans'
+import { STARTING_PRICE_EUR, UPTIME_SLA } from 'helpers/pro-plans'
 
 const ACCENT = '#3e55ff'
 
@@ -364,7 +364,7 @@ const Timings = () => {
             fontWeight: 'bold'
           })}
         >
-          99.9
+          {UPTIME_SLA}
           <Caption
             forwardedAs='div'
             css={theme({

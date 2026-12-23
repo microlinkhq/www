@@ -8,6 +8,7 @@ import ArrowLink from 'components/patterns/ArrowLink'
 import { formatCompactNumber } from 'helpers/format-number'
 import { colors, layout, theme } from 'theme'
 import analyticsData from '../../../../data/analytics.json'
+import { UPTIME_SLA } from 'helpers/pro-plans'
 
 const [{ reqs_pretty: reqsPretty }] = analyticsData
 
@@ -68,7 +69,7 @@ const PlansFooter = ({ footer }) => {
           <Separator />
           <Stat value={`${reqsPretty}+`}>requests last month</Stat>
           <Separator />
-          <Stat value='99.9%'>SLA on paid plans</Stat>
+          <Stat value={`${UPTIME_SLA}%`}>SLA on paid plans</Stat>
         </Flex>
       )}
 

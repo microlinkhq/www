@@ -16,10 +16,10 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
 import {
-  PROXY_LOCATION_COUNTRIES,
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
 } from 'helpers/screenshot-proxy'
+import { PROXY_LOCATION_COUNTRIES } from 'helpers/proxy-locations'
 
 export const COMPETITOR_PRICE = 199
 const COMPETITOR_VOLUME = 50000

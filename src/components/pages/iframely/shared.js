@@ -13,6 +13,7 @@ import { formatNumber } from 'helpers/format-number'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { CDN_EDGES } from 'helpers/cdn-edges'
+import { PROXY_LOCATION_COUNTRIES } from 'helpers/proxy-locations'
 
 export const COMPETITOR_PRICE = 49
 const COMPETITOR_VOLUME = 25000
@@ -206,8 +207,6 @@ export const FAQ_ITEMS = [
   }
 ]
 
-const PROXY_COUNTRIES = 181
-
 const COMPARISON_DATA = [
   {
     feature: 'Free\u00a0plan',
@@ -252,8 +251,8 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Proxy\u00a0geolocation',
-    note: 'Microlink proxy.location takes any of 181 ISO country codes on every API key, free\u00a0included.',
-    microlink: `${PROXY_COUNTRIES}\u00a0countries`,
+    note: `Microlink proxy.location takes any of ${PROXY_LOCATION_COUNTRIES} ISO country codes on every API key, free\u00a0included.`,
+    microlink: `${PROXY_LOCATION_COUNTRIES}\u00a0countries`,
     iframely: false
   },
   {

@@ -54,6 +54,7 @@ import { useHealthcheck } from 'components/hook/use-healthcheck'
 import { useQueryState } from 'components/hook/use-query-state'
 import { useWindowSize } from 'components/hook/use-window-size'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { UPTIME_SLA } from 'helpers/pro-plans'
 
 const FEATURES = [
   {
@@ -591,7 +592,7 @@ const Timings = () => {
             fontWeight: 'bold'
           })}
         >
-          99.9
+          {UPTIME_SLA}
           <Caption
             forwardedAs='div'
             css={theme({

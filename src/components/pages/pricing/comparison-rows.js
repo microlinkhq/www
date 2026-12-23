@@ -1,4 +1,4 @@
-import { DEFAULT_PLAN, TOP_PLAN } from 'helpers/pro-plans'
+import { DEFAULT_PLAN, TOP_PLAN, UPTIME_SLA } from 'helpers/pro-plans'
 import {
   FREE_PLAN_CONCURRENT_REQUESTS,
   FREE_PLAN_REQUESTS_PER_DAY
@@ -7,6 +7,8 @@ import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
   PRO_PLAN_REQUEST_TIMEOUT_SECONDS
 } from 'helpers/plan-timeouts'
+
+const PAID_SLA = `${UPTIME_SLA}%`
 
 export const PLAN_NAMES = ['Free', 'Pro', 'Business', 'Enterprise']
 
@@ -51,7 +53,7 @@ export const COMPARISON_ROWS = [
       `${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds`
     ]
   },
-  { label: 'SLA', values: ['Best effort', '99.9%', '99.9%', '99.9%'] },
+  { label: 'SLA', values: ['Best effort', PAID_SLA, PAID_SLA, PAID_SLA] },
   { label: 'Dedicated endpoint', values: [false, false, false, true] },
   {
     label: 'Payment method',

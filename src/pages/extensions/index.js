@@ -44,6 +44,7 @@ import { trackEvent } from 'helpers/gtag'
 
 import analyticsData from '../../../data/analytics.json'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { UPTIME_SLA } from 'helpers/pro-plans'
 
 const [{ reqs_pretty: reqsPretty }] = analyticsData
 
@@ -421,7 +422,7 @@ const BAND_ACCENT = { text: 'pink5' }
 const BAND_STATS = [
   { value: '240', label: 'CDN edges' },
   { value: reqsPretty, label: 'reqs per month' },
-  { value: '99.9%', label: 'uptime SLA, paid plans' },
+  { value: `${UPTIME_SLA}%`, label: 'uptime SLA, paid plans' },
   { value: String(KEYLESS_REQUESTS_PER_DAY), label: 'free reqs per day' }
 ]
 

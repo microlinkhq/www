@@ -3,8 +3,6 @@ import { Box as BoxIcon, Cpu, Download, LockOpen } from 'lucide-react'
 
 import Box from 'components/elements/Box'
 import { Button } from 'components/elements/Button/Button'
-import Caps from 'components/elements/Caps'
-import CodeEditor from 'components/elements/CodeEditor/CodeEditor'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import LineBreak from 'components/elements/LineBreak'
@@ -13,6 +11,8 @@ import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
 
+import { FeatureItem } from 'components/pages/integrations/feature-item'
+import { QuickStart } from 'components/pages/integrations/quick-start'
 import { Section } from 'components/pages/integrations/section'
 import {
   ACCENT,
@@ -21,7 +21,7 @@ import {
   REPOSITORY_URL
 } from 'components/pages/n8n/shared'
 
-import { colors, layout, space, theme } from 'theme'
+import { colors, layout, theme } from 'theme'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const featureIconProps = {
@@ -55,102 +55,6 @@ const HERO_FEATURES = [
     icon: <Cpu {...featureIconProps} aria-hidden='true' />
   }
 ]
-
-const HeroFeatureIcon = ({ children }) => (
-  <Flex
-    css={theme({
-      width: space[4],
-      height: space[4],
-      flexShrink: 0,
-      alignItems: 'center',
-      justifyContent: 'center',
-      bg: ACCENT_CHIP.bg,
-      border: 1,
-      borderColor: ACCENT_CHIP.border,
-      borderRadius: 3
-    })}
-    aria-hidden='true'
-  >
-    {children}
-  </Flex>
-)
-
-const HeroFeature = ({ icon, title, description }) => (
-  <Flex
-    as='li'
-    css={theme({
-      gap: 3,
-      alignItems: 'flex-start',
-      minWidth: 0
-    })}
-  >
-    <HeroFeatureIcon>{icon}</HeroFeatureIcon>
-    <Box css={theme({ minWidth: 0 })}>
-      <Text
-        css={theme({
-          m: 0,
-          color: 'black',
-          fontSize: [1, 1, 2, 2],
-          fontWeight: 'bold',
-          lineHeight: 0
-        })}
-      >
-        {title}
-      </Text>
-      <Text
-        css={theme({
-          m: 0,
-          mt: 1,
-          color: 'black80',
-          fontSize: [0, 0, 1, 1],
-          lineHeight: 2
-        })}
-      >
-        {description}
-      </Text>
-    </Box>
-  </Flex>
-)
-
-const HeroQuickStart = () => (
-  <Box
-    id='install'
-    css={theme({
-      pt: [4, 4, 5, 5],
-      pb: [3, 3, 4, 4],
-      width: '100%',
-      maxWidth: '480px',
-      minWidth: 0
-    })}
-  >
-    <Caps
-      css={theme({
-        color: 'black50',
-        fontWeight: 'bold',
-        fontSize: 0,
-        letterSpacing: 2,
-        pb: 2
-      })}
-    >
-      Settings › Community Nodes › Install
-    </Caps>
-    <CodeEditor
-      language='shell'
-      autoHeight
-      showFade={false}
-      showTitle={false}
-      blinkCursor
-      css={theme({
-        width: '100%',
-        maxWidth: '100%',
-        textAlign: 'left'
-      })}
-      aria-label='Install the Microlink node in n8n'
-    >
-      {PACKAGE_NAME}
-    </CodeEditor>
-  </Box>
-)
 
 const Hero = () => (
   <Section id='hero'>
@@ -194,7 +98,13 @@ const Hero = () => (
           View on GitHub
         </Button>
       </Box>
-      <HeroQuickStart />
+      <QuickStart
+        standalone
+        label='Settings › Community Nodes › Install'
+        ariaLabel='Install the Microlink node in n8n'
+      >
+        {PACKAGE_NAME}
+      </QuickStart>
       <Text
         css={theme({
           color: 'black60',
@@ -226,10 +136,12 @@ const Hero = () => (
         })}
       >
         {HERO_FEATURES.map(({ title, description, icon }) => (
-          <HeroFeature
+          <FeatureItem
             key={title}
-            icon={icon}
+            mark={icon}
+            markColors={ACCENT_CHIP}
             title={title}
+            titleLineHeight={0}
             description={description}
           />
         ))}
