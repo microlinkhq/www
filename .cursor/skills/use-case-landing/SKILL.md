@@ -48,7 +48,7 @@ recipe (no testimonial). A customer story is a testimonial-led page built with t
   stories, each vertical, industries and partner recipes. Adding a use case = one registry
   entry + one page file. **You do not edit `index.js`.**
 - **`MoreUseCases`** shows the `slugs` you pass, else same-vertical entries when there are at
-  least two, else the first six entries.
+  least two, else the first six entries. It renders nothing when that list has fewer than two.
 
 ## Read First
 
@@ -80,7 +80,7 @@ Compute the slug from the topic, then verify no collision in `src/pages/use-case
 
 Non-negotiable:
 
-- Buttons follow `AGENTS.md` › Buttons. `StoryCallToAction` renders the only button. Use `ArrowLink` for every other action. `test/integration/button-usage.js` enforces it.
+- Buttons follow `AGENTS.md` › Buttons. `StoryCallToAction` renders the only button. Use `ArrowLink` for every other action. `test/integration/button-usage.js` checks variants, sign-up buttons and labels.
 - **Accent is always blue.** Import `ACCENT` from the module; never define it locally, never pass
   a different accent.
 - **No testimonial, no quote, no person.** Use cases are recipes, not endorsements. There is no
@@ -137,7 +137,8 @@ Microlink product the use case actually uses:
 - extracts the page's image / metadata → `/metadata`
 - screenshots / renders the page → `/screenshot`
 - PDF of the page → `/pdf`
-- link preview / oEmbed card → `/embed`
+- link preview card → `/link-preview`
+- oEmbed or embedded media → `/embed`
 
 The Magnific reference page uses `/metadata` because it extracts the main image. Pick the
 product that matches the recipe and confirm with the user.
