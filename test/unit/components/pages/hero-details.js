@@ -75,6 +75,33 @@ describe('product hero response details', () => {
   )
 })
 
+describe('answers that expose no headers', () => {
+  let page
+
+  afterEach(async () => {
+    await page.unmount()
+    vi.unstubAllGlobals()
+  })
+
+  test.each(HEROES)(
+    'the %s asks again when the headers are opened',
+    async (_, Hero) => {
+      const requests = stubApiRequests()
+      page = await mountInFakeDom(<Hero />, {
+        window: { matchMedia: () => ({ matches: false }) }
+      })
+      await page.click(browserTab(page, 'Headers'))
+      await act(async () =>
+        requests[0].succeedWithoutHeaders({ markdown: '# Answered' })
+      )
+      await page.click(browserTab(page, 'Rendered'))
+      await page.click(browserTab(page, 'Headers'))
+
+      expect(requests).toHaveLength(2)
+    }
+  )
+})
+
 describe('screenshot answers without a body', () => {
   let page
 

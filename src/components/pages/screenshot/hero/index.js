@@ -36,7 +36,7 @@ export const Hero = function Hero ({ onRequestTiming }) {
     firstUrl: FIRST_URL,
     defaultHistory: DEFAULT_HISTORY,
     load: fetchScreenshot,
-    hasNerdStats: Boolean(hero.nerdStats),
+    hasNerdStats: Boolean(hero.nerdStats?.stats),
     detailsPending: hero.isLoading
   })
 

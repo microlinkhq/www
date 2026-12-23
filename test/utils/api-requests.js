@@ -29,6 +29,10 @@ export const stubApiRequests = () => {
             kind: params.has('data.html.attr') ? 'html' : 'markdown',
             signal,
             succeed: data => resolve(okResponse(data)),
+            succeedWithoutHeaders: data => {
+              const { res, json } = okResponse(data)
+              resolve({ res: { ...res, headers: new Headers() }, json })
+            },
             succeedWithoutBody: () => resolve({ ...okResponse(), json: null }),
             fail: (code = 'ERATE', status = 429) =>
               resolve(failedResponse(code, status)),

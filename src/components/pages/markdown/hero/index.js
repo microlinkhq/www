@@ -47,7 +47,7 @@ export const Hero = function Hero ({ onRequestTiming }) {
     firstUrl: SAVED_EXAMPLE.url,
     defaultHistory: DEFAULT_HISTORY,
     load: fetchMarkdown,
-    hasNerdStats: Boolean(output.nerdStats),
+    hasNerdStats: Boolean(output.nerdStats?.stats),
     detailsPending: isLoading
   })
 
