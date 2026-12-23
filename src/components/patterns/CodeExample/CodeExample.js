@@ -1,5 +1,5 @@
 import React from 'react'
-import { SECTION_VERTICAL_SPACING, layout, shadows, theme } from 'theme'
+import { SECTION_VERTICAL_SPACING, shadows, theme } from 'theme'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import LineBreak from 'components/elements/LineBreak'
@@ -7,6 +7,9 @@ import ArrowLink from 'components/patterns/ArrowLink'
 import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
 import {
   Caption,
+  CENTERED_TO_LEFT,
+  CENTERED_TO_START,
+  NARROW_MAX_WIDTH,
   STORY_LAYOUT,
   Subhead
 } from 'components/patterns/ProductStory/shared'
@@ -45,12 +48,12 @@ export const CodeExample = ({
           flexDirection: 'column',
           width: ['100%', '100%', '100%', STORY_LAYOUT.secondaryWidth],
           justifyContent: 'center',
-          alignItems: ['center', 'center', 'center', 'flex-start']
+          alignItems: CENTERED_TO_START
         })}
       >
         <Subhead
           css={theme({
-            textAlign: ['center', 'center', 'center', 'left'],
+            textAlign: CENTERED_TO_LEFT,
             width: '100%'
           })}
         >
@@ -62,8 +65,8 @@ export const CodeExample = ({
           forwardedAs='div'
           css={theme({
             pt: [3, 3, 4, 4],
-            textAlign: ['center', 'center', 'center', 'left'],
-            maxWidth: [layout.small, layout.small, layout.normal, layout.normal]
+            textAlign: CENTERED_TO_LEFT,
+            maxWidth: NARROW_MAX_WIDTH
           })}
         >
           {children}
@@ -73,7 +76,7 @@ export const CodeExample = ({
             pt: [3, 3, 4, 4],
             width: '100%',
             fontSize: [2, 2, 3, 3],
-            justifyContent: ['center', 'center', 'center', 'flex-start']
+            justifyContent: CENTERED_TO_START
           })}
         >
           <ArrowLink href={docsHref}>Read the docs</ArrowLink>

@@ -62,17 +62,17 @@ const URL_TEXT = {
   fontFamily: 'mono',
   letterSpacing: 0,
   flex: 1,
-  minWidth: '0'
+  minWidth: '0',
+  color: 'black70'
 }
 
-const WRAPPED_TEXT = { ...URL_TEXT, color: 'black70', wordBreak: 'break-all' }
+const WRAPPED_TEXT = { ...URL_TEXT, wordBreak: 'break-all' }
 
 const TRUNCATED_TEXT = {
   ...URL_TEXT,
   overflow: 'hidden',
   textOverflow: 'ellipsis',
-  whiteSpace: 'nowrap',
-  color: 'black70'
+  whiteSpace: 'nowrap'
 }
 
 export const ApiUrlBar = ({

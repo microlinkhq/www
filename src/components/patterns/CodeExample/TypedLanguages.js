@@ -29,6 +29,11 @@ const TypedCursor = styled('span')`
   }
 `
 
+const runAfter = (delayMs, step) => {
+  const timer = setTimeout(step, delayMs)
+  return () => clearTimeout(timer)
+}
+
 const useTypedLanguage = () => {
   const [languageIndex, setLanguageIndex] = useState(0)
   const [typedLanguage, setTypedLanguage] = useState('')
@@ -36,30 +41,23 @@ const useTypedLanguage = () => {
 
   useEffect(() => {
     const currentLanguage = LANGUAGES[languageIndex]
-    const hasTypedWholeWord = !isDeleting && typedLanguage === currentLanguage
-    const hasDeletedWholeWord = isDeleting && typedLanguage.length === 0
 
-    const delay = hasTypedWholeWord
-      ? HOLD_TYPED_MS
-      : hasDeletedWholeWord
-        ? BETWEEN_WORDS_MS
-        : isDeleting
-          ? DELETE_SPEED_MS
-          : TYPE_SPEED_MS
+    if (!isDeleting && typedLanguage === currentLanguage) {
+      return runAfter(HOLD_TYPED_MS, () => setIsDeleting(true))
+    }
 
-    const timer = setTimeout(() => {
-      if (hasTypedWholeWord) {
-        setIsDeleting(true)
-      } else if (hasDeletedWholeWord) {
+    if (isDeleting && typedLanguage.length === 0) {
+      return runAfter(BETWEEN_WORDS_MS, () => {
         setIsDeleting(false)
         setLanguageIndex(index => (index + 1) % LANGUAGES.length)
-      } else {
-        const typedLength = typedLanguage.length + (isDeleting ? -1 : 1)
-        setTypedLanguage(currentLanguage.slice(0, typedLength))
-      }
-    }, delay)
+      })
+    }
 
-    return () => clearTimeout(timer)
+    const typedLength = typedLanguage.length + (isDeleting ? -1 : 1)
+
+    return runAfter(isDeleting ? DELETE_SPEED_MS : TYPE_SPEED_MS, () =>
+      setTypedLanguage(currentLanguage.slice(0, typedLength))
+    )
   }, [typedLanguage, isDeleting, languageIndex])
 
   return typedLanguage
