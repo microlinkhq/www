@@ -8,6 +8,7 @@ import { Hero as Sitemap } from '../../../../../src/components/pages/sitemap/her
 import { Hero as Tweet } from '../../../../../src/components/pages/tweet-screenshot/hero'
 import { Hero as VideoDownloader } from '../../../../../src/components/pages/video-downloader/hero'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
+import { stylesOf } from '../../../../utils/styles-of'
 
 vi.mock('components/hook/use-query-state', () => ({
   useQueryState: () => [{}, () => {}]
@@ -92,6 +93,7 @@ describe.each(FORMS)('URL form %#', (Hero, id, label, action) => {
       'aria-invalid': false
     })
     expect(props['aria-describedby']).toBeUndefined()
+    expect(page.all(node => node.attributes.role === 'alert')).toEqual([])
     expect(
       page.all(node => node.nodeName === 'LABEL')[0].textContent
     ).toContain(label)
@@ -116,6 +118,22 @@ describe.each(FORMS)('URL form %#', (Hero, id, label, action) => {
     )
   })
 
+  test('lays the form out for its page', async () => {
+    await mount()
+    const fills = Hero === SharingDebugger ? undefined : '100%'
+    const parentOf = child =>
+      page.all(node => node.childNodes.includes(child))[0]
+    const widthOf = node => stylesOf(page.props(node).css).width
+    const [button] = page.all(
+      node => node.nodeName === 'BUTTON' && node.attributes.type === 'submit'
+    )
+
+    expect(widthOf(parentOf(form()))).toBe(fills)
+    expect(widthOf(form())).toBe(fills)
+    expect(widthOf(form().childNodes[0])).toBe(fills)
+    expect(widthOf(button)).toBe(fills)
+  })
+
   test('announces its error on a bad URL', async () => {
     await mount()
     await submit(INVALID)
@@ -126,4 +144,17 @@ describe.each(FORMS)('URL form %#', (Hero, id, label, action) => {
     expect(message.attributes.id).toBe(`${id}-error`)
     expect(page.props(field())['aria-describedby']).toBe(`${id}-error`)
   })
+})
+
+test('the DESIGN.md form offers a color scheme before its button', async () => {
+  const page = await mountInFakeDom(createElement(DesignMd), {
+    window: { location: { search: '' } }
+  })
+  const [form] = page.all(node => node.nodeName === 'FORM')
+  const labels = form.childNodes.map(node => node.textContent)
+
+  expect(labels.findIndex(text => /light.*dark/i.test(text))).toBe(1)
+  expect(labels.at(-1)).toContain('Generate')
+  await page.unmount()
+  vi.unstubAllGlobals()
 })

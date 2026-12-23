@@ -74,6 +74,7 @@ const TOOLS = [
       ['screenshot copy url', { variant: 'standard' }]
     ],
     saves: true,
+    savingIcon: 'loader',
     confirmsCopy: true
   },
   {
@@ -99,6 +100,7 @@ const TOOLS = [
     openLabel: 'Open PDF in new tab',
     events: [['pdf download'], ['pdf copy url']],
     saves: true,
+    savingIcon: 'loader',
     confirmsCopy: true
   },
   {
@@ -110,6 +112,7 @@ const TOOLS = [
     openLabel: 'Open PDF in new tab',
     events: [],
     saves: true,
+    savingIcon: 'check',
     confirmsCopy: true
   }
 ]
@@ -123,6 +126,9 @@ describe.each(TOOLS)('$name result actions', tool => {
       node =>
         ['A', 'BUTTON'].includes(node.nodeName) && node.textContent === label
     )[0]
+
+  const iconOf = node =>
+    node.childNodes[0].attributes.class.match(/lucide-(?!icon)([a-z-]+)/)[1]
 
   const show = async () => {
     page = await mountToolPage(tool.Page)
@@ -187,6 +193,9 @@ describe.each(TOOLS)('$name result actions', tool => {
     expect(fileName).toMatch(tool.fileName)
     expect(globalThis.__trackEvent.mock.calls).toEqual(tool.events.slice(0, 1))
     expect(Boolean(action('Saving'))).toBe(tool.saves)
+    expect(iconOf(action(tool.saves ? 'Saving' : 'Download'))).toContain(
+      tool.savingIcon ?? 'download'
+    )
     await page.wait(FEEDBACK_MS)
     expect(action('Download')).toBeDefined()
   })
@@ -202,7 +211,14 @@ describe.each(TOOLS)('$name result actions', tool => {
   })
 
   test.each([
-    ['refuses it', async () => ({ ok: false, statusText: 'Forbidden' })],
+    [
+      'refuses it',
+      async () => ({
+        ok: false,
+        statusText: 'Forbidden',
+        blob: async () => ({})
+      })
+    ],
     [
       'cannot be reached',
       async () => {

@@ -7,15 +7,26 @@ import ChromeExtensionBanner, {
   SharingDebuggerExtensionBanner
 } from '../../../../../src/components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import { textOf, renderMarkup } from '../../../../utils/render-markup'
+import { stylesOf } from '../../../../utils/styles-of'
 
-const { clicks, trackEvent } = vi.hoisted(() => ({
+const { buttons, clicks, trackEvent } = vi.hoisted(() => ({
+  buttons: [],
   clicks: [],
   trackEvent: vi.fn()
 }))
 
 vi.mock('helpers/gtag', () => ({ trackEvent }))
 vi.mock('components/elements/Button/Button', () => ({
-  Button: ({ as: Tag = 'button', href, target, rel, onClick, children }) => {
+  Button: ({
+    as: Tag = 'button',
+    href,
+    target,
+    rel,
+    onClick,
+    css,
+    children
+  }) => {
+    buttons.push(css)
     clicks.push(onClick)
     return (
       <Tag data-install href={href} target={target} rel={rel}>
@@ -105,4 +116,42 @@ test.each([
   expect(textOf(markup)).toMatch(
     new RegExp(`Upgrade for up to [\\d,]+ ${unit} per month`)
   )
+})
+
+test.each([
+  ['ChromeExtensionBanner', 'Convert websites to PDF right from Chrome'],
+  ['ScreenshotExtensionBanner', 'Capture screenshots right from Chrome']
+])('%s has a title of its own that a page can replace', (name, title) => {
+  const Banner = BANNERS[name]
+
+  expect(textOf(renderMarkup(<Banner />))).toContain(title)
+  const replaced = textOf(
+    renderMarkup(<Banner title='Bigger batches' description='Read on' />)
+  )
+  expect(replaced).toContain('Bigger batches')
+  expect(replaced).toContain('Read on')
+  expect(replaced).not.toContain(title)
+})
+
+test('the screenshot banner pitches the extension by default', () => {
+  expect(textOf(renderMarkup(<ScreenshotExtensionBanner />))).toContain(
+    'Skip the tab switching'
+  )
+})
+
+test.each([
+  ['ChromeExtensionBanner', { width: '100%' }],
+  ['ChromeExtensionBannerCompact', { flexShrink: 0 }]
+])('%s passes the layout of its install button through', (name, styles) => {
+  buttons.length = 0
+  const Banner = BANNERS[name]
+  renderMarkup(<Banner />)
+
+  expect(stylesOf(buttons[0])).toEqual(styles)
+})
+
+test('the compact banner takes the layout its page gives it', () => {
+  expect(
+    renderMarkup(<ChromeExtensionBannerCompact data-placement='playground' />)
+  ).toContain('data-placement="playground"')
 })
