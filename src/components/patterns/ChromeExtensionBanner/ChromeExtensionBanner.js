@@ -12,15 +12,20 @@ import Flex from 'components/elements/Flex'
 import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 
-import { getExtension } from 'components/patterns/ExtensionStory/extensions'
+import {
+  PdfExtensionMockup,
+  ScreenshotExtensionMockup,
+  SharingDebuggerExtensionMockup
+} from 'components/patterns/ExtensionStory/mockups'
+import {
+  PDF_EXTENSION,
+  SCREENSHOT_EXTENSION,
+  SHARING_DEBUGGER_EXTENSION
+} from 'components/patterns/ExtensionStory/store-listings'
 
 import { trackEvent } from 'helpers/gtag'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { ENTRY_VOLUME } from 'helpers/pro-plans'
-
-const PDF_EXTENSION = getExtension('chrome/website-pdf')
-const SCREENSHOT_EXTENSION = getExtension('chrome/website-screenshot')
-const SHARING_DEBUGGER_EXTENSION = getExtension('chrome/sharing-debugger')
 
 const cardBase = css`
   ${theme({
@@ -109,7 +114,7 @@ const PricingNote = ({ extension: { apiHref, unit } }) => (
 
 const ExtensionBanner = ({
   extension,
-  extension: { mockup: Mockup },
+  mockup: Mockup,
   title,
   description,
   highlights
@@ -235,6 +240,7 @@ const ChromeExtensionBanner = ({
 }) => (
   <ExtensionBanner
     extension={PDF_EXTENSION}
+    mockup={PdfExtensionMockup}
     title={title}
     description={description}
     highlights={highlights}
@@ -287,6 +293,7 @@ export const ScreenshotExtensionBanner = ({
 }) => (
   <ExtensionBanner
     extension={SCREENSHOT_EXTENSION}
+    mockup={ScreenshotExtensionMockup}
     title={title}
     description={description}
     highlights={[
@@ -301,6 +308,7 @@ export const ScreenshotExtensionBanner = ({
 export const SharingDebuggerExtensionBanner = () => (
   <ExtensionBanner
     extension={SHARING_DEBUGGER_EXTENSION}
+    mockup={SharingDebuggerExtensionMockup}
     title='Debug sharing metadata right from Chrome'
     description={
       <>

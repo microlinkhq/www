@@ -20,7 +20,7 @@ import Subhead from 'components/elements/Subhead'
 
 import Caption from 'components/patterns/Caption/Caption'
 import ChromeExtensionBanner from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
-import { PDF_EXTENSION_URL } from 'components/patterns/ExtensionStory/extensions'
+import { PDF_EXTENSION } from 'components/patterns/ExtensionStory/store-listings'
 import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
@@ -785,7 +785,7 @@ const ProductInformation = () => (
           <>
             <div>
               Yes. The{' '}
-              <Link rel='nofollow' href={PDF_EXTENSION_URL}>
+              <Link rel='nofollow' href={PDF_EXTENSION.storeUrl}>
                 Microlink Website to PDF
               </Link>{' '}
               Chrome extension runs this bulk converter from your browser&apos;s

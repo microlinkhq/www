@@ -28,7 +28,7 @@ import {
   ScreenshotExtensionBanner,
   ScreenshotExtensionPitch
 } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
-import { SCREENSHOT_EXTENSION_URL } from 'components/patterns/ExtensionStory/extensions'
+import { SCREENSHOT_EXTENSION } from 'components/patterns/ExtensionStory/store-listings'
 import Faq from 'components/patterns/Faq/Faq'
 import toPlainText from 'components/patterns/Faq/to-plain-text'
 import Layout from 'components/patterns/Layout'
@@ -516,7 +516,7 @@ const FAQ_QUESTIONS = [
         </div>
         <div>
           Without DevTools, use the{' '}
-          <Link rel='nofollow' href={SCREENSHOT_EXTENSION_URL}>
+          <Link rel='nofollow' href={SCREENSHOT_EXTENSION.storeUrl}>
             Microlink screenshot extension for Chrome
           </Link>
           , or paste the URL in the tool above, which works in any browser.

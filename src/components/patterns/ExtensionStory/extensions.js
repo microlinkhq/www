@@ -6,12 +6,11 @@ import {
   ScreenshotExtensionMockup,
   SharingDebuggerExtensionMockup
 } from './mockups'
-
-export const PDF_EXTENSION_URL =
-  'https://chromewebstore.google.com/detail/microlink-website-to-pdf/ljffiabcijcclcicihhjmoibjjnlkdon'
-
-export const SCREENSHOT_EXTENSION_URL =
-  'https://chromewebstore.google.com/detail/microlink-web-page-screen/lcoeiekhoinlbhknghmmjfoaklkfpjhc'
+import {
+  PDF_EXTENSION,
+  SCREENSHOT_EXTENSION,
+  SHARING_DEBUGGER_EXTENSION
+} from './store-listings'
 
 // Violet ties the extension pages to the install-button gradient
 // used by ChromeExtensionBanner (#ec4899 → #8b5cf6).
@@ -36,6 +35,7 @@ export const PLATFORMS = [
 
 export const EXTENSIONS = [
   {
+    ...SCREENSHOT_EXTENSION,
     slug: 'chrome/website-screenshot',
     platform: 'chrome',
     name: 'Web Page Screenshots',
@@ -57,14 +57,10 @@ export const EXTENSIONS = [
       '24-hour capture history'
     ],
     mockup: ScreenshotExtensionMockup,
-    href: '/extensions/chrome/website-screenshot',
-    storeUrl: SCREENSHOT_EXTENSION_URL,
-    apiHref: '/screenshot',
-    glow: 'pink2',
-    unit: 'screenshots',
-    eventName: 'screenshot extension install'
+    glow: 'pink2'
   },
   {
+    ...PDF_EXTENSION,
     slug: 'chrome/website-pdf',
     platform: 'chrome',
     name: 'Website to PDF',
@@ -81,14 +77,10 @@ export const EXTENSIONS = [
       '24-hour PDF history'
     ],
     mockup: PdfExtensionMockup,
-    href: '/extensions/chrome/website-pdf',
-    storeUrl: PDF_EXTENSION_URL,
-    apiHref: '/pdf',
-    glow: 'violet2',
-    unit: 'conversions',
-    eventName: 'pdf extension install'
+    glow: 'violet2'
   },
   {
+    ...SHARING_DEBUGGER_EXTENSION,
     slug: 'chrome/sharing-debugger',
     platform: 'chrome',
     name: 'Sharing Debugger',
@@ -110,13 +102,7 @@ export const EXTENSIONS = [
       'LLM fix prompt included'
     ],
     mockup: SharingDebuggerExtensionMockup,
-    href: '/extensions/chrome/sharing-debugger',
-    storeUrl:
-      'https://chromewebstore.google.com/detail/microlink-sharing-debugge/dbdnofdiilddkpnplkfififcmiincnln',
-    apiHref: '/metadata',
-    glow: 'grape2',
-    unit: 'checks',
-    eventName: 'sharing debugger extension install'
+    glow: 'grape2'
   }
 ]
 
