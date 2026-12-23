@@ -5,12 +5,6 @@ import { expect, test, vi } from 'vitest'
 
 import theme from '../../../../src/theme'
 
-vi.mock('components/patterns/ProductStory', () => ({
-  Caption: ({ children }) => children,
-  Heading: ({ children }) => children,
-  CENTERED_TO_LEFT: 'left',
-  CENTERED_TO_START: 'left'
-}))
 vi.mock('components/elements/Button/Button', () => ({
   Button: () => null
 }))

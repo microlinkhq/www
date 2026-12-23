@@ -8,7 +8,7 @@ import {
   CENTERED_TO_START,
   Heading,
   STORY_LAYOUT
-} from 'components/patterns/ProductStory'
+} from 'components/patterns/ProductStory/shared'
 import { AlternativeHeroActions } from 'components/patterns/ProductStory/alternative-hero-actions'
 
 const BrowserHeroIntro = ({
