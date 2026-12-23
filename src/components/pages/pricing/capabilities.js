@@ -18,74 +18,35 @@ import {
   TILE_TITLE_FONT_SIZE
 } from 'components/pages/pricing/shared'
 import { layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
+import { LineIcon } from 'components/icons/LineIcon'
 
 const ClockIcon = (
-  <svg
-    width='20'
-    height='20'
-    viewBox='0 0 24 24'
-    fill='none'
-    stroke='currentColor'
-    strokeWidth='2'
-    strokeLinecap='round'
-    strokeLinejoin='round'
-    aria-hidden='true'
-  >
+  <LineIcon>
     <circle cx='12' cy='12' r='10' />
     <polyline points='12 6 12 12 16 14' />
-  </svg>
+  </LineIcon>
 )
 const HeaderIcon = (
-  <svg
-    width='20'
-    height='20'
-    viewBox='0 0 24 24'
-    fill='none'
-    stroke='currentColor'
-    strokeWidth='2'
-    strokeLinecap='round'
-    strokeLinejoin='round'
-    aria-hidden='true'
-  >
+  <LineIcon>
     <line x1='4' y1='9' x2='20' y2='9' />
     <line x1='4' y1='15' x2='20' y2='15' />
     <line x1='10' y1='3' x2='8' y2='21' />
     <line x1='16' y1='3' x2='14' y2='21' />
-  </svg>
+  </LineIcon>
 )
 const ProxyIcon = (
-  <svg
-    width='20'
-    height='20'
-    viewBox='0 0 24 24'
-    fill='none'
-    stroke='currentColor'
-    strokeWidth='2'
-    strokeLinecap='round'
-    strokeLinejoin='round'
-    aria-hidden='true'
-  >
+  <LineIcon>
     <circle cx='12' cy='12' r='10' />
     <line x1='2' y1='12' x2='22' y2='12' />
     <path d='M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z' />
-  </svg>
+  </LineIcon>
 )
 const ShieldXIcon = (
-  <svg
-    width='20'
-    height='20'
-    viewBox='0 0 24 24'
-    fill='none'
-    stroke='currentColor'
-    strokeWidth='2'
-    strokeLinecap='round'
-    strokeLinejoin='round'
-    aria-hidden='true'
-  >
+  <LineIcon>
     <path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' />
     <line x1='9' y1='9' x2='15' y2='15' />
     <line x1='15' y1='9' x2='9' y2='15' />
-  </svg>
+  </LineIcon>
 )
 const CAPABILITIES = [
   {
