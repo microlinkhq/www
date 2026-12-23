@@ -100,7 +100,7 @@ describe.each(FEATURES.map(({ slug }) => slug))('/features/%s', slug => {
     const head = renderMarkup(<Head />)
     const { structured, ...meta } = JSON.parse(head.match(/>(.*)<\/script>/)[1])
 
-    expect(meta).toMatchObject(META)
+    expect(meta).toMatchObject({ ...META, schemaType: 'WebPage' })
     expect(structured[0].mainEntity.map(({ name }) => name)).toEqual(
       FAQ_ITEMS.map(({ question }) => question)
     )
