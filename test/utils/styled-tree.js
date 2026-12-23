@@ -24,7 +24,7 @@ const parseRules = (css, media = '') => {
     const body = css.slice(open + 1, close)
     if (prelude.startsWith('@media')) {
       rules.push(...parseRules(body, `${media} ${prelude}`))
-    } else if (!prelude.startsWith('@')) {
+    } else {
       rules.push({ media, selectors: prelude.split(','), declarations: body })
     }
     from = close + 1

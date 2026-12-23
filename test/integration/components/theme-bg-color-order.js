@@ -53,6 +53,14 @@ const colorsLostUnder = dir =>
     .filter(file => read(file).includes('theme({'))
     .flatMap(file => colorsLostIn(read(file)).map(line => `${file}:${line}`))
 
+const overQuota = (lost, quota) => {
+  const fileOf = location => location.split(':')[0]
+  const lostIn = file => lost.filter(other => fileOf(other) === file).length
+  return lost.filter(
+    location => lostIn(fileOf(location)) > (quota[fileOf(location)] ?? 0)
+  )
+}
+
 describe('theme bg auto-contrast', () => {
   test('bg injects a black/white contrast color', () => {
     expect(theme({ bg: 'white' })({ theme: themeSpec }).color).toBe('#000')
@@ -77,14 +85,23 @@ describe('theme bg auto-contrast', () => {
     expect(colorsLostUnder('components/pages/home')).toEqual([])
   })
 
+  test('the scan finds nested theme calls, and ignores other calls', () => {
+    expect(
+      colorsLostIn("theme({ _hover: theme({ color: 'link', bg: 'white' }) })")
+    ).toEqual([1])
+    expect(colorsLostIn("other({ color: 'link', bg: 'white' })")).toEqual([])
+  })
+
+  test('a file is reported once it loses more colors than its quota', () => {
+    const lost = ['a.js:1', 'a.js:9', 'b.js:3']
+    expect(overQuota(lost, { 'a.js': 1, 'b.js': 1 })).toEqual([
+      'a.js:1',
+      'a.js:9'
+    ])
+    expect(overQuota(lost, { 'a.js': 2 })).toEqual(['b.js:3'])
+  })
+
   test('no file loses more colors than the ones we know', () => {
-    const lost = colorsLostUnder('.')
-    const fileOf = location => location.split(':')[0]
-    const lostIn = file => lost.filter(other => fileOf(other) === file).length
-    const overQuota = lost.filter(
-      location =>
-        lostIn(fileOf(location)) > (KNOWN_LOST_COLORS[fileOf(location)] ?? 0)
-    )
-    expect(overQuota).toEqual([])
+    expect(overQuota(colorsLostUnder('.'), KNOWN_LOST_COLORS)).toEqual([])
   })
 })

@@ -54,7 +54,6 @@ const card = title => cards.find(node => titleOf(node) === title)
 const inside = (title, predicate) =>
   grid.all(node => ancestorsOf(node).includes(card(title)) && predicate(node))
 const withText = text => node => node.textContent === text
-const linkless = node => node.nodeName === 'SVG' && node.parentNode !== null
 
 describe('a product card', () => {
   test('keeps its text color on hover, so the preview keeps its own', () => {
@@ -73,7 +72,8 @@ describe('a product card', () => {
   test('tints its arrow on hover, and nudges it when motion is allowed', () => {
     const [arrow] = inside(
       'PDF',
-      node => node.attributes['aria-hidden'] === 'true' && linkless(node)
+      node =>
+        node.nodeName === 'SVG' && node.attributes['aria-hidden'] === 'true'
     )
     const hoverIn = query =>
       arrow.attributes.class
