@@ -52,7 +52,7 @@ export const deferred = () => {
   return { promise, ...settle }
 }
 
-export const mountToolPage = async (Page, window = {}) => {
+export const mountToolPage = async (Page, window = {}, enhance = () => {}) => {
   vi.stubGlobal(
     'ResizeObserver',
     class {
@@ -68,7 +68,10 @@ export const mountToolPage = async (Page, window = {}) => {
       localStorage: storage,
       ...window
     },
-    enhance: drawableCanvas
+    enhance: node => {
+      drawableCanvas(node)
+      enhance(node)
+    }
   })
   const button = text =>
     page.all(
