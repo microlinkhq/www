@@ -1,7 +1,7 @@
 import React from 'react'
 import { Code, Link, Settings, Sparkles } from 'lucide-react'
 
-import { HowItWorks as Steps } from 'components/pages/screenshot/tool/how-it-works'
+import { HowItWorks as Steps } from 'components/patterns/Tools/marketing/how-it-works'
 
 export const STEPS = [
   {

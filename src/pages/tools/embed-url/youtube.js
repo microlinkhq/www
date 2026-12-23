@@ -12,7 +12,7 @@ import Caption from 'components/patterns/Caption/Caption'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 
-import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
+import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
 import {
   EmbedSnippets,
   EmbedTool,

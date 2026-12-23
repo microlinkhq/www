@@ -8,7 +8,7 @@ import Input from 'components/elements/Input/Input'
 import Select from 'components/elements/Select/Select'
 import Text from 'components/elements/Text'
 
-import { OptionLabel } from 'components/pages/screenshot'
+import { OptionLabel } from 'components/patterns/Tools/layout'
 
 import {
   ASPECT_RATIO_OPTIONS,

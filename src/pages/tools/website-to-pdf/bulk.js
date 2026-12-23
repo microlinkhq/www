@@ -6,25 +6,18 @@ import {
   space,
   SECTION_VERTICAL_SPACING
 } from 'theme'
-import React, { useState, useCallback, useEffect, useRef } from 'react'
+import React, { useState, useCallback } from 'react'
 import { FileText, Download, Globe, Settings } from 'lucide-react'
 import styled from 'styled-components'
-import microlink from 'helpers/microlink'
-import { uniqueNames } from 'helpers/zip-files'
-import { useZipDownload } from 'components/hook/use-zip-download'
 
 import Box from 'components/elements/Box'
-import Caps from 'components/elements/Caps'
-import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import { useFocusOnMount } from 'components/hook/use-focus-on-mount'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Subhead from 'components/elements/Subhead'
-import Text from 'components/elements/Text'
 
-import Block from 'components/patterns/Block/Block'
 import Caption from 'components/patterns/Caption/Caption'
 import ChromeExtensionBanner, {
   PDF_EXTENSION_URL
@@ -36,82 +29,62 @@ import Tooltip from 'components/patterns/Tooltip/Tooltip'
 
 import { useClipboard } from 'components/hook/use-clipboard'
 import { useForcedError } from 'components/hook/use-forced-error'
-import { BatchTotals } from 'components/pages/screenshot/tool/bulk-tool/BatchSummary'
-import { BulkToolSection } from 'components/pages/screenshot/tool/bulk-tool/BulkToolSection'
-import { DonePreview } from 'components/pages/screenshot/tool/bulk-tool/DonePreview'
+import { BatchTotals } from 'components/patterns/Tools/bulk/BatchSummary'
+import { BulkToolSection } from 'components/patterns/Tools/bulk/BulkToolSection'
+import { DonePreview } from 'components/patterns/Tools/bulk/DonePreview'
 import {
   FailedRequest,
   FailedRequests
-} from 'components/pages/screenshot/tool/bulk-tool/FailedRequests'
+} from 'components/patterns/Tools/bulk/FailedRequests'
 import {
   BatchUpgradePrompt,
   FailureHeading,
   PartialDownload
-} from 'components/pages/screenshot/tool/bulk-tool/FailureSummary'
-import { GenerateBar } from 'components/pages/screenshot/tool/bulk-tool/GenerateBar'
-import { HistoryEntry } from 'components/pages/screenshot/tool/bulk-tool/HistoryEntry'
-import { HistoryPanel } from 'components/pages/screenshot/tool/bulk-tool/HistoryPanel'
-import { HistoryToolbar } from 'components/pages/screenshot/tool/bulk-tool/HistoryToolbar'
-import { IdlePreview } from 'components/pages/screenshot/tool/bulk-tool/IdlePreview'
-import { ProcessingPreview } from 'components/pages/screenshot/tool/bulk-tool/ProcessingPreview'
+} from 'components/patterns/Tools/bulk/FailureSummary'
+import { GenerateBar } from 'components/patterns/Tools/bulk/GenerateBar'
+import { HistoryEntry } from 'components/patterns/Tools/bulk/HistoryEntry'
+import { IdlePreview } from 'components/patterns/Tools/bulk/IdlePreview'
+import { ProcessingPreview } from 'components/patterns/Tools/bulk/ProcessingPreview'
+import { SuccessSummary } from 'components/patterns/Tools/bulk/SuccessSummary'
+import { AnimatedResultsList } from 'components/patterns/Tools/bulk/AnimatedResultsList'
+import { BulkHistory } from 'components/patterns/Tools/bulk/BulkHistory'
+import { useBulkCapture } from 'components/patterns/Tools/bulk/use-bulk-capture'
+import { PDF_BULK_CAPTURE } from 'components/pages/pdf/tool/bulk/capture'
+import { fromSettings } from 'components/pages/pdf/tool/options'
+import { UrlListField } from 'components/patterns/Tools/bulk/UrlListField'
 import {
-  RESULT_ANIM_MS,
-  ResultsList,
-  VISIBLE_RESULTS
-} from 'components/pages/screenshot/tool/bulk-tool/ResultsList'
-import { SuccessSummary } from 'components/pages/screenshot/tool/bulk-tool/SuccessSummary'
-import { UrlListField } from 'components/pages/screenshot/tool/bulk-tool/UrlListField'
-import {
-  createSkippedResult,
-  getResponseDetails
-} from 'components/pages/screenshot/tool/bulk-tool/batch-results'
-import { formatFileSize } from 'components/pages/screenshot/tool/bulk-tool/format'
-import {
-  addHistoryEntry,
-  dropExpiredEntries
-} from 'components/pages/screenshot/tool/bulk-tool/history-entries'
-import {
-  MAX_URLS,
-  validateUrls
-} from 'components/pages/screenshot/tool/bulk-tool/url-list'
-import { useHistorySelection } from 'components/pages/screenshot/tool/bulk-tool/use-history-selection'
-import { useLocalStorage } from 'components/hook/use-local-storage'
-import { useConfirmationTimeout } from 'components/pages/screenshot/tool/bulk-tool/use-confirmation-timeout'
-import { useScrollToNewest } from 'components/pages/screenshot/tool/bulk-tool/use-scroll-to-newest'
-import { useUrlList } from 'components/pages/screenshot/tool/bulk-tool/use-url-list'
-import {
-  isRateLimited,
-  normalizeApiError,
-  upgradeErrorFor
-} from 'helpers/api-error'
+  formatDuration,
+  formatFileSize
+} from 'components/patterns/Tools/bulk/format'
+import { MAX_URLS, validateUrls } from 'components/patterns/Tools/bulk/url-list'
+import { useUrlList } from 'components/patterns/Tools/bulk/use-url-list'
+import { isRateLimited, upgradeErrorFor } from 'helpers/api-error'
 import { CDN_EDGES } from 'helpers/cdn-edges'
-import { trackEvent } from 'helpers/gtag'
-import { buildSdkQuery } from 'components/patterns/NerdStats/NerdStats'
 
 import {
-  ApiDocsCard,
   PreviewCanvas,
-  UseCaseCard,
-  PanelRibbonLayout,
-  createThumbnail,
-  downloadFile
-} from 'components/pages/screenshot'
-import { SettingsSection } from 'components/pages/screenshot/tool/settings'
-import { AdvancedOptions } from 'components/pages/pdf/tool/bulk/advanced-options'
-import { createHistoryEntry } from 'components/pages/pdf/tool/bulk/history-entry'
-import { OptionsGroup } from 'components/pages/pdf/tool/bulk/options-group'
+  PanelRibbonLayout
+} from 'components/patterns/Tools/layout'
+import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
+import { downloadFile } from 'components/patterns/Tools/preview-display-states'
+import { SettingsSection } from 'components/patterns/Tools/settings'
+import { AdvancedOptions } from 'components/pages/pdf/tool/advanced-options'
+import { OptionsGroup } from 'components/pages/pdf/tool/options-group'
 import { PdfPreview } from 'components/pages/pdf/tool/bulk/pdf-preview'
-import { getRequestOptions } from 'components/pages/pdf/tool/bulk/request-options'
 import { usePdfBatch } from 'components/pages/pdf/tool/bulk/use-pdf-batch'
 import { ExtensionPricing } from 'components/pages/pdf/tool/extension-pricing'
 import { PdfHowItWorks } from 'components/pages/pdf/tool/how-it-works'
 import { PageSetup } from 'components/pages/pdf/tool/page-setup'
 import { PDF_SETTINGS } from 'components/pages/pdf/tool/settings'
 import { SettingsCompareSlider } from 'components/pages/pdf/tool/settings-compare-slider'
-import { UseCases } from 'components/pages/screenshot/tool/use-cases'
+import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
-
-const PDF_HISTORY_KEY = 'pdf-history/bulk'
+import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
+import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
+import {
+  ApiBanner,
+  ApiBannerImage
+} from 'components/patterns/Tools/marketing/api-banner'
 
 const FEATURES_LIST = [
   {
@@ -272,85 +245,7 @@ const REASON_TO_USE = [
   }
 ]
 
-const buildPdfFilename = sourceUrl => {
-  try {
-    const parsed = new URL(sourceUrl)
-    return (parsed.hostname + parsed.pathname)
-      .replace(/\/+$/g, '')
-      .replace(/[^a-zA-Z0-9.-]/g, '-')
-      .replace(/-+/g, '-')
-  } catch {
-    return 'document'
-  }
-}
-
-const formatDuration = (ms, { forceSeconds = false } = {}) => {
-  if (ms == null) return null
-  const totalSeconds = ms / 1000
-  if (!forceSeconds && totalSeconds >= 60) {
-    const mins = Math.floor(totalSeconds / 60)
-    const secs = Math.round(totalSeconds % 60)
-    return `${mins}m ${secs}s`
-  }
-  if (totalSeconds < 1) return `${Math.round(ms)} milliseconds`
-  return `${totalSeconds.toFixed(3)} seconds`
-}
-
-const AnimatedResultsList = ({ results }) => {
-  const [displayItems, setDisplayItems] = useState([])
-  const processedRef = useRef(0)
-
-  useEffect(() => {
-    if (results.length === 0) {
-      setDisplayItems([])
-      processedRef.current = 0
-      return
-    }
-
-    const count = results.length
-    const prev = processedRef.current
-    if (count <= prev) return
-
-    setDisplayItems(current => {
-      const active = current.filter(it => !it.exiting)
-      const additions = results.slice(prev, count).map((r, i) => ({
-        data: r,
-        id: prev + i,
-        entering: true,
-        exiting: false
-      }))
-
-      const all = [...active, ...additions]
-      const overflow = all.length - VISIBLE_RESULTS
-      if (overflow > 0) {
-        for (let i = 0; i < overflow; i++) {
-          all[i] = { ...all[i], exiting: true, entering: false }
-        }
-      }
-
-      return all
-    })
-
-    processedRef.current = count
-
-    const timer = setTimeout(() => {
-      setDisplayItems(prev =>
-        prev.filter(it => !it.exiting).map(it => ({ ...it, entering: false }))
-      )
-    }, RESULT_ANIM_MS)
-
-    return () => clearTimeout(timer)
-  }, [results.length])
-
-  return (
-    <ResultsList
-      displayItems={displayItems}
-      successColor={colors.green6}
-      failureColor={colors.red7}
-      formatDuration={formatDuration}
-    />
-  )
-}
+const formatPdfDuration = ms => formatDuration(ms, { hasMilliseconds: true })
 
 const OptionsPanel = ({
   options,
@@ -373,7 +268,6 @@ const OptionsPanel = ({
     }
 
     setUrlError('')
-    trackEvent('pdf bulk generate', { count: normalized.length })
     onSubmit(normalized)
   }, [detectedUrls, onSubmit, setUrlError])
 
@@ -399,9 +293,7 @@ const OptionsPanel = ({
         handleSubmit={handleSubmit}
       />
 
-      {/* ── Settings Groups (Ribbon on tablet) ── */}
       <PanelRibbonLayout>
-        {/* ── Format Options (collapsible) ──── */}
         <OptionsGroup
           title='Format Options'
           contentId='pdf-format-options'
@@ -413,7 +305,6 @@ const OptionsPanel = ({
           </Box>
         </OptionsGroup>
 
-        {/* ── Preferences ────────────────────── */}
         <SettingsSection
           title='Preferences'
           settings={PDF_SETTINGS}
@@ -421,14 +312,17 @@ const OptionsPanel = ({
           setOptions={setOptions}
         />
 
-        {/* ── Advanced (collapsible) ─────────── */}
         <OptionsGroup
           title='Advanced'
           contentId='pdf-batch-advanced-options'
           isExpanded={showAdvanced}
           onToggle={() => setShowAdvanced(prev => !prev)}
         >
-          <AdvancedOptions options={options} setOptions={setOptions} />
+          <AdvancedOptions
+            id='pdf-batch-advanced-options'
+            options={options}
+            setOptions={setOptions}
+          />
         </OptionsGroup>
       </PanelRibbonLayout>
 
@@ -460,81 +354,23 @@ const PdfHistoryEntry = styled(HistoryEntry)`
     disabled && theme({ opacity: 0.5, cursor: 'not-allowed' })}
 `
 
-const PdfHistory = ({
-  entries,
-  activeId,
-  onSelect,
-  onDelete,
-  disabled,
-  selectedIds,
-  onToggleSelect,
-  onSelectAll,
-  onDeselectAll,
-  onDownloadZip,
-  onDeleteSelected,
-  isZipping,
-  zipError
-}) => {
-  const scrollRef = useScrollToNewest(entries)
-  const [confirmingDelete, setConfirmingDelete] = useState(false)
-  useConfirmationTimeout({ confirmingDelete, setConfirmingDelete })
-
-  useEffect(() => {
-    setConfirmingDelete(false)
-  }, [selectedIds])
-
-  if (!entries || entries.length === 0) return null
-
-  return (
-    <HistoryPanel
-      title='Recent PDFs'
-      listLabel='PDF history'
-      entriesCount={entries.length}
-      zipError={zipError}
-      scrollRef={scrollRef}
-      toolbar={
-        <HistoryToolbar
-          itemsName='PDFs'
-          entriesCount={entries.length}
-          selectedCount={selectedIds.length}
-          confirmingDelete={confirmingDelete}
-          setConfirmingDelete={setConfirmingDelete}
-          confirmingStyle={CONFIRMING_STYLE}
-          disabled={disabled}
-          onSelectAll={onSelectAll}
-          onDeselectAll={onDeselectAll}
-          onDownloadZip={onDownloadZip}
-          onDeleteSelected={onDeleteSelected}
-          isZipping={isZipping}
-        />
-      }
-    >
-      {entries.map(entry => (
-        <PdfHistoryEntry
-          key={entry.id}
-          entry={entry}
-          itemName='PDF'
-          previewName='Preview'
-          thumbnail={entry.thumbnail || entry.screenshot?.url}
-          isActive={entry.id === activeId}
-          isSelected={selectedIds.includes(entry.id)}
-          disabled={disabled}
-          onSelect={onSelect}
-          onDelete={onDelete}
-          onToggleSelect={onToggleSelect}
-        >
-          {entry.settings.format}
-          {entry.settings.landscape ? ' · Landscape' : ''}
-        </PdfHistoryEntry>
-      ))}
-    </HistoryPanel>
-  )
-}
+const PdfEntry = ({ entry, ...row }) => (
+  <PdfHistoryEntry
+    {...row}
+    entry={entry}
+    itemName='PDF'
+    previewName='Preview'
+    thumbnail={entry.thumbnail || entry.screenshot?.url}
+  >
+    {entry.settings.format}
+    {entry.settings.landscape ? ' · Landscape' : ''}
+  </PdfHistoryEntry>
+)
 
 const SUCCESS_BACKGROUND = `linear-gradient(225deg, ${colors.green6}22 0%, ${colors.green8}22 100%)`
 const FAILURE_BACKGROUND = `linear-gradient(225deg, ${colors.yellow7}22 0%, ${colors.yellow9}22 100%)`
 
-const formatTotalTime = ms => ms != null && `Total time: ${formatDuration(ms)}`
+const formatTotalTime = ms => `Total time: ${formatPdfDuration(ms)}`
 
 const FailureSummary = ({
   bulkResults,
@@ -624,7 +460,7 @@ const BulkPreview = ({
     e.preventDefault()
     downloadFile(
       previewPdf.url,
-      `${buildPdfFilename(previewPdf.sourceUrl)}.pdf`
+      `${PDF_BULK_CAPTURE.getFileName(previewPdf.sourceUrl)}.pdf`
     )
     setDownloaded(true)
     setTimeout(() => setDownloaded(false), 1500)
@@ -679,7 +515,12 @@ const BulkPreview = ({
           bulkProgress={bulkProgress}
           completedCount={bulkResults.length}
         >
-          <AnimatedResultsList results={bulkResults} />
+          <AnimatedResultsList
+            results={bulkResults}
+            successColor={colors.green6}
+            failureColor={colors.red7}
+            formatDuration={formatPdfDuration}
+          />
         </ProcessingPreview>
       </PreviewCanvas>
     )
@@ -730,293 +571,41 @@ const BulkPreview = ({
   )
 }
 
-const INITIAL_OPTIONS = {
-  urlsText: '',
-  format: 'A4',
-  landscape: false,
-  mediaType: 'screen',
-  scale: '0.6',
-  margin: '10px',
-  width: '',
-  height: '',
-  pageFrom: '',
-  pageTo: '',
-  adblock: true,
-  cache: true,
-  waitForLoad: false
-}
+const toPreviewPdf = ({ pdf, settings }) => ({
+  url: pdf.url,
+  sourceUrl: settings.url
+})
 
 const PdfBatchTool = () => {
-  const [options, setOptions] = useState(INITIAL_OPTIONS)
-
-  const {
-    bulkState,
-    bulkProgress,
-    setBulkProgress,
-    bulkResults,
-    setBulkResults,
-    bulkTotalMs,
-    bulkTotalBytes,
-    startBatch,
-    resetBatch,
-    finishBatch
-  } = usePdfBatch()
-
-  const [history, setHistory] = useLocalStorage(PDF_HISTORY_KEY, [])
-  const [historyReady, setHistoryReady] = useState(false)
-  const {
-    activeHistoryId,
-    setActiveHistoryId,
-    selectedIds,
-    setSelectedIds,
-    handleHistoryDelete,
-    handleToggleSelect,
-    handleSelectAll,
-    handleDeselectAll
-  } = useHistorySelection(history, setHistory)
-  const { isZipping, zipError, downloadZip, clearZipStatus } =
-    useZipDownload('microlink-pdfs.zip')
-  const [previewPdf, setPreviewPdf] = useState(null)
-
-  useEffect(() => {
-    setHistory(dropExpiredEntries)
-    setHistoryReady(true)
-  }, [setHistory])
-
-  const downloadZipFromEntries = useCallback(
-    selected => {
-      const names = uniqueNames(
-        selected.map(entry => buildPdfFilename(entry.settings.url))
-      )
-      return downloadZip(
-        selected.map((entry, index) => ({
-          url: entry.pdf?.url,
-          filename: `${names[index]}.pdf`
-        }))
-      )
-    },
-    [downloadZip]
+  const { panel, preview, previewEntry, history } = useBulkCapture(
+    PDF_BULK_CAPTURE,
+    usePdfBatch()
   )
 
-  const handleBulkSubmit = useCallback(
-    async urls => {
-      setPreviewPdf(null)
-      startBatch(urls.length)
-      clearZipStatus()
-
-      const results = []
-      const newEntryIds = []
-      let hitRateLimit = false
-
-      for (let i = 0; i < urls.length; i++) {
-        const url = urls[i]
-        setBulkProgress({
-          current: i + 1,
-          total: urls.length,
-          currentUrl: url
-        })
-
-        if (hitRateLimit) {
-          results.push(createSkippedResult(url))
-          setBulkResults([...results])
-          continue
-        }
-
-        const reqStart = Date.now()
-        try {
-          const mqlOpts = getRequestOptions(options)
-          const mqlQuery = buildSdkQuery(url, mqlOpts)
-          const response = await microlink.request(url, mqlOpts)
-          const duration = Date.now() - reqStart
-          const details = { ...getResponseDetails(response), mqlQuery }
-
-          if (response?.data?.pdf) {
-            const { size_pretty: sizePretty, size: sizeBytes } =
-              response.data.pdf
-            results.push({
-              url,
-              success: true,
-              duration,
-              sizePretty,
-              sizeBytes,
-              data: response.data,
-              ...details
-            })
-            setBulkResults([...results])
-
-            const entryId = `${Date.now()}-${i}`
-            const thumbnail = response.data.screenshot
-              ? await createThumbnail(response.data.screenshot.url, 80, 0.8)
-              : null
-            setHistory(prev =>
-              addHistoryEntry(
-                prev,
-                createHistoryEntry({
-                  id: entryId,
-                  url,
-                  data: response.data,
-                  thumbnail,
-                  details,
-                  options
-                })
-              )
-            )
-            newEntryIds.push(entryId)
-          } else {
-            results.push({
-              url,
-              success: false,
-              duration,
-              error: { message: 'No PDF returned' }
-            })
-            setBulkResults([...results])
-          }
-        } catch (err) {
-          const duration = Date.now() - reqStart
-          const apiErr = normalizeApiError.fromMql(
-            err,
-            'Failed to generate PDF'
-          )
-          if (isRateLimited(apiErr.code)) hitRateLimit = true
-          results.push({
-            url,
-            success: false,
-            duration,
-            error: apiErr
-          })
-          setBulkResults([...results])
-        }
-      }
-
-      finishBatch(results)
-      setSelectedIds(newEntryIds)
-
-      const allSucceeded = results.every(r => r.success)
-      if (allSucceeded && results.length > 0) {
-        const successEntries = results
-          .filter(r => r.success)
-          .map((r, idx) => ({
-            pdf: r.data.pdf,
-            settings: { url: r.url },
-            id: newEntryIds[idx]
-          }))
-        await downloadZipFromEntries(successEntries)
-      }
-    },
-    [
-      options,
-      setBulkProgress,
-      setBulkResults,
-      startBatch,
-      finishBatch,
-      setHistory,
-      setSelectedIds,
-      downloadZipFromEntries,
-      clearZipStatus
-    ]
-  )
-
-  const handleHistorySelect = useCallback(
-    entry => {
-      setActiveHistoryId(entry.id)
-      if (entry.settings) {
-        setOptions(prev => ({
-          ...prev,
-          format: entry.settings.format || 'A4',
-          landscape: entry.settings.landscape || false,
-          mediaType: entry.settings.mediaType || 'screen',
-          scale: entry.settings.scale || '0.6',
-          margin: entry.settings.margin || '10px',
-          width: entry.settings.width || '',
-          height: entry.settings.height || '',
-          pageFrom: entry.settings.pageFrom || '',
-          pageTo: entry.settings.pageTo || '',
-          adblock:
-            entry.settings.adblock !== undefined
-              ? entry.settings.adblock
-              : true,
-          cache:
-            entry.settings.cache !== undefined ? entry.settings.cache : true,
-          waitForLoad: entry.settings.waitForLoad || false
-        }))
-      }
-      if (entry.pdf?.url) {
-        setPreviewPdf({
-          url: entry.pdf.url,
-          sourceUrl: entry.settings?.url || ''
-        })
-      }
-    },
-    [setActiveHistoryId]
-  )
-
-  const handleDeleteSelected = useCallback(() => {
-    if (selectedIds.length === 0) return
-    setHistory(prev => {
-      const items = Array.isArray(prev) ? prev : []
-      return items.filter(entry => !selectedIds.includes(entry.id))
-    })
-    setActiveHistoryId(prev => (selectedIds.includes(prev) ? null : prev))
-    setSelectedIds([])
-  }, [selectedIds, setHistory, setActiveHistoryId, setSelectedIds])
-
-  const handleDownloadZip = useCallback(async () => {
-    const entries = Array.isArray(history) ? history : []
-    const selected = entries.filter(e => selectedIds.includes(e.id))
-    await downloadZipFromEntries(selected)
-  }, [history, selectedIds, downloadZipFromEntries])
-
-  const handleReset = useCallback(() => {
-    setPreviewPdf(null)
-    resetBatch()
-    clearZipStatus()
-  }, [resetBatch, clearZipStatus])
-
-  const isProcessing = bulkState === 'processing'
+  const handleSelect = entry => {
+    history.onSelect(entry)
+    panel.setOptions(prev => ({ ...prev, ...fromSettings(entry.settings) }))
+  }
 
   return (
     <BulkToolSection
-      optionsPanel={
-        <OptionsPanel
-          options={options}
-          setOptions={setOptions}
-          onSubmit={handleBulkSubmit}
-          isLoading={isProcessing}
-          bulkProgress={bulkProgress}
-        />
-      }
+      optionsPanel={<OptionsPanel {...panel} />}
       preview={
         <BulkPreview
-          bulkState={bulkState}
-          bulkProgress={bulkProgress}
-          bulkResults={bulkResults}
-          bulkTotalMs={bulkTotalMs}
-          bulkTotalBytes={bulkTotalBytes}
-          onDownloadZip={handleDownloadZip}
-          isZipping={isZipping}
-          zipError={zipError}
-          onReset={handleReset}
-          previewPdf={previewPdf}
+          {...preview}
+          previewPdf={previewEntry && toPreviewPdf(previewEntry)}
         />
       }
     >
-      {historyReady && (
-        <PdfHistory
-          entries={Array.isArray(history) ? history : []}
-          activeId={activeHistoryId}
-          onSelect={handleHistorySelect}
-          onDelete={handleHistoryDelete}
-          disabled={isProcessing}
-          selectedIds={selectedIds}
-          onToggleSelect={handleToggleSelect}
-          onSelectAll={handleSelectAll}
-          onDeselectAll={handleDeselectAll}
-          onDownloadZip={handleDownloadZip}
-          onDeleteSelected={handleDeleteSelected}
-          isZipping={isZipping}
-          zipError={zipError}
-        />
-      )}
+      <BulkHistory
+        {...history}
+        onSelect={handleSelect}
+        title='Recent PDFs'
+        listLabel='PDF history'
+        itemsName='PDFs'
+        confirmingStyle={CONFIRMING_STYLE}
+        Entry={PdfEntry}
+      />
     </BulkToolSection>
   )
 }
@@ -1081,123 +670,38 @@ const HowItWorks = () => (
 )
 
 const Explanation = () => (
-  <Container
-    as='section'
-    id='why-choose'
-    css={theme({
-      alignItems: 'center',
-      py: SECTION_VERTICAL_SPACING,
-      bg: 'pinky'
-    })}
-  >
-    <Subhead variant='gradient'>Why bulk convert URLs to PDF?</Subhead>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [4, 4, 5, 5],
-        maxWidth: [layout.normal, layout.normal, layout.large, layout.large]
-      })}
-    >
-      {REASON_TO_USE.map(({ title, description }) => (
-        <UseCaseCard key={title}>
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 2, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Text css={theme({ fontSize: 1, color: 'black60', lineHeight: 2 })}>
-            {description}
-          </Text>
-        </UseCaseCard>
-      ))}
-    </Box>
-    <Caption
-      css={theme({
-        pt: [4, 4, 5, 5],
-        px: [1, 1, 3, 3],
-        maxWidth: layout.large
-      })}
-    >
-      <Text css={theme({ fontSize: 3, color: 'black' })}>
-        How can a bulk URL to PDF tool be free?
-      </Text>
-      <Text
-        css={theme({ fontSize: 2, color: 'black80', lineHeight: 2, mt: 2 })}
-      >
-        This <b>batch PDF converter</b> is built on{' '}
-        <Link href='/pdf'>Microlink's PDF API</Link>, the same infrastructure
-        that processes millions of requests per week for paying customers. You
-        get the same speed, quality, and reliability at no cost for bulk
-        downloads.
-      </Text>
-    </Caption>
-  </Container>
+  <ReasonsToUse title='Why bulk convert URLs to PDF?' reasons={REASON_TO_USE}>
+    <FreeToolNote
+      question='How can a bulk URL to PDF tool be free?'
+      spacing='roomy'
+      answer={
+        <>
+          This <b>batch PDF converter</b> is built on{' '}
+          <Link href='/pdf'>Microlink's PDF API</Link>, the same infrastructure
+          that processes millions of requests per week for paying customers. You
+          get the same speed, quality, and reliability at no cost for bulk
+          downloads.
+        </>
+      }
+    />
+  </ReasonsToUse>
 )
 
 const Banner = () => (
-  <Block
-    forwardedAs='section'
-    id='pricing'
-    flexDirection='column'
-    css={theme({
-      px: 4,
-      maxHeight: '800px',
-      py: SECTION_VERTICAL_SPACING,
-      width: '100%',
-      overflow: 'hidden',
-      backgroundImage: `radial-gradient(
-        circle at center right,
-        #850ba7 0%,
-        #850ba7 48%,
-        #a31b91 48%,
-        #a31b91 52%,
-        #c12a78 52%,
-        #c12a78 65%,
-        #df3a61 65%,
-        #df3a61 79%,
-        #fd494a 79%,
-        #fd494a 100%
-      )`,
-      borderTop: `${borders[1]} ${colors.white20}`,
-      borderBottom: `${borders[1]} ${colors.white20}`
-    })}
-    blockOne={
-      <Flex
-        css={{
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center'
-        }}
-      >
-        <Subhead css={theme({ color: 'white' })}>
-          PDF API{' '}
-          <span css={theme({ display: 'block', color: 'white60' })}>
-            for developers
-          </span>
-        </Subhead>
-      </Flex>
-    }
-    blockTwo={
-      <Flex
-        css={theme({
-          pt: [4, 4, 5, 5],
-          justifyContent: 'center',
-          alignItems: 'flex-start',
-          maxHeight: ['200px', '300px', '400px', '650px'],
-          overflow: 'hidden',
-          fontVariantNumeric: 'tabular-nums'
-        })}
-      >
-        <img
-          css={theme({
-            width: ['300px', '500px', '700px', '900px']
-          })}
-          src='/images/screenshot-tool-landing.png'
-          alt='Code snippet demonstrating how to bulk convert URLs to PDF using the Microlink Node.js API'
-        />
-      </Flex>
-    }
-  />
+  <ApiBanner title='PDF API'>
+    <Flex
+      css={theme({
+        pt: [4, 4, 5, 5],
+        justifyContent: 'center',
+        alignItems: 'flex-start',
+        maxHeight: ['200px', '300px', '400px', '650px'],
+        overflow: 'hidden',
+        fontVariantNumeric: 'tabular-nums'
+      })}
+    >
+      <ApiBannerImage alt='Code snippet demonstrating how to bulk convert URLs to PDF using the Microlink Node.js API' />
+    </Flex>
+  </ApiBanner>
 )
 
 const USE_CASES = [
@@ -1244,8 +748,6 @@ const USE_CASES = [
     }
   }
 ]
-
-/* ─── Product Information (FAQ) ────────────────────────── */
 
 const ProductInformation = () => (
   <Faq

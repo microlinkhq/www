@@ -17,7 +17,7 @@ import {
   downloadFile,
   FadeIn,
   ViewportCard
-} from 'components/pages/screenshot/preview-display-states'
+} from 'components/patterns/Tools/preview-display-states'
 
 export const ResultPreview = ({
   scrollAreaRef,
