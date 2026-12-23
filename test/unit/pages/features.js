@@ -18,6 +18,10 @@ vi.mock('components/elements/Meta/Meta', () => ({
 
 const pages = import.meta.glob('../../../src/pages/features/*.js')
 const loadPage = slug => pages[`../../../src/pages/features/${slug}.js`]()
+const renderPage = async slug => {
+  const { default: Page } = await loadPage(slug)
+  return renderMarkup(<Page />)
+}
 const loadContent = slug =>
   import(`../../../src/components/pages/${slug}/shared.js`)
 
@@ -41,9 +45,8 @@ const plain = text => textOf(text.replaceAll('\u00a0', ' ')).trim()
 
 describe.each(FEATURES.map(({ slug }) => slug))('/features/%s', slug => {
   test('shows every section its content defines', async () => {
-    const { default: Page } = await loadPage(slug)
     const content = await loadContent(slug)
-    const html = renderMarkup(<Page />)
+    const html = await renderPage(slug)
     const text = textOfPage(html)
 
     const titles = [
@@ -64,9 +67,8 @@ describe.each(FEATURES.map(({ slug }) => slug))('/features/%s', slug => {
   })
 
   test('links its table of contents to sections on the page', async () => {
-    const { default: Page } = await loadPage(slug)
     const { TOC = FEATURE_TOC } = await loadContent(slug)
-    const html = renderMarkup(<Page />)
+    const html = await renderPage(slug)
     const toc = matches(html, /href="#([^"]+)" data-active/g)
 
     expect(toc).toEqual(TOC.map(({ id }) => id))
@@ -74,9 +76,8 @@ describe.each(FEATURES.map(({ slug }) => slug))('/features/%s', slug => {
   })
 
   test('renders the components only its folder has', async () => {
-    const { default: Page } = await loadPage(slug)
     const { EXAMPLES } = await loadContent(slug)
-    const html = renderMarkup(<Page />)
+    const html = await renderPage(slug)
     const modules = await loadBespoke(slug)
 
     for (const Component of modules.flatMap(Object.values)) {
@@ -85,9 +86,8 @@ describe.each(FEATURES.map(({ slug }) => slug))('/features/%s', slug => {
   })
 
   test('answers every question on the page', async () => {
-    const { default: Page } = await loadPage(slug)
     const { FAQ_ITEMS } = await loadContent(slug)
-    const text = textOfPage(renderMarkup(<Page />))
+    const text = textOfPage(await renderPage(slug))
 
     expect(
       FAQ_ITEMS.filter(({ question }) => !text.includes(plain(question)))
