@@ -578,7 +578,8 @@ describe.each(TOOLS)('$name', tool => {
     await mount()
     await submit('https://example.com')
     expect(history()).toEqual([])
-    expect(page.text()).not.toContain(tool.failure)
+    expect(page.button('Try again')).toBeUndefined()
+    expect(page.text()).toContain('will appear here')
   })
 
   test('retrying before any request asks for nothing', async () => {
