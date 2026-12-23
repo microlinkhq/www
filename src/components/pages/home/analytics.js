@@ -12,6 +12,7 @@ import {
 import React from 'react'
 
 import analyticsData from '../../../../data/analytics.json'
+import { UPTIME_SLA } from 'helpers/pro-plans'
 
 const GLOBE_SRC = '/images/globe.webp'
 
@@ -28,7 +29,7 @@ const stats = [
   { value: CDN_EDGES, name: 'CDN Edges' },
   { value: `${reqsPretty}+`, name: 'Requests per month' },
   { value: bytes, name: 'Data served' },
-  { value: '99.9%', name: 'Uptime SLA, paid plans' }
+  { value: `${UPTIME_SLA}%`, name: 'Uptime SLA, paid plans' }
 ]
 
 const Stat = ({ value, name }) => (

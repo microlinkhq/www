@@ -11,6 +11,7 @@ import {
 import { Link } from 'components/elements/Link'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { progressiveBand } from 'helpers/progressive-band'
+import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 
 export const ACCENT = colors.grape7
 export const TILE_BG = colors.grape0
@@ -31,7 +32,7 @@ export const TIMINGS = {
   stats: [
     { healthcheckKey: 'video', label: 'P95 video response' },
     { healthcheckKey: 'audio', label: 'P95 audio response' },
-    { value: '99.9', unit: '%', label: 'SLA on paid plans' }
+    SLA_STAT
   ]
 }
 

@@ -18,6 +18,7 @@ import {
   STARTING_PRICE_USD,
   TOP_VOLUME
 } from 'helpers/pro-plans'
+import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 
 const SCRAPERAPI_PRICING = 'https://www.scraperapi.com/pricing/'
 const SCRAPERAPI_CREDITS =
@@ -60,7 +61,7 @@ export const TIMINGS = {
   stats: [
     { healthcheckKey: 'meta', label: 'P95 metadata' },
     { healthcheckKey: 'screenshot', label: 'P95 screenshot' },
-    { value: '99.9', unit: '%', label: 'SLA on paid plans' }
+    SLA_STAT
   ]
 }
 
