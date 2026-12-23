@@ -29,7 +29,7 @@ export const HistoryScrollContainer = styled(Flex)`
   }
 `
 
-export const HistoryThumbnail = styled(Box).withConfig({
+const HistoryThumbnail = styled(Box).withConfig({
   shouldForwardProp: prop => !['$active'].includes(prop)
 })`
   position: relative;
