@@ -13,11 +13,8 @@ import {
   SpecializedMockup
 } from 'components/pages/sdk/mockups'
 
-import {
-  METHOD_GROUPS,
-  Section,
-  SectionHeader
-} from 'components/pages/sdk/shared'
+import { Section, SectionHeader } from 'components/pages/integrations/section'
+import { METHOD_GROUPS } from 'components/pages/sdk/shared'
 
 import { colors, space, theme, transition } from 'theme'
 

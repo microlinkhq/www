@@ -6,12 +6,8 @@ import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { HOME_CONTENT_WIDTH } from 'helpers/content-width'
 
-import {
-  ACCENT_CHIP,
-  OPERATIONS,
-  Section,
-  SectionHeader
-} from 'components/pages/n8n/shared'
+import { Section, SectionHeader } from 'components/pages/integrations/section'
+import { ACCENT_CHIP, OPERATIONS } from 'components/pages/n8n/shared'
 
 import { colors, space, theme, transition } from 'theme'
 

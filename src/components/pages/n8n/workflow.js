@@ -10,14 +10,13 @@ import ArrowLink from 'components/patterns/ArrowLink'
 import { SignupLink } from 'components/patterns/SignupLink'
 import { HOME_CONTENT_WIDTH } from 'helpers/content-width'
 
+import { Section, SectionHeader } from 'components/pages/integrations/section'
 import {
   ACCENT_CHIP,
   DOCS_URL,
   INSTALL_STEPS,
   RESPONSE_MODES,
   REPOSITORY_URL,
-  Section,
-  SectionHeader,
   WORKFLOW_SNIPPET
 } from 'components/pages/n8n/shared'
 

@@ -16,12 +16,8 @@ import UseCaseSwitcher from 'components/patterns/UseCaseSwitcher'
 import { PANELS } from 'components/pages/home/examples-panels'
 import { HOME_CONTENT_WIDTH } from 'helpers/content-width'
 
-import {
-  DOCS_URL,
-  REPOSITORY_URL,
-  Section,
-  SectionHeader
-} from 'components/pages/sdk/shared'
+import { Section, SectionHeader } from 'components/pages/integrations/section'
+import { DOCS_URL, REPOSITORY_URL } from 'components/pages/sdk/shared'
 
 import { theme } from 'theme'
 
