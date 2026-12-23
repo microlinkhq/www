@@ -27,11 +27,6 @@ const OG_CARD_QUERY = `{
   allAuthorsYaml { nodes { key name avatar } }
 }`
 
-// One static PNG per page, served like any other /images asset; `Meta.js`
-// points `og:image` at them.
-//
-// A single failed card only warns: render failures are rare and isolated, so
-// only a total failure blocks the deploy.
 const generateOgImages = async ({ graphql, reporter }) => {
   const result = await graphql(OG_CARD_QUERY)
   if (result.errors) {

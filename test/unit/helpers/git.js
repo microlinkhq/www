@@ -61,6 +61,41 @@ describe('git helpers', () => {
     expect(tinyspawn).not.toHaveBeenCalled()
   })
 
+  it('getStampedDate finds the stamp of a path written with backslashes', async () => {
+    vi.resetModules()
+    readFileSync.mockReturnValueOnce(
+      JSON.stringify({ 'src/pages/api.js': '2024-01-01T00:00:00Z' })
+    )
+
+    const { getStampedDate } = await loadGitHelpers()
+
+    expect(getStampedDate('src\\pages\\api.js')).toBe('2024-01-01T00:00:00Z')
+  })
+
+  it('reads the timestamps file once', async () => {
+    vi.resetModules()
+    readFileSync.mockReturnValueOnce(JSON.stringify({}))
+
+    const { getStampedDate } = await loadGitHelpers()
+    getStampedDate('src/pages/a.js')
+    getStampedDate('src/pages/b.js')
+
+    expect(readFileSync).toHaveBeenCalledTimes(1)
+  })
+
+  it('getStampedDate fails when the timestamps file is missing', async () => {
+    vi.resetModules()
+    readFileSync.mockImplementationOnce(() => {
+      throw Object.assign(new Error('ENOENT: no such file'), {
+        code: 'ENOENT'
+      })
+    })
+
+    const { getStampedDate } = await loadGitHelpers()
+
+    expect(() => getStampedDate('src/pages/api.js')).toThrow('ENOENT')
+  })
+
   it('branchName returns current branch', async () => {
     vi.resetModules()
     readFileSync.mockReturnValueOnce(JSON.stringify({}))

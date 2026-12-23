@@ -38,7 +38,7 @@ const main = async () => {
       if (!fs.existsSync(filepath)) continue
 
       const fileContent = await readFile(filepath, 'utf-8')
-      const { title } = parseFrontmatter(fileContent)
+      const { title } = parseFrontmatter(fileContent).data
 
       if (title) {
         const titleWithoutParentheses = title

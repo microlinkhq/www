@@ -51,7 +51,7 @@ const unquote = value =>
     .replace(/''/g, "'")
     .trim()
 
-export const frontmatterField = (content, field) => {
+const frontmatterField = (content, field) => {
   const frontmatter = content.split(/^---$/m)[1] || ''
   const line = frontmatter
     .split('\n')

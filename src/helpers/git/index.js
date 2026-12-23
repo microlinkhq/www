@@ -5,24 +5,12 @@ import path from 'node:path'
 
 const TIMESTAMPS_FILENAME = 'git-timestamps-modified.json'
 
-let cachedTimestamps = null
-let didLoadTimestamps = false
+let cachedTimestamps
 
 const loadTimestamps = () => {
-  if (didLoadTimestamps) {
-    return cachedTimestamps
-  }
-
-  try {
-    const timestampsPath = path.join(process.cwd(), 'data', TIMESTAMPS_FILENAME)
-    cachedTimestamps = JSON.parse(readFileSync(timestampsPath, 'utf8'))
-  } catch (error) {
-    if (error.code !== 'ENOENT') {
-      throw error
-    }
-  }
-
-  didLoadTimestamps = true
+  cachedTimestamps ??= JSON.parse(
+    readFileSync(path.join(process.cwd(), 'data', TIMESTAMPS_FILENAME), 'utf8')
+  )
   return cachedTimestamps
 }
 
@@ -39,11 +27,15 @@ const parseGitTimestamp = (value, filepath) => {
   return parsedDate.toISOString()
 }
 
-const toRepositoryPath = filepath =>
-  path.isAbsolute(filepath) ? path.relative(process.cwd(), filepath) : filepath
+const toRepositoryPath = filepath => {
+  const relativePath = path.isAbsolute(filepath)
+    ? path.relative(process.cwd(), filepath)
+    : filepath
+  return relativePath.replace(/\\/g, '/')
+}
 
 export const getStampedDate = filepath =>
-  loadTimestamps()?.[toRepositoryPath(filepath)]
+  loadTimestamps()[toRepositoryPath(filepath)]
 
 export const getLastModifiedDate = async filepath => {
   const stamped = getStampedDate(filepath)

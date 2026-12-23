@@ -3,9 +3,6 @@ import {
   isEmbedIndexable
 } from '../components/pages/embed-url/indexable.js'
 
-// Drop embed-url provider pages we deliberately keep out of the index
-// (noindex, follow) so the sitemap never sends Google a conflicting signal.
-// The hub (/tools/embed-url) and any non-provider page pass through untouched.
 const isSitemapAllowed = pagePath => {
   const provider = embedProviderSlug(pagePath)
   return !provider || isEmbedIndexable(provider)
