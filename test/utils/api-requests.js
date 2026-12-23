@@ -23,6 +23,7 @@ export const stubApiRequests = () => {
         new Promise((resolve, reject) => {
           const params = new URLSearchParams(query)
           requests.push({
+            query,
             url: params.get('url'),
             scale: params.get('scale'),
             kind: params.has('data.html.attr') ? 'html' : 'markdown',

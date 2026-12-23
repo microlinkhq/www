@@ -3,6 +3,10 @@ import { describe, expect, test, vi } from 'vitest'
 
 import { renderStyles } from '../../../utils/render-styles'
 import { textOf } from '../../../utils/render-markup'
+import { SpeedBand } from '../../../../src/components/patterns/SpeedBand'
+import { BRAND_BAND } from '../../../../src/components/patterns/Timings'
+import { METADATA_BAND } from '../../../../src/components/pages/metadata/shared'
+import theme from '../../../../src/theme'
 
 vi.mock('components/patterns/ArrowLink', () => ({
   default: ({ href, children }) => <a href={href}>{children}</a>
@@ -11,6 +15,7 @@ vi.mock('components/patterns/ArrowLink', () => ({
 const BANDS = [
   {
     page: 'screenshot',
+    accent: BRAND_BAND,
     file: 'benchmark',
     name: 'Benchmark',
     id: 'benchmark',
@@ -20,6 +25,7 @@ const BANDS = [
   },
   {
     page: 'metadata',
+    accent: METADATA_BAND,
     file: 'benchmark',
     name: 'Benchmark',
     id: 'benchmark',
@@ -30,6 +36,7 @@ const BANDS = [
   },
   {
     page: 'pdf',
+    accent: BRAND_BAND,
     file: 'price-per-document',
     name: 'PricePerDocument',
     id: 'price-per-document',
@@ -73,6 +80,17 @@ describe('product speed bands', () => {
       expect(
         Array.from(css.matchAll(/[{;]top:(\d+%)/g), ([, top]) => top).sort()
       ).toEqual(STREAK_TOPS)
+    }
+  )
+
+  test.each(BANDS)(
+    '/$page paints its own gradient',
+    async ({ page, file, name, accent }) => {
+      const { [name]: Band } = await import(
+        `../../../../src/components/pages/${page}/${file}.js`
+      )
+      const section = SpeedBand(Band().props)
+      expect(section.props.css({ theme }).backgroundImage).toBe(accent)
     }
   )
 })

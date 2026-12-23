@@ -15,7 +15,14 @@ vi.mock('helpers/gtag', () => ({
   trackEvent: (...args) => globalThis.__trackEvent(...args)
 }))
 vi.mock('components/hook/use-error-modal-focus', () => ({
-  useErrorModalFocus: () => {}
+  useErrorModalFocus: ({ error, errorModalRef }) => {
+    globalThis.__openModalRef = error ? errorModalRef : undefined
+  }
+}))
+vi.mock('components/pages/screenshot/loading-overlay', () => ({
+  LoadingOverlay: ({ dim }) => (
+    <div role='status' aria-label='Loading screenshot' data-dim={String(dim)} />
+  )
 }))
 vi.mock('components/patterns/SignupLink', () => ({ SignupLink: () => null }))
 vi.mock('components/elements/PdfViewer/PdfViewer', () => ({
@@ -53,6 +60,9 @@ const HEROES = [
   { name: 'metadata hero', product: 'metadata', Hero: MetadataHero }
 ]
 const ASSET_HEROES = HEROES.filter(({ asset }) => asset)
+const SCREENSHOT_HEROES = HEROES.filter(
+  ({ product }) => product === 'screenshot'
+)
 
 describe('product hero requests', () => {
   let page
@@ -149,6 +159,41 @@ describe('product hero requests', () => {
       await enter(SECOND)
       await act(async () => page.props(image(src)).onLoad())
       expect(isLoading()).toBe(true)
+    }
+  )
+
+  test.each(ASSET_HEROES)(
+    '$name: asks the API for its own product',
+    async ({ Hero, product }) => {
+      await mount(Hero)
+      await enter(FIRST)
+      expect(new URLSearchParams(requests[0].query).has(product)).toBe(true)
+    }
+  )
+
+  test.each(SCREENSHOT_HEROES)(
+    '$name: dims the spinner only over an image already shown',
+    async ({ Hero }) => {
+      const dim = () =>
+        page.all(node => node.attributes['data-dim'])[0].attributes['data-dim']
+      await mount(Hero)
+      await enter(FIRST)
+      expect(dim()).toBe('false')
+
+      const [saved] = page.all(node => node.nodeName === 'IMG')
+      await act(async () => page.props(saved).onLoad())
+      await enter(SECOND)
+      expect(dim()).toBe('true')
+    }
+  )
+
+  test.each(SCREENSHOT_HEROES)(
+    '$name: traps focus inside its error',
+    async ({ Hero }) => {
+      await mount(Hero)
+      await enter(FIRST)
+      await act(async () => requests[0].fail())
+      expect(globalThis.__openModalRef?.current).toBeTruthy()
     }
   )
 

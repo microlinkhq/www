@@ -5,8 +5,18 @@ import { AdblockCompare } from '../../../../src/components/pages/adblock/compare
 import { Capabilities as MetadataCapabilities } from '../../../../src/components/pages/metadata/capabilities'
 import { Capabilities as PdfCapabilities } from '../../../../src/components/pages/pdf/capabilities'
 import { Capabilities as ScreenshotCapabilities } from '../../../../src/components/pages/screenshot/capabilities'
+import { ApiUrlBar } from '../../../../src/components/patterns/ApiUrlBar'
 import { mountInFakeDom } from '../../../utils/fake-dom'
+import { renderStyles } from '../../../utils/render-styles'
 
+vi.mock('components/elements/Text', async () => {
+  const { styleOf } = await import('../../../utils/style-of')
+  return {
+    default: ({ css, children }) => (
+      <span data-style={styleOf(css)}>{children}</span>
+    )
+  }
+})
 vi.mock('react-compare-slider', () => ({
   ReactCompareSlider: ({ onPositionChange }) => (
     <input aria-label='slider' onChange={e => onPositionChange(e.value)} />
@@ -92,6 +102,40 @@ describe('API URL bars', () => {
       expect(page.byLabel('Copy API URL')).toBeDefined()
     }
   )
+
+  test.each(BARS)(
+    '$name lays its URL out to fit its column',
+    async ({ name, element }) => {
+      page = await mountInFakeDom(element)
+      const [url] = page.all(
+        node =>
+          node.attributes['data-style'] && node.textContent.startsWith(API)
+      )
+      const style = JSON.parse(url.attributes['data-style'])
+      const wraps = ['screenshot', 'adblock'].includes(name)
+
+      expect(style.wordBreak).toBe(wraps ? 'break-all' : undefined)
+      expect(style.textOverflow).toBe(wraps ? undefined : 'ellipsis')
+    }
+  )
+
+  test('only a truncating bar clips and rounds its bottom corners', async () => {
+    const truncated = renderStyles(<ApiUrlBar url={API} />).css
+    const wrapped = renderStyles(<ApiUrlBar url={API} wrap />).css
+
+    expect(truncated).toContain('border-radius:0 0')
+    expect(wrapped).not.toContain('border-radius:0 0')
+    page = await mountInFakeDom(<ApiUrlBar url={API} />)
+  })
+
+  test('a browser without a clipboard ignores the copy', async () => {
+    vi.stubGlobal('navigator', {})
+    page = await mountInFakeDom(<PdfCapabilities />)
+    const button = page.byLabel('Copy API URL')
+
+    expect(() => page.props(button).onClick()).not.toThrow()
+    expect(page.byLabel('Copied!')).toBeUndefined()
+  })
 
   test('a refused copy never claims success', async () => {
     writeText.mockRejectedValue(new Error('denied'))
