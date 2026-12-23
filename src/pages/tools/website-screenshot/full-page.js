@@ -25,10 +25,10 @@ import Text from 'components/elements/Text'
 import Caption from 'components/patterns/Caption/Caption'
 import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import {
-  SCREENSHOT_EXTENSION_URL,
   ScreenshotExtensionBanner,
   ScreenshotExtensionPitch
 } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
+import { SCREENSHOT_EXTENSION_URL } from 'components/patterns/ExtensionStory/extensions'
 import Faq from 'components/patterns/Faq/Faq'
 import toPlainText from 'components/patterns/Faq/to-plain-text'
 import Layout from 'components/patterns/Layout'

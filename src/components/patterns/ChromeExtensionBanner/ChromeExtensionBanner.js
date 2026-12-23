@@ -12,31 +12,15 @@ import Flex from 'components/elements/Flex'
 import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 
-import {
-  PdfExtensionMockup,
-  ScreenshotExtensionMockup,
-  SharingDebuggerExtensionMockup
-} from 'components/patterns/ExtensionStory/mockups'
+import { getExtension } from 'components/patterns/ExtensionStory/extensions'
 
 import { trackEvent } from 'helpers/gtag'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { ENTRY_VOLUME } from 'helpers/pro-plans'
 
-export const PDF_EXTENSION_URL =
-  'https://chromewebstore.google.com/detail/microlink-website-to-pdf/ljffiabcijcclcicihhjmoibjjnlkdon'
-
-export const SCREENSHOT_EXTENSION_URL =
-  'https://chromewebstore.google.com/detail/microlink-web-page-screen/lcoeiekhoinlbhknghmmjfoaklkfpjhc'
-
-export const SHARING_DEBUGGER_EXTENSION_URL =
-  'https://chromewebstore.google.com/detail/microlink-sharing-debugge/dbdnofdiilddkpnplkfififcmiincnln'
-
-export const PDF_LANDING_PATH = '/extensions/chrome/website-pdf'
-
-export const SCREENSHOT_LANDING_PATH = '/extensions/chrome/website-screenshot'
-
-export const SHARING_DEBUGGER_LANDING_PATH =
-  '/extensions/chrome/sharing-debugger'
+const PDF_EXTENSION = getExtension('chrome/website-pdf')
+const SCREENSHOT_EXTENSION = getExtension('chrome/website-screenshot')
+const SHARING_DEBUGGER_EXTENSION = getExtension('chrome/sharing-debugger')
 
 const cardBase = css`
   ${theme({
@@ -92,39 +76,43 @@ export const ChromeChip = styled(Flex)`
   })}
 `
 
-const DEFAULT_TITLE = 'Convert websites to PDF right from Chrome'
+const InstallButton = ({ extension: { storeUrl, eventName }, ...props }) => (
+  <Button
+    as='a'
+    href={storeUrl}
+    target='_blank'
+    rel='nofollow noopener noreferrer'
+    onClick={() => trackEvent(eventName)}
+    {...props}
+  >
+    Add to Chrome
+  </Button>
+)
 
-const DEFAULT_HIGHLIGHTS = [
-  'Up to 100 URLs per batch',
-  'PDFs bundled in one ZIP',
-  '24-hour PDF history',
-  'No account needed'
-]
-
-const DEFAULT_PRICING_NOTE = (
+const LandingLink = ({ extension }) => (
   <>
-    {KEYLESS_REQUESTS_PER_DAY} conversions/day included. Need serious volume?
+    {' '}
+    <Link href={extension.href}>See everything it does</Link>.
+  </>
+)
+
+const PricingNote = ({ extension: { apiHref, unit } }) => (
+  <>
+    {KEYLESS_REQUESTS_PER_DAY} {unit}/day included. Need serious volume?
     <br />
-    <Link href='/pdf#pricing'>
-      {`Upgrade for up to ${ENTRY_VOLUME} conversions per month`}
+    <Link href={`${apiHref}#pricing`}>
+      {`Upgrade for up to ${ENTRY_VOLUME} ${unit} per month`}
     </Link>
     .
   </>
 )
 
-const ChromeExtensionBanner = ({
-  title = DEFAULT_TITLE,
+const ExtensionBanner = ({
+  extension,
+  extension: { mockup: Mockup },
+  title,
   description,
-  highlights = DEFAULT_HIGHLIGHTS,
-  href = PDF_EXTENSION_URL,
-  landingHref = PDF_LANDING_PATH,
-  mockup = <PdfExtensionMockup />,
-  pricingNote = DEFAULT_PRICING_NOTE,
-  buttonLabel = 'Add to Chrome',
-  eventName = 'pdf extension install',
-  target = '_blank',
-  rel = 'nofollow noopener noreferrer',
-  ...props
+  highlights
 }) => (
   <Container
     as='section'
@@ -135,7 +123,6 @@ const ChromeExtensionBanner = ({
       pt: [3, 3, 4, 4],
       pb: [2, 2, 3, 3]
     })}
-    {...props}
   >
     <PromoCard>
       <Flex
@@ -172,12 +159,7 @@ const ChromeExtensionBanner = ({
             })}
           >
             {description}
-            {landingHref && (
-              <>
-                {' '}
-                <Link href={landingHref}>See everything it does</Link>.
-              </>
-            )}
+            <LandingLink extension={extension} />
           </Text>
           <Box
             css={theme({
@@ -213,18 +195,9 @@ const ChromeExtensionBanner = ({
           })}
         >
           <Box css={theme({ display: ['none', 'none', 'block', 'block'] })}>
-            {mockup}
+            <Mockup />
           </Box>
-          <Button
-            forwardedAs='a'
-            href={href}
-            target={target}
-            rel={rel}
-            onClick={() => trackEvent(eventName)}
-            css={theme({ width: '100%' })}
-          >
-            {buttonLabel}
-          </Button>
+          <InstallButton extension={extension} css={theme({ width: '100%' })} />
         </Flex>
       </Flex>
       <Box
@@ -243,38 +216,32 @@ const ChromeExtensionBanner = ({
             textAlign: 'center'
           })}
         >
-          {pricingNote}
+          <PricingNote extension={extension} />
         </Text>
       </Box>
     </PromoCard>
   </Container>
 )
 
-/* ─── Compact variant ────────────────────────────────────
-   Slim, single-row version of the banner for spots that
-   already sit inside a busy section (e.g. the /pdf
-   playground). Shares the card, chip, and gradient button
-   with the full banner, without the mockup, highlights, or
-   pricing footer. */
-
-const COMPACT_DEFAULT_TITLE = 'Also available as a Chrome extension'
-
-const COMPACT_DEFAULT_DESCRIPTION = (
-  <>
-    Bulk convert up to 100&nbsp;URLs into PDFs from Chrome&apos;s side panel,
-    every file bundled in one ZIP.
-  </>
+const ChromeExtensionBanner = ({
+  title = 'Convert websites to PDF right from Chrome',
+  description,
+  highlights = [
+    'Up to 100 URLs per batch',
+    'PDFs bundled in one ZIP',
+    '24-hour PDF history',
+    'No account needed'
+  ]
+}) => (
+  <ExtensionBanner
+    extension={PDF_EXTENSION}
+    title={title}
+    description={description}
+    highlights={highlights}
+  />
 )
 
-export const ChromeExtensionBannerCompact = ({
-  title = COMPACT_DEFAULT_TITLE,
-  description = COMPACT_DEFAULT_DESCRIPTION,
-  href = PDF_EXTENSION_URL,
-  landingHref = PDF_LANDING_PATH,
-  buttonLabel = 'Add to Chrome',
-  eventName = 'pdf extension install',
-  ...props
-}) => (
+export const ChromeExtensionBannerCompact = props => (
   <CompactCard {...props}>
     <Box css={{ flex: 1, minWidth: '260px' }}>
       <Text
@@ -284,7 +251,7 @@ export const ChromeExtensionBannerCompact = ({
           color: 'black'
         })}
       >
-        {title}
+        Also available as a Chrome extension
       </Text>
       <Text
         css={theme({
@@ -294,35 +261,14 @@ export const ChromeExtensionBannerCompact = ({
           pt: 1
         })}
       >
-        {description}
-        {landingHref && (
-          <>
-            {' '}
-            <Link href={landingHref}>See everything it does</Link>.
-          </>
-        )}
+        Bulk convert up to 100&nbsp;URLs into PDFs from Chrome&apos;s side
+        panel, every file bundled in one ZIP.
+        <LandingLink extension={PDF_EXTENSION} />
       </Text>
     </Box>
-    <Button
-      forwardedAs='a'
-      href={href}
-      target='_blank'
-      rel='nofollow noopener noreferrer'
-      onClick={() => trackEvent(eventName)}
-      css={theme({ flexShrink: 0 })}
-    >
-      {buttonLabel}
-    </Button>
+    <InstallButton extension={PDF_EXTENSION} css={theme({ flexShrink: 0 })} />
   </CompactCard>
 )
-
-/* ─── Screenshot preset ──────────────────────────────────
-   Same banner, pre-filled with the Web Page Screenshots
-   extension's store URL, mockup, highlights, and pricing
-   note. Screenshot tool pages render this and only override
-   the description (and title on the bulk page). */
-
-const SCREENSHOT_DEFAULT_TITLE = 'Capture screenshots right from Chrome'
 
 export const ScreenshotExtensionPitch = ({
   captures = "any page from Chrome's side panel",
@@ -335,89 +281,42 @@ export const ScreenshotExtensionPitch = ({
   </>
 )
 
-const SCREENSHOT_DEFAULT_HIGHLIGHTS = [
-  'Up to 50 URLs per batch',
-  'Annotate before saving',
-  'Social share frames',
-  'No account needed'
-]
-
-const SCREENSHOT_PRICING_NOTE = (
-  <>
-    {KEYLESS_REQUESTS_PER_DAY} screenshots/day included. Need serious volume?
-    <br />
-    <Link href='/screenshot#pricing'>
-      {`Upgrade for up to ${ENTRY_VOLUME} screenshots per month`}
-    </Link>
-    .
-  </>
-)
-
 export const ScreenshotExtensionBanner = ({
-  title = SCREENSHOT_DEFAULT_TITLE,
-  description = <ScreenshotExtensionPitch />,
-  highlights = SCREENSHOT_DEFAULT_HIGHLIGHTS,
-  ...props
+  title = 'Capture screenshots right from Chrome',
+  description = <ScreenshotExtensionPitch />
 }) => (
-  <ChromeExtensionBanner
+  <ExtensionBanner
+    extension={SCREENSHOT_EXTENSION}
     title={title}
     description={description}
-    highlights={highlights}
-    href={SCREENSHOT_EXTENSION_URL}
-    landingHref={SCREENSHOT_LANDING_PATH}
-    mockup={<ScreenshotExtensionMockup />}
-    pricingNote={SCREENSHOT_PRICING_NOTE}
-    eventName='screenshot extension install'
-    {...props}
+    highlights={[
+      'Up to 50 URLs per batch',
+      'Annotate before saving',
+      'Social share frames',
+      'No account needed'
+    ]}
   />
 )
 
-const SHARING_DEBUGGER_DEFAULT_TITLE =
-  'Debug sharing metadata right from Chrome'
-
-const SHARING_DEBUGGER_DEFAULT_DESCRIPTION = (
-  <>
-    Skip the tab switching: the <b>Microlink Sharing Debugger</b> extension
-    scores sharing and SEO metadata from Chrome&apos;s side panel, powered by
-    the same <Link href='/metadata'>Metadata API</Link> as this tool. Preview
-    link cards across 8&nbsp;platforms and copy ready-to-paste fix tags.
-  </>
-)
-
-const SHARING_DEBUGGER_DEFAULT_HIGHLIGHTS = [
-  '17 sharing & SEO checks',
-  '8 platform previews',
-  'Copy-ready fix tags',
-  'No account needed'
-]
-
-const SHARING_DEBUGGER_PRICING_NOTE = (
-  <>
-    {KEYLESS_REQUESTS_PER_DAY} checks/day included. Need serious volume?
-    <br />
-    <Link href='/metadata#pricing'>
-      {`Upgrade for up to ${ENTRY_VOLUME} checks per month`}
-    </Link>
-    .
-  </>
-)
-
-export const SharingDebuggerExtensionBanner = ({
-  title = SHARING_DEBUGGER_DEFAULT_TITLE,
-  description = SHARING_DEBUGGER_DEFAULT_DESCRIPTION,
-  highlights = SHARING_DEBUGGER_DEFAULT_HIGHLIGHTS,
-  ...props
-}) => (
-  <ChromeExtensionBanner
-    title={title}
-    description={description}
-    highlights={highlights}
-    href={SHARING_DEBUGGER_EXTENSION_URL}
-    landingHref={SHARING_DEBUGGER_LANDING_PATH}
-    mockup={<SharingDebuggerExtensionMockup />}
-    pricingNote={SHARING_DEBUGGER_PRICING_NOTE}
-    eventName='sharing debugger extension install'
-    {...props}
+export const SharingDebuggerExtensionBanner = () => (
+  <ExtensionBanner
+    extension={SHARING_DEBUGGER_EXTENSION}
+    title='Debug sharing metadata right from Chrome'
+    description={
+      <>
+        Skip the tab switching: the <b>Microlink Sharing Debugger</b> extension
+        scores sharing and SEO metadata from Chrome&apos;s side panel, powered
+        by the same <Link href='/metadata'>Metadata API</Link> as this tool.
+        Preview link cards across 8&nbsp;platforms and copy ready-to-paste fix
+        tags.
+      </>
+    }
+    highlights={[
+      '17 sharing & SEO checks',
+      '8 platform previews',
+      'Copy-ready fix tags',
+      'No account needed'
+    ]}
   />
 )
 

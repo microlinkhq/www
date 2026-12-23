@@ -1,7 +1,7 @@
 import React from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
-import { SCREENSHOT_EXTENSION_URL } from '../../../../../src/components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
+import { SCREENSHOT_EXTENSION_URL } from '../../../../../src/components/patterns/ExtensionStory/extensions'
 import FullPagePage, {
   Head
 } from '../../../../../src/pages/tools/website-screenshot/full-page'

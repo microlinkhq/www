@@ -19,9 +19,8 @@ import Meta from 'components/elements/Meta/Meta'
 import Subhead from 'components/elements/Subhead'
 
 import Caption from 'components/patterns/Caption/Caption'
-import ChromeExtensionBanner, {
-  PDF_EXTENSION_URL
-} from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
+import ChromeExtensionBanner from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
+import { PDF_EXTENSION_URL } from 'components/patterns/ExtensionStory/extensions'
 import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
