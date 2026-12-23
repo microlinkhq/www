@@ -18,9 +18,15 @@ const toolFiles = dir =>
     return entry.name.endsWith('.js') ? [full] : []
   })
 
-const TOOL_FILES = TOOL_FOLDERS.flatMap(folder =>
-  toolFiles(path.join(SRC, folder))
-).map(file => path.relative(SRC, file))
+const normalizesApiErrors = file =>
+  fs.readFileSync(file, 'utf8').includes('normalizeApiError')
+
+const TOOL_FILES = [
+  ...new Set([
+    ...TOOL_FOLDERS.flatMap(folder => toolFiles(path.join(SRC, folder))),
+    ...toolFiles(SRC).filter(normalizesApiErrors)
+  ])
+].map(file => path.relative(SRC, file))
 
 describe('tools', () => {
   test.each(TOOL_FILES)('%s reports the error code the API returned', file => {

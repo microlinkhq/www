@@ -345,6 +345,7 @@ describe.each(TOOLS)('$name', tool => {
         failures ? 'Creating ZIP…' : 'Creating your ZIP file…'
       )
       expect(announced('ZIP broke')).toBe(0)
+      expect(page.button('Download ZIP')).toBeUndefined()
     }
   )
 
