@@ -1,41 +1,33 @@
 import React from 'react'
 
-import Meta from 'components/elements/Meta/Meta'
+import { OverviewSection } from 'components/patterns/FeatureStory'
+import {
+  FeatureHead,
+  FeatureLanding
+} from 'components/patterns/FeatureStory/FeatureLanding'
 
 import {
-  FeaturePageShell,
-  faqPageStructured
-} from 'components/patterns/FeatureStory'
-import Layout from 'components/patterns/Layout'
-
-import { Examples } from 'components/pages/function/examples'
-import { FAQ_ITEMS, FaqSection } from 'components/pages/function/faq'
-import { Hero } from 'components/pages/function/hero'
-import { Overview } from 'components/pages/function/overview'
-import { Parameters } from 'components/pages/function/parameters'
-import { Related } from 'components/pages/function/related'
-import { META } from 'components/pages/function/shared'
+  EXAMPLES,
+  FAQ_ITEMS,
+  HERO,
+  META,
+  OVERVIEW,
+  PARAMS,
+  RELATED
+} from 'components/pages/function/shared'
 
 const FunctionFeaturePage = () => (
-  <Layout>
-    <FeaturePageShell>
-      <Hero />
-      <Overview />
-      <Parameters />
-      <Examples />
-      <Related />
-    </FeaturePageShell>
-    <FaqSection />
-  </Layout>
+  <FeatureLanding
+    hero={HERO}
+    parameters={PARAMS}
+    examples={EXAMPLES}
+    related={RELATED}
+    faq={FAQ_ITEMS}
+  >
+    <OverviewSection {...OVERVIEW} />
+  </FeatureLanding>
 )
 
-export const Head = () => (
-  <Meta
-    title={META.title}
-    description={META.description}
-    schemaType='WebPage'
-    structured={[faqPageStructured(FAQ_ITEMS)]}
-  />
-)
+export const Head = () => <FeatureHead meta={META} faq={FAQ_ITEMS} />
 
 export default FunctionFeaturePage

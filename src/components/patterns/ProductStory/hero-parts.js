@@ -1,11 +1,6 @@
 import React, { useState } from 'react'
-import styled from 'styled-components'
-import { shadows, theme } from 'theme'
+import { shadows } from 'theme'
 
-import Flex from 'components/elements/Flex'
-import { Link } from 'components/elements/Link'
-import ArrowLink from 'components/patterns/ArrowLink'
-import { SignupLink } from 'components/patterns/SignupLink'
 import { HeroEditorTabs } from 'components/patterns/MultiCodeEditor/hero-editor-tabs'
 import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
 
@@ -19,43 +14,6 @@ export const EDITOR_FRAME = {
     boxShadow: shadows[4]
   }
 }
-
-const ActionsRow = styled(Flex)`
-  ${theme({
-    pt: [3, 3, 4, 4],
-    width: '100%',
-    fontSize: [2, 2, 3, 3],
-    columnGap: [3, 3, 4, 4],
-    rowGap: 2,
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    whiteSpace: 'nowrap'
-  })}
-`
-
-export const HeroActions = ({
-  cta,
-  product,
-  redirect,
-  ctaHref,
-  ctaLabel = 'Get your free API key',
-  secondaryHref,
-  secondaryLabel,
-  justifyContent
-}) => (
-  <ActionsRow css={theme({ justifyContent })}>
-    {cta
-      ? (
-        <SignupLink cta={cta} product={product} redirect={redirect}>
-          {ctaLabel}
-        </SignupLink>
-        )
-      : (
-        <ArrowLink href={ctaHref}>{ctaLabel}</ArrowLink>
-        )}
-    {secondaryHref && <Link href={secondaryHref}>{secondaryLabel}</Link>}
-  </ActionsRow>
-)
 
 export const HeroEditor = ({
   mqlCode,

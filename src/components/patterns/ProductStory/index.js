@@ -7,7 +7,6 @@ export {
   CENTERED_TO_LEFT,
   CENTERED_TO_START
 } from './shared'
-export { ProductHero } from './hero'
 export { AlternativeHero } from './alternative-hero'
 export { AlternativeWhySwitch } from './alternative-why-switch'
 export { AlternativeComparison } from './alternative-comparison'
