@@ -3,7 +3,10 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 
-import { GradientText } from 'components/patterns/ProductStory'
+import {
+  GradientText,
+  alternativeStructured
+} from 'components/patterns/ProductStory'
 import {
   FREE_PLAN_CONCURRENT_REQUESTS,
   FREE_PLAN_REQUESTS_PER_DAY,
@@ -15,8 +18,6 @@ import {
   STARTING_PRICE_USD,
   TOP_VOLUME
 } from 'helpers/pro-plans'
-
-const PAGE_URL = 'https://microlink.io/alternative/scraperapi'
 
 const SCRAPERAPI_PRICING = 'https://www.scraperapi.com/pricing/'
 const SCRAPERAPI_CREDITS =
@@ -436,36 +437,11 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: META.title,
-    description: META.description,
-    url: PAGE_URL,
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebAPI'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR',
-        url: 'https://microlink.io/pricing'
-      }
-    }
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ_ITEMS.map(({ question, text }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text
-      }
-    }))
-  }
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'scraperapi',
+  name: META.title,
+  description: META.description,
+  currency: 'EUR',
+  webApi: {},
+  faqItems: FAQ_ITEMS
+})

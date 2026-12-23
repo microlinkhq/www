@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import {
   GradientText,
   MICROLINK_PLAN,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { missing } from 'components/patterns/ProductStory/price-comparison'
@@ -255,8 +255,6 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
-
 export const LIVE_MARKDOWN_ORIGIN = 'markdown.microlink.io'
 
 export const LIVE_MARKDOWN_SUBDOMAIN = 'www.'
@@ -481,28 +479,14 @@ export const META = {
   description: `Firecrawl credits multiply: ${LLM_FORMAT_CREDITS} per page for LLM formats, +1 per PDF page. Microlink returns markdown, metadata, and screenshots at one flat price per request.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'Firecrawl Alternative: LLM-Ready Markdown, No Credit\u00a0Math',
-    description:
-      'Compare Microlink and Firecrawl for LLM-ready web data. Microlink converts URLs, PDFs, and office documents into markdown, metadata, and screenshots at a flat per-request price, with the built-in proxy included and a free tier that renews daily.',
-    url: 'https://microlink.io/alternative/firecrawl',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR'
-      }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'firecrawl',
+  name: 'Firecrawl Alternative: LLM-Ready Markdown, No Credit\u00a0Math',
+  description:
+    'Compare Microlink and Firecrawl for LLM-ready web data. Microlink converts URLs, PDFs, and office documents into markdown, metadata, and screenshots at a flat per-request price, with the built-in proxy included and a free tier that renews daily.',
+  currency: 'EUR',
+  faqItems: FAQ_ITEMS
+})
 
 export const WHY_SWITCH = {
   caption: <>The usual reasons teams move from Firecrawl to Microlink.</>,

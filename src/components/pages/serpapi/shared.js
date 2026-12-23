@@ -3,7 +3,10 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 
-import { GradientText } from 'components/patterns/ProductStory'
+import {
+  GradientText,
+  alternativeStructured
+} from 'components/patterns/ProductStory'
 import { sdkExample } from 'components/patterns/ExamplesSwitcher/sdk-example'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import {
@@ -15,8 +18,6 @@ import {
   TOP_PRICE_USD,
   TOP_VOLUME
 } from 'helpers/pro-plans'
-
-const PAGE_URL = 'https://microlink.io/alternative/serpapi'
 
 const SERPAPI_PRICING = 'https://serpapi.com/pricing'
 const SERPAPI_MARKDOWN = 'https://serpapi.com/markdown-output'
@@ -529,50 +530,30 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: META.title,
-    description: META.description,
-    url: PAGE_URL,
-    about: {
-      '@type': 'Thing',
-      name: 'SerpApi',
-      sameAs: 'https://serpapi.com'
-    },
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink Search',
-      keywords: [
-        'serpapi alternative',
-        'google search api',
-        'serp api',
-        'search api for ai agents'
-      ],
-      applicationCategory: ['DeveloperApplication', 'WebAPI'],
-      url: 'https://microlink.io/search',
-      offers: {
-        '@type': 'Offer',
-        price: '39',
-        priceCurrency: 'EUR',
-        url: 'https://microlink.io/pricing'
-      }
-    }
+export const STRUCTURED = alternativeStructured({
+  slug: 'serpapi',
+  name: META.title,
+  description: META.description,
+  currency: 'EUR',
+  about: {
+    '@type': 'Thing',
+    name: 'SerpApi',
+    sameAs: 'https://serpapi.com'
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ_ITEMS.map(({ question, text }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text
-      }
-    }))
-  }
-]
+  webApi: {
+    name: 'Microlink Search',
+    path: '/search',
+    keywords: [
+      'serpapi alternative',
+      'google search api',
+      'serp api',
+      'search api for ai agents'
+    ],
+    price: '39'
+  },
+  faqItems: FAQ_ITEMS,
+  keepFaqSpacing: true
+})
 
 export const TRADEMARKS =
   'SerpApi and Google are trademarks of their respective owners. Microlink is not affiliated with or endorsed by either company. Competitor details come from their public pages and may have changed since they were checked.'

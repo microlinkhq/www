@@ -4,14 +4,13 @@ import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 
 import { GradientText } from 'components/patterns/ProductStory/section'
+import { alternativeStructured } from 'components/patterns/ProductStory/structured'
 import {
   FREE_PLAN_CONCURRENT_REQUESTS,
   FREE_PLAN_REQUESTS_PER_DAY,
   KEYLESS_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
 import { ENTRY_VOLUME, RATE_USD, STARTING_PRICE_USD } from 'helpers/pro-plans'
-
-const PAGE_URL = 'https://microlink.io/alternative/clearbit'
 
 export const CLEARBIT_SHUTDOWN_DATE = 'December 8, 2025'
 
@@ -446,51 +445,28 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: META.title,
-    description: META.description,
-    url: PAGE_URL,
-    about: {
-      '@type': 'Thing',
-      name: 'Clearbit Logo API',
-      sameAs: 'https://clearbit.com'
-    },
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      keywords: [
-        'clearbit logo api alternative',
-        'logo.clearbit.com replacement',
-        'clearbit logo api shutdown',
-        'company logo api',
-        'brand colors api'
-      ],
-      applicationCategory: ['DeveloperApplication', 'WebAPI'],
-      url: 'https://microlink.io/brand',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR',
-        url: 'https://microlink.io/pricing'
-      }
-    }
+export const STRUCTURED = alternativeStructured({
+  slug: 'clearbit',
+  name: META.title,
+  description: META.description,
+  currency: 'EUR',
+  about: {
+    '@type': 'Thing',
+    name: 'Clearbit Logo API',
+    sameAs: 'https://clearbit.com'
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ_ITEMS.map(({ question, text }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text
-      }
-    }))
-  }
-]
+  webApi: {
+    path: '/brand',
+    keywords: [
+      'clearbit logo api alternative',
+      'logo.clearbit.com replacement',
+      'clearbit logo api shutdown',
+      'company logo api',
+      'brand colors api'
+    ]
+  },
+  faqItems: FAQ_ITEMS
+})
 
 export const TRADEMARKS =
   'Clearbit, HubSpot, Logo.dev and Brandfetch are trademarks of their respective owners. Microlink is not affiliated with or endorsed by them. Competitor details come from their public pages and may have changed since they were checked.'

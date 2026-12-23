@@ -4,6 +4,7 @@ import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 
 import { GradientText } from 'components/patterns/ProductStory/section'
+import { alternativeStructured } from 'components/patterns/ProductStory/structured'
 import {
   FREE_PLAN_CONCURRENT_REQUESTS,
   FREE_PLAN_FUNCTION_CODE_SIZE,
@@ -21,8 +22,6 @@ import {
   TOP_PRICE_USD,
   TOP_VOLUME
 } from 'helpers/pro-plans'
-
-const PAGE_URL = 'https://microlink.io/alternative/puppeteer'
 
 export const SOURCES = {
   installation: 'https://pptr.dev/guides/installation',
@@ -491,50 +490,27 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: META.title,
-    description: META.description,
-    url: PAGE_URL,
-    about: {
-      '@type': 'Thing',
-      name: 'Puppeteer',
-      sameAs: 'https://pptr.dev'
-    },
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      keywords: [
-        'puppeteer alternative',
-        'puppeteer in production',
-        'puppeteer screenshot api',
-        'headless chrome api'
-      ],
-      applicationCategory: ['DeveloperApplication', 'WebAPI'],
-      url: 'https://microlink.io/function',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR',
-        url: 'https://microlink.io/pricing'
-      }
-    }
+export const STRUCTURED = alternativeStructured({
+  slug: 'puppeteer',
+  name: META.title,
+  description: META.description,
+  currency: 'EUR',
+  about: {
+    '@type': 'Thing',
+    name: 'Puppeteer',
+    sameAs: 'https://pptr.dev'
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ_ITEMS.map(({ question, text }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text
-      }
-    }))
-  }
-]
+  webApi: {
+    path: '/function',
+    keywords: [
+      'puppeteer alternative',
+      'puppeteer in production',
+      'puppeteer screenshot api',
+      'headless chrome api'
+    ]
+  },
+  faqItems: FAQ_ITEMS
+})
 
 export const TRADEMARKS =
   'Puppeteer, Chrome and Chromium are trademarks of Google LLC. Microlink is not affiliated with or endorsed by Google. Details about Puppeteer, Chrome and AWS Lambda come from their public documentation and may have changed since they were checked.'

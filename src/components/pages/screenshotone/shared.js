@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import {
   GradientText,
   MICROLINK_PLAN,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import {
@@ -211,8 +211,6 @@ export const FAQ_ITEMS = [
     text: `Microlink commits to 99.9% uptime on paid plans. Requests are served from ${CDN_EDGES} Cloudflare edge nodes worldwide, so latency and availability stay consistent regardless of where the caller is\u00a0located.`
   }
 ]
-
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
 
 const MONTHLY_SCREENSHOTS = 100000
 
@@ -446,27 +444,13 @@ export const META = {
   description: `Microlink is ${SPEED.averageRatio}× faster on average than ScreenshotOne in our benchmark, with screenshots, PDF, metadata, and link previews in one API.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'ScreenshotOne Alternative for Faster Cold Starts |\u00a0Microlink',
-    description: `Compare Microlink and ScreenshotOne for latency-sensitive screenshot workloads. Microlink is ${SPEED.averageRatio}× faster on average (up to ${SPEED.widestGap.ratio}× faster on ${SPEED.widestGap.host}) while also covering PDF generation, metadata extraction, and more in one API.`,
-    url: 'https://microlink.io/alternative/screenshotone',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR'
-      }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'screenshotone',
+  name: 'ScreenshotOne Alternative for Faster Cold Starts |\u00a0Microlink',
+  description: `Compare Microlink and ScreenshotOne for latency-sensitive screenshot workloads. Microlink is ${SPEED.averageRatio}× faster on average (up to ${SPEED.widestGap.ratio}× faster on ${SPEED.widestGap.host}) while also covering PDF generation, metadata extraction, and more in one API.`,
+  currency: 'EUR',
+  faqItems: FAQ_ITEMS
+})
 
 export const WHY_SWITCH = {
   caption: <>The usual reasons teams move from ScreenshotOne to Microlink.</>,

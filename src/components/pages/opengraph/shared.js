@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import {
   GradientText,
   MICROLINK_PLAN,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { missing } from 'components/patterns/ProductStory/price-comparison'
@@ -293,8 +293,6 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
-
 export const WHY_SWITCH = {
   caption: <>Where Microlink and OpenGraph.io differ for link&nbsp;previews.</>,
   items: WHY_SWITCH_ITEMS
@@ -342,24 +340,10 @@ export const META = {
   description: `Microlink vs OpenGraph.io: JavaScript rendering, proxy and screenshot at $${MICROLINK_PRICE_PER_1000} per 1,000 requests, with no credit multipliers.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'OpenGraph.io Alternative With One Price per Preview |\u00a0Microlink',
-    description: META.description,
-    url: 'https://microlink.io/alternative/opengraph',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD'
-      }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'opengraph',
+  name: 'OpenGraph.io Alternative With One Price per Preview |\u00a0Microlink',
+  description: META.description,
+  currency: 'USD',
+  faqItems: FAQ_ITEMS
+})

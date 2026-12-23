@@ -4,7 +4,7 @@ import { Link } from 'components/elements/Link'
 import {
   GradientText,
   MICROLINK_PLAN,
-  faqPageStructured,
+  alternativeStructured,
   formatCheckedAt,
   toFaqQuestions
 } from 'components/patterns/ProductStory'
@@ -268,8 +268,6 @@ export const FAQ_ITEMS = [
   }
 ]
 
-export const FAQ_STRUCTURED = faqPageStructured(FAQ_ITEMS)
-
 const MONTHLY_SCREENSHOTS = 100000
 
 const MS_PER_HOUR = 3600000
@@ -529,27 +527,13 @@ export const META = {
   description: `Microlink vs ScreenshotAPI: Microlink adds metadata, link previews, and remote JS to screenshots and PDFs, and was ${SPEED.averageRatio}× faster on average in our benchmark.`
 }
 
-export const STRUCTURED = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: 'ScreenshotAPI Alternative for Metadata, Previews, and More |\u00a0Microlink',
-    description: `Compare Microlink and ScreenshotAPI when you want screenshots, PDFs, bulk capture, and scraping plus richer browser outputs. Microlink was ${SPEED.averageRatio}× faster on average in our benchmark and adds metadata extraction, link previews, and remote JS in one API.`,
-    url: 'https://microlink.io/alternative/screenshotapi',
-    mainEntity: {
-      '@type': 'SoftwareApplication',
-      name: 'Microlink',
-      applicationCategory: ['DeveloperApplication', 'WebApplication'],
-      url: 'https://microlink.io',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'EUR'
-      }
-    }
-  },
-  FAQ_STRUCTURED
-]
+export const STRUCTURED = alternativeStructured({
+  slug: 'screenshotapi',
+  name: 'ScreenshotAPI Alternative for Metadata, Previews, and More |\u00a0Microlink',
+  description: `Compare Microlink and ScreenshotAPI when you want screenshots, PDFs, bulk capture, and scraping plus richer browser outputs. Microlink was ${SPEED.averageRatio}× faster on average in our benchmark and adds metadata extraction, link previews, and remote JS in one API.`,
+  currency: 'EUR',
+  faqItems: FAQ_ITEMS
+})
 
 export const WHY_SWITCH = {
   caption: <>The usual reasons teams move from ScreenshotAPI to Microlink.</>,
