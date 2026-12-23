@@ -137,7 +137,8 @@ describe('FetchProvider requests', () => {
 
   test.each([
     ['a list', ['stripe.com', 'vercel.com']],
-    ['an object', { a: 'stripe.com' }]
+    ['an object', { a: 'stripe.com' }],
+    ['a word', 'stripe']
   ])('does not fetch when the query url is %s', async (_, url) => {
     globalThis.__query.value = { url }
     await mount()

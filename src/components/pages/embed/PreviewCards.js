@@ -23,6 +23,8 @@ export const STRIPE_DEMO_DATA = {
   }
 }
 
+const demoHost = url => extractDomain(url, '') || 'stripe.com'
+
 const ONE_LINE_CARD_STYLE = {
   width: '100%',
   maxWidth: 460,
@@ -252,7 +254,7 @@ export const OneLineCard = ({ data = STRIPE_DEMO_DATA }) => (
         flexShrink: 0
       }}
     >
-      {extractDomain(data.url, '') || 'stripe.com'}
+      {demoHost(data.url)}
     </span>
   </div>
 )
@@ -374,7 +376,7 @@ export const TwitterCard = ({ data = STRIPE_DEMO_DATA }) => (
           fontFamily: fonts.mono
         }}
       >
-        {extractDomain(data.url, '') || 'stripe.com'}
+        {demoHost(data.url)}
       </span>
       <div
         style={{
@@ -543,7 +545,7 @@ export const ChatBubbleCard = ({ data = STRIPE_DEMO_DATA }) => {
         >
           Check this webpage!{' '}
           <span style={{ color: '#027eb5', textDecoration: 'underline' }}>
-            {extractDomain(data.url, '') || 'stripe.com'}
+            {demoHost(data.url)}
           </span>
         </div>
         <div
@@ -604,9 +606,7 @@ export const TweetCard = ({ data = STRIPE_DEMO_DATA }) => {
       </div>
       <div style={{ fontSize: 14, color: colors.black, lineHeight: 1.4 }}>
         Embed any URL with rich previews. Try it with{' '}
-        <span style={{ color: accent }}>
-          {extractDomain(data.url, '') || 'stripe.com'}
-        </span>
+        <span style={{ color: accent }}>{demoHost(data.url)}</span>
       </div>
       <div
         style={{
@@ -622,7 +622,7 @@ export const TweetCard = ({ data = STRIPE_DEMO_DATA }) => {
         />
         <div style={{ padding: '10px 12px', background: '#fff' }}>
           <div style={{ fontSize: 12, color: colors.black50, marginBottom: 2 }}>
-            {extractDomain(data.url, '') || 'stripe.com'}
+            {demoHost(data.url)}
           </div>
           <div style={TWEET_LINK_TITLE_STYLE}>{data.title}</div>
           <div
