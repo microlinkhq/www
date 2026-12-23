@@ -1,18 +1,9 @@
 import { toDate } from 'helpers/to-date'
+import { ORGANIZATION, WEBSITE } from '../../../helpers/schema-org'
 
 const sharedContext = {
-  provider: {
-    '@type': 'Organization',
-    '@id': 'https://microlink.io/about',
-    name: 'Microlink',
-    url: 'https://microlink.io'
-  },
-  isPartOf: {
-    '@type': 'WebSite',
-    '@id': 'https://microlink.io',
-    url: 'https://microlink.io',
-    name: 'Microlink'
-  }
+  provider: ORGANIZATION,
+  isPartOf: WEBSITE
 }
 
 const articleBaseSchema = ({ title, description, url, image }) => ({

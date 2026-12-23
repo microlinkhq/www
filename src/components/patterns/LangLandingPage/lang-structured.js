@@ -1,3 +1,5 @@
+import { WEBSITE } from '../../../helpers/schema-org'
+
 const SITE_URL = 'https://microlink.io'
 const SCHEMA_CONTEXT = 'https://schema.org'
 
@@ -13,13 +15,6 @@ const PUBLISHER = {
     '@type': 'ImageObject',
     url: 'https://cdn.microlink.io/logo/logo.png'
   }
-}
-
-const WEBSITE = {
-  '@type': 'WebSite',
-  '@id': SITE_URL,
-  url: SITE_URL,
-  name: 'Microlink'
 }
 
 const techArticle = ({ productUrl, pageUrl, apiName, image, article }) => ({

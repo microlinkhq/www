@@ -13,6 +13,7 @@ import Examples from 'components/pages/sdk/examples'
 import { ACCENT, QUESTIONS } from 'components/pages/sdk/shared'
 
 import { theme, SECTION_VERTICAL_SPACING } from 'theme'
+import { ORGANIZATION } from 'helpers/schema-org'
 
 const REPOS = ['microlink', 'browserless', 'mcp']
 
@@ -39,12 +40,7 @@ export const Head = () => (
           price: '0',
           priceCurrency: 'USD'
         },
-        provider: {
-          '@type': 'Organization',
-          '@id': 'https://microlink.io/about',
-          name: 'Microlink',
-          url: 'https://microlink.io'
-        },
+        provider: ORGANIZATION,
         interactionStatistic: {
           '@type': 'InteractionCounter',
           interactionType: { '@type': 'https://schema.org/LikeAction' },

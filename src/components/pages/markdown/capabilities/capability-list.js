@@ -5,23 +5,14 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { CDN_EDGES } from 'helpers/cdn-edges'
+import { LineIcon } from 'components/icons/LineIcon'
 
 const CAPABILITIES = [
   {
     icon: (
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-      >
+      <LineIcon>
         <polyline points='22 12 18 12 15 21 9 3 6 12 2 12' />
-      </svg>
+      </LineIcon>
     ),
     title: 'About 80% fewer tokens',
     description:
@@ -29,20 +20,10 @@ const CAPABILITIES = [
   },
   {
     icon: (
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-      >
+      <LineIcon>
         <circle cx='11' cy='11' r='8' />
         <path d='M21 21l-4.35-4.35' />
-      </svg>
+      </LineIcon>
     ),
     title: 'Only the content you want',
     description:
@@ -50,23 +31,13 @@ const CAPABILITIES = [
   },
   {
     icon: (
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-      >
+      <LineIcon>
         <path d='M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z' />
         <polyline points='14 2 14 8 20 8' />
         <line x1='16' y1='13' x2='8' y2='13' />
         <line x1='16' y1='17' x2='8' y2='17' />
         <polyline points='10 9 9 9 8 9' />
-      </svg>
+      </LineIcon>
     ),
     title: 'YAML frontmatter metadata',
     description:
@@ -74,20 +45,10 @@ const CAPABILITIES = [
   },
   {
     icon: (
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-      >
+      <LineIcon>
         <circle cx='12' cy='12' r='10' />
         <polyline points='12 6 12 12 16 14' />
-      </svg>
+      </LineIcon>
     ),
     title: 'Sub-second cached responses',
     description: `Cached responses come back in milliseconds from ${CDN_EDGES} Cloudflare edge locations, and cache hits are free. Set ttl to decide how fresh is fresh enough.`

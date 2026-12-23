@@ -7,14 +7,12 @@ import Text from 'components/elements/Text'
 import { ApiErrorBody } from 'components/patterns/ApiError/ApiError'
 import {
   MarkdownContentArea,
-  MarkdownOverlay,
-  Spinner,
-  SpinnerCircle,
   WordCountBadge,
   ErrorInline,
   ErrorDismissButton,
   highlightMarkdown
 } from '../shared'
+import { LoadingOverlay } from 'components/patterns/LoadingOverlay'
 import { SavedLabel } from 'components/patterns/SavedLabel'
 
 const SplitPaneLabel = styled(Flex)`
@@ -126,18 +124,7 @@ export const CapSplitPane = ({
       >
         {highlightMarkdown(capDisplayed)}
       </MarkdownContentArea>
-      {capLoading && (
-        <MarkdownOverlay aria-label='Loading markdown' role='status'>
-          <Spinner
-            width='36'
-            height='36'
-            viewBox='0 0 50 50'
-            aria-hidden='true'
-          >
-            <SpinnerCircle cx='25' cy='25' r='20' fill='none' strokeWidth='4' />
-          </Spinner>
-        </MarkdownOverlay>
-      )}
+      {capLoading && <LoadingOverlay dim label='Loading markdown' />}
     </Box>
     <Box
       css={theme({
@@ -202,18 +189,7 @@ export const CapSplitPane = ({
       >
         <code>{capHtmlDisplayed}</code>
       </HtmlContentArea>
-      {capHtmlLoading && (
-        <MarkdownOverlay aria-label='Loading HTML' role='status'>
-          <Spinner
-            width='36'
-            height='36'
-            viewBox='0 0 50 50'
-            aria-hidden='true'
-          >
-            <SpinnerCircle cx='25' cy='25' r='20' fill='none' strokeWidth='4' />
-          </Spinner>
-        </MarkdownOverlay>
-      )}
+      {capHtmlLoading && <LoadingOverlay dim label='Loading HTML' />}
     </Box>
     {capError && (
       <ErrorInline

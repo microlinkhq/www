@@ -1,6 +1,6 @@
 ---
 name: alternative-landing
-description: Create or improve one competitor alternative page under src/pages/alternative/. For audits or changes across all 21 pages at once, use .agents/skills/alternative-pages.
+description: Create or improve one competitor alternative page under src/pages/alternative/. For audits or changes across all the pages at once, use .agents/skills/alternative-pages.
 ---
 
 # Alternative landing pages
@@ -9,7 +9,7 @@ Build or refresh one page at `/alternative/<slug>`.
 
 The goal is not generic comparison copy. It is a page that:
 
-- uses the shared alternative-page components, so it matches the other 21 pages with no restyling
+- uses the shared alternative-page components, so it matches the other pages with no restyling
 - researches the competitor honestly from real sources
 - takes benchmark numbers only from `src/pages/benchmarks/screenshot-api.js`
 - has its own angle, so it does not cannibalize another alternative page
@@ -17,7 +17,7 @@ The goal is not generic comparison copy. It is a page that:
 Two companion documents:
 
 - `references/page-anatomy.md`: how a page is built (files, the three page shapes, `shared.js` exports, pricing data, registration).
-- `.agents/skills/alternative-pages/SKILL.md`: the rules all 21 pages share (design rules, facts that come from helpers, guards, gotchas). Read its "Design rules" and "Guards" sections before you write anything.
+- `.agents/skills/alternative-pages/SKILL.md`: the rules all the pages share (design rules, facts that come from helpers, guards, gotchas). Read its "Design rules" and "Guards" sections before you write anything.
 
 ## Read first
 

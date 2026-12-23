@@ -1,4 +1,5 @@
 import { trackEvent } from 'helpers/gtag'
+import { getScreenshot } from './shared'
 
 export const ANIMATED_DEVICES = {
   desktop: { apiName: 'Macbook Pro 13', width: 1440, height: 900 },
@@ -34,8 +35,7 @@ export const ANIMATED_CAPTURE = {
     adblock: options.adblock,
     force: !options.cache
   }),
-  getAssets: ({ screenshot }) =>
-    screenshot && { screenshot, previewImage: screenshot.url },
+  getAssets: getScreenshot,
   toSettings: options => ({
     device: options.device,
     duration: options.duration,

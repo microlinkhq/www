@@ -12,23 +12,14 @@ import { ApiUrlBar } from 'components/patterns/ApiUrlBar'
 import { CapabilityList } from 'components/patterns/CapabilityList'
 import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
 import Subhead from 'components/elements/Subhead'
+import { LineIcon } from 'components/icons/LineIcon'
 
 const CAPABILITIES = [
   {
     icon: (
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-      >
+      <LineIcon>
         <path d='M18 6L6 18M6 6l12 12' />
-      </svg>
+      </LineIcon>
     ),
     title: 'Blocks ads & cookie banners',
     description:
@@ -36,20 +27,10 @@ const CAPABILITIES = [
   },
   {
     icon: (
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-      >
+      <LineIcon>
         <rect x='2' y='3' width='20' height='14' rx='2' ry='2' />
         <path d='M8 21h8M12 17v4' />
-      </svg>
+      </LineIcon>
     ),
     title: 'Any viewport, any device',
     description:
@@ -57,20 +38,10 @@ const CAPABILITIES = [
   },
   {
     icon: (
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-      >
+      <LineIcon>
         <circle cx='12' cy='12' r='10' />
         <polyline points='12 6 12 12 16 14' />
-      </svg>
+      </LineIcon>
     ),
     title: 'Fastest screenshot API',
     description:
@@ -78,19 +49,9 @@ const CAPABILITIES = [
   },
   {
     icon: (
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-      >
+      <LineIcon>
         <path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' />
-      </svg>
+      </LineIcon>
     ),
     title: 'Isolated & secure',
     description:
@@ -98,19 +59,9 @@ const CAPABILITIES = [
   },
   {
     icon: (
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-      >
+      <LineIcon>
         <path d='M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z' />
-      </svg>
+      </LineIcon>
     ),
     title: 'Full browser control',
     description:
@@ -118,20 +69,10 @@ const CAPABILITIES = [
   },
   {
     icon: (
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-      >
+      <LineIcon>
         <rect x='2' y='2' width='20' height='20' rx='2.18' ry='2.18' />
         <path d='M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5' />
-      </svg>
+      </LineIcon>
     ),
     title: 'Animated screenshots',
     description:

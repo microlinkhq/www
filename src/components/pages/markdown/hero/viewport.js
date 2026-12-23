@@ -6,13 +6,11 @@ import { ApiErrorBody } from 'components/patterns/ApiError/ApiError'
 import { BrowserDetails } from 'components/patterns/BrowserToolbar/BrowserDetails'
 import {
   MarkdownContentArea,
-  MarkdownOverlay,
-  Spinner,
-  SpinnerCircle,
   ErrorInline,
   ErrorDismissButton,
   highlightMarkdown
 } from '../shared'
+import { LoadingOverlay } from 'components/patterns/LoadingOverlay'
 
 export const Viewport = ({
   displayedContent,
@@ -42,13 +40,7 @@ export const Viewport = ({
     >
       {highlightMarkdown(displayedContent)}
     </MarkdownContentArea>
-    {isLoading && (
-      <MarkdownOverlay aria-label='Loading markdown' role='status'>
-        <Spinner width='36' height='36' viewBox='0 0 50 50' aria-hidden='true'>
-          <SpinnerCircle cx='25' cy='25' r='20' fill='none' strokeWidth='4' />
-        </Spinner>
-      </MarkdownOverlay>
-    )}
+    {isLoading && <LoadingOverlay dim label='Loading markdown' />}
     <BrowserDetails
       {...details}
       headers={nerdStats?.stats}

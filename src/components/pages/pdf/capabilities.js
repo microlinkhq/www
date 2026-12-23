@@ -13,24 +13,15 @@ import { CapabilityList } from 'components/patterns/CapabilityList'
 import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
 import Subhead from 'components/elements/Subhead'
 import { ACCENT } from './shared'
+import { LineIcon } from 'components/icons/LineIcon'
 
 const CAPABILITIES = [
   {
     icon: (
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-      >
+      <LineIcon>
         <rect x='2' y='3' width='20' height='14' rx='2' ry='2' />
         <path d='M8 21h8M12 17v4' />
-      </svg>
+      </LineIcon>
     ),
     title: 'Any paper size, any orientation',
     description:
@@ -38,20 +29,10 @@ const CAPABILITIES = [
   },
   {
     icon: (
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-      >
+      <LineIcon>
         <path d='M16 2H8a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2z' />
         <path d='M6 6H5a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2v-1' />
-      </svg>
+      </LineIcon>
     ),
     title: 'Word, Excel and PowerPoint too',
     description:
@@ -59,21 +40,11 @@ const CAPABILITIES = [
   },
   {
     icon: (
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-      >
+      <LineIcon>
         <path d='M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 002 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0022 16z' />
         <polyline points='3.27 6.96 12 12.01 20.73 6.96' />
         <line x1='12' y1='22.08' x2='12' y2='12' />
-      </svg>
+      </LineIcon>
     ),
     title: 'Exact margins',
     description:
@@ -81,23 +52,13 @@ const CAPABILITIES = [
   },
   {
     icon: (
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-      >
+      <LineIcon>
         <path d='M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z' />
         <polyline points='14 2 14 8 20 8' />
         <line x1='16' y1='13' x2='8' y2='13' />
         <line x1='16' y1='17' x2='8' y2='17' />
         <polyline points='10 9 9 9 8 9' />
-      </svg>
+      </LineIcon>
     ),
     title: 'Screen & print media types',
     description:
@@ -105,19 +66,9 @@ const CAPABILITIES = [
   },
   {
     icon: (
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-      >
+      <LineIcon>
         <path d='M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z' />
-      </svg>
+      </LineIcon>
     ),
     title: 'Browser control',
     description:
@@ -125,20 +76,10 @@ const CAPABILITIES = [
   },
   {
     icon: (
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='2'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-      >
+      <LineIcon>
         <polyline points='16 18 22 12 16 6' />
         <polyline points='8 6 2 12 8 18' />
-      </svg>
+      </LineIcon>
     ),
     title: 'Simple REST integration',
     description:

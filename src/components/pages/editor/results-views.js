@@ -25,7 +25,7 @@ export const Kbd = ({ children }) => (
   </Text>
 )
 
-export const SyntaxHighlight = ({ children, language = 'json' }) => (
+export const SyntaxHighlight = ({ children }) => (
   <Box
     as='pre'
     css={[
@@ -39,10 +39,10 @@ export const SyntaxHighlight = ({ children, language = 'json' }) => (
         height: '100%',
         color: 'black'
       }),
-      getLanguageTheme(language)
+      getLanguageTheme('json')
     ]}
     dangerouslySetInnerHTML={{
-      __html: highlightSource(String(children), language)
+      __html: highlightSource(String(children), 'json')
     }}
   />
 )

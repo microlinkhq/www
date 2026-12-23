@@ -13,6 +13,7 @@ import { Tasks } from 'components/pages/integrations/tasks'
 import { AGENT_CLIENTS } from 'helpers/agent-clients'
 import { HUB_COPY } from 'helpers/integrations-manifest'
 import { INTEGRATIONS_PATH, SITE_ORIGIN } from 'helpers/agent-setup'
+import { ORGANIZATION, WEBSITE } from 'helpers/schema-org'
 
 const PAGE_URL = `${SITE_ORIGIN}${INTEGRATIONS_PATH}`
 
@@ -84,18 +85,8 @@ export const Head = () => (
           { '@type': 'Thing', name: 'Web Scraping' },
           { '@type': 'Thing', name: 'Metadata Extraction' }
         ],
-        provider: {
-          '@type': 'Organization',
-          '@id': 'https://microlink.io/about',
-          name: 'Microlink',
-          url: 'https://microlink.io'
-        },
-        isPartOf: {
-          '@type': 'WebSite',
-          '@id': 'https://microlink.io',
-          url: 'https://microlink.io',
-          name: 'Microlink'
-        }
+        provider: ORGANIZATION,
+        isPartOf: WEBSITE
       },
       {
         '@context': 'https://schema.org',

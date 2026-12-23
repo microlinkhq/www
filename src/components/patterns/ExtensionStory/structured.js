@@ -1,4 +1,5 @@
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { ORGANIZATION } from 'helpers/schema-org'
 
 const SITE_URL = 'https://microlink.io'
 
@@ -19,10 +20,8 @@ export const extensionStructured = ({
   browserRequirements: 'Requires Google Chrome 114 or later',
   ...details,
   provider: {
-    '@type': 'Organization',
-    '@id': `${SITE_URL}/#organization`,
-    name: 'Microlink',
-    url: SITE_URL
+    ...ORGANIZATION,
+    '@id': `${SITE_URL}/#organization`
   },
   offers: {
     '@type': 'Offer',

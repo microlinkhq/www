@@ -896,9 +896,7 @@ const MarkdownHistory = ({
 }
 
 const MarkdownPreviewDisplay = ({
-  url,
   markdown,
-  jsonData,
   isLoading,
   error,
   onRetry,
@@ -955,8 +953,6 @@ const MarkdownPreviewDisplay = ({
     })
   }, [ensureSavedThen])
 
-  const displayContent = jsonData || markdown
-
   return (
     <ToolSheet
       css={{
@@ -992,7 +988,7 @@ const MarkdownPreviewDisplay = ({
           </FadeIn>
         </Choose.When>
 
-        <Choose.When condition={!!displayContent}>
+        <Choose.When condition={!!markdown}>
           <FadeIn
             key='result'
             css={theme({
@@ -1003,7 +999,7 @@ const MarkdownPreviewDisplay = ({
             })}
           >
             <MarkdownContent
-              displayContent={displayContent}
+              displayContent={markdown}
               nerdStats={nerdStats}
               mqlQuery={mqlQuery}
               responseData={responseData}
@@ -1350,7 +1346,6 @@ const MarkdownTool = () => {
           <ResultsExpandWrapper $expanded={hasContent}>
             <ResultsExpandInner>
               <MarkdownPreviewDisplay
-                url={lastUrl}
                 markdown={markdown}
                 isLoading={isLoading}
                 error={error}

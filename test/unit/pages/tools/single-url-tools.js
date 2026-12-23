@@ -256,7 +256,6 @@ const TOOLS = [
     data: { screenshot: RECORDING },
     stored: {
       screenshot: RECORDING,
-      previewImage: RECORDING.url,
       thumbnail: THUMBNAIL
     },
     request: {
@@ -425,7 +424,7 @@ describe.each(TOOLS)('$name', tool => {
     await submit('https://example.com')
     const [{ mqlQuery }] = history()
     expect(mqlQuery).toContain('https://example.com')
-    const { screenshot, pdf, previewImage, thumbnail } = tool.stored
+    const { screenshot, pdf, thumbnail } = tool.stored
     expect(storage.getItem(tool.historyKey)).toBe(
       JSON.stringify([
         {
@@ -433,7 +432,6 @@ describe.each(TOOLS)('$name', tool => {
           createdAt: NOW,
           pdf,
           screenshot,
-          previewImage,
           thumbnail,
           nerdStats: { 'x-cache-status': 'MISS' },
           mqlQuery,
@@ -698,13 +696,13 @@ describe('per tool limits and fallbacks', () => {
     expect(requestedOptions().screenshot.animated.duration).toBe(5000)
   })
 
-  test('a saved recording without its own thumbnail shows the preview image', async () => {
+  test('a saved recording without its own thumbnail shows its capture', async () => {
     storage.setItem(
       animated.historyKey,
       JSON.stringify([
         savedEntry(animated, 'old', animated.saved, {
           thumbnail: null,
-          previewImage: 'https://cdn.example/preview.png'
+          screenshot: { url: 'https://cdn.example/capture.mp4' }
         })
       ])
     )
@@ -712,7 +710,7 @@ describe('per tool limits and fallbacks', () => {
     const [image] = page
       .byLabel(`Load ${animated.entity} of https://old.example`)
       .childNodes.filter(node => node.nodeName === 'IMG')
-    expect(page.props(image).src).toBe('https://cdn.example/preview.png')
+    expect(page.props(image).src).toBe('https://cdn.example/capture.mp4')
   })
 
   test('a PDF without a screenshot is saved without a thumbnail', async () => {

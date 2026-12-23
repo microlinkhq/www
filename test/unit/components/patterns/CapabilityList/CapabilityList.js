@@ -1,9 +1,15 @@
 import React from 'react'
 import { ServerStyleSheet } from 'styled-components'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
 import { CapabilityList } from '../../../../../src/components/patterns/CapabilityList'
 import { renderMarkup } from '../../../../utils/render-markup'
+import { colors } from '../../../../../src/theme'
+
+vi.mock('components/elements/Text', async importOriginal => {
+  const { compileCssProp } = await import('../../../../utils/compile-css-prop')
+  return compileCssProp(await importOriginal())
+})
 
 const ITEMS = [
   {
@@ -51,5 +57,12 @@ describe('CapabilityList', () => {
   test('uses two columns on tablets only when asked to', () => {
     expect(render().css).not.toContain('calc(50% - 12px)')
     expect(render({ wrapOnTablet: true }).css).toContain('calc(50% - 12px)')
+  })
+
+  test('greys the descriptions only when asked to', () => {
+    expect(render().css).not.toContain(`color:${colors.black70}`)
+    expect(render({ mutedDescription: true }).css).toContain(
+      `color:${colors.black70}`
+    )
   })
 })

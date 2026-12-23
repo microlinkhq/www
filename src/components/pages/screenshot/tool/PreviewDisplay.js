@@ -6,10 +6,13 @@ import { useClipboard } from 'components/hook/use-clipboard'
 import {
   PreviewEmptyScreen,
   PreviewErrorState,
-  PreviewLoadingState,
   PreviewResultState
 } from 'components/patterns/Tools/preview-display-states'
 import { usePreviewSize } from 'components/patterns/Tools/use-preview-size'
+import {
+  HIDDEN_PRELOAD_STYLE,
+  ToolLoadingState
+} from 'components/patterns/Tools/ToolLoadingState'
 import { PreviewCanvas } from 'components/patterns/Tools/layout'
 
 export const PreviewDisplay = ({
@@ -27,7 +30,6 @@ export const PreviewDisplay = ({
   onToggleNerdStats,
   maxPreviewHeight = 750,
   loadingText = 'Capturing screenshot',
-  emptyIcon: EmptyIcon = Camera,
   emptyText = 'Enter a URL and click Generate',
   emptySubtext = 'Your screenshot will appear here',
   trackingVariant = 'standard',
@@ -72,14 +74,21 @@ export const PreviewDisplay = ({
     <PreviewCanvas ref={viewportCardRef}>
       <Choose>
         <Choose.When condition={showSkeleton}>
-          <PreviewLoadingState
-            imageUrl={imageUrl}
-            isLoading={isLoading}
-            loadingText={loadingText}
+          <ToolLoadingState
+            label={isLoading ? loadingText : 'Loading image'}
             maxWidth={maxWidth}
             maxHeight={maxHeight}
-            setImagePainted={setImagePainted}
-          />
+          >
+            {imageUrl && !isLoading && (
+              <img
+                src={imageUrl}
+                alt=''
+                aria-hidden
+                onLoad={() => setImagePainted(true)}
+                style={HIDDEN_PRELOAD_STYLE}
+              />
+            )}
+          </ToolLoadingState>
         </Choose.When>
 
         <Choose.When condition={!!error}>
@@ -112,7 +121,7 @@ export const PreviewDisplay = ({
 
         <Choose.Otherwise>
           <PreviewEmptyScreen
-            icon={EmptyIcon}
+            icon={Camera}
             text={emptyText}
             subtext={emptySubtext}
           />

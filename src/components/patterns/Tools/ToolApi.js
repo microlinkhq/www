@@ -13,7 +13,9 @@ export const ToolApi = ({
   mqlCode,
   docsHref,
   docsLabel = 'Read the docs',
-  height = 120
+  height = 120,
+  maxWidth = layout.small,
+  titlePx = [3, 0]
 }) => (
   <Box
     as='section'
@@ -21,11 +23,11 @@ export const ToolApi = ({
     css={theme({
       py: SECTION_VERTICAL_SPACING,
       width: '100%',
-      maxWidth: layout.small,
+      maxWidth,
       mx: 'auto'
     })}
   >
-    <Subhead css={theme({ px: [3, 0] })}>{title}</Subhead>
+    <Subhead css={theme({ px: titlePx })}>{title}</Subhead>
     <Caption forwardedAs='p' css={theme({ pt: [3, 3, 4, 4], px: [4, 0] })}>
       {caption}
     </Caption>

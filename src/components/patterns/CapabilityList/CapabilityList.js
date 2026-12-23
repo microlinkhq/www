@@ -14,6 +14,8 @@ const WRAP_ON_TABLET = {
   }
 }
 
+const MUTED_DESCRIPTION = { color: 'black70', lineHeight: 2 }
+
 const List = styled(Flex)(
   theme({ gap: [3, 3, 3, 4], width: '100%' }),
   { flexDirection: 'column' },
@@ -39,7 +41,8 @@ export const CapabilityList = ({
   items,
   accent,
   iconSize = space[4],
-  wrapOnTablet = false
+  wrapOnTablet = false,
+  mutedDescription = false
 }) => (
   <List $wrapOnTablet={wrapOnTablet}>
     {items.map(({ icon, title, description, links }) => (
@@ -56,7 +59,14 @@ export const CapabilityList = ({
           >
             {title}
           </Text>
-          <Text css={theme({ fontSize: [0, 0, 1, 1] })}>{description}</Text>
+          <Text
+            css={theme({
+              fontSize: [0, 0, 1, 1],
+              ...(mutedDescription && MUTED_DESCRIPTION)
+            })}
+          >
+            {description}
+          </Text>
           {links && (
             <Flex
               css={theme({

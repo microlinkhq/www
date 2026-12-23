@@ -111,7 +111,7 @@ const ThumbnailDeleteButton = styled(Box).attrs({
   }
 `
 
-const defaultGetThumbnailSrc = entry => entry.thumbnail || entry.screenshot?.url
+const getThumbnailSrc = entry => entry.thumbnail || entry.screenshot?.url
 
 export const ScreenshotHistory = ({
   entries,
@@ -119,8 +119,7 @@ export const ScreenshotHistory = ({
   onSelect,
   onDelete,
   disabled,
-  entityLabel = 'screenshot',
-  getThumbnailSrc
+  entityLabel = 'screenshot'
 }) => {
   const scrollRef = useRef(null)
   const prevFirstIdRef = useRef(null)
@@ -134,8 +133,6 @@ export const ScreenshotHistory = ({
   }, [entries])
 
   if (!entries || entries.length === 0) return null
-
-  const resolveThumbnail = getThumbnailSrc || defaultGetThumbnailSrc
 
   return (
     <Box css={theme({ pt: [3, 3, 4, 4] })}>
@@ -185,7 +182,7 @@ export const ScreenshotHistory = ({
             }
           >
             <img
-              src={resolveThumbnail(entry)}
+              src={getThumbnailSrc(entry)}
               alt={`${
                 entityLabel.charAt(0).toUpperCase() + entityLabel.slice(1)
               } of ${entry.settings.url}`}

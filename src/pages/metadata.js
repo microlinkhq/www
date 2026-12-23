@@ -27,6 +27,7 @@ import { useRequestTimings } from 'components/hook/use-request-timings'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { STARTING_PRICE_EUR } from 'helpers/pro-plans'
 import { SAVED_METADATA } from 'helpers/saved-metadata'
+import { ORGANIZATION, WEBSITE } from 'helpers/schema-org'
 
 const FEATURES = [
   {
@@ -99,18 +100,8 @@ export const Head = () => (
           url: 'https://microlink.io/metadata',
           applicationCategory: ['DeveloperApplication', 'WebAPI'],
           operatingSystem: 'Web, Platform-Agnostic',
-          provider: {
-            '@type': 'Organization',
-            '@id': 'https://microlink.io/about',
-            name: 'Microlink',
-            url: 'https://microlink.io'
-          },
-          isPartOf: {
-            '@type': 'WebSite',
-            '@id': 'https://microlink.io',
-            url: 'https://microlink.io',
-            name: 'Microlink'
-          },
+          provider: ORGANIZATION,
+          isPartOf: WEBSITE,
           offers: {
             '@type': 'Offer',
             price: '0',
