@@ -1,9 +1,6 @@
-import fs from 'node:fs'
-import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
-const read = filepath =>
-  fs.readFileSync(path.join(process.cwd(), filepath), 'utf8')
+import { read } from '../../utils/read-source'
 
 const styles = read('src/styles/main.scss')
 

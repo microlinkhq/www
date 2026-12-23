@@ -1,11 +1,10 @@
-import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { describe, expect, test } from 'vitest'
 
-const require = createRequire(import.meta.url)
+import { read } from '../utils/read-source'
 
-const read = file => fs.readFileSync(path.join(process.cwd(), file), 'utf8')
+const require = createRequire(import.meta.url)
 
 const QUOTED = [
   'src/components/pages/metadata/lang/metadata-demo.js',

@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
-const read = file => fs.readFileSync(path.join(process.cwd(), file), 'utf8')
+import { read } from '../../utils/read-source'
 
 const OSS_PATH = path.join(process.cwd(), 'data/oss.json')
 const ossData = fs.existsSync(OSS_PATH)
