@@ -1,61 +1,21 @@
 import React from 'react'
 import { layout, theme } from 'theme'
 import Box from 'components/elements/Box'
-import Caps from 'components/elements/Caps'
 import Flex from 'components/elements/Flex'
 import Hide from 'components/elements/Hide'
 import Subhead from 'components/elements/Subhead'
-import Caption from 'components/patterns/Caption/Caption'
 import { LiveTiming } from 'components/patterns/LiveTiming/LiveTiming'
 import { useHealthcheck } from 'components/hook/use-healthcheck'
 import { trimMs } from 'helpers/trim-ms'
 
+import { Stat } from './Stat'
 import Timings from './Timings'
 import { UPTIME_SLA } from 'helpers/pro-plans'
-
-const STAT_VALUE_FONT_SIZE = ['20px', '26px', '32px', '32px']
-
-const Stat = ({ value, unit, label }) => (
-  <Flex
-    css={theme({
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      flexDirection: 'column'
-    })}
-  >
-    <Subhead
-      forwardedAs='div'
-      css={theme({
-        fontSize: STAT_VALUE_FONT_SIZE,
-        color: 'white',
-        fontWeight: 'bold'
-      })}
-    >
-      {value}
-      <Caption
-        forwardedAs='div'
-        css={theme({
-          ml: 1,
-          color: 'white',
-          display: 'inline',
-          fontWeight: 'bold'
-        })}
-      >
-        {unit}
-      </Caption>
-    </Subhead>
-    <Caption forwardedAs='div' css={theme({ color: 'white60', pt: 1 })}>
-      <Caps css={theme({ fontWeight: 'bold', fontSize: ['12px', 1, 1, 1] })}>
-        {label}
-      </Caps>
-    </Caption>
-  </Flex>
-)
 
 export const LiveTimings = ({
   accent,
   outcome,
+  healthcheckKey = 'meta',
   timingMs,
   timingUrl,
   timingHistory
@@ -92,7 +52,7 @@ export const LiveTimings = ({
       })}
     >
       <Stat
-        value={trimMs(healthcheck.meta.p95_pretty)}
+        value={trimMs(healthcheck[healthcheckKey].p95_pretty)}
         unit='secs'
         label='P95 cold response'
       />

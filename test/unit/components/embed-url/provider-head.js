@@ -65,3 +65,17 @@ describe('faqStructured', () => {
     })
   })
 })
+
+describe('faqStructured with a different answer for search engines', () => {
+  it('publishes the structured answer instead of the visible one', () => {
+    const [entry] = faqStructured([
+      {
+        question: 'How?',
+        answer: 'Use the tool above.',
+        structuredAnswer: 'Use the tool.'
+      }
+    ]).mainEntity
+
+    expect(entry.acceptedAnswer.text).toBe('Use the tool.')
+  })
+})

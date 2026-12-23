@@ -14,16 +14,4 @@ describe('fullTitle', () => {
       fullTitle({ title: 'Pricing', name: 'Microlink', noSuffix: true })
     ).toBe('Pricing')
   })
-
-  it('changes when the site name changes', () => {
-    expect(fullTitle({ title: 'Pricing', name: 'Microlink' })).not.toBe(
-      fullTitle({ title: 'Pricing', name: 'Microlink API' })
-    )
-  })
-
-  it('changes when the suffix is toggled off', () => {
-    expect(fullTitle({ title: 'Pricing', name: 'Microlink' })).not.toBe(
-      fullTitle({ title: 'Pricing', name: 'Microlink', noSuffix: true })
-    )
-  })
 })

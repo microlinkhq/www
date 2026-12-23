@@ -1,9 +1,9 @@
 import { useCallback } from 'react'
-import { responseHeaders } from 'helpers/response-headers'
 import { mqlCode } from 'helpers/mql-code'
 import { normalizeApiError } from 'helpers/api-error'
 import { fetchApi } from 'helpers/api-fetch'
 import { trackEvent } from 'helpers/gtag'
+import { nerdStatsOf } from 'components/patterns/BrowserHero/use-hero-request'
 import { markdownParams, markdownQuery, markdownText } from './markdown-options'
 
 export const markdownSnippets = (url, options) =>
@@ -50,8 +50,7 @@ export const useFetchMarkdown = ({
         setOutput({
           url,
           markdown: markdownText(json?.data?.markdown || ''),
-          nerdStats: responseHeaders(res.headers),
-          nerdResponse: JSON.stringify(json.data, null, 2)
+          nerdStats: nerdStatsOf(res, json.data)
         })
       } catch (err) {
         if (!controller.signal.aborted) {

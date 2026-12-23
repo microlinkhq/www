@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   getErrorMeta,
+  isRateLimited,
   normalizeApiError,
   upgradeErrorFor,
   toForcedError
@@ -27,6 +28,16 @@ describe('getErrorMeta', () => {
       title: 'Couldn\u2019t reach your account',
       showRetry: true
     })
+  })
+})
+
+describe('isRateLimited', () => {
+  it.each([429, 'ERATE'])('%s is a rate limit', value => {
+    expect(isRateLimited(value)).toBe(true)
+  })
+
+  it.each([500, 'EFATAL', undefined])('%s is not', value => {
+    expect(isRateLimited(value)).toBe(false)
   })
 })
 

@@ -2,7 +2,8 @@ import React from 'react'
 import { SECTION_VERTICAL_SPACING, borders, colors, theme } from 'theme'
 import Flex from 'components/elements/Flex'
 import ArrowLink from 'components/patterns/ArrowLink'
-import { Caption, Subhead } from './shared'
+import Caption from 'components/patterns/Caption/Caption'
+import Subhead from 'components/elements/Subhead'
 import { progressiveBand } from 'helpers/progressive-band'
 
 export const TokenSavings = () => (

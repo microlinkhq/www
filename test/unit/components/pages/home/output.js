@@ -1,13 +1,22 @@
 import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
+import { HeroCard } from '../../../../../src/components/pages/embed/PreviewCards'
 import Output, {
+  PANEL_HEIGHT,
   mediaSources,
   mediaTileKey
 } from '../../../../../src/components/pages/home/output'
-import { renderMarkup } from '../../../../utils/render-markup'
+import StyledOutput from '../../../../../src/components/pages/home/output?css-prop'
+import { mountInFakeDom } from '../../../../utils/fake-dom'
+import { renderMarkup, textOf } from '../../../../utils/render-markup'
+import { styledTree } from '../../../../utils/styled-tree'
 
 vi.mock('helpers/template', () => ({ template: value => value }))
+
+vi.mock('../../../../../src/components/pages/home/brand-output', () =>
+  import('../../../../../src/components/pages/home/brand-output?css-prop')
+)
 
 vi.mock('helpers/demo-links', () => ({
   findDemoLinkByVariations: () => undefined
@@ -283,4 +292,116 @@ describe('home output', () => {
     ])
     expect(mediaSources('logo', 'not a url')).toEqual(['not a url'])
   })
+
+  test('a preview is the card of the link preview page', () => {
+    const data = { title: 'Card title', description: 'Card text' }
+    const url = 'https://example.com'
+    expect(render('unknown', data)).toContain(
+      renderMarkup(<HeroCard data={{ url, ...data }} />)
+    )
+  })
+})
+
+describe('the function profile', () => {
+  const memoryOf = memory => {
+    const text = textOf(
+      render('function', { function: { value: 1, profiling: { memory } } })
+    )
+    return text
+      .match(/Memory\s*([\d.]+ \w+|—)|([\d.]+ \w+|—)\s*Memory/)
+      .slice(1)
+      .find(Boolean)
+  }
+
+  test.each([
+    [{ used: 2 * 1024 * 1024 }, '2.0 MB'],
+    [{ used: 1.5 * 1024 * 1024, total: 9 * 1024 * 1024 }, '1.5 MB'],
+    [{ used: 300 * 1024 }, '300 KB'],
+    [{ used: 1000 * 1024 }, '1000 KB'],
+    [{ used: 512 }, '1 KB'],
+    [43 * 1024 * 1024, '43.0 MB'],
+    [undefined, '—']
+  ])('memory %j reads as %s', (memory, expected) => {
+    expect(memoryOf(memory)).toBe(expected)
+  })
+})
+
+describe('the space an output takes', () => {
+  const styled = (vertical, data) =>
+    styledTree(
+      <StyledOutput
+        req={{
+          body: { data },
+          D: { vertical, fullUrl: 'https://example.com' }
+        }}
+      />
+    )
+  const SIZE = { width: 1600, height: 800 }
+
+  test.each([
+    ['screenshot', 'IMG', { screenshot: { url: '/a.png', ...SIZE } }],
+    [
+      'animated',
+      'VIDEO',
+      { screenshot: { animated: { url: '/a.mp4', ...SIZE } } }
+    ]
+  ])(
+    'a %s reserves its box before it loads, capped by the panel',
+    (vertical, tag, data) => {
+      const output = styled(vertical, data)
+      const media = output.find(node => node.nodeName === tag)
+      const style = output.styleOf(media)
+      expect(style).toContain('aspect-ratio:1600/800')
+      expect(style).toMatch(/width:min\(100%, ?calc\(\d+px \* 2\)\)/)
+    }
+  )
+
+  test('a screenshot without dimensions still fits the panel', () => {
+    const output = styled('screenshot', { screenshot: { url: '/a.png' } })
+    const style = output.styleOf(output.find(node => node.nodeName === 'IMG'))
+    expect(style).toMatch(/max-width:100%;max-height:\d+px/)
+    expect(style).not.toContain('aspect-ratio')
+  })
+
+  test('a brand scrolls inside the panel', () => {
+    const brand = { logo: { icon: { url: '/icon.png' } } }
+    const output = styled('brand', { brand })
+    const scrolling = output.all(node =>
+      output.styleOf(node).includes(`max-height:${PANEL_HEIGHT};overflow:auto`)
+    )
+    expect(scrolling).toHaveLength(1)
+  })
+
+  test('a long value with no spaces wraps', () => {
+    const value = 'javascript:'.repeat(40)
+    const output = styled('extract', { url: value })
+    const text = output.find(
+      node => node.nodeName === 'SPAN' && node.textContent === value
+    )
+    expect(output.styleOf(text)).toContain('word-break:break-all')
+    expect(output.styleOf(text)).toMatch(/(^|;)min-width:(0|1em);/)
+  })
+})
+
+test('a new logo is tried even after the previous one failed', async () => {
+  const preview = logo => (
+    <Output
+      req={{
+        body: { data: { logo: { url: logo } } },
+        D: { vertical: 'metadata', fullUrl: 'https://example.com' }
+      }}
+    />
+  )
+  const page = await mountInFakeDom(preview('https://a.example/gone.png'), {
+    window: { location: { hostname: 'microlink.io' } }
+  })
+  const logo = () => page.all(node => node.nodeName === 'IMG')[0]
+
+  await page.fireError(logo())
+  expect(logo().attributes.src).not.toBe('https://a.example/gone.png')
+
+  await page.rerender(preview('https://b.example/logo.png'))
+  expect(logo().attributes.src).toBe('https://b.example/logo.png')
+  await page.unmount()
+  vi.unstubAllGlobals()
 })

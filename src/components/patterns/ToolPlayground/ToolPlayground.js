@@ -9,8 +9,9 @@ import Subhead from 'components/elements/Subhead'
 
 import Caption from 'components/patterns/Caption/Caption'
 import { FeaturedToolCard } from 'components/patterns/Tools/ToolCards'
+import { findTool } from 'components/patterns/Tools/toolCatalog'
 
-const ACCENT = '#3e55ff'
+const DEFAULT_ACCENT = '#3e55ff'
 
 const PINK_BAND = {
   bg: 'pinky',
@@ -18,25 +19,34 @@ const PINK_BAND = {
   borderBottom: `${borders[1]} ${colors.pinkest}`
 }
 
-const livePulse = keyframes`
+const livePulse = accent => keyframes`
   0%, 62% { color: inherit; }
-  70%, 90% { color: ${ACCENT}; }
+  70%, 90% { color: ${accent}; }
   100% { color: inherit; }
 `
 
 const LiveText = styled('span')`
-  animation: ${livePulse} 1.5s ease-in-out infinite;
+  animation: ${({ $accent }) => livePulse($accent)} 1.5s ease-in-out infinite;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
-    color: ${ACCENT};
+    color: ${({ $accent }) => $accent};
   }
 `
 
-export const ToolPlayground = ({
-  tools,
-  toolMaxWidth = '720px',
+export const ToolCard = ({ href }) => (
+  <FeaturedToolCard
+    {...findTool(href)}
+    cardCss={{ height: '100%' }}
+    titleCss={{ fontSize: [2, 2, 2, 2] }}
+    descriptionCss={{ color: 'black60' }}
+  />
+)
+
+export const PlaygroundSection = ({
+  accent = DEFAULT_ACCENT,
   highlighted = false,
+  caption,
   children
 }) => (
   <Container
@@ -64,7 +74,7 @@ export const ToolPlayground = ({
           textAlign: 'center'
         })}
       >
-        Try it <LiveText>live</LiveText>, right now
+        Try it <LiveText $accent={accent}>live</LiveText>, right now
       </Subhead>
       <Caption
         css={theme({
@@ -73,38 +83,45 @@ export const ToolPlayground = ({
           textAlign: 'center'
         })}
       >
-        {children}
+        {caption}
       </Caption>
-
-      <Flex
-        css={theme({
-          width: '100%',
-          justifyContent: 'center',
-          maxWidth: layout.large,
-          pt: 4,
-          gap: [4, 4, 4, 4],
-          flexDirection: ['column', 'column', 'row', 'row'],
-          alignItems: ['center', 'center', 'stretch', 'stretch']
-        })}
-      >
-        {tools.map(tool => (
-          <Box
-            key={tool.href}
-            css={theme({
-              width: '100%',
-              maxWidth: ['550px', '550px', toolMaxWidth, toolMaxWidth],
-              flex: [null, null, 1, 1]
-            })}
-          >
-            <FeaturedToolCard
-              {...tool}
-              cardCss={{ height: '100%' }}
-              titleCss={{ fontSize: [2, 2, 2, 2] }}
-              descriptionCss={{ color: 'black60' }}
-            />
-          </Box>
-        ))}
-      </Flex>
+      {children}
     </Flex>
   </Container>
+)
+
+export const ToolPlayground = ({
+  toolHrefs,
+  toolMaxWidth = '720px',
+  footer,
+  children,
+  ...props
+}) => (
+  <PlaygroundSection caption={children} {...props}>
+    <Flex
+      css={theme({
+        width: '100%',
+        justifyContent: 'center',
+        maxWidth: layout.large,
+        pt: 4,
+        gap: [4, 4, 4, 4],
+        flexDirection: ['column', 'column', 'row', 'row'],
+        alignItems: ['center', 'center', 'stretch', 'stretch']
+      })}
+    >
+      {toolHrefs.map(href => (
+        <Box
+          key={href}
+          css={theme({
+            width: '100%',
+            maxWidth: ['550px', '550px', toolMaxWidth, toolMaxWidth],
+            flex: [null, null, 1, 1]
+          })}
+        >
+          <ToolCard href={href} />
+        </Box>
+      ))}
+    </Flex>
+    {footer}
+  </PlaygroundSection>
 )

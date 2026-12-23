@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react'
+import React from 'react'
 import { SECTION_VERTICAL_SPACING, colors, theme } from 'theme'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
@@ -19,10 +19,11 @@ import {
 } from 'components/pages/screenshot/product-information'
 import toPlainText from 'components/patterns/Faq/to-plain-text'
 import { UseCases } from 'components/pages/screenshot/use-cases'
-import { HERO_LAYOUT, Subhead } from 'components/pages/screenshot/shared'
+import Subhead from 'components/elements/Subhead'
 import { Timings } from 'components/pages/screenshot/timings'
 import { CAPACITY_REQUESTS_PER_MONTH } from 'helpers/capacity'
 import { CDN_EDGES } from 'helpers/cdn-edges'
+import { useRequestTimings } from 'components/hook/use-request-timings'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const FEATURES = [
@@ -150,44 +151,13 @@ export const Head = () => (
     }}
   />
 )
-const INITIAL_TIMING_MS = 14
-
-const randomTimingMs = () => Math.floor(Math.random() * (25 - 14 + 1)) + 14
-
 const ScreenshotPage = () => {
-  const [timingMs, setTimingMs] = useState(INITIAL_TIMING_MS)
-  const [timingUrl, setTimingUrl] = useState('https://apple.com')
-  const [timingHistory, setTimingHistory] = useState([
-    { ms: INITIAL_TIMING_MS, url: 'https://apple.com' }
-  ])
-
-  useEffect(() => {
-    const ms = randomTimingMs()
-    setTimingMs(prev => (prev === INITIAL_TIMING_MS ? ms : prev))
-    setTimingHistory(prev =>
-      prev.map(entry =>
-        entry.ms === INITIAL_TIMING_MS ? { ...entry, ms } : entry
-      )
-    )
-  }, [])
-
-  const handleRequestTiming = useCallback((ms, url) => {
-    setTimingMs(ms)
-    setTimingUrl(url)
-    setTimingHistory(prev => {
-      const filtered = prev.filter(e => e.url !== url)
-      return [{ ms, url }, ...filtered].slice(0, 20)
-    })
-  }, [])
+  const [timings, onRequestTiming] = useRequestTimings('https://apple.com')
 
   return (
     <Layout>
-      <Hero onRequestTiming={handleRequestTiming} heroLayout={HERO_LAYOUT} />
-      <Timings
-        timingMs={timingMs}
-        timingUrl={timingUrl}
-        timingHistory={timingHistory}
-      />
+      <Hero onRequestTiming={onRequestTiming} />
+      <Timings {...timings} />
       <Capabilities />
       <CodeExample />
       <Clients />

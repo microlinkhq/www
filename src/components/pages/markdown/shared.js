@@ -3,7 +3,6 @@ import styled, { css, keyframes } from 'styled-components'
 import {
   borders,
   colors,
-  layout,
   radii,
   shadows,
   space,
@@ -11,8 +10,6 @@ import {
   transition
 } from 'theme'
 import Flex from 'components/elements/Flex'
-import Subhead from 'components/elements/Subhead'
-import Caption from 'components/patterns/Caption/Caption'
 import { dash, rotate } from 'components/keyframes'
 
 export const DocumentViewer = styled('div')`
@@ -319,13 +316,6 @@ export const formatCompactNumber = n => {
   return `${n}`
 }
 
-export const HERO_LAYOUT = {
-  maxWidth: ['100%', '100%', '100%', `calc(${layout.large} * 1.7)`],
-  mainWidth: '55%',
-  secondaryWidth: '45%',
-  gap: [1, 1, 1, 5]
-}
-
 export const highlightMarkdown = text => {
   if (!text) return null
   const lines = text.split('\n')
@@ -377,5 +367,3 @@ export const highlightMarkdown = text => {
     )
   })
 }
-
-export { Subhead, Caption }

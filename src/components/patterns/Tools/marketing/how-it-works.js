@@ -27,8 +27,21 @@ const VARIANTS = {
   }
 }
 
+const StepsHeading = ({ children }) => (
+  <Subhead
+    css={theme({
+      pt: [3, 3, 4, 4],
+      px: 3,
+      maxWidth: layout.large
+    })}
+  >
+    {children}
+  </Subhead>
+)
+
 export const HowItWorks = ({
   title,
+  heading = <StepsHeading>{title}</StepsHeading>,
   steps,
   variant = 'roomy',
   stepTitleWeight = VARIANTS[variant].titleWeight,
@@ -46,15 +59,7 @@ export const HowItWorks = ({
         py: SECTION_VERTICAL_SPACING
       })}
     >
-      <Subhead
-        css={theme({
-          pt: [3, 3, 4, 4],
-          px: 3,
-          maxWidth: layout.large
-        })}
-      >
-        {title}
-      </Subhead>
+      {heading}
       <Flex
         css={theme({
           flexDirection: 'row',

@@ -1,12 +1,10 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useMemo } from 'react'
 import { agentUrlPrompt } from 'helpers/agent-prompt'
-import { theme } from 'theme'
-import Box from 'components/elements/Box'
-import Flex from 'components/elements/Flex'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
-import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
-import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
-import { HERO_LAYOUT } from '../shared'
+import { HeroWindow } from 'components/patterns/BrowserHero/HeroWindow'
+import { useHeroState } from 'components/patterns/BrowserHero/use-hero-state'
+import { DemoBox } from 'components/patterns/BrowserHero/DemoBox'
+import { HeroFrame } from 'components/patterns/BrowserHero/HeroFrame'
 import { SAVED_EXAMPLE } from '../saved-example'
 import { HeroIntro } from './intro'
 import { useOptionToggles } from 'components/hook/use-option-toggles'
@@ -23,14 +21,9 @@ const DEFAULT_HISTORY = [
   'https://stripe.com'
 ]
 
-export const Hero = function Hero ({
-  onRequestTiming,
-  heroLayout = HERO_LAYOUT
-}) {
-  const [output, setOutput] = useState(SAVED_EXAMPLE)
-  const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState(null)
-  const abortRef = useRef(null)
+export const Hero = function Hero ({ onRequestTiming }) {
+  const hero = useHeroState(SAVED_EXAMPLE)
+  const { result: output, isLoading, request } = hero
 
   const { displayedContent } = useStreamedContent(output.markdown)
 
@@ -43,20 +36,18 @@ export const Hero = function Hero ({
 
   const fetchMarkdown = useFetchMarkdown({
     onRequestTiming,
-    abortRef,
-    setIsLoading,
-    setError,
-    setOutput,
+    abortRef: request.abortRef,
+    setIsLoading: request.setIsLoading,
+    setError: request.setError,
+    setOutput: request.setResult,
     options
   })
-
-  useEffect(() => () => abortRef.current?.abort(), [])
 
   const browser = useBrowserNavigation({
     firstUrl: SAVED_EXAMPLE.url,
     defaultHistory: DEFAULT_HISTORY,
     load: fetchMarkdown,
-    hasNerdStats: Boolean(output.nerdStats),
+    hasNerdStats: Boolean(output.nerdStats?.stats),
     detailsPending: isLoading
   })
 
@@ -71,79 +62,24 @@ export const Hero = function Hero ({
   )}`
 
   return (
-    <Flex
-      id='hero'
-      as='section'
-      css={theme({
-        flexDirection: 'column',
-        alignItems: 'center',
-        pt: [3, 3, 1, 0],
-        pb: [4, 4, 5, 5],
-        px: [2, 3, 4, 5]
-      })}
-    >
-      <Flex
-        css={theme({
-          width: '100%',
-          maxWidth: heroLayout.maxWidth,
-          mx: 'auto',
-          flexDirection: ['column', 'column', 'column', 'row'],
-          alignItems: ['center', 'center', 'center', 'stretch'],
-          gap: heroLayout.gap
-        })}
-      >
-        <HeroIntro heroLayout={heroLayout} />
-        <Flex
-          css={theme({
-            width: ['100%', '100%', '100%', heroLayout.mainWidth],
-            minWidth: '0',
-            pt: [4, 4, 5, 0],
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: 'center'
-          })}
+    <HeroFrame intro={<HeroIntro />}>
+      <DemoBox inline>
+        <HeroWindow
+          browser={browser}
+          hero={{ ...hero, nerdStats: output.nerdStats }}
+          apiUrl={apiUrl}
+          snippets={snippets}
+          prompt={prompt}
         >
-          <Box
-            css={theme({
-              display: 'inline-flex',
-              flexDirection: 'column',
-              maxWidth: ['100%', '95%', '85%', '100%'],
-              width: ['100%', '95%', '85%', '100%'],
-              position: 'relative'
-            })}
-          >
-            <BrowserWindow onClick={browser.handleWindowClick}>
-              <BrowserToolbar
-                {...browser.toolbar}
-                apiUrl={apiUrl}
-                content={{
-                  headers: output.nerdStats,
-                  snippets,
-                  prompt,
-                  response: output.nerdResponse
-                }}
-              />
-              <Viewport
-                displayedContent={displayedContent}
-                isLoading={isLoading}
-                details={browser.details}
-                nerdStats={output.nerdStats}
-                snippets={snippets}
-                prompt={prompt}
-                nerdResponse={output.nerdResponse}
-                error={error}
-                setError={setError}
-              />
-            </BrowserWindow>
-            <OptionToggles
-              label='Markdown options'
-              toggles={MARKDOWN_TOGGLES}
-              values={options}
-              onToggle={handleToggle}
-            />
-          </Box>
-        </Flex>
-      </Flex>
-    </Flex>
+          {frame => <Viewport {...frame} displayedContent={displayedContent} />}
+        </HeroWindow>
+        <OptionToggles
+          label='Markdown options'
+          toggles={MARKDOWN_TOGGLES}
+          values={options}
+          onToggle={handleToggle}
+        />
+      </DemoBox>
+    </HeroFrame>
   )
 }

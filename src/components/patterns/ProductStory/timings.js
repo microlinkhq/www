@@ -1,56 +1,13 @@
 import React from 'react'
 import { layout, theme } from 'theme'
 
-import Caps from 'components/elements/Caps'
 import Flex from 'components/elements/Flex'
 import TimingsBand from 'components/patterns/Timings'
+import { Stat } from 'components/patterns/Timings/Stat'
 import { useHealthcheck } from 'components/hook/use-healthcheck'
 import { trimMs } from 'helpers/trim-ms'
 
-import { Subhead, Caption } from './shared'
-
-const STAT_VALUE_FONT_SIZE = ['20px', '26px', '32px', '32px']
-const STAT_LABEL_FONT_SIZE = ['12px', 1, 1, 1]
-
-const Stat = ({ value, unit, label }) => (
-  <Flex
-    css={theme({
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      flexDirection: 'column'
-    })}
-  >
-    <Subhead
-      forwardedAs='div'
-      css={theme({
-        fontSize: STAT_VALUE_FONT_SIZE,
-        color: 'white',
-        fontWeight: 'bold'
-      })}
-    >
-      {value}
-      {unit && (
-        <Caption
-          forwardedAs='div'
-          css={theme({
-            ml: 1,
-            color: 'white',
-            display: 'inline',
-            fontWeight: 'bold'
-          })}
-        >
-          {unit}
-        </Caption>
-      )}
-    </Subhead>
-    <Caption forwardedAs='div' css={theme({ color: 'white60', pt: 1 })}>
-      <Caps css={theme({ fontWeight: 'bold', fontSize: STAT_LABEL_FONT_SIZE })}>
-        {label}
-      </Caps>
-    </Caption>
-  </Flex>
-)
+import { Subhead } from './shared'
 
 const Title = ({ title, subtitle }) => (
   <Flex

@@ -10,7 +10,8 @@ import Text from 'components/elements/Text'
 import { FileType } from 'components/icons/FileType'
 import LucideIcon from 'components/icons/Lucide'
 import { SOURCES } from './content'
-import { Caption, Subhead } from './shared'
+import Caption from 'components/patterns/Caption/Caption'
+import Subhead from 'components/elements/Subhead'
 
 const SOURCE_ICON_SIZE = 40
 

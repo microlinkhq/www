@@ -1,4 +1,3 @@
-import { sdkExample } from 'components/patterns/ExamplesSwitcher/sdk-example'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
 
@@ -130,154 +129,6 @@ const GOOGLE_VERTICALS = [
     accentColor: 'teal6',
     description:
       'Query suggestions for keyword research and query expansion before heavier searches.'
-  }
-]
-
-const INSTALL_SNIPPET =
-  sdkExample(`const page = await microlink.search('ai agents')
-
-console.log(page.results)`)
-
-const HERO_EXAMPLES = [
-  {
-    id: 'simple-search',
-    title: 'Search Query',
-    description: 'Run a quick search and get structured, useful output.',
-    code: INSTALL_SNIPPET,
-    result: {
-      variant: 'search',
-      data: [
-        {
-          title:
-            'TechCrunch Disrupt 2025: AI Present or Future for Startups, Speed & AI …',
-          url: 'https://techcrunch.com/2025/05/20/ai-agents-future',
-          description:
-            "Leaders discuss the intersection of AI and startup innovation, practical tools, and what's next in 2025."
-        },
-        {
-          title: 'AI agents: The next wave of productivity',
-          url: 'https://techcrunch.com/2024/05/30/ai-agents/',
-          description:
-            'Leaders discuss the intersection of AI and startup innovation...'
-        },
-        {
-          title: 'How AI agents are reshaping workflows',
-          url: 'https://venturebeat.com/ai/ai-agents/',
-          description: 'Exploring real-world use cases and platform strategies.'
-        }
-      ]
-    }
-  },
-  {
-    id: 'news-monitoring',
-    title: 'News Monitoring',
-    description:
-      'Pull current Google News results into monitoring and alerting workflows.',
-    code: sdkExample(`const page = await microlink.search('AI startups', {
-  type: 'news',
-  period: 'week'
-})
-
-console.log(page.results)`),
-    result: {
-      variant: 'news',
-      data: [
-        {
-          title:
-            'Anthropic raises $13B at $183B valuation to scale AI research',
-          publisher: 'TechCrunch',
-          date: '2026-04-18T09:12:00.000Z',
-          url: 'https://techcrunch.com/2026/04/18/anthropic-series-f/',
-          description:
-            "The round accelerates Claude's enterprise rollout and new inference infrastructure partnerships."
-        },
-        {
-          title:
-            'OpenAI launches enterprise agent platform with native tool use',
-          publisher: 'The Verge',
-          date: '2026-04-17T14:40:00.000Z',
-          url: 'https://www.theverge.com/2026/04/17/openai-agents/',
-          description:
-            'New platform bundles memory, tool orchestration, and billing controls for production AI agent deployments.'
-        },
-        {
-          title: 'Mistral AI secures €2B Series C to expand European AI stack',
-          publisher: 'Financial Times',
-          date: '2026-04-15T08:05:00.000Z',
-          url: 'https://www.ft.com/content/mistral-series-c-2026',
-          description:
-            'Funding backs sovereign European cloud partnerships and new open-weight reasoning models for enterprise use.'
-        }
-      ]
-    }
-  },
-  {
-    id: 'local-seo',
-    title: 'Local SEO',
-    description:
-      'Collect local pack and map-style entities for geo-targeted research.',
-    code: sdkExample(`const page = await microlink.search('best coffee madrid', {
-  type: 'places',
-  location: 'es'
-})
-
-console.log(page.results[0])`),
-    result: {
-      variant: 'places',
-      data: {
-        title: 'HanSo Café',
-        category: 'Coffee shop',
-        rating: 4.6,
-        reviewCount: 2184,
-        address: 'Calle del Pez, 20, Centro, 28004 Madrid',
-        latitude: 40.4254,
-        longitude: -3.7067
-      }
-    }
-  },
-  {
-    id: 'agent-enrichment',
-    title: 'Document Discovery',
-    description:
-      'Use search operators to find technical sources, then expand the best matches with .html() or .markdown().',
-    code: sdkExample(`const page = await microlink.search('site:arxiv.org "deep learning"')
-
-const enriched = await Promise.all(
-  page.results.slice(0, 3).map(async r => ({
-    title: r.title,
-    url: r.url,
-    markdown: await r.markdown()
-  }))
-)`),
-    result: {
-      variant: 'search-enriched',
-      data: [
-        {
-          title: 'Deep Learning for AI',
-          url: 'https://arxiv.org/abs/2401.02986',
-          description:
-            'Survey of modern deep learning systems, scaling behavior, and deployment constraints for contemporary AI workloads.',
-          htmlBytes: 28640,
-          mdBytes: 9632
-        },
-        {
-          title: 'Deep Learning via Hessian-free Optimization',
-          url: 'https://arxiv.org/abs/1211.5063',
-          description:
-            'Technical paper on second-order optimization methods for deep neural network training.',
-          htmlBytes: 24512,
-          mdBytes: 8120
-        },
-        {
-          title: 'Deep Residual Learning for Image Recognition',
-          url: 'https://arxiv.org/abs/1512.03385',
-          description:
-            'Foundational ResNet paper showing how residual connections unlock dramatically deeper models.',
-          htmlBytes: 33218,
-          mdBytes: 10448
-        }
-      ]
-    }
   }
 ]
 
@@ -444,7 +295,6 @@ export {
   HERO_IMAGE,
   SUPPORTED_GOOGLE_SERVICES,
   GOOGLE_VERTICALS,
-  HERO_EXAMPLES,
   FAQ_ENTRIES,
   STRUCTURED_DATA
 }

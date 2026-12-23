@@ -1,25 +1,12 @@
 import { borders, colors, layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
 import React, { useState, useEffect, useRef } from 'react'
-import {
-  FileText,
-  Globe,
-  Settings,
-  Download,
-  Clipboard,
-  Check,
-  ExternalLink,
-  Loader,
-  Zap
-} from 'lucide-react'
-import styled, { keyframes } from 'styled-components'
+import { FileText, Globe, Settings, Download, Zap } from 'lucide-react'
 import get from 'dlv'
 
 import Box from 'components/elements/Box'
-import Caps from 'components/elements/Caps'
 import Choose from 'components/elements/Choose'
 import DotSpinner from 'components/elements/DotSpinner'
 import Flex from 'components/elements/Flex'
-import Heading from 'components/elements/Heading'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Spinner from 'components/elements/Spinner'
@@ -27,25 +14,22 @@ import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import PdfViewer from 'components/elements/PdfViewer/PdfViewer'
 
-import Caption from 'components/patterns/Caption/Caption'
-import ChromeExtensionBanner, {
-  PDF_EXTENSION_URL
-} from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
+import { ToolHero } from 'components/patterns/Tools/marketing/hero'
+import ChromeExtensionBanner from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
+import { PDF_EXTENSION } from 'components/patterns/ExtensionStory/store-listings'
 import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
-import Tooltip from 'components/patterns/Tooltip/Tooltip'
 import ArrowLink from 'components/patterns/ArrowLink'
 
+import { ResultActions } from 'components/patterns/Tools/ResultActions'
 import NerdStatsOverlay, {
   NerdStatsToggle
 } from 'components/patterns/NerdStats/NerdStats'
 import { useClipboard } from 'components/hook/use-clipboard'
-import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { trackEvent } from 'helpers/gtag'
 
-import { PreviewEmptyState } from 'components/patterns/Tools/PreviewEmptyState'
 import { ScreenshotHistory } from 'components/patterns/Tools/history/ScreenshotHistory'
 import {
   PanelSection,
@@ -55,12 +39,14 @@ import {
 } from 'components/patterns/Tools/layout'
 import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
 import {
-  ActionButton,
+  PreviewEmptyScreen,
+  PreviewErrorState
+} from 'components/patterns/Tools/preview-display-states'
+import {
   SkeletonPulse,
   FadeIn,
-  ViewportCard,
-  downloadFile
-} from 'components/patterns/Tools/preview-display-states'
+  ViewportCard
+} from 'components/patterns/Tools/preview-primitives'
 import { SettingsSection } from 'components/patterns/Tools/settings'
 import { GeneratePanel } from 'components/patterns/Tools/capture/GeneratePanel'
 import { ToolSection } from 'components/patterns/Tools/capture/ToolSection'
@@ -281,19 +267,6 @@ const buildPdfFilename = sourceUrl => {
   }
 }
 
-const spinAnimation = keyframes`
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-`
-
-const SpinningLoader = styled(Loader)`
-  animation: ${spinAnimation} 1s linear infinite;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-`
-
 const OptionsPanel = props => {
   const { options, setOptions } = props
   const [showAdvanced, setShowAdvanced] = useState(false)
@@ -345,8 +318,6 @@ const PdfPreviewDisplay = ({
   onToggleNerdStats
 }) => {
   const [ClipboardComponent, toClipboard] = useClipboard()
-  const [copied, setCopied] = useState(false)
-  const [downloaded, setDownloaded] = useState(false)
   const scrollAreaRef = useRef(null)
   const pdfUrl = get(data, 'pdf.url')
 
@@ -414,24 +385,11 @@ const PdfPreviewDisplay = ({
         </Choose.When>
 
         <Choose.When condition={!!error}>
-          <FadeIn
-            key='error'
-            css={theme({
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              minHeight: ['380px', '380px', '520px'],
-              px: 4,
-              textAlign: 'center'
-            })}
-          >
-            <ToolError
-              error={error}
-              onRetry={onRetry}
-              source='website-to-pdf'
-            />
-          </FadeIn>
+          <PreviewErrorState
+            error={error}
+            onRetry={onRetry}
+            signupSource='website-to-pdf'
+          />
         </Choose.When>
 
         <Choose.When condition={!!pdfUrl}>
@@ -471,118 +429,31 @@ const PdfPreviewDisplay = ({
               />
             </Box>
 
-            <Flex
-              css={theme({
-                p: 3,
-                gap: 2,
-                borderTop: 1,
-                borderColor: 'black05',
-                bg: 'white',
-                flexWrap: 'wrap'
-              })}
+            <ResultActions
+              fileUrl={pdfUrl}
+              getFileName={() => buildPdfFilename(url)}
+              openLabel='Open PDF in new tab'
+              toClipboard={toClipboard}
+              onDownload={() => trackEvent('pdf download')}
+              onCopy={() => trackEvent('pdf copy url')}
             >
-              <ActionButton
-                role='button'
-                tabIndex={0}
-                onClick={e => {
-                  e.preventDefault()
-                  trackEvent('pdf download')
-                  downloadFile(pdfUrl, buildPdfFilename(url))
-                  setDownloaded(true)
-                  setTimeout(() => setDownloaded(false), 1500)
-                }}
-                css={theme({
-                  bg: 'black',
-                  color: 'white',
-                  _hover: { bg: 'black80' }
-                })}
-              >
-                {downloaded
-                  ? (
-                    <SpinningLoader size={15} />
-                    )
-                  : (
-                    <Download size={15} />
-                    )}
-                <Caps css={theme({ fontSize: 0 })}>
-                  {downloaded ? 'Saving' : 'Download'}
-                </Caps>
-              </ActionButton>
-
-              <ActionButton
-                as='button'
-                type='button'
-                onClick={() => {
-                  trackEvent('pdf copy url')
-                  toClipboard({
-                    copy: pdfUrl,
-                    text: Tooltip.TEXT.COPIED('URL')
-                  })
-                  setCopied(true)
-                  setTimeout(() => setCopied(false), 1500)
-                }}
-                css={theme({
-                  bg: 'white',
-                  color: 'black80',
-                  border: 1,
-                  borderColor: 'black10',
-                  width: '100%',
-                  _hover: { bg: 'gray1', borderColor: 'black20' }
-                })}
-              >
-                {copied ? <Check size={15} /> : <Clipboard size={15} />}
-                <Caps css={theme({ fontSize: 0 })}>
-                  {copied ? 'Copied' : 'Copy URL'}
-                </Caps>
-              </ActionButton>
-
-              <ActionButton
-                href={pdfUrl}
-                target='_blank'
-                rel='noopener noreferrer'
-                aria-label='Open PDF in new tab'
-                css={theme({
-                  bg: 'white',
-                  color: 'black80',
-                  border: 1,
-                  borderColor: 'black10',
-                  _hover: { bg: 'gray1', borderColor: 'black20' }
-                })}
-              >
-                <ExternalLink size={15} />
-                <Caps css={theme({ fontSize: 0 })}>Open</Caps>
-              </ActionButton>
-
               {nerdStats && (
                 <NerdStatsToggle
                   active={showNerdStats}
                   onClick={onToggleNerdStats}
                 />
               )}
-            </Flex>
+            </ResultActions>
           </FadeIn>
           <ClipboardComponent />
         </Choose.When>
 
         <Choose.Otherwise>
-          <FadeIn
-            key='empty'
-            css={theme({
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              minHeight: ['380px', '380px', '520px'],
-              px: 4,
-              textAlign: 'center'
-            })}
-          >
-            <PreviewEmptyState
-              icon={FileText}
-              text='Enter a URL and click Generate'
-              subtext='Your PDF will appear here'
-            />
-          </FadeIn>
+          <PreviewEmptyScreen
+            icon={FileText}
+            text='Enter a URL and click Generate'
+            subtext='Your PDF will appear here'
+          />
         </Choose.Otherwise>
       </Choose>
     </PreviewCanvas>
@@ -606,36 +477,10 @@ const PdfTool = () => {
 }
 
 const Hero = () => (
-  <Flex
-    as='section'
-    id='hero'
-    css={theme({
-      flexDirection: 'column',
-      alignItems: 'center',
-      pt: [1],
-      pb: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Heading
-      css={theme({
-        px: [3, 3],
-        maxWidth: layout.large
-      })}
-    >
-      Save HTML webpage as PDF
-    </Heading>
-    <Caption
-      forwardedAs='h2'
-      css={theme({
-        pt: [2, 2, 3, 3],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      Paste a URL and get the page as a PDF, rendered in a real browser. Free,
-      no login, on the same PDF API apps and AI agents call.
-    </Caption>
-  </Flex>
+  <ToolHero
+    title='Save HTML webpage as PDF'
+    caption='Paste a URL and get the page as a PDF, rendered in a real browser. Free, no login, on the same PDF API apps and AI agents call.'
+  />
 )
 
 const HowItWorks = () => (
@@ -863,7 +708,7 @@ const ProductInformation = () => (
           <>
             <div>
               Yes. The{' '}
-              <Link rel='nofollow' href={PDF_EXTENSION_URL}>
+              <Link rel='nofollow' href={PDF_EXTENSION.storeUrl}>
                 Microlink Website to PDF
               </Link>{' '}
               Chrome extension brings this converter into your browser&apos;s

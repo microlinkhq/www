@@ -47,7 +47,6 @@ import { ToolPlayground } from 'components/patterns/ToolPlayground'
 import { ProductFaq } from 'components/patterns/ProductStory/faq'
 import OpenSource, { getRepoStars } from 'components/patterns/OpenSource'
 import MicrolinkCard from 'components/patterns/Microlink/Microlink'
-import { TOOLS as TOOL_CATALOG } from 'components/patterns/Tools/toolCatalog'
 import {
   IframePreviewsShowcase,
   InteractiveExample
@@ -1331,16 +1330,10 @@ const TOP_FAQ_ITEMS = [
   }
 ]
 
-const PLAYGROUND_TOOL_PATHS = ['/tools/embed-url']
-const EMBEDDING_TOOLS =
-  TOOL_CATALOG.find(section => section.category === 'Embedding')?.tools ?? []
-const PLAYGROUND_TOOLS = PLAYGROUND_TOOL_PATHS.flatMap(path => {
-  const tool = EMBEDDING_TOOLS.find(tool => tool.href === path)
-  return tool ? [tool] : []
-})
+const PLAYGROUND_TOOL_HREFS = ['/tools/embed-url']
 
 const Playground = () => (
-  <ToolPlayground tools={PLAYGROUND_TOOLS} highlighted>
+  <ToolPlayground toolHrefs={PLAYGROUND_TOOL_HREFS} highlighted>
     Skip the setup. Our interactive embed url tool lets you test the embed API
     instantly. Paste any URL, configure options, and copy the ready to paste
     embed code.

@@ -24,6 +24,15 @@ import HtmlToImagePreview from 'components/patterns/Tools/HtmlToImagePreview'
 import TweetScreenshotPreview from 'components/patterns/Tools/TweetScreenshotPreview'
 import LinkedInPostInspectorPreview from 'components/patterns/Tools/LinkedInPostInspectorPreview'
 
+export function toolListItems () {
+  return TOOLS.flatMap(section => section.tools).map((tool, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    url: `https://microlink.io${tool.href}`,
+    name: tool.title
+  }))
+}
+
 export const TOOLS = [
   {
     category: 'Screenshots',
@@ -287,3 +296,7 @@ export const TOOLS = [
     ]
   }
 ]
+
+const ALL_TOOLS = TOOLS.flatMap(section => section.tools)
+
+export const findTool = href => ALL_TOOLS.find(tool => tool.href === href)

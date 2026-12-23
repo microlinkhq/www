@@ -5,7 +5,7 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import ArrowLink from 'components/patterns/ArrowLink'
 import Microlink from 'components/patterns/Microlink/Microlink'
-import { HERO_LAYOUT } from '../shared'
+import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
 import { ApiBar } from './api-bar'
 import { BrandRow } from './palette'
 import { SourcesRow } from './sources'
@@ -21,13 +21,11 @@ export const CapabilitiesPreview = ({
   currentUrl,
   currentData,
   palette,
-  logoUrl,
-  capCopied,
-  handleCapCopy
+  logoUrl
 }) => (
   <Flex
     css={theme({
-      width: ['100%', '100%', '100%', HERO_LAYOUT.mainWidth],
+      width: ['100%', '100%', '100%', STORY_LAYOUT.mainWidth],
       pt: [4, 4, 5, 0],
       flexDirection: 'column',
       justifyContent: 'center',
@@ -58,11 +56,7 @@ export const CapabilitiesPreview = ({
         )}
         <SourcesRow />
       </Box>
-      <ApiBar
-        currentUrl={currentUrl}
-        capCopied={capCopied}
-        handleCapCopy={handleCapCopy}
-      />
+      <ApiBar currentUrl={currentUrl} />
     </Box>
     <ArrowLink css={theme({ fontSize: [1, 1, 2, 2] })} href='/embed'>
       Drop-in link previews in one line of code

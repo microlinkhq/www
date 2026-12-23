@@ -1,24 +1,21 @@
-import { borders, colors, layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
+import { borders, colors, theme, SECTION_VERTICAL_SPACING } from 'theme'
 import React from 'react'
 import { Globe, Code, Clipboard } from 'lucide-react'
 
 import { CDN_EDGES } from 'helpers/cdn-edges'
 
-import Box from 'components/elements/Box'
-import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
-import Heading from 'components/elements/Heading'
 import { Link } from 'components/elements/Link'
 import Meta from 'components/elements/Meta/Meta'
 import Subhead from 'components/elements/Subhead'
 
+import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
+import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import ArrowLink from 'components/patterns/ArrowLink'
-import Caption from 'components/patterns/Caption/Caption'
 import Faq from 'components/patterns/Faq/Faq'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 
-import { SectionIcon } from 'components/patterns/Tools/marketing/cards'
 import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
 import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 
@@ -164,36 +161,10 @@ const USE_CASES = [
 ]
 
 const Hero = () => (
-  <Flex
-    as='section'
-    id='hero'
-    css={theme({
-      flexDirection: 'column',
-      alignItems: 'center',
-      pt: [1],
-      pb: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Heading
-      css={theme({
-        px: [3, 3],
-        maxWidth: layout.large
-      })}
-    >
-      Embed code generator
-    </Heading>
-    <Caption
-      forwardedAs='h2'
-      css={theme({
-        pt: [2, 2, 3, 3],
-        px: 3,
-        maxWidth: layout.large
-      })}
-    >
-      Turn any URL into an iframe embed or a custom preview card. Copy the HTML
-      and paste it anywhere.
-    </Caption>
-  </Flex>
+  <ToolHero
+    title='Embed code generator'
+    caption='Turn any URL into an iframe embed or a custom preview card. Copy the HTML and paste it anywhere.'
+  />
 )
 
 const Explanation = () => (
@@ -241,51 +212,13 @@ const Banner = () => (
 )
 
 const EmbedApiDocsCard = () => (
-  <Container
-    as='section'
-    id='api-docs'
-    css={theme({
-      alignItems: 'center',
-      maxWidth: [layout.normal, layout.normal, layout.large, layout.large],
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Box
-      css={theme({
-        width: '100%',
-        p: [3, 4],
-        borderRadius: 3,
-        textAlign: 'center'
-      })}
-    >
-      <Flex css={theme({ justifyContent: 'center', pb: 4 })}>
-        <SectionIcon icon={Code} />
-      </Flex>
-      <Subhead>Embed code generator API documentation</Subhead>
-      <Caption
-        css={theme({
-          pt: 3,
-          maxWidth: layout.normal,
-          mx: 'auto'
-        })}
-      >
-        Read the full embed guide: iframe parameter, custom HTML/CSS,
-        AI-generated previews, and the Microlink Embed SDK for React and vanilla
-        JS.
-      </Caption>
-      <Flex
-        css={theme({
-          pt: [3, 3, 4, 4],
-          justifyContent: 'center',
-          gap: 3,
-          flexWrap: 'wrap',
-          fontSize: [2, 2, 3, 3]
-        })}
-      >
-        <ArrowLink href='/docs/guides/embed'>Embed guide</ArrowLink>
-      </Flex>
-    </Box>
-  </Container>
+  <ApiDocsCard
+    title='Embed code generator API documentation'
+    description='Read the full embed guide: iframe parameter, custom HTML/CSS, AI-generated previews, and the Microlink Embed SDK for React and vanilla JS.'
+    guideHref='/docs/guides/embed'
+    linkLabel='Embed guide'
+    linkFontSize={[2, 2, 3, 3]}
+  />
 )
 
 const ProductInformation = () => (

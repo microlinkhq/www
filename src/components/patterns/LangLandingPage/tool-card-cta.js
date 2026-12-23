@@ -4,14 +4,12 @@ import { theme } from 'theme'
 import Box from 'components/elements/Box'
 
 import { FeaturedToolCard } from 'components/patterns/Tools/ToolCards'
-import { TOOLS as TOOL_CATALOG } from 'components/patterns/Tools/toolCatalog'
+import { findTool } from 'components/patterns/Tools/toolCatalog'
 
 import { SectionContainer, SectionHead } from './shared'
 
-const ALL_TOOLS = TOOL_CATALOG.flatMap(section => section.tools)
-
 export const ToolCardCta = ({ tool }) => {
-  const card = ALL_TOOLS.find(item => item.href === tool.cta.href)
+  const card = findTool(tool.cta.href)
   return (
     <SectionContainer id='playground'>
       <SectionHead title={tool.title} caption={tool.caption} />

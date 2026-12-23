@@ -2,14 +2,17 @@ import React from 'react'
 import { layout, theme } from 'theme'
 import Flex from 'components/elements/Flex'
 import LineBreak from 'components/elements/LineBreak'
-import { ACCENT, Caption, HERO_LAYOUT, Subhead } from '../shared'
+import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
+import Caption from 'components/patterns/Caption/Caption'
+import Subhead from 'components/elements/Subhead'
+import { ACCENT } from '../shared'
 import { CapabilityList } from './items'
 
 export const CapabilitiesIntro = () => (
   <Flex
     css={theme({
       flexDirection: 'column',
-      width: ['100%', '100%', '100%', HERO_LAYOUT.secondaryWidth],
+      width: ['100%', '100%', '100%', STORY_LAYOUT.secondaryWidth],
       justifyContent: 'center',
       alignItems: ['center', 'center', 'center', 'flex-start'],
       gap: [3, 3, 4, 4]

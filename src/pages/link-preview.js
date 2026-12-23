@@ -45,7 +45,6 @@ import Layout from 'components/patterns/Layout'
 import { ToolPlayground } from 'components/patterns/ToolPlayground'
 import { ProductFaq } from 'components/patterns/ProductStory/faq'
 import OpenSource, { getRepoStars } from 'components/patterns/OpenSource'
-import { TOOLS as TOOL_CATALOG } from 'components/patterns/Tools/toolCatalog'
 import { PREVIEW_VARIANTS } from 'components/pages/embed'
 import { CopyPastePreview } from 'components/pages/link-preview/copy-paste-preview'
 import { HERO_LAYOUT } from 'components/pages/link-preview/shared'
@@ -925,16 +924,10 @@ const REPOS = ['metascraper', 'browserless', 'sdk']
 
 // ─── Playground ───────────────────────────────────────────────────────────────
 
-const PLAYGROUND_TOOL_PATHS = ['/tools/embed-url']
-const EMBEDDING_TOOLS =
-  TOOL_CATALOG.find(section => section.category === 'Embedding')?.tools ?? []
-const PLAYGROUND_TOOLS = PLAYGROUND_TOOL_PATHS.flatMap(path => {
-  const tool = EMBEDDING_TOOLS.find(tool => tool.href === path)
-  return tool ? [tool] : []
-})
+const PLAYGROUND_TOOL_HREFS = ['/tools/embed-url']
 
 const Playground = () => (
-  <ToolPlayground tools={PLAYGROUND_TOOLS}>
+  <ToolPlayground toolHrefs={PLAYGROUND_TOOL_HREFS}>
     Skip the setup. Paste any URL and our interactive tool returns the link
     preview payload. Copy the JSON, copy individual fields, or prototype your
     own card.

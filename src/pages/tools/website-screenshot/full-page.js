@@ -22,13 +22,13 @@ import Meta from 'components/elements/Meta/Meta'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 
-import Caption from 'components/patterns/Caption/Caption'
+import { UseCases as MarketingUseCases } from 'components/patterns/Tools/marketing/use-cases'
 import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import {
-  SCREENSHOT_EXTENSION_URL,
   ScreenshotExtensionBanner,
   ScreenshotExtensionPitch
 } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
+import { SCREENSHOT_EXTENSION } from 'components/patterns/ExtensionStory/store-listings'
 import Faq from 'components/patterns/Faq/Faq'
 import toPlainText from 'components/patterns/Faq/to-plain-text'
 import Layout from 'components/patterns/Layout'
@@ -448,58 +448,11 @@ const USE_CASES = [
 ]
 
 const UseCases = () => (
-  <Container
-    as='section'
-    id='use-cases'
-    css={theme({
-      alignItems: 'center',
-      maxWidth: [layout.normal, layout.normal, layout.large, layout.large],
-      py: SECTION_VERTICAL_SPACING
-    })}
-  >
-    <Subhead variant='gradient'>
-      Who needs full page website screenshots?
-    </Subhead>
-    <Caption css={theme({ pt: [3, 3, 4, 4], maxWidth: layout.small })}>
-      From design reviews to automated testing, website screenshots power
-      workflows across every team.
-    </Caption>
-    <Box
-      css={theme({
-        display: 'grid',
-        gridTemplateColumns: ['1fr', '1fr', '1fr 1fr 1fr', '1fr 1fr 1fr'],
-        gap: 3,
-        pt: [4, 4, 5, 5],
-        width: '100%'
-      })}
-    >
-      {USE_CASES.map(({ title, content }) => (
-        <Box
-          key={title}
-          css={theme({
-            p: 4,
-            border: 1,
-            borderColor: 'black10',
-            borderRadius: 3,
-            bg: 'white'
-          })}
-        >
-          <Caps as='h3' css={theme({ fontWeight: 'bold', pb: 3, fontSize: 1 })}>
-            {title}
-          </Caps>
-          <Text
-            css={theme({
-              fontSize: 1,
-              color: 'black60',
-              lineHeight: 2
-            })}
-          >
-            {content}
-          </Text>
-        </Box>
-      ))}
-    </Box>
-  </Container>
+  <MarketingUseCases
+    title='Who needs full page website screenshots?'
+    caption='From design reviews to automated testing, website screenshots power workflows across every team.'
+    useCases={USE_CASES}
+  />
 )
 
 const FAQ_QUESTIONS = [
@@ -516,7 +469,7 @@ const FAQ_QUESTIONS = [
         </div>
         <div>
           Without DevTools, use the{' '}
-          <Link rel='nofollow' href={SCREENSHOT_EXTENSION_URL}>
+          <Link rel='nofollow' href={SCREENSHOT_EXTENSION.storeUrl}>
             Microlink screenshot extension for Chrome
           </Link>
           , or paste the URL in the tool above, which works in any browser.

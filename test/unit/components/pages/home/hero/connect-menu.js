@@ -1,7 +1,5 @@
-import fs from 'node:fs'
-import path from 'node:path'
-import React from 'react'
-import { describe, expect, test } from 'vitest'
+import React, { act } from 'react'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import {
   ClientRow,
@@ -32,7 +30,12 @@ import {
   MCP_SERVER_URL,
   SETUP_PROMPT
 } from '../../../../../../src/helpers/agent-setup'
+import { mountInFakeDom } from '../../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../../utils/render-markup'
+import { renderStyles } from '../../../../../utils/render-styles'
+import { styledTree } from '../../../../../utils/styled-tree'
+import { focusRing } from '../../../../../../src/components/elements/field-chrome'
+import { colors } from '../../../../../../src/theme'
 
 const clientOf = id => CONNECT_CLIENTS.find(client => client.id === id)
 const footerOf = id => CONNECT_FOOTERS.find(footer => footer.id === id)
@@ -166,15 +169,6 @@ describe('hero connect menu', () => {
     })
     expect(focusesPanel(true)).toBe(true)
     expect(focusesPanel(false)).toBe(false)
-    const menu = fs.readFileSync(
-      path.join(
-        process.cwd(),
-        'src/components/pages/home/hero/connect-menu.js'
-      ),
-      'utf8'
-    )
-    expect(menu).toContain('target: event.relatedTarget')
-    expect(menu).toContain("getAttribute('data-copy-fallback')")
   })
 
   test('opening the menu focuses the first client row, not a footer', () => {
@@ -207,21 +201,29 @@ describe('hero connect menu', () => {
     const img = { dataset: {} }
     hideFailedLogo({ currentTarget: img })
     expect(img.dataset.failed).toBe('true')
-    const chrome = fs.readFileSync(
-      path.join(
-        process.cwd(),
-        'src/components/pages/home/hero/connect-menu-chrome.js'
-      ),
-      'utf8'
+    const { css } = renderStyles(<ConnectMenu />)
+    expect(css).toMatch(/\[data-failed='true'\]\{visibility:hidden;\}/)
+  })
+
+  test('the trigger, the rows and the footers show a focus ring', () => {
+    const menu = styledTree(
+      <>
+        <ConnectMenu />
+        <MenuItems copied={null} copy={() => {}} />
+      </>
     )
-    expect(chrome).toContain("&[data-failed='true']")
-    expect(chrome).toContain('visibility: hidden')
-    expect(chrome).not.toContain('translateX(-50%)')
-    expect(chrome).not.toContain("[role='tablist']")
-    expect(chrome).not.toContain('& > * > *')
-    expect(
-      chrome.match(/box-shadow: \$\{focusRing\(colors\.link\)\}/g)
-    ).toHaveLength(3)
+    const controls = menu.all(
+      node =>
+        node.nodeName === 'BUTTON' ||
+        (node.nodeName === 'A' && node.attributes.href)
+    )
+    expect(controls).toHaveLength(
+      1 + CONNECT_CLIENTS.length + CONNECT_FOOTERS.length
+    )
+    const ring = `box-shadow:${focusRing(colors.link)}`
+    controls.forEach(node => {
+      expect(menu.styleOf(node, ':focus-visible')).toContain(ring)
+    })
   })
 
   test('renders a closed disclosure with the trigger logos', () => {
@@ -242,18 +244,6 @@ describe('hero connect menu', () => {
       }
     })
     expect(prevented).toBe(true)
-  })
-
-  test('a press inside the open menu keeps focus too, so an iPhone tap reaches the link before the menu closes', () => {
-    const menu = fs.readFileSync(
-      path.join(
-        process.cwd(),
-        'src/components/pages/home/hero/connect-menu.js'
-      ),
-      'utf8'
-    )
-    const popover = menu.match(/<Popover\s[^>]*>/)[0]
-    expect(popover).toContain('onMouseDown={keepFocus}')
   })
 
   test('clicking the trigger of an open menu closes it and returns focus to the trigger', () => {
@@ -391,4 +381,83 @@ describe('hero connect menu', () => {
       ).toEqual([0, 0])
     })
   })
+})
+
+describe('the open menu', () => {
+  let page
+
+  const trigger = () =>
+    page.all(node => node.attributes['aria-haspopup'] === 'dialog')[0]
+  const popover = () => page.all(node => node.attributes.role === 'dialog')[0]
+  const root = () => trigger().parentNode
+  const outside = { getAttribute: () => null }
+  const pointerDown = target => page.fireOnDocument('pointerdown', { target })
+  const pointerListeners = () =>
+    page.document.listeners.filter(([type]) => type === 'pointerdown')
+  const leaveTo = relatedTarget =>
+    act(async () => page.props(root()).onBlur({ relatedTarget }))
+  const firstRow = () => page.byLabel('Set up Microlink in Claude')
+
+  beforeEach(async () => {
+    page = await mountInFakeDom(<ConnectMenu />)
+    await page.click(trigger())
+  })
+
+  afterEach(async () => {
+    await page.unmount()
+    vi.unstubAllGlobals()
+  })
+
+  test('is one list with no tabs, and focuses its first client', () => {
+    expect(popover()).toBeDefined()
+    expect(page.all(node => node.attributes.role === 'tab')).toEqual([])
+    expect(page.document.activeElement).toBe(firstRow())
+  })
+
+  test('a press outside closes it and leaves the focus alone', async () => {
+    await pointerDown(outside)
+    expect(popover()).toBeUndefined()
+    expect(page.document.activeElement).not.toBe(trigger())
+  })
+
+  test('a press inside keeps it open', async () => {
+    await pointerDown(firstRow())
+    expect(popover()).toBeDefined()
+  })
+
+  test('stops listening for presses once it closes', async () => {
+    const whileOpen = pointerListeners().length
+    await page.click(trigger())
+    expect(popover()).toBeUndefined()
+    expect(pointerListeners()).toHaveLength(whileOpen - 1)
+  })
+
+  test('Escape closes it and returns the focus to the trigger', async () => {
+    await page.press(root(), 'Escape')
+    expect(popover()).toBeUndefined()
+    expect(page.document.activeElement).toBe(trigger())
+  })
+
+  test('moving the focus out closes it, moving it within does not', async () => {
+    await leaveTo(trigger())
+    expect(popover()).toBeDefined()
+    await leaveTo({
+      getAttribute: name => (name === 'data-copy-fallback' ? '' : null)
+    })
+    expect(popover()).toBeDefined()
+    await leaveTo(outside)
+    expect(popover()).toBeUndefined()
+  })
+
+  test.each([
+    ['the trigger', () => trigger()],
+    ['the menu', () => popover()]
+  ])(
+    'a press on %s keeps the focus, so an iPhone tap reaches the link before the menu closes',
+    (_, node) => {
+      const preventDefault = vi.fn()
+      page.props(node()).onMouseDown({ preventDefault })
+      expect(preventDefault).toHaveBeenCalled()
+    }
+  )
 })

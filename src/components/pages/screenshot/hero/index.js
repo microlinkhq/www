@@ -1,45 +1,23 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useMemo } from 'react'
 import { agentUrlPrompt } from 'helpers/agent-prompt'
-import { theme } from 'theme'
-import Box from 'components/elements/Box'
-import Flex from 'components/elements/Flex'
+import { mqlCode } from 'helpers/mql-code'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
-import { useSavedResult } from 'components/hook/use-saved-result'
-import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
-import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
-import { HERO_LAYOUT } from '../shared'
+import { HeroWindow } from 'components/patterns/BrowserHero/HeroWindow'
+import { DemoBox } from 'components/patterns/BrowserHero/DemoBox'
+import { HeroFrame } from 'components/patterns/BrowserHero/HeroFrame'
 import { HeroIntro } from './intro'
 import { Viewport } from './viewport'
-import { screenshotSnippets, useFetchScreenshot } from './use-fetch-screenshot'
+import { DEFAULT_HISTORY, FIRST_URL, useCapture } from '../use-capture'
 import { useOptionToggles } from 'components/hook/use-option-toggles'
 import { OptionToggles } from 'components/patterns/OptionToggles/OptionToggles'
-import { SCREENSHOT_TOGGLES, screenshotQuery } from './screenshot-options'
+import {
+  SCREENSHOT_TOGGLES,
+  screenshotParams,
+  screenshotQuery
+} from './screenshot-options'
 
-const FIRST_URL = 'https://apple.com'
-const FIRST_IMAGE_URL = 'https://cdn.microlink.io/www/apple.png'
-
-const DEFAULT_HISTORY = [
-  'https://apple.com',
-  'https://microlink.io',
-  'https://unavatar.io'
-]
-
-export const Hero = function Hero ({
-  onRequestTiming,
-  heroLayout = HERO_LAYOUT
-}) {
-  const [screenshotSrc, setScreenshotSrc] = useState(FIRST_IMAGE_URL)
-  const [imgKey, setImgKey] = useState(0)
-  const [imgVisible, setImgVisible] = useState(true)
-  const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState(null)
-  const [nerdStats, setNerdStats] = useState(null)
-  const [nerdResponse, setNerdResponse] = useState(null)
-  const abortRef = useRef(null)
-  const hasImageRef = useRef(false)
-  const awaitingSrcRef = useRef(null)
-
-  const { isSaved, setFromResult } = useSavedResult(setScreenshotSrc)
+export const Hero = function Hero ({ onRequestTiming }) {
+  const { hero, image, capture } = useCapture(onRequestTiming)
 
   const [options, handleToggle] = useOptionToggles({
     toggles: SCREENSHOT_TOGGLES,
@@ -48,32 +26,22 @@ export const Hero = function Hero ({
       fetchScreenshot(browser.currentUrl, { options: nextOptions })
   })
 
-  const fetchScreenshot = useFetchScreenshot({
-    onRequestTiming,
-    abortRef,
-    setIsLoading,
-    setError,
-    setNerdStats,
-    setNerdResponse,
-    setScreenshotSrc: setFromResult,
-    awaitingSrcRef,
-    setImgKey,
-    setImgVisible,
-    options
-  })
-
-  useEffect(() => () => abortRef.current?.abort(), [])
+  const fetchScreenshot = useCallback(
+    (url, { track, options: requestOptions = options } = {}) =>
+      capture(url, screenshotQuery(url, requestOptions), { track }),
+    [capture, options]
+  )
 
   const browser = useBrowserNavigation({
     firstUrl: FIRST_URL,
     defaultHistory: DEFAULT_HISTORY,
     load: fetchScreenshot,
-    hasNerdStats: Boolean(nerdStats),
-    detailsPending: isLoading
+    hasNerdStats: Boolean(hero.nerdStats?.stats),
+    detailsPending: hero.isLoading
   })
 
   const snippets = useMemo(
-    () => screenshotSnippets(browser.currentUrl, options),
+    () => mqlCode(browser.currentUrl, screenshotParams(options)),
     [browser.currentUrl, options]
   )
   const prompt = agentUrlPrompt('screenshot', browser.currentUrl)
@@ -83,86 +51,26 @@ export const Hero = function Hero ({
   )}`
 
   return (
-    <Flex
-      id='hero'
-      as='section'
-      css={theme({
-        flexDirection: 'column',
-        alignItems: 'center',
-        pt: [3, 3, 1, 0],
-        pb: [4, 4, 5, 5],
-        px: [2, 3, 4, 5]
-      })}
-    >
-      <Flex
-        css={theme({
-          width: '100%',
-          maxWidth: heroLayout.maxWidth,
-          mx: 'auto',
-          flexDirection: ['column', 'column', 'column', 'row'],
-          alignItems: ['center', 'center', 'center', 'stretch'],
-          gap: heroLayout.gap
-        })}
-      >
-        <HeroIntro heroLayout={heroLayout} />
-        <Flex
-          css={theme({
-            width: ['100%', '100%', '100%', heroLayout.mainWidth],
-            pt: [4, 4, 5, 0],
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: 'center'
-          })}
+    <HeroFrame intro={<HeroIntro />} demoMinWidth={null}>
+      <DemoBox inline>
+        <HeroWindow
+          browser={browser}
+          hero={hero}
+          apiUrl={apiUrl}
+          snippets={snippets}
+          prompt={prompt}
         >
-          <Box
-            css={theme({
-              display: 'inline-flex',
-              flexDirection: 'column',
-              maxWidth: ['100%', '95%', '85%', '100%'],
-              width: ['100%', '95%', '85%', '100%'],
-              position: 'relative'
-            })}
-          >
-            <BrowserWindow onClick={browser.handleWindowClick}>
-              <BrowserToolbar
-                {...browser.toolbar}
-                apiUrl={apiUrl}
-                content={{
-                  headers: nerdStats,
-                  snippets,
-                  prompt,
-                  response: nerdResponse
-                }}
-              />
-              <Viewport
-                imgKey={imgKey}
-                screenshotSrc={screenshotSrc}
-                imgVisible={imgVisible}
-                setImgVisible={setImgVisible}
-                isLoading={isLoading}
-                setIsLoading={setIsLoading}
-                hasImageRef={hasImageRef}
-                isFullPage={options.fullPage}
-                awaitingSrcRef={awaitingSrcRef}
-                isSaved={isSaved}
-                details={browser.details}
-                nerdStats={nerdStats}
-                snippets={snippets}
-                prompt={prompt}
-                nerdResponse={nerdResponse}
-                error={error}
-                setError={setError}
-              />
-            </BrowserWindow>
-            <OptionToggles
-              label='Screenshot options'
-              toggles={SCREENSHOT_TOGGLES}
-              values={options}
-              onToggle={handleToggle}
-            />
-          </Box>
-        </Flex>
-      </Flex>
-    </Flex>
+          {frame => (
+            <Viewport {...frame} {...image} isFullPage={options.fullPage} />
+          )}
+        </HeroWindow>
+        <OptionToggles
+          label='Screenshot options'
+          toggles={SCREENSHOT_TOGGLES}
+          values={options}
+          onToggle={handleToggle}
+        />
+      </DemoBox>
+    </HeroFrame>
   )
 }
