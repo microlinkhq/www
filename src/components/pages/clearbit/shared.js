@@ -11,6 +11,7 @@ import {
   KEYLESS_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
 import { ENTRY_VOLUME, RATE_USD, STARTING_PRICE_USD } from 'helpers/pro-plans'
+import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 
 export const CLEARBIT_SHUTDOWN_DATE = 'December 8, 2025'
 
@@ -57,10 +58,7 @@ export const HERO = {
 export const TIMINGS = {
   title: 'Send the URL',
   subtitle: 'Get the logo back',
-  stats: [
-    { healthcheckKey: 'meta', label: 'P95 cold response' },
-    { value: '99.9', unit: '%', label: 'SLA on paid plans' }
-  ]
+  stats: [{ healthcheckKey: 'meta', label: 'P95 cold response' }, SLA_STAT]
 }
 
 export const MIGRATION = {

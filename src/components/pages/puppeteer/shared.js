@@ -22,6 +22,7 @@ import {
   TOP_PRICE_USD,
   TOP_VOLUME
 } from 'helpers/pro-plans'
+import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 
 export const SOURCES = {
   installation: 'https://pptr.dev/guides/installation',
@@ -181,7 +182,7 @@ export const TIMINGS = {
   stats: [
     { healthcheckKey: 'screenshot', label: 'P95 screenshot' },
     { healthcheckKey: 'pdf', label: 'P95 PDF' },
-    { value: '99.9', unit: '%', label: 'SLA on paid plans' }
+    SLA_STAT
   ]
 }
 

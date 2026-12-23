@@ -17,7 +17,8 @@ import {
   STARTING_PRICE_USD,
   TOP_PLAN,
   TOP_PRICE_USD,
-  TOP_VOLUME
+  TOP_VOLUME,
+  UPTIME_SLA
 } from 'helpers/pro-plans'
 
 const SERPAPI_PRICING = 'https://serpapi.com/pricing'
@@ -222,7 +223,7 @@ export const COMPARISON = {
     {
       feature: 'Uptime SLA',
       href: '/pricing',
-      microlink: '99.9%',
+      microlink: `${UPTIME_SLA}%`,
       serpapi: '99.95%',
       note: 'SerpApi applies it to every plan, with service credits. Microlink applies 99.9% to every paid plan, with service credits on Enterprise.'
     },

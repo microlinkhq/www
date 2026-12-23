@@ -59,4 +59,11 @@ describe('UseCaseSwitcher', () => {
   test('tab text stays phrasing content inside the button', () => {
     tabsOf(html).forEach(([, inner]) => expect(inner).not.toMatch(/<div\b/))
   })
+
+  test('phones pick a use case from a labelled select', () => {
+    const [select] = html.match(/<select\b.*?<\/select>/)
+    expect(select).toContain('aria-label="Choose a use case"')
+    expect(select.match(/<option\b/g)).toHaveLength(PANELS.length)
+    expect(html).not.toContain('aria-live="polite"')
+  })
 })

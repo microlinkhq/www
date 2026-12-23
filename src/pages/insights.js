@@ -54,6 +54,7 @@ import { useHealthcheck } from 'components/hook/use-healthcheck'
 import { useQueryState } from 'components/hook/use-query-state'
 import { useWindowSize } from 'components/hook/use-window-size'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { UPTIME_SLA } from 'helpers/pro-plans'
 
 const FEATURES = [
   {
@@ -543,7 +544,7 @@ const Timings = () => {
       </Hide>
       <Stat
         size='large'
-        value='99.9'
+        value={UPTIME_SLA}
         unit='%'
         label={['SLA on', 'paid plans']}
       />

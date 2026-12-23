@@ -11,11 +11,20 @@ import {
   signupUrl,
   withEmailHandoff
 } from '../../../src/helpers/dashboard-url.js'
+import { ALTERNATIVES } from '../../../src/helpers/alternatives.js'
 
 const SIGNUP = 'https://dashboard.microlink.io/signup'
 const LOGIN = 'https://dashboard.microlink.io/login'
 
 const query = url => Object.fromEntries(new URL(url).searchParams)
+
+const COMPETITORS_WITHOUT_A_SINGLE_PRODUCT = [
+  'browserbase',
+  'playwright',
+  'puppeteer',
+  'scraperapi',
+  'scrapingbee'
+]
 
 describe('dashboard-url', () => {
   afterEach(() => vi.unstubAllGlobals())
@@ -67,6 +76,15 @@ describe('dashboard-url', () => {
       )
       expect(productFromPath('/use-cases/social-media/tiktok-scraper')).toBe(
         'metadata'
+      )
+    })
+
+    it('gives every competitor page a product unless it sells no single one', () => {
+      const withoutProduct = ALTERNATIVES.map(({ slug }) => slug).filter(
+        slug => !productFromPath(`/alternative/${slug}`)
+      )
+      expect(withoutProduct.sort()).toEqual(
+        COMPETITORS_WITHOUT_A_SINGLE_PRODUCT
       )
     })
 

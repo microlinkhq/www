@@ -11,10 +11,10 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
 import {
-  PROXY_LOCATION_COUNTRIES,
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
 } from 'helpers/screenshot-proxy'
+import { PROXY_LOCATION_COUNTRIES } from 'helpers/proxy-locations'
 import { benchmarkClaims } from 'components/patterns/SpeedSection/claims'
 import {
   formatPerThousand,
@@ -231,7 +231,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Proxy IP\u00a0geolocation',
-    note: 'Microlink proxy.location takes any of 181 ISO country codes on every API key, free included. ApiFlash sets the proxy country on\u00a0Enterprise.',
+    note: `Microlink proxy.location takes any of ${PROXY_LOCATION_COUNTRIES} ISO country codes on every API key, free included. ApiFlash sets the proxy country on\u00a0Enterprise.`,
     microlink: `${PROXY_LOCATION_COUNTRIES}\u00a0countries`,
     apiflash: ENTERPRISE_PLAN
   },

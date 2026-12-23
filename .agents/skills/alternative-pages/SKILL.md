@@ -15,7 +15,7 @@ To create a new page or rework one page's angle, use `.cursor/skills/alternative
 | --- | --- |
 | Page file (thin, imports only) | `src/pages/alternative/<slug>.js` |
 | Copy, data, constants | `src/components/pages/<slug>/shared.js` |
-| Hero | `src/components/pages/<slug>/hero.js`, or the shared `ProductStory/alternative-hero.js` |
+| Hero | `src/components/pages/<slug>/hero.js`, or the shared `ProductStory/alternative-hero.js`. A hero with its own demo wraps `ProductStory/alternative-demo-hero.js` and draws terminals and live links with `alternative-hero-demo.js` |
 | Extra sections (reference pages) | `src/components/pages/<slug>/*.js` (billing, credits, throughput, ownership, paths…) |
 | Shared sections | `src/components/patterns/ProductStory/`: `alternative-*.js`, `price-comparison.js`, `comparison.js`, `section.js`, `strengths.js`, `story-card.js` |
 | Speed section (7 benchmark pages) | `src/components/patterns/SpeedSection/` (`claims.js` holds the math) |
@@ -35,6 +35,8 @@ Microlink numbers come from helpers. If you find a Microlink price, quota or cou
 | Pro plans, price, requests, per-1,000 price | `src/helpers/pro-plans.js` (`PLANS`, `DEFAULT_PLAN`, `pricePerThousand`) |
 | Free plan quota, keyless quota, concurrency | `src/helpers/free-tier.js` |
 | Edge node count | `src/helpers/cdn-edges.js` (`CDN_EDGES`) |
+| Proxy country count | `src/helpers/proxy-locations.js` (`PROXY_LOCATION_COUNTRIES`) |
+| Uptime promise | `UPTIME_SLA` in `src/helpers/pro-plans.js`; stat tiles use `SLA_STAT` from `ProductStory/sla-stat.js`. A new competitor uptime figure goes in `COMPETITOR_CLAIMS` in `test/integration/uptime-sla.js` |
 | Benchmark ratios and durations | `benchmarkClaims` / `formatDuration` / `relativeSpeed` / `percentDifference` in `SpeedSection/claims.js` |
 
 Wording that must stay identical on every page: "No rate limit on paid plans"; a built-in rotating proxy on by default; free plan "5 requests/day, renews daily, no credit card" (from `FREE_PLAN_REQUESTS_PER_DAY`). Never claim volume discounts (only 10% annual), and never publish an enterprise price.

@@ -10,6 +10,7 @@ import { trimMs } from 'helpers/trim-ms'
 
 import { Stat } from './Stat'
 import Timings from './Timings'
+import { UPTIME_SLA } from 'helpers/pro-plans'
 
 export const LiveTimings = ({
   accent,
@@ -63,7 +64,7 @@ export const LiveTimings = ({
         timingUrl={timingUrl}
         timingHistory={timingHistory}
       />
-      <Stat value='99.9' unit='%' label='SLA on paid plans' />
+      <Stat value={UPTIME_SLA} unit='%' label='SLA on paid plans' />
     </Flex>
   )
 

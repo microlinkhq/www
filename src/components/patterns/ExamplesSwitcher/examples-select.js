@@ -49,11 +49,10 @@ const CARD_STYLE = theme({
   borderColor: 'secondary',
   borderRadius: 3,
   boxShadow: `inset 0 0 0 1px ${colors.secondary}`,
-  p: 3,
-  textAlign: 'left'
+  p: 3
 })
 
-const FIELD_STYLE = theme({ position: 'relative', mb: 1 })
+const DESCRIBED_CARD_STYLE = theme({ textAlign: 'left' })
 
 const CHEVRON_STYLE = theme({
   display: 'flex',
@@ -66,11 +65,22 @@ const CHEVRON_STYLE = theme({
   pointerEvents: 'none'
 })
 
-const ExamplesSelect = ({ panels, activeIndex, onSelect }) => (
-  <Box css={CARD_STYLE}>
-    <Box css={FIELD_STYLE}>
+const ExamplesSelect = ({
+  label,
+  panels,
+  activeIndex,
+  onSelect,
+  withDescription
+}) => (
+  <Box css={[CARD_STYLE, withDescription && DESCRIBED_CARD_STYLE]}>
+    <Box
+      css={theme({
+        position: 'relative',
+        mb: withDescription ? 1 : undefined
+      })}
+    >
       <Select
-        aria-label='Choose an example'
+        aria-label={label}
         value={activeIndex}
         onChange={event => onSelect(Number(event.target.value))}
       >
@@ -80,13 +90,15 @@ const ExamplesSelect = ({ panels, activeIndex, onSelect }) => (
           </option>
         ))}
       </Select>
-      <Flex aria-hidden css={CHEVRON_STYLE}>
+      <Flex aria-hidden='true' css={CHEVRON_STYLE}>
         <ChevronDown size={18} strokeWidth={2.25} />
       </Flex>
     </Box>
-    <Text aria-live='polite' css={EXAMPLE_DESCRIPTION_STYLE}>
-      {panels[activeIndex].description}
-    </Text>
+    {withDescription && (
+      <Text aria-live='polite' css={EXAMPLE_DESCRIPTION_STYLE}>
+        {panels[activeIndex].description}
+      </Text>
+    )}
   </Box>
 )
 

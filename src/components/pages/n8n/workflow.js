@@ -10,6 +10,7 @@ import ArrowLink from 'components/patterns/ArrowLink'
 import { SignupLink } from 'components/patterns/SignupLink'
 import { HOME_CONTENT_WIDTH } from 'helpers/content-width'
 
+import { FeatureItem } from 'components/pages/integrations/feature-item'
 import { Section, SectionHeader } from 'components/pages/integrations/section'
 import {
   ACCENT_CHIP,
@@ -20,68 +21,14 @@ import {
   WORKFLOW_SNIPPET
 } from 'components/pages/n8n/shared'
 
-import { space, theme } from 'theme'
+import { theme } from 'theme'
 
-const StepNumber = ({ children }) => (
-  <Flex
-    css={theme({
-      width: space[4],
-      height: space[4],
-      flexShrink: 0,
-      alignItems: 'center',
-      justifyContent: 'center',
-      bg: ACCENT_CHIP.bg,
-      border: 1,
-      borderColor: ACCENT_CHIP.border,
-      borderRadius: 3,
-      color: ACCENT_CHIP.icon,
-      fontFamily: 'mono',
-      fontSize: 0,
-      fontWeight: 'bold'
-    })}
-    aria-hidden='true'
-  >
-    {children}
-  </Flex>
-)
-
-const Step = ({ index, title, description }) => (
-  <Flex
-    as='li'
-    css={theme({
-      gap: 3,
-      alignItems: 'flex-start',
-      minWidth: 0
-    })}
-  >
-    <StepNumber>{index}</StepNumber>
-    <Box css={theme({ minWidth: 0 })}>
-      <Text
-        as='h3'
-        css={theme({
-          m: 0,
-          color: 'black',
-          fontSize: [1, 1, 2, 2],
-          fontWeight: 'bold',
-          lineHeight: 0
-        })}
-      >
-        {title}
-      </Text>
-      <Text
-        css={theme({
-          m: 0,
-          mt: 1,
-          color: 'black80',
-          fontSize: [0, 0, 1, 1],
-          lineHeight: 2
-        })}
-      >
-        {description}
-      </Text>
-    </Box>
-  </Flex>
-)
+const STEP_NUMBER_TEXT = {
+  color: ACCENT_CHIP.icon,
+  fontFamily: 'mono',
+  fontSize: 0,
+  fontWeight: 'bold'
+}
 
 const NodePanel = () => (
   <Box css={theme({ width: '100%', minWidth: 0 })}>
@@ -197,10 +144,14 @@ const Workflow = () => (
         })}
       >
         {INSTALL_STEPS.map(({ title, description }, index) => (
-          <Step
+          <FeatureItem
             key={title}
-            index={index + 1}
+            mark={index + 1}
+            markColors={ACCENT_CHIP}
+            markText={STEP_NUMBER_TEXT}
             title={title}
+            titleAs='h3'
+            titleLineHeight={0}
             description={description}
           />
         ))}

@@ -42,7 +42,7 @@ import { HERO_LAYOUT } from 'components/pages/link-preview/shared'
 import { useHealthcheck } from 'components/hook/use-healthcheck'
 
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { STARTING_PRICE_EUR } from 'helpers/pro-plans'
+import { STARTING_PRICE_EUR, UPTIME_SLA } from 'helpers/pro-plans'
 
 const ACCENT = '#3e55ff'
 
@@ -270,7 +270,7 @@ const Timings = () => {
       </Hide>
       <Stat
         size='medium'
-        value='99.9'
+        value={UPTIME_SLA}
         unit='%'
         label={['SLA on', 'paid plans']}
       />

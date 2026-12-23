@@ -5,6 +5,8 @@ const BASE_PLAN_PRICE = { EUR: 24, USD: 30 }
 
 const MONTH_DAYS = 28
 
+export const UPTIME_SLA = '99.9'
+
 const calculateMonthlyPrice = reqsPerDay => ({
   EUR: Math.round((reqsPerDay / 1000) * BASE_PLAN_PRICE.EUR),
   USD: Math.round((reqsPerDay / 1000) * BASE_PLAN_PRICE.USD)

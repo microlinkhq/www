@@ -3,7 +3,8 @@ import { describe, expect, test } from 'vitest'
 
 import { AlternativeSpeed } from '../../../../../src/components/patterns/ProductStory/alternative-speed'
 import SpeedSection from '../../../../../src/components/patterns/SpeedSection'
-import { renderMarkup } from '../../../../utils/render-markup'
+import { SCREENSHOT_API_BENCHMARK } from '../../../../../src/components/patterns/SpeedSection/screenshot-api-benchmark'
+import { renderMarkup, textOf } from '../../../../utils/render-markup'
 
 const benchmark = (timestamp, urls) => ({
   timestamp,
@@ -50,6 +51,24 @@ describe('AlternativeSpeed', () => {
     const html = note('2026-03', 7)
     expect(html).toContain('See the full benchmark')
     expect(html.match(/screenshot-benchmark/g)).toHaveLength(1)
+  })
+
+  test('describes the benchmark page run from its own data', () => {
+    const { timestamp, testUrls, results } = SCREENSHOT_API_BENCHMARK
+    const providers = Object.keys(results).length
+    const month = new Intl.DateTimeFormat('en-US', {
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC'
+    }).format(new Date(`${timestamp}-01`))
+    const text = html =>
+      textOf(html.replace(/&nbsp;|\u00a0/g, ' ')).replace(/\s+/g, ' ')
+    expect(text(note(timestamp, testUrls.length))).toContain(
+      `all ${providers} providers and ${testUrls.length} URLs`
+    )
+    expect(text(note('2026-01', testUrls.length))).toContain(
+      `the full ${month} run with ${providers} providers`
+    )
   })
 
   test('puts the footnote in the note only when asked', () => {

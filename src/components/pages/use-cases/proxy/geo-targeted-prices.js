@@ -1,3 +1,5 @@
+import { PROXY_LOCATION_COUNTRIES } from '../../../../helpers/proxy-locations'
+
 export const CONTENT = {
   slug: 'proxy/geo-targeted-prices',
   head: {
@@ -17,7 +19,7 @@ export const CONTENT = {
     paragraphs: [
       'A scraper running in one region sees one version of the store. The German shopper sees euros with VAT included, the US shopper sees dollars before tax, the UK page shows a promotion nobody else gets, and some products are simply not sold everywhere. Monitoring from a single exit gives you a clean, confident dataset of the wrong prices for every other market.',
       'Getting the other versions the hard way means an exit per market and a scraper that knows which to use. You buy country proxies, map each one to a job, keep a browser running for stores that render prices in JavaScript, and parse a different currency format per locale. When a number looks off, there is no quick way to tell whether the store changed its price or a proxy landed in the wrong country.',
-      'Microlink combines both halves in one request. [proxy.location](/docs/api/parameters/proxy/location) routes the call through an IP in the country you name, one of 181, and [data rules](/docs/api/parameters/data) read the price, currency and availability from the rendered page with a type that casts the price to a number. One request per country gives you one comparable row per market.'
+      `Microlink combines both halves in one request. [proxy.location](/docs/api/parameters/proxy/location) routes the call through an IP in the country you name, one of ${PROXY_LOCATION_COUNTRIES}, and [data rules](/docs/api/parameters/data) read the price, currency and availability from the rendered page with a type that casts the price to a number. One request per country gives you one comparable row per market.`
     ]
   },
   how: {
@@ -142,8 +144,7 @@ const rows = await Promise.all(
     },
     {
       question: 'How many countries can I monitor prices in?',
-      answer:
-        '181. proxy.location accepts any ISO 3166-1 alpha-2 code in the [supported list](/docs/api/parameters/proxy/location); unknown codes fail with EINVALQUERY rather than falling back to a default.'
+      answer: `${PROXY_LOCATION_COUNTRIES}. proxy.location accepts any ISO 3166-1 alpha-2 code in the [supported list](/docs/api/parameters/proxy/location); unknown codes fail with EINVALQUERY rather than falling back to a default.`
     },
     {
       question: 'Does each country count as a separate price request?',
@@ -160,7 +161,7 @@ const rows = await Promise.all(
   cta: {
     headlinePrefix: 'Ready to compare',
     headlineAccent: 'prices across markets',
-    body: 'One set of rules, one request per country, 181 markets available. Get your free API key and build the table.',
+    body: `One set of rules, one request per country, ${PROXY_LOCATION_COUNTRIES} markets available. Get your free API key and build the table.`,
     href: '/features/proxy',
     label: 'Compare prices by country'
   },

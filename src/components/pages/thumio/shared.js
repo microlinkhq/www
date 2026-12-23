@@ -9,10 +9,10 @@ import {
 import { formatNumber } from 'helpers/format-number'
 import { DEFAULT_PLAN } from 'helpers/pro-plans'
 import {
-  PROXY_LOCATION_COUNTRIES,
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
 } from 'helpers/screenshot-proxy'
+import { PROXY_LOCATION_COUNTRIES } from 'helpers/proxy-locations'
 import { benchmarkClaims } from 'components/patterns/SpeedSection/claims'
 import { formatPrice } from 'components/patterns/ProductStory/price-comparison'
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'

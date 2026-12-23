@@ -19,7 +19,7 @@ import {
   MICROLINK_PRICE_PER_1000,
   MICROLINK_VOLUME
 } from 'components/pages/link-preview/alternative'
-import { perThousand } from 'helpers/pro-plans'
+import { perThousand, UPTIME_SLA } from 'helpers/pro-plans'
 
 const CHECKED_AT = '2026-12-05'
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
@@ -231,7 +231,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Uptime\u00a0SLA',
-    microlink: '99.9% on paid\u00a0plans',
+    microlink: `${UPTIME_SLA}% on paid\u00a0plans`,
     renderkit: false
   },
   {

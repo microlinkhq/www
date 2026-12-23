@@ -1,4 +1,4 @@
-export const PROXY_LOCATION_COUNTRIES = 181
+import { PROXY_LOCATION_COUNTRIES } from './proxy-locations'
 
 export const SCREENSHOT_PROXY_FEATURE =
   'Managed proxy, opt\u2011in per\u00a0request'
