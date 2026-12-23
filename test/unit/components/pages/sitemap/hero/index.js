@@ -96,6 +96,16 @@ describe('sitemap hero', () => {
     delete globalThis.__query
   })
 
+  test('?state= shows its error on top of the results', async () => {
+    globalThis.__query.value = { state: 'ETIMEOUT' }
+    await mount()
+    expect(page.text()).toContain('Request timed out')
+    await submit('example.com')
+    await settle(0, 'resolve', FOUND)
+    expect(page.text()).toContain('Request timed out')
+    expect(page.text()).toContain(`Listed ${FOUND[0]}`)
+  })
+
   test('starts empty without a url in the query', async () => {
     await mount()
     expect(value()).toBe('')

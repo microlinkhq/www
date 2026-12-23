@@ -39,12 +39,7 @@ describe('tool error panel', () => {
     })
   })
 
-  test('sitemap and sharing debugger keep the forced error on top', () => {
-    const sitemap = read(
-      'src/components/pages/sitemap/hero/use-sitemap-state.js'
-    )
-    expect(sitemap).toContain('useForcedError(error)')
-    expect(sitemap).toContain('error: shownError')
+  test('the sharing debugger keeps the forced error on top', () => {
     const sharing = read('src/components/pages/sharing-debugger/hero/index.js')
     expect(sharing).toContain('useForcedError(null)')
     expect(sharing).toContain(
