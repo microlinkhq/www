@@ -1,3 +1,5 @@
+import { ENTRY_VOLUME, STARTING_PRICE_USD } from './pro-plans'
+
 export const ALTERNATIVE_GROUPS = [
   {
     id: 'browsers',
@@ -112,7 +114,7 @@ export const ALTERNATIVE_GROUPS = [
       {
         slug: 'screenshotlayer',
         name: 'Screenshotlayer',
-        summary: '46,000 requests for $49 against 30,000 snapshots for $59.99.'
+        summary: `${ENTRY_VOLUME} requests for ${STARTING_PRICE_USD} against 30,000 snapshots for $59.99.`
       },
       {
         slug: 'thumio',
@@ -123,7 +125,7 @@ export const ALTERNATIVE_GROUPS = [
       {
         slug: 'url2png',
         name: 'URL2PNG',
-        summary: '46,000 requests for $49 against 50,000 screenshots for $199.'
+        summary: `${ENTRY_VOLUME} requests for ${STARTING_PRICE_USD} against 50,000 screenshots for $199.`
       }
     ]
   },

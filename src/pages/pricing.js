@@ -15,7 +15,7 @@ import Flex from 'components/elements/Flex'
 import { Link } from 'components/elements/Link'
 import LineBreak from 'components/elements/LineBreak'
 import Meta from 'components/elements/Meta/Meta'
-import { PLANS, entryPlanFor } from 'helpers/pro-plans'
+import { DEFAULT_PLAN, PLANS, TOP_PLAN, entryPlanFor } from 'helpers/pro-plans'
 import { INDIA_REGION } from 'helpers/region'
 import Heading from 'components/elements/Heading'
 import Subhead from 'components/elements/Subhead'
@@ -272,7 +272,7 @@ const COMPARISON_ROWS = [
     label: 'Monthly quota',
     values: [
       'Daily only',
-      '46K – 420K req/month',
+      `${DEFAULT_PLAN.reqsPerMonthPretty} – ${TOP_PLAN.reqsPerMonthPretty} req/month`,
       'Aligned to your usage',
       'Custom'
     ]

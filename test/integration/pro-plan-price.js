@@ -176,11 +176,20 @@ describe('pro plan price', () => {
     ).toEqual(['a.js', 'a.jsx', 'a.md'])
   })
 
-  test('the guard sees the plan prices the copy states', () => {
-    const currencies = new Set(PLAN_CLAIMS.map(claim => claim.currency))
-    expect(PLAN_CLAIMS.length).toBeGreaterThan(40)
-    expect([...currencies].sort()).toEqual(['EUR', 'USD'])
-    expect(RATE_CLAIMS.length).toBeGreaterThan(10)
+  test('the guard reads the pages, the components and the docs', () => {
+    const files = SOURCES.map(({ file }) => file)
+    expect(files).toEqual(
+      expect.arrayContaining([
+        path.join('src', 'pages', 'pricing.js'),
+        path.join('src', 'components', 'pages', 'serpapi', 'shared.js'),
+        path.join('src', 'content', 'docs', 'api', 'basics', 'rate-limit.md')
+      ])
+    )
+  })
+
+  test('the rate limit doc starts at the volume of the entry plan', () => {
+    const { text } = SOURCES.find(({ file }) => file.endsWith('rate-limit.md'))
+    expect(text).toContain(`starting from ${DEFAULT_PLAN.reqsPerMonth} `)
   })
 
   test('copy quotes each plan at the price helpers/pro-plans gives it', () => {

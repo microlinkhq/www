@@ -51,6 +51,7 @@ import Layout from 'components/patterns/Layout'
 
 import { trackEvent } from 'helpers/gtag'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { ENTRY_VOLUME } from 'helpers/pro-plans'
 
 const EVENT_NAME = 'sharing debugger extension install'
 
@@ -335,8 +336,9 @@ const Pricing = () => (
         <Link href='/metadata#pricing'>
           Microlink Metadata API subscription
         </Link>{' '}
-        unlocks up to <b>46,000 checks per month</b>. Paste your API key in the
-        extension settings and it switches to your plan automatically.
+        unlocks up to <b>{`${ENTRY_VOLUME} checks per month`}</b>. Paste your
+        API key in the extension settings and it switches to your plan
+        automatically.
       </Text>
     </SectionInner>
   </Section>

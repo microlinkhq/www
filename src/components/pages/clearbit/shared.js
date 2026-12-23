@@ -9,6 +9,7 @@ import {
   FREE_PLAN_REQUESTS_PER_DAY,
   KEYLESS_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
+import { ENTRY_VOLUME, RATE_USD, STARTING_PRICE_USD } from 'helpers/pro-plans'
 
 const PAGE_URL = 'https://microlink.io/alternative/clearbit'
 
@@ -274,9 +275,9 @@ export const COMPARISON = {
     {
       feature: 'First paid plan',
       href: '/pricing',
-      microlink: '$49 for 46,000',
+      microlink: `${STARTING_PRICE_USD} for ${ENTRY_VOLUME}`,
       logodev: '$33 for 1,000,000',
-      note: 'Microlink bills one request per call at $1.07 per 1,000, and a cache hit is free. Logo.dev Startup is $33 a month for 1,000,000 logo CDN requests.'
+      note: `Microlink bills one request per call at ${RATE_USD} per 1,000, and a cache hit is free. Logo.dev Startup is $33 a month for 1,000,000 logo CDN requests.`
     }
   ],
   note: 'Last verified: November 2026. Check each product’s docs for the latest.'
@@ -326,8 +327,7 @@ export const HONESTY = {
     },
     {
       title: 'Millions of impressions a month',
-      description:
-        'Logo.dev Startup is $33 a month for 1,000,000 images, and Brandfetch publishes a fair use limit of 1,000,000 requests a month on its free plan, for logos hotlinked from an img tag. Microlink starts at $49 for 46,000 requests, priced for work that reads the page.'
+      description: `Logo.dev Startup is $33 a month for 1,000,000 images, and Brandfetch publishes a fair use limit of 1,000,000 requests a month on its free plan, for logos hotlinked from an img tag. Microlink starts at ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} requests, priced for work that reads the page.`
     }
   ]
 }

@@ -20,6 +20,7 @@ import {
 
 import { trackEvent } from 'helpers/gtag'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { ENTRY_VOLUME } from 'helpers/pro-plans'
 
 export const PDF_EXTENSION_URL =
   'https://chromewebstore.google.com/detail/microlink-website-to-pdf/ljffiabcijcclcicihhjmoibjjnlkdon'
@@ -105,7 +106,7 @@ const DEFAULT_PRICING_NOTE = (
     {KEYLESS_REQUESTS_PER_DAY} conversions/day included. Need serious volume?
     <br />
     <Link href='/pdf#pricing'>
-      Upgrade for up to 46,000 conversions per month
+      {`Upgrade for up to ${ENTRY_VOLUME} conversions per month`}
     </Link>
     .
   </>
@@ -346,7 +347,7 @@ const SCREENSHOT_PRICING_NOTE = (
     {KEYLESS_REQUESTS_PER_DAY} screenshots/day included. Need serious volume?
     <br />
     <Link href='/screenshot#pricing'>
-      Upgrade for up to 46,000 screenshots per month
+      {`Upgrade for up to ${ENTRY_VOLUME} screenshots per month`}
     </Link>
     .
   </>
@@ -395,7 +396,7 @@ const SHARING_DEBUGGER_PRICING_NOTE = (
     {KEYLESS_REQUESTS_PER_DAY} checks/day included. Need serious volume?
     <br />
     <Link href='/metadata#pricing'>
-      Upgrade for up to 46,000 checks per month
+      {`Upgrade for up to ${ENTRY_VOLUME} checks per month`}
     </Link>
     .
   </>

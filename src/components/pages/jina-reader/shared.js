@@ -9,6 +9,13 @@ import {
   FREE_PLAN_REQUESTS_PER_DAY,
   KEYLESS_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
+import {
+  ENTRY_VOLUME,
+  RATE_USD,
+  STARTING_PRICE_USD,
+  TOP_PRICE_USD,
+  TOP_VOLUME
+} from 'helpers/pro-plans'
 
 const PAGE_URL = 'https://microlink.io/alternative/jina-reader'
 
@@ -142,7 +149,7 @@ export const COMPARISON = {
       href: '/pricing',
       microlink: '1 request',
       jina: 'Output tokens',
-      note: 'Microlink is $1.07 per 1,000 requests on every self-serve Pro plan, from $49 for 46,000 to $450 for 420,000. Reader charges for the tokens in the response, so the same page costs more when it is longer, and its jina-ocr-v1 option costs 40× more tokens.'
+      note: `Microlink is ${RATE_USD} per 1,000 requests on every self-serve Pro plan, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} to ${TOP_PRICE_USD} for ${TOP_VOLUME}. Reader charges for the tokens in the response, so the same page costs more when it is longer, and its jina-ocr-v1 option costs 40× more tokens.`
     },
     {
       feature: 'Formats in one response',
@@ -337,13 +344,12 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink charge by tokens?',
-    text: 'No. Microlink bills one request per API call, at $1.07 per 1,000 requests on every self-serve Pro plan, from $49 for 46,000 to $450 for 420,000. A 200-word page and a 20,000-word page cost the same one request, and a cache hit costs nothing at all. Reader bills the tokens its response contains, so page length decides the invoice.',
+    text: `No. Microlink bills one request per API call, at ${RATE_USD} per 1,000 requests on every self-serve Pro plan, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} to ${TOP_PRICE_USD} for ${TOP_VOLUME}. A 200-word page and a 20,000-word page cost the same one request, and a cache hit costs nothing at all. Reader bills the tokens its response contains, so page length decides the invoice.`,
     answer: (
       <div>
-        No. Microlink bills one request per API call, at $1.07 per 1,000
-        requests on every self-serve <Link href='/pricing'>Pro plan</Link>, from
-        $49 for 46,000 to $450 for 420,000. A 200-word page and a 20,000-word
-        page cost the same one request, and a{' '}
+        {`No. Microlink bills one request per API call, at ${RATE_USD} per 1,000 requests on every self-serve `}
+        <Link href='/pricing'>Pro plan</Link>
+        {`, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} to ${TOP_PRICE_USD} for ${TOP_VOLUME}. A 200-word page and a 20,000-word page cost the same one request, and a`}{' '}
         <Link href='/features/ttl'>cache hit</Link> costs nothing at all. Reader
         bills the tokens its response contains, so page length decides the
         invoice.

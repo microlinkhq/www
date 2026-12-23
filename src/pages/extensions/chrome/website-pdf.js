@@ -44,6 +44,7 @@ import Layout from 'components/patterns/Layout'
 
 import { trackEvent } from 'helpers/gtag'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { ENTRY_VOLUME } from 'helpers/pro-plans'
 
 const EVENT_NAME = 'pdf extension install'
 
@@ -284,8 +285,9 @@ const Pricing = () => (
       <Text as='p'>
         Need serious volume? A{' '}
         <Link href='/pdf#pricing'>Microlink PDF API subscription</Link> unlocks
-        up to <b>46,000 conversions per month</b>. Paste your API key in the
-        extension settings and it switches to your plan automatically.
+        up to <b>{`${ENTRY_VOLUME} conversions per month`}</b>. Paste your API
+        key in the extension settings and it switches to your plan
+        automatically.
       </Text>
     </SectionInner>
   </Section>

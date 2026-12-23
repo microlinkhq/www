@@ -1,4 +1,5 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../helpers/free-tier'
+import { STARTING_PRICE_EUR } from '../../../helpers/pro-plans'
 
 const SITE_URL = 'https://microlink.io'
 
@@ -20,7 +21,7 @@ const OFFERS = {
   '@type': 'Offer',
   price: '0',
   priceCurrency: 'EUR',
-  description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day. Pro plans start at €39/month for production workloads.`,
+  description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day. Pro plans start at ${STARTING_PRICE_EUR}/month for production workloads.`,
   url: `${SITE_URL}/pricing`
 }
 

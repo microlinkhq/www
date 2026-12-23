@@ -44,6 +44,7 @@ import Layout from 'components/patterns/Layout'
 
 import { trackEvent } from 'helpers/gtag'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { ENTRY_VOLUME } from 'helpers/pro-plans'
 
 const EVENT_NAME = 'screenshot extension install'
 
@@ -295,8 +296,9 @@ const Pricing = () => (
         <Link href='/screenshot#pricing'>
           Microlink Screenshot API subscription
         </Link>{' '}
-        unlocks up to <b>46,000 screenshots per month</b>. Paste your API key in
-        the extension settings and it switches to your plan automatically.
+        unlocks up to <b>{`${ENTRY_VOLUME} screenshots per month`}</b>. Paste
+        your API key in the extension settings and it switches to your plan
+        automatically.
       </Text>
     </SectionInner>
   </Section>
