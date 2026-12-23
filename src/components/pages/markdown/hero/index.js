@@ -1,11 +1,11 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useMemo } from 'react'
 import { agentUrlPrompt } from 'helpers/agent-prompt'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
-import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
-import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
+import { HeroWindow } from 'components/patterns/BrowserHero/HeroWindow'
+import { useHeroState } from 'components/patterns/BrowserHero/use-hero-state'
 import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
 import { SAVED_EXAMPLE } from '../saved-example'
 import { HeroIntro } from './intro'
@@ -27,10 +27,8 @@ export const Hero = function Hero ({
   onRequestTiming,
   heroLayout = STORY_LAYOUT
 }) {
-  const [output, setOutput] = useState(SAVED_EXAMPLE)
-  const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState(null)
-  const abortRef = useRef(null)
+  const hero = useHeroState(SAVED_EXAMPLE)
+  const { result: output, isLoading, request } = hero
 
   const { displayedContent } = useStreamedContent(output.markdown)
 
@@ -43,14 +41,12 @@ export const Hero = function Hero ({
 
   const fetchMarkdown = useFetchMarkdown({
     onRequestTiming,
-    abortRef,
-    setIsLoading,
-    setError,
-    setOutput,
+    abortRef: request.abortRef,
+    setIsLoading: request.setIsLoading,
+    setError: request.setError,
+    setOutput: request.setResult,
     options
   })
-
-  useEffect(() => () => abortRef.current?.abort(), [])
 
   const browser = useBrowserNavigation({
     firstUrl: SAVED_EXAMPLE.url,
@@ -112,29 +108,17 @@ export const Hero = function Hero ({
               position: 'relative'
             })}
           >
-            <BrowserWindow onClick={browser.handleWindowClick}>
-              <BrowserToolbar
-                {...browser.toolbar}
-                apiUrl={apiUrl}
-                content={{
-                  headers: output.nerdStats,
-                  snippets,
-                  prompt,
-                  response: output.nerdResponse
-                }}
-              />
-              <Viewport
-                displayedContent={displayedContent}
-                isLoading={isLoading}
-                details={browser.details}
-                nerdStats={output.nerdStats}
-                snippets={snippets}
-                prompt={prompt}
-                nerdResponse={output.nerdResponse}
-                error={error}
-                setError={setError}
-              />
-            </BrowserWindow>
+            <HeroWindow
+              browser={browser}
+              hero={{ ...hero, nerdStats: output.nerdStats }}
+              apiUrl={apiUrl}
+              snippets={snippets}
+              prompt={prompt}
+            >
+              {frame => (
+                <Viewport {...frame} displayedContent={displayedContent} />
+              )}
+            </HeroWindow>
             <OptionToggles
               label='Markdown options'
               toggles={MARKDOWN_TOGGLES}

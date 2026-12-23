@@ -21,7 +21,6 @@ export const Viewport = ({
   nerdStats,
   snippets,
   prompt,
-  nerdResponse,
   error,
   setError
 }) => (
@@ -52,10 +51,10 @@ export const Viewport = ({
     )}
     <BrowserDetails
       {...details}
-      headers={nerdStats}
+      headers={nerdStats?.stats}
       snippets={snippets}
       prompt={prompt}
-      response={nerdResponse}
+      response={nerdStats?.response}
     />
     {error && (
       <ErrorInline role='alert' aria-label='Error'>

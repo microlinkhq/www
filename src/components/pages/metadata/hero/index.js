@@ -1,11 +1,11 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useMemo } from 'react'
 import { agentUrlPrompt } from 'helpers/agent-prompt'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import { useBrowserNavigation } from 'components/hook/use-browser-navigation'
-import { BrowserToolbar } from 'components/patterns/BrowserToolbar/BrowserToolbar'
-import { BrowserWindow } from 'components/patterns/BrowserToolbar/BrowserWindow'
+import { HeroWindow } from 'components/patterns/BrowserHero/HeroWindow'
+import { useHeroState } from 'components/patterns/BrowserHero/use-hero-state'
 import { STORY_LAYOUT } from 'components/patterns/ProductStory/shared'
 import { FIRST_URL } from '../shared'
 import { SAVED_METADATA } from 'helpers/saved-metadata'
@@ -28,11 +28,8 @@ export const Hero = function Hero ({
   onUrlChange,
   onDataChange
 }) {
-  const [metaData, setMetaData] = useState(SAVED_METADATA)
-  const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState(null)
-  const [nerdStats, setNerdStats] = useState(null)
-  const abortRef = useRef(null)
+  const hero = useHeroState(SAVED_METADATA)
+  const { result, isLoading, nerdStats, request } = hero
 
   const [options, handleToggle] = useOptionToggles({
     toggles: METADATA_TOGGLES,
@@ -42,18 +39,12 @@ export const Hero = function Hero ({
   })
 
   const fetchMetadata = useFetchMetadata({
+    ...request,
     onRequestTiming,
     onUrlChange,
     onDataChange,
-    abortRef,
-    setIsLoading,
-    setError,
-    setMetaData,
-    setNerdStats,
     options
   })
-
-  useEffect(() => () => abortRef.current?.abort(), [])
 
   const browser = useBrowserNavigation({
     firstUrl: SAVED_METADATA.url,
@@ -116,29 +107,21 @@ export const Hero = function Hero ({
               position: 'relative'
             })}
           >
-            <BrowserWindow onClick={browser.handleWindowClick}>
-              <BrowserToolbar
-                {...browser.toolbar}
-                apiUrl={apiUrl}
-                content={{
-                  headers: nerdStats?.stats,
-                  snippets,
-                  prompt,
-                  response: nerdStats?.response
-                }}
-              />
-              <Viewport
-                metaData={metaData}
-                isSaved={metaData === SAVED_METADATA}
-                isLoading={isLoading}
-                details={browser.details}
-                nerdStats={nerdStats}
-                snippets={snippets}
-                prompt={prompt}
-                error={error}
-                setError={setError}
-              />
-            </BrowserWindow>
+            <HeroWindow
+              browser={browser}
+              hero={hero}
+              apiUrl={apiUrl}
+              snippets={snippets}
+              prompt={prompt}
+            >
+              {frame => (
+                <Viewport
+                  {...frame}
+                  metaData={result}
+                  isSaved={result === SAVED_METADATA}
+                />
+              )}
+            </HeroWindow>
             <OptionToggles
               label='Metadata options'
               toggles={METADATA_TOGGLES}
