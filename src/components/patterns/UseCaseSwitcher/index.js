@@ -1,7 +1,6 @@
-import { colors, theme, touchTargets, transition } from 'theme'
+import { theme, transition } from 'theme'
 import React, { useState } from 'react'
 import styled, { css } from 'styled-components'
-import { ChevronDown } from 'lucide-react'
 
 import { useIsDesktop } from 'components/hook/use-is-desktop'
 import Box from 'components/elements/Box'
@@ -10,10 +9,8 @@ import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { SegmentedTabs } from 'components/elements/SegmentedControl/SegmentedControl'
 
-import {
-  EXAMPLE_TITLE_STYLE,
-  SECONDARY_FOCUS_RING
-} from 'components/patterns/ExamplesSwitcher/styles'
+import ExampleSelect from 'components/patterns/ExamplesSwitcher/examples-select'
+import { EXAMPLE_TITLE_STYLE } from 'components/patterns/ExamplesSwitcher/styles'
 
 const DESCRIPTION_LINES = 2
 
@@ -78,32 +75,6 @@ const PanelDescription = styled(Text)(
   `
 )
 
-const MobileSelect = styled.select(
-  EXAMPLE_TITLE_STYLE,
-  theme({
-    appearance: 'none',
-    cursor: 'pointer',
-    touchAction: 'manipulation',
-    width: '100%',
-    bg: 'pinkest',
-    color: 'black',
-    border: 0,
-    borderRadius: 0,
-    boxShadow: 'none',
-    minHeight: touchTargets.minHeight,
-    p: 0,
-    pr: 4,
-    m: 0
-  }),
-  css`
-    -webkit-tap-highlight-color: transparent;
-
-    &:focus-visible {
-      ${SECONDARY_FOCUS_RING}
-    }
-  `
-)
-
 const UseCaseSwitcher = ({
   baseId,
   panels,
@@ -133,47 +104,12 @@ const UseCaseSwitcher = ({
         gap: [3, 3, 4, 4]
       })}
     >
-      <Box
-        css={theme({
-          display: ['block', 'block', 'none', 'none'],
-          minWidth: 0,
-          bg: 'pinkest',
-          border: 1,
-          borderColor: 'secondary',
-          borderRadius: 3,
-          boxShadow: `inset 0 0 0 1px ${colors.secondary}`,
-          p: 3
-        })}
-      >
-        <Box css={theme({ position: 'relative' })}>
-          <MobileSelect
-            aria-label={selectLabel}
-            value={activeIndex}
-            onChange={event => setSelectedIndex(Number(event.target.value))}
-          >
-            {panels.map((panel, index) => (
-              <option key={panel.id} value={index}>
-                {panel.title}
-              </option>
-            ))}
-          </MobileSelect>
-          <Flex
-            aria-hidden='true'
-            css={theme({
-              display: 'flex',
-              position: 'absolute',
-              top: 0,
-              right: 0,
-              bottom: 0,
-              alignItems: 'center',
-              color: 'black',
-              pointerEvents: 'none'
-            })}
-          >
-            <ChevronDown size={18} strokeWidth={2.25} />
-          </Flex>
-        </Box>
-      </Box>
+      <ExampleSelect
+        label={selectLabel}
+        panels={panels}
+        activeIndex={activeIndex}
+        onSelect={setSelectedIndex}
+      />
 
       <Box
         css={theme({
