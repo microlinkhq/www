@@ -56,6 +56,13 @@ describe('vercel redirects', () => {
     })
   })
 
+  test.each([
+    ['/docs/sdk/getting-started/styling', '/link-preview'],
+    ['/docs/sdk/getting-started/styling.md', '/link-preview.md']
+  ])('%s redirects to %s', (source, destination) => {
+    expect(redirectFrom(source)).toMatchObject({ destination })
+  })
+
   test('/payment/update sends old links to billing without the card secret', () => {
     const billingUrl = 'https://dashboard.microlink.io/billing'
     const sources = ['/payment/update', '/payment/update.md']

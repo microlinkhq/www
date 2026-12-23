@@ -610,7 +610,7 @@
     },
     {
       "source": "/docs/sdk/getting-started/styling.md",
-      "destination": "/link-preview"
+      "destination": "/link-preview.md"
     },
     {
       "source": "/docs/sdk/integrations/:path*",
