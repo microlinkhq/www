@@ -13,6 +13,9 @@ import { HeroIntro as ScreenshotIntro } from '../../../../src/components/pages/s
 import ScreenshotDemo from '../../../../src/components/pages/screenshot/lang/screenshot-demo'
 import { headingsOf } from '../../../utils/headings'
 import { renderMarkup } from '../../../utils/render-markup'
+import { stylesIn } from '../../../utils/style-of'
+import { STORY_LAYOUT } from '../../../../src/components/patterns/ProductStory/shared'
+import theme from '../../../../src/theme'
 
 vi.mock('components/elements/Box', async () => {
   const { styleOf } = await import('../../../utils/style-of')
@@ -37,15 +40,14 @@ vi.mock('components/patterns/SignupLink', () => ({
   SignupLink: () => <i data-signup />
 }))
 
-const stylesOf = (markup, attribute) =>
-  Array.from(
-    markup.matchAll(new RegExp(`${attribute}="([^"]*)"`, 'g')),
-    ([, style]) => JSON.parse(style.replaceAll('&quot;', '"'))
-  )
-
 const demoBoxOf = Demo =>
-  stylesOf(renderMarkup(<Demo />), 'data-box').find(
-    ({ position, width }) => position === 'relative' && width
+  stylesIn(renderMarkup(<Demo />), 'data-box')
+    .map(style => JSON.parse(style))
+    .find(({ position, width }) => position === 'relative' && width)
+
+const demoColumnOf = Hero =>
+  stylesIn(renderMarkup(<Hero />), 'data-flex').find(style =>
+    style.includes(`"width":"${STORY_LAYOUT.mainWidth}"`)
   )
 
 describe('product hero layout', () => {
@@ -65,6 +67,20 @@ describe('product hero layout', () => {
   ])('a long URL cannot widen the %s', (_, Demo) => {
     expect(demoBoxOf(Demo).display).toBe('flex')
     expect(demoBoxOf(Demo).minWidth).toBeDefined()
+  })
+
+  test.each([
+    ['markdown', MarkdownHero],
+    ['metadata', MetadataHero],
+    ['pdf', PdfHero]
+  ])('a long URL cannot widen the column of the %s hero', (_, Hero) => {
+    expect(demoColumnOf(Hero)).toContain(`"minWidth":"${theme.sizes[0]}"`)
+  })
+
+  test('the screenshot column keeps the default minimum width', () => {
+    const column = demoColumnOf(ScreenshotHero)
+    expect(column).toBeDefined()
+    expect(column).not.toContain('minWidth')
   })
 
   test.each([

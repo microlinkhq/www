@@ -6,3 +6,9 @@ const resolve = css => {
 }
 
 export const styleOf = css => JSON.stringify(resolve(css))
+
+export const stylesIn = (markup, attribute) =>
+  Array.from(
+    markup.matchAll(new RegExp(`${attribute}="([^"]*)"`, 'g')),
+    ([, style]) => style.replaceAll('&quot;', '"')
+  )

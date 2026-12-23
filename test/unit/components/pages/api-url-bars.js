@@ -39,6 +39,7 @@ const API = 'https://api.microlink.io'
 const BARS = [
   {
     name: 'screenshot',
+    wraps: true,
     element: <ScreenshotCapabilities />,
     shown: `${API}?screenshot&url=https://ft.com&adblock=true`,
     copied: `${API}?screenshot&url=https://ft.com&adblock=true`,
@@ -46,6 +47,7 @@ const BARS = [
   },
   {
     name: 'adblock',
+    wraps: true,
     element: <AdblockCompare />,
     shown: `${API}?screenshot&url=https://ft.com&adblock=true`,
     copied: `${API}?screenshot&url=https://ft.com&adblock=true`,
@@ -105,14 +107,13 @@ describe('API URL bars', () => {
 
   test.each(BARS)(
     '$name lays its URL out to fit its column',
-    async ({ name, element }) => {
+    async ({ element, wraps }) => {
       page = await mountInFakeDom(element)
       const [url] = page.all(
         node =>
           node.attributes['data-style'] && node.textContent.startsWith(API)
       )
       const style = JSON.parse(url.attributes['data-style'])
-      const wraps = ['screenshot', 'adblock'].includes(name)
 
       expect(style.wordBreak).toBe(wraps ? 'break-all' : undefined)
       expect(style.textOverflow).toBe(wraps ? undefined : 'ellipsis')

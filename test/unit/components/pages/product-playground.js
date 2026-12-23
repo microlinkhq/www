@@ -4,6 +4,7 @@ import { describe, expect, test, vi } from 'vitest'
 import { ToolPlayground } from '../../../../src/components/patterns/ToolPlayground'
 import { renderMarkup, textOf } from '../../../utils/render-markup'
 import { renderStyles } from '../../../utils/render-styles'
+import { stylesIn } from '../../../utils/style-of'
 import theme from '../../../../src/theme'
 
 vi.mock('components/elements/Box', async () => {
@@ -55,11 +56,6 @@ describe('product playground', () => {
     }
   )
 
-  const stylesIn = (html, attribute) =>
-    Array.from(
-      html.matchAll(new RegExp(`${attribute}="([^"]*)"`, 'g')),
-      ([, style]) => style.replaceAll('&quot;', '"')
-    )
   const columnOf = html =>
     stylesIn(html, 'data-box').find(style => style.includes('"flex"'))
 
