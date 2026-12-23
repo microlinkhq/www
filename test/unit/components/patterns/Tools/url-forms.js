@@ -34,17 +34,17 @@ vi.mock('components/pages/sharing-debugger/metatags', () => ({
 }))
 
 const FORMS = [
-  [VideoDownloader, 'video-url', 'Video link', 'Find video', true],
-  [Tweet, 'post-url', 'Post link', 'Capture', true],
-  [LinkedIn, 'inspect-url', 'URL', 'Inspect', true],
-  [Sitemap, 'sitemap-url', 'Site URL', 'List URLs', false],
-  [DesignMd, 'design-md-url', 'Domain', 'Generate', false],
-  [SharingDebugger, 'sharing-debugger-url', 'URL', 'Preview', false]
+  [VideoDownloader, 'video-url', 'Video link', 'Find video'],
+  [Tweet, 'post-url', 'Post link', 'Capture'],
+  [LinkedIn, 'inspect-url', 'URL', 'Inspect'],
+  [Sitemap, 'sitemap-url', 'Site URL', 'List URLs'],
+  [DesignMd, 'design-md-url', 'Domain', 'Generate'],
+  [SharingDebugger, 'sharing-debugger-url', 'URL', 'Preview']
 ]
 
 const INVALID = 'not a url'
 
-describe.each(FORMS)('URL form %#', (Hero, id, label, action, announces) => {
+describe.each(FORMS)('URL form %#', (Hero, id, label, action) => {
   let page
 
   const mount = async () => {
@@ -57,7 +57,6 @@ describe.each(FORMS)('URL form %#', (Hero, id, label, action, announces) => {
   }
   const field = () => page.all(node => node.attributes.id === id)[0]
   const form = () => page.all(node => node.nodeName === 'FORM')[0]
-  const error = () => page.all(node => node.nodeName === 'P' && node.parentNode)
   const submit = async text => {
     await page.type(field(), text)
     await page.run(() =>
@@ -68,7 +67,11 @@ describe.each(FORMS)('URL form %#', (Hero, id, label, action, announces) => {
     )
   }
   const errorNode = () =>
-    error().find(node => /URL|link|domain|site|post/i.test(node.textContent))
+    page.all(
+      node =>
+        node.nodeName === 'P' &&
+        /URL|link|domain|site|post/i.test(node.textContent)
+    )[0]
 
   afterEach(async () => {
     await page.unmount()
@@ -113,16 +116,14 @@ describe.each(FORMS)('URL form %#', (Hero, id, label, action, announces) => {
     )
   })
 
-  test('shows its error on a bad URL', async () => {
+  test('announces its error on a bad URL', async () => {
     await mount()
     await submit(INVALID)
     expect(page.props(field())['aria-invalid']).toBe(true)
     const message = errorNode()
     expect(message.textContent).not.toBe('')
-    if (announces) {
-      expect(message.attributes.role).toBe('alert')
-      expect(message.attributes.id).toBe(`${id}-error`)
-      expect(page.props(field())['aria-describedby']).toBe(`${id}-error`)
-    }
+    expect(message.attributes.role).toBe('alert')
+    expect(message.attributes.id).toBe(`${id}-error`)
+    expect(page.props(field())['aria-describedby']).toBe(`${id}-error`)
   })
 })
