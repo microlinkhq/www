@@ -55,7 +55,7 @@ import { normalizeApiError } from 'helpers/api-error'
 
 import { HistoryScrollContainer } from 'components/patterns/Tools/history/ScreenshotHistory'
 import { MOBILE_BP } from 'components/patterns/Tools/layout'
-import { FadeIn } from 'components/patterns/Tools/preview-display-states'
+import { FadeIn } from 'components/patterns/Tools/preview-primitives'
 import { SettingCheckbox } from 'components/patterns/Tools/settings'
 import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
 import { UseCases } from 'components/patterns/Tools/marketing/use-cases'

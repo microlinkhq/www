@@ -7,7 +7,7 @@ import Flex from 'components/elements/Flex'
 import Spinner from 'components/elements/Spinner'
 import Text from 'components/elements/Text'
 
-import { FadeIn } from 'components/patterns/Tools/preview-display-states'
+import { FadeIn } from 'components/patterns/Tools/preview-primitives'
 
 import { formatHistoryUrl } from './format'
 

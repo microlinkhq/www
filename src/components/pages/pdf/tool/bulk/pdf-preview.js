@@ -6,7 +6,7 @@ import Box from 'components/elements/Box'
 import PdfViewer from 'components/elements/PdfViewer/PdfViewer'
 
 import { ResultActions } from 'components/patterns/Tools/ResultActions'
-import { FadeIn } from 'components/patterns/Tools/preview-display-states'
+import { FadeIn } from 'components/patterns/Tools/preview-primitives'
 
 export const PdfPreview = ({
   previewPdf,

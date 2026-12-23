@@ -39,12 +39,14 @@ import {
 } from 'components/patterns/Tools/layout'
 import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
 import {
-  SkeletonPulse,
-  FadeIn,
-  ViewportCard,
   PreviewEmptyScreen,
   PreviewErrorState
 } from 'components/patterns/Tools/preview-display-states'
+import {
+  SkeletonPulse,
+  FadeIn,
+  ViewportCard
+} from 'components/patterns/Tools/preview-primitives'
 import { SettingsSection } from 'components/patterns/Tools/settings'
 import { GeneratePanel } from 'components/patterns/Tools/capture/GeneratePanel'
 import { ToolSection } from 'components/patterns/Tools/capture/ToolSection'
