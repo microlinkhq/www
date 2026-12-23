@@ -11,6 +11,7 @@ import Spinner from 'components/elements/Spinner'
 import Text from 'components/elements/Text'
 
 import { ToolError } from 'components/patterns/ApiError/ToolError'
+import { PreviewEmptyState } from 'components/patterns/Tools/PreviewEmptyState'
 
 import { ResultActions } from 'components/patterns/Tools/ResultActions'
 
@@ -143,9 +144,8 @@ export const PreviewLoadingState = ({
   </FadeIn>
 )
 
-export const PreviewErrorState = ({ error, onRetry, signupSource }) => (
+const CenteredState = props => (
   <FadeIn
-    key='error'
     css={theme({
       display: 'flex',
       flexDirection: 'column',
@@ -155,9 +155,20 @@ export const PreviewErrorState = ({ error, onRetry, signupSource }) => (
       px: 4,
       textAlign: 'center'
     })}
-  >
+    {...props}
+  />
+)
+
+export const PreviewEmptyScreen = props => (
+  <CenteredState key='empty'>
+    <PreviewEmptyState {...props} />
+  </CenteredState>
+)
+
+export const PreviewErrorState = ({ error, onRetry, signupSource }) => (
+  <CenteredState key='error'>
     <ToolError error={error} onRetry={onRetry} source={signupSource} />
-  </FadeIn>
+  </CenteredState>
 )
 
 export const PreviewResultState = ({

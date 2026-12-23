@@ -29,11 +29,9 @@ import NerdStatsOverlay, {
   NerdStatsToggle
 } from 'components/patterns/NerdStats/NerdStats'
 import { useClipboard } from 'components/hook/use-clipboard'
-import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { trackEvent } from 'helpers/gtag'
 
-import { PreviewEmptyState } from 'components/patterns/Tools/PreviewEmptyState'
 import { ScreenshotHistory } from 'components/patterns/Tools/history/ScreenshotHistory'
 import {
   PanelSection,
@@ -45,7 +43,9 @@ import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
 import {
   SkeletonPulse,
   FadeIn,
-  ViewportCard
+  ViewportCard,
+  PreviewEmptyScreen,
+  PreviewErrorState
 } from 'components/patterns/Tools/preview-display-states'
 import { SettingsSection } from 'components/patterns/Tools/settings'
 import { GeneratePanel } from 'components/patterns/Tools/capture/GeneratePanel'
@@ -385,24 +385,11 @@ const PdfPreviewDisplay = ({
         </Choose.When>
 
         <Choose.When condition={!!error}>
-          <FadeIn
-            key='error'
-            css={theme({
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              minHeight: ['380px', '380px', '520px'],
-              px: 4,
-              textAlign: 'center'
-            })}
-          >
-            <ToolError
-              error={error}
-              onRetry={onRetry}
-              source='website-to-pdf'
-            />
-          </FadeIn>
+          <PreviewErrorState
+            error={error}
+            onRetry={onRetry}
+            signupSource='website-to-pdf'
+          />
         </Choose.When>
 
         <Choose.When condition={!!pdfUrl}>
@@ -462,24 +449,11 @@ const PdfPreviewDisplay = ({
         </Choose.When>
 
         <Choose.Otherwise>
-          <FadeIn
-            key='empty'
-            css={theme({
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              minHeight: ['380px', '380px', '520px'],
-              px: 4,
-              textAlign: 'center'
-            })}
-          >
-            <PreviewEmptyState
-              icon={FileText}
-              text='Enter a URL and click Generate'
-              subtext='Your PDF will appear here'
-            />
-          </FadeIn>
+          <PreviewEmptyScreen
+            icon={FileText}
+            text='Enter a URL and click Generate'
+            subtext='Your PDF will appear here'
+          />
         </Choose.Otherwise>
       </Choose>
     </PreviewCanvas>

@@ -1,5 +1,3 @@
-/* global ResizeObserver */
-
 import {
   borders,
   colors,
@@ -28,7 +26,6 @@ import Layout from 'components/patterns/Layout'
 
 import { useClipboard } from 'components/hook/use-clipboard'
 
-import { PreviewEmptyState } from 'components/patterns/Tools/PreviewEmptyState'
 import { ScreenshotHistory } from 'components/patterns/Tools/history/ScreenshotHistory'
 import {
   PanelSection,
@@ -40,7 +37,7 @@ import {
 } from 'components/patterns/Tools/layout'
 import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
 import {
-  FadeIn,
+  PreviewEmptyScreen,
   PreviewErrorState
 } from 'components/patterns/Tools/preview-display-states'
 import { GeneratePanel } from 'components/patterns/Tools/capture/GeneratePanel'
@@ -56,6 +53,7 @@ import {
 import { DEVICE_OPTIONS } from 'components/pages/screenshot/tool/viewport/devices'
 import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
 import { LoadingPreview } from 'components/pages/screenshot/tool/animated/loading-preview'
+import { usePreviewSize } from 'components/patterns/Tools/use-preview-size'
 import { ResultPreview } from 'components/pages/screenshot/tool/animated/result-preview'
 import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
 import { ApiBanner } from 'components/patterns/Tools/marketing/api-banner'
@@ -306,48 +304,22 @@ const PreviewDisplay = ({
   const [ClipboardComponent, toClipboard] = useClipboard()
   const [videoPainted, setVideoPainted] = useState(false)
   const prevVideoUrlRef = useRef(null)
-  const scrollAreaRef = useRef(null)
 
   const videoUrl = get(data, 'screenshot.animated.url')
   const previewImageUrl = get(data, 'screenshot.url')
 
-  useEffect(() => {
-    if (showNerdStats && scrollAreaRef.current) {
-      scrollAreaRef.current.scrollTop = 0
-    }
-  }, [showNerdStats])
-
-  const viewportCardRef = useRef(null)
-  const [actualWidth, setActualWidth] = useState(0)
-
-  useEffect(() => {
-    if (!viewportCardRef.current) return
-
-    const updateWidth = () => {
-      if (viewportCardRef.current) {
-        setActualWidth(viewportCardRef.current.offsetWidth - 32)
-      }
-    }
-
-    updateWidth()
-
-    const resizeObserver = new ResizeObserver(updateWidth)
-    resizeObserver.observe(viewportCardRef.current)
-
-    return () => resizeObserver.disconnect()
-  }, [])
-
-  const maxWidthScaled = (viewportWidth * 2) / 3
-  const maxWidth = maxWidthScaled > actualWidth ? actualWidth : maxWidthScaled
-
-  const fractionLost = (viewportWidth - maxWidth) / viewportWidth
-  const maxHeightScaled = viewportHeight - viewportHeight * fractionLost
-  const maxHeight =
-    maxHeightScaled > MAX_SCREENSHOT_PREVIEW_HEIGHT
-      ? MAX_SCREENSHOT_PREVIEW_HEIGHT
-      : maxHeightScaled
-
-  const containerHeight = maxHeight + 32
+  const {
+    viewportCardRef,
+    scrollAreaRef,
+    maxWidth,
+    maxHeight,
+    containerHeight
+  } = usePreviewSize({
+    viewportWidth,
+    viewportHeight,
+    maxPreviewHeight: MAX_SCREENSHOT_PREVIEW_HEIGHT,
+    showNerdStats
+  })
 
   const showSkeleton = isLoading || (!!videoUrl && !videoPainted)
 
@@ -406,24 +378,11 @@ const PreviewDisplay = ({
         </Choose.When>
 
         <Choose.Otherwise>
-          <FadeIn
-            key='empty'
-            css={theme({
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              minHeight: ['380px', '380px', '520px'],
-              px: 4,
-              textAlign: 'center'
-            })}
-          >
-            <PreviewEmptyState
-              icon={Film}
-              text='Enter a URL and click Generate'
-              subtext='Your animated screenshot will appear here'
-            />
-          </FadeIn>
+          <PreviewEmptyScreen
+            icon={Film}
+            text='Enter a URL and click Generate'
+            subtext='Your animated screenshot will appear here'
+          />
         </Choose.Otherwise>
       </Choose>
     </PreviewCanvas>
