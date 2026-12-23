@@ -14,6 +14,7 @@ import Layout from 'components/patterns/Layout'
 
 import { HowItWorks } from 'components/pages/screenshot/tool/how-it-works'
 import {
+  ToolApi,
   EmbedTool,
   FaqSection,
   WhyChoose,
@@ -21,7 +22,6 @@ import {
   faqStructured,
   embedRobots
 } from 'components/pages/embed-url'
-import { ToolApi } from 'components/patterns/Tools/ToolApi'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 const EXAMPLE_URL = 'https://www.tiktok.com/@zachking/video/6768504823336815877'

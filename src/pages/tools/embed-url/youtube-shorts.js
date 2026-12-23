@@ -1,11 +1,11 @@
 import React from 'react'
 import { Link } from 'components/elements/Link'
 import {
+  ToolApi,
   EmbedSnippets,
   ProviderSubtool,
   providerHead
 } from 'components/pages/embed-url'
-import { ToolApi } from 'components/patterns/Tools/ToolApi'
 
 const EXAMPLE_URL = 'https://www.youtube.com/shorts/_hFKxXG_SrY'
 
