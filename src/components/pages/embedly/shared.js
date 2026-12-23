@@ -436,7 +436,7 @@ export const META = {
 export const STRUCTURED = alternativeStructured({
   slug: 'embedly',
   name: 'Embedly Alternative with Lower Per-URL Pricing |\u00a0Microlink',
-  description: `Embedly’s API plan starts at $${COMPETITOR_PRICE}/month for ${EMBEDLY_VOLUME} Embed URLs, with ${EXTRACT_VOLUME_LABEL} Extract URLs and ${DISPLAY_VOLUME_LABEL} Display images bundled, and caps every plan at ${RATE_LIMIT_PER_SECOND} URLs/second. Microlink gives you ${MICROLINK_VOLUME} requests for $${MICROLINK_PLAN.price} across every endpoint, no rate limit on paid plans, plus a built-in built-in proxy on the same\u00a0plan.`,
+  description: `Embedly’s API plan starts at $${COMPETITOR_PRICE}/month for ${EMBEDLY_VOLUME} Embed URLs, with ${EXTRACT_VOLUME_LABEL} Extract URLs and ${DISPLAY_VOLUME_LABEL} Display images bundled, and caps every plan at ${RATE_LIMIT_PER_SECOND} URLs/second. Microlink gives you ${MICROLINK_VOLUME} requests for $${MICROLINK_PLAN.price} across every endpoint, no rate limit on paid plans, plus a built-in proxy on the same\u00a0plan.`,
   currency: 'EUR',
   faqItems: FAQ_ITEMS
 })

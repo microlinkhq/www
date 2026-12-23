@@ -10,6 +10,7 @@ import {
 import { sdkExample } from 'components/patterns/ExamplesSwitcher/sdk-example'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import {
+  DEFAULT_PLAN,
   ENTRY_VOLUME,
   PLANS,
   RATE_USD,
@@ -549,7 +550,7 @@ export const STRUCTURED = alternativeStructured({
       'serp api',
       'search api for ai agents'
     ],
-    price: '39'
+    price: String(DEFAULT_PLAN.monthlyPrice.EUR)
   },
   faqItems: FAQ_ITEMS,
   keepFaqSpacing: true

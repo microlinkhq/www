@@ -579,7 +579,7 @@ exports[`alternative page structured data > embedly 1`] = `
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Embedly Alternative with Lower Per-URL Pricing | Microlink",
-    "description": "Embedly’s API plan starts at $119/month for 10,000 Embed URLs, with 10,000 Extract URLs and 25,000 Display images bundled, and caps every plan at 50 URLs/second. Microlink gives you 46,000 requests for $49 across every endpoint, no rate limit on paid plans, plus a built-in built-in proxy on the same plan.",
+    "description": "Embedly’s API plan starts at $119/month for 10,000 Embed URLs, with 10,000 Extract URLs and 25,000 Display images bundled, and caps every plan at 50 URLs/second. Microlink gives you 46,000 requests for $49 across every endpoint, no rate limit on paid plans, plus a built-in proxy on the same plan.",
     "url": "https://microlink.io/alternative/embedly",
     "mainEntity": {
       "@type": "SoftwareApplication",

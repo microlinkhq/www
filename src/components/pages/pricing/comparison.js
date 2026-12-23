@@ -6,95 +6,12 @@ import Box from 'components/elements/Box'
 import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import LineBreak from 'components/elements/LineBreak'
-import { DEFAULT_PLAN, TOP_PLAN } from 'helpers/pro-plans'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import LucideIcon from 'components/icons/Lucide'
 import Caption from 'components/patterns/Caption/Caption'
 import { colors, layout, theme, shadows, SECTION_VERTICAL_SPACING } from 'theme'
-import {
-  FREE_PLAN_CONCURRENT_REQUESTS,
-  FREE_PLAN_REQUESTS_PER_DAY
-} from 'helpers/free-tier'
-import {
-  FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
-} from 'helpers/plan-timeouts'
-
-const PLAN_NAMES = ['Free', 'Pro', 'Business', 'Enterprise']
-
-const COMPARISON_ROWS = [
-  {
-    label: 'Daily quota',
-    values: [
-      `${FREE_PLAN_REQUESTS_PER_DAY} req/day`,
-      'Unlimited',
-      'Unlimited',
-      'Unlimited'
-    ]
-  },
-  {
-    label: 'Monthly quota',
-    values: [
-      'Daily only',
-      `${DEFAULT_PLAN.reqsPerMonthPretty} – ${TOP_PLAN.reqsPerMonthPretty} req/month`,
-      'Aligned to your usage',
-      'Custom'
-    ]
-  },
-  { label: 'Custom cache key', values: [true, true, true, true] },
-  { label: 'Configurable TTL', values: [true, true, true, true] },
-  { label: 'Custom HTTP headers', values: [true, true, true, true] },
-  { label: 'Automatic proxy resolution', values: [true, true, true, true] },
-  { label: 'Adblock & cookie banners', values: [true, true, true, true] },
-  {
-    label: 'Global CDN edge cache',
-    values: ['Shared', 'Shared', 'Shared', 'Dedicated']
-  },
-  {
-    label: 'Concurrency',
-    values: [String(FREE_PLAN_CONCURRENT_REQUESTS), '∞', '∞', '∞']
-  },
-  {
-    label: 'Request timeout',
-    values: [
-      `${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds`,
-      `${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds`,
-      `${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds`,
-      `${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds`
-    ]
-  },
-  { label: 'SLA', values: ['Best effort', '99.9%', '99.9%', '99.9%'] },
-  { label: 'Dedicated endpoint', values: [false, false, false, true] },
-  {
-    label: 'Payment method',
-    values: ['No card needed', 'Card', 'Card or invoice', 'Card or invoice']
-  },
-  { label: 'PO number on invoice', values: [false, false, true, true] },
-  {
-    label: 'Payment terms',
-    values: [false, 'Monthly, by card', 'Net 30', 'Net 30']
-  },
-  { label: 'Signed NDA, DPA & MSA', values: [false, false, true, true] },
-  { label: 'Vendor assessments', values: [false, false, true, true] },
-  {
-    label: 'Named contacts',
-    values: [false, false, 'Commercial & technical', 'Commercial & technical']
-  },
-  {
-    label: 'Support',
-    values: [
-      'Community',
-      'Priority email',
-      'Email, no ticket queue',
-      'Dedicated Slack channel'
-    ]
-  },
-  {
-    label: 'First response',
-    values: ['Community', 'Best effort', '1 business day', '12 hours']
-  }
-]
+import { COMPARISON_ROWS, PLAN_NAMES } from './comparison-rows'
 
 const ComparisonTable = styled(Box)`
   ${theme({ width: '100%', bg: 'white', borderRadius: 3, overflow: 'hidden' })}
@@ -205,12 +122,12 @@ const MobileComparisonStack = ({ plan, planIndex }) => (
         fontSize: 2,
         fontWeight: 'bold',
         bg: planIndex === 1 ? 'pink0' : 'white',
+        color: planIndex === 1 ? 'secondary' : 'black',
         px: 3,
         py: 3,
         borderBottom: 1,
         borderBottomColor: 'black10'
       })}
-      style={{ color: planIndex === 1 ? colors.secondary : colors.black }}
     >
       {plan}
     </Text>

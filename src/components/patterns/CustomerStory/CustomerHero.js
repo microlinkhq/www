@@ -29,9 +29,9 @@ export const CustomerHero = ({
             display: 'block',
             borderRadius: 2,
             width: '40px',
-            height: '40px'
+            height: '40px',
+            objectFit: 'cover'
           })}
-          style={{ objectFit: 'cover' }}
           decoding='async'
         />
         <Text
