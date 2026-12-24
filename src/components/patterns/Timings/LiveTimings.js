@@ -6,7 +6,7 @@ import Hide from 'components/elements/Hide'
 import Subhead from 'components/elements/Subhead'
 import { LiveTiming } from 'components/patterns/LiveTiming/LiveTiming'
 import { useHealthcheck } from 'components/hook/use-healthcheck'
-import { formatTimingStat } from 'helpers/trim-ms'
+import { formatTimingStat } from 'helpers/format-timing-stat'
 
 import { Stat } from './Stat'
 import Timings from './Timings'

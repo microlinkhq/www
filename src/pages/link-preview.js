@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import styled, { keyframes } from 'styled-components'
 
 import { SAVED_METADATA } from 'helpers/saved-metadata'
-import { formatTimingStat } from 'helpers/trim-ms'
+import { formatTimingStat } from 'helpers/format-timing-stat'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 
 import Box from 'components/elements/Box'

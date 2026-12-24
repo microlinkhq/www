@@ -87,16 +87,19 @@ describe('link-preview timings', () => {
   test.each([
     ['450ms', '145ms', '450 ms', '145 ms'],
     ['2.0s', '1.41s', '2.0 secs', '1.41 secs']
-  ])('shows p95 %s and average %s with their units', (p95, avg, a, b) => {
-    useHealthcheck.mockReturnValue({
-      meta: { p95_pretty: p95, avg_pretty: avg }
-    })
+  ])(
+    'shows p95 %s and average %s with their units',
+    (p95, avg, p95Text, averageText) => {
+      useHealthcheck.mockReturnValue({
+        meta: { p95_pretty: p95, avg_pretty: avg }
+      })
 
-    const text = textOf(renderMarkup(<LinkPreviewPage />))
+      const text = textOf(renderMarkup(<LinkPreviewPage />))
 
-    expect(text).toContain(`${a} P95 response time`)
-    expect(text).toContain(`${b} average response time`)
-  })
+      expect(text).toContain(`${p95Text} P95 response time`)
+      expect(text).toContain(`${averageText} average response time`)
+    }
+  )
 })
 
 describePreviewBrowserDemo({

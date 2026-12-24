@@ -5,7 +5,7 @@ import Flex from 'components/elements/Flex'
 import TimingsBand from 'components/patterns/Timings'
 import { Stat } from 'components/patterns/Timings/Stat'
 import { useHealthcheck } from 'components/hook/use-healthcheck'
-import { formatTimingStat } from 'helpers/trim-ms'
+import { formatTimingStat } from 'helpers/format-timing-stat'
 
 import { Subhead } from './shared'
 
