@@ -11,7 +11,7 @@ import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { headingsOf } from '../../../../utils/headings'
 import { renderMarkup, textOf } from '../../../../utils/render-markup'
 import { renderStyles, styleOf } from '../../../../utils/render-styles'
-import { colors } from '../../../../../src/theme'
+import { colors, fontWeights } from '../../../../../src/theme'
 
 vi.mock('components/patterns/Checkout', async importOriginal => {
   const { default: Checkout } = await importOriginal()
@@ -145,6 +145,18 @@ describe('the slider', () => {
     }
   )
 
+  test('keeps the plan a visitor picked when India is detected late', async () => {
+    const page = await mountPlans('USD')
+    const [slider] = page.all(node => node.attributes.type === 'range')
+
+    await page.type(slider, '2')
+    await page.rerender(withCurrency('USD', 'IN', <Plans />))
+
+    expect(slider.attributes['aria-valuetext']).toBe('25,000, Pro plan')
+    expect(page.text()).toContain('25,000 requests / month')
+    await page.unmount()
+  })
+
   test('spreads the labels evenly from one end of the track to the other', async () => {
     const page = await mountPlans('USD')
     const ticks = page.all(node => 'data-active' in node.attributes)
@@ -178,6 +190,30 @@ describe('the slider styles', () => {
       )
     }
   )
+
+  test('lifts the thumb on hover only where a pointer can hover', () => {
+    const hovering = css.slice(
+      css.indexOf('@media (hover: hover) and (pointer: fine)')
+    )
+    for (const thumb of ['-webkit-slider-thumb', '-moz-range-thumb']) {
+      const rule = new RegExp(`:hover::${thumb}\\{box-shadow:`, 'g')
+      expect(css.match(rule)).toHaveLength(1)
+      expect(hovering).toMatch(rule)
+    }
+  })
+
+  test('darkens and bolds the label of the current stop', () => {
+    const [tick] = html.match(/<span[^>]*data-active="true"[^>]*>/)
+    const names = tick
+      .match(/class="([^"]*)"/)[1]
+      .split(' ')
+      .join('|')
+    expect(css).toMatch(
+      new RegExp(
+        `\\.(${names})\\[data-active="true"\\]\\{color:${colors.black};font-weight:${fontWeights.bold}`
+      )
+    )
+  })
 
   test('keeps the tick labels readable on white', () => {
     const [tick] = html.match(/<span[^>]*data-active="false"[^>]*>/)
