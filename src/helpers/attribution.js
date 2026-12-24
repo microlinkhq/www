@@ -143,8 +143,18 @@ export const recordAttribution = ({
   )
 }
 
+const clearListeners = new Set()
+
+export const onAttributionCleared = listener => {
+  clearListeners.add(listener)
+  return () => {
+    clearListeners.delete(listener)
+  }
+}
+
 export const clearAttribution = ({ storage = getStorage() } = {}) => {
   try {
     if (storage) storage.removeItem(ATTRIBUTION_STORAGE_KEY)
   } catch {}
+  clearListeners.forEach(listener => listener())
 }
