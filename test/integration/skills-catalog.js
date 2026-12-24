@@ -1,5 +1,3 @@
-import fs from 'node:fs'
-import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
 import {
@@ -8,9 +6,6 @@ import {
   UNCATEGORIZED_CATEGORY
 } from '../../src/components/pages/skills/taxonomy.js'
 import { generatedList } from '../utils/generated-list'
-
-const SKILLS_PATH = path.join(process.cwd(), 'data/skills.json')
-const hasSkillsData = fs.existsSync(SKILLS_PATH)
 
 const categoryIds = SKILL_CATEGORIES.map(category => category.id)
 const SKILLS_SNAPSHOT = 'test/utils/fixtures/skill-slugs.json'
@@ -23,6 +18,7 @@ const {
   key: 'slug',
   snapshot: SKILLS_SNAPSHOT
 })
+const hasSkillsData = source !== SKILLS_SNAPSHOT
 
 describe('skills taxonomy is explicit', () => {
   test('every skill is assigned a category', () => {
