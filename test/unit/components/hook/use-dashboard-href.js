@@ -1,3 +1,4 @@
+import { ServerLocation } from '@gatsbyjs/reach-router'
 import React from 'react'
 import { afterEach, expect, test, vi } from 'vitest'
 
@@ -22,5 +23,23 @@ test('the href carries the current request volume from its first render', async 
   for (const [asked, linked] of seen) expect(linked).toBe(asked)
   const [link] = page.all(node => node.nodeName === 'A')
   expect(link.attributes.href).toContain('utm_source=news')
+  await page.unmount()
+})
+
+test('the query is read again after navigating to another page', async () => {
+  const Probe = () => <a href={useSignupHref()} />
+  const at = url => (
+    <ServerLocation url={url}>
+      <Probe />
+    </ServerLocation>
+  )
+  const location = { search: '?utm_source=news' }
+  const page = await mountInFakeDom(at('/pdf'), { window: { location } })
+
+  location.search = '?utm_source=ads'
+  await page.rerender(at('/screenshot'))
+
+  const [link] = page.all(node => node.nodeName === 'A')
+  expect(link.attributes.href).toContain('utm_source=ads')
   await page.unmount()
 })
