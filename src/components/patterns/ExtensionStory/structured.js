@@ -1,5 +1,5 @@
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { ORGANIZATION } from 'helpers/schema-org'
+import { OFFER_CURRENCY, ORGANIZATION } from 'helpers/schema-org'
 
 const SITE_URL = 'https://microlink.io'
 
@@ -19,14 +19,11 @@ export const extensionStructured = ({
   operatingSystem: 'Chrome',
   browserRequirements: 'Requires Google Chrome 114 or later',
   ...details,
-  provider: {
-    ...ORGANIZATION,
-    '@id': `${SITE_URL}/#organization`
-  },
+  provider: ORGANIZATION,
   offers: {
     '@type': 'Offer',
     price: '0',
-    priceCurrency: 'EUR',
+    priceCurrency: OFFER_CURRENCY,
     description: `Free to install. ${KEYLESS_REQUESTS_PER_DAY} ${unit} per day included, no account required`
   }
 })

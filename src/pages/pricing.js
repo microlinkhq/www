@@ -18,20 +18,21 @@ import BuildVsBuy from 'components/pages/pricing/build-vs-buy'
 import Testimonials from 'components/pages/pricing/testimonials'
 import Clients from 'components/pages/pricing/clients'
 import Cta from 'components/pages/pricing/cta'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 export const Head = () => {
   const paidOffers = PLANS.map(plan => ({
     '@type': 'Offer',
     sku: plan.id,
     name: `${plan.name} · ${plan.reqsPerMonth} requests / month`,
-    price: plan.monthlyPrice.EUR.toFixed(2),
-    priceCurrency: 'EUR',
+    price: plan.monthlyPrice[OFFER_CURRENCY].toFixed(2),
+    priceCurrency: OFFER_CURRENCY,
     availability: 'https://schema.org/InStock',
     url: 'https://microlink.io/pricing',
     priceSpecification: {
       '@type': 'UnitPriceSpecification',
-      price: plan.monthlyPrice.EUR.toFixed(2),
-      priceCurrency: 'EUR',
+      price: plan.monthlyPrice[OFFER_CURRENCY].toFixed(2),
+      priceCurrency: OFFER_CURRENCY,
       billingIncrement: 1,
       unitCode: 'MON',
       referenceQuantity: {
@@ -57,7 +58,7 @@ export const Head = () => {
         sku: 'free',
         name: `Free · ${FREE_PLAN_REQUESTS_PER_DAY} requests / day`,
         price: '0',
-        priceCurrency: 'EUR',
+        priceCurrency: OFFER_CURRENCY,
         availability: 'https://schema.org/InStock',
         url: 'https://microlink.io/pricing'
       },

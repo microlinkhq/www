@@ -2,10 +2,6 @@ import React from 'react'
 
 import { Link } from 'components/elements/Link'
 import { LONG_DOCUMENT_FAQ } from 'components/pages/pdf/long-document-faq'
-import {
-  FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
-} from 'helpers/plan-timeouts'
 import Text from 'components/elements/Text'
 import {
   GradientText,
@@ -15,6 +11,7 @@ import {
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import {
   FREE_PLAN_SCOPE,
+  PDF_TIME_BUDGET,
   OFFICE_FIDELITY,
   ENTRY_PDF_OFFER,
   PDF_HERO_EXAMPLES,
@@ -197,7 +194,7 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'Gotenberg wins on cost at scale, privacy, input formats, PDF post-processing, webhooks and openness.',
+    'Gotenberg wins on cost at scale, privacy, input formats, PDF post-processing and openness.',
   items: [
     {
       title: 'Very high volume on containers you already\u00a0run',
@@ -218,11 +215,6 @@ export const HONESTY = {
       title: 'Merge, split, encrypt, stamp and\u00a0sign',
       description:
         'PDF stages merge and split files, add passwords and stamps, produce PDF/A and PDF/UA, and sign documents. Microlink has none of\u00a0these.'
-    },
-    {
-      title: 'Webhooks',
-      description:
-        'Long jobs can report back to a webhook instead of holding the request\u00a0open.'
     },
     {
       title: 'Open source you can audit and\u00a0fork',
@@ -254,7 +246,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How many PDFs can one Gotenberg container convert at once?',
-    text: `${CHROMIUM_CONCURRENT_CONVERSIONS} Chromium conversions at a time, while LibreOffice converts one file at a time. Chromium restarts every ${CHROMIUM_RESTART_AFTER} conversions by default, and the API times out after ${COMPETITOR_TIMEOUT_SECONDS} seconds by default. More traffic means more containers to run and pay for. Microlink publishes no conversions-per-minute or concurrency figure, and each request has a ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second timeout on paid plans and ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan.`,
+    text: `${CHROMIUM_CONCURRENT_CONVERSIONS} Chromium conversions at a time, while LibreOffice converts one file at a time. Chromium restarts every ${CHROMIUM_RESTART_AFTER} conversions by default, and the API times out after ${COMPETITOR_TIMEOUT_SECONDS} seconds by default. More traffic means more containers to run and pay for. Microlink publishes no conversions-per-minute or concurrency figure. ${PDF_TIME_BUDGET}`,
     answer: (
       <>
         <div>
@@ -266,10 +258,8 @@ export const FAQ_ITEMS = [
         </div>
         <div>More traffic means more containers to run and pay&nbsp;for.</div>
         <div>
-          Microlink publishes no conversions-per-minute or concurrency figure,
-          and each request has a {PRO_PLAN_REQUEST_TIMEOUT_SECONDS}&nbsp;second
-          timeout on paid plans and {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds
-          on the free&nbsp;plan.
+          Microlink publishes no conversions-per-minute or concurrency figure.{' '}
+          {PDF_TIME_BUDGET}
         </div>
       </>
     )
@@ -325,12 +315,12 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink merge, split, encrypt or sign PDFs?',
-    text: 'No. Microlink has no merge, watermark, encryption, PDF/A or webhook options. Gotenberg covers all of them, plus split, PDF/UA and signing. If your pipeline post-processes every PDF, that is a real reason to stay.',
+    text: 'No. Microlink has no merge, watermark, encryption or PDF/A options. Gotenberg covers all of them, plus split, PDF/UA and signing. If your pipeline post-processes every PDF, that is a real reason to stay.',
     answer: (
       <>
         <div>
-          No. Microlink has no merge, watermark, encryption, PDF/A or
-          webhook&nbsp;options.
+          No. Microlink has no merge, watermark, encryption or
+          PDF/A&nbsp;options.
         </div>
         <div>
           Gotenberg covers all of them, plus split, PDF/UA and signing. If your
@@ -379,7 +369,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'gotenberg',
   name: `${META.title} |\u00a0Microlink`,
   description: META.description,
-  currency: 'USD',
   about: {
     '@type': 'Thing',
     name: 'Gotenberg',

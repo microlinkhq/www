@@ -543,7 +543,7 @@ const HONESTY_ITEMS = [
   },
   {
     title: 'Crawling, monitors, and batch\u00a0jobs',
-    description: `Multi\u2011page crawls, page and sitemap monitors with signed webhooks, and batch jobs up to ${MAX_BATCH_URLS_LABEL} URLs cover pipeline shapes Microlink does not. Microlink converts one URL per call and leaves the queue to\u00a0you.`
+    description: `Multi\u2011page crawls, page and sitemap monitors with signed webhooks, and batch jobs up to ${MAX_BATCH_URLS_LABEL} URLs cover pipeline shapes Microlink does not. Microlink runs one URL per call, in the background if you ask, and leaves the URL list to\u00a0you.`
   },
   {
     title: 'Cheaper per plain\u00a0page',
@@ -574,7 +574,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'context-dev',
   name: 'Context.dev Alternative: Brand & Web Data in One\u00a0Request',
   description: `Compare Microlink and Context.dev for brand and web data. Microlink returns metadata, logo, brand image, color palette, markdown, and screenshots from a single flat-priced request: no credit menu, a free plan of ${FREE_PLAN_REQUESTS_PER_DAY} requests/day that renews daily, and an MIT-licensed extraction\u00a0engine.`,
-  currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
 

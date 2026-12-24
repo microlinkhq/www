@@ -60,7 +60,7 @@ describe('pdf page FAQ', () => {
         answerTo('Do I need to manage my own Headless Chrome instances?')
       )
     ).toContain(
-      'a simple way to convert any public URL to PDF without maintaining Puppeteer or Playwright on your own servers.'
+      'It is a simple way to convert any public URL to PDF without maintaining Puppeteer or Playwright on your own servers.'
     )
   })
 

@@ -17,7 +17,7 @@ const OPTIONS = {
   waitForLoad: false
 }
 
-describe('PDF batch request options', () => {
+describe('PDF request options', () => {
   test('leaves out empty settings', () => {
     expect(getRequestOptions(OPTIONS)).toEqual({
       meta: false,
@@ -25,6 +25,7 @@ describe('PDF batch request options', () => {
       screenshot: true,
       adblock: true,
       force: false,
+      prerender: true,
       mediaType: 'screen'
     })
   })

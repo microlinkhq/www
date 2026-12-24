@@ -455,10 +455,11 @@ const PromptSection = () => {
   const [ClipboardComponent, toClipboard] = useClipboard()
   const [copied, markCopied] = useCopiedFlag()
   const handleCopy = () => {
-    if (!toClipboard({ copy: AI_PROMPT, text: 'Prompt copied to clipboard' })) {
-      return
-    }
-    markCopied()
+    toClipboard({
+      copy: AI_PROMPT,
+      text: 'Prompt copied to clipboard',
+      onSettled: markCopied
+    })
   }
 
   return (

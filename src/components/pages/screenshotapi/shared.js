@@ -542,7 +542,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'screenshotapi',
   name: 'ScreenshotAPI Alternative for Metadata, Previews, and More |\u00a0Microlink',
   description: `Compare Microlink and ScreenshotAPI when you want screenshots, PDFs, bulk capture, and scraping plus richer browser outputs. Microlink was ${SPEED.averageRatio}× faster on average in our benchmark and adds metadata extraction, link previews, and remote JS in one API.`,
-  currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
 

@@ -12,6 +12,7 @@ import {
 
 import { AgentInstructions } from './agent-instructions'
 import { ClientHero } from './client-hero'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 const pageUrl = client => `${SITE_ORIGIN}${client.path}`
 
@@ -29,7 +30,7 @@ const application = client => ({
   url: pageUrl(client),
   applicationCategory: 'DeveloperApplication',
   featureList: CAPABILITIES.map(({ name }) => name),
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: OFFER_CURRENCY },
   provider: { '@type': 'Organization', name: 'Microlink', url: SITE_ORIGIN }
 })
 

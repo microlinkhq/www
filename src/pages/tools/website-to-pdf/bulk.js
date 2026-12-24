@@ -21,6 +21,7 @@ import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import ChromeExtensionBanner from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import { PDF_EXTENSION } from 'components/patterns/ExtensionStory/store-listings'
 import Faq from 'components/patterns/Faq/Faq'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 
@@ -68,21 +69,20 @@ import { AdvancedOptions } from 'components/pages/pdf/tool/advanced-options'
 import { OptionsGroup } from 'components/pages/pdf/tool/options-group'
 import { PdfPreview } from 'components/pages/pdf/tool/bulk/pdf-preview'
 import { usePdfBatch } from 'components/pages/pdf/tool/bulk/use-pdf-batch'
-import { ExtensionPricing } from 'components/pages/pdf/tool/extension-pricing'
+import { EXTENSION_PRICING } from 'components/pages/pdf/tool/extension-pricing'
 import { PdfHowItWorks } from 'components/pages/pdf/tool/how-it-works'
 import { PageSetup } from 'components/pages/pdf/tool/page-setup'
 import { PDF_SETTINGS } from 'components/pages/pdf/tool/settings'
 import { SettingsCompareSlider } from 'components/pages/pdf/tool/settings-compare-slider'
 import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { DEFAULT_PLAN, ENTRY_VOLUME } from 'helpers/pro-plans'
 import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
 import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
 import {
   ApiBanner,
   ApiBannerImage
 } from 'components/patterns/Tools/marketing/api-banner'
-import { ORGANIZATION } from 'helpers/schema-org'
+import { OFFER_CURRENCY, ORGANIZATION } from 'helpers/schema-org'
 
 const FEATURES_LIST = [
   {
@@ -701,6 +701,166 @@ const USE_CASES = [
   }
 ]
 
+const FAQ_QUESTIONS = [
+  {
+    question: 'Is this bulk URL to PDF tool really free?',
+    answer: (
+      <>
+        <div>
+          Yes! You can{' '}
+          <b>bulk convert up to {KEYLESS_REQUESTS_PER_DAY}&nbsp;URLs to PDF</b>{' '}
+          per day for free, with no credit card or account required. Free PDFs
+          include every feature: paper format, margins, scaling, page ranges,
+          and landscape mode.
+        </div>
+        <div>
+          Automating <b>batch URL to PDF</b> in an app or an AI agent? Use the{' '}
+          <Link href='/pdf'>PDF API</Link> with a developer API key to generate
+          them from your code.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Can I bulk convert URLs to PDF from a Chrome extension?',
+    answer: (
+      <>
+        <div>
+          Yes. The{' '}
+          <Link rel='nofollow' href={PDF_EXTENSION.storeUrl}>
+            Microlink Website to PDF
+          </Link>{' '}
+          Chrome extension runs this bulk converter from your browser&apos;s
+          side panel and raises the batch size to <b>100 URLs</b>, with the same
+          PDF options and automatic ZIP download.
+        </div>
+        {EXTENSION_PRICING}
+      </>
+    )
+  },
+  {
+    question: 'How do I bulk download PDFs from a URL list online?',
+    answer: (
+      <>
+        <div>
+          Paste your <b>URL list</b> (up to 25 links, one per line or
+          comma-separated), choose your settings, and click <b>Generate PDFs</b>
+          . The tool <b>batch converts</b> every page and packages all documents
+          into a ZIP file that downloads automatically.
+        </div>
+        <div>
+          All results are saved to your browser's local storage for
+          24&nbsp;hours so you can re-download anytime. For a single URL, use
+          the <Link href='/tools/website-to-pdf'>webpage to PDF converter</Link>
+          .
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Can I set a page range when batch converting URLs to PDF?',
+    answer: (
+      <>
+        <div>
+          Yes. Under <b>Advanced</b> settings, set a <b>first page</b> and{' '}
+          <b>last page</b> to export only the pages you need from each URL.
+          Leave the fields empty to include all pages. The same page range
+          applies to every URL in the batch. Read the{' '}
+          <Link href='/docs/api/parameters/pdf/pageRanges'>
+            pageRanges reference
+          </Link>{' '}
+          for more details.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'What happens if some PDFs fail during bulk conversion?',
+    answer: (
+      <>
+        <div>
+          If a URL fails, the tool continues processing the remaining entries in
+          your list. At the end you'll see a summary of which succeeded and
+          which failed, along with the reason. Successful PDFs are automatically
+          selected so you can <b>bulk download</b> just the working ones as a
+          ZIP. Check the{' '}
+          <Link href='/docs/guides/pdf/troubleshooting'>
+            troubleshooting guide
+          </Link>{' '}
+          for common failure causes.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Can I automate batch URL to PDF conversion with an API?',
+    answer: (
+      <>
+        <div>
+          Absolutely. This tool is built on the{' '}
+          <Link href='/pdf'>Microlink PDF API</Link>, which provides a simple
+          REST endpoint. Send a URL, get back a PDF. Integrate with any language
+          (Node.js, Python, Ruby, Go) or plain cURL.
+        </div>
+        <div>
+          For Node.js, use the{' '}
+          <Link href='/integrations/sdk'>Microlink SDK</Link>. Loop over your
+          URL list, call the API for each, and you have a fully automated{' '}
+          <b>batch PDF pipeline</b>.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'How does caching work for bulk downloads?',
+    answer: (
+      <>
+        <div>
+          PDFs are cached on our global CDN ({CDN_EDGES} edge locations) by
+          default. Cached responses are served instantly and{' '}
+          <b>don't count against your daily limit</b>. Cache lasts for
+          24&nbsp;hours. Re-run the same URL list and cached entries resolve
+          immediately. Read the{' '}
+          <Link href='/docs/guides/pdf/caching-and-performance'>
+            caching &amp; performance guide
+          </Link>{' '}
+          for fine-grained control.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'What is the difference between the single and bulk PDF tool?',
+    answer: (
+      <>
+        <div>
+          The <Link href='/tools/website-to-pdf'>single tool</Link> converts one
+          webpage at a time and lets you preview the PDF inline. This{' '}
+          <b>bulk tool</b> accepts up to 25&nbsp;URLs, converts them all
+          sequentially, and packages everything into a ZIP download.
+        </div>
+        <div>
+          Both tools share the same settings (paper format, orientation,
+          margins, scale, page ranges, and PDF&nbsp;appearance) and are powered
+          by the same <Link href='/pdf'>Microlink PDF API</Link>.
+        </div>
+      </>
+    )
+  }
+]
+
+const CONTACT_QUESTION = {
+  question: 'Any question or issue?',
+  answer: (
+    <>
+      <span>
+        We're always available at:{' '}
+        <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>
+      </span>
+    </>
+  )
+}
+
 const ProductInformation = () => (
   <Faq
     css={theme({
@@ -710,169 +870,7 @@ const ProductInformation = () => (
       borderTop: `${borders[1]} ${colors.pinkest}`,
       borderBottom: `${borders[1]} ${colors.pinkest}`
     })}
-    questions={[
-      {
-        question: 'Is this bulk URL to PDF tool really free?',
-        answer: (
-          <>
-            <div>
-              Yes! You can{' '}
-              <b>
-                bulk convert up to {KEYLESS_REQUESTS_PER_DAY}&nbsp;URLs to PDF
-              </b>{' '}
-              per day for free, with no credit card or account required. Free
-              PDFs include every feature: paper format, margins, scaling, page
-              ranges, and landscape mode.
-            </div>
-            <div>
-              Automating <b>batch URL to PDF</b> in an app or an AI agent? Use
-              the <Link href='/pdf'>PDF API</Link> with a developer API key to
-              generate them from your code.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Can I bulk convert URLs to PDF from a Chrome extension?',
-        answer: (
-          <>
-            <div>
-              Yes. The{' '}
-              <Link rel='nofollow' href={PDF_EXTENSION.storeUrl}>
-                Microlink Website to PDF
-              </Link>{' '}
-              Chrome extension runs this bulk converter from your browser&apos;s
-              side panel and raises the batch size to <b>100 URLs</b>, with the
-              same PDF options and automatic ZIP download.
-            </div>
-            <ExtensionPricing />
-          </>
-        )
-      },
-      {
-        question: 'How do I bulk download PDFs from a URL list online?',
-        answer: (
-          <>
-            <div>
-              Paste your <b>URL list</b> (up to 25 links, one per line or
-              comma-separated), choose your settings, and click{' '}
-              <b>Generate PDFs</b>. The tool <b>batch converts</b> every page
-              and packages all documents into a ZIP file that downloads
-              automatically.
-            </div>
-            <div>
-              All results are saved to your browser's local storage for
-              24&nbsp;hours so you can re-download anytime. For a single URL,
-              use the{' '}
-              <Link href='/tools/website-to-pdf'>webpage to PDF converter</Link>
-              .
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Can I set a page range when batch converting URLs to PDF?',
-        answer: (
-          <>
-            <div>
-              Yes. Under <b>Advanced</b> settings, set a <b>first page</b> and{' '}
-              <b>last page</b> to export only the pages you need from each URL.
-              Leave the fields empty to include all pages. The same page range
-              applies to every URL in the batch. Read the{' '}
-              <Link href='/docs/api/parameters/pdf/pageRanges'>
-                pageRanges reference
-              </Link>{' '}
-              for more details.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'What happens if some PDFs fail during bulk conversion?',
-        answer: (
-          <>
-            <div>
-              If a URL fails, the tool continues processing the remaining
-              entries in your list. At the end you'll see a summary of which
-              succeeded and which failed, along with the reason. Successful PDFs
-              are automatically selected so you can <b>bulk download</b> just
-              the working ones as a ZIP. Check the{' '}
-              <Link href='/docs/guides/pdf/troubleshooting'>
-                troubleshooting guide
-              </Link>{' '}
-              for common failure causes.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Can I automate batch URL to PDF conversion with an API?',
-        answer: (
-          <>
-            <div>
-              Absolutely. This tool is built on the{' '}
-              <Link href='/pdf'>Microlink PDF API</Link>, which provides a
-              simple REST endpoint. Send a URL, get back a PDF. Integrate with
-              any language (Node.js, Python, Ruby, Go) or plain cURL.
-            </div>
-            <div>
-              For Node.js, use the{' '}
-              <Link href='/integrations/sdk'>Microlink SDK</Link>. Loop over
-              your URL list, call the API for each, and you have a fully
-              automated <b>batch PDF pipeline</b>.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'How does caching work for bulk downloads?',
-        answer: (
-          <>
-            <div>
-              PDFs are cached on our global CDN ({CDN_EDGES} edge locations) by
-              default. Cached responses are served instantly and{' '}
-              <b>don't count against your daily limit</b>. Cache lasts for
-              24&nbsp;hours. Re-run the same URL list and cached entries resolve
-              immediately. Read the{' '}
-              <Link href='/docs/guides/pdf/caching-and-performance'>
-                caching &amp; performance guide
-              </Link>{' '}
-              for fine-grained control.
-            </div>
-          </>
-        )
-      },
-      {
-        question:
-          'What is the difference between the single and bulk PDF tool?',
-        answer: (
-          <>
-            <div>
-              The <Link href='/tools/website-to-pdf'>single tool</Link> converts
-              one webpage at a time and lets you preview the PDF inline. This{' '}
-              <b>bulk tool</b> accepts up to 25&nbsp;URLs, converts them all
-              sequentially, and packages everything into a ZIP download.
-            </div>
-            <div>
-              Both tools share the same settings (paper format, orientation,
-              margins, scale, page ranges, and PDF&nbsp;appearance) and are
-              powered by the same <Link href='/pdf'>Microlink PDF API</Link>.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Any question or issue?',
-        answer: (
-          <>
-            <span>
-              We're always available at:{' '}
-              <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>
-            </span>
-          </>
-        )
-      }
-    ]}
+    questions={[...FAQ_QUESTIONS, CONTACT_QUESTION]}
   />
 )
 
@@ -892,71 +890,15 @@ export const Head = () => (
         url: 'https://microlink.io/tools/website-to-pdf/bulk',
         applicationCategory: ['DeveloperApplication', 'UtilitiesApplication'],
         operatingSystem: 'WebApplication',
-        provider: {
-          ...ORGANIZATION,
-          '@id': 'https://microlink.io/#organization'
-        },
+        provider: ORGANIZATION,
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'EUR',
+          priceCurrency: OFFER_CURRENCY,
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} bulk PDF conversions per day`
         }
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'Is this bulk URL to PDF tool really free?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Yes! You can bulk convert up to ${KEYLESS_REQUESTS_PER_DAY} URLs to PDF per day for free, with no credit card or account required. Free PDFs include every feature: paper format, margins, scaling, page ranges, and landscape mode.`
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'How do I bulk download PDFs from a URL list online?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Paste your URL list (up to 25 links, one per line or comma-separated), choose your settings, and click Generate PDFs. The tool batch converts every page and packages all documents into a ZIP file that downloads automatically.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I set a page range when batch converting URLs to PDF?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. Under Advanced settings, set a first page and last page to export only the pages you need from each URL. Leave the fields empty to include all pages.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I automate batch URL to PDF conversion with an API?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Absolutely. This tool is built on the Microlink PDF API, which provides a simple REST endpoint. Send a URL, get back a PDF. Integrate with any language (Node.js, Python, Ruby, Go) or plain cURL.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'What is the difference between the single and bulk PDF tool?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'The single tool converts one webpage at a time with inline preview. This bulk tool accepts up to 25 URLs, converts them all sequentially, and packages everything into a ZIP download. Both share the same settings and are powered by the Microlink PDF API.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I bulk convert URLs to PDF from a Chrome extension?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Yes. The Microlink Website to PDF Chrome extension runs this bulk converter from Chrome’s side panel and raises the batch size to 100 URLs, with the same PDF options and automatic ZIP download. It is free to install with ${KEYLESS_REQUESTS_PER_DAY} conversions per day, and the ${DEFAULT_PLAN.name} plan of the Microlink PDF API unlocks ${ENTRY_VOLUME} conversions per month, with more on bigger plans.`
-            }
-          }
-        ]
-      },
+      faqStructured(FAQ_QUESTIONS),
       {
         '@context': 'https://schema.org',
         '@type': 'HowTo',

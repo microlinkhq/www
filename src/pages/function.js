@@ -25,7 +25,7 @@ import {
   META
 } from 'components/pages/function/product-shared'
 
-const REPOS = ['microlink', 'browserless', 'mcp']
+const REPOS = ['microlink', 'browserless', 'html-get']
 
 export const Head = () => (
   <Meta

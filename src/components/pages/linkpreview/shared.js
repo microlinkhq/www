@@ -373,6 +373,5 @@ export const STRUCTURED = alternativeStructured({
   slug: 'linkpreview',
   name: 'LinkPreview.net Alternative With No Hourly Cap |\u00a0Microlink',
   description: META.description,
-  currency: 'USD',
   faqItems: FAQ_ITEMS
 })

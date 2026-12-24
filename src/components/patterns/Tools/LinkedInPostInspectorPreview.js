@@ -73,7 +73,7 @@ const LinkedInPostInspectorPreview = () => (
                 fontFamily: 'mono',
                 borderRadius: 1,
                 px: 1,
-                color: ok ? 'green7' : 'red8',
+                color: ok ? 'green9' : 'red9',
                 bg: ok ? 'green0' : 'red0'
               })}
             >

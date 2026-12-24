@@ -4,14 +4,18 @@ import {
   ENTRY_VOLUME,
   STARTING_PRICE_EUR
 } from '../../../helpers/pro-plans'
-import { ORGANIZATION, WEBSITE } from '../../../helpers/schema-org'
+import {
+  OFFER_CURRENCY,
+  ORGANIZATION,
+  WEBSITE
+} from '../../../helpers/schema-org'
 
 const SITE_URL = 'https://microlink.io'
 
 const OFFERS = {
   '@type': 'Offer',
   price: '0',
-  priceCurrency: 'EUR',
+  priceCurrency: OFFER_CURRENCY,
   description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day. ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests, with bigger plans for production workloads.`,
   url: `${SITE_URL}/pricing`
 }
@@ -46,7 +50,6 @@ const microlinkApplication = ({
   category,
   path = '',
   price = '0',
-  currency,
   offerUrl
 }) => ({
   '@type': 'SoftwareApplication',
@@ -54,14 +57,18 @@ const microlinkApplication = ({
   keywords,
   applicationCategory: ['DeveloperApplication', category],
   url: `${SITE_URL}${path}`,
-  offers: { '@type': 'Offer', price, priceCurrency: currency, url: offerUrl }
+  offers: {
+    '@type': 'Offer',
+    price,
+    priceCurrency: OFFER_CURRENCY,
+    url: offerUrl
+  }
 })
 
 export const alternativeStructured = ({
   slug,
   name,
   description,
-  currency,
   about,
   webApi,
   faqItems,
@@ -76,13 +83,8 @@ export const alternativeStructured = ({
     about,
     mainEntity: microlinkApplication(
       webApi
-        ? {
-            ...webApi,
-            category: 'WebAPI',
-            currency,
-            offerUrl: `${SITE_URL}/pricing`
-          }
-        : { category: 'WebApplication', currency }
+        ? { ...webApi, category: 'WebAPI', offerUrl: `${SITE_URL}/pricing` }
+        : { category: 'WebApplication' }
     )
   },
   faqPageStructured(faqItems, keepFaqSpacing ? verbatim : toPlainText)

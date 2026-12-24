@@ -11,6 +11,7 @@ import { formatPrice } from 'components/patterns/ProductStory/price-comparison'
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
+import { DETACHED_REQUEST_TIMEOUT_MINUTES } from 'helpers/plan-timeouts'
 import {
   FREE_PLAN_SCOPE,
   OFFICE_FIDELITY,
@@ -219,7 +220,7 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'DocRaptor wins on print typography, encryption, compliance, raw HTML input, Excel output and async\u00a0delivery.',
+    'DocRaptor wins on print typography, encryption, compliance, raw HTML input, Excel output and longer async\u00a0renders.',
   items: [
     {
       title: 'Print typography with CSS paged\u00a0media',
@@ -247,8 +248,8 @@ export const HONESTY = {
         'XLS and XLSX output from the same API, and hosted\u00a0documents.'
     },
     {
-      title: 'Async jobs with\u00a0callbacks',
-      description: `Long documents run async for up to ${COMPETITOR_ASYNC_TIMEOUT_MINUTES}\u00a0minutes and call your URL when they\u00a0finish.`
+      title: 'Longer async\u00a0renders',
+      description: `Long documents run async for up to ${COMPETITOR_ASYNC_TIMEOUT_MINUTES}\u00a0minutes. Microlink gives each background run ${DETACHED_REQUEST_TIMEOUT_MINUTES}\u00a0minutes and prints the PDF in one\u00a0pass.`
     }
   ]
 }
@@ -441,6 +442,5 @@ export const STRUCTURED = alternativeStructured({
   slug: 'docraptor',
   name: 'DocRaptor Alternative That Renders the Page a Browser Sees |\u00a0Microlink',
   description: META.description,
-  currency: 'USD',
   faqItems: FAQ_ITEMS
 })

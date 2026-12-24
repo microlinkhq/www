@@ -25,7 +25,7 @@ test('describes a tool, its steps and its questions', () => {
     '@type': 'SoftwareApplication',
     '@id': URL,
     applicationCategory: 'DeveloperApplication',
-    offers: { price: '0', priceCurrency: 'USD' }
+    offers: { price: '0', priceCurrency: 'EUR' }
   })
   expect(howTo['@id']).toBe(`${URL}#how-it-works`)
   expect(howTo.step.map(({ position, name }) => [position, name])).toEqual([

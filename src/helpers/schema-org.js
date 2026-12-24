@@ -13,3 +13,5 @@ export const WEBSITE = {
   url: SITE_URL,
   name: 'Microlink'
 }
+
+export const OFFER_CURRENCY = 'EUR'

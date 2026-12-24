@@ -427,7 +427,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'iframely',
   name: 'Iframely Alternative for a Developer-First Embed API |\u00a0Microlink',
   description: `Iframely bills in hits and caps all plans at ${RATE_LIMIT_PER_SECOND} requests/second, with ${IFRAMELY_VOLUME} hits for $${COMPETITOR_PRICE}/month on Business. Microlink ${PLAN.name} is ${PLAN_PRICE}/month for ${PLAN.reqsPerMonth} requests, with per-request billing, no rate limit on paid plans, plus screenshots, PDF, and metadata from one\u00a0API.`,
-  currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
 

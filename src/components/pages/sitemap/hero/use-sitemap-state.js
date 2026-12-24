@@ -15,7 +15,6 @@ const SITEMAP_REQUEST = {
   emptyMessage: 'Enter a URL to inspect.',
   invalidMessage: 'Enter a valid URL format.',
   errorMessage: "We couldn't read this site's sitemap.",
-  escapeClearsError: false,
   toQuery: url => ({ url }),
   request: url => fetchSitemapUrls(url)
 }
@@ -23,6 +22,7 @@ const SITEMAP_REQUEST = {
 export const useSitemapState = () => {
   const {
     query,
+    setQuery,
     inputUrl,
     setInputUrl,
     inputError,
@@ -53,7 +53,13 @@ export const useSitemapState = () => {
 
   useQueryLoad({
     onOpen: useCallback(() => open(query.url), [open, query.url]),
-    onPopState: useCallback(params => open(params.get('url')), [open])
+    onPopState: useCallback(
+      params => {
+        setQuery(Object.fromEntries(params), { replace: true, navigate: false })
+        open(params.get('url'))
+      },
+      [open, setQuery]
+    )
   })
 
   const submitUrl = value => {

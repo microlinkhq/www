@@ -450,7 +450,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'playwright',
   name: META.title,
   description: META.description,
-  currency: 'EUR',
   about: {
     '@type': 'SoftwareApplication',
     name: 'Playwright',

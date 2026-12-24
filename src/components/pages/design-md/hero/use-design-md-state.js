@@ -12,7 +12,6 @@ const BRAND_REQUEST = {
   emptyMessage: 'Enter a domain to read.',
   invalidMessage: 'Enter a valid URL format.',
   errorMessage: "We couldn't read this site's design.",
-  escapeClearsError: false,
   toQuery: url => ({ url }),
   request: async (url, colorScheme) => ({
     brand: await fetchBrand(url, { colorScheme }),

@@ -408,7 +408,7 @@ exports[`alternative page structured data > convertapi 1`] = `
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "EUR"
       }
     }
   },
@@ -461,7 +461,7 @@ exports[`alternative page structured data > convertapi 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -496,7 +496,7 @@ exports[`alternative page structured data > docraptor 1`] = `
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "EUR"
       }
     }
   },
@@ -549,7 +549,7 @@ exports[`alternative page structured data > docraptor 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -789,7 +789,7 @@ exports[`alternative page structured data > gotenberg 1`] = `
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "EUR"
       }
     }
   },
@@ -810,7 +810,7 @@ exports[`alternative page structured data > gotenberg 1`] = `
         "name": "How many PDFs can one Gotenberg container convert at once?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "6 Chromium conversions at a time, while LibreOffice converts one file at a time. Chromium restarts every 100 conversions by default, and the API times out after 30 seconds by default. More traffic means more containers to run and pay for. Microlink publishes no conversions-per-minute or concurrency figure, and each request has a 90 second timeout on paid plans and 30 seconds on the free plan."
+          "text": "6 Chromium conversions at a time, while LibreOffice converts one file at a time. Chromium restarts every 100 conversions by default, and the API times out after 30 seconds by default. More traffic means more containers to run and pay for. Microlink publishes no conversions-per-minute or concurrency figure. A request you wait for has a 90 second timeout on paid plans and 30 seconds on the free plan, and one sent with detach gets 5 minutes in the background."
         }
       },
       {
@@ -842,7 +842,7 @@ exports[`alternative page structured data > gotenberg 1`] = `
         "name": "Does Microlink merge, split, encrypt or sign PDFs?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Microlink has no merge, watermark, encryption, PDF/A or webhook options. Gotenberg covers all of them, plus split, PDF/UA and signing. If your pipeline post-processes every PDF, that is a real reason to stay."
+          "text": "No. Microlink has no merge, watermark, encryption or PDF/A options. Gotenberg covers all of them, plus split, PDF/UA and signing. If your pipeline post-processes every PDF, that is a real reason to stay."
         }
       },
       {
@@ -850,7 +850,7 @@ exports[`alternative page structured data > gotenberg 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -1081,7 +1081,7 @@ exports[`alternative page structured data > linkpreview 1`] = `
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "EUR"
       }
     }
   },
@@ -1177,7 +1177,7 @@ exports[`alternative page structured data > opengraph 1`] = `
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "EUR"
       }
     }
   },
@@ -1273,7 +1273,7 @@ exports[`alternative page structured data > pdfcrowd 1`] = `
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "EUR"
       }
     }
   },
@@ -1286,7 +1286,7 @@ exports[`alternative page structured data > pdfcrowd 1`] = `
         "name": "What limits does PDFCrowd put on conversions?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "PDFCrowd’s pricing page lists 180 conversions per minute and a 60 second limit per conversion on Enterprise 50, and 15 per minute on Micro. Microlink publishes no conversions-per-minute or concurrency figure, and each request has a 90 second timeout on paid plans and 30 seconds on the free plan."
+          "text": "PDFCrowd’s pricing page lists 180 conversions per minute and a 60 second limit per conversion on Enterprise 50, and 15 per minute on Micro. Microlink publishes no conversions-per-minute or concurrency figure. A request you wait for has a 90 second timeout on paid plans and 30 seconds on the free plan, and one sent with detach gets 5 minutes in the background."
         }
       },
       {
@@ -1334,7 +1334,7 @@ exports[`alternative page structured data > pdfcrowd 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -1377,7 +1377,7 @@ exports[`alternative page structured data > pdfshift 1`] = `
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "EUR"
       }
     }
   },
@@ -1430,7 +1430,7 @@ exports[`alternative page structured data > pdfshift 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -1673,7 +1673,7 @@ exports[`alternative page structured data > renderkit 1`] = `
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "EUR"
       }
     }
   },
@@ -1742,7 +1742,7 @@ exports[`alternative page structured data > renderkit 1`] = `
         "name": "When is RenderKit the better choice?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "When price decides and the title, description and og:* tags are enough: RenderKit Growth costs $1.16 per 1,000 previews against $3.96 on Microlink Pro, and the same for an image card with og:* tags. Also when you want async jobs with signed webhooks, or screenshots hosted on a CDN for a year. If your cards need a logo, an embed or brand colors, Microlink returns them in the same request."
+          "text": "When price decides and the title, description and og:* tags are enough: RenderKit Growth costs $1.16 per 1,000 previews against $3.96 on Microlink Pro, and the same for an image card with og:* tags. Also when you want screenshots hosted on a CDN for a year. If your cards need a logo, an embed or brand colors, Microlink returns them in the same request."
         }
       }
     ]
@@ -1831,7 +1831,7 @@ exports[`alternative page structured data > scraperapi 1`] = `
         "name": "What happens to a request that fails?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Microlink retries internal browser errors with exponential backoff, twice by default, inside the same call. There is no job queue: a page that keeps failing comes back as an error for your code to handle. ScraperAPI bills successful responses, 200 and 404 included, plus any request the client cancels before 70 seconds, and its Async API keeps retrying a job in the background for up to 24 hours."
+          "text": "Microlink retries internal browser errors with exponential backoff, twice by default, inside the same call. With detach, the request runs in the background and is tried up to 3 times. A page that keeps failing comes back as an error for your code to handle. ScraperAPI bills successful responses, 200 and 404 included, plus any request the client cancels before 70 seconds, and its Async API keeps retrying a job in the background for up to 24 hours."
         }
       },
       {
@@ -2540,7 +2540,7 @@ exports[`alternative page structured data > thumio 1`] = `
         "name": "When does Thum.io still make more sense than Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "When the job is high-volume website preview images, with a streamed initial render and a direct image URL. Thum.io also has built-in prefetch plus callback workflows, image resizing, and PDF-to-image conversion, which Microlink does not."
+          "text": "When the job is high-volume website preview images, with a streamed initial render and a direct image URL. Thum.io also has image resizing and PDF-to-image conversion, which Microlink does not."
         }
       },
       {
@@ -2572,7 +2572,7 @@ exports[`alternative page structured data > thumio 1`] = `
         "name": "Can Microlink replace Thum.io prefetch and callback workflows?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Not one-to-one. Thum.io documents a native prefetch endpoint with optional callbacks when the image is ready. Microlink does not expose native async callbacks or webhooks for screenshot completion. If that exact pattern is important, you would keep the async orchestration in your own app: request Microlink, store the result, then fire your own callback or queue event downstream."
+          "text": "Yes, with a different request. Thum.io documents a prefetch endpoint with an optional callback when the image is ready. On Microlink, add the detach parameter to a screenshot request: it runs in the background, and you collect the result by sending the same request again or have it posted to your webhook. The webhook needs an API key."
         }
       }
     ]

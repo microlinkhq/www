@@ -101,6 +101,15 @@ test('the agent prompt is one of the result tabs', () => {
 })
 
 describe('the demo is one browser window', () => {
+  test.each([
+    ['at rest', () => hero.styleOf(picker)],
+    ['on hover', () => hero.mediaStyleOf(picker, 'hover', ':hover')],
+    ['while open', () => hero.styleOf(picker, "[aria-expanded='true']")]
+  ])('the picker keeps the color it inherits %s', (_, styleOfPicker) => {
+    expect(styleOfPicker()).toContain('color:inherit;')
+    expect(styleOfPicker()).not.toMatch(/(^|;)color:#/)
+  })
+
   test('the picker, the prompt and the run button share one address field', () => {
     expect(picker.parentNode.parentNode).toBe(editor.parentNode)
     expect(run.parentNode).toBe(editor.parentNode)

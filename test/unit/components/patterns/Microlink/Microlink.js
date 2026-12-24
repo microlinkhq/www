@@ -140,4 +140,28 @@ describe('Microlink card', () => {
     expect(props.setData).toEqual({ title: 'x' })
     expect(html).toBe('')
   })
+
+  test('a provider embed is drawn in a frame, not by the SDK', () => {
+    const iframe = {
+      html: '<blockquote>A post</blockquote>',
+      scripts: [{ src: 'https://widget.example/a.js' }]
+    }
+    globalThis.__card = { phase: 'ready', data: { title: 'x', iframe } }
+    const { props, html } = cardFor({ url: LIVE_URL, className: 'mine' })
+    expect(props).toBeUndefined()
+    expect(html).toContain('microlink_card__iframe mine')
+    expect(html).toContain('<iframe')
+    expect(html).not.toContain(iframe.html)
+  })
+
+  test('the embed gives way to media listed before it', () => {
+    globalThis.__card = {
+      phase: 'ready',
+      data: { image: { url: 'i' }, iframe: { html: '<p></p>', scripts: [] } }
+    }
+    const { props } = cardFor({ url: LIVE_URL, media: ['image', 'iframe'] })
+    expect(props.media).toEqual(['image', 'iframe'])
+    globalThis.__cardProps = undefined
+    expect(cardFor({ url: LIVE_URL, media: 'image' }).props).toBeDefined()
+  })
 })

@@ -387,6 +387,5 @@ export const STRUCTURED = alternativeStructured({
   slug: 'opengraph',
   name: 'OpenGraph.io Alternative With One Price per Preview |\u00a0Microlink',
   description: META.description,
-  currency: 'USD',
   faqItems: FAQ_ITEMS
 })

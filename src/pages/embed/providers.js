@@ -74,6 +74,7 @@ import { UNAVATAR_TOKEN } from 'helpers/unavatar'
 import { FeaturedToolCard } from 'components/patterns/Tools/ToolCards'
 import { findTool } from 'components/patterns/Tools/toolCatalog'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 const UNAVATAR = 'https://unavatar.io'
 
@@ -2142,7 +2143,7 @@ export const Head = () => (
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD',
+          priceCurrency: OFFER_CURRENCY,
           description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day`
         }
       },

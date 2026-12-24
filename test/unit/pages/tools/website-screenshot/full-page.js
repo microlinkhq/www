@@ -5,7 +5,7 @@ import { SCREENSHOT_EXTENSION } from '../../../../../src/components/patterns/Ext
 import FullPagePage, {
   Head
 } from '../../../../../src/pages/tools/website-screenshot/full-page'
-import { decodeEntities } from '../../../../../src/helpers/og-card-metadata'
+import { decodeEntities } from '../../../../../src/helpers/decode-entities'
 import { fullTitle } from '../../../../../src/helpers/full-title'
 import { renderMarkup } from '../../../../utils/render-markup'
 

@@ -6,6 +6,7 @@ import { extensionStructured } from '../../../src/components/patterns/ExtensionS
 import { Head as PdfBulkHead } from '../../../src/pages/tools/website-to-pdf/bulk'
 import { Head as PdfHead } from '../../../src/pages/tools/website-to-pdf'
 import { ORGANIZATION } from '../../../src/helpers/schema-org'
+import { ORGANIZATION_SCHEMA } from '../../../src/components/pages/home/organization-schema'
 import { renderMarkup } from '../../utils/render-markup'
 
 vi.mock('components/patterns/Layout', () => ({
@@ -19,9 +20,9 @@ vi.mock('components/elements/Meta/Meta', () => ({
   }
 }))
 
-const OWN_ID = {
+const COMPANY = {
   ...ORGANIZATION,
-  '@id': 'https://microlink.io/#organization'
+  '@id': ORGANIZATION_SCHEMA['@id']
 }
 
 const providerOf = Head => {
@@ -32,16 +33,16 @@ const providerOf = Head => {
     .find(Boolean)
 }
 
-describe('pages that identify the company as /#organization', () => {
+describe('pages that name the company use the id the home page describes', () => {
   test.each([
     ['website to PDF', PdfHead],
     ['bulk website to PDF', PdfBulkHead]
   ])('%s', (_, Head) => {
-    expect(providerOf(Head)).toEqual(OWN_ID)
+    expect(providerOf(Head)).toEqual(COMPANY)
   })
 
   test('a browser extension', () => {
     const extension = { fullName: 'Example', href: '/extensions/example' }
-    expect(extensionStructured({ extension }).provider).toEqual(OWN_ID)
+    expect(extensionStructured({ extension }).provider).toEqual(COMPANY)
   })
 })

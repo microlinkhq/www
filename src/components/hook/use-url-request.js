@@ -105,7 +105,7 @@ export const useUrlRequest = config => {
       if (event.key !== 'Escape') return
       skipBlurRef.current = true
       setInputUrl(currentUrl)
-      if (config.escapeClearsError) setInputError('')
+      setInputError('')
       event.target.blur()
     },
     handleBlur: (event, option) => {
