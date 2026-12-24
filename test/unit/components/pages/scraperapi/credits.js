@@ -10,15 +10,31 @@ const { html, css } = renderStyles(<Credits />)
 const styled = renderStyles(<AlternativeCreditCosts {...CREDITS} />)
 const tags = (markup, name) =>
   markup.match(new RegExp(`<${name}\\b[^>]*>`, 'g'))
+const bodyRows = markup =>
+  [...markup.split('<tbody>')[1].matchAll(/<tr\b[^>]*>(.*?)<\/tr>/g)].map(
+    ([, row]) =>
+      [...row.matchAll(/<t[hd]\b[^>]*>(.*?)<\/t[hd]>/g)].map(([, cell]) => cell)
+  )
 const alignmentOf = tag => styleOf(tag, styled.css, 'text-align')
 
 describe('scraperapi credit table', () => {
   test('lists every request with its credits and pages', () => {
     expect(tags(html, 'tr')).toHaveLength(CREDITS.rows.length + 1)
-    for (const { config, credits, pages } of CREDITS.rows) {
-      expect(html).toContain(`<th scope="row">${config}</th>`)
+    for (const { credits, pages } of CREDITS.rows) {
       expect(html).toContain(`>${credits}</td>`)
       expect(html).toContain(`>${pages}</td>`)
+    }
+  })
+
+  test('puts each value under its own column', () => {
+    expect(bodyRows(styled.html)).toEqual(
+      CREDITS.rows.map(({ config, credits, pages }) => [config, credits, pages])
+    )
+  })
+
+  test('marks each row with its request as the row header', () => {
+    for (const { config } of CREDITS.rows) {
+      expect(html).toContain(`<th scope="row">${config}</th>`)
     }
   })
 
