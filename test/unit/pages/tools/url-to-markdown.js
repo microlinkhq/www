@@ -149,4 +149,13 @@ describe('URL to markdown tool', () => {
       expect(resultPanes()).toEqual([MARKDOWN])
     }
   )
+
+  test('a history card ignores Enter while a conversion is loading', async () => {
+    globalThis.__request.mockReturnValue(new Promise(() => {}))
+    await mountHistory(async () => {})
+    await page.type(page.byId('md-url'), 'https://example.com')
+    await page.click(page.button('Convert'))
+    const card = page.byLabel(`Load markdown of ${HISTORY[0].settings.url}`)
+    expect(page.props(card).onKeyDown).toBeUndefined()
+  })
 })
