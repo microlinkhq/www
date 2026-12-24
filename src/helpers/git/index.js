@@ -60,7 +60,7 @@ export const branchName = async () => {
 
 export const mv = async (sourcePath, destinationPath) => {
   const { default: $ } = await import('tinyspawn')
-  return $(`git mv "${sourcePath}" "${destinationPath}"`)
+  return $('git', ['mv', '--', sourcePath, destinationPath])
 }
 
 export const add = async (...filepaths) => {

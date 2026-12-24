@@ -47,6 +47,7 @@ describe('blog slugger', () => {
     slugify(DRAFT)
 
     expect(posts()).toEqual(['hello-world.md'])
+    expect(git('ls-files')).toBe(`${BLOG_DIR}/hello-world.md\n`)
   })
 
   test('renames a post git does not track', () => {
