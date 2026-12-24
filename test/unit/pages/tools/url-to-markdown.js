@@ -12,6 +12,11 @@ vi.mock('components/hook/use-local-storage', async importOriginal => {
   return importLocalStorageHook(importOriginal)
 })
 vi.mock('helpers/gtag', () => ({ trackEvent: () => {} }))
+vi.mock('helpers/is-ssr', () => ({
+  get isSSR () {
+    return typeof window === 'undefined'
+  }
+}))
 vi.mock('helpers/microlink', () => ({
   default: { request: (...args) => globalThis.__request(...args) }
 }))
@@ -66,5 +71,70 @@ describe('URL to markdown tool', () => {
     await page.click(page.button('Convert'))
     await page.click(page.button('Copy'))
     expect(Boolean(page.button('Copied'))).toBe(confirms)
+  })
+
+  const HISTORY = ['https://a.example', 'https://b.example'].map(
+    (url, index) => ({
+      id: String(index),
+      settings: { url },
+      markdown: MARKDOWN,
+      createdAt: Date.now()
+    })
+  )
+  const copyOf = entry => `Copy markdown of ${entry.settings.url}`
+  const isConfirmed = entry =>
+    page.byLabel(copyOf(entry)).childNodes[0].attributes.class.includes('check')
+
+  const clickCopy = entry =>
+    page.click(page.byLabel(copyOf(entry)), undefined, {
+      stopPropagation () {}
+    })
+
+  const mountHistory = async writeText => {
+    vi.stubGlobal('navigator', { clipboard: { writeText } })
+    storage.setItem('markdown-history', JSON.stringify(HISTORY))
+    page = await mountToolPage(MarkdownPage)
+  }
+
+  const refuse = async () => {
+    throw new Error('denied')
+  }
+
+  test.each([
+    ['a history card confirms a copy', async () => {}, true],
+    ['a history card confirms nothing on a refused copy', refuse, false]
+  ])('%s', async (_, writeText, confirms) => {
+    await mountHistory(writeText)
+    await clickCopy(HISTORY[0])
+    expect(isConfirmed(HISTORY[0])).toBe(confirms)
+  })
+
+  test('a second history copy keeps its confirmation for the full time', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    await mountHistory(async () => {})
+    await clickCopy(HISTORY[0])
+    await page.wait(1000)
+    await clickCopy(HISTORY[1])
+    await page.wait(1000)
+    expect(isConfirmed(HISTORY[1])).toBe(true)
+    await page.wait(500)
+    expect(isConfirmed(HISTORY[1])).toBe(false)
+    vi.useRealTimers()
+  })
+
+  test('a second copy of the result keeps its confirmation for the full time', async () => {
+    vi.stubGlobal('navigator', { clipboard: { writeText: async () => {} } })
+    page = await mountToolPage(MarkdownPage)
+    await page.type(page.byId('md-url'), 'https://example.com')
+    await page.click(page.button('Convert'))
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    await page.click(page.button('Copy'))
+    await page.wait(1000)
+    await page.click(page.button('Copied'))
+    await page.wait(1000)
+    expect(page.button('Copied')).toBeDefined()
+    await page.wait(500)
+    expect(page.button('Copied')).toBeUndefined()
+    vi.useRealTimers()
   })
 })

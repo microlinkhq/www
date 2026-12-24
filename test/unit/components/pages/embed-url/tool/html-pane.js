@@ -36,3 +36,15 @@ test('confirms nothing when the browser refuses the copy', async () => {
   expect(page.byLabel(COPIED)).toBeUndefined()
   expect(page.byLabel(COPY)).toBeDefined()
 })
+
+test('a second copy keeps its confirmation for the full time', async () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  await copyWith(async () => {})
+  await page.wait(1000)
+  await page.click(page.byLabel(COPIED))
+  await page.wait(1000)
+  expect(page.byLabel(COPIED)).toBeDefined()
+  await page.wait(500)
+  expect(page.byLabel(COPIED)).toBeUndefined()
+  vi.useRealTimers()
+})

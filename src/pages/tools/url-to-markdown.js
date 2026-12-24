@@ -50,6 +50,7 @@ import {
   buildSdkQuery
 } from 'components/patterns/NerdStats/NerdStats'
 import { useClipboard } from 'components/hook/use-clipboard'
+import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import { useLocalStorage } from 'components/hook/use-local-storage'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { normalizeApiError } from 'helpers/api-error'
@@ -767,18 +768,16 @@ const MarkdownHistory = ({
 }) => {
   const scrollRef = useRef(null)
   const prevFirstIdRef = useRef(null)
-  const [copiedId, setCopiedId] = useState(null)
+  const [copiedId, markCopied] = useCopiedFlag()
   const [downloadedId, setDownloadedId] = useState(null)
 
   const handleCopy = useCallback(
-    (e, entry) => {
+    async (e, entry) => {
       e.stopPropagation()
       if (disabled) return
-      onCopy(entry)
-      setCopiedId(entry.id)
-      setTimeout(() => setCopiedId(null), 1500)
+      if (await onCopy(entry)) markCopied(entry.id)
     },
-    [disabled, onCopy]
+    [disabled, onCopy, markCopied]
   )
 
   const handleDownload = useCallback(
@@ -913,7 +912,7 @@ const MarkdownPreviewDisplay = ({
   saveState
 }) => {
   const [ClipboardComponent, toClipboard] = useClipboard()
-  const [copied, setCopied] = useState(false)
+  const [copied, markCopied] = useCopiedFlag()
   const [downloaded, setDownloaded] = useState(false)
 
   const currentMarkdown = isEditing ? editedMarkdown : markdown
@@ -937,11 +936,9 @@ const MarkdownPreviewDisplay = ({
         copy: text || '',
         text: Tooltip.TEXT.COPIED('Markdown')
       })
-      if (!isWritten) return
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1500)
+      if (isWritten) markCopied()
     })
-  }, [ensureSavedThen, toClipboard])
+  }, [ensureSavedThen, toClipboard, markCopied])
 
   const handleDownload = useCallback(() => {
     trackEvent('markdown download')
@@ -1297,12 +1294,11 @@ const MarkdownTool = () => {
   const [HistoryClipboard, historyToClipboard] = useClipboard()
 
   const handleHistoryCopy = useCallback(
-    entry => {
+    entry =>
       historyToClipboard({
         copy: entry.markdown || '',
         text: Tooltip.TEXT.COPIED('Markdown')
-      })
-    },
+      }),
     [historyToClipboard]
   )
 
