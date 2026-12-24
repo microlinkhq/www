@@ -13,7 +13,7 @@ import Examples from 'components/pages/sdk/examples'
 import { ACCENT, QUESTIONS } from 'components/pages/sdk/shared'
 
 import { theme, SECTION_VERTICAL_SPACING } from 'theme'
-import { ORGANIZATION } from 'helpers/schema-org'
+import { OFFER_CURRENCY, ORGANIZATION } from 'helpers/schema-org'
 
 const REPOS = ['microlink', 'browserless', 'metascraper']
 
@@ -38,7 +38,7 @@ export const Head = () => (
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD'
+          priceCurrency: OFFER_CURRENCY
         },
         provider: ORGANIZATION,
         interactionStatistic: {

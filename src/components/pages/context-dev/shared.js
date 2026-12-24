@@ -574,7 +574,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'context-dev',
   name: 'Context.dev Alternative: Brand & Web Data in One\u00a0Request',
   description: `Compare Microlink and Context.dev for brand and web data. Microlink returns metadata, logo, brand image, color palette, markdown, and screenshots from a single flat-priced request: no credit menu, a free plan of ${FREE_PLAN_REQUESTS_PER_DAY} requests/day that renews daily, and an MIT-licensed extraction\u00a0engine.`,
-  currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
 

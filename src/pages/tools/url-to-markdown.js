@@ -87,6 +87,7 @@ import {
   ApiBannerImage,
   ApiBannerPicture
 } from 'components/patterns/Tools/marketing/api-banner'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 const PREVIEW_HEIGHT = '450px'
 const PREVIEW_HEIGHT_MOBILE = '400px'
@@ -1687,7 +1688,7 @@ export const Head = () => (
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD',
+          priceCurrency: OFFER_CURRENCY,
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} conversions per day`
         },
         featureList: [

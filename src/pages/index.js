@@ -9,6 +9,7 @@ import LazyRender from 'components/elements/IntersectionObserver'
 import { CurrencyProvider } from 'components/hook/use-currency'
 import toPlainText from 'components/patterns/Faq/to-plain-text'
 import React, { lazy, Suspense, useEffect, useState } from 'react'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 const Products = lazy(() => import('components/pages/home/products'))
 const CliBanner = lazy(() => import('components/pages/home/cli-banner'))
@@ -117,7 +118,7 @@ export const Head = () => {
     offers: {
       '@type': 'Offer',
       price: '0',
-      priceCurrency: 'EUR'
+      priceCurrency: OFFER_CURRENCY
     },
     author: {
       '@type': 'Organization',

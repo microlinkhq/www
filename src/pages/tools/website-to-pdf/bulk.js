@@ -82,7 +82,7 @@ import {
   ApiBanner,
   ApiBannerImage
 } from 'components/patterns/Tools/marketing/api-banner'
-import { ORGANIZATION } from 'helpers/schema-org'
+import { OFFER_CURRENCY, ORGANIZATION } from 'helpers/schema-org'
 
 const FEATURES_LIST = [
   {
@@ -892,14 +892,11 @@ export const Head = () => (
         url: 'https://microlink.io/tools/website-to-pdf/bulk',
         applicationCategory: ['DeveloperApplication', 'UtilitiesApplication'],
         operatingSystem: 'WebApplication',
-        provider: {
-          ...ORGANIZATION,
-          '@id': 'https://microlink.io/#organization'
-        },
+        provider: ORGANIZATION,
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'EUR',
+          priceCurrency: OFFER_CURRENCY,
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} bulk PDF conversions per day`
         }
       },

@@ -12,6 +12,7 @@ import Caption from 'components/patterns/Caption/Caption'
 import Layout from 'components/patterns/Layout'
 import CategorySection from 'components/patterns/Tools/CategorySection'
 import { TOOLS, toolListItems } from 'components/patterns/Tools/toolCatalog'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 export const Head = () => (
   <Meta
@@ -34,7 +35,7 @@ export const Head = () => (
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD',
+          priceCurrency: OFFER_CURRENCY,
           description: 'Free tools, no credit card required'
         }
       }

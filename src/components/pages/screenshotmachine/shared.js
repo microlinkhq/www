@@ -430,7 +430,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'screenshotmachine',
   name: 'Screenshot Machine Alternative for Broader Browser Workflows |\u00a0Microlink',
   description: `Compare Microlink and Screenshot Machine when your screenshot workflow grows beyond basic captures and PDFs. Microlink is ${SPEED.averageRatio}× faster on average in our benchmark and adds metadata extraction, link previews, and remote JS in one API.`,
-  currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
 

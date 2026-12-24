@@ -390,7 +390,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'apiflash',
   name: META_TITLE,
   description: `Compare Microlink and ApiFlash for production screenshot workloads. ${META_FACTS}. It covers screenshots, PDF, metadata, previews, and remote JS from one\u00a0API.`,
-  currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
 

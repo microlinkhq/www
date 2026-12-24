@@ -73,6 +73,7 @@ import {
   SCREENSHOT_CACHING_ANSWER
 } from 'components/pages/screenshot/tool/faq-answers'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 const MAX_SCREENSHOT_PREVIEW_HEIGHT = 542
 
@@ -582,7 +583,7 @@ export const Head = () => (
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD',
+          priceCurrency: OFFER_CURRENCY,
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} full page screenshots per day`
         }
       },

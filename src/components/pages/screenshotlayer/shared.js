@@ -618,7 +618,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'screenshotlayer',
   name: 'Screenshotlayer Alternative for More Throughput |\u00a0Microlink',
   description: `Compare Microlink and Screenshotlayer when bursty screenshot workloads start running into plan caps, overages, and slower cold starts. Microlink has no rate limit on paid plans, covers ${MICROLINK_VOLUME_LABEL} requests on ${PLAN.name} for ${MICROLINK_PRICE_LABEL} a month, and was ${SPEED.averageRatio}× faster on average on the ${SPEED.urls} shared benchmark\u00a0URLs.`,
-  currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
 

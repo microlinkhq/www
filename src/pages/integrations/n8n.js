@@ -20,7 +20,7 @@ import {
 import { toFaqQuestions } from 'components/patterns/ProductStory/structured'
 
 import { theme, SECTION_VERTICAL_SPACING } from 'theme'
-import { ORGANIZATION } from 'helpers/schema-org'
+import { OFFER_CURRENCY, ORGANIZATION } from 'helpers/schema-org'
 
 const REPOS = ['n8n-nodes-microlink', 'metascraper', 'browserless']
 
@@ -51,7 +51,7 @@ export const Head = () => (
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD'
+          priceCurrency: OFFER_CURRENCY
         },
         provider: ORGANIZATION,
         ...(getRepoStars(REPOS[0]) > 0 && {

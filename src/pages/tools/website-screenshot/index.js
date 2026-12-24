@@ -69,6 +69,7 @@ import {
 } from 'components/pages/screenshot/tool/viewport/aspect-ratio'
 import { ViewportField } from 'components/pages/screenshot/tool/viewport/viewport-field'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 const SOLID_COLORS = [
   '#000000',
@@ -722,7 +723,7 @@ export const Head = () => (
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD',
+          priceCurrency: OFFER_CURRENCY,
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} screenshots per day`
         }
       },

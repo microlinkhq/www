@@ -49,6 +49,7 @@ import {
 } from 'components/patterns/Tools/settings'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 const PortraitIcon = () => <Smartphone size={14} aria-hidden='true' />
 
@@ -563,7 +564,7 @@ export const Head = () => (
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD',
+          priceCurrency: OFFER_CURRENCY,
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} mobile screenshots per day`
         }
       },

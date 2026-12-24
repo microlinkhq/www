@@ -76,6 +76,7 @@ import {
 } from 'components/patterns/Tools/settings'
 import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 const FEATURES_LIST = [
   {
@@ -829,7 +830,7 @@ export const Head = () => (
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD',
+          priceCurrency: OFFER_CURRENCY,
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} screenshots per day`
         }
       },

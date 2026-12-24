@@ -379,7 +379,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'gotenberg',
   name: `${META.title} |\u00a0Microlink`,
   description: META.description,
-  currency: 'USD',
   about: {
     '@type': 'Thing',
     name: 'Gotenberg',

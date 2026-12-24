@@ -6,6 +6,7 @@ import { Hero } from 'components/pages/design-md/hero'
 import Faq from 'components/patterns/Faq/Faq'
 import { Link } from 'components/elements/Link'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 const PAGE_URL = 'https://microlink.io/tools/design-md'
 const RESULTS_MAX_WIDTH = '1200px'
@@ -137,7 +138,7 @@ export const Head = () => (
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD',
+          priceCurrency: OFFER_CURRENCY,
           description: 'Free online tool with no login required.',
           priceValidUntil: '2028-12-31'
         }

@@ -484,7 +484,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'scraperapi',
   name: META.title,
   description: META.description,
-  currency: 'EUR',
   webApi: {},
   faqItems: FAQ_ITEMS
 })

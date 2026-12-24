@@ -441,6 +441,5 @@ export const STRUCTURED = alternativeStructured({
   slug: 'docraptor',
   name: 'DocRaptor Alternative That Renders the Page a Browser Sees |\u00a0Microlink',
   description: META.description,
-  currency: 'USD',
   faqItems: FAQ_ITEMS
 })

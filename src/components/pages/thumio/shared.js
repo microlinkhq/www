@@ -637,7 +637,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'thumio',
   name: 'Thum.io Alternative for Fully Loaded Screenshots |\u00a0Microlink',
   description: `Compare Microlink and Thum.io when simple website thumbnails are no longer enough. Microlink delivers fully loaded screenshots, PDF generation, metadata extraction, and broader browser control ${SPEED.averageRatio}× faster on average in our ${SPEED.run} benchmark.`,
-  currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
 

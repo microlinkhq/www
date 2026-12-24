@@ -494,7 +494,6 @@ export const STRUCTURED = alternativeStructured({
   name: 'Firecrawl Alternative: LLM-Ready Markdown, No Credit\u00a0Math',
   description:
     'Compare Microlink and Firecrawl for LLM-ready web data. Microlink converts URLs, PDFs, and office documents into markdown, metadata, and screenshots at a flat per-request price, with the built-in proxy included and a free tier that renews daily.',
-  currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
 

@@ -408,7 +408,7 @@ exports[`alternative page structured data > convertapi 1`] = `
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "EUR"
       }
     }
   },
@@ -496,7 +496,7 @@ exports[`alternative page structured data > docraptor 1`] = `
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "EUR"
       }
     }
   },
@@ -789,7 +789,7 @@ exports[`alternative page structured data > gotenberg 1`] = `
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "EUR"
       }
     }
   },
@@ -1081,7 +1081,7 @@ exports[`alternative page structured data > linkpreview 1`] = `
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "EUR"
       }
     }
   },
@@ -1177,7 +1177,7 @@ exports[`alternative page structured data > opengraph 1`] = `
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "EUR"
       }
     }
   },
@@ -1273,7 +1273,7 @@ exports[`alternative page structured data > pdfcrowd 1`] = `
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "EUR"
       }
     }
   },
@@ -1377,7 +1377,7 @@ exports[`alternative page structured data > pdfshift 1`] = `
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "EUR"
       }
     }
   },
@@ -1673,7 +1673,7 @@ exports[`alternative page structured data > renderkit 1`] = `
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "EUR"
       }
     }
   },

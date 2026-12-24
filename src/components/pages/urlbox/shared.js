@@ -462,7 +462,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'urlbox',
   name: 'Urlbox Alternative for Better Cost Per Render |\u00a0Microlink',
   description: `Compare Microlink and Urlbox when cost per render and broader browser workflows matter. Microlink is ${SPEED.averageRatio}× faster on average in our benchmark, includes ${MICROLINK_REQUESTS} requests at $${PLAN_PRICE} on ${PLAN_NAME}, and covers screenshots, PDF generation, metadata extraction, and more in one\u00a0API.`,
-  currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
 

@@ -25,7 +25,7 @@ import { CAPACITY_REQUESTS_PER_MONTH } from 'helpers/capacity'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { useRequestTimings } from 'components/hook/use-request-timings'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { ORGANIZATION, WEBSITE } from 'helpers/schema-org'
+import { OFFER_CURRENCY, ORGANIZATION, WEBSITE } from 'helpers/schema-org'
 
 const FEATURES = [
   {
@@ -96,7 +96,7 @@ export const Head = () => (
           offers: {
             '@type': 'Offer',
             price: '0',
-            priceCurrency: 'USD',
+            priceCurrency: OFFER_CURRENCY,
             description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day and proxy, headers and ttl. Paid plans scale for high concurrency.`
           },
           keywords:

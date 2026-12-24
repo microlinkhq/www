@@ -18,6 +18,7 @@ import BuildVsBuy from 'components/pages/pricing/build-vs-buy'
 import Testimonials from 'components/pages/pricing/testimonials'
 import Clients from 'components/pages/pricing/clients'
 import Cta from 'components/pages/pricing/cta'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 export const Head = () => {
   const paidOffers = PLANS.map(plan => ({
@@ -57,7 +58,7 @@ export const Head = () => {
         sku: 'free',
         name: `Free · ${FREE_PLAN_REQUESTS_PER_DAY} requests / day`,
         price: '0',
-        priceCurrency: 'EUR',
+        priceCurrency: OFFER_CURRENCY,
         availability: 'https://schema.org/InStock',
         url: 'https://microlink.io/pricing'
       },

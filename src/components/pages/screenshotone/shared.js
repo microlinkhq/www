@@ -457,7 +457,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'screenshotone',
   name: 'ScreenshotOne Alternative for Faster Cold Starts |\u00a0Microlink',
   description: `Compare Microlink and ScreenshotOne for latency-sensitive screenshot workloads. Microlink is ${SPEED.averageRatio}× faster on average (up to ${SPEED.widestGap.ratio}× faster on ${SPEED.widestGap.host}) while also covering PDF generation, metadata extraction, and more in one API.`,
-  currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
 

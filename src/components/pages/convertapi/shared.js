@@ -399,6 +399,5 @@ export const STRUCTURED = alternativeStructured({
   slug: 'convertapi',
   name: `${META.title} |\u00a0Microlink`,
   description: META.description,
-  currency: 'USD',
   faqItems: FAQ_ITEMS
 })

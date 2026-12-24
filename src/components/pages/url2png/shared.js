@@ -535,7 +535,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'url2png',
   name: 'URL2PNG Alternative for a More Modern Screenshot API |\u00a0Microlink',
   description: `Compare Microlink and URL2PNG on documented browser capabilities and pricing. Microlink adds PDF, metadata, previews, and harder-page tooling and covers ${MICROLINK_OFFER} a month against URL2PNG’s\u00a0${COMPETITOR_OFFER}.`,
-  currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
 

@@ -496,7 +496,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'cloudflare',
   name: 'Cloudflare Screenshot Alternative with Batteries\u00a0Included',
   description: `Compare Microlink and Cloudflare Browser Run (formerly Browser Rendering) for screenshots. Microlink removes cookie banners and ads by default, routes captures through a proxy in ${PROXY_LOCATION_COUNTRIES} countries on request, and returns CDN-hosted capture URLs you can embed without a backend.`,
-  currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
 

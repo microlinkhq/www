@@ -403,7 +403,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'scrapingbee',
   name: META.title,
   description: META.description,
-  currency: 'EUR',
   webApi: {},
   faqItems: FAQ_ITEMS,
   keepFaqSpacing: true

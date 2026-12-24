@@ -64,7 +64,7 @@ import {
   ApiBannerImage,
   ApiBannerPicture
 } from 'components/patterns/Tools/marketing/api-banner'
-import { ORGANIZATION } from 'helpers/schema-org'
+import { OFFER_CURRENCY, ORGANIZATION } from 'helpers/schema-org'
 
 const FEATURES_LIST = [
   {
@@ -767,14 +767,11 @@ export const Head = () => (
         url: 'https://microlink.io/tools/website-to-pdf',
         applicationCategory: ['DeveloperApplication', 'UtilitiesApplication'],
         operatingSystem: 'WebApplication',
-        provider: {
-          ...ORGANIZATION,
-          '@id': 'https://microlink.io/#organization'
-        },
+        provider: ORGANIZATION,
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'EUR',
+          priceCurrency: OFFER_CURRENCY,
           description: `Free tier: save up to ${KEYLESS_REQUESTS_PER_DAY} web pages as PDF per day, no credit card required`
         }
       },
