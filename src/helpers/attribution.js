@@ -57,13 +57,41 @@ const isFresh = (entry, now) => {
   )
 }
 
+const changeListeners = new Set()
+
+const notifyChange = () => changeListeners.forEach(listener => listener())
+
+export const onAttributionChange = listener => {
+  const onStorage = ({ key }) => {
+    if (key === null || key === ATTRIBUTION_STORAGE_KEY) listener()
+  }
+  const onPageShow = ({ persisted }) => {
+    if (persisted) listener()
+  }
+  changeListeners.add(listener)
+  window.addEventListener('storage', onStorage)
+  window.addEventListener('pageshow', onPageShow)
+  return () => {
+    changeListeners.delete(listener)
+    window.removeEventListener('storage', onStorage)
+    window.removeEventListener('pageshow', onPageShow)
+  }
+}
+
+const removeEntry = storage => {
+  try {
+    storage.removeItem(ATTRIBUTION_STORAGE_KEY)
+    notifyChange()
+  } catch {}
+}
+
 const readEntry = (storage, now) => {
   try {
     const raw = storage.getItem(ATTRIBUTION_STORAGE_KEY)
     if (!raw) return undefined
     const entry = JSON.parse(raw)
     if (!entry || typeof entry !== 'object' || !isFresh(entry, now)) {
-      storage.removeItem(ATTRIBUTION_STORAGE_KEY)
+      removeEntry(storage)
       return undefined
     }
     return entry
@@ -75,6 +103,7 @@ const readEntry = (storage, now) => {
 const writeEntry = (storage, entry) => {
   try {
     storage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(entry))
+    notifyChange()
   } catch {}
   return entry
 }
@@ -143,8 +172,5 @@ export const recordAttribution = ({
   )
 }
 
-export const clearAttribution = ({ storage = getStorage() } = {}) => {
-  try {
-    if (storage) storage.removeItem(ATTRIBUTION_STORAGE_KEY)
-  } catch {}
-}
+export const clearAttribution = ({ storage = getStorage() } = {}) =>
+  removeEntry(storage)

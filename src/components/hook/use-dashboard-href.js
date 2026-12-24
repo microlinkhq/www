@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from '@gatsbyjs/reach-router'
 
-import { getAttribution } from 'helpers/attribution'
+import { getAttribution, onAttributionChange } from 'helpers/attribution'
 import { SIGNUP_PATH, dashboardUrl, eventLocation } from 'helpers/dashboard-url'
 import { trackEvent } from 'helpers/gtag'
 
@@ -18,17 +18,20 @@ export const useDashboardHref = ({
   )
 
   useEffect(() => {
-    setHref(
-      dashboardUrl(dashboardPath, {
-        cta,
-        product,
-        redirect,
-        requests,
-        pathname,
-        attribution: getAttribution(),
-        search: window.location.search
-      })
-    )
+    const updateHref = () =>
+      setHref(
+        dashboardUrl(dashboardPath, {
+          cta,
+          product,
+          redirect,
+          requests,
+          pathname,
+          attribution: getAttribution(),
+          search: window.location.search
+        })
+      )
+    updateHref()
+    return onAttributionChange(updateHref)
   }, [dashboardPath, cta, product, redirect, requests, pathname])
 
   return href
