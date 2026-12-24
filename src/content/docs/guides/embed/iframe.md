@@ -59,11 +59,11 @@ const withHttps = url => url.replace(/^\/\//, 'https://')
 
 const readMarkup = html => {
   const page = new DOMParser().parseFromString(html, 'text/html')
-  ;['src', 'href'].forEach(name => {
+  for (const name of ['src', 'href']) {
     page.querySelectorAll(`[${name}^="//"]`).forEach(node => {
       node.setAttribute(name, withHttps(node.getAttribute(name)))
     })
-  })
+  }
   return page
 }
 

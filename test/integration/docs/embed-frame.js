@@ -5,7 +5,6 @@ import { runInNewContext } from 'node:vm'
 import { describe, expect, test } from 'vitest'
 
 const DOCS = path.resolve('src/content/docs')
-const GUIDE = path.join(DOCS, 'guides/embed/iframe.md')
 const MARKUP = String.raw`(?:\w+\??\.)*html\b`
 const UNSAFE_EMBED = new RegExp(
   [
@@ -33,9 +32,9 @@ const framingExamples = docs.flatMap(file =>
 )
 
 const loadHelper = () => {
-  const [, source] = fs
-    .readFileSync(GUIDE, 'utf8')
-    .match(/```js\n(const SANDBOX[\s\S]*?)\n```/)
+  const [, source] = read('guides/embed/iframe.md').match(
+    /```js\n(const SANDBOX[\s\S]*?)\n```/
+  )
   return runInNewContext(
     `${source.replace('export const', 'const')}\ncreateEmbedFrame`,
     {
