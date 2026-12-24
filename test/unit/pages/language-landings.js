@@ -2,6 +2,7 @@ import { createElement, isValidElement } from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
 import { LangLandingsNav } from '../../../src/components/patterns/LangLandings'
+import toPlainText from '../../../src/components/patterns/Faq/to-plain-text'
 import { LANGUAGES } from '../../../src/components/patterns/LangLandings/languages'
 import { configLeaves } from '../../utils/config-leaves'
 import { renderMarkup } from '../../utils/render-markup'
@@ -163,6 +164,18 @@ describe('language landings', () => {
     expect(config.features.items).toHaveLength(9)
     expect(config.faq.questions.length).toBeGreaterThanOrEqual(6)
   })
+
+  test.each(LANDINGS)(
+    '$href says that a key goes to the pro endpoint',
+    async ({ href }) => {
+      const { faq } = await loadConfig(href)
+      const answers = faq.questions
+        .map(({ answer }) => toPlainText(answer))
+        .filter(text => text.includes('x-api-key'))
+      expect(answers).toHaveLength(1)
+      expect(answers[0]).toContain('pro.microlink.io')
+    }
+  )
 
   test.each(LANDINGS)(
     '$href points its links, schema and signups at itself',

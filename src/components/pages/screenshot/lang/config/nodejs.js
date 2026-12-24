@@ -2,6 +2,7 @@ import React from 'react'
 
 import { Link } from 'components/elements/Link'
 import { freeKeyAnswer } from 'components/patterns/LangLandingPage/free-key'
+import { SDK_SWITCHES_ENDPOINT } from 'components/patterns/LangLandingPage/key-endpoint'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 
 import { screenshotLanding } from '../landing'
@@ -365,11 +366,10 @@ http
         answer: (
           <>
             {freeKeyAnswer('capturing')}
+            {SDK_SWITCHES_ENDPOINT}
             <div>
-              Pass <code>apiKey</code> to <code>createClient()</code> and the
-              key travels on every request. When you need more volume, pick a
-              paid plan: same key, bigger quota. See{' '}
-              <Link href='/pricing'>pricing</Link> for the limits.
+              When you need more volume, pick a paid plan: same key, bigger
+              quota. See <Link href='/pricing'>pricing</Link> for the limits.
             </div>
           </>
         )
