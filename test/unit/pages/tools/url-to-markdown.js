@@ -23,6 +23,10 @@ vi.mock('helpers/microlink', () => ({
 
 const MARKDOWN = 'A paragraph only the answer has.'
 
+const refuse = async () => {
+  throw new Error('denied')
+}
+
 describe('URL to markdown tool', () => {
   let page
 
@@ -44,6 +48,7 @@ describe('URL to markdown tool', () => {
 
   afterEach(async () => {
     await page.unmount()
+    vi.useRealTimers()
     vi.unstubAllGlobals()
   })
 
@@ -57,13 +62,7 @@ describe('URL to markdown tool', () => {
 
   test.each([
     ['confirms a copy', async () => {}, true],
-    [
-      'confirms nothing when the browser refuses the copy',
-      async () => {
-        throw new Error('denied')
-      },
-      false
-    ]
+    ['confirms nothing when the browser refuses the copy', refuse, false]
   ])('%s', async (_, writeText, confirms) => {
     vi.stubGlobal('navigator', { clipboard: { writeText } })
     page = await mountToolPage(MarkdownPage)
@@ -96,10 +95,6 @@ describe('URL to markdown tool', () => {
     page = await mountToolPage(MarkdownPage)
   }
 
-  const refuse = async () => {
-    throw new Error('denied')
-  }
-
   test.each([
     ['a history card confirms a copy', async () => {}, true],
     ['a history card confirms nothing on a refused copy', refuse, false]
@@ -119,7 +114,6 @@ describe('URL to markdown tool', () => {
     expect(isConfirmed(HISTORY[1])).toBe(true)
     await page.wait(500)
     expect(isConfirmed(HISTORY[1])).toBe(false)
-    vi.useRealTimers()
   })
 
   test('a second copy of the result keeps its confirmation for the full time', async () => {
@@ -135,6 +129,5 @@ describe('URL to markdown tool', () => {
     expect(page.button('Copied')).toBeDefined()
     await page.wait(500)
     expect(page.button('Copied')).toBeUndefined()
-    vi.useRealTimers()
   })
 })

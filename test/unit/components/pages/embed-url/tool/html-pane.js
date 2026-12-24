@@ -19,6 +19,7 @@ const copyWith = async writeText => {
 
 afterEach(async () => {
   await page.unmount()
+  vi.useRealTimers()
   vi.unstubAllGlobals()
 })
 
@@ -46,5 +47,4 @@ test('a second copy keeps its confirmation for the full time', async () => {
   expect(page.byLabel(COPIED)).toBeDefined()
   await page.wait(500)
   expect(page.byLabel(COPIED)).toBeUndefined()
-  vi.useRealTimers()
 })
