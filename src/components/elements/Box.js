@@ -9,7 +9,7 @@ import {
 } from '@techstack/styled-system'
 
 import styled from 'styled-components'
-import { withoutContrastOverColor } from '../../theme/css'
+import { withoutContrastOverColor } from 'theme'
 
 const boxStyles = compose(
   border,

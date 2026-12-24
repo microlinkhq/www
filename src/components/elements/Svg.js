@@ -1,7 +1,7 @@
 import { compose, color, space, layout, system } from '@techstack/styled-system'
 import styled from 'styled-components'
 import React from 'react'
-import { withoutContrastOverColor } from '../../theme/css'
+import { withoutContrastOverColor } from 'theme'
 
 const transform = system({
   prop: 'transform',

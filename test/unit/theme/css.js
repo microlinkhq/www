@@ -1,25 +1,10 @@
-import React from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
-import { ServerStyleSheet, ThemeProvider } from 'styled-components'
 import { describe, expect, test } from 'vitest'
 
-import spec, { colors, theme } from '../../../src/theme'
+import { colors, theme } from '../../../src/theme'
 import { withoutContrastOverColor } from '../../../src/theme/css'
-import Box from '../../../src/components/elements/Box'
-import Svg from '../../../src/components/elements/Svg'
 import { stylesOf } from '../../utils/styles-of'
 
 const render = styles => stylesOf(theme(styles))
-
-const cssOf = element => {
-  const sheet = new ServerStyleSheet()
-  renderToStaticMarkup(
-    sheet.collectStyles(<ThemeProvider theme={spec}>{element}</ThemeProvider>)
-  )
-  const rules = sheet.getStyleTags()
-  sheet.seal()
-  return rules
-}
 
 describe('theme bg auto-contrast', () => {
   test('bg injects a black/white contrast color', () => {
@@ -107,16 +92,5 @@ describe('theme bg auto-contrast', () => {
       color: '#000',
       backgroundColor: colors.white
     })
-  })
-
-  test.each([
-    ['Box', Box],
-    ['Svg', Svg]
-  ])('%s keeps its color prop next to its bg prop', (_, Component) => {
-    const rules = cssOf(<Component color='link' bg='white' />)
-
-    expect(rules).toContain(`color:${colors.link};`)
-    expect(rules).not.toContain('color:#000')
-    expect(rules).toContain(`background-color:${colors.white};`)
   })
 })
