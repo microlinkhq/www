@@ -18,6 +18,8 @@ const values = [
     'a b c'
   ],
   ['an element without children', ['a', <br key='br' />, 'b'], 'ab'],
+  ['a zero inside an element', ['a ', <b key='b'>{0}</b>], 'a 0'],
+  ['a bare zero', 0, '0'],
   ['no children', undefined, '']
 ]
 

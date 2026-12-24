@@ -613,8 +613,16 @@
       "destination": "/link-preview.md"
     },
     {
+      "source": "/docs/sdk/integrations/:path*.md",
+      "destination": "/link-preview.md"
+    },
+    {
       "source": "/docs/sdk/integrations/:path*",
       "destination": "/link-preview"
+    },
+    {
+      "source": "/docs/sdk/parameters/:path*.md",
+      "destination": "/link-preview.md"
     },
     {
       "source": "/docs/sdk/parameters/:path*",

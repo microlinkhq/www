@@ -1,9 +1,9 @@
 import { Children, isValidElement } from 'react'
 
-import { hasChildren } from './has-children'
-
 export const childrenTextAll = children =>
-  Children.toArray(children).reduce((acc, child) => {
-    if (hasChildren(child)) return acc + childrenTextAll(child.props.children)
-    else return isValidElement(child) ? acc : acc + child
-  }, '')
+  Children.toArray(children).reduce(
+    (acc, child) =>
+      acc +
+      (isValidElement(child) ? childrenTextAll(child.props.children) : child),
+    ''
+  )
