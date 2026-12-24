@@ -13,14 +13,10 @@ import {
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { formatNumber } from 'helpers/format-number'
 import {
   FREE_PLAN_SCOPE,
   OFFICE_FIDELITY,
-  MICROLINK_PDF_OFFER,
-  MICROLINK_PDF_PER_THOUSAND,
-  MICROLINK_PDF_PRICE,
-  MICROLINK_PDF_VOLUME,
+  ENTRY_PDF_OFFER,
   PDF_HERO_EXAMPLES,
   pdfComparisonRows
 } from 'components/pages/pdf/alternative'
@@ -40,7 +36,7 @@ export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 export const HERO = {
   competitor: 'Gotenberg',
   tagline: 'with no containers to\u00a0run',
-  description: `Gotenberg is Chromium and LibreOffice conversion in a Docker image you host, size and harden. Microlink runs the browsers for you, one request per PDF: ${MICROLINK_PDF_OFFER} a\u00a0month.`,
+  description: `Gotenberg is Chromium and LibreOffice conversion in a Docker image you host, size and harden. Microlink runs the browsers for you, one request per PDF: ${ENTRY_PDF_OFFER.offer} a\u00a0month.`,
   cta: 'alternative-gotenberg:hero',
   ctaLabel: 'Get your free API key',
   secondaryHref: '/pdf',
@@ -112,9 +108,9 @@ export const PRICING_CAPTION = (
   <Text>
     Gotenberg costs nothing to download; the servers that run it bill every
     month. Microlink charges one request per <Link href='/pdf'>PDF</Link>,
-    whatever it weighs: {formatNumber(MICROLINK_PDF_VOLUME)} for $
-    {MICROLINK_PDF_PRICE} a month, ${MICROLINK_PDF_PER_THOUSAND} per&nbsp;1,000,
-    with no containers to keep&nbsp;up.
+    whatever it weighs: {ENTRY_PDF_OFFER.volumeLabel} for $
+    {ENTRY_PDF_OFFER.price} a month, ${ENTRY_PDF_OFFER.perThousand}{' '}
+    per&nbsp;1,000, with no containers to keep&nbsp;up.
   </Text>
 )
 
@@ -258,7 +254,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How many PDFs can one Gotenberg container convert at once?',
-    text: `${CHROMIUM_CONCURRENT_CONVERSIONS} Chromium conversions at a time, while LibreOffice converts one file at a time. Chromium restarts every ${CHROMIUM_RESTART_AFTER} conversions by default, and the API times out after ${COMPETITOR_TIMEOUT_SECONDS} seconds by default. More traffic means more containers to run and pay for. Microlink publishes no conversions-per-minute or concurrency figure, and each request has a ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second timeout on Pro and ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan.`,
+    text: `${CHROMIUM_CONCURRENT_CONVERSIONS} Chromium conversions at a time, while LibreOffice converts one file at a time. Chromium restarts every ${CHROMIUM_RESTART_AFTER} conversions by default, and the API times out after ${COMPETITOR_TIMEOUT_SECONDS} seconds by default. More traffic means more containers to run and pay for. Microlink publishes no conversions-per-minute or concurrency figure, and each request has a ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second timeout on paid plans and ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan.`,
     answer: (
       <>
         <div>
@@ -272,8 +268,8 @@ export const FAQ_ITEMS = [
         <div>
           Microlink publishes no conversions-per-minute or concurrency figure,
           and each request has a {PRO_PLAN_REQUEST_TIMEOUT_SECONDS}&nbsp;second
-          timeout on Pro and {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the
-          free&nbsp;plan.
+          timeout on paid plans and {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds
+          on the free&nbsp;plan.
         </div>
       </>
     )

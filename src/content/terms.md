@@ -32,7 +32,7 @@ The Services are provided by Microlink Labs, S.L. (“**Microlink**”, “**we*
 
 ## 4. Cancellation and refunds
 
-4.1 You can cancel Free and Pro plans at any time by emailing [hello@microlink.io](mailto:hello@microlink.io) from the address you signed up with. We process cancellations within 24 hours and you keep access until the end of the period already paid.
+4.1 You can cancel Free and self-serve paid plans at any time by emailing [hello@microlink.io](mailto:hello@microlink.io) from the address you signed up with. We process cancellations within 24 hours and you keep access until the end of the period already paid.
 
 4.2 Business and Enterprise plans follow the term and cancellation conditions of the signed agreement, including any annual commitment.
 

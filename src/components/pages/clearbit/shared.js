@@ -10,7 +10,14 @@ import {
   FREE_PLAN_REQUESTS_PER_DAY,
   KEYLESS_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
-import { ENTRY_VOLUME, RATE_USD, STARTING_PRICE_USD } from 'helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  ENTRY_RATE_USD,
+  ENTRY_VOLUME,
+  LOWEST_RATE_USD,
+  STARTING_PRICE_USD,
+  TOP_PLAN
+} from 'helpers/pro-plans'
 import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 
 export const CLEARBIT_SHUTDOWN_DATE = 'December 8, 2025'
@@ -274,7 +281,7 @@ export const COMPARISON = {
       href: '/pricing',
       microlink: `${STARTING_PRICE_USD} for ${ENTRY_VOLUME}`,
       logodev: '$33 for 1,000,000',
-      note: `Microlink bills one request per call at ${RATE_USD} per 1,000, and a cache hit is free. Logo.dev Startup is $33 a month for 1,000,000 logo CDN requests.`
+      note: `Microlink ${DEFAULT_PLAN.name} bills one request per call at ${ENTRY_RATE_USD} per 1,000, ${TOP_PLAN.name} brings that down to ${LOWEST_RATE_USD}, and a cache hit is free. For logos alone Logo.dev costs far less: Startup is $33 a month for 1,000,000 logo CDN requests.`
     }
   ],
   note: 'Last verified: November 2026. Check each product’s docs for the latest.'
@@ -282,10 +289,11 @@ export const COMPARISON = {
 
 export const PRICING_CAPTION = (
   <Text>
-    One price per 1,000 requests on every Pro tier, and one quota behind every
-    product. A request returns the <Link href='/brand'>logo</Link>, its palette
-    and the page <Link href='/metadata'>metadata</Link> together, and a cached
-    response costs nothing.
+    From {ENTRY_RATE_USD} per 1,000 requests on {DEFAULT_PLAN.name} down to{' '}
+    {LOWEST_RATE_USD} on {TOP_PLAN.name}, and one quota behind every product. A
+    request returns the <Link href='/brand'>logo</Link>, its palette and the
+    page <Link href='/metadata'>metadata</Link> together, and a cached response
+    costs nothing.
   </Text>
 )
 
@@ -324,7 +332,7 @@ export const HONESTY = {
     },
     {
       title: 'Millions of impressions a month',
-      description: `Logo.dev Startup is $33 a month for 1,000,000 images, and Brandfetch publishes a fair use limit of 1,000,000 requests a month on its free plan, for logos hotlinked from an img tag. Microlink starts at ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} requests, priced for work that reads the page.`
+      description: `Logo.dev Startup is $33 a month for 1,000,000 images, and Brandfetch publishes a fair use limit of 1,000,000 requests a month on its free plan, for logos hotlinked from an img tag. Microlink ${DEFAULT_PLAN.name} is ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} requests, priced for work that reads the page.`
     }
   ]
 }

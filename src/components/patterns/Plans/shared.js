@@ -20,9 +20,6 @@ export const formatPrice = (prices, currencyCode) => {
   return value.toFixed(0)
 }
 
-export const planDisplay = (activePlan, id) =>
-  activePlan === id ? 'flex' : ['none', 'none', 'flex', 'flex']
-
 export const PLAN_CARD_MAX_WIDTH = '380px'
 
 export const PricingCard = styled(Flex)`
@@ -39,7 +36,11 @@ export const PricingCard = styled(Flex)`
   border: solid 1px ${colors.gray4};
 `
 
-export const ProPricingCard = styled(PricingCard)`
+export const PaidPricingCard = styled(PricingCard)`
+  ${theme({ px: 3 })}
+`
+
+export const FeaturedPricingCard = styled(PaidPricingCard)`
   border: 2px solid transparent;
   background: linear-gradient(${colors.white}, ${colors.white}) padding-box,
     ${gradient} border-box;
@@ -152,15 +153,4 @@ export const PlanAction = ({ children }) => (
   </Flex>
 )
 
-export const planTabId = plan => `plan-tab-${plan}`
-
-export const planPanelId = plan => `panel-${plan}`
-
-export const planPanelProps = (plan, tabbed) =>
-  tabbed
-    ? {
-        id: planPanelId(plan),
-        role: 'tabpanel',
-        'aria-labelledby': planTabId(plan)
-      }
-    : { id: planPanelId(plan) }
+export const planCardId = plan => `plan-${plan}`

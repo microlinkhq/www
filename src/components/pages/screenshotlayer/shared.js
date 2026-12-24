@@ -3,7 +3,6 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import {
   GradientText,
-  MICROLINK_PLAN,
   alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
@@ -14,7 +13,7 @@ import {
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import { planForVolume, pricePerThousand } from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
@@ -31,16 +30,16 @@ const OVERAGE_BLOCK = 10000
 export const COMPETITOR_RATE_LIMIT = 45
 const THOUSAND = 1000
 const CENTS = 100
-const MICROLINK_VOLUME = DEFAULT_PLAN.reqsPerMonthTotal
+const PLAN = planForVolume(COMPETITOR_VOLUME)
+const PLAN_PRICE = PLAN.monthlyPrice.USD
+const OVERAGE_EXAMPLE_VOLUME = 80000
+const OVERAGE_EXAMPLE_COST =
+  COMPETITOR_PRICE +
+  ((OVERAGE_EXAMPLE_VOLUME - COMPETITOR_VOLUME) / OVERAGE_BLOCK) *
+    COMPETITOR_OVERAGE_PER_10K
 
-export const VOLUME_ADVANTAGE_PCT = Math.floor(
-  ((MICROLINK_VOLUME - COMPETITOR_VOLUME) / COMPETITOR_VOLUME) * 100
-)
-export const PRICE_REDUCTION_PCT = Math.floor(
-  ((COMPETITOR_PRICE - MICROLINK_PLAN.price) / COMPETITOR_PRICE) * 100
-)
-
-export const MICROLINK_PRICE_LABEL = formatPrice(MICROLINK_PLAN.price)
+const MICROLINK_PRICE_LABEL = formatPrice(PLAN_PRICE)
+const MICROLINK_PER_THOUSAND_LABEL = `$${pricePerThousand(PLAN, 'USD')}`
 export const COMPETITOR_PRICE_LABEL = formatPrice(COMPETITOR_PRICE)
 const formatCents = amount => `$${amount.toFixed(2)}`
 const perThousand = (price, volume) =>
@@ -59,7 +58,9 @@ export const OVERAGE_MULTIPLE = Math.round(
   OVERAGE_PER_THOUSAND / PLAN_PER_THOUSAND
 )
 const BENCHMARK_TIMESTAMP = '2026-04-16T15:09:25.379Z'
-export const MICROLINK_VOLUME_LABEL = formatNumber(MICROLINK_VOLUME)
+const MICROLINK_VOLUME_LABEL = PLAN.reqsPerMonth
+const OVERAGE_EXAMPLE_VOLUME_LABEL = formatNumber(OVERAGE_EXAMPLE_VOLUME)
+const OVERAGE_EXAMPLE_COST_LABEL = formatCents(OVERAGE_EXAMPLE_COST)
 export const COMPETITOR_VOLUME_LABEL = formatNumber(COMPETITOR_VOLUME)
 
 export const BENCHMARK_DATA = {
@@ -195,22 +196,18 @@ export const SPEED = benchmarkClaims(BENCHMARK_DATA, 'screenshotlayer')
 const CHECKED_AT = '2026-11-18'
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 
-const EXTRA_MONTHLY_COST_LABEL = formatPrice(
-  Number((COMPETITOR_PRICE - MICROLINK_PLAN.price).toFixed(2))
-)
-export const FEWER_REQUESTS_LABEL = formatNumber(
-  MICROLINK_VOLUME - COMPETITOR_VOLUME
-)
+const EXTRA_MONTHLY_COST_LABEL = formatCents(PLAN_PRICE - COMPETITOR_PRICE)
 
 export const PRICE_COMPARISON = {
   title: (
     <AlternativePricingTitle
-      lead='More headroom.'
-      highlight={'Less cap\u00a0math.'}
+      lead='Screenshotlayer costs less.'
+      highlight={'Microlink has no rate\u00a0cap.'}
     />
   ),
-  caption: `Microlink bills requests: ${MICROLINK_VOLUME_LABEL} for ${MICROLINK_PRICE_LABEL}\u00a0per\u00a0month. Screenshotlayer\u00a0Professional bills snapshots: ${COMPETITOR_VOLUME_LABEL} for ${COMPETITOR_PRICE_LABEL}\u00a0per\u00a0month.`,
+  caption: `Microlink\u00a0${PLAN.name} bills requests: ${MICROLINK_VOLUME_LABEL} for ${MICROLINK_PRICE_LABEL}\u00a0per\u00a0month. Screenshotlayer\u00a0Professional bills snapshots: ${COMPETITOR_VOLUME_LABEL} for ${COMPETITOR_PRICE_LABEL}\u00a0per\u00a0month.`,
   microlink: {
+    plan: PLAN,
     cta: 'alternative-screenshotlayer:pricing',
     secondaryHref: '/screenshot',
     secondaryLabel: 'Explore the Screenshot API',
@@ -235,11 +232,11 @@ export const PRICE_COMPARISON = {
     source: 'https://screenshotlayer.com/pricing',
     checkedAt: CHECKED_AT
   },
-  note: `Screenshotlayer Professional costs ${EXTRA_MONTHLY_COST_LABEL} more per month and includes ${FEWER_REQUESTS_LABEL} fewer snapshots.`
+  note: `At ${COMPETITOR_VOLUME_LABEL} snapshots a month, Screenshotlayer Professional costs ${EXTRA_MONTHLY_COST_LABEL} less. At ${OVERAGE_EXAMPLE_VOLUME_LABEL}, its overage brings the bill to ${OVERAGE_EXAMPLE_COST_LABEL}, above Microlink ${PLAN.name} at\u00a0${MICROLINK_PRICE_LABEL}.`
 }
 
 export const CTA = {
-  caption: `${VOLUME_ADVANTAGE_PCT}% more monthly volume for ${PRICE_REDUCTION_PCT}% less, no rate limit on paid plans.`,
+  caption: `No rate limit on paid plans, ${SPEED.averageRatio}× faster on average in our benchmark, and PDF, metadata, and previews on the same key.`,
   cta: 'alternative-screenshotlayer:footer-cta',
   links: [
     { href: '/screenshot', label: 'Explore the Screenshot API' },
@@ -309,7 +306,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does pricing compare once I outgrow the free plan?',
-    text: `Screenshotlayer Professional is ${COMPETITOR_PRICE_LABEL} per month for ${COMPETITOR_VOLUME_LABEL} snapshots. Microlink is ${MICROLINK_PRICE_LABEL} per month for ${MICROLINK_VOLUME_LABEL} requests. That means Microlink gives you ${VOLUME_ADVANTAGE_PCT}% more monthly volume for ${PRICE_REDUCTION_PCT}% less. Screenshotlayer’s published overage on Professional is\u00a0${OVERAGE_LABEL}.`,
+    text: `Screenshotlayer Professional is ${COMPETITOR_PRICE_LABEL} per month for ${COMPETITOR_VOLUME_LABEL} snapshots. That is the lower price if you stay inside it. Microlink ${PLAN.name} is ${MICROLINK_PRICE_LABEL} per month for ${MICROLINK_VOLUME_LABEL} requests, ${MICROLINK_PER_THOUSAND_LABEL} per 1,000 against ${PLAN_PER_THOUSAND_LABEL}. Screenshotlayer’s published overage on Professional is ${OVERAGE_LABEL}, so ${OVERAGE_EXAMPLE_VOLUME_LABEL} snapshots come to\u00a0${OVERAGE_EXAMPLE_COST_LABEL}.`,
     answer: (
       <>
         <div>
@@ -318,18 +315,20 @@ export const FAQ_ITEMS = [
             {COMPETITOR_PRICE_LABEL}/month for {COMPETITOR_VOLUME_LABEL}{' '}
             snapshots
           </b>
-          . Microlink is{' '}
-          <b>
-            {MICROLINK_PRICE_LABEL}/month for {MICROLINK_VOLUME_LABEL}
-            &nbsp;requests
-          </b>
-          .
+          . That is the lower price if you stay inside&nbsp;it.
         </div>
         <div>
-          That means Microlink gives you <b>{VOLUME_ADVANTAGE_PCT}% more</b>{' '}
-          monthly volume for <b>{PRICE_REDUCTION_PCT}% less</b>.
+          Microlink {PLAN.name} is{' '}
+          <b>
+            {MICROLINK_PRICE_LABEL}/month for {MICROLINK_VOLUME_LABEL} requests
+          </b>
+          , {MICROLINK_PER_THOUSAND_LABEL} per 1,000 against{' '}
+          {PLAN_PER_THOUSAND_LABEL}.
+        </div>
+        <div>
           Screenshotlayer’s published overage on Professional is{' '}
-          <b>{OVERAGE_LABEL}</b>.
+          <b>{OVERAGE_LABEL}</b>, so {OVERAGE_EXAMPLE_VOLUME_LABEL} snapshots
+          come to {OVERAGE_EXAMPLE_COST_LABEL}.
         </div>
       </>
     )
@@ -382,7 +381,7 @@ export const FAQ_ITEMS = [
   {
     question:
       'Is Screenshotlayer still fine if I only need simple screenshot URLs?',
-    text: 'Yes. If your use case is strictly screenshot-first and you like a simple signed URL model, Screenshotlayer is still a reasonable option. Its lower-priced entry plan, dedicated worker model, and built-in S3 or FTP export can make sense for some teams. Microlink fits when screenshot capture starts touching metadata, PDFs, previews, anti-bot handling, or bursty traffic that runs into plan\u00a0caps.'
+    text: `Yes. If your use case is strictly screenshot-first and you like a simple signed URL model, Screenshotlayer is still a reasonable option. Its lower price at ${COMPETITOR_VOLUME_LABEL} snapshots, dedicated worker model, and built-in S3 or FTP export can make sense for some teams. Microlink fits when screenshot capture starts touching metadata, PDFs, previews, anti-bot handling, or bursty traffic that runs into plan\u00a0caps.`
   }
 ]
 
@@ -510,19 +509,19 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '02',
-    title: `${VOLUME_ADVANTAGE_PCT}% more monthly volume for ${PRICE_REDUCTION_PCT}%\u00a0less`,
+    title: `${MICROLINK_VOLUME_LABEL} requests on one\u00a0plan`,
     description: (
       <>
         Screenshotlayer Professional is{' '}
         <b>
           {COMPETITOR_PRICE_LABEL} for {COMPETITOR_VOLUME_LABEL} snapshots
         </b>
-        . Microlink is{' '}
+        , the lower price if you stay inside it. Microlink {PLAN.name} is{' '}
         <b>
           {MICROLINK_PRICE_LABEL} for {MICROLINK_VOLUME_LABEL} requests
         </b>
-        . That is <b>{VOLUME_ADVANTAGE_PCT}% more included volume</b> while
-        paying <b>{PRICE_REDUCTION_PCT}%&nbsp;less</b>.
+        , which is {MICROLINK_PER_THOUSAND_LABEL} per 1,000 when you use the
+        whole&nbsp;plan.
       </>
     )
   },
@@ -534,9 +533,10 @@ const WHY_SWITCH_ITEMS = [
         Screenshotlayer Professional works out to{' '}
         <b>{PLAN_PER_THOUSAND_LABEL} per 1,000 snapshots</b> inside the plan.
         Past {COMPETITOR_VOLUME_LABEL}, the published overage is{' '}
-        <b>{OVERAGE_LABEL}</b>. Microlink includes{' '}
-        <b>{FEWER_REQUESTS_LABEL} more requests</b> in the base plan, so a
-        traffic spike has more room before it reaches the&nbsp;limit.
+        <b>{OVERAGE_LABEL}</b>. At {OVERAGE_EXAMPLE_VOLUME_LABEL} snapshots that
+        comes to <b>{OVERAGE_EXAMPLE_COST_LABEL}</b>, against{' '}
+        {MICROLINK_PRICE_LABEL} for Microlink {PLAN.name}, which covers{' '}
+        {MICROLINK_VOLUME_LABEL}&nbsp;requests.
       </>
     )
   },
@@ -609,17 +609,15 @@ const HONESTY_ITEMS = [
   }
 ]
 
-const PRICING_SUMMARY = `${MICROLINK_VOLUME_LABEL} requests for ${MICROLINK_PRICE_LABEL} against Screenshotlayer ${COMPETITOR_VOLUME_LABEL} for ${COMPETITOR_PRICE_LABEL}`
-
 export const META = {
   title: 'Screenshotlayer Alternative for More Throughput',
-  description: `Microlink vs Screenshotlayer: ${MICROLINK_VOLUME_LABEL} requests for ${MICROLINK_PRICE_LABEL} against ${COMPETITOR_VOLUME_LABEL} snapshots for ${COMPETITOR_PRICE_LABEL}, and ${SPEED.averageRatio}× faster on average in our benchmark.`
+  description: `Microlink vs Screenshotlayer: no rate limit on paid plans, ${SPEED.averageRatio}× faster on average in our benchmark, and PDF, metadata, and link previews on one key.`
 }
 
 export const STRUCTURED = alternativeStructured({
   slug: 'screenshotlayer',
   name: 'Screenshotlayer Alternative for More Throughput |\u00a0Microlink',
-  description: `Compare Microlink and Screenshotlayer when bursty screenshot workloads start running into plan caps, overages, and slower cold starts. Microlink gives you ${PRICING_SUMMARY}, no rate limit on paid plans, and ${SPEED.averageRatio}× faster on average on the ${SPEED.urls} shared benchmark\u00a0URLs.`,
+  description: `Compare Microlink and Screenshotlayer when bursty screenshot workloads start running into plan caps, overages, and slower cold starts. Microlink has no rate limit on paid plans, covers ${MICROLINK_VOLUME_LABEL} requests on ${PLAN.name} for ${MICROLINK_PRICE_LABEL} a month, and was ${SPEED.averageRatio}× faster on average on the ${SPEED.urls} shared benchmark\u00a0URLs.`,
   currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
@@ -648,7 +646,6 @@ export const HONESTY = {
       When <GradientText>Screenshotlayer</GradientText> is the better&nbsp;pick.
     </>
   ),
-  caption:
-    'A free plan that never expires, S3 and FTP export, published worker counts, and signed image\u00a0URLs.',
+  caption: `A lower price at ${COMPETITOR_VOLUME_LABEL} snapshots, a free plan that never expires, S3 and FTP export, published worker counts, and signed image\u00a0URLs.`,
   items: HONESTY_ITEMS
 }

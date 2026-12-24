@@ -9,9 +9,11 @@ import LineBreak from 'components/elements/LineBreak'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import LucideIcon from 'components/icons/Lucide'
+import { useCurrencyContext } from 'components/hook/use-currency'
 import Caption from 'components/patterns/Caption/Caption'
+import { entryPlanFor } from 'helpers/pro-plans'
 import { colors, layout, theme, shadows, SECTION_VERTICAL_SPACING } from 'theme'
-import { COMPARISON_ROWS, PLAN_NAMES } from './comparison-rows'
+import { comparisonRows, PLAN_NAMES } from './comparison-rows'
 
 const ComparisonTable = styled(Box)`
   ${theme({ width: '100%', bg: 'white', borderRadius: 3, overflow: 'hidden' })}
@@ -106,7 +108,7 @@ const renderComparisonValue = value => {
   return value
 }
 
-const MobileComparisonStack = ({ plan, planIndex }) => (
+const MobileComparisonStack = ({ plan, planIndex, rows }) => (
   <Box
     css={theme({
       bg: 'white',
@@ -132,7 +134,7 @@ const MobileComparisonStack = ({ plan, planIndex }) => (
       {plan}
     </Text>
     <Box css={theme({ pt: 2, px: 3, pb: 3 })}>
-      {COMPARISON_ROWS.map(({ label, values }) => (
+      {rows.map(({ label, values }) => (
         <Flex
           key={label}
           css={theme({
@@ -154,104 +156,114 @@ const MobileComparisonStack = ({ plan, planIndex }) => (
   </Box>
 )
 
-const Comparison = () => (
-  <Container
-    as='section'
-    id='comparison'
-    css={theme({
-      bg: 'white',
-      maxWidth: '100%',
-      py: SECTION_VERTICAL_SPACING,
-      px: [3, 3, 4, 4],
-      alignItems: 'center'
-    })}
-  >
-    <Box
-      css={theme({
-        textAlign: 'center',
-        maxWidth: layout.normal,
-        pb: [4, 4, 5, 5]
-      })}
-    >
-      <Subhead>
-        Compare every feature,
-        <LineBreak />
-        side by <span css={theme({ color: 'secondary' })}>side</span>.
-      </Subhead>
-      <Caption forwardedAs='div' css={theme({ pt: [3, 3, 4, 4] })}>
-        Every plan, free included, unlocks proxy, headers and ttl. Paid plans
-        add volume, the prompt parameter and a longer timeout. Upgrade or
-        downgrade in a click.
-      </Caption>
-    </Box>
+const Comparison = () => {
+  const [, region] = useCurrencyContext()
+  const rows = comparisonRows(entryPlanFor(region))
 
-    <Box
+  return (
+    <Container
+      as='section'
+      id='comparison'
       css={theme({
-        display: ['none', 'none', 'block', 'block'],
-        width: '100%',
-        maxWidth: layout.large
+        bg: 'white',
+        maxWidth: '100%',
+        py: SECTION_VERTICAL_SPACING,
+        px: [3, 3, 4, 4],
+        alignItems: 'center'
       })}
     >
-      <ComparisonTable role='table'>
-        <Box role='rowgroup'>
-          <ComparisonHeaderRow role='row'>
-            <ComparisonHeaderLabelCell role='columnheader'>
-              Feature
-            </ComparisonHeaderLabelCell>
-            {PLAN_NAMES.map((name, i) =>
-              i === 1
-                ? (
-                  <ComparisonProHeaderPlanCell role='columnheader' key={name}>
-                    {name}
-                  </ComparisonProHeaderPlanCell>
-                  )
-                : (
-                  <ComparisonHeaderPlanCell role='columnheader' key={name}>
-                    {name}
-                  </ComparisonHeaderPlanCell>
-                  )
-            )}
-          </ComparisonHeaderRow>
-        </Box>
-        <Box role='rowgroup'>
-          {COMPARISON_ROWS.map(({ label, values }) => (
-            <ComparisonRow role='row' key={label}>
-              <ComparisonLabelCell role='rowheader'>
-                {label}
-              </ComparisonLabelCell>
-              {values.map((value, i) =>
+      <Box
+        css={theme({
+          textAlign: 'center',
+          maxWidth: layout.normal,
+          pb: [4, 4, 5, 5]
+        })}
+      >
+        <Subhead>
+          Compare every feature,
+          <LineBreak />
+          side by <span css={theme({ color: 'secondary' })}>side</span>.
+        </Subhead>
+        <Caption forwardedAs='div' css={theme({ pt: [3, 3, 4, 4] })}>
+          Every plan, free included, unlocks proxy, headers and ttl. Paid plans
+          add volume, the prompt parameter and a longer timeout. Upgrade or
+          downgrade in a click.
+        </Caption>
+      </Box>
+
+      <Box
+        css={theme({
+          display: ['none', 'none', 'block', 'block'],
+          width: '100%',
+          maxWidth: layout.large
+        })}
+      >
+        <ComparisonTable role='table'>
+          <Box role='rowgroup'>
+            <ComparisonHeaderRow role='row'>
+              <ComparisonHeaderLabelCell role='columnheader'>
+                Feature
+              </ComparisonHeaderLabelCell>
+              {PLAN_NAMES.map((name, i) =>
                 i === 1
                   ? (
-                    <ComparisonProPlanCell role='cell' key={PLAN_NAMES[i]}>
-                      {renderComparisonValue(value)}
-                    </ComparisonProPlanCell>
+                    <ComparisonProHeaderPlanCell role='columnheader' key={name}>
+                      {name}
+                    </ComparisonProHeaderPlanCell>
                     )
                   : (
-                    <ComparisonPlanCell role='cell' key={PLAN_NAMES[i]}>
-                      {renderComparisonValue(value)}
-                    </ComparisonPlanCell>
+                    <ComparisonHeaderPlanCell role='columnheader' key={name}>
+                      {name}
+                    </ComparisonHeaderPlanCell>
                     )
               )}
-            </ComparisonRow>
-          ))}
-        </Box>
-      </ComparisonTable>
-    </Box>
+            </ComparisonHeaderRow>
+          </Box>
+          <Box role='rowgroup'>
+            {rows.map(({ label, values }) => (
+              <ComparisonRow role='row' key={label}>
+                <ComparisonLabelCell role='rowheader'>
+                  {label}
+                </ComparisonLabelCell>
+                {values.map((value, i) =>
+                  i === 1
+                    ? (
+                      <ComparisonProPlanCell role='cell' key={PLAN_NAMES[i]}>
+                        {renderComparisonValue(value)}
+                      </ComparisonProPlanCell>
+                      )
+                    : (
+                      <ComparisonPlanCell role='cell' key={PLAN_NAMES[i]}>
+                        {renderComparisonValue(value)}
+                      </ComparisonPlanCell>
+                      )
+                )}
+              </ComparisonRow>
+            ))}
+          </Box>
+        </ComparisonTable>
+      </Box>
 
-    <Box
-      css={theme({
-        display: ['flex', 'flex', 'none', 'none'],
-        flexDirection: 'column',
-        gap: 3,
-        width: '100%',
-        maxWidth: layout.normal
-      })}
-    >
-      {PLAN_NAMES.map((plan, i) => (
-        <MobileComparisonStack key={plan} plan={plan} planIndex={i} />
-      ))}
-    </Box>
-  </Container>
-)
+      <Box
+        css={theme({
+          display: ['flex', 'flex', 'none', 'none'],
+          flexDirection: 'column',
+          gap: 3,
+          width: '100%',
+          maxWidth: layout.normal
+        })}
+      >
+        {PLAN_NAMES.map((plan, i) => (
+          <MobileComparisonStack
+            key={plan}
+            plan={plan}
+            planIndex={i}
+            rows={rows}
+          />
+        ))}
+      </Box>
+    </Container>
+  )
+}
 
 export default Comparison

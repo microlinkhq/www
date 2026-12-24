@@ -11,7 +11,7 @@ import {
 } from 'components/patterns/CustomerStory/primitives'
 
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { ENTRY_VOLUME } from 'helpers/pro-plans'
+import { DEFAULT_PLAN } from 'helpers/pro-plans'
 
 export const ExtensionPricing = ({
   extension: { accent, apiHref, category, unit },
@@ -40,8 +40,9 @@ export const ExtensionPricing = ({
         <Link href={`${apiHref}#pricing`}>
           {`Microlink ${category} subscription`}
         </Link>{' '}
-        unlocks up to <b>{`${ENTRY_VOLUME} ${unit} per month`}</b>. Paste your
-        API key in the extension settings and it switches to your plan
+        unlocks <b>{`${DEFAULT_PLAN.reqsPerMonth} ${unit} per month`}</b>
+        {` on the ${DEFAULT_PLAN.name} plan, and more on bigger plans.`} Paste
+        your API key in the extension settings and it switches to your plan
         automatically.
       </Text>
     </SectionInner>

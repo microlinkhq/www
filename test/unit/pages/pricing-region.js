@@ -27,16 +27,16 @@ vi.mock('components/hook/use-currency', async importOriginal => {
 const closingLineFor = (currency, region) => {
   Object.assign(visitor, { currency, region })
   return textOf(renderMarkup(<PricingPage />, { url: '/pricing' })).match(
-    /no credit card\. \w+ plans start at [^.]+/
+    /no credit card\. Plans from [^.]+/
   )[0]
 }
 
 describe('pricing page closing line', () => {
   test.each([
-    ['USD', undefined, 'Pro plans start at $ 49'],
-    ['EUR', undefined, 'Pro plans start at € 39'],
-    ['USD', 'IN', 'Paid plans start at $ 4'],
-    ['EUR', 'IN', 'Paid plans start at € 4']
+    ['USD', undefined, 'Plans from $ 19'],
+    ['EUR', undefined, 'Plans from € 19'],
+    ['USD', 'IN', 'Plans from $ 4'],
+    ['EUR', 'IN', 'Plans from € 4']
   ])('%s with region %s says %s', (currency, region, line) => {
     expect(closingLineFor(currency, region).replace(/\s+/g, ' ')).toContain(
       line.replace('$ ', '$').replace('€ ', '€')

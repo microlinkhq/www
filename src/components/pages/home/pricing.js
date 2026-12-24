@@ -31,8 +31,8 @@ const Pricing = () => {
             maxWidth: [layout.small, layout.small, layout.normal, layout.normal]
           })}
         >
-          Start free, no card needed. When you need volume, pick the Pro tier
-          that fits your traffic. Priced by requests, not seats.
+          Start free, no card needed. When you need volume, pick the plan that
+          fits your traffic. Priced by requests, not seats.
         </Caption>
       </Container>
       <Plans footer='compare' />

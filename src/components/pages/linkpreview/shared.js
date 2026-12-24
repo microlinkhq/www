@@ -3,7 +3,6 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import {
   GradientText,
-  MICROLINK_PLAN,
   alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
@@ -18,11 +17,16 @@ import {
   LINK_PREVIEW_HREF,
   LINK_PREVIEW_LABEL,
   MICROLINK_FIELD_ROWS,
-  MICROLINK_FIELDS,
-  MICROLINK_PRICE_PER_1000,
-  MICROLINK_VOLUME
+  MICROLINK_FIELDS
 } from 'components/pages/link-preview/alternative'
-import { UPTIME_SLA } from 'helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  ENTRY_RATE_USD,
+  ENTRY_VOLUME,
+  STARTING_PRICE_USD,
+  UPTIME_SLA,
+  planForVolume
+} from 'helpers/pro-plans'
 
 const CHECKED_AT = '2026-12-03'
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
@@ -41,9 +45,11 @@ export const ENTERPRISE = {
 export const REQUESTS_PER_SECOND_PER_DOMAIN = 1
 const HOURS_IN_30_DAYS = 24 * 30
 
-export const PRO_MONTHLY_CEILING = formatNumber(
-  PRO.requestsPerHour * HOURS_IN_30_DAYS
-)
+const PRO_MONTHLY_REQUESTS = PRO.requestsPerHour * HOURS_IN_30_DAYS
+export const PRO_MONTHLY_CEILING = formatNumber(PRO_MONTHLY_REQUESTS)
+
+export const CEILING_PLAN = planForVolume(PRO_MONTHLY_REQUESTS)
+const CEILING_PLAN_PRICE = `$${CEILING_PLAN.monthlyPrice.USD}`
 
 const perHour = plan =>
   `${formatNumber(plan.requestsPerHour)}\u00a0requests/hour`
@@ -52,7 +58,7 @@ export const HERO = {
   slug: 'linkpreview',
   competitor: 'LinkPreview.net',
   headline: 'with no hourly\u00a0cap',
-  caption: `LinkPreview.net meters its ${FREE.name}, ${BASIC.name} and ${PRO.name} plans by the hour and ${ENTERPRISE.name} by the minute, and keeps its Free and Basic plans for personal use. Microlink gives you ${MICROLINK_VOLUME} requests a month for $${MICROLINK_PLAN.price}, with no rate limit on paid plans and the logo, embed and palette in the same\u00a0response.`
+  caption: `LinkPreview.net meters its ${FREE.name}, ${BASIC.name} and ${PRO.name} plans by the hour and ${ENTERPRISE.name} by the minute, and keeps its Free and Basic plans for personal use. Microlink ${DEFAULT_PLAN.name} is ${STARTING_PRICE_USD} a month for ${ENTRY_VOLUME} requests, with no rate limit on paid plans and the logo, embed and palette in the same\u00a0response.`
 }
 
 export const PRICE_COMPARISON = {
@@ -62,14 +68,15 @@ export const PRICE_COMPARISON = {
       highlight={'No hourly\u00a0window.'}
     />
   ),
-  caption: `Microlink: ${MICROLINK_VOLUME} requests for $${
-    MICROLINK_PLAN.price
-  }\u00a0per\u00a0month, spent at any pace. LinkPreview.net\u00a0${
+  caption: `Microlink\u00a0${
+    DEFAULT_PLAN.name
+  }: ${ENTRY_VOLUME} requests for ${STARTING_PRICE_USD}\u00a0per\u00a0month, spent at any pace. LinkPreview.net\u00a0${
     PRO.name
   }: ${perHour(PRO)} for $${
     PRO.price
   }\u00a0per\u00a0month, the first plan it lists for commercial\u00a0use.`,
   microlink: {
+    plan: DEFAULT_PLAN,
     cta: 'alternative-linkpreview:pricing',
     secondaryHref: LINK_PREVIEW_HREF,
     secondaryLabel: LINK_PREVIEW_LABEL,
@@ -99,7 +106,7 @@ export const PRICE_COMPARISON = {
     source: PRICING_URL,
     checkedAt: CHECKED_AT
   },
-  note: `If your traffic is spread evenly over the day, LinkPreview.net ${PRO.name} fits far more requests in $${PRO.price} than Microlink does in $${MICROLINK_PLAN.price}. If it arrives in bursts, the hourly window and the per-domain limit decide how many previews you get, and Microlink has neither on paid\u00a0plans.`
+  note: `These are the first plans each product sells for commercial use, not equal volumes. If your traffic is spread evenly over the day, LinkPreview.net ${PRO.name} costs far less: up to ${PRO_MONTHLY_CEILING} requests for $${PRO.price}, which on Microlink takes ${CEILING_PLAN.name} at ${CEILING_PLAN_PRICE}. If it arrives in bursts, the hourly window and the per-domain limit decide how many previews you get, and Microlink has neither on paid\u00a0plans.`
 }
 
 const WHY_SWITCH_ITEMS = [
@@ -184,10 +191,10 @@ const COMPARISON_DATA = [
     )}\u00a0requests/hour, personal\u00a0use`
   },
   {
-    feature: 'Commercial use\u00a0from',
-    microlink: `Pro, $${MICROLINK_PLAN.price}/month`,
+    feature: 'First paid plan for commercial\u00a0use',
+    microlink: `${DEFAULT_PLAN.name}, ${STARTING_PRICE_USD}/month`,
     linkpreview: `${PRO.name}, $${PRO.price}/month`,
-    note: `LinkPreview.net lists its Free and Basic plans for personal use only. Microlink Pro costs $${MICROLINK_PRICE_PER_1000} per 1,000\u00a0requests.`
+    note: `LinkPreview.net lists its Free and Basic plans for personal use only. Microlink ${DEFAULT_PLAN.name} covers ${ENTRY_VOLUME} requests a month, ${ENTRY_RATE_USD} per\u00a01,000.`
   },
   {
     feature: 'Rate\u00a0limit',
@@ -236,9 +243,11 @@ const HONESTY_ITEMS = [
     title: 'More requests per dollar at a steady\u00a0pace',
     description: `${PRO.name} is $${PRO.price}/month for ${perHour(
       PRO
-    )}. Used at that rate around the clock, that is up to ${PRO_MONTHLY_CEILING} requests in a 30-day month, many times Microlink’s ${MICROLINK_VOLUME} for $${
-      MICROLINK_PLAN.price
-    }. If your previews arrive at an even pace and a title, description and image are enough, LinkPreview.net costs\u00a0less.`
+    )}. Used at that rate around the clock, that is up to ${PRO_MONTHLY_CEILING} requests in a 30-day month. Microlink ${
+      DEFAULT_PLAN.name
+    } gives ${ENTRY_VOLUME} for ${STARTING_PRICE_USD}, and ${
+      CEILING_PLAN.name
+    }, the plan that covers that ceiling, is ${CEILING_PLAN_PRICE}. If you need more than ${ENTRY_VOLUME} previews a month, they arrive at an even pace and a title, description and image are enough, LinkPreview.net costs\u00a0less.`
   },
   {
     title: 'A cheap plan for personal\u00a0projects',
@@ -269,19 +278,21 @@ export const FAQ_ITEMS = [
       ENTERPRISE.price
     }/month for ${
       ENTERPRISE.requestsPerMinute
-    } requests per minute, both for commercial use. Microlink is $${
-      MICROLINK_PLAN.price
-    }/month for ${MICROLINK_VOLUME} requests, $${MICROLINK_PRICE_PER_1000} per 1,000, with no rate limit on paid\u00a0plans.`
+    } requests per minute, both for commercial use. Microlink ${
+      DEFAULT_PLAN.name
+    } is ${STARTING_PRICE_USD}/month for ${ENTRY_VOLUME} requests, ${ENTRY_RATE_USD} per 1,000, with no rate limit on paid\u00a0plans.`
   },
   {
     question: 'Is LinkPreview.net cheaper than Microlink?',
-    text: `At a steady pace, yes. ${PRO.name} allows ${formatNumber(
-      PRO.requestsPerHour
-    )} requests an hour for $${
+    text: `Above ${ENTRY_VOLUME} requests a month at a steady pace, yes. ${
+      PRO.name
+    } allows ${formatNumber(PRO.requestsPerHour)} requests an hour for $${
       PRO.price
-    }, up to ${PRO_MONTHLY_CEILING} in a 30-day month, against Microlink’s ${MICROLINK_VOLUME} for $${
-      MICROLINK_PLAN.price
-    }. When links arrive in bursts, the hourly window and the limit of ${REQUESTS_PER_SECOND_PER_DOMAIN} request per second to one domain cap what you can actually use, and LinkPreview.net returns title, description, image and URL only, with the icon and image size on ${
+    }, up to ${PRO_MONTHLY_CEILING} in a 30-day month. Microlink ${
+      DEFAULT_PLAN.name
+    } is ${STARTING_PRICE_USD} for ${ENTRY_VOLUME}, and matching that ceiling takes ${
+      CEILING_PLAN.name
+    } at ${CEILING_PLAN_PRICE}. When links arrive in bursts, the hourly window and the limit of ${REQUESTS_PER_SECOND_PER_DOMAIN} request per second to one domain cap what you can actually use, and LinkPreview.net returns title, description, image and URL only, with the icon and image size on ${
       PRO.name
     } and\u00a0up.`
   },
@@ -296,7 +307,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I use the free plan in a commercial product?',
-    text: `LinkPreview.net lists its Free and Basic plans for personal use only, so commercial use starts at ${PRO.name}, $${PRO.price}/month. Microlink’s free plan is ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, and Pro starts at $${MICROLINK_PLAN.price}/month for ${MICROLINK_VOLUME}\u00a0requests.`
+    text: `LinkPreview.net lists its Free and Basic plans for personal use only, so commercial use starts at ${PRO.name}, $${PRO.price}/month. Microlink’s free plan is ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, and ${DEFAULT_PLAN.name} is ${STARTING_PRICE_USD}/month for ${ENTRY_VOLUME}\u00a0requests.`
   },
   {
     question: 'What happens when a site blocks the preview?',
@@ -308,7 +319,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'When is LinkPreview.net the better choice?',
-    text: `When a title, description and image are all you need and your traffic is spread evenly: ${PRO.name} fits up to ${PRO_MONTHLY_CEILING} requests in $${PRO.price}. Basic at $${BASIC.price} is also the cheaper plan for a personal project. When you need the logo, the embed, JavaScript rendering, screenshots or bursts of traffic, Microlink covers them in one\u00a0request.`
+    text: `When a title, description and image are all you need and your traffic is spread evenly: LinkPreview.net ${PRO.name} fits up to ${PRO_MONTHLY_CEILING} requests in $${PRO.price}. Basic at $${BASIC.price} is also the cheaper plan for a personal project. When you need the logo, the embed, JavaScript rendering, screenshots or bursts of traffic, Microlink covers them in one\u00a0request.`
   }
 ]
 
@@ -355,7 +366,7 @@ export const CTA = {
 
 export const META = {
   title: 'LinkPreview.net Alternative With No Hourly Cap',
-  description: `Microlink vs LinkPreview.net: ${MICROLINK_VOLUME} requests a month for $${MICROLINK_PLAN.price}, no rate limit on paid plans, plus logo, oEmbed and JavaScript rendering.`
+  description: `Microlink vs LinkPreview.net: ${ENTRY_VOLUME} requests a month for ${STARTING_PRICE_USD}, no rate limit on paid plans, plus logo, oEmbed and JavaScript rendering.`
 }
 
 export const STRUCTURED = alternativeStructured({

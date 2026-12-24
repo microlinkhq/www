@@ -1,5 +1,9 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../helpers/free-tier'
-import { ENTRY_VOLUME, STARTING_PRICE_EUR } from '../../../../helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  ENTRY_VOLUME,
+  STARTING_PRICE_EUR
+} from '../../../../helpers/pro-plans'
 
 export const CONTENT = {
   slug: 'search-api/patent-search',
@@ -117,7 +121,7 @@ export const CONTENT = {
     },
     {
       question: 'How much does patent search with the Search API cost?',
-      answer: `Each results page is one request, and each filing expanded with markdown() is one more. A free API key covers ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, Search included; [Pro plans](/pricing) start at ${STARTING_PRICE_EUR}/month for ${ENTRY_VOLUME} requests.`
+      answer: `Each results page is one request, and each filing expanded with markdown() is one more. A free API key covers ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, Search included; [${DEFAULT_PLAN.name}](/pricing) is ${STARTING_PRICE_EUR}/month for ${ENTRY_VOLUME} requests.`
     },
     {
       question: 'Is this an official Google Patents API?',

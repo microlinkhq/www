@@ -88,13 +88,13 @@ Never type a Microlink number. Import it:
 
 | Fact | Source |
 | --- | --- |
-| Pro plans, monthly price, requests per month | `src/helpers/pro-plans.js` (`PLANS`, `DEFAULT_PLAN`) |
-| Price per 1,000 requests | `pricePerThousand` in `src/helpers/pro-plans.js` |
+| Paid plans, monthly price, requests per month | `src/helpers/pro-plans.js` (`PLANS`, `DEFAULT_PLAN`, `planForVolume`) |
+| Price per 1,000 requests | `pricePerThousand` in `src/helpers/pro-plans.js`; it differs per plan, so quote it with the plan name |
 | The Microlink pricing card (name, price, base facts) | `MICROLINK_PLAN`, `microlinkPlan`, `microlinkFacts` in `components/patterns/ProductStory/price-comparison.js` |
 | Free plan quota and concurrency | `src/helpers/free-tier.js` (`FREE_PLAN_REQUESTS_PER_DAY`, `FREE_PLAN_CONCURRENT_REQUESTS`) |
 | Edge nodes | `CDN_EDGES` in `src/helpers/cdn-edges.js` |
 
-Every comparison page uses `DEFAULT_PLAN` as the Microlink side; read its volume and price from the helper, never from this file. Pick the competitor plan closest to it in volume or intent. If no competitor plan is a fair match, say so in the caption or ask before forcing one.
+Every comparison page uses `planForVolume(competitorVolume)` as the Microlink side, the smallest plan that covers the competitor plan; read its name, volume and price from the helper, never from this file. If that plan costs more, say so. If no competitor plan is a fair match, say so in the caption or ask before forcing one.
 
 Wording that stays identical on every page:
 
@@ -103,4 +103,4 @@ Wording that stays identical on every page:
 - A built-in rotating proxy, on by default for HTML fetches (not for screenshots or PDFs)
 - 99.9% SLA, open-source core (MIT: Metascraper, MQL, Browserless)
 
-Never claim volume discounts (only 10% off annual billing) and never publish an enterprise price.
+"Pro" is one specific plan, not a name for every paid plan. Annual billing is 10% off. Never publish an enterprise price.

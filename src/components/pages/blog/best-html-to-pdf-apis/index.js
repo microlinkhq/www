@@ -10,10 +10,7 @@ import {
   PRICE_COMPARISON as PDFSHIFT,
   SAMPLE_REPORT_MB
 } from 'components/pages/pdfshift/shared'
-import {
-  MICROLINK_PDF_PRICE,
-  MICROLINK_PDF_VOLUME
-} from 'components/pages/pdf/alternative'
+import { pdfOfferFor } from 'components/pages/pdf/alternative'
 import {
   PriceTable as PriceTableOf,
   competitorPriceRange,
@@ -33,11 +30,19 @@ const COMPETITOR_PLANS = {
   docraptor: withHref('docraptor', DOCRAPTOR)
 }
 
+const MICROLINK_OFFER = pdfOfferFor(
+  Math.max(...Object.values(COMPETITOR_PLANS).map(({ quota }) => quota))
+)
+
+export const MICROLINK_PLAN_NAME = MICROLINK_OFFER.name
+
+export const MICROLINK_PLAN_VOLUME = MICROLINK_OFFER.volumeLabel
+
 export const PLANS = {
   microlink: {
-    name: 'Microlink Pro',
-    price: MICROLINK_PDF_PRICE,
-    quota: MICROLINK_PDF_VOLUME,
+    name: `Microlink ${MICROLINK_PLAN_NAME}`,
+    price: MICROLINK_OFFER.price,
+    quota: MICROLINK_OFFER.volume,
     unit: 'requests',
     href: '/pdf'
   },

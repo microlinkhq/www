@@ -3,7 +3,6 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import {
   GradientText,
-  MICROLINK_PLAN,
   alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
@@ -13,7 +12,7 @@ import { AlternativePricingTitle } from 'components/patterns/ProductStory/altern
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import { perThousand, planForVolume, pricePerThousand } from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
@@ -35,41 +34,43 @@ const ULTRA_RATE_LIMIT = 250
 const ENTRY_PRICE = 19
 const BUSINESS_BASE_PRICE = 495
 const BUSINESS_PRICE_PER_1000 = 3
-const MICROLINK_VOLUME = DEFAULT_PLAN.reqsPerMonthTotal
+const PLAN = planForVolume(COMPETITOR_VOLUME)
+export const PLAN_NAME = PLAN.name
+export const PLAN_PRICE = PLAN.monthlyPrice.USD
+const PRICE_GAP = PLAN_PRICE - COMPETITOR_PRICE
+const ULTRA_PLAN = planForVolume(ULTRA_VOLUME)
 
-const pricePerThousand = (price, volume) => ((price / volume) * 1000).toFixed(2)
+const ratio = (volume, base) => Number((volume / base).toFixed(1))
 
-export const VOLUME_RATIO = (MICROLINK_VOLUME / COMPETITOR_VOLUME).toFixed(1)
-export const MICROLINK_REQUESTS = formatNumber(MICROLINK_VOLUME)
+const VOLUME_RATIO = ratio(PLAN.reqsPerMonthTotal, COMPETITOR_VOLUME)
+const ULTRA_VOLUME_RATIO = ratio(ULTRA_PLAN.reqsPerMonthTotal, ULTRA_VOLUME)
+export const MICROLINK_REQUESTS = PLAN.reqsPerMonth
 export const COMPETITOR_RENDERS = formatNumber(COMPETITOR_VOLUME)
-export const BUSINESS_COST_AT_MICROLINK_VOLUME =
-  BUSINESS_BASE_PRICE + (MICROLINK_VOLUME / 1000) * BUSINESS_PRICE_PER_1000
-export const BUSINESS_PRICING = `$${BUSINESS_BASE_PRICE} base plus $${BUSINESS_PRICE_PER_1000} per 1,000\u00a0renders`
+const BUSINESS_COST_AT_MICROLINK_VOLUME =
+  BUSINESS_BASE_PRICE +
+  (PLAN.reqsPerMonthTotal / 1000) * BUSINESS_PRICE_PER_1000
+const BUSINESS_PRICING = `$${BUSINESS_BASE_PRICE} base plus $${BUSINESS_PRICE_PER_1000} per 1,000\u00a0renders`
 
-const MICROLINK_PRICE_PER_1000 = pricePerThousand(
-  MICROLINK_PLAN.price,
-  MICROLINK_VOLUME
-)
-const COMPETITOR_PRICE_PER_1000 = pricePerThousand(
+const MICROLINK_PRICE_PER_1000 = pricePerThousand(PLAN, 'USD')
+const COMPETITOR_PRICE_PER_1000 = perThousand(
   COMPETITOR_PRICE,
   COMPETITOR_VOLUME
 )
-const ULTRA_PRICE_PER_1000 = pricePerThousand(ULTRA_PRICE, ULTRA_VOLUME)
+const ULTRA_PRICE_PER_1000 = perThousand(ULTRA_PRICE, ULTRA_VOLUME)
 
 const CHECKED_AT = '2026-11-18'
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 
-const FEWER_RENDERS_LABEL = formatNumber(MICROLINK_VOLUME - COMPETITOR_VOLUME)
-
 export const PRICE_COMPARISON = {
   title: (
     <AlternativePricingTitle
-      lead='Same price.'
-      highlight={`${VOLUME_RATIO}× more\u00a0requests.`}
+      lead={`$${PRICE_GAP} more.`}
+      highlight={`${VOLUME_RATIO}× the\u00a0requests.`}
     />
   ),
-  caption: `Microlink bills requests: ${MICROLINK_REQUESTS} for $${MICROLINK_PLAN.price}\u00a0per\u00a0month. Urlbox\u00a0Hi\u2011Fi bills renders: ${COMPETITOR_RENDERS} for $${COMPETITOR_PRICE}\u00a0per\u00a0month.`,
+  caption: `Microlink\u00a0${PLAN_NAME} bills requests: ${MICROLINK_REQUESTS} for $${PLAN_PRICE}\u00a0per\u00a0month. Urlbox\u00a0Hi\u2011Fi bills renders: ${COMPETITOR_RENDERS} for $${COMPETITOR_PRICE}\u00a0per\u00a0month.`,
   microlink: {
+    plan: PLAN,
     cta: 'alternative-urlbox:pricing',
     secondaryHref: '/screenshot',
     secondaryLabel: 'Explore the Screenshot API',
@@ -89,7 +90,7 @@ export const PRICE_COMPARISON = {
     source: 'https://urlbox.com/pricing',
     checkedAt: CHECKED_AT
   },
-  note: `Urlbox Hi\u2011Fi costs the same $${COMPETITOR_PRICE} per month and includes ${FEWER_RENDERS_LABEL} fewer\u00a0renders.`
+  note: `Microlink ${PLAN_NAME} costs $${PRICE_GAP} more per month for ${VOLUME_RATIO}× the volume: $${MICROLINK_PRICE_PER_1000} per 1,000 against $${COMPETITOR_PRICE_PER_1000}. If you stay under ${COMPETITOR_RENDERS} renders, Urlbox Hi\u2011Fi is the smaller\u00a0bill.`
 }
 
 export const BENCHMARK_DATA = benchmarkAgainst('urlbox')
@@ -97,7 +98,7 @@ export const BENCHMARK_DATA = benchmarkAgainst('urlbox')
 export const SPEED = benchmarkClaims(BENCHMARK_DATA, 'urlbox')
 
 export const CTA = {
-  caption: `${VOLUME_RATIO}× the monthly volume for the same $${COMPETITOR_PRICE}, ${SPEED.averageRatio}× faster on average in our benchmark. Point one Urlbox request at the Screenshot API and compare the\u00a0result.`,
+  caption: `$${MICROLINK_PRICE_PER_1000} per 1,000 requests against $${COMPETITOR_PRICE_PER_1000} on Hi\u2011Fi, ${SPEED.averageRatio}× faster on average in our benchmark. Point one Urlbox request at the Screenshot API and compare the\u00a0result.`,
   cta: 'alternative-urlbox:footer-cta',
   links: [
     { href: '/screenshot', label: 'Explore the Screenshot API' },
@@ -167,7 +168,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'When is Microlink the better value than Urlbox?',
-    text: 'Urlbox is feature-rich and a strong fit when you need screenshot-first extras like SVG output, scrolling video, LLM analysis, or CaptureDeck. Microlink becomes the better value when you want lower cost per render plus screenshots, PDF generation, metadata/Open Graph extraction, link previews, remote JavaScript execution, and Lighthouse audits from one API key and one\u00a0integration.'
+    text: `Urlbox is feature-rich and a strong fit when you need screenshot-first extras like SVG output, scrolling video, LLM analysis, or CaptureDeck. Microlink becomes the better value when you render more than ${COMPETITOR_RENDERS} pages a month and want lower cost per render plus screenshots, PDF generation, metadata/Open Graph extraction, link previews, remote JavaScript execution, and Lighthouse audits from one API key and one\u00a0integration.`
   },
   openSourceFaqItem({
     closedSource:
@@ -177,23 +178,31 @@ export const FAQ_ITEMS = [
     question: 'How much does Urlbox cost compared to Microlink?',
     text: `Urlbox Hi-Fi is $${COMPETITOR_PRICE}/month for ${COMPETITOR_RENDERS} renders ($${COMPETITOR_PRICE_PER_1000} per 1,000). Urlbox Ultra is $${ULTRA_PRICE}/month for ${formatNumber(
       ULTRA_VOLUME
-    )} renders ($${ULTRA_PRICE_PER_1000} per 1,000). Microlink is $${
-      MICROLINK_PLAN.price
-    }/month for ${MICROLINK_REQUESTS} requests ($${MICROLINK_PRICE_PER_1000} per 1,000) with no rate limit on paid plans. For the same $${COMPETITOR_PRICE}, Microlink delivers ${VOLUME_RATIO}× more\u00a0volume.`,
+    )} renders ($${ULTRA_PRICE_PER_1000} per 1,000). Microlink ${PLAN_NAME} is $${PLAN_PRICE}/month for ${MICROLINK_REQUESTS} requests ($${MICROLINK_PRICE_PER_1000} per 1,000), and ${
+      ULTRA_PLAN.name
+    } is $${ULTRA_PLAN.monthlyPrice.USD}/month for ${
+      ULTRA_PLAN.reqsPerMonth
+    } ($${pricePerThousand(
+      ULTRA_PLAN,
+      'USD'
+    )} per 1,000), with no rate limit on paid plans. Against Hi-Fi that is $${PRICE_GAP} more for ${VOLUME_RATIO}× the volume. Against Ultra it is ${ULTRA_VOLUME_RATIO}× the volume for the same\u00a0price.`,
     answer: (
       <>
         <div>
           Urlbox Hi-Fi is ${COMPETITOR_PRICE}/month for {COMPETITOR_RENDERS}{' '}
           renders (${COMPETITOR_PRICE_PER_1000} per 1,000). Urlbox Ultra is $
           {ULTRA_PRICE}/month for {formatNumber(ULTRA_VOLUME)} renders ($
-          {ULTRA_PRICE_PER_1000} per 1,000). Microlink is $
-          {MICROLINK_PLAN.price}/month for {MICROLINK_REQUESTS} requests ($
-          {MICROLINK_PRICE_PER_1000} per 1,000) with no rate limit on
-          paid&nbsp;plans.
+          {ULTRA_PRICE_PER_1000} per 1,000). Microlink {PLAN_NAME} is $
+          {PLAN_PRICE}/month for {MICROLINK_REQUESTS} requests ($
+          {MICROLINK_PRICE_PER_1000} per 1,000), and {ULTRA_PLAN.name} is $
+          {ULTRA_PLAN.monthlyPrice.USD}/month for {ULTRA_PLAN.reqsPerMonth} ($
+          {pricePerThousand(ULTRA_PLAN, 'USD')} per 1,000), with no rate limit
+          on paid&nbsp;plans.
         </div>
         <div>
-          For the same ${COMPETITOR_PRICE}, Microlink delivers {VOLUME_RATIO}
-          &times; more&nbsp;volume.
+          Against Hi-Fi that is ${PRICE_GAP} more for {VOLUME_RATIO}&times; the
+          volume. Against Ultra it is {ULTRA_VOLUME_RATIO}&times; the volume for
+          the same&nbsp;price.
         </div>
       </>
     )
@@ -334,13 +343,13 @@ const COMPARISON_DATA = [
 const WHY_SWITCH_ITEMS = [
   {
     number: '01',
-    title: `${VOLUME_RATIO}× more requests, same\u00a0price`,
+    title: `${VOLUME_RATIO}× the requests for $${PRICE_GAP}\u00a0more`,
     description: (
       <>
         Urlbox Hi&#8209;Fi: {COMPETITOR_RENDERS} renders for{' '}
-        <b>${COMPETITOR_PRICE}/month</b>. Microlink:{' '}
+        <b>${COMPETITOR_PRICE}/month</b>. Microlink {PLAN_NAME}:{' '}
         <b>
-          {MICROLINK_REQUESTS} requests for ${MICROLINK_PLAN.price}
+          {MICROLINK_REQUESTS} requests for ${PLAN_PRICE}
         </b>
         . On Urlbox Business, that volume costs $
         {BUSINESS_COST_AT_MICROLINK_VOLUME}&nbsp;({BUSINESS_PRICING}).
@@ -444,20 +453,15 @@ const HONESTY_ITEMS = [
   }
 ]
 
-const PRICE_POINT =
-  MICROLINK_PLAN.price === COMPETITOR_PRICE
-    ? `the same $${COMPETITOR_PRICE}`
-    : `$${MICROLINK_PLAN.price} against $${COMPETITOR_PRICE}`
-
 export const META = {
   title: 'Urlbox Alternative for Better Cost Per Render',
-  description: `Microlink vs Urlbox on cost per render: for ${PRICE_POINT}, ${MICROLINK_REQUESTS} requests against ${COMPETITOR_RENDERS} renders on Urlbox Hi-Fi, and ${SPEED.averageRatio}× faster on average in our benchmark.`
+  description: `Microlink vs Urlbox on cost per render: $${MICROLINK_PRICE_PER_1000} per 1,000 on ${PLAN_NAME} against $${COMPETITOR_PRICE_PER_1000} on Urlbox Hi-Fi, and ${SPEED.averageRatio}× faster on average in our benchmark.`
 }
 
 export const STRUCTURED = alternativeStructured({
   slug: 'urlbox',
   name: 'Urlbox Alternative for Better Cost Per Render |\u00a0Microlink',
-  description: `Compare Microlink and Urlbox when cost per render and broader browser workflows matter. Microlink is ${SPEED.averageRatio}× faster on average in our benchmark, includes ${MICROLINK_REQUESTS} requests at $${MICROLINK_PLAN.price}, and adds screenshots, PDF generation, metadata extraction, and more in one\u00a0API.`,
+  description: `Compare Microlink and Urlbox when cost per render and broader browser workflows matter. Microlink is ${SPEED.averageRatio}× faster on average in our benchmark, includes ${MICROLINK_REQUESTS} requests at $${PLAN_PRICE} on ${PLAN_NAME}, and covers screenshots, PDF generation, metadata extraction, and more in one\u00a0API.`,
   currency: 'EUR',
   faqItems: FAQ_ITEMS
 })

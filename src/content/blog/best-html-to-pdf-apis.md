@@ -8,7 +8,7 @@ authors:
 date: '2026-12-03'
 ---
 
-import { COMPETITOR_PER_THOUSAND, COMPETITOR_PRICE_RANGE, MICROLINK_PER_THOUSAND, PDFCROWD_CREDITS, PDFSHIFT_CREDITS, PRICES_CHECKED, PriceTable } from 'components/pages/blog/best-html-to-pdf-apis'
+import { COMPETITOR_PER_THOUSAND, COMPETITOR_PRICE_RANGE, MICROLINK_PER_THOUSAND, MICROLINK_PLAN_NAME, MICROLINK_PLAN_VOLUME, PDFCROWD_CREDITS, PDFSHIFT_CREDITS, PRICES_CHECKED, PriceTable } from 'components/pages/blog/best-html-to-pdf-apis'
 import { COMPETITOR_FREE_CONVERSIONS as CONVERTAPI_FREE, COMPETITOR_REGIONS as CONVERTAPI_REGIONS, COMPETITOR_TOOLS as CONVERTAPI_TOOLS } from 'components/pages/convertapi/shared'
 import { COMPETITOR_FREE_DOCUMENTS as DOCRAPTOR_FREE } from 'components/pages/docraptor/shared'
 import { COMPETITOR_SDKS as PDFCROWD_SDKS, COMPETITOR_SINCE as PDFCROWD_SINCE, COMPETITOR_TRIAL_CREDITS as PDFCROWD_TRIAL } from 'components/pages/pdfcrowd/shared'
@@ -20,14 +20,15 @@ We make [Microlink](/pdf), so read this as a vendor's comparison. We did not ben
 
 **TL;DR**
 
-- Microlink costs {MICROLINK_PER_THOUSAND} per 1,000 PDFs on Pro. The other hosted APIs here cost {COMPETITOR_PER_THOUSAND.min} to {COMPETITOR_PER_THOUSAND.max} per 1,000 of their own billing units, on the plans closest in volume.
+- Microlink costs {MICROLINK_PER_THOUSAND} per 1,000 PDFs on {MICROLINK_PLAN_NAME} if you use all {MICROLINK_PLAN_VOLUME} requests. The other hosted APIs here cost {COMPETITOR_PER_THOUSAND.min} to {COMPETITOR_PER_THOUSAND.max} per 1,000 of their own billing units, on plans of 40,000 to 50,000 units.
+- At that smaller volume, three of the four have a lower monthly bill. {MICROLINK_PLAN_NAME} is {COMPETITOR_PRICE_RANGE.microlink} a month, and PDFShift, PDFCrowd and ConvertAPI all charge less for 50,000 units.
 - Providers bill different units. Microlink and DocRaptor bill one unit per document. PDFShift and PDFCrowd bill credits by output size, so a heavy PDF costs more than one. ConvertAPI bills per conversion.
 - Microlink takes the URL of a web page or of a Word, Excel or PowerPoint file, with cookies or headers for pages behind a login. It does not take raw HTML, and it has no watermarks, encryption, PDF/A, merging or webhooks. PDFShift, PDFCrowd, ConvertAPI, DocRaptor and Gotenberg each cover some of them.
 - Microlink fits when your documents live at a URL and you want screenshots, metadata or markdown from the same API key.
 
 ## How we compared
 
-We picked four hosted HTML to PDF APIs with plans near Microlink Pro in volume, plus Gotenberg, an MIT-licensed server you run yourself. For each hosted API we used the plan its comparison page sets against Microlink Pro, which is the plan closest to Microlink Pro in monthly volume.
+We picked four hosted HTML to PDF APIs with plans of 40,000 to 50,000 units a month, plus Gotenberg, an MIT-licensed server you run yourself. For each hosted API we used the plan its comparison page cites. For Microlink we used {MICROLINK_PLAN_NAME}, the smallest plan that covers 50,000 PDFs. It includes {MICROLINK_PLAN_VOLUME} requests, so it is much larger than the others.
 
 - **Price per 1,000.** The monthly price divided by the units the plan includes, times 1,000. It assumes you use the whole plan.
 - **Billing units.** A credit, a conversion and a document are not the same thing. The price table shows each provider's own unit, and the next section says what one unit buys.
@@ -37,7 +38,7 @@ We picked four hosted HTML to PDF APIs with plans near Microlink Pro in volume, 
 
 <PriceTable />
 
-The plans range from {COMPETITOR_PRICE_RANGE.min} to {COMPETITOR_PRICE_RANGE.max} a month, against {COMPETITOR_PRICE_RANGE.microlink} for Microlink Pro. The rows are sorted by price per 1,000. Gotenberg is not in the table: the software is free and you pay for the servers that run it.
+The plans range from {COMPETITOR_PRICE_RANGE.min} to {COMPETITOR_PRICE_RANGE.max} a month, against {COMPETITOR_PRICE_RANGE.microlink} for Microlink {MICROLINK_PLAN_NAME}. The rows are sorted by price per 1,000. Gotenberg is not in the table: the software is free and you pay for the servers that run it.
 
 Check what one unit buys before comparing rows:
 
@@ -79,8 +80,9 @@ An MIT-licensed Docker image you run yourself. It bundles Chromium for URLs, HTM
 
 | If you need | Look at |
 |---|---|
-| The lowest price per 1,000 PDFs among the hosted APIs here, on the plans in the price table | Microlink |
-| One price per PDF, whatever it weighs | Microlink, DocRaptor |
+| The lowest monthly bill for 50,000 PDFs of {PDFSHIFT_CREDITS.mbPerCredit} MB or less, on the plans in the price table | PDFShift |
+| The lowest price per 1,000 PDFs on the plans in the price table, if you use the whole plan | Microlink |
+| One unit per PDF, whatever it weighs | Microlink, DocRaptor |
 | Word, Excel and PowerPoint to PDF | ConvertAPI, Gotenberg, Microlink (text, not layout) |
 | Raw HTML input | PDFShift, PDFCrowd, DocRaptor, Gotenberg, ConvertAPI (as a file) |
 | Header and footer templates | Microlink, PDFShift, PDFCrowd, ConvertAPI, Gotenberg, DocRaptor (in CSS) |

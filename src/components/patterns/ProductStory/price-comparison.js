@@ -23,10 +23,13 @@ const NBSP = '\u00a0'
 
 const DEFAULT_CURRENCY = 'USD'
 
-export const microlinkPlan = (currency = DEFAULT_CURRENCY) => ({
-  name: 'Microlink',
-  price: DEFAULT_PLAN.monthlyPrice[currency],
-  volume: `${formatNumber(DEFAULT_PLAN.reqsPerMonthTotal)}${NBSP}requests/month`
+export const microlinkPlan = (
+  currency = DEFAULT_CURRENCY,
+  plan = DEFAULT_PLAN
+) => ({
+  name: `Microlink ${plan.name}`,
+  price: plan.monthlyPrice[currency],
+  volume: `${formatNumber(plan.reqsPerMonthTotal)}${NBSP}requests/month`
 })
 
 export const MICROLINK_PLAN = microlinkPlan()
@@ -66,10 +69,13 @@ export const formatPerThousand = (price, quota, unit, currency) => {
   )} ${unit}`
 }
 
-export const microlinkFacts = (currency = DEFAULT_CURRENCY) => ({
+export const microlinkFacts = (
+  currency = DEFAULT_CURRENCY,
+  plan = DEFAULT_PLAN
+) => ({
   pricePerThousand: formatPerThousand(
-    DEFAULT_PLAN.monthlyPrice[currency],
-    DEFAULT_PLAN.reqsPerMonthTotal,
+    plan.monthlyPrice[currency],
+    plan.reqsPerMonthTotal,
     'requests',
     currency
   ),
@@ -93,8 +99,8 @@ const MONTH_YEAR = new Intl.DateTimeFormat('en-US', {
 
 export const formatCheckedAt = date => MONTH_YEAR.format(new Date(date))
 
-const microlinkItems = (currency, pageItems = []) => {
-  const { pricePerThousand, ...facts } = microlinkFacts(currency)
+const microlinkItems = (currency, plan, pageItems = []) => {
+  const { pricePerThousand, ...facts } = microlinkFacts(currency, plan)
   return [pricePerThousand, ...pageItems, ...Object.values(facts)]
 }
 
@@ -317,9 +323,9 @@ export const ProductPriceComparison = ({
     </SectionHeader>
     <PlanGrid>
       <Plan
-        {...microlinkPlan(currency)}
+        {...microlinkPlan(currency, microlink.plan)}
         currency={currency}
-        items={microlinkItems(currency, microlink.items)}
+        items={microlinkItems(currency, microlink.plan, microlink.items)}
         featured
         footer={<MicrolinkAction cta={microlink.cta} />}
       />

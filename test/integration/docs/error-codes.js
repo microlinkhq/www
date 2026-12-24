@@ -39,14 +39,14 @@ test('an animated screenshot that needs more time is documented', () => {
   expect(documentedCodes).toContain('EANIMATEDSCREENSHOT')
 })
 
-test('an animated screenshot past the free plan limit is raised on Pro', () => {
+test('an animated screenshot past the free plan limit is raised on paid plans', () => {
   const section = sectionOf(
     'src/content/docs/api/basics/error-codes.md',
     'EANIMATEDSCREENSHOT'
   )
   expect(section).toContain('free plan')
   expect(section).toContain('<ProBadge/>')
-  expect(section).toContain('Pro plan')
+  expect(section).toContain('paid plan')
   expect(section).not.toContain('API key')
 
   const animated = read(

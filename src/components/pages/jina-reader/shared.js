@@ -11,9 +11,12 @@ import {
   KEYLESS_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
 import {
+  DEFAULT_PLAN,
+  ENTRY_RATE_USD,
   ENTRY_VOLUME,
-  RATE_USD,
+  LOWEST_RATE_USD,
   STARTING_PRICE_USD,
+  TOP_PLAN,
   TOP_PRICE_USD,
   TOP_VOLUME
 } from 'helpers/pro-plans'
@@ -149,7 +152,7 @@ export const COMPARISON = {
       href: '/pricing',
       microlink: '1 request',
       jina: 'Output tokens',
-      note: `Microlink is ${RATE_USD} per 1,000 requests on every self-serve Pro plan, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} to ${TOP_PRICE_USD} for ${TOP_VOLUME}. Reader charges for the tokens in the response, so the same page costs more when it is longer, and its jina-ocr-v1 option costs 40× more tokens.`
+      note: `Microlink runs from ${ENTRY_RATE_USD} per 1,000 requests on ${DEFAULT_PLAN.name} (${STARTING_PRICE_USD} for ${ENTRY_VOLUME}) to ${LOWEST_RATE_USD} on ${TOP_PLAN.name} (${TOP_PRICE_USD} for ${TOP_VOLUME}). Reader charges for the tokens in the response, so the same page costs more when it is longer, and its jina-ocr-v1 option costs 40× more tokens.`
     },
     {
       feature: 'Formats in one response',
@@ -168,9 +171,9 @@ export const COMPARISON = {
     {
       feature: 'Requests per minute',
       href: '/docs/api/basics/rate-limit',
-      microlink: 'No throttling on Pro',
+      microlink: 'No throttling on paid plans',
       jina: '20 to 5,000',
-      note: `Microlink Pro runs as many parallel requests as the monthly quota allows; the free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} at a time. Reader publishes 20 RPM without a key and 5,000 RPM on its premium key.`
+      note: `Paid Microlink plans run as many parallel requests as the monthly quota allows; the free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} at a time. Reader publishes 20 RPM without a key and 5,000 RPM on its premium key.`
     },
     {
       feature: 'Page metadata',
@@ -271,10 +274,10 @@ export const COMPARISON = {
 
 export const PRICING_CAPTION = (
   <Text>
-    One price per 1,000 requests on every Pro tier, and one quota behind every
-    product. Spend it on <Link href='/markdown'>Markdown</Link>, screenshots,
-    PDFs or <Link href='/search'>Search</Link> in whatever mix the month needs.
-    A page that returns 200 words and a page that returns 20,000 cost the same.
+    One request per call, and one quota behind every product. Spend it on{' '}
+    <Link href='/markdown'>Markdown</Link>, screenshots, PDFs or{' '}
+    <Link href='/search'>Search</Link> in whatever mix the month needs. A page
+    that returns 200 words and a page that returns 20,000 cost the same.
   </Text>
 )
 
@@ -344,12 +347,12 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink charge by tokens?',
-    text: `No. Microlink bills one request per API call, at ${RATE_USD} per 1,000 requests on every self-serve Pro plan, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} to ${TOP_PRICE_USD} for ${TOP_VOLUME}. A 200-word page and a 20,000-word page cost the same one request, and a cache hit costs nothing at all. Reader bills the tokens its response contains, so page length decides the invoice.`,
+    text: `No. Microlink bills one request per API call, from ${ENTRY_RATE_USD} per 1,000 requests on ${DEFAULT_PLAN.name} (${STARTING_PRICE_USD} for ${ENTRY_VOLUME}) to ${LOWEST_RATE_USD} on ${TOP_PLAN.name} (${TOP_PRICE_USD} for ${TOP_VOLUME}). A 200-word page and a 20,000-word page cost the same one request, and a cache hit costs nothing at all. Reader bills the tokens its response contains, so page length decides the invoice.`,
     answer: (
       <div>
-        {`No. Microlink bills one request per API call, at ${RATE_USD} per 1,000 requests on every self-serve `}
-        <Link href='/pricing'>Pro plan</Link>
-        {`, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} to ${TOP_PRICE_USD} for ${TOP_VOLUME}. A 200-word page and a 20,000-word page cost the same one request, and a`}{' '}
+        No. Microlink bills one <Link href='/pricing'>request</Link> per API
+        call
+        {`, from ${ENTRY_RATE_USD} per 1,000 requests on ${DEFAULT_PLAN.name} (${STARTING_PRICE_USD} for ${ENTRY_VOLUME}) to ${LOWEST_RATE_USD} on ${TOP_PLAN.name} (${TOP_PRICE_USD} for ${TOP_VOLUME}). A 200-word page and a 20,000-word page cost the same one request, and a`}{' '}
         <Link href='/features/ttl'>cache hit</Link> costs nothing at all. Reader
         bills the tokens its response contains, so page length decides the
         invoice.

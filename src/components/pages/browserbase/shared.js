@@ -13,6 +13,12 @@ import Text from 'components/elements/Text'
 
 import { GradientText } from 'components/patterns/ProductStory'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import {
+  DEFAULT_PLAN,
+  ENTRY_RATE_USD,
+  LOWEST_RATE_USD,
+  TOP_PLAN
+} from 'helpers/pro-plans'
 import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 
 export const BROWSERBASE_URL = 'https://www.browserbase.com'
@@ -214,6 +220,7 @@ export const PATHS = {
       <Link href={BROWSERBASE_PRICING_URL}>browserbase.com/pricing</Link>, read
       August 2026. Per-call rates shown are Startup-plan overages; the Developer
       plan is $1 per 1,000 Fetch calls.
+      {` A Microlink request runs from ${ENTRY_RATE_USD} per 1,000 on ${DEFAULT_PLAN.name} to ${LOWEST_RATE_USD} on ${TOP_PLAN.name}, so the Fetch, Extract and Search calls above each cost less than a request on ${DEFAULT_PLAN.name}.`}
     </>
   )
 }
@@ -383,8 +390,7 @@ export const HONESTY = {
     },
     {
       title: 'Cheap bulk HTML of static pages',
-      description:
-        'Fetch starts at $0.50 per 1,000 calls on the Startup plan for pages that need no JavaScript. If your targets are server-rendered and you only want the source, that is hard to beat on price alone.'
+      description: `Fetch starts at $0.50 per 1,000 calls on the Startup plan for pages that need no JavaScript. Microlink never goes below ${LOWEST_RATE_USD} self-serve. If your targets are server-rendered and you only want the source, Fetch is cheaper.`
     },
     {
       title: 'A whole agent platform behind one key',
@@ -407,9 +413,8 @@ export const HONESTY = {
 export const PRICING_CAPTION = (
   <Text as='span'>
     No browser-hours, no concurrency tier, no proxy GB, no separate meter for
-    fetching and searching. One request is one API call: under €1 per 1,000
-    requests on the entry Pro plan, and {FREE_PLAN_REQUESTS_PER_DAY} a day free
-    with no credit card.
+    fetching and searching. One request is one API call
+    {`, from ${ENTRY_RATE_USD} per 1,000 on ${DEFAULT_PLAN.name} down to ${LOWEST_RATE_USD} on ${TOP_PLAN.name}, and ${FREE_PLAN_REQUESTS_PER_DAY} a day free with no credit card.`}
   </Text>
 )
 
@@ -490,7 +495,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What replaces browser-hours and concurrency tiers?',
-    text: 'Browserbase meters browser-hours, the concurrency tier you sit on, proxy GB, Fetch calls, Search calls, and agent runs: six units to forecast. Microlink charges one request per API call regardless of what comes back, which works out under €1 per 1,000 requests on the entry Pro plan. Set a ttl and a repeat request is served from the edge without booting a browser.',
+    text: `Browserbase meters browser-hours, the concurrency tier you sit on, proxy GB, Fetch calls, Search calls, and agent runs: six units to forecast. Microlink charges one request per API call regardless of what comes back, which runs from ${ENTRY_RATE_USD} per 1,000 requests on ${DEFAULT_PLAN.name} to ${LOWEST_RATE_USD} on ${TOP_PLAN.name}. Set a ttl and a repeat request is served from the edge without booting a browser.`,
     answer: (
       <>
         <div>
@@ -498,8 +503,8 @@ export const FAQ_ITEMS = [
           proxy GB, Fetch calls, Search calls, and agent runs: six units to
           forecast. Microlink charges{' '}
           <Link href='/pricing'>one request per API call</Link> regardless of
-          what comes back, which works out under €1 per 1,000 requests on the
-          entry Pro plan.
+          what comes back
+          {`, which runs from ${ENTRY_RATE_USD} per 1,000 requests on ${DEFAULT_PLAN.name} to ${LOWEST_RATE_USD} on ${TOP_PLAN.name}.`}
         </div>
         <div>
           Set a <Link href='/features/ttl'>ttl</Link> and a repeat request is

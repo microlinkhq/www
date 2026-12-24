@@ -65,7 +65,7 @@ describe('introducing nodebox', () => {
       )
     )
     expect(post).toContain(
-      `from $${DEFAULT_PLAN.monthlyPrice.USD} per month, ${DEFAULT_PLAN.reqsPerMonth} runs per month, {PRO_PLAN_FUNCTION_TIMEOUT_SECONDS}-second runs`
+      `at $${DEFAULT_PLAN.monthlyPrice.USD} per month, ${DEFAULT_PLAN.reqsPerMonth} runs per month, {PRO_PLAN_FUNCTION_TIMEOUT_SECONDS}-second runs`
     )
   })
 

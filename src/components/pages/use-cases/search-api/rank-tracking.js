@@ -1,5 +1,9 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../helpers/free-tier'
-import { ENTRY_VOLUME, STARTING_PRICE_EUR } from '../../../../helpers/pro-plans'
+import { formatNumber } from '../../../../helpers/format-number'
+import { planForVolume } from '../../../../helpers/pro-plans'
+
+const MONTHLY_REQUESTS = 9000
+const PLAN = planForVolume(MONTHLY_REQUESTS)
 
 export const CONTENT = {
   slug: 'search-api/rank-tracking',
@@ -93,7 +97,9 @@ export const CONTENT = {
       {
         kicker: 'Costs you can predict',
         title: 'Keywords × countries × pages, per run.',
-        body: 'Each results page is one request. 100 keywords in 3 countries at a depth of one page, checked daily, is 300 requests a day, about 9,000 a month.',
+        body: `Each results page is one request. 100 keywords in 3 countries at a depth of one page, checked daily, is 300 requests a day, about ${formatNumber(
+          MONTHLY_REQUESTS
+        )} a month.`,
         note: 'When not to: if you need city-level or mobile versus desktop rankings, or search volume next to each position, this API does not provide them. It geo-targets by country only and returns results, not keyword metrics. For new terms to track, start with [autocomplete keyword research](/use-cases/search-api/keyword-research).'
       }
     ]
@@ -116,7 +122,13 @@ export const CONTENT = {
     },
     {
       question: 'Does the rank tracking API store ranking history?',
-      answer: `No. Each call returns the current results; history is the rows you store. Run the job on your own scheduler, save keyword, country, position, url and timestamp, and compare runs in your database. A free API key covers ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, Search included; [Pro plans](/pricing) start at ${STARTING_PRICE_EUR}/month for ${ENTRY_VOLUME} requests.`
+      answer: `No. Each call returns the current results; history is the rows you store. Run the job on your own scheduler, save keyword, country, position, url and timestamp, and compare runs in your database. A free API key covers ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, Search included; [${
+        PLAN.name
+      }](/pricing) covers the ${formatNumber(
+        MONTHLY_REQUESTS
+      )} a month of the example above, at €${PLAN.monthlyPrice.EUR}/month for ${
+        PLAN.reqsPerMonth
+      } requests.`
     },
     {
       question: 'Is the Microlink rank checker affiliated with Google?',

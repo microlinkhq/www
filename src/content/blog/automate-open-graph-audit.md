@@ -16,7 +16,7 @@ This post builds a Node.js script that reads your sitemap, fetches the metadata 
 - Nobody audits **5,000 pages** by hand, so `audit.js` checks every URL in your sitemap on its own, every time.
 - It needs three dependencies: `sitemapper`, `@microlink/mql`, and `p-map`.
 - Microlink runs each page in a real headless Chrome browser, so tags set by client-side JavaScript on React, Vue, and Angular sites are checked too.
-- On the free plan, keep `CONCURRENCY` at 1. With a Pro plan, raise it to **10 or 20** and get through thousands of pages in minutes.
+- On the free plan, keep `CONCURRENCY` at 1. With a paid plan, raise it to **10 or 20** and get through thousands of pages in minutes.
 - Exit with a non-zero code in GitHub Actions or GitLab CI, and a broken preview fails the deploy.
 
 A URL shared without an Open Graph image and a proper title shows up as a bare link, and a bare link gets scrolled past. It is a **conversion leak**. It can also cost you in search, since Google rewards pages that are well maintained.
@@ -184,7 +184,7 @@ Set `SITEMAP_URL` to your sitemap, and `API_KEY` if you have one, then run:
 node audit.js
 ```
 
-On the free plan, keep `CONCURRENCY` at 1. That avoids 429 errors from the rate limiter. With a [Pro plan](/pricing), you can raise it to 10 or 20 and get through thousands of pages in minutes.
+On the free plan, keep `CONCURRENCY` at 1. That avoids 429 errors from the rate limiter. With a [paid plan](/pricing), you can raise it to 10 or 20 and get through thousands of pages in minutes.
 
 ## Why client-rendered pages pass too
 

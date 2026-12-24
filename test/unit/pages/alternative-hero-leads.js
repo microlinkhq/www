@@ -46,7 +46,7 @@ const DEMO_HEROES = [
   ],
   [
     'screenshotlayer',
-    'The Screenshotlayer alternative for more volume',
+    'The Screenshotlayer alternative for more throughput',
     '/screenshot'
   ],
   [
@@ -65,7 +65,7 @@ const DEMO_HEROES = [
     'The Urlbox alternative for better cost per render',
     '/screenshot'
   ],
-  ['embedly', 'The Embedly alternative for a lower price per URL', '/embed'],
+  ['embedly', 'The Embedly alternative for one shared request quota', '/embed'],
   ['iframely', 'The Iframely alternative for pricing by the request', '/embed'],
   [
     'cloudflare',

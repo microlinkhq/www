@@ -2106,8 +2106,8 @@ const ProductInformation = () => (
           <>
             <div>
               Yes. A free API key gives you {FREE_PLAN_REQUESTS_PER_DAY}
-              &nbsp;requests per day, no credit card. For production volume, see{' '}
-              <Link href='/pricing'>Pro plans</Link>.
+              &nbsp;requests per day, no credit card. For production volume, see
+              the <Link href='/pricing'>paid plans</Link>.
             </div>
           </>
         )
@@ -2171,7 +2171,7 @@ export const Head = () => (
             name: 'Is the embed tool free?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Yes. A free API key gives you ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day, no credit card. For production volume, see Pro plans.`
+              text: `Yes. A free API key gives you ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day, no credit card. For production volume, see the paid plans.`
             }
           }
         ]
