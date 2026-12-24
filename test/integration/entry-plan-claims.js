@@ -16,14 +16,19 @@ const PRO_ONLY_FACTS_STATED_FOR_EVERY_PAID_PLAN = [
   /price per 1,000 does not move with the plan/i
 ]
 
+const DAYS_PER_RETIRED_BILLING_MONTH = 28
+
 const RETIRED_DAILY_PLAN_REQUESTS = [3000, 5000, 10000, 15000]
 
 const RETIRED_MONTHLY_VOLUMES = [
   46000,
-  ...RETIRED_DAILY_PLAN_REQUESTS.map(requests => requests * 28)
+  ...RETIRED_DAILY_PLAN_REQUESTS.map(
+    requests => requests * DAYS_PER_RETIRED_BILLING_MONTH
+  )
 ]
 
-const retiredPrice = (volume, rate) => Math.round((volume / 28 / 1000) * rate)
+const retiredPrice = (volume, rate) =>
+  Math.round((volume / DAYS_PER_RETIRED_BILLING_MONTH / 1000) * rate)
 
 const RETIRED_EUR_PRICES = RETIRED_MONTHLY_VOLUMES.map(volume =>
   retiredPrice(volume, 24)
