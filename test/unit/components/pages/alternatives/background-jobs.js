@@ -103,15 +103,11 @@ describe('alternative pages say Microlink runs background jobs', () => {
   })
 
   test.each([
-    'Each request has a 90 second timeout.',
+    'Each request has a 90 second timeout, and a queued run gets 5 minutes.',
     'The free plan stops at 30 seconds and Pro at 90.'
   ])('reads "%s" as stating the request timeout', sentence => {
     expect(sentence).toMatch(STATES_PRO_TIMEOUT)
     expect(sentence).not.toMatch(STATES_DETACH_BUDGET)
-  })
-
-  test('asks for detach next to the longer budget', () => {
-    expect('A queued run gets 5 minutes.').not.toMatch(STATES_DETACH_BUDGET)
   })
 
   test('scans copy nested in exports and split by markup', () => {
@@ -142,7 +138,7 @@ describe('alternative pages say Microlink runs background jobs', () => {
 
   test.each(SLUGS)('%s', async slug => {
     const page = await pageOf(slug)
-    const copy = copyIn({ ...page })
+    const copy = copyIn(page)
 
     for (const row of backgroundRowsOf(page)) {
       const competitorKey = page.COMPARISON.competitorKey ?? slug
@@ -163,7 +159,7 @@ describe('alternative pages say Microlink runs background jobs', () => {
   test.each(SLUGS)(
     '%s states the detach budget next to the request timeout',
     async slug => {
-      const capped = copyIn({ ...(await pageOf(slug)) }).filter(text =>
+      const capped = copyIn(await pageOf(slug)).filter(text =>
         STATES_PRO_TIMEOUT.test(text)
       )
       for (const text of capped) {
