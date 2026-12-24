@@ -89,9 +89,9 @@ In order to avoid this error, the request should be resolved before timeout. The
 
 **Message**
 
-Too many concurrent requests (limit: 2). Wait for one to finish or upgrade to a PRO plan.
+Too many concurrent requests (limit: N). Wait for one to finish or upgrade your plan at https://dashboard.microlink.io/subscriptions for more.
 
-The number in the message is the limit of the key or IP address that was refused.
+`N` is the limit of the key or IP address that was refused. The response carries a `Retry-After: 1` header.
 
 **Solution**
 
