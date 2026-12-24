@@ -188,6 +188,23 @@
       ]
     },
     {
+      "source": "/.well-known/mcp/server-card.json",
+      "headers": [
+        {
+          "key": "content-type",
+          "value": "application/mcp-server-card+json; charset=utf-8"
+        },
+        {
+          "key": "access-control-allow-origin",
+          "value": "*"
+        },
+        {
+          "key": "cross-origin-resource-policy",
+          "value": "cross-origin"
+        }
+      ]
+    },
+    {
       "source": "/.well-known/ai-catalog.json",
       "headers": [
         {
