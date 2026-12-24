@@ -65,6 +65,7 @@ describe('React in scope', () => {
     "const { React } = require('react')\nexport const a = <b />",
     "const React = require('./react')\nexport const a = <b />",
     "const React = load('react')\nexport const a = <b />",
+    "import R from 'react'\nexport const a = <b />",
     'const React = require()\nexport const a = <b />',
     'const React = preact\nexport const a = <b />',
     'let React\nexport const a = <b />'
