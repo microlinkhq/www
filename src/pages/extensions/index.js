@@ -40,6 +40,7 @@ import {
 } from 'components/patterns/ExtensionStory/FeatureGrid'
 import Layout from 'components/patterns/Layout'
 
+import { CDN_EDGES } from 'helpers/cdn-edges'
 import { trackEvent } from 'helpers/gtag'
 
 import analyticsData from '../../../data/analytics.json'
@@ -420,7 +421,7 @@ const ExtensionsGrid = () => (
 const BAND_ACCENT = { text: 'pink5' }
 
 const BAND_STATS = [
-  { value: '240', label: 'CDN edges' },
+  { value: CDN_EDGES, label: 'CDN edges' },
   { value: reqsPretty, label: 'reqs per month' },
   { value: `${UPTIME_SLA}%`, label: 'uptime SLA, paid plans' },
   { value: String(KEYLESS_REQUESTS_PER_DAY), label: 'free reqs per day' }
