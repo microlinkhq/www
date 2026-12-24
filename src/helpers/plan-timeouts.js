@@ -22,21 +22,18 @@ export const PAID_REQUEST_TIMEOUT_SPAN = `${DEFAULT_PLAN.timeout} to ${TOP_PLAN.
 
 export const PAID_FUNCTION_TIMEOUT_SPAN = `${DEFAULT_PLAN.functionTimeout} to ${TOP_PLAN.functionTimeout}`
 
-const joinWithAnd = items =>
-  items.length > 1
-    ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`
-    : items[0]
+const LIST_FORMAT = new Intl.ListFormat('en-GB', { type: 'conjunction' })
 
 const planNamesBy = field =>
   [...new Set(PLANS.map(plan => plan[field]))].map(value => ({
     value,
-    names: joinWithAnd(
+    names: LIST_FORMAT.format(
       PLANS.filter(plan => plan[field] === value).map(plan => plan.name)
     )
   }))
 
 const secondsByPlan = (field, share = 1) =>
-  joinWithAnd(
+  LIST_FORMAT.format(
     planNamesBy(field).map(
       ({ value, names }) => `${value * share} seconds on ${names}`
     )
