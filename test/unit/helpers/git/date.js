@@ -9,7 +9,10 @@ const pageDates = createPageDates({
     'src/pages/terms.js': '2018-08-20T00:00:00.000Z',
     'src/content/terms.md': '2026-10-30T00:00:00.000Z',
     'src/pages/about.js': '2026-12-03T00:00:00.000Z',
-    'src/content/about.md': '2025-10-30T00:00:00.000Z'
+    'src/content/about.md': '2025-10-30T00:00:00.000Z',
+    'src/pages/404.js': '2024-03-02T00:00:00.000Z',
+    'src/pages/500.js': '2024-03-02T00:00:00.000Z',
+    'src/content/docs/404-errors.md': '2024-03-02T00:00:00.000Z'
   },
   created: {
     'src/pages/index.js': '2020-01-01T00:00:00.000Z',
@@ -32,5 +35,16 @@ describe('page dates', () => {
 
   test.each(['/missing', '/docs/api'])('%s has no dates', pathname => {
     expect(pageDates(pathname)).toBeUndefined()
+  })
+
+  test.each(['/404', '/404/', '/500', '/500/'])(
+    'the error page %s has no dates, since any URL can serve it',
+    pathname => {
+      expect(pageDates(pathname)).toBeUndefined()
+    }
+  )
+
+  test('a page that only mentions an error code keeps its dates', () => {
+    expect(pageDates('/docs/404-errors')).toBeDefined()
   })
 })
