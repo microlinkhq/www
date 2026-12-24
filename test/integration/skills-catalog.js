@@ -1,5 +1,3 @@
-import fs from 'node:fs'
-import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
 import {
@@ -7,17 +5,23 @@ import {
   SKILL_CATEGORY,
   UNCATEGORIZED_CATEGORY
 } from '../../src/components/pages/skills/taxonomy.js'
-
-const SKILLS_PATH = path.join(process.cwd(), 'data/skills.json')
-const skills = fs.existsSync(SKILLS_PATH)
-  ? JSON.parse(fs.readFileSync(SKILLS_PATH, 'utf8'))
-  : null
+import { generatedList } from '../utils/generated-list'
 
 const categoryIds = SKILL_CATEGORIES.map(category => category.id)
-const slugs = (skills ?? []).map(skill => skill.slug)
+const SKILLS_SNAPSHOT = 'test/utils/fixtures/skill-slugs.json'
+const {
+  names: slugs,
+  source,
+  dropped
+} = generatedList({
+  data: 'data/skills.json',
+  key: 'slug',
+  snapshot: SKILLS_SNAPSHOT
+})
+const hasSkillsData = source !== SKILLS_SNAPSHOT
 
 describe('skills taxonomy is explicit', () => {
-  test.skipIf(!skills)('every skill is assigned a category', () => {
+  test('every skill is assigned a category', () => {
     const unassigned = slugs.filter(slug => !SKILL_CATEGORY[slug])
 
     expect(
@@ -32,14 +36,18 @@ describe('skills taxonomy is explicit', () => {
     ).toEqual([])
   })
 
-  test.skipIf(!skills)(
-    'no assignment refers to a skill that no longer exists',
-    () => {
-      const stale = Object.keys(SKILL_CATEGORY).filter(
-        slug => !slugs.includes(slug)
-      )
+  test('no assignment refers to a skill that no longer exists', () => {
+    const stale = Object.keys(SKILL_CATEGORY).filter(
+      slug => !slugs.includes(slug)
+    )
 
-      expect(stale).toEqual([])
+    expect(stale, `not listed in ${source}`).toEqual([])
+  })
+
+  test.skipIf(!dropped)(
+    'the committed skill list names only downloaded skills',
+    () => {
+      expect(dropped, `remove these from ${SKILLS_SNAPSHOT}`).toEqual([])
     }
   )
 
@@ -75,7 +83,7 @@ describe('skills taxonomy is explicit', () => {
 })
 
 describe('skills directory order', () => {
-  test.skipIf(!skills)(
+  test.skipIf(!hasSkillsData)(
     'lists product skills first, primary first',
     async () => {
       const { enrichedSkills } = await import('../../src/helpers/skills.js')
@@ -89,13 +97,13 @@ describe('skills directory order', () => {
     }
   )
 
-  test.skipIf(!skills)(
-    'every product skill exists in the catalog',
-    async () => {
-      const { PRODUCT_SKILLS } = await import(
-        '../../src/helpers/product-skills.js'
-      )
-      expect(PRODUCT_SKILLS.filter(name => !slugs.includes(name))).toEqual([])
-    }
-  )
+  test('every product skill exists in the catalog', async () => {
+    const { PRODUCT_SKILLS } = await import(
+      '../../src/helpers/product-skills.js'
+    )
+    expect(
+      PRODUCT_SKILLS.filter(name => !slugs.includes(name)),
+      `not listed in ${source}`
+    ).toEqual([])
+  })
 })

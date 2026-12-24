@@ -1,14 +1,15 @@
-import fs from 'node:fs'
-import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
+import { generatedList } from '../../utils/generated-list'
 import { read } from '../../utils/read-source'
 
-const OSS_PATH = path.join(process.cwd(), 'data/oss.json')
-const ossData = fs.existsSync(OSS_PATH)
-  ? JSON.parse(fs.readFileSync(OSS_PATH, 'utf8'))
-  : null
-const OSS_NAMES = new Set((ossData ?? []).map(({ name }) => name))
+const OSS_SNAPSHOT = 'test/utils/fixtures/oss-names.json'
+const oss = generatedList({
+  data: 'data/oss.json',
+  key: 'name',
+  snapshot: OSS_SNAPSHOT
+})
+const OSS_NAMES = new Set(oss.names)
 
 const PAGES = [
   'src/pages/api.js',
@@ -55,19 +56,26 @@ describe('OpenSource pattern', () => {
     expect(repoSlugs(read(HOME_SECTION)).length).toBeGreaterThanOrEqual(3)
   })
 
-  test.skipIf(!ossData)('every repo slug exists in data/oss.json', () => {
+  test('every repo slug on a page exists', () => {
     const slugs = new Set(
       PAGES.flatMap(page => repoSlugs(read(page))).concat(
         repoSlugs(read(HOME_SECTION))
       )
     )
     for (const slug of slugs) {
-      expect(OSS_NAMES.has(slug), `${slug} missing from data/oss.json`).toBe(
+      expect(OSS_NAMES.has(slug), `${slug} missing from ${oss.source}`).toBe(
         true
       )
     }
-    expect(Math.floor(ossData.length / 10) * 10).toBeGreaterThanOrEqual(50)
+    expect(Math.floor(OSS_NAMES.size / 10) * 10).toBeGreaterThanOrEqual(50)
   })
+
+  test.skipIf(!oss.dropped)(
+    'the committed repo list names only downloaded repos',
+    () => {
+      expect(oss.dropped, `remove these from ${OSS_SNAPSHOT}`).toEqual([])
+    }
+  )
 
   test.each(PAGES)('%s does not re-declare the pattern locally', page => {
     const source = read(page)
