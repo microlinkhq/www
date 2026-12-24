@@ -379,7 +379,7 @@ describe('the space an output takes', () => {
       node => node.nodeName === 'SPAN' && node.textContent === value
     )
     expect(output.styleOf(text)).toContain('word-break:break-all')
-    expect(output.styleOf(text)).toMatch(/(^|;)min-width:(0|1em);/)
+    expect(output.styleOf(text)).toMatch(/(^|;)min-width:0px;/)
   })
 })
 
