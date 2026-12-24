@@ -1,3 +1,5 @@
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
+
 const POST_URL = 'https://www.instagram.com/p/DKxwlfeyIbc/'
 
 const OG_DESCRIPTION =
@@ -122,7 +124,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Responses are cached for 24 hours by default. Lower it when you track counts through the day, from 1 minute to 31 days.'
+        note: `Responses are cached for 24 hours by default. Lower it when you track counts through the day, from ${CACHE_TTL_RANGE}.`
       }
     ],
     outro:

@@ -125,7 +125,9 @@ describe('the free key copy names its limits', () => {
   test('the home FAQ says what paid plans add', () => {
     const prose = toProse(read('src/components/pages/home/faqs.js'))
     expect(prose).toMatch(/the prompt parameter/)
-    expect(prose).toMatch(/\{PRO_PLAN_REQUEST_TIMEOUT_SECONDS\}s timeout/)
+    expect(prose).toMatch(
+      /\{PAID_REQUEST_TIMEOUT_SPAN\} second timeout by plan/
+    )
     expect(prose).toMatch(/\{FREE_PLAN_REQUEST_TIMEOUT_SECONDS\}s\)/)
   })
 

@@ -1,3 +1,5 @@
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
+
 export const CONTENT = {
   slug: 'website-screenshot/open-graph-images',
   head: {
@@ -85,7 +87,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Cache lifetime from 1 minute to 31 days. Defaults to 24 hours. Any API key.'
+        note: `Cache lifetime from ${CACHE_TTL_RANGE}. Defaults to 24 hours. Any API key.`
       },
       {
         name: 'staleTtl',
@@ -134,8 +136,7 @@ export const CONTENT = {
     },
     {
       question: 'How often does a dynamic Open Graph image screenshot refresh?',
-      answer:
-        'Every 24 hours by default, when the cached copy expires. With any API key, ttl sets the lifetime from 1 minute to 31 days and staleTtl refreshes in the background while serving the cached card. The [caching guide](/docs/guides/screenshot/caching-and-performance) has the recommended production setup.'
+      answer: `Every 24 hours by default, when the cached copy expires. With any API key, ttl sets the lifetime from ${CACHE_TTL_RANGE} and staleTtl refreshes in the background while serving the cached card. The [caching guide](/docs/guides/screenshot/caching-and-performance) has the recommended production setup.`
     },
     {
       question: 'How do I keep my API key out of the og:image screenshot URL?',

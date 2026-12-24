@@ -1,4 +1,5 @@
 import { PROXY_LOCATION_COUNTRIES } from '../../../../helpers/proxy-locations'
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
 
 export const CONTENT = {
   slug: 'proxy/geo-blocked-websites',
@@ -75,7 +76,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Keeps each country’s copy cached from 1 minute to 31 days. Any API key.'
+        note: `Keeps each country’s copy cached from ${CACHE_TTL_RANGE}. Any API key.`
       }
     ],
     outro:

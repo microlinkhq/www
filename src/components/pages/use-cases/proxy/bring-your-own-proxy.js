@@ -1,6 +1,6 @@
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+  PAID_REQUEST_TIMEOUT_SPAN
 } from '../../../../helpers/plan-timeouts'
 export const CONTENT = {
   slug: 'proxy/bring-your-own-proxy',
@@ -74,7 +74,7 @@ export const CONTENT = {
       {
         name: 'timeout',
         href: '/docs/api/parameters/timeout',
-        note: `Maximum request time: ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on a paid plan.`
+        note: `Maximum request time: ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, ${PAID_REQUEST_TIMEOUT_SPAN} seconds on a paid plan, by plan.`
       }
     ],
     outro:

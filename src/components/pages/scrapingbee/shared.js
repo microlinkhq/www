@@ -11,6 +11,7 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 import { PROXY_LOCATION_COUNTRIES } from 'helpers/proxy-locations'
 import { PAID_CONCURRENCY } from 'helpers/pro-plans'
+import { CACHE_TTL_RANGE } from 'helpers/plan-timeouts'
 
 export const META = {
   title: 'ScrapingBee Alternative You Can Forecast',
@@ -82,7 +83,7 @@ export const COMPARISON = {
       href: '/features/ttl',
       microlink: true,
       scrapingbee: false,
-      note: 'TTL from 1 minute to 31 days and cache hits are free. ScrapingBee states it does not cache requests at all.'
+      note: `TTL from ${CACHE_TTL_RANGE} and cache hits are free. ScrapingBee states it does not cache requests at all.`
     },
     {
       feature: 'Ads, trackers and cookie banners',
@@ -363,14 +364,14 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Do cached responses still cost a request?',
-    text: 'No. A response served from cache inside its ttl window does not count against your usage: no browser boots, and the stored response returns from the edge in milliseconds. Set the ttl parameter anywhere from 1 minute to 31 days to decide how often a URL is fetched again. ScrapingBee states that it does not cache requests at all, so the same URL scraped twice is billed twice.',
+    text: `No. A response served from cache inside its ttl window does not count against your usage: no browser boots, and the stored response returns from the edge in milliseconds. Set the ttl parameter anywhere from ${CACHE_TTL_RANGE} to decide how often a URL is fetched again. ScrapingBee states that it does not cache requests at all, so the same URL scraped twice is billed twice.`,
     answer: (
       <div>
         No. A response served from cache inside its{' '}
         <Link href='/docs/api/parameters/ttl'>ttl</Link> window does not count
         against your usage: no browser boots, and the stored response returns
-        from the edge in milliseconds. Set <code>ttl</code> anywhere from 1
-        minute to 31 days to decide how often a URL is fetched again.
+        from the edge in milliseconds. Set <code>ttl</code> anywhere from{' '}
+        {CACHE_TTL_RANGE} to decide how often a URL is fetched again.
         ScrapingBee states that it does not cache requests at all, so the same
         URL scraped twice is billed twice. See{' '}
         <Link href='/features/ttl'>caching</Link>.

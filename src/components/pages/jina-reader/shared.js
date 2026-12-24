@@ -22,6 +22,7 @@ import {
   PAID_CONCURRENCY
 } from 'helpers/pro-plans'
 import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
+import { CACHE_TTL_RANGE } from 'helpers/plan-timeouts'
 
 const JINA_READER = 'https://jina.ai/reader'
 const JINA_READER_REPO = 'https://github.com/jina-ai/reader'
@@ -165,7 +166,7 @@ export const COMPARISON = {
     {
       feature: 'Response caching',
       href: '/features/ttl',
-      microlink: '1 minute to 31 days',
+      microlink: `${CACHE_TTL_RANGE}`,
       jina: '1 hour',
       note: 'Microlink cache hits are free and fast, and ttl is settable with any API key. Reader caches a fetched page for 1 hour (3600 seconds). X-No-Cache bypasses it, and X-Cache-Tolerance sets how stale a cached page may be.'
     },

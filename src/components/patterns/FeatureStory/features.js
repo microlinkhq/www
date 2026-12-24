@@ -1,3 +1,5 @@
+import { CACHE_TTL_RANGE } from '../../../helpers/plan-timeouts'
+
 // Features mirror the use-case data shape, but describe API capabilities —
 // proxy, caching, headers, data extraction — rather than customer outcomes.
 // There is no quote / author / role here on purpose.
@@ -71,8 +73,7 @@ export const FEATURES = [
     icon: 'clock',
     iconBg: 'violet9',
     borderColor: 'violet3',
-    oneLiner:
-      'Cache responses for 1 minute to 31 days. Cache hits are free and ultra fast.',
+    oneLiner: `Cache responses for ${CACHE_TTL_RANGE}. Cache hits are free and ultra fast.`,
     teachLine:
       'Use when the same URL is requested repeatedly and freshness can wait.'
   },

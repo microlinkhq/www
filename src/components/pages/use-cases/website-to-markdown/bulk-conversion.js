@@ -2,6 +2,10 @@ import {
   ENTRY_CONCURRENCY,
   PAID_CONCURRENCY
 } from '../../../../helpers/pro-plans'
+import {
+  CACHE_TTL_MAX,
+  CACHE_TTL_RANGE
+} from '../../../../helpers/plan-timeouts'
 export const CONTENT = {
   slug: 'website-to-markdown/bulk-conversion',
   head: {
@@ -21,7 +25,7 @@ export const CONTENT = {
     paragraphs: [
       'A thousand pages are a thousand fetches, some of them browser renders, all of them needing retries, timeouts and cleanup. Run them one by one and the job takes hours. Run them all at once on your own machines and you are now operating a browser pool.',
       'A scraper fleet has to be sized for the initial crawl and then sits idle until the next one. Every re-crawl renders pages that did not change, because nothing remembers the last result. Add a rate limiter on the API side and a one-hour job turns into a day of backoff logic.',
-      `Microlink has no per-second rate limit, and paid plans run [${PAID_CONCURRENCY}](/docs/api/basics/rate-limit). Every URL is cached for 24 hours by default and for up to 31 days with [ttl](/docs/api/parameters/ttl), and [staleTtl](/docs/api/parameters/staleTtl) serves the cached copy instantly while refreshing behind it. Cache hits do not count against your quota, so re-indexing an unchanged site is close to free.`
+      `Microlink has no per-second rate limit, and paid plans run [${PAID_CONCURRENCY}](/docs/api/basics/rate-limit). Every URL is cached for 24 hours by default and for up to ${CACHE_TTL_MAX} with [ttl](/docs/api/parameters/ttl), and [staleTtl](/docs/api/parameters/staleTtl) serves the cached copy instantly while refreshing behind it. Cache hits do not count against your quota, so re-indexing an unchanged site is close to free.`
     ]
   },
   how: {
@@ -58,7 +62,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Cache lifetime per URL: 24 hours by default, 1 minute to 31 days with any API key.'
+        note: `Cache lifetime per URL: 24 hours by default, ${CACHE_TTL_RANGE} with any API key.`
       },
       {
         name: 'staleTtl',
@@ -104,7 +108,7 @@ export const CONTENT = {
         kicker: 'Stale-while-revalidate',
         title: 'Re-indexing reads the cache and refreshes behind it.',
         body: 'With staleTtl at 1d on a 7d ttl, a request in the last day returns the cached Markdown immediately and triggers a background refresh. The index stays fresh without waiting on a render per URL, and the cached reads are not deducted from your quota.',
-        note: 'Pick ttl by how often the source changes: an hour or less for feeds, one to seven days for blogs and docs, the 31-day maximum for stable references.'
+        note: 'Pick ttl by how often the source changes: an hour or less for feeds, one to seven days for blogs and docs, your plan’s maximum for stable references.'
       },
       {
         kicker: 'Scoped and small',

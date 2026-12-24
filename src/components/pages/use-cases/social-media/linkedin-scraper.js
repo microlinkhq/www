@@ -1,3 +1,5 @@
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
+
 const COMPANY_URL = 'https://www.linkedin.com/company/nasa/'
 
 export const CONTENT = {
@@ -156,7 +158,7 @@ Government Agency
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Responses are cached for 24 hours by default. Set it from 1 minute to 31 days to match how often the page changes.'
+        note: `Responses are cached for 24 hours by default. Set it from ${CACHE_TTL_RANGE} to match how often the page changes.`
       }
     ],
     outro:

@@ -1,3 +1,5 @@
+import { CACHE_TTL_MAX } from '../../../../helpers/plan-timeouts'
+
 export const CONTENT = {
   slug: 'website-to-pdf/invoices-and-receipts',
   head: {
@@ -143,8 +145,7 @@ export const CONTENT = {
     },
     {
       question: 'How long does a generated invoice PDF stay available?',
-      answer:
-        'The response is cached for 24 hours by default, and from 1 minute up to 31 days with ttl and any API key, so repeat requests return the same hosted document without rendering again. Invoices usually carry legal retention periods, so download the file and keep it in your own storage rather than relying on the cache.'
+      answer: `The response is cached for 24 hours by default, and from 1 minute up to ${CACHE_TTL_MAX} with ttl and any API key, so repeat requests return the same hosted document without rendering again. Invoices usually carry legal retention periods, so download the file and keep it in your own storage rather than relying on the cache.`
     },
     {
       question:

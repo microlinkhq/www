@@ -1,3 +1,8 @@
+import {
+  CACHE_TTL_MAX,
+  CACHE_TTL_RANGE
+} from '../../../../helpers/plan-timeouts'
+
 export const CONTENT = {
   slug: 'website-to-pdf/download-links-and-previews',
   head: {
@@ -72,7 +77,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'How long the response stays cached, from 1 minute to 31 days. Default 24 hours. Any API key.'
+        note: `How long the response stays cached, from ${CACHE_TTL_RANGE}. Default 24 hours. Any API key.`
       },
       {
         name: 'pdf.format',
@@ -97,7 +102,7 @@ export const CONTENT = {
       {
         kicker: 'Cached delivery',
         title: 'The first request renders; the rest are cache hits.',
-        body: 'Responses are cached for 24 hours by default and up to 31 days with ttl, so a report shared with a team renders once and downloads instantly afterwards. Cache hits do not count against your quota.',
+        body: `Responses are cached for 24 hours by default and up to ${CACHE_TTL_MAX} with ttl, so a report shared with a team renders once and downloads instantly afterwards. Cache hits do not count against your quota.`,
         note: 'Use [force](/docs/api/parameters/force) when the underlying page changed and you need a fresh document before the cache expires. The [configurable cache feature](/features/ttl) explains ttl and staleTtl together.'
       },
       {

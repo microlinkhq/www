@@ -4,6 +4,7 @@ import {
   TOP_PLAN,
   PAID_CONCURRENCY
 } from '../../../../helpers/pro-plans'
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
 
 export const CONTENT = {
   slug: 'website-metadata/high-volume-link-previews',
@@ -65,7 +66,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Cache lifetime from 1 minute to 31 days. Default 24 hours. Any API key.'
+        note: `Cache lifetime from ${CACHE_TTL_RANGE}. Default 24 hours. Any API key.`
       },
       {
         name: 'staleTtl',
@@ -105,7 +106,7 @@ export const CONTENT = {
       {
         kicker: 'Instant and fresh',
         title: 'staleTtl serves now and refreshes later.',
-        body: 'Users never wait on a fetch: the cached card returns immediately and a background refresh keeps it current. Set ttl by how fast the source changes, anywhere from 1 minute to 31 days.',
+        body: `Users never wait on a fetch: the cached card returns immediately and a background refresh keeps it current. Set ttl by how fast the source changes, anywhere from ${CACHE_TTL_RANGE}.`,
         note: 'Keep [force](/docs/api/parameters/force) for a user-initiated refresh; it always bypasses the cache and fetches the page again.'
       },
       {

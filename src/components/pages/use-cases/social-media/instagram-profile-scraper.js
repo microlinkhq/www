@@ -1,3 +1,5 @@
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
+
 const PROFILE_URL = 'https://www.instagram.com/nasa/'
 
 const OG_TITLE = 'document.querySelector(\'meta[property="og:title"]\').content'
@@ -142,7 +144,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Responses are cached for 24 hours by default. Lower it when you sample counts more often, from 1 minute to 31 days.'
+        note: `Responses are cached for 24 hours by default. Lower it when you sample counts more often, from ${CACHE_TTL_RANGE}.`
       }
     ],
     outro:

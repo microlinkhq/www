@@ -11,6 +11,7 @@ import { AlternativePricingTitle } from 'components/patterns/ProductStory/altern
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
 import { planForVolume, PAID_CONCURRENCY_SPAN } from 'helpers/pro-plans'
+import { CACHE_TTL_MAX } from 'helpers/plan-timeouts'
 
 const COMPETITOR_PRICE = 99
 const COMPETITOR_CREDITS = 100000
@@ -444,10 +445,10 @@ const WHY_SWITCH_ITEMS = [
     title: 'Caching that pays you\u00a0back',
     description: (
       <>
-        Microlink caches responses with a <b>TTL of up to 31 days</b> on every
-        API key, and <b>cache hits don’t spend your quota</b>. Firecrawl credits
-        work the other way around: below Scale they don’t roll over, so capacity
-        you paid for disappears at the end of the&nbsp;month.
+        Microlink caches responses with a <b>TTL of up to {CACHE_TTL_MAX}</b> on
+        every API key, and <b>cache hits don’t spend your quota</b>. Firecrawl
+        credits work the other way around: below Scale they don’t roll over, so
+        capacity you paid for disappears at the end of the&nbsp;month.
       </>
     )
   },

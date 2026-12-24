@@ -1,3 +1,5 @@
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
+
 const SEARCH_URL =
   'https://www.linkedin.com/jobs/search?keywords=engineer&location=United%20States'
 const JOB_URL =
@@ -180,7 +182,7 @@ We are seeking a full-time **Senior Mechanical Engineer** on the **Fitness Produ
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Responses are cached for 24 hours by default. Set it from 1 minute to 31 days to match how often you reread a search.'
+        note: `Responses are cached for 24 hours by default. Set it from ${CACHE_TTL_RANGE} to match how often you reread a search.`
       }
     ],
     outro:

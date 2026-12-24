@@ -1,3 +1,5 @@
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
+
 const POST_URL =
   'https://www.linkedin.com/posts/williamhgates_an-open-letter-to-congress-activity-7534539015228895233-jUNZ'
 const ARTICLE_URL =
@@ -134,7 +136,7 @@ Imagine losing your job on Friday and needing a law degree by Monday just to und
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Responses are cached for 24 hours by default. Set it from 1 minute to 31 days when you track how the comment count of a post grows.'
+        note: `Responses are cached for 24 hours by default. Set it from ${CACHE_TTL_RANGE} when you track how the comment count of a post grows.`
       }
     ],
     outro:

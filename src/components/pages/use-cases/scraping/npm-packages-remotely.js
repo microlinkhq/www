@@ -1,7 +1,8 @@
 import { FREE_PLAN_FUNCTION_CODE_SIZE } from '../../../../helpers/free-tier'
 import {
   FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
-  PRO_PLAN_FUNCTION_TIMEOUT_SECONDS
+  CACHE_TTL_RANGE,
+  PAID_FUNCTION_TIMEOUT_SPAN
 } from '../../../../helpers/plan-timeouts'
 
 export const CONTENT = {
@@ -77,7 +78,7 @@ const { isFulfilled, value } = await microlink.function(
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Caches the function result like any other response, from 1 minute to 31 days. Any API key.'
+        note: `Caches the function result like any other response, from ${CACHE_TTL_RANGE}. Any API key.`
       }
     ],
     outro:
@@ -103,7 +104,7 @@ const { isFulfilled, value } = await microlink.function(
       {
         kicker: 'Sandboxed',
         title: 'Clear limits, clear errors.',
-        body: `A function needs an API key. The free one gets ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 64 MB, ${FREE_PLAN_FUNCTION_CODE_SIZE} bytes of code and same-origin requests only; a paid plan gets up to ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 128 MB, unlimited code and any outgoing request. Each limit has its own named error.`,
+        body: `A function needs an API key. The free one gets ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 64 MB, ${FREE_PLAN_FUNCTION_CODE_SIZE} bytes of code and same-origin requests only; a paid plan gets ${PAID_FUNCTION_TIMEOUT_SPAN} seconds by plan, 128 MB, unlimited code and any outgoing request. Each limit has its own named error.`,
         note: 'When not to: packages that spawn child processes or write to the filesystem outside the sandbox fail with ERR_ACCESS_DENIED, and heavy CPU work can hit CpuTimeError. If a declarative rule can read the value, [scrape it to JSON](/use-cases/scraping/website-to-json) instead.'
       }
     ]

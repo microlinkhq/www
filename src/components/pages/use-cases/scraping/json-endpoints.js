@@ -1,9 +1,10 @@
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
+
 export const CONTENT = {
   slug: 'scraping/json-endpoints',
   head: {
     title: 'Fetch and cache JSON APIs with one request',
-    description:
-      'Fetch JSON from any URL without a browser, keep its original shape and serve repeat calls from a cache you control, from 1 minute to 31 days.'
+    description: `Fetch JSON from any URL without a browser and serve repeat calls from a cache you control, from ${CACHE_TTL_RANGE}.`
   },
   hero: {
     title: 'Fetch a JSON endpoint and cache the response for every repeat call',
@@ -74,7 +75,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'How long the response stays cached, from 1 minute to 31 days. Default 24 hours. Any API key.'
+        note: `How long the response stays cached, from ${CACHE_TTL_RANGE}. Default 24 hours. Any API key.`
       },
       {
         name: 'staleTtl',
@@ -133,8 +134,7 @@ export const CONTENT = {
     },
     {
       question: 'How long are cached API responses kept?',
-      answer:
-        'Every response is cached for 24 hours by default. With any API key, the free one included, ttl sets any lifetime from 1 minute to 31 days, staleTtl serves the cached copy while refreshing it, and force: true skips the cache for a single request.'
+      answer: `Every response is cached for 24 hours by default. With any API key, the free one included, ttl sets any lifetime from ${CACHE_TTL_RANGE}, staleTtl serves the cached copy while refreshing it, and force: true skips the cache for a single request.`
     },
     {
       question: 'Do cached JSON responses count against my quota?',

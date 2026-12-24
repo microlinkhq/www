@@ -13,7 +13,8 @@ import {
 } from 'helpers/free-tier'
 import {
   FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
-  PRO_PLAN_FUNCTION_TIMEOUT_SECONDS
+  CACHE_TTL_RANGE,
+  PAID_FUNCTION_TIMEOUT_SPAN
 } from 'helpers/plan-timeouts'
 import {
   DEFAULT_PLAN,
@@ -153,8 +154,7 @@ export const OWNERSHIP = {
     {
       job: 'Caching and retries',
       self: 'You build a cache in front of the browser and a retry loop around it.',
-      microlink:
-        'ttl from 1 minute to 31 days, and 2 backoff retries by default.'
+      microlink: `ttl from ${CACHE_TTL_RANGE}, and 2 backoff retries by default.`
     }
   ],
   footnote: (
@@ -225,7 +225,7 @@ export const COMPARISON = {
       href: '/function',
       microlink: true,
       puppeteer: true,
-      note: `function receives page, a full Puppeteer Page already navigated to the URL, plus response and headers. Paid plans allow ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds and 128 MB per run.`
+      note: `function receives page, a full Puppeteer Page already navigated to the URL, plus response and headers. Paid plans allow ${PAID_FUNCTION_TIMEOUT_SPAN} seconds by plan and 128 MB per run.`
     },
     {
       feature: 'Chrome install and upgrades',
@@ -257,7 +257,7 @@ export const COMPARISON = {
     {
       feature: 'Response caching',
       href: '/features/ttl',
-      microlink: '1 minute to 31 days',
+      microlink: `${CACHE_TTL_RANGE}`,
       puppeteer: 'Your code',
       note: 'Default ttl is 24 hours, and a cache hit is not counted against the plan.'
     },
@@ -298,7 +298,7 @@ export const COMPARISON = {
     },
     {
       feature: 'Session length',
-      microlink: `${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} s per call`,
+      microlink: `${PAID_FUNCTION_TIMEOUT_SPAN} s per call, by plan`,
       puppeteer: 'Unbounded',
       note: 'A browser you launch stays open as long as your process does.'
     },
@@ -336,7 +336,7 @@ export const HONESTY = {
   items: [
     {
       title: 'Long sessions that keep state',
-      description: `A login, then fifty clicks, then a download, all in one browser that stays open for an hour. Microlink gives each call a fresh browser context and a ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS}-second ceiling on paid plans, so state across calls is yours to carry.`
+      description: `A login, then fifty clicks, then a download, all in one browser that stays open for an hour. Microlink gives each call a fresh browser context and a ceiling of ${PAID_FUNCTION_TIMEOUT_SPAN} seconds on paid plans, by plan, so state across calls is yours to carry.`
     },
     {
       title: 'End-to-end tests',
@@ -438,11 +438,11 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What are the limits of a function call?',
-    text: `On paid plans a function gets ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 128 MB of memory, unlimited code size and unrestricted outgoing requests. On the free plan it gets ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 64 MB, ${FREE_PLAN_FUNCTION_CODE_SIZE} bytes of code, ${FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests and same-origin requests only. Hitting a limit returns a named error such as TimeoutError instead of failing the whole request.`,
+    text: `On paid plans a function gets ${PAID_FUNCTION_TIMEOUT_SPAN} seconds by plan, 128 MB of memory, unlimited code size and unrestricted outgoing requests. On the free plan it gets ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 64 MB, ${FREE_PLAN_FUNCTION_CODE_SIZE} bytes of code, ${FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests and same-origin requests only. Hitting a limit returns a named error such as TimeoutError instead of failing the whole request.`,
     answer: (
       <div>
-        On paid plans a function gets {PRO_PLAN_FUNCTION_TIMEOUT_SECONDS}{' '}
-        seconds, 128&nbsp;MB of memory, unlimited code size and unrestricted
+        On paid plans a function gets {PAID_FUNCTION_TIMEOUT_SPAN} seconds by
+        plan, 128&nbsp;MB of memory, unlimited code size and unrestricted
         outgoing requests. On the free plan it gets{' '}
         {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 64&nbsp;MB,{' '}
         {FREE_PLAN_FUNCTION_CODE_SIZE} bytes of code,{' '}

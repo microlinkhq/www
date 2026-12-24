@@ -1,3 +1,5 @@
+import { CACHE_TTL_MAX } from '../../../../helpers/plan-timeouts'
+
 export const CONTENT = {
   slug: 'website-metadata/brand-colors',
   head: {
@@ -70,7 +72,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Brand colors change rarely; cache them for up to 31 days. Any API key.'
+        note: `Brand colors change rarely; cache them for up to ${CACHE_TTL_MAX}. Any API key.`
       }
     ],
     outro:

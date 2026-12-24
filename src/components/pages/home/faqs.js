@@ -9,7 +9,7 @@ import { CAPACITY_REQUESTS_PER_MONTH } from 'helpers/capacity'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+  PAID_REQUEST_TIMEOUT_SPAN
 } from 'helpers/plan-timeouts'
 import { PAID_CONCURRENCY } from 'helpers/pro-plans'
 
@@ -79,7 +79,7 @@ export const getFaqQuestions = () => {
             <Link href='/docs/api/parameters/proxy'>proxy</Link>, and Search.
             Paid plans are built for production on the same key: a higher
             monthly quota, more concurrency, the prompt parameter, a{' '}
-            {PRO_PLAN_REQUEST_TIMEOUT_SECONDS}s timeout (free:{' '}
+            {PAID_REQUEST_TIMEOUT_SPAN} second timeout by plan (free:{' '}
             {FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s) and the full{' '}
             <Link href='/docs/api/parameters/function'>function</Link> limits.
           </div>

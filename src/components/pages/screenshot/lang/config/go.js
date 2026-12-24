@@ -4,7 +4,8 @@ import { Link } from 'components/elements/Link'
 import { freeKeyQuestion } from 'components/patterns/LangLandingPage/free-key'
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+  PAID_REQUEST_TIMEOUT_SPAN,
+  MAX_PLAN_REQUEST_TIMEOUT_SECONDS
 } from 'helpers/plan-timeouts'
 
 import { screenshotLanding } from '../landing'
@@ -17,7 +18,7 @@ const RESPONSE_TYPE = `type response struct {
     } \`json:"data"\`
 }`
 
-const CLIENT = `var client = &http.Client{Timeout: 120 * time.Second} // above the API budget: ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s free, ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS}s pro`
+const CLIENT = `var client = &http.Client{Timeout: 120 * time.Second} // above the API budget: ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s free, up to ${MAX_PLAN_REQUEST_TIMEOUT_SECONDS}s paid`
 
 const SCREENSHOT_URL_FUNC = `func screenshotURL(target string) (string, error) {
     query := url.Values{
@@ -490,7 +491,7 @@ func main() {
               <Link href='/docs/api/parameters/timeout'>
                 {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on free
               </Link>
-              , {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on paid plans.
+              , {PAID_REQUEST_TIMEOUT_SPAN} seconds on paid plans, by plan.
             </div>
           </>
         )

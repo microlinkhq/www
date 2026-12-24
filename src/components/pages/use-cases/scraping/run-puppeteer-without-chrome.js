@@ -5,8 +5,9 @@ import {
 import {
   FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_FUNCTION_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+  PAID_REQUEST_TIMEOUT_SPAN,
+  PAID_FUNCTION_TIMEOUT_SPAN,
+  MAX_PLAN_FUNCTION_TIMEOUT_SECONDS
 } from '../../../../helpers/plan-timeouts'
 
 export const CONTENT = {
@@ -83,10 +84,10 @@ export const CONTENT = {
       {
         name: 'timeout',
         href: '/docs/api/parameters/timeout',
-        note: `The request ceiling: ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on a paid plan.`
+        note: `The request ceiling: ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, ${PAID_REQUEST_TIMEOUT_SPAN} seconds on a paid plan, by plan.`
       }
     ],
-    outro: `Limits are explicit: a function needs an API key, and with the free one it gets ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 64 MB of heap, ${FREE_PLAN_FUNCTION_CODE_SIZE} bytes of code, ${FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests and same-origin requests only. Paid plans raise that to ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 128 MB, unlimited code size and unrestricted outgoing requests. The [profiling guide](/docs/guides/function/profiling-and-performance) shows where each run spends its time.`
+    outro: `Limits are explicit: a function needs an API key, and with the free one it gets ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 64 MB of heap, ${FREE_PLAN_FUNCTION_CODE_SIZE} bytes of code, ${FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests and same-origin requests only. Paid plans raise that to ${PAID_FUNCTION_TIMEOUT_SPAN} seconds by plan, 128 MB, unlimited code size and unrestricted outgoing requests. The [profiling guide](/docs/guides/function/profiling-and-performance) shows where each run spends its time.`
   },
   why: {
     title: 'Why hosted headless Chrome beats a browser you maintain',
@@ -109,7 +110,7 @@ export const CONTENT = {
         kicker: 'Clean every time',
         title: 'A fresh, isolated browser context per call.',
         body: 'Each request gets its own incognito browser context that is destroyed when the response is sent. No cookies or storage carry over between runs, so one job can never see another job’s browser state.',
-        note: `When not to: private and loopback targets such as localhost are refused with EFORBIDDENURL, so this is not a way to test a dev server, and flows that need state across many requests or more than ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds belong on a browser you run. See [request isolation](/features/isolation).`
+        note: `When not to: private and loopback targets such as localhost are refused with EFORBIDDENURL, so this is not a way to test a dev server, and flows that need state across many requests or more than ${MAX_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds belong on a browser you run. See [request isolation](/features/isolation).`
       }
     ]
   },
@@ -121,7 +122,7 @@ export const CONTENT = {
     },
     {
       question: 'How long can a serverless Puppeteer function run?',
-      answer: `${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on the free plan and up to ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on a paid plan. Past that the function returns isFulfilled false with a TimeoutError. Replace fixed waits with waitForSelector and set meta: false to stay well inside the limit.`
+      answer: `${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on the free plan and ${PAID_FUNCTION_TIMEOUT_SPAN} seconds on a paid plan, by plan. Past that the function returns isFulfilled false with a TimeoutError. Replace fixed waits with waitForSelector and set meta: false to stay well inside the limit.`
     },
     {
       question:

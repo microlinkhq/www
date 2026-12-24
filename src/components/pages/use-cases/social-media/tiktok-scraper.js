@@ -1,3 +1,5 @@
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
+
 const VIDEO_URL = 'https://www.tiktok.com/@scout2015/video/6718335390845095173'
 
 export const CONTENT = {
@@ -94,7 +96,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Responses are cached for 24 hours by default. Set it from 1 minute to 31 days to match how often you read the same video.'
+        note: `Responses are cached for 24 hours by default. Set it from ${CACHE_TTL_RANGE} to match how often you read the same video.`
       }
     ],
     outro:

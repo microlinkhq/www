@@ -1,3 +1,5 @@
+import { CACHE_TTL_MAX } from '../../../../helpers/plan-timeouts'
+
 export const CONTENT = {
   slug: 'website-to-markdown/youtube-transcripts',
   head: {
@@ -72,7 +74,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Transcripts rarely change, so cache them for up to 31 days. Any API key.'
+        note: `Transcripts rarely change, so cache them for up to ${CACHE_TTL_MAX}. Any API key.`
       }
     ],
     outro:

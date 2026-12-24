@@ -7,6 +7,7 @@ import { ComparisonTable } from 'components/patterns/ProductStory/comparison'
 import { Story } from 'story'
 
 import { CellNote, CellValue, FeatureTable, TableScroll } from './Table'
+import { CACHE_TTL_RANGE } from 'helpers/plan-timeouts'
 
 const COMPARISON_ROWS = [
   { feature: 'Screenshot capture', microlink: true, acme: true },
@@ -19,7 +20,7 @@ const COMPARISON_ROWS = [
   },
   {
     feature: 'Response caching',
-    microlink: '1 minute to 31 days',
+    microlink: `${CACHE_TTL_RANGE}`,
     acme: 'Your code'
   },
   { feature: 'Ad blocking', microlink: 'Blocked by default', acme: 'Partial' },
@@ -138,7 +139,7 @@ export default () => (
     rows={[
       { feature: 'Screenshot capture', microlink: true, acme: true },
       { feature: 'Built-in proxy', note: 'Residential pool.', microlink: true, acme: false },
-      { feature: 'Response caching', microlink: '1 minute to 31 days', acme: 'Your code' }
+      { feature: 'Response caching', microlink: '${CACHE_TTL_RANGE}', acme: 'Your code' }
     ]}
   />
 )

@@ -1,4 +1,5 @@
 import { PROXY_LOCATION_COUNTRIES } from '../../../../helpers/proxy-locations'
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
 
 export const CONTENT = {
   slug: 'proxy/geo-targeted-prices',
@@ -100,7 +101,7 @@ const rows = await Promise.all(
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Cache lifetime per country, from 1 minute to 31 days. Any API key.'
+        note: `Cache lifetime per country, from ${CACHE_TTL_RANGE}. Any API key.`
       }
     ],
     outro:

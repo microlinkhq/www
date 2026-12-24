@@ -4,6 +4,7 @@ import {
   ENTRY_VOLUME,
   STARTING_PRICE_EUR
 } from '../../../../helpers/pro-plans'
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
 
 export const CONTENT = {
   slug: 'proxy/rotating-proxy-alternative',
@@ -82,7 +83,7 @@ for (const url of urls) {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Caches each page from 1 minute to 31 days so repeat reads skip the fetch. Any API key.'
+        note: `Caches each page from ${CACHE_TTL_RANGE} so repeat reads skip the fetch. Any API key.`
       },
       {
         name: 'retry',

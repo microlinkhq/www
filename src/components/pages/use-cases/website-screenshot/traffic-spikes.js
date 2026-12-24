@@ -1,5 +1,9 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../helpers/free-tier'
 import { PAID_CONCURRENCY } from '../../../../helpers/pro-plans'
+import {
+  CACHE_TTL_MAX,
+  CACHE_TTL_RANGE
+} from '../../../../helpers/plan-timeouts'
 
 export const CONTENT = {
   slug: 'website-screenshot/traffic-spikes',
@@ -52,7 +56,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Cache lifetime from 1 minute to 31 days, including the min and max aliases. Any API key; the default is 24 hours everywhere.'
+        note: `Cache lifetime from ${CACHE_TTL_RANGE}, including the min and max aliases. Any API key; the default is 24 hours everywhere.`
       },
       {
         name: 'staleTtl',
@@ -93,7 +97,7 @@ export const CONTENT = {
       {
         kicker: 'Cache absorbs repeats',
         title: 'The same URL is captured once and served many times.',
-        body: 'A launch drives thousands of views of the same handful of pages. With the 24-hour default cache, or up to 31 days with ttl on any API key, those views become cache hits served from the nearest CDN edge node. Cache hits do not count against your quota, so a spike costs you the unique captures and nothing else.',
+        body: `A launch drives thousands of views of the same handful of pages. With the 24-hour default cache, or up to ${CACHE_TTL_MAX} with ttl on any API key, those views become cache hits served from the nearest CDN edge node. Cache hits do not count against your quota, so a spike costs you the unique captures and nothing else.`,
         note: 'A staleTtl window is the [caching default worth copying](/features/ttl): a popular capture refreshes behind your visitors before it expires, so they keep getting an instant response. The same pattern keeps [dynamic Open Graph images](/use-cases/website-screenshot/open-graph-images) fast when a link goes viral.'
       },
       {

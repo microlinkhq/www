@@ -15,6 +15,7 @@ import {
   SCREENSHOT_PROXY_NOTE
 } from 'helpers/screenshot-proxy'
 import { PROXY_LOCATION_COUNTRIES } from 'helpers/proxy-locations'
+import { CACHE_TTL_MAX } from 'helpers/plan-timeouts'
 
 const SECONDS_PER_HOUR = 3600
 export const WORKERS_PAID_PRICE = 5
@@ -175,7 +176,7 @@ export const FAQ_ITEMS = [
   {
     question:
       'How does Cloudflare Browser Run pricing compare to Microlink for screenshots?',
-    text: `The models are different shapes. Cloudflare bills browser time on top of a $${WORKERS_PAID_PRICE}/month Workers Paid plan: ${INCLUDED_BROWSER_HOURS} browser\u2011hours included, then ${BROWSER_HOUR_LABEL} per hour. Quick Actions such as the screenshot endpoint bill browser hours only. Browser Sessions (Puppeteer, Playwright, CDP) also bill ${CONCURRENT_BROWSER_LABEL} per concurrent browser beyond ${INCLUDED_CONCURRENT_BROWSERS}, measured on your daily peak, averaged over the month. At ~${SECONDS_PER_CAPTURE} seconds of browser time per capture, ${VOLUME_LABEL} Quick Actions screenshots come to about ${BROWSER_HOURS} browser\u2011hours, ${QUICK_ACTIONS_TOTAL}, before storage, caching, and delivery, which are separate work. Microlink costs more and bills finished screenshots: ${PLAN.name} is $${PLAN_PRICE}/month for ${VOLUME_LABEL} requests, with adblock, proxy routing, CDN\u2011hosted output, and caching included. A TTL of up to 31 days (any API key) means cache hits don’t spend your quota, and there is no per-minute rate limit on paid plans. A single request can even bundle the screenshot with the PDF, metadata, logo, and markdown. Cloudflare’s snapshot endpoint bundles HTML, a screenshot, and markdown, but a PDF is a separate call billed as separate browser\u00a0time.`
+    text: `The models are different shapes. Cloudflare bills browser time on top of a $${WORKERS_PAID_PRICE}/month Workers Paid plan: ${INCLUDED_BROWSER_HOURS} browser\u2011hours included, then ${BROWSER_HOUR_LABEL} per hour. Quick Actions such as the screenshot endpoint bill browser hours only. Browser Sessions (Puppeteer, Playwright, CDP) also bill ${CONCURRENT_BROWSER_LABEL} per concurrent browser beyond ${INCLUDED_CONCURRENT_BROWSERS}, measured on your daily peak, averaged over the month. At ~${SECONDS_PER_CAPTURE} seconds of browser time per capture, ${VOLUME_LABEL} Quick Actions screenshots come to about ${BROWSER_HOURS} browser\u2011hours, ${QUICK_ACTIONS_TOTAL}, before storage, caching, and delivery, which are separate work. Microlink costs more and bills finished screenshots: ${PLAN.name} is $${PLAN_PRICE}/month for ${VOLUME_LABEL} requests, with adblock, proxy routing, CDN\u2011hosted output, and caching included. With any API key, a TTL of up to ${CACHE_TTL_MAX} means cache hits don’t spend your quota, and there is no per-minute rate limit on paid plans. A single request can even bundle the screenshot with the PDF, metadata, logo, and markdown. Cloudflare’s snapshot endpoint bundles HTML, a screenshot, and markdown, but a PDF is a separate call billed as separate browser\u00a0time.`
   },
   {
     question:
