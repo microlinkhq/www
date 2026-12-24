@@ -301,3 +301,37 @@ describe('collectFormats', () => {
     ).toEqual({ score: '66.67%' })
   })
 })
+
+describe('collectFormats against a rate limit', () => {
+  afterAll(() => {
+    vi.restoreAllMocks()
+    delete require.cache[require.resolve('microlink.io')]
+    delete require.cache[PROVIDER]
+  })
+
+  it('retries a 429 with Retry-After and keeps the file', async () => {
+    let calls = 0
+    const client = {
+      request: async () => {
+        if (calls++ === 0) {
+          throw Object.assign(new Error('refused'), {
+            code: 'ECONCURRENCY',
+            statusCode: 429,
+            headers: { 'retry-after': '0' }
+          })
+        }
+        return { data: {} }
+      }
+    }
+    require.cache[require.resolve('microlink.io')] = { exports: () => client }
+    delete require.cache[PROVIDER]
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      json: async () => ['sample.pdf']
+    })
+
+    const [, formats] = await require(PROVIDER).collectFormats()
+
+    expect(calls).toBe(2)
+    expect(formats.map(({ extension }) => extension)).toEqual(['pdf'])
+  })
+})

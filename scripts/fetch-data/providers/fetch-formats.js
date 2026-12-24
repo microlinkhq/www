@@ -7,6 +7,8 @@ const { sortBy } = require('lodash')
 const { default: mime } = require('mime')
 const path = require('path')
 
+const { MIN_PAID_CONCURRENCY, retryRateLimited } = require('../api-limits')
+
 const MICROLINK_CDN_URL = 'https://cdn.microlink.io/file-examples'
 const DIST = path.resolve(__dirname, '../../../data/formats.json')
 
@@ -88,7 +90,9 @@ const toFormat = (fileUrl, measured) => {
 const UNREAD = { data: {} }
 
 const requestFile = (fileUrl, type) =>
-  microlink.request(fileUrl, requestOptions(type)).catch(err => {
+  retryRateLimited(() =>
+    microlink.request(fileUrl, requestOptions(type))
+  ).catch(err => {
     debug.error(fileUrl, {
       code: err.code,
       status: err.statusCode,
@@ -110,7 +114,7 @@ const collectFormats = async () => {
       debug(fileUrl, '→', format)
       return format
     },
-    { concurrency: 4 }
+    { concurrency: MIN_PAID_CONCURRENCY }
   )
 
   const formats = result.filter(Boolean)

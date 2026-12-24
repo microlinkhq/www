@@ -17,6 +17,7 @@ const {
   REQUEST_OPTS,
   runsFunction
 } = require('../../../src/components/pages/home/hero-demo-requests')
+const { MIN_PAID_CONCURRENCY, retryRateLimited } = require('../api-limits')
 
 const DIST = path.resolve(__dirname, '../../../static/data/hero-demo')
 const KEYLESS_CONCURRENCY = 2
@@ -40,7 +41,8 @@ const keyless = createClient()
 const createFetchClient = (apiKey = process.env.MICROLINK_API_KEY) =>
   createClient({ apiKey })
 
-const concurrencyFor = apiKey => (apiKey ? Infinity : KEYLESS_CONCURRENCY)
+const concurrencyFor = apiKey =>
+  apiKey ? MIN_PAID_CONCURRENCY : KEYLESS_CONCURRENCY
 
 const needsKey = ({ search, vertical }) =>
   Boolean(search) || runsFunction(vertical)
@@ -152,7 +154,7 @@ const fetchHeroDemo = async ({
       const entries = await pMap(
         snapshotKeys(apiKey),
         async key => {
-          const entry = await toEntry(key, client)
+          const entry = await retryRateLimited(() => toEntry(key, client))
           await writeFile(path.join(dist, `${key}.json`), JSON.stringify(entry))
           return [key, entry.apiUrl]
         },
