@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest'
 import {
   COMPARISON,
   FAQ_ITEMS,
+  LIVE_MARKDOWN_URL,
   PRICE_COMPARISON,
   WHY_SWITCH
 } from '../../../../../src/components/pages/firecrawl/shared'
@@ -62,5 +63,12 @@ describe('Firecrawl comparison rows', () => {
     const lastShared = COMPARISON.rows.findLastIndex(row => !firecrawlOnly(row))
     expect(COMPARISON.rows.slice(lastShared + 1)).toHaveLength(4)
     expect(plainText(COMPARISON.caption)).toContain('last four rows')
+  })
+})
+
+describe('Firecrawl live demo', () => {
+  test('links an absolute target, which the API requires', () => {
+    const target = new URL(LIVE_MARKDOWN_URL).pathname.slice(1)
+    expect(target).toBe('https://www.firecrawl.dev')
   })
 })
