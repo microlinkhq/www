@@ -130,4 +130,23 @@ describe('URL to markdown tool', () => {
     await page.wait(500)
     expect(page.button('Copied')).toBeUndefined()
   })
+
+  test.each(['Copy', 'Download'])(
+    'Enter on the %s button of a history card does not load the entry',
+    async action => {
+      await mountHistory(async () => {})
+      const card = page.byLabel(`Load markdown of ${HISTORY[0].settings.url}`)
+      const preventDefault = vi.fn()
+      await page.press(card, 'Enter', {
+        target: page.byLabel(
+          `${action} markdown of ${HISTORY[0].settings.url}`
+        ),
+        preventDefault
+      })
+      expect(preventDefault).not.toHaveBeenCalled()
+      expect(resultPanes()).toEqual([])
+      await page.press(card, 'Enter')
+      expect(resultPanes()).toEqual([MARKDOWN])
+    }
+  )
 })

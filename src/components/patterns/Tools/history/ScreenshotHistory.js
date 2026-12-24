@@ -5,6 +5,7 @@ import styled from 'styled-components'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
+import { onCardKey } from 'helpers/on-card-key'
 
 export const HistoryScrollContainer = styled(Flex)`
   overflow-x: auto;
@@ -171,12 +172,7 @@ export const ScreenshotHistory = ({
             aria-selected={entry.id === activeId}
             aria-disabled={disabled || undefined}
             onClick={() => !disabled && onSelect(entry)}
-            onKeyDown={e => {
-              if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
-                e.preventDefault()
-                onSelect(entry)
-              }
-            }}
+            onKeyDown={disabled ? undefined : onCardKey(() => onSelect(entry))}
             style={
               disabled ? { opacity: 0.5, cursor: 'not-allowed' } : undefined
             }

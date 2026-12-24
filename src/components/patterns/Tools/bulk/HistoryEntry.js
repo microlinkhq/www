@@ -7,6 +7,7 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 
+import { onCardKey } from 'helpers/on-card-key'
 import { LAYOUT_PIVOT, MOBILE_BP } from 'components/patterns/Tools/layout'
 
 import { formatHistoryUrl } from './format'
@@ -182,12 +183,7 @@ export const HistoryEntry = ({
     tabIndex={disabled ? -1 : 0}
     aria-label={`Load ${itemName} of ${entry.settings.url}`}
     onClick={() => !disabled && onSelect(entry)}
-    onKeyDown={e => {
-      if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault()
-        onSelect(entry)
-      }
-    }}
+    onKeyDown={disabled ? undefined : onCardKey(() => onSelect(entry))}
     className={className}
     style={style}
   >

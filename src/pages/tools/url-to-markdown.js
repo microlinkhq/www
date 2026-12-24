@@ -1,3 +1,4 @@
+import { onCardKey } from 'helpers/on-card-key'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { trackEvent } from 'helpers/gtag'
 import {
@@ -834,12 +835,7 @@ const MarkdownHistory = ({
             tabIndex={disabled ? -1 : 0}
             aria-label={`Load markdown of ${entry.settings.url}`}
             onClick={() => !disabled && onSelect(entry)}
-            onKeyDown={e => {
-              if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
-                e.preventDefault()
-                onSelect(entry)
-              }
-            }}
+            onKeyDown={disabled ? undefined : onCardKey(() => onSelect(entry))}
             style={
               disabled ? { opacity: 0.5, cursor: 'not-allowed' } : undefined
             }
