@@ -156,23 +156,28 @@ describe('the slider', () => {
   )
 
   test.each([
-    [undefined, 0, 'Hobby', 5],
-    [undefined, 1, 'Plus', 10],
-    [undefined, 2, 'Pro', 25],
-    [undefined, 3, 'Growth', 50],
-    [undefined, 4, 'Scale', 100],
-    ['IN', 0, 'Starter', 5],
-    ['IN', 5, 'Scale', 100]
+    [undefined, 0, 'Hobby', '2,000', 5],
+    [undefined, 1, 'Plus', '10,000', 10],
+    [undefined, 2, 'Pro', '25,000', 25],
+    [undefined, 3, 'Growth', '300,000', 50],
+    [undefined, 4, 'Scale', '750,000', 100],
+    ['IN', 0, 'Starter', '1,000', 5],
+    ['IN', 5, 'Scale', '750,000', 100]
   ])(
-    'for region %s, stop %i (%s) runs %i requests at a time',
-    async (region, stop, name, concurrency) => {
+    'for region %s, stop %i (%s) lists %s requests a month, %i at a time',
+    async (region, stop, name, volume, concurrency) => {
       const page = await mountPlans('USD', region)
       const [slider] = page.all(node => node.attributes.type === 'range')
 
       await page.type(slider, String(stop))
 
-      expect(page.text()).toContain(`Get ${name}`)
-      expect(page.text().match(/\d+ requests at a time/g)).toEqual([
+      const text = page.text()
+      expect(text).toContain(`Get ${name}`)
+      expect(text.match(/[\d,]+ requests a month/g)).toEqual([
+        `${volume} requests a month`
+      ])
+      expect(text.match(/\d+ requests at a time/g)).toEqual([
+        `${FREE_PLAN_CONCURRENT_REQUESTS} requests at a time`,
         `${concurrency} requests at a time`
       ])
       await page.unmount()
@@ -288,26 +293,26 @@ describe('the slider styles', () => {
   })
 })
 
-test('the paid card lists what every plan on the slider includes', () => {
+test('the paid card lists the real limits of the selected plan', () => {
   const text = textOf(cardOf(renderPlans(), 'paid'))
   expect(text).toContain('Everything in Free, plus:')
-  expect(text).toContain(
-    `A monthly volume, no ${FREE_PLAN_REQUESTS_PER_DAY} a day cap`
-  )
-  expect(text).toContain(
-    `5 requests at a time, not ${FREE_PLAN_CONCURRENT_REQUESTS}`
-  )
-  expect(text).toContain('90 second requests, not 30')
-  expect(text).toMatch(/60 second functions ?, not 10/)
+  expect(text).toContain('2,000 requests a month')
+  expect(text).toContain('5 requests at a time')
+  expect(text).toContain('90 second requests')
+  expect(text).toContain('60 second functions')
+  expect(text).not.toMatch(/, not \d/)
   expect(text).toContain('99.9% uptime SLA')
   expect(text).toContain('Priority email support')
   expect(text).toContain('Cancel anytime · No setup fees')
 })
 
-test('the Free card states the free key daily quota', () => {
-  expect(textOf(cardOf(renderPlans(), 'free'))).toContain(
-    `${FREE_PLAN_REQUESTS_PER_DAY} requests per day`
-  )
+test('the Free card lists the real limits of the free key', () => {
+  const text = textOf(cardOf(renderPlans(), 'free'))
+  expect(text).toContain(`${FREE_PLAN_REQUESTS_PER_DAY} requests per day`)
+  expect(text).toContain(`${FREE_PLAN_REQUESTS_PER_DAY} requests a day`)
+  expect(text).toContain(`${FREE_PLAN_CONCURRENT_REQUESTS} requests at a time`)
+  expect(text).toContain('30 second requests')
+  expect(text).toContain('10 second functions')
 })
 
 test('only the paid card buy button is featured', () => {

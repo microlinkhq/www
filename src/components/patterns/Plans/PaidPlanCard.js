@@ -7,12 +7,6 @@ import Text from 'components/elements/Text'
 import Checkout from 'components/patterns/Checkout'
 import { useCurrencyContext } from 'components/hook/use-currency'
 import {
-  FREE_PLAN_CONCURRENT_REQUESTS,
-  FREE_PLAN_REQUESTS_PER_DAY
-} from 'helpers/free-tier'
-import {
-  FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
-  FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
   PRO_PLAN_FUNCTION_TIMEOUT_SECONDS,
   PRO_PLAN_REQUEST_TIMEOUT_SECONDS
 } from 'helpers/plan-timeouts'
@@ -66,22 +60,15 @@ const PaidPlanCard = ({ plans, nameAs }) => {
       </Box>
       <PlanListLead>Everything in Free, plus:</PlanListLead>
       <PlanCheckList>
+        <PlanCheck>{plan.reqsPerMonth} requests a month</PlanCheck>
+        <PlanCheck>{plan.concurrency} requests at a time</PlanCheck>
         <PlanCheck>
-          A monthly volume, no {FREE_PLAN_REQUESTS_PER_DAY} a day cap
-        </PlanCheck>
-        <PlanCheck>
-          {plan.concurrency} requests at a time, not{' '}
-          {FREE_PLAN_CONCURRENT_REQUESTS}
-        </PlanCheck>
-        <PlanCheck>
-          {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second requests, not{' '}
-          {FREE_PLAN_REQUEST_TIMEOUT_SECONDS}
+          {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second requests
         </PlanCheck>
         <PlanCheck>
           <Link href='/docs/api/parameters/function'>
             {PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} second functions
           </Link>
-          , not {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS}
         </PlanCheck>
         <PlanCheck>{UPTIME_SLA}% uptime SLA</PlanCheck>
         <PlanCheck>Priority email support</PlanCheck>
