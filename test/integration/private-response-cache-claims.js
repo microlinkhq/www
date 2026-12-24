@@ -10,12 +10,9 @@ const filesUnder = (dir, extension) =>
     .map(file => path.join(dir, file))
     .filter(file => path.extname(file) === extension)
 
-const MARKDOWN_FILES = filesUnder('src/content/docs', '.md')
+const MARKDOWN_FILES = filesUnder('src', '.md')
 
-const SOURCE_FILES = [
-  ...filesUnder('src/components', '.js'),
-  ...filesUnder('src/pages', '.js')
-]
+const SOURCE_FILES = filesUnder('src', '.js')
 
 const MARKDOWN_SNIPPET = /^```\w+[^\n]*\n([\s\S]*?)^```/gm
 const TEMPLATE_SNIPPET = /(?:sdk: |sdkExample\()`((?:\\.|[^`\\])*)`/g
@@ -154,7 +151,7 @@ test('every page that mentions forwarding a credential mentions cacheKey', () =>
 describe.each(WRONG_EVERYWHERE.map(pattern => [String(pattern), pattern]))(
   'no published page says %s',
   (_, pattern) => {
-    test('across the docs, components and pages', () => {
+    test('across every markdown and source file', () => {
       const offenders = [...MARKDOWN_FILES, ...SOURCE_FILES].filter(file =>
         pattern.test(read(file))
       )
