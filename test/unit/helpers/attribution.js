@@ -346,20 +346,20 @@ describe('attribution', () => {
 
   describe('onAttributionChange', () => {
     const subscribe = () => {
-      const handlers = new Set()
-      const whenStorage = change => (type, handler) => {
-        if (type === 'storage') change(handler)
-      }
+      const handlers = new Map()
       vi.stubGlobal('window', {
         localStorage: createStorage(),
-        addEventListener: whenStorage(handler => handlers.add(handler)),
-        removeEventListener: whenStorage(handler => handlers.delete(handler))
+        addEventListener: (type, handler) => handlers.set(type, handler),
+        removeEventListener: (type, handler) => {
+          if (handlers.get(type) === handler) handlers.delete(type)
+        }
       })
       const listener = vi.fn()
       const unsubscribe = onAttributionChange(listener)
-      const fromAnotherTab = key =>
-        handlers.forEach(handler => handler({ key }))
-      return { listener, unsubscribe, fromAnotherTab, handlers }
+      const emit = (type, event) => handlers.get(type)?.(event)
+      const fromAnotherTab = key => emit('storage', { key })
+      const pageShow = persisted => emit('pageshow', { persisted })
+      return { listener, unsubscribe, fromAnotherTab, pageShow, handlers }
     }
 
     const visit = (storage, now = NOW) =>
@@ -400,6 +400,17 @@ describe('attribution', () => {
       fromAnotherTab(ATTRIBUTION_STORAGE_KEY)
       fromAnotherTab(null)
       expect(listener).toHaveBeenCalledTimes(2)
+      unsubscribe()
+    })
+
+    it('fires when the page comes back from the back/forward cache', () => {
+      const { listener, unsubscribe, pageShow } = subscribe()
+
+      pageShow(false)
+      expect(listener).not.toHaveBeenCalled()
+
+      pageShow(true)
+      expect(listener).toHaveBeenCalledTimes(1)
       unsubscribe()
     })
 

@@ -21,10 +21,7 @@ const storedVisit = () =>
   })
 
 const mountSignupLink = async (data = {}) => {
-  const tabListeners = new Set()
-  const whenStorage = change => (type, listener) => {
-    if (type === 'storage') change(listener)
-  }
+  const tabListeners = new Map()
   const window = {
     location: { pathname: '/markdown', search: '' },
     localStorage: {
@@ -36,8 +33,10 @@ const mountSignupLink = async (data = {}) => {
         delete data[key]
       }
     },
-    addEventListener: whenStorage(listener => tabListeners.add(listener)),
-    removeEventListener: whenStorage(listener => tabListeners.delete(listener))
+    addEventListener: (type, listener) => tabListeners.set(type, listener),
+    removeEventListener: (type, listener) => {
+      if (tabListeners.get(type) === listener) tabListeners.delete(type)
+    }
   }
   const page = await mountInFakeDom(
     <ServerLocation url='/pricing'>
@@ -45,13 +44,15 @@ const mountSignupLink = async (data = {}) => {
     </ServerLocation>,
     { window }
   )
+  const emit = (type, event) =>
+    React.act(async () => tabListeners.get(type)?.(event))
   return {
     ...page,
     data,
     tabListeners,
     href: () => page.all(node => node.nodeName === 'A')[0].attributes.href,
-    changeInAnotherTab: key =>
-      React.act(async () => tabListeners.forEach(listener => listener({ key })))
+    changeInAnotherTab: key => emit('storage', { key }),
+    restoreFromCache: () => emit('pageshow', { persisted: true })
   }
 }
 
@@ -82,6 +83,16 @@ test('a link already on screen drops the visit another tab cleared', async () =>
   await page.unmount()
 })
 
+test('a link restored from the back/forward cache drops a declined visit', async () => {
+  const page = await mountWithStoredVisit()
+
+  delete page.data[ATTRIBUTION_STORAGE_KEY]
+  await page.restoreFromCache()
+
+  expect(page.href()).not.toMatch(STORED_VALUES)
+  await page.unmount()
+})
+
 test('a link already on screen picks up a visit recorded after it', async () => {
   const page = await mountSignupLink()
 
@@ -96,7 +107,7 @@ test('a link already on screen picks up a visit recorded after it', async () => 
 test('a link taken off screen stops listening for changes', async () => {
   const page = await mountSignupLink()
 
-  expect(page.tabListeners.size).toBe(1)
+  expect([...page.tabListeners.keys()]).toEqual(['storage', 'pageshow'])
 
   await page.unmount()
 

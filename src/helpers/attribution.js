@@ -65,11 +65,16 @@ export const onAttributionChange = listener => {
   const onStorage = ({ key }) => {
     if (key === null || key === ATTRIBUTION_STORAGE_KEY) listener()
   }
+  const onPageShow = ({ persisted }) => {
+    if (persisted) listener()
+  }
   changeListeners.add(listener)
   window.addEventListener('storage', onStorage)
+  window.addEventListener('pageshow', onPageShow)
   return () => {
     changeListeners.delete(listener)
     window.removeEventListener('storage', onStorage)
+    window.removeEventListener('pageshow', onPageShow)
   }
 }
 
