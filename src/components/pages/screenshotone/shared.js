@@ -297,6 +297,18 @@ const COMPARISON_DATA = [
     screenshotone: false
   },
   {
+    feature: 'Async +\u00a0webhooks',
+    microlink: true,
+    screenshotone: true,
+    note: (
+      <>
+        Microlink runs a request in the background with{' '}
+        <Link href='/docs/api/parameters/detach'>detach</Link> and posts the
+        result to a signed webhook, which needs an API&nbsp;key.
+      </>
+    )
+  },
+  {
     feature: 'GPU\u00a0rendering',
     microlink: false,
     screenshotone: 'Scale',
@@ -307,7 +319,6 @@ const COMPARISON_DATA = [
     microlink: 'Partial',
     screenshotone: true
   },
-  { feature: 'Async +\u00a0webhooks', microlink: false, screenshotone: true },
   { feature: 'S3 direct\u00a0upload', microlink: false, screenshotone: true },
   { feature: 'Bulk\u00a0screenshots', microlink: false, screenshotone: true },
   {
@@ -403,9 +414,9 @@ const WHY_SWITCH_ITEMS = [
 
 const HONESTY_ITEMS = [
   {
-    title: 'S3 direct upload with\u00a0webhooks',
+    title: 'S3 direct\u00a0upload',
     description:
-      'ScreenshotOne can upload screenshots directly to S3\u2011compatible storage and notify you via webhook when done. Microlink does not have native S3\u00a0upload.'
+      'ScreenshotOne can upload screenshots directly to S3\u2011compatible storage. Microlink can notify you by webhook when a capture is done, but does not have native S3\u00a0upload.'
   },
   {
     title: 'GPU rendering',
@@ -461,8 +472,8 @@ export const COMPARISON = {
   caption: (
     <>
       Microlink leads on volume, price and open source. The last rows are where
-      ScreenshotOne ships more: GPU, no&#8209;code, webhooks, S3 upload, bulk
-      jobs, OpenAI Vision and team&nbsp;roles.
+      ScreenshotOne ships more: GPU, no&#8209;code, S3 upload, bulk jobs, OpenAI
+      Vision and team&nbsp;roles.
     </>
   ),
   columns: ['Microlink', 'ScreenshotOne'],
@@ -478,6 +489,6 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'ScreenshotOne goes further on GPU, no\u2011code, webhooks, S3 upload, bulk jobs, OpenAI Vision and team\u00a0roles.',
+    'ScreenshotOne goes further on GPU, no\u2011code, S3 upload, bulk jobs, OpenAI Vision and team\u00a0roles.',
   items: HONESTY_ITEMS
 }

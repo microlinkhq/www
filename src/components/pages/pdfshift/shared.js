@@ -208,7 +208,7 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'PDFShift wins on raw HTML input, watermarks and encryption, webhooks and storage targets, a free sandbox and entry\u00a0price.',
+    'PDFShift wins on raw HTML input, watermarks and encryption, storage targets, a free sandbox and entry\u00a0price.',
   items: [
     {
       title: 'Raw HTML\u00a0input',
@@ -221,9 +221,9 @@ export const HONESTY = {
         'Watermarks, plus user and owner passwords that can block printing and\u00a0copying.'
     },
     {
-      title: 'Webhooks and your own\u00a0bucket',
+      title: 'Uploads to your own\u00a0bucket',
       description:
-        'Async conversions post to a webhook, and PDFs can go straight to your S3, Google Cloud Storage or R2\u00a0bucket.'
+        'PDFs can go straight to your S3, Google Cloud Storage or R2\u00a0bucket.'
     },
     {
       title: 'A free sandbox\u00a0mode',

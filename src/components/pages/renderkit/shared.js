@@ -236,8 +236,10 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Async jobs and\u00a0webhooks',
-    microlink: false,
-    renderkit: true
+    href: '/docs/api/parameters/detach',
+    microlink: true,
+    renderkit: true,
+    note: 'Both sign the webhook. On Microlink it needs an API\u00a0key.'
   }
 ]
 
@@ -254,11 +256,6 @@ const HONESTY_ITEMS = [
     title: 'Hosted screenshots for a\u00a0year',
     description:
       'RenderKit hosts screenshots as public, content\u2011addressed URLs on its CDN for 365 days, and an identical render maps to the same file. If the preview image has to live in an archive, that is one less copy to\u00a0keep.'
-  },
-  {
-    title: 'Async jobs with signed\u00a0webhooks',
-    description:
-      'RenderKit can run a render as a job and call you back with an HMAC\u2011signed webhook. Microlink answers every request synchronously and has no\u00a0webhooks.'
   },
   {
     title: 'A balance that cannot\u00a0overrun',
@@ -302,7 +299,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'When is RenderKit the better choice?',
-    text: `When you need metadata at high volume and nothing else: ${BUSINESS.name} costs $${BUSINESS_PER_1000} per 1,000 previews, about half of Microlink, and the same for an image card with og:* tags. Also when you want async jobs with signed webhooks, or screenshots hosted on a CDN for a year. If your cards need a logo, an embed or brand colors, Microlink returns them in the same\u00a0request.`
+    text: `When you need metadata at high volume and nothing else: ${BUSINESS.name} costs $${BUSINESS_PER_1000} per 1,000 previews, about half of Microlink, and the same for an image card with og:* tags. Also when you want screenshots hosted on a CDN for a year. If your cards need a logo, an embed or brand colors, Microlink returns them in the same\u00a0request.`
   }
 ]
 

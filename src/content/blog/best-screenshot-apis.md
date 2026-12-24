@@ -21,7 +21,7 @@ We make [Microlink](/screenshot), so read this as a vendor's comparison. We ran 
 
 - Microlink had the lowest average cold capture in our {FIELD.run} run: {FIELD.microlinkAverage}, {FIELD.runnerUp.ratio}× faster than {FIELD.runnerUp.name}, the next fastest on average. It also had the lowest median.
 - Providers bill different units: requests, screenshots, credits or renders. The price table normalizes them to 1,000 units.
-- Microlink has no webhooks, no upload to your own bucket, no bulk endpoint, no SOC 2 attestation and no team roles. ScreenshotOne, ScreenshotAPI and Urlbox each cover some of them.
+- Microlink has no upload to your own bucket, no bulk endpoint, no SOC 2 attestation and no team roles. ScreenshotOne, ScreenshotAPI and Urlbox each cover some of them.
 - Microlink fits when you want screenshots plus metadata, link previews and remote JavaScript under one API key.
 
 ## How we tested
@@ -71,7 +71,7 @@ You can get the image in one request. Add `embed=screenshot.url` and the API URL
 <img alt="Screenshot of github.com/microlinkhq" src="https://api.microlink.io?url=https://github.com/microlinkhq&screenshot&meta=false&embed=screenshot.url" />
 ```
 
-Where it falls short: one URL per request with no bulk endpoint, no webhooks, no upload to your own storage bucket, no SOC 2 attestation, no team roles, no built-in LLM analysis of the capture, no scrolling video, no GPU rendering, and no SVG or animated GIF output.
+Where it falls short: one URL per request with no bulk endpoint, no upload to your own storage bucket, no SOC 2 attestation, no team roles, no built-in LLM analysis of the capture, no scrolling video, no GPU rendering, and no SVG or animated GIF output.
 
 ### ScreenshotAPI
 
