@@ -35,6 +35,8 @@ vi.mock('components/patterns/Microlink/Microlink', () => ({
 
 const COPIED_MS = 1500
 const API = 'https://api.microlink.io'
+const PRINTING_PAGE =
+  'https%3A%2F%2Fdeveloper.mozilla.org%2Fen-US%2Fdocs%2FWeb%2FCSS%2FGuides%2FMedia_queries%2FPrinting'
 
 const BARS = [
   {
@@ -56,20 +58,22 @@ const BARS = [
   {
     name: 'pdf',
     element: <PdfCapabilities />,
-    shown: `${API}?pdf&url=https://developer.mozilla.org&mediaType=screen`,
-    copied: `${API}?pdf&url=https://developer.mozilla.org/Printing&mediaType=screen`
+    shown: `${API}?pdf&mediaType=screen&url=${PRINTING_PAGE}`,
+    copied: `${API}?pdf&mediaType=screen&url=${PRINTING_PAGE}`
   },
   {
     name: 'metadata',
-    element: <MetadataCapabilities currentUrl='https://example.com' />,
-    shown: `${API}?palette&url=https://example.com`,
-    copied: `${API}?meta&palette&url=https://example.com`
+    element: (
+      <MetadataCapabilities currentUrl='https://example.com/a?b=1&c=2' />
+    ),
+    shown: `${API}?palette&url=https%3A%2F%2Fexample.com%2Fa%3Fb%3D1%26c%3D2`,
+    copied: `${API}?palette&url=https%3A%2F%2Fexample.com%2Fa%3Fb%3D1%26c%3D2`
   },
   {
     name: 'metadata before the visitor picks a URL',
     element: <MetadataCapabilities />,
-    shown: `${API}?palette&url=https://stripe.com`,
-    copied: `${API}?meta&palette&url=https://stripe.com`
+    shown: `${API}?palette&url=https%3A%2F%2Fstripe.com`,
+    copied: `${API}?palette&url=https%3A%2F%2Fstripe.com`
   }
 ]
 
@@ -181,7 +185,7 @@ describe('API URL bars', () => {
     expect(page.text()).toContain('&mediaType=print')
     await page.click(page.byLabel('Copy API URL'))
     expect(writeText.mock.calls).toEqual([
-      [`${API}?pdf&url=https://developer.mozilla.org/Printing&mediaType=print`]
+      [`${API}?pdf&mediaType=print&url=${PRINTING_PAGE}`]
     ])
   })
 })
