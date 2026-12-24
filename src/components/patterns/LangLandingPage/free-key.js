@@ -17,9 +17,7 @@ export const FREE_KEY_BADGES = [
 
 export const freeKeyAnswer = activity => (
   <div>
-    {`Yes, and it is free: sign up for an API key and start ${activity} with `}
-    {FREE_PLAN_REQUESTS_PER_DAY}
-    {'\u00a0requests per day, proxy, headers and ttl, no credit card.'}
+    {`Yes, and it is free: sign up for an API key and start ${activity} with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day, proxy, headers and ttl, no credit card.`}
   </div>
 )
 
