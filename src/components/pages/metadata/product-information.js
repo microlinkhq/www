@@ -54,7 +54,7 @@ export const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How do I convert a URL to metadata or a link preview?',
-    text: 'Use the metadata API as a URL preview and link preview endpoint: send an HTTPS GET request to https://api.microlink.io?url=<your-url> and you will receive JSON with the normalized metadata, including og:title, og:description, og:image, og:type, and og:site_name. Your free API key goes in the x-api-key header. The response merges Open Graph with Twitter Cards, JSON-LD, and HTML fallbacks so you always get a complete preview.',
+    text: 'Use the metadata API as a URL preview and link preview endpoint: send an HTTPS GET request to https://api.microlink.io?url=<your-url> and you will receive JSON with the normalized metadata, including og:title, og:description, og:image, og:type, and og:site_name. With a free API key, send the request to https://pro.microlink.io and put the key in the x-api-key header. The response merges Open Graph with Twitter Cards, JSON-LD, and HTML fallbacks so you always get a complete preview.',
     answer: (
       <>
         <div>
@@ -66,9 +66,10 @@ export const TOP_FAQ_ITEMS = [
           <i>og:type</i>, and <i>og:site_name</i>.
         </div>
         <div>
-          Your free API key goes in the x-api-key header. The response merges
-          Open Graph with Twitter Cards, JSON-LD, and HTML fallbacks so you
-          always get a complete preview. See the{' '}
+          With a free API key, send the request to{' '}
+          <code>https://pro.microlink.io</code> and put the key in the x-api-key
+          header. The response merges Open Graph with Twitter Cards, JSON-LD,
+          and HTML fallbacks so you always get a complete preview. See the{' '}
           <Link href='/docs/guides/metadata'>metadata guide</Link> for all
           fields.
         </div>

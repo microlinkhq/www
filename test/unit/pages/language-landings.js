@@ -168,12 +168,16 @@ describe('language landings', () => {
   test.each(LANDINGS)(
     '$href says that a key goes to the pro endpoint',
     async ({ href }) => {
-      const { faq } = await loadConfig(href)
-      const answers = faq.questions
+      const config = await loadConfig(href)
+      const answers = config.faq.questions
         .map(({ answer }) => toPlainText(answer))
         .filter(text => text.includes('x-api-key'))
+      const usesSdk = configLeaves(config.quickstart).some(([, text]) =>
+        text.includes('createClient(')
+      )
       expect(answers).toHaveLength(1)
       expect(answers[0]).toContain('pro.microlink.io')
+      expect(answers[0].includes('createClient()')).toBe(usesSdk)
     }
   )
 

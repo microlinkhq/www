@@ -301,7 +301,7 @@ const renderStackApi = (apiCall, currentUrl) => {
               part
             )
       )}
-      {url}
+      {encodeURIComponent(url)}
     </>
   )
 }

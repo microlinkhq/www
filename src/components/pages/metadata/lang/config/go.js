@@ -42,6 +42,9 @@ func main() {
     panic(err)
   }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data Metadata \`json:"data"\`
@@ -87,6 +90,9 @@ func main() {
     panic(err)
   }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data Metadata \`json:"data"\`
@@ -120,6 +126,9 @@ func main() {
     panic(err)
   }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data struct {
@@ -163,6 +172,9 @@ func main() {
     panic(err)
   }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data Metadata \`json:"data"\`
@@ -218,6 +230,10 @@ func main() {
       return
     }
     defer res.Body.Close()
+    if res.StatusCode != http.StatusOK {
+      c.Status(http.StatusBadGateway)
+      return
+    }
 
     var payload struct {
       Data map[string]any \`json:"data"\`
@@ -259,6 +275,9 @@ func main() {
       return echo.ErrBadGateway
     }
     defer res.Body.Close()
+    if res.StatusCode != http.StatusOK {
+      return echo.ErrBadGateway
+    }
 
     var payload struct {
       Data map[string]any \`json:"data"\`
@@ -297,6 +316,11 @@ func main() {
     res, err := http.Get("https://api.microlink.io?" + params.Encode())
     if err != nil {
       log.Printf("fetch %s: %v", target, err)
+      continue
+    }
+    if res.StatusCode != http.StatusOK {
+      log.Printf("fetch %s: %s", target, res.Status)
+      res.Body.Close()
       continue
     }
 
@@ -342,6 +366,9 @@ func main() {
     panic(err)
   }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data json.RawMessage \`json:"data"\`

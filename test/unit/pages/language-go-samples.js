@@ -23,6 +23,12 @@ const SAMPLES = Object.entries(CONFIGS).flatMap(([file, config]) =>
     }))
 )
 
+const METADATA_SAMPLES = SAMPLES.filter(({ name }) =>
+  name.startsWith('metadata ')
+)
+const REQUEST = /(?:http\.Get|client\.Do)\(/g
+const STATUS_CHECK = /res\.StatusCode != http\.StatusOK/g
+
 const opensAnUnclosedString = source =>
   source.replace(RAW_STRING, '').replace(CLOSED_STRING, '').includes('"')
 
@@ -40,6 +46,15 @@ describe('Go samples', () => {
     '$name checks that the request worked before it reads the response',
     ({ source }) => {
       expect(source).not.toMatch(DISCARDED_REQUEST_ERROR)
+    }
+  )
+
+  test.each(METADATA_SAMPLES)(
+    '$name stops on an error status before it prints empty values',
+    ({ source }) => {
+      expect(source.match(STATUS_CHECK)).toHaveLength(
+        source.match(REQUEST).length
+      )
     }
   )
 })
