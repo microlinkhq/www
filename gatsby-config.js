@@ -190,7 +190,10 @@ module.exports = {
             {
               allMdx(
                 filter: { fields: { slug: { regex: "/^\\/blog\\//" } } }
-                sort: { frontmatter: { date: DESC } }
+                sort: [
+                  { frontmatter: { date: DESC } }
+                  { fields: { slug: ASC } }
+                ]
                 limit: 25
               ) {
                 nodes {

@@ -25,9 +25,13 @@ describe('git helpers', () => {
     const { getLastModifiedDate } = await loadGitHelpers()
     const result = await getLastModifiedDate('src/helpers/git/index.js')
 
-    expect(tinyspawn).toHaveBeenCalledWith(
-      'git log --max-count=1 --format=%cI -- src/helpers/git/index.js'
-    )
+    expect(tinyspawn).toHaveBeenCalledWith('git', [
+      'log',
+      '--max-count=1',
+      '--format=%cI',
+      '--',
+      'src/helpers/git/index.js'
+    ])
     expect(result).toBe('2024-01-01T00:00:00.000Z')
   })
 

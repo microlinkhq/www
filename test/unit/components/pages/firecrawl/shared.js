@@ -1,8 +1,10 @@
 import { describe, expect, test } from 'vitest'
 
 import {
+  COMPARISON,
   FAQ_ITEMS,
   HONESTY,
+  LIVE_MARKDOWN_URL,
   LLM_FORMAT_PLAN_CREDITS,
   PLAN,
   PRICE_COMPARISON,
@@ -69,5 +71,37 @@ describe('Firecrawl pricing claims', () => {
     expect(normalize(HONESTY.items[0].description)).toContain(
       'Microlink Growth, the plan for that volume, is $399'
     )
+  })
+})
+
+describe('Firecrawl comparison rows', () => {
+  const rowFor = feature =>
+    COMPARISON.rows.find(row =>
+      normalize(row.feature)
+        .replace(/\u2011/g, '-')
+        .startsWith(feature)
+    )
+
+  test.each(['One-line GET endpoint', 'PDF generation', 'Async jobs'])(
+    '%s is available on both sides, with a note on the difference',
+    feature => {
+      const row = rowFor(feature)
+      expect(row).toMatchObject({ microlink: true, firecrawl: true })
+      expect(plainText(row.note)).not.toBe('')
+    }
+  )
+
+  test('the caption counts the closing rows only Firecrawl has', () => {
+    const firecrawlOnly = row => row.firecrawl === true && !row.microlink
+    const lastShared = COMPARISON.rows.findLastIndex(row => !firecrawlOnly(row))
+    expect(COMPARISON.rows.slice(lastShared + 1)).toHaveLength(4)
+    expect(plainText(COMPARISON.caption)).toContain('last four rows')
+  })
+})
+
+describe('Firecrawl live demo', () => {
+  test('links an absolute target, which the API requires', () => {
+    const target = new URL(LIVE_MARKDOWN_URL).pathname.slice(1)
+    expect(target).toBe('https://www.firecrawl.dev')
   })
 })

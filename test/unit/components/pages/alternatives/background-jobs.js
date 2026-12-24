@@ -141,6 +141,10 @@ describe('alternative pages say Microlink runs background jobs', () => {
   test.each(SLUGS)('%s', async slug => {
     const page = await pageOf(slug)
     const copy = copyIn(page)
+    const features = page.COMPARISON.rows.map(({ feature }) =>
+      plainText(feature)
+    )
+    expect(features).toEqual([...new Set(features)])
 
     for (const row of backgroundRowsOf(page)) {
       const competitorKey = page.COMPARISON.competitorKey ?? slug

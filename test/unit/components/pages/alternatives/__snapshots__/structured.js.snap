@@ -733,7 +733,7 @@ exports[`alternative page structured data > firecrawl 1`] = `
         "name": "What about crawling, search, and monitoring?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Crawling and monitoring are Firecrawl’s territory: Microlink converts one URL per call and does not watch pages for changes. You own the URL list and the diffing. Search is covered: Microlink Search returns normalized JSON for AI agents across 10 surfaces, where every result exposes a lazy .markdown() helper to expand top matches into LLM-ready content."
+          "text": "Crawling and monitoring are Firecrawl’s territory: Microlink converts one URL per call and does not watch pages for changes. You bring the URL list and own the diffing. Search is covered: Microlink Search returns normalized JSON for AI agents across 10 surfaces, where every result exposes a lazy .markdown() helper to expand top matches into LLM-ready content."
         }
       },
       {

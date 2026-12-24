@@ -47,6 +47,17 @@ describe('blog slugger', () => {
     slugify(DRAFT)
 
     expect(posts()).toEqual(['hello-world.md'])
+    expect(git('ls-files')).toBe(`${BLOG_DIR}/hello-world.md\n`)
+  })
+
+  test('stages the rename of a post under a folder that looks like a flag', () => {
+    const draft = `-notes/${DRAFT}`
+    write(draft, "---\ntitle: 'Hello World'\n---\nBody\n")
+    git('add', '--', draft)
+
+    run(process.execPath, [SCRIPT, draft])
+
+    expect(git('ls-files')).toBe(`-notes/${BLOG_DIR}/hello-world.md\n`)
   })
 
   test('renames a post git does not track', () => {
