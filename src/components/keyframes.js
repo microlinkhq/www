@@ -72,18 +72,6 @@ to {
 }
 `
 
-export const rotation = keyframes`
-0%{
-  transform: translateY(0) rotate(0deg);
-  opacity: 1;
-}
-
-100%{
-  transform: translateY(-1000px) rotate(720deg);
-  opacity: 0;
-}
-`
-
 export const dots = keyframes`
 to { transform: translateY( -6.0em); }
 `

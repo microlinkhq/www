@@ -35,6 +35,6 @@ describe('scraperapi credit table', () => {
   })
 
   test('keeps every row label regular weight', () => {
-    expect(css).toMatch(/tbody td\{font-weight:400;\}/)
+    expect(css).toMatch(/tbody th,[^{}]*tbody td\{font-weight:400;\}/)
   })
 })
