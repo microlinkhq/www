@@ -215,6 +215,12 @@ describe('the slider styles', () => {
     )
   })
 
+  test('outlines the track when the system forces its own colors', () => {
+    expect(css).toMatch(
+      /@media \(forced-colors: active\)\{\.\w+\{border:1px solid CanvasText;\}\}/
+    )
+  })
+
   test('keeps the tick labels readable on white', () => {
     const [tick] = html.match(/<span[^>]*data-active="false"[^>]*>/)
     expect(styleOf(tick, css, 'color')).toBe(colors.black60)

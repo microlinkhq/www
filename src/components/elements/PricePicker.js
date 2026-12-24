@@ -16,7 +16,10 @@ const SliderTrack = styled(Box)`
     width: '100%',
     height: TRACK_HEIGHT,
     borderRadius: '999px',
-    background: 'black10'
+    background: 'black10',
+    '@media (forced-colors: active)': {
+      border: '1px solid CanvasText'
+    }
   })}
 `
 
