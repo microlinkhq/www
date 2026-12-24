@@ -42,6 +42,7 @@ const SliderFill = styled(Box)`
 
 const sliderThumb = css`
   ${theme({
+    boxSizing: 'border-box',
     width: THUMB_SIZE,
     height: THUMB_SIZE,
     borderRadius: '50%',

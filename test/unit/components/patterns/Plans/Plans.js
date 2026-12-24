@@ -240,6 +240,15 @@ describe('the slider styles', () => {
     }
   })
 
+  test.each(['-webkit-slider-thumb', '-moz-range-thumb'])(
+    'counts the border inside the size of the %s',
+    thumb => {
+      expect(css).toMatch(
+        new RegExp(`::${thumb}\\{[^}]*box-sizing:border-box;`)
+      )
+    }
+  )
+
   test('outlines the track when the system forces its own colors', () => {
     expect(css).toMatch(
       /@media \(forced-colors: active\)\{\.\w+\{border:1px solid CanvasText;\}\}/
