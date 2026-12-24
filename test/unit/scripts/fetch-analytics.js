@@ -69,6 +69,14 @@ describe('sumCompleteDays', () => {
     expect(sumCompleteDays(reversed, '2026-12-24')).toBe(60)
   })
 
+  it('throws instead of reaching past 30 days when one is missing', () => {
+    const byDay = daysOf(40, () => 1)
+    delete byDay[dayKey(5)]
+    expect(() => sumCompleteDays(byDay, '2026-12-24')).toThrow(
+      'ANALYTICS_DAYS_MISSING'
+    )
+  })
+
   it('throws when fewer than 30 complete days are available', () => {
     expect(() =>
       sumCompleteDays(

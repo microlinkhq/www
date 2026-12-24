@@ -9,6 +9,7 @@ const DIST = path.resolve(__dirname, '../../../data/analytics.json')
 
 const SIGNIFICANT_DIGITS = 2
 const ROLLING_DAYS = 30
+const DAY_IN_MS = 24 * 60 * 60 * 1000
 const UNITS = [
   { value: 1e9, suffix: 'B' },
   { value: 1e6, suffix: 'M' },
@@ -38,14 +39,16 @@ const parseCdnEdges = html => {
 
 const utcDay = date => date.toISOString().slice(0, 10)
 
-const sumCompleteDays = (byDay, today) => {
-  const days = Object.keys(byDay)
-    .filter(day => day < today)
-    .sort()
-    .slice(-ROLLING_DAYS)
-  if (days.length < ROLLING_DAYS) throw new Error('ANALYTICS_DAYS_MISSING')
-  return days.reduce((total, day) => total + byDay[day].reqs, 0)
-}
+const daysBefore = (today, count) =>
+  Array.from({ length: count }, (_, index) =>
+    utcDay(new Date(Date.parse(today) - (index + 1) * DAY_IN_MS))
+  )
+
+const sumCompleteDays = (byDay, today) =>
+  daysBefore(today, ROLLING_DAYS).reduce((total, day) => {
+    if (byDay[day] === undefined) throw new Error('ANALYTICS_DAYS_MISSING')
+    return total + byDay[day].reqs
+  }, 0)
 
 const fetchAnalytics = async (now = new Date()) => {
   const res = await fetch(ANALYTICS_URL)
