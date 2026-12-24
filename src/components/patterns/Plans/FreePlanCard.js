@@ -6,7 +6,14 @@ import { Link } from 'components/elements/Link'
 import Text from 'components/elements/Text'
 import { SignupLink } from 'components/patterns/SignupLink'
 import { eventLocation } from 'helpers/dashboard-url'
-import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import {
+  FREE_PLAN_CONCURRENT_REQUESTS,
+  FREE_PLAN_REQUESTS_PER_DAY
+} from 'helpers/free-tier'
+import {
+  FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
+  FREE_PLAN_REQUEST_TIMEOUT_SECONDS
+} from 'helpers/plan-timeouts'
 import { theme } from 'theme'
 
 import {
@@ -48,7 +55,14 @@ const FreePlanCard = ({ nameAs }) => (
       </Text>
     </Box>
     <PlanCheckList css={theme({ pt: [3, 3, 4, 4] })}>
-      <PlanCheck>{FREE_PLAN_REQUESTS_PER_DAY} requests / day</PlanCheck>
+      <PlanCheck>{FREE_PLAN_REQUESTS_PER_DAY} requests a day</PlanCheck>
+      <PlanCheck>{FREE_PLAN_CONCURRENT_REQUESTS} requests at a time</PlanCheck>
+      <PlanCheck>{FREE_PLAN_REQUEST_TIMEOUT_SECONDS} second requests</PlanCheck>
+      <PlanCheck>
+        <Link href='/docs/api/parameters/function'>
+          {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} second functions
+        </Link>
+      </PlanCheck>
       <PlanCheck>
         <Link href='/screenshot'>Screenshot</Link>, <Link href='/pdf'>PDF</Link>
         , <Link href='/integrations/sdk'>SDK</Link>
