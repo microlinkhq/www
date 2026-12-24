@@ -207,3 +207,10 @@ describe('reloadTarget', () => {
     ).toBe('')
   })
 })
+
+test('toNavigableUrl gives back a url that can always be encoded', () => {
+  const url = toNavigableUrl('example.com/\ud800?q=\udc00&e=\ud83d\ude00')
+
+  expect(url).toBe('https://example.com/\ufffd?q=\ufffd&e=\ud83d\ude00')
+  expect(() => encodeURIComponent(url)).not.toThrow()
+})
