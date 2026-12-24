@@ -68,6 +68,42 @@ const createClient = ({ failUrls = [], delayMs = 0 } = {}) => {
   }
 }
 
+const DEMO_API_HEADERS = {
+  'cache-control': 'public, max-age=60',
+  'content-type': 'application/json',
+  etag: '"abc"',
+  'server-timing': 'total;dur=42',
+  'x-cache-status': 'HIT',
+  'x-cache-ttl': '86400000',
+  'x-fetch-mode': 'prerender',
+  'x-fetch-time': '3.1s',
+  'x-request-id': 'iad:1',
+  'x-response-time': '70ms'
+}
+
+const DEMO_PAGE_HEADERS = {
+  'cache-control': 'no-cache',
+  'content-type': 'text/html',
+  etag: '"def"'
+}
+
+const OTHER_HEADERS = {
+  'set-cookie': 'session=1',
+  'report-to': '{}',
+  nel: '{}',
+  'x-build-only': '1'
+}
+
+const rawSnapshot = () => ({
+  apiUrl: 'https://api.microlink.io/?url=https%3A%2F%2Fexample.com',
+  body: {
+    status: 'success',
+    data: { url: 'https://example.com' },
+    headers: { ...DEMO_PAGE_HEADERS, ...OTHER_HEADERS }
+  },
+  headers: { ...DEMO_API_HEADERS, ...OTHER_HEADERS }
+})
+
 const tmpDist = () => mkdtemp(path.join(tmpdir(), 'hero-demo-'))
 
 describe('fetch-hero-demo provider', () => {
@@ -91,6 +127,44 @@ describe('fetch-hero-demo provider', () => {
     })
     expect(entry.body.response).toBeUndefined()
     expect(entry.headers).toEqual({ 'server-timing': 'total;dur=42' })
+  })
+
+  test('toEntry publishes only the headers the demos show', async () => {
+    const { body, headers } = rawSnapshot()
+    const client = {
+      request: async () => ({
+        ...body,
+        response: { headers: new Headers(headers) }
+      })
+    }
+    const entry = await toEntry('screenshot', client)
+    expect(entry.headers).toEqual(DEMO_API_HEADERS)
+    expect(entry.body.headers).toEqual(DEMO_PAGE_HEADERS)
+    expect(entry.body.data).toEqual(body.data)
+  })
+
+  test('saved snapshots are trimmed without being fetched again', async () => {
+    const dist = await tmpDist()
+    const client = createClient()
+    await provider({ apiKey: 'secret', client, dist })
+    const file = path.join(dist, 'markdown.json')
+    await writeFile(file, JSON.stringify(rawSnapshot()))
+    const before = client.calls()
+    await provider({ apiKey: 'secret', client, dist })
+    expect(client.calls()).toBe(before)
+    const saved = JSON.parse(readFileSync(file))
+    expect(saved.headers).toEqual(DEMO_API_HEADERS)
+    expect(saved.body.headers).toEqual(DEMO_PAGE_HEADERS)
+  })
+
+  test('a saved snapshot that cannot be read is fetched again', async () => {
+    const dist = await tmpDist()
+    const client = createClient()
+    await provider({ apiKey: 'secret', client, dist })
+    const file = path.join(dist, 'markdown.json')
+    await writeFile(file, '{')
+    await provider({ apiKey: 'secret', client, dist })
+    expect(JSON.parse(readFileSync(file)).body.status).toBe('success')
   })
 
   test('fetches with the API key and still displays the keyless URL', async () => {
