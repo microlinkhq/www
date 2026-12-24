@@ -151,6 +151,13 @@ describe('ProviderEmbed player', () => {
     expect(frame.style).toBe('border:0')
   })
 
+  test('ignores a declaration with no value', () => {
+    const [frame] = framesOf({
+      html: '<iframe src="https://player.example/v/1" style="border:;width"></iframe>'
+    })
+    expect(frame.style).toBe('border:0')
+  })
+
   test('names a player that has no title', () => {
     const [frame] = framesOf({
       html: '<iframe src="https://player.example/v/1"></iframe>'
@@ -214,7 +221,7 @@ describe('ProviderEmbed document', () => {
       scripts: [{ src: 'https://widget.example/a.js', async: true }, {}]
     })
     expect(documentOf(frame)).toContain(
-      `${PLAYER}<script src="https://widget.example/a.js" async></script>`
+      `${PLAYER}<script src="https://widget.example/a.js" async></script><script>`
     )
   })
 
@@ -271,9 +278,8 @@ describe('ProviderEmbed document', () => {
 describe('ProviderEmbed height', () => {
   afterEach(() => vi.unstubAllGlobals())
 
-  test('follows the height reported by its own document only', async () => {
+  const mountWithWindow = async contentWindow => {
     const listeners = []
-    const contentWindow = {}
     const page = await mountInFakeDom(<ProviderEmbed html={WIDGET} />, {
       window: {
         addEventListener: (type, listener) =>
@@ -290,12 +296,26 @@ describe('ProviderEmbed height', () => {
           listener({ source, origin: 'null', data: { type, height } })
         )
       )
+    return { page, frame, send }
+  }
+
+  test('ignores a sender that is gone while it has no window', async () => {
+    const { page, frame, send } = await mountWithWindow(null)
+    await send(null, 900)
+    expect(page.props(frame).style).toBeUndefined()
+    await page.unmount()
+  })
+
+  test('follows the height reported by its own document only', async () => {
+    const contentWindow = {}
+    const { page, frame, send } = await mountWithWindow(contentWindow)
 
     await send({}, 900)
     await send(null, 900)
     await send(contentWindow, 900, 'other')
     await send(contentWindow, 'tall')
     await send(contentWindow, 0)
+    await send(contentWindow, -5)
     await send(contentWindow, Infinity)
     expect(page.props(frame).style).toBeUndefined()
 
