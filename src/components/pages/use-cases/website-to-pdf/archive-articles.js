@@ -149,7 +149,7 @@ await writeFile('archive/long-read.pdf', Buffer.from(await response.arrayBuffer(
     {
       question: 'Can I archive pages behind a login or a paywall as PDF?',
       answer:
-        'Technically yes: forward your own session with x-api-header-* request headers with any API key, as the [private pages guide](/docs/guides/pdf/private-pages) shows. Whether you may keep the content depends on the publisher’s terms, so archive only what you are licensed to store.'
+        'Technically yes: forward your own session with x-api-header-* request headers with any API key, as the [private pages guide](/docs/guides/pdf/private-pages) shows, and add a cacheKey that is hard to guess because responses are cached by URL. Whether you may keep the content depends on the publisher’s terms, so archive only what you are licensed to store.'
     },
     {
       question: 'Can I save the title, author and date together with the PDF?',

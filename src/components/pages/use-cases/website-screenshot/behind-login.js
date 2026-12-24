@@ -103,7 +103,7 @@ export const CONTENT = {
         kicker: 'Secrets stay in headers',
         title: 'x-api-header-* never touches the query string.',
         body: 'Query parameters end up in logs, browser history and shared links. HTTP headers on the Microlink request do not, which is why cookies and tokens go there and only harmless values go in the headers parameter.',
-        note: 'Keep these requests on your backend. The [custom headers feature](/features/headers) shows how the values ride the HTTP layer, and every capture runs in its own [isolated browser](/features/isolation) that is destroyed afterwards. The response is still cached, so set a cacheKey per user.'
+        note: 'Keep these requests on your backend. The [custom headers feature](/features/headers) shows how the values ride the HTTP layer, and every capture runs in its own [isolated browser](/features/isolation) that is destroyed afterwards. The response is still cached, so set a hard-to-guess cacheKey per user.'
       },
       {
         kicker: 'Composable',
@@ -117,7 +117,7 @@ export const CONTENT = {
     {
       question: 'How do I pass a cookie to the page being screenshotted?',
       answer:
-        'Send it as the x-api-header-cookie header on your request to pro.microlink.io. Microlink strips the x-api-header- prefix and forwards it to the target as a regular cookie header, so the page loads with that session.'
+        'Send it as the x-api-header-cookie header on your request to pro.microlink.io. Microlink strips the x-api-header- prefix and forwards it to the target as a regular cookie header, so the page loads with that session. Responses are cached by URL, so add a cacheKey that is hard to guess for each user.'
     },
     {
       question:
@@ -140,7 +140,7 @@ export const CONTENT = {
     {
       question: 'Can I screenshot a page protected by HTTP basic auth?',
       answer:
-        'Yes. Send the credentials as an x-api-header-authorization header with the value Basic followed by the base64-encoded user and password. Microlink forwards it as a regular Authorization header, so the browser gets past the basic auth prompt and captures the page.'
+        'Yes. Send the credentials as an x-api-header-authorization header with the value Basic followed by the base64-encoded user and password. Microlink forwards it as a regular Authorization header, so the browser gets past the basic auth prompt and captures the page. Add a cacheKey that is hard to guess, or anyone requesting the same URL can get the cached capture.'
     }
   ],
   cta: {
@@ -156,12 +156,12 @@ export const CONTENT = {
       {
         title: 'Forward a session cookie',
         description:
-          'Send the session as an x-api-header-cookie HTTP header on the Microlink request. The prefix is stripped and the cookie reaches the target page, which renders as that user.'
+          'Send the session as an x-api-header-cookie HTTP header on the Microlink request. The prefix is stripped and the cookie reaches the target page, which renders as that user. Add a cacheKey that is hard to guess for each user.'
       },
       {
         title: 'Or forward a bearer token',
         description:
-          'Send x-api-header-authorization with the token and add waitForSelector for an element that only exists once the user is authenticated.'
+          'Send x-api-header-authorization with the token and add waitForSelector for an element that only exists once the user is authenticated, plus a cacheKey that is hard to guess for each user.'
       },
       {
         title: 'Call pro.microlink.io',

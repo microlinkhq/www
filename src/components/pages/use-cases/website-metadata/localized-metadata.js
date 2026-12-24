@@ -88,7 +88,7 @@ export const CONTENT = {
         kicker: 'Header-based language',
         title: 'Accept-Language completes the picture.',
         body: 'Many sites pick the region from the IP and the language from the header. Setting both returns titles and descriptions in the local language, with the local currency.',
-        note: 'Keep secrets out of the headers parameter, because it travels in the query string. Cookies and tokens go in [x-api-header-* request headers](/docs/guides/metadata/private-pages) instead.'
+        note: 'Keep secrets out of the headers parameter, because it travels in the query string. Cookies and tokens go in [x-api-header-* request headers](/docs/guides/metadata/private-pages) instead, with a cacheKey that is hard to guess.'
       },
       {
         kicker: 'Cached per audience',

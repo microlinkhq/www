@@ -21,8 +21,14 @@ const MARKDOWN_SNIPPET = /^```\w+[^\n]*\n([\s\S]*?)^```/gm
 const TEMPLATE_SNIPPET = /(?:sdk: |sdkExample\()`((?:\\.|[^`\\])*)`/g
 const STRING_SNIPPET = /code: "((?:\\.|[^"\\])*)"/g
 
+const MQL_CODE_SNIPPET = /mqlCode=\{\{([\s\S]*?)\}\}\s*\/>/g
+
 const FORWARDS_A_CREDENTIAL =
-  /x-api-header-(?:cookie|authorization)'?: (?!'consent=)/
+  /x-api-header-(?:cookie|authorization)['"]?\s*:(?!\s*['"]?consent=)/i
+const FORWARDS_A_CREDENTIAL_FROM_MQL_CODE =
+  /(?<![\w-])(?:x-api-header-)?(?:cookie|authorization)['"]?\s*:/i
+const MENTIONS_CREDENTIAL_FORWARDING =
+  /x-api-header-(?:cookie|authorization|\*)/i
 
 const snippetsOf = (file, patterns) =>
   patterns
@@ -30,11 +36,16 @@ const snippetsOf = (file, patterns) =>
     .map(([, code]) => ({ file, code }))
 
 const credentialSnippets = [
-  ...MARKDOWN_FILES.flatMap(file => snippetsOf(file, [MARKDOWN_SNIPPET])),
-  ...SOURCE_FILES.flatMap(file =>
-    snippetsOf(file, [TEMPLATE_SNIPPET, STRING_SNIPPET])
-  )
-].filter(({ code }) => FORWARDS_A_CREDENTIAL.test(code))
+  ...[
+    ...MARKDOWN_FILES.flatMap(file => snippetsOf(file, [MARKDOWN_SNIPPET])),
+    ...SOURCE_FILES.flatMap(file =>
+      snippetsOf(file, [TEMPLATE_SNIPPET, STRING_SNIPPET])
+    )
+  ].filter(({ code }) => FORWARDS_A_CREDENTIAL.test(code)),
+  ...MARKDOWN_FILES.flatMap(file =>
+    snippetsOf(file, [MQL_CODE_SNIPPET])
+  ).filter(({ code }) => FORWARDS_A_CREDENTIAL_FROM_MQL_CODE.test(code))
+]
 
 const WRONG_EVERYWHERE = [
   /they will be not publicly exposed/,
@@ -44,6 +55,8 @@ const WRONG_EVERYWHERE = [
   /from one render are never visible to another/,
   /one request can never observe or affect another/,
   /leak a session into the next document/,
+  /there is no session to leak/,
+  /response is cached separately/,
   /such as an? user id/,
   /cacheKey with the user id/,
   /cacheKey(?:: \\?`|=)(?:user|tenant)-/
@@ -59,7 +72,9 @@ const PAGES_LINKING_TO_THE_CACHE_SECTION = [
   'src/content/docs/guides/common/caching.md',
   'src/content/docs/guides/data-extraction/private-pages.md',
   'src/content/docs/guides/embed/private-pages-and-proxy.md',
+  'src/content/docs/guides/insights/troubleshooting.md',
   'src/content/docs/guides/metadata/private-pages.md',
+  'src/content/docs/guides/metadata/troubleshooting.md',
   'src/content/docs/guides/pdf/private-pages.md',
   'src/content/docs/guides/screenshot/private-pages.md',
   'src/content/docs/sdk/getting-started/cli.md',
@@ -82,6 +97,16 @@ test('every snippet that forwards a credential sets a cacheKey', () => {
   const offenders = credentialSnippets
     .filter(({ code }) => !code.includes('cacheKey'))
     .map(({ file, code }) => `${file}\n${code}`)
+  expect(offenders).toEqual([])
+})
+
+test('every page that mentions forwarding a credential mentions cacheKey', () => {
+  const offenders = [...MARKDOWN_FILES, ...SOURCE_FILES].filter(file => {
+    const text = read(file)
+    return (
+      MENTIONS_CREDENTIAL_FORWARDING.test(text) && !text.includes('cacheKey')
+    )
+  })
   expect(offenders).toEqual([])
 })
 
@@ -110,6 +135,7 @@ describe('the private pages guide', () => {
   test.each([
     '## Give each user a separate cache entry',
     'Forwarded `x-api-header-*` values are not part of the URL',
+    '.update(userId.toString())',
     'hard to guess',
     '`cacheKey` needs an API key, the free one included',
     'Anyone with the link can open it'

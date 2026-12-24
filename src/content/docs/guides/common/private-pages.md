@@ -54,7 +54,7 @@ Microlink strips the `x-api-header-` prefix and forwards the original header to 
 
 ## Give each user a separate cache entry <ProBadge />
 
-Every response is <Link href='/docs/api/basics/cache' children='cached by URL' /> and shared with anyone who requests that same URL. Forwarded `x-api-header-*` values are not part of the URL, so two users requesting `https://example.com/dashboard` with different cookies get the same cached response.
+Every response is <Link href='/docs/api/basics/cache' children='cached by URL' /> and shared with anyone who requests that same URL. Forwarded `x-api-header-*` values are not part of the URL, so two users requesting `https://example.com/dashboard` with different cookies can get the same cached response.
 
 Add a <Link href='/docs/api/parameters/cacheKey' children='cacheKey' /> per user to keep their responses apart. It must be hard to guess, because anyone who sends the same URL and `cacheKey` gets the same copy. A user id or an email is not enough. Derive the value from the user id and a secret that only your server knows:
 
@@ -63,13 +63,13 @@ import { createHmac } from 'node:crypto'
 
 const userCacheKey = userId =>
   createHmac('sha256', process.env.CACHE_KEY_SECRET)
-    .update(userId)
+    .update(userId.toString())
     .digest('hex')
 ```
 
 The same user always gets the same value, so repeat requests are still served from cache.
 
-- `cacheKey` needs an API key, the free one included. Without a key you can't separate responses, so don't forward cookies or tokens.
+- `cacheKey` needs an API key, the free one included. Without a key there is no `cacheKey`, so don't forward cookies or tokens.
 - `cacheKey` travels in the URL. Keep the full request URL on your server.
 - Screenshots and PDFs are stored at a public URL. Anyone with the link can open it, so share it only with the user it belongs to.
 

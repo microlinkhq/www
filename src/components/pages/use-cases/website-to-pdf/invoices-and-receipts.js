@@ -114,7 +114,7 @@ export const CONTENT = {
         kicker: 'Authenticated, not scripted',
         title: 'Forward the session instead of automating a login.',
         body: 'A cookie or token in an x-api-header-* request header makes the browser load the invoice as that user. There is no login form to replay, no multi-factor prompt to work around and no shared password to store.',
-        note: 'Keep these calls on your backend. Every request runs in its own [isolated browser](/features/isolation). The response is cached by URL, so set a cacheKey per customer and share the hosted PDF link only with that customer.'
+        note: 'Keep these calls on your backend. Every request runs in its own [isolated browser](/features/isolation). The response is cached by URL, so set a hard-to-guess cacheKey per customer and share the hosted PDF link only with that customer.'
       },
       {
         kicker: 'Ready to download',
@@ -129,7 +129,7 @@ export const CONTENT = {
       question:
         'How do I generate a PDF of an invoice page that requires login?',
       answer:
-        'Send the session cookie or bearer token as an x-api-header-cookie or x-api-header-authorization header on your request to pro.microlink.io. Microlink strips the prefix and forwards the header to the target, so the browser loads the page as that user. Forwarding headers needs an API key, the free one included; the [private pages patterns](/docs/guides/common/private-pages) explain when to use each header path.'
+        'Send the session cookie or bearer token as an x-api-header-cookie or x-api-header-authorization header on your request to pro.microlink.io. Microlink strips the prefix and forwards the header to the target, so the browser loads the page as that user. Responses are cached by URL, so add a cacheKey that is hard to guess for each customer. Both need an API key, the free one included; the [private pages patterns](/docs/guides/common/private-pages) explain when to use each header path.'
     },
     {
       question: 'How do I remove the app navigation from the invoice PDF?',
@@ -166,7 +166,7 @@ export const CONTENT = {
       {
         title: 'Forward the session as a request header',
         description:
-          'Call the PDF API with the invoice URL and send the session cookie or bearer token as an x-api-header-cookie or x-api-header-authorization header, so the browser loads the page as that user.'
+          'Call the PDF API with the invoice URL and send the session cookie or bearer token as an x-api-header-cookie or x-api-header-authorization header, so the browser loads the page as that user. Add a cacheKey that is hard to guess for each customer.'
       },
       {
         title: 'Hide the app chrome with CSS',

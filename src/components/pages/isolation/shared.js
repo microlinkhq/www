@@ -122,7 +122,7 @@ export const RELATED = {
 export const FAQ_ITEMS = faqFromItems([
   {
     question: 'What does “isolated browser context per request” mean?',
-    text: 'Every call that renders gets its own incognito browser context, created for the call and destroyed when the response is sent. No cookies, storage, or browser state are shared between calls. Responses are cached by URL, so add a cacheKey when a request forwards a cookie or a token.',
+    text: 'Every call that renders gets its own incognito browser context, created for the call and destroyed when the response is sent. No cookies, storage, or browser state are shared between calls. Responses are cached by URL, so add a cacheKey that is hard to guess when a request forwards a cookie or a token.',
     answer: (
       <>
         Every call that renders gets its own incognito browser context, created
@@ -130,7 +130,7 @@ export const FAQ_ITEMS = faqFromItems([
         storage, or browser state are shared between calls. Responses are cached
         by URL, so{' '}
         <Link href='/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry'>
-          add a cacheKey
+          add a cacheKey that is hard to guess
         </Link>{' '}
         when a request forwards a cookie or a token.
       </>

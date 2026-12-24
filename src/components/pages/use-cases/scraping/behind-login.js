@@ -57,7 +57,7 @@ export const CONTENT = {
     cacheKey: tenantCacheKey
   }
 )`,
-        note: 'For endpoints that answer with JSON, attr json parses the whole body and returns it with its original shape. prerender: false skips the browser because there is nothing to render, and cacheKey scopes the cached response to the tenant that owns the token.'
+        note: 'For endpoints that answer with JSON, attr json parses the whole body and returns it with its original shape. prerender: false skips the browser because there is nothing to render, and tenantCacheKey, hard to guess like userCacheKey, scopes the cached response to the tenant that owns the token.'
       },
       {
         label: '3 · The same request with curl',
@@ -110,7 +110,7 @@ export const CONTENT = {
       {
         kicker: 'Isolated',
         title: 'The session never outlives the request.',
-        body: 'Every call runs in its own incognito browser context that is destroyed when the response is sent, so no cookies or storage are shared between calls. The response is cached separately, which is what cacheKey is for.',
+        body: 'Every call runs in its own incognito browser context that is destroyed when the response is sent, so no cookies or storage are shared between calls. The response is still cached by URL, which is what cacheKey is for.',
         note: 'The [request isolation page](/features/isolation) describes the one-browser-context-per-call model, and the [custom headers feature](/features/headers) shows how values ride the HTTP layer.'
       },
       {
@@ -125,12 +125,12 @@ export const CONTENT = {
     {
       question: 'How do I scrape a website behind a login?',
       answer:
-        'Sign in once with your own application, then send the session cookie as an x-api-header-cookie header on a request to pro.microlink.io. Microlink forwards it to the target as a regular cookie, and your extraction rules run on the authenticated page.'
+        'Sign in once with your own application, then send the session cookie as an x-api-header-cookie header on a request to pro.microlink.io. Microlink forwards it to the target as a regular cookie, and your extraction rules run on the authenticated page. Responses are cached by URL, so add a cacheKey that is hard to guess for each user.'
     },
     {
       question: 'Can I scrape an API that needs a bearer token?',
       answer:
-        'Yes. Send x-api-header-authorization with the value Bearer followed by the token, and use a rule with attr json to parse the response body. Add prerender: false so the endpoint is fetched without a browser.'
+        'Yes. Send x-api-header-authorization with the value Bearer followed by the token, and use a rule with attr json to parse the response body. Add prerender: false so the endpoint is fetched without a browser, and a cacheKey that is hard to guess for each user so the cached response stays theirs.'
     },
     {
       question: 'Why does my authenticated scrape return null for every field?',
