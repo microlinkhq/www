@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'components/elements/Link'
+import SignupLink from 'components/patterns/SignupLink'
 import { getErrorMeta } from 'helpers/api-error'
-import { signupUrl } from 'helpers/dashboard-url'
 
 const PricingLink = ({ children, ...props }) => (
   <Link href='/pricing' {...props}>
@@ -45,7 +45,10 @@ const FRAGMENTS = {
 const FreeKeyPrompt = ({ subject, cta }) => (
   <>
     {subject} only with an API key.{' '}
-    <Link href={signupUrl({ cta })}>Get a free one</Link>, no credit card asked.
+    <SignupLink cta={cta} component={Link}>
+      Get a free one
+    </SignupLink>
+    , no credit card asked.
   </>
 )
 
