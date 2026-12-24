@@ -229,6 +229,14 @@ describe('plan timeouts', () => {
     expect(missed).toEqual([])
   })
 
+  test('the animated screenshot error names the longest paid timeout', () => {
+    expect(
+      fs.readFileSync('src/content/docs/api/basics/error-codes.md', 'utf8')
+    ).toContain(
+      'Paid plans run up to {MAX_PLAN_REQUEST_TIMEOUT_SECONDS} seconds'
+    )
+  })
+
   test('a timeout error example quotes the API message', () => {
     const message = `Function exceeded the ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS}s free plan timeout. Paid plans run functions for up to ${MAX_PLAN_FUNCTION_TIMEOUT_SECONDS}s with retries.`
     const stale = trackedSources().flatMap(file => {

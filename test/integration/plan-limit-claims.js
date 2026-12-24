@@ -38,6 +38,10 @@ const STALE_CLAIMS = {
     String.raw`${seconds(60)} pro\b`,
     String.raw`\b60 second functions\b`
   ],
+  'a longer timeout refused on the free plan too': [
+    String.raw`\ba higher value is refused\b`,
+    String.raw`\band a timeout above your plan[’']s maximum is refused\b`
+  ],
   'a 31 day cache ttl': [String.raw`\b31[ -]?days?\b`, String.raw`\b31d\b`]
 }
 
@@ -79,6 +83,8 @@ describe('request, function and cache limits depend on the plan', () => {
     'a paid plan gets up to 60 seconds, 128 MB',
     '10s free, 60s pro',
     '60 second functions',
+    '30s free; a higher value is refused',
+    'by plan, and a timeout above your plan’s maximum is refused',
     'TTL from 1 minute to 31 days.',
     'cache them for up to 31 days',
     'the 31-day maximum',

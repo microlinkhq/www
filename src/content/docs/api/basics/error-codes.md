@@ -34,7 +34,7 @@ If you are experience any of these errors are you not sure how to proceed, pleas
 
 **Message**
 
-The animated screenshot did not finish within the {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds of the free plan limit. Upgrade to a <ProBadge/> plan.
+The animated screenshot did not finish within the {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds of the free plan limit. Paid plans run up to {MAX_PLAN_REQUEST_TIMEOUT_SECONDS} seconds: upgrade to a <ProBadge/> plan.
 
 **Solution**
 

@@ -148,7 +148,7 @@ const documents = await pool(urls, ${ENTRY_CONCURRENCY}, url => microlink.pdf(ur
     },
     {
       question: 'What is the time limit for each PDF in a batch?',
-      answer: `The request timeout is ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and ${PAID_REQUEST_TIMEOUT_SPAN} seconds on paid plans, depending on the plan, and a timeout above your plan’s maximum is refused. A very long or heavy page that exceeds it fails for that document only, with EPDFTOOLARGE when the PDF cannot be rendered in time. Lower pdf.scale or split the source into shorter pages.`
+      answer: `The request timeout is ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and ${PAID_REQUEST_TIMEOUT_SPAN} seconds on paid plans, depending on the plan, and a timeout above your plan’s maximum is capped on the free plan and refused on paid ones. A very long or heavy page that exceeds it fails for that document only, with EPDFTOOLARGE when the PDF cannot be rendered in time. Lower pdf.scale or split the source into shorter pages.`
     },
     {
       question: 'How do I handle failures inside a bulk PDF job?',
