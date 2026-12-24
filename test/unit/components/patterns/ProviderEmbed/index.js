@@ -225,10 +225,10 @@ describe('ProviderEmbed document', () => {
     )
   })
 
-  test('stacks the markup and gives each block the full width', () => {
+  test('stacks the markup and lets each wrapper fill the width', () => {
     const [frame] = framesOf({ html: WIDGET })
     expect(documentOf(frame)).toContain(
-      'body{position:relative;display:flex;flex-direction:column;align-items:center}body>div{width:100%}'
+      'body{position:relative;display:flex;flex-direction:column;align-items:center}body>:not(iframe,img,blockquote){box-sizing:border-box;width:100%;width:-moz-available;width:-webkit-fill-available;width:stretch}'
     )
   })
 
