@@ -32,7 +32,7 @@ describe('ToolError', () => {
     expect(markup).toContain('Get a free one')
     expect(markup).toContain(', no credit card asked.')
     expect(markup).toContain(
-      'dashboard.microlink.io/signup?from=/&amp;cta=efunction'
+      'dashboard.microlink.io/signup?from=/tools/website-to-pdf&amp;product=pdf&amp;cta=efunction'
     )
     expect(markup).not.toContain('raw api message')
     expect(markup).not.toContain('Get Hobby for')
@@ -50,7 +50,7 @@ describe('ToolError', () => {
     expect(markup).toContain('Get a free one')
     expect(markup).toContain(', no credit card asked.')
     expect(markup).toContain(
-      `dashboard.microlink.io/signup?from=/&amp;cta=${code.toLowerCase()}`
+      `dashboard.microlink.io/signup?from=/tools/website-to-pdf&amp;product=pdf&amp;cta=${code.toLowerCase()}`
     )
     expect(markup).not.toContain('raw api message')
     expect(markup).not.toContain('Get Hobby for')
