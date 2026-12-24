@@ -31,6 +31,7 @@ import {
   META
 } from 'components/pages/brand/shared'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { CACHE_TTL_RANGE } from 'helpers/plan-timeouts'
 
 const FEATURES = [
   {
@@ -65,8 +66,7 @@ const FEATURES = [
   },
   {
     title: 'Edge Cached Responses',
-    description:
-      'Configurable TTL from 1 minute to 31 days. Cache hits are free and return instantly, and the light and dark themes cache apart.'
+    description: `Configurable TTL from ${CACHE_TTL_RANGE}. Cache hits are free and return instantly, and the light and dark themes cache apart.`
   },
   {
     title: '99.9% Uptime SLA',

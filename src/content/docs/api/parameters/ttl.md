@@ -4,6 +4,9 @@ description: 'Define the cache expiration time for your requests to balance data
 isPro: true
 ---
 
+import MaxTtlTable from 'content/fragments/max-ttl-table.md'
+import { CACHE_TTL_MAX } from 'helpers/plan-timeouts'
+
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Type, TypeContainer } from 'components/markdown/Type'
 
@@ -14,7 +17,7 @@ It sets the maximum quantity of time a resource can be cached before be consider
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io', ttl: '1d' }} />
 
-The value provided need to be at least **1 minute** and not higher than **31 days**, being supported the following formats:
+The value provided need to be at least **1 minute** and at most your [plan's maximum](#plan-limits): {CACHE_TTL_MAX}. These formats are supported:
 
 - as number in milliseconds (e.g., <Type children="86400000"/>).
 - as humanized representation of the number (e.g., <Type children="'24h'"/>).
@@ -42,12 +45,18 @@ Additionally, we provide <Type children="'min'"/> and <Type children="'max'"/> a
 
 ```bash
 https://microlink.io&ttl=min     # equivalent to `1m`
-https://microlink.io&ttl=max     # equivalent to `31d`
+https://microlink.io&ttl=max     # your plan's maximum
 ```
 
 The purpose of this API parameter is to adapt our caching layer based on your necessities:
 
 - If you are targetting a URL that changes very often and response time is not critical for you, a small value will work better.
 - If you are targetting a URL that doesn't change too much or you want to maximize cache hits, getting faster response time, a higher value works better.
+
+## Plan limits
+
+<MaxTtlTable />
+
+A `ttl` above your plan's maximum is refused with an error that names the maximum and, when a bigger plan allows more, links to the [upgrade page](https://dashboard.microlink.io/subscriptions). It is not lowered for you. A [staleTtl](/docs/api/parameters/staleTtl) counts towards the same maximum: `ttl` plus `staleTtl` cannot exceed it.
 
 The value provided will reflected as `x-cache-ttl` as part of the response headers.

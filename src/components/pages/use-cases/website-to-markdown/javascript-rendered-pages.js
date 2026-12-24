@@ -1,6 +1,6 @@
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+  PAID_REQUEST_TIMEOUT_SPAN
 } from '../../../../helpers/plan-timeouts'
 export const CONTENT = {
   slug: 'website-to-markdown/javascript-rendered-pages',
@@ -85,7 +85,7 @@ export const CONTENT = {
       {
         name: 'waitForTimeout',
         href: '/docs/api/parameters/waitForTimeout',
-        note: `A fixed delay for pages with no stable selector. Capped by the request timeout: ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on a paid plan.`
+        note: `A fixed delay for pages with no stable selector. Capped by the request timeout: ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, ${PAID_REQUEST_TIMEOUT_SPAN} seconds on paid plans, depending on the plan.`
       },
       {
         name: 'click',
@@ -141,7 +141,7 @@ export const CONTENT = {
     {
       question:
         'How long can a Markdown conversion wait for a single-page app?',
-      answer: `Up to the request [timeout](/docs/api/parameters/timeout): ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on a paid plan. A longer waitForTimeout is ignored, so prefer waitForSelector, which returns as soon as the content appears.`
+      answer: `Up to the request [timeout](/docs/api/parameters/timeout): ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and ${PAID_REQUEST_TIMEOUT_SPAN} seconds on paid plans, depending on the plan. A longer waitForTimeout is ignored, so prefer waitForSelector, which returns as soon as the content appears.`
     },
     {
       question:

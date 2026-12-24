@@ -10,8 +10,8 @@ import {
   DETACHED_RESULT_HOURS,
   FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_FUNCTION_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+  PAID_FUNCTION_TIMEOUT_SPAN,
+  PAID_REQUEST_TIMEOUT_SPAN
 } from 'helpers/plan-timeouts'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
@@ -93,11 +93,11 @@ While a request is pending, its `202` is kept at the edge for up to {DETACHED_PE
 
 ## Time budget
 
-A detached request has **{DETACHED_REQUEST_TIMEOUT_MINUTES} minutes** to finish on every plan, counted from the moment it starts running, instead of the {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds (free) or {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds (pro) of a request you wait for. A [timeout](/docs/api/parameters/timeout) sets a shorter one; a longer one is capped at {DETACHED_REQUEST_TIMEOUT_MINUTES} minutes.
+A detached request has **{DETACHED_REQUEST_TIMEOUT_MINUTES} minutes** to finish on every plan, counted from the moment it starts running, instead of the {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds (free) or {PAID_REQUEST_TIMEOUT_SPAN} seconds (paid, by plan) of a request you wait for. A [timeout](/docs/api/parameters/timeout) sets a shorter one; a longer one is capped at {DETACHED_REQUEST_TIMEOUT_MINUTES} minutes.
 
 The budget covers the whole request: a slow page, a long render, an [animated screenshot](/docs/api/parameters/screenshot/animated). The limits inside it do not grow:
 
-- [function](/docs/api/parameters/function) code still runs at most {PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on pro and {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on free, so a function that navigates several pages does not get more time for it;
+- [function](/docs/api/parameters/function) code still stops at your plan's function limit, {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on free and {PAID_FUNCTION_TIMEOUT_SPAN} seconds on paid plans, so a function that navigates several pages does not get more time for it;
 - each page load gets under 3 minutes, and each wait for a selector, network idle or a function 75 seconds;
 - a [pdf](/docs/api/parameters/pdf) prints in one pass, so a document too large for that answers [EPDFTOOLARGE](/docs/api/basics/error-codes#epdftoolarge).
 

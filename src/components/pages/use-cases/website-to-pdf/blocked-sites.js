@@ -1,4 +1,4 @@
-import { PRO_PLAN_REQUEST_TIMEOUT_SECONDS } from '../../../../helpers/plan-timeouts'
+import { PAID_REQUEST_TIMEOUT_SPAN } from '../../../../helpers/plan-timeouts'
 export const CONTENT = {
   slug: 'website-to-pdf/blocked-sites',
   head: {
@@ -79,7 +79,7 @@ const record = {
       {
         name: 'timeout',
         href: '/docs/api/parameters/timeout',
-        note: `${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on a paid plan by default. Leave it there: the residential route is the slowest.`
+        note: `Defaults to your plan’s maximum: ${PAID_REQUEST_TIMEOUT_SPAN} seconds on paid plans. Leave it there: the residential route is the slowest.`
       },
       {
         name: 'proxy.location',

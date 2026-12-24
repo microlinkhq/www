@@ -14,6 +14,7 @@ import Caption from 'components/patterns/Caption/Caption'
 import { entryPlanFor } from 'helpers/pro-plans'
 import { colors, layout, theme, shadows, SECTION_VERTICAL_SPACING } from 'theme'
 import { comparisonRows, PLAN_NAMES } from './comparison-rows'
+import { LONGER_TIMEOUT_PLAN } from 'helpers/plan-timeouts'
 
 const ComparisonTable = styled(Box)`
   ${theme({ width: '100%', bg: 'white', borderRadius: 3, overflow: 'hidden' })}
@@ -186,8 +187,8 @@ const Comparison = () => {
         </Subhead>
         <Caption forwardedAs='div' css={theme({ pt: [3, 3, 4, 4] })}>
           Every plan, free included, unlocks proxy, headers and ttl. Paid plans
-          add volume, the prompt parameter and a longer timeout. Upgrade or
-          downgrade in a click.
+          add volume and the prompt parameter, with longer timeouts from{' '}
+          {LONGER_TIMEOUT_PLAN.name} up. Upgrade or downgrade in a click.
         </Caption>
       </Box>
 

@@ -1,5 +1,6 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../helpers/free-tier'
 import { DEFAULT_PLAN } from '../../../../helpers/pro-plans'
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
 
 export const CONTENT = {
   slug: 'proxy/fix-403-and-429-errors',
@@ -69,7 +70,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Cache lifetime from 1 minute to 31 days, so repeat reads skip the target. Any API key.'
+        note: `Cache lifetime from ${CACHE_TTL_RANGE}, so repeat reads skip the target. Any API key.`
       },
       {
         name: 'staleTtl',

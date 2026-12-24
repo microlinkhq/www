@@ -23,6 +23,7 @@ import {
 import { formatNumber } from 'helpers/format-number'
 import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 import { PROXY_LOCATION_COUNTRIES } from 'helpers/proxy-locations'
+import { CACHE_TTL_RANGE } from 'helpers/plan-timeouts'
 
 const SCRAPERAPI_PRICING = 'https://www.scraperapi.com/pricing/'
 const SCRAPERAPI_CREDITS =
@@ -202,7 +203,7 @@ export const COMPARISON = {
     {
       feature: 'Response caching',
       href: '/features/ttl',
-      microlink: '1 minute to 31 days',
+      microlink: CACHE_TTL_RANGE,
       scraperapi: '10 minutes, ultra premium',
       note: 'Microlink cache hits do not count against the quota. ScraperAPI caching applies only to requests carrying ultra_premium and serves values no older than 10 minutes.'
     },
@@ -442,14 +443,14 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Do cached responses still cost a request?',
-    text: 'No. A response served from cache inside its ttl window does not count against your usage: no browser boots, and the stored response returns from the edge in milliseconds. Set ttl anywhere from 1 minute to 31 days to decide how often a URL is fetched again. ScraperAPI caching applies only to requests carrying ultra_premium and serves values no older than 10 minutes.',
+    text: `No. A response served from cache inside its ttl window does not count against your usage: no browser boots, and the stored response returns from the edge in milliseconds. Set ttl anywhere from ${CACHE_TTL_RANGE} to decide how often a URL is fetched again. ScraperAPI caching applies only to requests carrying ultra_premium and serves values no older than 10 minutes.`,
     answer: (
       <div>
         No. A response served from cache inside its{' '}
         <Link href='/docs/api/parameters/ttl'>ttl</Link> window does not count
         against your usage: no browser boots, and the stored response returns
-        from the edge in milliseconds. Set <code>ttl</code> anywhere from 1
-        minute to 31 days to decide how often a URL is fetched again.{' '}
+        from the edge in milliseconds. Set <code>ttl</code> anywhere from{' '}
+        {CACHE_TTL_RANGE} to decide how often a URL is fetched again.{' '}
         <Link href={SCRAPERAPI_CACHE}>ScraperAPI caching</Link> applies only to
         requests carrying <code>ultra_premium</code> and serves values no older
         than 10 minutes. See <Link href='/features/ttl'>caching</Link>.

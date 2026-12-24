@@ -1,6 +1,7 @@
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+  CACHE_TTL_MAX,
+  PAID_REQUEST_TIMEOUT_SPAN
 } from '../../../../helpers/plan-timeouts'
 export const CONTENT = {
   slug: 'website-metadata/javascript-rendered-pages',
@@ -84,7 +85,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Cache the rendered result for up to 31 days; browser renders are slower than fetches. Any API key.'
+        note: `Cache the rendered result for up to ${CACHE_TTL_MAX}; browser renders are slower than fetches. Any API key.`
       }
     ],
     outro:
@@ -137,7 +138,7 @@ export const CONTENT = {
     {
       question:
         'Can the metadata request wait for the og:image tag specifically?',
-      answer: `Yes. waitForSelector accepts any CSS selector, including meta[property="og:image"], so the extraction waits until the app injects the tag. A fixed waitForTimeout also works, but it cannot exceed the request timeout of ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on a paid plan.`
+      answer: `Yes. waitForSelector accepts any CSS selector, including meta[property="og:image"], so the extraction waits until the app injects the tag. A fixed waitForTimeout also works, but it cannot exceed the request timeout of ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and ${PAID_REQUEST_TIMEOUT_SPAN} seconds on paid plans, depending on the plan.`
     },
     {
       question: 'How do I confirm a browser was used to extract the metadata?',

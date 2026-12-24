@@ -4,6 +4,7 @@ description: 'Optimize API performance by serving cached content while simultane
 isPro: true
 ---
 
+import MaxTtlTable from 'content/fragments/max-ttl-table.md'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Type, TypeContainer } from 'components/markdown/Type'
 
@@ -18,6 +19,12 @@ The value provided can't be higher than [ttl](/docs/api/parameters/ttl), being s
 
 - as number in milliseconds (e.g., <Type children="86400000"/>).
 - as humanized representation of the number (e.g., <Type children="'24h'"/>).
+
+`ttl` plus `staleTtl` cannot exceed your plan's maximum `ttl`, so `ttl=max` leaves no room for a `staleTtl`:
+
+<MaxTtlTable />
+
+A request whose `ttl` plus `staleTtl` is above your plan's maximum is refused with an error that names the maximum and, when a bigger plan allows more, links to the [upgrade page](https://dashboard.microlink.io/subscriptions).
 
 `false` turns it off, which is the default. `true`, an empty `staleTtl`, or any value that is not one of these formats is rejected with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
 

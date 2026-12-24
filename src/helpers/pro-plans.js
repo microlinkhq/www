@@ -5,10 +5,22 @@ export const UPTIME_SLA = '99.9'
 
 const THOUSAND = 1000
 
-const createPlan = ({ id, name, reqsPerMonthTotal, price, concurrency }) => ({
+const createPlan = ({
+  id,
+  name,
+  reqsPerMonthTotal,
+  price,
+  concurrency,
+  timeout,
+  functionTimeout,
+  maxTtlDays
+}) => ({
   id,
   name,
   concurrency,
+  timeout,
+  functionTimeout,
+  maxTtlDays,
   reqsPerMonth: formatNumber(reqsPerMonthTotal),
   reqsPerMonthTotal,
   reqsPerMonthPretty: `${formatNumber(reqsPerMonthTotal / THOUSAND)}K`,
@@ -21,35 +33,50 @@ export const PLANS = [
     name: 'Hobby',
     reqsPerMonthTotal: 2000,
     price: 19,
-    concurrency: 5
+    concurrency: 5,
+    timeout: 30,
+    functionTimeout: 30,
+    maxTtlDays: 7
   },
   {
     id: 'plus',
     name: 'Plus',
     reqsPerMonthTotal: 10000,
     price: 59,
-    concurrency: 10
+    concurrency: 10,
+    timeout: 30,
+    functionTimeout: 30,
+    maxTtlDays: 7
   },
   {
     id: 'pro',
     name: 'Pro',
     reqsPerMonthTotal: 25000,
     price: 99,
-    concurrency: 25
+    concurrency: 25,
+    timeout: 60,
+    functionTimeout: 60,
+    maxTtlDays: 7
   },
   {
     id: 'growth',
     name: 'Growth',
     reqsPerMonthTotal: 300000,
     price: 399,
-    concurrency: 50
+    concurrency: 50,
+    timeout: 90,
+    functionTimeout: 90,
+    maxTtlDays: 14
   },
   {
     id: 'scale',
     name: 'Scale',
     reqsPerMonthTotal: 750000,
     price: 749,
-    concurrency: 100
+    concurrency: 100,
+    timeout: 90,
+    functionTimeout: 90,
+    maxTtlDays: 14
   }
 ].map(createPlan)
 
@@ -62,7 +89,10 @@ export const INDIA_PLAN = createPlan({
   name: 'Starter',
   reqsPerMonthTotal: 1000,
   price: 4,
-  concurrency: 5
+  concurrency: 5,
+  timeout: 30,
+  functionTimeout: 30,
+  maxTtlDays: 7
 })
 
 export const ENTRY_CONCURRENCY = DEFAULT_PLAN.concurrency

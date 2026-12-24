@@ -1,3 +1,5 @@
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
+
 export const CONTENT = {
   slug: 'scraping/product-prices',
   head: {
@@ -82,7 +84,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'How long a price stays cached, from 1 minute to 31 days. Any API key.'
+        note: `How long a price stays cached, from ${CACHE_TTL_RANGE}. Any API key.`
       },
       {
         name: 'proxy.location',

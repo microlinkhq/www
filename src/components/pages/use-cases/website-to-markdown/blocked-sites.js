@@ -1,3 +1,5 @@
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
+
 export const CONTENT = {
   slug: 'website-to-markdown/blocked-sites',
   head: {
@@ -63,7 +65,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Cache lifetime of the converted page: 24 hours by default, 1 minute to 31 days with any API key.'
+        note: `Cache lifetime of the converted page: 24 hours by default, ${CACHE_TTL_RANGE} with any API key.`
       },
       {
         name: 'headers',

@@ -5,7 +5,7 @@ description: 'Execute your own JavaScript against a live page with the Microlink
 
 import {
   FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
-  PRO_PLAN_FUNCTION_TIMEOUT_SECONDS
+  PAID_FUNCTION_TIMEOUT_SPAN
 } from 'helpers/plan-timeouts'
 import {
   FREE_PLAN_CONCURRENT_REQUESTS,
@@ -91,7 +91,7 @@ const { value } = await microlink.function(
 
 |                   | Free plan                                      | Paid plan    |
 | ----------------- | ---------------------------------------------- | ------------ |
-| Timeout           | {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds                                     | {PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds   |
+| Timeout           | {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds                                     | {PAID_FUNCTION_TIMEOUT_SPAN} seconds by plan   |
 | Memory            | 64 MB                                          | 128 MB       |
 | Code size         | {FREE_PLAN_FUNCTION_CODE_SIZE} bytes                                     | Unlimited    |
 | Concurrency       | {FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests | {PAID_CONCURRENCY_SPAN} by plan, custom on Enterprise |

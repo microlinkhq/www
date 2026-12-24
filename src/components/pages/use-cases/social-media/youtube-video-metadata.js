@@ -1,3 +1,5 @@
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
+
 const VIDEO_URL = 'https://www.youtube.com/watch?v=aqz-KE-bpKQ'
 
 const FULL_DESCRIPTION =
@@ -112,7 +114,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Responses are cached for 24 hours by default. Set it from 1 minute to 31 days to match how often a title or thumbnail changes.'
+        note: `Responses are cached for 24 hours by default. Set it from ${CACHE_TTL_RANGE} to match how often a title or thumbnail changes.`
       }
     ],
     outro:

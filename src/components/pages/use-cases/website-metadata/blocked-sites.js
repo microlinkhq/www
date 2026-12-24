@@ -1,3 +1,5 @@
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
+
 export const CONTENT = {
   slug: 'website-metadata/blocked-sites',
   head: {
@@ -61,7 +63,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'How long the unblocked preview stays cached, from 1 minute to 31 days. Default 24 hours. Any API key.'
+        note: `How long the unblocked preview stays cached, from ${CACHE_TTL_RANGE}. Default 24 hours. Any API key.`
       },
       {
         name: 'meta',

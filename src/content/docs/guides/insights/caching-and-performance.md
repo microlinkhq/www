@@ -62,7 +62,7 @@ Lighthouse reports rarely change minute-to-minute. Use `ttl` to cache the result
 | Pattern | TTL | staleTtl | Best for |
 |---------|-----|----------|----------|
 | Daily monitoring dashboard | `'1d'` | `'1h'` | Scheduled checks that tolerate day-old data |
-| Weekly audit reports | `'7d'` | `'1d'` | Low-frequency reporting |
+| Weekly audit reports | `'6d'` | `'1d'` | Low-frequency reporting |
 | On-demand one-off checks | omit | omit | Fresh results every time |
 
 See the <Link href='/docs/api/parameters/ttl' children='ttl' /> and <Link href='/docs/api/parameters/staleTtl' children='staleTtl' /> references for all supported formats.

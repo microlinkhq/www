@@ -3,11 +3,16 @@ title: 'Rate limit'
 description: 'Understand Microlink API rate limits for free and pro endpoints. Monitor usage via x-rate-limit headers, handle HTTP 429, and scale your quota for high-concurrency.'
 ---
 
+import {
+  FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
+  FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
+  FREE_PLAN_MAX_TTL_DAYS
+} from 'helpers/plan-timeouts'
+
 import Label from 'components/elements/Label'
 import {
   FREE_PLAN_REQUESTS_PER_DAY,
-  FREE_PLAN_CONCURRENT_REQUESTS,
-  KEYLESS_REQUESTS_PER_DAY
+  FREE_PLAN_CONCURRENT_REQUESTS
 } from 'helpers/free-tier'
 import { PLANS } from 'helpers/pro-plans'
 
@@ -49,3 +54,21 @@ Enterprise limits are custom. Any other paid plan gets the limit that matches it
 A [detached](/docs/api/parameters/detach) request counts twice: the first request and the repeat that answers with the result. The repeats in between are answered at the edge and do not count. Its background run does not count, and does not take one of your concurrent requests.
 
 If you are hitting the daily quota very often and you want to upgrade your plan, just [contact us](mailto:hello@microlink.io?subject=Increment%20API%20quota%20rate%20limit&body=Hello%2C%20I%20want%20to%20upgrade%20my%20plan.%20Can%20you%20suggest%20me%20the%20plan%20that%20fit%20better%20for%20my%20user%20case.Thanks%20for%20everything.).
+
+## Time and cache limits
+
+Your plan also sets how long a request and a [function](/docs/api/parameters/function) can run, and how long a response can be cached:
+
+| Plan | Request timeout | Function timeout | Maximum `ttl` |
+|------|-----------------|------------------|---------------|
+| Free | {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds | {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds | {FREE_PLAN_MAX_TTL_DAYS} days |
+| {PLANS[0].name} | {PLANS[0].timeout} seconds | {PLANS[0].functionTimeout} seconds | {PLANS[0].maxTtlDays} days |
+| {PLANS[1].name} | {PLANS[1].timeout} seconds | {PLANS[1].functionTimeout} seconds | {PLANS[1].maxTtlDays} days |
+| {PLANS[2].name} | {PLANS[2].timeout} seconds | {PLANS[2].functionTimeout} seconds | {PLANS[2].maxTtlDays} days |
+| {PLANS[3].name} | {PLANS[3].timeout} seconds | {PLANS[3].functionTimeout} seconds | {PLANS[3].maxTtlDays} days |
+| {PLANS[4].name} | {PLANS[4].timeout} seconds | {PLANS[4].functionTimeout} seconds | {PLANS[4].maxTtlDays} days |
+| Enterprise | Custom | Custom | Custom |
+
+Any other paid plan gets the limits that match its monthly volume.
+
+A request that asks for a longer [ttl](/docs/api/parameters/ttl) than your plan allows, counting [staleTtl](/docs/api/parameters/staleTtl), is refused, and so is a longer [timeout](/docs/api/parameters/timeout) on a paid plan. The error names your plan's maximum and, when a bigger plan allows more, links to the [upgrade page](https://dashboard.microlink.io/subscriptions). Without a paid plan, a longer `timeout` is capped instead. A [detached](/docs/api/parameters/detach) request has its own time limit.

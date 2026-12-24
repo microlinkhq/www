@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import SignupLink from 'components/patterns/SignupLink'
 import { getErrorMeta } from 'helpers/api-error'
+import { LONGER_TIMEOUT_PLAN } from 'helpers/plan-timeouts'
 
 const PricingLink = ({ children, ...props }) => (
   <Link href='/pricing' {...props}>
@@ -19,7 +20,10 @@ const FRAGMENTS = {
   ETIMEOUT: LinkComponent => (
     <>
       The page took too long to respond. Try again, and if the issue persists{' '}
-      <LinkComponent>upgrade</LinkComponent> for extended timeouts.
+      <LinkComponent>
+        upgrade to {LONGER_TIMEOUT_PLAN.name} or above
+      </LinkComponent>{' '}
+      for a longer timeout.
     </>
   ),
   EFATAL: () =>

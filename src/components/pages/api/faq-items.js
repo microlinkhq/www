@@ -4,6 +4,7 @@ import { Link } from 'components/elements/Link'
 import { API_KEY_FAQ_ITEM } from 'components/patterns/ProductStory/api-key-faq-item'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { PAID_CONCURRENCY } from 'helpers/pro-plans'
+import { CACHE_TTL_RANGE } from 'helpers/plan-timeouts'
 
 export const FAQ_ITEMS = [
   {
@@ -137,7 +138,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does caching work?',
-    text: 'Every response is cached for 24 hours by default, and the x-cache-status header tells you whether it was a MISS, a HIT, a STALE copy refreshing in the background, or a BYPASS. Cache hits are free and fast. Add force to skip the cache. With any API key, ttl sets anything from 1 minute to 31 days and staleTtl serves the cached copy while a fresh one is fetched.',
+    text: `Every response is cached for 24 hours by default, and the x-cache-status header tells you whether it was a MISS, a HIT, a STALE copy refreshing in the background, or a BYPASS. Cache hits are free and fast. Add force to skip the cache. With any API key, ttl sets anything from ${CACHE_TTL_RANGE} and staleTtl serves the cached copy while a fresh one is fetched.`,
     answer: (
       <>
         <div>
@@ -150,7 +151,7 @@ export const FAQ_ITEMS = [
         </div>
         <div>
           With any API key, <Link href='/features/ttl'>ttl</Link> sets anything
-          from 1 minute to 31 days and{' '}
+          from {CACHE_TTL_RANGE} and{' '}
           <Link href='/docs/api/parameters/staleTtl'>staleTtl</Link> serves the
           cached copy while a fresh one is fetched. See the{' '}
           <Link href='/docs/guides/common/caching'>caching guide</Link>.

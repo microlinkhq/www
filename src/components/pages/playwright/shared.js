@@ -23,6 +23,7 @@ import {
   PAID_CONCURRENCY_SPAN
 } from 'helpers/pro-plans'
 import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
+import { CACHE_TTL_RANGE } from 'helpers/plan-timeouts'
 
 export const PLAYWRIGHT = 'https://playwright.dev'
 export const PLAYWRIGHT_REPO = 'https://github.com/microsoft/playwright'
@@ -192,7 +193,7 @@ export const COMPARISON = {
     {
       feature: 'Response caching',
       href: '/features/ttl',
-      microlink: '1 minute to 31 days',
+      microlink: CACHE_TTL_RANGE,
       playwright: 'Your code',
       note: 'ttl sets how long Microlink keeps a result at the edge. With Playwright, storing and reusing a capture is your code.'
     },

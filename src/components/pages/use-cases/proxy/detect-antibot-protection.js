@@ -1,3 +1,5 @@
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
+
 export const CONTENT = {
   slug: 'proxy/detect-antibot-protection',
   head: {
@@ -85,7 +87,7 @@ const read = async url => {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Caches the unblocked response from 1 minute to 31 days. Any API key.'
+        note: `Caches the unblocked response from ${CACHE_TTL_RANGE}. Any API key.`
       }
     ],
     outro:

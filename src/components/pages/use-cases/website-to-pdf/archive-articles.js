@@ -1,3 +1,8 @@
+import {
+  CACHE_TTL_MAX,
+  CACHE_TTL_RANGE
+} from '../../../../helpers/plan-timeouts'
+
 export const CONTENT = {
   slug: 'website-to-pdf/archive-articles',
   head: {
@@ -98,7 +103,7 @@ await writeFile('archive/long-read.pdf', Buffer.from(await response.arrayBuffer(
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Keeps the response cached from 1 minute to 31 days while your job copies the file. Any API key.'
+        note: `Keeps the response cached from ${CACHE_TTL_RANGE} while your job copies the file. Any API key.`
       }
     ],
     outro:
@@ -124,7 +129,7 @@ await writeFile('archive/long-read.pdf', Buffer.from(await response.arrayBuffer(
       {
         kicker: 'You own the file',
         title: 'The API renders; your storage retains.',
-        body: 'The response is cached for 24 hours by default and up to 31 days with ttl, which gives a job plenty of time to fetch the document and copy it into an archive you control, under the retention policy you need.',
+        body: `The response is cached for 24 hours by default and up to ${CACHE_TTL_MAX} with ttl, which gives a job plenty of time to fetch the document and copy it into an archive you control, under the retention policy you need.`,
         note: 'When not to: pages that require a login or sit behind bot protection need the headers or proxy parameters first, both available with any API key. Paywalled content you are not licensed to keep should not be archived at all.'
       }
     ]
@@ -137,8 +142,7 @@ await writeFile('archive/long-read.pdf', Buffer.from(await response.arrayBuffer(
     },
     {
       question: 'How do I keep an archived PDF permanently?',
-      answer:
-        'Fetch the hosted URL from the response and store the file in your own storage. The API response is cached for 24 hours by default, and up to 31 days with ttl and any API key, which is a delivery window, not a retention policy.'
+      answer: `Fetch the hosted URL from the response and store the file in your own storage. The API response is cached for 24 hours by default, and up to ${CACHE_TTL_MAX} with ttl and any API key, which is a delivery window, not a retention policy.`
     },
     {
       question:

@@ -1,5 +1,6 @@
 import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
+import { ApiErrorBody } from '../../../../../src/components/patterns/ApiError/ApiError'
 import { ToolError } from '../../../../../src/components/patterns/ApiError/ToolError'
 import { renderMarkup } from '../../../../utils/render-markup'
 
@@ -13,6 +14,14 @@ const render = props =>
   renderMarkup(<ToolError onRetry={noop} source='tool' {...props} />, {
     url: '/tools/website-to-pdf'
   })
+
+describe('ApiErrorBody', () => {
+  test('a timeout names the first plan that gets a longer one', () => {
+    const markup = renderMarkup(<ApiErrorBody code='ETIMEOUT' />)
+    expect(markup).toContain('upgrade to Pro or above')
+    expect(markup).toContain('for a longer timeout.')
+  })
+})
 
 describe('ToolError', () => {
   test('a Pro-fixable error renders the upgrade prompt, not the error', () => {

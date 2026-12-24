@@ -5,7 +5,7 @@ import {
   OFFICE_FIDELITY,
   PDF_FEATURES
 } from '../../../../../src/components/pages/pdf/alternative'
-import { PRO_PLAN_REQUEST_TIMEOUT_SECONDS } from '../../../../../src/helpers/plan-timeouts'
+import { PAID_REQUEST_TIMEOUT_SPAN } from '../../../../../src/helpers/plan-timeouts'
 import { LONG_DOCUMENT_FAQ } from '../../../../../src/components/pages/pdf/long-document-faq'
 import toPlainText from '../../../../../src/components/patterns/Faq/to-plain-text'
 
@@ -154,7 +154,7 @@ describe('PDF alternative pages', () => {
           )
           expect(text).not.toMatch(/no rate limit/i)
           expect(text).toContain(
-            `${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second timeout on paid plans`
+            `${PAID_REQUEST_TIMEOUT_SPAN} second timeout on paid plans, by plan`
           )
         }
       }

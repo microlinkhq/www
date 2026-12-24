@@ -5,7 +5,7 @@ description: 'Debug common issues across all Microlink workflows. Fix timeouts, 
 
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+  PAID_REQUEST_TIMEOUT_SPAN
 } from 'helpers/plan-timeouts'
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
@@ -27,7 +27,7 @@ If you hit `ETIMEOUT` or `EBRWSRTIMEOUT`, reduce the amount of work:
 
 <MultiCodeEditorInteractive height={210} mqlCode={{ url: 'https://example.com', meta: false, retry: 3 }} />
 
-<Figcaption>The default timeout is already your plan's maximum ({FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s free, {PRO_PLAN_REQUEST_TIMEOUT_SECONDS}s paid); raising it is not possible, lowering it fails faster.</Figcaption>
+<Figcaption>The default timeout is already your plan's maximum ({FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s free, {PAID_REQUEST_TIMEOUT_SPAN}s on paid plans); raising it is not possible, lowering it fails faster.</Figcaption>
 
 ## The URL does not respond
 

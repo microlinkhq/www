@@ -3,10 +3,13 @@ title: Error codes
 description: 'Troubleshoot Microlink API error codes including EAUTH, ERATE, and EBRWSRTIMEOUT. Find solutions for authentication issues, rate limits, timeouts, and parameters that need an API key.'
 ---
 
+import MaxTtlTable from 'content/fragments/max-ttl-table.md'
 import { PAID_CONCURRENCY } from 'helpers/pro-plans'
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS,
+  PAID_PLAN_REQUEST_TIMEOUTS,
+  LONGER_TIMEOUT_PLAN,
+  MAX_PLAN_REQUEST_TIMEOUT_SECONDS,
   DETACHED_RESULT_HOURS
 } from 'helpers/plan-timeouts'
 import { Type } from 'components/markdown/Type'
@@ -31,13 +34,13 @@ If you are experience any of these errors are you not sure how to proceed, pleas
 
 **Message**
 
-The animated screenshot did not finish within the {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds of the free plan limit. Upgrade to a <ProBadge/> plan.
+The animated screenshot did not finish within the {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds of the free plan limit. Paid plans run up to {MAX_PLAN_REQUEST_TIMEOUT_SECONDS} seconds: upgrade to a <ProBadge/> plan.
 
 **Solution**
 
 The [animated screenshot](/docs/api/parameters/screenshot/animated) draws every frame, so a page that is slow to draw can take longer than {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds.
 
-A paid plan can take up to {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds. A very slow page can need even longer. You can also set a shorter `duration` or a lower `fps`, so there are fewer frames to draw.
+A paid plan from {LONGER_TIMEOUT_PLAN.name} up gives the request more time, up to {MAX_PLAN_REQUEST_TIMEOUT_SECONDS} seconds. Smaller paid plans have the same {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds as the free plan. A very slow page can need even longer. You can also set a shorter `duration` or a lower `fps`, so there are fewer frames to draw.
 
 ## EAUTH
 
@@ -83,7 +86,7 @@ The URL provided reached the maximum browser navigation time allowed.
 
 When the target [url](/docs/api/parameters/url) reached the [timeout](/docs/api/parameters/timeout) associated with the request lifecycle, this error is thrown.
 
-In order to avoid this error, the request should be resolved before timeout. The maximum is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on a paid plan.
+In order to avoid this error, the request should be resolved before timeout. The maximum is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, {PAID_PLAN_REQUEST_TIMEOUTS}. On a paid plan, a `timeout` above your plan's maximum is refused with an error that names it and, when a bigger plan allows more, links to the [upgrade page](https://dashboard.microlink.io/subscriptions). See [plan limits](/docs/api/parameters/timeout#plan-limits).
 
 ## ECONCURRENCY
 
@@ -224,7 +227,7 @@ const data = await microlink.metadata('https://www.google.com/goto?url=CAES…')
 console.log(data.url) // the destination
 ```
 
-A longer [timeout](/docs/api/parameters/timeout) gives Microlink more time to find the destination within the same request, although it can't shorten Google's wait.
+If you set a lower [timeout](/docs/api/parameters/timeout), leaving it out gives Microlink more time to find the destination within the same request, although it can't shorten Google's wait.
 
 When neither Google nor Microlink finds a destination and Google gives no wait, the request fails with HTTP status `500` instead, with a `report` link to send us the request.
 
@@ -302,7 +305,11 @@ The `ttl` value is invalid.
 
 **Solution**
 
-The [ttl](/docs/api/parameters/ttl) value should be a value between <Type children="'1m'"/> to <Type children="'31d'"/> range.
+The [ttl](/docs/api/parameters/ttl) value should be at least <Type children="'1m'"/> and at most your plan's maximum:
+
+<MaxTtlTable />
+
+A longer `ttl`, or a `ttl` plus `staleTtl` over that maximum, is refused with an error that names your maximum and, when a bigger plan allows more, links to the [upgrade page](https://dashboard.microlink.io/subscriptions).
 
 ## EINVALEVAL
 
@@ -523,7 +530,7 @@ The request reached maximum timeout.
 
 When the target [url](/docs/api/parameters/url) reached the [timeout](/docs/api/parameters/timeout) associated with the request lifecycle, this error is thrown.
 
-In order to avoid this error, the request should be resolved before timeout. The maximum is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on a paid plan.
+In order to avoid this error, the request should be resolved before timeout. The maximum is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, {PAID_PLAN_REQUEST_TIMEOUTS}. On a paid plan, a `timeout` above your plan's maximum is refused with an error that names it and, when a bigger plan allows more, links to the [upgrade page](https://dashboard.microlink.io/subscriptions). See [plan limits](/docs/api/parameters/timeout#plan-limits).
 
 ## EUNREACHABLE
 

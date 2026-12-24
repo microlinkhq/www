@@ -3,6 +3,7 @@ import { Link } from 'components/elements/Link'
 
 import { faqFromItems, sdkExample } from 'components/patterns/FeatureStory'
 import { FEATURE_TOC } from 'components/patterns/FeatureStory/features'
+import { CACHE_TTL_RANGE } from 'helpers/plan-timeouts'
 
 export const META = {
   title: 'Configurable Caching API: Cache Hits Are Free',
@@ -148,7 +149,7 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'How do I set the cache duration?',
-    text: 'Pass ttl on any request with a humanized duration such as "1d", "12h" or "30m" (or milliseconds). It ranges from 1 minute to 31 days, so you tune freshness to the content.'
+    text: `Pass ttl on any request with a humanized duration such as "1d", "12h" or "30m" (or milliseconds). It ranges from ${CACHE_TTL_RANGE}, so you tune freshness to the content.`
   },
   {
     question: 'What is staleTtl?',

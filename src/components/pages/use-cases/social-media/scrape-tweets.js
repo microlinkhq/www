@@ -1,3 +1,5 @@
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
+
 const POST_URL = 'https://x.com/NASA/status/2113776971603689874'
 
 export const CONTENT = {
@@ -100,7 +102,7 @@ export const CONTENT = {
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Responses are cached for 24 hours by default. Set it from 1 minute to 31 days to match how often you read the same post.'
+        note: `Responses are cached for 24 hours by default. Set it from ${CACHE_TTL_RANGE} to match how often you read the same post.`
       }
     ],
     outro:

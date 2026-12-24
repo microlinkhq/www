@@ -253,7 +253,7 @@ exports[`alternative page structured data > cloudflare 1`] = `
         "name": "How does Cloudflare Browser Run pricing compare to Microlink for screenshots?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The models are different shapes. Cloudflare bills browser time on top of a $5/month Workers Paid plan: 10 browser-hours included, then $0.09 per hour. Quick Actions such as the screenshot endpoint bill browser hours only. Browser Sessions (Puppeteer, Playwright, CDP) also bill $2 per concurrent browser beyond 10, measured on your daily peak, averaged over the month. At ~5 seconds of browser time per capture, 10,000 Quick Actions screenshots come to about 14 browser-hours, about $5.36/month including the $5 base, before storage, caching, and delivery, which are separate work. Microlink costs more and bills finished screenshots: Plus is $59/month for 10,000 requests, with adblock, proxy routing, CDN-hosted output, and caching included. A TTL of up to 31 days (any API key) means cache hits don’t spend your quota, and there is no per-minute rate limit on paid plans. A single request can even bundle the screenshot with the PDF, metadata, logo, and markdown. Cloudflare’s snapshot endpoint bundles HTML, a screenshot, and markdown, but a PDF is a separate call billed as separate browser time."
+          "text": "The models are different shapes. Cloudflare bills browser time on top of a $5/month Workers Paid plan: 10 browser-hours included, then $0.09 per hour. Quick Actions such as the screenshot endpoint bill browser hours only. Browser Sessions (Puppeteer, Playwright, CDP) also bill $2 per concurrent browser beyond 10, measured on your daily peak, averaged over the month. At ~5 seconds of browser time per capture, 10,000 Quick Actions screenshots come to about 14 browser-hours, about $5.36/month including the $5 base, before storage, caching, and delivery, which are separate work. Microlink costs more and bills finished screenshots: Plus is $59/month for 10,000 requests, with adblock, proxy routing, CDN-hosted output, and caching included. With any API key, a TTL of up to 7 days (14 on Growth and Scale) means cache hits don’t spend your quota, and there is no per-minute rate limit on paid plans. A single request can even bundle the screenshot with the PDF, metadata, logo, and markdown. Cloudflare’s snapshot endpoint bundles HTML, a screenshot, and markdown, but a PDF is a separate call billed as separate browser time."
         }
       },
       {
@@ -461,7 +461,7 @@ exports[`alternative page structured data > convertapi 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 30 to 90 by plan, so a document that fails on the free plan can still pass on a bigger paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -469,7 +469,7 @@ exports[`alternative page structured data > convertapi 1`] = `
         "name": "How do I try Microlink without paying?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Microlink gives you 5 requests/day, renews daily, no credit card, with proxy, headers and ttl, and a 30 second request timeout instead of 90. ConvertAPI gives 250 free conversions on signup, also without a card."
+          "text": "Microlink gives you 5 requests/day, renews daily, no credit card, with proxy, headers and ttl, and a 30 second request timeout instead of up to 90. ConvertAPI gives 250 free conversions on signup, also without a card."
         }
       }
     ]
@@ -549,7 +549,7 @@ exports[`alternative page structured data > docraptor 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 30 to 90 by plan, so a document that fails on the free plan can still pass on a bigger paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -557,7 +557,7 @@ exports[`alternative page structured data > docraptor 1`] = `
         "name": "How do I try Microlink without paying?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Microlink gives you 5 requests/day, renews daily, no credit card, with proxy, headers and ttl, and a 30 second request timeout instead of 90. DocRaptor gives 5 documents a month, plus unlimited watermarked test documents with its public test key."
+          "text": "Microlink gives you 5 requests/day, renews daily, no credit card, with proxy, headers and ttl, and a 30 second request timeout instead of up to 90. DocRaptor gives 5 documents a month, plus unlimited watermarked test documents with its public test key."
         }
       },
       {
@@ -810,7 +810,7 @@ exports[`alternative page structured data > gotenberg 1`] = `
         "name": "How many PDFs can one Gotenberg container convert at once?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "6 Chromium conversions at a time, while LibreOffice converts one file at a time. Chromium restarts every 100 conversions by default, and the API times out after 30 seconds by default. More traffic means more containers to run and pay for. Microlink publishes no conversions-per-minute figure. Its paid plans run from 5 requests at a time on Hobby to 100 on Scale. A request you wait for has a 90 second timeout on paid plans and 30 seconds on the free plan, and one sent with detach gets 5 minutes in the background."
+          "text": "6 Chromium conversions at a time, while LibreOffice converts one file at a time. Chromium restarts every 100 conversions by default, and the API times out after 30 seconds by default. More traffic means more containers to run and pay for. Microlink publishes no conversions-per-minute figure. Its paid plans run from 5 requests at a time on Hobby to 100 on Scale. A request you wait for has a 30 to 90 second timeout on paid plans, by plan, and 30 seconds on the free plan, and one sent with detach gets 5 minutes in the background."
         }
       },
       {
@@ -850,7 +850,7 @@ exports[`alternative page structured data > gotenberg 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 30 to 90 by plan, so a document that fails on the free plan can still pass on a bigger paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -858,7 +858,7 @@ exports[`alternative page structured data > gotenberg 1`] = `
         "name": "How do I try Microlink without paying?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Microlink gives you 5 requests/day, renews daily, no credit card, with proxy, headers and ttl, and a 30 second request timeout instead of 90. Point it at the URL you convert with Gotenberg today and compare the PDF."
+          "text": "Microlink gives you 5 requests/day, renews daily, no credit card, with proxy, headers and ttl, and a 30 second request timeout instead of up to 90. Point it at the URL you convert with Gotenberg today and compare the PDF."
         }
       }
     ]
@@ -1286,7 +1286,7 @@ exports[`alternative page structured data > pdfcrowd 1`] = `
         "name": "What limits does PDFCrowd put on conversions?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "PDFCrowd’s pricing page lists 180 conversions per minute and a 60 second limit per conversion on Enterprise 50, and 15 per minute on Micro. Microlink publishes no conversions-per-minute figure. Its paid plans run from 5 requests at a time on Hobby to 100 on Scale. A request you wait for has a 90 second timeout on paid plans and 30 seconds on the free plan, and one sent with detach gets 5 minutes in the background."
+          "text": "PDFCrowd’s pricing page lists 180 conversions per minute and a 60 second limit per conversion on Enterprise 50, and 15 per minute on Micro. Microlink publishes no conversions-per-minute figure. Its paid plans run from 5 requests at a time on Hobby to 100 on Scale. A request you wait for has a 30 to 90 second timeout on paid plans, by plan, and 30 seconds on the free plan, and one sent with detach gets 5 minutes in the background."
         }
       },
       {
@@ -1334,7 +1334,7 @@ exports[`alternative page structured data > pdfcrowd 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 30 to 90 by plan, so a document that fails on the free plan can still pass on a bigger paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -1342,7 +1342,7 @@ exports[`alternative page structured data > pdfcrowd 1`] = `
         "name": "How do I test both before paying?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Microlink gives you 5 requests/day, renews daily, no credit card, with proxy, headers and ttl, and a 30 second request timeout instead of 90. PDFCrowd gives 100 test credits that stay valid for one month."
+          "text": "Microlink gives you 5 requests/day, renews daily, no credit card, with proxy, headers and ttl, and a 30 second request timeout instead of up to 90. PDFCrowd gives 100 test credits that stay valid for one month."
         }
       },
       {
@@ -1430,7 +1430,7 @@ exports[`alternative page structured data > pdfshift 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 30 to 90 by plan, so a document that fails on the free plan can still pass on a bigger paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -1438,7 +1438,7 @@ exports[`alternative page structured data > pdfshift 1`] = `
         "name": "How do I try Microlink without paying?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Microlink gives you 5 requests/day, renews daily, no credit card, with proxy, headers and ttl, and a 30 second request timeout instead of 90. PDFShift gives 50 credits a month with files up to 15 MB."
+          "text": "Microlink gives you 5 requests/day, renews daily, no credit card, with proxy, headers and ttl, and a 30 second request timeout instead of up to 90. PDFShift gives 50 credits a month with files up to 15 MB."
         }
       },
       {
@@ -1622,7 +1622,7 @@ exports[`alternative page structured data > puppeteer 1`] = `
         "name": "What are the limits of a function call?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On paid plans a function gets 60 seconds, 128 MB of memory, unlimited code size and unrestricted outgoing requests. On the free plan it gets 10 seconds, 64 MB, 5120 bytes of code, 2 concurrent requests and same-origin requests only. Hitting a limit returns a named error such as TimeoutError instead of failing the whole request."
+          "text": "On paid plans a function gets 30 to 90 seconds by plan, 128 MB of memory, unlimited code size and unrestricted outgoing requests. On the free plan it gets 10 seconds, 64 MB, 5120 bytes of code, 2 concurrent requests and same-origin requests only. Hitting a limit returns a named error such as TimeoutError instead of failing the whole request."
         }
       },
       {
@@ -1815,7 +1815,7 @@ exports[`alternative page structured data > scraperapi 1`] = `
         "name": "Do cached responses still cost a request?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. A response served from cache inside its ttl window does not count against your usage: no browser boots, and the stored response returns from the edge in milliseconds. Set ttl anywhere from 1 minute to 31 days to decide how often a URL is fetched again. ScraperAPI caching applies only to requests carrying ultra_premium and serves values no older than 10 minutes."
+          "text": "No. A response served from cache inside its ttl window does not count against your usage: no browser boots, and the stored response returns from the edge in milliseconds. Set ttl anywhere from 1 minute to 7 days (14 on Growth and Scale) to decide how often a URL is fetched again. ScraperAPI caching applies only to requests carrying ultra_premium and serves values no older than 10 minutes."
         }
       },
       {
@@ -1920,7 +1920,7 @@ exports[`alternative page structured data > scrapingbee 1`] = `
         "name": "Do cached responses still cost a request?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. A response served from cache inside its ttl window does not count against your usage: no browser boots, and the stored response returns from the edge in milliseconds. Set the ttl parameter anywhere from 1 minute to 31 days to decide how often a URL is fetched again. ScrapingBee states that it does not cache requests at all, so the same URL scraped twice is billed twice."
+          "text": "No. A response served from cache inside its ttl window does not count against your usage: no browser boots, and the stored response returns from the edge in milliseconds. Set the ttl parameter anywhere from 1 minute to 7 days (14 on Growth and Scale) to decide how often a URL is fetched again. ScrapingBee states that it does not cache requests at all, so the same URL scraped twice is billed twice."
         }
       },
       {

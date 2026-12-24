@@ -1,7 +1,7 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../helpers/free-tier'
 import {
   FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
-  PRO_PLAN_FUNCTION_TIMEOUT_SECONDS
+  PAID_FUNCTION_TIMEOUT_SPAN
 } from '../../../../helpers/plan-timeouts'
 import { PAID_CONCURRENCY } from '../../../../helpers/pro-plans'
 
@@ -82,7 +82,7 @@ const quotes = results.flatMap(result => result.quotes)`,
       {
         name: 'function',
         href: '/docs/api/parameters/function',
-        note: `Runs your Puppeteer code on the page. ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on the free plan, up to ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on a paid plan.`
+        note: `Runs your Puppeteer code on the page. ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on the free plan, ${PAID_FUNCTION_TIMEOUT_SPAN} seconds on paid plans, depending on the plan.`
       },
       {
         name: 'click',
@@ -127,7 +127,7 @@ const quotes = results.flatMap(result => result.quotes)`,
       {
         kicker: 'Bounded',
         title: 'Every run has a clear ceiling.',
-        body: `The free plan gives a function ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds and 64 MB, a paid plan up to ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds and 128 MB. Hitting a limit returns isFulfilled false with a named error instead of hanging.`,
+        body: `The free plan gives a function ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds and 64 MB, a paid plan ${PAID_FUNCTION_TIMEOUT_SPAN} seconds by plan and 128 MB. Hitting a limit returns isFulfilled false with a named error instead of hanging.`,
         note: 'When not to: infinite feeds with thousands of items do not fit in one call. Look for the JSON endpoint the page calls as you scroll and read it page by page as [cached JSON](/use-cases/scraping/json-endpoints) instead.'
       }
     ]
@@ -151,7 +151,7 @@ const quotes = results.flatMap(result => result.quotes)`,
     {
       question:
         'How many times can a function click Load more before it times out?',
-      answer: `As many as fit in the time limit: ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on the free plan and up to ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on a paid plan. Pass a click count as a custom option, and check profiling in the response to see how long each run took.`
+      answer: `As many as fit in the time limit: ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on the free plan and ${PAID_FUNCTION_TIMEOUT_SPAN} seconds on paid plans, depending on the plan. Pass a click count as a custom option, and check profiling in the response to see how long each run took.`
     },
     {
       question: 'Does each scraped page count as a separate request?',

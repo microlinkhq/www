@@ -1,4 +1,5 @@
 import { DEFAULT_PLAN } from '../../../../helpers/pro-plans'
+import { CACHE_TTL_RANGE } from '../../../../helpers/plan-timeouts'
 
 export const CONTENT = {
   slug: 'proxy/scrape-cloudflare-protected-sites',
@@ -82,7 +83,7 @@ console.log(mode, mode.endsWith('-proxy'))
       {
         name: 'ttl',
         href: '/docs/api/parameters/ttl',
-        note: 'Caches the unblocked result from 1 minute to 31 days. Any API key.'
+        note: `Caches the unblocked result from ${CACHE_TTL_RANGE}. Any API key.`
       },
       {
         name: 'proxy.location',

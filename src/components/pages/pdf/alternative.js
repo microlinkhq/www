@@ -2,7 +2,8 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import {
   DETACHED_REQUEST_TIMEOUT_MINUTES,
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+  PAID_REQUEST_TIMEOUT_SPAN,
+  MAX_PLAN_REQUEST_TIMEOUT_SECONDS
 } from 'helpers/plan-timeouts'
 import { formatNumber } from 'helpers/format-number'
 import {
@@ -29,9 +30,9 @@ export const pdfOfferFor = volume => pdfOfferOf(planForVolume(volume))
 
 export const ENTRY_PDF_OFFER = pdfOfferOf(DEFAULT_PLAN)
 
-export const FREE_PLAN_SCOPE = `with proxy, headers and ttl, and a ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} second request timeout instead of ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS}`
+export const FREE_PLAN_SCOPE = `with proxy, headers and ttl, and a ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} second request timeout instead of up to ${MAX_PLAN_REQUEST_TIMEOUT_SECONDS}`
 
-export const PDF_TIME_BUDGET = `A request you wait for has a ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second timeout on paid plans and ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, and one sent with detach gets ${DETACHED_REQUEST_TIMEOUT_MINUTES}\u00a0minutes in the\u00a0background.`
+export const PDF_TIME_BUDGET = `A request you wait for has a ${PAID_REQUEST_TIMEOUT_SPAN} second timeout on paid plans, by plan, and ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, and one sent with detach gets ${DETACHED_REQUEST_TIMEOUT_MINUTES}\u00a0minutes in the\u00a0background.`
 
 export const OFFICE_FIDELITY =
   'Microlink converts the document to HTML and prints that, so the PDF keeps its text but not its original page layout.'

@@ -20,6 +20,7 @@ import {
   TOP_PLAN
 } from 'helpers/pro-plans'
 import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
+import { CACHE_TTL_RANGE } from 'helpers/plan-timeouts'
 
 export const BROWSERBASE_URL = 'https://www.browserbase.com'
 export const BROWSERBASE_PRICING_URL = 'https://www.browserbase.com/pricing'
@@ -277,7 +278,7 @@ export const COMPARISON = {
       href: '/features/ttl',
       microlink: true,
       browserbase: false,
-      note: 'ttl from 1 minute to 31 days, served from the edge without booting a browser. No response cache is documented for Browserbase.'
+      note: `ttl from ${CACHE_TTL_RANGE}, served from the edge without booting a browser. No response cache is documented for Browserbase.`
     },
     {
       feature: 'Page metadata',

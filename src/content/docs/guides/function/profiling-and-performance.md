@@ -6,7 +6,7 @@ description: 'Understand execution phases, plan limits, and optimization techniq
 import { PAID_CONCURRENCY_SPAN } from 'helpers/pro-plans'
 import {
   FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
-  PRO_PLAN_FUNCTION_TIMEOUT_SECONDS
+  PAID_FUNCTION_TIMEOUT_SPAN
 } from 'helpers/plan-timeouts'
 import { Figcaption } from 'components/markdown/Figcaption'
 import { Link } from 'components/elements/Link'
@@ -58,7 +58,7 @@ The function parameter is available on both free and paid plans:
 
 |                   | Free plan                                      | Paid plan    |
 | ----------------- | ---------------------------------------------- | ------------ |
-| Timeout           | {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds                                     | {PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds   |
+| Timeout           | {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds                                     | {PAID_FUNCTION_TIMEOUT_SPAN} seconds by plan   |
 | Memory            | 64 MB                                          | 128 MB       |
 | Code size         | {FREE_PLAN_FUNCTION_CODE_SIZE} bytes                                     | Unlimited    |
 | Concurrency       | {FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests | {PAID_CONCURRENCY_SPAN} by plan, custom on Enterprise |

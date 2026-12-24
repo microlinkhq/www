@@ -5,7 +5,13 @@ import {
 } from 'helpers/free-tier'
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+  FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
+  FREE_PLAN_MAX_TTL_DAYS,
+  MAX_PLAN_REQUEST_TIMEOUT_SECONDS,
+  MAX_PLAN_FUNCTION_TIMEOUT_SECONDS,
+  MAX_PLAN_TTL_DAYS,
+  PAID_REQUEST_TIMEOUT_SPAN,
+  PAID_FUNCTION_TIMEOUT_SPAN
 } from 'helpers/plan-timeouts'
 
 const PAID_SLA = `${UPTIME_SLA}%`
@@ -53,9 +59,27 @@ export const comparisonRows = entryPlan => [
     label: 'Request timeout',
     values: [
       `${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds`,
-      `${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds`,
-      `${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds`,
-      `${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds`
+      `${PAID_REQUEST_TIMEOUT_SPAN} seconds`,
+      `Up to ${MAX_PLAN_REQUEST_TIMEOUT_SECONDS} seconds`,
+      'Custom'
+    ]
+  },
+  {
+    label: 'Function timeout',
+    values: [
+      `${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds`,
+      `${PAID_FUNCTION_TIMEOUT_SPAN} seconds`,
+      `Up to ${MAX_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds`,
+      'Custom'
+    ]
+  },
+  {
+    label: 'Maximum cache TTL',
+    values: [
+      `${FREE_PLAN_MAX_TTL_DAYS} days`,
+      `${entryPlan.maxTtlDays} to ${MAX_PLAN_TTL_DAYS} days`,
+      `Up to ${MAX_PLAN_TTL_DAYS} days`,
+      'Custom'
     ]
   },
   { label: 'SLA', values: ['Best effort', PAID_SLA, PAID_SLA, PAID_SLA] },

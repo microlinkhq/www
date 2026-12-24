@@ -30,6 +30,7 @@ import {
   META
 } from 'components/pages/file-conversion/shared'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { CACHE_TTL_RANGE } from 'helpers/plan-timeouts'
 
 const FEATURES = [
   {
@@ -64,8 +65,7 @@ const FEATURES = [
   },
   {
     title: 'Edge Cached Responses',
-    description:
-      'Configurable TTL from 1 minute to 31 days. Cache hits are free, return instantly, and never reprocess the document.'
+    description: `Configurable TTL from ${CACHE_TTL_RANGE}. Cache hits are free, return instantly, and never reprocess the document.`
   },
   {
     title: 'Enterprise-Grade Reliability',

@@ -3,6 +3,8 @@ title: 'Common patterns: Caching patterns'
 description: 'Control cache TTL, serve stale responses while revalidating, bypass cache on demand, and verify caching behavior through response headers.'
 ---
 
+import { CACHE_TTL_RANGE } from 'helpers/plan-timeouts'
+
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
@@ -27,7 +29,7 @@ Use `ttl` to control how long a response stays valid before expiring:
 
 <Figcaption>After the TTL expires, the next request generates a fresh response.</Figcaption>
 
-The value must be between **1 minute** and **31 days**. It accepts milliseconds or humanized strings:
+The value goes from {CACHE_TTL_RANGE}, depending on your [plan](/docs/api/parameters/ttl#plan-limits). A longer value is refused, and a `staleTtl` counts towards the same maximum. It accepts milliseconds or humanized strings:
 
 ```bash
 ttl=90s        # 90 seconds
@@ -35,7 +37,7 @@ ttl=1h         # 1 hour
 ttl=1d         # 1 day (24 hours)
 ttl=7d         # 7 days
 ttl=min        # alias for 1 minute
-ttl=max        # alias for 31 days
+ttl=max        # alias for your plan's maximum
 ```
 
 Choose your TTL based on how often the target content changes:
@@ -44,7 +46,7 @@ Choose your TTL based on how often the target content changes:
 |--------------|-----------------|
 | Rapidly changing (dashboards, feeds) | `'1h'` or less |
 | Moderate changes (blogs, docs, marketing pages) | `'1d'` to `'7d'` |
-| Rarely changing (static docs, stable references) | `'max'` (31 days) |
+| Rarely changing (static docs, stable references) | `'max'` (your plan's maximum) |
 
 The TTL is reflected in the `x-cache-ttl` response header. See the <Link href='/docs/api/parameters/ttl' children='ttl reference' /> for all supported formats.
 
@@ -56,7 +58,7 @@ The `staleTtl` parameter serves the cached response immediately while refreshing
 
 <Figcaption>With <code>staleTtl: '1h'</code>, a request in the last hour of the ttl gets the cached copy instantly and starts a background refresh.</Figcaption>
 
-This is the recommended production pattern. A URL requested inside that window is refreshed before it expires, so your users get an instant response and the content stays reasonably fresh. Once the ttl runs out the cached copy is gone and the next request renders a fresh one. The `staleTtl` value cannot exceed the `ttl` value.
+This is the recommended production pattern. A URL requested inside that window is refreshed before it expires, so your users get an instant response and the content stays reasonably fresh. Once the ttl runs out the cached copy is gone and the next request renders a fresh one. The `staleTtl` value cannot exceed the `ttl` value, and the two added together cannot exceed your plan's maximum `ttl`.
 
 | Pattern | Behavior |
 |---------|----------|
