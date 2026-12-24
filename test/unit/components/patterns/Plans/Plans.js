@@ -119,7 +119,7 @@ describe('the slider', () => {
       await page.type(slider, String(index))
 
       expect(page.text()).toContain(
-        `${plan.name}Everything you need to run Microlink in production.$${plan.monthlyPrice.USD}/month`
+        `${plan.name}All the requests and infrastructure you need to ship your agents to production.$${plan.monthlyPrice.USD}/month`
       )
       expect(page.text()).toContain(`${plan.reqsPerMonth} requests / month`)
       expect(page.text()).toContain(

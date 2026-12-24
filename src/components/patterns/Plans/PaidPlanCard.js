@@ -40,7 +40,8 @@ const PaidPlanCard = ({ plans, nameAs }) => {
     <FeaturedPricingCard id={planCardId('paid')}>
       <PlanName as={nameAs}>{plan.name}</PlanName>
       <PlanTagline>
-        Everything you need to run Microlink in production.
+        All the requests and infrastructure you need to ship your agents to
+        production.
       </PlanTagline>
       <Box css={theme({ pt: [3, 3, 4, 4] })}>
         <PriceTag prices={plan.monthlyPrice} highlight />
