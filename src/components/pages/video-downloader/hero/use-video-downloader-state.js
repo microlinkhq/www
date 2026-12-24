@@ -20,7 +20,6 @@ const VIDEO_REQUEST = {
   emptyMessage: EMPTY_INPUT,
   invalidMessage: INVALID_INPUT,
   errorMessage: FETCH_FAILED,
-  escapeClearsError: false,
   toQuery,
   request: url => fetchVideo(url)
 }

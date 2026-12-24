@@ -17,7 +17,6 @@ const INSPECT_REQUEST = {
   emptyMessage: EMPTY_INPUT,
   invalidMessage: INVALID_INPUT,
   errorMessage: FETCH_FAILED,
-  escapeClearsError: true,
   toQuery,
   request: url => inspectLink(url)
 }

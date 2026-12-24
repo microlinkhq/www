@@ -23,7 +23,6 @@ const CAPTURE_REQUEST = {
   emptyMessage: EMPTY_INPUT,
   invalidMessage: INVALID_INPUT,
   errorMessage: FETCH_FAILED,
-  escapeClearsError: true,
   toQuery,
   request: (id, theme) => fetchTweetScreenshot({ id, theme })
 }

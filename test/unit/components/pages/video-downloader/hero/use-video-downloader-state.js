@@ -318,7 +318,7 @@ describe('useVideoDownloaderState', () => {
     expect(view.inputError).toBe('')
   })
 
-  test('escape restores the submitted link and skips the blur check', async () => {
+  test('escape restores the submitted link and clears the error', async () => {
     await mount()
     await submit('x.com/a/status/1')
     await submit('nope')
@@ -327,8 +327,7 @@ describe('useVideoDownloaderState', () => {
     await run(() => view.handleKeyDown({ key: 'Escape', target }))
     expect(view.inputUrl).toBe('x.com/a/status/1')
     expect(target.blur).toHaveBeenCalledOnce()
-    await blur('x.com/a/status/1')
-    expect(view.inputError).toBe(INVALID_INPUT)
+    expect(view.inputError).toBe('')
   })
 
   test('other keys leave the field alone', async () => {

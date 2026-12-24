@@ -346,14 +346,13 @@ test('Escape restores the shown domain and skips the blur', async () => {
   expect(blur).toHaveBeenCalled()
 })
 
-test('Escape keeps the message of a refused domain', async () => {
+test('Escape clears the message of a refused domain', async () => {
   await renderHook()
   await act(async () => view.submit('not a url'))
-  const message = view.inputError
-  expect(message).not.toBe('')
+  expect(view.inputError).not.toBe('')
   const target = { blur: vi.fn() }
   await act(async () => view.handleKeyDown({ key: 'Escape', target }))
-  expect(view.inputError).toBe(message)
+  expect(view.inputError).toBe('')
 })
 
 test('other keys leave the input alone', async () => {
