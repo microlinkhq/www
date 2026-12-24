@@ -106,6 +106,51 @@ describe('ProviderEmbed player', () => {
     await unmount()
   })
 
+  test('keeps every layout property a provider sizes its frame with', () => {
+    const style = [
+      'aspect-ratio:16/9',
+      'border:none',
+      'border-radius:12px',
+      'display:block',
+      'height:152px',
+      'left:0',
+      'margin:0',
+      'max-height:600px',
+      'max-width:550px',
+      'min-height:80px',
+      'min-width:250px',
+      'overflow:hidden',
+      'padding-bottom:1px',
+      'padding-top:2px',
+      'position:relative',
+      'top:0',
+      'width:100%'
+    ].join(';')
+    const [frame] = framesOf({
+      html: `<iframe src="https://player.example/v/1" style="${style}"></iframe>`
+    })
+    expect(frame.style.split(';').sort()).toEqual(style.split(';').sort())
+  })
+
+  test('delegates every feature a player may use', () => {
+    const features =
+      'accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share'
+    const [frame] = framesOf({
+      html: `<iframe src="https://player.example/v/1" allow="${features}"></iframe>`
+    })
+    expect(frame.allow).toBe(features)
+  })
+
+  test('draws a lazy player, and keeps the scrolling it asks for', () => {
+    const [frame] = framesOf({
+      html: '<iframe src="https://player.example/v/1" scrolling="no" allow="camera"></iframe>'
+    })
+    expect(frame).toMatchObject({ loading: 'lazy', scrolling: 'no' })
+    expect(frame).not.toHaveProperty('allow')
+    expect(frame).not.toHaveProperty('allowfullscreen')
+    expect(frame.style).toBe('border:0')
+  })
+
   test('names a player that has no title', () => {
     const [frame] = framesOf({
       html: '<iframe src="https://player.example/v/1"></iframe>'
@@ -139,6 +184,28 @@ describe('ProviderEmbed document', () => {
     expect(frame).not.toHaveProperty('srcdoc')
     expect(documentOf(frame)).toContain(markup)
     expect(html).not.toContain(markup)
+  })
+
+  test('sandboxes the document, with only what widgets need', () => {
+    const [frame] = framesOf({ html: WIDGET })
+    expect(frame).toMatchObject({
+      sandbox:
+        'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation',
+      allow:
+        'accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share',
+      loading: 'lazy',
+      title: 'Provider embed'
+    })
+  })
+
+  test('keeps the charset of a provider script', () => {
+    const [frame] = framesOf({
+      html: WIDGET,
+      scripts: [{ src: 'https://widget.example/a.js', charset: 'utf-8' }, null]
+    })
+    expect(documentOf(frame)).toContain(
+      '<script src="https://widget.example/a.js" charset="utf-8"></script><script>'
+    )
   })
 
   test('loads the provider scripts inside the document', () => {
@@ -228,6 +295,8 @@ describe('ProviderEmbed height', () => {
     await send(null, 900)
     await send(contentWindow, 900, 'other')
     await send(contentWindow, 'tall')
+    await send(contentWindow, 0)
+    await send(contentWindow, Infinity)
     expect(page.props(frame).style).toBeUndefined()
 
     await send(contentWindow, 420.4)
