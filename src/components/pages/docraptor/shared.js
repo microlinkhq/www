@@ -242,7 +242,7 @@ export const HONESTY = {
     },
     {
       title: 'Longer async\u00a0renders',
-      description: `Long documents run async for up to ${COMPETITOR_ASYNC_TIMEOUT_MINUTES}\u00a0minutes. Microlink gives each background run ${DETACHED_REQUEST_TIMEOUT_MINUTES}\u00a0minutes.`
+      description: `Long documents run async for up to ${COMPETITOR_ASYNC_TIMEOUT_MINUTES}\u00a0minutes. Microlink gives each background run ${DETACHED_REQUEST_TIMEOUT_MINUTES}\u00a0minutes and prints the PDF in one\u00a0pass.`
     }
   ]
 }

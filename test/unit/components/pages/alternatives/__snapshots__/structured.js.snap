@@ -461,7 +461,7 @@ exports[`alternative page structured data > convertapi 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and Pro at 90, so a document that fails on the free plan can still pass on Pro. With detach, the request runs in the background with 5 minutes on either plan."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and Pro at 90, so a document that fails on the free plan can still pass on Pro. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -549,7 +549,7 @@ exports[`alternative page structured data > docraptor 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and Pro at 90, so a document that fails on the free plan can still pass on Pro. With detach, the request runs in the background with 5 minutes on either plan."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and Pro at 90, so a document that fails on the free plan can still pass on Pro. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -850,7 +850,7 @@ exports[`alternative page structured data > gotenberg 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and Pro at 90, so a document that fails on the free plan can still pass on Pro. With detach, the request runs in the background with 5 minutes on either plan."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and Pro at 90, so a document that fails on the free plan can still pass on Pro. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -1334,7 +1334,7 @@ exports[`alternative page structured data > pdfcrowd 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and Pro at 90, so a document that fails on the free plan can still pass on Pro. With detach, the request runs in the background with 5 minutes on either plan."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and Pro at 90, so a document that fails on the free plan can still pass on Pro. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -1430,7 +1430,7 @@ exports[`alternative page structured data > pdfshift 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and Pro at 90, so a document that fails on the free plan can still pass on Pro. With detach, the request runs in the background with 5 minutes on either plan."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and Pro at 90, so a document that fails on the free plan can still pass on Pro. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {

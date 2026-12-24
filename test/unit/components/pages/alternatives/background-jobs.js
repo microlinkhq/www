@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { createElement, isValidElement } from 'react'
 import { describe, expect, test } from 'vitest'
 
+import { LONG_DOCUMENT_FAQ } from '../../../../../src/components/pages/pdf/long-document-faq'
 import { ALTERNATIVES } from '../../../../../src/helpers/alternatives'
 import {
   DETACHED_REQUEST_TIMEOUT_MINUTES,
@@ -40,11 +41,13 @@ const DENIES_BACKGROUND_JOBS =
   /Microlink (is synchronous|answers every request synchronously|does not (have|expose) native async)|\bno (webhooks|job queue)|\bor webhooks?\b|\b(own|leaves) the queue\b/i
 
 const STATES_PRO_TIMEOUT = new RegExp(
-  `\\b${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second timeout|\\bPro at ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS}\\b`
+  `\\b${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second timeout`
 )
 const STATES_DETACH_BUDGET = new RegExp(
   `detach.*\\b${DETACHED_REQUEST_TIMEOUT_MINUTES} minutes`
 )
+
+const DETACH_PRINTS_IN_ONE_PASS = /(detach|background run).*in one pass/
 
 const CLAIMS_BACKGROUND_DELIVERY = /webhook|callback|async (jobs|delivery)/i
 
@@ -103,8 +106,7 @@ describe('alternative pages say Microlink runs background jobs', () => {
   })
 
   test.each([
-    'Each request has a 90 second timeout, and a queued run gets 5 minutes.',
-    'The free plan stops at 30 seconds and Pro at 90.'
+    'Each request has a 90 second timeout, and a queued run gets 5 minutes.'
   ])('reads "%s" as stating the request timeout', sentence => {
     expect(sentence).toMatch(STATES_PRO_TIMEOUT)
     expect(sentence).not.toMatch(STATES_DETACH_BUDGET)
@@ -167,6 +169,31 @@ describe('alternative pages say Microlink runs background jobs', () => {
       }
     }
   )
+
+  test.each(SLUGS)(
+    '%s does not offer detach for a document too large to print',
+    async slug => {
+      const tooLarge = copyIn(await pageOf(slug)).filter(text =>
+        text.includes('EPDFTOOLARGE')
+      )
+      for (const text of tooLarge) {
+        expect(text).not.toMatch(STATES_DETACH_BUDGET)
+      }
+    }
+  )
+
+  test('copy about long documents says detach prints in one pass', async () => {
+    const { HONESTY } = await pageOf('docraptor')
+    const longDocuments = copyIn([
+      LONG_DOCUMENT_FAQ.text,
+      LONG_DOCUMENT_FAQ.answer,
+      HONESTY.items.map(({ description }) => description)
+    ]).filter(text => /long document/i.test(text))
+    expect(longDocuments).toHaveLength(3)
+    for (const text of longDocuments) {
+      expect(text).toMatch(DETACH_PRINTS_IN_ONE_PASS)
+    }
+  })
 
   test.each(BLOG_POSTS)('blog post %s', file => {
     const post = readFileSync(resolve('src/content/blog', file), 'utf8')
