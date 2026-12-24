@@ -9,7 +9,7 @@ const modifiedTimestamps = require('../../../data/git-timestamps-modified.json')
 const ERROR_PAGE_PATH = /^\/(?:404|500)\/?$/
 
 const toPathCandidates = pathname => {
-  const relativePath = pathname.replace(/\/+$/, '') || '/index'
+  const relativePath = pathname.replace(/\/+$/, '')
 
   return [
     `src/pages${relativePath}.js`,
