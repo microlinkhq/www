@@ -258,6 +258,17 @@ describe('ProviderEmbed Facebook widget', () => {
     ['before other markup', `${WIDGET_DIV}${PLAYER}`],
     ['after other markup', `<p>Hi</p>${WIDGET_DIV}`],
     [
+      'around two quotes with markup between',
+      `${WIDGET_DIV.slice(
+        0,
+        -6
+      )}<blockquote></blockquote><p></p><blockquote></blockquote></div>`
+    ],
+    [
+      'around a lookalike quote tag',
+      `${WIDGET_DIV.slice(0, -6)}<blockquotes></blockquote></div>`
+    ],
+    [
       'around a second block',
       `${WIDGET_DIV.slice(0, -6)}<blockquote></blockquote><p></p></div>`
     ]
@@ -387,6 +398,26 @@ describe('ProviderEmbed document', () => {
     return { posted, added }
   }
 
+  test('leaves a player that comes with scripts to the document', () => {
+    const [frame] = framesOf({
+      html: PLAYER,
+      scripts: [{ src: 'https://widget.example/a.js' }]
+    })
+    expect(frame.src.startsWith(DOCUMENT_PREFIX)).toBe(true)
+  })
+
+  test('stacks the markup and lets each wrapper fill the width', () => {
+    const [frame] = framesOf({ html: WIDGET })
+    expect(documentOf(frame)).toContain(
+      'body{position:relative;display:flex;flex-direction:column;align-items:center}body>div,body>figure,body>section{width:-moz-available;width:-webkit-fill-available;width:stretch}'
+    )
+  })
+
+  test('replaces half a surrogate pair instead of failing to render', () => {
+    const [frame] = framesOf({ html: '<p>a\uD800b 🚀</p>' })
+    expect(documentOf(frame)).toContain('<p>a\uFFFDb 🚀</p>')
+  })
+
   test('reports the height of its content, so the frame can shrink', () => {
     expect(runDocument({ html: WIDGET }).posted).toEqual([300])
   })
@@ -410,11 +441,21 @@ describe('ProviderEmbed document', () => {
         null
       ]
     })
-    expect(added).toMatchObject([
+    expect(
+      added.map(({ src, async, attributes }) => ({ src, async, attributes }))
+    ).toStrictEqual([
       { src: WIDGET_SCRIPT, async: true, attributes: { charset: 'utf-8' } },
       { src: '//widget.example/b.js', async: false, attributes: {} }
     ])
-    expect(added).toHaveLength(2)
+  })
+
+  test('matches a script whatever the scheme of its address', () => {
+    const { added } = runDocument({
+      html: WIDGET,
+      scripts: [{ src: WIDGET_SCRIPT }],
+      present: [{ src: 'http://widget.example/a.js?x=1&y=2' }]
+    })
+    expect(added).toEqual([])
   })
 
   test.each([
