@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest'
 
 import created from '../../../data/git-timestamps-created.json'
 import modified from '../../../data/git-timestamps-modified.json'
-import { getLastModifiedFromPathname } from '../../../src/helpers/git/date.js'
+import { getPageDates } from '../../../src/helpers/git/date.js'
 
 const STAMPED_DIRS = ['src/pages', 'src/content']
 
@@ -21,8 +21,7 @@ const toPathname = file =>
     .replace(/\.(js|mdx?)$/, '')
     .replace(/\/index$/, '') || '/'
 
-const reportedDate = file =>
-  getLastModifiedFromPathname(toPathname(file))?.toISOString()
+const reportedDate = file => getPageDates(toPathname(file))?.modifiedDate
 
 describe('git timestamps', () => {
   test('stamp every tracked page and content file', () => {

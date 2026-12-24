@@ -1,11 +1,8 @@
 import { useLocation } from '@gatsbyjs/reach-router'
-import {
-  getCreatedFromPathname,
-  getLastModifiedFromPathname
-} from 'helpers/git/date'
 import { useSiteMetadata } from 'components/hook/use-site-meta'
 import React, { useMemo } from 'react'
 import { generateStructuredData } from './structured'
+import { usePageDates } from './page-dates'
 import { toDate } from 'helpers/to-date'
 import { ogImageUrl } from 'helpers/og'
 import { fullTitle as buildFullTitle } from 'helpers/full-title'
@@ -23,7 +20,7 @@ const normalizeAuthor = (authors, fallbackAuthor) => {
   return authors || fallbackAuthor
 }
 
-const mergeMeta = (props, location, metadata) => {
+const mergeMeta = (props, location, metadata, pageDates) => {
   const {
     siteUrl,
     ogImageBase,
@@ -71,11 +68,11 @@ const mergeMeta = (props, location, metadata) => {
   const author = normalizeAuthor(inputAuthors, fallbackAuthor)
 
   if (!modifiedDate) {
-    modifiedDate = getLastModifiedFromPathname(location?.pathname)
+    modifiedDate = pageDates.modifiedDate
   }
 
   if (!publishedDate) {
-    publishedDate = getCreatedFromPathname(location?.pathname) || modifiedDate
+    publishedDate = pageDates.publishedDate || modifiedDate
   }
 
   // Prefer an explicit `image` prop, else the per-page card generated at build
@@ -118,6 +115,7 @@ const mergeMeta = (props, location, metadata) => {
 function Meta ({ structured, ...props }) {
   const siteMetadata = useSiteMetadata()
   const location = useLocation()
+  const pageDates = usePageDates()
 
   const {
     dataLabel1,
@@ -138,8 +136,8 @@ function Meta ({ structured, ...props }) {
     schemaType,
     author
   } = useMemo(
-    () => mergeMeta(props, location, siteMetadata),
-    [props, location, siteMetadata]
+    () => mergeMeta(props, location, siteMetadata, pageDates),
+    [props, location, siteMetadata, pageDates]
   )
 
   const autoStructuredData = useMemo(

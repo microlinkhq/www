@@ -5,6 +5,7 @@ const { createFilePath } = require('gatsby-source-filesystem')
 const path = require('node:path')
 
 const { getLastModifiedDate, getStampedDate } = require('./src/helpers/git')
+const { addPageDates } = require('./src/helpers/git/date')
 const { publishAgentSkills } = require('./src/helpers/agent-skills')
 const { writeSitemapUrlset } = require('./src/helpers/sitemap-urlset')
 const {
@@ -208,13 +209,16 @@ const DEV_PROVIDER_ALLOWLIST = new Set([
   'canva'
 ])
 
+const isSkippedInDevelopment = pathname => {
+  if (process.env.NODE_ENV !== 'development') return false
+
+  const provider = embedProviderSlug(pathname)
+  return Boolean(provider) && !DEV_PROVIDER_ALLOWLIST.has(provider)
+}
+
 exports.onCreatePage = ({ page, actions }) => {
-  if (process.env.NODE_ENV !== 'development') return
-
-  const provider = embedProviderSlug(page.path)
-  if (!provider || DEV_PROVIDER_ALLOWLIST.has(provider)) return
-
-  actions.deletePage(page)
+  if (isSkippedInDevelopment(page.path)) return actions.deletePage(page)
+  addPageDates({ page, actions })
 }
 
 exports.createPages = ({ graphql, actions }) => {
