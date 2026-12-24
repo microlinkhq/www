@@ -14,8 +14,7 @@ const section = { id: 'pricing' }
 let observers
 
 class FakeIntersectionObserver {
-  constructor (onChange) {
-    this.onChange = onChange
+  constructor () {
     observers.push(this)
   }
 
