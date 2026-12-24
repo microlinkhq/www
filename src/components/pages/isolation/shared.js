@@ -105,7 +105,7 @@ await microlink.metadata('https://b.example')
       description: 'proxy, headers, and ttl still run inside the sandbox.',
       snippet: sdkExample(`const md = await microlink.markdown(url, {
   proxy: { location: 'fr' },
-  cacheKey: userCacheKey,
+  cacheKey: userCacheKey(userId),
   headers: { 'x-api-header-cookie': 'session=…' },
   ttl: '1h'
 })

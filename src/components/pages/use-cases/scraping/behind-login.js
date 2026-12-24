@@ -38,11 +38,11 @@ export const CONTENT = {
     headers: {
       'x-api-header-cookie': \`session=\${process.env.SESSION_COOKIE}\`
     },
-    cacheKey: userCacheKey,
+    cacheKey: userCacheKey(userId),
     waitForSelector: '[data-testid=balance]'
   }
 )`,
-        note: 'The SDK sends headers as real HTTP request headers, never in the URL. Forwarded headers are not part of the cache key, so userCacheKey, a value that is hard to guess, [keeps each user in a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry), and waitForSelector on an element that only exists when signed in doubles as a check that the session was accepted.'
+        note: 'The SDK sends headers as real HTTP request headers, never in the URL. Forwarded headers are not part of the cache key, so userCacheKey, which returns a value that is hard to guess, [keeps each user in a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry), and waitForSelector on an element that only exists when signed in doubles as a check that the session was accepted.'
       },
       {
         label: '2 · A bearer token for an authenticated API',
@@ -54,16 +54,16 @@ export const CONTENT = {
     headers: {
       'x-api-header-authorization': \`Bearer \${process.env.APP_TOKEN}\`
     },
-    cacheKey: tenantCacheKey
+    cacheKey: userCacheKey(tenantId)
   }
 )`,
-        note: 'For endpoints that answer with JSON, attr json parses the whole body and returns it with its original shape. prerender: false skips the browser because there is nothing to render, and tenantCacheKey, hard to guess like userCacheKey, scopes the cached response to the tenant that owns the token.'
+        note: 'For endpoints that answer with JSON, attr json parses the whole body and returns it with its original shape. prerender: false skips the browser because there is nothing to render, and a cacheKey that is hard to guess scopes the cached response to the tenant that owns the token.'
       },
       {
         label: '3 · The same request with curl',
         code: "curl -G https://pro.microlink.io \\\n  -d url=https://app.example.com/account \\\n  -d 'data.balance.selector=[data-testid=balance]' \\\n  -d data.balance.attr=text \\\n  -d meta=false \\\n  -d cacheKey=YOUR_RANDOM_VALUE \\\n  -H \"x-api-key: $MICROLINK_API_KEY\" \\\n  -H 'x-api-header-cookie: session=abc123'",
         language: 'bash',
-        note: 'x-api-key authenticates you against pro.microlink.io and the x-api-header-cookie value is what the target receives. The rules travel as data query parameters and the secret only as a header.'
+        note: 'x-api-key authenticates you against pro.microlink.io and the x-api-header-cookie value is what the target receives. The rules travel as data query parameters and the session only as a header. cacheKey is one of the query parameters, so keep the full request URL on your backend.'
       }
     ],
     params: [

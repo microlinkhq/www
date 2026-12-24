@@ -78,7 +78,7 @@ export const EXAMPLES = {
       snippet: sdkExample(`const markdown = await microlink.markdown(
   'https://x.com/some/article',
   {
-    cacheKey: userCacheKey,
+    cacheKey: userCacheKey(userId),
     headers: { 'x-api-header-cookie': 'auth_token=…' }
   }
 )`)
@@ -91,7 +91,7 @@ export const EXAMPLES = {
   'https://api.example.com/me',
   { name: { selector: '.name' } },
   {
-    cacheKey: userCacheKey,
+    cacheKey: userCacheKey(userId),
     headers: { 'x-api-header-authorization': 'Bearer …' }
   }
 )`)
@@ -129,7 +129,7 @@ export const EXAMPLES = {
   'https://protected.example.com/account',
   {
     proxy: { location: 'fr' },
-    cacheKey: userCacheKey,
+    cacheKey: userCacheKey(userId),
     headers: { 'x-api-header-cookie': 'session=…' }
   }
 )`)

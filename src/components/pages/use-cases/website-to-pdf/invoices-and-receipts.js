@@ -28,14 +28,14 @@ export const CONTENT = {
       {
         label: '1 · Print the authenticated invoice',
         sdk: `const { url } = await microlink.pdf('https://app.example.com/invoices/42', {
-  cacheKey: userCacheKey,
+  cacheKey: userCacheKey(userId),
   headers: {
     'x-api-header-cookie': \`session=\${process.env.SESSION_COOKIE}\`
   },
   styles: ['nav, aside, .actions { display: none !important }'],
   filename: 'invoice-42.pdf'
 })`,
-        note: 'The SDK sends the cookie as a real HTTP header, never in the URL. Microlink strips the x-api-header- prefix and forwards it, the CSS hides the app chrome, and url points to the hosted PDF. userCacheKey is a value that is hard to guess, one per customer, that [keeps each invoice in a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry).'
+        note: 'The SDK sends the cookie as a real HTTP header, never in the URL. Microlink strips the x-api-header- prefix and forwards it, the CSS hides the app chrome, and url points to the hosted PDF. userCacheKey returns a value that is hard to guess, one per customer, that [keeps each invoice in a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry).'
       },
       {
         label: '2 · Set paper format and margins',
@@ -44,7 +44,7 @@ export const CONTENT = {
   {
     format: 'A4',
     margin: { top: '12mm', bottom: '16mm', left: '10mm', right: '10mm' },
-    cacheKey: userCacheKey,
+    cacheKey: userCacheKey(userId),
     headers: {
       'x-api-header-cookie': \`session=\${process.env.SESSION_COOKIE}\`
     }
@@ -56,7 +56,7 @@ export const CONTENT = {
         label: '3 · The same request with curl',
         code: "curl -G https://pro.microlink.io \\\n  -d url=https://app.example.com/invoices/42 \\\n  -d pdf=true \\\n  -d meta=false \\\n  -d filename=invoice-42.pdf \\\n  -d cacheKey=YOUR_RANDOM_VALUE \\\n  -H 'x-api-key: $MICROLINK_API_KEY' \\\n  -H 'x-api-header-cookie: session=abc123'",
         language: 'bash',
-        note: 'Credentials stay in HTTP headers and the query string only carries public options. meta=false skips metadata extraction, the biggest speedup for PDF-only requests. Authenticated requests go to pro.microlink.io with your [API key](/docs/api/basics/authentication).'
+        note: 'Credentials stay in HTTP headers. cacheKey travels in the query string, so keep the full request URL on your backend. meta=false skips metadata extraction, the biggest speedup for PDF-only requests. Authenticated requests go to pro.microlink.io with your [API key](/docs/api/basics/authentication).'
       }
     ],
     params: [

@@ -52,7 +52,7 @@ Print an invoice from an authenticated dashboard, hiding the sidebar, and name t
 
 ```js
 const { url } = await microlink.pdf('https://app.example.com/invoices/42', {
-  cacheKey: userCacheKey,
+  cacheKey: userCacheKey(userId),
   headers: { 'x-api-header-cookie': `session=${sessionId}` },
   styles: ['nav, aside { display: none }'],
   filename: 'invoice-42.pdf'

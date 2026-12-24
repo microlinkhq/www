@@ -18,9 +18,9 @@ const STRING_SNIPPET = /code: "((?:\\.|[^"\\])*)"/g
 const MQL_CODE_SNIPPET = /mqlCode=\{\{([\s\S]*?)\}\}\s*\/>/g
 
 const FORWARDS_A_CREDENTIAL =
-  /x-api-header-(?:cookie|authorization)['"]?\s*:(?!\s*\\?['"`]?consent=)/i
+  /x-api-header-(?:cookie|authorization)['"]?\s*:(?!\s*\\?['"`]?consent=[^;'"`\\\n]*\\?['"`])/i
 const FORWARDS_A_CREDENTIAL_FROM_MQL_CODE =
-  /(?<![\w-])(?:x-api-header-)?(?:cookie|authorization)['"]?\s*:(?!\s*\\?['"`]?consent=)/i
+  /(?<![\w-])(?:x-api-header-)?(?:cookie|authorization)['"]?\s*:(?!\s*\\?['"`]?consent=[^;'"`\\\n]*\\?['"`])/i
 const MENTIONS_CREDENTIAL_FORWARDING =
   /x-api-header-(?:cookie|authorization|\*)/i
 
@@ -56,6 +56,8 @@ const WRONG_EVERYWHERE = [
   /leak a session into the next document/,
   /there is no session to leak/,
   /response is cached separately/,
+  /query string only carries public options/,
+  /cacheKey: (?:user|tenant)CacheKey(?!\()/,
   /such as an? user id/,
   /cacheKey with the user id/,
   /cacheKey(?:: \\?`|=)(?:user|tenant)-/
@@ -99,7 +101,9 @@ test.each([
   ],
   ['a.js', "sdk: `{ 'x-api-header-cookie': 'session=a' }`"],
   ['a.js', "sdkExample(`{ 'x-api-header-authorization': 'Bearer t' }`)"],
-  ['a.js', 'code: "curl -H \'x-api-header-cookie: session=a\'"']
+  ['a.js', 'code: "curl -H \'x-api-header-cookie: session=a\'"'],
+  ['a.md', "```bash\n-H 'x-api-header-cookie: consent=1; session=a'\n```"],
+  ['a.md', "<Editor mqlCode={{ headers: { cookie: 'consent=1; s=a' } }} />"]
 ])('finds the credential a %s snippet forwards: %s', (file, text) => {
   expect(credentialSnippetsIn(file, text)).toHaveLength(1)
 })

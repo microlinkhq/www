@@ -28,17 +28,17 @@ export const CONTENT = {
       {
         label: '1 · Forward a session cookie with the SDK',
         sdk: `const { url } = await microlink.screenshot('https://app.example.com/dashboard', {
-  cacheKey: userCacheKey,
+  cacheKey: userCacheKey(userId),
   headers: {
     'x-api-header-cookie': \`session=\${process.env.SESSION_COOKIE}\`
   }
 })`,
-        note: 'The SDK sends headers as real HTTP request headers. Microlink strips the x-api-header- prefix and forwards cookie to the target, so the dashboard renders as the session owner and you get back the hosted image URL. userCacheKey is a value that is hard to guess, one per user, that [keeps each user in a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry).'
+        note: 'The SDK sends headers as real HTTP request headers. Microlink strips the x-api-header- prefix and forwards cookie to the target, so the dashboard renders as the session owner and you get back the hosted image URL. userCacheKey returns a value that is hard to guess, one per user, that [keeps each user in a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry).'
       },
       {
         label: '2 · Or a bearer token',
         sdk: `const { url } = await microlink.screenshot('https://app.example.com/reports/42', {
-  cacheKey: userCacheKey,
+  cacheKey: userCacheKey(userId),
   headers: {
     'x-api-header-authorization': \`Bearer \${process.env.APP_TOKEN}\`
   },
