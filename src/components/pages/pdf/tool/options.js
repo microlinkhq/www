@@ -21,6 +21,8 @@ export const toSettings = options => ({
   margin: options.margin,
   width: options.width,
   height: options.height,
+  pageFrom: options.pageFrom,
+  pageTo: options.pageTo,
   adblock: options.adblock,
   cache: options.cache,
   waitForLoad: options.waitForLoad

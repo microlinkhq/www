@@ -328,6 +328,7 @@ export const mountInFakeDom = async (
         reactProps(node).onKeyDown({
           key,
           target: node,
+          currentTarget: node,
           preventDefault () {},
           ...event
         })

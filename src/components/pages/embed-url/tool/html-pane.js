@@ -1,12 +1,13 @@
 import { trackEvent } from 'helpers/gtag'
 import { colors, theme } from 'theme'
-import React, { useState, useCallback } from 'react'
+import React, { useCallback } from 'react'
 import { Clipboard, Check } from 'lucide-react'
 import styled from 'styled-components'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import Tooltip from 'components/patterns/Tooltip/Tooltip'
 import { useClipboard } from 'components/hook/use-clipboard'
+import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import { ToolSheet } from 'components/patterns/Tools/ToolSurface'
 
 import { HighlightedHtml } from './highlighted-html'
@@ -46,14 +47,16 @@ const InlineCodePre = styled.pre`
 
 export const HtmlPane = ({ html, provider }) => {
   const [ClipboardComponent, toClipboard] = useClipboard()
-  const [copied, setCopied] = useState(false)
+  const [copied, markCopied] = useCopiedFlag()
 
   const handleCopy = useCallback(() => {
     trackEvent('embed copy', { provider })
-    toClipboard({ copy: html, text: Tooltip.TEXT.COPIED('HTML') })
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }, [html, toClipboard, provider])
+    toClipboard({
+      copy: html,
+      text: Tooltip.TEXT.COPIED('HTML'),
+      onSettled: markCopied
+    })
+  }, [html, toClipboard, provider, markCopied])
 
   return (
     <ToolSheet css={{ width: '100%' }}>

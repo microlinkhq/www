@@ -8,8 +8,8 @@ export const useCopiedFlag = () => {
 
   useEffect(() => () => clearTimeout(timerRef.current), [])
 
-  const markCopied = () => {
-    setIsCopied(true)
+  const markCopied = (value = true) => {
+    setIsCopied(value)
     clearTimeout(timerRef.current)
     timerRef.current = setTimeout(() => setIsCopied(false), COPIED_FEEDBACK_MS)
   }

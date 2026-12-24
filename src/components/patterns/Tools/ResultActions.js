@@ -55,8 +55,11 @@ export const ResultActions = ({
 
   const copy = () => {
     onCopy?.()
-    toClipboard({ copy: fileUrl, text: Tooltip.TEXT.COPIED('URL') })
-    if (confirmsCopy) markCopied()
+    toClipboard({
+      copy: fileUrl,
+      text: Tooltip.TEXT.COPIED('URL'),
+      onSettled: confirmsCopy ? markCopied : undefined
+    })
   }
 
   return (

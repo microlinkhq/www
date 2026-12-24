@@ -20,7 +20,7 @@ export const PDF_BULK_CAPTURE = {
   zipName: 'microlink-pdfs.zip',
   initialOptions: { urlsText: '', ...DEFAULT_PDF_OPTIONS },
   assetKey: 'pdf',
-  getRequestOptions: options => getRequestOptions(options),
+  getRequestOptions,
   getAssets: getPdfAssets,
   toSettings,
   getFileName,

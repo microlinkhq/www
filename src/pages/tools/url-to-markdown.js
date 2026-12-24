@@ -1,3 +1,4 @@
+import { onCardKey } from 'helpers/on-card-key'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { trackEvent } from 'helpers/gtag'
 import {
@@ -50,6 +51,7 @@ import {
   buildSdkQuery
 } from 'components/patterns/NerdStats/NerdStats'
 import { useClipboard } from 'components/hook/use-clipboard'
+import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import { useLocalStorage } from 'components/hook/use-local-storage'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { normalizeApiError } from 'helpers/api-error'
@@ -767,18 +769,16 @@ const MarkdownHistory = ({
 }) => {
   const scrollRef = useRef(null)
   const prevFirstIdRef = useRef(null)
-  const [copiedId, setCopiedId] = useState(null)
+  const [copiedId, markCopied] = useCopiedFlag()
   const [downloadedId, setDownloadedId] = useState(null)
 
   const handleCopy = useCallback(
     (e, entry) => {
       e.stopPropagation()
       if (disabled) return
-      onCopy(entry)
-      setCopiedId(entry.id)
-      setTimeout(() => setCopiedId(null), 1500)
+      onCopy(entry, isWritten => markCopied(isWritten && entry.id))
     },
-    [disabled, onCopy]
+    [disabled, onCopy, markCopied]
   )
 
   const handleDownload = useCallback(
@@ -835,12 +835,7 @@ const MarkdownHistory = ({
             tabIndex={disabled ? -1 : 0}
             aria-label={`Load markdown of ${entry.settings.url}`}
             onClick={() => !disabled && onSelect(entry)}
-            onKeyDown={e => {
-              if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
-                e.preventDefault()
-                onSelect(entry)
-              }
-            }}
+            onKeyDown={disabled ? undefined : onCardKey(() => onSelect(entry))}
             style={
               disabled ? { opacity: 0.5, cursor: 'not-allowed' } : undefined
             }
@@ -913,7 +908,7 @@ const MarkdownPreviewDisplay = ({
   saveState
 }) => {
   const [ClipboardComponent, toClipboard] = useClipboard()
-  const [copied, setCopied] = useState(false)
+  const [copied, markCopied] = useCopiedFlag()
   const [downloaded, setDownloaded] = useState(false)
 
   const currentMarkdown = isEditing ? editedMarkdown : markdown
@@ -935,12 +930,11 @@ const MarkdownPreviewDisplay = ({
     ensureSavedThen(text => {
       toClipboard({
         copy: text || '',
-        text: Tooltip.TEXT.COPIED('Markdown')
+        text: Tooltip.TEXT.COPIED('Markdown'),
+        onSettled: markCopied
       })
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1500)
     })
-  }, [ensureSavedThen, toClipboard])
+  }, [ensureSavedThen, toClipboard, markCopied])
 
   const handleDownload = useCallback(() => {
     trackEvent('markdown download')
@@ -1296,10 +1290,11 @@ const MarkdownTool = () => {
   const [HistoryClipboard, historyToClipboard] = useClipboard()
 
   const handleHistoryCopy = useCallback(
-    entry => {
+    (entry, onSettled) => {
       historyToClipboard({
         copy: entry.markdown || '',
-        text: Tooltip.TEXT.COPIED('Markdown')
+        text: Tooltip.TEXT.COPIED('Markdown'),
+        onSettled
       })
     },
     [historyToClipboard]

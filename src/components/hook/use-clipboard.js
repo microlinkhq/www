@@ -1,35 +1,30 @@
 import Notification from 'components/elements/Notification/Notification'
+import { copyText } from 'helpers/copy-text'
 import React, { useState, useCallback, useEffect, useRef } from 'react'
+
+const TOAST_MS = 1500
 
 export const useClipboard = () => {
   const [isCopied, setIsCopied] = useState(false)
   const [text, setText] = useState('')
   const timerRef = useRef(null)
+  const latestRef = useRef(0)
 
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current)
-    }
-  }, [])
+  useEffect(() => () => clearTimeout(timerRef.current), [])
 
-  const toClipboard = useCallback(({ copy, text }) => {
-    if (typeof navigator === 'undefined' || !navigator.clipboard) {
-      console.warn("[hook/use-clipboard]: 'navigator.clipboard' is undefined")
-      return false
-    }
-
-    if (timerRef.current) clearTimeout(timerRef.current)
-
+  const toClipboard = useCallback(async ({ copy, text, onSettled }) => {
+    const attempt = ++latestRef.current
     setIsCopied(false)
+    const copied = await copyText(copy)
+    if (attempt !== latestRef.current) return
+
+    onSettled?.(copied)
+    if (!copied) return
+
+    clearTimeout(timerRef.current)
     setText(text)
-
-    queueMicrotask(() => {
-      navigator.clipboard.writeText(copy)
-      setIsCopied(true)
-      timerRef.current = setTimeout(() => setIsCopied(false), 1500)
-    })
-
-    return true
+    setIsCopied(true)
+    timerRef.current = setTimeout(() => setIsCopied(false), TOAST_MS)
   }, [])
 
   const ClipboardComponent = useCallback(() => {

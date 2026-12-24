@@ -238,20 +238,24 @@ describe('sitemap hero', () => {
     expect(requested()).toEqual(['https://vercel.com', 'https://vercel.com'])
   })
 
-  test('going back loads the url and leaves the query as it was', async () => {
+  test('going back loads the url and syncs the query without navigating', async () => {
     await mount()
     await submit('example.com')
     globalThis.__query.set.mockClear()
     await goBackTo('?url=example.org')
     expect(value()).toBe('example.org')
     expect(requested()).toEqual(['https://example.com', 'https://example.org'])
-    expect(globalThis.__query.set).not.toHaveBeenCalled()
+    expect(globalThis.__query.set.mock.calls).toEqual([
+      [{ url: 'example.org' }, { replace: true, navigate: false }]
+    ])
+    expect(globalThis.__query.value).toEqual({ url: 'example.org' })
   })
 
   test('going back to the empty page clears it and drops a pending request', async () => {
     await mount()
     await submit('example.com')
     await goBackTo('')
+    expect(globalThis.__query.value).toEqual({})
     expect(value()).toBe('')
     expect(isLoading()).toBe(false)
     await settle(0, 'resolve', FOUND)
@@ -265,7 +269,7 @@ describe('sitemap hero', () => {
     await goBackTo('?url=nope')
     expect(page.text()).toContain(INVALID_INPUT)
     expect(page.text()).toContain('Listed')
-    expect(value()).toBe('example.com')
+    expect(value()).toBe('nope')
   })
 
   test('blur after a submit is ignored once, then clears the error of the submitted site', async () => {
@@ -280,7 +284,7 @@ describe('sitemap hero', () => {
     expect(page.text()).not.toContain(INVALID_INPUT)
   })
 
-  test('escape restores the submitted site and leaves the error', async () => {
+  test('escape restores the submitted site and clears the error', async () => {
     await mount()
     await submit('example.com')
     await submit('nope')
@@ -288,7 +292,6 @@ describe('sitemap hero', () => {
     const target = await pressEscape()
     expect(value()).toBe('example.com')
     expect(target.blur).toHaveBeenCalledOnce()
-    await blur('example.com')
-    expect(page.text()).toContain(INVALID_INPUT)
+    expect(page.text()).not.toContain(INVALID_INPUT)
   })
 })
