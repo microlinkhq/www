@@ -68,6 +68,11 @@ describe('the embed helper the iframe guide publishes', () => {
     expect(frame.src).toBe(PLAYER)
   })
 
+  test('skips an iframe that has no source', () => {
+    const frame = frameFor(`<iframe></iframe><iframe src="${PLAYER}"></iframe>`)
+    expect(frame.src).toBe(PLAYER)
+  })
+
   test('keeps the size the provider gives a player', () => {
     const frame = frameFor(
       `<iframe src="${PLAYER}" width="200" height="113"></iframe>`
@@ -78,7 +83,11 @@ describe('the embed helper the iframe guide publishes', () => {
 
   test.each([
     ['a widget', WIDGET],
-    ['a player with no size', `<iframe src="${PLAYER}"></iframe>`]
+    ['a player with no size', `<iframe src="${PLAYER}"></iframe>`],
+    [
+      'an iframe it does not load as a player',
+      '<iframe src="http://example.com" width="200" height="113"></iframe>'
+    ]
   ])('gives %s the default size', (_, html) => {
     const frame = frameFor(html)
     expect([frame.width, frame.height]).toEqual(['100%', '480'])
