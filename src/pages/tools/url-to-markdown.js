@@ -932,11 +932,12 @@ const MarkdownPreviewDisplay = ({
 
   const handleCopy = useCallback(() => {
     trackEvent('markdown copy')
-    ensureSavedThen(text => {
-      toClipboard({
+    ensureSavedThen(async text => {
+      const isWritten = await toClipboard({
         copy: text || '',
         text: Tooltip.TEXT.COPIED('Markdown')
       })
+      if (!isWritten) return
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
     })

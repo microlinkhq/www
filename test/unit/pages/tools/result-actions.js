@@ -149,7 +149,10 @@ describe.each(TOOLS)('$name result actions', tool => {
     storage.setItem('pdf-history/bulk', JSON.stringify([SAVED_ENTRY]))
     vi.spyOn(URL, 'createObjectURL').mockReturnValue(BLOB_URL)
     vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {})
-    vi.stubGlobal('__copy', vi.fn())
+    vi.stubGlobal(
+      '__copy',
+      vi.fn(async () => true)
+    )
     vi.stubGlobal('__trackEvent', vi.fn())
     vi.stubGlobal(
       'fetch',
@@ -207,6 +210,15 @@ describe.each(TOOLS)('$name result actions', tool => {
     expect(globalThis.__trackEvent.mock.calls).toEqual(tool.events.slice(1))
     expect(Boolean(action('Copied'))).toBe(tool.confirmsCopy)
     await page.wait(FEEDBACK_MS)
+    expect(action('Copy URL')).toBeDefined()
+  })
+
+  test('confirms nothing when the browser refuses the copy', async () => {
+    globalThis.__copy.mockResolvedValue(false)
+    await show()
+    await page.click(action('Copy URL'))
+    expect(globalThis.__copy).toHaveBeenCalledOnce()
+    expect(action('Copied')).toBeUndefined()
     expect(action('Copy URL')).toBeDefined()
   })
 

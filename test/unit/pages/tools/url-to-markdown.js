@@ -49,4 +49,22 @@ describe('URL to markdown tool', () => {
     await page.click(page.button('Convert'))
     expect(resultPanes()).toEqual([MARKDOWN])
   })
+
+  test.each([
+    ['confirms a copy', async () => {}, true],
+    [
+      'confirms nothing when the browser refuses the copy',
+      async () => {
+        throw new Error('denied')
+      },
+      false
+    ]
+  ])('%s', async (_, writeText, confirms) => {
+    vi.stubGlobal('navigator', { clipboard: { writeText } })
+    page = await mountToolPage(MarkdownPage)
+    await page.type(page.byId('md-url'), 'https://example.com')
+    await page.click(page.button('Convert'))
+    await page.click(page.button('Copy'))
+    expect(Boolean(page.button('Copied'))).toBe(confirms)
+  })
 })
