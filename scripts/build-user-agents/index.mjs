@@ -129,16 +129,9 @@ const buildAI = async () => {
       }
     })
 
-  ;(await SOURCES.crawlerAgents().then(({ ai }) => ai))
-    .map(extractBotName)
-    .filter(isValidCrawler)
-    .forEach(ai => {
-      if (!result.includes(ai)) {
-        result.push(ai)
-      }
-    })
+  const taggedAI = await SOURCES.crawlerAgents().then(({ ai }) => ai)
 
-  return result.sort(sortAlphabetically)
+  return result.concat(taggedAI.map(extractBotName).filter(isValidCrawler))
 }
 
 const AI_AGENT_MARKERS = [
@@ -156,10 +149,8 @@ const AI_AGENT_MARKERS = [
   'perplexity'
 ]
 
-const isAIAgent = name => {
-  const lowercased = name.toLowerCase()
-  return AI_AGENT_MARKERS.some(marker => lowercased.includes(marker))
-}
+const isAIAgent = name =>
+  AI_AGENT_MARKERS.some(marker => name.includes(marker))
 
 const separateAIAgents = ({ ai, crawler }) => ({
   ai: [...new Set([...ai, ...crawler.filter(isAIAgent)])].sort(

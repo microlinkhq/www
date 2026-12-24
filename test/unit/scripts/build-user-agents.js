@@ -103,7 +103,10 @@ describe('buildUserAgents', () => {
           'The Knowledge AI'
         ]
       },
-      { tags: ['ai-crawler'], instances: ['TaggedTrainer/1.0', '2tagged/1.0'] },
+      {
+        tags: ['ai-crawler'],
+        instances: ['TaggedTrainer/1.0', 'TaggedTrainer/2.0', '2tagged/1.0']
+      },
       { tags: ['seo'], instances: ['SeoCrawler/1.0'] }
     ]
     vi.stubGlobal('fetch', async url => ({
@@ -121,6 +124,7 @@ describe('buildUserAgents', () => {
       expect.arrayContaining(['examplecrawler', 'seocrawler'])
     )
     for (const agent of agents) expect(crawler).not.toContain(agent)
+    expect(ai).toEqual([...new Set(ai)])
     expect(ai).not.toContain('2tagged')
     expect([...ai, ...crawler]).not.toContain('the')
   })
