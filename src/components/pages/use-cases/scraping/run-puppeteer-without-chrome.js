@@ -108,7 +108,7 @@ export const CONTENT = {
       {
         kicker: 'Clean every time',
         title: 'A fresh, isolated browser context per call.',
-        body: 'Each request gets its own incognito browser context that is destroyed when the response is sent. No cookies or storage carry over between runs, so one job can never see another job’s state.',
+        body: 'Each request gets its own incognito browser context that is destroyed when the response is sent. No cookies or storage carry over between runs, so one job can never see another job’s browser state.',
         note: `When not to: private and loopback targets such as localhost are refused with EFORBIDDENURL, so this is not a way to test a dev server, and flows that need state across many requests or more than ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds belong on a browser you run. See [request isolation](/features/isolation).`
       }
     ]
