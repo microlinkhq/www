@@ -155,6 +155,30 @@ describe('the slider', () => {
     }
   )
 
+  test.each([
+    [undefined, 0, 'Hobby', 5],
+    [undefined, 1, 'Plus', 10],
+    [undefined, 2, 'Pro', 25],
+    [undefined, 3, 'Growth', 50],
+    [undefined, 4, 'Scale', 100],
+    ['IN', 0, 'Starter', 5],
+    ['IN', 5, 'Scale', 100]
+  ])(
+    'for region %s, stop %i (%s) runs %i requests at a time',
+    async (region, stop, name, concurrency) => {
+      const page = await mountPlans('USD', region)
+      const [slider] = page.all(node => node.attributes.type === 'range')
+
+      await page.type(slider, String(stop))
+
+      expect(page.text()).toContain(`Get ${name}`)
+      expect(page.text().match(/\d+ requests at a time/g)).toEqual([
+        `${concurrency} requests at a time`
+      ])
+      await page.unmount()
+    }
+  )
+
   test('keeps the plan a visitor picked when India is detected late', async () => {
     const page = await mountPlans('USD')
     const [slider] = page.all(node => node.attributes.type === 'range')
@@ -271,7 +295,7 @@ test('the paid card lists what every plan on the slider includes', () => {
     `A monthly volume, no ${FREE_PLAN_REQUESTS_PER_DAY} a day cap`
   )
   expect(text).toContain(
-    `Unlimited concurrency, not ${FREE_PLAN_CONCURRENT_REQUESTS}`
+    `5 requests at a time, not ${FREE_PLAN_CONCURRENT_REQUESTS}`
   )
   expect(text).toContain('90 second requests, not 30')
   expect(text).toMatch(/60 second functions ?, not 10/)

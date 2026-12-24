@@ -5,9 +5,10 @@ export const UPTIME_SLA = '99.9'
 
 const THOUSAND = 1000
 
-const createPlan = ({ id, name, reqsPerMonthTotal, price }) => ({
+const createPlan = ({ id, name, reqsPerMonthTotal, price, concurrency }) => ({
   id,
   name,
+  concurrency,
   reqsPerMonth: formatNumber(reqsPerMonthTotal),
   reqsPerMonthTotal,
   reqsPerMonthPretty: `${formatNumber(reqsPerMonthTotal / THOUSAND)}K`,
@@ -15,11 +16,41 @@ const createPlan = ({ id, name, reqsPerMonthTotal, price }) => ({
 })
 
 export const PLANS = [
-  { id: 'hobby', name: 'Hobby', reqsPerMonthTotal: 2000, price: 19 },
-  { id: 'plus', name: 'Plus', reqsPerMonthTotal: 10000, price: 59 },
-  { id: 'pro', name: 'Pro', reqsPerMonthTotal: 25000, price: 99 },
-  { id: 'growth', name: 'Growth', reqsPerMonthTotal: 300000, price: 399 },
-  { id: 'scale', name: 'Scale', reqsPerMonthTotal: 750000, price: 749 }
+  {
+    id: 'hobby',
+    name: 'Hobby',
+    reqsPerMonthTotal: 2000,
+    price: 19,
+    concurrency: 5
+  },
+  {
+    id: 'plus',
+    name: 'Plus',
+    reqsPerMonthTotal: 10000,
+    price: 59,
+    concurrency: 10
+  },
+  {
+    id: 'pro',
+    name: 'Pro',
+    reqsPerMonthTotal: 25000,
+    price: 99,
+    concurrency: 25
+  },
+  {
+    id: 'growth',
+    name: 'Growth',
+    reqsPerMonthTotal: 300000,
+    price: 399,
+    concurrency: 50
+  },
+  {
+    id: 'scale',
+    name: 'Scale',
+    reqsPerMonthTotal: 750000,
+    price: 749,
+    concurrency: 100
+  }
 ].map(createPlan)
 
 export const DEFAULT_PLAN = PLANS[0]
@@ -30,8 +61,13 @@ export const INDIA_PLAN = createPlan({
   id: 'india-1k',
   name: 'Starter',
   reqsPerMonthTotal: 1000,
-  price: 4
+  price: 4,
+  concurrency: 5
 })
+
+export const ENTRY_CONCURRENCY = DEFAULT_PLAN.concurrency
+export const PAID_CONCURRENCY_SPAN = `${DEFAULT_PLAN.concurrency} to ${TOP_PLAN.concurrency}`
+export const PAID_CONCURRENCY = `from ${DEFAULT_PLAN.concurrency} requests at a time on ${DEFAULT_PLAN.name} to ${TOP_PLAN.concurrency} on ${TOP_PLAN.name}`
 
 export const entryPlanFor = region =>
   region === INDIA_REGION ? INDIA_PLAN : DEFAULT_PLAN
