@@ -44,7 +44,7 @@ Paid plans have no per-minute rate limit. Each API key runs a number of requests
 | {PLANS[3].name} | {PLANS[3].reqsPerMonth} | {PLANS[3].concurrency} |
 | {PLANS[4].name} | {PLANS[4].reqsPerMonth} | {PLANS[4].concurrency} |
 
-Any other paid plan gets the limit that matches its monthly volume.
+Enterprise limits are custom. Any other paid plan gets the limit that matches its monthly volume.
 
 A [detached](/docs/api/parameters/detach) request counts twice: the first request and the repeat that answers with the result. The repeats in between are answered at the edge and do not count. Its background run does not count, and does not take one of your concurrent requests.
 

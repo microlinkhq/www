@@ -1337,7 +1337,7 @@
             }
           },
           "429": {
-            "description": "The daily or monthly rate limit has been reached. Code: ERATE.",
+            "description": "The daily or monthly quota is spent (ERATE), or too many requests are in flight (ECONCURRENCY: wait the Retry-After seconds and retry).",
             "content": {
               "application/json": {
                 "schema": {

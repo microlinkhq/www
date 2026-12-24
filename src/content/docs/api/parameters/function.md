@@ -195,7 +195,7 @@ The function parameter needs an API key. The free plan and the paid plans run it
 | Timeout           | {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds                                     | {PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds   |
 | Memory            | 64 MB                                          | 128 MB       |
 | Code size         | {FREE_PLAN_FUNCTION_CODE_SIZE} bytes                                     | Unlimited    |
-| Concurrency       | {FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests | {PAID_CONCURRENCY_SPAN}, by plan |
+| Concurrency       | {FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests | {PAID_CONCURRENCY_SPAN} by plan, custom on Enterprise |
 | Outgoing requests | Same-origin only                               | Unrestricted |
 
 When a resource limit is exceeded, the function returns `isFulfilled: false` with a descriptive error instead of failing the entire request:

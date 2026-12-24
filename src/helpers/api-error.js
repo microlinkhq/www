@@ -49,7 +49,10 @@ export const normalizeApiError = (json, res) => ({
 })
 
 normalizeApiError.fromMql = (err, fallbackMessage) => ({
-  code: err.statusCode === 429 ? 'ERATE' : err.code || undefined,
+  code:
+    err.statusCode === 429 && err.code !== 'ECONCURRENCY'
+      ? 'ERATE'
+      : err.code || undefined,
   message:
     err.description ||
     err.message ||

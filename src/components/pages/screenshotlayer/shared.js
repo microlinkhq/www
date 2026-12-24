@@ -206,7 +206,7 @@ export const PRICE_COMPARISON = {
   title: (
     <AlternativePricingTitle
       lead='Screenshotlayer costs less.'
-      highlight={'Microlink has no rate\u00a0cap.'}
+      highlight={'Microlink has no per\u2011minute\u00a0cap.'}
     />
   ),
   caption: `Microlink\u00a0${PLAN.name} bills requests: ${MICROLINK_VOLUME_LABEL} for ${MICROLINK_PRICE_LABEL}\u00a0per\u00a0month. Screenshotlayer\u00a0Professional bills snapshots: ${COMPETITOR_VOLUME_LABEL} for ${COMPETITOR_PRICE_LABEL}\u00a0per\u00a0month.`,

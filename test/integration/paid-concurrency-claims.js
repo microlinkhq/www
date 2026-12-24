@@ -14,12 +14,13 @@ const UNCAPPED_CLAIMS = {
   'the quota as the only limit':
     /\bas many (?:parallel )?(?:screenshot )?requests as (?:your|the)(?: monthly)? quota|\bonly (?:limit|ceiling|bound)\b[^.'`]{0,30}\bquota\b|\bquota is (?:your|the) only\b|\b(?:limited|capped|bounded) (?:only )?by (?:your |the |the monthly )?quota\b/i,
   'a rate limit claim that does not name its window':
-    /\b(?:no|without(?: a)?) rate[ -]limit|\bnever rate-limited\b|\bno paid plan has a rate limit\b/i
+    /\b(?:no|without(?: a)?) rate[ -](?:limit|cap\b)|\bnever rate-limited\b|\bno paid plan has a rate limit\b/i
 }
 
-const toPlainText = source =>
+const stripTags = source => source.replace(/<\/?[A-Za-z][^>]*>/g, '')
+
+const collapseSpaces = source =>
   source
-    .replace(/<\/?[A-Za-z][^>]*>/g, '')
     .replace(/\{' '\}/g, ' ')
     .replace(/&nbsp;|\\u00a0/g, ' ')
     .replace(/\s+/g, ' ')
@@ -30,10 +31,12 @@ const sourceFiles = fs
     file => SOURCE_SUFFIX.test(file) && !DATED_OR_GENERATED.includes(file)
   )
 
-const claimsIn = text =>
-  Object.entries(UNCAPPED_CLAIMS)
-    .filter(([, pattern]) => pattern.test(text))
+const claimsIn = source => {
+  const texts = [source, stripTags(source)].map(collapseSpaces)
+  return Object.entries(UNCAPPED_CLAIMS)
+    .filter(([, pattern]) => texts.some(text => pattern.test(text)))
     .map(([claim]) => claim)
+}
 
 describe('paid plans cap concurrent requests', () => {
   test.each([
@@ -71,9 +74,11 @@ describe('paid plans cap concurrent requests', () => {
     "no{' '}rate limit",
     'no&nbsp;rate limit',
     'no\\u00a0rate limit',
-    'no\n        rate limit'
+    'no\n        rate limit',
+    'Microlink has no rate\\u00a0cap.',
+    "<Title highlight='Unlimited concurrency' />"
   ])('the guard catches "%s"', claim => {
-    expect(claimsIn(toPlainText(claim))).not.toEqual([])
+    expect(claimsIn(claim)).not.toEqual([])
   })
 
   test('the guard allows a named window', () => {
@@ -82,7 +87,7 @@ describe('paid plans cap concurrent requests', () => {
 
   test('no page claims paid plans are uncapped', () => {
     const offenders = sourceFiles.flatMap(file =>
-      claimsIn(toPlainText(fs.readFileSync(path.join(SRC, file), 'utf8'))).map(
+      claimsIn(fs.readFileSync(path.join(SRC, file), 'utf8')).map(
         claim => `${file}: ${claim}`
       )
     )
