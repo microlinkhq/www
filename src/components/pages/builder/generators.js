@@ -23,6 +23,15 @@ import { resolveStyle } from 'helpers/link-card'
 
 /* ─── Runtime card renderer (shipped verbatim into every snippet) ───────── */
 
+const LOGO_FALLBACK_RUNTIME = `function encodeForJsString (url) {
+  return url.replace(/['\\\\\\r\\n]/g, function (char) {
+    return '%' + ('0' + char.charCodeAt(0).toString(16).toUpperCase()).slice(-2)
+  })
+}
+function logoFallbackAttr (logoUrl) {
+  return logoUrl ? 'onerror="this.onerror=null;this.src=\\'' + encodeForJsString(logoUrl) + '\\';this.style.objectFit=\\'contain\\';this.style.padding=\\'15%\\'" ' : ''
+}`
+
 export const RUNTIME_RENDERER = `function escA (v) {
   return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
@@ -47,9 +56,7 @@ function fmtDate (v) {
 function fallbackBg (data) {
   return (data.image && data.image.palette && data.image.palette[0]) || 'rgba(0,0,0,0.05)'
 }
-function logoFallbackAttr (logoUrl) {
-  return logoUrl ? 'onerror="this.onerror=null;this.src=\\'' + logoUrl.replace(/'/g, '&#39;') + '\\';this.style.objectFit=\\'contain\\';this.style.padding=\\'15%\\'" ' : ''
-}
+${LOGO_FALLBACK_RUNTIME}
 function buildMeta (data, s) {
   var pieces = []
   if (s.elements.siteIcon && data.logo && data.logo.url) {
@@ -178,9 +185,7 @@ function fmtDate (v) {
 function fallbackBg (data) {
   return (data.image && data.image.palette && data.image.palette[0]) || 'rgba(0,0,0,0.05)'
 }
-function logoFallbackAttr (logoUrl) {
-  return logoUrl ? 'onerror="this.onerror=null;this.src=\\'' + logoUrl.replace(/'/g, '&#39;') + '\\';this.style.objectFit=\\'contain\\';this.style.padding=\\'15%\\'" ' : ''
-}
+${LOGO_FALLBACK_RUNTIME}
 function buildMeta (data, s) {
   var pieces = []
   if (s.elements.siteIcon && data.logo && data.logo.url) {

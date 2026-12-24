@@ -103,17 +103,14 @@ const DeclineButton = styled('button')`
     fontFamily: 'sans',
     fontSize: 1,
     fontWeight: 'bold',
-    color: 'black60',
+    color: 'black',
     bg: 'transparent',
     border: 0,
     borderRadius: 2,
     px: 3,
     py: '12px',
     minHeight: touchTargets.minHeight,
-    cursor: 'pointer',
-    _hover: {
-      color: 'black'
-    }
+    cursor: 'pointer'
   })}
 
   &:focus-visible {

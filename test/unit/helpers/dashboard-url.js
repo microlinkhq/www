@@ -410,6 +410,10 @@ describe('dashboard-url', () => {
   })
 
   describe('dashboardUrl', () => {
+    it('needs no options', () => {
+      expect(dashboardUrl('/login')).toBe(`${LOGIN}?from=/`)
+    })
+
     it('only adds from when nothing else is known', () => {
       expect(dashboardUrl('/login', { pathname: undefined })).toBe(
         `${LOGIN}?from=/`
@@ -437,6 +441,71 @@ describe('dashboard-url', () => {
         cta: 'docs:custom',
         from: '/pdf'
       })
+    })
+  })
+
+  describe('signup_page', () => {
+    const signupPageOf = url => query(url).signup_page
+
+    it.each([
+      ['/signup', signupUrl({ signupPage: '/tools/sitemap' })],
+      ['/login', loginUrl({ signupPage: '/tools/sitemap' })],
+      [
+        'a destination with its own query and fragment',
+        dashboardUrl('/signup?plan=pro#x', { signupPage: '/tools/sitemap' })
+      ],
+      [
+        'a destination with a trailing slash',
+        dashboardUrl('/signup/', { signupPage: '/tools/sitemap' })
+      ]
+    ])('is sent to %s', (_, url) => {
+      expect(signupPageOf(url)).toBe('/tools/sitemap')
+    })
+
+    it('keeps the one the destination already names', () => {
+      const url = dashboardUrl('/signup?signup_page=/pricing', {
+        signupPage: '/pdf'
+      })
+      expect(new URL(url).searchParams.getAll('signup_page')).toEqual([
+        '/pricing'
+      ])
+    })
+
+    it('is the current page, while from stays the first page of the visit', () => {
+      expect(
+        query(
+          loginUrl({
+            pathname: '/tools/sitemap',
+            signupPage: '/tools/sitemap',
+            attribution: { landing: '/pricing' }
+          })
+        )
+      ).toEqual({ from: '/pricing', signup_page: '/tools/sitemap' })
+    })
+
+    it('has no query, fragment or trailing slash, in at most 200 characters', () => {
+      expect(signupPageOf(signupUrl({ signupPage: '/pdf/?a=1#b' }))).toBe(
+        '/pdf'
+      )
+      expect(
+        signupPageOf(signupUrl({ signupPage: `/${'x'.repeat(500)}` }))
+      ).toHaveLength(200)
+    })
+
+    it.each([
+      '/',
+      '/playground',
+      '/settings',
+      '/billing?plan=pro',
+      '/plans/create'
+    ])('is not sent to %s', dashboardPath => {
+      expect(dashboardUrl(dashboardPath, { signupPage: '/pdf' })).not.toContain(
+        'signup_page'
+      )
+    })
+
+    it('is left out until the page is known', () => {
+      expect(signupUrl({ pathname: '/pdf' })).not.toContain('signup_page')
     })
   })
 

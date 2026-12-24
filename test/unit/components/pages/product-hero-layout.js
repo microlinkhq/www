@@ -15,7 +15,6 @@ import { headingsOf } from '../../../utils/headings'
 import { renderMarkup } from '../../../utils/render-markup'
 import { stylesIn } from '../../../utils/style-of'
 import { STORY_LAYOUT } from '../../../../src/components/patterns/ProductStory/shared'
-import theme from '../../../../src/theme'
 
 vi.mock('components/elements/Box', async () => {
   const { styleOf } = await import('../../../utils/style-of')
@@ -74,7 +73,7 @@ describe('product hero layout', () => {
     ['metadata', MetadataHero],
     ['pdf', PdfHero]
   ])('a long URL cannot widen the column of the %s hero', (_, Hero) => {
-    expect(demoColumnOf(Hero)).toContain(`"minWidth":"${theme.sizes[0]}"`)
+    expect(demoColumnOf(Hero)).toContain('"minWidth":"0px"')
   })
 
   test('the screenshot column keeps the default minimum width', () => {

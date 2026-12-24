@@ -9,9 +9,17 @@ import {
 } from '@techstack/styled-system'
 
 import styled from 'styled-components'
+import { withStyleFixes } from 'theme'
 
-const Box = styled('div')(
-  compose(border, color, layout, position, space, variant({ key: 'button' }))
+const boxStyles = compose(
+  border,
+  color,
+  layout,
+  position,
+  space,
+  variant({ key: 'button' })
 )
+
+const Box = styled('div')(props => boxStyles(withStyleFixes(props)))
 
 export default Box

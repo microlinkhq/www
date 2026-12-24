@@ -7,7 +7,9 @@
     "overrides": [
       {
         "files": [
-          "test/unit/components/pages/editor/examples.js"
+          "test/unit/components/pages/editor/examples.js",
+          "test/unit/components/pages/builder/generators.js",
+          "test/unit/components/patterns/ProviderEmbed/index.js"
         ],
         "rules": [
           "react-doctor/no-eval"
@@ -72,7 +74,6 @@
           "src/components/pages/builder/Builder.js",
           "src/components/pages/builder/generators.js",
           "src/components/pages/embed-url/tool/preview-pane.js",
-          "src/components/pages/embed/InteractiveExample.js",
           "src/components/pages/home/hero/composer.js",
           "src/html.js"
         ],

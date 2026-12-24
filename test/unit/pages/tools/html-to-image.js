@@ -10,7 +10,7 @@ import {
   SIZE_PRESETS
 } from '../../../../src/components/pages/html-to-image/shared'
 import { TEMPLATES } from '../../../../src/components/pages/html-to-image/templates'
-import { decodeEntities } from '../../../../src/helpers/og-card-metadata'
+import { decodeEntities } from '../../../../src/helpers/decode-entities'
 import { fullTitle } from '../../../../src/helpers/full-title'
 import { renderMarkup } from '../../../utils/render-markup'
 

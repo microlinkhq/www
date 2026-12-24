@@ -177,7 +177,7 @@ export const COMPARISON = {
       the invoice, what arrives with the HTML, and what is on without asking.
       Every ScraperAPI row is taken from their{' '}
       <Link href='https://docs.scraperapi.com/'>documentation</Link> and{' '}
-      <Link href={SCRAPERAPI_PRICING}>pricing page</Link>, the last three
+      <Link href={SCRAPERAPI_PRICING}>pricing page</Link>, the last two
       included, where ScraperAPI has capabilities Microlink does not.
     </>
   ),
@@ -289,9 +289,10 @@ export const COMPARISON = {
     },
     {
       feature: 'Asynchronous jobs',
-      microlink: false,
+      href: '/docs/api/parameters/detach',
+      microlink: true,
       scraperapi: true,
-      note: 'ScraperAPI takes up to 50,000 URLs per batch job and retries for up to 24 hours, returning results from a status URL or a webhook. Microlink is synchronous.'
+      note: 'ScraperAPI takes up to 50,000 URLs per batch job and retries for up to 24 hours, returning results from a status URL or a webhook. Microlink runs one URL per job and returns the result to a repeated request or a webhook.'
     },
     {
       feature: 'Sticky sessions',
@@ -319,9 +320,9 @@ export const HONESTY = {
     'A comparison page that only flatters the vendor writing it is worth nothing. Five cases where the answer is ScraperAPI.',
   items: [
     {
-      title: 'Jobs that run without you',
+      title: 'Batches of up to 50,000 URLs',
       description:
-        'The Async API takes up to 50,000 URLs in one batch, keeps retrying each page for up to 24 hours, and delivers results through a status URL or a webhook. Microlink is synchronous: you hold the connection, and the retrying and the queue are yours to build.'
+        'The Async API takes up to 50,000 URLs in one batch, keeps retrying each page for up to 24 hours, and delivers results through a status URL or a webhook. Microlink runs one URL per background job and tries it up to 3 times, so the URL list and any longer retrying are yours to build.'
     },
     {
       title: 'Parsers somebody else maintains',
@@ -460,17 +461,19 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What happens to a request that fails?',
-    text: 'Microlink retries internal browser errors with exponential backoff, twice by default, inside the same call. There is no job queue: a page that keeps failing comes back as an error for your code to handle. ScraperAPI bills successful responses, 200 and 404 included, plus any request the client cancels before 70 seconds, and its Async API keeps retrying a job in the background for up to 24 hours.',
+    text: 'Microlink retries internal browser errors with exponential backoff, twice by default, inside the same call. With detach, the request runs in the background and is tried up to 3 times. A page that keeps failing comes back as an error for your code to handle. ScraperAPI bills successful responses, 200 and 404 included, plus any request the client cancels before 70 seconds, and its Async API keeps retrying a job in the background for up to 24 hours.',
     answer: (
       <div>
         Microlink retries internal browser errors with exponential backoff,{' '}
         <Link href='/docs/api/parameters/retry'>twice by default</Link>, inside
-        the same call. There is no job queue: a page that keeps failing comes
-        back as an <Link href='/docs/api/basics/error-codes'>error</Link> for
-        your code to handle. ScraperAPI bills successful responses, 200 and 404
-        included, plus any request the client cancels before 70 seconds, and its{' '}
-        <Link href={SCRAPERAPI_ASYNC}>Async API</Link> keeps retrying a job in
-        the background for up to 24 hours.
+        the same call. With{' '}
+        <Link href='/docs/api/parameters/detach'>detach</Link>, the request runs
+        in the background and is tried up to 3 times. A page that keeps failing
+        comes back as an <Link href='/docs/api/basics/error-codes'>error</Link>{' '}
+        for your code to handle. ScraperAPI bills successful responses, 200 and
+        404 included, plus any request the client cancels before 70 seconds, and
+        its <Link href={SCRAPERAPI_ASYNC}>Async API</Link> keeps retrying a job
+        in the background for up to 24 hours.
       </div>
     )
   },

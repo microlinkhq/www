@@ -26,6 +26,7 @@ export const useDashboardHref = ({
           redirect,
           requests,
           pathname,
+          signupPage: pathname,
           attribution: getAttribution(),
           search: window.location.search
         })

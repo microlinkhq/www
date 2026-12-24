@@ -543,7 +543,7 @@ const HONESTY_ITEMS = [
   },
   {
     title: 'Crawling, monitors, and batch\u00a0jobs',
-    description: `Multi\u2011page crawls, page and sitemap monitors with signed webhooks, and batch jobs up to ${MAX_BATCH_URLS_LABEL} URLs cover pipeline shapes Microlink does not. Microlink converts one URL per call and leaves the queue to\u00a0you.`
+    description: `Multi\u2011page crawls, page and sitemap monitors with signed webhooks, and batch jobs up to ${MAX_BATCH_URLS_LABEL} URLs cover pipeline shapes Microlink does not. Microlink runs one URL per call, in the background if you ask, and leaves the URL list to\u00a0you.`
   },
   {
     title: 'Cheaper per plain\u00a0page',
