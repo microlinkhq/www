@@ -29,7 +29,7 @@ import {
   TIMINGS
 } from 'components/pages/browserbase/shared'
 
-const REPOS = ['browserless', 'mcp', 'microlink']
+const REPOS = ['browserless', 'html-get', 'microlink']
 
 export const Head = () => (
   <Meta

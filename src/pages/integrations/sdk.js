@@ -15,7 +15,7 @@ import { ACCENT, QUESTIONS } from 'components/pages/sdk/shared'
 import { theme, SECTION_VERTICAL_SPACING } from 'theme'
 import { ORGANIZATION } from 'helpers/schema-org'
 
-const REPOS = ['microlink', 'browserless', 'mcp']
+const REPOS = ['microlink', 'browserless', 'metascraper']
 
 export const Head = () => (
   <Meta
