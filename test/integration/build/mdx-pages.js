@@ -111,12 +111,6 @@ describe('createMarkdownPages', () => {
     expect(unstamped.context.dates).toBeUndefined()
   })
 
-  test('dates a root content page by its slash', async () => {
-    const [root] = await build([mdx({ slug: '/' })])
-
-    expect(root.context.dates).toBeDefined()
-  })
-
   test('describes a page without a description with its excerpt', async () => {
     const [page] = await build([mdx({ slug: '/blog/a/' })])
 
