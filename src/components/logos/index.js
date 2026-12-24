@@ -1,3 +1,1 @@
-import Microlink from './Microlink'
-
-export { Microlink }
+export { default as Microlink } from './Microlink'
