@@ -5,6 +5,8 @@ export const MAX_HISTORY = 6
 
 const HAS_PROTOCOL = /^https?:\/\//i
 const HTTPS_PROTOCOL = /^https:\/\//i
+const LONE_SURROGATE = /\p{Surrogate}/gu
+const REPLACEMENT_CHARACTER = '\uFFFD'
 
 export const ensureProtocol = value => {
   const trimmed = value.trim()
@@ -14,7 +16,9 @@ export const ensureProtocol = value => {
 }
 
 export const toNavigableUrl = value => {
-  const url = ensureProtocol(value)
+  const url = ensureProtocol(
+    value.replace(LONE_SURROGATE, REPLACEMENT_CHARACTER)
+  )
   return hasDomainLikeHostname(url) ? url : ''
 }
 

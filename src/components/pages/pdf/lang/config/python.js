@@ -1,6 +1,7 @@
 import React from 'react'
 
 import { Link } from 'components/elements/Link'
+import { KEY_NEEDS_PRO_ENDPOINT } from 'components/patterns/LangLandingPage/key-endpoint'
 
 import { Accent, pdfLanding } from '../landing'
 
@@ -346,13 +347,7 @@ print(data['pdf']['url'])`
         question: 'How do I authenticate from Python?',
         answer: (
           <>
-            <div>
-              Two things change together: send your key as the{' '}
-              <code>x-api-key</code> header, and point the request at{' '}
-              <code>pro.microlink.io</code> instead of{' '}
-              <code>api.microlink.io</code>. Sending the header to the free
-              endpoint returns an <code>EPRO</code> error.
-            </div>
+            {KEY_NEEDS_PRO_ENDPOINT}
             <div>
               With <code>requests</code> that is{' '}
               <code>

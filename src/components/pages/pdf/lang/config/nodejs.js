@@ -1,6 +1,7 @@
 import React from 'react'
 
 import { Link } from 'components/elements/Link'
+import { SDK_SWITCHES_ENDPOINT } from 'components/patterns/LangLandingPage/key-endpoint'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 
 import { Accent, pdfLanding } from '../landing'
@@ -379,12 +380,7 @@ http
         question: 'How do I use my API key?',
         answer: (
           <>
-            <div>
-              Pass <code>apiKey</code> to <code>createClient()</code>. The SDK
-              sends it as the <code>x-api-key</code> header and switches the
-              request to <code>pro.microlink.io</code> for you, so there is no
-              endpoint to change by hand.
-            </div>
+            {SDK_SWITCHES_ENDPOINT}
             <div>
               Free usage needs no key at all. See{' '}
               <Link href='/pricing'>pricing</Link> for the tiers, or the{' '}

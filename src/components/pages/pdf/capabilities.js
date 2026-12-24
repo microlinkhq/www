@@ -87,12 +87,11 @@ const CAPABILITIES = [
   }
 ]
 
-const API_URLS = {
-  screen:
-    'https://api.microlink.io?pdf&url=https://developer.mozilla.org/Printing&mediaType=screen',
-  print:
-    'https://api.microlink.io?pdf&url=https://developer.mozilla.org/Printing&mediaType=print'
-}
+const API_ENDPOINT = 'https://api.microlink.io?pdf'
+
+const PRINTING_URL = encodeURIComponent(
+  'https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Printing'
+)
 
 export const Capabilities = () => {
   const [mediaType, setMediaType] = useState('screen')
@@ -100,6 +99,9 @@ export const Capabilities = () => {
   const handlePositionChange = useCallback(position => {
     setMediaType(position < 51 ? 'print' : 'screen')
   }, [])
+
+  const mediaTypeParam = `&mediaType=${mediaType}`
+  const urlParam = `&url=${PRINTING_URL}`
 
   return (
     <Container
@@ -162,11 +164,13 @@ export const Capabilities = () => {
                 />
               }
             />
-            <ApiUrlBar url={API_URLS[mediaType]} className='pdf-api-bar'>
-              https://api.microlink.io?pdf&url=https://developer.mozilla.org
-              <strong css={theme({ color: 'black' })}>
-                &mediaType={mediaType}
-              </strong>
+            <ApiUrlBar
+              url={`${API_ENDPOINT}${mediaTypeParam}${urlParam}`}
+              className='pdf-api-bar'
+            >
+              {API_ENDPOINT}
+              <strong css={theme({ color: 'black' })}>{mediaTypeParam}</strong>
+              {urlParam}
             </ApiUrlBar>
           </Box>
         </Flex>

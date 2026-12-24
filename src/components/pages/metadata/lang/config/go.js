@@ -37,13 +37,21 @@ type Asset struct {
 func main() {
   params := url.Values{"url": {"https://microlink.io"}}
 
-  res, _ := http.Get("https://api.microlink.io?" + params.Encode())
+  res, err := http.Get("https://api.microlink.io?" + params.Encode())
+  if err != nil {
+    panic(err)
+  }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data Metadata \`json:"data"\`
   }
-  json.NewDecoder(res.Body).Decode(&payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
   fmt.Println(payload.Data.Title)
   fmt.Println(payload.Data.Description)
@@ -79,15 +87,23 @@ type Asset struct {
 func main() {
   params := url.Values{"url": {"https://microlink.io"}}
 
-  res, _ := http.Get("https://api.microlink.io?" + params.Encode())
+  res, err := http.Get("https://api.microlink.io?" + params.Encode())
+  if err != nil {
+    panic(err)
+  }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data Metadata \`json:"data"\`
   }
-  json.NewDecoder(res.Body).Decode(&payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
-  fmt.Printf("%+v\n", payload.Data)
+  fmt.Printf("%+v\\n", payload.Data)
 }`
     },
     render: {
@@ -109,15 +125,23 @@ func main() {
     "waitForSelector": {"h1"},   // wait until the content exists
   }
 
-  res, _ := http.Get("https://api.microlink.io?" + params.Encode())
+  res, err := http.Get("https://api.microlink.io?" + params.Encode())
+  if err != nil {
+    panic(err)
+  }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data struct {
       Title string \`json:"title"\`
     } \`json:"data"\`
   }
-  json.NewDecoder(res.Body).Decode(&payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
   fmt.Println(payload.Data.Title)
 }`
@@ -149,13 +173,21 @@ type Asset struct {
 func main() {
   params := url.Values{"url": {"https://microlink.io"}}
 
-  res, _ := http.Get("https://api.microlink.io?" + params.Encode())
+  res, err := http.Get("https://api.microlink.io?" + params.Encode())
+  if err != nil {
+    panic(err)
+  }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data Metadata \`json:"data"\`
   }
-  json.NewDecoder(res.Body).Decode(&payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
   data := payload.Data
   image := ""
@@ -206,11 +238,18 @@ func main() {
       return
     }
     defer res.Body.Close()
+    if res.StatusCode != http.StatusOK {
+      c.Status(http.StatusBadGateway)
+      return
+    }
 
     var payload struct {
       Data map[string]any \`json:"data"\`
     }
-    json.NewDecoder(res.Body).Decode(&payload)
+    if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+      c.Status(http.StatusBadGateway)
+      return
+    }
 
     c.JSON(http.StatusOK, payload.Data)
   })
@@ -247,11 +286,16 @@ func main() {
       return echo.ErrBadGateway
     }
     defer res.Body.Close()
+    if res.StatusCode != http.StatusOK {
+      return echo.ErrBadGateway
+    }
 
     var payload struct {
       Data map[string]any \`json:"data"\`
     }
-    json.NewDecoder(res.Body).Decode(&payload)
+    if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+      return echo.ErrBadGateway
+    }
 
     return c.JSON(http.StatusOK, payload.Data)
   })
@@ -287,6 +331,11 @@ func main() {
       log.Printf("fetch %s: %v", target, err)
       continue
     }
+    if res.StatusCode != http.StatusOK {
+      log.Printf("fetch %s: %s", target, res.Status)
+      res.Body.Close()
+      continue
+    }
 
     var payload struct {
       Data struct {
@@ -296,8 +345,12 @@ func main() {
         } \`json:"logo"\`
       } \`json:"data"\`
     }
-    json.NewDecoder(res.Body).Decode(&payload)
+    err = json.NewDecoder(res.Body).Decode(&payload)
     res.Body.Close()
+    if err != nil {
+      log.Printf("decode %s: %v", target, err)
+      continue
+    }
 
     log.Printf("%s → %s", target, payload.Data.Title)
   }
@@ -315,7 +368,6 @@ func main() {
 import (
   "encoding/json"
   "fmt"
-  "io"
   "net/http"
   "net/url"
   "os"
@@ -325,14 +377,21 @@ import (
 func main() {
   params := url.Values{"url": {os.Args[1]}}
 
-  res, _ := http.Get("https://api.microlink.io?" + params.Encode())
+  res, err := http.Get("https://api.microlink.io?" + params.Encode())
+  if err != nil {
+    panic(err)
+  }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data json.RawMessage \`json:"data"\`
   }
-  body, _ := io.ReadAll(res.Body)
-  json.Unmarshal(body, &payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
   var pretty any
   json.Unmarshal(payload.Data, &pretty)
