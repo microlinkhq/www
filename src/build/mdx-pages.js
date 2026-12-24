@@ -105,7 +105,7 @@ const createMarkdownPages = async ({ graphql, createPage }) => {
         frontmatter: node.frontmatter,
         githubUrl: await githubUrl(contentFilePath),
         lastEdited,
-        dates: getPageDates(slug),
+        dates: getPageDates(node.fields.slug),
         isBlogPage: node.fields.slug.startsWith('/blog/'),
         isDocPage: node.fields.slug.startsWith('/docs/'),
         isSkillPage,

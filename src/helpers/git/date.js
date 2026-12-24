@@ -6,7 +6,7 @@ const require = createRequire(import.meta.url)
 const createdTimestamps = require('../../../data/git-timestamps-created.json')
 const modifiedTimestamps = require('../../../data/git-timestamps-modified.json')
 
-const STATUS_PAGE_PATH = /^\/(?:404|500)\/?$/
+const ERROR_PAGE_PATH = /^\/(?:404|500)\/?$/
 
 const normalizePathname = pathname =>
   pathname === '/' ? pathname : pathname.replace(/\/+$/, '')
@@ -35,10 +35,12 @@ const getDates = (pathname, timestamps) =>
     .sort((left, right) => left - right)
     .map(date => date.toISOString())
 
+export const isErrorPage = pathname => ERROR_PAGE_PATH.test(pathname)
+
 export const createPageDates =
   ({ created, modified }) =>
     pathname => {
-      if (STATUS_PAGE_PATH.test(pathname)) return
+      if (isErrorPage(pathname)) return
 
       const publishedDate = getDates(pathname, created).at(0)
       const modifiedDate = getDates(pathname, modified).at(-1)

@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest'
 
 import created from '../../../data/git-timestamps-created.json'
 import modified from '../../../data/git-timestamps-modified.json'
-import { getPageDates } from '../../../src/helpers/git/date.js'
+import { getPageDates, isErrorPage } from '../../../src/helpers/git/date.js'
 
 const STAMPED_DIRS = ['src/pages', 'src/content']
 
@@ -23,8 +23,6 @@ const toPathname = file =>
 
 const reportedDate = file => getPageDates(toPathname(file))?.modifiedDate
 
-const isErrorPage = file => toPathname(file) === '/404'
-
 describe('git timestamps', () => {
   test('stamp every tracked page and content file', () => {
     const files = trackedFiles()
@@ -34,7 +32,7 @@ describe('git timestamps', () => {
   })
 
   test('every page reports the date of its own file, not of a deleted one', () => {
-    const files = trackedFiles().filter(file => !isErrorPage(file))
+    const files = trackedFiles().filter(file => !isErrorPage(toPathname(file)))
     expect(files.length).toBeGreaterThan(0)
     expect(files.filter(file => reportedDate(file) !== modified[file])).toEqual(
       []
