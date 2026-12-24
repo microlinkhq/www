@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { colors, theme } from '../../../src/theme'
+import { colors, sizes, theme } from '../../../src/theme'
 import { withoutContrastOverColor } from '../../../src/theme/css'
 import { stylesOf } from '../../utils/styles-of'
 
@@ -92,5 +92,36 @@ describe('theme bg auto-contrast', () => {
       color: '#000',
       backgroundColor: colors.white
     })
+  })
+})
+
+test.each(['minWidth', 'minHeight'])('%s: 0 lets the element shrink', prop => {
+  expect(render({ [prop]: 0 })).toEqual({ [prop]: '0px' })
+  expect(render({ [prop]: '0' })).toEqual({ [prop]: '0px' })
+})
+
+test('a zero minimum holds inside a breakpoint and a nested block', () => {
+  const {
+    minHeight,
+    '& > *': child,
+    ...mediaQueries
+  } = render({
+    minHeight: ['320px', 0],
+    '& > *': { minWidth: 0 }
+  })
+
+  expect(minHeight).toBe('320px')
+  expect(Object.values(mediaQueries)).toEqual([{ minHeight: '0px' }])
+  expect(child).toEqual({ minWidth: '0px' })
+})
+
+test('the other minimums and the other sizes still read the scale', () => {
+  expect(render({ minWidth: 3, minHeight: '44px' })).toEqual({
+    minWidth: sizes[3],
+    minHeight: '44px'
+  })
+  expect(render({ width: 0, height: 0 })).toEqual({
+    width: sizes[0],
+    height: sizes[0]
   })
 })
