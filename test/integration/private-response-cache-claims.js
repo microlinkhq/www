@@ -10,9 +10,7 @@ const filesUnder = (dir, extension) =>
     .map(file => path.join(dir, file))
     .filter(file => path.extname(file) === extension)
 
-const MARKDOWN_FILES = filesUnder('src', '.md')
-
-const SOURCE_FILES = filesUnder('src', '.js')
+const SITE_FILES = [...filesUnder('src', '.md'), ...filesUnder('src', '.js')]
 
 const MARKDOWN_SNIPPET = /^```\w+[^\n]*\n([\s\S]*?)^```/gm
 const TEMPLATE_SNIPPET = /(?:sdk: |sdkExample\()`((?:\\.|[^`\\])*)`/g
@@ -44,7 +42,7 @@ const credentialSnippetsIn = (file, text) =>
       .filter(({ code }) => credential.test(code))
   )
 
-const credentialSnippets = [...MARKDOWN_FILES, ...SOURCE_FILES].flatMap(file =>
+const credentialSnippets = SITE_FILES.flatMap(file =>
   credentialSnippetsIn(file, read(file))
 )
 
@@ -139,7 +137,7 @@ test('every snippet that forwards a credential sets a cacheKey', () => {
 })
 
 test('every page that mentions forwarding a credential mentions cacheKey', () => {
-  const offenders = [...MARKDOWN_FILES, ...SOURCE_FILES].filter(file => {
+  const offenders = SITE_FILES.filter(file => {
     const text = read(file)
     return (
       MENTIONS_CREDENTIAL_FORWARDING.test(text) && !text.includes('cacheKey')
@@ -148,17 +146,10 @@ test('every page that mentions forwarding a credential mentions cacheKey', () =>
   expect(offenders).toEqual([])
 })
 
-describe.each(WRONG_EVERYWHERE.map(pattern => [String(pattern), pattern]))(
-  'no published page says %s',
-  (_, pattern) => {
-    test('across every markdown and source file', () => {
-      const offenders = [...MARKDOWN_FILES, ...SOURCE_FILES].filter(file =>
-        pattern.test(read(file))
-      )
-      expect(offenders).toEqual([])
-    })
-  }
-)
+test.each(WRONG_EVERYWHERE)('no published page says %s', pattern => {
+  const offenders = SITE_FILES.filter(file => pattern.test(read(file)))
+  expect(offenders).toEqual([])
+})
 
 test.each(PAGES_LINKING_TO_THE_CACHE_SECTION)(
   '%s links to how private responses are cached',
