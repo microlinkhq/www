@@ -33,7 +33,7 @@ The full provider list lives in the <Link href='/docs/api/parameters/iframe#prov
 
 ## The iframe HTML renders blank or unstyled
 
-Twitter, Instagram, Reddit, and similar widgets need their script tag to actually paint. If you only show `iframe.html`, you'll see a styled blockquote instead of the real widget.
+Twitter, Instagram, Reddit, and similar widgets need their script tag to actually paint. If that script never runs, you'll see a styled blockquote instead of the real widget.
 
 The `createEmbedFrame` helper from the <Link href='/docs/guides/embed/iframe#show-the-embed-in-its-own-frame' children='iframe guide' /> adds the scripts for you. Each embed gets its own frame, so a script loaded for one never affects another.
 

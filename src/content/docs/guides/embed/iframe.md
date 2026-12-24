@@ -52,37 +52,56 @@ Save this helper as `embed-frame.js`:
 const SANDBOX =
   'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation'
 
-const playerUrl = html => {
-  const player = new DOMParser()
-    .parseFromString(html, 'text/html')
-    .querySelector('iframe[src]')
-  if (!player) return null
+const ALLOW =
+  'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share'
+
+const withHttps = url => url.replace(/^\/\//, 'https://')
+
+const readMarkup = html => {
+  const page = new DOMParser().parseFromString(html, 'text/html')
+  ;['src', 'href'].forEach(name => {
+    page.querySelectorAll(`[${name}^="//"]`).forEach(node => {
+      node.setAttribute(name, withHttps(node.getAttribute(name)))
+    })
+  })
+  return page
+}
+
+const playerUrl = player => {
+  if (!player || !URL.canParse(player.src)) return null
   const url = new URL(player.src)
   const isProvider = url.protocol === 'https:' && url.origin !== location.origin
   return isProvider ? url.href : null
 }
 
-const documentUrl = ({ html, scripts }) => {
-  const page = document.implementation.createHTMLDocument('')
-  page.body.innerHTML = html
-  scripts.forEach(({ src }) => {
-    const script = page.createElement('script')
-    script.src = src
-    page.body.append(script)
-  })
+const documentUrl = (page, scripts) => {
+  const included = [...page.scripts].map(script => script.getAttribute('src'))
+  scripts
+    .map(({ src }) => withHttps(src))
+    .filter(src => !included.includes(src))
+    .forEach(src => {
+      const script = page.createElement('script')
+      script.src = src
+      page.body.append(script)
+    })
   return `data:text/html;charset=utf-8,${encodeURIComponent(
     `<!doctype html>${page.documentElement.outerHTML}`
   )}`
 }
 
-export const createEmbedFrame = embed => {
+export const createEmbedFrame = ({ html, scripts }) => {
+  const page = readMarkup(html)
+  const player = page.querySelector('iframe[src]')
+  const url = playerUrl(player)
   const frame = document.createElement('iframe')
   frame.title = 'Embedded content'
   frame.sandbox = SANDBOX
-  frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'
+  frame.allow = ALLOW
   frame.referrerPolicy = 'strict-origin-when-cross-origin'
-  frame.style.cssText = 'width: 100%; height: 480px; border: 0'
-  frame.src = playerUrl(embed.html) ?? documentUrl(embed)
+  frame.width = (url && player.getAttribute('width')) || '100%'
+  frame.height = (url && player.getAttribute('height')) || '480'
+  frame.style.cssText = 'max-width: 100%; border: 0'
+  frame.src = url ?? documentUrl(page, scripts)
   return frame
 }
 ```
@@ -91,6 +110,8 @@ It covers the two shapes providers return:
 
 - **A player** (YouTube, Spotify, Vimeo): the frame loads the player from the provider's own address.
 - **A widget with scripts** (X, Instagram): the frame loads a `data:` document that holds the markup and its scripts. Without the scripts you get unstyled blockquotes.
+
+A player keeps the `width` and `height` the provider hands out, and a widget starts at 100% wide and 480 pixels tall. Change `frame.width`, `frame.height` or `frame.style` to fit your layout.
 
 Then add the frame to your page:
 
@@ -152,7 +173,7 @@ const embed = await microlink.embed(url)
 res.send(`
   <article>
     <h1>${escapeHtml(title)}</h1>
-    <div id="embed" data-embed="${escapeHtml(JSON.stringify(embed))}"></div>
+    <div id="embed" data-embed="${escapeHtml(JSON.stringify(embed ?? null))}"></div>
   </article>
   <script type="module">
     import { createEmbedFrame } from '/embed-frame.js'
@@ -172,6 +193,8 @@ res.send(`
 | A static rich card, fully styled by you | <Link href='/docs/guides/embed/metadata-api' children='metadata API + custom HTML' /> |
 
 The Embed SDK and the iframe parameter are not alternatives: the Embed SDK consumes the same `iframe` field internally when you set `media="iframe"`. Pick the Embed SDK if you want the wrapping component to also handle the loading state, lazy-loading, and CSS theming. Pick the raw `iframe` parameter if you want the markup and nothing else.
+
+The Embed SDK writes that markup and its scripts into your page, not into a frame. Use it for URLs you trust, and use [the frame helper](#show-the-embed-in-its-own-frame) for URLs your users submit.
 
 ## Customize the iframe with oEmbed options
 
@@ -249,7 +272,7 @@ This is also why the Embed SDK works the way it does: it requests `iframe`, `aud
 The HTML mirrors what the provider hands out via oEmbed. Microlink does not filter it, so treat it like any other third-party code:
 
 - Show it in a [frame](#show-the-embed-in-its-own-frame), never with `innerHTML` or `dangerouslySetInnerHTML`.
-- Apply a strict <Link href='https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP' children='Content Security Policy' /> whose `frame-src` lists only the providers you embed, plus `data:` for widgets.
+- Apply a strict <Link href='https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP' children='Content Security Policy' /> whose `frame-src` lists only the providers you embed, plus `data:` for widgets. The `data:` frame inherits your policy, so a policy with `script-src` must also allow each widget's script hosts. An X post needs both `platform.x.com` and `platform.twitter.com`. The inline script of the server-side example then needs a nonce or its own file.
 - Embed only URLs from sources you trust when your users can submit them.
 - Use the `nocookie` variants where the provider supports them, such as `youtube-nocookie.com`, when privacy matters.
 

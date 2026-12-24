@@ -33,7 +33,7 @@ Show a post whose widget needs a script. The markup comes from the provider, so 
 ```js
 const embed = await microlink.embed('https://x.com/microlinkhq/status/1032664633960800257')
 
-document.querySelector('#post').replaceChildren(createEmbedFrame(embed))
+if (embed) document.querySelector('#post').replaceChildren(createEmbedFrame(embed))
 ```
 
 For a static card instead of the provider's player, use [metadata](/docs/sdk/methods/metadata) and render the fields yourself. For a drop-in component that does either, see [link preview](/link-preview).
