@@ -76,10 +76,8 @@ export const onAttributionChange = listener => {
 const removeEntry = storage => {
   try {
     storage.removeItem(ATTRIBUTION_STORAGE_KEY)
-  } catch {
-    return
-  }
-  notifyChange()
+    notifyChange()
+  } catch {}
 }
 
 const readEntry = (storage, now) => {
@@ -100,10 +98,8 @@ const readEntry = (storage, now) => {
 const writeEntry = (storage, entry) => {
   try {
     storage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(entry))
-  } catch {
-    return entry
-  }
-  notifyChange()
+    notifyChange()
+  } catch {}
   return entry
 }
 
