@@ -454,6 +454,5 @@ export const STRUCTURED = alternativeStructured({
   slug: 'pdfcrowd',
   name: 'PDFCrowd Alternative Billed per PDF, Not by Output Size |\u00a0Microlink',
   description: META.description,
-  currency: 'USD',
   faqItems: FAQ_ITEMS
 })

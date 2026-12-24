@@ -24,6 +24,7 @@ import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
 import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
 import { ApiBanner } from 'components/patterns/Tools/marketing/api-banner'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 const FEATURES_LIST = [
   {
@@ -498,7 +499,7 @@ export const Head = () => (
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD',
+          priceCurrency: OFFER_CURRENCY,
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} requests per day`
         },
         featureList: [

@@ -363,6 +363,5 @@ export const STRUCTURED = alternativeStructured({
   slug: 'renderkit',
   name: 'RenderKit Alternative for Complete Link Previews |\u00a0Microlink',
   description: META.description,
-  currency: 'USD',
   faqItems: FAQ_ITEMS
 })

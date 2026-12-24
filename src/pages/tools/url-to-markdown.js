@@ -43,6 +43,7 @@ import { AdvancedToggle } from 'components/patterns/Tools/AdvancedToggle'
 import { ApiDocsCard } from 'components/patterns/Tools/marketing/ApiDocsCard'
 import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import Faq from 'components/patterns/Faq/Faq'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 import Tooltip from 'components/patterns/Tooltip/Tooltip'
@@ -89,6 +90,7 @@ import {
   ApiBannerImage,
   ApiBannerPicture
 } from 'components/patterns/Tools/marketing/api-banner'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 const PREVIEW_HEIGHT = '450px'
 const PREVIEW_HEIGHT_MOBILE = '400px'
@@ -1444,6 +1446,202 @@ const MarkdownApiDocsCard = () => (
   />
 )
 
+const FAQ_QUESTIONS = [
+  {
+    question: 'Is this website to markdown converter free?',
+    answer: (
+      <>
+        <div>
+          Yes! You can convert up to{' '}
+          <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;URLs per day</b> for free, with no
+          credit card required. Free conversions include all features: ad
+          blocking, HTML selectors, prerendering, inline editing, and download.
+        </div>
+        <div>
+          Building an app or an AI agent? Use the{' '}
+          <Link href='/markdown'>Markdown API</Link> with a developer API key to
+          convert pages from your code.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'What content does the URL to markdown tool extract?',
+    answer: (
+      <>
+        <div>
+          The tool converts any web page to clean markdown, preserving headings,
+          paragraphs, lists, links, images, code blocks, tables, and emphasis.
+          It strips scripts and styles automatically, and puts the page content
+          first, followed by the site’s footer links.
+        </div>
+        <div>
+          By default, page metadata (title, description, URL, logo, and more) is
+          included alongside the markdown to give LLMs extra context about the
+          source. If you only need the raw content, uncheck{' '}
+          <b>Include metadata</b> in the settings.
+        </div>
+        <div>
+          Use an <b>HTML Selector</b> in Advanced options to target the article
+          or documentation body. See the{' '}
+          <Link href='/docs/guides/content-conversion/url-to-markdown#scope-noisy-pages'>
+            Web page to Markdown guide
+          </Link>{' '}
+          for details.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Can I target specific sections of a webpage?',
+    answer: (
+      <>
+        <div>
+          Absolutely. Open <b>Advanced options</b> and enter any HTML selector
+          in the <b>HTML Selector</b> field, for example <code>article</code>,{' '}
+          <code>.post-body</code>, or <code>#main-content</code>. All matching
+          elements are joined automatically into one markdown output.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'How do I trim the markdown before it goes to an LLM?',
+    answer: (
+      <>
+        <div>
+          In the settings, uncheck <b>Include table of contents</b>,{' '}
+          <b>Include images</b> or <b>Include link URLs</b>. Turning off link
+          URLs keeps the link text. In <b>Advanced options</b>, add{' '}
+          <b>Exclude selectors</b>, such as{' '}
+          <code>nav, footer, .cookie-banner</code>, to remove those elements
+          before conversion.
+        </div>
+        <div>
+          The same options work in the API. See{' '}
+          <Link href='/docs/guides/content-conversion/url-to-markdown#trim-the-markdown'>
+            Trim the Markdown
+          </Link>
+          .
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'How does it handle JavaScript-rendered pages?',
+    answer: (
+      <>
+        <div>
+          Enable <b>Wait for all the elements to load</b> in Advanced options.
+          The tool renders the page in a real browser, waiting for every
+          resource to finish before extracting content. This handles SPAs,
+          client-side rendered frameworks, and lazy-loaded content.
+        </div>
+        <div>
+          Learn more in the{' '}
+          <Link href='/docs/guides/data-extraction/page-preparation#wait-for-dynamic-content'>
+            page preparation guide
+          </Link>
+          .
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Can I edit the markdown before downloading?',
+    answer: (
+      <>
+        <div>
+          Yes. Click the <b>Edit</b> button to enter edit mode. You can modify,
+          delete, or add content directly in the browser. Click <b>Save</b> to
+          persist your changes. Edited conversions are marked in your history.
+        </div>
+        <div>
+          Copy and download actions always use the latest saved version. If you
+          have unsaved edits, the tool will prompt you before switching to
+          another conversion.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Does it keep a history of my conversions?',
+    answer: (
+      <>
+        <div>
+          Yes. Your last <b>20&nbsp;conversions</b> are saved in your browser's
+          local storage. No account needed. Click any history item to reload the
+          markdown, or use the copy and download buttons directly from the
+          history card.
+        </div>
+        <div>
+          History never expires and persists across sessions. Edited conversions
+          are flagged so you can tell them apart.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Can I integrate URL to markdown conversion into my app?',
+    answer: (
+      <>
+        <div>
+          Yes. This tool is built on the{' '}
+          <Link href='/markdown'>Microlink Markdown API</Link>, which provides a
+          simple REST endpoint. Integrate with any language: Node.js, Python,
+          Ruby, or plain cURL.
+        </div>
+        <div>
+          Use the <Link href='/integrations/sdk'>Microlink SDK</Link> for
+          Node.js, or hit the API directly from any HTTP client. Check the{' '}
+          <Link href='/docs/guides/data-extraction/delivery-and-response'>
+            data delivery guide
+          </Link>{' '}
+          for response formats.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'How does caching work?',
+    answer: (
+      <>
+        <div>
+          Markdown responses are cached on our global CDN by default. Cached
+          responses are served instantly and{' '}
+          <b>don't count against your limit</b>. Cache lasts for 24&nbsp;hours.
+        </div>
+        <div>
+          Uncheck <b>Use cache</b> if you need fresh content from a frequently
+          updated page. Read the{' '}
+          <Link href='/docs/guides/data-extraction/delivery-and-response'>
+            data delivery guide
+          </Link>{' '}
+          for advanced caching strategies.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'What does the "Include metadata" option do?',
+    answer: (
+      <>
+        <div>
+          When enabled (the default), each conversion returns page metadata
+          (URL, title, description, logo, and other fields) alongside the
+          markdown content. This gives an LLM richer context about the page it
+          is reading, which improves summarization, citation, and retrieval
+          accuracy.
+        </div>
+        <div>
+          If you only need the raw markdown without extra context, uncheck{' '}
+          <b>Include metadata</b> in the settings. It's a single click.
+        </div>
+      </>
+    )
+  }
+]
+
 const ProductInformation = () => (
   <Faq
     css={theme({
@@ -1453,205 +1651,7 @@ const ProductInformation = () => (
       borderTop: `${borders[1]} ${colors.pinkest}`,
       borderBottom: `${borders[1]} ${colors.pinkest}`
     })}
-    questions={[
-      {
-        question: 'Is this website to markdown converter free?',
-        answer: (
-          <>
-            <div>
-              Yes! You can convert up to{' '}
-              <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;URLs per day</b> for free, with
-              no credit card required. Free conversions include all features: ad
-              blocking, HTML selectors, prerendering, inline editing, and
-              download.
-            </div>
-            <div>
-              Building an app or an AI agent? Use the{' '}
-              <Link href='/markdown'>Markdown API</Link> with a developer API
-              key to convert pages from your code.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'What content does the URL to markdown tool extract?',
-        answer: (
-          <>
-            <div>
-              The tool converts any web page to clean markdown, preserving
-              headings, paragraphs, lists, links, images, code blocks, tables,
-              and emphasis. It strips scripts and styles automatically, and puts
-              the page content first, followed by the site’s footer links.
-            </div>
-            <div>
-              By default, page metadata (title, description, URL, logo, and
-              more) is included alongside the markdown to give LLMs extra
-              context about the source. If you only need the raw content,
-              uncheck <b>Include metadata</b> in the settings.
-            </div>
-            <div>
-              Use an <b>HTML Selector</b> in Advanced options to target the
-              article or documentation body. See the{' '}
-              <Link href='/docs/guides/content-conversion/url-to-markdown#scope-noisy-pages'>
-                Web page to Markdown guide
-              </Link>{' '}
-              for details.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Can I target specific sections of a webpage?',
-        answer: (
-          <>
-            <div>
-              Absolutely. Open <b>Advanced options</b> and enter any HTML
-              selector in the <b>HTML Selector</b> field, for example{' '}
-              <code>article</code>, <code>.post-body</code>, or{' '}
-              <code>#main-content</code>. All matching elements are joined
-              automatically into one markdown output.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'How do I trim the markdown before it goes to an LLM?',
-        answer: (
-          <>
-            <div>
-              In the settings, uncheck <b>Include table of contents</b>,{' '}
-              <b>Include images</b> or <b>Include link URLs</b>. Turning off
-              link URLs keeps the link text. In <b>Advanced options</b>, add{' '}
-              <b>Exclude selectors</b>, such as{' '}
-              <code>nav, footer, .cookie-banner</code>, to remove those elements
-              before conversion.
-            </div>
-            <div>
-              The same options work in the API. See{' '}
-              <Link href='/docs/guides/content-conversion/url-to-markdown#trim-the-markdown'>
-                Trim the Markdown
-              </Link>
-              .
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'How does it handle JavaScript-rendered pages?',
-        answer: (
-          <>
-            <div>
-              Enable <b>Wait for all the elements to load</b> in Advanced
-              options. The tool renders the page in a real browser, waiting for
-              every resource to finish before extracting content. This handles
-              SPAs, client-side rendered frameworks, and lazy-loaded content.
-            </div>
-            <div>
-              Learn more in the{' '}
-              <Link href='/docs/guides/data-extraction/page-preparation#wait-for-dynamic-content'>
-                page preparation guide
-              </Link>
-              .
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Can I edit the markdown before downloading?',
-        answer: (
-          <>
-            <div>
-              Yes. Click the <b>Edit</b> button to enter edit mode. You can
-              modify, delete, or add content directly in the browser. Click{' '}
-              <b>Save</b> to persist your changes. Edited conversions are marked
-              in your history.
-            </div>
-            <div>
-              Copy and download actions always use the latest saved version. If
-              you have unsaved edits, the tool will prompt you before switching
-              to another conversion.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Does it keep a history of my conversions?',
-        answer: (
-          <>
-            <div>
-              Yes. Your last <b>20&nbsp;conversions</b> are saved in your
-              browser's local storage. No account needed. Click any history item
-              to reload the markdown, or use the copy and download buttons
-              directly from the history card.
-            </div>
-            <div>
-              History never expires and persists across sessions. Edited
-              conversions are flagged so you can tell them apart.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Can I integrate URL to markdown conversion into my app?',
-        answer: (
-          <>
-            <div>
-              Yes. This tool is built on the{' '}
-              <Link href='/markdown'>Microlink Markdown API</Link>, which
-              provides a simple REST endpoint. Integrate with any language:
-              Node.js, Python, Ruby, or plain cURL.
-            </div>
-            <div>
-              Use the <Link href='/integrations/sdk'>Microlink SDK</Link> for
-              Node.js, or hit the API directly from any HTTP client. Check the{' '}
-              <Link href='/docs/guides/data-extraction/delivery-and-response'>
-                data delivery guide
-              </Link>{' '}
-              for response formats.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'How does caching work?',
-        answer: (
-          <>
-            <div>
-              Markdown responses are cached on our global CDN by default. Cached
-              responses are served instantly and{' '}
-              <b>don't count against your limit</b>. Cache lasts for
-              24&nbsp;hours.
-            </div>
-            <div>
-              Uncheck <b>Use cache</b> if you need fresh content from a
-              frequently updated page. Read the{' '}
-              <Link href='/docs/guides/data-extraction/delivery-and-response'>
-                data delivery guide
-              </Link>{' '}
-              for advanced caching strategies.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'What does the "Include metadata" option do?',
-        answer: (
-          <>
-            <div>
-              When enabled (the default), each conversion returns page metadata
-              (URL, title, description, logo, and other fields) alongside the
-              markdown content. This gives an LLM richer context about the page
-              it is reading, which improves summarization, citation, and
-              retrieval accuracy.
-            </div>
-            <div>
-              If you only need the raw markdown without extra context, uncheck{' '}
-              <b>Include metadata</b> in the settings. It's a single click.
-            </div>
-          </>
-        )
-      }
-    ]}
+    questions={FAQ_QUESTIONS}
   />
 )
 
@@ -1682,7 +1682,7 @@ export const Head = () => (
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD',
+          priceCurrency: OFFER_CURRENCY,
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} conversions per day`
         },
         featureList: [
@@ -1697,76 +1697,7 @@ export const Head = () => (
           'No login required'
         ]
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'Is this website to markdown converter free?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Yes! You can convert up to ${KEYLESS_REQUESTS_PER_DAY} URLs per day for free, with no credit card required. Free conversions include all features: ad blocking, HTML selectors, prerendering, inline editing, and download. Building an app or an AI agent? Use the Markdown API with a developer API key to convert pages from your code.`
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'What content does the URL to markdown tool extract?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'The tool converts any web page to clean markdown, preserving headings, paragraphs, lists, links, images, code blocks, tables, and emphasis. By default, page metadata (title, description, URL, logo) is included alongside the markdown to give LLMs extra context. Uncheck "Include metadata" in the settings if you only need the raw content.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I target specific sections of a webpage?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. Open Advanced options and enter any HTML selector, for example article, .post-body, or #main-content. All matching elements are joined automatically into one markdown output.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'How do I trim the markdown before it goes to an LLM?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'In the settings, uncheck "Include table of contents", "Include images" or "Include link URLs". Turning off link URLs keeps the link text. In Advanced options, add "Exclude selectors", such as nav, footer, .cookie-banner, to remove those elements before conversion. The same options work in the API.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'How does it handle JavaScript-rendered pages?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Enable "Wait for all the elements to load" in Advanced options. The tool renders the page in a real browser, waiting for every resource to finish before extracting content. This handles SPAs, client-side rendered frameworks, and lazy-loaded content.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I edit the markdown before downloading?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. Click the Edit button to modify, delete, or add content directly in the browser. Click Save to persist your changes. Copy and download actions always use the latest saved version.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Does it keep a history of my conversions?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. Your last 20 conversions are saved in your browser local storage. No account needed. Click any history item to reload the markdown, or use the copy and download buttons directly from the history card. History never expires.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I integrate URL to markdown conversion into my app?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. This tool is built on the Microlink Markdown API, which provides a simple REST endpoint. Integrate with any language: Node.js, Python, Ruby, or plain cURL. Use the Microlink SDK for Node.js, or hit the API directly from any HTTP client.'
-            }
-          }
-        ]
-      }
+      faqStructured(FAQ_QUESTIONS)
     ]}
   />
 )

@@ -1,3 +1,5 @@
+import { OFFER_CURRENCY } from '../../../helpers/schema-org'
+
 const CONTEXT = 'https://schema.org'
 
 const PROVIDER = {
@@ -9,7 +11,7 @@ const PROVIDER = {
 const FREE_TOOL_OFFER = {
   '@type': 'Offer',
   price: '0',
-  priceCurrency: 'USD',
+  priceCurrency: OFFER_CURRENCY,
   description: 'Free online tool with no login required.',
   priceValidUntil: '2028-12-31'
 }

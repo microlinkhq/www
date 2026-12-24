@@ -16,6 +16,7 @@ import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import ChromeExtensionBanner from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import { PDF_EXTENSION } from 'components/patterns/ExtensionStory/store-listings'
 import Faq from 'components/patterns/Faq/Faq'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 import ArrowLink from 'components/patterns/ArrowLink'
@@ -49,14 +50,13 @@ import { useCaptureTool } from 'components/patterns/Tools/capture/use-capture-to
 import { AdvancedOptions } from 'components/pages/pdf/tool/advanced-options'
 import { PDF_CAPTURE } from 'components/pages/pdf/tool/capture'
 import { OptionsGroup } from 'components/pages/pdf/tool/options-group'
-import { ExtensionPricing } from 'components/pages/pdf/tool/extension-pricing'
+import { EXTENSION_PRICING } from 'components/pages/pdf/tool/extension-pricing'
 import { PdfHowItWorks } from 'components/pages/pdf/tool/how-it-works'
 import { PageSetup } from 'components/pages/pdf/tool/page-setup'
 import { PDF_SETTINGS } from 'components/pages/pdf/tool/settings'
 import { SettingsCompareSlider } from 'components/pages/pdf/tool/settings-compare-slider'
 import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { DEFAULT_PLAN, ENTRY_VOLUME } from 'helpers/pro-plans'
 import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
 import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
 import {
@@ -64,7 +64,7 @@ import {
   ApiBannerImage,
   ApiBannerPicture
 } from 'components/patterns/Tools/marketing/api-banner'
-import { ORGANIZATION } from 'helpers/schema-org'
+import { OFFER_CURRENCY, ORGANIZATION } from 'helpers/schema-org'
 
 const FEATURES_LIST = [
   {
@@ -566,6 +566,172 @@ const Banner = () => (
   </ApiBanner>
 )
 
+const FAQ_QUESTIONS = [
+  {
+    question: 'How do I save a web page as a PDF?',
+    answer: (
+      <>
+        <div>
+          Paste the URL of the page you want to save, choose your paper format
+          and options, then click <b>Generate PDF</b>. The webpage is converted
+          to a downloadable PDF document in seconds. No login, no install.
+        </div>
+        <div>
+          See the <Link href='/docs/guides/pdf'>getting started guide</Link> for
+          a full walkthrough.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'My PDF looks different from the webpage. What can I do?',
+    answer: (
+      <>
+        <div>
+          Try switching <b>PDF Appearance</b> to <b>Screen View</b> for a closer
+          visual match. Enable <b>Wait for full load</b> if the page has
+          lazy-loaded images or animations. You can also adjust scale and
+          margins for a better fit.
+        </div>
+        <div>
+          Check the{' '}
+          <Link href='/docs/guides/pdf/troubleshooting'>
+            troubleshooting guide
+          </Link>{' '}
+          for more tips, or reach us at{' '}
+          <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'How do I export only specific pages from a PDF?',
+    answer: (
+      <>
+        <div>
+          Open the <b>Advanced</b> section in the sidebar and use the{' '}
+          <b>Page Range</b> inputs. Set <b>First page</b> and <b>Last page</b>{' '}
+          to control which pages are included in the final PDF.
+        </div>
+        <div>
+          For example, enter <b>1</b> and <b>1</b> to export just the first
+          page, <b>2</b> and <b>4</b> to get pages two through four, or leave{' '}
+          <b>Last page</b> empty to export everything from your starting page to
+          the end. If you only set <b>Last page</b>, the first page defaults
+          to&nbsp;1 automatically.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Is this online HTML to PDF converter free?',
+    answer: (
+      <>
+        <div>
+          Yes! You can convert up to{' '}
+          <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;web pages to PDF per day</b> for
+          free, with no credit card required. Every conversion includes all
+          features: paper format, margins, scaling, and landscape mode.
+        </div>
+        <div>
+          Building an app or an AI agent? Use the{' '}
+          <Link href='/pdf'>PDF API</Link> with a developer API key to generate
+          PDFs from your code.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Is there a Chrome extension for this website to PDF converter?',
+    answer: (
+      <>
+        <div>
+          Yes. The{' '}
+          <Link rel='nofollow' href={PDF_EXTENSION.storeUrl}>
+            Microlink Website to PDF
+          </Link>{' '}
+          Chrome extension brings this converter into your browser&apos;s side
+          panel. Paste up to <b>100 links</b>, pick your PDF options, and
+          download every document bundled in a single ZIP archive.
+        </div>
+        {EXTENSION_PRICING}
+      </>
+    )
+  },
+  {
+    question:
+      'Can I convert any URL to PDF, including private or authenticated pages?',
+    answer: (
+      <>
+        <div>
+          You can turn any publicly accessible link into a PDF document. For
+          authenticated or private pages behind a login, use the{' '}
+          <Link href='/docs/guides/pdf/private-pages'>private pages guide</Link>{' '}
+          to pass session cookies or headers via the API.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'What paper formats does the webpage to PDF converter support?',
+    answer: (
+      <>
+        <div>
+          The converter supports all standard paper sizes: A0 through A6,
+          Letter, Legal, and Tabloid. You can also set custom width and height
+          using CSS units (px, in, cm, mm).
+        </div>
+        <div>
+          See the{' '}
+          <Link href='/docs/guides/pdf/page-size-and-layout'>
+            page size and layout guide
+          </Link>{' '}
+          for detailed examples.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Can I integrate HTML to PDF conversion into my own application?',
+    answer: (
+      <>
+        <div>
+          Absolutely. This tool is built on the{' '}
+          <Link href='/pdf'>Microlink PDF API</Link>, a simple REST endpoint
+          that converts any URL to a PDF document. Integrate with Node.js,
+          Python, Ruby, or plain cURL.
+        </div>
+        <div>
+          Use the <Link href='/integrations/sdk'>Microlink SDK</Link> or hit the
+          API directly. Check the{' '}
+          <Link href='/docs/guides/pdf/embedding'>embedding guide</Link> for
+          delivery and integration patterns.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'How does caching work when converting web pages to PDF?',
+    answer: (
+      <>
+        <div>
+          PDFs are cached on our global CDN by default. Cached responses are
+          served instantly and <b>don't count against your daily limit</b>.
+          Cache lasts 24&nbsp;hours.
+        </div>
+        <div>
+          Turn off caching only when you need to save a page that changes
+          frequently. Read the{' '}
+          <Link href='/docs/guides/pdf/caching-and-performance'>
+            caching and performance guide
+          </Link>{' '}
+          for advanced strategies.
+        </div>
+      </>
+    )
+  }
+]
+
 const ProductInformation = () => (
   <Faq
     css={theme({
@@ -575,178 +741,7 @@ const ProductInformation = () => (
       borderTop: `${borders[1]} ${colors.pinkest}`,
       borderBottom: `${borders[1]} ${colors.pinkest}`
     })}
-    questions={[
-      {
-        question: 'How do I save a web page as a PDF?',
-        answer: (
-          <>
-            <div>
-              Paste the URL of the page you want to save, choose your paper
-              format and options, then click <b>Generate PDF</b>. The webpage is
-              converted to a downloadable PDF document in seconds. No login, no
-              install.
-            </div>
-            <div>
-              See the <Link href='/docs/guides/pdf'>getting started guide</Link>{' '}
-              for a full walkthrough.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'My PDF looks different from the webpage. What can I do?',
-        answer: (
-          <>
-            <div>
-              Try switching <b>PDF Appearance</b> to <b>Screen View</b> for a
-              closer visual match. Enable <b>Wait for full load</b> if the page
-              has lazy-loaded images or animations. You can also adjust scale
-              and margins for a better fit.
-            </div>
-            <div>
-              Check the{' '}
-              <Link href='/docs/guides/pdf/troubleshooting'>
-                troubleshooting guide
-              </Link>{' '}
-              for more tips, or reach us at{' '}
-              <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'How do I export only specific pages from a PDF?',
-        answer: (
-          <>
-            <div>
-              Open the <b>Advanced</b> section in the sidebar and use the{' '}
-              <b>Page Range</b> inputs. Set <b>First page</b> and{' '}
-              <b>Last page</b> to control which pages are included in the final
-              PDF.
-            </div>
-            <div>
-              For example, enter <b>1</b> and <b>1</b> to export just the first
-              page, <b>2</b> and <b>4</b> to get pages two through four, or
-              leave <b>Last page</b> empty to export everything from your
-              starting page to the end. If you only set <b>Last page</b>, the
-              first page defaults to&nbsp;1 automatically.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Is this online HTML to PDF converter free?',
-        answer: (
-          <>
-            <div>
-              Yes! You can convert up to{' '}
-              <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;web pages to PDF per day</b>{' '}
-              for free, with no credit card required. Every conversion includes
-              all features: paper format, margins, scaling, and landscape mode.
-            </div>
-            <div>
-              Building an app or an AI agent? Use the{' '}
-              <Link href='/pdf'>PDF API</Link> with a developer API key to
-              generate PDFs from your code.
-            </div>
-          </>
-        )
-      },
-      {
-        question:
-          'Is there a Chrome extension for this website to PDF converter?',
-        answer: (
-          <>
-            <div>
-              Yes. The{' '}
-              <Link rel='nofollow' href={PDF_EXTENSION.storeUrl}>
-                Microlink Website to PDF
-              </Link>{' '}
-              Chrome extension brings this converter into your browser&apos;s
-              side panel. Paste up to <b>100 links</b>, pick your PDF options,
-              and download every document bundled in a single ZIP archive.
-            </div>
-            <ExtensionPricing />
-          </>
-        )
-      },
-      {
-        question:
-          'Can I convert any URL to PDF, including private or authenticated pages?',
-        answer: (
-          <>
-            <div>
-              You can turn any publicly accessible link into a PDF document. For
-              authenticated or private pages behind a login, use the{' '}
-              <Link href='/docs/guides/pdf/private-pages'>
-                private pages guide
-              </Link>{' '}
-              to pass session cookies or headers via the API.
-            </div>
-          </>
-        )
-      },
-      {
-        question:
-          'What paper formats does the webpage to PDF converter support?',
-        answer: (
-          <>
-            <div>
-              The converter supports all standard paper sizes: A0 through A6,
-              Letter, Legal, and Tabloid. You can also set custom width and
-              height using CSS units (px, in, cm, mm).
-            </div>
-            <div>
-              See the{' '}
-              <Link href='/docs/guides/pdf/page-size-and-layout'>
-                page size and layout guide
-              </Link>{' '}
-              for detailed examples.
-            </div>
-          </>
-        )
-      },
-      {
-        question:
-          'Can I integrate HTML to PDF conversion into my own application?',
-        answer: (
-          <>
-            <div>
-              Absolutely. This tool is built on the{' '}
-              <Link href='/pdf'>Microlink PDF API</Link>, a simple REST endpoint
-              that converts any URL to a PDF document. Integrate with Node.js,
-              Python, Ruby, or plain cURL.
-            </div>
-            <div>
-              Use the <Link href='/integrations/sdk'>Microlink SDK</Link> or hit
-              the API directly. Check the{' '}
-              <Link href='/docs/guides/pdf/embedding'>embedding guide</Link> for
-              delivery and integration patterns.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'How does caching work when converting web pages to PDF?',
-        answer: (
-          <>
-            <div>
-              PDFs are cached on our global CDN by default. Cached responses are
-              served instantly and <b>don't count against your daily limit</b>.
-              Cache lasts 24&nbsp;hours.
-            </div>
-            <div>
-              Turn off caching only when you need to save a page that changes
-              frequently. Read the{' '}
-              <Link href='/docs/guides/pdf/caching-and-performance'>
-                caching and performance guide
-              </Link>{' '}
-              for advanced strategies.
-            </div>
-          </>
-        )
-      }
-    ]}
+    questions={FAQ_QUESTIONS}
   />
 )
 
@@ -767,87 +762,15 @@ export const Head = () => (
         url: 'https://microlink.io/tools/website-to-pdf',
         applicationCategory: ['DeveloperApplication', 'UtilitiesApplication'],
         operatingSystem: 'WebApplication',
-        provider: {
-          ...ORGANIZATION,
-          '@id': 'https://microlink.io/#organization'
-        },
+        provider: ORGANIZATION,
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'EUR',
+          priceCurrency: OFFER_CURRENCY,
           description: `Free tier: save up to ${KEYLESS_REQUESTS_PER_DAY} web pages as PDF per day, no credit card required`
         }
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'How do I save a web page as a PDF?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Paste the URL of the web page you want to save, choose your paper format and options, then click Generate PDF. Your PDF is ready to download in seconds. No login or install needed.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'How do I export only specific pages from a PDF?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Open the Advanced section and use the Page Range inputs. Set First page and Last page to control which pages are included: for example, 1 to 1 for a single page, or 2 to 4 for pages two through four. Leave Last page empty to export from your starting page to the end.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Is this online HTML to PDF converter free?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Yes! You can convert up to ${KEYLESS_REQUESTS_PER_DAY} web pages to PDF per day for free, with no credit card required. Every conversion includes all features: paper format, margins, scaling, and landscape mode. Building an app or an AI agent? Use the PDF API with a developer API key to generate PDFs from your code.`
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Is there a Chrome extension for this website to PDF converter?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Yes. The Microlink Website to PDF Chrome extension converts web pages to PDF from Chrome’s side panel. Paste up to 100 links and download every PDF bundled in a single ZIP. It is free to install with ${KEYLESS_REQUESTS_PER_DAY} conversions per day, and the ${DEFAULT_PLAN.name} plan of the Microlink PDF API unlocks ${ENTRY_VOLUME} conversions per month, with more on bigger plans.`
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I convert a URL to PDF or a link to a PDF document?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Absolutely. Just paste any URL (a full website, a single internet page, or a direct link) and the tool will convert it into a downloadable PDF document.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'What paper formats does the webpage to PDF converter support?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'The converter supports all standard paper sizes: A0 through A6, Letter, Legal, and Tabloid. You can also set custom width and height using CSS units (px, in, cm, mm).'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I integrate HTML to PDF conversion into my application?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. This tool is built on the Microlink PDF API, a simple REST endpoint. Integrate with Node.js, Python, Ruby, or plain cURL. Use the Microlink SDK or hit the API directly from any HTTP client.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'How does caching work when converting web pages to PDF?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: "PDFs are cached on a global CDN by default. Cached responses are served instantly and don't count against your daily limit. Cache lasts 24 hours."
-            }
-          }
-        ]
-      },
+      faqStructured(FAQ_QUESTIONS),
       {
         '@context': 'https://schema.org',
         '@type': 'HowTo',

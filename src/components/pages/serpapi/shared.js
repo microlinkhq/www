@@ -24,6 +24,7 @@ import {
   pricePerThousand
 } from 'helpers/pro-plans'
 import { formatNumber } from 'helpers/format-number'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 const SERPAPI_PRICING = 'https://serpapi.com/pricing'
 const SERPAPI_MARKDOWN = 'https://serpapi.com/markdown-output'
@@ -590,7 +591,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'serpapi',
   name: META.title,
   description: META.description,
-  currency: 'EUR',
   about: {
     '@type': 'Thing',
     name: 'SerpApi',
@@ -605,7 +605,7 @@ export const STRUCTURED = alternativeStructured({
       'serp api',
       'search api for ai agents'
     ],
-    price: String(DEFAULT_PLAN.monthlyPrice.EUR)
+    price: String(DEFAULT_PLAN.monthlyPrice[OFFER_CURRENCY])
   },
   faqItems: FAQ_ITEMS,
   keepFaqSpacing: true

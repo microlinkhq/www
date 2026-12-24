@@ -455,7 +455,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'clearbit',
   name: META.title,
   description: META.description,
-  currency: 'EUR',
   about: {
     '@type': 'Thing',
     name: 'Clearbit Logo API',

@@ -10,6 +10,7 @@ import Meta from 'components/elements/Meta/Meta'
 import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import { ScreenshotExtensionBanner } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import Faq from 'components/patterns/Faq/Faq'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import Layout from 'components/patterns/Layout'
 
 import { useForcedError } from 'components/hook/use-forced-error'
@@ -76,6 +77,7 @@ import {
 } from 'components/patterns/Tools/settings'
 import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 const FEATURES_LIST = [
   {
@@ -623,6 +625,167 @@ const USE_CASES = [
   }
 ]
 
+const FAQ_QUESTIONS = [
+  {
+    question: 'Is this bulk website screenshot tool really free?',
+    answer: (
+      <>
+        <div>
+          Yes! You can take up to{' '}
+          <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;bulk screenshots per day</b> for
+          free, with no credit card or account required. Free screenshots
+          include every feature:{' '}
+          <Link href='/tools/website-screenshot/full-page'>
+            full-page capture
+          </Link>
+          ,{' '}
+          <Link href='/tools/website-screenshot/mobile'>device emulation</Link>,
+          ad blocking, and PNG/JPG formats.
+        </div>
+        <div>
+          Automating screenshots in an app or an AI agent? Use the{' '}
+          <Link href='/screenshot'>Screenshot API</Link> with a developer API
+          key to capture them from your code.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'How many URLs can I screenshot at once?',
+    answer: (
+      <>
+        <div>
+          You can capture up to <b>25&nbsp;URLs</b> in a single batch. Paste
+          them one per line or comma-separated. Screenshots are processed
+          sequentially and you can track progress in real time.
+        </div>
+        <div>
+          All successful screenshots are packaged into a ZIP file that downloads
+          automatically. They're also saved to your browser's local storage for
+          24&nbsp;hours so you can re-download anytime.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Can I take a screenshot of all pages in a website?',
+    answer: (
+      <>
+        <div>
+          Yes. To screenshot all pages in a website, paste every URL you want to
+          capture into the text area, one per line. The tool will process them
+          all in order and deliver a ZIP with every screenshot. For pages behind
+          a login, see the{' '}
+          <Link href='/docs/guides/screenshot/private-pages'>
+            private pages guide
+          </Link>
+          .
+        </div>
+        <div>
+          If you need to automate this (e.g., feed URLs from a sitemap), use the{' '}
+          <Link href='/docs/guides/screenshot'>Microlink screenshot API</Link>{' '}
+          directly. You can parse your sitemap.xml, extract the URLs, and call
+          the API for each one programmatically.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'What happens if some screenshots fail?',
+    answer: (
+      <>
+        <div>
+          If a screenshot fails, the tool continues with the remaining URLs. At
+          the end you'll see a summary of which ones succeeded and which failed,
+          along with the reason. Successful screenshots are automatically
+          selected so you can download just the working ones as a ZIP. Check the{' '}
+          <Link href='/docs/guides/screenshot/troubleshooting'>
+            troubleshooting guide
+          </Link>{' '}
+          for common failure causes.
+        </div>
+        <div>
+          If you hit the daily rate limit ({KEYLESS_REQUESTS_PER_DAY} requests),
+          the remaining URLs will be skipped. Your limit resets the next day.
+        </div>
+      </>
+    )
+  },
+  {
+    question: "What's the quality of the bulk screenshots?",
+    answer: (
+      <>
+        <div>
+          Every screenshot is rendered at the highest quality settings using a
+          real Chromium browser. We then compress the images to the smallest
+          file size possible without visible quality loss. You get the same
+          output whether you capture one URL or twenty-five. See the{' '}
+          <Link href='/docs/guides/screenshot/customizing-output'>
+            customizing output guide
+          </Link>{' '}
+          for format and quality options.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Can I automate bulk website screenshots?',
+    answer: (
+      <>
+        <div>
+          Absolutely. This tool is built on the{' '}
+          <Link href='/docs/api/parameters/screenshot'>
+            Microlink screenshot API
+          </Link>
+          , which provides a simple REST endpoint. Send a URL, get back a
+          screenshot. Integrate with any language (Node.js, Python, Ruby, Go) or
+          plain cURL.
+        </div>
+        <div>
+          For Node.js, use the{' '}
+          <Link href='/integrations/sdk'>Microlink SDK</Link>. Loop over your
+          URLs, call the API for each, and you have a fully automated bulk
+          screenshot pipeline.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'How does caching work for bulk screenshots?',
+    answer: (
+      <>
+        <div>
+          Screenshots are cached on our global CDN ({CDN_EDGES} edge locations)
+          by default. Cached responses are served instantly and{' '}
+          <b>don't count against your daily limit</b>. Cache lasts for
+          24&nbsp;hours. Read the{' '}
+          <Link href='/docs/guides/screenshot/caching-and-performance'>
+            caching &amp; performance guide
+          </Link>{' '}
+          for fine-grained control.
+        </div>
+        <div>
+          This is especially useful for bulk captures: if you re-run the same
+          batch, cached URLs will resolve immediately. Turn off caching only if
+          you need a fresh screenshot of a page that changes frequently.
+        </div>
+      </>
+    )
+  }
+]
+
+const CONTACT_QUESTION = {
+  question: 'Any question or issue?',
+  answer: (
+    <>
+      <span>
+        We're always available at:{' '}
+        <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>
+      </span>
+    </>
+  )
+}
+
 const ProductInformation = () => (
   <Faq
     css={theme({
@@ -632,174 +795,7 @@ const ProductInformation = () => (
       borderTop: `${borders[1]} ${colors.pinkest}`,
       borderBottom: `${borders[1]} ${colors.pinkest}`
     })}
-    questions={[
-      {
-        question: 'Is this bulk website screenshot tool really free?',
-        answer: (
-          <>
-            <div>
-              Yes! You can take up to{' '}
-              <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;bulk screenshots per day</b>{' '}
-              for free, with no credit card or account required. Free
-              screenshots include every feature:{' '}
-              <Link href='/tools/website-screenshot/full-page'>
-                full-page capture
-              </Link>
-              ,{' '}
-              <Link href='/tools/website-screenshot/mobile'>
-                device emulation
-              </Link>
-              , ad blocking, and PNG/JPG formats.
-            </div>
-            <div>
-              Automating screenshots in an app or an AI agent? Use the{' '}
-              <Link href='/screenshot'>Screenshot API</Link> with a developer
-              API key to capture them from your code.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'How many URLs can I screenshot at once?',
-        answer: (
-          <>
-            <div>
-              You can capture up to <b>25&nbsp;URLs</b> in a single batch. Paste
-              them one per line or comma-separated. Screenshots are processed
-              sequentially and you can track progress in real time.
-            </div>
-            <div>
-              All successful screenshots are packaged into a ZIP file that
-              downloads automatically. They're also saved to your browser's
-              local storage for 24&nbsp;hours so you can re-download anytime.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Can I take a screenshot of all pages in a website?',
-        answer: (
-          <>
-            <div>
-              Yes. To screenshot all pages in a website, paste every URL you
-              want to capture into the text area, one per line. The tool will
-              process them all in order and deliver a ZIP with every screenshot.
-              For pages behind a login, see the{' '}
-              <Link href='/docs/guides/screenshot/private-pages'>
-                private pages guide
-              </Link>
-              .
-            </div>
-            <div>
-              If you need to automate this (e.g., feed URLs from a sitemap), use
-              the{' '}
-              <Link href='/docs/guides/screenshot'>
-                Microlink screenshot API
-              </Link>{' '}
-              directly. You can parse your sitemap.xml, extract the URLs, and
-              call the API for each one programmatically.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'What happens if some screenshots fail?',
-        answer: (
-          <>
-            <div>
-              If a screenshot fails, the tool continues with the remaining URLs.
-              At the end you'll see a summary of which ones succeeded and which
-              failed, along with the reason. Successful screenshots are
-              automatically selected so you can download just the working ones
-              as a ZIP. Check the{' '}
-              <Link href='/docs/guides/screenshot/troubleshooting'>
-                troubleshooting guide
-              </Link>{' '}
-              for common failure causes.
-            </div>
-            <div>
-              If you hit the daily rate limit ({KEYLESS_REQUESTS_PER_DAY}{' '}
-              requests), the remaining URLs will be skipped. Your limit resets
-              the next day.
-            </div>
-          </>
-        )
-      },
-      {
-        question: "What's the quality of the bulk screenshots?",
-        answer: (
-          <>
-            <div>
-              Every screenshot is rendered at the highest quality settings using
-              a real Chromium browser. We then compress the images to the
-              smallest file size possible without visible quality loss. You get
-              the same output whether you capture one URL or twenty-five. See
-              the{' '}
-              <Link href='/docs/guides/screenshot/customizing-output'>
-                customizing output guide
-              </Link>{' '}
-              for format and quality options.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Can I automate bulk website screenshots?',
-        answer: (
-          <>
-            <div>
-              Absolutely. This tool is built on the{' '}
-              <Link href='/docs/api/parameters/screenshot'>
-                Microlink screenshot API
-              </Link>
-              , which provides a simple REST endpoint. Send a URL, get back a
-              screenshot. Integrate with any language (Node.js, Python, Ruby,
-              Go) or plain cURL.
-            </div>
-            <div>
-              For Node.js, use the{' '}
-              <Link href='/integrations/sdk'>Microlink SDK</Link>. Loop over
-              your URLs, call the API for each, and you have a fully automated
-              bulk screenshot pipeline.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'How does caching work for bulk screenshots?',
-        answer: (
-          <>
-            <div>
-              Screenshots are cached on our global CDN ({CDN_EDGES} edge
-              locations) by default. Cached responses are served instantly and{' '}
-              <b>don't count against your daily limit</b>. Cache lasts for
-              24&nbsp;hours. Read the{' '}
-              <Link href='/docs/guides/screenshot/caching-and-performance'>
-                caching &amp; performance guide
-              </Link>{' '}
-              for fine-grained control.
-            </div>
-            <div>
-              This is especially useful for bulk captures: if you re-run the
-              same batch, cached URLs will resolve immediately. Turn off caching
-              only if you need a fresh screenshot of a page that changes
-              frequently.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Any question or issue?',
-        answer: (
-          <>
-            <span>
-              We're always available at:{' '}
-              <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>
-            </span>
-          </>
-        )
-      }
-    ]}
+    questions={[...FAQ_QUESTIONS, CONTACT_QUESTION]}
   />
 )
 
@@ -829,48 +825,11 @@ export const Head = () => (
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD',
+          priceCurrency: OFFER_CURRENCY,
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} screenshots per day`
         }
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'Is this bulk website screenshot tool really free?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Yes! You can take up to ${KEYLESS_REQUESTS_PER_DAY} bulk screenshots per day for free, with no credit card or account required. Free screenshots include every feature: full-page capture, device emulation, ad blocking, and PNG/JPG formats. Automating screenshots in an app or an AI agent? Use the Screenshot API with a developer API key to capture them from your code.`
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'How many URLs can I screenshot at once?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: "You can capture up to 25 URLs in a single batch. Paste them one per line or comma-separated. Screenshots are processed sequentially and you can track progress in real time. All successful screenshots are packaged into a ZIP file that downloads automatically. They're also saved to your browser's local storage for 24 hours so you can re-download anytime."
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I take a screenshot of all pages in a website?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. To screenshot all pages in a website, paste every URL you want to capture into the text area, one per line. The tool will process them all in order and deliver a ZIP with every screenshot. If you need to automate this (e.g., feed URLs from a sitemap), use the Microlink screenshot API directly. You can parse your sitemap.xml, extract the URLs, and call the API for each one programmatically.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: "What's the quality of the bulk screenshots?",
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Every screenshot is rendered at the highest quality settings using a real Chromium browser. We then compress the images to the smallest file size possible without visible quality loss. You get the same output whether you capture one URL or twenty-five.'
-            }
-          }
-        ]
-      }
+      faqStructured(FAQ_QUESTIONS)
     ]}
   />
 )

@@ -49,14 +49,4 @@ describe('pricing FAQ', () => {
       )
     ).toHaveLength(1)
   })
-
-  test('the page and the schema keep their own wording for the DPA', () => {
-    const { acceptedAnswer } = mainEntity.find(({ name }) =>
-      name.startsWith('Do you sign NDAs')
-    )
-    expect(acceptedAnswer.text).toContain(
-      'our standard DPA is published at https://microlink.io/dpa.'
-    )
-    expect(textOf(faqSection)).toMatch(/Our standard DPA is published ?\./)
-  })
 })

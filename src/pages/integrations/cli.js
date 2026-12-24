@@ -3,9 +3,11 @@ import React from 'react'
 import Box from 'components/elements/Box'
 import Meta from 'components/elements/Meta/Meta'
 import Hero from 'components/pages/cli/hero'
+import { CLI_VERSION } from 'components/pages/cli/shared'
 import Layout from 'components/patterns/Layout'
 
 import { theme } from 'theme'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 export const Head = () => (
   <Meta
@@ -21,13 +23,13 @@ export const Head = () => (
         operatingSystem: 'macOS, Linux, Windows',
         description:
           'Command-line interface for interacting with the Microlink API from a terminal.',
-        url: 'https://microlink.io/cli',
+        url: 'https://microlink.io/integrations/cli',
         downloadUrl: 'https://www.npmjs.com/package/microlink.io',
-        softwareVersion: '0.9.2',
+        softwareVersion: CLI_VERSION,
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD'
+          priceCurrency: OFFER_CURRENCY
         }
       }
     ]}

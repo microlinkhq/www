@@ -459,7 +459,6 @@ export const STRUCTURED = alternativeStructured({
   slug: 'embedly',
   name: 'Embedly Alternative with One Shared Request Quota |\u00a0Microlink',
   description: `Embedly’s API plan starts at $${COMPETITOR_PRICE}/month for ${EMBEDLY_VOLUME} Embed URLs, with ${EXTRACT_VOLUME_LABEL} Extract URLs and ${DISPLAY_VOLUME_LABEL} Display images bundled, and caps every plan at ${RATE_LIMIT_PER_SECOND} URLs/second. Microlink ${PLAN.name} is ${PLAN_PRICE}/month for ${PLAN.reqsPerMonth} requests across every endpoint, with no rate limit on paid plans, plus a built-in proxy on the same\u00a0plan.`,
-  currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
 

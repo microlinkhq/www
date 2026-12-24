@@ -23,7 +23,7 @@ import { Timings } from 'components/pages/markdown/timings'
 import { TokenSavings } from 'components/pages/markdown/token-savings'
 import { useRequestTimings } from 'components/hook/use-request-timings'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { ORGANIZATION, WEBSITE } from 'helpers/schema-org'
+import { OFFER_CURRENCY, ORGANIZATION, WEBSITE } from 'helpers/schema-org'
 
 const REPOS = ['browserless', 'html-get', 'metascraper']
 
@@ -59,7 +59,7 @@ export const Head = () => (
           offers: {
             '@type': 'Offer',
             price: '0',
-            priceCurrency: 'USD',
+            priceCurrency: OFFER_CURRENCY,
             description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day and proxy, headers and ttl. Paid plans scale for high concurrency.`
           },
           keywords:

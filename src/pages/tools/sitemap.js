@@ -9,6 +9,7 @@ import { editorTemplateHref } from 'helpers/editor-template-href'
 import { FunctionExampleCard } from 'components/patterns/FunctionExampleCard'
 import { sitemapCardCode } from 'helpers/get-sitemap-urls'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 const RobotsTxt = () => <Link href='/robots.txt'>robots.txt</Link>
 const SitemapXml = () => <Link href='/sitemap.xml'>sitemap.xml</Link>
@@ -299,7 +300,7 @@ export const Head = () => (
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD',
+          priceCurrency: OFFER_CURRENCY,
           description: 'Free online tool with a free Microlink account.',
           priceValidUntil: '2028-12-31'
         }

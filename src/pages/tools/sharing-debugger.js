@@ -8,6 +8,7 @@ import Faq from 'components/patterns/Faq/Faq'
 import { Link } from 'components/elements/Link'
 import { SharingDebuggerExtensionBanner } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 const TOP_FAQ_ITEMS = [
   {
@@ -342,7 +343,7 @@ export const Head = () => (
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD',
+          priceCurrency: OFFER_CURRENCY,
           description: 'Free online tool with no login required.',
           priceValidUntil: '2028-12-31'
         },

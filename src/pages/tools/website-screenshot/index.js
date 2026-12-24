@@ -19,6 +19,7 @@ import Meta from 'components/elements/Meta/Meta'
 import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import { ScreenshotExtensionBanner } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import Faq from 'components/patterns/Faq/Faq'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import Layout from 'components/patterns/Layout'
 
 import { CDN_EDGES } from 'helpers/cdn-edges'
@@ -69,6 +70,7 @@ import {
 } from 'components/pages/screenshot/tool/viewport/aspect-ratio'
 import { ViewportField } from 'components/pages/screenshot/tool/viewport/viewport-field'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 const SOLID_COLORS = [
   '#000000',
@@ -603,6 +605,87 @@ const USE_CASES = [
   }
 ]
 
+const FAQ_QUESTIONS = [
+  {
+    question: 'Is this website screenshot tool really free?',
+    answer: (
+      <>
+        <div>
+          Yes! You can take up to{' '}
+          <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;screenshots per day</b> for free,
+          with no credit card required. Free screenshots include all features:
+          full-page capture, device emulation, overlays, and multiple formats.
+        </div>
+        <div>
+          Building an app or an AI agent? Use the{' '}
+          <Link href='/screenshot'>Screenshot API</Link> with a developer API
+          key to take screenshots from your code.
+        </div>
+      </>
+    )
+  },
+  {
+    question: "What's the maximum screenshot size?",
+    answer: (
+      <>
+        <div>
+          On the screenshot tool, the maximum resolution area goes up to 8000px.
+          Even if the preview shows a smaller area, the actual screenshot will
+          be the full size.
+        </div>
+        <div>
+          On the API, there's no maximum size limit. You can take screenshots of
+          any size you need. See the{' '}
+          <Link href='/docs/guides/screenshot/browser-settings'>
+            browser settings guide
+          </Link>{' '}
+          for viewport and device emulation options.
+        </div>
+      </>
+    )
+  },
+  {
+    question: "What's the quality of the screenshots?",
+    answer: (
+      <>
+        <div>
+          We always use the best quality settings for the screenshots. Then we
+          compress the images to the smallest file size possible without losing
+          quality. Learn about all the available options in the{' '}
+          <Link href='/docs/guides/screenshot/customizing-output'>
+            customizing output guide
+          </Link>
+          .
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Can I integrate this into my application?',
+    answer: SCREENSHOT_API_ANSWER
+  },
+  {
+    question: 'How does caching work?',
+    answer: SCREENSHOT_CACHING_ANSWER
+  }
+]
+
+const CONTACT_QUESTION = {
+  question: 'Any question or issue?',
+  answer: (
+    <>
+      <span>
+        Check our{' '}
+        <Link href='/docs/guides/screenshot/troubleshooting'>
+          troubleshooting guide
+        </Link>{' '}
+        for common fixes, or reach us at:{' '}
+        <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>
+      </span>
+    </>
+  )
+}
+
 const ProductInformation = () => (
   <Faq
     css={theme({
@@ -612,86 +695,7 @@ const ProductInformation = () => (
       borderTop: `${borders[1]} ${colors.pinkest}`,
       borderBottom: `${borders[1]} ${colors.pinkest}`
     })}
-    questions={[
-      {
-        question: 'Is this website screenshot tool really free?',
-        answer: (
-          <>
-            <div>
-              Yes! You can take up to{' '}
-              <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;screenshots per day</b> for
-              free, with no credit card required. Free screenshots include all
-              features: full-page capture, device emulation, overlays, and
-              multiple formats.
-            </div>
-            <div>
-              Building an app or an AI agent? Use the{' '}
-              <Link href='/screenshot'>Screenshot API</Link> with a developer
-              API key to take screenshots from your code.
-            </div>
-          </>
-        )
-      },
-      {
-        question: "What's the maximum screenshot size?",
-        answer: (
-          <>
-            <div>
-              On the screenshot tool, the maximum resolution area goes up to
-              8000px. Even if the preview shows a smaller area, the actual
-              screenshot will be the full size.
-            </div>
-            <div>
-              On the API, there's no maximum size limit. You can take
-              screenshots of any size you need. See the{' '}
-              <Link href='/docs/guides/screenshot/browser-settings'>
-                browser settings guide
-              </Link>{' '}
-              for viewport and device emulation options.
-            </div>
-          </>
-        )
-      },
-      {
-        question: "What's the quality of the screenshots?",
-        answer: (
-          <>
-            <div>
-              We always use the best quality settings for the screenshots. Then
-              we compress the images to the smallest file size possible without
-              losing quality. Learn about all the available options in the{' '}
-              <Link href='/docs/guides/screenshot/customizing-output'>
-                customizing output guide
-              </Link>
-              .
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Can I integrate this into my application?',
-        answer: SCREENSHOT_API_ANSWER
-      },
-      {
-        question: 'How does caching work?',
-        answer: SCREENSHOT_CACHING_ANSWER
-      },
-      {
-        question: 'Any question or issue?',
-        answer: (
-          <>
-            <span>
-              Check our{' '}
-              <Link href='/docs/guides/screenshot/troubleshooting'>
-                troubleshooting guide
-              </Link>{' '}
-              for common fixes, or reach us at:{' '}
-              <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>
-            </span>
-          </>
-        )
-      }
-    ]}
+    questions={[...FAQ_QUESTIONS, CONTACT_QUESTION]}
   />
 )
 
@@ -722,48 +726,11 @@ export const Head = () => (
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD',
+          priceCurrency: OFFER_CURRENCY,
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} screenshots per day`
         }
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'Is this website screenshot tool really free?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Yes! You can take up to ${KEYLESS_REQUESTS_PER_DAY} screenshots per day for free, with no credit card required. Free screenshots include all features: full-page capture, device emulation, overlays, and multiple formats. Building an app or an AI agent? Use the Screenshot API with a developer API key to take screenshots from your code.`
-            }
-          },
-          {
-            '@type': 'Question',
-            name: "What's the maximum screenshot size?",
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: "On the screenshot tool, the maximum resolution area goes up to 8000px. On the API, there's no maximum size limit. You can take screenshots of any size you need."
-            }
-          },
-          {
-            '@type': 'Question',
-            name: "What's the quality of the screenshots?",
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'We always use the best quality settings for the screenshots. Then we compress the images to the smallest file size possible without losing quality.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I integrate this into my application?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Absolutely. The tool is built on the Microlink Screenshot API, which provides a simple REST endpoint. Integrate with any language: Node.js, Python, Ruby, or plain cURL. Use the Microlink SDK for Node.js, or hit the API directly from any HTTP client.'
-            }
-          }
-        ]
-      }
+      faqStructured(FAQ_QUESTIONS)
     ]}
   />
 )

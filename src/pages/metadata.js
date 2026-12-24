@@ -31,7 +31,7 @@ import {
   STARTING_PRICE_EUR
 } from 'helpers/pro-plans'
 import { SAVED_METADATA } from 'helpers/saved-metadata'
-import { ORGANIZATION, WEBSITE } from 'helpers/schema-org'
+import { OFFER_CURRENCY, ORGANIZATION, WEBSITE } from 'helpers/schema-org'
 
 const FEATURES = [
   {
@@ -109,7 +109,7 @@ export const Head = () => (
           offers: {
             '@type': 'Offer',
             price: '0',
-            priceCurrency: 'EUR',
+            priceCurrency: OFFER_CURRENCY,
             description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day. ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests, with bigger plans for production workloads.`,
             url: 'https://microlink.io/pricing'
           },

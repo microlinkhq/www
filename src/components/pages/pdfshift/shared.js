@@ -437,6 +437,5 @@ export const STRUCTURED = alternativeStructured({
   slug: 'pdfshift',
   name: 'PDFShift Alternative That Counts PDFs, Not Megabytes |\u00a0Microlink',
   description: META.description,
-  currency: 'USD',
   faqItems: FAQ_ITEMS
 })
