@@ -12,7 +12,11 @@ const WORKFLOWS = path.join(process.cwd(), '.github/workflows')
 const E2E = path.join(process.cwd(), 'test/e2e')
 const expression = body => `\${{ ${body} }}`
 const API_KEY_SECRET = expression('secrets.MICROLINK_API_KEY')
-const OPT_IN_GATES = ['HTML_TO_IMAGE_FREE']
+const UNSET_IN_LIVE = [
+  'AGENT_ROUTES_URL',
+  'HTML_TO_IMAGE_FREE',
+  'RENDER_PAGE_ORIGIN'
+]
 const REPOSITORY = 'microlinkhq/www'
 
 const workflow = name =>
@@ -42,7 +46,8 @@ describe('test workflow', () => {
 })
 
 describe('deploy routes workflow', () => {
-  const job = workflow('deploy-routes').jobs['deploy-routes']
+  const { on, jobs } = workflow('deploy-routes')
+  const job = jobs['deploy-routes']
   const routes = stepNamed(job, 'Test the deployed routes')
 
   test.each([
@@ -58,6 +63,10 @@ describe('deploy routes workflow', () => {
     }
 
     expect(runsFor(job, { event })).toBe(runs)
+  })
+
+  test('triggers on deployment statuses', () => {
+    expect(Object.keys(on)).toEqual(['deployment_status'])
   })
 
   test('tests the deployed commit against its own URL', () => {
@@ -126,7 +135,12 @@ describe('live workflow', () => {
     expect(runsFor(job, github)).toBe(runs)
   })
 
-  test('triggers every night and on pull requests that change it', () => {
+  test('triggers every night, on demand and on changes to itself', () => {
+    expect(Object.keys(on)).toEqual([
+      'workflow_dispatch',
+      'schedule',
+      'pull_request'
+    ])
     expect(on.schedule).toEqual([
       { cron: expect.stringMatching(/^\d+ \d+ \* \* \*$/) }
     ])
@@ -145,27 +159,23 @@ describe('live workflow', () => {
     )
   })
 
-  test('sets every variable an e2e test waits for, except opt-in ones', () => {
-    const gates = fs
-      .readdirSync(E2E, { recursive: true })
-      .filter(file => file.endsWith('.js'))
-      .map(file => fs.readFileSync(path.join(E2E, file), 'utf8'))
-      .flatMap(source =>
-        [...source.matchAll(/skipIf\(!(\w+)\)/g)].map(
-          ([, constant]) =>
-            source.match(
-              new RegExp(`const ${constant} =\\s*process\\.env\\.(\\w+)`)
-            )[1]
-        )
-      )
-
-    expect(gates).toEqual(expect.arrayContaining(OPT_IN_GATES))
-    expect(stepNamed(job, 'Test').env).toEqual(
-      Object.fromEntries(
-        gates
-          .filter(name => !OPT_IN_GATES.includes(name))
-          .map(name => [name, API_KEY_SECRET])
-      )
+  test('gives the tests every variable e2e reads, except unset ones', () => {
+    const variables = new Set(
+      fs
+        .readdirSync(E2E, { recursive: true })
+        .filter(file => file.endsWith('.js'))
+        .flatMap(file => [
+          ...fs
+            .readFileSync(path.join(E2E, file), 'utf8')
+            .matchAll(/process\.env\.(\w+)/g)
+        ])
+        .map(([, name]) => name)
     )
+    const { env } = stepNamed(job, 'Test')
+
+    expect([...variables].sort()).toEqual(
+      [...Object.keys(env), ...UNSET_IN_LIVE].sort()
+    )
+    expect(env.MICROLINK_API_KEY).toBe(API_KEY_SECRET)
   })
 })
