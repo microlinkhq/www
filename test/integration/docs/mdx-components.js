@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 import { FRONTMATTER, loadGatsbyMdxCompiler } from '../../utils/gatsby-mdx'
-import { SRC, relative } from '../../utils/jsx-source'
+import { SRC, filesIn, relative } from '../../utils/jsx-source'
 
 const COMPILE_ALL_TIMEOUT_MS = 30_000
 
@@ -24,11 +24,7 @@ const providedComponents = () => {
 
 const isContent = file => /\.mdx?$/.test(file)
 
-const contentFiles = () =>
-  fs
-    .readdirSync(SRC, { recursive: true })
-    .filter(isContent)
-    .map(file => path.join(SRC, file))
+const contentFiles = () => filesIn(SRC).filter(isContent)
 
 const undefinedComponents = async (compile, source, provided) => {
   const body = source.replace(FRONTMATTER, '')

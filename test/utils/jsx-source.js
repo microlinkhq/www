@@ -12,6 +12,12 @@ export const walk = dir =>
     return /\.[jt]sx?$/.test(entry.name) ? [full] : []
   })
 
+export const filesIn = dir =>
+  fs
+    .readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter(entry => entry.isFile())
+    .map(entry => path.join(entry.parentPath, entry.name))
+
 export const tagEndAt = (src, from) => {
   let depth = 0
   let quote = null

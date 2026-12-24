@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
-import { SRC, lineAt, relative } from '../utils/jsx-source'
+import { SRC, filesIn, lineAt, relative } from '../utils/jsx-source'
 
 const SHARED_SIGNUP_CODE = [
   'src/helpers/dashboard-url.js',
@@ -32,15 +32,9 @@ const RULES = [
 
 const hasRule = file => RULES.some(({ files }) => files.test(file))
 
-const srcFiles = () =>
-  fs
-    .readdirSync(SRC, { recursive: true, withFileTypes: true })
-    .filter(entry => entry.isFile())
-    .map(entry => path.join(entry.parentPath, entry.name))
-
 const sourceFiles = () => [
-  ...srcFiles(),
-  ...fs.readdirSync(process.cwd()).filter(file => /^gatsby-/.test(file))
+  ...filesIn(SRC),
+  ...fs.readdirSync(process.cwd()).filter(file => file.startsWith('gatsby-'))
 ]
 
 const offencesIn = (file, src) =>
@@ -101,7 +95,7 @@ describe('sign-up links', () => {
   })
 
   test('every source file type is either checked or cannot link', () => {
-    const unchecked = srcFiles().filter(
+    const unchecked = filesIn(SRC).filter(
       file => !hasRule(file) && !NON_LINKING_TYPES.includes(path.extname(file))
     )
 
