@@ -3,6 +3,7 @@ import {
   FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
   PRO_PLAN_FUNCTION_TIMEOUT_SECONDS
 } from '../../../../helpers/plan-timeouts'
+import { PAID_CONCURRENCY } from '../../../../helpers/pro-plans'
 
 export const CONTENT = {
   slug: 'scraping/load-more-and-pagination',
@@ -64,7 +65,7 @@ export const CONTENT = {
 const pages = [1, 2, 3, 4, 5].map(n => \`https://quotes.toscrape.com/page/\${n}/\`)
 const results = await Promise.all(pages.map(url => microlink.extract(url, rules)))
 const quotes = results.flatMap(result => result.quotes)`,
-        note: 'Each page is one request with the same rules, and the calls run concurrently with no throttling. An empty quotes array on a page past the end tells you where to stop.'
+        note: 'Each page is one request with the same rules, and the calls run concurrently, up to your plan\u2019s limit of requests at a time. An empty quotes array on a page past the end tells you where to stop.'
       },
       {
         label: '2 · Load more, clicked inside a function',
@@ -114,7 +115,7 @@ const quotes = results.flatMap(result => result.quotes)`,
       {
         kicker: 'Parallel by default',
         title: 'Pages are requests, not steps in a loop.',
-        body: 'When page URLs are predictable, fire them all at once. There is no throttling on the API, each page is cached on its own, and one failed page is one retry rather than a restarted crawl.',
+        body: 'When page URLs are predictable, fetch them in parallel, up to your plan\u2019s concurrency limit. Each page is cached on its own, and one failed page is one retry rather than a restarted crawl.',
         note: 'Each page uses the same nested rules as [scraping tables and repeated lists](/use-cases/scraping/tables-and-lists), so one rule set covers the whole listing.'
       },
       {
@@ -139,7 +140,7 @@ const quotes = results.flatMap(result => result.quotes)`,
     },
     {
       question: 'Can I scrape a paginated website in parallel?',
-      answer: `Yes. When pages have their own URLs, build the list of URLs and send one extraction request per page at the same time. The API applies no throttling; the free API key allows ${FREE_PLAN_REQUESTS_PER_DAY} requests per day in total.`
+      answer: `Yes. When pages have their own URLs, build the list of URLs and send one extraction request per page, in parallel. There is no per-second limit; paid plans run ${PAID_CONCURRENCY}, and the free API key allows ${FREE_PLAN_REQUESTS_PER_DAY} requests per day in total.`
     },
     {
       question:

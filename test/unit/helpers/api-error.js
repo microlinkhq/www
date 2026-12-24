@@ -132,3 +132,15 @@ describe('upgradeErrorFor', () => {
     })
   })
 })
+
+describe('a 429 for too many requests in flight', () => {
+  const refused = normalizeApiError.fromMql(
+    { statusCode: 429, code: 'ECONCURRENCY' },
+    'fallback'
+  )
+
+  it('keeps its code, so it is not read as a spent quota', () => {
+    expect(refused.code).toBe('ECONCURRENCY')
+    expect(isRateLimited(refused.code)).toBe(false)
+  })
+})

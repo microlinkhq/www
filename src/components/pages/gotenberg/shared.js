@@ -17,6 +17,7 @@ import {
   PDF_HERO_EXAMPLES,
   pdfComparisonRows
 } from 'components/pages/pdf/alternative'
+import { PAID_CONCURRENCY } from 'helpers/pro-plans'
 
 const COMPETITOR_VERSION = 'v9.12.0'
 const COMPETITOR_STARS = '13.7k'
@@ -246,7 +247,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How many PDFs can one Gotenberg container convert at once?',
-    text: `${CHROMIUM_CONCURRENT_CONVERSIONS} Chromium conversions at a time, while LibreOffice converts one file at a time. Chromium restarts every ${CHROMIUM_RESTART_AFTER} conversions by default, and the API times out after ${COMPETITOR_TIMEOUT_SECONDS} seconds by default. More traffic means more containers to run and pay for. Microlink publishes no conversions-per-minute or concurrency figure. ${PDF_TIME_BUDGET}`,
+    text: `${CHROMIUM_CONCURRENT_CONVERSIONS} Chromium conversions at a time, while LibreOffice converts one file at a time. Chromium restarts every ${CHROMIUM_RESTART_AFTER} conversions by default, and the API times out after ${COMPETITOR_TIMEOUT_SECONDS} seconds by default. More traffic means more containers to run and pay for. Microlink publishes no conversions-per-minute figure. Its paid plans run ${PAID_CONCURRENCY}. ${PDF_TIME_BUDGET}`,
     answer: (
       <>
         <div>
@@ -258,8 +259,8 @@ export const FAQ_ITEMS = [
         </div>
         <div>More traffic means more containers to run and pay&nbsp;for.</div>
         <div>
-          Microlink publishes no conversions-per-minute or concurrency figure.{' '}
-          {PDF_TIME_BUDGET}
+          Microlink publishes no conversions-per-minute figure. Its paid plans
+          run {PAID_CONCURRENCY}. {PDF_TIME_BUDGET}
         </div>
       </>
     )

@@ -78,7 +78,7 @@ export const WEBSITE_SCREENSHOT = [
     name: 'Screenshots under traffic spikes',
     cta: 'Handle traffic spikes',
     blurb:
-      'Absorb bursts of screenshot traffic without a browser pool: no throttling, parallel requests and a cache whose hits are free.',
+      'Absorb bursts of screenshot traffic without a browser pool: no per-minute rate limit, parallel requests and a cache whose hits are free.',
     keywords: [
       'high volume screenshots',
       'screenshot api rate limits',

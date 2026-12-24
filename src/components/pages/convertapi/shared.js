@@ -382,7 +382,7 @@ export const FAQ_ITEMS = [
 
 export const CTA = {
   caption:
-    'Turn web pages and office documents into PDFs from a URL, one request each, with no rate limit on paid\u00a0plans.',
+    'Turn web pages and office documents into PDFs from a URL, one request each, with no per-minute rate limit on paid\u00a0plans.',
   cta: 'alternative-convertapi:footer-cta',
   links: [
     { href: '/pdf', label: 'Explore the PDF API' },

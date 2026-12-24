@@ -1,4 +1,4 @@
-import { TOP_PLAN, UPTIME_SLA } from 'helpers/pro-plans'
+import { TOP_PLAN, UPTIME_SLA, PAID_CONCURRENCY_SPAN } from 'helpers/pro-plans'
 import {
   FREE_PLAN_CONCURRENT_REQUESTS,
   FREE_PLAN_REQUESTS_PER_DAY
@@ -42,7 +42,12 @@ export const comparisonRows = entryPlan => [
   },
   {
     label: 'Concurrency',
-    values: [String(FREE_PLAN_CONCURRENT_REQUESTS), '∞', '∞', '∞']
+    values: [
+      String(FREE_PLAN_CONCURRENT_REQUESTS),
+      PAID_CONCURRENCY_SPAN,
+      `Up to ${TOP_PLAN.concurrency}`,
+      'Custom'
+    ]
   },
   {
     label: 'Request timeout',

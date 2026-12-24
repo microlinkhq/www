@@ -25,7 +25,8 @@ import {
   ENTRY_VOLUME,
   STARTING_PRICE_USD,
   UPTIME_SLA,
-  planForVolume
+  planForVolume,
+  PAID_CONCURRENCY
 } from 'helpers/pro-plans'
 
 const CHECKED_AT = '2026-12-03'
@@ -58,7 +59,7 @@ export const HERO = {
   slug: 'linkpreview',
   competitor: 'LinkPreview.net',
   headline: 'with no hourly\u00a0cap',
-  caption: `LinkPreview.net meters its ${FREE.name}, ${BASIC.name} and ${PRO.name} plans by the hour and ${ENTERPRISE.name} by the minute, and keeps its Free and Basic plans for personal use. Microlink ${DEFAULT_PLAN.name} is ${STARTING_PRICE_USD} a month for ${ENTRY_VOLUME} requests, with no rate limit on paid plans and the logo, embed and palette in the same\u00a0response.`
+  caption: `LinkPreview.net meters its ${FREE.name}, ${BASIC.name} and ${PRO.name} plans by the hour and ${ENTERPRISE.name} by the minute, and keeps its Free and Basic plans for personal use. Microlink ${DEFAULT_PLAN.name} is ${STARTING_PRICE_USD} a month for ${ENTRY_VOLUME} requests, with no per-minute rate limit on paid plans and the logo, embed and palette in the same\u00a0response.`
 }
 
 export const PRICE_COMPARISON = {
@@ -123,8 +124,8 @@ const WHY_SWITCH_ITEMS = [
         <b>{REQUESTS_PER_SECOND_PER_DOMAIN} request per second to one domain</b>
         , which fails with error 426. A newsletter or a viral thread that shares
         many links at once runs into both. Microlink has{' '}
-        <b>no rate limit on paid plans</b>, so the monthly quota is the only
-        limit.
+        <b>no per-minute rate limit on paid plans</b>, which run{' '}
+        {PAID_CONCURRENCY}.
       </>
     )
   },
@@ -280,7 +281,7 @@ export const FAQ_ITEMS = [
       ENTERPRISE.requestsPerMinute
     } requests per minute, both for commercial use. Microlink ${
       DEFAULT_PLAN.name
-    } is ${STARTING_PRICE_USD}/month for ${ENTRY_VOLUME} requests, ${ENTRY_RATE_USD} per 1,000, with no rate limit on paid\u00a0plans.`
+    } is ${STARTING_PRICE_USD}/month for ${ENTRY_VOLUME} requests, ${ENTRY_RATE_USD} per 1,000, with no per-minute rate limit on paid\u00a0plans.`
   },
   {
     question: 'Is LinkPreview.net cheaper than Microlink?',
@@ -366,7 +367,7 @@ export const CTA = {
 
 export const META = {
   title: 'LinkPreview.net Alternative With No Hourly Cap',
-  description: `Microlink vs LinkPreview.net: ${ENTRY_VOLUME} requests a month for ${STARTING_PRICE_USD}, no rate limit on paid plans, plus logo, oEmbed and JavaScript rendering.`
+  description: `Microlink vs LinkPreview.net: ${ENTRY_VOLUME} requests a month for ${STARTING_PRICE_USD}, no per-minute rate limit on paid plans, plus logo, oEmbed and JavaScript rendering.`
 }
 
 export const STRUCTURED = alternativeStructured({

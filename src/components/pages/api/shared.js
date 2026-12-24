@@ -360,7 +360,7 @@ export const ENTERPRISE_ITEMS = [
     icon: Activity,
     hue: 'teal',
     description:
-      'On every paid plan. Enterprise adds service credits and no rate limits, so traffic spikes are served, not throttled.'
+      'On every paid plan. Enterprise adds service credits, and traffic past your quota is served and settled later.'
   },
   {
     title: 'Your storage and CDN',

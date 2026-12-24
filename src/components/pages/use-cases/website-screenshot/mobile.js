@@ -62,7 +62,7 @@ export const CONTENT = {
       {
         label: '3 · Capture a device matrix in one job',
         sdk: "const devices = ['iPhone 15 Pro', 'Pixel 5', 'iPad Pro']\n\nconst captures = await Promise.all(\n  devices.map(device =>\n    microlink.screenshot('https://example.com', { device })\n  )\n)",
-        note: 'Each device is its own request and its own cache entry. There is no throttling, so the three captures run in parallel within your quota.'
+        note: 'Each device is its own request and its own cache entry. The three captures fit inside every paid plan’s concurrency limit, so they run in parallel.'
       },
       {
         label: '4 · The same request in any language',

@@ -10,7 +10,7 @@ import {
   CurrencyProvider,
   useCurrencyContext
 } from 'components/hook/use-currency'
-import { isRateLimited } from 'helpers/api-error'
+import { isQuotaRefusal } from 'helpers/api-error'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
@@ -50,9 +50,7 @@ const entryPlanFacts = plan => [
 export const hasUpgradePrompt = code => Object.hasOwn(PROMPTS, code)
 
 export const upgradeCodeFor = error => {
-  const rateLimited =
-    isRateLimited(error?.code) || isRateLimited(error?.statusCode)
-  if (rateLimited) return error?.keyed ? null : 'ERATE'
+  if (isQuotaRefusal(error)) return error?.keyed ? null : 'ERATE'
   return hasUpgradePrompt(error?.code) ? error.code : null
 }
 

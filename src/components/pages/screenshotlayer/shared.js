@@ -13,7 +13,11 @@ import {
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { planForVolume, pricePerThousand } from 'helpers/pro-plans'
+import {
+  planForVolume,
+  pricePerThousand,
+  PAID_CONCURRENCY
+} from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
@@ -202,7 +206,7 @@ export const PRICE_COMPARISON = {
   title: (
     <AlternativePricingTitle
       lead='Screenshotlayer costs less.'
-      highlight={'Microlink has no rate\u00a0cap.'}
+      highlight={'Microlink has no per\u2011minute\u00a0cap.'}
     />
   ),
   caption: `Microlink\u00a0${PLAN.name} bills requests: ${MICROLINK_VOLUME_LABEL} for ${MICROLINK_PRICE_LABEL}\u00a0per\u00a0month. Screenshotlayer\u00a0Professional bills snapshots: ${COMPETITOR_VOLUME_LABEL} for ${COMPETITOR_PRICE_LABEL}\u00a0per\u00a0month.`,
@@ -236,7 +240,7 @@ export const PRICE_COMPARISON = {
 }
 
 export const CTA = {
-  caption: `No rate limit on paid plans, ${SPEED.averageRatio}× faster on average in our benchmark, and PDF, metadata, and previews on the same key.`,
+  caption: `No per-minute rate limit on paid plans, ${SPEED.averageRatio}× faster on average in our benchmark, and PDF, metadata, and previews on the same key.`,
   cta: 'alternative-screenshotlayer:footer-cta',
   links: [
     { href: '/screenshot', label: 'Explore the Screenshot API' },
@@ -287,7 +291,7 @@ export const FAQ_ITEMS = [
   {
     question:
       'How do Microlink and Screenshotlayer differ on rate limits and concurrency?',
-    text: 'Screenshotlayer publishes explicit per-minute caps: 2 requests per minute on Free, 30 per minute on Basic, and 45 per minute on Professional and Enterprise. The docs also recommend limiting paid plans to about 1 request every 2 seconds for best performance. Microlink has no rate limit on paid\u00a0plans.',
+    text: `Screenshotlayer publishes explicit per-minute caps: 2 requests per minute on Free, 30 per minute on Basic, and 45 per minute on Professional and Enterprise. The docs also recommend limiting paid plans to about 1 request every 2 seconds for best performance. Microlink has no per-minute rate limit on paid plans, which run ${PAID_CONCURRENCY}.`,
     answer: (
       <>
         <div>
@@ -298,8 +302,8 @@ export const FAQ_ITEMS = [
           <b>1 request every 2 seconds</b> for best&nbsp;performance.
         </div>
         <div>
-          Microlink has no rate limit on paid plans. Bursts run at whatever rate
-          you send, up to the monthly&nbsp;quota.
+          Microlink has no per-minute rate limit on paid plans, which run{' '}
+          {PAID_CONCURRENCY}.
         </div>
       </>
     )
@@ -398,7 +402,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'No rate limit on paid\u00a0plans',
+    microlink: 'No per\u2011minute limit on paid\u00a0plans',
     screenshotlayer: `${COMPETITOR_RATE_LIMIT}/min on\u00a0Professional`
   },
   {
@@ -497,13 +501,13 @@ const COMPARISON_DATA = [
 const WHY_SWITCH_ITEMS = [
   {
     number: '01',
-    title: 'No rate limit on paid\u00a0plans',
+    title: 'No per\u2011minute rate\u00a0limit',
     description: (
       <>
         Screenshotlayer publishes <b>30&nbsp;requests/minute on Basic</b> and{' '}
         <b>45&nbsp;requests/minute on Professional</b>, then recommends keeping
         paid usage around <b>1 request every 2 seconds</b> for best performance.
-        Microlink has <b>no rate limit on paid plans</b>.
+        Microlink has <b>no per-minute rate limit on paid plans</b>.
       </>
     )
   },
@@ -599,8 +603,7 @@ const HONESTY_ITEMS = [
   },
   {
     title: 'Dedicated\u2011worker model',
-    description:
-      'Screenshotlayer publishes dedicated worker counts on paid plans, so concurrency is a number you read before you\u00a0buy.'
+    description: `Screenshotlayer publishes dedicated worker counts on paid plans. Microlink caps requests at a time, ${PAID_CONCURRENCY}, without reserving workers for\u00a0you.`
   },
   {
     title: 'Simple signed image URL\u00a0flow',
@@ -611,13 +614,13 @@ const HONESTY_ITEMS = [
 
 export const META = {
   title: 'Screenshotlayer Alternative for More Throughput',
-  description: `Microlink vs Screenshotlayer: no rate limit on paid plans, ${SPEED.averageRatio}× faster on average in our benchmark, and PDF, metadata, and link previews on one key.`
+  description: `Microlink vs Screenshotlayer: no per-minute rate limit on paid plans, ${SPEED.averageRatio}× faster on average in our benchmark, and PDF, metadata, and link previews on one key.`
 }
 
 export const STRUCTURED = alternativeStructured({
   slug: 'screenshotlayer',
   name: 'Screenshotlayer Alternative for More Throughput |\u00a0Microlink',
-  description: `Compare Microlink and Screenshotlayer when bursty screenshot workloads start running into plan caps, overages, and slower cold starts. Microlink has no rate limit on paid plans, covers ${MICROLINK_VOLUME_LABEL} requests on ${PLAN.name} for ${MICROLINK_PRICE_LABEL} a month, and was ${SPEED.averageRatio}× faster on average on the ${SPEED.urls} shared benchmark\u00a0URLs.`,
+  description: `Compare Microlink and Screenshotlayer when bursty screenshot workloads start running into plan caps, overages, and slower cold starts. Microlink has no per-minute rate limit on paid plans, covers ${MICROLINK_VOLUME_LABEL} requests on ${PLAN.name} for ${MICROLINK_PRICE_LABEL} a month, and was ${SPEED.averageRatio}× faster on average on the ${SPEED.urls} shared benchmark\u00a0URLs.`,
   faqItems: FAQ_ITEMS
 })
 

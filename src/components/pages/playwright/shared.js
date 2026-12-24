@@ -18,7 +18,9 @@ import {
   STARTING_PRICE_USD,
   TOP_PLAN,
   TOP_PRICE_USD,
-  TOP_VOLUME
+  TOP_VOLUME,
+  PAID_CONCURRENCY,
+  PAID_CONCURRENCY_SPAN
 } from 'helpers/pro-plans'
 import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 
@@ -224,9 +226,9 @@ export const COMPARISON = {
     {
       feature: 'Requests in parallel',
       href: '/docs/api/basics/rate-limit',
-      microlink: 'Unthrottled on paid plans',
+      microlink: `${PAID_CONCURRENCY_SPAN} on paid plans`,
       playwright: 'As many as you host',
-      note: `On a paid Microlink plan, parallelism is capped only by the requests left in the month. A free key handles ${FREE_PLAN_CONCURRENT_REQUESTS} in flight. With Playwright, the ceiling is the browsers your machines can hold.`
+      note: `Paid Microlink plans run ${PAID_CONCURRENCY}. A free key handles ${FREE_PLAN_CONCURRENT_REQUESTS} in flight. With Playwright, the ceiling is the browsers your machines can hold.`
     },
     {
       feature: 'Custom code on the page',
@@ -418,12 +420,12 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What are the rate limits?',
-    text: `Paid plans apply no throttling: run as many parallel requests as the monthly quota allows. The free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} requests at a time against ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, and the same ${KEYLESS_REQUESTS_PER_DAY} screenshot, PDF or metadata requests a day work with no key at all. Functions need the key.`,
+    text: `Paid plans have no per-minute rate limit and run ${PAID_CONCURRENCY}. The free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} requests at a time against ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, and the same ${KEYLESS_REQUESTS_PER_DAY} screenshot, PDF or metadata requests a day work with no key at all. Functions need the key.`,
     answer: (
       <div>
-        Paid plans apply no throttling: run as many parallel requests as the
-        monthly <Link href='/docs/api/basics/rate-limit'>quota</Link> allows.
-        The free API key runs {FREE_PLAN_CONCURRENT_REQUESTS}&nbsp;requests at a
+        Paid plans have no per-minute rate limit and run{' '}
+        <Link href='/docs/api/basics/rate-limit'>{PAID_CONCURRENCY}</Link>. The
+        free API key runs {FREE_PLAN_CONCURRENT_REQUESTS}&nbsp;requests at a
         time against {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day, and{' '}
         {KEYLESS_REQUESTS_PER_DAY}&nbsp;screenshot, PDF or metadata requests a
         day work with no key at all. Functions need the key.

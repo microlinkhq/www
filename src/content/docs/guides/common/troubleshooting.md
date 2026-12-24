@@ -61,6 +61,7 @@ These errors point directly to setup issues and apply to all workflows:
 | `ETTL` | `ttl` used without an API key | Send an API key, the free one included |
 | `ESTTL` | `staleTtl` used without an API key | Send an API key, the free one included |
 | `ERATE` | Rate limit reached | Wait for reset or upgrade |
+| `ECONCURRENCY` | Too many requests in flight | Wait a second and retry |
 | `EINVALURL` | URL format is invalid | Check protocol and hostname |
 | `EFORBIDDENURL` | URL resolves to a forbidden IP | Use a public URL |
 | `EMAXREDIRECTS` | More than 10 redirects | Provide the final destination URL |

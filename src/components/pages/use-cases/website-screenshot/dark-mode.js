@@ -108,7 +108,7 @@ export const CONTENT = {
         kicker: 'Comparable output',
         title: 'Light and dark captures share every other setting.',
         body: 'The theme is one option among many, so the two captures have the same viewport, the same waits and the same blocked ads. A side-by-side comparison shows theme differences only, which is what a visual regression suite needs.',
-        note: 'Running both themes from the same job is a map over two values, and there is no throttling on parallel requests.'
+        note: 'Running both themes from the same job is a map over two values, and two parallel requests fit inside every plan’s concurrency limit.'
       },
       {
         kicker: 'Escape hatch',

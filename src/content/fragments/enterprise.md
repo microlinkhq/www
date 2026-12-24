@@ -33,7 +33,7 @@ Included volume is sized to your usage. What you pay for is <Annotation variant=
 - Your own API endpoint, isolated from other customers, backed by a dedicated pool of always-ready browsers.
 - Your own S3-like storage for assets, with no time-to-live (TTL) restrictions.
 - Your own worldwide CDN: {CDN_EDGES} nodes, powered by Cloudflare.
-- <Annotation>Never rate-limited</Annotation>. Traffic spikes are served, not blocked: bursts flow and settle up later, with no throttling or surprise cutoffs.
+- <Annotation>No quota cutoffs</Annotation>. Traffic spikes past your volume are served, not blocked, and settle up later.
 - <Annotation variant='underline'>99.9% uptime SLA</Annotation>, backed by service credits and response-time credits.
 - Priority support via email and a dedicated Slack channel, with direct access to the Microlink team and a 12-hour maximum response time.
 - Enterprise onboarding and launch validation.

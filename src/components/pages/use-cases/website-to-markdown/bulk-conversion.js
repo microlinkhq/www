@@ -1,9 +1,13 @@
+import {
+  ENTRY_CONCURRENCY,
+  PAID_CONCURRENCY
+} from '../../../../helpers/pro-plans'
 export const CONTENT = {
   slug: 'website-to-markdown/bulk-conversion',
   head: {
     title: 'Bulk URL to Markdown conversion with per-URL caching',
     description:
-      'Convert thousands of URLs to Markdown without a scraper fleet: parallel requests with no throttling, a cache per URL and refreshes in the background.'
+      'Convert thousands of URLs to Markdown without a scraper fleet: parallel requests, a cache per URL and refreshes in the background.'
   },
   hero: {
     title: 'Convert URLs to Markdown in bulk, in parallel and cached',
@@ -17,7 +21,7 @@ export const CONTENT = {
     paragraphs: [
       'A thousand pages are a thousand fetches, some of them browser renders, all of them needing retries, timeouts and cleanup. Run them one by one and the job takes hours. Run them all at once on your own machines and you are now operating a browser pool.',
       'A scraper fleet has to be sized for the initial crawl and then sits idle until the next one. Every re-crawl renders pages that did not change, because nothing remembers the last result. Add a rate limiter on the API side and a one-hour job turns into a day of backoff logic.',
-      'Microlink applies [no throttling](/docs/api/basics/rate-limit), so parallel requests run as fast as your quota allows. Every URL is cached for 24 hours by default and for up to 31 days with [ttl](/docs/api/parameters/ttl), and [staleTtl](/docs/api/parameters/staleTtl) serves the cached copy instantly while refreshing behind it. Cache hits do not count against your quota, so re-indexing an unchanged site is close to free.'
+      `Microlink has no per-second rate limit, and paid plans run [${PAID_CONCURRENCY}](/docs/api/basics/rate-limit). Every URL is cached for 24 hours by default and for up to 31 days with [ttl](/docs/api/parameters/ttl), and [staleTtl](/docs/api/parameters/staleTtl) serves the cached copy instantly while refreshing behind it. Cache hits do not count against your quota, so re-indexing an unchanged site is close to free.`
     ]
   },
   how: {
@@ -27,8 +31,8 @@ export const CONTENT = {
     steps: [
       {
         label: '1 · Convert a batch with a bounded pool',
-        sdk: "const pool = async (items, limit, worker) => {\n  const results = []\n  let cursor = 0\n  const run = async () => {\n    while (cursor < items.length) {\n      const index = cursor++\n      results[index] = await worker(items[index])\n    }\n  }\n  await Promise.all(Array.from({ length: limit }, run))\n  return results\n}\n\nconst documents = await pool(urls, 25, url =>\n  microlink.markdown(url, {\n    selector: 'main',\n    meta: false,\n    ttl: '7d',\n    staleTtl: '1d',\n    retry: 3\n  })\n)",
-        note: 'Twenty-five workers pull from the list until it is empty, and each call resolves to the Markdown of the main element. The pool protects your memory and the target site; Microlink itself does not throttle.'
+        sdk: `const pool = async (items, limit, worker) => {\n  const results = []\n  let cursor = 0\n  const run = async () => {\n    while (cursor < items.length) {\n      const index = cursor++\n      results[index] = await worker(items[index])\n    }\n  }\n  await Promise.all(Array.from({ length: limit }, run))\n  return results\n}\n\nconst documents = await pool(urls, ${ENTRY_CONCURRENCY}, url =>\n  microlink.markdown(url, {\n    selector: 'main',\n    meta: false,\n    ttl: '7d',\n    staleTtl: '1d',\n    retry: 3\n  })\n)`,
+        note: `${ENTRY_CONCURRENCY} workers pull from the list until it is empty, and each call resolves to the Markdown of the main element. ${ENTRY_CONCURRENCY} requests at a time fits every paid plan; raise the number to your plan's limit.`
       },
       {
         label: '2 · Discover URLs with the links method',
@@ -91,9 +95,9 @@ export const CONTENT = {
       'The first crawl is a fixed cost. Every crawl after that should cost only what changed, which is the same logic behind [configurable cache TTLs](/features/ttl) on every Microlink request.',
     cards: [
       {
-        kicker: 'No throttling',
-        title: 'The batch runs at the speed of your quota.',
-        body: 'There is no per-second rate limiter, so you can send as many parallel requests as your quota allows and they are processed as they arrive. When the quota runs out the API answers with HTTP 429 and the ERATE error code, an explicit signal instead of a silent slowdown.',
+        kicker: 'No per-second limit',
+        title: 'The batch runs as wide as your plan.',
+        body: `There is no per-second rate limiter: paid plans run ${PAID_CONCURRENCY}. A request past your limit answers HTTP 429 with the ECONCURRENCY error code, and a spent quota answers 429 with ERATE, explicit signals instead of a silent slowdown.`,
         note: 'The same fan-out pattern drives [bulk PDF generation](/use-cases/website-to-pdf/batch-generation) and [screenshots under traffic spikes](/use-cases/website-screenshot/traffic-spikes), with the options of each API.'
       },
       {
@@ -113,8 +117,7 @@ export const CONTENT = {
   faq: [
     {
       question: 'How many URLs can I convert to Markdown in parallel?',
-      answer:
-        'As many as your quota allows. Microlink does not apply per-second throttling, so concurrency is your decision. A bounded pool on your side, such as the 25 workers in the example, keeps your memory flat and avoids hammering the target site.'
+      answer: `As many as your plan allows: paid plans run ${PAID_CONCURRENCY}. A bounded pool on your side, such as the ${ENTRY_CONCURRENCY} workers in the example, stays inside the limit, keeps your memory flat and avoids hammering the target site.`
     },
     {
       question: 'Does re-converting a cached URL to Markdown use my quota?',

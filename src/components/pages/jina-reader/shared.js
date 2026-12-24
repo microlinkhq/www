@@ -18,7 +18,8 @@ import {
   STARTING_PRICE_USD,
   TOP_PLAN,
   TOP_PRICE_USD,
-  TOP_VOLUME
+  TOP_VOLUME,
+  PAID_CONCURRENCY
 } from 'helpers/pro-plans'
 import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 
@@ -171,9 +172,9 @@ export const COMPARISON = {
     {
       feature: 'Requests per minute',
       href: '/docs/api/basics/rate-limit',
-      microlink: 'No throttling on paid plans',
+      microlink: 'No per-minute limit on paid plans',
       jina: '20 to 5,000',
-      note: `Paid Microlink plans run as many parallel requests as the monthly quota allows; the free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} at a time. Reader publishes 20 RPM without a key and 5,000 RPM on its premium key.`
+      note: `Paid Microlink plans run ${PAID_CONCURRENCY}; the free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} at a time. Reader publishes 20 RPM without a key and 5,000 RPM on its premium key.`
     },
     {
       feature: 'Page metadata',
@@ -376,16 +377,14 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What are the rate limits?',
-    text: `Microlink applies no throttling on paid plans: you can run as many parallel requests as your monthly quota allows, and the quota is the only ceiling. The free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} requests at a time against a daily quota. Reader publishes 20 requests per minute without an API key and 5,000 per minute on its premium key.`,
+    text: `Microlink has no per-minute rate limit on paid plans, which run ${PAID_CONCURRENCY}. The free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} requests at a time against a daily quota. Reader publishes 20 requests per minute without an API key and 5,000 per minute on its premium key.`,
     answer: (
       <div>
-        Microlink applies no throttling on paid plans: run as many parallel
-        requests as the monthly{' '}
-        <Link href='/docs/api/basics/rate-limit'>quota</Link> allows, and the
-        quota is the only ceiling. The free API key runs{' '}
-        {FREE_PLAN_CONCURRENT_REQUESTS}&nbsp;requests at a time against a daily
-        quota. Reader publishes 20 requests per minute without an API key and
-        5,000 per minute on its premium key.
+        Microlink has no per-minute rate limit on paid plans, which run{' '}
+        <Link href='/docs/api/basics/rate-limit'>{PAID_CONCURRENCY}</Link>. The
+        free API key runs {FREE_PLAN_CONCURRENT_REQUESTS}&nbsp;requests at a
+        time against a daily quota. Reader publishes 20 requests per minute
+        without an API key and 5,000 per minute on its premium key.
       </div>
     )
   },

@@ -242,6 +242,21 @@ describe('running a typed URL', () => {
     }
   )
 
+  test('too many requests in flight is an error, not a spent quota', async () => {
+    run(TYPED)
+    live[0].reject(
+      Object.assign(new Error('Too many concurrent requests'), {
+        statusCode: 429,
+        code: 'ECONCURRENCY'
+      })
+    )
+    await page.wait(0)
+    expect(published[1]).toMatchObject({
+      status: 'error',
+      error: 'Too many concurrent requests'
+    })
+  })
+
   test('any other failure shows its message', async () => {
     run(TYPED)
     live[0].reject(

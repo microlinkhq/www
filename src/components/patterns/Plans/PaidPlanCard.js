@@ -70,7 +70,8 @@ const PaidPlanCard = ({ plans, nameAs }) => {
           A monthly volume, no {FREE_PLAN_REQUESTS_PER_DAY} a day cap
         </PlanCheck>
         <PlanCheck>
-          Unlimited concurrency, not {FREE_PLAN_CONCURRENT_REQUESTS}
+          {plan.concurrency} requests at a time, not{' '}
+          {FREE_PLAN_CONCURRENT_REQUESTS}
         </PlanCheck>
         <PlanCheck>
           {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second requests, not{' '}

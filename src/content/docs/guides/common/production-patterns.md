@@ -12,6 +12,7 @@ import {
   FREE_PLAN_CONCURRENT_REQUESTS,
   KEYLESS_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
+import { PAID_CONCURRENCY_SPAN } from 'helpers/pro-plans'
 
 These patterns apply once you move from prototyping to a production integration. They cover the decisions most teams encounter after the first few hundred requests.
 
@@ -34,7 +35,7 @@ When you hit your quota, Microlink returns **HTTP 429** with error code `ERATE`.
 1. Check `x-rate-limit-remaining` on every response.
 2. When the value approaches zero, slow down or queue requests.
 3. On a 429 response, wait until `x-rate-limit-reset` (UTC epoch seconds) before retrying.
-4. Without a key or on the free key, a 429 with error code `ECONCURRENCY` means you went over {FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests: wait a second and retry.
+4. A 429 with error code `ECONCURRENCY` means you went over your concurrent requests limit ({FREE_PLAN_CONCURRENT_REQUESTS} without a key or on the free key, {PAID_CONCURRENCY_SPAN} on self-serve paid plans, custom on Enterprise): wait a second and retry.
 
 ```js
 const { status, data, headers } = response

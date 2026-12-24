@@ -6,9 +6,20 @@ import { describe, expect, test } from 'vitest'
 import provider from '../../../scripts/fetch-data/providers/fetch-hero-demo.js'
 import heroDemoRequests from '../../../src/components/pages/home/hero-demo-requests.js'
 import microlink from '../../../src/helpers/microlink.js'
+import apiLimits from '../../../scripts/fetch-data/api-limits.js'
+import {
+  ENTRY_CONCURRENCY,
+  INDIA_PLAN
+} from '../../../src/helpers/pro-plans.js'
 
 const { DEMO_URLS, SNAPSHOT_DEMOS, REQUEST_OPTS } = heroDemoRequests
 const { toEntry, dist, createFetchClient, snapshotKeys } = provider
+const {
+  MAX_RATE_LIMIT_RETRIES,
+  MAX_RETRY_AFTER_SECONDS,
+  MIN_PAID_CONCURRENCY,
+  retryRateLimited
+} = apiLimits
 
 const SEARCH_KEYS = Object.keys(SNAPSHOT_DEMOS).filter(
   key => SNAPSHOT_DEMOS[key].search
@@ -210,10 +221,83 @@ describe('fetch-hero-demo provider', () => {
     expect(client.maxInFlight()).toBeLessThanOrEqual(2)
   })
 
-  test('runs every request at once with an API key', async () => {
+  test('runs as many requests as the smallest paid plan allows with a key', async () => {
     const client = createClient({ delayMs: 5 })
     await provider({ apiKey: 'secret', client, dist: await tmpDist() })
-    expect(client.maxInFlight()).toBe(Object.keys(SNAPSHOT_DEMOS).length)
+    expect(client.calls()).toBe(Object.keys(SNAPSHOT_DEMOS).length)
+    expect(client.maxInFlight()).toBe(MIN_PAID_CONCURRENCY)
+    expect(MIN_PAID_CONCURRENCY).toBe(5)
+    expect(MIN_PAID_CONCURRENCY).toBe(ENTRY_CONCURRENCY)
+    expect(MIN_PAID_CONCURRENCY).toBe(INDIA_PLAN.concurrency)
+  })
+
+  const refusal = (headers = { 'retry-after': '0' }, statusCode = 429) =>
+    Object.assign(new Error('refused'), { statusCode, headers })
+
+  const refusing = (times, error = refusal()) => {
+    const client = createClient()
+    const { request } = client
+    let refused = 0
+    client.request = async url => {
+      if (url === DEMO_URLS.pdf && refused < times) {
+        refused++
+        throw error
+      }
+      return request(url)
+    }
+    return { client, refused: () => refused }
+  }
+
+  test('retries a 429 that carries Retry-After, then succeeds', async () => {
+    const dist = await tmpDist()
+    const { client, refused } = refusing(2)
+    await provider({ apiKey: 'secret', client, dist })
+    expect(refused()).toBe(2)
+    expect(existsSync(path.join(dist, 'pdf.json'))).toBe(true)
+    expect(existsSync(path.join(dist, 'index.json'))).toBe(true)
+  })
+
+  test('fails the build when the 429 outlasts the retries', async () => {
+    const dist = await tmpDist()
+    const { client, refused } = refusing(Infinity)
+    await expect(provider({ apiKey: 'secret', client, dist })).rejects.toThrow(
+      'refused'
+    )
+    expect(refused()).toBe(MAX_RATE_LIMIT_RETRIES + 1)
+    expect(existsSync(path.join(dist, 'index.json'))).toBe(false)
+  })
+
+  test('waits the seconds that Retry-After names, longer on each retry', async () => {
+    const waits = []
+    let calls = 0
+    const answer = await retryRateLimited(
+      async () => {
+        if (calls++ < 2) throw refusal({ 'retry-after': '3' })
+        return 'done'
+      },
+      { wait: async ms => waits.push(ms) }
+    )
+    expect(answer).toBe('done')
+    expect(waits).toEqual([3000, 6000])
+  })
+
+  test.each([
+    ['a 429 without Retry-After', refusal({})],
+    ['a 429 without headers', refusal(null)],
+    [
+      'a Retry-After too long for a build',
+      refusal({ 'retry-after': String(MAX_RETRY_AFTER_SECONDS + 1) })
+    ],
+    ['another status', refusal({ 'retry-after': '0' }, 503)]
+  ])('does not retry %s', async (_, error) => {
+    let calls = 0
+    await expect(
+      retryRateLimited(async () => {
+        calls++
+        throw error
+      })
+    ).rejects.toBe(error)
+    expect(calls).toBe(1)
   })
 
   test('demo verticals never include search', () => {

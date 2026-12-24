@@ -20,7 +20,7 @@ import {
   pdfComparisonRows,
   pdfOfferFor
 } from 'components/pages/pdf/alternative'
-import { perThousand } from 'helpers/pro-plans'
+import { perThousand, PAID_CONCURRENCY } from 'helpers/pro-plans'
 
 const COMPETITOR_PLAN = 'Enterprise 50'
 const COMPETITOR_PRICE = 221
@@ -272,7 +272,7 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'What limits does PDFCrowd put on conversions?',
-    text: `PDFCrowd’s pricing page lists ${COMPETITOR_PER_MINUTE} conversions per minute and a ${COMPETITOR_CONVERSION_LIMIT_SECONDS} second limit per conversion on ${COMPETITOR_PLAN}, and ${ENTRY_PER_MINUTE} per minute on ${ENTRY_PLAN}. Microlink publishes no conversions-per-minute or concurrency figure. ${PDF_TIME_BUDGET}`,
+    text: `PDFCrowd’s pricing page lists ${COMPETITOR_PER_MINUTE} conversions per minute and a ${COMPETITOR_CONVERSION_LIMIT_SECONDS} second limit per conversion on ${COMPETITOR_PLAN}, and ${ENTRY_PER_MINUTE} per minute on ${ENTRY_PLAN}. Microlink publishes no conversions-per-minute figure. Its paid plans run ${PAID_CONCURRENCY}. ${PDF_TIME_BUDGET}`,
     answer: (
       <>
         <div>
@@ -286,8 +286,8 @@ export const FAQ_ITEMS = [
           {ENTRY_PLAN}.
         </div>
         <div>
-          Microlink publishes no conversions-per-minute or concurrency figure.{' '}
-          {PDF_TIME_BUDGET}
+          Microlink publishes no conversions-per-minute figure. Its paid plans
+          run {PAID_CONCURRENCY}. {PDF_TIME_BUDGET}
         </div>
       </>
     )

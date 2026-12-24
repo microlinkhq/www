@@ -16,7 +16,7 @@ import { AlternativePricingTitle } from 'components/patterns/ProductStory/altern
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { planForVolume } from 'helpers/pro-plans'
+import { planForVolume, PAID_CONCURRENCY } from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
@@ -187,7 +187,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink have rate limits?',
-    text: 'There is no rate limit on paid plans. The only limit is your monthly request quota. Screenshot\u00a0Machine does not publish explicit per-minute rate limits, but its pricing tiers are based on fresh screenshots per month. Cached screenshots (up to 14 days) are not\u00a0billed.'
+    text: `There is no per-minute rate limit on paid plans. They run ${PAID_CONCURRENCY}, up to your monthly request quota. Screenshot\u00a0Machine does not publish explicit per-minute rate limits, but its pricing tiers are based on fresh screenshots per month. Cached screenshots (up to 14 days) are not\u00a0billed.`
   },
   {
     question: 'How does Microlink handle sites with cookie banners or ads?',

@@ -2,12 +2,16 @@ import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
   PRO_PLAN_REQUEST_TIMEOUT_SECONDS
 } from '../../../../helpers/plan-timeouts'
+import {
+  ENTRY_CONCURRENCY,
+  PAID_CONCURRENCY
+} from '../../../../helpers/pro-plans'
 export const CONTENT = {
   slug: 'website-to-pdf/batch-generation',
   head: {
     title: 'Bulk PDF generation from URLs without a browser fleet',
     description:
-      'Generate thousands of PDFs from URLs in one job: parallel requests with no throttling, server-side retries, an isolated browser per document and caching.'
+      'Generate thousands of PDFs from URLs in one job: parallel requests, server-side retries, an isolated browser per document and caching.'
   },
   hero: {
     title: 'Generate thousands of PDFs from URLs without running browsers',
@@ -21,7 +25,7 @@ export const CONTENT = {
     paragraphs: [
       'Ten thousand renders in an hour needs dozens of Chrome instances, memory to match, and a queue that survives crashes. One page with a runaway script stalls a worker, a leaked tab eats the instance, and the job that was meant to finish overnight is still running when customers log in.',
       'Most teams build that pool once, watch it fail at the next peak, and rebuild it with more capacity that idles the rest of the month. PDF libraries that skip the browser avoid the fleet, and also skip the CSS, the fonts and the charts that made the page worth printing.',
-      `Microlink applies [no throttling](/docs/api/basics/rate-limit), so the batch runs as fast as your quota allows, in parallel. Each render gets its own isolated browser context and a ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS}-second budget on a paid plan, transient failures are retried server-side with [retry](/docs/api/parameters/retry), and documents you request again are served from the cache.`
+      `Microlink has no per-second rate limit, and paid plans run the batch [${PAID_CONCURRENCY}](/docs/api/basics/rate-limit). Each render gets its own isolated browser context and a ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS}-second budget on a paid plan, transient failures are retried server-side with [retry](/docs/api/parameters/retry), and documents you request again are served from the cache.`
     ]
   },
   how: {
@@ -45,7 +49,7 @@ const documents = await Promise.all(
     })
   )
 )`,
-        note: 'One request per document. The bearer token travels as a forwarded header, userCacheKey returns a value that is [hard to guess](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry) so each statement stays in its own cache entry, filename makes the output self-describing, and retry: 3 re-runs intermittent browser errors with exponential backoff. Each result carries the hosted url and the file size.'
+        note: 'One request per document. The bearer token travels as a forwarded header, userCacheKey returns a value that is [hard to guess](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry) so each statement stays in its own cache entry, filename makes the output self-describing, and retry: 3 re-runs intermittent browser errors with exponential backoff. Each result carries the hosted url and the file size. A list longer than your plan\u2019s concurrency limit needs the pool in the next step.'
       },
       {
         label: '2 · Bound the concurrency on your side',
@@ -62,8 +66,8 @@ const documents = await Promise.all(
   return results
 }
 
-const documents = await pool(urls, 20, url => microlink.pdf(url, { ttl: '7d' }))`,
-        note: 'Microlink does not throttle, but a bounded pool keeps your own memory and the target site comfortable. Catching per document means one failed render is logged and requeued instead of rejecting the whole batch.'
+const documents = await pool(urls, ${ENTRY_CONCURRENCY}, url => microlink.pdf(url, { ttl: '7d' }))`,
+        note: `${ENTRY_CONCURRENCY} requests at a time fits every paid plan; raise the number to your plan's limit. Catching per document means one failed render is logged and requeued instead of rejecting the whole batch.`
       },
       {
         label: '3 · The same request in any language',
@@ -116,9 +120,9 @@ const documents = await pool(urls, 20, url => microlink.pdf(url, { ttl: '7d' }))
       'Batches are peaks by definition. Capacity that exists only when you need it is the whole point.',
     cards: [
       {
-        kicker: 'No throttling',
-        title: 'The batch runs at the speed of your quota.',
-        body: 'The API does not rate-limit per second; parallel requests count against your quota and are processed as they arrive. When the quota is exhausted you get an explicit HTTP 429 with ERATE, not a silent slowdown.',
+        kicker: 'No per-second limit',
+        title: 'The batch runs as wide as your plan.',
+        body: 'The API does not rate-limit per second. A request past your plan\u2019s concurrency limit answers HTTP 429 with ECONCURRENCY, and an exhausted quota answers 429 with ERATE, not a silent slowdown.',
         note: 'Size the plan to the batch on the [pricing page](/pricing); every paid plan carries a 99.9% SLA, and [Enterprise](/enterprise) adds a dedicated endpoint and browser pool.'
       },
       {
@@ -138,8 +142,7 @@ const documents = await pool(urls, 20, url => microlink.pdf(url, { ttl: '7d' }))
   faq: [
     {
       question: 'How many PDFs can I generate in parallel?',
-      answer:
-        'There is no per-second throttling; you can perform as many parallel requests as your quota allows. Use a bounded pool on your side, for example 20 concurrent requests, to keep your memory and the target site under control.'
+      answer: `Paid plans run ${PAID_CONCURRENCY}, with no per-second rate limit. Use a bounded pool on your side sized to your plan to stay inside the limit and keep your memory and the target site under control.`
     },
     {
       question: 'What is the time limit for each PDF in a batch?',
@@ -178,8 +181,7 @@ const documents = await pool(urls, 20, url => microlink.pdf(url, { ttl: '7d' }))
       },
       {
         title: 'Bound the concurrency',
-        description:
-          'Run the requests through a small worker pool, for example 20 at a time, and catch errors per document so a failed render is logged and requeued.'
+        description: `Run the requests through a small worker pool, ${ENTRY_CONCURRENCY} at a time or your plan's limit, and catch errors per document so a failed render is logged and requeued.`
       },
       {
         title: 'Cache and collect the documents',

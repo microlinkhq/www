@@ -3,6 +3,7 @@ title: Error codes
 description: 'Troubleshoot Microlink API error codes including EAUTH, ERATE, and EBRWSRTIMEOUT. Find solutions for authentication issues, rate limits, timeouts, and parameters that need an API key.'
 ---
 
+import { PAID_CONCURRENCY } from 'helpers/pro-plans'
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
   PRO_PLAN_REQUEST_TIMEOUT_SECONDS,
@@ -88,11 +89,13 @@ In order to avoid this error, the request should be resolved before timeout. The
 
 **Message**
 
-Too many concurrent requests (limit: 2). Wait for one to finish or upgrade to a PRO plan.
+Too many concurrent requests (limit: N). Wait for one to finish or upgrade your plan at https://dashboard.microlink.io/subscriptions for more.
+
+`N` is the limit of the key or IP address that was refused. The response carries a `Retry-After: 1` header.
 
 **Solution**
 
-Without an API key, each IP address runs up to 2 requests at the same time. With the free key, up to 2 copies of the same function run at once per URL. The free API key answers with the same code when it goes over its limit. Wait a second and retry, or upgrade to a [paid plan](/pricing). See [rate limit](/docs/api/basics/rate-limit/).
+Without an API key, each IP address runs up to 2 requests at the same time. With the free key, up to 2 copies of the same function run at once per URL. The free API key answers with the same code when it goes over its limit, and so does a paid key: paid plans run {PAID_CONCURRENCY}. Wait a second and retry, or upgrade to a bigger [plan](/pricing). See [rate limit](/docs/api/basics/rate-limit/).
 
 ## EDETACHFAILED
 

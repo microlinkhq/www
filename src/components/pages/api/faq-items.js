@@ -3,6 +3,7 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import { API_KEY_FAQ_ITEM } from 'components/patterns/ProductStory/api-key-faq-item'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { PAID_CONCURRENCY } from 'helpers/pro-plans'
 
 export const FAQ_ITEMS = [
   {
@@ -198,7 +199,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do I know how much quota is left?',
-    text: 'All requests return x-rate-limit-limit, x-rate-limit-remaining, and x-rate-limit-reset. The free endpoint reports the daily window. With an API key the response reports your plan quota, resets daily on the free key and at the start of the next month in UTC on paid plans, and can lag the live counter by a few minutes. Past the limit you get HTTP 429 with the ERATE code. There is no throttling, so parallel requests are fine within your quota. On paid plans you are notified at 80% of your plan, and requests pause at 100% with no overage fees.',
+    text: `All requests return x-rate-limit-limit, x-rate-limit-remaining, and x-rate-limit-reset. The free endpoint reports the daily window. With an API key the response reports your plan quota, resets daily on the free key and at the start of the next month in UTC on paid plans, and can lag the live counter by a few minutes. Past the limit you get HTTP 429 with the ERATE code. There is no per-minute rate limit; paid plans run ${PAID_CONCURRENCY}. On paid plans you are notified at 80% of your plan, and requests pause at 100% with no overage fees.`,
     answer: (
       <>
         <div>
@@ -210,9 +211,9 @@ export const FAQ_ITEMS = [
           by a few minutes. Past the limit you get HTTP 429 with the ERATE code.
         </div>
         <div>
-          There is no throttling, so parallel requests are fine within your
-          quota. On paid plans you are notified at 80% of your plan, and
-          requests pause at 100% with no overage fees. See{' '}
+          There is no per-minute rate limit; paid plans run {PAID_CONCURRENCY}.
+          On paid plans you are notified at 80% of your plan, and requests pause
+          at 100% with no overage fees. See{' '}
           <Link href='/docs/guides/common/production-patterns#handle-rate-limits-gracefully'>
             handling rate limits
           </Link>

@@ -1,17 +1,21 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../helpers/free-tier'
-import { DEFAULT_PLAN, TOP_PLAN } from '../../../../helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  TOP_PLAN,
+  PAID_CONCURRENCY
+} from '../../../../helpers/pro-plans'
 
 export const CONTENT = {
   slug: 'website-metadata/high-volume-link-previews',
   head: {
-    title: 'Serve link previews at scale with caching, no throttling',
+    title: 'Serve link previews at scale with edge caching',
     description:
-      'Unfurl links in chat, feeds and editors at any volume: parallel requests without throttling, a 24-hour cache, background refresh and uncounted cache hits.'
+      'Unfurl links in chat, feeds and editors at any volume: parallel requests, a 24-hour cache, background refresh and uncounted cache hits.'
   },
   hero: {
-    title: 'Serve link previews at scale, without throttling or stale cards',
+    title: 'Serve link previews at scale, without stale cards',
     intro:
-      'Running a link preview API at scale means absorbing bursts: every pasted link in a chat, a note or a feed becomes a metadata request, and the same link gets pasted by thousands of users in the same hour. The Metadata API fits that shape, with parallel requests limited only by your quota and a cache that serves the repeats without counting them.',
+      'Running a link preview API at scale means absorbing bursts: every pasted link in a chat, a note or a feed becomes a metadata request, and the same link gets pasted by thousands of users in the same hour. The Metadata API fits that shape, with parallel requests sized by your plan and a cache that serves the repeats without counting them.',
     cta: { label: 'Start with the Metadata API', href: '/metadata' }
   },
   problem: {
@@ -20,7 +24,7 @@ export const CONTENT = {
     paragraphs: [
       'A trending article produces a spike of identical requests within minutes. Messaging apps, social feeds, comment systems and editors all see it: traffic arrives in bursts, and most of it asks for links someone else already pasted.',
       'A self-hosted unfurler handles this badly. Either it rate-limits your own users to protect its workers, or it crawls the same page over and over until the site on the other end starts blocking you. Adding a cache helps, until you also need invalidation, background refresh and per-tenant separation.',
-      'Microlink applies [no throttling](/docs/api/basics/rate-limit): you can run as many parallel requests as your quota allows. Responses are cached for 24 hours by default, [staleTtl](/docs/api/parameters/staleTtl) serves the cached card instantly while refreshing behind it, and scoping [meta](/docs/api/parameters/meta) keeps each uncached request light.'
+      `Microlink sets no per-second rate limit, and paid plans run [${PAID_CONCURRENCY}](/docs/api/basics/rate-limit). Responses are cached for 24 hours by default, [staleTtl](/docs/api/parameters/staleTtl) serves the cached card instantly while refreshing behind it, and scoping [meta](/docs/api/parameters/meta) keeps each uncached request light.`
     ]
   },
   how: {
@@ -36,7 +40,7 @@ export const CONTENT = {
       {
         label: '2 · Unfurl a burst in parallel',
         sdk: "const previews = await Promise.all(\n  links.map(link =>\n    microlink.metadata(link, { ttl: '1d', staleTtl: '1h', retry: 3 })\n  )\n)",
-        note: 'There is no per-second throttling, so the whole burst goes out at once. retry handles transient browser errors server-side, with exponential backoff.'
+        note: "This sends the whole burst at once, which suits a list within your plan's concurrency limit; put a longer one through a pool. retry handles transient browser errors server-side, with exponential backoff."
       },
       {
         label: '3 · The same request in any language',
@@ -93,8 +97,8 @@ export const CONTENT = {
       'Most preview requests are for links someone else already pasted. Serving those from the cache is the whole optimization.',
     cards: [
       {
-        kicker: 'No throttling',
-        title: 'Bursts are limited by quota, not by a rate limiter.',
+        kicker: 'No per-second limit',
+        title: 'The cache takes the burst, not your limit.',
         body: 'A thousand users pasting the same link produce a thousand requests that the cache turns into one fetch and many hits. Cache hits do not count against your quota, and when the quota does run out you get an explicit HTTP 429 with ERATE rather than a silent slowdown.',
         note: 'The same behavior backs [screenshots under traffic spikes](/use-cases/website-screenshot/traffic-spikes) and [bulk Markdown conversion](/use-cases/website-to-markdown/bulk-conversion).'
       },
@@ -115,7 +119,7 @@ export const CONTENT = {
   faq: [
     {
       question: 'Is there a per-second rate limit on metadata API requests?',
-      answer: `No. Microlink applies no throttling: you can run as many parallel requests as your quota allows. The free API key has a quota of ${FREE_PLAN_REQUESTS_PER_DAY} requests per day, and self-serve plans go from ${DEFAULT_PLAN.reqsPerMonth} requests a month on ${DEFAULT_PLAN.name} to ${TOP_PLAN.reqsPerMonth} on ${TOP_PLAN.name}.`
+      answer: `No. There is no per-second limit. The limit is on requests in flight: paid plans run ${PAID_CONCURRENCY}. The free API key has a quota of ${FREE_PLAN_REQUESTS_PER_DAY} requests per day, and self-serve plans go from ${DEFAULT_PLAN.reqsPerMonth} requests a month on ${DEFAULT_PLAN.name} to ${TOP_PLAN.reqsPerMonth} on ${TOP_PLAN.name}.`
     },
     {
       question:
@@ -142,7 +146,7 @@ export const CONTENT = {
   cta: {
     headlinePrefix: 'Ready to unfurl',
     headlineAccent: 'at any volume',
-    body: 'No throttling, a cache that serves the repeats, and a 99.9% SLA on every paid plan. Pick a plan sized for your traffic and ship previews that never lag.',
+    body: 'No per-second limit, a cache that serves the repeats, and a 99.9% SLA on every paid plan. Pick a plan sized for your traffic and ship previews that never lag.',
     href: '/metadata',
     label: 'Scale your link previews'
   },
@@ -161,8 +165,7 @@ export const CONTENT = {
       },
       {
         title: 'Fan out bursts in parallel',
-        description:
-          'Send the requests concurrently. There is no per-second throttling; parallel requests are limited only by your quota.'
+        description: `Send the requests concurrently, up to your plan's limit: paid plans run ${PAID_CONCURRENCY}, with no per-second rate limit.`
       },
       {
         title: 'Monitor the hit ratio and the quota',

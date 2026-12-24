@@ -42,6 +42,10 @@ export const getErrorMeta = code => ERROR_META[code] || DEFAULT_META
 
 export const isRateLimited = code => code === 429 || code === 'ERATE'
 
+export const isQuotaRefusal = error =>
+  error?.code !== 'ECONCURRENCY' &&
+  (isRateLimited(error?.code) || isRateLimited(error?.statusCode))
+
 export const normalizeApiError = (json, res) => ({
   code: json?.code || (res?.status === 429 ? 'ERATE' : undefined),
   message:
@@ -49,7 +53,7 @@ export const normalizeApiError = (json, res) => ({
 })
 
 normalizeApiError.fromMql = (err, fallbackMessage) => ({
-  code: err.statusCode === 429 ? 'ERATE' : err.code || undefined,
+  code: isQuotaRefusal(err) ? 'ERATE' : err.code || undefined,
   message:
     err.description ||
     err.message ||

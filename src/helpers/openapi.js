@@ -187,7 +187,7 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
             }
           ),
           429: errorResponse(
-            'The daily or monthly rate limit has been reached. Code: ERATE.'
+            'The daily or monthly quota is spent (ERATE), or too many requests are in flight (ECONCURRENCY: wait the Retry-After seconds and retry).'
           ),
           500: errorResponse(
             'An unexpected error occurred. Typical codes: EBRWSRFAILED, EFATAL, EFATALCLIENT, EGOOGLELINK, EDETACHFAILED.'
