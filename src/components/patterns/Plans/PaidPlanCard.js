@@ -6,10 +6,6 @@ import PricePicker from 'components/elements/PricePicker'
 import Text from 'components/elements/Text'
 import Checkout from 'components/patterns/Checkout'
 import { useCurrencyContext } from 'components/hook/use-currency'
-import {
-  PRO_PLAN_FUNCTION_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
-} from 'helpers/plan-timeouts'
 import { UPTIME_SLA, pricePerThousand } from 'helpers/pro-plans'
 import { theme } from 'theme'
 
@@ -62,12 +58,15 @@ const PaidPlanCard = ({ plans, nameAs }) => {
       <PlanCheckList>
         <PlanCheck>{plan.reqsPerMonth} requests a month</PlanCheck>
         <PlanCheck>{plan.concurrency} requests at a time</PlanCheck>
-        <PlanCheck>
-          {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second requests
-        </PlanCheck>
+        <PlanCheck>{plan.timeout} second requests</PlanCheck>
         <PlanCheck>
           <Link href='/docs/api/parameters/function'>
-            {PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} second functions
+            {plan.functionTimeout} second functions
+          </Link>
+        </PlanCheck>
+        <PlanCheck>
+          <Link href='/docs/api/parameters/ttl'>
+            Cache up to {plan.maxTtlDays} days
           </Link>
         </PlanCheck>
         <PlanCheck>{UPTIME_SLA}% uptime SLA</PlanCheck>

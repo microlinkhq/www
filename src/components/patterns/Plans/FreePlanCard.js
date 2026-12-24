@@ -12,7 +12,8 @@ import {
 } from 'helpers/free-tier'
 import {
   FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
-  FREE_PLAN_REQUEST_TIMEOUT_SECONDS
+  FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
+  FREE_PLAN_MAX_TTL_DAYS
 } from 'helpers/plan-timeouts'
 import { theme } from 'theme'
 
@@ -61,6 +62,11 @@ const FreePlanCard = ({ nameAs }) => (
       <PlanCheck>
         <Link href='/docs/api/parameters/function'>
           {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} second functions
+        </Link>
+      </PlanCheck>
+      <PlanCheck>
+        <Link href='/docs/api/parameters/ttl'>
+          Cache up to {FREE_PLAN_MAX_TTL_DAYS} days
         </Link>
       </PlanCheck>
       <PlanCheck>

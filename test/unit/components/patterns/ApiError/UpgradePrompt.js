@@ -81,8 +81,11 @@ describe('UpgradePrompt', () => {
     const markup = render('EANIMATEDSCREENSHOT')
     expect(markup).toContain('This animated screenshot needs more time')
     expect(markup).toContain('within 30 seconds')
-    expect(markup).toContain('On Hobby')
-    expect(markup).toContain('up to 90 seconds')
+    expect(markup).toContain('On Pro,')
+    expect(markup).toContain('up to 60 seconds')
+    expect(markup).toMatch(/<a[^>]*>Get Pro for \$99\/month<\/a>/)
+    expect(markup).toContain('requests=25000')
+    expect(markup).not.toContain('Hobby')
     expect(markup).toContain('cta=embed-url:animated-screenshot')
     expect(upgradeCodeFor({ code: 'EANIMATEDSCREENSHOT' })).toBe(
       'EANIMATEDSCREENSHOT'
@@ -159,11 +162,19 @@ describe('UpgradePrompt', () => {
     })
   })
 
+  test('a visitor in India is offered the plan with more time, not Starter', () => {
+    const markup = renderFor('EANIMATEDSCREENSHOT', {
+      currency: 'USD',
+      region: 'IN'
+    })
+    expect(markup).toContain('On Pro,')
+    expect(markup).not.toContain('Starter')
+    expect(markup).not.toContain('No daily cap')
+  })
+
   describe('for everyone else', () => {
-    test('names Hobby in every prompt', () => {
-      for (const code of ['EPROXYNEEDED', 'EANIMATEDSCREENSHOT']) {
-        expect(render(code)).toContain('On Hobby,')
-      }
+    test('names Hobby wherever the entry plan solves the error', () => {
+      expect(render('EPROXYNEEDED')).toContain('On Hobby,')
       expect(render('ERATE')).toContain(
         'Hobby gives you 2,000 requests a month.'
       )

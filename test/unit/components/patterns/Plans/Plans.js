@@ -184,6 +184,44 @@ describe('the slider', () => {
     }
   )
 
+  test.each([
+    [undefined, 0, 'Hobby', 30, 7],
+    [undefined, 1, 'Plus', 30, 7],
+    [undefined, 2, 'Pro', 60, 7],
+    [undefined, 3, 'Growth', 90, 14],
+    [undefined, 4, 'Scale', 90, 14],
+    ['IN', 0, 'Starter', 30, 7],
+    ['IN', 1, 'Hobby', 30, 7],
+    ['IN', 2, 'Plus', 30, 7],
+    ['IN', 3, 'Pro', 60, 7],
+    ['IN', 4, 'Growth', 90, 14],
+    ['IN', 5, 'Scale', 90, 14]
+  ])(
+    'for region %s, stop %i (%s) lists %i second requests and functions and a %i day cache',
+    async (region, stop, name, seconds, days) => {
+      const page = await mountPlans('USD', region)
+      const [slider] = page.all(node => node.attributes.type === 'range')
+
+      await page.type(slider, String(stop))
+
+      const text = page.text()
+      expect(text).toContain(`Get ${name}`)
+      expect(text.match(/\d+ second requests/g)).toEqual([
+        '30 second requests',
+        `${seconds} second requests`
+      ])
+      expect(text.match(/\d+ second functions/g)).toEqual([
+        '10 second functions',
+        `${seconds} second functions`
+      ])
+      expect(text.match(/Cache up to \d+ days/g)).toEqual([
+        'Cache up to 7 days',
+        `Cache up to ${days} days`
+      ])
+      await page.unmount()
+    }
+  )
+
   test('keeps the plan a visitor picked when India is detected late', async () => {
     const page = await mountPlans('USD')
     const [slider] = page.all(node => node.attributes.type === 'range')
@@ -298,8 +336,9 @@ test('the paid card lists the real limits of the selected plan', () => {
   expect(text).toContain('Everything in Free, plus:')
   expect(text).toContain('2,000 requests a month')
   expect(text).toContain('5 requests at a time')
-  expect(text).toContain('90 second requests')
-  expect(text).toContain('60 second functions')
+  expect(text).toContain('30 second requests')
+  expect(text).toContain('30 second functions')
+  expect(text).toContain('Cache up to 7 days')
   expect(text).not.toMatch(/, not \d/)
   expect(text).toContain('99.9% uptime SLA')
   expect(text).toContain('Priority email support')
@@ -313,6 +352,7 @@ test('the Free card lists the real limits of the free key', () => {
   expect(text).toContain(`${FREE_PLAN_CONCURRENT_REQUESTS} requests at a time`)
   expect(text).toContain('30 second requests')
   expect(text).toContain('10 second functions')
+  expect(text).toContain('Cache up to 7 days')
 })
 
 test('only the paid card buy button is featured', () => {

@@ -14,7 +14,7 @@ import { isQuotaRefusal } from 'helpers/api-error'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+  LONGER_TIMEOUT_PLAN
 } from 'helpers/plan-timeouts'
 
 export const ENTRY_PLAN = entryPlanFor()
@@ -23,8 +23,9 @@ const PROMPTS = {
   EANIMATEDSCREENSHOT: {
     slug: 'animated-screenshot',
     title: 'This animated screenshot needs more time',
+    plan: LONGER_TIMEOUT_PLAN,
     body: ({ name }) =>
-      `It didn’t finish within ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds. On ${name}, a request can take up to ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds.`
+      `It didn’t finish within ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds. On ${name}, a request can take up to ${LONGER_TIMEOUT_PLAN.timeout} seconds.`
   },
   EPROXYNEEDED: {
     slug: 'antibot',
@@ -80,8 +81,7 @@ const EntryPlanCheckout = ({ cta, plan }) => {
 
 const UpgradePromptContent = ({ code, source }) => {
   const [, region] = useCurrencyContext()
-  const plan = entryPlanFor(region)
-  const { slug, title, body } = PROMPTS[code]
+  const { slug, title, body, plan = entryPlanFor(region) } = PROMPTS[code]
 
   return (
     <Flex
