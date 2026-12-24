@@ -440,6 +440,56 @@ describe('dashboard-url', () => {
     })
   })
 
+  describe('signup_page', () => {
+    const signupPage = dashboardPath => query(dashboardPath).signup_page
+
+    it.each([
+      ['/signup', signupUrl({ signupPage: '/tools/sitemap' })],
+      ['/login', loginUrl({ signupPage: '/tools/sitemap' })],
+      [
+        'a destination with its own query and fragment',
+        dashboardUrl('/signup?plan=pro#x', { signupPage: '/tools/sitemap' })
+      ]
+    ])('is sent to %s', (_, url) => {
+      expect(signupPage(url)).toBe('/tools/sitemap')
+    })
+
+    it('is the current page, while from stays the first page of the visit', () => {
+      expect(
+        query(
+          loginUrl({
+            pathname: '/tools/sitemap',
+            signupPage: '/tools/sitemap',
+            attribution: { landing: '/pricing' }
+          })
+        )
+      ).toEqual({ from: '/pricing', signup_page: '/tools/sitemap' })
+    })
+
+    it('has no query, fragment or trailing slash, in at most 200 characters', () => {
+      expect(signupPage(signupUrl({ signupPage: '/pdf/?a=1#b' }))).toBe('/pdf')
+      expect(
+        signupPage(signupUrl({ signupPage: `/${'x'.repeat(500)}` }))
+      ).toHaveLength(200)
+    })
+
+    it.each([
+      '/',
+      '/playground',
+      '/settings',
+      '/billing?plan=pro',
+      '/plans/create'
+    ])('is not sent to %s', dashboardPath => {
+      expect(dashboardUrl(dashboardPath, { signupPage: '/pdf' })).not.toContain(
+        'signup_page'
+      )
+    })
+
+    it('is left out until the page is known', () => {
+      expect(signupUrl({ pathname: '/pdf' })).not.toContain('signup_page')
+    })
+  })
+
   describe('dashboardPathname', () => {
     it('strips the query and fragment', () => {
       expect(dashboardPathname('/signup?plan=pro#x')).toBe('/signup')

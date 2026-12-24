@@ -11,6 +11,8 @@ export const DASHBOARD_URL = 'https://dashboard.microlink.io'
 export const SIGNUP_PATH = '/signup'
 export const LOGIN_PATH = '/login'
 
+const ACCOUNT_ENTRY_PATHS = [SIGNUP_PATH, LOGIN_PATH]
+
 export const PRODUCTS = [
   'screenshot',
   'pdf',
@@ -196,13 +198,21 @@ const splitOnce = (value, separator) => {
 export const dashboardPathname = dashboardPath =>
   splitOnce(splitOnce(dashboardPath, '#')[0], '?')[0]
 
-export const dashboardUrl = (dashboardPath = '/', options) => {
+const signupPageParams = (path, signupPage) =>
+  signupPage && ACCOUNT_ENTRY_PATHS.includes(normalizePath(path))
+    ? [['signup_page', normalizePath(signupPage)]]
+    : []
+
+export const dashboardUrl = (dashboardPath = '/', options = {}) => {
   const [pathAndQuery, hash] = splitOnce(dashboardPath, '#')
   const [path, destinationQuery] = splitOnce(pathAndQuery, '?')
   const destinationKeys = new Set(new URLSearchParams(destinationQuery).keys())
   const query = [
     destinationQuery,
-    ...dashboardParams(options)
+    ...[
+      ...dashboardParams(options),
+      ...signupPageParams(path, options.signupPage)
+    ]
       .filter(([key]) => !destinationKeys.has(key))
       .map(([key, value]) => `${key}=${encode(value)}`)
   ]
