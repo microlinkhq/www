@@ -3,72 +3,76 @@ import Flex from './Flex'
 import Text from './Text'
 import React from 'react'
 import styled, { css } from 'styled-components'
-import {
-  colors,
-  fontWeights,
-  gradient,
-  gradientStops,
-  shadows,
-  theme,
-  transition
-} from 'theme'
+import { colors, gradient, gradientStops, theme, transition } from 'theme'
 
 const TRACK_HEIGHT = '6px'
 const THUMB_SIZE = '20px'
+const HIT_AREA_HEIGHT = '44px'
+const TICK_ROW_HEIGHT = '20px'
 
 const SliderTrack = styled(Box)`
-  position: relative;
-  width: 100%;
-  height: ${TRACK_HEIGHT};
-  border-radius: 999px;
-  background: ${colors.black10};
+  ${theme({
+    position: 'relative',
+    width: '100%',
+    height: TRACK_HEIGHT,
+    borderRadius: '999px',
+    background: 'black10'
+  })}
 `
 
 const SliderFill = styled(Box)`
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 999px;
+  ${theme({
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+    borderRadius: '999px',
+    pointerEvents: 'none'
+  })}
   background: ${gradient};
-  pointer-events: none;
   transform-origin: left center;
   transition: transform ${transition.short};
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
 `
 
 const sliderThumb = css`
-  width: ${THUMB_SIZE};
-  height: ${THUMB_SIZE};
-  border-radius: 50%;
-  background: ${colors.white};
+  ${theme({
+    width: THUMB_SIZE,
+    height: THUMB_SIZE,
+    borderRadius: '50%',
+    background: 'white',
+    boxShadow: 1
+  })}
   border: 2px solid ${gradientStops[1][1]};
-  box-shadow: ${shadows[1]};
-  transition: transform ${transition.short}, box-shadow ${transition.short};
+  transition: box-shadow ${transition.short};
 `
 
-const thumbGlow = css`
-  box-shadow: 0 2px 8px ${colors.black20};
+const thumbHover = css`
+  ${theme({ boxShadow: 2 })}
+`
+
+const thumbFocusRing = css`
+  outline: 2px solid ${colors.link};
+  outline-offset: 2px;
 `
 
 const SliderInput = styled('input')`
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: ${THUMB_SIZE};
-  margin: 0;
+  ${theme({
+    position: 'absolute',
+    top: '50%',
+    left: 0,
+    width: '100%',
+    height: HIT_AREA_HEIGHT,
+    m: 0,
+    background: 'transparent',
+    cursor: 'pointer',
+    zIndex: 1,
+    touchAction: 'manipulation'
+  })}
   transform: translateY(-50%);
   appearance: none;
   -webkit-appearance: none;
-  background: transparent;
-  cursor: pointer;
   outline: none;
-  z-index: 1;
 
   &::-webkit-slider-thumb {
     -webkit-appearance: none;
@@ -79,22 +83,22 @@ const SliderInput = styled('input')`
     ${sliderThumb}
   }
 
-  &:focus-visible::-webkit-slider-thumb {
-    ${thumbGlow}
-  }
-
-  &:focus-visible::-moz-range-thumb {
-    ${thumbGlow}
-  }
-
   @media (hover: hover) and (pointer: fine) {
     &:hover::-webkit-slider-thumb {
-      ${thumbGlow}
+      ${thumbHover}
     }
 
     &:hover::-moz-range-thumb {
-      ${thumbGlow}
+      ${thumbHover}
     }
+  }
+
+  &:focus-visible::-webkit-slider-thumb {
+    ${thumbFocusRing}
+  }
+
+  &:focus-visible::-moz-range-thumb {
+    ${thumbFocusRing}
   }
 
   &::-moz-range-track {
@@ -105,31 +109,28 @@ const SliderInput = styled('input')`
 
 const TickLabel = styled(Text)`
   ${theme({
+    position: 'absolute',
     fontSize: 0,
-    color: 'black40',
+    color: 'black60',
     fontVariantNumeric: 'tabular-nums',
-    userSelect: 'none'
+    userSelect: 'none',
+    whiteSpace: 'nowrap',
+    '&[data-active="true"]': {
+      color: 'black',
+      fontWeight: 'bold'
+    }
   })}
-  position: absolute;
   transform: translateX(-50%);
-  white-space: nowrap;
-  transition: color ${transition.short}, font-weight ${transition.short};
-
-  &[data-active='true'] {
-    color: ${colors.black};
-    font-weight: ${fontWeights.bold};
-  }
+  transition: color ${transition.short};
 `
 
 const tickPosition = (index, lastIndex) => ({
-  left: `${lastIndex > 0 ? (index / lastIndex) * 100 : 0}%`
+  left: `${(index / lastIndex) * 100}%`
 })
 
 const PricePicker = ({ plans, value, onChange }) => {
   const lastIndex = plans.length - 1
-  const index = Math.max(0, plans.indexOf(value))
-  const plan = plans[index]
-  const fillRatio = lastIndex > 0 ? index / lastIndex : 0
+  const index = plans.indexOf(value)
 
   return (
     <Box css={theme({ width: '100%' })}>
@@ -148,7 +149,7 @@ const PricePicker = ({ plans, value, onChange }) => {
             fontVariantNumeric: 'tabular-nums'
           })}
         >
-          {plan.reqsPerMonth}
+          {value.reqsPerMonth}
         </Text>{' '}
         <Text
           as='span'
@@ -161,7 +162,7 @@ const PricePicker = ({ plans, value, onChange }) => {
       <Box css={theme({ px: [2, 2, 3, 3] })}>
         <Box css={theme({ position: 'relative', py: 2 })}>
           <SliderTrack>
-            <SliderFill style={{ transform: `scaleX(${fillRatio})` }} />
+            <SliderFill style={{ transform: `scaleX(${index / lastIndex})` }} />
           </SliderTrack>
           <SliderInput
             type='range'
@@ -170,13 +171,13 @@ const PricePicker = ({ plans, value, onChange }) => {
             step={1}
             value={index}
             onChange={event => onChange(plans[Number(event.target.value)])}
-            aria-label={`${plan.reqsPerMonth} requests per month`}
-            aria-valuetext={`${plan.reqsPerMonthPretty} requests per month`}
+            aria-label='Requests per month'
+            aria-valuetext={`${value.reqsPerMonth}, ${value.name} plan`}
           />
         </Box>
 
         <Box
-          css={theme({ position: 'relative', height: '20px', mt: 1 })}
+          css={theme({ position: 'relative', height: TICK_ROW_HEIGHT, mt: 1 })}
           aria-hidden='true'
         >
           {plans.map((tick, tickIndex) => (

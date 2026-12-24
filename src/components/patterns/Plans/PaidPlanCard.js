@@ -25,7 +25,7 @@ import {
   planCardId
 } from './shared'
 
-export const PAID_PLAN_CARD_ID = 'paid'
+const PAID_PLAN_CARD_ID = 'paid'
 
 const PaidPlanCard = ({ plans, nameAs }) => {
   const [currency] = useCurrencyContext()

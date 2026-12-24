@@ -10,6 +10,8 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../../src/helpers/free-tier
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { headingsOf } from '../../../../utils/headings'
 import { renderMarkup, textOf } from '../../../../utils/render-markup'
+import { renderStyles, styleOf } from '../../../../utils/render-styles'
+import { colors } from '../../../../../src/theme'
 
 vi.mock('components/patterns/Checkout', async importOriginal => {
   const { default: Checkout } = await importOriginal()
@@ -120,6 +122,67 @@ describe('the slider', () => {
       await page.unmount()
     }
   )
+
+  test.each(PLANS.map((plan, index) => [plan.name, plan, index]))(
+    'moved to %s fills the track up to its stop and marks its label',
+    async (_, plan, index) => {
+      const page = await mountPlans('USD')
+      const [slider] = page.all(node => node.attributes.type === 'range')
+
+      await page.type(slider, String(index))
+
+      const [fill] = page.all(node => node.style.transform !== undefined)
+      expect(fill.style.transform).toBe(`scaleX(${index / (PLANS.length - 1)})`)
+      const active = page.all(node => node.attributes['data-active'] === 'true')
+      expect(active.map(node => node.textContent)).toEqual([
+        plan.reqsPerMonthPretty
+      ])
+      expect(slider.attributes['aria-label']).toBe('Requests per month')
+      expect(slider.attributes['aria-valuetext']).toBe(
+        `${plan.reqsPerMonth}, ${plan.name} plan`
+      )
+      await page.unmount()
+    }
+  )
+
+  test('spreads the labels evenly from one end of the track to the other', async () => {
+    const page = await mountPlans('USD')
+    const ticks = page.all(node => 'data-active' in node.attributes)
+    expect(ticks.map(node => node.style.left)).toEqual([
+      '0%',
+      '25%',
+      '50%',
+      '75%',
+      '100%'
+    ])
+    await page.unmount()
+  })
+})
+
+describe('the slider styles', () => {
+  const { html, css } = renderStyles(<Plans />, { url: '/pricing' })
+  const [input] = html.match(/<input[^>]*type="range"[^>]*>/)
+
+  test('is at least 44px tall to the touch', () => {
+    expect(styleOf(input, css, 'height')).toBe('44px')
+    expect(styleOf(input, css, 'touch-action')).toBe('manipulation')
+  })
+
+  test.each(['-webkit-slider-thumb', '-moz-range-thumb'])(
+    'rings the %s on keyboard focus',
+    thumb => {
+      expect(css).toMatch(
+        new RegExp(
+          `:focus-visible::${thumb}\\{[^}]*outline:2px solid ${colors.link}`
+        )
+      )
+    }
+  )
+
+  test('keeps the tick labels readable on white', () => {
+    const [tick] = html.match(/<span[^>]*data-active="false"[^>]*>/)
+    expect(styleOf(tick, css, 'color')).toBe(colors.black60)
+  })
 })
 
 test('the paid card lists what every plan on the slider includes', () => {
