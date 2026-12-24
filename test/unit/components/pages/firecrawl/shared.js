@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
 import {
+  COMPARISON,
   FAQ_ITEMS,
   PRICE_COMPARISON,
   WHY_SWITCH
@@ -36,5 +37,30 @@ describe('Firecrawl pricing claims', () => {
     ].join('\n')
 
     expect(allCopy).not.toMatch(/\b401\b|\b403\b|\b404\b|\b429\b/)
+  })
+})
+
+describe('Firecrawl comparison rows', () => {
+  const rowFor = feature =>
+    COMPARISON.rows.find(row =>
+      normalize(row.feature)
+        .replace(/\u2011/g, '-')
+        .startsWith(feature)
+    )
+
+  test.each(['One-line GET endpoint', 'PDF generation', 'Async jobs'])(
+    '%s is available on both sides, with a note on the difference',
+    feature => {
+      const row = rowFor(feature)
+      expect(row).toMatchObject({ microlink: true, firecrawl: true })
+      expect(plainText(row.note)).not.toBe('')
+    }
+  )
+
+  test('the caption counts the closing rows only Firecrawl has', () => {
+    const firecrawlOnly = row => row.firecrawl === true && !row.microlink
+    const lastShared = COMPARISON.rows.findLastIndex(row => !firecrawlOnly(row))
+    expect(COMPARISON.rows.slice(lastShared + 1)).toHaveLength(4)
+    expect(plainText(COMPARISON.caption)).toContain('last four rows')
   })
 })
