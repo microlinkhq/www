@@ -42,9 +42,13 @@ export const getLastModifiedDate = async filepath => {
   if (stamped) return parseGitTimestamp(stamped, filepath)
 
   const { default: $ } = await import('tinyspawn')
-  const { stdout: value } = await $(
-    `git log --max-count=1 --format=%cI -- ${toRepositoryPath(filepath)}`
-  )
+  const { stdout: value } = await $('git', [
+    'log',
+    '--max-count=1',
+    '--format=%cI',
+    '--',
+    toRepositoryPath(filepath)
+  ])
 
   if (!value) {
     return new Date().toISOString()
@@ -60,7 +64,7 @@ export const branchName = async () => {
 
 export const mv = async (sourcePath, destinationPath) => {
   const { default: $ } = await import('tinyspawn')
-  return $(`git mv "${sourcePath}" "${destinationPath}"`)
+  return $('git', ['mv', '--', sourcePath, destinationPath])
 }
 
 export const add = async (...filepaths) => {

@@ -263,11 +263,13 @@ const countExternalImageCandidates = content => {
   return markdownImageUrls(prose).length + jsxImageUrls(prose).length
 }
 
-const stringifyFrontmatter = (data, content) => {
-  const lines = Object.entries(data).map(([key, value]) => `${key}: '${value}'`)
+const FRONTMATTER_IMAGE_LINE = /^image:.*$/m
 
-  return `---\n${lines.join('\n')}\n---\n${content}`
-}
+const replaceFrontmatterImage = (frontmatter, image) =>
+  frontmatter.replace(FRONTMATTER_IMAGE_LINE, () => `image: '${image}'`)
+
+const withFrontmatter = (frontmatter, content) =>
+  `---\n${frontmatter}\n---\n${content}`
 
 const processFile = async filepath => {
   console.log(`\nProcessing: ${filepath}`)
@@ -287,9 +289,13 @@ const processFile = async filepath => {
   )
 
   if (frontmatterChanged || newContent !== content) {
-    const finalContent = frontmatter
-      ? stringifyFrontmatter(data, newContent)
-      : newContent
+    const newFrontmatter = frontmatterChanged
+      ? replaceFrontmatterImage(frontmatter, data.image)
+      : frontmatter
+    const finalContent =
+      frontmatter === undefined
+        ? newContent
+        : withFrontmatter(newFrontmatter, newContent)
     await writeFile(filepath, finalContent, 'utf-8')
     console.log(`✓ Updated ${filepath}`)
   } else if (externalCandidates > 0) {

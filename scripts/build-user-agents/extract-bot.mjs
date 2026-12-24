@@ -1,4 +1,6 @@
 const EXCLUDED_PRODUCTS = new Set([
+  'the',
+
   // Browsers / engines
   'mozilla',
   'applewebkit',
