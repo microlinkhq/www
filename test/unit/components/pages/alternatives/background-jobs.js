@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-import { describe, expect, test, vi } from 'vitest'
+import { createElement, isValidElement } from 'react'
+import { describe, expect, test } from 'vitest'
 
 import { ALTERNATIVES } from '../../../../../src/helpers/alternatives'
 import {
@@ -9,8 +10,6 @@ import {
   PRO_PLAN_REQUEST_TIMEOUT_SECONDS
 } from '../../../../../src/helpers/plan-timeouts'
 import { renderMarkup } from '../../../../utils/render-markup'
-
-vi.mock('helpers/template', () => ({ template: value => value }))
 
 const modules = import.meta.glob(
   '../../../../../src/components/pages/*/shared.js'
@@ -40,6 +39,15 @@ const BACKGROUND_ROW = /async|webhook|callback|background/i
 const DENIES_BACKGROUND_JOBS =
   /Microlink (is synchronous|answers every request synchronously|does not (have|expose) native async)|\bno (webhooks|job queue)|\bor webhooks?\b|\b(own|leaves) the queue\b/i
 
+const STATES_PRO_TIMEOUT = new RegExp(
+  `\\b${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second timeout|\\bPro at ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS}\\b`
+)
+const STATES_DETACH_BUDGET = new RegExp(
+  `detach.*\\b${DETACHED_REQUEST_TIMEOUT_MINUTES} minutes`
+)
+
+const CLAIMS_WEBHOOKS = /webhook|callback/i
+
 const plainText = node =>
   renderMarkup(node)
     .replace(/<[^>]+>/g, '')
@@ -47,23 +55,76 @@ const plainText = node =>
     .replace(/\s+/g, ' ')
     .trim()
 
-const copyOf = ({ COMPARISON, HONESTY, FAQ_ITEMS = [] }) =>
-  [
-    COMPARISON?.caption,
-    ...(COMPARISON?.rows ?? []).map(({ note }) => note),
-    HONESTY?.caption,
-    ...(HONESTY?.items ?? []).flatMap(item => [item.title, item.description]),
-    ...FAQ_ITEMS.flatMap(({ text, answer }) => [text, answer])
-  ]
-    .filter(Boolean)
-    .map(plainText)
+const copyIn = value => {
+  if (typeof value === 'string' || isValidElement(value)) {
+    return [plainText(value)]
+  }
+  if (value === null || typeof value !== 'object') return []
+  return Object.values(value).flatMap(copyIn)
+}
 
 const backgroundRowsOf = ({ COMPARISON }) =>
   (COMPARISON?.rows ?? []).filter(({ feature }) =>
-    BACKGROUND_ROW.test(plainText(feature ?? ''))
+    BACKGROUND_ROW.test(plainText(feature))
   )
 
 describe('alternative pages say Microlink runs background jobs', () => {
+  test.each([
+    'Microlink is synchronous.',
+    'Microlink answers every request synchronously.',
+    'Microlink does not have native async workflows.',
+    'Microlink does not expose native async delivery.',
+    'It has no webhooks.',
+    'There is no job queue.',
+    'No merging or webhooks.',
+    'No PDF/A or webhook options.',
+    'You own the queue.',
+    'Microlink leaves the queue to you.'
+  ])('reads "%s" as a denial', sentence => {
+    expect(sentence).toMatch(DENIES_BACKGROUND_JOBS)
+  })
+
+  test.each([
+    'Async jobs',
+    'Webhooks',
+    'Prefetch with callback',
+    'Background capture'
+  ])('reads "%s" as a background jobs row', feature => {
+    expect(feature).toMatch(BACKGROUND_ROW)
+  })
+
+  test.each(['Competitor wins on webhooks.', 'Competitor wins on callbacks.'])(
+    'reads "%s" as a webhook claim',
+    caption => {
+      expect(caption).toMatch(CLAIMS_WEBHOOKS)
+    }
+  )
+
+  test.each([
+    'Each request has a 90 second timeout.',
+    'The free plan stops at 30 seconds and Pro at 90.'
+  ])('reads "%s" as stating the request timeout', sentence => {
+    expect(sentence).toMatch(STATES_PRO_TIMEOUT)
+    expect(sentence).not.toMatch(STATES_DETACH_BUDGET)
+  })
+
+  test('scans copy nested in exports and split by markup', () => {
+    const copy = copyIn({
+      items: [
+        {
+          answer: createElement(
+            'p',
+            null,
+            'Microlink is ',
+            createElement('b', null, 'synchronous')
+          )
+        }
+      ],
+      empty: null
+    })
+    expect(copy).toEqual(['Microlink is synchronous'])
+  })
+
   test('every page comparing background jobs keeps its row', async () => {
     const rows = await Promise.all(
       SLUGS.map(async slug => backgroundRowsOf(await pageOf(slug)))
@@ -75,7 +136,7 @@ describe('alternative pages say Microlink runs background jobs', () => {
 
   test.each(SLUGS)('%s', async slug => {
     const page = await pageOf(slug)
-    const copy = copyOf(page)
+    const copy = copyIn({ ...page })
 
     for (const row of backgroundRowsOf(page)) {
       const competitorKey = page.COMPARISON.competitorKey ?? slug
@@ -84,26 +145,17 @@ describe('alternative pages say Microlink runs background jobs', () => {
     }
 
     expect(copy.filter(text => DENIES_BACKGROUND_JOBS.test(text))).toEqual([])
-    expect(plainText(page.HONESTY?.caption ?? '')).not.toMatch(
-      /webhook|callback/i
-    )
+    expect(plainText(page.HONESTY?.caption)).not.toMatch(CLAIMS_WEBHOOKS)
   })
 
   test.each(SLUGS)(
     '%s states the detach budget next to the request timeout',
     async slug => {
-      const { FAQ_ITEMS = [] } = await pageOf(slug)
-      const capped = FAQ_ITEMS.flatMap(({ text, answer }) =>
-        [text, answer].filter(Boolean).map(plainText)
-      ).filter(text =>
-        new RegExp(
-          `\\b${PRO_PLAN_REQUEST_TIMEOUT_SECONDS}\\b.*(timeout|free plan)|(stops at|timeout).*\\bPro at ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS}\\b`
-        ).test(text)
+      const capped = copyIn({ ...(await pageOf(slug)) }).filter(text =>
+        STATES_PRO_TIMEOUT.test(text)
       )
-      for (const text of capped.filter(text => !/instead of/.test(text))) {
-        expect(text).toMatch(
-          new RegExp(`detach.*\\b${DETACHED_REQUEST_TIMEOUT_MINUTES} minutes`)
-        )
+      for (const text of capped) {
+        expect(text).toMatch(STATES_DETACH_BUDGET)
       }
     }
   )
