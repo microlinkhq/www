@@ -3,16 +3,27 @@ import { css as styledSystemCss } from '@techstack/styled-system'
 const isStyleBlock = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value)
 
-const withoutContrastOverColor = styles => {
-  if (!isStyleBlock(styles)) return styles
-  const hasColor = styles.color != null
+export const withoutContrastOverColor = styles => {
+  if (styles.color == null || styles.bg == null) return styles
+  const alias = 'bgColor' in styles ? 'backgroundColor' : 'bgColor'
 
   return Object.fromEntries(
     Object.entries(styles).map(([key, value]) => [
-      hasColor && key === 'bg' ? 'backgroundColor' : key,
-      withoutContrastOverColor(value)
+      key === 'bg' ? alias : key,
+      value
     ])
   )
 }
 
-export const css = styles => styledSystemCss(withoutContrastOverColor(styles))
+const inEveryBlock = styles => {
+  if (!isStyleBlock(styles)) return styles
+
+  return Object.fromEntries(
+    Object.entries(withoutContrastOverColor(styles)).map(([key, value]) => [
+      key,
+      inEveryBlock(value)
+    ])
+  )
+}
+
+export const css = styles => styledSystemCss(inEveryBlock(styles))

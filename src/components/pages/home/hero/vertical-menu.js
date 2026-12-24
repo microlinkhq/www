@@ -54,13 +54,15 @@ const MenuLabel = styled.span`
 `
 
 const menuItemHighlight = css`
-  ${theme({ bg: `color-mix(in oklch, ${colors.secondary} 6%, transparent)` })};
+  ${theme({
+    color: 'inherit',
+    bg: `color-mix(in oklch, ${colors.secondary} 6%, transparent)`
+  })};
 `
 
 const MenuItem = styled(Flex)`
   cursor: pointer;
   font: inherit;
-  color: inherit;
   transition: background ${transition.short};
   ${theme({
     alignItems: 'center',
@@ -71,6 +73,7 @@ const MenuItem = styled(Flex)`
     minWidth: 0,
     border: 0,
     textAlign: 'left',
+    color: 'inherit',
     bg: 'transparent'
   })};
 
