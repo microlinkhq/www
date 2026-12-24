@@ -40,8 +40,7 @@ const PaidPlanCard = ({ plans, nameAs }) => {
     <FeaturedPricingCard id={planCardId('paid')}>
       <PlanName as={nameAs}>{plan.name}</PlanName>
       <PlanTagline>
-        All the requests and infrastructure you need to ship your agents to
-        production.
+        Everything you need to ship your agents to production.
       </PlanTagline>
       <Box css={theme({ pt: [3, 3, 4, 4] })}>
         <PriceTag prices={plan.monthlyPrice} highlight />

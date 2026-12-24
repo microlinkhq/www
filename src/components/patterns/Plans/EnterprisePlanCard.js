@@ -20,7 +20,7 @@ const EnterprisePlanCard = ({ nameAs }) => (
   <PricingCard id={planCardId('enterprise')}>
     <PlanName as={nameAs}>Business & Enterprise</PlanName>
     <PlanTagline>
-      Contracts, invoicing and dedicated infrastructure for companies.
+      Contracts, invoicing and dedicated infrastructure.
     </PlanTagline>
     <PlanListLead>Everything in paid plans, plus:</PlanListLead>
     <PlanCheckList>
