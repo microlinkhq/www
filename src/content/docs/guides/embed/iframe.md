@@ -1,6 +1,6 @@
 ---
 title: 'Embed: iframe parameter'
-description: 'Return ready-to-inject embed HTML and scripts from any oEmbed provider. Learn what the iframe field returns, how to inject it, when to use it instead of a custom card, and which providers are supported.'
+description: 'Return embed HTML and scripts from any oEmbed provider. Learn what the iframe field returns, how to show it safely, when to use it instead of a custom card, and which providers are supported.'
 ---
 
 import { Figcaption } from 'components/markdown/Figcaption'
@@ -37,90 +37,150 @@ The `iframe` object has two subfields:
 }
 ```
 
-- `html`: the markup to inject into the page.
+- `html`: the provider's markup.
 - `scripts`: an array of `{ src, async, charset }` entries that some providers need. Empty for most video and audio providers; populated for Twitter, Instagram, and other widget-based embeds.
 
-## Inject the iframe HTML
+## Show the embed in its own frame
 
-The simplest pattern: fetch the data server-side, pass `iframe.html` to the client, and inject it.
+The markup comes from the provider, not from Microlink, and it can include scripts. Do not write it into your page with `innerHTML`. Show it in a frame, where its scripts cannot read or change your page.
 
 <H4 forwardedAs='h3'>Vanilla JavaScript</H4>
 
+Save this helper as `embed-frame.js`:
+
+```js
+const SANDBOX =
+  'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation'
+
+const ALLOW =
+  'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share'
+
+const withHttps = url => url.replace(/^\/\//, 'https://')
+
+const readMarkup = html => {
+  const page = new DOMParser().parseFromString(html, 'text/html')
+  for (const name of ['src', 'href']) {
+    page.querySelectorAll(`[${name}^="//"]`).forEach(node => {
+      node.setAttribute(name, withHttps(node.getAttribute(name)))
+    })
+  }
+  return page
+}
+
+const playerUrl = player => {
+  if (!player || !URL.canParse(player.src)) return null
+  const url = new URL(player.src)
+  const isProvider = url.protocol === 'https:' && url.origin !== location.origin
+  return isProvider ? url.href : null
+}
+
+const documentUrl = (page, scripts) => {
+  const included = [...page.scripts].map(script => script.getAttribute('src'))
+  scripts
+    .map(({ src }) => withHttps(src))
+    .filter(src => !included.includes(src))
+    .forEach(src => {
+      const script = page.createElement('script')
+      script.src = src
+      page.body.append(script)
+    })
+  return `data:text/html;charset=utf-8,${encodeURIComponent(
+    `<!doctype html>${page.documentElement.outerHTML}`
+  )}`
+}
+
+export const createEmbedFrame = ({ html, scripts }) => {
+  const page = readMarkup(html)
+  const player = page.querySelector('iframe[src]')
+  const url = playerUrl(player)
+  const frame = document.createElement('iframe')
+  frame.title = 'Embedded content'
+  frame.sandbox = SANDBOX
+  frame.allow = ALLOW
+  frame.referrerPolicy = 'strict-origin-when-cross-origin'
+  frame.width = (url && player.getAttribute('width')) || '100%'
+  frame.height = (url && player.getAttribute('height')) || '480'
+  frame.style.cssText = 'max-width: 100%; border: 0'
+  frame.src = url ?? documentUrl(page, scripts)
+  return frame
+}
+```
+
+It covers the two shapes providers return:
+
+- **A player** (YouTube, Spotify, Vimeo): the frame loads the player from the provider's own address.
+- **A widget with scripts** (X, Instagram): the frame loads a `data:` document that holds the markup and its scripts. Without the scripts you get unstyled blockquotes.
+
+A player keeps the `width` and `height` the provider hands out, and a widget starts at 100% wide and 480 pixels tall. Change `frame.width`, `frame.height` or `frame.style` to fit your layout.
+
+Then add the frame to your page:
+
 ```js
 import createClient from 'microlink.io'
+import { createEmbedFrame } from './embed-frame.js'
 
 const microlink = createClient()
 
 const embed = await microlink.embed(url)
 
 if (embed) {
-  document.getElementById('embed').innerHTML = embed.html
-
-  embed.scripts.forEach(({ src, async, charset }) => {
-    if (document.querySelector(`script[src="${src}"]`)) return
-    const script = document.createElement('script')
-    script.src = src
-    if (async) script.async = true
-    if (charset) script.charset = charset
-    document.head.appendChild(script)
-  })
+  document.getElementById('embed').replaceChildren(createEmbedFrame(embed))
 }
 ```
 
-The script step is what makes Twitter, Instagram, and similar widgets actually render. Without it you get unstyled blockquotes.
+Do not swap the `data:` document for `srcdoc`. With `allow-same-origin`, a `srcdoc` frame shares your page's origin and is no longer isolated.
 
 <H4 forwardedAs='h3'>React</H4>
 
 ```jsx
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import createClient from 'microlink.io'
+import { createEmbedFrame } from './embed-frame.js'
 
 const microlink = createClient()
 
 function ProviderEmbed ({ url }) {
-  const [iframe, setIframe] = useState(null)
+  const containerRef = useRef(null)
 
   useEffect(() => {
+    const container = containerRef.current
     let cancelled = false
     microlink.embed(url).then(embed => {
-      if (cancelled) return
-      setIframe(embed)
-      embed?.scripts?.forEach(({ src, async, charset }) => {
-        if (document.querySelector(`script[src="${src}"]`)) return
-        const s = document.createElement('script')
-        s.src = src
-        if (async) s.async = true
-        if (charset) s.charset = charset
-        document.head.appendChild(s)
-      })
+      if (cancelled || !embed) return
+      container.replaceChildren(createEmbedFrame(embed))
     })
-    return () => { cancelled = true }
+    return () => {
+      cancelled = true
+      container.replaceChildren()
+    }
   }, [url])
 
-  if (!iframe) return null
-  return <div dangerouslySetInnerHTML={{ __html: iframe.html }} />
+  return <div ref={containerRef} />
 }
 ```
 
-For React, the Embed SDK already handles this. See <Link href='/docs/guides/embed/sdk' children='Embed SDK' /> and pass `media="iframe"`.
-
 <H4 forwardedAs='h3'>Server-side rendering</H4>
 
-If you SSR the page, write the HTML and the script tags directly into the response, no client fetch needed:
+If you SSR the page, write the embed as escaped data. The browser then builds the frame with no second request:
 
 ```js
 const escapeHtml = value =>
   String(value).replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`)
 
 const { title } = await microlink.metadata(url)
-const { html = '', scripts = [] } = (await microlink.embed(url)) ?? {}
+const embed = await microlink.embed(url)
 
 res.send(`
   <article>
     <h1>${escapeHtml(title)}</h1>
-    ${html}
-    ${scripts.map(s => `<script async src="${escapeHtml(s.src)}"></script>`).join('')}
+    <div id="embed" data-embed="${escapeHtml(JSON.stringify(embed ?? null))}"></div>
   </article>
+  <script type="module">
+    import { createEmbedFrame } from '/embed-frame.js'
+    const container = document.getElementById('embed')
+    const embed = JSON.parse(container.dataset.embed)
+    if (embed) container.replaceChildren(createEmbedFrame(embed))
+  </script>
 `)
 ```
 
@@ -133,6 +193,8 @@ res.send(`
 | A static rich card, fully styled by you | <Link href='/docs/guides/embed/metadata-api' children='metadata API + custom HTML' /> |
 
 The Embed SDK and the iframe parameter are not alternatives: the Embed SDK consumes the same `iframe` field internally when you set `media="iframe"`. Pick the Embed SDK if you want the wrapping component to also handle the loading state, lazy-loading, and CSS theming. Pick the raw `iframe` parameter if you want the markup and nothing else.
+
+The Embed SDK writes that markup and its scripts into your page, not into a frame. Use it for URLs you trust, and use [the frame helper](#show-the-embed-in-its-own-frame) for URLs your users submit.
 
 ## Customize the iframe with oEmbed options
 
@@ -182,7 +244,7 @@ Plan your code for both shapes:
 const embed = await microlink.embed(url)
 
 if (embed) {
-  container.innerHTML = embed.html
+  container.replaceChildren(createEmbedFrame(embed))
 } else {
   // fall back to a custom card built from title / image / description
   container.innerHTML = renderCard(await microlink.metadata(url))
@@ -207,13 +269,12 @@ This is also why the Embed SDK works the way it does: it requests `iframe`, `aud
 
 ## Security and sandboxing
 
-Injecting third-party HTML and scripts is intentional here: that is how the player renders. To reduce blast radius:
+The HTML mirrors what the provider hands out via oEmbed. Microlink does not filter it, so treat it like any other third-party code:
 
-- Apply a strict <Link href='https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP' children='Content Security Policy' /> that allowlists only the providers you embed.
-- Add `sandbox` to the iframe element if you want to restrict navigation or popups.
-- Strip query parameters that could leak referrer data when privacy matters (use the `nocookie` variants where the provider supports them, e.g. `youtube-nocookie.com`).
-
-The HTML returned by Microlink mirrors what the provider hands out via oEmbed, so the security posture is the same as if you embedded the provider directly.
+- Show it in a [frame](#show-the-embed-in-its-own-frame), never with `innerHTML` or `dangerouslySetInnerHTML`.
+- Apply a strict <Link href='https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP' children='Content Security Policy' /> whose `frame-src` lists only the providers you embed, plus `data:` for widgets. The `data:` frame inherits your policy, so a policy with `script-src` must also allow each widget's script hosts. An X post needs both `platform.x.com` and `platform.twitter.com`. The inline script of the server-side example then needs a nonce or its own file.
+- Embed only URLs from sources you trust when your users can submit them.
+- Use the `nocookie` variants where the provider supports them, such as `youtube-nocookie.com`, when privacy matters.
 
 ## Next step
 

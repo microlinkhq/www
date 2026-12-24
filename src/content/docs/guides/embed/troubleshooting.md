@@ -7,7 +7,7 @@ import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
 
-When an embed renders wrong, the cause is usually one of five things: the field you needed wasn't returned, the iframe HTML wasn't injected with its scripts, the source page hot-link-blocks `og:image`, the Embed SDK fetched too late, or the request needed auth or proxy.
+When an embed renders wrong, the cause is usually one of five things: the field you needed wasn't returned, the iframe HTML was shown without its scripts, the source page hot-link-blocks `og:image`, the Embed SDK fetched too late, or the request needed auth or proxy.
 
 For timeouts, blocked sites, auth/plan errors, and debug headers that apply to all workflows, see <Link href='/docs/guides/common/troubleshooting' children='common troubleshooting' />.
 
@@ -21,33 +21,21 @@ Plan for both shapes in your renderer:
 const embed = await microlink.embed(url)
 
 if (embed) {
-  container.innerHTML = embed.html
-  embed.scripts.forEach(injectScript)
+  container.replaceChildren(createEmbedFrame(embed))
 } else {
   container.innerHTML = renderCustomCard(await microlink.metadata(url)) // fall back
 }
 ```
 
+`createEmbedFrame` is the helper from the <Link href='/docs/guides/embed/iframe#show-the-embed-in-its-own-frame' children='iframe guide' />.
+
 The full provider list lives in the <Link href='/docs/api/parameters/iframe#providers-supported' children='iframe parameter reference' />.
 
 ## The iframe HTML renders blank or unstyled
 
-Twitter, Instagram, Reddit, and similar widgets need their script tag to actually paint. If you only inject `iframe.html`, you'll see a styled blockquote instead of the real widget.
+Twitter, Instagram, Reddit, and similar widgets need their script tag to actually paint. If that script never runs, you'll see a styled blockquote instead of the real widget.
 
-Inject `iframe.scripts` too:
-
-```js
-embed.scripts.forEach(({ src, async, charset }) => {
-  if (document.querySelector(`script[src="${src}"]`)) return // dedupe
-  const script = document.createElement('script')
-  script.src = src
-  if (async) script.async = true
-  if (charset) script.charset = charset
-  document.head.appendChild(script)
-})
-```
-
-Dedupe matters because the same script (`platform.twitter.com/widgets.js`) gets returned for every Tweet embed on the page.
+The `createEmbedFrame` helper from the <Link href='/docs/guides/embed/iframe#show-the-embed-in-its-own-frame' children='iframe guide' /> adds the scripts for you. Each embed gets its own frame, so a script loaded for one never affects another.
 
 ## `og:image` is missing or low-resolution
 

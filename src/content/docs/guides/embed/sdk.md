@@ -60,6 +60,8 @@ The single embed-relevant decision the Embed SDK adds is the `media` prop. Toggl
 
 <Microlink url='https://www.youtube.com/watch?v=9P6rdqiybaw' media='iframe' />
 
+With `media='iframe'`, the Embed SDK writes the provider's markup and scripts into your page. Use it for URLs you trust. For URLs your users submit, <Link href='/docs/guides/embed/iframe#show-the-embed-in-its-own-frame' children='show the embed in its own frame' />.
+
 `media` also accepts an array describing a fallback cascade:
 
 ```jsx

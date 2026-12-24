@@ -113,7 +113,7 @@ Two rendering approaches, same JSON underneath:
 
 | When you need | Use | Result |
 |---------------|-----|--------|
-| The provider's native interactive player (YouTube, Spotify, X, Vimeo) | <Link href='/docs/guides/embed/iframe' children='iframe parameter' /> | Ready-to-inject `html` + `scripts` from oEmbed |
+| The provider's native interactive player (YouTube, Spotify, X, Vimeo) | <Link href='/docs/guides/embed/iframe' children='iframe parameter' /> | Ready-to-show `html` + `scripts` from oEmbed |
 | Full control over markup and styling | <Link href='/docs/guides/embed/metadata-api' children='Metadata API + custom HTML' /> | Custom card built from `data.title`, `data.image.url`, `data.logo.url`… |
 
 They are not mutually exclusive: a single page can use custom HTML for hero blocks and `iframe` for media that needs the original player.
@@ -131,7 +131,7 @@ If you want your AI coding assistant to write the custom HTML against your desig
 
 Each rendering approach has its own subguide with runnable examples. Pick one and the rest of the guide is linear:
 
-- <Link href='/docs/guides/embed/iframe' children='iframe parameter' />: inject `iframe.html` and load `iframe.scripts`.
+- <Link href='/docs/guides/embed/iframe' children='iframe parameter' />: show `iframe.html` and `iframe.scripts` in their own frame.
 - <Link href='/docs/guides/embed/metadata-api' children='Metadata API with custom HTML/CSS' />: render your own card from `data.*`.
 - <Link href='/docs/guides/embed/custom-previews-with-ai' children='Generate custom previews with AI' />: prompt Cursor or Claude Code to write the markup.
 

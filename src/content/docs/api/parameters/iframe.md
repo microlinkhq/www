@@ -39,6 +39,8 @@ If the discovery has been done successfully, the `iframe` field will be now pres
 
 <Figcaption children='The `iframe` field has `scripts` and `html` subfields.' />
 
+The markup comes from the provider and can include scripts. Show it in a frame instead of writing it into your page. The [iframe guide](/docs/guides/embed/iframe#show-the-embed-in-its-own-frame) has a helper for it.
+
 Additionally, you can supply any consumer query parameter supported by [specification](https://oembed.com/), like `maxWidth` or `maxHeight`:
 
 <MultiCodeEditorInteractive mqlCode={{

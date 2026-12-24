@@ -28,19 +28,12 @@ const { html } = await microlink.embed('https://www.youtube.com/watch?v=9P6rdqiy
 })
 ```
 
-Render a post whose widget needs a script, injecting both:
+Show a post whose widget needs a script. The markup comes from the provider, so show it in a frame instead of writing it into your page. `createEmbedFrame` is the helper from the [iframe guide](/docs/guides/embed/iframe#show-the-embed-in-its-own-frame):
 
 ```js
-const { html, scripts } = await microlink.embed('https://x.com/microlinkhq/status/1032664633960800257')
+const embed = await microlink.embed('https://x.com/microlinkhq/status/1032664633960800257')
 
-document.querySelector('#post').innerHTML = html
-
-for (const { src, async } of scripts) {
-  const script = document.createElement('script')
-  script.src = src
-  script.async = async
-  document.body.append(script)
-}
+if (embed) document.querySelector('#post').replaceChildren(createEmbedFrame(embed))
 ```
 
 For a static card instead of the provider's player, use [metadata](/docs/sdk/methods/metadata) and render the fields yourself. For a drop-in component that does either, see [link preview](/link-preview).
