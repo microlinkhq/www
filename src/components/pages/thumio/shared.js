@@ -360,7 +360,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'When does Thum.io still make more sense than Microlink?',
-    text: 'When the job is high-volume website preview images, with a streamed initial render and a direct image URL. Thum.io also has built-in prefetch plus callback workflows, image resizing, and PDF-to-image conversion, which Microlink does\u00a0not.',
+    text: 'When the job is high-volume website preview images, with a streamed initial render and a direct image URL. Thum.io also has image resizing and PDF-to-image conversion, which Microlink does\u00a0not.',
     answer: (
       <>
         <div>
@@ -368,9 +368,8 @@ export const FAQ_ITEMS = [
           streamed initial render and a direct image&nbsp;URL.
         </div>
         <div>
-          Thum.io also has built&#8209;in <b>prefetch plus callback</b>{' '}
-          workflows, image resizing, and PDF&#8209;to&#8209;image conversion,
-          which Microlink does&nbsp;not.
+          Thum.io also has image resizing and PDF&#8209;to&#8209;image
+          conversion, which Microlink does&nbsp;not.
         </div>
       </>
     )
@@ -427,7 +426,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can Microlink replace Thum.io prefetch and callback workflows?',
-    text: 'Not one-to-one. Thum.io documents a native prefetch endpoint with optional callbacks when the image is ready. Microlink does not expose native async callbacks or webhooks for screenshot completion. If that exact pattern is important, you would keep the async orchestration in your own app: request Microlink, store the result, then fire your own callback or queue event\u00a0downstream.'
+    text: 'Yes, with a different request. Thum.io documents a prefetch endpoint with an optional callback when the image is ready. On Microlink, add the detach parameter to a screenshot request: it runs in the background, and you collect the result by sending the same request again or have it posted to your webhook. The webhook needs an API\u00a0key.'
   }
 ]
 
@@ -500,16 +499,17 @@ const COMPARISON_DATA = [
     thumio: false
   },
   {
+    feature: 'Background capture with\u00a0callback',
+    href: '/docs/api/parameters/detach',
+    microlink: true,
+    thumio: true,
+    note: 'Thum.io documents prefetch requests with an optional callbackUrl. Microlink queues the request with detach and posts the result to a webhook, which needs an API\u00a0key.'
+  },
+  {
     feature: 'Animated initial\u00a0render',
     microlink: false,
     thumio: true,
     note: 'Thum.io streams an animated initial render while the fully loaded screenshot\u00a0completes.'
-  },
-  {
-    feature: 'Prefetch + callback batch\u00a0workflow',
-    microlink: false,
-    thumio: true,
-    note: 'Thum.io documents prefetch requests plus optional callbackUrl\u00a0delivery.'
   },
   { feature: 'Image resizing\u00a0API', microlink: false, thumio: true },
   {
@@ -617,11 +617,6 @@ const HONESTY_ITEMS = [
       'The product is built around direct image URLs such as image.thum.io/get/\u2026, so a screenshot drops into an img tag or CMS field with little application\u00a0code.'
   },
   {
-    title: 'Prefetch plus callback\u00a0workflows',
-    description:
-      'Thum.io documents a prefetch endpoint with optional callback delivery when the image is ready. Microlink does not have native async callback workflows or\u00a0webhooks.'
-  },
-  {
     title: 'Image resizing and PDF\u2011to\u2011image\u00a0utilities',
     description:
       'Beyond screenshots, Thum.io exposes image resizing and PDF\u2011to\u2011image conversion endpoints. Microlink has\u00a0neither.'
@@ -649,7 +644,7 @@ export const WHY_SWITCH = {
 export const COMPARISON = {
   caption: (
     <>
-      Both turn a URL into a screenshot. The last four rows are what Thum.io
+      Both turn a URL into a screenshot. The last three rows are what Thum.io
       adds around the image that Microlink does&nbsp;not.
     </>
   ),
@@ -666,6 +661,6 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'Thum.io wins on streamed renders, price per hit, free access, plain image URLs, callbacks and image\u00a0utilities.',
+    'Thum.io wins on streamed renders, price per hit, free access, plain image URLs and image\u00a0utilities.',
   items: HONESTY_ITEMS
 }
