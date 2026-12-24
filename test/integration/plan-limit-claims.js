@@ -4,6 +4,7 @@ import { describe, expect, test } from 'vitest'
 
 const SRC = path.join(process.cwd(), 'src')
 const SOURCE_SUFFIX = /\.(jsx?|md)$/
+const CAPTURED_DATA_OR_STYLES = /\.(json|s?css)$/
 const DATED_OR_GENERATED = [
   'content/fragments/changelog.md',
   'components/pages/editor/monaco-dts.js'
@@ -18,7 +19,7 @@ const seconds = value =>
 const STALE_CLAIMS = {
   '90 second requests on every paid plan': [
     String.raw`${seconds(90)} (?:on|with) (?:a |any |every )?${PAID}\b`,
-    String.raw`\b${PAID} plans? (?:allow|get|gets|stop at|have|has|extends? it to|raises? the timeout to)[^.|]{0,20}?${seconds(
+    String.raw`\b${PAID} plans? (?:allow|get|stop at|have|has|extends? it to)[^.|]{0,20}?${seconds(
       90
     )}`,
     String.raw`\braises? the timeout to ${seconds(90)}`,
@@ -31,17 +32,13 @@ const STALE_CLAIMS = {
     String.raw`\bfunctions?\b[^.|]{0,60}?${seconds(
       60
     )} (?:on|with) (?:a |any )?${PAID}\b`,
-    String.raw`\b(?:paid plans?|paid plan gets) (?:allow|get|gets|raise the limits to|raise that to|up to)[^.|]{0,20}?${seconds(
+    String.raw`\bpaid plans? (?:allow|get|raise the limits to|raise that to|up to)[^.|]{0,20}?${seconds(
       60
     )}`,
     String.raw`${seconds(60)} pro\b`,
     String.raw`\b60 second functions\b`
   ],
-  'a 31 day cache ttl': [
-    String.raw`\b31[ -]?days?\b`,
-    String.raw`\b31d\b`,
-    String.raw`\b1 minute to 31\b`
-  ]
+  'a 31 day cache ttl': [String.raw`\b31[ -]?days?\b`, String.raw`\b31d\b`]
 }
 
 const collapse = source =>
@@ -86,7 +83,33 @@ describe('request, function and cache limits depend on the plan', () => {
     'cache them for up to 31 days',
     'the 31-day maximum',
     'ttl=max # equivalent to `31d`',
-    "from 1{' '}\n minute to 31 days"
+    "from 1{' '}\n minute to 31 days",
+    '90 seconds on any pro plan',
+    'Pro plans allow 90 seconds',
+    'Self-serve plans get 90 seconds',
+    '90 sec on paid plans',
+    '90 seconds with a paid plan',
+    '90 seconds on every paid plan',
+    'Paid plans have 90 seconds',
+    'A paid plan has 90 seconds',
+    'Paid plans extend it to 90 seconds',
+    'a 60 second budget with paid plans for each function',
+    'a 60 second limit on a paid plan for each function',
+    '60 seconds on any paid plan for each function',
+    '60 seconds on every paid plan for each function',
+    '60 seconds paid plans give every function',
+    'functions run 60 seconds with a paid plan',
+    'functions run 60 seconds on any paid plan',
+    'Paid plans allow 60 seconds',
+    'Paid plans get 60 seconds',
+    'Paid plans raise that to 60 seconds',
+    'a paid plan up to 60 seconds',
+    '90 seconds on a <b>paid</b> plan',
+    "90 seconds on a{' '}paid plan",
+    '90&nbsp;seconds on paid plans',
+    String.raw`90\u00a0seconds on paid plans`,
+    '90 seconds on a\n      paid plan',
+    "<Stat label='90 seconds on paid plans' />"
   ])('the guard catches "%s"', claim => {
     expect(claimsIn(claim)).not.toEqual([])
   })
@@ -100,6 +123,20 @@ describe('request, function and cache limits depend on the plan', () => {
     'Browserbase documents a 60 second timeout'
   ])('the guard allows "%s"', claim => {
     expect(claimsIn(claim)).toEqual([])
+  })
+
+  test('the scan reads every kind of file that holds copy', () => {
+    const extensions = files =>
+      [...new Set(files.map(file => path.extname(file)))].sort()
+    const copy = fs
+      .readdirSync(SRC, { recursive: true })
+      .filter(file => path.extname(file) && !CAPTURED_DATA_OR_STYLES.test(file))
+    expect(extensions(sourceFiles)).toEqual(extensions(copy))
+  })
+
+  test('the scan skips dated records and generated files', () => {
+    expect(sourceFiles).not.toContain('content/fragments/changelog.md')
+    expect(sourceFiles).not.toContain('components/pages/editor/monaco-dts.js')
   })
 
   test('no page states one limit for every paid plan', () => {

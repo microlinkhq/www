@@ -19,14 +19,15 @@ const DATED_RECORDS = [path.join(SRC, 'content', 'fragments', 'changelog.md')]
 const COMPETITOR_PAGES = [path.join(SRC, 'pages', 'alternative')]
 const CONSTANTS = Object.keys(planTimeouts).sort()
 const PUBLISHED_TIMEOUTS = [10, 15, 30, 60, 90]
-const GUARDED_TIMEOUTS = [
+const guardedTimeoutsFor = plans => [
   ...new Set([
     FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
     FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
-    ...PLANS.flatMap(plan => [plan.timeout, plan.functionTimeout]),
+    ...plans.flatMap(plan => [plan.timeout, plan.functionTimeout]),
     ...PUBLISHED_TIMEOUTS
   ])
 ]
+const GUARDED_TIMEOUTS = guardedTimeoutsFor(PLANS)
 
 const GAP = String.raw`(?:[ \t\u00a0-]|&nbsp;|\\u00a0)?`
 const TIMEOUT_LITERAL = new RegExp(
@@ -114,6 +115,12 @@ describe('plan timeouts', () => {
     for (const plan of PLANS) {
       expect(plan.functionTimeout).toBeLessThanOrEqual(plan.timeout)
     }
+  })
+
+  test('a new plan timeout is guarded too', () => {
+    expect(guardedTimeoutsFor([{ timeout: 120, functionTimeout: 45 }])).toEqual(
+      expect.arrayContaining([120, 45])
+    )
   })
 
   test('copy reads every plan timeout from helpers/plan-timeouts', () => {
