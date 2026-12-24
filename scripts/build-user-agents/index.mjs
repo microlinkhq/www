@@ -121,6 +121,33 @@ const buildAI = async () => {
   return result.sort(sortAlphabetically)
 }
 
+const AI_AGENT_MARKERS = [
+  'anthropic',
+  'bard',
+  'chatgpt',
+  'claude',
+  'cohere',
+  'gemini',
+  'llama',
+  'meta-llm',
+  'mistralai',
+  'mixtral',
+  'openai',
+  'perplexity'
+]
+
+const isAIAgent = name => {
+  const lowercased = name.toLowerCase()
+  return AI_AGENT_MARKERS.some(marker => lowercased.includes(marker))
+}
+
+const separateAIAgents = ({ ai, crawler }) => ({
+  ai: [...new Set([...ai, ...crawler.filter(isAIAgent)])].sort(
+    sortAlphabetically
+  ),
+  crawler: crawler.filter(name => !isAIAgent(name))
+})
+
 const isValidCrawler = crawler => {
   if (!crawler) return false
   if (/^[0-9]/.test(crawler)) return false
@@ -172,7 +199,11 @@ const buildCrawler = async ai => {
 }
 
 export const buildUserAgents = async () => {
-  const ai = await buildAI()
+  const knownAI = await buildAI()
+  const { ai, crawler } = separateAIAgents({
+    ai: knownAI,
+    crawler: await buildCrawler(knownAI)
+  })
   const updatedAt =
     Math.max(
       await publishedAt('top-user-agents'),
@@ -180,7 +211,7 @@ export const buildUserAgents = async () => {
     ) || Date.now()
   return {
     ai,
-    crawler: await buildCrawler(ai),
+    crawler,
     updatedAt,
     user: topUserAgents
   }

@@ -23,12 +23,10 @@ describe('buildUserAgents', () => {
 
     for (const agentName of wellKnownAIAgents) {
       expect(
-        crawler.some(agent => {
-          const test = !agent.toLowerCase().includes(agentName.toLowerCase())
-          if (!test) console.log(`Failed ${agentName} for ${agent}`)
-          return test
-        })
-      ).toBe(true)
+        crawler.filter(agent =>
+          agent.toLowerCase().includes(agentName.toLowerCase())
+        )
+      ).toEqual([])
     }
   })
 

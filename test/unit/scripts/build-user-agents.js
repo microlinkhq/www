@@ -1,6 +1,9 @@
-import { expect, describe, it } from 'vitest'
+import { expect, describe, it, vi } from 'vitest'
 
-import { parseWellKnownBots } from '../../../scripts/build-user-agents'
+import {
+  buildUserAgents,
+  parseWellKnownBots
+} from '../../../scripts/build-user-agents'
 
 const bot = ({ categories = ['tool'], patterns = [], samples = [] }) => ({
   id: 'bot',
@@ -83,5 +86,32 @@ describe('parseWellKnownBots', () => {
         bot({ samples: ['ZBOT', 'mbot'] })
       ]).crawler
     ).toEqual(['Abot', 'mbot', 'zbot'])
+  })
+})
+
+describe('buildUserAgents', () => {
+  it('moves AI agents that a source lists as crawlers into ai', async () => {
+    const crawlerAgents = [
+      {
+        instances: [
+          'Mozilla/5.0 (compatible; Google-Gemini-CLI/1.0)',
+          'cohere-training-data-crawler (+crawler@cohere.ai)',
+          'ExampleCrawler/1.0'
+        ]
+      }
+    ]
+    vi.stubGlobal('fetch', async url => ({
+      ok: false,
+      text: async () =>
+        JSON.stringify(url.includes('crawler-user-agents') ? crawlerAgents : [])
+    }))
+
+    const { ai, crawler } = await buildUserAgents()
+    vi.unstubAllGlobals()
+
+    const agents = ['cohere-training-data-crawler', 'google-gemini-cli']
+    expect(ai).toEqual(expect.arrayContaining(agents))
+    expect(crawler).toContain('examplecrawler')
+    for (const agent of agents) expect(crawler).not.toContain(agent)
   })
 })
