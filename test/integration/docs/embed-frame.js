@@ -15,9 +15,21 @@ const UNSAFE_EMBED = new RegExp(
   ].join('|')
 )
 
+const SITE = 'https://site.test'
+
 const docs = fs
   .readdirSync(DOCS, { recursive: true })
   .filter(file => file.endsWith('.md'))
+
+const read = file => fs.readFileSync(path.join(DOCS, file), 'utf8')
+
+const framingExamples = docs.flatMap(file =>
+  [...read(file).matchAll(/```jsx?\n([\s\S]*?)\n```/g)]
+    .map(([, source]) => source)
+    .filter(source => !source.startsWith('const SANDBOX'))
+    .filter(source => source.includes('createEmbedFrame('))
+    .map(source => [file, source])
+)
 
 const loadHelper = () => {
   const [, source] = fs
@@ -25,8 +37,9 @@ const loadHelper = () => {
     .match(/```js\n(const SANDBOX[\s\S]*?)\n```/)
   // eslint-disable-next-line no-new-func
   return new Function(
+    'location',
     `${source.replace('export const', 'const')}\nreturn createEmbedFrame`
-  )()
+  )({ origin: SITE })
 }
 
 const documentOf = frame => {
@@ -126,7 +139,7 @@ describe('the embed helper the iframe guide publishes', () => {
 
   test.each([
     ['a script address', 'javascript:alert(1)'],
-    ['the address of the page itself', `${window.location.origin}/account`],
+    ['the address of the page itself', `${SITE}/account`],
     ['an address without https', 'http://example.com/player'],
     ['an address that does not parse', 'https://[']
   ])('never loads %s as the player', (_, src) => {
@@ -150,7 +163,35 @@ test.each([
 })
 
 test.each(docs)('%s never writes provider markup into the page', file => {
-  expect(fs.readFileSync(path.join(DOCS, file), 'utf8')).not.toMatch(
-    UNSAFE_EMBED
-  )
+  expect(read(file)).not.toMatch(UNSAFE_EMBED)
 })
+
+test.each(framingExamples)(
+  '%s frames only an embed that exists',
+  (_, source) => {
+    expect(source).toMatch(/if \(embed\)|\|\| !embed\b/)
+  }
+)
+
+test.each([null, undefined])(
+  'the server-side example writes %s as data the browser can read',
+  async missing => {
+    const [, source] = framingExamples.find(([, code]) =>
+      code.includes('res.send')
+    )
+    const microlink = {
+      metadata: async () => ({ title: 'Title' }),
+      embed: async () => missing
+    }
+    let body
+    const res = { send: html => (body = html) }
+    const AsyncFunction = (async () => {}).constructor
+    await new AsyncFunction('microlink', 'res', 'url', source)(
+      microlink,
+      res,
+      SITE
+    )
+    const page = new window.DOMParser().parseFromString(body, 'text/html')
+    expect(JSON.parse(page.getElementById('embed').dataset.embed)).toBe(null)
+  }
+)
