@@ -20,32 +20,36 @@ const SOURCE_FILES = [
 const MARKDOWN_SNIPPET = /^```\w+[^\n]*\n([\s\S]*?)^```/gm
 const TEMPLATE_SNIPPET = /(?:sdk: |sdkExample\()`((?:\\.|[^`\\])*)`/g
 const STRING_SNIPPET = /code: "((?:\\.|[^"\\])*)"/g
-
 const MQL_CODE_SNIPPET = /mqlCode=\{\{([\s\S]*?)\}\}\s*\/>/g
 
 const FORWARDS_A_CREDENTIAL =
-  /x-api-header-(?:cookie|authorization)['"]?\s*:(?!\s*['"]?consent=)/i
+  /x-api-header-(?:cookie|authorization)['"]?\s*:(?!\s*\\?['"`]?consent=)/i
 const FORWARDS_A_CREDENTIAL_FROM_MQL_CODE =
-  /(?<![\w-])(?:x-api-header-)?(?:cookie|authorization)['"]?\s*:/i
+  /(?<![\w-])(?:x-api-header-)?(?:cookie|authorization)['"]?\s*:(?!\s*\\?['"`]?consent=)/i
 const MENTIONS_CREDENTIAL_FORWARDING =
   /x-api-header-(?:cookie|authorization|\*)/i
 
-const snippetsOf = (file, patterns) =>
-  patterns
-    .flatMap(pattern => [...read(file).matchAll(pattern)])
-    .map(([, code]) => ({ file, code }))
+const SNIPPET_RULES = {
+  '.md': [
+    [MARKDOWN_SNIPPET, FORWARDS_A_CREDENTIAL],
+    [MQL_CODE_SNIPPET, FORWARDS_A_CREDENTIAL_FROM_MQL_CODE]
+  ],
+  '.js': [
+    [TEMPLATE_SNIPPET, FORWARDS_A_CREDENTIAL],
+    [STRING_SNIPPET, FORWARDS_A_CREDENTIAL]
+  ]
+}
 
-const credentialSnippets = [
-  ...[
-    ...MARKDOWN_FILES.flatMap(file => snippetsOf(file, [MARKDOWN_SNIPPET])),
-    ...SOURCE_FILES.flatMap(file =>
-      snippetsOf(file, [TEMPLATE_SNIPPET, STRING_SNIPPET])
-    )
-  ].filter(({ code }) => FORWARDS_A_CREDENTIAL.test(code)),
-  ...MARKDOWN_FILES.flatMap(file =>
-    snippetsOf(file, [MQL_CODE_SNIPPET])
-  ).filter(({ code }) => FORWARDS_A_CREDENTIAL_FROM_MQL_CODE.test(code))
-]
+const credentialSnippetsIn = (file, text) =>
+  SNIPPET_RULES[path.extname(file)].flatMap(([snippet, credential]) =>
+    [...text.matchAll(snippet)]
+      .map(([, code]) => ({ file, code }))
+      .filter(({ code }) => credential.test(code))
+  )
+
+const credentialSnippets = [...MARKDOWN_FILES, ...SOURCE_FILES].flatMap(file =>
+  credentialSnippetsIn(file, read(file))
+)
 
 const WRONG_EVERYWHERE = [
   /they will be not publicly exposed/,
@@ -87,6 +91,43 @@ const PAGES_LINKING_TO_THE_CACHE_SECTION = [
   'src/components/pages/use-cases/website-to-pdf/batch-generation.js',
   'src/components/pages/use-cases/website-to-pdf/invoices-and-receipts.js'
 ]
+
+test.each([
+  ['a.md', "```bash\n-H 'x-api-header-cookie: session=a'\n```"],
+  ['a.md', "```bash\n-H 'X-API-Header-Authorization:Bearer t'\n```"],
+  ['a.md', '```json\n{ "x-api-header-cookie": "session=a" }\n```'],
+  ['a.md', "<Editor mqlCode={{ headers: { cookie: 'session=a' } }} />"],
+  ['a.md', "<Editor mqlCode={{ headers: { Authorization: 'Bearer t' } }} />"],
+  [
+    'a.md',
+    "<Editor mqlCode={{ headers: { 'x-api-header-cookie': 'a=b' } }} />"
+  ],
+  ['a.js', "sdk: `{ 'x-api-header-cookie': 'session=a' }`"],
+  ['a.js', "sdkExample(`{ 'x-api-header-authorization': 'Bearer t' }`)"],
+  ['a.js', 'code: "curl -H \'x-api-header-cookie: session=a\'"']
+])('finds the credential a %s snippet forwards: %s', (file, text) => {
+  expect(credentialSnippetsIn(file, text)).toHaveLength(1)
+})
+
+test.each([
+  ['a.md', "```bash\n-H 'x-api-header-cookie: consent=accepted'\n```"],
+  ['a.md', '```json\n{ "x-api-header-cookie": "consent=accepted" }\n```'],
+  ['a.js', "sdk: `{ 'x-api-header-cookie': \\`consent=accepted\\` }`"],
+  ['a.md', "```bash\n-H 'x-api-header-accept-language: es'\n```"],
+  ['a.md', "<Editor mqlCode={{ headers: { cookie: 'consent=1' } }} />"],
+  ['a.md', "<Editor mqlCode={{ headers: { 'set-cookie': 'a=b' } }} />"],
+  ['a.md', "<Editor mqlCode={{ click: '#cookie-accept' }} />"]
+])('finds no credential in the %s snippet %s', (file, text) => {
+  expect(credentialSnippetsIn(file, text)).toEqual([])
+})
+
+test.each([
+  'x-api-header-cookie',
+  'x-api-header-authorization',
+  'x-api-header-*'
+])('counts %s as a mention of credential forwarding', mention => {
+  expect(mention).toMatch(MENTIONS_CREDENTIAL_FORWARDING)
+})
 
 test('finds the snippets that forward a credential', () => {
   const files = new Set(credentialSnippets.map(({ file }) => file))
