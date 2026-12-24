@@ -4,6 +4,7 @@ const { existsSync, readFileSync } = require('node:fs')
 const path = require('node:path')
 
 const { getLastModifiedDate, branchName } = require('../helpers/git')
+const { getPageDates } = require('../helpers/git/date')
 const { contentLastModified } = require('../helpers/content-last-modified')
 
 let cachedBranch
@@ -104,6 +105,7 @@ const createMarkdownPages = async ({ graphql, createPage }) => {
         frontmatter: node.frontmatter,
         githubUrl: await githubUrl(contentFilePath),
         lastEdited,
+        dates: getPageDates(slug),
         isBlogPage: node.fields.slug.startsWith('/blog/'),
         isDocPage: node.fields.slug.startsWith('/docs/'),
         isSkillPage,

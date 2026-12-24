@@ -284,28 +284,42 @@ describe('mdx pages are dated from frontmatter.modified before git', () => {
   })
 })
 
-describe('embed provider pages in develop', () => {
-  const developPage = pagePath => {
-    vi.stubEnv('NODE_ENV', 'development')
-    const deletePage = vi.fn()
-    onCreatePage({ page: { path: pagePath }, actions: { deletePage } })
+describe('embed provider pages', () => {
+  const pagesIn = (environment, pagePath) => {
+    vi.stubEnv('NODE_ENV', environment)
+    const pages = new Set([pagePath])
+    onCreatePage({
+      page: { path: pagePath },
+      actions: {
+        deletePage: page => pages.delete(page.path),
+        createPage: page => pages.add(page.path)
+      }
+    })
     vi.unstubAllEnvs()
-    return deletePage
+    return [...pages]
   }
+
+  const developPages = pagePath => pagesIn('development', pagePath)
+
+  test('all ship in production', () => {
+    const pagePath = '/tools/embed-url/23hq/'
+    expect(pagesIn('production', pagePath)).toEqual([pagePath])
+  })
 
   test.each(['youtube', 'youtube-shorts', 'twitter-or-x', 'tiktok'])(
     'keeps the hand-written %s page',
     slug => {
-      expect(developPage(`/tools/embed-url/${slug}/`)).not.toHaveBeenCalled()
+      const pagePath = `/tools/embed-url/${slug}/`
+      expect(developPages(pagePath)).toEqual([pagePath])
     }
   )
 
   test('drops a templated provider page', () => {
-    expect(developPage('/tools/embed-url/23hq/')).toHaveBeenCalledOnce()
+    expect(developPages('/tools/embed-url/23hq/')).toEqual([])
   })
 
   test.each(['/tools/embed-url/', '/pricing/'])('keeps %s', pagePath => {
-    expect(developPage(pagePath)).not.toHaveBeenCalled()
+    expect(developPages(pagePath)).toEqual([pagePath])
   })
 })
 
@@ -339,5 +353,39 @@ describe('the date of a file node', () => {
 
   test('is left unset without a stamp or an mtime', async () => {
     expect(await lastmodOf('src/untracked.js')).toEqual([])
+  })
+})
+
+describe('pages Gatsby creates from src/pages', () => {
+  const pagesAfter = page => {
+    const pages = new Map([[page.path, page]])
+    onCreatePage({
+      page,
+      actions: {
+        deletePage: ({ path }) => pages.delete(path),
+        createPage: created => pages.set(created.path, created)
+      }
+    })
+    return pages
+  }
+
+  test('get their own dates next to the context they had', () => {
+    const page = { path: '/pricing', component: 'c', context: { id: 1 } }
+
+    expect(pagesAfter(page).get('/pricing')).toEqual({
+      ...page,
+      context: {
+        id: 1,
+        dates: {
+          publishedDate: expect.stringMatching(/Z$/),
+          modifiedDate: expect.stringMatching(/Z$/)
+        }
+      }
+    })
+  })
+
+  test.each(['/dev-404-page', '/404'])('leave %s as it is', pagePath => {
+    const page = { path: pagePath, component: 'c', context: {} }
+    expect(pagesAfter(page).get(pagePath)).toBe(page)
   })
 })

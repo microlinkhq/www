@@ -98,6 +98,19 @@ describe('createMarkdownPages', () => {
     })
   })
 
+  test('hands a content page the dates of its own file', async () => {
+    const [stamped, unstamped] = await build([
+      mdx({ slug: '/terms/' }),
+      mdx({ slug: '/blog/a/' })
+    ])
+
+    expect(stamped.context.dates).toEqual({
+      publishedDate: expect.stringMatching(/Z$/),
+      modifiedDate: expect.stringMatching(/Z$/)
+    })
+    expect(unstamped.context.dates).toBeUndefined()
+  })
+
   test('describes a page without a description with its excerpt', async () => {
     const [page] = await build([mdx({ slug: '/blog/a/' })])
 
