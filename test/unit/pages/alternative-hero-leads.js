@@ -176,3 +176,11 @@ test.each(LIVE_DEMOS)(
     for (const terminal of terminals) expect(plain(html)).toContain(terminal)
   }
 )
+
+test('the Firecrawl demo link shows the URL it opens', async () => {
+  const { Hero } = await import('../../../src/components/pages/firecrawl/hero')
+  const [, href, label] = renderMarkup(<Hero />).match(
+    /<a [^>]*href="(https:\/\/markdown\.microlink\.io\/[^"]*)"[^>]*>(.*?)<\/a>/
+  )
+  expect(`https://${label.replace(/<[^>]+>/g, '')}`).toBe(href)
+})

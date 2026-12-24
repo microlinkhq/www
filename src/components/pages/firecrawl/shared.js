@@ -257,13 +257,13 @@ export const FAQ_ITEMS = [
 
 export const LIVE_MARKDOWN_ORIGIN = 'markdown.microlink.io'
 
-export const LIVE_MARKDOWN_SUBDOMAIN = 'www.'
+export const LIVE_MARKDOWN_PREFIX = 'https://www.'
 
 export const LIVE_MARKDOWN_DOMAIN = 'firecrawl.dev'
 
-export const LIVE_MARKDOWN_TARGET = `${LIVE_MARKDOWN_SUBDOMAIN}${LIVE_MARKDOWN_DOMAIN}`
+export const LIVE_MARKDOWN_TARGET = `${LIVE_MARKDOWN_PREFIX}${LIVE_MARKDOWN_DOMAIN}`
 
-export const LIVE_MARKDOWN_URL = `https://${LIVE_MARKDOWN_ORIGIN}/https://${LIVE_MARKDOWN_TARGET}`
+export const LIVE_MARKDOWN_URL = `https://${LIVE_MARKDOWN_ORIGIN}/${LIVE_MARKDOWN_TARGET}`
 
 const COMPARISON_DATA = [
   {
