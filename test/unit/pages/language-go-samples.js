@@ -26,12 +26,19 @@ const SAMPLES = Object.entries(CONFIGS).flatMap(([file, config]) =>
 const METADATA_SAMPLES = SAMPLES.filter(({ name }) =>
   name.startsWith('metadata ')
 )
+const EXITING_BLOCK = String.raw`\{\n(?:\s+[^\n{}]+\n)*?\s+(?:panic\([^\n]*\)|return(?: [^\n]+)?|continue)\n\s+\}`
+
 const REQUEST = /(?:http\.Get|client\.Do)\(/g
-const STATUS_CHECK = /res\.StatusCode != http\.StatusOK/g
+const GUARDED_REQUEST = new RegExp(
+  String.raw`res, err :?= (?:http\.Get|client\.Do)\([^\n]*\)\n\s+if err != nil ${EXITING_BLOCK}\n(?:\s+defer res\.Body\.Close\(\)\n)?\s+if res\.StatusCode != http\.StatusOK ${EXITING_BLOCK}`,
+  'g'
+)
 
 const DECODE = /\.Decode\(&/g
-const CHECKED_DECODE =
-  /err :?= json\.NewDecoder\(res\.Body\)\.Decode\(&\w+\)(?:; err != nil|\n\s+res\.Body\.Close\(\)\n\s+if err != nil)/g
+const GUARDED_DECODE = new RegExp(
+  String.raw`err :?= json\.NewDecoder\(res\.Body\)\.Decode\(&\w+\)(?:; err != nil|\n\s+res\.Body\.Close\(\)\n\s+if err != nil) ${EXITING_BLOCK}`,
+  'g'
+)
 
 const opensAnUnclosedString = source =>
   source.replace(RAW_STRING, '').replace(CLOSED_STRING, '').includes('"')
@@ -54,9 +61,9 @@ describe('Go samples', () => {
   )
 
   test.each(METADATA_SAMPLES)(
-    '$name stops on an error status before it prints empty values',
+    '$name stops on a failed request or an error status before it reads the response',
     ({ source }) => {
-      expect(source.match(STATUS_CHECK)).toHaveLength(
+      expect(source.match(GUARDED_REQUEST)).toHaveLength(
         source.match(REQUEST).length
       )
     }
@@ -65,7 +72,7 @@ describe('Go samples', () => {
   test.each(METADATA_SAMPLES)(
     '$name stops on a response it cannot read',
     ({ source }) => {
-      expect(source.match(CHECKED_DECODE)).toHaveLength(
+      expect(source.match(GUARDED_DECODE)).toHaveLength(
         source.match(DECODE).length
       )
     }
