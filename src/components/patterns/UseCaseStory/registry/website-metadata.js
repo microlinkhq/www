@@ -124,7 +124,7 @@ export const WEBSITE_METADATA = [
     name: 'Link previews at scale',
     cta: 'Scale your link previews',
     blurb:
-      'Unfurl links at any volume: no throttling, background refresh and cache hits that never count against your quota.',
+      'Unfurl links at any volume: no per-minute rate limit, background refresh and cache hits that never count against your quota.',
     keywords: [
       'link preview api scale',
       'unfurl links caching',

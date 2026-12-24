@@ -17,6 +17,6 @@ export const PricePerDocument = () => (
     <br />
     {ENTRY_PDF_OFFER.name} is {ENTRY_PDF_OFFER.offer} a month, $
     {ENTRY_PDF_OFFER.perThousand} per 1,000. {TOP_PLAN.name} brings that down to{' '}
-    {LOWEST_RATE_USD}, and no paid plan has a rate limit.
+    {LOWEST_RATE_USD}, and no paid plan has a per-minute rate limit.
   </SpeedBand>
 )

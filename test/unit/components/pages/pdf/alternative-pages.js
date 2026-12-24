@@ -150,7 +150,7 @@ describe('PDF alternative pages', () => {
       for (const { text } of page.FAQ_ITEMS) {
         if (/per minute/.test(text)) {
           expect(text).toContain(
-            'Microlink publishes no conversions-per-minute or concurrency figure'
+            'Microlink publishes no conversions-per-minute figure. Its paid plans run from 5 requests at a time'
           )
           expect(text).not.toMatch(/no rate limit/i)
           expect(text).toContain(

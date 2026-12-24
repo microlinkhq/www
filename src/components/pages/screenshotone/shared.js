@@ -16,7 +16,11 @@ import { AlternativePricingTitle } from 'components/patterns/ProductStory/altern
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { planForVolume, pricePerThousand } from 'helpers/pro-plans'
+import {
+  planForVolume,
+  pricePerThousand,
+  PAID_CONCURRENCY
+} from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
@@ -190,7 +194,7 @@ export const FAQ_ITEMS = [
       COMPETITOR_VOLUME
     )} screenshots, capped at ${COMPETITOR_RATE_LIMIT} requests/minute. Microlink ${
       PLAN.name
-    } is ${MICROLINK_PRICE_LABEL}/month for ${MICROLINK_VOLUME_LABEL} requests, ${PRICE_SAVING}% less for the same volume, with no rate limit on paid plans. At ${COMPETITOR_SCALE_VOLUME_LABEL} screenshots ScreenshotOne costs less: Scale is ${COMPETITOR_SCALE_PRICE_LABEL}, and Microlink ${
+    } is ${MICROLINK_PRICE_LABEL}/month for ${MICROLINK_VOLUME_LABEL} requests, ${PRICE_SAVING}% less for the same volume, with no per-minute rate limit on paid plans. At ${COMPETITOR_SCALE_VOLUME_LABEL} screenshots ScreenshotOne costs less: Scale is ${COMPETITOR_SCALE_PRICE_LABEL}, and Microlink ${
       SCALE_PLAN.name
     } is ${formatPrice(SCALE_PLAN_PRICE)} for ${
       SCALE_PLAN.reqsPerMonth
@@ -198,7 +202,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink have rate limits?',
-    text: `There is no rate limit on paid plans. The only limit is your monthly request quota. ScreenshotOne enforces a per-minute rate limit (${COMPETITOR_RATE_LIMIT} requests/minute on the $${COMPETITOR_PRICE} plan), which can bottleneck batch pipelines or high-traffic embed\u00a0scenarios.`
+    text: `There is no per-minute rate limit on paid plans. They run ${PAID_CONCURRENCY}, up to your monthly request quota. ScreenshotOne enforces a per-minute rate limit (${COMPETITOR_RATE_LIMIT} requests/minute on the $${COMPETITOR_PRICE} plan), which can bottleneck batch pipelines or high-traffic embed\u00a0scenarios.`
   },
   {
     question: 'How does Microlink handle sites with cookie banners or ads?',
@@ -244,7 +248,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'No rate limit on paid\u00a0plans',
+    microlink: 'No per\u2011minute limit on paid\u00a0plans',
     screenshotone: `${COMPETITOR_RATE_LIMIT}/min on\u00a0Growth`
   },
   { feature: 'PDF\u00a0generation', microlink: true, screenshotone: true },

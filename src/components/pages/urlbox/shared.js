@@ -12,7 +12,12 @@ import { AlternativePricingTitle } from 'components/patterns/ProductStory/altern
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { perThousand, planForVolume, pricePerThousand } from 'helpers/pro-plans'
+import {
+  perThousand,
+  planForVolume,
+  pricePerThousand,
+  PAID_CONCURRENCY
+} from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
@@ -185,7 +190,7 @@ export const FAQ_ITEMS = [
     } ($${pricePerThousand(
       ULTRA_PLAN,
       'USD'
-    )} per 1,000), with no rate limit on paid plans. Against Hi-Fi that is $${PRICE_GAP} more for ${VOLUME_RATIO}× the volume. Against Ultra it is ${ULTRA_VOLUME_RATIO}× the volume for the same\u00a0price.`,
+    )} per 1,000), with no per-minute rate limit on paid plans. Against Hi-Fi that is $${PRICE_GAP} more for ${VOLUME_RATIO}× the volume. Against Ultra it is ${ULTRA_VOLUME_RATIO}× the volume for the same\u00a0price.`,
     answer: (
       <>
         <div>
@@ -196,8 +201,8 @@ export const FAQ_ITEMS = [
           {PLAN_PRICE}/month for {MICROLINK_REQUESTS} requests ($
           {MICROLINK_PRICE_PER_1000} per 1,000), and {ULTRA_PLAN.name} is $
           {ULTRA_PLAN.monthlyPrice.USD}/month for {ULTRA_PLAN.reqsPerMonth} ($
-          {pricePerThousand(ULTRA_PLAN, 'USD')} per 1,000), with no rate limit
-          on paid&nbsp;plans.
+          {pricePerThousand(ULTRA_PLAN, 'USD')} per 1,000), with no per-minute
+          rate limit on paid&nbsp;plans.
         </div>
         <div>
           Against Hi-Fi that is ${PRICE_GAP} more for {VOLUME_RATIO}&times; the
@@ -209,7 +214,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink have rate limits?',
-    text: `There is no rate limit on paid plans. The only limit is your monthly request quota. Urlbox caps requests per minute by plan (${COMPETITOR_RATE_LIMIT} on Hi-Fi, ${ULTRA_RATE_LIMIT} on Ultra), so higher throughput requires higher-tier\u00a0plans.`
+    text: `There is no per-minute rate limit on paid plans. They run ${PAID_CONCURRENCY}, up to your monthly request quota. Urlbox caps requests per minute by plan (${COMPETITOR_RATE_LIMIT} on Hi-Fi, ${ULTRA_RATE_LIMIT} on Ultra), so higher throughput requires higher-tier\u00a0plans.`
   },
   {
     question: 'How does Microlink handle sites with cookie banners or ads?',
@@ -262,7 +267,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'No rate limit on paid\u00a0plans',
+    microlink: 'No per\u2011minute limit on paid\u00a0plans',
     urlbox: `${COMPETITOR_RATE_LIMIT}/min on\u00a0Hi\u2011Fi`
   },
   { feature: 'PDF\u00a0generation', microlink: true, urlbox: true },

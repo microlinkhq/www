@@ -11,6 +11,7 @@ import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
   PRO_PLAN_REQUEST_TIMEOUT_SECONDS
 } from 'helpers/plan-timeouts'
+import { PAID_CONCURRENCY } from 'helpers/pro-plans'
 
 let questions
 
@@ -140,8 +141,8 @@ export const getFaqQuestions = () => {
             6 million requests a day sustained.
           </div>
           <div>
-            No need to warn us before a spike or throttle on your side; your
-            quota is the only limit.
+            No need to warn us before a spike: there is no per-minute rate
+            limit, and paid plans run {PAID_CONCURRENCY}.
           </div>
         </>
       )

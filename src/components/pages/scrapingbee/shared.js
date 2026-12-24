@@ -10,6 +10,7 @@ import {
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 import { PROXY_LOCATION_COUNTRIES } from 'helpers/proxy-locations'
+import { PAID_CONCURRENCY } from 'helpers/pro-plans'
 
 export const META = {
   title: 'ScrapingBee Alternative You Can Forecast',
@@ -253,9 +254,8 @@ export const HONESTY = {
     'A comparison page that only flatters the vendor writing it is worth nothing. Five cases where the answer is ScrapingBee.',
   items: [
     {
-      title: 'Published concurrency',
-      description:
-        'ScrapingBee states a concurrency figure on every plan, from 50 on Freelance up to 400 on Business+, and higher again on Enterprise tiers. Microlink does not cap requests per minute on paid plans, but it does not publish a parallel-worker number either. If a contractual concurrency figure is what you are buying against, ScrapingBee gives you one to point at.'
+      title: 'More concurrency',
+      description: `ScrapingBee allows from 50 parallel requests on Freelance up to 400 on Business+, and more on Enterprise tiers. Microlink runs ${PAID_CONCURRENCY}. If you need hundreds of workers at once, ScrapingBee is the one.`
     },
     {
       title: 'A mode that prices itself',
@@ -395,7 +395,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is there a concurrency limit to plan around?',
-    text: 'The two APIs answer this differently. ScrapingBee sells concurrency as a plan attribute, from 50 parallel requests on Freelance to 400 on Business+, so a queue of workers is sized against that figure. Microlink does not apply a per-minute rate limit on paid plans and does not sell parallelism as a tier, so throughput is not something you buy up, but there is also no contractual number to design a worker pool against.'
+    text: `Both set concurrency by plan. ScrapingBee goes from 50 parallel requests on Freelance to 400 on Business+. Microlink runs ${PAID_CONCURRENCY}, with no per-minute rate limit.`
   }
 ]
 

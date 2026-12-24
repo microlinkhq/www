@@ -126,7 +126,7 @@ const SPEED_ANSWER = `In the ${SPEED.run} benchmark, Microlink averaged ${SPEED.
 export const FAQ_ITEMS = [
   {
     question: 'Why switch from ApiFlash to Microlink for production workloads?',
-    text: 'ApiFlash is a straightforward screenshot API. Microlink adds lower cold-start latency, no rate limit on paid plans, PDFs, metadata, link previews, and built-in antibot handling, all from the same API and the same key. ApiFlash stays focused on screenshot capture, while Microlink covers screenshot workflows that usually spill into scraping, previews, automation, or AI\u00a0pipelines.'
+    text: 'ApiFlash is a straightforward screenshot API. Microlink adds lower cold-start latency, no per-minute rate limit on paid plans, PDFs, metadata, link previews, and built-in antibot handling, all from the same API and the same key. ApiFlash stays focused on screenshot capture, while Microlink covers screenshot workflows that usually spill into scraping, previews, automation, or AI\u00a0pipelines.'
   },
   {
     question: 'How fast is Microlink against ApiFlash in the benchmark?',
@@ -204,7 +204,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'No rate limit on paid\u00a0plans',
+    microlink: 'No per\u2011minute limit on paid\u00a0plans',
     apiflash: `${PRICING_FACTS.competitorRateLimit}/s, burst\u00a0${PRICING_FACTS.competitorBurst}`
   },
   { feature: 'WebP\u00a0output', microlink: true, apiflash: true },

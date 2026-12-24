@@ -32,7 +32,7 @@ exports[`alternative page structured data > apiflash 1`] = `
         "name": "Why switch from ApiFlash to Microlink for production workloads?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ApiFlash is a straightforward screenshot API. Microlink adds lower cold-start latency, no rate limit on paid plans, PDFs, metadata, link previews, and built-in antibot handling, all from the same API and the same key. ApiFlash stays focused on screenshot capture, while Microlink covers screenshot workflows that usually spill into scraping, previews, automation, or AI pipelines."
+          "text": "ApiFlash is a straightforward screenshot API. Microlink adds lower cold-start latency, no per-minute rate limit on paid plans, PDFs, metadata, link previews, and built-in antibot handling, all from the same API and the same key. ApiFlash stays focused on screenshot capture, while Microlink covers screenshot workflows that usually spill into scraping, previews, automation, or AI pipelines."
         }
       },
       {
@@ -253,7 +253,7 @@ exports[`alternative page structured data > cloudflare 1`] = `
         "name": "How does Cloudflare Browser Run pricing compare to Microlink for screenshots?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The models are different shapes. Cloudflare bills browser time on top of a $5/month Workers Paid plan: 10 browser-hours included, then $0.09 per hour. Quick Actions such as the screenshot endpoint bill browser hours only. Browser Sessions (Puppeteer, Playwright, CDP) also bill $2 per concurrent browser beyond 10, measured on your daily peak, averaged over the month. At ~5 seconds of browser time per capture, 10,000 Quick Actions screenshots come to about 14 browser-hours, about $5.36/month including the $5 base, before storage, caching, and delivery, which are separate work. Microlink costs more and bills finished screenshots: Plus is $59/month for 10,000 requests, with adblock, proxy routing, CDN-hosted output, and caching included. A TTL of up to 31 days (any API key) means cache hits don’t spend your quota, and there is no rate limit on paid plans. A single request can even bundle the screenshot with the PDF, metadata, logo, and markdown. Cloudflare’s snapshot endpoint bundles HTML, a screenshot, and markdown, but a PDF is a separate call billed as separate browser time."
+          "text": "The models are different shapes. Cloudflare bills browser time on top of a $5/month Workers Paid plan: 10 browser-hours included, then $0.09 per hour. Quick Actions such as the screenshot endpoint bill browser hours only. Browser Sessions (Puppeteer, Playwright, CDP) also bill $2 per concurrent browser beyond 10, measured on your daily peak, averaged over the month. At ~5 seconds of browser time per capture, 10,000 Quick Actions screenshots come to about 14 browser-hours, about $5.36/month including the $5 base, before storage, caching, and delivery, which are separate work. Microlink costs more and bills finished screenshots: Plus is $59/month for 10,000 requests, with adblock, proxy routing, CDN-hosted output, and caching included. A TTL of up to 31 days (any API key) means cache hits don’t spend your quota, and there is no per-minute rate limit on paid plans. A single request can even bundle the screenshot with the PDF, metadata, logo, and markdown. Cloudflare’s snapshot endpoint bundles HTML, a screenshot, and markdown, but a PDF is a separate call billed as separate browser time."
         }
       },
       {
@@ -269,7 +269,7 @@ exports[`alternative page structured data > cloudflare 1`] = `
         "name": "What are Cloudflare’s screenshot rate limits compared to Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On the Workers Free plan, Cloudflare allows 10 minutes of browser time per day and 1 Quick Actions request every 10 seconds, with a 60-second browser timeout. The paid plan raises that to 30 Quick Actions requests per second and 200 concurrent browsers per account for Puppeteer and Playwright sessions. Microlink’s free API key gives you 5 requests/day, renews daily, no credit card, with proxy, headers and ttl, and there is no rate limit on paid plans: you spend your monthly quota at whatever rate your workload needs."
+          "text": "On the Workers Free plan, Cloudflare allows 10 minutes of browser time per day and 1 Quick Actions request every 10 seconds, with a 60-second browser timeout. The paid plan raises that to 30 Quick Actions requests per second and 200 concurrent browsers per account for Puppeteer and Playwright sessions. Microlink’s free API key gives you 5 requests/day, renews daily, no credit card, with proxy, headers and ttl, and there is no per-minute rate limit on paid plans: you spend your monthly quota at whatever rate your workload needs."
         }
       },
       {
@@ -333,7 +333,7 @@ exports[`alternative page structured data > context-dev 1`] = `
         "name": "How does Microlink pricing compare to Context.dev credits?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Context.dev prices a menu: a scrape is 1 credit (markdown, metadata, and a screenshot can share that call), JSON extraction is 5, Retrieve Brand 10, Enrich Person 20. Plans run from $30/month for 20,000 credits to $650/month for 1,000,000, with extra credits at $2 per 1,000 and 60 to 400 concurrent requests depending on plan. Microlink prices requests: Pro is $99/month for 25,000 of them, whatever each one returns, with no rate limit on paid plans and cache hits free. Plain scraping costs less on Context.dev: at 25,000 scrape-only pages, its cheapest plan is Starter at $30 plus overage, $40/month against $99 on Microlink Pro. Once brand data joins each URL, each one costs 11 credits across two calls, 275,000 credits per month: Growth at $350/month against the same $99. Above 25,000 requests Microlink moves to Growth at $399, so from there to 47,636 URLs with brand data Context.dev costs less, and past that Microlink costs less again."
+          "text": "Context.dev prices a menu: a scrape is 1 credit (markdown, metadata, and a screenshot can share that call), JSON extraction is 5, Retrieve Brand 10, Enrich Person 20. Plans run from $30/month for 20,000 credits to $650/month for 1,000,000, with extra credits at $2 per 1,000 and 60 to 400 concurrent requests depending on plan. Microlink prices requests: Pro is $99/month for 25,000 of them, whatever each one returns, with no per-minute rate limit on paid plans and cache hits free. Plain scraping costs less on Context.dev: at 25,000 scrape-only pages, its cheapest plan is Starter at $30 plus overage, $40/month against $99 on Microlink Pro. Once brand data joins each URL, each one costs 11 credits across two calls, 275,000 credits per month: Growth at $350/month against the same $99. Above 25,000 requests Microlink moves to Growth at $399, so from there to 47,636 URLs with brand data Context.dev costs less, and past that Microlink costs less again."
         }
       },
       {
@@ -579,7 +579,7 @@ exports[`alternative page structured data > embedly 1`] = `
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Embedly Alternative with One Shared Request Quota | Microlink",
-    "description": "Embedly’s API plan starts at $119/month for 10,000 Embed URLs, with 10,000 Extract URLs and 25,000 Display images bundled, and caps every plan at 50 URLs/second. Microlink Plus is $59/month for 10,000 requests across every endpoint, with no rate limit on paid plans, plus a built-in proxy on the same plan.",
+    "description": "Embedly’s API plan starts at $119/month for 10,000 Embed URLs, with 10,000 Extract URLs and 25,000 Display images bundled, and caps every plan at 50 URLs/second. Microlink Plus is $59/month for 10,000 requests across every endpoint, with no per-second rate limit on paid plans, plus a built-in proxy on the same plan.",
     "url": "https://microlink.io/alternative/embedly",
     "mainEntity": {
       "@type": "SoftwareApplication",
@@ -621,7 +621,7 @@ exports[`alternative page structured data > embedly 1`] = `
         "name": "Does Embedly have a 50 URLs/second cap?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Embedly’s documentation states every paid API plan is rate-limited to 50 URLs per second across Embed, Extract, and Display combined. Custom throughput requires contacting their sales team. Microlink has no rate limit on paid plans, so spike traffic does not need a separate negotiation."
+          "text": "Yes. Embedly’s documentation states every paid API plan is rate-limited to 50 URLs per second across Embed, Extract, and Display combined. Custom throughput requires contacting their sales team. Microlink has no per-second rate limit on paid plans, and paid plans run from 5 requests at a time on Hobby to 100 on Scale."
         }
       },
       {
@@ -810,7 +810,7 @@ exports[`alternative page structured data > gotenberg 1`] = `
         "name": "How many PDFs can one Gotenberg container convert at once?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "6 Chromium conversions at a time, while LibreOffice converts one file at a time. Chromium restarts every 100 conversions by default, and the API times out after 30 seconds by default. More traffic means more containers to run and pay for. Microlink publishes no conversions-per-minute or concurrency figure. A request you wait for has a 90 second timeout on paid plans and 30 seconds on the free plan, and one sent with detach gets 5 minutes in the background."
+          "text": "6 Chromium conversions at a time, while LibreOffice converts one file at a time. Chromium restarts every 100 conversions by default, and the API times out after 30 seconds by default. More traffic means more containers to run and pay for. Microlink publishes no conversions-per-minute figure. Its paid plans run from 5 requests at a time on Hobby to 100 on Scale. A request you wait for has a 90 second timeout on paid plans and 30 seconds on the free plan, and one sent with detach gets 5 minutes in the background."
         }
       },
       {
@@ -872,7 +872,7 @@ exports[`alternative page structured data > iframely 1`] = `
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Iframely Alternative for a Developer-First Embed API | Microlink",
-    "description": "Iframely bills in hits and caps all plans at 50 requests/second, with 25,000 hits for $49/month on Business. Microlink Pro is $99/month for 25,000 requests, with per-request billing, no rate limit on paid plans, plus screenshots, PDF, and metadata from one API.",
+    "description": "Iframely bills in hits and caps all plans at 50 requests/second, with 25,000 hits for $49/month on Business. Microlink Pro is $99/month for 25,000 requests, with per-request billing, no per-second rate limit on paid plans, plus screenshots, PDF, and metadata from one API.",
     "url": "https://microlink.io/alternative/iframely",
     "mainEntity": {
       "@type": "SoftwareApplication",
@@ -914,7 +914,7 @@ exports[`alternative page structured data > iframely 1`] = `
         "name": "Does Iframely have a requests-per-second cap?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Iframely’s API license documents a 50 requests/second ceiling across all standard plans, with higher throughput available only on custom arrangements. For most apps that is plenty; for spiky workloads (email blast triggers, viral threads, bulk re-indexing) it forces a conversation with sales. Microlink has no rate limit on paid plans. You pay for the requests you make and the API scales without a separate contract."
+          "text": "Yes. Iframely’s API license documents a 50 requests/second ceiling across all standard plans, with higher throughput available only on custom arrangements. For most apps that is plenty; for spiky workloads (email blast triggers, viral threads, bulk re-indexing) it forces a conversation with sales. Microlink has no per-second rate limit on paid plans. You pay for the requests you make and paid plans run from 5 requests at a time on Hobby to 100 on Scale."
         }
       },
       {
@@ -1038,7 +1038,7 @@ exports[`alternative page structured data > jina-reader 1`] = `
         "name": "What are the rate limits?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Microlink applies no throttling on paid plans: you can run as many parallel requests as your monthly quota allows, and the quota is the only ceiling. The free API key runs 2 requests at a time against a daily quota. Reader publishes 20 requests per minute without an API key and 5,000 per minute on its premium key."
+          "text": "Microlink has no per-minute rate limit on paid plans, which run from 5 requests at a time on Hobby to 100 on Scale. The free API key runs 2 requests at a time against a daily quota. Reader publishes 20 requests per minute without an API key and 5,000 per minute on its premium key."
         }
       },
       {
@@ -1068,7 +1068,7 @@ exports[`alternative page structured data > linkpreview 1`] = `
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "LinkPreview.net Alternative With No Hourly Cap | Microlink",
-    "description": "Microlink vs LinkPreview.net: 2,000 requests a month for $19, no rate limit on paid plans, plus logo, oEmbed and JavaScript rendering.",
+    "description": "Microlink vs LinkPreview.net: 2,000 requests a month for $19, no per-minute rate limit on paid plans, plus logo, oEmbed and JavaScript rendering.",
     "url": "https://microlink.io/alternative/linkpreview",
     "mainEntity": {
       "@type": "SoftwareApplication",
@@ -1094,7 +1094,7 @@ exports[`alternative page structured data > linkpreview 1`] = `
         "name": "How do LinkPreview.net plans compare with Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "LinkPreview.net meters requests per hour: Free is 60/hour and Basic ($8/month) 200/hour, both for personal use only, then Pro at $25/month for 1,000/hour and Enterprise at $119/month for 100 requests per minute, both for commercial use. Microlink Hobby is $19/month for 2,000 requests, $9.50 per 1,000, with no rate limit on paid plans."
+          "text": "LinkPreview.net meters requests per hour: Free is 60/hour and Basic ($8/month) 200/hour, both for personal use only, then Pro at $25/month for 1,000/hour and Enterprise at $119/month for 100 requests per minute, both for commercial use. Microlink Hobby is $19/month for 2,000 requests, $9.50 per 1,000, with no per-minute rate limit on paid plans."
         }
       },
       {
@@ -1238,7 +1238,7 @@ exports[`alternative page structured data > opengraph 1`] = `
         "name": "Is there a concurrency limit?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "OpenGraph.io allows 5 concurrent requests on Developer and answers 429 above that. Microlink has no rate limit on paid plans."
+          "text": "OpenGraph.io allows 5 concurrent requests on Developer and answers 429 above that. Microlink runs from 5 requests at a time on Hobby to 100 on Scale, with no per-minute rate limit."
         }
       },
       {
@@ -1286,7 +1286,7 @@ exports[`alternative page structured data > pdfcrowd 1`] = `
         "name": "What limits does PDFCrowd put on conversions?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "PDFCrowd’s pricing page lists 180 conversions per minute and a 60 second limit per conversion on Enterprise 50, and 15 per minute on Micro. Microlink publishes no conversions-per-minute or concurrency figure. A request you wait for has a 90 second timeout on paid plans and 30 seconds on the free plan, and one sent with detach gets 5 minutes in the background."
+          "text": "PDFCrowd’s pricing page lists 180 conversions per minute and a 60 second limit per conversion on Enterprise 50, and 15 per minute on Micro. Microlink publishes no conversions-per-minute figure. Its paid plans run from 5 requests at a time on Hobby to 100 on Scale. A request you wait for has a 90 second timeout on paid plans and 30 seconds on the free plan, and one sent with detach gets 5 minutes in the background."
         }
       },
       {
@@ -1538,7 +1538,7 @@ exports[`alternative page structured data > playwright 1`] = `
         "name": "What are the rate limits?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Paid plans apply no throttling: run as many parallel requests as the monthly quota allows. The free API key runs 2 requests at a time against 5 requests a day, and the same 5 screenshot, PDF or metadata requests a day work with no key at all. Functions need the key."
+          "text": "Paid plans have no per-minute rate limit and run from 5 requests at a time on Hobby to 100 on Scale. The free API key runs 2 requests at a time against 5 requests a day, and the same 5 screenshot, PDF or metadata requests a day work with no key at all. Functions need the key."
         }
       },
       {
@@ -1734,7 +1734,7 @@ exports[`alternative page structured data > renderkit 1`] = `
         "name": "Is there a rate limit?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "RenderKit Growth allows 200 requests per minute and 10 at once, and has no batch endpoint, so a message with five links is five requests. Microlink has no rate limit on paid plans. The free plan allows 5 requests a day."
+          "text": "RenderKit Growth allows 200 requests per minute and 10 at once, and has no batch endpoint, so a message with five links is five requests. Microlink has no per-minute rate limit on paid plans, which run from 5 requests at a time on Hobby to 100 on Scale. The free plan allows 5 requests a day."
         }
       },
       {
@@ -1823,7 +1823,7 @@ exports[`alternative page structured data > scraperapi 1`] = `
         "name": "Is there a concurrency limit to plan around?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The two APIs answer this differently. ScraperAPI sells concurrency as a plan attribute, from 20 threads on Hobby to 500 on Advanced, so a pool of workers is sized against that figure. Microlink applies no throttling on paid plans and does not sell parallelism as a tier, so throughput is bounded by the monthly quota rather than bought up, but there is no contractual number to design against either."
+          "text": "Both set concurrency by plan. ScraperAPI goes from 20 threads on Hobby to 500 on Advanced. Microlink runs from 5 requests at a time on Hobby to 100 on Scale, with no per-minute rate limit."
         }
       },
       {
@@ -1936,7 +1936,7 @@ exports[`alternative page structured data > scrapingbee 1`] = `
         "name": "Is there a concurrency limit to plan around?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The two APIs answer this differently. ScrapingBee sells concurrency as a plan attribute, from 50 parallel requests on Freelance to 400 on Business+, so a queue of workers is sized against that figure. Microlink does not apply a per-minute rate limit on paid plans and does not sell parallelism as a tier, so throughput is not something you buy up, but there is also no contractual number to design a worker pool against."
+          "text": "Both set concurrency by plan. ScrapingBee goes from 50 parallel requests on Freelance to 400 on Business+. Microlink runs from 5 requests at a time on Hobby to 100 on Scale, with no per-minute rate limit."
         }
       }
     ]
@@ -2048,7 +2048,7 @@ exports[`alternative page structured data > screenshotapi 1`] = `
         "name": "Does Microlink throttle requests?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "There is no rate limit on paid plans. The only limit is your monthly quota. ScreenshotAPI enforces a rate limit on every plan: 10 requests/minute on Free, 30 on Essential, 60 on Startup, 100 on Growth, and 150 on Business. That cap can bottleneck batch jobs or high-traffic embed workflows."
+          "text": "There is no per-minute rate limit on paid plans. They run from 5 requests at a time on Hobby to 100 on Scale, up to your monthly quota. ScreenshotAPI enforces a rate limit on every plan: 10 requests/minute on Free, 30 on Essential, 60 on Startup, 100 on Growth, and 150 on Business. That cap can bottleneck batch jobs or high-traffic embed workflows."
         }
       },
       {
@@ -2078,7 +2078,7 @@ exports[`alternative page structured data > screenshotlayer 1`] = `
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Screenshotlayer Alternative for More Throughput | Microlink",
-    "description": "Compare Microlink and Screenshotlayer when bursty screenshot workloads start running into plan caps, overages, and slower cold starts. Microlink has no rate limit on paid plans, covers 300,000 requests on Growth for $399 a month, and was 2.0× faster on average on the 6 shared benchmark URLs.",
+    "description": "Compare Microlink and Screenshotlayer when bursty screenshot workloads start running into plan caps, overages, and slower cold starts. Microlink has no per-minute rate limit on paid plans, covers 300,000 requests on Growth for $399 a month, and was 2.0× faster on average on the 6 shared benchmark URLs.",
     "url": "https://microlink.io/alternative/screenshotlayer",
     "mainEntity": {
       "@type": "SoftwareApplication",
@@ -2120,7 +2120,7 @@ exports[`alternative page structured data > screenshotlayer 1`] = `
         "name": "How do Microlink and Screenshotlayer differ on rate limits and concurrency?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Screenshotlayer publishes explicit per-minute caps: 2 requests per minute on Free, 30 per minute on Basic, and 45 per minute on Professional and Enterprise. The docs also recommend limiting paid plans to about 1 request every 2 seconds for best performance. Microlink has no rate limit on paid plans."
+          "text": "Screenshotlayer publishes explicit per-minute caps: 2 requests per minute on Free, 30 per minute on Basic, and 45 per minute on Professional and Enterprise. The docs also recommend limiting paid plans to about 1 request every 2 seconds for best performance. Microlink has no per-minute rate limit on paid plans, which run from 5 requests at a time on Hobby to 100 on Scale."
         }
       },
       {
@@ -2248,7 +2248,7 @@ exports[`alternative page structured data > screenshotmachine 1`] = `
         "name": "Does Microlink have rate limits?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "There is no rate limit on paid plans. The only limit is your monthly request quota. Screenshot Machine does not publish explicit per-minute rate limits, but its pricing tiers are based on fresh screenshots per month. Cached screenshots (up to 14 days) are not billed."
+          "text": "There is no per-minute rate limit on paid plans. They run from 5 requests at a time on Hobby to 100 on Scale, up to your monthly request quota. Screenshot Machine does not publish explicit per-minute rate limits, but its pricing tiers are based on fresh screenshots per month. Cached screenshots (up to 14 days) are not billed."
         }
       },
       {
@@ -2344,7 +2344,7 @@ exports[`alternative page structured data > screenshotone 1`] = `
         "name": "How much does ScreenshotOne cost compared to Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ScreenshotOne’s recommended plan is $79/month for 10,000 screenshots, capped at 80 requests/minute. Microlink Plus is $59/month for 10,000 requests, 25% less for the same volume, with no rate limit on paid plans. At 50,000 screenshots ScreenshotOne costs less: Scale is $259, and Microlink Growth is $399 for 300,000 requests."
+          "text": "ScreenshotOne’s recommended plan is $79/month for 10,000 screenshots, capped at 80 requests/minute. Microlink Plus is $59/month for 10,000 requests, 25% less for the same volume, with no per-minute rate limit on paid plans. At 50,000 screenshots ScreenshotOne costs less: Scale is $259, and Microlink Growth is $399 for 300,000 requests."
         }
       },
       {
@@ -2352,7 +2352,7 @@ exports[`alternative page structured data > screenshotone 1`] = `
         "name": "Does Microlink have rate limits?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "There is no rate limit on paid plans. The only limit is your monthly request quota. ScreenshotOne enforces a per-minute rate limit (80 requests/minute on the $79 plan), which can bottleneck batch pipelines or high-traffic embed scenarios."
+          "text": "There is no per-minute rate limit on paid plans. They run from 5 requests at a time on Hobby to 100 on Scale, up to your monthly request quota. ScreenshotOne enforces a per-minute rate limit (80 requests/minute on the $79 plan), which can bottleneck batch pipelines or high-traffic embed scenarios."
         }
       },
       {
@@ -2452,7 +2452,7 @@ exports[`alternative page structured data > serpapi 1`] = `
         "name": "Are there hourly rate limits to plan around?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Microlink applies no throttling: you can run as many parallel requests as the quota allows, and the quota resets monthly on paid plans. This applies to legitimate use: traffic that is fraudulent, illegal or aimed at third parties is restricted. Every response carries x-rate-limit-limit, x-rate-limit-remaining and x-rate-limit-reset, and requests return HTTP 429 once the quota is spent. SerpApi instead sets an hourly throughput limit on each plan, 20% of the monthly volume below a million searches."
+          "text": "No. Microlink has no hourly limit: paid plans run from 5 requests at a time on Hobby to 100 on Scale, and the quota resets monthly. This applies to legitimate use: traffic that is fraudulent, illegal or aimed at third parties is restricted. Every response carries x-rate-limit-limit, x-rate-limit-remaining and x-rate-limit-reset, and requests return HTTP 429 once the quota is spent. SerpApi instead sets an hourly throughput limit on each plan, 20% of the monthly volume below a million searches."
         }
       },
       {
@@ -2748,7 +2748,7 @@ exports[`alternative page structured data > urlbox 1`] = `
         "name": "How much does Urlbox cost compared to Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Urlbox Hi-Fi is $49/month for 5,000 renders ($9.80 per 1,000). Urlbox Ultra is $99/month for 15,000 renders ($6.60 per 1,000). Microlink Plus is $59/month for 10,000 requests ($5.90 per 1,000), and Pro is $99/month for 25,000 ($3.96 per 1,000), with no rate limit on paid plans. Against Hi-Fi that is $10 more for 2× the volume. Against Ultra it is 1.7× the volume for the same price."
+          "text": "Urlbox Hi-Fi is $49/month for 5,000 renders ($9.80 per 1,000). Urlbox Ultra is $99/month for 15,000 renders ($6.60 per 1,000). Microlink Plus is $59/month for 10,000 requests ($5.90 per 1,000), and Pro is $99/month for 25,000 ($3.96 per 1,000), with no per-minute rate limit on paid plans. Against Hi-Fi that is $10 more for 2× the volume. Against Ultra it is 1.7× the volume for the same price."
         }
       },
       {
@@ -2756,7 +2756,7 @@ exports[`alternative page structured data > urlbox 1`] = `
         "name": "Does Microlink have rate limits?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "There is no rate limit on paid plans. The only limit is your monthly request quota. Urlbox caps requests per minute by plan (60 on Hi-Fi, 250 on Ultra), so higher throughput requires higher-tier plans."
+          "text": "There is no per-minute rate limit on paid plans. They run from 5 requests at a time on Hobby to 100 on Scale, up to your monthly request quota. Urlbox caps requests per minute by plan (60 on Hi-Fi, 250 on Ultra), so higher throughput requires higher-tier plans."
         }
       },
       {

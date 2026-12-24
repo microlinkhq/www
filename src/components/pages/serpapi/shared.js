@@ -21,7 +21,8 @@ import {
   TOP_VOLUME,
   UPTIME_SLA,
   planForVolume,
-  pricePerThousand
+  pricePerThousand,
+  PAID_CONCURRENCY
 } from 'helpers/pro-plans'
 import { formatNumber } from 'helpers/format-number'
 import { OFFER_CURRENCY } from 'helpers/schema-org'
@@ -110,7 +111,7 @@ export const THROUGHPUT = {
       plan: `Microlink ${plan.name}, $${plan.monthlyPrice.USD}`,
       cells: [
         `${plan.reqsPerMonth} requests`,
-        'No limit*',
+        'No hourly limit*',
         `$${pricePerThousand(plan, 'USD')}`
       ]
     }))
@@ -122,13 +123,13 @@ export const THROUGHPUT = {
       tiers from 250,000 searches a month ($1,475) to 54 million ($106,050). The
       per-1,000 column is arithmetic on each monthly price. Microlink rows are
       the self-serve plans from <Link href='/pricing'>pricing</Link>, and{' '}
-      <Link href='/docs/api/basics/rate-limit'>rate limit</Link> states that no
-      throttling is applied: parallel requests are bounded by the monthly quota.
-      * {FAIR_USE_NOTE} The units differ, so read the volumes carefully. A
-      SerpApi search is a search, and it does not count when it errors or is
-      served from their one-hour cache. A Microlink request is any API call, so
-      the same quota also covers screenshots, PDFs and metadata, and a result
-      you expand with <code>.markdown()</code> costs one request of its own.
+      <Link href='/docs/api/basics/rate-limit'>rate limit</Link> states that
+      there is no hourly limit: paid plans run {PAID_CONCURRENCY}. *{' '}
+      {FAIR_USE_NOTE} The units differ, so read the volumes carefully. A SerpApi
+      search is a search, and it does not count when it errors or is served from
+      their one-hour cache. A Microlink request is any API call, so the same
+      quota also covers screenshots, PDFs and metadata, and a result you expand
+      with <code>.markdown()</code> costs one request of its own.
     </>
   )
 }
@@ -159,7 +160,7 @@ export const COMPARISON = {
       href: '/docs/api/basics/rate-limit',
       microlink: 'None',
       serpapi: '20% of plan',
-      note: 'SerpApi sets the hourly limit at 20% of monthly volume below a million searches: 50 an hour on Free, 6,000 on Big Data. Microlink applies no throttling to legitimate use; the monthly quota is the only bound.'
+      note: `SerpApi sets the hourly limit at 20% of monthly volume below a million searches: 50 an hour on Free, 6,000 on Big Data. Microlink has no hourly limit for legitimate use; paid plans run ${PAID_CONCURRENCY}.`
     },
     {
       feature: 'Cost per 1,000',
@@ -389,8 +390,7 @@ export const HONESTY = {
     },
     {
       title: 'A throughput number in the contract',
-      description:
-        'Every SerpApi plan states the successful searches it guarantees per hour, from 50 on Free to 640,000 on its largest Cloud tier. Microlink applies no throttling and sells no parallelism tier, so there is nothing to throttle, but there is also no figure to size a worker pool against or point to in a review.'
+      description: `Every SerpApi plan states the successful searches it guarantees per hour, from 50 on Free to 640,000 on its largest Cloud tier. Microlink has no hourly limit. It caps requests at a time, ${PAID_CONCURRENCY}, but states no hourly throughput figure to point to in a review.`
     },
     {
       title: 'Certifications and legal cover',
@@ -525,16 +525,15 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Are there hourly rate limits to plan around?',
-    text: 'No. Microlink applies no throttling: you can run as many parallel requests as the quota allows, and the quota resets monthly on paid plans. This applies to legitimate use: traffic that is fraudulent, illegal or aimed at third parties is restricted. Every response carries x-rate-limit-limit, x-rate-limit-remaining and x-rate-limit-reset, and requests return HTTP 429 once the quota is spent. SerpApi instead sets an hourly throughput limit on each plan, 20% of the monthly volume below a million searches.',
+    text: `No. Microlink has no hourly limit: paid plans run ${PAID_CONCURRENCY}, and the quota resets monthly. This applies to legitimate use: traffic that is fraudulent, illegal or aimed at third parties is restricted. Every response carries x-rate-limit-limit, x-rate-limit-remaining and x-rate-limit-reset, and requests return HTTP 429 once the quota is spent. SerpApi instead sets an hourly throughput limit on each plan, 20% of the monthly volume below a million searches.`,
     answer: (
       <div>
-        No. Microlink applies no throttling: you can run as many parallel
-        requests as the quota allows, and the quota resets monthly on paid
-        plans. This applies to legitimate use: traffic that is fraudulent,
-        illegal or aimed at third parties is restricted. Every response carries{' '}
-        <code>x-rate-limit-limit</code>, <code>x-rate-limit-remaining</code> and{' '}
-        <code>x-rate-limit-reset</code>, and requests return HTTP 429 once the
-        quota is spent. See{' '}
+        No. Microlink has no hourly limit: paid plans run {PAID_CONCURRENCY},
+        and the quota resets monthly. This applies to legitimate use: traffic
+        that is fraudulent, illegal or aimed at third parties is restricted.
+        Every response carries <code>x-rate-limit-limit</code>,{' '}
+        <code>x-rate-limit-remaining</code> and <code>x-rate-limit-reset</code>,
+        and requests return HTTP 429 once the quota is spent. See{' '}
         <Link href='/docs/api/basics/rate-limit'>rate limit</Link>. SerpApi
         instead sets an hourly throughput limit on each plan, 20% of the monthly
         volume below a million searches.

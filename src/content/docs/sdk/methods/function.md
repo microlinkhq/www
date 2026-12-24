@@ -12,6 +12,7 @@ import {
   FREE_PLAN_FUNCTION_CODE_SIZE
 } from 'helpers/free-tier'
 import FunctionCompression from 'content/fragments/function-compression.md'
+import { PAID_CONCURRENCY_SPAN } from 'helpers/pro-plans'
 
 Execute your own JavaScript remotely and get the value back. The function runs in a sandboxed Node.js runtime on Microlink's side; code that never touches `page` runs faster and cheaper. It needs a client created with an `apiKey`, and the free one works:
 
@@ -93,7 +94,7 @@ const { value } = await microlink.function(
 | Timeout           | {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds                                     | {PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds   |
 | Memory            | 64 MB                                          | 128 MB       |
 | Code size         | {FREE_PLAN_FUNCTION_CODE_SIZE} bytes                                     | Unlimited    |
-| Concurrency       | {FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests | Unlimited    |
+| Concurrency       | {FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests | {PAID_CONCURRENCY_SPAN}, by plan |
 | Outgoing requests | Same-origin only                               | Unrestricted |
 
 Exceeding a resource limit returns `isFulfilled: false` with a plan-aware error such as `TimeoutError`. Exceeding the concurrency limit fails the whole call with [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) instead. See [plan limits](/docs/api/parameters/function#plan-limits) and [troubleshooting](/docs/guides/function/troubleshooting).

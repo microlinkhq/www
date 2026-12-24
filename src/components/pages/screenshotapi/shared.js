@@ -10,7 +10,7 @@ import {
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { planForVolume } from 'helpers/pro-plans'
+import { planForVolume, PAID_CONCURRENCY } from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
@@ -261,7 +261,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink throttle requests?',
-    text: `There is no rate limit on paid plans. The only limit is your monthly quota. ScreenshotAPI enforces a rate limit on every plan: ${FREE_RATE_LIMIT} requests/minute on Free, ${ESSENTIAL_RATE_LIMIT} on Essential, ${STARTUP_RATE_LIMIT} on Startup, ${GROWTH_RATE_LIMIT} on Growth, and ${BUSINESS_RATE_LIMIT} on Business. That cap can bottleneck batch jobs or high-traffic embed\u00a0workflows.`
+    text: `There is no per-minute rate limit on paid plans. They run ${PAID_CONCURRENCY}, up to your monthly quota. ScreenshotAPI enforces a rate limit on every plan: ${FREE_RATE_LIMIT} requests/minute on Free, ${ESSENTIAL_RATE_LIMIT} on Essential, ${STARTUP_RATE_LIMIT} on Startup, ${GROWTH_RATE_LIMIT} on Growth, and ${BUSINESS_RATE_LIMIT} on Business. That cap can bottleneck batch jobs or high-traffic embed\u00a0workflows.`
   },
   {
     question: 'How does Microlink handle cookie banners and ads?',
@@ -308,7 +308,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'No rate limit on paid\u00a0plans',
+    microlink: 'No per\u2011minute limit on paid\u00a0plans',
     screenshotapi: `${GROWTH_RATE_LIMIT}/min on\u00a0Growth`
   },
   { feature: 'PDF\u00a0generation', microlink: true, screenshotapi: true },
@@ -443,8 +443,9 @@ const WHY_SWITCH_ITEMS = [
       <>
         ScreenshotAPI Growth stops at{' '}
         <b>{GROWTH_RATE_LIMIT}&nbsp;requests/minute</b> and Business at{' '}
-        {BUSINESS_RATE_LIMIT}. Microlink has <b>no rate limit on paid plans</b>,
-        so a batch job runs at the rate you send&nbsp;it.
+        {BUSINESS_RATE_LIMIT}. Microlink has{' '}
+        <b>no per-minute rate limit on paid plans</b>, which run{' '}
+        {PAID_CONCURRENCY}.
       </>
     )
   },

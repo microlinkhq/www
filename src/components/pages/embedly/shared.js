@@ -18,7 +18,8 @@ import {
   TOP_PLAN,
   perThousand,
   planForVolume,
-  pricePerThousand
+  pricePerThousand,
+  PAID_CONCURRENCY
 } from 'helpers/pro-plans'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { PROXY_LOCATION_COUNTRIES } from 'helpers/proxy-locations'
@@ -142,7 +143,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: `Does Embedly have a ${RATE_LIMIT_PER_SECOND} URLs/second cap?`,
-    text: `Yes. Embedly’s documentation states every paid API plan is rate\u2011limited to ${RATE_LIMIT_PER_SECOND} URLs per second across Embed, Extract, and Display combined. Custom throughput requires contacting their sales team. Microlink has no rate limit on paid plans, so spike traffic does not need a separate\u00a0negotiation.`
+    text: `Yes. Embedly’s documentation states every paid API plan is rate\u2011limited to ${RATE_LIMIT_PER_SECOND} URLs per second across Embed, Extract, and Display combined. Custom throughput requires contacting their sales team. Microlink has no per-second rate limit on paid plans, and paid plans run ${PAID_CONCURRENCY}.`
   },
   {
     question:
@@ -261,7 +262,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'No rate limit on paid\u00a0plans',
+    microlink: 'No per\u2011second limit on paid\u00a0plans',
     embedly: `${RATE_LIMIT_PER_SECOND}\u00a0URLs/second\u00a0cap`,
     note: `Embedly caps all paid plans at ${RATE_LIMIT_PER_SECOND} URLs/second. Higher throughput needs a custom\u00a0plan.`
   },
@@ -368,14 +369,15 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '03',
-    title: `No ${RATE_LIMIT_PER_SECOND} URLs/second ceiling on paid\u00a0plans`,
+    title: 'No per\u2011second rate limit on paid\u00a0plans',
     description: (
       <>
         Embedly caps all paid tiers at{' '}
         <b>{RATE_LIMIT_PER_SECOND} URLs per second</b>. Microlink has{' '}
-        <b>no rate limit on paid plans</b>, so spiky traffic (link&#8209;preview
-        rendering during an email blast, batch re&#8209;indexing) does not
-        require a custom contract.
+        <b>no per-second rate limit on paid plans</b>, so spiky traffic
+        (link&#8209;preview rendering during an email blast, batch
+        re&#8209;indexing) does not require a custom contract. Paid plans run{' '}
+        {PAID_CONCURRENCY}.
       </>
     )
   },
@@ -458,7 +460,7 @@ export const META = {
 export const STRUCTURED = alternativeStructured({
   slug: 'embedly',
   name: 'Embedly Alternative with One Shared Request Quota |\u00a0Microlink',
-  description: `Embedly’s API plan starts at $${COMPETITOR_PRICE}/month for ${EMBEDLY_VOLUME} Embed URLs, with ${EXTRACT_VOLUME_LABEL} Extract URLs and ${DISPLAY_VOLUME_LABEL} Display images bundled, and caps every plan at ${RATE_LIMIT_PER_SECOND} URLs/second. Microlink ${PLAN.name} is ${PLAN_PRICE}/month for ${PLAN.reqsPerMonth} requests across every endpoint, with no rate limit on paid plans, plus a built-in proxy on the same\u00a0plan.`,
+  description: `Embedly’s API plan starts at $${COMPETITOR_PRICE}/month for ${EMBEDLY_VOLUME} Embed URLs, with ${EXTRACT_VOLUME_LABEL} Extract URLs and ${DISPLAY_VOLUME_LABEL} Display images bundled, and caps every plan at ${RATE_LIMIT_PER_SECOND} URLs/second. Microlink ${PLAN.name} is ${PLAN_PRICE}/month for ${PLAN.reqsPerMonth} requests across every endpoint, with no per-second rate limit on paid plans, plus a built-in proxy on the same\u00a0plan.`,
   faqItems: FAQ_ITEMS
 })
 

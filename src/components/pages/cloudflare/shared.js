@@ -175,7 +175,7 @@ export const FAQ_ITEMS = [
   {
     question:
       'How does Cloudflare Browser Run pricing compare to Microlink for screenshots?',
-    text: `The models are different shapes. Cloudflare bills browser time on top of a $${WORKERS_PAID_PRICE}/month Workers Paid plan: ${INCLUDED_BROWSER_HOURS} browser\u2011hours included, then ${BROWSER_HOUR_LABEL} per hour. Quick Actions such as the screenshot endpoint bill browser hours only. Browser Sessions (Puppeteer, Playwright, CDP) also bill ${CONCURRENT_BROWSER_LABEL} per concurrent browser beyond ${INCLUDED_CONCURRENT_BROWSERS}, measured on your daily peak, averaged over the month. At ~${SECONDS_PER_CAPTURE} seconds of browser time per capture, ${VOLUME_LABEL} Quick Actions screenshots come to about ${BROWSER_HOURS} browser\u2011hours, ${QUICK_ACTIONS_TOTAL}, before storage, caching, and delivery, which are separate work. Microlink costs more and bills finished screenshots: ${PLAN.name} is $${PLAN_PRICE}/month for ${VOLUME_LABEL} requests, with adblock, proxy routing, CDN\u2011hosted output, and caching included. A TTL of up to 31 days (any API key) means cache hits don’t spend your quota, and there is no rate limit on paid plans. A single request can even bundle the screenshot with the PDF, metadata, logo, and markdown. Cloudflare’s snapshot endpoint bundles HTML, a screenshot, and markdown, but a PDF is a separate call billed as separate browser\u00a0time.`
+    text: `The models are different shapes. Cloudflare bills browser time on top of a $${WORKERS_PAID_PRICE}/month Workers Paid plan: ${INCLUDED_BROWSER_HOURS} browser\u2011hours included, then ${BROWSER_HOUR_LABEL} per hour. Quick Actions such as the screenshot endpoint bill browser hours only. Browser Sessions (Puppeteer, Playwright, CDP) also bill ${CONCURRENT_BROWSER_LABEL} per concurrent browser beyond ${INCLUDED_CONCURRENT_BROWSERS}, measured on your daily peak, averaged over the month. At ~${SECONDS_PER_CAPTURE} seconds of browser time per capture, ${VOLUME_LABEL} Quick Actions screenshots come to about ${BROWSER_HOURS} browser\u2011hours, ${QUICK_ACTIONS_TOTAL}, before storage, caching, and delivery, which are separate work. Microlink costs more and bills finished screenshots: ${PLAN.name} is $${PLAN_PRICE}/month for ${VOLUME_LABEL} requests, with adblock, proxy routing, CDN\u2011hosted output, and caching included. A TTL of up to 31 days (any API key) means cache hits don’t spend your quota, and there is no per-minute rate limit on paid plans. A single request can even bundle the screenshot with the PDF, metadata, logo, and markdown. Cloudflare’s snapshot endpoint bundles HTML, a screenshot, and markdown, but a PDF is a separate call billed as separate browser\u00a0time.`
   },
   {
     question:
@@ -203,7 +203,7 @@ export const FAQ_ITEMS = [
   {
     question:
       'What are Cloudflare’s screenshot rate limits compared to Microlink?',
-    text: `On the Workers Free plan, Cloudflare allows ${FREE_BROWSER_MINUTES_PER_DAY} minutes of browser time per day and 1 Quick Actions request every ${FREE_QUICK_ACTIONS_INTERVAL_SECONDS} seconds, with a ${BROWSER_TIMEOUT_SECONDS}\u2011second browser timeout. The paid plan raises that to ${QUICK_ACTIONS_RATE_LIMIT} Quick Actions requests per second and ${PAID_CONCURRENT_BROWSER_LIMIT} concurrent browsers per account for Puppeteer and Playwright sessions. Microlink’s free API key gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with proxy, headers and ttl, and there is no rate limit on paid plans: you spend your monthly quota at whatever rate your workload\u00a0needs.`
+    text: `On the Workers Free plan, Cloudflare allows ${FREE_BROWSER_MINUTES_PER_DAY} minutes of browser time per day and 1 Quick Actions request every ${FREE_QUICK_ACTIONS_INTERVAL_SECONDS} seconds, with a ${BROWSER_TIMEOUT_SECONDS}\u2011second browser timeout. The paid plan raises that to ${QUICK_ACTIONS_RATE_LIMIT} Quick Actions requests per second and ${PAID_CONCURRENT_BROWSER_LIMIT} concurrent browsers per account for Puppeteer and Playwright sessions. Microlink’s free API key gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with proxy, headers and ttl, and there is no per-minute rate limit on paid plans: you spend your monthly quota at whatever rate your workload\u00a0needs.`
   },
   {
     question: 'When is Cloudflare Browser Run the better choice?',
@@ -265,7 +265,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'No rate limit on paid\u00a0plans',
+    microlink: 'No per\u2011minute limit on paid\u00a0plans',
     cloudflare: `${QUICK_ACTIONS_RATE_LIMIT}/s on Quick\u00a0Actions`
   },
   { feature: 'PDF generation', microlink: true, cloudflare: true },

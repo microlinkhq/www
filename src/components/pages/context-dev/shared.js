@@ -9,7 +9,13 @@ import {
 import { missing } from 'components/patterns/ProductStory/price-comparison'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { LOWEST_RATE_USD, TOP_PLAN, planForVolume } from 'helpers/pro-plans'
+import {
+  LOWEST_RATE_USD,
+  TOP_PLAN,
+  planForVolume,
+  PAID_CONCURRENCY,
+  PAID_CONCURRENCY_SPAN
+} from 'helpers/pro-plans'
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
 
 const DAYS_PER_MONTH = 30
@@ -238,7 +244,7 @@ export const FAQ_ITEMS = [
       SCALE_PLAN.concurrency
     } concurrent requests depending on plan. Microlink prices requests: ${
       PLAN.name
-    } is ${PLAN_PRICE}/month for ${VOLUME_LABEL} of them, whatever each one returns, with no rate limit on paid plans and cache hits free. Plain scraping costs less on Context.dev: at ${VOLUME_LABEL} scrape-only pages, its cheapest plan is ${formatPlanCost(
+    } is ${PLAN_PRICE}/month for ${VOLUME_LABEL} of them, whatever each one returns, with no per-minute rate limit on paid plans and cache hits free. Plain scraping costs less on Context.dev: at ${VOLUME_LABEL} scrape-only pages, its cheapest plan is ${formatPlanCost(
       SCRAPE_ONLY
     )} against ${PLAN_PRICE} on Microlink ${
       PLAN.name
@@ -387,7 +393,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'No rate limit on paid\u00a0plans',
+    microlink: `${PAID_CONCURRENCY_SPAN}\u00a0concurrent`,
     contextdev: `${PLAN_CONCURRENCY.starter} to ${PLAN_CONCURRENCY.scale}\u00a0concurrent`,
     note: `Context.dev caps concurrent requests by plan: ${PLAN_CONCURRENCY.starter} on Starter, ${PLAN_CONCURRENCY.pro} on Pro, up to ${PLAN_CONCURRENCY.scale} on\u00a0Scale.`
   },
@@ -508,7 +514,7 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '05',
-    title: 'No rate limit on paid\u00a0plans',
+    title: 'No per\u2011minute rate\u00a0limit',
     description: (
       <>
         Context.dev caps concurrent requests by the plan you pay for:{' '}
@@ -516,8 +522,8 @@ const WHY_SWITCH_ITEMS = [
           {PLAN_CONCURRENCY.starter} on Starter, {PLAN_CONCURRENCY.pro} on Pro,
           up to {PLAN_CONCURRENCY.scale} on Scale
         </b>
-        . Microlink has <b>no rate limit on paid plans</b>: your monthly quota
-        spends at whatever rate your pipeline&nbsp;needs.
+        . Microlink caps them too, {PAID_CONCURRENCY}, but sets{' '}
+        <b>no per-minute rate limit on paid plans</b>.
       </>
     )
   },

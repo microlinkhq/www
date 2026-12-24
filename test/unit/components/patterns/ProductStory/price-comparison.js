@@ -118,7 +118,9 @@ describe('microlinkFacts', () => {
   })
 
   test('states the paid-plan throttle the way the rate-limit docs do', () => {
-    expect(microlinkFacts().noRateCap).toBe('No rate limit on paid plans')
+    expect(microlinkFacts().noRateCap).toBe(
+      'No per-minute rate limit on paid plans'
+    )
   })
 })
 

@@ -143,7 +143,7 @@ const results = await pMap(
 )
 ```
 
-Each loop repeats only its own request, so a slow URL does not hold back the others. The limit is for your process: the API answers a pending request at once, whatever its queue looks like. Requests sent together become pending together, so without the random part of the wait their repeats would all arrive in the same second, and some would answer `429` [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency). The loop sends those again.
+Each loop repeats only its own request, so a slow URL does not hold back the others. The limit is for your process: the API answers a pending request at once, whatever its queue looks like. Requests sent together become pending together, so without the random part of the wait their repeats would all arrive in the same second. Some would answer `429` [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency), as do requests over your plan's [concurrent requests](/docs/api/basics/rate-limit). The loop sends those again.
 
 ## Keep the cost down
 

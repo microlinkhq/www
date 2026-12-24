@@ -99,7 +99,7 @@ export const CONTENT = {
       {
         kicker: 'Your own 429',
         title: 'ERATE is quota, not the target.',
-        body: `A free API key allows ${FREE_PLAN_REQUESTS_PER_DAY} requests a day and the ${DEFAULT_PLAN.name} plan ${DEFAULT_PLAN.reqsPerMonth} a month. There is no throttling within the quota, so parallel requests are fine; once it is exhausted, only the reset or a bigger plan helps.`,
+        body: `A free API key allows ${FREE_PLAN_REQUESTS_PER_DAY} requests a day and the ${DEFAULT_PLAN.name} plan ${DEFAULT_PLAN.reqsPerMonth} a month. Once it is exhausted, only the reset or a bigger plan helps. A 429 ECONCURRENCY is different: too many requests in flight, so wait a second and retry.`,
         note: 'The [pricing page](/pricing) lists every plan, and automatic proxy retries for page HTML come with every API key, the free one included.'
       },
       {

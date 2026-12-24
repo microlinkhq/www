@@ -15,7 +15,8 @@ import {
   STARTING_PRICE_USD,
   perThousand,
   planForVolume,
-  pricePerThousand
+  pricePerThousand,
+  PAID_CONCURRENCY
 } from 'helpers/pro-plans'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { CDN_EDGES } from 'helpers/cdn-edges'
@@ -102,7 +103,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Iframely have a requests-per-second cap?',
-    text: `Yes. Iframely’s API license documents a ${RATE_LIMIT_PER_SECOND} requests/second ceiling across all standard plans, with higher throughput available only on custom arrangements. For most apps that is plenty; for spiky workloads (email blast triggers, viral threads, bulk re-indexing) it forces a conversation with sales. Microlink has no rate limit on paid plans. You pay for the requests you make and the API scales without a separate\u00a0contract.`
+    text: `Yes. Iframely’s API license documents a ${RATE_LIMIT_PER_SECOND} requests/second ceiling across all standard plans, with higher throughput available only on custom arrangements. For most apps that is plenty; for spiky workloads (email blast triggers, viral threads, bulk re-indexing) it forces a conversation with sales. Microlink has no per-second rate limit on paid plans. You pay for the requests you make and paid plans run ${PAID_CONCURRENCY}.`
   },
   {
     question: 'Can Microlink return the same iframe HTML that Iframely does?',
@@ -220,7 +221,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'No rate limit on paid\u00a0plans',
+    microlink: 'No per\u2011second limit on paid\u00a0plans',
     iframely: `${RATE_LIMIT_PER_SECOND}\u00a0requests/second`,
     note: `Iframely caps all plans at ${RATE_LIMIT_PER_SECOND} requests/second by license; higher throughput is\u00a0custom\u2011only.`
   },
@@ -327,14 +328,14 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '03',
-    title: `No ${RATE_LIMIT_PER_SECOND} requests/second ceiling on paid\u00a0plans`,
+    title: 'No per\u2011second rate limit on paid\u00a0plans',
     description: (
       <>
         Iframely’s API license caps usage at{' '}
         <b>{RATE_LIMIT_PER_SECOND} requests per second across all plans</b> with
         custom arrangements required for more. Microlink has
-        <b> no rate limit on paid plans</b>, so burst traffic does not need a
-        separate&nbsp;contract.
+        <b> no per-second rate limit on paid plans</b>, so burst traffic does
+        not need a separate&nbsp;contract. Paid plans run {PAID_CONCURRENCY}.
       </>
     )
   },
@@ -420,13 +421,13 @@ const HONESTY_ITEMS = [
 export const META = {
   title: 'Iframely Alternative for a Developer-First Embed API',
   description:
-    'Microlink vs Iframely: embeds billed by the request, with screenshots, PDF, metadata and a built-in proxy on one quota, and no rate limit on paid plans.'
+    'Microlink vs Iframely: embeds billed by the request, with screenshots, PDF, metadata and proxy on one quota, and no per-second rate limit on paid plans.'
 }
 
 export const STRUCTURED = alternativeStructured({
   slug: 'iframely',
   name: 'Iframely Alternative for a Developer-First Embed API |\u00a0Microlink',
-  description: `Iframely bills in hits and caps all plans at ${RATE_LIMIT_PER_SECOND} requests/second, with ${IFRAMELY_VOLUME} hits for $${COMPETITOR_PRICE}/month on Business. Microlink ${PLAN.name} is ${PLAN_PRICE}/month for ${PLAN.reqsPerMonth} requests, with per-request billing, no rate limit on paid plans, plus screenshots, PDF, and metadata from one\u00a0API.`,
+  description: `Iframely bills in hits and caps all plans at ${RATE_LIMIT_PER_SECOND} requests/second, with ${IFRAMELY_VOLUME} hits for $${COMPETITOR_PRICE}/month on Business. Microlink ${PLAN.name} is ${PLAN_PRICE}/month for ${PLAN.reqsPerMonth} requests, with per-request billing, no per-second rate limit on paid plans, plus screenshots, PDF, and metadata from one\u00a0API.`,
   faqItems: FAQ_ITEMS
 })
 

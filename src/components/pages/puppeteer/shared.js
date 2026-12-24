@@ -23,7 +23,8 @@ import {
   STARTING_PRICE_USD,
   TOP_PLAN,
   TOP_PRICE_USD,
-  TOP_VOLUME
+  TOP_VOLUME,
+  PAID_CONCURRENCY
 } from 'helpers/pro-plans'
 import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 
@@ -135,7 +136,7 @@ export const OWNERSHIP = {
     {
       job: 'Concurrency and queueing',
       self: 'You size the pool: how many browsers per box, how many pages per browser, what waits in the queue.',
-      microlink: `Paid plans are capped by quota, never by rate. Free keys allow ${FREE_PLAN_CONCURRENT_REQUESTS} calls in flight.`
+      microlink: `Paid plans run ${PAID_CONCURRENCY}, with no per-minute limit. Free keys allow ${FREE_PLAN_CONCURRENT_REQUESTS} calls in flight.`
     },
     {
       job: 'Cold starts',

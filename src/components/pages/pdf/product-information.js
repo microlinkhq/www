@@ -93,8 +93,8 @@ export const getFaqQuestions = () => {
             Every PDF is one request, whatever it weighs. {ENTRY_PDF_OFFER.name}{' '}
             is {ENTRY_PDF_OFFER.offer} a month, ${ENTRY_PDF_OFFER.perThousand}{' '}
             per 1,000 PDFs. <Link href='/pricing'>Bigger plans</Link> bring that
-            down to {LOWEST_RATE_USD} per 1,000 on {TOP_PLAN.name}, with no rate
-            limit on paid plans.
+            down to {LOWEST_RATE_USD} per 1,000 on {TOP_PLAN.name}, with no
+            per-minute rate limit on paid plans.
           </div>
           <div>
             A very long document can fail to render within the request timeout.

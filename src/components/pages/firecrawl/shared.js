@@ -10,7 +10,7 @@ import { missing } from 'components/patterns/ProductStory/price-comparison'
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { planForVolume } from 'helpers/pro-plans'
+import { planForVolume, PAID_CONCURRENCY_SPAN } from 'helpers/pro-plans'
 
 const COMPETITOR_PRICE = 99
 const COMPETITOR_CREDITS = 100000
@@ -282,7 +282,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'No rate limit on paid\u00a0plans',
+    microlink: `${PAID_CONCURRENCY_SPAN}\u00a0concurrent`,
     firecrawl: '5 to 100\u00a0concurrent',
     note: 'Firecrawl caps concurrency per plan: 2 Free, 5 Hobby, 25 Standard, 50 Growth, 100\u00a0Scale.'
   },

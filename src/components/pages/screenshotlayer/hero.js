@@ -15,7 +15,7 @@ export const Hero = () => (
     breaksOnDesktopOnly
     caption={
       <>
-        Microlink has no rate limit on paid plans, against{' '}
+        Microlink has no per-minute rate limit on paid plans, against{' '}
         {COMPETITOR_RATE_LIMIT} requests a minute on Screenshotlayer
         Professional, and was {SPEED.averageRatio}&times; faster on average in
         our&nbsp;benchmark.

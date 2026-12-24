@@ -80,7 +80,7 @@ export const microlinkFacts = (
     currency
   ),
   freeTier: `Free plan: ${FREE_PLAN_REQUESTS_PER_DAY}${NBSP}requests/day, renews daily, no${NBSP}credit${NBSP}card`,
-  noRateCap: 'No rate limit on paid plans',
+  noRateCap: 'No per-minute rate limit on paid plans',
   edge: `${CDN_EDGES} edge nodes, ${UPTIME_SLA}%${NBSP}SLA on paid${NBSP}plans`,
   openSource: 'Open-source core (MIT)'
 })

@@ -24,7 +24,8 @@ import {
   UPTIME_SLA,
   perThousand,
   planForVolume,
-  pricePerThousand
+  pricePerThousand,
+  PAID_CONCURRENCY
 } from 'helpers/pro-plans'
 
 const CHECKED_AT = '2026-12-05'
@@ -182,7 +183,7 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '05',
-    title: 'No rate limit on paid\u00a0plans',
+    title: 'No per\u2011minute rate\u00a0limit',
     description: (
       <>
         RenderKit {GROWTH.name} allows{' '}
@@ -191,8 +192,8 @@ const WHY_SWITCH_ITEMS = [
           {GROWTH.concurrency} at once
         </b>
         , and a chat message with five links is five requests. Microlink has{' '}
-        <b>no rate limit on paid plans</b>, so a burst of shared links does not
-        queue behind a&nbsp;limiter.
+        <b>no per-minute rate limit on paid plans</b>, and runs them{' '}
+        {PAID_CONCURRENCY}.
       </>
     )
   }
@@ -305,7 +306,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is there a rate limit?',
-    text: `RenderKit ${GROWTH.name} allows ${GROWTH.requestsPerMinute} requests per minute and ${GROWTH.concurrency} at once, and has no batch endpoint, so a message with five links is five requests. Microlink has no rate limit on paid plans. The free plan allows ${FREE_PLAN_REQUESTS_PER_DAY} requests a\u00a0day.`
+    text: `RenderKit ${GROWTH.name} allows ${GROWTH.requestsPerMinute} requests per minute and ${GROWTH.concurrency} at once, and has no batch endpoint, so a message with five links is five requests. Microlink has no per-minute rate limit on paid plans, which run ${PAID_CONCURRENCY}. The free plan allows ${FREE_PLAN_REQUESTS_PER_DAY} requests a\u00a0day.`
   },
   {
     question: 'When is RenderKit the better choice?',

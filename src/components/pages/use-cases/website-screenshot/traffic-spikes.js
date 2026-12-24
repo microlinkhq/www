@@ -1,16 +1,17 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../helpers/free-tier'
+import { PAID_CONCURRENCY } from '../../../../helpers/pro-plans'
 
 export const CONTENT = {
   slug: 'website-screenshot/traffic-spikes',
   head: {
-    title: 'High-volume screenshots without throttling or browsers',
+    title: 'High-volume screenshots without running browsers',
     description:
-      'Absorb screenshot traffic spikes without a browser pool: no per-second throttling, a 24-hour cache with free hits and a 99.9% SLA on every paid plan.'
+      'Absorb screenshot traffic spikes without a browser pool: no per-second rate limit, a 24-hour cache with free hits and a 99.9% SLA on every paid plan.'
   },
   hero: {
     title: 'Serve high-volume screenshots through traffic spikes',
     intro:
-      'High-volume screenshots arrive in bursts, not at a steady rate. A product launch, a viral post or a Monday morning batch job multiplies demand in minutes, and a self-hosted browser pool has to be sized, and paid for, at that peak. The [Screenshot API](/screenshot) applies no throttling, serves repeats from a cache whose hits do not count against your quota, and spends your plan only on fresh captures.',
+      'High-volume screenshots arrive in bursts, not at a steady rate. A product launch, a viral post or a Monday morning batch job multiplies demand in minutes, and a self-hosted browser pool has to be sized, and paid for, at that peak. The [Screenshot API](/screenshot) sets no per-second rate limit, serves repeats from a cache whose hits do not count against your quota, and spends your plan only on fresh captures.',
     cta: { label: 'Start with the Screenshot API', href: '/screenshot' }
   },
   problem: {
@@ -19,7 +20,7 @@ export const CONTENT = {
     paragraphs: [
       'Headless Chrome is memory hungry and slow to start. A pool sized for average load queues or times out when ten times the traffic arrives, so captures fail exactly when the most people are looking. A pool sized for the peak sits idle, and billed, for the rest of the month.',
       'The usual workarounds move the problem instead of removing it. A job queue protects the browsers but turns a burst into minutes of latency. Adding containers on demand helps only if new browsers boot faster than the spike grows, and a rate limiter in front of everything drops the requests you cared about.',
-      'Microlink applies no throttling limitation: you can run as many parallel requests as your quota allows. Every response is [cached for 24 hours](/docs/api/basics/cache) by default, a repeat of the same request is a cache hit that does not count against your quota, and each fresh capture runs in its own isolated browser context. Every paid plan adds a 99.9% uptime SLA, so a burst hits the cache first and a managed browser fleet second.'
+      `Microlink sets no per-second rate limit: paid plans run ${PAID_CONCURRENCY}. Every response is [cached for 24 hours](/docs/api/basics/cache) by default, a repeat of the same request is a cache hit that does not count against your quota, and each fresh capture runs in its own isolated browser context. Every paid plan adds a 99.9% uptime SLA, so a burst hits the cache first and a managed browser fleet second.`
     ]
   },
   how: {
@@ -35,7 +36,7 @@ export const CONTENT = {
       {
         label: '2 · Fire fresh captures in parallel',
         sdk: "const targets = ['https://a.com', 'https://b.com', 'https://c.com']\n\nconst screenshots = await Promise.all(\n  targets.map(target => microlink.screenshot(target, { retry: 3 }))\n)",
-        note: 'No per-second limiter sits in front of the API, so Promise.all over a list of targets is fine and only your quota bounds it. retry raises the server-side retries with exponential backoff from the default of 2 to 3.'
+        note: 'No per-second limiter sits in front of the API, so Promise.all over a few targets is fine; past your plan’s concurrency limit, use a pool. retry raises the server-side retries with exponential backoff from the default of 2 to 3.'
       },
       {
         label: '3 · The same request in any language',
@@ -83,10 +84,10 @@ export const CONTENT = {
       'Bursty traffic is a capacity problem, and capacity is exactly what a managed browser service pools across every customer. Three properties do the work.',
     cards: [
       {
-        kicker: 'No throttling',
+        kicker: 'No per-second limit',
         title:
-          'Parallel requests are bounded by your quota, not by a rate limiter.',
-        body: 'The API applies no per-second throttling. A burst of a thousand captures is a thousand requests against your quota, processed as they arrive, with no queue for you to drain afterwards.',
+          'Parallel requests are bounded by your plan, not by a per-second limiter.',
+        body: `The API has no per-second rate limit. Paid plans run ${PAID_CONCURRENCY}, so send a burst of fresh captures through a pool of that size, or use [detach](/docs/api/parameters/detach) to have the API queue them.`,
         note: 'When the quota runs out you get HTTP 429 with the ERATE error code, plus x-rate-limit-remaining and x-rate-limit-reset headers, so back-pressure is explicit instead of a silent slowdown.'
       },
       {
@@ -107,7 +108,7 @@ export const CONTENT = {
   faq: [
     {
       question: 'Does the screenshot API rate limit requests per second?',
-      answer: `No. Microlink applies no throttling limitation, so you can run as many parallel screenshot requests as your quota allows. The free API key has a quota of ${FREE_PLAN_REQUESTS_PER_DAY} requests per day and paid plans raise it, both described in the [rate limit docs](/docs/api/basics/rate-limit).`
+      answer: `No. There is no per-second limit. The limit is on requests in flight: paid plans run ${PAID_CONCURRENCY}. The free API key has a quota of ${FREE_PLAN_REQUESTS_PER_DAY} requests per day and paid plans raise it, both described in the [rate limit docs](/docs/api/basics/rate-limit).`
     },
     {
       question: 'What happens when a screenshot spike exceeds my quota?',
@@ -149,7 +150,7 @@ export const CONTENT = {
       {
         title: 'Fire fresh captures in parallel',
         description:
-          'Request every unique URL at once with Promise.all. No per-second throttling applies, only your quota, and retry adds server-side retries with exponential backoff.'
+          "Request every unique URL in parallel, keeping requests in flight within your plan's concurrency limit, and let retry add server-side retries with exponential backoff."
       },
       {
         title: 'Call the same request as a URL',

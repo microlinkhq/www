@@ -16,7 +16,9 @@ import {
   PLANS,
   TOP_VOLUME,
   planForVolume,
-  pricePerThousand
+  pricePerThousand,
+  PAID_CONCURRENCY,
+  PAID_CONCURRENCY_SPAN
 } from 'helpers/pro-plans'
 import { formatNumber } from 'helpers/format-number'
 import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
@@ -214,9 +216,9 @@ export const COMPARISON = {
     {
       feature: 'Concurrency',
       href: '/docs/api/basics/rate-limit',
-      microlink: 'No throttling on paid plans',
+      microlink: `${PAID_CONCURRENCY_SPAN} on paid plans`,
       scraperapi: '20 to 500 threads',
-      note: `ScraperAPI sells concurrent threads per plan, 20 on Hobby up to 500 on Advanced. Microlink applies no throttling on paid plans, where parallel requests are bounded by the monthly quota; the free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} at a time.`
+      note: `ScraperAPI sells concurrent threads per plan, 20 on Hobby up to 500 on Advanced. Microlink runs ${PAID_CONCURRENCY}; the free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} at a time.`
     },
     {
       feature: 'Page metadata',
@@ -330,9 +332,8 @@ export const HONESTY = {
         'Structured endpoints return clean JSON or CSV for Amazon, Walmart, eBay, Home Depot and other named domains, and an AI parser can be trained for the rest. Microlink extraction is declarative CSS and regex, precise and repeatable, but you write the selector and you fix it when the markup moves.'
     },
     {
-      title: 'A concurrency number in writing',
-      description:
-        'Every plan states concurrent threads, from 20 on Hobby to 500 on Advanced and higher on Enterprise. Microlink applies no throttling on paid plans, which is better in practice and worse on paper: there is no published figure to size a worker pool against.'
+      title: 'More concurrency',
+      description: `Every plan states concurrent threads, from 20 on Hobby to 500 on Advanced and higher on Enterprise. Microlink runs ${PAID_CONCURRENCY}, so a large worker pool fits ScraperAPI better.`
     },
     {
       title: 'The lower bill on small jobs',
@@ -457,7 +458,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is there a concurrency limit to plan around?',
-    text: 'The two APIs answer this differently. ScraperAPI sells concurrency as a plan attribute, from 20 threads on Hobby to 500 on Advanced, so a pool of workers is sized against that figure. Microlink applies no throttling on paid plans and does not sell parallelism as a tier, so throughput is bounded by the monthly quota rather than bought up, but there is no contractual number to design against either.'
+    text: `Both set concurrency by plan. ScraperAPI goes from 20 threads on Hobby to 500 on Advanced. Microlink runs ${PAID_CONCURRENCY}, with no per-minute rate limit.`
   },
   {
     question: 'What happens to a request that fails?',
