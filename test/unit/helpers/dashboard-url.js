@@ -410,6 +410,10 @@ describe('dashboard-url', () => {
   })
 
   describe('dashboardUrl', () => {
+    it('needs no options', () => {
+      expect(dashboardUrl('/login')).toBe(`${LOGIN}?from=/`)
+    })
+
     it('only adds from when nothing else is known', () => {
       expect(dashboardUrl('/login', { pathname: undefined })).toBe(
         `${LOGIN}?from=/`
@@ -441,7 +445,7 @@ describe('dashboard-url', () => {
   })
 
   describe('signup_page', () => {
-    const signupPage = dashboardPath => query(dashboardPath).signup_page
+    const signupPageOf = url => query(url).signup_page
 
     it.each([
       ['/signup', signupUrl({ signupPage: '/tools/sitemap' })],
@@ -449,9 +453,22 @@ describe('dashboard-url', () => {
       [
         'a destination with its own query and fragment',
         dashboardUrl('/signup?plan=pro#x', { signupPage: '/tools/sitemap' })
+      ],
+      [
+        'a destination with a trailing slash',
+        dashboardUrl('/signup/', { signupPage: '/tools/sitemap' })
       ]
     ])('is sent to %s', (_, url) => {
-      expect(signupPage(url)).toBe('/tools/sitemap')
+      expect(signupPageOf(url)).toBe('/tools/sitemap')
+    })
+
+    it('keeps the one the destination already names', () => {
+      const url = dashboardUrl('/signup?signup_page=/pricing', {
+        signupPage: '/pdf'
+      })
+      expect(new URL(url).searchParams.getAll('signup_page')).toEqual([
+        '/pricing'
+      ])
     })
 
     it('is the current page, while from stays the first page of the visit', () => {
@@ -467,9 +484,11 @@ describe('dashboard-url', () => {
     })
 
     it('has no query, fragment or trailing slash, in at most 200 characters', () => {
-      expect(signupPage(signupUrl({ signupPage: '/pdf/?a=1#b' }))).toBe('/pdf')
+      expect(signupPageOf(signupUrl({ signupPage: '/pdf/?a=1#b' }))).toBe(
+        '/pdf'
+      )
       expect(
-        signupPage(signupUrl({ signupPage: `/${'x'.repeat(500)}` }))
+        signupPageOf(signupUrl({ signupPage: `/${'x'.repeat(500)}` }))
       ).toHaveLength(200)
     })
 
