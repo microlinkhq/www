@@ -6,13 +6,14 @@ const ZERO = '0px'
 const isStyleBlock = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value)
 
+const mapValues = (object, transform) =>
+  Object.fromEntries(
+    Object.entries(object).map(([key, value]) => [key, transform(value)])
+  )
+
 const keepZero = size => {
   if (Array.isArray(size)) return size.map(keepZero)
-  if (isStyleBlock(size)) {
-    return Object.fromEntries(
-      Object.entries(size).map(([key, value]) => [key, keepZero(value)])
-    )
-  }
+  if (isStyleBlock(size)) return mapValues(size, keepZero)
   return size === 0 || size === '0' ? ZERO : size
 }
 
@@ -41,15 +42,9 @@ export const withoutContrastOverColor = styles => {
 export const withStyleFixes = styles =>
   withZeroMinSizes(withoutContrastOverColor(styles))
 
-const inEveryBlock = styles => {
-  if (!isStyleBlock(styles)) return styles
-
-  return Object.fromEntries(
-    Object.entries(withStyleFixes(styles)).map(([key, value]) => [
-      key,
-      inEveryBlock(value)
-    ])
-  )
-}
+const inEveryBlock = styles =>
+  isStyleBlock(styles)
+    ? mapValues(withStyleFixes(styles), inEveryBlock)
+    : styles
 
 export const css = styles => styledSystemCss(inEveryBlock(styles))
