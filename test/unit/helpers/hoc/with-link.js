@@ -5,11 +5,7 @@ import { withLink } from '../../../../src/helpers/hoc/with-link'
 import { mountInFakeDom } from '../../../utils/fake-dom'
 
 vi.mock('gatsby', () => ({
-  Link: ({ to, getProps, children }) => (
-    <a href={to} {...getProps({ isPartiallyCurrent: true, isCurrent: false })}>
-      {children}
-    </a>
-  )
+  Link: ({ to, children }) => <a href={to}>{children}</a>
 }))
 
 const NavLink = withLink('li')
@@ -41,8 +37,8 @@ const mountLink = () =>
     </NavLink>,
     {
       window: { IntersectionObserver: FakeIntersectionObserver },
-      enhance: () => {
-        globalThis.document.querySelector = selector =>
+      enhance: ({ ownerDocument }) => {
+        ownerDocument.querySelector = selector =>
           selector === '#pricing' ? section : null
       }
     }

@@ -206,7 +206,7 @@ describe('race schedule', () => {
     ['in the middle of a race', () => race.replay(), 5000]
   ])('nothing runs after leaving %s', async (_, start, elapsed) => {
     await act(async () => start())
-    await act(async () => vi.advanceTimersByTimeAsync(elapsed))
+    if (elapsed) await act(async () => vi.advanceTimersByTimeAsync(elapsed))
     await act(async () => root.unmount())
     const screenOnLeave = { ...screen }
 
