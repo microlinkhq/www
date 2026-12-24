@@ -6,6 +6,13 @@ import { stylesOf } from '../../utils/styles-of'
 
 const render = styles => stylesOf(theme(styles))
 
+const withoutColors = rendered =>
+  JSON.parse(
+    JSON.stringify(rendered, (key, value) =>
+      key === 'color' ? undefined : value
+    )
+  )
+
 describe('theme bg auto-contrast', () => {
   test('bg injects a black/white contrast color', () => {
     expect(render({ bg: 'white' })).toEqual({
@@ -63,17 +70,10 @@ describe('theme bg auto-contrast', () => {
     'a responsive %s next to bg paints what it paints without a color',
     name => {
       const styles = { bg: ['white', 'black'], [name]: ['pinky', null] }
-      const { color, ...rendered } = render({ color: 'link', ...styles })
-      const { color: contrast, ...uncolored } = render(styles)
+      const colored = render({ color: 'link', ...styles })
 
-      expect(color).toBe(colors.link)
-      expect(JSON.parse(JSON.stringify(rendered))).toEqual(
-        JSON.parse(
-          JSON.stringify(uncolored, (key, value) =>
-            key === 'color' ? undefined : value
-          )
-        )
-      )
+      expect(colored.color).toBe(colors.link)
+      expect(withoutColors(colored)).toEqual(withoutColors(render(styles)))
     }
   )
 
