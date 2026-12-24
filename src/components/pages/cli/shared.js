@@ -78,7 +78,7 @@ export const XTERM_SURFACE_CSS = {
       }
     },
     '&[data-collapsed="true"]': {
-      maxHeight: 0,
+      maxHeight: '0px',
       opacity: 0,
       pb: 0,
       mb: 0,
