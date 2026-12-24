@@ -11,6 +11,13 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../../src/helpers/free-tier
 import { headingsOf } from '../../../../utils/headings'
 import { renderMarkup, textOf } from '../../../../utils/render-markup'
 
+vi.mock('components/patterns/Checkout', async importOriginal => {
+  const { default: Checkout } = await importOriginal()
+  return {
+    default: props => <Checkout data-variant={props.variant} {...props} />
+  }
+})
+
 vi.mock('components/hook/use-oss-total-stars', () => ({
   useOssTotalStars: () => 0
 }))
@@ -137,18 +144,14 @@ test('five cards share one desktop row, and six make two rows of three', () => {
 
 test('only the Pro card and its button are styled as featured', () => {
   const markup = renderPlans()
-  const looksOf = id => {
-    const card = cardOf(markup, id)
-    return [
-      card.match(/^<[^>]*class="([^"]*)"/)[1],
-      card.match(/<a[^>]*class="([^"]*)"/)[1]
-    ]
-  }
-  const [plainCard, plainButton] = looksOf('hobby')
+  const cardClassOf = id =>
+    cardOf(markup, id).match(/^<[^>]*class="([^"]*)"/)[1]
 
   for (const { id } of PLANS) {
-    const [card, button] = looksOf(id)
-    expect(card === plainCard, `${id} card`).toBe(id !== 'pro')
-    expect(button === plainButton, `${id} button`).toBe(id !== 'pro')
+    const isPro = id === 'pro'
+    expect(cardClassOf(id) === cardClassOf('hobby'), `${id} card`).toBe(!isPro)
+    expect(cardOf(markup, id).includes('data-variant="featured"'), id).toBe(
+      isPro
+    )
   }
 })
