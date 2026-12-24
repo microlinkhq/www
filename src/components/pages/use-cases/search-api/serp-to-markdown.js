@@ -1,5 +1,9 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../helpers/free-tier'
-import { ENTRY_VOLUME, STARTING_PRICE_EUR } from '../../../../helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  ENTRY_VOLUME,
+  STARTING_PRICE_EUR
+} from '../../../../helpers/pro-plans'
 
 export const CONTENT = {
   slug: 'search-api/serp-to-markdown',
@@ -122,7 +126,7 @@ export const CONTENT = {
     },
     {
       question: 'How many requests does fetching a SERP as Markdown use?',
-      answer: `The search is one request, and each page or result you expand is fetched through the Microlink API as well. markdown: true expands the results page and every result, so pair it with a small limit. A free API key covers ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, Search included; [Pro plans](/pricing) start at ${STARTING_PRICE_EUR}/month for ${ENTRY_VOLUME} requests.`
+      answer: `The search is one request, and each page or result you expand is fetched through the Microlink API as well. markdown: true expands the results page and every result, so pair it with a small limit. A free API key covers ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, Search included; [${DEFAULT_PLAN.name}](/pricing) is ${STARTING_PRICE_EUR}/month for ${ENTRY_VOLUME} requests.`
     },
     {
       question: 'Is the SERP to Markdown API affiliated with Google?',

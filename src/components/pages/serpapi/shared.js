@@ -12,13 +12,16 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import {
   DEFAULT_PLAN,
   ENTRY_VOLUME,
+  ENTRY_RATE_USD,
+  LOWEST_RATE_USD,
   PLANS,
-  RATE_USD,
   STARTING_PRICE_USD,
   TOP_PLAN,
   TOP_PRICE_USD,
   TOP_VOLUME,
-  UPTIME_SLA
+  UPTIME_SLA,
+  planForVolume,
+  pricePerThousand
 } from 'helpers/pro-plans'
 
 const SERPAPI_PRICING = 'https://serpapi.com/pricing'
@@ -26,9 +29,14 @@ const SERPAPI_MARKDOWN = 'https://serpapi.com/markdown-output'
 const SERPAPI_SPEED = 'https://serpapi.com/ludicrous-speed'
 const SERPAPI_LEGAL_SHIELD = 'https://serpapi.com/us-legal-shield'
 
+const planOffer = searches => {
+  const { name, monthlyPrice } = planForVolume(searches)
+  return `${name} is $${monthlyPrice.USD}`
+}
+
 export const META = {
   title: 'SerpApi Alternative Without Hourly Caps',
-  description: `Compare SerpApi with Microlink Search: 10 Google surfaces as JSON, ${RATE_USD} per 1,000 requests on every Pro plan, and no hourly throughput limit to plan around.`
+  description: `Compare SerpApi with Microlink Search: 10 Google surfaces as JSON, ${ENTRY_VOLUME} requests a month for ${STARTING_PRICE_USD}, and no hourly throughput limit to plan around.`
 }
 
 const FAIR_USE_NOTE =
@@ -60,7 +68,7 @@ export const THROUGHPUT = {
     </>
   ),
   caption:
-    'Every SerpApi plan carries two numbers: searches per month, and successful searches per hour. Their pricing page calls the second one guaranteed throughput, their FAQ calls it the hourly throughput limit, and below a million searches it is 20% of the monthly volume. A queue of workers has to be sized against it. Microlink publishes one number, it is monthly, and the price per 1,000 is the same on every Pro tier.',
+    'Every SerpApi plan carries two numbers: searches per month, and successful searches per hour. Their pricing page calls the second one guaranteed throughput, their FAQ calls it the hourly throughput limit, and below a million searches it is 20% of the monthly volume. A queue of workers has to be sized against it. Microlink publishes one number, and it is monthly.',
   columns: ['Plan', 'Per month', 'Per hour', 'Per 1,000'],
   rows: [
     {
@@ -87,9 +95,13 @@ export const THROUGHPUT = {
       plan: 'SerpApi Searcher, $725',
       cells: ['100,000 searches', '20,000', '$7.25']
     },
-    ...[PLANS[0], PLANS[2], TOP_PLAN].map(plan => ({
-      plan: `Microlink Pro, $${plan.monthlyPrice.USD}`,
-      cells: [`${plan.reqsPerMonth} requests`, 'No limit*', RATE_USD]
+    ...PLANS.map(plan => ({
+      plan: `Microlink ${plan.name}, $${plan.monthlyPrice.USD}`,
+      cells: [
+        `${plan.reqsPerMonth} requests`,
+        'No limit*',
+        `$${pricePerThousand(plan, 'USD')}`
+      ]
     }))
   ],
   footnote: (
@@ -98,7 +110,7 @@ export const THROUGHPUT = {
       <Link href={SERPAPI_PRICING}>pricing page</Link>, which also lists higher
       tiers from 250,000 searches a month ($1,475) to 54 million ($106,050). The
       per-1,000 column is arithmetic on each monthly price. Microlink rows are
-      self-serve Pro plans from <Link href='/pricing'>pricing</Link>, and{' '}
+      the self-serve plans from <Link href='/pricing'>pricing</Link>, and{' '}
       <Link href='/docs/api/basics/rate-limit'>rate limit</Link> states that no
       throttling is applied: parallel requests are bounded by the monthly quota.
       * {FAIR_USE_NOTE} The units differ, so read the volumes carefully. A
@@ -141,9 +153,9 @@ export const COMPARISON = {
     {
       feature: 'Cost per 1,000',
       href: '/pricing',
-      microlink: RATE_USD,
+      microlink: `${LOWEST_RATE_USD} to ${ENTRY_RATE_USD}`,
       serpapi: '$1.96 to $25',
-      note: `Arithmetic on published monthly plans. Microlink is ${RATE_USD} on every self-serve Pro plan, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} to ${TOP_PRICE_USD} for ${TOP_VOLUME}. SerpApi falls with volume: $15.00 on Developer, $9.17 on Big Data, $3.75 at a million a month, $1.96 at 54 million.`
+      note: `Arithmetic on published monthly plans. Both fall with volume. Microlink goes from ${ENTRY_RATE_USD} on ${DEFAULT_PLAN.name}, ${STARTING_PRICE_USD} for ${ENTRY_VOLUME}, to ${LOWEST_RATE_USD} on ${TOP_PLAN.name}, ${TOP_PRICE_USD} for ${TOP_VOLUME}. SerpApi: $15.00 on Developer, $9.17 on Big Data, $3.75 at a million a month, $1.96 at 54 million.`
     },
     {
       feature: 'Billing unit',
@@ -385,11 +397,11 @@ export const PRICING_TITLE = 'Pay per month, not per hour'
 
 export const PRICING_CAPTION = (
   <Text>
-    Search runs on any Pro plan, at the same price per 1,000 on every tier, and
-    the quota it draws from is the one every other product uses. Spend it on
-    searches, screenshots or <Link href='/markdown'>Markdown</Link> in whatever
-    mix the month needs. The free API key covers every product, Search included,
-    with {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day.
+    Search runs on any plan, and the quota it draws from is the one every other
+    product uses. Spend it on searches, screenshots or{' '}
+    <Link href='/markdown'>Markdown</Link> in whatever mix the month needs. The
+    free API key covers every product, Search included, with{' '}
+    {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day.
   </Text>
 )
 
@@ -429,12 +441,28 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is Microlink Search cheaper than SerpApi?',
-    text: `Per unit, yes on every published paid plan. Microlink costs ${RATE_USD} per 1,000 requests on every self-serve Pro plan, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} to ${TOP_PRICE_USD} for ${TOP_VOLUME}. SerpApi costs $25.00 per 1,000 on Starter, $9.17 on Big Data and $3.75 at a million searches a month. The units are not identical: a Microlink request also pays for screenshots, PDFs and page expansions, while SerpApi does not charge for errored searches or one-hour cache hits.`,
+    text: `At most volumes, yes, comparing the smallest plan on each side that covers the month. For 1,000 searches, SerpApi Starter is $25 and Microlink ${planOffer(
+      1000
+    )}. For 15,000, Production is $150 and Microlink ${planOffer(
+      15000
+    )}. For 100,000, Searcher is $725 and Microlink ${planOffer(
+      100000
+    )}. Between 25,001 and 30,000 SerpApi is cheaper: Big Data is $275 and Microlink ${planOffer(
+      30000
+    )}. Microlink self-serve stops at ${TOP_VOLUME} requests a month. SerpApi keeps going, at $3.75 per 1,000 for a million searches. The units are not identical: a Microlink request also pays for screenshots, PDFs and page expansions, while SerpApi does not charge for errored searches or one-hour cache hits.`,
     answer: (
       <div>
-        {`Per unit, yes on every published paid plan. Microlink costs ${RATE_USD} per 1,000 requests on every self-serve Pro `}
+        At most volumes, yes, comparing the smallest{' '}
         <Link href='/pricing'>plan</Link>
-        {`, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} to ${TOP_PRICE_USD} for ${TOP_VOLUME}. SerpApi costs $25.00 per 1,000 on Starter, $9.17 on Big Data and $3.75 at a million searches a month. The units are not identical: a Microlink request also pays for screenshots, PDFs and page expansions, while SerpApi does not charge for errored searches or one-hour cache hits. The`}{' '}
+        {` on each side that covers the month. For 1,000 searches, SerpApi Starter is $25 and Microlink ${planOffer(
+          1000
+        )}. For 15,000, Production is $150 and Microlink ${planOffer(
+          15000
+        )}. For 100,000, Searcher is $725 and Microlink ${planOffer(
+          100000
+        )}. Between 25,001 and 30,000 SerpApi is cheaper: Big Data is $275 and Microlink ${planOffer(
+          30000
+        )}. Microlink self-serve stops at ${TOP_VOLUME} requests a month. SerpApi keeps going, at $3.75 per 1,000 for a million searches. The units are not identical: a Microlink request also pays for screenshots, PDFs and page expansions, while SerpApi does not charge for errored searches or one-hour cache hits. The`}{' '}
         <Link href='#throughput'>plan table</Link> has the arithmetic.
       </div>
     )
@@ -470,13 +498,13 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Are there hourly rate limits to plan around?',
-    text: 'No. Microlink applies no throttling: you can run as many parallel requests as the quota allows, and the quota resets monthly on Pro. This applies to legitimate use: traffic that is fraudulent, illegal or aimed at third parties is restricted. Every response carries x-rate-limit-limit, x-rate-limit-remaining and x-rate-limit-reset, and requests return HTTP 429 once the quota is spent. SerpApi instead sets an hourly throughput limit on each plan, 20% of the monthly volume below a million searches.',
+    text: 'No. Microlink applies no throttling: you can run as many parallel requests as the quota allows, and the quota resets monthly on paid plans. This applies to legitimate use: traffic that is fraudulent, illegal or aimed at third parties is restricted. Every response carries x-rate-limit-limit, x-rate-limit-remaining and x-rate-limit-reset, and requests return HTTP 429 once the quota is spent. SerpApi instead sets an hourly throughput limit on each plan, 20% of the monthly volume below a million searches.',
     answer: (
       <div>
         No. Microlink applies no throttling: you can run as many parallel
-        requests as the quota allows, and the quota resets monthly on Pro. This
-        applies to legitimate use: traffic that is fraudulent, illegal or aimed
-        at third parties is restricted. Every response carries{' '}
+        requests as the quota allows, and the quota resets monthly on paid
+        plans. This applies to legitimate use: traffic that is fraudulent,
+        illegal or aimed at third parties is restricted. Every response carries{' '}
         <code>x-rate-limit-limit</code>, <code>x-rate-limit-remaining</code> and{' '}
         <code>x-rate-limit-reset</code>, and requests return HTTP 429 once the
         quota is spent. See{' '}
@@ -493,7 +521,7 @@ export const FAQ_ITEMS = [
       <div>
         Yes. Sign up for a free API key and you get {FREE_PLAN_REQUESTS_PER_DAY}
         &nbsp;requests a day with proxy, headers, ttl and Search included, no
-        credit card. The same allowance covers
+        credit card. The same allowance covers{' '}
         <Link href='/screenshot'>screenshot</Link>, <Link href='/pdf'>PDF</Link>
         , <Link href='/metadata'>metadata</Link>,{' '}
         <Link href='/markdown'>markdown</Link> and{' '}

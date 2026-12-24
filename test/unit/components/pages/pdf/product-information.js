@@ -4,11 +4,7 @@ import { describe, expect, test, vi } from 'vitest'
 
 import { ProductInformation } from '../../../../../src/components/pages/pdf/product-information'
 import toPlainText from '../../../../../src/components/patterns/Faq/to-plain-text'
-import {
-  MICROLINK_PDF_OFFER,
-  MICROLINK_PDF_PER_THOUSAND,
-  OFFICE_FIDELITY
-} from '../../../../../src/components/pages/pdf/alternative'
+import { OFFICE_FIDELITY } from '../../../../../src/components/pages/pdf/alternative'
 
 vi.mock('components/elements/Link', () => ({
   Link: ({ href, children }) => createElement('a', { href }, children)
@@ -93,11 +89,11 @@ describe('pdf page FAQ', () => {
     expect(html).not.toContain('href="/docs/guides/function"')
   })
 
-  test('the price answer bills one request per PDF from the default plan', () => {
+  test('the price answer bills one request per PDF from the entry plan down to the top one', () => {
     const text = toPlainText(answerTo('How much does each PDF cost?'))
     expect(text).toContain('Every PDF is one request, whatever it weighs.')
     expect(text).toContain(
-      `${MICROLINK_PDF_OFFER} a month on Pro comes to about $${MICROLINK_PDF_PER_THOUSAND} per 1,000 PDFs`
+      'Hobby is 2,000 PDFs for $19 a month, $9.50 per 1,000 PDFs. Bigger plans bring that down to $1.00 per 1,000 on Scale'
     )
   })
 
@@ -113,6 +109,6 @@ describe('pdf page FAQ', () => {
     const markup = renderToStaticMarkup(
       answerTo('How much does each PDF cost?')
     )
-    expect(markup).toContain(`whatever it weighs. ${MICROLINK_PDF_OFFER}`)
+    expect(markup).toContain('whatever it weighs. Hobby is 2,000 PDFs')
   })
 })

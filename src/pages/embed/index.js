@@ -86,7 +86,11 @@ import {
 import { useMounted } from 'components/hook/use-mounted'
 
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { STARTING_PRICE_EUR } from 'helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  ENTRY_VOLUME,
+  STARTING_PRICE_EUR
+} from 'helpers/pro-plans'
 import { ORGANIZATION, WEBSITE } from 'helpers/schema-org'
 import { LineIcon } from 'components/icons/LineIcon'
 
@@ -880,7 +884,7 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Is there a free embed API?',
-    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Cached responses served from ${CDN_EDGES} Cloudflare edge locations do not count against your monthly limit. For production workloads above the free allowance, Pro plans start at ${STARTING_PRICE_EUR} per month.`,
+    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Cached responses served from ${CDN_EDGES} Cloudflare edge locations do not count against your monthly limit. For production workloads above the free allowance, ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests, with higher rate limits and priority support, and bigger plans cover more volume.`,
     answer: (
       <>
         <div>
@@ -891,9 +895,8 @@ const TOP_FAQ_ITEMS = [
           monthly limit.
         </div>
         <div>
-          For production workloads above the free allowance,{' '}
-          <Link href='/pricing'>Pro plans</Link>
-          {` start at ${STARTING_PRICE_EUR} per month with higher rate limits and priority support.`}
+          {`For production workloads above the free allowance, ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests, with higher rate limits and priority support, and `}
+          <Link href='/pricing'>bigger plans</Link> cover more volume.
         </div>
       </>
     )
@@ -1108,7 +1111,7 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Is there a free tier?',
-    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day, no credit card. Call the SDK with the key and embed any URL. Proxy rotation is included; for higher volume and priority support, see Pro plans starting at ${STARTING_PRICE_EUR}/month.`,
+    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day, no credit card. Call the SDK with the key and embed any URL. Proxy rotation is included; for higher volume and priority support, see our plans: ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests.`,
     answer: (
       <>
         <div>
@@ -1119,8 +1122,8 @@ const TOP_FAQ_ITEMS = [
         <div>
           <Link href='/docs/guides/common/proxy'>Proxy rotation</Link> is
           included. For higher volume and priority support, see our{' '}
-          <Link href='/pricing'>Pro plans</Link>
-          {` starting at ${STARTING_PRICE_EUR}/month.`}
+          <Link href='/pricing'>plans</Link>
+          {`: ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests.`}
         </div>
       </>
     )
@@ -1186,7 +1189,7 @@ export const Head = () => (
             '@type': 'Offer',
             price: '0',
             priceCurrency: 'EUR',
-            description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day. Pro plans start at ${STARTING_PRICE_EUR}/month for production workloads.`,
+            description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day. ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests, with bigger plans for production workloads.`,
             url: 'https://microlink.io/pricing'
           },
           keywords: [

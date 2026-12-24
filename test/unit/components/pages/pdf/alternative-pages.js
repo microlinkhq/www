@@ -35,11 +35,20 @@ const featureLabelOf = id => {
 }
 
 const PAGE_FIGURES = [
-  ['pdfshift', ['$2.98', '3 credits']],
-  ['docraptor', ['23.4', '$951']],
-  ['pdfcrowd', ['$8.84', '25,000']],
-  ['convertapi', ['$7.80', '$341']]
+  ['pdfshift', ['$2.98', '3 credits', '16,666', '$50 less', '$250 less']],
+  ['docraptor', ['18.8', '$601', '$90 less', '$4 less']],
+  ['pdfcrowd', ['$8.84', '25,000', '$122 less', '$178 more']],
+  ['convertapi', ['$7.80', '$9 more', '$74 less', '50,181']]
 ]
+
+const COMPARED_PLANS = [
+  ['pdfshift', 'Growth'],
+  ['docraptor', 'Growth'],
+  ['pdfcrowd', 'Pro'],
+  ['convertapi', 'Growth']
+]
+
+const pageNamed = slug => PAGES.find(([name]) => name === slug)[1]
 
 const PAGES = Object.entries(modules).map(([path, page]) => [
   path.split('/').at(-2),
@@ -153,7 +162,7 @@ describe('PDF alternative pages', () => {
   )
 
   test.each(PAGE_FIGURES)('%s shows its derived figures', (slug, figures) => {
-    const page = PAGES.find(([name]) => name === slug)[1]
+    const page = pageNamed(slug)
     const copy = [
       page.HERO.description,
       ...page.WHY_SWITCH.items.flatMap(({ title, description }) => [
@@ -164,6 +173,36 @@ describe('PDF alternative pages', () => {
     ].join(' ')
     for (const figure of figures) expect(copy).toContain(figure)
   })
+
+  test.each(COMPARED_PLANS)(
+    '%s compares against the plan that covers its volume',
+    (slug, name) => {
+      const { microlink, caption } = pageNamed(slug).PRICE_COMPARISON
+      expect(microlink.plan.name).toBe(name)
+      expect(caption).toContain(`Microlink ${name}`)
+      expect(caption).toContain(`$${microlink.plan.monthlyPrice.USD}`)
+    }
+  )
+
+  test.each(['pdfshift', 'pdfcrowd', 'convertapi'])(
+    '%s says in its price note who bills less at 50,000',
+    slug => {
+      expect(pageNamed(slug).PRICE_COMPARISON.note).toMatch(
+        /(PDFShift|PDFCrowd|Business) costs \$\d+ less/
+      )
+    }
+  )
+
+  test.each(PAGES)(
+    '%s gives the same figures in both FAQ copies',
+    (_, page) => {
+      const figuresOf = copy =>
+        [...new Set(copy.match(/\$?\d[\d,]*(?:\.\d+)?/g))].sort()
+      for (const { text, answer } of page.FAQ_ITEMS) {
+        expect(figuresOf(toPlainText(answer))).toEqual(figuresOf(text))
+      }
+    }
+  )
 
   test.each(PAGES)('%s carries the long document FAQ', (_, page) => {
     expect(page.FAQ_ITEMS).toContain(LONG_DOCUMENT_FAQ)

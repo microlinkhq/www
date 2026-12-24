@@ -1,5 +1,5 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import { DEFAULT_PLAN, PLANS } from 'helpers/pro-plans'
 
 const PAGE_URL = 'https://microlink.io/search'
 const GUIDE_URL = '/docs/guides/search'
@@ -151,7 +151,7 @@ const FAQ_ENTRIES = [
     question: 'Is there a free tier?',
     answers: [
       `Yes. Every Microlink API key includes ${FREE_PLAN_REQUESTS_PER_DAY} free requests a day, and Search draws from the same allowance with proxy-backed delivery from the first call.`,
-      'When you need volume, paid plans price Search the same per thousand requests as every other product.'
+      'When you need volume, paid plans raise the quota, and a search counts as one request, like a call to any other product.'
     ]
   },
   {
@@ -171,7 +171,7 @@ const FAQ_ENTRIES = [
   {
     question: 'How does Microlink Search compare to SerpApi?',
     answers: [
-      'Both return public Google results as structured JSON. SerpApi covers more engines and sets an hourly throughput limit on every plan; Microlink covers ten Google surfaces, applies no hourly limit, and costs the same per 1,000 requests on every Pro plan.',
+      'Both return public Google results as structured JSON. SerpApi covers more engines and sets an hourly throughput limit on every plan; Microlink covers ten Google surfaces, applies no hourly limit, and counts each search as one request.',
       'Microlink results can also be expanded into the full Markdown or HTML of the linked page, and the same quota covers screenshots, PDFs and metadata.'
     ],
     related: {
@@ -230,7 +230,7 @@ const buildSchemas = () => {
       '@type': 'AggregateOffer',
       priceCurrency: 'EUR',
       lowPrice: String(DEFAULT_PLAN.monthlyPrice.EUR),
-      offerCount: 6,
+      offerCount: PLANS.length,
       url: 'https://microlink.io/pricing'
     },
     publisher: {

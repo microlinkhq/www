@@ -7,7 +7,7 @@ import * as websiteScreenshot from '../../../../src/pages/extensions/chrome/webs
 import { EXTENSIONS } from '../../../../src/components/patterns/ExtensionStory/extensions'
 import { trackEvent } from '../../../../src/helpers/gtag'
 import { KEYLESS_REQUESTS_PER_DAY } from '../../../../src/helpers/free-tier'
-import { ENTRY_VOLUME } from '../../../../src/helpers/pro-plans'
+import { DEFAULT_PLAN } from '../../../../src/helpers/pro-plans'
 import { mountInFakeDom } from '../../../utils/fake-dom'
 import { renderMarkup } from '../../../utils/render-markup'
 import { sectionPaddings } from '../../../utils/story-sections'
@@ -124,7 +124,9 @@ describe.each(PAGES)(
       expect(dom.text()).toContain(
         `includes ${KEYLESS_REQUESTS_PER_DAY} ${unit} per day.`
       )
-      expect(dom.text()).toContain(`up to ${ENTRY_VOLUME} ${unit} per month.`)
+      expect(dom.text()).toContain(
+        `unlocks ${DEFAULT_PLAN.reqsPerMonth} ${unit} per month on the ${DEFAULT_PLAN.name} plan`
+      )
       await dom.unmount()
     })
 

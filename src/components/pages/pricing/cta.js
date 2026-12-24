@@ -6,7 +6,6 @@ import Container from 'components/elements/Container'
 import Flex from 'components/elements/Flex'
 import { Link } from 'components/elements/Link'
 import { entryPlanFor } from 'helpers/pro-plans'
-import { INDIA_REGION } from 'helpers/region'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import { SignupButton } from 'components/patterns/SignupButton'
@@ -61,7 +60,6 @@ const CtaNow = styled('span')`
 const Cta = () => {
   const [currency, region] = useCurrencyContext()
   const { symbol } = CURRENCIES[currency]
-  const planLabel = region === INDIA_REGION ? 'Paid' : 'Pro'
   const startingPrice = formatPrice(entryPlanFor(region).monthlyPrice, currency)
   return (
     <Container
@@ -96,7 +94,7 @@ const Cta = () => {
           <CtaNow>now</CtaNow>.
         </Subhead>
         <Caption forwardedAs='div' css={theme({ pt: [3, 3, 4, 4] })}>
-          Free forever plan, no credit card. {planLabel} plans start at {symbol}
+          Free forever plan, no credit card. Plans from {symbol}
           {startingPrice}/month. Cancel anytime.
         </Caption>
         <Flex

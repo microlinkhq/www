@@ -13,10 +13,10 @@ import {
   KEYLESS_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
 import {
-  ENTRY_VOLUME,
-  RATE_USD,
-  STARTING_PRICE_USD,
-  TOP_VOLUME
+  PLANS,
+  TOP_VOLUME,
+  planForVolume,
+  pricePerThousand
 } from 'helpers/pro-plans'
 import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 import { PROXY_LOCATION_COUNTRIES } from 'helpers/proxy-locations'
@@ -29,6 +29,19 @@ const SCRAPERAPI_CACHE =
   'https://docs.scraperapi.com/control-and-optimization/cached-responses'
 const SCRAPERAPI_GEO =
   'https://docs.scraperapi.com/control-and-optimization/geotargeting/standard-geo'
+
+const STANDARD_PAGES = 100000
+const RENDERED_PAGES = 10000
+const ULTRA_PREMIUM_PAGES = 1333
+const TOP_PLAN_LINKEDIN_PAGES = 716666
+
+const planPrice = plan => `$${plan.monthlyPrice.USD}`
+const planOffer = plan => `${plan.name} at ${planPrice(plan)}`
+
+const STANDARD_PLAN = planForVolume(STANDARD_PAGES)
+const RENDERED_PLAN = planForVolume(RENDERED_PAGES)
+const ULTRA_PREMIUM_PLAN = planForVolume(ULTRA_PREMIUM_PAGES)
+const LINKEDIN_PLAN = planForVolume(TOP_PLAN_LINKEDIN_PAGES)
 
 export const META = {
   title: 'ScraperAPI Alternative Priced Per Request',
@@ -116,11 +129,11 @@ export const CREDITS = {
       credits: '75 credits',
       pages: '1,333 pages'
     },
-    {
-      config: 'Microlink, any of the above',
+    ...PLANS.slice(0, 2).map(plan => ({
+      config: `Microlink ${plan.name}, any of the above`,
       credits: '1 request',
-      pages: `${ENTRY_VOLUME} pages`
-    }
+      pages: `${plan.reqsPerMonth} pages for ${planPrice(plan)}`
+    }))
   ],
   footnote: (
     <>
@@ -128,11 +141,20 @@ export const CREDITS = {
       <Link href={SCRAPERAPI_CREDITS}>credits and requests costs</Link>; the $49
       Hobby plan and its 100,000 credits come from their{' '}
       <Link href={SCRAPERAPI_PRICING}>pricing page</Link>
-      {`, which runs on to 21,500,000 credits at $1,975. The third column is that arithmetic, rounded down. The Microlink row is the ${STARTING_PRICE_USD} Pro plan on`}{' '}
-      <Link href='/pricing'>pricing</Link>
-      {`: ${ENTRY_VOLUME} requests, ${RATE_USD} per 1,000 on every tier, and a`}{' '}
+      {
+        ', which runs on to 21,500,000 credits at $1,975. The third column is that arithmetic, rounded down. There is no Microlink plan at $49, so the last rows are the two smallest plans on'
+      }{' '}
+      <Link href='/pricing'>pricing</Link>, with a{' '}
       <Link href='/features/ttl'>cache hit</Link>
-      {` not counted at all. Read the crossover plainly: while a ScraperAPI request stays under 2.17 credits it buys more pages than Microlink does for the same ${STARTING_PRICE_USD}. At 5 credits, and at every published step above that, Microlink buys more. Ultra premium is paid plans only, and ScraperAPI bills successful requests, 404s included, plus any request the client cancels before 70 seconds.`}
+      {` not counted at all. Read the prices plainly: for the pages the $49 plan buys at 1 to 30 credits each, the Microlink plan that covers them costs more. The 10,000 rendered pages need ${planOffer(
+        RENDERED_PLAN
+      )}, and the 100,000 standard ones need ${planOffer(
+        STANDARD_PLAN
+      )}. At 75 credits it flips, and ${planOffer(
+        ULTRA_PREMIUM_PLAN
+      )} covers those 1,333 pages. It also flips on large LinkedIn jobs: 21,500,000 credits are 716,666 LinkedIn pages, which ${planOffer(
+        LINKEDIN_PLAN
+      )} covers. Ultra premium is paid plans only, and ScraperAPI bills successful requests, 404s included, plus any request the client cancels before 70 seconds.`}
     </>
   )
 }
@@ -186,7 +208,7 @@ export const COMPARISON = {
     {
       feature: 'Concurrency',
       href: '/docs/api/basics/rate-limit',
-      microlink: 'No throttling on Pro',
+      microlink: 'No throttling on paid plans',
       scraperapi: '20 to 500 threads',
       note: `ScraperAPI sells concurrent threads per plan, 20 on Hobby up to 500 on Advanced. Microlink applies no throttling on paid plans, where parallel requests are bounded by the monthly quota; the free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} at a time.`
     },
@@ -306,12 +328,22 @@ export const HONESTY = {
         'Every plan states concurrent threads, from 20 on Hobby to 500 on Advanced and higher on Enterprise. Microlink applies no throttling on paid plans, which is better in practice and worse on paper: there is no published figure to size a worker pool against.'
     },
     {
-      title: 'Static HTML at the lowest price',
-      description: `A flat request with no flags is 1 credit, so the $49 plan works out at $0.49 per 1,000 pages against ${RATE_USD} on Microlink. If the targets are static, nothing needs a browser and metadata is not the point, ScraperAPI is cheaper per page.`
+      title: 'The lower bill on small jobs',
+      description: `A flat request with no flags is 1 credit, so the $49 plan works out at $0.49 per 1,000 pages. Microlink ${
+        STANDARD_PLAN.name
+      }, the plan that covers the same 100,000, is $${pricePerThousand(
+        STANDARD_PLAN,
+        'USD'
+      )}. Rendering at 10 credits brings ScraperAPI to $4.90, still under the $${pricePerThousand(
+        RENDERED_PLAN,
+        'USD'
+      )} of Microlink ${
+        RENDERED_PLAN.name
+      }. If HTML is all you need, ScraperAPI is cheaper per page.`
     },
     {
       title: 'Volume past the self-serve ceiling',
-      description: `Published plans run to 21,500,000 credits a month at $1,975, with Enterprise above that. Microlink self-serve Pro tops out at ${TOP_VOLUME} requests a month, so anything larger is a conversation rather than a checkout.`
+      description: `Published plans run to 21,500,000 credits a month at $1,975, with Enterprise above that. Microlink self-serve tops out at ${TOP_VOLUME} requests a month, so anything larger is a conversation rather than a checkout.`
     }
   ]
 }
@@ -361,7 +393,9 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do credits compare to requests?',
-    text: 'A ScraperAPI credit is not a page. A flat fetch is 1 credit, an Amazon, Walmart or eBay page is 5, a Google or Bing page is 25, a LinkedIn page is 30, rendering is 10, an anti-bot bypass is 10, and an ultra premium proxy with rendering is 75. Microlink charges one request per API call whatever the call does, so the number on the plan is the number of pages. Compare by pages, not by the headline credit figure: while a ScraperAPI request stays under 2.17 credits it buys more pages than Microlink does for the same money.',
+    text: `A ScraperAPI credit is not a page. A flat fetch is 1 credit, an Amazon, Walmart or eBay page is 5, a Google or Bing page is 25, a LinkedIn page is 30, rendering is 10, an anti-bot bypass is 10, and an ultra premium proxy with rendering is 75. Microlink charges one request per API call whatever the call does, so the number on the plan is the number of pages. Compare by pages, not by the headline credit figure: for the pages the $49 plan buys at 1 to 30 credits each, the Microlink plan that covers them costs more. At 75 credits that plan buys 1,333 pages, and ${planOffer(
+      ULTRA_PREMIUM_PLAN
+    )} covers them.`,
     answer: (
       <div>
         A credit is not a page. On{' '}
@@ -371,9 +405,10 @@ export const FAQ_ITEMS = [
         and an ultra premium proxy with rendering is 75. Microlink charges one
         request per API call whatever the call does, so the number on the{' '}
         <Link href='/pricing'>plan</Link> is the number of pages. Compare by
-        pages, not by the headline credit figure: while a ScraperAPI request
-        stays under 2.17 credits it buys more pages than Microlink does for the
-        same money.
+        pages, not by the headline credit figure: for the pages the $49 plan
+        buys at 1 to 30 credits each, the Microlink plan that covers them costs
+        more. At 75 credits that plan buys 1,333 pages, and{' '}
+        {planOffer(ULTRA_PREMIUM_PLAN)} covers them.
       </div>
     )
   },

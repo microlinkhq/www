@@ -5,11 +5,8 @@ import LineBreak from 'components/elements/LineBreak'
 import Faq from 'components/patterns/Faq/Faq'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import {
-  MICROLINK_PDF_OFFER,
-  MICROLINK_PDF_PER_THOUSAND,
-  OFFICE_FIDELITY
-} from './alternative'
+import { LOWEST_RATE_USD, TOP_PLAN } from 'helpers/pro-plans'
+import { ENTRY_PDF_OFFER, OFFICE_FIDELITY } from './alternative'
 import { PDF_APIS_COMPARISON_HREF } from './price-per-document'
 
 let questions
@@ -93,10 +90,11 @@ export const getFaqQuestions = () => {
       answer: (
         <>
           <div>
-            Every PDF is one request, whatever it weighs. {MICROLINK_PDF_OFFER}{' '}
-            a month on <Link href='/pricing'>Pro</Link> comes to about $
-            {MICROLINK_PDF_PER_THOUSAND} per 1,000 PDFs, with no rate limit on
-            paid plans.
+            Every PDF is one request, whatever it weighs. {ENTRY_PDF_OFFER.name}{' '}
+            is {ENTRY_PDF_OFFER.offer} a month, ${ENTRY_PDF_OFFER.perThousand}{' '}
+            per 1,000 PDFs. <Link href='/pricing'>Bigger plans</Link> bring that
+            down to {LOWEST_RATE_USD} per 1,000 on {TOP_PLAN.name}, with no rate
+            limit on paid plans.
           </div>
           <div>
             A very long document can fail to render within the request timeout.

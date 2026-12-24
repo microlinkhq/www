@@ -3,13 +3,12 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import {
   GradientText,
-  MICROLINK_PLAN,
   alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import { DEFAULT_PLAN, planForVolume } from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
@@ -40,17 +39,17 @@ export const BENCHMARK_DATA = benchmarkAgainst('apiflash')
 
 export const SPEED = benchmarkClaims(BENCHMARK_DATA, 'apiflash')
 
-const MICROLINK_VOLUME = DEFAULT_PLAN.reqsPerMonthTotal
-const VOLUME_RATIO = (MICROLINK_VOLUME / COMPETITOR_VOLUME).toFixed(1)
-const PRICE_GAP = MICROLINK_PLAN.price - COMPETITOR_PRICE
+const PLAN = planForVolume(COMPETITOR_VOLUME)
+const PLAN_PRICE = PLAN.monthlyPrice.USD
+const PRICE_GAP = PLAN_PRICE - COMPETITOR_PRICE
 const COMPETITOR_PER_THOUSAND = formatPerThousand(
   COMPETITOR_PRICE,
   COMPETITOR_VOLUME,
   'screenshots'
 )
 const MICROLINK_PER_THOUSAND = formatPerThousand(
-  MICROLINK_PLAN.price,
-  MICROLINK_VOLUME,
+  PLAN_PRICE,
+  PLAN.reqsPerMonthTotal,
   'requests'
 )
 
@@ -62,25 +61,26 @@ export const PRICING_FACTS = {
   competitorBurst: COMPETITOR_BURST,
   competitorLitePrice: COMPETITOR_LITE_PRICE,
   competitorLiteVolume: formatNumber(COMPETITOR_LITE_VOLUME),
-  microlinkPrice: MICROLINK_PLAN.price,
-  microlinkVolume: formatNumber(MICROLINK_VOLUME),
-  volumeRatio: VOLUME_RATIO,
+  microlinkPlan: PLAN.name,
+  microlinkPrice: PLAN_PRICE,
+  microlinkVolume: PLAN.reqsPerMonth,
   priceGap: PRICE_GAP
 }
 
 export const PRICE_COMPARISON = {
   title: (
     <AlternativePricingTitle
-      lead='More volume.'
-      highlight={'Far less per\u00a0screenshot.'}
+      lead='ApiFlash costs less.'
+      highlight={'Microlink returns\u00a0more.'}
     />
   ),
-  caption: `Microlink bills requests: ${formatNumber(MICROLINK_VOLUME)} for $${
-    MICROLINK_PLAN.price
-  }${NBSP}per${NBSP}month. ApiFlash${NBSP}Medium bills screenshots: ${formatNumber(
+  caption: `Microlink${NBSP}${PLAN.name} bills requests: ${
+    PLAN.reqsPerMonth
+  } for $${PLAN_PRICE}${NBSP}per${NBSP}month. ApiFlash${NBSP}Medium bills screenshots: ${formatNumber(
     COMPETITOR_VOLUME
   )} for $${COMPETITOR_PRICE}${NBSP}per${NBSP}month.`,
   microlink: {
+    plan: PLAN,
     cta: 'alternative-apiflash:pricing',
     secondaryHref: '/screenshot',
     secondaryLabel: 'Explore the Screenshot API',
@@ -103,7 +103,7 @@ export const PRICE_COMPARISON = {
     source: 'https://apiflash.com/',
     checkedAt: CHECKED_AT
   },
-  note: `$${PRICE_GAP} more per month buys ${VOLUME_RATIO}× the volume, at ${MICROLINK_PER_THOUSAND} against ${COMPETITOR_PER_THOUSAND}, plus PDF, metadata, and link previews from the same${NBSP}API.`
+  note: `For the same volume, Microlink ${PLAN.name} costs $${PRICE_GAP} more per month: ${MICROLINK_PER_THOUSAND} against ${COMPETITOR_PER_THOUSAND}. One request can also return the PDF, metadata, and link${NBSP}preview.`
 }
 
 export const LAST_VERIFIED = formatCheckedAt(
@@ -111,7 +111,7 @@ export const LAST_VERIFIED = formatCheckedAt(
 )
 
 export const CTA = {
-  caption: `${SPEED.averageRatio}× faster on average than ApiFlash in our benchmark. ${VOLUME_RATIO}× the monthly volume for $${PRICE_GAP}${NBSP}more.`,
+  caption: `${SPEED.averageRatio}× faster on average than ApiFlash in our benchmark, with PDF, metadata, and link previews on the same${NBSP}key.`,
   cta: 'alternative-apiflash:footer-cta',
   links: [
     { href: '/screenshot', label: 'Explore the Screenshot API' },
@@ -140,15 +140,14 @@ export const FAQ_ITEMS = [
     )
   },
   {
-    question:
-      'How does Microlink pricing compare to ApiFlash at higher volume?',
-    text: `ApiFlash Medium is $${COMPETITOR_PRICE}/month for ${formatNumber(
+    question: 'How does Microlink pricing compare to ApiFlash?',
+    text: `ApiFlash costs less for screenshots alone. ApiFlash Medium is $${COMPETITOR_PRICE}/month for ${formatNumber(
       COMPETITOR_VOLUME
-    )} screenshots. Microlink Pro is $${
-      MICROLINK_PLAN.price
-    }/month for ${formatNumber(
-      MICROLINK_VOLUME
-    )} requests. That is ${VOLUME_RATIO}× more volume for $${PRICE_GAP} more per month: ${COMPETITOR_PER_THOUSAND} on ApiFlash Medium against ${MICROLINK_PER_THOUSAND} on\u00a0Microlink${NBSP}Pro.`
+    )} screenshots. Microlink ${PLAN.name} is $${PLAN_PRICE}/month for ${
+      PLAN.reqsPerMonth
+    } requests, $${PRICE_GAP} more per month: ${COMPETITOR_PER_THOUSAND} on ApiFlash Medium against ${MICROLINK_PER_THOUSAND} on Microlink ${
+      PLAN.name
+    }. One Microlink request can return the screenshot, the PDF, and the metadata, so weigh the difference against paying for a second\u00a0service.`
   },
   {
     question: 'Can I migrate from ApiFlash urltoimage to Microlink quickly?',
@@ -290,16 +289,17 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '02',
-    title: `${PRICING_FACTS.volumeRatio}× more monthly volume for $${PRICING_FACTS.priceGap}\u00a0more`,
+    title: `$${PRICING_FACTS.priceGap} more, and more than\u00a0screenshots`,
     description: (
       <>
         ApiFlash Medium is <b>${PRICING_FACTS.competitorPrice}</b> for{' '}
-        {PRICING_FACTS.competitorVolume} screenshots. Microlink is{' '}
+        {PRICING_FACTS.competitorVolume} screenshots, the lower price if an
+        image is all you need. Microlink {PRICING_FACTS.microlinkPlan} is{' '}
         <b>
           ${PRICING_FACTS.microlinkPrice} for {PRICING_FACTS.microlinkVolume}{' '}
           requests
         </b>
-        .
+        , and one request can also return the PDF and the&nbsp;metadata.
       </>
     )
   },
@@ -367,8 +367,8 @@ const HONESTY_ITEMS = [
       'ApiFlash includes Export to S3 on every plan, free included. Microlink does not provide native S3 or cloud\u2011storage upload, so you would need to add that storage step\u00a0yourself.'
   },
   {
-    title: `$${PRICING_FACTS.competitorLitePrice} paid plan for light\u00a0usage`,
-    description: `ApiFlash starts at $${PRICING_FACTS.competitorLitePrice}/month for ${PRICING_FACTS.competitorLiteVolume} screenshots. Microlink Pro starts at $${PRICING_FACTS.microlinkPrice}/month for ${PRICING_FACTS.microlinkVolume}\u00a0requests.`
+    title: 'Lower price per\u00a0screenshot',
+    description: `ApiFlash Lite is $${PRICING_FACTS.competitorLitePrice}/month for ${PRICING_FACTS.competitorLiteVolume} screenshots and Medium is $${PRICING_FACTS.competitorPrice} for ${PRICING_FACTS.competitorVolume}. Microlink ${DEFAULT_PLAN.name} is $${DEFAULT_PLAN.monthlyPrice.USD}/month for ${DEFAULT_PLAN.reqsPerMonth} requests and ${PRICING_FACTS.microlinkPlan} is $${PRICING_FACTS.microlinkPrice} for\u00a0${PRICING_FACTS.microlinkVolume}.`
   },
   {
     title: 'AWS Lambda + isolated Chrome\u00a0model',
@@ -379,17 +379,17 @@ const HONESTY_ITEMS = [
 
 const META_TITLE = 'ApiFlash Alternative for Production Screenshot Workloads'
 
-const META_FACTS = `Microlink is ${SPEED.averageRatio}× faster on average than ApiFlash in our benchmark and gives you ${PRICING_FACTS.microlinkVolume} requests for $${PRICING_FACTS.microlinkPrice} vs ${PRICING_FACTS.competitorVolume} screenshots for $${PRICING_FACTS.competitorPrice}`
+const META_FACTS = `Microlink is ${SPEED.averageRatio}× faster on average than ApiFlash in our benchmark and costs $${PRICING_FACTS.microlinkPrice} for ${PRICING_FACTS.microlinkVolume} requests vs $${PRICING_FACTS.competitorPrice} for ${PRICING_FACTS.competitorVolume} screenshots`
 
 export const META = {
   title: META_TITLE,
-  description: `Microlink vs ApiFlash: ${PRICING_FACTS.microlinkVolume} requests for $${PRICING_FACTS.microlinkPrice} against ${PRICING_FACTS.competitorVolume} screenshots for $${PRICING_FACTS.competitorPrice}, and ${SPEED.averageRatio}× faster on average in our benchmark.`
+  description: `Microlink vs ApiFlash: ${SPEED.averageRatio}× faster on average in our benchmark, with PDF, metadata, and link previews. ${PRICING_FACTS.microlinkVolume} requests for $${PRICING_FACTS.microlinkPrice} against $${PRICING_FACTS.competitorPrice}.`
 }
 
 export const STRUCTURED = alternativeStructured({
   slug: 'apiflash',
   name: META_TITLE,
-  description: `Compare Microlink and ApiFlash for production screenshot workloads. ${META_FACTS}, and covers screenshots, PDF, metadata, previews, and remote JS from one\u00a0API.`,
+  description: `Compare Microlink and ApiFlash for production screenshot workloads. ${META_FACTS}. It covers screenshots, PDF, metadata, previews, and remote JS from one\u00a0API.`,
   currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
@@ -418,6 +418,6 @@ export const HONESTY = {
       When <GradientText>ApiFlash</GradientText> is the better&nbsp;pick.
     </>
   ),
-  caption: `S3 export, a $${PRICING_FACTS.competitorLitePrice} entry plan, and a fresh Chrome per${NBSP}capture.`,
+  caption: `S3 export, a lower price per screenshot, and a fresh Chrome per${NBSP}capture.`,
   items: HONESTY_ITEMS
 }

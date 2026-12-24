@@ -1,5 +1,5 @@
 ---
-title: 'Microlink Proxy resolves blocked URLs on every Pro plan'
+title: 'Microlink Proxy resolves blocked URLs on every paid plan'
 subtitle: 'Automatic proxy rotation for the top 500 websites'
 description: 'Bypass geographic restrictions and IP blacklists with Microlink Proxy. Learn how our automatic rotation layer ensures successful data extraction.'
 authors:
@@ -42,7 +42,7 @@ With Microlink Proxy, the [Microlink API](/docs/api/getting-started/overview) re
 
 ![](/images/8uvahxZ.png)
 
-<Figcaption>No additional setup needed, just a Microlink Pro plan.</Figcaption>
+<Figcaption>No additional setup needed, just a paid Microlink plan.</Figcaption>
 
 The proxy is enabled by default for all [Microlink Pro](/pricing) plans. It handles these situations transparently for the [Top 500](https://github.com/Kikobeats/top-sites) most popular websites worldwide.
 

@@ -10,7 +10,7 @@ import {
 
 const PAID_SLA = `${UPTIME_SLA}%`
 
-export const PLAN_NAMES = ['Free', 'Pro', 'Business', 'Enterprise']
+export const PLAN_NAMES = ['Free', 'Paid', 'Business', 'Enterprise']
 
 export const COMPARISON_ROWS = [
   {

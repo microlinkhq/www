@@ -3,7 +3,6 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import {
   GradientText,
-  MICROLINK_PLAN,
   alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
@@ -15,11 +14,17 @@ import {
   LINK_PREVIEW_HREF,
   LINK_PREVIEW_LABEL,
   MICROLINK_FIELD_ROWS,
-  MICROLINK_FIELDS,
-  MICROLINK_PRICE_PER_1000,
-  MICROLINK_VOLUME
+  MICROLINK_FIELDS
 } from 'components/pages/link-preview/alternative'
-import { perThousand } from 'helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  ENTRY_RATE_USD,
+  LOWEST_RATE_USD,
+  TOP_PLAN,
+  perThousand,
+  planForVolume,
+  pricePerThousand
+} from 'helpers/pro-plans'
 
 const CHECKED_AT = '2026-12-05'
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
@@ -56,15 +61,35 @@ export const RESIDENTIAL_PER_1000 = creditPer1000(CREDITS.residentialProxy)
 export const SCREENSHOT_PER_1000 = creditPer1000(CREDITS.screenshot)
 
 const DEVELOPER_CREDITS = formatNumber(DEVELOPER.credits)
-export const JAVASCRIPT_UNFURLS = formatNumber(
-  DEVELOPER.credits / CREDITS.javascript
-)
+const JAVASCRIPT_VOLUME = DEVELOPER.credits / CREDITS.javascript
+export const JAVASCRIPT_UNFURLS = formatNumber(JAVASCRIPT_VOLUME)
+
+export const PLAN = planForVolume(JAVASCRIPT_VOLUME)
+const PLAN_PRICE = `$${PLAN.monthlyPrice.USD}`
+const PLAN_RATE = `$${pricePerThousand(PLAN, 'USD')}`
+const STATIC_PLAN = planForVolume(DEVELOPER.credits)
+
+export const developerCost = (volume, credits) =>
+  DEVELOPER.price +
+  (Math.max(0, volume * credits - DEVELOPER.credits) / 1000) *
+    DEVELOPER.overagePer1000
+
+const JAVASCRIPT_COST = `$${developerCost(
+  PLAN.reqsPerMonthTotal,
+  CREDITS.javascript
+)}`
+const HIGHER_VOLUME = 30000
+const HIGHER_PLAN = planForVolume(HIGHER_VOLUME)
+const HIGHER_JAVASCRIPT_COST = `$${developerCost(
+  HIGHER_VOLUME,
+  CREDITS.javascript
+)}`
 
 export const HERO = {
   slug: 'opengraph',
   competitor: 'OpenGraph.io',
   headline: 'with one price per\u00a0preview',
-  caption: `OpenGraph.io charges ${CREDITS.site} credit for a static page and ${CREDITS.javascript} when it renders JavaScript. Microlink charges one request either way: $${MICROLINK_PRICE_PER_1000} per 1,000, with the logo and color palette\u00a0included.`
+  caption: `OpenGraph.io charges ${CREDITS.site} credit for a static page and ${CREDITS.javascript} when it renders JavaScript. Microlink charges one request either way: ${PLAN_RATE} per 1,000 on ${PLAN.name}, with the logo and color palette\u00a0included.`
 }
 
 export const PRICE_COMPARISON = {
@@ -74,8 +99,9 @@ export const PRICE_COMPARISON = {
       highlight={'Whatever the page\u00a0needs.'}
     />
   ),
-  caption: `Microlink: ${MICROLINK_VOLUME} requests for $${MICROLINK_PLAN.price}\u00a0per\u00a0month. OpenGraph.io\u00a0${DEVELOPER.name}: ${DEVELOPER_CREDITS} credits for $${DEVELOPER.price}\u00a0per\u00a0month, ${CREDITS.site} per static page and ${CREDITS.javascript} per JavaScript\u2011rendered\u00a0page.`,
+  caption: `Microlink\u00a0${PLAN.name}: ${PLAN.reqsPerMonth} requests for ${PLAN_PRICE}\u00a0per\u00a0month. OpenGraph.io\u00a0${DEVELOPER.name}: ${DEVELOPER_CREDITS} credits for $${DEVELOPER.price}\u00a0per\u00a0month, ${CREDITS.site} per static page and ${CREDITS.javascript} per JavaScript\u2011rendered\u00a0page.`,
   microlink: {
+    plan: PLAN,
     cta: 'alternative-opengraph:pricing',
     secondaryHref: LINK_PREVIEW_HREF,
     secondaryLabel: LINK_PREVIEW_LABEL,
@@ -104,7 +130,7 @@ export const PRICE_COMPARISON = {
     source: PRICING_URL,
     checkedAt: CHECKED_AT
   },
-  note: `For static pages OpenGraph.io costs less: $${STATIC_PER_1000} per 1,000 against $${MICROLINK_PRICE_PER_1000}. Once pages need JavaScript, $${DEVELOPER.price} buys ${JAVASCRIPT_UNFURLS} previews on OpenGraph.io, while $${MICROLINK_PLAN.price} buys ${MICROLINK_VOLUME} on\u00a0Microlink.`
+  note: `For static pages OpenGraph.io costs far less: $${STATIC_PER_1000} per 1,000 against ${PLAN_RATE}. When pages need JavaScript, $${DEVELOPER.price} buys ${JAVASCRIPT_UNFURLS} previews on OpenGraph.io. At ${PLAN.reqsPerMonth} a month, those previews cost ${JAVASCRIPT_COST} on ${DEVELOPER.name} with overage, against ${PLAN_PRICE} on Microlink\u00a0${PLAN.name}.`
 }
 
 const WHY_SWITCH_ITEMS = [
@@ -189,19 +215,20 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Price per 1,000 static\u00a0pages',
-    microlink: `$${MICROLINK_PRICE_PER_1000}`,
-    opengraph: `$${STATIC_PER_1000}`
+    microlink: `${PLAN_RATE} on\u00a0${PLAN.name}`,
+    opengraph: `$${STATIC_PER_1000}`,
+    note: `OpenGraph.io prices are ${DEVELOPER.name} credits at full use. Microlink goes from ${ENTRY_RATE_USD} per 1,000 on ${DEFAULT_PLAN.name} to ${LOWEST_RATE_USD} on\u00a0${TOP_PLAN.name}.`
   },
   {
     ...MICROLINK_FIELD_ROWS.javascript,
     feature: 'Price per 1,000 JavaScript\u2011rendered\u00a0pages',
-    microlink: `$${MICROLINK_PRICE_PER_1000}`,
+    microlink: `${PLAN_RATE} on\u00a0${PLAN.name}`,
     opengraph: `$${JAVASCRIPT_PER_1000}`
   },
   {
     feature: 'Price per 1,000\u00a0screenshots',
     href: '/docs/api/parameters/screenshot',
-    microlink: `$${MICROLINK_PRICE_PER_1000}`,
+    microlink: `${PLAN_RATE} on\u00a0${PLAN.name}`,
     opengraph: `$${SCREENSHOT_PER_1000}`,
     note: `OpenGraph.io bills a screenshot at ${CREDITS.screenshot} credits on its own endpoint, and its screenshot URLs expire after 24\u00a0hours.`
   },
@@ -230,7 +257,7 @@ const COMPARISON_DATA = [
 const HONESTY_ITEMS = [
   {
     title: 'Cheaper for static\u00a0pages',
-    description: `A static unfurl is ${CREDITS.site} credit, $${STATIC_PER_1000} per 1,000 on ${DEVELOPER.name}, under half of Microlink’s $${MICROLINK_PRICE_PER_1000}. If most of your links point at server-rendered pages that do not block, OpenGraph.io costs\u00a0less.`
+    description: `A static unfurl is ${CREDITS.site} credit, $${STATIC_PER_1000} per 1,000 on ${DEVELOPER.name}, so $${DEVELOPER.price} covers ${DEVELOPER_CREDITS} of them. Microlink ${STATIC_PLAN.name}, the plan for that volume, is $${STATIC_PLAN.monthlyPrice.USD}. Between ${DEFAULT_PLAN.reqsPerMonth} and ${JAVASCRIPT_UNFURLS} JavaScript\u2011rendered previews a month, ${DEVELOPER.name} also costs less than Microlink\u00a0${PLAN.name}.`
   },
   {
     title: 'Pay\u2011as\u2011you\u2011go\u00a0overage',
@@ -253,7 +280,7 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'How does OpenGraph.io pricing compare with Microlink?',
-    text: `OpenGraph.io ${DEVELOPER.name} is $${DEVELOPER.price}/month for ${DEVELOPER_CREDITS} credits. A static unfurl is ${CREDITS.site} credit ($${STATIC_PER_1000} per 1,000), JavaScript rendering ${CREDITS.javascript} ($${JAVASCRIPT_PER_1000} per 1,000) and a screenshot ${CREDITS.screenshot} ($${SCREENSHOT_PER_1000} per 1,000). Microlink is $${MICROLINK_PLAN.price}/month for ${MICROLINK_VOLUME} requests, $${MICROLINK_PRICE_PER_1000} per 1,000, whatever the request\u00a0does.`
+    text: `OpenGraph.io ${DEVELOPER.name} is $${DEVELOPER.price}/month for ${DEVELOPER_CREDITS} credits. A static unfurl is ${CREDITS.site} credit ($${STATIC_PER_1000} per 1,000), JavaScript rendering ${CREDITS.javascript} ($${JAVASCRIPT_PER_1000} per 1,000) and a screenshot ${CREDITS.screenshot} ($${SCREENSHOT_PER_1000} per 1,000). Microlink ${PLAN.name} is ${PLAN_PRICE}/month for ${PLAN.reqsPerMonth} requests, ${PLAN_RATE} per 1,000, whatever the request does. At those rates OpenGraph.io costs less for static and JavaScript-rendered pages, and Microlink costs less for\u00a0screenshots.`
   },
   {
     question: `When does a preview cost more than ${CREDITS.site} credit on OpenGraph.io?`,
@@ -289,7 +316,23 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'When is OpenGraph.io the better choice?',
-    text: `When most of your links are static pages that do not block: ${CREDITS.site} credit is $${STATIC_PER_1000} per 1,000 on ${DEVELOPER.name}, under half of Microlink. Also when you would rather pay overage than have requests stop at the quota. When pages need JavaScript, a proxy or a screenshot, Microlink costs the same $${MICROLINK_PRICE_PER_1000} per 1,000 and OpenGraph.io starts at $${JAVASCRIPT_PER_1000}.`
+    text: `When most of your links are static pages that do not block: ${
+      CREDITS.site
+    } credit is $${STATIC_PER_1000} per 1,000 on ${
+      DEVELOPER.name
+    }, against ${PLAN_RATE} on Microlink ${
+      PLAN.name
+    }. Also when you would rather pay overage than have requests stop at the quota. When pages need JavaScript, compare at your own volume: ${
+      PLAN.reqsPerMonth
+    } previews a month cost ${JAVASCRIPT_COST} on ${
+      DEVELOPER.name
+    } with overage and ${PLAN_PRICE} on Microlink ${
+      PLAN.name
+    }, while ${formatNumber(
+      HIGHER_VOLUME
+    )} cost ${HIGHER_JAVASCRIPT_COST} against $${
+      HIGHER_PLAN.monthlyPrice.USD
+    } on\u00a0${HIGHER_PLAN.name}.`
   }
 ]
 
@@ -337,7 +380,7 @@ export const CTA = {
 
 export const META = {
   title: 'OpenGraph.io Alternative With One Price per Preview',
-  description: `Microlink vs OpenGraph.io: JavaScript rendering, proxy and screenshot at $${MICROLINK_PRICE_PER_1000} per 1,000 requests, with no credit multipliers.`
+  description: `Microlink vs OpenGraph.io: JavaScript rendering, proxy and screenshot count as one request, ${PLAN_PRICE} for ${PLAN.reqsPerMonth}, with no credit multipliers.`
 }
 
 export const STRUCTURED = alternativeStructured({

@@ -25,7 +25,7 @@ import {
 
 import { trackEvent } from 'helpers/gtag'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { ENTRY_VOLUME } from 'helpers/pro-plans'
+import { TOP_VOLUME } from 'helpers/pro-plans'
 
 const cardBase = css`
   ${theme({
@@ -106,7 +106,7 @@ const PricingNote = ({ extension: { apiHref, unit } }) => (
     {KEYLESS_REQUESTS_PER_DAY} {unit}/day included. Need serious volume?
     <br />
     <Link href={`${apiHref}#pricing`}>
-      {`Upgrade for up to ${ENTRY_VOLUME} ${unit} per month`}
+      {`Upgrade for up to ${TOP_VOLUME} ${unit} per month`}
     </Link>
     .
   </>

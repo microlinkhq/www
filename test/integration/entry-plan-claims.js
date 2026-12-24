@@ -14,8 +14,20 @@ const PRO_ONLY_FACTS_STATED_FOR_EVERY_PAID_PLAN = [
   /price per 1,000 does not move with the plan/i
 ]
 
-const flagged = text =>
-  PRO_ONLY_FACTS_STATED_FOR_EVERY_PAID_PLAN.some(pattern => pattern.test(text))
+const RETIRED_PRICING_CLAIMS = [
+  /\b(?:45,?500|46,?[05]00|46K|420,?000|420K)\b/,
+  /€(?:39|45)\b/,
+  /\bPro(?: plans?)? (?:is |at |costs |starts? at |from )?\$49\b/i,
+  /\$49 Pro\b/,
+  /\b(?:every|whichever|any|each) (?:self-serve )?Pro (?:plan|tier)\b/i,
+  /\bself-serve Pro\b/i
+]
+
+const matches = patterns => text => patterns.some(pattern => pattern.test(text))
+
+const flagged = matches(PRO_ONLY_FACTS_STATED_FOR_EVERY_PAID_PLAN)
+
+const retired = matches(RETIRED_PRICING_CLAIMS)
 
 const sourcesOf = dir =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
@@ -45,6 +57,42 @@ describe('entry plan claims', () => {
   test('no copy states a Pro price or volume for every paid plan', () => {
     expect(
       sourcesOf(SRC).filter(file => flagged(fs.readFileSync(file, 'utf8')))
+    ).toEqual([])
+  })
+
+  test('the guard reads each retired price and volume', () => {
+    expect(
+      [
+        '46,000 requests a month',
+        'the 45,500 plan',
+        '46K req/month',
+        'up to 420,000',
+        'from €39',
+        '€45 a month',
+        'Pro plans from $49',
+        'Pro is $49 a month',
+        'the $49 Pro plan',
+        'on every self-serve Pro plan',
+        'whichever Pro tier you pick',
+        'self-serve Pro tops out'
+      ].filter(text => !retired(text))
+    ).toEqual([])
+    expect(
+      [
+        'ScraperAPI Hobby is $49/month',
+        'Pro is $99 a month',
+        '460,000 credits'
+      ].filter(retired)
+    ).toEqual([])
+  })
+
+  test('no copy quotes a retired price, volume or single Pro rate', () => {
+    expect(
+      sourcesOf(SRC).filter(
+        file =>
+          !file.endsWith('changelog.md') &&
+          retired(fs.readFileSync(file, 'utf8'))
+      )
     ).toEqual([])
   })
 })

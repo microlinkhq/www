@@ -14,7 +14,10 @@ import {
   microlinkPlan,
   missing
 } from '../../../../../src/components/patterns/ProductStory/price-comparison'
-import { DEFAULT_PLAN } from '../../../../../src/helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  planForVolume
+} from '../../../../../src/helpers/pro-plans'
 import themeSpec, { colors } from '../../../../../src/theme'
 
 vi.mock('helpers/template', () => ({ template: value => value }))
@@ -65,7 +68,7 @@ describe('MICROLINK_PLAN', () => {
     )
   })
 
-  test('is the entry Pro plan, so every page quotes the real price', () => {
+  test('is the entry plan, so every page quotes the real price', () => {
     expect(MICROLINK_PLAN.price).toBe(DEFAULT_PLAN.monthlyPrice.USD)
     expect(MICROLINK_PLAN.volume).toBe(
       `${DEFAULT_PLAN.reqsPerMonthTotal.toLocaleString(
@@ -108,9 +111,9 @@ describe('currency', () => {
 
 describe('microlinkFacts', () => {
   test('derives the per-1,000 price from the plan in each currency', () => {
-    expect(microlinkFacts().pricePerThousand).toBe('$1.07 per 1,000 requests')
+    expect(microlinkFacts().pricePerThousand).toBe('$9.50 per 1,000 requests')
     expect(microlinkFacts('EUR').pricePerThousand).toBe(
-      '€0.85 per 1,000 requests'
+      '€9.50 per 1,000 requests'
     )
   })
 
@@ -148,7 +151,7 @@ describe('ProductPriceComparison', () => {
     ].map(([, featured]) => featured)
 
     expect(plans).toEqual(['true', 'false'])
-    expect(html.indexOf('Microlink pricing')).toBeLessThan(
+    expect(html.indexOf('Microlink Hobby pricing')).toBeLessThan(
       html.indexOf('Acme pricing')
     )
   })
@@ -158,6 +161,20 @@ describe('ProductPriceComparison', () => {
     expect(html).toContain(formatPrice(MICROLINK_PLAN.price))
     expect(html).toContain('$59.99')
     expect(html).toContain('30,000 snapshots/month')
+  })
+
+  test('shows the name, price, volume and rate of the plan the page compares', () => {
+    const { html } = render(
+      <ProductPriceComparison
+        {...PROPS}
+        microlink={{ ...PROPS.microlink, plan: planForVolume(30000) }}
+      />
+    )
+    expect(html).toContain('Microlink Growth pricing')
+    expect(html).toContain('$399<')
+    expect(html).toContain('300,000\u00a0requests/month')
+    expect(html).toContain('$1.33 per 1,000 requests')
+    expect(html).not.toContain('$9.50')
   })
 
   test('cites where and when the competitor price was read', () => {

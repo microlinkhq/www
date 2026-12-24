@@ -3,15 +3,13 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import {
   GradientText,
-  MICROLINK_PLAN,
   alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { missing } from 'components/patterns/ProductStory/price-comparison'
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { formatNumber } from 'helpers/format-number'
-import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import { planForVolume } from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
@@ -31,16 +29,19 @@ const FREE_QUICK_ACTIONS_INTERVAL_SECONDS = 10
 const BROWSER_TIMEOUT_SECONDS = 60
 export const SECONDS_PER_CAPTURE = 5
 
-const MICROLINK_VOLUME = DEFAULT_PLAN.reqsPerMonthTotal
+const INCLUDED_CAPTURES =
+  (INCLUDED_BROWSER_HOURS * SECONDS_PER_HOUR) / SECONDS_PER_CAPTURE
+const PLAN = planForVolume(INCLUDED_CAPTURES)
+const PLAN_PRICE = PLAN.monthlyPrice.USD
 const BROWSER_HOURS = Math.round(
-  (MICROLINK_VOLUME * SECONDS_PER_CAPTURE) / SECONDS_PER_HOUR
+  (PLAN.reqsPerMonthTotal * SECONDS_PER_CAPTURE) / SECONDS_PER_HOUR
 )
 const QUICK_ACTIONS_BILL =
   WORKERS_PAID_PRICE +
   Math.max(0, BROWSER_HOURS - INCLUDED_BROWSER_HOURS) * BROWSER_HOUR_PRICE
 
-export const VOLUME_LABEL = formatNumber(MICROLINK_VOLUME)
-export const QUICK_ACTIONS_BILL_LABEL = `$${Math.round(QUICK_ACTIONS_BILL)}`
+const VOLUME_LABEL = PLAN.reqsPerMonth
+const QUICK_ACTIONS_BILL_LABEL = `$${QUICK_ACTIONS_BILL.toFixed(2)}`
 const WORKERS_PAID_LABEL = `$${WORKERS_PAID_PRICE}`
 const QUICK_ACTIONS_TOTAL = `about ${QUICK_ACTIONS_BILL_LABEL}/month including the ${WORKERS_PAID_LABEL}\u00a0base`
 export const BROWSER_HOUR_LABEL = `$${BROWSER_HOUR_PRICE.toFixed(2)}`
@@ -52,12 +53,13 @@ export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 export const PRICE_COMPARISON = {
   title: (
     <AlternativePricingTitle
-      lead='One request price.'
+      lead='One monthly price.'
       highlight={'Everything\u00a0included.'}
     />
   ),
-  caption: `Microlink bills requests: ${VOLUME_LABEL} for $${MICROLINK_PLAN.price}\u00a0per\u00a0month. Cloudflare\u00a0Workers\u00a0Paid bills browser hours: ${INCLUDED_BROWSER_HOURS} included for $${WORKERS_PAID_PRICE}\u00a0per\u00a0month, then ${BROWSER_HOUR_LABEL} per\u00a0hour.`,
+  caption: `Microlink\u00a0${PLAN.name} bills requests: ${VOLUME_LABEL} for $${PLAN_PRICE}\u00a0per\u00a0month. Cloudflare\u00a0Workers\u00a0Paid bills browser hours: ${INCLUDED_BROWSER_HOURS} included for $${WORKERS_PAID_PRICE}\u00a0per\u00a0month, then ${BROWSER_HOUR_LABEL} per\u00a0hour.`,
   microlink: {
+    plan: PLAN,
     cta: 'alternative-cloudflare:pricing',
     secondaryHref: '/screenshot',
     secondaryLabel: 'Explore the Screenshot API',
@@ -86,7 +88,7 @@ export const PRICE_COMPARISON = {
     source: 'https://developers.cloudflare.com/browser-run/pricing/',
     checkedAt: CHECKED_AT
   },
-  note: `Cloudflare’s compute bill is smaller. Microlink’s $${MICROLINK_PLAN.price} adds the storage, caching, delivery, banner handling, and country proxies you would otherwise build.`
+  note: `Cloudflare’s compute bill is smaller. Microlink ${PLAN.name} is $${PLAN_PRICE} and adds the storage, caching, delivery, banner handling, and country proxies you would otherwise build.`
 }
 
 export const CTA = {
@@ -173,7 +175,7 @@ export const FAQ_ITEMS = [
   {
     question:
       'How does Cloudflare Browser Run pricing compare to Microlink for screenshots?',
-    text: `The models are different shapes. Cloudflare bills browser time on top of a $${WORKERS_PAID_PRICE}/month Workers Paid plan: ${INCLUDED_BROWSER_HOURS} browser\u2011hours included, then ${BROWSER_HOUR_LABEL} per hour. Quick Actions such as the screenshot endpoint bill browser hours only. Browser Sessions (Puppeteer, Playwright, CDP) also bill ${CONCURRENT_BROWSER_LABEL} per concurrent browser beyond ${INCLUDED_CONCURRENT_BROWSERS}, measured on your daily peak, averaged over the month. At ~${SECONDS_PER_CAPTURE} seconds of browser time per capture, ${VOLUME_LABEL} Quick Actions screenshots come to about ${BROWSER_HOURS} browser\u2011hours, ${QUICK_ACTIONS_TOTAL}, before storage, caching, and delivery, which are separate work. Microlink bills finished screenshots at a flat rate: $${MICROLINK_PLAN.price}/month covers ${VOLUME_LABEL} requests with adblock, proxy routing, CDN\u2011hosted output, and caching included. A TTL of up to 31 days (any API key) means cache hits don’t spend your quota, and there is no rate limit on paid plans. A single request can even bundle the screenshot with the PDF, metadata, logo, and markdown. Cloudflare’s snapshot endpoint bundles HTML, a screenshot, and markdown, but a PDF is a separate call billed as separate browser\u00a0time.`
+    text: `The models are different shapes. Cloudflare bills browser time on top of a $${WORKERS_PAID_PRICE}/month Workers Paid plan: ${INCLUDED_BROWSER_HOURS} browser\u2011hours included, then ${BROWSER_HOUR_LABEL} per hour. Quick Actions such as the screenshot endpoint bill browser hours only. Browser Sessions (Puppeteer, Playwright, CDP) also bill ${CONCURRENT_BROWSER_LABEL} per concurrent browser beyond ${INCLUDED_CONCURRENT_BROWSERS}, measured on your daily peak, averaged over the month. At ~${SECONDS_PER_CAPTURE} seconds of browser time per capture, ${VOLUME_LABEL} Quick Actions screenshots come to about ${BROWSER_HOURS} browser\u2011hours, ${QUICK_ACTIONS_TOTAL}, before storage, caching, and delivery, which are separate work. Microlink costs more and bills finished screenshots: ${PLAN.name} is $${PLAN_PRICE}/month for ${VOLUME_LABEL} requests, with adblock, proxy routing, CDN\u2011hosted output, and caching included. A TTL of up to 31 days (any API key) means cache hits don’t spend your quota, and there is no rate limit on paid plans. A single request can even bundle the screenshot with the PDF, metadata, logo, and markdown. Cloudflare’s snapshot endpoint bundles HTML, a screenshot, and markdown, but a PDF is a separate call billed as separate browser\u00a0time.`
   },
   {
     question:

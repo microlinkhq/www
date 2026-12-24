@@ -56,7 +56,7 @@ import { PDF_SETTINGS } from 'components/pages/pdf/tool/settings'
 import { SettingsCompareSlider } from 'components/pages/pdf/tool/settings-compare-slider'
 import { UseCases } from 'components/patterns/Tools/marketing/use-cases'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { ENTRY_VOLUME } from 'helpers/pro-plans'
+import { DEFAULT_PLAN, ENTRY_VOLUME } from 'helpers/pro-plans'
 import { ReasonsToUse } from 'components/patterns/Tools/marketing/reasons-to-use'
 import { FreeToolNote } from 'components/patterns/Tools/marketing/free-tool-note'
 import {
@@ -811,7 +811,7 @@ export const Head = () => (
             name: 'Is there a Chrome extension for this website to PDF converter?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Yes. The Microlink Website to PDF Chrome extension converts web pages to PDF from Chrome’s side panel. Paste up to 100 links and download every PDF bundled in a single ZIP. It is free to install with ${KEYLESS_REQUESTS_PER_DAY} conversions per day, and a Microlink PDF API subscription unlocks up to ${ENTRY_VOLUME} conversions per month.`
+              text: `Yes. The Microlink Website to PDF Chrome extension converts web pages to PDF from Chrome’s side panel. Paste up to 100 links and download every PDF bundled in a single ZIP. It is free to install with ${KEYLESS_REQUESTS_PER_DAY} conversions per day, and the ${DEFAULT_PLAN.name} plan of the Microlink PDF API unlocks ${ENTRY_VOLUME} conversions per month, with more on bigger plans.`
             }
           },
           {

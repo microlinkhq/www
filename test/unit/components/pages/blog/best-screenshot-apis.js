@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import {
   APIS_TESTED,
+  COMPARED_PLAN_NAMES,
   COMPETITOR_PRICE_RANGE,
   MEDIAN_RUNNER_UP,
   MICROLINK_WINS,
@@ -69,21 +70,36 @@ describe('best screenshot APIs post', () => {
     expect(
       PRICE_ROWS.map(({ key, perThousand }) => [key, perThousand])
     ).toEqual([
-      ['microlink', '$1.07'],
+      ['microlink-growth', '$1.33'],
       ['screenshotapi', '$1.73'],
       ['apiflash', '$3.50'],
+      ['microlink-pro', '$3.96'],
+      ['microlink-plus', '$5.90'],
       ['screenshotone', '$7.90'],
       ['urlbox', '$9.80'],
       ['screenshotmachine', '€2.95']
     ])
   })
 
+  test('backs the prose: ApiFlash is cheaper at 10,000 and ScreenshotAPI at 40,000', () => {
+    const planOf = key => PRICE_ROWS.find(row => row.key === key).plan
+    expect(planOf('apiflash').quota).toBe(10000)
+    expect(planOf('apiflash').price).toBeLessThan(
+      planOf('microlink-plus').price
+    )
+    expect(planOf('screenshotapi').quota).toBe(40000)
+    expect(planOf('screenshotapi').price).toBeLessThan(
+      planOf('microlink-growth').price
+    )
+  })
+
   test('states the compared price range and the check date', () => {
     expect(COMPETITOR_PRICE_RANGE).toEqual({
       min: '$35',
       max: '$79',
-      microlink: '$49'
+      microlink: '$59'
     })
+    expect(COMPARED_PLAN_NAMES).toBe('Plus, Pro, and Growth')
     expect(PRICES_CHECKED).toBe('November 2026')
   })
 })

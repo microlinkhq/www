@@ -14,8 +14,8 @@ vi.mock('components/icons/Lucide', async importOriginal => {
   return compileCssProp(await importOriginal())
 })
 
-const PLAN_NAMES = ['Free', 'Pro', 'Business', 'Enterprise']
-const PRO_COLUMN = [false, true, false, false]
+const PLAN_NAMES = ['Free', 'Paid', 'Business', 'Enterprise']
+const PAID_COLUMN = [false, true, false, false]
 
 describe('pricing comparison', () => {
   const { html, css } = renderStyles(<Comparison />, { url: '/pricing' })
@@ -47,20 +47,20 @@ describe('pricing comparison', () => {
     expect(marksOfRow('SLA')).toEqual(PLAN_NAMES.map(() => undefined))
   })
 
-  test('highlights the Pro column of the table', () => {
+  test('highlights the Paid column of the table', () => {
     const [, ...planHeaders] = tagsWithRole('columnheader')
     expect(
       planHeaders.map(tag => styleOf(tag, css, 'color') === colors.secondary)
-    ).toEqual(PRO_COLUMN)
+    ).toEqual(PAID_COLUMN)
 
     const cells = tagsWithRole('cell')
     const highlighted = cells.map(
       tag => styleOf(tag, css, 'background-color') === colors.pink0
     )
-    expect(highlighted).toEqual(cells.map((_, i) => PRO_COLUMN[i % 4]))
+    expect(highlighted).toEqual(cells.map((_, i) => PAID_COLUMN[i % 4]))
   })
 
-  test('highlights the Pro card on small screens', () => {
+  test('highlights the Paid card on small screens', () => {
     const titles = PLAN_NAMES.map(name => {
       const [match] = [
         ...html.matchAll(
@@ -70,10 +70,10 @@ describe('pricing comparison', () => {
       return match
     })
     expect(titles.map(tag => styleOf(tag, css, 'color'))).toEqual(
-      PRO_COLUMN.map(isPro => (isPro ? colors.secondary : colors.black))
+      PAID_COLUMN.map(isPro => (isPro ? colors.secondary : colors.black))
     )
     expect(titles.map(tag => styleOf(tag, css, 'background-color'))).toEqual(
-      PRO_COLUMN.map(isPro => (isPro ? colors.pink0 : colors.white))
+      PAID_COLUMN.map(isPro => (isPro ? colors.pink0 : colors.white))
     )
   })
 })

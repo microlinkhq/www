@@ -1,95 +1,134 @@
 import React from 'react'
-import { expect, test, vi } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
-import { CurrencyProvider } from '../../../../../src/components/hook/use-currency'
-import Plans from '../../../../../src/components/patterns/Plans/Plans'
+import { CurrencyContext } from '../../../../../src/components/hook/use-currency'
+import Plans, {
+  paidCardWidth,
+  paidPlansFor
+} from '../../../../../src/components/patterns/Plans/Plans'
+import { INDIA_PLAN, PLANS } from '../../../../../src/helpers/pro-plans'
+import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../../src/helpers/free-tier'
 import { headingsOf } from '../../../../utils/headings'
-import { renderMarkup } from '../../../../utils/render-markup'
+import { renderMarkup, textOf } from '../../../../utils/render-markup'
 
 vi.mock('components/hook/use-oss-total-stars', () => ({
   useOssTotalStars: () => 0
 }))
 
-const viewport = vi.hoisted(() => ({ breakpoint: 2 }))
+const PLAN_NAMES = [
+  'Hobby',
+  'Plus',
+  'Pro',
+  'Growth',
+  'Scale',
+  'Free',
+  'Business &amp; Enterprise'
+]
 
-vi.mock('components/hook/use-breakpoint', async importOriginal => {
-  const { useBreakpoint } = await importOriginal()
-  return {
-    useBreakpoint: () => viewport.breakpoint ?? useBreakpoint()
-  }
-})
+const renderPlans = (currency = 'USD', region, props = {}) =>
+  renderMarkup(
+    <CurrencyContext.Provider value={[currency, region]}>
+      <Plans {...props} />
+    </CurrencyContext.Provider>,
+    { url: '/pricing' }
+  )
 
-const PHONE = 0
-const DESKTOP = 2
+const cardOf = (markup, id) =>
+  markup.match(
+    new RegExp(`<[^>]*id="plan-${id}"[\\s\\S]*?(?=<[^>]*id="plan-|$)`)
+  )?.[0]
 
-const PLAN_NAMES = ['Free', 'Pro', 'Business &amp; Enterprise']
+const buyParamsOf = card =>
+  new URL(
+    card.match(/href="([^"]*redirect=[^"]*)"/)[1].replaceAll('&amp;', '&')
+  )
 
 test.each([
   ['under a section title by default', {}, 3],
   ['as page sections when asked to', { nameAs: 'h2' }, 2]
 ])('plan names are headings %s', (_, props, level) => {
-  const markup = renderMarkup(
-    <CurrencyProvider>
-      <Plans {...props} />
-    </CurrencyProvider>,
-    { url: '/pricing' }
+  expect(headingsOf(renderPlans('USD', undefined, props))).toEqual(
+    PLAN_NAMES.map(text => ({ level, text }))
   )
-  expect(headingsOf(markup)).toEqual(PLAN_NAMES.map(text => ({ level, text })))
 })
 
-test('the mobile plan switcher is a tablist wired to the plan cards', () => {
-  viewport.breakpoint = PHONE
-  const markup = renderMarkup(
-    <CurrencyProvider>
-      <Plans />
-    </CurrencyProvider>,
-    { url: '/pricing' }
-  )
-  expect(markup).toMatch(/role="tablist"[^>]*aria-label="Pricing plans"/)
-  const tabs = [
-    ...markup.matchAll(
-      /<button[^>]*role="tab"[^>]*aria-selected="(true|false)"[^>]*aria-controls="([^"]+)"[^>]*>([^<]*)/g
+test('every plan is on the page at once, with no tabs to switch', () => {
+  const markup = renderPlans()
+  expect(markup).not.toContain('role="tab')
+  for (const { id } of PLANS) expect(markup).toContain(`id="plan-${id}"`)
+})
+
+describe.each([
+  ['USD', '$'],
+  ['EUR', '€']
+])('paid plan cards in %s', (currency, symbol) => {
+  test.each([
+    ['hobby', 19, '2,000', '9.50', '2000'],
+    ['plus', 59, '10,000', '5.90', '10000'],
+    ['pro', 99, '25,000', '3.96', '25000'],
+    ['growth', 399, '300,000', '1.33', '300000'],
+    ['scale', 749, '750,000', '1.00', '750000']
+  ])('%s', (id, price, volume, rate, requests) => {
+    const card = cardOf(renderPlans(currency), id)
+    const text = textOf(card)
+    expect(text).toContain(`${symbol} ${price} /month`)
+    expect(text).toContain(`${volume} requests / month`)
+    expect(text.replace(`${symbol} ${rate}`, `${symbol}${rate}`)).toContain(
+      `${symbol}${rate} per 1,000 requests`
     )
-  ].map(([, selected, panel, label]) => [label, panel, selected])
-  expect(tabs).toEqual([
-    ['Free', 'panel-free', 'false'],
-    ['Pro', 'panel-pro', 'true'],
-    ['Business &amp; Enterprise', 'panel-enterprise', 'false']
-  ])
-  for (const [, panel] of tabs) {
-    const plan = panel.replace('panel-', '')
-    expect(markup).toMatch(
-      new RegExp(
-        `id="${panel}"[^>]*role="tabpanel"[^>]*aria-labelledby="plan-tab-${plan}"`
-      )
-    )
-    expect(markup).toContain(`id="plan-tab-${plan}"`)
-  }
+    const url = buyParamsOf(card)
+    expect(url.searchParams.get('redirect')).toBe('/plans/create')
+    expect(url.searchParams.get('requests')).toBe(requests)
+  })
 })
 
-test('on desktop, where the plan tabs are hidden, the cards are not tab panels', () => {
-  viewport.breakpoint = DESKTOP
-  const markup = renderMarkup(
-    <CurrencyProvider>
-      <Plans />
-    </CurrencyProvider>,
-    { url: '/pricing' }
+test('the paid plans list what they all include', () => {
+  const text = textOf(renderPlans())
+  expect(text).toContain('Every paid plan includes')
+  expect(text).toContain('Automatic proxy resolution')
+  expect(text).toContain('Priority email support')
+  expect(text).toContain('90 second requests, not 30')
+  expect(text).toContain(
+    `No daily cap, the free key stops at ${FREE_PLAN_REQUESTS_PER_DAY} a day`
   )
-  for (const plan of ['free', 'pro', 'enterprise']) {
-    expect(markup).toContain(`id="panel-${plan}"`)
-  }
-  expect(markup).not.toContain('role="tabpanel"')
-  expect(markup).not.toContain('aria-labelledby="plan-tab-')
 })
 
-test('the server markup, before the viewport is known, matches the desktop markup', () => {
-  viewport.breakpoint = undefined
-  const markup = renderMarkup(
-    <CurrencyProvider>
-      <Plans />
-    </CurrencyProvider>,
-    { url: '/pricing' }
+test('the Free card states the free key daily quota', () => {
+  expect(textOf(renderPlans())).toContain(
+    `${FREE_PLAN_REQUESTS_PER_DAY} requests per day`
   )
-  expect(markup).toContain('id="panel-pro"')
-  expect(markup).not.toContain('role="tabpanel"')
+})
+
+describe('for a visitor in India', () => {
+  test('a Starter card joins the five plans, ahead of Hobby', () => {
+    expect(paidPlansFor('IN')).toEqual([INDIA_PLAN, ...PLANS])
+    expect(headingsOf(renderPlans('USD', 'IN')).map(h => h.text)).toEqual([
+      'Starter',
+      ...PLAN_NAMES
+    ])
+  })
+
+  test.each([
+    ['USD', '$ 4 /month'],
+    ['EUR', '€ 4 /month']
+  ])('the Starter card sells 1,000 requests in %s', (currency, price) => {
+    const card = cardOf(renderPlans(currency, 'IN'), 'india-1k')
+    expect(textOf(card)).toContain(price)
+    expect(textOf(card)).toContain('1,000 requests / month')
+    expect(buyParamsOf(card).searchParams.get('requests')).toBe('1000')
+  })
+
+  test.each([
+    ['USD', undefined],
+    ['EUR', undefined],
+    ['USD', 'US']
+  ])('%s with region %s sees no Starter card', (currency, region) => {
+    expect(renderPlans(currency, region)).not.toContain('Starter')
+  })
+})
+
+test('the cards share one desktop row, whatever their count', () => {
+  expect(paidCardWidth(5).at(-1)).toBe('calc(20.000% - 13px)')
+  expect(paidCardWidth(6).at(-1)).toBe('calc(16.667% - 14px)')
+  expect(paidCardWidth(5)[0]).toBe('100%')
 })

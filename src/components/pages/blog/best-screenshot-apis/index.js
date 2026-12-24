@@ -17,7 +17,7 @@ import {
   formatDuration
 } from 'components/patterns/SpeedSection/claims'
 import { SCREENSHOT_API_BENCHMARK } from 'components/patterns/SpeedSection/screenshot-api-benchmark'
-import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import { PLANS as MICROLINK_PLANS, planForVolume } from 'helpers/pro-plans'
 import { hostnameOf } from 'helpers/extract-domain'
 
 const COMPETITOR_PLANS = {
@@ -38,16 +38,35 @@ const COMPETITOR_PLANS = {
   urlbox: { ...URLBOX.competitor, href: '/alternative/urlbox' }
 }
 
-const PLANS = {
-  microlink: {
-    name: 'Microlink Pro',
-    price: DEFAULT_PLAN.monthlyPrice.USD,
-    quota: DEFAULT_PLAN.reqsPerMonthTotal,
-    unit: 'requests',
-    href: '/screenshot'
-  },
+const ENTRY_COMPARED_PLAN = planForVolume(
+  Math.min(...Object.values(COMPETITOR_PLANS).map(({ quota }) => quota))
+)
+
+const comparedMicrolinkPlans = MICROLINK_PLANS.filter(plan =>
+  Object.values(COMPETITOR_PLANS).some(
+    ({ quota }) => planForVolume(quota) === plan
+  )
+)
+
+const microlinkRow = ({ name, monthlyPrice, reqsPerMonthTotal }) => ({
+  name: `Microlink ${name}`,
+  price: monthlyPrice.USD,
+  quota: reqsPerMonthTotal,
+  unit: 'requests',
+  href: '/screenshot'
+})
+
+const PRICED_PLANS = {
+  ...Object.fromEntries(
+    comparedMicrolinkPlans.map(plan => [
+      `microlink-${plan.id}`,
+      microlinkRow(plan)
+    ])
+  ),
   ...COMPETITOR_PLANS
 }
+
+const hrefOf = key => COMPETITOR_PLANS[key]?.href ?? '/screenshot'
 
 const { results, testUrls } = SCREENSHOT_API_BENCHMARK
 
@@ -112,6 +131,10 @@ export const otherWinnersText = (winners, microlinkName) => {
   )
 }
 
+export const COMPARED_PLAN_NAMES = LIST_FORMAT.format(
+  comparedMicrolinkPlans.map(({ name }) => name)
+)
+
 export const OTHER_WINNERS = otherWinnersText(WINNERS, results.microlink.name)
 
 export const PRICES_CHECKED = oldestCheck(COMPETITOR_PLANS)
@@ -129,7 +152,7 @@ export const SpeedTable = () => (
       {SPEED_ROWS.map(({ key, name, average, median }) => (
         <Tr key={key}>
           <Td>
-            <Link href={PLANS[key].href}>{name}</Link>
+            <Link href={hrefOf(key)}>{name}</Link>
           </Td>
           <Td>{formatDuration(average)}</Td>
           <Td>{formatDuration(median)}</Td>
@@ -139,11 +162,11 @@ export const SpeedTable = () => (
   </Table>
 )
 
-export const PRICE_ROWS = priceRows(PLANS)
+export const PRICE_ROWS = priceRows(PRICED_PLANS)
 
 export const COMPETITOR_PRICE_RANGE = competitorPriceRange(
   COMPETITOR_PLANS,
-  PLANS.microlink
+  microlinkRow(ENTRY_COMPARED_PLAN)
 )
 
 export const PriceTable = () => <PriceTableOf rows={PRICE_ROWS} />

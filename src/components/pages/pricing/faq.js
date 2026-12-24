@@ -12,7 +12,7 @@ import { theme, SECTION_VERTICAL_SPACING } from 'theme'
 const FAQ_ITEMS = [
   {
     question: 'Is there really a free plan?',
-    text: `Yes. The free plan is forever free, no credit card required. Sign up and you get an API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day and the same screenshot, PDF, metadata, markdown, search, insights and SDK capabilities used on Pro. It runs up to ${FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests, so it\u2019s for trying the API, prototypes and evaluation. When you outgrow it, upgrade in a click.`,
+    text: `Yes. The free plan is forever free, no credit card required. Sign up and you get an API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day and the same screenshot, PDF, metadata, markdown, search, insights and SDK capabilities used on paid plans. It runs up to ${FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests, so it\u2019s for trying the API, prototypes and evaluation. When you outgrow it, upgrade in a click.`,
     answer: (
       <>
         <div>
@@ -21,7 +21,7 @@ const FAQ_ITEMS = [
           &nbsp;requests per day on the{' '}
           <Link href='/docs/api/basics/endpoint'>endpoint</Link>, with the same
           screenshot, PDF, metadata, markdown, search, insights and SDK
-          capabilities used on Pro.
+          capabilities used on paid plans.
         </div>
         <div>
           It runs up to {FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests, so
@@ -75,12 +75,12 @@ const FAQ_ITEMS = [
   },
   {
     question: 'Can I cancel anytime?',
-    text: 'On Free and Pro, yes. No contracts, no commitments. Cancel by sending an email to hello@microlink.io and we\u2019ll process it within 24 hours. You keep access through the end of your paid period. Business and Enterprise follow the terms of the contract you signed, including any annual commitment.',
+    text: 'On Free and the self-serve paid plans, yes. No contracts, no commitments. Cancel by sending an email to hello@microlink.io and we\u2019ll process it within 24 hours. You keep access through the end of your paid period. Business and Enterprise follow the terms of the contract you signed, including any annual commitment.',
     answer: (
       <>
         <div>
-          On Free and Pro, yes. No contracts, no commitments. Cancel by sending
-          an email to{' '}
+          On Free and the self-serve paid plans, yes. No contracts, no
+          commitments. Cancel by sending an email to{' '}
           <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link> and
           we&apos;ll process it within 24 hours. You keep access through the end
           of your paid period.
@@ -128,7 +128,7 @@ const FAQ_ITEMS = [
   },
   {
     question: 'Can I pay by invoice instead of card?',
-    text: 'Yes, on Business and Enterprise. Invoices are paid by bank transfer with net 30 terms, and reference your PO number. Pro is self-serve by card. The purchase flow, from legal entity and VAT number to the first invoice, is on https://microlink.io/enterprise.',
+    text: 'Yes, on Business and Enterprise. Invoices are paid by bank transfer with net 30 terms, and reference your PO number. Hobby, Plus, Pro, Growth and Scale are self-serve by card. The purchase flow, from legal entity and VAT number to the first invoice, is on https://microlink.io/enterprise.',
     answer: (
       <>
         <div>
@@ -147,7 +147,7 @@ const FAQ_ITEMS = [
   },
   {
     question: 'Do you sign NDAs, DPAs or MSAs?',
-    text: 'Yes, on Business and Enterprise: an NDA, a GDPR-compliant DPA and a service agreement, signed by both parties. We also complete vendor assessments and procurement questionnaires on request. Free and Pro run on our standard Terms of Service, and our standard DPA is published at https://microlink.io/dpa.',
+    text: 'Yes, on Business and Enterprise: an NDA, a GDPR-compliant DPA and a service agreement, signed by both parties. We also complete vendor assessments and procurement questionnaires on request. Free and the self-serve paid plans run on our standard Terms of Service, and our standard DPA is published at https://microlink.io/dpa.',
     answer: (
       <>
         <div>
@@ -157,7 +157,7 @@ const FAQ_ITEMS = [
           vendor assessments and procurement questionnaires on request.
         </div>
         <div>
-          Free and Pro run on our standard{' '}
+          Free and the self-serve paid plans run on our standard{' '}
           <Link href='/terms'>Terms of Service</Link>. Our standard{' '}
           <Link href='/dpa'>DPA</Link> is published.
         </div>

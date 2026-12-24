@@ -1,5 +1,7 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../helpers/free-tier'
-import { ENTRY_VOLUME, STARTING_PRICE_EUR } from '../../../../helpers/pro-plans'
+import { planForVolume } from '../../../../helpers/pro-plans'
+
+const PLAN = planForVolume(18000)
 
 export const CONTENT = {
   slug: 'search-api/price-comparison',
@@ -118,7 +120,7 @@ export const CONTENT = {
     },
     {
       question: 'How many requests does product price monitoring use?',
-      answer: `One per search call. Tracking 200 products in three countries once a day is 600 requests a day, about 18,000 a month, which fits a [Pro plan](/pricing) of ${ENTRY_VOLUME} requests from ${STARTING_PRICE_EUR}/month. A free API key covers the first ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, Search included.`
+      answer: `One per search call. Tracking 200 products in three countries once a day is 600 requests a day, about 18,000 a month, which fits the [${PLAN.name} plan](/pricing), €${PLAN.monthlyPrice.EUR}/month for ${PLAN.reqsPerMonth} requests. A free API key covers the first ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, Search included.`
     },
     {
       question: 'Is the price comparison API affiliated with Google?',

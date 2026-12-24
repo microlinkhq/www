@@ -81,9 +81,10 @@ const CHECKED_AT = 'YYYY-MM-DD'                 // the day you read the competit
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 
 export const PRICE_COMPARISON = {
-  title: <AlternativePricingTitle lead='More requests.' highlight='Lower price.' />,
+  title: <AlternativePricingTitle lead=… highlight=… />,   // must be true for the plan below
   caption: …,                                   // states both prices; computed from constants
   microlink: {
+    plan: planForVolume(COMPETITOR_VOLUME),
     cta: 'alternative-<slug>:pricing',
     secondaryHref: '/screenshot',               // rendered under the caption, not in the card
     secondaryLabel: 'Explore the Screenshot API',
@@ -102,7 +103,7 @@ export const PRICE_COMPARISON = {
 }
 ```
 
-Every Microlink number comes from `helpers/pro-plans` (`DEFAULT_PLAN`, `pricePerThousand`), `helpers/free-tier` and `helpers/cdn-edges`. Every competitor number is a named constant at the top of `shared.js`, and every sentence that mentions a derived value (ratio, gap, cost) computes it from those constants.
+Every Microlink number comes from `helpers/pro-plans` (`planForVolume`, `DEFAULT_PLAN`, `pricePerThousand`), `helpers/free-tier` and `helpers/cdn-edges`. Every competitor number is a named constant at the top of `shared.js`, and every sentence that mentions a derived value (ratio, gap, cost) computes it from those constants.
 
 ### Comparison rows
 

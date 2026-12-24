@@ -16,9 +16,12 @@ import {
   PRO_PLAN_FUNCTION_TIMEOUT_SECONDS
 } from 'helpers/plan-timeouts'
 import {
+  DEFAULT_PLAN,
+  ENTRY_RATE_USD,
   ENTRY_VOLUME,
-  RATE_USD,
+  LOWEST_RATE_USD,
   STARTING_PRICE_USD,
+  TOP_PLAN,
   TOP_PRICE_USD,
   TOP_VOLUME
 } from 'helpers/pro-plans'
@@ -192,7 +195,7 @@ export const PRICING_CAPTION = (
     <Link href='/function'>function</Link>, takes a{' '}
     <Link href='/screenshot'>screenshot</Link> or prints a{' '}
     <Link href='/pdf'>PDF</Link>
-    {`. The rate holds at ${RATE_USD} per thousand calls whichever Pro tier you pick, and a`}{' '}
+    {`. The rate falls from ${ENTRY_RATE_USD} per thousand calls on ${DEFAULT_PLAN.name} to ${LOWEST_RATE_USD} on ${TOP_PLAN.name}, and a`}{' '}
     <Link href='/features/ttl'>cache hit</Link> costs nothing.
   </Text>
 )
@@ -346,7 +349,7 @@ export const HONESTY = {
     },
     {
       title: 'Very high, steady volume',
-      description: `At millions of pages a month on a flat, predictable load, a dedicated box can cost less per page than ${RATE_USD} per 1,000 requests. Count the hours spent keeping it up before you decide: self-hosting is cheaper only if it still wins with them included.`
+      description: `At millions of pages a month on a flat, predictable load, a dedicated box can cost less per page than the API, whose lowest self-serve rate is ${LOWEST_RATE_USD} per 1,000 requests on ${TOP_PLAN.name}. Count the hours spent keeping it up before you decide: self-hosting is cheaper only if it still wins with them included.`
     },
     {
       title: 'Latency-critical paths with a warm pool',
@@ -472,11 +475,11 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does pricing compare to running my own servers?',
-    text: `Every Pro tier works out to ${RATE_USD} per thousand calls: ${STARTING_PRICE_USD} buys ${ENTRY_VOLUME} a month and ${TOP_PRICE_USD} buys ${TOP_VOLUME}, with cache hits billed at zero. A server bills a fixed amount each month, and on top of it come the hours spent upgrading Chrome, fixing fonts and reaping processes. Low or spiky traffic usually favors the API; very high, steady traffic can favor your own box, once those hours are counted.`,
+    text: `The bigger the plan, the lower the rate: ${DEFAULT_PLAN.name} is ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} calls a month, ${ENTRY_RATE_USD} per thousand, and ${TOP_PLAN.name} is ${TOP_PRICE_USD} for ${TOP_VOLUME}, ${LOWEST_RATE_USD} per thousand, with cache hits billed at zero. A server bills a fixed amount each month, and on top of it come the hours spent upgrading Chrome, fixing fonts and reaping processes. Low or spiky traffic usually favors the API; very high, steady traffic can favor your own box, once those hours are counted.`,
     answer: (
       <div>
-        Every <Link href='/pricing'>Pro tier</Link>
-        {` works out to ${RATE_USD} per thousand calls: ${STARTING_PRICE_USD} buys ${ENTRY_VOLUME} a month and ${TOP_PRICE_USD} buys ${TOP_VOLUME}, with`}{' '}
+        The bigger the <Link href='/pricing'>plan</Link>
+        {`, the lower the rate: ${DEFAULT_PLAN.name} is ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} calls a month, ${ENTRY_RATE_USD} per thousand, and ${TOP_PLAN.name} is ${TOP_PRICE_USD} for ${TOP_VOLUME}, ${LOWEST_RATE_USD} per thousand, with`}{' '}
         <Link href='/features/ttl'>cache hits</Link> billed at zero. A server
         bills a fixed amount each month, and on top of it come the hours spent
         upgrading Chrome, fixing fonts and reaping processes. Low or spiky
