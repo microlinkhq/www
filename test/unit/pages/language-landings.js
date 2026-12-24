@@ -178,6 +178,7 @@ describe('language landings', () => {
       expect(answers).toHaveLength(1)
       expect(answers[0]).toContain('pro.microlink.io')
       expect(answers[0].includes('createClient()')).toBe(usesSdk)
+      expect(answers[0].includes('EPRO')).toBe(!usesSdk)
     }
   )
 
