@@ -1,9 +1,8 @@
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
-import os from 'node:os'
 import path from 'node:path'
 import vm from 'node:vm'
-import { afterAll, beforeAll, describe, expect, test } from 'vitest'
+import { describe, expect, test } from 'vitest'
 import YAML from 'yaml'
 
 import vitestConfig from '../../vitest.config'
@@ -78,37 +77,24 @@ describe('deploy routes workflow', () => {
     )
   })
 
-  describe('the routes step', () => {
-    let bin
-
-    beforeAll(() => {
-      bin = fs.mkdtempSync(path.join(os.tmpdir(), 'deploy-routes-'))
-      fs.writeFileSync(path.join(bin, 'pnpm'), '#!/bin/sh\necho "$@"\n', {
-        mode: 0o755
-      })
+  const runStep = url =>
+    spawnSync('bash', ['-e', '-c', `pnpm() { echo "$@"; }\n${routes.run}`], {
+      env: { PATH: process.env.PATH, AGENT_ROUTES_URL: url },
+      encoding: 'utf8'
     })
 
-    afterAll(() => fs.rmSync(bin, { recursive: true, force: true }))
+  test('runs the routes test when the deploy has a URL', () => {
+    const { status, stdout } = runStep('https://preview.example')
 
-    const runStep = url =>
-      spawnSync('bash', ['-e', '-c', routes.run], {
-        env: { PATH: `${bin}:${process.env.PATH}`, AGENT_ROUTES_URL: url },
-        encoding: 'utf8'
-      })
+    expect(status).toBe(0)
+    expect(stdout.trim()).toBe('test:e2e test/e2e/agent-routes.js')
+  })
 
-    test('runs the routes test when the deploy has a URL', () => {
-      const { status, stdout } = runStep('https://preview.example')
+  test('fails instead of testing the live site when the URL is empty', () => {
+    const { status, stdout } = runStep('')
 
-      expect(status).toBe(0)
-      expect(stdout.trim()).toBe('test:e2e test/e2e/agent-routes.js')
-    })
-
-    test('fails instead of testing the live site when the URL is empty', () => {
-      const { status, stdout } = runStep('')
-
-      expect(status).not.toBe(0)
-      expect(stdout).toBe('')
-    })
+    expect(status).not.toBe(0)
+    expect(stdout).toBe('')
   })
 })
 
