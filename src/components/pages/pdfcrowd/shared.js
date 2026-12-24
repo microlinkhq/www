@@ -12,11 +12,8 @@ import { AlternativePricingTitle } from 'components/patterns/ProductStory/altern
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
 import {
-  FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
-} from 'helpers/plan-timeouts'
-import {
   FREE_PLAN_SCOPE,
+  PDF_TIME_BUDGET,
   OFFICE_FIDELITY,
   MICROLINK_PDF_OFFER,
   MICROLINK_PDF_PER_THOUSAND,
@@ -252,7 +249,7 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'What limits does PDFCrowd put on conversions?',
-    text: `PDFCrowd’s pricing page lists ${COMPETITOR_PER_MINUTE} conversions per minute and a ${COMPETITOR_CONVERSION_LIMIT_SECONDS} second limit per conversion on ${COMPETITOR_PLAN}, and ${ENTRY_PER_MINUTE} per minute on ${ENTRY_PLAN}. Microlink publishes no conversions-per-minute or concurrency figure, and each request has a ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second timeout on Pro and ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan.`,
+    text: `PDFCrowd’s pricing page lists ${COMPETITOR_PER_MINUTE} conversions per minute and a ${COMPETITOR_CONVERSION_LIMIT_SECONDS} second limit per conversion on ${COMPETITOR_PLAN}, and ${ENTRY_PER_MINUTE} per minute on ${ENTRY_PLAN}. Microlink publishes no conversions-per-minute or concurrency figure. ${PDF_TIME_BUDGET}`,
     answer: (
       <>
         <div>
@@ -266,10 +263,8 @@ export const FAQ_ITEMS = [
           {ENTRY_PLAN}.
         </div>
         <div>
-          Microlink publishes no conversions-per-minute or concurrency figure,
-          and each request has a {PRO_PLAN_REQUEST_TIMEOUT_SECONDS}&nbsp;second
-          timeout on Pro and {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the
-          free&nbsp;plan.
+          Microlink publishes no conversions-per-minute or concurrency figure.{' '}
+          {PDF_TIME_BUDGET}
         </div>
       </>
     )

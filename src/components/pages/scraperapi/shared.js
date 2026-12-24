@@ -264,7 +264,7 @@ export const COMPARISON = {
       href: '/docs/api/parameters/detach',
       microlink: true,
       scraperapi: true,
-      note: 'ScraperAPI takes up to 50,000 URLs per batch job and retries for up to 24 hours, returning results from a status URL or a webhook. Microlink runs one URL per job and answers a repeated request or a webhook.'
+      note: 'ScraperAPI takes up to 50,000 URLs per batch job and retries for up to 24 hours, returning results from a status URL or a webhook. Microlink runs one URL per job and returns the result to a repeated request or a webhook.'
     },
     {
       feature: 'Sticky sessions',

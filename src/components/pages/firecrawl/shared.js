@@ -202,13 +202,13 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What about crawling, search, and monitoring?',
-    text: 'Crawling and monitoring are Firecrawl’s territory: Microlink converts one URL per call and does not watch pages for changes. You own the queue and the\u00a0diffing. Search is covered: Microlink Search returns normalized JSON for AI agents across 10 surfaces, where every result exposes a lazy .markdown() helper to expand top matches into LLM-ready\u00a0content.',
+    text: 'Crawling and monitoring are Firecrawl’s territory: Microlink converts one URL per call and does not watch pages for changes. You own the URL list and the\u00a0diffing. Search is covered: Microlink Search returns normalized JSON for AI agents across 10 surfaces, where every result exposes a lazy .markdown() helper to expand top matches into LLM-ready\u00a0content.',
     answer: (
       <>
         <div>
           Crawling and monitoring are Firecrawl’s territory: Microlink converts
-          one URL per call and does not watch pages for changes. You own the
-          queue and the&nbsp;diffing.
+          one URL per call and does not watch pages for changes. You own the URL
+          list and the&nbsp;diffing.
         </div>
         <div>
           Search is covered: <Link href='/search'>Microlink&nbsp;Search</Link>{' '}
@@ -353,6 +353,13 @@ const COMPARISON_DATA = [
     firecrawl: false
   },
   {
+    feature: 'Async jobs +\u00a0webhooks',
+    href: '/docs/api/parameters/detach',
+    microlink: true,
+    firecrawl: true,
+    note: 'Microlink runs one URL per job, and the webhook needs an API\u00a0key.'
+  },
+  {
     feature: 'Multi\u2011page\u00a0crawling',
     microlink: false,
     firecrawl: true
@@ -367,8 +374,7 @@ const COMPARISON_DATA = [
     feature: 'AI\u2011prompt extraction (natural\u00a0language)',
     microlink: false,
     firecrawl: true
-  },
-  { feature: 'Async jobs +\u00a0webhooks', microlink: false, firecrawl: true }
+  }
 ]
 
 const WHY_SWITCH_ITEMS = [
@@ -497,7 +503,7 @@ export const COMPARISON = {
   caption: (
     <>
       Firecrawl facts come from its public docs and pricing page, and the last
-      five rows are where it does&nbsp;more.
+      four rows are where it does&nbsp;more.
     </>
   ),
   columns: ['Microlink', 'Firecrawl'],

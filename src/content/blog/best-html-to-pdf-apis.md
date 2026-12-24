@@ -88,7 +88,7 @@ An MIT-licensed Docker image you run yourself. It bundles Chromium for URLs, HTM
 | PDF/A | PDFCrowd, ConvertAPI, Gotenberg |
 | Merge | ConvertAPI, Gotenberg, PDFCrowd (separate API) |
 | Watermarks or encryption | PDFShift, PDFCrowd, ConvertAPI, Gotenberg, DocRaptor (encryption) |
-| Webhooks | PDFShift, DocRaptor, Gotenberg |
+| Webhooks | Microlink, PDFShift, DocRaptor, Gotenberg |
 | Documents that never leave your network | Gotenberg |
 | Screenshots plus metadata and markdown from one request | Microlink |
 
