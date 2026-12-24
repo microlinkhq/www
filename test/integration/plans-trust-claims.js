@@ -126,7 +126,7 @@ describe('the free key copy names its limits', () => {
     const prose = toProse(read('src/components/pages/home/faqs.js'))
     expect(prose).toMatch(/the prompt parameter/)
     expect(prose).toMatch(
-      /\{PAID_REQUEST_TIMEOUT_SPAN\} second timeout by plan/
+      /\{PAID_REQUEST_TIMEOUT_SPAN\} second timeout depending on the plan/
     )
     expect(prose).toMatch(/\{FREE_PLAN_REQUEST_TIMEOUT_SECONDS\}s\)/)
   })

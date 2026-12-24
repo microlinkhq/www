@@ -97,7 +97,7 @@ A detached request has **{DETACHED_REQUEST_TIMEOUT_MINUTES} minutes** to finish 
 
 The budget covers the whole request: a slow page, a long render, an [animated screenshot](/docs/api/parameters/screenshot/animated). The limits inside it do not grow:
 
-- [function](/docs/api/parameters/function) code still runs at most {PAID_FUNCTION_TIMEOUT_SPAN} seconds by paid plan and {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on free, so a function that navigates several pages does not get more time for it;
+- [function](/docs/api/parameters/function) code still stops at your plan's function limit, {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on free and {PAID_FUNCTION_TIMEOUT_SPAN} seconds on paid plans, so a function that navigates several pages does not get more time for it;
 - each page load gets under 3 minutes, and each wait for a selector, network idle or a function 75 seconds;
 - a [pdf](/docs/api/parameters/pdf) prints in one pass, so a document too large for that answers [EPDFTOOLARGE](/docs/api/basics/error-codes#epdftoolarge).
 

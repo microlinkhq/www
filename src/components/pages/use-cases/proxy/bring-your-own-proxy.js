@@ -74,7 +74,7 @@ export const CONTENT = {
       {
         name: 'timeout',
         href: '/docs/api/parameters/timeout',
-        note: `Maximum request time: ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, ${PAID_REQUEST_TIMEOUT_SPAN} seconds on a paid plan, by plan.`
+        note: `Maximum request time: ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, ${PAID_REQUEST_TIMEOUT_SPAN} seconds on paid plans, depending on the plan.`
       }
     ],
     outro:

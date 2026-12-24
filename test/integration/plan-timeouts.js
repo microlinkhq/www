@@ -9,7 +9,7 @@ import { PLANS } from '../../src/helpers/pro-plans'
 const {
   FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  MAX_PLAN_FUNCTION_TIMEOUT_SECONDS,
+  LONGER_TIMEOUT_PLAN,
   MAX_PLAN_REQUEST_TIMEOUT_SECONDS
 } = planTimeouts
 
@@ -223,7 +223,7 @@ describe('plan timeouts', () => {
   })
 
   test('a timeout error example quotes the API message', () => {
-    const message = `Function exceeded the ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS}s free plan timeout. Upgrade to pro for up to ${MAX_PLAN_FUNCTION_TIMEOUT_SECONDS}s with retries.`
+    const message = `Function exceeded the ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS}s free plan timeout. Upgrade to pro for up to ${LONGER_TIMEOUT_PLAN.functionTimeout}s with retries.`
     const stale = trackedSources().flatMap(file => {
       const source = fs.readFileSync(file, 'utf8')
       return source.includes('free plan timeout') && !source.includes(message)

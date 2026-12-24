@@ -148,7 +148,7 @@ export const CONTENT = {
     },
     {
       question: 'How long can the PDF API wait for content to render?',
-      answer: `Up to the request timeout: ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and ${PAID_REQUEST_TIMEOUT_SPAN} seconds on a paid plan, by plan. A waitForTimeout larger than that is ignored. Keep your waits well inside that budget, because the print itself also needs time.`
+      answer: `Up to the request timeout: ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and ${PAID_REQUEST_TIMEOUT_SPAN} seconds on paid plans, depending on the plan. A waitForTimeout larger than that is ignored. Keep your waits well inside that budget, because the print itself also needs time.`
     },
     {
       question: 'Do charts print to PDF with their final values?',

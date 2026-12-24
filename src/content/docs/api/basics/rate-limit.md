@@ -52,6 +52,10 @@ Paid plans have no per-minute rate limit. Each API key runs a number of requests
 
 Enterprise limits are custom. Any other paid plan gets the limit that matches its monthly volume.
 
+A [detached](/docs/api/parameters/detach) request counts twice: the first request and the repeat that answers with the result. The repeats in between are answered at the edge and do not count. Its background run does not count, and does not take one of your concurrent requests.
+
+If you are hitting the daily quota very often and you want to upgrade your plan, just [contact us](mailto:hello@microlink.io?subject=Increment%20API%20quota%20rate%20limit&body=Hello%2C%20I%20want%20to%20upgrade%20my%20plan.%20Can%20you%20suggest%20me%20the%20plan%20that%20fit%20better%20for%20my%20user%20case.Thanks%20for%20everything.).
+
 ## Time and cache limits
 
 Your plan also sets how long a request and a [function](/docs/api/parameters/function) can run, and how long a response can be cached:
@@ -66,10 +70,6 @@ Your plan also sets how long a request and a [function](/docs/api/parameters/fun
 | {PLANS[4].name} | {PLANS[4].timeout} seconds | {PLANS[4].functionTimeout} seconds | {PLANS[4].maxTtlDays} days |
 | Enterprise | Custom | Custom | Custom |
 
-A request that asks for a longer [timeout](/docs/api/parameters/timeout) or [ttl](/docs/api/parameters/ttl) than your plan allows is refused with an error that names your plan's maximum and links to the [upgrade page](https://dashboard.microlink.io/subscriptions).
+Any other paid plan gets the limits that match its monthly volume.
 
-## Detached requests
-
-A [detached](/docs/api/parameters/detach) request counts twice: the first request and the repeat that answers with the result. The repeats in between are answered at the edge and do not count. Its background run does not count, and does not take one of your concurrent requests.
-
-If you are hitting the daily quota very often and you want to upgrade your plan, just [contact us](mailto:hello@microlink.io?subject=Increment%20API%20quota%20rate%20limit&body=Hello%2C%20I%20want%20to%20upgrade%20my%20plan.%20Can%20you%20suggest%20me%20the%20plan%20that%20fit%20better%20for%20my%20user%20case.Thanks%20for%20everything.).
+A request that asks for a longer [ttl](/docs/api/parameters/ttl) than your plan allows, counting [staleTtl](/docs/api/parameters/staleTtl), is refused, and so is a longer [timeout](/docs/api/parameters/timeout) on a paid plan. The error names your plan's maximum and, when a bigger plan allows more, links to the [upgrade page](https://dashboard.microlink.io/subscriptions). Without a paid plan, a longer `timeout` is capped instead. A [detached](/docs/api/parameters/detach) request has its own time limit.

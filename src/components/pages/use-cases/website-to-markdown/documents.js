@@ -110,7 +110,7 @@ export const CONTENT = {
         kicker: 'No local parsers',
         title: 'Conversion happens at fetch time on Microlink’s side.',
         body: 'There is nothing to install and no binary dependency to patch. The document is fetched, converted to an HTML DOM and serialized inside the same request that handles HTML pages.',
-        note: `Large documents take longer to convert. The request timeout is ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and ${PAID_REQUEST_TIMEOUT_SPAN} seconds on a paid plan, by plan, and a cached conversion skips the work entirely. For a folder of files, see [bulk Markdown conversion](/use-cases/website-to-markdown/bulk-conversion).`
+        note: `Large documents take longer to convert. The request timeout is ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and ${PAID_REQUEST_TIMEOUT_SPAN} seconds on paid plans, depending on the plan, and a cached conversion skips the work entirely. For a folder of files, see [bulk Markdown conversion](/use-cases/website-to-markdown/bulk-conversion).`
       },
       {
         kicker: 'Honest limits',

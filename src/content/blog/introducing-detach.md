@@ -25,7 +25,7 @@ Starting today, any Microlink API request can run in the background. Add [detach
 
 - `detach` answers `202 {"status":"pending"}` with a `Retry-After` header while the request runs.
 - The same request answers with the result once it is done: the normal `200`, or the error it ended with.
-- A detached request has **{DETACHED_REQUEST_TIMEOUT_MINUTES} minutes** to finish on every plan, instead of {PAID_REQUEST_TIMEOUT_SPAN} seconds on a paid plan and {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on free.
+- A detached request has **{DETACHED_REQUEST_TIMEOUT_MINUTES} minutes** to finish on every plan, instead of {PAID_REQUEST_TIMEOUT_SPAN} seconds on paid plans and {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on free.
 - **Polling is free.** A detached request that finishes within {DETACHED_PENDING_EDGE_MINUTES} minutes costs 2 requests, the first one and the one that gets the result, however many times you poll in between.
 - **Or skip polling.** With `detach.webhook`, the API posts the result to your URL, signed with your API key, and the request costs 1 request.
 - Timeouts and server errors are tried up to 3 times before an error is returned.
@@ -35,7 +35,7 @@ Starting today, any Microlink API request can run in the background. Add [detach
 
 Every API request holds its HTTP connection open until the work is done.
 
-That sets a ceiling on how much work fits in one request: {PAID_REQUEST_TIMEOUT_SPAN} seconds on a paid plan, {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on free. Most requests finish far below it. A heavy page, a long PDF or an animated screenshot of a slow site can need more, and then the answer is a timeout.
+That sets a ceiling on how much work fits in one request: {PAID_REQUEST_TIMEOUT_SPAN} seconds on paid plans, {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on free. Most requests finish far below it. A heavy page, a long PDF or an animated screenshot of a slow site can need more, and then the answer is a timeout.
 
 It also makes a burst expensive. When thousands of requests arrive together, all of them wait for a browser at the same time, and the ones that wait longest run out of time before they start.
 
@@ -110,7 +110,7 @@ The [SDK](/docs/sdk/getting-started/overview), mql and the function client send 
 
 With this change alone, a detached request no longer needs a client that stays around to collect it.
 
-## Five minutes instead of ninety seconds
+## Five minutes on every plan
 
 The time budget starts when the request starts running, not when you send it, and it is the same on every plan: {DETACHED_REQUEST_TIMEOUT_MINUTES} minutes. That covers the whole request: loading the page, rendering it, and building the response. The limits inside it stay the same, such as the time [function](/docs/api/parameters/function) code can run; the [reference](/docs/api/parameters/detach#time-budget) lists them.
 

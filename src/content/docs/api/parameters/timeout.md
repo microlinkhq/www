@@ -8,7 +8,8 @@ import { PLANS } from 'helpers/pro-plans'
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
   PAID_REQUEST_TIMEOUT_SPAN,
-  PAID_PLAN_REQUEST_TIMEOUTS
+  PAID_PLAN_REQUEST_TIMEOUTS,
+  DETACHED_REQUEST_TIMEOUT_MINUTES
 } from 'helpers/plan-timeouts'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Type, TypeContainer } from 'components/markdown/Type'
@@ -19,7 +20,7 @@ Default: <Type children={`${FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s`}/> (free) / <Ty
 
 It sets the maximum quantity of time allowed for the internal request lifecycle over the target [url](/docs/api/parameters/url).
 
-The default is the maximum time available on your plan. A `timeout` above that maximum is refused with an error that names it and links to the [upgrade page](https://dashboard.microlink.io/subscriptions).
+The default is the maximum time available on your plan. On a paid plan, a `timeout` above that maximum is refused with an error that names it and, when a bigger plan allows more, links to the [upgrade page](https://dashboard.microlink.io/subscriptions). Without a paid plan it is capped at {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds. With `detach`, a request has its own {DETACHED_REQUEST_TIMEOUT_MINUTES} minute limit instead.
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io', timeout: '10s' }} />
 

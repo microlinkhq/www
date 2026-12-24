@@ -79,8 +79,8 @@ export const getFaqQuestions = () => {
             <Link href='/docs/api/parameters/proxy'>proxy</Link>, and Search.
             Paid plans are built for production on the same key: a higher
             monthly quota, more concurrency, the prompt parameter, a{' '}
-            {PAID_REQUEST_TIMEOUT_SPAN} second timeout by plan (free:{' '}
-            {FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s) and the full{' '}
+            {PAID_REQUEST_TIMEOUT_SPAN} second timeout depending on the plan
+            (free: {FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s) and the full{' '}
             <Link href='/docs/api/parameters/function'>function</Link> limits.
           </div>
           <div>

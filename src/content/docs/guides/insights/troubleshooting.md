@@ -45,7 +45,7 @@ If the output is still wrong, switch to a single analysis and add `waitUntil` pl
 
 ## The request is too slow or times out
 
-If you hit `ETIMEOUT` or `EBRWSRTIMEOUT`, reduce the amount of work. The default `timeout` is already your plan's maximum ({FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s free, {PAID_REQUEST_TIMEOUT_SPAN}s by paid plan); a higher value is refused, lowering it fails faster:
+If you hit `ETIMEOUT` or `EBRWSRTIMEOUT`, reduce the amount of work. The default `timeout` is already your plan's maximum ({FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s free, {PAID_REQUEST_TIMEOUT_SPAN}s on paid plans); a higher value is refused, lowering it fails faster:
 
 <MultiCodeEditorInteractive
   height={240}

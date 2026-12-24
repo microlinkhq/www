@@ -82,7 +82,7 @@ const quotes = results.flatMap(result => result.quotes)`,
       {
         name: 'function',
         href: '/docs/api/parameters/function',
-        note: `Runs your Puppeteer code on the page. ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on the free plan, ${PAID_FUNCTION_TIMEOUT_SPAN} seconds on a paid plan, by plan.`
+        note: `Runs your Puppeteer code on the page. ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on the free plan, ${PAID_FUNCTION_TIMEOUT_SPAN} seconds on paid plans, depending on the plan.`
       },
       {
         name: 'click',
@@ -151,7 +151,7 @@ const quotes = results.flatMap(result => result.quotes)`,
     {
       question:
         'How many times can a function click Load more before it times out?',
-      answer: `As many as fit in the time limit: ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on the free plan and ${PAID_FUNCTION_TIMEOUT_SPAN} seconds on a paid plan, by plan. Pass a click count as a custom option, and check profiling in the response to see how long each run took.`
+      answer: `As many as fit in the time limit: ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on the free plan and ${PAID_FUNCTION_TIMEOUT_SPAN} seconds on paid plans, depending on the plan. Pass a click count as a custom option, and check profiling in the response to see how long each run took.`
     },
     {
       question: 'Does each scraped page count as a separate request?',

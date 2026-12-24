@@ -27,7 +27,7 @@ export const CONTENT = {
     paragraphs: [
       'Ten thousand renders in an hour needs dozens of Chrome instances, memory to match, and a queue that survives crashes. One page with a runaway script stalls a worker, a leaked tab eats the instance, and the job that was meant to finish overnight is still running when customers log in.',
       'Most teams build that pool once, watch it fail at the next peak, and rebuild it with more capacity that idles the rest of the month. PDF libraries that skip the browser avoid the fleet, and also skip the CSS, the fonts and the charts that made the page worth printing.',
-      `Microlink has no per-second rate limit, and paid plans run the batch [${PAID_CONCURRENCY}](/docs/api/basics/rate-limit). Each render gets its own isolated browser context and a budget of ${PAID_REQUEST_TIMEOUT_SPAN} seconds by paid plan, transient failures are retried server-side with [retry](/docs/api/parameters/retry), and documents you request again are served from the cache.`
+      `Microlink has no per-second rate limit, and paid plans run the batch [${PAID_CONCURRENCY}](/docs/api/basics/rate-limit). Each render gets its own isolated browser context and a budget of ${PAID_REQUEST_TIMEOUT_SPAN} seconds, depending on the plan, transient failures are retried server-side with [retry](/docs/api/parameters/retry), and documents you request again are served from the cache.`
     ]
   },
   how: {
@@ -110,7 +110,7 @@ const documents = await pool(urls, ${ENTRY_CONCURRENCY}, url => microlink.pdf(ur
       {
         name: 'timeout',
         href: '/docs/api/parameters/timeout',
-        note: `Per-request budget: ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, ${PAID_REQUEST_TIMEOUT_SPAN} seconds on a paid plan, by plan.`
+        note: `Per-request budget: ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, ${PAID_REQUEST_TIMEOUT_SPAN} seconds on paid plans, depending on the plan.`
       }
     ],
     outro:
@@ -148,7 +148,7 @@ const documents = await pool(urls, ${ENTRY_CONCURRENCY}, url => microlink.pdf(ur
     },
     {
       question: 'What is the time limit for each PDF in a batch?',
-      answer: `The request timeout is ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and ${PAID_REQUEST_TIMEOUT_SPAN} seconds on a paid plan, by plan, and a timeout above your plan’s maximum is refused. A very long or heavy page that exceeds it fails for that document only, with EPDFTOOLARGE when the PDF cannot be rendered in time. Lower pdf.scale or split the source into shorter pages.`
+      answer: `The request timeout is ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan and ${PAID_REQUEST_TIMEOUT_SPAN} seconds on paid plans, depending on the plan, and a timeout above your plan’s maximum is refused. A very long or heavy page that exceeds it fails for that document only, with EPDFTOOLARGE when the PDF cannot be rendered in time. Lower pdf.scale or split the source into shorter pages.`
     },
     {
       question: 'How do I handle failures inside a bulk PDF job?',

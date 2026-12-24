@@ -42,7 +42,7 @@ The animated screenshot did not finish within the {FREE_PLAN_REQUEST_TIMEOUT_SEC
 
 The [animated screenshot](/docs/api/parameters/screenshot/animated) draws every frame, so a page that is slow to draw can take longer than {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds.
 
-A paid plan from {LONGER_TIMEOUT_PLAN.name} up takes longer, up to {MAX_PLAN_REQUEST_TIMEOUT_SECONDS} seconds: {PAID_PLAN_REQUEST_TIMEOUTS}. A very slow page can need even longer. You can also set a shorter `duration` or a lower `fps`, so there are fewer frames to draw.
+A paid plan from {LONGER_TIMEOUT_PLAN.name} up gives the request more time, up to {MAX_PLAN_REQUEST_TIMEOUT_SECONDS} seconds. Smaller paid plans have the same {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds as the free plan. A very slow page can need even longer. You can also set a shorter `duration` or a lower `fps`, so there are fewer frames to draw.
 
 ## EAUTH
 
@@ -88,7 +88,7 @@ The URL provided reached the maximum browser navigation time allowed.
 
 When the target [url](/docs/api/parameters/url) reached the [timeout](/docs/api/parameters/timeout) associated with the request lifecycle, this error is thrown.
 
-In order to avoid this error, the request should be resolved before timeout. The maximum is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, {PAID_PLAN_REQUEST_TIMEOUTS}. A `timeout` above your plan's maximum is refused with an error that names it and links to the [upgrade page](https://dashboard.microlink.io/subscriptions). See [plan limits](/docs/api/parameters/timeout#plan-limits).
+In order to avoid this error, the request should be resolved before timeout. The maximum is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, {PAID_PLAN_REQUEST_TIMEOUTS}. On a paid plan, a `timeout` above your plan's maximum is refused with an error that names it and, when a bigger plan allows more, links to the [upgrade page](https://dashboard.microlink.io/subscriptions). See [plan limits](/docs/api/parameters/timeout#plan-limits).
 
 ## ECONCURRENCY
 
@@ -229,7 +229,7 @@ const data = await microlink.metadata('https://www.google.com/goto?url=CAES…')
 console.log(data.url) // the destination
 ```
 
-A longer [timeout](/docs/api/parameters/timeout) gives Microlink more time to find the destination within the same request, although it can't shorten Google's wait.
+If you set a lower [timeout](/docs/api/parameters/timeout), leaving it out gives Microlink more time to find the destination within the same request, although it can't shorten Google's wait.
 
 When neither Google nor Microlink finds a destination and Google gives no wait, the request fails with HTTP status `500` instead, with a `report` link to send us the request.
 
@@ -319,7 +319,7 @@ The [ttl](/docs/api/parameters/ttl) value should be at least <Type children="'1m
 | {PLANS[4].name} | {PLANS[4].maxTtlDays} days |
 | Enterprise | Custom |
 
-A longer `ttl` is refused with an error that names your maximum and links to the [upgrade page](https://dashboard.microlink.io/subscriptions).
+A longer `ttl`, or a `ttl` plus `staleTtl` over that maximum, is refused with an error that names your maximum and, when a bigger plan allows more, links to the [upgrade page](https://dashboard.microlink.io/subscriptions).
 
 ## EINVALEVAL
 
@@ -540,7 +540,7 @@ The request reached maximum timeout.
 
 When the target [url](/docs/api/parameters/url) reached the [timeout](/docs/api/parameters/timeout) associated with the request lifecycle, this error is thrown.
 
-In order to avoid this error, the request should be resolved before timeout. The maximum is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, {PAID_PLAN_REQUEST_TIMEOUTS}. A `timeout` above your plan's maximum is refused with an error that names it and links to the [upgrade page](https://dashboard.microlink.io/subscriptions). See [plan limits](/docs/api/parameters/timeout#plan-limits).
+In order to avoid this error, the request should be resolved before timeout. The maximum is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, {PAID_PLAN_REQUEST_TIMEOUTS}. On a paid plan, a `timeout` above your plan's maximum is refused with an error that names it and, when a bigger plan allows more, links to the [upgrade page](https://dashboard.microlink.io/subscriptions). See [plan limits](/docs/api/parameters/timeout#plan-limits).
 
 ## EUNREACHABLE
 

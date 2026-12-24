@@ -84,7 +84,7 @@ export const CONTENT = {
       {
         name: 'timeout',
         href: '/docs/api/parameters/timeout',
-        note: `The request ceiling: ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, ${PAID_REQUEST_TIMEOUT_SPAN} seconds on a paid plan, by plan.`
+        note: `The request ceiling: ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan, ${PAID_REQUEST_TIMEOUT_SPAN} seconds on paid plans, depending on the plan.`
       }
     ],
     outro: `Limits are explicit: a function needs an API key, and with the free one it gets ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 64 MB of heap, ${FREE_PLAN_FUNCTION_CODE_SIZE} bytes of code, ${FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests and same-origin requests only. Paid plans raise that to ${PAID_FUNCTION_TIMEOUT_SPAN} seconds by plan, 128 MB, unlimited code size and unrestricted outgoing requests. The [profiling guide](/docs/guides/function/profiling-and-performance) shows where each run spends its time.`
@@ -122,7 +122,7 @@ export const CONTENT = {
     },
     {
       question: 'How long can a serverless Puppeteer function run?',
-      answer: `${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on the free plan and ${PAID_FUNCTION_TIMEOUT_SPAN} seconds on a paid plan, by plan. Past that the function returns isFulfilled false with a TimeoutError. Replace fixed waits with waitForSelector and set meta: false to stay well inside the limit.`
+      answer: `${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds on the free plan and ${PAID_FUNCTION_TIMEOUT_SPAN} seconds on paid plans, depending on the plan. Past that the function returns isFulfilled false with a TimeoutError. Replace fixed waits with waitForSelector and set meta: false to stay well inside the limit.`
     },
     {
       question:
