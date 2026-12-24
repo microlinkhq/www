@@ -157,6 +157,20 @@ describe('fetch-hero-demo provider', () => {
     expect(saved.body.headers).toEqual(DEMO_PAGE_HEADERS)
   })
 
+  test('creates a missing dist before reading saved snapshots', async () => {
+    const dist = path.join(await tmpDist(), 'hero-demo')
+    await provider({ apiKey: 'secret', client: createClient(), dist })
+    expect(existsSync(path.join(dist, 'markdown.json'))).toBe(true)
+  })
+
+  test('files that are not snapshots are left alone', async () => {
+    const dist = await tmpDist()
+    const other = path.join(dist, 'notes.txt')
+    await writeFile(other, 'keep')
+    await provider({ apiKey: 'secret', client: createClient(), dist })
+    expect(readFileSync(other, 'utf8')).toBe('keep')
+  })
+
   test('a saved snapshot that cannot be read is fetched again', async () => {
     const dist = await tmpDist()
     const client = createClient()

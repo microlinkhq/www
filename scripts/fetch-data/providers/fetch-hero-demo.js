@@ -69,7 +69,7 @@ const publishable = ({ apiUrl, body, headers }) => ({
 })
 
 const snapshotFiles = async dist =>
-  (await readdir(dist).catch(() => [])).filter(
+  (await readdir(dist)).filter(
     file => file.endsWith('.json') && file !== 'index.json'
   )
 
@@ -142,13 +142,13 @@ const fetchHeroDemo = async ({
   dist = DIST
 } = {}) => {
   const keys = snapshotKeys(apiKey)
+  await mkdir(dist, { recursive: true })
   await republishSaved(dist)
   if (!(await manifestCovers(dist, keys))) {
     await rm(path.join(dist, 'index.json'), { force: true })
   }
   return require('../create-provider').fromCode(
     async () => {
-      await mkdir(dist, { recursive: true })
       const entries = await pMap(
         snapshotKeys(apiKey),
         async key => {
